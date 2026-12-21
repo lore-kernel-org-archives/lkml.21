@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874855;
-	b=UJScus91WTm+g5dHhekEsDkiRhr5J/HRdtjQASYx+NWB5KxD/K9u1v8gGf5OS/ndzsGX
-	 8ha2G2f8v0VOcnqYDeyPkO+ZGGPdeLf1k0CIgPB26m0Rh0b2vNggAT2er2b6pNGJlGlGW
-	 GlqYQQiB3ebqrpbJCj2FhQixqhlLhbFVT6Qca5IqADjDdif49ojimy2Qk1OKvaduEH4oK
-	 2N6Sgle0y4s4JChFeufO0WlVQTUyozJ8c6a/ZBAnKNc0VkQ1iAtyOVaJEmGfZmc+P1FBF
-	 sipfX9iRy4PbH2+XJbdqrcnMQPvzIvoLl78pehl2JeqZz1mgtkQV+7nXyY2wKlLbTqA==
+	t=1797874861;
+	b=iyFtVVIUNizLfR+VAV7VrpMMqaxEEjcP4vdVc8UaN588U8hkT2IvFyUUI2kZbuzKJvKS
+	 W91C4CK0oTEpmHBdfyh/ca21ozZiBz9uZagFBWdU/YvGUnDyrNRlsDb5BOzvBzwyrSifQ
+	 55RE0D3/v+Wx7OgIctZukoCCUkSLPn0eyHqQyboSPNHnCSGlj5X8PrgHuBf9hp81wr5KP
+	 n928v+fAVVduFen6ZCRm7hHdb1fLLZEx/P3kTuzjpO4c4LzA7MDNywkJ3+jZiIqLgYwRH
+	 zhMosfgBjp8lONj1GhSO6VOQJnLwBqtoXbSflK0JGeYrt0rHMhCgr2Fzr4RcskAZhZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hnbCQrn0HBHgVv5nUjYXY8GLPuTAtLGG3Yq8NDB+6Bs=;
-	b=R7bujCVz5uAF9T9rUkjaM1NCht4H3xVMgmNVim1LddAqLvhoZ5QlmhsjirJNwJ0oLoQP
-	 rT2F12Z36aSwzZdhvW84uM4fDQmpyxMpnfPYxr5iY1WgFFopnDir7oSA3iwsIC9zrnm9w
-	 tLBL/wEv14Q9ugudHJjVEtppJHz69YXl32h4o9wECQV7QiGRDBu4osUdMlcXPFYb8ZVvN
-	 Es7sHjXJscfew1RdwcBXY8OXBYfuw+FOW67m1MZvE3918MhQDYSQZpmJ28h0wwY24wdYd
-	 2O3Iw94MRjxQIoQaRPntDrX3caemwfytqDVOavAtCt/mR7ARFsl8bDiIKz4NMOQofAA==
+	bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=;
+	b=Bc9tuLqcW9nB57PA6/RJVkRK18cYYuEwWlLL+aN8aua8COt8TufPC+CrtJ4/jVvLD7Lu
+	 tv+uzjb/yeDDkPC3arBO7HIIvLXuzZU9yZMVgd+MD8Qu2YKDlsHaiiIrcLTlYWNENw6JK
+	 lQg8CiMXghk9AahQPJEnguLa6bBWJcysGkBiHdpzDR0gI7MzSWQakQia6PShrJRiyi3HB
+	 5BASUvDrQ9I1YdNdFLPQ4ERccbkqZPpmu9awLJ8QdZmWl0k9xbF1ZgT0P3v3kgrU3cZMo
+	 /8ADO7S8C4E5GulN4Vq2Ugicr1nZGsN3rJEMDFaABwAtIucK75AAY2AfFvnzEZBhzCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FArYCddc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfQovIr0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEA560BE4DA;
-	Mon, 21 Dec 2026 17:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498F3615692F;
+	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FArYCddc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E781F000DA;
-	Mon, 21 Dec 2026 17:40:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfQovIr0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DCD1F000D9;
+	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874855;
-	bh=hnbCQrn0HBHgVv5nUjYXY8GLPuTAtLGG3Yq8NDB+6Bs=;
+	s=k20260515; t=1797874860;
+	bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FArYCddcY9S/DiqCOg+w7QzptaYrlMfCXoluIR1q80+mAfNQnSz+SdqPDxQxRbN04
-	 /go89/jkEXA9O3GB0ePvrQdpECaqpSEHEw3VjPB+K47bZ3LIRmrB3yESBfaS4Fwuq7
-	 0bbHEv+fKLNXZqxsZM2hFZNvat/pt0661AKQLOxPZHg1K1UWhFoRSy6y6jkoo8SiNd
-	 07h3U5hJFLdjVQ8dudj1mhRjcInWIRnmQzK8awHnxgp5cBJo7Rp7P7URUZaBreXYzJ
-	 8LixfV4pkFqvuVu0RHzEEJ3IWRpjudSYsjO2C/SAOW4sHeUpZfh3w8ZxBoBynR4RmQ
-	 WTOrPxKOZYdKA==
+	b=SfQovIr04sJ0eKxQOF1MWdhhVoeF9PH6wAjSlQA+KO9/YH0rhkm9nY6shsLGa6O2z
+	 kcyzEDBLdiLvHlt9Dc31fMq0pkjTnmsjpBnZJ3DdC6A7zETEGM7TXABX9y5iskpf5n
+	 4A50cETKDY2hoANFNVMe8lnybcAbYMjT3174t4BYBEVDWgTypwUVE+dVT3JInHgcRe
+	 Skds7Q8FG818bRxNhZrXeAFQGSBUwAWm4WzCtEx0GW5ObDBkZPkN/VsDsJAYbao8uw
+	 BlYIyi7i1tnEPb6vJYND9/5QvUcyAbWOoYi/vs7aSAE91zBBzpfP2yiIJ8DJqarJsb
+	 Ij+wSJR62ZAbg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Avraham Stern <avraham.stern@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Chuan Liu <chuan.liu@amlogic.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	khilman@baylibre.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: config TLC only after attaching station to a link
-Date: Mon, 21 Dec 2026 12:03:35 -0500
-Message-ID: <20261221171316.1184659-900-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] soc: amlogic: clk-measure: Support more measurement channels
+Date: Mon, 21 Dec 2026 12:03:38 -0500
+Message-ID: <20261221171316.1184659-903-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,300 +71,232 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Avraham Stern <avraham.stern@intel.com>
+From: Chuan Liu <chuan.liu@amlogic.com>
 
-[ Upstream commit 0a0e3d4923e03f0acb058b8839835f316265c09d ]
+[ Upstream commit abb63af22300c59e0e8dca322c21ed186ba7e51f ]
 
-When a NAN link is activated, the TLC config command was sent for all
-the NAN stations. The TLC config was sent on all phys used by NAN.
-However, when a new NAN channel is added when there is already a NAN
-station (e.g. during schedule update), the station is not yet
-attached to the link of this phy (until the new schedule is
-applied by firmware). Sending a TLC command for the station on the
-new phy at this stage results in an assert because in firmware the
-station is not yet attached with the phy of this channel.
-Fix it by sending the TLC command only after configuring the station
-for the new phy.
+On S4 and C3, as well as later SoCs, the clk-measure IP expands the
+number of supported measurement channels from 128 to 256. Accordingly,
+the MSR_CLK_SRC field in the register is extended from 7 bits to 8 bits.
 
-Signed-off-by: Avraham Stern <avraham.stern@intel.com>
-Link: https://patch.msgid.link/20260921233730.24cefdd72e7d.Ib32c29716c805531f881c61d13931f5b3d7084a9@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+To support both the old and new implementations, the driver now
+uniformly defines the valid MSR_CLK_SRC field as bits[27:20].
+
+For SoCs where MSR_CLK_SRC is only 7 bits wide, the driver never sets
+bit27, and on those SoCs bit27 is read-only. Therefore, using
+bits[27:20] as the unified field definition does not introduce any
+behavioral change or compatibility issue for existing SoCs.
+
+Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20260920-more-socs-to-support-clk_measure-v2-3-224382a429e8@amlogic.com
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "wifi: iwlwifi: mld: config TLC only after attaching station to
-a link" go to the local v7.3.6 tree?
+The change looks like hardware enablement, but in this tree it is a
+correctness fix. The C3, S4 and T7 measurement tables already list 231
+channels with IDs 128–223. The 7-bit `MSR_CLK_SRC` field cuts each of
+those IDs down to `id & 0x7f`. So every one of those entries measures a
+different clock (channel `id - 128`) and debugfs shows that rate under
+the wrong clock's name. The fix is one line and changes nothing on older
+SoCs.
 
-**Short answer: yes.** It is a 5-line-added, 13-line-removed fix in one
-file. It stops the iwlwifi firmware from asserting, which forces a
-device restart, when a NAN schedule update adds a channel while a NAN
-data peer exists. The code it fixes has been in the tree since v7.2-rc1,
-and the patch applies cleanly to v7.3.6.
+## Phase 1: Commit message forensics
+- **1.1 Record:** Subsystem `soc: amlogic: clk-measure`. Verb:
+  "Support". Stated intent: widen `MSR_CLK_SRC` from bits [26:20] to
+  [27:20] for SoCs with 256 channels.
+- **1.2 Record:** Tags:
+  - Signed-off-by: Chuan Liu (Amlogic).
+  - Reviewed-by and Signed-off-by: Neil Armstrong, the Amlogic SoC
+    maintainer.
+  - Link to the v2 series, patch 3/12.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Record:** On S4, C3 and later SoCs the IP has 256 channels, so
+  the source field is 8 bits. The message says bit 27 is read-only on
+  the older SoCs and the driver never sets it there, so it claims no
+  behaviour change for them. It does not mention that the tables already
+  in the tree use IDs ≥128.
+- **1.4 Record:** This is a hidden fix. The commit reads as enablement,
+  but in this tree the >127 channel IDs are already in the tables and
+  get programmed wrongly (Phase 2).
 
-## Phase 1: Commit message
-
-- **Step 1.1 Record:** Subsystem is `wifi: iwlwifi: mld:` (the Intel Wi-
-  Fi driver, newer firmware API). The verb is "config … only after",
-  which is an ordering fix. The stated intent is to send the rate-
-  control (TLC) config for a NAN station only after the firmware has
-  attached that station to the new link/PHY.
-- **Step 1.2 Record:**
-  - Author: Avraham Stern (Intel). Signed-off-by Miri Korenblit, the
-    iwlwifi maintainer in MAINTAINERS.
-  - Link: patch.msgid.link/20260921233730.24cefdd72e7d…
-  - There are no Fixes:, Reported-by:, Tested-by: or Reviewed-by: tags,
-    and no Cc: stable.
-- **Step 1.3 Record:**
-  - When a NAN link is activated, TLC config was sent for every NAN
-    data-path (NDI) peer, on every NAN PHY.
-  - If a new NAN channel is added while a NAN station already exists
-    (for example during a schedule update), the station is not yet
-    attached to the new link in the firmware.
-  - The TLC command then makes the firmware assert.
-  - The symptom is a firmware crash followed by device recovery. No
-    kernel version is named.
-- **Step 1.4 Record:** This is an open bug fix. The message names the
-  firmware assert explicitly.
-
-## Phase 2: The diff
-
-- **Step 2.1 Record:** One file, `mld/nan.c`, +5/−13.
-  - `iwl_mld_nan_link_set_active()` loses the TLC loop and a stale TODO
-    comment.
-  - `iwl_mld_nan_vif_cfg_changed()` gains a conditional
-    `iwl_mld_config_tlc()` call.
-  - Scope: a surgical change in one file.
-- **Step 2.2 Record:**
-  - **Before:** in `set_active(true)`, which runs right after
-    `iwl_mld_nan_link_add()` and before the station update, TLC config
-    was sent for every NDI peer.
-  - **After:** TLC config is sent inside the existing `for_each_station`
-    loop, right after `iwl_mld_add_modify_sta_cmd()`. That call updates
-    the station's `link_mask` to include the new link. It is gated on
-    `added_links`, which is the same condition as before.
-- **Step 2.3 Record:** This is a logic/ordering bug against the firmware
-  protocol.
-  - `iwl_mld_get_nan_link_mask()` in `sta.c` builds the station's link
-    mask from all valid NAN links. `_iwl_mld_config_tlc_nan` in `tlc.c`
-    walks the same valid links that have a chanctx.
-  - So before the fix, TLC went out for the new link's PHY before
-    STA_CONFIG had attached the station to that link. That is exactly
-    the firmware assert the commit describes.
-- **Step 2.4 Record:** The fix is obviously correct.
-  - It only reorders an existing call to after the station is attached.
-  - The removed links already have `fw_id` set to invalid at that point,
-    so `for_each_mld_nan_valid_link` skips them.
-  - It adds no new locking and no new APIs, and only NAN code paths are
-    affected. Regression risk is very low.
+## Phase 2: Diff analysis
+- **2.1 Record:** One file, +1/−1, a macro change at
+  `drivers/soc/amlogic/meson-clk-measure.c:23`. Surgical.
+- **2.2 Record:** `meson_measure_id()` programs the source with
+  `regmap_update_bits(..., MSR_CLK_SRC, FIELD_PREP(MSR_CLK_SRC, id))`
+  (lines 1063-1064).
+  - Before: for IDs ≥128, `__FIELD_PREP` does `(val << shift) & mask`,
+    which silently drops bit 7. The compile-time check only applies to
+    constant values. The hardware then measures channel `id - 128`.
+  - After: the full 8-bit ID reaches the register.
+- **2.3 Record:** Category (g), logic/correctness: wrong field width, so
+  the wrong hardware measurement source is selected.
+- **2.4 Record:** Obviously correct. The register is written to 0 just
+  before, and the IDs in the older-SoC tables are ≤127, so bit 27 is
+  always written as 0 there. Regression risk is essentially nil.
 
 ## Phase 3: Git history
-
-- **Step 3.1 Record:** `git blame` shows the TLC loop in `set_active`
-  came from bc2f28ead224 ("add TLC support for NAN stations"), which
-  landed in v7.2-rc1 (`describe --contains`: `v7.2-rc1~143^2~…`). The
-  link management (ef9d9c1c1609) and NAN interface support
-  (6e373b916a60) also landed in v7.2-rc1.
-- **Step 3.2 Record:** There is no Fixes: tag. The effective culprit is
-  bc2f28ead224, which is in this tree.
-- **Step 3.3 Record:** In linux-next, the later commits to `nan.c` are
-  c4286559de5a ("don't use bss_conf in NAN") and 1fd7d9295494 ("remove
-  NAN keys…"). Neither touches these hunks and neither is a
-  prerequisite. The fix stands alone.
-- **Step 3.4 Record:** The author is a regular iwlwifi contributor,
-  including 6f55c4f3ca2b (deferred NAN schedule). The patch was applied
-  by the iwlwifi maintainer.
-- **Step 3.5 Record:** There are no dependencies. `git apply --check`
-  passes on v7.3.6.
+- **3.1 Record:** The 7-bit mask dates from the driver's introduction
+  (2b45ebef39a2c). It only became a bug when tables with IDs >127 were
+  added:
+  - C3 (57c1da85160fd) and S4 (0acf15d0a9e52) arrived in v6.16.
+  - A1 and T7 (8bfdc0393b3f3) arrived in v7.3.
+- **3.2 Record:** No Fixes: tag. The effective culprits are the C3, S4
+  and T7 table commits above, and all of them are in this tree.
+- **3.3 Record:** In mainline it is followed by 8c6e2215b7ce7 (align
+  compatibles), 5508eab53e4b7 (A5/A4/S7/S7D/S6/A9 tables) and
+  a848d72aab71e (memory optimisation). Those are features or cleanups
+  and are not needed. This patch stands alone.
+- **3.4 Record:** The author is an Amlogic engineer and a regular
+  contributor to Amlogic clock code. The fix was reviewed and applied by
+  the subsystem maintainer.
+- **3.5 Record:** No prerequisites. `git apply --check` of the upstream
+  patch (abb63af22300c) on v7.3.6 succeeds.
 
 ## Phase 4: Mailing list
-
-- **Step 4.1 Record:** `b4 dig -a` finds only v1. It is patch 03/15 of
-  "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates - 2026-09-21". The
-  saved thread has 16 messages: the cover letter plus 15 patches, with
-  no replies, no NAKs and no stable nomination.
-- **Step 4.2 Record:** The series was sent by the maintainer, Miri
-  Korenblit, to the iwlwifi-next tree.
-- **Step 4.3 Record:** There is no external bug report. Intel found the
-  assert internally.
-- **Step 4.4 Record:** The other patches in the series are unrelated.
-  This one is independent.
-- **Step 4.5 Record:** The `lei` lore search returned nothing. Stable-
-  list history is unverified.
+- **4.1 Record:** `b4 dig -a` finds v1 (2026-09-11, 10 patches) and v2
+  (2026-09-20, 12 patches). The applied version is v2 3/12.
+  - I read the saved thread. The only reply touching this patch is the
+    maintainer's "applied" mail of 2026-10-02.
+  - No objections or NAKs. The only mention of stable is the generic
+    text in the b4 "applied" mail.
+- **4.2 Record:** It went to Neil Armstrong, Kevin Hilman, Jerome Brunet
+  and Martin Blumenstingl, plus the linux-amlogic, linux-arm-kernel and
+  devicetree lists.
+- **4.3 Record:** No bug report or Reported-by.
+- **4.4 Record:** The rest of the series adds new SoC tables, DT nodes
+  and bindings, which are not stable material. This patch does not
+  depend on any of them.
+- **4.5 Record:** I did not search the lore stable list separately. The
+  saved thread shows no stable request.
 
 ## Phase 5: Code semantics
+- **5.1 Record:** The affected path is `meson_measure_id()`, through the
+  `MSR_CLK_SRC` macro.
+- **5.2 Record:** Call chain: `meson_measure_best_id()` ←
+  `clk_msr_show()` (per-clock debugfs file) and `clk_msr_summary_show()`
+  (summary file).
+- **5.3 Record:** The callees are regmap writes, polls and reads under
+  `measure_lock`.
+- **5.4 Record:** It is reached by reading the debugfs files on C3, S4
+  or T7 boards, which needs root and debugfs.
+- **5.5 Record:** I counted the per-table maximum IDs in this tree:
 
-- **Step 5.1 Record:** The functions involved are
-  `iwl_mld_nan_link_set_active`, `iwl_mld_nan_vif_cfg_changed` and
-  `iwl_mld_config_tlc`.
-- **Step 5.2 Record:** `iwl_mld_nan_vif_cfg_changed` runs when mac80211
-  reports `BSS_CHANGED_NAN_LOCAL_SCHED`, which happens when userspace
-  changes the NAN local schedule. `set_active(true)` is called from it
-  for every newly added link.
-- **Step 5.3 Record:** `iwl_mld_config_tlc` leads to
-  `_iwl_mld_config_tlc_nan`, which sends TLC_MNG_CONFIG once per valid
-  NAN link chanctx.
-- **Step 5.4 Record:** The bug is reachable from userspace through NAN
-  schedule configuration on hardware with firmware that supports NAN.
-  `iwl_mld_nan_supported()` checks the firmware capability TLVs and
-  command versions.
-- **Step 5.5 Record:** The only other `iwl_mld_config_tlc` call in
-  `nan.c` (around line 952) is a different path, which the patch leaves
-  alone.
+| Table | Max ID | Entries with ID ≥128 |
+|---|---|---|
+| C3 | 203 | 72 |
+| S4 | 223 | 75 |
+| T7 | 222 | 84 |
+| m8, gx, axg, g12a, sm1, a1 | 127 or less | 0 |
 
-## Phase 6: The local tree
-
-- **Step 6.1 Record:** The local tree is v7.3.6. The exact buggy code is
-  at `drivers/net/wireless/intel/iwlwifi/mld/nan.c:585-592`.
-- **Step 6.2 Record:** It applies cleanly.
-- **Step 6.3 Record:** Since v7.3 the only iwlwifi/mld change in this
-  tree is 13107a8c842e ("include VI packets in low latency detection"),
-  which is unrelated. No other fix for this bug is present.
+## Phase 6: This tree (v7.3.6)
+- **6.1 Record:** The bug is present. The C3, S4 and T7 tables with high
+  IDs exist and the mask is still `GENMASK(26, 20)`. It has been there
+  since v6.16 for C3/S4 and since v7.3 for T7.
+- **6.2 Record:** Applies cleanly.
+- **6.3 Record:** No other fix for this is in the tree.
 
 ## Phase 7: Subsystem
-
-- **Step 7.1 Record:** This is a wireless driver, IMPORTANT tier. Intel
-  Wi-Fi is very common, but the NAN data path is a new, niche feature.
-- **Step 7.2 Record:** NAN support in iwlwifi/mld is under very active
-  development.
+- **7.1 Record:** Amlogic SoC debug driver. Peripheral, ARM64 boards
+  only.
+- **7.2 Record:** Moderately active; new SoC tables are added each
+  cycle.
 
 ## Phase 8: Impact and risk
-
-- **Step 8.1 Record:** Only iwlwifi/mld users who run NAN with NAN data
-  peers, on firmware that advertises NAN, are affected.
-- **Step 8.2 Record:**
-  - **Trigger:** a NAN schedule update that adds a channel while an NDI
-    peer exists. That is a normal operation, not an error path.
-  - **Who can trigger it:** it needs NAN control privileges in
-    userspace.
-- **Step 8.3 Record:** The firmware asserts, which forces a firmware
-  dump and NIC restart and drops every Wi-Fi connection on the device.
-  Severity is MEDIUM-HIGH, a device-level crash.
-- **Step 8.4 Record:** The benefit is moderate, and the risk is very low
-  because the change only reorders a call on the NAN path. The trade-off
-  favours backporting.
+- **8.1 Record:** Affects users of C3, S4 and T7 boards who use clk-
+  measure.
+- **8.2 Record:** Triggered every time a channel ≥128 is read through
+  debugfs. Deterministic, root only.
+- **8.3 Record:** About a third of the channels on these three SoCs show
+  another clock's frequency under the wrong name. This misleads anyone
+  debugging the clock tree, which is the tool's whole purpose. No crash
+  or corruption. Severity: LOW–MEDIUM.
+- **8.4 Record:** The benefit is moderate: the tool works correctly on
+  SoCs this tree already claims to support. The risk is near zero: a
+  one-line mask change, and older SoCs never use bit 27.
 
 ## Phase 9: Synthesis
-
-**Step 9.1 Record:**
 - **For:**
-  - It fixes a firmware assert in a normal operation.
-  - The buggy code is in v7.3.6.
-  - It is tiny and self-contained, applies cleanly, and went in through
-    the maintainer.
+  - Real, deterministic bug in this tree: the wrong hardware source is
+    programmed for 231 listed channels.
+  - One-line, obviously correct fix, reviewed by the maintainer.
+  - Applies cleanly, no dependencies, no new API.
 - **Against:**
-  - NAN data is a new and niche feature.
-  - It was sent to -next rather than -fixes.
-  - Nobody has tested it on stable.
-- **Unresolved:**
-  - How many shipping firmware builds actually enable NAN.
-  - Whether anyone discussed it on the stable list.
+  - Debugfs-only diagnostic impact.
+  - Worded as enablement.
+  - No user report.
+- **Unresolved:** I could not check the hardware myself, so the claim
+  that bit 27 is the source MSB on C3, S4 and T7 rests on the Amlogic
+  author and the maintainer's review.
 
-**Step 9.2 Record:** Stable rules checklist.
+Stable rules checklist:
+1. Obviously correct: PASS.
+2. Real bug: PASS. Wrong channels are measured in this tree.
+3. Important: borderline FAIL to weak PASS. It is wrong diagnostic
+   output, not a crash.
+4. Small: PASS (+1/−1).
+5. No new features or APIs: PASS. In this tree it only makes channels
+   already in the tables work.
+6. Applies: PASS.
 
-| # | Rule | Result | Evidence |
-|---|------|--------|----------|
-| 1 | Obviously correct | PASS | The order now matches what the firmware
-requires |
-| 2 | Real bug | PASS | The firmware asserts, per the author |
-| 3 | Important | PASS | Firmware crash and device restart |
-| 4 | Small | PASS | +5/−13 in one file |
-| 5 | No features | PASS | No new code paths |
-| 6 | Applies to the local tree | PASS | `git apply --check` is clean |
-
-**Step 9.3 Record:** No exception category applies. It is a plain bug
-fix.
-
-**Step 9.4 Record:** This is a fix for a firmware assert in a code path
-that ships in this tree, with very low risk. The verdict is YES.
+- **9.3 Record:** Close to the hardware-workaround category: it corrects
+  how existing hardware is programmed.
+- **9.4 Record:** The impact is minor, but it is a real, deterministic
+  defect in code this tree ships. At one line with essentially no risk,
+  the trade-off favours taking it.
 
 ## Verification
-
-- [Phase 1] Read the upstream commit 0a0e3d4923e0 in linux-next/master.
-  Tags are only author/maintainer SoBs and a Link:.
-- [Phase 2] Read the local `nan.c:573-610` and `:670-880`. The diff
-  context matches exactly.
-- [Phase 2] Read `tlc.c:640-720`. NAN TLC walks all valid NAN links that
-  have a chanctx.
-- [Phase 2] Read `sta.c:448-502`. The NAN station `link_mask` is built
-  from valid NAN links and is only updated by
-  `iwl_mld_add_modify_sta_cmd`.
-- [Phase 3] `git blame`: the TLC loop comes from bc2f28ead224, which
-  `describe --contains` places in v7.2-rc1.
-- [Phase 3] `git log 0a0e3d4923e0..linux-next/master -- nan.c tlc.c`: no
-  follow-up fix references this commit.
-- [Phase 3] `merge-base --is-ancestor`: the fix is not in HEAD.
-- [Phase 4] `b4 dig -a`: v1 only, patch 03/15 of the iwlwifi-next
-  series.
-- [Phase 4] `b4 dig -m`: 16 messages, no replies.
-- [Phase 5] `mac80211.c:371`: NAN is enabled only when
-  `iwl_mld_nan_supported()` (`nan.c:19`) finds the firmware
-  capabilities.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] `git apply --check` succeeds.
-- [Phase 6] `git log v7.3..HEAD -- mld/` shows one unrelated change.
-- [Phase 7] MAINTAINERS lists Miri Korenblit as iwlwifi maintainer.
-- UNVERIFIED: the lore/stable search (`lei q`) returned nothing.
-- UNVERIFIED: whether public linux-firmware releases enable NAN, which
-  decides how many users are exposed.
-- UNVERIFIED: the firmware-assert symptom rests on the author's
-  description. I did not reproduce it.
+- [Phase 1] Parsed tags. Only Neil Armstrong's Reviewed-by and the Link:
+  are present. No Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Read `meson_measure_id()` (lines 1044-1091). The source ID
+  is programmed through `FIELD_PREP(MSR_CLK_SRC, id)`.
+- [Phase 2] Read `include/linux/bitfield.h:89-93,135-139`.
+  `__FIELD_PREP` masks the value at runtime, and the value check is
+  compile-time only, so it truncates silently.
+- [Phase 3] `git log` on the file: C3 (57c1da85160fd) and S4
+  (0acf15d0a9e52) are in v6.16, A1/T7 (8bfdc0393b3f3) is in v7.3, and
+  all are in HEAD.
+- [Phase 3] Mainline commit abb63af22300c is +1/−1. The series siblings
+  8c6e2215b7ce7, 5508eab53e4b7 and a848d72aab71e are not needed.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
+  succeeded.
+- [Phase 4] `b4 dig -a` found v1 (10 patches) and v2 (12 patches); the
+  applied version is v2 3/12.
+- [Phase 4] `b4 dig -m` thread: no objections. The maintainer's
+  "applied" mail is dated 2026-10-02; the only stable text in it is b4
+  boilerplate.
+- [Phase 5] awk over the tables: C3 has 72 IDs ≥128 (max 203), S4 has 75
+  (max 223), T7 has 84 (max 222). m8, gx, axg, g12a, sm1 and a1 all max
+  out at 127 or below.
+- [Phase 6] `git describe` gives v7.3.6, and `MSR_CLK_SRC` is still
+  `GENMASK(26, 20)` at line 23.
+- UNVERIFIED: the hardware register layout (bit 27 being the source MSB
+  on C3, S4 and T7, and read-only on older SoCs). This relies on the
+  Amlogic author's statement.
+- UNVERIFIED: no separate search of the lore stable list.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mld/nan.c | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ drivers/soc/amlogic/meson-clk-measure.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-index dbe7a54a38b71..8853fcb2b4ecd 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-@@ -576,21 +576,11 @@ static int iwl_mld_nan_link_set_active(struct iwl_mld *mld,
- 				       bool active)
- {
- 	struct iwl_link_config_cmd cmd;
--	struct ieee80211_sta *sta;
- 	int ret;
+diff --git a/drivers/soc/amlogic/meson-clk-measure.c b/drivers/soc/amlogic/meson-clk-measure.c
+index 8a1a9fed0e744..0d4ba2555d175 100644
+--- a/drivers/soc/amlogic/meson-clk-measure.c
++++ b/drivers/soc/amlogic/meson-clk-measure.c
+@@ -20,7 +20,7 @@ static DEFINE_MUTEX(measure_lock);
+ #define MSR_CONT		BIT(17) /* continuous measurement */
+ #define MSR_INTR		BIT(18) /* interrupts */
+ #define MSR_RUN			BIT(19)
+-#define MSR_CLK_SRC		GENMASK(26, 20)
++#define MSR_CLK_SRC		GENMASK(27, 20)
+ #define MSR_BUSY		BIT(31)
  
- 	if (nan_link->active == active)
- 		return 0;
- 
--	if (active) {
--		for_each_station(sta, mld->hw) {
--			struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
--
--			if (mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
--				iwl_mld_config_tlc(mld, mld_sta->vif, sta);
--		}
--	}
--
- 	nan_link->active = active;
- 
- 	iwl_mld_nan_link_prep_cmd(mld, nan_link, &cmd,
-@@ -602,10 +592,8 @@ static int iwl_mld_nan_link_set_active(struct iwl_mld *mld,
- 		return ret;
- 	}
- 
--	if (!active) {
-+	if (!active)
- 		nan_link->chanctx = NULL;
--		/* TODO: when FW is ready, Update phy in TLC to invalid after */
--	}
- 
- 	return 0;
- }
-@@ -847,6 +835,10 @@ void iwl_mld_nan_vif_cfg_changed(struct iwl_mld *mld,
- 			if (mld_sta->sta_type == STATION_TYPE_NAN_PEER_NMI ||
- 			    mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
- 				iwl_mld_add_modify_sta_cmd(mld, &sta->deflink);
-+
-+			if (added_links &&
-+			    mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
-+				iwl_mld_config_tlc(mld, mld_sta->vif, sta);
- 		}
- 
- 		/*
+ #define MSR_VAL_MASK		GENMASK(15, 0)
 -- 
 2.53.0
 
