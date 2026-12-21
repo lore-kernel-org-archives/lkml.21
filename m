@@ -1,62 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874555;
-	b=T3SaWbv0KzN9yGj+8LI1u42tvGnenyWBC2FtGGDmwwRuutWdF9ca96CW23cujZ5Z8CjU
-	 56AzA1sUeIGmDuPUuoBQ2WwxsYUQU97sivNOtluDWP/7/jWioQbRmnexLP3502sCgrKYa
-	 CayNHLPVhestApNEoRhozsCUd1kNRbjPhwmp/kwLe5tOAVQjUup+8F+9mJ0ORombw0scM
-	 AktIs03UV1woRJY+EYG0mjB3JQ3hnbUS4hXMUu08ShyzXyf6e4wmjJCaLDWfurlvkNQbW
-	 fLQsDt5UIiSxpBjEq8Y+n8U2cO3tCx38S9H5teuvPcw66DcbxZZRTbuH8ij/AMI/bfQ==
+	t=1797874556;
+	b=Y2wfSWOHkrIoZh3FNll+mC+A9qxHzrzy8ZsrdmQeeXYA3IruUKGJDw821GlSa+sGRdHv
+	 4LKdtH2EFnPxDPpJGyTFGxRdi33hhK21t8cYCZJHEGn8kVkYG4JS/D2SkDKXFi9w+Gzkw
+	 +b8mJ/ILO2J2f5RNjYo3aEFbsmuM1RqHWqOH3bGbdFaLjOwjfH52EBwdsn2Cf1/HL0CHT
+	 CYD68MN/FqgJft1brSB+nf1pZGLDGEk0b+BBDZD7ql/M5RgL67y58hTjqdj5M8xo9g43C
+	 Ith89/sfzImQ/Z3rj23MBYGfoSd9jhyI78MpEpbcLvPMpPFD9pey9VHoFrLmb4YnDsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874555;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=koHGyOL5U//wG7HFg+73pfjDhyqwoBUw5Vn0dlDTCZQ=;
-	b=RPTLnJfRsqKwMh9oGfiKAjcjhrki10h4jHbkBcx/3nC1xEdbgNdRsOS4TFdBxW2V1CkQ
-	 9G0iQT+2Bsb69Svz/GZngONtgTuew6vsXsvyYOq7niShLFhkwqLFImQF6wV9DYa+YXjWD
-	 f/e1L0JKByKm+issbyolke4KI06wgZOxqlDeE9JgcAKZunDCFZxguIQKrZH35UL31Qb2C
-	 s3ZiorB4r7gGieZFQcWshbssvlWVxVgJYSzQzROvt+pLlKxUjjyAH/6e+moVTbAPalmlu
-	 z46dTkOx5TvokNpgLPAmOLBoLkG5ynaNQiqyN2pJqzfKLmR1Oxp2MqXooNbQpJCdWoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874556;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
+	b=f7H7RMKfaQ+3c8xlSKgxjSOWV1XNUMcbbyMrolDjqO2TjxGe+jKpnC/ii/08UV9GcC09
+	 oy+8wmdiaSL0O7haHLcu8KfCHmaNIcG0UoSDOt7yNuiIOrzaBVow/VXegSuIx3k3J5Uev
+	 Bwdi95zHPB6EzP5Z2HucTqQFCSmwnhSMB/VfAeYJC+A9KlbUy1RdJCq/pY0Ev3+Ka9HK9
+	 gomY2j6x4MP3rBc8wFs/TAvcAMtxgomjTnzdOFZ2gtVKSrGU72DFbdUvYRoBvv5hZCG30
+	 F01lthI5LnQllgZ5kUM8vBZAbSg8ddA+7udu7FUITvp6JBbGPavlMjXFplI4HIdPr6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsczy6FQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BEKniP/U";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90486606A624;
-	Mon, 21 Dec 2026 17:35:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF7361292E2
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAF7361292E2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsczy6FQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439201F000D9;
-	Mon, 21 Dec 2026 17:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874555;
-	bh=koHGyOL5U//wG7HFg+73pfjDhyqwoBUw5Vn0dlDTCZQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gsczy6FQPf2SVpCJZaGQAqYl8mYlxWP/L2iTcIYZ81zRZkDQdl/kQHgjVjj6vYUlj
-	 XeqZqwKLBd7+NbHGGFXxPY1ac7dy+Xloaq6mAawzm8X90X5ERx9YZXP1NwcmegBqCR
-	 pcP5wBfchv5ZtOoQuBlLJ3eIh4dYH1A9t3/g38yLNOBjO8JDJ8OfwgJPV/BohkmEP+
-	 NkRdcIil9G6Q75mpGcf0OJqy0aJYkEQYKhGLYYVruIMfTkmm7MkyHTnKvLpy06kKfR
-	 /+g9bIbKzloIMfs71aimLONeRi6gp6oCiC4SAahqxTLZs51pMZ5TkCP30cDEsq1fHZ
-	 4xlZywPfihkVw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Yicong Yang <yang.yicong@picoheart.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	ilpo.jarvinen@linux.intel.com,
-	jirislaby@kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] serial: 8250_dw: Prefer SRBR in bogus RX timeout workaround if available
-Date: Mon, 21 Dec 2026 12:00:48 -0500
-Message-ID: <20261221171316.1184659-733-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BEKniP/U;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQRxe624128
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=; b=BEKniP/Uaf0yutfK
+	qW78ub4cdmI9kEjzoBaLbqVj6ESxU2Q3bW2fRTjLPSmLI/SNevLaBfnBTC0PO9CS
+	myAEcl9ot/YMl20IHKibrFS67sbbomadn3IwmO9OeMHu4gbYYr+wE+RsXtHV/DZ2
+	34JqCAHNVMdlu9SULFC+fnV+u7w2QRBjop5MrSulMuHFlcVmy+x8RaLIvopdnCPN
+	fzf9XzdMVl/WkA1qE3B52evdLnHJ+TydVFFmui8HScvV571+DoiLmYMB8B2gCNFq
+	dlD0Q5aXGaIi/rZ0lzKCZ3jsujirFJ8TJ0dtmOmb7Iw0E5PlyEx4llxsPiYjy1LA
+	6hX2mg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy2ajaj7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:35:53 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b92ffca1d0so3882274a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:35:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797874553; x=1798479353; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
+        b=EV0B8DkLi2Lnx37KkHJMjOGuRrO3FV7XuTOqtjo1gzewEFfoRSCMpoEy5T/9Lmm9Q+
+         S+935rF7w4Gg8V3nk/H120rv/nfP/R9Czcof9g6jHTeZAD8iy8OpXykdnRm02AYNcXtL
+         wsEfEuMsmsd5rJsA+w0I6/5iep5q61wgtkJUz9OD3eWP4QDUfg+4tvvFue1STZUvKTrx
+         wysDiYEO+ZVVHUzDB6OfG17t031QO+R3eE+u0FMyK7teQZltnDdDmk2dcTJOXksLork1
+         1erv3PXKFqRngfQAMXSzhMDPvDNrwbeB2OOo7xvLa8wPooysMsO/09QKdacemgdDnseU
+         wxsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874553; x=1798479353;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
+        b=py1TEmpXxMSitgFKDnVPK7yGX+WtV1FOQ5hZdZEk1KkP8scgd2rM+C5DXRQo9fEnIH
+         JuEYO5PBg158zqFDNdnZCs4Td5cKTMQkgmCddZYq101SngDd7MPu8oEPihPavOU3l7ym
+         JutUDn3OopJDyaa3UDSDzg9fkv0UlrlO14crrJmnEesw1xEXtmhbuKfx4PY3DaJLcfR3
+         vkK8bjb8DDocJk3yVzYyp6bZHKcTtZAUc9SLSJgWmv8FvaG9jfWyU6LW9S5WZN6Eq9En
+         Gnj60rnOxDsGOzMTKvklP1HgDnRdPqtYcqL1IATtfxicAIAfTdHx2ZQ+8vcoh/EVwOPe
+         jy+Q==
+X-Forwarded-Encrypted: i=1; AL+hErH/VS4imMdG5MwaQ5UcO2skM1TE5vf/mL569S61Oo+bdGM+tXy0YLCN9YpHXcoiluuwrRuJFPf6raa8FTc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhd/cgrmnWLY2UuYk51HT1EqKV2VWIQy/QpjaTeng5a/1dm6y2
+	MOF5fRJfyHCoxAiRo7b0Gfp4Qq2p/3pi3DMjTtTqW5Mfa0xBzHntgYaFBeX6ejffz+VCGUByPB9
+	/JRU+3Vng40weooUPvj1e9uzsyHlSRxcTRn1hRl/SpqjcxLvi4qUWqkU9WeCROGLWct0j7NhPmE
+	s=
+X-Gm-Gg: AZFdTZdN84zyZJjRcWpbM2J+kvhmiV+Ti45+4avIpfmadN+g1XRufq7XRPFSnUQtPnG
+	4BmTNs/G0aGxymrBuBMOSo3A3Cfuuth7G6/g7pujFd/O7UR9IrE4o0Q1nn+GXJNigYgoAUui9TD
+	cbNZ6Z/oReC5kKtM3P7zvIze0N7NVqtLiIsW24vHEcxiJQg/Wm8aUfKzz2WSdjFv8mIW0ELU8Mk
+	I81s+6HTEeJH9HN9jkzH9YnUkYAPuO4muUDnyOJpnwEZBn1Qf5TXNBLzs6S0nvnzDg2bNhVJnXc
+	4iRPfqMQq5bnYd/b4IAkzULsfHJ1FD4N+fvh/fe3DY7XfVtb/a2RoS1Ix14+p9JvIzuXh9gBPZ2
+	Pnkajg1d3kkL1hxnxz2zhpB+xWfl1sFYJkX7Xl8tWX1s8ikvJvKi2w3NmBJOh7AaSPZ4+/RzEwC
+	u4bqunHsGpW2Enug==
+X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62235205ad.24.1797874552354;
+        Mon, 21 Dec 2026 09:35:52 -0800 (PST)
+X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62234915ad.24.1797874551701;
+        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
+Received: from [192.168.0.195] ([124.123.199.249])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51b5f8sm50448485ad.65.2026.12.21.09.35.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
+Message-ID: <356eec44-77b0-474f-ab70-56ac01c3ecec@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 23:05:44 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,427 +117,902 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] pwm: qcom: add Shikra PWM controller support
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com>
+ <20261116-pwm_qcom_shikra-v1-2-67ee4553adc5@oss.qualcomm.com>
+ <avxh7fQliDF_wCms@monoceros>
+Content-Language: en-US
+From: Taniya Das <taniya.das@oss.qualcomm.com>
+In-Reply-To: <avxh7fQliDF_wCms@monoceros>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX90O1Nx8ie64f
+ x4gYzmHU1biG9RnF4d4gljJwjGNmTmppmzd0BAdwEyB3PhD7ighWCwNUKS6nHzvynywF6eKAMpC
+ v1SgRqw6C//TCn/3p8eMgZfj8XiAPEE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX+nkADPNEsNGW
+ 5McaHcQ/oq1x9+gUcVJ4pjhWLl1N3LWjw4m3WKU0/kdA90bSvkIg/dO8mQuiogue9If6OY7qqs0
+ 4koHpwG7f5fSXKDjoWW1+8ENUL/IZNFqJ5peygzxpbpgZZpyZcisFgtNu5nbYTxTVLivAUYgWCP
+ PzIHl4vEKsfQT/YMWuJQn/LAdgYhNcPq8UL0kS+aiBBMczxG38BSGRLPOyv/Yi7MV1Cdm6Rdu9V
+ l67Z0177iKRbJNuXecgsrkefVuCUhcxyKCD0MZVYcOond7T6Wxsd5IyDNkTC7Cii3M9LNX5yX+z
+ 2bva/xkssRn6+t0a/sV098nzCMT+0gY0FYpuHBW+upHQrUT/15t5f4s/Hx9PNJ71qJiEhUgBR9Q
+ UCqWsf6mQVDRgqZk7EnhqqfwWlK7QHR6/YYmk9f4rFAQll0z1w9OWDZH1Z9wZoLFCO5C85ZCGtg
+ fk568RNjgfod6u0tihA==
+X-Authority-Analysis: v=2.4 cv=RLkmjIi+ c=1 sm=1 tr=0 ts=6b296379 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=/P2AzGli5I2Ihnb2EUehgg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=y9X9Ilh9IBI5kIyrxWEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-GUID: dA9cANmhUvx7gnP0Ls0YRTATmuBHHFP8
+X-Proofpoint-ORIG-GUID: dA9cANmhUvx7gnP0Ls0YRTATmuBHHFP8
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 phishscore=0 malwarescore=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-From: Yicong Yang <yang.yicong@picoheart.com>
 
-[ Upstream commit 7c08f3c4da9205fc64a9c99180f9cffc3e435f7f ]
 
-The DW uart could get into the cases where a bogus RX timeout
-interrupt is asserted but no available data. This could be
-workaround by doing a bogus read.
+On 11/17/2026 8:14 PM, Uwe Kleine-König wrote:
+> On Mon, Nov 16, 2026 at 12:29:49PM +0530, Taniya Das wrote:
+>> Add support for the Pulse Width Modulation (PWM) controller on Qualcomm
+>> Shikra SoCs.
+>>
+>> The controller has a shared output-enable register and up to ten frame
+>> blocks with independent configuration registers. Model each available
+>> frame from its DT child node, and retain the shared AHB and PWM core
+>> clocks while an output is active.
+>>
+>> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+>> ---
+>>  drivers/pwm/Kconfig    |  13 +
+>>  drivers/pwm/Makefile   |   1 +
+>>  drivers/pwm/pwm-qcom.c | 685 +++++++++++++++++++++++++++++++++++++++++++++++++
+>>  3 files changed, 699 insertions(+)
+>>
+>> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+>> index aacd800687e7c98b2272ddb01447356349425032..ae229e922521e97d88610887da5ccb0f7433fbd3 100644
+>> --- a/drivers/pwm/Kconfig
+>> +++ b/drivers/pwm/Kconfig
+>> @@ -566,6 +566,19 @@ config PWM_PXA
+>>  	  To compile this driver as a module, choose M here: the module
+>>  	  will be called pwm-pxa.
+>>  
+>> +config PWM_QCOM
+>> +	tristate "Qualcomm PWM support"
+>> +	depends on ARCH_QCOM || COMPILE_TEST
+>> +	depends on COMMON_CLK && HAS_IOMEM && OF
+>> +	select REGMAP_MMIO
+>> +	help
+>> +	  PWM framework driver for the PWM block found on Qualcomm SoCs,
+>> +	  which supports multiple PWM frames. Each frame can be
+>> +	  configured independently of the others.
+>> +
+>> +	  To compile this driver as a module, choose M here: the module will
+>> +	  be called pwm-qcom.
+>> +
+>>  config PWM_RASPBERRYPI_POE
+>>  	tristate "Raspberry Pi Firmware PoE Hat PWM support"
+>>  	# Make sure not 'y' when RASPBERRYPI_FIRMWARE is 'm'. This can only
+>> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+>> index 7e2c34cc4f6a955b04edcdd08721264d0d477f2e..a7e0095b573448cb643b19f4da2e6f02ada4bc39 100644
+>> --- a/drivers/pwm/Makefile
+>> +++ b/drivers/pwm/Makefile
+>> @@ -50,6 +50,7 @@ obj-$(CONFIG_PWM_NTXEC)		+= pwm-ntxec.o
+>>  obj-$(CONFIG_PWM_OMAP_DMTIMER)	+= pwm-omap-dmtimer.o
+>>  obj-$(CONFIG_PWM_PCA9685)	+= pwm-pca9685.o
+>>  obj-$(CONFIG_PWM_PXA)		+= pwm-pxa.o
+>> +obj-$(CONFIG_PWM_QCOM)		+= pwm-qcom.o
+>>  obj-$(CONFIG_PWM_RASPBERRYPI_POE)	+= pwm-raspberrypi-poe.o
+>>  obj-$(CONFIG_PWM_RENESAS_RCAR)	+= pwm-rcar.o
+>>  obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
+>> diff --git a/drivers/pwm/pwm-qcom.c b/drivers/pwm/pwm-qcom.c
+>> new file mode 100644
+>> index 0000000000000000000000000000000000000000..9b15cdcaa5c76a3f2a9d7871b4e12d52cf89610a
+>> --- /dev/null
+>> +++ b/drivers/pwm/pwm-qcom.c
+>> @@ -0,0 +1,685 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + *
+>> + */
+> 
+> Please describe the general hardware properties in a "Limitations"
+> paragraph. Look at other drivers for the format and what to mention
+> there.
+> 
 
-Currently the driver's using the standard RBR (receive buffer
-register) for this bogus read. However the reading of RBR
-in this case is allowed to raise a hardware error if vendor
-choose to implement in this way (our platform). It's also
-allowed to do the bogus read using SRBR (shadow RBR) for
-workaround which won't raise the hardware error. So change
-to use the SRBR to workaround the issue if it's available.
+Sure, will update in the next patch.
 
-Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
-Link: https://lore.kernel.org/linux-serial/20260907074035.77796-1-yang.yicong@picoheart.com/
-Link: https://lore.kernel.org/linux-serial/20260629075510.32854-1-yang.yicong@picoheart.com/
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/20260908141524.20302-1-yang.yicong@picoheart.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+>> +
+>> +#include <linux/bitops.h>
+>> +#include <linux/clk.h>
+>> +#include <linux/math64.h>
+>> +#include <linux/mod_devicetable.h>
+> 
+> Don't include <linux/mod_devicetable.h>. <linux/platform_device.h>
+> already gives you of_device_id, so just drop it.
+> 
 
-LLM Generated explanations, may be completely bogus:
+Sure, will drop it.
 
-**Backport `7c08f3c4da92` to the checked-out v7.3.6 tree.** Its
-DesignWare UART driver still reads the ordinary Receive Buffer Register
-(RBR) to clear a timeout when the receive FIFO is empty. The author
-traced a boot-time system error to that read. The patch preserves the
-interrupt-clearing read and selects the hardware-documented shadow
-register when available. It applies cleanly, both modified C files
-compile against v7.3.6, and the author reported about 48,000 patched
-reboots without recurrence. [Hardware
-report](https://lore.kernel.org/linux-
-serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/) · [Test
-results](https://lore.kernel.org/linux-
-serial/20260908141524.20302-1-yang.yicong@picoheart.com/)
+>> +#include <linux/module.h>
+>> +#include <linux/mutex.h>
+>> +#include <linux/of.h>
+>> +#include <linux/of_address.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/pwm.h>
+>> +#include <linux/regmap.h>
+>> +
+>> +/* Offsets */
+>> +#define PWM_TOPCTL0			0x0
+>> +
+>> +/* offsets per frame */
+>> +#define PWM_CTL0			0x0
+>> +#define PWM_CTL1			0x4
+>> +#define PWM_CTL2			0x8
+>> +#define PWM_CYC_CFG			0xc
+>> +#define PWM_UPDATE			0x10
+>> +#define PWM_RESET			0x18
+>> +
+>> +#define PWM_FRAME_POLARITY_BIT		BIT(0)
+>> +#define PWM_FRAME_ROLLOVER_CNT_BIT	BIT(4)
+>> +#define PWM_FRAME_RESET_BIT		BIT(0)
+> 
+> Please add a proper prefix to these defintions. "PWM_UPDATE" sounds much
+> more generic than it is.
+> 
+> Also ideally the bit defintions start with the register name.
+> 
 
-### Phase 1 — Commit message
+Will update the next patch.
 
-- **1.1 Record:** Subsystem `serial: 8250_dw`, verb `Prefer`. Use the
-  Shadow Receive Buffer Register (SRBR) for the bogus RX timeout
-  workaround when the UART implements it.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  Yicong Yang <yang.yicong@picoheart.com>`, `Link:` to v2, `Link:` to
-  v1, `Reviewed-by: Andy Shevchenko
-  <andriy.shevchenko@linux.intel.com>`, `Link:` to v3, and `Signed-off-
-  by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`. There is no
-  `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`
-  trailer. The author supplied the report and testing in the discussion.
-  [v2](https://lore.kernel.org/linux-
-  serial/20260907074035.77796-1-yang.yicong@picoheart.com/) ·
-  [v1](https://lore.kernel.org/linux-
-  serial/20260629075510.32854-1-yang.yicong@picoheart.com/) · [v3](https
-  ://patch.msgid.link/20260908141524.20302-1-yang.yicong@picoheart.com)
-- **1.3 Record:** The message describes a UART asserting RX timeout with
-  no data available. The existing workaround acknowledges it with a
-  dummy read. On the author’s platform an empty RBR read can raise a
-  hardware error. The body gives no kernel version, stack trace, or
-  reproduction instructions. [Commit](https://git.kernel.org/linus/7c08f
-  3c4da9205fc64a9c99180f9cffc3e435f7f)
-- **1.4 Record:** Despite the verb *prefer*, this is a hardware
-  correctness fix. The two register choices have different error
-  behavior under a condition the driver deliberately enters. [Author’s
-  explanation and vendor guidance](https://lore.kernel.org/linux-
-  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
+>> +/* All per-frame 16-bit value fields (CYC_CFG, CTL1, CTL2). */
+>> +#define PWM_FRAME_VAL_MASK		GENMASK(15, 0)
+>> +
+>> +/*
+>> + * struct qcom_pwm_priv_data - per-compatible hardware description
+>> + * @max_channels: number of frames supported by this hardware variant.
+>> + * @pwm_reset_support: whether PWM_RESET is implemented, allowing the period
+>> + *	to be changed after it has already been set once.
+>> + * @pwm_cnt_rollover: whether PWM_FRAME_ROLLOVER_CNT_BIT is implemented,
+>> + *	needed so period changes don't get stuck waiting on the counter.
+>> + */
+>> +struct qcom_pwm_priv_data {
+>> +	unsigned int max_channels;
+>> +	bool pwm_reset_support;
+>> +	bool pwm_cnt_rollover;
+>> +};
+>> +
+>> +/*
+>> + * struct qcom_pwm_frames - Information regarding per PWM frame
+>> + * @frame_id: Id number associated with each frame.
+>> + * @polarity: Current polarity of the particular frame.
+>> + * @regmap: regmap covering this frame's own register block. Each frame now
+>> + *	owns its own "reg" range in DT, so registers are accessed at their
+>> + *	plain offsets within this regmap instead of as an offset into a
+>> + *	shared parent regmap.
+>> + * @current_period_ns: Current period of the particular frame.
+>> + * @current_duty_ns: Current duty cycle of the particular frame.
+>> + * @current_freq: Current frequency of frame.
+>> + * @freq_set: This bool flag is responsible for setting period once per frame.
+>> + * @frame_lock: mutex lock per frame.
+>> + * @cnt_rollover_en: This bool flag is used to set rollover bit per frame.
+>> + */
+>> +struct qcom_pwm_frames {
+>> +	u32	frame_id;
+>> +	u32	polarity;
+>> +	struct regmap *regmap;
+>> +	u64	current_period_ns;
+>> +	u64	current_duty_ns;
+>> +	unsigned long current_freq;
+>> +	bool	is_enabled;
+>> +	bool	freq_set;
+>> +	struct mutex frame_lock; /* PWM per frame lock */
+>> +	bool cnt_rollover_en;
+> 
+> Only a single space between type name and member name.
+> 
 
-### Phase 2 — Diff
+Sure, will take care in the next patch.
 
-| Step | Record |
-|---|---|
-| **2.1 Record:** | `8250_dw.c` +8/−1 in `dw8250_handle_irq()`;
-`8250_dwlib.c` +5/−0 in `dw8250_setup_port()`; `8250_dwlib.h` +5/−0.
-Total **18 additions and one deletion**, contained within the DesignWare
-8250 driver and its private library. |
-| **2.2 Record:** | The IRQ hunk replaces the hard-coded `UART_RX`
-argument with the cached register index. The setup hunk chooses
-`DW_UART_SRBR_0` when the effective Component Parameter Register (CPR)
-advertises `DW_UART_CPR_SHADOW`, and `UART_RX` otherwise. The two header
-hunks define index `0x0c` and add the private `int srbr` field. |
-| **2.3 Record:** | Hardware workaround. The author quoted a Synopsys
-issue report specifying that either read clears this condition, but an
-empty RBR read can assert the peripheral bus error `PSLVERR` when
-`REG_TIMEOUT_WIDTH` is zero. SRBR avoids that error. [Vendor guidance
-quoted on-list](https://lore.kernel.org/linux-
-serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/) |
-| **2.4 Record:** | The fallback also works when setup is skipped or
-returns early because CPR is unavailable. Probe zero-allocates the
-private data, and `UART_RX` is register index zero. The MMIO accessors
-apply `regshift` to the index. The patch adds no access, lock, or branch
-to the IRQ path. [Port allocation]( /home/sasha/linux-
-cve/drivers/tty/serial/8250/8250_dw.c:647) · [CPR
-fallback](/home/sasha/linux-
-cve/drivers/tty/serial/8250/8250_dwlib.c:229) · [Register
-definition](/home/sasha/linux-cve/include/uapi/linux/serial_reg.h:21) |
+>> +};
+>> +
+>> +/*
+>> + * struct qcom_pwm_chip - Information regarding per PWM block
+>> + * @regmap: regmap of the shared PWM_TOPCTL0 enable register.
+>> + * @frames: structure for all frames of each PWM block.
+>> + * @priv_data: per-compatible hardware description.
+>> + * @ahb: AHB clock providing access to the PWM block.
+>> + * @core: shared clock providing the PWM frame rate.
+>> + * @lock: mutex lock per chip (enable/disable path).
+>> + * @num_frames: number of frames in each PWM block.
+>> + */
+>> +struct qcom_pwm_chip {
+>> +	struct regmap		*regmap;
+>> +	struct qcom_pwm_frames	*frames;
+>> +	const struct qcom_pwm_priv_data	*priv_data;
+>> +	struct clk		*ahb;
+>> +	struct clk		*core;
+>> +	/* This lock to be used for Enable/Disable as it is per PWM channel */
+>> +	struct mutex		lock;
+>> +	u32			num_frames;
+>> +};
+>> +
+>> +static inline struct qcom_pwm_chip *to_qcom_pwm_chip(struct pwm_chip *chip)
+> 
+> If you rename that to qcome_pwm_from_chip it also has the common
+> function prefix.
+> 
 
-### Phase 3 — History
+Will take care in the next patch.
 
-- **3.1 Record:** Blame and the original diff trace the empty RBR read
-  to Douglas Anderson’s `424d79183af0`. It first appeared in mainline
-  v4.11, was present by v4.11-rc1, and is an ancestor of this checkout.
-  `dbd26a886e94` later changed the accessor spelling. The original
-  report documented repeated interrupts and a soft lockup when the
-  timeout went uncleared. That establishes why this fix must preserve
-  the dummy read. [Original workaround](https://git.kernel.org/linus/424
-  d79183af07fbcb8059f9e86efc9ff8b346c75)
-- **3.2 Record:** There is no `Fixes:` target to follow. The original
-  workaround was identified directly from blame and verified by
-  ancestry.
-- **3.3 Record:** Recent file history includes `883c5a2bc934` for IRQ
-  locking and IIR handling, `2e211723953f` for SysRq dispatch, and
-  `6d7f4890bbb6` for moving register definitions into the shared header.
-  The timeout read survived those changes. The candidate was submitted
-  as one patch.
-- **3.4 Record:** Yicong Yang had a prior serial-core contribution,
-  `43066e32227e`, concerning suspension of a busy port. The local
-  `MAINTAINERS` entry names Ilpo Järvinen as DesignWare maintainer and
-  Andy Shevchenko as reviewer. Yang supplied the affected-platform
-  evidence. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:26500)
-- **3.5 Record:** The shadow capability bit, CPR fallback, private port
-  data, and register accessor all exist locally. No prerequisite
-  backport was identified. The clean application and object builds
-  independently confirm that the needed interfaces are present.
+>> +{
+>> +	return pwmchip_get_drvdata(chip);
+>> +}
+>> +
+>> +static int qcom_pwm_clks_enable(struct qcom_pwm_chip *chip)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = clk_prepare_enable(chip->ahb);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = clk_prepare_enable(chip->core);
+>> +	if (ret)
+>> +		clk_disable_unprepare(chip->ahb);
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static void qcom_pwm_clks_disable(struct qcom_pwm_chip *chip)
+>> +{
+>> +	clk_disable_unprepare(chip->core);
+>> +	clk_disable_unprepare(chip->ahb);
+>> +}
+>> +
+>> +static int qcom_pwm_calc_frequency(struct qcom_pwm_chip *chip,
+>> +				   u64 period_ns, unsigned long rate, u32 hw_idx)
+>> +{
+>> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
+>> +	u64 cycles;
+>> +	int ret;
+>> +
+>> +	/*
+>> +	 * PWM client can set the period only once if the HW version does
+>> +	 * not support reset functionality.
+>> +	 */
+>> +	if (chip->frames[hw_idx].freq_set && !chip->priv_data->pwm_reset_support)
+>> +		return 0;
+>> +
+>> +	/*
+>> +	 * Number of core-clock cycles in one PWM period. Round down so the
+>> +	 * implemented period never exceeds the requested one, as the PWM API
+>> +	 * requires. PWM_CYC_CFG holds (cycles - 1) in its low 16 bits, so
+>> +	 * cycles is bounded to [2, 65536], i.e. an output frequency from
+>> +	 * rate / 2 down to rate / 65536.
+>> +	 */
+>> +	cycles = mul_u64_u64_div_u64(period_ns, rate, NSEC_PER_SEC);
+>> +	if (cycles < 2 || cycles > 65536) {
+>> +		dev_dbg(regmap_get_device(frame_regmap),
+>> +			"period %llu ns out of range for rate %lu Hz\n",
+>> +			period_ns, rate);
+>> +		return -ERANGE;
+>> +	}
+>> +
+>> +	ret = regmap_update_bits(frame_regmap, PWM_CYC_CFG,
+>> +				 PWM_FRAME_VAL_MASK, cycles - 1);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	chip->frames[hw_idx].current_freq = div64_ul(rate, cycles);
+>> +	chip->frames[hw_idx].freq_set = true;
+>> +	chip->frames[hw_idx].current_period_ns = period_ns;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int qcom_pwm_get_state(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
+>> +			      struct pwm_state *state)
+>> +{
+>> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
+>> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
+>> +	unsigned long rate;
+>> +	u32 topctl, ctl0, ctl1, cyc_cfg, cycles;
+>> +	int ret;
+>> +
+>> +	if (!frame->regmap)
+>> +		return -ENODEV;
+>> +
+>> +	/* Both clocks are needed for register access. */
+>> +	ret = qcom_pwm_clks_enable(chip);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	rate = clk_get_rate(chip->core);
+>> +	if (!rate) {
+>> +		ret = -EINVAL;
+>> +		goto err_clks;
+>> +	}
+>> +
+>> +	mutex_lock(&frame->frame_lock);
+>> +
+>> +	ret = regmap_read(chip->regmap, PWM_TOPCTL0, &topctl);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_read(frame->regmap, PWM_CTL0, &ctl0);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_read(frame->regmap, PWM_CTL1, &ctl1);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_read(frame->regmap, PWM_CYC_CFG, &cyc_cfg);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	cycles = (cyc_cfg & PWM_FRAME_VAL_MASK) + 1;
+>> +	state->enabled = !!(topctl & BIT(frame->frame_id));
+>> +	state->polarity = (ctl0 & PWM_FRAME_POLARITY_BIT) ?
+>> +			  PWM_POLARITY_INVERSED : PWM_POLARITY_NORMAL;
+>> +	/*
+>> +	 * Round up so re-applying the returned state reproduces the same
+>> +	 * register values, since qcom_pwm_config() rounds the period and duty
+>> +	 * cycle down.
+>> +	 */
+>> +	state->period = DIV_ROUND_UP_ULL((u64)cycles * NSEC_PER_SEC, rate);
+>> +	state->duty_cycle = DIV_ROUND_UP_ULL((u64)(ctl1 & PWM_FRAME_VAL_MASK) *
+>> +					     NSEC_PER_SEC, rate);
+>> +out:
+>> +	mutex_unlock(&frame->frame_lock);
+>> +err_clks:
+>> +	qcom_pwm_clks_disable(chip);
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static int qcom_pwm_config(struct qcom_pwm_chip *chip,
+>> +			   u32 hw_idx, u64 duty_ns, u64 period_ns, int polarity)
+>> +{
+>> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
+>> +	u64 ctl1, duty_percent;
+>> +	unsigned long rate;
+>> +	u64 current_period = period_ns;
+>> +	bool clks_enabled = false;
+>> +	int ret;
+>> +	u32 cyc_cfg;
+>> +
+>> +	mutex_lock(&chip->frames[hw_idx].frame_lock);
+>> +
+>> +	if (!chip->frames[hw_idx].is_enabled) {
+>> +		ret = qcom_pwm_clks_enable(chip);
+>> +		if (ret)
+>> +			goto err_unlock;
+>> +		clks_enabled = true;
+>> +	}
+>> +
+>> +	rate = clk_get_rate(chip->core);
+>> +	if (!rate) {
+>> +		ret = -EINVAL;
+>> +		goto out;
+>> +	}
+>> +
+>> +	/*
+>> +	 * Set the counter rollover enable bit, so that counter doesn't get stuck
+>> +	 * in period change configuration.
+>> +	 */
+>> +	if (chip->priv_data->pwm_cnt_rollover && !chip->frames[hw_idx].cnt_rollover_en) {
+>> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
+>> +					 PWM_FRAME_ROLLOVER_CNT_BIT,
+>> +					 PWM_FRAME_ROLLOVER_CNT_BIT);
+>> +		if (ret)
+>> +			goto out;
+>> +
+>> +		chip->frames[hw_idx].cnt_rollover_en = true;
+>> +	}
+>> +
+>> +	if (chip->frames[hw_idx].freq_set &&
+>> +	    chip->frames[hw_idx].current_period_ns != period_ns) {
+>> +		if (chip->priv_data->pwm_reset_support) {
+>> +			ret = regmap_update_bits(frame_regmap, PWM_RESET,
+>> +						 PWM_FRAME_RESET_BIT,
+>> +						 PWM_FRAME_RESET_BIT);
+>> +			if (ret)
+>> +				goto out;
+>> +		} else {
+>> +			ret = -EINVAL;
+>> +			goto out;
+>> +		}
+>> +	}
+>> +
+>> +	ret = qcom_pwm_calc_frequency(chip, current_period, rate, hw_idx);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	if (chip->frames[hw_idx].polarity != polarity) {
+>> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
+>> +					 PWM_FRAME_POLARITY_BIT, polarity);
+>> +		if (ret)
+>> +			goto out;
+>> +
+>> +		chip->frames[hw_idx].polarity = polarity;
+>> +	}
+>> +
+>> +	ctl1 = DIV_ROUND_CLOSEST(rate, chip->frames[hw_idx].current_freq);
+>> +	duty_percent = mul_u64_add_u64_div_u64(duty_ns, 100, current_period / 2, current_period);
+>> +	ctl1 = mul_u64_add_u64_div_u64(ctl1, duty_percent, 50, 100);
+>> +
+>> +	ret = regmap_read(frame_regmap, PWM_CYC_CFG, &cyc_cfg);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	if ((ctl1 > cyc_cfg || ctl1 == 0) && duty_ns != 0) {
+>> +		dev_err(regmap_get_device(frame_regmap),
+>> +			"duty cycle out of valid range\n");
+>> +		ret = -ERANGE;
+>> +		goto out;
+>> +	}
+>> +
+>> +	ret = regmap_update_bits(frame_regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_update_bits(frame_regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, ctl1);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_update_bits(frame_regmap, PWM_UPDATE, BIT(0), 1);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	chip->frames[hw_idx].current_duty_ns = duty_ns;
+>> +out:
+>> +	if (clks_enabled)
+>> +		qcom_pwm_clks_disable(chip);
+>> +err_unlock:
+>> +	mutex_unlock(&chip->frames[hw_idx].frame_lock);
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static int qcom_pwm_enable(struct qcom_pwm_chip *chip,
+>> +			   struct pwm_device *pwm)
+>> +{
+>> +	struct device *dev = regmap_get_device(chip->regmap);
+>> +	int ret;
+>> +	u32 val, hw_idx = pwm->hwpwm;
+>> +
+>> +	ret = qcom_pwm_clks_enable(chip);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	mutex_lock(&chip->lock);
+>> +
+>> +	dev_dbg(dev, "enable: hw_idx=%u frame_id=%u\n",
+>> +		hw_idx, chip->frames[hw_idx].frame_id);
+>> +
+>> +	val = BIT(chip->frames[hw_idx].frame_id);
+>> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, val);
+>> +	if (!ret)
+>> +		chip->frames[hw_idx].is_enabled = true;
+>> +
+>> +	mutex_unlock(&chip->lock);
+>> +
+>> +	if (ret)
+>> +		goto err_clks;
+>> +
+>> +	return 0;
+>> +
+>> +err_clks:
+>> +	qcom_pwm_clks_disable(chip);
+>> +	return ret;
+>> +}
+>> +
+>> +static int qcom_pwm_disable(struct qcom_pwm_chip *chip,
+>> +			    struct pwm_device *pwm)
+>> +{
+>> +	struct device *dev = regmap_get_device(chip->regmap);
+>> +	u32 val, hw_idx = pwm->hwpwm;
+>> +	int ret;
+>> +
+>> +	mutex_lock(&chip->lock);
+>> +
+>> +	dev_dbg(dev, "disable: hw_idx=%u\n", hw_idx);
+>> +
+>> +	val = BIT(chip->frames[hw_idx].frame_id);
+>> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, 0);
+>> +	if (!ret)
+>> +		chip->frames[hw_idx].is_enabled = false;
+>> +
+>> +	mutex_unlock(&chip->lock);
+>> +
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	qcom_pwm_clks_disable(chip);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int qcom_pwm_apply(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
+>> +			  const struct pwm_state *state)
+>> +{
+>> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
+>> +	struct pwm_state curr_state;
+>> +	u32 hw_idx = pwm->hwpwm;
+>> +	int ret;
+>> +
+>> +	pwm_get_state(pwm, &curr_state);
+> 
+> Don't call PWM functions from callbacks. pwm_get_state() doesn't take
+> the chip lock, but that's an implementation detail that you shouldn't
+> rely on.
+> 
 
-### Phase 4 — Mailing-list investigation
+Sure will remove this code.
 
-- **4.1 Record:** `b4 dig` matched v3 by exact patch ID. `-a` found v1
-  on June 29, v2 on September 7, and v3 on September 8, 2026. Ilpo
-  initially questioned whether SRBR was a documented workaround. Yang
-  supplied the vendor guidance. Andy proposed caching the register
-  offset at setup, then requested the field type and comment changes
-  included in v3. He explicitly reviewed v3. A bot flagged pre-existing
-  runtime-PM ordering, outside the diff. I found no NAK or stable
-  nomination in the retrieved threads. [v1
-  discussion](https://lore.kernel.org/linux-
-  serial/20260629075510.32854-1-yang.yicong@picoheart.com/) · [v2
-  feedback](https://lore.kernel.org/linux-
-  serial/ap_ik82SVnEGkBPU@ashevche-desk.local/) · [v3
-  review](https://lore.kernel.org/linux-
-  serial/aqAwmQpO_6e2oQZx@ashevche-desk.local/)
-- **4.2 Record:** `b4 dig -w` confirmed that Ilpo, Andy, Greg Kroah-
-  Hartman, Jiri Slaby, `linux-serial`, and `linux-kernel` were
-  recipients. Ilpo participated in technical review. Andy supplied the
-  `Reviewed-by`. [DesignWare maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:26500) · [TTY maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:27828)
-- **4.3 Record:** Yang reported one failure in several hundred reboots
-  and located the read from the system-error backtrace. The revised
-  submission reported about 48,000 patched reboots without recurrence.
-  This verifies one affected platform by author report. The exact number
-  of times the patched branch executed was not published. [Failure
-  report](https://lore.kernel.org/linux-
-  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/) ·
-  [Discussion of test coverage](https://lore.kernel.org/linux-
-  serial/ce31a5fe-8b6e-62af-038b-4e65cb94493d@linux.intel.com/) ·
-  [Reboot results](https://lore.kernel.org/linux-
-  serial/20260907074035.77796-1-yang.yicong@picoheart.com/)
-- **4.4 Record:** The three submissions are revisions of the same
-  standalone change. Udit Kumar also asked about empty reads during port
-  startup. Yang distinguished FIFO-disabled reads and cited the separate
-  startup fix `7f8fdd4dbffc`. A later TI-specific commit,
-  `3f4e6289053c`, skips the read entirely on TDA54 because that IP no
-  longer has the interrupt storm. It is a separate hardware case and
-  supplies no prerequisite for this candidate. [Startup
-  discussion](https://lore.kernel.org/linux-
-  serial/ab256e4a-a9cc-410e-b889-f75fb01e77c7@picoheart.com/) · [TDA54 c
-  hange](https://git.kernel.org/linus/3f4e6289053c72a22f058ec60478daa993
-  1fed53)
-- **4.5 Record:** The serial review threads contained no stable-specific
-  objection or request. A broader stable-list search remains
-  **unverified**. Direct archive queries returned HTTP errors and the
-  web index returned no matching result. This carries no weight in the
-  verdict.
+>> +
+>> +	if (state->period &&
+>> +	    (state->period != curr_state.period ||
+>> +	     state->duty_cycle != curr_state.duty_cycle ||
+>> +	     state->polarity != curr_state.polarity)) {
+> 
+> Don't do these checks, the PWM core already handles stuff like that.
+> 
 
-### Phase 5 — Code semantics
+Sure, will take care.
 
-- **5.1 Record:** The two modified functions are `dw8250_setup_port()`
-  and `dw8250_handle_irq()`. The header changes support those functions.
-  [Setup](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_dwlib.c:193) · [IRQ
-  handler](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:395)
-- **5.2 Record:** `dw8250_probe()` and `lpss8250_probe()` call the
-  shared setup function during enumeration. The DesignWare platform
-  probe installs the affected IRQ callback when platform data is present
-  and the `uart_16550_compatible` flag is clear. The 8250 core
-  dispatches it from `serial8250_interrupt()` or from
-  `serial8250_timeout()` during polling. [Platform
-  probe](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:748) ·
-  [LPSS probe](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_lpss.c:354) · [IRQ
-  dispatch](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_core.c:86) ·
-  [Polling](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_core.c:209)
-- **5.3 Record:** Setup reads CPR through `dw8250_readl_ext()` and uses
-  `pd->cpr_value` if the hardware returns zero. The handler reads the
-  interrupt ID, checks line status with `serial_lsr_in()`, performs the
-  dummy read through `serial_port_in()`, then calls
-  `serial8250_handle_irq_locked()`. Register selection occurs before
-  port registration. [CPR lookup](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_dwlib.c:229) ·
-  [Handler](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:395)
-- **5.4 Record:** The verified path is port registration → 8250 IRQ
-  dispatch → DesignWare handler → non-DMA RX timeout → neither data-
-  ready nor break indicated → dummy read. The author observed it at
-  boot. I found no evidence of a direct or reliable unprivileged
-  trigger. [Local timeout branch](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_dw.c:439) · [Boot
-  report](https://lore.kernel.org/linux-
-  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
-- **5.5 Record:** The nearby `dw8250_idle_enter()` reads `UART_RX` only
-  when data-ready is set. The candidate addresses a branch whose purpose
-  requires reading **when data-ready is clear**. History also contains
-  `4f4e670342b1` for the forced-idle path and `7f8fdd4dbffc` for
-  startup. Neither changes this timeout read. [Idle-path
-  check](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:173) ·
-  [Startup fix](https://git.kernel.org/linus/7f8fdd4dbffc)
+>> +		ret = qcom_pwm_config(chip, hw_idx, state->duty_cycle,
+>> +				      state->period, state->polarity);
+>> +		if (ret) {
+>> +			dev_err(pwmchip_parent(pwm_chip),
+>> +				"failed to update PWM configuration\n");
+>> +			return ret;
+>> +		}
+>> +	}
+>> +
+>> +	if (state->enabled != curr_state.enabled) {
+>> +		if (state->enabled)
+>> +			return qcom_pwm_enable(chip, pwm);
+>> +
+>> +		ret = qcom_pwm_disable(chip, pwm);
+>> +		if (ret)
+>> +			return ret;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int qcom_pwm_request(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
+>> +{
+>> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
+>> +
+>> +	if (!chip->frames[pwm->hwpwm].regmap)
+>> +		return -ENODEV;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/*
+>> + * Reset the software state and the frame's own registers (the same
+>> + * PWM_CTL0/PWM_CTL1/PWM_CYC_CFG registers qcom_pwm_get_state() reads back)
+>> + * to their power-on defaults, and disable an active PWM frame.
+>> + */
+>> +static void qcom_pwm_free(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
+>> +{
+>> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
+> 
+> The variable name "chip" is reserved for variables of type pwm_chip. So
+> please use "chip" instead of "pwm_chip" and something else for the
+> struct qcom_pwm_chip variables.
+> 
 
-### Phase 6 — Local applicability
+Will update the variable name.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The affected branch still calls
-  `serial_port_in(p, UART_RX)`. [Makefile](/home/sasha/linux-
-  cve/Makefile:2) · [Affected read](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_dw.c:443)
-- **6.2 Record:** `git apply --check --verbose` accepted all three
-  files. Comparing them with the candidate’s parent found one unrelated
-  ACPI ID line of divergence. I applied the patch to temporary copies
-  and compiled `8250_dw.o` and `8250_dwlib.o` against the checkout’s
-  v7.3.6 build headers. Both succeeded without a backport adjustment.
-- **6.3 Record:** The two earlier `PSLVERR` fixes address other paths.
-  Direct inspection confirms that v7.3.6 still lacks register selection
-  in this handler.
+>> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
+>> +	bool enabled;
+>> +	int ret;
+>> +
+>> +	mutex_lock(&chip->lock);
+>> +	enabled = frame->is_enabled;
+>> +	mutex_unlock(&chip->lock);
+>> +
+>> +	if (enabled) {
+>> +		ret = qcom_pwm_disable(chip, pwm);
+>> +		if (ret) {
+>> +			dev_err(pwmchip_parent(pwm_chip),
+>> +				"failed to disable PWM on free\n");
+>> +			return;
+>> +		}
+>> +	}
+>> +
+>> +	ret = qcom_pwm_clks_enable(chip);
+>> +	if (ret) {
+>> +		dev_err(pwmchip_parent(pwm_chip),
+>> +			"failed to enable clocks on free\n");
+>> +		return;
+>> +	}
+>> +
+>> +	mutex_lock(&frame->frame_lock);
+>> +
+>> +	ret = regmap_update_bits(frame->regmap, PWM_CTL0,
+>> +				 PWM_FRAME_POLARITY_BIT | PWM_FRAME_ROLLOVER_CNT_BIT, 0);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_update_bits(frame->regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, 0);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_update_bits(frame->regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_update_bits(frame->regmap, PWM_CYC_CFG, PWM_FRAME_VAL_MASK, 0);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	ret = regmap_update_bits(frame->regmap, PWM_UPDATE, BIT(0), 1);
+>> +	if (ret)
+>> +		goto out;
+>> +
+>> +	if (chip->priv_data->pwm_reset_support) {
+>> +		ret = regmap_update_bits(frame->regmap, PWM_RESET,
+>> +					 PWM_FRAME_RESET_BIT, PWM_FRAME_RESET_BIT);
+>> +		if (ret)
+>> +			goto out;
+>> +	}
+>> +
+>> +	frame->freq_set = false;
+>> +	frame->current_period_ns = 0;
+>> +	frame->current_duty_ns = 0;
+>> +	frame->current_freq = 0;
+>> +	frame->polarity = 0;
+>> +	frame->cnt_rollover_en = false;
+>> +out:
+>> +	mutex_unlock(&frame->frame_lock);
+>> +	qcom_pwm_clks_disable(chip);
+>> +
+>> +	if (ret)
+>> +		dev_err(pwmchip_parent(pwm_chip),
+>> +			"failed to reset PWM registers on free\n");
+>> +}
+>> +
+>> +static const struct pwm_ops qcom_pwm_ops = {
+>> +	.request = qcom_pwm_request,
+>> +	.apply = qcom_pwm_apply,
+>> +	.free = qcom_pwm_free,
+>> +	.get_state = qcom_pwm_get_state,
+> 
+> I don't accept new drivers with .apply() and .get_state(). Please use
+> the waveform callbacks instead.
 
-### Phase 7 — Subsystem context
+Will move to use the waveform callbacks in the next patch.
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The change is in
-  the Synopsys DesignWare 8250 serial driver. Its reliability matters on
-  affected machines, including during boot. [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/Kconfig:395)
-- **7.2 Record:** The subsystem is active. The last 20 local 8250
-  commits include IRQ, initialization, console, and build fixes. The
-  specific empty-read behavior has nevertheless survived since the
-  original v4.11 workaround.
+>> +};
+>> +
+>> +static const struct regmap_config pwm_regmap_config = {
+>> +	.reg_bits   = 32,
+>> +	.reg_stride = 4,
+>> +	.val_bits   = 32,
+>> +	.fast_io    = true,
+>> +};
+>> +
+>> +static int qcom_pwm_parse_dt(struct platform_device *pdev,
+>> +			     struct pwm_chip *pwm_chip,
+>> +			     struct qcom_pwm_chip *chip)
+>> +{
+>> +	struct device *dev = pwmchip_parent(pwm_chip);
+>> +	struct device_node *np = pdev->dev.of_node;
+>> +	struct device_node *frame_node;
+>> +	void __iomem *base;
+>> +	unsigned long frame_ids = 0;
+>> +	int ret;
+>> +
+>> +	base = devm_platform_ioremap_resource(pdev, 0);
+>> +	if (IS_ERR(base))
+>> +		return PTR_ERR(base);
+>> +
+>> +	chip->regmap = devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
+>> +	if (IS_ERR(chip->regmap))
+>> +		return dev_err_probe(dev, PTR_ERR(chip->regmap),
+>> +				"failed to initialise regmap\n");
+>> +
+>> +	chip->ahb = devm_clk_get(dev, "ahb");
+>> +	if (IS_ERR(chip->ahb))
+>> +		return dev_err_probe(dev, PTR_ERR(chip->ahb),
+>> +				"failed to get ahb clock\n");
+>> +
+>> +	chip->core = devm_clk_get(dev, "core");
+>> +	if (IS_ERR(chip->core))
+>> +		return dev_err_probe(dev, PTR_ERR(chip->core),
+>> +				"failed to get core clock\n");
+>> +
+>> +	chip->frames = devm_kcalloc(dev, chip->num_frames,
+>> +				    sizeof(*chip->frames), GFP_KERNEL);
+> 
+> I think devm_kzalloc_objs is the right function to use here.
+> 
 
-### Phase 8 — Impact and risk
+Okay, will update in the next patch.
 
-- **8.1 Record:** The affected population is hardware- and
-  configuration-specific. A kernel must use the DesignWare handler on a
-  UART whose empty RBR read can raise the error. The patch helps when
-  shadow registers are advertised. The checkout’s saved `.config` has
-  `CONFIG_SERIAL_8250_DW` disabled, so that particular configuration
-  does not exercise the handler. The source tree supports enabling it.
-  [Kconfig](/home/sasha/linux-cve/drivers/tty/serial/8250/Kconfig:395)
-- **8.2 Record:** The verified trigger requires a non-DMA RX timeout
-  with both `UART_LSR_DR` and `UART_LSR_BI` clear. It was rare in the
-  reporter’s reboot testing. Neither its fleet-wide frequency nor
-  unprivileged control is established. [Trigger](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_dw.c:439) · [Observed
-  frequency](https://lore.kernel.org/linux-
-  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
-- **8.3 Record:** **HIGH** for the reported platform. The author traced
-  a boot-time system error to a peripheral bus fault. The older
-  workaround’s soft lockup and the separate startup path’s panic have
-  their own evidence. The report for this candidate establishes a system
-  error without specifying a panic. [Incident
-  report](https://lore.kernel.org/linux-
-  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
-- **8.4 Record:** **High benefit on affected hardware, low regression
-  risk.** The fix removes a documented bus-error source while retaining
-  the read that clears the interrupt. Exposure is bounded by the
-  existing timeout condition and the CPR capability check. Cross-
-  platform runtime coverage remains incomplete.
+>> +	if (!chip->frames)
+>> +		return -ENOMEM;
+>> +
+>> +	for_each_available_child_of_node(np, frame_node) {
+>> +		u32 n;
+>> +		struct resource res;
+>> +
+>> +		if (of_property_read_u32(frame_node, "qcom,frame-index", &n)) {
+>> +			of_node_put(frame_node);
+> 
+> If you use for_each_available_child_of_node_scoped you don't need to
+> care about the of_node_put() calls for earch error path.
+> 
 
-### Phase 9 — Synthesis
+Will remove this implementation.
 
-**9.1 Record:** The evidence for backporting is the observed hardware
-fault, its match to the vendor guidance, extensive author-reported
-reboot testing, review by the listed driver reviewer, and a clean local
-application and compilation. The limits are the narrow affected
-population, the absence of published branch-hit counts, and lack of a
-local hardware run. No technical dependency or conflict was found.
+>> +			return dev_err_probe(dev, -EINVAL,
+>> +					"missing qcom,frame-index property in DT node\n");
+>> +		}
+>> +
+>> +		if (n >= chip->priv_data->max_channels) {
+>> +			of_node_put(frame_node);
+>> +			return dev_err_probe(dev, -EINVAL,
+>> +					"invalid qcom,frame-index %u\n", n);
+>> +		}
+>> +
+>> +		if (test_and_set_bit(n, &frame_ids)) {
+>> +			of_node_put(frame_node);
+>> +			return dev_err_probe(dev, -EINVAL,
+>> +					"duplicate qcom,frame-index %u\n", n);
+>> +		}
+>> +
+>> +		chip->frames[n].frame_id = n;
+>> +
+>> +		ret = of_address_to_resource(frame_node, 0, &res);
+>> +		if (ret) {
+>> +			of_node_put(frame_node);
+>> +			return dev_err_probe(dev, ret,
+>> +					"failed to get frame-%u resource\n", n);
+>> +		}
+>> +
+>> +		base = devm_ioremap_resource(dev, &res);
+>> +		if (IS_ERR(base)) {
+>> +			of_node_put(frame_node);
+>> +			return PTR_ERR(base);
+>> +		}
+>> +
+>> +		chip->frames[n].regmap =
+>> +			devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
+>> +		if (IS_ERR(chip->frames[n].regmap)) {
+>> +			of_node_put(frame_node);
+>> +			return dev_err_probe(dev, PTR_ERR(chip->frames[n].regmap),
+>> +						 "failed to initialise frame regmap\n");
+>> +		}
+>> +
+>> +		mutex_init(&chip->frames[n].frame_lock);
+>> +	}
+>> +
+>> +	/* The hardware requires all PWM outputs to be disabled at probe. */
+>> +	ret = qcom_pwm_clks_enable(chip);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0,
+>> +				 GENMASK(chip->priv_data->max_channels - 1, 0), 0);
+>> +
+>> +	qcom_pwm_clks_disable(chip);
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static const struct qcom_pwm_priv_data shikra_pwm_data = {
+>> +	.max_channels = 10,
+>> +};
+> 
+> As long as there is only a single variant, just hardcode the info here.
+> 
 
-**9.2 Record:** Applying the requested criteria to this checkout gives
-the following results. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
+Sure, will hardcode it.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Documented register
-behavior, verified fallback, reviewer approval, and about 48,000 author-
-reported patched reboots. |
-| Fixes a real user-affecting bug | **PASS** | The author traced an
-observed boot-time system error to the empty read. |
-| Important issue | **PASS** | A peripheral bus error during boot
-warrants a stable hardware workaround. |
-| Small and contained | **PASS** | +18/−1 across three private driver
-files, with one changed IRQ operation. |
-| No new feature or public API | **PASS** | The new constant and cached
-register index are internal to the existing workaround. |
-| Applies to the local tree | **PASS** | Clean apply and successful
-compilation of both changed translation units. |
+>> +static const struct of_device_id qcom_pwm_of_match[] = {
+>> +	{ .compatible = "qcom,shikra-pwm", .data = &shikra_pwm_data },
+>> +	{ },
+> 
+> Drop the trailing comma after the list terminator.
+> 
 
-**9.3 Record:** The applicable exception is a **hardware workaround** in
-an existing driver.
+Will take care.
 
-**9.4 Record:** The observed fault, documented replacement read, and
-verified compatibility justify backporting this commit to v7.3.6.
+>> +};
+>> +MODULE_DEVICE_TABLE(of, qcom_pwm_of_match);
+>> +
+>> +static int qcom_pwm_probe(struct platform_device *pdev)
+>> +{
+>> +	struct pwm_chip *pwm_chip;
+>> +	struct qcom_pwm_chip *chip;
+>> +	const struct qcom_pwm_priv_data *priv;
+>> +	struct device_node *np = pdev->dev.of_node;
+>> +	u32 child_count;
+>> +	int rc;
+>> +
+>> +	priv = of_device_get_match_data(&pdev->dev);
+>> +	if (!priv)
+>> +		return -EINVAL;
+>> +
+>> +	/* At least one available frame resource must be described. */
+>> +	child_count = of_get_available_child_count(np);
+>> +	if (!child_count)
+>> +		return dev_err_probe(&pdev->dev, -EINVAL,
+>> +				"at least one PWM frame must be described\n");
+> 
+> Error messages start with a capital letter.
+> 
 
-### Verification
+will take care.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse`,
-and the Makefile. Located the upstream commit by a path-limited subject
-search and read its complete message and trailers with `git show`. |
-| 2 | Read the full diff and `--numstat`. Checked the local CPR bit,
-zero allocation, early return, `UART_RX` definition, and register-
-shifting accessors. |
-| 3 | Ran line-limited blame on all three files, inspected the original
-workaround and accessor conversion, and checked ancestry against v4.10,
-v4.11-rc1, v4.11, and `HEAD`. Reviewed path-limited file, function, and
-author history, plus `MAINTAINERS`. Initial sandbox mount failures were
-recovered by rerunning the read-only checks. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message v1,
-four-message v2, and six-message v3 threads. Direct web fetches failed,
-but `b4` recovered all three serial discussions. Read the subsequent TI
-quirk and the startup fix cited in review. **Unverified:** wider stable-
-list discussion, because stable archive searches returned HTTP errors. |
-| 5 | Used `git grep`, `rg`, and source inspection to trace both probe
-callers, callback installation, IRQ and timer dispatch, the MMIO
-accessor, and adjacent empty-FIFO handling. |
-| 6 | Compared the three preimage files, ran the clean-apply check,
-applied the patch to temporary copies, and built both x86-64 objects.
-Checked that the three checkout files had no modifications.
-**Unverified:** local runtime behavior on the affected UART. |
-| 7 | Checked Kconfig, Kbuild, `MAINTAINERS`, and the last 20 path-
-limited 8250 commits for scope, ownership, and activity. |
-| 8 | Cross-checked the actual timeout predicate, saved configuration,
-author’s fault report, and reboot results. **Unverified:** exact patched
-branch-hit count, broader incidence, and unprivileged triggerability.
-None was assumed in assessing severity. |
-| 9 | Compared the verified findings with the checkout’s stable-kernel
-rules and confirmed the candidate exists in mainline history. All six
-requested criteria pass for v7.3.6. |
+>> +	pwm_chip = devm_pwmchip_alloc(&pdev->dev, priv->max_channels, sizeof(*chip));
+>> +	if (IS_ERR(pwm_chip))
+>> +		return PTR_ERR(pwm_chip);
+>> +
+>> +	chip = to_qcom_pwm_chip(pwm_chip);
+>> +	chip->priv_data  = priv;
+> 
+> Single space before = please
+> 
 
-**YES**
+Will take care.
 
- drivers/tty/serial/8250/8250_dw.c    | 9 ++++++++-
- drivers/tty/serial/8250/8250_dwlib.c | 5 +++++
- drivers/tty/serial/8250/8250_dwlib.h | 5 +++++
- 3 files changed, 18 insertions(+), 1 deletion(-)
+>> +	chip->num_frames = priv->max_channels;
+>> +	mutex_init(&chip->lock);
+>> +
+>> +	pwm_chip->ops = &qcom_pwm_ops;
+>> +
+>> +	rc = qcom_pwm_parse_dt(pdev, pwm_chip, chip);
+>> +	if (rc)
+>> +		return rc;
+>> +
+>> +	rc = devm_pwmchip_add(&pdev->dev, pwm_chip);
+>> +	if (rc)
+>> +		return rc;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static struct platform_driver qcom_pwm_driver = {
+>> +	.driver		= {
+>> +		.name		= "qcom-pwm",
+>> +		.of_match_table	= qcom_pwm_of_match,
+>> +	},
+>> +	.probe		= qcom_pwm_probe,
+> 
+> Please use a single space before =.
+> 
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 4588e9cf0389d..964c268670eaf 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -439,8 +439,15 @@ static int dw8250_handle_irq(struct uart_port *p)
- 	if (!up->dma && rx_timeout) {
- 		status = serial_lsr_in(up);
- 
-+		/*
-+		 * Do the bogus read from Shadow RBR (SRBR) if provided.
-+		 * Both RBR and SRBR are supported ways to workaround
-+		 * this problem. But read RBR can cause hardware error
-+		 * (PSLVERR) if hardware choose to implement in this way
-+		 * (implement REG_TIMEOUT_WIDTH to 0), whereas SRBR won't.
-+		 */
- 		if (!(status & (UART_LSR_DR | UART_LSR_BI)))
--			serial_port_in(p, UART_RX);
-+			serial_port_in(p, d->data.srbr);
- 	}
- 
- 	/* Manually stop the Rx DMA transfer when acting as flow controller */
-diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
-index 8859e66d2d71c..9bb02a4ab11f6 100644
---- a/drivers/tty/serial/8250/8250_dwlib.c
-+++ b/drivers/tty/serial/8250/8250_dwlib.c
-@@ -247,5 +247,10 @@ void dw8250_setup_port(struct uart_port *p)
- 
- 	if (reg & DW_UART_CPR_SIR_MODE)
- 		up->capabilities |= UART_CAP_IRDA;
-+
-+	if (reg & DW_UART_CPR_SHADOW)
-+		pd->srbr = DW_UART_SRBR_0;
-+	else
-+		pd->srbr = UART_RX;
- }
- EXPORT_SYMBOL_GPL(dw8250_setup_port);
-diff --git a/drivers/tty/serial/8250/8250_dwlib.h b/drivers/tty/serial/8250/8250_dwlib.h
-index 1fe52332e774b..ee7a07fac0f62 100644
---- a/drivers/tty/serial/8250/8250_dwlib.h
-+++ b/drivers/tty/serial/8250/8250_dwlib.h
-@@ -13,6 +13,7 @@
- #include "8250.h"
- 
- /* Offsets for the DesignWare specific registers */
-+#define DW_UART_SRBR_0	0x0c /* Shadow Receive Buffer Register */
- #define DW_UART_USR	0x1f /* UART Status Register */
- #define DW_UART_DMASA	0xa8 /* DMA Software Ack */
- #define DW_UART_TCR	0xac /* Transceiver Control Register (RS485) */
-@@ -90,6 +91,10 @@ struct dw8250_port_data {
- 
- 	/* RS485 variables */
- 	bool			hw_rs485_support;
-+
-+	/* Register offsets */
-+	/* Shadow RBR (if not defined RBR will be used) */
-+	int		srbr;
- };
- 
- void dw8250_do_set_termios(struct uart_port *p, struct ktermios *termios, const struct ktermios *old);
+will take care.
+
+
 -- 
-2.53.0
+Thanks,
+Taniya Das
 
