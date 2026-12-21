@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873328;
-	b=Jylk+w48vboAbcGWQN1Ut7OSDVDi6GXzYMMSyS0JBBXKZaCcqCKvBUG5bboH8hPl7ct7
-	 yGE571GCZsIQN71ud6Q1t7RZgzPn8Q+NBenVxNfoCkHWNHE26/NFI+c9iOQW/Il7l4Mas
-	 ESo1OisbEV78thiv3tLhZojyXsUVzsgE5ABW5/9kkmZDzaYSRz3x50GF8uY57TnbfjKbw
-	 Et3ECOGO7tgERiEsKKa2kAXbgmPPYambSllnK5pcUW9T9H6a3QE/ofTBITT95UNvZ5pD9
-	 uY0hQEFSuZ3MbFSWyVuY7RyhwQN3Z5TrnVJw5YVianjasjweGE2ULnaY4czhjf/Nf+Q==
+	t=1797873340;
+	b=4NW9WljLvHEGdN/k+BBC2P+cXjkd7fklVD4/p095cfT98Vu5Vrz7Jh4TohPg5c9pzCqs
+	 WzQ7Hz+qGC1eUg9TulURkyptMjV6U6Xqc/UmJLxbngJguwxOj8zHtanXqw6jUJQqru6gt
+	 DVT51NgudPo3fzKjcoGTxkmg6Oby21md8hlnzSeo8lZHwQ6XriSgqywDtUSYs1raPYRc3
+	 bTm3j18egqGlOEIjZFRHFO4jbHy16PX4waFz7kic+RV8S80l5DqjoHMlWCF4DWJhEQFX9
+	 j4vc2T+TiQGr2Fmhfuh+qVW8nDi2895LKyYSxr13diY9uGZEXWsSjgV12Kj4bp1dZoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=49K/BD8YD00riaFBlytTVY0zUQ3zZhzOuFrqZZ07Qw8=;
-	b=5Lnyw6jpALZsA/1wduvMLR80fh94PjLbyydQYwLhGwpLTi1KzvScWFOkb2DpWAXXuh0B
-	 3MwNjEWBRtUnDmyT6Cp+KViGzqK94oFru/7z+EuwxG2gnMtE8qpY/A4IBQ0AKXUBlXfjn
-	 bQLFukjBGNRlYY/8PluRkq5zdU9gOGTgNGnSbTEFehICKcJzCqqSQp+dll+1ivTkdQ0K0
-	 n/moahXBYrmnsWhDfZ0grKvcANmPtq0y1B1OlwCQ5I7YB7Ib9TLD41CCZeYBH6iTqr+FS
-	 L912c7jwKutMsb/mXnJCCw+RV77MBYvzWyM3G5FoeR4T0YckRbRK1u6UImEEgti0iQA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
+	b=ox0KTBaECK1LA+6sHtsklIfoRxzGLGd2AHwkW76QQ6yGi9FTXHxrDGESfxpKo5LBshvL
+	 OPBB23TwLspvkReUdmJkpTuUaZnujZALMg043mq63Zefj43Atg9ks8NScJjQiboYBr/n1
+	 BaVK6rLr5+R7C9e4qxAG3idCGnXEgFBh/lVyk6y/RSvP4ZV/NThZQNY9xNSfyd3k/+rNW
+	 Zbw9LfHGozC0ZIo+8zngx7p3SdNsvbI+/waiEHCJkaj2RTXeYcOejlkpGh9YB9EUkegBv
+	 06W7KB6cizVHbuOBAh79eQpFnYL2yBu9C+/iwfDAuGdcDUDH0bnvhQzbZ4fyvfLEHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpH6auVy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79CA606F9C9;
-	Mon, 21 Dec 2026 17:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3C9606B9AE;
+	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpH6auVy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989EC1F000DB;
-	Mon, 21 Dec 2026 17:15:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13321F000E7;
+	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873328;
-	bh=49K/BD8YD00riaFBlytTVY0zUQ3zZhzOuFrqZZ07Qw8=;
+	s=k20260515; t=1797873340;
+	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fpH6auVyH7oliE1f4iL90Adz1R3g7UPbMo+05+82Ewxj+zp7FiioPej8Jv5DAfQhC
-	 t/Tw+WuHc5UL5oMNdr0X8U+0uTPDen5/ihJuW4kMP9rhafiopYE0RlPv98pNfIeO5L
-	 khObMWkxYBnsCb3qm6H247pxYmKpltZShRSQYHKDg1+y5yJR7i55g0ecU42wiLkoJT
-	 llrxOarDwgQEWW5a+zPeCVZBGzR53PrY6EPdwLqe1ygLQXPIlou8qmphOKFZXo7/kx
-	 6T4e94yOnASOlksj+SxmT+RyFr0iP9Z/uvCNjMYZ56It1S7TdC18IFw6V/ndFdKlSs
-	 R1bFV1mtrYN2A==
+	b=bWGCn9plhcSksVDnIhMBlOPXuNwLDpMRL/HyVJIB9SWyBQDxl3veZ2RiwRN8i75Fi
+	 gq+6NuawYZZIT9/P61/EkIXWAR3PEXtNhXaJdk+asf1w+iU96BskkJfOdf7tH8iv19
+	 S5Ver1xytvRO3WVu7EaMjBerYB7uX7ZEQ61QDFA1mgFfPRThtttV+FHSrHXje0S46L
+	 sarEH2OLrRKWTnxTG/eJ4PBt2deO23u8qPV+ysrB1j6RzWpzaM2JQIdxZO1HvyGBS9
+	 jHSRWH6u2YiT/kBs8j8mEUqy6CPctUjKE3u9fs5jSimTl6com/8C9/9FUAFzmRER+g
+	 SpfNfPDI7YTLA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jack Wu <jackbb_wu@compal.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: dell-dw5826e: Extend _DSM support to revision 0
-Date: Mon, 21 Dec 2026 11:49:47 -0500
-Message-ID: <20261221171316.1184659-72-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: devlink: populate multi-attr attrs for region read and line card
+Date: Mon, 21 Dec 2026 11:49:53 -0500
+Message-ID: <20261221171316.1184659-78-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,270 +63,392 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jack Wu <jackbb_wu@compal.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 8252a2da810f876b4145aae967b84b234809b4a5 ]
+[ Upstream commit b1380f907cb0e02f12114a2d94a7e20a59fda723 ]
 
-The driver evaluates the PALC0001 _DSM with revision 1 only. Extend it
-to also support firmware implementing revision 0, as found on Slate PTL
-CS 14, Yukon PTL CSLW 14 and Yukon PTL 360 14.
+Three attributes are emitted repeatedly inside their nest:
 
-The supported revision is detected once during probe. Revision 1 is
-checked first so that existing systems keep their current behaviour, and
-the accepted revision is then used for evaluating the reset _DSM.
+ - devlink_nl_region_read_fill() calls
+   devlink_nl_cmd_region_read_chunk_fill() once per 256 byte unit
+ - devlink_nl_region_snapshots_id_put() emits one
+   DEVLINK_ATTR_REGION_SNAPSHOT sub-nest per entry on the region's
+   snapshot list
+ - devlink_nl_linecard_fill() emits one DEVLINK_ATTR_LINECARD_TYPE per
+   linecard->types_count entry
 
-Signed-off-by: Jack Wu <jackbb_wu@compal.com>
-Link: https://patch.msgid.link/20260904-dw5826e-acpi-reset-add-revision-v1-1-1be7153c3453@compal.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+In all three cases we're missing the multi-attr properties, and the
+attributes themselves are missing from the attr list used by C code gen.
+
+Link: https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: platform/x86: dell-dw5826e: Extend _DSM support to revision
-0 (upstream 8252a2da810f8, in linux-next)
+**Backport `b1380f907cb0` to the checked-out v7.3.6 tree.** I reproduced
+the defect with the local YNL decoder. Given two 256-byte chunks in one
+reply, it returned only the chunk at offset 256. With the candidate
+applied, it returned both chunks at offsets 0 and 256. The same test
+confirmed that the fix preserves multiple snapshot IDs and supported
+line-card types. The patch applies cleanly, and the generated kernel C
+source and header are byte-identical before and after.
 
-**Tree being decided:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6).
+### Phase 1 — Commit message forensics
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: dell-dw5826e`. The verb is "Extend".
-  The intent is to make the driver work on firmware that implements
-  `_DSM` revision 0.
-- **1.2** Tags: Signed-off-by Jack Wu (the driver author, Compal), one
-  Link to the v1 submission, Reviewed-by and Signed-off-by from Ilpo
-  Järvinen (pdx86 maintainer). There is no Fixes:, Reported-by:, Tested-
-  by: or Cc: stable.
-- **1.3** The driver only checks and evaluates the PALC0001 `_DSM` at
-  revision 1. The BIOS on three Dell Panther Lake laptops (Slate PTL CS
-  14, Yukon PTL CSLW 14, Yukon PTL 360 14) implements only revision 0.
-  On those machines `acpi_check_dsm(..., 1, ...)` fails, probe returns
-  -ENODEV, and the `wwan_reset` sysfs node never appears. Users then
-  have no way to reset a frozen DW5826e modem.
-- **1.4** This is not a hidden memory-safety fix. It is hardware
-  enablement for an existing driver, closest in kind to a quirk or ID
-  addition: the driver does not bind on specific shipping hardware.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netlink: specs: devlink`. Action `populate`.
+The intent is to describe repeated attributes in devlink replies and
+expose their enclosing attributes to C code generation. |
+| 1.2 Tags | `Link:
+https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` are the complete
+trailers. |
+| 1.3 Body | The author identifies three kernel emission loops, one per
+region-read chunk, region snapshot, or supported line-card type. The
+spec omits their multiplicity and relevant reply attributes. The message
+gives no affected version, crash trace, or user report. |
+| 1.4 Hidden fix | The verb understates the effect. The local Python
+decoder overwrites earlier entries, and the generated C reply structures
+omit fields the kernel supplies. Both effects were verified locally. |
 
-### Phase 2: Diff
-- **2.1** One file, +26/-4. It touches `trigger_palc_pldr()` and
-  `palc_probe()` and adds a 1-field `struct palc_data` and a
-  `palc_dsm_revs[] = {1, 0}` table.
-- **2.2** Probe:
-  - **Before:** it checks revision 1 only and returns -ENODEV otherwise.
-  - **After:** it checks revision 1, then revision 0, and stores the
-    first one that works in devm-allocated drvdata.
+### Phase 2 — Diff analysis
 
-  The reset path:
-  - **Before:** it hard-coded revision 1.
-  - **After:** it uses `data->dsm_rev`.
-- **2.3** Category (h), a hardware/firmware workaround: the driver now
-  accepts an alternate `_DSM` revision.
-- **2.4** The fix is correct and minimal.
-  - Revision 1 is tried first, so systems that work today keep exactly
-    the same behaviour.
-  - `dev_get_drvdata()` in the store path cannot be NULL.
-    `drivers/base/dd.c:707` runs probe before `device_add_groups(dev,
-    drv->dev_groups)` at `:726`, so the attribute only exists after
-    drvdata has been set.
-  - Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/netlink/specs/devlink.yaml`,
+with 24 insertions and 4 deletions. No function is modified. |
+| 2.2 Hunk behavior | The first three changes mark `region-snapshot`,
+`region-chunk`, and nested `linecard-type` as repeatable. For `region-
+get`, the patch removes the request-list anchor and explicitly adds
+`region-size`, `region-max-snapshots`, and `region-snapshots` to the
+reply. The `region-read` dump reply gains `region-chunks`. The
+`linecard-get` reply gains `linecard-state`, `linecard-type`, `linecard-
+supported-types`, and `nested-devlink`. Both GET dump replies inherit
+the corrected lists. Every request description compares equal after YAML
+expansion. |
+| 2.3 Mechanism | This is a reply-decoding correctness bug. Python YNL
+assigns a scalar for an attribute declared singular, overwriting its
+previous value. The C generator uses each operation’s reply list to
+determine which fields its parser exposes. |
+| 2.4 Quality and risk | The change matches the kernel emitters and
+scopes multiplicity to the correct nests. In particular, the current
+line-card type still decodes as one string, while the supported types
+decode as a list. The compatibility consideration is the corrected
+Python result shape and the changed layout of regenerated userspace C
+reply structures. |
 
-### Phase 3: Git history
-- **3.1/3.2** The code under change comes from 1ab843135a779 ("Add reset
-  driver for DW5826e", in v7.2 via `platform-drivers-x86-v7.2-1`).
-  39490ec6063d9 (the function index/bitmask fix) is also in this tree.
-  There is no Fixes: tag to follow.
-- **3.3** The file history in v7.3.6 is just those two commits. In
-  linux-next the only later change is the treewide devm_kmalloc_obj
-  conversion (4dd10fbbeb9c3), which this patch does not need.
-- **3.4** The author wrote the driver and works for the platform vendor
-  (Compal).
-- **3.5** No prerequisites. `linux/array_size.h` and `linux/gfp_types.h`
-  both exist in this tree.
+### Phase 3 — Git history
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds a single v1 at `20260904-dw5826e-acpi-reset-
-  add-revision-v1-1-1be7153c3453@compal.com`, so the applied version is
-  the only one.
-- **4.2** It went to Hans de Goede, Ilpo, platform-driver-x86 and LKML.
-  Ilpo applied it to review-ilpo-next with no objections. His reply says
-  fixes are now mostly routed through for-next too, so the for-next
-  routing says nothing either way.
-- **4.3** No separate bug report.
-- **4.4** Standalone single patch.
-- **4.5** `lei q` on lore/stable for "dw5826e" returned nothing.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `7199c86247e9` introduced the abbreviated region and line-
+card GET descriptions, first released in v6.6. `f2f9dd164db0` introduced
+the abbreviated region-read reply, first released in v6.7.
+`68c84289bcc0` introduced the three subset entries without multiplicity,
+first released in v6.8. All three are ancestors of this checkout. |
+| 3.2 Fixes target | No `Fixes:` trailer was supplied. The provenance
+above comes from line blame and release-tag ancestry. |
+| 3.3 Related changes | This is patch 6 of a nine-patch series. The
+relevant earlier change describes `nested-devlink`, which the candidate
+names in the line-card reply. The local tree contains that definition in
+`d9a8d1dc40a6`. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for both YNL and
+general networking. His local spec history includes the `nested-devlink`
+definition and `496a3e469fe0`, which describes the parent-device
+namespace ID. |
+| 3.5 Prerequisites | The local generator supports subset overrides,
+repeated nests, and repeated strings. Applying only this candidate to
+the local spec was sufficient to generate, compile, and exercise the
+corrected userspace parsers. |
 
-### Phase 5: Semantics
-- `palc_probe()` runs on ACPI enumeration of PALC0001.
-- `trigger_palc_pldr()` is reached from `wwan_reset_store()`, which is a
-  root-writable sysfs file.
-- `acpi_check_dsm()` (`drivers/acpi/utils.c:862`) evaluates function 0
-  at the given revision and checks the mask, so probing revision 0 is a
-  harmless query.
-- I found no similar patterns elsewhere to compare against.
+### Phase 4 — Mailing-list research
 
-### Phase 6: This tree
-- **6.1** The driver and the exact pre-image are present. The blob is
-  64e6e9b1d7a03, matching the patch's `index` line.
-- **6.2** `git apply --check` applies cleanly.
-- **6.3** No other revision-0 handling exists in this tree.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found v1 on September 10 and v2 on September 15. Automated review of v1
+identified that `region-get` still omitted its snapshot list. V2 added
+it along with region size and maximum snapshot count. V2 is the revision
+matching the commit. No NAK appeared in the retrieved thread. [V1
+review](https://lists.openwall.net/netdev/2026/09/11/393) · [V2
+submission](https://lists.openwall.net/netdev/2026/09/15/554) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+`netdev`, devlink maintainer Jiri Pirko, YNL maintainer Donald Hunter,
+and networking maintainers. The patch-specific v2 feedback I found was
+automated. [Original submission](https://patch.msgid.link/20260915161341
+.1053476-7-kuba@kernel.org) |
+| 4.3 Bug report | The commit link leads to the patch. The v2 review
+described last-value-wins decoding and suggested a `Fixes:` tag. I
+verified the decoding behavior independently. No separate field report
+or affected-user count was established. [V2
+review](https://lists.openwall.net/netdev/2026/09/16/554) |
+| 4.4 Series context | Patch 3 supplied the `nested-devlink` description
+already present locally. Patch 8, `826e2a736e33`, addresses a separate
+omission of alignment padding in several subsets, including `dl-region-
+chunk`. Its effect is distinguishable in testing below. |
+| 4.5 Stable discussion | The retrieved netdev thread contained no
+explicit stable nomination or objection. Direct stable-archive requests
+returned HTTP 403 or 503, and indexed searches found no separate
+request. The wider stable-list history remains unverified. |
 
-### Phase 7: Subsystem
-Peripheral: a Dell/Compal x86 platform driver, active in pdx86, with
-`depends on ACPI`.
+### Phase 5 — Code semantics and reachability
 
-### Phase 8: Impact and risk
-- **8.1** Owners of the three named Dell PTL laptops that have the
-  DW5826e WWAN module.
-- **8.2** The problem hits on every boot of those machines: the driver
-  never binds.
-- **8.3** It is a missing recovery mechanism, since a frozen modem needs
-  a reboot instead of a sysfs reset. Severity is MEDIUM, functional
-  only: no crash or corruption.
-- **8.4** The benefit is real hardware enablement for currently shipping
-  laptops. The risk is very low: 30 lines in one driver, and existing
-  systems keep the same behaviour.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch changes YAML. The three kernel producers
+named in the message are `devlink_nl_region_read_fill()`,
+`devlink_nl_region_snapshots_id_put()`, and
+`devlink_nl_linecard_fill()`. |
+| 5.2 Callers | `devlink_nl_region_read_dumpit()` calls the read filler.
+The region GET do and dump paths reach the snapshot helper through
+`devlink_nl_region_fill()`. Line-card GET do, dump, and notification
+paths call the line-card filler. |
+| 5.3 Callees | The read filler obtains at most 256 bytes per iteration
+and calls `devlink_nl_cmd_region_read_chunk_fill()` to emit data and
+address. The snapshot helper calls `devlink_nl_region_snapshot_id_put()`
+once per list entry. The line-card filler calls `nla_put_string()` once
+per supported type and emits the current type separately. |
+| 5.4 Reachability | Generic Netlink dispatch registers all three
+operations. Region GET and line-card GET allow unprivileged queries for
+visible objects. Region READ sets `GENL_ADMIN_PERM`, which dispatch
+checks against `CAP_NET_ADMIN`. |
+| 5.5 Similar patterns | The same spec already marks repeated DPIPE
+table nests and device-info version nests with `multi-attr`. The line-
+card change uses the subset override so that only the supported-types
+nest changes multiplicity. |
 
-### Phase 9: Synthesis
-**For backporting:**
-- The driver exists in 7.3.y.
-- The patch makes it work on named shipping hardware whose firmware uses
-  revision 0, much like a quirk.
-- It is tiny, applies cleanly and has no dependencies.
-- It was reviewed by the maintainer.
-- It cannot change behaviour on already-working systems.
+Sources for these paths are the local [region
+implementation](/home/sasha/linux-cve/net/devlink/region.c:94), [line-
+card implementation](/home/sasha/linux-cve/net/devlink/linecard.c:73),
+[operation registrations](/home/sasha/linux-
+cve/net/devlink/netlink_gen.c:1029), and [Python reply
+decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:999).
 
-**Against backporting:**
-- It is not a crash or security fix.
-- In form it adds a capability rather than fixing broken logic.
+### Phase 6 — Local applicability
 
-**Stable rules checklist:**
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
+Its spec contains all three singular subset entries and all three
+incomplete reply descriptions. |
+| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
+accepted all seven default-context hunks with line offsets only. The
+local schema validated the patched YAML. |
+| 6.3 Other fixes | The local `nested-devlink` and parent-device
+corrections do not fix these replies. The baseline decoder and generated
+headers independently demonstrate that the defect persists at `HEAD`. |
 
-| # | Criterion | Result |
+### Phase 7 — Subsystem and maintainer context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for devlink diagnostics and
+management. The affected consumers use the machine-readable networking
+spec to interpret device replies. |
+| 7.2 Activity | The local 20-commit histories show active maintenance
+in both `net/devlink/` and `Documentation/netlink/specs/`, including
+region snapshot lifetime fixes and devlink specification corrections. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of spec-driven devlink clients querying devices
+with regions or line cards. Kernel support is gated by
+`CONFIG_NET_DEVLINK`. |
+| 8.2 Trigger | A reply containing two or more like-named entries in one
+nest deterministically loses earlier entries in the old Python decoder.
+Generated C clients lack the omitted reply fields even for one entry.
+The operation-specific privilege checks are recorded in step 5.4. |
+| 8.3 Severity | **MEDIUM.** A successful diagnostic read can silently
+return incomplete data to the application. In the two-chunk test, 256 of
+512 payload bytes were absent from the decoded result. The snapshot
+inventory and supported-type list were likewise truncated. |
+| 8.4 Trade-off | The benefit is complete diagnostic output on the
+affected paths. Kernel regression risk is very low: generated kernel
+source and header compared byte-for-byte equal. The practical risk is
+confined to consumers of the corrected userspace representations. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The evidence for backporting is a reproduced loss of
+reply data, a clean standalone application, and successful Python and
+generated C parser tests. The considerations against are the userspace
+result-shape change and the separate padding limitation. A strict Python
+decoder rejected a chunk containing `DEVLINK_ATTR_PAD` both before and
+after this patch. That limitation does not diminish the demonstrated fix
+for repeated entries. Live-hardware behavior and deployment prevalence
+remain unverified.
+
+**9.2 Record:** Assessment against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct | PASS (review plus the probe/groups ordering I
-verified) |
-| 2 | Real bug | PASS (driver fails to bind on real machines) |
-| 3 | Important | Borderline, but this is a hardware-workaround class
-where stable accepts lower severity |
-| 4 | Small | PASS (+26/-4) |
-| 5 | No new API | PASS (same sysfs ABI) |
-| 6 | Applies | PASS |
+| Obviously correct and tested | PASS | Local Python and generated C
+parsers preserved both entries in all three test cases. |
+| Fixes a real user-visible bug | PASS | The original Python decoder
+discarded data, and original C reply structures omitted it. |
+| Important issue | PASS | Silent loss of requested diagnostic data
+meets the rules’ user-visible correctness threshold. |
+| Small and contained | PASS | One YAML file, +24/−4. |
+| No new feature or kernel API | PASS | The kernel already emits these
+attributes. All parsed request descriptions and generated kernel code
+compare equal. |
+| Applies to this tree | PASS | The exact patch passed the apply check
+and worked against the v7.3.6 tools. |
 
-**Exception category:** hardware/firmware quirk for an existing driver.
+**9.3 Record:** The documentation/specification correction exception
+applies. The executable decoder tests also establish a functional
+benefit.
 
-The benefit to users of those laptops is concrete, and the risk to
-anyone else is essentially zero.
+**9.4 Record:** The verified benefit to devlink users and the small
+regression surface justify backporting this commit to v7.3.6.
 
 ### Verification
-- [Phase 1] Read the full upstream message of 8252a2da810f8 (`git
-  show`): the tags listed above and no Fixes:/Cc: stable.
-- [Phase 2] Read the current driver in the tree. Confirmed the store
-  attribute comes from `.dev_groups`, and that `dd.c` calls probe (line
-  707) before `device_add_groups` (line 726), so drvdata is set first.
-- [Phase 2] Read `acpi_check_dsm()` at `drivers/acpi/utils.c:862`: it
-  evaluates function 0 at the given revision.
-- [Phase 3] `git describe --contains`: 1ab843135a779 is in `platform-
-  drivers-x86-v7.2-1~66` and 39490ec6063d9 in `platform-
-  drivers-x86-v7.2-4`. Both are in v7.3.6.
-- [Phase 3] `git log linux-next/master -- file`: the only later change
-  is the treewide devm conversion, which is not needed.
-- [Phase 3] `ls include/linux/array_size.h include/linux/gfp_types.h`:
-  both present.
-- [Phase 4] `b4 dig -a`: single v1. `b4 dig -m`: the thread is the patch
-  plus Ilpo's b4-ty applying it to review-ilpo-next, with no concerns
-  raised.
-- [Phase 4] `lei q` on stable for "dw5826e": no results.
-- [Phase 6] `git rev-parse HEAD:file` gives 64e6e9b1d7a03, matching the
-  patch's pre-image. `git apply --check` is clean. `merge-base --is-
-  ancestor` confirms it is not already in the tree.
-- [Phase 7] Kconfig: `DELL_DW5826E_RESET`, tristate, `depends on ACPI`.
-- UNVERIFIED: that these three laptop models are actually running 7.3.y
-  kernels, and the commit message's claim about their firmware (I have
-  no DSDT to check).
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, exact HEAD tag, and
+project-memory location. The matching project had no `memory/` index. A
+path-limited subject lookup and `git show` confirmed the upstream SHA,
+author, body, and both trailers. |
+| 2 | Inspected the full diff, blob IDs, and `--numstat`. Compared
+parsed YAML before and after. Only the indicated replies gained
+attributes, and all request descriptions compared equal. |
+| 3 | Ran line-range blame, path-limited file and author histories, `git
+show`, and `git merge-base --is-ancestor` checks against HEAD and
+release tags. Read the maintainer entries and generator type handling. A
+malformed initial maintainer-search expression was corrected and rerun
+successfully. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread, the
+netdev archive copies, and the series patches. Direct archive access was
+intermittent. The stable-list search limitation is recorded in step 4.5.
+|
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace registrations, callers, loops, attribute writes, sibling specs,
+and decoder assignment behavior. |
+| 6 | Ran `git apply --check`, applied the patch to a temporary copy of
+the local spec, validated it, and generated userspace and kernel C
+sources and headers before and after. Both userspace versions compiled.
+Both kernel outputs compared identical. The checkout’s reviewed files
+remained clean. |
+| 7 | Checked `MAINTAINERS`, `net/Kconfig`, `net/Makefile`, and path-
+limited subsystem histories for ownership, configuration, and activity.
+|
+| 8 | Ran local Python decoding against paired chunks, snapshot IDs, and
+type strings. Ran the three patched generated C reply parsers on in-
+memory Netlink messages and checked counts, values, chunk addresses, and
+payload bytes. Two initial test-harness compile errors in dump-list
+cleanup were corrected before the successful run. Separately confirmed
+the pre-existing strict-Python padding error. |
+| 9 | Checked the local stable rules, upstream ancestry, patch scope,
+apply result, and test results. No live-device test, field incidence
+estimate, or exhaustive stable-list result was used to decide the
+verdict. |
 
 **YES**
 
- .../platform/x86/dell/dell-dw5826e-reset.c    | 30 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 28 ++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/dell/dell-dw5826e-reset.c b/drivers/platform/x86/dell/dell-dw5826e-reset.c
-index 64e6e9b1d7a03..c72c243b460ed 100644
---- a/drivers/platform/x86/dell/dell-dw5826e-reset.c
-+++ b/drivers/platform/x86/dell/dell-dw5826e-reset.c
-@@ -6,8 +6,10 @@
-  */
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 85b6fb5a78afb..584fa11591b15 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1235,6 +1235,7 @@ attribute-sets:
+     attributes:
+       -
+         name: region-snapshot
++        multi-attr: true
  
- #include <linux/acpi.h>
-+#include <linux/array_size.h>
- #include <linux/bits.h>
- #include <linux/device.h>
-+#include <linux/gfp_types.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
- #include <linux/types.h>
-@@ -15,15 +17,23 @@
+   -
+     name: dl-region-snapshot
+@@ -1249,6 +1250,7 @@ attribute-sets:
+     attributes:
+       -
+         name: region-chunk
++        multi-attr: true
  
- #define PALC_DSM_FN_TRIGGER_PLDR    1
+   -
+     name: dl-region-chunk
+@@ -1339,6 +1341,7 @@ attribute-sets:
+     attributes:
+       -
+         name: linecard-type
++        multi-attr: true
  
-+static const u64 palc_dsm_revs[] = { 1, 0 };
-+
- static guid_t palc_dsm_guid =
- 	GUID_INIT(0x5a1a4bba, 0x8006, 0x487e, 0xbe, 0x0a, 0xac, 0xf5, 0xd8, 0xfd, 0xfe, 0x59);
+   -
+     name: dl-selftest-id
+@@ -1985,7 +1988,7 @@ operations:
+         post: devlink-nl-post-doit
+         request:
+           value: 42
+-          attributes: &region-id-attrs
++          attributes:
+             - bus-name
+             - dev-name
+             - index
+@@ -1993,7 +1996,15 @@ operations:
+             - region-name
+         reply: &region-get-reply
+           value: 42
+-          attributes: *region-id-attrs
++          attributes:
++            - bus-name
++            - dev-name
++            - index
++            - port-index
++            - region-name
++            - region-size
++            - region-max-snapshots
++            - region-snapshots
+       dump:
+         request:
+           attributes: *dev-id-attrs
+@@ -2059,6 +2070,7 @@ operations:
+             - index
+             - port-index
+             - region-name
++            - region-chunks
  
-+struct palc_data {
-+	u64 dsm_rev;
-+};
-+
- static int trigger_palc_pldr(struct device *dev, acpi_handle handle)
- {
-+	struct palc_data *data = dev_get_drvdata(dev);
- 	union acpi_object *obj;
- 	int ret = 0;
- 
--	obj = acpi_evaluate_dsm(handle, &palc_dsm_guid, 1, PALC_DSM_FN_TRIGGER_PLDR, NULL);
-+	obj = acpi_evaluate_dsm(handle, &palc_dsm_guid, data->dsm_rev,
-+				PALC_DSM_FN_TRIGGER_PLDR, NULL);
- 	if (!obj) {
- 		dev_err(dev, "Failed to evaluate _DSM\n");
- 		return -EIO;
-@@ -60,16 +70,28 @@ ATTRIBUTE_GROUPS(palc);
- 
- static int palc_probe(struct platform_device *pdev)
- {
-+	struct palc_data *data;
- 	acpi_handle handle;
-+	unsigned int i;
- 
- 	handle = ACPI_HANDLE(&pdev->dev);
- 	if (!handle)
- 		return -ENODEV;
- 
--	if (!acpi_check_dsm(handle, &palc_dsm_guid, 1, BIT(PALC_DSM_FN_TRIGGER_PLDR)))
--		return -ENODEV;
-+	data = devm_kzalloc(&pdev->dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < ARRAY_SIZE(palc_dsm_revs); i++) {
-+		if (acpi_check_dsm(handle, &palc_dsm_guid, palc_dsm_revs[i],
-+				   BIT(PALC_DSM_FN_TRIGGER_PLDR))) {
-+			data->dsm_rev = palc_dsm_revs[i];
-+			platform_set_drvdata(pdev, data);
-+			return 0;
-+		}
-+	}
- 
--	return 0;
-+	return -ENODEV;
- }
- 
- static const struct acpi_device_id palc_acpi_ids[] = {
+     -
+       name: port-param-get
+@@ -2458,14 +2470,22 @@ operations:
+         post: devlink-nl-post-doit
+         request:
+           value: 78
+-          attributes: &linecard-id-attrs
++          attributes:
+             - bus-name
+             - dev-name
+             - index
+             - linecard-index
+         reply: &linecard-get-reply
+           value: 80
+-          attributes: *linecard-id-attrs
++          attributes:
++            - bus-name
++            - dev-name
++            - index
++            - linecard-index
++            - linecard-state
++            - linecard-type
++            - linecard-supported-types
++            - nested-devlink
+       dump:
+         request:
+           attributes: *dev-id-attrs
 -- 
 2.53.0
 
