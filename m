@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.250.237.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890016;
-	b=ewOvjAR3MDKbluHqp/PuAokM0iE9BUm865J110luZHW5PpzxyFzuHk4DMnYRQPaTWxEX
-	 EKkOhO8QcHR8gvIt/GmOkSOFOQlyYVredbryekKsZI1ITPyTiM7wN6tFyN8U7XbZqNIdd
-	 pObQyIuHwbD2gYTVOE8Tnxx66uuW3jcqaYtPCuESpiJdrxnWV4UUSXUsY4t9RzoWs7UJ6
-	 XQ3hA6fgNq9T+OCqx6prg4qg4FrehXKuE0izYOxbDT1+ul+1ewa4FDCHsr3MH7VNVoIei
-	 VDUkrq4ResBIf81WYXQxKLAXpFR1+Cp1fbRl7MkpY0SdbKjNuN736L6CAiQUuXc4NKA==
+	t=1797890045;
+	b=SNSuk2M1qWc9YLUOMraDXo3Qgcldo5nt8bqOfH+JejSD9aCjlos3v3PKD0xpCIXqNSn0
+	 Ybj2d36l/L/nJ1+3LAt1fP0cne3q6Llhk/BWe+TZyQbBOGUPWb47kpQE1DWGunFrylChx
+	 aqdgkn6CrFKGuC1ClDMSRu9FUCqDgq1o/X3DNrCLQjylW4qQrIP0b4k1FG61mQr4OFVAh
+	 6gBtiilh9XStV8v8VJs6x2VAigKXJ/BjtVfCDi6pRKDO21HmkNLicJgOBCR+uxnBzlrUT
+	 BSalIMuvZd4hMKsNQCjlNGBhaUQCUOCQ+sDPXK50T1ridHwUIlvVemVUM7Ojs1y+qYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890016;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:MIME-Version:From:To:Subject:
-	 Date:List-Unsubscribe-Post:List-Unsubscribe:Cc:Feedback-Id:
-	 X-CSA-Complaints:X-MJ-Mid:X-MJ-SMTPGUID:X-REPORT-ABUSE-TO:
-	 Content-Transfer-Encoding;
-	bh=FSmWKibLZGlmccokR+vF58mI1KxbN4IhkH9jrtTO+fQ=;
-	b=Rf+bTXzhzTne+gFmd9i8TzRhOfSIYBYAnIIu4BBzaU7yxw4eRUcxY5fE76EFxzGzCVvy
-	 7NtRFn5a4FB5U/cAlCBYU1Aocue0uJGWHkWn+n/wiAFpQqlNXj4HDRH+DGEwSnhbqOBGl
-	 k2KmritH4v0j1L9M8wVbp8frpIajb1j/e6T0ewAF9gmgxHWwTGsUWyjLr3x0mrYmjeG6M
-	 TF+q7JvUhNed6BVAMNOAuNP7xEDbGw72vpWcNeZafk72QPz3pv2urxJ/SURcF1euoya6d
-	 mNv0G0ENyWaWig7O3knyGpmb7lCfE8tf0VoofF8cqvsCr1irU5YRBy00LNyHrPFDeQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890045;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type;
+	bh=cCuYsBjFBISVjb1yAMNIN/1VZmkJUhxptyd6JCMRSjo=;
+	b=CP8wV9vWr4a0tZ2uCRbdj9Yxb4qlLUb/k/zm3AWaOo6d8TWoDSZtC+TafR56G/ZQOl+W
+	 QkZdS+8vdy87wRe+KnPuBgbl4Gx5O+z0cCCIG2qEj2jgPpG13cat+N6+Cmbmuws9CY5qA
+	 bZUL32MIeX5N/cuuXr+1rOnvNGBEQOiDMYm9DXpQ2OPDS2Pf0ZjiSJ7//H2mttph1LU+/
+	 cLDaDbAfMcdVSjEIMMIOYc7PjUEE65rISbsBWkBqGtOLk+Uo3eZtFNYoi7QdeWoOpXFmm
+	 mQOnw41UAl8mxUXb86mO/53sy+/Diwkglod8Mk8ZGmTffiSMiBfUz8g+pf3F6co7lPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=retroduction.org;
-	spf=pass smtp.mailfrom=a3529079.bnc3.mailjet.com;
-	dkim=pass header.d=retroduction.org header.i=alex@retroduction.org header.a=rsa-sha256 header.s=mailjet header.b=Ig5zDI4y;
-	arc=none smtp.remote-ip=185.250.237.59
-Received: from o59.p38.mailjet.com (o59.p38.mailjet.com [185.250.237.59])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdB41MuL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7433B606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:53:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7433B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retroduction.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a3529079.bnc3.mailjet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B06606A31A;
+	Mon, 21 Dec 2026 21:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=retroduction.org header.i=alex@retroduction.org header.a=rsa-sha256 header.s=mailjet header.b=Ig5zDI4y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
-  d=retroduction.org; i=alex@retroduction.org; s=mailjet; t=1797890012; x=1797897212;
-  h=Message-Id: MIME-Version: From: To: Subject: Date:
-   List-Unsubscribe-Post: List-Unsubscribe: Cc: Feedback-Id:
-   X-CSA-Complaints: X-MJ-Mid: X-MJ-SMTPGUID:
-   X-REPORT-ABUSE-TO: Content-Transfer-Encoding: To: From:
-   Sender: Subject: Date;
-  bh=FSmWKibLZGlmccokR+vF58mI1KxbN4IhkH9jrtTO+fQ=;
-  b=Ig5zDI4y+EK4uAVybGCbLq0x1H8pOKsYAloE/RYmM87r6fVj1MYC4Qwiy
- seckrEAo0hQr0MbQz0RDVwG7sh8vWp/LCJ4+J9qr+oPgBFBeae/DaTvhaB3S
- wnftgKTykRbxoMzNZ2GuaXaNm2yNjgcS7p8cEQlREWMK/IvC+YOuu6w9+zRX
- mtRV70T95mSpgfNqV6xx64D/VrE4k2/l48j6kjxZ7g2kxrGy/7ByMU6srOvf
- F725i4NyXm5CkZxzi706l3bco9GvcqUQhIERsc3QNB87szQJzgh0QEO2FOLA
- 1NcbSM+d8QbptyOWAcXeK34yx2CtR2AQHXPJCVC48Nedg==
-Message-Id: <ca26a08c.AUgAAKrpMAUAAAAAAAAABIv2H-EAAYKK2DYAAAAAADXZdwBrKZ_c@mailjet.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdB41MuL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C0A51F000D9;
+	Mon, 21 Dec 2026 21:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797890044;
+	bh=cCuYsBjFBISVjb1yAMNIN/1VZmkJUhxptyd6JCMRSjo=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=AdB41MuLXEWUGudXcpfd0GWdPec6Q1hA7jWuoz3wnb2HyTBK9X9QtSThLPZsBvLNS
+	 +hz8IGswIaD46YalJKRu65gBAGAja1mUS2mWIpHRL1n7wAf8H7BLrG4Mb3oIDemjOs
+	 6aGsB/HXyqap/j+bIN1RVjqwrF1p0x9yGtgGff3cm4kN2SfyNa/vyfEZzIlG1llQl0
+	 rSjDSeW+IGJ3CZongWVv0fHiUzrKpP67tu2iNP5Z1Wi+1Zp8LckXdNDgVkMhdHnCAj
+	 J1OYeRBcuGC6ZLWXyNS56UGlIYpGeq3rkZ8DDFS7FkzqjDKd5GiBAaKTEQnc2Z4kYM
+	 rw6arW6rKw+FA==
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
+ K. Petersen" <mkp@kernel.org>,  John Garry <john.garry@linux.dev>,  Jason
+ Yan <yanaijie@huawei.com>,  linux-scsi@vger.kernel.org,
+  stable@vger.kernel.org,  linux-kernel@vger.kernel.org,  Bin Yu
+ <byu@xidian.edu.cn>,  Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: Re: [PATCH v2] scsi: libsas: Bound the host name copy in
+ manufacturer information
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
+Message-ID: <yq1wlp2xpxy.fsf@mail.kernel.org>
+References: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
+Date: Mon, 21 Dec 2026 16:54:03 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,88 +61,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Alex Rau <alex@retroduction.org>
-To: andrew@lunn.ch, gregory.clement@bootlin.com,
-	sebastian.hesselbarth@gmail.com
-Subject: [PATCH] ARM: dts: marvell: armada-385-linksys-shelby: add wifi
- radio reset GPIOs
-Date: Mon, 21 Dec 2026 22:51:54 +0100
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Alex Rau <alex@retroduction.org>
-Feedback-Id: 42:3529079.3193463:MJ
-X-CSA-Complaints: csa-complaints@eco.de
-X-MJ-Mid:
-	AUgAAKrpMAUAAAAAAAAABIv2H-EAAYKK2DYAAAAAADXZdwBrKZ_cS9OR-5lUTUOLmmd3osHxPgAwunc
-X-MJ-SMTPGUID: c1ea5b5c-9658-42ab-b627-22a8eee3802e
-X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
-	abuse@mailjet.com with a copy of the message
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On the WRT1900ACS, mpp45 (gpio1 13) and mpp46 (gpio1 14) are the PERST#
-lines of the 2.4GHz and 5GHz 88W8864 radios, but the device tree does not
-describe them. The kernel cannot reset the radios, so reloading their
-firmware or recovering a hung radio takes a reboot of the whole board.
 
-Describe the lines as the reset GPIOs of the PCIe ports they belong to
-(pcie1: 5GHz radio, pcie2: 2.4GHz radio) and mux both pins to GPIO, since
-the boot loader leaves mpp46 in the PCIe reset output function. The
-WRT3200ACM uses the same two pins for the same purpose.
+XinCheng,
 
-Tested on a WRT1900ACS with OpenWrt and kernel 6.18.68: after unbinding
-and binding the PCIe controller, both radios load their firmware again
-and clients reconnect. Without this patch, neither radio responds until
-the board is rebooted. Both radios are also found after warm reboots; a
-cold boot was tested on 6.12 only.
+> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+> from the SCSI host template name. If the name is shorter than the
+> vendor ID field, memcpy() can read past the end of the string, as
+> reported by KASAN.
+>
+> Limit the copy to the smaller of the name length and the field width.
+> The response buffer is allocated with kzalloc(), so any unused bytes
+> remain zero.
 
-The test used a patched build of the out-of-tree mwlwifi driver, since the
-unmodified driver hangs in tasklet_kill() when the controller is unbound.
+Shouldn't an SMP response be space padded?
 
-An LLM (Claude) helped find the reset lines and draft this patch.
-
-Link: https://lore.kernel.org/r/20261023175302.2102555-1-mikysal78@gmail.co=
-m
-Signed-off-by: Alex Rau <alex@retroduction.org>
----
- .../dts/marvell/armada-385-linksys-shelby.dts | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
-
-diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts b/arch=
-/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
-index f1b1f2241..f4a636df3 100644
---- a/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
-+++ b/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
-@@ -142,3 +142,26 @@ partition@180000 {
- 		};
- 	};
- };
-+
-+&pciec {
-+	pinctrl-names =3D "default";
-+	pinctrl-0 =3D <&pcie_reset_pins>;
-+};
-+
-+&pcie1 {
-+	/* 5GHz radio */
-+	reset-gpios =3D <&gpio1 14 GPIO_ACTIVE_LOW>;
-+};
-+
-+&pcie2 {
-+	/* 2.4GHz radio */
-+	reset-gpios =3D <&gpio1 13 GPIO_ACTIVE_LOW>;
-+};
-+
-+&pinctrl {
-+	pcie_reset_pins: pcie-reset-pins {
-+		/* mpp45: 2.4GHz radio reset, mpp46: 5GHz radio reset */
-+		marvell,pins =3D "mpp45", "mpp46";
-+		marvell,function =3D "gpio";
-+	};
-+};
-
-base-commit: d0fd217d21c00c6c6214b785a7fed441839130ce
---=20
-2.47.3
-
-=
+-- 
+Martin K. Petersen
