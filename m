@@ -1,69 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877140;
-	b=mT2+kLEXvr8ke7AKXewEXzFgvxhOChwXPx4l7to8bsFUeButSC2onVZg2crsS3/SUPdr
-	 qWqUsDiwb2Hl+Qa9bCymKJZWPsCpgCyqR0iIPWWO0Z0dYEUhCNdCyCSx8ihYLAcHgTv6F
-	 Ow/GWZ47k02Gnbh9jlMnHHvjQezqW5D0kQpzIzrlxJm+OhN6b/VBhYwPz2ttXhY/uEdob
-	 zajLOXNffyE4An3MB84oiBf1AbajH8pcDhJVh11iBBNsDGCKvryGnZ4iZEtVAMaWh+Uzq
-	 dWbBVvsZ4/jjZIznr4BkjqezfI8QZnnSWyEvyrOhc5jeTjnk0+oGNH0btZvm5znIC1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877140;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=sLpNo2pINvVR35pjwvYW2o4nIvZN63DrF8R7k/53txc=;
-	b=zqoxCnUup6yhOQaNV1+SNKDo0kxutKX0MYsOHOz95IMtBbYaQ5/l7ZgWeNgndhA/iqP3
-	 CtQOQXm8uWyqqLxvk0QiEd+QYCjStYWwKeHJSJSYdPzFzLS2IB8Fsfi6Uix03UilKDUYE
-	 nxmKmKKWZN6dYyaK7vCcv1Y7pLpOJiMUMlFXmvDaPjGqQBD+G+be7KdF5KJFExlMh2YSK
-	 WLS+iDEVNxQvgx/tbyOjY/mNuYDAbamBYON0zxZUmpVd63UxvUvp7uvuhC6j2qYzgmr3h
-	 kWX/OkJjP5dOfSFQoyo5HYBINUhDrCzZBVC3+6ZsbdIsemjSXbT9nnzf7L2q3oH/acg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HYCGYgms;
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797877245;
+	b=ogbZkZp5o4VwMfL2fCyCi5Xo6MWsPdheXgkTmtrT/kD6flTRTd1Zp5kNeImSXb/DGjqa
+	 MPLc+0BCWITwe2ehc8MZCVUNfQxYaKg3x/rcKUupFmAV/YA204LJspE2tk2dlUoWgt2Xh
+	 QvZZJpfMx2bo+hAV1iqAsgfCnqTfJG4h0OejG/7Z1/uyRJDcxPz4FSZlm1i5m2ofuGFzH
+	 zks8dw/BfuFfVtTIcTEljh8HnqczMk6QzGLrAcUpmAmWS8sgbHl32CO6wyqQJRzZF3KT4
+	 W7Y1QCaW8W7+vUwG+RViLScIhAtBCIWZVp6cNOYaV3IZUZOQC8blNYKpAjEbaT/ZBFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
+	b=gTGS0YFJbNBGTEcGm8Bl074MQzu2XJR57mspa8ELT1GTufHeNtxTCv1vLqZfEL5C6ZXF
+	 +IpaDl0jH+EOJ9oVjlYZhiOIafcqP8wBgpqSwcjHPryHkwGLhxsl0twlPZ6gR2GQcc/uF
+	 OTeTgGyxwsfrXG7t1HUnc4NnLrZGi4Ar1ZJO2vOJU/TnVA7/h/LJCiFjQM+SVMY08LFDZ
+	 kIhaiwChDLkg43BRxHMDsA1x9mrBHDVR3JZ7Xd1VgFNrAlP2HzY38rCofU+LBeplPqZC4
+	 2VWxe+Si//yMHJnP6rLkRseKGaM7AIYmoyxXMjFm9KsB069CG+8N8CrtTSH0537lvkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7tfwTew;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.67
+Received: from mail-lr2-f3.google.com (mail-lr2-f3.google.com [74.125.230.67])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D1A606F39F;
-	Mon, 21 Dec 2026 18:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D1A606F39F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE0D606A604
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:20:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE0D606A604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HYCGYgms
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797877091;
-	bh=sLpNo2pINvVR35pjwvYW2o4nIvZN63DrF8R7k/53txc=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=HYCGYgmsbewSIhTWSVuU1Gov3I+dh2VS/Yg2XAmc2u2buU6zjhsjphgK4uYIZdNoX
-	 hIzZrEmubQ7EAc8wkgfPc02nOyrFwM1ZBJXZf9DbqvDzjyBE4uEDAMyvdscKzygyQ/
-	 0e1JMuFJiPbf+ie25W8svSe3zNiEc766eOH8YsQ4=
-X-QQ-mid: esmtpsz21t1797877065ta47c4b2c
-X-QQ-Originating-IP: 5stE9zvly0qguQTnPf7+e4Iv5Czv3O3k17Bu0wNEkgo=
-Received: from localhost.localdomain ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 02:17:28 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 10820216234485640409
-EX-QQ-RecipientCnt: 9
-From: Wentao Guan <guanwentao@uniontech.com>
-To: tglx@kernel.org
-Cc: peterz@infradead.org,
-	naveen@kernel.org,
-	mhiramat@kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhanjun@uniontech.com,
-	Wentao Guan <guanwentao@uniontech.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] kprobes: Preserve active probe state during task cleanup
-Date: Tue, 22 Dec 2026 02:16:49 +0800
-Message-ID: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7tfwTew
+Received: by mail-lr2-f3.google.com with SMTP id 38308e7fff4ca-3b0291f7d29so280411fa.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:20:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797877243; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kSAAYA7RKLXqbBQeIYD2amjf7K+qR6V0C9u/t9+qNv/tCv2vzifRNhAqtIVTurAVmn
+         GAIb1L6aqFO6VZ5an2R/rR1sinCW39OndPNLeZK7AiZic37tpaCMc/HcIC7sW0TuVdUs
+         XOF9uSzClwVQxccYIxGjZEb6Ab9kotRn/4fzHq+G+jyzQcIDOTNdB+O3pzbLiKCNpb/a
+         hv1OEGChMXuFiR4JxFAry4T2QEaQtVQ0me4KPFPGEC/9IvUAio4ForOcvN3tWu1xKQoT
+         sViKpyB0o+9/VJpk+i31sIZUa0cPOLaE4tjPsprJ0O2e7jS9OqI4FwyDQ8NIroCTZfT+
+         bzIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
+        fh=mK7qQJ8xFne2vomBjD0FDRr0e4n2b0r311mHF0SzVlA=;
+        b=c/lHR3WIl1tlJrKHpDHM7rug0TdwmTdMz7Vp394KMATjHmEOpfISGGhDmJysufvufC
+         JmrWyLmFhCLzMrTKsxXnYDzDQwKN7OyHUhfqK6jyJVXXzR7O9aA7ByaOsvkk703GAt5P
+         2xT5Aa29ucSfm3jP0f5Sp1yLOReIZmBtjcVLI2iZRdeuIO9ayiuIVvSROPEFdd29OvCg
+         Apb01hmKDpzxrAihuYiPXFq3vAAmrDOZCDaIACgjoMDjaM7WEI0vk9VoRkZm+lR4GGh6
+         LEmuVynBtLfb8l4OAwKZ1WFuSGK2idccWcpUFQksvvh02MZlFCHmhu6LjtK4EJ4b7NxT
+         E/7g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797877243; x=1798482043; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
+        b=j7tfwTew0G+sInKzctoQAPGKATVm8mSFLCP3CXLmZhlrp7utK/Qj8ZjJ3d4KYYsC+k
+         3uyPWLMheoSg9QyCzP08uI3ooZP4Lw3Cjc7Ff2pwcK7C/QhSpkS7d1ILQ9vBLF/fR6jL
+         /fvvkQEANJRKKQtBM+mSJifgQ8R9uwBVRhaFCL8otf/cF60VEcB6qUSzP50UNnkLsuL0
+         nogknQtC2R7bjI1w+9UndAsvb/9JN9iNUacDjcfWhquUHlnRr6fu0aFMewOZsT7krYeJ
+         MTQCQSyUbBiaZGoHXnf5ygz5/iWx3Ezjs/d+OkQ6DopD25ExQlxjrXlSxGEpQhS844+a
+         Jdzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797877243; x=1798482043;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
+        b=ywp3iuU6jLJeHXlSDfI2LwI28gJJJzrcJLVDpORL8L1L0lvepXHscfxKdImlyHcjwa
+         D3ttPjBrsc8XB46wsCseO+aaD7FsEPt2ZlLPJU9FFY1lsGvxw/7mLDmzqa1LOp+MYvTd
+         wqsmMcLuvPNcY9XPYUUBbJuN6ag6Y1qRQd7t/i0/UTI6FPVlqEk7zw66NJa1yF7haYBO
+         odSTymzjShADHRxYYkwZ3C9nvc0H9r7/Mu1dPfx+pec/JB/Imma2hCnxasuM/PjjY3LS
+         cSCdUaMysj1fmZr6bP1EPAwgsmlgbfZggmnRrTAvl6pcc/TXSjBUBRvEAeMUXaDmYsVg
+         30ew==
+X-Forwarded-Encrypted: i=1; AL+hErFqA1ntN7+1yZx4TJTapGKyBQEUkFz+WKRXCfSA/lEmoY9GLqsf8L6OGW7WVd6CKVpyY1fdSEY/Pk4bbYc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1JucaRxC7E6ZCgyDR83hjblIOEz0VndSaNrV+P7q1GRV7m6sz
+	m2JuZRuGVjslbBV9JOuFWvAVHjekPsc5/q35LLmIHzKQWct4AgvRf+0/AFP0pr2ZmW4G8LfGj99
+	6vamyAEk4kjj8xAruSjZOavJq1iNy4MWmcC0UQGgEIfAN
+X-Gm-Gg: AZFdTZdZzHnLVJce4vHj6Wex19AUXmGNkEEaBgWI/kWbcVEoUHFaQ+RvuNShPzD54Cc
+	9esTiTSn76PikmbkfcbSOUOTmhf7m6s2zOV1tAhszgwzg8fuDBw07Ue/OQ8jO5RGQP21qRVMoR1
+	XGK4h5YV4ZA9HqxBzC5AUJgBvRWLS5KgSzKhnT52LTtmxsLvifu5Qr+FKXAs/pYGnmnGxa/K5Qn
+	fetXNpa/kYe7sSZTKk2PEYhecPxv9Raj8+2DfP5Lz77gQ4ZAErqWdkCWNW3jmYwKzPPUQi2L4Cz
+	IgvdFvsFTqB8rJQm/tofTYi6VVtlAg+fPk7YO7K3+vh8C4dPXwE8H/zdG7MosEnYEORCGlkyTzW
+	1IjF30dkqy1SlphCtSKqy1oJKcXQk1Q7cO0tmlHi++u/h3a955VxjLYezsjEfmusPpCNRJTrFs8
+	aIvuo4eIUCG1H83VolcEr/UtQ7IcY9+3RmGmBbTDZ8v1/6lzo3KtM12TmkhTn/QY0rkw==
+X-Received: by 2002:a05:6512:6193:b0:5c1:5746:9c3a with SMTP id
+ 2adb3069b0e04-5c580a94eedmr1507293e87.62.1797877242539; Mon, 21 Dec 2026
+ 10:20:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,103 +104,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: M7X7yVfbYH5WgcazE8jXWy1I4l4HodBp3AqxnWRZWjP2+IFr49B97+57
-	KMxO/HFZ4fx/+sW02eOMBZBj4RhmEdLmketDjKKTt4ok2AvJk+1rM4A+kki9HA3U+gDNvP6
-	ycr90TTcoNrw5PKn0PRhPGgZ6V8I+0df2lx1p5jZDQeBiP80ezSgWL9MBXUG46SJK8dutY2
-	e9UX/at6kNRBirgcYEOwf4h258jQJ8jaX+4z7nnetCVYrWGCkt0bs/QpLpkFCDdTmvvFrtf
-	5YN6ti/ArcrT/71Mctr+f0rGR3VOZhX7NhMBvueq5SjJX8BCGaU75p9tCfz4q4BiuqtRjFv
-	qo7HgiMGwNzbxCEHx6XfTPUOjmKnIyTpn81TTe6UzMy/f7fytFWYCfmVe2tPLP1ez0mUrE6
-	TIigWN8Fl6ndX03A9e0Eia0Pl2wE7wSqTNq/TnerWeCGQWWAk9tLluoAt2LCLBmypwcsgjs
-	CSrwsPypmtusbRZ7LiILSkTPQrgUzkW1eedlqHxW212/hxNU5hSj5xcbSWlVyoKSBighzXv
-	YFL9GzW0VK8H+5ng1fK9SPfE/NDqW3iB6Tnz3BCA39DcVa43L9mOSIp6tLAeoBF5lWtHZSx
-	sChy1ooLkUUZ4H8OgrxVHq2KW4fMcN6vskqqCJ7ZvKMIhA9u+Kvepy0gyVhIPy53SseTkf7
-	TEJnmR/QEjHkQAWej1tokfkQrWga53WT5jri9tusfFkZk0Z6SVk7JcHYz+xD8Zvbn1ykIEI
-	vw9fEtXKIBHqF0OPrQ/LSOGeisnPqPNxds9m4OPXsMGqLdnmbv4QirOEo1ZgKkhER1ATBCT
-	aobW2HOhk5rBf/r7exhAgC2liKq2+oXKtN8QiXYV+0Ge/dfSV6AuuwdSvETiMRB16NDOEF+
-	8aCXYak1otGP2oIA/4Xn4BAlp0JKX9cn0MRLQ+UKsnJa3nHj278rNS4bZdIRg62ub6R873G
-	AHLpMJk8A+jMVN/TBHijRuBGiW4v5g8+HeinVzvAIJCQ2slX3k+mJ9fyZwLoZVuMbYhlkfL
-	roy3GSMOESBCVQe6ts9BEC49JenLgiudMBQav7zMwbiL024ekc
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+References: <20261221060026.34610-1-langerseth15@gmail.com>
+ <20261221060026.34610-2-langerseth15@gmail.com> <2026122150-daily-pencil-793e@gregkh>
+ <CAAY2dPnj4Ck=Tax0X7wpsSHbeb4LWt5rLHFb7tiDyOLJTiPySQ@mail.gmail.com> <2026122152-affluent-angler-9714@gregkh>
+In-Reply-To: <2026122152-affluent-angler-9714@gregkh>
+From: Seth <langerseth15@gmail.com>
+Date: Mon, 21 Dec 2026 12:20:27 -0600
+X-Gm-Features: Aa3M54ocdqp395_w_VH-r00G9LoxsuZH7wH4IprNemnO2ttkCPt6Uu2BFiJZCX4
+Message-ID: <CAAY2dPm1RWkSKx3WHb0szUHckCp0UcZ6MF1U4CuBgLh5SC_k2A@mail.gmail.com>
+Subject: Re: [PATCH 1/2] scripts/dev-needs: document interpreter requirements
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: saravanak@kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-With CONFIG_KRETPROBE_ON_RETHOOK disabled, kprobe_flush_task() can run
-from delayed_put_task_struct() in an RCU callback.  A probe handler which
-enables bottom halves can thus let task cleanup interrupt an active probe.
+> And please do not top-post.
 
-kprobe_busy_begin() replaces current_kprobe with kprobe_busy and changes
-kprobe_status, and kprobe_busy_end() clears current_kprobe.  Without saving
-the interrupted state, the probe can no longer finish correctly.  On arm64,
-the single-step completion breakpoint loses its context and falls into
-DBG_HOOK_ERROR, resulting in:
+Understood, apologies.
 
-  Unexpected kernel BRK exception at EL1
-  Internal error: BRK handler: 00000000f2000006
+> Where is that?
 
-The relevant call chain is:
+I reproduced the syntax error on Starch Linux (Arch-based) using
+the BusyBox ash interpreter provided by mkinitcpio:
 
-  _raw_spin_unlock_bh
-    do_softirq
-      rcu_core_si
-        delayed_put_task_struct
-          kprobe_flush_task
-            kprobe_busy_begin
+/usr/lib/initcpio/busybox ash -n scripts/dev-needs.sh
 
-Save current_kprobe and kprobe_status before switching to kprobe_busy.
-After recycling the task's instances, restore them before preempt_enable(),
-matching the preemption disable in kprobe_busy_begin().
+The syntax check failed with exit status 2. This was not
+tested on an Android device.
 
-Tested on arm64 with the out-of-tree vfs_monitor kretprobes.  An unpatched
-kernel repeatedly produces the BRK error during UnixBench shell8.  With
-this change, three consecutive complete 60-second runs pass, with no
-unexpected kernel BRK exception and no rejected single-step completion.
+> Why not just stick with bash? What's the problem with that?
 
-Fixes: 670721c7bd2a ("sched: Move kprobes cleanup out of finish_task_switch()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
----
- kernel/kprobes.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+A previous patch proposing a change to the Bash shebang was
+rejected by Saravana in November 2022 because it would break
+his Android use case. There is also the previously mentioned
+issue that there were non-POSIX conventions used in a script
+that calls for a POSIX interpreter. I have a POSIX-compatible
+implementation locally that in my testing maintains the desired
+functionality.
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index e5867faeac6f3..291d2cdc324f8 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -2408,13 +2408,21 @@ NOKPROBE_SYMBOL(recycle_rp_inst);
-  */
- void kprobe_flush_task(struct task_struct *tk)
- {
-+	struct kprobe_ctlblk *kcb;
- 	struct kretprobe_instance *ri;
-+	struct kprobe *saved_kp;
- 	struct llist_node *node;
-+	unsigned int saved_status;
- 
- 	/* Early boot, not yet initialized. */
- 	if (unlikely(!kprobes_initialized))
- 		return;
- 
-+	/* RCU callbacks can interrupt an active probe. */
-+	saved_kp = kprobe_running();
-+	kcb = get_kprobe_ctlblk();
-+	saved_status = kcb->kprobe_status;
-+
- 	kprobe_busy_begin();
- 
- 	node = __llist_del_all(&tk->kretprobe_instances);
-@@ -2425,7 +2433,9 @@ void kprobe_flush_task(struct task_struct *tk)
- 		recycle_rp_inst(ri);
- 	}
- 
--	kprobe_busy_end();
-+	__this_cpu_write(current_kprobe, saved_kp);
-+	kcb->kprobe_status = saved_status;
-+	preempt_enable();
- }
- NOKPROBE_SYMBOL(kprobe_flush_task);
- 
--- 
-2.47.3
+Referenced thread:
 
+https://lore.kernel.org/all/CAGETcx9fx3TcgeD+pMyp+LuGfd=hOo5_Weeii2W1Mbd1T2Ua0Q@mail.gmail.com/
+
+Saravana, is this restriction still relevant? If Bash is now
+acceptable for the intended target systems, I'm happy to
+pursue the simpler interpreter change instead.
+
+Thanks,
+Seth
