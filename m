@@ -1,99 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854403;
-	b=GqCG/hCGHWKlrrrxKH9mOPgI2EDWYyJz5unTl6AsIVZ5rO/3fApDM3QtWsN73rwvpkWD
-	 P83+pqX/AXd5WmI6EQC+NNm8Vr8/HkMWB6iUiyGj71+Em4jnFlgaoBNXzajrXcrdGKJ+2
-	 9jseg+gwZ+BcN4N49M+QXJ7YVLb4GS4WE0+Wh4C47OBsmxRrbku3L0pWnqRXmnE3TbO/U
-	 BfLoLNLqKKvETUpsJxyyRmsBTXLZvhnH3jnz8haBE3rd1LBeOQFleA8GHR5f8lAngdz5w
-	 YpuSq9EJNgm81Ofs8RtR+BmtyRRdU2rdu9XP0qEv+wBPDv+msgnCS/K6wjgBGezHtJA==
+	t=1797854440;
+	b=UBvtDCVziRs/LDlnpn7ud4LUoFMORYl19MXzwNCV+qs1ArbPU/EIs3jnkTNXYb4KcFx8
+	 8IkBv17W8w/MvY4vW3v38EfYiXsDWXBS4JqP0F5qp5DACNt7mYmOAEIWd53oa5xsv5d4b
+	 CPDIApK4F3V60VPwacPjnvZp9GDFf3j15lU1nFGPdR/Jm1nkIiGe4FJ7IL6tdPM8xWpWI
+	 9PwhWIymaRX04sZnv4mQf53VMX2gjG4FnAg4rpsav1KUX1M0n6qz5EdQt79kwH7sm8aYW
+	 71prDgXbAi4r6rhIHPfqKkmD7ORuZ2Twj8fBVfrEhTC3ImL8+pG0Rvts/Cr92KoS6iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
-	b=dbc4+R9N+OKtdJDtrFz4euuxZcYUNalxwqPb88erkxLMsUNr/SZlw3f+vudxyMCnjHzH
-	 t5zRZF2d5G5M+LddPXS9DWbhQgF9xeyubm3pEHquUqtvHe4kVY6I47sJH1m3Y+vuF/FvM
-	 S046sdoLHJailzXr0uEWQ/3ddtMzCt/Rv9mjr3ya8RRjIOgH5I1sb+JBRpfiJeEkMQ+SR
-	 7nIcBfyHW5IlgGsjlADD90W7qLQHCDl+MmF/mG5u0lRPbNtuhmfqX9BFBDaROiY9PeRAa
-	 PhNMp6/+C0Uqp1lftP7LpA4rlz2n8W5rCH+jkwiTpGcDLxCLRRHtSjyFF1AtoxQRGlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854440;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YrKxy4tu1UcW9Nd3HOUEqVVLUmz+81BgcdFGJNEDxN4=;
+	b=Lh3JOSHh3K7AMnpnPpS8VlU204y5fla+fZrQv97unou2HhMLD/2hi2/tCKx/LeE4u7hr
+	 /VKOFheT+o31qbeX+hjOH8Sr5XiVjKqcsqW4JxMgXM+sUpNbBb4F76AbE6i4Eiga73NOg
+	 p8Y9RHTzODl8xVON0+tgjSfkZNs4RRXPMXVRWax3KPfhOExHacqq86qd1nIwJZL+obn8d
+	 o0LAZlfJAzR1Qh9zS9M8g4Kt8Ux8ngqkEskKtObO8V7E/Iu49X/DJWrnkOOr0YlCqGP/7
+	 /EviB2EqxPodRNtJ0AxOX1er+/KLFFQmZ1pdInKagCNfSSxhoZnNuUegJnJT4oIXohw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4zsEpO4;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FyTSWo9D;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D900606A33F
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D900606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075CC606A31A;
+	Mon, 21 Dec 2026 12:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 075CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4zsEpO4
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so698015e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:00:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854401; x=1798459201; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
-        b=v4zsEpO4iK4wBAlFCVFmpiMp4/qyDHXGiw7pGkzs38DqFJ//iZFS3US6TNqIfVdcOm
-         rKIiBG12mZSoRRO2rXwy0AEKXcUGH+UaoQ0Ti9yGeAWxm/hckfQb+jN43/nvHb6Qw0id
-         KDDIwqM/9CCCcqfF+G9MZuPY9EGM4PkXtq+bhH95M/AE3zDaimjoO9FtnGBjvB4L4ZqI
-         s12CZrP3t9r9QiLQLJ+bJI+/ddh3no3HKjsQbpVWr8EVY5yLJl4kk4rpuPFnaBlC9pAt
-         W7DeAUjelDslWp0AwyFPFDcC/LbXDrz4+tLBHfZGx6i+9ShT8/00GrYBUlDbFxoehRUm
-         kbKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854401; x=1798459201;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
-        b=ZmZn7evhhrt8TeBS235+wMuH8alhHMkEGLSHPxWLouciMf1amRNGyuJBwIxbhRttwQ
-         dG0NRuNxFNR/ecR7ZNrh4oiGqzWX+/K0rwFPjksidmWwb6mdjopJXaX0zw02sx8hnes3
-         S9qWKd83wElTu+KLIaczTtwt/BYEn2GDy403t3ErWM0ok1WpKfI9YbljtYjAnJP9TnKX
-         6AQVWeWlbX1VTfpW/0P6Wg0dwKQB0fDL4H/VSNZl00IH3vvl/fWuHpMAXt5FcyajPddf
-         E4jjeSNx7+K8RQyYgGjETtMBlBreX344cjpLFsBAbnwL85IOKXCZRA9xojwq2lneOt4r
-         lGJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmci+Q0O/ErGFH3l1bSy9F0DmTmwu0uENC0FnwvdlDHuIHNq2g1jUHT6pc6bH33dSw81M9acn7/FvkBr8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF37Bu9/ePdRGAziRX6XHXOTZi2GfN8R+y0A96/EwmpMO0Rwwnv
-	cLzMVp4zYvCYE//8T0D4vPvNLQanOzGFmx8zugN0ks/KB5s+sgxkAm0QRGqYXw==
-X-Gm-Gg: AZFdTZchZPNJzHOll7HkEIguXnshNyNmDUK+7ML6CGBNEsaQvBCJlaJ/+gLIckzuMx4
-	BSev9sgBzFy+U3GhHZ/+DiTptZFE9iluR8r1Gtgxr0GttejrUAdoITabgzuv9g9+zDqayqePnOK
-	G2zzI89E6pBH8xCNlYMSUu6q+GNoJ+0dapj/loBOzOyXdx++xWhZF2YaQb/E+63fyO/kb+0LyAK
-	cbNqsVnxEYv+EWNwLjsd5xwXS+id1i8aEKY3EIFNvbJqejCkvEZsg3BvnEz2KEbJcOI4s8w9da6
-	Alwj8BLEZ204YwT6kjeV8TAojwYs9F89Hda6QlJfKjP4XhkcSoUsYhklTyNfGokjXnKrm8XRPGq
-	luvxnKTqbWpj0yTf+ORzuarYlk/pcYGW9BoKZX1l2uxc+CAwC7PP8Hs+wwY7nztdVDKNQktyvzk
-	biYuOfBqUOMdJHZncp+LAN388R7/V+GWr+e0y1NC3jxAlykf5iCUYWpKid3POFXZZFKC7tH92cV
-	mVVAh23uk2GIox29wg8PfedGORvEcM4RIFy6RqkblUoCBVluz2dx1tVST8wyhHWsNTjYhlf6a2A
-	wFiuDCKH/fbAzUuSFvoo3R7WIUUdIIvexuKpvaTBr6wJf3a42FPbiizMb0uf2Kc1X69nAKULfrQ
-	=
-X-Received: by 2002:a05:600c:678c:b0:4bd:c62f:a9be with SMTP id 5b1f17b1804b1-4bdc62faaa7mr35347005e9.9.1797854400608;
-        Mon, 21 Dec 2026 04:00:00 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm16087885f8f.39.2026.12.21.03.59.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:00:00 -0800 (PST)
-Date: Mon, 21 Dec 2026 12:59:54 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 11/27] selftests/landlock: Assert helper results that
- are used afterwards
-Message-ID: <20261221.e385d3cb27d8@gnoack.org>
-References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
- <20261104-selftests-refactor-v2-11-c52f23f7ce33@gmail.com>
- <20261204.IeToh1phai9E@digikod.net>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FyTSWo9D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797854431; bh=YrKxy4tu1UcW9Nd3HOUEqVVLUmz+81BgcdFGJNEDxN4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=FyTSWo9DJdwc/wYO/mykzgnse5Lmbo1Trnsi8vewQg4eD3NaWhrzcJnpswOcGcV0R
+	 rblA9fNH9qK6PWl1qX2/NEJxGsNdUfS3fHTALAE7JgU/GmMwhZAKCkHbCxJ2Zouiq1
+	 jUm0+MMXPRhZ0BzHF1Y3wu2eyUYafptPpMp1dO5M=
+Received: from fedora ([122.191.224.171])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 1B920BC; Mon, 21 Dec 2026 20:00:27 +0800
+X-QQ-mid: xmsmtpt1797854427twmyeyqv0
+Message-ID: <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
+X-QQ-XMAILINFO: MhuDRcyZD1zbKjhOtl272mACFns8oS+mRRr+YREKBGrpi+pnavMdg7GPlzk4Bf
+	 Oi1j9IBC6WifCAZHnUhyYZ5LWVlWXn0vsIlLCDm3anzljglUIyTRXL3PiP5p3bDb6lRnuJbK8ECI
+	 SHj8jaiRXbjrF4vAXBcJl/2JvnW0w1CGgl7k8hcdrUtwXuhfEn9LX673tbuxOf1ayYf2szgQNJbT
+	 47Bzu8NnrqaL11qGIlIUhNYxCIJpXmyaJHQghTKM0UtmenJX16uha5sIWtxALy8McjrYuG1/xrMw
+	 +3Ytbl34wsLvSi9iNa2tM07MjxsvEbhYB7Uw0hDLuBVXsmsUb4AkEQDk7Cmi7Lr2GnYtH2j04QC7
+	 RgrLjfkrCeg2M9jG4Vsr6ea+6YOIvTfkXVlmQ8FXWpR7F60BfDYlL4TFnBElkj0qjlMexxkW8up5
+	 q/Em5YJ97sPmI3gxhYDRrvJrSA85iHIOroFVroKCrPrSe8/lwuQ8BvEmEA/khOQhdcwooE4virxF
+	 P5fOfaTni0F0oQ8nF59ZhX1szmlCHN3ek+cDwwI7ewqrkmCcbFZVwBQIf4seXltF2tWMmEgEROXK
+	 BY6sGW5O3zgTI2bMNcRp8ESczK7/zvN2zbnvDEFN/cvepWJp9hfjGmJSz2OlN5N/VjdSuNE+attQ
+	 hmfcr3IfOjvSFADbgzqTkfK0WR6GK4JNtkFkAVMJdcBWR2K1tsFt4IiwRfkRRgb7qCRdUD5D730E
+	 2alK7dD4ba/ONNfxVOTuvYQupebbkAZLPTF3VAkbe9My0VxZuDYfK0/z8iL7yq2Z246WYpVVGp07
+	 SmKWfHtVBYKpp05v2Va/dfPcFGEVDXwKg5Bo3ueEWJq1W/B6ZBc+YseuSmTDCdNsQvtySfbhNXv4
+	 FNbq4a5LsXfzvJyfE94lmp+twYWi1UMgjmnxhBwIYPdHOsaMvQPuRJnz0Kz7b7Fpqxhun5vvMRRQ
+	 15TLke2hqwccuRYUbt8WDjxOJ+Pv0M598RQ3h4FUUAqc1oFbFnDbz8dKk8VpU+uJBwOFcsi/qiO8
+	 rAUZmLJpj+ZkOdMS8XWIyXIoCrGDQHiMLUMgwVPjE2wCF2yMqLTVyBAHaVY5UpQyVp0rb7VuMM11
+	 7f0gyyMVAEWsgE0fo8MkCZ2JL5E6KgDvmbmNPIKML9GvidWm4=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+Date: Mon, 21 Dec 2026 20:00:08 +0800
+From: NanamiKite <nanami@yosoro.hk>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, Uwe
+ =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+X-OQ-MSGID: <20261221200008.3f820043@fedora>
+In-Reply-To: <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+	<20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+	<20261218-balcony-preachy-ce9fa28677f5@spud>
+	<tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+	<20261221-arcane-termite-of-prestige-81caa6@quoll>
+	<tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+	<5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+	<tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
+	<f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
+	<tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
+	<df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,65 +96,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204.IeToh1phai9E@digikod.net>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 06:07:35PM +0100, Mickaël Salaün wrote:
-> On Wed, Nov 04, 2026 at 10:08:57PM +0100, Günther Noack wrote:
-> > Some helpers check a result with EXPECT_*() and then use it:
-> > cap_get_proc() in _init_caps() and _change_cap(), and
-> > landlock_create_ruleset() in drop_access_rights(), create_domain() and
-> > create_fs_domain().  On failure they pass NULL or -1 to the next calls,
-> > which then fail with misleading messages.
-> > 
-> > Use ASSERT_*() for these checks, as create_scoped_domain() already does.
-> > 
-> > Signed-off-by: Günther Noack <gnoack3000@gmail.com>
-> > ---
-> >  tools/testing/selftests/landlock/common.h                    | 6 +++---
-> >  tools/testing/selftests/landlock/ptrace_test.c               | 2 +-
-> >  tools/testing/selftests/landlock/scoped_abstract_unix_test.c | 2 +-
-> >  3 files changed, 5 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/tools/testing/selftests/landlock/common.h b/tools/testing/selftests/landlock/common.h
-> > index 6c2aa913ff11..a662a68bee7b 100644
-> > --- a/tools/testing/selftests/landlock/common.h
-> > +++ b/tools/testing/selftests/landlock/common.h
-> > @@ -55,7 +55,7 @@ static void _init_caps(struct __test_metadata *const _metadata, bool drop_all)
-> >  		EXPECT_EQ(0, cap_set_secbits(noroot));
-> >  
-> >  	cap_p = cap_get_proc();
-> > -	EXPECT_NE(NULL, cap_p);
-> > +	ASSERT_NE(NULL, cap_p);
-> >  	EXPECT_NE(-1, cap_clear(cap_p));
-> >  	if (!drop_all) {
-> >  		EXPECT_NE(-1, cap_set_flag(cap_p, CAP_PERMITTED,
-> > @@ -91,7 +91,7 @@ static void _change_cap(struct __test_metadata *const _metadata,
-> >  	cap_t cap_p;
-> >  
-> >  	cap_p = cap_get_proc();
-> > -	EXPECT_NE(NULL, cap_p);
-> > +	ASSERT_NE(NULL, cap_p);
-> 
-> If _change_cap() aborts during cleanup_layout(), we never reach
-> audit_cleanup(). Could it return an error when cap_get_proc() fails,
-> so teardown can still try to clean up audit state?
+On Mon, 21 Dec 2026 12:38:44 +0100
+Krzysztof Kozlowski <krzk@kernel.org> wrote:
 
-The intent here was that we don't accidentally continue using an
-invalid cap_p pointer going forward, but in this specific case, the
-functions below are dealing with that possibility gracefully and
-return -1 with errno EINVAL rather than dereferencing a null pointer.
+> It is a completely standard requirement, mentioned on the lists many
+> times already, one of the easier ways to fulfill the known identity.
 
-IMHO this might not be worth the hassle; the condition here is anyway
-only reachable if malloc() fails (I read the libcap code). -- I'll
-revert that to use EXPECT_NE().
+As an alternative to a keyring signature, my public record under this
+handle and email is on GitHub (https://github.com/NanamiKite), with
+public projects and upstream contributions to Hamlib, libwacom, and
+the kernel.
 
-> Also, cap_stacking.two_layers can pass a negative FD to add_cap_rule()
-> before checking it. Could you check the FD before adding the rule and
-> keep the check for the FS-only branch?
+Does this suffice, or what non-PGP alternative would you accept?
 
-Done.  I'll make it part of the same commit.
+Best regards,
+NanamiKite
 
-–Günther
