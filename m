@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797823279;
-	b=VQUpIm76wmDX6AfZxGA+5OoTTs/vD+GLbUB0z7EEW1ouZ+GPSbHHR0lwhFfjOY+TrnG7
-	 Y6FVwu1LBZp6TlBaJeKKVPmFwS35SysM113dqkOkEW/EeP3eKjFuVWwk8XZiAK9N2BHL/
-	 gw55yfjUlOagoqgLG9wrfMvl0CTxycl4e/DZdk2PdqfwTRlF/exn9ZXJ3p3UarHCt7HuD
-	 1cADxVfJgVOC8+faXUBoiAYa1k+PFjyUY3ejvpxhKaN23kCZTgeLVR5Y/wsVRErnOrXX8
-	 c+mK/gsfsjz7e4o1cB0PMzLgZRMMaVzFwwSyEA02dqktKzuvKTsYVKYtTPc4wplzAFg==
+	t=1797823352;
+	b=aayxKBUYNDuGLxs4KhBLZhA1nuhbvhrn4bk5RADnw57NJRaId5k6keMKF2N+bkP53RKt
+	 YeUVPhER7d5mPxcXh4rBILykZQe715rnKXdA+tCiwb9Xx26MB6+Wf0ur6cTIJx2qd2Nbe
+	 dHUzyKtWe9qzge1dsMZ21gToDJsZdKdBm4Dw+dqMSV9aWUyOHiwklyFrekzGhmWm/k8LS
+	 T4hviNry87ENWWvKN7MkR45GaYX/8tz9jS2ejlcyNdoCBkwXudxWcnK1xHPKO5N0c3pFT
+	 srHELG7FEQ5B6TW4VJQlTDxPIIMsBOo1DwCYML/ccsU7PhIVer9VXQd1/Iv6J47nwCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823279;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CxLwF0lz9rZk5pFCwIHSSLhNY6hY6oHiYdi6U/zzvU0=;
-	b=W2cNuLI5b5O+Z8C2J8bP/BNqlv4mkCK/VNkUj56+1unGWJbLJ++BhbjAk8pAWfDAZmZk
-	 rxPB/v+tSOcFNFxK5+/SBLd6uLtKFLHfCv7Jt+4tanG7+xGkcCpgyqjvLF9d/lqR1GkWr
-	 U0VVH/9DtNOLlUilxdxr+ztk+IhV94pPKUziHyn6dnkMA2ezCvOonUV23CL9Ewc6xwq7z
-	 d7Fq32wxktPeZabDfd3aKCKrrn3V/UvuJ22TYtXEgBqetKkjIvuuyBVOD+0rHkSIzYIp+
-	 A6T6Z1UK0DAqicnfdDt0S5ZVnEEZHB4gVMlXBWbqCeOAmBaD4bB+arVs0J1+/Hb9Jyg==
+	bh=foW9/OhVH1A3w5uB1hwQlyv7KCRPdYS8wBzItGvcrjo=;
+	b=J+tzhav20pMtvFZZ+xnyGZBmOg7hXKO1otMx/EW8ZaZZrO6d8AzAPciZafjs+15uUMAA
+	 NIn851ezys8EozQqSyHQChHobi0oYwCwCUyPxdMw3wrgToPIFn/C22uUhKOMTizk/jYzE
+	 XK/lNwQ5OR8+Baset6rff+W1/mjjpZGeZAuVntcEScLpufKrjMrY8+lcyW8U2g/1AKfIz
+	 ykg9EjBPofP+rtKK4bnEsNSWiy1+d2xLO919q7Gnm3nCL2K7+x31EuklHx5UkiKXMClT6
+	 0x8s74972lOtdwFXkkcdSWpoEyFb8TYhX+pZ8UTHqUDjzEPe7ofRUvus8DpTE19pfBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtLpMvTg;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIlpeaPq;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616EC606A31A;
-	Mon, 21 Dec 2026 03:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616EC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA79606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA79606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtLpMvTg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797823278; x=1829359278;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=lAYqu1qxeV5ENyHrWXxIEyunDz/fucYfbfP+ctqWuw8=;
-  b=BtLpMvTgIQ3u8clCKEkq2HB291C3+vQYjRxqGiw2+aKUtwV05L1cKIam
-   ncGD4VUz9IZLcrd9Nugwf+GMC1OhGY+pje83pjwWluf+eqlR5aW45AkHT
-   xdMbk9r8Zd6YAjn0zTVp9F5A1BJEjUx8x8YzGpYIbCEGjq+bAX8MNl1V1
-   8qSyFrDwAM/b6Pmj73KQq4Ypfiluf4eT31F+il8mCvOBXsuC9SVMEH/fd
-   lxg/L+qsUWFD3D9wqEVs0BqKOQOHqGDfnnQroOZDPV1Pkqj/KEKQI2IQm
-   oVdCEIpulLXkMg2UXfFZqW6ffIq2VzOmUXtSJVqrTgCFuwZRB7euO318y
-   A==;
-X-CSE-ConnectionGUID: 3XSd5W8DTc6Zumr+tgUQJw==
-X-CSE-MsgGUID: vqMAjZDWRWGiEnXtj3/fVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="209062"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="209062"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:21:17 -0800
-X-CSE-ConnectionGUID: P89z8JfHTOeRKehszuJIeA==
-X-CSE-MsgGUID: 0xks7wQWTZOwuk60HSDyxQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18312741"
-Received: from linux.intel.com ([10.54.29.200])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:21:17 -0800
-Received: from [10.107.18.217] (unknown [10.107.18.217])
-	by linux.intel.com (Postfix) with ESMTP id 547C020B8CEE;
-	Sun, 20 Dec 2026 19:21:14 -0800 (PST)
-Message-ID: <d9e6c8c8-cae2-4f20-9aa0-3e2d202fe2b3@linux.intel.com>
-Date: Mon, 21 Dec 2026 11:21:13 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIlpeaPq
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f22973cad1so1392175b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:22:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797823351; x=1798428151; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=foW9/OhVH1A3w5uB1hwQlyv7KCRPdYS8wBzItGvcrjo=;
+        b=PIlpeaPqbtU4nx5SApdm/76oMBLRpKqpf4du3f28ogyQIEM418BNC1jGcG1hSmhmsr
+         Q3akzimIPpd2mvO/vD74txDTr52axStbi6qTTcqQuVkTHb3ICNsa/wbqZ+5rUrIBOPX1
+         NXUDoeULA003zlsmPrSNDVFIhWIhl/N+RWIuHQ2rhzv44DIaCIOb5/kVNq6xCW2Vvzi/
+         If4FGMT5mcSRw9jRpWLiiN1wg5pKftG93FSW75wi/ham7/mBH2Fn/qUmUzKe+OY8RAi9
+         9LBtM48/UCGIoyWAkVw7aK9leKWkjL9DxRuLDVhM609+MyLvZ3CmSMInuRaN87ozM1tJ
+         /Z9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797823351; x=1798428151;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=foW9/OhVH1A3w5uB1hwQlyv7KCRPdYS8wBzItGvcrjo=;
+        b=FJpse94Jp7CihlSl0AeTehuF7paV1OBwiiqzpKZt+UtoksDJkSKFYR86fO2gWFnSDb
+         Djp3IXf2TMLCR2fqK1NL6wkCSlKHKFz3xskhgI8bG+N53PXs8mxFwixGaiVA/CMfy5TH
+         rGc0bMNmDXGoRdTnTfIyiauRSMizXKt0BWRfRt7ZAV8elSAqvXQQkf1SJ8qn0Bpd8PvT
+         tSEc7Nq7ZpaSWmgdwlUHibf5yck4pLyLnvO2GubFOVemcaZHVQ0uOIImG0w4YDF77lu9
+         0mPegj7PHXBxgwdNPejT8JHR+l9jfF/pN/qp2dxYt5+iOrQYxdGY+1dx9BBynsyJiiGO
+         4xsw==
+X-Forwarded-Encrypted: i=1; AL+hErHJpIJjkxGakDYshOltHnpBgNV8XHPV4xLbyvmLWmY5FKkojmjcyCaYNu19QdPXWrJ4eQPfz/md52hstKU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnyWGu3VGscUIssgf2z/dXuBIT11Jg7XzmPmJCuovf552vQLnu
+	VE4xiHcDePa5K9L2GpHAMVmpZyj74SgmBtpijKueEUyEiIWE1nok6x++46Dn6QpY
+X-Gm-Gg: AZFdTZedkNvyRx1O17+Ac01+sisId2b4T/PSxCcPSHLnJrLm7aKv/q7WcpdrB7LKbBX
+	8sjlY+yZ8vyjmAFvXnSgsfrv99SQUtKsySXFd3tp/3cJE2T8M1xpdPmx9JUWlDY4qw8PHPJ2aYP
+	kf1r4BAGoJz6z69G2igyLBkyt8l0KdpNksc1Vrd+MHbi+cV/3XRr8OgMlZ99LpCNDACpdBJ0hpJ
+	vYBuE42+YyF+ZCrw2zKREI4LJaTIudjhSPH2hzZRo5mT5of3/fqzHG8n3D5+goApMW1Zk6Z87PQ
+	APsx5YqpjLBWyKdWDmLdo1o9cS2a0X1YPI340x7H4g53KlOgNUqsQCUqhPqF9+i4jjhiLhL7lib
+	rkBLk4qh2yqPDxSM7uNhm7NYEz9pInTigIwkMlK8COO5JbZ0MA6Xzzy7KWDQvFkmqBGydxTqRYo
+	Iilf6oVq2mbMxYsEKNCIf0h1ujULzIR/PfcL9Y3FSETCek/jfeO0iwbcIqC4uSxh7qDv4Eqvj5n
+	+sfZFUG+cFh6DzStqok80gq/fhm0xUnrw/RAaoJTrCIhqKxzKAO9H7GuhfU6NLGjff9ZYhqzwE2
+	5+iZICH3fmRbpnbb69OlhZzVSUsxzO5pv1qU5jO5X9yZb5fe+A2T2MZ/eoH/AhB4j5FI0jDmM0r
+	jHH4/QhTnCTMknmHgbRhOp8wxisRN22L0L7KT7alOYFMi//eULC9qmTNwq6trvkXdeBzC
+X-Received: by 2002:a05:6a00:908b:b0:8e2:70c5:683 with SMTP id d2e1a72fcca58-8f24611c8e6mr4331222b3a.45.1797823350628;
+        Sun, 20 Dec 2026 19:22:30 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm4029494b3a.3.2026.12.20.19.22.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 19:22:30 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: usb: usbnet: preserve EVENT_UNPLUG and close disconnect teardown races
+Date: Mon, 21 Dec 2026 11:22:25 +0800
+Message-Id: <20261221032225.43089-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,44 +101,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/2] net: introduce helper to resolve hardware
- timestamps from skb
-To: Jakub Kicinski <kuba@kernel.org>, netdev-bot+sashiko@kernel.org,
- willemb@google.com
-Cc: davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- horms@kernel.org, kuniyu@google.com, gerhard@engleder-embedded.com,
- richardcochran@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- vinicius.gomes@intel.com, yoong.siang.song@intel.com,
- hong.aun.looi@intel.com, khai.wen.tan@intel.com
-References: <20261210072314.3450417-2-khai.wen.tan@linux.intel.com>
- <179723489538.3136.13792339446721464993@kernel.org>
- <20261218161313.32cade2c@kernel.org>
-Content-Language: en-US
-From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-In-Reply-To: <20261218161313.32cade2c@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/19/2026 8:13 AM, Jakub Kicinski wrote:
-> On Mon, 14 Dec 2026 07:54:55 +0000 netdev-bot+sashiko@kernel.org wrote:
->> - [High] The fix is incomplete: TCP still exposes the netdev_data kernel
->>    pointer as a hardware timestamp.
-> 
-> Looks legit, let's try to cover all cases.
-> 
-> Please try to proactively reply to all Medium+ AI review comments.
-Hi Jakub,
+Commit 04e906839a05 ("usbnet: fix cyclical race on disconnect with work
+queue") introduced EVENT_UNPLUG (usbnet_going_away()) and a two-pass
+work/timer cancellation sequence in usbnet_stop(), but disconnect
+lifetime protection remains incomplete:
 
-Alright, will update in v3. Thanks for pointing out.
+1. usbnet_stop() still assigns dev->flags = 0 right before cancelling
+   work and timers, wiping EVENT_UNPLUG set by usbnet_disconnect() and
+   allowing concurrent callbacks to re-queue kevent or bh_work.
+2. usbnet_start_xmit() does not check usbnet_going_away() under
+   dev->txq.lock, usbnet_open() does not reject new opens once unplug
+   begins, and rx_submit(), rx_complete(), and tx_complete() can still
+   schedule bh_work or arm dev->delay while closing or unplugging.
+3. For FLAG_AVOID_UNLINK_URBS drivers (which skip
+   usbnet_terminate_urbs() in usbnet_stop() and may already be down when
+   unplugged), bulk URBs and completed skbs on dev->done can remain
+   active across disconnect.  If usbnet_stop() cancels bh_work while an
+   skb is already queued on dev->done, subsequent completions will not
+   hit the 0-to-1 qlen transition in defer_bh() to restart bh_work.
+4. usbnet_disconnect() cancels dev->interrupt only after ->unbind(),
+   leaving intr_complete() able to invoke ->status() and resubmit
+   dev->interrupt concurrently with subdriver teardown when the status
+   endpoint stays active entering disconnect, and does not repeat
+   cancel_work_sync(&dev->bh_work) after draining dev->kevent.
 
-Hi Willem,
+Complete the disconnect teardown protection:
+- Preserve EVENT_UNPLUG atomically via set_mask_bits() in usbnet_stop(),
+  reject new opens and drop TX submissions under dev->txq.lock when
+  going away, bail out of intr_complete() before ->status() and before
+  resubmitting when going away, and gate error retries/throttling on
+  EVENT_DEV_OPEN and !usbnet_going_away().
+- Terminate URBs in usbnet_stop() when unplugging (even for
+  FLAG_AVOID_UNLINK_URBS) and under rtnl_lock() before
+  unregister_netdevice() when disconnecting an already-down interface;
+  in usbnet_terminate_urbs(), queue dev->bh_work if dev->done is
+  non-empty before wait_skb_queue_empty(&dev->done) so queued skbs
+  always drain.
+- Kill dev->interrupt and drain delay, kevent, and bh_work (repeating
+  cancel_work_sync(&dev->bh_work) after each kevent cancellation) before
+  ->unbind() and again before free_netdev().
 
-Do you have any thought on the current update? Please do comment for us 
-to update in v3.
+Found by code inspection with AI assistance and verified in QEMU over
+dummy_hcd (KASAN + lockdep + DEBUG_OBJECTS; no physical USB Ethernet
+hardware tested).
 
-Thank you.
+Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+---
+v2:
+- Kick dev->bh_work in usbnet_terminate_urbs() when dev->done is non-empty
+  before wait_skb_queue_empty(&dev->done), preventing a hang under
+  rtnl_lock() when unplugging (or suspending) a down FLAG_AVOID_UNLINK_URBS
+  device with an orphaned dev->done skb left by usbnet_stop() (reported by
+  Sashiko AI review).
+- Repeat cancel_work_sync(&dev->bh_work) after each
+  cancel_work_sync(&dev->kevent) in usbnet_disconnect() so a kevent
+  running during disconnect cannot leave dev->bh_work pending across
+  ->unbind() or free_netdev() (reported by Sashiko AI review).
+- Refine commit message to focus on the upstream issues and fix; move v2
+  changelog and v1 negative-control notes below the '---' line.
 
-Best Regard,
-KhaiWen
+Link: https://lore.kernel.org/netdev/20261218015742.2804569-1-shunsheng1218@gmail.com/
+
+Tested in QEMU over dummy_hcd with KASAN, lockdep, DEBUG_OBJECTS, and
+kprobes on usb_submit_urb() and free_netdev():
+- v1 negative controls reproduced both the rtnl_lock() hang on a down
+  FLAG_AVOID_UNLINK_URBS device with an orphaned dev->done skb and a KASAN
+  slab-use-after-free when kevent re-queues dev->bh_work during disconnect;
+- v2 passed both targeted regressions, multi-threaded TX + unplug, TX
+  error injection, reopen cycles, FLAG_AVOID_UNLINK_URBS down-state
+  unplug, synthetic status/work/ep0-shutdown unbind tests under both
+  soft_unbind=0 and soft_unbind=1, and runtime PM autosuspend/auto-resume
+  (UP TX-triggered resume, DOWN with an orphaned dev->done skb, and unplug
+  while autosuspended); no physical USB Ethernet or Sierra hardware tested.
+
+ drivers/net/usb/usbnet.c | 52 ++++++++++++++++++++++++++++++++++------
+ 1 file changed, 45 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
+index 5f39e54cca87a..e6d9a1cbd6b24 100644
+--- a/drivers/net/usb/usbnet.c
++++ b/drivers/net/usb/usbnet.c
+@@ -20,7 +20,9 @@
+ #include <linux/module.h>
+ #include <linux/hex.h>
+ #include <linux/init.h>
++#include <linux/bitops.h>
+ #include <linux/netdevice.h>
++#include <linux/rtnetlink.h>
+ #include <linux/etherdevice.h>
+ #include <linux/ctype.h>
+ #include <linux/ethtool.h>
+@@ -193,6 +195,9 @@ static void intr_complete(struct urb *urb)
+ 	struct usbnet	*dev = urb->context;
+ 	int		status = urb->status;
+ 
++	if (usbnet_going_away(dev))
++		return;
++
+ 	switch (status) {
+ 	/* success */
+ 	case 0:
+@@ -214,6 +219,9 @@ static void intr_complete(struct urb *urb)
+ 		break;
+ 	}
+ 
++	if (usbnet_going_away(dev))
++		return;
++
+ 	status = usb_submit_urb(urb, GFP_ATOMIC);
+ 	if (status != 0)
+ 		netif_err(dev, timer, dev->net,
+@@ -553,7 +561,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
+ 		default:
+ 			netif_dbg(dev, rx_err, dev->net,
+ 				  "rx submit, %d\n", retval);
+-			queue_work(system_bh_wq, &dev->bh_work);
++			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
++			    !usbnet_going_away(dev))
++				queue_work(system_bh_wq, &dev->bh_work);
+ 			break;
+ 		case 0:
+ 			__usbnet_queue_skb(&dev->rxq, skb, rx_start);
+@@ -643,7 +653,9 @@ static void rx_complete(struct urb *urb)
+ 	case -ETIME:
+ 	case -EILSEQ:
+ 		dev->net->stats.rx_errors++;
+-		if (!timer_pending(&dev->delay)) {
++		if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
++		    !usbnet_going_away(dev) &&
++		    !timer_pending(&dev->delay)) {
+ 			mod_timer(&dev->delay, jiffies + THROTTLE_JIFFIES);
+ 			netif_dbg(dev, link, dev->net,
+ 				  "rx throttle %d\n", urb_status);
+@@ -827,6 +839,8 @@ static void usbnet_terminate_urbs(struct usbnet *dev)
+ 	/* maybe wait for deletions to finish. */
+ 	wait_skb_queue_empty(&dev->rxq);
+ 	wait_skb_queue_empty(&dev->txq);
++	if (!skb_queue_empty_lockless(&dev->done))
++		queue_work(system_bh_wq, &dev->bh_work);
+ 	wait_skb_queue_empty(&dev->done);
+ 	netif_dbg(dev, ifdown, dev->net,
+ 		  "waited for %d urb completions\n", temp);
+@@ -862,7 +876,7 @@ int usbnet_stop(struct net_device *net)
+ 				   info->description);
+ 	}
+ 
+-	if (!(info->flags & FLAG_AVOID_UNLINK_URBS))
++	if (!(info->flags & FLAG_AVOID_UNLINK_URBS) || usbnet_going_away(dev))
+ 		usbnet_terminate_urbs(dev);
+ 
+ 	usbnet_status_stop(dev);
+@@ -872,7 +886,7 @@ int usbnet_stop(struct net_device *net)
+ 	mpn = !test_and_clear_bit(EVENT_NO_RUNTIME_PM, &dev->flags);
+ 
+ 	/* deferred work (timer, softirq, task) must also stop */
+-	dev->flags = 0;
++	set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0);
+ 	timer_delete_sync(&dev->delay);
+ 	cancel_work_sync(&dev->bh_work);
+ 	cancel_work_sync(&dev->kevent);
+@@ -911,6 +925,9 @@ int usbnet_open(struct net_device *net)
+ 	int			retval;
+ 	const struct driver_info *info = dev->driver_info;
+ 
++	if (usbnet_going_away(dev))
++		return -ENODEV;
++
+ 	if ((retval = usb_autopm_get_interface(dev->intf)) < 0) {
+ 		netif_info(dev, ifup, dev->net,
+ 			   "resumption fail (%d) usbnet usb-%s-%s, %s\n",
+@@ -1343,7 +1360,9 @@ static void tx_complete(struct urb *urb)
+ 		case -ETIME:
+ 		case -EILSEQ:
+ 			usb_mark_last_busy(dev->udev);
+-			if (!timer_pending(&dev->delay)) {
++			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
++			    !usbnet_going_away(dev) &&
++			    !timer_pending(&dev->delay)) {
+ 				mod_timer(&dev->delay,
+ 					  jiffies + THROTTLE_JIFFIES);
+ 				netif_dbg(dev, link, dev->net,
+@@ -1493,6 +1512,10 @@ netdev_tx_t usbnet_start_xmit(struct sk_buff *skb, struct net_device *net)
+ 	}
+ 
+ 	spin_lock_irqsave(&dev->txq.lock, flags);
++	if (usbnet_going_away(dev)) {
++		spin_unlock_irqrestore(&dev->txq.lock, flags);
++		goto drop;
++	}
+ 	retval = usb_autopm_get_interface_async(dev->intf);
+ 	if (retval < 0) {
+ 		spin_unlock_irqrestore(&dev->txq.lock, flags);
+@@ -1696,9 +1719,20 @@ void usbnet_disconnect(struct usb_interface *intf)
+ 		   dev->driver_info->description);
+ 
+ 	net = dev->net;
+-	unregister_netdev(net);
+ 
++	rtnl_lock();
++	netif_device_detach(net);
++	if (!netif_running(net))
++		usbnet_terminate_urbs(dev);
++	unregister_netdevice(net);
++	rtnl_unlock();
++
++	usb_kill_urb(dev->interrupt);
++
++	timer_delete_sync(&dev->delay);
++	cancel_work_sync(&dev->bh_work);
+ 	cancel_work_sync(&dev->kevent);
++	cancel_work_sync(&dev->bh_work);
+ 
+ 	while ((urb = usb_get_from_anchor(&dev->deferred))) {
+ 		dev_kfree_skb(urb->context);
+@@ -1706,10 +1740,14 @@ void usbnet_disconnect(struct usb_interface *intf)
+ 		usb_free_urb(urb);
+ 	}
+ 
++	usbnet_purge_paused_rxq(dev);
++
+ 	if (dev->driver_info->unbind)
+ 		dev->driver_info->unbind(dev, intf);
+ 
+-	usb_kill_urb(dev->interrupt);
++	cancel_work_sync(&dev->kevent);
++	cancel_work_sync(&dev->bh_work);
++
+ 	usb_free_urb(dev->interrupt);
+ 	kfree(dev->padding_pkt);
+ 
+-- 
+2.34.1
+
