@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874471;
-	b=DIKe3bBvAJy72LnKeF8+V5LpL47LuIHwYUbNS58R+IRe4MEN/DTuIj8DarhuIjtVsMQC
-	 VhkQoRuzdOJuSzddoWrV4FkQGhE3i7A9eIk9FVG2VY9VCFpz5avVYnV8LyEwFbZTxozkX
-	 I1rHbsQFL/kKzP3OGWm9uGk3ccErQyG9uI7ha7zLDzb8dC+CxFjSaCmbTZ84dOPdu9ZlX
-	 C43ZxALL6cBh8W17LiCilLNJ2WlMFlPL6xPeedosueHuyB+/Io71USZ2O/UDTcadn2X+O
-	 ExRv5rMo4pYJJPnEdQPFRoEUoyo0o/D+1EA1XxrVZSZOt2n9IpAU2Q4uZvQvBBYXBhw==
+	t=1797874482;
+	b=mL7iGpHNyEPccM3IqZKz8LOJFhSfKuf2wYVWi3oQcQ6A9cvDDFdxNuSRkO8oVqYZOk0c
+	 ZjMPsFLjyths+2jOxWZQa8O+Me0Us4iIZZNmPHWiWH6bri9wVm7JVAwBZv3Fi7ByfshQr
+	 +UWPjG7VYj47A3bln7onajjmtr6qfHMM9/HQkhKSsN5J6aVwp60gKmy6macr8hfKLMDAj
+	 Wsdrju0FOGaclMWxuapidRApY4ZKGP1zdJzGZYmblZUfj9kMzP6HQP4QnJXDPU8WmZaoG
+	 LLo2HuWd/pqy5dHN73UtiWc1BEszxcEDFYax/VznAYTyRJt20Uzzpz1wwh8QqXc2gCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
-	b=bScML7leQGHDlcyKeDANPo9uYQWuohpfv4zcCR3M8LJTIHsTQtB33II3TPpCDLsWFU6N
-	 9HtK76zgRlG/vAR/PmgnqDJJdzN6uWIirmnD1Ic5HtOt6NSWucSGniB9WDj0aPkKK0n7U
-	 upj/7Ror8SbijZTkSxxi5Gj2gSjHX9TFVUBX1zuGW8VWP3ddhM0y/IAImsUtntAkjkyZU
-	 Zsl+NA5X5FcK59tMh6Rtp8EYTNOVy9OsfzB48imtvBqI4yZ3B9uY3zpL99szXCDvMWlXw
-	 x1F4+M+ttU7mRgSV4k33TQtytapeIZthyoKcLJ3Y2R3rcb96IIic1Gxoylxan9hUA9g==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=6sRJAUQ/x9Pgxqd8fV41rVLEA8w+v+KrUdWXQGzAhLU=;
+	b=dkVZ6qlQp07vDNL2sjTUl5/yWeCA1t0SXpDCmPNtQ0SLg/vYD4D6GNVxyTFcS/3Jti2y
+	 4PxWMmDF5j+SJoVIJ9YWZF88iPP2jsFy+KJS51yTY/GwPhnBWT5RDnG3Sb5Gic6RfWsvj
+	 Eivdg7WK3VvA8NZEeLz+WCgomxwBctZpl570XTo6d/nlLQsRhQPV3lPF6lxxy9KdYlcIz
+	 DL1NTvsFM4sB79y8qiXFHFK7hpK93kOWKw6quKsHU+T+pc4Sm1fRsHGDo1QwGACt4DQTY
+	 sozHqej2wKve6ZY5ytqMt1xXF6r0pNeP07BcNIkooD4s4IaKhbJSfBssi8ndGdmN5tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5fP9ThK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C83160A8D0E;
-	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C01860A92D3;
+	Mon, 21 Dec 2026 17:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244441F000DC;
-	Mon, 21 Dec 2026 17:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5fP9ThK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3711F000D9;
+	Mon, 21 Dec 2026 17:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874471;
-	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
+	s=k20260515; t=1797874482;
+	bh=6sRJAUQ/x9Pgxqd8fV41rVLEA8w+v+KrUdWXQGzAhLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F+M6cIQ19q73hkPhGxG452QhWrGh3atn3r3hOBsGj7fpZx6kKvADDNXNw1Aqg7dUj
-	 ykktgyJFxprIJvcJLI6hfyrFvrcTZ13hckJfDRi5dHIYV26uZ1JtbR81RBrjijsY83
-	 GzD2kBZg8JiT9lLvSk6yIt9qp6BJZFw2wxPKLFc4IZEmybHTYUI/HCIznQal+WHY/+
-	 ieqNzEC+kkEsBOkolFzockdsi7XWm7J1CvmQBykYOC2mAFTNpeLA3vxiX8PWrGlYkT
-	 ADuHN+45we0Nzku2BqFaK3U/2WhgcX1bk137PjJMuuxZFS1B0LxfDN3cnb/cS/OhqO
-	 W863jXrk94Ehg==
+	b=i5fP9ThK6UDilLm/uko5uleT3oMKkmRNk+1DXJPajZ4Z+OT/rsrMhX1FK4IQ/peQB
+	 spFy7vwco4tOPKIJBKwHSPJ/3QEb8qmtgtl+Kpht3p0FdFx8E35wjB8IZd5PPZyF8+
+	 n7nt140McYv0Xd5cuDZzhaCbJooV+RTs+OGdYKPJDhvyEzedV7MTpqRTyzzYGZvCkX
+	 1upfPNOkg7cHmHkIMnwTC2v86v7n9p925oAunW9Wi+RQh9Tf+++1RGLgax3Xt/qiYs
+	 sddv6sQ1EexxBn/P9zPe86+Z2VKKDG1lN+nFTF/qV2TmFaCx9OoBrWoRUgowDhCxeB
+	 hNla+0dXLyzqw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Giunta <marco_giunta@outlook.it>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: David Belanger <david.belanger@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: ideapad-laptop: Map Smart Connect hotkey to KEY_LINK_PHONE
-Date: Mon, 21 Dec 2026 11:59:59 -0500
-Message-ID: <20261221171316.1184659-684-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Disable gfxoff for CU occupancy
+Date: Mon, 21 Dec 2026 12:00:06 -0500
+Message-ID: <20261221171316.1184659-691-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,245 +69,324 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marco Giunta <marco_giunta@outlook.it>
+From: David Belanger <david.belanger@amd.com>
 
-[ Upstream commit ccc8c8481c1fce1ec092a91883f3a7604f70fc06 ]
+[ Upstream commit 2753320ced79623135c0cc37accbf68fc7cdad28 ]
 
-On certain 2025 Lenovo laptops, such as the Yoga Pro 7 14ASP10 and Legion
-Pro 7 16AFR10H, the F11 key includes a symbol showing a laptop, a tablet
-and a smartphone. According to the user manual, the key starts the Lenovo
-Smart Connect app, which connects the laptop to phones and tablets.
+Disable gfxoff while collecting CU occupancy data.
 
-These laptops send WMI hotkey event 0x48 (scancode 0x148) when the key
-is pressed, which is currently reported as KEY_UNKNOWN. Map it to
-KEY_LINK_PHONE as the closest match, as thinkpad_acpi does for the
-Microsoft Phone Link and Intel Unison keys, see
-commit 7ba618e893a4 ("platform/x86: thinkpad_acpi: Add support for new
-phone link hotkey") and commit b511bbfe4242 ("platform/x86: thinkpad_acpi:
-handle HKEY 0x1402 event").
-
-Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
-Link: https://patch.msgid.link/SN6PR19MB2303EBD5288E51BA50D904EFFCB92@SN6PR19MB2303.namprd19.prod.outlook.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reported-by: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: David Belanger <david.belanger@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ccc8c8481c1fc: ideapad-laptop, map the Smart Connect hotkey to
-KEY_LINK_PHONE (local tree v7.3.6)
+**Backport `2753320ced79` to the checked-out v7.3.6 tree.** Its KFD
+occupancy reader accesses live graphics registers without holding the
+graphics engine out of GFXOFF. A process can own a queue while the GPU
+has no waves in flight, so the existing queue-count check does not
+establish that the engine is awake. The AMDGPU maintainer identified
+this issue specifically for GFX11 and GFX12, both of which have
+occupancy callbacks in this checkout. The two-line fix applies and
+builds independently. [Local occupancy reader](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:281) · [Maintainer
+discussion](https://lore.kernel.org/amd-
+gfx/58a506b4-291d-4e69-9ddb-931e51ecb4ba@amd.com/)
 
-My verdict is YES. This adds a hotkey keymap entry for existing
-hardware, the same kind of change as a device-ID or quirk addition. It
-is one table line in a driver this tree already has. The patch doesn't
-apply cleanly but goes in with fuzz 1, and ideapad keymap additions have
-gone to stable at least eight times before.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** Subsystem `drm/amdkfd`. Action `Disable`. Hold the
+  graphics engine out of GFXOFF while collecting compute-unit occupancy.
+- **1.2 Record:** `Reported-by: Alex Deucher
+  <alexander.deucher@amd.com>`, `Reviewed-by: Alex Deucher
+  <alexander.deucher@amd.com>`, `Signed-off-by: David Belanger
+  <david.belanger@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. One person reported and reviewed the
+  issue. The commit has no `Fixes`, `Tested-by`, `Acked-by`, `Link`, or
+  `Cc` trailer.
+- **1.3 Record:** The body describes the power-management change in one
+  sentence. It gives no observed output, crash trace, reproducer,
+  affected version, or hardware test result. The earlier review supplies
+  the missing rationale about register access.
+- **1.4 Record:** This is a hardware-access correctness fix. The
+  existing sysfs operation needs a power-management request while it
+  samples the device. [Original submission and
+  review](https://lore.kernel.org/amd-
+  gfx/20260821142526.276153-2-david.belanger@amd.com/)
 
-**1.1 Subject.** Record: subsystem `platform/x86: ideapad-laptop`; verb
-"Map"; intent: report WMI hotkey 0x48 as KEY_LINK_PHONE instead of
-KEY_UNKNOWN.
+### Phase 2 — Diff
 
-**1.2 Tags.** Record:
-- Signed-off-by: Marco Giunta, the author.
-- Link: patch.msgid.link/SN6PR19MB2303…
-- Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-- No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **2.1 Record:** One file, `drivers/gpu/drm/amd/amdkfd/kfd_process.c`,
+  with **2 additions and 0 deletions**. One hunk changes one function,
+  `kfd_get_cu_occupancy()`.
+- **2.2 Record:** Previously the function called `get_cu_occupancy`
+  directly. The patch calls `amdgpu_gfx_off_ctrl(adev, false)`
+  immediately before the callback and `amdgpu_gfx_off_ctrl(adev, true)`
+  immediately afterward. The missing-callback, zero-queue, and
+  allocation-failure exits all precede the pair. Queue matching and
+  arithmetic follow it.
+- **2.3 Record:** The bug is an unguarded hardware register transaction.
+  The callback selects queues and shader engines and reads live wave
+  counters. Its register-selection mutexes serialize access among
+  callers. The separate GFXOFF request controls whether firmware may
+  power down the engine during that access. [GFX11
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v11.c:905) · [GFXOFF
+  documentation](/home/sasha/linux-
+  cve/Documentation/gpu/amdgpu/thermal.rst:115)
+- **2.4 Record:** The request and release are balanced, with no
+  intervening return. The helper checks `PP_GFXOFF_MASK`, protects its
+  request count with a mutex, and permits GFXOFF again only after the
+  last request is released. Its mutex is released before the occupancy
+  callback acquires the register locks. [Power-control
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:926)
 
-**1.3 Body.** Record: on 2025 Lenovo laptops (Yoga Pro 7 14ASP10, Legion
-Pro 7 16AFR10H), the F11 "Smart Connect" key sends WMI event 0x48
-(scancode 0x148). The kernel reports it as KEY_UNKNOWN, so the key does
-nothing useful. The commit maps it to KEY_LINK_PHONE, as thinkpad_acpi
-already does for its phone-link keys.
+### Phase 3 — Git history
 
-**1.4 Hidden bug fix?** Record: not a hidden memory-safety fix. It is a
-hardware-enablement fix: a key on shipping hardware does not work, and
-adding a keymap entry fixes it.
+- **3.1 Record:** `f2fa07b39faf` introduced the sysfs reader and its
+  unguarded callback. `43a4bc828c5b` supplied the GFX9 register
+  collector. The reader first appeared in the v5.10 development cycle.
+  Blame attributes the current call arguments to later occupancy
+  changes, `6ae9e1aba97e` and `e45b011d2c41`.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of
+  `f2fa07b39faf` independently establishes the origin of the call, and
+  ancestry confirms it is in this checkout.
+- **3.3 Record:** Related changes updated occupancy calculations,
+  corrected GFX9.4.3 accounting, and moved the sample array to dynamic
+  allocation (`922f0e00017b`). The candidate was submitted as patch 2/2.
+  Patch 1 added GFX10/10.3 callbacks in separate files.
+- **3.4 Record:** David Belanger is a regular KFD contributor. His local
+  history includes the GFX12 KFD interface and queue-manager support.
+  `MAINTAINERS` lists Felix Kuehling for KFD and Alex Deucher as an
+  AMDGPU maintainer. [KFD entry](/home/sasha/linux-cve/MAINTAINERS:1217)
+  · [AMDGPU entry](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** Patch 1, `940850827f70`, is absent from local `HEAD`.
+  Patch 2 uses only the existing common callback and an existing helper
+  already called elsewhere in `kfd_process.c`. Its standalone
+  application and build succeeded.
 
-## Phase 2: Diff
+### Phase 4 — Mailing lists
 
-**2.1 Inventory.** Record: one file, +2/-0 (a comment and a `KE_KEY`
-entry in the static `ideapad_keymap[]` table). No function logic
-changes. Single-file, surgical.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, v1. Alex Deucher reviewed the series. The three-message
+  submission thread contains no objection, requested revision, test
+  result, or stable nomination. [Submission
+  thread](https://lore.kernel.org/amd-
+  gfx/20260821142526.276153-2-david.belanger@amd.com/)
+- **4.2 Record:** The patch went to `amd-gfx@lists.freedesktop.org`,
+  with David Belanger and Alex Deucher copied. Deucher replied with his
+  review. Felix Kuehling was not individually listed among the original
+  recipients.
+- **4.3 Record:** In the earlier GFX11 review, Deucher identified the
+  need to disallow GFXOFF during MMIO and explicitly extended the
+  concern to GFX12. Belanger proposed protecting the common caller,
+  including GFX9. A GFX12 reviewer observed that active waves already
+  prevent GFXOFF. This was a code-review finding. I found no measured
+  bad sample, field failure, or count of affected users. [GFX11
+  discussion](https://lore.kernel.org/amd-
+  gfx/58a506b4-291d-4e69-9ddb-931e51ecb4ba@amd.com/) · [GFX12 reviewer
+  reply](https://lore.kernel.org/amd-gfx/MN6PR12MB859093D27307262B599885
+  93FBA62@MN6PR12MB8590.namprd12.prod.outlook.com/)
+- **4.4 Record:** Patch 1 ports occupancy support to GFX10/10.3. The
+  earlier discussion establishes a reason for patch 2 on the already-
+  supported backends, independently of that enablement. [Patch
+  1](https://lore.kernel.org/amd-
+  gfx/20260821142526.276153-1-david.belanger@amd.com/)
+- **4.5 Record:** Searches of the stable archive for occupancy and
+  GFXOFF returned no matching discussion. I found no stable-specific
+  objection or nomination.
 
-**2.2 Flow.** Record: `ideapad_wmi_notify()` →
-`ideapad_input_report(priv, value | IDEAPAD_WMI_KEY)` →
-`sparse_keymap_report_event()`. Before the patch, 0x148 has no table
-entry and is reported as KEY_UNKNOWN. After it, 0x148 is reported as
-KEY_LINK_PHONE.
+### Phase 5 — Code semantics
 
-**2.3 Mechanism.** Record: category (h), a hardware workaround. It is a
-keymap-table addition, the same class as a device-ID or quirk entry.
+- **5.1 Record:** `kfd_get_cu_occupancy()` is the only modified
+  function.
+- **5.2 Record:** Its sole direct caller is `kfd_procfs_stats_show()`,
+  the sysfs statistics read handler. The affected operation runs in the
+  reader’s process context. [Read dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:437)
+- **5.3 Record:** The helper allocates a sample array, invokes the
+  hardware callback, matches sampled doorbells to the process’s queues,
+  converts waves to occupied CUs, and frees the array. This tree
+  registers GFX9-family, GFX11, GFX12, and GFX12.1 implementations. They
+  select hardware registers and read `SPI_CSQ_WF_ACTIVE_STATUS` and per-
+  queue wave counts.
+- **5.4 Record:** Reading
+  `/sys/class/kfd/kfd/proc/<pid>/stats_<gpuid>/cu_occupancy` reaches the
+  callback when the device supplies it, the process has a queue, and
+  allocation succeeds. KFD creates the attribute with mode `0444`, so an
+  unprivileged reader with access to the sysfs path can invoke it.
+  [Attribute creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:577) · [File
+  mode](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:55)
+- **5.5 Record:** The local GFX11 register-dump path already uses the
+  same GFXOFF pair around compute-queue register accesses, including
+  `CP_HQD_PQ_DOORBELL_CONTROL`, which the occupancy backend also reads.
+  KFD uses the pair around address-watch programming as well. [GFX11
+  register dump](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c:6978) · [KFD address-watch
+  code](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_debug.c:448)
 
-**2.4 Quality.** Record: obviously correct. KEY_LINK_PHONE (0x1bf)
-exists in uapi, and no other entry uses 0x48, so nothing conflicts. The
-only behaviour change is on machines that already send 0x48, which today
-get KEY_UNKNOWN. Regression risk is essentially zero.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The unguarded call is present at
+  [kfd_process.c:321](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:321).
+- **6.2 Record:** **Clean apply.** `git apply --check` passed against
+  the checkout. In a temporary checkout of the exact same `HEAD`, the
+  unchanged patch compiled to `kfd_process.o` with `CONFIG_DRM_AMDGPU=y`
+  and `CONFIG_HSA_AMD=y`.
+- **6.3 Record:** The local history includes GFX11 and GFX12 occupancy
+  support (`290e0be2abb7`, `fb1e65a80dd9`). Neither the common reader
+  nor those callbacks supplies an equivalent guard. There are device-
+  specific compute-idle workarounds, including one for older GFX11 MES
+  firmware, but they do not cover GFX12 or all GFX11 firmware. [Compute-
+  idle handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c:751)
 
-**3.1 Blame.** Record: the neighbouring WMI keymap entries come from
-02c6e43397c39e, 36e66be874a7ea, f492f5f3e4e540, f32e02417614d3 and
-cbf3dc32609b97. The keymap infrastructure has been in the tree for many
-releases.
+### Phase 7 — Subsystem
 
-**3.2 Fixes:.** Record: no Fixes: tag, which is expected for a keymap
-addition.
+- **7.1 Record:** **IMPORTANT, driver-specific.** This affects the AMD
+  KFD compute driver and its userspace monitoring interface.
+  `CONFIG_HSA_AMD` depends on `DRM_AMDGPU`. [Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  local AMDKFD commits include November fixes for queue handling,
+  process teardown, and GPU reset.
 
-**3.3 File history.** Record: upstream, the commit sits between
-995b085f0e287 (adds the 0x46 Mode key) and 97fa641b21c0b. 995b085f0e287
-is not in v7.3.6, and its added line is in this patch's trailing
-context. That is the only interaction. There is no functional
-dependency.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** Record: occasional contributor (one other platform
-commit, 6f5f85d10e937). The pdx86 maintainer reviewed and applied it.
+- **8.1 Record:** The affected population is users reading per-process
+  occupancy on KFD devices with an occupancy callback and enabled
+  GFXOFF.
+- **8.2 Record:** The relevant condition is an existing queue and a
+  graphics engine eligible for power-down during sampling. KFD
+  increments `qpd->queue_count` when it adds a queue, independently of
+  the queue’s `is_active` flag. Thus the reader passes its early check
+  even for an idle queue. Trigger frequency is unmeasured. [Queue
+  accounting](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2307)
+- **8.3 Record:** **MEDIUM** for monitoring correctness. The verified
+  defect is that the reader samples live registers without establishing
+  the required power state. The resulting occupancy value cannot be
+  relied upon across that transition. The exact hardware response,
+  including any hang or reset, is unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  covers every existing backend at one call site and respects other
+  callers’ power requests. The trade-off is that polling the statistic
+  can wake the graphics engine and delay its return to GFXOFF. The
+  ordinary re-enable delay in this tree is 100 ms. [Delay
+  definition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:42)
 
-**3.5 Prerequisites.** Record: only KEY_LINK_PHONE (1bebc7869c99d),
-which is in this tree. The commit stands alone.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes the maintainer’s
+  identification of the MMIO requirement, a reachable unguarded path in
+  this tree, an established local pattern for the same register, and
+  successful standalone application, compilation, and control-flow
+  testing. The costs are the power impact of polling and the absence of
+  hardware validation. Field incidence and the exact hardware symptom
+  remain unresolved.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-**4.1 Discussion.** Record: `b4 dig -a` found a single v1 (2026-09-16)
-and no other revisions. The thread has two messages: the patch and
-Ilpo's "applied to review-ilpo-next" reply. No objections, no stable
-discussion.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Balanced request, maintainer
+review, object build, and five mocked control-flow cases. Hardware
+behavior was not tested. |
+| Fixes a real user-facing bug | PASS | An existing readable sysfs
+statistic accesses live registers without the power guard identified in
+review. |
+| Important issue | PASS | Hardware-access correctness in a userspace
+monitoring interface, assessed at medium severity. |
+| Small and contained | PASS | Two added lines, one function, one file.
+|
+| No new feature or API | PASS | Uses an existing helper around an
+existing operation. |
+| Applies to the local tree | PASS | Exact upstream diff applies and
+compiles on v7.3.6. |
 
-**4.2 Reviewers.** Record: Ilpo Järvinen, the subsystem maintainer.
+- **9.3 Record:** No special exception is needed. This corrects power
+  sequencing for an existing hardware operation.
+- **9.4 Record:** Backport the two-line common-caller fix on its own.
+  The GFX10/10.3 enablement is unnecessary for this tree to benefit.
 
-**4.3 Bug report.** Record: none linked. The motivation is the author's
-own hardware and the user manual.
+### Verification
 
-**4.4 Series.** Record: standalone single patch.
-
-**4.5 Stable history.** Record: in ~/stable-queue, the only ideapad-
-laptop patch in 7.3.6 is an unrelated one (evaluate-acpi-methods).
-Earlier stable releases did take ideapad keymap additions: 6.1.4,
-6.1.50, 6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
-
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: none modified; only the data table changes.
-
-**5.2 Callers.** Record: the table is consumed by `ideapad_input_init()`
-through sparse_keymap. Lookups happen from the WMI fn-key notify path.
-
-**5.3 Callees.** Record: `sparse_keymap_report_event()` turns the
-scancode into an input event.
-
-**5.4 Reachability.** Record: reached when the user presses the physical
-key. No security relevance.
-
-**5.5 Similar patterns.** Record: thinkpad_acpi maps 0x1320 and 0x1402
-to KEY_LINK_PHONE (thinkpad_acpi.c:3289-3290). Both of the thinkpad
-commits the message cites (7ba618e893a4, b511bbfe4242) are in the tree.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record: yes. `drivers/platform/x86/lenovo/ideapad-
-laptop.c` has `ideapad_keymap[]` with the WMI entries, and the 0x48 slot
-is unmapped.
-
-**6.2 Apply.** Record: `git apply --check` fails because the 0x46
-context line is missing. `patch -p1 --dry-run` succeeds with fuzz 1
-(offset 4), and `git apply -C2` succeeds. The resolution is trivial:
-drop the context line.
-
-**6.3 Related fixes.** Record: none already present.
-
-## Phase 7: Subsystem
-
-**7.1** Record: platform/x86 vendor driver; PERIPHERAL, but covering a
-large population of Lenovo consumer laptops.
-
-**7.2** Record: actively maintained, with regular keymap additions as
-new models ship.
-
-## Phase 8: Impact and risk
-
-**8.1** Record: owners of 2025 Lenovo Yoga/Legion models whose firmware
-sends 0x48.
-
-**8.2** Record: triggered every time the key is pressed.
-
-**8.3** Record: the key emits KEY_UNKNOWN and is unusable. Userspace can
-remap only through hwdb, by scancode. Severity is LOW-MEDIUM, a
-functional hardware issue.
-
-**8.4** Record: small benefit (a working key on current hardware)
-against near-zero risk (one table entry). The trade-off is favourable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For: a hardware keymap addition to an existing driver, two lines,
-  reviewed by the maintainer, with a long record of the same kind of
-  change going to stable.
-- Against: not a crash or security fix, and it needs a fuzzed apply.
-- Unresolved: nothing material.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS.
-2. Fixes a real issue: PASS (a non-working key on shipping laptops).
-3. Important issue: FAIL on strict severity, but the hardware exception
-   covers it.
-4. Small and contained: PASS (+2 lines).
-5. No new features or APIs: PASS. KEY_LINK_PHONE already exists, so this
-   only maps hardware to an existing code.
-6. Applies to this tree: PASS, with fuzz 1.
-
-**9.3 Exception.** Record: the hardware quirk/keymap category,
-equivalent to a device-ID addition.
-
-## Verification
-- [Phase 1] Read the upstream commit ccc8c8481c1fc on origin/master:
-  tags as listed; first in next-20261016.
-- [Phase 2] Read `ideapad_wmi_notify()`: fn-key events go through
-  `ideapad_input_report()`, then `sparse_keymap_report_event()`. No 0x48
-  entry exists in the local keymap.
-- [Phase 3] git blame on lines 1355-1370 shows a long-standing keymap.
-  `git merge-base --is-ancestor 995b085f0e287 HEAD` returned 1 (not in
-  tree), which explains the context mismatch.
-- [Phase 3] 1bebc7869c99d (KEY_LINK_PHONE), 7ba618e893a4 and
-  b511bbfe4242 are all ancestors of HEAD.
-- [Phase 4] `b4 dig -a` found only v1. The saved thread holds just the
-  maintainer's "applied" reply, with no objections and no stable
-  discussion.
-- [Phase 4] ~/stable-queue: ideapad keymap additions in 6.1.4, 6.1.50,
-  6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` failed
-  on context; `patch --dry-run` succeeded with fuzz 1; `git apply -C2
-  --check` succeeded.
-- UNVERIFIED: whether other Lenovo models send 0x48 with a different
-  meaning. If any did, they would get KEY_LINK_PHONE instead of
-  KEY_UNKNOWN, which is harmless.
+| Phase | Actions and results |
+|---|---|
+| 1 | A path-limited subject search located
+`2753320ced79623135c0cc37accbf68fc7cdad28`. `git show` confirmed its
+author, message, four trailers, and the supplied diff’s blob IDs. |
+| 2 | Examined the full hunk, its `--numstat`, the surrounding returns,
+and both sides of `amdgpu_gfx_do_off_ctrl()`. Confirmed one balanced
+pair around the hardware call. |
+| 3 | Ran line-limited blame, inspected the introducing commit, checked
+release ancestry, and inspected the GFX9 callback at v5.10-rc1. Path-
+limited file and author histories, the two series commits, and
+`MAINTAINERS` established provenance and roles. |
+| 4 | Ran `b4 dig` by commit, then with `-a`, `-w`, and `-m`. Read the
+three-message mbox and searched the earlier GFX11/GFX12 discussion.
+Direct archive page fetches failed, but the archive’s mbox interface
+returned the messages. Both the stable archive query and a stable-list-
+filtered search returned no matches. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection for sysfs registration, permissions, callers, all four
+callback implementations, hardware register accesses, and sibling power
+guards. |
+| 6 | Checked `git describe`, Makefile version fields, ancestry, local
+file history, and the clean target file. `git apply --check` passed. The
+first isolated build lacked a SELinux host-tool header in the sparse
+checkout. After including the header, the build passed. `file`, `nm`,
+and `objdump` confirmed an x86-64 object with the disable and release
+calls surrounding the indirect callback. The original checkout’s target
+file has no diff. |
+| 7 | Read the KFD Kconfig dependencies and maintainer entries and
+inspected the latest 20 path-limited AMDKFD commits. |
+| 8 | Checked queue-count updates against `is_active`, the GFXOFF
+documentation, firmware-specific compute-idle handling, and the delay
+constant. A harness using the exact patched function passed five cases:
+absent callback, zero queues, allocation failure, a queued process with
+zero waves, and mixed waves with existing power requests. |
+| 9 | Compared the results with `Documentation/process/stable-kernel-
+rules.rst`. **Unverified:** hardware reproduction, actual erroneous
+values, field frequency, hangs, and resets. The decision rests on the
+verified register-access requirement. |
 
 **YES**
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 2 ++
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 63186d655b34f..affd16a134a58 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1362,6 +1362,8 @@ static const struct key_entry ideapad_keymap[] = {
- 	{ KE_KEY,	0x44 | IDEAPAD_WMI_KEY, { KEY_PROG1 } },
- 	/* Eye */
- 	{ KE_KEY,	0x45 | IDEAPAD_WMI_KEY, { KEY_PROG3 } },
-+	/* Lenovo Smart Connect */
-+	{ KE_KEY,	0x48 | IDEAPAD_WMI_KEY, { KEY_LINK_PHONE } },
- 	/* Performance toggle also Fn+Q, handled inside ideapad_wmi_notify() */
- 	{ KE_KEY,	0x3d | IDEAPAD_WMI_KEY, { KEY_PROG4 } },
- 	/* Mode, opens a profile chooser; the Fn+Q button cycles the profile */
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index 9ab990b0a91d1..7620ca3446c24 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -318,8 +318,10 @@ static int kfd_get_cu_occupancy(struct attribute *attr, char *buffer)
+ 	 * XCCs in the partition.
+ 	 * For PM4 queues, there is no cooperative dispatch so wave_cnt stay as it is.
+ 	 */
++	amdgpu_gfx_off_ctrl(dev->adev, false);
+ 	dev->kfd2kgd->get_cu_occupancy(dev->adev, cu_occupancy,
+ 			&max_waves_per_cu, ffs(dev->xcc_mask) - 1);
++	amdgpu_gfx_off_ctrl(dev->adev, true);
+ 
+ 	for (i = 0; i < AMDGPU_MAX_QUEUES; i++) {
+ 		if (cu_occupancy[i].wave_cnt != 0 &&
 -- 
 2.53.0
 
