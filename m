@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875349;
-	b=iMsywjrOtN9vIiwBlrADnAq9ax7NCmcrv4j/C6Wqf50fHAJFKq5v3ywxABtBpmJlIJkB
-	 Br8Xmg6T7uSU27km9+Y+vVbteXrNjR1s3jSKpYvDZeRKuEcFW0RRb+aLtEeoS5LuazYtf
-	 hRjsctnplQk8u8OI3QSlV+TYAjBHoXW/Rkl28qQSO3VQR0MvmDmxTAebqt6D53ILugiyI
-	 kOUdmvKcv0O8ElpjA9R47EygXrnUgk+T3yB2idnT6+uZvrB5yoj5B17d/nAJhY+w4KhsW
-	 KaPEK+xIGPa4mrf54qUXM7u66e5BoFOivnI2DCGheBLEu6iH4qdwxxu9pX81oZbEYGw==
+	t=1797875353;
+	b=BOccVUc/vSbz7YR6VIUgf035jBB1TAjAcgwe6vko7herI6LCnpM9JGoeITUF7xZU7iTo
+	 d9ETyJm3zY9W5nMwEhC9FEj1sHQMabaTITEvk5qJlLZ5VM+noaNALo40Gg8JjtwQPpAsH
+	 j7FsD2iFwkhkMFnOPWV4F/xpKMfmTyDuHGv9iAZDyQ7virxenh9U+Cn1cINHiWTBNtR+k
+	 068uzTMht0JUqqNR33UuyvlARSglGHRLA+1Hm+gM6EWdGFmjUPl116/9PSNrHNHaMucXn
+	 HxcMlOeZKjFD1HAkcidgt39FDNPf5738LqlKU2CY39WjdXwH0LT3vmtxLyrh5vAW6ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZPVr1oQ29/1+vXA9kJ5k9+yed6iMWeMYz1OKBbC2igI=;
-	b=iSIxHWOqJDO1XF05qUL6dtBvt0XyXy3ZbSoge9QglHKrDneCMr9bInPKGeyuut87hjM+
-	 C3UvgPvmWm6qN/uwar8DdunC36pn1ZLq0IjazBYJZ41dNFt39M/gg6sx9YUYMUCsL5Zcd
-	 LG+DZc2LQF2Aqn7P8/x0NmoAKBEWm3xB+9kUPRsUvMeuF9dW/jUjVZ8AGxZbblSlPd/FX
-	 VFH4PZ4UHiC9tH7xH5pceCdfyCE6IiKv+/Tyi/WyXBNGkUE5dudMtcMDEVzGYHvg3CDvy
-	 xOf+AslDWEGAqoEQKbPd9qJdQtTw229gnEJ3cmjSC/8eOukq1XVvR+FxFoS0d8ZgiTg==
+	bh=3/U3LaCHIa9wFb+7Y2ZkCxOpiA13tCiGeW5rpcjDWdA=;
+	b=H4chw2waQzWCJ4PbgW8DsEFa3HQ3GDBAZm3VZ19MtzRkGFCOkRS6Mt1W4W/YbRkhQFxX
+	 LFwEJJtiNkWL6OOxTdHLOytjoru46HlVNazeaa2gR/KWePc7kkju/zxkuEO0L5tCL8iTe
+	 twoIoP5k5fyqw5gYF6coVx4/3MfWJYmQfCUzayjX2IhxUPLjVYPWuURrsQQ3qoDTFfhHQ
+	 holqoRSB0TwPp2McewssCumKH/18j0i5B5iXS7I7NK+oBY/81TchypDfNgx2T0oSko9pB
+	 lBVRI3IoSb8tBmvvFYVlzEthH/9WF0JZ/9sWaNmdkGlnGq64B/oP6JvKECXTuTDSWbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BExlkNb0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otBRQ4SU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CB5608DFD9;
-	Mon, 21 Dec 2026 17:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49334606BA67;
+	Mon, 21 Dec 2026 17:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BExlkNb0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6813C1F000DD;
-	Mon, 21 Dec 2026 17:49:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otBRQ4SU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455921F000DD;
+	Mon, 21 Dec 2026 17:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875349;
-	bh=ZPVr1oQ29/1+vXA9kJ5k9+yed6iMWeMYz1OKBbC2igI=;
+	s=k20260515; t=1797875353;
+	bh=3/U3LaCHIa9wFb+7Y2ZkCxOpiA13tCiGeW5rpcjDWdA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BExlkNb0XqIzOkrdBKUAeJBtdVC0vwUcHHEB7GaWjhvAaWlASpfuXT4tjjD2OZMeU
-	 8QC3Vl6MMeCjD/mf77I4iSZ6xjZcsbbc2LgAlzhVTTpSOENTEswMzfIii8fv9TenLD
-	 ptvaXsVitu+jCeRznxUAfKDKlaoe9WxCsx4SHKm4iepVEZI62rfN1pCa37bT9GK4U0
-	 z0dJw+AJgmcehPF9dLS7SHA+xSLHarsba5MCkG78GsbRfITmANRv+dB++YIb25gCw3
-	 T2C9C1KnQ1+5GtLKtUc1g2wuYmjJ36JYxZhnfWFgeHOrlg6dSl3w9z0BMVtyUTI9bB
-	 /ablGGNAdSIuA==
+	b=otBRQ4SU7stiyjxMpu91VRQj/RAP3YZXYD9Jec54eKZipIMPpBd2hMpupo2+Ys1TX
+	 EcGaxh0URFgkPhtMBWUbeeo55JOR0/Yh0XMB853cjpsVXUSYV521B+97C+vk+ebDGU
+	 ZHyxMO/kBtILgb0GyvpphSp8K+kqBDyMIzfcnt/HrdT6dqKFQdeVuTjqTlF9CRNmxW
+	 8jJ1PQnrLFRNiw/HPI+9THuesScFxM4fNtothP+DQve/yV3Ejh++fc2RdVRbi33I2a
+	 yo6no1cFN1HW38ayrxvFSJ7R6bzmNQ+nW4sgrV7Rg47XM9tWR1OswnOjY3a8qyBjxf
+	 K45OcgaSj+5xA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dustin Tacy <tacydustin@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Xiaochun Li <lixiaochun@open-hieco.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	jirislaby@kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add mute LED quirk for HP OMEN 15t-ek000
-Date: Mon, 21 Dec 2026 12:08:07 -0500
-Message-ID: <20261221171316.1184659-1172-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] serial: core: Fix a potential NULL pointer dereference in uart_parse_earlycon()
+Date: Mon, 21 Dec 2026 12:08:09 -0500
+Message-ID: <20261221171316.1184659-1174-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,275 +70,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dustin Tacy <tacydustin@gmail.com>
+From: Xiaochun Li <lixiaochun@open-hieco.net>
 
-[ Upstream commit 83fb5e67c75cd27ca673121b02bf7491849bbbf4 ]
+[ Upstream commit 9d3aedc075ebbf35f33cdc4221e02341760c0b9e ]
 
-HP OMEN 15t-ek000 with PCI subsystem ID 103c:878a uses an ALC245 codec.
-The mute LED requires a quirk to work.
-Enabling ALC245_FIXUP_HP_MUTE_LED_COEFBIT on this SSID.
-Verified on my HP Omen 15t-ek000.
+console=uart and console=pl011 can reach the preferred console matching
+path without an options field when a comma is absent from the command
+line. In that case uart_parse_earlycon() receives a NULL pointer and
+immediately passes it to strncmp(), which triggers a NULL pointer
+dereference during console matching.
 
-Signed-off-by: Dustin Tacy <tacydustin@gmail.com>
-Link: https://patch.msgid.link/20261118030254.29314-1-tacydustin@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Address this by returning -EINVAL when the options pointer is missing,
+ensuring incomplete console arguments are cleanly rejected while
+preserving the behavior of all valid earlycon-style command lines.
+
+As this is a trusted string, this is not a real security issue at all as
+it can not normally happen.
+
+Signed-off-by: Xiaochun Li <lixiaochun@open-hieco.net>
+Link: https://patch.msgid.link/20260806084827.16239-1-lixiaochun@open-hieco.net
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `83fb5e67c75c` to the checked-out Linux v7.3.6 tree.**
-The HP OMEN 15t-ek000 owner verified the fix on the affected laptop.
-This tree already has the ALC245 speaker-mute LED implementation, but
-lacks the `103c:878a` entry that selects it. The one-line patch applies
-cleanly and needs no prerequisite backport. [Original
-submission](https://lore.kernel.org/linux-
-sound/20261118030254.29314-1-tacydustin@gmail.com/) · [Local quirk
-table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7605)
+**Backport `9d3aedc075eb` to the checked-out Linux v7.3.6 tree.** The
+8250 console registration path can pass `NULL` to
+`uart_parse_earlycon()`. The author documented a boot panic on that
+path, and the same unchecked call is present locally. Both patch hunks
+apply cleanly. The commit’s second example, bare `console=pl011`, does
+not reach the parser through this checkout’s command-line matching path.
+The verified 8250 case is sufficient. [Author’s panic report](https://lo
+re.kernel.org/all/2d73c05e-8e5c-43bd-b6f1-a9a97b8631bd@open-hieco.net/)
+· [Local 8250 matcher](/home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_core.c:495)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action verb `Add`. The
-stated intent is to select a mute-LED quirk for the HP OMEN 15t-ek000. |
-| 1.2 Tags | `Signed-off-by: Dustin Tacy <tacydustin@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20261118030254.29314-1-tacydustin@gmail.com` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. The author records his hardware test in the body. |
-| 1.3 Body | The author identifies an ALC245 codec and PCI subsystem ID
-`103c:878a`, reports that the mute LED needs a quirk to work, and says
-he verified it on his laptop. He gives no affected kernel version or
-crash report. |
-| 1.4 Hidden fix | “Add” describes the table edit. The user-visible
-defect is explicit: the speaker-mute indicator does not work on this
-model. |
+- **1.1 Record:** A path-limited history search located
+  `9d3aedc075ebbf35f33cdc4221e02341760c0b9e`. `git show` identifies the
+  subsystem as `serial: core`, the action as **Fix**, and the intent as
+  preventing a NULL dereference in `uart_parse_earlycon()`.
+- **1.2 Record:** The committed message has exactly three trailers, in
+  order: `Signed-off-by: Xiaochun Li <lixiaochun@open-hieco.net>`,
+  `Link:` to the v2 submission, and `Signed-off-by: Greg Kroah-Hartman
+  <gregkh@linuxfoundation.org>`. It carries no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The
+  submitted email has different trailers, recorded in Phase 4. [Linked s
+  ubmission](https://patch.msgid.link/20260806084827.16239-1-
+  lixiaochun@open-hieco.net)
+- **1.3 Record:** The body says a missing comma can leave the options
+  pointer NULL during preferred-console matching. The first `strncmp()`
+  then reads through that pointer. The body identifies trusted boot
+  input and claims no security impact. It gives neither a kernel version
+  nor a crash trace. The mailing-list reply supplies both.
+- **1.4 Record:** This is an explicit crash fix. The changed branch
+  rejects a missing input before the first read.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. One
-hunk adds a row to `alc269_fixup_tbl[]`. No function changes. |
-| 2.2 Before and after | During normal codec probe, the table previously
-had no entry for `103c:878a`. The new row selects
-`ALC245_FIXUP_HP_MUTE_LED_COEFBIT` before the driver considers pin-based
-and vendor fallbacks. |
-| 2.3 Mechanism | The missing board match is a hardware quirk. The
-existing handler sets bits 3:2 of codec coefficient `0x0b` to binary
-`10` for LED on and `01` for off. It registers the callback for the
-speaker-mute LED. |
-| 2.4 Quality and risk | The patch uses an exact subsystem ID and an
-existing handler. The three nearby OMEN IDs use
-`ALC285_FIXUP_HP_MUTE_LED`; the patch preserves all three mappings. The
-owner’s test supports the choice of the ALC245 handler for this
-particular board. |
+- **2.1 Record:** `git show --numstat -p` reports **one file, five
+  insertions, one deletion** in `drivers/tty/serial/serial_core.c`. Only
+  `uart_parse_earlycon()` and its kernel-doc change.
+- **2.2 Record:** The first hunk documents that input `p` may be NULL
+  when the entire options field is absent. The second returns `-EINVAL`
+  in that case. Previously the first operation was `strncmp(p, "mmio,",
+  5)`. The guard runs before any output parameter is written. [Local
+  parser](/home/sasha/linux-cve/drivers/tty/serial/serial_core.c:2158)
+- **2.3 Record:** The bug is a NULL read during console initialization.
+  The local generic `strncmp()` reads the first byte of its argument
+  when the count is nonzero. The author’s trace independently locates
+  the fault in `strncmp()` with `uart_parse_earlycon()` as its caller.
+  [String implementation](/home/sasha/linux-cve/lib/string.c:284) ·
+  [Panic report](https://lore.kernel.org/all/2d73c05e-8e5c-43bd-b6f1-
+  a9a97b8631bd@open-hieco.net/)
+- **2.4 Record:** I applied the patch to a temporary copy of the local
+  source and compiled the extracted parser in a host test harness. All
+  **11 patched cases** passed with each setting of the parser’s
+  endianness branch. They covered NULL input, empty and invalid strings,
+  every accepted I/O prefix, and optional trailing fields. The same ten
+  non-NULL cases passed against the original local function. On NULL
+  input, the patched function returned `-EINVAL` and preserved all three
+  output values. This was a function-level test with host library
+  substitutes.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame attributes the adjacent OMEN rows in the
-current file to driver split `aeeb85f26c3b`. Earlier history shows
-`375f8426ed99` added neighboring ID `8788`. ALC245 codec support first
-appeared in v5.7 (`7fbdcd8301a8`), and the coefficient fixup first
-appeared in v6.6 (`93dc18e11b1a`). Neither establishes when an owner
-first experienced the `878a` defect. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The history shows a missing
-model entry and identifies no specific regression commit. |
-| 3.3 Related changes | Local history includes HP ENVY mute-LED fix
-`8eb707581c17` and Pavilion quirk `775aa96c310d`. The candidate is a
-standalone table addition. |
-| 3.4 Author | A path-limited author search found this submission as
-Dustin Tacy’s only commit in the Realtek paths searched. He identifies
-himself as the hardware owner. Takashi Iwai, listed as a SOUND
-maintainer, signed off and committed it. |
-| 3.5 Prerequisites | `93dc18e11b1a` is an ancestor of local `HEAD`. The
-fixup, brightness callback, and coefficient-update helper have identical
-bodies in v7.3.6 and the candidate’s parent. |
+- **3.1 Record:** `git blame` attributes the unchecked first comparison
+  to Peter Hurley’s `73abaf87f01b`. `git show` confirms it extracted the
+  shared parser. `c7cef0a84912` then added the 8250 matcher that passes
+  its options to that parser. Ancestry checks place both commits after
+  v4.0 and in v4.1-rc1, v4.1, and local `HEAD`. The first released
+  kernel with the verified path was **v4.1**.
+- **3.2 Record:** The committed message has no `Fixes:` trailer. Both
+  mailed revisions identify `73abaf87f01b`. Inspecting that commit
+  confirmed the attribution. A path-limited search of subsequent changes
+  found address-width and I/O-type updates. The local parser still
+  contains the original unchecked comparison.
+- **3.3 Record:** The last 20 local changes to `serial_core.c` include
+  port removal, ioctl, registration, and I/O-type fixes. In particular,
+  `499485a67fba` fixes a separate NULL dereference in
+  `serial_core_unregister_port()`. The candidate is a standalone patch.
+- **3.4 Record:** Path-limited author searches found no Xiaochun Li
+  commit under `drivers/tty/serial/` on local `HEAD` and only this
+  candidate on the inspected upstream branch. Local `MAINTAINERS` lists
+  Greg Kroah-Hartman and Jiri Slaby for TTY and serial drivers. Greg is
+  the candidate’s committer and final signatory. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:27828)
+- **3.5 Record:** The function-name history search, caller inspection,
+  and application check found no prerequisite. The local parser already
+  returns `-EINVAL` for unrecognized input, and its callers already
+  handle a parse error.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the submitted diff by
-patch ID. It found one revision, v1. The thread contains the patch and
-Iwai’s acceptance reply, with no objection, requested change, or stable
-nomination. [Original thread](https://lore.kernel.org/linux-
-sound/20261118030254.29314-1-tacydustin@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87se0ywb6j.wl-tiwai@suse.de/)
-|
-| 4.2 Reviewers and recipients | Tacy sent the patch to `linux-
-sound@vger.kernel.org` and copied SOUND maintainers Jaroslav Kysela and
-Takashi Iwai, plus himself. Iwai replied. There is no separate
-`Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The original submission is the first-hand report and
-test. The archive search located one reporting owner. He verified the
-LED on the exact model and supplied no test-kernel version. |
-| 4.4 Series | The submission is a single `[PATCH]`. The archive search
-and `b4 dig -a` identified no companion patch or later revision. |
-| 4.5 Stable discussion | Stable-list archive searches for `15t-ek000`
-and `103c:878a` both returned “No results found.” |
+- **4.1 Record:** `b4 dig -c` matched v2 by patch ID. `b4 dig -a` listed
+  v1. Fetching both threads resolved that discrepancy: v1 and v2 exist,
+  and both have the same patch ID as the commit. The author’s revision
+  search found no later version. Greg asked how it was tested, and the
+  author supplied a QEMU panic trace. Greg remarked on the issue’s long
+  lifetime. Neither retrieved thread contained a technical NAK. Direct
+  web fetches were blocked, but `b4` and its public-inbox client
+  retrieved the messages. [v1 discussion](https://lore.kernel.org/all/20
+  260806061011.9007-1-lixiaochun@open-hieco.net/) · [v2 submission](http
+  s://lore.kernel.org/all/20260806084827.16239-1-lixiaochun@open-
+  hieco.net/)
+- **4.2 Record:** `b4 dig -w` identified Greg Kroah-Hartman, Jiri Slaby,
+  John Ogness, `linux-kernel`, and `linux-serial` among the original
+  recipients. Greg and Jiri replied. Neither supplied a formal review or
+  testing trailer. [Review thread](https://lore.kernel.org/all/202608060
+  61011.9007-1-lixiaochun@open-hieco.net/)
+- **4.3 Record:** Xiaochun Li reported an x86-64 QEMU boot panic on
+  v7.2-rc6. The trace runs from 8250 console initialization through
+  preferred-console matching to the faulting string comparison, and ends
+  in an idle-task panic. I found one first-hand reporter. Production
+  incidence is **unverified**. [Author’s report and trace](https://lore.
+  kernel.org/all/2d73c05e-8e5c-43bd-b6f1-a9a97b8631bd@open-hieco.net/)
+- **4.4 Record:** Both revisions were single-patch submissions.
+  Comparing their patch IDs confirmed identical code. The stated v2
+  change was adding the stable `Cc`. [Revision notes](https://lore.kerne
+  l.org/all/20260806084827.16239-1-lixiaochun@open-hieco.net/)
+- **4.5 Record:** A public-inbox search scoped to the stable list
+  returned v2 and the author’s follow-up. Greg’s automated reply to v1
+  had flagged the missing stable trailer. I found no separate technical
+  objection or personal maintainer recommendation for stable in those
+  messages. [Automated
+  reply](https://lore.kernel.org/all/2026080605-ambulance-
+  cathedral-b39f@gregkh/) · [Follow-up](https://lore.kernel.org/stable/5
+  3ba6f3e-9cf5-4af5-86de-9739709534f4@open-hieco.net/)
 
-### Phase 5 — Code semantics
+### Phase 5 — Callers and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The affected data is
-`alc269_fixup_tbl[]`. |
-| 5.2 Caller | `alc269_probe()` passes this table to
-`snd_hda_pick_fixup()` at codec probe. The driver’s codec ID table
-includes ALC245 (`0x10ec0245`). [Probe and fixup
-selection](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
-|
-| 5.3 Callees | `snd_hda_apply_fixup(..., HDA_FIXUP_ACT_PRE_PROBE)`
-dispatches the selected `HDA_FIXUP_FUNC`.
-`alc245_fixup_hp_mute_led_coefbit()` registers `coef_mute_led_set()`
-through `snd_hda_gen_add_mute_led_cdev()`. The callback updates the
-masked coefficient bits. [ALC245 handler](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:1629) |
-| 5.4 User reachability | The HDA mixer marks its master playback switch
-for speaker-LED updates. A permitted userspace mixer write can notify
-the ALSA control-LED layer, which drives the `audio-mute` trigger and
-the registered brightness callback. [Master playback
-switch](/home/sasha/linux-cve/sound/hda/codecs/generic.c:5247) · [LED
-trigger update](/home/sasha/linux-cve/sound/core/control_led.c:179) |
-| 5.5 Similar patterns | HP Victus `103c:8a25` already selects this
-exact fixup locally. The generic HP fallback instead looks for a
-firmware DMI string and uses a pin-voltage callback. Which fallback the
-unpatched laptop actually took is unverified. [Victus
-entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7695) ·
-[HP fallback](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:1303) |
+- **5.1 Record:** Diff inspection identified one modified function,
+  `uart_parse_earlycon()`. No semcode tool was available. I used `git
+  grep`, a source-tree search, and direct inspection.
+- **5.2 Record:** There are three direct callers:
+  `univ8250_console_match()` during 8250 console registration,
+  `pl011_console_match()` during PL011 console matching, and
+  `parse_options()` during early-console setup. Both matchers return
+  `-ENODEV` on parser failure. [8250](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_core.c:495) ·
+  [PL011](/home/sasha/linux-cve/drivers/tty/serial/amba-pl011.c:2643) ·
+  [Earlycon](/home/sasha/linux-cve/drivers/tty/serial/earlycon.c:86)
+- **5.3 Record:** The parser uses `strncmp()` to select the I/O type,
+  `simple_strtoull()` to decode the address, and `strchr()` to locate
+  trailing options. The new guard precedes all three. There is no
+  allocation, locking, or hardware access in the changed function.
+  [Parser body](/home/sasha/linux-
+  cve/drivers/tty/serial/serial_core.c:2161)
+- **5.4 Record:** For the 8250 case, `console_setup()` obtains NULL from
+  its comma search and stores it in the preferred-console entry. During
+  `console_init()`, `univ8250_console_init()` calls
+  `register_console()`. `try_enable_preferred_console()` forwards the
+  stored pointer to the 8250 matcher, which accepts the `uart` name and
+  calls the parser before looking up a port. This establishes boot-time
+  reachability in this checkout. No ordinary unprivileged runtime path
+  was identified. [Command-line parsing](/home/sasha/linux-
+  cve/kernel/printk/printk.c:2663) · [Callback
+  dispatch](/home/sasha/linux-cve/kernel/printk/printk.c:3915) · [8250
+  registration](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_core.c:534)
+- **5.5 Record:** The ordinary earlycon path already checks `buf` before
+  calling `parse_options()`. The PL011 example also needs qualification.
+  I compiled the local `console_setup()` with host stubs and confirmed
+  that bare `pl011` produces name `pl`, index `11`, and NULL options.
+  `pl011_console_match()` rejects that name before calling the parser.
+  [Earlycon guard](/home/sasha/linux-
+  cve/drivers/tty/serial/earlycon.c:137) · [Name
+  splitting](/home/sasha/linux-cve/kernel/printk/printk.c:2674) · [PL011
+  name check](/home/sasha/linux-cve/drivers/tty/serial/amba-
+  pl011.c:2640)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The local table goes directly from HP `8788` to `87b2`.
-The ALC245 codec and fixup are both present. |
-| 6.2 Apply check | `git apply --check --verbose` succeeded with both
-standard context and the supplied 20-line context. The hunk moved by 188
-lines and required no edit. Applying it to a temporary copy confirmed
-that `878a` was the only HP mapping changed. |
-| 6.3 Equivalent fix | Searches of the local HDA source and relevant
-file history found no entry for this SSID or model and no earlier
-equivalent model-specific fix. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The Makefile independently gives version 7.3.6. The
+  parser and callers inspected match `HEAD`. The unchecked comparison is
+  present. [Makefile](/home/sasha/linux-cve/Makefile:2) · [Faulting
+  comparison](/home/sasha/linux-
+  cve/drivers/tty/serial/serial_core.c:2161)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a 28-line offset. **Clean application, no edits required.** The
+  working-tree source was unchanged by verification.
+- **6.3 Record:** The candidate is not an ancestor of `HEAD`. A path-
+  limited subject search found no equivalent fix, and direct inspection
+  confirmed that neither the shared parser nor the 8250 matcher guards
+  this input.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The change is in
-the ALSA Realtek HDA codec driver and targets one board ID. |
-| 7.2 Activity | The last 20 local Realtek commits include multiple
-model-specific speaker, microphone, and LED corrections, including HP
-ENVY LED fixes dated November 17 and 23, 2026. |
+- **7.1 Record:** **IMPORTANT — serial console support.** The affected
+  code is shared serial-driver infrastructure used during console
+  initialization. The demonstrated failure requires the 8250 console
+  path. [8250 console configuration](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/Kconfig:70)
+- **7.2 Record:** The latest 20 local commits under
+  `drivers/tty/serial/` show active maintenance, including console
+  selection, suspend/resume, and bounds fixes. Blame and release
+  ancestry establish the age of this particular defect independently of
+  that activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the affected HP board with the ALC245 codec
-and the `CONFIG_SND_HDA_CODEC_ALC269` driver. |
-| 8.2 Trigger | The driver selects the quirk at probe. The defect is
-visible during ordinary speaker mute and unmute. A user with write
-access to the ALSA mixer control can exercise it. |
-| 8.3 Severity | **LOW.** The reported failure is loss of the physical
-speaker-mute indication. The report describes no failure of audio muting
-itself. |
-| 8.4 Trade-off | The benefit is a working indicator on confirmed
-hardware. Regression risk is very low because the change adds one exact
-match and reuses the same implementation tested by the owner. |
+- **8.1 Record:** The verified population is systems with built-in 8250
+  console support where the driver proceeds to console registration.
+  `CONFIG_SERIAL_8250_CONSOLE` depends on `CONFIG_SERIAL_8250=y`.
+  [Kconfig](/home/sasha/linux-cve/drivers/tty/serial/8250/Kconfig:70)
+- **8.2 Record:** The demonstrated condition is an incomplete, trusted
+  boot-console argument encountered during registration. The failure
+  requires no timing race. Its frequency in deployed systems and any
+  unprivileged means of controlling that input are **unverified**.
+- **8.3 Record:** **CRITICAL when triggered.** The reported failure
+  stopped boot with a kernel panic. The evidence establishes an
+  availability failure. It establishes no privilege escalation or
+  disclosure. [Panic report](https://lore.kernel.org/all/2d73c05e-8e5c-
+  43bd-b6f1-a9a97b8631bd@open-hieco.net/)
+- **8.4 Record:** **High benefit for an affected boot, very low
+  regression risk.** The guard routes one previously unsafe input into
+  the matcher’s existing failure handling. Valid input follows the same
+  instructions after the guard, and the comparison tests passed.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The owner’s hardware test, the exact ID match, the
-existing local implementation, and the clean apply support backporting.
-The limited severity and single reporting machine bound the benefit. The
-precise first affected release and an independent hardware test on
-v7.3.6 remain unverified.
+- **9.1 Record:** The evidence for backporting is the recorded panic,
+  the same reachable fault in v7.3.6, clean application, and passing
+  parser tests. The limiting factors are the malformed-input
+  requirement, unknown production incidence, and the unsupported PL011
+  command-line example. A full boot of the patched local kernel is
+  **unverified**.
+- **9.2 Record:** Applying the requested checklist to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-**9.2 Record:** The local stable rules explicitly list hardware quirks
-as qualifying fixes. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Guard precedes the first read.
+  Patched parser passed all 11 cases under both endianness settings. |
+  | Fixes a real bug affecting users | PASS | First-hand panic trace and
+  matching local 8250 call path. |
+  | Fixes an important issue | PASS | Failure stops kernel boot. |
+  | Small and contained | PASS | One function and its documentation,
+  +5/−1 lines. |
+  | No new feature or API | PASS | Existing signature and error
+  convention. |
+  | Applies to the local tree | PASS | Both hunks passed `git apply
+  --check`. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Exact board ID, existing
-handler, owner verification on that model. |
-| Fixes a real user-visible bug | **PASS** | The owner reported and
-verified the speaker-mute LED correction. |
-| Qualifying importance | **PASS** | Low-severity functional defect
-covered by the hardware-quirk rule. |
-| Small and contained | **PASS** | One insertion in one table. |
-| No new feature or API | **PASS** | Selects an existing codec fixup
-through the existing LED interface. |
-| Applies to the local tree | **PASS** | Both patch-context checks
-succeeded against v7.3.6. |
-
-**9.3 Record:** Hardware-specific audio-codec quirk in an existing
-driver.
-
-**9.4 Record:** Backport the one-line patch as submitted to the checked-
-out tree.
-
-### Verification
-
-- **Phase 1.** Located the commit by a date- and path-limited subject
-  search on `origin/master`; `git show` confirmed the author, committer,
-  message, and all trailers.
-- **Phase 2.** Inspected the complete diff, numstat, local fixup
-  definition, and `SND_PCI_QUIRK` macro. Confirmed one insertion, the
-  `0xffff` subsystem-device mask, and the LED coefficient values.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, historical diff searches, and release-tag ancestry checks.
-  The initial pre-split path lookup missed an intermediate rename;
-  inspecting `aeeb85f26c3b` identified `sound/hda/codecs/realtek.c` and
-  confirmed the older definitions.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read
-  both messages in the matched mailbox. Direct HTML fetches failed;
-  lore’s mailbox endpoint supplied the thread and search results,
-  including both stable-list queries.
-- **Phase 5.** Semcode was unavailable. Source searches and direct reads
-  traced codec binding, exact-ID and fallback matching, fixup dispatch,
-  mixer writes, LED notifications, and coefficient updates. An initial
-  lookup used a nonexistent `quirks.c` path; the matching implementation
-  was verified in [auto_parser.c](/home/sasha/linux-
-  cve/sound/hda/common/auto_parser.c:962).
-- **Phase 6.** Checked `HEAD`, Makefile version, source, file history,
-  helper bodies, and both dry runs. A temporary table comparison
-  initially omitted codec-specific quirk macros; the corrected
-  comparison covered both macro forms and found only the new `878a`
-  mapping. The checkout’s driver file was unmodified.
-- **Phase 7.** Checked the local `MAINTAINERS`, Realtek Kconfig and
-  Makefile, and 20 most recent Realtek directory commits.
-- **Phase 8.** Checked the ALSA control write-permission path and
-  speaker-LED trigger. The impact assessment uses the author’s reported
-  symptom. I did not build or boot a patched kernel or independently
-  test the laptop.
-- **Phase 9.** Compared the verified change with the checked-out stable
-  rules, including their explicit hardware-quirk provision.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  boot-crash fix.
+- **9.4 Record:** The verified 8250 panic and the narrow, tested guard
+  justify backporting this commit to v7.3.6.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/tty/serial/serial_core.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 066e92a172a32..6c86ff5441cc4 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7770,6 +7770,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8786, "HP OMEN 15", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8787, "HP OMEN 15", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8788, "HP OMEN 15", ALC285_FIXUP_HP_MUTE_LED),
-+	SND_PCI_QUIRK(0x103c, 0x878a, "HP OMEN 15t-ek000", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x87b2, "HP Pavilion Gaming Laptop 15-ec1xxx", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87b7, "HP Laptop 14-fq0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index d13812e795cb2..f56ea06bb90e6 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -2142,7 +2142,8 @@ EXPORT_SYMBOL_GPL(uart_console_write);
+ 
+ /**
+  * uart_parse_earlycon - Parse earlycon options
+- * @p:	     ptr to 2nd field (ie., just beyond '<name>,')
++ * @p:	     ptr to 2nd field (ie., just beyond '<name>,'); %NULL if
++ *	     no console options were supplied
+  * @iotype:  ptr for decoded iotype (out)
+  * @addr:    ptr for decoded mapbase/iobase (out)
+  * @options: ptr for <options> field; %NULL if not present (out)
+@@ -2162,6 +2163,9 @@ EXPORT_SYMBOL_GPL(uart_console_write);
+ int uart_parse_earlycon(char *p, enum uart_iotype *iotype,
+ 			resource_size_t *addr, char **options)
+ {
++	if (!p)
++		return -EINVAL;
++
+ 	if (strncmp(p, "mmio,", 5) == 0) {
+ 		*iotype = UPIO_MEM;
+ 		p += 5;
 -- 
 2.53.0
 
