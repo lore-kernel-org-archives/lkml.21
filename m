@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875271;
-	b=GC9oUwGg7NNKtCgUyGXl1fWO7D3fI8+o4cJ1fpJkVq9tO+HxwnsZMAQOS1ZKjEe4i7mI
-	 EneHZHeEF4gCisgzD90dJKTBu6V4yWnNlBUGoSct5sBLHQoucI8weMlPNzOm7t5xeuIZ9
-	 yO+YYNI4C2veXk99wWUpNNwvoRvzmVeEPud5XQWmGnpYDw6bzP8tUOCLtCbpOfh+cPpps
-	 6DnTEuK+Kr5DV7buZnSaYVUBiC3cUl4XFotXcSourx4V0tvtkxfg5wMZUiK9zAqLoFf6d
-	 CMlWa+Oqa7cP7PseObdVgiCsrOz43gNGVeEdPtpMDPEdI9JMYJBUqm7cWcqH8dgTXFw==
+	t=1797875278;
+	b=yVsmuscyOizhM0YGOivfELs+bnZlTgfljk/fgLGa1A01DRKfaQMiWHGOAXK2bXChGp8W
+	 EKVXPWNMSsQ5FFFVRerGyaw2R+26BvvkKMP5gyLdILFofCwXzKpu4x/+o5ZcWr81QdQXf
+	 ihn4FQam0SKnkRlPwepGelHlY36gYLXu1UR23R3sKv2GD/UagiL9JI2U743PAMZz8Ho0e
+	 Kk/Xc2m+R2OvsStdAQz4M9RsehxZAre+78q9K4CrsTV2Ensr2cY8xSWFUwbEQWyyf/bYw
+	 1QOHY+PwlI39gqm1eVGEZmUJIdnMWvxy8D+lpZdIxZpFGoQfgpIq5Ui4Qxu2wsp7DRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Edxmm1IsWFVzxLiYecCFWmNiTtZh+oa3JFeV4d7oqrk=;
-	b=ek+OoPM+uIS72oAenjnfmhgxMBS0PJNzvZbvjB7v2sHqEPxeGe2LGcgPMnLHW3AaoCm4
-	 IVoqvEQMMwFj2NHKGq6eYCBuGPQqPdH8S8C+SDGifY0HZpgaHczE7gxHzdHWP5xlIf0vT
-	 kqhBUj+k4/oXAdPgKJIgol3JK0BTk09qLYPBNnHtVZ20RnBjI/hA5nIPXDFo0bD0w0sfB
-	 LUKGZSqef5YjP9+h/FXkF6KS3vDPRoeJBzij6f6ChceQM7NWno0JpKG8Lhx+V07U/qT85
-	 Rj8JhQU/TK4KGxm7GuZfwz6LGncd0cp63IIQnMw/nRrXuV4IqiBh2S7EA3zG5jrCnKw==
+	bh=DKCu+1ivpFcnwPF30CDOIHYpz+XzKQKsV8cS8fjIwbM=;
+	b=pDxPreN5qcPtSTfYxCcQdhhkeHgy3KQvPh3z7GNjc/jDaK79hLBvYWQB6RMfHRjeqFkU
+	 mRiqkSRqMRNHCoFDjZTA0lriZrWuozXaZbp4A5YC38g5O3C3QRZDiKvb7WmXv5o6eZvls
+	 0DyIZgMcg7PXkcgzn3hPU+Zdky1TfqWX/wpAkpskBoC6G6n1Gp20+wDOBWg4NPsaq/cOh
+	 H7fuQOMVAlLb+a0E6mevhD2SDdGbsdY5JTaexRM85XFOZGAcIjrykHKhCU0b+5zdSVfTs
+	 BhBY2/0BnuLPQvfxNChdobcf8Z3qYXfzEg1i/ugA8UYspRnKfJDX8Q14+3B7vasUGSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhhm6qow;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwOdwcYz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFB560D31F5;
-	Mon, 21 Dec 2026 17:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA1A60D464E;
+	Mon, 21 Dec 2026 17:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhhm6qow
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6F01F008B4;
-	Mon, 21 Dec 2026 17:47:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwOdwcYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3471F008B5;
+	Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875271;
-	bh=Edxmm1IsWFVzxLiYecCFWmNiTtZh+oa3JFeV4d7oqrk=;
+	s=k20260515; t=1797875278;
+	bh=DKCu+1ivpFcnwPF30CDOIHYpz+XzKQKsV8cS8fjIwbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nhhm6qowM2HZo0mbkhRgL3ssTiwdOhkbiohWD72qr/aURJmR7YV/sjosimwVG9cFj
-	 2kL2GFph1rVYAmyL8RosjVD/3ZhgWlkk1TQHZ0tccMqbGZXjqZok9dmiN8FEm4h/Ii
-	 RJ/k4XoIiHZ49l4GG4pbLsVdADn5DeQQW7seYuX7rHb2sPh2h9LPHpy3o0pmMj5v7K
-	 8IE454QldBj/BYY78PB1nx63j51FnvRBhQ5I3AfbLcGDiMrRvZJxlurg1FZmR30h+m
-	 tqY2AAt+yfP7jWoMlYqF+CyAZqgpEfBS6PgDoEEbpJQ7YLAsM2+AZ5RPMEDo0vGCII
-	 Sb6rzqMCu4RXw==
+	b=SwOdwcYzk34R08Lb0hu3dCJEB/8onoOIxWKusuAZXjuh4s5gZal0k2p/gN2r2xgfO
+	 I4ZelnZ9Ya9aUGZxB/9UZ3WNDxiHlJHyB3RJpVTRBkbDCCGryzdPDNb74rk5Bc66zn
+	 drJEV5X5FFlax8dYW2qOC5wqrbbRgCCy+EMy1ncuMdd/Edb3FDZmTubjhlGy+OwjW2
+	 FI89ZE2feOS8Z0e/vQdtMVvA4N58HS73hdBEk06oTd4jiyBOoWkMOted6yLt/MQbg2
+	 kDmkxO0OCJdNRSWU6VG/hiWi0PhtHolzEfDkQWObR3nsVtv6hhPTQohastQmXwjy8O
+	 xtr6mrdmI92Zw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Martin George <marting@netapp.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	james.smart@broadcom.com,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests/bpf: Test narrow read of bpf_tcp_sock u64 fields
-Date: Mon, 21 Dec 2026 12:07:25 -0500
-Message-ID: <20261221171316.1184659-1130-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] nvme-fc: fix reference leak in nvme_fc_nvme_discovery_store()
+Date: Mon, 21 Dec 2026 12:07:28 -0500
+Message-ID: <20261221171316.1184659-1133-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,234 +73,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Martin George <marting@netapp.com>
 
-[ Upstream commit 5256161e3573e0e35ac5e12f8ca904cf51e77f5b ]
+[ Upstream commit a563f13a54efb5662627743ef56b3d5f87ef6045 ]
 
-Add a test that reads the two u64 fields bytes_received and bytes_acked
-at offset + 4 with a u32 load, to make sure such a narrower access is
-rejected with "invalid tcp_sock access".
+nvme_fc_nvme_discovery_store() takes an lport and rport reference before
+checking whether the rport is already queued on the local discovery
+list. On the retry path (goto restart), rports that were queued in an
+earlier pass are skipped by the list_empty() check, but the references
+taken for them in the current pass are never dropped, leaking one lport
+and one rport reference per retry.
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261017143819.209510-2-jiayuan.chen@linux.dev
+Check list_empty() first and only take references for rports that are
+actually added to the local discovery list.
+
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Signed-off-by: Martin George <marting@netapp.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES. This commit only adds a test, and it goes with a fix
-that is already in this tree. In v7.3.6 the test applies cleanly, should
-pass, and changes nothing outside the selftests.
+**Backport `a563f13a54efb` to the checked-out v7.3.6 tree.** On a
+discovery retry, the local code takes a second pair of references for
+each remote port it revisits, but its cleanup loop releases only one
+pair per queued port. The extra references can keep both port objects
+allocated after teardown. The patch applies cleanly, the patched driver
+object builds, and six isolated tests of the patched function passed.
 
-## Phase 1: Commit message forensics
-- **1.1** Subsystem `selftests/bpf`; verb "Test"; adds verifier tests
-  that a u32 load at offset +4 into the u64 fields `bytes_received` and
-  `bytes_acked` of `bpf_tcp_sock` is rejected.
-  Record: [selftests/bpf] [test] [regression test for narrow-load
-  rejection on bpf_tcp_sock u64 fields]
-- **1.2** Tags: SoB Jiayuan Chen (author), SoB Alexei Starovoitov (BPF
-  maintainer, applied it), Link to patch.msgid.link `...209510-2-...`,
-  which is patch 2/2. There is no Fixes:, Reported-by: or Cc: stable on
-  this patch. Its companion, 1/2 (upstream `af873495cbcb0`), has `Fixes:
-  655a51e536c0` and three Reported-by tags from HUST.
-- **1.3** The body says the test makes sure the narrow access is
-  rejected with "invalid tcp_sock access". It describes no bug of its
-  own; it covers the bug fixed in 1/2. That bug: the verifier accepted
-  the 4-byte read, `bpf_tcp_sock_convert_ctx_access()` emitted no
-  instruction, and the fixup pass hit `verifier_bug()` ("error during
-  ctx access conversion (0)").
-- **1.4** Not a hidden fix. It is a regression test.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** One file, `tools/testing/selftests/bpf/progs/verifier_sock.c`,
-  +48/−0. It adds two `__naked` programs,
-  `skb_sk_tp_bytes_received_narrow` and `skb_sk_tp_bytes_acked_narrow`,
-  right after `skb_sk_beyond_last_field_2`. Scope: test only.
-- **2.2** Each program gets `skb->sk`, calls `bpf_tcp_sock`, and does
-  `*(u32*)(r0 + offsetof(field)+4)`. Both expect `__failure
-  __msg("invalid tcp_sock access")` and `__failure_unpriv`.
-- **2.3** Category: test coverage, not a code fix.
-- **2.4** It follows the existing `skb_sk_beyond_last_field_2` pattern
-  exactly and has zero kernel runtime risk.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `nvme-fc`, action `fix`. The stated intent is
+to repair reference accounting in `nvme_fc_nvme_discovery_store()`. |
+| 1.2 Tags | `Reviewed-by: Laurence Oberman <loberman@redhat.com>` ·
+`Signed-off-by: Martin George <marting@netapp.com>` · `Signed-off-by:
+Keith Busch <kbusch@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author identifies the retry, the two unmatched
+references, and the late list-membership check. The message gives no
+affected version, field report, crash trace, or test result. |
+| 1.4 Hidden fix | The subject explicitly identifies a reference leak.
+The diff confirms it. |
 
-## Phase 3: Git history
-- **3.1** `git log -L` on `bpf_tcp_sock_is_valid_access()` in this tree:
-  the switch came from `655a51e536c09` ("bpf: Add struct bpf_tcp_sock
-  and BPF_FUNC_tcp_sock", v5.1-era). It was then changed by
-  `e6171dcef8a8f`, the 7.3.y backport of `af873495cbcb0` (`[ Upstream
-  commit af873495cbcb0... ]`).
-- **3.2** No Fixes: on this commit. The companion's Fixes: target
-  `655a51e536c0` is in this tree, and so is the companion fix itself.
-- **3.3** Upstream in linus-next the commits are `af873495cbcb0` (fix)
-  followed by `5256161e3573e` (this test), a two-patch series. The fix
-  is in the tree and the test is not (`merge-base --is-ancestor` fails).
-- **3.4** The author has other recent BPF fixes. The maintainer, Alexei,
-  applied the series.
-- **3.5** The test needs only things already here: `__failure_unpriv`,
-  `__msg`, `__imm_const` (bpf_misc.h lines 135–146), the `bpf_tcp_sock`
-  uapi fields, and the verifier message format at
-  `kernel/bpf/verifier.c` ("%s invalid %s access off=%d size=%d"). `git
-  apply --check` succeeds.
+### Phase 2 — Diff and reference accounting
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig`: posted as "[PATCH bpf v2 2/2]". Revisions: v1 was
-  the fix alone (2026-10-16); v2 (2026-10-17) added this test as 2/2 and
-  is the version that was applied.
-- **4.2** The thread mbox has three messages: patch 1/2, patch 2/2 and
-  the patchwork-bot "applied" notice. There were no objections, NAKs or
-  stable discussion.
-- **4.3** The bug report (Closes: in the companion) is the HUST report
-  of the `verifier_bug` WARN.
-- **4.4** This is half of a two-patch series. The fix half is already in
-  this tree, so the test completes the pair.
-- **4.5** I found no stable-list discussion. I did not do a broader
-  search.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/nvme/host/fc.c`, **4 insertions and
+3 deletions**, all in one function. |
+| 2.2 Hunks | The first hunk skips an already-queued remote port before
+either `get`. The second makes insertion unconditional after both gets
+succeed. A failed remote-port get still drops the local-port reference
+before retrying. |
+| 2.3 Mechanism | An entry queued on the first pass owns one local-port
+reference and one remote-port reference. Before the fix, revisiting it
+acquired both again without adding a second entry. The drain therefore
+had no entry against which to release the extra pair. The leak is **one
+pair per already-queued remote port revisited**, so a single retry can
+leak several pairs. |
+| 2.4 Quality | The existing `nvme_fc_lock` protects both the membership
+test and insertion. Remote-port removal from the endpoint list also
+takes that lock before freeing the object, so examining `disc_list`
+during the locked walk is safe. The fix preserves event delivery, retry
+handling, and lock ordering. |
 
-## Phase 5: Semantic analysis
-- **5.1–5.4** No kernel functions change. The test exercises
-  `bpf_tcp_sock_is_valid_access()` through
-  `check_mem_access()`/`check_sock_access()` in the verifier. In this
-  tree, `off = offsetof(bytes_received)+4` with size 4 passes the `off %
-  size` check, falls inside `bpf_ctx_range(...bytes_received)`, and
-  fails `size == sizeof(__u64)`. That produces "invalid tcp_sock access
-  off=.. size=4", so the test should pass here. I did not run it.
-- **5.5** The test mirrors the neighbouring `skb_sk_beyond_last_field_*`
-  tests.
+The acquisition and release sites can be read together in the [local
+discovery handler](/home/sasha/linux-cve/drivers/nvme/host/fc.c:3768).
+The corresponding release callbacks show which resources the leaked
+references retain. [Remote-port release](/home/sasha/linux-
+cve/drivers/nvme/host/fc.c:513) · [Local-port
+release](/home/sasha/linux-cve/drivers/nvme/host/fc.c:240)
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The fixed code (`bpf_ctx_range` cases) is
-  present at `net/core/filter.c:7643-7644`.
-- **6.2** Clean apply (verified).
-- **6.3** The companion fix `e6171dcef8a8f` is already here. Without
-  this test, the 7.3.y selftests have no regression coverage for that
-  backported fix.
+### Phase 3 — Git history
 
-## Phase 7: Subsystem
-- **7.1** BPF verifier selftests. They don't run in the kernel, but they
-  are the regression coverage for an important subsystem.
-- **7.2** Very active subsystem.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | James Smart’s `97faec531460c` introduced the gets, late
+membership check, retry, and drain together in 2018. Ancestry checks
+place its first release in **v4.20**, and confirm it is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspecting the
+commit identified by blame independently confirmed that it added the
+`nvme_discovery` sysfs attribute to replay discovery events that
+userspace may have missed. |
+| 3.3 File history | Recent changes include `62b70e6c87121` for
+controller removal and `56e6279266f69` for fabrics-option cleanup.
+Neither changes this handler. |
+| 3.4 Author | Martin George is a recurring NVMe contributor. Local
+history includes his earlier FC fix `614fc1c0d9804`. Keith Busch, the
+committer, is a listed NVMe host maintainer. |
+| 3.5 Prerequisites | The list node, lock, reference helpers, retry, and
+drain all exist locally. The patch introduces no helper or prerequisite
+commit. |
 
-## Phase 8: Impact and risk
-- **8.1–8.3** No effect on users at runtime. The benefit is that people
-  who run BPF selftests on 7.3.y (CI, distros, KernelCI) get coverage
-  for a fix that was backported.
-- **8.4** Benefit: modest, as regression coverage. Risk: essentially
-  none, since this is test-only, 48 lines and applies cleanly.
+### Phase 4 — Mailing-list evidence
 
-## Phase 9: Synthesis
-- **For:** It is the companion test for a verifier fix already
-  backported to this tree, so it validates that backport. It applies
-  cleanly, needs no extra prerequisites, and carries no runtime risk.
-  Stable regularly takes selftests that go with backported fixes.
-- **Against:** It doesn't fix a bug itself.
-- **Unresolved:** I did not run the test in this tree. That it passes is
-  inferred from reading `bpf_tcp_sock_is_valid_access()` and the
-  verifier message format.
+| Step | Record: |
+|---|---|
+| 4.1 Original review | `b4 dig` matched the exact patch ID. The October
+23, 2026 thread contains the submission, Laurence Oberman’s positive
+review, and Keith Busch’s upstream acceptance. The three messages
+contain no objection, requested change, test report, or stable
+nomination. [Original thread](https://lore.kernel.org/linux-
+nvme/20261023140057.6045-1-marting@netapp.com/T/) |
+| 4.2 Recipients | The submission went to `linux-nvme`, with Christoph
+Hellwig, Keith Busch, and Sagi Grimberg copied. All three are listed
+NVMe maintainers. Oberman supplied the review. [Review
+reply](https://lore.kernel.org/linux-
+nvme/cc8cee8648fd4a1614b71a49606c9520f87ae1e4.camel@redhat.com/) |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The thread supplies no separate incident report or affected-user count.
+|
+| 4.4 Series | `b4 dig -a` identified one standalone v1. An independent
+archive subject search returned the submission and its two replies. No
+companion patch or later revision surfaced. |
+| 4.5 Stable discussion | Stable-archive searches for the function name
+in subjects and bodies returned zero matches. This finding is limited to
+those searches and carries no weight in the technical verdict. |
 
-Stable rules checklist:
-1. Obviously correct and tested: **PASS** (follows the existing test
-   pattern; applied by the maintainer).
-2. Real bug: **PASS**, indirectly: it covers a real verifier_bug WARN
-   that has been fixed in this tree.
-3. Important issue: **PASS**, by association: the companion fixes a
-   verifier WARN reachable when loading a BPF program.
-4. Small and contained: **PASS** (+48 lines, one test file).
-5. No new features or APIs: **PASS**.
-6. Applies to this tree: **PASS** (`git apply --check` is clean).
+### Phase 5 — Code semantics and reachability
 
-Step 9.3: this falls under the usual practice of taking the selftest
-together with a backported fix, not under one of the listed exception
-categories.
+| Step | Record: |
+|---|---|
+| 5.1 Function | The only changed function is
+`nvme_fc_nvme_discovery_store()`. |
+| 5.2 Caller | Its sole callback registration is the `nvme_discovery`
+device attribute. The FC class exposes the attribute on
+`fc_udev_device`. |
+| 5.3 Callees | Both port-get helpers use `kref_get_unless_zero()`. The
+drain removes each entry, calls `nvme_fc_signal_discovery_scan()`, then
+puts both ports. The signal helper emits a change event for a discovery-
+role remote port. |
+| 5.4 Reachability | A userspace sysfs write reaches
+`kernfs_fop_write_iter()` → `sysfs_kf_write()` → `dev_attr_store()` →
+the FC store callback. The attribute is root-owned and mode `0200` by
+default. This is an administrative rediscovery operation. |
+| 5.5 Similar patterns | A search of `drivers/nvme/host` found the
+`disc_list` initialization, release-time assertion, and this
+enqueue/drain loop. It found no sibling enqueue path requiring the same
+edit. |
 
-## Verification
-- [Phase 1] Read the commit and its companion `af873495cbcb0` in linus-
-  next: confirmed 2/2 of a series, the companion's Fixes: `655a51e536c0`
-  and its Reported-by tags.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git log -L` on `net/core/filter.c`: `e6171dcef8a8f` is the
-  7.3.y backport of `af873495cbcb0`, and the code now uses
-  `bpf_ctx_range`.
-- [Phase 3] `git merge-base --is-ancestor 5256161e3573e HEAD`: the test
-  is not in this tree.
-- [Phase 3/6] `git apply --check` of the format-patch: applies cleanly.
-- [Phase 3] grep of `bpf_misc.h`: `__failure_unpriv` and `__msg` are
-  present.
-- [Phase 3] grep of `include/uapi/linux/bpf.h`: both u64 fields are
-  present.
-- [Phase 4] `b4 dig -c`: found "[PATCH bpf v2 2/2]".
-- [Phase 4] `b4 dig -a`: v1 had the fix only; v2 added this test.
-- [Phase 4] Thread mbox: only the patches and the patchwork-bot
-  "applied" notice. No objections.
-- [Phase 5] Read `bpf_tcp_sock_is_valid_access()`
-  (`net/core/filter.c:7632-7649`) and the verifier error format: the
-  narrow load is rejected with the expected message.
-- UNVERIFIED: I did not run the BPF selftest in this tree.
+[Attribute declaration](/home/sasha/linux-
+cve/drivers/nvme/host/fc.c:3828) · [Sysfs write
+dispatch](/home/sasha/linux-cve/fs/sysfs/file.c:136) · [Device attribute
+dispatch](/home/sasha/linux-cve/drivers/base/core.c:2501)
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. The checked-out handler still takes
+both references before the membership check. |
+| 6.2 Application | `git apply --check --index --verbose` passed.
+Comparing the candidate’s parent with local `HEAD` found just one
+difference elsewhere in `fc.c`, in `nvme_fc_reconnect_or_delete()`. A
+scratch copy accepted the patch with zero fuzz. |
+| 6.3 Equivalent fix | The local function body, blame, and path-limited
+history confirm that the reference imbalance remains. The candidate
+itself is not an ancestor of `HEAD`. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for hosts using NVMe over Fibre
+Channel. `CONFIG_NVME_FC` selects this transport. The workspace’s
+current `.config` disables it, but the affected source is present and
+buildable in this tree. |
+| 7.2 Activity | The 20 most recent local NVMe host commits include
+multiple November 2026 fixes. Blame nevertheless traces this particular
+loop back to its original 2018 implementation. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hosts using the NVMe/FC transport with registered
+ports and an administrative discovery scan. |
+| 8.2 Trigger | A scan queues at least one remote port, a later remote-
+port get fails, and the retry revisits the queued entry. The release
+path explains how a port can still be listed while its reference count
+has reached zero. Ordinary unprivileged users lack write access under
+the default permissions. Field frequency is unverified. |
+| 8.3 Severity | **MEDIUM** for this administrative path. Extra
+references prevent final release of port allocations and associated IDs.
+The retry limit bounds retries within a write but does not recover
+leaked references. No crash, corruption, or field outage was
+established. |
+| 8.4 Trade-off | The benefit is correct teardown on an affected host.
+Regression risk is **low** because the change restores one reference
+pair per queued entry under the existing lock. The clean build and
+focused tests support that assessment. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for inclusion is the demonstrable ownership
+imbalance in v7.3.6, a standalone correction, upstream review, clean
+application, successful compilation, and focused tests. The limiting
+factors are the administrative trigger, unknown field frequency, and
+absence of a hardware runtime test.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | One successful reference
+pair per new list entry. Six isolated cases passed against the patched
+function, and the patched driver object compiled. |
+| Fixes a real user-affecting bug | **PASS** | An accessible sysfs
+operation can leave port references outstanding after the scan and
+prevent final cleanup. |
+| Important issue | **PASS** | Persistent resource retention across port
+teardown is a substantive driver defect. |
+| Small and contained | **PASS** | Seven changed lines in one function.
+|
+| No new feature or API | **PASS** | The existing attribute,
+permissions, event interface, and function signature are preserved. |
+| Applies to the local tree | **PASS** | The unmodified patch passed the
+index check and applied with zero fuzz. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+reference-leak fix.
+
+**9.4 Record:** The narrow fix and verified cleanup benefit justify
+inclusion in v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by exact subject on `origin/master`. Read
+its full message, author, committer, and trailers with `git show`. |
+| 2 | Checked the diff, blob statistics, full local function, list
+implementation, and both port-release callbacks. Confirmed `+4/−3`, the
+locking scope, and one put pair per drained entry. |
+| 3 | Ran line-range blame, inspected `97faec531460c`, and checked
+ancestry against v4.19, v4.20-rc1, v4.20, and `HEAD`. Reviewed path-
+limited file, function-name, and author history and the relevant
+`MAINTAINERS` entries. |
+| 4 | Ran `b4 dig` with the base, `-a`, `-w`, and `-m` forms. Direct web
+and compound archive queries encountered access errors, including HTTP
+403/503. The saved `b4` thread, direct lore mbox, and `lei` recovered
+the discussion. Simpler `lei` queries succeeded for revision and stable-
+list checks. |
+| 5 | Semcode was unavailable. Used Git/source searches to trace the
+attribute registration, write dispatch, default ownership, kref helpers,
+discovery event, and every host-side use of `disc_list`. |
+| 6 | Checked the tag, Makefile, `HEAD`, source against the index,
+candidate ancestry, parent-to-local file differences, scoped history,
+and clean application. Confirmed the checkout’s `fc.c` remained
+unchanged. |
+| 7 | Read the transport Kconfig, Makefile, `.config`, maintainer
+entries, and the latest 20 local NVMe host commits. |
+| 8 | Compared unregister and release with the scan’s retry and drain.
+**Unverified:** production incidence, affected-user count, and hardware
+runtime behavior. |
+| 9 | Built the patched `fc.o` with local Kbuild and verified the
+callback symbol with `nm`. Compiled and ran the patched function with
+mocked reference, lock, and event helpers. Empty scan, ordinary scan,
+unavailable local port, successful retry, retry exhaustion, and already-
+queued port all passed. `checkpatch.pl` reported no style problems. |
 
 **YES**
 
- .../selftests/bpf/progs/verifier_sock.c       | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ drivers/nvme/host/fc.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_sock.c b/tools/testing/selftests/bpf/progs/verifier_sock.c
-index bf9f6fb6582ca..d96463f57e414 100644
---- a/tools/testing/selftests/bpf/progs/verifier_sock.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_sock.c
-@@ -611,6 +611,54 @@ l1_%=:	r0 = *(u64*)(r0 + %[bpf_tcp_sock_bytes_acked__end]);\
- 	: __clobber_all);
- }
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index ba188e52b5e71..26b9f59c3a549 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -3782,6 +3782,9 @@ static ssize_t nvme_fc_nvme_discovery_store(struct device *dev,
+ restart:
+ 	list_for_each_entry(lport, &nvme_fc_lport_list, port_list) {
+ 		list_for_each_entry(rport, &lport->endp_list, endp_list) {
++			/* skip rports already queued for discovery */
++			if (!list_empty(&rport->disc_list))
++				continue;
+ 			if (!nvme_fc_lport_get(lport))
+ 				continue;
+ 			if (!nvme_fc_rport_get(rport)) {
+@@ -3803,9 +3806,7 @@ static ssize_t nvme_fc_nvme_discovery_store(struct device *dev,
+ 				       "failures\n");
+ 				goto process_local_list;
+ 			}
+-			if (list_empty(&rport->disc_list))
+-				list_add_tail(&rport->disc_list,
+-					      &local_disc_list);
++			list_add_tail(&rport->disc_list, &local_disc_list);
+ 		}
+ 	}
  
-+SEC("cgroup/skb")
-+__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_received")
-+__failure __msg("invalid tcp_sock access")
-+__failure_unpriv
-+__naked void skb_sk_tp_bytes_received_narrow(void)
-+{
-+	asm volatile ("					\
-+	r1 = *(u64*)(r1 + %[__sk_buff_sk]);		\
-+	if r1 != 0 goto l0_%=;				\
-+	r0 = 0;						\
-+	exit;						\
-+l0_%=:	call %[bpf_tcp_sock];				\
-+	if r0 != 0 goto l1_%=;				\
-+	exit;						\
-+l1_%=:	r0 = *(u32*)(r0 + %[off]);			\
-+	r0 = 0;						\
-+	exit;						\
-+"	:
-+	: __imm(bpf_tcp_sock),
-+	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
-+	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_received) + 4)
-+	: __clobber_all);
-+}
-+
-+SEC("cgroup/skb")
-+__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_acked")
-+__failure __msg("invalid tcp_sock access")
-+__failure_unpriv
-+__naked void skb_sk_tp_bytes_acked_narrow(void)
-+{
-+	asm volatile ("					\
-+	r1 = *(u64*)(r1 + %[__sk_buff_sk]);		\
-+	if r1 != 0 goto l0_%=;				\
-+	r0 = 0;						\
-+	exit;						\
-+l0_%=:	call %[bpf_tcp_sock];				\
-+	if r0 != 0 goto l1_%=;				\
-+	exit;						\
-+l1_%=:	r0 = *(u32*)(r0 + %[off]);			\
-+	r0 = 0;						\
-+	exit;						\
-+"	:
-+	: __imm(bpf_tcp_sock),
-+	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
-+	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_acked) + 4)
-+	: __clobber_all);
-+}
-+
- SEC("cgroup/skb")
- __description("bpf_tcp_sock(bpf_sk_fullsock(skb->sk)): tp->snd_cwnd")
- __success __success_unpriv __retval(0)
 -- 
 2.53.0
 
