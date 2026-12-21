@@ -1,112 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.58.86.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870475;
-	b=rSdQrbZQUGB3acLFkbLCv2izmFkffy5R6s+Ut6GT1O46EAIOd9Me6pVS9KxeIGX60Zpi
-	 uDbmGeIi3Y0iRYDzJTnaOrRWwKBtnVPzAGFoehDxSgz8MKw7NZV+9G3Wvdwiz0+XLWdQT
-	 DS1xCgXXljxIEldMRGguIOdw0qHLFNWhQucOro757F3hl1oCZg6GJnoKnfcs1EW9mwncs
-	 +jznXIG1DH08drM1VOCsDrXpHTLUvJEN+PB0GJ8eBKbqQLDu1ydtKS65WARA++dEtDHw6
-	 z/viqPULAtKrpgTxGHBjz3Z/uBZUYLma+6QZq5iA2Xy96BGdPvZoD6IVh0pp9bmCRmg==
+	t=1797870540;
+	b=R+NDS6YIx9B1jGTmIkNgXPVuHREWbiPJcVT255AY1b4kUq6DVKsLhP8fQu3Vjum22Thk
+	 XSNmWhE4jCh3pFGuXFlFK8ksG97wNZJT3rXRqktILPRexf983oAAxHb4KvQDVP1/UOXYU
+	 jLsjOy62Pf5iv1zkPYid8ejG4mPanXE3C5mmPSBeW9QmO3eBiDJv18GNq85WE8JvFcOf1
+	 /AcvhMZitHP4+Ed4TxNzFsUTB6KdRvyN4100yP8GDG445E2queYW/VhCfIXFeZUw/5Di2
+	 mjZlSam0KOHM613PTp4WmIVSPIQ5YHDhZL52Zpg4HH8aAjubVASQ2Q4pIiFQbVh/j3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870475;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=sKipU4MEDQbxxtHJPdOD0PFUy9gIG9NAxclIPNXcEh4=;
-	b=dCTVxO0Dp+Hk2Vcwz0oZgGsBGiSUGBDinw0G/dToOIVLQlxL58tGwGv/cj/SXHj2sh0J
-	 20NrORsudOaa5+uYnEpHaE2XXWxcQ5anACa2TxBtnLo2gh9EwB0xevNqmO8sXEQMhHmFl
-	 FEhkbVxbbQH3cTrv0HuEAHjwm/aq59CgCQYXoEPnd/GCWuv37EVeFuyDRlrcTdLC5dej7
-	 tL93Uai5cQM7wfp6F4ARqhzVL5ugtrAkcLHfkGZEYyKct1NGX0R1fhKU62agbBFeeYmGa
-	 2KlnqDhsouadl9Pz+l/P8bjMX7yiA2yYV4JYeBUkFiQ1JkxvFxYtyH4l9pzk4sr8jiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oa7K89jo5dlw6oWoYKpCkufoAkzQpVZBmqeYb7qw9lQ=;
+	b=gbst6AP+bsnv58MMPzUapqX8fMD8RoXM8rplj9yFB/i9A4mjpTxENItWl99pw5C/AUxd
+	 OpPRC1PMfR/dQuvPoQOdzh+643T0soLfFDAux6m30XYzQy8MsB8tkmocHBg6zmFI2Aroc
+	 TJQ+fAPBJ2sS9rZEDaSWY8wxLQbCuvEl9dfyjY4PrEZlpgEqVzF8zp3StP58Fd+/7QWXM
+	 kgpyhLkyvUDSCM3XRAqdFDRpO+VTfI9N0yVlrVngkPymy2cOV/bQMFU7QLGGsudth1PNI
+	 ZhE828ujGnIoID/YAO+dEH8YqjounsBrRZqUROw7TEET/9/H7rVZC1Qv7HxGwPL5Low==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=camlingroup.com;
-	spf=pass smtp.mailfrom=camlingroup.com;
-	dkim=pass header.d=camlingroup.com header.i=@camlingroup.com header.a=rsa-sha256 header.s=mimecast20250414 header.b=VP6WWAMi;
-	arc=none smtp.remote-ip=185.58.86.197
-Received: from eu-smtp-delivery-197.mimecast.com (eu-smtp-delivery-197.mimecast.com [185.58.86.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvSDTMVY;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 516F0606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 516F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=camlingroup.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=camlingroup.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54472606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54472606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=camlingroup.com header.i=@camlingroup.com header.a=rsa-sha256 header.s=mimecast20250414 header.b=VP6WWAMi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=camlingroup.com;
-	s=mimecast20250414; t=1797870467;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sKipU4MEDQbxxtHJPdOD0PFUy9gIG9NAxclIPNXcEh4=;
-	b=VP6WWAMi9zkWrndzEqegGUsN5lCQvQWvvnW06WeiIRqhBYh82utNei2/5b1WBArAHh9vc1
-	V4RId+dc7Bs3IIOajPBN07U8ZVbINM+WS3QGUdSDqCje3EZ1lC4z3a5K3b2jns3IO05vOG
-	T7S1rQGpMpm2x6TPAE5DeqveyvoKBk5qCP7pTGnaVkBVu5Do9fTmsIseIiCUSKHuIQJ5+e
-	Mctms8hqlLc+Uhs7CsfnogW7oZlL2aME/hrOIFYUb4dNamIDS/10HeosOguULMmTot+28p
-	DiZ+JMyYfRDYGnYxjYs9E+WWgP10v4dlBadn9SyqdUAfQQGrKvdcz2gY3IxfKw==
-Received: from LO3P265CU004.outbound.protection.outlook.com
- (mail-uksouthazon11020134.outbound.protection.outlook.com [52.101.196.134])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id uk-mta-53-7YrSKa7iO3am652xIPnwsA-1; Mon,
- 21 Dec 2026 16:27:44 +0000
-X-MC-Unique: 7YrSKa7iO3am652xIPnwsA-1
-X-Mimecast-MFC-AGG-ID: 7YrSKa7iO3am652xIPnwsA_1797870463
-Received: from LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:d4::21)
- by LOEP123MB033378.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:502::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 16:27:42 +0000
-Received: from LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
- ([fe80::53b4:793c:fe8f:1728]) by LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
- ([fe80::53b4:793c:fe8f:1728%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 16:27:42 +0000
-From: Jan Kuliga <jan.kuliga@camlingroup.com>
-To: dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Inki Dae <inki.dae@samsung.com>,
-	Jagan Teki <jagan@amarulasolutions.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvSDTMVY
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5607be82928so15241741cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:29:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797870539; x=1798475339; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oa7K89jo5dlw6oWoYKpCkufoAkzQpVZBmqeYb7qw9lQ=;
+        b=cvSDTMVYIPjoa/Di1uV9wZDfW0X9gcbahuJbY9s1qyLAgI+gfHFEcphT8uUYo/7Y60
+         8reNfDXfRlv3AcGFyaeGBZ7kizhm0nZeh+quDDBA7YoJ0aogdYN3jnFWC4MbpuqWKYUW
+         JzxFfIyhyxIeOs8Pne1TYFmawT3qY72tnaY7yRah5rRDD6IAX0p5cNuC3tH4eT/xlP+3
+         N2aRHNjni3f9LofoCcAIHy7AZEJ9u7Ya0U9vXQvOfVjXe2aRqy+SGqhRKuoOY2PsrGIl
+         DFMFpiVsrbBOPEUAdYfZymBLpta7c1WDM2aU2YGfWGZnD4YKfhOyKyA+c2xz84Rx1fyC
+         T++Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797870539; x=1798475339;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oa7K89jo5dlw6oWoYKpCkufoAkzQpVZBmqeYb7qw9lQ=;
+        b=NDdWnFLbHDQ6Ud11hhbfbDARc9ti0pVk8Ts+awnThuu4vAN22hmkYbjEQp2RuGkSYV
+         FecihIw/6b26N1/rfKut4jRBs3hdXQFW11Lv8DamHeLK8f/uEmmxc7lFte8jSOCw0cCd
+         ETV76LmM15ksZU7vDJYQLJJeX8uuHGkRcNtMWbzp5GYnnzP43Cb7a8J5lCyb8Sq8d845
+         PCdU5fA4T2ifkcch4OI38Vog+ssunN1MHqPftd6A4K3ietGRwU4p2LiPFMLSjNW5EXO7
+         AzhEbAzJD89lgDcycZdRUj4f4I12JuxaRZNdmZ3ll0QRmDuFsT94qx46paRsRAg9H+rj
+         PKRw==
+X-Forwarded-Encrypted: i=1; AL+hErFdXEeo6AUySaHfvCmDVTyp1rARP9U6BgATRMsr/sNdqZOfu046LvGU7qi1TR1Lkt8cZgmUhbG4Ea8cAB8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFx+/W/4zpytyat+lfBAoxVAdSKpmvoolr77JoaRC2eX3mtR/+I
+	33trG5CkkGPdo6gJ/MWjrZXrgj6NFxnZmlDFqpaRC0/Xyityth84A8kw
+X-Gm-Gg: AZFdTZdMBlb+b+JaEzEhTzsc+gmorLHOCWgKM5P1tjhJQLmmzqDQxsK8dHCsURo5auG
+	OynFsCixkljScflPmJXLwKIqFAI/e2Nr2lDvLpVuIs/y+ki8MFEKPbZni09Y9QzTP4Hnd1kARcR
+	rXlhYy4NWofGrpqRJkocS5EmCAZsJmdo3orhslhXQD53yYGStChgD2z9UVnAu1CONev7gJ5Q6I2
+	qxX7tcY3KV7kOKe88S9FhBhL+FFOhCAlwASDVtLJvRQpQnCCXoEqXz/eRxAyAOX5IAnAKCIEyJf
+	USMUvwR7Tgn4ifeAKe4pW3fGMuZX6iH3yvrYk5FIQM1bwoGa6Tl/mDgLNIz4FQmbEgi7WudwajN
+	9l8tZoDOBIQzx3YJmyTrPGKrRqYTCnl09fIjUCGy34hP+RhhGG73V/JmN6E2hlIWZS7lc5E+zFl
+	3V4m0ZA4HgLYWbTi4O5W8ie1tSgEJpYhIe92sKCr6G2mXM7uPwadqJpzZuMk3DiREogb22aDK2D
+	RbGUTJYiryzmvFtQcMFxRUvP/vHOulh/R4CTrN2sSVayuRvrFgkvXRI1q83y1v0YZCTQYH5zs5s
+	1yO+iZFnTwB7giCWIM9lpbpTO/BcdoAqCfuM5J3XkJCQ/8ifrsjtr5MeIdO5BCH2Sj0QT2TZIav
+	RRv9YZvzrYAj+qj4fpUstmpAy09E/pg==
+X-Received: by 2002:a05:622a:5c15:b0:537:af99:b562 with SMTP id d75a77b69052e-5606c4987damr113258131cf.47.1797870539184;
+        Mon, 21 Dec 2026 08:28:59 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560813f7c3csm25805931cf.28.2026.12.21.08.28.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:28:58 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Brad Warrum <bwarrum@linux.ibm.com>,
+	Ritu Agarwal <rituagar@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
 	linux-kernel@vger.kernel.org,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-CC: Jugunu George <jugunu.george@camlingroup.com>,
-	Jan Kuliga <jan.kuliga@camlingroup.com>
-Subject: [PATCH 1/1] drm: bridge: samsung-dsim: Add platform-specific data for the imx7d soc
-Date: Mon, 21 Dec 2026 17:27:28 +0100
-Message-ID: <20261221162728.916533-2-jan.kuliga@camlingroup.com>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] misc: ibmvmc: serialize VMC_IOCTL_SETHMCID
+Date: Mon, 21 Dec 2026 16:28:51 +0000
+Message-ID: <20261221162853.16310-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
-References: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
-X-ClientProxiedBy: WA2PEPF000008AF.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d8::657) To LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:d4::21)
+In-Reply-To: <2026122100-elliptic-mandarin-fa67@gregkh>
+References: <2026122100-elliptic-mandarin-fa67@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,244 +101,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LNXP123MB2154:EE_|LOEP123MB033378:EE_
-X-MS-Office365-Filtering-Correlation-Id: d525909d-88ad-4358-a36e-08df5f7f561c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|11063799006|56012099006|921020|22082099003|18002099003|6133799003|10067099003|261022105027099003|261022075727099003|261009223027099003|261021123027099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003
-X-Microsoft-Antispam-Message-Info: 5Ttd6JlaVoo3AeTqq4V2N8kusT2LOQXlixavO0o6TTXhENZKXbCgI3gH/XuZw3EqezKW2ZLW548Va9P49zAKCRBBd90GDiyAPRb3QEyw2ppTRZauAc43VVt9gsbfJbYXE6pNmcPOjVs5SQaOiwVRBloizC+fJPi2EcNqpEaJiAUOXfVsXeGOabHUL66mFbKuZTB0PIpiwrrhxOdVI6ukiQuQTP8EJejH6JgjqWg3NZZ7ENCyt5GlcJGqgTeWl1OX3YSotEkW5oYoNkRAH+pZyCAuGSBqgGZPqIIZ3uP73jwewCObR0bOiEr9ZAOAZWPunauPuvwznDOX73vSYf8Cwf7GxOfDKfSBqTha2Q6SrCtkMwi0GiVkojSRjxkvFg67Le11jwDt2m93L8rcNtHETIRRMGaNwM92znH5tWPrYe4UUGjUnmt4OEDDqPXQ7Vapl1vIcg7dcjc0mqcPJpJBZosYh6K3gwBIfrpZ4glNI5hyadbfGu838Yi9dnmNYmdetdf5jQjy0pfyyXixil7RYVT+wpm+LmQuXMWR2VVt+w94e7m+NBUuZhcFglidZY0esqEbEvdr2Mz2ssopqebP0pmJ8Q+Q7HVpSCxjhJnUh8SrGLSMm/5yDB89z9B6NgDml9QpgUcGCZdUOGLq1caum5Zy0fprPRrt9MgVRI5SK9qoST4uCkv0zJyvQwo/BBP7YZpNttiQjE7f+nQ6P1/oFw==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(11063799006)(56012099006)(921020)(22082099003)(18002099003)(6133799003)(10067099003)(261022105027099003)(261022075727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1102
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?SchEOIIHePr8j3JdUjCYuY8Ruvv5agbFvFJqbCP8Wf1StKK7JHskvj50rZ2Z?=
- =?us-ascii?Q?PHrJo6C0gkxwp8uDh0CinOHQF8f6sc6+zgo3X3SQDYBXgmbqyVNuj2fvflAd?=
- =?us-ascii?Q?3iEgKuXy/dqlxsFrx96yYuNe8qpe9K9srOADOhmo0l3/Y+NRsh8Wq5EdKbMo?=
- =?us-ascii?Q?GwXFR/Hs3oAiYsMfXixNbzvU0IPbEis/zdXJRYrWvCCK0KcwUwYyCdpR4LGY?=
- =?us-ascii?Q?KJ+xut24nAJ2Il8ir5ctElf1vKATAgl5Ig25twUt8289tQVLehn3VL0yYYEM?=
- =?us-ascii?Q?ke7l/8gZtyCaRLzDrutJS9ZrmWTo6jQNzQVisivr2YYZFPesk3zhI+5LbaOe?=
- =?us-ascii?Q?7cSL517nrc3jOPmzzwmPayRNDq4//i7n7IOVNddNLyv/8IVJowkWvin2Sjlo?=
- =?us-ascii?Q?nUe5C14fJgdwjjmfbS5HJlWiZYTt/QFXybn9Bz5RDWfofoomOGmNOzYq4/XM?=
- =?us-ascii?Q?ta3MBmBZuuyiXfwUX8lb+uFTXL1y1WYdGq1OJ9kdSX0sl8ffG9GZjZKbhuUW?=
- =?us-ascii?Q?k5Mqu5vMBQmStW6KHR9lMsxfleedPjEVR2fVDSV8+XnSIdGS+sAu0CD48OSk?=
- =?us-ascii?Q?uDCI3mDOhihmMwn63b0ylQ86VDqVosZ2NtnmNEUswmQIKrFn25kGDXdZa3ki?=
- =?us-ascii?Q?d3Cn3Kli+bz259Vi2SjgnVisbf2GCskcDM4BotXJVA3cPrYqY3hZ8X1BpAPZ?=
- =?us-ascii?Q?R6Bb8tkGhFGvaF15hIgxT0+375iqZxaTusrMLKjnqkKq9XJnmwhTh0zJ9mMO?=
- =?us-ascii?Q?J3g7GRe17xG29KYns/39vPTCfMaZd1AHVGYPwb+6JQxb+BEq0mvwDbcSEd4U?=
- =?us-ascii?Q?eC3c1t5J7kjkZhDmwKc5OYRl7oOW5rsVixyH0OMoJRvDRA++cQ8LYc7V4ewW?=
- =?us-ascii?Q?qwxcWsKj0Y2R1eQOWICp3Qb5+dPG2tRwkuHoatEEf4DQW9Mr1Ds2oORzoiTn?=
- =?us-ascii?Q?ZjfHz8dJr67ijr2KpBswGrHsZ4ZFgNv7laKYiesmbqT/YwMTtaT2Hrqu8Puc?=
- =?us-ascii?Q?YUrwrb/dkJ4y+5bj6wUMdEZ621wydD+M6rsz1Ozkh883SpZlGyOsJ958LyvZ?=
- =?us-ascii?Q?BBuCkzGG5f6UUpS2Nu2vzNNNMwO5fcwV41PRLz9IMdnV/3FiFMt3xOuoC1iY?=
- =?us-ascii?Q?Zb+2/9SHX4mIldfA9jLBplzPGyABDoyPJotYPUvbw/V+p+Tk90t24E4c3SJC?=
- =?us-ascii?Q?T9Wp7PQeIcNrBbc+zdMXTVZNeGeyy7+/+PiOmenTXgK9Mwl+5HbNTGShrY9m?=
- =?us-ascii?Q?bi+f38Dl6p4GeJVpvHS5nsk5GNckF2FHKFwDBnIGMz/bX7rjWWYl6UHQXYEF?=
- =?us-ascii?Q?Gsfp09OHLX21deAcbJO1HQ97F/XeZj0nZmKTyew86+qjlKox0II/9cpqRTCi?=
- =?us-ascii?Q?2zjXvkdrx8MPlJr7yxV1WZJqSCUa0CxBgmv4F11IqJtzzTF1dRDE89JcfROG?=
- =?us-ascii?Q?Z4FLq7M1v4KEU/ZWG78u+4WXHCDFT1AUvUSSAaAlK2QpC3m5atMQXGxaR2gg?=
- =?us-ascii?Q?wtDUzXF23Z7JfB17v2xOi6ZxI452b44ztMQIPtSi04/5dW84KxjPKAR67qxX?=
- =?us-ascii?Q?vIyYAROO9VvdkN1kvLJuP4tju9S035qH7i11M1A8lDW85lrUPDFa4sNK/WUz?=
- =?us-ascii?Q?//9xPKgXSNIqcvOp1Mt7VuTfAWhekiu5z9BXaw8gi9vMUs1B+xIAKO3O+pkE?=
- =?us-ascii?Q?0Az30IP4ti+sd09pqWLDOrTbw6d76R/TFYlTCGKsi0cl22pExQ6u8dEOhYt3?=
- =?us-ascii?Q?bqFf3GRdiH81wFurzDD9VFiQzfF8OAI=3D?=
-X-Exchange-RoutingPolicyChecked: CTDPacb1Q0zdLxdW9mo2u2U2+94engE8Y2P5s92Qb2TLCVrjMFyem7UDXw+hUsCZAnZ+trvTYmDkb3bp1hBhDbvd6QLcskXmsgHo7AwXH8FhcI28mIlE8bznNCUIYPjgRS9k75GR6UNbcLMrE0+m2ZQGQveCOdWRd+leh/dhemUaPG0ZnoueQq0img/xF+ICumEy9CjUJqr/meFco3mTTgHEYpcqVJfsFrFSR6i+34YjU/J35nyYA93inbbWdPStTIAS2+3NQiv8ZyEscGOg6doVurDPeOS8TyCZJ2r1M2cGz3Dh2nScBi/tLnTtwwuCAFoA6qKJbgcWWxBCnyVKSQ==
-X-OriginatorOrg: camlingroup.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d525909d-88ad-4358-a36e-08df5f7f561c
-X-MS-Exchange-CrossTenant-AuthSource: LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 16:27:42.1268
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fd4b1729-b18d-46d2-9ba0-2717b852b252
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: alCOP2/dPGUqGBo6miWZTiOCSmg3oVVy45TelFcjGnVj8zvKeK40ZdJ1uNGp38CsWHi5J6lv+XBzGZACP4QOg1oXR376flDQ6+a1UtWKZ3o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOEP123MB033378
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: _AsfCZwRp0VKZElHT8xmR73mLtaC4xe2g4eSy47dc2M_1797870463
-X-Mimecast-Originator: camlingroup.com
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: 8bit
 
-According to the NXP support, the D-PHY bridge residing in the imx7d soc
-is basically the same as the one in the imx8m{m/p} socs. Therefore, its
-driver can be properly reused for imx7d soc just by providing required
-imx7d-specific data and handling several, similar to the imx8mm platform,
-hardware configuration differences in the video source LCDIF IP block.
+Very sorry about that. Please do not apply this patch.
 
-Signed-off-by: Jan Kuliga <jan.kuliga@camlingroup.com>
----
- drivers/gpu/drm/bridge/samsung-dsim.c | 79 ++++++++++++++++++++++++---
- include/drm/bridge/samsung-dsim.h     |  1 +
- 2 files changed, 73 insertions(+), 7 deletions(-)
+I have also followed up on all my other recent submissions
+asking maintainers not to apply them.
 
-diff --git a/drivers/gpu/drm/bridge/samsung-dsim.c b/drivers/gpu/drm/bridge=
-/samsung-dsim.c
-index 480e568dd2c9d..4abc8c3d0fc64 100644
---- a/drivers/gpu/drm/bridge/samsung-dsim.c
-+++ b/drivers/gpu/drm/bridge/samsung-dsim.c
-@@ -74,6 +74,8 @@
-  * Rev. 2, 07/2022 Page 3058
-  * The i.MX 8M Plus Applications Processor Reference Manual,
-  * Rev. 1, 06/2021 Page 5436
-+ * The i.MX 7 Dual Applications Processor Reference Manual,
-+ * Rev. 1, 01/2018 Page 4376
-  * all claims this bit is 'HseDisableMode' with the definition
-  * 0 =3D Disables transfer
-  * 1 =3D Enables transfer
-@@ -460,6 +462,24 @@ static const unsigned int imx8mm_dsim_reg_values[] =3D=
- {
- =09[PHYTIMING_HS_TRAIL] =3D DSIM_PHYTIMING2_HS_TRAIL(0x0b),
- };
-=20
-+static const unsigned int imx7d_dsim_reg_values[] =3D {
-+=09[RESET_TYPE] =3D DSIM_SWRST,
-+=09[PLL_TIMER] =3D 500,
-+=09[STOP_STATE_CNT] =3D 0xf,
-+=09[PHYCTRL_ULPS_EXIT] =3D DSIM_PHYCTRL_ULPS_EXIT(0x190),
-+=09[PHYCTRL_VREG_LP] =3D 0,
-+=09[PHYCTRL_SLEW_UP] =3D 0,
-+=09[PHYTIMING_LPX] =3D DSIM_PHYTIMING_LPX(0x06),
-+=09[PHYTIMING_HS_EXIT] =3D DSIM_PHYTIMING_HS_EXIT(0x0b),
-+=09[PHYTIMING_CLK_PREPARE] =3D DSIM_PHYTIMING1_CLK_PREPARE(0x07),
-+=09[PHYTIMING_CLK_ZERO] =3D DSIM_PHYTIMING1_CLK_ZERO(0x26),
-+=09[PHYTIMING_CLK_POST] =3D DSIM_PHYTIMING1_CLK_POST(0x0d),
-+=09[PHYTIMING_CLK_TRAIL] =3D DSIM_PHYTIMING1_CLK_TRAIL(0x08),
-+=09[PHYTIMING_HS_PREPARE] =3D DSIM_PHYTIMING2_HS_PREPARE(0x08),
-+=09[PHYTIMING_HS_ZERO] =3D DSIM_PHYTIMING2_HS_ZERO(0x0d),
-+=09[PHYTIMING_HS_TRAIL] =3D DSIM_PHYTIMING2_HS_TRAIL(0x0b),
-+};
-+
- static const struct samsung_dsim_driver_data exynos3_dsi_driver_data =3D {
- =09.reg_ofs =3D exynos_reg_ofs,
- =09.plltmr_reg =3D 0x50,
-@@ -677,6 +697,36 @@ static const struct samsung_dsim_driver_data imx8mm_ds=
-i_driver_data =3D {
- =09.min_freq =3D 1050,
- };
-=20
-+static const struct samsung_dsim_driver_data imx7d_dsi_driver_data =3D {
-+=09.reg_values =3D imx7d_dsim_reg_values,
-+=09.reg_ofs =3D exynos5433_reg_ofs,
-+=09.plltmr_reg =3D 0xa0,
-+=09.has_legacy_status_reg =3D 1,
-+=09.has_clklane_stop =3D 1,
-+=09.clk_data =3D exynos4_clk_bulk_data,
-+=09.num_clks =3D ARRAY_SIZE(exynos4_clk_bulk_data),
-+=09.wait_for_hdr_fifo =3D 1,
-+=09.wait_for_reset =3D 0,
-+=09.num_bits_resol =3D 12,
-+=09.video_mode_bit =3D 25,
-+=09.pll_stable_bit =3D 31,
-+=09.esc_clken_bit =3D 28,
-+=09.byte_clken_bit =3D 24,
-+=09.tx_req_hsclk_bit =3D 31,
-+=09.lane_esc_clk_bit =3D 19,
-+=09.lane_esc_data_offset =3D 20,
-+=09.pll_p_offset =3D 14,
-+=09.pll_m_offset =3D 4,
-+=09.pll_s_offset =3D 1,
-+=09.pll_fin_min =3D 6,
-+=09.pll_fin_max =3D 12,
-+=09.m_min =3D 25,
-+=09.m_max =3D 125,
-+=09.max_freq =3D 750,
-+=09.min_freq =3D 38,
-+=09.main_vsa_offset =3D 22,
-+};
-+
- static const struct samsung_dsim_driver_data *
- samsung_dsim_types[DSIM_TYPE_COUNT] =3D {
- =09[DSIM_TYPE_EXYNOS3250] =3D &exynos3_dsi_driver_data,
-@@ -687,6 +737,7 @@ samsung_dsim_types[DSIM_TYPE_COUNT] =3D {
- =09[DSIM_TYPE_EXYNOS7870] =3D &exynos7870_dsi_driver_data,
- =09[DSIM_TYPE_IMX8MM] =3D &imx8mm_dsi_driver_data,
- =09[DSIM_TYPE_IMX8MP] =3D &imx8mm_dsi_driver_data,
-+=09[DSIM_TYPE_IMX7D] =3D &imx7d_dsi_driver_data,
- };
-=20
- static inline struct samsung_dsim *host_to_dsi(struct mipi_dsi_host *h)
-@@ -937,9 +988,10 @@ static void samsung_dsim_set_phy_ctrl(struct samsung_d=
-sim *dsi)
-=20
- =09/*
- =09 * TODO:
--=09 * The tech Applications Processor manuals for i.MX8M Mini, Nano,
--=09 * and Plus don't state what the definition of the PHYTIMING
--=09 * bits are beyond their address and bit position.
-+=09 * The tech Applications Processor manuals for i.MX7D,
-+=09 * i.MX8M Mini, Nano, and Plus don't state what
-+=09 * the definition of the PHYTIMING bits are beyond
-+=09 * their address and bit position.
- =09 * After reviewing NXP's downstream code, it appears
- =09 * that the various PHYTIMING registers take the number
- =09 * of cycles and use various dividers on them.  This
-@@ -1773,14 +1825,17 @@ static int samsung_dsim_atomic_check(struct drm_bri=
-dge *bridge,
- =09 * 13.6.3.5.2 RGB interface
- =09 * i.MX 8M Nano Applications Processor Reference Manual Rev. 2, 07/2022
- =09 * 13.6.2.7.2 RGB interface
--=09 * both claim "Vsync, Hsync, and VDEN are active high signals.", the
-+=09 * The i.MX 7 Dual Applications Processor Reference Manual, Rev. 1, 01/=
-2018
-+=09 * 13.4.3.8.2 RGB interface
-+=09 * all claim "Vsync, Hsync, and VDEN are active high signals.", the
- =09 * LCDIF must generate inverted HS/VS/DE signals, i.e. active LOW.
- =09 *
- =09 * The i.MX8M Plus glue logic between LCDIFv3 and DSIM does not
- =09 * implement the same behavior, therefore LCDIFv3 must generate
- =09 * HS/VS/DE signals active HIGH.
- =09 */
--=09if (dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX8MM) {
-+=09if (dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX8MM ||
-+=09    dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX7D) {
- =09=09adjusted_mode->flags |=3D (DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSY=
-NC);
- =09=09adjusted_mode->flags &=3D ~(DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVS=
-YNC);
- =09} else if (dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX8MP) {
-@@ -2184,8 +2239,9 @@ int samsung_dsim_probe(struct platform_device *pdev)
- =09dsi->bridge.of_node =3D dev->of_node;
- =09dsi->bridge.type =3D DRM_MODE_CONNECTOR_DSI;
-=20
--=09/* DE_LOW: i.MX8M Mini/Nano LCDIF-DSIM glue logic inverts HS/VS/DE */
--=09if (dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX8MM)
-+=09/* DE_LOW: i.MX8M Mini/Nano and i.MX7D LCDIF-DSIM glue logic inverts HS=
-/VS/DE */
-+=09if (dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX8MM ||
-+=09    dsi->plat_data->hw_type =3D=3D DSIM_TYPE_IMX7D)
- =09=09dsi->bridge.timings =3D &samsung_dsim_bridge_timings_de_low;
- =09else
- =09=09dsi->bridge.timings =3D &samsung_dsim_bridge_timings_de_high;
-@@ -2293,7 +2349,16 @@ static const struct samsung_dsim_plat_data samsung_d=
-sim_imx8mp_pdata =3D {
- =09.host_ops =3D &generic_dsim_host_ops,
- };
-=20
-+static const struct samsung_dsim_plat_data samsung_dsim_imx7d_pdata =3D {
-+=09.hw_type =3D DSIM_TYPE_IMX7D,
-+=09.host_ops =3D &generic_dsim_host_ops,
-+};
-+
- static const struct of_device_id samsung_dsim_of_match[] =3D {
-+=09{
-+=09=09.compatible =3D "fsl,imx7d-mipi-dsim",
-+=09=09.data =3D &samsung_dsim_imx7d_pdata,
-+=09},
- =09{
- =09=09.compatible =3D "fsl,imx8mm-mipi-dsim",
- =09=09.data =3D &samsung_dsim_imx8mm_pdata,
-diff --git a/include/drm/bridge/samsung-dsim.h b/include/drm/bridge/samsung=
--dsim.h
-index 03005e474704b..1e4e0334de86b 100644
---- a/include/drm/bridge/samsung-dsim.h
-+++ b/include/drm/bridge/samsung-dsim.h
-@@ -32,6 +32,7 @@ enum samsung_dsim_type {
- =09DSIM_TYPE_EXYNOS7870,
- =09DSIM_TYPE_IMX8MM,
- =09DSIM_TYPE_IMX8MP,
-+=09DSIM_TYPE_IMX7D,
- =09DSIM_TYPE_COUNT,
- };
-=20
---=20
-2.43.0
-
+Thanks,
+Yifei
