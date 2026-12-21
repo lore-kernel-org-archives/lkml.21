@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886597;
-	b=HVtweys75tmHADGDVQdvrxwOcTu5W30ipDweFkhxgXpMH7YdNE1/NnXiDPYuwL2KUHbL
-	 1bEN/E0Hig6aEJGYABlyxk/64bDj6XrYx9mCSu/avE3weFUTh+h3B+BcW22E4eYFJWg7L
-	 6ihQLBrJe3zp/YlUGa5lAaWJWkVlezcSwTDFKoK2dDuWMBIAGwsde2Wf9TIIEYER1YbzS
-	 v0KpDbjs+stiCLwi6TgrGjxJXQYGyfApVOUtNshIWs0cgR99lZO2Zl9ecrOMPbswkUsLG
-	 Phv5wA40uycheUNYL3utHojwJ1DRYuonjn9RcmTCpI9zdqkIyB+WUrYrvp8J7gMLSGQ==
+	t=1797886624;
+	b=JOwk6QY5PJv8bf7DvJ9TwrZsvSjo1UgBGG68Fmeu3tBpdMLifGvs1QAAraB6pqP/NeKn
+	 BYOkHUg/VWj6rU745u3jcc3c+ssdH2HQxzQK2qV6TZ5GYB0PapIdlYnHWnisueF4i+uRQ
+	 19JDGC1mFYPzUsxKkS9znTILhkYoXqkcRMB5BB6FFsoMYdmJ59Qkh3Q8RCLkwX1mdtKqy
+	 3c/gcdc7ZNUhZbV95xJRFgeEEt7THfPwCBZeaUHcuUm+W6Ibo1sbEjkHCq/dPUywPaSvm
+	 yHGhib8VFG8olvkB/gMkI9EOOe6AOj0qd7q7ruEVpD25swGQRIG0w8MKAyBOV20chzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886597;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=dE97FiIZEuJJdULBKMu+LqCaceZIjwRf/tc42fW1d/s=;
-	b=l8V4LSVK5tcyEpafSzCG/Gj7HT6wVLOHvAkLj4BVVRAMbJXRbE1V8it9Mvl/Y+O6LxBY
-	 YdbviheSsPQIegUaPfxusrJe6edJ8Y9HSWz035OxVGbOgO4HNqlO1NrsAfq6Ban8LpqNd
-	 IIkReLAiOsggyu3lUM0d7HxHmxOVYEHUiH3f6bN/L2ZpBMCJhSQ0QJ9LMNGDBVVw6mRn+
-	 ww4iYx6MzxQ0Yw3KG/3E53ucCMRudvyvmIo+ltGN/ygKHQ2HE5I5vDSu3b/OKRdddqXAj
-	 2zgiA36Ugayn5813g5L8QD42bIN6qdbdUJJErr+iMQgrKwcJPWfPh+0zXysvStWst+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886624;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
+	b=bcWekr4JBVlw1CrWnJj5gj6xbzCtNgQh9nqFS6F/6f+5iktDFNsHQyaemG1qY2sJlgja
+	 ebLz6RztTVnINX7P5XPrcGXqlBbdb2/sTcYX6Apy5a/IoewqmStnpeiwqstCyZRoKlSvn
+	 jzQey9k1FCiIPLnHXq4O3bazzvRE45pKBPyYgrQgfgASbiLR8v/q669Z8kr2JSFdMFD94
+	 gxmkO4lMEeFxGfn0vpHfk5HSm4NWuITPCgvYTFZzL6I+J+YhAECo/EkyAE4rUs8eWhn+h
+	 t58F1CJRCUBhEvrattv2N0o5mNdO4PRd+HpkyuTWf1AteTVa2cQAzYJdn4eQAb6VzJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Y8vd5b7x;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F9D606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F9D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9529A606A31A;
+	Mon, 21 Dec 2026 20:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9529A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Y8vd5b7x
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id CA0F516162B;
-	Mon, 21 Dec 2026 20:56:28 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id A778D1A;
-	Mon, 21 Dec 2026 20:56:26 +0000 (UTC)
-Date: Mon, 21 Dec 2026 15:56:25 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Ingo Molnar <mingo@kernel.org>,
- Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
- <vincent.guittot@linaro.org>, K Prateek Nayak <kprateek.nayak@amd.com>,
- Linus Torvalds <torvalds@linux-foundation.org>, Clark Williams
- <williams@redhat.com>, Thomas Gleixner <tglx@linutronix.de>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>
-Subject: [PATCH] sched/deadline: Pick again when the server's pick throttles
- it
-Message-ID: <20261221155625.09597452@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
+	b=mQ7b1DfhumVjOpP2nLWaj/5LtGlPikYJnIQ6eDe500QE+lvqx0mPjjUh8yu/Hy
+	aO1n8wvFv0ZK1anG07TcwH/WftEi+8AxDmh5MsirBhWDgCqv51eeFZGBy6LvVifQ
+	bGbOI8K6DqBKm7RVzsrTGWfEJaRpXSy7T2sl199HUSUSM=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgA35BuZkilrRki_AA--.13056S2;
+	Tue, 22 Dec 2026 04:56:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wA3IVuVkilr2_kyAQ--.47490S2;
+	Tue, 22 Dec 2026 04:56:55 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: mwifiex: convert dfs_chan_sw_work to wiphy_delayed_work
+Date: Tue, 22 Dec 2026 04:56:54 +0800
+Message-ID: <179788661457.243262.17590930452956896664@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,132 +61,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: A778D1A
-X-Stat-Signature: tkrk9cnb6qme93oqpsczbnoqu5xwo39c
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18/2PAYIm6viuYOjcRmJqKR45Qz8IUhrus=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=dE97FiIZEuJJdULBKMu+LqCaceZIjwRf/tc42fW1d/s=; b=Y8vd5b7x39UBct8N5Ub1wcULTVzM1oY6uoWtx8prXxpB7nLpiQG3BTqmY1PNA8GGTG+HlrimAx/s4VGMET1bIWuuSt5qPNxbaohpPqDrI74lnMpc1iEEWFogJKWu0aGtmSxQNNjZl78wG5uagsUvRvBl8oQ0tXiB/XbYc/4Oh+w=
-X-HE-Tag: 1797886586-661166
-X-HE-Meta: U2FsdGVkX1+48Vi0/m4b0ybyhrgwLmipgAV4ZBC9fAAJ/+lCItcMNH1Fz5y3qkJ1+/hdBDGrn4SART2Xt8le2wLx6HEu4ZngtKiyChx9qJ3cNBOBQsRFU+6nbcwp8tXiYFutjTgW4kx8EfWQtdwU2RmevyhAxKGRvcpvOr8Z8PTrVDNtUqvT7aHnlSaH6Lum5xNOPduzpkdoMT5GRMLbx9yzg9w3RsDFv+ZRSvr2t8lGMIeLhZ0pxWTasOU8ErBBM0dp9i3NhCc8FQVGaLaA0e8GHofSg9scDS9uR7x0i9dQ5SPdtHPrr/FFUguemkDDBepcZYIGbE7NiwN8pYZgolWFszTxXghgQmC49WJI7RxPDjPS95y+j81TMs6UDswZnjrNMN19ztlj1z5x8M2T1Q==
+X-CM-TRANSID:Bg4BCgA35BuZkilrRki_AA--.13056S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3Xw4fAw1ktF1Duw1UZFy8uFg_yoWxCFy3p3
+	98Ary8Gw48Jr4UK3yDJ3W8ZFyagw15K3W2kr4Iyw1F9w1fAwn8Ww10ga4F9FW5JrWvgr1Y
+	yFWvqFZrJF1vvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07U83ktUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGspRzUF1AAAsk
 
-From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
+mwifiex_del_virtual_intf() is called with wiphy_lock(wiphy) held (both
+from cfg80211 and mwifiex_uninit_sw()) and calls
+destroy_workqueue(priv->dfs_chan_sw_workqueue), which flushes any
+pending or running mwifiex_dfs_chan_sw_work_queue().  Meanwhile,
+mwifiex_dfs_chan_sw_work_queue() acquires wiphy_lock(priv->wdev.wiphy)
+around cfg80211_ch_switch_notify(), causing a deadlock on wiphy->mtx
+during interface teardown or driver removal.
 
-This was discovered, debugged, fixed and tested by Claude (I'm calling it
-"Skippy"!), while working on the scheduler governors. It took me a while
-to understand what it found, but after asking it lots of questions, I
-think I finally got it. Below is my own words, not Skippy's.
+Convert priv->dfs_chan_sw_work from a dedicated workqueue and
+delayed_work to wiphy_delayed_work, which runs with wiphy_lock() held
+and can be cancelled safely under wiphy_lock() via
+wiphy_delayed_work_cancel() before unregistering the netdevice.
 
-Basically if you have the following going on:
-
-  A CPU bound fair task (F)
-  A CPU bound FIFO task wakes up on the same CPU (R)
-
-The RT task (R) is queued and the scheduler is called. As deadline comes
-first:
-
-  pick_task_dl() {
-    dl_se = pick_next_dl_entity(); // returns fair server
-    dl_se->server_pick_task() {
-      fair_server_pick_task() {
-        pick_task_fair() {
-          /* F is still on the run queue as R just woke up */
-          if (cfs_rq->curr && cfs_rq->curr->or_rq) // this is true
-            update_curr_eevdf();
-              update_curr() {
-                dl_server_update() {
-                  update_curr_dl_se() { // charges fairs time to server
-
- // Skippy's trace denotes that the server had 64us left and was charged
- // 828us for its current run time.
-
-                  if (dl_runtime_exceeded() ...) { // returns true
-                    dl_se->dl_throttled = 1;
-                    dl_dequeue_entity(); // dequeues itself
-                    start_dl_timer(); // rearms itself to replenish
-                    // no longer left most and sets NEED_RESCHED;
-                  }
-                }
-              }
-            }
-            // back in pick_task_fair()
-            return p; // returns F
-          }
-        }
-      }
-      // back in pick_task_dl()
-      if (!p) { // false as p is F
-      }
-      rq->dl_server = dl_se; // Just added the dequeued dl server
-      return p; // Now F is back running
-    }
-
-What happens now? Each tick will charge the deferred server again on the
-deferred path. Nothing gets updated and now F is actually starving R!
-
-That's my take on what Skippy told me, in asking it lots of questions.
-Now below, is the change log that Skippy wrote:
-
-The fair server's pick, pick_task_fair(), first updates the runtime of
-the running fair task, which is charged to the server. When that uses
-up the server's runtime, update_curr_dl_se() throttles the server: it
-dequeues it, starts its timer and reschedules. But the pick still
-returns the fair task, __pick_task_dl() sets rq->dl_server and returns
-it, and __schedule() clears the reschedule the throttle asked for.
-
-The fair task then runs ahead of the RT tasks queued on the CPU, as if
-the server had picked it, and nothing reschedules until something else
-does. On the next tick the deferred server sees the time its task keeps
-getting as fair time given outside of it: it starts a new period and
-keeps pushing its activation out. So the RT tasks stay preempted for as
-long as nothing else on the CPU wakes up or is woken, which a CPU-bound
-FIFO task beside a CPU-bound fair task showed taking from tens of
-milliseconds to over a second, the fair task getting 13% to 48% of the
-CPU instead of the server's 5%.
-
-Seen by tracing such a CPU: the server is picked with 64us left,
-pick_task_fair() charges it 828us and throttles it, pick_task_dl()
-returns the fair task, and that task then runs for 453ms while a FIFO
-task woken on the CPU just before and the spinning FIFO task wait. In
-another such overrun, with 71us left and 729us charged, the fair task
-kept the CPU for 1.2s.
-
-This became possible when __pick_next_task() started to put the
-previous task after the pick rather than before it: until then the
-running fair task had been charged, and the server throttled, before
-the server's pick ran.
-
-If the server's pick throttled the server, the server is no longer
-queued: pick again.
-
+Fixes: 076fc8775daf ("wifi: cfg80211: remove wdev mutex")
 Cc: stable@vger.kernel.org
-Fixes: fd03c5b85855 ("sched: Rework pick_next_task()")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
- kernel/sched/deadline.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Hi maintainers,
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index dfae08625342..025cfe0385ed 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2836,6 +2836,13 @@ static struct task_struct *__pick_task_dl(struct rq *rq, struct rq_flags *rf)
- 			dl_server_stop(dl_se);
- 			goto again;
- 		}
-+		/*
-+		 * The server's pick updates the current task's runtime, which
-+		 * is charged to the server and can throttle it: then the server
-+		 * is no longer queued and must not run @p. Pick again.
-+		 */
-+		if (dl_se->dl_throttled)
-+			goto again;
- 		rq->dl_server = dl_se;
- 	} else {
- 		p = dl_task_of(dl_se);
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/wireless/marvell/mwifiex/11h.c    |  8 +++---
+ .../net/wireless/marvell/mwifiex/cfg80211.c   | 27 +++++--------------
+ drivers/net/wireless/marvell/mwifiex/main.h   |  6 ++---
+ 3 files changed, 13 insertions(+), 28 deletions(-)
+
+diff --git a/drivers/net/wireless/marvell/mwifiex/11h.c b/drivers/net/wireless/marvell/mwifiex/11h.c
+index 032b93a41d99..1c55dbbda8fa 100644
+--- a/drivers/net/wireless/marvell/mwifiex/11h.c
++++ b/drivers/net/wireless/marvell/mwifiex/11h.c
+@@ -263,10 +263,12 @@ int mwifiex_11h_handle_radar_detected(struct mwifiex_private *priv,
+  * bss config structure, restart AP and indicate channel switch success
+  * to cfg80211.
+  */
+-void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
++void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
++				    struct wiphy_work *work)
+ {
+ 	struct mwifiex_uap_bss_param *bss_cfg;
+-	struct delayed_work *delayed_work = to_delayed_work(work);
++	struct wiphy_delayed_work *delayed_work =
++		container_of(work, struct wiphy_delayed_work, work);
+ 	struct mwifiex_private *priv =
+ 			container_of(delayed_work, struct mwifiex_private,
+ 				     dfs_chan_sw_work);
+@@ -288,7 +290,5 @@ void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
+ 
+ 	mwifiex_dbg(priv->adapter, MSG,
+ 		    "indicating channel switch completion to kernel\n");
+-	wiphy_lock(priv->wdev.wiphy);
+ 	cfg80211_ch_switch_notify(priv->netdev, &priv->dfs_chandef, 0);
+-	wiphy_unlock(priv->wdev.wiphy);
+ }
+diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+index a30fd0c936e1..c2b924dacc74 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
++++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+@@ -3167,17 +3167,8 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ 
+ 	INIT_DELAYED_WORK(&priv->dfs_cac_work, mwifiex_dfs_cac_work_queue);
+ 
+-	priv->dfs_chan_sw_workqueue = alloc_workqueue("MWIFIEX_DFS_CHSW-%s",
+-						      WQ_HIGHPRI | WQ_UNBOUND |
+-						      WQ_MEM_RECLAIM, 0, dev->name);
+-	if (!priv->dfs_chan_sw_workqueue) {
+-		mwifiex_dbg(adapter, ERROR, "cannot alloc DFS channel sw queue\n");
+-		ret = -ENOMEM;
+-		goto err_alloc_chsw;
+-	}
+-
+-	INIT_DELAYED_WORK(&priv->dfs_chan_sw_work,
+-			  mwifiex_dfs_chan_sw_work_queue);
++	wiphy_delayed_work_init(&priv->dfs_chan_sw_work,
++				mwifiex_dfs_chan_sw_work_queue);
+ 
+ 	mutex_init(&priv->async_mutex);
+ 
+@@ -3200,9 +3191,6 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ 	return &priv->wdev;
+ 
+ err_reg_netdev:
+-	destroy_workqueue(priv->dfs_chan_sw_workqueue);
+-	priv->dfs_chan_sw_workqueue = NULL;
+-err_alloc_chsw:
+ 	destroy_workqueue(priv->dfs_cac_workqueue);
+ 	priv->dfs_cac_workqueue = NULL;
+ err_alloc_cac:
+@@ -3245,6 +3233,8 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 	if (netif_carrier_ok(priv->netdev))
+ 		netif_carrier_off(priv->netdev);
+ 
++	wiphy_delayed_work_cancel(wiphy, &priv->dfs_chan_sw_work);
++
+ 	if (wdev->netdev->reg_state == NETREG_REGISTERED)
+ 		cfg80211_unregister_netdevice(wdev->netdev);
+ 
+@@ -3252,11 +3242,6 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 		destroy_workqueue(priv->dfs_cac_workqueue);
+ 		priv->dfs_cac_workqueue = NULL;
+ 	}
+-
+-	if (priv->dfs_chan_sw_workqueue) {
+-		destroy_workqueue(priv->dfs_chan_sw_workqueue);
+-		priv->dfs_chan_sw_workqueue = NULL;
+-	}
+ 	/* Clear the priv in adapter */
+ 	priv->netdev = NULL;
+ 
+@@ -4086,8 +4071,8 @@ mwifiex_cfg80211_channel_switch(struct wiphy *wiphy, struct net_device *dev,
+ 	       sizeof(priv->beacon_after));
+ 
+ 	chsw_msec = max(channel_sw->count * priv->bss_cfg.beacon_period, 100);
+-	queue_delayed_work(priv->dfs_chan_sw_workqueue, &priv->dfs_chan_sw_work,
+-			   msecs_to_jiffies(chsw_msec));
++	wiphy_delayed_work_queue(wiphy, &priv->dfs_chan_sw_work,
++				 msecs_to_jiffies(chsw_msec));
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/wireless/marvell/mwifiex/main.h b/drivers/net/wireless/marvell/mwifiex/main.h
+index 5dd01bacc7cb..5564abb093b9 100644
+--- a/drivers/net/wireless/marvell/mwifiex/main.h
++++ b/drivers/net/wireless/marvell/mwifiex/main.h
+@@ -673,8 +673,7 @@ struct mwifiex_private {
+ 	struct cfg80211_chan_def dfs_chandef;
+ 	struct workqueue_struct *dfs_cac_workqueue;
+ 	struct delayed_work dfs_cac_work;
+-	struct workqueue_struct *dfs_chan_sw_workqueue;
+-	struct delayed_work dfs_chan_sw_work;
++	struct wiphy_delayed_work dfs_chan_sw_work;
+ 	struct cfg80211_beacon_data beacon_after;
+ 	struct mwifiex_11h_intf_state state_11h;
+ 	struct mwifiex_ds_mem_rw mem_rw;
+@@ -1647,7 +1646,8 @@ struct sk_buff *
+ mwifiex_clone_skb_for_tx_status(struct mwifiex_private *priv,
+ 				struct sk_buff *skb, u8 flag, u64 *cookie);
+ void mwifiex_dfs_cac_work_queue(struct work_struct *work);
+-void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work);
++void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
++				    struct wiphy_work *work);
+ void mwifiex_abort_cac(struct mwifiex_private *priv);
+ int mwifiex_stop_radar_detection(struct mwifiex_private *priv,
+ 				 struct cfg80211_chan_def *chandef);
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.53.0
+2.43.0
 
