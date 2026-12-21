@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873701;
-	b=a3w/j6a5QP9mZmxTkdy2QHkUChJ7fmgxKDOBusqu9kVUB9dMJ22BPo64IiborokY1Dd2
-	 GriP0rZC7lO8Ur1y/Kj6202uR/FfcIQZEwXE3dA3Du8CWSMC4bOpH84KBhNppDGg4+np9
-	 p20fMZeAY0x1y9iYvCdzQjDwG2aite8Q+k8grqfRY54f13S60MMWUNjHZ26ctbZr+yBnP
-	 vnZxlIQsSG6oKEte0cOfny6GKLzR2UktlkvoFBVjH065e4KxbLJ1SELtklZgP3BSLG3Lr
-	 0Z5WyypxErTgQbia3G2YDHOAPS/Nqe4OjpkLjqDFIv/TmiP3gmshxRxHtRsaNZRmVDA==
+	t=1797873706;
+	b=W8iWvrLyw8HaWQ3H5fInLGSUwpfmuuXHWpe9MgCCNI4xHHcJ4/pUbeJ+9dcCUVXQcCcC
+	 dPEXvBncTAs4TjtEo+ULwzvnEMtxzk7yPvKgcgpD/pYE1+VIdh5VzHdV7fkpDJhBUiALz
+	 7JagNpFUIKjbIr/eo+eGF1O9YTr6yni6tRwk3VK7UsgTWrd0A2PM3TX+NXiA0QjEHD0ww
+	 Lq5wjzci4L3N5ng1HB2z82VkgumDD7/q6pM3yQ7CbgrDOkm9aLnaM5Y3+HMT2IphM+jTm
+	 4xh9EU/1moG+nZjIN8wXEtp6f1+25ehMObLnKEHqImWWQx4FfsVOYIlfruaRbu6VJQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873706;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IVyq2ON1JNppI8ZmOopTkTkONUUHGCdFatybMqhNTns=;
-	b=M61Npe8aDGdZY4nf+2cjdu5nbkd0jPjfWqE6E9YCFXY7ooHiGFc72gCnWx/+tUHuf3t1
-	 u+UXun8fWjFeZjpo3H64tdE0Hz2v+ae9v/XntNdOUgg55oORPKtyzFHnI+HsYbkZCNHW1
-	 g/gs/+BR19edvLsGQEa/6WvXnqb+eaFJIML9B3Cc6rNc6Z71hwRgQxdUJcIZ/kGUJJiD8
-	 3lYOT7W1cr0+qATsV3EacVmbY7dngcqv4dBtoE7+gTX9beS14jdTut7UxfdAQAOr7QH1s
-	 UD8Fmk3PXdNKtwZF97O840f4qdqWalpHH2or6Ds2XQ9ydb5tzJYk0ZgEcUOznWgLNAw==
+	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
+	b=uw7kUyhha6iTWZy3IvbUOa6LcRvB3YqAgtpy7MYq+RKxSesX5XlyFTdZAxyF1gDDuekh
+	 zR9Svw7Is5XreYsFVa8ixbZ5dcVpyjsLKPv/7bZSOwf1h7JuN52h6yNcytCUw1kDzIZ9y
+	 sKlxfpoyxUW/0NGt9HoHaOMpZXziZl3aISIeAj00C/u/xg4qYnxlRi/i34qYFwb3Q0oBt
+	 CGjXrhRNbOf8P9a9B8gAbi7Ui9GZ8bJAwEATLlmhtdKGUvMkHI0S5GC/OtKIGrevdAlpT
+	 gjUhvP7k2ynUFDp6rp5g0+A0du14rSj3LBbMbt1NTFJwEu46owp/ylH8D3uZWPsL1Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8y0+aaJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47001606F3B9;
-	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F054607EB04;
+	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8y0+aaJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2F81F000DA;
-	Mon, 21 Dec 2026 17:21:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086F01F000DD;
+	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873701;
-	bh=IVyq2ON1JNppI8ZmOopTkTkONUUHGCdFatybMqhNTns=;
+	s=k20260515; t=1797873706;
+	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C8y0+aaJNbYVzaX2Ae6Rb1gcAjYRBTtDLUrsOJsYLKZCOqPW4ciSkCNQE1KJwCxat
-	 CV4T7bF4hyLhgJhQIV0m697ZobGtKkpApbA0XsNjVtHX8vn/kcp4cVEvUAWSSN1jFu
-	 mLahtfyS2wQ0kXkywa9hvAUeApr8L8m3UmVr20/zfPvv8ikEryTARfULfVoHdJ06Hi
-	 apiUs2kIqr+owaXqQGzqLyck4xJTchtROeILFirDvx/Ox6CzcKot+Uw3xUdO+YA9v2
-	 CqFJRdcGmpjCcsskcRXekAdEehozTELkj61VKwS+mOBMhf0ro4eAzhkeeWXqoRSEUB
-	 mfFkH4PfbAbjg==
+	b=a4CLQZWuffac361Ak5wzCu8hGavfZgc3b5uAt6znbHKah9iBON3RkMc7wNy54cczt
+	 40abpNWRYleUjrvW9R/0PT0ivaxwQu+AOdJOQ5/T6Tke5tecvALmfaSeg6o7FTPhB6
+	 N+BNteseazief+70ViiYBP4GwieT7sxzNKUoEjwnuNtoexcA8sM2f++c9ysba8IQKt
+	 gJYNoNhmSEH93pj4QBM6c6iJbqyWmFOhgZxtahPJNzDUnZfZG32NNqBrGRuobMmvIp
+	 EsfcT/eImrU9XQuyQq0xmgfEGYVSxHzxnTZQ8E3RIQuHGkQgQVhZc+KM/7HWVD8fHe
+	 i+gNn3IRD4zwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lpieralisi@kernel.org,
-	sudeep.holla@arm.com,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: amba: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:53:08 -0500
-Message-ID: <20261221171316.1184659-273-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: fix potential requested_regd leak
+Date: Mon, 21 Dec 2026 11:53:11 -0500
+Message-ID: <20261221171316.1184659-276-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,317 +74,209 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 28bfd74601a4ac16310b0797c24e6220108c58d1 ]
+[ Upstream commit a4190accbf7e05496754004bb701fb3e7d04e57f ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+If a custom regdomain is registered by a driver by
+calling regulatory_set_wiphy_regd() (the async one)
+before the wiphy is registered, and then registration
+fails or it's unregistered before the worker ran, we
+leak the regdomain. Free it on wiphy free.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
-
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Hanjun Guo <guohanjun@huawei.com>
-Reviewed-by: Sudeep Holla <sudeep.holla@kernel.org>
-Link: https://patch.msgid.link/3362405.5fSG56mABF@rafael.j.wysocki
+Link: https://patch.msgid.link/20261013151817.9c197c4779d4.I983cf65a625fbc99e13b0a2710167157c34b6cd9@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `28bfd74601a4` to the checked-out **v7.3.6** tree. The AMBA
-scan handler uses a physical parent after dropping the lock that
-protected its lookup. This tree already has the helper that takes a
-reference under that lock. The patch applies unchanged, cross-compiles
-for arm64, and passed five isolated callback tests.
+I recommend **YES** for v7.3.6. It's a one-line fix for a small memory
+leak that has existed since v4.0, it applies cleanly, and it carries
+essentially no regression risk. The benefit is low, though: the leak
+only happens on a failed registration or in a narrow teardown race.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** The subsystem is ACPI AMBA. The action is “Switch” the
-  parent lookup to `acpi_bus_get_primary_device()`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rafael J.
-  Wysocki <rafael.j.wysocki@intel.com>`, `Acked-by: Hanjun Guo
-  <guohanjun@huawei.com>`, `Reviewed-by: Sudeep Holla
-  <sudeep.holla@kernel.org>`, and the `Link` below. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, or stable `Cc` trailer. [Original submissi
-  on](https://patch.msgid.link/3362405.5fSG56mABF@rafael.j.wysocki)
-- **1.3 Record:** The author describes a potential use-after-free if the
-  physical parent is removed after `acpi_get_first_physical_node()`
-  releases `physical_node_lock`. The message gives no affected version,
-  observed crash, stack trace, or reproducer.
-- **1.4 Record:** The migration-style subject understates the change.
-  The body explicitly identifies a lifetime bug, and the diff changes
-  who holds a reference during registration.
+- **1.1 Subject:** `wifi: cfg80211:`, verb "fix". It frees a pending
+  driver regdomain request that would otherwise leak.
+- **1.2 Tags:** one Link: (patch.msgid.link) and the author's Signed-
+  off-by (Johannes Berg, the wireless maintainer). There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body:** a driver calls the async `regulatory_set_wiphy_regd()`
+  before the wiphy is registered. If registration then fails, or the
+  wiphy is unregistered before the regulatory worker runs, the copied
+  regdomain stays in `rdev->requested_regd` and leaks. The symptom is a
+  memory leak; no version is mentioned.
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One file, one function, one hunk.
-  `drivers/acpi/arm64/amba.c` gains two lines and loses one in
-  `amba_handler_attach()`. [Local handler](/home/sasha/linux-
-  cve/drivers/acpi/arm64/amba.c:36)
-- **2.2 Record:** Before the patch, the handler stores a borrowed parent
-  pointer and passes the child to `amba_device_add()`. After the patch,
-  it acquires a parent reference during lookup and releases it
-  immediately after `amba_device_add()` returns, before branching on the
-  result.
-- **2.3 Record:** This fixes a reference-counting race. Both helpers
-  select the same first physical device. The replacement calls
-  `get_device()` while holding `physical_node_lock`. The removal path
-  uses that same mutex to unlink the physical device, then drops the
-  binding’s reference. [Lookup helpers](/home/sasha/linux-
-  cve/drivers/acpi/bus.c:778) · [Unbind path](/home/sasha/linux-
-  cve/drivers/acpi/glue.c:324)
-- **2.4 Record:** The reference spans the full registration call. On
-  success, `device_add()` has acquired its own parent reference. On
-  failure, the handler still releases its temporary reference, including
-  when AMBA fails before reaching `device_add()`. A missing parent is
-  safe because `put_device(NULL)` is a no-op. The change adds no lock
-  around registration. [AMBA registration](/home/sasha/linux-
-  cve/drivers/amba/bus.c:530) · [Driver-core parent
-  acquisition](/home/sasha/linux-cve/drivers/base/core.c:3686) ·
-  [`put_device()`](/home/sasha/linux-cve/drivers/base/core.c:3882)
+- **2.1** One file, `net/wireless/core.c`, +1/-0, in
+  `cfg80211_dev_free()`. A surgical change.
+- **2.2** Before, `cfg80211_dev_free()` freed `wiphy.regd` and `rdev`
+  but not `rdev->requested_regd`. After, it also does
+  `kfree(rdev->requested_regd)`.
+- **2.3** Bug category: a resource leak on the error and teardown path.
+  - `__regulatory_set_wiphy_regd()` (`reg.c:4087-4093`) stores a
+    `reg_copy_regd()` copy in `rdev->requested_regd`.
+  - Only `reg_process_self_managed_hint()` (`reg.c:3203-3206`) consumes
+    it. It runs for rdevs on `cfg80211_rdev_list` (reg_todo, or
+    `wiphy_regulatory_register()` at `reg.c:4151`).
+  - An rdev that is never registered, or was removed from the list
+    first, never has the pointer consumed.
+- **2.4 Quality:** obviously correct, and `kfree(NULL)` is safe.
+  - There is no double-free path. The pointer is only ever replaced (the
+    old value is freed) or set to NULL when consumed, both under
+    `reg_requests_lock`.
+  - There is no concurrency issue either. `wiphy_unregister()` does
+    `list_del_rcu()` plus `synchronize_rcu()` under RTNL (`core.c`
+    around 1376-1378). `reg_todo` walks the list under RTNL, so nothing
+    can reach the rdev when `cfg80211_dev_free()` runs.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the current lookup line to
-  `62fcb99bdf10`, which changed how the ACPI parent is obtained. Its
-  predecessor already used the borrowed physical pointer. The original
-  AMBA support commit, `6ce2e188a6ae`, introduced that behavior.
-  Ancestry checks place its first mainline release at **v4.6** and
-  confirm it is in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. I inspected the
-  introducing commit and its contemporary lookup implementation
-  directly. That helper unlocked the mutex and returned `node->dev`
-  without taking a reference.
-- **3.3 Record:** Recent local file history covers CoreSight migrations,
-  firmware-node accounting, and dummy-clock handling. None changes
-  ownership of the physical parent. The candidate was submitted in a
-  series, but its AMBA change is independently applicable here.
-- **3.4 Record:** Rafael J. Wysocki is listed as the ACPI maintainer.
-  His related commits include the helper introduction, `72530e1f72b0`,
-  the platform conversion, `a9ba4dd2f18b`, and the scan conversion,
-  `87ee7d704f69`. All three are ancestors of this checkout. [ACPI
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:278)
-- **3.5 Record:** The required helper is declared, implemented, and
-  exported locally. Series patch 1, `e7280ab196ba`, changes header
-  availability when ACPI is disabled. This AMBA file only builds with
-  ACPI enabled, where the declaration is already visible. The standalone
-  build confirmed that no prerequisite needs importing. [Header
-  inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30) · [Helper
-  declaration](/home/sasha/linux-cve/include/acpi/acpi_bus.h:651)
+- **3.1 Blame:** the producer code comes from b0d7aa59592b ("cfg80211:
+  allow wiphy specific regdomain management", Dec 2014, v4.0). The
+  consumer was reshaped in a05829a7222e (2021). The leak has existed
+  since v4.0.
+- **3.2** No Fixes: tag. b0d7aa59592b is the real origin and it is in
+  this tree.
+- **3.3** Recent `core.c` churn is unrelated (NAN, netns, RTNL
+  reduction). This is a standalone patch, not part of a series.
+- **3.4** The author is the cfg80211/mac80211 maintainer.
+- **3.5** No prerequisites. It only uses an existing field.
 
-### Phase 4 — Mailing list
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 02/17**,
-  submitted September 21, 2026. `b4 dig -a` found only v1. The two AMBA
-  review replies contain an acknowledgment and a review, with no
-  requested changes, objections, or stable nomination.
-  [Submission](https://lists.openwall.net/linux-kernel/2026/09/21/2853)
-  · [Hanjun Guo’s acknowledgment](https://lkml.indiana.edu/hypermail/lin
-  ux/kernel/2609.2/15974.html) · [Sudeep Holla’s
-  review](https://lkml.iu.edu/2609.2/16627.html)
-- **4.2 Record:** `b4 dig -w` confirmed that Linux ACPI, LKML, linux-
-  arm-kernel, and arm64 ACPI maintainers including Hanjun Guo and Sudeep
-  Holla received the submission. Both endorsers are listed maintainers
-  for the affected directory. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:330)
-- **4.3 Record:** The commit link leads to the patch. The AMBA
-  discussion contains no separate bug report, sanitizer finding,
-  hardware test, or affected-user count.
-- **4.4 Record:** The series converts callers and ends by removing the
-  old helper. Patch 2 closes the AMBA lifetime gap on its own. Neither
-  the other caller conversions nor removal of the old helper is needed
-  here. [Series cover letter and thread](https://lore-
-  kernel.gnuweeb.org/platform-driver-x86/20260922-tiny-pompous-
-  stork-30beeb%40sudeepholla/T/)
-- **4.5 Record:** The stable archive mirror returned no exact-subject
-  match. Broader searches found release traffic, with no AMBA-specific
-  nomination or objection identified. Direct lore queries were access-
-  limited, so this finding is confined to the records retrieved.
+- **4.1** `b4 dig -a` finds a single v1, "[PATCH wireless-next] …",
+  dated 2026-10-13. The saved mbox holds just the patch, with no
+  replies, NAKs or stable nominations.
+- **4.2** `b4 dig -w`: sent to linux-wireless only, by the maintainer,
+  and applied by himself.
+- **4.3** No bug report and no Reported-by.
+- **4.4** It went through wireless-next into net-next. The "Networking
+  for 7.4" pull lists it. `git describe --contains` gives
+  v7.4-rc1~136^2~117^2.
+- **4.5** A `lei` search for "requested_regd" finds only that pull and
+  the pr-tracker reply. There is no stable discussion.
 
-### Phase 5 — Code semantics
+## Phase 5: Semantics
 
-- **5.1 Record:** `amba_handler_attach()` is the only modified function.
-- **5.2 Record:** Its caller is the ACPI scan-handler dispatch.
-  `acpi_amba_init()` registers the AMBA handler, and
-  `acpi_scan_attach_handler()` invokes its `.attach` callback for a
-  matching ID. This is device-enumeration code. [Handler
-  registration](/home/sasha/linux-cve/drivers/acpi/arm64/amba.c:108) ·
-  [Callback dispatch](/home/sasha/linux-cve/drivers/acpi/scan.c:2309)
-- **5.3 Record:** The handler allocates the AMBA child, reads its
-  resources, looks up the parent, sets the firmware node, and calls
-  `amba_device_add()`. That function claims the resource and calls
-  `device_add()`. The patched handler balances the parent reference
-  independently of child cleanup.
-- **5.4 Record:** Both the initial ACPI namespace scan and a hotplug
-  rescan can reach `acpi_bus_scan()` → `acpi_bus_attach()` → scan-
-  handler dispatch. ACPI scanning holds `acpi_scan_lock`. Generic
-  physical-device unregistration reaches `device_del()` → ACPI removal
-  notification → `acpi_unbind_one()` without itself acquiring that scan
-  lock. The scan lock therefore does not supply the missing physical-
-  device reference. A direct unprivileged trigger was not established.
-  [Namespace scan](/home/sasha/linux-cve/drivers/acpi/scan.c:2730) ·
-  [Hotplug handling](/home/sasha/linux-cve/drivers/acpi/scan.c:437) ·
-  [Physical-device removal](/home/sasha/linux-
-  cve/drivers/base/core.c:3970)
-- **5.5 Record:** Two local sibling paths already hold a primary
-  physical-parent reference across child registration. They are
-  `acpi_create_platform_device()` and `acpi_create_video_bus_device()`.
-  [Platform registration](/home/sasha/linux-
-  cve/drivers/acpi/acpi_platform.c:148) · [Video-bus
-  registration](/home/sasha/linux-cve/drivers/acpi/scan.c:2213)
+- **5.1** Modified function: `cfg80211_dev_free()`. It is called from
+  the wiphy device release path (`wiphy_free()` → `put_device()`).
+- **5.2 Producers of the leaked object:** async
+  `regulatory_set_wiphy_regd()` callers are ath11k, ath12k, iwlwifi
+  mvm/mld (chub MCC update notifications), mt7921/mt7925 and qtnfmac.
+  - qtnfmac calls it right after `wiphy_register()`, so a teardown
+    before reg_work runs hits the leak window.
+  - iwlwifi mld handles firmware notifications during op-mode start,
+    before `iwl_mld_register_hw()`, so the pre-registration window is
+    plausible there. I did not confirm that a chub notification actually
+    arrives then.
+- **5.3/5.4** The trigger is a driver probe failure after an async regd
+  set, or unregister racing the reg_work. It is not reachable on demand
+  by an unprivileged user.
+- **5.5** It mirrors the existing
+  `kfree(rcu_dereference_raw(rdev->wiphy.regd))` cleanup just above it.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The old lookup is present at line 90. [Local
-  lookup](/home/sasha/linux-cve/drivers/acpi/arm64/amba.c:90)
-- **6.2 Record:** The local file and the upstream patch’s preimage have
-  the same Git blob ID, `1350083bce5f1`. `git apply --check --index`
-  passed. Applying the diff in an isolated v7.3.6 source copy produced
-  the exact upstream postimage, `7ee431d9464ae`. The patched object
-  cross-compiled with arm64 defconfig.
-- **6.3 Record:** The local platform and video-bus conversions cover
-  their respective callers. File history and direct inspection confirm
-  that the AMBA caller still lacks the reference.
+- **6.1** `git describe` gives v7.3.6. The buggy code is present:
+  `requested_regd` at `core.h:62`, and `cfg80211_dev_free()` lacks the
+  free.
+- **6.2** `git apply --check` succeeds, hunk at offset -16. The context
+  is identical.
+- **6.3** The commit is not in this tree and there is no other fix for
+  this leak.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in reach. The affected code is the
-  arm64 ACPI AMBA handler. Its local ID table contains `ARMH0061` for
-  PL061 GPIO and `ARMH0330` for DMA-330. [Local match
-  table](/home/sasha/linux-cve/drivers/acpi/arm64/amba.c:22)
-- **7.2 Record:** ACPI is active in this tree. Its latest 20 commits
-  include glue, scan, PCI, and power-management changes. The AMBA file
-  itself has little recent churn. Its latest local change dates to June
-  2024.
+- **7.1** `net/wireless` (cfg80211) is IMPORTANT: it is used by every
+  Wi-Fi device.
+- **7.2** The subsystem is very active, but this code has been unchanged
+  since 2014.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** Exposure is platform- and configuration-specific. The
-  build requires arm64, ACPI, and `CONFIG_ARM_AMBA`. The changed lookup
-  matters when a matching child is being enumerated and its ACPI parent
-  has a physical device. [ACPI build gate](/home/sasha/linux-
-  cve/drivers/Makefile:33) · [Architecture gate](/home/sasha/linux-
-  cve/drivers/acpi/Makefile:131) · [AMBA build gate](/home/sasha/linux-
-  cve/drivers/acpi/arm64/Makefile:9)
-- **8.2 Record:** The failure requires the physical parent’s last
-  reference to disappear between lookup and use during child
-  registration. The source verifies the relevant acquisition and release
-  paths. Field frequency and unprivileged reachability remain
-  unverified.
-- **8.3 Record:** **HIGH** conditional severity. Registration can access
-  a freed `struct device`, including when driver core tries to acquire
-  its parent reference. No observed oops or exploitation was
-  established.
-- **8.4 Record:** The benefit is preventing a kernel use-after-free on
-  the affected path. Regression risk is low because the patch preserves
-  parent selection, uses an existing helper, and balances one temporary
-  reference across both registration outcomes.
+- **8.1** Affects users of drivers with self-managed regulatory (Intel,
+  Qualcomm ath11k/12k, MediaTek mt792x, Quantenna).
+- **8.2** Triggers only on a registration failure or a teardown race. It
+  is uncommon and not attacker-controllable.
+- **8.3** The failure mode is a leak of one regdomain struct (tens to a
+  few hundred bytes) per occurrence. Severity is LOW.
+- **8.4** Benefit is low and risk is close to zero (one `kfree` on a
+  teardown path, ownership verified). Net positive.
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified
-  lifetime gap, the available helper, two maintainer endorsements, exact
-  applicability, and passing build and callback checks. The limits are
-  narrow hardware exposure and the absence of a verified field incident
-  or concurrent-removal hardware test. No local dependency or
-  conflicting fix was found.
-- **9.2 Record:** The six requested stable-rule checks are below. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+- **For:** a real leak since v4.0 in core cfg80211, fixed with a one-
+  line, obviously correct change by the subsystem maintainer. It is in
+  mainline v7.4-rc1 and applies cleanly here.
+- **Against:** low severity, a rare trigger, no reported user hit, and
+  the maintainer queued it for -next rather than the fixes tree.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS.
+  3. Important: weak PASS (a memory leak on probe failure or teardown).
+  4. Small: PASS (+1).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
+- **Decision:** the fix cannot hurt anything and closes a real leak that
+  kmemleak would flag on probe failure. That passes the "keep real fixes
+  that are net positive" bar.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Reference ownership checked in
-  source. The patched object compiled and five mocked callback cases
-  passed. Hardware concurrency remains untested. |
-  | Fixes a real bug | PASS | The caller retains a physical-device
-  pointer beyond the lookup lock without owning a reference. |
-  | Important issue | PASS | Potential kernel use-after-free during
-  child registration. |
-  | Small and contained | PASS | Two insertions and one deletion in one
-  function. |
-  | No new features or APIs | PASS | Uses an existing local helper and
-  `put_device()`. |
-  | Applies to the local tree | PASS | Identical preimage, clean apply
-  check, matching postimage, successful arm64 compilation. |
+## Verification
 
-- **9.3 Record:** No exception category is needed. This is a memory-
-  lifetime fix.
-- **9.4 Record:** Backport the candidate unchanged to v7.3.6. The
-  technical basis is the missing parent reference and its verified
-  repair.
-
-### Verification
-
-- **Phase 1.** Matched the supplied subject and message to upstream
-  commit `28bfd74601a4ac16310b0797c24e6220108c58d1` with path-limited
-  Git history. `git show` confirmed the body and all four trailers.
-- **Phase 2.** Checked the patch and `--numstat`. Read both lookup
-  helpers, ACPI bind and unbind, AMBA allocation and registration,
-  driver-core registration and unwind, and `put_device()` to verify the
-  ownership analysis.
-- **Phase 3.** Used targeted blame, inspected `6ce2e188a6ae` and
-  `62fcb99bdf10`, and checked release ancestry. Path-limited file,
-  author, and helper-history searches identified the related changes.
-  `git merge-base --is-ancestor` confirmed the helper and sibling
-  conversions in `HEAD`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  38-message thread and checked the AMBA replies against mailing-list
-  mirrors. Direct web fetches failed and some `b4` lookups returned HTTP
-  503. The saved thread contained the submission and both reviews.
-  Stable-mirror subject and bug-term searches yielded no specific stable
-  rationale.
-- **Phase 5.** Semcode was unavailable. Used scoped source searches and
-  function-body inspection to trace callback registration, boot and
-  hotplug scans, physical-device removal, and the two sibling
-  registration paths.
-- **Phase 6.** Checked `HEAD`, Makefile version, file history, preimage
-  and postimage hashes, and `git apply --check --index`. Built the
-  isolated patched object with `aarch64-linux-gnu-gcc`. Initial build
-  attempts exposed omitted Kbuild inputs in the temporary source copy.
-  Restoring those inputs from the same `HEAD` produced the AArch64
-  object. The checkout’s AMBA file remained unchanged.
-- **Phase 7.** Checked `MAINTAINERS`, the AMBA ID table, build
-  Makefiles, and the latest path-limited ACPI and AMBA history.
-- **Phase 8.** Ran the patched arm64 callback under QEMU with mocked
-  device and resource operations. Five cases passed: successful
-  registration with a parent, failed registration with a parent, ACPI
-  parent lacking a physical device, absent ACPI parent, and resource
-  failure before lookup. The checks verified that the reference was held
-  during registration and balanced afterward.
-- **Phase 9.** Compared the results with the local stable rules.
-  Hardware reproduction, incident rate, and unprivileged triggering
-  remain unverified and were excluded from the decision.
+- [Phase 1] `git show a4190accbf7e0`: tags are a Link: and the author's
+  Signed-off-by only.
+- [Phase 2] Diff is one added `kfree(rdev->requested_regd)` in
+  `cfg80211_dev_free()`.
+- [Phase 2] Read `reg.c:3192-3228` (consumer) and `reg.c:4061-4095`
+  (producer). Grep confirms the field is written and freed only there.
+- [Phase 2] Read `wiphy_unregister()`: `list_del_rcu()` plus
+  `synchronize_rcu()` under RTNL, and no flush of reg_work. So the
+  "unregistered before worker ran" leak is real and the new `kfree`
+  cannot race.
+- [Phase 2] Read `wiphy_register()`: many early `return -EINVAL` paths
+  come before `wiphy_regulatory_register()`, which is the only
+  synchronous consumer on registration.
+- [Phase 3] `git blame` traces the producer to b0d7aa59592b (2014). `git
+  log -S requested_regd -- net/wireless/core.h` shows the same origin.
+- [Phase 3] `git log -- net/wireless/core.c`: no prerequisite found.
+- [Phase 4] `b4 dig -a`: single v1, to wireless-next. `b4 dig -m`: the
+  thread has no replies. `b4 dig -w`: linux-wireless only.
+- [Phase 4] `lei q` for requested_regd: only the "Networking for 7.4"
+  pull mentions it.
+- [Phase 4] `git describe --contains`: v7.4-rc1~136^2~117^2.
+- [Phase 5] `git grep regulatory_set_wiphy_regd`: 6 drivers. Read the
+  qtnfmac (async set right after `wiphy_register()`), ath11k (after
+  `ieee80211_register_hw`) and iwlwifi mld (op-mode start before
+  `register_hw`) call sites.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  applies cleanly at offset -16.
+- UNVERIFIED: whether any driver actually hits the pre-registration
+  async path in practice. I did not confirm that iwlwifi mld gets chub
+  MCC notifications during start. No user report exists.
 
 **YES**
 
- drivers/acpi/arm64/amba.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/wireless/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/acpi/arm64/amba.c b/drivers/acpi/arm64/amba.c
-index 1350083bce5f1..7ee431d9464ae 100644
---- a/drivers/acpi/arm64/amba.c
-+++ b/drivers/acpi/arm64/amba.c
-@@ -87,11 +87,12 @@ static int amba_handler_attach(struct acpi_device *adev,
- 	 * the amba device we are about to create.
+diff --git a/net/wireless/core.c b/net/wireless/core.c
+index 625cb2c2a05a5..ecfcfa7e8697c 100644
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -1445,6 +1445,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
+ 	 * can just free it here.
  	 */
- 	if (parent)
--		dev->dev.parent = acpi_get_first_physical_node(parent);
-+		dev->dev.parent = acpi_bus_get_primary_device(parent);
+ 	kfree(rcu_dereference_raw(rdev->wiphy.regd));
++	kfree(rdev->requested_regd);
  
- 	device_set_node(&dev->dev, acpi_fwnode_handle(adev));
- 
- 	ret = amba_device_add(dev, &iomem_resource);
-+	put_device(dev->dev.parent);
- 	if (ret) {
- 		dev_err(&adev->dev, "%s(): amba_device_add() failed (%d)\n",
- 		       __func__, ret);
+ 	kfree(rdev);
+ }
 -- 
 2.53.0
 
