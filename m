@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797820728;
-	b=07CxixhvtwTO7IGJFRRTCXwi6dJ1u1wy1t/UJUpcz1oHyvXV659ONjRRHs21lC5Aozay
-	 dwOaAQqznqnp2dFIVBxnzB6/OH/bvPcPcY193PyIAyPtvPi45+lEhf4mZ1hgq6PDxgHBv
-	 uh3L3mubTY3WG80lSQOgKe6KX0T4Mc5Vkw7Rt6C5GZb4L+HQPSsKoP49EvQgNLYcVZtbc
-	 vZCz5+61sATin8fW7GUqcL9rKLAyn9ogGv4bdPTK5tGwHwWgIYDETzaJ2YFpWp4oESrTo
-	 9YKDO2wl9rP7DZNKXX9qPGPNZqgdgCE/KLYANsxA+LEWwkQlAvq63Pr9LzgahTSJpqA==
+	t=1797820872;
+	b=G0K5EQLCccSKi4g5kNU2hDZixJ0m1NT8QvYfVJLEkya+vjOpFIlfRr1qCFlqkOW1xGjN
+	 DcpyxBxrIM6xqxDzdQ2fhTXfwgaKQzuJm7+QD1vOqOxa5uVm+wPw2GOYT4uGjmNJtAxfp
+	 shfo8WoJTOFax/C40Yn9mqv+Hsot+QxrR4iTcqMhuZcamtRpof5wiDFOlmiybNL/creKV
+	 MKPPtm2ZYLdZr6DHKfMWlNaGJwdWMVFtZQZg15kynQCMVMISpomsqpBbg5XbnKjSE8UyM
+	 2nM3B9n6lWzKBNPgmOwYqiQb7YU2rPrAtBNFd7d32gLbeTaL9zh2dkkXvz0sZT79AWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797820728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eFizeZKHvjmDSJnm+SO8K4EISK5nQxN/3KAgejpZkeQ=;
-	b=xAbwLIwMcOPHF0ug1KQMhvCjHQV+bhyG6VviaIfF19Zm7BmANUOjXc71fvS1H+6r4YEe
-	 AK7d8thsnjhB8SpolbeLNclZuIa7qoeVzVFaoOzij+JniKqhcjz2YxUgtktQ2cGsWZHL9
-	 V/TwNbH49onX3N4bdetXP80Gjv+g6k5nIwBo9UaobAii3Zbxq7/9Vgw4iuKE9StBmch5P
-	 3Lk8JrOewKUriQ1TNM3WYQhG6b3VyTScT0uivzWMMOMcXUaj8TP4sQJChdis0erQGKi/x
-	 ZFqSbCOK61K/EULzejSL9CnuSLuEonWCKyYsMMhjEq7oI96C/BhR7Fc5WYBrkWBQFwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797820872;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iI3XcW2mZAZ4CMrxIID6aMOT1HycrbAQ8h8prsYQMC0=;
+	b=n1afdbf1+9KFCzzUMmhA4/hg3iLc+D+3w80KtZoAeXEeK1heGSKh/TA7SiLd/cDALvqE
+	 ocl2JktOS8KkQ53rJSoWJsNyzNvUhQwVOMg6x0qaXuvAkhB24beYnPk4UzvfUZAY4Muqc
+	 hckxQbOChSb9gDl4j1yIjtkfqbXzVdb/NShdMy5TCzL0hCoESJ1wqNYQ8jFhULMZ4T7sr
+	 IzpEnjDYunjTMtVmGYxEO2mMiWeZUrbk9NgzD0KwWmkIEGIsK6MBKRORVX8U5nOVzn/bn
+	 knjTPtQPlEMDSPmTGSVZg1P5jX0C5DyqKKVnf7nOLSmPY+/MMYQe/9K2qhtNoEfOpqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uarz8GBR;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CD6606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CD6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uarz8GBR
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38aa42d64daso2158608eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:38:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797820728; x=1798425528; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eFizeZKHvjmDSJnm+SO8K4EISK5nQxN/3KAgejpZkeQ=;
-        b=Uarz8GBRgLbQDJObhybk3kk3GP5U+QgZrrqLbKkglm9EhgXwUX4vQkdLFQgXcD3kSI
-         vCR4k/yJ8da8zVW6nk8cG5umFcQpsNUFq2FefL0fJeDBJ2YszopsCc/UWVnOxCQnW4Xz
-         vpaDeB8EY/bCKr3Wv3BWwWLKCKkzrO7RwAGfWDzZ/bDIoHaoJEttM41vaWDP42GA3EJ6
-         XD7iltbqOVOlmbVLddPseyzvucesKAYqjJ/x60cKx5soAUq4nbVFWigKqzHzlzqO3Ry3
-         hjFiA73tO0qp0LbamzoNCVGPOdr512NWvdXWFSaeuV6J+4pwuMIP4OLQkKxzxAh4Xfc0
-         SmFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797820728; x=1798425528;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eFizeZKHvjmDSJnm+SO8K4EISK5nQxN/3KAgejpZkeQ=;
-        b=jIDuh1p4f+RgmIeZxHS89gqoXUZ69e+dGPz4lBW3Jwae8yC4dNuAmFCQjvb7gfPrF+
-         5mlvfWAckGyl6l7SBVbSeNIEh/AB6+kAXJt4zG+2gULTnONsRxeGhjH3RQf+PvZLLa2H
-         qibngVe1gA/ZXPP0BJh0UyjqttUYqIDnXLK9C57MvqNtvVYZpiIkPSB/u4ZyJCLzYjmu
-         idVB7yU2ta6+3mIwkYSCswDSnk1QcRtDBoxPngshd3IB7EiGLd7pt14pcciA7KE3Km+P
-         3Qc/tLMU5LGO9lSVjBIPoB0ee+x5VFaI4tK/V7gxOKBmuzyRsWUq1Sx1KP4GMHLZ5045
-         jblQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIcsPkx+J0dZqQjf3sleKNjpSFwPVTEilT5brRBKGc8AeiO6TxmRuJQwkbRSLyp4Bcb9TJDVfvfbQcgc8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDHNYfMssHxXZOMWb4kP7YaGi1ScLaYuhyTCbjMYGj1PuPdZib
-	/TCJca1OJ0f/uxCAJRZjXppFBk0Qg0J4mZvfnz3ngkV2FW8PnmSHmf01
-X-Gm-Gg: AZFdTZfYjOO5VK1XCS1FLA48OT5gGv+5yeFFPMboYiU+t0LGvmbdsIPlOT7P4F9fVcq
-	0cTKYarz1QhkYdmFgT2YZ4xV0Caha8CnteFW8Q0y7XrvSGDZCTyn/eqAXA0KQy60K+eS6NxNPOi
-	ZVPE9tp4JS3Na+ESu06Caj/IGAuOnU6YbbHRx8OIXit/5xcLU7aOP1toJz8/BLuxxbuHlI4/l1n
-	C5DAkwuQoEoksknG8U9+ltpjUnihRwTXWxn3IUFLXQpWTtD5CQEmNGUdhz1qwXIqNvung/CHFgw
-	/enny3NYjhnF9syPk4ldPXARhObWqryHqZzlgVGuGzToot3/FNmcTWAeaSkM4pTdAPeAB9Ani9X
-	UKIGYHkG49rx46L63kb/ZTSNuIftHdNa7kGveBLhQFBFybFuuv4XcdkZcjuL9QpCdh0bQe+3wAK
-	4KNq2QFzhdDAdnuZDxLtWJd9PrLs/LWx7jk8vgfjE4pcMCHNr1Pa46HecAffIfJSaCLOOR7iy3L
-	XyjG0Yvi9NaacKIxA2RUQLkywYEMxMI1E+cTo9s/FPPDcqxkSFijTy5z1gPPY/xShzrb5vg4ag7
-	Vy8ty0YEEClgzh7IWMoVQKVSEwlVw7KelwslMXvR4PfBkMI/wYkffiuAJ5UB39/YEMRDn9uO
-X-Received: by 2002:a05:7300:3244:b0:38a:474c:f84c with SMTP id 5a478bee46e88-38a9d0b3032mr8083699eec.30.1797820727427;
-        Sun, 20 Dec 2026 18:38:47 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.223.141])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm19270780eec.0.2026.12.20.18.38.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 18:38:46 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84312606A332;
+	Mon, 21 Dec 2026 02:41:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84312606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: f771f8c0fce711f19a56ed5b684f684d-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:33e6840f-4e62-49b4-9a2f-892a36bed61d,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:7db8b62,CLOUDID:24275325a38745bd5c2701fce5d0ba7e,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:
+	-3,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA
+	:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: f771f8c0fce711f19a56ed5b684f684d-20261221
+X-User: lilinmao@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <lilinmao@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1410772612; Mon, 21 Dec 2026 10:41:04 +0800
+From: Linmao Li <lilinmao@kylinos.cn>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: hayeswang@realtek.com,
+	nic_swsd@realtek.com,
+	hsu.chih.kai@realtek.com,
+	mail@birger-koblitz.de,
+	vladimir@vtimofeenko.com,
+	sashal@kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: vim2m: allocate platform_device dynamically to fix module-unload panic
-Date: Mon, 21 Dec 2026 02:38:39 +0000
-Message-ID: <20261221023839.12403-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212040210.44352-1-zihengw03@163.com>
-References: <20261212040210.44352-1-zihengw03@163.com>
+	Linmao Li <lilinmao@kylinos.cn>
+Subject: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
+Date: Mon, 21 Dec 2026 10:40:59 +0800
+Message-Id: <20261221024059.3427569-1-lilinmao@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,42 +83,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 12:02:10PM +0800, Ziheng Wei wrote:
-> Allocate vim2m_pdev dynamically with platform_device_register_simple() so
-> the device object and its built-in platform_device_release() callback
-> outlive module unload cleanly.
+This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
 
-Hi Ziheng,
+With that commit, the carrier of an RTL8156B never comes up: the link
+partner sees the link, but the interface stays NO-CARRIER. The commit
+turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
+only triggers a recheck, so the carrier stays off if BMSR keeps
+reporting link down. The reporter confirmed that reverting the commit
+on top of 6.18.68 restores the link.
 
-I ran into this panic in media-ci on an unrelated dvb patch of mine
-(virtme64, job 119693825), so I tried your patch. It fixes the
-platform_device part, but vim2m still panics for me with it applied.
+This brings back the unknown speed that the first query after link up
+can report, which is less severe than losing the link.
 
-Setup: v7.4 + your patch, DEBUG_KOBJECT_RELEASE=y, virtme-ng, looping
-modprobe vim2m / rmmod vim2m. It died on the third round:
+Fixes: 85b4bc79dde7 ("r8152: Use BMSR to detect the link state")
+Cc: stable@vger.kernel.org
+Reported-by: Vladimir Timofeenko <vladimir@vtimofeenko.com>
+Closes: https://lore.kernel.org/netdev/7069e172-9bbb-4043-9474-fabb27681101@vtimofeenko.com/
+Signed-off-by: Linmao Li <lilinmao@kylinos.cn>
+---
+ drivers/net/usb/r8152.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-  kobject: 'video0' (...): kobject_release, parent 0000000000000000 (delayed 4000)
-  kobject: '(null)' (...): kobject_release, parent 0000000000000000 (delayed 3000)
-  Oops: int3: 0000 [#1] SMP NOPTI
-  Workqueue: events kobject_delayed_cleanup
-  RIP: 0010:0xffffffffc080fd21
-  RBX: ff41f0398280d130 ... RDI: ff41f0398280d078
-   ? device_release+0x46/0xa0
-  Modules linked in: ... [last unloaded: vim2m]
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index d3bb7ee9c9bf..2077ddfa5eb0 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -6958,8 +6958,11 @@ static void set_carrier(struct r8152 *tp)
+ {
+ 	struct net_device *netdev = tp->netdev;
+ 	struct napi_struct *napi = &tp->napi;
++	u16 speed;
++
++	speed = rtl8152_get_speed(tp);
+ 
+-	if (r8152_mdio_read(tp, MII_BMSR) & BMSR_LSTATUS) {
++	if (speed & LINK_STATUS) {
+ 		if (!netif_carrier_ok(netdev)) {
+ 			tp->rtl_ops.enable(tp);
+ 			netif_stop_queue(netdev);
+@@ -6985,11 +6988,6 @@ static void set_carrier(struct r8152 *tp)
+ 			tasklet_enable(&tp->tx_tl);
+ 			netif_info(tp, link, netdev, "carrier off\n");
+ 		}
+-
+-		if (rtl8152_get_speed(tp) & LINK_STATUS) {
+-			set_bit(RTL8152_LINK_CHG, &tp->flags);
+-			schedule_delayed_work(&tp->schedule, 0);
+-		}
+ 	}
+ }
+ 
+-- 
+2.25.1
 
-This time it's the video_device. Its release is still pending when rmmod
-frees the module, so v4l2_device_release() ends up calling
-vim2m_device_release() in freed memory. (RBX - RDI = 0xb8, which is
-where dev sits in struct video_device. The media-ci log has the same
-0xb8.)
-
-I'm not sure this can be fixed in vim2m alone, since any driver with
-its release callback in the module has the same window. vicodec and
-vivid might too, but I haven't checked. Is there a preferred way to
-handle this?
-
-I used an AI assistant to help track down the root cause. The repro
-script and full log are there if anyone wants them.
-
-Thanks,
-Prapti
