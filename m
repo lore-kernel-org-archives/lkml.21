@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877807;
-	b=VPOWLvmk5mmjPbKXiH1djEvEMD65+3Nbl1KYjBsj3X/iVoFxqtVPmU4TtxBvmlhhilNz
-	 YQfZuYFz6Z/IjTgdR/ruqWf8seUkX9JLoDVxGofv3yzBxuhXbNNnBk02GK9RwcqeVwdji
-	 PxTT46nVE4guLD7iaWsDKxPJ/bNILxRabp6/RNPWJxMjtRtwfz3FLxTmywKxd0lQEKC/P
-	 KtMWk60z5E/jqgJkA2KI7SC7ypC1Uk6eFmi+VrwNahlv3RfErxGVqhgm4T807smv9v7bu
-	 +UOhGWM2do/J7Dtcd9B6X9YK3M7Ho97AWzOGpaQLnMOiy1aV/rnQdTdqrRpn+Vbud4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877807;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qAk6gZyy65qI+A4THpJasgeHcnWMfFB1od55rvkb4SQ=;
-	b=dBIwk2la/9E0PYe/X7WDfmMwuVUnNOqTsJc4wzjJH/flwc2z+muNvLrDkBaYJvyduPIY
-	 5jCI5UI15W/rp8qsqbon+1ehh4rnU0c8ryb0Mic+lewhQ3EOXyUj/b0X8NOrzB6cEgJrG
-	 TpmVxK3qqnpunOxAXHlHPCoALCLYj/+d40tzCMuakT86AixTAn4lfErIQIR4kA6Akndno
-	 qClUMwIW9Z7EIuUC80rdxHrCLpgYRzLdFQSDp18Cs3ZncQcRxWAnqygulBJYHQZ5FZqBZ
-	 q2eI8PVhTrPhKaeAoNqtbII6P7ilvOspMjz8ZcTH/LtG3cqTIxDDiK7iTXXjtHwfrwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ivFoaT9A;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCBE9606CB57;
-	Mon, 21 Dec 2026 18:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCBE9606CB57
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797877815;
+	b=dyIM/N9qTEGye0935F93Gw32Z9MUPGF1e2tJEl0vvjUB3GVdv4f9uRoph9WjSdgJRZO5
+	 IEGptia/I2MX4NouPONq6YprOmG7Y2SSkDZ+B+m7xVHAQCcd1YWC97oGqjRvt3D549QZd
+	 qI2AYU2N56LQG/8eNgvzucsnGmjuUxahQ5J+Dr9bJbmIFlR/6LPP56tXBMOlEzO6I77QO
+	 CyJWwH7/Bf5fWs4BRuvpHklygpwQehvxJSVDOC4DrctJHTFvtcAWACxtqMTzkFiNWvQf1
+	 RMzegwcKR89GTCffd1cP5QT3ejhTVjwJZBZw7S0vD45m+IfOYMn8H602p72ooR5aEtg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0msLphpJTsKobrcWWqa0V+T74s00W2Ws6uy6Ov8o9WM=;
+	b=XHRm+DGaWgAYnoe7qyus4oJHF8XFchN23g1jrLFJIPetuCNCHEJ6gGIZu0ZzjVRIEihf
+	 p7blI63puAgInMTwTyBWDD/mZa2z16oIFtacsplONe9PwTKht35lwSZMynMsH6NcIvVhI
+	 QECJOtmWLb5yHWAv3PEQYN4R6NaOdPofSoZi/0WH2MZYK62Vjmn8wJxny8n7E1JnkCA0V
+	 i1sAAm5EGqNSy2/Qa64bM4Nye4meYG9i26Gznd3vlMm+sBmI+PYGdaoD6hzENAQ4z+wan
+	 mksi2AHlFO98yX/EGgz0gjY/ORCDFGjTMoWMgMy9NZmuZZChKIXl+y6mJrdltRJaFCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJbwtlFI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895BE606CB76
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:30:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 895BE606CB76
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ivFoaT9A
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJbwtlFI
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-68093fbb824so73491d50.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:30:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797877814; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n2z8N6kspCOOObKcFX4sPJ7OXCM6spQbppBflH8usQIsPRUEKc90R8HX8QQRv5yOAd
+         qFsiVgNMvOGVmlWq5E5mOaJiK6ytE19O891StYlV3DBLIR3eQvUsOHQRvXOIUAe2q+1J
+         LTuvPACVc9DJ48xU1K/wWQay8+4HkfW5NKNpx5YOP8KWGrlZMMLc++22BA6JFr1UbbKc
+         fR8YxcOqBbTDrj27C5FM/WsnjwtsDnP58Jm7GPoJJY9gONwC5Y66eUGdmIUa9t52VpJa
+         QTTbEFFZOYxZDwYjC3SzsHScFvm8Mj6UylsEBbLCTRo1R4KteS/NSOu07mmMohCPv1Nf
+         lIDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0msLphpJTsKobrcWWqa0V+T74s00W2Ws6uy6Ov8o9WM=;
+        fh=ll26U0eBSnoVlbx3tBTEnyveuKg6SRukGwFYNXDHnH4=;
+        b=HEoCx8RKdp8MOGXLQL6J2pxiZS4XFFexVEJoKGZrGiWI81ZVOjpm0zaP2xPWNqabM6
+         5FARjkvY1vahUvh1Ms/5pNAB44JMvGu3uR62feZrb8Vhgf6ghm2w6Cqp9gMub3YsRvoX
+         pjqSP94g62sSWuvneVHHvSvdJnGvF4e/LyEa+DqeT+al8km6221Bp6qGC4XP/DCIkEIS
+         3HLwS4RmI1hgEB3/1uHbAeSSnREAIUui9Oo7q9DzXZb00LGVpM5VY2jewxXObIURMsoN
+         H+3WC+xf7RyAJfSfsD1Sp47MWWNa40W560kpQOGaHATdjKS6ZD91XFdgsCBraUQyUz42
+         yXOw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=qAk6gZyy65qI+A4THpJasgeHcnWMfFB1od55rvkb4SQ=;
-	b=ivFoaT9AT1yBcHXCQytboZ9XJQA5qSB3d8yjvirr28lcWN5ubPdOBgj+pbFu5Y
-	Ghyv5tnlKooGVkstXW7rqiGspyP5eFfZt52EHFOPVrc1AreVoWRMUYkENqy0SQZJ
-	d04E1WyyiByaiAwhYzwTQ60YWsYMNXHsOaDtLRXhpbX0M=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCn3xoocClrJqCLAA--.47255S2;
-	Tue, 22 Dec 2026 02:30:00 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDnk1klcClrB5MyAQ--.47839S2;
-	Tue, 22 Dec 2026 02:29:59 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: "Toke Høiland-Jørgensen" <toke@toke.dk>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: ath9k: avoid timer_delete_sync() under sc_pm_lock
-Date: Tue, 22 Dec 2026 02:29:57 +0800
-Message-ID: <179787779719.243262.17052792706475944916@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797877814; x=1798482614; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0msLphpJTsKobrcWWqa0V+T74s00W2Ws6uy6Ov8o9WM=;
+        b=AJbwtlFIV2n6icjtkpQvdsysgKqVEbav8R5CFFvx2N1PRcKG7QpJE5Is//5g1uiGZR
+         iP3qz+nN5OnYKEKp7e2UfUBTwqH4HsaOwrwhn2Wq8YCAO0Ew6ofJczd42ZL5uF7e024A
+         +Xw2/z+eZGmHks3XRSGmlCZvudcGpJuWquGHFM6aJUAA+SwpeIzHQGHtKuvSA3atPxx+
+         7ucxZoMp/+TgptaJNjgebY+w4WWUOen6DxgDpKMOGnH+fvMV4kicz9nxW5o62xZhGsFY
+         7WxE5d8pCmuXE8mGk5iRAjXn1QgJsgtiSF/WeQysT+e4VSQQ1JYrYYgF4Z0H8cd2XRee
+         Sw/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797877814; x=1798482614;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0msLphpJTsKobrcWWqa0V+T74s00W2Ws6uy6Ov8o9WM=;
+        b=xk8Y21CSOrmIytRI04wyYgudnBB1pF6MbM5ZSRynysSh75HQJoTxzIxJbbhOZ9NKQJ
+         8wnOgBS6OxBHp5LZ4oAakU2caQy0ayL9mL6zZZdCeyhY1VyhRcx7ToQSMEIoJkNmt3EX
+         FdXBPg3At7B2rZbBtLXKkUat5qKYhQ70eEwz2/liMXJ7co2LMHH0m3Kl3d/UzHpHjFsM
+         mHBjuXCAG483OhOaZSDMHQRKeyG/FKeHELAOx8pVueq+kR68R6OnFtE8NB2wPqFR+z8l
+         RQZ5V79OOzBmNKIXtuzWJtMMQKZ5uoocxIiEUtaYcdd8hHUPHVW0X0+y99B0lWt/0dFf
+         kOog==
+X-Forwarded-Encrypted: i=1; AL+hErF/7gtyBrg8xN5bTwtBdEo/1bPK7rH1p36Df4OFrAcnT0zB8ly10Azu9BhRPmCfCdeHxxLhoZVvEOmPyLM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpak78SuxcQe33RLTur0DQ4HEwsyulgFy6lGPNZ43UA46eC3fx
+	QbR3DjI0znBiNpb0abClntbYX0iN3vIrpJRDwWb1S82F/Cg88WJvTMsRvzThwtJEgF9yPrchNOu
+	aA+InUqin27czWUipqO6k5yIWjCdffCYSsQTXZ4wLJA==
+X-Gm-Gg: AZFdTZdpMiWKKg14tAqR/9SWD58JTLg7bNrW9qSzNvAeILnNHBBIEdqbg0FZuW8vRHJ
+	ZmjYnqJXJBmDskRBRIPHa4CaUWfIc9AOz+8uJyyyp92c/dZq/djQEcyH+Xu4tdNuKwM3YJCuhtZ
+	bAAzXoHUVs0VwOF2fB5Hqp6mo7bCqbRvSK7xpK0w9BD6Nkq8PKi0ArHCcBSFYNrpqSF5mnHaS9H
+	gbzwTKo2PeEsVmXUe7apVftg/TF7IU6TffkniicOWtYWtkwA8mVbUsguAC7lWjTFCOLxiEQVYaa
+	xd4H/NoR7KLXVAtowkepCfh6+i3phm4or2mSo6Jqn6j3De9MWJmFIPkvQkO956Q84PnyA5su29F
+	fcBtI6ybc9bKmwGumcc5MyFMJb4YYx8J9z5cET/Rg6ecqA/8S3IhI4moAs5UcTSmRQQCH4u7lG6
+	Cs8KzUP4xkgeDeug==
+X-Received: by 2002:a05:690e:4850:b0:67d:a3f0:7d94 with SMTP id
+ 956f58d0204a3-681d9722494mr1446343d50.4.1797877814434; Mon, 21 Dec 2026
+ 10:30:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,81 +105,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCn3xoocClrJqCLAA--.47255S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJrW3XF4UXw1fXrW7Zw4DXFb_yoW8KF43pr
-	Z8uw13tr18XrW0yrWxZF4kAFyrJ3Z7XFy7uF1kAry8ZrnagF1UtF4ftF90qFWDtan2qFnF
-	qw40yrW3CFZYvFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
-	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGspRzUDywABs+
+References: <20261220132659.75794-4-bestswngs@gmail.com> <20261220163328.GC473753@shredder>
+In-Reply-To: <20261220163328.GC473753@shredder>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Tue, 22 Dec 2026 02:29:38 +0800
+X-Gm-Features: Aa3M54qiI4goEJGHWdql6qxH6aAjzK5MgpSoUGnwuSxV_xzMlqS3PHclTN7qSsk
+Message-ID: <CANgPUi278xsDW=CaPGgeEz=NM4RaDumfg8XLCOr0Ft9SWFy7SQ@mail.gmail.com>
+Subject: Re: [PATCH net] net: neighbour: reject invalid skb network offset
+ before __skb_pull()
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: razor@blackwall.org, daniel@iogearbox.net, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org, 
+	co+388b6aaeaf83499b@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ath9k_ps_restore() acquires sc->sc_pm_lock via spin_lock_irqsave() and
-calls ath9k_btcoex_stop_gen_timer(sc), which calls
-timer_delete_sync(&btcoex->no_stomp_timer).  However, the timer
-callback ath_btcoex_no_stomp_timer() itself calls ath9k_ps_wakeup(sc)
-(which acquires sc->sc_pm_lock) and ath9k_ps_restore(sc) at the end of
-the callback.
+On Mon, Dec 21, 2026 at 12:33=E2=80=AFAM Ido Schimmel <idosch@nvidia.com> w=
+rote:
+>
+> On Sun, Dec 20, 2026 at 05:27:02AM -0800, Weiming Shi wrote:
+> > neigh_resolve_output() and neigh_connected_output() pass
+> > skb_network_offset(skb), a signed int, directly to __skb_pull(), which
+> > takes an unsigned int length. When LL_RESERVED_SPACE(dev) exceeds
+> > U16_MAX (for example on a netkit device created with
+> > IFLA_NETKIT_HEADROOM =3D 65535 under userns CAP_NET_ADMIN),
+> > skb_reset_network_header() truncates the 16-bit skb->network_header
+> > offset, leaving skb_network_offset(skb) negative (-65536). __skb_pull()
+> > converts that to 0xffff0000 and moves skb->data ~4 GiB past skb->head
+> > before dev_hard_header() writes the link-layer header out of bounds:
+>
+> It's a known problem:
+>
+> https://lore.kernel.org/netdev/20260804115240.GA1035024@shredder/
+>
+> IP tunnels were fixed by commit 6b222adeb934 ("net: cap advertised IP
+> tunnel headroom") and netkit is what remains. Please limit
+> IFLA_NETKIT_{HEAD,TAIL}ROOM in the netkit policy instead of adding
+> checks to the data path. Daniel / Nik can probably come up with
+> reasonable limits.
+>
+> The fix should then have:
+>
+> Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}roo=
+m")
+>
+> >
+> >   BUG: unable to handle page fault for address: ffffed1040930001
+> >   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> >   RIP: 0010:eth_header (net/ethernet/eth.c:86)
+> >   Call Trace:
+> >    neigh_resolve_output (net/core/neighbour.c:1632)
+> >    ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:=
+236)
+> >    ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
+> >    ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4=
+/ip_output.c:1536)
+> >    udp_send_skb (net/ipv4/udp.c:1212)
+> >    udp_sendmsg (net/ipv4/udp.c:1494)
+> >    __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
+> >    __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
+> >    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall=
+_64.c:89)
+> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> >   Kernel panic - not syncing: Fatal exception
+> >
+> > Validate that skb_network_header(skb) lies within the linear data regio=
+n
+> > before pulling in neigh_resolve_output() and neigh_connected_output(),
+> > dropping malformed skbs with -EINVAL and SKB_DROP_REASON_NEIGH_HH_FILLF=
+AIL
+> > (device paths that allow oversized headroom need their own fixes). Foun=
+d
+> > with LLM-assisted review, reproduced on an unmodified kernel in QEMU, a=
+nd
+> > tested against IPv4/IPv6 reproducers and tools/testing/selftests/net
+> > neighbour and FIB selftests.
+> >
+> > Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct sk=
+buff")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: <co+388b6aaeaf83499b@bugs.sh>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> > ---
+> >  net/core/neighbour.c | 18 ++++++++++++++++++
+> >  1 file changed, 18 insertions(+)
+> >
+> > diff --git a/net/core/neighbour.c b/net/core/neighbour.c
+> > index ae2db3912454..fe6e485f709c 100644
+> > --- a/net/core/neighbour.c
+> > +++ b/net/core/neighbour.c
+> > @@ -1614,10 +1614,22 @@ static void neigh_hh_init(struct neighbour *n)
+> >
+> >  /* Slow and careful. */
+> >
+> > +static bool neigh_network_offset_valid(const struct sk_buff *skb)
+> > +{
+> > +     const unsigned char *nh =3D skb_network_header(skb);
+> > +
+> > +     return skb->data >=3D skb->head && nh >=3D skb->data &&
+> > +            nh <=3D skb_end_pointer(skb) && skb->len >=3D skb->data_le=
+n &&
+> > +            (size_t)(nh - skb->data) <=3D skb_headlen(skb);
+> > +}
+> > +
+> >  int neigh_resolve_output(struct neighbour *neigh, struct sk_buff *skb)
+> >  {
+> >       int rc =3D 0;
+> >
+> > +     if (unlikely(!neigh_network_offset_valid(skb)))
+> > +             goto out_kfree_skb;
+> > +
+> >       if (!neigh_event_send(neigh, skb)) {
+> >               int err;
+> >               struct net_device *dev =3D neigh->dev;
+> > @@ -1627,6 +1639,8 @@ int neigh_resolve_output(struct neighbour *neigh,=
+ struct sk_buff *skb)
+> >                       neigh_hh_init(neigh);
+> >
+> >               do {
+> > +                     if (unlikely(!neigh_network_offset_valid(skb)))
+> > +                             goto out_kfree_skb;
+> >                       __skb_pull(skb, skb_network_offset(skb));
+> >                       seq =3D read_seqbegin(&neigh->ha_lock);
+> >                       err =3D dev_hard_header(skb, dev, ntohs(skb->prot=
+ocol),
+> > @@ -1655,6 +1669,10 @@ int neigh_connected_output(struct neighbour *nei=
+gh, struct sk_buff *skb)
+> >       int err;
+> >
+> >       do {
+> > +             if (unlikely(!neigh_network_offset_valid(skb))) {
+> > +                     err =3D -EINVAL;
+> > +                     break;
+> > +             }
+> >               __skb_pull(skb, skb_network_offset(skb));
+> >               seq =3D read_seqbegin(&neigh->ha_lock);
+> >               err =3D dev_hard_header(skb, dev, ntohs(skb->protocol),
+> >
+> > base-commit: a970e67a3d506df5cde346100bfa6a81ff32ca72
+> > --
+> > 2.56.1
+> >
 
-This causes two deadlocks: a spinlock/timer deadlock if another CPU runs
-ath9k_ps_restore() while ath_btcoex_no_stomp_timer() is waiting on
-sc->sc_pm_lock in ath9k_ps_wakeup(), and a self-deadlock if
-ath_btcoex_no_stomp_timer() drops ps_usecount to zero in its own
-ath9k_ps_restore() call.
+Thanks Ido, I'll move the fix to netkit_policy in v2.
 
-Use timer_delete() instead of timer_delete_sync() in
-ath9k_btcoex_stop_gen_timer(), which is only called from
-ath9k_ps_restore().  If ath_btcoex_no_stomp_timer() is already running
-on another CPU, it acquires sc->sc_pm_lock in ath9k_ps_wakeup(), wakes
-the hardware before touching registers, and restores power state when
-done; teardown paths continue to use timer_delete_sync() in
-ath9k_btcoex_timer_pause().
+Daniel, Nik, does capping IFLA_NETKIT_{HEAD,TAIL}ROOM at 1024 (or 512 to
+match IP tunnels) sound reasonable to you?
 
-Fixes: 168c6f89a27b ("ath9k_hw: use a software timer for btcoex no_stomp_timer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
-
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/net/wireless/ath/ath9k/gpio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath9k/gpio.c b/drivers/net/wireless/ath/ath9k/gpio.c
-index 2dbc7efdd637..d6e695cca5ce 100644
---- a/drivers/net/wireless/ath/ath9k/gpio.c
-+++ b/drivers/net/wireless/ath/ath9k/gpio.c
-@@ -338,7 +338,7 @@ void ath9k_btcoex_stop_gen_timer(struct ath_softc *sc)
- {
- 	struct ath_btcoex *btcoex = &sc->btcoex;
- 
--	timer_delete_sync(&btcoex->no_stomp_timer);
-+	timer_delete(&btcoex->no_stomp_timer);
- }
- 
- u16 ath9k_btcoex_aggr_limit(struct ath_softc *sc, u32 max_4ms_framelen)
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Thanks
