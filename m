@@ -1,90 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854046;
-	b=fHsoCLirWK30wr/OXpaqo/8h9cSJkcdPFcSdg0AhHeuTwwE+YB5sN2U3WDPUm79fjF1u
-	 5PVevdGaIvFg+P2gN3QwzD7JrX7T4mqSWwNXKDF3QwCW9kG1XvbUOkkH9f0aJiMkEx0+K
-	 D6OCZ6qzDYskPZ6cuIrufWJ6IE5DnxERhhXiD4/nueiyEwR1z7OoUMD69gKZdaPecS0aq
-	 ZGNRNo0a1tR0o5Teju8vsL9+/mRBOT23SK5mSEyjAhl+tTKwXnxL23VUYnAxYv+XTvExE
-	 VSaw5j6oiR4sKsJugBrNXfPo6GhU9w9CyCpW0Rb9s87q/WkoTDFqDnUCHziAxqGHtWw==
+	t=1797854155;
+	b=t42/9KB0uNtUuf69DRap2QlRV1dA3uj5toynnYVNwHolagwQWNIVp3AiAuQcCaaTJrZU
+	 DBndaMgzC3BmDDUIap0BxyfVpfXYvZp8PxtYOv9jigMvgEoBdHeqiKgPlKsYPTLXOMD3d
+	 psrPLHjmUZ11cnYlPZb/QAEOQXc3A1axwLSLNqTl7BIRj4GAb4yH9E3Hep1NnY29HyzZf
+	 WKkjAH+Nphel/12S3ys8QRDMzaWuw3S76QVNbmlMjg8GRjx0TWcufylBtVaAOpnBEFmc9
+	 Jb1nUGHuogmZtHnkBcz8X6DnZQjYkLEZOaVhVw7ZVqgFyVuzf3otkEAEOHcGGqctzCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
-	b=jfWX4tByRgDLbKBsHNq81CRy7Rk1Aj5ZyXIYixqUBipOn9Lm2JlrsFvcjIZLfZcVSZ8F
-	 ohuU09KuqNe6Xj+9eEBhc/Ao4H4rY/ZjjtFhzHHWPRwQObo+14aInV0qlQt5TB9PcefGW
-	 a13ISfX4XMoKjwMwTKH7E+zqYRnRbnZ7SeRV5Zi4QtOf0b6Ltt43uM1LVoknu3jor+raZ
-	 HBvubLpNV/npmqe7vecAvGIm7gVguEYNiAz909S+TGMVWCRQ72s5GZMpLCcl4Pwy8Pz1Z
-	 C5V06BMRo/HPFkxmfX5KvbzJP1kCOS9zn6TMCl2cQzf7Xhnsb/SfZwuSUtdUA100Ipg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854155;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
+	b=PBmakOyjfB0dHUMhzK4qLfh1yljRB4ZBxQ4Z4aikv+gAvwAIaMfZgQYrXqYaNeXCKQS4
+	 DL7QMD8ADYh7JowvPDkS0Reu77xC5Ja2xomA2AcNDphkkuEKVWtUJV053nV6XxoTfqPrK
+	 IYGEluw3XtzvzIYh9RuXGMSWvhdLid3CHCIeUCfRLD9CL8fLcCKT3xFFyrpF6vtN0lofF
+	 HXi8Rk85CTP/ME36K/nJFx0T0XXssHAAEk5GJpDVnMsHPU+2+CVcUfvXQMx/88ET/TrKH
+	 FX6qlVk3DLbi5bUHQdkyJDCK5rCGTdFBqQQb07O3pIgnhQ3tsGBZ+YH8i/ZZ36LjP1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oVV2DVOx;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T3dyOxfb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fW0sYTxw;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B6B606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B6B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30533606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30533606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oVV2DVOx
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so1245299a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:54:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T3dyOxfb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fW0sYTxw
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV3k23247341
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=; b=T3dyOxfbP38mEu+b
+	+Vj2BAh1e7I51egvuLwlcEnVnhH48vgj7XEjUAhuz0gs1cYBa8kL0McXJIyTAJ8C
+	jZj0TVK42hRLL+lpIIt8jhL9n83VwxWT/8Ws0enXmRo8B5R6YvmjMXyhi8/vHu74
+	r6KEQhFn2186SkJnKgn9nZnSJadipbdvqCSkxgKxiag31XtGjnPjOqEStVwsDBGp
+	Lz4P4lLIfCbg/K+5S7iDNZGLMYAxmPEWc9CnVjdlQCndz1k56VGZeA292WqRZWnx
+	37vQHodXAATHWDZ87WsTPM68KPXK2lTK9i8vbOh7Uk05YF6z7kmvR2Y4+Ffaaex3
+	M2TAeA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy189388-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:54 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso3369324a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:55:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797854044; x=1798458844; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
-        b=oVV2DVOxq8TI91Hc1T9CuHCK0M8s191pRVq2LrnqbfRXeVe5cJmFGDXOKWmes6HHem
-         SqihF4Kly4p8geau8ZaWJbF/d7BcieEBvrAzT7tUqq0U5CFWhgsMH3UqV6VeicukNY4H
-         MKu1S3ccEKq4pJmzr3mbjsLnDFK1Tya/9SXDq9A5qF1JvtIA9jHql9k2MdQrevXaqou0
-         HAhq6L/8D7n81VwFBcr+U9qopDjkziy6hFsIfuMhZt09YEEn18yeuRz8z9j2juSwTIL6
-         Gua4VzfZ78uZEYqA68UvzOdY3WBpL90nEqH8WvTSM5AeayZVISaK8JpJaJ3PA2X0qiPq
-         T/8g==
+        d=oss.qualcomm.com; s=google; t=1797854154; x=1798458954; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
+        b=fW0sYTxwMERqLPvOB7vwohz0MJoZjdCLL+W7xon4E7L79lzNdFbuRzrhPkT1Wci3LV
+         /hs7c3lTA3nlV9N2WccPaQfFyIGsp+LyGoYC8NE3JQDqWlvCIvEtJ/5SPyMqV8CYwZoZ
+         3KsRHkuKbGBHXGoEc7Mn54uveDT/ZCbBkK7dPIFn1Jk4s8Vn1O2d3f5RijCU5zWWqJL2
+         CVuTTHYvRqWxZE+/kqMFwEP4sT9qXUyDeUGVjrVYL5iGcCTVbN26X042WH019s7gdHDR
+         Ihonf8lOpylxUwgEoBt+C6qDhNld9QJWfgzxijIgCbf6D84FuMZEVTowwADd9EpLEcH6
+         /bHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854044; x=1798458844;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
-        b=FUTMTmUxHAOs2p7XnW+62ciy/8aGhwldJpF04avu+ntTnpM7qNDBiF4fc3Lm9sgjkY
-         EShtmSsoOxCs9xw8lVD7MpwUDhljLEqWkR/M6gJK+uvNMIsUqENrgAXq7fLVR/s+zZzu
-         /KWqGD7HLu3YF5cnoNiYFVxYaqzpTcl67LrRNuIaBvXeyhJ17Exmqc0+bHDj9cn63G9D
-         1fx2jZQkBq9c5+m3/24deAG5Q6HVCoLhLQUFIvrNAxwbzxp9ZE1GmblX69dBU5yghski
-         amiY4veh32XWFERHonINLtD+XCc5JG9qsKMhGCh/JYfzh1Jxg201TjAlPqoVDUuxGx+k
-         bcqA==
-X-Forwarded-Encrypted: i=1; AL+hErEwyXdKqWdAm7rQAElxZ/mV6LiTjejuB3ukgGJVhUpLuN+3Ua8gcVPfL7226Z11DhtVLJD8Vr16ZnXM8Ps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHebbdZxfMY4i8dNlJk929frtHWZCipGMl6YndCkcRpJw9SWAGW
-	xmpBYAFdZWsnB8z58jV5dj/9KjthMZQuHKpvFjc1FJlYS6bMnhq9CsYttNlcmiGptPH+JmXIlir
-	Li8UNb/o=
-X-Gm-Gg: AZFdTZex9W/S/rHjUepQ9JGL6luAliHlWNpxZsn9ICTVK/FVNASuqsXA5X2zpPS7bJw
-	Cwr3V/R6oVfo3Oe1XUpERYRYUlwfQrWkkqC2roU+uVbwemSDD5Tq7LFqGtdmwvIdGlBSAsI44KK
-	eqTLSaFnvt/by1a/N/JUfNUZaK8nlwjy4U5UB1nGWGjSIPychOp1/K7/7WsJOvGG9OFrfW+ejWc
-	+KgK0b/sQSiUljdwBIJWCG890n5572mAL0Jww+obnoFlCrRcvAxX8utGxpl/amMJiQFFZjztHDe
-	OixBNhYuwxOypx6jswntC74HO0av5WmnQuc3cPKA9hlHqXsfZYzIg8A+t+k1jdeTPVjPPdKvppb
-	Sl8d9oaYNSx33iqaBeCTCY/4YmFtdlk6BTtwob5Ym+M+myJxOleO2e4klUkYg3uoXe0hAtYQvXS
-	EEtPvDblln6qotQYGl3NBMgz4D9AMgFrhYdLJ+mfQAB9YZlqziPW13tExE+UpX6KQQ9VLXBqsT4
-	BDTI4O8ATGjqBH1YP6QNQ5vEqOfSlE5PLErlx1wKVZwpdLbEc/l64EwiFkTFT6z7+bv5B6/vpBP
-	UTDqqlEL0QjKQwsEd5N6VBobSd1iG5CChXueIu4azq46bAwXNzUahhEb6UYbYj3QLQZq4W00iOh
-	BQtIzVp1JB5NXaFZU+lsSiCdoeFzcXeXtIqAlFk7D8SY/Av25bsda7EhUdl4nA5I=
-X-Received: by 2002:a05:6402:4613:b0:6cf:673b:a590 with SMTP id 4fb4d7f45d1cf-6cf673baa6amr2315021a12.31.1797854043886;
-        Mon, 21 Dec 2026 03:54:03 -0800 (PST)
-Received: from petegriffin.c.googlers.com (131.44.147.34.bc.googleusercontent.com. [34.147.44.131])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60b09sm1813773a12.8.2026.12.21.03.54.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:54:03 -0800 (PST)
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Mon, 21 Dec 2026 11:53:47 +0000
-Subject: [PATCH] MAINTAINERS: Split Google Tensor SoC entry for Exynos and
- Google silicon
+        d=1e100.net; s=20260707; t=1797854154; x=1798458954;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
+        b=IrE5uZn5KZ1es5hYPN6oT+8SWqK7R/DjozPi1+TweWbZNozGtAurLYS5+v9DAmXsOs
+         GT0debfxEoN7zt0t5/v+AVvc22FSmhMmEAMmv9XnjLMlrhKZrVEFycdTIFGf475tb+03
+         qNXJwd1H04jwZs6bu+wWryaTvG+HxGzsHh6U+KolmQlf0B5YPptwsuYgHB4Eaxl/vqgk
+         eIaC8TgDp4gkwg/1ucHV+KAXBANLo6vz3IExsJcAwBJejYI+blYhJGqkBug4Sr0A14UX
+         tFJHGjL5gOwpYxD7BRQQD7iPmwp8DszhW+k4d6yvcFq3/SqP+p/FuDUjpGZ5n+9dYz08
+         AQ1g==
+X-Forwarded-Encrypted: i=1; AL+hErEe0+rcQx7jGy3jIBmfIQb8w1ITWoSbHAVoaBSSwlBMQklgqz5J1KrXyPUrCGoq4AFLaCtv28vT8PVU4vU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUriFuJKHkX+zVKWtahO66faT3z5pWemV4J2xSq8VI3rR0VnUP
+	cew4toka/a5lElb6iPxgLJ1dTymx8zaUn2+h7eJnXfLcMMsvu9ibOdm370ULjD+y6+TSfm38blv
+	ZXPMrmDAAAjsqHJjUs0aP4O3s9ouSC0WE6l11dnshF+U9hxblleLUSLwP1r8hJ6beA4U=
+X-Gm-Gg: AZFdTZfNd8yKf3Ko9HAtLU0vqAOU+E97iGM3fuaBk6JubEbXLzaYtVi4QdjbAjFrGqb
+	oc+xw1LKbD8QWYO3npcMruapJoBEYzoKAsSOEOV8W6KK/BpoXTHXo0Xav9Ew9IatSPQq/J1ptot
+	1NkSMOremf3IgZn3aGf//yLNmE41kPv3atMgM7u4uHNfkUomJkUmLWi/NTbGjtLRwl7SJn9QA33
+	Ffald7P4NCutRTuyOD2UG+wX4xtkIBYxjksb5v5f6eli5Brd/TaCnFKudA2pp6Gp9XE/XTTdstI
+	PzSyBMZMQCdcNU5NyCKspCu33H66rIN4+awPT9mcz/a2KY7/H7Ab+rYcnpK4+MfkMG7y0/PS9JV
+	mSryQQWHGuw/Rj0alqsOSVv6rcMc0y1vRXrYJapenPMyneN/LcRvipFaNbpDhyCwKR8QkVvrGjK
+	sJvi22ib9CUbnx
+X-Received: by 2002:a17:90b:4f:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bba7c0078bmr328838a91.38.1797854153671;
+        Mon, 21 Dec 2026 03:55:53 -0800 (PST)
+X-Received: by 2002:a17:90b:4f:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bba7c0078bmr328808a91.38.1797854153076;
+        Mon, 21 Dec 2026 03:55:53 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm4967216a91.1.2026.12.21.03.55.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 03:55:52 -0800 (PST)
+Message-ID: <12b050fe-5b7b-4910-9ccd-1dcfd99ccb5f@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 17:25:46 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,139 +116,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261221-tensor-maintainers-split-v1-1-c54132ed14a1@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAEoTKWsC/yXMQQ6CQAyF4auQrm3C1CDEqxgXA3SkRgfSDoaEc
- HcGWbzFt3j/CsYqbHAvVlD+ickYM9ylgG7w8cUofTZQSTdH5DBxtFHx6yWmPFZDmz6SsA5VE6h
- py766Qr5PykGWf/rxPG1z++YuHT3Yth2TLUs+fAAAAA==
-X-Change-ID: 20261221-tensor-maintainers-split-7f58f28b0d53
-To: Krzysztof Kozlowski <krzk@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Brian Norris <briannorris@chromium.org>, 
- Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>, 
- kernel-team@android.com, google-soc@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4145;
- i=peter.griffin@linaro.org; h=from:subject:message-id;
- bh=wyP7l0/5sI2D5HNERlTse4ymbIkPVJGcYyLyVcOQOXw=;
- b=owEBbQKS/ZANAwAKAc7ouNYCNHK6AcsmYgBrKRNax/mUWSVHF5oyYy9aFjE32zTIAjuD18Rxp
- 0WSQRcM8GCJAjMEAAEKAB0WIQQO/I5vVXh1DVa1SfzO6LjWAjRyugUCaykTWgAKCRDO6LjWAjRy
- ulNbEACSTeupmzE+yZ1MADTbEvBEhCrNK7Uhf6vrYwKt7iLF6COec972CrZ+y9KsrMX1qzKm055
- wuVffYUfHwkTBp3bMXUOPlODuhxZn3b+P07DHbnmNgNTdPyBpiLfvtNtrmX8jBoMgL9F7u9fxq/
- bO8geqE+z40eN6T9ikCjAA4FTRnMU/AFUdc0561cxvzd0DN7I/51Y/41ZK92xO4XPaBc6jmIlmk
- EwPM1rtCLTrzc96tk4vGjnwh2nkzyFNbojejbw5bjkDzSiSKvxC61KCsULAXInNzupYwR7HARzo
- O8HFIJFdZQ0eCx+6MyrZsNd0impu8GuLF6dZNVPYlAURhATTjVUjnn4Gb1oSMBOyT20KfYkdRSg
- BkbHXgotiW3qqn4kSkZ5qUzC7/pAV5qrQJcYXG/RWsskQnYkGjpKx2dNz2hkxdmHibGAvBh/Zi1
- NWYz2cqtSjbZXhLUHI62Lv/vvzCILJOasQsKNHIMVgCT1VRh1u0Nr8Cu49FZx6RxlNu2pw9w97c
- m4owjpH7FQCd7F88hEAzW4y9H6DGL6MkmST7PztI5p6V1n/53IDdxGHLzaoybC8Y6lBKcz4nr4I
- IHwMkAu78qRxqOikrIraBPYm+sTa5Lxl6faubo3XnWMcUgywnYvkm1lH8OlwWvzu5jsE2jXGJRN
- JLFES4BW1Pi4Udw==
-X-Developer-Key: i=peter.griffin@linaro.org; a=openpgp;
- fpr=0EFC8E6F5578750D56B549FCCEE8B8D6023472BA
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/9] arm64: dts: qcom: hawi-mtp: Enable camera subsystem
+ for Hawi MTP
+To: Tyler Baker <tyler.baker@oss.qualcomm.com>,
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Suresh Vankadara <svankada@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Tony Jose <tjose@qti.qualcomm.com>
+References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
+ <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
+ <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: xudsEpNFg_eG1uksJ1oJm-6afuLpKubO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX0atgXiiFfw6c
+ GdIWqtbB5KATeTw52aIW3j+8y2DELpIHIxXklRDV6RKyIl/qwX6vwxJZUMYVRo7DfYornvE6ymY
+ lxyTiZVUPjPUGh/YfjLo5gInTNmYRa8=
+X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b2913ca cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=cHuVoQywFmDqXmExK7AA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: xudsEpNFg_eG1uksJ1oJm-6afuLpKubO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfXy5crSiJhjk00
+ dRTTXK6pHEjAgWVX5verpuQLgOP3w9rfTrKwC1sOovut/6RusfqTyreW0HstWC9UvOxj/crrg7x
+ 8X+MCk3PEW04flnGinshoBH80qj8tuPnZmyldME2wllHgymJcc9qgdPqlMJvY5J9Xwd/KaHWqb9
+ b7KiKYPN0ZD2fQmdnXFjOhQ1bhFA+99c/tL0Gdt5L1HbbpDJaJR3DnZSqCEV+vsMdUVa+M4zHMv
+ iP8iP8TL4dY2dmibw5kIioYAKtDhyyqr0G8DHqNyADXpRbQeG0jZPcKKo7ZJHNt4BYfS73y43KW
+ jYTc8r5N3cVViT0lDBbd4CBdR89YDu7+ultz25hIAEAYVx9JZFnw3aVwlKVgpf7HRNcKi6xMZf8
+ jlcViv9UeNPmU10i0BlWp4eKU/Kvnv5vNCzinvg7bD/kGZP5okM/71EmbzTmhQxBt40UbKhpz3U
+ TVYPh5KX9N9D1gyGAKQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210030
 
-The first four Google Tensor SoC generations (G1-G4, such as gs101) are
-derivatives of Samsung Exynos SoCs enabled via ARCH_EXYNOS, with device
-trees under arch/arm64/boot/dts/exynos/google/ and patches reviewed on
-linux-samsung-soc@vger.kernel.org.
+Hi Tyler,
 
-Starting with Tensor G5 (Laguna / lga), Google Tensor SoCs are
-Google-designed under ARCH_GOOGLE with no Samsung Exynos commonality.
-Keeping both families under a single entry causes Laguna patches to be
-CC'd to linux-samsung-soc@vger.kernel.org unnecessarily.
+On 19-12-2026 06:46, Tyler Baker wrote:
+>> Enable the camera subsystem on the Hawi MTP along with the S5KJN5 sensor
+>> connected to CSIPHY2 through I2C0 CCI1. Add the camera master clock and
+> The S5KJN5 on the Hawi MTP is not on CCI, so it fails to probe here.
+> It sits on QUP i2c9 (gpio4/gpio5).
+> 
 
-Split the entry into two sections:
-- GOOGLE TENSOR (EXYNOS) SoC SUPPORT for gs101 and Exynos-based Tensor
-  SoCs, keeping linux-samsung-soc@vger.kernel.org, the Pixel 6 IRC
-  channel, and narrowing its keyword match to (?i:gs101).
-- GOOGLE TENSOR SoC SUPPORT for Google-designed Tensor SoCs (G5+ /
-  Laguna), routing patches to google-soc@lists.linux.dev instead of
-  linux-samsung-soc@vger.kernel.org and adding a google,lga keyword
-  match alongside [gG]oogle.?[tT]ensor.
+Yes, agreed.
 
-While at it, add the previously unlisted arm/google.yaml binding to
-both entries, add nvmem/google,gs101-otp.yaml to the Exynos entry, and
-fix the C:/P: and F: entry ordering.
+Hawi MTP has S5KJN5 on QUP i2c9 by default, not CCI. As mentioned in
+cover letter, Hawi needs rework w.r.t. to CCI.
+I will move the sensor node under &i2c9 and also keep CCI use as an 
+overlay path, similar to Kaanapali.
 
-Signed-off-by: Peter Griffin <peter.griffin@linaro.org>
----
-Hi folks,
+>> +&cci0_i2c1 {
+>> +	camera@10 {
+> This wants to move under &i2c9. At 1 MHz the bus also needs the TLMM
+> strong pull-up, "bias-pull-up = <2200>" on the i2c9 data pins, which
+> pinctrl-hawi does not describe yet:
+> 
+> https://lore.kernel.org/r/20261219011332.67049-1-tyler.baker@oss.qualcomm.com
+> 
 
-Now that we have a dedicated google-soc mailing list, split out the
-entries for Tensor SoCs into Exynos-based and Google-based. This is a
-follow up to André's patch [1].
+We did not hit the strong-pull issue in our testing. Could you share how
+you reproduced it?
 
-@Krzysztof Can you take this patch via the Samsung SoC tree?
+For the 1 MHz QUP i2c9 bus, I will add bias-pull-up = <2200> on the
+i2c9 pins in the next revision.
 
-[1] https://lore.kernel.org/lkml/20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org/
----
- MAINTAINERS | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+> With both, the sensor probes and streams RAW10 4096x3072 on
+> next-20261218.
+> 
+>> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+> Outside streaming, runtime resume of the sensor fails with MCLK2
+> stuck off. The MCLK branches need TITAN_TOP powered, but the
+> cambistmclkcc node only votes for MMCX and MX. Should it also take
+> the camcc TITAN_TOP GDSC as a power domain?
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 006c0f8075d1..edf82c16944c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11594,28 +11594,42 @@ S:	Maintained
- F:	Documentation/networking/device_drivers/ethernet/google/gve.rst
- F:	drivers/net/ethernet/google
- 
--GOOGLE TENSOR SoC SUPPORT
-+GOOGLE TENSOR (EXYNOS) SoC SUPPORT
- M:	Peter Griffin <peter.griffin@linaro.org>
- R:	André Draszik <andre.draszik@linaro.org>
- R:	Tudor Ambarus <tudor.ambarus@linaro.org>
- L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
- L:	linux-samsung-soc@vger.kernel.org
- S:	Maintained
--P:	Documentation/process/maintainer-soc-clean-dts.rst
- C:	irc://irc.oftc.net/pixel6-kernel-dev
-+P:	Documentation/process/maintainer-soc-clean-dts.rst
-+F:	Documentation/devicetree/bindings/arm/google.yaml
- F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
--F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
-+F:	Documentation/devicetree/bindings/nvmem/google,gs101-otp.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
--F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
- F:	arch/arm64/boot/dts/exynos/google/
--F:	arch/arm64/boot/dts/google/
- F:	drivers/clk/samsung/clk-gs101.c
--F:	drivers/phy/phy-google-usb.c
--F:	drivers/soc/samsung/gs101-pmu.c
- F:	drivers/phy/samsung/phy-gs101-ufs.c
--F:	drivers/usb/dwc3/dwc3-google.c
-+F:	drivers/soc/samsung/gs101-pmu.c
- F:	include/dt-bindings/clock/google,gs101*
-+K:	(?i:gs101)
-+
-+GOOGLE TENSOR SoC SUPPORT
-+M:	Peter Griffin <peter.griffin@linaro.org>
-+R:	André Draszik <andre.draszik@linaro.org>
-+R:	Tudor Ambarus <tudor.ambarus@linaro.org>
-+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-+L:	google-soc@lists.linux.dev
-+S:	Maintained
-+P:	Documentation/process/maintainer-soc-clean-dts.rst
-+F:	Documentation/devicetree/bindings/arm/google.yaml
-+F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
-+F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
-+F:	arch/arm64/boot/dts/google/
-+F:	drivers/phy/phy-google-usb.c
-+F:	drivers/usb/dwc3/dwc3-google.c
- K:	[gG]oogle.?[tT]ensor
-+K:	google,lga
- 
- GPD FAN DRIVER
- M:	Cryolitia PukNgae <cryolitia@uniontech.com>
+w.r.t. MCLK2, this will be handled as part of the QUP i2c9 patch.
+The issue is that CAM_BIST_MCLK_CC only votes MMCX/MX today, but it also
+needs the CAMCC/TITAN_TOP vote, similar to Maili.
 
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261221-tensor-maintainers-split-7f58f28b0d53
+This is not needed for the CCI use case, where the CCI path already
+has its own TITAN_TOP GDSC vote.
 
-Best regards,
---  
-Peter Griffin <peter.griffin@linaro.org>
+-- 
+Regards,
+Nihal Kumar Gupta
 
