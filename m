@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873466;
-	b=PU18cSsEq0NnLAGCNXXGrgY5VrPeUSdiY94spfyiS1XpmvZGPibzfCKpvCtQKQ1mhwoC
-	 v0sYQAkaOiuH+1Hjx7IRlLpajxS46qQrGaTEKOCzAljwWPtB0A5NbUrSss7R7AG5KzOe/
-	 QhJJWrvzKz0Lpnqus6OtgEgYazc6kqCRcICqorWT/nbBO35BfnOhRsmsUol5CgaWSN9mt
-	 3qRwZN9ROrlXMuGbOaCaHqRAPZ676wN7ygp1TOt77F5gX1r6dmamdHYSHMCxKNOXm5yfd
-	 S88yKmIZdVYQWdCEl2dpCnmNJqfTdJQbHfmMbA7JSqXL1G2Z8eSxR3xkwaU4Fs4Mxhw==
+	t=1797873458;
+	b=sFhBkNZuHKOdUFXkrB/AK1uS3hS6Uz90ZeY9oFpIYWlmFtHblvAfhKHv0Fl8iJyyviq8
+	 N+Kuw6+OVWzgrU4FkuEvXg5iWUlibd44PZcPYXTUVqyVO39DwGc3prC+ZmLgA9YW4PF/m
+	 EsWChJJ7hukZUool2Of49AWRbjPFbPnI7OB0XKcf2gaJvqylB8LQLZ0A9h0TXTjeaxJ7j
+	 fq19PDgNdbKLYyoXJS/iR/9KVCtJevri7EPZTU4qA6mhVxri/eAodr5iYEsV5f5Ti+HKk
+	 zQPWIC4jBKF/XMAyAgEJfD4mX2HlDDHOBIUl9yZlqZ6yb7ajD9TMmIcW6JJ80J/gzqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7tr+/Jr/Lyo5SVlkoDP64gz6pXxG5Tf5KLHqdR11CkA=;
-	b=WQJZJzL1N7xQTuVp4gGrjmTSsUijifWXeETcsEKBzY+knP5S8GcRp+qd+Io9AS70zGVZ
-	 /cn2fwz8/aKx6AeK9/fPxrLby90KaSpEQAOmn3T1tJTk1whiP+P3ZcFsHbHeippBl0/9y
-	 figXjHpfmcFnnEHhmRjuvq2k64py2ljAONAw7MXBHtq0EviFa5XuXgxf2m8h9ONsBnmca
-	 nG7XT//azfAHPk/irq8m7bLKkWOvoRgX8GLF3OAH1jdIhSGlw/3nm3Sl03rOol0xlf2dY
-	 4PQvve2JhXw7LSVmx7CaVioqV7lNte1SVM6Jqb0PJB5a6dHis3bIKs5lK1jT060FdgA==
+	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
+	b=iCxJ6s87MvpHM080c/bywzG6RSar70GcOSx6dTZvsC7sX3OPnVGVB+LdsykaAxEhFdO+
+	 yXu7AFLCalTAsB3rjt0DjjODJu/VBtJd7j/kBgljASoXhppVbOq7AHbD2+MuiPoKI/mB5
+	 KCuE4T7Mq55gjkcKFCajtLDXiux7t49e0z2M/ku11BwBwVZZMcYtl+4h881Ed16K/mFER
+	 hbCKgP7rsTyetq1oW5e9vVwo4ViS9HpOPEVpNQe7rXe6lY50lzfydyK9iXss/gEPJRHt3
+	 LptcxCfjkuVPG97cvWZBJHf4uGZRuXf3Evx3vRK66E2Sy/CRZRIUbHt46Pvxe0zgePw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dy09Gvho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4414606F9C2;
-	Mon, 21 Dec 2026 17:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFBB6081B87;
+	Mon, 21 Dec 2026 17:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dy09Gvho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216EA1F000DA;
-	Mon, 21 Dec 2026 17:17:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FAAF1F000DA;
+	Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873466;
-	bh=7tr+/Jr/Lyo5SVlkoDP64gz6pXxG5Tf5KLHqdR11CkA=;
+	s=k20260515; t=1797873457;
+	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dy09GvhoUIvcb2ggo5BVr64BDdDw4LglcowTvbYLi/9aHJxXjgK1oaRhckamj2A0x
-	 OuZ22shnJVBo5JIvwla+6iMVtFhOJP750GlbTT6KQmmObLyCV6vXKWPrPiaS4OW3nn
-	 SCki3aNF3ehmrHx4j11X3SmJaV0LmHbfXTtaaLbQ4eSsQvvEZfalg2oP2YO7URGfS4
-	 QrNwJFPC4xi2XZim3qcyD3HAzUK+BMLtnWIqJ/3ERleGukcrO1UxOStW/bTY1zk5/b
-	 O4CNdg/04KQLVMd4tBTp0XzGlvcBsxOIIF3P0/N6bXFX8jOsUFr1jEkOe8UIxhzDdN
-	 KDaALSUs1i7Bw==
+	b=f+BLXEnN/QZRf5gcLVmL5omDNgCNhiWRyMnG6B8nQWpuVw+ppIHOcrYAcuXU4gFwU
+	 aHjsuBQrBbmroJga3g11UP6dAnzE7ibJUesvrgyz1TlrzBcISr5M43Q2Tgsyc8aKPj
+	 fPFgWla3+YEe64XoVxLZ561cILJvypEipaHBabiaqgX88/BtaJ2N2WQA/OaoHYVW5i
+	 cwZkWCHYPX8jbORuwbwk7bIpKyTRlLeyA1WcT6EXhuIgN6oBzDpa1p7aeN5TkoWbvf
+	 0s1ozYKBnea9uW5Xq0hywZ8yv3tZa8+wqmH/Hka72R69cTD8WdLMBqDXtNka0lRkqG
+	 NNqPpbXnxUyrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stephen Kitt <steve@sk2.org>,
-	Daniel Pereira <danielmaraboo@gmail.com>,
-	Theodore Ts'o <tytso@mit.edu>,
+Cc: JJ Gault <jgault87@gmail.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	adilger.kernel@dilger.ca,
-	corbet@lwn.net,
-	linux-ext4@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	cezary.rojewski@intel.com,
+	pierre-louis.bossart@linux.intel.com,
+	liam.r.girdwood@linux.intel.com,
+	peter.ujfalusi@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: ext4 filesystems can be converted to 64-bit
-Date: Mon, 21 Dec 2026 11:50:59 -0500
-Message-ID: <20261221171316.1184659-144-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: Intel: soc-acpi-intel-arl-match: Add RT713 + dual RT1320 support
+Date: Mon, 21 Dec 2026 11:50:54 -0500
+Message-ID: <20261221171316.1184659-139-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,250 +78,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stephen Kitt <steve@sk2.org>
+From: JJ Gault <jgault87@gmail.com>
 
-[ Upstream commit ed2c4b549a7191938f14fc0b5cef8d0c821dd75c ]
+[ Upstream commit 51dc835b59caca983ed27065233be4b81cd8ac14 ]
 
-Since commit fe12931 ("resize2fs: convert fs to and from 64bit mode")
-in e2fsprogs, which shipped in version 1.43, resize2fs can convert
-filesystems from 32-bit to 64-bit and back, so the mention in the
-checksum documentation that this is impossible is obsolete. This fixes
-that.
+Add a SoundWire machine-driver match entry for boards with an RT713
+(SDCA "VB" jack/dmic variant) on link 0 and two RT1320 speaker amps
+sharing link 2 (distinguished by unique_id 0/1, left/right).
 
-Signed-off-by: Stephen Kitt <steve@sk2.org>
-Reviewed-by: Daniel Pereira <danielmaraboo@gmail.com>
-Link: https://patch.msgid.link/20261014162921.450235-1-steve@sk2.org
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+This exact codec pairing is already supported on Panther Lake
+(ptl_sdw_rt713_vb_l2_rt1320_l13) and Lunar Lake
+(lnl_sdw_rt713_vb_l2_rt1320_l13); Arrow Lake was missing the
+corresponding entry, so affected boards fell back to the generic
+skl_hda_dsp_generic driver and only exposed HDMI outputs.
+
+Confirmed on an MSI Raider 16 Max HX B2WI (MS-2651): the kernel now
+correctly identifies the hardware and no longer falls back to the
+generic HDA driver.
+
+No dedicated topology has been built for this link0/link2 layout yet,
+so sof_tplg_filename is set to a placeholder ("sof-arl-dummy.tplg")
+rather than pointing at an existing but unrelated topology, per review
+feedback.
+
+Signed-off-by: JJ Gault <jgault87@gmail.com>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Link: https://patch.msgid.link/20261002011532.3468261-3-yung-chuan.liao@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `ed2c4b549a71` to the checked-out **Linux v7.3.6** tree. Its
-ext4 checksum guide tells administrators that converting an existing
-filesystem to 64-bit requires experimental patches. Released e2fsprogs
-has supported that operation since 1.43. The correction applies cleanly,
-and I verified both conversion directions on a temporary ext4 image.
-[Local checksum guide](/home/sasha/linux-
-cve/Documentation/filesystems/ext4/checksums.rst:13) · [e2fsprogs 1.43
-release notes](https://github.com/tytso/e2fsprogs/blob/v1.43/RELEASE-
-NOTES)
+I recommend backporting this commit to 7.3.6 (**YES**). It adds one ACPI
+match-table entry for an existing driver, so it falls under the device-
+ID/quirk exception. Without it, the MSI Raider 16 Max HX B2WI has no
+speakers, headphone jack or mic on this tree. Every symbol and helper
+the entry uses already exists here, and the patch applies cleanly on its
+own.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Record: subsystem is `ASoC: Intel: soc-acpi-intel-
+  arl-match`; the verb is "Add"; it adds a SoundWire machine match for
+  RT713 (VB) on link 0 plus two RT1320 amps on link 2 for Arrow Lake.
+- **1.2 Tags.** Record: SoB from JJ Gault (author), Bard Liao (Intel
+  SoundWire/SOF developer) and Mark Brown (ASoC maintainer); `Link:` to
+  patch.msgid.link `20261002011532.3468261-3`. There are no Reported-by,
+  Tested-by, Fixes or Cc: stable tags.
+- **1.3 Body.** Record: ARL boards with this codec pairing fall back to
+  `skl_hda_dsp_generic` and expose only HDMI outputs. The same pairing
+  is already supported on PTL and LNL. The author confirmed the fix on
+  an MSI Raider 16 Max HX B2WI (MS-2651). The topology name is a "dummy"
+  placeholder, per review feedback.
+- **1.4 Hidden fix?** Record: yes, in effect. It is phrased as "add
+  support", but it is the same kind of change as a device-ID or quirk
+  addition: audio is missing on a shipping laptop.
+
+## Phase 2: Diff analysis
+
+- **2.1 Inventory.** Record: one file, about 70 lines added, nothing
+  removed. It adds data only: the `jack_dmic_endpoints[]`,
+  `rt713_vb_0_adr[]`, `rt1320_2_lr_adr[]` and
+  `arl_rt713_vb_l0_rt1320_l2[]` tables and one `snd_soc_acpi_mach`
+  entry. No functions change.
+- **2.2 Before and after.** Record: before, SOF's machine select finds
+  no match and the board falls back to HDA generic (HDMI only). After,
+  the board matches the `sof_sdw` entry, but only if a device in the
+  RT712-VB family is present (`machine_check`).
+- **2.3 Category.** Record: (h) hardware enablement through a match-
+  table entry.
+- **2.4 Quality.** Record: it mirrors the existing LNL
+  `lnl_sdw_rt713_vb_l2_rt1320_l13` and PTL entries. Two things limit
+  mis-matching on other boards:
+  - Matching needs all four conditions: link 0 and link 2 present, RT713
+    at 0x713 on link 0, RT1320 with uid 0 and uid 1 on link 2, and the
+    VB `machine_check`.
+  - The new entry sits before `arl_rt722_l0_rt1320_l2`, but RT722 boards
+    cannot match it because their part ID differs.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** Record: not applicable, nothing is modified. The file
+  has existed since ARL support was added and has had many similar entry
+  additions (`f193fb888d1da`, `242200c297030`, `25b905940832c`).
+- **3.2 Fixes: tag.** Record: none, so there is no target to follow.
+- **3.3 Related commits.** Record: this is patch 2/2. Patch 1/2 ("add
+  rt712 on link 0 config", `d25ac9e30cab5`) is an independent entry. The
+  upstream commit is `51dc835b59cac`, found in linux-next/master.
+- **3.4 Author.** Record: an external contributor, submitted through
+  Bard Liao (Intel) and applied by Mark Brown.
+- **3.5 Dependencies.** Record: every symbol the patch uses exists in
+  this tree:
+  - `spk_l_endpoint`, `spk_r_endpoint`, `sof_sdw_get_tplg_files`
+  - `snd_soc_acpi_intel_sdca_is_device_rt712_vb`
+  - the SDCA VB quirk, which covers part ID 0x713
+  - `sof_sdw` codec info for rt713
+  - SOF "dummy" topology handling, from `99c159279c6df` (already here)
+
+## Phase 4: Mailing list
+
+- **4.1 Thread.** Record: `b4 dig -a` finds a single revision (v1,
+  2026-10-02). Mark Brown's b4-ty reply says it was applied to
+  `broonie/sound for-7.4`. The thread has no objections.
+- **4.2 Reviewers.** Record: the patch went through the Intel SoundWire
+  developer (Bard Liao) and the ASoC maintainer (Mark Brown).
+- **4.3 Bug report.** Record: no separate report; the hardware
+  confirmation is in the commit message. The author has no posts on
+  lore, so the earlier review the message mentions is unverified.
+- **4.4 Series.** Record: 2/2 does not depend on 1/2.
+- **4.5 Stable list.** Record: `lei` finds no prior discussion of this
+  patch on the stable list.
+
+## Phase 5: Code semantics
+
+- **5.1–5.3 Functions and callees.** Record: no functions change. The
+  table is `alt_machines` for both `arl_desc` and `arl_s_desc`
+  (`sound/soc/sof/intel/pci-mtl.c:64,94`) and is walked in
+  `sound/soc/sof/intel/hda.c:1348-1380`.
+- **5.4 Reachability.** Record: the table is read at boot during SOF
+  probe on ARL. ARL uses `mtl_chip_info` with `SOF_INTEL_ACE_1_0`. The
+  generic SoundWire machine fallback only runs on `ACE_2_0` and later
+  (`hda.c:1400-1401`), so on ARL this table entry is the only way the
+  board gets SoundWire audio.
+- **5.5 Similar patterns.** Record: the same pairing already exists for
+  LNL (`soc-acpi-intel-lnl-match.c:654,803`) and PTL (`ptl-
+  match.c:346,469`).
+
+## Phase 6: Local tree
+
+- **6.1 Code present?** Record: yes, the tree is v7.3.6 and the file and
+  all prerequisites exist.
+- **6.2 Apply.** Record: `git apply --check` succeeds; hunk 4 lands with
+  a -9 line offset because the absent 1/2 and SN624x entries shift it.
+- **6.3 Already fixed?** Record: no; this entry is not in the tree.
+
+## Phase 7: Subsystem
+
+- **7.1–7.2** Record: ASoC Intel SOF match tables, a peripheral area
+  that is actively developed and regularly gains board entries.
+
+## Phase 8: Impact and risk
+
+- **8.1–8.3 Who is affected and how badly.** Record: owners of this ARL
+  laptop. Built-in speakers, headphone jack and mic do not work; only
+  HDMI audio does. Severity is medium-high for those users, since it is
+  a functional hardware failure rather than a crash.
+- **8.4 Risk.** Record: very low. It is data only, and the strict match
+  conditions keep it off other boards.
+  - One edge case: if the installed sof-firmware is so old that it has
+    no function topologies at all, the "dummy" name gives "Function
+    topology is required, please upgrade sof-firmware". That is the same
+    behaviour as mainline, and the SOF code for it is already in this
+    tree.
+
+## Phase 9: Synthesis
+
+- **Evidence for:** it fixes non-working internal audio on real hardware
+  and is confirmed on the device; it is an exception-category table
+  entry; the infrastructure is present; it applies cleanly; the
+  maintainer applied it.
+- **Evidence against:** it is not a crash fix; it relies on users having
+  a reasonably current sof-firmware; it was queued for 7.4 rather than
+  the fixes branch.
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS (mirrors LNL/PTL, confirmed on
+     hardware).
+  2. Fixes a real bug: PASS (audio missing on a shipping laptop).
+  3. Important: PASS, as a hardware-enablement exception.
+  4. Small and contained: PASS (about 70 lines of data, one file).
+  5. No new features or APIs: PASS (table entry only).
+  6. Applies to this tree: PASS.
+- **Exception category:** hardware match/quirk entry for an existing
+  driver.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-- **1.1 Record:** `git show` confirmed the subject prefix is `docs`. The
-  operative phrase is “can be converted.” The intent is to correct the
-  ext4 checksum guide.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Stephen Kitt
-  <steve@sk2.org>`, `Reviewed-by: Daniel Pereira
-  <danielmaraboo@gmail.com>`, `Link:
-  https://patch.msgid.link/20261014162921.450235-1-steve@sk2.org`, and
-  `Signed-off-by: Theodore Ts'o <tytso@mit.edu>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Commit](htt
-  ps://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux/+/ed
-  2c4b549a7191938f14fc0b5cef8d0c821dd75c)
-- **1.3 Record:** The body identifies e2fsprogs commit `fe12931` as the
-  change that made the warning obsolete. The version given is
-  **e2fsprogs 1.43**. The symptom is incorrect administrative guidance.
-  The message reports no kernel failure or affected kernel version.
-  [e2fsprogs commit](https://github.com/tytso/e2fsprogs/commit/fe12931f8
-  fa1f896d576c9a3065d1050956a2e04)
-- **1.4 Record:** The diff confirms an explicit factual correction. It
-  contains no hidden runtime fix.
-
-### Phase 2 — Diff
-
-- **2.1 Record:** `git show --stat --patch` found one hunk in
-  `Documentation/filesystems/ext4/checksums.rst`, with three lines added
-  and three removed. It changes no function.
-- **2.2 Record:** The old paragraph says conversion requires
-  experimental `resize2fs` patches. The replacement identifies the
-  released tool, its minimum version, and the options: `-b` enables
-  `64bit` and `-s` disables it. [Version 1.43 manual](https://github.com
-  /tytso/e2fsprogs/blob/v1.43/resize/resize2fs.8.in)
-- **2.3 Record:** The bug is stale documentation. I checked the tagged
-  option parser: v1.43 maps `-b` and `-s` to the enable and disable
-  flags respectively. v1.42.13 has neither option case. [v1.43
-  source](https://github.com/tytso/e2fsprogs/blob/v1.43/resize/main.c) ·
-  [v1.42.13 source](https://github.com/tytso/e2fsprogs/blob/v1.42.13/res
-  ize/main.c)
-- **2.4 Record:** The release notes, manual, and implementation agree
-  with the replacement. `git diff --check` passed. The qualification
-  worth retaining in this assessment is that v1.43 rejects conversion on
-  a mounted filesystem and requires extents when enabling `64bit`.
-  [v1.43
-  source](https://github.com/tytso/e2fsprogs/blob/v1.43/resize/main.c)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** `git blame -L 9,15` traced the warning to
-  `c09f3bac6d8c8`, Darrick J. Wong’s import of the ext4 design
-  documentation from the wiki. The imported page is absent at v4.18 and
-  contains the warning at v4.19, its first released appearance in this
-  file. `git merge-base --is-ancestor` confirmed the import is in local
-  `HEAD`.
-- **3.2 Record:** There is no kernel `Fixes` target to follow. I checked
-  the body’s `fe12931` reference directly in the e2fsprogs repository.
-  It implements conversion in the userspace utility.
-- **3.3 Record:** Path-limited `git log --follow` found the import,
-  table-formatting work, the documentation move (`8a98ec7c7b390`), and
-  an escaping cleanup (`3103084afcf23`). Blame confirms the warning
-  survived those edits.
-- **3.4 Record:** The Stephen Kitt author search over `fs/ext4` and
-  `Documentation/filesystems/ext4` found only this candidate through its
-  upstream commit and no match through local `HEAD`. The local
-  `MAINTAINERS` entry names Theodore Ts’o as ext4 maintainer.
-  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:9852)
-- **3.5 Record:** The file-scoped `resize2fs` and `64bit` history search
-  found no kernel prerequisite. The userspace version qualifies the
-  documented operation. The text change applies independently.
-
-### Phase 4 — Mailing-list research
-
-- **4.1 Record:** `b4 dig -c ed2c4b549a71` matched the submitted patch
-  by patch ID. `-a` found one revision, v1, dated October 14, 2026. I
-  read the thread saved with `-m`. Pereira verified the flags and
-  release history, built the patched documentation with no new warnings,
-  and suggested optionally saying “unmounted.” He retained his review.
-  The retrieved thread contains no NAK or stable nomination. [Original s
-  ubmission](https://patch.msgid.link/20261014162921.450235-1-
-  steve@sk2.org) · [Pereira’s review](https://lists.openwall.net/linux-
-  kernel/2026/10/25/545)
-- **4.2 Record:** `b4 dig -w` listed Stephen Kitt, Theodore Ts’o,
-  Andreas Dilger, Jonathan Corbet, and the `linux-ext4`, `linux-doc`,
-  and `linux-kernel` lists. `MAINTAINERS` confirms the ext4 maintainer,
-  ext4 reviewer, and documentation maintainer were included. Pereira
-  supplied the human `Reviewed-by`. [Original
-  recipients](https://lists.openwall.net/linux-kernel/2026/10/14/2492)
-- **4.3 Record:** The `Link` leads to the patch submission. The thread
-  and a wording search of the ext4 archive identified no separate user
-  incident. The number of readers affected is **unverified**.
-- **4.4 Record:** `b4 dig -a` and the maintainer’s `[1/1]` reply confirm
-  a standalone patch. [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/11/19/2067)
-- **4.5 Record:** Direct stable-archive requests returned HTTP 403.
-  Using b4’s lore search backend, I searched the stable list by subject
-  and by the obsolete wording. Neither returned a match. A control query
-  for the local release returned seven messages. I found no stable-
-  specific nomination or objection in those searches.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** Semcode was unavailable. The full diff identifies zero
-  modified or added functions.
-- **5.2 Record:** There are no kernel callers. The documentation
-  reference is the `checksums` entry in the ext4 overview.
-  [Overview](/home/sasha/linux-
-  cve/Documentation/filesystems/ext4/overview.rst:25)
-- **5.3 Record:** There are no callees. The option names are
-  reStructuredText literals.
-- **5.4 Record:** I traced the reader’s path from the filesystems index
-  through the ext4 index and overview to the checksum page. Reading the
-  erroneous advice requires no privilege or kernel operation.
-  [Filesystems index](/home/sasha/linux-
-  cve/Documentation/filesystems/index.rst:92) · [ext4
-  index](/home/sasha/linux-
-  cve/Documentation/filesystems/ext4/index.rst:12)
-- **5.5 Record:** `git grep` found the obsolete experimental-patch
-  wording only in this paragraph under `Documentation/filesystems/ext4`.
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile confirms `7.3.6`. Lines 13–15 of the
-  checked-out page contain the warning. [Makefile](/home/sasha/linux-
-  cve/Makefile:2) · [Affected paragraph](/home/sasha/linux-
-  cve/Documentation/filesystems/ext4/checksums.rst:13)
-- **6.2 Record:** The local `HEAD` file and the candidate’s parent have
-  the identical blob `e232749daf5f3`. `git apply --check --verbose`
-  passed against the checkout. No backport adjustment is required.
-- **6.3 Record:** The local file history and direct inspection establish
-  that the paragraph still needs correction. `git diff HEAD --
-  Documentation/filesystems/ext4/checksums.rst` was empty.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT** subsystem, ext4. The affected artifact
-  is its administrator-facing filesystem documentation.
-- **7.2 Record:** A path-limited 20-commit log shows recent ext4 work,
-  including block mapping and mount handling. The checksum page itself
-  has had little churn, as shown by its file history.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is readers assessing
-  conversion of an existing ext4 filesystem while consulting the
-  checksum guide.
-- **8.2 Record:** The guidance is wrong whenever a reader with a capable
-  tool consults that paragraph. I tested `resize2fs` 1.47.4 as an
-  unprivileged user on an owned, unmounted 64 MiB ext4 image. `dumpe2fs`
-  showed `64bit` absent initially, present after `-b`, and absent again
-  after `-s`. `e2fsck -fn` exited 0 after each conversion.
-- **8.3 Record:** **LOW** severity. The verified failure is that the
-  guide presents a supported operation as experimental. The submission
-  and review document no crash, corruption, or failed conversion caused
-  by the wording.
-- **8.4 Record:** The benefit is concrete for readers deciding whether
-  conversion is available. Backport risk is very low: the patch changes
-  one paragraph, the options were verified, and the exact diff applies
-  cleanly.
-
-### Phase 9 — Decision
-
-- **9.1 Record:** Evidence for backporting includes the false statement
-  in local `HEAD`, the tagged e2fsprogs sources, the successful
-  conversion test, independent documentation review, and exact
-  applicability. The limiting factors are low severity and the omitted
-  offline qualification. Reader incidence remains unverified and carries
-  no weight in the decision.
-- **9.2 Record:** I checked the six requested criteria against the local
-  rules and the evidence above. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Tagged sources, reviewer’s
-  documentation build, local conversion in both directions |
-  | Fixes a real user-facing bug | PASS | The checked-out guide gives
-  demonstrably incorrect advice |
-  | Fixes a serious runtime issue | FAIL | Low-severity documentation
-  error |
-  | Small and contained | PASS | One paragraph, +3/−3 |
-  | No new features or APIs | PASS | Documentation-only diff |
-  | Applies to the local tree | PASS | Identical preimage and successful
-  apply check |
-
-- **9.3 Record:** The documentation-correction exception in the review
-  criteria applies. The local stable rules exclude trivial edits without
-  user benefit. This edit corrects an administrator’s understanding of
-  an available filesystem operation.
-- **9.4 Record:** The verified documentation benefit and clean
-  application justify the backport to v7.3.6.
+- [Phase 1] Read the commit message from `git show 51dc835b59cac`. No
+  Reported-by, Tested-by, Fixes or Cc: stable tags.
+- [Phase 3] `git describe HEAD` gives v7.3.6. Listed the file's history;
+  `3f17f5a1e2b2b` (function topology by default) is in the tree.
+- [Phase 3] Grepped the file: `spk_l_endpoint`, `spk_r_endpoint`,
+  `rt1320_2_single_adr` and the `rt712_vb` `machine_check` all exist.
+- [Phase 3] Located the upstream commit on linux-next/master, together
+  with sibling `d25ac9e30cab5`.
+- [Phase 4] `b4 dig -a`: one revision. Mbox reviewed: cover letter plus
+  Mark Brown's "Applied … for-7.4"; no objections.
+- [Phase 4] `lei` searches for the author's address and on the stable
+  list both returned 0 matches.
+- [Phase 5] `sdca_device.c:65-68`: the RT712_VB quirk accepts part ID
+  0x713. `soc_sdw_utils.c:385` has the rt713 codec info.
+- [Phase 5] `hda.c:1348-1401` (machine select): every listed device must
+  be present, and the generic fallback is limited to `ACE_2_0` and
+  later. `pci-mtl.c` and `mtl.c` show ARL is `ACE_1_0`.
+- [Phase 5] `topology.c:2528-2560` and `fw-file-profile.c:72` handle
+  "dummy" topology names; `99c159279c6df` is an ancestor of HEAD.
+- [Phase 6] `git apply --check` of the upstream diff succeeds (offset -9
+  on hunk 4).
+- UNVERIFIED: the earlier review feedback the commit message refers to,
+  and which sof-firmware version ships the needed function topologies
+  for this exact layout.
 
 **YES**
 
- Documentation/filesystems/ext4/checksums.rst | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../intel/common/soc-acpi-intel-arl-match.c   | 68 +++++++++++++++++++
+ 1 file changed, 68 insertions(+)
 
-diff --git a/Documentation/filesystems/ext4/checksums.rst b/Documentation/filesystems/ext4/checksums.rst
-index e232749daf5f3..51a2150a1bf8d 100644
---- a/Documentation/filesystems/ext4/checksums.rst
-+++ b/Documentation/filesystems/ext4/checksums.rst
-@@ -10,9 +10,9 @@ of October 2012 the only supported algorithm is crc32c. Some data
- structures did not have space to fit a full 32-bit checksum, so only the
- lower 16 bits are stored. Enabling the 64bit feature increases the data
- structure size so that full 32-bit checksums can be stored for many data
--structures. However, existing 32-bit filesystems cannot be extended to
--enable 64bit mode, at least not without the experimental resize2fs
--patches to do so.
-+structures. ``resize2fs`` in ``e2fsprogs`` 1.43 or later can be used to
-+convert filesystems from 32-bit to 64-bit and back (using the ``-b``
-+and ``-s`` options).
+diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+index 5a088005b2219..7cb5100cef7f3 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+@@ -70,6 +70,23 @@ static const struct snd_soc_acpi_endpoint jack_amp_g1_dmic_endpoints[] = {
+ 	},
+ };
  
- Existing filesystems can have checksumming added by running
- ``tune2fs -O metadata_csum`` against the underlying device. If tune2fs
++static const struct snd_soc_acpi_endpoint jack_dmic_endpoints[] = {
++	/* Jack Endpoint */
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	/* DMIC Endpoint */
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++};
++
+ static const struct snd_soc_acpi_adr_device cs35l56_2_lr_adr[] = {
+ 	{
+ 		.adr = 0x00023001FA355601ull,
+@@ -301,6 +318,35 @@ static const struct snd_soc_acpi_adr_device rt1320_2_single_adr[] = {
+ 	}
+ };
+ 
++/*
++ * MSI Raider 16 Max HX B2WI (MS-2651): RT713 (jack/dmic, "VB" SDCA variant)
++ * on link 0, two RT1320 speaker amps sharing link 2 (unique_id 0 = left,
++ * unique_id 1 = right).
++ */
++static const struct snd_soc_acpi_adr_device rt713_vb_0_adr[] = {
++	{
++		.adr = 0x000030025D071301ull,
++		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
++		.endpoints = jack_dmic_endpoints,
++		.name_prefix = "rt713"
++	}
++};
++
++static const struct snd_soc_acpi_adr_device rt1320_2_lr_adr[] = {
++	{
++		.adr = 0x000230025D132001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_l_endpoint,
++		.name_prefix = "rt1320-1"
++	},
++	{
++		.adr = 0x000231025D132001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_r_endpoint,
++		.name_prefix = "rt1320-2"
++	}
++};
++
+ static const struct snd_soc_acpi_link_adr arl_n_mrd_es9356_link1[] = {
+ 	{
+ 		.mask = BIT(1),
+@@ -454,6 +500,20 @@ static const struct snd_soc_acpi_link_adr arl_rt711_l0_rt1316_l3[] = {
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_link_adr arl_rt713_vb_l0_rt1320_l2[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt713_vb_0_adr),
++		.adr_d = rt713_vb_0_adr,
++	},
++	{
++		.mask = BIT(2),
++		.num_adr = ARRAY_SIZE(rt1320_2_lr_adr),
++		.adr_d = rt1320_2_lr_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_link_adr arl_rt722_l0_rt1320_l2[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -569,6 +629,14 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
+ 		.sof_tplg_filename = "sof-arl-cs42l43-l0-cs35l56-l2.tplg",
+ 		.get_function_tplg_files = sof_sdw_get_tplg_files,
+ 	},
++	{
++		.link_mask = BIT(0) | BIT(2),
++		.links = arl_rt713_vb_l0_rt1320_l2,
++		.drv_name = "sof_sdw",
++		.machine_check = snd_soc_acpi_intel_sdca_is_device_rt712_vb,
++		.sof_tplg_filename = "sof-arl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
+ 	{
+ 		.link_mask = BIT(0) | BIT(2),
+ 		.links = arl_rt722_l0_rt1320_l2,
 -- 
 2.53.0
 
