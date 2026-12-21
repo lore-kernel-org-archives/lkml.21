@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859644;
-	b=Flky0P0mi9NL5Y5RO2+Gz2UEYJbzYgpz+e99Vv3A0MD/+abo3+5Zd20dNkopbz/yiRxN
-	 La/SM8CffftSa9jtYqNDmAl/YEk/JRr4a3fbsYFW+ETSv93Nc0mCoQsARrJ7ElNEi2bEI
-	 fs2/m41Y7CtrBtohIb23Nlz2wrsbNZ8nj6VYlDXDH+j8146y+1Q1U0cpKY4NoDfEFat4S
-	 +NFqc/a7Ty02jqSQfb5QI1IHvQU/0dm4XlouUqr9NqNzPJLPc+XiPjNGeQufm5jJxYoT0
-	 JhO8qQaRIlhMK0O5Lilib480o9KJwIpQY1Bl4waCWZDEKmzE0iv2BmqbbH2+SOA9ENA==
+	t=1797859655;
+	b=QQnuy0faGkcrKxTVCLRZzq4jDgiWQiOOsEaFOy4xtFBUr7aBy9Ipwf6Vm/SnQ5XcIPm3
+	 FD0K1Ju/alEBgehWXxRsdvo1xGiHFBeLPK6ehGkzcCIqaf6Wygj794WPbT2WPY42T6Dqv
+	 l0OKxy4F48ViKuwUQB+aYuxlqd0vJaJfyo0KIA9kl76cf9Mmko2w1xknFfR4/z4Ap7eF7
+	 GUHVcSU+PTeTz4/4nm+2Ck+CGZnqoQknzuuEvi/rHMdrv2W7eIOB4XLcltlKL0KhQbrzD
+	 zwHd0skmy6SdDzGjhGR/00SFaPjQKmI01QbKSmVG6SZURdB4lNthC16r1G2J2FQNvtQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859655;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=brk/e893SiDwBJ1U20f5qsWz3iyC2iu7YqJhKS6bfkc=;
-	b=Ec12R7OYZpLcGX1mAmmupwWes+KTk0W1D438RuXYgFkzvIb1b6fTigB0khczyAbc+em/
-	 5Z8XXJs/o0DHQXv4NcWsXg12YDKvdG8ew4SDcSnhiv9gYEB+SZKFLCa2XCo+EifVf23vy
-	 KIhB9FdFHlWft8i8mAQJ76b0ECwhlREJ76FoujRgPAlaDTDguREslIrjJFn96OEEoeYuf
-	 kVUDIv6yjyMF37kv8XW+aZpCxOh9G0ZbWOVNeoxLksiaLL0nSG4LqvgTOkVMJUWounPST
-	 yVjCXoEUurtGBumT+QhVvOTvglIcvQt9SGox7j1+2D4HeS0nXfISSOlw/HAW5PcOapQ==
+	bh=9fILKz/AO84lWyaH7Xq/dyzY0IyuownKT8TXj48FiTQ=;
+	b=zbs7r0pp92yMn3IDJUGpu25/h98/C7znXgJFEdK58hgmKYs5+8C0IIFodNUf70k/CW1f
+	 +r+F/fa+2LlyT88Cn3Ny3t577q08EQnuF3Z13L8q1pfGhX1Ka69vDIPvB6cyZOhEPDyir
+	 k43DYTFAfCwVul2x7W6EcVFK4I6kGt9dG2dk/KgLg7Iewf21WADUamkAr3h4dj5z64Rnb
+	 fW/q7HWaoAQqE7HUh5PXGCyq4PzFAi2PeKVukzwu9eh/jysBERWZ7ZtGQBzNg1tb+4C8z
+	 U0p6hmupwocHLiTsqKxL2f83PTvAPbOPu5F8hrIALNMdk2qPY0qzxlk8tMydMv/KVVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My2TxUFe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVw+OKMb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FFFB606A683;
-	Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F66606A6A0;
+	Mon, 21 Dec 2026 13:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My2TxUFe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVw+OKMb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797859643;
-	b=HNdkbJE5WmupyZ+PQ2pRhovf5c4lKCs8XcrB8gvKVzNE8Hxna5rfeEUlNr/5FbxqHxk3
-	 i4ebWfts9TEOqN+yPBye1ztzjF1M97xFJeq415Cw49iLYdjHgrrVQYD1vmhbaacbL6eUy
-	 Qx/zhzEOblKNZ/GeFh/6YVPCihpOAWzJWKIUmFj1XIB6ezg8gGYGunB3cVK4HEFOB/j3T
-	 rqJeebhr0bbiAgmwYKrKhlLRXGk0oIQ1C7PSomTpzRMsonjr6qEmC7dDYlGHe9849YSFr
-	 ks8oWO3X1daWF5l0T5R56vrGe0wzmCBh5TQqcSGFSHEWT10CRmFbrFU6id9dZ8FkDKg==
+	t=1797859655;
+	b=C+8EpjjFxaq85147Q042k+OTPY93hxkQlWPAEQBTGuolRmKl1rAgQl18chnK7yxLJ0rH
+	 gQSZiyAhfgb3nC0plF+vuuqmdhpctygS+QWT4NlGhtrJ7zmcUE4cdt3P72MMVIeJQpXcf
+	 WJGauRz86DlbMkj7lhmyBMakOtH2GTVczgkOG+1wRg7SYhwOzVjIADEFWpINor7ntSKE3
+	 lJfyq/z8SCArZEEGMjvZzwvO8/YReZdAp7kAg8ivSW2Optf/VI+Nhrq1uEyW5Weeu+6H8
+	 3qt0AK2l3lqPh9yGMtrnq/u1CXFgNIPao8m+IW8yMQHxFkweQbuyhRFZg58g4Y1HCcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797859643;
+	c=relaxed/relaxed; t=1797859655;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=brk/e893SiDwBJ1U20f5qsWz3iyC2iu7YqJhKS6bfkc=;
-	b=03qairvaVKPTIJ8EIzr7RJm5TrJqINM+SrwigFhKkz6VOAYj8+AjGZ4SqRrH8O9fyE/Z
-	 EFDUYQLqRN3rGPo3gdJZGx2rlZJhaBdiB9TD/0Mte9jlTZl6R9BSIahSjwS18s7bpG1tD
-	 T8jjvESejobKgymrqF6EjMmwEG/3cBUTjS0RWEzpw0aAhtKWVtT4prwTGNoEGnOcaFGVP
-	 XTVh1sm5LhAfIddrFONZFMhP7E6VsdSiEzGEq8qqcbeByhguaS3RbpUdRM7bQH9+BcsvN
-	 8OUg52F/iDJ8hmEteCsbFXM9Vcf1t7SPnGfz2nzf4E+WThAu0Qw4o3hi+wl/3TmXDUA==
+	bh=9fILKz/AO84lWyaH7Xq/dyzY0IyuownKT8TXj48FiTQ=;
+	b=dgRt9v1sDqrLkl4LW4U2MW1oSauthE0UDDBlEnveI99Db8wTYE/vf1tDxS55wHr1oi+C
+	 4Hi3cGbnuHcvI4PBD5KrBPmpzPLWqFGAXm5al2I+BpayEdUIVBtI5tb4VRHwWCfWCWti8
+	 iH02231hr/Khp+mjyRRDiEXC5tHpUgduuYIzCih/xf8gCohYWly97p19xGotQlid4J0Qp
+	 7QBymTGC9AWcoAmRxgFd3XoiwZ/+PwjXKjJMj+B0uZVS/8RJVfQuJy92XknYfzoYT/AIE
+	 wP8E+bx1C159NNg2mU/jAxbc41oBbE2V7j5E2dzHd4sUSGNQVJVMTuoH+nkezLbQAJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0067E1F000DD;
-	Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7256A1F00AC4;
+	Mon, 21 Dec 2026 13:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859643;
-	bh=brk/e893SiDwBJ1U20f5qsWz3iyC2iu7YqJhKS6bfkc=;
+	s=k20260515; t=1797859655;
+	bh=9fILKz/AO84lWyaH7Xq/dyzY0IyuownKT8TXj48FiTQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=My2TxUFe0unW1lVXLO+LQrJfWuuXQ/e/PlrpZBCybNvEJcy4DjSdbVFVMKy0mpvr4
-	 B7oQso7TBcxaoJ2XJ/rwA0VnNsO7bQNs+AdBeoTi275sSX6SRss0CHl/fslbbctrAI
-	 yp9DbZfy4rOlzF+0OAFSOZOHZuovZ8KrM5+2MMaA5F7PjYJIed3FP5Wi5wbkoePWIw
-	 9m0B0tYmqSW8PqFioU33SvutP+kP6tn3DSwEAY03a0O357jp6l0ZjTJPMQZDq062Kq
-	 xzlwADBb57of+9CICMNT17N3nkAOh+u8NgTHDqV61uShEyLDLS/vUAo7hG64+6iYdI
-	 RQuK6+OFSdLuw==
+	b=NVw+OKMbVE2d5Be4eIH4d6ZZ1bm8F5KdbXmdN9RXaf41YW3Us4N1VREUh5p2mLYLR
+	 Upq9AqgJoAwHFivtoG8YlcLazHB7BKGB8lnQsHshMxqc4vsu//2eWm1J/tq3wRLhsQ
+	 kUGxSfXGX4D9+RfOiUUAaCQo4EN/Pm/T/CnxWsOG/qVpvJJfBHdV2N3G+yKo0ZtS6S
+	 svVy9nyid0T7jYBzm2sVTZoCDxhT6a3tqxueFvu0wa9f+OmmkNJ2pvuNQbvEK8+VuI
+	 PpOXlUNqPzUE3OKMnCh9ocSELrd+vPqdh7GjUUNvB7dzqJ4HOV6g64r7V9DKgO8qao
+	 FEos6dIVBVZAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 814A156276;
-	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 025625628E;
+	Mon, 21 Dec 2026 13:27:34 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:27:21 +0000
-Subject: [PATCH v4 2/4] clk: samsung: exynos7: Keep the PERIS bus clock
- enabled
+Date: Mon, 21 Dec 2026 13:27:33 +0000
+Subject: [PATCH v4 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,22 +83,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-clk-exynos7-peric-mct-aud-v4-2-9de60e4c7917@gmail.com>
-References: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
-In-Reply-To: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
-To: bmasney+clk@redhat.com, s.nawrocki@samsung.com, 
- jbrunet+clk@baylibre.com, krzk@kernel.org, conor+dt@kernel.org, 
- sboyd@kernel.org, cw00.choi@samsung.com, robh@kernel.org, 
- peter.griffin@linaro.org
-Cc: linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org
+Message-Id: <20261221-regulator-s2mpb02-v4-2-23b95da1b2c9@gmail.com>
+References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+In-Reply-To: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+To: lee@kernel.org, broonie@kernel.org, krzk+dt@kernel.org, robh@kernel.org, 
+ andre.draszik@linaro.org, conor+dt@kernel.org, lgirdwood@gmail.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+ dsankouski@gmail.com
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859639; l=1669;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859651; l=3930;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=SR/38r+VotyszICo9dmIQTYxK6HrWj7lgnAlyVs7ETc=;
- b=eTs2IGAmSX59ZhkCE4/ZahaBPlkBvBErSSQWOnXqu6jlGKHlSvwoQweNwVJttJNyHDh4iQhrt
- VQiE2hSryI9CxYQVL1uW20n/I22C8eYF1cZ4ZUBq+YFh81P3pw8nkip
+ bh=Cn39kdsGNpZSRVOvfWREokguL/BNCVdACKuJ0MBQEVQ=;
+ b=NdVKh0NqEac+34GKZMHxYfToyfCgout9PxJQDzqk1BntUw2N6msX9nSjNrb54dmJUvzmk4DS9
+ RBWw5uV0abCDmx0TXZD8TJ0qk38taLm4pVwSm6Xav5FHS00KcV3mT0s
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -110,45 +107,149 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-The TOPC gate feeding the PERIS user mux can be disabled when the
-last peripheral clock is released. If the mux selects this input,
-subsequent accesses to the CMU registers can hang. The gate can
-also be disabled during unused clock cleanup.
+Describe the PMIC at its shared I2C address, including its interrupt,
+two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
+flash LED outputs.
 
-Mark aclk_peris_66 critical and save its enable register across
-suspend. This also protects boards using the original PERIS clocks
-without any MCT consumer.
-
-Fixes: 2cbb51574557 ("clk: samsung: exynos7: Adds missing clocks gates of CMU_TOPC")
-Fixes: 6ce0f5cf11a1 ("clk: samsung: exynos7: Correct CMU_PERIS clocks names")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/clk/samsung/clk-exynos7.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 128 +++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
 
-diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
-index cea010e..cd86196 100644
---- a/drivers/clk/samsung/clk-exynos7.c
-+++ b/drivers/clk/samsung/clk-exynos7.c
-@@ -95,6 +95,7 @@ static const unsigned long topc_clk_regs[] __initconst = {
- 	DIV_TOPC0,
- 	DIV_TOPC1,
- 	DIV_TOPC3,
-+	ENABLE_ACLK_TOPC1,
- };
- 
- static const struct samsung_mux_clock topc_mux_clks[] __initconst = {
-@@ -159,8 +160,9 @@ static const struct samsung_gate_clock topc_gate_clks[] __initconst = {
- 	GATE(ACLK_MSCL_532, "aclk_mscl_532", "dout_aclk_mscl_532",
- 		ENABLE_ACLK_TOPC1, 20, 0, 0),
- 
-+	/* Keep the PERIS register bus accessible after the last user. */
- 	GATE(ACLK_PERIS_66, "aclk_peris_66", "dout_aclk_peris_66",
--		ENABLE_ACLK_TOPC1, 24, 0, 0),
-+		ENABLE_ACLK_TOPC1, 24, CLK_IS_CRITICAL, 0),
- 
- 	GATE(SCLK_AUD_PLL, "sclk_aud_pll", "dout_sclk_aud_pll",
- 		ENABLE_SCLK_TOPC1, 20, 0, 0),
+diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+new file mode 100644
+index 0000000..aabfcb0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+@@ -0,0 +1,128 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/samsung,s2mpb02.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung S2MPB02 Power Management IC
++
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  The S2MPB02 is an I2C-controlled companion PMIC with two buck
++  converters, a buck-boost converter (BB1), eighteen LDOs and a flash
++  LED controller. All functions share one I2C address.
++
++properties:
++  compatible:
++    const: samsung,s2mpb02
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  leds:
++    type: object
++    additionalProperties: false
++
++    properties:
++      "#address-cells":
++        const: 1
++      "#size-cells":
++        const: 0
++
++    patternProperties:
++      "^led@[01]$":
++        type: object
++        $ref: /schemas/leds/common.yaml#
++        unevaluatedProperties: false
++        properties:
++          reg:
++            description: Flash LED output index, starting at zero.
++            enum: [0, 1]
++        required:
++          - reg
++
++    required:
++      - "#address-cells"
++      - "#size-cells"
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      bb1:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description: Buck-boost regulator.
++
++    patternProperties:
++      "^buck[12]$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single buck regulator.
++
++      "^ldo([1-9]|1[0-8])$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single LDO regulator.
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/leds/common.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@59 {
++            compatible = "samsung,s2mpb02";
++            reg = <0x59>;
++            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
++
++            leds {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@0 {
++                    reg = <0>;
++                    function = LED_FUNCTION_FLASH;
++                    color = <LED_COLOR_ID_WHITE>;
++                };
++            };
++
++            regulators {
++                bb1 {
++                    regulator-name = "s2mpb02-bb1";
++                };
++
++                buck2 {
++                    regulator-name = "s2mpb02-buck2";
++                    regulator-min-microvolt = <1000000>;
++                    regulator-max-microvolt = <1200000>;
++                };
++
++                ldo1 {
++                    regulator-name = "s2mpb02-ldo1";
++                    regulator-min-microvolt = <1800000>;
++                    regulator-max-microvolt = <1800000>;
++                };
++            };
++        };
++    };
 
 -- 
 2.56.1
