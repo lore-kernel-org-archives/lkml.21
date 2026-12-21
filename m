@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874938;
-	b=GIIPjEdFf1Io9rtLTbWj45hZPcpWGNDehQ72axaF+yhHt5AMPuMqot/x+qxpiwMYg4Td
-	 FpAEpzXEQWFMM5yImJLxDr/4Bu6JrePBiEZ6rSLWAg4TFNyxGd9DeuG8Jl8g7GhoeVajq
-	 0OoLn85n7CE+kxU38Tjmp4Av18rGCLVaxFmgg2ceQ3UZtKCDKhuLwMT74DWTsnc6XNhW+
-	 IGVSPB9iU15K39bkuvFSM0VLsMi6ie7yiErTA8/s4zkKGIriWp7fVfQ00xKBjlfY8M7Q/
-	 Yy5V69xVd2Nhbi/l7Rau2r09jZLaz3xMxZV/GInPyak8PvADDBn/SR/btOm7jlpsMjQ==
+	t=1797874934;
+	b=ab1AD1L0zc1kCGGHYfxAw9+nwvCZFXHlYVp5q6ehSyPxOUsxaD4sVycYAGQRKxzryiQ3
+	 YwsS/EWKMQZykuUCw01WNOUZzCSGSLCv7NN7Q9uXrm1wmLIMK/Jll5trLAYinCQUS406I
+	 YDB8gFEWhdM+Q9qZu5nDtw6VKdOoJfC3LfRawIdLBaIjPoCXjRlhh7+UdOOvkzMmkcNv4
+	 Efe03fzC5fH+ytk8wfp1/fQVMMg0W7704QXUzr3yS8BTbyrST/Q7TJIGG6xe5MVTVfMcA
+	 pU1VVpfd2Hyy0rrT5GA6NpekX/Wth2yg2XGKjE3BhGg2S0Kgma+XmWkstSvtmuhzKBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874934;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
-	b=1cr+R1uVAzDhz/m8iXlM7bXj/20s7YZdavz5AQxF3X1+xCoR2kxo+PKqLBOVkk4w5+qM
-	 XCbQT1GvQxQlFollY8PnKRjf4kH2bHNHZ/gktMYS9ygRJk9g5RO4YKu205rdCvLAzDkJj
-	 zaDsASW74kMcfEJ772+n7UIebZ/0nnSctGcTT8OLMRzPpOy13to4of+yaWs5UpWHY/E5J
-	 YYJP85NRuhDfLmDGRHzs+oBhBmfbg0A54/R5l5RDXexIzCoWDpB/11XL2VwQaY4UD6O+U
-	 mAKHoll9h4niulqDaGr40jmbA+6UIiHHCxGZGMRFn+64m/am6MEltOGngLSVOKiOU1w==
+	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
+	b=uK+wzy3McDVT8CshXozT4WrzVBz0nUkwl4cgolM717nPruQHSXxP34fJ85qYs8voZAVk
+	 ALUQot+/5Oe/coyiX9qcK8O7fQTLkKwnj6N1U0JjHsiN5//CZE7wURDHrNxHdpZi1Sc0s
+	 tjUsg++MrnQEVYUdRIFUpxICQPExwm+bJLrCexf1Baq5mUPasG0BK9POqu/LK1p72ZwIS
+	 3rg0yvryqYS9m6S22kARyjoAGPsMVni9j3mlC9cKfOeFJrSaUXkIEjibnY8Q/rDFxAxfH
+	 63XNwmEKEdZApnKjk9WCm9o3ZZ2ty7MDGQI5SYzNy3KBQbhe0HBM+bb93jleAheTERw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47E6085E0E;
-	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74B061635A5;
+	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337081F000DE;
-	Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF311F000D9;
+	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874938;
-	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
+	s=k20260515; t=1797874934;
+	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ol5lJDdE5dSySVUijBcG6PqNNNURSNte87k43l2/eERoX66uLsX/NPXWklRmnTshj
-	 eY38fmZO4CO3iuyudN1OFiUFG70o30ufnhAzp506qS/8sRC8LYsck3vhKcsqysqkgA
-	 8pUM0epNMU4MVGJbS+Hbl4E2WQGaKFJ2n1KNs4OmxDz08MOIXvUlAa6z1rD/40FAzU
-	 H6cY6hzv7+aGjILvWk85Vsk/IrR6XYBJEnYQpbf+TNrWGAzGqooUZVDZveEVXS0MR1
-	 PVU2/AsUjlmQTcSLCvECC2nVb1XszNhT68u8uphX16f0AaKbe/Hqg5eIN/e99MQlnC
-	 Qcfr62jYrlciA==
+	b=Pu44r9+2bLtXbQ3pF5OaP3Qe27XKtYhYe52juQhQeFE+jEUN8QiP6q7fVwNzfGBo7
+	 9YFWMSMJ2VH5QBwLvd+qb9Dla78H6KcgFFyJt6hpWMnrNnoOxvqM7/m6O7fqyKS9LH
+	 O2pNBweB3yzCbQQ1AJLocA97+G5v5gC12K0dYKedTajzLEe2d53i/Esg6flnne7zvp
+	 YEGI3hDlolNilk2i7NBETUd4clOqkPwPyrPsJtDfBcinJqDD+WzS2XvcIehY6FeznE
+	 4qWCvyfSnX6aTA/AAFyqRr/7qa6l9ulVcpbzgmiGFdGIfwWGDcfT4Xgsgc2Q0txwLD
+	 NzMGAAOPETCDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rouven Czerwinski <rouven.czerwinski@linaro.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Chris Lu <chris.lu@mediatek.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lxu@maxlinear.com,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	matthias.bgg@gmail.com,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: mxl-gpy: add 2.5G for MXL86211C
-Date: Mon, 21 Dec 2026 12:04:23 -0500
-Message-ID: <20261221171316.1184659-948-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] Bluetooth: btmtk: Route firmware debug event to the diag channel
+Date: Mon, 21 Dec 2026 12:04:21 -0500
+Message-ID: <20261221171316.1184659-946-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,318 +75,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rouven Czerwinski <rouven.czerwinski@linaro.org>
+From: Chris Lu <chris.lu@mediatek.com>
 
-[ Upstream commit 83cfac9d70cbc502c763f6ef259fb18f9d27081f ]
+[ Upstream commit 13095bb5ce1f3b5d720de252e1410d178cf1155b ]
 
-The MXL86211C also supports 2.5G via 2500BASEX, switch the config init
-to indicate support for that mode. Datasheet checks indicate that the
-2.5G speed indication is the same between GPY211 & MXL86211C.
+MediaTek controllers may emit a firmware debug event on the ACL channel
+using the reserved handle 0x0efd, which shows up in the ACL header as
+0x2efd once the start fragment flag is included.
 
-The same should be true for MXL86252 & MXL86282, those are not modified
-for a lack of testing hardware.
+Neither btmtk_usb_recv_acl() nor btmtksdio_recv_acl() recognizes it, so
+the packet is passed to the HCI core, which has no connection with that
+handle and complains:
 
-With this change 2.5G negotiates correctly with a Mikrotik
-CRS310-8G+2S+IN.
+  Bluetooth: hci0: ACL packet for unknown connection handle 3837
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Rouven Czerwinski <rouven.czerwinski@linaro.org>
-Link: https://patch.msgid.link/20260924-mainline-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Handle it the same way as the existing firmware debug logging packets and
+forward it to the diagnostic channel instead.
+
+Confirmed with MTK internally that this event's wire format is fixed:
+firmware always sends it as a single ACL_START packet and never splits
+it into a continuation (ACL_CONT, which would show up as 0x1efd). Add a
+comment above the switch spelling that out for this and the other
+vendor-reserved handles already handled here (0xfc6f, 0x05ff, 0x05fe),
+so review tooling doesn't keep flagging the apparent lack of a matching
+continuation case.
+
+Verified on MT7922: under the condition that triggers this firmware
+debug event, it is now routed to the diag channel instead of reaching
+the host as an unknown ACL packet.
+
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `83cfac9d70cb` to the checked-out **v7.3.6** tree. Its
-MxL86211C driver already recognizes a negotiated 2.5 Gb/s link, but its
-initializer omits the MAC-facing interface mode needed for phylink to
-validate that speed. The one-line fix applies cleanly, and the author
-verified 2.5 Gb/s negotiation with a MikroTik CRS310-8G+2S+IN. [Local
-driver entry](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1405) ·
-[Hardware test report](https://lore.kernel.org/netdev/20260924-mainline-
-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+I have what I need. My recommendation for 7.3.6 is **YES**: it's a two-
+line change with no realistic risk, it applies cleanly, and the error
+message it silences on popular MediaTek Bluetooth chips has been
+reported by many users. It's a borderline call, because the bug causes
+log noise and lost debug data, not a crash or corruption. The full
+walkthrough follows.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `net: phy: mxl-gpy`, verb `add`. The stated
-  intent is to enable 2.5 Gb/s negotiation on an MxL86211C through
-  2500BASE-X.
-- **1.2 Record:** The committed trailers are `Reviewed-by: Andrew Lunn
-  <andrew@lunn.ch>`, `Signed-off-by: Rouven Czerwinski
-  <rouven.czerwinski@linaro.org>`, `Link:
-  https://patch.msgid.link/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org`, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. The original v2 email additionally
-  carries a `Fixes:` trailer. There is no independent `Tested-by` or
-  `Reported-by` in the commit.
-  [Commit](https://git.kernel.org/netdev/net-next/c/83cfac9d70cb) ·
-  [Posted v2](https://lore.kernel.org/netdev/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
-- **1.3 Record:** The author reports successful 2.5 Gb/s negotiation
-  after correcting the initializer. The message identifies the switch
-  and explains the compatible speed encoding. It gives neither an
-  affected kernel version nor the exact pre-fix link speed.
-- **1.4 Record:** Despite the verb `add`, this corrects incomplete
-  support for a PHY already bound to the driver. Both the silicon and
-  the existing driver status path support 2.5 Gb/s. [MaxLinear product s
-  pecification](https://www.maxlinear.com/product/interface/ethernet/eth
-  ernet-transceivers-phy/mxl86211c) · [Driver status
-  path](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:652)
+**1.1 Subject.** Subsystem `Bluetooth: btmtk:`; verb "Route" (no "fix").
+Intent: send the MediaTek firmware debug event (ACL handle 0x2efd) to
+the diag channel instead of the HCI core.
 
-### Phase 2 — Diff
+**1.2 Tags.**
+- Signed-off-by: Chris Lu (MediaTek, the author) and Luiz Augusto von
+  Dentz (Bluetooth maintainer, who applied it).
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
+  stable. That's expected for a commit under review.
 
-- **2.1 Record:** One file, `drivers/net/phy/mxl-gpy.c`, with one
-  insertion and one deletion. The sole hunk changes `.config_init` in
-  the MxL86211C entry of `gpy_drivers[]`. No function body changes.
-- **2.2 Record:** Before the patch, `gpy_config_init()` programs the
-  receive-error counter. Afterward, `gpy21x_config_init()` sets the
-  `2500BASEX` and `SGMII` bits in `phydev->possible_interfaces`, then
-  calls `gpy_config_init()` and returns its result. This is the normal
-  PHY initialization path. [Both callbacks](/home/sasha/linux-
-  cve/drivers/net/phy/mxl-gpy.c:338)
-- **2.3 Record:** The bug is an incomplete declaration of MAC-facing
-  interfaces. The driver already decodes 2.5 Gb/s and selects 2500BASE-X
-  for that speed. The patch makes that information available earlier,
-  when phylink validates supported and advertised link modes. [Speed
-  handling](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:585) ·
-  [phylink validation](/home/sasha/linux-
-  cve/drivers/net/phy/phylink.c:2015)
-- **2.4 Record:** Regression risk is low. The wrapper preserves the
-  original register write and error return. The material behavior change
-  is that phylink now validates the intersection of the declared PHY
-  interfaces and the host interfaces. A host declaring neither mode
-  would fail that validation. [Interface check](/home/sasha/linux-
-  cve/drivers/net/phy/phylink.c:2025)
+**1.3 Body.**
+- MTK firmware sends a debug event on the ACL channel using reserved
+  handle 0x0efd (0x2efd with the start-fragment flag).
+- Neither `btmtk_usb_recv_acl()` nor `btmtksdio_recv_acl()` recognises
+  it, so it reaches the HCI core, which logs `Bluetooth: hci0: ACL
+  packet for unknown connection handle 3837`.
+- MTK confirms the event is always one ACL_START packet. The new comment
+  documents that for all the vendor-reserved handles.
+- Verified on MT7922.
 
-### Phase 3 — Git history
+Record: symptom is a spurious error-level kernel message, and the
+firmware debug data never reaches the diag/monitor channel.
 
-- **3.1 Record:** `git blame` traces the callback assignment to
-  `9d844da693d6`, which introduced the MxL86211C driver entry. Ancestry
-  checks place it after v6.18 and in v6.19-rc1, v6.19, and local `HEAD`.
-  Its first mainline release was v6.19.
-- **3.2 Record:** Although the committed message has no `Fixes:`
-  trailer, posted v2 names `9d844da693d6` explicitly. Its diff confirms
-  that the model was registered with `gpy_config_init` from the start.
-  Subsequent local file history includes SGMII in-band configuration and
-  PHY statistics. The original assignment persists. [Introducing commit]
-  (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co
-  mmit/?id=9d844da693d6d0813714d9b5b7a58ac05c4cf7f0)
-- **3.3 Record:** The relevant earlier change is `59f95f5da813`, which
-  introduced `gpy21x_config_init()` to populate the GPY21x interface
-  bitmap. The two posted revisions each contain one patch.
-- **3.4 Record:** Rouven Czerwinski authored the change and reported the
-  hardware result. A path-limited author search through the candidate
-  found only this commit under `drivers/net/phy/`. `MAINTAINERS` lists
-  Xu Liang for the MaxLinear driver and reviewer Andrew Lunn as an
-  Ethernet PHY Library maintainer. [Driver
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:16238) · [PHY
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:9760)
-- **3.5 Record:** Both the model entry and the helper are ancestors of
-  local `HEAD`. The candidate introduces no new symbol and requires no
-  companion patch.
+**1.4 Hidden fix?** Yes, in a mild sense: it's quirk-style handling of a
+vendor-reserved handle, not a feature.
 
-### Phase 4 — Mailing-list and hardware evidence
+## Phase 2: Diff
 
-- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its `-a` output
-  listed only v1, but retrieving the threads by message ID recovered
-  both v1 and v2. They have identical patch IDs. V2 corrected the part
-  and switch names and added the `Fixes:` trailer after automated
-  review. Andrew Lunn reviewed v1. The retrieved threads contain no code
-  objection or NAK. V2 was the latest revision found. [V1
-  discussion](https://lore.kernel.org/netdev/20260922-mainline-rouven-
-  mxl2g5-v1-1-a0ed53631a5f@linaro.org/) · [V2
-  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that Xu Liang, Andrew Lunn,
-  Heiner Kallweit, Russell King, networking maintainers, `netdev`, and
-  `linux-kernel` were included. Andrew supplied the recorded review.
-  [Review reply](https://lore.kernel.org/netdev/b281721e-fcb3-4302-9bb8-
-  589333d9cda8@lunn.ch/)
-- **4.3 Record:** The author’s MikroTik test is the firsthand hardware
-  result I found. The MaxLinear datasheets independently confirm that
-  both chips encode 2.5 Gb/s as `0b100` in `PHY_MIISTAT.SPEED[2:0]`,
-  matching the local driver. The number of affected installations is
-  unknown. [MxL86211C datasheet](https://mm.digikey.com/Volume0/opasdata
-  /d220001/medias/docus/8880/MXL86211C-AQB-T.pdf) · [GPY211 datasheet](h
-  ttps://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8893/61781
-  0.pdf)
-- **4.4 Record:** This is a standalone change. The author explicitly
-  excluded MxL86252 and MxL86282 because testing hardware was
-  unavailable. [V2
-  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
-- **4.5 Record:** The automated netdev reviewer suggested identifying
-  the introducing commit so stable users could receive the fix. No human
-  reviewer explicitly nominated it in the retrieved discussion. A
-  broader archive search returned the submission and netdev replies.
-  Direct stable-list queries failed, so separate stable-list discussion
-  remains unverified. [Review discussion](https://lore.kernel.org/netdev
-  /179021686449.2160803.8908232708246171616@kernel.org/)
+**2.1 Inventory.**
+- `drivers/bluetooth/btmtk.c`: +8 lines (7 comment, 1 `case 0x2efd:`) in
+  `btmtk_usb_recv_acl()`.
+- `drivers/bluetooth/btmtksdio.c`: +8 lines, same shape, in
+  `btmtksdio_recv_acl()`.
 
-### Phase 5 — Code semantics and reachability
+Record: two files, one real line each, surgical.
 
-- **5.1 Record:** The changed object is `gpy_drivers[]`. The two
-  relevant existing functions are `gpy_config_init()` and
-  `gpy21x_config_init()`.
-- **5.2 Record:** `phy_init_hw()` clears `possible_interfaces`
-  immediately before invoking `phydev->drv->config_init()`.
-  Consequently, the old callback leaves the bitmap empty.
-  `phy_attach_direct()` calls `phy_init_hw()` during attachment.
-  [Callback dispatch](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:1364) ·
-  [Attachment](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1875)
-- **5.3 Record:** With the two bits set, `phylink_validate_phy()`
-  validates the modes common to the MAC and PHY. With an empty bitmap it
-  uses a fallback whose behavior depends on the starting interface,
-  Clause 45 status, and rate matching. The old code therefore does not
-  establish a universal 1 Gb/s ceiling on every board. [Validation and
-  fallback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2025)
-- **5.4 Record:** One verified administrative bring-up path is
-  `stmmac_open()` → `stmmac_init_phy()` → `phylink_fwnode_phy_connect()`
-  → `phy_attach_direct()` → `phy_init_hw()`. After attachment, phylink
-  calls `phylink_bringup_phy()` and validates the bitmap. This
-  establishes ordinary interface-open reachability. The author did not
-  identify the test system’s MAC driver. [MAC open](/home/sasha/linux-
-  cve/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:4225) · [Attach
-  and validate](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2337)
-- **5.5 Record:** The GPY211B/C, GPY212B/C, and GPY215B/C entries
-  already use the same wrapper. The candidate changes only the tested
-  MxL86211C entry. [Sibling entries](/home/sasha/linux-
-  cve/drivers/net/phy/mxl-gpy.c:1185)
+**2.2 Flow.**
+- Before: handle 0x2efd → `hci_recv_frame()` → `hci_acldata_packet()` →
+  `l2cap_recv_acldata()` finds no connection → `kfree_skb` →
+  `bt_dev_err(... 3837)`.
+- After: handle 0x2efd → `hci_recv_diag()` → marked `HCI_DIAG_PKT` →
+  `hci_rx_work` sends it to the monitor (btmon "vendor diag") →
+  `default: kfree_skb`.
 
-### Phase 6 — Local applicability
+**2.3 Mechanism.** Category (h), hardware workaround: a missing vendor-
+reserved handle in an existing quirk table. It is handled exactly like
+0x05ff and 0x05fe.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The Makefile agrees. The checked-out MxL86211C entry
-  still selects the generic initializer. [Local
-  assignment](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1408)
-- **6.2 Record:** The entire local driver file has the same Git blob ID,
-  `0da2d4e9d8548…`, as the candidate’s parent. `git apply --check
-  --verbose` succeeded on the upstream diff. No backport adjustment is
-  needed.
-- **6.3 Record:** The path-limited history search found the earlier
-  GPY21x helper change. Inspection of the MxL86211C entry and the
-  bitmap-clearing call confirms the omission is still present in this
-  checkout.
+**2.4 Quality.** Obviously correct and identical to the neighbouring
+cases. The only theoretical risk is a real link that the controller
+assigns handle 0x0efd. MTK says the handle is reserved, and this path
+runs only for MTK controllers (`btusb_main.c:4393`, `btmtksdio.c:489`).
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **PERIPHERAL** for this decision. The changed line
-  selects a callback for one hardware model within the Ethernet PHY
-  subsystem.
-- **7.2 Record:** The local PHY subsystem is active. Its latest 20
-  commits include November fixes for Marvell, Realtek, and Qualcomm
-  PHYs. The latest local change to `mxl-gpy.c` was the March statistics
-  commit `05c1fc56d37b`.
+- **3.1 Blame.** The `btmtk.c` switch comes from 6dc22ab9f085a (Chris
+  Lu, 2024, moved from btusb). The `btmtksdio.c` switch comes from
+  db57b625912ab (Sean Wang, 2021). Both are in 7.3.6.
+- **3.2 Fixes: tag.** None.
+- **3.3 Series.** Patch 1/3 of v2 "firmware debug event routing and WMT
+  FUNC_CTRL status fixes". The cover letter calls the three patches
+  "independent fixes". Patches 2/3 (78b6abd6c7a75) and 3/3
+  (8879e3e0a84a8) carried Fixes: tags and are already in this tree.
+- **3.4 Author.** Chris Lu is MediaTek's Bluetooth driver engineer and a
+  regular contributor to these files (he also wrote 857bb01373d39 here).
+- **3.5 Prerequisites.** None. `git apply --check` of upstream
+  13095bb5ce1f3 on v7.3.6 succeeds for both files.
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-- **8.1 Record:** Affected users have an MxL86211C bound to
-  `CONFIG_MAXLINEAR_GPHY` and a host and link partner capable of using
-  the 2.5 Gb/s path. [Driver build selection](/home/sasha/linux-
-  cve/drivers/net/phy/Makefile:75)
-- **8.2 Record:** The omission occurs during normal initialization of
-  this model. Its visible effect depends on the MAC interface
-  configuration and link partner. The traced userspace interface-up path
-  requires `CAP_NET_ADMIN` in the relevant network namespace. The
-  evidence establishes a hardware functionality issue. [Rtnetlink
-  capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
-- **8.3 Record:** **MEDIUM severity.** The user-visible failure is loss
-  of the PHY’s rated 2.5 Gb/s operation on the reported setup. The exact
-  fallback speed was not measured in the published report.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The patch restores a documented operating speed by reusing a
-  tested callback. The main verification limit is coverage of other MAC
-  and board configurations.
+- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-08-26, standalone, only
+  bluez.test.bot replied), v1 as 1/3 (2026-09-11), and v2 1/3
+  (2026-09-14, applied). The only v1→v2 change is the comment, added
+  after a review question about the missing ACL_CONT case. No NAKs.
+- **4.2 Recipients.** marcel, johan.hedberg, luiz.dentz, sean.wang
+  (MTK), linux-bluetooth, linux-mediatek, LKML. The patchwork bot
+  confirms it was applied to bluetooth-next.
+- **4.3 Bug reports.** `lei` on lore found the exact message on MediaTek
+  hardware in many reports:
+  - bugzilla 80791, comments 2023–2026 (one titled `must be hidden
+    behind "debug"`)
+  - bugzilla 220564, "ACL packet for unknown connection handle 3837 and
+    sound interruption", MT7925 0489:e111, several reporters
+  - bugzilla 221706/221707 (MT7921), where the reporter blamed the
+    message as the "root cause"
+  - bugzilla 222151 (MT7925), where the reporter notes it "doesn't
+    correlate with the failures"
+  - an MT7925 HFP report that ties 0x0EFD to firmware diag data
 
-### Phase 9 — Synthesis
+  Frequency ranges from a few per minute to every few minutes. It's
+error level and not rate-limited, and it repeatedly sends people looking
+at the wrong cause.
+- **4.4** Siblings are independent and already in this tree.
+- **4.5** No stable-specific discussion found. Lore web search hit an
+  anti-bot page; `lei` worked.
 
-- **9.1 Record:** Evidence for backporting includes the original faulty
-  assignment in `HEAD`, matching register documentation, a successful
-  hardware test, PHY maintainer review, existing use of the helper, and
-  a clean apply. The principal counterweight is that explicit interface
-  validation can reject a host with no common mode. No such regression
-  was reported in the retrieved threads. Wider hardware coverage and
-  separate stable-list discussion remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+## Phase 5: Semantics
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Callback semantics and both
-  datasheets agree. The author tested negotiation on hardware. |
-  | Fixes a real user-visible bug | PASS | The existing driver omitted a
-  mode needed for 2.5 Gb/s operation on the reported setup. |
-  | Important issue | PASS | Loss of the device’s rated link speed is a
-  material hardware functionality failure. |
-  | Small and contained | PASS | One callback assignment in one model
-  entry, +1/−1. |
-  | No new feature or API | PASS | Reuses an existing driver path for a
-  documented capability of an already-supported PHY. |
-  | Applies to the local tree | PASS | Identical preimage and successful
-  `git apply --check`. |
+- **Callers.** `btmtk_usb_recv_acl` is reached through `data->recv_acl`
+  for every MTK USB controller (MT7921/7922/7925 and others), on the RX
+  path for every ACL packet. `btmtksdio_recv_acl` is reached through the
+  H4 receive table.
+- **Callees.** `hci_recv_diag()` (hci_core.c:2953) only queues to `rx_q`
+  as a diag packet; `hci_rx_work` copies it to the monitor and frees it.
+- **Reachability.** The firmware emits it on its own; no user action is
+  needed beyond normal Bluetooth use.
+- **Similar pattern.** Qualcomm 0x2EDC (0b00bee940cb1, "Reclassify
+  Qualcomm WCN6855 debug packets"). It is not in the 6.18.y, 6.12.y,
+  6.6.y or 6.1.y stable branches, so that precedent was not backported.
 
-- **9.3 Record:** No exception is needed. This qualifies under the
-  ordinary rule for a real hardware bug affecting users.
-- **9.4 Record:** Recommend backporting the upstream change unchanged to
-  the checked-out v7.3.6 tree.
+## Phase 6: Local tree
 
-### Verification
+- `git describe` gives v7.3.6. Both switch statements exist without
+  0x2efd, so the bug is present.
+- The patch applies cleanly. The sibling fixes are already here; no
+  other fix for 0x2efd exists in the tree.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version. Located the candidate with a range- and path-limited subject
-search. Read its full message and trailers. |
-| 2 | Inspected `git show --numstat --patch`, the driver table, and both
-initializer bodies. Confirmed one changed assignment and preservation of
-the original register write and return value. |
-| 3 | Blamed the entry and wrapper, inspected both introducing commits,
-checked release and `HEAD` ancestry, and searched file history, callback
-history, author history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`, retrieved both threads with `b4 mbox
--c`, read the replies, and compared patch IDs. Searched by part number,
-switch, author, and stable list. Direct web archive reads failed,
-including HTTP 403 on retry. An initial uninitialized b4 library query
-was corrected. The broader search succeeded, while stable-only queries
-remained unavailable. Compared both vendor register tables with the
-driver constants. |
-| 5 | Semcode was unavailable. Used scoped source searches and function
-reads to trace callback dispatch, attachment, MAC open, phylink
-validation, speed handling, and the six sibling entries. |
-| 6 | Compared driver blob IDs, checked for local file changes,
-inspected targeted history, checked candidate ancestry, and dry-ran the
-upstream patch. The file matched the upstream preimage and the dry run
-passed. |
-| 7 | Read driver and PHY library maintainer entries and the latest 20
-path-limited subsystem commits. |
-| 8 | Checked Kconfig, Makefile selection, the rtnetlink privilege
-check, and the reported hardware result. I did not independently build
-the kernel or repeat the physical link test. |
-| 9 | Read the local stable rules and ran `checkpatch.pl` on the commit.
-It reported zero errors and zero warnings. The verdict relies on the
-verified code, hardware documentation, and reported test. |
+## Phase 7: Subsystem
+
+Bluetooth driver for very common laptop Wi-Fi/BT combo chips. Importance
+is IMPORTANT. The driver is actively maintained, with many recent btmtk
+fixes in 7.3.y.
+
+## Phase 8: Impact and risk
+
+- **Who is affected:** users of MediaTek MT79xx Bluetooth (USB and
+  SDIO), common in current laptops (Lenovo Legion and others).
+- **Trigger:** firmware-initiated during normal use; frequency varies by
+  firmware and conditions.
+- **Failure mode:** a spurious error-level dmesg line, plus lost diag
+  data for btmon. Severity LOW-MEDIUM: no crash and no corruption, but
+  widely reported and it misleads debugging.
+- **Risk:** extremely low. One `case` label is added, behaviour is
+  identical to the existing debug handles, and the rest is a comment.
+
+## Phase 9: Synthesis
+
+**For:**
+- Many user reports of the spurious error on popular hardware.
+- Quirk-like hardware handling with a one-line functional change.
+- Tested by the vendor on MT7922.
+- Clean apply; siblings from the same series are already in 7.3.y.
+- It also makes the firmware debug data visible to btmon again.
+
+**Against:**
+- Cosmetic in effect: the packet was dropped either way.
+- No stable nomination from the author or maintainer.
+- The comparable Qualcomm fix was not taken into stable.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (vendor-verified, mirrors the
+   existing cases).
+2. Fixes a real bug that bothers people: PASS (multiple bugzilla
+   reports).
+3. Important issue: FAIL in the strict sense. It's log noise and lost
+   diagnostics, not a crash.
+4. Small and contained: PASS (2 functional lines).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
+
+**Exception category:** close to a hardware quirk (a vendor-reserved
+handle filtered for one chip family).
+
+**Decision:** borderline. The near-zero risk, the many real user reports
+on common hardware, and the quirk-like nature outweigh the low severity.
+
+## Verification
+
+- [Phase 1] Read the upstream commit 13095bb5ce1f3 message: no Fixes,
+  Reported-by or stable tags.
+- [Phase 2] Diff read: one `case 0x2efd:` in each driver, plus a
+  comment.
+- [Phase 3] `git blame`: the switch statements come from 6dc22ab9f085a
+  and db57b625912ab, both in the tree.
+- [Phase 3] `git log` on both files: sibling patches 78b6abd6c7a75 and
+  8879e3e0a84a8 are already in 7.3.6.
+- [Phase 3] `git describe --contains`: first upstream release is
+  v7.4-rc1.
+- [Phase 3] `git apply --check` on v7.3.6: clean.
+- [Phase 4] `b4 dig -a`: v1 (08-26), v1 1/3 (09-11), v2 1/3 (09-14,
+  applied); v2 changes only the comment.
+- [Phase 4] v1 and v2 thread mboxes: only CI bot replies, no NAKs;
+  patchwork bot confirms the bluetooth-next apply; cover letter says the
+  three patches are independent.
+- [Phase 4] `lei` search found reports of "handle 3837" in bugzilla
+  80791, 220564, 221706/221707 and 222151 and in an MT7925 HFP report.
+- [Phase 5] `hci_acldata_packet` (hci_core.c:3843) and
+  `l2cap_recv_acldata` (l2cap_core.c:7985) confirmed: an unknown handle
+  means free plus `bt_dev_err`.
+- [Phase 5] `hci_recv_diag` and `hci_rx_work` confirmed: copy to
+  monitor, then free.
+- [Phase 5] `btmtk_usb_recv_acl` is wired only for MTK devices
+  (btusb_main.c:4393).
+- [Phase 5] Qualcomm precedent 0b00bee940cb1 is not present in the
+  stable 6.18.y, 6.12.y, 6.6.y or 6.1.y branches.
+- [Phase 6] `git describe HEAD` gives v7.3.6; the code without 0x2efd is
+  present at btmtk.c:1063 and btmtksdio.c:472.
+- UNVERIFIED: exact frequency of the event on any given firmware
+  version. It's based only on user reports, which range from several per
+  minute to roughly every 10 minutes.
+- UNVERIFIED: the "sound interruption" in bugzilla 220564 is not caused
+  by this. One reporter fixed it with a speaker factory reset, and the
+  bugzilla 222151 reporter found the message doesn't correlate with
+  their failures, so the fix is not claimed to fix audio.
 
 **YES**
 
- drivers/net/phy/mxl-gpy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/bluetooth/btmtk.c     | 8 ++++++++
+ drivers/bluetooth/btmtksdio.c | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/drivers/net/phy/mxl-gpy.c b/drivers/net/phy/mxl-gpy.c
-index 0da2d4e9d8548..089a1a9e5bc61 100644
---- a/drivers/net/phy/mxl-gpy.c
-+++ b/drivers/net/phy/mxl-gpy.c
-@@ -1405,7 +1405,7 @@ static struct phy_driver gpy_drivers[] = {
- 		PHY_ID_MATCH_MODEL(PHY_ID_MXL86211C),
- 		.name		= "Maxlinear Ethernet MxL86211C",
- 		.get_features	= genphy_c45_pma_read_abilities,
--		.config_init	= gpy_config_init,
-+		.config_init	= gpy21x_config_init,
- 		.probe		= gpy_probe,
- 		.inband_caps	= gpy_inband_caps,
- 		.config_inband	= gpy_config_inband,
+diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
+index ed53e1d8902ca..3ea0d1ef90168 100644
+--- a/drivers/bluetooth/btmtk.c
++++ b/drivers/bluetooth/btmtk.c
+@@ -1061,6 +1061,13 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btmtk_data *data = hci_get_priv(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 
++	/* The handles below are vendor-reserved values MTK firmware uses to
++	 * tag out-of-band debug/dump data on the ACL channel rather than a
++	 * real connection. Each is always sent as a single, complete
++	 * ACL_START packet, so unlike genuine connection data they never
++	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
++	 * continuation, 0x1efd).
++	 */
+ 	switch (handle) {
+ 	case 0xfc6f:		/* Firmware dump from device */
+ 		/* When the firmware hangs, the device can no longer
+@@ -1082,6 +1089,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 		fallthrough;
+ 	case 0x05ff:		/* Firmware debug logging 1 */
+ 	case 0x05fe:		/* Firmware debug logging 2 */
++	case 0x2efd:		/* Firmware debug event */
+ 		return hci_recv_diag(hdev, skb);
+ 	}
+ 
+diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
+index 4d996d18652c0..f7bdaebf660d1 100644
+--- a/drivers/bluetooth/btmtksdio.c
++++ b/drivers/bluetooth/btmtksdio.c
+@@ -469,6 +469,13 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 
++	/* The handles below are vendor-reserved values MTK firmware uses to
++	 * tag out-of-band debug/dump data on the ACL channel rather than a
++	 * real connection. Each is always sent as a single, complete
++	 * ACL_START packet, so unlike genuine connection data they never
++	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
++	 * continuation, 0x1efd).
++	 */
+ 	switch (handle) {
+ 	case 0xfc6f:
+ 		/* Firmware dump from device: when the firmware hangs, the
+@@ -478,6 +485,7 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 		fallthrough;
+ 	case 0x05ff:
+ 	case 0x05fe:
++	case 0x2efd:		/* Firmware debug event */
+ 		/* Firmware debug logging */
+ 		return hci_recv_diag(hdev, skb);
+ 	}
 -- 
 2.53.0
 
