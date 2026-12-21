@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874946;
-	b=qpbKnwQ78tdWx1MvhcXY6PbC8cP2aD2u7KWj/DmAtptc8H6IVPYMZQ567qb2gGQicMlO
-	 8qSJsuzPwPR2B1m4Ts7tyx3jyFavPHHYpr9EFO0qzErCjrDwF/7GYjmN8DgD2Sv6wM/qF
-	 bSCPoz4Ql9se5tVWICkSnSNosqg0zLU2ooNahvgDXnfPJqh/qYqQqZG449o5NvUJiKEyZ
-	 c6Q76H76zV54d1O8eFzQviPX8Ow1ECwCGvygrGoxTqJM94qKOT6c0O2832rX0uH/NGLDG
-	 e4EpmjU50A2YFsNtXmVlLCbzZq6N6hj8LvIsJvJdsFTYgc2MLfzYgZWDEo0odFSIHnA==
+	t=1797874949;
+	b=VgrHyQWGfRREjSLobWG1d+TUagA3hpogqbuCdMeyHkWLDdURhFQO/Y4snDO/bjFZ8Ai5
+	 WYkLgsqoV7j9AHhiPgkQ1cnH+TUq9Fb//jyAXHulWKNx6UvqMWl2rnGW3j31hL3ck5rad
+	 TvDJwA5vplpQtJ06KCKjnadUVJMNmKwXwYNWeqdMaN8o6+kJJMEAhkDiJW7JuIu7Rxd0T
+	 jjBFrmxpaulgGFNuKCagMH0/j8b4jF9jPhZUPaleeFdFup6IFgh8D/sqKVprzCS+Fh8Bl
+	 Omr98t1Jsgil7Sn4PNEfxvHiF9rIEzaVfUrD3sjBeYMGOMUwH50Remc4mrm6TfSDgtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874949;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
-	b=mG9fUBg8c6vw6KPwvO6znWIa0ptD9i0t8KG+lpOIJWHzKBzbRZcXXHGRL3Csx6xM6XYU
-	 +L9AUtMQVC9HI7rvo/tDHp8yCs4fhUEt7Lth94vxViD0h3eSh0+Wr09SuAt5OK4KyBwy2
-	 mrDfEL4BFVIgdMdU0m+on4GfjIDp3fVm0riYfNPE9WB5f/AOVR/0I7pc+LhC+915ys7QY
-	 /E643tuv6/1VVn+Rcj7+iQSGD0kyESO50XInPSRFhiEnMsf/J4WwqfznhbOt5BVLryd2r
-	 91tzcnh580eb/GXeBqdHZHxqTTVjmiVmip0Pc4R2+ic2n0ygXz9x9ylaMAG8qu+eQfw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
+	b=bJJWWWDpi85T7+kqUE2PcMRFgOHVCqrUlYe92AgZqhUGntjNuA6o+kL/MHpugZkT78fD
+	 k0SXzLWkDp9mJF15hnIFkGuK3xx1K5A4eCk1KuQ+c2KDh6OUn+ESpcn3ngzrtHCqLTBXt
+	 bHqt5YnWIYOmC3OjCPh0t8WNcjRttVVw3btO9fFg1sH9SeeoNLRRrvy5uTCe6+SwNLKAk
+	 9fxfO7VtwqqnKMQtAE3evjwhaaCVge/LSv2UwnliNbX4Co3pUGbSILlu7JCrJYsmBHtrr
+	 SVsTfSqdZpMaybsDnwTjyI6orKMvU7tFBaqyZWRpoyc8w0brR1lL8tkiSOlh+n8tXgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SRURZbe/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D863F6085E15;
-	Mon, 21 Dec 2026 17:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E666166480;
+	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4E91F000D9;
-	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRURZbe/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B32F1F000DE;
+	Mon, 21 Dec 2026 17:42:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874946;
-	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
+	s=k20260515; t=1797874949;
+	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K7PIvg1NSwP0jQd6sjBxe2Dy5pKEHKFZEjOa/VySw+BEHmr6QbLnN23BqdJe1Ldor
-	 ZXsrvLAd/wMhOHIVatLN3bTHbzeh9m9AKpv1lwBxfjPtWTzMqVhsWL6o7SfX5GIGn3
-	 +Q16zw+Z5uOWlrPJSJMCZPiOFMvn45R5+igHoWP/rnBY338u53skOi49CtX5vW4Epa
-	 /C12GOnRtGA8L43X74yS4d4cMfpbhnvR4Ptd/Qymjt/kF1M13V6W6N15BGe9rzamNG
-	 fMAAcvaEnvebgVyzkT00DOd3p3KO6GapvAMMrXVDe7iUheMSNckp/QxnoKa6timP6T
-	 oJgVGsMrDMznQ==
+	b=SRURZbe/LwvycB0Gj3tdBofm1nOpfEDIm8/7xZM6ErMrQpT9CNkCi9Xs01spbPn1w
+	 uEqE/Te+ni05Pcdt31dt+RtpwWYR1EXhS7M78vgtVKMPSAfcI5aYAVB9GpeFuTg5rW
+	 v5OfuWjJuh8cXns85E2+ybBLyvbm1uTG2mDnlguVag0JjG1p82Y9chGK7BEQwdLd2k
+	 5TcBaU6d7ykENToEo4oc7IaRMbE7pS05C+yspXKxMyJs4AqUi3gaYXV6rNkgOHLD6g
+	 6nqUs+9cL4uKBofNfkWrNC7rEX7Gd6zazxXpNK+Tob9iumazS4ax18WNVT0ss+8vAL
+	 28VaLMG21SIzw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>,
-	kvm@vger.kernel.org,
-	intel-xe@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
+Cc: Chi Zhiling <chizhiling@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	alex.williamson@redhat.com
-Subject: [PATCH AUTOSEL 7.3] vfio/xe: Add CRI and NVL device IDs
-Date: Mon, 21 Dec 2026 12:04:28 -0500
-Message-ID: <20261221171316.1184659-953-sashal@kernel.org>
+	sj1557.seo@samsung.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] exfat: clear the volume dirty flag only when remounting read-only
+Date: Mon, 21 Dec 2026 12:04:30 -0500
+Message-ID: <20261221171316.1184659-955-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,210 +64,269 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+From: Chi Zhiling <chizhiling@kylinos.cn>
 
-[ Upstream commit 60519dd563d91369bfae59f37895459a542eff66 ]
+[ Upstream commit 7d390ca06fe71b6959c8c983a9e43230220029e4 ]
 
-Crescent Island (CRI), Nova Lake-S (NVL-S) and Nova Lake-P (NVL-P)
-support SR-IOV in the Xe driver. Add their PCI IDs to the xe-vfio-pci
-device table, so that the generated vfio_pci module aliases allow
-userspace to select this variant driver for their VFs.
+exfat_reconfigure() does not hold s_lock while calling
+sync_filesystem(). Therefore, the filesystem can become dirty again
+between the sync and clearing the volume dirty flag, leaving a dirty
+filesystem with a clean volume flag.
 
-Also reordered the table entries.
+Holding s_lock across sync_filesystem() is not an option because it can
+lead to a deadlock: writeback takes s_lock in exfat_write_inode().
+Instead, clear the volume dirty flag only when remounting the filesystem
+read-only, where no writer can modify the filesystem after the sync.
 
-Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-Cc: Michał Winiarski <michal.winiarski@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Yishai Hadas <yishaih@nvidia.com>
-Cc: Shameer Kolothum <skolothumtho@nvidia.com>
-Cc: Kevin Tian <kevin.tian@intel.com>
-Cc: Alex Williamson <alex@shazbot.org>
-Cc: kvm@vger.kernel.org
-Cc: intel-xe@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Reviewed-by: Michał Winiarski <michal.winiarski@intel.com>
-Link: https://lore.kernel.org/r/20261014131849.157593-2-satyanarayana.k.v.p@intel.com
-Signed-off-by: Alex Williamson <alex@shazbot.org>
+For a normal read-only remount, reconfigure_super() calls
+sb_prepare_remount_readonly() before ->reconfigure(), which returns
+-EBUSY if any writer is still active. Afterwards
+sb_start_ro_state_change() sets sb->s_readonly_remount, so
+mnt_get_write_access() fails with -EROFS and no new writer can start
+until the reconfiguration finishes. Therefore no writer can race with
+the sync and the clearing.
+
+Forced remounts are different: with SB_FORCE, reconfigure_super() skips
+sb_prepare_remount_readonly(), so the writers active at that moment are
+not blocked and can still dirty the filesystem after the sync. Do not
+clear the volume dirty flag in this case.
+
+Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES for 7.3.6.** This is a device-ID-only patch to a
-driver that already exists here, and the xe PF driver in this tree
-already marks all three platforms SR-IOV capable. Nothing else is needed
-for it to apply and build.
+I recommend backporting this to 7.3.6. The patch applies cleanly, needs
+nothing else, and fixes a real (if narrow) race that can leave an exFAT
+volume inconsistent on disk while its dirty flag says it is clean.
 
 ## Phase 1: Commit message
-- **1.1** Record: [vfio/xe] [add] adds the Crescent Island (CRI), Nova
-  Lake-S (NVL-S) and Nova Lake-P (NVL-P) PCI IDs to the xe-vfio-pci
-  variant driver table.
-- **1.2** Record: tags are SoB from Satyanarayana K V P (Intel) and from
-  Alex Williamson, the VFIO maintainer. Reviewed-by is Michał Winiarski,
-  who wrote xe-vfio-pci. The Link: points at the lore submission. There
-  are Cc's to the NVIDIA and Intel VFIO people, kvm and intel-xe. No
-  Reported-by, Tested-by, Fixes or stable tag.
-- **1.3** Record: these platforms already support SR-IOV in xe, but
-  their VFs don't get the vfio_pci aliases. So userspace that picks a
-  variant driver by modalias (libvirt managed hostdev, for example)
-  can't select xe-vfio-pci for them. The fallback is plain vfio-pci,
-  which has no VF live migration and no PF notification on VF reset. The
-  table was also reordered.
-- **1.4** Record: not a hidden bug fix. It is the standard "new device
-  IDs for an existing driver" case.
+
+- **Step 1.1, subject.** Record: `exfat:` subsystem, verb "clear … only
+  when", meaning a narrowing condition. The intent is to stop clearing
+  the on-disk VolumeDirty flag in cases where writers can still change
+  the filesystem.
+- **Step 1.2, tags.** Record: Signed-off-by Chi Zhiling (author) and
+  Namjae Jeon (exfat maintainer, who applied it). There are no Fixes:,
+  Reported-by:, Tested-by: or Link: tags.
+- **Step 1.3, body.** Record: `exfat_reconfigure()` calls
+  `sync_filesystem()` without holding `s_lock` and then clears the
+  volume dirty flag. A writer running concurrently can dirty the
+  filesystem between the sync and the clear, so a dirty filesystem ends
+  up with a clean flag. Holding `s_lock` across the sync would deadlock,
+  because `exfat_write_inode()` takes `s_lock`. The fix clears the flag
+  only on a non-forced RW→RO remount, which is the one case where the
+  VFS guarantees no writers.
+- **Step 1.4, hidden fix?** Record: not hidden. It openly fixes a race
+  that defeats crash-consistency detection.
 
 ## Phase 2: Diff
-- **2.1** Record: one file, `drivers/vfio/pci/xe/main.c`, +4/-1. Only
-  the `xe_vfio_pci_table[]` initializer changes. Surgical.
-- **2.2** Record: before, the table held PTL, WCL and BMG. After, it
-  holds BMG, CRI, NVLS, NVLP, PTL and WCL. BMG only moved. The only
-  effect is new module aliases and new driver_override matches.
-- **2.3** Record: category (h), hardware enablement through a device ID
-  table.
-- **2.4** Record: obviously correct, since all it does is expand macros
-  that already exist. The new IDs can't affect any other device, so
-  regression risk is close to zero.
+
+- **Step 2.1, inventory.** Record: one file (`fs/exfat/super.c`), one
+  function (`exfat_reconfigure()`), +7/−3 lines.
+- **Step 2.2, flow.** Record:
+  - Before: every remount cleared the flag (RW→RW, RO→RO, RO→RW, forced
+    RO).
+  - After: only a remount where `(sb_flags & (SB_FORCE|SB_RDONLY)) ==
+    SB_RDONLY && !sb_rdonly(sb)` clears it, i.e. a normal RW→RO
+    transition.
+- **Step 2.3, bug category.** Record: a race condition and logic error
+  around the on-disk VolumeDirty flag. After a crash, the inconsistency
+  is not detected, so neither fsck.exfat nor Windows chkdsk gets
+  triggered.
+- **Step 2.4, quality.** Record: obviously correct. It only removes a
+  clear in unsafe cases, so the flag stays set longer, which is the
+  conservative direction. It adds no locking and no new paths. One edge
+  case: if the RO remount later fails with `-EINVAL`, the flag has
+  already been cleared. The old code had the same behaviour, and since
+  writers are blocked during this window, the next write re-sets the
+  flag.
 
 ## Phase 3: Git history
-- **3.1** Record: the table came from 1f5556ec8b9ef ("vfio/xe: Add
-  device specific vfio_pci driver variant…", merged through drm-
-  next-2025-12-05). Its pre-image (PTL/WCL/BMG) is byte-identical in
-  this tree. `has_sriov` was enabled for CRI in 5e0de2dfbc1bd (drm-
-  next-2025-12-03) and for NVL-S/NVL-P in 86ebfbf1fb152 ("drm/xe/sriov:
-  Mark NVL as SR-IOV capable", next-20260519). Both are present in
+
+- **Step 3.1, blame.** Record: the clear-in-reconfigure came from
+  46a557694b464, "exfat: do not clear volume dirty flag during sync"
+  (v6.16-rc1). That commit moved the clear from `->sync_fs` to
+  `put_super` and reconfigure so the flag would only be cleared when no
+  writer could race. The reconfigure placement left this race behind.
+  `s_lock` wrapping was added by e6fd5d3a43170 (v6.18). Both are in
   7.3.6.
-- **3.2** Record: no Fixes: tag. Not applicable.
-- **3.3** Record: standalone, single patch (`[PATCH]`, not part of a
-  series). The only post-v7.3 change in this tree under
-  `drivers/vfio/pci/xe/` is 210156f67547a, which is unrelated.
-- **3.4** Record: the author is an Intel xe SR-IOV contributor. The
-  reviewer is the driver's author, and the maintainer applied it.
-- **3.5** Record: there are no dependencies. `INTEL_CRI_IDS`,
-  `INTEL_NVLS_IDS` and `INTEL_NVLP_IDS` exist in
-  `include/drm/intel/pciids.h:891-918`. `git apply --check` succeeds
-  with offset -1.
+- **Step 3.2, Fixes: tag.** Record: none. The effective origin is
+  46a557694b464, which is present here, and its backport (c53dc6f8e6ae8)
+  exists on an older stable branch.
+- **Step 3.3, related commits.** Record: the upstream commit is
+  7d390ca06fe71 (merged for v7.4). The later commit d090f9f99a737
+  (percent_in_use) is a separate feature and not required. This is a
+  standalone single patch with no follow-up fixes referencing it.
+- **Step 3.4, author.** Record: Chi Zhiling is a regular contributor.
+  The patch went in via maintainer Namjae Jeon.
+- **Step 3.5, dependencies.** Record: none. All the symbols it uses
+  (`SB_FORCE`, `sb_rdonly`, `sbi->s_lock`) exist in this tree.
 
 ## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` by subject found no local commit, because the
-  patch isn't in local master. I fetched the thread by message-id with
-  `lei`. Alex replied "LGTM. Michał?", then Michał gave his Reviewed-by,
-  then Alex wrote "Applied to vfio next branch for v7.4." There was one
-  revision and no objections.
-- **4.2** Record: the VFIO maintainer and the xe-vfio-pci author both
-  reviewed it. kvm and intel-xe were Cc'd. Intel CI (BAT, FULL, KUnit)
-  reported success.
-- **4.3** Record: no bug report. This is enablement.
-- **4.4** Record: standalone patch.
-- **4.5** Record: there was no stable discussion in the thread.
+
+- **Step 4.1, discussion.** Record: `b4 dig -a` found two versions. In
+  v1 (2026-09-03) the maintainer asked for an added `!sb_rdonly(sb)`
+  check to skip RO→RO. v2 (2026-09-04) added it, and the maintainer
+  replied "Applied it to #dev." There were no NAKs and no stable
+  nomination.
+- **Step 4.2, reviewers.** Record: the exfat maintainers (Namjae Jeon,
+  Sungjong Seo) and Yuezhang Mo (author of the predecessor) were all on
+  Cc.
+- **Steps 4.3–4.5.** Record: there is no bug report (the race was found
+  by code analysis), the patch is single, not part of a series, and I
+  found no stable-specific discussion.
 
 ## Phase 5: Code semantics
-- **5.1** Record: no functions change. Only data changes.
-- **5.2–5.4** Record: the table only matters to PCI matching and
-  modalias generation. The VF probe path is `xe_vfio_pci_init_dev()` →
-  `xe_vfio_pci_vf_init()`, which needs `xe_sriov_vfio_get_pf()`. VFs can
-  only exist when the PF is bound to xe, so this can't put a device into
-  a broken state. Migration is offered only when
-  `xe_sriov_pf_migration_supported()` says so, and that check is generic
-  (memirq), not tied to a platform list.
-- **5.5** Record: in this tree the xe PF table (`xe_pci.c:532-537`)
-  already lists all six platform families. This patch brings the vfio
-  table in line with it.
+
+- **Step 5.1, functions modified.** Record: `exfat_reconfigure()` only.
+- **Step 5.2, callers.** Record: `exfat_reconfigure()` is
+  `->reconfigure`, called from `reconfigure_super()` on `mount -o
+  remount`, fsconfig reconfigure, and emergency remount (sysrq-u,
+  `SB_RDONLY|SB_FORCE`).
+- **Step 5.3, callees.** Record: `sync_filesystem()` and
+  `exfat_clear_volume_dirty()`, which calls `exfat_set_vol_flags()` and
+  does a FUA write of the boot sector.
+- **Step 5.4, reachability.** Record: I checked the claims in the commit
+  message against `fs/super.c:1080-1094` in this tree. A non-forced
+  remount_ro calls `sb_prepare_remount_readonly()`. A forced one only
+  calls `sb_start_ro_state_change()`, so writers already in progress
+  keep running. `exfat_write_inode()` takes `s_lock` (inode.c:120),
+  which confirms the deadlock argument.
+- **Step 5.5, similar patterns.** Record: before the fix, both RW→RW
+  remounts racing with writes and emergency remounts could produce
+  "dirty FS, clean flag". The emergency case is exactly the sysrq-u-
+  then-reboot scenario where the flag matters most.
 
 ## Phase 6: This tree
-- **6.1** Record: the tree is v7.3.6. The variant driver, the ID macros
-  and SR-IOV support for all three platforms are all present.
-- **6.2** Record: the patch applies cleanly (offset -1).
-- **6.3** Record: no earlier version of this change is present.
+
+- **Step 6.1, code present?** Record: the tree is v7.3.6, and the buggy
+  code is at `fs/exfat/super.c:777-780`. It has been there since v6.16.
+- **Step 6.2, apply.** Record: the file's blob in HEAD is
+  `a9ea36ba26938`, identical to the patch's pre-image index. `git apply
+  --check` passes cleanly.
+- **Step 6.3, existing fixes.** Record: no other fix for this race is in
+  the tree.
 
 ## Phase 7: Subsystem
-- **7.1** Record: VFIO PCI variant driver for Intel GPUs. Peripheral: it
-  only matters for Intel GPU SR-IOV virtualization.
-- **7.2** Record: active driver, with several fixes since it was added.
+
+- **Step 7.1, criticality.** Record: `fs/exfat` is IMPORTANT. It is the
+  default filesystem on SDXC cards and USB sticks, and is shared with
+  Windows and macOS.
+- **Step 7.2, activity.** Record: active development, with a steady flow
+  of exfat fixes in v7.4.
 
 ## Phase 8: Impact and risk
-- **8.1** Record: affects users of CRI, NVL-S or NVL-P who assign SR-IOV
-  VFs to VMs.
-- **8.2** Record: without the patch, these VFs fall back to generic
-  vfio-pci and lose migration support. CRI and NVL-P still need
-  `force_probe` for the PF in this tree, so in practice the main
-  beneficiary is NVL-S.
-- **8.3** Record: missing functionality, not a crash. Severity is
-  moderate for the affected users.
-- **8.4** Record: benefit is hardware enablement. Risk is very low (4
-  table lines, no logic change).
+
+- **Step 8.1, affected users.** Record: exfat users who remount, either
+  RW→RW option changes or emergency remount.
+- **Step 8.2, trigger.** Record: a remount concurrent with metadata
+  writes, followed by power loss or crash before the flag is set again.
+  Emergency remount followed by reboot hits it more directly. The
+  trigger is timing-dependent and needs root for the remount.
+- **Step 8.3, severity.** Record: MEDIUM. Nothing crashes, but an
+  inconsistent volume (for example a FAT chain that doesn't match the
+  file size, the case 46a557694b464 describes) is marked clean. Repair
+  is then skipped, and continued use can turn it into real data
+  corruption.
+- **Step 8.4, risk-benefit.** Record: very low risk. Seven lines, and
+  the only change is that the dirty flag stays set in more cases;
+  regular RW→RO remount and unmount still clear it. The benefit is
+  moderate: it restores the crash-consistency guarantee the earlier,
+  already-backported fix was meant to provide.
 
 ## Phase 9: Synthesis
-- **9.1** Evidence for: a pure device-ID addition to an existing driver.
-  The PF side already supports these platforms here, the patch applies
-  cleanly, and it was reviewed by the maintainer and the driver author.
-  Evidence against: it is not a bug fix, the platforms are new, and two
-  of them are still force-probe only. Unresolved: whether real users on
-  7.3.y will run these platforms under VFIO.
-- **9.2** Stable rules:
-  1. Obviously correct and tested: PASS (trivial, Intel CI green).
-  2. Fixes a real issue: PASS under the device-ID exception.
-  3. Important issue: FAIL as a bug, but the exception covers it.
-  4. Small: PASS (+4/-1).
-  5. No new features or APIs: PASS (new IDs only).
-  6. Applies to this tree: PASS.
-- **9.3** Record: exception category is "new device IDs for an existing
-  driver".
-- **9.4** Decision: YES.
+
+- **Step 9.1, evidence.**
+  - For: a real race confirmed against VFS code in this tree; the patch
+    completes the logic of 46a557694b464, which is in this tree and was
+    backported to an older stable branch; it is tiny, maintainer-
+    applied, and reviewed over two versions; it applies cleanly with no
+    dependencies.
+  - Against: there is no user report, the impact is integrity-detection
+    rather than a direct crash, and the trigger needs a remount at the
+    wrong moment.
+  - Unresolved: no runtime testing evidence was posted.
+- **Step 9.2, stable rules.**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (race verified in code).
+  3. Important: PASS, marginally (it hides on-disk inconsistency after a
+     crash).
+  4. Small: PASS (+7/−3).
+  5. No new features or APIs: PASS.
+  6. Applies here: PASS (clean).
+- **Step 9.3, exceptions.** Record: none apply.
+- **Step 9.4, decision.** YES. It is a low-risk, correct-by-construction
+  fix to filesystem integrity signalling in a commonly used removable-
+  media filesystem.
 
 ## Verification
-- [Phase 1] Parsed the tags: Reviewed-by from Michał Winiarski, SoB from
-  Alex Williamson, Link: to lore. No Fixes, Reported-by or stable tag.
-- [Phase 2] Diff touches only `xe_vfio_pci_table[]` (+4/-1).
-- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on `xe_pci.c`
-  puts SR-IOV for CRI at 5e0de2dfbc1bd and for NVL at 86ebfbf1fb152,
-  both in this tree. The variant driver is 1f5556ec8b9ef, with the same
-  PTL/WCL/BMG table.
-- [Phase 3] `grep pciids.h`: all three new ID macros exist (lines 891,
-  901, 909).
-- [Phase 4] Read the thread via `lei q
-  m:20261014131849.157593-2-satyanarayana.k.v.p@intel.com`: Alex LGTM,
-  Michał R-b, "Applied to vfio next branch for v7.4", no objections, CI
-  success.
-- [Phase 4] `b4 dig -c <subject>` failed because the commit isn't in
-  local master. I used the lei lookup above instead.
-- [Phase 5] Read `xe_vfio_pci_vf_init()` and
-  `xe_sriov_pf_migration_supported()`: the probe needs an xe-bound PF,
-  and migration support has no platform list.
-- [Phase 6] `git apply --check` on the hunk: applies with offset -1.
-- [Phase 8] `nvlp_desc` and `cri_desc` have `require_force_probe = true`
-  in this tree. `nvls_desc` has no such line.
-- UNVERIFIED: how many 7.3.y users actually deploy these platforms with
-  VF passthrough.
+
+- [Phase 1] Read the full upstream commit 7d390ca06fe71 on
+  origin/master; the tags are only two SoBs.
+- [Phase 2] Read the diff: one hunk in `exfat_reconfigure()`, +7/−3.
+- [Phase 3] `git blame`: lines 777-780 come from 46a557694b464 (in
+  v6.16-rc1 per `git describe --contains`) and e6fd5d3a43170 (lock
+  wrapping).
+- [Phase 3] `git show 46a557694b464`: confirmed it introduced the clear
+  in reconfigure and the clear in `put_super`.
+- [Phase 3] `git log HEAD..origin/master -- fs/exfat/`: no follow-up fix
+  references 7d390ca06fe71.
+- [Phase 3] Found c53dc6f8e6ae8 ("exfat: do not clear volume dirty flag
+  during sync") on an older stable branch, so the predecessor was
+  backported.
+- [Phase 4] `b4 dig -a`: v1 20260903092623.301981-1 and v2
+  20260904032641.435958-1. Fetched both threads with `lei q`: the
+  maintainer asked for the `!sb_rdonly` check, v2 added it, and the
+  maintainer applied v2. No NAKs.
+- [Phase 5] `fs/super.c:1036-1140` (this tree): SB_FORCE skips
+  `sb_prepare_remount_readonly()`; emergency remount passes
+  `SB_RDONLY|SB_FORCE`.
+- [Phase 5] `fs/exfat/inode.c:113-125`: `exfat_write_inode()` takes
+  `s_lock`, confirming the deadlock argument.
+- [Phase 5] `exfat_set_vol_flags()` (super.c:72-100): writes the boot
+  sector with FUA unless the sb is read-only, and subsequent writes call
+  `exfat_set_volume_dirty()` again.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The HEAD blob is
+  a9ea36ba26938, matching the patch's pre-image, and `git apply --check`
+  succeeds.
+- UNVERIFIED: no runtime reproduction of the race was found or
+  performed.
 
 **YES**
 
- drivers/vfio/pci/xe/main.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/exfat/super.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
-index fa6a29d8dfd2c..7dab3e024aa8a 100644
---- a/drivers/vfio/pci/xe/main.c
-+++ b/drivers/vfio/pci/xe/main.c
-@@ -577,9 +577,12 @@ static void xe_vfio_pci_remove(struct pci_dev *pdev)
- }
+diff --git a/fs/exfat/super.c b/fs/exfat/super.c
+index a9ea36ba26938..84f599b37a45f 100644
+--- a/fs/exfat/super.c
++++ b/fs/exfat/super.c
+@@ -775,9 +775,13 @@ static int exfat_reconfigure(struct fs_context *fc)
+ 	fc->sb_flags |= SB_NODIRATIME;
  
- static const struct pci_device_id xe_vfio_pci_table[] = {
-+	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
-+	INTEL_CRI_IDS(INTEL_PCI_VFIO_DEVICE),
-+	INTEL_NVLS_IDS(INTEL_PCI_VFIO_DEVICE),
-+	INTEL_NVLP_IDS(INTEL_PCI_VFIO_DEVICE),
- 	INTEL_PTL_IDS(INTEL_PCI_VFIO_DEVICE),
- 	INTEL_WCL_IDS(INTEL_PCI_VFIO_DEVICE),
--	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
- 	{}
- };
- MODULE_DEVICE_TABLE(pci, xe_vfio_pci_table);
+ 	sync_filesystem(sb);
+-	mutex_lock(&sbi->s_lock);
+-	exfat_clear_volume_dirty(sb);
+-	mutex_unlock(&sbi->s_lock);
++
++	if ((fc->sb_flags & (SB_FORCE | SB_RDONLY)) == SB_RDONLY &&
++	    !sb_rdonly(sb)) {
++		mutex_lock(&sbi->s_lock);
++		exfat_clear_volume_dirty(sb);
++		mutex_unlock(&sbi->s_lock);
++	}
+ 
+ 	if (new_opts->allow_utime == (unsigned short)-1)
+ 		new_opts->allow_utime = ~new_opts->fs_dmask & 0022;
 -- 
 2.53.0
 
