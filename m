@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874417;
-	b=ChBy1KLxCjPMtUqIi1Ggdh9hkoT9hcezbvhVNRLp2mGyXOAo4O8YjG405MNrHpiUs3BP
-	 K7VJEXf1EZqmiIw3AO9nHu7y1baHGLyQdCXhkNw+xT+N/E7Z7XbB/irT1sou1I4tT+3hE
-	 FFflEdo1lVLsud/2u+aha5wmj7DM2ZqjbjLrq393HJR6VAKGHn5MMGxPP/CrSS2rsv/yz
-	 4euZTdRj1wuqgqwPdQbfFxOaycc58mqyJCuOT42dS8UWn46MlS4EuEn9JdeaQ0Ft4gD6x
-	 oTeYLe/GnAHrv6NS7pvmPd5XpEg4tsJtjeuhz7DEmEXV5fN9aDdgV7MzDNUx80v5pmA==
+	t=1797874414;
+	b=LxFEnKaMS3rmxwvHXhk/DreYGjdYg7zs5JtlAGIiZkLUKEJweNzjEGG/BXsQ9k3BvbSf
+	 7ZPisQDVibW33dhzodypACtCpT1hmMm3dCahd/DH7X+8KqH+ZV5hMgYOVXphysNH8yyj9
+	 043MliOCEHwLxf1ugEt2aZMWKFtrNaFvNhEEXSUZ5RESTZHwDdwaz3ikDfc4zwWKnOrNB
+	 tOfOrz0mSPHWLkv9nzXKANjvCQ14UgoG6r2C52RyxE2IJ1Y6MIgik2B0t+5JjjwrUSAZM
+	 +xTwySXJLhAgu7+H8UMaOIar34r/pIJCzoFrKAHdpYw44qIrw8a0/i/CCvCZgoTi1JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874414;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=95e+w5UUbbov374+8T7Q4/kRPhL9XPNnmUAbp3WfMUo=;
-	b=VA5RY25ZtHOtdWJ9jr403YyCk6/9Wgq0QUD6rJe11wR3Ti37tUViONfpg3M1MYPgqaZg
-	 gI3Hjc9fjuskWRd69bctYg+GshWcA3NThqWg+bWnfdtxB9C8EoWqStDpno+urJRJimkCW
-	 s3uMSRL27kfW9lKwYSIhWoGhlzs5Ag9uOHMLQyER+UiPds3ck7XISZ1sfVRt0jz/YH5Y+
-	 Ee30310bqJsx2pepbVpXmuvKbqWhnFFCuWzlr0eqhaNR3zhf46HpcK8ABn3jjmTfoY9xm
-	 MAPOUXdYxpJa4NMoWN9k2UN+LNB4Z8rW33gxKr9qe7n7SQ5ISvEP8ayZ33OY8MzrK0g==
+	bh=lDJyJOybP5s4jz2HvGAz1BojjLAZyMoRE24Cj6Ra/+s=;
+	b=jfyszo1+A1FdjkYrSYvRhFxAcns9BR7d8Y956IRsQdQ2+qWQ6IG1n42to0F5aHuPHY8g
+	 Qfz8K94vbX+C/q1n3/I2cNijbKDhFGeq2L6eH/Kws0saMRAYcY8rKB5QsKT+POfuWp+oE
+	 ZxCQ1X7JmvrAu03Whj8dsVqQ7hpT/GxtayXl8r3dRksJScUZMGO36zy4mk2OEqah5MXt5
+	 svkTid4QjphON8TmREPlgF2/rmkT2wo+aKJ4iBAGBkTa886wynmHPAW/URNMzhadOX6sh
+	 ph+STqNX0M8iZLyo2S3G8/eBVAcS39bQSgC8Xmm6rQI2nA+UfnQxDn//5/Iykptq5SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaysMkkh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxrBydTh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9726607C8A3;
-	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115A611574C;
+	Mon, 21 Dec 2026 17:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaysMkkh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BF01F000DB;
-	Mon, 21 Dec 2026 17:33:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxrBydTh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BABD21F000D9;
+	Mon, 21 Dec 2026 17:33:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874417;
-	bh=95e+w5UUbbov374+8T7Q4/kRPhL9XPNnmUAbp3WfMUo=;
+	s=k20260515; t=1797874413;
+	bh=lDJyJOybP5s4jz2HvGAz1BojjLAZyMoRE24Cj6Ra/+s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IaysMkkh8qlN85PKze50lwHPK0sMYJDhOxYRL/TFpc6uGQAJEDSxhK/1e0+AmosLF
-	 oIpXqGLZO3ttooTBqTiqGNV03hQqP4TpUbV4AigQygAv2vwV1FJCLbVH2Ub9m/9LiP
-	 rsf5NrQHUuGbh7TaeqR4AOzfongOmg51ugpiuAq0EYf9RL8Xa/Y53QSvs4JNiyJNi5
-	 K7yDCTz0SvZtjCjDYxTPabgBBiBnD6Q5cdI0lrcocLjKCoRBTFKiKkqFfjGn3VDxjT
-	 /NLY/T+e+OUqEeB8g6S5/Ip0n5rwxw93SR1biOtWZx2fGU/ap+CF1C+B4DtZoD60di
-	 vy9+qk86oeECg==
+	b=WxrBydThrEPOuhTJrz0PnwvFRFMxq7lljhSI/dTHF3iCYfc3TB9UDXqjiPdBOoEdI
+	 91k4FRQCdCyPCrDdvCzl3pynzK8iXQp9/VdaLSUE/a48BisI0LCCS6mZnGdO9HBnSO
+	 5jKJRB2ky38m4N4vHzZnRCLf332lddH+/8DR8o7gSiMTZRN/LfOm4kxUuEbVicrOpK
+	 UwRiWfAoSP3FnIwo8IDhLI6JhvmuqKq5iuntjow6Vv+P4q5v2dBxMWQO3LqSjrU02j
+	 E9nJ7I+lUsGPaDXmBJ5O9ymxlUpoymckx27SYRbiitZoDk14vFZvNnIxyqt6QBxKfa
+	 /5zzijtfUoawA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Gourav Kumar <gouravk@qti.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] Bluetooth: hci_qca: Reopen the UART after enabling QCA2066
-Date: Mon, 21 Dec 2026 11:59:25 -0500
-Message-ID: <20261221171316.1184659-650-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soc: qcom: ubwcg: Add Nord UBWC config
+Date: Mon, 21 Dec 2026 11:59:23 -0500
+Message-ID: <20261221171316.1184659-648-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,460 +73,284 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+From: Gourav Kumar <gouravk@qti.qualcomm.com>
 
-[ Upstream commit a57a255ce204b51327ac4e840a7726b0ab9a1942 ]
+[ Upstream commit f9f690d2559df2b33f039e4de3bcd87952fb4a43 ]
 
-QCA2066 does not reopen the UART after the controller is enabled, which
-causes RX/TX out-of-sync errors. The UART has to be reopened once the
-controller is powered on.
+Map qcom,nord to glymur_data in qcom_ubwc_configs[], since Nord shares
+Glymur's UBWC capabilities.
 
-qca_regulator_init() already enables the controller and then reopens the
-UART, but QCA2066 does not go through it. QCA2066 was added with its own
-SoC type and handled in the default case.
-
-Let QCA2066 go through qca_regulator_init() as well, and handle it in the
-other places that check the SoC type in the same way. This also applies
-the baudrate switching, flow control, shutdown and probe handling of
-those chips to QCA2066. btqca.c checks the SoC type in the same way, so
-the firmware version is also shown in the log.
-
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Gourav Kumar <gouravk@qti.qualcomm.com>
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260903014309.314962-1-shengchao.guo@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a57a255ce204` to the checked-out v7.3.6 tree, together with
-its follow-up `45e28b01e4d0`.** This tree recognizes QCA2066, but its
-power-on path can assert `BT_EN` and return without reopening the UART.
-The author reports RX/TX synchronization errors on that hardware. The
-candidate routes QCA2066 through the existing power-on sequence that
-reopens the port. The follow-up handles the case where that reopen
-fails. Both patches applied cleanly in order and the affected driver
-objects compiled. [Local power-on path](/home/sasha/linux-
-cve/drivers/bluetooth/hci_qca.c:1843) · [Upstream series](https://lore.k
-ernel.org/all/20261110092929.234617-1-shuai.zhang@oss.qualcomm.com/)
+I recommend backporting `3ae4bd9cdcd2` to the checked-out **Linux
+v7.3.6** tree under the stable rule for adding a device ID. I cross-
+compiled the driver before and after the patch. The patched object maps
+`qcom,nord` to `glymur_data` and preserves the configuration of all 60
+existing IDs. The limitation is platform coverage. This checkout ships
+no Nord board device tree, and I could not verify a running v7.3.6
+system affected by the omission. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `Bluetooth: hci_qca`. Action `Reopen`. The
-  claimed intent is to synchronize the host UART with QCA2066 after
-  controller power-on.
-- **1.2 Record:** The commit has exactly two trailers, `Signed-off-by:
-  Shuai Zhang <shuai.zhang@oss.qualcomm.com>` and `Signed-off-by: Luiz
-  Augusto von Dentz <luiz.von.dentz@intel.com>`. The reviewer’s
-  suggested `Fixes:` tag appears in the mailing-list discussion.
-- **1.3 Record:** The author reports RX/TX out-of-sync errors and
-  attributes them to QCA2066 taking the default SoC branch. Earlier
-  submissions identify RTS/CTS as the signals involved. The commit gives
-  no affected version, failure rate, crash trace, or reproducer.
-  [Original submission](https://lore.kernel.org/all/20261015092224.26215
-  8-1-shuai.zhang@oss.qualcomm.com/)
-- **1.4 Record:** This is an explicit hardware bug fix. The important
-  operation is the port reopen after enabling the controller. The
-  firmware-version log is a secondary change.
+- **1.1 Record:** The subsystem prefix is `soc: qcom: ubwcg:` and the
+  verb is `Add`. The stated intent is to recognize Qualcomm Nord in the
+  Universal Bandwidth Compression (UBWC) configuration table.
+- **1.2 Record:** The trailers, in order, are `Signed-off-by: Gourav
+  Kumar <gouravk@qti.qualcomm.com>`, `Signed-off-by: Shawn Guo
+  <shengchao.guo@oss.qualcomm.com>`, `Reviewed-by: Abel Vesa
+  <abel.vesa@oss.qualcomm.com>`, `Reviewed-by: Konrad Dybcio
+  <konrad.dybcio@oss.qualcomm.com>`, the `Link` below, and `Signed-off-
+  by: Bjorn Andersson <andersson@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
+  bmission](https://lore.kernel.org/r/20260903014309.314962-1-
+  shengchao.guo@oss.qualcomm.com)
+- **1.3 Record:** The author states that Nord shares Glymur’s UBWC
+  capabilities. The message identifies the missing mapping and gives no
+  affected version, crash, reproducer, or observed user symptom.
+- **1.4 Record:** The subject describes the change directly. Its
+  functional consequence is visible in the getter, which returns
+  `-EINVAL` when it cannot match the machine. [UBWC
+  lookup](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:192)
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-**2.1 Record:** `drivers/bluetooth/hci_qca.c` gains 13 lines and
-`drivers/bluetooth/btqca.c` gains one. All 14 additions select existing
-behavior for `QCA_QCA2066`, across nine functions in one driver family.
-There are no deletions. [Upstream
-diff](https://git.kernel.org/bluetooth/bluetooth-next/c/a57a255ce204)
-
-**2.2 Record:** The following covers each changed branch, including the
-paired setup, flow-control, and probe changes.
-
-| Function | Effect on QCA2066 |
-|---|---|
-| `qca_power_on` | The default path optionally asserts `BT_EN` and waits
-150 ms. The new path calls `qca_regulator_init()`, which handles power,
-pulses `BT_EN` when present, sets the initial speed, and finishes with
-`qca_port_reopen()`. |
-| `qca_set_baudrate` | The settling delay after sending the controller’s
-baud-rate command changes from 300 ms to 1–10 ms. |
-| `qca_check_speeds` | Validation now accepts either configured speed.
-Previously it required both initial and operating speeds. |
-| `qca_set_speed` | Two additions disable hardware flow control and
-deassert RTS around the operating-speed change, then restore both on the
-common exit path, including on error. |
-| `qca_setup` | Two additions move the SoC-version read ahead of the
-operating-speed change and skip the later read. The early branch also
-applies the board-address quirk when indicated and marks the controller
-AOSP-capable when configured. |
-| `qca_uart_setup` | After HCI reset, setup requests and logs the
-firmware build information. A failed query returns an error from this
-function. |
-| `qca_power_off` | On the GPIO-managed path, shutdown deasserts
-`BT_EN`, waits 100 ms, disables managed power resources, and samples
-`SW_CTRL` when available. |
-| `qca_serdev_probe` | Four additions allocate `bt_power`, select the
-power-sequencer or regulator/GPIO path, handle an absent enable GPIO,
-and propagate errors acquiring `SW_CTRL`. The regulator path also
-changes how the optional sleep clock is acquired and enabled. |
-| `qca_serdev_remove` | Removal calls `qca_power_off()` when `vregs_on`
-is set, before unregistering the UART device. |
-
-- **2.3 Record:** The defect is hardware sequencing. `qca_port_reopen()`
-  closes and reopens the serial device and restores flow control. Its
-  existing comment identifies RTS/CTS synchronization as the reason. The
-  probe allocation matters because `qca_regulator_init()` dereferences
-  `bt_power`. [Reopen and regulator helpers](/home/sasha/linux-
-  cve/drivers/bluetooth/hci_qca.c:1748)
-- **2.4 Record:** Reusing the existing sequence is a direct fix. The
-  main regression concern is a failed reopen leaving the port closed
-  while the driver still considers it ready. The companion fixes that.
-  The shorter baud-rate delay, clock handling, and mandatory firmware
-  query also expand what needs hardware validation. [Companion
-  patch](https://git.kernel.org/bluetooth/bluetooth-next/c/45e28b01e4d0)
+- **2.1 Record:** `drivers/soc/qcom/ubwc_config.c` gains one line and
+  loses zero. The sole hunk changes the static `qcom_ubwc_configs[]`
+  table. It modifies no function.
+- **2.2 Record:** Before the patch, a root compatible list containing
+  `qcom,nord` and no other recognized ID misses the table. Afterward,
+  Nord selects the Glymur record and continues through the existing
+  highest-bank-bit handling. [Getter and error paths](/home/sasha/linux-
+  cve/drivers/soc/qcom/ubwc_config.c:180)
+- **2.3 Record:** This is a missing hardware ID. The reused record
+  specifies UBWC 5.0, disables level-2 and level-3 swizzling, and
+  supplies a default highest bank bit of 16. [Glymur
+  configuration](/home/sasha/linux-
+  cve/drivers/soc/qcom/ubwc_config.c:92)
+- **2.4 Record:** The change is surgical. Comparison of the compiled
+  tables confirmed that Nord points to the intended record and every
+  previous ID retains the same target and configuration bytes. Physical
+  Nord testing remains unverified.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the original diff identify `a7f8dedb4be2` as
-  the introduction. It added the QCA2066 enum and DT/ACPI matches while
-  leaving power-on in the default branch. Ancestry places it in v6.7-rc1
-  and v6.7, after v6.6. It is an ancestor of local `HEAD`. Later commit
-  `f29bc37dfc4a` rearranged the chipset definitions.
-- **3.2 Record:** The candidate has no `Fixes:` trailer. Bartosz
-  Golaszewski suggested `a7f8dedb4be2` in review, independently matching
-  the history. Intervening QCA2066 changes cover capabilities, firmware
-  handling, and board ID. The omission remains visible at `HEAD`.
-  [Reviewer’s reply](https://lore.kernel.org/all/au5qgd73yj54e4xvesadrue
-  bszqujclc7ltv4ikrzcbppnbakv@lld7zw5aug3z/)
-- **3.3 Record:** Recent file history includes `4e93c65f8782`, which
-  guards serial writes during power-off, and `bdea21b3be43`, which logs
-  the firmware build version. Neither supplies the missing power-on
-  reopen. The candidate was patch 1 of 2.
-- **3.4 Record:** Shuai Zhang is a recurring contributor to this driver.
-  The path-limited author history includes WCN7850 power control
-  (`7b75867803a8`) and QCA restart handling (`fa21e86caba2`). The local
-  Bluetooth driver maintainers are Marcel Holtmann and Luiz Augusto von
-  Dentz. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:4750)
-- **3.5 Record:** All symbols and helpers required by patch 1 exist
-  locally. It applies and compiles independently. Patch 2,
-  `45e28b01e4d0`, addresses the existing failed-reopen error path that
-  patch 1 makes reachable during QCA2066 power-on. That safeguard is
-  absent locally.
+- **3.1 Record:** Blame traces `glymur_data` to `9b21c3bd24803`, present
+  by v6.19-rc1 and ancestral to this checkout. `d39d5ff3e5503` accounts
+  for the neighboring table lines. Neither commit establishes a Nord
+  regression or a first affected release.
+- **3.2 Record:** There is no `Fixes` target to investigate.
+- **3.3 Record:** `85adc680c60bc` added Mahua using the same Glymur
+  record. The candidate parent also has Hawi and Maili entries absent
+  locally. Those entries reference a separate configuration and are
+  independent of Nord.
+- **3.4 Record:** Gourav Kumar authored the change and Shawn Guo
+  submitted it. The path-limited author search through the candidate
+  found this one commit under `drivers/soc/qcom`. The local Qualcomm
+  maintainer entry names Bjorn Andersson and reviewer Konrad Dybcio.
+  Reviewer Abel Vesa authored the original Glymur configuration.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:3432)
+- **3.5 Record:** The table, data object, and lookup function all exist
+  locally. The message identifies no prerequisite, and both the clean
+  application and arm64 build confirm the entry can be backported on its
+  own.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched v4 patch 1 by exact patch ID. `b4 dig
-  -a` returned v4. The cover letter and earlier threads establish v1
-  through v4. V1 reopened inside the default path, v2 used a separate
-  QCA2066 case, v3 added failed-reopen protection, and v4 reused
-  `qca_regulator_init()`. The author explicitly asked reviewers to hold
-  v3 for revision. The latest submission I found was v4, with no
-  outstanding objection in its thread. [V3 discussion](https://lore.kern
-  el.org/all/20261028111839.2148515-1-shuai.zhang@oss.qualcomm.com/) ·
-  [V4 cover letter](https://lore.kernel.org/all/20261110092929.234617-1-
-  shuai.zhang@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that both Bluetooth maintainers,
-  Bartosz Golaszewski, `linux-bluetooth`, `linux-arm-msm`, and `linux-
-  kernel` received the patch. Golaszewski gave a series-level `Reviewed-
-  by`. BlueZ CI reported passes for kernel builds, 32-bit and LLVM
-  builds, sparse, warnings, and test-runner setup. [Series review](https
-  ://lore.kernel.org/all/yoohpncycrbpxufelwjsa3le5sha5um2jhajprv5qjwbfol
-  z2d@kqdywa5qlivb/) · [CI results](https://lore.kernel.org/all/6af2fe30
-  .95e3f73a.2f341e.982b@mx.google.com/)
-- **4.3 Record:** The author’s submission is the hardware problem report
-  I could verify. I found no separate affected-user count, hardware test
-  result, or syzbot report.
-- **4.4 Record:** V2 review raised the risk of closing the port again
-  after a failed reopen. Patch 2 tracks the actual open state and guards
-  the serial flush. This is the technical reason to carry the pair. [V2
-  review](https://lore.kernel.org/all/CAMRc=Mc_8kt5aU8L_qOxuKCOzVAf5iCQB
-  T8TKG5LYjT0QwaE9Q@mail.gmail.com/) · [Patch 2](https://lore.kernel.org
-  /all/20261110092929.234617-3-shuai.zhang@oss.qualcomm.com/)
-- **4.5 Record:** Searches of the stable archive by subject and
-  synchronization symptom found no matching discussion. The retrieved
-  review threads contain a suggested `Fixes:` tag and no explicit stable
-  nomination.
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  It found one revision, v1. The four-message thread contains the patch,
+  two positive reviews, and Bjorn Andersson’s acknowledgment of
+  application. It contains no objection, requested revision, test
+  result, or stable nomination. [Review thread](https://lore.kernel.org/
+  r/20260903014309.314962-1-shengchao.guo@oss.qualcomm.com)
+- **4.2 Record:** The original recipients included Andersson, Dybcio,
+  Kumar, Guo, `linux-arm-msm`, and `linux-kernel`. Dybcio and Vesa
+  supplied the two reviews.
+- **4.3 Record:** The commit link leads to the patch submission. Neither
+  the thread nor the targeted archive search identified a Nord UBWC
+  failure report or an affected-user count.
+- **4.4 Record:** The submission was a single patch. A separate Nord
+  display series documents the additional device-tree and driver work
+  needed for display output. Those are relevant to full board bring-up,
+  while the UBWC table change builds independently. [Nord display series
+  ](https://lore.kernel.org/r/20260920091930.2215803-1-
+  shengchao.guo@oss.qualcomm.com)
+- **4.5 Record:** Targeted stable-list searches found no matching
+  request or objection in the accessible archive. Direct lore web
+  requests failed, including an HTTP 403 on the stable search. I used
+  `b4` and its archive backend to recover the original thread and search
+  list history. Archive-wide absence remains unverified.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The nine modified functions are listed in Phase 2. No
-  function is added.
-- **5.2 Record:** Serdev registers `qca_serdev_probe` and
-  `qca_serdev_remove` as callbacks. `qca_setup()` calls
-  `qca_check_speeds()`, `qca_power_on()`, `qca_set_speed()`, and
-  `qca_uart_setup()`. `qca_regulator_init()` also calls
-  `qca_set_speed()`, which calls `qca_set_baudrate()` for an operating-
-  speed change. Callers of `qca_power_off()` include setup-error
-  recovery, protocol close, HCI shutdown, and removal. [Driver
-  setup](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:1911)
-- **5.3 Record:** The significant callees are the serdev open/close
-  operations, the power and GPIO helpers, `hci_uart_set_flow_control()`,
-  and the controller version/build-info commands. The flow-control
-  helper explicitly sets both hardware flow control and RTS on serdev.
-  [Flow-control implementation](/home/sasha/linux-
-  cve/drivers/bluetooth/hci_ldisc.c:335)
-- **5.4 Record:** HCI device open reaches `hci_dev_init_sync()` →
-  `hci_dev_setup_sync()` → `hci_uart_setup()` → `qca_setup()` →
-  `qca_power_on()`. Device registration queues power-on work. Userspace
-  can also reach open through `HCIDEVUP`, which checks `CAP_NET_ADMIN`.
-  This is a normal controller-initialization path. [HCI
-  setup](/home/sasha/linux-cve/net/bluetooth/hci_sync.c:5319) · [UART
-  callback](/home/sasha/linux-cve/drivers/bluetooth/hci_serdev.c:178) ·
-  [Ioctl permission check](/home/sasha/linux-
-  cve/net/bluetooth/hci_sock.c:1136)
-- **5.5 Record:** WCN6855 already follows the corresponding power-on,
-  speed, setup, probe, and teardown branches. QCA2066 also has existing
-  firmware-specific handling. The candidate retains that handling.
+- **5.1 Record:** No function changes. `qcom_ubwc_config_get_data()` is
+  the sole reader of the modified table.
+- **5.2 Record:** Five callers use the getter during probe or
+  initialization. They are `msm_mdss_init()`, `dpu_kms_hw_init()`,
+  `a5xx_gpu_init()`, `a6xx_gpu_init()`, and `iris_probe()`. All five
+  check for an error and stop that initialization path.
+- **5.3 Record:** The getter checks Qualcomm shared memory availability,
+  matches the device-tree root, and retrieves the DRAM highest bank bit.
+  It returns the matched record if firmware supplies no bank-bit data,
+  or copies the record and overrides that field when firmware supplies
+  it. [Getter](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:185)
+  · [Root matching](/home/sasha/linux-cve/drivers/of/base.c:488)
+- **5.4 Record:** One verified path is `mdss_probe()` →
+  `msm_mdss_init()` → `qcom_ubwc_config_get_data()`. A lookup error
+  propagates back from probe. The relevant input is the boot device
+  tree. I found no direct unprivileged trigger.
+  [Probe](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_mdss.c:469) ·
+  [Error propagation](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_mdss.c:380)
+- **5.5 Record:** The existing Glymur and Mahua entries both point to
+  `glymur_data`. Nord follows that verified pattern. [Match
+  table](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:108)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. Both the `qcom,qca2066-bt` and `QCOM2066` matches
-  exist. The local power-on switch omits QCA2066. The tree also contains
-  an Arduino Monza board description with this controller on an enabled
-  UART, an enable GPIO, and a sleep clock. [Local match
-  table](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2782) ·
-  [Board description](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts:566)
-- **6.2 Record:** `git apply --check` passed with line offsets only. In
-  an isolated copy of v7.3.6, the candidate compiled with QCA UART
-  support enabled. The companion then applied cleanly and the combined
-  driver objects compiled.
-- **6.3 Record:** The path-limited history search and direct inspection
-  found no equivalent fix. Local `qca_setup()` still retries by closing
-  and opening serdev, and local `hci_uart_flush()` still flushes the
-  serial device before checking `HCI_UART_PROTO_READY`. [Retry
-  path](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2058) · [Flush
-  path](/home/sasha/linux-cve/drivers/bluetooth/hci_serdev.c:94)
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
+  `1a0388846138`. This tree contains the UBWC implementation, the Glymur
+  record, and Nord-specific display and GPU clock drivers. Its UBWC
+  table lacks the Nord ID, and its arm64 Qualcomm device trees contain
+  no Nord board root. The separate Nord SoC and Ride DTS commits are
+  outside this checkout’s ancestry. [Nord display clock
+  driver](/home/sasha/linux-cve/drivers/clk/qcom/dispcc0-nord.c:1983) ·
+  [Nord GPU clock driver](/home/sasha/linux-cve/drivers/clk/qcom/gpucc-
+  nord.c:572)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a nine-
+  line offset. No edit was needed. The patched object compiled with
+  arm64 `defconfig` and `CONFIG_QCOM_UBWC_CONFIG=m`.
+- **6.3 Record:** The local file and its scoped history show no
+  equivalent Nord mapping. The compiled baseline independently confirms
+  its absence.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** by affected population. The change is
-  specific to the Qualcomm Bluetooth UART driver and QCA2066.
-- **7.2 Record:** The subsystem is active. The last 20 local
-  `drivers/bluetooth/` commits include QCA firmware handling, USB packet
-  ordering, and multiple driver fixes. The QCA2066 omission itself dates
-  to the original device support.
+- **7.1 Record:** **IMPORTANT, platform-specific.** The Qualcomm SoC
+  driver supplies configuration shared by display, GPU, and video
+  drivers. Kconfig makes it dependent on `QCOM_SMEM`.
+  [Kconfig](/home/sasha/linux-cve/drivers/soc/qcom/Kconfig:322)
+- **7.2 Record:** The last 20 local Qualcomm SoC changes show active
+  maintenance, including SMEM fixes and `f24cfafd1e11f`, a UBWC link fix
+  for `QCOM_SMEM=n`.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Users of UART-attached QCA2066 controllers with
-  `CONFIG_BT_HCIUART_QCA` are affected. That option depends on HCI UART
-  and serdev support. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/bluetooth/Kconfig:241)
-- **8.2 Record:** The trigger is controller initialization after power-
-  on. The driver takes the affected branch whenever it runs that
-  sequence for QCA2066. How often this produces observable errors on
-  hardware is unverified. The direct userspace power-up path examined
-  requires `CAP_NET_ADMIN`.
-- **8.3 Record:** **MEDIUM for the documented symptom.** The author
-  reports loss of UART synchronization during bring-up. Setup can retry
-  and ultimately return an error, making Bluetooth unavailable if
-  initialization fails. The number of devices that exhaust retries is
-  unknown.
-- **8.4 Record:** **High benefit for the affected hardware, low-to-
-  moderate regression risk.** The fix reaches a real board configuration
-  and the changes are limited to one SoC. The companion addresses the
-  concrete error-path concern. Remaining hardware uncertainties are the
-  shorter baud-rate delay, sleep-clock behavior, and firmware response
-  to the new build-info request.
+- **8.1 Record:** The direct beneficiaries are Nord systems supplying a
+  matching device tree and initializing a UBWC consumer. Arm64 accepts a
+  bootloader-supplied DTB, so the absence of a bundled Nord DTS limits
+  demonstrated coverage without preventing the entry from being used.
+  [Arm64 boot protocol](/home/sasha/linux-
+  cve/Documentation/arch/arm64/booting.rst:165)
+- **8.2 Record:** On an uncached lookup with SMEM available, the missing
+  match is deterministic. There is no timing window. The frequency of
+  this configuration in deployed v7.3.6 systems is unknown.
+- **8.3 Record:** **MEDIUM, conditional.** The verified failure is
+  `-EINVAL` and loss of the affected consumer’s initialization. The
+  reviewed evidence establishes no Nord crash, corruption, or security
+  issue.
+- **8.4 Record:** The benefit is narrow and specific. Regression risk is
+  very low because the sole new ID reuses reviewed data and the compiled
+  comparison confirms that every existing mapping is preserved.
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the reported hardware
-  failure, the verified omission in v7.3.6, an existing helper that
-  performs the required sequence, series review, passing CI, and
-  successful local application and compilation. The evidence for caution
-  is the additional QCA2066 behavior changed alongside the reopen and
-  the need to cover reopen failure. Hardware success rate and firmware
-  coverage remain unverified.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes the device-ID
+  exception, existing local prerequisites, two relevant reviews, clean
+  application, and compiled verification. The strongest counterweight is
+  the absence of a shipped Nord board tree. Hardware validation and the
+  number of affected stable users remain unknown.
+- **9.2 Record:** The six requested checks are below.
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The sequence reaches the
-documented reopen helper. Series review, upstream CI, and local object
-builds passed. Physical QCA2066 validation is unverified. |
-| Fixes a real user-affecting bug | PASS | The author reports RX/TX
-synchronization errors. The local driver follows the identified faulty
-path. |
-| Important issue | PASS | Reliable Bluetooth controller bring-up is a
-functional hardware requirement. |
-| Small and contained | PASS | 14 added lines across two Qualcomm
-Bluetooth files, all gated on QCA2066. |
-| No new feature or API | PASS | It selects existing driver behavior for
-supported hardware. |
-| Applies to this tree | PASS | Candidate and companion applied in
-sequence without edits and compiled on v7.3.6. |
+| Obviously correct and tested | PASS | Two reviews, successful arm64
+compilation, and before/after verification of every compiled mapping.
+Hardware testing is unverified. |
+| Fixes a real user bug | FAIL | A conditional lookup failure is
+demonstrated. An affected v7.3.6 user is unverified. The rule separately
+admits device IDs. |
+| Fixes an important incident | FAIL | No verified crash, corruption,
+deadlock, or security incident. |
+| Small and contained | PASS | One added initializer in one file. |
+| No new feature or API beyond the permitted ID | PASS | Uses the
+existing table, getter, and configuration record. |
+| Applies to this tree | PASS | Clean application and successful build
+against v7.3.6. |
 
-- **9.3 Record:** The hardware-workaround exception applies. QCA2066
-  already has a driver, match entries, and an in-tree board user.
-- **9.4 Record:** Include the candidate for this checkout and carry
-  `45e28b01e4d0` immediately afterward so a failed reopen is handled
-  safely.
+- **9.3 Record:** The applicable exception is **a new device ID in an
+  existing driver**. The local stable rules explicitly allow that as an
+  independent basis for inclusion. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:15)
+- **9.4 Record:** Backport the one-line match to v7.3.6. Its standalone
+  value is making the existing lookup return the reviewed configuration
+  for a Nord root.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Resolved the exact non-merge commit on `origin/master`. Read its
-complete message and trailers and compared them with the supplied
-candidate. |
-| 2 | Inspected the per-file numstat, every diff hunk, and the
-surrounding functions. Counted 14 added code lines and 84 unchanged
-context lines in the standard three-line-context diff. |
-| 3 | Ran targeted blame on power-on, firmware setup, and QCA2066 device
-data. Inspected the introduction, later chipset reordering, author
-history, file history, and maintainer entries. Ancestry checks verified
-the introduction in v6.7-rc1, v6.7, and local `HEAD`. |
-| 4 | Ran `b4 dig` with the default lookup, `-a`, `-w`, and `-m`.
-Retrieved and read v1–v4, review replies, and CI results. Direct web
-fetches failed, but `b4` retrieved the threads. A stable-list control
-query returned messages, while the candidate-specific stable queries
-returned no matches. |
-| 5 | Semcode was unavailable. Traced function references, callback
-registration, flow control, HCI setup, teardown, and the userspace
-permission check directly in source. |
-| 6 | Verified the tag, Makefile version, match tables, board DTS,
-missing power-on case, and clean patch application. Initial builds of
-the isolated source copy lacked build-support files. After adding those
-files from the same `HEAD`, the candidate’s two objects compiled, then
-all three objects touched by the pair compiled. The reviewed checkout’s
-driver files remained unchanged. |
-| 7 | Read the Bluetooth entries in `MAINTAINERS` and the 20 most recent
-local commits under `drivers/bluetooth/`. |
-| 8 | Checked the Kconfig dependencies, board wiring, setup retry path,
-firmware-query error return, sleep-clock handling, and companion’s port-
-state guards. Physical QCA2066 behavior, failure frequency, and
-affected-user count remain **unverified**. |
-| 9 | Compared those results with the checked-out stable rules,
-including their explicit hardware-quirk provision. |
+| 1 | Located the exact subject in path-limited upstream history and
+read `git show -s --format=fuller`. The author, subject, body, and
+trailers match the supplied candidate. |
+| 2 | Inspected the committed patch, its blob IDs, `--numstat`, and `git
+diff --check`. Confirmed one initializer, `+1/−0`, and no whitespace
+error. |
+| 3 | Ran line-limited blame, scoped file and author logs, prerequisite
+searches, release ancestry checks, and a candidate-parent-to-HEAD file
+diff. Confirmed Glymur provenance, the Mahua precedent, and unrelated
+Hawi/Maili differences. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four messages.
+Direct web retrieval failed. After initializing the `b4` archive client,
+exact-subject, stable-recipient, and failure-report searches returned no
+relevant additional discussion. Read the separate Nord display cover
+letter. |
+| 5 | No semcode tool was available. Used scoped `git grep` and source
+inspection to trace all five callers, their error branches, the SMEM
+handling, and the OF root matcher. |
+| 6 | Checked `HEAD`, the Makefile version, local DTS roots, Nord clock
+drivers, DTS commit ancestry, and scoped Nord history. Ran `git apply
+--check`. Built original and patched arm64 objects in temporary storage
+and compared IDs, relocation targets, and data bytes. The sole addition
+was `qcom,nord → glymur_data`. |
+| 7 | Read `MAINTAINERS`, the SoC and consumer Kconfig entries, and the
+last 20 local `drivers/soc/qcom` commits. Confirmed ownership,
+configuration scope, and active maintenance. |
+| 8 | Checked the arm64 DTB handoff, root-match failure, and propagation
+through consumer initialization. Physical Nord behavior, deployment
+prevalence, and an affected-user count remain **unverified**. |
+| 9 | Checked the local stable rules and confirmed candidate ancestry in
+`origin/master`. The recommendation rests on the device-ID exception and
+verified local applicability. |
 
 **YES**
 
- drivers/bluetooth/btqca.c   |  1 +
- drivers/bluetooth/hci_qca.c | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
+ drivers/soc/qcom/ubwc_config.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
-index 60735b70d89ad..9f54e33e4250f 100644
---- a/drivers/bluetooth/btqca.c
-+++ b/drivers/bluetooth/btqca.c
-@@ -983,6 +983,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
- 	switch (soc_type) {
- 	case QCA_WCN3991:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		/* get fw build info */
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index fda05b0403b0c..d693e28427251 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1387,6 +1387,7 @@ static int qca_set_baudrate(struct hci_dev *hdev, uint8_t baudrate)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		usleep_range(1000, 10000);
-@@ -1474,6 +1475,7 @@ static int qca_check_speeds(struct hci_uart *hu)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (!qca_get_speed(hu, QCA_INIT_SPEED) &&
-@@ -1517,6 +1519,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		case QCA_WCN3991:
- 		case QCA_WCN3998:
- 		case QCA_WCN6750:
-+		case QCA_QCA2066:
- 		case QCA_WCN6855:
- 		case QCA_WCN7850:
- 			hci_uart_set_flow_control(hu, true);
-@@ -1552,6 +1555,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		case QCA_WCN3991:
- 		case QCA_WCN3998:
- 		case QCA_WCN6750:
-+		case QCA_QCA2066:
- 		case QCA_WCN6855:
- 		case QCA_WCN7850:
- 			hci_uart_set_flow_control(hu, false);
-@@ -1889,6 +1893,7 @@ static int qca_power_on(struct hci_dev *hdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		ret = qca_regulator_init(hu);
-@@ -2011,6 +2016,7 @@ static int qca_setup(struct hci_uart *hu)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (qcadev && qcadev->bdaddr_property_broken)
-@@ -2044,6 +2050,7 @@ static int qca_setup(struct hci_uart *hu)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		break;
-@@ -2306,6 +2313,7 @@ static void qca_power_off(struct hci_uart *hu)
- 		break;
- 
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 		gpiod_set_value_cansleep(qcadev->bt_en, 0);
- 		msleep(100);
-@@ -2460,6 +2468,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		qcadev->bt_power = devm_kzalloc(&serdev->dev,
-@@ -2479,6 +2488,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (!device_property_present(&serdev->dev, "enable-gpios")) {
-@@ -2522,6 +2532,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 
- 		if (!qcadev->bt_en &&
- 		    (data->soc_type == QCA_WCN6750 ||
-+		     data->soc_type == QCA_QCA2066 ||
- 		     data->soc_type == QCA_WCN6855 ||
- 		     data->soc_type == QCA_WCN7850))
- 			power_ctrl_enabled = false;
-@@ -2530,6 +2541,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 					       GPIOD_IN);
- 		if (IS_ERR(qcadev->sw_ctrl) &&
- 		    (data->soc_type == QCA_WCN6750 ||
-+		     data->soc_type == QCA_QCA2066 ||
- 		     data->soc_type == QCA_WCN6855 ||
- 		     data->soc_type == QCA_WCN7850)) {
- 			dev_err(&serdev->dev, "failed to acquire SW_CTRL gpio\n");
-@@ -2614,6 +2626,7 @@ static void qca_serdev_remove(struct serdev_device *serdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (power->vregs_on)
+diff --git a/drivers/soc/qcom/ubwc_config.c b/drivers/soc/qcom/ubwc_config.c
+index 23901a4c51f73..0090ce2d4a7f4 100644
+--- a/drivers/soc/qcom/ubwc_config.c
++++ b/drivers/soc/qcom/ubwc_config.c
+@@ -127,6 +127,7 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
+ 	{ .compatible = "qcom,msm8976", .data = &no_ubwc_data },
+ 	{ .compatible = "qcom,msm8996", .data = &ubwc_1_0_hbb15 },
+ 	{ .compatible = "qcom,msm8998", .data = &ubwc_1_0_hbb15 },
++	{ .compatible = "qcom,nord", .data = &glymur_data },
+ 	{ .compatible = "qcom,qcm2290", .data = &ubwc_0_0_hbb15, },
+ 	{ .compatible = "qcom,qcm6490", .data = &ubwc_3_1_hbb14, },
+ 	{ .compatible = "qcom,qcs8300", .data = &ubwc_4_0_hbb16, },
 -- 
 2.53.0
 
