@@ -1,120 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847197;
-	b=nTghLg1mUrZSrU7aa069hNqFp9raGBxanzLWqZWt5bNaKUr12EYzrDsgntY1aJh2lpeh
-	 WCDvD72KpLkzIuB5xpUXU5QducrkKpwZvTLtx0YY2XCB2OvvvvlzEAcGq8HMReq2HDr5i
-	 OWGvBMAHOwAIAsA+Qz5Jjvu6CJlzITJwvKThIA5Fx+e/KHHIkTLWLLXTg84D5QXQXK6g5
-	 KH3Ez9fbmgQ58COgNIPjZxVnRtliqr15ChYREYlFcBVhtAnh2CIOL4zTDTloOsWJ3PJaX
-	 Q/qx5vUHd9uGB/Y1cLsGoDRUsdYZx78EsIXiEYNivFI0vp8Au9AR1S8YU2nxHTt7t+Q==
+	t=1797847348;
+	b=kfwx4tCk7g3jh50e8lvE+0tDysnYO+G+nV0E83I7Gyp6KDXz8i76W+7hQEK1E0g6S++9
+	 w7KG7HXO3udB3H2TkEwdCJIAx8708YnN2Qa4Q0yuUkjxWdcWMyxYMGHLi3bZA0dlyKelM
+	 skWlLMks62Lu/2e/qUyB6NngfJ2C7y9SxC3+wjPbiN7Nhv989lssHX0Zf5DIldcKiIlEO
+	 uKwLUrLLONUfncxkDTOVTSAHtQOW7EHYCSw4lW6khQHWLPyhw4okON1ZqVoBSwCcu4ycg
+	 oCLvuaAlOaQrN+mzTeBX1k9qeSNMPcIBod9OhDnmsiHxblEIso6Eq/rxjoEzJquzqow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847197;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=6zZuSKhcQv6WRBSTMSFfzsPoQdqExtOoQ+L/PiezqZ8=;
-	b=SikZBT64XpoHRUj/b1HzVZWYXy5PwfGKmkbSr7Fgzc6shyrMif/xah/7gwxaqSN7oBKW
-	 8peq56BMvj4walDkeEDI12YR9AeXcLCpvly7nFPIWZDNl9WIVPo4jgld5LUpuwhUk/FdA
-	 UNd6hNc9KKUiwEc3dmAb6bm/wXiyvWog7mz9VgIfrosC012Sa/szWv9EHBQiyDgdaDBGg
-	 YZvFzLOruXW9NgQ2SNWqKlObRnco6o2KJVouQ/jMSzKgoZC2E7BWMNjcSrOrfJHcMI8o8
-	 Cu6gZOh3qYI4iQURKS22J4Vpr2w+7Xw4KMpE8tIAGep5NKXRzSFY/65B7obnFEKJpkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847348;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0CNGDPWbCF8fUKbK8gSRvC62bIHyujAld1Z6r8qbHHY=;
+	b=PyaI1f8OAO3TBDuajw5uS/ACRkxsIx5W5D82qP+dSR4nQWBv+KRPrNscnx6zK8hLlwzv
+	 BCuIryAmMIQYtLkToi8oHONEf+RPXoeO3Bxyzv6qjunpph1ItL+qVOUN2A4/ltfQaIYrA
+	 uUpBYSUgD6Wt2HToWZeHd4XgKnOKVzEU3f/Lz+ZCKiJ5c5+gWGgJX8rB26AM2ihIWK5+g
+	 Ej9jjdU8d2WOVb7VCshM+G+lfnx6sv2desJQHyyOPjoZ9u+Atx8oGu9hhXQr35Fw15se7
+	 oDYN0Ya2DPigohnPauMDF5qlDf8bdpWth4kAF3TrmA7d9ZddY1PNHxI99GzT8MwFeLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gk74vMJZ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kx0++uFG;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZDUVgZn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Dy84vHeH;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8AF606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8AF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D762606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:02:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D762606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gk74vMJZ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kx0++uFG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797847196;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6zZuSKhcQv6WRBSTMSFfzsPoQdqExtOoQ+L/PiezqZ8=;
-	b=gk74vMJZYUsrQlm9ifv0EC3L0RQg1oQVZ6EpniAo80E64dQ4y9SbrSJQmZKQbDJKqPUgA8
-	B0AzIH7Xbmi1RFsoy+w4mYpN8MXeFgKlgEY1qXu6wgk5OZLqHmcDyFh/RfcJp8J04DJ8NV
-	OCBqWf+bPeqyyaJktzLPU2SPgksQglg=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-172-bCefCvjDPLq7Bkp9ChC1cw-1; Mon, 21 Dec 2026 09:59:53 +0000
-X-MC-Unique: bCefCvjDPLq7Bkp9ChC1cw-1
-X-Mimecast-MFC-AGG-ID: bCefCvjDPLq7Bkp9ChC1cw_1797847193
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4efda21ee5aso503749f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:59:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZDUVgZn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Dy84vHeH
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9oois118779
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:02:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=0CNGDPWbCF8
+	fUKbK8gSRvC62bIHyujAld1Z6r8qbHHY=; b=aZDUVgZnHLi6xdZtyzoROpyxJRh
+	aeHeGt6zo0rXWPrYUEbJCtAc6+QhNisxLTmrpS7onfzgyQF1W1gbs/NQs7rsmNY3
+	IAqbud/SjjUZI0yDLIwBUyQFqRf3jVOInVoKGvuCpX7tLwBORGXxdu94ECcCzlGD
+	iwP5KlpJ4UDf4aNX7N0ghsJtDcKmCX5xpc2F5mclZE3mmpfgvBqIlTx50wq7iFNS
+	fcBmuuKPUaGp2kdJgF3/8txrMd4+VPLDsAV13Gij4AlINoPbax9+3r3ujfPKmi/m
+	FPdpKpO0ZmCyphJPzA/L6uBcQPoF3aiRW0+jkmNBzKzeHZyYoe77mK55yKg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk3k5jfp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:02:26 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38aa9a4b98fso214214eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:02:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797847192; x=1798451992; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6zZuSKhcQv6WRBSTMSFfzsPoQdqExtOoQ+L/PiezqZ8=;
-        b=kx0++uFG3zZtZRfXGTGnZgBBTRvbLW1JpPeL/ZfqYOOtUG5t527+NGbPH7Mt6HQPtn
-         JEdrKA1eFjO5FI28lrmlwsABbZ1qQ2/FOIHNK3g587fixzCM3fRIL6UWq3wPvDgNRcmD
-         X/xVVO6lryz9EZ2OuobQ7AqdK1K//QtfOUFUqhk/MFuXw9DO7ZEcGCH/7j3qfqsRq7Gb
-         PMA54NmTL39qHwEdhIobFMdJavYTjhBky4dROlzJ6XtzmwbEx/o5ASSbej4+Az0FfOqX
-         Brje5GY0VpXlDpo9nW/iISLuKhhRnEIckjFq/+7R8gRwKxnqvHG6iUwy7QxNXqLNwWgL
-         fbCg==
+        d=oss.qualcomm.com; s=google; t=1797847346; x=1798452146; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0CNGDPWbCF8fUKbK8gSRvC62bIHyujAld1Z6r8qbHHY=;
+        b=Dy84vHeHUFrmkqBAPIK3loulcUBaO1e42cg9EO3T8ILRQaLhiR95VXIYL58BXjbnSV
+         Vojlx/ax5QmW7Y3C18B5PFt28Iad5cVWYotFLnXjMoNRS33+bvyLTmEzN87woGO65NpD
+         nbJYk16BiDk8FJKJZG7oUZPInoB1CToka9jp8Q+cH7bSa8EyHXtq64xDDQTN7DJL/cGN
+         UB2y4Xa+8O40M0e4YMQxu3aUtzz8GB8jjZOBF1uUmpyeoB9zJpfuUCnpdNkdHJpKXAKo
+         v2xGgeEIbvgWPftyjPywYzLUU0bRV2gAeQzGSAXbUeWTHSeJk01o8juESEbBAVjEBo4V
+         SHsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797847192; x=1798451992;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6zZuSKhcQv6WRBSTMSFfzsPoQdqExtOoQ+L/PiezqZ8=;
-        b=b7/g/H27VkUKGkHNrKO2RCnP9Pc6rg6hh2YTB3Wv55R5GgPmUp7RVjZC+9BXw/MORE
-         7xKdjllAWRWty7PK6naw5Bi0YMK0Mt/C5tZXkEBRdd9ylQwPI2XJjO88UHcVBwKYw5Vr
-         zSSLjBrbtW+U9hIftR+uzC16xujtQsoCdeSwBG0YHAvAsZUM3nDJeKgjorOF+cTk1TGR
-         jFkGeejszYKqc/61wuhy4hgrk19usvpwU9CdoOe/dHSIQ6h9hAgbADRE4R/moe7ZhxgS
-         BIUfN5z8fmRajIDzB1iLfnbO5Xc+T6/5brxfEbcHSsvDdeFBgsf0uPQei9DViW8I5wIf
-         YBVg==
-X-Forwarded-Encrypted: i=1; AL+hErEZF3rRfDr8mGaM9ivkTXmnfON54cxjdMWl8iWG9F7SxXaLS1ylAAZd4pKY9g0ZsOTLy9e2fSYvM4rGsuI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGE1v8xjYgEem5aOWqHQTLQT9uKGxSWZAp6gaCHhhhdpJuV2ZUq
-	4wLyKbRhSZUeQLOaeHdnkfs6NtIGxp/QlgTyuLTPFFSIrectMRnJE5tRylBdPbz/xEm/XKCRMJ6
-	3yU4EW5e8YU6gVgMwqOg0gRfwAi4HnNOt1M4b9lfZUtgzA+sRHKwdDhLpAPMyFPiMFQ==
-X-Gm-Gg: AZFdTZdxAdK252iK/hq+ES8ClM2UPScgM9mW9oOz+s2/zkxwueGj2/YnRHgXtQbAzOe
-	7B4s7KQ981hJkyb9DPk+OeEh3ifRSaDFt2Z+Cgec9ZIgh/U73Jb/7LGGFiqF5KFmdrgfUyxxRK5
-	YTsOCM58MUjoeKHm26T1VPu/tNR9GlW3po848VcNzHgirbg8iqkN15QZrQJL6Ju6Dmeds2X7nnK
-	J0m9HX8Kn3J7mAAkL/5Un3wPaKyCvHQLUaYXdWntnRAtfvoXf4/KWJiuGlVRr/OTn1NNSziMmea
-	IU2H+1Gr2aGvh/m0tQ4pzhvNbTVGJeUiBFp9Gyj2+AFWRynA1lhM9MbYLq7EiZfyhFeDnp/xpXp
-	27L93vzMaGot2f3L5VeGdOTUwNSy+aV9leACOhkgNfqcJM1tWhWlNEoFFjomS5CuC7wIWdKfJnX
-	vY2LpJ9lDUQxGIMhRHkT7wkkpMfnuf2Cc4NnIpH4ImpdeSzx80eQ==
-X-Received: by 2002:adf:ee0d:0:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4eee2765317mr9503311f8f.50.1797847192442;
-        Mon, 21 Dec 2026 01:59:52 -0800 (PST)
-X-Received: by 2002:adf:ee0d:0:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4eee2765317mr9503260f8f.50.1797847191964;
-        Mon, 21 Dec 2026 01:59:51 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm10993621f8f.58.2026.12.21.01.59.51
+        d=1e100.net; s=20260707; t=1797847346; x=1798452146;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0CNGDPWbCF8fUKbK8gSRvC62bIHyujAld1Z6r8qbHHY=;
+        b=Ro/0afTuqcsHe1omtAF8gnuFIBlOlPCSZdK9ZlXiPhI3emjHacjysXh9p3TXiGAFXp
+         LcNpGWejnke8sJ9xw7qB89KlJ/V5JqkHrA89acYHPfnYfjPGnq8mk/5nM/z1Uc6FDyLW
+         I6XvoXbfEkRaIicXyoQGLCe+Gvd8DlN/o40IQGp3FQsQBWhj6GNCscWG1cxG3+ZnwULS
+         2Bt04rET1pODa/JHKMjnkjlSjku9LB/T0r9OJqiehugA5Gl8xeR47ZcpJIcg5yLp6ZHk
+         DdIDQZNsZNehFMyhFY05vCNdP6Wa9FjdZxdmJFzTORcTJxr0ihiyFAXEBlSz6gz6duB7
+         SYYQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdothuFmzVdh2W6SoRSsAMv/J0PutJMqE81TKPDheCU4iuEBSpcnMYOnaPbsW/s/s4bPQHGjIrR5EA/7Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXZnHmDu9fNbl6CmsbX4rMgiCOmAOuxatjuoN/OVyddDneYOZn
+	t4Tvdf9WXFpkNFIGruQuDeJlAB/DJ8fKLxWRscM15lumjEZLEDk6V8EPBIQskI6PTjEOFCcwE1n
+	VR8AlOhWo6nJp2z1dMSnbsEagNLL0rWSdEDk7k/1k7Bq7J0P4li//xuvVnEMvpYaLt+E=
+X-Gm-Gg: AZFdTZfaESJHMnLu7Eq+6zW4w4muKgxLJBTrJFomtkmIAJiM/oYLehpSOkij4JlnCH5
+	4423BfMTLF8uJrXwle2Bo89EbUfyJbC95YS9PSmW+u8YU3vuRiBKQcY3kRbygTiEjBBheMet2nc
+	fKDvraImBnNqUDhFvUtk5Dc3V5QlZyCHQ3+NcyiLJT1r3bdUwvCnokgtzkpdE0PTTh9eAJD1i4C
+	iuzw1fF5zvyFIH15NtBMSqNEjD8XYyLopbf2ekTBFb9fukPYlnkdVQwMUmg+/JjpEnm10APcxnE
+	BcyTAxGM6yD5KHJlmnhbmOsXlXaOcH8+9N8BctFZRa3+O15Wxgb67dcFaj8ovzOC1URn1aP55mU
+	mXFnR1sGa6wcvoVxza/L/AtuSHS/AKEJqZ7t2itPQY8FoQJTuUq9bX90KBUlDxepEyFno7nb385
+	NHwwlGOGw=
+X-Received: by 2002:a05:701a:cb8a:10b0:1bb:9de0:25b5 with SMTP id a92af1059eb24-1c14e9cc84bmr8089915c88.2.1797847345945;
+        Mon, 21 Dec 2026 02:02:25 -0800 (PST)
+X-Received: by 2002:a05:701a:cb8a:10b0:1bb:9de0:25b5 with SMTP id a92af1059eb24-1c14e9cc84bmr8089866c88.2.1797847345333;
+        Mon, 21 Dec 2026 02:02:25 -0800 (PST)
+Received: from hu-weiden-sha.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm22411882c88.13.2026.12.21.02.02.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:59:51 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Fabio Piparo <holofermes@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Amit Barzilai <amit.barzilai22@gmail.com>, Mario
- Limonciello <mario.limonciello@amd.com>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] drm/ssd130x: Add SSD1322_FAMILY and move the
- SSD1322 to it
-In-Reply-To: <CAB3Lz5Y3ibArF33ro3-L9bNmtRbic9qgVAM90JkDKLq_UeN2=g@mail.gmail.com>
-References: <20261029205751.3513474-1-holofermes@gmail.com>
- <20261029205751.3513474-3-holofermes@gmail.com>
- <xlv1zevcsyy4.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
- <CAB3Lz5Y3ibArF33ro3-L9bNmtRbic9qgVAM90JkDKLq_UeN2=g@mail.gmail.com>
-Date: Mon, 21 Dec 2026 10:59:50 +0100
-Message-ID: <xlv18q1jnecp.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+        Mon, 21 Dec 2026 02:02:24 -0800 (PST)
+From: Wei Deng <wei.deng@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+        krishna.chundru@oss.qualcomm.com, rahul.samana@oss.qualcomm.com,
+        yepuri.siddu@oss.qualcomm.com, vivek.sahu@oss.qualcomm.com,
+        quic_chezhou@quicinc.com, cheng.jiang@oss.qualcomm.com,
+        shuai.zhang@oss.qualcomm.com, jinwang.li@oss.qualcomm.com,
+        xiuzhuo.shang@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com
+Subject: Re: [PATCH 0/3] Bluetooth: qca: Add QCC2072 support over the M.2 auxiliary driver
+Date: Mon, 21 Dec 2026 15:32:18 +0530
+Message-Id: <20261221100218.2834257-1-wei.deng@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <trkehvcb3j6cjtkevr3b5ofscft5473i5m4mjavdot2kgln5pv@levjlu3ywxwy>
+References: <trkehvcb3j6cjtkevr3b5ofscft5473i5m4mjavdot2kgln5pv@levjlu3ywxwy>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,76 +128,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX8oBzaAvbP+EM
+ JVQYf632L8oNcbt00fTUb6VkU4egE9OhUo/PAJ5uMc+mkycNebSswlPHcoHa2IwgaB78UsOkyPH
+ +nb6iXrQQW96QtUIipngDvyKONyRxPQ=
+X-Authority-Analysis: v=2.4 cv=c7Q+0h9l c=1 sm=1 tr=0 ts=6b28f932 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=9S7KtYqORQ4VMwPDD0IA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: oAt7AcBTQOEgN4IRMuf2FeOzSHZ09Vld
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX6wlGS7F1ckMu
+ +J7OMvbwAnKSyq8CC3YRaab+RSGaX75h3/z4BX+gmfC87s2I9YmydlPYXUWDmMkiZNzRG4G/70r
+ uk3KJbWVNUARJni7MgYyzxIs/1z9k77aZad2WbNhxRZtxwbFS3sO/P4k1LPbIRUYaDDotZvORNw
+ mnLfUTRXyqVnMEwY9ycJpo4l+pbU+A314d9YSx24Z+vSjUk0Onawyc9oSjAPS/UnfLhzNdYasS8
+ +biiipKk2DmtD5vemnyeZF3gSCUaFiMPqvHvSWEpuExsKhQmOa8ixb96oChgWoJar0UX360jRQi
+ cAq/935rmGmHuOyM/3bjvSbg6KPxp1Gfl02g7K5IJhwAOU1q7yxVyRim4XE8NR+5yK09aOyXYdG
+ hfoMTNXQ0yZxH+zwsQuB80nF5uF/Xm2FcrzGGgulVQaS89kfQJ0dGqYr8sa6tA/S+3OYy2Vdw8r
+ WGwOlP9gbqaEBMMmejg==
+X-Proofpoint-GUID: oAt7AcBTQOEgN4IRMuf2FeOzSHZ09Vld
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210026
 
-Fabio Piparo <holofermes@gmail.com> writes:
+Hi Bartosz,
 
-Hello Fabio,
+On Wed, Dec 09, 2026 at 05:31:02PM +0100, Bartosz Golaszewski wrote:
+> On Wed, Dec 02, 2026 at 11:44:02AM +0530, Wei Deng wrote:
+> > The QCC2072 combo module is attached over PCIe and exposes Bluetooth over
+> > UART. Like the other M.2 modules handled by the power sequencing driver, it
+> > is not described in firmware and is discovered at runtime over PCIe.
+> > 
+> > This series adds QCC2072 on top of Manivannan's rework that instantiates
+> > the M.2 Bluetooth interface as an auxiliary device, instead of creating a
+> > devicetree node at runtime [1]. Since no devicetree node is involved any
+> > more, there is no qcom,qcc2072-bt binding or compatible. Patch 2 uses a
+> > plain auxiliary device name as the PCI ID driver data, and patch 3 matches
+> > it in the hci_qca auxiliary driver.
+> > 
+> 
+> Sashiko failed to apply this. Does the series have any dependencies?
+> 
+> Bart
 
-> Hi Javier,
->
-> Thanks for the detailed review, much appreciated.
->
+Yes, it depends on Manivannan's auxiliary bus rework, which is not
+merged yet. Patch 2 modifies the PCI ID table in pwrseq-pcie-m2.c and
+patch 3 modifies the auxiliary ID table in hci_qca.c, both of which are
+introduced by that series, so the series does not apply on top of
+bluetooth-next/master by itself.
 
-You are welcome.
+Also, the cover letter references v2 of Manivannan's series, which has
+since been superseded by v3:
 
-> On Fri, Nov 13, 2026 at 7:22 AM Javier Martinez Canillas
-> <javierm@redhat.com> wrote:
->> Instead, what about adding an .init and .set_contrast function pointers
->> to struct ssd130x_deviceinfo ? That way, you could for example use the
->> same ssd132x_encoder_atomic_enable() and just lookup the deviceinfo's
->> .init, instead of unconditionally call to the ssd132x_init() helper.
->>
->> The same comment applies for the rest of your logic, I really think that
->> you could make extend the other ssd132x helpers to accommodate for the
->> SSD1322 differences.
->>
->> For example, having a device_info .nibble_hi_first, .segment_width and
->> .needs_write_ram fields for ssd132x_update_rect(), etc.
->>
->> I believe doing it this way would make the driver more organized. But
->> maybe I'm missing subtleties, so I want to know your thoughts on this.
->
-> This approach makes sense, and I'll rework v2 along those lines.
->
+https://lore.kernel.org/r/20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com
 
-Perfect, thanks a lot.
-
-> My understanding is that on SSD1325 and SSD1327, one column address is
-> 2 pixels and 1 byte. However on SSD1322, one column address is 4 pixels
-> and 2 bytes, while each byte still holds 2 pixels. My direction would be
-> to use segment_width for column addressing and alignment, while buffer
-> sizing, pitch, and the packing loop need to stay at 2 pixels per byte.
-
-This makes sense.
-
-> But, since v2 touches the shared ssd132x path and the init and contrast
-> dispatch for existing variants, I'll only be able to test it on SSD1322
-> hardware here and not on SSD1325 or SSD1327.
->
-
-That's Ok, I've a SSD1327 and I can test your patches with that display.
-
-> Finally, before I re-spin: Mario's connector luminance v12 rewrites
-> the same contrast and backlight dispatch as the .set_contrast prep
-> patch. Should I base v2 on current drm-misc-next ahead of it, or wait
-> for his series to land first? I'm not sure what's the proper etiquette.
->
-
-I would say that you shouldn't wait for Mario's series. Since that affects
-core helpers, it likely will take longer than yours. So Mario can rebase
-if your series land first. Or could drop the ssd130x patch from his set
-when merging and then we can land the change to this driver later.
-
-If you rework as I mentioned, your patches should be ready to be merged.
-
-> Thanks,
-> Fabio/
->
+I will rebase on top of v3 and resend, and make the dependency explicit
+in the cover letter this time.
 
 -- 
-Best regards,
-
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+Best Regards,
+Wei Deng
