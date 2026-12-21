@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797882193;
-	b=TlSuO0TJWX1U54+pOXxMjfLPBg35IPm4CnvJV4N55f0VipTUVgPv/pKjE7UjiTzgPEY5
-	 5yBrWI0MJ8ijiBBBUi7FbyqCAY8Xw6OgLkNAa2SNuASbUa+6+5uJhfiPCiR4q7aRLzp8K
-	 HgN52Iux6tw0IxKCWdqBwl9bTcFxOyzqR/oNyMz5WfGFqBoq5q4gvYZiWhHqL/3WLJl/w
-	 IzPmz5l9UcFKIrrQckA78xSf2IGj2h90iPBIhXLCNv0/HUzWjuGACVaG/xm2IV3bdxN1D
-	 sA5YPqfJ/FesBIiqTazKDEBuFC3nUdnCgIdkd8Fp1QSgpLBziz8qqe2B+CfmFgMK9lw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882193;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797882251;
+	b=SaOfgCTvv0gBOqTksxnR2Co2YOVISQP2F9qH119/rOJNXNVgDNjAizO1Uyog2WJzGEb8
+	 bbA6dnZp8i2xDkHIyCtb4j3E48wnZXXPDiHxNR0+MlvhMrACKFA54+rO8sDTbgOpgI+NN
+	 nDKJzp9Y4HfnZIV+vRcAft3amqglRYMVr3JU/3HohYryvQ3uE9vFa+BDepS6i6nxFD37e
+	 ZzJY8SHECjBgDhzmhOhcOQ0U+UZqjTpBC2jqCpiQVqjWpqWSK54k/GzsfVBYrIk95EEJm
+	 OhB1OhlQEsJS9jQHRaJ9qdBhpuk1yg+yEpqAS1zGOojMQusNJkJY6att08JelSh0njQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
-	b=JoGdeF4PgnNUZz4imTEc3g76KStaDupEunTicUD7YvEs2eRjuiTXTXOzqw+ezy2GmtmZ
-	 YdzNDG8Qmn7fCOVLUSHRKYIQO1PE6YbpnCp4/2ot5m1FEUbfFw7khG/6NtZGx0YxTZ8f6
-	 a29KmF75dXjHo4MYwiTPjcoZyYxvzvhrCx0VbIH7DW+3cCs8hkDPGTTaK+4cqNX/wqXpq
-	 1Lp4ZZWKPBWkRqGK4iTdNa9sVyajM2GSr+oMsAicBL00Fr4Gg63E3/aRa+/Ob0dfBR+Kb
-	 OYM/X5vByL9GghdrkmZVDGI1J6vpGR1v7+pNcv38Wr0L1W+TG/tURWN1n/aAPQGQoiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QCrGIzwe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=C/149cAFvfCpePbiwB+xnfoPhdCSij4kq2LvUGcXTj8=;
+	b=E6kp8ECWpA5+nPorVNtGrdSm/ndP215V4L67jeSsHUws3iOZg/9WgFfm8o7hUyf4szfb
+	 zIONfREdLSTYgjrfJg4NyDjeJf4A8wUwQYXTCUoToA3kbZRYg9w8NAbltOLxdfcrVzolS
+	 RAoXdHyjB7g0h4iEKkjrnwslnp5C0OLzoaFxQEHOLBDHWEmh0qaraezLxHT7tT2xLXo61
+	 6Ki76244LpFrmW2HQEKiwwemdqetA2Zbcg76qdhSTHdRlP4lwMIGrlw3Dvka9WC6+wGtH
+	 w732RMxWRZIKLyMFW9EYi9HYGsJWi67SHVtI6PI3Y45o+tByDlGLSsqUn4c9RKmyd9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=agqgSiCy;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29F6606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A29F6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDF3606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDF3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QCrGIzwe
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6cf97531cb3so4165a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:43:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797882191; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JowQN/Tnav85JoKrdedBAssEdeiGUp8cn9uTEW76NoQO5gVUq3y8ETAlusmjZvjSI0
-         lWmBrCn2TQuSfpW1HHTDcs1+QY6ZWei6Ffjc8F/Azs8dsqGUQxw8O/MaTQZCKuaI7GX3
-         5GW1r2CCEJIIWvHTAatUFQpuGvdAYPt5txRqL0ov8wnhClWinTNARRBYDXeZlxFAxUMG
-         FufNHZ3YrwZ8VSfNR53WowFpSAvqifZAN9U6XGYgszyEZkq9o685wGg7tnD8EeyrLzIq
-         MNdadANwmd/WPEbBwzQqxWBOXBDTy3O5f84yjSm7AxJq1rJzhtZzgVDupa4/92Es30h7
-         qkUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
-        fh=JWpR2UZr3Zbo4hz/GkkrBuF+gCWWOBrPpud3QqeYlts=;
-        b=JcNqsOZcpCI05voc7LQSUc2tTrbxppByFYsbs7ErwXQWVwnA0pexN05HTy8518uiRQ
-         Egyd5xHvL0xwsC8lUdRRPmRViFgFtgYk9MYRuzEr5AyrCx79kdZLDFcvSsoG2SDUdw6n
-         Oa52XY5EsIPXPq/qcv+c7QJcvTu7jPeJ45Bk5yZw3ba15ChUD/1sbx9W/NyrNFK/O2G6
-         REfY4tgkhTMsAHESg6EwrPsAZvWIzv/afpFz8mQGN53LHdR+dAeIL99G8YVhx52aWcrw
-         zxH8PGupVSkKkayfHRKQVDt4b1eT++694kUK9zQK6bySXDTO3rg2QYY9M4ipgLqv0gED
-         3s/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=agqgSiCy
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55e6cf94434so725001cf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:44:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797882191; x=1798486991; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=rowland.harvard.edu; s=google; t=1797882250; x=1798487050; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
-        b=QCrGIzweTOufrEAj2QUvHetl2QV+3hDBJa8wuyKaihxSXzBUGsbSQahUd6feoh3V/c
-         WjRoaZf+CWbiId6uFmcnN/685YLuXcrkGTL2fk99QEoaJpmRYsjOkfrvOqrG1zyg9ALS
-         zJF8gU5dg5AFvZDx6ESeP1EXcHuBZVbJCoJMr56jnIDmxgeqJKA3oa1O3kmm3f84+JT1
-         qIlulEoEoFAnY92qMERJZ5YEv2cZmCY52ZH3m/fcXyvmPWKJfdj2I1NW29/Jk8eUuAx3
-         hbkCa2TycuxbWHiwJSFPzA6TqQfIrDNNdxq+fIrrFSWbKEAJOGQfEdTCzdPREeMz5c7Q
-         aPVg==
+        bh=C/149cAFvfCpePbiwB+xnfoPhdCSij4kq2LvUGcXTj8=;
+        b=agqgSiCy7QfiY3mrC0GIL9yNycAD/2lwefguHqXh///8S8HQLD9o6D6+xLNTNL5ack
+         oMr4CFoLkUVmq2u7KCMyPT/Tfxu7zZGC7XzamFcGaat7nMAV82j5ahxZORyOmCuGiNRq
+         xMgJYLGVwntjUkExhNGClFZn+3QCMco0xF7zjp6Xq0HncJ36G2RXDA/DgQ/lkS2s5urP
+         XfGiA6mGIh9P6l7G4HWh+e/eeXJMb+8Rh2lYyDO4HynMl+lK40aHka3TLoCSbCWGK+g5
+         oD13hCFBkGb5vFvUsZ9b5wVarfFT/mYGWg0vwJ3KdgMtpDlfMf+upDsRfeSdotxTPn7r
+         WhZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882191; x=1798486991;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797882250; x=1798487050;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
-        b=Kf9fgCJpFU1LmA6VYp58GxVm0FmXZT2V3cS95StM6JxBpdbgPx3cGxe+3fPOy5Q3X5
-         SoxR3f6BZBE+8vs7Otmu6B8hwUceZAQFkayOrZrlo7TCBiONOF/KQD+8DMx8R/aUfA4c
-         Uks6GnRE7MJVX0rnm6BOmjEiUxIyHqxdIzidWoRhKFxoG77nY/qNqfDiyDbdl6GKjopm
-         8FuDtmhwALhbHNqCuYRnGN1IGmbs6dYKepoq3r3xI55jJpf6FjDDPwTTeYSf3oh1X/yj
-         /ICagECZMobi9zcDxUF8+4qxgs1MgBA7ng6fTTYoEJQ3V5nCBUECTNnpcYvw/x5NdLop
-         mu/Q==
-X-Forwarded-Encrypted: i=1; AL+hErF0h6rHlcr2B9gjlTyo0WTG4M5stA+IomA9WMhYW1AXW23EQ36sRM4J8vLrb8uNzpUvGvj5AI8P/qkT26s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRDF2KXcRmRRB0jYn0SOf7c/lVdThnD/vbBj9KXxAHGWxkUrtW
-	DKcPTLtGJnY5x0zbFwRLW34HivqfJwK3qy6FsPjN8cd4/TIy6SGZYhBMaIbBtdU/zTL2QN9Ye0/
-	ViH6Hn2swUumiJBalT+4kVAPkkdOe8cc252WGADsW
-X-Gm-Gg: AZFdTZfCQ+7SpCXAnsO+TRDt0E9Q5lu0R7+MqOodjVYZTKe5YA7Fhxd/9a9e0kpYGtO
-	sHpuRUwT+FGwPeO7G/hOJyyTJ2PWteNH6aevQloGzt11wNLORg/rnXv5jky5eXi1majDjOaarBa
-	y4K4QWyfnhXU9AAD1CO85fwVvDKTOAbybmDTc86TO9XNzFjaThZK5ASnDt9WVao+eFqHu8lfUhX
-	tq1x9GOxdxwrbHe7xo8Z8RbBXwPquBKwtPihDGi39NaGUd9X8XKLRUU44hskKJuLXdU3cSNiMAH
-	FWKrS0mSausnreF8vB4aVMYkGMeJV1OEQT8KGy3YUneM70Jt+TugfI82fWSzLmnEvn545lYgExf
-	bRrvNVZta4NaJcfhT/rqOGZQY97UTQUjs3fZGRXCeM6pFUi0vfXxs4XNe/ADCdDoE8mqvIJxJC1
-	7KZldaoKGq0v2ETkA4EnGGfrJ72KGmHX1N4YxDGwQb3/MfjyohUkxJKCTz+gPl6EibQ0CoSg==
-X-Received: by 2002:aa7:cb4d:0:b0:6d1:dff1:d7cc with SMTP id
- 4fb4d7f45d1cf-6d2b58c054cmr4908a12.33.1797882190451; Mon, 21 Dec 2026
- 11:43:10 -0800 (PST)
+        bh=C/149cAFvfCpePbiwB+xnfoPhdCSij4kq2LvUGcXTj8=;
+        b=NgCOFLd8qZjnaGljDb1G7jIBq8FanBdnY82gbNMLMyuILG29Xk5gLr6MdPcwvy6Hyl
+         y1kzDcExIbWH07FGujktTiHZUpgY1GhWdWs4Ak4dlcnhYUXZBQNvclazve7F/dUxKzWd
+         cC5V/ZFU2DvU+FMnSjggQz7ONJZycE+VU9bYDna1ucIZpidN70AzMZDJ8N7oOqFBCtZj
+         r2fVu+u8onMXXYY0z76bAR0Rfsn44hUuQOq8h6W4IdJcbyXLTi4JxzWNIfOsvwgwH/yr
+         9jItu1n+obj8UJbaf2YySmDsXX196/W0XLrqZ5X2aA9aUwq6mHkmp6Y+JbpnQobG3D2P
+         Um3A==
+X-Forwarded-Encrypted: i=1; AL+hErFs5yjRkTeMkzGY8gXRes6CnyY5M4Jz0EuBNU8mJWToXS1mZyMkT2Ypl39vUXRQjUuPLRYid0KYJdtFZJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgesH00sposNK11Yvp48ljK0alJvENZ0Dw8f759Grg+WejJlkj
+	fMoE8XjTmV/IfKsG2Y+1gaQXvCDiZNW73IA97GUFDcWXaO+iEp+fn2sxf3NRcvZcRA==
+X-Gm-Gg: AZFdTZcTIOTCia4qHhHy2g8IwNLQC2H39scqFiI/njlOXGp1l2f+Q3SZaxfjyoNwDym
+	Tq3rRF3nRmzTA+nowP3Wi5LWobIxj7GSc7YX7RiNQrKht9kTIs60yjRUXedH1V7PRJr2qe0aTqi
+	o+I9h6Iw942EWoy+8dQb5StUe5wM1j0/tKyQ+VhInrSprvBe2Io+1yefk6RAvX9Ju+1bH+c5elj
+	1t1kn19WjqREtrdtzkdbmzO6zfvUy/QZDUdAvzOaY6WRRkXvaj351CiTahHrV3BrKtHToKVhtPx
+	aoOFHncwi6pvXQn+wB3YkgQ3yKSmOUVTqcq8prhj3A74XvU6cexJUO/zWsDBwbO1hrXX7ukoeDo
+	R2SzEpu8fwhljPQwjTMZ13tLZjb4egbv1UDprOBIiUVYGT6HtFyOw+S3daWCeUQhnhsr81ix8rL
+	rPcIh7ux82YF1pN7tgFsUjsyqvcaUbEZxV7xn5lEsJA9F/zqIUeIFMScCExdKQ+ZmKRwlBDh+5X
+	xJIf2NbkTLUy4UyUqRW74NwJMZnBrZ+nDx4nG7k9jmSy1BHnqHXUXfmAeCY3VV0Wq01TvcinUuC
+	NX6bido6Y0Ze4Kh8PdXBYMkztRaiUqg1oxt9oDvH8FO/NDVncSUYiG3+TdqT/uNDUagysQPNxhe
+	xjHHl8MMQvfXNq1hV3w==
+X-Received: by 2002:ac8:5f13:0:b0:560:4203:6aba with SMTP id d75a77b69052e-5606c4942c9mr138984381cf.51.1797882249502;
+        Mon, 21 Dec 2026 11:44:09 -0800 (PST)
+Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56077113824sm50865401cf.15.2026.12.21.11.44.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:44:08 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:44:06 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v11 2/6] usb: gadget: gadgetfs: isolate ep0_write()
+ buffer and reduce setup race
+Message-ID: <b30768cc-5623-49a1-8a42-28df5f3a9b0d@rowland.harvard.edu>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
+ <2a014be7-e345-4eef-a15a-52f339589aa1@rowland.harvard.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,131 +103,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-2-almasrymina@google.com> <20261216140431.3ecf9385@shazbot.org>
-In-Reply-To: <20261216140431.3ecf9385@shazbot.org>
-From: Mina Almasry <almasrymina@google.com>
-Date: Mon, 21 Dec 2026 11:42:56 -0800
-X-Gm-Features: Aa3M54qZE4NuaGOxXdW9Gq_XwplDryKKNP-_7RThNY0UAg9l0FUx7DVeGJf6NIE
-Message-ID: <CAHS8izOq82Aap9kGGda6pkhYGF=2YU4saoM4Kh3uNLsyHKQy2g@mail.gmail.com>
-Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
-To: Alex Williamson <alex@shazbot.org>
-Cc: Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, 
-	James Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Raghavendra Rao Ananta <rananta@google.com>, Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, 
-	Ankit Agrawal <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2a014be7-e345-4eef-a15a-52f339589aa1@rowland.harvard.edu>
 
-On Wed, Dec 16, 2026 at 1:05=E2=80=AFPM Alex Williamson <alex@shazbot.org> =
-wrote:
->
-> On Fri, 11 Dec 2026 19:00:47 +0000
-> Mina Almasry <almasrymina@google.com> wrote:
->
-> > vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() an=
-d
-> > vmf_insert_pfn_pud() in the kernel that hardcodes write=3Dfalse instead=
- of
-> > passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
-> >
-> > On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mas=
-k
-> > this bug because vma->vm_page_prot already has _PAGE_RW set. However,
-> > when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
-> > with write=3Dfalse install a read-only huge entry without calling
-> > pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
-> > write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which cal=
-l
-> > vma->vm_ops->huge_fault() to upgrade the entry in place. Because
-> > vfio_pci_vmf_insert_pfn() passes write=3Dfalse, insert_pmd() and
-> > insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
-> > VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loo=
-p
-> > and host CPU soft lockup on the next userspace or KVM guest MMIO store.
-> >
-> > In practice, this livelock is triggered with userspace soft-dirty
-> > tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
-> > pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
-> > an unprivileged process holding a VFIO device fd writes "4"
-> > (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
-> > VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
-> > vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
-> > subsequent huge faults. On architectures with software dirty tracking
-> > such as arm64 without hardware DBM, passing write=3Dtrue also avoids an
-> > extra minor fault on initial write insertion (since pmd_mkdirty() clear=
-s
-> > PTE_RDONLY immediately rather than waiting for a second fault through
-> > huge_pmd_set_accessed()).
-> >
-> > This bug was found by code inspection while auditing huge_fault handler=
-s
-> > and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
-> > 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
-> >
-> > Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
-> > vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
-> > dirty and writable.
-> >
-> > Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
-> > Cc: stable@vger.kernel.org
-> > Cc: Ankit Agrawal <ankita@nvidia.com>
-> > Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-> > Cc: David Matlack <dmatlack@google.com>
-> > Reviewed-by: James Houghton <jthoughton@google.com>
-> > Signed-off-by: Mina Almasry <almasrymina@google.com>
-> > ---
-> > v3 -> v4:
-> > - Rebased onto vfio/next (no code changes).
-> > - Clarified commit message impact for arm64 without hardware DBM (avoid=
-s
-> >   an extra minor fault rather than livelocking).
-> > - Collected Reviewed-by from James Houghton.
-> >
-> > ---
-> >  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
-> >  1 file changed, 4 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_p=
-ci_core.c
-> > index 511dcb49d2f6..98b9d1f84536 100644
-> > --- a/drivers/vfio/pci/vfio_pci_core.c
-> > +++ b/drivers/vfio/pci/vfio_pci_core.c
-> > @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pc=
-i_core_device *vdev,
-> >                                  unsigned long pfn,
-> >                                  unsigned int order)
-> >  {
-> > +     bool write =3D vmf->flags & FAULT_FLAG_WRITE;
+On Mon, Dec 21, 2026 at 02:19:41PM -0500, Alan Stern wrote:
+> On Sat, Dec 12, 2026 at 11:41:16PM +0900, Jing Lin via B4 Relay wrote:
+
+> > @@ -1299,27 +1300,55 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+> >  
+> >  		len = min_t(size_t, len, dev->setup_wLength);
+> >  		if (dev->setup_in) {
+> > -			retval = setup_req (dev->gadget->ep0, dev->req, len);
+> > -			if (retval == 0) {
+> > -				dev->state = STATE_DEV_CONNECTED;
+> > -				++dev->udc_usage;
+> > -				spin_unlock_irq (&dev->lock);
+> > -				if (copy_from_user (dev->req->buf, buf, len))
+> > -					retval = -EFAULT;
+> > +			unsigned int	generation = dev->setup_generation;
+> > +			void		*kbuf = NULL;
 > > +
-> >       lockdep_assert_held_read(&vdev->memory_lock);
-> >
-> >       if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
-> > @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_=
-pci_core_device *vdev,
-> >               return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
-> >
-> >       if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order =3D=3D P=
-MD_ORDER)
-> > -             return vmf_insert_pfn_pmd(vmf, pfn, false);
-> > +             return vmf_insert_pfn_pmd(vmf, pfn, write);
-> >
-> >       if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order =3D=3D P=
-UD_ORDER)
-> > -             return vmf_insert_pfn_pud(vmf, pfn, false);
-> > +             return vmf_insert_pfn_pud(vmf, pfn, write);
-> >
-> >       return VM_FAULT_FALLBACK;
-> >  }
->
-> Applied only the fix here to vfio next branch for v7.5.  We should
-> continue pursuing the selftests.  Thanks,
->
+> > +			if (len > 0) {
+> > +				spin_unlock_irq(&dev->lock);
+> > +				kbuf = memdup_user(buf, len);
+> >  				spin_lock_irq(&dev->lock);
+> > -				--dev->udc_usage;
+> 
+> You should keep the increment and decrement of dev->udc_usage around 
+> this memdup_user() call, just like the code does for the copy_to_user() 
+> call in ep0_read().
 
-Thank you sir; continuing to pursue the selftest.
+Forget this comment; I made a mistake.  dev->udc_usage matters only for 
+unlocked calls to a UDC function, not for copying to/from userspace.
 
---=20
-Thanks,
-Mina
+> Also, I don't really see any benefit to clearing dev->setup_abort here.  
+> That flag means a new setup packet has arrived since the user program 
+> read the one it's responding to, and this fact remains true even after 
+> the -EIDRM code is returned.  (Of course, the same reasoning applies to 
+> the code at the start of this function, and the two places should behave 
+> the same way.)  In the end, the only difference it makes is whether we 
+> return -EIDRM or -ESRCH if the user tries writing to ep0 again before 
+> reading the next setup packet, so it's not a big deal.
+
+I see that patch 3/6 uses setup_abort in a more substantial way, so 
+never mind this comment also.
+
+Alan Stern
