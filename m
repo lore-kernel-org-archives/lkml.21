@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875174;
-	b=jEaZ7k5hqWOUiCtDtc4OwSx6p86KzLaZVG0mnKA/KNpFBtj6u0+kSyPn/Jf5rMufzbOr
-	 EJ5vkXPP1iV7H5sYjwkT3J8icmP95SlDcJxwnpLcyu8sJ2hfr9PsYLiHpxr74ARMTV/gs
-	 6vdFsk1c7Yu0+7MFEIZRSUcLWTqv2jRHWmrViJanH0Fcm06SGclbdouYnmc4zFQtoy5C8
-	 0OJWvzXuZg7/IydI2GxXKuSVO7ExrlUp5i6mQMrcZsswM2PZUSFli5xjWjRN6v+hX/1k6
-	 JGkmXkrvB3B8PP8Tk8hf/px4o3m2ejHENUeqDPVQgXyFWfHecLOfMh6xpuMMd6jENkQ==
+	t=1797875185;
+	b=pH6jcv/l0xRN05RbeIt/ki7Hyshw0MBc3s6BT48BbAaZqBvC2nlBNjgr38Xcke8HRhRa
+	 3jiOuGHK4pbwoOGLPP8XrRCs8oYdGu38gmtplJj/CNbtbao2p/hSakee+IvgeynPZJj3i
+	 x4O9F/echZphKWS59uwSnNyAlLHoOR610hL9yXebOKNXg/salCd/FcypyR+J/hc9PGxL5
+	 3y8ZS5tOUOy6JgjJ6nh4NUehSFW3eaq5dZZvzuzPo3jnzYIgx9+nbV80VMgDQ/mNvxXBR
+	 /mIo1TvPzF+azHs12YZF8NFmxQHOv3WxifC2c05AqoL0GYSs10AKK2qVjzOJ3n2HB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875185;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=wIGPeCrJwyhrbEzzoS0rnvZ5ZCwwnE+Q7U12ARo4c2A=;
-	b=zySpDPhE5kooGCLeC7gjGWzezCcpmfuF08MRAewGSapUGnXZ7q8iadWahGn2cA3ht7mw
-	 wiY4NvpfmcV6/NZDdbF3EbZU/FAAOh/FuwWrAEMqxkw5WbFVpVG6h7lYHF6Znpgc6nLWI
-	 7lmBEtlfWLj/TdIz+PPPlcz2fgnH9DYG4/g8hnMe5tyETQbGRC4zqk0NN6FDkRJe7nBcy
-	 gtgagrDnfnisJONvZQTgYXH2xxOIX4jnGNTzdaRmyO9pfIsFnuDzNcQM0f+2xCmPBwKtW
-	 4p6O90YYJ8JARKPGwdHsCl+s2AXLj6ck3Jh6qHJhApySgZSvsY2UfvBFHngmxekwuqA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
+	b=TP4uAKil+koiE8R+93K07Dj1Ymh9Uh7Au2K8KAFnVE0x9+KZkUTCaVqVBmn5s0BSHyRP
+	 dSA4We9rSiC88dJFBJlfp9e+OXbiUjDE8fOMZgULYKRed8qEnfy9jCm8WisTEA5HzFZnW
+	 3jwvI7KKJ+fTN4j0A+gCuB8xh5vNy5Kynim8LwNBkW2rx4HJIpn3Dkvx82ZNl4B+Yxq3S
+	 dlF/JhGC18oTmFH51Iv+Q+PaRBlDEzfXsQDIpXqrgIMOYYMsI0XtXD1m2fzIfaQkZIlJs
+	 fhbuNbyBIeB6gqlfS9bmlBz549Zc5gJSPitHXH2eST4dAj+OattdRPm9s4ii8qddU6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZG8XzQZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81583608A8CE;
-	Mon, 21 Dec 2026 17:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7558618929E;
+	Mon, 21 Dec 2026 17:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZG8XzQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 587991F000DA;
-	Mon, 21 Dec 2026 17:46:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F651F000D9;
+	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875174;
-	bh=wIGPeCrJwyhrbEzzoS0rnvZ5ZCwwnE+Q7U12ARo4c2A=;
+	s=k20260515; t=1797875184;
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fZG8XzQZiSDOe75jEBFZr7kh3LQnek/4JN5813QjCaknkLprXZ4ZR5G3TgN4sCOMA
-	 9pi4sq/6YnJ8tiEZR1TnTvBaFOcFVsQCMs7wUidw3JiBjv8lZ6Rt95R7uqlgdQCoTK
-	 KYEZTuDCo8424eLGEtC38hTSqq3oCxdIXwYl9YN6ZRaNtxcry+Q0tE5G0Pv+mHeWd+
-	 gfsZgfF7Peaj0MqqNEQA9IPcntuVDtZlpLD9HxI/GlGZToWQqgfl9Qae74milBQyiF
-	 XdjO5MlECavLIpYev+c56+6D5yaW2GXaYT+BJhn9uqAd3b+kJ+xjE0yYN5xYeoKL5R
-	 VFtDkdY/tFv9g==
+	b=h0T6jZJJyYCN2AXN2lApVO0qfG7pyQEEAsabwBrQqXu2o266j9qI5GEZBPhtsWuQE
+	 Ot0Nhyn/6Vug2eFxmVsk15P98LQEAtlV8TWmUMBbX41y++4OpCHpi2rYl0h1IFeWVB
+	 SWBxcw7y19H7huYRJ3LMvhKIcvJ8sXK4SXuH4YjvzlqLns444A1RPWQa0wujwxX/0H
+	 k6mlgV5Zs4s5aGxzuvkIbu+9SnQXbwWLDLF6BxBW/v+WX0+/OgvIF1zN72E0zRLNQu
+	 OPYcuinkbS/DUwAZAba3vJAATq3//iEPlBa/jhi5rB7ryk32tZXXhjgzUn5HTOyR3g
+	 R6F46ibUgqg/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aritra Das <aritra.rohit2003@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: kai zhang <zhangkai.cool@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	logang@deltatee.com,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: Add USB ID 13d3:3556 for RTL8821CE
-Date: Mon, 21 Dec 2026 12:06:37 -0500
-Message-ID: <20261221171316.1184659-1082-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI/P2PDMA: Add Intel Xeon E3 v4/E5 v4/E7 v4 host bridge to allowlist
+Date: Mon, 21 Dec 2026 12:06:43 -0500
+Message-ID: <20261221171316.1184659-1088-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,220 +67,287 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aritra Das <aritra.rohit2003@gmail.com>
+From: kai zhang <zhangkai.cool@gmail.com>
 
-[ Upstream commit 7adde1e5216e984480a7e29f00028951fd7f3dc1 ]
+[ Upstream commit e7b44579a6b4495c03720da49f2eeaf13a94ba69 ]
 
-The onboard Realtek RTL8821CE combo card on the ASUS PRIME B550-PLUS
-AC-HES presents its Bluetooth function as USB ID 13d3:3556. This ID is
-missing from quirks_table, so btusb matches the device only through the
-generic Bluetooth class entry in btusb_table and driver_info stays zero.
-BTUSB_REALTEK is therefore never set, btrtl never runs, and the
-controller keeps executing its on-chip ROM firmware instead of loading
-rtl_bt/rtl8821c_fw.bin and rtl_bt/rtl8821c_config.bin.
+For P2P paths routed through a host bridge, the P2PDMA core consults an
+allowlist of known-good hardware. Add Intel 8086:6f00 with
+REQ_SAME_HOST_BRIDGE so the entry permits peers only below the same host
+bridge.
 
-In that state BLE HID peripherals are unusable. A HHKB Hybrid keyboard
-pairs and enumerates as a HID device, then the link drops within 10-30
-seconds, repeatedly. The same keyboard is stable on the same host under
-other operating systems.
+The bridge was tested on a single-socket Intel Xeon E5-2697A v4 system
+with two PCIe GPUs below different Root Ports of the same host bridge.
+Without the allowlist entry, peer access was rejected before a transfer
+was issued. With the entry, 64 MiB peer transfers completed in both
+directions with data integrity verified while the IOMMU used translated
+mode.
 
-Adding the ID lets btusb run the Realtek setup path:
-
-  Bluetooth: hci0: RTL: examining hci_ver=08 hci_rev=000c lmp_ver=08 lmp_subver=8821
-  Bluetooth: hci0: RTL: rom_version status=0 version=1
-  Bluetooth: hci0: RTL: loading rtl_bt/rtl8821c_fw.bin
-  Bluetooth: hci0: RTL: loading rtl_bt/rtl8821c_config.bin
-  Bluetooth: hci0: RTL: cfg_sz 10, total sz 34926
-  Bluetooth: hci0: RTL: fw version 0x75b8f098
-
-With the firmware loaded the same keyboard has stayed connected for over
-11 hours without a single drop.
-
-Device descriptor:
-
-T:  Bus=01 Lev=01 Prnt=01 Port=04 Cnt=02 Dev#=  2 Spd=12   MxCh= 0
-D:  Ver= 1.10 Cls=e0(wlcon) Sub=01 Prot=01 MxPS=64 #Cfgs=  1
-P:  Vendor=13d3 ProdID=3556 Rev=01.10
-S:  Manufacturer=Realtek
-S:  Product=Bluetooth Radio
-S:  SerialNumber=00e04c000001
-C:  #Ifs= 2 Cfg#= 1 Atr=e0 MxPwr=500mA
-I:  If#= 0 Alt= 0 #EPs= 3 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=02(O) Atr=02(Bulk) MxPS=  64 Ivl=0ms
-E:  Ad=81(I) Atr=03(Int.) MxPS=  16 Ivl=1ms
-E:  Ad=82(I) Atr=02(Bulk) MxPS=  64 Ivl=0ms
-I:  If#= 1 Alt= 0 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=   0 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=   0 Ivl=1ms
-
-Signed-off-by: Aritra Das <aritra.rohit2003@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Assisted-by: LLM
+Signed-off-by: kai zhang <zhangkai.cool@gmail.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20261007141558.59852-1-zhangkai.cool@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: Bluetooth: btusb: Add USB ID 13d3:3556 for RTL8821CE
-(upstream 7adde1e5216e9, in v7.4-rc1)
+Backport `e7b44579a6b4` to the checked-out **Linux v7.3.6** tree. It
+adds the exact PCI ID `8086:6f00` to an existing allowlist. The author
+demonstrated that the current rejection blocks working GPU peer
+transfers. The patch applies cleanly, and the existing
+`REQ_SAME_HOST_BRIDGE` check confines the change to peers below one host
+bridge. [Hardware test report](https://lists.openwall.net/linux-
+kernel/2026/10/07/1245) · [Local matching code](/home/sasha/linux-
+cve/drivers/pci/p2pdma.c:612)
 
-**Local tree:** v7.3.6. In 7.3.y the btusb driver now lives in
-`drivers/bluetooth/btusb_main.c`. The file was renamed by the stable
-backport 10ed5a995f9f8, which is upstream be58267a34ae.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Record:** The subsystem is Bluetooth/btusb. The verb is "Add" (a
-  device ID). It adds the 13d3:3556 Realtek RTL8821CE ID to
-  `quirks_table`.
-- **1.2 Record:** The only tags are the author's SoB (Aritra Das) and
-  the SoB of the Bluetooth maintainer Luiz von Dentz. There are no
-  Fixes:, Reported-by:, Tested-by: or Link: tags.
-- **1.3 Record:** Without the ID, the device binds only through the
-  generic class entry, so `driver_info` is 0. BTUSB_REALTEK is never
-  set, btrtl never runs, and the controller stays on its ROM firmware.
-  BLE HID devices then disconnect every 10-30 seconds. With the ID, the
-  rtl8821c firmware and config load, and the link stayed up for 11+
-  hours. The commit includes dmesg output and the full USB descriptor.
-- **1.4 Record:** This is an openly stated hardware enablement fix, not
-  a hidden one.
+| Step | Record: |
+|---|---|
+| 1.1 | **PCI/P2PDMA**, verb **Add**. Recognize an Intel Xeon host
+bridge for peer DMA across Root Ports. |
+| 1.2 | All trailers are `Assisted-by: LLM`, `Signed-off-by: kai zhang
+<zhangkai.cool@gmail.com>`, `Signed-off-by: Bjorn Helgaas
+<bhelgaas@google.com>`, and `Link: https://patch.msgid.link/202610071415
+58.59852-1-zhangkai.cool@gmail.com`. There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | On a single-socket Xeon E5-2697A v4, two GPUs sat below
+different Root Ports of the same host bridge. The author reported
+rejection before a transfer was issued. With the entry, 64 MiB transfers
+completed in both directions with data integrity verified and the IOMMU
+in translated mode. The report gives no test kernel version. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 1.4 | The subject describes the change accurately. Its practical
+effect is to correct a hardware-compatibility false negative with a
+documented user-visible symptom. |
 
-### Phase 2: Diff
-- **2.1 Record:** One file, +2 lines, one entry in the `quirks_table`
-  initializer. No function changes.
-- **2.2 Record:** Before, 13d3:3556 matched only
-  `USB_DEVICE_INFO(0xe0,0x01,0x01)` (btusb_main.c:83) with `driver_info`
-  0. After, the fallback `usb_match_id(intf, quirks_table)` in
-  `btusb_probe()` (btusb_main.c:4204-4210) returns `BTUSB_REALTEK |
-  BTUSB_WIDEBAND_SPEECH`, and the Realtek setup path (line 4274) runs.
-- **2.3 Record:** Category (h), a device ID addition to an existing
-  driver.
-- **2.4 Record:** The entry has the same flags as the sibling 8821CE IDs
-  0x3529 and 0x3533. The change cannot affect any other device.
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1 Record:** The 8821CE block came from 1eec3b95b5ce7 (2022,
-  13d3:3529). 0x3533 was added by 525459da4bd62a in 2025. Both are in
-  this tree.
-- **3.2 Record:** There is no Fixes: tag. This is a missing ID, not a
-  regression.
-- **3.3 Record:** A sibling commit, ac043b566ac3e ("Add Realtek
-  RTL8821CE device 13d3:3558", also in v7.4-rc1), adds the entry that
-  this patch uses as trailing context. ac043b566ac3e is not in 7.3.y.
-  The candidate has no code dependency on it, only a textual one.
-- **3.4 Record:** The author is a one-off contributor. The maintainer
-  applied the patch.
-- **3.5 Record:** The only dependency is the context issue described in
-  Phase 6.
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `drivers/pci/p2pdma.c`, **+2/−0**. It adds a model
+comment and one initializer in `pci_p2pdma_whitelist[]`. No function
+changes. |
+| 2.2 | On the normal host-routed mapping path, the missing Intel ID
+yields `PCI_P2PDMA_MAP_NOT_SUPPORTED`. With the entry and matching host
+bridges, the result is `PCI_P2PDMA_MAP_THRU_HOST_BRIDGE`. A request
+spanning distinct host bridges still fails the flag check. [Mapping
+decision](/home/sasha/linux-cve/drivers/pci/p2pdma.c:783) |
+| 2.3 | Hardware identification is the entire mechanism. The new entry
+uses an exact vendor/device pair and the same restriction as the
+neighboring Xeon entries. |
+| 2.4 | The change is surgical. The remaining hardware risk is that the
+ID may occur in configurations beyond the one tested. The exact match
+and host-bridge identity check limit that exposure. |
 
-### Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` found a single v1 (msgid
-  20260903170322.47004-1-aritra.rohit2003@gmail.com) and a patchwork-bot
-  "applied" notice. There were no later revisions and no objections.
-- **4.2-4.5 Record:** `b4 dig -w` and lore were not checked. The
-  maintainer SoB shows the right people reviewed it. A two-line ID
-  addition does not justify more digging.
+### Phase 3 — Git history
 
-### Phase 5: Semantics
-- **Record:** No functions change. Only `btusb_probe()` consumes the
-  entry, and only when this VID:PID is plugged in.
-- **Record:** btrtl.c:192-198 in this tree has the `RTL_ROM_LMP_8821A`,
-  rev 0xc, HCI_USB entry with `rtl_bt/rtl8821c_fw` and
-  `rtl_bt/rtl8821c_config`. This matches the commit's log
-  (lmp_subver=8821, hci_rev=000c), so the Realtek path works here.
-- **Record:** 0x3556 does not appear anywhere else in btusb_main.c, so
-  there is no conflicting entry.
+| Step | Record: |
+|---|---|
+| 3.1 | `52916982af48d` introduced P2PDMA’s conservative cross-Root-Port
+rejection in v4.20. `0f97da8310261` introduced the allowlist in v5.2.
+Blame attributes the neighboring Intel entries and
+`REQ_SAME_HOST_BRIDGE` to `494d63b0d5d0a`, first present in v5.4. All
+three are ancestors of local `HEAD`. This is a longstanding omission. |
+| 3.2 | No `Fixes` target to follow. The originating Intel allowlist
+commit explicitly anticipated adding further devices after hardware
+testing. |
+| 3.3 | Recent local file history includes other hardware IDs and
+`a77870df1b59b`, which gates the warning on verbosity. Upstream’s nearby
+Haswell ID addition, `0b9df403ddfa6`, affects a distinct entry. Neither
+is a prerequisite for this row. |
+| 3.4 | The author-email search under `drivers/pci/` found only this
+candidate on `origin/master` and no commits on local `HEAD`. The listed
+P2PDMA maintainers are Bjorn Helgaas and Logan Gunthorpe.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21094) |
+| 3.5 | The local table, vendor constant, flag, and comparison logic
+supply every dependency. The patch stands alone. |
 
-### Phase 6: Local tree
-- **6.1 Record:** The driver, the 8821CE table and the btrtl support all
-  exist in this tree. The ID is absent.
-- **6.2 Record:** I adjusted the patch path to btusb_main.c and tested
-  it:
-  - `git apply --check` failed, because the trailing context contains
-    the 0x3558 entry that 7.3.y lacks.
-  - `patch -p1` with fuzz also failed.
-  - Applying ac043b566ac3e first worked, and the candidate then applied
-    cleanly with an offset only. The resulting table is 3529, 3533,
-    3556, 3558, identical to v7.4-rc5.
-  - Otherwise the patch needs a trivial one-line context fixup.
-- **6.3 Record:** `presence.sh` reports both 7adde1e5216e9 and
-  ac043b566ac3e as ABSENT in pending-7.3.
+### Phase 4 — Mailing list
 
-### Phase 7: Subsystem
-- **Record:** This is Bluetooth USB, an IMPORTANT driver that ships on
-  many desktop boards and laptops. The subsystem is active, and device
-  ID additions to btusb are routinely taken into stable.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` recovered the submission by message ID after its search
+endpoint returned errors. `-a` identified one v1, and the PCI archive
+search found the same submission. The posted patch has the identical
+functional initializer. The committed version adds the model comment.
+[Submission and replies](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.2 | `b4 dig -w` identified both P2PDMA maintainers as recipients,
+with `linux-pci` and `linux-kernel` copied. Helgaas replied that he
+applied it upstream. Sashiko reported no issues in an automated review.
+The three-message thread contains no objection or stable nomination.
+[Review thread](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.3 | The linked submission is the first-hand hardware report. It
+documents one system. The author/topology searches found no separate bug
+report or additional affected user. [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 4.4 | The submission is a single, unnumbered patch. The retrieved
+thread and author search identified no companion patch or later
+revision. |
+| 4.5 | The stable archive mirror returned no results for `P2PDMA` and
+`6f00`. Direct lore queries were inaccessible, and additional mirror
+queries encountered an anti-bot page. No stable-specific endorsement or
+objection was verified. [Stable archive query](https://lore-
+kernel.gnuweeb.org/stable/?q=%22P2PDMA%22+%226f00%22) |
 
-### Phase 8: Impact and risk
-- **Who is affected:** Owners of this IMC/AzureWave RTL8821CE module,
-  such as the ASUS PRIME B550-PLUS AC-HES onboard combo card.
-- **Trigger:** Every boot with the device present.
-- **Failure mode:** BLE peripherals are unusable because of repeated
-  disconnects. This is MEDIUM-HIGH for affected users: their hardware
-  does not work properly.
-- **Risk:** Very low. It is two lines in an ID table and only affects
-  this VID:PID.
+### Phase 5 — Code semantics
 
-### Phase 9: Synthesis
-- **Evidence for:** It is a textbook device ID addition to an existing
-  driver. The commit documents a real hardware failure and verifies the
-  fix. It has the maintainer's SoB and carries essentially no risk.
-- **Evidence against:** It does not apply without help in 7.3.y, which
-  is purely a context problem.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS. The entry matches its siblings exactly.
-  2. Fixes a real bug: PASS. BLE disconnects were reported with logs.
-  3. Important issue: PASS, under the device ID exception.
-  4. Small and contained: PASS. +2 lines.
-  5. No new features or APIs: PASS. Only a device ID.
-  6. Applies to this tree: PASS, either with ac043b566ac3e (13d3:3558,
-     itself an equally valid ID backport) queued first, or with a
-     trivial context fixup.
-- **Exception category:** New device ID for an existing driver.
+| Step | Record: |
+|---|---|
+| 5.1 | Only the static table changes. Its direct reader is
+`__host_bridge_whitelist()`. |
+| 5.2 | `host_bridge_whitelist()` calls that reader from
+`calc_map_type_and_dist()`. The calculation serves
+`pci_p2pdma_distance_many()` and, on a mapping-cache miss,
+`pci_p2pdma_map_type()`. These are device compatibility and DMA mapping
+paths. [Call sites](/home/sasha/linux-cve/drivers/pci/p2pdma.c:818) |
+| 5.3 | `pci_find_host_bridge()` identifies each endpoint’s host bridge.
+The outer helper compares their pointers. The inner helper obtains the
+root device through `pci_host_bridge_dev()`, checks vendor/device, and
+rejects a flagged entry when the pointers differ. [Host-bridge
+comparison](/home/sasha/linux-cve/drivers/pci/p2pdma.c:649) |
+| 5.4 | One verified userspace path is a DRM PRIME import between Xe
+devices. `xe_gem_prime_import()` attaches the DMA buffer, and
+`xe_dma_buf_attach()` checks P2P distance. A negative distance clears
+peer access. A second path is NVMe target namespace enable through
+configfs, where an incompatible explicitly selected provider produces
+`-EINVAL`. These are in-tree examples. The report does not identify the
+GPU driver used in the test. [Xe attachment](/home/sasha/linux-
+cve/drivers/gpu/drm/xe/xe_dma_buf.c:25) · [NVMe target
+check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
+| 5.5 | Local Intel IDs `3c00`, `3c01`, `2f00`, and `2f01` use the same
+flag. The table has no Intel wildcard that already covers `6f00`. [Local
+allowlist](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+Makefile agrees. The checked-out file contains the rejecting code and
+lacks the candidate ID. |
+| 6.2 | `git apply --check --verbose` succeeded at line 543 with a one-
+line offset. The actual upstream diff also applied to a temporary copy
+of the file from `HEAD`. No backport edits are needed. |
+| 6.3 | Path-limited ID and commit-message searches found no equivalent
+local change. Inspection of the numeric constants behind the named Intel
+entries also ruled out an existing alias for `6f00`. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — shared PCI peer-DMA infrastructure used by GPU
+and storage drivers. This change affects a specific host bridge and
+routing topology. |
+| 7.2 | The latest 20 commits under `drivers/pci/` show active
+maintenance, including four P2PDMA fixes. Blame shows that the same-host
+restriction itself dates to 2019. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users need `CONFIG_PCI_P2PDMA`, a matching `8086:6f00`
+bridge, and a workload requesting host-routed peer DMA. [Build
+configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
+| 8.2 | The rejection is deterministic for the reported topology. A user
+with render-node access and a suitable DMA-buffer file descriptor can
+reach the Xe compatibility check through `DRM_IOCTL_PRIME_FD_TO_HANDLE`,
+which permits render clients. Deployment prevalence and the test
+author’s privileges are unverified. [DRM ioctl
+permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) |
+| 8.3 | **MEDIUM** — the requested hardware operation is unavailable.
+The report documents denial before DMA and gives no evidence of a crash,
+corruption, or security failure. |
+| 8.4 | **High benefit for affected workloads, low regression risk.** An
+isolated before/after test of the local matching functions exercised
+393,216 cases using stand-in host bridges. The sole changed result was
+acceptance of same-host Intel `6f00`. Pairing it with a distinct,
+allowlisted Intel `2030` bridge still yielded rejection. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** demonstrated hardware function, verified rejection in
+local code, exact ID, existing topology restriction, clean application,
+and an explicit stable-rule exception. **Against:** hardware coverage is
+limited to one reported configuration. **Unverified:** behavior on other
+systems sharing the ID, independent hardware replication, and the exact
+kernel used in the report. |
+| 9.2 | **1. Correct and tested — PASS.** Author’s bidirectional
+hardware test and local matcher comparison. **2. Real user impact —
+PASS.** Peer access was refused. **3. Serious failure — FAIL** under the
+crash/security/corruption/deadlock criterion. The demonstrated severity
+is functional. **4. Small and contained — PASS.** Two added lines in one
+table. **5. No new feature or API — PASS.** The existing mapping policy
+gains one device ID. **6. Local applicability — PASS.** The upstream
+diff applies cleanly. |
+| 9.3 | **Device-ID addition.** The checked-out stable rules explicitly
+admit a patch that adds a device ID as an independent ground for
+inclusion. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 | Recommend inclusion in **v7.3.6** on the device-ID exception,
+supported by the hardware result and the verified scope of the local
+behavior change. |
 
 ### Verification
-- [Phase 1] Parsed the tags: only the author's and maintainer's SoBs. No
-  Reported-by:, Link: or Fixes:.
-- [Phase 2] Read `btusb_probe()` (btusb_main.c:4204-4210): the
-  `quirks_table` fallback runs only when `driver_info` is 0, which
-  confirms the mechanism.
-- [Phase 3] `git blame` on the 8821CE block: 1eec3b95b5ce7 (2022) and
-  525459da4bd62a (2025), both present.
-- [Phase 3] `git merge-base --is-ancestor`: 7adde1e5216e9 and
-  ac043b566ac3e are both in v7.4-rc1 and neither is in HEAD.
-  10ed5a995f9f8 (the rename) is a 7.3.y stable backport of be58267a34ae.
-- [Phase 4] `b4 dig -c -a`: a single v1 and a patchwork "applied"
-  notification.
-- [Phase 5] btrtl.c:192-198 has the 8821C USB entry with the rtl8821c
-  fw/config names.
-- [Phase 6] Test-applied in a scratch copy: the patch alone fails on
-  context (0x3558). With ac043b566ac3e first, both apply with offsets
-  only.
-- [Phase 6] `presence.sh`: both commits are ABSENT in pending-7.3.
-- UNVERIFIED: the `b4 dig -w` recipient list and the content of the
-  BlueZ CI reply.
 
-**Backport note:** Queue ac043b566ac3e (13d3:3558) before this patch, or
-fix up the one line of context by hand.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`, read the commit body
+and every trailer, and confirmed mainline ancestry. |
+| 2 | Examined `git show --numstat --patch`, the complete local table,
+and the mapping decision. Confirmed one initializer and one comment. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and searched path-limited file, function, and author history.
+Checked maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three recovered messages, cross-checked public thread mirrors, and
+searched PCI and stable archives. Direct lore access and some search
+variants failed as recorded above. |
+| 5 | Traced readers, callers, and callees in PCI, DRM PRIME, Xe, DMA-
+BUF, and NVMe target code. Checked the neighboring IDs, flag handling,
+render permission, and configfs entry point. |
+| 6 | Checked the tag, Makefile, `HEAD` file, named PCI ID constants,
+and path-limited history. Compared upstream context, dry-ran the diff,
+and applied it to a temporary copy. |
+| 7 | Read the PCI/P2PDMA maintainer entry and the latest 20 local PCI
+commits. |
+| 8 | Checked Kconfig, object selection, and caller error handling.
+Compiled the original and patched matching functions and compared every
+16-bit device ID for Intel, Google, and NVIDIA in same-host and
+distinct-host cases. This exercised software policy only. I did not run
+a kernel build or repeat the physical DMA test. |
+| 9 | Compared the findings with the checked-out stable rules, including
+the separate device-ID provision. |
 
 **YES**
 
- drivers/bluetooth/btusb_main.c | 2 ++
+ drivers/pci/p2pdma.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index dc12898cf4fd3..f7a7e96a50131 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -527,6 +527,8 @@ static const struct usb_device_id quirks_table[] = {
- 						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x13d3, 0x3533), .driver_info = BTUSB_REALTEK |
- 						     BTUSB_WIDEBAND_SPEECH },
-+	{ USB_DEVICE(0x13d3, 0x3556), .driver_info = BTUSB_REALTEK |
-+						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x13d3, 0x3558), .driver_info = BTUSB_REALTEK |
- 						     BTUSB_WIDEBAND_SPEECH },
- 
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 19dbc98c4cb9d..3efb334b08e9c 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -543,6 +543,8 @@ static const struct pci_p2pdma_whitelist_entry {
+ 	/* Intel Xeon E5/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x3c01, REQ_SAME_HOST_BRIDGE},
++	/* Intel Xeon E7 v4/Xeon E5 v4/Xeon E3 v4/Xeon D */
++	{PCI_VENDOR_ID_INTEL,	0x6f00, REQ_SAME_HOST_BRIDGE},
+ 	/* Intel Xeon E7 v3/Xeon E5 v3/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x2f00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x2f01, REQ_SAME_HOST_BRIDGE},
 -- 
 2.53.0
 
