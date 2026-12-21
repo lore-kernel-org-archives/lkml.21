@@ -1,67 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874138;
-	b=sk1ZmP392DrLkKrsgCtPncWkL9+5w2icZMAhTyYo3EiH01AbXo5k4bDI3290tn7UaW+Q
-	 airsJvYUTGm40IiCGrxZjwVUlr0mAvG/k22UtmFAj8mESQKet3mlwUksE5IZqhU4XUKVz
-	 xHHLujtjEm9GjmgAKwfdN/w654Zslpy7EhYFAyB3Byn/5J5T8U+zH1/etqO5UZqSXkUzn
-	 fKEFF8Qq6oe/OF/IHjBVHm/VGtYgUVsyUUVznNU77HtoUIxD53H0k00HNeMpG+2+46C/Q
-	 2rtItP0DUfSatkbrJZ4jrRWdRXbkHJFGGvik7GCgURLYxHzGeyhQh0rzRjLaPdKOVew==
+	t=1797874143;
+	b=iMNSbeiYVaOqHa5OEZtWO5FqsWiNjVdNHX8v0X1ESIBORqWc/ZFORvRJMI2BV9w3ADex
+	 vWeP/HrPxo7l9TAOF6nH4qubmtmmEVDc5p3ReVEFV75NUN8505mn1tYR7Lz56kf1/7y8k
+	 RRHYqZsWanQ0awimEDjlon8RE1Kgk6MvKUG2K5ORcL/bxqzpD/GE4j7uPJbkAVDpS9/kR
+	 gsJBfjsJfxIDJWmHQKPUyClvG/heOQkWex08DyQ+4dUE3lECG1rmrGH2X6CHDB79fkD10
+	 V9b6X240LdN0XMWBE0IGTaYN47H3vhEBvaH6atCqD5tVv2fJuZAa1kAS+cze7cJmbYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
-	b=TF7uvSmoEsjYsBY24TPt+fcXjdnf8iPIgpcY8oQi+UwTHuYqsXEwUkYKH9J+SRw8hlix
-	 jth9BlAZDM5a2v+ylnscmjQkj8bIUZXy8FgLT4vOF1Ezi1ttvd0gj5W1kRY4InP/ofto0
-	 P8Jj4z8wrkjWAuf8PP2mF1WwDR7FITS8kf8US3c0htmM2cmk9UBn4oUVc8DfPu4V2dWWD
-	 ZSYW4Bm4u8nl5R3WU+tldLLhGQ1HDlj3p+sCwjzMAZfDtQSlvcw/09cBRxv+j1q6Sryf4
-	 J5X69w8fqKadlpOIv/xrlo5kPwTWBc1d2TgTdu7zpJDTg6Gi5f78Ad2xQQXwsuwKJJg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
+	b=JcV2CyvwAkt8zppZXcyAvYxG0pEfBDEALCFFTFXOzRUbCqrutRWm1Y7IMCbETYgu2/sV
+	 fyNopfn2jVUxy8j+p6/5gC+SXUITEyyzSoOFyOS7XNtaiyHLdBy5pts+n8sfG8eFxiLZ9
+	 FXjv+Qp4f+3gId2sOEINpQBaNk+hTFOSg19MIFUOrQngTGYR2S+xT8Rv7eVn2MXJmVwhA
+	 ztkHC8qFINwF1KzN9YyrK0zL9nmyhGug2IT2gnt6WsV5epmJcIgfO521ojWK8EmjWCHwR
+	 cLtjnUGHSOtxg/lDTa61VE45CMCcs8OqTfysPWG4l9icsAfPh77lwgATzVWvFZECvkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211FD60777A2;
-	Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B86093160;
+	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685C1F000DB;
-	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E51F00AC4;
+	Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874137;
-	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
+	s=k20260515; t=1797874143;
+	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JAHoUMDAal4o3kM0pqn3J+wSWGasmaS8kYYOnscMWy5hr/idWmTssiQm/elMDRiAf
-	 nOVhPbgDJ7+yjCk8CykWAYtnA5Zdg/q2iiAuPUKPtTrvr2q7kw4LTCxNEOED9wl5p6
-	 7UI5Du9gN/t3TgjDfkZ0+jotSK64tIjsIE6psOHGvPqihWs/VildGgjdICz7LzFa7g
-	 d7eBujG4dagkM6meI/BeSVMDPWU22YInxpxZA6LOPkPw2DfOU1/naMx8IIAb2xJv5A
-	 S6KYrp/fzDQ6wVqqTboWHX3AKPqpV4tgejLahv37Dff8ZIOC7Pzk5+Nw7WRntnmYxl
-	 hIiWsidVUdW8A==
+	b=h77jzogsQCjcs7jWYD9pAm8b9eyg7KEUOFpQuDUr8AhD3s9BrJ+r54A5KI9+fYPrP
+	 VWN1BC+r/KklkJqPri55L/lAnOa0lRAKXCWypZwLQk0uZHaST9X5XCTU/BRx4C9Rpk
+	 ImYflhXgF3ieUHWAX0jXNRRkzki61a3I7z7bPMd0PEpmD5WOw7OnyILH+BVfCVcvgq
+	 BFgqSjNOSvS7hnOjkeX01OoTa7THRD+V3iPYidon1yNgX0SCL+rVvYGB8agIrxll6x
+	 ah42Ro4UH/RF3pRatAILRvtacyRAm2G7U2MAsRp4Q4G2vYxmAgQn5oeMXcR2/TlxSp
+	 eeJsD4rmJYSmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
-	Alvin Lee <alvin.lee2@amd.com>,
-	Ray Wu <ray.wu@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Ju Nan <junan76@163.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	linus.walleij@linaro.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix missing APG regs for DCN60 HDMI
-Date: Mon, 21 Dec 2026 11:56:53 -0500
-Message-ID: <20261221171316.1184659-498-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
+Date: Mon, 21 Dec 2026 11:56:56 -0500
+Message-ID: <20261221171316.1184659-501-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,320 +69,413 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+From: Ju Nan <junan76@163.com>
 
-[ Upstream commit 1bb5d7034166c5324ba8f045f6dc110d6c727583 ]
+[ Upstream commit f33a24cc012d34f25bb9942681bd478a1757b806 ]
 
-[Why & How]
-Add missing APG instance for HDMI stream encoder.
+stm32_gpio_domain_activate() writes the EXTI interrupt multiplexer
+through a regmap obtained from the generic syscon driver. The irq core
+calls .activate from __setup_irq() with the raw desc->lock held, so this
+happens in a raw atomic section. regmap-mmio sets fast_io, and syscon
+does not ask for a raw spinlock, so the regmap is protected by a
+spinlock_t. On PREEMPT_RT that is a sleeping lock, which must not be
+taken there. lockdep reports it as soon as a GPIO interrupt is
+requested:
 
-Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
-Signed-off-by: Ray Wu <ray.wu@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+ [ BUG: Invalid wait context ]
+ 7.1.13 #7 Not tainted
+ -----------------------------
+ kworker/u8:1/29 is trying to lock:
+ (syscon:117:(&syscon_config)->lock){....}-{3:3}, at: regmap_lock_spinlock
+ other info that might help us debug this:
+ context-{5:5}
+ 5 locks held by kworker/u8:1/29:
+  #0: ((wq_completion)async){+.+.}-{0:0}, at: process_one_work
+  #1: ((work_completion)(&entry->work)){+.+.}-{0:0}, at: process_one_work
+  #2: (&dev->mutex){....}-{4:4}, at: __device_attach_async_helper
+  #3: (&desc->request_mutex){+.+.}-{4:4}, at: __setup_irq
+  #4: (&irq_desc_lock_class){-...}-{2:2}, at: __setup_irq
+
+The driver was already aware of running in atomic context there: it uses
+the _in_atomic() hwspinlock primitives around the very same access. The
+syscon lock is the one lock in that section it does not control.
+
+Program the mux from .alloc instead, which runs in a sleepable context.
+That callback already owns this resource: it reserves the mux line in
+pctl->irqmux_map under irqmux_lock, so writing the value it just claimed
+is a natural fit, and the value only depends on the bank.
+
+Nothing requires the mux to be reprogrammed at interrupt startup time:
+the domain has no .deactivate, .free() only releases the irqmux_map bit
+without touching the registers.
+
+Keep the access inside the existing irqmux_lock section rather than
+after it. hwspin_lock_timeout_in_atomic() deliberately skips the local
+lock that the other hwspinlock modes take, so its caller is responsible
+for disabling preemption and for excluding other local contexts; every
+other hwspinlock user in this driver relies on bank->lock for that.
+irqmux_lock plays the same role here, and it also turns the mux
+reservation and the mux write into a single critical section. Nesting
+the regmap spinlock_t inside irqmux_lock, itself a spinlock_t, is what
+the wait-context checker expects.
+
+Note that this bounds the semaphore hold time on !PREEMPT_RT only. On
+PREEMPT_RT spinlock_t disables neither interrupts nor preemption, so the
+hardware semaphore can be held across a preemptible section and a
+coprocessor contending for it may poll for an unbounded time. That is
+not introduced here: bank->lock is a spinlock_t too, so every existing
+hwspinlock user in this driver behaves the same way on PREEMPT_RT.
+Removing that exposure requires the EXTI mux regmap to be raw-spinlock
+based, which the syscon core does not currently offer, and is left for a
+separate change.
+
+While moving the code, release the mux reservation when the hwspinlock
+cannot be taken, which the .activate callback had no way of doing.
+
+Reported-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+Closes: https://lore.kernel.org/all/20220202174430.pf37tt6lua2op3gc@pengutronix.de/
+Signed-off-by: Ju Nan <junan76@163.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1bb5d7034166c` to the checked-out `v7.3.6` tree.** Its DCN60
-HDMI Fixed Rate Link (FRL) encoder requests audio packet generator (APG)
-instance 4, but the driver allocates register descriptors only for
-instances 0–3. HDMI audio setup then reads past the table to obtain
-register addresses. The patch adds and initializes the missing
-descriptor. Both hunks apply cleanly, and the patched source file
-compiled against this checkout. [Local table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:289)
-· [HDMI instance selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1455)
-· [APG register access](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:88)
+# pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
+(upstream f33a24cc012d3), evaluated for v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport to this tree.** The patch fixes a raw-
+spinlock nesting violation on PREEMPT_RT that lockdep reports on
+stm32mp1 boards when a GPIO interrupt is requested. It applies cleanly
+here. Its one prerequisite is already in 7.3.6. I found one narrow
+suspend/resume edge case that the patch could break; it is not verified
+on hardware and is described under "Concerns".
 
-- **1.1 Record:** Subsystem `drm/amd/display`, action `Fix`. The subject
-  identifies missing APG registers for DCN60 HDMI.
-- **1.2 Record:** The five trailers, in commit order, are `Reviewed-by:
-  Alvin Lee <alvin.lee2@amd.com>`, `Signed-off-by: Ilya Bakoulin
-  <Ilya.Bakoulin@amd.com>`, `Signed-off-by: Ray Wu <ray.wu@amd.com>`,
-  `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`, and `Signed-off-by:
-  Alex Deucher <alexander.deucher@amd.com>`. There is no `Fixes`,
-  `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
-- **1.3 Record:** The body identifies a missing HDMI encoder APG
-  instance. It gives no affected kernel version, observed audio symptom,
-  crash trace, or reproducer.
-- **1.4 Record:** This is an explicit bug fix. The detail established by
-  the code is that the missing instance leads to an out-of-bounds
-  descriptor read.
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject:** subsystem `pinctrl: stm32:`. The verb is "program …
+  from .alloc instead of .activate", a move of code that is really a
+  locking fix.
+- **1.2 Tags:**
+  - Reported-by: Uwe Kleine-König (Pengutronix).
+  - Closes: Uwe's 2022 lore report, titled "lockdep splat on stm32, v5.8
+    .. v5.17-rc1".
+  - Signed-off-by: Ju Nan (author) and Linus Walleij (pinctrl
+    maintainer).
+  - No Fixes:, Cc: stable, Tested-by or Reviewed-by tags. Sebastian
+    Siewior's Acked-by on v3 was not carried into the commit.
+- **1.3 Body:** `.activate` runs from `__setup_irq()` with the raw
+  `desc->lock` held. It writes through a syscon regmap that is fast_io
+  and protected by a `spinlock_t`. On PREEMPT_RT that lock sleeps, so
+  taking it there is invalid. The message includes the lockdep "Invalid
+  wait context" splat, reproduced on 7.1.13. As a side fix, the mux
+  reservation is now released when the hwspinlock times out.
+- **1.4 Hidden fix?** Yes. It reads like a code move, but it is a lock-
+  context fix for a long-standing bug that was reported in 2022.
 
-- **2.1 Record:** One file,
-  `drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, with
-  **3 insertions and 2 deletions**. The two hunks change a static array
-  declaration and `dcn60_apg_create()`.
-- **2.2 Record:** The first hunk grows `apg_regs` from four entries to
-  five. The second initializes index 4 alongside indices 0–3 before
-  passing `&apg_regs[inst]` to `apg31_construct()`. Both changes concern
-  normal resource initialization.
-- **2.3 Record:** The constructor stores the pointer. For instance 4,
-  forming that one-past-the-end pointer is legal. The invalid access
-  occurs later, when an audio callback reads a register offset through
-  it. The patch supplies both the storage and the values that those
-  callbacks require. [Constructor](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:105) · [HDMI
-  audio setup](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/
-  dcn60/dcn60_hpo_frl_stream_encoder.c:291)
-- **2.4 Record:** Regression risk is low. The existing initialization
-  macro fills all four fields of the descriptor, and the local DCN60
-  hardware header defines each APG4 offset and base index. The change is
-  confined to private driver data. [Initializer](/home/sasha/linux-cve/d
-  rivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.h:259) ·
-  [APG4 register definitions](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_offset.h:13614)
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+- **2.1 Scope:** one file, `drivers/pinctrl/stm32/pinctrl-stm32.c`,
+  +19/−27. It removes `stm32_gpio_domain_activate()`, adds the mux write
+  to `stm32_gpio_domain_alloc()` and drops `.activate` from
+  `stm32_gpio_domain_ops`. Surgical, single file.
+- **2.2 Flow change:**
+  - **Before:** `.alloc` reserves the `irqmux_map` bit under
+    `irqmux_lock`. On every `request_irq`, `.activate` takes the
+    hwspinlock and calls `regmap_field_write()` inside the raw
+    `desc->lock` region.
+  - **After:** `.alloc` reserves the bit, takes the hwspinlock, writes
+    the mux and releases the hwspinlock, all inside `irqmux_lock`. On
+    hwspinlock timeout it clears the bit again.
+  - The `-EBUSY` check still runs before the write, so a second bank
+    asking for the same line cannot overwrite the mux.
+- **2.3 Bug category:** synchronization / lock-context (wait-context)
+  violation, plus a small reservation leak on the error path.
+- **2.4 Quality:** small and readable, and the lock nesting is valid
+  (`spinlock_t` inside `spinlock_t`). The real behaviour change is
+  timing: the mux is now programmed once, when the mapping is allocated,
+  not on each `request_irq`.
 
-- **3.1 Record:** `git blame` attributes both the four-entry table and
-  the HDMI assignment `apg_inst = 4` to `7f7d7ea1fa515`,
-  *drm/amd/display: Add new sources for DCN6*. Ancestry checks place its
-  first mainline release in **v7.3**. It is an ancestor of `v7.3-rc1`
-  and local `HEAD`, and is absent from `v7.2`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
-  introducing commit and its surviving lines independently established
-  the origin.
-- **3.3 Record:** The local file history has four commits. Subsequent
-  changes cover FFE defaults, color management, and allocation helpers.
-  Upstream `41eca7350d8a2`, *Fix audio test errors*, changes DisplayPort
-  encoder shift and mask tables. It supplies no dependency for APG4.
-- **3.4 Record:** Ilya Bakoulin is a recurring AMD display contributor.
-  His path-limited history includes DP link-training and display power-
-  management fixes. The local `MAINTAINERS` lists Harry Wentland and Leo
-  Li for AMD Display Core and final signer Alex Deucher for AMDGPU.
-  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
-  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** The candidate references no prerequisite. The local
-  initializer, constructor, register definitions, and HDMI caller are
-  all present. The isolated object build confirmed that the patch stands
-  alone here.
+## Phase 3: Git history
 
-### Phase 4 — Mailing list
+- **3.1 Blame:** `.activate` comes from 0eb9f683336d (2016). The regmap
+  write dates from 2018–2019 and the hwspinlock use from 290a9f937e5a
+  (2020). The code is present in this tree.
+- **3.2 Fixes: tag:** none, so there is nothing to follow.
+- **3.3 Series:** this is patch 2/2 of v4. Patch 1/2 is 544b3f8042dd7
+  ("Fix the unit of the hwspinlock timeout", which introduced the
+  `HWSPNLCK_TIMEOUT_MS` name). It is already in 7.3.6 as 60b667cd95104.
+- **3.4 Author:** Ju Nan, an occasional contributor. They also wrote the
+  irqchip/stm32mp-exti timeout fix d31fbbade43f8.
+- **3.5 Dependencies:** the only one is 1/2, which is present. The file
+  blob at the upstream parent (`241684cd383b5`) is identical to the blob
+  at HEAD, and `git apply --check` succeeds.
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
-  AMD-GFX archive mirror yielded Ray Wu’s September 2 submission,
-  **patch 19/40**. Its Git patch ID matches the candidate exactly. The
-  exact-subject search found one revision, and the thread showed no
-  patch-specific objection or stable nomination. [Original submission
-  and thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260902050411.3473916-20-ray.wu@amd.com/)
-- **4.2 Record:** The original message went to `amd-gfx`, with both
-  Display Core maintainers, reviewer Alvin Lee, and tester Dan Wheeler
-  copied. Wheeler reported testing the series on two APUs and two
-  discrete GPUs, including audio/video playback. His report does not
-  identify a direct DCN60 FRL audio test. [Original
-  recipients](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260902050411.3473916-20-ray.wu@amd.com/) · [Test
-  report](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg151054.html)
-- **4.3 Record:** The commit and submission link no bug report. The
-  archive search established neither a field failure nor an affected-
-  user count.
-- **4.4 Record:** The submission was part of a 40-patch display series.
-  A later, separate patch assigns DisplayPort HPO to APG instances 5–8.
-  Its diff starts with the five-entry table produced by this HDMI fix.
-  It is downstream of this correction, with no prerequisite role here.
-  [Series cover letter](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150486.html) · [Later DisplayPort
-  patch](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg155459.html)
-- **4.5 Record:** Exact-subject and `DCN60 APG HDMI` searches of the
-  stable-list mirror returned no results. I found no stable-specific
-  technical objection.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Thread:** `b4 dig` found v4 at
+  `20261014160917.139241-4-junan76@163.com`.
+  - v1 used a raw-spinlock regmap approach and was dropped after review.
+  - v2 and v3 moved the write to `.alloc`.
+  - Sebastian Andrzej Siewior (PREEMPT_RT) acked v3: "It makes sense."
+  - Antonio Borneo (ST) raised a concern on v3: PA5 and PB5 would both
+    write the mux. v4 answers it by writing only after the `irqmux_map`
+    check passes; I confirmed this in the diff.
+  - The sashiko AI review of v4 2/2 found no issues. Its v4 findings
+    were on 1/2 only, about the PREEMPT_RT hwspinlock behaviour that
+    already exists.
+  - Linus Walleij applied the series for 7.4 and said: "perfect is the
+    enemy of good… follow up with separate fixes."
+- **4.2 Reviewers:** the pinctrl maintainer, the ST pinctrl developer
+  and the RT maintainer were all involved.
+- **4.3 Bug report:** Uwe's 2022 report shows the splat on stm32mp1 DK2
+  while booting 5.17-rc1, triggered when the stpmic1 PMIC probe requests
+  its IRQ. That is a common boot path on that board.
+- **4.4 Related:** this is 2/2 of the v4 series; 1/2 (the timeout fix)
+  is already in 7.3.6 (Phase 3).
+- **4.5 Stable discussion:** a lore search for the subject found only
+  the v1–v3 posting threads, nothing on the stable list.
 
-- **5.1 Record:** `dcn60_apg_create()` is the only modified function.
-- **5.2 Record:** It has three direct callers, all encoder constructors.
-  The local resource pool creates four DIO encoders and four HPO
-  DisplayPort encoders, whose current mappings use indices 0–3. Its one
-  HPO FRL encoder passes **4** for `ENGINE_ID_HPO_0`. [Resource
-  counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/
-  dcn60/dcn60_resource.c:571) · [Constructor
-  dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:519)
-- **5.3 Record:** `dcn60_apg_create()` allocates the APG object, fills
-  the register table, and calls `apg31_construct()`. The resulting APG
-  operations read the stored descriptor for audio setup, enable, and
-  disable. [APG operations](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:52)
-- **5.4 Record:** An AMDGPU atomic modeset can reach
-  `dc_commit_streams()` and DCN60 hardware programming. With an audio
-  resource on an FRL stream, `dcn60_apply_single_controller_ctx_to_hw()`
-  calls the FRL audio setup callback. That reaches
-  `hpo_enc60_hdmi_audio_setup()` and `apg31_se_audio_setup()`, which
-  reads the descriptor for register updates. [Atomic
-  commit](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5056) · [DCN60
-  audio dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:194) ·
-  [FRL callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:67)
-- **5.5 Record:** The sibling DCN42 and DCN42B constructors also
-  explicitly initialize APG table entry 4. [DCN42](/home/sasha/linux-cve
-  /drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1243)
-  · [DCN42B](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resour
-  ce/dcn42b/dcn42b_resource.c:1312)
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Functions:** `stm32_gpio_domain_alloc()` is modified;
+  `stm32_gpio_domain_activate()` is removed.
+- **5.2 Old and new callers:**
+  - Old path: `request_threaded_irq` → `__setup_irq`. That function
+    takes `raw_spin_lock_irqsave(&desc->lock)` at
+    `kernel/irq/manage.c:1596`, then calls `irq_activate()` at line
+    1744, which reaches `__irq_domain_activate_irq` → `ops->activate`.
+  - New path: `irq_create_fwspec_mapping()`, reached from
+    `stm32_gpio_to_irq()` or from DT interrupt parsing. That path
+    already sleeps (domain mutex).
+- **5.3 Callees:**
+  - The syscon regmap is fast_io; `drivers/mfd/syscon.c` sets no
+    `use_raw_spinlock`.
+  - On ARM, `PROVE_RAW_LOCK_NESTING` is `default y if ARCH_SUPPORTS_RT`
+    and cannot be turned off there. Every lockdep kernel on this
+    platform therefore hits the splat, and lockdep then disables itself.
+- **5.4 Reachability:** any GPIO IRQ request on STM32, typically at
+  boot.
+- **5.5 Similar code:** every other hwspinlock user in this driver
+  already runs under `bank->lock` (`spinlock_t`). The new `.alloc` code
+  follows the same pattern.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The checked-in source contains the four-entry table,
-  initializers 0–3, and the HDMI caller selecting 4.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  line offsets of −3 and −7. No backport edits were needed. A temporary
-  copy of the patched translation unit compiled with AMD display support
-  enabled. `nm -S` showed `apg_regs` occupies `0x50` bytes, exactly five
-  16-byte descriptors.
-- **6.3 Record:** The candidate is not an ancestor of local `HEAD`.
-  Inspection of the table and its consumer confirms there is no
-  equivalent local correction.
+## Phase 6: This tree
 
-### Phase 7 — Subsystem
+- **6.1** The tree is v7.3.6 and the buggy `.activate` is present. ARM
+  and arm64 both `select ARCH_SUPPORTS_RT`, so PREEMPT_RT can be built
+  here.
+- **6.2** It applies cleanly (identical blob).
+- **6.3** No alternative fix is in the tree. Mainline is at 7.4-rc5 and
+  has no follow-up or Fixes: tag referencing f33a24cc012d3.
 
-- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The
-  affected code is AMD Display Core’s DCN60 HDMI resource and audio
-  programming. Its resource-pool dispatch is gated by
-  `CONFIG_DRM_AMD_DC_FP`. [DCN60 dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:394)
-- **7.2 Record:** AMD display is active. The 20 most recent local
-  display commits include DCN6, HDMI, clock, and trace fixes. The
-  affected resource file itself has only four commits in local history.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** STM32 pinctrl/GPIO IRQ, a peripheral driver. STM32MP1 is
+  widely used in industrial systems, which is where PREEMPT_RT is
+  common.
+- **7.2** The file is actively maintained, with several fixes in the
+  7.3.y line.
 
-- **8.1 Record:** The affected population is users of DCN60 hardware
-  running the AMD display driver and using HDMI FRL audio. The
-  workspace’s saved `.config` disables AMDGPU. The verdict concerns
-  builds supported by this source tree.
-- **8.2 Record:** Resource construction deterministically selects index
-  4. The out-of-bounds read occurs when the FRL audio callbacks use that
-  descriptor. A display client with modesetting authority can reach this
-  path. The atomic modeset ioctl requires `DRM_MASTER`. Field frequency
-  is unknown. [Ioctl authorization](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_ioctl.c:623) · [Atomic ioctl
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **8.3 Record:** **HIGH for the affected path.** The driver reads
-  outside a kernel array and uses the resulting values as register
-  addresses during audio programming. The precise hardware symptom is
-  unverified. The decision requires no assumption of a panic,
-  corruption, or security exploit.
-- **8.4 Record:** Benefit is high for the affected configuration.
-  Regression risk is low because the change supplies one verified
-  hardware mapping using the existing initializer.
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable decision
+- **8.1 Who is affected:** STM32 (MP1, MP13, MP25, F4/F7/H7) users. The
+  real benefit goes to PREEMPT_RT and lockdep kernels.
+- **8.2 Trigger:** any GPIO interrupt request, for example at boot.
+- **8.3 Severity:**
+  - On RT, a sleeping lock is taken inside a raw, irqs-off section. That
+    produces a might-sleep/lockdep splat on every request.
+  - If the regmap lock is contended (async probing, which is the context
+    in the reported splat), it becomes scheduling while atomic. That
+    needs a race on a single register write.
+  - On lockdep kernels the splat at boot disables lockdep for the rest
+    of the run.
+  - On !RT production kernels there is no functional bug.
+- **8.4 Benefit vs. risk:** medium benefit for RT users, and the fix is
+  small and single-file. The risk is low to medium because it changes
+  when the hardware is programmed.
 
-- **9.1 Record:** Evidence for backporting includes a reachable bounds
-  error in this tree, matching hardware definitions, independent review,
-  series testing, a clean apply, and a successful object build. The
-  limits are the hardware-specific scope and lack of a direct DCN60
-  runtime result. No dependency or conflicting local fix was found.
-- **9.2 Record:** The six requested criteria assess as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
+## Concerns
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exact caller-to-table mismatch,
-APG4 definitions, tester sign-off, series testing, local object build |
-| Fixes a real bug affecting users | PASS | FRL audio setup consumes a
-descriptor past the end of the local table |
-| Important issue | PASS | Out-of-bounds read supplies hardware register
-addresses |
-| Small and contained | PASS | One private driver file, +3/−2 |
-| No new feature or API | PASS | Corrects the mapping for an encoder the
-driver already constructs |
-| Applies to the local tree | PASS | Both hunks apply cleanly and the
-patched file compiles |
+These are inferred from reading the code and are not verified on
+hardware.
 
-- **9.3 Record:** No exception is needed. This qualifies under the
-  ordinary driver correctness criteria.
-- **9.4 Record:** Backport the candidate on its own to `v7.3.6`.
+1. **Suspend edge case.** `stm32_pinctrl_restore_gpio_regs()` restores
+   the irqmux only for pins where `gpiochip_line_is_irq()` is true at
+   resume_early. Consider an IRQ that was mapped earlier but is not
+   requested at suspend time, for example a gpio-cdev line event fd that
+   was released, or a driver that calls `free_irq()` in suspend and
+   `request_irq()` in resume. If the SoC loses EXTICR context, that IRQ:
+   - was reprogrammed by `.activate` before this patch;
+   - stays at the reset mux value after this patch.
 
-### Verification
+   The window is narrow, it exists in mainline too, and nobody has
+reported it.
+2. **Failed parent allocation.** When `irq_domain_alloc_irqs_parent()`
+   fails (for example `-EPERM` for an EXTI event reserved for the secure
+   world or another CID), the mux has now already been written. Whether
+   the hardware ignores non-secure writes for such lines is not
+   verified. Before this patch no write happened in that case. Reaching
+   it requires a DT misconfiguration.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master`. Read the Git commit
-object and checked its body, identities, and all five trailers against
-the supplied message. |
-| 2 | Inspected `git show --stat --patch`, the descriptor type,
-initializer expansion, and all four APG4 offsets and base indices.
-Confirmed two hunks in one file. |
-| 3 | Ran range-limited blame, path-limited file and author histories,
-`git show` on the introducing and nearby audio commits, and ancestry
-checks against `HEAD` and release tags. Checked roles in `MAINTAINERS`.
-|
-| 4 | Tried the three `b4 dig` modes and retried the lookup. Canonical
-Lore returned access errors. Retrieved the original headers, diff,
-thread, test reply, and later DP patch from mirrors. Both the archived
-patch and commit produced patch ID
-`19505038e2da10e39ac74c0ab0e1cb14a74d063a`. Checked AMD-GFX revisions
-and stable-list results. |
-| 5 | Semcode was unavailable. Searched the local source for every APG
-constructor caller, traced modeset and audio callbacks, checked the
-Makefile selects the FRL implementation under `link/hwss/`, and compared
-sibling drivers. Searches that included nonexistent optional paths were
-resolved against the actual files. |
-| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
-and clean target-file status. Dry-applied the patch. The first isolated
-build lacked a DML include path. Repeating it with the driver’s DML
-include flags compiled the object successfully. Verified the symbol size
-with `nm -S`. |
-| 7 | Read display Kconfig, resource-pool dispatch, `MAINTAINERS`, and
-the 20-entry display history. |
-| 8 | Checked FRL resource assignment, audio callback guards, register
-accesses, DRM ioctl permissions, and the saved `.config`. Direct
-hardware behavior and incidence remain unverified. |
-| 9 | Compared the verified findings with the local stable rules. The
-conclusion rests on the bounds error, hardware mapping, and clean
-applicability. |
+## Phase 9: Decision
+
+**9.1 Evidence**
+- For:
+  - It is a real, reported bug that has been reproducible since 5.8.
+  - The RT maintainer acked it, and the ST review concern was addressed.
+  - It is small, applies cleanly, and its prerequisite is already in the
+    tree.
+  - There is precedent for PREEMPT_RT sleeping-lock fixes in irq paths
+    going to stable, for example gpio: sch raw_spinlock.
+- Against:
+  - There is no functional benefit on !RT.
+  - It shifts hardware programming to a different time, which opens the
+    edge cases above.
+- Unresolved: whether EXTICR context is actually lost in the suspend
+  modes in use.
+
+**9.2 Stable rules checklist**
+
+| # | Criterion | Result | Notes |
+|---|-----------|--------|-------|
+| 1 | Obviously correct and tested | PASS | Reproduced and tested by the
+author; reviewed |
+| 2 | Fixes a real bug | PASS | Reported 2022, reproduced 2026 |
+| 3 | Important issue | PASS (medium) | Invalid atomic sleep on RT;
+possible scheduling while atomic |
+| 4 | Small and contained | PASS | +19/−27, one file |
+| 5 | No new features or APIs | PASS | |
+| 6 | Applies to the local tree | PASS | Clean apply |
+
+**9.3 Exception category:** none applies.
+
+**9.4 Decision:** YES, with the suspend edge case recorded as a known
+residual risk.
+
+## Verification
+
+- [Phase 1] Read the full upstream message with `git show
+  f33a24cc012d3`. It has Reported-by and Closes tags; Fixes: and Cc:
+  stable are absent.
+- [Phase 2] Diff: +19/−27 in `pinctrl-stm32.c`. The write happens only
+  after the `-EBUSY` check, and the bit is cleared on hwspinlock
+  failure.
+- [Phase 3] `git blame`: `.activate` from 0eb9f683336d (2016) and the
+  hwspinlock from 290a9f937e5a (2020). The prerequisite 544b3f8042dd7 is
+  present as 60b667cd95104 (`[ Upstream commit … ]`).
+- [Phase 3] `git log f33a24cc012d3..origin/master --
+  drivers/pinctrl/stm32/` shows only the unrelated treewide
+  4dd10fbbeb9c3, so there is no follow-up fix. Mainline is at 7.4-rc5.
+- [Phase 4] `b4 dig -a` found the v4 series. Read the v4 thread: the
+  sashiko review of 2/2 was clean and Walleij applied it. Read the v1–v3
+  thread: Siewior's Acked-by on v3, Antonio Borneo's PA5/PB5 concern,
+  and v4's cover letter addressing it.
+- [Phase 4] Read Uwe's 2022 report: the stm32mp1 DK2 boot splat via
+  stpmic1 → `__setup_irq` → `stm32_gpio_domain_activate`.
+- [Phase 4] A lore subject search found no stable-list discussion.
+- [Phase 5] `kernel/irq/manage.c:1596` and `:1744` confirm
+  `irq_activate` runs under the raw `desc->lock`. `irqdomain.c:1978`
+  shows `.activate` is optional.
+- [Phase 5] `syscon.c` sets no `use_raw_spinlock`. In
+  `lib/Kconfig.debug`, `PROVE_RAW_LOCK_NESTING` is forced on with
+  `ARCH_SUPPORTS_RT`.
+- [Phase 5] The resume restore at `pinctrl-stm32.c:2048` and `:2088`
+  keys on `gpiochip_line_is_irq()`. It was added by e2f3cf18c3e2 to cope
+  with register loss across suspend.
+- [Phase 5] The parent `stm32mp_exti_domain_alloc()` returns `-EPERM`
+  for reserved events (line 514).
+- [Phase 6] `git describe` gives v7.3.6. The blob is identical to the
+  upstream parent and `git apply --check` succeeds.
+- UNVERIFIED: whether the STM32 low-power modes in use actually lose
+  EXTICR, so whether Concern 1 can happen in practice.
+- UNVERIFIED: whether non-secure EXTICR writes for secure-reserved lines
+  are ignored by the hardware (Concern 2).
 
 **YES**
 
- .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c   | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/pinctrl/stm32/pinctrl-stm32.c | 46 +++++++++++----------------
+ 1 file changed, 19 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-index e22a6b638a9da..0a34f5d9d9e07 100644
---- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-@@ -286,7 +286,7 @@ static const struct dcn31_vpg_mask vpg_mask = {
- #define apg_regs_init(id)\
- 	APG_DCN31_REG_LIST_RI(id)
+diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+index 241684cd383b5..98cf9c6f4b598 100644
+--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
++++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+@@ -600,30 +600,6 @@ static int stm32_gpio_domain_translate(struct irq_domain *d,
+ 	return 0;
+ }
  
--static struct dcn31_apg_registers apg_regs[4];
-+static struct dcn31_apg_registers apg_regs[5];
+-static int stm32_gpio_domain_activate(struct irq_domain *d,
+-				      struct irq_data *irq_data, bool reserve)
+-{
+-	struct stm32_gpio_bank *bank = d->host_data;
+-	struct stm32_pinctrl *pctl = dev_get_drvdata(bank->gpio_chip.parent);
+-	int ret = 0;
+-
+-	if (pctl->hwlock) {
+-		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
+-						    HWSPNLCK_TIMEOUT_MS);
+-		if (ret) {
+-			dev_err(pctl->dev, "Can't get hwspinlock\n");
+-			return ret;
+-		}
+-	}
+-
+-	regmap_field_write(pctl->irqmux[irq_data->hwirq], bank->bank_ioport_nr);
+-
+-	if (pctl->hwlock)
+-		hwspin_unlock_in_atomic(pctl->hwlock);
+-
+-	return ret;
+-}
+-
+ static int stm32_gpio_domain_alloc(struct irq_domain *d,
+ 				   unsigned int virq,
+ 				   unsigned int nr_irqs, void *data)
+@@ -645,10 +621,27 @@ static int stm32_gpio_domain_alloc(struct irq_domain *d,
+ 	if (pctl->irqmux_map & BIT(hwirq)) {
+ 		dev_err(pctl->dev, "irq line %ld already requested.\n", hwirq);
+ 		ret = -EBUSY;
+-	} else {
+-		pctl->irqmux_map |= BIT(hwirq);
++		goto unlock;
++	}
++
++	pctl->irqmux_map |= BIT(hwirq);
++
++	if (pctl->hwlock) {
++		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
++						    HWSPNLCK_TIMEOUT_MS);
++		if (ret) {
++			dev_err(pctl->dev, "Can't get hwspinlock\n");
++			pctl->irqmux_map &= ~BIT(hwirq);
++			goto unlock;
++		}
+ 	}
  
- static const struct dcn31_apg_shift apg_shift = {
- 	DCN31_APG_MASK_SH_LIST(__SHIFT)
-@@ -1386,7 +1386,8 @@ static struct apg *dcn60_apg_create(
- 	apg_regs_init(0),
- 	apg_regs_init(1),
- 	apg_regs_init(2),
--	apg_regs_init(3);
-+	apg_regs_init(3),
-+	apg_regs_init(4);
++	regmap_field_write(pctl->irqmux[hwirq], bank->bank_ioport_nr);
++
++	if (pctl->hwlock)
++		hwspin_unlock_in_atomic(pctl->hwlock);
++
++unlock:
+ 	spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+ 	if (ret)
+ 		return ret;
+@@ -683,7 +676,6 @@ static const struct irq_domain_ops stm32_gpio_domain_ops = {
+ 	.translate	= stm32_gpio_domain_translate,
+ 	.alloc		= stm32_gpio_domain_alloc,
+ 	.free		= stm32_gpio_domain_free,
+-	.activate	= stm32_gpio_domain_activate,
+ };
  
- 	apg31_construct(apg60, ctx, inst,
- 			&apg_regs[inst],
+ /* Pinctrl functions */
 -- 
 2.53.0
 
