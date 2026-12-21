@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874464;
-	b=q5TnH2X6T7b0u5dE+Tjima/vEvwSmJ1ZXbe9e4DX49e/OF04AZbJ47JnIgQKCwR4JRD9
-	 vf0alBJCzi4npuN8clyn30uIUT1APl9G82/HkEl4NBmrh9KdaJqQ9xHxu4FVeckh80itE
-	 ILTyBRkwQ4PFTL5Ubas5/CPXOTf+yu8f+TBUeQ0S+TOW1On0SrZlLXyzVwbYh1kVA6Jeu
-	 zt9w6Xxz6/WoDe96ZcowtO56AQ6jWbJ9gmuwdHbauyrA5JJYt0TUaXDsKIdRReIL9AS3/
-	 NKMIqOI7ilQ3K56IxvFPZvauxbw8XDZtkCmbu971oKQDRxqTlKHWxNCOZ5+OBb7ymKw==
+	t=1797874479;
+	b=C6rcXoOmxxZSmueIMuXncnF3K4EXK04PjRx/arK3glzW4gGJriNo1YhpWLVJtb+QTQEE
+	 SWzxggdtyPC+T6KEqtw5VXqO2YHdKwKCJZLaN6pZynnOdg4fm0HHqBJELCC3M0eq0bcMs
+	 IM/0fyr016mLzI4tAJNrUZ8O9wTgRSmab+0RMWuefezcnoJl98EzZhH2oS08gV2L2wJ7B
+	 ppBAVp8gduenZq9OcIgXNE+NyZly4Lo7UQJ7eCiPaR3pnzP7kA2ADD01mAttVVeHcnZU5
+	 ESaeAiT1sxZk1RkUDkcbQ7eG+IQplwAMNBaXK6cZF/4jW2TkA/PnpvyF6YITOLjBTGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Jg8te5cgnsqrQLo702QC/d8v6iJfxRwGuIH6PozBGLg=;
-	b=4oLps7taziMo0DSkhnhh4swZ3fIpRgaQUQ6ua7yEttrHkQkbPJhHvsGbq9DzA60JUNKE
-	 SpM1ZdEeyMquAqD2paZj1paf9dUC38MqVSUfS5kThXGXiYRWawI/Zv96uF9VigPd5GXmy
-	 WascGTvntcXwet/IAaRNKAtM9MJRvyvZ3cYF9vnReLUpa2hNfO8YLqb/RwBhedyMsY3pl
-	 WqXPswAqR2miB+gwD960OgMsA7EuvxuuB0ZnyYiTGd4CNQ51uXHxqxVgXU7t3qKZ8f0rO
-	 Ux64yO0rDz7nuJ0mX6x7tCyFXhAK1usVbpDUC7P0mzNlY9rUR5NEieXiRdm/Bw0x0SQ==
+	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
+	b=RcqU4miaThc4RUub8YFY5MQELQQwG8sUwXC9Ze1Fwp/I09EIH+uxQ4BFCKoXfyFmvQM8
+	 04ddKAWGj3P2GzvlIWT10b6PC05XEr8tmFmHzoaMSaVyhwoJpIF3adcixzoRSlhYJSDrT
+	 uiQDelmOdxySApzIFAGnl6neXfDYssJGmVQuRgUbiFGDFL5zfDDeBtyMaa3huX+h9CLv7
+	 JElHyoycymZ5dWACW39MhVjLunfBVPF3hpo0w4uZBqnJGNgeExtE9SY+2+Hp1bzIZ0mli
+	 2cC6q/bMWmdrTTqllAqvhTzeR0LH5lHN4goNS8IE6EH8/YjlB/EU4WyGaqrCjlnrCyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwxuuS0A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ADA606F39E;
-	Mon, 21 Dec 2026 17:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA6E606F3A5;
+	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwxuuS0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1218C1F000D9;
-	Mon, 21 Dec 2026 17:34:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E761F000D9;
+	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874464;
-	bh=Jg8te5cgnsqrQLo702QC/d8v6iJfxRwGuIH6PozBGLg=;
+	s=k20260515; t=1797874479;
+	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LwxuuS0A0joZxjvBaDJ+x2aEU+sqThzQVHcGI0lh8C6z+SjQbHJ8SGZXs2P4+fDVZ
-	 EyztHATynz6pDe3HBAzTQ+2NNzniUGmD4c3dXGQJcCMMqVlnDqUvo32HZWMIwVMo/L
-	 L5/pxZ+XRlcmYikCqPbhnCB1ox4ikEGD6dGpbGnaNRFvqgpqCWyxsvURcCOuaNf9KE
-	 soY9V8kL5B33YkVxHnuCclZiLQKBxW/woH0GoOqRdLBbMBny4XiRiCcteCnBcQTamG
-	 vtsITToFdJjt+kB4aMWJanl4Daq5KNWF48UD0TWSyyBevFhWIZKuQdIJY9qMnghpeZ
-	 Ai5ivFv1ZpnaQ==
+	b=VHbWpOP3Msg5oK9y1NGm2HPx9DZOXWvIs6ypa/yd0XsxffpCv3pSKKfIzaDKa4Gzq
+	 hTfxK/QVQaJH/DNu+uh1CEkQQsGH2HHuS+7QzOQeF8+/Jmxtv4TgC5ThI1BzaVUnDI
+	 fK627YRtjDvSUn40yumpBP+xyXnzUeL+Dw2T6Wyvi1U99zK6QeEulZcIYTgld3+idg
+	 NdvlxkqepljtOAy/ue+7h4wNMgftHvPLwIujH2hYxujc0s51phkyEHQfZWyK+BYkEm
+	 5LStCOuCMTYWFUmPc36EDaTyrOZMI04nj0gv1G1bLvRpf8ltU5tnGAOjGYkGuQWRFE
+	 OUIMWcxe+8TmQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Sashiko <netdev-bot+sashiko@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Philip van der Matten <kernel@reeltoreel.nl>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: timestamp is a nest, not a be64
-Date: Mon, 21 Dec 2026 11:59:54 -0500
-Message-ID: <20261221171316.1184659-679-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add mute LED quirk for HP OmniBook 5 16-ag1xxx
+Date: Mon, 21 Dec 2026 12:00:04 -0500
+Message-ID: <20261221171316.1184659-689-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,368 +71,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Philip van der Matten <kernel@reeltoreel.nl>
 
-[ Upstream commit 68fd293d99e469159bb131e1a965f076adbc160d ]
+[ Upstream commit 44223fae126a4bdc39fed9d4462d3da2ed0eb2e4 ]
 
-ctnetlink_dump_timestamp() wraps CTA_TIMESTAMP_START
-and CTA_TIMESTAMP_STOP in a nest, but the spec declares CTA_TIMESTAMP
-as a flat be64. ynl picks reply attributes out of the attribute set rather
-than the operation's attribute list, so the mistyped attribute stops
-the whole dump:
+The HP OmniBook 5 Laptop 16-ag1xxx (board 8DF4, ALC245, subsystem ID
+103c:8df4) has no quirk entry, so the speaker mute LED (F5) and the
+mic mute LED (F8) are not driven.
 
-  Error decoding 'timestamp' from 'conntrack-attrs'
-  Traceback (most recent call last):
-    File "tools/net/ynl/pyynl/cli.py", line 314, in main
-      reply = ynl.dump(args.dump, attrs)
-    File "tools/net/ynl/pyynl/lib/ynl.py", line 1082, in _decode
-      decoded = attr.as_scalar(attr_spec['type'], attr_spec.byte_order)
-    File "tools/net/ynl/pyynl/lib/ynl.py", line 291, in as_scalar
-      return format_.unpack(self.raw)[0]
-  struct.error: unpack requires a buffer of 8 bytes
+ALC245_FIXUP_HP_X360_MUTE_LEDS matches the hardware: the mute LED is
+controlled by COEF 0x0b bits 3:2 and the mic mute LED by GPIO 0x04.
 
-The tstamp extension is only attached when CONFIG_NF_CONNTRACK_TIMESTAMP
-is enabled and nf_conntrack_timestamp is turned on, which is off by default
-and is why every dump does not hit this.
+Tested on kernel 7.3.5 with "options snd-hda-intel model=,103c:8756",
+which selects the same fixup: both LEDs work. This patch itself has
+not been build-tested.
 
-stop is omitted for live entries, so it stays optional like every other
-member here.  The pad member mirrors counter-attrs, which covers the same
-nla_put_be64() padding.
+The register layout was found and this patch was prepared with the help
+of an AI assistant (Claude); the LEDs were verified on the machine by
+the submitter.
 
-Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826220444.4054714-1-i.maximets@ovn.org
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>
+Link: https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `68fd293d99e4` to the checked-out v7.3.6 tree.** Its YNL
-conntrack specification describes `CTA_TIMESTAMP` as a single 64-bit
-integer, while its kernel emits a nested attribute. I reproduced the
-reported exception through v7.3.6’s `YnlFamily.dump('get', {})` using
-synthetic Netlink replies. A timestamp on the second entry caused the
-entire dump to fail. With only this commit’s YAML change, the same call
-returned both entries with the correct timestamp values. The patch
-applies cleanly.
+The mute and microphone LEDs on the HP OmniBook 5 16-ag1xxx stay dark
+because this 7.3.6 tree has no quirk for subsystem ID `103c:8df4`. The
+patch adds one line that selects an existing fixup, and that fixup is
+already in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `netlink: specs: conntrack`. The subject uses
-“is” to identify a type mismatch. The intended action is to correct the
-timestamp declaration. |
-| 1.2 Tags | `Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>` ·
-`Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` · `Signed-off-by:
-Jakub Kicinski <kuba@kernel.org>`. The other two trailers are the linked
-`Closes` and `Link` below. There is no `Fixes`, `Tested-by`, `Acked-by`,
-or stable `Cc` trailer. [Closes](https://netdev-ai.bots.linux.dev/sashik
-o/#/patchset/20260826220444.4054714-1-i.maximets@ovn.org) · [Link](https
-://patch.msgid.link/20260910003852.2184031-2-kuba@kernel.org) |
-| 1.3 Body | The author reports `struct.error: unpack requires a buffer
-of 8 bytes` during a conntrack dump. YNL looks up incoming attributes in
-`conntrack-attrs` and passes the entire timestamp nest to the scalar
-unpacker. The message identifies optional flow timestamping as the
-trigger and gives no affected kernel version. [Upstream commit](https://
-kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
-next/+/68fd293d99e469159bb131e1a965f076adbc160d) |
-| 1.4 Hidden fix | The subject describes a schema correction. The
-traceback and local decoder test establish its operational consequence:
-one timestamped entry prevents the caller from receiving the dump. |
+**Step 1.1.** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
+OmniBook 5 16-ag1xxx]. The verb is an ID-table addition, which for this
+driver is a hardware quirk.
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags present:
+- `Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>` (author)
+- `Link:
+  https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl`
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer, who
+  committed it upstream)
+- No `Fixes:`, no `Reported-by:`, no `Tested-by:` from a second person,
+  no `Reviewed-by:`, no `Cc: stable`. Absence of `Fixes:` and `Cc:
+  stable` is expected for this review and is not a reason to reject.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`Documentation/netlink/specs/conntrack.yaml`, **+16/−2** in two hunks.
-No function changes. |
-| 2.2 Hunk behavior | The first hunk defines `timestamp-attrs` with big-
-endian `u64` children `start` and `stop`, plus `pad`. The second changes
-the parent `timestamp` from a big-endian scalar to a nest referencing
-that set. This changes ordinary reply decoding. |
-| 2.3 Mechanism | `ctnetlink_dump_timestamp()` starts a `CTA_TIMESTAMP`
-nest, writes `START`, writes `STOP` only when nonzero, and uses
-`CTA_TIMESTAMP_PAD` for alignment. The UAPI assigns the three child IDs
-in exactly the order declared by the patch. [Kernel
-encoder](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:309)
-· [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:149) |
-| 2.4 Quality and risk | The change matches the existing wire format and
-preserves the parent attribute ID. The test verified optional `stop`,
-correct byte order, padding, and replies without timestamps. Regression
-risk is very low and confined to consumers of this specification. |
+**Step 1.3.** Record: On the OmniBook 5 Laptop 16-ag1xxx (board 8DF4,
+ALC245, PCI subsystem `103c:8df4`) the speaker mute LED (F5) and the mic
+mute LED (F8) are never driven, because `alc269_fixup_tbl[]` has no
+entry. The author says `ALC245_FIXUP_HP_X360_MUTE_LEDS` matches the
+hardware: mute LED on COEF `0x0b` bits 3:2, mic mute LED on GPIO `0x04`.
+They verified both LEDs on kernel 7.3.5 by forcing that same fixup with
+`options snd-hda-intel model=,103c:8756`. They state the patch itself
+was not build-tested. The register map was found with an AI assistant;
+the submitter checked the LEDs on the machine. No stack trace, no crash,
+no version range beyond the 7.3.5 test.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
+hardware-quirk entry for a laptop whose mute LEDs do not work.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the scalar declaration to Florian
-Westphal’s `23fc9311a526a`, which introduced the conntrack dump
-specification. Ancestry and file checks place its first mainline release
-at **v6.15** and confirm its presence in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
-Inspection of the blame-identified commit independently confirms that
-its original file contained the incorrect type. |
-| 3.3 Related history | The most recent local changes to this file,
-`2a004bfb62bdb` and `8b348496cbec0`, correct the dump filter type and
-add mask attributes. The timestamp patch was submitted first in a seven-
-patch series. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a YNL and
-networking maintainer. His path-limited history also shows nearby
-specification corrections for DPLL, handshake, and FOU. [YNL
-maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
-| 3.5 Dependencies | Patch 2, `19be13c9c1e94`, adds `timestamp` to the
-`get` reply lists. It is **not a prerequisite** for this fix. The local
-Python decoder uses the operation’s attribute set, and the candidate-
-only test passed while `timestamp` was still absent from the dump reply
-list. [Reply decoder](/home/sasha/linux-
-cve/tools/net/ynl/pyynl/lib/ynl.py:1427) |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and bug report
+**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line, in
+`alc269_fixup_tbl[]`. Single-file, one-line quirk. Upstream commit
+`44223fae126a` has the same stat.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
-`[PATCH net-next 1/7]`. Its revision search found v1 only. Hangbin Liu
-reviewed the series against the conntrack code. The saved thread
-contains no NAK, timestamp-specific objection, request for a revision,
-or stable nomination. [Original submission](https://patch.msgid.link/202
-60910003852.2184031-2-kuba@kernel.org) ·
-[Review](https://lists.openwall.net/netdev/2026/09/10/161) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
-YNL maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso
-and Florian Westphal, and the `netdev` and `netfilter-devel` lists.
-Hangbin supplied the recorded review. |
-| 4.3 Bug report | Sashiko finding `main-2-3` identifies the flat-
-versus-nested mismatch, traces the scalar decoder, and rates the finding
-**Medium**. The author’s submission supplies the traceback. The record
-identifies one automated reporter and gives no affected-user count.
-[Sashiko report](https://netdev-ai.bots.linux.dev/sashiko/#/patchset/202
-60826220444.4054714-1-i.maximets@ovn.org) |
-| 4.4 Series context | The six later patches address reply lists, SCTP
-state names, NAT attribute IDs, helper information, per-CPU statistics,
-and obsolete attributes. The first patch alone fixed the tested dump
-failure. [Series and
-review](https://lists.openwall.net/netdev/2026/09/10/161) |
-| 4.5 Stable discussion | The canonical stable archive query returned
-HTTP 403. A public-inbox mirror returned no matches for either the exact
-subject or the encoder plus attribute-set names. I found no stable-
-specific rationale in the retrieved material. Archive coverage is
-unverified. |
+**Step 2.2.** Record: Before, PCI SSID `103c:8df4` misses every specific
+entry and falls through. After, that SSID selects
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`. The path is codec probe, not an error
+path.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Record: Hardware quirk. The existing fixup, already in
+this tree, does what the message claims:
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff modifies YAML only. The relevant functions
-are the producer `ctnetlink_dump_timestamp()` and the consumers
-`YnlFamily._decode()` and `NlAttr.as_scalar()`. |
-| 5.2 Callers | The encoder has three direct callers in this tree:
-`ctnetlink_dump_extinfo()` for extended replies,
-`ctnetlink_conntrack_event()` on the destroy-event path, and
-`__ctnetlink_glue_build()`. The demonstrated failure is on the ordinary
-`get` dump path. [Encoder and callers](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:555) |
-| 5.3 Callees | The encoder calls `nf_conn_tstamp_find()`, skips the
-attribute when the extension is absent, and otherwise uses
-`nla_nest_start()`, `nla_put_be64()`, and `nla_nest_end()`. In YNL, the
-`nest` branch recursively decodes children, the `pad` branch skips
-padding, and `as_scalar()` requires an exact-size buffer. [YNL decoding
-branches](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 5.4 Reachability | A userspace `get` dump reaches
-`ctnetlink_get_conntrack()` → `ctnetlink_dump_table()` →
-`ctnetlink_fill_info()` with extended information enabled →
-`ctnetlink_dump_extinfo()` → `ctnetlink_dump_timestamp()`. The CLI calls
-`ynl.dump()` before printing its result, so an exception prevents output
-of previously decoded entries too. [Dump handler](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:1668) ·
-[CLI](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:314) |
-| 5.5 Similar patterns | `counter-attrs` already models nested big-
-endian 64-bit values with a padding attribute, matching
-`dump_counters()`. The separately named `CTA_TIMESTAMP_EVENT` is emitted
-directly as a scalar and its declaration remains correct. [Counter
-specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:106) · [Event timestamp
-encoder](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:387)
-|
+```7172:7177:sound/hda/codecs/realtek/alc269.c
+        [ALC245_FIXUP_HP_X360_MUTE_LEDS] = {
+                .type = HDA_FIXUP_FUNC,
+                .v.func = alc245_fixup_hp_mute_led_coefbit,
+                .chained = true,
+                .chain_id = ALC245_FIXUP_HP_GPIO_LED
+        },
+```
 
-### Phase 6 — Local applicability
+`alc245_fixup_hp_mute_led_coefbit()` sets coefficient index `0x0b`, mask
+`3 << 2` (bits 3:2). The chained `alc245_fixup_hp_gpio_led()` calls
+`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`, and that helper treats
+the last argument as the mic-mute GPIO mask. SSID `103c:8756` ("HP ENVY
+Laptop 13-ba0xxx") already maps to this same fixup, so the module option
+the author used selects this function. A closely related product, HP
+Pavilion Laptop 16-ag0xxx (`103c:8cbc`), already uses it too.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. Its tracked YAML still declares `timestamp` as `u64`,
-and its tracked kernel source emits the nest. [Local
-declaration](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:460) |
-| 6.2 Backport difficulty | **Clean apply.** The local specification and
-the candidate’s parent specification have the identical Git blob
-`b1eb102ab8432`. `git apply --check --verbose` succeeded against the
-checkout. No adjustments are needed. |
-| 6.3 Equivalent fixes | The path-limited timestamp history search found
-no alternate fix. The old declaration and the failing test directly
-confirm that the problem persists in this checkout. |
+**Step 2.4.** Record: The change is obviously correct for a one-SSID
+quirk: it only names an existing enum in an existing sorted table,
+between `0x8df1` and `0x8df7`. It does not change behavior for any other
+machine. Regression risk is limited to this laptop if the fixup were
+wrong; the author checked both LEDs on that machine with this fixup. A
+one-line use of an existing symbol does not need a separate build test
+to be safe to compile.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for Netfilter conntrack inspection
-through YNL. The affected deliverable is the machine-readable Netlink
-specification used by the client. |
-| 7.2 Activity | The last 20 path-limited commits under
-`Documentation/netlink/specs/` show active specification maintenance,
-including conntrack filter corrections. The corresponding Netfilter
-history also shows ongoing conntrack dump maintenance. Blame dates this
-particular defect to the original specification. |
+**Step 3.1.** Record: In tag `v7.3.6` the file and the table exist, and
+`0x8df4` is absent. Neighbors `0x8df1` and `0x8df7` are present, so the
+insertion point is already there. `ALC245_FIXUP_HP_X360_MUTE_LEDS` is
+present (definition and several users, including `0x8756` and `0x8cbc`).
+The string first appears in this file's history in the Realtek codec
+split `aeeb85f26c3bb`, then in the ENVY 13-ba0xxx quirk `793b008cd3951`.
+The 16-ag0xxx entry was added by `7d1051ad68df` (2026-05-15).
 
-### Phase 8 — Impact and risk
+**Step 3.2.** Record: No `Fixes:` tag. Nothing to follow. The missing
+entry is an omission for a new board ID, not a regression from a single
+earlier commit.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Users of the affected YNL specification who
-inspect a conntrack table containing entries with the timestamp
-extension. Flow timestamping is disabled by default. [Sysctl
-documentation](/home/sasha/linux-
-cve/Documentation/networking/nf_conntrack-sysctl.rst:159) |
-| 8.2 Trigger and privilege | Creating a timestamped entry requires
-`CONFIG_NF_CONNTRACK_TIMESTAMP` and timestamping enabled for its network
-namespace when the extension is attached. A dump containing such an
-entry triggers the failure deterministically. The live nfnetlink request
-requires `CAP_NET_ADMIN` in the user namespace governing the network
-namespace. [Extension allocation](/home/sasha/linux-
-cve/include/net/netfilter/nf_conntrack_timestamp.h:27) · [Receive
-permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) |
-| 8.3 Severity | **MEDIUM.** The caller loses the complete requested
-table dump, including entries decoded before the timestamped one. The
-observed failure is a Python exception. |
-| 8.4 Risk against benefit | The benefit is restoration of the full dump
-for affected users. Risk is very low: the patch corrects one schema
-attribute, and the decoder test passed both with and without timestamp
-data. |
+**Step 3.3.** Record: Recent history of this file in `v7.3.6` is a long
+series of the same kind of one-line HP/Realtek LED and pin quirks. This
+commit is standalone, not "patch X/Y".
 
-### Phase 9 — Stable decision
+**Step 3.4.** Record: No earlier commits by Philip van der Matten under
+`sound/hda/codecs/realtek/` in `v7.3.6`. Takashi Iwai applied the patch
+upstream on 2026-12-01 (`44223fae126a`). He is the subsystem maintainer.
 
-**9.1 Record:** Evidence for backporting includes the verified local
-mismatch, reproduced loss of the whole dump, successful candidate-only
-test, subsystem review, identical patch base, and clean application. The
-default-off setting limits exposure. A live dump from a running v7.3.6
-kernel, deployment prevalence, and exhaustive stable-list coverage were
-not verified.
+**Step 3.5.** Record: No prerequisite commit.
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`,
+and `alc245_fixup_hp_gpio_led()` are all in `v7.3.6`. The patch can be
+applied on its own. `44223fae126a` is not an ancestor of `v7.3.6` (tag
+date 2026-11-23, commit date 2026-12-01).
 
-**9.2 Record:** Assessment against the requested checklist and the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9).
+## Phase 4: Mailing list
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Child IDs, types, byte order,
-and padding match the encoder. Both specifications were schema-validated
-and compared through the local dump API. |
-| 2. Real user-visible bug | PASS | A valid timestamp nest raises the
-reported exception and aborts the request. |
-| 3. Important issue | PASS | Complete loss of a requested diagnostic
-dump is a concrete functional failure of medium severity. |
-| 4. Small and contained | PASS | One YAML file, +16/−2, two hunks. |
-| 5. No new features or APIs | PASS | The patch describes data the local
-kernel already emits. |
-| 6. Applies to this tree | PASS | Identical preimage and successful
-`git apply --check`. |
+**Step 4.1.** Record: `b4 dig` matched patch-id
+`9de3ae35e9ee6d9df4b467cc814645c28bc524cf` to
+https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl.
+Only v1. The saved thread has two messages: the patch, and Takashi
+Iwai's reply "Applied now. Thanks." (2026-12-01). No NAK, no requested
+changes, no stable nomination in the thread.
 
-**9.3 Record:** Documentation/specification correction with a directly
-tested userspace benefit.
+**Step 4.2.** Record: Original recipients were `tiwai@suse.com`,
+`perex@perex.cz`, `linux-sound@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`. The maintainer who applies ALSA patches was the
+To: address and applied it.
 
-**9.4 Record:** The standalone patch restores timestamped conntrack
-dumps on v7.3.6 with no backport adjustment.
+**Step 4.3.** Record: No separate bug tracker, syzbot report, or
+`Reported-by`. The submitter is the user who hit the dead LEDs and
+verified the fixup on the laptop.
 
-### Verification
+**Step 4.4.** Record: Single patch, not a series. No dependent patches.
 
-- **Phase 1.** Checked the repository root, Makefile, `git describe
-  HEAD`, and exact-subject history. The matching project directory had
-  no memory index. Read the upstream commit body and all five trailers
-  from Git.
-- **Phase 2.** Inspected `git show --numstat -p`, both YAML hunks, the
-  UAPI enum, and the encoder. The standard diff is 36 lines including
-  headers and context.
-- **Phase 3.** Ran line-limited blame, inspected `23fc9311a526a`,
-  checked ancestry against release tags and `HEAD`, and read the v6.15
-  declaration. Reviewed path-limited file and author histories,
-  `MAINTAINERS`, candidate-parent blob IDs, and the diff of
-  `19be13c9c1e94`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The installed `b4`
-  requires `-w` and `-m` separately. Initial Lore requests
-  intermittently returned HTTP 503, but `b4` retrieved the matching
-  11-message thread. Read the series, replies, and Sashiko’s public
-  report. Checked the canonical stable archive and searched its mirror
-  by subject and underlying bug.
-- **Phase 5.** Semcode was unavailable. Searched the local source for
-  encoder callers and read the dump registration, extended-info path,
-  timestamp helpers, sibling encoders, CLI output path, and Python
-  attribute decoder.
-- **Phase 6.** Compared the local and parent blobs, checked tracked-file
-  state, searched path-limited history for an equivalent correction, and
-  dry-ran the exact patch successfully. The checkout was not modified.
-- **Phase 7.** Read the networking, YNL, and Netfilter maintainer
-  entries and the last 20 commits under both the specification and
-  Netfilter directories.
-- **Phase 8.** Checked the timestamp configuration, namespace setting,
-  extension allocation, stop assignment on deletion, and Netlink
-  capability check. Exercised the local public dump method with
-  synthetic two-entry multipart replies. The original schema passed the
-  no-timestamp control and failed all four timestamp cases. The
-  candidate passed all five, including start-only, start-plus-stop, and
-  padded variants, with exact values asserted.
-- **Phase 9.** Compared the results with the checked-out stable rules
-  and confirmed upstream ancestry. **Unverified:** a live v7.3.6 dump.
-  The running kernel differed from the checkout and the process lacked
-  effective `CAP_NET_ADMIN`; the behavioral test used a simulated socket
-  and the checkout’s actual decoder.
+**Step 4.5.** Record: UNVERIFIED whether `stable@` discussed it.
+`WebFetch` and `curl` to lore.kernel.org both returned 403. The patch
+thread itself does not mention stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: No function body changes. The only modified object
+is the static table `alc269_fixup_tbl[]`.
+
+**Step 5.2.** Record: `alc269_probe()` passes that table to
+`snd_hda_pick_fixup()`. `alc269_probe` is the codec `probe` callback. It
+runs when the Realtek ALC269-family driver binds, which is normal boot
+for this laptop. `snd_hda_pick_fixup()` returns immediately if a fixup
+is already chosen, then matches PCI subsystem ID. The later vendor table
+is only consulted if nothing matched. Today every HP machine with no
+specific entry gets `ALC269_FIXUP_HP_MUTE_LED`, which only attaches a
+VREF mute LED when DMI contains `HP_Mute_LED_<pol>_<pin>`. That path
+does not program COEF `0x0b` or GPIO `0x04`. Adding the specific entry
+selects the coef-plus-GPIO fixup first and stops the vendor fallback for
+this SSID only.
+
+**Step 5.3.** Record: The selected fixup calls
+`alc245_fixup_hp_mute_led_coefbit()` and then
+`alc245_fixup_hp_gpio_led()` → `alc_fixup_hp_gpio_led()` with mute mask
+0 and mic-mute mask `0x04`, which registers the LED class devices. No
+allocation, no new lock.
+
+**Step 5.4.** Record: Reachable at probe for PCI ID `103c:8df4` when
+`CONFIG_SND_HDA_CODEC_ALC269` is enabled (default `y`, depends on
+`INPUT`). Not a syscall an unprivileged user invokes directly; it runs
+automatically for owners of this laptop.
+
+**Step 5.5.** Record: The same fixup is already bound to several HP
+SSIDs in `v7.3.6`, including the previous 16-ag0xxx Pavilion (`0x8cbc`)
+and the ENVY ID the author used as the model alias (`0x8756`). No second
+`0x8df4` entry exists in `v7.3.6`.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: Checked-out tree is Linux 7.3.6 (`Makefile`
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`; `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is `1a0388846138`,
+2026-11-23). `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`. The
+fixup exists. The SSID `0x8df4` does not. The author tested on 7.3.5,
+which is this series. The missing LEDs are present on this tree.
+
+**Step 6.2.** Record: Clean apply. Context lines in the submitted diff
+(`0x8da8`, `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8df0`, `0x8df1`, `0x8df7`,
+`0x8e0d`, `0x8e2c`) are all in `v7.3.6`. No rework.
+
+**Step 6.3.** Record: `git grep 0x8df4 v7.3.6 --
+sound/hda/codecs/realtek/alc269.c` finds nothing. No earlier fix for
+this board is in this tree. `44223fae126a` is not an ancestor of
+`v7.3.6`.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: ALSA HD-audio, Realtek codec driver. Important for
+users of that hardware, peripheral for everyone else.
+`CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
+
+**Step 7.2.** Record: The quirk table is actively maintained. The last
+15 commits on this file in `v7.3.6` are almost all laptop-specific LED
+and pin quirks.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: One laptop model, HP OmniBook 5 16-ag1xxx,
+subsystem `103c:8df4`, and only when the Realtek ALC269 codec driver is
+built.
+
+**Step 8.2.** Record: Trigger is driver probe on that SSID, so every
+boot of that laptop. Not an unprivileged-user security trigger. The
+failure is deterministic, not a race.
+
+**Step 8.3.** Record: Speaker mute LED and mic mute LED stay off.
+Severity is a real hardware-function bug, not a panic, hang, or data
+corruption. Stable rules list a hardware quirk as a class of fix that is
+accepted. It does not meet the crash/security bar, and it does meet the
+quirk bar.
+
+**Step 8.4.** Record: Benefit is those two LEDs working on that laptop,
+using a fixup already shipped and already used by sibling HP models.
+Risk is one line, one SSID, no API change, no locking change. The ratio
+favors taking it.
+
+## Phase 9: Synthesis
+
+Evidence for backporting:
+- One-line `SND_PCI_QUIRK` for an existing fixup, which stable rules and
+  this driver's history treat as a hardware quirk.
+- The fixup's coefficient and GPIO programming match the commit message,
+  and that code is already in 7.3.6.
+- The author verified both LEDs on a 7.3.5 kernel by selecting this
+  exact fixup.
+- Takashi Iwai applied it with no review objections.
+- The insertion point and every symbol exist in `v7.3.6`; the SSID does
+  not.
+
+Evidence against:
+- Not a crash, leak, or security bug. Impact is indicator LEDs on one
+  new laptop.
+- The patch file itself was not compiled by the author before
+  submission.
+- No second reporter and no `Cc: stable` in the thread.
+
+Those do not outweigh the quirk. The uncompiled patch cannot fail to
+build here: it only adds a use of `ALC245_FIXUP_HP_X360_MUTE_LEDS`,
+which `v7.3.6` already defines. Nothing else in the file has to change.
+
+Stable-rules checklist:
+1. Obviously correct and tested? PASS. Existing fixup, maintainer
+   applied it, LEDs verified on the machine via the SSID alias that
+   selects this fixup.
+2. Fixes a real bug that affects users? PASS. Mute and mic-mute LEDs are
+   not driven on this laptop.
+3. Important issue? PASS as a hardware quirk (the rules name that
+   category explicitly). Not a crash or security fix.
+4. Small and contained? PASS. One line, one file.
+5. No new features or APIs? PASS. No new fixup, no new UAPI.
+6. Can apply to this tree? PASS. Table, neighbors, and fixup are in
+   `v7.3.6`; `0x8df4` is not.
+
+Exception category: audio codec hardware quirk for an existing driver.
+
+Verification:
+- [Phase 1] Parsed the message from `git show 44223fae126a` and the
+  local candidate. Tags are the two `Signed-off-by` lines and the msgid
+  `Link`. No `Fixes:`, `Reported-by`, or `Cc: stable`.
+- [Phase 2] `git show --stat 44223fae126a`:
+  `sound/hda/codecs/realtek/alc269.c` +1. Read
+  `ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`
+  (coef `0x0b`, mask `3 << 2`), and `alc245_fixup_hp_gpio_led()` →
+  `alc_fixup_hp_gpio_led(..., 0, 0x04)`. Confirmed `0x8756` uses the
+  same fixup.
+- [Phase 3] `git grep` on `v7.3.6`: fixup and neighbors
+  `0x8df1`/`0x8df7` present; `0x8df4` absent. `git log --reverse -S
+  ALC245_FIXUP_HP_X360_MUTE_LEDS v7.3.6 --
+  sound/hda/codecs/realtek/alc269.c` starts at `aeeb85f26c3bb`. `git
+  merge-base --is-ancestor 44223fae126a v7.3.6` is false. No commits by
+  this author on that path in `v7.3.6`.
+- [Phase 4] `b4 dig -c 2c13e1c0998bf -a/-w` and the mbox at
+  `/tmp/omnibook-led.mbox`: v1 only; To/Cc includes Takashi and linux-
+  sound; reply is "Applied now. Thanks."
+- [Phase 4] UNVERIFIED: lore stable search returned HTTP 403.
+- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
+  `alc269_fixup_tbl`. `snd_hda_pick_fixup()` bails out if a fixup is
+  already set, then matches PCI SSID. Vendor fallback
+  `ALC269_FIXUP_HP_MUTE_LED` only handles a DMI `HP_Mute_LED_*` VREF
+  LED. `CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  `Makefile` is 7.3.6. Tag date 2026-11-23. Diff context IDs `0x8da8`,
+  `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8e0d`, `0x8e2c` are in `v7.3.6`.
+- [Phase 8] Failure mode is dead mute and mic-mute LEDs on one SSID at
+  probe, not an oops.
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index b1eb102ab8432..2b7f16cc4133b 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -345,6 +345,20 @@ attribute-sets:
-       -
-         name: secctx-name
-         type: string
-+  -
-+    name: timestamp-attrs
-+    attributes:
-+      -
-+        name: start
-+        type: u64
-+        byte-order: big-endian
-+      -
-+        name: stop
-+        type: u64
-+        byte-order: big-endian
-+      -
-+        name: pad
-+        type: pad
-   -
-     name: synproxy-attrs
-     attributes:
-@@ -458,8 +472,8 @@ attribute-sets:
-         nested-attributes: secctx-attrs
-       -
-         name: timestamp
--        type: u64
--        byte-order: big-endian
-+        type: nest
-+        nested-attributes: timestamp-attrs
-       -
-         name: mark-mask
-         type: u32
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index fd728ff58075d..883a1afb7863f 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8088,6 +8088,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8def, "HP EliteBook 660 G12", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8df0, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8df1, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x8df4, "HP OmniBook 5 Laptop 16-ag1xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8df7, "HP Z66 G6", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8dfb, "HP EliteBook 6 G1a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x8dfc, "HP EliteBook 645 G12", ALC236_FIXUP_HP_GPIO_LED),
 -- 
 2.53.0
 
