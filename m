@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874183;
-	b=1+zqlF1264msMYg4kTkxMVzmHPEvqKXmNKL1ZAUCWBe022VXkCnoONha/FfgcXAs+wq3
-	 mIcRPlmrecRYTgRPl17sPfVTMhbh5YgrEcsK5IqBeI1rL12gG9JVQdREV3OtLZvVQ+WbQ
-	 jGTc64tqjDkU7g0yXM7MK9yaCzYwrqbbcdSRNRDDT2Iid/0VCQIhGl+uFj23vMtCX2K0p
-	 1hukmKQu7Iv4GeqJgR+cRbEyLsCYPIEfr0IuRvx2cJ/bJ82GhXjhAvLdinqgrr1IRaqMj
-	 q9xXkicDkCpcaTimp4Uz82pctri+LmuYK2e4yYOlIj3mWchWAk07h5I3JW64EGmqeag==
+	t=1797874187;
+	b=MDnZdQSqqQvoXoMGF+ADpcOcEtpRqHTIyGA6eDHYhJWx6KQs2HM0hGCxDjR62HwjnMBo
+	 WqmWn/LzdnbDR+dVJrg0d737GgI/0EZ1B3VkY5Du0asD2a6EgBJHIfw43l/qbOrOnaAvA
+	 Y1kz4JrZxF88rAjem4JfBuMHYf3B1WrIoQV+0YxtZ6z8VarDQQbX/tFNAchwlhIH2p780
+	 9d5Mmf0QtTE2JpAqku98v2gYfff+G383+OoyCy88qonE0a2RctYFAdOUAxr2uGCnLVxvy
+	 ywL9cS7saYSAaCEBOdrT3FDn39urFAQNltLPY+PSyfvsfB4Lk8hKEYNetIeFPgx5HOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874187;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Sfeaiv0mFUpmlW+5xjVLmky7LPyvBHj/DzjpS/SFS1A=;
-	b=Gz9A9+eqSemV+pHs8g3VplqQ+v8Mu9Bev68SBhizgDx6KYA6lg3AdgNp4a20/2aIoi5x
-	 IL1VBMQeVxPr7hjDNl6ko6Dt0MfrPgb06fZmLM+X7ptAUyBRCecvu4BfE5cMhUGBgm8/q
-	 MaadzLx49di9O2gP8zWX0Acf1ifls1zcrDHap2Rm6jxE6AttU55kGjZi2HDMsF6ekVkU5
-	 SdL17NmO2LbJaUwo3Zu9lOLbuJLsTdXPG/EKG2ZGScEWnxiz8e/jjE2Zo1yJ/BK/nvi/b
-	 z28NvZRnjcJzq5jvkxXrzuLzb9ZC6osmW9nhhhrPdTIjrVng5ygxzORq32H9JGnrB3Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=0EdzAXQz5MWRSoIjvTOq4tbS8qRMSnk3jKl0IBSWUSY=;
+	b=qu7NlkCecrDYblmmxxXbL7QHcTs8YFTe+6o53HVOtnZpMqsECh1njHQS24u4pTtpr9Hq
+	 3/QB9IXbHyNKy9jaRsMmece3ZNDFZvmlDriftW82p92gYxsLzPM11mf12mVE/YFYKDvw9
+	 Mx9tlsEvz2IJFyUiJjwsoq4i0HqyYlEdw5PG9AlUIPtY+TIR1KgCIjkUnMKGSTZZuJ5OR
+	 X1Yil2Ioz/kt8tfcMn8AA9Xeb/7UBXTjGddum4diwwLyAd1bNnBAS7NnsbX+q63GauGUj
+	 Sfdviaqniel9RU43XQ6NDJA+EaHMx7ucXgVyqgGP94btzwDG0wuuZUaBQWtK0JmhTIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVc9CMy6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9R47jef;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C336078BF8;
-	Mon, 21 Dec 2026 17:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB50B60F275A;
+	Mon, 21 Dec 2026 17:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVc9CMy6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12C61F000D9;
-	Mon, 21 Dec 2026 17:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9R47jef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48FC1F000DC;
+	Mon, 21 Dec 2026 17:29:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874183;
-	bh=Sfeaiv0mFUpmlW+5xjVLmky7LPyvBHj/DzjpS/SFS1A=;
+	s=k20260515; t=1797874187;
+	bh=0EdzAXQz5MWRSoIjvTOq4tbS8qRMSnk3jKl0IBSWUSY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VVc9CMy64YVvKs9gJUBqXP/J6Osgb76PuhXwO8vxpI8+g/nuz+RymxwFS32ujKXpL
-	 MuevdaD94oRf5H336dcywWxUQ96mYv3C7oAE7jDc1xjwyQ+tFY2/1/7oJI2NfD5rc8
-	 D23nkLGnNg1wd0ZvqTL/i7p/KPP/7Y5j4FMNZIvyH8AmOnAt5XNqhKZsNixb23xyzp
-	 MG/78L3HwWkTFWNCRdLgS6bLq0GPa9Z1/ZNxTokz2xqz/NooYrBIoPVfyh5HVbE6Lz
-	 s/HfRyjXBqqSLINw5s1VTjSFj9sPBDLZaIkNFSxPrFT0bId8dOGIo5W6uBKgvXtWTl
-	 3vkA6c0po5n8g==
+	b=W9R47jef8ogSa5zgwHvtgap19FCy24DTGYNy1L/hz5B2+jq4fZfvfkvLrgEZei9Ez
+	 gPCsUXmO/qAqk1c4q0BzCEiTji1+7AJgwksVLjxf+cx9oHxzLqi5mxRFkpAdfkMwvu
+	 EbVry7hetQeZVLEUkAIuBAuyMpjlMdaBQzRWr+880+DT8M73J3DxZ9O6Y9+udtqcBu
+	 XOq5NI4XX3HWKYWg/wPtVHGi7QUM6VkQ9Uke93QNPclUg3I55pNLfYxftKCgiJf+Nf
+	 iq439ftsuTorE8pS+3UcOOZdHhJHRUizW4lpSsTi0iKF/euiW6lIOfZcsjyl373JR2
+	 k5LKcdIZlQDcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emanuele Rocca <emanuele.rocca@arm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	David Gow <david@davidgow.net>,
+	Michal Simek <michal.simek@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sgoutham@marvell.com,
-	gakula@marvell.com,
-	sbhatta@marvell.com,
-	hkelam@marvell.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	bbrezillon@kernel.org,
-	arno@natisbad.org,
-	schalla@marvell.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] octeontx2: use arch_extension to enable LSE
-Date: Mon, 21 Dec 2026 11:57:19 -0500
-Message-ID: <20261221171316.1184659-524-sashal@kernel.org>
+	monstr@monstr.eu,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] microblaze: reset: Call POWER_OFF handlers
+Date: Mon, 21 Dec 2026 11:57:21 -0500
+Message-ID: <20261221171316.1184659-526-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,364 +64,311 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emanuele Rocca <emanuele.rocca@arm.com>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-[ Upstream commit 9142c2f8f84bf4eafe23e9d68b6ba016a60300c0 ]
+[ Upstream commit 4ebcbacb0b0adf827cd9475f36f866deda39cbfd ]
 
-Instead of using ".cpu generic+lse", use ".arch_extension lse" to
-enable LSE.
+System power off might be implemented through sys_off handlers.
 
-The ".cpu generic+lse" directive replaces the assembler's current feature
-set with generic+lse, dropping other previously enabled features. In
-contrast, ".arch_extension lse" enables LSE while preserving the current
-feature set.
+Currently these are not respected on microblaze.
 
-For example, the following code is rejected with "selected processor does
-not support retaa", because ".cpu generic+lse" drops PAuth even though it
-was enabled by armv9-a:
+On power_off call into the generic power off function which will execute
+all regustered handlers.
 
- .arch armv9-a
- .text
- .cpu generic+lse
- retaa
-
-We encountered this issue while building the kernel with GCC configured
-using --with-arch=armv9-a. Since Armv9-A includes pointer authentication,
-GCC can assume that PAuth instructions are available and may use retaa
-when generating PAuth-protected returns.
-
-Signed-off-by: Emanuele Rocca <emanuele.rocca@arm.com>
-Link: https://patch.msgid.link/20261005162137.71397-1-emanuele.rocca@arm.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Acked-by: David Gow <david@davidgow.net>
+Link: https://patch.msgid.link/20260914-kunit-microblaze-v2-3-7d5756e858f8@weissschuh.net
+Signed-off-by: Michal Simek <michal.simek@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9142c2f8f84b` to the checked-out v7.3.6 tree
-(`1a0388846138`).** I reproduced the reported `retaa` assembler error in
-two v7.3.6 driver objects, one networking and one crypto. Both built
-with the same Armv9-A compiler flags after applying the four-line fix.
-As a regression check, I also built both objects for Armv8-A. Their
-`.text` sections were byte-for-byte identical before and after the
-patch.
+**Backport `4ebcbacb0b0a` to the checked-out v7.3.6 tree.** On
+MicroBlaze, the reboot syscall recognizes a registered power-off handler
+and proceeds with shutdown. The architecture then prints `Machine power
+off...` and spins forever without calling that handler. The candidate
+adds the missing call to the existing dispatcher. It applies cleanly and
+has value independently of the KUnit series that submitted it.
+[MicroBlaze power-off hook](/home/sasha/linux-
+cve/arch/microblaze/kernel/reset.c:28) · [Generic power-off
+path](/home/sasha/linux-cve/kernel/reboot.c:703)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | The subsystem is `octeontx2`. The action verb is “use.”
-The stated intent is to enable Arm Large System Extensions (LSE) in the
-driver’s inline assembly while preserving the assembler’s other enabled
-features. |
-| 1.2 Tags | The commit has `Signed-off-by: Emanuele Rocca
-<emanuele.rocca@arm.com>`, the `Link` below, and `Signed-off-by: Jakub
-Kicinski <kuba@kernel.org>`. There are no other trailers in the commit.
-The original submission and a review reply supply additional evidence
-recorded in phases 3 and 4. [Original submission](https://patch.msgid.li
-nk/20261005162137.71397-1-emanuele.rocca@arm.com) |
-| 1.3 Reported failure | Rocca encountered a kernel build failure with
-GCC configured using `--with-arch=armv9-a`. GCC could emit `retaa` for a
-pointer-authenticated return. An earlier `.cpu generic+lse` in the same
-assembly file had reset the assembler’s feature set, so the assembler
-rejected the return instruction. The report includes a short assembly
-example and names no specific kernel release. |
-| 1.4 Hidden fix | The neutral subject understates the impact. The body
-describes an observed compilation failure, and the local object builds
-reproduced it. |
+- **1.1 Record:** Subsystem `microblaze: reset`. Action verb `Call`. The
+  stated intent is to execute registered `POWER_OFF` handlers during
+  machine power-off.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Thomas
+  Weißschuh <linux@weissschuh.net>`, `Acked-by: David Gow
+  <david@davidgow.net>`, `Link: https://patch.msgid.link/20260914-kunit-
+  microblaze-v2-3-7d5756e858f8@weissschuh.net`, and `Signed-off-by:
+  Michal Simek <michal.simek@amd.com>`. The commit carries no reporter
+  or test trailer. [Original
+  submission](https://lore.kernel.org/all/20260914-kunit-
+  microblaze-v2-3-7d5756e858f8@weissschuh.net/)
+- **1.3 Record:** The author says a sys-off handler can implement system
+  power-off, but MicroBlaze skips it. The message gives no affected
+  version, named board, crash trace, or reproducer. The local source
+  establishes the visible symptom: the machine reaches its final
+  shutdown notice and stays powered when the skipped handler was
+  responsible for removing power.
+- **1.4 Record:** This is a correctness fix despite the neutral subject.
+  The local kernel uses handler registration to decide whether power-off
+  is possible, then its architecture hook discards that decision.
+  [Capability check](/home/sasha/linux-cve/kernel/reboot.c:703)
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | Two headers, four additions and four deletions. There
-is one directive replacement in [otx2_common.h](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h:789) and
-three in [asm.h](/home/sasha/linux-
-cve/include/linux/soc/marvell/octeontx2/asm.h:17). |
-| 2.2 Each changed site | `otx2_atomic64_add` enables LSE before
-`ldadd`. `otx2_lmt_flush` does so before `ldeor`, `cn10k_lmt_flush`
-before `steorl`, and `otx2_atomic64_fetch_add` before `ldadda`. At each
-site, `.cpu generic+lse` becomes `.arch_extension lse`. The four
-instructions, operands, constraints and clobbers are unchanged. |
-| 2.3 Mechanism | This is a build-correctness bug. The old directive
-selects a CPU feature set that drops pointer authentication. The
-replacement adds LSE to the active set, allowing the assembler to accept
-both the driver’s LSE instruction and a subsequent `retaa`. |
-| 2.4 Quality and risk | The edit is confined to the `CONFIG_ARM64`
-implementations. GNU `as` accepted all four LSE instructions followed by
-`retaa` with the new directive. On Armv8-A, the old and new directives
-produced identical instruction encodings in the assembly test and
-identical `.text` in both driver objects tested. |
+- **2.1 Record:** One file, `arch/microblaze/kernel/reset.c`, one
+  insertion, zero deletions. The only modified function is
+  `machine_power_off()`.
+- **2.2 Record:** The single hunk changes the normal terminal shutdown
+  path from *print, spin* to *print, call `do_kernel_power_off()`, spin
+  if it returns*. Printing first matters because a successful handler
+  can cut power before the next instruction.
+- **2.3 Record:** The bug is a missing function call. The dispatcher
+  walks the final atomic power-off notifier chain. Its documented
+  semantics allow a handler to stop the chain. Preparation callbacks run
+  separately and already execute before the architecture hook.
+  [Dispatcher](/home/sasha/linux-cve/kernel/reboot.c:676) · [Shutdown
+  sequence](/home/sasha/linux-cve/kernel/reboot.c:715)
+- **2.4 Record:** The helper is documented for exactly this point in
+  shutdown. The edit preserves the existing fallback when a handler
+  returns. Regression exposure is limited to final power-off on
+  MicroBlaze, where registered callbacks will now execute.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and first release | `otx2_atomic64_add` acquired the
-directive in `caa2da34fd25` and `otx2_lmt_flush` in `3ca6c4c882a7`, both
-first present in v5.6. `956fb852181e` moved the latter into the shared
-header in v5.11. `4c236d5dc8b8` added the CN10K flush site in v5.12, and
-`af3826db74d1` added the fetch-add site in v5.16. All five commits are
-ancestors of local `HEAD`. These release tags establish provenance only.
-|
-| 3.2 `Fixes` target | The committed message has no `Fixes` trailer. The
-original email does name `caa2da34fd25` (“octeontx2-pf: Initialize and
-config queues”). Its diff adds the exact `.cpu generic+lse` and `ldadd`
-pair. It accounts for the earliest atomic-add site. [Original submission
-](https://patch.msgid.link/20261005162137.71397-1-
-emanuele.rocca@arm.com) |
-| 3.3 Related history | `c4246f4cce05` later changed the atomic-add
-helper’s pointer typing. Blame still attributes its assembler directive
-to the original commit. Recent changes to these headers include queue
-and driver fixes. All four old directives survive in local `HEAD`. |
-| 3.4 Author | The path-limited author search found only the candidate
-in the upstream Marvell networking and SoC paths searched, and no match
-in the local Marvell networking, crypto and SoC paths. `MAINTAINERS`
-lists Geetha sowjanya among the driver maintainers. Rocca authored the
-patch, and Geetha supplied the test endorsement. |
-| 3.5 Prerequisites | No prerequisite commit is needed. The local tree
-already uses `.arch_extension lse` in [the arm64 LSE
-preamble](/home/sasha/linux-cve/arch/arm64/include/asm/lse.h:7). The
-candidate alone applied and built. |
+- **3.1 Record:** Blame attributes the spin in `reset.c` to
+  `42a2478b789c`, first released in v2.6.33. Following it back into
+  `setup.c` found the same implementation in `ec9f91018408`, first
+  released in v2.6.30. The specific omission of sys-off dispatch dates
+  to the availability of that API and helper in v5.19.
+- **3.2 Record:** There is no `Fixes:` target to follow. Independently,
+  `232edc2f72f5b` introduced the sys-off API and `2b6aa7332f80`
+  introduced `do_kernel_power_off()`. Both are ancestors of this
+  checkout.
+- **3.3 Record:** The local file history includes `7cca9b8b7c5b`, which
+  converted **restart** to the generic handler, and `0e9a2a228a1a`,
+  which adjusted includes. The power-off loop survived both. The
+  candidate was submitted as patch 3/5.
+- **3.4 Record:** Thomas Weißschuh also authored the series’ MicroBlaze
+  `get_user()` and endian build fixes. `MAINTAINERS` names Michal Simek
+  for MicroBlaze and David Gow as a KUnit maintainer. [MicroBlaze
+  entry](/home/sasha/linux-cve/MAINTAINERS:17657) · [KUnit
+  entry](/home/sasha/linux-cve/MAINTAINERS:14249)
+- **3.5 Record:** The only required helper, its declaration, and the
+  existing include are present locally. The adjacent uaccess and build
+  patches touch different files. Patch 4 supplies an additional handler
+  that uses this dispatch. Patch 3 can invoke existing handlers on its
+  own.
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one revision, the October 5, 2026 `[PATCH net]`
-submission. The four-message thread contains Geetha’s offer to test on
-hardware, her subsequent `Tested-by`, and the patchwork notification.
-There was no NAK, requested revision or stable nomination in that
-thread. [Original thread](https://lore.kernel.org/netdev/20261005162137.
-71397-1-emanuele.rocca@arm.com/T/) |
-| 4.2 Recipients and review | `b4 dig -w` confirmed that the five listed
-NIC maintainers, crypto maintainer Srujana Challa, networking
-maintainers including Jakub Kicinski, and the netdev, linux-crypto,
-linux-arm-kernel and linux-kernel lists were included. Geetha’s October
-6 reply explicitly supplies `Tested-by: Geetha sowjanya
-<gakula@marvell.com>`. [Maintainer’s test reply](https://lore.kernel.org
-/netdev/CH0PR18MB4339334C066191D935ABD90DCD952@CH0PR18MB4339.namprd18.pr
-od.outlook.com/) |
-| 4.3 Bug report | The submission is a first-hand report with the
-compiler configuration, rejected instruction and assembly example. The
-thread identifies no separate bug tracker, fuzzer report or count of
-affected users. [Author’s report](https://patch.msgid.link/2026100516213
-7.71397-1-emanuele.rocca@arm.com) |
-| 4.4 Series | The revision search and author/subject search found a
-standalone patch. There is no companion patch to bring over. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by `octeontx2 retaa` found no matching discussion. A control query on
-the same archive returned the v7.3.6 release messages. The decision
-rests on the local build evidence. |
+- **4.1 Record:** `b4 dig` matched by exact patch ID. It found v1 patch
+  2/4 and v2 patch 3/5, with v2 the latest revision found. Simek asked
+  that the notice precede dispatch so it remains visible. Weißschuh
+  agreed and made that change in v2. Gow acknowledged the patch. I found
+  no outstanding objection or stable nomination in either thread.
+  [Maintainer review](https://lore.kernel.org/all/0b5cbed3-ce1e-4f8c-
+  9a24-422eb8a55806@monstr.eu/) · [Gow’s acknowledgment](https://lore.ke
+  rnel.org/all/37db7181-3f2d-47ac-985b-da6b1828efa4@davidgow.net/)
+- **4.2 Record:** `b4 dig -w` identified Simek, Brendan Higgins, Gow,
+  Rae Moar, and the `linux-kernel`, `linux-kselftest`, and `kunit-dev`
+  lists among the recipients. Simek’s ordering review and Gow’s
+  acknowledgment are documented in their replies.
+- **4.3 Record:** The commit link leads to the submission. The archive
+  search found the patch discussion and companion handler, with no
+  independent physical-board incident or affected-user count.
+- **4.4 Record:** The series enabled KUnit on MicroBlaze. Its fourth
+  patch provides an optional QEMU-specific power-off mechanism, and its
+  fifth adds KUnit configurations. Gow reported that the companion
+  handler worked in his test. That provides series-level execution
+  evidence; the candidate itself carries an `Acked-by`. [Series cover
+  letter](https://lore.kernel.org/all/20260914-kunit-
+  microblaze-v2-0-7d5756e858f8@weissschuh.net/) · [Companion handler tes
+  t](https://lore.kernel.org/all/c9989a6b-5b49-40d4-b11e-
+  51a278757eb0@davidgow.net/)
+- **4.5 Record:** Two searches of the stable archive, one for the patch
+  subject and one for MicroBlaze plus `do_kernel_power_off` or
+  `sys_off`, returned no matches.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Affected definitions | Two inline functions, `otx2_atomic64_add`
-and `otx2_atomic64_fetch_add`, and two macros, `otx2_lmt_flush` and
-`cn10k_lmt_flush`. |
-| 5.2 Direct callers | `otx2_atomic64_add` is used by
-`otx2_nix_rq_op_stats`, `otx2_nix_sq_op_stats`, `otx2_sqb_flush`,
-`otx2_aura_allocptr`, `otx2_q_intr_handler` and `otx2_qos_sqb_flush`.
-`otx2_lmt_flush` is used by `otx2_sqe_flush` and `otx2_cpt_send_cmd`.
-`cn10k_lmt_flush` is used by `cn10k_sqe_flush`, `cn10k_cpt_inst_flush`,
-`__cn10k_aura_freeptr` and `cn10k_cpt_send_cmd`.
-`otx2_atomic64_fetch_add` is used by `otx2_nix_cq_op_status`. |
-| 5.3 Callees | The four definitions issue inline assembly directly. The
-change affects assembler state while compiling their callers. It adds no
-call, allocation, lock or I/O operation. |
-| 5.4 Reachability | One verified runtime chain is the registered NAPI
-handler → `otx2_rx_napi_handler` → `otx2_nix_cq_op_status` →
-`otx2_atomic64_fetch_add`. For this bug, compiling a translation unit
-that emits the inline assembly is sufficient. A packet, syscall or
-physical device is unnecessary to reproduce the failure. [NAPI
-registration](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:2012) ·
-[Completion-queue caller](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c:404) |
-| 5.5 Similar patterns | A search of arm64 and the Marvell networking,
-crypto and shared-header paths found the four affected `.cpu
-generic+lse` sites. The local arm64 LSE preamble and `entry.S` already
-use the proposed directive. |
+- **5.1 Record:** `machine_power_off()` is the sole modified function.
+- **5.2 Record:** The relevant direct caller on MicroBlaze is
+  `kernel_power_off()`. It reaches the hook after shutdown preparation,
+  migration to the reboot CPU, and `syscore_shutdown()`. [Direct
+  caller](/home/sasha/linux-cve/kernel/reboot.c:715)
+- **5.3 Record:** The added callee dispatches `power_off_handler_list`
+  and also accommodates a legacy `pm_power_off` callback. A concrete
+  local provider is `gpio-poweroff`: its probe registers a
+  `SYS_OFF_MODE_POWER_OFF` callback that drives the board’s power-
+  control GPIO. [Dispatcher](/home/sasha/linux-cve/kernel/reboot.c:676)
+  · [GPIO registration](/home/sasha/linux-cve/drivers/power/reset/gpio-
+  poweroff.c:94)
+- **5.4 Record:** The userspace path is
+  `reboot(LINUX_REBOOT_CMD_POWER_OFF)` → `kernel_power_off()` →
+  `machine_power_off()`. Host shutdown requires `CAP_SYS_BOOT` and the
+  initial PID namespace. When there is no handler, the syscall converts
+  the request to halt before reaching this hook. Built-in KUnit can also
+  call `kernel_power_off()` directly. [Reboot
+  syscall](/home/sasha/linux-cve/kernel/reboot.c:738) · [PID namespace
+  handling](/home/sasha/linux-cve/kernel/pid_namespace.c:320) · [KUnit
+  shutdown](/home/sasha/linux-cve/lib/kunit/executor.c:360)
+- **5.5 Record:** MicroBlaze already calls `do_kernel_restart()` from
+  its restart hook. OpenRISC provides a close power-off analogue: it
+  prints its notice, invokes `do_kernel_power_off()`, and then uses its
+  architecture fallback. [OpenRISC implementation](/home/sasha/linux-
+  cve/arch/openrisc/kernel/process.c:90)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe --exact-match HEAD` returned `v7.3.6`,
-and the Makefile reports `7.3.6`. The old directives are present at
-`otx2_common.h:789` and `asm.h:20`, `:33` and `:43`. The unpatched build
-reproduced the failure from this source. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-NIC-header hunk matched with a one-line offset. The shared-header hunks
-matched directly. No edits to the candidate were needed. |
-| 6.3 Equivalent fix | The path-limited history search found no
-alternative fix, and the failing baseline build confirms the defect
-remains observable in this checkout. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. The local hook contains the unconditional spin, and
+  the generic power-off dispatcher is present.
+- **6.2 Record:** The local `reset.c` and the candidate parent have the
+  identical blob `2f66c7963084d`. `git apply --check --verbose`
+  succeeded using the actual commit diff. No backport adjustment is
+  needed.
+- **6.3 Record:** Source inspection and path-limited history found no
+  equivalent dispatch in this checkout. The generic preparation call
+  does not execute the final power-off chain.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
-affected code serves Marvell NIC and CPT crypto drivers on arm64. The
-shared header matters because either subsystem can encounter the build
-failure. |
-| 7.2 Activity | Both driver paths have continuing maintenance. Local
-NIC history includes November 2026 fixes, and the crypto path includes
-July 2026 changes. Blame separately establishes that the four directives
-are longstanding. |
+- **7.1 Record:** **PERIPHERAL** by affected population: architecture-
+  specific MicroBlaze code. The operation it controls is the final step
+  of machine power-off.
+- **7.2 Record:** The latest 20 local MicroBlaze history entries include
+  signal handling, uaccess, clock, and build fixes. The specific
+  `reset.c` file has seen little churn; its latest local change was the
+  2023 include adjustment.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Builders compiling the affected Marvell
-drivers for arm64 with a compiler target that uses features discarded by
-the old directive. The confirmed case is Armv9-A with kernel return-
-address authentication enabled. |
-| 8.2 Trigger | With `CONFIG_ARM64_PTR_AUTH_KERNEL=y`, the NIC and CPT
-drivers enabled as modules, and GCC targeting Armv9-A, both
-`otx2_txrx.o` and `cn10k_cpt.o` failed during assembly. The trigger is
-deterministic in that configuration. An unprivileged runtime action is
-irrelevant. The prevalence of affected build configurations is unknown.
-|
-| 8.3 Severity | **HIGH for the affected build.** Kbuild cannot produce
-the requested objects. The demonstrated impact is a hard build failure.
-|
-| 8.4 Risk–benefit | **High benefit for affected builders, low
-regression risk.** The same two objects built after the patch. For the
-Armv8-A control build, their `.text` sections compared identical across
-the change. |
+- **8.1 Record:** The affected population is MicroBlaze systems with a
+  registered power-off mechanism. The local GPIO power-off driver is
+  selectable on this architecture. The supplied `mmu_defconfig` and
+  `system.dts` configure GPIO **restart**; they do not establish a
+  default board using GPIO power-off. [Driver
+  configuration](/home/sasha/linux-cve/drivers/power/reset/Kconfig:98) ·
+  [Default configuration](/home/sasha/linux-
+  cve/arch/microblaze/configs/mmu_defconfig:62) · [Board
+  description](/home/sasha/linux-
+  cve/arch/microblaze/boot/dts/system.dts:284)
+- **8.2 Record:** The omission is deterministic on each power-off that
+  reaches the hook with a handler. A direct unprivileged host reboot
+  syscall is rejected. The number of deployed systems meeting the
+  hardware condition is unverified.
+- **8.3 Record:** **HIGH** for an affected system. The kernel has
+  already shut devices down and then spins indefinitely, leaving the
+  requested power-off incomplete. The evidence establishes a shutdown
+  failure without requiring any assumption about data loss or security
+  impact.
+- **8.4 Record:** **High benefit on affected systems, low regression
+  risk.** One call gives the configured provider its opportunity to
+  remove power. A host-side control-flow test confirmed notice-before-
+  dispatch and the fallback when a dispatcher returns. Physical power
+  removal on v7.3.6 was not tested locally.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | In favor are the author’s report, independent
-maintainer testing, local reproduction in two consumers, successful
-patched builds, and clean application. The limiting factor is the
-configuration-specific impact. Local testing covered the two objects and
-the focused assembler case. A full kernel link, local hardware
-execution, and the prevalence of the affected toolchain configuration
-remain unverified. |
-| 9.2 Stable criteria | **1. PASS** — correctness verified by assembler
-and Kbuild tests, with an independent maintainer test reply. **2. PASS**
-— a reported and reproduced user-facing build failure. **3. PASS** — a
-hard build error explicitly covered by the local stable rules. **4.
-PASS** — four one-line substitutions in two headers. **5. PASS** — no
-new feature or API. **6. PASS** — the exact patch applies and the tested
-objects build. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
-| 9.3 Exception | **Build fix.** Both affected drivers were selectable
-and enabled in the test configuration. |
-| 9.4 Decision | Backport the candidate as written to this v7.3.6
-checkout. |
+- **9.1 Record:** In favor are a deterministic shutdown failure, an
+  existing provider and dispatcher, maintainer review, independent
+  series-level testing, and an exact source match. The limitations are
+  the narrow hardware population and the absence of a physical-board
+  report or local hardware run. The decision rests on the verified
+  registration and shutdown paths.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Correct and tested | PASS | Documented final-stage helper, upstream
+companion-handler test, and local control-flow test of the final
+ordering |
+| Fixes a real user-visible bug | PASS | The kernel accepts a handler-
+backed power-off request and skips the handler |
+| Important issue | PASS | The machine remains powered and spins after
+shutdown |
+| Small and contained | PASS | One insertion in one architecture
+function |
+| No new feature or API | PASS | Uses the existing sys-off registration
+and dispatch contract |
+| Applies to this tree | PASS | Identical parent blob and successful
+`git apply --check` |
+
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  shutdown correctness fix.
+- **9.4 Record:** Include the one-line candidate independently in
+  v7.3.6. Its benefit applies to handlers that this tree can already
+  register.
 
 ### Verification
 
-- **Phase 1.** Located the candidate by exact subject in path-limited
-  upstream history. Read the full commit body and trailers with `git
-  log` and `git show`, then compared them with the original email.
-- **Phase 2.** Inspected `git show --numstat` and the full diff. With
-  GNU AArch64 `as`, assembled the four LSE instructions followed by
-  `retaa` under Armv9-A. The old directive failed on `retaa`, and the
-  new one succeeded. Under Armv8-A with an ordinary `ret`, `objdump`
-  showed identical instruction encodings.
-- **Phase 3.** Used line-limited `git blame` on both local headers and
-  on the pre-move flush helper. Inspected the introducing and move
-  commits. Used `git merge-base --is-ancestor` against `HEAD` and
-  adjacent release tags to establish the first releases recorded above.
-  Checked file history, function-name history, author history and
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c 9142c2f8f84b` and its `-a`, `-w` and `-m`
-  modes. Read all four messages in the retrieved mailbox. Direct web and
-  feed fetches were unavailable, so I used the public-inbox mailbox
-  interface for the author, bug and stable-list searches. The stable-
-  list control query succeeded.
-- **Phase 5.** Semcode was unavailable. Used `git grep -n -p` and read
-  the matching helper bodies, direct callers, NAPI registration, Kbuild
-  files and neighboring assembler directives.
-- **Phase 6.** Checked the exact tag, `HEAD`, Makefile version, four
-  local lines, path-limited related history and clean patch application.
-  Confirmed the two reviewed headers had no working-tree changes after
-  testing.
-- **Phase 7.** Read the NIC and crypto `MAINTAINERS`, Kconfig and
-  Makefile entries. Checked path-limited commit histories for both
-  driver directories.
-- **Phase 8.** Used GCC 16.2.0 and GNU binutils 2.47.50 on an isolated
-  copy of v7.3.6, passing `KCFLAGS=-march=armv9-a` to select the target
-  the reporter configured as GCC’s default. Both baseline objects failed
-  on `retaa`. With only the candidate applied, both produced AArch64 ELF
-  objects. Repeated with `-march=armv8-a` and compared `.text` using
-  `objcopy` and `cmp`: all 13,784 NIC bytes and 3,160 crypto bytes
-  matched. An initial temporary extraction exhausted `/tmp` inodes, and
-  the first isolated Kbuild preparation lacked a syscall-table input.
-  Both setup issues were corrected before the recorded comparisons.
-- **Phase 9.** Checked the six requested criteria against the local
-  rules and the completed tests. The full kernel link, local hardware
-  execution and deployment prevalence were not used to determine the
-  verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located `4ebcbacb0b0a` with a path-limited subject search and read
+its full Git message. Subject, body, author, and all four trailers match
+the submission. |
+| 2 | Inspected `git show`, `--numstat`, and the changed-file list.
+Confirmed one hunk, one insertion, and its position between the notice
+and spin. |
+| 3 | Used line-limited blame, path-limited file and author logs,
+historical file reads, and release-tag ancestry checks. Confirmed the
+original loop, its move, the API and helper introductions, and the
+adjacent commits’ scope. Checked maintainer roles against `MAINTAINERS`.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
+and read the review replies and v2 series. Direct web opens failed; `b4`
+retrieved the threads and the lore archive search endpoint returned the
+bug-report and stable-list search results. |
+| 5 | Used `git grep` and source reads in place of unavailable semcode
+tools. Checked the MicroBlaze syscall table, capability and PID-
+namespace gates, registration and notifier dispatch, GPIO callback,
+KUnit caller, and sibling architecture implementations. |
+| 6 | Checked the Makefile version, `git describe`, HEAD, source-blob
+hashes, file history, and `git apply --check`. Confirmed v7.3.6 contains
+the omission and accepts the upstream diff verbatim. |
+| 7 | Read the latest 20 path-limited MicroBlaze history entries and
+dated history for `reset.c`, establishing current subsystem activity and
+low churn in the affected file. |
+| 8 | Checked architecture and driver Kconfig, default config, and board
+DT. Compiled the original and candidate `reset.c` on the host with a
+stub dispatcher. The original printed and spun; the candidate printed
+before dispatch; when the stub returned, the candidate spun. All three
+checks passed and all processes were reaped. A MicroBlaze kernel build,
+physical-board shutdown, and deployment count remain unverified. |
+| 9 | Read the checkout’s stable rules and evaluated the six requested
+criteria against the code, history, review, test, and applicability
+results above. |
 
 **YES**
 
- drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h | 2 +-
- include/linux/soc/marvell/octeontx2/asm.h                | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ arch/microblaze/kernel/reset.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-index 9a80450857f89..0bd13bd03453a 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-@@ -786,7 +786,7 @@ static inline u64 otx2_atomic64_add(u64 incr, void __iomem *addr)
- 	u64 __iomem *ptr = addr;
- 	u64 result;
- 
--	__asm__ volatile(".cpu   generic+lse\n"
-+	__asm__ volatile(".arch_extension lse\n"
- 			 "ldadd %x[i], %x[r], [%[b]]"
- 			 : [r]"=r"(result), "+m"(*ptr)
- 			 : [i]"r"(incr), [b]"r"(ptr)
-diff --git a/include/linux/soc/marvell/octeontx2/asm.h b/include/linux/soc/marvell/octeontx2/asm.h
-index d683251a0b409..8b572d3d741ce 100644
---- a/include/linux/soc/marvell/octeontx2/asm.h
-+++ b/include/linux/soc/marvell/octeontx2/asm.h
-@@ -17,7 +17,7 @@
- #define otx2_lmt_flush(ioaddr)                          \
- ({                                                      \
- 	u64 result = 0;                                 \
--	__asm__ volatile(".cpu  generic+lse\n"          \
-+	__asm__ volatile(".arch_extension lse\n"	\
- 			 "ldeor xzr, %x[rf], [%[rs]]"   \
- 			 : [rf]"=r" (result)            \
- 			 : [rs]"r" (ioaddr));           \
-@@ -30,7 +30,7 @@
-  */
- #define cn10k_lmt_flush(val, addr)			\
- ({							\
--	__asm__ volatile(".cpu  generic+lse\n"		\
-+	__asm__ volatile(".arch_extension lse\n"	\
- 			 "steorl %x[rf],[%[rs]]"		\
- 			 : [rf] "+r"(val)		\
- 			 : [rs] "r"(addr));		\
-@@ -40,7 +40,7 @@ static inline u64 otx2_atomic64_fetch_add(u64 incr, u64 *ptr)
+diff --git a/arch/microblaze/kernel/reset.c b/arch/microblaze/kernel/reset.c
+index 2f66c7963084d..774bc1f79119f 100644
+--- a/arch/microblaze/kernel/reset.c
++++ b/arch/microblaze/kernel/reset.c
+@@ -28,6 +28,7 @@ void machine_halt(void)
+ void machine_power_off(void)
  {
- 	u64 result;
- 
--	asm volatile (".cpu  generic+lse\n"
-+	asm volatile (".arch_extension lse\n"
- 		      "ldadda %x[i], %x[r], [%[b]]"
- 		      : [r] "=r" (result), "+m" (*ptr)
- 		      : [i] "r" (incr), [b] "r" (ptr)
+ 	pr_notice("Machine power off...\n");
++	do_kernel_power_off();
+ 	while (1)
+ 		;
+ }
 -- 
 2.53.0
 
