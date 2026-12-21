@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828263;
-	b=SRVGxV2cgDiIUKDYWrOFVrvjoKCnaXEDkU6rkx/cKPAADUdfoCpudjWfzbkRMyYQjaEb
-	 jXx34HYJT7EBLXPM5nbOky8fwc+Dgz8HlBCtQFCWMs3iq9kmAjC/+0VJzE2c5deDd0seV
-	 1hz65F5rasgskOCGimaDU2Wvk6Vlvc9PmnDKXTV2rjdENIPZ/+jtRnJHK3Qxw/OGTmJCN
-	 gkKAWL4qJr1dE7znMhnEdzEWADBAi3LXWUroAr9PE2F4QbCCX6uXjevN0Y8SaONDfnLQ5
-	 9SQvBLNDEI0Km/6k6wGx8CiIKaGK+E7oyhYGPgeR6P3tuTQMr1ahvspBLOLUSZhSi3A==
+	t=1797828282;
+	b=nJZy6AhDAZ7y5b7JVCvOAJfxO91AOkHPHAksixs5CEfZKsm6H6U/tJx6nIR+yz2LdAIE
+	 cjPz1DlG6BZJMnqmw/ZfswJCAB583l794XhCMfhimGksOPrP/fvYufJUv3WP5glasDJjl
+	 T6rs6M5zy+4PdJV/p8WGko2fDGFNykBot75T89wxpmZyDFvVtU1E3O6yl5K2aA7hePovo
+	 Fti3bzgXpStpgfydO8v3eJxG3GBHqrq02itV1iUYDZETfSh7dFj9OihKfQRnltfJSVA4j
+	 0Y4DgwWyU6xln0H/oZukpVEbBerWfUw/fjIcFHXXrVKydOiW0ULqjaPe83gd3ZR/GAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828263;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UfruJxHWCapJXuMoak88oUDVq3Rr6/sgIFZAPKcRQ4E=;
-	b=hlqJOeldgwW0xYQ+bO/pxa12G32d0o1UAEOJmh/g8s2FNUs/TCn8laBsLl6LpS+iu+Y7
-	 lwEMLsg6K3qIOZYdUk3pgjC2YSSup2SWhNRWuFEOvrmXjFjSwNdFFZB4+G/3CD1/95hWC
-	 Zlju0GHqSi/wR5NfCxtN715TRFwKnhSJfYQIskyrp/ur2P0v+X9ebOWbIzzbN9+pPTt/7
-	 AuiU12ExoHHlZkTzQpSgAAIJ7NaTpH5W5pzIIr1yGFSpY4xkHarbbLuAT43ePXk3LVvPW
-	 NiStQtp49kKaqpDu6OpalYTy3LKclXDRQiVTES34LxGxG2uhp02CimRQFxVZtCnQoEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828282;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
+	b=gntQVPVjuXt7g+J4ejte6ph9+DoednFUk/EjzWyMsJULsND3YeqsLoiT/UCXmxNMdjkr
+	 8gApXD/zvmhCXuE8q5vP3bAyxjgd/oToXx1TWtG7raf/cXAu3g7BSTIst7nowsqwk75F7
+	 QGfUGDs5NMxqNNJG5evby0FsRLRnAOGWflbJx6xl4yP+Tu988a2Q+dN//OungQ0qAfkbe
+	 YiCK1RBQTsYbmJyWO4QSj4xZ1/xlee140RQtK/kWMtQ0JkQfneETbcSYCcYwUxRDGFCmj
+	 7indPscinPf5ABb0QZAN2okOhZla1fa9Sx2FrY0U37b/p3hc0npTXwbFOWUSTo0OxBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KDsLriZ+;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CD9606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9CD9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KDsLriZ+
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33c10faf6easo374212eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:44:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797828262; x=1798433062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UfruJxHWCapJXuMoak88oUDVq3Rr6/sgIFZAPKcRQ4E=;
-        b=KDsLriZ+Us6YWvhrBEBih/yaTuwtfcVtYOYiV0Cc/9iA2KS4ikx4jfLcqgda//2Mh7
-         bFotmAuVVINlyDghx2SGmKVZhHrmcX5Joma1cafwLAVfxbS+rqJOR1Wn5QG4TonpPhh3
-         TmzObjU/2dsvYJjYgA9DJ3LDLBTtvKAVYUfIEVgthXhzc6yJcmYhCpBte8+GAcflfy1c
-         HNmqRULo88TIMgKV8fGEAsluG7qPiIkk4lTK6LAWSCUe14VeWM2fZMa+yUsqHCmT1MW0
-         Ixec3i+PUUxbGINBI959vWk0ujHMWCd3gJPHv8Fs1Qe4ONbQ87G8Te30vIAeZaeh3+Bd
-         Lc2A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DDE606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DDE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57e3f40cc16so2868883b6e.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:44:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828262; x=1798433062;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UfruJxHWCapJXuMoak88oUDVq3Rr6/sgIFZAPKcRQ4E=;
-        b=YPT0eiqNOOeMqEpZFqwDg0o19fRE8+AuEtXkA9P8mQ40lJ1rv9St0yIBavHfJAN4Y7
-         4Yp/JGt1yX41gKL9oFYbkbGnabMSDH/iKBIf1L1u0vdSUVakh9+tLN3Q4QtnGU8PxOyf
-         x2ftkr5vb1qcTNNnxMb3LLXvxLZs0RYjbx9i51Kyrt064NxhFxbP99kNYxF3fO14GKwY
-         XKa2L1Z9L0wHN5QOpdgaIcko2aFmtBwCfoDEo5F1bidd0Q6lLda2Vm14rc5uSOkgBh39
-         twoQj49bzSghdEDzNHpuGfcVRVD2v+S1KU6I43CWIiok/Ieh3DDx2Xa8IbYRc+aX1wuu
-         GapQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCYQFImHTVs5Kj7Lx3ciwBpwsLh69BIoXRfi87pUj49dU9EKiV3rcD2MouT4Nx9BizLL/1gW6vQME+Y70=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2zObxqCN3k1tvuFigVuIBLkZj2bPi7eZpwemlJmMkDmKg/els
-	Fxp3y4qQB6T1ygBvPHAj2C8jjyAXAzyofQcgFT5vPDyHzUvODZHeDmF+
-X-Gm-Gg: AZFdTZfER2/tqTKQqK1SsebGnU7nDYLv9BMbb/EISCuPfWtgUfM0GOZJ6odHOhVvS45
-	9LkxxuGLWdQPuvzj4FezhB/+wH/KQe5m1TA1J1d+NVxZpGoP0bpwH9YvgeGfv0Gtnsq9PPn4ORU
-	TjfJhsDfFcDLvcgVIaV9d/hIBNJuQNxeK9kjRX9v2hbK5Qv+LKYron8qU/s/xs4OBMDNFS10ueo
-	47IYcTasLrO5xEE4QTCrR5DWuIckRMFHqWzc8Oh/kmZWXz4P93hcZWF9Qb4cu+iH0jZo3u21GX5
-	AOe1lG5gC3u8CeHGEztU7Hk0ti5IriSKJAkqfIW0MDZZ81TCWniL8yqsJ5ip8aYBfX6gCGhKDqX
-	RPsLT6C7oZhG4vJiX3+YKcE8HfUHTNcZ2c+MQ4QV8Jt6qzf+lYXnKNz+1K15iurSGlAS3u1smfb
-	AzvGfmZUxuFRUMIa19TjndJ0fHyauBushz8MfT/OIcWCNFblgcRxRcDTq8nJGfdMT39ghIIqqfY
-	Vscnk2WRAii5mctglw8CqjIqQ/mvNIYNGDVFYp5fIsHl8XreNV41aIiD1/iKJQ9j7YLidOva1Q2
-	xBDgVX9YhX3giuVHimW0MZTwf986Yqh8PjB1FsI3f8TQsQPu7+hgZcJpOGGBOdxCHvU=
-X-Received: by 2002:a05:693c:8802:20b0:38a:b758:a26f with SMTP id 5a478bee46e88-38ab758a4cfmr3507445eec.2.1797828261591;
-        Sun, 20 Dec 2026 20:44:21 -0800 (PST)
-Received: from [127.0.0.1] ([204.152.208.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm20825277eec.20.2026.12.20.20.44.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:44:21 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Qiang Yu <yuq825@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org,
- lima@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] drm/lima: fix integer overflow in error task dump
-Date: Mon, 21 Dec 2026 12:44:06 +0800
-Message-ID: <20261221044404.1858030-3-wirsbf@gmail.com>
-In-Reply-To: <20261221044404.1858030-1-wirsbf@gmail.com>
-References: <20261221044404.1858030-1-wirsbf@gmail.com>
+        d=1e100.net; s=20260707; t=1797828281; x=1798433081;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
+        b=wg1W+nu88uo3HFsEVTaPLJEWjInaECvqQppn6yKDv9GCZ3TEEF69GgQM2CsnmJ1QqI
+         sYeprd4IlVe7mtehxuFmDDg+C1G7uAI738YsFtDf0hsr7+sqZ3ODPOoAgMVQGtKXwEQC
+         rqu31Ww8YK1AZ9IfIiYsR382P7FnoWtmohywMesxHB/mvAxrR+aM7C/bdNp/k9JhmZ8g
+         wf+8qqN/Vy64FFHdtNCvHtFpNrqzEBOquI1r0m+JNMYYKMOesYwiPZL5TFMOW03t8TQB
+         /UjuQgx/orqWLZVtgZElzQ1qVNteQmYBdVSJBi67wsvUNirhl7fWwNBmsQ1cxFl/pLB3
+         C1ug==
+X-Forwarded-Encrypted: i=1; AL+hErFZAzJT8xF1K351pWl3mupd4Ck3dS9lqRJcEYeBTpxsj2H5f0LOuFeVyKi9KuqYln2MfsJ+nQ328WrXVbE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZ00z+ECgqpMYIz0WTn1dqyDg6mUhLgXoI1W6/szupON/oWNSw
+	ZLBQ7jku+JvsfUAWriDv6POpqNV4v6rwnERMV+gxkzfcjntcirPcaEDa9PrZD51Io0KsRxUw/9E
+	4K+ovUxKk+SY6d8+nx0dj+rIKaXhtZD5ieWHSLh9ZI3EUUdJZIyW43ixGKOM=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,60 +58,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:6717:b0:573:1dfa:f0c6 with SMTP id
+ 5614622812f47-5856c721457mr5277830b6e.68.1797828281310; Sun, 20 Dec 2026
+ 20:44:41 -0800 (PST)
+Date: Sun, 20 Dec 2026 20:44:41 -0800
+In-Reply-To: <6b287650.17e21be8.380889.01f6.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b28aeb9.32eedea3.a494a.0004.GAE@google.com>
+Subject: Re: [syzbot] [perf?] WARNING in hrtimer_forward (5)
+From: syzbot <syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com>
+To: acme@kernel.org, anna-maria@linutronix.de, frederic@kernel.org, 
+	irogers@google.com, kan.liang@linux.intel.com, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
+	netdev@vger.kernel.org, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
+	tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-lima_sched_build_error_task_list() sums the size of all task BOs plus
-the dump chunk headers in a u32. The BOs are bounded by the 4G GPU VM,
-but the chunk headers can still push the sum past U32_MAX, so
-kvmalloc() returns an undersized buffer that the following memcpy()
-calls overflow.
+syzbot has found a reproducer for the following issue on:
 
-Compute the sizes in u64 and let the allocation fail for anything
-above INT_MAX, the kvmalloc() limit. The bound is still needed because
-kvmalloc() takes a size_t, which would silently truncate a u64 on
-32-bit ARM, and on 64-bit platforms kvmalloc() warns for sizes above
-INT_MAX.
+HEAD commit:    db76e4b3b62c Merge tag 'bpf-fixes' of git://git.kernel.org..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=13131f9b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=ef889e7199356cfa917c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14609687580000
 
-Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
-Cc: stable@vger.kernel.org
-Suggested-by: Qiang Yu <yuq825@gmail.com>
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
-v3 -> v4:
-- Use u64 for task_size and mem_size too and drop the dev->dump.size
-  check (Qiang Yu).
-- Keep a single INT_MAX bound at the kvmalloc() call: a u64 would be
-  truncated to the 32-bit size_t on arm32, and on arm64 kvmalloc()
-  warns for sizes above INT_MAX.
+The issue was bisected by AI to:
 
- drivers/gpu/drm/lima/lima_sched.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+commit bc4394e5e79cdda1b0997e0be1d65e242f523f02
+Author: Kan Liang <kan.liang@linux.intel.com>
+Date:   Fri Jun 6 19:25:46 2025 +0000
 
-diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lima_sched.c
-index 2457286f1..4dac72f85 100644
---- a/drivers/gpu/drm/lima/lima_sched.c
-+++ b/drivers/gpu/drm/lima/lima_sched.c
-@@ -282,7 +282,7 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 	struct lima_dump_chunk *chunk;
- 	struct lima_dump_chunk_pid *pid_chunk;
- 	struct lima_dump_chunk_buffer *buffer_chunk;
--	u32 size, task_size, mem_size;
-+	u64 size, task_size, mem_size;
- 	int i;
- 	struct iosys_map map;
- 	int ret;
-@@ -311,9 +311,9 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 
- 	task_size = size + sizeof(struct lima_dump_task);
- 	mem_size = task_size + sizeof(*et);
--	et = kvmalloc(mem_size, GFP_KERNEL);
-+	et = mem_size <= INT_MAX ? kvmalloc(mem_size, GFP_KERNEL) : NULL;
- 	if (!et) {
--		dev_err(dev->dev, "fail to alloc task dump buffer of size %x\n",
-+		dev_err(dev->dev, "fail to alloc task dump buffer of size %llx\n",
- 			mem_size);
- 		goto out;
- 	}
--- 
-2.56.1
+    perf: Fix the throttle error of some clock events
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=f195c061-ecd6-49f6-9f61-ee2226d8917b
+
+AI-generated root cause summary:
+In `kernel/events/core.c`, `perf_swevent_cancel_hrtimer()` skips calling
+`hrtimer_try_to_cancel(&hwc->hrtimer)` whenever `hwc->interrupts ==
+MAX_INTERRUPTS`. If a sampling `task_clock` or per-task `cpu_clock` perf event
+is throttled (for example via `perf_event_throttle_group()`), its hrtimer
+remains queued on the old CPU even after the task schedules out and migrates to
+another CPU. On the new CPU, `event_sched_in()` unthrottles the event, clears
+`PERF_HES_STOPPED`, and calls `perf_swevent_start_hrtimer()` ->
+`hrtimer_start()` concurrently with the stale hrtimer firing
+`perf_swevent_hrtimer()` on the old CPU, causing `hrtimer_start()` to re-enqueue
+the timer (`timer->is_queued = HRTIMER_STATE_ENQUEUED`) before
+`perf_swevent_hrtimer()` calls `hrtimer_forward_now()` and hits
+`WARN_ON(timer->is_queued)`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef889e7199356cfa917c
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
+
+------------[ cut here ]------------
+timer->is_queued
+WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099, CPU#0: syz-executor384/6063
+Modules linked in:
+CPU: 0 UID: 0 PID: 6063 Comm: syz-executor384 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099
+Code: 4c 89 33 48 8b 04 24 eb 07 e8 0a 17 14 00 31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 ef 16 14 00 90 <0f> 0b 90 eb df 48 89 e8 4c 09 f8 48 c1 e8 20 74 0a 48 89 e8 31 d2
+RSP: 0000:ffffc900036a7a80 EFLAGS: 00010002
+RAX: ffffffff81b53e81 RBX: ffff88807af7baa8 RCX: ffff88807ec61f40
+RDX: 8000000001000001 RSI: 0000000001000001 RDI: 0000000000000000
+RBP: 0000000000012e2f R08: 0000000001000001 R09: 0000000000000001
+R10: 000000000000000b R11: 8000000001000001 R12: 0000000000017318
+R13: 000000211d99e07a R14: 1ffff1100f5ef75a R15: ffff88807af7bae0
+FS:  00007f7c33c686c0(0000) GS:ffff8881233eb000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f7c33c68600 CR3: 0000000072dcc000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ hrtimer_forward_now include/linux/hrtimer.h:331 [inline]
+ perf_swevent_hrtimer+0x4dc/0x650 kernel/events/core.c:12501
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x371/0xa10 kernel/time/hrtimer.c:2136
+ hrtimer_interrupt+0x4cd/0xaa0 kernel/time/hrtimer.c:2255
+ local_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1051 [inline]
+ __sysvec_apic_timer_interrupt+0x102/0x430 arch/x86/kernel/apic/apic.c:1068
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0x52/0xc0 arch/x86/kernel/apic/apic.c:1062
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0033:0x7f7c33c7d390
+Code: 24 08 48 c7 04 24 01 00 00 00 48 89 d7 48 89 e2 f3 48 ab 31 ff e8 e0 19 02 00 83 f8 ff 75 0b e9 76 ee ff ff 66 0f 1f 44 00 00 <8b> 05 6e 37 0c 00 85 c0 74 f6 31 c0 48 81 c4 88 00 00 00 c3 66 2e
+RSP: 002b:00007f7c33c68190 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 00007f7c33c68cdc RCX: 00007f7c33c9ed67
+RDX: 00007f7c33c68190 RSI: 0000000000000080 RDI: 0000000000000000
+RBP: 0000000000000021 R08: 0000000000000000 R09: 00007f7c33c686c0
+R10: 0000000000000008 R11: 0000000000000246 R12: ffffffffffffffd0
+R13: 0000000000000000 R14: 00007ffeeddfd4f0 R15: 00007ffeeddfd5d8
+ </TASK>
