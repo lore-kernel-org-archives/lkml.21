@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873835;
-	b=D4i6o6XTDeyN7edDi7V1izISvMdiCSXgn1qyD+G5a3A+lOLxawpe8yPkkoXkbW+vJMjx
-	 RDcChP70Hix0/Gc2NcUBB9xuWb1ZZQRoC0XFXZvMWcSS7GSLXGryYsee1x9h/3e8p/6Xb
-	 Hj4hKAlijMSQdfZ6X7R8VgSSP1SjueukSz2hkfULC1uAPyng1LEx6rNjpXp3hJH1mxXgj
-	 F2Vw87DxylstAtgew9+tpQOxoklgTqKG1yw0YSauv7VCcnAqS4PtHmYQpAX0sQsnINFJK
-	 HFB9Oc5IRtO5nNko0+vDb/nEVQ4ly6cPJlLYTU/vZEWyCzdsrRFMUB+m1+4N8Tl6b0Q==
+	t=1797873840;
+	b=KUMXhrViR0ENGIsMi+hUgaGbL3bkqgEIr30H+MUzGdXUE/MgFUZPFyttcT3FMiSLPECY
+	 CBTKKeDJMUBKnRattiBUc1QF3QGJRFEwfUqG8mM3UPx3fJQmJ3gjP0AgOekWREfMqx0eO
+	 G5ueXlJt2/LD4R9klrtFdUFr3kG9h5Soln1AS4CnTQvIeX3lThY38KiewqqJMzfO6jPCL
+	 Lco3SOseCl6UVMm4J2aGMIpiFsPsrNWNkoLVJatnJQlVgd5/1ut1ktNZBzB8gwRCA2W2o
+	 0USl6L8u2jmh97z8HSis+I73ZN4ITYpTyOL4eQPzRb/p6FCxUCnrjUKMe1eD0L/w8Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873840;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=G+NOdjHkHl9vN4iGljGuXIxxlcOYyOo/fR1xEYtCypc=;
-	b=a91KQ1QHQZJBnXb6zCXzimD3O7pOh3+u9P24iISTF8dR12ZFUMcnawvUQYWm6wDSzDd9
-	 ISIRNef8FcahAr4WpLjoTZ2Q9vEGtlj7mxCWSFPkbaEIL+POIfbrT4kpm9tZsukQpqR3O
-	 ELLooBQAOiPVsAVhUGd1rQBsGkNe53NTDCv0FoZ6X6k01k+6AAww/nfW3ZGeviiM+LHAQ
-	 YZRGNJqjf0ZxZsKMXnU1d9ZujQeqkD75aqQcWljVsKq3MaeXQCvcx8tVaeeuhUoGghCnn
-	 Q4CgipjUmaXVUXy0YWg4UbYoSGqaGqHsgWOGtq9ShmRkFWGdcu9HJXUubc4/Iu+52jg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=x66nntQviUQltONhbSlGqi8WLFhWdK4Z75lqQH7owTo=;
+	b=Mkc1LW0Bt8WTUeuF/FpXxyIzcZ6Tq5Zo4sNWHObGdMcEiCanwD6Ayw1fmvYSYq6dbD0H
+	 ChPnEzILNe7or/txpOJfzZAgvsVxQH+VVv/4Fn9LcFMc+uaiItD9JNKPOOb8Q0Dd1bel2
+	 QLpI8D1Ii0xqs5gWDGLy/BbtPGVTIn+8i/g75FtuSI/qovCqQPU5/XRlkZUlQ17V4KzyR
+	 DCL5LJmNtoNqOZS/oMCtmk8ZtH4yrnHpl6J/HZtk4nWd8nJMqAX/RyhSHAzpx3yJ32Bon
+	 YcOCyFikgcIziZVqbyAZAXf9TcJ2moRjf9PvhtCq/+yQJxjqIpU1wu6/AUf8R4i4KQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLeRYZL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C80dLyNo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BD96072A0B;
-	Mon, 21 Dec 2026 17:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FC2606A33A;
+	Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLeRYZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C018D1F000E4;
-	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C80dLyNo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4951F00AE7;
+	Mon, 21 Dec 2026 17:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873834;
-	bh=G+NOdjHkHl9vN4iGljGuXIxxlcOYyOo/fR1xEYtCypc=;
+	s=k20260515; t=1797873840;
+	bh=x66nntQviUQltONhbSlGqi8WLFhWdK4Z75lqQH7owTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fqLeRYZLJkOXpLbq9+coWqYSpw69pmoZfcdbpGS/hGtsDWeyOQfAODT9CVUITD9Gl
-	 ImEVwf25j59hUl7nhUVPrgeQ++/8Jas8edQTGQWRn47fNbc4Av64Bk8LFQ8aJQlNaS
-	 cwGrRQaQB4dORo0KcI34ieQixxdGretMnC6w/+8MR7T015OGLMXmWeXdCRGKtehHyK
-	 rC9aB3+L3VO6EH+vGlRseKzi58WacyQjhKzDqeXhRSbQ0Gf8od6FTQPDa5+IxwiioB
-	 MqY03fqAer5s7E1d9oRReIacDIBKdm6uliu3pvpLiu6IewoS3sUvyfUiN7JYxgNTAu
-	 6NkjY8bqtzekw==
+	b=C80dLyNoGPWLCt8gTlQmhVo8psPnoXXPCnmUKUqItKUMZ75kpMROfTPcKrpSKJV/0
+	 s2D+xTZZO4bE2095c5lYu15PEhMa1Orcjd8IMaz4/h8uK2wNEuYJcP0KG5aJIf69lv
+	 CJsN3AWiEjYc9sR6r5FlpuWABAPKpBTZB6u4OWs1mkYXRUPi9ZUVb4w3/G5zDRfUT4
+	 NVaMfz1+MJGBQ8Hnbus1Bu/PX0s2Ed4t5sRp6Av3szCmLkZwrXIG26zzTL/pDEiRvw
+	 +dI0Fa9PRODChkqdDvTMNVWoHOTySHc1sRlOMN/L3wWZ+u+MkoOWznEnsCMAgJUTWh
+	 BgEPHu24vibDA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Artem Maksimov <okuroshioffc@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: ata: drop unused local variable 'inc'
-Date: Mon, 21 Dec 2026 11:54:22 -0500
-Message-ID: <20261221171316.1184659-347-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-bioscfg: Support allocating large number of BIOS vars
+Date: Mon, 21 Dec 2026 11:54:26 -0500
+Message-ID: <20261221171316.1184659-351-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,284 +65,289 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Artem Maksimov <okuroshioffc@gmail.com>
 
-[ Upstream commit db1a748a3509da959c547689af40e8a064a19c6b ]
+[ Upstream commit ae53bb89b9703e2a691651368411988782e9b1a7 ]
 
-bcom_ata_init() declared and assigned a struct bcom_ata_inc *inc that
-was never read, tripping clang -Wunused-but-set-variable:
+On HP systems with a large number of BIOS attribute instances, the
+kzalloc_objs() allocation in hp_alloc_ordered_list_data() and
+hp_alloc_string_data() can fail when physical memory is fragmented,
+leaving the driver unable to register those attributes.
 
-  drivers/dma/bestcomm/ata.c:58:23: error: variable 'inc' set but not
-  used [-Werror,-Wunused-but-set-variable]
-     58 |         struct bcom_ata_inc *inc;
-        |                              ^
+The same failure mode was already fixed for enumeration_data in
+hp_alloc_enumeration_data() by commit 916727cfdb72 ("platform/x86:
+hp-bioscfg: Support allocations of larger data"), reported on HP
+Z2 Tower G9 and Z4 G5 Workstation systems:
 
-Drop the declaration and the bcom_task_inc() call that fed it.
+  https://bugs.debian.org/1127612
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260908213334.593584-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+order-list-attributes.c and string-attributes.c use the identical
+allocation pattern and are still affected. Apply the same fix: fall back
+to kvzalloc_objs()/kvfree() instead of kzalloc_objs()/kfree(), and
+return -EINVAL early when the instance count is zero.
+
+Link: https://bugs.debian.org/1127612
+Signed-off-by: Artem Maksimov <okuroshioffc@gmail.com>
+Link: https://patch.msgid.link/20260925194454.6850-1-okuroshioffc@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `db1a748a3509d` to the checked-out v7.3.6 tree
-(`1a0388846138e`).** With Clang 21.1.8, the unmodified BestComm ATA
-object failed at `ata.c:58` under `W=1e`. Applying the two-line deletion
-made the same build pass. With default warning settings, both versions
-compiled and produced byte-identical `.text` and `.rela.text` sections.
+## Analysis: platform/x86: hp-bioscfg: Support allocating large number
+of BIOS vars
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6** (Makefile 7.3.6). Upstream this is
+`ae53bb89b9703` in linux-next, applied by Ilpo through review-ilpo-next
+/ for-next.
 
-- **1.1 Record:** `dmaengine: bestcomm: ata` is the subsystem prefix.
-  The verb is “drop.” The stated intent is to remove the unused local
-  pointer `inc` from `bcom_ata_init()`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rosen Penev
-  <rosenp@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, the
-  link to the September submission, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Linked submission](https://patch.
-  msgid.link/20260908213334.593584-1-rosenp@gmail.com)
-- **1.3 Record:** The author reports that Clang rejects a pointer
-  assigned but never read when `-Wunused-but-set-variable` is treated as
-  an error. The message quotes the diagnostic and source line. It gives
-  no kernel version or runtime symptom.
-- **1.4 Record:** The subject reads like cleanup, but the body
-  identifies a build failure. The local compiler reproduced it.
+### Phase 1: Commit message
+- **1.1 Subject.** Subsystem: `platform/x86: hp-bioscfg`. Verb:
+  "Support". The real intent is to stop a large allocation from failing
+  at module init. Record: hp-bioscfg; "support"; switch two
+  `kzalloc_objs()` allocations to `kvzalloc_objs()` so the string and
+  ordered-list attributes still register.
+- **1.2 Tags.** Link: bugs.debian.org/1127612. Link: patch.msgid
+  20260925194454.6850-1-okuroshioffc@gmail.com. Reviewed-by and Signed-
+  off-by from Ilpo Järvinen, the pdx86 maintainer. SoB from the author,
+  Artem Maksimov. There is no Reported-by, Tested-by, Fixes: or Cc:
+  stable.
+- **1.3 Body.** The array allocation in `hp_alloc_ordered_list_data()`
+  and `hp_alloc_string_data()` can fail on fragmented memory. When it
+  does, the driver cannot register that whole class of BIOS attributes.
+  The message points to sibling fix 916727cfdb72, which fixed the same
+  pattern for `enumeration_data` after the Debian report on HP Z2 Tower
+  G9 and Z4 G5.
+- **1.4 Hidden fix?** Record: yes. Despite the "Support" wording, this
+  fixes an allocation failure that drops functionality, and it is the
+  same class as a sibling fix that was tagged for stable.
 
-### Phase 2 — Diff analysis
+### Phase 2: Diff
+- **2.1** Two files, +16/-6. `hp_alloc_ordered_list_data()`,
+  `hp_exit_ordered_list_attributes()`, `hp_alloc_string_data()` and
+  `hp_exit_string_attributes()` change. Single driver, surgical.
+- **2.2**
+  - Alloc: `kzalloc_objs` becomes `kvzalloc_objs`, plus an early
+    `-EINVAL` when the count is 0.
+  - Exit: `kfree` becomes `kvfree`.
+  - Before the change, a count of 0 gave `ZERO_SIZE_PTR`, and the caller
+    then got `-ENODEV` from `hp_get_wmiobj_pointer()`. After it, the
+    caller gets `-EINVAL`. `hp_init()` only `pr_debug`s that error, so
+    nothing visible changes.
+- **2.3 Category.** Allocation failure / robustness, the "large kmalloc
+  → kvmalloc" pattern. From the `bioscfg.h` layouts (computed by hand,
+  no pahole), `common_data` is about 11.3 KB:
+  - `string_data` is about 12.3 KB per instance.
+  - `ordered_list_data` is about 20.5 KB per instance (it adds
+    `elements[16][512]`).
+  - So 3 or more string instances, or 2 or more ordered-list instances,
+    already need an order-4 kmalloc. Typical counts need order 5–6.
+    These allocations are above `PAGE_ALLOC_COSTLY_ORDER` and fail
+    readily on fragmented memory. When they fail you get an allocation-
+    failure splat and the whole attribute class is missing from
+    `/sys/class/firmware-attributes`.
+- **2.4 Quality.** Obviously correct: `kvfree()` handles both kmalloc
+  and vmalloc memory. The arrays are only touched by the CPU (strscpy
+  and sysfs), with no DMA or `virt_to_phys`, so vmalloc backing is safe.
+  Regression risk is negligible.
 
-- **2.1 Record:** One file and one function change.
-  `drivers/dma/bestcomm/ata.c` has zero additions and two deletions,
-  both in `bcom_ata_init()`. [Changed function](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/ata.c:54)
-- **2.2 Record:** The first deletion removes the local declaration. The
-  second removes the assignment from `bcom_task_inc(tsk->tasknum)` on
-  the successful allocation path, immediately before
-  `bcom_load_image()`.
-- **2.3 Record:** This is a build-correctness fix. `bcom_task_inc()`
-  computes an address from the task variable table and a fixed offset.
-  Neither it nor its address-conversion helper writes hardware state.
-  The image loader separately obtains the increment-table address and
-  writes the task image there. [Address calculation](/home/sasha/linux-
-  cve/include/linux/fsl/bestcomm/bestcomm_priv.h:289) · [Image
-  loader](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:182)
-- **2.4 Record:** The deletion removes the cause of the diagnostic
-  without changing allocation, error handling, or ATA setup. The
-  matching machine-code and relocation sections provide a direct
-  regression check for the tested configuration.
+### Phase 3: Git history
+- **3.1 Blame.** The allocation lines come from 4b2672ec71a3b4 and
+  e6c7b3e1555969 (Jorge Lopez, June 2023, the v6.6 driver introduction).
+  They were later converted to `kzalloc_objs` by 69050f8d6d075 and
+  189f164e573e1, both in this tree.
+- **3.2 Fixes:** there is no tag. The sibling 916727cfdb72 has `Fixes:
+  6b2770bfd6f92` and `Cc: stable`, and it is in this tree (`merge-base
+  --is-ancestor` passes). In this tree `enum-attributes.c` already uses
+  `kvzalloc_objs`, the `!count` early return and `kvfree`.
+- **3.3** Recent file history is a run of hp-bioscfg hardening fixes,
+  all present. This commit stands alone and is not part of a series.
+- **3.4** The author has no other commits under `drivers/platform/x86`
+  in linux-next. The maintainer reviewed the patch.
+- **3.5 Dependencies.** Only the `kvzalloc_objs` macro, which exists
+  here (`include/linux/slab.h:1173`). `git apply --check` succeeds
+  cleanly; hunk 2 lands at a 48-line offset in both files.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` found three postings: 2026-09-23 "Support
+  allocations of larger data", 2026-09-24 "support large bios data", and
+  2026-09-25 "Support allocation bios vars", which is the applied one.
+  The final version only adds the explanation and the Debian reference.
+  The code is unchanged from the earlier postings, as far as the fetched
+  threads show.
+- **4.2** Ilpo's only reply is the b4 "applied to review-ilpo-next"
+  thank-you. There were no objections, no NAK and no stable discussion.
+- **4.3 Debian bug 1127612.** It reports a WARN at
+  `mm/page_alloc.c:4802` (order > MAX_PAGE_ORDER) on 6.12.69 when
+  hp_bioscfg loads, caused by the enumeration array (>200 instances ×
+  ~20 KB). Workaround: blacklist the module. That report is about
+  enumeration. It does not cite string or ordered-list failures.
+- **4.4/4.5** It is a single patch. A lore search found no stable-list
+  discussion, and it is not in ~/stable-queue.
 
-- **3.1 Record:** Blame attributes both lines to `9ea68df515392`,
-  Sylvain Munaut’s 2007 commit `[POWERPC] bestcomm: ATA task support`.
-  Ancestry checks place the code’s first release at v2.6.24. That dates
-  the unused assignment, not the compiler diagnostic.
-- **3.2 Record:** There is no `Fixes` target. Inspection of the
-  introducing commit independently confirmed the declaration and
-  assignment, and the commit is an ancestor of local `HEAD`.
-- **3.3 Record:** Local file history shows the 2013 move into
-  `drivers/dma`, a 2021 boot-lockup fix in `bcom_ata_reset_bd()`, and a
-  2022 license-header change. None supplies a prerequisite for deleting
-  this local.
-- **3.4 Record:** Rosen Penev is a repeat DMA contributor. The scoped
-  history includes separate BestComm changes to `gen_bd` and probe
-  failure handling. `MAINTAINERS` identifies Vinod Koul as the DMA
-  maintainer and Frank Li as its designated reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** The candidate references no prerequisite, introduces
-  no symbol, and applies to the exact file content in this checkout. It
-  stands alone.
+### Phase 5: Semantics
+- **5.1–5.4** Call chain: `hp_init()` (module init, autoloaded on HP
+  systems with the BIOS WMI GUIDs) → `hp_init_bios_attributes()` →
+  `hp_alloc_attributes_data()` →
+  `hp_alloc_{string,ordered_list}_data()`. This runs once per module
+  load, so it is not a hot path. If the alloc fails,
+  `hp_init_bios_attributes()` returns early and `hp_init()` only logs at
+  debug level, so the attributes silently disappear. A zero count is
+  harmless either way, because `wmi_instance_count` and
+  `wmidev_block_query` bound the instance loop consistently.
+- **5.5** `int-attributes.c` and `passwdobj-attributes.c` still use
+  `kzalloc_objs`. The upstream fix doesn't cover them, so they are left
+  as they are.
 
-### Phase 4 — Mailing-list evidence
+### Phase 6: Local tree
+- **6.1** The buggy code is present in 7.3.6 and has been there since
+  v6.6.
+- **6.2** Applies cleanly with an offset only.
+- **6.3** The enumeration sibling fix is already here. Nothing for
+  string or ordered-list is.
 
-- **4.1 Record:** Archive research found a May posting, an August
-  posting, and the September v2 matching the commit. `b4 dig -a`
-  surfaced August v1. The commit link and retrieved mail established v2.
-  Frank Li reviewed the change and requested a clearer subject. V2
-  adopted his wording. The retrieved threads contain no technical
-  objection, NAK, or stable nomination. [May posting](https://lore.kerne
-  l.org/all/20260524024307.181634-1-rosenp@gmail.com/) · [August review
-  thread](https://lore.kernel.org/all/20260817015747.136689-1-
-  rosenp@gmail.com/) · [September v2](https://lore.kernel.org/all/202609
-  08213334.593584-1-rosenp@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Koul, Li, LLVM recipients,
-  and the DMA, kernel, and LLVM lists were included. Li supplied the
-  review. Koul’s reply identifies the single patch and its upstream
-  commit. [Maintainer reply](https://lore.kernel.org/all/178904943598.11
-  8320.5959463863404222502.b4-ty@kernel.org/)
-- **4.3 Record:** The linked submission contains the author’s compiler
-  report. No separate reporter or affected-user count was established.
-- **4.4 Record:** Each retrieved submission carries the two-line ATA
-  change. The maintainer’s reply identifies it as `[1/1]`. No companion
-  patch is needed.
-- **4.5 Record:** No stable-specific discussion was verified. Direct
-  stable-archive requests returned HTTP 403, and archive-search
-  fallbacks returned 404 or 503. The decision does not rely on mailing-
-  list silence.
+### Phase 7: Subsystem
+- **7.1** PERIPHERAL, but on a widely deployed platform: HP business
+  desktops, workstations and laptops, where the module autoloads.
+- **7.2** Actively maintained, with many recent hp-bioscfg fixes in
+  7.3.y.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1** Affects HP systems with BIOS WMI attributes.
+- **8.2** Triggered by an order-4 to order-6 kmalloc failing at module
+  load. This is more likely with a later modprobe or reload on a long-
+  running, fragmented system than at early boot. It is not user-
+  triggerable in a security sense.
+- **8.3** Severity MEDIUM: an allocation-failure warning splat plus loss
+  of the string and ordered-list firmware-attribute sysfs interfaces
+  (for example, boot order). No crash.
+- **8.4** Benefit is moderate. Risk is very low: 16 lines, a well-
+  understood kv* conversion that copies the sibling fix the maintainer
+  already tagged for stable.
 
-- **5.1 Record:** `bcom_ata_init()` is the sole modified function.
-- **5.2 Record:** A tree-wide C and header search found one in-tree
-  caller, `mpc52xx_ata_probe()`, during platform-device probe. [Call
-  site](/home/sasha/linux-cve/drivers/ata/pata_mpc52xx.c:762)
-- **5.3 Record:** The initializer disables prefetch, allocates a task,
-  resets its descriptors, loads its image, and configures the task and
-  interrupts. The deleted call only computed an unused pointer.
-- **5.4 Record:** The runtime chain is MPC52xx ATA platform probe →
-  `bcom_ata_init()`. The reported failure occurs earlier, while
-  compiling the driver. It requires neither a device probe nor a
-  userspace action on the running kernel.
-- **5.5 Record:** The ATA receive and transmit preparation functions use
-  their own `inc` pointers to write transfer increments. BestComm FEC
-  and generic buffer-descriptor code also write through theirs. Those
-  uses explain why the deletion belongs only in the ATA initializer.
-  [ATA receive and transmit setup](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/ata.c:99)
+### Phase 9: Synthesis
+- **For:** it is the same failure mode and the same fix as 916727cfdb72,
+  which was `Cc: stable` and is already in this tree. It is trivial,
+  obviously correct, maintainer-reviewed and applies cleanly. The
+  allocations are genuinely high-order (≥ order 4), and the failure
+  removes user-facing functionality.
+- **Against:** no specific report for string or ordered-list failures.
+  The Debian report was about enumeration, and string or ordered-list
+  counts large enough to exceed MAX_PAGE_ORDER are unlikely. It went
+  through for-next, not fixes.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS, though only for the fragmentation case.
+  3. Importance: PASS (moderate). It is lost functionality and a
+     warning, not a crash.
+  4. Small: PASS.
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none. It falls in the "large allocation →
+  kvmalloc" robustness pattern that stable routinely takes.
 
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6`. The unused
-  declaration and assignment are present at lines 58 and 72 of the
-  checked-out file. [Local source](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/ata.c:58)
-- **6.2 Record:** The local file and the candidate’s parent both have
-  blob ID `502a45d76adca`. `git apply --check` passed. Applying the
-  patch to the temporary build source produced the candidate’s result
-  blob, `40126f3f189ef`.
-- **6.3 Record:** Path-limited history found no equivalent fix. The
-  failing build on the original source confirms the diagnostic is still
-  present in this checkout.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL.** The affected object implements the
-  BestComm ATA task for Freescale MPC52xx PowerPC systems.
-  `PATA_MPC52xx` selects `PPC_BESTCOMM_ATA`, which builds the affected
-  object. [ATA Kconfig](/home/sasha/linux-cve/drivers/ata/Kconfig:817) ·
-  [BestComm Makefile](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/Makefile:7)
-- **7.2 Record:** The broader DMA subsystem shows recent fixes. The
-  BestComm directory changes infrequently, and the latest local change
-  to this ATA source was the 2022 license edit.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is builders who enable
-  BestComm ATA and make this diagnostic fatal. The in-tree
-  `52xx/lite5200b_defconfig` selects the driver.
-- **8.2 Record:** On that configuration, Clang 21.1.8 compiled the
-  original object with default warnings and rejected it with `W=1e`.
-  Kbuild suppresses this diagnostic outside `W=1`, and `e` promotes
-  warnings to errors. [Warning selection](/home/sasha/linux-
-  cve/scripts/Makefile.warn:111) · [Warnings-as-errors
-  setting](/home/sasha/linux-cve/scripts/Makefile.warn:201)
-- **8.3 Record:** **MEDIUM severity.** The compiler stops and the
-  affected object cannot be built under those settings. The evidence
-  establishes a build failure, with no reported runtime crash,
-  corruption, or security impact.
-- **8.4 Record:** The benefit is concrete for strict builds and the
-  regression risk is very low. The patched object passed the previously
-  failing build, and the default build’s executable code and text
-  relocations matched byte for byte.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The evidence for backporting is the reproduced
-  failure, successful patched build, exact source match, independent
-  review, and two-line scope. The limiting factor is reach: default
-  builds already succeed. The number of affected builders and any
-  separate stable-list discussion remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:11)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The discarded expression only
-  calculates an address. The before-and-after build test passed as
-  expected. |
-  | Fixes a real user-affecting bug | PASS | The original driver object
-  failed to compile under `W=1e`. |
-  | Important issue | PASS | The local stable rules explicitly include
-  build errors. |
-  | Small and contained | PASS | Two deletions in one function. |
-  | No new feature or API | PASS | Only a local declaration and its
-  assignment are removed. |
-  | Applies to this tree | PASS | Exact preimage, clean apply check, and
-  successful patched build. |
-
-- **9.3 Record:** The applicable exception is a **build fix**.
-- **9.4 Record:** The verified build benefit and very low regression
-  risk justify backporting the commit unchanged to this checkout.
+The fix has near-zero risk. It finishes, for the two remaining large-
+struct arrays, a fix that was already judged stable-worthy and is
+already in this tree.
 
 ### Verification
-
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located `db1a748a3509d` by subject and path. Read the Git commit
-body, diagnostic, and all trailers. |
-| 2 | Inspected the diff, `--numstat`, the address helpers, and the
-image loader. Confirmed two deletions and a separate write of the
-increment image. |
-| 3 | Ran line-limited blame, inspected `9ea68df515392`, checked release
-and `HEAD` ancestry, and reviewed path-limited file and author histories
-plus `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Searched by author and subject and
-retrieved the May, August, and September threads with `b4 mbox`. Direct
-web retrieval failed, but the mailboxes supplied the review and revision
-history. The separate stable-list check remained inconclusive. |
-| 5 | Searched callers across C sources and headers. Read the probe,
-initializer, helper bodies, image loader, and sibling increment-table
-uses. |
-| 6 | Checked `git describe HEAD`, Makefile version, source blob IDs,
-local history, `git apply --check`, and patched blob identity. The
-checkout’s driver file remained unmodified. |
-| 7 | Read the Kconfig selections, object Makefile, and recent path-
-limited histories for DMA, BestComm, and the ATA file. |
-| 8 | Built `drivers/dma/bestcomm/ata.o` in a temporary tree with
-`ARCH=powerpc LLVM=1` and `52xx/lite5200b_defconfig`. Default builds
-passed before and after. `W=1e` failed before and passed after. `llvm-
-objcopy` and `cmp` confirmed identical 988-byte `.text` and 444-byte
-`.rela.text` sections in the default builds. Testing covered the driver
-object; a full kernel build and hardware boot were not performed. |
-| 9 | Checked the six criteria against the local stable rules, the exact
-patch, and the compiler results. |
+- [Phase 1] Read the upstream commit `ae53bb89b9703` in linux-
+  next/master: tags as listed, no Fixes: or Cc: stable.
+- [Phase 2] Read the diff: alloc/free conversion plus the zero-count
+  early return. Struct sizes computed by hand from `bioscfg.h` (string ≈
+  12.3 KB, ordered_list ≈ 20.5 KB per instance).
+- [Phase 3] `git blame`: lines from 4b2672ec71a3b4 and e6c7b3e1555969
+  (2023, v6.6), later the kmalloc_obj conversions. `merge-base --is-
+  ancestor 916727cfdb72 HEAD` passes, and `git show` confirms it carries
+  Cc: stable and the same pattern.
+- [Phase 3] `git apply --check` of the upstream diff on v7.3.6 succeeds
+  (offset 48 on hunk 2). `kvzalloc_objs` is defined at
+  `include/linux/slab.h:1173`.
+- [Phase 4] `b4 dig -a`: three postings; the 2026-09-25 one was applied.
+  The lei-fetched threads show only Ilpo's applied reply, with no
+  concerns.
+- [Phase 4] Debian bug mbox: the WARN at page_alloc.c:4802 comes from
+  the enumeration array exceeding MAX_PAGE_ORDER; workaround is
+  blacklisting hp_bioscfg.
+- [Phase 4] lei search plus `grep` of ~/stable-queue: no prior stable
+  discussion or queueing.
+- [Phase 5] Read `hp_init()`, `hp_init_bios_attributes()` and
+  `hp_get_instance_count()`: the failure only `pr_debug`s and the
+  attributes go missing. Zero count is benign before and after.
+- UNVERIFIED: real-world string or ordered-list instance counts on HP
+  machines, and whether anyone actually hit this failure for those two
+  types. The commit cites no specific report.
 
 **YES**
 
- drivers/dma/bestcomm/ata.c | 2 --
- 1 file changed, 2 deletions(-)
+ .../x86/hp/hp-bioscfg/order-list-attributes.c         | 11 ++++++++---
+ .../platform/x86/hp/hp-bioscfg/string-attributes.c    | 11 ++++++++---
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/dma/bestcomm/ata.c b/drivers/dma/bestcomm/ata.c
-index 502a45d76adca..40126f3f189ef 100644
---- a/drivers/dma/bestcomm/ata.c
-+++ b/drivers/dma/bestcomm/ata.c
-@@ -55,7 +55,6 @@ bcom_ata_init(int queue_len, int maxbufsize)
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+index 5bf8d40bdf816..80ac15435a187 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+@@ -98,8 +98,13 @@ int hp_alloc_ordered_list_data(void)
  {
- 	struct bcom_task *tsk;
- 	struct bcom_ata_var *var;
--	struct bcom_ata_inc *inc;
+ 	bioscfg_drv.ordered_list_instances_count =
+ 		hp_get_instance_count(HP_WMI_BIOS_ORDERED_LIST_GUID);
+-	bioscfg_drv.ordered_list_data = kzalloc_objs(*bioscfg_drv.ordered_list_data,
+-						     bioscfg_drv.ordered_list_instances_count);
++
++	if (!bioscfg_drv.ordered_list_instances_count)
++		return -EINVAL;
++	bioscfg_drv.ordered_list_data =
++			kvzalloc_objs(*bioscfg_drv.ordered_list_data,
++						bioscfg_drv.ordered_list_instances_count);
++
+ 	if (!bioscfg_drv.ordered_list_data) {
+ 		bioscfg_drv.ordered_list_instances_count = 0;
+ 		return -ENOMEM;
+@@ -438,6 +443,6 @@ void hp_exit_ordered_list_attributes(void)
+ 	}
+ 	bioscfg_drv.ordered_list_instances_count = 0;
  
- 	/* Prefetch breaks ATA DMA.  Turn it off for ATA DMA */
- 	bcom_disable_prefetch();
-@@ -69,7 +68,6 @@ bcom_ata_init(int queue_len, int maxbufsize)
- 	bcom_ata_reset_bd(tsk);
+-	kfree(bioscfg_drv.ordered_list_data);
++	kvfree(bioscfg_drv.ordered_list_data);
+ 	bioscfg_drv.ordered_list_data = NULL;
+ }
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+index f3dfba270f7e8..095201004d87b 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+@@ -101,8 +101,13 @@ static const struct attribute_group string_attr_group = {
+ int hp_alloc_string_data(void)
+ {
+ 	bioscfg_drv.string_instances_count = hp_get_instance_count(HP_WMI_BIOS_STRING_GUID);
+-	bioscfg_drv.string_data = kzalloc_objs(*bioscfg_drv.string_data,
+-					       bioscfg_drv.string_instances_count);
++
++	if (!bioscfg_drv.string_instances_count)
++		return -EINVAL;
++	bioscfg_drv.string_data =
++			kvzalloc_objs(*bioscfg_drv.string_data,
++					bioscfg_drv.string_instances_count);
++
+ 	if (!bioscfg_drv.string_data) {
+ 		bioscfg_drv.string_instances_count = 0;
+ 		return -ENOMEM;
+@@ -390,6 +395,6 @@ void hp_exit_string_attributes(void)
+ 	}
+ 	bioscfg_drv.string_instances_count = 0;
  
- 	var = (struct bcom_ata_var *) bcom_task_var(tsk->tasknum);
--	inc = (struct bcom_ata_inc *) bcom_task_inc(tsk->tasknum);
- 
- 	if (bcom_load_image(tsk->tasknum, bcom_ata_task)) {
- 		bcom_task_free(tsk);
+-	kfree(bioscfg_drv.string_data);
++	kvfree(bioscfg_drv.string_data);
+ 	bioscfg_drv.string_data = NULL;
+ }
 -- 
 2.53.0
 
