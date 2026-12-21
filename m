@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873839;
-	b=0v6GxSNnU2mlGk/XQ790Sgm/HdMVfV43x/EGn6sIOj4wcdqUGUgFJike4OITfMx6hcuG
-	 dMaZtrGdA87sYFA040Q7VRya2j8VHEQq4vXAaRSyyKjMzuOKccyK9oqU3f6xmcyswXkeu
-	 KyJCnwmlol5UdzwaUQ/UXvPyieDp2q1TyCCxfSU6DO9xfQhqcDWLT3vQJUZvbBreube9u
-	 Xs7IOm3GL3rkgSNsYKZiVnoxbnkka8x9XYGEtk7gTtdqu76M1xCIHhh7n9SeuvLTCjLiz
-	 zNugTOrwb4dAWczSDnPk2qltZJNAzbBolvSyqYcq2WAOn6DOuIvdZqk6RCyr36U23MA==
+	t=1797873835;
+	b=D4i6o6XTDeyN7edDi7V1izISvMdiCSXgn1qyD+G5a3A+lOLxawpe8yPkkoXkbW+vJMjx
+	 RDcChP70Hix0/Gc2NcUBB9xuWb1ZZQRoC0XFXZvMWcSS7GSLXGryYsee1x9h/3e8p/6Xb
+	 Hj4hKAlijMSQdfZ6X7R8VgSSP1SjueukSz2hkfULC1uAPyng1LEx6rNjpXp3hJH1mxXgj
+	 F2Vw87DxylstAtgew9+tpQOxoklgTqKG1yw0YSauv7VCcnAqS4PtHmYQpAX0sQsnINFJK
+	 HFB9Oc5IRtO5nNko0+vDb/nEVQ4ly6cPJlLYTU/vZEWyCzdsrRFMUB+m1+4N8Tl6b0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jIyr2gpmA7u8azb83jk4ByLmvPTlbnB/Af52420ISKk=;
-	b=D+pb84C4dRMJZe1JA0Cl1rI46uuksJgB4rOnUZPxM+xD6ZOlSq6qahPabpdqpCKtGxAk
-	 zHiLX/54FJvGG7lHoSR46GxvBBZ+SZRjgiXK1I1jl9arB0Gil+V8D/XSjdGzN8DnE4tsV
-	 564PRZFfI38PMkggSV6ASQxign587QD96iAJBZId5mjORlSQFmyWxVTIH2t8LqCHQwDGM
-	 I5DTdJx/zcMprdn/bC7U67XSyA2wVnUYWzGVhUlrLfaJ5K48sIFmY0AHKPzPwncj2H/aY
-	 DUSR+gDWBdGfE/sPuiFbngdX0zemP1Ga3qsLl+4D/hTTivSFrzP8YPsIo7+YodHiMKQ==
+	bh=G+NOdjHkHl9vN4iGljGuXIxxlcOYyOo/fR1xEYtCypc=;
+	b=a91KQ1QHQZJBnXb6zCXzimD3O7pOh3+u9P24iISTF8dR12ZFUMcnawvUQYWm6wDSzDd9
+	 ISIRNef8FcahAr4WpLjoTZ2Q9vEGtlj7mxCWSFPkbaEIL+POIfbrT4kpm9tZsukQpqR3O
+	 ELLooBQAOiPVsAVhUGd1rQBsGkNe53NTDCv0FoZ6X6k01k+6AAww/nfW3ZGeviiM+LHAQ
+	 YZRGNJqjf0ZxZsKMXnU1d9ZujQeqkD75aqQcWljVsKq3MaeXQCvcx8tVaeeuhUoGghCnn
+	 Q4CgipjUmaXVUXy0YWg4UbYoSGqaGqHsgWOGtq9ShmRkFWGdcu9HJXUubc4/Iu+52jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofJ4BF4R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLeRYZL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A8A6084F00;
-	Mon, 21 Dec 2026 17:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BD96072A0B;
+	Mon, 21 Dec 2026 17:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofJ4BF4R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45FC1F000D9;
-	Mon, 21 Dec 2026 17:23:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLeRYZL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C018D1F000E4;
+	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873838;
-	bh=jIyr2gpmA7u8azb83jk4ByLmvPTlbnB/Af52420ISKk=;
+	s=k20260515; t=1797873834;
+	bh=G+NOdjHkHl9vN4iGljGuXIxxlcOYyOo/fR1xEYtCypc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ofJ4BF4RrOq7a1+u3RGwo2nbDN32sCYasxkl51sGuWmGpUqa1SmSNw0hZqxDQwem1
-	 ZPqhF73ozF5n31Iny953ye0VWKQ8rsRbpXquF3dyZTG/+eVMWOxgfw5D5npqkxTpXF
-	 W1ykvUNeiPOIgmF1L3UtEr+Wu+q/6kJqkIMPmoJlYt05xWYUC8bys2dgE/NyrtnjrZ
-	 IZQeR9wVmWLXw2f+xcP8rPP3K4/llcp2U+vfC4DBOowUPMirR2zWsGah3QQ7tG2JUa
-	 AXC4Oi1mUeEF8svwRe2/dtlQlfa5XhsxOORCBVXlMKm+sXrQEu4dil8By4XJb273PR
-	 nzWYfXa83OuCw==
+	b=fqLeRYZLJkOXpLbq9+coWqYSpw69pmoZfcdbpGS/hGtsDWeyOQfAODT9CVUITD9Gl
+	 ImEVwf25j59hUl7nhUVPrgeQ++/8Jas8edQTGQWRn47fNbc4Av64Bk8LFQ8aJQlNaS
+	 cwGrRQaQB4dORo0KcI34ieQixxdGretMnC6w/+8MR7T015OGLMXmWeXdCRGKtehHyK
+	 rC9aB3+L3VO6EH+vGlRseKzi58WacyQjhKzDqeXhRSbQ0Gf8od6FTQPDa5+IxwiioB
+	 MqY03fqAer5s7E1d9oRReIacDIBKdm6uliu3pvpLiu6IewoS3sUvyfUiN7JYxgNTAu
+	 6NkjY8bqtzekw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: qgroup: merge error labels in btrfs_quota_enable()
-Date: Mon, 21 Dec 2026 11:54:25 -0500
-Message-ID: <20261221171316.1184659-350-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: ata: drop unused local variable 'inc'
+Date: Mon, 21 Dec 2026 11:54:22 -0500
+Message-ID: <20261221171316.1184659-347-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,390 +70,278 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit aad3c3c84f065bbe8644233192ae143a583e4e23 ]
+[ Upstream commit db1a748a3509da959c547689af40e8a064a19c6b ]
 
-There is no need to have 3 different labels to which we goto on error.
-Simplify this and have a single one, named 'out', where we always free
-the path and put the root, as btrfs_free_path() and btrfs_put_root()
-accept NULL arguments and do nothing in that case.
+bcom_ata_init() declared and assigned a struct bcom_ata_inc *inc that
+was never read, tripping clang -Wunused-but-set-variable:
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+  drivers/dma/bestcomm/ata.c:58:23: error: variable 'inc' set but not
+  used [-Werror,-Wunused-but-set-variable]
+     58 |         struct bcom_ata_inc *inc;
+        |                              ^
+
+Drop the declaration and the bcom_task_inc() call that fed it.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260908213334.593584-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# btrfs: qgroup: merge error labels in btrfs_quota_enable()
-(aad3c3c84f065), checked against v7.3.6
+**Backport `db1a748a3509d` to the checked-out v7.3.6 tree
+(`1a0388846138e`).** With Clang 21.1.8, the unmodified BestComm ATA
+object failed at `ata.c:58` under `W=1e`. Applying the two-line deletion
+made the same build pass. With default warning settings, both versions
+compiled and produced byte-identical `.text` and `.rela.text` sections.
 
-**Answer: YES, but only as a prerequisite.** On its own this commit
-changes nothing at runtime. It is needed because the syzbot use-after-
-fix 58e844c3ba387 ("btrfs: fix use-after-free on quota enable allocation
-failure") depends on it, both to apply and to be correct. It should go
-in together with 1cf81f2196914 (before it) and 58e844c3ba387 (after it).
-None of the three are in this tree or in pending-7.3.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** `dmaengine: bestcomm: ata` is the subsystem prefix.
+  The verb is “drop.” The stated intent is to remove the unused local
+  pointer `inc` from `bcom_ata_init()`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Rosen Penev
+  <rosenp@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, the
+  link to the September submission, and `Signed-off-by: Vinod Koul
+  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Linked submission](https://patch.
+  msgid.link/20260908213334.593584-1-rosenp@gmail.com)
+- **1.3 Record:** The author reports that Clang rejects a pointer
+  assigned but never read when `-Wunused-but-set-variable` is treated as
+  an error. The message quotes the diagnostic and source line. It gives
+  no kernel version or runtime symptom.
+- **1.4 Record:** The subject reads like cleanup, but the body
+  identifies a build failure. The local compiler reproduced it.
 
-- **1.1 Subject.** Record: [btrfs: qgroup] [merge] [collapse three error
-  labels into one `out:` label]. Read alone, it is a cleanup.
-- **1.2 Tags.** Record: Reviewed-by Qu Wenruo and David Sterba; author
-  Filipe Manana (btrfs maintainer); committed by David Sterba. There is
-  no Fixes:, Reported-by:, Cc: stable or Link: tag.
-- **1.3 Body.** Record: three labels become one. This works because
-  `btrfs_free_path()` and `btrfs_put_root()` accept NULL. No bug is
-  claimed.
-- **1.4 Hidden fix?** Record: no. I compared every goto target before
-  and after the change and they behave the same (see 2.2).
+### Phase 2 — Diff analysis
 
-## Phase 2: Diff analysis
+- **2.1 Record:** One file and one function change.
+  `drivers/dma/bestcomm/ata.c` has zero additions and two deletions,
+  both in `bcom_ata_init()`. [Changed function](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/ata.c:54)
+- **2.2 Record:** The first deletion removes the local declaration. The
+  second removes the assignment from `bcom_task_inc(tsk->tasknum)` on
+  the successful allocation path, immediately before
+  `bcom_load_image()`.
+- **2.3 Record:** This is a build-correctness fix. `bcom_task_inc()`
+  computes an address from the task variable table and a fixed offset.
+  Neither it nor its address-conversion helper writes hardware state.
+  The image loader separately obtains the increment-table address and
+  writes the task image there. [Address calculation](/home/sasha/linux-
+  cve/include/linux/fsl/bestcomm/bestcomm_priv.h:289) · [Image
+  loader](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:182)
+- **2.4 Record:** The deletion removes the cause of the diagnostic
+  without changing allocation, error handling, or ATA setup. The
+  matching machine-code and relocation sections provide a direct
+  regression check for the tested configuration.
 
-- **2.1 Inventory.** Record: one file, fs/btrfs/qgroup.c, +17/−19, all
-  within `btrfs_quota_enable()`. A single-function cleanup.
-- **2.2 Flow, before → after:**
-  - `quota_root` now starts as NULL, and is set back to NULL when
-    `btrfs_create_tree()` fails. Previously both of those paths jumped
-    past the `btrfs_put_root()` call, so they never touched the pointer.
-    Now they reach a put on NULL, which does nothing.
-  - Path-allocation failure used to go to `out_free_root`, which freed a
-    NULL path and put the root. The new `out` does the same.
-  - All `out_free_path` gotos become `out`, which still frees the path
-    and, if `ret` is set, puts the root.
-  - The only change in order is that `btrfs_put_root()` now runs after
-    the qgroup cleanup instead of before. That cleanup is
-    `btrfs_sysfs_del_qgroups()` in 7.3.6, or
-    `btrfs_free_qgroup_config()` once 1cf81f2196914 is applied. Neither
-    touches `quota_root`.
+### Phase 3 — Git history
 
-  Record: no behaviour change.
-- **2.3 Bug mechanism.** Record: none. This is a refactor.
-- **2.4 Quality.** Record: obviously correct. I checked that
-  `btrfs_put_root()` returns early on NULL (disk-io.c:1839) and that
-  `btrfs_free_path()` does too (ctree.c:149). Regression risk is close
-  to zero.
+- **3.1 Record:** Blame attributes both lines to `9ea68df515392`,
+  Sylvain Munaut’s 2007 commit `[POWERPC] bestcomm: ATA task support`.
+  Ancestry checks place the code’s first release at v2.6.24. That dates
+  the unused assignment, not the compiler diagnostic.
+- **3.2 Record:** There is no `Fixes` target. Inspection of the
+  introducing commit independently confirmed the declaration and
+  assignment, and the commit is an ancestor of local `HEAD`.
+- **3.3 Record:** Local file history shows the 2013 move into
+  `drivers/dma`, a 2021 boot-lockup fix in `bcom_ata_reset_bd()`, and a
+  2022 license-header change. None supplies a prerequisite for deleting
+  this local.
+- **3.4 Record:** Rosen Penev is a repeat DMA contributor. The scoped
+  history includes separate BestComm changes to `gen_bd` and probe
+  failure handling. `MAINTAINERS` identifies Vinod Koul as the DMA
+  maintainer and Frank Li as its designated reviewer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:7700)
+- **3.5 Record:** The candidate references no prerequisite, introduces
+  no symbol, and applies to the exact file content in this checkout. It
+  stands alone.
 
-## Phase 3: Git history
+### Phase 4 — Mailing-list evidence
 
-- **3.1 Blame.** Record: the label layout dates from 5b7ff5b3c44687
-  (2012), and the `btrfs_put_root()` call from 2020. All of it is
-  present in v7.3.6.
-- **3.2 Fixes: tag.** Record: none to follow.
-- **3.3 File history and series.** Record: this is patch 4/6 of Filipe's
-  "btrfs: some qgroup fixes and cleanups" series. Patch 3/6,
-  1cf81f2196914 ("fix leak of qgroups in rb tree after failure to enable
-  quotas"), comes directly before it in mainline. Later, 58e844c3ba387
-  (the syzbot use-after-free fix, also merged a second time as
-  cfeb5d28c0b87 with an identical diff) adds this inside the merged
-  `out:` block:
-  ```c
-  if (quota_root) {
-  spin_lock(&fs_info->trans_lock);
-  list_del_init(&quota_root->dirty_list);
-  spin_unlock(&fs_info->trans_lock);
-  }
-  ```
-- **3.4 Author.** Record: Filipe Manana is a btrfs maintainer.
-- **3.5 Dependencies.** Record: on 7.3.6 the candidate does not apply by
-  itself, because its `out:` context needs 1cf81f2196914. In the other
-  direction, 58e844c3ba387 needs the candidate:
-  - It fails to apply without it, whether alone or on top of
-    1cf81f2196914 only.
-  - It also needs it to be correct. The new `if (quota_root)` check
-    under `out:` relies on this commit initialising `quota_root` to NULL
-    and resetting it to NULL when root creation fails. Without that, the
-    early `goto out` paths would run the check on an uninitialised
-    pointer or an error pointer.
+- **4.1 Record:** Archive research found a May posting, an August
+  posting, and the September v2 matching the commit. `b4 dig -a`
+  surfaced August v1. The commit link and retrieved mail established v2.
+  Frank Li reviewed the change and requested a clearer subject. V2
+  adopted his wording. The retrieved threads contain no technical
+  objection, NAK, or stable nomination. [May posting](https://lore.kerne
+  l.org/all/20260524024307.181634-1-rosenp@gmail.com/) · [August review
+  thread](https://lore.kernel.org/all/20260817015747.136689-1-
+  rosenp@gmail.com/) · [September v2](https://lore.kernel.org/all/202609
+  08213334.593584-1-rosenp@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Koul, Li, LLVM recipients,
+  and the DMA, kernel, and LLVM lists were included. Li supplied the
+  review. Koul’s reply identifies the single patch and its upstream
+  commit. [Maintainer reply](https://lore.kernel.org/all/178904943598.11
+  8320.5959463863404222502.b4-ty@kernel.org/)
+- **4.3 Record:** The linked submission contains the author’s compiler
+  report. No separate reporter or affected-user count was established.
+- **4.4 Record:** Each retrieved submission carries the two-line ATA
+  change. The maintainer’s reply identifies it as `[1/1]`. No companion
+  patch is needed.
+- **4.5 Record:** No stable-specific discussion was verified. Direct
+  stable-archive requests returned HTTP 403, and archive-search
+  fallbacks returned 404 or 503. The decision does not rely on mailing-
+  list silence.
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1** Record: b4 dig points to the v2 posting, [PATCH v2 4/6]: https
-  ://patch.msgid.link/95064bc57094b5100f67740f23bdd10796ff484a.179104665
-  1.git.fdmanana@suse.com. The v1 to v2 change was only a comment in
-  patch 1/6, so the applied version is the final one. Qu gave his
-  Reviewed-by on 4/6, and there were no objections.
-- **4.2** Record: the reviewers were Qu Wenruo and David Sterba, both
-  btrfs maintainers.
-- **4.3** Record: the candidate has no bug report. The commit that
-  depends on it was reported by syzbot (extid 947286c775f432b073a8) as a
-  KASAN slab-use-after-free in `add_root_to_dirty_list()`, after
-  `btrfs_quota_enable()` failed. It was posted as [PATCH v4 3/3] (patch.
-  msgid.link/a92a563e065086e5f5c97668881663aecb64f59d.1791497576.git.wqu
-  @suse.com) with Reviewed-by from Filipe, Boris and Qu.
-- **4.4** Record: the series context is as in 3.3.
-- **4.5** Record: a lei search of lore for `btrfs_quota_enable` found no
-  stable-list discussion of this chain.
+- **5.1 Record:** `bcom_ata_init()` is the sole modified function.
+- **5.2 Record:** A tree-wide C and header search found one in-tree
+  caller, `mpc52xx_ata_probe()`, during platform-device probe. [Call
+  site](/home/sasha/linux-cve/drivers/ata/pata_mpc52xx.c:762)
+- **5.3 Record:** The initializer disables prefetch, allocates a task,
+  resets its descriptors, loads its image, and configures the task and
+  interrupts. The deleted call only computed an unused pointer.
+- **5.4 Record:** The runtime chain is MPC52xx ATA platform probe →
+  `bcom_ata_init()`. The reported failure occurs earlier, while
+  compiling the driver. It requires neither a device probe nor a
+  userspace action on the running kernel.
+- **5.5 Record:** The ATA receive and transmit preparation functions use
+  their own `inc` pointers to write transfer increments. BestComm FEC
+  and generic buffer-descriptor code also write through theirs. Those
+  uses explain why the deletion belongs only in the ATA initializer.
+  [ATA receive and transmit setup](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/ata.c:99)
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1** Record: `btrfs_quota_enable()` is the only function changed.
-- **5.2** Record: it is called from the `BTRFS_IOC_QUOTA_CTL` ioctl
-  (`btrfs_ioctl_quota_ctl`), which requires CAP_SYS_ADMIN.
-- **5.3** Record: it calls `btrfs_create_tree()`, which sets
-  `BTRFS_ROOT_TRACK_DIRTY` on the new root (disk-io.c), so
-  `add_root_to_dirty_list()` (ctree.c:217) can put the temporary quota
-  root on `fs_info->dirty_cowonly_roots`. In 7.3.6 the error path then
-  frees the root with `btrfs_put_root()` without unlinking it, leaving a
-  dangling list entry. That is the bug 58e844c3ba387 fixes.
-- **5.4** Record: the use-after-free is reachable by an administrator on
-  a filesystem where quota enabling fails, for example on a failing
-  device as in the syzbot reproducer.
-- **5.5** Record: 7d69a15748fe3 applies the same unlink-before-put
-  pattern to `btrfs_quota_disable()`. It is a separate change and not
-  needed here.
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6`. The unused
+  declaration and assignment are present at lines 58 and 72 of the
+  checked-out file. [Local source](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/ata.c:58)
+- **6.2 Record:** The local file and the candidate’s parent both have
+  blob ID `502a45d76adca`. `git apply --check` passed. Applying the
+  patch to the temporary build source produced the candidate’s result
+  blob, `40126f3f189ef`.
+- **6.3 Record:** Path-limited history found no equivalent fix. The
+  failing build on the original source confirms the diagnostic is still
+  present in this checkout.
 
-## Phase 6: This tree (v7.3.6)
+### Phase 7 — Subsystem context
 
-- **6.1** Record: all the code this touches is present, and the 7.3.6
-  code still has the dangling `dirty_list` bug.
-- **6.2** Applying the patches to a scratch copy of the tree, without
-  touching the working tree, gave:
+- **7.1 Record:** **PERIPHERAL.** The affected object implements the
+  BestComm ATA task for Freescale MPC52xx PowerPC systems.
+  `PATA_MPC52xx` selects `PPC_BESTCOMM_ATA`, which builds the affected
+  object. [ATA Kconfig](/home/sasha/linux-cve/drivers/ata/Kconfig:817) ·
+  [BestComm Makefile](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/Makefile:7)
+- **7.2 Record:** The broader DMA subsystem shows recent fixes. The
+  BestComm directory changes infrequently, and the latest local change
+  to this ATA source was the 2022 license edit.
 
-  | Applied to v7.3.6 | Result |
-  |---|---|
-  | Candidate alone | Fails |
-  | 1cf81f2196914, then candidate, then 58e844c3ba387 | All three apply
-  cleanly |
-  | 1cf81f2196914, then 58e844c3ba387 (no candidate) | 58e844c3ba387
-  fails |
+### Phase 8 — Impact and risk
 
-  In the result, `quota_root` starts as NULL and the unlink happens
-  before `btrfs_put_root()` under `out:`. Record: clean apply as a
-  three-patch chain.
-- **6.3** Record: presence.sh reports 1cf81f2196914, aad3c3c84f065,
-  58e844c3ba387 and cfeb5d28c0b87 all absent from 7.3 / pending-7.3.
+- **8.1 Record:** The affected population is builders who enable
+  BestComm ATA and make this diagnostic fatal. The in-tree
+  `52xx/lite5200b_defconfig` selects the driver.
+- **8.2 Record:** On that configuration, Clang 21.1.8 compiled the
+  original object with default warnings and rejected it with `W=1e`.
+  Kbuild suppresses this diagnostic outside `W=1`, and `e` promotes
+  warnings to errors. [Warning selection](/home/sasha/linux-
+  cve/scripts/Makefile.warn:111) · [Warnings-as-errors
+  setting](/home/sasha/linux-cve/scripts/Makefile.warn:201)
+- **8.3 Record:** **MEDIUM severity.** The compiler stops and the
+  affected object cannot be built under those settings. The evidence
+  establishes a build failure, with no reported runtime crash,
+  corruption, or security impact.
+- **8.4 Record:** The benefit is concrete for strict builds and the
+  regression risk is very low. The patched object passed the previously
+  failing build, and the default build’s executable code and text
+  relocations matched byte for byte.
 
-## Phase 7: Subsystem
+### Phase 9 — Stable decision
 
-- **7.1** Record: btrfs, IMPORTANT criticality.
-- **7.2** Record: qgroup error handling is being actively hardened in
-  7.4.
+- **9.1 Record:** The evidence for backporting is the reproduced
+  failure, successful patched build, exact source match, independent
+  review, and two-line scope. The limiting factor is reach: default
+  builds already succeed. The number of affected builders and any
+  separate stable-list discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:11)
 
-## Phase 8: Impact and risk
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The discarded expression only
+  calculates an address. The before-and-after build test passed as
+  expected. |
+  | Fixes a real user-affecting bug | PASS | The original driver object
+  failed to compile under `W=1e`. |
+  | Important issue | PASS | The local stable rules explicitly include
+  build errors. |
+  | Small and contained | PASS | Two deletions in one function. |
+  | No new feature or API | PASS | Only a local declaration and its
+  assignment are removed. |
+  | Applies to this tree | PASS | Exact preimage, clean apply check, and
+  successful patched build. |
 
-- **8.1** Record: affects btrfs users who enable quotas.
-- **8.2** Record (for the dependent fix): needs a failure during quota
-  enable after the quota root has been COWed onto the dirty list.
-  Requires CAP_SYS_ADMIN, and syzbot reproduced it.
-- **8.3** Record: the candidate's own failure mode is none. The
-  dependent fix's is a KASAN use-after-free, rated HIGH.
-- **8.4** Record: the candidate's own benefit is nothing. Its risk is
-  close to zero because behaviour is identical. Its value is that it
-  lets a syzbot use-after-free fix apply as-is instead of needing a
-  hand-adapted backport.
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** The verified build benefit and very low regression
+  risk justify backporting the commit unchanged to this checkout.
 
-## Phase 9: Synthesis
+### Verification
 
-- **For:** it is a real prerequisite, textual and semantic, for the
-  syzbot use-after-free fix 58e844c3ba387. It has no behaviour change,
-  is small, reviewed by maintainers, and applies cleanly as part of the
-  chain.
-- **Against:** by itself it fixes no bug. It needs 1cf81f2196914 for
-  context, though that is a leak fix and a candidate in its own right.
-- **Unresolved:** I did not compile the three-patch chain. The diff is a
-  mechanical label merge and the pieces it relies on are all present in
-  7.3.6.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Fixes a real bug: FAIL standalone, PASS as a dependency.
-3. Important issue: PASS via the use-after-free fix it enables.
-4. Small: PASS (36 lines).
-5. No new features: PASS.
-6. Applies: PASS with 1cf81f2196914 applied first.
-
-**Exception category:** none. This would be carried as a `Stable-dep-
-of:` 58e844c3ba387.
-
-## Verification
-
-- [Phase 1] Tags read with `git show`: no Fixes or Reported-by on the
-  candidate. The dependent commit has syzbot Reported-by and Closes
-  tags.
-- [Phase 2] Walked every goto target before and after the change.
-  `btrfs_put_root` and `btrfs_free_path` both handle NULL (disk-
-  io.c:1839, ctree.c:149).
-- [Phase 3] `git log v7.3..origin/master -- fs/btrfs/qgroup.c` shows the
-  order 1cf81f2196914 → aad3c3c84f065 → 58e844c3ba387. `git blame` puts
-  the labels in 2012 and the put in 2020.
-- [Phase 3] `git show 58e844c3ba387`: its `if (quota_root)` and
-  `list_del_init` hunk sits inside the merged `out:` block.
-- [Phase 4] b4 dig, then `b4 mbox` of both threads: Qu's Reviewed-by on
-  4/6, no NAKs. Boris and Qu reviewed the v4 use-after-free series.
-- [Phase 4] lei search of lore for `btrfs_quota_enable`: no stable-list
-  discussion of this chain.
-- [Phase 5] `btrfs_create_tree()` sets `BTRFS_ROOT_TRACK_DIRTY`.
-  `add_root_to_dirty_list()` moves the root onto `dirty_cowonly_roots`.
-  The 7.3.6 error path puts the root without unlinking it.
-- [Phase 6] `git describe` gives v7.3.6. Apply checks against a
-  throwaway index: candidate alone FAIL; prereq + candidate + use-after-
-  free fix all OK; prereq + use-after-free fix without candidate FAIL.
-- [Phase 6] presence.sh: all four commits are absent from pending-7.3.
-- UNVERIFIED: no build of the three-patch chain was run.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Located `db1a748a3509d` by subject and path. Read the Git commit
+body, diagnostic, and all trailers. |
+| 2 | Inspected the diff, `--numstat`, the address helpers, and the
+image loader. Confirmed two deletions and a separate write of the
+increment image. |
+| 3 | Ran line-limited blame, inspected `9ea68df515392`, checked release
+and `HEAD` ancestry, and reviewed path-limited file and author histories
+plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. Searched by author and subject and
+retrieved the May, August, and September threads with `b4 mbox`. Direct
+web retrieval failed, but the mailboxes supplied the review and revision
+history. The separate stable-list check remained inconclusive. |
+| 5 | Searched callers across C sources and headers. Read the probe,
+initializer, helper bodies, image loader, and sibling increment-table
+uses. |
+| 6 | Checked `git describe HEAD`, Makefile version, source blob IDs,
+local history, `git apply --check`, and patched blob identity. The
+checkout’s driver file remained unmodified. |
+| 7 | Read the Kconfig selections, object Makefile, and recent path-
+limited histories for DMA, BestComm, and the ATA file. |
+| 8 | Built `drivers/dma/bestcomm/ata.o` in a temporary tree with
+`ARCH=powerpc LLVM=1` and `52xx/lite5200b_defconfig`. Default builds
+passed before and after. `W=1e` failed before and passed after. `llvm-
+objcopy` and `cmp` confirmed identical 988-byte `.text` and 444-byte
+`.rela.text` sections in the default builds. Testing covered the driver
+object; a full kernel build and hardware boot were not performed. |
+| 9 | Checked the six criteria against the local stable rules, the exact
+patch, and the compiler results. |
 
 **YES**
 
- fs/btrfs/qgroup.c | 36 +++++++++++++++++-------------------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ drivers/dma/bestcomm/ata.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 67140e5a8bbdc..924ee3d0b528d 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -997,7 +997,7 @@ static int btrfs_clean_quota_tree(struct btrfs_trans_handle *trans,
- int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 		       struct btrfs_ioctl_quota_ctl_args *quota_ctl_args)
+diff --git a/drivers/dma/bestcomm/ata.c b/drivers/dma/bestcomm/ata.c
+index 502a45d76adca..40126f3f189ef 100644
+--- a/drivers/dma/bestcomm/ata.c
++++ b/drivers/dma/bestcomm/ata.c
+@@ -55,7 +55,6 @@ bcom_ata_init(int queue_len, int maxbufsize)
  {
--	struct btrfs_root *quota_root;
-+	struct btrfs_root *quota_root = NULL;
- 	struct btrfs_root *tree_root = fs_info->tree_root;
- 	struct btrfs_path *path = NULL;
- 	struct btrfs_qgroup_status_item *ptr;
-@@ -1074,6 +1074,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 	quota_root = btrfs_create_tree(trans, BTRFS_QUOTA_TREE_OBJECTID);
- 	if (IS_ERR(quota_root)) {
- 		ret =  PTR_ERR(quota_root);
-+		quota_root = NULL;
- 		btrfs_abort_transaction(trans, ret);
- 		goto out;
- 	}
-@@ -1082,7 +1083,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 	if (unlikely(!path)) {
- 		ret = -ENOMEM;
- 		btrfs_abort_transaction(trans, ret);
--		goto out_free_root;
-+		goto out;
- 	}
+ 	struct bcom_task *tsk;
+ 	struct bcom_ata_var *var;
+-	struct bcom_ata_inc *inc;
  
- 	key.objectid = 0;
-@@ -1093,7 +1094,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 				      sizeof(*ptr));
- 	if (unlikely(ret)) {
- 		btrfs_abort_transaction(trans, ret);
--		goto out_free_path;
-+		goto out;
- 	}
+ 	/* Prefetch breaks ATA DMA.  Turn it off for ATA DMA */
+ 	bcom_disable_prefetch();
+@@ -69,7 +68,6 @@ bcom_ata_init(int queue_len, int maxbufsize)
+ 	bcom_ata_reset_bd(tsk);
  
- 	leaf = path->nodes[0];
-@@ -1129,7 +1130,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 		goto out_add_root;
- 	if (unlikely(ret < 0)) {
- 		btrfs_abort_transaction(trans, ret);
--		goto out_free_path;
-+		goto out;
- 	}
+ 	var = (struct bcom_ata_var *) bcom_task_var(tsk->tasknum);
+-	inc = (struct bcom_ata_inc *) bcom_task_inc(tsk->tasknum);
  
- 	while (1) {
-@@ -1148,14 +1149,14 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 			if (unlikely(!prealloc)) {
- 				ret = -ENOMEM;
- 				btrfs_abort_transaction(trans, ret);
--				goto out_free_path;
-+				goto out;
- 			}
- 
- 			ret = add_qgroup_item(trans, quota_root,
- 					      found_key.offset);
- 			if (unlikely(ret)) {
- 				btrfs_abort_transaction(trans, ret);
--				goto out_free_path;
-+				goto out;
- 			}
- 
- 			qgroup = add_qgroup_rb(fs_info, prealloc, found_key.offset);
-@@ -1163,13 +1164,13 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 			ret = btrfs_sysfs_add_one_qgroup(fs_info, qgroup);
- 			if (unlikely(ret < 0)) {
- 				btrfs_abort_transaction(trans, ret);
--				goto out_free_path;
-+				goto out;
- 			}
- 			ret = btrfs_search_slot_for_read(tree_root, &found_key,
- 							 path, 1, 0);
- 			if (unlikely(ret < 0)) {
- 				btrfs_abort_transaction(trans, ret);
--				goto out_free_path;
-+				goto out;
- 			}
- 			if (ret > 0) {
- 				/*
-@@ -1186,7 +1187,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 		ret = btrfs_next_item(tree_root, path);
- 		if (unlikely(ret < 0)) {
- 			btrfs_abort_transaction(trans, ret);
--			goto out_free_path;
-+			goto out;
- 		}
- 		if (ret)
- 			break;
-@@ -1197,21 +1198,21 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 	ret = add_qgroup_item(trans, quota_root, BTRFS_FS_TREE_OBJECTID);
- 	if (unlikely(ret)) {
- 		btrfs_abort_transaction(trans, ret);
--		goto out_free_path;
-+		goto out;
- 	}
- 
- 	ASSERT(prealloc == NULL);
- 	prealloc = kzalloc_obj(*prealloc, GFP_NOFS);
- 	if (!prealloc) {
- 		ret = -ENOMEM;
--		goto out_free_path;
-+		goto out;
- 	}
- 	qgroup = add_qgroup_rb(fs_info, prealloc, BTRFS_FS_TREE_OBJECTID);
- 	prealloc = NULL;
- 	ret = btrfs_sysfs_add_one_qgroup(fs_info, qgroup);
- 	if (unlikely(ret < 0)) {
- 		btrfs_abort_transaction(trans, ret);
--		goto out_free_path;
-+		goto out;
- 	}
- 
- 	/*
-@@ -1243,7 +1244,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 			clear_bit(BTRFS_FS_SQUOTA_ENABLING, &fs_info->flags);
- 			fs_info->qgroup_enable_gen = 0;
- 		}
--		goto out_free_path;
-+		goto out;
- 	}
- 
- 	/*
-@@ -1260,7 +1261,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 
- 	/* Skip rescan for simple qgroups. */
- 	if (btrfs_qgroup_mode(fs_info) == BTRFS_QGROUP_MODE_SIMPLE)
--		goto out_free_path;
-+		goto out;
- 
- 	ret = qgroup_rescan_init(fs_info, 0, 1);
- 	if (!ret) {
-@@ -1285,18 +1286,15 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 		ret = 0;
- 	}
- 
--out_free_path:
--	btrfs_free_path(path);
--out_free_root:
--	if (ret)
--		btrfs_put_root(quota_root);
- out:
-+	btrfs_free_path(path);
- 	if (ret) {
- 		/*
- 		 * Free all qgroups previously added with add_qgroup_rb() and
- 		 * sysfs entries.
- 		 */
- 		btrfs_free_qgroup_config(fs_info);
-+		btrfs_put_root(quota_root);
- 	}
- 	mutex_unlock(&fs_info->qgroup_ioctl_lock);
- 	if (ret && trans)
+ 	if (bcom_load_image(tsk->tasknum, bcom_ata_task)) {
+ 		bcom_task_free(tsk);
 -- 
 2.53.0
 
