@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859655;
-	b=Mv0tl7ehNyxzr9jmyaVbW4HtD+rLez4Oiav5O4x7YQzvczLBDxHHk3rl0WvZlXf5lQo/
-	 XzEDm1JtOr8RkuYvnoL3oL4IRl6ZXgFhhnzrsjmDqv0bPiKqIV+TeXdmIUuV/o+GFyfIS
-	 /PBWzI7x268UQsdAssNDYex6O22twKwQvHWl5o9iqzHYt08bLDNXVFKiwZj7TF6jHzG7k
-	 g4Ydj1AHvw975qcDLf5z+sfp6VBgFN2XKQkqWsqH0i+XhUvkhSGa1JwI6QOPGOeiBF3xo
-	 Z9d62Lxb/7GPg+wTzwxBJhy4N6pIo91fITZuDoSbOjxIk8riM7JzcYhk5Lnybhn2Fww==
+	t=1797859656;
+	b=fF+EeItw2V/LuiErBkpW/mmocr85e3hTgBDgQ2Eb5lZvQEJISbRjj5bfp1gWL/hNrSV5
+	 ZWFfIetw/FKM065q0U6UkXYngFFgsWnfch9ZwqEc6kt1taQd+Lt+PyJMJjJQutJxckcg9
+	 0rclhqZBLBT/AywXYIqC8IxMnhRdJTV/NN/xdtHZLxnMATrgu+Mmhe8zLdE2b+BwvAHi7
+	 V0bAIPMPg1g32kXuaWIFgjzwn9o907T+OwX1x2YLVLBVgOLjgJrZCzaAhxQfcBi0ub+Zd
+	 8G/fOe961lNDVBRExrLgztI17aBgYVmvTJpHfrdhraogI4KCenyTfgrD46FecjE/lfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859656;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uhI3b58+TDRP0WH1yh2CPUSdBClYQA6l7nHw0V6+FAU=;
-	b=YQ5rRXDc1MsVGusewYd9KsClAxCO5CIq643FBaIhuBIPQMQDeiojyn49JjK+XfTGOuuG
-	 arM863ZE04CcR685esKb16kC9zdlC6Pt/+4KUt9tx66CAHVNax3kMzv8EUynwzXr9U9lL
-	 xwgGIAaGz/FSbgWGaJGIcyqqP1TiiCsJDF7rPZVee1q950UQh5GULvQbfmXmz1OtnoVr6
-	 GKb37yEqX4Sffhkitz8630r9sg869idBNkgQLRbvjpixt0K1ENSN9i6lOJ44nL0TcquDX
-	 0fIenPiFJ/TxtNJPaH3qVR9JoFnPic4u8ufbjrr7eJEa0pYlVoO7RQzx2MTnsERS+Ww==
+	bh=+E4t9VQPCT+dJDeKfPFH/GzvA4SFzzNm8qqEAwu5+Yk=;
+	b=N4tRdojUzcKd/pUekM+ABS6y4RQHtuFtSQMqVk9AV+Sy1m6ENbdbYl8vAWfiCR16lbzL
+	 CTU6lyySr/jhHBzgKqE7no7t797TTJzQ055Js3H5XGMC3OjVSiTzyZSFIXy+YY/4jCtmC
+	 tdfZcV4qwunN7Xf42nDCVmkTobJVSZeZWR+szybEoAIy2k1+pVJctVvYfF+f2LkTyS9Dy
+	 5ELhw3sVJyg6LKYI38HlQ8Lb5Go56tvLtFdNELfS4oemhe5aN2PMWnjOLI+KKuMsiOR9Z
+	 XRO2oaMU081K6zLLbfA//OeUyELKiM9uYQOexiC1iwBKuh/RntZMZWNCDcSqLdoY3Kg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne2LQvrQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/ZKmM5r";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54129606A333;
-	Mon, 21 Dec 2026 13:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5E460A2629;
+	Mon, 21 Dec 2026 13:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne2LQvrQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/ZKmM5r
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797859655;
-	b=jru0cRWMoQs/yfsATuFB0+9FgKirOCulNxD934N9ZQzKfvLVm5P1WqkhrB9p0BHjRO/N
-	 L/kdbB9EUD/4rsShnqO7mk2xdB3uPVBNm8n+90L2mc6isxWYrgIsJsX79ljjAKJtNd9kL
-	 6b64t9uyYEAhlqB1WhUtzzprnbjCvvt0yVHhhJB4LsAU6M4mW8FmlcESL6Kol8cKsU0fI
-	 a0g8MhWRvlZnlWNzKLWDRDcjReQ7f4IVsSpireAHbrcfc5EUuPWprJaZQRtOHeEXnESWd
-	 h+u0gSqjFqaEXpiCIE0g+SV1DMXbnRXoWmBDDTANwfUcd0fKLcZkpHxqKWxipuTjeBA==
+	t=1797859656;
+	b=PpeNQsiHzM+vXqj8y2ex+72k8o1nTA7iH1M2Qy5DHSklzwIotffkE1bm+fHgX3xREzT4
+	 ZnasmLCijiQzuVvdJocj4BfZxMRJ6ibnUHeqbn+fsMobQgEfjBGHo5XHQo1OtOMVKbg2w
+	 5DotSt+ukBg3mYfq+tvca7+pyg8Z6Gbnn9uLVQTlFUXYRwXCZa79Y+OmHKKWMLMZg3jMK
+	 Gmkh6PcVz7e9HK+XPzR8bYf20Wz79PAhmKPozbRUJljF+Xoncnt4FO+4fIbAM8tyLlwa8
+	 CGpmBB2E5BafKEqMVVjjbAjDUBJ4DDhe/bMIIN4qs0TeQSB1PBJyNAZ7aOmjHGsELIQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797859655;
+	c=relaxed/relaxed; t=1797859656;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uhI3b58+TDRP0WH1yh2CPUSdBClYQA6l7nHw0V6+FAU=;
-	b=aRgfGaJP3cgiildbz+GNkrMdh6zMKePgZgg2DqId+mF/fTFLoTVCodOMEsSH2wfUwK7f
-	 9ln9ol/B59PfFvH8WI79I0pX/mUn6+jm5dqFt4Qi5aoujNo3ylFdB5XvyoGh98PSHQ1Rr
-	 BHr4YBOA2KQJqG2XVt+g3e/98z4bfFieDcESVtyU4qAPWcsuthiLrGWhJi3950v+4Dhlw
-	 KNoVWUaAnxqw1eSRGJcDcejet/haMORaicdIBpMlROPp9C3QIkSJcp4GXj1TosTSKddt4
-	 iZrU4SXea/Te8xW63dGZGGfqIfih27NWTkMdXdNHJSECkyp9/baSvBHqlG28FrcBDVw==
+	bh=+E4t9VQPCT+dJDeKfPFH/GzvA4SFzzNm8qqEAwu5+Yk=;
+	b=cftVp+QXWBrLw16BzgTB4DuKwc1QaoCQMnIaLHS594yKvHg5OwinnbEz7DBS/js33F7Y
+	 IxB4lw+gPlQlkI2ofrRB9fVi7QLKxQpoKJAtOX8oHYNI8taJGbSjFBu+Uild20m5kKKbe
+	 jY4nZmukV3zN1yk9hogRkAX3tR1d7vnIRFgJqxeDG+1vdKee1zfigdziH3VKPo1/dtQht
+	 6B5Xy6uhymgITIolxGJWfFmt/GLkQhzA18Xagh36k/x2qOvMhqLUV64QEL71md6NmZYEy
+	 Kag5lkjHfKWQk9FlbPKtRmK7GBL74j/txrc8z9igXveYGXO36UN6/nVazTf+4/4a1MQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 392781F00AF3;
+	by smtp.kernel.org (Postfix) with ESMTPS id E46EE1F000DD;
 	Mon, 21 Dec 2026 13:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859655;
-	bh=uhI3b58+TDRP0WH1yh2CPUSdBClYQA6l7nHw0V6+FAU=;
+	s=k20260515; t=1797859656;
+	bh=+E4t9VQPCT+dJDeKfPFH/GzvA4SFzzNm8qqEAwu5+Yk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ne2LQvrQ1MMjnWKEPU6tUF0pdM1gA5C1K4cN2prr0P6MysYNvzpnbjThEwWejpv0u
-	 LcdG+VHGNs6j+ioUk0oGtigZsaRwN6627lcVpCkg+q/lnVHQZHqVSqw9w9Fx/s3mgD
-	 AtMtcampV9IjqPclIXb2rRHEFUzjxZlVVl+ror5WazqAw9ThwCf7lQWdUYh0bqZhLh
-	 L3JeoizGkZ2+M5l0mV6ow14riidHSG9z8tseEwcdR38t5mKmprxW8LbrkyPqryp/7e
-	 /4tGgnuKymnLFV5mDG/Vkh8XZFNRNnOJ0t9gJ7MD+Pi63KsPDTWsocFOB2GIlqK5XQ
-	 Q++K2pgdiy8mw==
+	b=S/ZKmM5r0NVHi1SGa/1a0XJB+sM8QukbpAeuXVuDAM9AShaOY7vE124F+GG15AmyH
+	 HVXN5/aLNAZW7seIYKkzZUMUgPIOVx6mERPHoFroZKDeCbpQZ9QHpj6Xa5LDg9Gkj2
+	 HTtzj83kvaPyaNM00Ri3NX8q4ZzSCjfrtYiFBWl72URuf4BUHU0DJwDVgHqDbRsSVz
+	 TQRlTdlrmKh23S8RtSPB8kxby7t/NuWZwt32SEvxwEPtObkJrmR4XV9fIkZGEdVGbZ
+	 f2ik9o33gbGm7DUJFtfTztk1bJJvPXq7b+BP7eceGWIO5bsCiETJw9WVkjT35pbLJM
+	 1I7YX9OvQig2w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDA245628D;
-	Mon, 21 Dec 2026 13:27:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 756C756296;
+	Mon, 21 Dec 2026 13:27:34 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:27:32 +0000
-Subject: [PATCH v4 1/4] mfd: sec: Skip IRQ handling during sleep without an
- IRQ chip
+Date: Mon, 21 Dec 2026 13:27:35 +0000
+Subject: [PATCH v4 4/4] regulator: Add support for Samsung S2MPB02
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
+Message-Id: <20261221-regulator-s2mpb02-v4-4-23b95da1b2c9@gmail.com>
 References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
 In-Reply-To: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
 To: lee@kernel.org, broonie@kernel.org, krzk+dt@kernel.org, robh@kernel.org, 
@@ -93,11 +92,11 @@ Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
  dsankouski@gmail.com
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859651; l=1674;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859651; l=9029;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=yRmPzols3B0hH0x16nCDzROeUKa3VN23zsWoUOpdkEI=;
- b=j/htlj2pK7KtfXsYHCu6xv3sEmAkrHXrj0Iy3p1nk31b3ZxbG560f0GKQE2k6ZsLEapeoasCw
- pPjtEDVEKv4B7AOk2zaJRSBzTqQJp5A+Li47VVMUtAX8peUtVrZJWcA
+ bh=8VzYTM5KvRiEdiqD78nNfsXJtoAejlphURvVQ9YBLVk=;
+ b=qLG+KhUa3qDv0VW7r5RRMl/Ss5nxq1itbf+lSuSRvhvK2d6R/4L2U14KH1zFmKel+FB2bdVXi
+ 54u3StEN/16BsKrIBL4dIsmE4XBVH2R/tg06NVouHvJcblPBIi8WvGX
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -108,54 +107,278 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-S2DOS05 was added without an IRQ chip. Its probe could succeed
-without an interrupt because the driver ignored the result of
-sec_irq_init(). The suspend and resume callbacks still operated on
-IRQ 0. Returning NULL explicitly for S2DOS05 later allowed the same
-callbacks to mask a supplied interrupt that the driver never owned.
+Register both buck converters, the BB1 buck-boost converter and all
+eighteen LDOs using the Samsung MFD regmap. Look up constraints on the
+parent PMIC and tie the regulator lifetime to its platform child.
 
-Clear the saved IRQ number when no IRQ chip was registered and skip
-both the wake and interrupt operations in that case.
+The two-bit enable field also selects external control. Disabling a
+buck clears the whole field. The generic enable helper would then set
+both bits, bypassing PWREN on a rail such as the DDR supply on
+Zeroflte. Remember the boot mode for the next enable so the SoC can
+still control the rail during sleep. Use the always-on mode only if
+the rail was initially off and there is no mode to restore.
 
-Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/sec-common.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/regulator/Kconfig             |  11 ++
+ drivers/regulator/Makefile            |   1 +
+ drivers/regulator/s2mpb02-regulator.c | 214 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 226 insertions(+)
 
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index f852564..81d8ea8 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -220,6 +220,8 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 	irq_data = sec_irq_init(sec_pmic);
- 	if (IS_ERR(irq_data))
- 		return PTR_ERR(irq_data);
-+	if (!irq_data)
-+		sec_pmic->irq = 0;
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index 83a76b7..b671ef8 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -1480,6 +1480,17 @@ config REGULATOR_S2MPA01
+ 	 This driver controls Samsung S2MPA01 voltage output regulator
+ 	 via I2C bus. S2MPA01 has 10 Bucks and 26 LDO outputs.
  
- 	dev->coherent_dma_mask = 0;
- 	dev->dma_mask = &dev->coherent_dma_mask;
-@@ -324,6 +326,9 @@ static int sec_pmic_suspend(struct device *dev)
- {
- 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
- 
-+	if (!sec_pmic->irq)
-+		return 0;
++config REGULATOR_S2MPB02
++	tristate "Samsung S2MPB02 voltage regulator"
++	depends on MFD_SEC_I2C
++	help
++	  Support the two buck converters, one buck-boost converter and
++	  eighteen low-dropout regulators of the Samsung S2MPB02 PMIC.
++	  The Samsung I2C PMIC driver creates this regulator device and
++	  provides access to the shared register map.
 +
- 	if (device_may_wakeup(dev))
- 		enable_irq_wake(sec_pmic->irq);
- 	/*
-@@ -344,6 +349,9 @@ static int sec_pmic_resume(struct device *dev)
- {
- 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
- 
-+	if (!sec_pmic->irq)
-+		return 0;
++	  If built as a module, it will be called s2mpb02-regulator.
 +
- 	if (device_may_wakeup(dev))
- 		disable_irq_wake(sec_pmic->irq);
- 	enable_irq(sec_pmic->irq);
+ config REGULATOR_S2MPS11
+ 	tristate "Samsung S2MPS11/13/14/15/S2MPU02/05 voltage regulator"
+ 	depends on MFD_SEC_CORE || COMPILE_TEST
+diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+index 6aabcc5..25063cf 100644
+--- a/drivers/regulator/Makefile
++++ b/drivers/regulator/Makefile
+@@ -170,6 +170,7 @@ obj-$(CONFIG_REGULATOR_RTQ6752)	+= rtq6752-regulator.o
+ obj-$(CONFIG_REGULATOR_RTQ2208) += rtq2208-regulator.o
+ obj-$(CONFIG_REGULATOR_S2DOS05) += s2dos05-regulator.o
+ obj-$(CONFIG_REGULATOR_S2MPA01) += s2mpa01.o
++obj-$(CONFIG_REGULATOR_S2MPB02) += s2mpb02-regulator.o
+ obj-$(CONFIG_REGULATOR_S2MPS11) += s2mps11.o
+ obj-$(CONFIG_REGULATOR_S5M8767) += s5m8767.o
+ obj-$(CONFIG_REGULATOR_SC2730) += sc2730-regulator.o
+diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2mpb02-regulator.c
+new file mode 100644
+index 0000000..e151112
+--- /dev/null
++++ b/drivers/regulator/s2mpb02-regulator.c
+@@ -0,0 +1,214 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Regulator driver for the Samsung S2MPB02 companion PMIC.
++ */
++
++#include <linux/bits.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/regulator/driver.h>
++
++#define S2MPB02_REG_B1CTRL1		0x0b
++#define S2MPB02_REG_B1CTRL2		0x0c
++#define S2MPB02_REG_B2CTRL1		0x0d
++#define S2MPB02_REG_B2CTRL2		0x0e
++#define S2MPB02_REG_BB1CTRL1		0x0f
++#define S2MPB02_REG_BB1CTRL2		0x10
++#define S2MPB02_REG_LDO1		0x1e
++#define S2MPB02_REG_LDO2		0x1f
++#define S2MPB02_REG_LDO3		0x20
++#define S2MPB02_REG_LDO4		0x21
++#define S2MPB02_REG_LDO5		0x22
++#define S2MPB02_REG_LDO6		0x23
++#define S2MPB02_REG_LDO7		0x24
++#define S2MPB02_REG_LDO8		0x25
++#define S2MPB02_REG_LDO9		0x26
++#define S2MPB02_REG_LDO10		0x27
++#define S2MPB02_REG_LDO11		0x28
++#define S2MPB02_REG_LDO12		0x29
++#define S2MPB02_REG_LDO13		0x2a
++#define S2MPB02_REG_LDO14		0x2b
++#define S2MPB02_REG_LDO15		0x2c
++#define S2MPB02_REG_LDO16		0x2d
++#define S2MPB02_REG_LDO17		0x2e
++#define S2MPB02_REG_LDO18		0x2f
++
++#define S2MPB02_BUCK_ENABLE_MASK	GENMASK(7, 6)
++#define S2MPB02_LDO_VSEL_MASK		GENMASK(6, 0)
++#define S2MPB02_LDO_ENABLE_MASK		BIT(7)
++
++static const struct regulator_ops s2mpb02_ldo_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.is_enabled = regulator_is_enabled_regmap,
++	.enable = regulator_enable_regmap,
++	.disable = regulator_disable_regmap,
++};
++
++static int s2mpb02_buck_enable(struct regulator_dev *rdev)
++{
++	const unsigned int *mode = rdev_get_drvdata(rdev);
++
++	return regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
++				  S2MPB02_BUCK_ENABLE_MASK, *mode);
++}
++
++static const struct regulator_ops s2mpb02_buck_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.is_enabled = regulator_is_enabled_regmap,
++	.enable = s2mpb02_buck_enable,
++	.disable = regulator_disable_regmap,
++};
++
++#define S2MPB02_LDO(n, step) {						\
++	.name = "LDO" #n,						\
++	.of_match = "ldo" #n,						\
++	.regulators_node = "regulators",				\
++	.id = (n),							\
++	.ops = &s2mpb02_ldo_ops,					\
++	.type = REGULATOR_VOLTAGE,					\
++	.owner = THIS_MODULE,						\
++	.min_uV = 600000,						\
++	.uV_step = (step),						\
++	.n_voltages = 128,						\
++	.vsel_reg = S2MPB02_REG_LDO##n,					\
++	.vsel_mask = S2MPB02_LDO_VSEL_MASK,				\
++	.enable_reg = S2MPB02_REG_LDO##n,				\
++	.enable_mask = S2MPB02_LDO_ENABLE_MASK,				\
++	.ramp_delay = 12000,						\
++	.enable_time = 180,						\
++}
++
++#define S2MPB02_BUCK(n) {						\
++	.name = "BUCK" #n,						\
++	.of_match = "buck" #n,						\
++	.regulators_node = "regulators",				\
++	.id = 18 + (n),							\
++	.ops = &s2mpb02_buck_ops,					\
++	.type = REGULATOR_VOLTAGE,					\
++	.owner = THIS_MODULE,						\
++	.min_uV = 400000,						\
++	.uV_step = 6250,						\
++	.n_voltages = 256,						\
++	.vsel_reg = S2MPB02_REG_B##n##CTRL2,				\
++	.vsel_mask = 0xff,						\
++	.enable_reg = S2MPB02_REG_B##n##CTRL1,				\
++	.enable_mask = S2MPB02_BUCK_ENABLE_MASK,			\
++	.ramp_delay = 12000,						\
++	.enable_time = 100,						\
++}
++
++static const struct regulator_desc s2mpb02_regulators[] = {
++	S2MPB02_BUCK(1),
++	S2MPB02_BUCK(2),
++	{
++		.name = "BB1",
++		.of_match = "bb1",
++		.regulators_node = "regulators",
++		.id = 21,
++		.ops = &s2mpb02_buck_ops,
++		.type = REGULATOR_VOLTAGE,
++		.owner = THIS_MODULE,
++		.min_uV = 2600000,
++		.uV_step = 12500,
++		.n_voltages = 256,
++		.vsel_reg = S2MPB02_REG_BB1CTRL2,
++		.vsel_mask = 0xff,
++		.enable_reg = S2MPB02_REG_BB1CTRL1,
++		.enable_mask = S2MPB02_BUCK_ENABLE_MASK,
++		.ramp_delay = 12000,
++		.enable_time = 210,
++	},
++	S2MPB02_LDO(1, 12500),
++	S2MPB02_LDO(2, 12500),
++	S2MPB02_LDO(3, 12500),
++	S2MPB02_LDO(4, 12500),
++	S2MPB02_LDO(5, 12500),
++	S2MPB02_LDO(6, 25000),
++	S2MPB02_LDO(7, 25000),
++	S2MPB02_LDO(8, 25000),
++	S2MPB02_LDO(9, 25000),
++	S2MPB02_LDO(10, 25000),
++	S2MPB02_LDO(11, 25000),
++	S2MPB02_LDO(12, 25000),
++	S2MPB02_LDO(13, 25000),
++	S2MPB02_LDO(14, 25000),
++	S2MPB02_LDO(15, 25000),
++	S2MPB02_LDO(16, 25000),
++	S2MPB02_LDO(17, 25000),
++	S2MPB02_LDO(18, 25000),
++};
++
++static int s2mpb02_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct regulator_config config = { .dev = dev->parent };
++	struct regulator_dev *rdev;
++	unsigned int i;
++	int ret;
++
++	config.regmap = dev_get_regmap(dev->parent, NULL);
++	if (!config.regmap)
++		return dev_err_probe(dev, -ENODEV, "Missing PMIC regmap\n");
++
++	for (i = 0; i < ARRAY_SIZE(s2mpb02_regulators); i++) {
++		const struct regulator_desc *desc = &s2mpb02_regulators[i];
++
++		config.driver_data = NULL;
++		if (desc->ops == &s2mpb02_buck_ops) {
++			unsigned int *mode;
++
++			mode = devm_kmalloc_obj(dev, *mode);
++			if (!mode)
++				return -ENOMEM;
++
++			ret = regmap_read(config.regmap, desc->enable_reg, mode);
++			if (ret)
++				return dev_err_probe(dev, ret, "Failed to read %s mode\n",
++						     desc->name);
++
++			/*
++			 * Disabling clears both mode bits. Setting both bits on
++			 * enable would force a PWREN-controlled rail on even
++			 * when the SoC deasserts PWREN during sleep.
++			 */
++			*mode &= desc->enable_mask;
++			if (!*mode)
++				*mode = desc->enable_mask;
++			config.driver_data = mode;
++		}
++
++		rdev = devm_regulator_register(dev, desc, &config);
++		if (IS_ERR(rdev))
++			return dev_err_probe(dev, PTR_ERR(rdev),
++					     "failed to register %s\n",
++					     desc->name);
++	}
++
++	return 0;
++}
++
++static const struct platform_device_id s2mpb02_id[] = {
++	{ .name = "s2mpb02-regulator" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, s2mpb02_id);
++
++static struct platform_driver s2mpb02_driver = {
++	.driver = {
++		.name = "s2mpb02-regulator",
++	},
++	.probe = s2mpb02_probe,
++	.id_table = s2mpb02_id,
++};
++module_platform_driver(s2mpb02_driver);
++
++MODULE_AUTHOR("Jiang Tianyou <jiangtianyou189@gmail.com>");
++MODULE_DESCRIPTION("Samsung S2MPB02 regulator driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
