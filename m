@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873809;
-	b=w8p5r0nNLtrF5qms/ACYj+h6bEsxOnu3aF5hVdog49r5T6QaFVrhwJvGBcPBbyhN8Ft3
-	 FGtg8Y6bxs8dUYgjlOAWz206gUuDEn6PIPM0ngDBQiWQtbhDOwdJf2f8/nzbpcLew/F4s
-	 VDsz4Ks4spvef1g66vwKyi83gzaJC+U8sULq4HG1p3W7pgn/b2JvQ6VVCV/IzJAAk+62D
-	 sI5Ourq23gHN0Sp6rFiQShAChfiIwl3lBfC1gvg0QQ8U59Bub6dMnASTBY/pvyC2kB9Yc
-	 RrGYlrAvS97qmmyWBqqFvXrJLBiD7Lpn181DXPKnxNxQjR8m3JC8hHYEvANmiJD9EMw==
+	t=1797873820;
+	b=Yil2yMxbLaA/WOL+PayHGvDDZOT7wkJT818tpIcQN6sHHKOQMFO4QFlwRJV9ebzCGaGo
+	 N4p2H5cPMsL3c9Q5mqImKIwJMNTRE/3EY+OtKH258ADQKx/xVsPGGuWRK2mu/13cKEJvI
+	 1H49daywOkrDnhIELo/bE90zyz4ZszeQtiqlaqvNQsaSmBMVGkbGUhI5dQzYh8OSiwfCf
+	 YssAmBOFToIe7enV4fQcKovl3Lk/vYKzI+KdfZHaIwrGTUIs+yyRPhEYu6+mc6z9+jwJ8
+	 8bGun9J0aIILY+s19vQ25jr4u1+YCSBjXreBHDuWfGQffkK9mTSgkWa10WaqbD2HxOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873820;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=xjcyISVJpKqdMzOTNvxv80DmYpyhBtBDc+QC+devr7I=;
-	b=kw0DZAeEGSGP4KI75uX0ZlQiWrf2psGrfTUqDDgJuNpcIoLX2tGNhOGhXY9+NW+D9Cd8
-	 t3hgWFKisqTtQV9w1sZAApHCI6b04wmat+hrmY7q0U/9+UwiNGcwxky5i+qY6x87dk5QN
-	 G9SiY02VpsntoQrjb05yPCMjwvVvSfhcNy72166PpgUanVJEtL5cXKNdik22GPdUXeTuc
-	 /cSpfVo9GsDUQPrdOJPUc1VwQVdUaIXzPWNPrlDudsXIV1g7eglLAW5U508DRVmHpkx7b
-	 TL0D6/UQVgL5XX97BADX+wgcnJnGS79+vtCYSPULygrlC4mxhoOPnLMAyZcUWVMWCfg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=sLTD46RaQKIsGAeLKTpcQDQ75+IcrWwDvNC0Xaqv9XE=;
+	b=GNGjDoVdUCoHYRQdedyn0Ys8YptWq0ttzumkIdrka4+/LtrrvRuLFnhrxf6iWhMV6fgP
+	 s4kieuNtgJ0zQTONCPj+8VQMtcYwp3jDNPiQrV06qYi+WbFXpn0Zt2h/hdzN1eUHg7NvL
+	 SpSX0SU4/9F2EeziYRp4J9dUfBXaH2Yh8zBNo//YUmPyrJcRiX3CH+WXn6Mq6KfycYNxr
+	 e8x8VthmEV2UKLtGBXDGDO/FWFOjA77Dp6il2xuGV4/8t5iVUIz2jTTa3MwzAttgkl8s9
+	 IQuUANQtIb8iDls6UfYwC1jcGAS9CEYS/PyYgRSayA6/JMPtm8nuV3EQdx6GK+QtUPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpy1YoOC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPDUNofc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFFB60839C6;
-	Mon, 21 Dec 2026 17:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C002C60BBC39;
+	Mon, 21 Dec 2026 17:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpy1YoOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243E21F000D9;
-	Mon, 21 Dec 2026 17:23:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPDUNofc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520D41F00AE9;
+	Mon, 21 Dec 2026 17:23:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873809;
-	bh=xjcyISVJpKqdMzOTNvxv80DmYpyhBtBDc+QC+devr7I=;
+	s=k20260515; t=1797873820;
+	bh=sLTD46RaQKIsGAeLKTpcQDQ75+IcrWwDvNC0Xaqv9XE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jpy1YoOCWRv+/4QI07KXBE6V6xHCxav9QWApujYkgtMHTZ+FnRfqQNO9vC421dZ9q
-	 8Rr37XAHsPnSiNvXEu/3xYXQLiZgkwdHR2UYtgRj005Wra+0IRDw35V0ZGuHy7WWkS
-	 XFF3QhXrFsfwsW1SeVOqxmv5t6wlBrh13hgfD/beHAp/GuoFlMTkeWOpJVYJbcJsYj
-	 EYt8hTGA6F/IsQoXyfE4/ctcj5B0rTomCyaLy2pop5uvkjg9JGunb1TBk1XHHHPGRa
-	 +EKkOCBn48+MP2IaCRloN4mI8dd/hjfqgS55K3c3E1hFVhD6qtAccAEPQI6kSK0Mlg
-	 Wren0SF7kDJdA==
+	b=IPDUNofcBp+ZzKUwoCR/3iLAAUN1iCK0X7ZmhvmAtjSebBM1z57eAAN4AB0SZQB6i
+	 aruJ+HquKztfeTIND1+p5lUNIZ6nLC2tGW2+xlV0qxFs5UsAO0QOZuNykDUymX7rvu
+	 NQoog/poiTj7zWpW01/GbCIhVcPGOr2LdAymOS8TKZbmVBJifCD17euMKH3Fp4nltO
+	 KXt7IxZa7CGMLuOHkS6XLhOU/Q3+vD3uKlJ2BI1AELZywA2C9DjQmSJhoE/qBBe7Am
+	 tLetycveIQ0STFWc0EQ7UBqfvAzj1ycKNgDK489VtAAbddMHwOteNEU/Jm2pZvCXfh
+	 g8eca17h7PXnw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
-	Weijie Yuan <wy@wyuan.org>,
-	Alex Shi <alexs@kernel.org>,
+Cc: Thorsten Blum <thorsten.blum@linux.dev>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	src.res@email.cn,
-	corbet@lwn.net,
-	linux-doc-tw-discuss@lists.sourceforge.net,
-	linux-doc@vger.kernel.org,
+	agk@redhat.com,
+	snitzer@kernel.org,
+	dm-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in programming-language.rst
-Date: Mon, 21 Dec 2026 11:54:08 -0500
-Message-ID: <20261221171316.1184659-333-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dm-crypt: Reject malformed raw keys in crypt_set_key()
+Date: Mon, 21 Dec 2026 11:54:14 -0500
+Message-ID: <20261221171316.1184659-339-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,427 +65,322 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chen-Yu Yeh <chenyou910331@gmail.com>
+From: Thorsten Blum <thorsten.blum@linux.dev>
 
-[ Upstream commit 948224c58c73f27490d789c1ddfc69f98b3ade7b ]
+[ Upstream commit ba56ca86f925f639d2d1d529dda2bf534fd8b853 ]
 
-Localize mainland terms to Taiwanese Mandarin (內核→核心, 變量→變數,
-函數→函式, ...) and sync with the English original: drop the stale
-icc/architecture paragraph, switch to footnote-style references as in
-the English text, and add the Rust section, which now states Rust is
-supported (no longer experimental) per commit 9fa7153c31a3 ("rust:
-conclude the Rust experiment").
+dm-crypt calculates the raw key size by dividing the hex string length
+by two. If the string has an odd number of characters, the key size is
+rounded down and hex2bin() only decodes complete byte pairs.
 
-update to commit 26a4cfaff82a ("Merge tag 'docs-7.0-2' of
- git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux")
+For example, a 33-character raw key string is malformed, but dm-crypt
+treats it as a 16-byte key and ignores the last character.
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
-Signed-off-by: Alex Shi <alexs@kernel.org>
+Reject raw key strings whose length does not match the expected number
+of hex characters. This restores the trailing character check that was
+lost when the open-coded decoder was replaced with hex2bin().
+
+Signed-off-by: Thorsten Blum <thorsten.blum@linux.dev>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `948224c58c73` to the checked-out Linux v7.3.6 tree.** Its
-Traditional Chinese guide tells readers that building with Clang
-requires third-party patches, omits the supported Rust configuration,
-and gives `pure` as the kernel attribute. The candidate corrects all
-three against this checkout. It applies cleanly. I found one cosmetic
-defect in the rendered page and verified a one-space correction for it.
-[Current translation](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/process/programming-
-language.rst:14) · [English original](/home/sasha/linux-
-cve/Documentation/process/programming-language.rst:6)
+**Backport `ba56ca86f925` to the checked-out v7.3.6 tree.** This tree
+can accept a 33-character raw encryption key as the same 16-byte key
+encoded by its first 32 characters. The final character is silently
+discarded. The candidate restores the lost validation with three added
+lines, applies cleanly, and passed isolated parser tests against the
+local source. The compatibility cost is specific: an existing malformed
+configuration will fail the next time its key is loaded. [Local key
+parser](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2595) · [Hex
+decoder](/home/sasha/linux-cve/lib/hexdump.c:64)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `docs/zh_TW: process`. Action `localize`. The
-stated intent is to use Taiwanese Mandarin terminology and synchronize
-the programming-language guide with its English original. |
-| 1.2 Tags | `Reviewed-by: Weijie Yuan <wy@wyuan.org>` · `Assisted-by:
-Claude:claude-opus-5` · `Signed-off-by: Chen-Yu Yeh
-<chenyou910331@gmail.com>` · `Signed-off-by: Alex Shi
-<alexs@kernel.org>`. These are all the trailers. |
-| 1.3 Body | The author identifies the obsolete compiler paragraph,
-outdated reference style, and missing Rust section. The body names
-`9fa7153c31a3` for Rust support status and `26a4cfaff82a` as the English
-baseline. It gives no affected release range or runtime failure report.
-|
-| 1.4 Hidden fix | The subject understates the change. A reader
-consulting this page to choose a compiler gets factually incorrect Clang
-guidance. The diff also corrects the attribute spelling to `__pure`. |
+- **1.1 Record:** Subsystem `dm-crypt`. Action `Reject`. The stated
+  intent is to reject a malformed raw key in `crypt_set_key()`.
+- **1.2 Record:** The committed message has exactly two trailers,
+  `Signed-off-by: Thorsten Blum <thorsten.blum@linux.dev>` and `Signed-
+  off-by: Mikulas Patocka <mpatocka@redhat.com>`. The original mailing-
+  list submission also identified the introducing commit, as recorded in
+  Phase 4.
+- **1.3 Record:** The author describes a user-visible success where key
+  setup should fail. Integer division rounds the character count down,
+  and `hex2bin()` consumes only the requested byte pairs. The message
+  gives the 33-character example and identifies the decoder replacement
+  as the cause. It gives no affected version, crash trace, or field
+  incident.
+- **1.4 Record:** This is an explicit correctness fix. The former
+  decoder rejected trailing input, and the candidate restores that
+  behavior. [Original submission](https://lore.kernel.org/dm-
+  devel/20260813081335.40282-3-thorsten.blum@linux.dev/)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`Documentation/translations/zh_TW/process/programming-language.rst`,
-with 43 insertions and 55 deletions in one hunk. No functions change. |
-| 2.2 Before and after | The hunk adds translator credit, localizes the
-title and terminology, replaces the joint Clang/ICC caveat with a link
-to the Clang build guide, corrects `pure` to `__pure`, adds the Rust
-section covering `CONFIG_RUST`, `rustc`, edition 2021 and unstable
-features, and converts the reference list to named citations. |
-| 2.3 Mechanism | Documentation drift. The local Makefile selects Clang
-under `LLVM`, passes `-std=gnu11`, and uses `--edition=2021` for kernel
-Rust. The attribute header defines `__pure`.
-[Makefile](/home/sasha/linux-cve/Makefile:483) · [Compiler attribute
-definition](/home/sasha/linux-
-cve/include/linux/compiler_attributes.h:323) |
-| 2.4 Quality | All 11 citations resolve and match the English page’s
-URLs. The Clang guide link resolves. A focused Sphinx build exposed one
-blemish that produces no warning: the missing space between `用` and the
-opening backticks around `gcc` displays the backticks to readers. Adding
-that space restored code formatting in a second render. |
+- **2.1 Record:** One file, `drivers/md/dm-crypt.c`, one function,
+  `crypt_set_key()`, one hunk, **+3/−0**.
+- **2.2 Record:** Previously, a nonempty raw key went directly to
+  `hex2bin()`. The new guard requires exactly two characters per
+  expected byte. A mismatch takes the existing `-EINVAL` exit before
+  decoding or installing the key. The common exit still wipes the input
+  string.
+- **2.3 Record:** The bug is incomplete input validation. Both local
+  `get_key_size()` implementations round a raw string’s length down to
+  bytes. `hex2bin()` validates the characters it consumes and stops when
+  its byte count reaches zero. An unpaired final character therefore
+  escapes validation. [Size calculation](/home/sasha/linux-
+  cve/drivers/md/dm-crypt.c:2558) · [Decoder loop](/home/sasha/linux-
+  cve/lib/hexdump.c:64)
+- **2.4 Record:** The placement preserves the `-` no-key marker and the
+  earlier `:` keyring dispatch. It adds no allocation, lock, or cipher
+  change. On a malformed raw key update, the existing code has already
+  cleared `DM_CRYPT_KEY_VALID`. The failed update therefore requires a
+  valid key before the target can resume. [Key
+  handling](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2595) · [Resume
+  check](/home/sasha/linux-cve/drivers/md/dm-crypt.c:3610)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `390f915a12a66` introduced the translation, including the
-stale Clang wording and `pure` example. Ancestry brackets its first
-mainline release at v5.15. The English Clang correction,
-`905705a8fd432`, predates the translation. |
-| 3.2 Introducing commit | There is no `Fixes:` target. I followed both
-body references. `9fa7153c31a3` removed “experimental” from the English
-Rust description. Both it and `26a4cfaff82a` are ancestors of local
-`HEAD`. |
-| 3.3 Related changes | English commit `38484a1d0c505` removed the ICC
-paragraph and `0b02076f99533` added Rust. The local translation’s
-subsequent file history contains the GNU11 update and two email edits.
-The compiler paragraph survived those edits. |
-| 3.4 Author | The local `MAINTAINERS` file lists both author Chen-Yu
-Yeh and reviewer Weijie Yuan as Traditional Chinese documentation
-maintainers. The author’s path-limited history at the candidate includes
-companion updates to the email-client, licensing and other process
-guides. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:27795) |
-| 3.5 Dependencies | The English page at the cited baseline and at local
-`HEAD` has the identical Git blob. The existing LLVM label, Rust guide
-and Kconfig entry satisfy the page’s references independently of the
-companion patches. |
+- **3.1 Record:** Blame identifies `e944e03e336f`, *dm crypt: replace
+  custom implementation of hex2bin()*. Its diff removes the explicit
+  end-of-string check. Ancestry places the regression after v4.11 and in
+  v4.12-rc1, making **v4.12** the first final release containing it. The
+  introducing commit is an ancestor of local `HEAD`.
+- **3.2 Record:** The committed candidate has no `Fixes:` trailer. I
+  inspected the blame-identified commit directly and cross-checked it
+  against the original submission’s `Fixes: e944e03e336f`. Both identify
+  the same change.
+- **3.3 Record:** Recent local file history includes the LMK/AEAD
+  validation fix `3195e0daf590` and the pending-I/O race fix
+  `148845aa1921`. Neither changes raw-key length validation. The nearby
+  upstream wipe change `624c30d967ac` accounts for the different length
+  type and wipe operation in the supplied context.
+- **3.4 Record:** Thorsten Blum also authored that wipe change and an
+  earlier `md/raid0` change. The local `MAINTAINERS` entry lists
+  signatory Mikulas Patocka among the device-mapper maintainers. Blum is
+  the patch author. [Device-mapper maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:7506)
+- **3.5 Record:** The guard has no missing prerequisite. The local
+  parser already has the length, key size, error return, and cleanup
+  label. The upstream wipe change is unnecessary for this backport.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
-to v3, patch 06/16. Its revision search found v1, v2 and v3. On v1,
-Weijie Yuan raised commit-message wrapping and supplied `Reviewed-by`.
-On v3, Yuan said the v2 issues had been resolved. The author reported
-building the translated HTML without new warnings. [Patch
-review](https://lore.kernel.org/all/amDY41uKaPWM0Vqj@wyuan.org/) · [v3
-cover letter and test report](https://lore.kernel.org/all/20260806181949
-.65648-1-chenyou910331@gmail.com/) · [v3 review
-conclusion](https://lore.kernel.org/all/anx4SPAL0Yx13xk5@wyuan.org/) |
-| 4.2 Recipients | `b4 dig -w` identified Jonathan Corbet, Alex Shi,
-Dongliang Mu, Yanteng Si, Weijie Yuan, Hu Haowen, the author, `linux-
-doc` and `linux-kernel`. Yuan supplied the recorded review. [Original su
-bmission](https://lore.kernel.org/all/20260806181949.65648-7-
-chenyou910331@gmail.com/) |
-| 4.3 Bug report | The commit has no `Reported-by:` or bug-report link.
-The discrepancy is directly verifiable in the checkout. The number of
-affected readers is unknown. |
-| 4.4 Series | The cover letter identifies this as a per-document update
-within a 16-patch translation series. The page builds and its citations
-resolve without the series glossary or sibling edits. |
-| 4.5 Stable discussion | Searches of the stable archive for the
-filename and localization subject returned zero matches. I found no
-stable nomination or patch-specific objection in the retrieved
-discussion. |
+- **4.1 Record:** `b4 dig` matched the patch by patch ID and found one
+  revision, v1, posted August 13, 2026. Andy Shevchenko, author of the
+  decoder replacement, asked why the old terminator check was not
+  restored directly and raised a historical newline-parsing detail. Blum
+  explained that checking length first rejects the input before
+  `hex2bin()` writes key bytes. The three-message thread contains no
+  NAK, formal review trailer, or stable nomination. [Original
+  patch](https://lore.kernel.org/dm-
+  devel/20260813081335.40282-3-thorsten.blum@linux.dev/) · [Review and
+  author’s reply](https://lore.kernel.org/dm-
+  devel/an44CG_PDBM4KCCv@linux.dev/)
+- **4.2 Record:** `b4 dig -w` identified all four listed DM maintainers
+  as recipients: Alasdair Kergon, Mike Snitzer, Mikulas Patocka, and
+  Benjamin Marzinski. Andy Shevchenko, `dm-devel`, and `linux-kernel`
+  were also included. Shevchenko supplied the technical feedback.
+- **4.3 Record:** The original post supplies the concrete 33-character
+  example. A lore search for that symptom returned the submission and
+  its two replies. The number of affected installations is unverified.
+- **4.4 Record:** `b4 dig -a` identified a standalone patch. An author-
+  and-subsystem search found the key-wiping patch posted separately two
+  days later.
+- **4.5 Record:** Exact-subject and introducing-SHA searches of the
+  stable list returned no results. Broader terms returned release
+  traffic. I found no stable-specific technical objection or request in
+  those searches.
 
-### Phase 5 — Semantic analysis
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | None. The complete change is reStructuredText. |
-| 5.2 Callers | The documentation equivalent is the existing
-`programming-language` entry in the translated process index. [Process
-index](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/process/index.rst:33) |
-| 5.3 Callees | The page points readers to the English original, the
-LLVM build guide, compiler attributes, and the Rust guide. The local
-targets exist. The eight old reference labels occur only in the page
-being replaced. |
-| 5.4 Reachability | Readers can navigate from the translations index
-through Traditional Chinese → process → programming language. No
-syscall, boot, or device path executes this file. [Traditional Chinese
-index](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/index.rst:31) |
-| 5.5 Similar patterns | The local Simplified Chinese page also uses
-locale-prefixed citations and has a Rust section, though it still
-describes support as experimental. The English original establishes the
-correct wording for this checkout. [Simplified Chinese
-guide](/home/sasha/linux-
-cve/Documentation/translations/zh_CN/process/programming-
-language.rst:30) |
+- **5.1 Record:** `crypt_set_key()` is the only modified function.
+- **5.2 Record:** It has two direct callers. `crypt_ctr_cipher()` sets
+  the key during table construction. `crypt_message()` sets a
+  replacement key on a suspended target. The latter checks the rounded
+  byte count, so it also admits an extra character before the fix.
+  [Constructor caller](/home/sasha/linux-cve/drivers/md/dm-crypt.c:3046)
+  · [Message caller](/home/sasha/linux-cve/drivers/md/dm-crypt.c:3647)
+- **5.3 Record:** Raw input passes through `hex2bin()` and then
+  `crypt_setkey()`, which calls the skcipher or AEAD key setter. The
+  valid-key flag is set on success. This explains the practical failure:
+  if the cipher accepts the decoded prefix length, key setup can
+  succeed. [Cipher key installation](/home/sasha/linux-
+  cve/drivers/md/dm-crypt.c:2387)
+- **5.4 Record:** Table load reaches `crypt_ctr()` through
+  `populate_table()` and `dm_table_add_target()`. A target-message ioctl
+  dispatches to `crypt_message()`. The userspace control ioctl requires
+  `CAP_SYS_ADMIN`. Early-boot DM configuration can also construct a
+  `crypt` target. The affected operations are key setup and replacement,
+  outside ordinary block I/O. [Ioctl dispatch](/home/sasha/linux-
+  cve/drivers/md/dm-ioctl.c:1997) · [Capability
+  check](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2179) · [Target
+  constructor dispatch](/home/sasha/linux-cve/drivers/md/dm-table.c:749)
+  · [Early-boot target list](/home/sasha/linux-cve/drivers/md/dm-
+  init.c:44)
+- **5.5 Record:** Nearby targets support the same validation principle.
+  `dm-integrity` rejects an odd key-string length before decoding. `dm-
+  verity` checks exact lengths for its salt and root digest. [Integrity
+  key parser](/home/sasha/linux-cve/drivers/md/dm-integrity.c:4474) ·
+  [Verity digest parser](/home/sasha/linux-cve/drivers/md/dm-verity-
+  target.c:1536)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both the committed and working-tree translation match
-the candidate preimage `d2c64a5599e83`. The obsolete paragraph is
-present at lines 19–20. [Affected text](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/process/programming-
-language.rst:19) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed on this
-checkout. No prerequisite patch or conflict resolution is needed. The
-optional one-space rendering correction is independent of applicability.
-|
-| 6.3 Equivalent fix | File history and direct content inspection
-confirm that the local translation still lacks the Clang correction, the
-`__pure` spelling and the Rust section. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The checked-out parser still
+  calls `hex2bin()` with the rounded byte count and has no exact-length
+  guard. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
+  decode call](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2618)
+- **6.2 Record:** **Clean apply.** `git apply --check --verbose`
+  accepted the upstream commit diff. I also applied it to a temporary
+  copy of the file from `HEAD`. The local `int key_string_len` and
+  `memset()` cleanup require no adjustment to the hunk.
+- **6.3 Record:** No equivalent fix is present. A history search found
+  `31998ef19385`, which validates trailing characters in numeric fields
+  such as sector offsets. Inspection confirmed it does not validate raw
+  key strings. The later `6fc51504388c` adds a cast to one size
+  calculation and retains the rounding.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
-component is the Traditional Chinese developer documentation. |
-| 7.2 Activity | The last 20 path-limited entries show ongoing
-translation and reference maintenance, including terminology and
-malformed-table fixes. This specific page has only four commits in local
-history. |
+- **7.1 Record:** **IMPORTANT** — device-mapper encrypted block storage.
+  Exposure is specific to the `crypt` target, built under
+  `CONFIG_DM_CRYPT`. [Kconfig](/home/sasha/linux-
+  cve/drivers/md/Kconfig:294) · [Build rule](/home/sasha/linux-
+  cve/drivers/md/Makefile:57)
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  local DM file-history entries include November 2026 fixes in snapshot,
+  bufio, writecache, integrity, and dm-crypt. The decoder regression
+  itself dates to 2017.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers of the Traditional Chinese process guide,
-particularly developers choosing a toolchain or looking up kernel
-attributes. |
-| 8.2 Trigger | Reading the existing page exposes the incorrect
-guidance. There is no configuration, privilege or timing requirement to
-read it. Readership frequency is unverified. |
-| 8.3 Severity | **LOW**. The demonstrated failure is misleading
-developer guidance. No failed build, crash, corruption or security
-impact was reported for this translation. |
-| 8.4 Trade-off | The benefit is accurate, release-specific build
-guidance. Runtime regression risk is negligible because the diff changes
-one document. The observed downside is cosmetic and has a verified one-
-space remedy. |
+- **8.1 Record:** Affected users are administrators or boot
+  configurations supplying raw hexadecimal keys to dm-crypt. The driver
+  documents raw hexadecimal and kernel-keyring forms separately. [Key
+  format and configuration example](/home/sasha/linux-
+  cve/Documentation/admin-guide/device-mapper/dm-crypt.rst:51)
+- **8.2 Record:** The trigger is deterministic: an odd-length raw string
+  has a valid hexadecimal prefix whose decoded length the configured
+  cipher accepts. Both table construction and suspended key replacement
+  can reach it. The ioctl capability check rules out direct invocation
+  by an unprivileged user. Field frequency is unknown.
+- **8.3 Record:** **MEDIUM severity.** The verified failure is silent
+  acceptance of malformed encryption configuration. Two input strings
+  differing only in the discarded final character install identical key
+  bytes. The evidence establishes neither a crash nor a confidentiality
+  breach.
+- **8.4 Record:** **Moderate benefit, low regression risk.** Stable
+  users gain an immediate error when they supply an incomplete key byte.
+  An existing malformed table can fail on reload or at boot. If its
+  final character was the discarded one, removing that character
+  preserves the exact bytes previously used. Correctly encoded keys
+  follow the existing path.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** three verifiable factual corrections,
-an exact local preimage, matching English baseline, maintainer review
-and successful rendering. **Against:** low severity, a literal markup
-blemish, and a large hunk for stable. **Unverified:** readership and any
-actual failed build attributable to the old text. Neither is needed to
-establish the documentation error. |
-| 9.2 Stable criteria | The six results appear below. |
-| 9.3 Exception | The requested documentation-fix exception applies. The
-compiler-support statement and attribute spelling give this patch value
-beyond terminology preferences. |
-| 9.4 Decision basis | The corrected guidance describes v7.3.6
-accurately and can be taken independently. That benefit outweighs the
-presentation defect and the hunk-size overrun for this single
-documentation page. |
+- **9.1 Record:** Evidence for backporting is the confirmed local
+  regression, silent key truncation on two administrative paths, clean
+  application, and focused tests. The substantive downside is
+  compatibility with malformed configurations. Field prevalence and
+  full-kernel runtime behavior were not independently measured.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6)
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Correct and tested | **PASS** | The technical claims match local
-sources. The author reported a documentation build, and the focused
-local build passed. The `gcc` rendering caveat is cosmetic. |
-| 2. Real user-facing bug | **PASS** | The translation explicitly tells
-readers third-party patches are needed for Clang. The local build guide
-documents `make LLVM=1`. [LLVM instructions](/home/sasha/linux-
-cve/Documentation/kbuild/llvm.rst:29) |
-| 3. Important runtime or security issue | **FAIL** | Severity is low
-and confined to documentation. |
-| 4. Small and contained | **FAIL** on the literal size limit | Scope is
-one page, but the default unified hunk has 114 lines including context:
-43 added, 55 removed and 16 context. The local rule specifies 100
-including context. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 5. No new feature or API | **PASS** | Rust support and `CONFIG_RUST`
-already exist in this tree. [Kconfig](/home/sasha/linux-
-cve/init/Kconfig:2257) |
-| 6. Applies to the local tree | **PASS** | Exact preimage match and
-successful `git apply --check`. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The guard enforces two hex
+  characters per byte. Isolated tests passed with `CONFIG_KEYS` enabled
+  and disabled. |
+  | Fixes a real user-visible bug | PASS | A malformed raw key can
+  otherwise be accepted when the cipher accepts its decoded prefix. |
+  | Important issue | PASS | Silently discarding part of supplied
+  encryption key material is a substantive configuration error. |
+  | Small and contained | PASS | Three added lines in one function,
+  including the blank line. |
+  | No new feature or API | PASS | Restores the former input constraint
+  through the existing `-EINVAL` path. |
+  | Applies to this tree | PASS | The unmodified upstream diff passed
+  the apply check against v7.3.6. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  runtime correctness fix.
+- **9.4 Record:** Recommend the standalone commit for the checked-out
+  tree. The verified benefit outweighs the bounded compatibility cost.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Checks performed and results |
 |---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` confirmed the hash, author, full body, two cited commits and four
-trailers. |
-| 2 | Inspected `git show --numstat`, the full hunk, and the local
-English page, Makefile, Kconfig, Rust source and attribute header. `git
-diff --check` passed. Compared all 11 citation definitions and URLs and
-inspected their HTML targets. Before-and-after focused Sphinx builds
-passed. A kernel-configured focused build reproduced the visible
-backticks, and a separately rendered one-space edit corrected them. The
-initial kernel-configured attempt required retrying with the temporary
-source under a directory named `Documentation`. |
-| 3 | Blamed both language pages, inspected the introducing and follow-
-up commits, bracketed the translation’s introduction with release
-ancestry checks, ran path-limited file and author histories, checked
-`MAINTAINERS`, and verified both body references with `git merge-base
---is-ancestor`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, read the archived thread and
-retrieved the patch-specific v1 review with `lei`. Direct web fetch
-failed, one broader archive query returned HTTP 503, and the initial
-revision lookup timed out. The narrower archive queries and retried `b4
--a` completed. The stable subject searches returned zero results. |
-| 5 | With no semcode tool available, searched the documentation
-indexes, old labels, new citation names and sibling translations.
-Inspected the actual LLVM label, Rust guide, and generated link
-destinations. |
-| 6 | Checked `git describe HEAD`, Makefile version fields, committed
-and working-tree blob IDs, English baseline blob identity, local file
-history and forward patch application. The reviewed working-tree file
-was unchanged. |
-| 7 | Checked the last 20 translation-subsystem history entries and the
-complete local history of the affected page to distinguish subsystem
-activity from page-specific churn. |
-| 8 | Traced the documentation navigation path and checked the full
-changed-file inventory. These establish who encounters the text and
-bound the impact to documentation. Reader counts and downstream build
-failures remain unverified. |
-| 9 | Read the checkout’s stable rules and counted the unified hunk
-including context. Assessed the size overrun explicitly alongside the
-requested documentation exception. |
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. A path-limited subject search located `ba56ca86f925` on
+`origin/master`. Read its full message and trailers and matched both
+supplied diff blob IDs. The matching project directory had no `memory/`
+index. |
+| 2 | Read `git show --numstat`, the full hunk, both local size helpers,
+and the decoder loop. Compared `HEAD` with the candidate’s parent to
+identify the nearby wipe and type differences. |
+| 3 | Blamed the size and decode lines, inspected `e944e03e336f` and
+`624c30d967ac`, and checked ancestry against v4.11, v4.12-rc1, v4.12,
+and `HEAD`. Reviewed path-limited file, function, and author history and
+the DM maintainer entry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
+messages from the downloaded mbox. The installed `b4` rejected combined
+output modes, so I ran them separately. Some web fetches failed,
+including HTTP 403 responses. Direct archive requests and the mbox
+recovered the submission, replies, author search, symptom search, and
+stable-list search results. [Review thread](https://lore.kernel.org/dm-
+devel/20260813081335.40282-3-thorsten.blum@linux.dev/) |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads
+established the direct callers, ioctl and early-boot dispatch,
+capability requirement, key installation, resume check, and sibling
+validation patterns. |
+| 6 | Verified the relevant working files against `HEAD`, inspected
+recent local history and possible alternative fixes, ran the clean-apply
+check, and applied the diff in a temporary directory. The checkout’s
+driver file remained identical to `HEAD`. |
+| 7 | Read Kconfig, Makefile, and `MAINTAINERS`. Inspected the last 20
+path-limited DM changes and their recent dates. |
+| 8 | Compiled the patched local parser and local hex decoder in an
+isolated harness. **128 raw lengths and five special cases passed in
+each `CONFIG_KEYS` configuration.** Checks covered decoded bytes, odd-
+length rejection before key-buffer modification, valid-key state, input
+wiping, the hyphen marker, invalid hex, and keyring routing. Kernel
+services and cipher installation were stubbed. A live encrypted-device
+test and field incidence remain unverified. |
+| 9 | Read the checkout’s stable rules, verified the candidate is in
+`origin/master`, and weighed the confirmed behavior, test scope,
+applicability, and malformed-configuration compatibility cost. |
 
 **YES**
 
- .../zh_TW/process/programming-language.rst    | 98 ++++++++-----------
- 1 file changed, 43 insertions(+), 55 deletions(-)
+ drivers/md/dm-crypt.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/translations/zh_TW/process/programming-language.rst b/Documentation/translations/zh_TW/process/programming-language.rst
-index d2c64a5599e83..a5466047b90c1 100644
---- a/Documentation/translations/zh_TW/process/programming-language.rst
-+++ b/Documentation/translations/zh_TW/process/programming-language.rst
-@@ -5,71 +5,59 @@
- :Original: :ref:`Documentation/process/programming-language.rst <programming_language>`
- :Translator: Alex Shi <alex.shi@linux.alibaba.com>
-              Hu Haowen <2023002089@link.tyut.edu.cn>
-+             Chen-Yu Yeh <chenyou910331@gmail.com>
+diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+index df1a4d0cda6bc..97d45e15cefb6 100644
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -2615,6 +2615,9 @@ static int crypt_set_key(struct crypt_config *cc, char *key)
+ 	kfree_sensitive(cc->key_string);
+ 	cc->key_string = NULL;
  
- .. _tw_programming_language:
- 
--程序設計語言
--============
-+程式語言
-+========
- 
--內核是用C語言 :ref:`c-language <tw_c-language>` 編寫的。更準確地說，內核通常是用 :ref:`gcc <tw_gcc>`
--在 ``-std=gnu11`` :ref:`gcc-c-dialect-options <tw_gcc-c-dialect-options>` 下編譯的：ISO C11的 GNU 方言
-+Linux核心是用C程式語言 [zh_tw_c-language]_ 編寫的。更準確地說，核心通常使
-+用``gcc`` [zh_tw_gcc]_ 編譯，並且使用 ``-std=gnu11``
-+[zh_tw_gcc-c-dialect-options]_：這是 ISO C11 的 GNU 方言。``clang``
-+[zh_tw_clang]_ 也得到了支援，詳見文件：
-+:ref:`使用 Clang/LLVM 建置 Linux <kbuild_llvm>`。
- 
--這種方言包含對語言 :ref:`gnu-extensions <tw_gnu-extensions>` 的許多擴展，當然，它們許多都在內核中使用。
--
--對於一些體系結構，有一些使用 :ref:`clang <tw_clang>` 和 :ref:`icc <tw_icc>` 編譯內核
--的支持，儘管在編寫此文檔時還沒有完成，仍需要第三方補丁。
-+這種方言包含對C語言的許多擴展 [zh_tw_gnu-extensions]_，當然，它們許多都在核心
-+中使用。
- 
- 屬性
- ----
- 
--在整個內核中使用的一個常見擴展是屬性（attributes） :ref:`gcc-attribute-syntax <tw_gcc-attribute-syntax>`
--屬性允許將實現定義的語義引入語言實體（如變量、函數或類型），而無需對語言進行
--重大的語法更改（例如添加新關鍵字） :ref:`n2049 <tw_n2049>`
--
--在某些情況下，屬性是可選的（即不支持這些屬性的編譯器仍然應該生成正確的代碼，
--即使其速度較慢或執行的編譯時檢查/診斷次數不夠）
--
--內核定義了僞關鍵字（例如， ``pure`` ），而不是直接使用GNU屬性語法（例如,
--``__attribute__((__pure__))`` ），以檢測可以使用哪些關鍵字和/或縮短代碼, 具體
--請參閱 ``include/linux/compiler_attributes.h``
--
--.. _tw_c-language:
--
--c-language
--   http://www.open-std.org/jtc1/sc22/wg14/www/standards
--
--.. _tw_gcc:
--
--gcc
--   https://gcc.gnu.org
--
--.. _tw_clang:
--
--clang
--   https://clang.llvm.org
-+在整個核心中使用的一個常見擴展是屬性（attributes）
-+[zh_tw_gcc-attribute-syntax]_。屬性允許將實作定義的語義引入語言實體（如變
-+數、函式或型別），而無需對語言進行重大的語法更改（例如添加新關鍵字）
-+[zh_tw_n2049]_。
- 
--.. _tw_icc:
-+在某些情況下，屬性是可選的（即不支援這些屬性的編譯器仍然應該產生正確的程式碼，
-+即使其速度較慢或執行的編譯時檢查/診斷次數不夠）。
- 
--icc
--   https://software.intel.com/en-us/c-compilers
-+核心定義了偽關鍵字（例如， ``__pure`` ），而不是直接使用GNU屬性語法（例如,
-+``__attribute__((__pure__))`` ），以檢測可以使用哪些關鍵字和/或縮短程式碼，
-+具體請參閱 ``include/linux/compiler_attributes.h``
- 
--.. _tw_gcc-c-dialect-options:
--
--c-dialect-options
--   https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
--
--.. _tw_gnu-extensions:
--
--gnu-extensions
--   https://gcc.gnu.org/onlinedocs/gcc/C-Extensions.html
--
--.. _tw_gcc-attribute-syntax:
--
--gcc-attribute-syntax
--   https://gcc.gnu.org/onlinedocs/gcc/Attribute-Syntax.html
--
--.. _tw_n2049:
--
--n2049
--   http://www.open-std.org/jtc1/sc22/wg14/www/docs/n2049.pdf
-+Rust
-+----
- 
-+核心支援 Rust 程式語言 [zh_tw_rust-language]_，並可以透過設定選項
-+``CONFIG_RUST`` 來啟用。Rust 程式碼使用 ``rustc`` [zh_tw_rustc]_ 編譯器在
-+``--edition=2021`` [zh_tw_rust-editions]_ 選項下進行編譯。版本（Editions）是
-+一種在語言中引入非後向相容的小型變更的方式。
++	if (cc->key_size && key_string_len != cc->key_size * 2)
++		goto out;
 +
-+除此之外，核心中還使用了一些不穩定的特性 [zh_tw_rust-unstable-features]_。
-+這些不穩定的特性將來可能會發生變化，因此，一個重要的目標是達到僅使用穩定特性
-+的程度。
-+
-+具體請參閱 Documentation/rust/index.rst
-+
-+.. [zh_tw_c-language] http://www.open-std.org/jtc1/sc22/wg14/www/standards
-+.. [zh_tw_gcc] https://gcc.gnu.org
-+.. [zh_tw_clang] https://clang.llvm.org
-+.. [zh_tw_gcc-c-dialect-options] https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
-+.. [zh_tw_gnu-extensions] https://gcc.gnu.org/onlinedocs/gcc/C-Extensions.html
-+.. [zh_tw_gcc-attribute-syntax] https://gcc.gnu.org/onlinedocs/gcc/Attribute-Syntax.html
-+.. [zh_tw_n2049] http://www.open-std.org/jtc1/sc22/wg14/www/docs/n2049.pdf
-+.. [zh_tw_rust-language] https://www.rust-lang.org
-+.. [zh_tw_rustc] https://doc.rust-lang.org/rustc/
-+.. [zh_tw_rust-editions] https://doc.rust-lang.org/edition-guide/editions/
-+.. [zh_tw_rust-unstable-features] https://github.com/Rust-for-Linux/linux/issues/2
+ 	/* Decode key from its hex representation. */
+ 	if (cc->key_size && hex2bin(cc->key, key, cc->key_size) < 0)
+ 		goto out;
 -- 
 2.53.0
 
