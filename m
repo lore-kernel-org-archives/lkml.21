@@ -1,120 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867681;
-	b=Lc0Yzg4PFqxDRK/v55GGYAG6fSYrIBm6xEzcfcOW9hXYfHjZBKkupsbLeFSqBQqPMB5E
-	 qFdO0lFaq+4dOW1J0gOGWdji/J8t3csCJ98+t0MycObTt0j1xqpUAXv2bHyw4EO7FWX5C
-	 O3HIq5xLTn8ixpQzJ29fZH44956fiRBhKTXbMtZdu/2vP987IIPdRd69Pfc7/Sv/XI0GU
-	 7HnRkJ4ysB4+6TL617Uq3GxezuL9wzW+T+oI1CrLfDCsLp9eBSilmbDg42764gspkI5T+
-	 qU2MPgfgGhbHBoI2z4ugss6Zzp0UPi3GWwmPO1af+PMl9COYVnnY+y93eyMrO/6Z9fQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867681;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CDFzWz8jimS0KQ+zKLdZyJvSUbzYMA/shmWBbSDkj5g=;
-	b=a1X+XXlJw5TqlyzmbuzHhr/NsliZTk7PAFH+sKJmu/GJ/WiWYr40cNuQuvoUdpjl3R6F
-	 +O6Fv/I5oVOF+7zOIME+QHwuSTgcP869P7LXHHRTAMCtT5wSJpiEZyPkMip60tM5eNJET
-	 MjjxXeMeRrPbvQSkd35zzZtH4ItFmPrTOyhTOYI9/pOIMELeWNMywxCbgznwe3dxotXwl
-	 zU8MqT8k+NY7QgfjLuIUZVLQpxGTmOIPS73bepZksurUrKMOGhmeJqr6dabyKlhbxNiQv
-	 jaXAVnZ0ZSPPqRWMFed5rFzKGP7gDRNmD1qDJO9Nao5N9Qb2V0VqQAEiH6ml5hd+mEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HCVaCXvS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=St30JzuK;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797867744;
+	b=Uuk9tPF8bkQq9y0yQF1x2uIBMu5v9V9xjdrnh69JpGysezxtQqFfcvA4hxMjGJqWfPY2
+	 i34qx3TH8utZJUsnx/ZgrYCf9ZTeVd7tZTYdZYol5FR7BfyFAusV2HGdYfAzGoPxbvFUs
+	 cLAjAhZlBA1wTnxH2lDRi4ok7vqV4ZZSKwPP69Gx7Io85fiIEgawe8JLAJEhy9Acmz1kV
+	 qSeDxhtw3v3TWM0gNZWFqLvcrv4Zp5BAWgsTGfo5QBIEcNQ3NmRu2LNkDUAhmOmC4zFfl
+	 K9fMrMdTfvS04joWrP4ybKHZnwrv/f7QVmwP6MC/HVUMm4wJ/ku1DXxKGbDjpMmsVDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867744;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ny/O8zM8s9dVFXxRKMXpp/0D+wUQXeiD6Sh8zdB62bo=;
+	b=2XtIR0IMXC6HgGnomNN6zVo3rUhqY5gYFPObMLUW+A3AMdFvt017Zco2qD0sWCN9hSVJ
+	 rcoOUt3fbjUIhsfWwDbdufJ7rATQVCgEoxzBgfxo+r9JNjw3/6by3rdrtPUpGm7gDOmia
+	 NXz9NHbPvud80Q6HiYD9b+3vGpart5WtB0e2K9ADnFbvRrgE3QuHQ8H1qFGrg8AEfAqCB
+	 9RLV6yzu4dRp77A4VordbEIXW34uY1ntHbP1+qky+Z24K6jDWj7BE34tSp60Bq/TymXrm
+	 L0XUv3pK4FqKFuwPHThsMbwNhVq8fEmT88D38MzB2g4bVrZelqPe88LVuZZWuW/o+Lg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gxVR+6Cv;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=CRTjqqMW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD731606A688
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:41:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD731606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A618F606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A618F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HCVaCXvS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=St30JzuK
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQDkJ1816491
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:41:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=CDFzWz8jimS0KQ+zKLdZyJvS
-	UbzYMA/shmWBbSDkj5g=; b=HCVaCXvSKv6HiWrtzGc0BoSjoxRqK72XsbtiUw53
-	3W63TUFpEf7DqUYuxncmSGidQBbLwD8OTE7844M+Pw9eiL7rWpaVXEXjxZta58Xn
-	hWCHGrCVL0Y3dXpZf/sVgdY3QrwcKBT5+Dk+EPJA51dD8O9ZQ1D4MRBrk61cBMgK
-	yTGyYp2fbPnNW11RTX+51aO+JWBaER60XtfVCDJCsw6pRQkcV5XMLXExzvzRgm+D
-	XX4GyrW9/wqixKjxtIboAdROZVFUsqrNjtjFL/c5NR2DvIIPzwwC5LGsgVWM7jdA
-	6Akr7Bc1nH47wliwG9RIFDaf4m99OFS8aJGByqRMVs1GKg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq63pg6y9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:41:19 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-95370f75f10so249501385a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:41:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gxVR+6Cv;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=CRTjqqMW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797867742;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ny/O8zM8s9dVFXxRKMXpp/0D+wUQXeiD6Sh8zdB62bo=;
+	b=gxVR+6CvlFqIphnA2k4/2b/Ebvygos6yx6aYwraQrvfUXNS9iZSlvQ5C6nQUavQrJANSFF
+	P/MAlFsK17f2pQUp/mYrT3q4nmZw4NbUyYKYsQ2IL8aj24RexxxgrbFk+IVw4nOv0mY97n
+	xWvk9nuCFAclAU1s9RFExw5zo5qRaAQ=
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com
+ [209.85.221.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-483-3BZ_xWTsO7KUEjoeBfnDNQ-1; Mon, 21 Dec 2026 15:42:19 +0000
+X-MC-Unique: 3BZ_xWTsO7KUEjoeBfnDNQ-1
+X-Mimecast-MFC-AGG-ID: 3BZ_xWTsO7KUEjoeBfnDNQ_1797867738
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5e93fab204bso4892205e0c.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:42:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797867738; cv=none;
+        d=google.com; s=arc-20260327;
+        b=odQkQrfiIU40fOZ7sDmEsaShVaGUx64WVk0ADk8aBsl5/eX5MclU6ifvfqn4QHWsUE
+         s/4AAR4TqFkFUBWfmrfVRYblZ9SARaOMcO6TAQp8uPXK1Pm7pa4Y0b4Wj10bFwJUcQVf
+         kv7uYx07Piuynx+TP3YklwvSlLeqXO3U2VRvtEBvkYSLUJrsZCZzBxHxRJtpM9S+0SAA
+         UZbpSsPsFHtoelUtv33VlerOM0C5yPGq2KVhlJhHm6jO4cwI8X6xTFzIA6e6HvRkCIDG
+         eMNyUvKnfKVH1tOXVOXDAJBX0XJB9Z3hg0e7E/ndakBuZKRg0pPsZt5DfoS6Kjd4BH0z
+         QO5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ny/O8zM8s9dVFXxRKMXpp/0D+wUQXeiD6Sh8zdB62bo=;
+        fh=BiKGuR2wS+WpJVGOeVFK89N8QG8XT99koo8dg3WJ5wQ=;
+        b=R6Me6jbbvhLJ1jjfIMGZGEw8uXPSqdfO5/YnTwhdSvLC4pILowI1iOYaTaESd0JYuN
+         pPAawlI/nK1v6HiG4Cjg6vyWILtKns3ryPKqMoR2ZnZ7FyV9xfHZa2VUTjWYVIwR0rvg
+         svzsy81L0mhxRhydcYLa5ysjGRLm5X7u9LCLeq2AmnuqsQX+AmEvA5ltQCe8DJfsEUDB
+         5f1z2RYIEEckftOBXAO8tsu77crCZizmOto3aNFZePwP6rQujifNZjnMizU4sf/is/TV
+         cYPfiCX92NmhbkOFKNUu2tOVzgmIrtPs+l5BTrojEtpx5V3+pNTHY9xzjkFpRu0K6/q1
+         Dcsw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797867678; x=1798472478; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=redhat.com; s=google; t=1797867738; x=1798472538; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CDFzWz8jimS0KQ+zKLdZyJvSUbzYMA/shmWBbSDkj5g=;
-        b=St30JzuKDWGbTTeLd2ATrxJ+71ptrzD77alZ9ipvxR99nSNMHnBiao1f+y2+CxknYb
-         81zH2IeGFPXsZ7q7fc/ugGkJECcgwS/M9PDn5GVOxnmZKi7sJkwtezt++MA2OhouGPAl
-         4eIa6Mq3C4Yy7yhOYE6ZefBRWkCDtSHRzBqQkWggvawBeaWhxIotrgugVmNn+Kf8FQa1
-         6RXLlpnTbFkfuQs+HargINHcILklgz8nzssBA7bMz3+fjXy4PRSifC92TnCnpdWpWUEp
-         m9wSiccmEJ21gXmrw5KLZ9bCTj/1nEAS7HHbYLTm/OaeuCnLFdpkH21cqhUGw3xm5QYH
-         gPPw==
+        bh=Ny/O8zM8s9dVFXxRKMXpp/0D+wUQXeiD6Sh8zdB62bo=;
+        b=CRTjqqMW9Ju1is+wFhASC+c+l35WpTjsdO95wdz8X8zaTIxW2EkSoIcSedRAherFPZ
+         vz0DLEleRoQaKdmge7VqNxksfShz73kbZmAZW88DXAOBCfKyujiG/NiUEJ2pqMyxcuj3
+         z/rOD85dSaYiBpq3hS38VTvoWWaxLq01mkpxIEB7wvKrzgHZ4sGqZsbkhPBZVYkt3B0g
+         EZ+7jmih2OiFDax3ZZjbk8AoTN20IbGj2gA6oMOfDxfji/ySPLZGe1JFJv2KZ+KI8fMx
+         fZQFN/W0/KWft5wP3eg25Cltzo0UhNBP8VGOlxkq5D2LMT2662g+YTPhtKUzqFIyjhBn
+         YAeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797867678; x=1798472478;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797867738; x=1798472538;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CDFzWz8jimS0KQ+zKLdZyJvSUbzYMA/shmWBbSDkj5g=;
-        b=WTBk9w6ShLE6lZS0mpBdfanHNMaNSy29r7ijP2EfjuZiKqpZlHnAPI1Jy9JSMcMk7w
-         ii9diPljuVl6s9S357XiuYrwoS65tTgwDuwW1cBBJxbGcCAqJhtVYPd0zxLMoIqm7FQ0
-         KS2tk01ryaGzTFKldtt+zx4Ai55/d8rrBHhysl1e8vtn+96toShWCtLMu0NY8DSARqBS
-         z4702SSrS4VndHCRq/n2sw2wHVD5NgZ+MKoIkk4pIuV4v5/XAr1bgqgaxcgNm/k0nmB1
-         oYAVnMiHntJbfbgg2n8co3+zsfsztcHRjke2MfxEqUMEYVig0Bah4paWSOIWu1ttQxKX
-         Dk8A==
-X-Forwarded-Encrypted: i=1; AL+hErFWQMVfJwi1mYBR6vBM/O6vbTp4RHR4loAmuS4Cc2CHSnT42viMFy0uS5IuDuvyaqlJzEwUKQmvLAiDM9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEa80UU9YBsgs23zYZ3wLBrEkX/KyiBu5LvPFbVvAL+K5EweQjD
-	guGg0QEeIYySV4aY9dghUEEcQqwFjvS55PVPGZSnsQ52tfu20+a8JYUpn2tgDeNRJZBBih3ziEK
-	794KCgFu8BCFzbOrdAmaWb4Kq24MMxe1ZVtUk5jTaWoJxX8GX4ChjdOD2g4TFly1FKQ8=
-X-Gm-Gg: AZFdTZeAUuHTwCyQE4CntDp6nWjElbKNjWfHBV2ka+6wNfnyRd3gdhwkh98+W/mrG4b
-	OfHQljh6ZzZITFkdsAhYkjuUug5p38iXcfo++9vH+Np9U/fVDJlF2awhpiamls51DrC7GRnMdsY
-	nnELZZGzP3TkTQ5wOS9FtNnBBpUuLZZk50rVZuHjd1KOUY9a7X7GUdw7Qta1Ln+xrmE/ew/KiMA
-	NrTESUgcAaZAWEfuyokBfcctNBjSfBbky0toQbTuFA4FS0LDAG13jc7slJVFR5BHc+id0KP2Ycj
-	0fnf1NsBPgllJg+SLclkSrM8ovHOvCficDoEhzZNB3zhzh69az+uY6bZIvfKJiWmgf+q8s+1NPg
-	Yq7pOXlRklUt2Dhi/TH/Irsl0FpltOQGacju5E6rFD2d6gp7+qabVYqRFagffz1up8R/C/f9DCs
-	Qcs2DHNVdmvlwArjw3rznjzlpVJdVkJWMQdDs2riU0mVxX6VqRGn48Rev1LfZ0djRLR4FDN0Oo
-X-Received: by 2002:a05:620a:28ce:b0:94c:9193:af3d with SMTP id af79cd13be357-951dd0dc35amr1452421785a.36.1797867677950;
-        Mon, 21 Dec 2026 07:41:17 -0800 (PST)
-X-Received: by 2002:a05:620a:28ce:b0:94c:9193:af3d with SMTP id af79cd13be357-951dd0dc35amr1452413585a.36.1797867677335;
-        Mon, 21 Dec 2026 07:41:17 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a85bsm1489520e87.72.2026.12.21.07.41.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:41:16 -0800 (PST)
-Date: Mon, 21 Dec 2026 17:41:13 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-        Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-        Peter Huewe <peterhuewe@gmx.de>, Jarkko Sakkinen <jarkko@kernel.org>,
-        Jason Gunthorpe <jgg@ziepe.ca>, linux-arm-msm@vger.kernel.org,
-        op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org,
-        linux-integrity@vger.kernel.org,
-        Sumit Garg <sumit.garg@oss.qualcomm.com>
-Subject: Re: [PATCH v6 0/3] Add TPM support via Qualcomm TEE TPM TA
-Message-ID: <hf4dtpauttlxyeilhn462nwe3k5mkefuztzgqkkwd4z3auyzae@7e7xbvsjk5ah>
-References: <20261221-tpm_qcom_driver-v6-0-56e85a9ce48c@oss.qualcomm.com>
+        bh=Ny/O8zM8s9dVFXxRKMXpp/0D+wUQXeiD6Sh8zdB62bo=;
+        b=nd4Nin2qRw2Db7UMnUlpOrkGwuQa5fsJqapDXlTz9vfW4LQEw141F2+zl0bm366Cgo
+         4WuR75DpZ2WDjLyd9WcWVJyCWYjDXOMmdLtkuCL4JOEzF4O4OJxiVS0GcklLFAICp9t0
+         ym/g4oUQ4g9RQthfn38RAKbc2rWMAg56loOxZtTCeFeeGl99yUMsBZKhqzStqQZvCU02
+         vDjgWFFwA1WJSWnjU304KUkaRDKYrFWcgpbZRit4mga1feXht+ZRv9NSiB7i4IMTzFnO
+         wDko6XeFv+Tc/2QLi8R0p7cA5EuAO+Cw58YRKz6TGqtHZKgMz9KQhTntv7frNHtdJkmo
+         KfyQ==
+X-Forwarded-Encrypted: i=1; AL+hErE92O82cveYQcyBRB8Pc9yYBHsKKwoX2s0m3hKyd29d0aO22KoT1zTrppsdjy1ucY5AK9CuqV6E8ZgITe4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaFXRI8v4WC+nopD4EdtnBgT7X61FDsPU9gsezy8QJBTjMAl1Q
+	VN8pEoUSsQU+/YCxfR04wmbqZJdoDAVkegW+2vu0dvuFcqPCAlEDVB8Cv+yl9L5a+3KYwah7iMh
+	u8T8rU4EDinZZYa+Xr+TMFDL4vJgnD+OSO15Vj/AC0AexCnBirNvYeCIaGMHGvhypyjRM4h4G1n
+	y4UibBLejqggH8MEuZdLFbE2HXyjpHgFbeSIDGcjwO
+X-Gm-Gg: AZFdTZc4rV57VCWZbq9oxc/AUC2BsVUo7rz9zram3CfErB+STPNPl9HkrPoapvfOwvI
+	aWWyR0fRPYQGWBOR7bkCOGKQrpS3024aNM75Wh4SPGh2jlQUM+hoYtJ+wDnPhDdOExN/c6p/uBt
+	h5YLe2JioftSK0mcX6J+LyDgq3jaukIAARqvrP743XmA11dudIMfp537lmZf9Yo/XqeTI=
+X-Received: by 2002:a05:6122:c9a:b0:5f0:4e7b:1d40 with SMTP id 71dfb90a1353d-5f1d89395d2mr2600615e0c.8.1797867738238;
+        Mon, 21 Dec 2026 07:42:18 -0800 (PST)
+X-Received: by 2002:a05:6122:c9a:b0:5f0:4e7b:1d40 with SMTP id
+ 71dfb90a1353d-5f1d89395d2mr2600595e0c.8.1797867737637; Mon, 21 Dec 2026
+ 07:42:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,68 +124,430 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221-tpm_qcom_driver-v6-0-56e85a9ce48c@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=Su0Fe/O0 c=1 sm=1 tr=0 ts=6b29489f cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=QTb_0JKWY7oM6lVZCfEA:9 a=CjuIK1q_8ugA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzOCBTYWx0ZWRfX8vp90vVRhEq9
- 5ep8+5oTyK2wTJ5ePFtlFxVEjYqxzzoKF+lO9Xu8XL6ggabOTB/TRlpegGmNywMW/HLfgES8Cif
- R8mxxr6bE5wq7WpMfKrzdoJ9ykzBtEk=
-X-Proofpoint-GUID: gVz62hYmuB--K0uEmi5-8Yk8Zo7MT8bo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzOCBTYWx0ZWRfXxGve7Z8fZEH2
- zjCjk1Uuk9M8jeVd+x1m4j7UYJC3+cToBesBMnBXqLHw122VV9SE9y9MuiS1TQ2lTKCxeQRsEW7
- 19bIr662CsgKyLQ33dUFXlUHHGm4JyuPbIdYSIF3718W4eYrNIZWN7wiPbPhZrEJcW3N+x3j59e
- E/rFTbUZKKEG0UQnpTmVRbAHnlNuA75c2+aCYN613+uK8n4y3Ml2zyoVQovcx1tOSy6c+OOYmOQ
- QBWGSxAJdOWMZXl7BI++X4tAu/yJAuL1F3Py7hJvJKm1RUyenZFMrcI+3/B+d+91Kt/Cti3kNfp
- bsuopv5ns2bDWYs+GSAUuxZupOPkpswPl6NxCDuSFRq0/A/jirMICf6GqPbkDq3R0Gs69d/p1R5
- i+az9LqJKxuJEjFuRjiK6YMx1q0kDfm7SUQOErzeZkjG94aN2xIngxhYxGEDysZhAeahWAfWkWK
- hxQSKvM7nUlYPeIQDeA==
-X-Proofpoint-ORIG-GUID: gVz62hYmuB--K0uEmi5-8Yk8Zo7MT8bo
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 impostorscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210038
+References: <cover.1775065312.git.tim.c.chen@linux.intel.com>
+ <339bb2636c7306e17540268a9295a8e673b92804.1775065312.git.tim.c.chen@linux.intel.com>
+ <20260409124642.GC3126523@noisy.programming.kicks-ass.net>
+ <a2d7e7b2-5a4c-48bc-b567-61e3cbd17786@intel.com> <20260410092057.GG3126523@noisy.programming.kicks-ass.net>
+ <CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com>
+ <ayHxcSaHvbidlrj8@aerith> <ayTg3TEJpdnHFrcg@chenyu-dev> <ayjIQHlB6HMrSlrT@aerith>
+In-Reply-To: <ayjIQHlB6HMrSlrT@aerith>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Mon, 21 Dec 2026 16:42:05 +0100
+X-Gm-Features: Aa3M54pecdHmPm844LsgNM0T7K1hpY1jxPysFoWjzELcqKIUz3QVHEkYGryB1qc
+Message-ID: <CAE4VaGDeLEDkU7Mvc=kTCi3PaJ1p2UnRa-BeXjGu2LN2OprOTw@mail.gmail.com>
+Subject: Re: [Patch v4 17/22] sched/cache: Avoid cache-aware scheduling for
+ memory-heavy processes
+To: Qais Yousef <qyousef@layalina.io>
+Cc: Chen Yu <yu.c.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Madadi Vineeth Reddy <vineethr@linux.ibm.com>, Juri Lelli <juri.lelli@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Hillf Danton <hdanton@sina.com>, 
+	Joe Mario <jmario@redhat.com>, Jianyong Wu <jianyong.wu@outlook.com>, 
+	Yangyu Chen <cyy@cyyself.name>, Tingyin Duan <tingyin.duan@gmail.com>, 
+	Vern Hao <vernhao@tencent.com>, Vern Hao <haoxing990@gmail.com>, 
+	Adam Li <adamli@os.amperecomputing.com>, Aaron Lu <ziqianlu@bytedance.com>, 
+	Josh Don <joshdon@google.com>, Gavin Guo <gavinguo@igalia.com>, 
+	Libo Chen <libchen@purestorage.com>, linux-kernel@vger.kernel.org, 
+	Philip Auld <pauld@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 08:50:34PM +0530, Kuldeep Singh wrote:
-> Qualcomm platforms with a discrete TPM (dTPM) talked to it directly over
-> a non-secure SPI channel from the kernel. Arm's Base Boot Security
-> Requirements (BBSR) v1.4 require that access to go through TrustZone
-> instead, so on affected Qualcomm platforms the TPM 2.0 instance is now
-> fronted by a Trusted Application (TA) running inside Qualcomm's Trusted
-> Execution Environment (QTEE), which talks to the dTPM (or implements an
-> fTPM) on the kernel's behalf.
-> 
-> This series adds a kernel driver for that TA, built on the QCOMTEE
-> object-IPC transport (drivers/tee/qcomtee/) already used to reach other
-> QTEE services.
-> 
-> This patch series functionally depends on below(first 5 changes specially)
-> for qtee service discovery.
-> - https://lore.kernel.org/lkml/20261105-qcom_uefisecapp_migrate_qcomtee-v6-0-c7d68ce05c51@oss.qualcomm.com/
-> 
-> Tested on Glymur-crd target with tpm2-tools utility.
+Hi Qais, Chen Yu,
 
-Please mention, does it work with the standard WP firmware? Would it
-work on the COTS Glymur laptops?
+On Mon, Dec 21, 2026 at 8:17 AM Qais Yousef <qyousef@layalina.io> wrote:
+> My major concern is not specific to cache-aware. But what I'm seeing is t=
+hat
+> scheduler have a lot of embedded policies that ping-pong and without pivo=
+ting
+> to creating mechanism for users to pick their trade-offs, we'll continue =
+to
+> make our life difficult and encourage more to pivot to weird ways to get =
+things
+> done.
 
-> 
-> Validations:
-> - Get capabilities
-> - Random number generator
-> - RSA key creation, encryption and decryption.
-> 
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+From the testing side I see both halves of this. Good defaults are
+possible: with Chen Yu's recent fixes, the POWER9 stress-ng sem
+regression we reported is down to a few percent in most
+configurations [1]. The trade-off underneath stays workload specific,
+though: on that machine co-locating two threads gains about 5%, while
+two busy threads on one SMT4 core lose about 30%. The kernel can learn
+the topology, but not which tasks actually share data.
 
--- 
-With best wishes
-Dmitry
+> Note that I have seen issues where keeping tasks on the same CPU to share=
+ L1/L2
+> is beneficial - and I'd love to see cache aware work outside of NUMA syst=
+ems.
+
+We have such a case on Intel Sierra Forest (Xeon 6780E, 2 sockets).
+Each socket has 36 modules of 4 E-cores sharing a 4 MiB L2, and one
+108 MiB L3 for the whole socket. For fork-heavy processes whose
+children fault in memory shared with the parent, the L2 module is the
+boundary that matters, but cache-aware scheduling works at the LLC,
+which spans all 36 modules, so it cannot express it. stress-ng
+--mmapfork reproduces this, and containerized network functions show
+the same pattern:
+
+  children in one L2 module       561 ns per page fault
+  spread over the socket          757 ns (+35%), 6.12-based kernel
+                                 1310 ns (+134%), 5.14-based kernel
+
+stress-ng --mmapfork goes from 151 to 206 ops/s when the children
+share a module. Orchestrators hit the same boundary: kubelet's CPU
+manager is being fixed to align CPUs to L2-level cache groups [2].
+
+A mechanism where userspace tags the tasks that share data, together
+with the level at which they should stay together, covers both cases:
+the sem processes simply stay untagged, and the fork children are
+tagged at L2-module level. Chen Yu's point that many deployments need
+something that works without any configuration still stands, so I see
+the two as complementary: in-kernel heuristics as a conservative
+default, and tags for the workloads that know better. Happy to test
+such tagging on Sierra Forest and POWER9 once there is kernel plumbing
+for it.
+
+[1] https://lore.kernel.org/all/CAE4VaGBb_T+cFEcbYWvsZhK1j8Y=3DP8X1R4r7i1Ex=
+YFh8tk19Tg@mail.gmail.com/
+[2] https://github.com/kubernetes/kubernetes/pull/144253
+
+Thanks,
+Jirka
+
+On Mon, Dec 21, 2026 at 8:17=E2=80=AFAM Qais Yousef <qyousef@layalina.io> w=
+rote:
+>
+> On 12/18/26 15:29, Chen Yu wrote:
+>
+> > > (focusing on Peter's last reply here)
+> > >
+> > > So I really don't like the heuristic based approach and think that us=
+erspace
+> > > must opt-in if they care; and they can already use perf to figure out=
+ what
+> > > tasks they care about can benefit from tagging to let us know we shou=
+ld keep
+> > > them within the same LLC (or whatever cache level).
+> > >
+> >
+> > Yes, user-provided hint is useful to make good decisions, and we are wo=
+rking
+> > on that[4]. That version aims to provide a generic helpers to allow dif=
+ferent
+> > user space tool(including schedqos) to manipulate the tagging / paramet=
+ers tuning.
+> >
+> > > I got some LLM help to get me through the cookie management in schedq=
+os [1].
+> > > Paired with my proposal on generic schedqos interface [2] it should b=
+e possible
+> > > now to do something like below to write a simple config file to descr=
+ibe what
+> > > tasks within a process (or across processes) should be grouped togeth=
+er to stay
+> > > within the same LLC. I just didn't do the kernel part which needs a p=
+atch on
+> > > top of [2]; I gave some ideas in LPC talk on possible methods to desc=
+ribe this
+> > > [3].
+> > >
+> > > Tim, Chen, interested in doing the kernel plumbing to see how we can =
+delegate
+> > > the annotation (hopfully fully) to userspace and relief the kernel fr=
+om
+> > > heuristics management that will ping-pong and defer to userspace to p=
+ick their
+> > > trade-offs with clear mechanisms? Nothing prevents us from writing a =
+daemon on
+> > > top of that to auto create configs;
+> >
+> > Yes, we'd like to provide the choice for user space to decide whether t=
+o do aggregation
+> > and when to stop it, based on real-time statistics, either from the ker=
+nel (utilization,
+> > footprint) or from user space (perf). Meanwhile, the in-kernel strategy=
+ is also needed,
+> > as we gathered feedback during the past half year after cache-aware-sch=
+eduling was merged
+> > that end users might want to deploy cache-aware-scheduling without inte=
+rfering with user
+> > space. It would be ideal if everything were transparent to the tenant.
+>
+> My major concern is not specific to cache-aware. But what I'm seeing is t=
+hat
+> scheduler have a lot of embedded policies that ping-pong and without pivo=
+ting
+> to creating mechanism for users to pick their trade-offs, we'll continue =
+to
+> make our life difficult and encourage more to pivot to weird ways to get =
+things
+> done.
+>
+> What I am proposing should allow users to get the current kernel behavior=
+ since
+> it is all userspace policy. All it takes is adding something like this to=
+ the
+> config:
+>
+> {
+>         "*": {
+>                 "local_cookie": {
+>                         "qos": "SCHED_QOS_DATA_DEP",
+>                         "name": shared_mm"
+>                 }
+>                 "cookie": {
+>                         "qos": "SCHED_QOS_DATA_DEP",
+>                         "name": "shared_mm"
+>                 }
+>         }
+> }
+>
+> which I think will mimic what you've done, that is tag all tasks for the =
+same
+> process by default. What they won't get is the heuristics. But this is wh=
+ere
+> I think things get fragile. And if someone doesn't want to be lazy, they =
+need
+> to profile and identify what exactly needs to be tagged and use the same =
+infra
+> to be more intentional. Heuristics in the kernel are embedded policy and =
+end up
+> tying our hands in the long run since folks who give feedback get what th=
+ey
+> want but that doesn't mean they represent the majority - we know the majo=
+rity
+> is silent.
+>
+> I will add support as part of group control in next steps for what it is =
+worth
+> - so that tasks belonging to same cgroup can be tagged with a cookie by t=
+he
+> userspace daemon.
+>
+> >
+> > > I think it should be a simple run perf; run workload during activity =
+of interest,
+> > > and figure out which tasks are working on the same data set and can b=
+enefit from
+> > > cache awareness and tag them.
+> > >
+> >
+> > Yes, as we discussed previously, I was thinking that running perf c2c w=
+ould be an option
+> > for finding the tasks that share data. The HITM events indicate writers=
+ and readers accessing
+> > the same cache line, and thus the same data set. So we can tag the writ=
+ers and readers into
+> > the same group.
+> >
+> > Besides that, although we can run perf c2c in user space, I also found =
+that there is ongoing
+> > work to leverage perf events directly in kernel space, without user spa=
+ce involved. DAMON's
+> > access-aware monitoring [5][6] seems to develop that now. Maybe Cache-A=
+ware-Scheduling could
+> > also leverage that (I'm trying to study that part).
+>
+> In my view where this fails is that it assumes every workload running on =
+the
+> system is important. From my experience in getting this QoS out of tree i=
+n
+> Android I can tell you that majority of the tasks in the system at most g=
+iven
+> points of time are random noise and don't contribute to what perceived as
+> important operation for the user.
+>
+> I think the PMU data can be useful in kernel to deal with reality that ex=
+ists
+> on HMP system for a while where the cache is no longer the same across CP=
+Us and
+> task placement matter. So I see a role, but not for cache locality. Rathe=
+r for
+> scheduler to handle the heterogenous caching that exists on today's syste=
+ms for
+> making better task placement as it assumes tasks are CPU bound and ignore
+> memory boundedness since it grew from UP to SMP; HMP systems were seen as=
+ odd
+> but with chiplets etc this reality is more common in several industries n=
+ow.
+>
+> >
+> > > The top patch in schedqos has a hacky example using my rampup multipl=
+ier
+> > > proposal for easy testing the cookie is passed correctly. But a reali=
+stic one
+> > > might be something below (note you must define the global cookie iin
+> > > configs/global_cookies/$file.json)
+> > >
+> > >     {
+> > >             "nginx": {
+> > >                     "qos": "QOS_USER_INTERACTIVE",
+> > >                     "local_cookies": [
+> > >                             {
+> > >                                     "qos": "SCHED_QOS_DATA_DEP",
+> > >                                     "name": "nginx_workers"
+> > >                             }
+> > >                     ],
+> > >                     "cookie": {
+> > >                             "scope": "local",
+> > >                             "qos": "SCHED_QOS_DATA_DEP",
+> > >                             "name": "nginx_workers"
+> > >                     },
+> > >                     "thread_qos": {
+> > >                             "nginx-db*": {
+> > >                                     "cookie": {
+> > >                                             "scope": "global",
+> > >                                             "qos": "SCHED_QOS_DATA_DE=
+P",
+> > >                                             "name": "nginx_postgres_c=
+ache"
+> > >                                     }
+> > >                             }
+> > >                     }
+> > >             },
+> > >             "postgres": {
+> > >                     "qos": "QOS_USER_INTERACTIVE",
+> > >                     "cookie": {
+> > >                             "scope": "global",
+> > >                             "qos": "SCHED_QOS_DATA_DEP",
+> > >                             "name": "nginx_postgres_cache"
+> > >                     }
+> > >             }
+> > >     }
+> > >
+> > > Note that after `sudo make install` and `sudo schedqos restart --daem=
+on` the
+> > > new settings will apply. So you can iterate and test without having t=
+o restart
+> > > any workload. Simply update the configs and restart.
+> > >
+> > > Also note that the description supports doing something similar to wh=
+at you do
+> > > now which tag all tasks in a process with a cookie (which is what the=
+ example
+> > > above does by setting cookie in the "process" scope); but the smart w=
+ay is to
+> > > use "thread_qos" to tag specific tasks that really benefit from local=
+ity and
+> > > avoid over committing. But the description is flexible so that the po=
+licy is
+> > > left to the users reaping the benefit or the broken pieces if they di=
+d it
+> > > wrong.
+> > >
+> > > Would something like this help give the users what they need to solve=
+ their
+> > > problems? Once I have vetted this better (hopefully with your help to=
+ confirm
+> > > it works well) - I will add group support so that we can mirror cgrou=
+p and
+> > > allow custom policy based on groups which you mentioned in the past m=
+ight be
+> > > important.
+> > >
+> >
+> > I took a look at your current schedqos version at [1] and [2]. Generall=
+y, I
+> > agree that we can let schedqos group related tasks together. One questi=
+on
+> > is about the cookie mechanism. In __setscheduler_sched_qos(), the cooki=
+e is
+> > provided by user space and set per task via:
+> > WRITE_ONCE(p->sched_qos.rampup_multiplier,
+> >           (unsigned int)attr->sched_qos_value);
+> >
+> > This raises a question we have discussed for a while: is it mandatory f=
+or
+> > user space to provide a specific cookie value? For a user-provided
+> > cookie value:
+> >
+> > 1. It might not be universal in the system. Cache-Aware-Scheduling want=
+s to
+> >    make this grouping mechanism generic. For users who are OK with depl=
+oying
+> >    "binaries that are executed from the shell and directly managed by t=
+he admin,"
+> >    letting the user provide the cookie is good. However, in some produc=
+tion
+> >    environments, it is hard to force the user to deploy "admin-only bin=
+aries."
+>
+> You mean some production systems will not be able to execute a daemon lik=
+e
+> schedqos to manage these cookies? Could you rephrase I don't think I get =
+you.
+>
+> >
+> > 2. Even if the user is OK with deploying "admin-only binaries," the ker=
+nel has
+> >    to figure out which group of tasks share the same cookie. This looks=
+ like extra
+> >    sort/search/bind logic. So the issue is about how we can group tasks=
+, cookie
+> >    tagging is just one method.
+>
+> I don't understand you here either. Cookie is generic grouping and we lea=
+ve the
+> reason of the grouping to the users. The mechanism is intended to help as=
+ many
+> QoS use cases, which cache dependency is one of them.
+>
+> >
+> >    On the contrary, currently in the kernel we already have a "cookie" =
+for every
+> >    task: struct sched_cache_group. It is globally allocated dynamically=
+ at runtime,
+> >    and a task can join/leave a sched_cache_group freely. That is to say=
+, the address
+> >    of a sched_cache_group is naturally a "cookie," just like core sched=
+uling. With
+> >    this in hand, schedqos can group tasks directly, for example, by prc=
+tl() or
+> >    sched_setattr() [7]:
+> >
+> >    /* task with pid_src joins the group of task with pid_dst */
+> >    prctl(PR_SCHED_CACHE, PR_SCHED_CACHE_SHARE_FROM, pid_dst, pid_src, P=
+IDTYPE_PID);
+> >    so we don't need to deal with cookie in user space.
+> >
+> >    Is it donable in scheqos to "tag" two tasks together via their PIDs =
+without "cookie"
+> >    involved?
+>
+> I think we differ in our goals here. You're focused on fixing cache aware
+> problems only, and I am trying to come up with a methodology to address y=
+our
+> problem and other similar problems. Note that I have seen issues where ke=
+eping
+> tasks on the same CPU to share L1/L2 is beneficial - and I'd love to see =
+cache
+> aware work outside of NUMA systems. I fear there are many assumptions bei=
+ng
+> made currently on intended users and use cases. I see that it is complex =
+topic
+> and we need to iterate incrementally on it - but if we don't have these g=
+oals
+> in mind it will not grow correctly IMHO.
+>
+> We can create a global cookie that is system wide that anyone can join as
+> I gave the example of a global cookie - which are purely managed by users=
+pace
+> relieving the kernel from extra complexity. The contract (based on the
+> discussion so far) is that only a single QoS manager will be allowed to r=
+un and
+> they will own taking care of managing the cookies etc. So it is possible =
+to
+> create universal cookie for anyone to join (for cache awareness or any ot=
+her
+> QoS) and by design all tasks within a process can be made to share the co=
+okie
+> with the simple description I shared above. The difference is that the ke=
+rnel
+> only cares about being told what you want and delegates to the userspace =
+to
+> know what it is doing (ie: dictate the policy).
+>
+
+
+--=20
+-Jirka
