@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839891;
-	b=EuDqOgn5BBvfc4NjI9uf4qfqDyc5ea7bd+XjH6EZWtf1CfPG7ZmCNomux3TF8nj4uRXP
-	 on4GJf3ZoDcWlNRREdmkBNP21s6nTgaXDZZlnKxQmOK9hZR9h7yUBp29+27T5Ep3sbxPl
-	 VpRv8A/6e+XrBq1CxdI8WWS+a9JY0qrvAD46G7hT7JpZ73NLLepBd7mkC7WDPocJi9H7L
-	 MqVqZnIoslzBGjuGc0HnZ59Uy5uRXN3szVxOyS8XE5s6wSDu2f9lmv+oB7EukO+CAC2+O
-	 119H17nPtjRbdhk9779ZG5xGjhAjV8bFZpzbhfpLVekYgRDYpURx0/IbUboHPDxnUKw==
+	t=1797839954;
+	b=ZmV4OIadhBjT1GCplpPcvsmfLwq/FbkineQYZ29A9CVePNfEa6OFqSZZTHZI70Yp1X8C
+	 Mr+XoYNIWjtnqDCgQ5cWw7zjBs44O+I4HwDQd4wS7CVo1NgWACJivvLgsYAOnKRu8Q403
+	 lbUg0bnQlmCAHGy5nASmV6kt9Y8yp5ENP3gJbZH9/V764/8YqyyNdstLbYU/nN0LsuFe6
+	 WFCOAAjfwBuHDQkNk9/etQdRlddUbuFv8L66HhCmvEJMsKQd9M+9tIfEImW2HYlGHDee9
+	 KUya2LsWGuqaC7XOgwvsTKuE+nBxmnrKvdvmwoDZRtGUjvXy2fmi+2+UhEcf3UxAuNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839891;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ba81qljUfuvJTz919v86vmXzBIJ6jYMnn+bVbM+GB6Y=;
-	b=E5fZ6DasIiCYmJJSHHLn3YP+yX0AibxaPs/wfvTfgtGuaiYm9VeazW/KfNCgOz0UO0T1
-	 VMCJmCGZHf++bfe9WUMP5lh7RNswFxc7EQrTmR2hsREsFuoQpxJU6KXft5yBE0U3ADh98
-	 1TYGkxxJRBsrhBOCmAPuzsbkqWj7hMCpWCrhNbhVSukS/LfoFfgT0cqfaz3kI4bUxJOYC
-	 SuRYyz4QWXV8Asg0A/ilE1xwAN1XYFs6ls+NXgZZ0qG4LISTBWGZolsr5yWu5Hj8fBZQu
-	 /01E/ycKr2BlcakZfJSSYHpsyYcpOCbF4TYWTM33dhnNTOyiYZUG/y8ydEEIUqrC1TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839954;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7bKoQjGX7tWm8O7FYL/skpoQ4mAUZZDJJniyNumN90o=;
+	b=Z3/7JEtdhu9oVTBU/AdVEIvjMRctbX7Hb+uZRGa1s1xW7+Wy4adpZA51iaKp+8PWfx1e
+	 IxO3BanuU0z5i4XIdPzOAMiTLZSQ/180RPhbWTinAhRTBLPrLsNHh88yZGg0juCdCJAPO
+	 S8P5uPXzNHNAcG5QZynxwtXBlPyxdOC0WV7CuoHlO6ez2ObZ2C9GmKjq/n219NTSnPWPN
+	 hvOoWFRRkiPXeJi7SPpndX1toKADo9pRPzES6wmnhze+D//sXojNrraolbRrN/7b5UI/2
+	 FyXMzEb/qe5ACHIPRaTZgH0mNDxcQTr95IsowadSTBvpvKOdn0PhxP4f/A8jzdFrJdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i849BKF8;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL556bn+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9CC606A697;
-	Mon, 21 Dec 2026 07:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9CC606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9B5606A31A;
+	Mon, 21 Dec 2026 07:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i849BKF8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797839891; x=1829375891;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Ba81qljUfuvJTz919v86vmXzBIJ6jYMnn+bVbM+GB6Y=;
-  b=i849BKF8ErwVXKicvbiCh9sSos/4Wtsm7dNJsC++u0YQSgxQ/qPNb7aI
-   ffyKAI6/FanNb61qE31V4nCKdH3V17/RqB4pKDJt+PPia2LpDMoU4WRl5
-   fx/gszeSdq4jSDoabp76Ov/nPRd2AUKUhfVb7IGQ0okSWZ+HH4BYfCMzN
-   45LYJZYL8/cJDoLlw1cRXv+kxWcLrHzrzdK3SPDXiEnFltQZ3if1l7Im3
-   g6gqEF1+bEhxk+dkcdMZ7DsKsd5bM+g47BfJ5XmczKSTDqYBvjYqeXcvy
-   fNnNlRIbB4BEeGIkc7w1cAHHzaxbJdaoH/LvsbMvPYxk2HpfccDgjQYcG
-   w==;
-X-CSE-ConnectionGUID: 8dR1/zc2SaKYAszKtHjInA==
-X-CSE-MsgGUID: I88JLiWYQ0CWKX6D84CqGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6882111"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6882111"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 23:58:11 -0800
-X-CSE-ConnectionGUID: t7E/qDpWRMWnaeH7/HzU7A==
-X-CSE-MsgGUID: umF7NSSVSvyzJB7brr4b6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18557449"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 20 Dec 2026 23:58:07 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfYHU-000000000M7-2jyJ;
-	Mon, 21 Dec 2026 07:58:04 +0000
-Date: Mon, 21 Dec 2026 08:57:13 +0100
-From: kernel test robot <lkp@intel.com>
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>, seanjc@google.com,
-	pbonzini@redhat.com, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
-	joro@8bytes.org, vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com, will@kernel.org,
-	robin.murphy@arm.com
-Cc: oe-kbuild-all@lists.linux.dev, x86@kernel.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Subject: Re: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log
- overflows
-Message-ID: <20261221084717.BuFCDnXS-lkp@intel.com>
-References: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL556bn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2E91F000D9;
+	Mon, 21 Dec 2026 07:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797839953;
+	bh=7bKoQjGX7tWm8O7FYL/skpoQ4mAUZZDJJniyNumN90o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QL556bn+00UGjnujHdP4zKh8WyXVXqurGZnxwHaXQhmMU4cuiOV1M1whFJnGZhmww
+	 VTxMns+mKt9NPDfDnE7l0phvODUTJcxRS9i0E2blgDFtTCPp+P3nr4KergBpo9rPQ2
+	 i6xKg92S5qz65jqLIE87WT7f6R3MrBgkuqCm+9v8ShmzoZzs6dW27OTJZkdKeBk7kv
+	 1tMH1WOP1krHhsyGaKT96ovhmwr/HfOy21N6JaUgvQkTCHrOkIRWP0YU4P+DlnR5bF
+	 a/uUXA/cCCxSitRigfY06QRIEUVP3TaXeBqspWCDqupz00Tu3hv/J+EiQ4RYyn27kM
+	 SKbc7I4HyjbCQ==
+Date: Mon, 21 Dec 2026 08:59:10 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: NanamiKite <nanami@yosoro.hk>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Siratul Islam <siratul.islam@linux.dev>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Message-ID: <20261221-arcane-termite-of-prestige-81caa6@quoll>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+ <20261218-balcony-preachy-ce9fa28677f5@spud>
+ <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,62 +63,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
+In-Reply-To: <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
 
-Hi Guanghui,
+On Mon, Dec 21, 2026 at 12:46:44PM +0800, NanamiKite wrote:
+> Hi Conor,
+> 
+> On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
+> > > Signed-off-by: NanamiKite <nanami@yosoro.hk>
+> >
+> > Is this your name?
+> > The patch seems fine otherwise..
+> 
+> Yes, that's the name I go by for my kernel contributions.
 
-kernel test robot noticed the following build warnings:
+That was not the question. The question was about your name. We do not
+take anonyomus contributions.
 
-[auto build test WARNING on d74658b96e25068f71203c4be3d2c2c827f8b10c]
+Best regards,
+Krzysztof
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Guanghui-Feng/iommu-amd-Notify-KVM-when-the-guest-APIC-log-overflows/20261217-224343
-base:   d74658b96e25068f71203c4be3d2c2c827f8b10c
-patch link:    https://lore.kernel.org/r/20261217144344.508071-2-guanghuifeng%40linux.alibaba.com
-patch subject: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log overflows
-config: x86_64-randconfig-2300-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221084717.BuFCDnXS-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221084717.BuFCDnXS-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221084717.BuFCDnXS-lkp@intel.com/
-
-sparse warnings: (new ones prefixed by >>)
->> drivers/iommu/amd/iommu.c:1061:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   drivers/iommu/amd/iommu.c:1061:9: sparse:    void ( [noderef] __rcu * )( ... )
-   drivers/iommu/amd/iommu.c:1061:9: sparse:    void ( * )( ... )
->> drivers/iommu/amd/iommu.c:1072:20: sparse: sparse: cast removes address space '__rcu' of expression
-   drivers/iommu/amd/iommu.c:1072:20: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   drivers/iommu/amd/iommu.c:1072:20: sparse:    void ( [noderef] __rcu * )( ... )
-   drivers/iommu/amd/iommu.c:1072:20: sparse:    void ( * )( ... )
-
-vim +1061 drivers/iommu/amd/iommu.c
-
-  1058	
-  1059	void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void))
-  1060	{
-> 1061		rcu_assign_pointer(iommu_ga_log_overflow_notifier, notifier);
-  1062		if (!notifier)
-  1063			synchronize_rcu();
-  1064	}
-  1065	EXPORT_SYMBOL_GPL(amd_iommu_register_ga_log_overflow_notifier);
-  1066	
-  1067	static void iommu_notify_ga_log_overflow(void)
-  1068	{
-  1069		void (*notifier)(void);
-  1070	
-  1071		rcu_read_lock();
-> 1072		notifier = rcu_dereference(iommu_ga_log_overflow_notifier);
-  1073		if (notifier)
-  1074			notifier();
-  1075		rcu_read_unlock();
-  1076	}
-  1077	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
