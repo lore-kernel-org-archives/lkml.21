@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867585;
-	b=d1eOOtHyrrjcYBNxLoJupmYx1MKSXUvY3zpAOQD2EsO/DSHX1SN7zKgw/QAYTeVdlnpu
-	 pj2YXd3DWQ2PdZc6oMPk1wJ4icUt8pQ5qWu9L4A9QOMJduNBRthaIj9vUbKbpaqtuJDwp
-	 Nnlq9UseOMtuZxMWPW3tXXU17rRFFIDDuQop62g4tNi36U3PjRfkvvj8P5IYd5J/9WDYR
-	 Z3HrAONIrLiDAa64GfVLddzlvEuVswl+ZHtJ9jp2oK8NDs92/9/w2dzVRDYsFtrT0gtFh
-	 92D7sMdhG8P80M/HqGrAh2FSFSeKG1RfVNaB939RKUPYrn6SlOVTF38gPoAimIE3LOg==
+	t=1797867602;
+	b=Kiotb2zTnmLEScMSOWL74lFyqJJZ1kwjlZc1k2paiF7GbG9Zy5q7TOpr/kIRapDDyaCl
+	 q08kozCnl1P+FLFlnekJxWmqf7Sb0EXX/kIu8ZG1L/+zR7ybsE1cpidIGomqxLnX6U6rn
+	 f8ebBwto6Ufu+thNQXnMK4IwVoOFVN45dALZS7ccXeHifykCxkwjVrhxDMXjjj3JDO7X6
+	 fW5ZbDvL55XetyRrzBPqry6dUKHx0UBZXcoylX9LyBKqOWxkHASmnlEm+Y3xv5W141/f6
+	 7kl6b/l8DkQKzfrNp0bWh+j0ybAuqvNlPfAgwze23sDSpqSxPlpk4Rv847JWJ95XmXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867585;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Oij83Scaav4aq7zfGqqiGc26dR3Gn92YmCe/r3tuRfM=;
-	b=mKipTNA+mprqSjGuBlwCLeuk+QTKhNT+9c/lX2FVrzHv2Oc7N2AMM7OBppP052HdoOBh
-	 S6FaAK2gfik6KYB/z79yiYN5ER4vphPGo7hNZt3xKDT41ZOSER3Kf3/pseV0w9HG8/eLb
-	 Uqn72JIksFcaZlasp/mXEC03n0z/dt5ZizPRJIUqpptjauos/qFMjEEtWwyi3N86dWoOs
-	 XoTVUIlV+e5cegAoExxGjHSbaAJs45aFk27YWcEllFuGzmKx7vZTik7Obxwc5jT6uriZ0
-	 3HMQ9D7X+aUs2TQvwxWL17HUcAexOwFRcLjSTTuxUQYy5iu2xdO3zcbjk79JOoSqwuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867602;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=v9+g8CmRE2FJnyLHHTOYTs7IPLCuRnbR7CZV++9yJMk=;
+	b=fDHiigNkvGW6EySUpeS6xI63DIcq+jRcvs6PKsM3WfUTkYdGENHu8xxC5OwBdxlZ1Ctd
+	 6AQ4mNN3iKkun62kpJKTzTL9WdfzM6KuUYH9dszHbhdEpIgIIH7Sd0MTletBH61kF+F7o
+	 BS0TUSO5qcn+QJ4kClqFp/sK/mVBo8gvsEqeyBpM/PbC1pq3Y2KOFdaAsHea7VzHm/U/X
+	 sa9B1D4L4mRJknx2qrfNGiJlPDCZQ5DzMofAmgjEOuVy8hE9Fw5cHNYcKfNIDc6m3rMlP
+	 n0TFPnFKyLzeHZKWRRqXf8mJ/xACFulrM+g95bDS9Npbt35XqOLf7jQPep3fBSTIyIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcbkSux8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ESEtd42h;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7996606A31A;
-	Mon, 21 Dec 2026 15:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 516BF606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:40:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 516BF606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcbkSux8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A961F000E8;
-	Mon, 21 Dec 2026 15:39:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797867585;
-	bh=Oij83Scaav4aq7zfGqqiGc26dR3Gn92YmCe/r3tuRfM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TcbkSux8vVbgwcKa6x+znYSZ2teQKNTcYbeI6ij2NO7F5yKFXaOMs6rqSH0fjsxjI
-	 tx8HhF/Wh852o1LIsk61vsYYcGE6hcA35xj5aVNOmgCwXWrKi7ccRfieoGTBU7XHP4
-	 Hnl+jCQviYaPveNsbT6JRxGH1cFg+3qxHHVIxL9mFT5wNqTs3KSfkPfTKZXQkg99qt
-	 9H3BSVeL4k5OEv/UpuuU//Tmt+Jx8Ez0oDMMQ7aIcGVjbeU3DT0ZicT9/qFuxD7sze
-	 4wsLx8773pDWyitM7YlXdMFDmO1pw/eH/xzQYOMN7T2IbSigqPktMzJq+syFaNG8nM
-	 tOK4H2sl8OmVg==
-Message-ID: <b1aa99ea-9f6c-40a2-bdea-b841c3976567@kernel.org>
-Date: Mon, 21 Dec 2026 16:39:40 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ESEtd42h
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso3773497a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:40:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797867601; x=1798472401; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v9+g8CmRE2FJnyLHHTOYTs7IPLCuRnbR7CZV++9yJMk=;
+        b=ESEtd42hI6pE1JIkQSMerM5gtjMiNwLBnWZRHFpUoPGmjRpKFS8WIcbKND3rHzs11R
+         nhy0zkrS856DNbFeivesdKuP6XrKi2G1YKMV514dH+6ki3QrkhvsFXrOc5DamW42qbaD
+         dGUV174PWEjvy/rBhEGIH68F2/zw+aWsa+w4ZlBogzizJylkIinOZhhZdCdCnuH3hsU3
+         0n6AdfVzVEcvXJ/jFta54SWETkUF4ZH66z/sqmG68dhV5baL+uH5Kcz53xFMrURuRobj
+         qcCV73vmNKHqHUXreuKttqPHCh3jjh5TU7vdildZIMSsLTnah6skjUMkg5RpfewFlPKU
+         Qv4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797867601; x=1798472401;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v9+g8CmRE2FJnyLHHTOYTs7IPLCuRnbR7CZV++9yJMk=;
+        b=ucfZh/jpuLB1ohhYhsvxw9JZJyOcyT/NMo8peiT2cNP/9zrs9wew157uhAQgkmeY6e
+         J9ZHtm6D5eoWN2Aaj3zwTEoBi9KNAJwdslRXVP7CkMztbVkmCM8wC3U+Cm+m6R31USez
+         HQTOlchWbwP8X3pQtsXw/FRP8mPBQaAsjqib5S8aQilAze/wQc4+Ycq2K0PoHeT0oVpu
+         dT85WaGPG7AdLo5aw5sSPVpoxjVC//p1HWEQIwpQED0tSO8E2XSi9A4/XWj7jvF3/xai
+         baM6a4XxnAPvKcUk7BwPPupOIxXeeLyiw2degZg3wJv0UjxjG1jh2v+lr4cDatwhQ2RB
+         iXpA==
+X-Forwarded-Encrypted: i=1; AL+hErFQRVt25rklfZQ+IHfLOiRzvOQwR+QMP2S31FRy8Sah6BP4irQjge4gz7Jo2n2RGXBpsVASGPlioqP9V7g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXOmX2x6x1+WuQork7ae3hb64pI0fw91sgtJTsoorcQLIhCDn6
+	6YEu8u82eTxndnaC6UzrRwYzb4lO0Anh8CO1Cy3qukLkcpbThOdKkyinzJ3Ht1iYM+KF7iIxbuH
+	PtFNFxQ==
+X-Received: from pjpe19.prod.google.com ([2002:a17:90a:9a93:b0:3b9:8687:ae8b])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4c8e:b0:3b9:ba40:2815
+ with SMTP id 98e67ed59e1d1-3b9ba402881mr5867851a91.53.1797867600475; Mon, 21
+ Dec 2026 07:40:00 -0800 (PST)
+Date: Mon, 21 Dec 2026 07:39:59 -0800
+In-Reply-To: <20261220194038.58967-2-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,114 +77,118 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] dt-bindings: i2c: add support for Realtek RTL9330
- family
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
- <20261220232305.2548219-6-jonas@jonasjelonek.de>
- <20261221-swan-of-inspiring-karma-5feaa7@quoll>
- <200b1ac7-4f83-4b47-ba72-69cb586a1f3a@jonasjelonek.de>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <200b1ac7-4f83-4b47-ba72-69cb586a1f3a@jonasjelonek.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261220194038.58967-1-ndokutovich@gmail.com> <20261220194038.58967-2-ndokutovich@gmail.com>
+Message-ID: <aylITxYzkh1WgA5C@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v3 1/4] KVM: VMX: Report event vectoring error on EPT misconfig
+From: Sean Christopherson <seanjc@google.com>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, weibeu <deepakrajko14@gmail.com>, 
+	regressions@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On 21/12/2026 13:23, Jonas Jelonek wrote:
-> Hi Krzysztof,
+Please don't spam patches.  Feedback from Sashiko doesn't change the rules on
+posting frequency.
+
+On Sun, Dec 20, 2026, Nikolai Dokutovich wrote:
+> handle_ept_misconfig() treats any non-zero return from
+> vmx_check_emulate_instruction() as handled and returns 1, causing KVM to
+> re-enter the guest without clearing the pending event.  This regressed in
+> commit 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in check_emulate_instruction()"),
+> which made vmx_check_emulate_instruction() return
+> X86EMUL_UNHANDLEABLE_VECTORING when emulation is requested while the CPU
+> is delivering an event and the emulation type includes EMULTYPE_PF.  If an
+> EPT misconfig occurs on an IDT access while vectoring an exception, KVM
+> re-enters the guest with the event still pending, immediately takes the
+> same EPT misconfig exit, and loops in KVM_RUN without returning to
+> userspace.
 > 
-> On 21.12.26 11:13, Krzysztof Kozlowski wrote:
->> On Sun, Dec 20, 2026 at 11:23:04PM +0000, Jonas Jelonek wrote:
->>> +properties:
->>> +  compatible:
->>> +    oneOf:
->>> +      - items:
->>> +          - enum:
->>> +              - realtek,rtl9332-i2c
->>> +              - realtek,rtl9335-i2c
->>> +          - const: realtek,rtl9330-i2c
->>> +      - const: realtek,rtl9330-i2c
->>> +
->>> +  reg:
->>> +    description:
->>> +      The four ranges must describe the control registers, memory-address
->>> +      register and data buffer of the same hardware master.
->>> +    items:
->>> +      - description: MST_CTRL_0 register.
->>> +        $ref: '#/$defs/register-resource'
->>> +      - description: MST_CTRL_1 register.
->>> +        $ref: '#/$defs/register-resource'
->>> +      - description: Master memory-address register.
->>> +        $ref: '#/$defs/register-resource'
->>> +      - description: Master data buffer.
->>> +        $ref: '#/$defs/data-resource'
->> Individual registers are not an address space. If you pick up pieces of
->> an address space, it means it is not a separate device.
+> Do not shortcut through KVM_FAST_MMIO_BUS when
+> vmx_check_emulate_instruction() returns X86EMUL_UNHANDLEABLE_VECTORING;
+> instead fall through to kvm_mmu_page_fault().  This lets
+> handle_mmio_page_fault() resolve stale or zapped MMIO SPTEs first, while
+> an active MMIO SPTE reaches x86_emulate_instruction(), which prepares
+> KVM_INTERNAL_ERROR_DELIVERY_EV and returns 0 so KVM exits to userspace.
 > 
-> Do you suggest to just drop (and hide) this, or invent kind of a master-master
+> Fixes: 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in check_emulate_instruction()")
+> Reported-by: weibeu <deepakrajko14@gmail.com>
+> Closes: https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
+> Cc: stable@vger.kernel.org
 
-I suggest to represent the device better way, e.g. consolidate
-half-represented devices into one, but I have no clue about memory
-map/address space of RTL9330.
+This is not stable material.
 
-> node which (just for the sake of having one device in a contiguous address
-> space) wraps these otherwise independent I2C controllers? Realtek and their
-> SDK suggest there are 4 distinct controllers without shared parts like RTL930x
-> and RTL931x. I don't know how that looks like on the silicon level but for
-> whatever reason they decided to interleave these addresses of the controllers.
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  arch/x86/kvm/vmx/vmx.c | 15 +++++++++++----
+>  1 file changed, 11 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+> index af52568b551b..a6724fcbb6ee 100644
+> --- a/arch/x86/kvm/vmx/vmx.c
+> +++ b/arch/x86/kvm/vmx/vmx.c
+> @@ -6009,16 +6009,23 @@ static int handle_ept_violation(struct kvm_vcpu *vcpu)
+>  static int handle_ept_misconfig(struct kvm_vcpu *vcpu)
+>  {
+>  	gpa_t gpa;
+> +	int r;
+> +
+> +	gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
+>  
+> -	if (vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0))
+> +	r = vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0);
+> +	if (r && r != X86EMUL_UNHANDLEABLE_VECTORING)
+>  		return 1;
 
-If registers are interleaved, then likely it is just one device.
+Isn't the fix just this?
+
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 057ff24b8aa5..25f6d74f7170 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -2036,8 +2036,13 @@ static int npf_interception(struct kvm_vcpu *vcpu)
+ 	if ((error_code & PFERR_RSVD_MASK) && !is_guest_mode(vcpu)) {
+ 		const int emul_type = EMULTYPE_PF | EMULTYPE_NO_DECODE;
+
+-		if (svm_check_emulate_instruction(vcpu, emul_type, NULL, 0))
++		rc = svm_check_emulate_instruction(vcpu, emul_type, NULL, 0);
++		if (rc == X86EMUL_UNHANDLEABLE_VECTORING) {
++			kvm_prepare_event_vectoring_exit(vcpu, gpa);
++			return 0;
++		} else if (rc) {
+ 			return 1;
++		}
+
+ 		if (nrips && svm->vmcb->control.next_rip &&
+ 		    !kvm_io_bus_write(vcpu, KVM_FAST_MMIO_BUS, gpa, 0, NULL)) {
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 47608d6f015a..a9084303635f 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -6007,16 +6007,21 @@ static int handle_ept_violation(struct kvm_vcpu *vcpu)
+
+ static int handle_ept_misconfig(struct kvm_vcpu *vcpu)
+ {
+-	gpa_t gpa;
++	gpa_t gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
++	int r;
+
+-	if (vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0))
++	r = vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0);
++	if (r == X86EMUL_UNHANDLEABLE_VECTORING) {
++		kvm_prepare_event_vectoring_exit(vcpu, gpa);
++		return 0;
++	} else if (r) {
+ 		return 1;
++	}
+
+ 	/*
+ 	 * A nested guest cannot optimize MMIO vmexits, because we have an
+ 	 * nGPA here instead of the required GPA.
+ 	 */
+-	gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
+ 	if (!is_guest_mode(vcpu) &&
+ 	    !kvm_io_bus_write(vcpu, KVM_FAST_MMIO_BUS, gpa, 0, NULL)) {
+ 		trace_kvm_fast_mmio(gpa);
 
 
-Best regards,
-Krzysztof
