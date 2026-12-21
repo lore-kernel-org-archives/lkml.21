@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859035;
-	b=Jyo5tvOScs/qZj7lfks1R8yfSg8U7ZiLatvGlCD9MW9+agR4wfNkWVhwbhKerp54mx+E
-	 xPrc+xg8W4GrTsnadgPSnx4+PtcC9SJJ+3PPZeMn+/vkWDaqW08FZJm7pcm/uHYvjhZLU
-	 jU+2xqK4lMmyBMh+FaTTpz91TlfNe9Z+yT7IXhAWMjCHZmX2DvKH7gELrYp2CdtkXBXku
-	 TjXPcNySpbQvavdX8g//GZTId9NQ+YcO9rL8BEAPricJ4254CqYkHFkTIY3Wws0zoIjnb
-	 oDHcj6uFD/OVl/IOBgiUP+0UwlFl3S7uSqc4cjwjTBuQdBKObOlrw+sgM6YocwOz4sg==
+	t=1797859053;
+	b=vvwbd5mWtCYDsf4RcJfz/ZlNfo0i4hdZBWsE7PsGXkMzd3dK7eB0KgQYJwWyq2qKGQ/e
+	 OJolDY7B+cnqULd0oQhTO2Dxgn35PgT/xurBeChh+94C49tfjncQfhLfsQG0jA6pfwoBO
+	 ejdBcp5pmwNw7OIy68fU+u6AAQZEt9nv80sCMS1PhiH4psR+VtKpmAkPYw3ElDj1E0MCq
+	 2yT8NB7ODxcp47djJqHMvqK4XKAePnZK2I0ew0+N6UzsSTClRpxn97k7tjeJu9pxL+eoT
+	 2zWx9lMWfeDk9JW7ndUNvfrg4RZM74dmAvqTAPeFmP25zavEn5SclFZ89wge5+sg1/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859035;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=83AgSglSTeSyOXgXY2Zl06jA78smQtYoP2w0R9cGhq8=;
-	b=rs6wg+tnfU2JYoYsOXe5xLB8PtioQ2P4dZIe6wUfYF/iesRRvd1La3po2uHcK1Qsj0jx
-	 +/mSwghE+AvRl694YiL5DocVRWWUflJxzcsSPN9DLWCztDaGT9Y0x331msvZrCOhgccXP
-	 rYWS4eNp6MiyxRMXrc+ljdrxT7xzzk5ybRfPlWRU4l5Zrpo2Enx8bHzI8rrLi40mM5q8d
-	 LNQO2eHnpxv7n3zw13hL1l8IzdsWHVnbn1vPT0ZZStk9pL9IZRezhrr6ZSCJVOy1HEy26
-	 KFbpeZFZ6facw66kBNjSylABMW7KoJUAxDZLxrH9uJzSNAMw9bdw6ZJu3WT0w9Xi8BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859053;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ievoCddQjuTb0BxdUd7f7YmZC6/RbuozQUpA6FKTVvI=;
+	b=NCl/Qa8uHoV2mMoaaIIjAKk/AY8d/Kt2LcUuXu/w8pO+7YMSTpd/3PjqKJQU9thYceBt
+	 QLGQJ2rXwqWPDn/Sm1FDc0rjUsnyQ8jleg2fZ7jjw6TrDzKPjxOwJvVK/G/672tAj9mH4
+	 IrfcHLMuUFbj+7/e9uIEo6zrIrmGh1teEZ9N0v1GB3wQxPn2FBSLtr2SDpEUfoUm/Wg23
+	 OllnP+TCD4y+CteoQ8RCqSBXaNVgZmBRifV5WI4HbfSVzN2GBzxRbN/nxAODmN2hdWEWZ
+	 3h7e+JcFWTewM/XhioyGCAshUZJ7otREVTGanPqMD6b9i5E569wHVMTbp78yxbmnDNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="h3S+yka/";
-	arc=none smtp.remote-ip=185.70.43.16
-Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjbNuLZ1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BDE606A31A;
-	Mon, 21 Dec 2026 13:17:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BDE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FB4606A31A;
+	Mon, 21 Dec 2026 13:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h3S+yka/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797859030; x=1798118230;
-	bh=83AgSglSTeSyOXgXY2Zl06jA78smQtYoP2w0R9cGhq8=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=h3S+yka/hdEYIWybUYvEguSMmwvTOW+RMCzhT9X+Cg6RjyYljhFoHQZG1PTBPZgEo
-	 pqJbi3pEtca3VnfmFq42gxmiDLQHWFlDlc9qe8PEW7FsamOY2p77ZQrCyXw8g6qTpR
-	 q1wkt2+PoAXVIyD9XSLkzZv7aErZBhv0oIs+IwMrU+Dex6ja1Ci6+WQtyUxGApFpoZ
-	 qEhwqeAJCU9QighyYPvfCmqtfFLmOjSkUHCFyoBy2KYGEcE/Xc8uTIC05I7OR2x4OH
-	 G60UtV6JVQmjHZmUpl1h7c9XGapiR+HWKkM8j9klrYbv6byg6ljfmY/g+hqj/HPMmb
-	 70qGHvLoogU9Q==
-Date: Mon, 21 Dec 2026 13:17:05 +0000
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 0/8] arm64: mediatek: initial support for mt6768
-Message-ID: <tbRJWr9dvh9tW1p-Xw8yQrt6cvASGsmaTcC8OBuG0DsoiEMz9O0kend8jIYGRVE6EjymOHVk0brX0OthjXoIAOSQHxDziBh52eiPiDMwoYE=@protonmail.com>
-In-Reply-To: <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com> <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com> <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com> <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 10a73e70bd2630cd604ac83acfc5fc6026ac2245
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjbNuLZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3FE1F000D9;
+	Mon, 21 Dec 2026 13:17:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797859052;
+	bh=ievoCddQjuTb0BxdUd7f7YmZC6/RbuozQUpA6FKTVvI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LjbNuLZ1i2J5jq1I955Y/rzdh3r8b2EN3UZmQrkIOqLLTjoQNFwm1AU40mwheQgxY
+	 GAcGHiI9kKLygy7Gu7MFOf06pEhYc8cfsx2F2FOau237oA3ERGYO6aEe959p/6id56
+	 sLhA0M3sEn6CAyinf5mKgEWwG2LALTwWqgo2wkvAo3c93tSHOHYN4zKQwEpnk4XiLx
+	 OOH4GjqAJnXW81Svjk0bMo56pzKD5J5m8PdqnJzrrg8qct2j0YHjn4nJ289N0tbmu6
+	 nrigyNWVPZUVsuC6tUqU9UzdOv4kPtK3csbQcH8vLHMZLvLGejZzgcRAMIVicnHb96
+	 AG/dK5bYVSQfA==
+Message-ID: <sashiko-outbox-281675@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 15/21] MIPS: TXx9: fix the i8259 cascade interrupt with
+ forced threading
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-15-860f28dc63e9@bootlin.com>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-15-860f28dc63e9@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,70 +61,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 21 Dec 2026 13:17:31 +0000
 
-On Monday, December 21st, 2026 at 3:07 PM, AngeloGioacchino Del Regno <ange=
-logioacchino.delregno@collabora.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] MIPS: TXx9: i8259_irq() locks i8259A_lock with IRQs enabled
+  under PREEMPT_RT
+--
 
-> On 12/21/26 13:24, Roman Vivchar wrote:
-> > On Monday, December 21st, 2026 at 2:12 PM, AngeloGioacchino Del Regno <=
-angelogioacchino.delregno@collabora.com> wrote:
-> >
-> >> On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
-> >>> This series adds basic support for the MediaTek mt6768 SoC and Xiaomi
-> >>> Redmi Note 9 smartphone (codenamed "merlin").
-> >>>
-> >>> The mt6768 is a 64-bit SoC featuring six Cortex-A55 and two Cortex-A7=
-5
-> >>> cores, typically paired with LPDDR4X memory and found in low to mid r=
-ange
-> >>> phones.
-> >>>
-> >>> This series requires custom TF-A and U-Boot forks, because the device
-> >>> shipped with broken PSCI implementation and bootloader that pollutes =
-dtb.
-> >>> TF-A: https://github.com/mt6768-mainline/arm-trusted-firmware
-> >>> U-Boot: https://github.com/mt6768-mainline/u-boot
-> >>
-> >> Define broken?
-> >>
-> >> Is it as broken as literally all MediaTek SoCs from that era?
-> >
-> > No, mt6768 is a bit better, because we have SMP working. However,
-> > even on 6.6 vendor TF-A cpuidle would cause RCU stalls, and hotplug
-> > requires invoking SiP to properly power down the core. DVFSRC init SiP
-> > call doesn't exist on 4.14 TF-A.
-> >
-> > This said, I would prefer to not rely on stock bootloader. The older
-> > SoC (and device) the worse firmware it has.
-> >
-> >> There must be a way to get this booted with the stock bootloader... pe=
-rhaps
-> >> remove the PSCI support from the DT for now, so that you can upstream =
-it at
-> >> least with basic serial?
-> >
-> > I really don't want to go with stock bootloader because
-> > 1. it's not possible to boot without having SCP and chosen nodes
-> > 2. it needs device-specific dtbo with nonsense which shouldn't exist in
-> > upstream
-> > 3. it injects root=3D/dev/ram after boot image cmdline, so booting from
-> > eMMC without initramfs is not possible.
-> > 4. device name gets replaced with generic mediatek,MT6768
-> >
-> I see. That's really the usual brokenness.
->=20
-> I guess that you're *also* upstreaming the TF-A and U-Boot support then t=
-o the
-> respective projects?
+commit b90002ff03c45ef540036d92ab185fa9b1290cd6
+Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Not at the moment. On most retail devices Preloader can't be replaced,
-so TF-A needs some hacks and workarounds.
+MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
 
-As for U-Boot, it makes more sense to get the Linux upstream support
-first so it can eventually use OF_UPSTREAM instead of maintaining 2
-separate devicetrees.
+This commit replaces generic_handle_irq() with generic_handle_irq_safe() in
+i8259_interrupt() so that the TXx9 i8259 cascade handler can run under
+forced interrupt threading.
 
-Best regards,
-Roman
+> diff --git a/arch/mips/txx9/generic/pci.c b/arch/mips/txx9/generic/pci.c
+> index a52082878e8c3..dfe2e6358aa14 100644
+> --- a/arch/mips/txx9/generic/pci.c
+> +++ b/arch/mips/txx9/generic/pci.c
+> @@ -248,7 +248,7 @@ static irqreturn_t i8259_interrupt(int irq, void *dev=
+_id)
+>  	isairq =3D i8259_irq();
+>  	if (unlikely(isairq <=3D I8259A_IRQ_BASE))
+>  		return IRQ_NONE;
+> -	generic_handle_irq(isairq);
+> +	generic_handle_irq_safe(isairq);
+
+[Severity: High]
+Can i8259_irq() deadlock on i8259A_lock when i8259_interrupt() runs in a
+forced-threaded handler under CONFIG_PREEMPT_RT?
+
+Under CONFIG_PREEMPT_RT, irq_forced_thread_fn() runs i8259_interrupt() with
+local hardirqs enabled, before generic_handle_irq_safe() disables them.
+i8259_irq() in arch/mips/include/asm/i8259.h takes i8259A_lock with plain
+raw_spin_lock(), whereas i8259A_chip callbacks take it under irq_desc->lock.
+
+i8259_interrupt()
+  i8259_irq()
+    raw_spin_lock(&i8259A_lock)
+    <hardirq>
+      disable_irq_nosync()
+        __irq_disable()
+          disable_8259A_irq()
+            raw_spin_lock_irqsave(&i8259A_lock, ...)  <-- spins forever
+
+Because i8259A_chip sets .irq_disable directly, __irq_disable() calls
+disable_8259A_irq() immediately rather than lazily, so a preempting hardirq
+that disables an i8259 IRQ self-deadlocks the CPU.  Even without that race,
+lockdep reports an IRQ lock inversion on the first i8259 interrupt.
+
+Switching i8259_irq() to raw_spin_lock_irqsave() and
+raw_spin_unlock_irqrestore() would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rt-mips-pr=
+eempt-rt-v1-0-860f28dc63e9@bootlin.com?part=3D15
