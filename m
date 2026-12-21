@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.55
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797836616;
-	b=nMsTTPbnFheRUlAGO1c9z/hXkj8+MAej+LeUOYKkma09rfsJKhOLF3M67ObX/cuGw0In
-	 gkEVAAqo1rHdtFWSIvebPYCucv/z0ZnEUSOFVAF7lMO5CpUMn3gyCF5zjtOuc/tkuWark
-	 IvcDDO06Nxp0DHAwcuoz6TgcpE0avN2hxpX9V/3tAPR4268KfCCfrqBaRJcINXL010txb
-	 PgtwvhUuuq0VffKi8vH2Gko2Q4U2XaLcRw07TM2yYOPVucUIe5CbIZnPvWRmWEDcZjxEw
-	 FYxa5Nx6D7JzgrKZEwa6WSdmVcuvHINm16UxyYO+3NDGk9fAkHbMDzfk1FAHf+JT6ww==
+	t=1797836716;
+	b=3fD2dLHFayvBzCAGtdyNNtaPRpeVFS6ri2lk8Z4v/sbxd3GBrFQPsk2QxbvHZgm+bUB0
+	 fEmSeJZebux6to+bJ14JyZbNVE6h5lltlZ0uutxs/Og7iCk14PJMlSSSYeVlGnqbAsMMC
+	 hwa/PuwcZzhAA3s3M7NVlj44KDwvSwsCxcLdyRtI5hrouAUDu0LjYOJDEZFSFYQ2tMrdE
+	 /G856a1mYBTbQV+Rh9l6nT1v8tLy7/4dP4IU+qIX40QeHwZ35TWVdGJHudH3FBor8eWkr
+	 UOZYRrK0HwkGK1fj6Jwu8b60EqmBpSvKXgxxAxFrDV5qXXQHJzc/gXyJLNOYV7/qOKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797836616;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HufeLl9m6Ue6vjlyFNGGFwPJaQMpSuRf0PBw1KlxUOk=;
-	b=AoA8VfuX1YRLcFUWEPnQ7ddi4+xYcaWbzpQu/zhb4619WavuJNBwAMKJrLTKtFrxhKKi
-	 jifQU5SVyuB0z7zqjguQ+Hy5zcbaSCPw5W4vIXju1z0uL9uXaNK0PVfZ1Yl/cFUFKvryR
-	 0tMM9twzE6ckQJHtlUaMwovWZZc0Axx8HjJjvgCA0sCuE27bTx93km8CCrAFxw9GM07d0
-	 MvWCvtYY/bpL9rvfdCQVk9PUgg5HVCErBoY+s2MU5L3jkxZDYJ1MsSPGzoPqg9GJUI8Lk
-	 dCfBxbJ94WGoc6yNCKRKzPNM5V6aMY52dqTGkJsoZWWTfe8GLOLqh1j2FOf/RicPhjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836716;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PLBAhDtlPiXDeo0AituM74EqqbtdHp5juqYW3iDu1ko=;
+	b=YjWcz8boG+wW+zdaVVAgkW97pr2srvWRP1NZSTktLeV3d6DtSvxGp9LHizLg0cG5aa90
+	 wdDXhOG6jPae6BVadVwCzb8k5AVql0Ct/xu2YeE1w9wuwR5G8DuaWCx/fcEs66blruH0Q
+	 RfIgACt1/0PHWHoGZuGKE/59I1VBoEl5l8mDKwf4/2GEeKHXIxJk49SQXsBwq7nk6ZE4U
+	 1fwEwc873e0Ihn3BJjCe6/zIsaFk6nO8TJSPk998KqVKzjsEeNg2GyW2GTWx+S4+cIP2R
+	 6Dhor8142fNHIb0aO5VbOeBarPjEvkiQAxev6HPdKgOe6GY6z46uqL+E5NMS3xS1IsA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jznedOU1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ua+XvAeE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.55
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010055.outbound.protection.outlook.com [52.101.85.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3144260A6F69;
-	Mon, 21 Dec 2026 07:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74865606A333;
+	Mon, 21 Dec 2026 07:05:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74865606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jznedOU1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797836616;
-	b=WtJFrPWzBrFZohhNlt0slGqYy7LUBz0MW1bYeFcXq5dvAjUZiicHVpCbvpDa5WLoU4Qq
-	 mZN/SYYBFfvXcZsK3TKmmzA/nBFkD1gV51qAkxoL2SrttA1oiTTCPUwSJ4z6CE3wVnRWT
-	 iYL1bNB/Db+v+k2MYDl0Q2aAwqyVACNJ4ih2WsuQL7+B1E9gf61GnYg6AMaqhAaRMfffo
-	 aEHkpOvUJdXfBcXKflwELvcN0PfntL2sXQQJlwbaX5qi2XIXwiblk9y8/UNsKIooWMM6D
-	 RJyyDsd3IaZxHjaAzASzO3wkr0VGj47roduJLravT8Jn9P3NHHeCZ8fQaeH+HP5KoFw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797836616;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HufeLl9m6Ue6vjlyFNGGFwPJaQMpSuRf0PBw1KlxUOk=;
-	b=pCXNzaZ+Kc7VBVB1A7dB2ZbIWBc0uiYGT6KCqW9DO4jCMXbrdEUjEF7XqzU0KXYixrmk
-	 wOnldMSx6ijVxdwJBvcCy0k8+GBlUrYkT3JUiKmey3HvAIwGKXDDpEUiTwsw+XmJj95Ve
-	 r83cqSne9f244yB8zB2T7kOh6wweldqMMb5IclAztzuE4cNIXs00ngKd6NQESvZu3GDTq
-	 J+RITmYZXBnp9Qqd6Gv4I2ylRL5fbCn2uGw24oODjim/LZsBq9a7A9HG8eyq4aPfAdtvy
-	 E8wpqlBLt9GoJVsn5bcSEhXQk9U9GQG6u16u5WqigZ5gIkiyqgAVjpUBedp16MFL25Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C67241F01546;
-	Mon, 21 Dec 2026 07:03:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797836616;
-	bh=HufeLl9m6Ue6vjlyFNGGFwPJaQMpSuRf0PBw1KlxUOk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jznedOU1ucdCAl02iKPCUFYg6h4/y+kfkUKFCzvpVJfSC02Em8CfhMjGd6XD16pXk
-	 JR26q6WvZj7RWLLuU9yGxpZpdnrCVdRk5vG4SNnD8iWmgwG/32cz/BYR0PhOzqI0pX
-	 c+ZT1AQgN46JyupPSSVE6+/+7EnQVepAnU3ddxYUDXA75jR6AJPH4W6IpAFrO1qKgx
-	 2mZXlUtrFbCTxifFENLdntmhlo1s8CeS0fqSQKKrNfyqJX3Qvu0GGN3WZjQ+2QZFuH
-	 AKhNmdGUAeOnKuhXjNY8hjb/GM/+CzJ1CLl451OO5eyasay3fVCGHVcVIao+ZIPxsI
-	 UPYG/PLF4kAyQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 265C455FCD;
-	Mon, 21 Dec 2026 07:03:27 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 08:03:37 +0100
-Subject: [PATCH v11 20/20] ntfs: zero the clusters fallocate() adds before
- the runlist shows them
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ua+XvAeE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eORS/XIxw9GJGTw7kP7HLoRXo11Vrahg5eAOxBkAmu/5yUu00BkjD3SPPDxftTQAQ/VBeTtjIkK9hwRqHKx07ttPp0rc4NS3bkNFUDkjp5cXtq2VMr/fCP2vKaU8cAKBzjLhQCiRSo18KnbF2aDaZpowkORSGE8nZmSr5B2yk8hbwFRnz4hRzj4M1HlHMuNFT+p/EOcgGG7V/yWx902AG+WYJVHW6s9mwumK4olP3K9KuBybIDAfgRe5/+ZirdIgXwBwj/beVRAr771ruOiiVnIuJD6xUOAGKXYC4lKIQ11Sicffw9xsthS1Yt08fxSnz6aLoMLA895x0pzEdoyXsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PLBAhDtlPiXDeo0AituM74EqqbtdHp5juqYW3iDu1ko=;
+ b=bOKgSlLrpZ/PTdGqDC6KYoZwjnBlA+WTY0MSlXL0G1rybiWvJjTHGSk66uQMOFSRhPtgTzTHKdXfVqhH5Q7ZNzcE6KjIzmbDGtgcQ8KSrGLRcSyKhEZk6N2tqusGogYvA2y5oYXiaqB+S1p197ztq3XIfJ5fOIbeT6iIIEHXwa/agBYc7gGuLbcOoP+9WYhBB3QWJS0/X7yiP4a48VtOOQim3OWiYSuYTgmGKXwKDMJiaGUkifuUvmPYaD9hU1tsQzkhMwtjAfqyzuVtodRsefkiKxOkvvzzzpmjl7OPt5miIh9J5boIIBs4NE8W3LDY9B8xuh1GBm2gB8VO+sFEog==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PLBAhDtlPiXDeo0AituM74EqqbtdHp5juqYW3iDu1ko=;
+ b=ua+XvAeEGSc5iY5vQbNWfuHupqj2owVb24XJ/3WqVw5qS0D7NlFeyz0vpLMTyMGlav1wUDilFDAHVgOQjyY4IfO1AaPsEs1pUI9BI9DcLkx9OY4cC9GqGBPZ3PYBcE29tx8Yrk+ui/3JOoDZxx7tqyXWUhm4GBrREScYbVkPMZ4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS2PR12MB285917.namprd12.prod.outlook.com (2603:10b6:8:401::20)
+ by PH7PR12MB7380.namprd12.prod.outlook.com (2603:10b6:510:20f::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 07:05:12 +0000
+Received: from DS2PR12MB285917.namprd12.prod.outlook.com
+ ([fe80::d806:374a:b7:10d9]) by DS2PR12MB285917.namprd12.prod.outlook.com
+ ([fe80::d806:374a:b7:10d9%4]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
+ 07:05:11 +0000
+Message-ID: <434cb045-ebb1-fbe8-62b7-5a0260f5ac4a@amd.com>
+Date: Mon, 21 Dec 2026 12:35:04 +0530
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.2.0
+Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
+ IOVA page offset differs
+Content-Language: en-US
+To: Leon Romanovsky <leon@kernel.org>
+Cc: jgg@ziepe.ca, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
+ <20261220092814.GA21659@unreal>
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+In-Reply-To: <20261220092814.GA21659@unreal>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA0PR01CA0082.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:ae::12) To DS2PR12MB285917.namprd12.prod.outlook.com
+ (2603:10b6:8:401::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,115 +99,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-ntfs-delalloc-fixes-v11-20-b474fb252ff4@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3307;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=78ECYHAOHcAof0AbK7CSqO6UV9DNN8vK08x+5oeKf8I=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN85brpyQtnP0txGve3vTYHb8n3epqcVr4V2ED0zEDy
- esfrdo2dJSyMIhxMciKKbJ0/L8R4hPy7dOyOK0+mDmsTCBDGLg4BWAiuk8ZGaa9uD7p2dYSBTWL
- te8DczT2PApfrpDHE1NUeSzy2xIb9T5Ghvk3jx3wuqJWc6Dnr7xSv5GXiu6O0tczTEw5yr+t6na
- 8yQMA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
-
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-
-ntfs_attr_fallocate() fills the holes below initialized_size with
-ntfs_attr_map_cluster(). That puts the new clusters into the runlist,
-and ntfs_attr_fallocate() zeroes them on disk only afterwards. When
-ntfs_dio_zero_range() fails, fallocate() returns the error, but
-the clusters stay mapped, so reads of the former hole return what
-the clusters held before, data of deleted files.
-
-Pass zero_new to ntfs_attr_map_cluster(), as write faults do. It zeroes
-the clusters before it merges them into the runlist, and frees them when
-the zeroing fails, so the range stays a hole. The zeroing now runs under
-mrec_lock and the runlist lock, so fill a large hole in steps of at most
-16 MiB, the limit writeback uses for one mapping.
-
-Reproducer: fill the free space with a file of a marker pattern and
-delete that file, punch a hole of 896 KiB into a 1 MiB file, and make
-the device fail writes (dm-flakey) while fallocate() fills the hole.
-fallocate() fails with EIO, and then all 917504 bytes of the hole read
-as the marker with 4 KiB and 64 KiB clusters, and 506368 of them with
-512-byte clusters. With this patch the range reads as zeroes.
-
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-Cc: stable@vger.kernel.org
-Reported-by: Baolin Liu <liubaolin@kylinos.cn>
-Closes: https://lore.kernel.org/all/ac9b6f2b-9edb-42d4-9a27-d22b2b65a44b@163.com/
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/attrib.c | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 10066880300..805039339ca 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -6304,6 +6304,7 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 	s64 vcn_start, vcn_end, vcn_uninit, vcn, try_alloc_cnt;
- 	s64 lcn, alloc_cnt;
- 	s64 rl_lcn, rl_length, rl_vcn;
-+	s64 zero_max = max_t(s64, 1, ntfs_bytes_to_cluster(vol, SZ_16M));
- 	int err = 0;
- 	struct runlist_element *rl;
- 	bool balloc;
-@@ -6382,7 +6383,9 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 
- 	/*
- 	 * we have to allocate clusters for holes and delayed within initialized_size,
--	 * and zero out the clusters only for the holes.
-+	 * and zero out the clusters only for the holes.  They are zeroed
-+	 * before the runlist shows them, with the runlist locked, so a large
-+	 * hole is filled in steps.
- 	 */
- 	vcn = vcn_start;
- 	while (vcn < vcn_uninit) {
-@@ -6414,22 +6417,13 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 						NTFS_INODE_MUTEX_NORMAL);
- 				down_write(&ni->runlist.lock);
- 				err = ntfs_attr_map_cluster(ni, vcn, &lcn, &alloc_cnt,
--							    try_alloc_cnt, &balloc, false, false,
--							    false);
-+							    min(try_alloc_cnt, zero_max),
-+							    &balloc, false, false, true);
- 				up_write(&ni->runlist.lock);
- 				mutex_unlock(&base_ni->mrec_lock);
- 				if (err)
- 					goto out;
- 
--				if (balloc) {
--					err = ntfs_dio_zero_range(VFS_I(ni),
--								  lcn << vol->cluster_size_bits,
--								  alloc_cnt <<
--								  vol->cluster_size_bits);
--					if (err)
--						goto out;
--				}
--
- 				if (fatal_signal_pending(current))
- 					goto signal_out;
- 
-
--- 
-2.56.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PR12MB285917:EE_|PH7PR12MB7380:EE_
+X-MS-Office365-Filtering-Correlation-Id: c271459d-a90b-4e83-38a2-08df5f30c104
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|6133799003|5023799004|56012099006|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	7+QYN8QFyaOygGlcOkygOgrQGcMboTVtVQJ5wQOUyPQYevoQuywCfbXT5o+71fjQh9YJd2z83mCW6tb8EX9a9+6XrSW3oqTGYXIboRDm/K6V/RPxnYGtOVSQ50B9rPK8oXap8kaTd8jm49DLV2oWPvnSDqcqksMnWbpjaqv6xTU6+pmh2kVUMZOZBTWzRldklJ4K7IaITUGWLMDbh9mUIl9l3xxe0vrD1jysB3gtM7k2MuWc9vqKonU+IiVeqySBoko9D1OecTTkTRCyPuNWXLaS8TJSn5f0m9v5r+AR6E+HHFajOnUdGWN23tLX0XC5S8EuqnOo1ND4ZSfimwDe6WZD4zw5DR2fxdUdd+wWYr0Ul9p3EffW6pC4nw552ZPUyVGOWKMOW3D/TmkFJBpDtBQDEdKSY821E0Hj+WKNLN0wAdNAeAl/Mvhd9paQlPY7C1xbKWmhXcajXE8VBh6tMJdhBIe3JHetXhBWrEC9Y5Tsf8/djyCqae5RXf0H6yv6IWUl+3LFj55nNaxI+nflWvhqPDVcqgk0rW9hd5U1iAMxyHr1Me57LJYAXDABhJo16n1pXxSDM2HDdrkwx4h29Gr+S8xjG0dapX927n9W/UbPqk/cz0eyhbqDmxYg/dWViuY7EWsdKtDzuR+MeqRQJERDUbWtcZiMCBVPydjmlpE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS2PR12MB285917.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(6133799003)(5023799004)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cEt2L3JFQms3MXNleGIrK25QWHJ3UU1YcStjdFV2TG1uTC9lVlJIMUd4YjRG?=
+ =?utf-8?B?cWNaNHF1VnhIUlJtZFJhaWNxVC8raDByYllKVmVSWFVvalNCUkpENkZna1NO?=
+ =?utf-8?B?cWNyRWt6d2lPbllXcloyOFJ6Q2pYcGpoR005N25Fa2paNXVoQWJNbkdYOEIw?=
+ =?utf-8?B?eDBFeDNuSmhsMVBPQThvRks3OUJhcDRrRUh6WWhyR250SjJZVkxtZ1Y3Tlp1?=
+ =?utf-8?B?dGx2K3hNV1FFc0krUDVqbWZaSXRoMTQ3QmppcXJMQlREcHRhZDJIQ1lsOWhZ?=
+ =?utf-8?B?K2x0UHBWa0pFd1doRVo5SXlSdVFZc2dCN0gvYUlFRDlmZWdEc051Y2Vldy9L?=
+ =?utf-8?B?NlhMRnNTNmRsV1lxZzJjOXJDNTFXeUNDMGxLcFRJTk1BaCtJaHd6eTk2Tk5I?=
+ =?utf-8?B?SS9rUHVDc3hvZjRRcVFOTlpUMGI2NnZ1b1JMTFptZkNpQ0VqZUFGVWh6SnhT?=
+ =?utf-8?B?cllZeGR0djhvaHRPamZudWRFWkt2VFc2TGxSdDBkU1ZlT2ZJVW9hdlNLdW5y?=
+ =?utf-8?B?WExNTHY2MURIcUJncGxhSTNLc0RyZlRFQ3ZGbjNhQ09MUmpKeUlzVTM1V3Nx?=
+ =?utf-8?B?SDNZRDZpYUVuNDlyZ2hwMDdYbVpYTmpDeHdSQ2k1V0M4VjR6cmtMa1BEUFRO?=
+ =?utf-8?B?em84bE1uOXhTajgvSExmVkNvdVR0TTQ4SVdycURKVGRlWEI1YVhpVGsvam9t?=
+ =?utf-8?B?VW5sdEowdjZlcFprNm5lMDJkYXBIU3duSWpubi91emYyLzQrR3M0UU82cWNk?=
+ =?utf-8?B?T3VHQ3R4STZQL3NVQWhpdTlQdnArRktkQW9KNlNSSGdjMGJrMmtjd1pNQ0U3?=
+ =?utf-8?B?MWlTN01aVG1EVXZHQVpwb2FNZVlHZlZ0WDA4M280bUkycnVxZ3JCUno4dFRP?=
+ =?utf-8?B?alh3SVdlREgwOWR0aW9yTTVYbnVTNmlpU2JVS3I0cEZtUmI2SldtNzVadmJu?=
+ =?utf-8?B?SVVrSzRwNXJQNW9yaTBaYTh2NUhyb1BQQnFkTXB0TmxScEtic2U5M05vUTE2?=
+ =?utf-8?B?eUlsZHBoVzg0aGwrOGtUdVQ5aThsQUN4Ry9MUnRoc1VqSTA3bFNWYVU0dGM4?=
+ =?utf-8?B?OWF5TDlnSzR3bjdFbWd0NURpa0JzaHFkWGpzVG0xOVB2bDlBOVo0eS9xSmJZ?=
+ =?utf-8?B?cFhGaCtXeFFDWEVqSXlZaTQzOXNSbmhBWmc3RmRjcFZ4VnlKcnkrTWRYVTlP?=
+ =?utf-8?B?eG4wZytadFlGU0FMQ0pZR2ZNa1duZnJvT1ZlYVE5dW9razltd3Vla3JkeW1W?=
+ =?utf-8?B?QjRUNXJyU3lyZDNVaWdtN1p4ellwMktNTGdrR2JKUFh1dDUzdk5HSldESTF5?=
+ =?utf-8?B?K2tLWVJUWWkwdStYaE83eGFkeDc0TTh5SUxJaU1wREY5VSt0eUpsanFEbmRk?=
+ =?utf-8?B?eHYzR3hSZWlmNlFxT05sZWdDKzZ6T3V5eEpOcDFBOUVpRFZWRnlnS1BXdmp4?=
+ =?utf-8?B?dy9DVEtuU1RnSFFDRDcrY0Fqb2VFNUpHdTNRZWxod1gwUWhwM28vTHR6S1Jk?=
+ =?utf-8?B?dlc3RWVyREF2ZGFleldUL0lMMXYzVlY2cDdjQW5ncndDSFUxUVVsTnQwRloz?=
+ =?utf-8?B?Slg3VVhkR1NZL2Y2M1RhazFVWGl3am9EdDVsR0FOU2dHTlh1ODlLa0ZmeElQ?=
+ =?utf-8?B?TktReGtKUmxmMU16b3p2SzhNejB3VmNTL0hLZTNySXB4NFRyQUR6MldnRTdW?=
+ =?utf-8?B?MnpOUW5ZK3ZzbVlUZ3F3cjRZMXdMMkgxZ3RNcXl0RGVtRWpBTzVSVEJxVlpy?=
+ =?utf-8?B?cHp1R3ZGRVpFM2l3bFc0bWtXbDkzc1dSWVU3bUg3VTNYRzFpYXF4SkZJRGFB?=
+ =?utf-8?B?dStWTFYvNWpHWHZ2SDNuMC81b1pja0szWTVVWnhFMXUrQm5XekVVK0xtZFRJ?=
+ =?utf-8?B?L0NtK2g3NjkzS2hOUTBEaDJTTGhiR1hjTkMyYzNzUS9YTkZxSjh5WnAvNm9k?=
+ =?utf-8?B?Q29DK1kyVGJKQTNzb284TlBSblZERVBKVVBTbEcvbldLcklCenpoWG1YR2px?=
+ =?utf-8?B?Ym9vNUo3SlU4Z1habEZyNEh1ZWxoQ1BlWjhwZzdqN2hFZTJON2RQLzExNXdy?=
+ =?utf-8?B?Y2xaQUZ1TkJHVDVFZFNOMDdiMnk2WFFnYUlZTk8vT1lEVXozU2pJaVh0TFlY?=
+ =?utf-8?B?cVg1dVk5MGZ3VFFTc3NMR3NVVC9jeVp0eUh0ajNwS2VpbmVzbVVXbG9Fckl1?=
+ =?utf-8?B?bUQzVzlOZ0dBVXk3c3htTUhOK05xT0hkVDBmQWwwSldqM28zTUsrQ1dBOHpi?=
+ =?utf-8?B?Uzh6L1M4elJGL3NJRTliNFhtdXlFMlpobXFZcGh1dVhyTEdMaXA3ODZtS3JL?=
+ =?utf-8?B?TG0xZmx2eC9DUzJxdC9vTU5XSTlMai9wdExucXhKcGgvd0Y5Y2oyZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c271459d-a90b-4e83-38a2-08df5f30c104
+X-MS-Exchange-CrossTenant-AuthSource: DS2PR12MB285917.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 07:05:11.4363
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZUdQ52w5AntiB4VT5sUSRZSTOZZcGMiSkqOFR9uhyByQO0/ymolAwRMTvRhuZu2cFU/8ITT3g+UDgGL2cXYFcQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7380
 
 
+On 12/20/26 14:58, Leon Romanovsky wrote:
+> On Wed, Dec 16, 2026 at 01:54:53PM +0530, Abhijit Gangurde wrote:
+>> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
+>> ib_umem_release() subtracts it again. Both take the number from
+>> ib_umem_num_pages(), which is computed from umem->iova.
+>>
+>> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
+>> replaces it with the IOVA the driver asks for, and does so before it can
+>> fail.
+> I recall that we decided to set the IOVA there.
+>
+>> When that IOVA has a different offset into the page than the user
+>> address, the range spans a different number of pages, and the number
+>> subtracted at release is not the number that was added.
+>>
+>> Drivers that need a user buffer to start on a page boundary ask for an
+>> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
+>> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
+>> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
+>> 0, the driver releases the umem, and one page is subtracted. Every such
+>> call leaves one page in pinned_vm until the mm is destroyed, so a process
+>> can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
+>> when the call succeeds, if the device page size is smaller than
+>> PAGE_SIZE, because only the offset into the device page has to match.
+>>
+>> ib_umem_num_pages() is for callers that work on CPU pages, and the pages
+>> that are pinned are those of the user address range, whichever IOVA the
+>> driver picks later. Compute it from umem->address and umem->length
+>> again, as it was before ib_umem_num_dma_blocks() was split out of it.
+>>
+>> ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
+>> a zero size.
+> Interesting where AI got this idea. It is not supposed to be true.
+
+This was flagged by a local Sashiko review.
+
+>
+>> That only worked because umem->iova is still 0 there;
+>> counted from the offset, a zero size at an unaligned offset is one page.
+>> Check the size directly.
+> Size must be valid from the beginning.
+I did not find another zero length check on that path, so I added !size 
+at the start of the function. I will reword this part of the commit 
+message.
+>
+>> The remaining callers have an IOVA with the same page offset as the
+>> address, for which the result does not change.
+>>
+>> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
+> Please rewrite the commit message to clearly explain what is broken. Include
+> real-world examples showing what failed before this change and how it works
+> afterward.
+
+Sure. Will send v2.
+
+Thanks,
+Abhijit
+
+>
+> Thanks
+>
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+>> ---
+>>   drivers/infiniband/core/umem_dmabuf.c | 5 +----
+>>   include/rdma/ib_umem.h                | 8 +++++++-
+>>   2 files changed, 8 insertions(+), 5 deletions(-)
