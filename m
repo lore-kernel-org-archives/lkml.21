@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873369;
-	b=iBC14926f89q5MxGjN16PfVRiUH6eqxEiJovHBlPgb0mysWAYmRGU9ZzuelxHDbBZRuc
-	 +ws+IVkHErJ71OY+KDo7EXe0L5n4tR8EmndFi+5J3PxxXSpL4pl/Owu0VGunHazkR+RhZ
-	 9o39XnNDIx7MXmQoUXLVkHoPCh/Wmv/smP80OPARAU9RY1CVMwKCXuSaSEhNjFSBiDmKC
-	 zOelIMqPAI3V2G71jvYoBxxwAlLgEQeaF/Lw9AUcsf+nX/I0T8EbPOqd3+j1YVuytWnna
-	 4OJmYGdmESGF7/DqR4EIwLdBDtq8HxYxGkChs2bJNECNkIPwTZpq49RnWcv+IhushzQ==
+	t=1797873365;
+	b=tVazNP7xEncLjVrWVqX2OKwwO0ln7/7n+w2Pbv7JG+EqMEjsqwvlc7NiX7/RpXsUwmV2
+	 bA8OsBKWLT9+finjcmtCNpKz8DTCUHAwvPMP7k9O1CWgOC12ocYn8abNcKXrgv88RjlkA
+	 TeQnE2Y3LAmEJWlWYFSQcXewwsWsm7CT1Zv8w8aWlmXva3bCtcmvdBQBhk3pWqRRYFA/d
+	 eaqoFjwNOSBYbdmLnLjqJDsyGD0bFt//nmAiB704ukK7iXphhYsg1OGJNTp4jrd0qGqaW
+	 VpEo1K7UCsPl43MnxMC5tL3YubvftYlNwBsu+D7wEE2xIs2f3GB6A0r5s6QesSVMPeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RGt+AoU1u6CTlYX68yIEqBjqm3jPu09pzUf/2ymA320=;
-	b=LcS07lR/07++yoKnTzZithiqLlyF9K/ke50MAiY23SIOHGnC9Dj4pTmAUG5JBZ85v2i/
-	 kBcCLo6aGHyHyFzSyfHI00BcAHo3tipvBlnPqQ8pwZj4xuWtXCzaP8InnAZELJHCh6gyk
-	 /fM9WyxhsJcM/jDDDKR6WIhYNPyIWiZaXQHbmHwDCrxCVO/hgikCiokGdbP+T1uXdsRIx
-	 40gy8/+9ygB+EmZn+IXjXwU5FoAIyGpp0XR8UhGwf+jHMUNuptWMXqrcKf6CTY/ovC1WQ
-	 MMvT9zVm9ncpr56EL6BjaCffkDSfw7UuaoeVRhQ/xxvarsHjtX1H497PlYRgwF/Impw==
+	bh=Mv0WZkzj04L4W7cE0mY1ed6R/4c8bXnaujpQ2Z4HHS0=;
+	b=Z2b2mJMVnmqsQ2Yuv7pdq7OeknwIf0DTQpGpBGUpBi8Hm81mBdCJozKIHeZWSUIoOm3l
+	 f7aceY1C5Z95AcWfv7Fqv+yCxf7rCTW5fMCSBtCWknaKlqXUVubbmwQkgaVJkpb2+s0oh
+	 E+SgraJ5/qu+s4CUK7vToBwZu2gUo0IlHza8VpEpzHyCiGz20aHyhqEqwN4JxREv2UXDG
+	 P/q5nx+/Gx1dz6C41IUX8UKSHFSbJxXk3tt7crX60YOBJtMvpcfUOzQsFgVyJF4dv34gk
+	 /zkNcLfHCTeAsv6iKSwXv8V2ZJuvHNftJ27jp2xaT1uqJvxSfpPLlBsLnT3pWXQl4OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvBQ3UcQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Oyy/yud+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C2660A380D;
-	Mon, 21 Dec 2026 17:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9DB606C8B2;
+	Mon, 21 Dec 2026 17:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvBQ3UcQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108D61F00AE9;
-	Mon, 21 Dec 2026 17:16:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oyy/yud+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB6711F00AEA;
+	Mon, 21 Dec 2026 17:16:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873369;
-	bh=RGt+AoU1u6CTlYX68yIEqBjqm3jPu09pzUf/2ymA320=;
+	s=k20260515; t=1797873365;
+	bh=Mv0WZkzj04L4W7cE0mY1ed6R/4c8bXnaujpQ2Z4HHS0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hvBQ3UcQsbtwm9iYXqZe8+RjkadsGNeh+iB8vItEw8ix5btBbv2YvxzDvdvBhzgJi
-	 3sf+Zyh9e5Ox3LLOsbP8pwemIsCRv/2dnQ1RzPpaMTKc6v2MXXKMBvV7MYktI7/V2E
-	 IcFAI0+ulWl8xm2K6vlgHr20CJuLgi1m68V55PMWh+WmBW5rdiuY/CejPZ0XulW3lr
-	 uGg4orVCTt8IgBBpvhBvmhTiL8M19q2ATyWqNnoPR36uUr6OivnV9YeLrDZs8zUsIv
-	 J0IyhDGgfHROP8+o37xIQMmPEWqMP1F6l3mMadzKNXAcBfgnc2cewBU64E7LtAp8NU
-	 jLvIb2KCAUMLg==
+	b=Oyy/yud+y4CAHQxh7Jy+vk8VaWjJJDSK1lytNpnXX0cYj1FKlhOLCAfyl6Q8sseEa
+	 HmST2gX3Sxb0ty2G7VOoS0lab0etFBZ3KW7Ff47td8aqVF0NNRmKDKfwuuRPYi0c+Y
+	 ++Js1K7z5B2Ra7NejO9B+PltBoXyEPAAo3GFAaQW3YjdGgd3lQrt+qRKutUa5xcLjg
+	 ka9aX4nbkYjOUkdl6jTIOVnlxtq6CTD+Skkut4B+Rkgc/9u3AZ6C1fubqyiPhOQmgi
+	 40FOoteutC9E9NeItGxu7YIODM9XwdmLye8KJYA0QQLRq3joMVk++fYsz5omRUOzQF
+	 I+KU0z/Y9QxuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lijo Lazar <lijo.lazar@amd.com>,
-	Mukul Joshi <mukul.joshi@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Donald Hunter <donald.hunter@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Use 100M as refclock for SOCv1.0
-Date: Mon, 21 Dec 2026 11:50:09 -0500
-Message-ID: <20261221171316.1184659-94-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: nlctrl: let getfamily take a family id
+Date: Mon, 21 Dec 2026 11:50:07 -0500
+Message-ID: <20261221171316.1184659-92-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,298 +70,278 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lijo Lazar <lijo.lazar@amd.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 90580da8ce3f78461b1c33d075cb4ebf847d1efe ]
+[ Upstream commit 7c6a3f0a8433c850200bc2b706a581b4d0e2c540 ]
 
-When VBIOS is not available, fallback to use 100M for refclock value.
+ctrl_policy_family[] accepts CTRL_ATTR_FAMILY_ID and ctrl_getfamily()
+looks the family up by it, but the spec lists only family-name in the
+request.  C YNL generates struct members and setters from that list, so
+struct nlctrl_getfamily_req has no way to carry an id and resolving a
+family id - the one a client gets handed in nlmsg_type - back to a name
+needs a full dump.
 
-Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
-Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Python YNL happens to encode any attribute of the op's attribute set,
+which is why this went unnoticed.
+
+Reviewed-by: Donald Hunter <donald.hunter@gmail.com>
+Link: https://patch.msgid.link/20260916021516.1701760-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is v7.3.6. `soc_v1_0_get_xclk()` is already here
-and still returns an uninitialized reference clock when VBIOS is absent.
-This change supplies the 100 MHz default on that path and should be
-backported.
+**Backport `7c6a3f0a8433c` to the checked-out v7.3.6 tree.** Its Generic
+Netlink controller already accepts a family ID, but its specification
+prevents a generated C client from using that lookup. The one-line
+correction applies cleanly. With bindings generated from the patched
+v7.3.6 source, I resolved ID `16` directly to `nlctrl` and verified that
+lookup by name still worked. [Local specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/nlctrl.yaml:172) · [Local
+controller](/home/sasha/linux-cve/net/netlink/genetlink.c:1422)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subsystem `drm/amdgpu`, action "Use". Intent: when VBIOS
-is missing on SOCv1.0, use a 100 MHz reference clock.
+- **1.1 Record:** Subsystem `netlink: specs: nlctrl`. The action is “let
+  getfamily take a family id,” meaning declare the numeric selector in
+  the request specification.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Donald Hunter
+  <donald.hunter@gmail.com>`, `Signed-off-by: Jakub Kicinski
+  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
+  ://patch.msgid.link/20260916021516.1701760-2-kuba@kernel.org).
+- **1.3 Record:** The author describes a client that knows the family ID
+  from `nlmsg_type` and wants its name. The generated C request cannot
+  express that lookup, so the client must dump families and find the
+  match. Python YNL can encode the ID from the operation’s attribute
+  set. The message gives no affected version, crash trace, or separate
+  user report.
+- **1.4 Record:** This is a correctness fix. The specification omitted
+  an input implemented by the kernel, and that omission has a
+  reproducible effect on generated code.
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>` (author)
-- `Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>`
-- `Signed-off-by: Alex Deucher <alexander.deucher@amd.com>` (amdgpu
-  maintainer)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`.
-  That absence is expected for this review and is not a reason to reject
-  the patch.
+### Phase 2 — Diff
 
-**Step 1.3.** The body says that if VBIOS is unavailable, the refclock
-falls back to 100 MHz. It does not include a stack trace, a reproducer,
-or a version range. The failure mode is an unset reference clock, which
-this driver reports to userspace as the GPU timestamp frequency.
+- **2.1 Record:** One file, `Documentation/netlink/specs/nlctrl.yaml`,
+  one insertion, zero deletions. No kernel function is modified.
+- **2.2 Record:** The sole hunk adds `family-id` alongside `family-name`
+  in `getfamily.do.request.attributes`. It affects construction of an
+  ordinary single-family request. The reply and dump definitions are
+  untouched.
+- **2.3 Record:** The bug is a mismatch between the specification and
+  the implementation. The local spec already defines `family-id` as
+  `u16`. The controller policy accepts `NLA_U16`, and `ctrl_getfamily()`
+  reads it with `nla_get_u16()`. [Attribute
+  definition](/home/sasha/linux-
+  cve/Documentation/netlink/specs/nlctrl.yaml:52) ·
+  [Handler](/home/sasha/linux-cve/net/netlink/genetlink.c:1434)
+- **2.4 Record:** The generated diff adds a request field, a presence
+  bit, a setter, and a conditional `ynl_attr_put_u16()`. The regression
+  consideration is the changed C request structure layout. I built the
+  generated header and implementation together and verified the existing
+  name-only request.
 
-**Step 1.4.** This is a real bug fix written as a fallback, not a
-feature. The same class of change (hardcoded 100 MHz RLC reference clock
-so GPU timestamps are valid) was previously sent to stable for Renoir
-(`6e80fb8ab04f6`).
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
+  traced the name-only list to `768e044a5fd4c`, Donald Hunter’s original
+  `nlctrl` specification. Ancestry checks place its introduction in
+  v6.9, present by v6.9-rc1.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
+  `768e044a5fd4c` and an ancestry check independently confirmed the
+  origin and its presence in local `HEAD`.
+- **3.3 Record:** The three subsequent edits to this file in local
+  history changed indexed-array terminology, YAML document markers, and
+  spacing. Upstream patch 1/2, `0fa13b71c3303`, changes the numbering of
+  `mask` and `pad` in a different attribute set.
+- **3.4 Record:** Local `MAINTAINERS` lists both Jakub Kicinski and
+  Donald Hunter as YNL maintainers. The author’s path-limited history
+  also includes corrections to the devlink specification. [YNL
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
+- **3.5 Record:** No prerequisite was needed. Applying only this
+  candidate to a copy of the local spec was sufficient to generate,
+  compile, and exercise the corrected bindings.
 
-**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/soc_v1_0.c`. One
-function, `soc_v1_0_get_xclk()`. About +5/−1. Single-function surgical
-change.
+### Phase 4 — Mailing list
 
-**Step 2.2.** Before, the function always returned
-`adev->clock.spll.reference_freq`. After, if `adev->bios` is NULL it
-returns `10000` (100 MHz in the driver's 10 kHz units). If a VBIOS image
-is present, the return value is unchanged.
+- **4.1 Record:** `b4 dig` matched the submitted diff by patch ID. It
+  found v1 of a two-patch `net-next` series. Donald Hunter replied with
+  his review. The retrieved thread contains no objection, change
+  request, or stable nomination. [Submission](https://patch.msgid.link/2
+  0260916021516.1701760-2-kuba@kernel.org) ·
+  [Review](https://lore.kernel.org/netdev/m2wlskntmv.fsf@gmail.com/)
+- **4.2 Record:** The original recipients included `netdev`, Hunter,
+  David Miller, Eric Dumazet, Paolo Abeni, Andrew Lunn, and Simon
+  Horman. Hunter supplied the recorded review.
+- **4.3 Record:** The commit link leads to the patch. An archive search
+  for the request structure and family-ID symptom returned the five
+  series messages. I found no separate bug report or affected-user
+  count.
+- **4.4 Record:** Patch 1/2 concerns decoding policy dumps. Its diff
+  does not touch the `getfamily` request. The standalone test confirmed
+  independence. [Patch 1/2](https://patch.msgid.link/20260916021516.1701
+  760-1-kuba@kernel.org)
+- **4.5 Record:** Stable-list searches for the subject and
+  `nlctrl_getfamily_req` returned no matches. I found no stable-specific
+  technical objection or nomination.
 
-**Step 2.3.** Logic/correctness fix and a hardware default.
-`reference_freq` is filled only by
-`amdgpu_atomfirmware_get_clock_info()` /
-`amdgpu_atombios_get_clock_info()`, and `amdgpu_device.c` runs that only
-when `adev->bios` is set. `adev` comes from `devm_drm_dev_alloc()` →
-`kzalloc()`, so with no VBIOS the field stays 0. The only caller that
-applies to this generation is `AMDGPU_INFO_DEV_INFO` in `amdgpu_kms.c`,
-which publishes `gpu_counter_freq = amdgpu_asic_get_xclk(adev) * 10`. A
-zero result is a 0 kHz crystal frequency for GPU timestamps. Legacy
-powerplay callers of `amdgpu_asic_get_xclk()` do not run on GC 12.1 /
-SOCv1.0.
+### Phase 5 — Code semantics
 
-**Step 2.4.** The change is obviously correct and minimal. The VBIOS
-path is untouched, so it cannot change clocks on boards that have a
-VBIOS. `10000` is the same constant `soc15_get_xclk()` already returns
-for several data-center MP1 versions, and it matches `core_refclk_10khz`
-in the atom firmware parser. Regression risk is low.
+- **5.1 Record:** The patch edits no handwritten function. Regeneration
+  adds `nlctrl_getfamily_req_set_family_id()` and changes the encoder in
+  `nlctrl_getfamily()`.
+- **5.2 Record:** The YNL build generates the C header and source from
+  the YAML. On the kernel side, `genl_ctrl_ops` registers
+  `ctrl_getfamily()` as the `CTRL_CMD_GETFAMILY` `doit` callback.
+  [Generation rules](/home/sasha/linux-
+  cve/tools/net/ynl/generated/Makefile:42) · [Operation
+  registration](/home/sasha/linux-cve/net/netlink/genetlink.c:1779)
+- **5.3 Record:** For an ID request, `ctrl_getfamily()` calls
+  `genl_family_find_byid()`, checks namespace visibility, builds a reply
+  with `ctrl_build_family_msg()`, and sends it with `genlmsg_reply()`.
+  The reply includes the family name and ID. The dump callback instead
+  iterates the family registry. [Reply fields](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1238) · [Dump
+  iteration](/home/sasha/linux-cve/net/netlink/genetlink.c:1352)
+- **5.4 Record:** A userspace Generic Netlink request reaches
+  `genl_rcv()`, then `genl_rcv_msg()`, `genl_family_rcv_msg()`, and the
+  `doit` dispatcher. This operation carries no admin-permission flag.
+  The direct lookup also succeeded in a process with UID 1000 and no
+  effective capabilities. [Dispatch and permission
+  checks](/home/sasha/linux-cve/net/netlink/genetlink.c:1177)
+- **5.5 Record:** The same local spec already lists both `family-name`
+  and `family-id` for `getpolicy`. Python YNL iterates the caller-
+  supplied values against the operation’s attribute set. Its unpatched
+  CLI successfully queried ID `16`. [Sibling
+  operation](/home/sasha/linux-
+  cve/Documentation/netlink/specs/nlctrl.yaml:193) · [Python
+  encoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1350)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** `git blame` attributes `soc_v1_0_get_xclk()` to
-`297b0cebbcc3aa` ("drm/amdgpu: Add soc v1_0 support", 2025-12-08). That
-commit is an ancestor of HEAD. The one-line return has not been modified
-since the file was added.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. The Makefile confirms `7.3.6`. The checked-out request
+  lists only `family-name`, and the checked-out handler accepts the ID.
+  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Request
+  list](/home/sasha/linux-
+  cve/Documentation/netlink/specs/nlctrl.yaml:176)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a 15-line
+  offset. The original hunk applied without editing.
+- **6.3 Record:** Local file history and the generated baseline header
+  confirmed the omission persists. Compiling a call to the ID setter
+  against that header failed because the setter was undeclared.
 
-**Step 3.2.** No `Fixes:` tag. The bug arrived with the SOCv1.0 support
-commit itself.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Recent history of this file is other SOCv1.0 bring-up
-(partition zero-divisor guards, reset, doorbells, clockgating). None of
-those change `get_xclk`. The mailed series is `[PATCH 1/4]` through
-`[PATCH 4/4]`, but patches 2–4 are unrelated (PM unload timeout, a reset
-handler, SMU v15.0.8 reset init) and are not prerequisites.
+- **7.1 Record:** **IMPORTANT** for Generic Netlink discovery tooling.
+  The affected interface is the `nlctrl` specification and generated
+  client binding. Kernel packet processing is outside the patch.
+- **7.2 Record:** The last 20 commits under
+  `Documentation/netlink/specs` show active maintenance, including
+  corrections to devlink and conntrack attributes. The `nlctrl` request
+  list itself dates to the original specification.
 
-**Step 3.4.** Lijo Lazar writes and reviews amdgpu SOC/PM code
-(including the review on `a101cfbd27711`, the SOCv1.0 zero-divisor
-guard). Alex Deucher applied the patch. The drm-next-7.4 pull lists it
-under Lijo Lazar.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** No dependency on another commit. The function,
-`adev->bios`, and `adev->clock.spll.reference_freq` all exist in this
-tree. It can be applied by itself.
+- **8.1 Record:** The affected population is C YNL clients that need a
+  family name and know only its numeric ID. Readers of the generated
+  reference also see an incomplete request description.
+- **8.2 Record:** The limitation occurs whenever such a client tries to
+  construct the typed request. It requires neither unusual timing nor
+  privilege. Workload frequency is unverified.
+- **8.3 Record:** **LOW severity.** The lookup remains possible through
+  enumeration. In the baseline C test, the dump returned 23 families to
+  identify one match. The patched client retrieved that family directly.
+- **8.4 Record:** The benefit is narrow and demonstrated. Regression
+  risk is low with regenerated bindings built together. The numeric
+  attribute is emitted only when set, and both name and ID lookups
+  passed after regeneration.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1.** The commit is not in this tree, so there is no local SHA
-for `b4 dig`. Lore search found the submission:
-https://lore.kernel.org/amd-
-gfx/20260821161147.753435-1-alexander.deucher@amd.com/ (21 Aug 2026,
-`[PATCH 1/4]`). The diff matches the candidate. No v2 was found. No
-replies, NAKs, or stable nominations turned up on that message. It is
-listed in Alex Deucher's `[pull] amdgpu, amdkfd, drm, UAPI drm-next-7.4`
-(https://lore.kernel.org/all/20260910213040.826425-1-
-alexander.deucher@amd.com/).
+- **9.1 Record:** Evidence for inclusion is the verified local mismatch,
+  the failed baseline compile, successful patched lookups, maintainer
+  review, and clean standalone application. The limiting factors are low
+  severity, an available dump workaround, and the generated structure
+  layout change. Deployment prevalence is unknown.
+- **9.2 Record:** The six requested checks are below. The local stable
+  rules allow a real user-visible fix and exclude trivial changes
+  without user benefit. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**Step 4.2.** Recipients were `amd-gfx@lists.freedesktop.org`, with Lijo
-Lazar, Mukul Joshi, and Alex Deucher on Cc. `Reviewed-by: Mukul Joshi`
-was already on the patch. Alex Deucher sent it and later pulled it.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The declared type matches the
+  handler. Generated C passed name and ID lookups. |
+  | Real user-visible bug | PASS | The baseline C request cannot express
+  a supported operation. |
+  | Important failure by severity | FAIL | Enumeration works. The
+  demonstrated impact is low. |
+  | Small and contained | PASS | One YAML insertion in one operation. |
+  | No new kernel feature or API | PASS | The command, attribute, and
+  handler exist in v7.3.6. The new C setter exposes them. |
+  | Applies to the local tree | PASS | Clean application and successful
+  regeneration from the local source. |
 
-**Step 4.3.** No bug-report `Link:` or `Reported-by:`.
+- **9.3 Record:** The documentation-correction exception applies. The
+  generated reference gains the missing selector, and C clients gain a
+  tested way to use the documented behavior.
+- **9.4 Record:** The concrete client benefit and low backport risk
+  justify inclusion in this tree despite the low failure severity.
 
-**Step 4.4.** The 2/4–4/4 patches are separate fixes bundled in one `git
-send-email` invocation. This patch does not depend on them.
+### Verification
 
-**Step 4.5.** A lore stable-list query for this subject returned HTTP
-404. No stable discussion was found. That is not evidence against the
-fix.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Modified function: `soc_v1_0_get_xclk()`. It is installed
-as `soc_v1_0_asic_funcs.get_xclk` and reached through
-`amdgpu_asic_get_xclk()`.
-
-**Step 5.2.** Callers of `amdgpu_asic_get_xclk()` in this tree are
-`amdgpu_kms.c` (`AMDGPU_INFO_DEV_INFO`) and old powerplay/DPM code (SI,
-CI, Tonga, Fiji, Vega10/20, Polaris, SMU7). SOCv1.0 is GC 12.1.0 and
-does not use those powerplay paths. The reachable caller is the info
-ioctl, which any DRM client can issue.
-
-**Step 5.3.** The function only reads `adev->bios` and
-`adev->clock.spll.reference_freq`. No locks, allocations, or I/O.
-
-**Step 5.4.** Reachable from userspace via `DRM_IOCTL_AMDGPU_INFO`. The
-zero value is produced only when the driver has continued init without a
-VBIOS. That path exists: `amdgpu_device_get_vbios_flags()` returns
-`AMDGPU_VBIOS_OPTIONAL` when `aid_mask` is set and
-`amdgpu_passthrough()` is true, and init then logs "proceeding without
-VBIOS image" and skips clock init. `soc_v1_0_init_soc_config()` fills
-`aid_mask` from `amdgpu_discovery_set_ip_blocks()`, which runs before
-that VBIOS check. GC 12.1.0 is not in the discovery list that sets
-`AMD_IS_APU`, so the `AMDGPU_VBIOS_SKIP` APU path does not apply to this
-chip in this tree. The reachable case is multi-AID SOCv1.0 passthrough
-with no VBIOS image.
-
-**Step 5.5.** `soc15_get_xclk()` already returns `10000` for MP1
-12.0.0/12.0.1/13.0.6/13.0.12/13.0.14. `nv_get_xclk()` and
-`soc24_get_xclk()` still return `reference_freq` with no fallback. Those
-are different ASICs; this patch does not need to change them.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `soc_v1_0.c` is present.
-`soc_v1_0_get_xclk()` still returns `adev->clock.spll.reference_freq`
-with no VBIOS check. The bug is in this tree. The string "100MHz is the
-default" is not in the tree.
-
-**Step 6.2.** The pre-change function body matches the patch context.
-Expected to apply cleanly.
-
-**Step 6.3.** No other fix for this refclock is in the file history.
-`git log --grep` limited to this file found nothing.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** DRM amdgpu, a specific new ASIC (SOCv1.0 / GC 12.1.0).
-Criticality: important for users of that GPU, peripheral relative to the
-whole kernel.
-
-**Step 7.2.** The file is actively changing (clockgating, VCN,
-partition, reset). The missing fallback was left in the original support
-commit and is still unfixed here.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Driver-specific and config-specific: SOCv1.0 devices that
-probe without a VBIOS. In this tree that is multi-AID passthrough where
-VBIOS fetch fails. Boards that have a VBIOS are unaffected.
-
-**Step 8.2.** Trigger is device init without a VBIOS, then any client
-querying `AMDGPU_INFO_DEV_INFO` or converting `AMDGPU_INFO_TIMESTAMP`
-with that frequency. Unprivileged clients that can open the DRM node can
-observe it. It is not a timing race.
-
-**Step 8.3.** Kernel failure mode is not an oops. Userspace is told the
-GPU counter runs at 0 kHz, so timestamp conversion is wrong and a
-divisor of zero is possible in userspace. Severity: high for that
-configuration, medium as a kernel bug (wrong ABI data, not a panic or
-corruption). The analogous Renoir clock fix was treated as stable
-material because it broke GPU timestamps.
-
-**Step 8.4.** Benefit is a correct timestamp frequency on a path the
-driver already allows. Risk is very low: one function, VBIOS behavior
-unchanged, constant already used for other AMD data-center parts.
-
-## Phase 9: Synthesis
-
-For backporting: the bug is present in v7.3.6; a missing VBIOS leaves
-the refclock at 0; that 0 is published as `gpu_counter_freq`; the fix is
-five lines, maintainer-applied, and reviewed; the 100 MHz value matches
-existing amdgpu practice; the VBIOS path does not change.
-
-Against: no kernel crash, no CVE, no syzbot report, and the trigger is
-limited to SOCv1.0 without VBIOS. The commit message does not spell out
-the userspace symptom.
-
-Stable checklist:
-1. Obviously correct and tested: PASS. Straight fallback, maintainer
-   sign-off, reviewed. No separate `Tested-by`.
-2. Fixes a real bug that affects users: PASS. Zero GPU counter frequency
-   on the no-VBIOS path this driver supports.
-3. Important: PASS. Wrong/zero timestamp clock on supported hardware.
-   Same issue class as the Renoir stable fix. Not a panic.
-4. Small and contained: PASS. One function, about five lines.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. The buggy function is unchanged since it
-   was introduced.
-
-Exception category: hardware clock workaround for an existing driver,
-same idea as a quirk. Not a new device ID, DT update, build fix, or docs
-fix.
-
-Verification:
-- [Phase 1] Parsed subject and body. Tags: Lijo Lazar SOB, Mukul Joshi
-  Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Link, or Cc
-  stable.
-- [Phase 2] Diff is `soc_v1_0_get_xclk()`: return `10000` when
-  `!adev->bios`, otherwise `spll.reference_freq`.
-- [Phase 2] `amdgpu_device.c` initializes clocks only inside `if
-  (adev->bios)`.
-- [Phase 2] `amdgpu_atomfirmware.c` writes `spll->reference_freq` from
-  `core_refclk_10khz` / gfx_info refclk.
-- [Phase 2] `drm_drv.c` `__devm_drm_dev_alloc()` uses `kzalloc`, so an
-  unread `reference_freq` is 0.
-- [Phase 2] `amdgpu_kms.c:950` sets `gpu_counter_freq =
-  amdgpu_asic_get_xclk(adev) * 10`.
-- [Phase 2] Tree-wide search of `amdgpu_asic_get_xclk` shows no other
-  caller on the GC 12.1 path. No kernel divide-by-xclk on this ASIC.
-- [Phase 3] `git blame -L 145,160`: lines from `297b0cebbcc3aa`. `git
-  merge-base --is-ancestor` of that commit against HEAD succeeded.
-- [Phase 3] `git log --oneline -30 -- soc_v1_0.c`: no refclock fallback.
-  Zero-divisor commit `a101cfbd27711` is a different bug.
-- [Phase 3] Lore series mates 2/4, 3/4, 4/4 have different subjects and
-  authors' areas; not prerequisites.
-- [Phase 4] Lore: https://lore.kernel.org/amd-
-  gfx/20260821161147.753435-1-alexander.deucher@amd.com/
-- [Phase 4] amdgpu 7.4 pull lists "drm/amdgpu: Use 100M as refclock for
-  SOCv1.0" under Lijo Lazar.
-- [Phase 4] Stable-list query returned HTTP 404. No discussion recorded.
-- [Phase 5] `soc_v1_0_asic_funcs.get_xclk` wired at `soc_v1_0.c:265`.
-- [Phase 5] `amdgpu_device_get_vbios_flags()`: `AMDGPU_VBIOS_OPTIONAL`
-  iff `aid_mask` and `amdgpu_passthrough()`. `AMDGPU_VBIOS_SKIP` also
-  requires `AMD_IS_APU`.
-- [Phase 5] Discovery sets `AMD_IS_APU` for GC 9.1.0 through 11.7.1
-  only. GC 12.1.0 is not in that list.
-- [Phase 5] `soc_v1_0_init_soc_config()` sets `aid_mask` and is called
-  from `amdgpu_discovery_set_ip_blocks()` before the VBIOS read.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Current
-  `soc_v1_0_get_xclk()` still returns `reference_freq` only. Fallback
-  comment is absent.
-- [Phase 8] Failure mode verified as a 0 kHz `gpu_counter_freq` ioctl
-  result, not a kernel oops.
-- UNVERIFIED: no upstream SHA was extracted, and no userspace divisor
-  was executed. The ioctl value of 0 is what this tree publishes.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited Git history and read the
+complete commit object. Its body and three trailers match the supplied
+candidate. |
+| 2 | Inspected the full diff, numstat, local attribute definition,
+controller policy, and handler. Compared generated headers, sources, and
+reference documentation before and after the insertion. |
+| 3 | Ran line-limited blame, inspected the introducing commit, checked
+release and `HEAD` ancestry, and searched file and author history. Read
+the adjacent policy changes and the YNL maintainer entry. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
+combined options were rejected. Read all five archived messages. Direct
+web fetches failed, but `b4` retrieved the thread. Stable-list searches
+through `liblore` returned its no-match response. |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace the generator, Python encoder, Netlink dispatch, handler, reply,
+and dump. Ran the stock Python ID lookup successfully. |
+| 6 | Checked `HEAD`, the Makefile, path-limited history, and the
+working-tree diff. Dry-ran the original patch, applied it to a temporary
+copy, and generated both sets of bindings. GCC reproduced the missing-
+setter failure against the original header. |
+| 7 | Read `MAINTAINERS` and the last 20 path-limited specification
+commits to verify ownership and activity. |
+| 8 | Compiled and ran baseline and patched C clients. The baseline
+passed name lookup and dump lookup. The patched client passed name and
+direct ID lookup. The temporary dump test initially lacked `<string.h>`
+and passed after including it. Live requests ran on host kernel
+`7.3.4+deb14-amd64`; the source, generator, and applicability checks
+used v7.3.6. An exact v7.3.6 boot and deployment frequency remain
+unverified. |
+| 9 | Compared the observed behavior, patch scope, and test results with
+the checked-out stable rules. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ Documentation/netlink/specs/nlctrl.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 4820171be1d2b..90d750d660b17 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -149,7 +149,11 @@ static u32 soc_v1_0_get_config_memsize(struct amdgpu_device *adev)
- 
- static u32 soc_v1_0_get_xclk(struct amdgpu_device *adev)
- {
--	return adev->clock.spll.reference_freq;
-+	/* 100MHz is the default */
-+	if (!adev->bios)
-+		return 10000;
-+	else
-+		return adev->clock.spll.reference_freq;
- }
- 
- void soc_v1_0_grbm_select(struct amdgpu_device *adev,
+diff --git a/Documentation/netlink/specs/nlctrl.yaml b/Documentation/netlink/specs/nlctrl.yaml
+index 8b4472a6aa36a..7d06359151a39 100644
+--- a/Documentation/netlink/specs/nlctrl.yaml
++++ b/Documentation/netlink/specs/nlctrl.yaml
+@@ -176,6 +176,7 @@ operations:
+         request:
+           value: 3
+           attributes:
++            - family-id
+             - family-name
+         reply: &all-attrs
+           value: 1
 -- 
 2.53.0
 
