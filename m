@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850786;
-	b=EWCxUga6u78DZmodHGvMCT2TNgb58NWy+neCNGmkrKVp6G0DsNBuErLYKoncyPkamyQ5
-	 x8T+GboN64+uwuae71Bc8ER9ZjvSvRnG866vS0a56xcI9Pxe8xYK7h7k6JnfyWif1Tx6L
-	 QgmcU77JB4veNfL+bTSeEeAz37EbajzCttLsOJqjJfrjxfj0h4Sp5t85ahB8kmgChWQK4
-	 0MekK0m5OkMkNUH9pd3p0bd1qrrpNqH2KvBhdYZ9ks3KBf0FURQj2YZwinlnYv2UNoY3Z
-	 T5GhqyAgoTdclrlttor3vE4I8tTxsLdSzWnlalupfijUNJqbxMWM3oZDOKDYWDc6iUg==
+	t=1797850829;
+	b=nDio54Vn7LjNN/KXfABOfzF2LoOeOVumTjhMxs7ALRtcTDO46gInXlI3SQ2DGCqsK8mb
+	 q1L847CwA12RYe01qOmcZ7GwRx/CcpcLb4xuDyfPJtVkMc95f78cXsg5o5ZjRnpl2C22W
+	 +c2bf4kyx9aSQYSeKt72Oo4c7eMcRI3hcTq2+NAnTUoZV0vHa5LWivIm2f0HtU6UOBm3J
+	 C/+Pz4xbCvAlc2+fxUQm03pvFPiGWLMJqd8N6LQ0AIbiUawUITg5UaGmJ3lo85mSrvfba
+	 EhxhA7aoKs3nuk7XnBauZlg/feTsyg2CA7w6MFmRW1hPg+ajvz+WwYxmORiQzIPrPeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850786;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=K5hyIwGfbpETXBmMAATYLUPBgfsYAkuc8MKr8vbDgLU=;
-	b=krYUAAaZTDM5tqqIZ2lwyqbd0iO+KCcBPgg06SMXmLnXWMnirxjL6yqpo2/Jab3FflIa
-	 8AbJtRmLyggZJC17DJ+o9CvqOaBKV5iZwg5V5gSqT0BuTpWp8ed5UgNDO1KV4MITGvRTE
-	 gQY7maczQrEkg0werQu2jw4j1b5dNszoWZ6WdcBRp+RQjVGOR1TeQw/FsuV7j8+qvjkVr
-	 eWSLKfs/0ZRrz4P7u5earXZgN2CP5GWwj//PUcrzYZybV/61L/thQTgHIP33VHc8p0OA5
-	 vc6dqbGDbkWUuiX2Feuf95/9yKAUmqfnwvO2w3FBKVyfz21gU1Aj4MlKgtRN4h8Dlfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850829;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=NH5T72aU9ur7vjqx4KwHxDH5vtTfAshNMHGyRZhif1k=;
+	b=VEGXlWAx8krscClX1Ns+jG4W7jpAFUfsz5ha+05SYj2O5XwVQ+pQgEOrdInf2USEKOqK
+	 OvSkQty6tWUKbBqAulDEXOmTRwzEF4grNW1UoHpUGok5iwD9s1NvVHcqsHK4dvCxXJ+lS
+	 00Te0DlTatVBIC/ofhQ/qb9WxR35rl86+r0GNf46vXECFYoL28PR/R62oI/G/ai1k+3pb
+	 VruldPPLe1VDC+zX59SLLtpVOcbnESN07qUBssyP2yOQkvX3KIc4l/hG1Z2L48X8IdJnm
+	 kZjTizHi8DIQWC00kcKeihsE93+z45pukreLWhbnmkg7/F0bRs9inglGDLV9xYJVmNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PBmTsVBL;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HUbFFrAN;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6CA606A31A;
-	Mon, 21 Dec 2026 10:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B6CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99415606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:00:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99415606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PBmTsVBL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850786; x=1829386786;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=K5hyIwGfbpETXBmMAATYLUPBgfsYAkuc8MKr8vbDgLU=;
-  b=PBmTsVBLX0jMuZSK1liNwRAfhgGqYGvzi2wLcSROPsA3hpbk2RzSBXIK
-   +z8lwverLSySIvoKIp3qMB9QXb+6m04YDGg9CTxNkcSpBteC/Kv6TGLOY
-   41v1OGQTYaqLeKSOWmVt+xSmqPjq5zaSZo34LpLHIiPL40G4Bp+/8J7/f
-   hhfhnFiGt/9baVRmCZJjre7g4l7H/IRCTi86cRvaZxq+MyqMzzq2GRTKx
-   UQjUlnWWgESYQpdhcohqY7n29cOY/b9q8XxugFPw8BxL4p5DaKlF2iUDd
-   yiVq1HIbnIL8FK/71Uyggmwnc75MF7Fy4prhlmrDP1vOML4oxhUzGH9oR
-   Q==;
-X-CSE-ConnectionGUID: BOLkImbSTu2t0WHmqk0yLg==
-X-CSE-MsgGUID: LMzvtr7sS/GsZ+UndiaxRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6867649"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6867649"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:59:46 -0800
-X-CSE-ConnectionGUID: EhUmaLN9TuyCG2avNT8IPQ==
-X-CSE-MsgGUID: 2PBzpOWuSQyeKRPb1lh/rQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20663377"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:59:41 -0800
-Date: Mon, 21 Dec 2026 12:59:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
-	siratul.islam@linux.dev, maxwell@maxwelld.cc,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v5 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <aykGm3oTfy1_UowD@ashevche-desk.local>
-References: <cover.1797825470.git.akhilesh.patil@linux.dev>
- <f75ef280ee53306d084f19822934211c19e59518.1797825470.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HUbFFrAN
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 16F6FC10B72;
+	Mon, 21 Dec 2026 11:00:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CE8C460360;
+	Mon, 21 Dec 2026 11:00:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F19E5103C1824;
+	Mon, 21 Dec 2026 12:00:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797850824; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=NH5T72aU9ur7vjqx4KwHxDH5vtTfAshNMHGyRZhif1k=;
+	b=HUbFFrANzHXjLSqMgiUjtevvFu8xEaFfgsuMbypl9B2n3iouG34ky5enFF1V+MmlpujbYl
+	94oc1zyMtsSBeQxlLh6d5AcdzimiyO1S+1aj29AmsFJmO1H2rShWrlzLQAF7fVlO5b4mZR
+	DCpPmCi66oecwKi/Vrd6NVeie+FsbxR1eh/g9abo5xBbcFyimfxJbzoRidYklQSLVl6BaL
+	tl7rTA2sA69Oqezy6nmfcFmsT0pJRLUxEwiuAWPKJW3GoQ/eKmYAWl5puhJdQb2P2NHIKN
+	/gW7hggZtqYh8okS2c4DAGcvB74ITcpOlPa0zD0IVT3T3LClfE0HkHlNtUKfnQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,23 +59,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f75ef280ee53306d084f19822934211c19e59518.1797825470.git.akhilesh.patil@linux.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] drm/tests: bridge: check the bridge chain callback
+ order
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Daniel Stone <daniel@fooishbar.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261114-bridge-order-v1-1-4f11d1c21937@gmail.com>
+References: <20261114-bridge-order-v1-1-4f11d1c21937@gmail.com>
+Date: Mon, 21 Dec 2026 12:00:16 +0100
+Message-Id: <179785081686.13337.481693083408829197.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 21, 2026 at 04:48:46AM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
+On Sat, 14 Nov 2026 20:32:02 +0100, Oarora Etimis <oaroraetimis@gmail.com> wrote:
+> drm_atomic_bridge_chain_pre_enable() and
+> drm_atomic_bridge_chain_post_disable() document the order in which a
+> chain's bridges get their callback called, but nothing tests it. That
+> order has been wrong before: commit e18aeeda0b69 had to fix both
+> directions at once.
+> 
+> Add a KUnit test for the example those comments give, and for the chain
+> where no bridge sets @pre_enable_prev_first.
+> 
+> [...]
 
-Sorry, but NAK. We haven't settled yet the v4 topics.
-Please, do not rush.
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
