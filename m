@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797889036;
-	b=YjLBW9ndfgzxRDyrWlTflnRAZYbCZzvpojV9tw+GN9OxMC6vv1RpqX4tYUz1rH/mnxG8
-	 4Ks8SyNwXqmIPuEQ2A1F0Oekbb/ZNBQoxEqpu0a75ME4/GE9SUnHcMbQ2dG/ctd6J48Yx
-	 FtfZzS0pdj2mqlHqHvJWwSAysDfFuxFVJHZZONTPP8kJYp50LTzKpLCwYUs64T/SOkSI0
-	 gRbZABY/UOi0QfV1dcEr5AXOl5aEWJvSgIg2iRmuaLUkyhafLTehhevpzuLILrWMh3L8d
-	 Jh+8yY0OyWYa0qkLZL+abmKUqMw+WFr01G04d/P6nuqMqHMb8SIFmgtxSEo6REKA2aw==
+	b=qCCkE3h59E8QnWblh2e+IUyT6DlDP1TlitTlomkCQa+frE0TAhUw0hZjCsLbdBcGKwR3
+	 GNjQuPl64km5EzVHUpEUQ4IJCmTAMBw2IV2TURCoFD5zeEXXuiOyOo1LP4RAEl+3ATWd6
+	 wMB5JehI2lX4w2WDaXAx+1x8NupfjKMdN+NX8aq3lCanChoc9/ypfwzbX8TD0uJQrf1f5
+	 p4hpT48xeoyPaqIAaKq4RfLikBR9yKEY4EU0a0ODlf2l7oHxSFGSfoaPREAtlF8sjBSxd
+	 twxLCCwOna2nMNwsZvIPlHGufLeq+Oo5sJ8rsNd5fu3oyB1MaathaqWBoNR9xEK1Tpw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797889036;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/rI6fH8/p7+Mub8d5QjEaIEcKLiBMzz6Lo8U+7agAGY=;
-	b=xcQmlxODgV5Qow/EQ2aezzTX1s5mEufcqtfGK+DQ3l7BHgcSp98cU+WnLcKeuvNLiZdU
-	 lsMjlPBY3kcXVnZLWS21SidVB7mlD6GAJBqCIcpSqYCO563+Za2VmkYm0n/pB3yuAGHI/
-	 BXFKyVxm6/rhXMkQNihSEth73qDuCQvkus0NVCg/yw1UWuCOjb+EmgFLkRk/yyNkmyaFn
-	 idREcg8F/FgT2jWHgpJkOBqY+yCsiQcFtDp0z6UqRaAkWCi6YVdZvJBlEHfBupPSffErZ
-	 unpG+XsjJw4volDCMinmVRXfjgc099bkcYcjAcSMt8mbiT+zDBCEC7eA5+SEll02PKQ==
+	bh=V6td3Z0mT7nT0r8upUxYFzGRQEcC6t8aGfSZAo2uAoI=;
+	b=VcBx/BSmX3134qMzzUDf1pA9NSRaqAgfyKlLyeuYBtzmB7Tjih6YrHieX1B8f9QUGy1A
+	 HhuAer2uPXWhQFl/z1+q8HNkhJ92BrlX3/kDIygXbfeEUrGzp4Pubn7mnMMbnRARGBZI3
+	 /lfosCmYQ1NaePIslYeHRc1R4eNmCYYMCOBmSyzV46aRPRV6yzTJoldr7dC40+wraN4Vx
+	 L2k67vK2U9fnRFZFtJ5rltWMHV46OBk+8DUCmoVDdol+5AjwDDqWpnjOoS6uBdqv4N0cP
+	 8Xyx9yDEcT9TTSX5LqOPFPrULUdyhhnZqO+LxjqRJTqf1sJeZKA0DVZvmvk2AwcQ3eA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEUL3vvk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BO6AmpCL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BA1606A31A;
-	Mon, 21 Dec 2026 21:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B189606A334;
+	Mon, 21 Dec 2026 21:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEUL3vvk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BO6AmpCL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797889035;
-	b=PO3e27yNqPnfM87t9SqxuQeRjhOThr4ebPNcpw/Jq2x3RJcJ75KK3El7Ljz4V48/EEF9
-	 LVw2aKgmoEe3hyMfVjOhEI7Deem1tdAdQzvmELltE0v/jciksiF39jFgDiRGb1OnruHd0
-	 Y1Aqt/A3eYj1jLdNHr5mx3NJNPYlpIlP+iZCBgUWRGwqXAwjlMM0d7Y07XwoSAYsG8uwo
-	 QnVuLdNIb194MaE47Z5eKkpCQyumAWnHO9kIJrn5yIUZ+sovsyCTfvXg/cqjZOsmfWBng
-	 2S8Jw+gYOjBezbWRu55G+oDC0ORnUVy88BhTf+JtxD+y6clYm8Dq/PGuJW4DI08BQIQ==
+	t=1797889036;
+	b=NutnLLI+Vz6ojaDIIcDNYOOV9jzTodYlAxYl24+Tz8gW1VMlSYS4s4FhGsgAT1KuHuJU
+	 bt6RYKeOA240zO7uPrPLzjkuAfiR90cHmY/WilUvUIkDOIvpYA1ecCB/w5WIAs1Y+bXAG
+	 7WT7JJVpjNRTk77Dd+IhhC6HhqluevHheyZgzQFw04z7ZmRB9CcgAfj9/TW7kvOlkNbxR
+	 k3MH9rLfL9ZwZvFULUWeuM3rKofAHoJ2ctzOCyOL8gcMenJQ3lqOLYlCKbNypjudotPmF
+	 +a/ZaxDCuYdGTjCoF2JHR/5ye71OLwgOloFJEHyAZ9fPbaGYbLlfJxFynARyfd2ZluA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797889035;
+	c=relaxed/relaxed; t=1797889036;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/rI6fH8/p7+Mub8d5QjEaIEcKLiBMzz6Lo8U+7agAGY=;
-	b=xz6fq/MGLA9yrfBBKWE8WU84EQQ8P31kKx/hpNBTjxCN8AfTiqaRyXYckYQL1Th6f3L2
-	 ASpsSU/sPQtsczxqZqXSYchASOAbboMk5tSwLnHDmZiASuj0xjHNGHE1IJLB0ALeCi1Yl
-	 iw+oRDCJ922PnXhskNganwvO6cw4vzERFWv2ZTTfPwDEemidtwZtiQiuewZEXj33PUyGT
-	 fHg8cb9jxBxBrbnfCsGmdTh+hdNT0j2aDgqEkRH9yAjFP8Kz0D2ERM/LnglxXo2nyugT0
-	 Nx2L3yUIYH60v99q3rE9bk2XNI4rhgvzuJ3Z04r9cL/97OQsrpOJWU8GFLHdDws+2zw==
+	bh=V6td3Z0mT7nT0r8upUxYFzGRQEcC6t8aGfSZAo2uAoI=;
+	b=yU6LmKUbpx1w2/RGa204xtLbID1/o1z7MACbwhu20d2/eoAviV+yH+Gg3dXVLVZ73R0+
+	 VQ3ndnYRIXP5m0GnPbLxPDCg0W53XOyXEfQRgVeyEp8Cu2aY0bA+Dk8o9trZPpwzr51vI
+	 cg6O8HGpKhpzfWWKMoX9StllPCLIH4yP4uzE+xLMwkF9IDAm/cIoI8cuCsEwbKi2uXlc+
+	 cjAB+hW4Yl95iev98J+ZUWWlI121jT4DM6UKlnVUV0rWsPM94ZEIk5hZt2bJ/KiW6CYZK
+	 oPkJRgc/cQG/qcIGcalSkq1dZMhulaIfW0q1MYvRQXtY0X7YU1oRAB1c2dGaEDP0FaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 26AF51F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C66E1F000DB;
 	Mon, 21 Dec 2026 21:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797889035;
-	bh=/rI6fH8/p7+Mub8d5QjEaIEcKLiBMzz6Lo8U+7agAGY=;
+	s=k20260515; t=1797889036;
+	bh=V6td3Z0mT7nT0r8upUxYFzGRQEcC6t8aGfSZAo2uAoI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lEUL3vvkU7hK5llD30TUX7UMD6njrxaZoRRLYDR2DdGE46NCfE13l3yRckkzH6tgU
-	 8Vrd2VnbSx0WAr2nvpqHF3eC4qsZeoChPg3EyzGVrqOss5DDTJFG8tdFYomjqHEdiC
-	 ELE+FIbtWu/M8ghJXsmXtLsq75Xx5S78jggH4u5yJhPVfjKoWqIg27b/tckM+Rma5f
-	 g3r8u22uPtB4l/C9+M2obNDGr8YA2Txot7xw+4Z6VFDGi2u4aaJMO4YhYskutimOJE
-	 8tjpUKjE1znRrrmPni8qYc4xFMpHyAZV51c/9cGdN0mt89t7wQHADIr3gFy1fusAP+
-	 RYhEGS6yWDZiA==
+	b=BO6AmpCLZQhxYCzjhVkSkxLEivEruOJp8gP+kqMBi6hkeYiGq7YpdNHkaf2iFx6Cb
+	 cx1jxcTyJZpBZsRHGWcaGGFPS4ZpvRGLLpQ1aYOHTvBQeNxUeTt82nVMdzMz2bu1nr
+	 QyPn8mAf7yfAArvF+ihMU8RTQJn8qKTVI7jyjwsRhQxh0TDu5OBMnEZ0lmbhVXJMwJ
+	 vFNRGrkldl0BeJkIc/y/jOVffXD6Knxt93R8v85tW9wD3gys/BpD2DVdeDrdgvzUzB
+	 rah7FT3wj4rIBEkRiYFOc0Im/01LLGunoZ6CMoLrpyu0gsZtefNjlE/n0qH3rFomVr
+	 lyXm1wlU+UlKQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A734056493;
+	by lkml.kernel.org (Postfix) with ESMTP id DC0D056495;
 	Mon, 21 Dec 2026 21:37:14 +0000 (UTC)
 From: Ahmet Zeren via B4 Relay <devnull+niko3x.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 00:37:10 +0300
-Subject: [PATCH rtw-next v4 1/2] wifi: rtw88: use the rate, bandwidth and
- GI of injected frames
+Date: Tue, 22 Dec 2026 00:37:11 +0300
+Subject: [PATCH rtw-next v4 2/2] wifi: rtw88: honour the retry count and
+ NO_ACK of injected frames
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-rtw88-inject-v4-1-c9bf511b7e30@proton.me>
+Message-Id: <20261222-b4-rtw88-inject-v4-2-c9bf511b7e30@proton.me>
 References: <20261222-b4-rtw88-inject-v4-0-c9bf511b7e30@proton.me>
 In-Reply-To: <20261222-b4-rtw88-inject-v4-0-c9bf511b7e30@proton.me>
 To: Ping-Ke Shih <pkshih@realtek.com>
@@ -92,11 +92,11 @@ Cc: linux-wireless@vger.kernel.org, Luka Gejak <luka.gejak@linux.dev>,
  Bitterblue Smith <rtl8821cerfe2@gmail.com>, Martin <martin@rfdeck.de>, 
  linux-kernel@vger.kernel.org, Ahmet Zeren <niko3x@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797889033; l=4806;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797889033; l=7407;
  i=niko3x@proton.me; s=20261119; h=from:subject:message-id;
- bh=c/U9BVb3OMF65LzWTx7nN+AkWPnERDPbDUeUZrLB/iE=;
- b=SmWkiuD1W1cQ69dQCk3lWjg5FtODfAEthcMW52Ma4ODlAenM6p/stAai4R/7cMb4Vp0SmeU0h
- 1EIH/Y9r774A4WzAwUG/NwyX6BYVh/SAFeiwv0gjqbu2ELTia2m0Xap
+ bh=KJ2NteGFlilCDRuEj/mG6XLTLgujPVidO2UhqMvVMkA=;
+ b=+M80Aj2rwGxDqzk5yVAFTL4KKVuyEBbCnofaqPH7ugZtRVqkl+TU7dUBTk7uH6v0AotCMs7eq
+ Y3fDQ4x0rfgCFW23S/BAn8xw6ET8UjvMCsrjt5PjqjEC1GvdJEnBssx
 X-Developer-Key: i=niko3x@proton.me; a=ed25519;
  pk=J4zNm2pudzQ/wF+pQ8xO+wW6jpcNa9EJ2C1g4DUAjhM=
 X-Endpoint-Received: by B4 Relay for niko3x@proton.me/20261119 with
@@ -107,119 +107,170 @@ Content-Transfer-Encoding: 7bit
 
 From: Ahmet Zeren <niko3x@proton.me>
 
-Injected frames ignore the rate, bandwidth and guard interval requested
-in their radiotap header. Data frames have no station, so USE_RATE is not
-set and the firmware rate adaptation picks the rate. Management frames
-are sent at the lowest basic rate.
+max_rate_tries is not set, so mac80211 clamps the radiotap retry count
+of injected frames to zero, and the TX descriptor retry limit is never
+programmed. Injected unicast frames, even NO_ACK ones, are retried up to
+the default limit, so frames to an absent station stall injection. The
+TX report path reports NO_ACK frames as acked or failed rather than
+IEEE80211_TX_STAT_NOACK_TRANSMITTED.
 
-Use the injected rate, bandwidth and guard interval and disable rate
-fallback, like rtw89 does since commit e96abe4fd7cd ("wifi: rtw89:
-consider data rate/bandwidth/GI for injected packets"). Injected frames
-without a radiotap rate are unchanged.
+Limit max_rate_tries by both the TX descriptor retry limit and
+IEEE80211_MAX_TX_RETRY, and program the descriptor retry limit for
+injected frames: no retries for NO_ACK frames, otherwise the radiotap
+retry count if the frame has a usable radiotap rate. In the TX report,
+report NO_ACK frames that were sent as IEEE80211_TX_STAT_NOACK_TRANSMITTED,
+including non-injected group addressed frames. An unacked unicast NO_ACK
+frame is reported as "retry over" in the V0 report and as "retry drop"
+in V1, so count those as sent too, but not frames dropped for their life
+time or by the MAC.
 
-Injected VHT frames also get the VHT rate ID that a station would get.
-With the default legacy rate ID, injected VHT MCS8 frames never went
-out on an RTL8812AU, while station frames fixed to VHT MCS8 did. Make
-get_rate_id() non-static and rename it to rtw_get_rate_id() for this.
+rtw89 got similar changes in commit 92608bb5f14f ("wifi: rtw89: honor
+ASSIGN_SEQ, retries, and NO_ACK for injected frames"). The retry limit
+fields are at the same place as TXDESC40_RETRY_LIMIT_* in the
+RTL8192EU/RTL8723BU TX descriptor of rtl8xxxu.
 
 Tested-by: Martin <martin@rfdeck.de>
 Signed-off-by: Ahmet Zeren <niko3x@proton.me>
 ---
- drivers/net/wireless/realtek/rtw88/main.c |  4 ++--
- drivers/net/wireless/realtek/rtw88/main.h |  1 +
- drivers/net/wireless/realtek/rtw88/tx.c   | 38 +++++++++++++++++++++++++++++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+ drivers/net/wireless/realtek/rtw88/fw.h   |  2 ++
+ drivers/net/wireless/realtek/rtw88/main.c |  1 +
+ drivers/net/wireless/realtek/rtw88/main.h |  3 +++
+ drivers/net/wireless/realtek/rtw88/tx.c   | 24 ++++++++++++++++++++----
+ drivers/net/wireless/realtek/rtw88/tx.h   |  2 ++
+ 5 files changed, 28 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/net/wireless/realtek/rtw88/fw.h b/drivers/net/wireless/realtek/rtw88/fw.h
+index 14bcddbd786..8bf6e076620 100644
+--- a/drivers/net/wireless/realtek/rtw88/fw.h
++++ b/drivers/net/wireless/realtek/rtw88/fw.h
+@@ -369,8 +369,10 @@ struct rtw_fw_hdr_legacy {
+ /* C2H */
+ #define GET_CCX_REPORT_SEQNUM_V0(c2h_payload)	(c2h_payload[6] & 0xfc)
+ #define GET_CCX_REPORT_STATUS_V0(c2h_payload)	(c2h_payload[0] & 0xc0)
++#define CCX_REPORT_STATUS_V0_RETRY_OVER		BIT(7)
+ #define GET_CCX_REPORT_SEQNUM_V1(c2h_payload)	(c2h_payload[8] & 0xfc)
+ #define GET_CCX_REPORT_STATUS_V1(c2h_payload)	(c2h_payload[9] & 0xc0)
++#define CCX_REPORT_STATUS_V1_RETRY_DROP		0x40
+ 
+ #define GET_SCAN_REPORT_RETURN_CODE(c2h_payload)	(c2h_payload[2] & 0xff)
+ 
 diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-index e0aee595e47..fd814bcc7d1 100644
+index fd814bcc7d1..483caff50cb 100644
 --- a/drivers/net/wireless/realtek/rtw88/main.c
 +++ b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -1040,7 +1040,7 @@ static u64 get_vht_ra_mask(struct ieee80211_sta *sta)
- 	return ra_mask;
- }
+@@ -2286,6 +2286,7 @@ int rtw_register_hw(struct rtw_dev *rtwdev, struct ieee80211_hw *hw)
+ 		max_tx_headroom += RTW_SDIO_DATA_PTR_ALIGN;
  
--static u8 get_rate_id(u8 wireless_set, enum rtw_bandwidth bw_mode, u8 tx_num)
-+u8 rtw_get_rate_id(u8 wireless_set, enum rtw_bandwidth bw_mode, u8 tx_num)
- {
- 	u8 rate_id = 0;
- 
-@@ -1319,7 +1319,7 @@ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si,
- 	    sta->deflink.ht_cap.ht_supported)
- 		tx_num = efuse->hw_cap.nss;
- 
--	rate_id = get_rate_id(wireless_set, bw_mode, tx_num);
-+	rate_id = rtw_get_rate_id(wireless_set, bw_mode, tx_num);
- 
- 	ra_mask &= rtw_rate_mask_rssi(si, wireless_set);
- 	ra_mask = rtw_rate_mask_recover(ra_mask, ra_mask_bak);
+ 	hw->extra_tx_headroom = max_tx_headroom;
++	hw->max_rate_tries = min(RTW_TX_DATA_RTY_LMT_MAX + 1, IEEE80211_MAX_TX_RETRY);
+ 	hw->queues = IEEE80211_NUM_ACS;
+ 	hw->txq_data_size = sizeof(struct rtw_txq);
+ 	hw->sta_data_size = sizeof(struct rtw_sta_info);
 diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-index f10733ddfd7..42d1bb4e36e 100644
+index 42d1bb4e36e..e9dd1a9a198 100644
 --- a/drivers/net/wireless/realtek/rtw88/main.h
 +++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -2271,6 +2271,7 @@ void rtw_chip_prepare_tx(struct rtw_dev *rtwdev);
- void rtw_vif_port_config(struct rtw_dev *rtwdev, struct rtw_vif *rtwvif,
- 			 u32 config);
- void rtw_tx_report_purge_timer(struct timer_list *t);
-+u8 rtw_get_rate_id(u8 wireless_set, enum rtw_bandwidth bw_mode, u8 tx_num);
- void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si,
- 			 bool reset_ra_mask);
- void rtw_core_scan_start(struct rtw_dev *rtwdev, struct rtw_vif *rtwvif,
+@@ -625,6 +625,9 @@ struct rtw_tx_pkt_info {
+ 	bool stbc;
+ 	bool ldpc;
+ 	bool dis_rate_fallback;
++	bool rty_lmt_en;
++	u8 data_rty_lmt;
++#define RTW_TX_DATA_RTY_LMT_MAX	0x3f
+ 	bool bmc;
+ 	bool use_rate;
+ 	bool ls;
 diff --git a/drivers/net/wireless/realtek/rtw88/tx.c b/drivers/net/wireless/realtek/rtw88/tx.c
-index b2d800535d0..1afd32273f2 100644
+index 1afd32273f2..4ea937fc1f9 100644
 --- a/drivers/net/wireless/realtek/rtw88/tx.c
 +++ b/drivers/net/wireless/realtek/rtw88/tx.c
-@@ -422,6 +422,41 @@ out:
- 	}
- }
+@@ -68,7 +68,9 @@ void rtw_tx_fill_tx_desc(struct rtw_dev *rtwdev,
+ 		      le32_encode_bits(pkt_info->nav_use_hdr, RTW_TX_DESC_W3_NAVUSEHDR) |
+ 		      le32_encode_bits(pkt_info->ampdu_factor, RTW_TX_DESC_W3_MAX_AGG_NUM);
  
-+static void rtw_tx_injected_pkt_info_update(struct rtw_dev *rtwdev,
-+					    struct rtw_tx_pkt_info *pkt_info,
-+					    struct ieee80211_tx_info *info)
-+{
-+	struct ieee80211_tx_rate *rate = &info->control.rates[0];
-+	u8 nss, mcs;
-+
-+	if (!(info->control.flags & IEEE80211_TX_CTRL_RATE_INJECT))
-+		return;
-+
-+	if (rate->flags & IEEE80211_TX_RC_80_MHZ_WIDTH)
-+		pkt_info->bw = RTW_CHANNEL_WIDTH_80;
-+	else if (rate->flags & IEEE80211_TX_RC_40_MHZ_WIDTH)
-+		pkt_info->bw = RTW_CHANNEL_WIDTH_40;
-+	else
-+		pkt_info->bw = RTW_CHANNEL_WIDTH_20;
-+
-+	if (rate->flags & IEEE80211_TX_RC_VHT_MCS) {
-+		nss = ieee80211_rate_get_vht_nss(rate);
-+		mcs = ieee80211_rate_get_vht_mcs(rate);
-+		pkt_info->rate = DESC_RATEVHT1SS_MCS0 + (nss - 1) * 10 + mcs;
-+		pkt_info->rate_id = rtw_get_rate_id(WIRELESS_OFDM | WIRELESS_VHT,
-+						    pkt_info->bw,
-+						    rtwdev->efuse.hw_cap.nss);
-+	} else if (rate->flags & IEEE80211_TX_RC_MCS) {
-+		pkt_info->rate = DESC_RATEMCS0 + rate->idx;
-+	} else {
-+		pkt_info->rate = ieee80211_get_tx_rate(rtwdev->hw, info)->hw_value;
+-	tx_desc->w4 = le32_encode_bits(pkt_info->rate, RTW_TX_DESC_W4_DATARATE);
++	tx_desc->w4 = le32_encode_bits(pkt_info->rate, RTW_TX_DESC_W4_DATARATE) |
++		      le32_encode_bits(pkt_info->rty_lmt_en, RTW_TX_DESC_W4_RTY_LMT_EN) |
++		      le32_encode_bits(pkt_info->data_rty_lmt, RTW_TX_DESC_W4_DATA_RTY_LMT);
+ 
+ 	if (rtwdev->chip->old_datarate_fb_limit)
+ 		tx_desc->w4 |= le32_encode_bits(0x1f, RTW_TX_DESC_W4_DATARATE_FB_LIMIT);
+@@ -235,13 +237,15 @@ void rtw_tx_report_enqueue(struct rtw_dev *rtwdev, struct sk_buff *skb, u8 sn)
+ EXPORT_SYMBOL(rtw_tx_report_enqueue);
+ 
+ static void rtw_tx_report_tx_status(struct rtw_dev *rtwdev,
+-				    struct sk_buff *skb, bool acked)
++				    struct sk_buff *skb, bool acked, bool sent)
+ {
+ 	struct ieee80211_tx_info *info;
+ 
+ 	info = IEEE80211_SKB_CB(skb);
+ 	ieee80211_tx_info_clear_status(info);
+-	if (acked)
++	if (sent && info->flags & IEEE80211_TX_CTL_NO_ACK)
++		info->flags |= IEEE80211_TX_STAT_NOACK_TRANSMITTED;
++	else if (acked)
+ 		info->flags |= IEEE80211_TX_STAT_ACK;
+ 	else
+ 		info->flags &= ~IEEE80211_TX_STAT_ACK;
+@@ -255,6 +259,7 @@ void rtw_tx_report_handle(struct rtw_dev *rtwdev, struct sk_buff *skb, int src)
+ 	struct rtw_c2h_cmd *c2h;
+ 	struct sk_buff *cur, *tmp;
+ 	unsigned long flags;
++	bool retry_over;
+ 	u8 sn, st;
+ 	u8 *n;
+ 
+@@ -263,9 +268,11 @@ void rtw_tx_report_handle(struct rtw_dev *rtwdev, struct sk_buff *skb, int src)
+ 	if (src == C2H_CCX_TX_RPT) {
+ 		sn = GET_CCX_REPORT_SEQNUM_V0(c2h->payload);
+ 		st = GET_CCX_REPORT_STATUS_V0(c2h->payload);
++		retry_over = st == CCX_REPORT_STATUS_V0_RETRY_OVER;
+ 	} else {
+ 		sn = GET_CCX_REPORT_SEQNUM_V1(c2h->payload);
+ 		st = GET_CCX_REPORT_STATUS_V1(c2h->payload);
++		retry_over = st == CCX_REPORT_STATUS_V1_RETRY_DROP;
+ 	}
+ 
+ 	spin_lock_irqsave(&tx_report->q_lock, flags);
+@@ -273,7 +280,8 @@ void rtw_tx_report_handle(struct rtw_dev *rtwdev, struct sk_buff *skb, int src)
+ 		n = (u8 *)IEEE80211_SKB_CB(cur)->status.status_driver_data;
+ 		if (*n == sn) {
+ 			__skb_unlink(cur, &tx_report->queue);
+-			rtw_tx_report_tx_status(rtwdev, cur, st == 0);
++			rtw_tx_report_tx_status(rtwdev, cur, st == 0,
++						st == 0 || retry_over);
+ 			break;
+ 		}
+ 	}
+@@ -429,6 +437,14 @@ static void rtw_tx_injected_pkt_info_update(struct rtw_dev *rtwdev,
+ 	struct ieee80211_tx_rate *rate = &info->control.rates[0];
+ 	u8 nss, mcs;
+ 
++	if (info->flags & IEEE80211_TX_CTL_NO_ACK) {
++		pkt_info->rty_lmt_en = true;
++		pkt_info->data_rty_lmt = 0;
++	} else if (info->control.flags & IEEE80211_TX_CTRL_RATE_INJECT) {
++		pkt_info->rty_lmt_en = true;
++		pkt_info->data_rty_lmt = rate->count - 1;
 +	}
 +
-+	pkt_info->short_gi = rate->flags & IEEE80211_TX_RC_SHORT_GI;
-+	pkt_info->use_rate = true;
-+	pkt_info->dis_rate_fallback = true;
-+}
-+
- void rtw_tx_pkt_info_update(struct rtw_dev *rtwdev,
- 			    struct rtw_tx_pkt_info *pkt_info,
- 			    struct ieee80211_sta *sta,
-@@ -449,6 +484,9 @@ void rtw_tx_pkt_info_update(struct rtw_dev *rtwdev,
- 	else if (ieee80211_is_data(fc))
- 		rtw_tx_data_pkt_info_update(rtwdev, pkt_info, sta, skb);
+ 	if (!(info->control.flags & IEEE80211_TX_CTRL_RATE_INJECT))
+ 		return;
  
-+	if (unlikely(info->flags & IEEE80211_TX_CTL_INJECTED))
-+		rtw_tx_injected_pkt_info_update(rtwdev, pkt_info, info);
-+
- 	bmc = is_broadcast_ether_addr(hdr->addr1) ||
- 	      is_multicast_ether_addr(hdr->addr1);
- 
+diff --git a/drivers/net/wireless/realtek/rtw88/tx.h b/drivers/net/wireless/realtek/rtw88/tx.h
+index f5f14d2610a..1bc4ca8788a 100644
+--- a/drivers/net/wireless/realtek/rtw88/tx.h
++++ b/drivers/net/wireless/realtek/rtw88/tx.h
+@@ -49,6 +49,8 @@ struct rtw_tx_desc {
+ #define RTW_TX_DESC_W3_MAX_AGG_NUM GENMASK(21, 17)
+ #define RTW_TX_DESC_W4_DATARATE GENMASK(6, 0)
+ #define RTW_TX_DESC_W4_DATARATE_FB_LIMIT GENMASK(12, 8)
++#define RTW_TX_DESC_W4_RTY_LMT_EN BIT(17)
++#define RTW_TX_DESC_W4_DATA_RTY_LMT GENMASK(23, 18)
+ #define RTW_TX_DESC_W4_RTSRATE GENMASK(28, 24)
+ #define RTW_TX_DESC_W5_DATA_SHORT BIT(4)
+ #define RTW_TX_DESC_W5_DATA_BW GENMASK(6, 5)
 
 -- 
 2.56.1
