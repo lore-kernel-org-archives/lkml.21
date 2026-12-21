@@ -1,113 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797876213;
-	b=EDvgnvpVZIiBBiqSBFPTAyGjCIQZ95TuPyVhJiI9ABhr4+FbtKyb6YB8MhEFYRsosQXB
-	 eDBptOhwaTSHTV85vEfirjS7sSGWCJSV6gpmpeOxKxORfBwn3sgwgaIl85kuV5gYYJjm9
-	 p6jx+z4HYZRl6XHN3dPgMkHaF1NN61UAI8Ums+sUqABfQbHtH8D57uVOp8rusNu60004p
-	 weff+KBwklutYTkqo6C1r5kp1kF1Rz2QwIwOxzGqWzrHgnxm3//eHnsk70jWclzmDUeKH
-	 DbTzE/9qCnWn7xGCUDSUTr+bixFFo0qPiIS7IQcv9MJUJ6Nx7RBK+AuDSAEKvN0K73Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876213;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iW/t3lK+8YbDvtEx0Ri1ikazyatcDDAH+duiojkc4uo=;
-	b=pWtKLMhMtyZ9mOkUh2CTZ/Ua1t3FdUC6eonpOiVyhC1Lpto9DqhSutYvYd3nFpA/tO6E
-	 q7amJ0epSmXvGDIlDlPwcMemFwRJWV4xEmzChM8II5aEuBjRfeoOTv7sBiQ0GdIwlYAnM
-	 H9LtZbhw2m7wPZIQSLgT/obrVFEXOkHBJDIQCjLAcZNCo6Ts3hHZ9gH2PesWZ3FG0l/x/
-	 8eymV4a1xAW9b/Yg9jbdH7j1wj6gVM8aMU4jMRtuNQkA+E7SzzRp62rcV8LnUZLzvnKIY
-	 7O5JDPOeUhF14ia/10ERXXwJ/R2mjnP9kbFL+UUzBsK9qhPajFecjuFZXsUCuI78gLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JF6tIDHD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.0
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010000.outbound.protection.outlook.com [52.101.56.0])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797876262;
+	b=X3wSpiI4sCMnPaGQRdXFVyPMVD2Z3aCBK8WqTay3ZaSlPnLOPpiCcyI+lRSe5MRodX5u
+	 8x+SLiNeSqm2caU65eubNHUpfdTBvGwtn/vEcbxm/nNdN9TR5zq0yTc6qeR9wlqyZOiMc
+	 XYmHUbKQO4R9ka7xaowuQ0I5w0IYsVhTRqm29yvZlP4OfgzbAwxJRH9YuCjBGIM8vpIc4
+	 9y4d3DHRMKjsF/2rfipmixoe626VNFKH9A6eXyTJ7Gsq+pdbFiIkkS/tOyMyAEfVsRR8i
+	 u5lVmpPsKO1SXUiI3jlKUOCYa9VT7AwmjwJniJckpvW1B4ebuDT/0ZAWyBXn4hiQF+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876262;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WLvAqD5Jy0LmYbQm/7Dw5prX2NI2xi4JM90pXFnEtdM=;
+	b=QKck0P6pZy9VZ07Fuw4a31Mp1DYoWCiWZMkpvQ4UpaAiXrqmRyf2RP90WjM9ABj9FbkY
+	 mVJjE0zDgImvBAK3SPEDEMv4MDmXlzhf9fUkJyeOIjcEZ8WyrBoVy9+oz01KcRO6JTXPK
+	 0TOUquWuYslScrdORyo9Q27DE/2niWox3z6BPbIq4dPGq2b5vd2jMfjz04HEHqR9sgoO4
+	 iedeDQrMmVu7UjoIi4o3jnE6XzX7daMLPI/ca81rMEtivekgrQh+DiPk6rY/jIE2L6hh5
+	 dFZektD29xzYkuAIw00vZ81veeSC8aa3tm25/KuwhyonC7mJtX4Ehb1bqyN83330o3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m7nyvYRB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bR9BZ8S7;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F9D606A643;
-	Mon, 21 Dec 2026 18:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F9D606A643
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAC3606A64D
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AAC3606A64D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JF6tIDHD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XLdPBn0t8FtXzxEUymHN589GjEJVRc52VYNoDRbw2MxiE7miGt66og2k5qNaMeAVDqGIUR1rQZWNSzNJUfygUGuK9EymT50v3DGuH/F0IISXhO28rnp1jCD8OtiR0k7V7+6uTFaHqKp3ObgcgdkZ02uZfZoSoCEjFUDAv3xuGab5N9MaXPq6AmrA2SsTjFP1wKfzTk1MRBHcA4MYTHJ6bzFjt9iI1iYLw/qpKGYVKYm3DBr817v/Tk3gRjeqkWMkrm3vU3TnZyqQF97FlcePisr8raTCHB0x0q6syyUA218Rf76zv4KKSacclkxGYfNQUrZJU0CdOV9lm+vpqPaoOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iW/t3lK+8YbDvtEx0Ri1ikazyatcDDAH+duiojkc4uo=;
- b=L6LPvVbD6rjHKcoDoUyu3uqPkkWo3gDR850M2RZ5LDf3q+A+q4GtZuwj0dpDdnfCO+47Mo0c5QvTsia6cpxVEqCm7hUuJ7GH2HWNH28CuN21p/v8HhJv3TA5PWAA4aXJzV7OrEc+MtKRO3mRlqLluLv1xGrhdDYwij7zn8tpehNo8qBF8p85K7k5orc5AXHmGztii0lKADhVUWDCR7x8lfynRcw7Ox4TawxdIzcpG6LPbgnv/WO863dlY1oQe7d5aY/5S0tAAlucJFANEvzInYSjTg6YgS4y0uyZ4NQB9FpaTn7FykhwSAXPJH1mIU75zt1l95brXHkuhSqzBBjGFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iW/t3lK+8YbDvtEx0Ri1ikazyatcDDAH+duiojkc4uo=;
- b=JF6tIDHDgJMNUKRzVjhRgJy2m7baI4pCVZM1CcAaoglA9n1UiV2+2NjdGorKwWeX3sqVs9LZWur8bhPGRsEVu0f8q5EORunEmz7hm9HdvrP6Nx4ArIZIXTNmQR6BX+EvpWuVRTt1OlhkXieefXCuax3JpWyPYvgzFhd7FqYS1QY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by DS7PR12MB8231.namprd12.prod.outlook.com (2603:10b6:8:db::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 18:03:24 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 18:03:24 +0000
-Message-ID: <df974bcb-f762-4e46-b708-4f1af0a7e6f9@amd.com>
-Date: Mon, 21 Dec 2026 23:32:05 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
- hwidth for skipped block offset
-To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>,
- "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
-Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
- "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
- "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
- "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
- "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
- "Harsora, Deep" <deep.harsora@dell.com>,
- "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
- <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
- <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
- <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
- <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
- <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
- <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
- <ae148527-7147-4849-92fe-0feecd1b019e@amd.com>
- <SJ2PR11MB8424548C7D2FCBC20B152386FF592@SJ2PR11MB8424.namprd11.prod.outlook.com>
- <4c4c6611-29b8-442f-8f45-54e7612ca830@amd.com>
- <68cee6bf-00c1-4d10-8f9f-020b16683be2@linux.dev>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <68cee6bf-00c1-4d10-8f9f-020b16683be2@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0324.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:222::19) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m7nyvYRB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bR9BZ8S7
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQKOY874404
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:04:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=WLvAqD5Jy0LmYbQm/7Dw5p
+	rX2NI2xi4JM90pXFnEtdM=; b=m7nyvYRBA5sNcHXl4fpmUT/AiSeGmeZTaDxJKn
+	YEOyvu9us7EJpbACeO7La6DoZYZtvl+MfRfBiuAMisIMiN9kl1Rt7oHFscsukTwK
+	zHBMDaFG/r0/ACcN1PzwxJi4WPz2ZjmldSTH91HJXySmmkNA36M1PkAUDJO2ZX0w
+	wD3Mjh5BEK+2WER6LwkqFZLqTyeWG97Ht0Czd9C4ulJIZYY8GGThsgmACyEXHJK5
+	k+GHS9btTbguitA6evG5XV5lpZUE6++kCCRxgnfTPWTXyV0Wyk6O2rGVmOALWmdm
+	chwv92WCZTZmFQ8Z6dWZB1oC6L2N8+UA4dSf5KPXq7jBU+AQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu1h78-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:04:21 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f59742e5d1so500765ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:04:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797876261; x=1798481061; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WLvAqD5Jy0LmYbQm/7Dw5prX2NI2xi4JM90pXFnEtdM=;
+        b=bR9BZ8S7fueHKxGDf71K9IeibKySeTi9KUNcwNKIOq7Ll8U8dtljHEra/4A99i0FqN
+         MGbz1PyzmtZkrjKwsgu+MZbM7Dlg7a1mGWLYCQ7JEk+PxbXjSznDlyg/tQo/1PT/lC/Q
+         I4dvNo/gWu9msBBrPZDQ550Hat4JpZeMJdsPqIj25fhv+GiGg6mlOQhNLkRerYrzHw5r
+         AUes1BALkX0qJjuUlSiFSjBvqrwOGSuq2duZ2iRAIZaYsUGOX71ObQBIOhfu0psY/+vA
+         xnnVu23XefCpXO64paEv+hEZWqD9r6TZLPoxsIdqW5mwCfZ0Y4NmzvBLAiRjPs/GDbOT
+         RCmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797876261; x=1798481061;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WLvAqD5Jy0LmYbQm/7Dw5prX2NI2xi4JM90pXFnEtdM=;
+        b=o65XoaRdzdeQP6aiGTvPceIPFLtfFqdhvN4kI6BTjz+amsksKmsyMRCinoKVetzZ/A
+         7XztWwhyV4dwJXI3I22pZGcwPwA5ApFpxmdizPTIy4zwPHakY+TNb+8AohbiT9AfUEYr
+         Xx4Zh62viCCQhE0yRR4dBcQp4xqJNLRLeTNLL1ClP2ad+Glj9+ke0IPgAhThPihJN1UD
+         lvw/9xl8zjfvydWkimj+nrGpM8nGhDQWfaskJSLQy8osp1BP1rJZdiONpbfL/rVutKJp
+         Yv3s0hH2q38A2IQHrEGN3RyQ+MWxlfJj8/fHJTUz1tLO4Qp0lOgv90cZf0IokodB+apE
+         KRSg==
+X-Forwarded-Encrypted: i=1; AL+hErHsX0y78e4J6iADurj5i53S+Q6wryFEleKHVUx0/WyKODuSjzXUu16eFBsapz1jdwXut/2tIM2mxh7MeAI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFZjNFIYmRpCAmqmSuOJ0ozVFdneyCKU41QJ8UKYPKGrQlLGZu
+	0uF4Xd9UuOYiWOoBrn3eh2qSJUn+kW62Gf69pWPZkR29o1h/NZezjV4b8jllA7Rz1tQMLhe3Iu+
+	uQHJZTujC+q7X/Ze75fZz3zGHjVQXInf4UR1bCQL9R9wMvYGXPhRIhyaUHBfJZZ5S9aU=
+X-Gm-Gg: AZFdTZcoynyjZnZ/eWNdrtcXGEE8swUG5ect2MzMj+PPqR7rru9vSuodHFAB2Z9Pcxj
+	J4YVFcWcnwE5/L9T4w/Nh72kseL+fdVnows2AtXSR0evAU+16hUVml1L2cC2tfxCW+NZ/40iOZT
+	w5hwOYCf00YIUDHbz+JOQUeIgttnOomK7nTbu1Sr+uGfC1yYZqLC48SJwpIS7GclltFL/K/V4dI
+	kM6aDrZA/n/D6ZrruRRMaZGTpOaA64pnBjgx3j4eeCx+hnL3q7ew0qgHDHu0PAvenKCKSaHWQI1
+	nlw/ZX5q/kg/3EbEYMboJqsoE78uXLatut9tsuIjBBmj6jvUQCKdSP9x/f7/91kHW9ANbgkaSIN
+	OfReqNsQAfOE/f3OKaigsTq1SK0j/rw6pdoSEnaxJhf/S/cFoBUB7xYeZoUoV2sIplyv9mky0+7
+	0ADbNZzV+e
+X-Received: by 2002:a17:902:c403:b0:2f3:c6cb:2484 with SMTP id d9443c01a7336-2f590d75ad8mr63117355ad.27.1797876260560;
+        Mon, 21 Dec 2026 10:04:20 -0800 (PST)
+X-Received: by 2002:a17:902:c403:b0:2f3:c6cb:2484 with SMTP id d9443c01a7336-2f590d75ad8mr63117185ad.27.1797876260026;
+        Mon, 21 Dec 2026 10:04:20 -0800 (PST)
+Received: from hu-tdas-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm50245655ad.21.2026.12.21.10.04.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 10:04:19 -0800 (PST)
+From: Taniya Das <taniya.das@oss.qualcomm.com>
+Subject: [PATCH v2 0/4] pwm: qcom: add Shikra PWM controller
+Date: Mon, 21 Dec 2026 23:34:10 +0530
+Message-Id: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,188 +114,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|DS7PR12MB8231:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8750632f-cc1b-40fc-6b24-08df5f8cb457
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261102123227099003|261026140227099003|261026121527099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	kwpgs2/120XYa0kUcrfAQt0kSNqXDhSGP914YdtfhUTYKQqynzf2/8WOIKTWZCWdbbL5lZEhUKOwRoc8ZZbaV9ScApuDlI2MyWNjq7Ojl2P3owQpEB7jrF8Tou/Nxql8qGmtRZdK3EFQ1dhmcYLjBQzNqRAbgW1hXzM8DXQNTppxJQexdR9XU/+vLrDips7F4TEp1G456iAdnYVA56t/VOc++6l3imO1AvLgD3+iGQcsdK6bnFHsjRutQGf37dsrFKT7QuHKLyPldq0xhJ6lhzvbYouEOKWJCjLoLy7WLB5txQRvM8zm45sFe6XzymZxrvJg6tmkyKgSoP7orwbKs6jssjCRDoZSMuiR8FZG+1UTa65M3L7uMKZQGdfFFO2yivOmEvCeu7ifgSdOs/lZeeuoq1oMkeLVntUxks98fFl3Z5YRpGCxY3uzYZdqgRLJZqfFwCkopllH3c/SS2C50xEDuEE0mlB0qB7Uy73rJKgKRB62ctX9Wc845VrP8F7rRD714Xd5+qGUfdH751QKZcAJB3UxhLE4OMnYoLK8BKj8z93Nh2O7+1WfQCIgwAc0rgGI8qJhKlYc/M3jTzKjhWSvI2mo8hMmP8tZa0a14P1hCjEmyqWB4/qBsLxHycDgf2rosGcKdehJ2voqJJYRvgY6jPZKzuhgUxtdbXQsrFY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261026121527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Mk9vNEVtVkhEcUQwTVZkSEdRMk5leldISEhiUUtxaUJYS0YxQzNTWXVXR3Bj?=
- =?utf-8?B?L2ZMTlhqbXpIaEJDb3N4NG9JYXRyUk56MWxJSFNQK0MvbGxuZnh1QzRSNVJr?=
- =?utf-8?B?anNwcndRQUt1SkhYN2JscE1jMmZNMUxGeWo4UFBsV0ZHNmRwL0o2ZmZQQTJO?=
- =?utf-8?B?dmRtL1B6Z21tOTVaNVV2SUdOVFAwdnNPWXZwUWdVa2ZZckIrVU9OVjdCOUJS?=
- =?utf-8?B?cGVrbDJHMTN3U1hUUWxlTWVFSTBiVFpCL2VmZkhOVmwxOGQ3VkplZGdtVm00?=
- =?utf-8?B?UGJQbDdoUTc3bmpkRFdGTmN2cVVFV1RVZmptSVdrYksyZGxydGFmakJQVngx?=
- =?utf-8?B?aFZnK2NURks3UDIvNlBIS2VzRUlyc3Z0aDRSSnU0TDRRc2ZaN0VLUzJRc1cz?=
- =?utf-8?B?enJsVUt5QUt5NTFabWJYSUVmWW4wZ1k3K3ZnUzRMSjhiQlRIZ285R2VGekQv?=
- =?utf-8?B?REI4VUlBNDhUMUVhSDlhQjZTczluK0Z2dmhKalA0ZzZkRTBCeFVYS1NDeHll?=
- =?utf-8?B?alA2Q2NFK256MFY5UnJpRTRHYWxONVNYK0M1NWRNZERhVWd3V0NrZll0M2Ra?=
- =?utf-8?B?ZTZCMlg3L1M0a0lTSW80dDlHT241dWhYc1M5RkI5bU9oR3c1eld6Y1ZjNjBS?=
- =?utf-8?B?em9rMjh5c29JZzhoeXBkVEFvb09EVDR0WDBkSVdXclNVWk9WMWVXaWRPU3ov?=
- =?utf-8?B?WlFuSEZLUjNQUFBnbTdTY3pPekllYmU1Y1RnQ2cycVdFQTlRMlNMNU0vNG1H?=
- =?utf-8?B?aG1mR0U4QU9TeS9FNG1BR3J2eGRDK2h0ZUVJNGJMeUNjZllYTE5CWXAzVjBO?=
- =?utf-8?B?aDRkbXVDT3E1THBDR2xibXUyNXFka3dzaklMR2pMQ0Jld0dQL3pvOGRHSUNt?=
- =?utf-8?B?OUd0T0JTSFpwR2JCM3hnak1PcHhUMjJXNlErUnFKb3RmbU1rcnB4RGpjaW5O?=
- =?utf-8?B?c1ZTTkNMNXBib2JhN1czU3NRVW1Xb0JMbG9SRU5hRlhFWWhyc0xUbklPd2RL?=
- =?utf-8?B?YWtBcW5HL2lla3BaYm9tekx4cjczWEtnRUdGQkhVNGswY1pJQ1V3S2x2Q1JG?=
- =?utf-8?B?cVAvOWt1Z0hLbVdHZ1dKUHJoYkg4bi9WVGpiY2NOMDF4YlJyMStuSEdFQk9M?=
- =?utf-8?B?OTc3TGhoRzFzZElFdjc0M0pFMFhwdzQ4WU5XUWNZenhFUVlOOUhkb0hjVmZ1?=
- =?utf-8?B?ZmVzM28yK1RYMDNBT3NDbUFqZ2ZqaDNVVnF4cUZBYStXeXhMWnVwKzF0OTc5?=
- =?utf-8?B?MnZ5M0RTL0FVOU9YZmN3MDJGT2FpMFFQNnpIT2lNVTc0VzI3U2d2WDQvL042?=
- =?utf-8?B?OHBlak9xN0ZIdFFURFRqck1HWmhESmt0MTg0aXdPYUkxY3JUYXA5UmkvM1h5?=
- =?utf-8?B?Ym5CdlZrR1ZtQzVMK0RvNHdOanBuT1VqWit2V0F5THJuQ3FBbnpXVzIvcmd3?=
- =?utf-8?B?ZXNrZDBEMVhvQ2JJVlB3RTJPeVZySWpGMU5ETVYvTCs5MDZJTXJ1T29TWjVT?=
- =?utf-8?B?M0RKV0dOREJUekl0TmVESEpYMGZFMjNZbjlubmtqcmpzL25tV2tacU81R05K?=
- =?utf-8?B?QWd2Y3BSN245Zmk2Q2lvOTRPZUdXNjdBYUR4M1R0cHlydysrOG5WV1k3OUY4?=
- =?utf-8?B?Yy91b2IxMTh4WkkxUUhiTWZIcXRRQ05GZ1JpSkROMm0yemd3WkFLZ0JtRUFQ?=
- =?utf-8?B?SHcrbjFleDFyT1VCWDNTeXJickkrSjFsUFkzTW9kQVQyT2Y5Z3JuSFhrWmg1?=
- =?utf-8?B?THpHcWx2MEthQnpkcWVLYzB1VFpUVVJRb2duRmIvc3VlY2JjTlZ6TmdEdHE4?=
- =?utf-8?B?TzArS0RHdk5yTHNKQmovTEVReFNTN1JtRTFCanJubS8rQ3p4TWNXRkJNVE5L?=
- =?utf-8?B?eHdJeGI3T2VoQy9nSEpKWlRwejZ1WFFVK0sraW1keWRlcW1IYnp2dGJlcGNL?=
- =?utf-8?B?d1F3ckozeTNmRlNOUktEUnoyUytwQkZ6UWdTWFdJbzc4NDIyNHRZbDR1U3BR?=
- =?utf-8?B?MHpoaHhKNmtvb3hnTS8rVFQ5R1Z3TlpsVC9jRDFPYlpnQ3NLWFZ1RlZNamdM?=
- =?utf-8?B?MnZwY2ZmV1pXNnlFT3J3ek5iSnUyMTdzNGxSandjSVJhS29KMUVselNZT3Fz?=
- =?utf-8?B?bGd0cU1QL0k2b0FKcys4UUFDRkdCZUdWaDVCZ0I3aHBicGxZL3hSTGNRbk1U?=
- =?utf-8?B?S0cwRTZCcWs1UEg2ZUx3eXRpSG1aemFZajdnRDVzQlN4ZXMzS2QrSWZEZDV2?=
- =?utf-8?B?S1VEclluY3JuWEgzT25xS2VxVzZXK1RUUFdMY2JRZDUwQTlYMC8rUzc4ejNt?=
- =?utf-8?B?c2FJZHlaYmJYMFhyZ05YVUlETlR3bnlOVXRBb3FReHpDTUVvazN2dz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8750632f-cc1b-40fc-6b24-08df5f8cb457
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 18:03:24.0467
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: R1FA4Ihlyk0mBNa3x7STTWAFbt8nTIJ4vAU0zjMHzHEXO6huJMER9FYN7MVUYkqESgru2idha22RxZ40KZxw4g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8231
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIABpqKWsC/3WNTQ6CMBCFr0JmbQkttkZX3MMQUmGQiZZCR6uGc
+ Hcrezcv+V7ezwKMgZDhlC0QMBKTHxOoXQbtYMcrCuoSgyqUkVIaMb1cM7feNTzQLVhhTamVufS
+ 2U0dIrSlgT+9t8VwnHogfPny2gyh/7v+tKEUhzAFxr3Vpu1ZXnjmfn/aeQi5PAvW6rl8ctXf2t
+ QAAAA==
+X-Change-ID: 20261116-pwm_qcom_shikra-a63526bfad29
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15-dev-aa3f6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX2Co4rMoE9NQ6
+ gPB1g23EQkvdVPV4Ea0zG1BTf/47/RG7aD/P/VYTaCeCNCSPrh82BP5x8IT4ahiOfjo2KxLv/Fh
+ IVIqfTdH04WcgxigX9xJ2mY17VyXQeTqZyBsuW3LUNErjOS5HXqoQcYGoYdSgVShqWKu1ol0QbD
+ A5tzM6DENPgCJtMy44KrbsLX5y7aB8qHFToxRLhUbttbSvqrIybhWaG8MNOMz52NWCNRZ3k5AAy
+ JSLWAtcFBX+O2rZo8I2KGpv9nGhOGwPZwrvUd4iFJIeLyBuXp7wo2nNSd2eHLaeSoTDRH5/foOd
+ kCUNBt87za1nWQqp+Up0Qa+s5Z1xlWgxq5G45fcCkQ6n+qwWA1JY9oyFRVqRDEs1XaCvu+tKkNz
+ 3RuwBSSoEyEtcQF0z8WwjxwGcYXA89+kQgTipZa38M8OfWi6VLnWV7nxbAA/mO2B28W5pujsZYR
+ UZVE7e32b3ChqJjEK9Q==
+X-Proofpoint-ORIG-GUID: XN9nJSB9rMcqsvAD9PIVHki9uMIk4Mz0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXy+zjttkwthZ5
+ NM819MsfYIyxl1PCURF4v2UFMYc4ptS05CRo+WjBzphHiPaP9v8n1gON/QF3pFkkuzpv67vO1YP
+ 4Dve/21xYo2U1zsRtsA+kto00bh7O4I=
+X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b296a25 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ZxpAdfkLfICkaxKmuEYA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-GUID: XN9nJSB9rMcqsvAD9PIVHki9uMIk4Mz0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
+Add support for the Pulse Width Modulation (PWM) controller found on
+Qualcomm Shikra SoCs.
 
+The controller exposes a shared output-enable register and ten PWM
+frames in one MMIO region. The driver derives each frame's register
+offset from its PWM channel number and retains the shared AHB and PWM
+core clocks while any output is active.
 
-On 12/21/26 19:07, Pierre-Louis Bossart wrote:
->>>>>> In all three cases bits_per_col = payload_bw = 32 exactly, so the
->>>>>> old formula lands on an exact integer boundary: 1 column provides
->>>>>> slots 0..31, but the payload at BO=1..32 requires slot 32, which
->>>>>> falls outside the window.
->>>>> Humm, I don't quite get why the offset would be set to 1 by default. In
->>>>> all my simulations I only used a non-zero offset to deal with specific
->>>>> channel mappings or corner cases with streams having different
->>>>> bandwidths. An offset of one was only used for PDM, never for PCM.
->>>>>
->>>>> For 50 rows 24 bit data the assumption was that we'd use one column and
->>>>> have two unused row48 and row49. If we use an offset of 1, then we'd
->>>>> have an empty row0 and an empty row49, that doesn't sound right. Bard,
->>>>> can you check what the hstart/hstop/offset are for typical uses?
->>>>>
->>>>> Wondering if it's an off-by-one error we never detected?
->>>> On AMD ACP7B/7E/7F there is a hardware constraint: transitioning
->>>> block_offset from a non-zero value to zero on an active stream is not
->>>> supported. When this transition occurs — for example when multiple
->>>> streams are running and one stream is closed, causing block_offset to
->>>> be recomputed to zero for a remaining active stream — data loss is
->>>> observed on that stream until the next SSP frame is issued.
-> Erm, really? That doesn't sound right, sorry.
->
-> 1. Bank switches with multiple streams are supposed to happen on an SSP
-> boundary, which is the point where it's safe to do those register
-> changes. This is very important when the streams don't share the same
-> frequency, number of channels and word length.
-Agreed. AMD platforms follow the same approach, with all bank switches
-performed at SSP frame boundaries through the standard SoundWire
-framework bank switch mechanism.
-> 2. the block offset is in a banked register, and in theory it can take
-> any value between 0 and 255. I don't quite get why the change to a
-> non-zero value would cause any issue - unless you modify this register
-> without the bank switch procedure, in which case the spec says 'you are
-> on your own'.
-Agreed. The SoundWire specification permits a block offset of zero.
-However, ACP7B/7E/7F have a  limitation that prevents using
-zero as the block offset. We therefore use a non-zero offset, which
-meets our current audio requirements.
+The series adds the Devicetree binding, waveform API driver and Shikra
+SoC PWM node. It also enables the driver as a module in arm64 defconfig.
+The SoC node remains disabled until a board enables it.
 
->
->>>> Using port_bo = 1 as the floor prevents this non-zero-to-zero
->>>> transition from ever happening during stream management. This is an
->>>> intentional constraint, not an off-by-one error.
-> with all due respect, I can't think the hardware folks actually looked
-> at this algorithm which set port_bo = 1 - when all simulations shared in
-> the WG and examples in the spec *never* use such an offset.
->
->>>> Given that BO=0 is excluded, the payload for a stream occupies
->>>> BO=1..payload_bw across the allocated columns. The original hwidth
->>>> formula ceil(sel_col * payload_bw / full_bw) provides exactly
->>>> payload_bw bit-slot positions (0..payload_bw-1) when sel_col *
->>>> payload_bw is divisible by full_bw, leaving position payload_bw
->>>> unreachable. The fix ceil(sel_col * (payload_bw + 1) / full_bw)
->>>> is correct for AMD hardware.
->>> Thanks for explaining the hardware constraint.
->>>
->>> However, port_bo = 1 has been in the generic allocation since it was
->>> added in commit 9026118f20e2, and it was written for Intel. If I
->>> understand it correctly, your existing platforms don't use the generic
->>> code but amd_sdw_compute_params() with your own port_offset_map. So
->>> the initial offset of 1 was not chosen for the ACP7B/7E/7F constraint.
->> This needs a correction. ACP63, ACP70, ACP71 and ACP72 all use
->> amd_acp63_sdw_compute_params() with a dedicated port_offset_map and
->> do not call sdw_compute_port_params(). ACP7B/7E/7F is a new platform
->> family introduced in this series. amd_acp7x_sdw_compute_params() calls
->> sdw_compute_port_params() directly, making the generic hwidth formula
->> and port_bo the active code path for ACP7B/7E/7F. It is the first AMD
->> platform to use the generic bandwidth allocation algorithm.
->>
->> The +1 in sdw_compute_hwidth() is required for ACP7B/7E/7F. When
->> sel_col * payload_bw is exactly divisible by full_bw, the old formula
->> produces an hwidth that covers slots 0..payload_bw-1. Since ACP7B/7E/7F
->> starts payload at BO=1, the payload occupies slots 1..payload_bw and
->> slot payload_bw falls outside the hstart/hstop window, causing audio
->> corruption.
->>
->> Your suggestion to make the initial block offset explicit is a good
->> improvement. We will add initial_block_offset to struct sdw_master_prop
->> (default 0). ACP7B/7E/7F will set it to 1 in amd_prop_read() to
->> enforce the hardware constraint that block_offset must never transition
->> from non-zero to zero on an active stream.
->>
->> sdw_compute_hwidth() will use initial_block_offset instead of the
->> hardcoded 1:
->>
->>      ceil(col * (payload_bw + initial_block_offset) / full_bw)
->>
->> _sdw_compute_port_params() will replace port_bo = 1 with:
->>
->>      port_bo = bus->prop.initial_block_offset;
->>
->> For ACP7B/7E/7F (initial_block_offset = 1) the fix is preserved.
->> For Intel and other managers (initial_block_offset = 0) the original
->> formula is restored.
->>
->> Bard, are you okay to go ahead with this approach? If so we will
->> post v4 with this restructuring.
->>> Since the constraint is specific to ACP7B/7E/7F, would it be possible
->>> to handle it on the AMD side? For example, the manager could provide
->>> the initial block offset (0 by default, 1 for ACP7B/7E/7F), and the
->>> hwidth calculation could take that offset into account instead of
->>> always adding 1. That way the generic code can start at offset 0 for
->>> the other managers, and AMD still avoids the non-zero to zero
->>> transition.
-> I would respectfully ask that AMD confirm that all bank switches are
-> done on an SSP frame boundary and double-check what happens if they use
-> an offset of zero with a bank switch done on an SSP frame boundary.
-All bank switches on AMD platforms are performed at SSP frame
-boundaries. However, using a zero block offset is a known limitation
-on ACP7B/7E/7F platforms.
+The series is based on linux-next 20261218, which already includes the
+GCC PWM XO512 divider and allows the PWM core clock to run at 9.6 MHz.
 
-As discussed, we will add initial_block_offset to struct
-sdw_master_prop, defaulting to zero. ACP7B/7E/7F will set it to 1
-in amd_prop_read(). Both sdw_compute_hwidth() and
-_sdw_compute_port_params() will use this property instead of a
-hardcoded value of 1, preserving the existing behavior for other
-SoundWire managers.
+The generated arm64 defconfig was checked for CONFIG_PWM_QCOM=m, and
+pwm-qcom.o was cross-compiled successfully. GPT-6.2 Sol assisted with
+the binding, driver and DTS revisions in response to review.
+
+Changes in v2:
+- Use one MMIO range for the controller and all ten frames. Drop frame
+  child nodes and qcom,frame-index; use the channel in the PWM specifier
+  and the fixed frame stride (Krzysztof Kozlowski).
+- Remove the unused pwm: label (Sashiko). Remove ranges and the child
+  address and size cells now that there are no frame child nodes.
+- Replace .apply() and .get_state() with waveform callbacks and drop the
+  callback-side pwm_get_state() call (Uwe Kleine-König).
+- Document the hardware limitations and use fixed Shikra frame geometry
+  (Uwe Kleine-König).
+- Drop <linux/mod_devicetable.h>, use devm_kzalloc_objs() for the frame
+  array, and clean up register and bit names, driver identifiers, error
+  message capitalization and the OF match-table terminator
+  (Uwe Kleine-König).
+- Enable CONFIG_PWM_QCOM=m in arm64 defconfig.
+- Rebase onto linux-next 20261218, which includes the GCC PWM clock
+  changes, and drop the separate prerequisite.
+- Link to v1: https://lore.kernel.org/r/20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com
+
+---
+Taniya Das (4):
+      dt-bindings: pwm: Add Qualcomm Shikra PWM controller
+      pwm: qcom: Add support for Shikra PWM controller
+      arm64: dts: qcom: shikra: Add PWM controller node
+      arm64: defconfig: Enable the Qualcomm PWM driver
+
+ .../devicetree/bindings/pwm/qcom,shikra-pwm.yaml   |  79 +++
+ arch/arm64/boot/dts/qcom/shikra.dtsi               |  12 +
+ arch/arm64/configs/defconfig                       |   1 +
+ drivers/pwm/Kconfig                                |  13 +
+ drivers/pwm/Makefile                               |   1 +
+ drivers/pwm/pwm-qcom.c                             | 541 +++++++++++++++++++++
+ 6 files changed, 647 insertions(+)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261116-pwm_qcom_shikra-a63526bfad29
+
+Best regards,
+-- 
+Taniya Das <taniya.das@oss.qualcomm.com>
+
