@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869528;
-	b=QW3PeEUZ52rsu8vysARr7++MCEEPQzWLu0bwu7CdzjscCm8DBKjaEaZllBcbJLwZKOe9
-	 mUCvQTdEOgrWmPAhTa7OLJxjYW7/37T8Rjz8OM3FjUqXkvyEoSw3cTN41ZAZe+blqE/EG
-	 xVbVfmSbsmi507W8E3nt6LMqhAEkI5NHxoZmuZ0ZIj+YmIO9g3BjMD8RINUKWWoYPDzQt
-	 x2DH9eqLEx67mGJTlQWkW4C1sj7xCbTsjhwYt/m3mfgIj2Q7vJ2Cw7tqC6UuPK017elKm
-	 UuI1Uqc5FLmSiL5S1kG4xsHOdPPECtZbvyiUX30SLYIo1YE3xsZCb/28EBoKZiWE2Dw==
+	t=1797869535;
+	b=BFh030mMc3J2NoUXe6jZmkGdVbTuesdhdyD4kXi314jutmsvn/91zd2s8pPoU1bwBhVy
+	 +xAt3dFQ3c+EwkNez+Wg+TO85uxrzV+anB91g/fsoWOsITq+GWucL4SXXU3xS9A1qSDGw
+	 KwpU0+g+qypFNIR0cz2ItDt5mWNZqRF7xse913aWSaZuzp5jCgOlwZbPdn2zUBHtehiOJ
+	 1PcwKg68BtP2chQDA11P4ZtSofp8mSq/xT1kX1QG6JusTRM+Octk5mVTYWy7RW9qH4bQD
+	 sJ8pmmD+qYbtVoepzspaYZZI4EGP2PDYE9a/Ez4FFbk+0Yn7tSWaEoIaGS4kDfxkmmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869535;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zqCBunntVyEpN/ixC+1DQTG6ROLThVT1UTllIdoAFj4=;
-	b=jpKRFDNltKk288TRMKUKcRct4NGVA8h7NXtYOB5GOLrbWwupgoyT1KFicE42Hh+9Rsns
-	 BQ+6Zu5pdb0xvwiOcsijkG798891pj+Ni6CfHwFDaaAnS+imlqEo7ROFwtOxXB/SzaYly
-	 hfjzIbwpfmGAUFzZlg0HSzUSls8//2B7+PdIjRRoNWPxKwkJnwQIrTD3shzXonUVVdHHl
-	 5cXO9fpMKTCX7kWh7K6iwYFCV2i8CjatoY2/mTnM5QcvTphCHyziN5ipNWOL9uh1gvjfO
-	 FUPsIvfP2o61aJEj1J3j+PA7JakzeTgGGwcHlSuBN9lUg4DqYlAGyGFiONydhbIaULQ==
+	bh=egT3oxUfDOvzJyz6XrtqRuHRuwf+INpXKhND/d8JWio=;
+	b=ShapKTdEyBVKMzRGaJDidDrXMyIetpm/z5mUeN4rFqNmMSZ3O9e9rdTV29n47imGKG8W
+	 XFCzw5AfgGYsoS0YSOGouBUZaK+amuPL2F6sIvAGS4gTVCqGwikICmzhzq8gFAl4Q775h
+	 eiZy5Y7XaB8Fpt5GTIZSofSQ2nhxixvtuF1WUWXdeRITrS9W9Lrd5VD6YfkiXXgJed4s8
+	 bolyRKe112X9n64RsijRZDXW0ozO5RoM8SsdOFa6Lt3cs6bHgbjLjPURS39bQ2GRc+Zqr
+	 g6s9hnlpFhAXSIzuUsPqSx3bzCINIiKS3k0wUeXgHfFpokQ2gjjdGN4N+Gp1rtv4AZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2cKGgj5;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFO07QVJ;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DD1606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DD1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7252606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:12:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7252606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2cKGgj5
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1916252b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:12:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFO07QVJ
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f23e273f34so1120546b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:12:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797869528; x=1798474328; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797869534; x=1798474334; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zqCBunntVyEpN/ixC+1DQTG6ROLThVT1UTllIdoAFj4=;
-        b=i2cKGgj55O43gcJNYpPtsuQWG75mqdirEMiSLDHJwr3qfprC1LRB6bHy1mI8T1YKhj
-         aZWFE6Aqjgu/SzH2Pp0xIsDib45kwApZNoSy3me0kagCyymlPrJ4Enb/fp1ZKqm875Ut
-         hf1ZncmcyksCYSYPU96sKuD4fyhMic6NXHU/lTGwK0LWPLp00W0FwBgobzagZl16pVtZ
-         wHbT6I0dCvlwx8eUD/fIWD5o0r0OZfH4qXa5RJo/11Cd9EM5SeYs+sKh6pmd4LTuAu/D
-         FoReVCRSBmW9JBMsOaDw2xcuT3wtZco1hJApJG4oVSBoPOoSxc/5q8Jnq2i1mbwI2miU
-         SoTg==
+        bh=egT3oxUfDOvzJyz6XrtqRuHRuwf+INpXKhND/d8JWio=;
+        b=aFO07QVJdwrSO4O4PGgEa6IxsxgJS5liKMkn0FZp707zf4IP8bpPAenBYTL5mZMslu
+         hYmYk5muj3w9F9+cEVAMiAIT6v2fNVghqnHM34D43NHOQUDi4VMenbL0Hu3b0f+Q86pG
+         shDpsaIcprLIm7fKUM4np2VZ3OsiBOGbruBBuIxu/+AtnhaBs1pSO5G+cOyxAizhfvzv
+         7DWNW2dr3H+76C5WKgxXj7IH9ZOxqwvQBwDpfK7vgHJFAIfWx2XSONIDX3eEblhoZXYB
+         jE8P7H9yTgZNCvqhT0KenE/0BYXMVwM+iuq8gk3Terw+mP7CJ4ktW/0WO/kO3Nbp+116
+         7TcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869528; x=1798474328;
+        d=1e100.net; s=20260707; t=1797869534; x=1798474334;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zqCBunntVyEpN/ixC+1DQTG6ROLThVT1UTllIdoAFj4=;
-        b=aTNAp31SWarymiVmJwSCThzjm5t/G+LqUkcHhyMWCeVnTxbZdSauICGVhxCZlNTAOL
-         I4qzhkMQpDBNoaIROW1lzyL+Haoq9dqNUBNNGfAw3OragUBe/Hi7bZmnhTxrkJXnbPt4
-         LYPHlKixHUwnwGqMXwcY8kekWzSZd7sSKc2/PDhLhLifrL9b8WP4W84lpL0kJUJKBOWQ
-         hGuVoKQJdydOmrvT+G9Y6CXWKA86+8B8Y1+UCNCDWe7NQjAfw3WStUTgfM8ltPdecvLP
-         SoTZ6mWmoB2nb9kRymcFyiir1lJNbay+sxU5DpJyu1NALLmUK0bnB+327j4FP6+gQiUw
-         nUQA==
-X-Forwarded-Encrypted: i=1; AL+hErHGXtsxyib/3u3I38LHyQcxSZd50bSWBbHYTsdPpJmfNepVtN9lrXS1BAxLu7PQqnFkRsQ07zJgXRAVNzA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNIeAfvDonIDoGxDJns4JS+va8jIzt6CptTRSk9KlOM9Jas6X6
-	sWP4E4OlTDBz7Q86U53hdaOCuI8C0ZhYQmGxFKa1dCYdrKzBvFkrcnFE
-X-Gm-Gg: AZFdTZeUcvZJJ22RBuolwg9/Uu0rMYrAsjO81tNuNT4N38tPpyB9eTCnYzlUv2VuLNv
-	Dn+/JnsDM0ZwaR97n1xHsfcpFUtWjIuCzFaXciNkxcOjnx0WhSFJVlfuB8Cg/jSTdsdIk719vhg
-	j9TholeSTQ7ipDJUE/Xh3CVHdFA33e0xrYidZ1TeK6XkCkWGFJ5ZlndnJczdGQTqlCikCasYJtN
-	H+VAkqjV+GbN3Md3p9jhUnp9h7sxPLAGsA0TO2VOvh1eIJE7jaP+xfvNiTXs84ZBHgkk+pJTHfx
-	6YqsMk09xm3lcda+OmVZWF291+AdNkpV1aBZ9aLA5jkxhXNGx6IoCOCClswcDK3wAa9fGZynDl5
-	79EwnFpMuoa1EloruZkSdTV2rWO/IneJVKv4sg+kgOi4LX8hsa5Q/omgEJUrzZkuQhDGAahfJbY
-	9wTH3ILJclCkricqfVoDO8UHf7tClw/ipjOcJSXhyCYuSv7LXGgL6GaOkopehEGt6NXKts0y683
-	AGcba6e7WB2tLQPmLYfpsQ0Tx12i977cs96uIP13v5V7jPCEyGinFVUUPFdnLhEXxd5fi+Dq3ov
-	eayQDEJkuVRlND4a5g3L/1eS9MeShnoo09RqmcgOyZGk2U903KBryhhQH+rw7STJoni1Zxq1hhe
-	tW5v5HfBnlnhIs4voq+RhUzeNxugPzmpjiXROEOBfYfCCTzHuq9bSlknS2d0j9hLxYwO5avQpdE
-	KMTrq2uAPAwAsR+/cmguM+I26pkCOtxA0xPPgohJjvjZLckuRV7+G6DzRUZJADtw==
-X-Received: by 2002:aa7:88c1:0:b0:8e0:a101:9fe5 with SMTP id d2e1a72fcca58-8f2460e8556mr5742012b3a.14.1797869527627;
-        Mon, 21 Dec 2026 08:12:07 -0800 (PST)
+        bh=egT3oxUfDOvzJyz6XrtqRuHRuwf+INpXKhND/d8JWio=;
+        b=N+Z18iwvPEnV346LWTOseRRVqqw/o7N+PoG6Raz15DaxRdwmZLi64SdYZff46bVku3
+         GVS94b9yRQ4AdDaryPbYHygP5PDrxrVkSq55ar1VxPXdy6g9ebFqaDvpmjg7MMrqpE8S
+         qJti/5fN7uTt1H3eWD7AmRfMTd5NrV2yyNnuZtj1FawF1APCOxGyASg50Cz368tb9MuB
+         mCQnW0A29JdWncMK2v2X/8OPzjlNXXwUC5GkPGD6frOOFLF9AJPoE62chU3eC7g+y/ZZ
+         JoGFz1nfXTM6BfxDbTkSEFNbP650aOUIvllwk2207rBdapabFpW3zV38mnpNYrSN7pW7
+         0iAw==
+X-Forwarded-Encrypted: i=1; AL+hErGqOoSkboeQstOnqUtZzUSRyud8+nQdQWgARg/B48cqlmfT2Q+9t/aQdU34k1vpGQm5Mh+CkXiXzMQqY0Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGmb8LByk43xPPdvbBi5igcxGhgiFOYoAWuHIKX35xdFPCXRQl
+	NkNFh4jbaBbVoINGy24Aay9Tzd/tTrbYVpvy+yOhOUNWNONdWTpceBVw
+X-Gm-Gg: AZFdTZf6dhwAbDSK2XLDpCo/3GrqKfWXWsQ9KNQMtWmNRzj0Og8ZHegh1xQ0ryy81nX
+	MbyeNCt9xL4OkjE7e+/QVcww+A5WRUOmTFQE0KrqzPZsN5BHdfULZrbpHsvDEvaVX7k+j/u0f23
+	l3mW8m4wg2KJciltpH4y9OHX0M3nE7tK7yCdefbYbi0dioiNTancqNn7SD6r5qBtb7oP5SMEvru
+	OPmkH3gxUmBkOgmZEEYwNOVdOZRLtE/nYKsnw5gQYywMafA+DniS0I5Xw5NfaKj4ruvWKbDl0Fu
+	bKGUdovXaDSKFNw3gJkmpVS5gO+vq9Q0IUgx7y7ENKaa3oX8CGKuQSwvb/jeofB5A1KGWG4/H5L
+	vpbuCTaCJx5uTz0tTNOhI9rd2NOpcHvx7dKOHhewYk1wUywHYkxofUm6WVF6+e2wUJ5u5Ms3bj+
+	w3ICddfp9Sx6YcqE8DwjJZ/P+OBnpsl/b6aqufcuLYjTdkB4KH/TQqpF8KTaR7qhaMA+ABJwWrU
+	eEmy1fefVkbxMOCz64v8Ilhi/pTzqXqBLaEdlXb9ovzJBcF/PDXjaSNjLtslDdRSsll4/FVNh2L
+	IWLyi7a4EhxCaCtnqC9CdqT4PEng9QnJn6hshwDP+eH4RlLVLafnZysm+n8sTwfr18FaEA4ndTg
+	CCNjw2JWJpyfBWhFJL0q7yERRHr1NJebPJV8BT/QvSkzrMdm7W2ieHEhgPN73ga87tVga1AeL+h
+	dBnX31tcGuyN9KBCwGNsvxgOCQMLPtQwL2XIWGlETn
+X-Received: by 2002:a05:6a00:348b:b0:8f2:2d0a:c739 with SMTP id d2e1a72fcca58-8f246d27349mr5400013b3a.13.1797869533943;
+        Mon, 21 Dec 2026 08:12:13 -0800 (PST)
 Received: from kernel.. (61-228-127-183.dynamic-ip.hinet.net. [61.228.127.183])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm5973591b3a.12.2026.12.21.08.12.02
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm5973591b3a.12.2026.12.21.08.12.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:12:07 -0800 (PST)
+        Mon, 21 Dec 2026 08:12:13 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org,
@@ -92,9 +92,9 @@ Cc: rostedt@goodmis.org,
 	linux-kernel@vger.kernel.org,
 	rcu@vger.kernel.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v2 5/9] hazptrtorture: Require a completed writer synchronization
-Date: Tue, 22 Dec 2026 00:11:19 +0800
-Message-ID: <20261221161123.1111643-6-kunwu.chan@gmail.com>
+Subject: [PATCH v2 6/9] hazptrtorture: Require a reader to sample a published object
+Date: Tue, 22 Dec 2026 00:11:20 +0800
+Message-ID: <20261221161123.1111643-7-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221161123.1111643-1-kunwu.chan@gmail.com>
 References: <20261221161123.1111643-1-kunwu.chan@gmail.com>
@@ -109,60 +109,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A one-second writer-only run reported SUCCESS after publishing
-just one object.  The first publication has no old object to wait
-for, so the writer never called ->sync().
+The writer can complete a wait before any reader sees a published
+object.  The acq and acqirq counters include calls to
+hazptr_acquire() that returned NULL.
 
-Record whether ->sync() returned at least once.  After stopping
-the writer, fail the test if a writer was enabled but completed
-no waits.  This also covers writer-only runs.
+When both a writer and readers are enabled, require at least one
+sample across all readers.  Use the final Reader Pipe histogram
+so that samples from deferred releases count too.  A sample in
+bucket zero counts.
+
+With readers but no writer, say why the check is skipped.
+
+In a test kernel, I disabled the Reader Pipe counter increment.
+The writer made progress and the readers ran, but the empty
+histogram caused the test to report FAILURE.
 
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- kernel/rcu/hazptrtorture.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../admin-guide/kernel-parameters.txt         |  3 ++-
+ kernel/rcu/hazptrtorture.c                    | 24 ++++++++++++-------
+ 2 files changed, 18 insertions(+), 9 deletions(-)
 
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 9dd6d91d1fd9..f01be1394eef 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1999,7 +1999,8 @@ Kernel parameters
+ 	hazptrtorture.nwriters= [KNL]
+ 			Controls whether or not there is a writer.
+ 			There is at most one writer, so this value must
+-			be zero or one.
++			be zero or one.  Setting this to zero disables
++			object publication and the reader sample check.
+ 
+ 	hazptrtorture.onoff_holdoff= [KNL]
+ 			Set time (s) after boot for CPU-hotplug testing.
 diff --git a/kernel/rcu/hazptrtorture.c b/kernel/rcu/hazptrtorture.c
-index 09d2910512f9..1c145257b477 100644
+index 1c145257b477..1845c4d1d918 100644
 --- a/kernel/rcu/hazptrtorture.c
 +++ b/kernel/rcu/hazptrtorture.c
-@@ -58,6 +58,7 @@ MODULE_PARM_DESC(torture_type, "Type of hazard pointers to torture (hazptr, ...)
+@@ -637,9 +637,9 @@ static int hazptr_torture_do_pending_init(void)
+  * by relying on the module system to only have one copy of the module
+  * loaded, and then by giving the hazptr_torture_stats kthread full control
+  * (or the init/cleanup functions when hazptr_torture_stats thread is
+- * not running).
++ * not running). Returns true if any reader sampled an object.
+  */
+-static void
++static bool
+ hazptr_torture_stats_print(void)
+ {
+ 	const char *cp = hazptr_torture_writer_state_getname();
+@@ -648,6 +648,7 @@ hazptr_torture_stats_print(void)
+ 	long pipesummary[HAZPTR_TORTURE_PIPE_LEN + 1] = { 0 };
+ 	long batchsummary[HAZPTR_TORTURE_PIPE_LEN + 1] = { 0 };
+ 	struct hazptr_torture *rtcp;
++	int last_pipe;
+ 	static unsigned long rtcv_snap = ULONG_MAX;
+ 	static bool splatted;
+ 	struct task_struct *wtp;
+@@ -655,10 +656,9 @@ hazptr_torture_stats_print(void)
+ 	for_each_possible_cpu(cpu)
+ 		for (i = 0; i < HAZPTR_TORTURE_PIPE_LEN + 1; i++)
+ 			pipesummary[i] += READ_ONCE(per_cpu(hazptr_torture_count, cpu)[i]);
+-	for (i = HAZPTR_TORTURE_PIPE_LEN; i >= 0; i--) {
+-		if (pipesummary[i] != 0)
++	for (last_pipe = HAZPTR_TORTURE_PIPE_LEN; last_pipe >= 0; last_pipe--)
++		if (pipesummary[last_pipe])
+ 			break;
+-	} // The value of variable "i" is used later, so don't clobber it!
  
- static int nrealreaders;
- static struct task_struct *writer_task;
-+static bool writer_did_sync;
- static struct task_struct *preempt_task;
- static struct task_struct **reader_tasks;
- static struct task_struct *do_pending_task;
-@@ -340,6 +341,7 @@ hazptr_torture_writer(void *arg)
+ 	pr_alert("%s%s ", torture_type, TORTURE_FLAG);
+ 	rtcp = READ_ONCE(hazptr_torture_current);
+@@ -681,10 +681,10 @@ hazptr_torture_stats_print(void)
+ 		torture_sum_pcpu_atomic_long(&hazptr_torture_releases_undefer));
  
- 			hazptr_torture_writer_state = HTWS_SYNC;
- 			cur_ops->sync((void *)old_rp);
-+			writer_did_sync = true;
- 			hazptr_torture_pipe_update(old_rp);
- 		}
+ 	pr_alert("%s%s ", torture_type, TORTURE_FLAG);
+-	if (i > 1) {
++	if (last_pipe > 1) {
+ 		pr_cont("%s", "!!! ");
+ 		atomic_inc(&n_hazptr_torture_error);
+-		WARN_ON_ONCE(i > 1); // Too-short grace period
++		WARN_ON_ONCE(last_pipe > 1); // Too-short grace period
+ 	}
+ 	pr_cont("Reader Pipe: ");
+ 	for (i = 0; i < HAZPTR_TORTURE_PIPE_LEN + 1; i++)
+@@ -722,6 +722,7 @@ hazptr_torture_stats_print(void)
+ 		rcu_ftrace_dump(DUMP_ALL);
+ 	}
+ 	rtcv_snap = hazptr_torture_current_version;
++	return last_pipe >= 0;
+ }
  
-@@ -824,6 +826,12 @@ hazptr_torture_cleanup(void)
+ /*
+@@ -798,6 +799,7 @@ static int hazptr_torture_preempt(void *unused)
+ static void
+ hazptr_torture_cleanup(void)
+ {
++	bool reader_sampled;
+ 	int i;
+ 
+ 	if (torture_cleanup_begin())
+@@ -825,11 +827,15 @@ hazptr_torture_cleanup(void)
+ 	if (cur_ops->cleanup != NULL)
  		cur_ops->cleanup();
  
- 	hazptr_torture_stats_print();  /* -After- the stats thread is stopped! */
-+	if (nwriters && !atomic_read(&n_hazptr_torture_error)) {
-+		if (!writer_did_sync) {
-+			TOROUT_STRING("writer completed no synchronization");
+-	hazptr_torture_stats_print();  /* -After- the stats thread is stopped! */
++	/* Include samples from deferred releases drained at reader exit. */
++	reader_sampled = hazptr_torture_stats_print();
+ 	if (nwriters && !atomic_read(&n_hazptr_torture_error)) {
+ 		if (!writer_did_sync) {
+ 			TOROUT_STRING("writer completed no synchronization");
+ 			atomic_inc(&n_hazptr_torture_error);
++		} else if (nrealreaders && !reader_sampled) {
++			TOROUT_STRING("no reader object samples");
 +			atomic_inc(&n_hazptr_torture_error);
-+		}
-+	}
+ 		}
+ 	}
  	if (atomic_read(&n_hazptr_torture_error))
- 		hazptr_torture_print_module_parms(cur_ops, "End of test: FAILURE");
- 	else if (torture_onoff_failures())
-@@ -881,6 +889,7 @@ static int __init hazptr_torture_init(void)
+@@ -879,6 +885,8 @@ static int __init hazptr_torture_init(void)
+ 			nrealreaders = 1;
+ 	}
+ 	hazptr_torture_print_module_parms(cur_ops, "Start of test");
++	if (!nwriters && nrealreaders)
++		TOROUT_STRING("reader object coverage skipped with no writer");
  
- 	hazptr_torture_current = NULL;
- 	hazptr_torture_current_version = 0;
-+	writer_did_sync = false;
- 	atomic_set(&n_hazptr_torture_alloc, 0);
- 	atomic_set(&n_hazptr_torture_alloc_fail, 0);
- 	atomic_set(&n_hazptr_torture_free, 0);
+ 	/* Set up the freelist. */
+ 	INIT_LIST_HEAD(&hazptr_torture_freelist);
 -- 
 2.43.0
 
