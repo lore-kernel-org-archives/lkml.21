@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822183;
-	b=d5QpNkQkd9E/BHM66M647xyBMwQ6LVV7cNb89upGDENvyfSV4zukdNHHIQx1ulkxQ0CH
-	 mZz3ROpfxDf7UrYUB1iD4FQv9sb67/LjJNc69tw7pbyyK7ymiliZPia4IV4np+/0DWXnU
-	 bV3uONuYeScqY9BerUkRW1igvEh3enKr1r8RMbbz/wvdYSlF9bxNnVGFJya61AxwjTcbT
-	 QqXFRBnGWI/MuuzqeITKF+fIcRUtGp5tOkwPSlbj40Qu+25HHFPu6HoY4DcbYN5W1Fte+
-	 Q0Xfte6lZ8p9bhqD6Gy1mRoI/m8Kf0ZofP5l2nrCOqPpWDk/H0pTuBMuk1N8dygDNxQ==
+	t=1797822210;
+	b=tRKuRLo8l1HUmeSs20IVFkaS5eJMiWq0WJr+WgOmAG0EhdRoXl+kyYzzXYU2sesea9hv
+	 PrUBtrUM5bwuolQxwaEopQhMLx1FjOsowxp/t/+j5X16mHiy8wKnx021bL/cliupMLd+d
+	 DUnUxb0kNEPT/44/paWHWJn8SWG0vk/UabioR7ulp2dQhACLWw83nm3WaKRnqU1U1OlOt
+	 D8klLd5cHeJICLAlomFAC/bMrHCnljZEP2tXUoP4zJnN7IyPFp/pFUztQarZShS2VDrWM
+	 2kGt84W/sgVLur/Sj5VnbpYyvsAN3uANhYUo4c09fVRbCW5FoEbLldMYsM+zyIsaJow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pzSZoriwd06xJfplNZ7VOToAW8aAmfRyzILQoXFIToo=;
-	b=D463dONXDK26ALLTwFNKEjVi7LltYVHrJvmtoapqcN6bDmMoOpGQsJ2zEgBKd6E3bxlo
-	 ayz5aB7T4AGa6jUg1vzTtQgKjSCCw+Y9go6aKKETsgNNMvkFkHDI1ZmohlygOS0GSUjVL
-	 ILiEIpqBLSYlSeu8bSrJJ5FbPEZvO+tnqYm6tBrTAKZPcVol7/4DTQGHVnsIGcRfr/sU7
-	 9VAx+/J0oYke7sWyYCeMKjs/fBvLkKEe7QaZqekD/6kt1QHn0L8Oxk/1DJy7VdLM7cuQQ
-	 ZJS85z8Vm89u7qf91YvcEPDhJdRlfxla4e8FGaBHKKOsboAZ3BeZ6ucEWPRWt1HJ/Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822210;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
+	b=ek1liU/2kGfxcMkyxXFK0P3t9iWepPapdWfy59gkFMBmnzyE335fAR3QMYtWyR7HF8Ri
+	 AH0pY0bhaBcUzX1k/OFm4Rgmc5wWVHQLamk+DIpa6OpuGWcBBgeymyE4a6JJuj1Fc1xAY
+	 +Tk3yAFvyfcPi9sPGd+RTmhfnhKY5AkAnofeRCJdxXcEVLuK77cIK4tfLRrPPFnq7q4UL
+	 8xaAoXR+eWB71QG1dQ8ye5TEmcCbe4TrhmitaUowLUiTFMFS07dnny3K+Vkun48WPLFzM
+	 ag0xz4u9spK9jduZ+JEOhCh6W7ZlS4U67OucrZUOUzk/3XKhZUgCySEbqdgUs0hNseA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBhrmtJM;
-	arc=none smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD993606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD993606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA8C606A31A;
+	Mon, 21 Dec 2026 03:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA8C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBhrmtJM
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-513bdb69fa2so739333fac.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:03:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822182; x=1798426982; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pzSZoriwd06xJfplNZ7VOToAW8aAmfRyzILQoXFIToo=;
-        b=lBhrmtJMi/kDk5OJzU0PjSmfDyn5gOdQ7ZxKCXEvkB79X2OJ4lGXZnfC+2YEniT0jb
-         25oWQ8dptiisIY1NrMfNrw5jw1XyH9HvyLuv5ofz/pveTQV2R/4XHlctbwOa0BeJe3DP
-         nEeOvubS6Vq9YulzdB/diIsH6Blv6UpdV+QDW6kFCdRakvjJNTmi8si5e2zwUtUa0hBB
-         o54L8z2rodd2dNuWdWnwAtvYszvDRDM6mUMfb7NaMkckOgo0X591BX8uSL1EVy4fpkdm
-         SFrsaov3ZGNADOMBDVwqItnPSKCMLjxv/4uPfKc9ncIMqIVhsoO3OIUSxF3zJyh4pJIM
-         pzMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822182; x=1798426982;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pzSZoriwd06xJfplNZ7VOToAW8aAmfRyzILQoXFIToo=;
-        b=DwB9VX2TfjHBMEkwEp7t32q+YvcPMVXw1wW8DGnCDidCLFGLu7j0S1M57O+IaI3OI+
-         TVloAI/jx+G1/4o6VcHn0+fV+Y70MNs9H68kYwEyzgj5mtXcX6usC8tnZIbLzSb8DSXs
-         gipDfJL4w9vNkOBeH9zgNz3zuX0J7mQrTJF3Pip+QMvDe/B04XfCted//7bpvDe7fvsy
-         qVdHRwRiS6pBFwryC1DVqkN+lx6bDu02TLJP/wqwydg+1MfPupPOmoYM2HfHWCoaNDQw
-         J1OhX8orws0vOjbjwAii4GMFvvg74xf4oa+l0fI8zRybxs5jI66JN205wUh1RIWTul4s
-         tC2w==
-X-Forwarded-Encrypted: i=1; AL+hErHL3Awvh3TR+x7Pt2sOaAQlxbBxmNqBqRa0gDtoIQy8XyPpnLfiVEXpa9UAXajNW16XDchrmA62Od3aUwo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHojXyYUfbYIKOWLrL/rB2qfbbaYHEPu79uHn9kS/aXNZg1fpay
-	Ac1vgGE1aBntIul01t+OXHV0TkPPD3AmHAgFulhInOBZt/WwPO30gcS6
-X-Gm-Gg: AZFdTZfFjTbNsQnoTMKfF6ZQ66OlY4dZ7/9z+F+3c8HzZqa7YaUjpB5lbzGFS0tcDNR
-	1a5HLXePxw+hjoDwzf95kmNvok18HmIbW9WXlunl7hJvdrpacBRZpNYIEnOlX5ZnKGBzPmhf4q9
-	kksxGPs3yOxDlzFD/fbl0aSnQzBr4OyDhMQ4Y+CC1owQomjTwy4YEJ/BST7KYoania23QYiU8/V
-	x354KGggsrHydZ3Q9gbiYSjhP4IkzaMi24+pD+uSA/ESe5JGEpznbC5vdEW4fziJS7oh5xzo+yJ
-	mqPhHBFvD4//8YR2A46PaA3eRUIP/R4G2UKEOK1yNpEAkJv9kzHeWxTUKYSO9qIKRgs7qsrs5hX
-	d2IdpbAtori4J1+y4Q8Tfa92AcSymqnGCNU2lTrDLg4hEPauIBUnt+JivnU/Lc/5mt/gIvGqgTy
-	zX3y7IjIattezeyZLuk0skbK1o64yIWmHPByFZu2i8yvDQuBR1t1sOjApVburdqNg3j6H/QhpAn
-	+RRtTEjFYo4nYnbGe8BIY1b7cebpEUMI1GGEF5aMEZDNfseCXveJrkqPdTqrDPlAbCn8Ta1v5Ho
-	QMq19wGTsVA/ZGUBWHZc4iVbh+F/teTY/ezuf0KkVFKoaoAFxE970YaswVxh/pMTGtYG
-X-Received: by 2002:a05:6870:e92:b0:517:96ef:94bb with SMTP id 586e51a60fabf-51796ef98d1mr530548fac.44.1797822181515;
-        Sun, 20 Dec 2026 19:03:01 -0800 (PST)
-Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512098a3e0esm6195652fac.3.2026.12.20.19.02.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:02:59 -0800 (PST)
-From: Will Porter <mrwillporter@gmail.com>
-To: Christian Ruppert <arc@gmx.li>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>,
-	Nikita Tarasov <nik@tarasov.top>,
-	Etienne Robert <etiennerobert33@gmail.com>
-Subject: Re: [PATCH v5 22/22] ALSA: mixer_audient: Restore cached controls on resume
-Date: Sun, 20 Dec 2026 21:02:48 -0600
-Message-ID: <20261221030248.45154-1-mrwillporter@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <aybHcOFFcah1jaot@khmer.arcnet>
-References: <aybHcOFFcah1jaot@khmer.arcnet>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797822210; x=1829358210;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
+  b=fjTgktTGLUW4INGDyGLqah55Ri7YyY7m4Z5TspUlNXxaVF+elHY1/Ki2
+   SJHsRj4TMJTVuzkZmNd8kIEoen2PBEhNTcBTKdCytIcNG6dgH32lPUBWX
+   M67fPwvSAuCdJzvTS/TKmdkEN/jzy5RoxISoW0Q3ktNP34TJJ42vYlTrK
+   Di6c8nsY8XsgaDkfOUULsDAWi/FvQoCZQPnSjlVIsaoi8lW91CaAiVbk8
+   GFQ/BfjfLfN6K4fmzSOrLiEv0Yn1WE0mXxcsHiCiBvBSRc0ZJgf1JGcJz
+   UZkMYThcGRaoe230pg0MKgde2JBWaYtlVi/oYn5BE5N2h6ZFEFka97krG
+   Q==;
+X-CSE-ConnectionGUID: FM9iStVQSDGhVv4ZrBvgsA==
+X-CSE-MsgGUID: qL7Vf3iRRXiRsK4pfv3org==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6836372"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6836372"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:29 -0800
+X-CSE-ConnectionGUID: PrKMjrf9SRmqs/tx39BpMw==
+X-CSE-MsgGUID: LqOGKo8SQ9KAVHKEHao3nA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18856375"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:25 -0800
+Message-ID: <16f7ed4f-5ebe-451b-8eff-b78cc8a53377@linux.intel.com>
+Date: Mon, 21 Dec 2026 11:03:22 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,43 +72,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
+ "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-2-baolu.lu@linux.intel.com>
+ <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Christian,
+On 12/18/2026 3:36 PM, Tian, Kevin wrote:
+>> From: Lu Baolu <baolu.lu@linux.intel.com>
+>> Sent: Saturday, December 12, 2026 12:00 PM
+>> Subject: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+> 
+> remove 'tdx-host'
 
-Thanks for testing.
+Done.
 
-Since the restore runs on every runtime resume, it sounds like the EVO4
-crosspoints can hit this race in normal use even if the device keeps
-its state across suspend.
+> 
+>>
+>> An Intel IOMMU supporting trusted DMA (ECAP.TDXCS) provides a second
+>> set
+>> of DMA translation resources managed by the TDX module for devices
+>> assigned to TDs. The tdx-host driver puts the IOMMU into TDX mode via
+>> TDH.IOMMU.SETUP and exits it via TDH.IOMMU.CLEAR.
+> 
+> "An Intel IOMMU reporting the trusted DMA capability introduces a TDX
+> mode in which a new set of DMA translation resources, managed only by
+> the TDX module, control how a device accesses TD private memory securely."
+> 
 
-I agree that fixing resume locking should make the ordering patch
-unnecessary.
+Taken as is.
 
-On the status-interrupt race: I believe the proposal to call set_bit()
-before get_cur() exposes an unpopulated cache entry to
-snd_audient_resume() even without the ordering patch, and clearing the
-bit on failure comes too late. Until we serialize resume against get
-and put, we need to distinguish a transfer in progress from a valid
-cache entry. Once the resume-locking RFC lands, we can revert the
-ordering patch and apply the interrupt fix on top.
+>>
+>> Because the VT-d driver holds the IOMMU hardware information and owns
+>> the
+> 
+> s/VT-d driver/intel-iommu driver/
+> 
+> as commented before, let's try to minimize terminologies. This series goes
+> beyond the IOMMU sub-system so we really want to be precise with descriptive
+> words for others lacking IOMMU background to understand.
 
-I think I still prefer the ordering patch over safe-value defaults.
-Resume only restores cached controls: on both devices, the mixer
-crosspoints start uncached. (The iD14 write-only controls and FU 12
-already have probe defaults, and FU 12 holds Main at 0 dB.)
-Initializing the crosspoints to mute (-128 dB) still leaves a race
-where a first read during runtime resume can mute a live crosspoint.
-The ordering patch prevents resume from sending the initial zero and
-closes that window. A concurrent put can still lose its new value on
-the device and in the cache until the resume-locking RFC lands.
+Agreed. I replaced "VT-d driver" with "intel-iommu driver" and dropped
+terms like "DMAR unit" and "ECAP.TDXCS" from the commit message.
 
-How about keeping the ordering fix as a separate patch 23 in v6? That
-lets one revert remove it once the resume-locking RFC lands. Or would
-you still rather initialize the crosspoints to safe defaults instead?
+> 
+>> host hardware state that the second set of DMA translation resources
+>> depends on, add an interface for tdx-host to query these parameters,
+>> acquire that state before TDH.IOMMU.SETUP, and release it after
+>> TDH.IOMMU.CLEAR succeeds:
+> 
+> here we want to say that the tdx mode entry/exit is managed by the
+> tsm driver which needs an interface to connect with the IOMMU instances
+> enumerated by intel-iommu driver. The architecture also imposes certain
+> restrictions on the host-side operations.
+> 
 
-Also, I will update the v6 cover letter's Tests section with the EVO4
-results you mentioned.
+Yes. I rephrased it like this:
+
+Entering and leaving TDX mode is managed by the TSM driver (tdx-host)
+through the TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR calls to the TDX
+module. The TSM driver needs an interface to connect with the IOMMU
+instances enumerated by the intel-iommu driver. The architecture also
+imposes certain restrictions on the host-side operations while an
+IOMMU is in TDX mode. For example, the TDX module owns half of the
+domain ID space, and the hardware ignores some host register writes.
+
+> 
+>>
+>> - dmar_tdx_get_params() resolves the DMAR unit for a PCI device and
+>>    returns its register base address (used by the TDX module to identify
+>>    the IOMMU) and NUMA node (for TDX metadata allocation).
+>>
+>> - dmar_tdx_acquire() runs before TDH.IOMMU.SETUP. It checks required
+>>    preconditions, reserves the upper half of the domain ID space for
+>>    the TDX module, and marks the IOMMU acquired.
+> 
+> I'd move DID reservation into a new patch.
+
+Done. It's now a separate patch.
+
+> 
+>>
+>> - dmar_tdx_release() undoes dmar_tdx_acquire() if TDH.IOMMU.SETUP fails
+>>    or after TDH.IOMMU.CLEAR succeeds.
+> 
+> I still dislike leaking dmar into interfaces consumed by drivers outside of
+> iommu. 'intel_iommu_tdx_" prefix looks a lot cleaner IMHO.
+> 
+> and let's move them into iommu.c.
+> 
+> dmar.c should be really about init/enumeration/hotplug/etc. iommu.c then
+> includes everything about run-time resource/operations around an iommu.
+> 
+> previously we didn't pay much attention on it. but gradually we should make
+> it split more cleanly.
+
+Agreed. The interface is renamed to intel_iommu_tdx_{get_params,acquire,
+release}() and struct intel_iommu_tdx_params, and all of it is moved
+into iommu.c.
+
+> 
+>>
+>> Reject DMAR hotplug on units advertising ECAP.TDXCS, as no platform
+>> supports both features and this keeps cached DMAR pointers valid for
+>> the system lifetime. Export the new symbols only to the tdx-host module.
+> 
+> " Reject DMAR hotplug on units advertising ECAP.TDXCS " should be in a
+> separate patch. It needs nothing new interfaces.
+
+Done. It's now a separate patch.
+
+> 
+>>
+>> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+>> ---
+>>   drivers/iommu/intel/iommu.h |   3 +
+>>   include/linux/dmar.h        |  19 +++++
+>>   drivers/iommu/intel/dmar.c  | 139
+>> ++++++++++++++++++++++++++++++++++++
+>>   drivers/iommu/intel/iommu.c |   7 +-
+>>   4 files changed, 165 insertions(+), 3 deletions(-)
+>>
+> [...]
+>   > @@ -47,9 +47,28 @@ struct dmar_drhd_unit {
+>>   	u8	ignored:1; 		/* ignore drhd		*/
+>>   	u8	include_all:1;
+>>   	u8	gfx_dedicated:1;	/* graphic dedicated	*/
+>> +	struct mutex tdx_lock;		/* serializes acquire/release */
+> 
+> this can be moved to struct intel_iommu once the majority logic is moved there.
+
+Done.
+
+> [...]
+> 
+>> +
+>> +static struct dmar_drhd_unit *dmar_tdx_find_drhd(struct pci_dev *pdev)
+>> +{
+>> +	struct dmar_drhd_unit *drhd;
+>> +
+>> +	if (!intel_iommu_enabled)
+>> +		return ERR_PTR(-EOPNOTSUPP);
+>> +
+>> +	guard(rwsem_read)(&dmar_global_lock);
+>> +
+>> +	drhd = dmar_find_matched_drhd_unit(pdev);
+>> +	if (!drhd || drhd->ignored || !drhd->iommu)
+>> +		return ERR_PTR(-ENODEV);
+>> +
+>> +	if (!ecap_tdxcs(drhd->iommu->ecap))
+>> +		return ERR_PTR(-EOPNOTSUPP);
+>> +
+>> +	return drhd;
+> 
+> can we use device_lookup_iommu() plus a check on ecap_tdxcs()?
+
+Yes. Done.
 
 Thanks,
-Will
+baolu
