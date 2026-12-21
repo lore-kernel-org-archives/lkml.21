@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850245;
-	b=sO+cXZkpwypnygPpR++XLa0bDgVP8H+CGoScxzeYAZ/fpDQzIfTRtRVTwij7296ylIrQ
-	 heslUE12ItxeOwrmu7/3xTqSmlgHV2mCrXLlCpr090eTeWinCv4BnDeS7uKDlPC8zCZOI
-	 1VYRfGeUFmvIeyOh+Wrwk3L+LQ8t4Bo4EYhbhi3wR/Zscecfie2QRSlaLL70fBfCrNMqX
-	 8ekEBqycwOfNyCPPki9Pf1qNFWp3YSGCWoQd3esP62j/aKyYQYtpAZhnqiW6tJxXclRHX
-	 Heuq2u3dAau4mxvOn9kJ60IuM6oNX1CIYs46oEBFcLFLNnTEHYCTDG2UOrYSA796T8A==
+	t=1797850239;
+	b=LQKeXPQBieO+UIHZwjZmWYEq2U4z9tYergQDc9eLa34+BZYYJVdKtvvGyG2IY804bnIw
+	 wS4BnNLQs17emTazhxVqPfpLdwt2+MlXILkqL+8xrJ/9LfAvYsWzcXyNk7x4dOH5kJEBG
+	 iJ8vayHI3Dm8abtoPkHtcWhYUPtuzaoAEPFIyubSQ+uR7b1LlMOvH6MDffkvRY9/Cssj6
+	 7aXS8K+nDp5F+/DxyWZud0Z8Q+HEkfDXz1k+SwX5oBAzROKK1R7Uoo0syvR0G+0TpcJnl
+	 NcCDGXY/RvjJ2lKBuMfsd2jABlv0sh6FRLXtCIgYBFx5hv9LMX34MUySDWu6ICIavlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=9np2wC3PVTstKKUi29bKV4vkOyZwK9KvdU/mOoB15zM=;
-	b=lO/z066bmLxcOYL1dFR3nJVT3DDWDisHmxgWta2ClsmHRfNL0C1GxvHp64k442o89BIy
-	 qU5MYK26i5W5Jtf9mtw1dx+gO8EG2Su+4HRkzoOpf6pHM70jgYkgQbqdVprX0vORp7blO
-	 4e1oQYZPRmO3ToXpyDikMbK2XaK2oG66Ds38pZn5gzS6PuBwPwLil9MbVPlE+3J6l99E+
-	 2tGKUFzSxwNK1VwvtkEA+DISLpRw4wB6uruCXZ3MaZUAMbGtdND5WpoZnSFCHGYB2V0/V
-	 cZg2gzRXwtD8N2i2sRaE23gkolMzWUm2JwGSWQMqr+S4eC4OAhFUky5KfgKEy+8SDCw==
+	bh=PQD7c52NaCrqQ+NhvYt83qkVkZD//aEYPcb1CZgTl40=;
+	b=HoRS2YW3AjqIf9WC3iZe1qto/cXpFU9cvsSrlfBpPZ73g3AHOIfCyJlQ2QKSDowqP5Pf
+	 IBGjPjrlTsYfIuORgkuavd2RN+aXBQdtztFOZ1mvE5bK004EsRvlhIY9ZXZEymq5mMWzr
+	 H+lW/o8DJEp0cLqA8aJG0ZVFnvnPWcepwjq/It+Qe7mxLparzSVhas5yq3gm6Mun94oyF
+	 bVDALj1UbYnLwP2D9yrph9gHP+S5/qZvCoPuVlsIWVFgq+xDnL+eC20hLp0ezVNqTL8NH
+	 PfCLK4Sif7YS80ErJmj85zINnIRTgHNg/BkvZDvul4xzA3OgPow3e95r6h6qnoqg8gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=CzwRwW5I;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=FUJclJZr;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15BC606A687
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15BC606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABEB606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABEB606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=CzwRwW5I
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5588e01920so1054166b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:50:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=FUJclJZr
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4830790a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:50:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797850243; x=1798455043; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9np2wC3PVTstKKUi29bKV4vkOyZwK9KvdU/mOoB15zM=;
-        b=CzwRwW5IA1PNjZ82as9nSRIv+DxIVPUpo0zfpTP3E8CxSCndUzUbNeD08rG7sxbu5u
-         IUpDkuR8zroYaXsCc+4ksO3vtvlaNnCoyPGZjNU27lNB8t/LeS7aCf6JZPdxISlElRHP
-         1OKj6RmElmtBiCanssjfXirN4WVjypnrQAWYZJZOSludjEo9TUStMbWPjnUXdwVnnMiT
-         QfVihLP8XdEkoYahwABK11tsWlauZsXHDCc3OYQhwbdzDH9UGfb2wfXTb8QPKn2zTQag
-         ILi7FklrnnvXMLZz9RnR3NdyCWaR8wwyFyRZFs8Ol9W7puNznVFsvV0F+jTcosPwTR3s
-         bRHw==
+        d=flipper.net; s=google; t=1797850237; x=1798455037; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PQD7c52NaCrqQ+NhvYt83qkVkZD//aEYPcb1CZgTl40=;
+        b=FUJclJZrR07Djq9VDYVvLE9Byq9b9/r3GDxFf2jLQVEBZdML3/nPU4/oTSmGl/fOGw
+         mD/QqNmVw4Yrb1DZuJXFMziY/2KU1dRwzvi9IaCDOQ6UYfXPabnyzbsVHCo/vIXZ/Qsz
+         lBIFCs7lWuxFJU1CXakvtQYD5kH8xrp0QViv2vi353yF6lUmPzgDOiZHaFoNFvnHaGRy
+         3+BnBw/Aib9cH27WPYl5NoEMXw/Ayr0Y6HBH5jx8AM6rjP9WSx5Jkujghh4u6BXxUZE8
+         U6shJcztQArcdje/djkmq4oQoF/BgsDM9OB9xLA+w/6lp1Cw4v/rI7xRuzffJufee6aL
+         M7ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797850243; x=1798455043;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9np2wC3PVTstKKUi29bKV4vkOyZwK9KvdU/mOoB15zM=;
-        b=TSbTXzEsVvvTXlZeUmhT1PGWlCm63HRYIPJ/i2nat2OLUfiviC1bou7aGznfjz1iyt
-         kXHB6d+Fzf7Mz+AoGau+sLwwVvf+8w17NjMv3AXeF3O+awdm44SY3FEHGEl1c6jOAHDM
-         KTn15gh3qBwYpwXxxV+xgK1a7CQJSBQzOh38tScsVYyZsfvfRS9Igqko7dJmsDiWBJ9m
-         Od3KT1GDlSzSNJGR5fliA1o7/MSt0hkCAN2RWfRl/z1G7xFoHgQhY895AkOTwRyXKqEd
-         Zv+fcFKKg3w8SXFrauieB0oxskViD7FSB+u0TbdknG8O+4J4LDacI9XK7ijPuIy+WZXX
-         66sA==
-X-Forwarded-Encrypted: i=1; AL+hErEMKWeFx/FqhcQN3w+jzgdbj71hpL9uyCKeHydOzhDCD718WTzQ8z5cWUZ16dhrAlanft0eiYkId+2ead0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHm54YjCXDOHruSJ0e+brQ4U42B2ab8eOAxy7s6ByL8jo0sVqXv
-	JSfTmT8KjQpyUEG+xD1mXm9NsWXcwcFQ6fjTD9RRzTothAsd+2dhQjpi78Qo8l+BtTtEZjP+Mie
-	DEMmh5+0=
-X-Gm-Gg: AZFdTZdRDRsmld6k/giLoHF6pcq5e20VAuoPClc+O8351uOxZNla0OdlHsdHsINPsht
-	hvosCqW9U+vJY/3/ir44lBwNYQQy70rA7ZhUekh7hB4MamHwxMzYbwqYy8JgXJvS+oIhHg9Etse
-	c+nJ1iYJxZbfIsGdke+yfPeiOG0zW6itUCTWSjKejEetbUQpZeIDQ1gj7Uvw3mS1iOYFxf74j2z
-	IMXve2aHILOMGriH3QEqjBCCIoaVZgqKCQ7iZ23OhIyK2yiONih7e8LsSOFRqhUvxCVQ0reP4ie
-	tKufHvcnuSkcUTF1JD13xPQOiOlonwL5ZSk0IECIb9Auc3y4UWf31xWwWZjitHYmgfQKbbuEUkj
-	O3uMNcQwg03MADWZdNhgp8y5QS8kVynAhF8oLiSZs1SvYL3rRV5PO5OAAe4+JzFrGsZHvO7czSQ
-	EZOzGvepmplbzzkD6w0Ly7kzRCVRGOZuytQxnjK7uidd1RPjFtPFua2OXRk+tx6cwdDOl9v2KFI
-	rAuk6YYl/G+T96ehQhoQN7HDrvQCTDFWhRsZtf/ePrYEtVOTt91TTCbOaBfgcJK7NbTAkesBIb/
-	LUWBieV26pNjQXW733Vq6xqJ3XDgw9nQlW70s/eIJr3qk2B/52Q5G+ClfsDf1Z7onqougivvAOk
-	D4Oa48eV5mwUX51jbCMLzCtYzphrFpd+F
-X-Received: by 2002:a17:907:948e:b0:c54:e227:3f69 with SMTP id a640c23a62f3a-c5991492d31mr471292166b.23.1797850243045;
-        Mon, 21 Dec 2026 02:50:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797850237; x=1798455037;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PQD7c52NaCrqQ+NhvYt83qkVkZD//aEYPcb1CZgTl40=;
+        b=zcS46PwFam4oVlXwgk9z4TcjoEAijzZ2j6xW0uRHqYlXrSpmBJICXgc0/UG/cXK8J5
+         O/oHMpwxzat7OR/CXqASnb2aQXa8aU8U/Pu/hpSFXWXZ7dNVVFjCGTWoqU0Q9sffCZ76
+         qFbfj0rrwkqX2fPPM8NltYUpNiL/vtucp7ZmyJmbDpWXnNubSEGf50bZJexHiCLxHztT
+         7ZCJ3uxgYTsCO6OS9Ri2GA2WBsivRCjXAnaETB5ySkR2yT/Hj0Wr7DgUn1z43BWpAMNF
+         FazzUd2CtUttGCU0XWLMgm+vpV1REOFdMzfpUDdQDB3VAsb6+oyfGPgHaf0SuGPowP4+
+         xtow==
+X-Forwarded-Encrypted: i=1; AL+hErFjkZU2IPegGIwvrLpM6m823/xy5hz+IBlgqcpwjrptC5lYtFRhgbQsLg+yBsMxcRldkfqkjg58l7CkhsU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWsr/+5OG8C1XMHUIL2t/vtYdxuulBkMu6wDuF+0DhFqyGCkoh
+	LfSuGySdo8Vp44FKtQqPGu2Hi0Lwx2TnH0z+NNAxdYDeGam7/bcw/QW59BYpMiiVTyg=
+X-Gm-Gg: AZFdTZeVPp/VUPvxjhvpg/nLkZynfoxu+M/TDMAojQBI637mMQquAUoKm31v6oSSvrJ
+	ZzKI5ze34crT1np9oR8H8N7CdKUVK+fDNwS3zTmy8jREaHkHUdWPxi8UqiJj6Kr4zNbL4gk1u15
+	WXzkMdE2BTxP5uA2DcGVB+FJDsUfR4fS7fVdFVzoDnEZVExQ/lAYFHl9rov0MqLGO2rbTzw/jsn
+	3qyAx+qwT9aD3pKBq4cJBWSXuQWyW2tzGiNMAEi1ISBlLmhHDbxup3LIJAZ5iKKI9t8CzZdXCqG
+	qyESyBVQJP+n3w6yELTRX1I8sdLnbMf8FpkYUva5ZMelGPmNRYHdeCnk8bZP+8Cade4UF0uzN8D
+	75gMR8R1EM7YDxpQ0kq7+rO50sI2CkTNZXEDZeaKNR2o312n18Val8SyQT119pkJW7EPW5pKmmU
+	C8QFhtcejXiphtWTr2VMJluMeAFDJUSaBCGbKa6EKiX29LEtgWiUQE586vulCpREtIIbqo50cxS
+	P0Q/pdaLQG6wKaWVk1hfDj14i9dEUDfYTG0GoPCW9GYLi5cOMda3B+syZ6w0Br3FqKsXWB8leQi
+	3IOkR1JwZt+X6AnpNqRyUbgzDUvhD7wR9+Zb/4pnzk3EzCTlg69FjZKmiR7ysC+S8tZ7Pp9j4Mn
+	Sa+Tvr6WXmc+g50lJkYPRscG8KVzMVCnSsj8ATo9/OWWg82rIdJ/JzQ==
+X-Received: by 2002:a05:6402:42c5:b0:6d0:6dbe:d960 with SMTP id 4fb4d7f45d1cf-6d06dbedbf7mr1845616a12.17.1797850236583;
+        Mon, 21 Dec 2026 02:50:36 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm866941a12.25.2026.12.21.02.50.40
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm866941a12.25.2026.12.21.02.50.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:50:42 -0800 (PST)
+        Mon, 21 Dec 2026 02:50:36 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 21 Dec 2026 14:50:26 +0400
-Subject: [PATCH 3/3] drm/tests: hdmi: Cover sinks advertising high TMDS
- rates without SCDC
+Subject: [PATCH 0/3] drm/display: hdmi: Keep TMDS rates without SCDC at or
+ below 340MHz
+Date: Mon, 21 Dec 2026 14:50:23 +0400
+Message-Id: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,188 +96,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-hdmi-scdc-max-rate-v1-3-d0c2a13cb690@flipper.net>
-References: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
-In-Reply-To: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORtYAgr6KsNDl6Y2Qqc0UwZj7
+ 75Oj9/h/1dwraYOt26Fql9ze00NdOpAcpgeihabgXu+EDNhjsXQJQqWsGANs2LiK6VwHoUpQQv
+ fVZMtv+lw/9s/41NlPk6wbTtq70/7dgAAAA==
+X-Change-ID: 20261221-hdmi-scdc-max-rate-f291fa5bc21f
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>
+ stable@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6760; i=alchark@flipper.net;
- h=from:subject:message-id; bh=sHSxpPG8Z4FCoiESshjCie3af9zhdl1fdMWkNPGMlRA=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrstQeX93GzPGYTYGXdXmq+aZLSbskJW8kM7tXNGrPV
- mNdXuPcMZGFQYyLwVJMkWXutyW2U434Zu3y8PgKM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
- GukY6xgxcHEKwFR7mDAyTFwbX/m0cqGnUbUOn09B75nQv7fs04+8q7U21Ly38JagDCPDzi7/I11
- z/r50ZGbkP5/uGfv4abrxXq/OZH7p4IQex3J2AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1911; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=wDTEyJ/TXQOSrFx7Rsi+h/XxhbQlBkaScVtbApKySv0=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrstQum1eiPufMd9EjWu3Hfmbae6m9cnnln+BZ+jSz6
+ /tyYV/1joksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKZ6CjvD/xyXpnuiEQwOJfoeUr7NaklH3jyd9DFfsFU7o+ugr+XGVwz/i+eL8uh
+ FeLLY7+9smpRzdGHOz8COxc9KrCKW8V9d5LOSAwA=
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-A sink can claim a Max_TMDS_Character_Rate above 340MHz without SCDC,
-and thus without the scrambling such rates need. Check that mode
-validation drops the modes that need such rates even at 8 bpc, and that
-the atomic check falls back to a bpc that keeps the rate at or below
-340MHz.
+Some sinks advertise a Max_TMDS_Character_Rate above 340MHz in their HDMI
+Forum VSDB while leaving SCDC_Present clear. The HDMI state helper then
+accepts rates above 340MHz for them, flags them as needing scrambling,
+and only finds out at enable time that it may not set the sink up for it.
+The source goes on to send an unscrambled signal that the sink can't
+lock to, and the screen stays black.
 
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+One such sink is the Acer V277U, which claims 600MHz. Its preferred
+2560x1440@75Hz mode fits in 296.8MHz at 8 bpc, but the helper picks
+10 bpc at 371MHz instead. On an RK3576 with dw-hdmi-qp this gives:
+
+  dwhdmiqp-rockchip 27da0000.hdmi: Failed to enable scrambling: -22
+
+and a black screen.
+
+Patch 1 stops rates above 340MHz from passing mode validation and the
+atomic check when the sink doesn't advertise scrambling, the same way
+nouveau already caps such sinks at 340MHz. Patches 2 and 3 add an EDID
+modelled after the V277U and tests covering both paths. Both tests fail
+without patch 1.
+
+Sashiko flagged this gap on the patch that added scrambler_needed [1].
+
+[1] https://lore.kernel.org/all/20260901193938.547E11F000E9@smtp.kernel.org/
+
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 119 +++++++++++++++++++++
- 1 file changed, 119 insertions(+)
+Alexey Charkov (3):
+      drm/display: hdmi-state-helper: Reject scrambled rates without sink SCDC
+      drm/tests: edid: Add an EDID with 600MHz TMDS but no SCDC
+      drm/tests: hdmi: Cover sinks advertising high TMDS rates without SCDC
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index b2e347863a77..8c9437911a73 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -1733,6 +1733,83 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420(struct kunit
- 	drm_modeset_acquire_fini(&ctx);
- }
- 
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only
-+ * - The display advertises a max TMDS character rate above 340MHz, but
-+ *   no SCDC, hence no scrambling
-+ * - The chosen mode has a TMDS character rate within that max, but above
-+ *   340MHz, in RGB/10bpc
-+ * - The chosen mode has a TMDS character rate below 340MHz in RGB/8bpc
-+ *
-+ * Then we will pick the latter, as the former would need scrambling.
-+ */
-+static void drm_test_check_max_tmds_rate_bpc_fallback_no_scdc(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	unsigned long long rate;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+				10,
-+				&dummy_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_EQ(test, info->max_tmds_clock, 600 * 1000);
-+	KUNIT_ASSERT_FALSE(test, info->hdmi.scdc.scrambling.supported);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_ASSERT_EQ(test, preferred->hdisplay, 2560);
-+	KUNIT_ASSERT_EQ(test, preferred->vdisplay, 1440);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 10, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_ASSERT_LT(test, rate, info->max_tmds_clock * 1000);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 8, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LT(test, rate, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 8);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.tmds_char_rate, preferred->clock * 1000);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
- /*
-  * Test that if a driver supports only RGB, but the chosen mode can be
-  * supported by the screen only in YUV420 output format, we end up with
-@@ -2464,6 +2541,7 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_check_tests[] = {
- 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_yuv420),
- 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422),
- 	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420),
-+	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_no_scdc),
- 	KUNIT_CASE(drm_test_check_driver_unsupported_fallback_yuv420),
- 	KUNIT_CASE(drm_test_check_output_bpc_crtc_mode_changed),
- 	KUNIT_CASE(drm_test_check_output_bpc_crtc_mode_not_changed),
-@@ -2762,6 +2840,46 @@ static void drm_test_check_mode_valid_reject_max_clock(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, preferred->clock, 25200);
- }
- 
-+/*
-+ * Test that drm_hdmi_connector_mode_valid() will reject modes needing a TMDS
-+ * character rate above 340MHz if the display doesn't support SCDC, hence
-+ * scrambling, even if it advertises a higher max TMDS character rate. Pass
-+ * crafted EDID and verify that only modes up to 340MHz are kept.
-+ */
-+static void drm_test_check_mode_valid_reject_no_scdc(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_display_mode *mode, *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	int max_clock = 0;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+				8,
-+				&dummy_connector_hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	conn = &priv->connector;
-+	KUNIT_ASSERT_EQ(test, conn->display_info.max_tmds_clock, 600 * 1000);
-+	KUNIT_ASSERT_FALSE(test, conn->display_info.hdmi.scdc.scrambling.supported);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 2560);
-+	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 1440);
-+	KUNIT_EXPECT_EQ(test, preferred->clock, 296800);
-+
-+	mutex_lock(&drm->mode_config.mutex);
-+	list_for_each_entry(mode, &conn->modes, head)
-+		max_clock = max(max_clock, mode->clock);
-+	mutex_unlock(&drm->mode_config.mutex);
-+
-+	KUNIT_EXPECT_LE(test, max_clock * 1000ULL, HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+}
-+
- /*
-  * Test that drm_hdmi_connector_mode_valid() will accept modes that require a
-  * 4:2:0 chroma subsampling, even if said mode would violate maximum clock
-@@ -2856,6 +2974,7 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_mode_valid_tests[] = {
- 	KUNIT_CASE(drm_test_check_mode_valid_reject),
- 	KUNIT_CASE(drm_test_check_mode_valid_reject_rate),
- 	KUNIT_CASE(drm_test_check_mode_valid_reject_max_clock),
-+	KUNIT_CASE(drm_test_check_mode_valid_reject_no_scdc),
- 	KUNIT_CASE(drm_test_check_mode_valid_yuv420_only_max_clock),
- 	KUNIT_CASE(drm_test_check_mode_valid_reject_yuv420_only_connector),
- 	KUNIT_CASE(drm_test_check_mode_valid_accept_yuv420_also_connector_rgb),
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    |   5 +
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 119 +++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 126 +++++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ 4 files changed, 251 insertions(+)
+---
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261221-hdmi-scdc-max-rate-f291fa5bc21f
 
--- 
-2.56.1
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
 
