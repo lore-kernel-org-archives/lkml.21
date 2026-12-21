@@ -1,59 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859881;
-	b=TOLOEIogVdo8SUa/R2m7uY3eRdilS5grLsiWX45bJRrUUUT9l2Pj3EOSJB5+7n1WMdLZ
-	 m9A4/gSORZGKKNbXVIKSNa7sTKXgBYOCN4s1J/KWI1sfXXRBSl4UPJMQEAFyFBItfwjAz
-	 NUx5Q2it0/uo6iGAmqZrp567GC2rHOm83WNySPdyXGsYsm3DnS21YVyV7PyeMPZNY6J4u
-	 I2rUgLTeZlvTziTgV75rnWwvl6hZoz2fvRKa7CcXPjXoZDrp3EVyCXIWbQzhUwjhhcE2j
-	 JIcWNyte79+jIBtzVLgeyQ4XUlQplrkZWVArCodcQrmckbppgwdGTniIWJtZwxb12lQ==
+	t=1797859887;
+	b=rYZDRgr91VCVzO7/QAorkUM0QYdvg9Ale5XhiNzgSjVVHV0sTrNhgG7AnTDH2dg6jEq6
+	 iJrL0XH79zECZ2CrjFIBYhYPm/TESESAuQX/ZeTe3D8nFpM8tIstBnek/w2m3oQk8TBK7
+	 WeRl27CAwzUvb0UoBSGWRwpTZHjgwPhd8M+YRVO8NHfieBSlo+FxRP3QgkET/udTibT14
+	 qf4XofHUT7m7RQglWWoV12gFVINW0+7bUzJFpkJagfRKHf9ry9ssMxYzZvRqU9PG0zDP+
+	 HWcJcbANll5eCKvp53+d55xjusxpBMCsPtwzsSuYGXhk1UeSXQXMN9ngkP4Dlo/9r9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859881;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=W1GbGwy+srCC7QXOatCvdPlH1OPQLXcwTMS7VhkNIP0=;
-	b=XwSkOynDEBIwigsPp3Z/wEVVTFvSKRFdSBv9gSFbwjbZ2p7Kzxz21Wx4pNXVY7d+UvXK
-	 Ys9+3SstTRf7f+ubsCLy0pdlRyQz4lfrvyGjLBgnZWgbCor+aEoeq5Wf1SH0LMI4tAJUA
-	 jspD48Arf1CxwQNrLLjEYc9OJcs6axBOT10zRaMOMm/69bIV3KI9BOfgq+d/w/16Z/5hD
-	 1E2S0LH7dzj1tNewnsMJnfqKlxw2fqGNfRn4lk7YQk9po9IPw2cKrqBgDqYa1L3hHrVVp
-	 hjjSUrr0KzEb/Zyqc03gAgL2QLzDdUHgaeg1LKOB+GRneukA3AbDZ/1i/69ZS9fPCrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859887;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=q6NLy7zHqaHLz9+EubaKEyimJHFxeN6f/nUjcqHblC0=;
+	b=qK8pG+K++hHUBUiCrjrVTcehfeyZloS5mFDRVfIGICJ43OR0n8H91uTRNK0cMwt3K9Db
+	 9X6h8ZVtEueaPPmPrCOOO3Uu+R2u//cn4pTeTp4geL7OgZnvr4dDloNw+jVzdSDUQPqaq
+	 1b1VPkMrj5oZk38w15Jf4+KGoMjkYRc5yCTuICh3KpnrbyTbvwUFKPp68lFBiVtHGf6W6
+	 oRWX77cvD8z0ISugFg0E0PDP/EgtUQqLnUvf9ruwsvSbwCZSp4u8ujzQEme+bvqyHRD5m
+	 nHvY951TBgu2C1bNqrq64tQW5H0iB+XuW6OnmG+ov/DamMUssno0YI5ezQgLwhVJaqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=NeeBHc2g;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3MkiMHX;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70F7606A33B;
-	Mon, 21 Dec 2026 13:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70F7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53408606A680
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53408606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=NeeBHc2g
-Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71b4157b7;
-	Mon, 21 Dec 2026 21:31:16 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: fabricioakio@gmail.com,
-	srini@kernel.org
-Cc: gregkh@linuxfoundation.org,
-	bjorn.andersson@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: Re: [PATCH] slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
-Date: Mon, 21 Dec 2026 21:31:16 +0800
-Message-ID: <20261221133116.1013170-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212105538.1061143-1-fabricioakio@gmail.com>
-References: <20261118-324f82bd41-slimbus-qcom-0@mail.sdu.edu.cn> <20261212105538.1061143-1-fabricioakio@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3MkiMHX
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c565597922so365711e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:31:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797859884; x=1798464684; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=q6NLy7zHqaHLz9+EubaKEyimJHFxeN6f/nUjcqHblC0=;
+        b=o3MkiMHXk+WY4/SndDw3pO5K0b2plqyaeRzdDGJS2RCdW1PCMfODwJLsoVWON2BpLG
+         kY4GndL01pLS5a/QTAEGmtNaXacIt3iPXFgC1+ru7ho7nWNNglnydf9EVHPLTjYZ0l0A
+         cq1RbfBqwA6B1bGtDN0fB9DTZaF9/KXeAQHO/yPjSodx7Sw7UUdOIuuv2v6GAIOvhMil
+         48nKWn+M9xi4E+D/kSW5rTGybvoJFmTgD9xXH11OG0XVRIPnR7tFv46OLidux4I9HJS1
+         s48UGPbFdY4dhttZpljvBjvZOiBKASVwkwHSDWbtrPkhEcl/JTTwbh9GrzDNeI1R6bK8
+         lXKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797859884; x=1798464684;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=q6NLy7zHqaHLz9+EubaKEyimJHFxeN6f/nUjcqHblC0=;
+        b=WsZVCoctCP+nJrpW+p07ZB8rFugEz7uOK6IkbjbchmilEEP3OCKFisaxH0ooQpY070
+         YDsh85kBxgfSzTsQ36AcYJxjmdzTJCjNdmiKg/ABuFqHOhaVmiMXhYfdal+CAjWySwsb
+         kW1N31+uDlO6PDbdOw5gqH4t0AclTJJDUFh6Ju7Mh+8k9hpqw2BcxMVWCore+dS08n5x
+         R/OY53+iNxuoDIf2sHWPI67/xD9iTd140MboNUbVDlBtp/Q+oXsnEztx3tqiN3RChCvC
+         J7SotpEJzoC5L9cTJJqIL91UdTthLB6N2JH5zYTSh2cJ9olKMSo5aI2iBLV6/xozhxce
+         eXyA==
+X-Forwarded-Encrypted: i=1; AL+hErFRTXO8yKESPfBAkL/fhBNtrTq6iPpcdyRrPjzix3O8CxEcMqOB0QJxS0uGdgNS+mrxQDw3oV8LIbZLyRc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZixakwwSz+LYfRaVyKKkbdXxItn3zgwcIKoyYAARbnd6DNdHd
+	d6Es3g4ao5OiSyqmmQKki0IuJDTNfAMQhSZXA1RGUd9/5r73yp5vh6Nx
+X-Gm-Gg: AZFdTZc/rlqIOS5EAgqTI4Xb+KDj1WHy2BloFz326YetTTiSOPFvCRWVl2q81BEYQKw
+	6yr0chqC/M81GG0BCn+C22N8PLWFWKwxIrEuHzXAglddIwnAajfAlcZWBY/IoTS+whmzeewEnPp
+	mTkK4UsLSaz4ABSrz/4aXivYAlk7SWjUPNHyj3ppANwErjHKXWjoomANldM45AS0SzLOdrkCbRU
+	/kxxGG4wW414eeFW3HEo6YQJzPHFfQWrnDsl2JuHKiIixvjoLQAqiVDtGK4sdJ2hlGsw86Xebj4
+	75U80MpEYH5p3heTXjUVdbZRweZENiLQPxczXLO1+/ZmRmpT6HPZID90h+g7dun3YLIOf0M0cE2
+	PBfWeDRRiAYW49aVk6fk8PlYW7yMsoep3b7sk4aXorWAHjBw913T664cduB3st8yFC+ImToiyJ9
+	1CGqipecpbgtzWvIXTA4QU5Vg53PL+QEZZE2yul95NHb/XfLZDEnfrR9YSAYnfhCg8eta7sRTsW
+	Xngc3HQ9WjRgk525F+yAjchaqWVnHk8ZTJO8BmxbYF3e0qblN/BChXYQ0MypQSuS0/sAHxTR86b
+	hf+lZ24XOTEGu1QxyPjHNnxosrX+LHuxT2PiiBBHFfG5DHC3S+PL2GTLsyA=
+X-Received: by 2002:a05:6512:39d1:b0:5c5:7e7d:a8fc with SMTP id 2adb3069b0e04-5c580a7f76emr1281732e87.50.1797859884170;
+        Mon, 21 Dec 2026 05:31:24 -0800 (PST)
+Received: from [127.0.1.1] ([195.136.82.49])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5869dfe4csm1113931e87.39.2026.12.21.05.31.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:31:23 -0800 (PST)
+From: =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+Date: Mon, 21 Dec 2026 14:31:02 +0100
+Subject: [PATCH net] r8152: use 32 KiB rx buffers for RTL8156 below
+ SuperSpeed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,53 +92,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa298cc9f7b03a1kunmd17dc685fd297
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUhDVkxNQxpNT08eSBhNSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=NeeBHc2gv7kVEBsDy8wSuQF7ZMEQWwBkfzBXvnIP5B/Q1ofmevNoe0iM62RH89Hs1CtmjfB8QS38SviSoJNhjPDuqq4Wk8WgIqJWEOw77qr9SBiLgtHw/LvjWIkAxZLQs5rDxHc6JFDsf7ISZLlpZnmSSgZdmyUsyMRhSjaeHcw=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=W1GbGwy+srCC7QXOatCvdPlH1OPQLXcwTMS7VhkNIP0=;
-	h=date:mime-version:subject:message-id:from;
+Message-Id: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UCThaJXKS7i96lfaCqJSkG8e
+ 6NdzjDMgcSoTGiKA5G7Jv2EDPZRQCYfRhrtM8M9XWmds+btNRihVOLp+6qskdMlctDvvXkhcEX
+ 7l2nrZsp6DXCeP9DAwThtAAAA
+X-Change-ID: 20261221-main-cec7caead769
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Hayes Wang <hayeswang@realtek.com>, netdev@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859883; l=2564;
+ i=krzysiek.sokolowski@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=OOcC3ULX7nXCOkXGAIKqr+gw2FZ+Jk2iiHIzWEvF0Co=;
+ b=44ytRmpIuP1TJzoJyNrbVtVlxMmVLtXWl+r5uhDA8yDlkbG1jXbm/RzbM/UKnRPWOllOudPuL
+ x/xPF09Dtp+A766iq0N49/TuPPOx2IXzsaPWFtMA/ApBSc+1qpq/oKx
+X-Developer-Key: i=krzysiek.sokolowski@gmail.com; a=ed25519;
+ pk=qeeCHf+lXP5Q+6LakjbiVVxxcDVYb7Op1WMfhoaK2T0=
 
-Hi Fabricio,
+rtl8152_open() allocates RTL8152_MAX_RX receive aggregation buffers of
+rx_buf_sz each. For the RTL8156 and RTL8156B that is 48 KiB, an order-4
+allocation, above PAGE_ALLOC_COSTLY_ORDER. On a small system with
+fragmented memory it fails quickly, open returns -ENOMEM and the link
+never comes up.
 
-On Sat, Dec 12, 2026 at 07:54:55AM -0300, Fabricio Akio wrote:
-> This came up in the review of a driver that is not in mainline yet
-> [2], and I then ran it. The NULL dereference the Sashiko review of this
-> patch describes [1] happens at an ADSP crash during playback:
-> 
->   1. qcom_slim_ngd_runtime_suspend() calls qcom_slim_ngd_exit_dma():
->      tx_base is NULL while the controller is suspended.
->   2. The ADSP goes down: qcom_slim_ngd_enable(ctrl, false) calls
->      qcom_slim_qmi_exit(), then slim_unregister_controller().
->   3. A device's remove() disables its stream, which sends a message.
->   4. qcom_slim_ngd_runtime_resume() returns at !ctrl->qmi.handle, so
->      the buffers are not allocated again.
->   5. qcom_slim_ngd_tx_msg_get() returns tx_base + offset, and
->      qcom_slim_ngd_xfer_msg() writes to it.
+Behind a USB 2.0 host the larger aggregation buffer brings nothing, and
+commit f91a50d8b51b ("r8152: limit the RX buffer size of RTL8153A for
+USB 2.0") already uses a smaller buffer there for the RTL8153A. Use
+32 KiB for the RTL8156 family below SuperSpeed. That is order 3, which
+the page allocator does not treat as costly, and it still holds a
+full-size jumbo frame (the RTL8156B accepts an MTU of up to 16362).
 
-Thanks for reporting this and for the detailed Moto X4 trace, and sorry
-for the regression.
+Found on a Powkiddy A12 (RK3128, 256 MiB, EHCI only) with an RTL8156B
+on 7.1: after a system update NetworkManager failed to bring eth0 up
+with "Cannot allocate memory", and the link stayed down until the
+adapter was replugged. Fragmenting memory from userspace triggered the
+same failure there. On 7.3 I could not trigger it that way, so the
+32 KiB size was tested for normal operation only: link up, repeated
+down/up with memory fragmented, and traffic at MTU 16362.
 
-Since commit 177918ccb90a is already in mainline (and queued for
-stable), I have sent a follow-up fix ("[PATCH] slimbus: qcom-ngd-ctrl:
-Guard TX buffer access across DMA teardown") with Fixes: 177918ccb90a
-and Cc: stable@vger.kernel.org:
-- qcom_slim_ngd_tx_msg_get() now returns NULL when ctrl->tx_base is NULL
-  instead of returning NULL + offset;
-- qcom_slim_ngd_xfer_msg() holds ctrl->tx_lock across buffer acquisition
-  and message formatting, and qcom_slim_ngd_exit_dma() serializes TX
-  buffer teardown under ctrl->tx_lock and ctrl->tx_buf_lock (resetting
-  tx_head/tx_tail as well) so an in-flight transfer cannot race with
-  DMA buffer release either.
+Fixes: 195aae321c82 ("r8152: support new chips")
+Signed-off-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+---
+ drivers/net/usb/r8152.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-If you have a chance to test that follow-up patch on your SDM630 setup,
-your Tested-by would be very appreciated.
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index d3bb7ee9c..6409b6be9 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -9801,7 +9801,10 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8156_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8156_runtime_enable;
+ 		ops->change_mtu		= rtl8156_change_mtu;
+-		tp->rx_buf_sz		= 48 * 1024;
++		if (tp->udev->speed < USB_SPEED_SUPER)
++			tp->rx_buf_sz	= 32 * 1024;
++		else
++			tp->rx_buf_sz	= 48 * 1024;
+ 		tp->support_2500full	= 1;
+ 		r8152_desc_init(tp);
+ 		break;
+@@ -9826,7 +9829,10 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8156b_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8156_runtime_enable;
+ 		ops->change_mtu		= rtl8156_change_mtu;
+-		tp->rx_buf_sz		= 48 * 1024;
++		if (tp->udev->speed < USB_SPEED_SUPER)
++			tp->rx_buf_sz	= 32 * 1024;
++		else
++			tp->rx_buf_sz	= 48 * 1024;
+ 		r8152_desc_init(tp);
+ 		break;
+ 
 
-Thanks,
-Guangshuo
+---
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+change-id: 20261221-main-cec7caead769
+
+Best regards,
+--  
+Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+
