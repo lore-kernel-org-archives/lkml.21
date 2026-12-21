@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873521;
-	b=AWxvP4lcn8hpXeJvFOLSRL/isgcsGBpZHZ1MA+7LCsJHEUkwpOw8tWnlGKjZ1yNFfCs2
-	 p3xols9r6s9hSKNT6cx+hfvWhZy6lI5fQEE57n2r1nGXKsOmitmKmVQpshTKRkOxhIfKL
-	 4Mb53OBxjKkX9KW+eVYUpuOFdqgqZBZVEp9VqYJ1/Abh0PdXAcjF9cUkByRA8Y0Al0Le/
-	 e0LPOWyLSY7Mbjeb2aIBjJSX14pqYcltyqK/vOcDn5fALVEV7dx0aIRekywwMbvKxPjvQ
-	 f1JlOX1YfCdYuwv1Id0Ju9+WWpyt40msyWfhzI44atKwZgfE1QYMhAfxw2JRFvIjNzA==
+	t=1797873517;
+	b=s9XyBRSUTpZD8LlIfawUezsiKjGcDjhXvBUFfqD/bmAc+HkOGK6VpbsOlOvWIYrXUL7C
+	 oMe3zmxd6i2TPWExKD+TK89UPVaUon3Qz4Oy6sCDEWWA3/8MnYZX/w3wfwnROclcUciBu
+	 WtY5Tfc8CC62K/OrqHUvFqaHnrrtvYOpmVsH6iUGKOsKtP2KaDRFxTh3IpR9qdG/2p+2q
+	 nrCeTHhhD+2k2Jdcnhua2Kv35jAZWRLcTvMB0gLBRekceqOxrbjpoP5JR3z/1Yvnig9vu
+	 W1fh2TlQWWmTWSpnZdEIYl5eQAgIJygzlOaGoFtzHIVhIFWGHQuTq1Kg3B8ZQBFpvvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873517;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bDriP35Yf6QIQ01rl0R9AJgp6zJ40/LcTXEj1R29s2s=;
-	b=ACwMaKEdv+iiFDpQuJnYdGI3QNaucolz1H6apSqXP0gsDAarzjNrIF1EhFM6tbUakvjc
-	 c8V4o5ku3YrPEgHhlvefpJVlgeX6kM73FqCj+OLq7eqBLf5N7lQOHxh0UMBBCATaJzFdK
-	 TUEg7wBABRLrvZFlgDClFdBKgKpMjC1Kd4TmQMvJYuYk9gYyTDFYzi8dhUUwv/+pVT/3p
-	 OKOJRncKQfbyxyioMxU+ZHdsad5pW/zaBRMtBjYNyAUOzwYRACaj8B70qLtPiUHloE6ej
-	 h0qAL5ePYtWpB061ahxATwJQi4IWxlz9uHQDZURTNFLO+GitlqTTjlRpKEmlJ8Vbu6Q==
+	bh=DBQOQz8KGl7OKfqurkDnIllfSId/51aJE2SUYw6LWnE=;
+	b=zk9EL8RoaV2XAszm5vKLRY9CVKs9jA7tOfoxjq/IPB+ehyM/0TJZVW0B+rhemDE8Ts8l
+	 2Hc8l1Iy9SV1ZPz3uzarNJnnO2GL/BZ3KMc6BEjwlV3YCtkes1axj5PK1yzzJZAIb/gZU
+	 Kj9xlP5UwwxraUk6ycMwvsNVRAA9OQx8CP7aK5y0c4IJNyB03ufO1yV7nPEYEC4mgf+W4
+	 bla9xYBpK31OXyjml2PDMWuEgtUX3IqJR6EmT5zH7B6W+ohPqtsieSsG42HawnRE7oke1
+	 jFhmQ8OoA4//LYqXWcjO1dwlz+iy1SGe3CHJKwwNMisym+Lod80eif/MBdcQrEPPg0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c03VgTbh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGvZBPVO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C3B6074F83;
-	Mon, 21 Dec 2026 17:18:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95876606BA42;
+	Mon, 21 Dec 2026 17:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c03VgTbh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB20E1F000DC;
-	Mon, 21 Dec 2026 17:18:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGvZBPVO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F105F1F000DA;
+	Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873521;
-	bh=bDriP35Yf6QIQ01rl0R9AJgp6zJ40/LcTXEj1R29s2s=;
+	s=k20260515; t=1797873517;
+	bh=DBQOQz8KGl7OKfqurkDnIllfSId/51aJE2SUYw6LWnE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c03VgTbhEvtXG5nGBmiiUPQWwFardNjuDqw2gOo7M5WuAD8DswG8y5Bs7hLi64GZ1
-	 BnGB6uPPaaJxe9U024tD0QA541EFbL2jt1N3CzWrvRyiloDIGmVT0kW+c7y2/OrHxY
-	 yn7oaFfSraFVcP/n5WbJCN3cyyNuHAWgP+ZGp/dAO+xCAXK84sBihWH6xkoDgc6pqX
-	 y89YF33Abc4dDle2Kaq+lWcwmpMJl3bwsk7jI/OMhaqXGpcmLCCJmO0ESftgHQS98U
-	 ldglodjZ27+PiL/qMgKzX9oX+zT74Ze9orlL1cX1qy0CayoChGiq0cftEwzkUlWbCp
-	 2mm45ocvaG0mg==
+	b=SGvZBPVOY44sgG6ge+dPh4xecKXYBVFxEKC0aZ5juPd/LU8n2pskc0GKpn45SQmc/
+	 V8SJSjQ//fC0DyHrjvsI2s8zLge6ttCxFibTQjQpsy7HIqfrvB0lyRGZwpNoj6FoWs
+	 4CdeTyy7iaEUCfwwqiXrxM0pTpqS3Lf0/WuSllW+KzrOgMkYtEpT2YFEUV+lpD+dFP
+	 Lzp7xG8o+PETY1QFPIdQg5Ao23NafE5v0deonyedqPvXxSAXBKlS39fK4WOK692Max
+	 oW1FqE2iyZy4dWTWVn6uQJSv8QCXAthWgmYGY5uqy6Ohv10WqEzD4aLfazkcKqOG9k
+	 WNlmD7IywUxrQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Asad Malik <asad.malik@arm.com>,
-	Raveendra Talabattula <raveendra.talabattula@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
+Cc: Hanson Wang <hanson.wang@ugreen.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	james.qian.wang@arm.com,
-	mihail.atanassov@arm.com,
-	brian.starkey@arm.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/komeda: Set display/writeback clone masks
-Date: Mon, 21 Dec 2026 11:51:30 -0500
-Message-ID: <20261221171316.1184659-175-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: usb: aqc111: fix set_mac_address return value
+Date: Mon, 21 Dec 2026 11:51:28 -0500
+Message-ID: <20261221171316.1184659-173-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,380 +74,169 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vincenzo Frascino <vincenzo.frascino@arm.com>
+From: Hanson Wang <hanson.wang@ugreen.com>
 
-[ Upstream commit dc2f9f7fed1a8ea5290f9f60c6310d497e85e666 ]
+[ Upstream commit c3a1ddd5e116540912441606a2cd4b944be1622a ]
 
-Since commit 41b4b11da0215 ("drm: Add valid clones check"),
-all encoders attached to the same CRTC must advertise
-each other through possible_clones.
+aqc111_set_mac_addr() returns the result of aqc111_write_cmd() on
+success. That function wraps usb_control_msg(), which returns the
+number of bytes transferred (6 for ETH_ALEN) rather than zero.
 
-Komeda creates one writeback connector per CRTC. Allow the writeback
-encoder to be cloned only with encoders that can drive the same CRTC,
-and update those encoders reciprocally.
+Callers such as netif_set_mac_address() and bonding treat any
+non-zero return value as failure when setting the MAC address.
 
-Signed-off-by: Asad Malik <asad.malik@arm.com>
-Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
-Co-developed-by: Raveendra Talabattula <raveendra.talabattula@arm.com>
-Signed-off-by: Raveendra Talabattula <raveendra.talabattula@arm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260803142122.4127851-3-raveendra.talabattula@arm.com
+Return 0 on success and propagate negative error codes on failure.
+
+Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261016124858.1939743-1-hanson.wang@ugreen.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The writeback-plus-display path on Komeda is rejected in this 7.3.6
-tree, and the patch is a small mask fix that restores it. It should be
-backported.
+## Should c3a1ddd5e1165 ("net: usb: aqc111: fix set_mac_address return
+value") go to v7.3.6?
 
-This checkout is Linux 7.3.6 (`VERSION`/`PATCHLEVEL`/`SUBLEVEL` in the
-Makefile, `git describe` reports `v7.3.6`). The commit is not in this
-history. The bug it fixes is.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1.** Record: `[drm/komeda] [Set] display/writeback clone masks
-so encoders on one CRTC advertise each other.`
-
-The subject is not worded as “fix”, but the body describes a requirement
-the driver fails to meet.
-
-**Step 1.2.** Tags in the commit text:
-
-- Signed-off-by: Asad Malik, Vincenzo Frascino, Raveendra Talabattula,
-  Liviu Dudau
-- Co-developed-by: Raveendra Talabattula
-- Reviewed-by: Liviu Dudau (Komeda maintainer, `MAINTAINERS`)
-- Link: `https://patch.msgid.link/20260803142122.4127851-3-
-  raveendra.talabattula@arm.com`
-
-No `Fixes:`, no `Cc: stable`, no `Reported-by`, no `Tested-by`. That
-absence is expected for this review and is not a reason to reject the
-patch. No syzbot report.
-
-The lore copy is `[PATCH v2 2/2]`. The `-3` message id is the cover
-(`-1`) plus patch 1 (`-2`) plus this patch.
-
-**Step 1.3.** Record: Since `41b4b11da0215` (“drm: Add valid clones
-check”), encoders attached to the same CRTC must list each other in
-`possible_clones`. Komeda has one writeback connector per CRTC and never
-sets those masks. Symptom: the core clone check rejects a display
-encoder and its writeback encoder on that CRTC. No stack trace, no
-version range, no reproduction steps in the message. Root cause, as
-stated by the author: the reciprocal clone mask is missing.
-
-**Step 1.4.** Record: This is a bug fix written as a setup change, not a
-disguised cleanup. It fills in a bitmask the atomic check now requires.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c`. About +33
-lines in `komeda_wb_connector_add()`. No other functions. Single-file,
-init-path only.
-
-**Step 2.2.** Record: Before, writeback init allocates the connector,
-calls `drm_writeback_connector_init()` with `possible_crtcs =
-BIT(drm_crtc_index())`, and leaves `possible_clones` at 0. After, it
-sets the writeback encoder’s `possible_clones` to its own bit, then for
-every other encoder whose `possible_crtcs` includes this CRTC, ORs that
-encoder into the writeback mask and ORs both bits into that encoder’s
-mask. Display scanout without writeback is unchanged except that the
-display encoder’s mask gains the writeback bit.
-
-**Step 2.3.** Record: Logic/correctness fix. Category is a missing
-hardware capability advertisement, not a leak, race, or memory-safety
-bug.
-
-What is broken in this tree:
-
-1. `drm_atomic_check_valid_clones()`
-   (`drivers/gpu/drm/drm_atomic_helper.c`) returns `-EINVAL` when
-   `possible_clones` is non-zero and does not cover every encoder in
-   `crtc_state->encoder_mask`. A zero mask is skipped.
-2. `drm_mode_config_validate()` runs from `drm_dev_register()` because
-   `komeda_kms_driver` has no `.load`. `fixup_encoder_possible_clones()`
-   turns a 0 mask into “self only”.
-3. The display encoder is created in `komeda_crtc_add()` with
-   `possible_crtcs = drm_crtc_mask(crtc)` and `possible_clones` left 0.
-   `__drm_encoder_init()` does not clear `possible_crtcs` (the `memset`
-   is in `drm_encoder_cleanup()`).
-4. `set_best_encoder()` puts every attached connector’s encoder into
-   `crtc_state->encoder_mask`. Display plus writeback on one CRTC is two
-   bits. After the fixup, neither mask contains the other, so the check
-   fails.
-5. `komeda_kms_check()` always calls
-   `drm_atomic_helper_check_modeset()`, which calls the clone check
-   whenever `drm_atomic_crtc_needs_modeset()` is true (mode, active, or
-   connectors changed). Enabling writeback changes the connector set.
-
-`komeda_wb_encoder_atomic_check()` already rejects writeback on an
-inactive CRTC, so the useful case is writeback of an active display
-pipeline. That is the case this check rejects.
-
-**Step 2.4.** Record: The fix matches the rule in
-`validate_encoder_possible_clones()`: non-zero masks must include the
-encoder itself, and the relationship must be reciprocal. Komeda has one
-display encoder per CRTC (`komeda_kms_setup_crtcs()` /
-`komeda_crtc_add()`), so the loop does not have to make two display
-encoders clones of each other. It runs after
-`drm_writeback_connector_init()`, so `drm_encoder_mask()` is valid, and
-before `drm_dev_register()`, so the later fixup will not overwrite a
-non-zero mask. Regression risk is low: normal single-encoder scanout
-still passes, and cross-CRTC encoders are skipped because their
-`possible_crtcs` do not overlap.
-
-## Phase 3: Git history
-
-**Step 3.1.** Record: `git blame` on `komeda_wb_connector_add()` shows
-the writeback connector path from `5d51f6c0da1b5` (2019-05-23, James
-Qian Wang). `possible_crtcs` for the writeback encoder was narrowed to
-one CRTC in `57b8280a0a416` (2022). The clone check that makes the
-missing mask fatal is `41b4b11da0215` (2025-01-08). `git merge-base
---is-ancestor 41b4b11da0215 HEAD` succeeds, so that check is in this
+Yes. Changing the MAC address on any aqc111 USB adapter has been broken
+since the driver gained MAC support in v5.0. Every change is reported as
+a failure even though the address was actually set. The fix is 5 lines,
+it applies cleanly to this tree, and it went in through the netdev fixes
 tree.
 
-**Step 3.2.** Record: No `Fixes:` tag. The commit the message cites,
-`41b4b11da0215`, is present. It only adds the check; it does not update
-Komeda.
+### What the bug is
+- `aqc111_set_mac_addr()` (`drivers/net/usb/aqc111.c:464`) returns
+  whatever `aqc111_write_cmd()` returns.
+- That ends up as the result of `usb_control_msg()`, which on success is
+  the number of bytes written. For a MAC address that is 6, not 0.
+- `netif_set_mac_address()` (`net/core/dev.c:10135`) treats any non-zero
+  value from the driver as an error and returns early. By then
+  `eth_mac_addr()` has already changed `dev->dev_addr` and the hardware
+  has been programmed. Because of the early return:
+  - the `NETDEV_CHANGEADDR` notifier never runs, so bridge, IPv6
+    addrconf, ARP and other listeners never learn about the new address;
+  - `addr_assign_type` is not set to `NET_ADDR_SET`.
 
-**Step 3.3.** Record: Recent Komeda history includes the sibling
-`ffe01b8069f01` (“drm/komeda: Fix bits parsing of GLB_CORE_ID”), already
-in this tree, plus older writeback and logging fixes. Nothing else sets
-`possible_clones` under `drivers/gpu/drm/arm/display/komeda/`. The same
-class of fix is already in this tree for VKMS: `934452cbb16e1`
-(“drm/vkms: Add writeback encoders as possible clones”), an ancestor of
-HEAD. Its message says writeback capture broke when `41b4b11da0215`
-landed because `possible_clones` was left as self-only. Komeda is the
-same shape.
+What users see:
+- **`ip link set dev X address ...`**: `do_setlink()` jumps to its error
+  exit and netlink acks with error = 6, so iproute2 reports a failure.
+- **Bonding**: when the adapter is enslaved, `bond_enslave()`
+  (`bond_main.c:2077`) logs "Error 6 calling set_mac_address" and the
+  enslave fails. As far as I can tell from reading `bond_enslave()`,
+  this happens in the default `fail_over_mac` mode, so these adapters
+  can't be bonded.
+- **Bond MAC changes**: `bond_set_mac_address()` (`bond_main.c:4857`)
+  unwinds the change.
+- **`SIOCSIFHWADDR` ioctl**: returns 6, which userspace counts as
+  success, but the notifier is still skipped. The new address is half-
+  applied.
 
-**Step 3.4.** Record: Author of the committed text is Vincenzo Frascino,
-with Raveendra Talabattula as co-developer. Liviu Dudau, the listed
-Komeda maintainer, reviewed it and applied it. Talabattula’s other
-Komeda commit in this tree is the unrelated `GLB_CORE_ID` parse fix.
+### The fix
+Store the return value, pass on anything negative, and return 0
+otherwise. It is obviously correct: the error path is unchanged, the
+success path now returns 0, and the function's only caller is the
+`ndo_set_mac_address` hook. I see no regression risk.
 
-**Step 3.5.** Record: Standalone. Series patch 1/2 only changes
-`MALIDP_CORE_ID_*` in `malidp_product.h` and is already applied here as
-`ffe01b8069f01`. This patch does not depend on it. `drm_crtc_mask`,
-`drm_encoder_mask`, and `drm_for_each_encoder` all exist. The
-surrounding function still uses `kzalloc_obj()`, so the patch context
-matches this tree.
+### History and tree checks
+- **Origin of the bug:** `git blame` puts all of `aqc111_set_mac_addr()`
+  in df2d59a2ab6c9 ("Add support for getting and setting of MAC
+  address", merged for v5.0). It is unchanged in v7.3.6.
+- **Upstream:** c3a1ddd5e1165 is on origin/master and was applied to
+  netdev/net. No other commit in this tree has fixed the same thing.
+- **Applying here:** `git format-patch | git apply --check` returns 0,
+  so it applies cleanly with no prerequisites.
+- **Hardware covered:** Aquantia AQC111U/AQC112U adapters, plus the
+  ASIX, TRENDnet and QNAP device IDs in this driver.
 
-## Phase 4: Mailing list
+### Review on the list
+- **v1 (2026-07-03):** At Andrew Lunn's request, the author checked the
+  other `drivers/net/usb` drivers and found aqc111 was the only one with
+  this bug. Andrew Lunn gave his Reviewed-by.
+- **Jakub Kicinski** asked for an indentation fix only.
+- **v2 (2026-10-16):** Simon Horman gave his Reviewed-by. The sashiko
+  bot found no issues. There were no objections or NAKs, and nobody
+  discussed stable either way.
+- **Who hit it:** the author works at UGREEN, which sells adapters, so
+  this was apparently found by a vendor on real hardware. There is no
+  separate user bug report.
 
-`b4 dig -c <sha>` was not run: this commit object is not in HEAD, so
-there is no local SHA to digest. The thread was taken from the lore raw
-mbox for `20260803142122.4127851-1-raveendra.talabattula@arm.com`.
+### Stable rules checklist
+| Rule | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Trivial return-value
+normalization; two netdev reviewers |
+| Fixes a real bug | PASS | `ip link` reports failure, enslaving to a
+bond fails, the notifier is skipped |
+| Important enough | PASS (medium) | MAC configuration and bonding are
+broken on this hardware; no crash or data loss |
+| Small and contained | PASS | +6/−2 lines in one function of one driver
+|
+| No new features | PASS | Nothing added |
+| Applies to this tree | PASS | Clean apply |
 
-**Step 4.1.** Record: https://lore.kernel.org/dri-
-devel/20260803142122.4127851-1-raveendra.talabattula@arm.com/ (v2, 3 Aug
-2026). Cover letter: “DRM clone-mask validation can reject Komeda
-display + writeback configurations.” v2 changes, from the cover: drop a
-global encoder walk in favor of per-CRTC setup, and include each
-encoder’s own bit. Liviu Dudau replied the same day, asked to drop one
-paragraph that referred to unmerged code, gave `Reviewed-by`, and said
-he would push it to drm-misc-next. Vincenzo Frascino agreed. No NAK. No
-`Cc: stable` suggestion. The committed message matches that edit.
+Weighing it up: the benefit is moderate, since it affects users of this
+hardware rather than everyone, but the bug breaks a common operation
+completely. The risk is about as low as it gets. None of the exception
+categories (device IDs, quirks and so on) apply; it qualifies as a plain
+bug fix.
 
-**Step 4.2.** Record: Recipients on the cover include Liviu Dudau,
-Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann, David Airlie,
-Simona Vetter, and the Komeda authors. The maintainer reviewed this
-patch.
-
-**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by` link. The
-report is the authors’ description of the check rejecting
-display+writeback. No user count is available.
-
-**Step 4.4.** Record: v2 is two independent patches. Patch 1 is already
-in this tree. Patch 2 is this commit. v1 itself was not retrieved; the
-cover letter is the record of what review changed.
-
-**Step 4.5.** Record: No stable-list discussion was retrieved (lore HTML
-search is blocked by the anti-bot page; the raw thread has no stable
-nomination).
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: Only `komeda_wb_connector_add()` is modified.
-
-**Step 5.2.** Record: Caller is `komeda_kms_add_wb_connectors()`, called
-once from `komeda_kms_attach()` during probe, only when
-`kcrtc->master->wb_layer` is set. Not an interrupt or syscall hot path.
-The masks are then read on later atomic commits by
-`drm_atomic_check_valid_clones()`.
-
-**Step 5.3.** Record: The new code calls `drm_crtc_mask()`,
-`drm_encoder_mask()`, and `drm_for_each_encoder()`. The existing
-function still calls `drm_writeback_connector_init()` and
-`drm_connector_helper_add()`.
-
-**Step 5.4.** Record: Reachable from userspace. `DRM_IOCTL_MODE_ATOMIC`
-goes through `komeda_kms_check()` → `drm_atomic_helper_check_modeset()`
-→ `drm_atomic_check_valid_clones()`. Attaching the writeback connector
-to an active CRTC that already has the pipeline encoder sets both bits
-in `encoder_mask`. Needs DRM master (the compositor), not an arbitrary
-unprivileged process.
-
-**Step 5.5.** Record: VKMS in this tree already does the same reciprocal
-writeback/display clone setup (`vkms_output.c`, `vkms_writeback.c`). No
-other Komeda encoder sets `possible_clones`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy code is here.
-`komeda_wb_connector_add()` does not set `possible_clones`. The clone
-check and the zero-mask fixup are both in this tree. The bug has been
-live here since the clone check was merged (January 2025), on writeback
-support that dates to 2019. `CONFIG_DRM_KOMEDA` is the Arm Komeda/D71
-driver (`drivers/gpu/drm/arm/display/Kconfig`).
-
-**Step 6.2.** Record: Clean apply expected. The function body matches
-the patch context, including `kzalloc_obj()`.
-
-**Step 6.3.** Record: `git log --grep='writeback clone' --
-drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c` is empty. No
-other fix for this bug is in the file.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: DRM KMS, Arm Komeda. Criticality: PERIPHERAL (one
-display IP), but it is a real modeset driver, not staging.
-`CONFIG_DRM_KOMEDA` depends on `DRM && OF && COMMON_CLK`.
-
-**Step 7.2.** Record: Still maintained. This tree has Linlon-D6 support
-and the November 2026 `GLB_CORE_ID` backport. Not a dead driver.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific. Users of Komeda pipelines that
-expose a writeback layer (`wb_layer`). Primary scanout without writeback
-keeps working.
-
-**Step 8.2.** Record: Deterministic, not a race. Any modeset that places
-the pipeline encoder and the writeback encoder on the same CRTC fails.
-That is the normal screenshot/capture-while-scanning-out case. Writeback
-alone, with only one encoder in the mask, still passes the self-only
-check. A session with DRM master can trigger it; it is not an
-unprivileged privilege-escalation bug.
-
-**Step 8.3.** Record: Failure mode is
-`drm_atomic_helper_check_modeset()` returning `-EINVAL`. The commit is
-rejected. No oops, hang, corruption, or info leak. Severity: MEDIUM as a
-kernel bug class, and a hard break of an existing hardware feature.
-
-**Step 8.4.** Record: Benefit is restoring writeback-plus-display on
-this hardware. Risk is low: one function, bitmask only, maintainer-
-reviewed, same pattern as the VKMS fix already in this tree. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-For backporting:
-
-- The failure is deterministic and present in 7.3.6.
-- It breaks the writeback use the driver itself requires an active CRTC
-  for.
-- The same regression was already fixed for VKMS in this tree.
-- The patch is small, local, and matches the core’s own clone-mask
-  rules.
-- The Komeda maintainer reviewed it. The series partner patch is
-  unrelated and already applied. The code applies as written.
-
-Against:
-
-- Not a crash, deadlock, corruption, or security bug.
-- No user `Reported-by` and no `Tested-by`.
-- Only Komeda writeback users hit it. Display without writeback still
-  works.
-- `possible_clones` is visible to userspace; the change corrects that
-  advertisement rather than adding an API.
-
-Unresolved: the mainline SHA of this patch was not located in HEAD (the
-sibling upstream commit `ec902de02217` is in the object store but is not
-an ancestor). v1 mail was not fetched. No stable-list thread was found.
-
-Stable rules checklist:
-
-1. Obviously correct and tested? PASS on inspection against
-   `drm_atomic_check_valid_clones()` and
-   `validate_encoder_possible_clones()`. Maintainer reviewed. No
-   separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Display plus writeback
-   atomic commits fail with `-EINVAL`.
-3. Important? PASS as an “oh, that’s not good” functional break of
-   existing hardware behavior, not as a panic or security fix.
-4. Small and contained? PASS. About 33 lines, one function.
-5. No new features or APIs? PASS. Sets an existing encoder field.
-6. Applies to this tree? PASS. The function and helpers are here; the
-   cited clone check is here.
-
-Not a device-id, quirk, DT, build, or documentation exception. It
-qualifies as a straight bug fix.
+### Verification
+- [Phase 1] Read the subject, tags and body: Reviewed-by Simon Horman,
+  Link to the v2 posting, no Fixes: tag or Reported-by.
+- [Phase 2] Diff: one hunk in `aqc111_set_mac_addr()`, +6/−2 lines. Read
+  `__aqc111_write_cmd()` and `aqc111_write_cmd()` (lines 83–138) and
+  confirmed they pass the `usb_control_msg()` result straight back.
+- [Phase 2] `drivers/usb/core/message.c:147` documents that
+  `usb_control_msg()` returns the number of bytes transferred.
+- [Phase 3] `git blame` on lines 464–475 shows df2d59a2ab6c9; `git
+  describe --contains` puts it in the v5.0 merge window.
+- [Phase 3] Upstream commit is c3a1ddd5e1165 (`git describe --contains`:
+  next-20261026). The only earlier upstream change to the file,
+  069c8f5aebe4d, is already in HEAD.
+- [Phase 4] `b4 dig -a` found v1 (2026-07-03) and v2 (2026-10-16).
+  Pulled all 13 messages with `lei q`: Andrew Lunn's R-b and driver
+  audit, Jakub's indentation nit, Simon's R-b, sashiko clean, patchwork-
+  bot confirms netdev/net.
+- [Phase 5] Callers: `net/core/dev.c:10135`, `rtnetlink.c:3227` and its
+  error exit (netlink ack check at `af_netlink.c:2592`), `dev_api.c:96`,
+  `dev_ioctl.c:561`, `bond_main.c:2077` and `4857`. Each one treats non-
+  zero as failure.
+- [Phase 6] Tree is v7.3.6 (Makefile 7.3.6); the buggy code is present
+  and `git apply --check` returns 0.
+- [Phase 7] PERIPHERAL: one USB Ethernet driver. Device IDs read from
+  lines 1472–1476.
+- [Phase 8] Failure mode: MAC change reported as failed, bond enslave
+  fails, notifier skipped. Severity MEDIUM, functional rather than a
+  crash.
+- UNVERIFIED: how other userspace tools handle a positive netlink ack
+  error. Only the kernel side was traced.
+- UNVERIFIED: any end-user bug reports beyond the author's own.
 
 **YES**
 
- .../arm/display/komeda/komeda_wb_connector.c  | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ drivers/net/usb/aqc111.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c b/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
-index 41cc3e080dc9c..4872253a24498 100644
---- a/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
-+++ b/drivers/gpu/drm/arm/display/komeda/komeda_wb_connector.c
-@@ -143,12 +143,17 @@ static int komeda_wb_connector_add(struct komeda_kms_dev *kms,
- 	struct komeda_wb_connector *kwb_conn;
- 	struct drm_writeback_connector *wb_conn;
- 	struct drm_display_info *info;
-+	struct drm_encoder *encoder;
-+	struct drm_encoder *wb_encoder;
- 	u32 *formats, n_formats = 0;
-+	u32 crtc_mask;
- 	int err;
+diff --git a/drivers/net/usb/aqc111.c b/drivers/net/usb/aqc111.c
+index dd53f413c38f6..12a99df77f0d3 100644
+--- a/drivers/net/usb/aqc111.c
++++ b/drivers/net/usb/aqc111.c
+@@ -471,8 +471,12 @@ static int aqc111_set_mac_addr(struct net_device *net, void *p)
+ 		return ret;
  
- 	if (!kcrtc->master->wb_layer)
- 		return 0;
+ 	/* Set the MAC address */
+-	return aqc111_write_cmd(dev, AQ_ACCESS_MAC, SFR_NODE_ID, ETH_ALEN,
+-				ETH_ALEN, net->dev_addr);
++	ret = aqc111_write_cmd(dev, AQ_ACCESS_MAC, SFR_NODE_ID,
++			       ETH_ALEN, ETH_ALEN, net->dev_addr);
++	if (ret < 0)
++		return ret;
++
++	return 0;
+ }
  
-+	crtc_mask = drm_crtc_mask(&kcrtc->base);
-+
- 	kwb_conn = kzalloc_obj(*kwb_conn);
- 	if (!kwb_conn)
- 		return -ENOMEM;
-@@ -176,6 +181,34 @@ static int komeda_wb_connector_add(struct komeda_kms_dev *kms,
- 		return err;
- 	}
- 
-+	wb_encoder = &wb_conn->encoder;
-+
-+	/*
-+	 * The writeback connector is associated with a single CRTC. Make its
-+	 * encoder clone-compatible only with encoders that can drive that CRTC.
-+	 *
-+	 * possible_clones must contain the encoder's own bit whenever it is
-+	 * non-zero. Add both the encoder itself and the writeback encoder when
-+	 * updating the reciprocal clone relationship.
-+	 */
-+	wb_encoder->possible_clones = drm_encoder_mask(wb_encoder);
-+
-+	drm_for_each_encoder(encoder, &kms->base) {
-+		u32 encoder_mask;
-+
-+		if (encoder == wb_encoder)
-+			continue;
-+
-+		if (!(encoder->possible_crtcs & crtc_mask))
-+			continue;
-+
-+		encoder_mask = drm_encoder_mask(encoder);
-+
-+		wb_encoder->possible_clones |= encoder_mask;
-+		encoder->possible_clones |= encoder_mask |
-+					    drm_encoder_mask(wb_encoder);
-+	}
-+
- 	drm_connector_helper_add(&wb_conn->base, &komeda_wb_conn_helper_funcs);
- 
- 	info = &kwb_conn->base.base.display_info;
+ static int aqc111_vlan_rx_kill_vid(struct net_device *net,
 -- 
 2.53.0
 
