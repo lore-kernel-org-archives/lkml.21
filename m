@@ -1,94 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891339;
-	b=Md6nlPrauHcMV6pJeTLEkhQag0lXnMeBS0pfcnUHz3pDyPH9mPBz9Q4Lv8oK/+HRaiVd
-	 5Wq8xgH/XgGltRJGzde8/kWDjyuhZaPWvlpcYZ7UAnuAuJBDKm/2YP+Z7NvWBPVbx9XWQ
-	 jb4xAbgSnAACGYO4LdwDUEgQmt5HMnzsOEzzIAyoiRTvZi9AJyPl16M3htUSLDglDhn9c
-	 Vjw69Uxi4Gp/wO6NDlT6U1zAx70H8qvKgBhrS+2M3/n3qvkHw0MsouJPSbGY5uPexweOe
-	 cspItKvBXXTj+VYb8jDXCNL1A72puKw/Ij0h3X+uZip0fcZWsURHLRkZ4PtAb6AgAHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
-	b=f2E6EdnwIQO0i0/pRf3omJEo+kIuamuNYuiHIetwozkeiKzH//px14oJi61wvTp4Pd8T
-	 3Dq5DOeDQ2cs4hrW2J5Bme7DPN0GMW6AwSNKxcCvKg9/GTvmtaKRdbXc48h2ztC8n91Er
-	 RPo1y6N1R5UkZYwcmbAjpIfKrNi29skZjxATnDMclE58ZRdMIXjX3ZM2g8RgEqkHvfnoO
-	 jVqtaA9/+bBPhcfusdcHiQJnizPRpaKMi/AJ7olkrFFprg0JeP69DkV68tdcMQM9fYoi1
-	 id6iJmPj5Jhg5mZuoHkGkeHNGqEvIOLLqccgHAUZsOqcDu9xHUJxlggoWZhw1ffV4PA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qm8N1Ruq;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797891400;
+	b=badi0ftDOlk7QD5lRApdb6l/rAhuDJrGkMqIk+QLSYhwowBBXBLoC91AM6DYBfC9Qm3i
+	 /gKtpA2M3Fqzf1pztnyapXpCorniozyjkApiVhXH9M5CUXJyEJUW7gsF8pppPEBn/MQ4L
+	 6xB0RkR0+Ug+fIauFlUW7RkKcgmDoSuid4x2Ox4/eJ32SIUK97jcG52bdpQ3wJ1q46Bst
+	 32Pg/uXXXcI+UmeuX2rnc/GplvddLpI24rObwhZDAgn2Tsd5F9NTPCBA5Jr79FeIKT4w1
+	 SHt31CXxjw5Lwfhh+NZrBEgTmRiqU7F992tdctFpOYriGZXiE90SWhvjgohIcNts0ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891400;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=;
+	b=Lot/CsOIBs2jBZHWCEU+HwMvRPh/E8VP8OvmZUMopQfTOUxK3fkUzUXTlUS6axts6mlE
+	 GeoIoUSUf4D1UEU5HZUx72pCAia5QhQqrskzd3zVnYoYKEk45tUvdctqjLqPmZ+vQePJX
+	 3c+7h1Wrf9UWsU/pCsUaiAIn7E6mLZ7+0dzYVBu2gF9BzqVG7CesQRYcBY+ovYHiaJeVl
+	 bYhtvPdCU5AM27ga4Ree9JsOTl6EZe0zcqfrK3EijTNGuFGs5HMWKZOHfEWpvaBNJrCYX
+	 4AkqbmHvdUaC1AL4sF/mppUSnPgFGQq28MGhzxmb3uWCN/W6CriDlkAw+d/0osuejug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJmHLpQA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80548606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80548606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4115A606A31A;
+	Mon, 21 Dec 2026 22:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4115A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qm8N1Ruq
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8654b652497so134450a34.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:15:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891338; x=1798496138; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
-        b=qm8N1Ruq38zFa/7F+ku2n6nESnUAMYRJaHFzbCbcjKTRRRD2LYfATW6ZXlPDdOMdWa
-         M9X9cQNnUk8jNUm5/34s5sXeDZwX3ndVABTRtKdxC+K6FhlrVWoQHBBb9SELpAkwSjmM
-         iFKGWfdbKWXg30F0Uog/7eIQqdhXAeczGN7xKjsmfWDE8yIYq9SnvhUvaqlVwdMG2f5W
-         fow8yfoqmOnBR0p3R95vFXNhd2P/21rAbs8RHbNuE/UmGbC96pf2lZ14hH0fXW1efkX1
-         Te9NplfGr9vYxhTdJhyZMMo3yIFvpmqTQwc1nSQBl547694eCi0Ywvz58nOK73O8E2p/
-         gPBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891338; x=1798496138;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
-        b=LwBJhQKQRdMavEdxLhb7DDhEXG1hjBNAf8Pr9Qz+I9bVcc0a2TGMI/kMczXlqXIhfo
-         BNnV4MmllgyCAxiQWNgQ77v8OPFUJDdYXcwGHrcXq3v3/z6+GEhIpfaiBsOLS4PDl6cA
-         uJ4SMw9q2gH6J1JC4BlnzZcXjMV2O9K5veoFuTTtDbDqQ3aDvCn2tBwPBhOwwDQaxL3R
-         d4bLVrCbkmHPO/O4FGTZCcjbbMtD/iWWU44Dri+Gx+7YT82MAGfK48bKC88ep96R8OHz
-         PRAp+A/Ens0bJk5GVSITQDFc2YclQKS3WfpzS3OXKEVkJe/2iaUZJfl3BDaWB1DkVcV3
-         5PPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTM5lbaz9y/V3U8xUT68LRx8y73d6apXOMYSNozVPyrbfFDaJb4n6E2S+aHTW56KIfZFNZ6nq/pwliTXY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcKad0l59xe3pCPpcNErA9Kz2JoGDyGU84Pn1UbAOmdtla64k/
-	tbN/PCvjwtgSYewSrp13KaV4rAZM6M5uw5cOw06Dg0YipmWy41W3g9UB
-X-Gm-Gg: AZFdTZc10kiTtWefO5F7L/CcAb9MdL23I1vBUhSrMbc2KNn7FKViVXchYfeKn0beFHb
-	oXnbSqZEXj3UBQZkvWB7TfUnRNOy4yn/kdmVHAoaJ7Y4BbiEwwPqTy3P8Iy8gMSlsZoxaz5jZFY
-	YlAWNW2bCmN8wHIxwQak+0P7xA1FNIhQpxJ36wfkbvH7mwmMeJpNSsLkMupcK61532tXQIH0Lfq
-	ibeoPsOfs2Sf6wMUqS0aEzxeg64Fm24vOpvy+dUC1HjaqhZJz7IRJuqFbhf6HZdnrxMIviPPdaQ
-	svKmHSzZlqWKw8fDDRM/984ZoOZpmq6vjpw3gA3uGgfmTGV4ZLqqdYHK7LhQ1Ne6VIKhJ8BBJMI
-	N7XaB0WL7a9gSJ/QkEF6VtxqUKkjkQm6nW0h7dD+UPwQx2/xM3s4ogncTwC7RbDfVCUeNjHWiQZ
-	dnJvmAY9YdHViO6i5Fpp3M9Jx8iYdPQm833rfIiHXFNk5rhVhGXjCTtg+1PFjWQON5HB3CbC+VQ
-	COnsuT5pO5pEjTOHoVEBgP4LjGiKx3yFvNmYQFYtP9EmthZRzWMnFaPUsdI4bMbtCQCCbKyhQ4Y
-	lNLUPTdhEM687CvKoaDrsx525gPQOBtMcPOHbIyAciBgfj5AvY2XnVVYnFqSWWSQMipMhGPdzbF
-	yWuTntvNp+RBN5kdn35VyCWmbU2EcxCwTyiAyNJqZAistiE8dJXxoJ3zZZ6A=
-X-Received: by 2002:a05:6820:c8d:b0:725:ffb1:facf with SMTP id 006d021491bc7-73ac93ba91dmr64830eaf.90.1797891338294;
-        Mon, 21 Dec 2026 14:15:38 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a4bff4esm6161629eaf.10.2026.12.21.14.15.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 14:15:37 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-pci@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJmHLpQA
+ARC-Seal: i=1; a=rsa-sha256; t=1797891365; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dkkl+flvMSXlj56jHLOYzhjuU0qPgDWq+jyw8mBphQl+NWydMxlVZSh7KNLs8BAHjjPsqiLRyOg3mptWTG/uAHh+nF9qfafC+RlIxDcPQuukuJOLI6yjgJidB6mVKLbSxtyLQXf9Y/Yv2xLjmV6uTUqVd7llT17PUn41HsWXbHA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797891365; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=; 
+	b=f66ucnzeSbDvzXYRfgXKF19Lc5sD/EAcUMrlfLChXtZQPliS14RnoLw0QiOX8iMcPazDzXqsS5kjziBxUteELDrvDrBjiBPK0rDp3mJ2v6Abcj39vZgBaIhhtu6BQNhaCUGodUu/OhOfqD+hYwSIVBLSNZKEHXRyxxQ7Bf2ljoU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=OJmHLpQAvXA+RI3MNFldv4wgMDJzLzvWPszENBuf9Ec2PefpO4x4ehHOJ+PlAJUs5FTRMgNNQD1POLRCgnRoohPX9NRuVf27y131e7GvrSOAoRi4s2VnT594rOJ08WincM86sxub20WA1xPFqQa1lg9tkZTCOHzvibsjQK0G49o=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797891363793116.51133485956109;
+	Mon, 21 Dec 2026 14:16:03 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] PCI: Keep the size found in a bridge memory window as optional size
-Date: Mon, 21 Dec 2026 14:15:34 -0800
-Message-Id: <20261221221534.54405-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	Brian Mak <brian@bmak.me>
+Subject: [PATCH v2 0/9] hwmon: (it87) Add IT8696E support, MMIO, and fan control fixes
+Date: Mon, 21 Dec 2026 14:15:33 -0800
+Message-ID: <20261221221542.12374-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,87 +72,134 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Until commit f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window
-sizing"), pbus_size_mem() did not size an unassigned bridge window
-smaller than the size its resource had. Now a bridge with nothing behind
-it loses its memory windows when they are sized again, for example after
-the bridge was removed and rescanned: they are disabled as unused.
+This series adds support for the ITE IT8696E Super I/O chip, which is used
+on recent Gigabyte boards, and fixes issues found during testing.
 
-Such a bridge can have hotplug slots. For a conventional PCI bridge that
-was found at boot or by a rescan and whose slots are handled by acpiphp,
-is_hotplug_bridge is not set and no reserve is added, so the windows that
-firmware had set up were the only room for a card added later. That card
-now gets no memory:
+Patch 1 restores the start value of the fan curve when leaving manual mode,
+on chips with the newer automatic fan control. The manual duty cycle and
+the start value share a register, so the start value is overwritten in
+manual mode. Without this patch, a case fan on my machine retains its
+manually set speed when switching from manual to automatic mode.
 
-  pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: can't assign; no space
-  pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: failed to assign
-  e1000 0000:04:01.0: probe with driver e1000 failed with error -5
+Patch 2 reads the temperature sensor types in the probe function, while
+SMBus accesses are disabled. On chips which need SMBus accesses disabled,
+the types are currently read with SMBus accesses enabled when the sysfs
+attributes are created. This is also in preparation for patch 6.
 
-Request the size found in the window as its optional size, which is
-given up when it does not fit. Do this only for a window that still holds
-the range read from the bridge. A window that was released, as in the BAR
-resize that the commit fixed, or that could not be claimed or assigned
-starts at 0 or has IORESOURCE_UNSET, and a window that was sized as
-unused before has IORESOURCE_DISABLED. A bridge that gets a hotplug
-reserve asks for that reserve only, as before.
+Patch 3 adds support for the IT8696E through the I/O ports.
 
-Fixes: f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window sizing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-Tested in QEMU (x86-64, i440fx and q35, SeaBIOS) on pci/next: eight
-topologies, six "pci=" settings, 22 steps each (rescan, remove and
-rescan of devices and of bridges, SR-IOV, hot-add through acpiphp and
-pciehp, resource_alignment); every device, resource and driver
-compared with the unpatched kernel after each step. Without the patch
-the card added below the rescanned bridge fails as above; with it the
-card works, as on 6.1 and on the parent of f909e3ee3ed1. With
-pci=hpmemsize=0,hpiosize=0 the unpatched kernel fails the same way for
-PCIe root ports whose slots acpiphp handles (QEMU q35), and the patch
-fixes that too.
+Patch 4 fixes false alarms for in5 and in6 on the IT8696E. High limit
+register values of 0x80 and above, including the default, always trigger an
+alarm for these two inputs. The high limits are restricted to the range
+that works. It appears this issue only affects the IT8696E, so other chips
+are not changed. On the IT8696E, the low limits of these inputs have no
+effect, so in5_min and in6_min are not created.
 
-One step is worse with the patch: a 512 MiB BAR found by a later
-rescan below that bridge is not assigned, because the kept window is
-not sized again. The parent of f909e3ee3ed1 and 6.1 do the same, and
-so does the unpatched kernel when the bridge was never removed.
+Patch 5 adds MMIO support for the IT8696E. On my machine, the ACPI tables
+claim the I/O ports of the chip, and the driver refuses to load unless
+ignore_resource_conflict=1 is set. With this patch, the driver uses MMIO in
+this case, provided that the BIOS has enabled it. This also applies with
+acpi_enforce_resources=lax or no. The I/O ports are still used if there is
+no conflict, or if ignore_resource_conflict=1 is set. Other chips are not
+affected, unless the user sets mmio=1, which skips the check for whether
+the chip supports MMIO.
 
-The old size is part of the window's one optional request: when it
-does not fit, the optional sizes of the devices below (ROM, VF BARs)
-are not added either, as with a hotplug reserve. Before the commit the
-old size was required.
+Patch 6 takes the ACPI global lock if the driver uses the I/O ports and
+ACPI claims them. This can happen with ignore_resource_conflict=1, or with
+acpi_enforce_resources=lax or no. This applies to all chips. It is only
+effective if the ACPI code takes the lock as well, so the I/O ports are
+still not used by default if there is a conflict.
 
-Not changed: a bridge with a hotplug reserve gets only that reserve
-after a rescan, also where firmware had given it more (QEMU
-pcie-root-port pref64-reserve=).
+Patch 7 adds limits, alarms, beep settings, and offsets for temp4 to temp6
+on the IT8696E.
 
-Not tested: a BAR resize (no such device in QEMU 7.2) and other
-architectures. By reading: where pci_read_bridge_bases() is not called
-(arm64, riscv), the window resource starts at 0 and the patch does
-nothing.
+Patch 8 enables the low limits of temp1 to temp4 on the IT8696E, which do
+not trigger alarms by default. It changes the default of these limits from
+127 C to -128 C, so there are no alarms initially, until the user sets and
+triggers the limits.
 
-Found with the help of an AI coding assistant.
+Patch 9 restores the limits, temperature offsets, and beep settings after
+resume, since some systems reset the chip during suspend. This applies to
+all chips. Fan control settings are not restored.
 
- drivers/pci/setup-bus.c | 4 ++++
- 1 file changed, 4 insertions(+)
+There is no public datasheet for this chip. However, the changes were
+tested on my machine.
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index e9b6fe8ee52d..9ce277dc8ab7 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1304,6 +1304,10 @@ static void pbus_size_mem(struct pci_bus *bus, struct resource *b_res,
- 	if (resource_assigned(b_res))
- 		return;
- 
-+	if (realloc_head && !add_size && b_res->start &&
-+	    !(b_res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED)))
-+		add_size = resource_size(b_res);
-+
- 	max_order = 0;
- 	size = 0;
- 
+Test results on a Gigabyte Z890 AORUS ELITE WIFI7:
+- Manual fan control and the return to automatic mode work through MMIO and
+  through the I/O ports with the ACPI global lock.
+- The start value of the fan curve is restored when switching back to
+  automatic mode, and the fan returns to its normal speed.
+- in5 and in6 do not report false alarms anymore. Alarms now work properly.
+- The driver selects MMIO or the I/O ports as expected for the different
+  values of the mmio and ignore_resource_conflict parameters.
+- Sensor readings through the I/O ports and MMIO work properly.
+- Reading the chip through gigabyte-wmi while this driver reads or writes
+  it results in wrong values without the ACPI global lock, and none with
+  it. The update interval was reduced to 5 ms for these tests.
+- High limits of temp4 to temp6 work properly, and offsets change the
+  reading of the right input. Negative high limits do not work for temp5,
+  but do for the other temperature inputs.
+- The low limits of temp1 to temp4 work properly, even across suspend and
+  resume.
+- Fans and temperatures are correct after suspend and resume, both with the
+  I/O ports and with MMIO. The chip is reset during suspend on my machine.
+  All voltage, fan, and temperature limits, the offsets, and the beep
+  settings are restored.
 
-base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+Changes in v2:
+- Patch 4: Do not create in5_min and in6_min on the IT8696E, and do not
+  write their registers. Store only the clamped value of a high limit.
+  Rename it to "hwmon: (it87) Fix in5 and in6 limits on IT8696E".
+- Patch 5: Check for the conflict with acpi_check_address_range(), which
+  does not log a warning, and which also reports the conflict with
+  acpi_enforce_resources=lax or no.
+- Patch 6: Take the ACPI global lock if the I/O ports are used because of
+  acpi_enforce_resources=lax or no. Do not take it on kernels built with
+  CONFIG_ACPI_REDUCED_HARDWARE_ONLY. Drop the stubs for CONFIG_ACPI=n, as
+  they are not needed.
+- Patch 8: Skip temperature sensors which are not present, and low limits
+  which are already enabled.
+- Patch 9: Do not restore the low limits of in5 and in6 on the IT8696E.
+
+These changes mainly address the review of v1 by Sashiko.
+
+v1: https://lore.kernel.org/all/20261221092829.1053733-1-brian@bmak.me/
+
+Based on the latest hwmon-next tree.
+
+Guenter, patches 5 and 7 are based on code you wrote for the out-of-tree
+driver. Patch 5 is based on your MMIO support (commits "Add MMIO support",
+"Fix mmio resource request", and "Print MMIO address into kernel log").
+Patch 7 is based on your limit support (commits "Add limit support for temp
+4-6", "Various improvements", and "Fix up temp offset register addresses").
+In patch 5, new behavior includes using MMIO by default on the IT8696E when
+encountering an ACPI resource conflict, and mmio=1 for other chips. In
+patch 7, new behavior includes the alarm bit of temp6 and the restriction
+to the IT8696E. The changes that patches 5 and 7 are based on are only
+acknowledged in the commit messages of both patches. Would you prefer to be
+credited differently, such as with authorship or a Co-developed-by tag?
+
+Brian Mak (9):
+  hwmon: (it87) Restore start pwm value when leaving manual mode
+  hwmon: (it87) Read temperature sensor types in probe
+  hwmon: (it87) Add support for IT8696E
+  hwmon: (it87) Fix in5 and in6 limits on IT8696E
+  hwmon: (it87) Add MMIO support for IT8696E
+  hwmon: (it87) Take ACPI global lock on resource conflicts
+  hwmon: (it87) Add limits and offsets for temp4 to temp6 on IT8696E
+  hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
+  hwmon: (it87) Restore limits and settings after resume
+
+ Documentation/hwmon/it87.rst |  65 +++-
+ drivers/hwmon/Kconfig        |   4 +-
+ drivers/hwmon/it87.c         | 617 ++++++++++++++++++++++++++++++-----
+ 3 files changed, 590 insertions(+), 96 deletions(-)
+
+
+base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
 -- 
-2.39.3 (Apple Git-146)
+2.56.1
 
