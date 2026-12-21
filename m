@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874749;
-	b=GWPt3gEmnrP8DhwjVfBnd/fEAXQ6WohgC4QQHmApY+sPDb7EuxGYSxFED+9yoJiwOg+4
-	 PPQuxzePp3tCXO4DnfeA0vm2RomCGSaZmuw71SHolWImFk73hqmaUYS2M1hfaFpkNnVee
-	 HdokkHl5weFa3kHZlLNWiYwZZTTzMw1/ehEgHhv1LqsFieiKyK7N+7JBkmmjPlc3yjFzH
-	 wC9x4f7Uk6k7WaK8yzU0kazK01MgNQiF89aa/oEz8KfJ4nrvsRPWGEMpEnbG4isPeW5/f
-	 1sqU3Y1SDQlDfMVaVlcN+htLSD99nUhv/BsYNmpyrM2yLw/oxx9VajaZREiKzxNxmJA==
+	t=1797874745;
+	b=2eObrkYcPZVu1bKUs5bensoN8TZNHeCefDC0HgLAZzDJK6mlF63LRKiJF9lGcvzUDo+a
+	 4slcZ/o5zOwHfJor9sIJ587ONTGeiHPCNnkHieRbM3JrIWGDrymtzluwUtxXUciLGwln7
+	 GGAa/9KZNsQ1EMm0W5L4sES9oYHmf47zG4edgk0DnBWIiAKoMNsMtkxzwmFXgUKQIQsiN
+	 K5amrlQ3Fu5aKSxeZr/YvMoi40TWxAFvwzhCtpBT1kpLxOaSzZQDkDqaWW3ElMWXHxXl1
+	 BwMBh1zqwdbTuli7SnAuTgCXNODUVncf+kcnMhMStd4Qib3Siw02iNlQQP6MulWDVHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874745;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=U4W2CNL4MQAE9/UgppEmbwX/REGsTlNzV/uJ36/oY8M=;
-	b=nH1sKSB6YevltmHCivtZTSefFGlA6BEVd8INFJ//fr0fHaw0/OF2CpGAbUfa/0yYV27n
-	 wUvnjNpy8BnlbCPZTWatpT6rbSogsKrpj0AaTEobMeOAvU81eeozBDdVP+Eapydb8kO8T
-	 1xdcCIkC7o7uG8gN+2M9/EM4LuMLaqB4MxX7/gEjbTVWMK0Q3eKmWTZdHTucrtsDKz+C2
-	 SxSlD8rdya7sic5WfVqmcIj5xxdfOuu+uRpLwngoBWlMJtZxTTvpdCeJTheNDepGaUYyO
-	 cWVeXx72Jg2U4DjTt/+7w3uEnUZLVpYv7ZN62YYerX/ayAYOl7CIKP70fwjnFhPNUkg==
+	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
+	b=VIBiZtF4+MnElW4WvI7G0LDFVSQZ2Q/8HGIC+8Apacr5lAb8et5P1nIzkJ4Ro1av5E/E
+	 qa03nEmjXvrfrrEejleMwaovBfTm4cDlAUDnpUoHrvV3yfPPtgiUjEdy1gH8spove+r5e
+	 0+GSaNzoE1BxrLkuUer2NEcSuK+VN3P4SMB8dCRtGOSzBQ+DgUw0mht5EH4cFkZJl48cY
+	 mCE03JiXGRx8kCztz+un4DxAXX0IF+Mu9we1bravxphnGYC7ktDKpZ5Ro131j0jPPN0fB
+	 h+zjCe10lXken/pQR5nx4cQkxR6Fwr/hy0bx0wFy5b6LrpFtVag0cYvEH1otA/mt7xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRuQWDzX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GQ/1bwBj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA356072053;
-	Mon, 21 Dec 2026 17:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746A86072052;
+	Mon, 21 Dec 2026 17:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRuQWDzX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F60E1F00AEB;
-	Mon, 21 Dec 2026 17:39:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQ/1bwBj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB5D1F000DA;
+	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874749;
-	bh=U4W2CNL4MQAE9/UgppEmbwX/REGsTlNzV/uJ36/oY8M=;
+	s=k20260515; t=1797874745;
+	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CRuQWDzXb/mOSBh/2w6Pem20G2+cbXsmf5c0n/Fh6kyCu6vOwe2lqgaB+ZDcKWSLT
-	 bHz2YUsGW8t2v43sxfzeKJVTWRt6CkesPJl39N0EZptl5o/BIFfkx66ZWhpM5l3A7I
-	 gCXrS6MpCsCDoFhxl0Eok7Ibg752hEQkDwi6fuI2Fqk/dhEyykKJxpVuQNdnFXPLNp
-	 IXl8E6R1BZNDOuAHtuDhKMJ24kGoyfz3Mcyq4H0UcI2Y8AgA3WcIc88BFeryAOFrjt
-	 UWzbGpILKqIyktcTGdKMy5Ns38JH31Q4kxbcijpJlDg5E3S59rP90cddo61iDReTZm
-	 gYt53EtidsN+A==
+	b=GQ/1bwBjgRC0hHufaCkcLiBx5A7y8Uyi+9Tsl8890f64SgONJGNLYlDXDKUIsrxrU
+	 9tt2nenK0eVt6meSzkONX/AXWKOk9aZu2gGM5/w6fLCpsIl9paRt5ICiFnHHvVrYmC
+	 189fXszAxkfPD5pQXfqHhyrMGaPr8Itm/oecYC5MZM0PlGEgIXmO2c+WQVZ1q2KkSl
+	 0FcltJ0d1zowY8LhcZnJ54+tTejtmVWSPNnWCNwTSxTTulSWnSYvPLl0nrpAMgEEQX
+	 3Ivq6qIyJD3QuvWtvZoy1TakxM8vZuzoAMABo7Ca1avcNT5sBumxskS3HhrJhDtIZs
+	 UdGAmQxnN7USw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Maxim Skokov <skokovmaksimevg@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sudeep.holla@arm.com,
-	linux-acpi@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mailbox: pcc: Serialize channel updates with shared memory teardown
-Date: Mon, 21 Dec 2026 12:02:34 -0500
-Message-ID: <20261221171316.1184659-839-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: 8851b: avoid using CPUIO feature with old firmware
+Date: Mon, 21 Dec 2026 12:02:32 -0500
+Message-ID: <20261221171316.1184659-837-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,305 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Loehle <christian.loehle@arm.com>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit c5064ac266508ce946b0a905bdf87652ac083f17 ]
+[ Upstream commit cb43c5421fb37c520b6a8bdb9dbf51a74e92ef46 ]
 
-mbox_free_channel() makes a PCC channel available before the subsequent
-shared-memory unmap. Without serialization, a concurrent request can bind a
-new client and replace the mapping, which the old release then unmaps.
+The old firmware for RTL8851B doesn't support CPUIO feature. Add firmware
+feature check to avoid C2H register polling timeout.
 
-Serialize PCC channel acquisition and release. Keep the channel unavailable
-until the old shared-memory mapping has been removed.
-
-Suggested-by: Sudeep Holla <sudeep.holla@kernel.org>
-Signed-off-by: Christian Loehle <christian.loehle@arm.com>
-Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
+Reported-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Closes: https://lore.kernel.org/linux-wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Tested-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Link: https://patch.msgid.link/20260916074000.65960-1-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The commit should go to 7.3.y. It is patch 2/2 of a pair, and v7.3.6
-already carries patch 1/2. Patch 1/2 is what opened the race this commit
-closes.
+**Backport `cb43c5421fb37` to the checked-out Linux `v7.3.6` tree.** Its
+RTL8851B driver sends a Wake-on-WLAN (WoWLAN) command that older
+firmware never acknowledges. On an RTL8851BE, the reporter measured
+**22.2 seconds from suspend entry to task restart before the patch and
+3.2 seconds afterward**. All six register timeouts disappeared. The one-
+line change applies cleanly and the patched `fw.o` builds against this
+checkout. [Reporter’s before-and-after test](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**1.1 Subject.** `mailbox: pcc:`; verb "Serialize". Record:
-[mailbox/pcc] [serialize] [stop the old release from unmapping a new
-client's shared-memory mapping]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: rtw89: 8851b` · **avoid** · Skip unsupported
+CPUIO on older RTL8851B firmware. |
+| 1.2 Tags | `Reported-by` and `Tested-by` both name Maxim Skokov
+`<skokovmaksimevg@gmail.com>`. The two `Signed-off-by` entries are Chih-
+Kang Chang `<gary.chang@realtek.com>` and Ping-Ke Shih
+`<pkshih@realtek.com>`. `Closes` points to the [original
+report](https://lore.kernel.org/linux-
+wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/). `Link`
+points to the [patch submission](https://patch.msgid.link/20260916074000
+.65960-1-pkshih@realtek.com). The commit has no `Fixes`, `Reviewed-by`,
+`Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies a firmware capability mismatch. The
+driver waits for a controller-to-host (C2H) reply to an unsupported
+command until register polling times out. The body gives no kernel
+version, timings, or stack trace. The diff supplies the firmware cutoff
+and the reporter supplies the measurements. |
+| 1.4 Hidden fix | The subject and body describe the failure directly.
+The significant detail in the report is that the timeout recurs on both
+suspend and resume. [Original report](https://lists.openwall.net/linux-
+kernel/2026/09/12/786) |
 
-**1.2 Tags.** Suggested-by Sudeep Holla (PCC co-maintainer); SoB
-Christian Loehle (author); SoB Jassi Brar (mailbox maintainer). There is
-no Fixes:, Reported-by:, Link: or Cc: stable trailer in the commit. On
-the list, though, the series was sent with stable@vger.kernel.org on Cc,
-and Sudeep gave a Reviewed-by that didn't make it into the commit.
-Record: maintainer-suggested, maintainer-reviewed on list, stable Cc'd
-on the submission.
+### Phase 2 — Diff
 
-**1.3 Body.** `mbox_free_channel()` clears `chan->cl`, so the channel
-looks free before `pcc_mbox_free_channel()` unmaps shmem. A concurrent
-`pcc_mbox_request_channel()` can then bind a new client and ioremap a
-new `shmem`. The old release then does `iounmap(pcc_mbox_chan->shmem)`
-and sets it to NULL. The new client is left with a NULL or unmapped
-shmem pointer. Record: [race between PCC channel release and request]
-[new client's shmem unmapped or NULLed, so later access oopses] [no
-version given].
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
+**+1/−0**. The sole hunk adds an initializer to `fw_feat_tbl[]`. No
+function changes. |
+| 2.2 Before and after | Before, the table lacked an RTL8851B rule for
+`NO_WOW_CPU_IO_RX`. After, firmware recognition sets that flag for
+RTL8851B versions **strictly below `0.29.57.0`**. At exactly
+`0.29.57.0`, the predicate is false. [Local feature table and
+comparator](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:841) |
+| 2.3 Mechanism | Without the flag, the driver sends `WOW_CPUIO_RX_CTRL`
+and waits for its acknowledgement. With the flag, the existing helper
+returns success before sending it. An existing second check also skips
+the WoWLAN readiness-register write on entry. The AX caller ignores the
+command’s return value, which explains why the reported cycle completes
+after the delays. [Local MAC implementation](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/mac.c:7328) |
+| 2.4 Quality and risk | The rule reuses the driver’s existing
+compatibility path and matches both chip and firmware version. The
+substantive risk is choosing the wrong firmware boundary. The Realtek
+maintainer supplied that boundary, and the reporter verified the fix on
+`0.29.41.5`. [Maintainer’s cutoff](https://lists.openwall.net/linux-
+kernel/2026/09/15/51) · [Hardware test](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4) |
 
-**1.4 Hidden fix?** It isn't hidden: it is a race fix (category 3), with
-an unmapped-iomem or NULL dereference as the result.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the AX command and its
+suspend/resume calls to `6a03a349be1b2`, authored by Chih-Kang Chang.
+RTL8851B WoWLAN support already existed in `2273dd724a6c6`. Ancestry
+checks place the command’s first mainline release at **v6.11**. Both
+commits are ancestors of local `HEAD`. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. Inspection of
+`6a03a349be1b2` independently confirms that it added the command,
+acknowledgement check, and both AX call sites. |
+| 3.3 Related changes | `fc442560016d9` introduced the compatibility
+flag and guards for older RTL8852A/B firmware. `72dbc78594a19` added
+retries. Both are in this checkout. The candidate is a standalone table
+correction. |
+| 3.4 Author | Chang authored the original AX command change, RTL8851B
+WoWLAN support, and other rtw89 power-management changes. `MAINTAINERS`
+names co-signer Ping-Ke Shih as the rtw89 maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
+| 3.5 Prerequisites | The posted patch carries `prerequisite-patch-id:
+a874231735fadfceb48a05d7f3b8e9c698976037`. I matched it to
+`3b68565ba7674`, a separate block-acknowledgement CAM change. Its `fw.c`
+hunks affect BA CAM helpers. The firmware table, flag, and consumers
+needed here already exist locally, and the candidate compiled without
+that commit. |
 
-**2.1** One file, `drivers/mailbox/pcc.c`, +5/-0: an include, `static
-DEFINE_MUTEX(pcc_chan_mutex)`, and `guard(mutex)` in
-`pcc_mbox_request_channel()` and `pcc_mbox_free_channel()`. Surgical,
-single file.
+### Phase 4 — Mailing lists
 
-**2.2**
-- **Request, before:** a lockless `chan->cl` check, then ioremap into
-  the shared `pcc_mchan->shmem`, then bind.
-- **Request, after:** the same sequence runs under the mutex.
-- **Free, before:** `mbox_free_channel()` (sets `cl = NULL`), then a
-  lockless `iounmap(shmem)` and `shmem = NULL`.
-- **Free, after:** the whole sequence holds the mutex, so the channel
-  can't be re-acquired until the unmap is done.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID. `b4 dig -a`
+found one revision, v1, dated September 16, 2026. The three-message
+thread contains the submission, Skokov’s hardware test, and Shih’s
+acknowledgement of application to `rtw-next`. It contains no objection,
+revision request, or stable nomination. [Original
+submission](https://marc.info/?l=linux-wireless&m=178954478313404&w=4) |
+| 4.2 Participants | `b4 dig -w` identified Shih, Chang, Skokov, and
+`linux-wireless@vger.kernel.org`. The maintainer submitted the patch and
+the reporter tested it independently of the author. |
+| 4.3 Bug report | One reporter reproduced the issue on RTL8851BE with
+firmware `0.29.41.3` and `0.29.41.5`. With WoWLAN armed, three of three
+cycles showed the problem. With it disabled, all three controls were
+quiet. The trace attributed all six waits to the same command. The
+patched comparison on `7.3.0-rc1` used `0.29.41.5`. [Original
+measurements](https://lists.openwall.net/linux-kernel/2026/09/12/786) ·
+[Patched comparison](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4) |
+| 4.4 Series | `b4` found a single, unnumbered patch. The submission’s
+prerequisite marker was resolved in step 3.5. |
+| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
+Searches of its public-inbox mirror for `8851b` with `CPUIO`, and for
+`WOW_CPUIO_RX_CTRL`, returned no matches. I found no stable-specific
+nomination or objection in the records searched. |
 
-**2.3** Synchronization fix. It also closes a second race that predates
-patch 1/2. Two concurrent requesters can both see `cl == NULL` and both
-ioremap into the same `shmem` field. The one that loses in
-`mbox_bind_client()` (-EBUSY) then runs `err_unmap_shmem`, which unmaps
-the winner's mapping.
+### Phase 5 — Code semantics
 
-**2.4** Obviously correct. Both functions already sleep:
-`acpi_os_ioremap()` and `devm_request_irq()` in startup,
-`devm_free_irq()` in shutdown. So a mutex adds no new context
-restriction. The only lock nesting is `pcc_chan_mutex` → `con_mutex` (in
-`mbox_bind_client()`), and nothing takes them in the other order.
-Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static
+`fw_feat_tbl[]` array. |
+| 5.2 Callers | `rtw89_fw_iterate_feature_cfg()` reads the table. Both
+early firmware recognition and `rtw89_fw_recognize_features()` call it.
+The latter uses the normal firmware image’s version. [Local table
+consumers](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:988) |
+| 5.3 Callees and effects | The iterator checks the chip ID, calls the
+version predicate, and sets the feature bit. On the unguarded path,
+`rtw89_fw_msg_reg()` writes the host command and calls
+`rtw89_fw_read_c2h_reg()`, which polls the reply register and warns on
+timeout. [Register polling](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:9243) |
+| 5.4 Reachability | The mac80211 suspend/resume callbacks reach
+`rtw89_wow_suspend()` and `rtw89_wow_resume()`. WoWLAN entry calls
+`rtw89_wow_enable_trx_post()` and exit calls
+`rtw89_wow_disable_trx_pre()`. Both dispatch to the AX MAC configuration
+on RTL8851B and invoke `rtw89_mac_cpu_io_rx()`. Its retry limit is three
+per transition. [WoWLAN call sites](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/wow.c:1382) · [Retry
+limit](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/mac.h:20) |
+| 5.5 Similar patterns | This checkout already sets the same flag for
+RTL8852A below `0.13.37.0` and RTL8852B below `0.29.30.0`. Both use the
+same early return. [Sibling rules](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:901) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**3.1** Blame on the request/free functions in this tree: 86c22f8c9a3b,
-0ffc8ef66122, 7f9e19f207be, 7b6da7fe7bba, fa362ffafa51 and 9f3bbbb72ad0.
-The reordering comes from 8825d6836bfc5, the 7.3.y backport of
-4ac21f3fac3e, which landed in v7.3.6.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The top-level Makefile agrees. The checkout contains
+RTL8851B WoWLAN support, the AX command, and the retry loop. Its feature
+table omits the RTL8851B exemption. |
+| 6.2 Backport difficulty | **Clean apply.** The local `fw.c` matches
+`HEAD` and `git apply --check --verbose` passed. I then applied the
+unmodified patch to a temporary copy of the driver from `HEAD` and
+compiled `fw.o` against the prepared `7.3.6` tree. |
+| 6.3 Equivalent fix | The path-limited history and a driver-wide search
+for the flag found the sibling-chip fix. Inspection of both AX call
+sites and the complete local table found no equivalent RTL8851B guard. |
 
-**3.2** There's no Fixes: tag. In practice this follows up 4ac21f3fac3e
-("Free the channel before unmapping the shared memory"). That commit
-moved `mbox_free_channel()` ahead of the iounmap, which created the
-window where the channel looks free but shmem isn't torn down yet. It is
-in this tree as 8825d6836bfc5.
+### Phase 7 — Subsystem
 
-**3.3** Upstream, c5064ac266508 directly follows 4ac21f3fac3e
-(consecutive, same date). It is not in HEAD. Nothing touches pcc.c after
-it in an/linus-next.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The affected code
+is in the Realtek rtw89 wireless driver, with the new rule restricted to
+one chip’s firmware compatibility. |
+| 7.2 Activity | The last 20 local rtw89 commits show active
+maintenance, including November fixes to WoWLAN handling, firmware
+parsing, and RTL8851B calibration. The CPUIO command predates that
+recent work. |
 
-**3.4** Christian Loehle (Arm) is a regular PM/PCC contributor. Sudeep
-Holla, who suggested and reviewed the patch, maintains PCC.
+### Phase 8 — Impact and risk
 
-**3.5** Prerequisites are 4ac21f3fac3e (present as 8825d6836bfc5) and
-0ffc8ef66122 (signature check, present). `guard(mutex)` is available;
-mailbox.c in this tree already uses it. The pcc.c blob at HEAD is
-db30812c5051, the same blob as the upstream parent
-`c5064ac266508~1:drivers/mailbox/pcc.c`. Record: standalone here, clean
-apply.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of RTL8851B with firmware below `0.29.57.0`
+who use WoWLAN. The local callbacks are built under `CONFIG_PM`.
+RTL8851BE PCIe is the hardware independently tested. [Chip
+capabilities](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8851b.c:2566) |
+| 8.2 Trigger | System suspend and resume with WoWLAN armed. The test
+used magic-packet and disconnect wake settings. Configuring WoWLAN
+through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in the
+relevant user namespace. Once configured, an ordinary system sleep cycle
+reaches the path. [Netlink operation](/home/sasha/linux-
+cve/net/wireless/nl80211.c:20284) · [Permission
+check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **MEDIUM.** The verified failure is a recurring,
+roughly 19-second excess delay across a sleep/wake cycle. The reporter’s
+system resumed. The separate `Unknown wakeup reason 0` message appeared
+in both comparison runs. [Test results](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4) |
+| 8.4 Trade-off | **High benefit for affected users, very low backport
+risk.** One chip/version rule removes six failed transactions on the
+tested device. The patch changes no shared timeout, retry count,
+locking, or interface. |
 
-## Phase 4: Mailing list
+### Phase 9 — Stable rules and synthesis
 
-**4.1** `b4 dig -a` finds a single revision, "[PATCH 0/2] mailbox: pcc:
-Fix shared-memory teardown race" (2026-09-03, msgid
-20260903111328.805352-1-christian.loehle@arm.com). The cover letter
-describes 1/2 (Breno's patch) and 2/2 (this one) as one fix for the
-teardown race. There were no NAKs.
+**9.1 Record:** The evidence for backporting is the controlled hardware
+comparison, a matching local call path, an established workaround, a
+maintainer-supplied cutoff, and a successful standalone build. The
+evidence is limited to one reporter’s hardware. Runtime behavior at the
+exact firmware boundary and on this exact `v7.3.6` checkout was not
+independently tested.
 
-**4.2** Recipients were Jassi Brar, Sudeep Holla, Breno Leitao, linux-
-acpi, LKML and stable@vger.kernel.org. Sudeep sent "Reviewed-by" on 2/2.
+| 9.2 Record: stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — chip and version matching
+lead to an existing guard. The reporter verified all six timeouts
+disappeared. |
+| Fixes a real user-visible bug | **PASS** — the reporter reproduced the
+delay with WoWLAN armed and measured the improvement after patching. |
+| Important issue | **PASS** — a repeatable, roughly 19-second
+suspend/resume penalty from a firmware incompatibility qualifies as a
+consequential hardware quirk under the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:12). |
+| Small and contained | **PASS** — one initializer added to one driver
+file. |
+| No new feature or API | **PASS** — uses an existing internal
+compatibility flag. |
+| Applies to this tree | **PASS** — unmodified patch passed the apply
+check and the patched object compiled. |
 
-**4.3** On the cover letter Sudeep wrote: "Can you please pull these
-couple of patches as fixes for v7.3". Jassi replied "Applied to
-mailbox/for-next" on 2026-10-11. There's no syzbot or bugzilla report;
-the crash Breno reported belongs to patch 1/2.
+**9.3 Record:** Hardware/firmware compatibility workaround for an
+existing device.
 
-**4.4** The series is 2/2. Patch 1/2 is already in this tree, and this
-commit completes it.
+**9.4 Record:** Backport the single upstream commit to this checkout. No
+companion patch or adaptation is needed.
 
-**4.5** stable was Cc'd on the series. I found no objection to stable
-inclusion.
+### Verification
 
-## Phase 5: Semantic analysis
-
-**5.1** The modified functions are `pcc_mbox_request_channel()` and
-`pcc_mbox_free_channel()`.
-
-**5.2** Callers:
-- ACPI PCC opregion (`drivers/acpi/acpi_pcc.c`)
-- CPPC (`drivers/acpi/cppc_acpi.c`: `register_pcc_channel()` and
-  `acpi_cppc_processor_exit()`)
-- `hisi_uncore_freq`
-- `xgene-hwmon`
-- `i2c-xgene-slimpro`
-- `kunpeng_hccs`
-
-These run from probe, remove, processor exit or opregion setup, all in
-process context.
-
-**5.3** `mbox_free_channel()` calls `pcc_shutdown()` (`devm_free_irq`)
-and then `mbox_clean_and_put_channel()`, which sets `chan->cl = NULL`
-under `chan->lock`. That is the moment the channel becomes re-
-acquirable.
-
-**5.4** To trigger it, one client releases a subspace while another
-requests the same subspace ID. That means driver probe/remove, CPU
-hotplug (CPPC exit) or opregion setup. All of these are privileged; an
-unprivileged user can't trigger it.
-
-**5.5** The same request-versus-request race exists in the
-`err_unmap_shmem` path, and the same mutex fixes it.
-
-## Phase 6: Local tree
-
-**6.1** The tree is v7.3.6 (Makefile 7.3.6). The vulnerable ordering is
-present, from 8825d6836bfc5 (`git describe --contains` gives
-v7.3.6~1051).
-
-**6.2** It applies cleanly: `git apply --check` passes, and the blob
-matches the upstream parent.
-
-**6.3** No other fix for this race is in the tree.
-
-## Phase 7: Subsystem
-
-**7.1** ACPI PCC mailbox, used by CPPC cpufreq on arm64 servers (Ampere,
-HiSilicon, Arm-based and others) and by the ACPI PCC opregion. Rating:
-IMPORTANT, platform-specific.
-
-**7.2** The subsystem is active: several PCC fixes went into 7.3.y
-recently.
-
-## Phase 8: Impact and risk
-
-**8.1** Affected: ACPI systems that expose PCC subspaces, mostly arm64
-servers.
-
-**8.2** Trigger: release and request of the same subspace running at the
-same time, for example unbind/rebind, probe-failure cleanup, or CPPC
-teardown racing another client. The window is narrow and needs
-privileges.
-
-**8.3** Failure: the new client's shmem is NULL or unmapped, so its next
-access oopses (the same crash class Breno reported). Severity HIGH.
-
-**8.4** Benefit is moderate: it closes a window this tree gained in
-7.3.6. Risk is very low: 5 lines, and the mutex is taken in paths that
-already sleep. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**9.1 For:**
-- It finishes a 2-patch fix whose first half (8825d6836bfc5) is already
-  in v7.3.6. That half widened the release/request race.
-- The PCC maintainer suggested and reviewed it and asked for both
-  patches "as fixes for v7.3".
-- stable was Cc'd on submission.
-- It is tiny, applies cleanly, and has been in mainline since v7.4-rc1
-  (rc1 through rc5 contain it) with no follow-up fixes.
-
-**Against:** no reported crash for this particular race, and the window
-is narrow.
-
-**Unresolved:** none that changes the decision.
-
-**9.2 Stable rules:**
-1. Obviously correct and tested: PASS (in mainline since v7.4-rc1,
-   maintainer-reviewed).
-2. Fixes a real bug: PASS (a race that the 7.3.6 backport made
-   reachable).
-3. Important issue: PASS (oops from NULL or unmapped iomem).
-4. Small and contained: PASS (+5 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (identical pre-image blob).
-
-**9.3** No exception category applies.
-
-**9.4** YES. v7.3.6 carries 1/2 without 2/2, and this commit closes the
-race 1/2 left open.
-
-## Verification
-- [Phase 1] Read upstream c5064ac266508: the tags are Suggested-by
-  Sudeep, SoB Loehle and SoB Brar, with no Fixes: or Cc: stable trailer.
-- [Phase 2] Diff: +5 lines (include, `DEFINE_MUTEX`, two
-  `guard(mutex)`), all in pcc.c.
-- [Phase 3] `git log -- drivers/mailbox/pcc.c` on HEAD shows
-  8825d6836bfc5 (backport of 4ac21f3fac3e). `git describe --contains`
-  places it in v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor c5064ac266508 HEAD`: not in
-  the tree. Upstream it immediately follows 4ac21f3fac3e.
-- [Phase 3] The HEAD pcc.c blob and the upstream parent blob are both
-  db30812c5051.
-- [Phase 4] `b4 dig -a`: one revision, series 0/2 (msgid
-  20260903111328.805352-1-christian.loehle@arm.com). The saved thread
-  shows stable@vger.kernel.org on Cc, Sudeep's "Reviewed-by" on 2/2, his
-  request "as fixes for v7.3", and Jassi's "Applied to mailbox/for-
-  next".
-- [Phase 5] `git grep`: six caller drivers, all calling from process
-  context. `pcc_startup()` and `pcc_shutdown()` use `devm_request_irq()`
-  and `devm_free_irq()`, so both paths already sleep.
-- [Phase 5] `mbox_clean_and_put_channel()` clears `chan->cl` before
-  PCC's iounmap, which is the window. `mbox_bind_client()` takes
-  `con_mutex`, and that is the only lock nested inside the new mutex.
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
-  succeeds.
-- [Phase 6] c5064ac266508 is in v7.4-rc1 through rc5. `git log
-  c5064ac266508..an/linus-next -- drivers/mailbox/pcc.c
-  include/acpi/pcc.h` is empty, so there are no follow-up fixes.
-- UNVERIFIED: no runtime reproduction of the race; how often it happens
-  in the field is unknown.
+- **Phase 1.** Checked the repository root, `HEAD`, release description,
+  and Makefile. The matching project directory had no memory index. A
+  date- and path-limited subject lookup found the upstream object on
+  `origin/master`. `git show` confirmed the message and all trailers.
+- **Phase 2.** `git show --numstat` and the unified diff confirmed one
+  insertion. Read the table macro, packed-version comparison, feature
+  iterator, and both MAC guards to verify the exact boundary and
+  effects.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  follow-up commits, and checked ancestry with `git merge-base --is-
+  ancestor`. Reviewed path-limited file and author histories and
+  `MAINTAINERS`. The posted preimage blob was unavailable by its
+  abbreviated ID. Computing the prerequisite patch ID from path-limited
+  history identified `3b68565ba7674`; inspecting its hunks established
+  what it changed.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  three-message thread, original bug report, maintainer’s reply, and
+  hardware test. Some direct archive requests returned 403/503 or a
+  cache miss. The saved thread and mailing-list mirrors supplied the
+  messages. The stable mirror searches returned no matches, while a
+  control query against its wireless archive returned all three patch-
+  thread messages.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace firmware recognition, mac80211
+  callbacks, WoWLAN entry/exit, AX dispatch, retries, and register
+  polling. Searched the full driver for other consumers of the flag.
+- **Phase 6.** Checked `fw.c` against `HEAD`, reviewed its recent
+  history, searched for equivalent fixes, ran the non-modifying apply
+  check, and built the patched `fw.o` from temporary sources. The build
+  produced an x86-64 relocatable object.
+- **Phase 7.** Checked the driver’s maintainer entry, Kconfig, chip
+  definition, and 20 most recent path-limited subsystem commits.
+- **Phase 8.** Checked `CONFIG_PM` guards, WoWLAN capabilities, the
+  nl80211 permission flag, and its generic-netlink capability check.
+  Severity and timing come from the reporter’s trace and before/after
+  logs.
+- **Phase 9.** Compared the verified findings with this checkout’s
+  `Documentation/process/stable-kernel-rules.rst`. **Unverified:** an
+  independent hardware run on `v7.3.6`, runtime behavior at exactly
+  `0.29.57.0`, and prevalence beyond the reported adapter.
 
 **YES**
 
- drivers/mailbox/pcc.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/wireless/realtek/rtw89/fw.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
-index db30812c50511..14dc4a187bfc6 100644
---- a/drivers/mailbox/pcc.c
-+++ b/drivers/mailbox/pcc.c
-@@ -53,6 +53,7 @@
- #include <linux/interrupt.h>
- #include <linux/list.h>
- #include <linux/log2.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/mailbox_controller.h>
- #include <linux/mailbox_client.h>
-@@ -113,6 +114,7 @@ struct pcc_chan_info {
- #define to_pcc_chan_info(c) container_of(c, struct pcc_chan_info, chan)
- static struct pcc_chan_info *chan_info;
- static int pcc_chan_count;
-+static DEFINE_MUTEX(pcc_chan_mutex);
- 
- /*
-  * PCC can be used with perf critical drivers such as CPPC
-@@ -392,6 +394,8 @@ pcc_mbox_request_channel(struct mbox_client *cl, int subspace_id)
- 	if (subspace_id < 0 || subspace_id >= pcc_chan_count)
- 		return ERR_PTR(-ENOENT);
- 
-+	guard(mutex)(&pcc_chan_mutex);
-+
- 	pchan = chan_info + subspace_id;
- 	chan = pchan->chan.mchan;
- 	if (IS_ERR(chan) || chan->cl) {
-@@ -434,6 +438,8 @@ void pcc_mbox_free_channel(struct pcc_mbox_chan *pchan)
- 	struct pcc_chan_info *pchan_info;
- 	struct pcc_mbox_chan *pcc_mbox_chan;
- 
-+	guard(mutex)(&pcc_chan_mutex);
-+
- 	if (!chan || !chan->cl)
- 		return;
- 	pchan_info = chan->con_priv;
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 41d43746c61d5..79bc788e08e44 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -892,6 +892,7 @@ static const struct __fw_feat_cfg fw_feat_tbl[] = {
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, TX_WAKE),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, SCAN_OFFLOAD),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 41, 0, CRASH_TRIGGER_TYPE_0),
++	__CFG_FW_FEAT(RTL8851B, lt, 0, 29, 57, 0, NO_WOW_CPU_IO_RX),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 127, 0, SER_L1_BY_EVENT),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 130, 0, SIM_SER_L0L1_BY_HALT_H2C),
+ 	__CFG_FW_FEAT(RTL8852A, le, 0, 13, 29, 0, OLD_HT_RA_FORMAT),
 -- 
 2.53.0
 
