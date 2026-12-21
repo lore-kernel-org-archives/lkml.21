@@ -1,77 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832058;
-	b=jONYelTOg375QnC+f5WZGifJXn3Ivstlj4CjCNvpNgTaA/XEOX/bmETVjZZ4YBTEtFq5
-	 7NuSC/xVQhmHnL7UZ2K02z2LcJBvwhN3wANO+22KrcDvCZQLjbVT9lta77MKaOAo6IBxr
-	 iFiH7qfk0LDfayIKhQr0cAYBv9NXt6zEvo174l9fF3I4bR2wECy/Bq6OimBE8gkFkP7Wm
-	 QQu4hwVhx0OMsl9MopNiZR6mX2kxyt1OWekjQaNxOMZcyac2nt84jQ2cj9pO+GfAcRs3M
-	 FaCIuxMdtfPWD5HCbdVoz7pT3oaRSpWicJku/KPZT2vu5Nt8yVwvoFF/eeAkZNizEWw==
+	t=1797832202;
+	b=5kxmGKchYKg7w+VGsdoMQrhssO2Kr+b9XFap4AvAFY6MwkbrfovVF2Qc/JJhqTdp5Ru6
+	 oV9XTPch1Lju/taCzk0pWbNu4HjbRkHFoy7azNEWYiMaQUIqMFGzLhhYOiyB9kcmDIu1l
+	 QH9Nhmpf6bLOqPZ4y3RmKw3EKkgmlUIi+7ugWcxxyZ75LEHE5hFzxamkYKRmtq43DLL/I
+	 023lv+T/rt8yndRyiLi0ETlkrKnlrh55VXvyXv7GTQKIwzuxJpnwNeWPb30jUdvy9N7L8
+	 SkBHPeqI0T/S9tyDOyLznGmDwqKph71XhOrbU8QjWYClGJPPTH3WzCihzWW6f4bgCRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832058;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=V/x4bAi5G73POVe0h2+QFEZXLkcmXQ/nT1EEl/dz8io=;
-	b=FP4eCfbPZZaeanOqzciEuGe3F/wI3i82x9LBeHiaAj83UT+vbPCr+2DTd97iQbRZy4CL
-	 VxnKnPJCjnKPtO552Q/64I+vqOFdUTlSM4eXIH9BRUzUsyKqKq/L4uHsUcM1HbM3Iqg9P
-	 MM1soWit1D2yearwJa3I4PFxCMbs1iBU91mhBeokpHSmZrghtFagFBsWTS5pkg11DZ0ge
-	 vXik/4MFBGXyTaT93Gc8uhGUqE0vqVQdw8M7aaterdhV8EiJcgj+mKr5QDb0ATfFXqauV
-	 XCKOD/H7ZvYXyCW2LJpUhREa6elqUNabH4gvywBYoBgwY6+PpmtP+7tUAHk36WL4AOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832202;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
+	b=m2JuSZkjckLkiBkJT15yxhJ3z9mzcA7JwVk1yfiqQT4xGZwPFL/PbmrRjXa8g5LJDoyG
+	 L6ixFX8c51yzNHmShwWRjRgqJXzoQ8lwWfIPMXAmTMPvBnSHfytBdFtMzHbX2MuyydWxl
+	 +UvRQbKrb+KwRMnmadAWLg+b+2ez942dE3jg+vFbrRn7mgGbYyLYWbE5WToYtJ3rCJrVs
+	 qWGhwep/f0lc+RMyFR7kCbQVk+2LEH4UkwqySwZkEAh80dyJsFORtnvd2DYzQ0dD4sN0K
+	 Y5lXZZivy3mLQ9hkOJvP0uKpZ5rGPge92lMYwrSDcuxC4Rnimr9LVSccMFC6UStYLqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="h0/my9Vs";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PawW0i7I;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3639D606A31A;
-	Mon, 21 Dec 2026 05:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3639D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16BC606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F16BC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h0/my9Vs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=V/x4bAi5G73POVe0h2+QFEZXLkcmXQ/nT1EEl/dz8io=; b=h0/my9Vso7fmwQ9mhw5vevXQ8U
-	gpYp8zxW5zY3gxBhE+ckSQIuPApz9J4xQnmUjAUvAa0ntJ0dLXz+R5BnHjC/c/GYGv39yDK6zPFQD
-	bPV7KC5SAPDBH0XIE+8e/laJdPsvNmej35MuktD3mkLBEMFBzN4JNuU4JKehFWZ5zyevUWCrJqcbo
-	6kXbTAm93xqb+fXLTh3RxFDMpyH/jBFEM9x64kRmQ6nfncx6HsC1O2juUe6uEmAJBCnZZbIBuqDt1
-	0edJMkpteTs/UhAHVmX9FtMblIpVzdcyq77i8vnkyEmg3zjO0v+Cnv3jUznOW4zpi2OUJ5sm+mZ1W
-	ANltOQ/g==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWFC-00000007Dxt-2hxQ;
-	Mon, 21 Dec 2026 05:47:34 +0000
-Date: Sun, 20 Dec 2026 21:47:34 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Christoph Hellwig <hch@infradead.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Shuah Khan <shuah@kernel.org>, bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PawW0i7I
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3624748c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 21:50:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797832201; x=1798437001; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
+        b=PawW0i7INOGdlHjnGAy6qd8bvLi5obmOmQLOKoAkj30lhJUH1wDXmUzyg+ZfWOkwDA
+         b2jF08SKXwEVayucfYrkC4ZKU4KN32kAfG+jCq5wUH5BaMJ/LJ68UevRM0xDrML/CT46
+         RTq9YRUROyj7Vd3+irPgNYrgNzGO6as5PZY+iTkj4I/gmjy3I9Bftr004UHGItMRH+Cq
+         dk/pF8DpnO1+xubd0zqZufUIkVr4Y17S/ono0tUa8hnJuOx6MROAflWG+bKotqrxEXIh
+         XH/P/07xV/9xqDnxRg6+Q03qa/+pX5Ds9cmkH0SbDlZmC0fGzVdC42+b/xdNgVtwnq1C
+         DBeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797832201; x=1798437001;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
+        b=s5annLxk8HGSf9Ocd88E309hpqrQxI7bmg1VF/FYlB2DF7M0QU6IpD8Zv7AgD7Twy4
+         H59P0SBvQTl9mGSj57KQ80VBzjNfesYlRUyrUO8BAnBVwvpA6nc4rf8TKHnirKkOM87m
+         SoTyluzynAKDR3zTiD35iMjpEuf9z4Li3zu2SClCTKDhE/RtmOC0tspuBRpZKA7TvzYs
+         Y+XdV9/C3rBSeZ37u9bWbw4vvu9e7FcdkWnILvo2Iqu/KGWKDOyEQHSPkbFeF7lfA/KN
+         MDTvcT4ujL7AqPUFneDhGUiRgETk1j5Cf0HWWAcIvVWPa8RVOd55wUEmmDeDfxSCG1H/
+         PsZA==
+X-Forwarded-Encrypted: i=1; AL+hErH/kStynGduCtktIFM/OpwBzOSjy6ztMU3hQE9YG0Z+t7xqDfRtdG+NKPoxEmq54SBibENIioxKJmiVniI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFD+j8y/K/mVzT2Fjc7G1qrFK9BgdjCyobAaE2YhfuLQF4DiQGH
+	bPjbe/P/2joL1b50H9MktFdOgJMsNN685CSRfnSbGeLZqn9sT9SFVobO
+X-Gm-Gg: AZFdTZesXjT/Q/cXY1qIWUKc01f4PC2W7MNySIQ13wbG+dYOLOKiuGSHJ3f42CpLW2G
+	3s8pj25Lvsil8wTtofQnBkC1akWvro36dg8UP/aDvgOQAS4pi3BVrCdUnZ2qapmV7UgWB3WpkIQ
+	Gx5uW9AgrpRjhpgx362kbX4A/EK59ghqYu/w/RfqSgYz0RA6iiLJhBaptL86fRnV1r6bjBzuA/P
+	VZ34qV1yw1fCdTB5N0lWFMynFZ3yTQsauEta9qPQN58LpMCIBSGE0GqfCKXImFMMms1aAshXf12
+	oUz3WgcSNuMY04Ml8WZyAjsi+lW6YO3+uxZ4pr1nFM19bSoqgUNw8zg+ZSQMoW2gvZVxuAHO6E+
+	sIBE3A14Nb4gaQzYtarFXhv/9kSF9FWyB8i4TeV51+qLVSVfEmsRzJtxs3XcNNaKuFE/3GquiLV
+	dyVVXpLifrjlex4eulOClN/RtMaFFHCe7peFrMEKNr44rv+qqHAwFHbESOv7EEE+W21r073c7xr
+	7Z9GQ8xwDxCrz5SZ8UGUO0G38mIVnrqTl6XY6MvawXB3bMLawlNijudX3l4Rh5re9O1TLI7Gj4s
+	gnxqjVGkdMEtlBr0tGnQL4jSwgZoK+qnzed0rPVuFc5vIrnqKLwgrNqKuivvryMlKerAeVwJsKd
+	xkidVlzvFwJ2X02OsCIH+e7p0H3/iPeNbG3M=
+X-Received: by 2002:a05:701b:4192:10b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c4b64a7abfmr2694702c88.25.1797832200847;
+        Sun, 20 Dec 2026 21:50:00 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm20471470c88.12.2026.12.20.21.49.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 21:50:00 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 1/2] bpf: add bpf_file_readahead()
-Message-ID: <ayi9dgCXXXPAbE9j@infradead.org>
-References: <20261211-b4-bpf-file-readahead-v2-0-4a0e6325a0fb@bacik.io>
- <20261211-b4-bpf-file-readahead-v2-1-4a0e6325a0fb@bacik.io>
+Subject: [PATCH] media: s5p-jpeg: Do not read past the source buffer when parsing tables
+Date: Mon, 21 Dec 2026 14:49:45 +0900
+Message-Id: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,23 +100,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-b4-bpf-file-readahead-v2-1-4a0e6325a0fb@bacik.io>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:09:28AM -0500, Josef Bacik wrote:
-> If a sleepable program reads a file with bpf_dynptr_from_file(), it waits
-> for the file system under rcu_read_lock_trace().  Until the read is done,
-> no sleepable program gets freed and nobody can detach a kprobe.  That's
-> forever if the file is on FUSE and the server doesn't answer.
+On Exynos5433 the decoder reads the Huffman and quantisation tables and
+the SOF0 and SOS headers from the source buffer again in device_run(),
+at the positions that s5p_jpeg_parse_hdr() stored when the buffer was
+queued. Nothing limits these reads to the buffer:
 
-Sounds like that needs fixing somehow, as even if you do a readahead
-pass there is no guarantee that the data actually will be read into
-the page cache and not be evicted until the data is accessed.  And that
-doesn't even account for file systems not using the page cache.
+- s5p_jpeg_parse_hdr() stops as soon as it has seen the SOS marker. If
+  the marker is in the last two bytes of the buffer,
+  exynos4_jpeg_parse_decode_h_tbl() reads the SOS header length, and
+  then up to that many bytes, from behind the buffer.
+- The SOF0 length is stored without checking that the segment fits in
+  the buffer, and exynos4_jpeg_parse_decode_q_tbl() takes the number of
+  components from the buffer again. The buffer is shared with
+  userspace, so that number can differ from the one that was checked
+  in s5p_jpeg_parse_hdr().
 
-Between this, and the previously discussed and still not fixed mess of
-freader_get_folio bypassing the pagecache abstractions I fear like
-this code might need some deeper attention to fix the underlying issues.
+Add a helper that sets up the reader for a part of the source buffer
+and limits it to the payload, and use it in the four functions.
+
+Fixes: 6c96dbbc2aa9 ("[media] s5p-jpeg: add support for 5433")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+---
+I do not have an Exynos5433 board, so this is not tested on a device.
+
+What I did check:
+- A userspace model built from the unchanged function bodies with ASan.
+  With the SOS marker in the last two bytes of a 4096 byte buffer, and
+  with an SOF0 segment at the end of the buffer whose component count
+  is changed after s5p_jpeg_parse_hdr(), it reports a read behind the
+  buffer before this patch and none with it. A well-formed header gives
+  the same register writes before and after.
+- Compile-tested on arm64 with COMPILE_TEST and W=1.
+
+Found and fixed with the help of an LLM (Claude) while reading how media
+drivers use the OUTPUT buffers they get from userspace. I went through
+the code and the results myself before sending.
+
+ .../platform/samsung/s5p-jpeg/jpeg-core.c     | 52 +++++++++++--------
+ 1 file changed, 29 insertions(+), 23 deletions(-)
+
+diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+index fdc9d7e0be66..12edd87ce457 100644
+--- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
++++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+@@ -762,6 +762,22 @@ static int get_byte(struct s5p_jpeg_buffer *buf);
+ static int get_word_be(struct s5p_jpeg_buffer *buf, unsigned int *word);
+ static void skip(struct s5p_jpeg_buffer *buf, long len);
+ 
++/*
++ * Set up @buf to read @size bytes at @offset of the source buffer, without
++ * going past its payload.
++ */
++static void exynos4_jpeg_buffer_init(struct s5p_jpeg_buffer *buf,
++				     struct vb2_buffer *vb,
++				     unsigned long offset, unsigned long size)
++{
++	unsigned long payload = vb2_get_plane_payload(vb, 0);
++
++	offset = min(offset, payload);
++	buf->size = min(size, payload - offset);
++	buf->data = (unsigned long)vb2_plane_vaddr(vb, 0) + offset;
++	buf->curr = 0;
++}
++
+ static void exynos4_jpeg_parse_decode_h_tbl(struct s5p_jpeg_ctx *ctx)
+ {
+ 	struct s5p_jpeg *jpeg = ctx->jpeg;
+@@ -770,21 +786,15 @@ static void exynos4_jpeg_parse_decode_h_tbl(struct s5p_jpeg_ctx *ctx)
+ 	unsigned int word;
+ 	int c, x, components;
+ 
+-	jpeg_buffer.size = 2; /* Ls */
+-	jpeg_buffer.data =
+-		(unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) + ctx->out_q.sos + 2;
+-	jpeg_buffer.curr = 0;
++	/* Ls */
++	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++				 ctx->out_q.sos + 2, 2);
+ 
+ 	if (get_word_be(&jpeg_buffer, &word))
+ 		return;
+ 
+-	if (word < 2)
+-		jpeg_buffer.size = 0;
+-	else
+-		jpeg_buffer.size = (long)word - 2;
+-
+-	jpeg_buffer.data += 2;
+-	jpeg_buffer.curr = 0;
++	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++				 ctx->out_q.sos + 4, word < 2 ? 0 : word - 2);
+ 
+ 	components = get_byte(&jpeg_buffer);
+ 	if (components == -1)
+@@ -811,10 +821,9 @@ static void exynos4_jpeg_parse_huff_tbl(struct s5p_jpeg_ctx *ctx)
+ 	int c, i, n, j;
+ 
+ 	for (j = 0; j < ctx->out_q.dht.n; ++j) {
+-		jpeg_buffer.size = ctx->out_q.dht.len[j];
+-		jpeg_buffer.data = (unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) +
+-				   ctx->out_q.dht.marker[j];
+-		jpeg_buffer.curr = 0;
++		exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++					 ctx->out_q.dht.marker[j],
++					 ctx->out_q.dht.len[j]);
+ 
+ 		word = 0;
+ 		while (jpeg_buffer.curr < jpeg_buffer.size) {
+@@ -868,10 +877,8 @@ static void exynos4_jpeg_parse_decode_q_tbl(struct s5p_jpeg_ctx *ctx)
+ 	struct s5p_jpeg_buffer jpeg_buffer;
+ 	int c, x, components;
+ 
+-	jpeg_buffer.size = ctx->out_q.sof_len;
+-	jpeg_buffer.data =
+-		(unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) + ctx->out_q.sof;
+-	jpeg_buffer.curr = 0;
++	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf, ctx->out_q.sof,
++				 ctx->out_q.sof_len);
+ 
+ 	skip(&jpeg_buffer, 5); /* P, Y, X */
+ 	components = get_byte(&jpeg_buffer);
+@@ -901,10 +908,9 @@ static void exynos4_jpeg_parse_q_tbl(struct s5p_jpeg_ctx *ctx)
+ 	int c, i, j;
+ 
+ 	for (j = 0; j < ctx->out_q.dqt.n; ++j) {
+-		jpeg_buffer.size = ctx->out_q.dqt.len[j];
+-		jpeg_buffer.data = (unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) +
+-				   ctx->out_q.dqt.marker[j];
+-		jpeg_buffer.curr = 0;
++		exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++					 ctx->out_q.dqt.marker[j],
++					 ctx->out_q.dqt.len[j]);
+ 
+ 		word = 0;
+ 		while (jpeg_buffer.size - jpeg_buffer.curr >= 65) {
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.34.1
 
