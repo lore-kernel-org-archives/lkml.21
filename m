@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797829621;
-	b=JMJ/yoI4XahQWgbOKCWLGa6NDDw8nXr7PSMjIA/AxY1OO0IVvua1flZ6dA/HzWgABiLK
-	 UFxEishaOAt9pF3QLwKfmqqYLr3aLhOZMwJoc1Z/NSl1iuVa9pxChqHeODdCWkbIJDP0y
-	 UXykTgo3V2FqwP6VjxuFaFEwgWOQj++WtSQ1Kj8gXK/arJQ6U9SbNGi7hR26Az8yzxWJ8
-	 2Nrymh2ZTRz8I5EAHmnuoi0fgyNVXSKYOWjyMYi+U3RgOrSm44gXXMIJo+S6F3wFYYlmI
-	 CJyHwBtrvMDQpb8rIwfLFgF5AnjsDQie0rlt2scA0BSV313wHBuOg37d52Sx/mezF3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829621;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
-	b=PglCQqr5SpoNlXiZjxEQZqAhqNMdtveUzk2DyEm2cJLcsMggYu8PFaan0aNuwjrCZ3hR
-	 2bh2n1T6gq0a2FFKLcfukURnMX7kkHVYJEADr+RbWdXRO758MUFYLnxDLdzw51M4HR9b2
-	 tOeg1PixftKDXMZV1AA35X2W/eqtOjlN7GPALV6eaqAB35oVBET6sHutfvU1sa85NrAlC
-	 JSJjo858V8DsK3NAulhm6pRq7tiqpySlYQT49ELEINRKGm58iaEfScr0+w51QEuKIbAHB
-	 my08PeD1CvVbxleT+xcwIAeBAgMuu+VVoZkPOeWvS+GVxkXgGSNB0827JeY7G/ppt7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V++xSQ5A;
-	arc=fail smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797829775;
+	b=QL3PTwPEV3th3JTncX6hisISQW+ThCFrv6PGFyXM0Z1oyeYDOex8nSQRAldIe5Qo0V8L
+	 2hwVhpfY21Jn1dq5P3fsjucvi8USo1sHkSqbNSpQuQ5EAP9WnzmvKZlkfR70Ldl+RwUzs
+	 Ot90AHn52Fv7c/ZPS2iFnzH7a07UYnvF0qpq6Y79Al6uyirjOIenjueZHtZXJOqdsNiST
+	 RB1kcnNn6lFZPYlVZjf8mamIxS94SWQlFhaJYkG/86IMHznQIZ9Q4WQukVSYirM4A8dqh
+	 nBVK8yH3UdfcCOybUsrt9BHfs+ZOsxZiIwdwbJ2DGPNUj6By32Jp5ycjCTxb0hMiQfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829775;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=LAPdWJLIGDHGgY6NqBDIhn0boPFn+1acrfGAE2oI6zAHtKBumgdseZJWec3ZHxFcY66s
+	 lOXFHHo87Qio7xo9zkdqazWPQuCDokoLhaoz09GDRbdAeRBzr+6hNjVsGWGsQ0lWsASYt
+	 1dczKCpn4mI3CobeA+HRlmpYohQ0goKZ0YOoRo17YWZI3v/bbtSisUSfyLYfankZvvNUQ
+	 RgASFbm3frlhzDggZK8PWO05y7BldmM0khctehQh739AYz7jg+lQjvCmok+p1yww4nrCp
+	 NTRJqHeNUaKt4/Hsq59rER3dpbiiasK98+ILcZBV2UxTkLVXzDAP39QimtRnvJvMvDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igjwZD73;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3F1606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA3F1606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4FC606A333;
+	Mon, 21 Dec 2026 05:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V++xSQ5A
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso1963245a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 21:07:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797829620; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NHHFhbE2OM4L/ZUXOSHZHEOU0o5LMIH4pbbe8+50PVXQNob+Iq+HV77eluZGF+bNC7
-         JVMDQx8c3pCkMOaxL6zS0zoZN4A59w+Kp19GEtqCrojkHfjyNAi5YuhRG5CbowWkOHG3
-         JgKDixpLubvBoffoF8458wgR9gbL86kD114mY5N59uBsM61L+K407+HgvhjRrr0MdJTV
-         0LGk5xzxB0GMF1+8fjjlZ8NIPeTRSmdDQ1m7B5qfTNxVXVW63FKVt9MJLsLZmRr1fseG
-         rwg3yGEKMRVSDToI3t08BJpIbM/qIBXgdGyK2Srxe0cueRsg4ofFvKwc2PnzPtBrDxFW
-         eGXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
-        fh=lvyqhNGQlLvlTGVhG6eWwqzSVEVyXhozbFiz71m5P1g=;
-        b=YG/r7QKG68pWV/UU+XuLXH6ek4CjQKwGHKTdUBLbB9kQO5NseTkCim2URpfyqBrKLN
-         uFHVz39VvbwFK4NlX7Ier/YaIfC4PIwtEzCpu1zm8SrBf9RcGD+wb3Zc7jNNlg5PHFCv
-         vK2RsNB/DZXjAtpKFJv6zu915P0HQZPvqc38UfOipYykbUvPonx9i/GnA6Wkx/TQfDPA
-         iufWvEw/agBCx/iSwnQKNxEXxAQBv613YfD/P/18TRwupK1pOT8Nw1XNoD7lw3BOGPmi
-         5cLK2xmhKQHL7RGs5r1Pw4SqXR3Xtv3CDSp0H2bz7DX7T5KFwBHukHLm7fRh3zKR+n60
-         WXcQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797829620; x=1798434420; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
-        b=V++xSQ5AOUOnRtDX9cebad593MSM9HpalSr9NT+IbUFNj7sL09lqkOK6nEOieP/XVn
-         QqxpRHsuRUfhXTL/xmX/+qAyscCl+WIQIcLLAM4QZXvoRdobFIsQVl16OBKXalEVqyhv
-         3W5LqnV6lED7LGljj8EI3w8jEIYnx7Aelel5GTNjw8sqncWrscEoyc9pajjolpenNyUh
-         +DhgMi75RCt9SrRHhaJO5q3i9ivbBolosK3qSt+QYeZYxxbOPmZfRW7TU/toDQHqvh1M
-         Gwnt71bTaraCvIALni8DY3P3IT38ejmt0JNwLt+MC/JCUik1vcYxRAZElE9Ql1OF4VC7
-         xbOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797829620; x=1798434420;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
-        b=PQk6/+cvZwwdZbYmwQnlX9anlH5/0QzdhQz6lonpGAYQk+Oro0q59t7zdIEtB4zuZG
-         8z4tHlb4deGxTtshm7/owSEL+IzTtKR2y7F2Txc3ygQD3+NMvBzcd6q4QEDEL/zf3YX2
-         8yUtd3S9a+g5LV1uiCydlYdvW94ctLaUZkB+Cvim3iXRmMCllP7xl7BOzjDOSk4lDfIX
-         4DdB9xH0g6GJE0SrXkR6Fh7VkNPEbSVdUQE5KyCeIldSv8LEeADLYPMJdvMw5zY6CTEg
-         SKCty3p26dd+tj/74FTGeIshWtCIJk95On5NCaFBe1xTNfe9ks98g+lKGW3JqpgW9Fph
-         0XVw==
-X-Forwarded-Encrypted: i=1; AL+hErGjqFVjKpXi8lq9khychYQWNyaOWocEj5LG48BS6zernbcOP/ELLkbyMU4jhq9ulXpPy6nkhF6ZRpWmTvk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1fli/ua5nujvww1rZDrAkQo3uDgEc6ifchyph2B2wbCPm+wVE
-	cLT4Rnqy0FFlT9g3yUPnXnXhhHEq45w6ulKH9177yTqPm7LmesgSOzRDPxRmgHz0neprwzNv7sL
-	Up3Yos1bF1iY6ALeg4hJxOhzk7UHefhQ=
-X-Gm-Gg: AZFdTZetnzcI9fU7x3Lz4d7HSP0FkTMkLgHsoMGOBM6RS2Ygy0LwBnurJy9wPfUI7DJ
-	tJ9x6rK+PdsO951TZDoBdCXyxKjnMg56QGu5kE2q3WS3vDvF4ZgWtaUGW7268/u25UXXUR3Fw7e
-	F/ZSM3ER1w15CNaBToO8CWHUyHmVSgnxGzMyWgAyqvyKbz8x9Qy87r47bPo8dheDfM9hMUAaZOB
-	t6QGTDlnc6wJzGlujV8Od340K74MvDfF25OaFZIzOh2CZjDxoCd9+y+veVpzBx26RGsKaLPBRlH
-	UAUZffpqSx0s6kNmQBr7qUrHWJ+P3P7yjH1UokDbsLGRmcvx8umpYt+1EVbDE0iNxeLGGjCKXSo
-	XyWUJGT1qdCkBeuRis2gia4N8U3x9G2NUdnqR+xVhr0vyOXFIvLGbSkgkgW5DME9i1vo3A8GR1+
-	k1KVfCbB1rHq0v1V26VzUetNMXSBaZq9QU9qx7OsL0pX0q2Qw5TKIPmP3w8T93ziL66JpUcw==
-X-Received: by 2002:a05:6a20:10e1:b0:426:56f3:90a with SMTP id
- adf61e73a8af0-42cb399a957mr4945480637.2.1797829619950; Sun, 20 Dec 2026
- 21:06:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igjwZD73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7561F000DC;
+	Mon, 21 Dec 2026 05:09:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797829775;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=igjwZD73U0y2l3hZYT8LYsgOKJ5SglFp5WeFTaEaityRM8+tUHy1r0wba0/sf4O6t
+	 0HtKHuQKtKHjWPPDCbJezjcjdTY3q9OSq2NZHzbal1/RgzWMT9Zxmy1erSanv8eHPN
+	 2UePY6t+tSrfQzFU2inWQHvIn65cUr529TldR9nF0I6MOjUeKx/iB8w/o0WgWxtNAn
+	 zlFRz3zEyF5CseDhupg9ucNpnXhN2SjwOmigm4EkdxoYr/rr8qXGQwatKI1UfFk6VL
+	 M4FmjsWxowDEqdgq1z8sHm2o2DBduuwCUdDJvQmCljG+E1BEJYI8nGMMBNsViAwv8h
+	 A82TQKFnQXiOw==
+From: netdev-bot+sinfo@kernel.org
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Guo-Fu Tseng <cooldavid@cooldavid.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: jme: replace smp_wmb() with smp_mb__after_atomic()
+ in jme_stop_queue_if_full()
+Date: Mon, 21 Dec 2026 05:09:34 +0000
+Message-ID: <179782977426.382735.4165922279840436722@kernel.org>
+In-Reply-To: <179782946957.3834726.2329080068939711782@otcaix.iscas.ac.cn>
+References: <179782946957.3834726.2329080068939711782@otcaix.iscas.ac.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,40 +62,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
- <20261217-aries-audio-v3-1-d756b6ec56c3@yahoo.com> <CAABR9nEAuzR=4fW8y_Z9PGHgq_JuEyFecj6B4YVT0dDLg9vCQg@mail.gmail.com>
- <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
-In-Reply-To: <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Mon, 21 Dec 2026 12:06:48 +0700
-X-Gm-Features: Aa3M54r8ioGfjmdSd6dcQH1b4qys2k_QjP9hTMuxtMdeopIchIlmUscqmfpusrA
-Message-ID: <CAABR9nF6EEUwfVK62T5nqZy42Dvur9u23bFYq1Mo+gQjmVJJqQ@mail.gmail.com>
-Subject: Re: [PATCH v3 01/16] ASoC: mediatek: mt8192: Skip audio pin states a
- board doesn't define
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
-	Chen-Yu Tsai <wenst@chromium.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
-	Stephan Gerhold <stephan@gerhold.net>
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Venkat,
+Hi!
 
->
-> For v4 I can catch a typo where it actually is, in pinctrl-names: at
-> init, dev_warn() for every entry that is neither a known audio state nor
-> "default". Would that work for you?
->
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Sounds good, please go ahead with v4. I'll review it after Sashiko
-has had a look.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Best regards,
-Phuc
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
