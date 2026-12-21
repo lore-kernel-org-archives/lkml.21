@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849780;
-	b=Jw7BxJYrKaEbMM4HiXagAihcTm9K/t/o3ijZ0SppWBcuI+rWzjPJ7i8dnqppAWY9oegk
-	 mgDmmcrkH5CyJsGama4msIJDl4C8eTb5TNjI208mKokuEN2YBkobF/TAInce8izukDkPo
-	 d5heCwz4UXvcK20XyYArz1jJ1B+4dwTwXXwVbdRJiGKUqtV0Amw6dzLz15YdYLTHBgIPV
-	 2r/N/9SsqBKXHoac4O8eCBWga1tnR0Y7q8NDjR9NQnxa8aitEk/rp/Q/kAiAtBiNOStwX
-	 VKYO+AbKipyvIBGzgBi8Hqcso0ELjGOZH6+EoM/8cp+fJYs+fPJlqqrEQcOfkqduLeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849780;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=jifGb0iofdeUJyBb41Agd5Yc78DMj4Me2WFA2Xi3F1g=;
-	b=KFk5cDQGMWFW8bubrubjaH+fkRlP/Gxh49YIbCFGIQfDvgewM2/s6brNzpEa9jabTlN6
-	 TPMnpnaIlTepXGvxrbrh9KS8VYcrz7ZYB2Dpu6pl7oUXutYdjBgxsRIqEKCMJYfkZ3bRe
-	 3Hih/4ucIMOgw4+4G4biz95i5hv2knR0TQTpmfMp1YSglzU2kxLCZdLETm8gWZJnM771r
-	 e9TBZZOOCtv+HyIn8X/vGh32ZUF2HFT41hKzPkRMv4rH9NyN2WRnEmGL/cUKBCTzS63ju
-	 5QxXlotJx42V3uSlMVfPIDEvHd64BwygaC6Zfa321U/NKhfp3zfPPoRYyliU+Mjsq3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WfCNJK54;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797849822;
+	b=Bwt6jc19oOIjQTU9KAq/d5EolKZ2Xi/QHQzAqDCQActf07uj8pa7C3+F226KE1+9q0xJ
+	 jD1d1Apw+1ero7YMQU6zOG2KJglNXh1bJrpc6aJhysK7BY/drixGlNY9lB15J8u8KK32t
+	 YBHXwpQp/uxp7YohpCkYBeWlrJKSgS/9iLI2Zk3wfJfABY+jNe1oHOMz63tRMMdTNkdk+
+	 QZVS50QqHLZFuZZyv4MCgj2n3TYRbuzyTuVlZOVjbOA7Q2iVY4AXJhvn7/kS2s9ycZzY/
+	 M7MtdoeMCSqsHQe3hkDlsyVizlLMxNL871ge/siKJFxBazvQDI4J+i8/ocGKt8/+1ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849822;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=c/tgyC+3y14/XFVL+398JvpZFKTQWGopGzbIuto7+Js=;
+	b=SkGnOAPlF0uuAqNKwq3PmEDNHl8upwfAzk3DTszf3wUx8HyqDpbXENZLMZ0NnyEMcca+
+	 ewAvSqvPaGfoumrvU3x9jj2VbGA/mS3mKKrqU4sJzfhamlj+tQIyNd8KgrqTpfT4xw185
+	 TjYmny71waaN0umqZWtjkMS6+T+JsmKXQggLCc/VQZvFN81yUFno7p7ADjd6AOuVhksvG
+	 aM0u595XE8ky6rUtaOrvL+3ZjwTesTlJuQUjBXOlkojwFS1PIE9lfEE7/svSxzs7WwULU
+	 oQXEmts02VisPEDy0h6ca9ytK12LwkB50hHA2LvwUyCNDRvjTitPfjiS9+UHbknL6bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3CT2Xfi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DCA606A332;
-	Mon, 21 Dec 2026 10:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DCA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BAD606A339;
+	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WfCNJK54
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797849781; x=1829385781;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=jifGb0iofdeUJyBb41Agd5Yc78DMj4Me2WFA2Xi3F1g=;
-  b=WfCNJK54abgg2ltUEtqNEfvkQkr94pfz7qmGmlV6/4a4tmbfEnN5Jgq3
-   PfRG0hImlY3nIRBflqoaMgZIUzpk1T2nSoD/hmpqzjF2nII9+PRU8Knoh
-   trEES7SWws9tip5TLZcMLqatHvHOE6mvdk+6OOldsn5UO3XBHo1j2OSMn
-   lgfaRuaOJ587znq0eXQEjuFFHo66RIio1mIV6216xXJHCcSafpuvstGJJ
-   SzisUYMjBjEhnEywZplmv3/EoD4UGkBZnc8UZqax9+OX/73z+9t+abise
-   QRSecXKMSdNunRVzrnkCS53MOA04TTmZcdEVM+lEwhwQDVHDCgcxxVYRn
-   A==;
-X-CSE-ConnectionGUID: H8CvwLxIRoy0omDmAnm4rw==
-X-CSE-MsgGUID: jYjgahXgTVaokLTrUadnSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6793859"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6793859"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:42:59 -0800
-X-CSE-ConnectionGUID: v9pOqH4fQhCvi1gHOu4+6w==
-X-CSE-MsgGUID: MQPSXYYyQXa5wT2roZEWCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18592390"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:42:56 -0800
-Date: Mon, 21 Dec 2026 12:42:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: atomisp: fix GPIO mapping error cleanup
-Message-ID: <aykCrl9-MVveVKlL@ashevche-desk.local>
-References: <20261220093301.183165-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3CT2Xfi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797849821;
+	b=e3feH0OXyICD1DbbIXV59Vu48rQ8JytoXLgwsesjINqM9+MqPYTpq3+n6LSJ2YPJUQmE
+	 syMWpCPbSvBwdMHUgE9JiNfWTGNh+8s1Fe76xOgqZzb30f02DuD3SJRnK4ZQWxT2gUigt
+	 eyfDQN4FBx8pt51y0vcHI0b5rodrHEe4yZwVthtm+yDN6lCDchY7XSGPhRM2TUc59IyRp
+	 3Fx5UxmhMLYXj4vAFEwc1wLMjOBdLajDl2Fk5ciyv+NqS2xTd9XCFKDYGo11XeA+EwHIh
+	 tyjwe9HiFab04OW9nbSA5LpIKGezDTiMJel+FC1hh+15F3nmLOqV+e6uhwEug6VII1w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797849821;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=c/tgyC+3y14/XFVL+398JvpZFKTQWGopGzbIuto7+Js=;
+	b=U0Ego9h1ZsVQB1kV5JDY6k6PoBh2Jtc+QYGw8LK4FsF2j0hj9QzcN7FPVpnV+HHg7uo8
+	 vJnxaUdIn4hKsCcNvikGUck6ejgLnrxVFsDK6rspl5u5KQ5A8qQ/xc/lbMm+MPUfgvN19
+	 rwmjHzToKwhuMIcuqUUNAVWlp3EgrKCQN1TLYivjzG3xXgLrG0OWZ98F5t7Nd3TDjWko+
+	 FyaHHijcF7HkkuKYBnnL2GVeqbhYEpjhbWpD9ghkSPl6ofcLshLdM1z899wThZgDK3M1p
+	 BCtL3vDEt5Ld8zPmm+j7/8GNykKEOY9NVbnirVaoeHOXcCuK5U0ZTaXol01Q/pXOHyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2E4F1F000DA;
+	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797849821;
+	bh=c/tgyC+3y14/XFVL+398JvpZFKTQWGopGzbIuto7+Js=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=G3CT2XfiAdMJlu2rXar8t8+lBDmlbbOu/SkHLxd6XpkCmDMSeXSa0j1nlScwFJMQ8
+	 xSUvLr5abR1EEOhkq8k1c7JpaqZegqtTkRg+AAh/61uUAXLpcL4UUhoohyNMb1CwAJ
+	 WzS4yk+LzxOG/IU88GWFu0RSQVPFtAKQxK/4wXb5ohAWU+3vFteUsOrLcSKVqfo0SP
+	 aFmYk0I+1WwaZvNeYZAUvZ3nmxPqbZx/OQoMyX1njC4WL1qkLF+96b0rBp7SZajOhl
+	 B03wCJGbrv4YuAo4BKy6BuBV4VxmKehuWlnJ7HJuT30eFFXj67SjyX1wkrgiyKp6vN
+	 as500WxsoE30A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EFFC2561B2;
+	Mon, 21 Dec 2026 10:43:38 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: [PATCH 0/5] mm/gup, x86, riscv: Fix PROT_NONE and userfaultfd-wp
+ handling on huge PUDs
+Date: Mon, 21 Dec 2026 18:43:35 +0800
+Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,31 +84,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220093301.183165-1-zihengw03@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDtgRiimVyldxGSajKgN+SkF8
+ e5N6/KDx9shcxLOcOt2SPyWLK+tQV06sMFsnlFcM1BPV0WkMJpiAz7lg+tKGKvDUD2XZUJfIxq
+ iftDO6kGP0B4xcUv///vjdK7TzLb8pnAcX72/3tWBAAAA
+X-Change-ID: 20261221-patch-fix-mm2-pud-hugetlb-gup-a22039dc9398
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, 
+ Guillaume Morin <guillaume@morinfr.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>, 
+ Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+ linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=5192;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=42bMOKZF+cP9JqDVuaepcx5bnbWNykB6Ps3UafjLfKU=;
+ b=GNocubuJvcbv2kou/Z2jMhlj831xbTs+0a+915yXz6bZfxeO9m1GyBFypOYEupRHMQ28+QP9H
+ 48xYyIoqEmaBAW0tmgRg+5flfMt1BANZXn4VIF9q8p68HTHvDSYLN9N
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
 
-On Sun, Dec 20, 2026 at 05:33:01PM +0800, Ziheng Wei wrote:
-> atomisp_csi2_add_gpio_mappings() allocates a faux int3472 object and
-> sensor_name, then calls int3472_discrete_parse_crs(). On failure it
-> runs int3472_discrete_cleanup() and frees int3472, but never frees
-> sensor_name.
-> 
-> The object is zero-allocated, so gpios.list is not a valid empty list.
-> parse_crs() registers the lookup table only on success, therefore the
-> error path always reaches cleanup with an unregistered table.
-> int3472_discrete_cleanup() then calls gpiod_remove_lookup_table(),
-> which list_del()s that zeroed list head.
-> 
-> Initialise gpios.list before parse_crs(), matching the int3472 probe
-> path, and free sensor_name after cleanup.
+This 5-patch series fixes missing PROT_NONE and userfaultfd-wp checks on
+huge PUD lookup paths in GUP/HMM, fixes x86 and riscv pud_present() to
+treat PROT_NONE PUD leaves as present per the generic pgtable contract,
+and adds a boot-time debug_vm_pgtable check for huge PUD protnone
+helpers.
 
-I think it should be done a bit differently. I will send a patch soon.
+Patch ordering is bisectable and intentional:
 
--- 
-With Best Regards,
-Andy Shevchenko
+1. Patch 1 defines pud_protnone() across all CONFIG_ARCH_HAS_PTE_PROTNONE
+   architectures (plus the generic fallback) and wires it into
+   gup_fast_pud_leaf(), follow_pud_mask(), follow_huge_pud(), and
+   pud_to_hmm_pfn_flags(). This closes the existing s390 2 GiB HugeTLB
+   GUP-fast PROT_NONE read bypass, enforces VM_UFFD_RWP on huge PUDs,
+   and serves as a prerequisite before x86/riscv treat PROT_NONE PUDs
+   as present.
+2. Patch 2 defines pud_uffd() and userfaultfd_huge_pud_wp() and enforces
+   userfaultfd-wp in can_follow_write_pud() so FOLL_FORCE|FOLL_WRITE
+   cannot silently overwrite uffd-wp protected 1 GiB HugeTLB pages.
+3. Patch 3 includes _PAGE_PROTNONE in x86's pud_present(), fixing the
+   infinite FOLL_FORCE GUP livelock on mprotect(PROT_NONE) 1 GiB
+   HugeTLB mappings and !pud_present() warnings on PROT_NONE huge PUDs.
+4. Patch 4 includes _PAGE_PROT_NONE in riscv64's pud_present(), fixing
+   both the 1 GiB HugeTLB FOLL_FORCE GUP livelock and PROT_NONE 1 GiB
+   DAX PUD walkers descending into change_pmd_range() / pud_bad().
+5. Patch 5 adds pud_protnone_tests() to mm/debug_vm_pgtable.c.
+
+Note for stable backports prior to commit c6f11553c067 ("mm: decouple
+protnone helpers from CONFIG_NUMA_BALANCING"): architectures inheriting
+the generic pud_access_permitted() fallback (specifically s390 and
+riscv, where riscv defconfig disables CONFIG_NUMA_BALANCING) must define
+pud_protnone() unconditionally rather than gating it on
+CONFIG_NUMA_BALANCING, so gup_fast_pud_leaf() cannot bypass PROT_NONE
+when CONFIG_NUMA_BALANCING is disabled.
+
+Based on mm/core.git for-next (e9b6349f5e89).
+
+An AI coding assistant helped audit the GUP and arch pgtable paths,
+prepare the patches and commit messages, and run the container build
+and QEMU verification.
+
+Verification (Debian 12 arm64 container, gcc 12.2.0,
+x86_64-linux-gnu-gcc 12.2.0, qemu-system-x86_64, qemu-system-aarch64):
+- W=1 build matrix (0 warnings in touched files):
+  - x86_64 full (THP=y, HUGETLB_PAGE=y, USERFAULTFD=y, HMM_MIRROR=y,
+    DEBUG_VM_PGTABLE=y)
+  - x86_64 THP=n + HUGETLB_PAGE=y + USERFAULTFD=y
+  - x86_64 USERFAULTFD=n + NUMA_BALANCING=n
+  - arm64 full (4K pages, 1 GiB PUD HugeTLB)
+  - arm64 THP=n + HUGETLB_PAGE=y + USERFAULTFD=y
+- x86_64 QEMU (-cpu max,+pdpe1gb, hugepagesz=1G, DEBUG_VM_PGTABLE=y,
+  proc_mem.force_override=always) and arm64 QEMU (-machine virt, 4K
+  pages, hugepagesz=1G, DEBUG_VM_PGTABLE=y,
+  proc_mem.force_override=always):
+  - Boot-time debug_vm_pgtable passed with 0 warnings on both
+    architectures (including pud_protnone_tests() on x86_64; arm64 does
+    not select CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD).
+  - 5/5 1 GiB HugeTLB runtime tests passed on both architectures:
+    1) PROT_NONE + FOLL_FORCE read via /proc/self/mem succeeds without
+       livelock;
+    2) PROT_NONE + non-FOLL_FORCE read (process_vm_readv and pipe write)
+       fails with -EFAULT;
+    3) UFFD-WP async + FOLL_FORCE|FOLL_WRITE takes a WP fault and clears
+       PM_UFFD_WP in /proc/self/pagemap;
+    4) UFFD-RWP sync + process_vm_readv delivers UFFD_PAGEFAULT_FLAG_RWP;
+    5) UFFD-RWP async + FOLL_FORCE read takes an RWP fault and clears
+       PM_UFFD_WP.
+  - /proc/sys/kernel/tainted == 0, 0 kernel warnings/bugs.
+- Scope limitation: riscv64, powerpc, s390, and loongarch changes were
+  verified by static source inspection only (no cross-toolchains for
+  those architectures in the test container).
+
+---
+Pavee Zheng (5):
+      mm/gup, hmm: honor pud_protnone() on huge PUDs
+      mm/gup: honor userfaultfd-wp on huge PUDs
+      x86/mm: treat PROT_NONE PUD entries as present in pud_present()
+      riscv: mm: treat PROT_NONE PUD entries as present in pud_present()
+      mm/debug_vm_pgtable: add pud_protnone_tests()
+
+ arch/arm64/include/asm/pgtable.h             |  8 ++++++++
+ arch/loongarch/include/asm/pgtable.h         |  5 +++++
+ arch/powerpc/include/asm/book3s/64/pgtable.h |  5 +++++
+ arch/riscv/include/asm/pgtable-64.h          |  2 +-
+ arch/riscv/include/asm/pgtable.h             | 10 ++++++++++
+ arch/s390/include/asm/pgtable.h              |  6 ++++++
+ arch/x86/include/asm/pgtable.h               | 15 ++++++++++++++-
+ include/asm-generic/pgtable_uffd.h           |  5 +++++
+ include/linux/pgtable.h                      |  5 +++++
+ include/linux/userfaultfd_k.h                | 12 ++++++++++++
+ mm/debug_vm_pgtable.c                        | 23 +++++++++++++++++++++++
+ mm/gup.c                                     | 15 ++++++++++++++-
+ mm/hmm.c                                     |  2 +-
+ 13 files changed, 109 insertions(+), 4 deletions(-)
+---
+base-commit: e9b6349f5e895c119e05fcb98edcb32bfeef2c53
+change-id: 20261221-patch-fix-mm2-pud-hugetlb-gup-a22039dc9398
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
 
