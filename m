@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874564;
-	b=ZA7v784jRS7jM0OHTmf/+11Nb1E3/T+wsfm5liDPdZbf2++un8BBuOxLthatn33t/Z+A
-	 WLDnJY4byrqRprToHe75+SVIQPE++f0pvYKSnKM+VttTIP7zRJTWtmegFhYKTktPjjzy6
-	 ZIJ6HnDBLsK7pW7nW1swu2JwliB6Wx+Xxt5qbKIoL4u6MILUl33/kZ/jjVE94J9FiF7HV
-	 iudwKJDL4mbOS/+HA/p8JzENu3m55FSplnZqnjLDsyJedF8xncJYviKI9By6DlQbVWzEo
-	 9lzIGG+C9WTBNCsfP3GRElk0zxGYLvehmFGRSFHI5RAueXdmbkrhSOW6JYRr3bHMGog==
+	t=1797874568;
+	b=x7MaXaq7veWhgjb4r38Wwo0SDI4UXy4vHDsbUGgFBKkJa7x9er/+nGOMChh4TiUzsA2p
+	 MHslbHsaoMNM6h+CRz12U3AJurRLdhMasK8OKG/DIiHfv1HiQq4RCh/o/XE7uxRwo6PmY
+	 3KjdbHBw2xOXZjSbUnxjj1xYVjk3yP9VJ6ExzdNhHXjla0Ki+LYh2qRbzDWels4TwO+bg
+	 HZUe/7hn0aukLYNBmNZJRVyJ4vLXRldv0OmxxIKovRoTkAM99FXlW3vr/0KFeEh2JP04A
+	 UlGdXZdXn49ubmWBycOfbwSZax/ZISrOEDLa3Y4F336wDCLKN8sZxBDB6y6LdOpf31Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=eIEd4gEMwV9Abvgx86ThnzkZqAtKqcIGXagIkwKYZIU=;
-	b=czz055pMBOYcQF6spUAtKk5szxG8fobKdj0Zi9q+EBxmSHxEcpoJOZ8AzDhgtCBaEoHd
-	 +kCHXyqIajiqi3THrVLJu4mk5XrlTQEW6ujf0oDAy6s0mkNDSd+sRZrClDu9k1+3Gyo1h
-	 oQcm9qm3oMvTnMf/5oLdqsnmUdgvBQOrB8OEXvQzDVhbbXSNSIYokLCWrRYnGSZKmyxUK
-	 Ru5hGjmpbj+uoSpPkRX+ataQOJPbi2/Y97lIfR9xCFIsgK6u/wuYxGZnbQwRnajqSvFml
-	 uTPjN0XUc2ZxH1j1y/3U5+J8rs8iRWm3hWN/OdeImvVnm8ZjzOllnintkD9+yNOKHgA==
+	bh=JKMi0YjoZsBfKvDnVMWI+but3nQO8+URyA4x+t8Hcqo=;
+	b=VVUBoAkhF95dLI56EfyGbKjZx0/2aS8GaCgu7XvnNdCqNiFL6rpc4RAm3rlpZXfNMCfv
+	 KOWJ6Woy5mabLdIi/KvyWCiRgm5uG7cB5obrqSJKaZ9957XJVkI6z8iH2mng9PaClIyIA
+	 dDpatmJN/F9RdPvNVVqmgNafJLk54Scr/6eqi+Ml2+1xaDUgDTE22nYE8NJzZscvPfY3V
+	 HBhzg3PAUJracb//ENnaoBA6O+Na6zBxTZadJfHRiESF2a0N8roGDzmlTt2SqJFvz7ybP
+	 P4h42NgHJb2CJYdYM8Cx6gXRba8NLIqi68hebFTenT+3S4GkeNPG2W1yzD5caDNO8Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot29I7ZR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMDaSJvm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CFF612BB88;
-	Mon, 21 Dec 2026 17:36:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF68612BB9D;
+	Mon, 21 Dec 2026 17:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot29I7ZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468A71F000DB;
-	Mon, 21 Dec 2026 17:36:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMDaSJvm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4DD1F00AEB;
+	Mon, 21 Dec 2026 17:36:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874564;
-	bh=eIEd4gEMwV9Abvgx86ThnzkZqAtKqcIGXagIkwKYZIU=;
+	s=k20260515; t=1797874568;
+	bh=JKMi0YjoZsBfKvDnVMWI+but3nQO8+URyA4x+t8Hcqo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ot29I7ZR/MOU4ECUoq4BlVsN6/7T6cYfsNPdWNkJkPy4izeSKCy99j6SVBmDNofCL
-	 ppTqZdXRy+3B8Bo5owXqW5CSzeWx16cX1CMr3e/iVj/BmPj+r3eB3shtKTzRcYjftF
-	 LSNSSPfLaCoyAIMV22aDJXzQN+84XuTm5FOHPAgcUhU/lPjdObwzoo+AybpXc+dhzD
-	 L7XcjeAuAuyRIy3rQBslzkViCbGVYBny0TX52l0m5B7ldOKy0P57RqLiaZ7C/ELHmN
-	 6+2uzph/bc8VDkQpR6cIBx+temDtJnDvfRBEkf8UDooI6hrJKCQN/eGp0BeBxU/5rc
-	 Wd7O+bY6bj15A==
+	b=nMDaSJvmKSNHV1b2oYya27xNOPgOyqWYYreIFzs5HhMPfMamgiuidTxGCBuNJT67d
+	 /rvj6/mtKOqX6dX1vy8pC4P6i8KdYhIL3dWjZX+o9ty3AptOMNM/yht6feVXiNmrR1
+	 1hRc4wVL7Xzga+dlgo0rgWIngoChZgollhmc46P6UFBXHnsrjZozjFAq/HESngMC//
+	 sFSP3PUtq0/KTiIDtDVZFHkp7CCatY/+0vrKPJb4Xe/2T/Ok7ndPEM8NQmC8jwMfop
+	 ePAYIUpy8Q7M18MP7CZ5BdrN4BLp0sto1pufeebpnMbk19vvAspCeSogUPONzIOgQV
+	 td4/56gKdy8Ag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: =?UTF-8?q?William=20Alberto=20Jimenez=20Mu=C3=B1oz?= <alberto1192456@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	len.brown@intel.com,
-	pavel@ucw.cz,
-	linux-pm@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] docs: power: supply: fix power_supply_class.rst status, health and time_to
-Date: Mon, 21 Dec 2026 12:00:53 -0500
-Message-ID: <20261221171316.1184659-738-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for ASUS VivoBook X509UA
+Date: Mon, 21 Dec 2026 12:00:55 -0500
+Message-ID: <20261221171316.1184659-740-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,323 +71,285 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: William Alberto Jimenez Muñoz <alberto1192456@gmail.com>
 
-[ Upstream commit 420a1e2763b5df3ed90f92d97cf30fe43822bba8 ]
+[ Upstream commit ca643603dd3408a5d110ada3765b79794b2a394d ]
 
-Correct STATUS/HEALTH references to POWER_SUPPLY_* enums in
-include/linux/power_supply.h instead of the nonexistent battery.h
-macros. Document TIME_TO_{EMPTY,FULL}_{NOW,AVG}, fix the "operatable"
-typo, and note that MODEL_NAME and MANUFACTURER already exist.
+The internal microphone on ASUS VivoBook X509UA (subsystem ID
+0x1043:0x1961) records only silence without a quirk entry. Add
+ALC256_FIXUP_ASUS_MIC_NO_PRESENCE to fix the issue.
 
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Link: https://patch.msgid.link/20260831155339.181487-4-ivanrwcm25@gmail.com
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Verified on the hardware by booting with snd_hda_intel.model=1043:1271,
+which selects the same fixup: the internal microphone then records
+normally.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222320
+Signed-off-by: William Alberto Jimenez Muñoz <alberto1192456@gmail.com>
+Link: https://patch.msgid.link/20261123035053.12487-1-alberto1192456@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the documentation fix to v7.3.6 with one sentence adjusted.**
-The checked-out guide points readers to the wrong header and gives
-incomplete names for four existing battery properties. The upstream
-patch corrects those errors, but introduces two warnings that fail a
-strict Sphinx build. I verified a backport that fixes the markup and
-describes the averaged estimate without promising a fixed averaging
-period. It applies cleanly and builds without warnings. [Tested v7.3.6
-patch](/tmp/power-supply-doc-review.hkSH8yon/power-supply-
-class-v7.3.6.patch)
-
-## Verification
+Backport `ca643603dd340` to the checked-out **Linux v7.3.6** tree. Its
+existing pin-matching rule configures an extra internal microphone on
+the ASUS VivoBook X509UA. The reporter’s codec dump matches that rule,
+and the reporter verified that selecting the proposed fixup restores
+recording. The patch makes that selection automatic for subsystem ID
+`1043:1961`. It applies cleanly. [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222320) · [Codec
+dump](https://bugzilla.kernel.org/attachment.cgi?id=311565)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** A path-limited subject search found upstream commit
-  `420a1e2763b5d`. The subsystem is `docs: power: supply:`, the verb is
-  `fix`, and the stated intent is to correct the power-supply class
-  guide.
-- **1.2 Record:** `git show` found three trailers, in order: `Signed-
-  off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>`, the `Link`
-  below, and `Signed-off-by: Sebastian Reichel
-  <sebastian.reichel@collabora.com>`. There are no `Fixes`, `Reported-
-  by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-  [Commit’s Link trailer](https://patch.msgid.link/20260831155339.181487
-  -4-ivanrwcm25@gmail.com)
-- **1.3 Record:** The body identifies stale enum references, incomplete
-  time-property names, a temperature spelling error, and outdated advice
-  about model and manufacturer properties. It gives no affected version,
-  runtime symptom, or user report.
-- **1.4 Record:** The subject and diff agree that this is an explicit
-  documentation fix. The diff contains no executable changes.
+| Step | Record: |
+|---|---|
+| 1.1 | **ALSA: hda/realtek** · **Add** · Map the ASUS VivoBook X509UA
+to an existing microphone fixup. |
+| 1.2 | The four trailers, in order, are `Link:` [Bugzilla
+222320](https://bugzilla.kernel.org/show_bug.cgi?id=222320), `Signed-
+off-by: William Alberto Jimenez Muñoz <alberto1192456@gmail.com>`,
+`Link:` [original submission](https://patch.msgid.link/20261123035053.12
+487-1-alberto1192456@gmail.com), and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | The author reports silence from the built-in microphone under
+automatic configuration and normal recording after booting with
+`snd_hda_intel.model=1043:1271`. The message gives no kernel version.
+The linked report identifies Ubuntu’s `7.0.0-44-generic`. |
+| 1.4 | The subject says “Add,” but the body documents a functional
+repair with a before-and-after hardware test. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat --patch` found one file, 11
-  insertions, 12 deletions, and no functions changed. [Power-supply
-  class guide](/home/sasha/linux-
-  cve/Documentation/power/power_supply_class.rst:82)
-- **2.2 Record:** The status hunk changes `BATTERY_STATUS_*` to
-  `POWER_SUPPLY_STATUS_*` and names the correct header. The health hunk
-  corrects the header and grammar. The temperature/time hunk fixes both
-  spellings and names the `_NOW` and `_AVG` forms of both estimates. The
-  Q&A hunk deletes the obsolete future-properties list. Unlike the
-  posted patch, the committed diff adds no affirmative sentence about
-  `MODEL_NAME` or `MANUFACTURER`. [Posted
-  patch](https://lkml.iu.edu/2608.3/14876.html)
-- **2.3 Record:** This is a mismatch between the guide and the
-  implemented interface. The local header defines the status and health
-  enums, all four time properties, and both identity properties. The
-  sysfs table contains the corresponding entries. [Enums and
-  properties](/home/sasha/linux-cve/include/linux/power_supply.h:37) ·
-  [Sysfs attributes](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_sysfs.c:219)
-- **2.4 Record:** Docutils parsed the original page without warnings.
-  The candidate produced two unmatched-emphasis warnings at line 211
-  because `*_NOW` and `*_AVG` begin with bare asterisks. A one-page HTML
-  build with the checkout’s Sphinx configuration and `-W` confirmed the
-  regression. Rendering the suffixes as inline literals cleared both
-  warnings.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, **+1/−0** in
+`sound/hda/codecs/realtek/alc269.c`. The change adds a row to
+`alc269_fixup_tbl[]`. No function changes. |
+| 2.2 | Before the change, the reported BIOS pins match the generic ASUS
+ALC256 rule. Afterward, the subsystem-ID lookup selects
+`ALC256_FIXUP_ASUS_MIC_NO_PRESENCE` before the pin matcher runs. This
+happens during codec probe. |
+| 2.3 | **Hardware configuration bug.** The generic fixup marks both
+`0x13` and `0x19` as microphone pins. The hardware dump shows `0x13`
+disconnected and `0x1b` as the fixed internal mic. The proposed fixup
+overrides only `0x19` for the headset mic, leaving the firmware’s `0x1b`
+assignment intact. The working boot log identifies `Internal Mic=0x1b`.
+|
+| 2.4 | The row uses an exact vendor and device match and the same fixup
+value as the tested alias. It changes no shared fixup implementation.
+Regression risk is very low. |
 
-### Phase 3 — Git history and prerequisites
+The relevant local definitions are the [generic ASUS
+fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:5536),
+the [proposed fixup](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:5878), and the [matching BIOS pin
+pattern](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8961).
 
-- **3.1 Record:** `git blame` traced the current lines through the ReST
-  conversion `151f4e2bdc7a0`. Blaming the preceding `.txt` file traced
-  the header references, time headings, and Q&A list to `4a11b59d82836`,
-  first released in v2.6.23. The temperature typo came from
-  `6bb1d272d7c9f`, first released in v3.17. Adjacent release-tag
-  ancestry checks established both boundaries. Both commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
-  header in `4a11b59d82836` confirmed that the enum names, four suffixed
-  time properties, model, and manufacturer already existed when the
-  original guide appeared.
-- **3.3 Record:** The path-limited file log shows that `06b54f2d741b6`
-  cleaned up the guide in 2025 and left the errors in place. The
-  candidate belongs to a series, but its file changes stand alone.
-- **3.4 Record:** The author’s path-limited history includes
-  `2648e3d4ca080` on OCV allocation errors and `c996fa11ce861` on hwmon
-  rollback. `MAINTAINERS` identifies committer Sebastian Reichel as the
-  power-supply maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:21775)
-- **3.5 Record:** The candidate changes no function or data structure.
-  File history, inspection of the sibling patches, and a successful
-  standalone `git apply --check` on v7.3.6 establish that it needs no
-  prerequisite.
+### Phase 3 — Git history
 
-### Phase 4 — Mailing-list investigation
+| Step | Record: |
+|---|---|
+| 3.1 | Blame on the current file reaches the Realtek driver split,
+`aeeb85f26c3bb`. Following the older file traces the generic ASUS pin
+rule to `c1732ede5e80`, first present in mainline v4.12. The replacement
+fixup was introduced by `e1037354a0a7` and is present from v5.1. The
+first failing release for this particular laptop is unverified. |
+| 3.2 | There is no `Fixes:` target. The linked report supplies a
+failing kernel and hardware evidence without identifying a regression
+commit. |
+| 3.3 | The tested X430UN alias was added by `5cfca59604e4`. The
+neighboring X509DAP entry, `3580bc53520c`, uses the same fixup for
+another VivoBook microphone issue. Both commits are ancestors of local
+`HEAD`. |
+| 3.4 | The author’s email returned this submission alone in the
+inspected Realtek directory history through the candidate. `MAINTAINERS`
+lists Takashi Iwai, the committer and final signatory, as a sound
+maintainer. |
+| 3.5 | The quirk table, matching macro, fixup, and chained headset
+handler all exist locally. The candidate can stand alone. |
 
-- **4.1 Record:** `b4 dig -c 420a1e2763b5d` located v1 patch 3/5 through
-  its message ID. `b4 dig -a` and a separate `lei` subject search found
-  only v1. Reichel’s upstream acknowledgment identifies the exact
-  commit. The retrieved thread contains no objection or stable
-  nomination for patch 3. [Submission](https://lore.kernel.org/all/20260
-  831155339.181487-4-ivanrwcm25@gmail.com/) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/10/04/841)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
-  patch went to Reichel, with Rafael J. Wysocki, `linux-pm`, and `linux-
-  kernel` copied. The cover letter reports a power-supply object build
-  and checkpatch run. It reports no documentation build. [Series cover
-  letter](https://lists.openwall.net/linux-kernel/2026/08/31/2785)
-- **4.3 Record:** The commit link leads to the submission. A separate
-  archive search found an October 5 kernel test robot report naming this
-  exact SHA and reporting the same two new warnings at line 211. The
-  report concerns a defect **introduced by the candidate**. No affected-
-  reader count was established for the original documentation errors.
-  [Kernel test robot report](https://lore.kernel.org/oe-kbuild-
-  all/202610050416.L69x2Wpo-lkp@intel.com/)
-- **4.4 Record:** `b4 dig -m` and `lei` retrieved the series. The other
-  patches cover OCV error handling, hwmon rollback, supply-type ABI
-  text, and indentation. The maintainer’s request about deprecated USB
-  types concerned patch 4/5. [Series thread](https://lore.kernel.org/all
-  /20260831155339.181487-1-ivanrwcm25@gmail.com/)
-- **4.5 Record:** Targeted `lei` queries of the stable archive returned
-  no matching discussion. Direct web fetches of lore failed, and `b4`
-  reported search-server errors before resolving the message ID. The
-  retrieved mailboxes verified the submission and robot report.
-  Discussions outside the search results remain unverified.
+### Phase 4 — Mailing list and hardware report
 
-### Phase 5 — Code semantics and reachability
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` returned one
+revision, v1. The thread contains the patch and Iwai’s acceptance reply,
+with no requested changes, objections, or stable nomination. [Submission
+](https://patch.msgid.link/20261123035053.12487-1-
+alberto1192456@gmail.com) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87y0ajdiqy.wl-tiwai@suse.de/)
+|
+| 4.2 | `b4 dig -w` and the message headers show Takashi Iwai as
+addressee, with Jaroslav Kysela, `linux-sound`, and `linux-kernel`
+copied. Iwai replied. |
+| 4.3 | One X509UA owner reported a detected microphone recording
+silence. The attached `alsa-info` confirms codec `10ec:0256`, subsystem
+`1043:1961`, the BIOS pin defaults, and selection of alias `1043:1271`
+on the working boot. The owner reported successful capture. A second
+participant attached an equivalent patch. [Report and
+comments](https://bugzilla.kernel.org/show_bug.cgi?id=222320) ·
+[Diagnostic
+attachment](https://bugzilla.kernel.org/attachment.cgi?id=311565) |
+| 4.4 | The submission is a standalone `[PATCH]`. The second Bugzilla
+patch has the same Git patch ID. No companion change was identified. |
+| 4.5 | Stable-list archive searches for `X509UA` and `1043:1961` both
+returned no matches. |
 
-- **5.1 Record:** No functions are modified or added. Semcode was
-  unavailable, so I checked the diff, header, sysfs table, and drivers
-  directly.
-- **5.2 Record:** There are no callers of changed code. For the
-  interface described, `power_supply_init_attrs()` assigns the sysfs
-  show callback, and `power_supply_attr_is_visible()` checks which
-  properties a supply supports. [Attribute
-  registration](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_sysfs.c:507) · [Visibility
-  check](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_sysfs.c:464)
-- **5.3 Record:** The existing read path runs from
-  `power_supply_show_property()` through
-  `power_supply_format_property()` to `power_supply_get_property()`. The
-  SBS driver maps time estimates to device registers and converts
-  minutes to seconds. [Read path](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_sysfs.c:356) · [SBS time
-  conversion](/home/sasha/linux-cve/drivers/power/supply/sbs-
-  battery.c:757)
-- **5.4 Record:** Userspace can read the supported attributes. The
-  documentation error is encountered when someone consults the guide.
-  Reading a battery property does not execute any changed code.
-- **5.5 Record:** A scoped search located the stale headings in this
-  guide. The guide already defines the `_NOW` and `_AVG` suffixes. The
-  PMU driver illustrates why the new fixed-period wording is too strong:
-  it exports `time_remaining`, which its backend derives from charge and
-  reported amperage without specifying an averaging interval. [Suffix
-  definitions](/home/sasha/linux-
-  cve/Documentation/power/power_supply_class.rst:74) · [PMU
-  property](/home/sasha/linux-
-  cve/drivers/power/supply/pmu_battery.c:116) · [Time
-  calculation](/home/sasha/linux-cve/drivers/macintosh/via-pmu.c:822)
+### Phase 5 — Code semantics
 
-### Phase 6 — Applicability to this checkout
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified object is `alc269_fixup_tbl[]`. |
+| 5.2 | `alc269_probe()` passes the table to `snd_hda_pick_fixup()`. The
+HDA bus invokes this probe through the registered codec operations, and
+the driver’s ID table explicitly includes ALC256. |
+| 5.3 | `snd_hda_pick_fixup()` records the selected fixup ID.
+`snd_hda_pick_pin_fixup()` returns immediately when that ID is set.
+`snd_hda_apply_fixup(..., HDA_FIXUP_ACT_PRE_PROBE)` applies the pin
+override and chained headset handler before `alc269_parse_auto_config()`
+parses the inputs. |
+| 5.4 | The bus builds the capture PCM after codec probe. An application
+with capture-device access encounters the resulting configuration
+through an ordinary ALSA recording. Quirk lookup runs at probe time. |
+| 5.5 | The local table maps both the tested X430UN `1043:1271` and the
+neighboring VivoBook X509DAP `1043:197e` to exactly the proposed fixup.
+|
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`; the Makefile independently gives 7.3.6. Inspection
-  confirmed every affected passage in this checkout. [Local kernel
-  version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** The local document and the upstream parent have the
-  identical blob `6d11f8c594a0b`. Both the upstream diff and the
-  adjusted patch pass `git apply --check`. I applied the adjusted patch
-  to a temporary copy and verified that the result was byte-identical to
-  the page that passed Sphinx `-W`. The checkout was left untouched.
-- **6.3 Record:** The local file history and old text show that no
-  equivalent correction is present. The inspected `origin/master` and
-  `linux-next/master` histories for this file showed no later markup
-  repair.
+Sources are the [probe and lookup order](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458), [pin
+matcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:892),
+[SSID matcher](/home/sasha/linux-
+cve/sound/hda/common/auto_parser.c:962), and [tested
+alias](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7968).
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138e`. The
+tree contains the generic rule matching the reporter’s active BIOS pins
+and lacks an X509UA entry. |
+| 6.2 | `git apply --check --index --verbose` passed against the
+checkout. The hunk matched with a 224-line offset and required no edits.
+Applying it to a temporary copy confirmed that `0x1961` was the sole new
+ASUS ID and selected the tested value. |
+| 6.3 | Searches of local HDA code and path-limited Realtek history
+found no alternate X509UA or `1043:1961` correction. The sibling-model
+entries have different subsystem IDs. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, power-supply class documentation. The
-  guide describes the shared driver and sysfs interface and is included
-  in the power documentation index. [Power documentation
-  index](/home/sasha/linux-cve/Documentation/power/index.rst:19)
-- **7.2 Record:** The latest 20 local commits under
-  `drivers/power/supply/` include active driver fixes. The guide itself
-  changes infrequently, with five entries in its local `.rst` path
-  history.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this change. It targets a specific laptop
+subsystem ID in the ALSA Realtek HDA codec driver, built under
+`CONFIG_SND_HDA_CODEC_ALC269`. |
+| 7.2 | The local Realtek history is active. Its latest 20 entries
+include microphone, speaker, and mute-LED fixes, including November
+changes for other ASUS machines. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers implementing or
-  inspecting power-supply properties. A verified example of the impact
-  is that the guide directs a driver author looking for charging-state
-  constants to the wrong header.
-- **8.2 Record:** Consulting the guide requires no special hardware,
-  privileges, or timing. A documentation build with warnings treated as
-  errors triggers the candidate’s separate markup failure. The frequency
-  of reader confusion is unverified.
-- **8.3 Record:** **LOW severity** for the original defect. It gives
-  readers incorrect interface guidance. For the regression, the strict
-  one-page build exited `0` before the patch and `1` with the candidate.
-- **8.4 Record:** The benefit is accurate names for an existing
-  interface. Runtime regression risk is negligible because only prose
-  changes. The adjusted backport has the same `+11/−12` scope and
-  restored the strict build to exit `0`.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is users of the matching X509UA audio
+hardware. One physical machine is documented. |
+| 8.2 | The reported trigger is ordinary built-in microphone recording
+after automatic codec configuration. A user with audio-capture
+permission can encounter it during normal use. |
+| 8.3 | **MEDIUM overall severity, complete loss of the affected
+function.** The built-in mic is detected and selectable yet delivers
+silence. |
+| 8.4 | **High benefit for affected users, very low regression risk.**
+Automatic setup gains the same pin configuration that restored recording
+on hardware, through a single exact-ID entry. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The case for inclusion is the verified mismatch, exact
-  local applicability, and small correction. The evidence against taking
-  the exact upstream text is the reproduced build regression and the
-  unsupported fixed-period wording. The adjusted sentence resolves both.
-  Testing covered the affected page. A full documentation build and the
-  number of affected readers remain unverified. The initial isolated
-  Sphinx run failed during setup because its temporary path lacked a
-  `Documentation` directory. The reported before-and-after results come
-  from rerunning all variants with that layout corrected.
-- **9.2 Record:** The six criteria below distinguish the upstream
-  candidate from the verified adjustment where their results differ.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** The hardware diagnosis, successful alias test, matching
+local pin rule, existing fixup, and clean application support
+backporting. The evidence is limited to one reporter, and the hardware
+test exercised the equivalent alias. A boot of the patched v7.3.6 kernel
+on that laptop remains unverified.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL** for the upstream text | Two
-new strict-build warnings. The adjusted backport passed the same test. |
-| Fixes a real user-facing bug | **PASS** | The guide names the wrong
-header and incomplete properties. |
-| Fixes a serious operational issue | **FAIL** | The original defect
-affects documentation accuracy. |
-| Small and contained | **PASS** | One `.rst` file, 11 insertions and 12
-deletions. |
-| No new feature or API | **PASS** | The header and sysfs implementation
-already provide the properties. |
-| Applies to this tree | **PASS** | Exact preimage and successful
-application checks on v7.3.6. |
+| 9.2 Record — stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the reporter tested the
+fixup on hardware, and the new entry selects the identical value. |
+| Fixes a real user-visible bug | **PASS** — ordinary internal-
+microphone capture returned silence. |
+| Important issue | **PASS** — loss of built-in recording qualifies
+under the documented hardware-quirk rule. |
+| Small and contained | **PASS** — one table row, +1/−0. |
+| No new feature or API | **PASS** — reuses the existing driver,
+matcher, and fixup. |
+| Applies to this checkout | **PASS** — verified directly against
+v7.3.6. |
 
-- **9.3 Record:** The documentation-correction exception applies.
-  Correcting enum references and property names gives readers a concrete
-  benefit beyond the spelling change.
-- **9.4 Record:** Backport the fix to v7.3.6 using the tested sentence
-  adjustment. It preserves the substantive corrections, introduces no
-  dependency, and keeps the page warning-free.
+**9.3 Record:** The applicable exception is a hardware quirk for an
+existing driver. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
+
+**9.4 Record:** The exact-ID fix restores a documented hardware function
+and needs no prerequisite backport or local adjustment.
+
+### Verification
+
+- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
+  and `git describe`. Located the candidate by path-limited subject
+  search on `origin/master` and read its full message and trailers. The
+  matching project directory had no memory index.
+- **Phase 2.** Inspected `git show --numstat --patch`, the two fixup
+  definitions, the exact-match macro, and the reporter’s initial and
+  driver pin configurations.
+- **Phase 3.** Ran line-limited blame, inspected the driver split and
+  its predecessor path, checked original and sibling commit diffs,
+  compared release-tag source, and verified ancestry. Checked path-
+  limited file and author histories and the sound `MAINTAINERS` entry.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read both messages, the Bugzilla record and comments, and both
+  attachments. Compared patch IDs. Direct web and archive HTML fetches
+  failed for some URLs; `b4`, Bugzilla HTTP endpoints, and lore’s mbox
+  search returned the records and search results described above.
+- **Phase 5.** With no semcode tool available, traced codec binding,
+  SSID and pin matching, chained fixup application, PCM construction,
+  and capture open through the local source. Compared the dump’s three
+  active BIOS pins with the local ASUS ALC256 pin rows and found an
+  exact match for `ALC256_FIXUP_ASUS_MIC`.
+- **Phase 6.** Searched local HDA source and path-limited history by
+  model and SSID. Ran the indexed apply check, then applied the diff to
+  a temporary copy and compared the ASUS entries. The checked-out source
+  stayed clean.
+- **Phase 7.** Inspected the Realtek Kconfig, Makefile, and latest 20
+  subsystem commits.
+- **Phase 8.** Cross-checked the reported symptom and successful
+  workaround against the hardware dump, ALSA capture path, and exact
+  subsystem-ID mask.
+- **Phase 9.** Read the checkout’s stable-kernel rules. **Unverified:**
+  the first failing X509UA release and a hardware boot of patched
+  v7.3.6. No local kernel build or hardware recording test was
+  performed.
 
 **YES**
 
- Documentation/power/power_supply_class.rst | 23 +++++++++++-----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/power/power_supply_class.rst b/Documentation/power/power_supply_class.rst
-index 6d11f8c594a0b..0072b41d4d452 100644
---- a/Documentation/power/power_supply_class.rst
-+++ b/Documentation/power/power_supply_class.rst
-@@ -82,7 +82,8 @@ _NOW
- STATUS
-   this attribute represents operating status (charging, full,
-   discharging (i.e., powering a load), etc.). This corresponds to
--  `BATTERY_STATUS_*` values, as defined in battery.h.
-+  `POWER_SUPPLY_STATUS_*` values, as defined in
-+  include/linux/power_supply.h.
- 
- CHARGE_TYPE
-   batteries can typically charge at different rates.
-@@ -95,8 +96,8 @@ AUTHENTIC
-   to the platform is authentic(1) or non-authentic(0).
- 
- HEALTH
--  represents health of the battery. Values corresponds to
--  POWER_SUPPLY_HEALTH_*, defined in battery.h.
-+  represents health of the battery. Values correspond to
-+  POWER_SUPPLY_HEALTH_*, defined in include/linux/power_supply.h.
- 
- VOLTAGE_OCV
-   open circuit voltage of the battery.
-@@ -202,16 +203,17 @@ TEMP_AMBIENT_ALERT_MIN
- TEMP_AMBIENT_ALERT_MAX
-   maximum ambient temperature alert.
- TEMP_MIN
--  minimum operatable temperature
-+  minimum operable temperature
- TEMP_MAX
--  maximum operatable temperature
-+  maximum operable temperature
- 
--TIME_TO_EMPTY
-+TIME_TO_EMPTY_NOW, TIME_TO_EMPTY_AVG
-   seconds left for battery to be considered empty
--  (i.e., while battery powers a load)
--TIME_TO_FULL
-+  (i.e., while battery powers a load). *_NOW is a
-+  momentary reading; *_AVG is averaged over a fixed period.
-+TIME_TO_FULL_NOW, TIME_TO_FULL_AVG
-   seconds left for battery to be considered full
--  (i.e., while battery is charging)
-+  (i.e., while battery is charging). Same now/avg distinction.
- 
- 
- Battery <-> external power supply interaction
-@@ -253,9 +255,6 @@ A:
-    The attributes available currently are the ones currently provided by the
-    drivers written.
- 
--   Good candidates to add in future: model/part#, cycle_time, manufacturer,
--   etc.
--
- 
- Q:
-    I have some very specific attribute (e.g., battery color). Should I add
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 3e66dbf960a64..1da725f245dd6 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8232,6 +8232,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x18d3, "ASUS UM3504DA", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1043, 0x18f1, "Asus FX505DT", ALC256_FIXUP_ASUS_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x194e, "ASUS UX563FD", ALC294_FIXUP_ASUS_HPE),
++	SND_PCI_QUIRK(0x1043, 0x1961, "ASUS VivoBook X509UA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1970, "ASUS UX550VE", ALC289_FIXUP_ASUS_GA401),
+ 	SND_PCI_QUIRK(0x1043, 0x197e, "ASUS VivoBook X509DAP", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1982, "ASUS B1400CEPE", ALC256_FIXUP_ASUS_HPE),
 -- 
 2.53.0
 
