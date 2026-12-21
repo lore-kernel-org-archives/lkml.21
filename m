@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887802;
-	b=Fp1f20zxCWtEt8jgLIPWm9eTAfmaniY9YLMSyU2BTy09/+tinkx9GnjvI/i0a6saX4tI
-	 QXZilWrym+6VlKs9SNQxFwLr7zgvc6HiscdH3Lxlj+ER2+0N+9pJCJeSV2iAZI294bmDU
-	 xBPirK60UTs6EsG71fCkHuAAWgWIjLDWCV4czJs36dt5aF/DC8iJVr3vYr7k4gUnt1nem
-	 3MlTolFfx7wxzo51dt/Mr5WbfyFfLl+smJ0th4yXM8CurvR04gTFZ0JZaX1mKgU9sky3t
-	 u2FKetkX3XjUsQ/V69XbcTfi46WQVuj8IgerEumrU1wzrTp0D1NrUhmVtYppq404Cqg==
+	t=1797887816;
+	b=cHKdQwdjS4wI7rJfAqY7qX+0YPiO+VtwzUxKELuu90DPUaKWIzo1iQLYXWYS1CAUAzP8
+	 plQE+uJMR0uvma3JjQ9FQ4laBe1UubRpMaYar+mJvjyrKcceB7jpD113z/hV3bCBpxxUD
+	 aA6kjSIwaq9pT4VJ2qK4/NAJvbN+8Lfmzg8LUKSA1Om3raEWGeJNjzDoyczdrzuqlXsaQ
+	 X74oaBhwl5JzuLaxG52Xr6ji1ukmvFEn6GAGNpuF7S/zV7a7Y6fNs8i0TcDXJCcTeXaXt
+	 G+19WfsS8NxbRLMTJGYeRnzegjPPNZPcs29P8O+PJ569y/1AYeltT6SwDe1AmuuA00A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887802;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=NpWuuuE5jnHOck58GEHHYSE1uxvukKmviIWYXP+hPNg=;
-	b=XanhV/N0f+P0QqZNtMWRAlYQPTJbl68UUOltSeDJ9VXpN4vaUr2ga00AiiAGihenvSaI
-	 F8czCDv1VL+YRs54UjXdjHndBB8g+7k41tDfo68YK7sYX4T2ZDWQ2npeU0RT+o0l0kMFl
-	 D6lmNb1FjHjquqBhiY5dG6Mv+pvZ8MOH9NcD6Cab1TF5FhbtYto4M1rBN90CD3uLFsHAS
-	 TwhmiefyN+aNgOLSe7TJt/iRBuaAilAfLtME/B2tYLWxy3fHsY3VneQeKimQG3YMSrpjV
-	 bVA44svQ/+3kKJrk5nR1zfsluJxzkWmX+IjYJaHL8HJYnL1H1AkJsOU2gb4U4qLaAxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887816;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=lHhhzfLsQ2BNelVD5n0lZ9HaAszWE2ppZ1T3iDVms3w=;
+	b=5IS0OJK/9Cf6KvULUIS7Bz1Gg7MPsN9R0s+7C7Op80yl9DChSmrLIXNgs704211zAOTx
+	 ejvZ/x3dIXdEU+5cENUu7Cdu6RUGlbnaJ+lMCnaKv6MjWhcYTd+oXWEAGnTLyTFqeqkfY
+	 VZmF0xXKmAR/751oA5piM3b57Esm5GH0hk4kOvv2cuyvdyGGb80qpBZNycaskr8D1t9BB
+	 FLepw2ZpAAK1+VeTEmb4//OI74j7edDxYdmRHxDfcrcUrIY0IgXxyu+Y45iFt8CX1Ssef
+	 EMhEnxW6tzHT2i5AGI+bfC5XJtVUPYReKcFk0HMbg/o99Xwqc+GEq5r60RYTet5Op3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+ug5tgE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=aXF3mHw1;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08A9606A31A;
-	Mon, 21 Dec 2026 21:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2F3606A330;
+	Mon, 21 Dec 2026 21:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2F3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+ug5tgE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B87541F000D9;
-	Mon, 21 Dec 2026 21:16:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797887801;
-	bh=NpWuuuE5jnHOck58GEHHYSE1uxvukKmviIWYXP+hPNg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=m+ug5tgExROdaXQiA4r9skAeZDJ4btuVEc8+YzFeDwtiOCSKtU2UDChZf9smXGdAq
-	 NeyyE3hpWvfYsKnFGU0FMmBUnulGCzZoSjveX6XcfCP4AdK/Kad14e+1FMgyEbgv6Z
-	 5ih4Lr61qzrJcqj96e6vRtkFUKTc1+35yP2RsyviDHf3Fjc8kKOZJvsCa36VDcDV4n
-	 z2p7QXCl7xSbfNpEpZsHRSDUx5ergZjqLYUNVslsl4LgeWL3wR8xB6aAVyZAeFlHlj
-	 niGRmKbU0eoTAVt+RL+G8keO2jYZVC4ufVnKWzEl4Mz6nl9r/ENJoDy0PRcM6QnCX6
-	 oAoy6Smo9kNww==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACE663808236;
-	Mon, 21 Dec 2026 21:16:41 +0000 (UTC)
-Subject: Re: [GIT PULL] cgroup: Changes for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <886b967c634dbb771827a55f888b5ef1@kernel.org>
-References: <886b967c634dbb771827a55f888b5ef1@kernel.org>
-X-PR-Tracked-List-Id: <cgroups.vger.kernel.org>
-X-PR-Tracked-Message-Id: <886b967c634dbb771827a55f888b5ef1@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.5
-X-PR-Tracked-Commit-Id: 8f376cb673ffc53e79488a83c83e15f3c505b9e9
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: ea6e4a35c4908dc120c020acca80493685e6bfbe
-Message-Id: <179788780030.408610.7973641085427527548.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 21:16:40 +0000
-To: Tejun Heo <tj@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Waiman Long <longman@redhat.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=aXF3mHw1
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F177F111A11;
+	Mon, 21 Dec 2026 22:16:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797887810;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=lHhhzfLsQ2BNelVD5n0lZ9HaAszWE2ppZ1T3iDVms3w=;
+	b=aXF3mHw1KPuJVDQvxRfcb0g9H6+p/E5158qkzNKULz6aT8riZpN/Lr550cSbqitUAenDLD
+	eK+j2tehQiQIYmQy8bSldTe3k+pISRqGbKnWs8lSW7nJczijWch+mg9OM9LeLgVlYbVMd4
+	HbtrP5Or6rpaD9VZkkjwdciAlZ5q/g+j7EjInodeBJC+/x503B4xs8T0RMixtHUC2KpX52
+	mfVfvEqUbUm1hPCypb/9Fs4emedY9SaqO2z49wfQF+GVKylIUp6xIRJIq9kCUfUTgL0GUH
+	kKUU1g+y/YDcW/rQoC6zZ5X5qeIhZ5D64uGGIyvIQyTDdMaxRM9lPvvWU6oKMg==
+Date: Mon, 21 Dec 2026 22:16:47 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
+Message-ID: <aymXP3HhmMNOyIXU@duo.ucw.cz>
+References: <20261221155103.306125005@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +66,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="17i9CGZVRu68nr95"
+Content-Disposition: inline
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-The pull request you sent on Mon, 21 Dec 2026 07:04:42 -1000:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.5
+--17i9CGZVRu68nr95
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/ea6e4a35c4908dc120c020acca80493685e6bfbe
+Hi!
 
-Thank you!
+> This is the start of the stable review cycle for the 6.18.71 release.
+> There are 336 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+CIP testing did not find any problems here:
+
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.18.y
+
+Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
+
+Best regards,
+                                                                Pavel
+
+--17i9CGZVRu68nr95
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaymXPwAKCRAw5/Bqldv6
+8rB0AKCe+slMjI8Tl188tn1tasz41PgBxgCcCh+sj89BUu/+1Vn6Q/fNgVz5UNA=
+=L+Lh
+-----END PGP SIGNATURE-----
+
+--17i9CGZVRu68nr95--
