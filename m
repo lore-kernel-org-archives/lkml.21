@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863983;
-	b=BZaDq6nGaKU60U9W+5POxxz/6FE0Td68fkoT1TNNPgiPLN6r2n3lF69ht3ACwmNu4yQM
-	 B6uQh6jpeS/mCHRe3oavaOIqT2qDilTpDy8U12+Yo5d5TpCGrDxTIZvpcGY2b0orXXERo
-	 cL+DY6tgEEIZrvwmJeS8KckNE6Jt/ziGum0uDFgy1iBYyNyNTPOcAYamTzVhmd+xwi/98
-	 bPfOEo/dzteRazvuvSmAq3/LRv2UALlbfOf+dYEGRP/Uc8ASANdvc0ukPYCcyQRsFzB+S
-	 XWeb8GEeIJKz9kj3o9wU/y62upHnzlgzwX56kpcHvJp7Lls2VLhxvk2i3S+MYGnrH+g==
+	t=1797864013;
+	b=d5Mwgm8uqKvcCtpwI54n8OwzIXGzd4Fm7/dSUM3kVXhncObt5Mt9uOZtos4B8c3ncxVw
+	 5ROsrUqd8DJdjgda9PB0iLACYV19ZqM/SJOgBd80mK1IpL7ZcDvwhYt5RdADKRAdBldYn
+	 X86chMrGsi7YxxjtmH2zRs5qgOLYoJVhSPdqmFA2vnl+9EcYrJDL1451KG314ezNfI9Gh
+	 vU8IotCDIFg6m2vN3rqkciiBOuJAoWWRdzt4GakW/in+abj7E3vWoWSsLSkrnFMMFwVop
+	 +Sf7P8065dK+bA6EapPDr8U8hmb2WvA7aYtjgpPyYqAIzFoRcXwy6vXEF5xIzLZGAfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863983;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=hWWD7g53/JYCcjQm+Qn/rcEI8PJp26OsbPnkJnjw9xI=;
-	b=Ie0dYnTuDQUzuLGs34xFiAmDfNPL5Q21eVabORTJCq7xjGFJ3oNE13sMJ/0We5rH5pU9
-	 5p8HgOj+4vdLxtip+DAo5DRcBpl4NzFSQ9lNiPKcPdKLs/bnsARuW8hBpFcpDy5a4ThAy
-	 0Fd16TMX4oqupqo6l2HzOwVZQ8wEWRyD7V/fnnOF0Z7TSTH1kPc/B0OE8HQWKvNGpsM9g
-	 B35zSt4XYqL5e7+65NbsqETtu8oATgEzssQeR+Vbng8PT1C3DVokgjcoHGclbCvz1Eil+
-	 BZqFx1T7lTLvBchRQ2o/lZL0LQlGfWD2O1xPxqBE6N928OnRqQD6ss2dOTCAIg3cbmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864013;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZiWYebqKT1Ua6XnlmSeM1K5JJJAXfi0mRvpJ0DwAS+o=;
+	b=N1ueOQOdGdM/GhNBiEaPmXhrLRgZTpbpdBmUp1n4J2kKsXuLInIq21CbIeOa1qHknE/t
+	 1QJUfrAjk8IHnTKIdUrhVdFlFnG2zSOwUPyLeLfuYePV7z0gSk8Piw7ql4WD8FhW+8ttl
+	 8ldfzqepicBChMMndfBh5ImjnoWbJyHvDmDNXZn4Tsbyj6irRKYhOGLySiQI9EnEV4y6W
+	 gLBbGt+4+YNAJLcdfYNVbC2xj5n9w3THzeQNtEr6sjmfQqT44pk7CnwwdAt77Yd6ZDD3G
+	 rCLFdT3BUAAPkTPa1CP+/FMoYpYFenzB2vE3AOK7bafFSGuP+lIe+uvWUHi+ieK10cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=blGYdxgG;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3;
+	arc=none smtp.remote-ip=91.218.175.137
+Received: from mta0.migadu.com (out-137.mta0.migadu.com [91.218.175.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87801606A683;
-	Mon, 21 Dec 2026 14:39:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87801606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCAD606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:40:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCAD606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=blGYdxgG
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 481C0415E6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1797863976; bh=hWWD7g53/JYCcjQm+Qn/rcEI8PJp26OsbPnkJnjw9xI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=blGYdxgGgKkMpAvWmIDSF4Z/jOtL0NisY/3+Sgf8gOzhhiZqxZ/HFvrwJ6C7K8V61
-	 iU6WvDrP7Y2Zb5nSV7x4wSA+mG730tLcE6tP5ByCd3FXE0ER+IBZaQLtpp3SEP2/eZ
-	 6pomjHBWRP0Zp+yXMvpuwYe7Ufq2pBDE9jcqvi8JrQkNfj/0ruI2MPkGLaaSA33j3T
-	 8+ZHf2I1SlxUESQx1/bjPpgkrPAuq4J0OycQfL2u8X0cpCD9vRK/JyotfMNlhC7qiQ
-	 7Pw7NqyTp+U6hqQmp4kaRJp44oC2PGvS+KxhVS2bo0sQLg30ph0lymP35Z2lWHmsff
-	 lWxewq7pe95lA==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 481C0415E6;
-	Mon, 21 Dec 2026 14:39:36 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, "Ahmed S. Darwish"
- <darwi@linutronix.de>
-Cc: frederic@kernel.org, john.ogness@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, Zixin Wang <w1355457260@gmail.com>, wagi@monom.org,
- atomlin@atomlin.com, linux-doc@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8] Documentation: real-time: Add runtime tuning guide
-In-Reply-To: <20261221114824.brPnhKYD@linutronix.de>
-References: <20261201092418.804018-1-w1355457260@gmail.com>
- <axbrtasNDcyFrK6G@lx-t490> <aykQx6J7LONT-M67@lx-t490>
- <20261221114824.brPnhKYD@linutronix.de>
-Date: Mon, 21 Dec 2026 07:39:35 -0700
-Message-ID: <874ic6y9y0.fsf@trenco.lwn.net>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VtcDOosQ9dxJxDUgvEjpx9TFnMrn8xCU7eETk14WefI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797864010; v=1; x=1798468810;
+ b=rrbV0gp3pbELhhSGK1TnRCVTuudIyDGsbDCKmiZegAZaEbIt7ppL5IYl+hcxKtQ2uzHllMx/
+ y6Tsu7cuU2pr1N+8cS1PyqJACXs5FYERNpL7rVPNPwQplGFvOSQgAjOUkzdyGn1/f0l7Oqg9Q4d
+ +VLE6iWM1pQsv+6ViYv83hAw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3c76fb4fee0a9709;
+	Mon, 21 Dec 2026 14:40:07 +0000
+X-Mizu-Trace-ID: 3c76fb4fee0a9709
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <82607541-8901-41ec-8d34-f5d0f5e99d80@linux.dev>
+Date: Mon, 21 Dec 2026 22:39:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,20 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] arm64: cputype: Add FUJITSU MONAKA definition
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
+ Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
+Content-Language: en-US
+From: Zenghui Yu <zenghui.yu@linux.dev>
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Sebastian Andrzej Siewior <bigeasy@linutronix.de> writes:
+On 11/27/26 1:36 PM, Tomohiro Misono wrote:
+> Add cpu part definition for FUJITSU-MONAKA.
+> 
+> Acked-by: Mark Rutland <mark.rutland@arm.com>
+> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+> ---
+>  arch/arm64/include/asm/cputype.h | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
+> index 6002d1d5f55f..fff0f460f43f 100644
+> --- a/arch/arm64/include/asm/cputype.h
+> +++ b/arch/arm64/include/asm/cputype.h
+> @@ -139,6 +139,7 @@
+>  #define NVIDIA_CPU_PART_RIGEL		0x011
+>  
+>  #define FUJITSU_CPU_PART_A64FX		0x001
+> +#define FUJITSU_CPU_PART_MONAKA		0x003
+>  
+>  #define HISI_CPU_PART_TSV110		0xD01
+>  #define HISI_CPU_PART_HIP09			0xD02
+> @@ -237,6 +238,7 @@
+>  #define MIDR_NVIDIA_OLYMPUS MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_OLYMPUS)
+>  #define MIDR_NVIDIA_RIGEL MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_RIGEL)
+>  #define MIDR_FUJITSU_A64FX MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_A64FX)
+> +#define MIDR_FUJITSU_MONAKA MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_MONAKA)
+>  #define MIDR_HISI_TSV110 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_TSV110)
+>  #define MIDR_HISI_HIP09 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP09)
+>  #define MIDR_HISI_HIP12 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP12)
 
-> On 2026-12-21 12:43:03 [+0100], Ahmed S. Darwish wrote:
->> For the people at "To:", will this be merged somewhere?
->> 
->> I have some patches I'd like to submit on top.
->
-> There were no complains from Frederic, I would hope that Jonathan will
-> pick it up.
-
-Will do, but after the merge window at this point.
+Acked-by: Zenghui Yu <zenghui.yu@linux.dev>
 
 Thanks,
-
-jon
+Zenghui
