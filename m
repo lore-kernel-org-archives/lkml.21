@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878749;
-	b=NFCSfcAmIHQJ/JW3/T2pFu5QyBkG/+ugYCzh6mFTYSP3/z/NA6paUnWrCW9jww6VbudY
-	 /imuAWvKnk1SLQlQwAFsKq5Dkz+ynqK8ctyRrUa68h9FNLk37CPykT6TDx6VPoJZXm4yk
-	 3+JRftyLADGvFXc0HbduDK37BHghkw7dzgHNijKpgaGZQ0ifvFJwF0xv7zpaXgqsWtIcq
-	 ueeVlDqrt0CwLbMe7IB9kHWWGHmTONX8sxTB95gqfGD+XBlM1Wxoox+RZXlhyTzL1Hek0
-	 sMKduZKhr5YzyUB9eKEANio5zU5VzdCRfbb8Yhn2fYgyvC2yKozvbRRE1p+AekXQH4g==
+	t=1797878778;
+	b=UCfnVFGwDCM1h9z6TZNzgnDmFQNgyvAmCq+x8oMBFEI29RWYXWCfeo6AfG1DY/LiHuKZ
+	 Qqa2EAzGs3n06pwvPICJ2QasOXYbinnD8XV7Wtaw3NNXY7m/X8sq6s7at6I1hVOP8idW+
+	 wouI1LGmz71XGexs+HGkUdUp51S9ElTrO0RFKBYdVsNwRevJHhRmNtk2BK9bBmKQgxbe0
+	 IOYCIofKXuOMii9VoGts0a4tQqk0n5RzkLBgsKkL5V7lVjR1UDCSNW6Tg9YtJa8+A0VEc
+	 oCdW57JRB9rRAcT6oGbNNEwsX8JS0f+9NWoOA8xaPv76EGZrxFDa5RK/r9zEkk7Q+3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878778;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=ntIgygCyMjTzLxrnrwemTmFRBEVKbZVsRq3zBu9ELKw=;
-	b=tnGia585RoT1z46wVsVxlyxSKdQE8/mFhSfy/v9g9BqRndyp3KT1nfVaOo3WKs9nkmcv
-	 CVMq7qUO5ArDUoHn5BmybpvP8iMKJksgep1CxPfk1SnuSTNO4FryjAISYi1r+IcN5Ifax
-	 TcJmgbMQFYX/iJewjzdXrm6F3movi2gmDa0Xj3IYk6IzYO/gH2USKZo4caHV+OGbJ1uWX
-	 R/gDrhb5L83znvvIP+17nqcPGh94ISXrQ+iKK2UuUV2O1L3IpaQHV1ntzkzFig6qqD9SQ
-	 GU3MZejPEgu/B6QSu66RSTIwPmo/YynjCYxTs7Lv6hMehOHgObtqjSzyYm/AarsHgLA==
+	bh=UgNnw20ycZY9swDYdLkdxV9D3V0/UwQc6disCHHKDHM=;
+	b=j1hd/TxUJ2eUwpdVYB/8UzIKCRzi2Vun8OGAh55fK7pOAPl8vJo7sAT51E9SViKPhT4T
+	 Gh2+CYG5g2vWGfGzqCNX28DPF+pZdnS3MDGZfLZHzg+iUzrBe6ptPW8vJbHlghNKsJ+X+
+	 vsyjumMfxeQwR/BVys0uTP2jIl/MxX24J7Ev0nVEoGlE5IVomB7njyjK6TH5K86GXPRdT
+	 oiUeNRUnodDMGWjL+1CSopP3xXiGQJ0gMy4zORrUUwaKrc6LyuliIJSz5HSGL47d/t93b
+	 YV8LfsMfnbPQJWm42y9bomYC1+rifi8lEMxJzWQh+FtiHbHMyYIsoFFhBAx8EowOmyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=XVyB3cuy;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=bx7PU895;
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F6A6073523
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F6A6073523
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E9B606F678
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E9B606F678
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=XVyB3cuy
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=bx7PU895
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797878748; x=1829414748;
+  t=1797878777; x=1829414777;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=ntIgygCyMjTzLxrnrwemTmFRBEVKbZVsRq3zBu9ELKw=;
-  b=XVyB3cuyNCYJ7aG3QuNqmsPSBaKLQbYaks9h7SdtlBpJlNREqywKFSfz
-   E5KP3SQ9Hg3/V2vpdsuJr+8tLwjnWZaO53GL4X4awC50+ahTOVNQmwUqP
-   FpaOirTGMohraalPr+K14UrlHYn62rMHT2l1hElfsvnMqyiP6D2FTAH/H
-   G9jyl9a7ZbfIF7BAlmLqNqS7lebqTgk+b4pPny9tpwUmna1xeWMJ2mk5o
-   Hrc9dJVQBnQ60TvOQAU3orv8pCNEE56Ry3TzpvoEv7sk+NacGKIMcXY6q
-   k3rLicqaWMiAtzMPoztcO+fRbKigi9S/SU0zxQ6lLEYq5uvgZBFFeiSNb
-   g==;
-X-CSE-ConnectionGUID: 6HNNKOGmSTSoe24KS3ikKA==
-X-CSE-MsgGUID: LnfNPT8hS+WF1/CONuxr2A==
+  bh=UgNnw20ycZY9swDYdLkdxV9D3V0/UwQc6disCHHKDHM=;
+  b=bx7PU895HtRnWpxFY8Iw6o8GJWgFewkziVtkvQ1JkINNBK5c7gAT91JB
+   Oz6XxP1hFtEqJL796/PSw/EF+uKJnq+YdkbkTVpFGZKZihYn+5zCtW3Kf
+   7KSL6jVQhTI4fcWUZze5E/rI3FthcozzRSO6ji4b4pGuO3sb6ivKkOO9i
+   l15czRgCshDsB8P4Nzd7ZXZXFD7azTtNxWNnkvcOUWO4DWHPDAQo3ZRuI
+   I1XyR4QcM4G9/xfU3q7myelSnNdMIxRTVAvmKO+hBR56pKd0U1SrEg301
+   wBFTJ+5fwdeAM46jF3TI3ZnEwJ0fKlmeaI1hx8B+58/FvndvRQyun21qB
+   Q==;
+X-CSE-ConnectionGUID: IMdMrrVPQeaoXglJUjBvUg==
+X-CSE-MsgGUID: PZ8bFg14TcG6ZVGnWg4pcw==
 X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37581202"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:45:46 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:12600]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
- id 5e3eb45d-f45f-4d4c-9afb-1dd77f9cc5e6; Mon, 21 Dec 2026 18:45:46 +0000 (UTC)
-X-Farcaster-Flow-ID: 5e3eb45d-f45f-4d4c-9afb-1dd77f9cc5e6
+   d="scan'208";a="37435481"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:46:15 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:10533]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
+ id abd08af3-9c52-4d73-b602-0ac4a1e379fc; Mon, 21 Dec 2026 18:46:15 +0000 (UTC)
+X-Farcaster-Flow-ID: abd08af3-9c52-4d73-b602-0ac4a1e379fc
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 18:45:45 +0000
+ Mon, 21 Dec 2026 18:46:14 +0000
 Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
  (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 21 Dec 2026
- 18:45:41 +0000
+ 18:46:10 +0000
 From: Evangelos Petrongonas <epetron@amazon.de>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>, Thomas Gleixner
 	<tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
@@ -86,10 +86,10 @@ CC: Evangelos Petrongonas <epetron@amazon.de>, Michael Ellerman
 	"Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Mahesh Salgaonkar
 	<mahesh@linux.ibm.com>, David Woodhouse <dwmw@amazon.co.uk>,
 	<linuxppc-dev@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<nh-open-source@amazon.com>
-Subject: [PATCH 2/3] powerpc/powernv: Stop deriving the started CPUs from maxcpus=
-Date: Mon, 21 Dec 2026 18:33:53 +0000
-Message-ID: <20261221183356.3433664-3-epetron@amazon.de>
+	<nh-open-source@amazon.com>, <stable+noautosel@kernel.org>
+Subject: [PATCH 3/3] cpu/hotplug: Count the boot CPU once against maxcpus=
+Date: Mon, 21 Dec 2026 18:33:54 +0000
+Message-ID: <20261221183356.3433664-4-epetron@amazon.de>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261221183356.3433664-1-epetron@amazon.de>
 References: <20261221183356.3433664-1-epetron@amazon.de>
@@ -104,103 +104,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-subcore_init() unsplits the POWER8 cores at boot, which needs every
-thread of a core. It assumes that maxcpus=N started CPUs 0 to N - 1:
-it runs only when N is a multiple of threads_per_core, and
-cpu_update_split_mode() waits for every present CPU below N.
+maxcpus=N limits the kernel to N online CPUs at boot, the boot CPU
+included. cpuhp_bringup_mask() counts each present CPU it visits, so
+the boot CPU is counted only when the walk reaches it. When it is not
+among the first N present CPUs, N + 1 CPUs come up.
 
-The boot CPU can be outside the first N, for example after a kexec,
-and its core is then started only in part. When the boot CPU is
-thread 0 of that core, wait_for_sync_step() waits for siblings that
-were never started. Once the boot CPU is counted against N, CPU N - 1
-also stays down and cpu_update_split_mode() waits for it. Either way
-the boot hangs.
+The SMT-aware parallel path also subtracts num_online_cpus() after the
+primary threads, which counts the boot CPU even when it is a secondary
+thread. The remaining count can then underflow, and every secondary
+thread comes up. The secondary walk can also count the boot CPU again,
+and one CPU too few comes up.
 
-Use cpu_start in the paca, which is set when a CPU is started and
-never cleared on powernv. Unsplit and create subcores_per_core only
-when each core was started in full or not at all, and wait only for
-started CPUs.
+On powerpc a kexec can start the next kernel on a CPU outside the
+first N. On x86 the next kernel can boot on a secondary thread, for
+example when /sys/kernel/reboot/cpu selects one.
 
-Fixes: e2186023f2d8 ("powerpc/powernv: Add support for POWER8 split core on powernv")
+Count the boot CPU once, in bringup_nonboot_cpus(), and skip online
+CPUs in cpuhp_bringup_mask(). In the SMT-aware path, subtract only the
+CPUs that came up.
+
+Fixes: 18415f33e2ac ("cpu/hotplug: Allow "parallel" bringup up to CPUHP_BP_KICK_AP_STATE")
+Fixes: 06c6796e0304 ("cpu/hotplug: Fix off by one in cpuhp_bringup_mask()")
+Cc: <stable+noautosel@kernel.org> # needs patches 1 and 2 of this series
 Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
 ---
-Tested in QEMU powernv8 with 2 cores of 8 threads and maxcpus=8.
-"No patch" is v7.4-rc6 plus the commit that patch 1 applies on top of.
+This patch needs patches 1 and 2, see the cover letter. With it,
+Will's "cpu/hotplug: Avoid trying to bring up CPUs that are already
+online" from his arm64 parallel bringup series is no longer needed:
+https://lore.kernel.org/all/20261009100738.31288-3-will@kernel.org/
 
-  kexec from CPU 0, next kernel boots on CPU 8, thread 0 of its core
-    no patch:            9 CPUs come up, hangs in subcore_init()
-    patches 1 and 3:     8 CPUs come up, hangs in subcore_init()
-    patches 1 and 2:     CPUs 0-8 online, no subcores_per_core
-    patches 1, 2 and 3:  CPUs 0-6,8 online, no subcores_per_core
+Tested in QEMU. CPUs online after boot, before -> after:
 
-  kexec from CPU 1, next kernel boots on CPU 9
-    no patch:            CPUs 0-7,9 online, subcores_per_core=1
-    patches 1 and 3:     8 CPUs come up, hangs in subcore_init()
-    patches 1, 2 and 3:  CPUs 0-6,9 online, no subcores_per_core
+x86_64 KVM guest, 8 CPUs (4 cores of 2 threads), kexec from CPU 1
+(/sys/kernel/reboot/cpu set to 1). The next kernel boots on that
+secondary thread and sees 7 CPUs.
 
-  kexec from CPU 8, next kernel boots on CPU 0
-    no patch:            CPUs 0-7 online, subcores_per_core=1
-    patches 1, 2 and 3:  CPUs 0-7 online, subcores_per_core=1
+  maxcpus=1    5 -> 1
+  maxcpus=2    6 -> 2
+  maxcpus=3    7 -> 3
+  maxcpus=5    4 -> 5
 
-Cold boots ran with no patch and with patches 1, 2 and 3. They give the
-results of the first case when skiboot starts Linux on the second core,
-and those of the last case when it starts it on the first core. 4 cores
-of 2 threads with maxcpus=2 give the same pattern. Without maxcpus=,
-patches 1, 2 and 3 bring up all 16 CPUs and subcores_per_core is 1.
+pseries guest, 4 CPUs, kexec from CPU 0. The next kernel boots on
+logical CPU 3.
+
+  maxcpus=1    2 -> 1
+  maxcpus=2    3 -> 2
 
 An AI coding assistant helped with the development and testing of this
 patch, under my supervision.
 
- arch/powerpc/platforms/powernv/subcore.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ kernel/cpu.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/arch/powerpc/platforms/powernv/subcore.c b/arch/powerpc/platforms/powernv/subcore.c
-index f7668ef1ac1f..0210a1fe297a 100644
---- a/arch/powerpc/platforms/powernv/subcore.c
-+++ b/arch/powerpc/platforms/powernv/subcore.c
-@@ -315,8 +315,8 @@ static int cpu_update_split_mode(void *data)
- 	if (this_cpu_ptr(&split_state)->master) {
- 		/* Wait for all cpus to finish before we touch subcores_per_core */
- 		for_each_present_cpu(cpu) {
--			if (cpu >= setup_max_cpus)
--				break;
-+			if (!paca_ptrs[cpu]->cpu_start)
-+				continue;
- 
- 			while(per_cpu(split_state, cpu).step < SYNC_STEP_FINISHED)
- 				barrier();
-@@ -420,7 +420,7 @@ static int subcore_init(void)
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 376d297a6292..a36c28b49d07 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -1766,7 +1766,8 @@ static void __init cpuhp_bringup_mask(const struct cpumask *mask, unsigned int n
  {
- 	struct device *dev_root;
- 	unsigned pvr_ver;
--	int rc = 0;
-+	int cpu, rc = 0;
+ 	unsigned int cpu;
  
- 	pvr_ver = PVR_VER(mfspr(SPRN_PVR));
+-	for_each_cpu(cpu, mask) {
++	/* Skip the boot CPU, the only CPU in @mask that can be online */
++	for_each_cpu_andnot(cpu, mask, cpu_online_mask) {
+ 		struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
  
-@@ -431,11 +431,15 @@ static int subcore_init(void)
- 		return 0;
+ 		if (cpu_up(cpu, target) && can_rollback_cpu(st)) {
+@@ -1831,6 +1832,7 @@ bool __weak arch_cpuhp_init_parallel_bringup(void)
+ static bool __init cpuhp_bringup_cpus_parallel(unsigned int ncpus)
+ {
+ 	const struct cpumask *mask = cpu_present_mask;
++	unsigned int online = num_online_cpus();
  
- 	/*
--	 * We need all threads in a core to be present to split/unsplit so
--         * continue only if max_cpus are aligned to threads_per_core.
-+	 * We need all threads in a core to be started to split/unsplit so
-+	 * continue only if each core was started in full or not at all.
-+	 * cpu_start is set when a CPU is started and never cleared.
- 	 */
--	if (setup_max_cpus % threads_per_core)
--		return 0;
-+	for_each_present_cpu(cpu) {
-+		if (paca_ptrs[cpu]->cpu_start !=
-+		    paca_ptrs[cpu_first_thread_sibling(cpu)]->cpu_start)
-+			return 0;
-+	}
+ 	if (__cpuhp_parallel_bringup)
+ 		__cpuhp_parallel_bringup = arch_cpuhp_init_parallel_bringup();
+@@ -1849,8 +1851,8 @@ static bool __init cpuhp_bringup_cpus_parallel(unsigned int ncpus)
+ 		cpumask_and(&tmp_mask, mask, pmask);
+ 		cpuhp_bringup_mask(&tmp_mask, ncpus, CPUHP_BP_KICK_AP);
+ 		cpuhp_bringup_mask(&tmp_mask, ncpus, CPUHP_ONLINE);
+-		/* Account for the online CPUs */
+-		ncpus -= num_online_cpus();
++		/* Account for the CPUs that came up */
++		ncpus -= num_online_cpus() - online;
+ 		if (!ncpus)
+ 			return true;
+ 		/* Create the mask for secondary CPUs */
+@@ -1869,8 +1871,10 @@ static inline bool cpuhp_bringup_cpus_parallel(unsigned int ncpus) { return fals
  
- 	BUG_ON(!alloc_cpumask_var(&cpu_offline_mask, GFP_KERNEL));
+ void __init bringup_nonboot_cpus(unsigned int max_cpus)
+ {
+-	if (!max_cpus)
++	/* The boot CPU is the only online CPU and counts against max_cpus */
++	if (max_cpus <= 1)
+ 		return;
++	max_cpus--;
  
+ 	/* Try parallel bringup optimization if enabled */
+ 	if (cpuhp_bringup_cpus_parallel(max_cpus))
 -- 
 2.50.1
 
