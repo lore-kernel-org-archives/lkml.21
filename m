@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875365;
-	b=aqCIHI6eq/rvB6Gb3+aVsXtEPpsz4DqKPqJ3EuUq5RmP99m1T9OzMaHzAWv4ZcfZbIys
-	 VlpDLhnufycTn+K33XU+DJD6u+yja2aDdVchbcMmvuJrAyiQO4xhR/mQqPltcOjb0Vz9p
-	 mKJ4riOH6ePzgfIHh0p3jQP68O1P/75MaBEj5Sl8tsaRa9aZs9W9WK4y4qUmIn+3AWq59
-	 qWr73BJab3Xgr/QlRzkFX1qqhO97PwyK0PvFls0VvnW229l5UUuWQNm6WH0qO9nnTMllO
-	 ejk8JZTE7zztKBbK+kZWS2870jOGIfPNZkm0CN/XFmMu/LejDRlN+AmFN5mDCi5bICg==
+	t=1797875372;
+	b=te54EvgT+Mb/nqgH/pvbDZ04sAoFeRdWOKMEyLBo6c1txHZy5U5xzOCu/R4MAYD6Aw7t
+	 rLFSqPTrKWzqLwHRLag8WAbTUfyVsfoxxN2ngRRoYZLyNZVzf1cMjrZrG/1RBD4WSocpH
+	 FP4qQK084BN8bjY5+QAv/hyqlLJlK1Lt3150k4d4BfT36erv4m4ZjZ1tV7SSj6svdOMqk
+	 Nn/4K8pxryVv9BzgVp6HOZuSCzpslbNKeDSxs3VBBjHUBRxhs2wJVC4CNcbsmH1RHwxNA
+	 AbHeMjiaRzMqL7y8RrWNyp09EFBJkswc3f97Av42yDeEBGTJHihLXBB1yVSttMT+GYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=FtskRIWTBTH8pq6RKZnF9ESAu39M1lIg7rwq0nnYA1Y=;
-	b=v4TBchYqJvtXwx/crtc3fg4ndCnxgSJ55CReRsfj8PuB8cRL02H70+QdYKxqTuQDwBRr
-	 wK4UgKRMg2wd2rl4i3wRmTC7arrQ6Z8Yp72hLxagJiKg8gOnJVBfxT0hQXfEne/dpO4KE
-	 vAzIDzqrPdxQzEWf52uPzf1U5L1HaTGCu8MmG/q2QCn3x2V/Oxr79EMNUtj73RRaRheDW
-	 9VjenED1jxekxl5/G6T3kAyhkMGZoKe0ZkfqytRfeBuBKBsUck2vOTnfUNke8cW59MDqs
-	 ZAwLdc/w7L0DzDlBihcMrLnp2XBBtgcw0WLJNwkmjiwxicwLWgryv03rqkSR1BrvrDQ==
+	bh=r+D1qlnfdb6jG26BijPWm3cuhXUXsye8NsauH9uNT7I=;
+	b=onFSkJElK/3rMQlR33lLjVCHmJ9YpLRkqJwlt4FQj9hCfS2fxxrtM+3lX3CWBssCSUdj
+	 apJspgLKMam7gTD2VrPaWxW+QeptXdf7OjtTCWJpDAktwZ9imIAuFzdkgxfs2Kl1NYbXd
+	 3H3D/R9q1tHP/WackxgRzm3aXgH64+mlv/U7t0/QGib14RcizPjJYYismYePl1SKSYYSV
+	 R3ErgVpieSJjKlJE+uy1QMMYpHWqjE+EL35MmEIkiG69sfqF4RhUt0SlTV8k/AlcbH3FW
+	 wir+1e/s211KESHswrjaI/dPDA4OezS5jDy09dV1CZUvsY1qgAQRK2mTk2DUHcGbocQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow2H6FzU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCfFpEa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921856075AE6;
-	Mon, 21 Dec 2026 17:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F05608DAA3;
+	Mon, 21 Dec 2026 17:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow2H6FzU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6911F000DB;
-	Mon, 21 Dec 2026 17:49:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCfFpEa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CF71F00AEB;
+	Mon, 21 Dec 2026 17:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875365;
-	bh=FtskRIWTBTH8pq6RKZnF9ESAu39M1lIg7rwq0nnYA1Y=;
+	s=k20260515; t=1797875372;
+	bh=r+D1qlnfdb6jG26BijPWm3cuhXUXsye8NsauH9uNT7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ow2H6FzUTj5g5iIzYCDfemy+nxKnNAV3yPkUvCHoIUzCMu2qtlBWLbBRWSHOlBckJ
-	 FW8B1T/FZ1BM3boUGuAsT3DdtWbsjf6bV/1VfIypbDul5uNhwd+o+ZYpqDOAUvnpqL
-	 xodbwrfxN4hL7Ty2yBScMkegH9E2NkeK7MqdJEsG3ZQDet4J9dfxcXJCpcw6+r/9rj
-	 9tQ44z6pGd0S/RK3K8OvCTi9szWKZ9vru2X0CeqgEKa6XfVSIUmfP1XAKCxKnJ7xZd
-	 Rp5mMyGgMcggbB8GbD/gf9AbKzABbOzbeUVTeRxLFHyyz/+bhnSiNDgv9RgmnhlZca
-	 ehRAsOL1/o8PQ==
+	b=HRCfFpEahnu5MOP3qgclGaZusxZBPI5gjq8d+hFbZ1R/xmy54t+pICQ3f4DYxfb7i
+	 JrKHDEWh5FzvFWjmP1+fKorVxPpDShTy9aE0m6lB9OH0r6j6/ViVuScBUANkAjcEVn
+	 Sk1P1qg9AOFij7pgqVgCrCiW5T1dn79rLfUiILwuMp9uoSnnDHyt4+MhfVZETe+OEV
+	 Le9MGyg0hcdvVP59Fe1MK3ONrFm33MjZONixzgcBr5/4qqiYfOSIrSQGkpsa5QEm7L
+	 xUN1X3zXTElSak8PukeHSyyBNVXcA1rsI6Blo7whKzSxsM/aimoSOb9NYa2c7jqE/+
+	 nHTlMEnCcYJig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wei Deng <wei.deng@oss.qualcomm.com>,
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	kishon@kernel.org,
+	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] power: sequencing: pwrseq-pcie-m2: Support PCIe switch topologies
-Date: Mon, 21 Dec 2026 12:08:16 -0500
-Message-ID: <20261221171316.1184659-1181-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] phy: core: Add missing kerneldoc colon in two locations
+Date: Mon, 21 Dec 2026 12:08:20 -0500
+Message-ID: <20261221171316.1184659-1185-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,362 +72,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wei Deng <wei.deng@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-[ Upstream commit 935ecc5c86c5ae2693b2fbff83fc1bd086a9c915 ]
+[ Upstream commit fcce260fa4ba624dced020789d0a9a0cc1670062 ]
 
-The PCI parent OF node check in pwrseq_pcie_m2_notify() and
-pwrseq_pcie_m2_create_serdev() only looks at the immediate parent of the
-PCI endpoint device. This fails when a PCIe switch inserts one or more
-intermediate bridges between the root port and the endpoint.
+Correct missing colon after Return in kernel doc.
 
-For example, on lemans-evk with IFP Mezzanine board, the Toshiba TC9562
-PCIe switch creates two bridge devices (upstream and downstream ports)
-without OF nodes, so the WCN6855 BT device appears at depth 3 and its
-immediate parent has of_node=NULL.
-
-Add a helper pwrseq_pcie_m2_pci_parent_matches() that walks the PCI
-parent chain upward until it finds a device whose OF node matches the
-expected connector port node, or reaches a non-PCI device. Replace both
-single-level checks with this helper to handle arbitrary PCIe switch
-depths.
-
-Signed-off-by: Wei Deng <wei.deng@oss.qualcomm.com>
+Suggested-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260907122129.1577279-1-wei.deng@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20260918-b4-linux-next-25-03-13-dtsi-x1e80100-camss-v20-4-dc244e124e71@linaro.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `935ecc5c86c5` to the checked-out Linux v7.3.6 tree.** The
-driver already supports WCN6855 Bluetooth, and the local Lemans EVK
-device tree already connects the M.2 slot to a PCIe root port and a
-UART. With a switch between the root port and the card, both discovery
-paths skip the card before creating its Bluetooth serial device. The
-patch applies cleanly, the patched arm64 driver compiles, and the exact
-matching helper passed eight topology tests. Physical-board operation
-remains unverified.
+Backport `d1e85ed92b55` to the checked-out **Linux v7.3.6** tree. Its
+kernel-doc parser currently files three PHY return-value descriptions
+under **Description** and warns that each function lacks return
+documentation. I applied the candidate to a copy of the local source and
+verified that all three descriptions move under **Return** and all three
+warnings disappear. The patch applies cleanly and changes only comments.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `power: sequencing: pwrseq-pcie-m2`.
-  The verb is “Support.” The stated intent is to recognize an M.2 card
-  behind intermediate PCIe bridges.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Wei Deng
-  <wei.deng@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, the original submission
-  link, and `Signed-off-by: Bartosz Golaszewski
-  <bartosz.golaszewski@oss.qualcomm.com>`. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-  [Original submission](https://patch.msgid.link/20260907122129.1577279-
-  1-wei.deng@oss.qualcomm.com)
-- **1.3 Record:** Wei Deng describes a Lemans EVK with an IFP Mezzanine
-  and WCN6855. Two switch ports intervene between the card and root
-  port. The reported immediate parent has no OF node, so it cannot match
-  the connector’s root-port node. The message gives no affected kernel
-  version or crash trace. [Author’s hardware report](https://lkml.indian
-  a.edu/hypermail/linux/kernel/2609.0/15736.html)
-- **1.4 Record:** Despite the subject’s wording, this fixes an existing
-  function. v7.3.6 already identifies WCN6855 UART variants by PCI
-  subsystem ID and maps them to `qcom,wcn6855-bt`. The faulty topology
-  check prevents the driver from reaching that table. [Local device
-  table](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:187)
+- **1.1 Record:** The subsystem is `phy: core`, the verb is “Add,” and
+  the intent is to supply missing kernel-doc colons. The subject says
+  two locations. The diff changes three.
+- **1.2 Record:** The complete trailers are `Suggested-by` Manivannan
+  Sadhasivam `<manivannan.sadhasivam@oss.qualcomm.com>`, `Signed-off-by`
+  Bryan O'Donoghue `<bryan.odonoghue@linaro.org>`, `Reviewed-by`
+  Manivannan Sadhasivam `<manivannan.sadhasivam@oss.qualcomm.com>`,
+  `Reviewed-by` Neil Armstrong `<neil.armstrong@linaro.org>`, `Link` to
+  the original submission, and `Signed-off-by` Vinod Koul
+  `<vkoul@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, or `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20260918-b4-linux-
+  next-25-03-13-dtsi-x1e80100-camss-v20-4-dc244e124e71@linaro.org)
+- **1.3 Record:** The body identifies the missing colon. It gives no
+  affected version, diagnostic, crash, or reproduction procedure. The
+  rendering and warning results above come from testing this checkout.
+- **1.4 Record:** This is an explicit documentation fix. Inspection of
+  every changed line found no hidden change to PHY lookup, locking, or
+  reference counting.
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-- **2.1 Record:** One file changes, `drivers/power/sequencing/pwrseq-
-  pcie-m2.c`, with **17 insertions and 2 deletions**. The patch adds
-  `pwrseq_pcie_m2_pci_parent_matches()` and changes one condition each
-  in `pwrseq_pcie_m2_notify()` and `pwrseq_pcie_m2_create_serdev()`.
-  [Upstream commit](https://kernel.googlesource.com/pub/scm/linux/kernel
-  /git/next/linux-next/+/935ecc5c86c5ae2693b2fbff83fc1bd086a9c915)
-- **2.2 Record:** The helper starts at the immediate parent, compares
-  its OF node, and advances while the current device is PCI. It checks
-  the first non-PCI ancestor once and goes no farther. The notifier uses
-  this predicate before add/remove handling. The probe-time scan uses it
-  before the PCI ID check for already-enumerated devices. Both callers
-  guard against a missing target node.
-- **2.3 Record:** This is a device-association logic bug. The old test
-  requires the connector’s root port to be the *immediate* parent. An
-  intervening bridge defeats that test whether its OF node is absent or
-  simply different. Walking the parent chain finds the root port in
-  either case.
-- **2.4 Record:** The fix is surgical. Direct attachment still matches
-  on the first comparison. The principal regression consideration is
-  that every qualifying card beneath the same graph-linked root port can
-  pass the topology check. The existing PCI ID filter and occupied-UART-
-  controller check still constrain creation. I found no reported
-  misassociation in the review thread. [Controller
-  check](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:275)
+- **2.1 Record:** One file, `drivers/phy/phy-core.c`, changes by
+  `+3/−3`. Each replacement inserts one colon in a kernel-doc comment.
+  No function body changes.
+- **2.2 Record:** Hunk 1 marks the phandle lookup result for
+  `_of_phy_get()`. Hunk 2 marks the return and release information for
+  `of_phy_get()`. Hunk 3 does the same for `phy_get()`. In each case the
+  local parser moves the existing paragraph from **Description** to
+  **Return**. [First comment](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:614) · [Second comment](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:668) · [Third comment](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:784)
+- **2.3 Record:** The defect is machine-readable markup. The local
+  kernel-doc guide accepts both `Return` and `Returns` as section names.
+  The colon makes the parser recognize the heading. [Kernel-doc return-
+  value syntax](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
+  doc.rst:145)
+- **2.4 Record:** The change is minimal and its intended effect is
+  directly tested. It preserves the return descriptions, function
+  signatures, and executable code.
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `3f736aecbdc8` as the origin of the
-  notifier comparison, first present in v7.1-rc1, and `c4be520907a4` as
-  the origin of the probe-scan comparison, first present in v7.2-rc1.
+- **3.1 Record:** Blame and the introducing diffs trace the
+  `_of_phy_get()` and `phy_get()` wording to `ff764963479a1` in v3.13.
+  The former was originally named `of_phy_get()`. The comment for
+  today’s exported `of_phy_get()` came with `0b3f3b2c777a2` in v3.15.
   Both commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  both blame-identified commits confirms that the first introduced
-  Bluetooth serdev creation after PCI enumeration and the second added
-  the scan for devices present before probe.
-- **3.3 Record:** Local file history includes `2abcfdd91e6a`, which
-  added WCN6855 support, and `a39ac4651e3b`, which narrowed matching to
-  UART variants. Subsequent ID and regulator changes leave both
-  immediate-parent comparisons intact.
-- **3.4 Record:** Wei Deng authored both WCN6855 changes and the Lemans
-  connector description, `a6d4bb0a6ace`. The local `MAINTAINERS` file
-  names reviewer Manivannan Sadhasivam as the M.2 driver maintainer and
-  Bartosz Golaszewski as the power-sequencing maintainer. [Maintainer
-  entries](/home/sasha/linux-cve/MAINTAINERS:21748)
-- **3.5 Record:** No prerequisite backport was identified. Both callers,
-  the graph lookup, the PCI ID filter, and `dev_is_pci()` exist locally.
-  The patch introduces only a file-local helper.
+- **3.2 Record:** There is no `Fixes` target. The origins above were
+  verified independently.
+- **3.3 Record:** Local history includes `8a9f16b5237eb`, a race fix in
+  the lookup path, and `4c75fe2a5ec40`, which corrected the release-
+  function name in the `of_phy_get()` comment. Both left the missing
+  colon in place.
+- **3.4 Record:** Bryan O'Donoghue is a PHY contributor. His path-scoped
+  history includes the lookup race fix and two Qualcomm USB PHY
+  dependency fixes. `MAINTAINERS` lists Vinod Koul as generic PHY
+  maintainer and both patch reviewers as designated reviewers. [Generic
+  PHY maintainers](/home/sasha/linux-cve/MAINTAINERS:10996)
+- **3.5 Record:** Two new lookup helpers precede the candidate in
+  upstream file history. Neither is a prerequisite. The candidate
+  applies and produces the intended result against local `HEAD` by
+  itself.
 
-### Phase 4 — Mailing lists
+## Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1, submitted September 7, 2026. The four-message thread
-  contains the submission, an automated review, Manivannan’s review, and
-  Bartosz’s upstream acceptance. Manivannan mentioned a possible generic
-  iterator but endorsed the patch as written. The thread contains no NAK
-  or stable nomination. [Review](https://lists.openwall.net/linux-
-  kernel/2026/09/09/1191) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/09/09/1510)
-- **4.2 Record:** `b4 dig -w` confirmed both maintainers received the
-  submission, along with `linux-pci`, `linux-pm`, and `linux-kernel`.
-  [Original thread](https://lore.kernel.org/all/20260907122129.1577279-
-  1-wei.deng@oss.qualcomm.com/)
-- **4.3 Record:** The submission itself is the hardware report. A
-  targeted archive search returned that report. It documents one board
-  configuration. An independent affected-user count and a post-fix
-  hardware test are unverified.
-- **4.4 Record:** `b4 dig -a` returned a standalone submission, and the
-  upstream maintainer identified it as `[1/1]`. There is no companion
-  patch in the series.
-- **4.5 Record:** Stable-archive searches by subject and by `TC9562
-  WCN6855 serdev` returned no matches. I found no stable-specific
-  objection or nomination in those searches.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to v20, patch 4 of
+  6. The cover letter says v20 added this separate correction after
+  Manivannan flagged the markup. Neil and Manivannan reviewed it. The
+  automated review flagged the subject’s two-versus-three count. I found
+  no objection to the edits, stable nomination, or later revision of
+  this patch in the retrieved results. [Cover
+  letter](https://lore.kernel.org/r/20260918-b4-linux-
+  next-25-03-13-dtsi-x1e80100-camss-v20-0-dc244e124e71@linaro.org) ·
+  [Count discrepancy](https://lore.kernel.org/r/20260918140801.A5C1D1F00
+  0FF@smtp.kernel.org)
+- **4.2 Record:** `b4 dig -w` confirms that Vinod Koul, both designated
+  reviewers, and `linux-phy` received the submission. The thread
+  contains both reviewers’ endorsements. [Neil’s review](https://lore.ke
+  rnel.org/r/e93ea498-d71a-4b1d-8064-42cc465afe57@linaro.org) ·
+  [Manivannan’s review](https://lore.kernel.org/r/qjmvybdgxf7vpxhiqogzgw
+  gaiz3klheil33lxohgrlbjaexm74@wvjxm6clvmfe)
+- **4.3 Record:** The commit link leads to the patch submission. It
+  contains no separate end-user bug report or affected-user count.
+- **4.4 Record:** Patch 1 addressed a race, patches 2–3 added PHY lookup
+  helpers, and patches 5–6 changed Qualcomm CAMSS. The cover letter
+  names a series-level dependency. The clean standalone application and
+  parser test establish that patch 4 needs none of those changes.
+  [Series cover letter](https://lore.kernel.org/r/20260918-b4-linux-
+  next-25-03-13-dtsi-x1e80100-camss-v20-0-dc244e124e71@linaro.org)
+- **4.5 Record:** Targeted stable-archive searches by subject terms and
+  commit ID found no relevant discussion. This result carries no weight
+  in the verdict.
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics
 
-- **5.1 Record:** The affected functions are the new parent matcher, the
-  PCI bus notifier, and the existing-device serdev scan.
-- **5.2 Record:** `pwrseq_pcie_m2_probe()` calls the scan and then
-  registers the PCI notifier. The driver core delivers device-add and
-  device-removed events through a blocking notifier chain. Both entry
-  points therefore handle device lifecycle events.
-  [Probe](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:552) · [Bus notifier](/home/sasha/linux-
-  cve/drivers/base/bus.c:1093)
-- **5.3 Record:** On a matching addition,
-  `pwrseq_pcie_m2_create_serdev_one()` finds the UART controller,
-  creates a Bluetooth OF node, and calls `serdev_device_add()`. On
-  removal the notifier calls `pwrseq_pcie_m2_remove_serdev()`. The
-  Qualcomm Bluetooth driver has a matching `qcom,wcn6855-bt` entry.
-  [Serdev creation](/home/sasha/linux-
-  cve/drivers/power/sequencing/pwrseq-pcie-m2.c:267) · [Bluetooth
-  driver](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2792)
-- **5.4 Record:** PCI setup assigns the endpoint’s device parent to its
-  bus bridge. Thus ordinary enumeration on the switched topology reaches
-  the faulty comparison without a userspace action. A user sees the
-  consequence when the expected Bluetooth device fails to appear. [PCI
-  parent assignment](/home/sasha/linux-cve/drivers/pci/probe.c:2036)
-- **5.5 Record:** Searching `drivers/power/sequencing/` found exactly
-  the two immediate-parent OF comparisons addressed by the patch. The
-  separate `pwrseq_pcie_m2_match()` compares a power-sequencing consumer
-  with a graph peer and serves a different purpose. [Consumer
-  matching](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:167)
+- **5.1 Record:** The documented functions are `_of_phy_get()`,
+  `of_phy_get()`, and `phy_get()`. All executable statements are
+  identical across the patch.
+- **5.2 Record:** Direct C callers of `_of_phy_get()` are
+  `of_phy_get()`, `phy_get()`, and `devm_of_phy_get_by_index()`. Callers
+  of `of_phy_get()` are `devm_of_phy_get()`, `dpaa2_mac_connect()`, and
+  `ocelot_port_configure_serdes()`. Callers of `phy_get()` are
+  `devm_phy_get()` and the Renesas R-Car Gen 2 and RZ/A2 USB hardware-
+  init functions.
+- **5.3 Record:** `_of_phy_get()` parses the phandle, looks up the
+  provider, and invokes `of_xlate`. The public getters acquire module
+  and device references. `phy_get()` also handles lookup by name and
+  calls `device_link_add()`. The patch touches only the comments above
+  these operations. [Local PHY lookup implementation](/home/sasha/linux-
+  cve/drivers/phy/phy-core.c:620)
+- **5.4 Record:** One verified runtime chain is `usbhs_probe()` →
+  `hardware_init` → `usbhs_rza2_hardware_init()` → `phy_get()` →
+  `_of_phy_get()` for a device-tree device. The documentation symptom is
+  independently reproducible by running kernel-doc on the source,
+  without hardware or a kernel syscall trigger. [USB
+  probe](/home/sasha/linux-cve/drivers/usb/renesas_usbhs/common.c:754) ·
+  [RZ/A2 callback](/home/sasha/linux-
+  cve/drivers/usb/renesas_usbhs/rza2.c:15)
+- **5.5 Record:** `phy_notify_connect()` already uses `Returns:` in the
+  same file. The three candidate lines were the only comment lines there
+  beginning with the exact phrase `Returns the phy`. [Sibling
+  example](/home/sasha/linux-cve/drivers/phy/phy-core.c:479)
 
-### Phase 6 — Local applicability
+## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. Both faulty predicates are present. The compiled local
-  Lemans IFP device tree links connector port 0 to the root port and
-  port 3 to UART17, with the switch bridges below that root port.
-  [Notifier predicate](/home/sasha/linux-
-  cve/drivers/power/sequencing/pwrseq-pcie-m2.c:397) · [Probe
-  predicate](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:471) · [Connector graph](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/lemans-evk.dts:123)
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6` at
+  `1a0388846138`. The Makefile independently reports `7.3.6`. All three
+  original lines are present at 614, 668, and 784. [Local
+  version](/home/sasha/linux-cve/Makefile:2)
 - **6.2 Record:** `git apply --check --verbose` accepted all three
-  standard diff hunks with a four-line offset. No backport edits were
-  required. The patched driver compiled as an arm64 object with PCI, OF,
-  dynamic OF, serdev, and the M.2 sequencing driver enabled.
-- **6.3 Record:** The target file’s history and current contents show no
-  equivalent ancestry fix. There is one hardware-description discrepancy
-  worth preserving. The submission names a TC9562 with node-less
-  bridges. Local board commit `b64abb26a291` names a TC9563, and the
-  shipped overlay explicitly describes the bridges. The local immediate-
-  parent comparison fails in either representation because the connector
-  graph names the root port. [Local switch hierarchy](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/lemans-evk-ifp-mezzanine.dtso:218)
+  hunks, with line offsets of −32, −16, and −16. Applying the actual Git
+  patch to a temporary copy of the `HEAD` file also succeeded without
+  edits.
+- **6.3 Record:** The earlier documentation fix corrected `phy_put()` to
+  `of_phy_put()`. Direct inspection and the before-patch parser output
+  confirm that this tree still has all three markup defects.
 
-### Phase 7 — Subsystem
+## Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in scope. This is the PCIe M.2
-  connector power-sequencing driver’s Bluetooth enumeration path. PCI
-  core and the Bluetooth subsystem have no changed files.
-- **7.2 Record:** The subsystem is active. The latest 20 local power-
-  sequencing commits include M.2 device IDs, regulator cleanup,
-  sequencing-core fixes, and a build fix. File history places the faulty
-  comparisons at the introduction of their respective paths.
+- **7.1 Record:** **IMPORTANT** generic PHY driver framework.
+  `CONFIG_GENERIC_PHY` controls the `phy-core.o` build. The
+  documentation check can also run directly on the source. [PHY
+  Makefile](/home/sasha/linux-cve/drivers/phy/Makefile:8)
+- **7.2 Record:** The latest 20 path-scoped commits show active PHY
+  development, including Rockchip module-reload handling, Qualcomm PCIe
+  PHY checks, and Kconfig fixes. Blame dates these specific comments
+  independently of that activity.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is hardware- and
-  configuration-specific. It requires the M.2 sequencing driver, a
-  connector exposing PCIe and UART, and a supported card behind an
-  intervening bridge. [Kconfig](/home/sasha/linux-
-  cve/drivers/power/sequencing/Kconfig:40)
-- **8.2 Record:** On that topology the mismatch is deterministic. It
-  occurs during the scan at probe or on later PCI addition. Ordinary
-  boot enumeration suffices. I found no direct unprivileged software
-  trigger in the traced paths. The PCI bus rescan attribute is owner-
-  write-only. [PCI rescan](/home/sasha/linux-cve/drivers/pci/pci-
-  sysfs.c:463)
-- **8.3 Record:** **HIGH for the affected peripheral.** The guard
-  silently skips creation of the UART Bluetooth device, losing the
-  entire Bluetooth function through this driver. The evidence
-  establishes a functional failure. It supplies no crash, corruption, or
-  security impact.
-- **8.4 Record:** **High benefit on affected hardware, low regression
-  risk.** The change restores both enumeration orders with one
-  predicate. The remaining scope concern is a topology with multiple
-  supported cards below one graph-linked root port, where ancestry alone
-  cannot distinguish the slots. That follows from the matching rule.
-  Such a failure was neither reported nor observed in this review.
+- **8.1 Record:** The affected users are developers generating or
+  checking PHY API documentation. The original output already contained
+  the return text, but placed it under the wrong heading.
+- **8.2 Record:** Running kernel-doc on this file reproduces the
+  rendering issue. Enabling `-Wreturn` exposes the diagnostics. The
+  check needs only source access. Kbuild also passes `-Wall` to kernel-
+  doc when extra warning level 2 is requested. [Kbuild documentation
+  check](/home/sasha/linux-cve/scripts/Makefile.build:170)
+- **8.3 Record:** **LOW severity.** The verified failure is three
+  missing-return diagnostics and three misclassified paragraphs. Default
+  kernel-doc exited successfully before and after.
+- **8.4 Record:** **Modest benefit, negligible runtime regression
+  risk.** The backport improves the generated reference and removes
+  three reproducible diagnostics with three punctuation edits.
 
-### Phase 9 — Decision
+## Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes an existing
-  supported card, a matching topology in the local board description,
-  two verified paths that skip Bluetooth creation, maintainer review,
-  clean application, a successful arm64 build, and focused behavioral
-  tests. The limitations are the broader subtree match and lack of a
-  physical-board retest.
-- **9.2 Record:** The six requested criteria give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1 Record:** Evidence for inclusion is the measured parser
+  improvement, two designated reviewers’ endorsements, longstanding
+  local applicability, clean application, and comment-only scope. The
+  limiting factors are low severity and the fact that readers could
+  already see the return text. The number of affected readers is
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Eight matched or rejected
-topologies behaved as expected with the exact helper. The patched driver
-compiled for arm64. |
-| Fixes a real user-visible bug | PASS | A supported card loses its
-Bluetooth serial device behind a switch. |
-| Important issue | PASS | Complete loss of Bluetooth on the affected
-configuration. |
-| Small and contained | PASS | One driver, 17 insertions, 2 deletions. |
-| No new feature or public API | PASS | Corrects connector association
-for IDs and interfaces the driver already handles. |
-| Applies to this checkout | PASS | Unmodified upstream diff applied and
-compiled against v7.3.6. |
+| Obviously correct and tested | PASS | Local before-and-after tests
+confirm the intended headings and diagnostics. |
+| Fixes a real user-facing defect | PASS | Generated API reference
+output misclassifies all three return descriptions. |
+| Fixes an important failure | FAIL | The demonstrated impact is limited
+to documentation and warnings. |
+| Small and contained | PASS | Three colons in one file. |
+| No new feature or API | PASS | Only comment text changes. |
+| Applies to this tree | PASS | The unmodified patch applied to the
+v7.3.6 source. |
 
-- **9.3 Record:** This qualifies under the ordinary real-bug rule. It
-  needs no device-ID, DT, or hardware-quirk exception.
-- **9.4 Record:** The verified loss of an existing hardware function and
-  the small, tested correction justify backporting to this checkout.
+- **9.3 Record:** The requested **documentation-fix exception** applies.
+  The local stable rules exclude trivial edits *without user benefit*.
+  Corrected output and removed diagnostics establish a concrete benefit
+  here. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The documentation benefit and clean, standalone
+  application justify inclusion in this checkout.
 
-### Verification
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
-describe`. Read the upstream commit object and compared its subject,
-body, author, and complete trailers with the submission. |
-| 2 | Read `git show --numstat` and every diff hunk. Inspected both
-local predicates, the PCI ID table, and controller and duplicate-device
-checks. Confirmed the helper compares the first non-PCI ancestor before
-stopping. |
-| 3 | Blamed both predicates, read both introducing diffs, and checked
-ancestry against release tags and `HEAD`. Examined path-limited file,
-author, and function history, `MAINTAINERS`, and the diff between the
-candidate’s parent and local driver. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four archived
-messages. Some direct web and archive fetches returned errors, including
-HTTP 403 and 503. The `b4` mbox recovered the discussion. Separate `lei`
-searches found the original hardware report and no stable-list matches
-for the tested queries. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace platform probe, PCI parent assignment, bus notifications, serdev
-creation/removal, and the Bluetooth compatible match. Searched sibling
-sequencing code for the same predicate. |
-| 6 | Checked local ancestry, file history, and all patch hunks. Applied
-the patch to a temporary copy. Two initial build attempts exposed
-omitted inputs in that temporary source copy. Restoring those v7.3.6
-build inputs produced a successful arm64 object. Built the combined
-Lemans IFP DTB and verified reciprocal PCIe/UART graph links and the
-switch nodes beneath the root port. The reviewed checkout’s driver was
-left untouched. |
-| 7 | Read the driver Kconfig and both maintainer entries. Inspected the
-latest 20 local commits under `drivers/power/sequencing/`. |
-| 8 | Compiled and ran the exact new helper against the old scan
-expression using modeled device structures. All eight cases passed. They
-covered direct PCI attachment, two node-less bridges, two bridges with
-nonmatching nodes, an unrelated root, a missing parent, a direct non-PCI
-match, a non-PCI match after a PCI hop, and a target beyond the non-PCI
-boundary. Checked the PCI rescan implementation and sysfs mode. |
-| 9 | Read the checkout’s stable rules and weighed the verified
-functional loss against the expanded subtree match. **Unverified:**
-physical-board operation after patching, the precise switch variant on
-the reporter’s board, and behavior with multiple qualifying cards under
-one shared root. |
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. A file-scoped subject search missed on `master` and found
+`d1e85ed92b55` on `origin/master`. `git show` verified the body, author,
+trailers, and link. |
+| 2 | Inspected the commit stat and every hunk. Compared the three edits
+with the return-section syntax in the local kernel-doc guide. |
+| 3 | Ran line-limited blame, inspected both introducing diffs, and used
+`merge-base --is-ancestor` against adjacent release tags and `HEAD`.
+Checked the last 20 file commits, author history under `drivers/phy/`,
+function-related history, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the
+original patch, cover letter, and replies from the retrieved mailbox.
+`b4 -a` warned of duplicate indices in older series, so the patch’s
+introduction in v20 was verified from the cover letter. Direct web
+fetches failed. `b4` and `lei` supplied the archive evidence. A broad
+stable search returned unrelated results, and the targeted searches
+returned no matches. |
+| 5 | Semcode was unavailable. Used `git grep` for direct C callers,
+inspected all three local function bodies and the Renesas callback
+wiring, and searched nearby comments for both return-heading forms. |
+| 6 | Compared the working file with `HEAD`, dry-ran the Git patch, and
+applied it to a temporary copy. Checked relevant file history and the
+earlier release-function documentation fix. The working-tree source
+remained unmodified. |
+| 7 | Checked the PHY Makefile, maintainer entry, and latest 20 commits
+under `drivers/phy/`. |
+| 8 | Compared generated reStructuredText and ran default, `-Wreturn
+-Werror`, and `-Wall` checks. With the three symbols selected for
+rendering, whole-file strict diagnostics fell from **14 to 11**. The
+same 11 unrelated warnings kept that command at exit 3. A strict test
+isolated to the three affected comments changed from **exit 3 to exit
+0**. The Kbuild-style `-Wall` check also lost exactly those three
+distinct diagnostics. A shell quoting error in an auxiliary search was
+corrected and the Kbuild rule verified directly. |
+| 9 | Compared the measured results against the local stable rules and
+the requested documentation exception. No full kernel or Sphinx build
+was run. The verdict relies on the exact affected parser output and
+clean applicability. |
 
 **YES**
 
- drivers/power/sequencing/pwrseq-pcie-m2.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ drivers/phy/phy-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/sequencing/pwrseq-pcie-m2.c
-index 5fe11e9540d14..211e9050352c1 100644
---- a/drivers/power/sequencing/pwrseq-pcie-m2.c
-+++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
-@@ -378,6 +378,21 @@ static void pwrseq_pcie_m2_remove_serdev(struct pwrseq_pcie_m2_ctx *ctx,
- 	mutex_unlock(&ctx->list_lock);
- }
- 
-+static bool pwrseq_pcie_m2_pci_parent_matches(struct pci_dev *pdev,
-+					       struct device_node *pci_parent)
-+{
-+	struct device *dev = pdev->dev.parent;
-+
-+	while (dev) {
-+		if (dev->of_node == pci_parent)
-+			return true;
-+		if (!dev_is_pci(dev))
-+			break;
-+		dev = dev->parent;
-+	}
-+	return false;
-+}
-+
- static int pwrseq_pcie_m2_notify(struct notifier_block *nb, unsigned long action,
- 			      void *data)
- {
-@@ -392,7 +407,7 @@ static int pwrseq_pcie_m2_notify(struct notifier_block *nb, unsigned long action
- 	 */
- 	struct device_node *pci_parent __free(device_node) =
- 			of_graph_get_remote_node(dev_of_node(ctx->dev), 0, 0);
--	if (!pci_parent || (pci_parent != pdev->dev.parent->of_node))
-+	if (!pci_parent || !pwrseq_pcie_m2_pci_parent_matches(pdev, pci_parent))
- 		return NOTIFY_DONE;
- 
- 	switch (action) {
-@@ -466,7 +481,7 @@ static int pwrseq_pcie_m2_create_serdev(struct pwrseq_pcie_m2_ctx *ctx)
- 
- 	/* Create serdev for existing PCI devices if required */
- 	for_each_pci_dev(pdev) {
--		if (!pdev->dev.parent || pci_parent != pdev->dev.parent->of_node)
-+		if (!pwrseq_pcie_m2_pci_parent_matches(pdev, pci_parent))
- 			continue;
- 
- 		if (!pci_match_id(pwrseq_m2_pci_ids, pdev))
+diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
+index 89addd732bff3..971005eda90d2 100644
+--- a/drivers/phy/phy-core.c
++++ b/drivers/phy/phy-core.c
+@@ -611,7 +611,7 @@ EXPORT_SYMBOL_GPL(phy_validate);
+  * @np: device_node for which to get the phy
+  * @index: the index of the phy
+  *
+- * Returns the phy associated with the given phandle value,
++ * Returns: the phy associated with the given phandle value,
+  * after getting a refcount to it or -ENODEV if there is no such phy or
+  * -EPROBE_DEFER if there is a phandle to the phy, but the device is
+  * not yet loaded. This function uses of_xlate call back function provided
+@@ -665,7 +665,7 @@ static struct phy *_of_phy_get(struct device_node *np, int index)
+  * @np: device_node for which to get the phy
+  * @con_id: name of the phy from device's point of view
+  *
+- * Returns the phy driver, after getting a refcount to it; or
++ * Returns: the phy driver, after getting a refcount to it; or
+  * -ENODEV if there is no such phy. The caller is responsible for
+  * calling of_phy_put() to release that count.
+  */
+@@ -781,7 +781,7 @@ EXPORT_SYMBOL_GPL(of_phy_simple_xlate);
+  * @string: the phy name as given in the dt data or the name of the controller
+  * port for non-dt case
+  *
+- * Returns the phy driver, after getting a refcount to it; or
++ * Returns: the phy driver, after getting a refcount to it; or
+  * -ENODEV if there is no such phy.  The caller is responsible for
+  * calling phy_put() to release that count.
+  */
 -- 
 2.53.0
 
