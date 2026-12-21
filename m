@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873857;
-	b=aYnOknato2aV9BmnmycpT4GflK/GAyij3kUkiYDQi0HzSHddDfuL4rI1n/dFRLuOYMs6
-	 vtqmnNfh7U4obd+cfGufF0w2vrV7h9Ig9aCZsBEZvexxJvozxD5qKc/0d21zEpA6FvNif
-	 iv9LpXVbk0JHDdH+R9340WlIN6atngc+s9M8Jixh5SlPVtTgA3dsWWng06sDVDELR3UlT
-	 JNlZwqOl1ik2p1+yxaCL0bnJlTv7SlzfDqfc/rF8VM8uSqZxBVFsit6taATQ+/hD7aX0X
-	 u94SXOS1W8SX2YGwG6Od22vg6LwbW6MVtLb0afnhM/rSPXSqMnwXjzNJdmmxxTuo/yA==
+	t=1797873868;
+	b=B/hURGpBWHfcr+t4ts1N9WoLs78DWAUrioYZ0Fh7pcDjBm3aYqXgMYZ8SLOarhdgbPjP
+	 mZWnwvKhdVcsi9Ek3hSf0RfGIp2fiPnOvuPDdbgyaJQ5Y/SybMr9dE/lShvmm0S2IQGIQ
+	 LH4/XTK28eNjQOHwSnKN5c3pK1rzwTgOtUtC58rmGnqFgL0GvprR1/Zoq2EsFHQeG5c3V
+	 OzmOUJMce5nhSQ81sYbmKhoqN2woO/7LtBIHoDxRGdCE1G9rSaLmNUh1ZZ6ewYoKSEN5g
+	 XpmKLYLeN7tOtJUnSUGUPm/zPGcvchBYaGl/NPhB+Ro28jQY5mqYbUxWW1tZ8v3fBpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873868;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
-	b=KVcwRPgXNrvbR11fmyFSHj4gqte5fCrCVZfOJyyf1fxyxxxMUc78IJgEjAxNHA1bMNqX
-	 Cod1wJAfvlgnXhGWq2/a00Ub4r0ECHOZWQ3M5QXAYu+4YqeC01xn0PosjXIJawfaMWyeW
-	 mxKK+MVQ+iOufzlCJtciTSs0GUDaAuwo7DVuRcyh8iUqbN/Uipcpla08bEyvmNvpqzYle
-	 xynU0HppjyKstidUJ+JkkB8tqMtKWstCNE03SEpw7mzz4nexLm+d7QZMc0zLNn6eEkdR6
-	 7C6xEq0PAQkVm8THzWcyhMOudq5O5jGefF/JEHYpLJ1JAuVNWSOmSmn9Cma04Q7i+0A==
+	bh=eKTy54hGAXlOMwU4Zp2u6hXpESnXP0QXy9ibsMQ4lso=;
+	b=MqBzCqfMhCTJbkzbC8cb58zdyWNpdDO74wRSW0QHTX2cb6TYP+jXBowg6/cAS9dioBhh
+	 v4icUJxcZMjg4H+LG19MTjEj64aoFrybNvPHHuiP2Zo3IjdKaaPFSFnqNEBmLhdMhxWyr
+	 hIjMkBVoNPboede3LJIBmzi9Uhl0qPw7LDIyZZKGFW4j7zNhwMFs8OU0mKq6/x+l2BmIv
+	 mFEor4S7A3aDmL+D4DhIZA/tUfuBv72+N/cbbuF27p2u6iH+5Lgbf1Q9IS9JdTe+F876n
+	 k5uqZDSHlIXC3h7mk4blZQR7PRCqExEz6jcljnpb8qVSvg/LiGJUP+/2805MpJLieUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/Gevs0G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie8wdzR3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E181C6085E0A;
-	Mon, 21 Dec 2026 17:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139736086810;
+	Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/Gevs0G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EDCB1F000E4;
-	Mon, 21 Dec 2026 17:24:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie8wdzR3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D401F000D9;
+	Mon, 21 Dec 2026 17:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873856;
-	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
+	s=k20260515; t=1797873867;
+	bh=eKTy54hGAXlOMwU4Zp2u6hXpESnXP0QXy9ibsMQ4lso=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J/Gevs0Gxe0euP3JVur8oxWCMeprz4NzPJjjLT9Z9wOARn/Yfv/kXHB77l/Zdgyij
-	 R7E4fiZLR5n4SN9B3lpt9y7JtUmmzhHPWjgelLzosIj7i5PPUogcT8z5XpbwtLGGe1
-	 EFnlWxUXdRG5k7XohNIQ4J6HCl5e6nuu8AiOXwWWI92QATLBtC/AhaMrbPqdHlX0uT
-	 F3ZxN8raqPtHRj3tjWEHeZdrFIGyb2R7FZyYOGwIiyd128HkzJy0rjt2kV1vIJOEYG
-	 t5pIt2x2l0wOHGHcqbBuvMQcw1bYHDLWTaeTH6ooju6XVYBvtQ7FN3RTJbxXVPPtbf
-	 rqTGOK33YfXNg==
+	b=ie8wdzR3Fd/jQbohxCpkNVMnihYax+rvI1LLk6coMATvCcqs3w9CErokBfMtkK+9z
+	 wKVIBUv8wcs4P1TAXbaROxnvKuLPxbHF24A/kvVBdKpmdT3k28W9DDFEnJajVrZlVF
+	 ivbHdEqewUw1YU0voj58r+YNJB2OBSxpZS683OVjcxibbl28RnsOZ8eTPaDQmZ0egR
+	 9xzGv4EPtnVJ8MjsUMH7oGmgRMzXNEZEY9NnipTfsnTKg+RuSSbxHIqaH1mtNnziAM
+	 Qg5qb3lSKbJkM+Q2ubYDVYBLZK/rIslgbCC1I4WFTWKHlfQCk2uhE6NfRh7KqeCQv5
+	 HbxktSebgXWSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Johnson <jjohnson@kernel.org>,
+Cc: Fudongwang <Fudong.Wang@amd.com>,
+	Fangzhi Zuo <jerry.zuo@amd.com>,
+	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ath10k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
-Date: Mon, 21 Dec 2026 11:54:35 -0500
-Message-ID: <20261221171316.1184659-360-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Change default SR z8 exit/enter value
+Date: Mon, 21 Dec 2026 11:54:40 -0500
+Message-ID: <20261221171316.1184659-365-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,307 +81,237 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Fudongwang <Fudong.Wang@amd.com>
 
-[ Upstream commit 13781efe819fdb9a5f5b786f7711214566dde6f0 ]
+[ Upstream commit 72870daa7420dd5dc3368de9127aad037a27ff35 ]
 
-I suspect all the ath10 cases should set this flag (or the test for it
-in ath10k_reconfig_complete() should just be deleted), but this is the
-only hardware I can actually test.
+[WHY+HOW]
+According to HW, change default z8 enter/exist for dcn314.
+SR Z8 exit = 268, change to 390.
+SR Z8 enter = 393, change to 601.
 
-I've been running this on my old Dell XPS 13 for most of a month now,
-and for the first time in the years I've had this laptop, the wireless
-no longer needs a manual restart every once in a while when the firmware
-goes tits up.
-
-What apparently happens is that the firmware restart resets a wifi mac
-sequence number, and as a result the AP will no longer talk to the
-machine because the sequence number has jumped to the past.  End result:
-everything _looks_ fine after the firmware restart, but no actual
-traffic goes through.
-
-[ See also commits 2c3fc50591ff ("ath10k: Trigger sta disconnect on
-  hardware restart") and 75bd32f5ce94 ("wifi: ath10k: Trigger STA
-  disconnect after reconfig complete on hardware restart").
-
-  I'm just parroting that first commit message, I don't actually know
-  anything about how the ath10 hardware restart works or how the AP
-  sequence numbers affect the time of day.
-
-  Somebody who knows the driver better should decide if this whole
-  restart should be made unconditional for all ath10 versions or whether
-  the list of entries that set the restart flag should be extended, or
-  whether it really is just a couple of special cases ... ]
-
-Cc: Jeff Johnson <jjohnson@kernel.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Fudongwang <Fudong.Wang@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit belongs in the 7.3.6 tree. It turns on an existing firmware-
-restart recovery for QCA6174 hw3.2 PCI, the chip in Linus's Dell XPS 13,
-so a firmware crash reconnects the station instead of leaving the link
-up with no traffic.
+I traced the full history and the review thread. My verdict is YES, but
+it's a borderline case.
 
-The checkout is 7.3.6 (`Makefile` `VERSION`/`PATCHLEVEL`/`SUBLEVEL`,
-`git describe` `v7.3.6-9106-gd1461b6bd0c5b`). At tag `v7.3.6` the
-QCA6174 hw3.2 PCI entry still has `hw_restart_disconnect = false`. The
-recovery code that consumes the flag is already present and unchanged
-relative to that tag.
+## Phase 1: Commit message
 
-## Phase 1: Commit message forensics
+- **1.1 Subject:** drm/amd/display, "Change", "default SR z8 exit/enter
+  value". The intent is to update the DCN 3.1.4 (dcn314) Z8 self-refresh
+  latencies to the hardware team's numbers.
+- **1.2 Tags:** SoB Fudongwang (author), SoB Fangzhi Zuo (series
+  submitter), Reviewed-by Nicholas Kazlauskas and Dillon Varone (AMD DC
+  developers), Tested-by Dan Wheeler (AMD's DC promotion tester), SoB
+  Alex Deucher (amdgpu maintainer). There is no Fixes:, Reported-by:,
+  Link: or Cc: stable, which is expected for this review.
+- **1.3 Body:** "According to HW": Z8 exit goes from 268 to 390 µs, and
+  Z8 enter+exit from 393 to 601 µs. No symptom, report or trace is
+  given.
+- **1.4 Hidden fix?** Probably. In the DML these fields become the Z8
+  stutter watermarks that the hubbub programs. If a watermark is below
+  the real exit latency, the display buffer can underflow while the chip
+  leaves Z8. On this same ASIC, this kind of error has caused visible
+  flicker before (see 3.3).
 
-**Step 1.1.** Record: [ath10k] [set] enable `hw_restart_disconnect` for
-the qca6174 hw3.2 hardware-parameter entry.
+## Phase 2: Diff
 
-**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:` or `Reviewed-by:` on the commit itself. `Cc: Jeff Johnson
-<jjohnson@kernel.org>`. `Signed-off-by: Linus Torvalds`. Upstream commit
-is `13781efe819f` ("ath10: set 'hw_restart_disconnect' for qca6174
-hw3.2"), committed directly (one parent) and present in `origin/master`
-as `v7.4-rc7~49` / Linux 7.4. It is not an ancestor of `v7.3.6`. Body
-points at `2c3fc50591ff` and `75bd32f5ce94`.
-
-**Step 1.3.** Record: After a firmware restart the MAC sequence number
-(and, per later review, the CCMP packet number) starts over. The AP
-still expects the old values, so it drops frames. The interface stays
-associated and passes no traffic until the user reconnects manually.
-Linus ran the change on a Dell XPS 13 for about a month and the stuck
-link stopped happening. He only claims this for the hardware he tested.
-
-**Step 1.4.** Record: This is a bug fix, not a hidden cleanup. The verb
-is "set", and the body describes a real connectivity failure and the
-existing flag that avoids it.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: `drivers/net/wireless/ath/ath10k/core.c`, one line
-in `ath10k_hw_params_list[]` for `"qca6174 hw3.2"`
-(`QCA6174_HW_3_2_VERSION`, `QCA6174_2_1_DEVICE_ID`, `ATH10K_BUS_PCI`).
-Scope is a single-field hardware-parameter change. The SDIO hw3.2 entry
-and the other PCI revisions stay false.
-
-**Step 2.2.** Record: Before, `ath10k_init_hw_params()` copies
-`hw_restart_disconnect = false` for this PCI id/version/bus match. After
-a successful restart, `ath10k_reconfig_complete()` skips
-`ieee80211_hw_restart_disconnect()`. After, that call runs for every up
-station vdev.
-
-**Step 2.3.** Record: Hardware workaround / logic fix. The flag already
-gates station disconnect after `IEEE80211_RECONFIG_TYPE_RESTART` when
-`ar->state == ATH10K_STATE_RESTARTED`. WCN3990 has had it set since
-`2c3fc50591ff`. This commit opts QCA6174 hw3.2 PCI into the same path.
-`ieee80211_hw_restart_disconnect()` only sets
-`IEEE80211_SDATA_DISCONNECT_HW_RESTART` and taints keys so mac80211
-drops the association after reconfig.
-
-**Step 2.4.** Record: The change is one boolean in a table that already
-has the field. It does not change locking, AP/mesh vdevs, or the
-recovery state machine. The user-visible effect is a reconnect after a
-firmware crash instead of a silent black hole. That is the same behavior
-WCN3990 has shipped since 2022, corrected in 2023 by `75bd32f5ce94` to
-run from `ath10k_reconfig_complete()`.
+- **2.1** One file, 2 lines changed, both data values in the static
+  `dcn3_14_soc` bounding box. No functions change.
+- **2.2** Before: DML uses SRExitZ8Time=268 and
+  SREnterPlusExitZ8Time=393. After: 390 and 601. They are copied in at
+  `display_mode_vba.c:341-342` and used at
+  `display_mode_vba_314.c:6074-6075` as `Z8StutterExitWatermark =
+  SRExitZ8Time + ExtraLatency + 10/DCFCLKDeepSleep`, plus the same
+  formula for enter+exit.
+- **2.3** Category: hardware timing correction (watermark and latency
+  parameters). The Z8 watermarks rise so the hardware allows enough time
+  to exit Z8 before data runs out.
+- **2.4** The change is obviously what it says. It moves in the
+  conservative direction: higher watermarks mean less underflow risk,
+  and the possible cost is somewhat less Z8 residency (power). For
+  enter+exit, `dcn31_calculate_wm_and_dlg` (`dcn31_fpu.c:513-516`) still
+  raises the value to minimum_z8_residency_time (2100 µs on dcn314) when
+  the stutter period is short, so that path does not change. Mode-
+  support validation does not use these values; they only feed the
+  watermarks and the efficiency report.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` on the current line is the candidate
-commit itself. At `v7.3.6` the same entry, same surrounding fields
-(`hw_clk = qca6174_clk`, `fw_diag_ce_download = true`,
-`mcast_frame_registration = true`), is `false`. The flag was introduced
-by `2c3fc50591ff` (2022-03-21), which set it true only for WCN3990 and
-false for every other entry, including both QCA6174 hw3.2 rows.
-`75bd32f5ce94` (2023-06-01) moved the disconnect from early recovery
-into `ath10k_reconfig_complete()` and did not change which chips set the
-flag.
+- **3.1 Blame:** the current 268/393 values come from 9749a42db74c3,
+  "drm/amd/display: Change default Z8 watermark values" (v6.5,
+  2023-04-13).
+- **3.2** No Fixes: tag to follow.
+- **3.3** dcn314 Z8 value history:
+  - fa24e116f1ce3 (v6.2): first Z8 watermark update for DCN314.
+  - 9b0f51e8449f6 (v6.3): updated to the newly measured latencies at the
+    hardware team's request.
+  - 9749a42db74c3 (v6.5): carried **Cc: stable**, with the text
+    "Previous Z8 watermark values were causing flickering and OTC
+    underflow".
 
-**Step 3.2.** Record: No `Fixes:` tag. Both cited commits are ancestors
-of `HEAD` and of `v7.3.6`. `2c3fc50591ff` lists `Tested-on: QCA6174
-hw3.2 PCI` while leaving the flag false, so that tag is a no-behavior-
-change test, not evidence the chip was immune. The 2026 report shows the
-same failure on that PCI part.
-
-**Step 3.3.** Record: Recent `core.c` history is unrelated
-initialization and recovery work. This commit is standalone. A later
-ath-next patch ("wifi: ath10k: disconnect stations on every firmware
-restart") deletes the flag entirely. It is not in Linux 7.4
-(`origin/master` still has the flag and the `if` in `mac.c`). It is not
-a prerequisite. On this chip it would do the same thing this one-line
-change already does.
-
-**Step 3.4.** Record: Author is Linus Torvalds, who committed it
-directly after weeks on his own laptop and asked Jeff Johnson to judge
-whether every ath10k chip should do this. Jeff is the wireless
-maintainer who was Cc'd. Not an ath10k-only series.
-
-**Step 3.5.** Record: Depends only on `hw_restart_disconnect`,
-`ath10k_reconfig_complete()`, and `ieee80211_hw_restart_disconnect()`.
-All three are in `v7.3.6`. `git diff v7.3.6` vs the parent of the
-candidate shows no change to `mac.c` or `hw.h`. Applies as a one-line
-context match.
+  Wrong values for this parameter on this ASIC have already caused a
+user-visible bug that went to stable. This commit is the next hardware-
+measured correction of the same parameter.
+- **3.4** The author is an AMD DC engineer. The patch came through the
+  weekly DC promotion series and was reviewed by the DC leads.
+- **3.5** No prerequisites. Since v7.3 nothing else in dcn314 dml,
+  resource or clk_mgr has touched this area. c3abe2366e5e9 ("Decide
+  zstate_support based off Z8 global support") is DML2.1/DCN4 only and
+  doesn't affect dcn314.
 
 ## Phase 4: Mailing list
 
-`b4 dig` got a lore server error for both the local and upstream hashes.
-A direct lore search found the thread.
+- `b4 dig` failed because lore returned server errors. A lei body search
+  found the submission: `[PATCH 08/34] drm/amd/display: Change default
+  SR z8 exit/enter value`, Message-ID
+  `<20260924184824.596894-9-jerry.zuo@amd.com>`, sent to amd-gfx on
+  2026-09-24.
+- The 00/34 cover letter is a routine DC promotion and mentions
+  "improved self-refresh timing".
+- Patch 08 got no replies (the only replies in the thread are on 09/34).
+  There was no NAK and no stable nomination.
+- Lore has no messages citing the SHA, so I found no regression reports.
+  There is also no revert in origin/master.
+- The patch stands alone; nothing else in the series touches dcn314 Z8.
 
-**Step 4.1.** Record: https://lore.kernel.org/all/gmail-patch-
-mxdgikns.j83zarqvktvr@linux-foundation.org/ — Linus posted the patch on
-2026-12-07, noted he had already committed it, and asked for comment. No
-NAK. Revisions: one submitted version, which matches `13781efe819f`.
+## Phase 5: Semantic analysis
 
-**Step 4.2.** Record: To Jeff Johnson; Cc `linux-wireless` and `ath10k`.
-Jeff replied on 2026-12-08: "The PN reset is indeed the issue here. I'm
-not sure why the nerd knob wasn't set for that hardware version."
-Qualcomm agreed a follow-up that drops the flag for every chip is
-appropriate. Loic Poulain replied `Reviewed-by` on that follow-up, and
-wrote that behavior on WCN3990 and QCA6174 hw3.2 is unchanged by making
-the disconnect unconditional. Chaitanya Tata reproduced the AP-side drop
-(reorder window and CCMP replay) on hwsim.
+- Data flow: `dcn3_14_soc` → `display_mode_vba.c` (soc into vba) →
+  `CalculateWatermarksAndDRAMSpeedChangeSupport` in vba_314 →
+  `get_wm_z8_stutter_exit` / `get_wm_z8_stutter_enter_exit` in
+  `dcn31_calculate_wm_and_dlg` (wired into dcn314 at
+  `dcn314_resource.c:1928`) → `hubbub31_program_stutter_watermarks`
+  programs `cstate_exit_z8_ns` and `cstate_enter_plus_exit_z8_ns`.
+- This runs on every mode set or validation on DCN314 hardware and is
+  reached through normal display use (atomic commits).
+- Z8 is used when `decide_zstate_support` allows it, for example a
+  single eDP with a long stutter period. That is the normal laptop idle
+  desktop case.
 
-**Step 4.3.** Record: No bugzilla or syzbot link. The report is the
-author's laptop: firmware crash every so often, link looks up, no
-traffic, manual reconnect required, gone after a month on this patch.
-Severity is loss of connectivity, not an oops.
+## Phase 6: Local tree
 
-**Step 4.4.** Record: The follow-up that removes the flag is not in v7.4
-and is not required here. This commit is the mainline fix for the tested
-chip.
-
-**Step 4.5.** Record: A stable-list search for the same words did not
-show a discussion of this commit. No recorded reason to keep it out.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: No function body changes. The modified object is
-the `ath10k_hw_params_list[]` initializer. The consumer is
-`ath10k_reconfig_complete()`.
-
-**Step 5.2.** Record: `ath10k_init_hw_params()` selects the row by bus,
-target version, and device id, then copies it into `ar->hw_params`.
-`ath10k_reconfig_complete` is `ieee80211_ops.reconfig_complete`.
-mac80211 calls it after a hardware restart. `ath10k_start()` moves
-`ATH10K_STATE_RESTARTING` to `ATH10K_STATE_RESTARTED` before that
-callback.
-
-**Step 5.3.** Record: On the flagged path the callee is
-`ieee80211_hw_restart_disconnect()` →
-`ieee80211_reconfig_disconnect(...,
-IEEE80211_SDATA_DISCONNECT_HW_RESTART)`. It warns if called outside
-reconfig; this callback runs during reconfig. WCN3990 has used that
-sequence since 2023.
-
-**Step 5.4.** Record: Reachable from normal station operation whenever
-ath10k firmware restarts, and from debugfs `simulate_fw_crash`
-(`drivers/net/wireless/ath/ath10k/debug.c`). No special privilege is
-required for a real firmware crash.
-
-**Step 5.5.** Record: The same flag is already true for WCN3990 and
-false for the other ath10k rows. ath11k and ath12k disconnect stations
-on restart by their own logic. No second QCA6174 hw3.2 PCI row exists.
-The SDIO hw3.2 row is a different entry and is untouched.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy setting exists at
-`v7.3.6:drivers/net/wireless/ath/ath10k/core.c` line 391,
-`.hw_restart_disconnect = false` on `"qca6174 hw3.2"`. The bug dates to
-the flag's introduction in 2022, which left this chip opted out. Both
-prerequisite commits are in `v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. The `v7.3.6` struct fields around the
-line match the patch context. `mac.c` and `hw.h` match between `v7.3.6`
-and the parent of this change.
-
-**Step 6.3.** Record: `git log -S`/`--grep` on
-`drivers/net/wireless/ath/ath10k/` shows no other change that sets this
-flag for qca6174 hw3.2. `v7.3.6` still has it false.
+- `git describe HEAD` gives v7.3.6. Lines 153-154 hold 268.0/393.0, the
+  exact pre-image.
+- `git apply --check` of 72870daa7420d passes cleanly.
+- Upstream it first appears in v7.4-rc1 (checked with `merge-base --is-
+  ancestor`). Mainline is at v7.4-rc4+ and there is no 7.4.y yet, so no
+  newer stable tree is missing it.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: `drivers/net/wireless/ath/ath10k/`. Important, not
-core: users of QCA6174 PCI (a common laptop chip, including the XPS 13
-named in the commit).
-
-**Step 7.2.** Record: The driver is mature. The recovery hook has been
-stable since 2023. Recent `core.c` commits are small fixes, not a
-redesign of this table.
+The amdgpu display core is an important driver. DCN 3.1.4 is the display
+engine in AMD's mainstream mobile APUs, so many laptops use it (I didn't
+check exact SKUs in the tree). The area is under heavy active
+development.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific and chip-specific. Only PCI
-devices that match QCA6174 hw3.2's bus, target version, and device id.
-Other ath10k chips keep the old flag.
-
-**Step 8.2.** Record: Trigger is a firmware restart while a station
-interface is up. That happens in ordinary use on this hardware; it can
-also be provoked through `simulate_fw_crash`. Not a privileged-userspace
-memory-safety bug.
-
-**Step 8.3.** Record: Failure mode is a dead association: the AP drops
-data frames because the sequence number and the CCMP PN went backwards.
-Severity HIGH for anyone on this chip (network unusable until a manual
-reconnect). Not a panic or filesystem corruption.
-
-**Step 8.4.** Record: Benefit is high for a widely deployed laptop chip,
-and the maintainer confirmed the PN reset is why the flag should have
-been set. Risk is low: one tested boolean, same helper WCN3990 already
-uses, station vdevs only. After a crash the client reconnects instead of
-sitting associated with no traffic.
+- **Who is affected:** systems with DCN314 hardware.
+- **Trigger:** idle screen states where Z8 is allowed. That is frequent
+  on laptops, and no special privileges are needed.
+- **Failure mode if the old values are too low:** display underflow and
+  flicker on Z8 exit. That symptom is documented for this ASIC in
+  9749a42db74c3. Severity is MEDIUM; it's visible display corruption
+  with no crash or data loss.
+- **Risk:** very low. Two constants change, in the safe direction, and
+  only on DCN314. The worst case is slightly less time in Z8.
 
 ## Phase 9: Synthesis
 
-Evidence for backporting: real, repeatedly observed loss of
-connectivity; a month of testing on the affected laptop; maintainer
-confirmation that the packet-number reset is the bug and that this
-hardware should have had the flag; one line; prerequisites already in
-7.3.6; identical context so it applies cleanly; no new API.
+**For:**
+- It's a hardware-measured correction of latencies that were too low.
+- The same parameter on this same ASIC caused flicker and underflow
+  before, and that fix went to stable.
+- It's 2 lines of data, reviewed by two DC leads, tested by AMD, applies
+  cleanly, and has no dependencies.
+- No regressions or reverts have been reported since it was merged.
 
-Evidence against: the author was unsure whether every ath10k chip should
-disconnect, and the follow-up that does that is not in mainline yet.
-That argues against backporting a broader change. It does not argue
-against this chip-specific line. There was no NAK.
+**Against:**
+- The commit names no user-visible symptom and no bug report.
+- It came from a large promotion series and nobody nominated it for
+  stable.
 
-Unresolved: lore's `b4` endpoint failed, so the thread was read via the
-raw mailing-list messages instead. No stable-list nomination for this
-exact commit was found.
+**Unresolved:** whether any user has actually seen flicker that this
+fixes on 7.3.
 
-Stable-rules checklist:
+**Stable rules:**
+1. Obviously correct and tested: PASS (Tested-by, two reviews).
+2. Real bug: PASS, but weakly. Watermarks set below the real hardware
+   latency are a known underflow mechanism on this ASIC, but this commit
+   has no specific report.
+3. Important: PASS, at MEDIUM (display underflow/flicker).
+4. Small: PASS (2 lines).
+5. No new features: PASS.
+6. Applies: PASS (clean).
 
-1. Obviously correct and tested? PASS. One existing flag, exercised for
-   weeks on the hardware, and the maintainer identified the PN reset as
-   the reason.
-2. Fixes a real bug that affects users? PASS. Associated station passes
-   no traffic after firmware restart.
-3. Important? PASS. Silent loss of the network link until a manual
-   reconnect. Same class as the existing WCN3990 hardware-restart quirk.
-4. Small and contained? PASS. One line, one table entry.
-5. No new features or APIs? PASS. Enables an existing mac80211
-   disconnect helper for one chip.
-6. Applies to this tree? PASS. `v7.3.6` has the false flag and the same
-   consumer.
+**Exception category:** effectively a hardware timing fix, close to a
+quirk.
 
-Exception category: hardware quirk for an existing driver.
+The bug isn't proven, but the change is tiny, carries almost no risk,
+and corrects values the hardware team says are too low. Values that were
+too low here have already caused visible problems on this ASIC. The
+benefit outweighs the risk.
+
+## Verification
+
+- [Phase 1] Read the full message of upstream 72870daa7420d. The tags
+  are as listed above; there is no Reported-by, Link or Fixes.
+- [Phase 2] Diff: 2 constant changes in `dcn3_14_soc`. Use traced at
+  `display_mode_vba.c:341-342` and `display_mode_vba_314.c:6074-6075`.
+- [Phase 2] `dcn31_fpu.c:513-531`: the Z8 watermarks are computed from
+  DML and raised to the minimum residency when the stutter period is
+  short. `dcn31_hubbub.c:406-435` programs them.
+- [Phase 3] `git log -G` on dcn314 found fa24e116f1ce3, 9b0f51e8449f6
+  and 9749a42db74c3. 9749a42db74c3 has Cc: stable and cites "flickering
+  and OTC underflow".
+- [Phase 3] stable/linux-6.1.y has all three. The first two came in only
+  as Stable-dep-of the flicker fix (v6.1.29).
+- [Phase 3] `git log v7.3..origin/master` on the dcn314 paths shows no
+  related z8 prerequisite. c3abe2366e5e9 only touches DML2.1 files.
+- [Phase 4] `b4 dig` failed (lore server error). `lei q` on the body
+  found the [PATCH 08/34] submission dated 2026-09-24. The thread fetch
+  shows no replies to 08/34, and I read the cover letter.
+- [Phase 4] `lei q '"72870daa7420"'` returned 0 matches (no regression
+  reports or revert threads). No revert in origin/master.
+- [Phase 5] `dcn314_resource.c:1928` uses `dcn31_calculate_wm_and_dlg`.
+  `decide_zstate_support` (`dcn20_fpu.c:1060`) gates Z8 for single-eDP.
+- [Phase 6] `git describe HEAD` = v7.3.6. Pre-image present at lines
+  153-154. `git apply --check` is clean. `merge-base` shows the commit
+  is in v7.4-rc1 and not in HEAD.
+- UNVERIFIED: that real users of 7.3.y see flicker or underflow with the
+  268/393 values. The commit gives no symptom.
+- UNVERIFIED: the size of any power cost from the higher Z8 watermarks.
 
 **YES**
 
- drivers/net/wireless/ath/ath10k/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index 7c2939cbde5f0..286eeaa0854c4 100644
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -388,7 +388,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
- 		.tx_stats_over_pktlog = false,
- 		.supports_peer_stats_info = true,
- 		.dynamic_sar_support = true,
--		.hw_restart_disconnect = false,
-+		.hw_restart_disconnect = true,
- 		.use_fw_tx_credits = true,
- 		.delay_unmap_buffer = false,
- 		.mcast_frame_registration = true,
+diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
+index 2f9ae79da7311..1854137d5b9e8 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
+@@ -150,8 +150,8 @@ static struct _vcs_dpi_soc_bounding_box_st dcn3_14_soc = {
+ 	.num_states = 5,
+ 	.sr_exit_time_us = 16.5,
+ 	.sr_enter_plus_exit_time_us = 18.5,
+-	.sr_exit_z8_time_us = 268.0,
+-	.sr_enter_plus_exit_z8_time_us = 393.0,
++	.sr_exit_z8_time_us = 390.0,
++	.sr_enter_plus_exit_z8_time_us = 601.0,
+ 	.writeback_latency_us = 12.0,
+ 	.dram_channel_width_bytes = 4,
+ 	.round_trip_ping_latency_dcfclk_cycles = 106,
 -- 
 2.53.0
 
