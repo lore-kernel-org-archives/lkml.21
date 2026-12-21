@@ -1,53 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864271;
-	b=miUHSmGkfoVicMTCbjVrJwh6Dm4wASAnbhzV2ShQdBIuzxzNfTj+r6TvJflePVOSelxX
-	 nZ6GTvbznmOR13xWT6cXvASbn0avNbx43uCXHFKNoggqdn5WC7Mr3Yp5BsFjtL+hgkaiZ
-	 4okYTEM/qheV/DLx4J78RpoRHFnL9CRYt01V1EKBy+BGcmPvHhAr1E0Ppuf/yJAy4gRwB
-	 rcdtwPS96aBflQGJ7KETDSa6fKrSs1xdX5tHwXXj4i97BvZ/jbvyerNh02gtY+hx3ZHOv
-	 q/CEpcJEygmJB4PMHhrTYzEeOBpsIhVtWIiw5lY7lHJzWAnr1CPycplRXk4FVJhaQcQ==
+	t=1797864408;
+	b=LmSHDaecBQqwM6nkYqFf/p0NjVmjf1KTtTeh+pgAEiuT+jfyr5xXaNqycJoORoFjnvwo
+	 EoDmE86lAHgStf9gVPMGn64M3th58xu+ugsmwjh1ojtV8ME7sHibMOjtM/hF14Kg+A05v
+	 z+5VVkq9wph6ltkuSpKW+Ub9n/VsEWW3N8u5cuvxA0PJS2Y6CqYCPNlCx5h4mYOwCdcdt
+	 1XX8AyU/9tP992NMn21khCnHKG1Bzc5ezak4lPkci2qGoI4kEAhjKRtzs1rFY0G35JHXm
+	 NmeRorc+TAP5boqPcF2cgkm9sLSEH7I5aU4nIQB9goQbz/jxu2Vcw10KJ35/VwJcf4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864271;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Stat-Signature:X-Spam-Status:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Af/5RAJ7m7dNqMSMlDkWaYKVML+JHD1+0aB4WWNxTkg=;
-	b=m66v98XW8asqbKUVR6Bc1f6M0I+1lQHP6FN+7VMe09MhhVcLgs95TBcs6cIRKu16woX+
-	 ik6FEpRrVoIyOKL7H7gdiXVeo2jlaXBBQhrSs2pO3pTyrckGd0ymgpgpBFBq2rd67gMO4
-	 Z/hltPyf4Q1xoNJoO4/Ve5bsnMZN7hpIZ5RcX2OqNopIAR7HgQ1KWDjLOSMuILZU2wkG0
-	 +1LTCsLXHJ+ynUp4l2C3/zUC9TdfInvzTDRuonIhjEHp6tzuNB1XE9BttnzEL57pu+/ne
-	 5zfZyfB9KYym50ozZgPcj8xqqsqJNK79HdVhi7Ke6R3fpjoZcA+6MELXpk8UEOQ3NVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864408;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=Bx5aq6dVq5O+FZSr6oyLSozI1PTnfr3W5xSX75J8Ev26ZmVNBZWKZwCovgTK0H5T6umU
+	 dmq4oTGf05IabHlPwE25xFApGj5y26evxngB/YnT2i5JNNvpcRn+9AKU/9e+TTlYHjlb0
+	 FAVsGtkVGbCT8Kp0EpU+887FzWR5xJ1eixtffGdczcTtk96v5hz2JG8dpqypdWN1KdcES
+	 4bq4iBKUF8mX9tCuYNvQ3r266pwzCFcx6GbFDL2YUJJJpsLhincvsUoAPxumTz53GHXAe
+	 KN7JwMRQsa0kFpdpTBnL6BqwEzlCpvcQWxDDpa09Jp3uoaq540WK8TnMV1UKHTwWaew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rua+Cdrm;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7467606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7467606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85008606A333;
+	Mon, 21 Dec 2026 14:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85008606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rua+Cdrm
-Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5C1C6121531;
-	Mon, 21 Dec 2026 14:44:23 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id 3616420025;
-	Mon, 21 Dec 2026 14:44:21 +0000 (UTC)
-Date: Mon, 21 Dec 2026 09:44:19 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Tomas Glozar <tglozar@redhat.com>,
- John Kacur <jkacur@redhat.com>, Chaosheng Qu
- <chaosheng.qu.linux@gmail.com>, Daniel Wagner <wagi@monom.org>
-Subject: [GIT PULL] tracing tools RTLA: Updates for 7.5
-Message-ID: <20261221094419.10b28231@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K
+Date: Mon, 21 Dec 2026 15:46:43 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797864405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=0XqMBCKLwScLYSh13CTZi7wLpRIr0+DUudC7FOdWJbDKadScSMqyo6qKiIVrzPXfP00DEm
+	mq54Lkj66BZ26aDadlQZI4oFGyKb5vshPZTYegeu6NAxvLQpMp0xisyeMCjH8fFHClVroz
+	PLuxaDIq5vg5v3gfle36iguSRsdqANTFrUe+j96gblUIb6r1dtXEXrBqtOagAaVteWa2TY
+	ot/5u+hzgHg6g/JxcgvD35UPoJX/jrlLyto6GUaVMKQSIBxl0ZU2XAzW0UUbUf14M8IDp+
+	e2jKPbHWqnqgF2bYJFlcS+nMACGUR72FpzBqZNX5w2MrRciSYtPML8wVpyP7Yg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797864405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=eI1REd6KcW8B4lFnAiSq/SYlUcH9oBRkLu03sMN6BPx1TpMRS1DMnWlpvUrUokpodtxrPd
+	TZh2oGo5uWjBqzBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 12/21] MIPS: SGI-IP28: drop the uninitialised spinlock in
+ prom_cleanup()
+Message-ID: <20261221144643.khk_HvdF@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,100 +113,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 3616420025
-X-Rspamd-Server: rspamout08
-X-Stat-Signature: b7yhwjk4q67j3egijycsxbwsmyku4xjr
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+xd/p7kwWcoR88VAMNlgSXaAHqNCNcv2M=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Af/5RAJ7m7dNqMSMlDkWaYKVML+JHD1+0aB4WWNxTkg=; b=Rua+Cdrm/hrStl8EbajnFNfm1b2FlX+ojf49s1lqis/qt8JinSqL7El0ODNMhnPsPedHrtalkl2JN7J72h7IQXYe/LVuRxUUnA362ZzUB5A28GujFhs+/mjXJfcOIzCBp9l5Vb2qOoFMOuEV4bJmBAJqOQW+IEigySh8PKmyZIg=
-X-HE-Tag: 1797864261-79902
-X-HE-Meta: U2FsdGVkX1+mGqN1rmX6FEThA+zVS8GK3YlWVOdQYj//SrD81jyjo6/c/XGbHGE2v5dnp65hKojkXcjNiF+z6FDjl7pLNwT2m8OR3EhalWOBQHUQvlaFdWBobrdcAJKpW8lCBquScrifFJCF4DdjXFKTLR9Y9YDcpCSdEV2y052RzXjQRbHQ4FtSr349d5jU8En6ImN3Tqeql3c1JCS2mk+fsZxY/dkLHVajiN129RvMXyCyOHExacYX1+fgV/jbHuU/64Q5TJb8fsB/RXgnZEOnaGRCB/BgTO+6+XIMS0PnL5OXVs78rUXdqeJC569qC+2aKYNwTlbf4OcD95sMYmXekzCgHw7j
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 
+On 2026-12-21 14:03:37 [+0100], Th=C3=A9o Lebrun wrote:
+> Cc: <stable+noautosel@kernel.org> # did the code even work?
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Linus,
+It is a UP so unless lockdep was enabled, it will never complain.
 
-RTLA updates for 7.5:
-
-- Fix tests reading rtla PID incorrectly on some systems
-
-  Several rtla runtime tests get the rtla process PID in a way that only
-  works if the system shell is bash.
-
-  Pass the parent PID of the system shell used for the test script invocation
-  explicitly to get rid of false negatives when the former is not bash.
-
-- Lock the memory of rtla timerlat user mode threads
-
-  When running rtla timerlat in user mode, the memory of the workload
-  thread may get swapped out.
-
-  Fault in and lock all memory before the thread switches to a real-time
-  priority, so that page faults don't show up as latency.
-
-- Clean up tracer state after SIGTERM
-
-  rtla only exits gracefully SIGINT and SIGALRM. When receiving SIGTERM,
-  the tracefs instances stay in place and osnoise options are not reset.
-
-  Attach the common signal handler to SIGTERM, too. As rtla runtime tests
-  use timeout which uses SIGTERM, this also makes sure tracefs is cleaned
-  up when the last test times out.
-
-- Run actions for rtla timerlat top --aa-only in BPF mode
-
-  When using rtla timerlat top with --aa-only option in BPF mode, actions
-  were skipped by mistake.
-
-  Restore the expected behavior shared by tracefs mode.
-
-- Always reset stop tracing before starting instances
-
-  rtla may stop tracing prematurely because of a pre-set osnoise option.
-
-  Reset the option to zero early so that the race does not occur.
-
-
-Please pull the latest trace-tools-v7.5 tree, which can be found at:
-
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
-trace-tools-v7.5
-
-Tag SHA1: 985485b59fe787c429c30f1b98d39b77b5508390
-Head SHA1: a3b0ecd75b4be7f21b68b1f87a8a856a361b701c
-
-
-Chaosheng Qu (1):
-      rtla: Handle SIGTERM during a run
-
-Daniel Wagner (1):
-      rtla/timerlat: Lock the memory of the user-space threads
-
-Tomas Glozar (6):
-      rtla/tests: Get rtla PID correctly when system shell is not bash
-      rtla/timerlat_top: Trigger actions with --aa-only in BPF mode
-      rtla/tests: Test --aa-only with actions
-      rtla: Always reset stop tracing before starting instances
-      rtla/tests: Pass non-match argument in check_with_osnoise_options()
-      rtla/tests: Test reset of osnoise stop tracing options
-
-----
- tools/tracing/rtla/src/common.c                    | 18 +++++++++++---
- tools/tracing/rtla/src/common.h                    |  2 +-
- tools/tracing/rtla/src/osnoise.c                   |  2 +-
- tools/tracing/rtla/src/timerlat.c                  |  2 +-
- tools/tracing/rtla/src/timerlat_top.c              | 24 ++++++++++---------
- tools/tracing/rtla/src/timerlat_u.c                |  8 +++++++
- tools/tracing/rtla/tests/engine.sh                 |  7 +++---
- tools/tracing/rtla/tests/osnoise.t                 | 22 ++++++++++-------
- .../rtla/tests/scripts/check-cgroup-match.sh       |  6 +++--
- tools/tracing/rtla/tests/scripts/check-cpus.sh     |  4 +++-
- .../rtla/tests/scripts/check-housekeeping-cpus.sh  |  5 ++--
- tools/tracing/rtla/tests/scripts/check-priority.sh | 10 +++++---
- .../tests/scripts/check-user-kernel-threads.sh     |  5 +++-
- .../rtla/tests/scripts/lib/get_workload_pids.sh    | 12 ++++++----
- tools/tracing/rtla/tests/timerlat.t                | 28 +++++++++++++---------
- 15 files changed, 102 insertions(+), 53 deletions(-)
----------------------------
+Sebastian
