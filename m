@@ -1,112 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873864;
-	b=egonrJpDd7RGyb/p7fy4XCttMHdxtwIvfQKbM/UwtLZuWQUn73LMVBHuktj2Ld/3jhS+
-	 Me8g9JY1UN6bwQ6v9w0kS1K6bEp2w/qtJuGfQOfKNe7+GiMoTN3bl+a6tvD848z1kGetj
-	 7ZgBzfmD/jjfBa60ffa0LpETFTnXNo18wIinmUAYdE6GNvCYhEBTMpZmCia621thxMbNz
-	 +SdQyojnmfxMyWyzocI35GK7qctWmKUDAyYQGXOrYul1+2wkO+rXn76D6zATHK9ZZezXK
-	 t5yDJkn/J5tWXXBFOv6YxxvepEdyN/6xXnohD06rIzhJa2z19oIVKhRaOZD7EXYNbcQ==
+	t=1797873870;
+	b=Wv/Gmet+mTRaPbUPP1AJOjTjpNfaMFikPeiLMnfK80BrNNtj3svEv40ezLOoziQgSnJw
+	 OgKJNgWBPZRXQwewB4iUh+fOYOfwi8fqi6CNQvXqUpRghrvvu7sLOfoDqdI4kyk/ip2vO
+	 rpnFPsG0zE5303br4lHDLOr19s8cgW2G0Yd4+wtjkD8b09fz7OoM8lD5/pAzKZ3yyMoWF
+	 b+/dlJkqITFkPTC5ICIzLVHqvEHHHJyxEJE/ocT5L8PgZVFip2qp/2mjpndRAAp8DWPZP
+	 C61ctjk5To1zGDdp6IepXIdbqb9rzSnnVj+onAAiIWH5dVKHlKiy7l++ghUSpK/okRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xkjPYQg7Eq6NoA14byLs6fQNLIqHGnD96tJ8vBEi/3Y=;
-	b=TijJG50goeCoGU27AzH4dlWfS739XWEy9nZS28U30b7toeul/ZkwiK2uivGiahHZnq24
-	 a3ngtcw9FF4d23RnqhxKW3abTH9KKBy/Q5laYc+FKTpDWoU5uAczrqhKplEf87lXUhqce
-	 0DQUmMoJVX1m27lwM/jn14DJrx/3VBNEiyYWckEr+9/r4nRvlnKMHH6zDVUdrojqNRb1V
-	 ooTZKEUMk5DZ2URReqpP4lp+mrnuQdeWp3BsS0d81nMnYyySSeEQYECGaQNAL/44jMb78
-	 PmvkXTMJBMe9F0eWaDs0VtOivmq7XjoruQxfClq/97mHYe+Zdk7x0fqAadlhFPVbZFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873870;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=+Jvh8MMHzW4Pp1JCFS2w7wgQL/S1W89XiPYa6WexDw8=;
+	b=bil/teazHVn4M4LqV1pnFoO9vJtF5o++Q2YrYasU15/Zrf8flRCgy1FO664r/YSg7J6/
+	 1JxpOzY1RyIGq10W9x/+olQHDFAXuGX+dDN8YPP32GTyLwLPoXfvQJ4AL6QM3NQCFTtnc
+	 Wjtr/FFMqSh6OEcc/tWs2luJZYc4v0Gl0srVq1pZjIljjJXe+B+KnNYH6cpM+6ru+OhEg
+	 samR5ttz0IvkLajx0P9MZ3/q1OoqUNQ6gEa403eZoSbBKqaarYqtVAEs3N2oTHJTFxv1M
+	 kS4AsSbzys1M5LT0u+a+tFbCKZkHygyVD2s/hOmk3eRyX2yDoQyYca5/D/V0AxfBILw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sE8ADxuc;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djPpnXWx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042E360C40C6
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042E360C40C6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C1608683D;
+	Mon, 21 Dec 2026 17:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sE8ADxuc
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1ded16011so2651963a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:24:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873862; x=1798478662; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xkjPYQg7Eq6NoA14byLs6fQNLIqHGnD96tJ8vBEi/3Y=;
-        b=sE8ADxucfepCBjDp+/iNSAJ2adI75kT4SzqcgvRPMCoknT4AjzJ4f7qhc50GhVOMEs
-         OQWKmWGT/MrUTN0uIefXJBAEfjFKO7k23p1XnINx7ooSgEMrjK0gl24xXQEHu45ZCUSU
-         V+taPKCR9vIhQKB57ub4QFex6rqf+ACy82beXRsalTah91dhWiR0aY+EXD33taok2Aw0
-         /1N9ERFteJuevRwiaQj3lQmUNA4xosOobS+nHed6Bu74lV8tA5kM/i+kaJwybPog6r6t
-         Vlom8fwBAdbRYfI8X7NKKFu/2kOtCwUY2DF4dfYKfH68VEg0qt4UgnktXHkToAQT7Ws2
-         j7mQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873862; x=1798478662;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xkjPYQg7Eq6NoA14byLs6fQNLIqHGnD96tJ8vBEi/3Y=;
-        b=e32KYN7O/Q8S+4yct4ls9c1ZJhqNV6LrunaIIma2CUvMkc87AOalaIkrPmr34/TwSC
-         lz2LYo45TlgSd1jZbtPZWQUZ76CS/KPtxtcuHLARwoQETz0dBXSTq4Sa2ZIIIrQggxHz
-         ZCxcOK2bK8xY5mqXjQWCbZGjpquauRz1fh2gl+XtQabTPHbRPGKTNC6Fw1crl/Gh3GGE
-         lun83cP21DijklI4VMrRFvGnSAG31Cf8/x05FYlBkzU63fJHDRjPWlUD1SN6H+piIYg9
-         cqNjwFra0gbE9DUq0p03IJiuSuciLxMrfwff+fT9gXqlqc7obNt+ElCUvEdIRdpfK8AB
-         Ak/A==
-X-Forwarded-Encrypted: i=1; AL+hErG7GUJDRPbnya4loqIhYo4nn1h6uge8JWc+gyRTR5VBUx9BnQHpGiZ6ygkuxLgIGbxjIqBH8QAwX9gF4tM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvOp5H4MhfSOXEVaTb2G/XxgORt6jc158SVpVwwlWW9zhgfJvx
-	pxYC9Mr/UuvH3C57GBJfFCRKSJzFQNIMLvHHwpBlpeMl+W7GnpCD48UI
-X-Gm-Gg: AZFdTZduNWJDcU3k10lxIQ4StV+/pbvZC5jatf7FmqEn14R4oKajyfSu/kx66EShrs5
-	dew6d79RguCbz2AU69L5cMeViQDtnL7y4yEQpnJj8DzJeb1437oUTo+gxQDbfXFLBI3nXh70QUq
-	m2Mocr/7kwySiJnS+zLAuJNy6qCecMsPAKfSHb/BGRu0KnxKWR3IL1uNWqinhExmn/exUQsnaRk
-	VD9j9SPho/OTwrN11/OYLZKu9pNRTjMS0O+Fk4HW6vM026OTcfgGlN4M70ZlXTQuBY8RU7PaN3N
-	HuoluYgI2eoJKEDQW5rkuTLUXuBFjEdER3wFpssjaodNaLALG+M3sRG6ROENGuZvYEKW2ybskls
-	miIQjDqGCg4bYElcVrVNDeSVnzyrEIrI3NBe94xYAYW6h4I+gUM7/bgrUcgWvHyyw/gwx3K90vK
-	u2NqydRQYRhZknfFutdhauhhjW+G2lVs9ls07ccxU6DembYPlEqI+KJlaD/Fn6oCucgcRgcLLq1
-	TfMr0w79dBSoU8p7qQK4XQs93XJuprCcSyyVY31J8TUVbIwkdNunpAu7b9kQzbv8Xm7PKSRzS8Q
-	SafMdO0GiAhixConzR6dB7gkFrOVYP4SJC4GDvfYPjGQwPH74HzfDA4l9KM6NozmDgTAgTdDUwV
-	bwtC66Lhln28RiyQ=
-X-Received: by 2002:a05:6a21:8a93:b0:41b:4d92:ed09 with SMTP id adf61e73a8af0-42ccfd8a0e9mr7353959637.20.1797873862063;
-        Mon, 21 Dec 2026 09:24:22 -0800 (PST)
-Received: from localhost.localdomain ([182.8.41.239])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 09:24:21 -0800 (PST)
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djPpnXWx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135D71F000E8;
+	Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873870;
+	bh=+Jvh8MMHzW4Pp1JCFS2w7wgQL/S1W89XiPYa6WexDw8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=djPpnXWxWvnuHRDqk/9YE6WRqSFYc1RUW5+X4T9sf15Lm1IXADwtoHBFNam989wD4
+	 owoPwQfgMemI4NN1MIoTAA7QQXRZPW0egdsxfFr905hn64tdvgSltcT6kTPiOIswCi
+	 r4ikoWDaQfFwtJuUb+8d/kVu/kcTFUwGlNv1HM52zCi8hvZgKE12Hr//UYWN+d2F15
+	 ONbXNMEOtrEIGJN0E6UlvS+Y0sQtUce3DyjstQhxPzm+sCtTW3WhIhRBuRuBo/W3ax
+	 Ww4sHneyyAG1/RQnXd8vFAItEK9n/1BpPV5XeSGCwcfEa0IeLtRqKSDAcydr5w1MX9
+	 HLOGJ6R2doDZg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
 	Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Bruce Robertson <brucer42@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
+	Sasha Levin <sashal@kernel.org>,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v9 3/4] rust: add minimal IIO subsystem abstractions
-Date: Tue, 22 Dec 2026 00:23:56 +0700
-Message-ID: <20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
-X-Mailer: git-send-email 2.50.0
-In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: rt5682s: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:54:41 -0500
+Message-ID: <20261221171316.1184659-366-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,675 +68,309 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add minimal Rust abstractions needed to register direct-mode IIO
-devices exposing read_raw channel information, and clarify the
-iio_info.read_raw kernel-doc in include/linux/iio/iio.h.
+From: Chancel Liu <chancel.liu@nxp.com>
 
-Provide a type-safe IioChanInfo selector, IioVal return types, and an
-IioDriver trait. Add a C callback trampoline that validates the channel
-information selector, invokes the Rust driver, and converts IioVal into
-the representation expected by the IIO core. Access iio_dev private data
-through a rust_helper_iio_priv() helper in rust/helpers/iio.c.
+[ Upstream commit c580cd416b684a4411a842010ce88bd114b75340 ]
 
-Use typestate to distinguish unregistered and registered devices.
-Registration is unsafe (requiring the registered device not to be leaked
-via mem::forget) and returns an owned registered device bound to the
-parent lifetime, whose destructor unregisters it before destroying its
-Rust private data and releasing the allocation reference.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind.  Getting
+the codec clock with devm_clk_get_optional(component->dev, ...) in the
+component probe chain therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-Allow private data to borrow resources tied to the bound parent
-lifetime. This lets drivers capture bus-specific resources during probe
-and use them directly from subsystem callbacks without recovering them
-from a generic parent device.
+Move the devm_clk_get_optional() to rt5682s_i2c_probe() so the clk
+reference is tied to the physical device lifetime.
 
-Accept only INDIO_DIRECT_MODE, gate the module under #[cfg(CONFIG_IIO)]
-to support modular builds (IIO=m), and add MAINTAINERS entries for IIO
-Rust support.
-
-Suggested-by: Shuai Liu <847807867@qq.com>
-Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-13-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- MAINTAINERS                     |   8 +
- include/linux/iio/iio.h         |   6 +-
- rust/bindings/bindings_helper.h |   1 +
- rust/helpers/helpers.c          |   1 +
- rust/helpers/iio.c              |  12 +
- rust/kernel/iio.rs              | 522 ++++++++++++++++++++++++++++++++
- rust/kernel/lib.rs              |   2 +
- 7 files changed, 550 insertions(+), 2 deletions(-)
- create mode 100644 rust/helpers/iio.c
- create mode 100644 rust/kernel/iio.rs
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2b8..3626179b7bb0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12972,6 +12972,12 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
- F:	drivers/iio/multiplexer/iio-mux.c
+LLM Generated explanations, may be completely bogus:
+
+**Backport `c580cd416b684` to the checked-out Linux `v7.3.6` tree.**
+Each card bind that reaches the RT5682S clock lookup acquires another
+MCLK reference when the clock exists. Card unbind leaves that reference
+on the still-bound I²C device. The patch acquires MCLK once per codec
+probe, applies cleanly, and compiles with `CONFIG_COMMON_CLK` both
+enabled and disabled. RT5682S hardware testing remains unverified.
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: codecs: rt5682s`. The verb is **Move**. The
+stated intent is to acquire the codec master clock during I²C probe. |
+| 1.2 Tags | `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`
+· `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link: https://pa
+tch.msgid.link/20260923061305.4041197-13-chancel.liu@oss.nxp.com` ·
+`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are all four
+trailers. |
+| 1.3 Body | The author describes references accumulating across card
+bind/unbind cycles because `component->dev` belongs to the I²C codec.
+The message gives no affected version, crash trace, or measured user
+symptom. |
+| 1.4 Hidden fix | The subject sounds like code movement, but the body
+explicitly identifies a resource leak. Changing which probe performs the
+lookup changes how often the driver acquires the resource. |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/rt5682s.c`, with **7
+insertions and 5 deletions** across two functions. |
+| 2.2 Hunks | `rt5682s_dai_probe_clks()` drops the optional MCLK lookup
+and its error check. It still registers the DAI clocks and initializes
+LRCK. `rt5682s_i2c_probe()` gains the same lookup and error check after
+regmap setup and before regulator acquisition, under
+`CONFIG_COMMON_CLK`. Both changes affect initialization. |
+| 2.3 Mechanism | The managed clock helper adds a devres record to the
+codec device on every successful lookup. A real clock also gains a
+consumer handle and a clock-core reference. The old component-probe path
+can repeat while those resources remain live. |
+| 2.4 Quality | The device, clock name, optional-clock semantics, and
+error propagation are preserved. The meaningful timing change is that a
+lookup error, including `-EPROBE_DEFER`, now stops I²C probe before
+regulator setup. The patch changes no locking, clock rates, or public
+interfaces. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `bdd229ab26be9` introduced the driver and its component-
+probe `devm_clk_get()` in the v5.16 development cycle. `17cf9faeba463`
+later converted it to `devm_clk_get_optional()` in place. Both commits
+are ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer. Inspection of the original
+driver and the helper conversion establishes that the lifetime mismatch
+predates the conversion. |
+| 3.3 File history | Local changes include jack-work shutdown
+(`4771f7d61e069`) and clock-provider error propagation
+(`3ff810b9bebe5`). Neither moves or releases MCLK. The candidate belongs
+to a codec-wide series. |
+| 3.4 Author | Chancel Liu is a recurring ASoC contributor. Local
+history includes `fsl-asoc-card` clock management and `fsl_sai` resume
+fixes. `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown
+among the ASoC maintainers. |
+| 3.5 Prerequisites | The local driver already has the clock field,
+helper, configuration guard, and I²C callback. The patch applies and
+compiles independently of the other series members. |
+
+### Phase 4 — Mailing-list review
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission | `b4 dig` matched patch **12/21**. It found v1 on
+September 21 and v2 on September 23, 2026. Both revisions and the commit
+have identical patch IDs. Cezary Rojewski requested the `codecs:`
+subject prefix and gave his review. No technical objection or stable
+nomination appeared in the patch-specific replies found.
+[Review](https://lists.openwall.net/linux-kernel/2026/09/21/2686) · [v2
+submission](https://patch.msgid.link/20260923061305.4041197-13-
+chancel.liu@oss.nxp.com) |
+| 4.2 Reviewers | `b4 dig -w` confirmed recipients included Realtek
+maintainer Oder Chiou, ASoC maintainers Mark Brown and Liam Girdwood,
+Intel ASoC maintainer Cezary Rojewski, `linux-sound`, and `linux-
+kernel`. Rojewski supplied the review trailer. |
+| 4.3 Bug report and testing | The author explicitly says the individual
+codec fixes came from code analysis. Repeated bind/unbind testing
+confirmed the pattern on **WM8962**. The author had no RT5682S hardware
+for this test. No independent RT5682S report or affected-user count was
+found. [Series cover letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The series applies lifetime fixes to multiple codec
+drivers. The RT5682S patch touches only its own driver and uses existing
+local APIs. |
+| 4.5 Stable discussion | Scoped `lei` searches of the stable archive
+returned no matching RT5682S MCLK or card-unbind discussion. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are
+`rt5682s_dai_probe_clks()` and `rt5682s_i2c_probe()`. |
+| 5.2 Callers | `rt5682s_probe()` calls the DAI clock helper as the ASoC
+component’s `.probe` callback. The I²C core independently invokes
+`rt5682s_i2c_probe()` through the codec’s `i2c_driver.probe`. |
+| 5.3 Callees and ownership | The codec registers its component with
+`&i2c->dev`, which ASoC stores in `component->dev`. Card removal invokes
+`rt5682s_remove()`, which resets the codec. The I²C core releases the
+codec’s devres group on driver removal or failed I²C probe. [Component
+allocation](file:///home/sasha/linux-cve/sound/soc/soc-component.c) |
+| 5.4 Reachability | The Intel SOF RT5682 machine driver supports
+RT5682S and registers its card on a separate platform device. Card bind
+reaches `soc_probe_link_components()` → `soc_probe_component()` →
+`snd_soc_component_probe()` → `rt5682s_probe()`. The machine driver's
+owner-writable sysfs bind/unbind attributes provide an administrative
+path to this lifecycle. |
+| 5.5 Similar code | The sibling RT5682 I²C driver already acquires MCLK
+in bus probe. Local RT5640, RT5616, and RT5514 drivers show the
+component-probe pattern addressed by separate patches in the series.
+[RT5682 sibling](/home/sasha/linux-
+cve/sound/soc/codecs/rt5682-i2c.c:280) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, commit
+`1a0388846138e`. The lookup is still in component probe. [Local
+lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5682s.c:2850) |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
+second hunk matched with a 22-line offset. Applying the original patch
+to a temporary copy required no edits. |
+| 6.3 Equivalent fix | File history and direct inspection of component
+removal, card cleanup, and I²C teardown found no equivalent MCLK
+lifetime fix in this checkout. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The affected code
+belongs to one Realtek ASoC codec driver. |
+| 7.2 Activity | The latest 20 local `sound/soc/codecs/` commits include
+active work on power-down handling, runtime PM during unbind, and MCLK
+gating. The RT5682S lookup itself dates to the original driver. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using the RT5682S I²C driver with
+`CONFIG_COMMON_CLK=y`. The codec’s DT binding explicitly supports an
+input named `mclk`. |
+| 8.2 Trigger | Another card bind reaches clock setup while the codec
+I²C driver remains attached. This is a card-lifecycle operation. The
+verified manual path requires owner-write access to driver sysfs
+attributes. No unprivileged trigger or field frequency was established.
+|
+| 8.3 Severity | **MEDIUM.** Each successful lookup of a supplied MCLK
+retains another reference until codec-driver teardown. Even when the
+optional clock is absent, this tree’s helper adds a devres record for
+the successful `NULL` result. No crash, OOM, or audio outage was
+verified. |
+| 8.4 Trade-off | **Moderate benefit, low risk.** The patch prevents
+cumulative retention at a verified call site with a small, independently
+buildable change. The principal uncertainty is hardware behavior with
+the earlier lookup. DAI clock-provider registration still runs at
+component probe, so this finding is specific to MCLK acquisition. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the local ownership and call paths demonstrate
+repeated retention, the original diff applies, both clock configurations
+compile, and the patch received subsystem review. **Against:** the
+affected path is limited to card binding, and the lookup moves earlier.
+**Unresolved:** RT5682S runtime validation and field incidence. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** for source
+verification and local compile testing, with the hardware limit above.
+**2. Real bug — PASS** for demonstrated resource retention. **3.
+Important issue — PASS** for a repeatable kernel resource leak of
+moderate severity. **4. Small and contained — PASS** for one file,
++7/−5. **5. No new feature or API — PASS. 6. Applies locally — PASS** by
+direct application and compilation. |
+| 9.3 Exceptions | No exception is needed. This qualifies as a resource-
+lifetime fix. |
+| 9.4 Decision basis | The local tree contains the bug, and the
+candidate removes the repeated acquisition without needing companion
+patches. |
+
+### Verification
+
+- **Phase 1.** Matched the subject to `c580cd416b684` and read the full
+  Git commit object. Its body and four trailers match the supplied
+  candidate.
+- **Phase 2.** `git show --numstat --patch` established the line count
+  and both hunks. Read the complete clock helper, registration path, I²C
+  probe, and guarded `mclk` field.
+- **Phase 3.** Ran line-scoped `git blame`, inspected both historical
+  implementations, and used `git merge-base --is-ancestor` against
+  `HEAD` and release boundaries. Path-limited file, subject, and author
+  histories established the related changes. Checked maintainer roles in
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches
+  failed and some `b4` thread requests returned HTTP 503. `lei`
+  retrieved the individual submissions, review, and cover letter. `git
+  patch-id --stable` returned `b2c489b8e447` for both submissions and
+  the commit. Separate stable-archive queries returned no matches.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced the SOF machine driver, card bind/unbind, codec
+  callbacks, sysfs permissions, and I²C devres cleanup. Checked sibling
+  codec acquisition sites. [Card bind](/home/sasha/linux-
+  cve/sound/soc/soc-core.c:2063) · [Codec removal](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5682s.c:2880) · [I²C
+  teardown](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:623)
+- **Phase 6.** Checked the release tag and Makefile version, compared
+  the local file with the upstream parent, and dry-applied the patch.
+  Built the patched `rt5682s.o` in two isolated x86-64 configurations
+  with `CONFIG_SND_SOC_RT5682S=m`. Both builds exited successfully.
+  `objdump` located the sole `devm_clk_get_optional` call in
+  `rt5682s_i2c_probe()` with common clocks enabled. `nm` confirmed the
+  reference was absent with common clocks disabled. The checkout’s codec
+  source still matched `HEAD` afterward.
+- **Phase 7.** Inspected codec Kconfig, Makefile, maintainer coverage,
+  and the 20 most recent path-limited codec commits.
+- **Phase 8.** Checked `clk_get_optional()`, `__devm_clk_get()`,
+  `clk_hw_create_clk()`, and the release callback. These establish the
+  `NULL` case, devres allocation, real-clock reference increment, and
+  eventual `clk_put()`. [Managed clock acquisition](/home/sasha/linux-
+  cve/drivers/clk/clk-devres.c:22) · [Clock reference
+  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261)
+- **Phase 9.** Checked the local stable rules against the diff,
+  applicability check, and build results. RT5682S hardware behavior,
+  field frequency, and system-level failure remain **unverified**.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+
+**YES**
+
+ sound/soc/codecs/rt5682s.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
+index 7a196fab623a9..034ca93a012ba 100644
+--- a/sound/soc/codecs/rt5682s.c
++++ b/sound/soc/codecs/rt5682s.c
+@@ -2846,11 +2846,6 @@ static int rt5682s_dai_probe_clks(struct snd_soc_component *component)
+ 	struct rt5682s_priv *rt5682s = snd_soc_component_get_drvdata(component);
+ 	int ret;
  
-+IIO RUST SUPPORT
-+M:	Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+S:	Maintained
-+F:	rust/helpers/iio.c
-+F:	rust/kernel/iio.rs
-+
- IIO SCMI BASED DRIVER
- M:	Jyoti Bhayana <jbhayana@google.com>
- L:	linux-iio@vger.kernel.org
-@@ -12996,6 +13002,8 @@ F:	drivers/iio/
- F:	drivers/staging/iio/
- F:	include/dt-bindings/iio/
- F:	include/linux/iio/
-+F:	rust/helpers/iio.c
-+F:	rust/kernel/iio.rs
- F:	tools/iio/
+-	/* Check if MCLK provided */
+-	rt5682s->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5682s->mclk))
+-		return PTR_ERR(rt5682s->mclk);
+-
+ 	/* Register CCF DAI clock control */
+ 	ret = rt5682s_register_dai_clks(component);
+ 	if (ret)
+@@ -3130,6 +3125,13 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
  
- IIO CORE KUNIT TESTS
-diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
-index 9b63785d5aec..e2ffb2b35126 100644
---- a/include/linux/iio/iio.h
-+++ b/include/linux/iio/iio.h
-@@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
-  * @read_raw:		function to request a value from the device.
-  *			mask specifies which value. Note 0 means a reading of
-  *			the channel in question.  Return value will specify the
-- *			type of value returned by the device. val and val2 will
-- *			contain the elements making up the returned value.
-+ *			type of value returned by the device. val and val2
-+ *			point to writable integer storage valid for the
-+ *			duration of the callback. The return value determines
-+ *			which outputs contain meaningful data.
-  * @read_raw_multi:	function to return values from the device.
-  *			mask specifies which value. Note 0 means a reading of
-  *			the channel in question.  Return value will specify the
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc7..351452f6312c 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -64,6 +64,7 @@
- #include <linux/fwctl.h>
- #include <linux/fs.h>
- #include <linux/i2c.h>
-+#include <linux/iio/iio.h>
- #include <linux/interrupt.h>
- #include <linux/io-pgtable.h>
- #include <linux/ioport.h>
-diff --git a/rust/helpers/helpers.c b/rust/helpers/helpers.c
-index d62c7be1ca7b..ae934fcfaa55 100644
---- a/rust/helpers/helpers.c
-+++ b/rust/helpers/helpers.c
-@@ -67,6 +67,7 @@
- #include "fs.c"
- #include "fwctl.c"
- #include "gpu.c"
-+#include "iio.c"
- #include "interrupt.c"
- #include "io.c"
- #include "irq.c"
-diff --git a/rust/helpers/iio.c b/rust/helpers/iio.c
-new file mode 100644
-index 000000000000..9e5d911bdb5e
---- /dev/null
-+++ b/rust/helpers/iio.c
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <linux/iio/iio.h>
-+
-+#if IS_ENABLED(CONFIG_IIO)
-+
-+__rust_helper void *rust_helper_iio_priv(const struct iio_dev *indio_dev)
-+{
-+	return iio_priv(indio_dev);
-+}
-+
++#ifdef CONFIG_COMMON_CLK
++	/* Check if MCLK provided */
++	rt5682s->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5682s->mclk))
++		return PTR_ERR(rt5682s->mclk);
 +#endif
-diff --git a/rust/kernel/iio.rs b/rust/kernel/iio.rs
-new file mode 100644
-index 000000000000..43b384230137
---- /dev/null
-+++ b/rust/kernel/iio.rs
-@@ -0,0 +1,522 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+//! IIO subsystem abstractions.
-+//!
-+//! Provides [`Device`] for allocating and registering an IIO device, and
-+//! [`IioDriver`] for implementing `read_raw` callbacks. Implementing the
-+//! trait requires validating the raw channel specifications.
-+//!
-+//! C header: [`include/linux/iio/iio.h`](srctree/include/linux/iio/iio.h)
 +
-+use crate::{
-+    bindings::{
-+        __iio_device_register,
-+        iio_chan_spec,
-+        iio_dev,
-+        iio_device_alloc,
-+        iio_device_free,
-+        iio_device_unregister,
-+        iio_info,
-+        iio_priv,
-+        INDIO_DIRECT_MODE, //
-+    },
-+    device::{
-+        self,
-+        Bound, //
-+    },
-+    error::to_result,
-+    prelude::*, //
-+};
-+
-+use core::{
-+    marker::PhantomData,
-+    mem::forget,
-+    num::NonZeroI32,
-+    ptr::drop_in_place, //
-+};
-+
-+/// IIO value type: single integer (`IIO_VAL_INT`).
-+const IIO_VAL_INT: c_int = crate::bindings::IIO_VAL_INT as c_int;
-+
-+/// IIO value type: integer plus micro part (`IIO_VAL_INT_PLUS_MICRO`).
-+const IIO_VAL_INT_PLUS_MICRO: c_int = crate::bindings::IIO_VAL_INT_PLUS_MICRO as c_int;
-+
-+/// IIO value type: integer plus nano part (`IIO_VAL_INT_PLUS_NANO`).
-+const IIO_VAL_INT_PLUS_NANO: c_int = crate::bindings::IIO_VAL_INT_PLUS_NANO as c_int;
-+
-+/// IIO value type: fractional (`IIO_VAL_FRACTIONAL`).
-+const IIO_VAL_FRACTIONAL: c_int = crate::bindings::IIO_VAL_FRACTIONAL as c_int;
-+
-+/// Generates a Rust enum wrapper for C `enum iio_chan_info_enum`.
-+///
-+/// This macro creates a type-safe enum with automatic `TryFrom<u32>`
-+/// conversion. Drivers match directly on `IioChanInfo` variants in
-+/// `read_raw`, and the compiler enforces match exhaustiveness.
-+/// Additional variants can be added as drivers require them.
-+macro_rules! build_iio_chan_info_enum {
-+    (
-+        $(
-+            $(#[$meta:meta])*
-+            $rust_name:ident = $c_const:ident
-+        ),* $(,)?
-+    ) => {
-+        /// Channel information selector for [`IioDriver::read_raw`].
-+        ///
-+        /// Wraps supported C `enum iio_chan_info_enum` values identifying
-+        /// the requested channel information.
-+        ///
-+        /// Conversion from an unsupported value returns `EINVAL`.
-+        #[repr(u32)]
-+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+        pub enum IioChanInfo {
-+            $(
-+                $(#[$meta])*
-+                $rust_name = crate::bindings::$c_const,
-+            )*
-+        }
-+        impl TryFrom<u32> for IioChanInfo {
-+            type Error = Error;
-+
-+            #[inline]
-+            fn try_from(value: u32) -> Result<Self, Self::Error> {
-+                match value {
-+                    $( crate::bindings::$c_const => Ok(IioChanInfo::$rust_name), )*
-+                    _ => Err(EINVAL),
-+                }
-+            }
-+        }
-+    };
-+}
-+
-+build_iio_chan_info_enum! {
-+    /// Raw unprocessed value from the channel (`IIO_CHAN_INFO_RAW`).
-+    ///
-+    /// For sensors, this is typically the ADC reading or register value
-+    /// before any scaling or offset correction.
-+    Raw = iio_chan_info_enum_IIO_CHAN_INFO_RAW,
-+
-+    /// Scale factor for converting raw values to channel units
-+    /// (`IIO_CHAN_INFO_SCALE`).
-+    ///
-+    /// Apply any offset before scaling: `(raw + offset) * scale`.
-+    /// The unit is defined by the IIO ABI for the channel type.
-+    Scale = iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
-+}
-+
-+/// Represents the return value of a `read_raw` operation.
-+///
-+/// Each variant corresponds to an `IIO_VAL_*` constant and tells the
-+/// IIO core how to format `val` and `val2` for userspace.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum IioVal {
-+    /// A single integer value.
-+    Int(i32),
-+
-+    /// A fractional value represented as `val / val2`.
-+    /// The denominator is `NonZeroI32` to prevent division-by-zero in
-+    /// `iio_format_value()`.
-+    Fractional(i32, NonZeroI32),
-+
-+    /// An integer part and a fractional part in millionths
-+    /// (`IIO_VAL_INT_PLUS_MICRO`).
-+    ///
-+    /// For negative values, put the sign on the integer part, or on the
-+    /// fractional part when the integer part is zero. For example,
-+    /// `IntPlusMicro(-1, 500_000)` represents -1.5, and
-+    /// `IntPlusMicro(0, -500_000)` represents -0.5.
-+    /// The fractional part should be in -999_999..=999_999.
-+    IntPlusMicro(i32, i32),
-+
-+    /// An integer part and a fractional part in billionths
-+    /// (`IIO_VAL_INT_PLUS_NANO`).
-+    ///
-+    /// Uses the same sign convention as [`IioVal::IntPlusMicro`].
-+    /// The fractional part should be in -999_999_999..=999_999_999.
-+    IntPlusNano(i32, i32),
-+}
-+
-+/// Trait implemented by IIO driver private data.
-+///
-+/// # Safety
-+///
-+/// The channel specifications returned by `channels()` must satisfy the
-+/// IIO core's requirements. Channel types, modifiers, strings, and
-+/// pointer/count pairs must be valid. Referenced storage must remain
-+/// valid for every access by the IIO core. In particular, `type_` and
-+/// (when `modified` is set) `channel2` must be valid enum discriminants,
-+/// as the IIO core indexes name tables with them without bounds checks.
-+///
-+/// Channels must not expose events, buffers, extended attributes,
-+/// available-value attributes, parent channel links (`parent`), or
-+/// `has_ext_scan_type` / `ext_scan_type`. All unsupported pointer and flag
-+/// fields must be null/zero. This abstraction currently supports only
-+/// channel information handled by its `read_raw` callback.
-+pub unsafe trait IioDriver: Send + Sync {
-+    /// Called by the IIO core to read channel information.
-+    ///
-+    /// `chan` identifies the channel, and `info` selects the requested
-+    /// information, such as its raw value or scale. Implementors must
-+    /// capture bus-specific resources during initialization rather than
-+    /// deriving them from a generic parent reference.
-+    fn read_raw(&self, chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal>;
-+
-+    /// Returns the channel specifications for this driver.
-+    ///
-+    /// An empty slice is rejected by `Device::build_device()`.
-+    fn channels(&self) -> &'static [iio_chan_spec];
-+}
-+
-+/// C-compatible trampoline for the `iio_info.read_raw` callback.
-+///
-+/// # Safety
-+///
-+/// Callers must ensure that:
-+/// - `indio_dev` points to a valid `iio_dev` allocated with space for `T`.
-+///   Its private data contains an initialized `T` that remains valid and
-+///   may be shared for the duration of this callback.
-+/// - `chan` points to a valid channel specification for `indio_dev`.
-+/// - `val` and `val2` are non-null, properly aligned pointers to writable
-+///   `c_int` storage valid for the duration of this callback.
-+/// - The parent of `indio_dev` remains bound for the entire callback.
-+///   Registration ownership and callback teardown must enforce this.
-+unsafe extern "C" fn read_raw_callback<T: IioDriver>(
-+    indio_dev: *mut iio_dev,
-+    chan: *const iio_chan_spec,
-+    val: *mut c_int,
-+    val2: *mut c_int,
-+    info: c_long,
-+) -> c_int {
-+    // SAFETY: `indio_dev` is valid and was allocated with `sizeof::<T>() > 0`
-+    // bytes of private data initialized in `Device::build_device()`.
-+    let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
-+
-+    // SAFETY: The callback contract guarantees that `priv_ptr` points to an
-+    // initialized `T` that remains valid for the duration of this callback.
-+    let driver = unsafe { &*priv_ptr };
-+
-+    // `info` is `long` from C. Negative values and values > u32::MAX
-+    // are unsupported iio_chan_info variants; both map to EINVAL.
-+    let info_enum = match u32::try_from(info)
-+        .ok()
-+        .and_then(|value| IioChanInfo::try_from(value).ok())
-+    {
-+        Some(info) => info,
-+        None => return EINVAL.to_errno(),
-+    };
-+
-+    match driver.read_raw(chan, info_enum) {
-+        Ok(IioVal::Int(v)) => {
-+            // SAFETY: `val` is valid per the function's Safety contract above.
-+            // `val2` is not written; `IIO_VAL_INT` signals to the IIO core
-+            // that only `val` carries meaningful data.
-+            unsafe {
-+                *val = v;
-+            }
-+            IIO_VAL_INT
-+        }
-+        Ok(IioVal::Fractional(v, v2)) => {
-+            // SAFETY: both `val` and `val2` are valid per the Safety contract.
-+            unsafe {
-+                *val = v;
-+                *val2 = v2.get();
-+            }
-+            IIO_VAL_FRACTIONAL
-+        }
-+        Ok(IioVal::IntPlusMicro(v, v2)) => {
-+            // SAFETY: both `val` and `val2` are valid per the Safety contract.
-+            unsafe {
-+                *val = v;
-+                *val2 = v2;
-+            }
-+            IIO_VAL_INT_PLUS_MICRO
-+        }
-+        Ok(IioVal::IntPlusNano(v, v2)) => {
-+            // SAFETY: both `val` and `val2` are valid per the Safety contract.
-+            unsafe {
-+                *val = v;
-+                *val2 = v2;
-+            }
-+            IIO_VAL_INT_PLUS_NANO
-+        }
-+        Err(e) => e.to_errno(),
-+    }
-+}
-+
-+// Device<T, State>: IIO device wrapper with typestate.
-+
-+/// Marker type for an unregistered IIO device.
-+pub struct Unregistered;
-+
-+/// Marker type for a registered IIO device.
-+pub struct Registered;
-+
-+/// An initialized IIO device awaiting registration.
-+///
-+/// The device borrows its parent for `'parent`. This keeps the parent valid
-+/// from allocation through registration and until this wrapper is destroyed.
-+pub struct UnregisteredDevice<'parent, T: IioDriver> {
-+    device: Device<'parent, T>,
-+}
-+
-+/// An owned IIO device with in-place initialized driver data.
-+///
-+/// Dropping a registered device unregisters it before destroying the driver
-+/// data. Dropping either state then releases the allocation reference with
-+/// `iio_device_free`.
-+///
-+/// # Invariants
-+///
-+/// - `indio_dev` points to an `iio_dev` allocated by `iio_device_alloc`,
-+///   and this wrapper owns its allocation reference.
-+/// - Its private storage contains exactly one initialized `T` that remains
-+///   at a fixed address until destroyed.
-+/// - The parent used for allocation remains valid and bound for `'parent`.
-+/// - `registered` is true exactly when this wrapper owns a successful
-+///   registration that has not been undone.
-+/// - While registered, the private data, callback code, vtable, channel
-+///   specifications, names, and their referenced storage satisfy the
-+///   publication contract of `UnregisteredDevice::register`.
-+/// - Registered destruction revokes supported callback access before
-+///   destroying `T`.
-+pub struct Device<'parent, T: IioDriver, State = Unregistered> {
-+    indio_dev: *mut iio_dev,
-+    registered: bool,
-+    _parent: PhantomData<&'parent device::Device<Bound>>,
-+    _data: PhantomData<(T, State)>,
-+}
-+
-+// SAFETY:
-+// - moving the wrapper does not move the separately allocated `iio_dev`
-+//   or its pinned private `T`;
-+// - `IioDriver` requires `T: Send`;
-+// - ownership of registration, private-data destruction, and allocation
-+//   release moves together with the wrapper;
-+// - the parent borrow remains valid for `'parent`.
-+unsafe impl<'parent, T: IioDriver, State> Send for Device<'parent, T, State> {}
-+
-+// SAFETY:
-+// - `IioDriver` requires `T: Sync` for shared callback access;
-+// - the wrapper exposes no mutable projection of `T` or `iio_dev`;
-+// - shared operations are performed through the IIO core and the
-+//   synchronization required by the driver's `T` implementation;
-+// - the parent borrow remains valid for `'parent`.
-+unsafe impl<'parent, T: IioDriver, State> Sync for Device<'parent, T, State> {}
-+
-+impl<'parent, T: IioDriver, State> Drop for Device<'parent, T, State> {
-+    fn drop(&mut self) {
-+        if self.registered {
-+            // SAFETY: `__iio_device_register` succeeded.
-+            //
-+            // iio_device_unregister() deletes the character device, disables
-+            // buffers, clears `info` while holding `info_exist_lock`, and removes
-+            // the remaining buffer sysfs state. Device removal also removes and
-+            // drains its sysfs files. In-kernel read helpers that use
-+            // `info_exist_lock` cannot race this `info` teardown.
-+            //
-+            // Any callback path not covered by those mechanisms requires a
-+            // separate teardown proof before this abstraction can expose it.
-+            unsafe { iio_device_unregister(self.indio_dev) };
-+        }
-+
-+        // SAFETY:
-+        // - Private storage was fully initialized in `build_device()` via
-+        //   `pin_init::raw_try_init()`.
-+        // - No `read_raw_callback` can run concurrently: either the device was
-+        //   never registered (`!self.registered`), or `iio_device_unregister()`
-+        //   above drained sysfs and cleared `info` under `info_exist_lock`.
-+        // - `drop_in_place` runs `T`'s destructor with exclusive access.
-+        // - `iio_device_free` releases this wrapper's kref via `put_device()`;
-+        //   `iio_dev_release()` does not access private storage even if
-+        //   external krefs keep `iio_dev` allocated longer.
-+        unsafe {
-+            let priv_ptr = iio_priv(self.indio_dev).cast::<T>();
-+            drop_in_place(priv_ptr);
-+            iio_device_free(self.indio_dev);
-+        }
-+    }
-+}
-+
-+impl<'parent, T: IioDriver> Device<'parent, T> {
-+    // All remaining fields are optional pointers or callback slots initialized
-+    // to NULL via `pin_init::zeroed()`, which the IIO core checks before use.
-+    const VTABLE: iio_info = iio_info {
-+        read_raw: Some(read_raw_callback::<T>),
-+        ..pin_init::zeroed()
-+    };
-+
-+    /// Allocates an unregistered IIO device and initializes its driver data
-+    /// in place.
-+    ///
-+    /// `parent` becomes the IIO device's parent. `name` supplies its name.
-+    /// Only `INDIO_DIRECT_MODE` is supported.
-+    ///
-+    /// Returns `EINVAL` if `modes` is not `INDIO_DIRECT_MODE`, if the
-+    /// private-data size or channel count cannot be represented by the
-+    /// corresponding C type, if `T` is zero-sized, if the channel list is
-+    /// empty, or if the private storage is not suitably aligned.
-+    /// Allocation and initialization errors are propagated.
-+    ///
-+    /// Call [`UnregisteredDevice::register`] to register the device.
-+    pub fn build_device<E>(
-+        parent: &'parent device::Device<Bound>,
-+        name: &'static CStr,
-+        modes: u32,
-+        init: impl PinInit<T, E>,
-+    ) -> Result<UnregisteredDevice<'parent, T>>
-+    where
-+        Error: From<E>,
-+    {
-+        if modes != INDIO_DIRECT_MODE {
-+            return Err(EINVAL);
-+        }
-+
-+        let modes = c_int::try_from(modes).map_err(|_| EINVAL)?;
-+
-+        let priv_size = c_int::try_from(size_of::<T>()).map_err(|_| EINVAL)?;
-+        if priv_size == 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        // SAFETY: `parent.as_raw()` returns a valid `struct device` pointer.
-+        // `iio_device_alloc` allocates an `iio_dev` with `sizeof(T)` bytes of
-+        // private data. Returns NULL on failure.
-+        let indio_dev = unsafe { iio_device_alloc(parent.as_raw(), priv_size) };
-+        if indio_dev.is_null() {
-+            return Err(ENOMEM);
-+        }
-+
-+        // SAFETY: `indio_dev` is non-null and was allocated by
-+        // `iio_device_alloc` with `priv_size > 0`, so `iio_priv()` returns a
-+        // non-null pointer to zeroed memory (`kzalloc`) sized for `T`.
-+        let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
-+        if !priv_ptr.is_aligned() {
-+            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
-+            // has not been initialized, so no destructor needs to run.
-+            unsafe { iio_device_free(indio_dev) };
-+            return Err(EINVAL);
-+        }
-+
-+        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
-+        // large enough for `T`. The private data remains at a fixed address in
-+        // the separate IIO allocation until it is dropped. On initialization
-+        // failure, the error path only frees the allocation.
-+        let init_result = unsafe { pin_init::raw_try_init(priv_ptr, init) };
-+        if let Err(e) = init_result {
-+            // SAFETY: `pin_init` guarantees partial-init rollback internally.
-+            // `priv_` memory was not fully initialized, so we only free the
-+            // container without running `T`'s destructor.
-+            unsafe { iio_device_free(indio_dev) };
-+            return Err(Error::from(e));
-+        }
-+
-+        // INVARIANT:
-+        // - `indio_dev` points to an allocation returned by `iio_device_alloc`;
-+        // - this wrapper owns one allocation reference;
-+        // - its private storage contains one fully initialized, pinned `T`;
-+        // - `_parent` records the bound parent borrow used for allocation;
-+        // - `_data` records ownership of `T` and the unregistered typestate;
-+        // - registration has not succeeded, so `registered` is false.
-+        let device = Self {
-+            indio_dev,
-+            registered: false,
-+            _parent: PhantomData,
-+            _data: PhantomData,
-+        };
-+
-+        // SAFETY: `priv_ptr` points to the initialized `T` owned by `device`.
-+        // It remains valid for this shared borrow.
-+        let channels = unsafe { (*priv_ptr).channels() };
-+        if channels.is_empty() {
-+            return Err(EINVAL);
-+        }
-+
-+        let num_channels = c_int::try_from(channels.len()).map_err(|_| EINVAL)?;
-+
-+        // SAFETY: `priv_ptr` is now fully initialized. We set up the IIO
-+        // device fields:
-+        // - `name` and `channels` provide static storage references.
-+        // - The caller of `register()` must uphold the publication lifetime
-+        //   requirements for module-backed metadata and its referenced storage.
-+        // - The reference to `VTABLE` is promoted to static storage.
-+        // - `modes` was checked to be `INDIO_DIRECT_MODE`, so registration
-+        //   does not expose unsupported buffer or trigger paths.
-+        // - `T`'s `IioDriver` safety contract guarantees that the channel
-+        //   specifications and their referenced storage satisfy the IIO
-+        //   core's requirements.
-+        unsafe {
-+            (*indio_dev).name = name.as_char_ptr();
-+            (*indio_dev).info = &Self::VTABLE;
-+            (*indio_dev).channels = channels.as_ptr();
-+            (*indio_dev).num_channels = num_channels;
-+            (*indio_dev).modes = modes;
-+        }
-+
-+        Ok(UnregisteredDevice { device })
-+    }
-+}
-+
-+impl<'parent, T: IioDriver> UnregisteredDevice<'parent, T> {
-+    /// Registers the IIO device.
-+    ///
-+    /// The returned owner unregisters the device when dropped.
-+    ///
-+    /// Dropping the returned [`Device`] calls `iio_device_unregister()`, which
-+    /// drains sysfs callbacks (`device_del()` / `kernfs_drain()`) and clears
-+    /// `indio_dev->info` under `info_exist_lock` so synchronized in-kernel
-+    /// `read_raw` consumers cannot race private-data teardown. Note that some
-+    /// preexisting C `inkern.c` metadata helpers do not take `info_exist_lock`
-+    /// or a reference on `driver_module`; this abstraction relies on the same
-+    /// module-lifetime assumptions as C IIO drivers.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The caller must guarantee all of the following:
-+    ///
-+    /// - The returned [`Device`] must not be passed to `core::mem::forget()` or
-+    ///   otherwise leaked; its destructor must run before `'parent` ends and
-+    ///   before any resource borrowed by `T` becomes invalid or unbound.
-+    ///   Note that some buses (such as I2C via `devres_release_group()` in
-+    ///   `i2c_device_remove()`) release bus-managed devres resources during
-+    ///   `remove()` before `post_unbind_rust` drops driver data; drivers whose
-+    ///   callbacks rely on such resources must ensure the [`Device`] is
-+    ///   dropped (or access revoked) before those resources are released.
-+    /// - `module` must be the module that defines `T`, its `IioDriver`
-+    ///   implementation, `name`, and the channel specifications returned by
-+    ///   `T::channels()`, and the module must not be unloaded while this
-+    ///   registration remains active (i.e. the returned [`Device`] must be
-+    ///   dropped during driver unbind / module exit).
-+    /// - No other code path may unregister or destroy the underlying `iio_dev`.
-+    #[inline]
-+    pub unsafe fn register(
-+        self,
-+        module: &'static ThisModule,
-+    ) -> Result<Device<'parent, T, Registered>> {
-+        let Self { device } = self;
-+
-+        // SAFETY:
-+        // - `device.indio_dev` is fully initialized and owns its allocation reference;
-+        // - its parent remains valid through the borrow recorded by `device`;
-+        // - name, channels, modes, and the read callback have been installed;
-+        // - the caller upholds this method's publication and lifetime requirements.
-+        to_result(unsafe { __iio_device_register(device.indio_dev, module.as_ptr()) })?;
-+
-+        // INVARIANT:
-+        // - `__iio_device_register` succeeded exactly once;
-+        // - ownership of the allocation and initialized `T` transfers from
-+        //   `device` to `registered`;
-+        // - the parent borrow and private-data ownership are preserved;
-+        // - this wrapper exclusively owns unregister, destruction of `T`, and
-+        //   release of the allocation reference;
-+        // - `registered` is true exactly while that successful registration is
-+        //   owned by this wrapper.
-+        let registered: Device<'parent, T, Registered> = Device {
-+            indio_dev: device.indio_dev,
-+            registered: true,
-+            _parent: PhantomData,
-+            _data: PhantomData,
-+        };
-+        forget(device);
-+
-+        Ok(registered)
-+    }
-+}
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 1ab41129d557..dd883c1b374e 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -85,6 +85,8 @@
- #[cfg(CONFIG_I2C = "y")]
- pub mod i2c;
- pub mod id_pool;
-+#[cfg(CONFIG_IIO)]
-+pub mod iio;
- #[doc(hidden)]
- pub mod impl_flags;
- pub mod init;
+ 	for (i = 0; i < ARRAY_SIZE(rt5682s->supplies); i++)
+ 		rt5682s->supplies[i].supply = rt5682s_supply_names[i];
+ 
 -- 
-2.50.0
+2.53.0
 
