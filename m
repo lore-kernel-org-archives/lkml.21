@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873668;
-	b=hIXC+r3+CWtLyK7pYRsKVPvDOkwPOU+nnW1j8yJJut9SRCEaBtPavjiBUkBdpNclkU4z
-	 z+85yfN5h4w8UzpJczT34pyandepH17DGfMO80lNOqwdn1QINe1YiJ4lm+ZoCHaHsLIaG
-	 RihNVmHC/+3SxaRkDGr9nS/BdYH1KoKbUDrbG2m753DnqaOGDUWtMFS+eTu/mASqn4lF1
-	 1AZXBkuWVBYmKflg31zjQZ1h5hLkaLCmQq8P8QFKSuqQ2XXGQ+Svv9bVeE3gmqYGBaxAd
-	 unN7ezzLpqQh9V+bSVBsDvF3F8Eq/A2IAhukw+d5kFdjv7mEkqInaWc9QO7Z87MBIHA==
+	t=1797873684;
+	b=1wVCcEKeDgE/YtdN9tENyewLNo1N75GtFcDH67tj6T56apagW7m38meN0uKf1dl/e0FB
+	 mw/XBJi4a0vYMgPN7HvI0xzlJVtglK1Mj6W2yye5wqfUv3+DkubXDJflzHJUobznmfcJO
+	 ryVPcnZKfMaaCMJ2j1WMS9oUJZ13dF64quuwUvkRoSeDaSC7hLDbA8ohtqjO+H4rWqohS
+	 oC6GSSbKiroeSZ7BjDX8gBvLykxjY4Epk5bH6lNZ12pTJCF2Kcq0LVnkulSfuJPta+N1I
+	 xDmZ0BXaI/hseugBDEWgSyJM4a6UEh9xUr/V6TWg3dmLVm/nylmX7ThQ5ACgTPTOD1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873684;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
-	b=SVAyLJ3nGazFCEARTe4C833piT91vSc8jWBSLN594aAcE0UKl6uTfYbrBEfOBjcAJmKk
-	 uzv3qu2QVXmORjRQUtyuu90ZwLJk8KuEAJyQEPth4OlgJLErc4K0bxbqnluCmOS9aFPcB
-	 1o3kJDRFHYldE4/6Arb5lPdWV+OEaLWkUof5raW8KA3Smta8Id9opZkAg3LxtDWzodxiX
-	 L14z8UyEcWwGw8a223dB9fGGOr7ov9Yb4uXVJCwoRtjYvLedYWDbvQOdiNI1Qjv6oH7q1
-	 ILk/2/UQeAkvONH0UP74M2Sm3wSjRoFeXYYgCF1sL3RGP78938Ua/xc2mBH5hmd3WNg==
+	bh=4auASIgoXVEPkn3t28XlRCmyxpMGdA+o2eLWuSEFZwI=;
+	b=CM/iJZLXrynovkPSLJwcPZKTr5fyW5FuP3KKzWDWTrf8iq047KIETPLCZidIhjUvisR4
+	 CypvkKLmWVGo6/h0Jdv2dZx1Of8rBsnIa8P0CxGShFUPkcvs7VMZrE8HmmtWgveb0mtbI
+	 xj+A6VIsVyvAvEOGK/KVlQ1ER2nf8T45l1azCrIoRZEo9haynzooEGOyioy9eZZBD2+jC
+	 QxYfDOTlXee/bf/eAfBO9F4sO+drF6XMVgVC4ZzmnXk4y5wl0iKcHAidV7UFKrz6oRN5P
+	 EukDI6vGukT4oLCN0sbU9ueicKeXh+dpwsvrL1HsmWXGNRWV4M5Kpd6mrdS41CNi+sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g+LZaGD/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE22560A0333;
-	Mon, 21 Dec 2026 17:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B715B60A6F6A;
+	Mon, 21 Dec 2026 17:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E211F000DC;
-	Mon, 21 Dec 2026 17:21:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+LZaGD/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0B4C1F000DC;
+	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873668;
-	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
+	s=k20260515; t=1797873684;
+	bh=4auASIgoXVEPkn3t28XlRCmyxpMGdA+o2eLWuSEFZwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jpPffOnh2nXg7g0EvtxpXfDDmYgqutPOUkVGnQjkc4cK5FqjKmwq97oOeF0QQHhLd
-	 nhMx1ZhosQTEr0+qZKV7j/A20uMoqjw0A81mnpCa+koGzFySrScjhluKl3ItqjQNSs
-	 FdtDkuGM3vlYhym6BM5g8s2Brj9zmRxoQqiawLy33SKSIKRJIt+5/WyALxJkmVN2+D
-	 cRU6umIsH5UwNGLsoynpkMIihzrbOKpMHfiqsGHeeWP8V6pvd77Y+tXlhMk5Jdbfon
-	 XzjMWMpm99MYPuNrCdIqhbwWq9BSjDN2SVO/H2wtI60pEO+EuecYSvKPmfoQpYrVsV
-	 Oo0TB/23QgVuA==
+	b=g+LZaGD/Pe61Yn9l8Zb6TGBNRPiAlXdertf3Grc5sXTYr8ZU5lQ9+lDplVp42vInM
+	 MFCshVDJTFKjL6Rh844fu1f4DG1ia4K2Ev/QC0g9IIOwxwwVvk0hr+xgFassSQgYPQ
+	 7IEVMBeFAMEU5LWz8MriEblSUkM5TB9u7qgTtgLjw2NFaeUDAcZKkz3iI6UsKB/i2z
+	 ryUWtRpqK3DvHolvF0uyksQA6rMgqb2pRUtjQGZr8iJm4SRD7sdHDYgonSFcAeT7h2
+	 XKCDvvoBQgIQ6cw8NOgFfCC8+87IECgZFbDC5Dvv9f/WAfKtDH5qj9PM1Ad2eaaY4v
+	 dvtU46s7VEsAA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alessio Faina <alessio.faina@canonical.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/net: skip srv6_end_dt[4/6]_l3vpn_test.sh if vrftable not available
-Date: Mon, 21 Dec 2026 11:52:51 -0500
-Message-ID: <20261221171316.1184659-256-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: Intel: Make sure that link and host DMA is coupled after use
+Date: Mon, 21 Dec 2026 11:52:59 -0500
+Message-ID: <20261221171316.1184659-264-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,378 +77,374 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alessio Faina <alessio.faina@canonical.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 6a64e9d76a794aacbe06f5a3fbf4e5d4542392f7 ]
+[ Upstream commit 0688699b3612ebd44118a033ab3101f087d7a832 ]
 
-In case iproute2 is older than version 5.11.0, released ~Feb 23, 2021,
-the vrftable support is not available and the tests
-contained in the following 2 test files
- - srv6_end_dt4_l3vpn_test.sh
- - srv6_end_dt6_l3vpn_test.sh
-are failing in some kernel backports.
-This is the result of one of those tests in an unsupported environment:
+Couple the Host and Link DMA when the stream is put.
+When the hda_dsp_stream_hw_free() is called the Link DMA might be still
+locked and we would leave the DMAs decoupled.
+hda_dsp_stream_hw_free() is not called for code loader use or in case of
+probes or trace use for example.
 
- ##########################################################################
- TEST SECTION: SRv6 VPN connectivity test among hosts in the same tenant
- ##########################################################################
-
-    TEST: Hosts connectivity: hs-t100-1 -> hs-t100-2 (tenant 100)    [FAIL]
-
-    TEST: Hosts connectivity: hs-t100-2 -> hs-t100-1 (tenant 100)    [FAIL]
-
-    TEST: Hosts connectivity: hs-t200-3 -> hs-t200-4 (tenant 200)    [FAIL]
-
-    TEST: Hosts connectivity: hs-t200-4 -> hs-t200-3 (tenant 200)    [FAIL]
-
-The test installs a route with the vrftable feature; if this feature is
-not available, the approach taken is to skip the test rather than
-failing it.
-
-Signed-off-by: Alessio Faina <alessio.faina@canonical.com>
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Link: https://patch.msgid.link/20260907100631.1923148-1-alessio.faina@canonical.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Link: https://patch.msgid.link/20261009052942.17346-1-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6a64e9d76a79` to the checked-out Linux v7.3.6 tree.** With
-iproute2 5.5.0, I reproduced four false connectivity failures in each
-selftest. The patch made both scripts return kselftest’s skip code `4`.
-With iproute2 7.3.0, both scripts passed all 18 checks before and after
-the change in the validation runs described below. The patch applies
-cleanly.
+Backport `0688699b3612` to **v7.3.6** using the author’s first posted
+revision. It applies cleanly and has exactly the same added and removed
+lines as the upstream commit. The fix addresses a reported audio
+failure: after using SOF in DSP mode, switching to DSP-less mode or
+legacy HDA could require a reboot. The author observed this after
+firmware loading alone, without playing audio. [Author’s failure report]
+(https://github.com/thesofproject/linux/pull/5525#issuecomment-
+3271245077) · [Firmware-loader case](https://github.com/thesofproject/li
+nux/pull/5525#discussion_r2334131395)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests/net`, action `skip`. Check
-  whether the environment can install the required SRv6 route before
-  running the End.DT4 or End.DT6 VPN test.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Alessio
-  Faina <alessio.faina@canonical.com>`, `Reviewed-by: Andrea Mayer
-  <andrea.mayer@uniroma2.it>`, the `Link` below, and `Signed-off-by:
-  Jakub Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
-  r](https://patch.msgid.link/20260907100631.1923148-1-
-  alessio.faina@canonical.com)
-- **1.3 Record:** Before iproute2 5.11.0, the route parser rejects
-  `vrftable`. Setup continues without the decapsulation routes, and the
-  same-tenant pings fail in both directions for tenants 100 and 200. The
-  original report identifies `5.15.0-139-generic` as the kernel on which
-  the author observed this. The relevant version boundary is in the
-  userspace tool. [Original report and maintainer
-  diagnosis](https://lkml.rescloud.iu.edu/2608.3/06508.html)
-- **1.4 Record:** This is an explicit test-result correctness fix. The
-  existing failure tells the operator that VPN connectivity failed even
-  though setup could never establish the VPN being tested.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: SOF: Intel:`. The action is “Make sure.” The
+intent is to restore host/link DMA coupling when a stream is released. |
+| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
+<peter.ujfalusi@linux.intel.com>` · `Reviewed-by: Bard Liao <yung-
+chuan.liao@linux.intel.com>` · `Link: https://patch.msgid.link/202610090
+52942.17346-1-peter.ujfalusi@linux.intel.com` · `Signed-off-by: Mark
+Brown <broonie@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies two gaps. PCM hardware cleanup can
+run while the link is still owned. Firmware loading, probes and tracing
+can release streams without calling PCM hardware cleanup at all. The
+message gives no affected version, crash trace or user-visible symptom.
+The SOF project discussion supplies the mode-switch failure. |
+| 1.4 Hidden fix | This is a hardware-state correctness fix. Software
+can mark the host stream free while its hardware channel remains
+decoupled. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `srv6_end_dt4_l3vpn_test.sh` and
-  `srv6_end_dt6_l3vpn_test.sh` each gain 21 lines, for **42 additions
-  and zero deletions**. Each gains one shell function and one top-level
-  call.
-- **2.2 Record:** Previously, passing the root, `ip`, and VRF sysctl
-  checks led straight to topology setup. Each new hunk inserts a probe
-  at that point. It creates a temporary network namespace, enables VRF
-  strict mode, brings up a VRF bound to table 100, and tries to install
-  an IPv6 route using the script’s own `End.DT4` or `End.DT6` action.
-  Both branches call `cleanup_ns`. A rejected route exits `4`; a
-  successful probe proceeds to the existing tests.
-- **2.3 Record:** The bug is a missing prerequisite check. An executable
-  `ip` and an available VRF sysctl do not establish that the installed
-  `ip` understands the route syntax. Trying the route also handles
-  versions that parse the feature before advertising it in help.
-  [Maintainer’s explanation](https://lore.kernel.org/netdev/202608280423
-  57.1d6e802448752a8fdff5a485@uniroma2.it/)
-- **2.4 Record:** The fix is contained and checks the operation both
-  tests need. Its principal weakness is diagnostic precision. **Any**
-  error from the probe’s route addition becomes a skip, including a
-  genuine kernel route-installation regression. The command suppresses
-  its error output. Packet-forwarding failures after a successful probe
-  still reach the existing assertions.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/sof/intel/hda-stream.c`, **19
+insertions and 2 deletions**. Only `_hda_dsp_stream_put()` changes. |
+| 2.2 Before and after | The old loop marked the matching host stream
+closed and continued scanning other streams for DMI L1 compatibility.
+The patch makes the iteration variables loop-local and saves the actual
+match. After the scan, while still holding `bus->reg_lock`, it clears
+that stream’s `PPCTL` bit for an unpaired DSP-mode release if the link
+is free. Saving the match matters because the loop can finish on a
+different stream. |
+| 2.3 Mechanism | Clearing `BIT(hstream.index)` in
+`SOF_HDA_REG_PP_PPCTL` couples that host/link channel. A locked link
+still needs independent operation. If the link is released last, the HDA
+core already checks whether the host is closed and performs the
+coupling. [Local host release](/home/sasha/linux-
+cve/sound/soc/sof/intel/hda-stream.c:292) · [Local link
+release](/home/sasha/linux-cve/sound/hda/core/ext/stream.c:395) |
+| 2.4 Quality | The update uses the same register, mask and lock order
+as local PCM hardware cleanup. The masked helper skips the write when
+the bit is already clear. The guards cover DSP-less mode, paired
+release, a missing match and an owned link. The change adds no
+interface. [Existing PCM cleanup](/home/sasha/linux-
+cve/sound/soc/sof/intel/hda-stream.c:757) · [Masked register
+helper](/home/sasha/linux-cve/sound/soc/sof/ops.c:46) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both the unguarded route commands and
-  the original prerequisite checks to Andrea Mayer’s `2195444e09b4` for
-  DT4 and `2bc035538e16` for DT6. Both first appeared in the v5.11
-  development cycle and are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. The two introduction
-  commits were verified independently through blame, their diffs, and
-  ancestry.
-- **3.3 Record:** Relevant local changes include `7844ec21a915` for
-  kselftest skip codes, `7b2d941c81bc` and `792cd1dbc8a2` for unique
-  namespaces, and `3f68f59e9593` for using `setup_ns` in SRv6 tests. The
-  candidate is a standalone patch.
-- **3.4 Record:** Faina previously fixed the sibling End.DT46 selftest’s
-  iproute2 prerequisite in `6217246bc5bf`. Mayer authored both tests
-  under review and is their listed SRv6 maintainer. [Local MAINTAINERS
-  entry](/home/sasha/linux-cve/MAINTAINERS:19230)
-- **3.5 Record:** Both scripts already source `lib.sh`, which supplies
-  `setup_ns`, `cleanup_ns`, and `ksft_skip=4`. No prerequisite backport
-  is needed. [Namespace helpers](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib.sh:189)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `a1d1e266b445` introduced setup that decoupled DMA and a
+host put that only cleared `opened`. It first appeared in the v5.2
+development cycle. `93146bc22f61`, present by v5.3-rc1, added
+conditional coupling at PCM `hw_free`. Both are ancestors of this
+checkout. This dates the release-path omission. The first release with
+the reported mode-switch symptom is unverified. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I followed
+blame to the two commits above and inspected their diffs. |
+| 3.3 Related changes | `89e1d632bb29` introduced the local paired
+get/put helpers. `8834ae896bfe` added shared DMA preparation and
+cleanup. Both paths are present here. `2271de29a097` later added a
+compressed-stream position reset to the upstream context. |
+| 3.4 Author | `MAINTAINERS` lists both Peter Ujfalusi and reviewer Bard
+Liao as SOF maintainers, and Mark Brown as an ASoC maintainer. Peter’s
+local history includes `34d466aaa0d5` on link DMA allocation and
+`dc15652b92a8` on HDA stream state. [SOF maintainers](/home/sasha/linux-
+cve/MAINTAINERS:25691) |
+| 3.5 Dependencies | The candidate is standalone. Neither the position
+reset nor the later compressed-stream ops supply anything the fix uses.
+The author’s v1 diff and the local build independently confirm this. |
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing list and external evidence
 
-- **4.1 Record:** `b4 dig` matched v3 by patch ID. The threads establish
-  three revisions. V1 checked help text and included DX4/DX6. Mayer
-  identified the parser-versus-help distinction and explained why the DX
-  tests were outside scope. V2 probed a real route in the two DT tests.
-  V3 corrected the subject and commit message. Mayer reviewed v3. I
-  found no outstanding objection or reviewer stable nomination in those
-  threads. [V1 discussion](https://lore.kernel.org/netdev/20260824091537
-  .2305107-1-alessio.faina@canonical.com/) · [V2 review](https://lore.ke
-  rnel.org/netdev/20260904202546.a888aad9efbbf113aa1db900@uniroma2.it/)
-  · [V3 review](https://lore.kernel.org/netdev/20260909152418.b94e314757
-  b1a88dd5400b17@uniroma2.it/)
-- **4.2 Record:** Original recipients included Mayer, Kicinski, David
-  Miller, Eric Dumazet, Paolo Abeni, Shuah Khan, Simon Horman, and the
-  netdev, linux-kselftest, and linux-kernel lists. Mayer supplied the
-  recorded review.
-- **4.3 Record:** Faina supplied the route-parser error and packet-loss
-  output, then reported testing the proposed route probe with multiple
-  iproute2 versions. The discussion documents one reporter. [Bug
-  report](https://lore.kernel.org/netdev/ao7S04LkWVXAQpgq@cicciput/) ·
-  [Author’s probe
-  results](https://lore.kernel.org/netdev/apbe0PAvaes977l-@cicciput/)
-- **4.4 Record:** V3 contains one patch. The earlier End.DT46 change is
-  related precedent and supplies no code dependency.
-- **4.5 Record:** Searches of the stable archive by subject and by
-  script name plus `vrftable` found no matching stable-specific
-  discussion. That search result carries no weight in the technical
-  verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the upstream patch ID
+to v2. It found v1 on October 8 and v2 on October 9, 2026. Mark Brown
+requested a rebase because v1 did not apply to his tree. Peter
+identified `2271de29a097` as the context change. The retrieved threads
+contain no technical NAK or stable nomination. [v1
+thread](https://lore.kernel.org/linux-
+sound/20261008090045.15008-1-peter.ujfalusi@linux.intel.com/T/) · [v2
+thread](https://lore.kernel.org/linux-
+sound/20261009052942.17346-1-peter.ujfalusi@linux.intel.com/T/) |
+| 4.2 Review | `b4 dig -w` identified Peter Ujfalusi, Liam Girdwood,
+Mark Brown, Kai Vehmanen, Bard Liao, Pierre-Louis Bossart and `linux-
+sound`. In the SOF review, Bard caught the need to retain the matched
+stream after the loop. The posted patch contains that correction.
+[Bard’s review](https://github.com/thesofproject/linux/pull/5525#discuss
+ion_r2303630828) |
+| 4.3 Bug report | The author explicitly reported that switching from
+DSP mode to DSP-less or legacy HDA failed until reboot because channels
+remained decoupled. He described mode switching as an infrequent
+developer use case. I verified one first-hand report. The number of
+additional affected users is unknown. [Failure report](https://github.co
+m/thesofproject/linux/pull/5525#issuecomment-3271245077) · [Frequency as
+sessment](https://github.com/thesofproject/linux/pull/5525#discussion_r2
+381345939) |
+| 4.4 Series and concerns | This was a single patch. Reviewers also
+questioned multi-link amplifier aggregation. The author subsequently
+checked the link-last release case and identified the host side as the
+missing operation. Local HDA core code corroborates that release
+ordering. Physical multi-link validation remains unverified. [Review
+follow-up](https://github.com/thesofproject/linux/pull/5525#discussion_r
+2472853391) |
+| 4.5 Stable discussion | I found no stable-specific technical objection
+or nomination in the retrieved material. Direct stable-archive requests
+and the list-filtered search returned access or server errors, so the
+wider archive result is **unverified**. |
 
-### Phase 5 — Code paths
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The only new function is
-  `test_vrftable_supp_or_ksft_skip()`, defined separately in each
-  script.
-- **5.2 Record:** Each definition has one caller, at script startup
-  after the VRF sysctl check. Both scripts are registered in the network
-  selftest `TEST_PROGS` list. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/net/Makefile:94)
-- **5.3 Record:** The probe calls the existing namespace helpers and
-  `ip`. On the original path, `setup()` calls `setup_vpn_config()` four
-  times. Each installation of the decapsulation route is unchecked, and
-  execution continues to the routing-rule setup. [DT4
-  route](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh:295) · [DT6
-  route](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh:305)
-- **5.4 Record:** The observed failure path is `host_vpn_tests()` →
-  `check_and_log_hs_connectivity()` → `check_hs_connectivity()` →
-  `ping`. `log_test()` records the unexpected ping status and sets the
-  script result to `1`. This path runs when an operator or test runner
-  invokes the selftest.
-- **5.5 Record:** `srv6_encap_lookup_l3vpn_test.sh` already probes route
-  installation in a temporary namespace. The DT46 sibling checks `ip`
-  help for its particular action. The maintainer explained why that help
-  check would incorrectly skip supported DT4/DT6 environments. [Existing
-  route probe](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_encap_lookup_l3vpn_test.sh:966) ·
-  [DT46 check](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt46_l3vpn_test.sh:539)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `_hda_dsp_stream_put()` is the only modified
+function. |
+| 5.2 Callers | Its direct callers are `hda_dsp_stream_put()` and
+`hda_dsp_stream_pair_put()`. The ordinary wrapper serves PCM close,
+probe shutdown, trace release and initialization-error cleanup, plus
+shared data-stream preparation errors and cleanup. The paired wrapper
+serves paired data streams, including SoundWire BPT. |
+| 5.3 Callees | The new operation calls `snd_sof_dsp_update_bits()`,
+which takes `sdev->hw_lock` and performs a masked register update. The
+paired path calls `snd_hdac_ext_stream_release()` after dropping
+`bus->reg_lock`. |
+| 5.4 Reachability | ALSA file release reaches the SOF PCM close
+callback and then host put. DPCM runs front-end hardware cleanup before
+back-end hardware cleanup. Thus the front end can see the link locked,
+and link release can still see the host open. Final host put is where
+both conditions become clear. Separately, `hda_cl_cleanup()` explicitly
+passes `pair=false` to data-stream cleanup, establishing the firmware-
+only path. [DPCM ordering](/home/sasha/linux-cve/sound/soc/soc-
+pcm.c:2176) · [PCM close](/home/sasha/linux-cve/sound/soc/sof/intel/hda-
+pcm.c:345) · [Loader cleanup](/home/sasha/linux-
+cve/sound/soc/sof/intel/hda-loader.c:218) |
+| 5.5 Sibling behavior | Generic HDA host release already couples an
+unused link, and generic link release couples a closed host. Local SOF
+probe and trace teardown call host put directly. Both therefore benefit
+from correcting the common release function. [HDA host
+release](/home/sasha/linux-cve/sound/hda/core/ext/stream.c:386) · [Probe
+shutdown](/home/sasha/linux-cve/sound/soc/sof/intel/hda-probes.c:49) ·
+[Trace release](/home/sasha/linux-cve/sound/soc/sof/intel/hda-
+trace.c:73) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. Both unguarded route commands are present.
-- **6.2 Record:** The local script blob IDs match both patch preimages
-  exactly. `git apply --check --index` succeeded. No adjustment is
-  required.
-- **6.3 Record:** Inspection of the scripts and their path-limited
-  history found no equivalent guard. The related DT46 fix covers a
-  separate script.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and defect | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Its Makefile independently reports 7.3.6. Its unpaired
+host release clears `opened` and exits without updating the channel’s
+`PPCTL` bit. |
+| 6.2 Backport difficulty | **Context-only adjustment.** `git apply
+--check` on the committed diff failed at the absent `s->curr_pos = 0`
+context line. The author’s v1 passed the same check, applied with zero
+fuzz to a copy of the local source, and built as `hda-stream.o` with
+`CONFIG_SND_SOC_SOF_HDA_COMMON=y`. I compared every added and removed
+line between revisions. They are identical. [Applicable v1 patch](https:
+//patch.msgid.link/20261008090045.15008-1-
+peter.ujfalusi@linux.intel.com) |
+| 6.3 Other fixes | Local PCM `hw_free` covers only an idle link at that
+earlier callback. The separate controller-stop fix `83b15cf6a611` stops
+command and position-buffer DMA at teardown. It does not clear the per-
+stream coupling bit. Local source and file history show the host-release
+gap remains. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** Network kselftests, SRv6/VRF. I rate this **IMPORTANT
-  for network validation**, with the direct impact confined to the two
-  test programs.
-- **7.2 Record:** The last 20 commits under
-  `tools/testing/selftests/net/` show active test development and fixes.
-  The narrower history of these two files shows their last local change
-  was the May 2025 namespace-helper conversion.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, platform-specific. This is Intel SOF
+HDA stream management. The local Makefile builds the affected file into
+the SOF Intel HDA common driver. |
+| 7.2 Activity | The last 20 local Intel SOF commits include recent
+fixes to controller teardown, SoundWire BPT shutdown and link DMA
+allocation. The missing host-release operation predates those changes. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected users are people and CI systems running
-  these two selftests with an `ip` binary that cannot install the
-  required route.
-- **8.2 Record:** The failure is deterministic in the reproduced
-  environment. The scripts require effective UID 0. I exercised them
-  from an unprivileged host account mapped to root inside isolated user,
-  mount, and network namespaces.
-- **8.3 Record:** **MEDIUM for validation.** With Ubuntu iproute2 5.5.0,
-  each original script’s setup rejected all four decapsulation routes,
-  and all four same-tenant checks failed. Both patched scripts returned
-  `4` and left no named namespaces. With iproute2 7.3.0, both suites
-  passed **18/18** before and after the patch using the timing
-  adjustment recorded below.
-- **8.4 Record:** The benefit is reliable interpretation of a
-  demonstrated stable-test failure. Regression risk is low and confined
-  to test coverage. The main trade-off is that an unexpected route-
-  installation error can also produce a skip.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of Intel SOF HDA hardware running in DSP mode
+can reach the affected release path. The documented symptom affects the
+narrower group switching that hardware to DSP-less or legacy HDA without
+rebooting. |
+| 8.2 Trigger | Firmware loading alone was sufficient in the author’s
+report. A user with PCM-device access can also reach host release by
+closing a stream. The reported driver-mode switch is a separate
+administrative operation. I found no evidence of an unprivileged system-
+wide failure. |
+| 8.3 Severity | **MEDIUM.** The reported audio-mode transition fails
+and recovery requires a reboot. The evidence establishes a functional
+hardware failure. It does not establish a panic, memory corruption or
+security impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The use
+case is infrequent, but the failure and recovery cost are concrete. The
+fix changes one channel bit at final release, under the existing lock,
+after checking both stream identity and link ownership. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the reproduced false
-  failure, correct skip result, successful supported-tool runs,
-  maintainer review, and exact applicability. The evidence against is
-  the probe’s broad treatment of route errors. Runtime verification used
-  the host kernel `7.3.4+deb14-amd64`; the source and applicability
-  checks used the requested v7.3.6 checkout.
-- **9.2 Record:** The six requested criteria are assessed against the
-  checkout’s [stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** first-hand failure report, reachable firmware
+and PCM paths, confirmed missing register transition, maintainer review,
+equivalent clean backport, successful object build and focused tests.
+**Against:** infrequent trigger and a hardware-register change on a
+shared release path. **Unresolved:** end-to-end testing on affected
+Intel hardware, physical amplifier aggregation and complete stable-list
+history. |
+| 9.2 Stable rules | See the six checks below. |
+| 9.3 Exception | No special exception is needed. This corrects an
+existing driver’s teardown behavior. |
+| 9.4 Decision basis | The local defect explains the reported failure,
+and the tested v1 backport restores the required state without bringing
+in the compressed-audio changes. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exercised both skip and proceed
-paths with real `ip` binaries. |
-| Fixes a real bug affecting users | PASS | Reproduced the reported
-parser errors and eight false connectivity failures. |
-| Important issue | PASS | Repeated false failures invalidate the
-affected stable validation results. Severity is medium. |
-| Small and contained | PASS | 42 added lines in two shell tests. |
-| No new feature or API | PASS | The only additions are test
-prerequisites. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful indexed apply check. |
-
-- **9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** The demonstrated improvement in test accuracy
-  outweighs the limited risk of a false skip.
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** The ownership checks match
+the generic HDA release rule. The patched object compiled, and the
+register-mock tests exercised the release conditions. Hardware
+validation remains unverified. |
+| 2. Real bug affecting users | **PASS.** The author reported an actual
+failed mode switch, including after firmware loading alone. |
+| 3. Important issue | **PASS.** A supported audio-mode transition can
+require a machine reboot. The affected population is limited. |
+| 4. Small and contained | **PASS.** One function, one file, +19/−2. |
+| 5. No new feature or API | **PASS.** The change restores the existing
+channel mode on release. |
+| 6. Applicable to this checkout | **PASS.** The equivalent v1 applies
+with zero fuzz and compiles on v7.3.6. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object and trailers. Compared the tagged iproute2
-parser sources. The `vrftable` parsing branch appears in v5.11.0 and is
-absent in v5.10.0. [v5.10.0 parser](https://kernel.googlesource.com/pub/
-scm/network/iproute2/iproute2/+/refs/tags/v5.10.0/ip/iproute_lwtunnel.c)
-· [v5.11.0 parser](https://kernel.googlesource.com/pub/scm/network/iprou
-te2/iproute2/+/refs/tags/v5.11.0/ip/iproute_lwtunnel.c) |
-| 2 | Read both complete diffs, checked `--numstat`, and ran `bash -n`
-on both patched files. Both passed. |
-| 3 | Blamed both route commands and startup checks. Inspected the
-introduction commits, file and author histories, sibling patch, and
-maintainer entry. Ancestry checks placed both introductions in v5.11-rc1
-and local `HEAD`. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. `-a` listed only v3; the
-changelog and separately retrieved mboxes verified v1 through v3. A
-combined `-w -m` invocation was rejected, and both operations succeeded
-separately. Direct archive fetches returned HTTP 403; `b4` recovered the
-review threads, and targeted archive queries returned no stable match. |
-| 5 | Used Git searches and direct shell-source inspection to verify
-callers, callees, startup order, sibling probes, failure logging, and
-the runner’s handling of status `4`. |
-| 6 | Checked the tag, Makefile version, `HEAD` blobs, path history,
-worktree diff, and `git apply --check --index`. The reviewed local files
-matched `HEAD`. |
-| 7 | Read the SRv6 and general networking maintainer entries and
-compared the last 20 network-selftest commits with the history of the
-two scripts. |
-| 8 | Ran both scripts in isolated namespaces. Corrected an initial test
-`PATH` that omitted `sysctl`. An abbreviated one-second DT6 connectivity
-run missed two pings. Runs in normal suite order retained the scripts’
-original connectivity deadlines, shortened only the isolation-ping
-deadline to one second, and passed all 18 checks in both scripts before
-and after the patch. The old-tool skip tests used the complete patched
-scripts. The cause of the two abbreviated-run ping losses is unverified.
-|
-| 9 | Compared the measured outcomes, patch size, applicability, and
-remaining diagnostic risk against the local stable rules. All
-verification commands finished. |
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`
+and the Makefile. Located the candidate with path-limited history on
+`origin/master` and read its full message and trailers with `git show`.
+The local `master` ref predates the candidate. |
+| 2 | Inspected the parent and result blobs, diff and `--numstat`.
+Confirmed the single changed function, match lifetime, lock scope,
+register mask and guard conditions. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+histories, `git show` on the relevant commits, and `git merge-base --is-
+ancestor` against release boundaries and local `HEAD`. Read the SOF and
+ASoC `MAINTAINERS` entries. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and retrieved both three-message
+threads with `b4 mbox`. Read SOF PR #5525, its reviews, comments and
+patch through the GitHub API. The PR head exposed no CI check runs or
+commit statuses. Direct lore access returned 403/503 errors, the stable
+mirror presented a bot challenge, and the list-filtered b4 search
+returned server errors. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg` and source
+inspection to trace PCM, loader, probes, trace, paired SoundWire,
+extended HDA release, MMIO and locking. Verified the front-end/back-end
+callback order and the link-last ownership check. |
+| 6 | Checked both patch revisions against the local file, compared
+their changed lines, applied v1 in isolation and built the patched
+object with an SOF-enabled configuration. The initial sandbox and
+temporary-patch attempts encountered exhausted `/tmp` inodes. The
+successful checks used isolated workspace scratch space. The checkout’s
+source was left untouched. |
+| 7 | Checked Intel SOF Kconfig, Makefile, maintainer entries and the
+last 20 path-limited subsystem commits for driver scope and activity. |
+| 8 | Compiled the actual local release function before and after
+applying v1 and exercised **36 mocked cases per version**. The old
+function left a set bit set on unpaired release. The patched function
+cleared only the matching idle channel. The cases covered DSP-less mode,
+link ownership, paired delegation, absent or closed streams, other
+stream indices and an already-clear bit. This host did not provide the
+affected Intel SOF hardware for an end-to-end test. |
+| 9 | Checked the evidence against the checkout’s stable rules,
+including its provision for an equivalent upstream fix and a backport
+with adjusted context. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7) |
 
 **YES**
 
- .../selftests/net/srv6_end_dt4_l3vpn_test.sh  | 21 +++++++++++++++++++
- .../selftests/net/srv6_end_dt6_l3vpn_test.sh  | 21 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
+ sound/soc/sof/intel/hda-stream.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-index a649dba3cb771..037e5fe1da2a6 100755
---- a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-@@ -469,12 +469,33 @@ if [ ! -x "$(command -v ip)" ]; then
- 	exit $ksft_skip
- fi
+diff --git a/sound/soc/sof/intel/hda-stream.c b/sound/soc/sof/intel/hda-stream.c
+index c95230487a1b1..759719cf8ab04 100644
+--- a/sound/soc/sof/intel/hda-stream.c
++++ b/sound/soc/sof/intel/hda-stream.c
+@@ -293,9 +293,8 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ {
+ 	const struct sof_intel_dsp_desc *chip_info =  get_chip_info(sdev->pdata);
+ 	struct sof_intel_hda_dev *hda = sdev->pdata->hw_pdata;
++	struct hdac_ext_stream *hext_stream_match = NULL;
+ 	struct hdac_bus *bus = sof_to_bus(sdev);
+-	struct sof_intel_hda_stream *hda_stream;
+-	struct hdac_ext_stream *hext_stream;
+ 	struct hdac_ext_stream *link_stream;
+ 	struct hdac_stream *s;
+ 	bool dmi_l1_enable = true;
+@@ -308,6 +307,9 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ 	 * that are DMI L1 incompatible.
+ 	 */
+ 	list_for_each_entry(s, &bus->stream_list, list) {
++		struct sof_intel_hda_stream *hda_stream;
++		struct hdac_ext_stream *hext_stream;
++
+ 		hext_stream = stream_to_hdac_ext_stream(s);
+ 		hda_stream = container_of(hext_stream, struct sof_intel_hda_stream, hext_stream);
  
-+test_vrftable_supp_or_ksft_skip()
-+{
-+	local nsname
-+
-+	setup_ns nsname
-+	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
-+	ip -netns "${nsname}" link add vrf-100 type vrf table 100
-+	ip -netns "${nsname}" link set vrf-100 up
-+
-+	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
-+			encap seg6local action End.DT4 vrftable 100 dev vrf-100 2>/dev/null; then
-+		cleanup_ns "${nsname}"
-+		echo "SKIP: SRv6 End.DT4 vrftable not supported"
-+		exit "${ksft_skip}"
-+	fi
-+
-+	cleanup_ns "${nsname}"
-+}
-+
- modprobe vrf &>/dev/null
- if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
-         echo "SKIP: vrf sysctl does not exist"
-         exit $ksft_skip
- fi
+@@ -315,6 +317,7 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ 			continue;
  
-+test_vrftable_supp_or_ksft_skip
-+
- cleanup &>/dev/null
+ 		if (s->direction == direction && s->stream_tag == stream_tag) {
++			hext_stream_match = hext_stream;
+ 			s->opened = false;
+ 			found = true;
+ 			if (pair)
+@@ -324,6 +327,20 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ 		}
+ 	}
  
- setup
-diff --git a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-index e408406d84898..9a29e0d6c9125 100755
---- a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-@@ -479,12 +479,33 @@ if [ ! -x "$(command -v ip)" ]; then
- 	exit $ksft_skip
- fi
++	if (!sdev->dspless_mode_selected && !pair && hext_stream_match) {
++		/*
++		 * Couple host and link DMA if link DMA is unused
++		 * In case of channel pair the snd_hdac_ext_stream_release() will
++		 * take care of coupling te HDA channel.
++		 */
++		if (!hext_stream_match->link_locked) {
++			u32 mask = BIT(hext_stream_match->hstream.index);
++
++			snd_sof_dsp_update_bits(sdev, HDA_DSP_PP_BAR,
++						SOF_HDA_REG_PP_PPCTL, mask, 0);
++		}
++	}
++
+ 	spin_unlock_irq(&bus->reg_lock);
  
-+test_vrftable_supp_or_ksft_skip()
-+{
-+	local nsname
-+
-+	setup_ns nsname
-+	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
-+	ip -netns "${nsname}" link add vrf-100 type vrf table 100
-+	ip -netns "${nsname}" link set vrf-100 up
-+
-+	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
-+			encap seg6local action End.DT6 vrftable 100 dev vrf-100 2>/dev/null; then
-+		cleanup_ns "${nsname}"
-+		echo "SKIP: SRv6 End.DT6 vrftable not supported"
-+		exit "${ksft_skip}"
-+	fi
-+
-+	cleanup_ns "${nsname}"
-+}
-+
- modprobe vrf &>/dev/null
- if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
-         echo "SKIP: vrf sysctl does not exist"
-         exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip
-+
- cleanup &>/dev/null
- 
- setup
+ 	/* Enable DMI L1 if permitted */
 -- 
 2.53.0
 
