@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797886734;
-	b=2/uM7XqTdZYFcOaa0vx6kl61671YJmWVCZcFESFU+MniooAJKlHhlErRHV3vmMIMcQkW
-	 1ipSrE9/sNBxf46G61ojIWX+IhUUEG4/e47+QpKDQ8z/5Qr8x7cSsIonhC6Rvki0IQzh/
-	 E8mgkj4oLSqxBRWikOGKUPv8RdrS+pZXyQuCLMUFKG2WzV2eZzkuMW5kaVtIxkjCtazs/
-	 R6DK/4r7x/1xkdhi9EMQec5pubqVTCh0bb7BbidKpNNBVdkEgXc4fhnCPYqVZA41BF1AA
-	 Oz7psLRXjBXpxxWkdQkz48dwIIUjundiYj/xQYtfvqRYujM8Sm8l6V4RS7MOqJwlRfg==
+	t=1797886830;
+	b=U1ta70EuB+uc5y+M+d3SUXE72yIlkIujcojnLj2gByW4HvF6XXSwTnWypkao89K/3PWx
+	 YLz4+BCigjaREWfmexVoVGDuz5mhAMnVFZRQ1pHAIjfSDRqqsAVxWxRl0NKM+Qta9Ny/X
+	 BJOwjZ4HGQO5tjzmTJ/A8t8aZ9bc8oXbnZg/wT+RgRzdwXstMrCK7l/3fJ8f8RnaWxSRi
+	 qA6OkgFWIeiU46TfAV1T+nGKkZ3JLoQLPDFPAr2tpihDmkqSRDAERFe4m/iHojjWEbSYY
+	 iyfP+X7rzNeGP/O1XLZdG9lRFBGvZJ6XCeKpSwp0jp8B75tkVGVHHXTbd1+thSTysCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-	b=2QzD6NQirLuQcH4N+I5JF74dfkfip63X0Ug63+xyOh0QppOpJ/iU0W1lTKxzwagbdYDS
-	 jwcBCNNAxkqV/hS1peMFsNDj5dKIjpxYIGcyKW6Kq7WmOKRmz6KruMcIP6f2f5uu5YeGq
-	 dmrHu9E57Pfo5kEnIb9HD62YgvQbVBCstDUuN+13gkNNWdZCC2Xl8XAlF/d1zCJ7knrhk
-	 jSO5DmKL1Fg91gY4ToW+wYDhCJiDYiBjJXX9OXfEHsGeJoRJ4H8qI08tkFEwOCnnfepU/
-	 12Kbjfxrv247jGwqFF0O7maeOjbUSM8JKKiPZ1EDk99pyDz559YLPr3JkClyXVltO2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886830;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+	b=3r+iJsQzkP3yayQdk3DAAn8Evyzl77ETMxfrmY9lqXKkLTYY4liOmNutkeXpG9Kdlgy1
+	 leVu5mM1ANXaQ3nZ+Oeqwzvk60ZtPyDLKwIsuENpyHHizuJTyVFrHqpl2NkrrrJU31J8V
+	 4mLFAk1rpz9QrGN4VMnsK7QXmgUBukJlf2lKKZu8uvCgaF881YQDm72/fSlW4H7OIDM8b
+	 G6SBKRBrNNOw4Gin3wELzJJ7VbYWYOaFlYStyaZExfM9wVFfNuQFAS/csvcVLY886UfWz
+	 w0XYdjBRlQCV4PyUQVLh31Y6pSHiJqFZBjKCa42jQq596mEBlGMAJYlesZriMilP3zA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXjv28af;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC45606A338;
+	Mon, 21 Dec 2026 21:00:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXjv28af
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797886829;
+	b=RdGXr3ZRjrofgFuS89jiuYWmwzIU3PjuQ+wA5+1BP11TeMe0fGsSH5Dow+LvDxM+DLZM
+	 aZxC/dciACiQ0MuawVKdtfzX0NEbL6sQuPm2pp6D5bUk5CPZ5WpgodC5WgoN5GgrMfZCj
+	 WDcZz8Q4vaIwwNdBYLvJfJLHZyjJrvjwEOtZx1GeqGpKbUow8RyK+y/AvTmaIty3uY0vu
+	 KM1/OBnDV7Ep28Txv4VBWDdWHgM5Efn83Yc+XgtiyAxT1639ZPjDVrxqvGxEaECCMKOIu
+	 tV5G11LGNdUAZuxou+QyW+qhOop59owP/rbb61N96KMcXO4Glqihu/SUBWN+vYirEgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797886829;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+	b=Y+QloRnuXOvlXq6ooHlQCGFIMWZIJtCfuFAuMeEHtcEnUZUH3UaU9tLgOYcLNBj1VfyI
+	 eILWi/LltzNkqBvP2DhIy43HYRy0T6p8SQaf7VxNT7Rfx4WHxVuLLfjh10RUyljVimyOn
+	 E5hhb0jVmhj0DC7hWGrz3as3q6QcZCQnQR4SKq9deFu7GkfOsmHKUGTW0ZxBl8kIunj+V
+	 ZRt6h5r1QJGJLgKQ73IcNXNiqEvoyFSKgQqfAmrE6Sa/WqORCknmMLLpiR91+Tb9DycVj
+	 r2KOWJ/sQ+cgfKZUyGvuaDLIrSHk3GVUF/ZZbLA32LunCAztJzrJCJ8oJkDq5+OEqdg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6105A606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6105A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86649c36fa0so143442a34.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:58:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797886733; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eq90vAqAvHJkXVpIQsHPYiAPWJoLhvR1sIMEuFQSUOdVQS7YiwNPXH4sbFSHyZbV1L
-         aLkdntBetgCaKwUwun9FusbYogTDNQz9vOfWHz5uVX4Hr95GP9nWofyhA+caMuUSJKH0
-         T7PnB06IgnTM4UGbb9H6WAK0Hc25v9T7YeFkBr5cMicsmh6UIvswPZ2TtgEfTHhpVyiQ
-         k2W+W5MLxb3qJOP6ZkqCcf0LJ9dXgJvV7aPqIlnXfkSbcGYmDJIvd792KfqRGCnhAFLq
-         1XPkkqCzHNaAMBxL92ICvGWvUoDeXkXVUn+t7H4OfIvUDNJlEfqZphI/18EGX4I12VsW
-         WlVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        fh=kSHhNwXhHMb0iORT9v1RpvxGrPIbSjcCNJJFcffZ784=;
-        b=ILFUOtuIRII5kT/27v0LoreffR08ymQGaR1OjqVd5uwqU3Ni75/1x17DJUaU2+1uS4
-         BJwjMTRnlXRNM1O1l0S5TKzWsJZBKro3k426IWpRmtJwU0MoT/+E3PZNzaWvooaIHP9O
-         /Mj1gagHfSqXSjd0ItoTTW3dEx0esT5SgOnkgq8qnizhpwHpgKw1HS9aLk/rlFkG7Nab
-         B3KjiVIzOpf3u0mS1jv/V5NUjFByWVNL/nUUa2CSCVpSSFrtOpPPD9il0l+DIxIu4/8Y
-         WXPtlYF4XagREjSpcoHrMIensYZUGGukB2pjMZV1UF/5cNkgthb3D4QMWqJ+C9pgPiSS
-         BloQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797886733; x=1798491533; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        b=CFdjcV5oU3RsODfpzOY87B6sB5BXBmvb0Y2xCOzknsKao2aGQS3iD02Jo2E8XP9z/V
-         bNYFvm1XvQb/BMHmT5LBcbB8ss1KwmRh/8dWmgfdTBrFCZ4EmiCq7gcPE1By5eN//QxP
-         NGfbI0gPYbYULudc2oqjueEyl0kOGKS2N/t5mHzfxRB9o4+//y+sUSVfOfS9FQtxLsHT
-         Ye38lSV/JeSNA4Fp8z4tUng8mfV66WKO+fjoaGiI9nwM+y8MuZAYQucUsVAZPdRqC0A4
-         K65vaxKEFo2dUUWnnj4KWTjC/QVU9yAig9EYN1MwZxm1Um5AqoLA6ImUiP/IMMntMOvc
-         j0wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797886733; x=1798491533;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        b=UF7BGd09qAnNN8sDldlckvT5c/eixOrPrF6jhJGAlhXvmEQIwuLizGBagVQpJECh+H
-         1FEaNM+1a2bIcndOxqKmkTDUATViqhxQGpCS+6Q+s/2bOzWGZZo7o7EgRryhQHmXR3Uy
-         a+AmJyDrfRsbVai2BCzr8l3RJ2t1sPGVKueK9/TryEC+/NYKPPW5YZMnFX/6cM5OTuo/
-         JustWs5e89ObrRhWqLWqNSWFjDRO6fELRYVqGVl+J1NI2FsuEsWbXXvZhhyrGNcxzcon
-         2XMBMUwdObd/cIscx7dlS/nYJakOIrinbIJRVMoNajlQxMs7Xrs1ZledlGjzf0a/sMZj
-         9C6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHPKUnY15pEQgCsgxbHoLhLYUHa9ti1fwTjri+eyA+DwpKz/2OPdT6cgUVHDsTXHLINeoYmsJaKCCxPePo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP/2FqTxa7tGMMqIp91eJIWT/Xz0NsT78ZeI/aE3H1SaXprQTQ
-	d/QQ0PufM30+riET7S/MPg+6ANoMy2rOyqD8sLdPpaBHCNld9edm4jkpEjTvUtejl1OmHZLRUrW
-	N58N9FBaelw3B0Om0+7ZATEzXClpExmoB11EZZoiJ
-X-Gm-Gg: AZFdTZeJnoLbJmfUri8gGQyowHBVVqZpeujKKMrw6kanZ7Kyz/HABCiqSOZCNloJ40k
-	9pPoKXDvj7hXclw9w+TiKT7xYxv6fBDoRMYHQ0b0f+kuVRZ3yMuv7UTNkMq3v5+ssP0A9swmuXV
-	zlvqF6YNvtVkuqLrUV4e8mSlmuAILMOjSUnCPugbk7cpHpjD7Kk0rkZQaD1sT2OrvxS75JDd04c
-	oVMiWW9pgNkEUOnVxAssHrwtudhelwlTjYDNg+8izykbEWOkqWAleDNJwr5I3a+ZyXp9YD2NmkD
-	eBwERX9BOJZeMc5U1GRmHWAABEWwPZrzKhXbO3geFzqvd+wy+SPP/FYorQc4zzjE6N1htj4Fu0G
-	zfmfX+IqS4uDq7d0o58uTRG++V8pNpCA3kfYX0NRILW9P5pV0+rPniGfVyRz7clcHmfCKopD8YL
-	pR3xEm8ShgkmbYFgEq1IZ1y9X3votF+KcXKJtl
-X-Received: by 2002:a05:6830:84a2:b0:864:4cf7:f4f2 with SMTP id
- 46e09a7af769-8667b50c24cmr886014a34.25.1797886732873; Mon, 21 Dec 2026
- 12:58:52 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id DBC621F000D9;
+	Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797886829;
+	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MXjv28afbD1Q4J1hkRDnq8VGGab+QXIQJrgkADJnxMS/42jbnUOtvPXlY1Z0k1ht4
+	 CNSlYglXGXwOdwe3cb2ZK6KwauMU5HtRLU0tjDbhjvItmXtND5VKC6KjGzTEqYdtiW
+	 z0IDwJGf4NQnZdM5WFrRJdgDo+4q0MD+IOVzgTH5xt+4Q+RBTEZ7L8FVKWFiizNCLI
+	 y/ebKOwMtjAM0NBE3wO6kfzfg77BS0A7zuf3BYvk1pvX95ZqBZPzWJ4jBXk7f5ohPP
+	 WI/xrPXRGwcXlD9j1Mh6f0hIhYpPeJyPccJKfMoS4dDbBzKaVhdxJd3Bc6UxtfP8CJ
+	 4w1n2SGoTyqJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3AFE856460;
+	Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
+From: Shivam Kalra via B4 Relay <devnull+shivamkalra98.zohomail.in@kernel.org>
+Date: Tue, 22 Dec 2026 02:29:06 +0530
+Subject: [PATCH] drm/nouveau/disp: Ignore ACPI_VIDEO_NOTIFY_PROBE for other
+ GPUs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,95 +83,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216182337.2106581-1-mrungta@google.com> <20261216182337.2106581-2-mrungta@google.com>
- <86zeu4tfge.wl-maz@kernel.org>
-In-Reply-To: <86zeu4tfge.wl-maz@kernel.org>
-From: Mayank Rungta <mrungta@google.com>
-Date: Mon, 21 Dec 2026 12:58:40 -0800
-X-Gm-Features: Aa3M54q7tikr8BFNok73_uBYuRYjMXHcb09w59Vw64FuFltGcvSqtscFMUyoROw
-Message-ID: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against
- concurrent affinity updates
-To: Marc Zyngier <maz@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Douglas Anderson <dianders@chromium.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-b4-nouveau-acpi-probe-filter-v1-1-bad7230b6774@zohomail.in>
+X-B4-Tracking: v=1; b=H4sIABmTKWsC/yXMwQrCMAwA0F8ZORuwUXrwV8RDE1ONSFvadQzG/
+ t2qx3d5GzStpg0u0wZVF2uW04A7TCDPkB6Kdh8GOpJ3RIR8xpT7oqFjkGJYambFaO9ZK0pkz+L
+ dKQYPoyhVo62//nr7u3V+qczfE/b9Ayi4d5qAAAAA
+X-Change-ID: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
+To: Lyude Paul <lyude.paul@maintainer.cc>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Hans de Goede <hansg@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Shivam Kalra <shivamkalra98@zohomail.in>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797886827; l=3069;
+ i=shivamkalra98@zohomail.in; s=20260402; h=from:subject:message-id;
+ bh=mycAbcsdIxl1d2YdPT5knaXih7/DE+9xeW5Lx9QilhY=;
+ b=3mB79QgXe5brfQAT0f1a80u5cN4AX5Z7eM+WHEexVJgmkRmHUI1StLG8r7bl5pgGttG7lg+DL
+ kO7gh0hY114BK2xBOk088Hxe3TLa849MP4Ag9UQe/813JIFBNZOq73W
+X-Developer-Key: i=shivamkalra98@zohomail.in; a=ed25519;
+ pk=U8kQSxcte8P8iZ6zB7phIj+Yl+i/5ntifBGuclgypx8=
+X-Endpoint-Received: by B4 Relay for shivamkalra98@zohomail.in/20260402
+ with auth_id=716
+X-Original-From: Shivam Kalra <shivamkalra98@zohomail.in>
+Reply-To: shivamkalra98@zohomail.in
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wrote=
-:
-> [...]
-> > @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(stru=
-ct irq_data *d)
-> >       range =3D get_intid_range(d);
-> >
-> >       /*
-> > -      * The workaround is needed if the IRQ is an SPI and
-> > -      * the target cpu is different from the one we are
-> > -      * executing on.
-> > +      * The workaround is needed if the IRQ is an SPI and the target C=
-PU is
-> > +      * different from the one we are executing on. Because handle_fas=
-teoi_nmi()
-> > +      * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI=
- NMI can
-> > +      * race with gic_set_affinity(); always apply the workaround in t=
-hat case
-> > +      * to avoid reading effective_affinity locklessly (IRQD_PER_CPU i=
-s
-> > +      * immutable while active).
-> >        */
-> >       return (range =3D=3D SPI_RANGE || range =3D=3D ESPI_RANGE) &&
-> > -             !cpumask_test_cpu(raw_smp_processor_id(),
-> > -                               irq_data_get_effective_affinity_mask(d)=
-);
-> > +             ((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
-> > +              !cpumask_test_cpu(raw_smp_processor_id(),
-> > +                                irq_data_get_effective_affinity_mask(d=
-)));
->
-> I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
-> rare and few, SPI NMIs are almost non-existent, and those that would
-> eventually be global are a count of exactly *one*.
->
-> Please keep things simple.
->
+From: Shivam Kalra <shivamkalra98@zohomail.in>
 
-Makes sense. I will drop the irqd_is_per_cpu() check and simplify this
-to just in_nmi() in v6.
+nouveau_display_acpi_ntfy() handles every ACPI_VIDEO_NOTIFY_PROBE (0x81)
+event on the global ACPI notifier chain regardless of which ACPI video
+device emitted it.
 
-> >  }
-> >
-> >  static void gic_eoi_irq(struct irq_data *d)
-> > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
-> >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
-> >  {
-> >       /*
-> > -      * No need to deactivate an LPI, or an interrupt that
-> > -      * is getting forwarded to a vcpu.
-> > +      * No need to deactivate an LPI, or an interrupt that is getting
-> > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_nm=
-i()
-> > +      * runs EOI without desc->lock while sibling state bits may updat=
-e
-> > +      * concurrently (e.g. during affinity migration).
-> >        */
-> > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
-> > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_to_=
-vcpu(d)))
-> >               return;
->
-> As I said above, I don't think this belongs here. Either the helpers
-> are always safe and the annotation belongs to the helper, or this
-> isn't safe at all.
->
+On hybrid AMD + NVIDIA laptops (observed on an HP OMEN 16), power-source
+changes emit AMD ATIF's Notify(VGA_, 0x81) for the AMD iGPU. Ignoring
+info->bus_id causes nouveau to spuriously wake the dGPU from D3cold and
+return NOTIFY_BAD, stopping the notifier chain so amdgpu_acpi_event()
+never receives the event when nouveau registers first.
 
-Understood. I will drop the data_race() annotations from irq-gic-v3.c
-and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
-whether the helper in include/linux/irq.h should be annotated.
+When the nouveau device's ACPI companion is an ACPI video device, check
+info->bus_id against acpi_device_bid(adev) and return NOTIFY_DONE on
+mismatch. Keep the existing behavior when no ACPI video companion exists.
 
-Thanks,
-Mayank
+Fixes: 3a6536c51d5d ("drm/nouveau: Intercept ACPI_VIDEO_NOTIFY_PROBE")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Shivam Kalra <shivamkalra98@zohomail.in>
+---
+Tested on an HP OMEN 16 (AMD Rembrandt iGPU at VGA_, NVIDIA GA104 dGPU
+at PEGP) with nouveau probing ahead of amdgpu, tracing an AC unplug via
+ftrace on a TTY (display manager stopped to isolate kernel ACPI handling):
+
+Before (nouveau wakes 0000:01:00.0 from D3cold and returns NOTIFY_BAD,
+skipping amdgpu_acpi_event on the acpi_video_bus_notify kworker):
+  kworker/6:2-236   [006]  405.219556: acpi_video_bus_notify
+  kworker/6:2-236   [006]  405.220653: nouveau_display_acpi_ntfy
+  kworker/6:2-236   [006]  405.220659: rpm_resume: 0000:01:00.0 flags-5 cnt-1 ...
+
+After (nouveau returns NOTIFY_DONE, amdgpu_acpi_event receives the event,
+and 0000:01:00.0 has zero rpm_resume events and remains suspended):
+  kworker/8:1-45434 [008] 8330.037814: acpi_video_bus_notify
+  kworker/8:1-45434 [008] 8330.038678: nouveau_display_acpi_ntfy
+  kworker/8:1-45434 [008] 8330.038686: amdgpu_acpi_event
+---
+ drivers/gpu/drm/nouveau/nouveau_display.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index 07882624a7f6..ae397a73ac5d 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -36,6 +36,8 @@
+ #include <drm/drm_probe_helper.h>
+ #include <drm/drm_vblank.h>
+ 
++#include <linux/acpi.h>
++
+ #include "nouveau_crtc.h"
+ #include "nouveau_gem.h"
+ #include "nouveau_connector.h"
+@@ -517,6 +519,12 @@ nouveau_display_acpi_ntfy(struct notifier_block *nb, unsigned long val,
+ 
+ 	if (!strcmp(info->device_class, ACPI_VIDEO_CLASS)) {
+ 		if (info->type == ACPI_VIDEO_NOTIFY_PROBE) {
++			struct acpi_device *adev = ACPI_COMPANION(drm->dev->dev);
++
++			if (acpi_dev_is_video_device(adev) &&
++			    strcmp(info->bus_id, acpi_device_bid(adev)))
++				return NOTIFY_DONE;
++
+ 			ret = pm_runtime_get(drm->dev->dev);
+ 			if (ret == 1 || ret == -EACCES) {
+ 				/* If the GPU is already awake, or in a state
+
+---
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
+
+Best regards,
+--  
+Shivam Kalra <shivamkalra98@zohomail.in>
+
+
