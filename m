@@ -1,83 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869801;
-	b=Bo5q/3DV0wENd6mBnxsIQqO0/UIJ0pSBGTcHMd1MkoDE54z7l5TIdipuwuhOSi9/WM7U
-	 YsU2hLcXshYkoY7VPKW0wAQqQSB5mvOL3bQOOXMLFGTSHYa6YAXjliQ+f5RYwdBdtEWXr
-	 8ZuEyd/QVtLX6dMZMQAg8OjRyd9KLJa0preasdSnRUP91ChMPYWwKlXf26NFEe+KGaO00
-	 vtI21R0XP8YxY18VAkAVuF1CTWFr0rYkDmPIZF5Tg2beEkbpaqszd1tZpcvS6N7GSGuZA
-	 KUrYzVWMo01d0WYTABAn6Uy2keIlB/6Sb2jQV8t72y3aWc3QlVdtm1N8yXel7+uCGew==
+	t=1797869823;
+	b=hXxwZyhbxVpyfnxxlO3ecMTh9HSzG4H4E0/3MvHKfZtr5ly+lLXbYW+gijrzNYOXtYdE
+	 4EBZANJj1A5Vm6RTCAO5/sGtoCgSfRCugCCvdnUrIBVZoswzHN7rEyvHnz8EkOoBPuhae
+	 EH8Ljtpj4LphN90NH8Y0+7U+r5Vbji7oZBasL4jdTtsIhF4YZ9/ybRKgdssN3fyrVB8Rj
+	 QqgiGOqnL7D/Xlvf3C5YD7OmxzB56hxh+D9SeAcOt+ZVU1ds1Q77eE7n6RkfkyyYISCAp
+	 d2NpwpAWEusz7SU+F2xsVHMkVJNBeIuej1Hu3zzZEUC3J0fbYsDYwBARhhhhs55QA6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869801;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AGMf4M8TBZuWoakMEszJ5lbrC4PzvTAzI0ylKK3mTzM=;
-	b=oEWtJ7POR6HfOYe0XKdzaphPlP6/wh00ZGGd/g6D71WAuryX9r9KP/rQQDpnluvItRsx
-	 QfZLOqyfTnVqr0+Qpbb8nHGDaDXAlV1ePCI0EYeD5oBqKdJxE/x1pGjiDsOMEZBdgb5qL
-	 Z3q8Sv6+nc/59lNmKbt6i/5X11134hp6HP4r3j2Irjy6sk2TdJrqu+78crYYg+kUuB4Q/
-	 4agGv0b31q6dJhmYajNVL6SibkVqDcFOefDIGW7UEZnxPoN5K40fcbmJVNu8gSBpjeQlF
-	 SZwVLMARl0OEnvLyyaMYqtU9aGkvX60zQubXRFBvkCx6vQASifUtwcjgF42H8plk8eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869823;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+0W1ULkI4hRuzIc1KbqCQ7UeuOo5SXGZrvnLZ6cxMnM=;
+	b=taGMeYE6R0tFoef02VaIEhVSSLM2Asc2iLSla/QR1qHsfPg6elUfpzRAWLBwNKcu+4hx
+	 AcN+XMWl5p27H0T2j9/kgTxC9Wohrd57qAMw6RBIs2aPbp7cVxWxL/bT27V4EhBLyqoVJ
+	 K7mQqsq9t8Pu4yijKqIezrXlJb5qcLCmSalo6owEbbsH2oBoBVIBZ+bF84n+c+5JNol4c
+	 gi/HyDtVFJIwCvSOMQa70L3Nj7obk8QNy99jFo7rv1GLRCV7nzoUUhtI4AIVUXybC00WZ
+	 lyA4Ohda1KmMNTfC4xL5DhjLiYcbFIux5BXwnvEIvbe+vByU05HCtGDjM5xq4ljH56w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLiq4Ti+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crFan7aF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B4C606A31A;
-	Mon, 21 Dec 2026 16:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F17F606A31A;
+	Mon, 21 Dec 2026 16:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLiq4Ti+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6E61F000DA;
-	Mon, 21 Dec 2026 16:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crFan7aF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D58E1F000DA;
+	Mon, 21 Dec 2026 16:16:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797869801;
-	bh=AGMf4M8TBZuWoakMEszJ5lbrC4PzvTAzI0ylKK3mTzM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nLiq4Ti+rXFrb1svA1Q1WQn2m9JUa52ueKGUioLgrpLtUgJfyD8OPCKYiP2SBEnN7
-	 1wWTLsQI5ZtRdoE/ftnRNj+OTpiq8V1mq4s7L3Ca5F2BR1oz5orV9z6XVnG4RlYnSN
-	 Uuv7sbI9dFSnU+fRfLXJxZhiskXqm/36SehE5M858ZkVN5ABrSWs0jEIQWrOkEPFLh
-	 SJ+5hAv7n6td8xI0p9yL8/NsY94eapDPdLsoIXO0VqUPO8W3+zu0qYP4C5dhFzhd5k
-	 veikB0Aq4kAYB4LmCYw7kTgN46JtgtNxE3tN1AJfxh841ZlFVOCqZnxPg6rt6kyVYX
-	 dLtukvWlHpOeQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	workflows@vger.kernel.org,
-	ksummit@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Mark Brown <broonie@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Dan Carpenter <error27@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Julia Lawall <julia.lawall@inria.fr>,
-	SJ Park <sj@kernel.org>,
-	Bradley Morgan <brads@mainlining.org>
-Subject: Re: [GIT PULL] Agent skills for v7.5
-Date: Mon, 21 Dec 2026 11:16:36 -0500
-Message-ID: <20261221161636.412642-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220144952.7355ed03@kernel.org>
-References: <20261211042531.621264-1-sashal@kernel.org> <20261220144952.7355ed03@kernel.org>
+	s=k20260515; t=1797869823;
+	bh=+0W1ULkI4hRuzIc1KbqCQ7UeuOo5SXGZrvnLZ6cxMnM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=crFan7aFH81a4Ggg6fIn2Izdz8Bzf7b0UkM5YWo8Phk595DTmGqTU/whABmcuxTBB
+	 UpznqH//wtwtcNojcjB53b684JljCAkDcjGC1ag4CrZiM0dnlUth9PX5RrzsCQjgyX
+	 /4/twXtTyWkD/LY+uIFkZTEcmlxZnrzSKPQR+1AdEtTUuC1GFxJgoCdOVqtJc/rNR2
+	 3lmAxFT+4hcyS6cBoIEogqf6TzXTjmGtpBd0z2zenDkuPzSV/Ks+/0jtUuztauTOXx
+	 uuZdD3eompLTVV0fKcFaQkfXm4jUPxnW39asPp3wpH5YISQX5E3kMr+w3vCr7JWxgo
+	 DxGtWPJly8F2w==
+Date: Mon, 21 Dec 2026 21:46:53 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/3] scsi: ufs: ufs-qcom: Add specified gear support
+ for multi gear scaling
+Message-ID: <aylPABFq3odoEgmT@debian>
+References: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
+ <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,36 +64,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
 
-On Sun, Dec 20, 2026 at 02:49:52PM -0800, Jakub Kicinski wrote:
->Is there any guidance on what should end up in the "skill" files
->and what is the sensitivity to different models here?
+On Wed, Dec 09, 2026 at 12:33:43PM +0530, Giri Prasad Goriparthi wrote:
+> From: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+> 
+> The UFS clock frequency and gear speed do not necessarily have a strict
+> one-to-one correspondence on all platforms. Introduce a device tree
+> based configuration interface that allows specifying the HS gear
+> speed for each supported operating frequency via the "opp-level"
+> property in the OPP table. When this property is not configured, the
+> driver falls back to the default frequency-to-gear mapping table.
+> 
+> Signed-off-by: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+> Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+> Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 
-Let's try and follow the spec at https://agentskills.io/specification. I've
-been trying to make these pointers to our existing docs, and I'd prefer to
-stay away from per-model things.
+Just a minor comment below. With that fixed,
 
->The first two things you're adding (fixes and stable) most models
->get right (or should I say on a quick read on what you're adding
->I don't think it will make much difference in cases they get wrong).
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-I've actually been surprised at how terrible Fable 5.2 is at stable tagging
-just this week.
+> ---
+>  drivers/ufs/host/ufs-qcom.c | 22 +++++++++++++++++++++-
+>  1 file changed, 21 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c2..472cc4e63932 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -2506,7 +2506,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
+>  	bool found = false;
+>  
+>  	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
+> -	if (IS_ERR(opp)) {
+> +	if (IS_ERR_OR_NULL(opp)) {
 
->For code review (sashiko, review prompts) we seem to periodically
->revisit the topic of models getting better and the written down
->instructions becoming noise / waste of input tokens.
+Spurious change?
 
-Yup, I think this will keep evolving quickly.
+- Mani
 
->Is it reasonable to have some benchmarks to check which content
->matters and whether it still matters as training ingests
->all our rants?
-
-I was thinking about setting up some sort of a benchmark for kernel work,
-similar to SWE-bench. I'm curious what other folks are thinking about it.
-
---
-Thanks,
-Sasha
+-- 
+மணிவண்ணன் சதாசிவம்
