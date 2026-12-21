@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874456;
-	b=DDZJqU2qcXzPYZirlmSe1j3+MnGCKDx1qcblIP/dSAUU1NVzUoDJ6MgXNPftuVJsTWly
-	 QrLIgj0+LqMWoldJ5PJB4cl/ldSfp9cbUPW/aSC8qXIDgKzIBxHRMB2y2laJVDg3QPIQa
-	 R4+jU/cXm7FirlIxHQougPA0Fur76hAqMPhVWxmFEhe8k5CjnDBS+IM9Izns/DK5Ah7Ci
-	 IeHSZ1wl3CqjpjnaxdEFHvpsKATvhEYcXQ9mV0VUmSZACmiYtmyYA4Ox7CTVp88igRNBy
-	 MJrTF62+qQPe2TyVMCH6pmX2BgCTA+07Uti7V2qB/WvCMEQV/JuLnmptiFQbMdE7H8Q==
+	t=1797874452;
+	b=0cTPCbXOw/2D7FLljUf4IL+ImO5VT88WibVMhndbEKMpY5MmPNEDGz8BYTDz2tJwWs39
+	 NmyNMSdKccQ17svYnzVuf9Ugz5KI+doh+ibNJ9jcL6smXf7YJXNgqBGk/IXQqwibrRREN
+	 RZVUaLoFTnB5MuS+LemF2Jvx7VO53U4fmp5D/BmV486jS9jBm7FLljjLCg6lIjU9a4Y67
+	 1FIYngw1rqgZ1lxAXcWr5X36MDy8ywZCyo6Tteq45+EUquSgOZZKuWBqZvvoEQprrgWdn
+	 rhXJ8zczOsPe6k1k1FwBWabX3gb0/UoEyex3Kc4oayq+PaA6/Fy4r1MwHBxQWLQXA/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
-	b=wgLScZGoS0P0ouZTs4idYPYt98+1+x2PA5Yn90B/0NY84KOkvGQNCs5PPEqMbjMBqbb0
-	 MZywTE62XM49pvx/luYRw8RWxc+8Gjj2pga3G3zgshLF6w94p42PCjCFi666WWCoHbpBp
-	 wTc98ol3vPGwUwl2olNhQ0BDVe1l6P+XbBzLxe2nJR71u0AW2HlyucjYX6WainJqWWnc5
-	 Ejlo/FHnglpgCyGa9UGA/IZqpzRYZvgDmrw48FQ/Ja7QBbxIzWI5r2PfdLGEbhnSgjGlo
-	 A+XfwN5mii68caZmcdBH6IJXX6wc59RpYkoxhpYNAlc1usQZ+YzWdYNAsf+YglvuHXQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=GCTlSe7pwgztKwzn/sVUqhmExyaFCLfWX3qg+adXKVk=;
+	b=QOaYjy5vqqqPtzbaSxcaRIwr0GHJMceMD+ecT8y/pGHJGe2N7xomgBroFOCPCdh+ONvH
+	 n8Kai0c3s4wYl0s6kg5gepa/Qj6x+l+CfY60fBbak3llv7O0gkpFPT0bUrr1/3kCjWp3M
+	 fCWXoH1Pgqqeq2g6AOxM4X1yHT0eHvh1LBIczk3cM5HmY5BYNo0VE1o29bn6vRyRZlHSD
+	 FSJr3p+DVQaaSNk+uLycCJlKphrwzMxR8Ad+auG/6ycIyIMcPaHqQTDI9mjCAfGJC+dcU
+	 SYUPsEna7YZ1rFxmGVvHB3BJfTQtklLeA+6si/Fdiydf51Ffa3zynbwIFjXNWOX85kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ECcJlM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C610606F16C;
-	Mon, 21 Dec 2026 17:34:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CB8606F175;
+	Mon, 21 Dec 2026 17:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F008B5;
-	Mon, 21 Dec 2026 17:34:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ECcJlM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB1B61F000DA;
+	Mon, 21 Dec 2026 17:34:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874456;
-	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
+	s=k20260515; t=1797874451;
+	bh=GCTlSe7pwgztKwzn/sVUqhmExyaFCLfWX3qg+adXKVk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ndXE55VmePdAeH4zhQ4CY8A9/7yX6C3GfJZz3x0B+aEPrAvb1ndqbO0W6o8SfLE9e
-	 PB+5fYvwBEYIM+702eN0Ct4ImWvYkGQ6luSGrPxXkAhk2kM8ws3u1T2hwxRbKJ8sEi
-	 hIfawPsNCwHZQIQ0oMV3HT2MxB92NIXSKumlaVUA3OSXfBInZzPB03mBZkj4ZmWA1c
-	 VcJ71Z9KbTkvkyzRIxuZ6fFXw2L6qYP2tJX5sgzScqXLxC2Y/tqzt5ahJ7C2XWM9K1
-	 BsoNhXYncnD/IwepbSfmBGDMEJ8/cmIrvUbSBDznnZtL6bkKlP0rHmA3+f0sPaeddI
-	 bimjW6sO2GAgw==
+	b=o3ECcJlMdP+l+N/Vo46eLEMBd9FJ0adFxZXAHJLlOuGmfZkpVE7TZFApO1tXipw3z
+	 30Ht6Mk0/1mejyYOQ1cMpAHL+ZtpDlZWU3a+WQfc0eAqn2F0AqRVuGf6xj+/MhDu5W
+	 nz/CfuC6Iik2cSWZX2BHw8iib15c4V3PBXovVAaAlYoGlgswrgkZ0B2v49Lyu37fqu
+	 3wR+tfQIplnncIDTf+fWKhQ0OdfPnCEDAAX+am4gXJggl7R6Q1H82MF6qA5cbqBmxM
+	 j5I5aQj64rJDsFBMTtrQyynKI/I8LYmZWGKTdoIRWbQIPSI+rkIpV/p/0shn6jYnVS
+	 1RCX6xfxBA2Qw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fan Ye <fy15309206903@gmail.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Haofeng Li <lihaofeng@kylinos.cn>,
+	Alexander Aring <aahringo@redhat.com>,
+	David Teigland <teigland@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
-	linux-usb@vger.kernel.org,
+	ccaulfie@redhat.com,
+	cluster-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Stop waiting on a path pending bit that never clears
-Date: Mon, 21 Dec 2026 11:59:49 -0500
-Message-ID: <20261221171316.1184659-674-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dlm: require CAP_SYS_ADMIN for dlm-monitor device
+Date: Mon, 21 Dec 2026 11:59:46 -0500
+Message-ID: <20261221171316.1184659-671-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,492 +65,421 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fan Ye <fy15309206903@gmail.com>
+From: Haofeng Li <lihaofeng@kylinos.cn>
 
-[ Upstream commit ae35035da9dace0557ae61f4d4b8e7b720735954 ]
+[ Upstream commit 8f812a2beac33671eeb68147f3d1cea47f3652f9 ]
 
-__tb_path_deactivate_hop() waits up to 500 ms for a hop's pending bit to
-read back clear. On an ASMedia ASM4242 host router the host interface
-adapter latches it once enough frames have gone through the DMA ring and
-never clears it again: the teardown finds it already set, seconds after
-the last frame and with the path still up. USB4 v2 table 8-23 has the
-field read only and zero unless packets belonging to the path are waiting
-to be dequeued, so the wait is right and this adapter is not.
+monitor_device_open() in fs/dlm/user.c performs only
+atomic_inc(&dlm_monitor_opened) and sets dlm_monitor_unused = 0; it
+does no capability check.  monitor_device_close() does
+atomic_dec_and_test(&dlm_monitor_opened) and, when the count reaches
+zero, calls dlm_stop_lockspaces() — which stops every lockspace on
+the node.  The miscdevice is also registered with no .mode field.
 
-Make the wait a per-adapter length and quirk those routers to zero, which
-leaves the loop reading the bit exactly once. A hop that does drain still
-says so on that read, and one that does not answers -ETIMEDOUT without
-burning the timeout: bringing the interface down takes 6 ms where it took
-506.
+Attack chain (when the device node is reachable by an unprivileged
+opener — see mitigation note below):
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Fan Ye <fy15309206903@gmail.com>
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+  1. attacker open("/dev/dlm-monitor") with no cap check; the
+     global counter goes 0 -> 1
+  2. attacker close(fd); atomic_dec_and_test reaches zero again
+     and dlm_stop_lockspaces() runs -> every DLM lockspace on the
+     local node is stopped.  Other cluster members then observe
+     the node losing its lockspaces (membership / recovery side
+     effects), so the impact is not strictly local to GFS2 /
+     OCFS2 / lvmlockd / cluster-md workloads on this node.
+  variant: attacker holds the fd open indefinitely to suppress
+     the intended stop when dlm_controld later closes its own fd
+     (inverse abuse — recovery / shutdown stalls)
+
+Mitigation: devtmpfs creates /dev/dlm-monitor as 0600 root:root on
+a stock kernel, so unprivileged open is blocked by the node mode,
+not by a kernel cap check.  The gap is real wherever the node is
+reachable (udev MODE=0666, container bind-mount, fd via SCM_RIGHTS,
+or any setup where dlm_controld shares its monitor fd).
+
+Reproduction (kernel 7.2.0-rc3, dlm loaded, no live lockspace):
+
+  # ./exploit_h3   # as root
+  [*] lockspace devices present: 0
+  [!!!] AUTH BYPASS: opened /dev/dlm-monitor, no cap check (fd=3)
+  [VULNERABLE] monitor open auth bypass demonstrated
+
+  $ setpriv --reuid 65534 --regid 65534 ./exploit_h3
+  [OK ] open denied: Permission denied   # node 0600, not cap check
+
+The destructive close path is opt-in in the PoX
+(--i-know-it-stops-lockspaces); we did not drive it here.  Driving
+the close path on a node with active lockspaces would stop them;
+on this throw-away node there are none, but we keep the opt-in gate
+so the same PoX is safe to re-run on production-like clusters.
+
+Fix: gate monitor_device_open() on capable(CAP_SYS_ADMIN) and set
+.mode = 0600 on monitor_device, matching the dlm_controld-only
+intended usage.
+
+Acked-by: Alexander Aring <aahringo@redhat.com>
+Signed-off-by: Haofeng Li <lihaofeng@kylinos.cn>
+Signed-off-by: Alexander Aring <aahringo@redhat.com>
+Signed-off-by: David Teigland <teigland@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The ASM4242 pending-bit stall is still present in this 7.3.6 tree, and
-the patch is a small hardware quirk that removes a wait which cannot
-succeed on that adapter.
+The checkout is Linux 7.3.6. The monitor-device open path here still has
+no capability check, and closing the last reference stops every DLM
+lockspace on the node. That is a local denial-of-service against
+clustered filesystems, and the fix should be backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Subsystem `thunderbolt`, action "stop waiting". Intent: do
-not poll a hop Pending Packets bit that an ASMedia ASM4242 host
-interface adapter never clears.
+**Step 1.1:** Record: [dlm] [require] CAP_SYS_ADMIN to open the `dlm-
+monitor` misc device, and publish that node as mode 0600.
 
-**Step 1.2.** Tags present:
-- `Assisted-by: Claude:claude-opus-5`
-- `Signed-off-by: Fan Ye <fy15309206903@gmail.com>`
-- `Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
-  (Thunderbolt maintainer)
+**Step 1.2:** Record:
+- Acked-by: Alexander Aring `<aahringo@redhat.com>` (DLM maintainer)
+- Signed-off-by: Haofeng Li `<lihaofeng@kylinos.cn>` (author)
+- Signed-off-by: Alexander Aring `<aahringo@redhat.com>`
+- Signed-off-by: David Teigland `<teigland@redhat.com>` (DLM maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable tag. Absence
+  of those tags is expected for this review.
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Cc: stable`,
-or `Link:` on the committed message. That absence is expected for this
-review. The maintainer sign-off is the notable tag.
+**Step 1.3:** Record: `monitor_device_open()` only increments
+`dlm_monitor_opened` and clears `dlm_monitor_unused`. The matching
+release calls `dlm_stop_lockspaces()` when the count hits zero, which
+stops every lockspace on the node. A second abuse is holding the fd so
+that count never hits zero when `dlm_controld` exits, so the intended
+stop never runs. The author notes that devtmpfs alone creates the node
+as 0600, and that the hole is the cases where the node is still openable
+(udev `MODE=0666`, a bind-mount, or a passed fd). The published
+reproduction on 7.2.0-rc3 only showed that root can open the device and
+that uid 65534 is denied by the 0600 mode. The close path that actually
+stops lockspaces was not executed.
 
-**Step 1.3.** `__tb_path_deactivate_hop()` waits up to 500 ms for
-`hop.pending` to read back clear. On ASM4242 the host interface adapter
-latches that bit after enough DMA frames and never clears it, even
-seconds after the last frame and while the path is still up. USB4 v2
-table 8-23 defines the field as read-only and zero unless packets for
-that path are waiting to be dequeued, so the wait is correct for
-compliant adapters and wrong for this one. The fix makes the wait per
-adapter and sets it to 0 on these routers, so the loop reads the bit
-once. A hop that has drained is reported on that read; one that has not
-returns `-ETIMEDOUT` without the 500 ms. Measured result: bringing the
-interface down takes 6 ms instead of 506 ms.
-
-**Step 1.4.** This is an explicit bug fix, not a cleanup. It is also a
-hardware quirk for a non-compliant host router.
+**Step 1.4:** Record: This is an explicit authorization fix, not a
+cleanup disguised as a fix.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Four files, about +26/−1:
-- `drivers/thunderbolt/path.c` — one line in
-  `__tb_path_deactivate_hop()`
-- `drivers/thunderbolt/quirks.c` — `quirk_stuck_pending()` and one table
-  entry
-- `drivers/thunderbolt/switch.c` — `TB_PORT_PENDING_TIMEOUT` (500) and
-  the port initializer
-- `drivers/thunderbolt/tb.h` — `struct tb_port.pp_timeout_msec`
+**Step 2.1:** Record: One file, `fs/dlm/user.c`. About six lines added:
+`#include <linux/capability.h>`, a `capable(CAP_SYS_ADMIN)` check in
+`monitor_device_open()`, and `.mode = 0600` on `monitor_device`.
+Functions touched: `monitor_device_open()` and the `monitor_device`
+initializer. Single-file surgical change.
 
-Scope: single-subsystem, surgical.
+**Step 2.2:** Record:
+- `monitor_device_open()`: before, every successful `open()` bumped the
+  global counter and cleared `dlm_monitor_unused`. After, a caller
+  without `CAP_SYS_ADMIN` in the initial user namespace gets `-EPERM`
+  before either update.
+- `monitor_device`: before, `mode` was 0, so devtmpfs fell back to 0600
+  and the uevent carried no `DEVMODE`. After, the misc class exports
+  mode 0600 explicitly. `monitor_device_close()` is unchanged.
 
-**Step 2.2.**
-- `path.c`: the drain deadline changes from a hard-coded 500 ms to
-  `port->pp_timeout_msec`. The do-while still reads at least once.
-  Timeout 0 means one read, then `-ETIMEDOUT` if `pending` is set.
-  `usleep_range(10, 20)` is microseconds, so the extra sleep is not
-  another 500 ms wait.
-- `switch.c`: every port starts at 500 ms, including the early return
-  for the control adapter, which is set first.
-- `quirks.c`: for router config vendor `0x174c` device `0x2428`, NHI
-  ports (`tb_port_is_nhi()`) get timeout 0.
-- `tb.h`: documents that 0 means a single read. The field is internal to
-  the Thunderbolt driver.
+**Step 2.3:** Record: Missing privilege check on a userspace control
+device. The same file already requires `capable(CAP_SYS_ADMIN)` in
+`device_create_lockspace()` and `device_remove_lockspace()`. The monitor
+device, whose last close is more destructive than either of those, did
+not. The mode field matches the devtmpfs default. It does not override a
+later udev `MODE=` rule.
 
-**Step 2.3.** Hardware quirk plus a logic change. The hop is still
-disabled before the wait. Flow-control clearing still happens only when
-`pending` reads clear. On ASM4242 the stuck bit still yields
-`-ETIMEDOUT`; the driver just stops blocking for a clear that will not
-come. Every other adapter keeps 500 ms.
-
-**Step 2.4.** Obviously equivalent for non-matching hardware: the
-constant 500 moves into a field initialized to 500. On ASM4242, author
-measurements (below) show that once the bit is set it does not clear in
-30 s or across module reload, and when a hop will drain it is already
-clear on the first read. Outcome of success versus timeout does not
-change; only the failure latency does. No new API, no lock, no change to
-the hop programming sequence. Regression risk is low and confined to
-that router’s host interface adapter.
+**Step 2.4:** Record: The check matches the existing pattern in this
+file and runs in process context on the open path. `dlm_controld`
+already has to hold `CAP_SYS_ADMIN` to create and remove lockspaces, so
+the new check does not add a requirement the daemon can fail. No new
+lock, no API, no data-structure change. Residual:
+`monitor_device_close()` still does not check credentials, so an fd that
+a privileged process deliberately passes onward can still drop the
+counter.
 
 ## Phase 3: Git history
 
-**Step 3.1.** `git blame` of `drivers/thunderbolt/path.c` line 401: the
-500 ms wait comes from `4944269305df09` (`thunderbolt: Properly disable
-path`, 2019-04-18), which is an ancestor of `HEAD`. The pending check
-itself is from `44242d6c9703` (2018). This tree still has the hard-coded
-timeout. `pp_timeout_msec` and `quirk_stuck_pending` are absent.
+**Step 3.1:** Record: `monitor_device_open()`, `monitor_device_close()`,
+and the `monitor_device` registration come from `dc68c7ed362a` ("dlm:
+detect available userspace daemon", 2008-08-28). `git merge-base --is-
+ancestor dc68c7ed362a00 HEAD` succeeds. The `CAP_SYS_ADMIN` checks on
+lockspace create/remove come from `597d0cae0f99f` ("[DLM] dlm: user
+locks", 2006).
 
-**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the 2019
-drain wait, which is in this tree.
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`dc68c7ed362a`, and it is in this tree. `git log --grep='dlm-monitor' --
+fs/dlm/` and `--grep='CAP_SYS_ADMIN' -- fs/dlm/` show no later fix.
 
-**Step 3.3.** Related commits already in this tree:
-- `68bf02b6b4ad3` (`net: thunderbolt: Tear down DMA paths before
-  stopping the rings`, 2026-08-06). Stops the rings only after path
-  teardown. On ASM4242, stopping the rings first left in-flight frames
-  with nowhere to drain, the pending bit never cleared, and repeated
-  teardowns could take down the XDomain control channel until a power
-  cycle. That ordering bug is already fixed here.
-- `7e49bb89df860` and `1881f2efbf7f7` are also present. The author’s
-  test base included all three and still saw the latch.
-- `395e9f2967a7a` (Anker Prime TB5 CLx quirk, 2026-09-28) is in
-  `quirks.c` and is not in the patch context.
+**Step 3.3:** Record: Recent history of `fs/dlm/user.c` is unrelated
+(LVB copy, user-lock refcounting, callback queue). This change does not
+depend on those. On the list it was patch 2/2 of "dlm: restrict
+userspace control devices to CAP_SYS_ADMIN". Patch 1/2 changes
+`fs/dlm/plock.c` only. This patch stands alone.
 
-This commit is standalone. It does not depend on the companion series
-patch that propagated teardown errors; `tb_path_deactivate()` is still
-`void` here, and the committed diff does not touch that.
+**Step 3.4:** Record: Haofeng Li has no other commits under `fs/dlm/` in
+this tree. Both DLM maintainers signed off. `MAINTAINERS` lists
+Alexander Aring and David Teigland for `fs/dlm/`.
 
-**Step 3.4.** Mika Westerberg is the Thunderbolt maintainer and signed
-off. Fan Ye is the author. A maintainer reply on the earlier draft
-pointed at `68bf02b6b4ad3` as a possible existing fix; the landed quirk
-was signed off two days later, after the author had already measured
-with that commit applied.
-
-**Step 3.5.** Symbols the diff uses all exist here: `tb_port_is_nhi()`,
-`tb_switch_for_each_port()`, `tb_init_port()`, `tb_check_quirks()`,
-`TB_TYPE_NHI`. Ports are allocated with `kzalloc_objs()`.
-`tb_switch_add()` calls `tb_init_port()` and then `tb_check_quirks()`,
-so the default 500 ms is installed before the quirk overrides NHI ports.
-No missing prerequisite.
+**Step 3.5:** Record: The patch uses `capable()`, `miscdevice.mode`, and
+`linux/capability.h`, all present in this tree. `capable()` is already
+called from this file, so the new include is the direct header for a
+symbol the file already uses. No prerequisite commit.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig` was not usable: the commit is not in this
-checkout. Lore search returned HTTP 403; OpenWall returned 504. The
-thread was recovered from the lkml archive and a mirror.
+**Step 4.1:** Record: Submitted 2026-07-16 as
+`https://lists.openwall.net/linux-kernel/2026/07/16/503` (Message-Id
+`20260716072152.326803-3-lihaofeng@kylinos.cn`), cover letter `.../505`.
+Alexander Aring replied the same day with Acked-by and no changes
+(`.../1958`). No v2, no NAK. David Teigland included it in the dlm-7.4
+pull on 2026-10-19; pr-tracker recorded the merge into mainline on
+2026-10-21 as merge `72a16bcff25e`. The maintainer described that pull
+as fixes unlikely to show up in normal usage. That sentence covers the
+whole tag. The code here shows a concrete open/close trigger.
 
-Message `<20260809-b4-tb-teardown-v1-0-c88bbfe5c127@gmail.com>` (9 Aug
-2026) was a two-patch series. Patch 2/2 was a different implementation:
-a `no_drain_status` flag that, after one timeout on any NHI, skipped the
-wait and returned success. The author called that patch the one they
-were least sure of, and wrote that they could not show skipping the wait
-is safe. Controllers sometimes stop answering config space (`-110`, cold
-boot to recover); that happened on unmodified kernels at the same rate
-and did not fall inside the link-cycle runs.
+**Step 4.2:** Record: To: both DLM maintainers. Cc:
+`gfs2@lists.linux.dev`, `linux-kernel@vger.kernel.org`. The subsystem
+maintainer acked it.
 
-The committed patch is not that draft. It is a vendor quirk, still
-returns `-ETIMEDOUT` when the bit is set, and does not disable the wait
-for any other adapter that happens to time out once. Commit date 12 Aug
-2026, maintainer `Signed-off-by`. No NAK of the landed form was found.
-No later revert showed up in the current mainline copies of `quirks.c` /
-`switch.c` / `tb.h`.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reproduction in the patch is the report. It did not exercise
+`dlm_stop_lockspaces()`. The effect of that call is visible in this
+tree: `dlm_stop_lockspaces()` invokes `dlm_ls_stop()` on every running
+lockspace, which clears `LSFL_RUNNING`, aborts recovery, and runs the
+recover-prep callback. The 2008 commit message states that other nodes
+then recover as if this node had died.
 
-Measured on two ASM4242 hosts, `hw_vendor_id 0x174c`, `hw_device_id
-0x2428`, NVM `200011.250708`, on a base that already contained
-`68bf02b6b4ad`:
-- Ring 128: 100 frames, 0/5 teardown failures; 120 frames, 5/5. Ring
-  256: 240 frames 0/5, 260 frames 5/5. The bit read before the disable
-  write matched the outcome.
-- Bit still set after 30 s (237528 reads), after 60 s idle, and across
-  module reload. The lane-adapter hop of the same tunnel drained on the
-  first read (~125 µs).
-- 200 up/down cycles: 213 and 206 timeouts without the change. Traffic
-  still ran at full rate, so the stuck bit is not a queue of real
-  packets.
-- Wall clock dropped by about 110 s over those 200 cycles, matching a
-  500 ms timeout per cycle. The committed message’s 506 ms to 6 ms is
-  the same measurement on one interface down.
+**Step 4.4:** Record: Sibling patch gates `/dev/dlm_plock`. This tree
+still has `plock_dev_misc` with no mode and no open capability check.
+That is a separate bug. This monitor patch does not need it.
 
-**Step 4.2.** Recipients were Andreas Noever, Mika Westerberg, Yehezkel
-Bernat, `linux-usb`, `linux-kernel`. Mika replied.
+**Step 4.5:** Record: No stable-list discussion found. The patch was not
+marked Cc: stable. That is not a reason to reject it.
 
-**Step 4.3.** No separate bugzilla or syzbot report. The report is the
-author’s two-host measurement, with device IDs that match the quirk
-entry.
+Distribution udev rules make the default-0600 mitigation incomplete.
+Current Debian `libdlm` rules (`https://salsa.debian.org/ha-
+team/dlm/-/raw/master/libdlm/51-dlm.rules`) are:
 
-**Step 4.4.** The original 1/2 ("report DMA path teardown failures") is
-not in this commit and is not required for it. Netdev patches 1 and 2
-from that investigation (`2f1463554d056`, `3c8b26ebf525b`) are already
-in this tree. The author said 3 and 4 wanted them only so that a warning
-splat would not drown the test runs, not for correctness of the timeout
-change.
+```
+KERNEL=="dlm-monitor", MODE="0666", SYMLINK+="misc/dlm-monitor"
+```
 
-**Step 4.5.** No stable-list discussion was retrieved (lore stable
-search was not available). Not used as a negative signal.
+The same `MODE="0666"` line has been in the userspace rules since David
+Teigland's 2008 `dlm_controld` commit and was still in Ubuntu's `dlm`
+package in 2020 (Launchpad 1866392). On a node with that package
+installed, any local user can open the monitor device. An explicit udev
+`MODE=` overrides the kernel `DEVMODE`, so `.mode = 0600` does not close
+that deployment. `capable(CAP_SYS_ADMIN)` does.
 
-## Phase 5: Call chain
+## Phase 5: Code semantics
 
-**Step 5.1.** Functions touched: `__tb_path_deactivate_hop()`,
-`tb_init_port()`, `quirk_stuck_pending()`, `tb_check_quirks()` table.
+**Step 5.1:** Record: `monitor_device_open()` modified. `monitor_device`
+initializer modified. `monitor_device_close()`, `dlm_stop_lockspaces()`,
+and `dlm_ls_stop()` are the affected callees and are unchanged.
 
-**Step 5.2.** `__tb_path_deactivate_hop()` callers in this tree:
-- `tb_path_deactivate_hop()` → `tb_switch_reset_host()` (lane, USB3, DP,
-  and PCIe adapters only; not NHI)
-- `__tb_path_deactivate_hops()` → `tb_path_deactivate()` and the
-  activation error path
-- `tb_path_activate()`, which ignores the return value and only waits if
-  the hop is still enabled
+**Step 5.2:** Record: `monitor_device_open()` is static and is reached
+only as `monitor_device_fops.open`. `misc_open()` calls
+`file->f_op->open`. The path is the `open()` syscall on the misc device
+registered as `dlm-monitor`. `dlm_user_daemon_available()` reads the
+same counter and is called from `new_lockspace()` and
+`release_lockspace()`.
 
-`tb_path_deactivate()` is reached from `tb_tunnel_deactivate()` /
-`tb_deactivate_and_free_tunnel()`, used for DMA, USB3, DP, and PCIe
-tunnels, including resume-from-hibernate teardown (`tb.c` around the
-discovered-tunnel walk).
+**Step 5.3:** Record: Open updates `dlm_monitor_opened` and
+`dlm_monitor_unused`. Last close calls `dlm_stop_lockspaces()` →
+`dlm_ls_stop()`, which stops locking and recovery for that lockspace.
 
-DMA TX paths use the NHI as `hops[0].in_port` (`tb_tunnel_match_dma()`).
-That is the hop this quirk changes. Thunderbolt-net reaches it via
-`tbnet_tear_down()` → `tb_xdomain_disable_paths()` →
-`tb_disconnect_xdomain_paths()`, which holds `tb->lock` across the
-deactivate.
+**Step 5.4:** Record: Reachable from a local `open()`/`close()` whenever
+`CONFIG_DLM` is built and the module is loaded. With the distro udev
+rule, the caller need not be privileged. Holding the fd across
+`dlm_controld` exit keeps the counter above zero, so the fail-safe stop
+never runs. Opening when the counter is already zero, then closing, runs
+`dlm_stop_lockspaces()` directly. That includes the compatibility path
+where `dlm_monitor_unused` is still 1 because an older daemon never
+opened the device: the first open clears that flag, and the matching
+close stops every lockspace.
 
-**Step 5.3.** The function reads and writes hop config space
-(`tb_port_read` / `tb_port_write`) and sleeps. It does not take its own
-lock.
-
-**Step 5.4.** Reachable from userspace by taking a Thunderbolt
-networking interface down (`CAP_NET_ADMIN`), and from unplug, suspend,
-and hibernate restore when a DMA tunnel is torn down. Ordinary dock
-tunnels (PCIe, USB3, DP) do not ingress on the NHI, so they keep the 500
-ms wait and are unaffected by the quirk.
-
-**Step 5.5.** The same 500 ms pattern exists in `tunnel.c`, `nhi.c`, and
-`stream.c`. Those are different waits. This patch only changes hop drain
-in `path.c`. The lane adapter on the same router was measured to drain
-on the first read, which is why the quirk is limited to NHI ports.
+**Step 5.5:** Record: `device_create_lockspace()` and
+`device_remove_lockspace()` already return `-EPERM` without
+`CAP_SYS_ADMIN`. `fs/dlm/plock.c` has the same missing-check pattern and
+is the other patch in the series.
 
 ## Phase 6: This tree
 
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION 7`, `PATCHLEVEL
-3`, `SUBLEVEL 6`). The buggy code is here: `path.c` line 401 is
-`ktime_add_ms(ktime_get(), 500)`. `struct tb_port` ends with `redrive`,
-the exact insertion point. ASMedia routers are already supported
-(`nvm.c` vendor `0x174c`). The bug has been in-tree since 2019; the
-ASM4242 latch shows up as soon as that router is used with the current
-driver.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `monitor_device_open()` at
+`fs/dlm/user.c:911` is still the unchecked increment. The bug has been
+in the tree since 2008. The fix landed in mainline for 7.4 and is not in
+7.3.6.
 
-**Step 6.2.** `path.c`, `switch.c`, and `tb.h` match the patch context.
-`quirks.c` does not: this tree has the Anker Prime TB5 entry
-(`395e9f2967a7a`) between the Barlow Ridge bandwidth quirk and the
-runtime-PM quirk, so that hunk will not apply cleanly. The change itself
-is adding a function and one table row at the end of `tb_quirks[]`.
-Backport difficulty: trivial context fix in `quirks.c` only.
+**Step 6.2:** Record: The preimage matches this file, including the
+include block and the `monitor_device` initializer. `struct miscdevice`
+has `umode_t mode`. Expected apply: clean.
 
-**Step 6.3.** Nothing in this tree sets a per-port drain timeout or
-matches `0x174c:0x2428`. `68bf02b6b4ad3` fixes a different, necessary
-ordering bug and is already present. The author’s runs with that commit
-still hit a full timeout on every later teardown. No equivalent fix is
-here.
+**Step 6.3:** Record: No other fix for this check is present.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Thunderbolt / USB4 connection manager. Important, not
-core: it affects hosts with that controller, and this particular failure
-only the host-interface hop of DMA tunnels (Thunderbolt networking and
-similar host-to-host DMA).
+**Step 7.1:** Record: DLM, `fs/dlm/`. Important for GFS2, OCFS2,
+`lvmlockd`, and clustered MD. Config-specific (`CONFIG_DLM`, depends on
+`INET`, `SYSFS`, `CONFIGFS_FS`), not a path every machine hits.
 
-**Step 7.2.** Actively maintained. Recent history on these files
-includes quirks, path-activation fixes, and the August 2026 teardown
-reorder. The quirk table is the established place for this class of
-workaround.
+**Step 7.2:** Record: `fs/dlm/user.c` is still maintained (user-lock
+refcounting, LVB, callback fixes on this tree). The monitor device
+itself has been stable since 2008.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Driver-specific and device-specific. ASM4242 host routers
-(`config.vendor_id 0x174c`, `config.device_id 0x2428`) during DMA path
-teardown. Other routers keep today’s behavior.
+**Step 8.1:** Record: Users of DLM on this kernel. A node with the
+distro udev rule exposes the device to every local user. Other cluster
+members see the node drop its lockspaces.
 
-**Step 8.2.** After on the order of 100–260 frames (threshold moves with
-ring size), every subsequent teardown of an enabled NHI hop waits the
-full 500 ms. That includes `ip link set down` and any tunnel deactivate
-that holds `tb->lock` (`tb_disconnect_xdomain_paths()`). Not an
-unprivileged security bug. Trigger is normal use of Thunderbolt
-networking on this controller, not a rare race.
+**Step 8.2:** Record: Trigger is `open()` plus `close()`, or `open()`
+and holding the fd, on `/dev/dlm-monitor` or the `misc/dlm-monitor`
+symlink. With `MODE=0666`, an unprivileged local user can do it. The
+author's 0600-only reproduction did not cover that deployment. The
+daemon itself is unaffected: it runs as root and already needs
+`CAP_SYS_ADMIN` for the control device.
 
-**Step 8.3.** Failure mode is a 500 ms stall and a `hop deactivation
-failed` warning. The hop enable bit is already cleared; callers of
-`tb_path_deactivate()` ignore `-ETIMEDOUT` and still mark the path
-inactive. `tb_xdomain_disable_paths()` still returns 0. Severity is
-medium: it bothers users and blocks the domain lock for half a second,
-and it is not an oops, hang, or corruption. The power-cycle failure mode
-described in `68bf02b6b4ad3` is the ordering bug, already fixed in this
-tree.
+**Step 8.3:** Record: Failure mode is cluster lockspace stop or
+suppression of that stop. `dlm_ls_stop()` halts locking and forces
+recovery. Severity is high: cluster denial of service and filesystem
+stall/recovery, not a cosmetic error.
 
-**Step 8.4.** Benefit: removes a wait that this adapter will not
-complete, on every later teardown, under the connection-manager mutex.
-About 500 ms per interface down, confirmed on two hosts. Risk: very low
-for every other controller. On ASM4242 the success/failure result of the
-poll stays the same, because a hop that drains is already clear on the
-first read and a latched bit does not clear inside the old window. The
-landed quirk does not have the v1 draft’s failure mode of permanently
-disabling the wait on a healthy adapter after one spurious timeout.
+**Step 8.4:** Record: Benefit is high on real DLM installs because the
+userspace rules make the node world-accessible and the kernel does not
+enforce the same capability the rest of this interface already requires.
+Risk is low: one predicate, one mode field, same capability the control
+ioctls already use. `.mode = 0600` does not fight an explicit udev
+`MODE=0666`; the capability check is what changes behavior there.
 
 ## Phase 9: Synthesis
 
-**For.** Real, measured hardware bug on a supported USB4 host
-controller. Hardware quirks are explicitly in
-`Documentation/process/stable-kernel-rules.rst` ("a hardware quirk") and
-in the stable exception list. Fix is ~26 lines, keeps 500 ms for
-everyone else, maintainer-signed, and the code it changes is in this
-tree. The earlier teardown-order fix is present and is not sufficient.
+**Step 9.1:** Record:
+- For: Missing check on an operation that stops every local lockspace;
+  same file already gates lockspace create/remove with `CAP_SYS_ADMIN`;
+  distro udev still sets mode 0666, so local users can open the device;
+  both maintainers signed off; six lines; code and types exist in 7.3.6;
+  present since 2008; merged to mainline for 7.4.
+- Against: The author's own non-root reproduction was denied by devtmpfs
+  0600, and they did not run the destructive close. Close of a passed fd
+  is still unchecked. The 7.4 pull text groups this with bugs "unlikely
+  to be seen in normal usage."
+- The 0666 udev rule is why the devtmpfs mitigation does not hold on
+  cluster nodes. The maintainer pull comment does not contradict the
+  open/close path in this tree.
 
-**Against.** It does not stop the `-ETIMEDOUT` warning; it only stops
-paying 500 ms for it. Impact is Thunderbolt networking / DMA on one
-router, not dock tunnels. `quirks.c` needs a trivial context adjustment
-because of the Anker quirk. The author’s safety caveat applied to the
-broader dynamic-flag draft, not to this vendor-specific form, but it is
-still the same wait being shortened.
+**Step 9.2:** Record:
+1. Obviously correct and tested? PASS. The predicate matches the
+   existing checks. Maintainer ack. The destructive close was not
+   executed in the published PoC; the callee chain is direct in this
+   tree.
+2. Fixes a real bug that affects users? PASS. On distro installs the
+   node is mode 0666, so a local user can take or hold the monitor
+   reference.
+3. Important issue? PASS. Cluster-wide lockspace stop / failure of the
+   daemon-death fail-safe. Security and availability, not a warning-only
+   fix.
+4. Small and contained? PASS. One file, well under 100 lines.
+5. No new features or APIs? PASS. Restricts an existing device.
+6. Applies to this tree? PASS. Preimage matches 7.3.6.
 
-**Unresolved.** Full lore thread HTML was not fetched (403/504). Follow-
-up discussion between Mika’s "try the reorder commit" reply and the 12
-Aug sign-off was not read in full. No evidence of a revert was found in
-current mainline copies of these files.
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a security fix under the
+ordinary stable rules.
 
-**Stable checklist.**
-1. Obviously correct and tested: PASS. Non-quirked path is the same 500
-   ms. Author measured 506 ms to 6 ms and the 200-cycle runs; maintainer
-   signed off the quirk form.
-2. Fixes a real bug that affects users: PASS. Every DMA teardown on this
-   host router stalls half a second for a bit that does not clear.
-3. Important issue: PASS as a hardware quirk. Not a crash or corruption.
-   The stall holds `tb->lock`.
-4. Small and contained: PASS. About 26 lines, four files, one subsystem.
-5. No new features or APIs: PASS. Internal field, no userspace change.
-6. Applies to this tree: PASS with a trivial `quirks.c` context fix.
-   `path.c`, `switch.c`, and `tb.h` match.
-
-**Exception category.** Hardware quirk for a non-compliant device, in
-the existing Thunderbolt quirk table.
-
-This should be backported to 7.3.6. The controller latches a status bit
-the driver is required to poll, the poll cannot succeed, and the
-workaround does not change drain behavior for any other adapter.
+**Step 9.4:** Backport it to this 7.3.6 tree. The monitor fd is the
+kernel's signal that `dlm_controld` is alive. Taking or holding that fd
+is enough to stop every lockspace or to keep them running after the
+daemon is gone, and current DLM udev rules allow any local user to open
+the node. The patch is the same `CAP_SYS_ADMIN` gate this file already
+uses for creating and removing lockspaces.
 
 Verification:
-- [Phase 1] Parsed the committed message: no `Fixes:`/`Reported-
-  by:`/`Cc: stable`; maintainer SOB Mika Westerberg; symptom is a 500 ms
-  teardown wait on ASM4242, 506 ms down to 6 ms
-- [Phase 2] Diff is +26/−1 across `path.c`, `quirks.c`, `switch.c`,
-  `tb.h`; timeout becomes `port->pp_timeout_msec`, default 500, quirk
-  sets NHI to 0 for `0x174c:0x2428`
-- [Phase 2] Confirmed the do-while reads once when the deadline is
-  already expired; `usleep_range(10, 20)` is microseconds
-- [Phase 3] `git blame` path.c:401 → `4944269305df09` (2019), ancestor
-  of HEAD; `pp_timeout_msec` absent
-- [Phase 3] `68bf02b6b4ad3`, `7e49bb89df860`, `1881f2efbf7f7` are
-  ancestors of HEAD; Anker quirk `395e9f2967a7a` is in `quirks.c` and
-  breaks patch context
-- [Phase 3] `tb_switch_add()` calls `tb_init_port()` then
-  `tb_check_quirks()`; ports come from `kzalloc_objs()`
-- [Phase 4] Archive of `<20260809-b4-tb-
-  teardown-v1-2-c88bbfe5c127@gmail.com>`: v1 was a dynamic flag; Mika
-  asked the author to try `68bf02b6b4ad3`; author’s base already
-  included it and still timed out; landed commit is the vendor quirk
-  dated 12 Aug 2026
-- [Phase 4] Author measurements: device `0x174c:0x2428`, bit stuck for
-  30 s and across reload, ring-size threshold, 213/206 timeouts over 200
-  cycles
-- [Phase 4] UNVERIFIED: full post-reply lore thread (WebFetch 403/504).
-  No revert found in current mainline `quirks.c` text
-- [Phase 5] Callers: `tbnet_tear_down` → `tb_xdomain_disable_paths` →
-  `tb_disconnect_xdomain_paths` (holds `tb->lock`) →
-  `tb_tunnel_deactivate` → `__tb_path_deactivate_hop`; NHI is the TX
-  path ingress (`tunnel.c`)
-- [Phase 5] `tb_switch_reset_host()` does not walk NHI ports
-- [Phase 6] `git describe HEAD` = `v7.3.6`; hard-coded 500 ms still at
-  `path.c:401`; `struct tb_port` ends at `redrive`
-- [Phase 8] Failure mode is a 500 ms stall plus the existing warning,
-  not an oops; ordering-induced controller death is the already-merged
-  `68bf02b6b4ad3` fix
+- [Phase 1] Parsed subject and tags from the supplied commit. Tags
+  present: Acked-by Alexander Aring; Signed-off-by Haofeng Li, Alexander
+  Aring, David Teigland. No Fixes:, Reported-by:, Cc: stable, or Link:.
+- [Phase 2] Read `fs/dlm/user.c` `monitor_device_open()` (lines 911–916)
+  and `monitor_device_close()` (lines 918–923). Open only increments;
+  last close calls `dlm_stop_lockspaces()`. Lines 411 and 441 already
+  use `capable(CAP_SYS_ADMIN)`.
+- [Phase 2] `drivers/base/devtmpfs.c` lines 194–195: mode 0 becomes
+  0600. `drivers/char/misc.c` `misc_devnode()` sets mode only when
+  `c->mode` is non-zero. `drivers/base/core.c` emits `DEVMODE` only when
+  mode is non-zero. `include/linux/miscdevice.h` has `umode_t mode`.
+- [Phase 3] `git blame` on `fs/dlm/user.c`: monitor device from
+  `dc68c7ed362a` (2008-08-28). `git merge-base --is-ancestor
+  dc68c7ed362a00 HEAD` is true. `git log -S capable(CAP_SYS_ADMIN) --
+  fs/dlm/user.c` points at `597d0cae0f99f`. Path-limited `--grep` found
+  no existing monitor cap fix.
+- [Phase 4] Cover letter and patch 2/2 retrieved from lists.openwall.net
+  (2026-07-16). Ack from Alexander Aring the same day, no code changes
+  requested. dlm-7.4 pull (2026-10-19) lists this commit; pr-tracker
+  reports merge `72a16bcff25e` on 2026-10-21. lore.kernel.org message-id
+  fetch returned 403. `b4 dig` was not run: the commit object is not in
+  this clone, so there is no local SHA to pass.
+- [Phase 4] Debian `libdlm/51-dlm.rules` on salsa master is
+  `KERNEL=="dlm-monitor", MODE="0666"`. Same mode is in the 2008
+  cluster-cvs commit and in Ubuntu bug 1866392 (2020).
+- [Phase 5] `misc_open()` calls `f_op->open`. `dlm_stop_lockspaces()` in
+  `fs/dlm/lockspace.c` walks `lslist` and calls `dlm_ls_stop()`.
+  `dlm_ls_stop()` in `fs/dlm/member.c` clears `LSFL_RUNNING` and wakes
+  recovery. `dlm_user_daemon_available()` is called from
+  `new_lockspace()` and `release_lockspace()`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` is 7.3.6. The unchecked open and the
+  `monitor_device` initializer without `.mode` are present.
+  `fs/dlm/plock.c` `plock_dev_misc` still has no capability check and no
+  mode.
+- [Phase 7] `MAINTAINERS` DLM entry: Alexander Aring, David Teigland,
+  `fs/dlm/`. `fs/dlm/Kconfig`: `CONFIG_DLM` depends on `INET`, `SYSFS`,
+  `CONFIGFS_FS`.
+- [Phase 8] Failure path verified by reading `dlm_stop_lockspaces()` and
+  `dlm_ls_stop()`, not by running the exploit. The author's PoC did not
+  execute the close path.
+- UNVERIFIED: The individual mainline SHA inside merge `72a16bcff25e`
+  was not checked out here. Fedora's current `51-dlm.rules` was not
+  retrieved (src.fedoraproject.org returned 403). Debian salsa master
+  was retrieved and still sets 0666. `dlm_controld`'s runtime capability
+  set was not read from current userspace source; the kernel control
+  ioctls it must use already require `CAP_SYS_ADMIN`.
 
 **YES**
 
- drivers/thunderbolt/path.c   |  2 +-
- drivers/thunderbolt/quirks.c | 18 ++++++++++++++++++
- drivers/thunderbolt/switch.c |  4 ++++
- drivers/thunderbolt/tb.h     |  3 +++
- 4 files changed, 26 insertions(+), 1 deletion(-)
+ fs/dlm/user.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/thunderbolt/path.c b/drivers/thunderbolt/path.c
-index b2c322e76b8ad..05249eed3f644 100644
---- a/drivers/thunderbolt/path.c
-+++ b/drivers/thunderbolt/path.c
-@@ -398,7 +398,7 @@ static int __tb_path_deactivate_hop(struct tb_port *port, int hop_index,
- 		return ret;
+diff --git a/fs/dlm/user.c b/fs/dlm/user.c
+index 205364329ce3f..0b0a7e1bd1095 100644
+--- a/fs/dlm/user.c
++++ b/fs/dlm/user.c
+@@ -4,6 +4,7 @@
+  */
  
- 	/* Wait until it is drained */
--	timeout = ktime_add_ms(ktime_get(), 500);
-+	timeout = ktime_add_ms(ktime_get(), port->pp_timeout_msec);
- 	do {
- 		ret = tb_port_read(port, &hop, TB_CFG_HOPS, 2 * hop_index, 2);
- 		if (ret)
-diff --git a/drivers/thunderbolt/quirks.c b/drivers/thunderbolt/quirks.c
-index 96b7fe0386e38..2722918e0e095 100644
---- a/drivers/thunderbolt/quirks.c
-+++ b/drivers/thunderbolt/quirks.c
-@@ -52,6 +52,19 @@ static void quirk_block_rpm_in_redrive(struct tb_switch *sw)
- 	tb_sw_dbg(sw, "preventing runtime PM in DP redrive mode\n");
- }
+ #include <linux/miscdevice.h>
++#include <linux/capability.h>
+ #include <linux/init.h>
+ #include <linux/wait.h>
+ #include <linux/file.h>
+@@ -927,6 +928,10 @@ static int ctl_device_close(struct inode *inode, struct file *file)
  
-+static void quirk_stuck_pending(struct tb_switch *sw)
-+{
-+	struct tb_port *port;
+ static int monitor_device_open(struct inode *inode, struct file *file)
+ {
++	/* dlm_controld is the only expected opener; last close stops LS. */
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
 +
-+	tb_switch_for_each_port(sw, port) {
-+		if (!tb_port_is_nhi(port))
-+			continue;
-+
-+		port->pp_timeout_msec = 0;
-+		tb_port_dbg(port, "pending bit does not clear, reading it once\n");
-+	}
-+}
-+
- struct tb_quirk {
- 	u16 hw_vendor_id;
- 	u16 hw_device_id;
-@@ -117,6 +130,11 @@ static const struct tb_quirk tb_quirks[] = {
- 	{ 0x0438, 0x0209, 0x0000, 0x0000, quirk_clx_disable },
- 	{ 0x0438, 0x020a, 0x0000, 0x0000, quirk_clx_disable },
- 	{ 0x0438, 0x020b, 0x0000, 0x0000, quirk_clx_disable },
-+	/*
-+	 * ASMedia ASM4242 never clears the Pending Packets bit of its host
-+	 * interface adapter.
-+	 */
-+	{ 0x174c, 0x2428, 0x0000, 0x0000, quirk_stuck_pending },
+ 	atomic_inc(&dlm_monitor_opened);
+ 	dlm_monitor_unused = 0;
+ 	return 0;
+@@ -975,6 +980,7 @@ static struct miscdevice monitor_device = {
+ 	.name  = "dlm-monitor",
+ 	.fops  = &monitor_device_fops,
+ 	.minor = MISC_DYNAMIC_MINOR,
++	.mode  = 0600,
  };
  
- /**
-diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-index cf571a7c98d09..d22d8db8f8906 100644
---- a/drivers/thunderbolt/switch.c
-+++ b/drivers/thunderbolt/switch.c
-@@ -19,6 +19,9 @@
- 
- #include "tb.h"
- 
-+/* How long a hop is given to drain when a path is deactivated */
-+#define TB_PORT_PENDING_TIMEOUT		500 /* ms */
-+
- /* Switch NVM support */
- 
- struct nvm_auth_status {
-@@ -712,6 +715,7 @@ static int tb_init_port(struct tb_port *port)
- 	int cap;
- 
- 	INIT_LIST_HEAD(&port->list);
-+	port->pp_timeout_msec = TB_PORT_PENDING_TIMEOUT;
- 
- 	/* Control adapter does not have configuration space */
- 	if (!port->port)
-diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index 5b3bf280bbf79..da8ee1abf68a0 100644
---- a/drivers/thunderbolt/tb.h
-+++ b/drivers/thunderbolt/tb.h
-@@ -273,6 +273,8 @@ struct tb_bandwidth_group {
-  * @max_bw: Maximum possible bandwidth through this adapter if set to
-  *	    non-zero.
-  * @redrive: For DP IN, if true the adapter is in redrive mode.
-+ * @pp_timeout_msec: How long a hop of this adapter is given to drain when a
-+ *		     path is deactivated. %0 means a single read.
-  *
-  * In USB4 terminology this structure represents an adapter (protocol or
-  * lane adapter).
-@@ -302,6 +304,7 @@ struct tb_port {
- 	struct list_head group_list;
- 	unsigned int max_bw;
- 	bool redrive;
-+	unsigned int pp_timeout_msec;
- };
- 
- /**
+ int __init dlm_user_init(void)
 -- 
 2.53.0
 
