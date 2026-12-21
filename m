@@ -1,64 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813391;
-	b=shJ/WX5e/7GI/hvcosct3XLyZpORTPD4GZLzfkLF9fBWwSMev5Ooxsxcq+7fihndRrTF
-	 38kwqV/vBCNbY7rj6qs8yH+U8h8Fvnyf70fEIP0dIrUr1UKjrTtRsQjfVeMdTJWocTQhP
-	 1RKBimm5aTQnnxWed6pg1CnPrSVJ10JZWwax06Y88UrmvOg0RA/tbjATu/7wGrlHhp2Sz
-	 z0PW541NjaqTZUJUAe+ZjrNHKIrd7V6zpl0hoN4CsV64lmKgpWKzuKNEADs3a5E2N8HZL
-	 vVBNqRWJH50MAK7l5SSlIun+xPsUTkL82bsBTwTiouzw36HBZ6sajVZ+TME0IvuxRaA==
+	t=1797813500;
+	b=bgGEqf/P/Vz9MwD6BUXcfPUXpqrwqUFNC9GmtSKRWbl23BuWjWnSknb2L84V5lqLrLeo
+	 OnER/MsBSAvL/PRtGasiadB3Im9GIcqtqRstd94ugksiFAyJBX0q+7U4Q17keI0mH9vf9
+	 zE1cgRUtqmxDAyBNp5UiYZS+AN8Aq3S/YRVmK15TdFTvjxcZvssoDwSvuQ7QzIOjpWpho
+	 zTqW1NDTNich9KgEyL4kb33c7sWTTkdrmssM8TVlltPQtCUytomR4hJkOYF94QpLE/oRd
+	 uemdss1j5a1Z1jX/2jFPwNYPam/yH0wwrxGicQ/HrtBSb89fUDIUaLIqLd4RO44MFwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813391;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=duJJr3PiaCBR5pPtzK2KjqEmRhCUmeswrEMzVKg01DI=;
-	b=iroNT+xRFeFtnOTBPjOUkhbBX1N3udb1/wU0/8bbKZAYqVQDrF/SB4idJ2HUeqWdNSAd
-	 wyunVlYLlgpcXhu6BxIVUAs4c70DAd3G49dnOyRLoDeXTvpKEWcNZuBHu4GEruSgQ2AaJ
-	 O3xtrth+mkHJVeY2kq4D1upClkgV25qKnXr2tM69+X9bNlzXpU1itIPMnOyekhYMQ5RpE
-	 uNPrAc7BGBT8x6QAwWzmjnSYuciEtHaAva3Up9xi2QNpO+n7ud5dcxeAVQB27ikfMUR0t
-	 Dhe4sjqRyBUikuW0gkV6ckGLOsGW/eK8eB9QUSZDKhG26EmZxjx72tz75VXgJRhRGDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813500;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VvTrBjbPd56KjlzR791tF7oZ5cgm41xWv3NyyrG/rQI=;
+	b=v1hlJT8YDM4mrkb6clF6U+LK6IL4X5YSiyMCdq88geKNbWsK12IWk+NUEHNmjn1jYW/P
+	 +Hmntal6E41WF09FVTM5+xJmr4togdn+cyWwjRt1q53+O8YLY/q0MBDRYTkJQQoAVTDZ7
+	 dn8qyVi427e8Ajp3KIhJBBdel16JsB/Xn4GK/RAwIRp55CHXVlOdiWteG5azTb3pIDrTi
+	 Zw7iFzEOvd31uyXZo+O/cQOFwYLa3avaKUx3mAVBkwNe4ULK6Ci6g8PiOXbLKpxRKExok
+	 zE5QjHfAfKSwA0zIYSse36N+Jj5lVev3fG3H0L7ogoibc24eeobbOyHfmLt1sctjTUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QGUgxlZ7;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DEE8606A31A;
-	Mon, 21 Dec 2026 00:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DEE8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfuoQpH3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5B318606A31A;
+	Mon, 21 Dec 2026 00:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QGUgxlZ7
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AB3821477;
-	Sun, 20 Dec 2026 16:36:27 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3035E3F85F;
-	Sun, 20 Dec 2026 16:36:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797813390; bh=zBnewUpmIc5iMPKIEiuRNyM01NSN7N4UBKSiMU2KdBA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=QGUgxlZ7+4czuEm8g79au/VaTsrv3N0YFWzkGpNrp3FO1Z0Ian++BYsdVgOGG3Sm4
-	 74Jcksivm+zaZrmpMSG3hAkIKLZZTHiQTSk+yQVoTV+0p0s+jwnydR+ZId4Hi9FBxv
-	 TBGguv584XY1+f3wMO9mFqFR1L3D5Dk5cz/FRGXU=
-Date: Mon, 21 Dec 2026 01:35:56 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Stephen
- Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome
- Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/6] clk: sunxi-ng: a100: Allow audio codec clocks to
- set parent rate
-Message-ID: <20261221013556.56e8d513@ryzen.lan>
-In-Reply-To: <20261219203215.343285-3-alexander.sverdlin@gmail.com>
-References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
-	<20261219203215.343285-3-alexander.sverdlin@gmail.com>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfuoQpH3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 29FEB1F000D9;
+	Mon, 21 Dec 2026 00:38:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797813499;
+	bh=VvTrBjbPd56KjlzR791tF7oZ5cgm41xWv3NyyrG/rQI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DfuoQpH3FlHZhdrscMmOzgJcIORGFaQ5u5LWSPBgDatb7/SDGSEIAUbyDTEDLcddB
+	 ymLC/KqigpvXniUNSr73uQXVP3kTGbvWUSury/QqWl3mCP7cpHgXybQ98L6m86c1zC
+	 v8FTPp22IxIDqVBVozwpNoGnfujOWtRFH9UmT6AecYxsAm63IxTdSnYKP0Iej7pLR2
+	 gtBLeouUhRor7KrktxMp/Ij+Vgn0eF1ow4WHaJnFOb2o8/12B7Kn0WlAuhxSAglZMb
+	 KFqJYQ3oYcCw0hNC2DuRavbvzaaZJuZOrbFcB0u44/N9Ea6v2Ts8b2XBCExsr2+opC
+	 3CInVPE2vsT9Q==
+Date: Mon, 21 Dec 2026 02:38:16 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v10 00/15] KEYS: Drop key_type_dead
+Message-ID: <ayh0-FYG-9Jq5ezB@kernel.org>
+References: <20261221000657.335245-1-jarkko@kernel.org>
+ <ayhznOESc00XmUlS@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,57 +88,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayhznOESc00XmUlS@kernel.org>
 
-On Sat, 19 Dec 2026 21:32:05 +0100
-Alexander Sverdlin <alexander.sverdlin@gmail.com> wrote:
-
-Hi,
-
-> The audio codec needs 24.576 MHz on its DAC and ADC module clocks for the
-> 48 kHz family of sample rates and 22.5792 MHz for the 44.1 kHz family.
-
-This explanation seems a bit incomplete? Maybe add a sentence about
-that the mux clock alone cannot provide those frequencies, and we need
-to access the parent PLL to program the right rate.
-
+On Mon, Dec 21, 2026 at 02:32:32AM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 21, 2026 at 02:06:42AM +0200, Jarkko Sakkinen wrote:
+> > When a module unregisters a key type, the garbage collector makes several
+> > passes over the serial tree to find live keys of that type, change their
+> > type to key_type_dead and destroy their payloads.
+> > 
+> > Let keys and keyring restrictions pin the module that provides their key
+> > type. This prevents module unload while the type is in use and removes
+> > the need for key_type_dead.
+> > 
+> > Release cached keys before module unload. Where keys can outlive their
+> > users, move the key type into a separate module so that the keys do not
+> > pin the client module.
 > 
-> Set CLK_SET_RATE_PARENT on both clocks, as already done for the I2S module
-> clocks of this SoC.
-> 
-> Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+> OK, it's at least better than week ago. Good enough to continue next
+> year so spamming stops here for the time being. 
 
-But the change itself is correct:
+S390 patch went through both Sashiko rounds, which is great.
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
-Cheers,
-Andre
-
-> ---
->  drivers/clk/sunxi-ng/ccu-sun50i-a100.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-a100.c b/drivers/clk/sunxi-ng/ccu-sun50i-a100.c
-> index 1f81c7ac41af4..1883b2508d65b 100644
-> --- a/drivers/clk/sunxi-ng/ccu-sun50i-a100.c
-> +++ b/drivers/clk/sunxi-ng/ccu-sun50i-a100.c
-> @@ -616,14 +616,14 @@ static SUNXI_CCU_M_WITH_MUX_GATE(audio_codec_dac_clk, "audio-codec-dac",
->  				 0, 4,		/* M */
->  				 24, 2,		/* mux */
->  				 BIT(31),	/* gate */
-> -				 0);
-> +				 CLK_SET_RATE_PARENT);
->  
->  static SUNXI_CCU_M_WITH_MUX_GATE(audio_codec_adc_clk, "audio-codec-adc",
->  				 audio_parents, 0xa54,
->  				 0, 4,		/* M */
->  				 24, 2,		/* mux */
->  				 BIT(31),	/* gate */
-> -				 0);
-> +				 CLK_SET_RATE_PARENT);
->  
->  static SUNXI_CCU_M_WITH_MUX_GATE(audio_codec_4x_clk, "audio-codec-4x",
->  				 audio_parents, 0xa58,
-
+Br, Jarkko
