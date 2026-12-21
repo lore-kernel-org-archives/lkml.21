@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874246;
-	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
-	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
-	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
-	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
-	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
+	t=1797874232;
+	b=vj2sKFP5CQYWtkIJ6vxUAqEpo2EsVdifLBrpaV4PfNtYRiDW8dyt7snmIJqpQB4a2iDB
+	 9TXtiibcxiK1E86DEjOzWZB6zZL7hovNx66E6ap7mx1jTe5yNkQydrQEb38KY5+JWVMot
+	 Es3rzZ0mEIlC8k8fsSq5/N2HT9IMFN28U4zNTFmUAf2MUQzoAnNcJllyThjKKAE0Q+PoJ
+	 4ShMfZ/MNwxM1Pqzi/wxwqV6aJ2cLYjHAs1HcaL4TQwv6cUsR31n7H83XP8clSweeeT06
+	 zkVZfu+vARX5xcMGV0GD6VXXIAzZXWUdQX+VIwdqiWhPMxeVEY3OS8A7UstqNNQ9peQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874232;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
-	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
-	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
-	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
-	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
-	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
+	bh=Gm2iitmJzAs6tXRBdPLpqNEbRaVWcNhd9z8NSgoj2OA=;
+	b=mBbVU+1WK0ZkZXGKTwK4gBfB56XJ9YV6VJvTmekYE60iyP3xrDNSDkD9NiKgQvvk/W6r
+	 izXSwgPUqPkXN4z2FHEbZtEDv9Mjmplg9nIcqLpZEmJ8zHb5yliFLpCKT3FGPjwgqzWtf
+	 rgbdD0K6SO4GcDB+LN6c9xPZm1t83TEmEQ9E9/HocAF+KoabIY/OAhV0h9AAYI/1B2Brr
+	 nkRISgdsWz+2WmuEF8LB5xldWc8vx6C2iDS9QbZ1qq/merOFMwKPaSlv0iT8JLeXb7JHl
+	 AhqomZdMBem4Jr5DnO9hWkQUQHLVHD+Jt0pbjczD+kh+5Xy6EUl2XxRXhZxF8DTAuew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ElTyKjw/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
-	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941636097B0A;
+	Mon, 21 Dec 2026 17:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
-	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElTyKjw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB801F000DA;
+	Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874246;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	s=k20260515; t=1797874232;
+	bh=Gm2iitmJzAs6tXRBdPLpqNEbRaVWcNhd9z8NSgoj2OA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
-	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
-	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
-	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
-	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
-	 DFMc5QA43oBJQ==
+	b=ElTyKjw/lFGBb3l4rJGQ0WBzEdTMfTvoWXIGQ64EfflfpXFfrTG0ZaB1kwGoPiVON
+	 43T9skMDk95T2IrAREKQ3ICKgzshDXFarPKSmoBzAzQ6xvXeYGhAklZfuo0KoMHu6y
+	 +z888XrTRJLPA0m9322eCIp7+2No1mzVuFK+tbvGqtDrHYyQgPGMIoNv8WfLXY2q9p
+	 oVzmT/Q6iWr0qb0sGBUY+72eNyF//CQTbT/bF1hwD+ZgUTx5saEvKNTQ7IjdXxmY52
+	 oAppIumRD6uucj0vi1r/Ey4oO5CiB4Z3pQAoLt7tQ22+hXWOvLOQrCMK3z09UDDBrd
+	 Ds0UeTW9qIV7g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	sforshee@kernel.org,
-	shuah@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
-Date: Mon, 21 Dec 2026 11:57:55 -0500
-Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix out-of-bounds read of report gnt_val
+Date: Mon, 21 Dec 2026 11:57:47 -0500
+Message-ID: <20261221171316.1184659-552-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,292 +75,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
+From: Ching-Te Ku <ku920601@realtek.com>
 
-With glibc on 32-bit architectures, off_t is 32 bits unless
-_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
-image gets a negative length and the test fails:
+[ Upstream commit 0a53612e780cd4f8b2d5196805c50168629562a5 ]
 
-  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
+The firmware report control structures store gnt_val as either
+struct rtw89_mac_ax_gnt or a u8[4] array, so each element is four
+bytes wide. The destination dm->gnt_val[] uses struct
+rtw89_btc_gnt_ctrl, which is eight bytes. Copying
+sizeof(dm->gnt_val[i]) therefore read four bytes past the end of
+every source element on each loop iteration, across all affected
+report versions.
 
-Build the test with -D_FILE_OFFSET_BITS=64.
+Bound the copy by the size of the source element instead, so the
+memcpy never reads beyond the report field.
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-3-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
-start of this review. I built its `mount_setattr_test` as a 32-bit glibc
-executable and ran all ten idmapped-mount tests. **Before the patch, all
-ten failed at the same `ftruncate()` assertion. With the one-line
-Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
-review.EkpVThBY/fixture.log)
-
-The shared checkout moved during verification. I pinned the assessment
-to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
-the test source, Makefile, and harness used for the builds matched that
-snapshot. The runtime tests used a disposable VM with a Debian
-`7.3.4+deb14-amd64` guest kernel.
+**Backport `0a53612e780c` to the checked-out v7.3.6 tree.** All six
+affected report handlers copy eight bytes from a four-byte firmware
+field. The upstream patch applies cleanly, the patched driver object
+builds, and a focused test passed for both PHYs in all six report
+formats. The verified consequence is incorrect data copied into driver
+state. A crash or information disclosure remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
-  The intent is to compile the mount selftest with a file-offset type
-  wide enough for its ext4 image.
-- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
-  <sashal@kernel.org>`, `Link:
-  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
-  and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
-  rests on the code and test results.
-- **1.3 Record:** The message gives the compiler diagnostic and the
-  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
-  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
-  expects `ftruncate()` to return zero. The message names no affected
-  kernel release.
-- **1.4 Record:** The build-oriented subject describes a functional fix.
-  The narrowing makes fixture setup fail before the idmapped-mount test
-  body runs. [Original submission](https://patch.msgid.link/202611031639
-  24.641377-1-sashal@kernel.org)
+- **1.1 Record:** The subsystem prefix is `wifi: rtw89: coex`. The
+  action is `fix`. The subject identifies an out-of-bounds read of the
+  firmware grant report.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link` to the original submission.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  16072238.62574-3-pkshih@realtek.com)
+- **1.3 Record:** The author identifies the root cause as using the
+  destination element’s size for `memcpy`. The message describes four
+  excess bytes per iteration. It gives no affected kernel release, crash
+  trace, sanitizer finding, or observed user symptom.
+- **1.4 Record:** This is an explicit memory-safety fix. The source and
+  destination declarations substantiate the claim. [Grant
+  types](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:1320>)
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One file, one hunk, `+1/−1` in
-  `tools/testing/selftests/mount_setattr/Makefile`. No C function
-  changes.
-- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
-  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
-  during normal fixture setup, when the test opens the image and sets
-  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
-  [Fixture](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
-- **2.3 Record:** This is a userspace type-width bug. On i386, the
-  original executable imports `ftruncate`; the patched executable
-  imports `ftruncate64`. A focused runtime check measured `off_t`
-  growing from four bytes to eight and the resulting file size growing
-  from zero to exactly 2 GiB.
-- **2.4 Record:** The fix preserves the intended image size and corrects
-  the interface used to request it. The flag applies to the whole test
-  executable, so it can also select large-file variants for other libc
-  calls there. Both x86-64 builds succeeded, and the file-size check
-  succeeded before and after on x86-64.
+- **2.1 Record:** The patch changes one function, `_chk_btc_report()`,
+  in `drivers/net/wireless/realtek/rtw89/coex.c`. The diff is six
+  insertions and six deletions.
+- **2.2 Record:** Each replacement changes the copy length from
+  `sizeof(dm->gnt_val[i])` to `sizeof(prpt->vN.gnt_val[i])` during
+  normal control-report processing. The six branches have two distinct
+  layouts. [Local copy sites](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2045>) · [Report
+  layouts](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:2907>)
+
+  | Report format | Source per PHY | Where the old copy gets its extra
+  four bytes |
+  |---|---|---|
+  | v4 | Packed four-byte `rtw89_mac_ax_gnt` | PHY 0 reads PHY 1’s
+  grant. PHY 1 reads past the end of the active v4 report, within the
+  larger report union. |
+  | v5, v105, v7, v8, v9 | `u8[4]` | PHY 0 reads PHY 1’s grant. PHY 1
+  reads the first four bytes of the following `bt_cnt` array. |
+
+- **2.3 Record:** This is a source-field over-read. The driver first
+  validates the incoming report length and copies it into its report
+  union. The incorrect length is used in a subsequent copy *from that
+  union*. A correctly sized firmware report therefore reaches the
+  defect. [Length check and report copy](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1995>)
+- **2.4 Record:** The source expression gives the correct width in every
+  changed branch. The corrected loops copy the four supplied bytes and
+  leave the upper four destination bytes untouched. I found no explicit
+  reader of `dm->gnt_val` in the driver. The distinct eight-byte v11
+  format retains its full-width copy. [v11 handler](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2247>)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` traced the 2 GiB argument to
-  `d37d4720c3e79`, which increased the image from 2 MiB because the
-  smaller image could fail ext4 setup. The old size is present in
-  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
-  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
-  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
-  introduction independently from the blamed commit’s diff and release
-  ancestry.
-- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
-  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
-  wrapper header. Neither changes the width of the `ftruncate()`
-  argument.
-- **3.4 Record:** Sasha Levin’s path-limited history shows other
-  selftest work, including the same-day 32-bit `statmount` warning fix
-  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
-  Forshee for the idmapped-mount tests. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
-- **3.5 Record:** The candidate references no prerequisite commit or new
-  helper. The exact patch applies and the patched test builds against
-  the local source.
+- **3.1 Record:** `git blame` attributes the first five current copy
+  sites to `b5bfb43844e1b` and the v9 site to `4bedf26e132c7`. The
+  mismatch began earlier in `a20edfbc15a50`, which switched the first
+  five copies from a four-byte grant destination to eight-byte `gnt_set`
+  entries. `b5bfb43844e1b` subsequently redirected them to the equally
+  wide `gnt_val`. All three commits entered mainline by v7.3-rc1 and are
+  ancestors of this checkout. The first affected release series was
+  v7.3.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The introducing
+  diffs and ancestry checks above independently establish applicability.
+- **3.3 Record:** Recent `coex.c` history includes `ffb7d6a1c62fa` for
+  TDMA report parsing and `9c749a763bee0` for a GPIO check. Inspection
+  of the current file confirms that all six grant copies still use the
+  oversized length.
+- **3.4 Record:** Ching-Te Ku is a regular coexistence contributor and
+  authored the earlier grant-assignment change. Ping-Ke Shih, the second
+  signatory, is the listed rtw89 maintainer.
+  [MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:23044>)
+- **3.5 Record:** The preceding series patch, `a4eb406f1705b`, changes
+  `_send_fw_cmd()`. This candidate uses types and branches already
+  present locally and applies and compiles independently.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision search found one v1. The two-message thread contains the
-  submission and Brauner’s reply confirming application to `vfs.fixes`.
-  Neither message raises an objection or requests a stable backport. [Su
-  bmission](https://patch.msgid.link/20261103163924.641377-1-
-  sashal@kernel.org) · [Maintainer
-  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
-  auszog-9c0e0ea59233@brauner/)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that
-  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
-  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
-  thread has no individual review or testing trailers.
-- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
-  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
-  builds. The linked message is the patch submission. I found no
-  separate bug report or affected-user count. I independently reproduced
-  the x86 failure.
-- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
-  The revision and author searches found no companion patch required for
-  this fix.
-- **4.5 Record:** The exact-subject stable-list search returned no
-  match. A broader search found older fixture-size and page-size
-  patches. I found no stable-specific nomination or objection for this
-  change in those results.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to `[PATCH rtw-
+  next 02/15]` dated September 16, 2026. `b4 dig -a` found v1 only. The
+  retrieved 17-message thread contains a maintainer reply confirming
+  series application to `rtw-next`. It contains no patch-specific
+  objection, test report, or stable nomination. [Patch](https://patch.ms
+  gid.link/20260916072238.62574-3-pkshih@realtek.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-wireless/4170fedf-
+  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
+- **4.2 Record:** `b4 dig -w` and the saved message headers identify
+  Ping-Ke Shih as sender, `linux-wireless@vger.kernel.org` as recipient,
+  and `ku920601@realtek.com` on Cc. Maintainer sign-off is documented.
+  Independent review or hardware testing is unverified.
+- **4.3 Record:** The commit link leads to the patch submission. No
+  separate bug report, affected-user count, or reporter-described
+  severity was found in the retrieved thread.
+- **4.4 Record:** The series covers RTL8922DE coexistence work,
+  including host-to-firmware commands and additional report formats.
+  Patch 02 corrects existing report paths and was verified in isolation.
+  [Series cover letter](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.5 Record:** Broader stable-list discussion is **unverified**.
+  Direct archive queries returned HTTP 403, and alternate web searches
+  yielded no verifiable stable-list discussion.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and related code
 
-- **5.1 Record:** No function is edited. The affected code is
-  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
-  definition](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
-- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
-  this setup. The kselftest harness calls the fixture setup in the test
-  child and stops before the individual test body on setup failure.
-  [Harness call site](/home/sasha/linux-
-  cve/tools/testing/selftests/kselftest_harness.h:437)
-- **5.3 Record:** The relevant setup sequence is `openat()` →
-  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
-  return from `ftruncate()` immediately. The local kernel’s
-  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
-  sequence](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
-  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
-- **5.4 Record:** Running the userspace selftest reaches this path
-  through the harness. The full fixture first creates a mount namespace
-  and performs mounts. The file-size failure itself was reproducible
-  with an unprivileged process and an ordinary temporary file.
-- **5.5 Record:** The local `memfd` and futex selftests also use
-  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
-  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
-  Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/futex/functional/Makefile:6)
+- **5.1 Record:** `_chk_btc_report()` is the only changed function.
+- **5.2 Record:** Its sole direct caller is `_parse_btc_report()`, which
+  walks firmware reports. The receive path queues this coexistence event
+  for wiphy work. [Parser call](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2679>) · [Work
+  dispatch](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:9154>)
+- **5.3 Record:** The relevant operations are report-type decoding,
+  expected-length validation, `memcpy` into the report union, the per-
+  PHY grant copy, and `_chk_btc_err()` accounting. The candidate changes
+  only the grant copy length.
+- **5.4 Record:** The verified path is device C2H receive →
+  `rtw89_fw_c2h_work()` → `rtw89_fw_c2h_cmd_handle()` →
+  `rtw89_btc_c2h_handle()` → `btc_fw_event()` → `_parse_btc_report()` →
+  `_chk_btc_report()`. The event is `BTF_EVNT_RPT`. I found no direct
+  unprivileged userspace entry point to submit this report. [Device
+  receive](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:4088>) · [Report
+  event](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9798>)
+- **5.5 Record:** The sibling v11 handler copies eight bytes from an
+  eight-byte source. The v1 branch has no corresponding grant copy. The
+  six patched branches account for all undersized `gnt_val` sources
+  found in the driver.
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
-  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
-  stable source contains both conditions needed for the bug.
-- **6.2 Record:** `git apply --check --verbose` passed. The target
-  Makefile and test source are each byte-for-byte identical to their
-  counterparts in the candidate’s parent. No adjustment is needed.
-- **6.3 Record:** The scoped history and source checks found no
-  equivalent local fix. Building and running the unpatched snapshot
-  confirmed the bug remains observable.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. All six buggy expressions are
+  present in this checkout. [Local Makefile](</home/sasha/linux-
+  cve/Makefile:2>)
+- **6.2 Record:** `git apply --check --verbose` accepted all six hunks
+  with a seven-line offset. No edit or prerequisite was needed. The
+  patched `coex.o` built against the local kernel headers in a temporary
+  directory.
+- **6.3 Record:** Path-limited history and inspection of the current
+  expressions found no equivalent local correction. The checked-out
+  driver matches `HEAD`.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
-  selftest coverage. The affected executable tests VFS idmapped mounts.
-  The patch changes only its build flags. [Selftest
-  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
-- **7.2 Record:** The directory’s recent history shows ongoing
-  maintenance, including fixture sizing, new mount test cases, and
-  harness integration. The history identifies the 2 GiB size change
-  specifically as the origin of this failure.
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected
+  subsystem is Realtek rtw89 Wi-Fi/Bluetooth coexistence. Its chip and
+  firmware table selects all six affected report formats. [Version
+  table](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:134>) · [Selection
+  logic](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:13320>)
+- **7.2 Record:** The last 20 path-limited commits show active driver
+  development, including report parsing, firmware compatibility, and
+  coexistence fixes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are developers and CI systems building
-  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
-  failure removes coverage of all ten tests sharing the fixture.
-- **8.2 Record:** The trigger is deterministic whenever such a build
-  reaches image creation. It requires neither memory pressure nor a
-  race. Building the test also fails if the conversion diagnostic is
-  promoted to an error.
-- **8.3 Record:** **MEDIUM** severity for kernel validation. The
-  original executable failed all ten tests at line 1048, obscuring
-  whether the kernel’s idmapped-mount operations worked. The observed
-  failure was in the test process.
-- **8.4 Record:** **High benefit for affected test runs, low regression
-  risk.** The same guest ran both binaries: `0/10` passed before and
-  `10/10` after, with zero skips. The patch changes one compiler flag
-  for one executable. [Before-and-after test log](/tmp/mount-setattr-
-  review.EkpVThBY/fixture.log:56)
+- **8.1 Record:** Exposure is limited to kernels running rtw89 with a
+  matching chip and firmware. Examples in the local table include
+  RTL8852C using v4 and RTL8852B using v5, v105, v8, or v9 depending on
+  firmware. The workspace `.config` disables `CONFIG_RTW89`, so the
+  build verification explicitly targeted the driver object.
+- **8.2 Record:** Every accepted control report in an affected format
+  takes the faulty copy path for both PHYs. It requires neither
+  malformed input nor a timing window. Field frequency and a direct
+  unprivileged trigger are unverified.
+- **8.3 Record:** **Medium severity on verified evidence.** The driver
+  repeatedly copies unrelated bytes into its grant snapshot. The
+  enclosing union bounds, lack of an identified reader, and absence of a
+  reported crash limit the demonstrated impact. No allocation-boundary
+  violation, disclosure, or hardware malfunction was established.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  removes a deterministic kernel over-read with six size-expression
+  changes. The focused test verified that each PHY receives its own four
+  bytes and that the destination tail is preserved.
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reproduced runtime
-  failure, successful before-and-after testing, a maintainer-confirmed
-  standalone patch, and clean applicability. The limiting factor is the
-  narrow population affected. ARM execution and the total number of
-  affected users remain unverified.
-- **9.2 Record:** Applying the requested criteria to the local tree
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- **9.1 Record:** The local defect, normal firmware trigger, clean
+  application, successful object build, and six-format test favor
+  backporting. The main limitation is the absence of a demonstrated
+  downstream user symptom. Hardware behavior and broader stable-list
+  discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](</home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9>)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Correct 2 GiB file size and
-  ten passing fixture tests |
-  | Fixes a real user-visible bug | PASS | Ten reproducible false
-  failures in the 32-bit selftest |
-  | Important issue | PASS | An entire fixture loses coverage; strict
-  builds also fail |
-  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
-  | No new feature or API | PASS | Uses an existing libc build flag |
-  | Applies to the local tree | PASS | Matching source blobs, clean
-  apply check, successful build |
+  | Obviously correct and tested | PASS | Source widths verified by
+  compile-time assertions. Patched object built. All six corrected loops
+  passed a focused execution test. |
+  | Fixes a real bug affecting users | PASS | Matching hardware and
+  firmware select a parser that over-reads on valid reports. |
+  | Important issue | PASS | Repeatable kernel source-field over-read
+  and incorrect driver state. Demonstrated severity is medium. |
+  | Small and contained | PASS | Six replacements in one function. The
+  standard-context patch is 58 lines including diff headers. |
+  | No new feature or API | PASS | Only existing `memcpy` length
+  expressions change. |
+  | Applies to this tree | PASS | All six upstream hunks apply directly
+  to v7.3.6. |
 
-- **9.3 Record:** The **build-fix** exception applies. Correcting the
-  build also restores runtime test coverage.
-- **9.4 Record:** The direct backport is warranted for the starting
-  `v7.3.6` snapshot.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver bug fix.
+- **9.4 Record:** Backport the single commit to this checkout. Its
+  benefit follows from the verified source-field violation and the
+  narrow, tested correction.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
-kernelversion`. Found the exact candidate by path-limited subject search
-on `origin/master`; the local `master` search returned no match. Read
-its full message and trailers. |
-| 2 | Inspected the patch, line counts, local Makefile, fixture, and
-glibc declarations. Built the actual target before and after with Clang
-21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
-development headers; after extracting matching glibc development files
-under `/tmp`, both built and only the original emitted the narrowing
-warning. `nm` confirmed the i386 symbol change. |
-| 3 | Blamed the flag and size lines, inspected the introducing diff,
-checked release-tag contents and ancestry, and searched file, subsystem,
-and author history with path limits. These checks distinguished the
-image-size regression from nearby fixture fixes. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
-messages. Direct web requests failed, including HTTP 403 from the HTML
-endpoint. Public-inbox mailbox queries succeeded for the bug
-description, author, and stable-list searches. |
-| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
-registrations, libc prototypes, syscall length check, and analogous
-selftest Makefiles. The built executable’s test listing confirmed the
-ten cases. |
-| 6 | Compared Git blob IDs and ran the exact diff through `git apply
---check`. After detecting the concurrent checkout change in the reflog,
-rechecked the source and harness against the original commit. |
-| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
-level selftest target list, and the latest 20 path-limited subsystem
-commits. |
-| 8 | Verified that `-Werror=constant-conversion` fails before and
-passes after. The sandbox blocked native i386 execution and mount
-namespace creation. A separate unprivileged i386 run returned `EINVAL`
-before and produced a 2 GiB file after. Both x86-64 probes produced 2
-GiB. The disposable VM then ran all ten actual i386 fixture cases with
-each binary and shut down successfully. |
-| 9 | Checked the local stable rules against the verified diff, build,
-and runtime results. The ARM observation is attributed to the submitter;
-the independent runtime evidence is from x86. |
+| 1 | Checked the repository root, `git describe HEAD`, Makefile, and
+project-memory location. The matching project had no memory directory. A
+path-limited subject search found the commit on `origin/master`. `git
+show` confirmed its message, author, and trailers. |
+| 2 | Compared the supplied before/after blobs and the upstream commit
+diff. `--numstat` gave `+6/−6`, and `git diff --check` passed. Inspected
+`core.h` for field ordering and the enclosing union. |
+| 3 | Ran line-limited blame on the six sites and grant declarations.
+Inspected the introducing diffs, tested release and `HEAD` ancestry with
+`git merge-base --is-ancestor`, and searched path-limited file, author,
+and function history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved cover
+letter, patch, recipients, and maintainer reply. `b4` reported an HTTP
+503 on an auxiliary lookup but recovered the 17-message thread. Direct
+web and stable-archive checks did not establish broader discussion. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace callers, firmware-event dispatch, atomic-context
+selection, report validation, grant-field references, and sibling
+handlers. |
+| 6 | Ran `git apply --check --verbose` against the checkout, applied
+the exact diff to a temporary copy, built `coex.o`, and confirmed the
+tracked driver still matches `HEAD`. |
+| 7 | Checked `MAINTAINERS`, driver Kconfig and Makefile, the firmware-
+version selection table, and the last 20 driver commits. |
+| 8 | Compiled assertions for all six source widths, the destination
+width, v11, the PHY count, and v4 union bounds. Executed the exact six
+patched loops with distinct per-PHY data and sentinel destination tails.
+An initial harness build used a conflicting `noinline` spelling. After
+correction, every check passed. No hardware or full-kernel runtime test
+was performed. |
+| 9 | Compared the verified scope, behavior, application, and test
+results with the rules in the checked-out tree. The verdict does not
+rely on an inferred crash, disclosure, or stable nomination. |
 
 **YES**
 
- tools/testing/selftests/mount_setattr/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
-index 4d4f810cdf2c1..2e5b16fcdf10c 100644
---- a/tools/testing/selftests/mount_setattr/Makefile
-+++ b/tools/testing/selftests/mount_setattr/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
-+CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index e4abb61c0bacf..d17c10d759ec5 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -2050,7 +2050,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
  
- LOCAL_HDRS += ../filesystems/wrappers.h
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v4.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v4.gnt_val[i]));
  
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le32_to_cpu(prpt->v4.bt_cnt[BTC_BCNT_HI_TX]);
+@@ -2082,7 +2082,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v5.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v5.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v5.bt_cnt[BTC_BCNT_HI_TX]);
+@@ -2109,7 +2109,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v105.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v105.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v105.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2135,7 +2135,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v7.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v7.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v7.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2167,7 +2167,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v8.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v8.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v8.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2212,7 +2212,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v9.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v9.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v9.bt_cnt[BTC_BCNT_HI_TX_V105]);
 -- 
 2.53.0
 
