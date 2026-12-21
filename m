@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875234;
-	b=IDfTA+q/vGZoc53iHA5Zoide4zqUA1WvT+z+4WUBHYLtbBkXOQRI75movKGaFgAeHTgn
-	 /884kBRt6jgOTcdoxngVonC73n0MqpRSNFDI9MPt4NN7pJGbVMVvd8apUKUp+nCLn4GRo
-	 bZSE5/Gj14iFNMQ2TMek05CeGidLAV7M8WIYmI6xSXyD5NHOJvstWDWzcv4P+vtiUa0Ng
-	 qRIEPMlS0c+FAAIW4rk4O0oeFyQtWknYPDOeD+Fgh8yXm7eVpSrqvnAF17UqszXzfZeBM
-	 il1u3GP8nIyAFO0FDEvR4Rg0CrjyFRk79rjDZ28Qx0yVCStq5Z0WeQHhC5Y6KcgIhQw==
+	t=1797875241;
+	b=HAB3WzqLP50yh4Ryflk8t8BRF65pbs0Ou1nYqkJIhnKbp2hHOu8g+qDLNLUJOqMvnubo
+	 enjqUb0crTkpJEUWy54SpvGZOsO47RZ1gepurGBrrLHQxp0YHmiVrs4umDnU3gy1I9sJZ
+	 e5SWqYu1gKb7yFXXxbHsRkmyMerdcMkfgm6t/55WePF1X5vobsbLXsCwgVNy/F6qI7Sfp
+	 HAw6AHvq+EWnntco5vD4RrTNfy7G4B3m53wcoeB7bR2uS1WY25r70sNZmnrXwt30ehRhq
+	 0+TagXHPCxqKZ7PLXxrh1qcfs3BVjJlfDdsp4djI8hC4PN2tj1KdhSSgCXKmAc7/7ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
-	b=x2UqQtP9RZVsDWdu3xRRSHA/smkqXuu4cGUXfQCiOqRwm9X/8U7oMXjoUjSEhJQimzDG
-	 s6qGrJkk3ERDBRYqKfwkUlyjJJN9w1mxasikTgbeIB3Jcr3+TAgDi8vlvbiZkZZnTXmZG
-	 SM3ddxLq63G/4Jvk7IIc8ytYH4rFqbgjjYYRjrZ7mQ9RMzkPuNZTDnqjCH5OQBr1Ohxxn
-	 Yu5M4gqJXiNpgyhuaKeWT3dkccijy+Y4QCBx3qyHLch5Qheqbes6E4KfXforaNcDsWMkd
-	 kDDRJIMumzikJVVLcY6R6oUVE4EzdFs8y63Er9drmiMSPTC+osbyIyb9LBs1PfO956w==
+	bh=gfmS3oDbJvgE5hxyaU1OF4dVEECNqSA+8L3DSnNXo1w=;
+	b=OW8wv/c+EVfWGrle/Is5HJmN/wHE5VtfV/z2QOu20a8UDvDJGNFX0bQFXQ1F5XNI5++F
+	 w7+N8rt7m4WMJJ38FFpZ+c/6WYZ7krztvW8XxZfmRzZsEFaSqU4rvKmBIQQT65L0Tg7UC
+	 ZT1fyZRD5159MrdKy1MudXZlXRP0nYaQ+M8+zuldwowo1OFDLlAC42L/r1f8eCcsjs3vy
+	 yiutwHb3g1vQ4n4nPnRN27aAJMSJsdu9+CwSoC/h9454zLoUHet7u2kwvH7Ihw5GSlAoS
+	 IesMyztMjCebxm9+Qh7lVVc2HDVDBqdLtIsBD/nOw/FpkxchE9Uk9+pHShRO+thjkfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2Sqs78j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B025160D2371;
-	Mon, 21 Dec 2026 17:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0036192CC5;
+	Mon, 21 Dec 2026 17:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22691F000D9;
-	Mon, 21 Dec 2026 17:47:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2Sqs78j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90851F00AC4;
+	Mon, 21 Dec 2026 17:47:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875234;
-	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
+	s=k20260515; t=1797875241;
+	bh=gfmS3oDbJvgE5hxyaU1OF4dVEECNqSA+8L3DSnNXo1w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=giCPqT+qa2J/S54yhaGAbbyzJrUQho8vobQr+2TwuDdVInTh9UZSHwZbsEKoPWdfG
-	 t2SJkP8hmbbLVRLLErPvoZlTrLBT/GYpK6hSLxMWxh6Ifzk4meU7rE0HzeFM0EuUcd
-	 LP7DTQ/LoeeA0rXpQg7iJz5wUpf6QC/5tM1PG7zwQb6ThhicITnB0BX6W9BsYJBLhV
-	 kElZMACXJ0WhxsNYYKzhFCfrwgG1pUgjfjJtIfR5dXilRuf+wfsCCpiz0J5sxrklBJ
-	 o0VbTxBd4LcFbir2d0W9F8XOWMq2MOXbmUVodPHHbNyWOI7O1P4mmhu6kf44GUgAzq
-	 /hZ1M7URjNnYg==
+	b=M2Sqs78j1U6yYYdjBzN+ottjMR0U+yVigwHYxWPmBf6NmcBMiJM5uwF5re5maT5jj
+	 O6aMO2rY4PT45UF0Mt1AlvH3fOQesPBqgwuefshst/Ymr26fbgv15e5tgjcxWeJxu1
+	 bi8L6rBDXexC0C8zt+W+2uHkR7sLqp5oqAaq31k63MSyetzBLs8QWknslR+UoKKzlo
+	 UOeRrKg9iU8cnt/ABBSb2s21gG2AWkxX9fbJw4KbeUj1wSPpKOQZfEuyUM2pm5jMcE
+	 p+8Fe0tPRN5YzZz4c3FNPjPSbOT9E5/Df2ypoGEMg193Os6aj/PN4Jm9DMebHqN3LJ
+	 hOLipdEmjs1eQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Brad Fitzpatrick <bradfitz@tailscale.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: net: add a test for GRO of GRE over FOU and GUE
-Date: Mon, 21 Dec 2026 12:07:07 -0500
-Message-ID: <20261221171316.1184659-1112-sashal@kernel.org>
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: max98095: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 12:07:10 -0500
+Message-ID: <20261221171316.1184659-1115-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,383 +72,334 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Brad Fitzpatrick <bradfitz@tailscale.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit d0eb9632fd987bf3029fc0c845b65ba6b661a41f ]
+[ Upstream commit 8635b9033d039bdad19e65faf0450d738d34527f ]
 
-Send bulk TCP through GRE tunnels carried over UDP by FOU and by GUE,
-each over IPv4 and IPv6, with GRO on at the receiving veth and
-segmentation off at the sender so the receiver gets wire-sized packets
-to merge. Check that the receiver counts no UDP errors.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get(component->dev, ...) in the component
+probe therefore leaks a clk reference on every card bind/unbind cycle.
 
-Verified under virtme-ng: without the previous patch, all four cases
-fail, with the encapsulation socket counting every merged packet in
-UdpInErrors or Udp6InErrors. With it, they pass in a few seconds.
+Move the devm_clk_get() to max98095_i2c_probe() so the clk reference is
+tied to the physical device lifetime.
 
-Signed-off-by: Brad Fitzpatrick <bradfitz@tailscale.com>
-Link: https://patch.msgid.link/20261011-bradfitz-gre-fou-gro-b4-v1-2-df713aad1531@tailscale.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-15-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-My recommendation is YES for this tree (v7.3.6). The commit adds only a
-test, but the kernel fix it checks is already in 7.3.6, the test applies
-cleanly, and 7.3.y already carries other tests added alongside their
-fixes.
+**Backport `8635b9033d039` to the checked-out v7.3.6 tree.** Each time
+an ASoC card rebinds while its MAX98095 I²C driver stays bound, the
+local driver acquires another `mclk` handle. Card teardown leaves that
+handle and its managed allocation on the I²C device. The patch acquires
+the clock once per I²C probe, applies cleanly, and passed an ARM build
+and an emulated callback test. [Local clock
+acquisition](/home/sasha/linux-cve/sound/soc/codecs/max98095.c:1994) ·
+[I²C resource lifetime](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:582)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: subsystem is `selftests: net:`; the verb is
-  "add"; it adds a test for GRO of GRE over FOU and GUE.
-- **1.2 Tags.** Record: author SoB is Brad Fitzpatrick. Committer SoB is
-  Jakub Kicinski, the netdev maintainer. The Link: points to
-  `20261011-bradfitz-gre-fou-gro-b4-v1-2-…`, which is patch 2/2 of a
-  `net` series. There are no Reported-by:, Tested-by:, Fixes: or Cc:
-  stable tags.
-- **1.3 Body.** Record: the test sends bulk TCP over GRE carried by FOU
-  or GUE, over IPv4 and IPv6. GRO is on at the receiver and segmentation
-  is off at the sender. It passes if the receiver counts zero
-  UdpInErrors/Udp6InErrors. Without "the previous patch" all four cases
-  fail; with it they pass.
-- **1.4 Hidden fix?** Record: no. Only test code is touched. It is the
-  regression test for patch 1/2.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: max98095`. The verb is *Move*.
+The stated intent is to acquire the master clock in the I²C probe. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260923061305.4041197-15-
+chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author describes a clock reference accumulating on each
+card bind/unbind cycle because `component->dev` is the I²C device. The
+message gives no affected version, crash trace, or measured user impact.
+|
+| 1.4 Hidden fix | The subject describes a code move, but the body
+explicitly identifies a repeatable resource leak. |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Inventory.** Record: one line in
-  `tools/testing/selftests/net/Makefile` (TEST_PROGS) and a new 164-line
-  `fou_gre_gro.sh`. No kernel code changes.
-- **2.2 Flow.** Record: the script builds two namespaces joined by a
-  veth, adds FOU/GUE ports and a gre/ip6gre tunnel, and moves 4 MiB with
-  socat. It checks the nstat UDP error counters and the transfer's
-  return code. If GRO did not merge packets, the case is reported as a
-  skip rather than a pass.
-- **2.3 Bug category.** Record: none; this is test coverage for the
-  `gre_gro_complete()` gso_type fix.
-- **2.4 Quality.** Record: no kernel runtime risk. Missing tools or
-  kernel support lead to a skip: `require_command` covers socat, ethtool
-  and nstat, and setup failures return `$ksft_skip`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/max98095.c`, with five
+insertions and five deletions across two probe functions. |
+| 2.2 Both hunks | The first removes `devm_clk_get()` and its deferred-
+probe check from `max98095_probe()`. The second inserts them in
+`max98095_i2c_probe()`, after regmap setup and before component
+registration. Both hunks affect initialization. |
+| 2.3 Mechanism | Each successful managed lookup adds a release record
+to the I²C device. With the common clock framework, it also allocates a
+consumer handle and takes a clock-core reference. Rebinding overwrites
+`max98095->mclk` while the previous acquisition remains held. [Managed
+lookup](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22) · [Clock
+consumer creation](/home/sasha/linux-cve/drivers/clk/clk.c:4261) |
+| 2.4 Quality and risk | The new placement keeps the handle valid
+through component teardown. Only `-EPROBE_DEFER` stops probe, as before.
+One behavioral difference matters: a transient non-defer error such as
+`-ENOMEM` is now retained until the next I²C probe, so a card rebind
+alone cannot retry it. Clock-rate and bias callbacks already guard error
+pointers. [Allocation error](/home/sasha/linux-cve/drivers/clk/clk-
+devres.c:31) · [Rate guard](/home/sasha/linux-
+cve/sound/soc/codecs/max98095.c:1132) · [Bias guard](/home/sasha/linux-
+cve/sound/soc/codecs/max98095.c:1378) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: not applicable to a new file. The code it tests
-  is `gre_gro_complete()`, buggy since FOU gained GRO (afe93325bc02).
-  That commit is in this tree.
-- **3.2 Fixes: tag.** Record: none on this commit. The companion fix is
-  upstream 718f364a20ec. In this tree it is 0553db6c101bf, "gre: keep
-  the UDP tunnel GSO type when completing GRO", which changes `gso_type
-  =` to `|= SKB_GSO_GRE`. 3d010c8031e3, the commit that turned the
-  forwarding bug into a local-receive bug too, is also in this tree.
-- **3.3 Related commits.** Record: this is 2/2 of a two-patch series;
-  1/2 is already in 7.3.6.
-- **3.4 Author.** Record: Brad Fitzpatrick (Tailscale) wrote both
-  patches.
-- **3.5 Dependencies.** Record: the test needs these `lib.sh` helpers:
-  `setup_ns`, `cleanup_all_ns`, `log_test`, `log_test_skip`,
-  `check_err`, `ret_set_ksft_status`, `wait_local_port_listen` (ns,
-  port, proto) and `require_command`. All of them exist in this tree
-  with matching signatures.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame attributes the current lookup to
+`2dd1637f5a7c6`, the codec-to-component conversion. Following it back
+shows `e3048c3d2be5b` introduced the managed lookup in the codec probe.
+That commit first appeared in v3.16 and is an ancestor of local `HEAD`.
+|
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
+introducing commit was identified independently from the diff and
+history. |
+| 3.3 File history | `317e21532e6ff` added the `IS_ERR()` guard already
+present locally. The upstream parent also has `2e4e627eda15d`, a DAI
+format change. Its 14 lines explain the patch offset and are independent
+of clock ownership. |
+| 3.4 Author | Chancel Liu has prior ASoC clock and card-lifecycle
+changes, including `4c51a83a4fe85` and `de27e0cadcce0`. Mark Brown, the
+second signatory, is a listed ASoC maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | The device pointer, `mclk` field, clock API, error
+handling, and registration callback all exist locally. The patch builds
+and the callbacks run on v7.3.6 without another series patch. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list research
 
-- **4.1 Submission.** Record: `b4 dig -c d0eb9632fd987 -a` matched by
-  patch-id to v1 `[PATCH net 0/2] gre: merged GRE-over-FOU/GUE packets
-  are dropped`. There was only one revision.
-- **4.2 Reviewers.** Record: davem, kuba, pabeni, horms, Shuah Khan,
-  Willem de Bruijn, Antoine Tenart, netdev and linux-kselftest were on
-  Cc. Eric Dumazet gave Reviewed-by on 1/2 ("Nice catch, thanks").
-  Patchwork-bot shows the series applied to net on 2026-10-17.
-- **4.3 Bug report.** Record: none linked. The fix's changelog has the
-  author's own measurements: about 26 s with ~9.7k UDP errors before,
-  and 0.2–0.4 s after.
-- **4.4 Series.** Record: two patches; the fix is already backported
-  here.
-- **4.5 Stable discussion.** Record: grepping the saved thread for
-  "stable" found nothing, and no objections were raised.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched patch 14/21. The
+September 21 v1, September 23 v2, and committed diff have the same patch
+ID. V2 incorporated Cezary Rojewski’s subject-prefix feedback. Neither
+retrieved thread contained a direct reply or objection to the MAX98095
+patch. [Original v1](https://lists.openwall.net/linux-
+kernel/2026/09/21/1321) · [Matched v2](https://patch.msgid.link/20260923
+061305.4041197-15-chancel.liu@oss.nxp.com) |
+| 4.2 Review | `b4 dig -w` identified ASoC maintainers Mark Brown and
+Liam Girdwood, ALSA maintainers Jaroslav Kysela and Takashi Iwai, and
+the `linux-sound` and `linux-kernel` lists among the recipients. Brown’s
+series reply explicitly lists this commit. No individual `Reviewed-by`
+or `Tested-by` was found for patch 14. [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/23/2588) |
+| 4.3 Bug report | The commit link leads to the submission. The cover
+letter says the author confirmed the broader lifetime problem on WM8962
+and identified MAX98095 by code inspection. The author explicitly
+reported no hardware test for these individual fixes. No MAX98095 field
+report or affected-user count was found. [Series cover
+letter](https://lists.openwall.net/linux-kernel/2026/09/23/611) |
+| 4.4 Series | The series addresses analogous problems in 21 codec
+files. Patch 13 moves the MAX98090 clock acquisition. Patch 14 changes
+only MAX98095 and was verified independently. [Series
+listing](https://lists.openwall.net/linux-kernel/2026/09/23/611) |
+| 4.5 Stable discussion | The stable-list mirror returned no matches for
+MAX98095 with either “mclk acquisition” or “unbind”. A broader search
+returned discussion of the earlier error-pointer guard. I found no
+stable nomination or objection specific to this lifetime fix in the
+searched material. [Stable archive search](https://lore-
+kernel.gnuweeb.org/stable/?q=s%3Amax98095+%22mclk+acquisition%22) |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1–5.4 Functions and reachability.** Record: not applicable; no
-  kernel functions change. The fix it covers is reachable by anyone
-  using FOU/GUE GRE tunnels (for example Tailscale-style setups) with
-  GRO on the receiving device.
-- **5.5 Similar tests.** Record: `gre_gso.sh` and `fou_mcast_encap.sh`
-  already exist, but neither covers GRO of GRE inside FOU/GUE.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `max98095_probe()` and `max98095_i2c_probe()` are the
+only modified functions. |
+| 5.2 Callers | The I²C core calls the latter through
+`i2c_driver.probe`. ASoC calls the former through
+`snd_soc_component_probe()` when binding a card.
+`snd_soc_component_alloc()` stores the device supplied at registration,
+which this codec passes as `&i2c->dev`. [I²C
+dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593) ·
+[Component device](/home/sasha/linux-cve/sound/soc/soc-component.c:32) ·
+[Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
+component.c:328) |
+| 5.3 Callees and teardown | The I²C probe allocates private state,
+initializes regmap, and registers the component. The component probe
+resets and programs the codec. On card unbind, ASoC invokes
+`max98095_remove()` and clears `component->card`. The codec remove
+callback handles jack detection and the IRQ. The I²C core releases its
+devres group on driver detach or failed I²C probe. [Card
+teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Codec
+remove](/home/sasha/linux-cve/sound/soc/codecs/max98095.c:2088) · [I²C
+release](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:612) |
+| 5.4 Reachability | The in-tree Snow machine driver registers its card
+on a separate platform device. Card binding reaches
+`snd_soc_bind_card()` → `soc_probe_link_components()` →
+`soc_probe_component()` → the codec callback. The Snow device tree
+supplies the MAX98095 with a named `mclk`. This establishes a concrete
+configuration where a card rebind can reacquire the clock. [Snow
+driver](/home/sasha/linux-cve/sound/soc/samsung/snow.c:213) · [ASoC
+bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) · [Snow device
+tree](/home/sasha/linux-
+cve/arch/arm/boot/dts/samsung/exynos5250-snow.dts:34) |
+| 5.5 Siblings | Local MAX98090 has the same component-probe
+acquisition. Local MAX98088 already acquires its clock after regmap
+setup in its I²C probe and handles deferral there.
+[MAX98090](/home/sasha/linux-cve/sound/soc/codecs/max98090.c:2426) ·
+[MAX98088](/home/sasha/linux-cve/sound/soc/codecs/max98088.c:1744) |
 
-## Phase 6: Local tree
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Tree and code.** Record: `git describe` gives v7.3.6. The code
-  under test, and its fix, are present.
-- **6.2 Apply.** Record: `git apply --check` of the upstream commit
-  d0eb9632fd987 exits 0, so it applies cleanly, including the Makefile
-  hunk between `fin_ack_lat.sh` and `fou_mcast_encap.sh`.
-- **6.3 Already present?** Record: `fou_gre_gro.sh` is not in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The affected clock acquisition is
+present at line 1994. [Makefile](/home/sasha/linux-cve/Makefile:2) ·
+[Local driver](/home/sasha/linux-cve/sound/soc/codecs/max98095.c:1994) |
+| 6.2 Backport difficulty | Clean apply. Both hunks matched with a
+14-line offset and required no edits. The patched driver compiled for
+ARM with `exynos_defconfig`, including `CONFIG_SND_SOC_MAX98095=y` and
+`CONFIG_COMMON_CLK=y`. |
+| 6.3 Equivalent fixes | The earlier guard fix is present. Inspection of
+the live lookup, removal callback, and file history found no existing
+fix for the reference accumulation. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Subsystem.** Record: networking selftests. The code under test
-  is in net/ipv4 and net/ipv6 GRO (IMPORTANT).
-- **7.2 Activity.** Record: the `selftests/net` area is active, and
-  several selftest commits have already landed in 7.3.y.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The patch changes one ASoC codec
+driver. The in-tree Snow board selects that driver. [Codec
+configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1432) ·
+[Snow configuration](/home/sasha/linux-cve/sound/soc/samsung/Kconfig:92)
+|
+| 7.2 Activity | The last 20 local codec-directory commits include
+clock, unbind, power-management, and GPIO fixes. The MAX98095 file
+history separately establishes that this particular acquisition dates to
+2014. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Record: only people running kselftests. The
-  kernel is unchanged.
-- **8.2 Triggers.** Record: it runs when the kselftest net suite runs
-  (LKFT, KernelCI and similar).
-- **8.3 Severity.** Record: none for the kernel. The value is a
-  regression guard for a fix that is already backported. That fix stops
-  merged packets from being dropped, which slowed TCP over FOU/GUE GRE
-  tunnels to about one segment per round trip.
-- **8.4 Risk vs. benefit.** Record: low but real benefit (stable CI can
-  confirm 0553db6c101bf works and catch it regressing). Risk is
-  essentially zero (test only, skips when tools are missing).
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using MAX98095 with a successfully acquired
+clock. The Exynos5250 Snow device tree is a verified example. |
+| 8.2 Trigger | The card must bind again while the codec I²C driver
+remains bound. The manual driver bind/unbind attributes have mode
+`0200`. I found an administrative userspace path and no ordinary
+unprivileged PCM trigger. Field frequency is unknown. [Driver bind
+attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **MEDIUM.** Each additional successful acquisition
+retains a consumer handle, clock-core reference, and devres record until
+I²C teardown. The growth is repeatable and tied to card binds. No
+MAX98095 crash, OOM, or data corruption was verified. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** A five-line
+move stops the accumulation and preserves operation with an absent
+clock. The material risk is the earlier lookup and longer retention of a
+non-defer error. The deferred-provider and absent-clock branches both
+passed the callback test. |
 
-## Phase 9: Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Evidence for:**
-- It is the companion test, patch 2/2, for a fix already in 7.3.6.
-- It applies cleanly and every helper it needs is present.
-- There is no kernel code change.
-- 7.3.y already took tests added alongside fixes: 3acb86bdf4d70 (bpftool
-  btf dump tests) and 5bcdf3c18c347 (ftrace event-filter-incomplete.tc).
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** verified local leak, in-tree board
+configuration, matching resource lifetime, clean application, successful
+ARM build and callback tests. **Against:** rebind-specific impact,
+earlier lookup, and no MAX98095 hardware test. **Unresolved:** on-device
+behavior and field incidence. |
+| 9.2 Stable criteria | **1. PASS** — ownership verified in source and
+patched callbacks exercised with emulated dependencies. **2. PASS** —
+repeated acquisition retains real resources. **3. PASS** — cumulative
+kernel resource loss, medium severity. **4. PASS** — one file, +5/−5.
+**5. PASS** — no new feature or API. **6. PASS** — exact upstream diff
+applies and builds. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exception | None needed. This qualifies as a resource-leak fix. |
+| 9.4 Decision basis | The local tree has a demonstrated ownership
+mismatch. The candidate corrects it at the acquiring call site, with no
+prerequisite or backport adjustment. |
 
-**Evidence against:** by itself it fixes no bug.
+### Verification
 
-**9.2 Stable rules:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Correct and tested | PASS (author ran it under virtme-ng) |
-| 2 | Fixes a bug | FAIL on its own; it is test coverage for a
-backported fix |
-| 3 | Important issue | Not applicable (the fix it tests addresses
-dropped packets) |
-| 4 | Small and contained | PASS (165 lines, test only) |
-| 5 | No new feature or API | PASS |
-| 6 | Applies to this tree | PASS |
-
-**9.3 Exception category.** Record: none formally. It belongs to the
-regular practice of taking a fix's selftest along with the fix.
-
-**9.4 Decision.** Record: YES. The fix is already in 7.3.6, so this test
-is how stable CI checks that it works and stays fixed. It applies
-cleanly, every helper exists, it cannot affect the running kernel, and
-this tree already took similar tests.
-
-## Verification
-- [Phase 1] Read the upstream commit d0eb9632fd987: SoBs from Brad
-  Fitzpatrick and Jakub Kicinski, a Link: tag, no Fixes:.
-- [Phase 2] Diffstat: Makefile +1, new `fou_gre_gro.sh` +164, no kernel
-  code.
-- [Phase 3] `git show 0553db6c101bf`: the companion fix (upstream
-  718f364a20ec) is in 7.3.6.
-- [Phase 3] `git merge-base --is-ancestor`: afe93325bc02 and
-  3d010c8031e3 are both in HEAD.
-- [Phase 3] `lib.sh`: all eight helpers the script uses exist, and
-  `wait_local_port_listen` takes (ns, port, proto).
-- [Phase 4] `b4 dig -a`: only v1, a two-patch net series. The saved
-  thread has Eric Dumazet's Reviewed-by on 1/2, the patchwork-bot notice
-  that it was applied, and no stable discussion or objections.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` exits
-  0. The test file is absent in this tree.
-- [Phase 7] `git log --diff-filter=A v7.3..HEAD --
-  tools/testing/selftests/` lists new test files from 3acb86bdf4d70 and
-  5bcdf3c18c347.
-- UNVERIFIED: I did not run the test on a 7.3.6 kernel.
+- **Phase 1.** A path-limited subject search located `8635b9033d039` on
+  `origin/master`. `git show` confirmed the subject, author, full body,
+  and all three trailers.
+- **Phase 2.** `git show --numstat` and the two hunks confirmed the
+  scope and placement. Reading both clock consumers, `__devm_clk_get()`,
+  `clk_hw_create_clk()`, and `__clk_put()` verified allocation, error
+  handling, reference acquisition, and release.
+- **Phase 3.** Line-limited blame, `git show`, path-limited file and
+  author histories, and `git merge-base --is-ancestor` established the
+  introduction, component conversion, and guard change. The introduction
+  is absent from v3.15 and present in v3.16-rc1 and local `HEAD`.
+  Comparing the candidate parent’s file to `HEAD` isolated the unrelated
+  DAI-format difference.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` identified the
+  submission, revisions, recipients, and thread. Some direct archive
+  requests returned HTTP 403 or 503, and one alternate endpoint timed
+  out. A working mirror supplied 33 v1 messages and 28 v2 messages. Both
+  patch emails and the committed diff produced patch ID
+  `d8e1bb3cff4de7868231108dfb46ce7c5074ec42`. I checked the cover
+  letter, maintainer reply, direct replies, and stable-list searches.
+  [v1 thread](https://lore-kernel.gnuweeb.org/linux-
+  sound/20260921104640.1941554-1-chancel.liu@oss.nxp.com/) · [v2
+  thread](https://lore-kernel.gnuweeb.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **Phase 5.** With semcode unavailable, source searches and callback-
+  table inspection traced I²C probe, ASoC registration, card
+  bind/unbind, component removal, and devres release. I also checked the
+  Snow machine driver, device tree, sysfs permissions, and both sibling
+  codecs.
+- **Phase 6.** `git describe`, the Makefile, and the `HEAD` hash
+  established the target. Worktree and index `git apply --check` passed.
+  I applied the patch only to a temporary source copy. After supplying
+  files omitted from the initial temporary build input, the ARM build
+  succeeded. Disassembly confirmed the sole `devm_clk_get` call precedes
+  component registration in `max98095_i2c_probe()`. The checked-out
+  driver still matches `HEAD`.
+- **Phase 7.** `MAINTAINERS`, the codec and Snow Kconfig entries, and
+  the last 20 path-limited codec commits verified maintainership,
+  hardware scope, and subsystem activity.
+- **Phase 8.** A QEMU ARM harness executed the compiled patched driver
+  callbacks with simulated clock, registration, and register-I/O
+  services. With a clock present and with `-ENOENT`, three component
+  probe/remove cycles each retained exactly one lookup per I²C probe.
+  With `-EPROBE_DEFER`, the I²C probe returned that error before
+  registering the component. Physical MAX98095 operation and field
+  frequency remain **unverified**.
+- **Phase 9.** I checked the local stable rules against the verified
+  lifetime, patch size, API scope, application, build, and callback-test
+  results.
 
 **YES**
 
- tools/testing/selftests/net/Makefile       |   1 +
- tools/testing/selftests/net/fou_gre_gro.sh | 164 +++++++++++++++++++++
- 2 files changed, 165 insertions(+)
- create mode 100755 tools/testing/selftests/net/fou_gre_gro.sh
+ sound/soc/codecs/max98095.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 590b33e16d9fb..55101ed41c524 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -42,6 +42,7 @@ TEST_PROGS := \
- 	fib_rule_tests.sh \
- 	fib_tests.sh \
- 	fin_ack_lat.sh \
-+	fou_gre_gro.sh \
- 	fou_mcast_encap.sh \
- 	fq_band_pktlimit.sh \
- 	gre_gso.sh \
-diff --git a/tools/testing/selftests/net/fou_gre_gro.sh b/tools/testing/selftests/net/fou_gre_gro.sh
-new file mode 100755
-index 0000000000000..21ed50f647ae5
---- /dev/null
-+++ b/tools/testing/selftests/net/fou_gre_gro.sh
-@@ -0,0 +1,164 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test that GRE packets carried over UDP (FOU or GUE) get through when the
-+# receiver merges them with GRO.
-+#
-+# Send bulk TCP through such tunnels with GRO on at the receiver, and
-+# segmentation off at the sender so the receiver gets wire-sized packets
-+# to merge, and check that the receiver counts no UDP errors (UdpInErrors
-+# or Udp6InErrors). Also check that GRO really merged packets, by comparing
-+# the UDP datagrams the receiver delivered with the packets its veth
-+# received, so that a setup where GRO doesn't engage skips rather than
-+# passes.
+diff --git a/sound/soc/codecs/max98095.c b/sound/soc/codecs/max98095.c
+index d93436046849b..aff7f0d985850 100644
+--- a/sound/soc/codecs/max98095.c
++++ b/sound/soc/codecs/max98095.c
+@@ -1991,11 +1991,6 @@ static int max98095_probe(struct snd_soc_component *component)
+ 	struct i2c_client *client;
+ 	int ret = 0;
+ 
+-	max98095->mclk = devm_clk_get(component->dev, "mclk");
+-	if (IS_ERR(max98095->mclk))
+-		if (PTR_ERR(max98095->mclk) == -EPROBE_DEFER)
+-			return -EPROBE_DEFER;
+-
+ 	/* reset the codec, the DSP core, and disable all interrupts */
+ 	max98095_reset(component);
+ 
+@@ -2139,6 +2134,11 @@ static int max98095_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	max98095->mclk = devm_clk_get(&i2c->dev, "mclk");
++	if (IS_ERR(max98095->mclk))
++		if (PTR_ERR(max98095->mclk) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
 +
-+source lib.sh
-+
-+NSEND=""
-+NRECV=""
-+
-+FOU_PORT=5555
-+TCP_PORT=9000
-+SIZE_MB=4
-+
-+TUN_S=192.168.99.1
-+TUN_R=192.168.99.2
-+
-+cleanup() {
-+	cleanup_all_ns
-+}
-+
-+trap cleanup EXIT
-+
-+# setup_tunnel creates the namespaces, the veth between them and a GRE
-+# tunnel over UDP encapsulation $1 (fou or gue) over IPv$2. It returns
-+# $ksft_skip if the kernel or iproute2 can't set it up.
-+setup_tunnel() {
-+	local encap=$1
-+	local family=$2
-+	local type=gre
-+	local addr_s=10.0.0.1
-+	local addr_r=10.0.0.2
-+	local fou_args="ipproto 47"
-+
-+	if [ "$encap" = gue ]; then
-+		fou_args=gue
-+	fi
-+	if [ "$family" = 6 ]; then
-+		type=ip6gre
-+		addr_s=2001:db8::1
-+		addr_r=2001:db8::2
-+		fou_args="$fou_args -6"
-+	fi
-+
-+	setup_ns NSEND NRECV || return "$ksft_skip"
-+
-+	ip link add veth_s netns "$NSEND" type veth \
-+		peer name veth_r netns "$NRECV" || return "$ksft_skip"
-+	ip -n "$NSEND" addr add 10.0.0.1/24 dev veth_s
-+	ip -n "$NRECV" addr add 10.0.0.2/24 dev veth_r
-+	ip -n "$NSEND" addr add 2001:db8::1/64 dev veth_s nodad
-+	ip -n "$NRECV" addr add 2001:db8::2/64 dev veth_r nodad
-+	ip -n "$NSEND" link set veth_s up
-+	ip -n "$NRECV" link set veth_r up
-+
-+	ip netns exec "$NRECV" ethtool -K veth_r gro on || return "$ksft_skip"
-+	ip netns exec "$NSEND" ethtool -K veth_s tso off gso off \
-+		tx-gre-segmentation off tx-gre-csum-segmentation off \
-+		tx-udp_tnl-segmentation off tx-udp_tnl-csum-segmentation off ||
-+		return "$ksft_skip"
-+
-+	# shellcheck disable=SC2086 # $fou_args is several arguments
-+	ip netns exec "$NSEND" ip fou add port "$FOU_PORT" $fou_args ||
-+		return "$ksft_skip"
-+	# shellcheck disable=SC2086
-+	ip netns exec "$NRECV" ip fou add port "$FOU_PORT" $fou_args ||
-+		return "$ksft_skip"
-+	ip -n "$NSEND" link add gre_t type "$type" \
-+		local "$addr_s" remote "$addr_r" \
-+		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
-+		return "$ksft_skip"
-+	ip -n "$NRECV" link add gre_t type "$type" \
-+		local "$addr_r" remote "$addr_s" \
-+		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
-+		return "$ksft_skip"
-+
-+	ip -n "$NSEND" addr add "$TUN_S/30" dev gre_t
-+	ip -n "$NRECV" addr add "$TUN_R/30" dev gre_t
-+	ip -n "$NSEND" link set gre_t up
-+	ip -n "$NRECV" link set gre_t up
-+}
-+
-+# recv_counter prints the sum of the receiver's nstat counters "$@".
-+recv_counter() {
-+	ip netns exec "$NRECV" nstat -az "$@" |
-+		awk '!/^#/ { n += $2 } END { print n + 0 }'
-+}
-+
-+run_test() {
-+	local encap=$1
-+	local family=$2
-+	local name="GRO of GRE in ${encap^^} over IPv$family"
-+	local datagrams
-+	local packets
-+	local errors
-+	local pid
-+	local rc
-+
-+	RET=0
-+
-+	if ! setup_tunnel "$encap" "$family"; then
-+		log_test_skip "$name"
-+		cleanup_all_ns
-+		return
-+	fi
-+
-+	ip netns exec "$NRECV" socat -u \
-+		TCP4-LISTEN:"$TCP_PORT",bind="$TUN_R",reuseaddr OPEN:/dev/null &
-+	pid=$!
-+	wait_local_port_listen "$NRECV" "$TCP_PORT" tcp
-+
-+	# The timeout only bounds failing runs; passing ones take under a second.
-+	dd if=/dev/zero bs=1M count="$SIZE_MB" 2>/dev/null |
-+		ip netns exec "$NSEND" timeout 20 \
-+			socat -u STDIN TCP4:"$TUN_R":"$TCP_PORT"
-+	rc=$?
-+
-+	# Check the UDP error count rather than the duration, which depends
-+	# on the machine.
-+	errors=$(recv_counter UdpInErrors Udp6InErrors)
-+	check_err "$errors" "$errors UDP errors at the receiver"
-+	check_err "$rc" "transfer failed"
-+
-+	# Without errors, a pass only means something if GRO merged packets:
-+	# then the encapsulation socket sees far fewer datagrams than the
-+	# veth received packets.
-+	datagrams=$(recv_counter UdpInDatagrams Udp6InDatagrams)
-+	packets=$(ip netns exec "$NRECV" \
-+		cat /sys/class/net/veth_r/statistics/rx_packets)
-+	if [ "$RET" -eq 0 ] && [ $((datagrams * 2)) -gt "$packets" ]; then
-+		ret_set_ksft_status "$ksft_skip" \
-+			"GRO didn't merge: $datagrams UDP datagrams from $packets packets"
-+	fi
-+
-+	log_test "$name"
-+	kill "$pid" 2>/dev/null
-+	wait "$pid" 2>/dev/null
-+	cleanup_all_ns
-+}
-+
-+require_command socat
-+require_command ethtool
-+require_command nstat
-+
-+modprobe -q fou
-+modprobe -q ip_gre
-+modprobe -q fou6
-+modprobe -q ip6_gre
-+
-+run_test fou 4
-+run_test gue 4
-+run_test fou 6
-+run_test gue 6
-+
-+exit "$EXIT_STATUS"
+ 	max98095->devtype = (uintptr_t)i2c_get_match_data(i2c);
+ 	i2c_set_clientdata(i2c, max98095);
+ 	max98095->pdata = i2c->dev.platform_data;
 -- 
 2.53.0
 
