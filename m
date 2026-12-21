@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822495;
-	b=hO4XN1swyIZzMnX8rZ804niIrG8FMwE6aR54hwohpGTxTQFzLaDnGSQOtdsfyC7BSt6F
-	 ypHfOINXDyX9AquEvCyYZmR+w6hVdSvQmZJHUOnDtwaZsNGWN6YH/oc2zL4YwakavgJkv
-	 Ho7gkVtHTudrkmMTg+TzRgK/EFBqwUbc6YfiiIJ9J00vvxBJsJMQsu7RkYHQi0yGbDRTQ
-	 NpOaFRQxNVihd0/UfCfdG3iijeB3MVt+94nuFK9ek3Laq6sjpIvAVhKy/2lRQVtcJCC4Y
-	 9PAZyjsFGa2gtiDo5nz9Bz9OgnBZI/FQaIHQtOpUgiAJWCBPqr+peKiYTKCdd2MggFg==
+	t=1797822500;
+	b=pAj7kVxZG7u5plz87s14giJOHbFKU/kSJ4WjVNL+YTt6g/wrI5PsyTJYaY6ezHfu5iAK
+	 I0vl+JnwLoTP0V8c8FCsFBpf8TXfC/xYGVEaz0l60vG8bUSSBJcF6+yYyYe9UUcNXWJI8
+	 8FWeLbVhezSliCR1cqQcE8SWiQm5CAIdKYSWAWtB2fzF/anLZf+6Zg/CNeXJXQ+t3hV3y
+	 C8qs0orl2lx2bEy+CUOo54Y8c4gfRQRVG70BnWPEKFgITEg4bBVWab07aHl1KmxzQxFmh
+	 8gGyMEJyYBsrw7sZi9W7YUky2rew92kq11IgDWrQSOksC5vfFwy4ItwUGg0E5Wt8RcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822500;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZXhh1cOYtypPz5w8bcIFdeRjJB35/D5MoZ8+14qqi7M=;
-	b=CsADsgKbmPFsymkI0yPJTjo30H5D7ZGxpWvm2L8So+UB6fLMfh6q3PwhjnrbrxU7hnJA
-	 secM+6YPUZJAOqKv+HHVsFKh2qN2p/kP/4gB2uwFMmAYsa3q9Gljz6JEjhulZObwG7eFG
-	 OHXhJNR94EX1/PxGZJ8C/WuTtsrTTxs6ZobEt+hDJLwt+GXj1fBvGwwocFi0j0WXrgwwe
-	 DmQr5Ch8SZ8PvailGHPTvccS2Ppa6lYUvfBxu+U+KxJHR2TRfvHYcDixDQNHplPJ65JMa
-	 pNncg2yISXJbHzFtxVzZHtQD0Ak2zfyn1KpZrinohXVXrqzGKxO0DHHoucNce0DGQOw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=X9BY1RHQ8/JdMVZxrWs799c0iqkq0sxIsQ1yI8STmEU=;
+	b=J3sOR2XUrt+XkztKqib1kQTIH3QB+SqYuYHdQa8XwzIPDs6egPNagQxdbfks0opfqKLT
+	 AwvNGGJs1NKm4vj8X+YbcA/HcZYnNPa4YedpW7FSEYnznDphjAJdIFWDocardWufsi6Z8
+	 dXUHsswwOkcBydcladKm0niZOYbDPMnMFqfkettDJVUoufyzXBZEkSRTU+EXyxH4I+MfO
+	 g+jvo4aRZoO4FuBm6r4N2EqfCMclGxn2pum4vR1cm0W+48GRDsU+mWKc4HmQVh1GyQfIB
+	 /ZgB2bI1VEBlY3MXfLmTcr2ltsClJJwrqSTvbDbTGqYjbbULLjdABNiRY7ola1/mA9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMSfIYhC;
-	arc=none smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RCMdk/A+";
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D694606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D694606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D33C606A33F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D33C606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMSfIYhC
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4d543b6b6so23836527b3.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCMdk/A+
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b51871c5c4so18071647b3.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822493; x=1798427293; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZXhh1cOYtypPz5w8bcIFdeRjJB35/D5MoZ8+14qqi7M=;
-        b=oMSfIYhC8P+/x+tstlXls61/eAQPeIT8BUpafapVAA23XUhVlJ/MVNPd3MY0G+fODr
-         ocYpdS/bX14R0IyKoqrLOy4w2W7erhXl5n84TYb/X4T5OaDg7ZAtgJlvfhUAiFolp76Q
-         1JUW+SAK77oEJQfcw8lg5Ix721t2gNSCgLJvW+/LBuUcbr4N4/49z8f9pO1hMiFXxGGc
-         fLnsQ0PiqspReofBw2+OOJWCKLf/InnLR2kb/uL7L3YxYYHby5sqLQyf5umlkkFZVlfd
-         V8PEO5mq0/aZAFGfv9TbsYjJG0Qb9m3iorDl9sHEuyiy3kdpywFMQqGbJqv/chcjIO5Z
-         D8wA==
+        d=gmail.com; s=20260707; t=1797822499; x=1798427299; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X9BY1RHQ8/JdMVZxrWs799c0iqkq0sxIsQ1yI8STmEU=;
+        b=RCMdk/A+Ny9VEvMJ3Igo7nZYJ2dOTEgfzKd36lomp2udbcNXgVuW0DeILIgoPvuGo7
+         897rHhnq1tuszK73NYopP5wtMgXBjhsOeZMuSLUK9UlP0tPuNp9DDVzsTod8XP3VL0yz
+         49ZYukFcv5LOGc3cJgfmR41Tna0GR24Lrt7gpToPWhRdZhw/mFMx9w0V8USX6cSPmIi4
+         +CjoBZpDNEgjOypz2+jkyQ/Z59S+d1qKsH9fWnTh7kzdJObISvORrOjILqj0xe+lITuB
+         ZV9gmLVc7YJijo7uMQXrkf3cLEWTUSPvsgrgCwsCXlZSLVGKJp0e17sIoJ9LwgrJ8vy2
+         N50A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822493; x=1798427293;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZXhh1cOYtypPz5w8bcIFdeRjJB35/D5MoZ8+14qqi7M=;
-        b=0Bopb3HU50bOPOJq/mvgzmPaUjZPyADOej365UWEBKvcWZmE2aBOSk0Y9pBnt14ziG
-         2g+BWh97MZ5+xykM4z8MEj1+CGx5lSaRS+dgwSIUCUk2XSKT0S9bDjCeTIaNlG45fg1w
-         F5iqByLFvUIeuUbILo24Ci4985uWMVoLw94stVdhcozqy3lHAIjdw9p9rurPACo+RXLK
-         euhV82R21iMuyd7pP2vm8V2XUOeNWm/HV0aj8CBGVsixdlqnjna6AtNL4zBO3n+xKQ17
-         zFotEruQ4436Tw9/r6QhMDGvLi6V1/dtgDdfNspvJQRjAg7PwjgW2+r+KBifJbrLmk7t
-         H0Dw==
-X-Forwarded-Encrypted: i=1; AL+hErHL6Ct//+26oivc6Zf+PaxWZtgQF+xnC7uee/7HfM/pUOWsXjkobFZb8IreBFqVuHur6SSWZ+zeC2V/Z8k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrBN/Rmbi+nB2FZiYXwbGAar4/irAjdNkhZVoNgU9Nnejhd0bN
-	b7dLXW0yA7lpzQSr08dqA4t8/hibOhUH3nSWT/UGtOx1ZS7xIVzchmuL
-X-Gm-Gg: AZFdTZdgFJlQ+XQR/XSBZabCy1qqW3DnY12kg9NH8awrUpvZw3t9kk/LW9m8vRp0AyB
-	gthJHq1NM2Cnn7ayCfeeX0GzLx+e14jYLZerxws7Xk9S6NgG/9SntCd77SmS5YIfiFPTvG7R10p
-	pAd1hA+unj9vVds2uOW1SaRERzKYmOnsSTkcMPwy50BvlrKKtuVsjA2MT7HTyeLphOpv47RuDRf
-	0dQysEW2acyF8F0MDQMEPUkj3905Js+ggtBbABIw7tWrrZK2TcqGOCPV9JiH9gKil+G971W4E6w
-	M5/gRxkv26sDh693mpWTBD0ZzdWvEr/MVFQyxA23YNnQk0CONj5aVPYW2U4g2JZWWzlUfIa9R7V
-	hUVNlHlgyQqhADPibsJDPMoJY/9Tc/JUIRhFiad6ItPyS94Lr42lFhDnjhUUm9KJgkt1QMY6Y/i
-	TJY2u/zU9nQD7KhlNFFzIHEunm/qncC4C0CAmzto1qi/NgtTVZD/y9oHolpmdPj+f6R1hl+Eggy
-	j3U4lKKGssvClftOnLi3b94YAM80IQmXdotbMKVryaOOZeeXvyXZZhR8Fj4R7QErK4K/CIyGPJO
-	nEqqOb60p33bqI0FBE45jWFnm31Yv3HdoFqhI2sRsmWdosjvrRjufP0/6GG3X0Q49juC21SVlJR
-	n6eK6ECI=
-X-Received: by 2002:a05:690c:a40a:20b0:8b8:fcbc:44a8 with SMTP id 00721157ae682-8b8fcbc4831mr3590827b3.17.1797822493357;
-        Sun, 20 Dec 2026 19:08:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797822499; x=1798427299;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X9BY1RHQ8/JdMVZxrWs799c0iqkq0sxIsQ1yI8STmEU=;
+        b=1NynMzcU6dQCqQAaXvn/5HO7gLhlYw5Yb1sLRdxBNiqbfstJO3bFzf86pNL/91y00W
+         dhtwghMKaOjnxCVk1vG4F96HEyVVf40YCeezgyZgI+GPUslYNspBW+7HJR3O5vgQ5ZAr
+         9MdQkAWTuceP4nFHTcyAu5qqLmkRXCzfAF1mXVjihdxUuSEWCRvvTPwD+7e4doejhSSb
+         B1yI7P0+72v3Ft0ATkPeqpXbTab8gfFRveSdEqirTgGNUC7gS4Ef1dtBzRTrf9r8Rmwq
+         hD7CVlGYZnTrge9cSOj8QM1IoS6I2UjU/Smmpm0/s+7XR2/uwZHSmu7c1czKcrkFDFbt
+         k6yQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXrP0kXx7k5l9Q+OGp/iaAJrVEK4bE8Lbl2go7Jb+WJ33WK0Sby29bNlV/FzQYZK1qU6YUPzJiSqlc1UQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCVt9mmDRj+3fBxVDTlNN7sbQH3qqJzFJ+D45o3MI5UA2jj4RN
+	H5VAbiDO+0STEtY4ri+HDL/yePujaBFuwkk1vVYZEEr1QrUPwqTB8Qex
+X-Gm-Gg: AZFdTZeLWlNAEqCsH2cAH9/xPzXqG6AfO2CvhNi1sfIKyVSFeBofxOWehRp65+j4XdJ
+	efLvAdKusYXjBl/GVr881XYMrkfVtakpU/HHfFU/+aD2n0yubwzx74g8PalQ9BAlPBhcrs+fK00
+	0nKaBxFIDXJ9Nrl3FPVvq8UA2xjIqTj46jYgo3YR3m7TbQRkvT+vxi4V5gtO1a4tfusMdxB7OZh
+	m0slNLcRw+Rq+OZrCT6C4LI8XuebCEgZGbc1jQJWZEY03ihinUr524NBulefGZMuZ37HREFcQi+
+	Q2p/wz/Gj5HZceaEtP/vwGXpJcVjVPtdMBE8haAwHTgJFJg2Q8MvLDt33CNuJgoAAxogTLlslYX
+	AnrQdtOHA8kLG6U44tyQWwnhaBjeAvkpjuD2X8bPpIMsepTJY0Kkn5kLhKzI1yCgFc6XZXzGDwn
+	h/+/dHgS0hiGZpFcz2+uGQ7iah2KdkL8GqX+rxr8c1M5VYWBCuMo4YUqtICdXokMr3ekdGZOUSL
+	ZWVNJjt3I+18Gv6eMq7NaGJu4nxemJ4f/q4RGYXgtcZFV/Rp7YevmwioHJs+hRpRXgMMYfwfIu+
+	1Mf8nlky0LQsvTm+Jv1s6SIuQU2pgrTwdOQq0UUwSxkj7f7P5SewD+hnpF9/vz1QlNXU40I/sNR
+	hF81JWQ==
+X-Received: by 2002:a05:690c:c3c1:b0:8b8:f9a5:5987 with SMTP id 00721157ae682-8b8f9a568admr5629707b3.20.1797822499457;
+        Sun, 20 Dec 2026 19:08:19 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8ffb5841bsm8437147b3.17.2026.12.20.19.08.11
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8eca28c3fsm21710217b3.39.2026.12.20.19.08.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:12 -0800 (PST)
+        Sun, 20 Dec 2026 19:08:19 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
+To: Dragos Tatulea <dtatulea@nvidia.com>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Alex Williamson <alex@shazbot.org>
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
 Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
 	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] virtio-pci: Reject admin results longer than the submitted buffers
-Date: Mon, 21 Dec 2026 03:08:08 +0000
-Message-ID: <20261221030809.2623255-2-jameswidner2@gmail.com>
+Subject: [PATCH] vdpa/mlx5: Fix the map length for a direct MR that ends at 2^64
+Date: Mon, 21 Dec 2026 03:08:17 +0000
+Message-ID: <20261221030817.2624136-1-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221030809.2623255-1-jameswidner2@gmail.com>
-References: <20261221030809.2623255-1-jameswidner2@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,115 +101,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vp_modern_avq_done() stores the used length the device reports, minus
-the status, in cmd->result_sg_size and checks it only against the size
-of the status. A device that reports more than it was given leaves the
-caller with a result length larger than the submitted buffers. The one
-caller that uses it, virtio_pci_admin_dev_parts_get(), passes it to the
-VFIO migration driver as the length of the saved device state.
+add_direct_chain() sets mr->end, the exclusive end of a direct MR, to
+st + sz. For the last direct MR of a region that ends at IOVA 2^64 this
+wraps to 0. map_end() then returns 0 for every map in that MR, so
+maplen() measures from map_start() to 2^64. For every map but the last
+one that is longer than the map's part of the MR.
 
-Record the length of the result scatterlist up to its end mark when a
-command is submitted, and fail the command with -EIO when the used
-length exceeds the status plus that length; refuse more than U32_MAX
-bytes with -EOVERFLOW. Clear cmd->ret and the result size at the start
-of every command, because callers reuse one struct virtio_admin_cmd.
+The fill loop of map_direct_mr() therefore takes the first map to run
+to the end of the MR. It fills every remaining scatterlist entry from
+the memory that physically follows the first overlap and never reaches
+the later maps. Where those maps are not backed by physically
+consecutive pages, their entries name pages that vhost-vdpa need not
+have pinned for those IOVAs. The driver DMA-maps them and, if the KLM
+count fits the limit, writes them into the MTT of the CREATE_MKEY
+command. Whether the device then accesses memory through them is not
+known. The maps come from the process that owns the vhost-vdpa file
+descriptor, normally the VMM.
 
-The next patch closes the problem in the migration driver on its own;
-this one is hardening for later users of the length. The missing bound
-was pointed out by the Sashiko automated review bot (link below).
+Compute the overlap with an inclusive last address,
+min(map->last, mr->end - 1), and add one only when the length is
+computed. This also corrects the length of a map that itself ends at
+2^64 in the earlier direct MRs of its chain.
+
+The change passed a before/after KUnit run of the driver's own
+add_direct_chain(), map_direct_mr() and fill_create_direct_mr() in a
+QEMU guest on the vhost linux-next head, with a fake DMA device and no
+firmware command sent. With two maps that end at 2^64 on pages that are
+not consecutive, in an 8 KiB and in a 1 GiB region, 1 of 2 and 262143
+of 262144 entries were wrong before and none after. The same maps
+ending 1 GiB lower were right in both. Not run on mlx5 hardware.
 
 This finding was researched and validated with substantial assistance
 from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
 Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
 and take responsibility for it.
 
-Link: https://lore.kernel.org/all/178835473869.3394541.13020013369139989380@kernel.org/
-Fixes: 704806ca400e ("virtio: Extend the admin command to include the result size")
+Fixes: 94abbccdf291 ("vdpa/mlx5: Add shared memory registration code")
+Cc: stable@vger.kernel.org
 Signed-off-by: James Widner <jameswidner2@gmail.com>
 ---
-Not tested: the callers that ignore the result length were read, not
-run against a device that over-reports. With this patch every admin
-command fails with -EIO when the device over-reports, also where the
-length is ignored; I know of no such device and have no hardware.
+This is for the vhost tree.
 
-The public review asked about clamping result_sg_size. I fail the
-command instead, because a clamped length still presents bytes the
-device may not have written. I can change it to a clamp.
+This patch does not by itself make a map that ends at 2^64 work. For
+such a map create_indirect_key() asks for a KLM mkey with start_addr +
+len == 2^64, for a single 4 KiB map at the top start_addr
+0xfffffffffffff000 and len 0x1000. Dragos, does firmware create such a
+key, and does a virtqueue translate addresses up to 2^64 - 1 through
+it? If not, mlx5_vdpa could report a smaller range through
+.get_iova_range, which it does not have today; I can send that as a
+separate patch.
 
-"[PATCH net-next v24 02/14] virtio_pci: Fix sleeping under spinlock in
-admin command path" (2026-12-02) moves the completion loop; on top of
-its patches 01 and 02 this patch applies with offsets (text only).
+The test code and the logs are available on request.
 
-Base: vfio next f920bde87fe6. In mainline f9a8dc781b30
-virtio_pci_modern.c and virtio.h differ from that base only outside
-the changed lines; the patch applies there unchanged.
+ drivers/vdpa/mlx5/core/mr.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
- drivers/virtio/virtio_pci_modern.c | 22 ++++++++++++++++++++--
- include/linux/virtio.h             |  1 +
- 2 files changed, 21 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-index 922e2df02..8f64e74fd 100644
---- a/drivers/virtio/virtio_pci_modern.c
-+++ b/drivers/virtio/virtio_pci_modern.c
-@@ -64,10 +64,14 @@ void vp_modern_avq_done(struct virtqueue *vq)
- 			 * In this case, set the size of command_specific_result
- 			 * to 0.
- 			 */
--			if (len < status_size)
-+			if (len < status_size) {
- 				cmd->result_sg_size = 0;
--			else
-+			} else if (len - status_size > cmd->result_sg_capacity) {
-+				cmd->result_sg_size = 0;
-+				cmd->ret = -EIO;
-+			} else {
- 				cmd->result_sg_size = len - status_size;
-+			}
- 			complete(&cmd->completion);
- 		}
- 	} while (!virtqueue_enable_cb(vq));
-@@ -129,14 +133,28 @@ int vp_modern_admin_cmd_exec(struct virtio_device *vdev,
- 	struct scatterlist *sgs[VIRTIO_AVQ_SGS_MAX], hdr, stat;
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
- 	struct virtio_admin_cmd_status *va_status;
-+	struct scatterlist *sg;
- 	unsigned int out_num = 0, in_num = 0;
- 	struct virtio_admin_cmd_hdr *va_hdr;
-+	u64 result_sg_capacity = 0;
- 	u16 status;
- 	int ret;
+diff --git a/drivers/vdpa/mlx5/core/mr.c b/drivers/vdpa/mlx5/core/mr.c
+index d902f7ee9..437198faf 100644
+--- a/drivers/vdpa/mlx5/core/mr.c
++++ b/drivers/vdpa/mlx5/core/mr.c
+@@ -120,14 +120,14 @@ static u64 map_start(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr
+ 	return max_t(u64, map->start, mr->start);
+ }
  
- 	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
- 		return -EOPNOTSUPP;
+-static u64 map_end(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr)
++static u64 map_last(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr)
+ {
+-	return min_t(u64, map->last + 1, mr->end);
++	return min_t(u64, map->last, mr->end - 1);
+ }
  
-+	cmd->ret = 0;
-+	cmd->result_sg_size = 0;
-+	cmd->result_sg_capacity = 0;
-+	if (cmd->result_sg) {
-+		for (sg = cmd->result_sg; sg; sg = sg_next(sg)) {
-+			result_sg_capacity += sg->length;
-+			if (result_sg_capacity > U32_MAX)
-+				return -EOVERFLOW;
-+		}
-+		cmd->result_sg_capacity = result_sg_capacity;
-+	}
-+
- 	va_status = kzalloc_obj(*va_status);
- 	if (!va_status)
- 		return -ENOMEM;
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index f923e42cf..4ba704b6a 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -139,6 +139,7 @@ struct virtio_admin_cmd {
- 	struct scatterlist *data_sg;
- 	struct scatterlist *result_sg;
- 	struct completion completion;
-+	u32 result_sg_capacity;
- 	u32 result_sg_size;
- 	int ret;
- };
+ static u64 maplen(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr)
+ {
+-	return map_end(map, mr) - map_start(map, mr);
++	return map_last(map, mr) - map_start(map, mr) + 1;
+ }
+ 
+ #define MLX5_VDPA_INVALID_START_ADDR ((u64)-1)
+
+base-commit: c0f021db1b769f90eab75dfee49010a09b4c5fcc
 -- 
 2.43.0
 
