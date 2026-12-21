@@ -1,53 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850939;
-	b=MM+fqI4AvTCe+yWToDjnQFhWwAD/IjWVahaj6/dXGTb9x4WSOCONUw2BZvYSn6uf/FyW
-	 CbHCNr6h0Dzq/O+Nbgm6miVJdlNo+4Sbf7Py8TMyHECvw85vcn98DSzG8uh5Cxxk1BSZb
-	 TNHj7FEjYTzNdAbOpi1wkjogCivQANJ1F24AZ+ZKH2r4IfcTFZp+X+COBYyhGxZwsvoCZ
-	 a9mmtDPqiMD8z8BHvs1nicSP4WLmV7Gd+HWw233Eyt8puXMG9V0j6QucRkpDeG1TTkq9y
-	 4kxV/NBjBO0rV3vebAN056ICsphp750+BMXYFSDk8lKHvMq3jAxzUVOFr1VbVXG9CSQ==
+	t=1797851077;
+	b=P4Ze6ob3+h89pEKtuq7prxlv5mZeEDG5AYAm2z0Vu14e5SVwwQR5GsN/PBiqpqjwSpMT
+	 fG8tyVtP8stFACDJ1HfESRHDIOn6+DP2ss6im6el4BvDIh753kuDJatiUcSDjbIZ+CwDa
+	 U6pI97O7JZKx0UyUrHQIRrRWpipvR8F4E4wtZzY8SDQImFYZvIxQtlRFeTZ84LnPDpDcM
+	 wjpeZg4Ho6T9KMwiHioVr200We3K2TfiPoZhLyfTvvmnA19lgxpWjtQ51iPem5P3yV3B9
+	 zdc7Ft09pjdALlZgG6WJepTn5LBVHv01TNeDIS3Rtp5tKcJVZ/wWkRC59WITSYD/xDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850939;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qvU9pe/qdBykIrOk8qLyenRz8GauaePRDAKlcd3yVG4=;
-	b=D6SZUOHfKGZNsD0OPh8M78hooUVhHAyN8q6JihV0lxOY/FenWC5j2BmqTyXilSoZUPc3
-	 BqwLUGHN9BNbugfFlbIe1HH/dXKSRJNKHsot2iQn+4trl1GoAU3K83Mu+0JLBLUypMzQi
-	 d/VnS38HCz9pwTXnJtdIYKANk5H7+/XI/LlQBEvALMD0PxrTiZXp4lCxFnrAqclJ/5BME
-	 UY7wMwORvLQ+37NcBa71dv6dIjv9dKCZO9eFIoSJwKToKLpS141plgEFIcxZ9RKVwKpO3
-	 Z+TNrIcr/saTQeO/uRxdwCwVdZuGr88pl7OvkXlwVLSVcW+pH+VF2XfWt3SW9pC44GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851077;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4Ayg5JwVZN3Rak8eDqqkthHUvXDiXPE98fgWrR78Puc=;
+	b=24nQvewTOUw/F8vv9b4npKp1SVeodHFz4/Uw4eZjs8QMhO77o0aFaEGmL9Wfq5xX4GMr
+	 4bKY575lqwIzRzV1wwQhP+AVlKyqNHq6InmivmWP1MIqnasprOqfCQdnu9cvsnBQJwbms
+	 LLj8BOwC3BRXwfNXeBmsOdITANO9/KKlpgEA/1pT1QouDoh2KBjBXsnFabWP09R2e4O/d
+	 ugv0VxCx9wszGSH20RwV84pncaVTZ/GtX3UIQoERa54+II1SFRJfKWtS8u0KS5jVWnaRf
+	 ykMgt9Za/ffZaXoO342adVm32AVD5J3l8xVg1I+Z4c/238Zmn/0phyBAT7Ohnf6csMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F65yh8tA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="CcNo/rQ7";
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97564606A31A;
-	Mon, 21 Dec 2026 11:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29D9606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F65yh8tA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCE271F000D9;
-	Mon, 21 Dec 2026 11:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850939;
-	bh=qvU9pe/qdBykIrOk8qLyenRz8GauaePRDAKlcd3yVG4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F65yh8tAgVZN/vm6xmUB4nzFiiNjBHp7aqt/z+Qujkf99NrJJN7gKmW03aFKlm/ig
-	 vdUTvPSaKz8kjCeZ7t5q/nqLUkx0El9ythsOhNMPDvfsCwXcKB2fZJEE25PD7PUofv
-	 SG6jp3TyoYUdTfTqtr/oJxbVa5tdpIdGDt90wZPTurTSnRI4aW81+c9bVf85ezO6EV
-	 Cnw/SevP07fG8PAsQhKZjCr/SV0dMCKhaDOUQ2pCKzOXSL6a6A/DzhUAc+9UZEbAX7
-	 fcfLOj8AoN/ACW831NBm6ouJrF+RkNHA7r9gtkmf79+GIwGb7QwHkkq9NPaRmDxt1m
-	 OpdjDf6YHlkpQ==
-Date: Mon, 21 Dec 2026 12:02:16 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: i2c: img,scb-i2c: Convert to DT schema
-Message-ID: <20261221-benevolent-evasive-ringtail-cdcbe5@quoll>
-References: <20261211122116.279507-1-ankitkhushwaha.linux@gmail.com>
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=CcNo/rQ7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=4Ayg5JwVZN3Rak8eDqqkthHUvXDiXPE98fgWrR78Puc=;
+  b=CcNo/rQ7XOiJb6yhhOkkx5niLXf8npRL6Bm98Iv9GzB20R0Uj+S3iSDz
+   GjPtiS7sGuG0jbrwBt/hzDjaCghTa3LXxnDeZMpDPcMFb3bKsyAkDkOAf
+   o7R1KhjGOXz9XR5X2s7HAD4pmU+wNzYaD0rL1FFjx9ZM28vZGd4ZIrPG9
+   I=;
+X-CSE-ConnectionGUID: yGAQbEzvSx6LN1eHq3zxKw==
+X-CSE-MsgGUID: Sd5AZ2DPTiCKR5PzqZ9VOA==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,118,1794870000"; 
+   d="scan'208";a="311466628"
+Received: from nr-lil-536.grid5000.fr (HELO gros-91.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:04:31 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Tejun Heo <tj@kernel.org>
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] workqueue: Fix strict pod affinity after CPU hotplug
+Date: Mon, 21 Dec 2026 12:04:19 +0100
+Message-Id: <20261221110420.227055-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,32 +66,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211122116.279507-1-ankitkhushwaha.linux@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 05:51:16PM +0530, Ankit Khushwaha wrote:
-> index 000000000000..64c2c8972d88
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/i2c/img,scb-i2c.yaml
-> @@ -0,0 +1,60 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/i2c/img,scb-i2c.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: IMG Serial Control Bus (SCB) I2C Controller
-> +
-> +maintainers:
-> +  - Andi Shyti <andi.shyti@kernel.org>
+When a CPU goes online, restore_unbound_workers_cpumask() is called to
+maintain the consistency among workqueue's affinity.
+pool->attrs->cpumask keeps the pool's affinity for all pods, and in the
+case of affn_strict, the affinity is restricted to
+pool->attrs->__pod_cpumask. In restore_unbound_workers_cpumask(), all
+the affinity is checked only against pool->attrs->cpumask. So strict
+workers may run on CPUs outside their pod.
 
-This should be rather this driver or platform maintainer.
+Use pool_allowed_cpus(pool) to check the pod affinity.
 
-With this:
+This issue was found through random testing. I used coding agents to
+help write this patch.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fixes: 9546b29e4a6a ("workqueue: Add workqueue_attrs->__pod_cpumask")
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+---
+ kernel/workqueue.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Best regards,
-Krzysztof
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 114325ec59c4..006be7830ff7 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -7233,10 +7233,10 @@ static void restore_unbound_workers_cpumask(struct worker_pool *pool, int cpu)
+ 	lockdep_assert_held(&wq_pool_attach_mutex);
+ 
+ 	/* is @cpu allowed for @pool? */
+-	if (!cpumask_test_cpu(cpu, pool->attrs->cpumask))
++	if (!cpumask_test_cpu(cpu, pool_allowed_cpus(pool)))
+ 		return;
+ 
+-	cpumask_and(&cpumask, pool->attrs->cpumask, cpu_online_mask);
++	cpumask_and(&cpumask, pool_allowed_cpus(pool), cpu_online_mask);
+ 
+ 	/* as we're called from CPU_ONLINE, the following shouldn't fail */
+ 	for_each_pool_worker(worker, pool)
+-- 
+2.34.1
 
