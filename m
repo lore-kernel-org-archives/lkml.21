@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875353;
-	b=BOccVUc/vSbz7YR6VIUgf035jBB1TAjAcgwe6vko7herI6LCnpM9JGoeITUF7xZU7iTo
-	 d9ETyJm3zY9W5nMwEhC9FEj1sHQMabaTITEvk5qJlLZ5VM+noaNALo40Gg8JjtwQPpAsH
-	 j7FsD2iFwkhkMFnOPWV4F/xpKMfmTyDuHGv9iAZDyQ7virxenh9U+Cn1cINHiWTBNtR+k
-	 068uzTMht0JUqqNR33UuyvlARSglGHRLA+1Hm+gM6EWdGFmjUPl116/9PSNrHNHaMucXn
-	 HxcMlOeZKjFD1HAkcidgt39FDNPf5738LqlKU2CY39WjdXwH0LT3vmtxLyrh5vAW6ew==
+	t=1797875344;
+	b=l8RuHahM1Mk86+2RYLvJbkktO4v8koHtsSUd3F01YQGqoXaw+fkjOIDjf+5bcxL0nnPy
+	 sek9UrafI400tEakodSyGuw9gUueiMr4Qyxssx1i4orsrYZTNup9M7GyMVovGBJVFxm6p
+	 W4LFTF0aHKoO59ojG7HQ+rxGsdNQ5i6EXKfrjT2pwccMzPQLOa4WpsDeAVN31mIsMOa+J
+	 TRbGwp+I00wuJiN30U4KCR4QVO9OBH0AnzHVqAwyV8xLXLjtRt5IG+WyB6oK+ndXriUxL
+	 dPfkmh+zoIhjlBygjM+O5xW5e/pp9CrQSUGkwrfsXcH4F6VkPkPPqmpc2I0PO8wcaqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875344;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3/U3LaCHIa9wFb+7Y2ZkCxOpiA13tCiGeW5rpcjDWdA=;
-	b=H4chw2waQzWCJ4PbgW8DsEFa3HQ3GDBAZm3VZ19MtzRkGFCOkRS6Mt1W4W/YbRkhQFxX
-	 LFwEJJtiNkWL6OOxTdHLOytjoru46HlVNazeaa2gR/KWePc7kkju/zxkuEO0L5tCL8iTe
-	 twoIoP5k5fyqw5gYF6coVx4/3MfWJYmQfCUzayjX2IhxUPLjVYPWuURrsQQ3qoDTFfhHQ
-	 holqoRSB0TwPp2McewssCumKH/18j0i5B5iXS7I7NK+oBY/81TchypDfNgx2T0oSko9pB
-	 lBVRI3IoSb8tBmvvFYVlzEthH/9WF0JZ/9sWaNmdkGlnGq64B/oP6JvKECXTuTDSWbw==
+	bh=fdyhcRCHiUIYEqaF8T8fYNU6trvRYL3rtevACIg7Kio=;
+	b=EbIPGL6I1P+4bhYImZf2ZLa0I9xaWk1VBzKUCaFptlSQ3L6epN943TQ5QYXwwjpMvYiz
+	 x0Bpe1HCl+MPk7nUTNnGiPsn5jGo7LFL13fa0Yn2e1jTZwFipMNArMjLCTfmPOGciOLeO
+	 HN8mkQMi7xrVmDd1//nhKLGEoI5jG2nicjymcAneED7Gx4uAGbpaL2oPNWasXERrqIJ6o
+	 1PajDOPofzQq8RYYRIAW6dJu8+JKZjvubi+w53O8U9/W9qMjNdsMorTzzsMzvISuoaP6b
+	 im0xhGOOYkZqkoMVDu7+flm0/VXOyugjRfU2oHjJCW9oCXmI8xTYklqtynI3eRoSLmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otBRQ4SU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQylwAoN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49334606BA67;
-	Mon, 21 Dec 2026 17:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787E761A5DA3;
+	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otBRQ4SU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455921F000DD;
-	Mon, 21 Dec 2026 17:49:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQylwAoN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764961F000DB;
+	Mon, 21 Dec 2026 17:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875353;
-	bh=3/U3LaCHIa9wFb+7Y2ZkCxOpiA13tCiGeW5rpcjDWdA=;
+	s=k20260515; t=1797875344;
+	bh=fdyhcRCHiUIYEqaF8T8fYNU6trvRYL3rtevACIg7Kio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=otBRQ4SU7stiyjxMpu91VRQj/RAP3YZXYD9Jec54eKZipIMPpBd2hMpupo2+Ys1TX
-	 EcGaxh0URFgkPhtMBWUbeeo55JOR0/Yh0XMB853cjpsVXUSYV521B+97C+vk+ebDGU
-	 ZHyxMO/kBtILgb0GyvpphSp8K+kqBDyMIzfcnt/HrdT6dqKFQdeVuTjqTlF9CRNmxW
-	 8jJ1PQnrLFRNiw/HPI+9THuesScFxM4fNtothP+DQve/yV3Ejh++fc2RdVRbi33I2a
-	 yo6no1cFN1HW38ayrxvFSJ7R6bzmNQ+nW4sgrV7Rg47XM9tWR1OswnOjY3a8qyBjxf
-	 K45OcgaSj+5xA==
+	b=WQylwAoNd2ZmaR7Wr+Leot5X/IN8IovMb4Ta4lrUk0FstPU112rJhpQkMlFC1gSKl
+	 62FbCDXb6JrTszEcM0MMjxQ3wkzgD7zJe0jwdt90iRTCcBkiyMd6BjJ9xUURCrw7pF
+	 2nj5oRLJoIKp0x6bxYFyk4wIa81wvryEMqgems7YQ0V5Gq8EcMd1/rLAqHcF5gIjKn
+	 f+zWF05ggs4tmYDKxGNntgcZN1BsoTk27Hp7Arl85+6l+I3GWb89eA1AVqGTq+XtDQ
+	 Pgu25ZvS55I2OBpGB/4gybIy+9MZ/Zyo9nhQUwXsP9lzG+7yUhceGoQ71nZq684g6g
+	 VVDyR4fMm4blw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xiaochun Li <lixiaochun@open-hieco.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Ivan Vecera <ivecera@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jirislaby@kernel.org,
-	linux-serial@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] serial: core: Fix a potential NULL pointer dereference in uart_parse_earlycon()
-Date: Mon, 21 Dec 2026 12:08:09 -0500
-Message-ID: <20261221171316.1184659-1174-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: dpll: drop the reference to DPLL_MODE_DETACHED
+Date: Mon, 21 Dec 2026 12:08:04 -0500
+Message-ID: <20261221171316.1184659-1169-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,309 +70,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiaochun Li <lixiaochun@open-hieco.net>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 9d3aedc075ebbf35f33cdc4221e02341760c0b9e ]
+[ Upstream commit 863da457b407f84beb8d60f8d13384e2b13e2b13 ]
 
-console=uart and console=pl011 can reach the preferred console matching
-path without an options field when a comma is absent from the command
-line. In that case uart_parse_earlycon() receives a NULL pointer and
-immediately passes it to strncmp(), which triggers a NULL pointer
-dereference during console matching.
+The lock-status doc tells userspace that DPLL_LOCK_STATUS_UNLOCKED
+can be forced by setting DPLL_A_MODE to DPLL_MODE_DETACHED.
+But no such value has been defined so far. enum dpll_mode has only
+MANUAL and AUTOMATIC. Let's make sure the doc reflects current
+reality.
 
-Address this by returning -EINVAL when the options pointer is missing,
-ensuring incomplete console arguments are cleanly rejected while
-preserving the behavior of all valid earlycon-style command lines.
-
-As this is a trusted string, this is not a real security issue at all as
-it can not normally happen.
-
-Signed-off-by: Xiaochun Li <lixiaochun@open-hieco.net>
-Link: https://patch.msgid.link/20260806084827.16239-1-lixiaochun@open-hieco.net
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+Link: https://patch.msgid.link/20260924231211.568213-4-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9d3aedc075eb` to the checked-out Linux v7.3.6 tree.** The
-8250 console registration path can pass `NULL` to
-`uart_parse_earlycon()`. The author documented a boot panic on that
-path, and the same unchecked call is present locally. Both patch hunks
-apply cleanly. The commit’s second example, bare `console=pl011`, does
-not reach the parser through this checkout’s command-line matching path.
-The verified 8250 case is sufficient. [Author’s panic report](https://lo
-re.kernel.org/all/2d73c05e-8e5c-43bd-b6f1-a9a97b8631bd@open-hieco.net/)
-· [Local 8250 matcher](/home/sasha/linux-
-cve/drivers/tty/serial/8250/8250_core.c:495)
-
-## Verification
+Backport `863da457b407` to the checked-out **Linux v7.3.6** tree. Its
+DPLL Netlink specification and exported header both tell userspace to
+select `DPLL_MODE_DETACHED`, a constant the header does not define. A C
+compiler confirmed the documented name is undeclared. The patch applies
+independently, and regenerating the header from the corrected
+specification reproduced the patched header byte for byte.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** A path-limited history search located
-  `9d3aedc075ebbf35f33cdc4221e02341760c0b9e`. `git show` identifies the
-  subsystem as `serial: core`, the action as **Fix**, and the intent as
-  preventing a NULL dereference in `uart_parse_earlycon()`.
-- **1.2 Record:** The committed message has exactly three trailers, in
-  order: `Signed-off-by: Xiaochun Li <lixiaochun@open-hieco.net>`,
-  `Link:` to the v2 submission, and `Signed-off-by: Greg Kroah-Hartman
-  <gregkh@linuxfoundation.org>`. It carries no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The
-  submitted email has different trailers, recorded in Phase 4. [Linked s
-  ubmission](https://patch.msgid.link/20260806084827.16239-1-
-  lixiaochun@open-hieco.net)
-- **1.3 Record:** The body says a missing comma can leave the options
-  pointer NULL during preferred-console matching. The first `strncmp()`
-  then reads through that pointer. The body identifies trusted boot
-  input and claims no security impact. It gives neither a kernel version
-  nor a crash trace. The mailing-list reply supplies both.
-- **1.4 Record:** This is an explicit crash fix. The changed branch
-  rejects a missing input before the first read.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netlink: specs: dpll`. Action `drop`. The
+stated intent is to remove an invalid mode reference from the lock-
+status documentation. |
+| 1.2 Trailers | `Reviewed-by: Ivan Vecera <ivecera@redhat.com>` ·
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` · `Link:` [original su
+bmission](https://patch.msgid.link/20260924231211.568213-4-
+kuba@kernel.org). These are the complete trailers. |
+| 1.3 Body | The author identifies a contradiction. The description of
+`DPLL_LOCK_STATUS_UNLOCKED` says userspace can force that status by
+setting `DPLL_A_MODE` to `DPLL_MODE_DETACHED`. The mode enum defines
+only `MANUAL` and `AUTOMATIC`. The message gives no affected version,
+crash trace, or user incident. |
+| 1.4 Hidden fix | The documentation bug is explicit. Both diff hunks
+correct that same instruction. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** `git show --numstat -p` reports **one file, five
-  insertions, one deletion** in `drivers/tty/serial/serial_core.c`. Only
-  `uart_parse_earlycon()` and its kernel-doc change.
-- **2.2 Record:** The first hunk documents that input `p` may be NULL
-  when the entire options field is absent. The second returns `-EINVAL`
-  in that case. Previously the first operation was `strncmp(p, "mmio,",
-  5)`. The guard runs before any output parameter is written. [Local
-  parser](/home/sasha/linux-cve/drivers/tty/serial/serial_core.c:2158)
-- **2.3 Record:** The bug is a NULL read during console initialization.
-  The local generic `strncmp()` reads the first byte of its argument
-  when the count is nonzero. The author’s trace independently locates
-  the fault in `strncmp()` with `uart_parse_earlycon()` as its caller.
-  [String implementation](/home/sasha/linux-cve/lib/string.c:284) ·
-  [Panic report](https://lore.kernel.org/all/2d73c05e-8e5c-43bd-b6f1-
-  a9a97b8631bd@open-hieco.net/)
-- **2.4 Record:** I applied the patch to a temporary copy of the local
-  source and compiled the extracted parser in a host test harness. All
-  **11 patched cases** passed with each setting of the parser’s
-  endianness branch. They covered NULL input, empty and invalid strings,
-  every accepted I/O prefix, and optional trailing fields. The same ten
-  non-NULL cases passed against the original local function. On NULL
-  input, the patched function returned `-EINVAL` and preserved all three
-  output values. This was a function-level test with host library
-  substitutes.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/netlink/specs/dpll.yaml` **+1/−2** and
+`include/uapi/linux/dpll.h` **+1/−2**. Total **+2/−4**. Two
+documentation hunks, zero functions modified. |
+| 2.2 Before and after | The YAML hunk removes the purported way to
+force `unlocked` and retains the description that the DPLL has not yet
+locked to a valid input. The header hunk makes the corresponding edit to
+the kernel-doc comment. The `unlocked` value remains `1`. |
+| 2.3 Mechanism | Incorrect userspace API documentation. The instruction
+names a nonexistent enumerator. Compiling a declaration that uses that
+name against the local header produces an undeclared-identifier error. |
+| 2.4 Quality | The correction is limited to the inaccurate clause in
+both published forms. Parsed YAML differs in one `doc` field.
+Preprocessed headers, including macros, are identical before and after.
+|
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes the unchecked first comparison
-  to Peter Hurley’s `73abaf87f01b`. `git show` confirms it extracted the
-  shared parser. `c7cef0a84912` then added the 8250 matcher that passes
-  its options to that parser. Ancestry checks place both commits after
-  v4.0 and in v4.1-rc1, v4.1, and local `HEAD`. The first released
-  kernel with the verified path was **v4.1**.
-- **3.2 Record:** The committed message has no `Fixes:` trailer. Both
-  mailed revisions identify `73abaf87f01b`. Inspecting that commit
-  confirmed the attribution. A path-limited search of subsequent changes
-  found address-width and I/O-type updates. The local parser still
-  contains the original unchecked comparison.
-- **3.3 Record:** The last 20 local changes to `serial_core.c` include
-  port removal, ioctl, registration, and I/O-type fixes. In particular,
-  `499485a67fba` fixes a separate NULL dereference in
-  `serial_core_unregister_port()`. The candidate is a standalone patch.
-- **3.4 Record:** Path-limited author searches found no Xiaochun Li
-  commit under `drivers/tty/serial/` on local `HEAD` and only this
-  candidate on the inspected upstream branch. Local `MAINTAINERS` lists
-  Greg Kroah-Hartman and Jiri Slaby for TTY and serial drivers. Greg is
-  the candidate’s committer and final signatory. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:27828)
-- **3.5 Record:** The function-name history search, caller inspection,
-  and application check found no prerequisite. The local parser already
-  returns `-EINVAL` for unrecognized input, and its callers already
-  handle a parse error.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both incorrect passages trace to `3badff3a25d81`, “dpll:
+spec: Add Netlink spec in YAML,” dated September 13, 2023. It added both
+files with the mismatch already present. Ancestry checks place its first
+mainline release at **v6.7** and confirm it is in this checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. Blame
+independently identified the introducing commit, whose original header
+already lists the two valid modes. |
+| 3.3 File history | Subsequent changes include `e3f6c65192fe4`, which
+added a device operation to set the working mode. The incorrect
+instruction survived that change. The candidate was submitted as patch 3
+of 3. |
+| 3.4 Author | Jakub Kicinski is listed as a YAML Netlink and general
+networking maintainer. His local history includes DPLL work such as
+`d798162eb364d`, which checks reference-sync pin membership. [YAML
+Netlink maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
+| 3.5 Prerequisites | The other series members address pin-frequency
+validation and padding in nested attributes. Neither supplies anything
+this text edit needs. Applying patch 3 alone and regenerating its header
+succeeded. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig -c` matched v2 by patch ID. `b4 dig -a` listed
-  v1. Fetching both threads resolved that discrepancy: v1 and v2 exist,
-  and both have the same patch ID as the commit. The author’s revision
-  search found no later version. Greg asked how it was tested, and the
-  author supplied a QEMU panic trace. Greg remarked on the issue’s long
-  lifetime. Neither retrieved thread contained a technical NAK. Direct
-  web fetches were blocked, but `b4` and its public-inbox client
-  retrieved the messages. [v1 discussion](https://lore.kernel.org/all/20
-  260806061011.9007-1-lixiaochun@open-hieco.net/) · [v2 submission](http
-  s://lore.kernel.org/all/20260806084827.16239-1-lixiaochun@open-
-  hieco.net/)
-- **4.2 Record:** `b4 dig -w` identified Greg Kroah-Hartman, Jiri Slaby,
-  John Ogness, `linux-kernel`, and `linux-serial` among the original
-  recipients. Greg and Jiri replied. Neither supplied a formal review or
-  testing trailer. [Review thread](https://lore.kernel.org/all/202608060
-  61011.9007-1-lixiaochun@open-hieco.net/)
-- **4.3 Record:** Xiaochun Li reported an x86-64 QEMU boot panic on
-  v7.2-rc6. The trace runs from 8250 console initialization through
-  preferred-console matching to the faulting string comparison, and ends
-  in an idle-task panic. I found one first-hand reporter. Production
-  incidence is **unverified**. [Author’s report and trace](https://lore.
-  kernel.org/all/2d73c05e-8e5c-43bd-b6f1-a9a97b8631bd@open-hieco.net/)
-- **4.4 Record:** Both revisions were single-patch submissions.
-  Comparing their patch IDs confirmed identical code. The stated v2
-  change was adding the stable `Cc`. [Revision notes](https://lore.kerne
-  l.org/all/20260806084827.16239-1-lixiaochun@open-hieco.net/)
-- **4.5 Record:** A public-inbox search scoped to the stable list
-  returned v2 and the author’s follow-up. Greg’s automated reply to v1
-  had flagged the missing stable trailer. I found no separate technical
-  objection or personal maintainer recommendation for stable in those
-  messages. [Automated
-  reply](https://lore.kernel.org/all/2026080605-ambulance-
-  cathedral-b39f@gregkh/) · [Follow-up](https://lore.kernel.org/stable/5
-  3ba6f3e-9cf5-4af5-86de-9739709534f4@open-hieco.net/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted September 24, 2026. Ivan Vecera
+replied with `Reviewed-by`. The retrieved thread contains no objection,
+requested revision, or stable nomination for this patch. [Submission](ht
+tps://patch.msgid.link/20260924231211.568213-4-kuba@kernel.org) · [Revie
+w](https://lore.kernel.org/netdev/c8628f3c-03d6-47df-8f37-
+3dda11123460@redhat.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that netdev, DPLL maintainers
+Vadim Fedorenko, Arkadiusz Kubalewski and Jiri Pirko, listed DPLL
+reviewer Ivan Vecera, and YNL maintainer Donald Hunter were included.
+Vecera supplied the recorded review. [DPLL maintainers and
+reviewer](/home/sasha/linux-cve/MAINTAINERS:7914) |
+| 4.3 Bug report | The cover letter attributes discovery to an LLM scan
+of the specification. The commit link leads to the patch submission. The
+archive subject search located the submission and review. A separate
+user incident and the number of affected users remain unverified. [Cover
+letter](https://lore.kernel.org/netdev/20260924231211.568213-1-
+kuba@kernel.org/) |
+| 4.4 Series | Patch 1 widens a pin-frequency check. Patch 2 declares
+padding in nested attributes. Patch 3 corrects the lock-status prose.
+The local standalone application confirms their independence for this
+backport. [Series](https://lore.kernel.org/netdev/20260924231211.568213-
+1-kuba@kernel.org/) |
+| 4.5 Stable discussion | Searches of the stable archive for
+`DPLL_MODE_DETACHED` in the subject and as a general term returned no
+hits. No stable-specific rationale entered the decision. |
 
-### Phase 5 — Callers and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** Diff inspection identified one modified function,
-  `uart_parse_earlycon()`. No semcode tool was available. I used `git
-  grep`, a source-tree search, and direct inspection.
-- **5.2 Record:** There are three direct callers:
-  `univ8250_console_match()` during 8250 console registration,
-  `pl011_console_match()` during PL011 console matching, and
-  `parse_options()` during early-console setup. Both matchers return
-  `-ENODEV` on parser failure. [8250](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_core.c:495) ·
-  [PL011](/home/sasha/linux-cve/drivers/tty/serial/amba-pl011.c:2643) ·
-  [Earlycon](/home/sasha/linux-cve/drivers/tty/serial/earlycon.c:86)
-- **5.3 Record:** The parser uses `strncmp()` to select the I/O type,
-  `simple_strtoull()` to decode the address, and `strchr()` to locate
-  trailing options. The new guard precedes all three. There is no
-  allocation, locking, or hardware access in the changed function.
-  [Parser body](/home/sasha/linux-
-  cve/drivers/tty/serial/serial_core.c:2161)
-- **5.4 Record:** For the 8250 case, `console_setup()` obtains NULL from
-  its comma search and stores it in the preferred-console entry. During
-  `console_init()`, `univ8250_console_init()` calls
-  `register_console()`. `try_enable_preferred_console()` forwards the
-  stored pointer to the 8250 matcher, which accepts the `uart` name and
-  calls the parser before looking up a port. This establishes boot-time
-  reachability in this checkout. No ordinary unprivileged runtime path
-  was identified. [Command-line parsing](/home/sasha/linux-
-  cve/kernel/printk/printk.c:2663) · [Callback
-  dispatch](/home/sasha/linux-cve/kernel/printk/printk.c:3915) · [8250
-  registration](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/8250_core.c:534)
-- **5.5 Record:** The ordinary earlycon path already checks `buf` before
-  calling `parse_options()`. The PL011 example also needs qualification.
-  I compiled the local `console_setup()` with host stubs and confirmed
-  that bare `pl011` produces name `pl`, index `11`, and NULL options.
-  `pl011_console_match()` rejects that name before calling the parser.
-  [Earlycon guard](/home/sasha/linux-
-  cve/drivers/tty/serial/earlycon.c:137) · [Name
-  splitting](/home/sasha/linux-cve/kernel/printk/printk.c:2674) · [PL011
-  name check](/home/sasha/linux-cve/drivers/tty/serial/amba-
-  pl011.c:2640)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Neither hunk modifies a function. The header hunk sits
+in the comment introducing `enum dpll_lock_status`. |
+| 5.2 Callers | Inapplicable. The changed text has no kernel callers. |
+| 5.3 Callees | Inapplicable. Neither edited passage executes or calls
+anything. |
+| 5.4 Reachability | The relevant path is specification → generated UAPI
+header → userspace developer. Regeneration verified the first link. A
+compiler check against the exported header demonstrated the consequence
+of following the instruction. |
+| 5.5 Similar references | A scoped search of documentation, headers,
+DPLL drivers, and YNL tools found the invalid name only in the two
+edited passages. The DPLL driver guide describes manual and automatic
+operation. [Driver guide](/home/sasha/linux-cve/Documentation/driver-
+api/dpll.rst:78) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The Makefile independently gives version 7.3.6. The
-  parser and callers inspected match `HEAD`. The unchecked comparison is
-  present. [Makefile](/home/sasha/linux-cve/Makefile:2) · [Faulting
-  comparison](/home/sasha/linux-
-  cve/drivers/tty/serial/serial_core.c:2161)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a 28-line offset. **Clean application, no edits required.** The
-  working-tree source was unchanged by verification.
-- **6.3 Record:** The candidate is not an ancestor of `HEAD`. A path-
-  limited subject search found no equivalent fix, and direct inspection
-  confirmed that neither the shared parser nor the 8250 matcher guards
-  this input.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. Both files at this revision contain
+the incorrect instruction. [Specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/dpll.yaml:32) · [Exported
+header](/home/sasha/linux-cve/include/uapi/linux/dpll.h:32) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. The exact patch also applied to
+temporary copies of the two files from `HEAD`. No adjustments were
+needed. |
+| 6.3 Equivalent fixes | A path-limited literal history search found
+only the introduction of `DPLL_MODE_DETACHED` in these files. Direct
+inspection confirms the defect persists in both. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT — serial console support.** The affected
-  code is shared serial-driver infrastructure used during console
-  initialization. The demonstrated failure requires the 8250 console
-  path. [8250 console configuration](/home/sasha/linux-
-  cve/drivers/tty/serial/8250/Kconfig:70)
-- **7.2 Record:** The latest 20 local commits under
-  `drivers/tty/serial/` show active maintenance, including console
-  selection, suspend/resume, and bounds fixes. Blame and release
-  ancestry establish the age of this particular defect independently of
-  that activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects readers
+of the DPLL Generic Netlink interface documentation. The common Netlink
+implementation is outside the diff. |
+| 7.2 Activity | The latest 20 path-limited DPLL commits include
+reference-sync validation and several `zl3073x` driver fixes. The
+subsystem is active, while blame dates this particular wording to the
+original specification. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified population is systems with built-in 8250
-  console support where the driver proceeds to console registration.
-  `CONFIG_SERIAL_8250_CONSOLE` depends on `CONFIG_SERIAL_8250=y`.
-  [Kconfig](/home/sasha/linux-cve/drivers/tty/serial/8250/Kconfig:70)
-- **8.2 Record:** The demonstrated condition is an incomplete, trusted
-  boot-console argument encountered during registration. The failure
-  requires no timing race. Its frequency in deployed systems and any
-  unprivileged means of controlling that input are **unverified**.
-- **8.3 Record:** **CRITICAL when triggered.** The reported failure
-  stopped boot with a kernel panic. The evidence establishes an
-  availability failure. It establishes no privilege escalation or
-  disclosure. [Panic report](https://lore.kernel.org/all/2d73c05e-8e5c-
-  43bd-b6f1-a9a97b8631bd@open-hieco.net/)
-- **8.4 Record:** **High benefit for an affected boot, very low
-  regression risk.** The guard routes one previously unsafe input into
-  the matcher’s existing failure handling. Valid input follows the same
-  instructions after the guard, and the comparison tests passed.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Userspace developers and other readers
+consulting the DPLL specification or generated header for the meaning of
+`UNLOCKED`. |
+| 8.2 Trigger | A reader follows the documented instruction and uses the
+named constant. The compiler failure is deterministic and requires
+neither hardware nor kernel privileges. How often anyone encounters it
+in practice is unverified. |
+| 8.3 Severity | **LOW.** The verified consequence is incorrect
+programming guidance and an undeclared identifier in code that follows
+it. The patch changes no executable kernel path. |
+| 8.4 Risk and benefit | **Modest benefit, very low regression risk.**
+The change removes an impossible instruction from both sources users
+consult. The generated-header and preprocessing comparisons verify that
+the correction preserves the C interface. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the recorded panic,
-  the same reachable fault in v7.3.6, clean application, and passing
-  parser tests. The limiting factors are the malformed-input
-  requirement, unknown production incidence, and the unsupported PL011
-  command-line example. A full boot of the patched local kernel is
-  **unverified**.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+**9.1 Record:** The local defect, compiler diagnostic, subsystem review,
+clean standalone application, and exact header regeneration favor
+backporting. The limiting factor is severity. The observed failure
+concerns source code written to follow incorrect documentation. User
+incidence is unknown.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Guard precedes the first read.
-  Patched parser passed all 11 cases under both endianness settings. |
-  | Fixes a real bug affecting users | PASS | First-hand panic trace and
-  matching local 8250 call path. |
-  | Fixes an important issue | PASS | Failure stops kernel boot. |
-  | Small and contained | PASS | One function and its documentation,
-  +5/−1 lines. |
-  | No new feature or API | PASS | Existing signature and error
-  convention. |
-  | Applies to the local tree | PASS | Both hunks passed `git apply
-  --check`. |
+**9.2 Record:** The six requested criteria evaluate as follows. The
+local stable rules distinguish trivial edits without user benefit from
+corrections with a concrete benefit. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  boot-crash fix.
-- **9.4 Record:** The verified 8250 panic and the narrow, tested guard
-  justify backporting this commit to v7.3.6.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | The enum contradicts the
+removed instruction. Local compiler, parsed-YAML, and header-generation
+checks passed. |
+| 2. Fixes a real user-facing bug | **PASS** | The exported
+documentation directs readers to use an identifier the exported header
+cannot resolve. |
+| 3. Fixes a serious runtime issue | **FAIL** | Low-severity
+documentation defect. |
+| 4. Small and contained | **PASS** | Two hunks, +2/−4, covering one
+description and its generated copy. |
+| 5. No new features or APIs | **PASS** | The sole parsed YAML
+difference is prose. The preprocessed C interface is identical. |
+| 6. Applies to the local tree | **PASS** | Both hunks apply cleanly to
+`v7.3.6` without the sibling patches. |
+
+**9.3 Record:** The requested **incorrect-documentation exception**
+applies. The benefit is concrete because the removed text specifies an
+operation userspace cannot express with the documented constant.
+
+**9.4 Record:** Backport the standalone correction to `v7.3.6`.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by path-limited subject search. Read its
+complete commit message and trailers with `git log` and `git show`. |
+| 2 | Inspected `git show --numstat --patch` and both local enum
+definitions. Confirmed the two hunk counts, the retained numeric value,
+and the absence of function changes. |
+| 3 | Blamed both passages, inspected the introducing commit and its
+original header, and ran `git merge-base --is-ancestor` against release
+tags and `HEAD`. Examined path-limited file, author, and subject
+histories, sibling commit stats, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the eight-message
+thread and checked the review reply. Direct browser access failed and
+raw HTTP returned 403. `b4` retrieved the thread, and `lei`
+independently found the submission and review. Exact-term stable archive
+searches returned no matches. |
+| 5 | Inspected hunk boundaries, the header’s generation notice, YNL
+generation code, and the driver guide. Scoped `git grep` and `rg`
+searches found the two incorrect references. |
+| 6 | Checked `git describe HEAD`, the Makefile, both files at `HEAD`,
+path-limited literal history, and `git apply --check`. Applied the patch
+to temporary copies. A final diff confirmed both checkout files remained
+untouched. |
+| 7 | Read the DPLL and YNL ownership entries and the most recent 20
+commits scoped to the DPLL subsystem and specification. |
+| 8 | Compiled a reference to `DPLL_MODE_DETACHED` and confirmed the
+undeclared-identifier diagnostic. Compared parsed YAML and preprocessed
+headers including macros. Ran the checkout’s YNL generator against the
+patched spec and compared its output byte for byte with the patched
+header. |
+| 9 | Read the checkout’s stable rules, verified mainline ancestry, and
+applied the requested documentation exception. Real-world incident
+frequency and the existence of discussion under unrelated search terms
+remain unverified and did not determine the verdict. |
 
 **YES**
 
- drivers/tty/serial/serial_core.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ Documentation/netlink/specs/dpll.yaml | 3 +--
+ include/uapi/linux/dpll.h             | 3 +--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index d13812e795cb2..f56ea06bb90e6 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -2142,7 +2142,8 @@ EXPORT_SYMBOL_GPL(uart_console_write);
- 
+diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/specs/dpll.yaml
+index 64a45088c0273..16cf8a7561cf7 100644
+--- a/Documentation/netlink/specs/dpll.yaml
++++ b/Documentation/netlink/specs/dpll.yaml
+@@ -31,8 +31,7 @@ definitions:
+       -
+         name: unlocked
+         doc: |
+-          dpll was not yet locked to any valid input (or forced by setting
+-          DPLL_A_MODE to DPLL_MODE_DETACHED)
++          dpll was not yet locked to any valid input
+         value: 1
+       -
+         name: locked
+diff --git a/include/uapi/linux/dpll.h b/include/uapi/linux/dpll.h
+index 85b898b1db5ee..8c71fc3f98634 100644
+--- a/include/uapi/linux/dpll.h
++++ b/include/uapi/linux/dpll.h
+@@ -29,8 +29,7 @@ enum dpll_mode {
  /**
-  * uart_parse_earlycon - Parse earlycon options
-- * @p:	     ptr to 2nd field (ie., just beyond '<name>,')
-+ * @p:	     ptr to 2nd field (ie., just beyond '<name>,'); %NULL if
-+ *	     no console options were supplied
-  * @iotype:  ptr for decoded iotype (out)
-  * @addr:    ptr for decoded mapbase/iobase (out)
-  * @options: ptr for <options> field; %NULL if not present (out)
-@@ -2162,6 +2163,9 @@ EXPORT_SYMBOL_GPL(uart_console_write);
- int uart_parse_earlycon(char *p, enum uart_iotype *iotype,
- 			resource_size_t *addr, char **options)
- {
-+	if (!p)
-+		return -EINVAL;
-+
- 	if (strncmp(p, "mmio,", 5) == 0) {
- 		*iotype = UPIO_MEM;
- 		p += 5;
+  * enum dpll_lock_status - provides information of dpll device lock status,
+  *   valid values for DPLL_A_LOCK_STATUS attribute
+- * @DPLL_LOCK_STATUS_UNLOCKED: dpll was not yet locked to any valid input (or
+- *   forced by setting DPLL_A_MODE to DPLL_MODE_DETACHED)
++ * @DPLL_LOCK_STATUS_UNLOCKED: dpll was not yet locked to any valid input
+  * @DPLL_LOCK_STATUS_LOCKED: dpll is locked to a valid signal, but no holdover
+  *   available
+  * @DPLL_LOCK_STATUS_LOCKED_HO_ACQ: dpll is locked and holdover acquired
 -- 
 2.53.0
 
