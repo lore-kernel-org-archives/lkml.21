@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874353;
-	b=CmpqNfw+Wlq5NxRKiSlXspNmOf79axTQeHG1WUPUSyZGKsollVNI4ZansK5ktlzwGxOb
-	 NekVlW6MaseFJnuKIyaygw6cJVY1c1Eky6rPgRnqFq2MLXM6FkTecgofM7Wdv82Jg2qBm
-	 r2x2YMJO41KkXL44x77saoXRnGbEbPtGtWwfbgRSpH2kv3mhNbyLqEUgDZ6vYm+k79NIq
-	 4++6p8QQ7DLDF7W454gV/HA3eOJ9j+qVOWZST+4h7onpkgCUGySo4wGBgKIsHwH2DwRRu
-	 R88Z2k1Jv8FcH02oXfx2bCZOUhTdozrUCRHK9BOAuAESwyLRu5oxhGLJkBBAnUD0ydg==
+	t=1797874356;
+	b=1XINe96cHbt0tnPXHL24wm6Li7tN4g5ZdbScfI2l2mtJep7sN7wbldbhpXnejiw24Z5H
+	 JbV4ISvBqGijcW5McJ/yXn2lE+OYGMDZPyrO9PFUiZyjeSQqzH3WUVXS66/tF8Q434e8M
+	 AljyUR5iloiqV8FM6LnX94wmr14RF9ZcfHxn1OLVOg628OrJ1+WvzVDpe4CVK0/5Tor1P
+	 IW6ea1O2NtbnrR2bUtbkIXfPuJhUcgCbZ8JodsX3jL0GAsR1hQMR8BXUhdM760AV0RiE1
+	 X0TLtyuhpGKZLlvtT9Yk8I1whtlg9ZNOqHxn9prvYtiAC2Wvi5hFsFmh3IDVZfr+iVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=i6TbqJR+txOwoIOn5tBaqzGiguSlz7EACh6CFtJiW58=;
-	b=gpVL2D8o7cE2KBWph4HOMHi1l8LsYXkOHm5sy4dZ85POIO6xbXDYckTbkWaa9Oe2kpI4
-	 RJdDjzI9/51IslIyBkAowj/WgGZyxLAZQqOOZq5yYtKztliLRYvzYVNMI1LTJg7XHhTea
-	 tSixEIKfANpRR6s9j6vynrr8Y0kaCSy9eqo3XEfLV0qwqxUMHgnrzQx2MMYjH1KarESb8
-	 U+niQdviZH65aEgNwUIXdjmjhAjpOV0m0JFyPxLzvQcQdvPCHTZLc9bWlJV43+dREVq3N
-	 Sw/J2mmTSOgTyIspHu7VDV0AMXLl6K4TPW0moT8HzBvxo55bePEL1wwmMIw3eOS15Pw==
+	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
+	b=Jq8++dh22aTgezUu89YleMxDJvP/Q+2W6GQKQOcoXf/oL6a90WhQBJVEE1l8K6pZgAHo
+	 pG7JtOpxG2EY0CzwdOhALplI1qZSsHZrD6+UmOC1TmLSvyXa850bxXRQAeox16fER7bO+
+	 RETgZiAL43Wlj2Dkayn+pjAKlbM7qPLcvH/niVRHWu7lwfzSo3+vWzhC3k7GQSXt7tr43
+	 pFlDgawg9GWv/jgFi82/XgPeOGjBifshU7UMn+gfgWGVkXHaksfqMtPZSA9p0vmaI3xpF
+	 nmZlcpj+559y3qHFJJtmLzKBsrURmK5KPvfq/KBa0vjaSiEPdDLLHV409uArYmv0RVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXyI1xD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ACB607B8C8;
-	Mon, 21 Dec 2026 17:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B624610CD4D;
+	Mon, 21 Dec 2026 17:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXyI1xD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419101F000DD;
-	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48A531F000D9;
+	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874353;
-	bh=i6TbqJR+txOwoIOn5tBaqzGiguSlz7EACh6CFtJiW58=;
+	s=k20260515; t=1797874356;
+	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WOXyI1xDcfONyjldsMWASgYQDa+TaIOwUqOWImDuLSA+6pJS6Ou8vo9j81UfmGUHZ
-	 s968XoifIUb7GS6aRj4tMQjG8brbletx1QI/q5qASeWTCjeAkwvjLPPvE/MzeO6ebA
-	 bZSsfQr/F697J6gY4fCiGOUErSlYhuNRNHnv2lZPwB3sx1tcKF/+ULIQrpR3ZSD3/m
-	 5oZGxIATcNV8c5J3JCnPh83zu0V2CWnjF2MTpajgx9ORQ/2DeYPwsZPosmTJ+80CYI
-	 5t8yaVZdkVo4blSLm40MrRxn9gjml6wtvLtL5zRZN/aP16WTJhvGQm5/YlYtxFoqia
-	 Kzcm8mQP3EH9Q==
+	b=c1C992djfJkduSOkUzOOMwNn+XInlPcomnEUABvKQpNPEw035QYM4mHZiu7MbThTc
+	 FK1CbTCRlK2TOwYye8oGYR4Cu6XHD32eFD4McJZeGsFdegyR1WxSfqANYD69mNePWf
+	 ZhEyn23BW5OwvLfdZLi4FSKkorxbwVNqSaEjIZqE3URCtTuNI034+jkANo1z0RrJsD
+	 SJJ84i/3ILAWFV93rdsHGbx8R8v2QfS5CAw04SPW3Fo3ZblyJ8hbeUn6st6BlIUEK0
+	 0y0468fLK1KhFLXLg/855r07NbwR/pRXynRam4+GuxnTFZQGKy4Tx9uhQdaRv9spiA
+	 PZv0E7LK/OFSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: tlv320aic3x: Register regulator notifier from the bus probe
-Date: Mon, 21 Dec 2026 11:58:50 -0500
-Message-ID: <20261221171316.1184659-615-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/sched_ext: Drop -rdynamic and stop clobbering LDFLAGS
+Date: Mon, 21 Dec 2026 11:58:52 -0500
+Message-ID: <20261221171316.1184659-617-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,351 +70,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Cheng-Yang Chou <yphbchou0911@gmail.com>
 
-[ Upstream commit 3efb5b99f642736d132c10d368e6a9818dfd0bd8 ]
+[ Upstream commit 60204f773b3851ab8320c83c84b0bd1f67189f76 ]
 
-aic3x registers its regulator disable notifiers from the ASoC component
-probe, but the associated devres cleanup is tied to the underlying bus
-device.
+CFLAGS passes the link-time flag -rdynamic to compile steps ($(CC) -c),
+where it is unused. Under -Werror, Clang fails the build:
 
-The notifiers are only mishandled when the sound card is unregistered
-and re-registered while the bus device stays bound. On that path the
-component probe runs again and re-registers the same notifier_block on
-the still-registered regulator notifier chain and corrupts the chain.
+    $ make CC=clang-21
+    clang-21: error: argument unused during compilation: '-rdynamic'
+                     [-Werror,-Wunused-command-line-argument]
 
-Move the notifier registration to aic3x_probe(), the shared bus probe
-helper called from the I2C and SPI probes, so it runs once per bus
-device bind, right after the supplies are requested there.
+Nothing needs the exported symbols. Separately, LDFLAGS uses '=' rather than
+'+=', discarding USERLDFLAGS from lib.mk.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-5-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Drop -rdynamic and append LDFLAGS with '+='. This fixes builds with
+CC=clang-N while preserving USERLDFLAGS.
+
+v2: Drop -rdynamic instead of moving it to LDFLAGS (Tejun Heo).
+
+Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3efb5b99f642` to the checked-out Linux v7.3.6 tree.** When a
-sound card is re-registered while its TLV320AIC3x codec stays bound, the
-driver tries to register the same regulator notifier twice. On this
-tree, the notifier core warns and returns `-EEXIST` before modifying the
-chain. ASoC propagates that error, so the sound card fails to come back.
-That loss of audio is sufficient reason to backport the fix. The patch
-applies unchanged. [Notifier duplicate check](/home/sasha/linux-
-cve/kernel/notifier.c:17) · [ASoC card failure path](/home/sasha/linux-
-cve/sound/soc/soc-core.c:2063)
+I recommend backporting `60204f773b385` to the checked-out **v7.3.6**
+tree. Its original Makefile fails to compile `util.o` with Clang 21.1.8.
+With the candidate applied, the full `sched_ext` selftest runner built
+successfully, honored a user-supplied linker flag, and listed the same
+33 tests as a control runner linked with `-rdynamic`.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ASoC: tlv320aic3x`. Action verb `Register`.
-The intent is to register regulator notifiers once per codec bus bind. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link:
-https://patch.msgid.link/20260913101531.2787654-5-
-chancel.liu@oss.nxp.com` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. |
-| 1.3 Body | The author identifies a mismatch between component-probe
-registration and bus-device cleanup. The message claims chain corruption
-on card rebind. The local code establishes a more precise consequence:
-duplicate rejection and failed card registration. The message gives no
-affected version, codec-specific trace, or test result. |
-| 1.4 Hidden fix | The neutral subject describes a real lifecycle fix.
-Repeating component probe encounters a still-live registration owned by
-the bus device. |
+| 1.1 Subject | Subsystem `selftests/sched_ext`. The verbs are “Drop”
+and “stop clobbering.” The intent is to remove a link-only option from
+compilation and preserve caller-supplied linker flags. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Cheng-Yang
+Chou <yphbchou0911@gmail.com>` and `Signed-off-by: Tejun Heo
+<tj@kernel.org>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
+| 1.3 Body | The author reports that `make CC=clang-21` fails because
+`-Werror` makes the unused `-rdynamic` argument fatal during
+compilation. The second defect is silent: the local `LDFLAGS =`
+assignment discards `USERLDFLAGS` accumulated by `lib.mk`. The body
+identifies the compiler version and gives no affected kernel version. |
+| 1.4 Hidden fix | Both defects are explicit. The build failure and the
+lost linker flag were independently observable in this checkout. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/tlv320aic3x.c`, **13
-insertions and 15 deletions**. Two existing functions change. |
-| 2.2 Hunk behavior | `aic3x_component_probe()` loses the registration
-loop and its two local variables. `aic3x_probe()` gains that loop
-immediately after successful `devm_regulator_bulk_get()` and before
-component registration. A notifier-registration error now fails bus
-probe. |
-| 2.3 Mechanism | The four notifier blocks are embedded in the bus
-device’s private state. The fix gives registration the same lifetime as
-the blocks, the regulator handles, and their managed cleanup. |
-| 2.4 Quality and risk | The callback can now run before component
-probe. I checked its actual inputs: it uses the initialized private
-back-pointer, optional reset GPIO, and regmap. It never dereferences the
-ASoC component. On partial bus-probe failure, devres unregisters
-successful notifiers before releasing the supplies.
-[Callback](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x.c:1381) ·
-[Notifier cleanup](/home/sasha/linux-cve/drivers/regulator/devres.c:629)
-· [Reverse release order](/home/sasha/linux-
-cve/drivers/base/devres.c:540) |
+| 2.1 Inventory | One file,
+`tools/testing/selftests/sched_ext/Makefile`, with two additions and two
+deletions. Two variable assignments change. No function or recipe
+changes. |
+| 2.2 Before and after | At line 56, removing `-rdynamic` from `CFLAGS`
+removes it from both compile-only commands and the final runner link.
+`-Werror` stays enabled. At line 65, changing `LDFLAGS =` to `LDFLAGS
++=` retains the incoming flags and appends the same four libraries in
+the same order. [Local Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:56) |
+| 2.3 Mechanism | These are build-system correctness bugs. The compile
+recipe passes a linker option to `clang-21 -c`. Separately, the Makefile
+includes `lib.mk` before overwriting the linker flags it supplies.
+[Compile recipe](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:214) · [Shared linker
+flags](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
+| 2.4 Quality and risk | The material risk is losing exported symbols
+that the runner needs. Testcases register through ELF constructors that
+directly call `scx_test_register()`. Relinking the same objects with and
+without `-rdynamic` reduced `.dynsym` from 573 to 164 entries locally
+while preserving the identical list of 33 tests. [Registration
+macro](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/scx_test.h:75) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `5a895f8a0921` introduced the notifier loop.
-**`0bb423f2eaaf` introduced the lifetime mismatch** by converting
-registration to devres and deleting explicit unregistration from
-component removal. Ancestry checks place that change first in v5.1 and
-confirm it is in local `HEAD`. |
-| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. I inspected the
-blame-identified introducing commit directly, including the deleted
-remove callback. |
-| 3.3 File history | `b015df6ac03e` renamed the probes and
-`a96d2ba2d824` separated the I²C interface. Later local changes include
-class-D initialization, endpoint support, and a clock-divider fix. The
-registration loop still lives in component probe. |
-| 3.4 Author | Chancel Liu is a recurring ASoC contributor. Local
-history includes `de27e0cadcce` on bound-component setup and
-`d091132889c1` on FSL SAI resume. Mark Brown, the final signatory, is a
-listed ASoC maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25662) |
-| 3.5 Dependencies | The common bus helper, supply handles, callback,
-and managed notifier API all exist locally. The other series members
-change separate codec drivers. No prerequisite or adaptation is needed.
-|
+| 3.1 Blame | Both assignments date to David Vernet’s `a5db7817af780`,
+“sched_ext: Add selftests.” Ancestry places their first mainline release
+in v6.12: the commit is absent from v6.11 and present in v6.12-rc1. It
+is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspecting the blame-identified commit confirmed that it introduced both
+assignments along with the compile and link recipes. Shared
+`USERLDFLAGS` support already existed in `de3ee3f63400a`. |
+| 3.3 File history | Recent changes added test targets, including
+`cc07fae1de5db`. Earlier changes included a `runner.o` build-order fix,
+`9b3c11a867a82`, and a BPF compiler flag change, `01a867c2e090c`.
+Neither corrected the assignments under review. |
+| 3.4 Author | Cheng-Yang Chou is a recurring contributor to these
+selftests. Path-limited history includes the `rt_stall` runner fix
+`6b8d2bc44fbb6` and the `select_cpu_dfl` link-leak fix `e18002d2c7914`.
+Tejun Heo is listed as a sched_ext reviewer and committed this change
+upstream. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24530) |
+| 3.5 Prerequisites | The companion commit `f6365b34c5777` changes the
+separate `tools/sched_ext/Makefile` for demo schedulers. Applying only
+the candidate and building the local selftests succeeded. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1, patch 4/6**. Its revision search returned only v1. Mark Brown
-acknowledged applying the series upstream. The retrieved thread
-contained no objection, requested revision, or stable nomination for
-patch 4. [Submission](https://lore.kernel.org/all/20260913101531.2787654
--5-chancel.liu@oss.nxp.com/) · [Maintainer reply](https://lore.kernel.or
-g/all/178939428864.1239410.292115422550832572.b4-ty@b4/) |
-| 4.2 Review | Original recipients included ASoC maintainers Liam
-Girdwood and Mark Brown, TI and Cirrus developers, `linux-sound`, and
-`linux-kernel`. Charles Keepax reviewed patches 1, 2, 5, and 6. I found
-no individual `Reviewed-by` for patch 4. |
-| 4.3 Report and testing | The cover letter explicitly identifies
-**WM8962** as the codec the author verified. It describes TLV320AIC3x as
-another driver with the same pattern. I found no separate TLV320AIC3x
-runtime report or affected-user count. [Series cover letter](https://lor
-e.kernel.org/all/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The siblings cover WM8962, WM8995, TLV320AIC31xx,
-CS42L52, and CS42L56. None supplies code used by patch 4. |
-| 4.5 Stable discussion | Targeted stable-archive searches found no
-discussion nominating or objecting to this specific fix. [Stable archive
-search](https://lore.kernel.org/stable/?q=s%3Atlv320aic3x+AND+s%3Anotifi
-er) |
+| 4.1 Discussion and revisions | `b4 dig` matched v2 by patch ID. Its
+revision search returned v2 alone, but a separate lore search recovered
+v1. Tejun challenged v1’s claim that test registration needed dynamic
+symbol export and asked the author to drop the flag entirely. The author
+tested that change. Tejun acknowledged applying v2 upstream. No later
+revision, outstanding objection, or stable nomination appeared in the
+threads inspected. [v1 review](/) · [Author’s test result](https://lore.
+kernel.org/all/20260909224341.G8973@cchengyang.duckdns.org/) · [v2 threa
+d](https://lore.kernel.org/all/20260909151741.24742-1-
+yphbchou0911@gmail.com/) |
+| 4.2 Recipients | The submission went to `sched-ext@lists.linux.dev`
+and all four listed sched_ext reviewers: Tejun Heo, David Vernet, Andrea
+Righi, and Changwoo Min. Tejun gave substantive feedback. [Review reply]
+(https://lore.kernel.org/all/69b6f95a0a592588389a45c36f47c4c2@kernel.org
+/) |
+| 4.3 Bug report | The submission itself contains the compiler failure.
+No separate reporter or bug tracker is cited. The author also reported
+that all testcases registered and ran after removing the flag. The
+number of affected users is unknown. [Original submission](https://lore.
+kernel.org/all/20260908134722.8671-3-yphbchou0911@gmail.com/) ·
+[Author’s follow-up](https://lore.kernel.org/all/20260909224341.G8973@cc
+hengyang.duckdns.org/) |
+| 4.4 Series | V1 was patch 2/2. Patch 1 addressed the demo schedulers.
+V2 resubmitted the selftest change separately, consistent with the
+independently successful local build. [Series cover letter](https://lore
+.kernel.org/all/20260908134722.8671-1-yphbchou0911@gmail.com/) |
+| 4.5 Stable discussion | Searches of the stable archive for `sched_ext`
+and `rdynamic`, and for `rdynamic` from submission through November 27,
+returned no matches. This records the search result only. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The changed functions are `aic3x_component_probe()`
-and `aic3x_probe()`. The unchanged `aic3x_regulator_event()` determines
-whether the earlier registration is safe. |
-| 5.2 Callers | `aic3x_i2c_probe()` and `aic3x_spi_probe()` directly
-call `aic3x_probe()`. ASoC calls the component probe through
-`soc_component_dev_aic3x.probe` when binding card components.
-[I²C](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x-i2c.c:40) ·
-[SPI](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x-spi.c:35) ·
-[Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
-component.c:328) |
-| 5.3 Callees | `devm_regulator_register_notifier()` calls
-`regulator_register_notifier()`, which uses the blocking notifier chain.
-Successful registration attaches cleanup to `regulator->dev`, the
-codec’s consumer device. Duplicate registration propagates `-EEXIST` to
-the codec probe. [Managed registration](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Regulator
-core](/home/sasha/linux-cve/drivers/regulator/core.c:5279) |
-| 5.4 Reachability | Card cleanup removes its components and clears
-`component->card`. A later `snd_soc_register_card()` reaches
-`snd_soc_bind_card()`, `soc_probe_link_components()`, and the codec
-probe again. The bus device can remain bound throughout. The DA850 EVM
-device tree supplies a concrete configuration with a separate sound card
-and I²C codec. [Component removal](/home/sasha/linux-cve/sound/soc/soc-
-core.c:1425) · [Card registration](/home/sasha/linux-cve/sound/soc/soc-
-core.c:2431) · [Board wiring](/home/sasha/linux-
-cve/arch/arm/boot/dts/ti/davinci/da850-evm.dts:146) |
-| 5.5 Similar patterns | Local WM8962, WM8995, and TLV320AIC31xx code
-also registers managed regulator notifiers from component probe. Their
-separate upstream patches address the same ownership pattern. |
+| 5.1 Affected functions | No C function changes. The consumers of the
+changed variables are the host object recipes and the runner link
+recipe. |
+| 5.2 Callers | The top-level selftest Makefile includes `sched_ext`.
+Its default `all` target reaches the runner through `TEST_GEN_PROGS`.
+The runner depends on `runner.o`, `util.o`, libbpf, and the testcase
+objects. [Selftest target](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:119) · [Runner
+dependencies](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:217) |
+| 5.3 Callees | Host objects use `$(CC) $(CFLAGS) -c`. The final link
+uses `$(CC) $(CFLAGS) ... $(LDFLAGS)`. BPF objects have a separate
+`$(CLANG) $(BPF_CFLAGS)` recipe. [BPF compile rule](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:136) · [Host
+rules](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:201) |
+| 5.4 Reachability | An ordinary user building the selftests with
+`CC=clang-21` and `LLVM` unset reaches the failing compile command. I
+reproduced it as UID 1000. The failure occurs before running a scheduler
+test. |
+| 5.5 Similar patterns | The demo scheduler Makefile also carries
+`-rdynamic` locally. The BPF selftests provide a useful distinction:
+their `test_progs` crash handler calls `backtrace_symbols_fd()`. A
+source search found no corresponding backtrace or dynamic-symbol lookup
+call in the sched_ext tests, their shared sched_ext headers, or libbpf.
+[BPF crash handler](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/test_progs.c:1328) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Applicability to the local tree
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The offending call is present at
-[tlv320aic3x.c:1637](/home/sasha/linux-
-cve/sound/soc/codecs/tlv320aic3x.c:1637). |
-| 6.2 Backport difficulty | **Clean apply.** The local driver blob
-`b38393a8130ff` exactly matches the upstream patch preimage. `git apply
---check --verbose` succeeded. |
-| 6.3 Equivalent fix | The local component still registers the
-notifiers, and its driver has no component-remove callback to unregister
-them. File history and direct source inspection found no equivalent fix.
-|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The top-level Makefile agrees. Both faulty assignments
+are present in this checkout. [Kernel version](/home/sasha/linux-
+cve/Makefile:2) |
+| 6.2 Backport difficulty | The exact upstream diff passed `git apply
+--check`. I applied it to a temporary copy of the local Makefile and
+built against the checkout’s sources. No adjustment was required. |
+| 6.3 Equivalent fixes | Local file history and direct inspection found
+no equivalent correction. The existing `LLVM` conditional suppresses the
+diagnostic only when `LLVM` is nonempty. The original Makefile still
+failed the tested `CC=clang-21` build and discarded the supplied map
+flag. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | ASoC codec driver. **Peripheral** in kernel-wide
-scope, with a direct availability impact on cards using this codec
-family. |
-| 7.2 Activity | The latest 20 local codec-directory commits include
-power-down GPIO, unbind, clocking, and control fixes. The specific
-ownership mismatch dates to v5.1. |
+| 7.1 Criticality | **Peripheral for runtime impact.** The affected
+component builds userspace selftests for the extensible scheduler. The
+diff touches no kernel scheduler source. |
+| 7.2 Activity | The latest 20 local commits touching the selftest
+directory include new dequeue and CPU-mask tests, runner fixes, and
+fixes for flaky tests. The runner remains an actively maintained test
+target. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using this codec through I²C or SPI with
-regulator support enabled. With `CONFIG_REGULATOR` disabled, managed
-notifier registration is a success-returning stub. The workspace
-`.config` has both `SND_SOC` and `REGULATOR` disabled. [Codec
-configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2356) ·
-[Regulator stub](/home/sasha/linux-
-cve/include/linux/regulator/consumer.h:608) |
-| 8.2 Trigger | Card re-registration while the codec stays bound. This
-is a sequential lifecycle issue and requires no timing race. The
-verified manual userspace path uses owner-write-only driver bind
-attributes. I found no ordinary unprivileged PCM trigger. Field
-frequency is unknown. [Driver attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **Medium overall**: the affected card cannot
-instantiate after rebind, so its audio is unavailable. The local
-duplicate check preserves the chain. The evidence establishes neither
-memory corruption nor a system-wide crash. |
-| 8.4 Trade-off | **High benefit on the affected path, low backport
-risk.** Registration moves earlier, which changes callback availability
-and when allocation errors surface. The required callback state is
-already initialized, error handling remains device-managed, and both
-transports use the corrected helper. |
+| 8.1 Population | Builders of the sched_ext selftests who select Clang
+directly, and builders who supply `USERLDFLAGS`. |
+| 8.2 Trigger | The compile failure reproduced with Clang 21.1.8, `LLVM`
+unset, and the Makefile’s normal `-Werror`. Supplying a linker-map
+option independently demonstrated flag loss. Both triggers are build
+settings and require no special privilege or timing. Their prevalence is
+unverified. |
+| 8.3 Severity | **Medium.** The compiler error blocks production of the
+test runner. The linker defect silently omits a requested option. The
+observed impact is confined to building the selftests. |
+| 8.4 Trade-off | **High benefit for affected builders, low regression
+risk.** The patch restores the build and honors the requested link
+option. The full patched runner linked, produced the requested map, and
+retained every test registration seen in the control. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting rests on a verified card-
-registration failure, an exact source match, correct cleanup ordering,
-and a focused test of the patched probes. The limits are the narrow
-trigger, unknown field frequency, and absence of a TLV320AIC3x hardware
-rebind test.
+**9.1 Record:** The evidence for backporting is a reproduced compiler
+failure, independently verified flag loss, a clean application, a
+successful full build, and unchanged test registration. The limitations
+are the selftest-only scope and reduced dynamic symbol exports. The full
+scheduler test suite was not executed locally. The author reported
+running it during review.
 
-**9.2 Record:** I evaluated the six requested criteria against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8).
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Callback inputs and teardown
-order verified. Patched object compiled with regulator support. A mocked
-lifecycle test exercised the exact patched probe bodies. Hardware
-testing reported upstream covered WM8962. |
-| Fixes a real user-visible bug | **PASS** | `-EEXIST` propagates
-through component probe and prevents card registration. |
-| Important issue | **PASS** | The affected sound card loses
-functionality after rebind. |
-| Small and contained | **PASS** | One file, two functions, `+13/−15`. |
-| No new features or APIs | **PASS** | Moves an existing loop using the
-existing callback and API. |
-| Applies to the local tree | **PASS** | Identical preimage and
-successful apply check. |
+| Obviously correct and tested | PASS | Before/after compilation, full
+runner build, linker map, registration comparison, and author testing. |
+| Fixes a real user-visible bug | PASS | Clang rejected `util.o`, and
+the original link dropped the requested map option. |
+| Important issue | PASS | A supported selftest build is blocked. Build
+errors qualify under the local rules. |
+| Small and contained | PASS | Two flag assignments in one Makefile,
+`+2/−2`. |
+| No new feature or API | PASS | Restores the existing `USERLDFLAGS`
+mechanism and corrects compiler flag usage. |
+| Applies to this tree | PASS | Exact patch passed the applicability
+check and built on v7.3.6. |
 
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
+**9.3 Record:** The **build-fix** exception applies.
 
-**9.4 Record:** The verified loss of card functionality outweighs the
-limited change in probe timing.
+**9.4 Record:** Backport the candidate as written to the checked-out
+tree.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in `origin/master`, confirmed
-  upstream ancestry, and read the complete commit message and trailers
-  with `git show`.
-- **Phase 2.** Compared the before/after blobs, checked `--numstat`, and
-  read both changed functions, the callback, managed notifier cleanup,
-  and driver-core failure cleanup.
-- **Phase 3.** Blamed both probe regions, inspected `5a895f8a0921` and
-  `0bb423f2eaaf`, and checked ancestry against v5.0, v5.1, and local
-  `HEAD`. Path-limited file, author, and follow-up history supported the
-  provenance and dependency findings.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the cover letter, six patches, four review replies, and maintainer
-  reply. Direct web fetches failed and direct HTTP archive searches
-  returned 403. `b4` retrieved the thread, and `lei` completed the
-  report and stable-list searches.
-- **Phase 5.** Semcode was unavailable. Source searches traced both bus
-  probes, card removal and re-registration, error propagation, consumer
-  ownership, and sibling drivers. Checked the DA850 EVM card-to-codec
-  link.
-- **Phase 6.** Verified the tag and Makefile version, compared the local
-  and upstream preimage hashes, ran the apply check, and inspected
-  current code for alternative cleanup.
-- **Phase 7.** Read the ASoC `MAINTAINERS` entry and the latest 20 local
-  commits under `sound/soc/codecs`.
-- **Phase 8.** Checked codec Kconfig, regulator stubs, workspace
-  configuration, bind-attribute modes, and the notifier core’s duplicate
-  check. Traced `-EEXIST` through ASoC’s error and cleanup paths.
-- **Phase 9.** Compiled the patched codec object against the checkout’s
-  headers with ASoC and regulator support enabled for that compilation.
-  Confirmed the object references the real regulator registration API. A
-  host test using the patched probe and callback bodies with mocked
-  services passed four registrations, an early disable callback, two
-  successive component probes without re-registration, and registration
-  failure at each of the four supplies. **Unverified:** physical
-  TLV320AIC3x rebind behavior and deployment frequency.
+- **Phase 1.** Located `60204f773b3851ab8320c83c84b0bd1f67189f76` by a
+  path-limited subject search. `git show` verified the author,
+  committer, complete message, and trailers.
+- **Phase 2.** Compared the supplied blob IDs, inspected the commit diff
+  and `--numstat`, and read both Makefiles. Confirmed two replacements
+  and the compile/link flag flow.
+- **Phase 3.** Used line-limited blame, inspected the introducing and
+  companion commits, checked ancestry with `git merge-base --is-
+  ancestor`, and searched file- and author-specific history. Checked
+  reviewer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Direct web fetches of lore failed. `b4` and read-only `lei`
+  queries retrieved the original messages, review, author test report,
+  and upstream application reply. Separate stable-archive queries
+  returned zero matches.
+- **Phase 5.** No semcode tools were available. Traced Make
+  prerequisites and recipes directly, inspected the registration
+  constructor and runner list mode, and searched for dynamic lookup and
+  backtrace consumers.
+- **Phase 6.** Verified the tag, `HEAD`, Makefile version, original
+  lines, recent file history, and clean patch application. The first
+  build invocation stopped because its temporary output directory did
+  not exist. After creating it, the original `util.o` target failed on
+  `-rdynamic` and the patched target succeeded. The checkout’s Makefile
+  remained unchanged.
+- **Phase 7.** Inspected the subsystem entry and the latest 20 local
+  commits under `tools/testing/selftests/sched_ext`.
+- **Phase 8.** Built the complete patched target with `CC=clang-21` and
+  default build tools. A second build with `USERLDFLAGS=-Wl,-Map,…`
+  produced the map. The original link rule, tested against the same
+  objects, omitted the option and produced no map. `readelf --dyn-syms`
+  verified the export change, and `runner -l` returned identical lists
+  of 33 unique tests.
+- **Phase 9.** Read the checked-out stable rules and checked each
+  criterion against those results. Local runtime execution of the
+  scheduler tests and the number of affected users remain unverified.
+  Neither is needed to establish the build failure.
 
 **YES**
 
- sound/soc/codecs/tlv320aic3x.c | 28 +++++++++++++---------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ tools/testing/selftests/sched_ext/Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/tlv320aic3x.c b/sound/soc/codecs/tlv320aic3x.c
-index b38393a8130ff..405c60ec1448a 100644
---- a/sound/soc/codecs/tlv320aic3x.c
-+++ b/sound/soc/codecs/tlv320aic3x.c
-@@ -1627,24 +1627,9 @@ static int aic3x_init(struct snd_soc_component *component)
- static int aic3x_component_probe(struct snd_soc_component *component)
- {
- 	struct aic3x_priv *aic3x = snd_soc_component_get_drvdata(component);
--	int ret, i;
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index af919a56a4f4f..11f7d2b616905 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -53,7 +53,7 @@ ifneq ($(wildcard $(GENHDR)),)
+   GENFLAGS := -DHAVE_GENHDR
+ endif
  
- 	aic3x->component = component;
+-CFLAGS += -g -O2 -rdynamic -pthread -Wall -Werror $(GENFLAGS)			\
++CFLAGS += -g -O2 -pthread -Wall -Werror $(GENFLAGS)				\
+ 	  -I$(INCLUDE_DIR) -I$(GENDIR) -I$(LIBDIR)				\
+ 	  -I$(TOOLSINCDIR) -I$(APIDIR) -I$(CURDIR)/include -I$(SCXTOOLSINCDIR)
  
--	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
--		aic3x->disable_nb[i].nb.notifier_call = aic3x_regulator_event;
--		aic3x->disable_nb[i].aic3x = aic3x;
--		ret = devm_regulator_register_notifier(
--						aic3x->supplies[i].consumer,
--						&aic3x->disable_nb[i].nb);
--		if (ret) {
--			dev_err(component->dev,
--				"Failed to request regulator notifier: %d\n",
--				 ret);
--			return ret;
--		}
--	}
--
- 	regcache_mark_dirty(aic3x->regmap);
- 	aic3x_init(component);
+@@ -62,7 +62,7 @@ ifneq ($(LLVM),)
+ CFLAGS += -Wno-unused-command-line-argument
+ endif
  
-@@ -1845,6 +1830,19 @@ int aic3x_probe(struct device *dev, struct regmap *regmap, kernel_ulong_t driver
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to request supplies\n");
+-LDFLAGS = -lelf -lz -lpthread -lzstd
++LDFLAGS += -lelf -lz -lpthread -lzstd
  
-+	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
-+		aic3x->disable_nb[i].nb.notifier_call = aic3x_regulator_event;
-+		aic3x->disable_nb[i].aic3x = aic3x;
-+		ret = devm_regulator_register_notifier(aic3x->supplies[i].consumer,
-+						       &aic3x->disable_nb[i].nb);
-+		if (ret) {
-+			dev_err(dev,
-+				"Failed to request regulator notifier: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
-+
- 	aic3x_configure_ocmv(dev, aic3x);
- 
- 	ret = devm_snd_soc_register_component(dev, &soc_component_dev_aic3x, &aic3x_dai, 1);
+ IS_LITTLE_ENDIAN = $(shell $(CC) -dM -E - </dev/null |				\
+ 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
 -- 
 2.53.0
 
