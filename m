@@ -1,66 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873325;
-	b=mC+TEJ3EBbfjMWcCOlntL7DzL25R9yEk+Eykb4npc8bgKF+1a1WPB+XVQ2w2sAkpQY9k
-	 fIyP7H2rcd52it2WgPkNd/p7ZlkaMmAxpDsoehgPxYrIj/vjxYK84kv0oRpI8LYzrXHZq
-	 fMFzfSmftJkV//E0luQDvfWsPr+40S9aexzOg6mVC6l26oHUcGW7JV8AauZuKR3TgTmzM
-	 L0ZfbY7jcHjecZB2fXCpkgHnyXBh3xbfL+HKN7U4kS8zjvBxiXzUVlJ5H7tNmZuctOjkM
-	 fVtXKnrQ7CTrNcGof7IFszATfERUetbR5XbiP1zEBrj1y6UsMDDh/y+3Q4kJQmkk5Eg==
+	t=1797873346;
+	b=YZhqeFS0Pma+uKVSZc7nWggWETK609QkAGLPZtbGM940IuO0ZM7oy6gdmk3SKuf1RJl0
+	 KfyHRxgx6/8YPktdnH4hX1UCh7urFDxI6GB/z4+F4YDK9K6NlPD4/7x3ZGWRTE7YrP4iT
+	 rjHSAl3IppDPSJFq+ulCTrKeIBm0QsPgDzJuI780sUOa8pSiNRtk8dUCnX9tN6GIUDwoF
+	 e8gvqIDDeegUSoT0Dyz/QNTF8vPjWJsHZk7YmCVAPR/V+VqC/kHBBXx0lRjotGJMqu3J3
+	 mYeOsc7zHDsKidng59t+xKbVbhUxS/qzucBWRfPp0z1s5KDeASNs2rF3O9MkLLnKf1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873325;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
-	b=opXtxt9ioGOO+Li8Qr8kA+CfolwZj4BVyD+kgMhlwzjFYd40jcZqug0rsJZOr3U11vVD
-	 2KSxUJ4FNF3IWpFBc6WNhgTk91UQ9iX7h2po4FQwy0z9iAfw84Lff9wi+O7RTSaprPTrp
-	 w3+baKaDvqEh3xJ8m8TZzW+DS1E/LYPwF7vFOczZ1B2NX5PW5Sst9nG6+9sg9lNjdb6ew
-	 u/C2h6JjgEu+ysIiVffZ733Afh2fDWO7jEzUOJI6QQr9tRyN697NqeOrrdaFupNDiBbqh
-	 7KiKza6jXlHjliauFv0oKO4Op3hN+cTcXCz0Rni/zcJfRmxfy6NF30EYQQvLW880eYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873346;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=B6yRZgLUQ7cYu+tlV4zPM+r2p01lNyA6AOrcfTje+70=;
+	b=JUmc4d2ao242h5DlXzr5bAkdeb55HzvxGQpLJ3dtu7XFTyCHvochmMIPBkPMPhr1oV+F
+	 XR9J4+LJDuifLL6sP0GW7u0XtOSCem47ozyTLrJj2F6D3aG1DoWWFIEolMemBeUVSkSph
+	 u1AEfpLeai/R71CEyeYH6RHfmCCCbCjvh6uZXb53DZ9lDZnlZ98HAxIcSzLoAg69ffbSU
+	 TixgYVO13tpgla8uGJqnLO2IeLGo1bbpWGgHHnHAn7R89lRm/Gb6FGHzwz38pisQJQPL/
+	 R2MQgOI6iHre7aZIKlHppt+YUG25Jfj6j6kMRTl2NBHuQCKtQoKZ+doU06jBCMGVdVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BA0aBEfx;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1233606EB33;
-	Mon, 21 Dec 2026 17:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B35160A261A;
+	Mon, 21 Dec 2026 17:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B35160A261A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520A91F000DE;
-	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873324;
-	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iArChuK0TRw2m3r1FeXSttrjJk4wMaIIGzphEfYKNxAR/4k9Oqp8Taz/+v6EqHG0O
-	 OLA7NWamrZBxJFYxVok0HHPBFFiQbEA74/sutfMEmpUGDTZoBDiyfqN6jKVTcMTJRb
-	 jhQGiwJC1xD9NaE5YlT+f5uVlBnLehGq0JU3cJLQfZUBdnuZzF6FIKgU7wg3E0AYfK
-	 fmqZENG76tUkcWboa93HJOVCDQS714eZ7h1CQ1kZ4Je1N0IVwRAOq2SmU0z8mQWHaS
-	 QSG7HQG2+1da9ob4XoYnfRWk7zblshFCGIKkHrEi/9Cu4U0KnRlr5l6sUmRfbrNeut
-	 NH1k8cbJIOcIg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: =?UTF-8?q?Ata=20=C4=B0lhan=20K=C3=B6kt=C3=BCrk?= <atailhan2006@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Sasha Levin <sashal@kernel.org>,
-	tony0620emma@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: disable ASPM for Lenovo IdeaPad S340-14IWL
-Date: Mon, 21 Dec 2026 11:49:44 -0500
-Message-ID: <20261221171316.1184659-69-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BA0aBEfx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUYlG1981169;
+	Mon, 21 Dec 2026 17:15:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=B6yRZg
+	LUQ7cYu+tlV4zPM+r2p01lNyA6AOrcfTje+70=; b=BA0aBEfxBvTVEKe8uy3Ae1
+	fVv5Ash/v7lTxJV5R04Mc+en/9noWyuPC08BUTqqJp1jzLzpISRmLVRz9ilqSh7F
+	3lINljxg4+95jw1fgXQMB4lLJMzt2mTByo0joa1pHjzAhU9YI3ig4rGtrE3N5P12
+	tuhzy8F1KY9a1VsDz2ajOce3AtuWfWQyVJKdFax+ORYLUdWKX6Mewnd+6WsU1cPB
+	rf6pWQp0cBRiBGXg6+H5T0CdA/eHGfnIuhn1ZlW4m6sg9QlJ7jADHohACYmeS3R4
+	AkdbdbWxT5MmvhOA/MODnGNGcABTLslijl72VhJKQgt6433/DObLYUfHaZ/K9P9g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk9s54-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 17:15:44 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYHS7911974;
+	Mon, 21 Dec 2026 17:15:43 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jwqhy-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 17:15:43 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHFg5o62718446
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 17:15:42 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4451558063;
+	Mon, 21 Dec 2026 17:15:42 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 470C058058;
+	Mon, 21 Dec 2026 17:15:41 +0000 (GMT)
+Received: from [9.61.7.166] (unknown [9.61.7.166])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 17:15:41 +0000 (GMT)
+Message-ID: <a30cfd01-a5e9-43e1-a0f7-50d396434839@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:15:40 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,366 +85,438 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/7] s390/vfio-ap: Hold a private NIB page reference
+ when a reset is unconfirmed
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261221141358.48320-1-jjherne@linux.ibm.com>
+ <20261221141358.48320-5-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261221141358.48320-5-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: UP277HUfFrb8JILdlGLQixDoWWhH2v3D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX2YC4OU+2a+gZ
+ qLt9m8zuanAlf/1rbdsK+MX8U5ZwgXoHrzv55XG4e4G3+DlkPNHIStc4kNHtqfEeR/+CD3zXAbL
+ kK8nldCMPOwow5heT0DSn/JE/pskPMQ=
+X-Proofpoint-ORIG-GUID: UP277HUfFrb8JILdlGLQixDoWWhH2v3D
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b295ec0 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=ghLLZXqYut7JkC8pheQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXxNa49yUVH5WZ
+ nhI8od+5hjYPwHftYZ9BGtIVmFLhNYlJFsiBeBRBkXTicySu9cGn8tAA2caF/D0OeEy52EquYjc
+ 96BetVP/yAh9t0CM0iEF+tv5BcRXlMAauKTLUBjeOsaLgSYbGskWpN6hQGytzfscNqyk8QZmgj9
+ x/Y1xC9wBrmsrdacrUl2/ir8sCxHFtyXN4UVzJcg2FxIllVaNxJiebeBZeTlBgglkgyUc8iNq83
+ i93nrLKPnvuBjggBhkzrzBj9EF2mmfbxp9QUM4u6NGLHU3gYRBtTzZArAdGXnucLMU5ij9o7oEX
+ QyFMrrH6PDFMWcDjD4psYklq/HCJ/1z2QY/4TR4rD1oZEfKQtiESm6vigqHOWg3yK+oItmLjH35
+ +i4A7NXQqDu1DGHNhZXToADqoJl6bGGvPt2ga26UVeMmmGcv77TbwFaEZuQp0SNppcUyWnhb+nY
+ G5CibXlQ0zLIK4uvCrw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-From: Ata İlhan Köktürk <atailhan2006@gmail.com>
 
-[ Upstream commit 53eebd2b7f3e19bf5e94714023d326ab7b8b9c43 ]
 
-The Lenovo IdeaPad S340-14IWL (DMI product name "81N4") experiences
-severe connectivity issues with the Realtek 8822BE rtw88 PCIe
-wireless card when ASPM is enabled. Reported symptoms include
-frequent disconnections, cannot resume after sleep, kernel panics,
-and the driver failing to load time to time.
+On 12/21/26 9:13 AM, Jason J. Herne wrote:
+> When a queue reset times out or returns an unrecognized TAPQ or ZAPQ
+> response, the hardware may still write to the NIB. Previous behavior
+> left the NIB pinned in VFIO to protect the page, but VFIO requires
+> drivers to unpin on a DMA unmap callback. The pin is also orphaned when
+> the queue is freed. A later VFIO_IOMMU_UNMAP_DMA of that range then makes
+> type1 loop until BUG_ON(++retries > 10), which panics the host if
+> panic_on_oops is set or hangs the container otherwise.
+> 
+> Take a reference of our own on the NIB page before unpinning it from
+> VFIO, and never drop it. VFIO gets its unpin, and the page cannot be
+> freed and reused while the hardware might still write to it. The cost is a
+> leaked page (the whole folio if the page is part of a large one) per
+> distinct NIB on an unconfirmed reset.
+> 
+> Use this in apq_reset_check() for the timeout and invalid-TAPQ-response
+> cases that previously skipped the free. Also use it in
+> vfio_ap_mdev_reset_queue() for an invalid ZAPQ response. That case queues
+> no reset work and previously left the NIB pinned, so the pin was orphaned
+> when vfio_ap_mdev_remove_queue() freed the queue.
+> 
+> Also use it in vfio_ap_irq_disable() when AQIC still returns BUSY or
+> RESET_IN_PROGRESS after the last retry, returns an unrecognized response,
+> or succeeds but TAPQ still shows the IR bit set, but only when called from
+> unmap_iova(). That path used to free the resources, including the unpin,
+> even though interruption may still be enabled, and it cannot return busy
+> because VFIO requires the unpin.
+> 
+> Do not leak when vfio_ap_irq_disable() is called from handle_pqap() for a
+> guest PQAP(AQIC) with IR clear. A guest can issue PQAP(RAPQ) and
+> PQAP(ZAPQ) without interception, so it could keep the queue busy or
+> resetting across the retries and repeat this to leak host memory, since
+> the leak releases the pin and its RLIMIT_MEMLOCK accounting. Instead keep
+> the pin and the saved NIB state and return the busy status so the guest
+> can retry. The resources are released later by the reset, unassign and
+> remove paths, or when the guest enables the interrupt again.
+> 
+> The guest chooses the NIB, so repeated leaks could exhaust host memory.
+> Bound them by fencing a queue the first time it leaks a NIB page.
+> handle_pqap() then rejects all PQAP(AQIC) requests for that queue, so no
+> new NIB can be pinned. A queue leaks at most one page until an
+> administrator unbinds and rebinds it, which clears the fence.
+> 
+> Fixes: ec89b55e3bce ("s390: ap: implement PAPQ AQIC interception in kernel")
+> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+> Cc: stable@vger.kernel.org # 6.6.x
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c     | 145 +++++++++++++++++++-------
+>   drivers/s390/crypto/vfio_ap_private.h |   6 ++
+>   2 files changed, 114 insertions(+), 37 deletions(-)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index f4cd58be0368..e436078a3145 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -227,16 +227,18 @@ static struct vfio_ap_queue *vfio_ap_mdev_get_queue(
+>   }
+>   
+>   /**
+> - * vfio_ap_wait_for_irqclear - clears the IR bit or gives up after 5 tries
+> + * vfio_ap_wait_for_irqclear - Waits for IR bit clear or gives up after 5 tries
+>    * @apqn: The AP Queue number
+>    *
+>    * Checks the IRQ bit for the status of this APQN using ap_tapq.
+> - * Returns if the ap_tapq function succeeded and the bit is clear.
+> - * Returns if ap_tapq function failed with invalid, deconfigured or
+> - * checkstopped AP.
+> - * Otherwise retries up to 5 times after waiting 20ms.
+> + * Retries up to 5 times after waiting 20ms.
+> + *
+> + * Return: true if the IRQ is clear, or the queue is not operational
+> + *	   (deconfigured, checkstopped or not available) and so cannot raise an
+> + *	   interrupt or store to the NIB; false if the IRQ state could not be
+> + *	   confirmed clear.
+>    */
+> -static void vfio_ap_wait_for_irqclear(int apqn)
+> +static bool vfio_ap_wait_for_irqclear(int apqn)
+>   {
+>   	struct ap_queue_status status;
+>   	int retry = 5;
+> @@ -247,7 +249,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
+>   		case AP_RESPONSE_NORMAL:
+>   		case AP_RESPONSE_RESET_IN_PROGRESS:
+>   			if (!status.irq_enabled)
+> -				return;
+> +				return true;
 
-The issue can be worked around by either adding pci=noaspm to the
-kernel command line or by reloading the driver with disable_aspm=1
-via modprobe. Add a DMI quirk to disable ASPM automatically for
-this device.
+I don't recall whether I've mentioned this before, but when
+response code 02 (AP_RESPONSE_RESET_IN_PROGRESS) is returned,
+all fields, except the response-code field, in the AP-queue-
+status word are set to zeros. Consequently, the check for
+!status.irq_enabled will be true and vfio_ap_wait_for_irqclear()
+will return true without verifying whether interrupts have been
+disabled. Subsequently in vfio_ap_irq_disable(), the AQIC
+resources will be cleared which could cause the memory corruption
+problem you are trying to resolve here.
 
-Signed-off-by: Ata İlhan Köktürk <atailhan2006@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+This is easily fixed by treating RESET_IN_PROGRESS the same as
+BUSY (fallthrough).
 
-LLM Generated explanations, may be completely bogus:
+With this fixed:
+Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-This is a DMI quirk for the Lenovo IdeaPad S340-14IWL. It belongs in
-this tree: v7.3.6 already has the rtw88 ASPM quirk table, the Lenovo
-entry is absent, and the patch applies cleanly onto that table.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
-
-**Step 1.1: Subject**
-Record: [wifi: rtw88] [disable] [PCIe ASPM on Lenovo IdeaPad S340-14IWL
-(DMI product "81N4")]. The verb "disable" is a hardware workaround, not
-a feature.
-
-**Step 1.2: Tags**
-Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc:
-stable. Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer).
-Signed-off-by: Ata İlhan Köktürk (author) and Ping-Ke Shih (committer).
-Link:
-https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
-Commit object in this repo: `53eebd2b7f3e19bf5e94714023d326ab7b8b9c43`
-(author 2026-08-23, committed 2026-09-02 to rtw-next). Absence of a
-Fixes: or Cc: stable tag is expected for this review.
-
-**Step 1.3: Body**
-Record: On the IdeaPad S340-14IWL with a Realtek 8822BE, ASPM causes
-frequent disconnects, failure to resume after sleep, kernel panics, and
-intermittent driver load failure. The author states that `pci=noaspm` or
-`modprobe ... disable_aspm=1` avoids it. The patch adds a DMI quirk so
-the driver sets that flag itself. No stack trace, kernel version list,
-or separate bugzilla link is in the message.
-
-**Step 1.4: Hidden bug fix?**
-Record: This is an explicit hardware quirk, not a cleanup disguised as a
-fix. It matches the existing `rtw_pci_quirks[]` pattern.
-
-## PHASE 2: DIFF ANALYSIS
-
-**Step 2.1: Inventory**
-Record: One file, `drivers/net/wireless/realtek/rtw88/pci.c`, +9/−0. One
-new entry in `rtw_pci_quirks[]`. No function bodies change. Scope:
-single-file table addition.
-
-**Step 2.2: Code flow**
-Record: Before, probe runs `dmi_check_system(rtw_pci_quirks)` and only
-the HP P3S95EA#ACB and ASUS FA506II entries can set
-`rtw_pci_disable_aspm`. After, a LENOVO / product-name `81N4` match
-calls the same callback with only `BIT(QUIRK_DIS_CAP_PCI_ASPM)`, so
-`rtw_pci_disable_caps()` sets `rtw_pci_disable_aspm = true` before
-`rtw_core_init()` and before `rtw_pci_phy_cfg()` → `rtw_pci_link_cfg()`.
-`rtw_pci_clkreq_set()` and `rtw_pci_aspm_set()` then return without
-programming CLKREQ or L1. This is the probe path, and it also covers
-later link power-save calls.
-
-**Step 2.3: Bug mechanism**
-Record: [Hardware workaround] The driver enables PCIe ASPM when the
-link-control register says the host supports it. On this laptop that
-link behavior drops the device, breaks resume, and panics. The quirk
-uses the module-parameter path added for this class of failure
-(`rtw_pci_disable_aspm`). It does not set `QUIRK_DIS_CAP_LPS_DEEP`. The
-author and the maintainer treated ASPM disable alone as the working
-workaround.
-
-**Step 2.4: Fix quality**
-Record: The entry uses the existing callback, enum bit, and DMI helpers.
-It is nine lines and device-specific. Regression risk is limited to
-Lenovo systems whose DMI product string contains `81N4` (`DMI_MATCH` is
-a substring match in `dmi_matches()`). Other machines keep the current
-ASPM behavior. No new lock, API, or data structure.
-
-## PHASE 3: GIT HISTORY
-
-**Step 3.1: Blame**
-Record: `rtw_pci_disable_caps()` and `rtw_pci_quirks[]` came from
-`b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16), which is in this tree. The
-flag itself came from `68aa716b7dd36` (2020-06-05, "disable aspm for
-platform inter-op with module parameter"), also in this tree, citing
-bugzilla 206411. `rtw_pci_probe()` has called
-`dmi_check_system(rtw_pci_quirks)` since `b2bf9d61e14af`. The 8822BE PCI
-driver (`rtw8822be.c`, PCI ID `10ec:b822`) calls `rtw_pci_probe`.
-
-**Step 3.2: Fixes: tag**
-Record: No Fixes: tag. The underlying ASPM interop problem is the 2020
-module parameter and the 2021/2026 DMI quirk mechanism, not a single
-recent regression. Those prerequisites are in v7.3.6.
-
-**Step 3.3: File history**
-Record: Recent quirk commits on this file in HEAD: HP (`b2bf9d61e14af`)
-and ASUS FA506II (`b0034a2e41560`, 2026-07-18). The Lenovo commit's
-parents, Dell Vostro `ab468ac0156f0` and ASUS FA506IH `c5a8c4936dc5d`,
-are not ancestors of HEAD. They only add other table rows. This patch
-does not depend on them. Standalone.
-
-**Step 3.4: Author**
-Record: Ata İlhan Köktürk has no other rtw88 commits in this tree. Ping-
-Ke Shih, the Realtek maintainer, acked and committed it. Same maintainer
-has been landing the sibling ASPM quirks.
-
-**Step 3.5: Dependencies**
-Record: Needs `rtw_pci_disable_caps`, `QUIRK_DIS_CAP_PCI_ASPM`, and
-`rtw_pci_disable_aspm`. All three are in this tree. `git apply --check`
-of `53eebd2b7f3e` succeeded at line 1789 (offset −20) and inserted the
-entry after the FA506II row and before the `{}` sentinel. `git merge-
-base --is-ancestor 53eebd2b7f3e HEAD` is false, so the fix is not
-already present.
-
-## PHASE 4: MAILING LIST
-
-**Step 4.1: Discussion**
-Record: b4 dig matched `53eebd2b7f3e` to
-https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
-Series: v1 (2026-08-20) and v2 (2026-08-23). v2 is what was committed.
-v1 review: Ping-Ke Shih asked to drop redundant parentheses around
-`BIT(...)`; Bitterblue Smith asked which chip it was. v2 dropped the
-parentheses, named the 8822BE, and spelled out `disable_aspm=1` plus the
-resume failure. Maintainer Acked-by on 2026-08-24 and applied it to rtw-
-next on 2026-09-02 (`53eebd2b7f3e`). No NAKs. No reviewer asked for Cc:
-stable.
-
-**Step 4.2: Recipients**
-Record: To: pkshih@realtek.com. Cc: linux-wireless, linux-kernel. The
-subsystem maintainer reviewed and applied it.
-
-**Step 4.3: Bug report**
-Record: The report is the author's own message. There is no separate
-Reported-by, syzbot report, or bugzilla link in this thread. The symptom
-class matches earlier rtw88 ASPM quirks already in this file (hard
-lockups, device loss, failed resume).
-
-**Step 4.4: Series**
-Record: Single patch, not part of a multi-patch fix series. v2 is the
-applied revision.
-
-**Step 4.5: Stable list**
-Record: A direct lore.kernel.org/stable search returned HTTP 403, so a
-stable-list thread was not retrieved. b4's lore match for this patch-id
-only returned the linux-wireless thread above. No stable nomination
-showed up there.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1: Functions**
-Record: No function added or edited. The new data is consumed by
-`rtw_pci_disable_caps()` from `dmi_check_system()` inside
-`rtw_pci_probe()`.
-
-**Step 5.2: Callers**
-Record: `rtw8822be.c` sets `.probe = rtw_pci_probe`.
-`rtw_pci_disable_aspm` is read in `rtw_pci_clkreq_set()` and
-`rtw_pci_aspm_set()`. `rtw_pci_aspm_set()` is called from
-`rtw_pci_link_ps()`, which is `rtw_pci_ops.link_ps`. `rtw_hci_link_ps()`
-in `hci.h` calls that op. Callers of the power-save path:
-`rtw_enter_ips()` / `rtw_leave_ips()` from mac80211 idle transitions
-(`rtw_ops_config`) and `rtw_ips_work()`; `rtw_enter_lps()` from the
-watchdog in `main.c` when PS is enabled and traffic is idle;
-`rtw_leave_lps()` from the watchdog, mac80211, firmware, and coexistence
-paths. Also from NAPI poll when `rx_no_aspm` is set (8821CE-only, not
-this chip).
-
-**Step 5.3: Callees**
-Record: The quirk callback only writes two static bools. With the ASPM
-bit set, `rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` skip DBI reads
-and writes of `RTK_PCIE_LINK_CFG`.
-
-**Step 5.4: Reachability**
-Record: Reachable on every probe of an rtw88 PCI device, and on ordinary
-Wi-Fi idle/powersave and suspend/resume. On this laptop the bad path is
-the default ASPM-on configuration. An unprivileged user hits it by using
-the laptop, not by a special syscall.
-
-**Step 5.5: Similar patterns**
-Record: The same table already disables ASPM for an HP notebook and the
-ASUS TUF FA506II. This entry is the same shape, with only the ASPM bit.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1: Buggy code present?**
-Record: `git describe HEAD` is `v7.3.6` (Makefile `VERSION=7
-PATCHLEVEL=3 SUBLEVEL=6`). `rtw_pci_quirks[]`, `QUIRK_DIS_CAP_PCI_ASPM`,
-and the `disable_aspm` flag are present. There is no `81N4` or IdeaPad
-S340 entry. The 8822BE driver is present. The bug exists here because
-ASPM is still enabled on this machine.
-
-**Step 6.2: Backport difficulty**
-Record: Clean apply. `git apply --check` of the commit succeeded with a
-−20 line offset. A copy of `pci.c` with the patch applied places the new
-entry immediately before the sentinel, after the FA506II quirk. The
-missing Dell and FA506IH rows are not required.
-
-**Step 6.3: Already fixed here?**
-Record: `git log --grep='IdeaPad S340' --
-drivers/net/wireless/realtek/rtw88/` is empty. `53eebd2b7f3e` is not an
-ancestor of HEAD.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1: Criticality**
-Record: [drivers/net/wireless/realtek/rtw88] [IMPORTANT for users of
-this laptop Wi-Fi; the quirk itself is platform-specific]. A panic in
-the wireless driver takes down the machine, not just the interface.
-
-**Step 7.2: Activity**
-Record: `pci.c` is still receiving quirk and bugfix commits through
-mid-2026 (HP in March, ASUS FA506II in July, both in this tree). The
-quirk mechanism is current, not a stale interface.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1: Who**
-Record: Platform-specific. Lenovo systems whose DMI vendor is `LENOVO`
-and whose product name contains `81N4`, using the in-tree RTL8822BE
-(`10ec:b822`) under `CONFIG_RTW88` PCI. Everyone else is unchanged.
-
-**Step 8.2: Trigger**
-Record: Default behavior whenever that card probes and later enters link
-power save or the machine suspends. Common for an owner of this laptop.
-Not a crafted-userspace security bug.
-
-**Step 8.3: Failure mode**
-Record: Disconnects, driver failing to load, resume failure, and kernel
-panics, as reported by the author and accepted by the maintainer.
-Severity CRITICAL on the affected machines. No independent oops trace
-was attached to the thread; the mechanism matches prior rtw88 ASPM
-quirks that were taken for hard lockups and devices falling off the bus.
-
-**Step 8.4: Risk vs benefit**
-Record: Benefit is high for those laptops (stops panics and failed
-resume without a kernel command line). Risk is very low: nine lines,
-existing callback, DMI-scoped, maintainer-acked, and verified to apply
-in the right place. Power cost is ASPM left off on that one model, which
-is the intended workaround.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1: Evidence**
-For: Real device failure including panics and failed resume; same fix
-pattern as quirks already in v7.3.6; sets the flag the reporter already
-verified via `disable_aspm=1`; nine lines; maintainer Acked-by and
-applied; prerequisites are in this tree; patch applies cleanly; not
-already present.
-Against: Affects one laptop family; no separate bug tracker or panic log
-in the thread; stable-list search could not be fetched (HTTP 403). Those
-do not outweigh a maintainer-acked hardware quirk for a panic.
-Unresolved: No public stack trace beyond the author's description.
-Stable mailing-list history was not readable.
-
-**Step 9.2: Stable rules**
-1. Obviously correct and tested? PASS. It reuses the existing quirk
-   callback. The author tested the equivalent module parameter.
-   Maintainer acked v2.
-2. Fixes a real bug that affects users? PASS. Connectivity loss, failed
-   resume, failed probe, and panics on this laptop.
-3. Important issue? PASS. Kernel panic and suspend/resume failure,
-   severity CRITICAL for affected users.
-4. Small and contained? PASS. +9 lines in one table.
-5. No new features or APIs? PASS. No new ABI; it automates an existing
-   module parameter for one DMI match.
-6. Applies to this tree? PASS. `git apply --check` succeeded; result
-   lands in `rtw_pci_quirks[]`.
-
-**Step 9.3: Exception category**
-Record: Hardware quirk / workaround. This category is accepted in stable
-when the driver already exists, which it does.
-
-**Step 9.4: Decision**
-Backport it to v7.3.6. Owners of the IdeaPad S340-14IWL hit a panic and
-a dead Wi-Fi device with the code that is already in this tree, and the
-fix is a DMI row on the quirk path this tree already uses.
-
-Verification:
-- [Phase 1] Commit `53eebd2b7f3e`: subject, body, Acked-by Ping-Ke Shih,
-  Link msgid `20260823094640.22585-1-atailhan2006@gmail.com`. No Fixes,
-  Reported-by, or Cc: stable.
-- [Phase 2] `git show 53eebd2b7f3e`: +9 lines, one `rtw_pci_quirks[]`
-  entry, `driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM)`.
-- [Phase 2] Local `pci.c`: `rtw_pci_disable_aspm` is honored in
-  `rtw_pci_clkreq_set()` (line 1325) and `rtw_pci_aspm_set()` (line
-  1366). Probe calls `dmi_check_system()` at line 1822 before
-  `rtw_pci_phy_cfg()`.
-- [Phase 3] `git blame` on the quirk table: infrastructure
-  `b2bf9d61e14af` (2026-03-16), FA506II `b0034a2e41560`. Both `merge-
-  base --is-ancestor` of HEAD: yes. Dell `ab468ac0156f0` and FA506IH
-  `c5a8c4936dc5d`: not ancestors.
-- [Phase 3] `git log -S rtw_pci_disable_aspm -- pci.c` includes
-  `68aa716b7dd36` (2020), ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor 53eebd2b7f3e HEAD` exit 1.
-  `git log --grep='IdeaPad S340' -- rtw88/` empty.
-- [Phase 4] `b4 dig -c 53eebd2b7f3e` found the v2 thread. `b4 dig -a`
-  showed v1 (2026-08-20) and v2 (2026-08-23). `b4 dig -w`: To pkshih, Cc
-  linux-wireless and linux-kernel.
-- [Phase 4] v1 mbox: maintainer asked to drop extra parentheses;
-  Bitterblue Smith asked for the chip name. v2 mbox: both addressed;
-  Acked-by; applied to rtw-next as `53eebd2b7f3e`.
-- [Phase 5] `rtw8822be.c` PCI ID `0xB822`, `.probe = rtw_pci_probe`.
-  `rtw_hci_link_ps()` calls `hci.ops->link_ps`. Power-save callers in
-  `mac80211.c`, `main.c` watchdog/`rtw_ips_work`, `ps.c`.
-- [Phase 5] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
-  `strstr` for non-exact `DMI_MATCH`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Lenovo
-  strings absent from `rtw88/`.
-- [Phase 6] `git apply --check` of the commit: hunk succeeded at 1789.
-  Applied copy shows the new entry between FA506II and `{}`.
-- [Phase 8] Failure mode is taken from the committed message and the
-  maintainer's ack. No separate oops log was in the thread.
-- UNVERIFIED: lore.kernel.org/stable search returned HTTP 403, so a
-  stable-list discussion was not read. No follow-up that changes this
-  DMI match was found via b4 patch-id search.
-
-**YES**
-
- drivers/net/wireless/realtek/rtw88/pci.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 04d751cef46a3..66d2e5f514447 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1809,6 +1809,15 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
- 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
- 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
- 	},
-+	{
-+		.callback = rtw_pci_disable_caps,
-+		.ident = "Lenovo IdeaPad S340-14IWL",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "81N4"),
-+		},
-+		.driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM),
-+	},
- 	{}
- };
- 
--- 
-2.53.0
+>   			fallthrough;
+>   		case AP_RESPONSE_BUSY:
+>   			msleep(20);
+> @@ -255,15 +257,17 @@ static void vfio_ap_wait_for_irqclear(int apqn)
+>   		case AP_RESPONSE_Q_NOT_AVAIL:
+>   		case AP_RESPONSE_DECONFIGURED:
+>   		case AP_RESPONSE_CHECKSTOPPED:
+> +			return true;
+>   		default:
+>   			WARN_ONCE(1, "%s: tapq rc %02x: %04x\n", __func__,
+>   				  status.response_code, apqn);
+> -			return;
+> +			return false;
+>   		}
+>   	} while (--retry);
+>   
+>   	WARN_ONCE(1, "%s: tapq rc %02x: %04x could not clear IR bit\n",
+>   		  __func__, status.response_code, apqn);
+> +	return false;
+>   }
+>   
+>   /**
+> @@ -272,7 +276,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
+>    *
+>    * Unregisters the ISC in the GIB when the saved ISC not invalid.
+>    * Unpins the guest's page holding the NIB when it exists.
+> - * Resets the saved_iova and saved_isc to invalid values.
+> + * Resets saved_iova, saved_isc, saved_page.
+>    */
+>   static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
+>   {
+> @@ -286,28 +290,69 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
+>   	if (q->saved_iova && !WARN_ON(!q->matrix_mdev)) {
+>   		vfio_unpin_pages(&q->matrix_mdev->vdev, q->saved_iova, 1);
+>   		q->saved_iova = 0;
+> +		q->saved_page = NULL;
+>   	}
+>   }
+>   
+>   /**
+> - * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
+> + * vfio_ap_leak_aqic_resources - release the AQIC resources of a queue that may
+> + *				 still be able to store to the NIB
+>    * @q: The vfio_ap_queue
+>    *
+> - * Uses ap_aqic to disable the interruption and in case of success, reset
+> - * in progress or IRQ disable command already proceeded: calls
+> - * vfio_ap_wait_for_irqclear() to check for the IRQ bit to be clear
+> - * and calls vfio_ap_free_aqic_resources() to free the resources associated
+> - * with the AP interrupt handling.
+> - *
+> - * In the case the AP is busy, or a reset is in progress,
+> - * retries after 20ms, up to 5 times.
+> - *
+> - * Returns if ap_aqic function failed with invalid, deconfigured or
+> - * checkstopped AP.
+> - *
+> - * Return: &struct ap_queue_status
+> + * VFIO requires the driver to unpin pages when it is told to invalidate a DMA
+> + * mapping, so the NIB page cannot stay pinned by VFIO. Take a reference of our
+> + * own on the page before it is unpinned and never drop it. The page can then
+> + * not be freed and reused for something else while the queue may still write
+> + * to it. This leaks the page (the whole folio if it is a large one).
+> + *
+> + * Every leak is a permanent loss of host memory, and the guest controls the
+> + * NIB it supplies with PQAP(AQIC). To keep a guest from causing repeated
+> + * leaks, fence the queue: handle_pqap() refuses all PQAP(AQIC) requests to a
+> + * fenced queue, so no new NIB can be pinned and the queue leaks at most once.
+> + * The fence is cleared only when the queue device is unbound and rebound,
+> + * which requires administrator action.
+> + */
+> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
+> +{
+> +	if (q->saved_page) {
+> +		pr_warn("vfio_ap: APQN %02x.%04x: leaking NIB page to prevent reuse while the queue may still write to it; queue fenced until unbound and rebound\n",
+> +			AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
+> +		get_page(q->saved_page);
+> +		q->saved_page = NULL;
+> +		q->fenced = true;
+> +	}
+> +	vfio_ap_free_aqic_resources(q);
+> +}
+> +
+> +/**
+> + * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
+> + * @q: The vfio_ap_queue
+> + * @must_unpin: true if the NIB page must be released even if the interrupt
+> + *		could not be disabled (DMA unmap), false if the caller can
+> + *		retry (guest PQAP(AQIC)).
+> + *
+> + * Uses ap_aqic to disable the interruption. In the case the AP is busy, or a
+> + * reset is in progress, retries after 20ms, up to 5 times.
+> + *
+> + * If the disable command succeeded, or the IRQ disable command already
+> + * proceeded, vfio_ap_wait_for_irqclear() is called to check for the IRQ bit to
+> + * be clear. If it is clear, or ap_aqic reported the queue as not available,
+> + * deconfigured or checkstopped (the queue cannot raise an interrupt or store to
+> + * the NIB), vfio_ap_free_aqic_resources() is called to free the resources
+> + * associated with the AP interrupt handling.
+> + *
+> + * If the queue is still busy or resetting after the last retry, ap_aqic
+> + * returned an unrecognized response, or the IR bit could not be confirmed
+> + * clear, the interrupt may still be enabled. If @must_unpin is set, the NIB
+> + * page is leaked by vfio_ap_leak_aqic_resources() instead of being released.
+> + * Otherwise the resources are kept so that the guest can retry; this keeps a
+> + * guest from leaking host memory.
+> + *
+> + * Return: &struct ap_queue_status. If the IR bit could not be confirmed clear,
+> + *	   the response code is set to AP_RESPONSE_BUSY.
+>    */
+> -static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
+> +static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q,
+> +						  bool must_unpin)
+>   {
+>   	union ap_qirq_ctrl aqic_gisa = { .value = 0 };
+>   	struct ap_queue_status status;
+> @@ -318,7 +363,11 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
+>   		switch (status.response_code) {
+>   		case AP_RESPONSE_OTHERWISE_CHANGED:
+>   		case AP_RESPONSE_NORMAL:
+> -			vfio_ap_wait_for_irqclear(q->apqn);
+> +			if (!vfio_ap_wait_for_irqclear(q->apqn)) {
+> +				/* IRQ disable could not be confirmed */
+> +				status.response_code = AP_RESPONSE_BUSY;
+> +				goto end_unconfirmed;
+> +			}
+>   			goto end_free;
+>   		case AP_RESPONSE_RESET_IN_PROGRESS:
+>   		case AP_RESPONSE_BUSY:
+> @@ -327,17 +376,22 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
+>   		case AP_RESPONSE_Q_NOT_AVAIL:
+>   		case AP_RESPONSE_DECONFIGURED:
+>   		case AP_RESPONSE_CHECKSTOPPED:
+> -		case AP_RESPONSE_INVALID_ADDRESS:
+> +			/* Queue is not operational, it cannot store to the NIB */
+> +			goto end_free;
+>   		default:
+> -			/* All cases in default means AP not operational */
+> +			/* Unknown whether the interrupt was disabled */
+>   			WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
+>   				  status.response_code);
+> -			goto end_free;
+> +			goto end_unconfirmed;
+>   		}
+>   	} while (retries--);
+>   
+>   	WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
+>   		  status.response_code);
+> +end_unconfirmed:
+> +	if (must_unpin)
+> +		vfio_ap_leak_aqic_resources(q);
+> +	return status;
+>   end_free:
+>   	vfio_ap_free_aqic_resources(q);
+>   	return status;
+> @@ -493,6 +547,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
+>   		/* See if we did clear older IRQ configuration */
+>   		vfio_ap_free_aqic_resources(q);
+>   		q->saved_iova = nib;
+> +		q->saved_page = h_page;
+>   		q->saved_isc = isc;
+>   		break;
+>   	case AP_RESPONSE_OTHERWISE_CHANGED:
+> @@ -506,7 +561,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
+>   	default:
+>   		pr_warn("%s: apqn %04x: response: %02x\n", __func__, q->apqn,
+>   			status.response_code);
+> -		vfio_ap_irq_disable(q);
+> +		vfio_ap_irq_disable(q, true);
+>   		break;
+>   	}
+>   
+> @@ -635,13 +690,25 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
+>   		goto out_unlock;
+>   	}
+>   
+> +	/*
+> +	 * A fenced queue has leaked host memory on behalf of the guest; refuse
+> +	 * both enable and disable so the guest cannot cause further leaks.
+> +	 * See vfio_ap_leak_aqic_resources().
+> +	 */
+> +	if (q->fenced) {
+> +		VFIO_AP_DBF_WARN("%s: Queue %02x.%04x is fenced\n",
+> +				 __func__, AP_QID_CARD(apqn),
+> +				 AP_QID_QUEUE(apqn));
+> +		goto out_unlock;
+> +	}vfio_ap_wait_for_irqclear
+> +
+>   	status = vcpu->run->s.regs.gprs[1];
+>   
+>   	/* If IR bit(16) is set we enable the interrupt */
+>   	if ((status >> (63 - 16)) & 0x01)
+>   		qstatus = vfio_ap_irq_enable(q, status & 0x07, vcpu);
+>   	else
+> -		qstatus = vfio_ap_irq_disable(q);
+> +		qstatus = vfio_ap_irq_disable(q, false);
+>   
+>   out_unlock:
+>   	memcpy(&vcpu->run->s.regs.gprs[1], &qstatus, sizeof(qstatus));
+> @@ -1874,7 +1941,7 @@ static void unmap_iova(struct ap_matrix_mdev *matrix_mdev, u64 iova, u64 length)
+>   
+>   	hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
+>   		if (q->saved_iova >= iova && q->saved_iova < iova + length)
+> -			vfio_ap_irq_disable(q);
+> +			vfio_ap_irq_disable(q, true);
+>   	}
+>   }
+>   
+> @@ -2000,6 +2067,8 @@ static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
+>   		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+>   		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+>   		     status.response_code);
+> +		/* Unknown whether queue was reset, it may still write the NIB */
+> +		vfio_ap_leak_aqic_resources(q);
+>   		return false;
+>   	}
+>   }
+> @@ -2022,11 +2091,12 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   		if (ret == -EIO) {
+>   			/*
+>   			 * Invalid TAPQ response code. It is unknown whether the
+> -			 * queue can still write to the NIB, so leak the AQIC
+> -			 * resources rather than let the NIB page be reused.
+> +			 * queue can still write to the NIB, so leak the NIB page
+> +			 * rather than let it be reused.
+>   			 * Record the status so the queue is not passable.
+>   			 */
+>   			memcpy(&q->reset_status, &status, sizeof(status));
+> +			vfio_ap_leak_aqic_resources(q);
+>   			return;
+>   		}
+>   		if (ret == -ENODEV) {
+> @@ -2039,22 +2109,23 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   		    q->reset_status.response_code == AP_RESPONSE_NORMAL) {
+>   			/* Tapq rc is 0, and the last zapq was accepted. */
+>   			memcpy(&q->reset_status, &status, sizeof(status));
+> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> -				vfio_ap_free_aqic_resources(q);
+> +			vfio_ap_free_aqic_resources(q);
+>   			return;
+>   		}
+>   		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+>   			/*
+>   			 * Reset timed out. The queue could still be active so
+> -			 * leak AQIC resources rather than risk wild DMA write.
+> +			 * leak the NIB page rather than risk a write to memory
+> +			 * that has been reused.
+>   			 */
+> -			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x\n",
+>   					    AP_QID_CARD(q->apqn),
+>   					    AP_QID_QUEUE(q->apqn));
+>   			memcpy(&q->reset_status, &status, sizeof(status));
+>   			if (!q->reset_status.response_code)
+>   				/* Record BUSY status so queue is not passable. */
+>   				q->reset_status.response_code = AP_RESPONSE_BUSY;
+> +			vfio_ap_leak_aqic_resources(q);
+>   			return;
+>   		}
+>   		if (ret == -EBUSY) {
+> diff --git a/drivers/s390/crypto/vfio_ap_private.h b/drivers/s390/crypto/vfio_ap_private.h
+> index 9bff666b0b35..29731b454e6d 100644
+> --- a/drivers/s390/crypto/vfio_ap_private.h
+> +++ b/drivers/s390/crypto/vfio_ap_private.h
+> @@ -132,6 +132,10 @@ struct ap_matrix_mdev {
+>    *			  vfio_ap device driver
+>    * @matrix_mdev: the matrix mediated device
+>    * @saved_iova: the notification indicator byte (nib) address
+> + * @saved_page: the host page holding the nib while it is pinned by VFIO
+> + * @fenced: set when a NIB page had to be leaked for this queue. The guest may
+> + *	    no longer issue PQAP(AQIC) to it, so the leak cannot be repeated.
+> + *	    Only cleared by unbinding and rebinding the queue device.
+>    * @apqn: the APQN of the AP queue device
+>    * @saved_isc: the guest ISC registered with the GIB interface
+>    * @mdev_qnode: allows the vfio_ap_queue struct to be added to a hashtable
+> @@ -143,6 +147,8 @@ struct ap_matrix_mdev {
+>   struct vfio_ap_queue {
+>   	struct ap_matrix_mdev *matrix_mdev;
+>   	dma_addr_t saved_iova;
+> +	struct page *saved_page;
+> +	bool fenced;
+>   	int	apqn;
+>   #define VFIO_AP_ISC_INVALID 0xff
+>   	unsigned char saved_isc;
 
