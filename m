@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797888859;
-	b=LIh5WpWnm1lQjo13zToW24Zv5gH3PBdCxwnSY5t2oLuYIpbnXjU0Rq247aKYapfPJE6A
-	 AXgSKKH6KU1fB8cdWNBbUnHJFLGcrPaTicP1y961QqintzRNVayWjUdYDtKMJl88C8F3r
-	 Mn/q0EQqh1FF0ef2wWPF1rX0OaCl1XLrP8wmhkiO4RtHZpBvwNaLJFjdJ8snGjgzOB7i7
-	 0azHTCyL1o+I3GVDSTuRmhfG/wrB6gicBCQvMmHakDEgrhPgXSES8tUefZdThvh43cLz9
-	 /nHpW1CAHTlsvIsV07Jxk140Br9EBgoGPEatZIR04vXxVZ6fmwkK4+t60xagiDZhfeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888859;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Rg9Se6Y3lkHleBgRA75nhaumjB8lsUKHzYzLqka2GXs=;
-	b=BlKFuxQKu9KG2srEDJQ+mi6yojsTKiojVxOE98PrDE/TW0yszDN3sa8jzcXm6MEVsccZ
-	 kDskyB1TqedFctEWsNfIHNWsnRoQTuUmMos2tE2lXCCvM24668whYcmJZ2iuZqXx7Bt69
-	 xFuGvbIv4xmLffjzZ5fgTy9QubFt7uc9Kly4yiv87bpHCEIP3aluU37cOmhe84SZybMjM
-	 fHLm5vRBN53cJ4l2VlQTZkYCmOVoi1km79LII035MgQv91NV9nVWZXAz/PqhMkF4Hcze1
-	 dE+05E4qeG81hcJnEmDK4OZ42IcxNm9DBYUemdXZybOCayPQNmLMTkVq1haDIKYZiqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redaril.me;
-	spf=pass smtp.mailfrom=redaril.me;
-	dkim=pass header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=mLnSXfwc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-Received: from sender-op-o11.zoho.eu (sender-op-o11.zoho.eu [136.143.169.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797888952;
+	b=17+cuKCNtBPbDBMB3R6RFevfiuZ9d9r54Snm6wGwNmwuz2DD5UjxZIx9o2/2nYQoYtdL
+	 S0JIIVTCJ0tbffWVpVotwzPBXovwemJ4BdHHPc9wT6yNbc/OD/dQmSC0GVXA06ukIIIh+
+	 zdjhO7JjsdSevuvY39L8/gSEufqGmWKhOeR2bRC3YeVP+lXVnKl7HsmndiI9Cbe+Q6En+
+	 EMGZujaUsgQBWw05PyiF1A+M5coKDXYAm9ekKM66wuVrD4SPaRo/6MzR7q68zxarTpFMv
+	 IUTqgCBu6WlL5CNQi3ltoWFcYNoN8Fedgmxa6uZL4xZ6oytBsBsBCe50BCkC9z7K/jQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888952;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ngi7yMVUNTOQJXVJNAOlLGPegoXTJxuvoKPC5WbN0T0=;
+	b=2TNdrgHH7vJja6xHLQO6qAC0ay/zD1lhLJvEajX0IBiuvel7GHhUyhs77eakxYcXEXHo
+	 2hOBbfMvsQRyK63GsIaAzcpoqTgbFByYMNbVP1EvPisTyJf5l7yMQxanS3V/zKs3nszjj
+	 cOzVELRIHo6ROF/dxh23N6aTW52kk+lrESgIdkIGVdzFhzc0pdDVmd8UyE00pazd7YLvv
+	 2JJnLKPZULJViSMrbc/32kcaxaNm2nU90HKcU4JsFmPr1Do9XP/DKIz0ANrJRU9OPvCKP
+	 OG9OUdYglChFfiwB/1055U2BX3N8snSi9Zp2toE+3Y1jfLbxkwC29zSqUyBWRjrRVoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKbWE4C5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBB3606A31A;
-	Mon, 21 Dec 2026 21:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FBB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redaril.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redaril.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E9606A31A;
+	Mon, 21 Dec 2026 21:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=mLnSXfwc
-ARC-Seal: i=1; a=rsa-sha256; t=1797888834; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HdpGuTU+QpB9/b5T/AvNlwUsVfWPoZVSuh1KrcAKczCni3tmXLHBeCYq0Dz9OrY4yWoiyTWzV9KHSTn/ZuYI6CuUFh1lY6Uqd8wYAnCrG8YiPSYoLN+a6ezzKrBfTKHSn1n8dhlvkctflDkgGfHJynOYw3FcY9N/6tRJpnxeUpE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797888834; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Rg9Se6Y3lkHleBgRA75nhaumjB8lsUKHzYzLqka2GXs=; 
-	b=e8TMtbj7aDbGm42QcNVxgFCPqMgI4277M/gDR4phM8BQzZuoW0jvmqsU2lsNM2gOIWCsa9Dp3vcMFjZgB/737eRXp7DPoUUIUMITwvxNL2Dczgz8HGx4QaUjx8VM13Z8EAKDz3TKQWotcvxFzGdGjZi7bWWhR90cmH1jd2AOU1U=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=redaril.me;
-	spf=pass  smtp.mailfrom=fabio@redaril.me;
-	dmarc=pass header.from=<fabio@redaril.me>
-DKIM-Signature: a=rsa-sha256; b=mLnSXfwcMgJw6Rmy2ZexPH9ysUbCZG362E5CsKMdaD75br4VY0GB4bx4lUNANkTnAMvDzWRYnn2BkYP7joA9Y4kxK6JTa816ST28DJyfUTWqGstA5w7gjKLQ881A5JfvDjfHTB7IK+nH0Xac7hjDXhde8fg7kCOcbIkpgq+p7mo=; c=relaxed/relaxed; s=zmail; d=redaril.me; v=1; bh=Rg9Se6Y3lkHleBgRA75nhaumjB8lsUKHzYzLqka2GXs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797888831481140.87411709804996;
-	Mon, 21 Dec 2026 22:33:51 +0100 (CET)
-Message-ID: <25dcfe58-fca1-45aa-a304-197ae58b923d@redaril.me>
-Date: Mon, 21 Dec 2026 22:33:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKbWE4C5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E971F000DA;
+	Mon, 21 Dec 2026 21:35:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797888951;
+	bh=Ngi7yMVUNTOQJXVJNAOlLGPegoXTJxuvoKPC5WbN0T0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=FKbWE4C5ppedBetCw2msgCIzLa4FZ7u01+iYARntENHwkzpd9AzQFqAYKLt26NszP
+	 vwCDzn46w2DyeA5Weh+rzeQ7YKZyEAdI4SqGfs+RPu4g9rv2PgsKE4pLfK5YgpOhmV
+	 txYlc7o1VjWjYUvT3Kr+iwFOn0u+LZ6MXNvtiGTzRxNmYwROt5q0opl9K/7joXeBpP
+	 ieSMntydXyXi0XhHoovxi/KLeElwPAcaI3YBWOkVm4AqcpPIum1G0yl0TlDAD+qGjB
+	 uM8bcLXXwZTYBuDZbDUsVbr2k98JpP6o532I15EOPASiJXbolHj9AOQcn8zL7uzPJ/
+	 VOOSJKcOxS19Q==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,40 +49,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 13/18] iio: adc: s2mpg10-meter: add chip info structure
-To: Jonathan Cameron <jic23@kernel.org>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>,
- Juan Yescas <jyescas@google.com>,
- Vincent Guittot <vincent.guittot@linaro.org>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Fabio Forni <development@redaril.me>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-13-662d53412758@linaro.org>
- <20261220201758.2560acb6@jic23-hlaptop>
-Content-Language: en-US
-From: Fabio <fabio@redaril.me>
-In-Reply-To: <20261220201758.2560acb6@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
+ after kexec
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, kernel-team@meta.com, 
+ Breno Leitao <leitao@debian.org>, sashiko-bot@kernel.org
+In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+References: <cover.1797802756.git.chris@chrisdown.name>
+ <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+Date: Mon, 21 Dec 2026 16:35:44 -0500
+Message-Id: <179788894483.2551658.8542818051030492489.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=516; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=2sN0fpY6pu68HIy3HIQKHRDYOJwNkdiUFEhSuxcUUXQ=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZuynt+KEwJdmEIj+uX5KAdKeIM7waV0hCAmd
+ F7mpz9FGUKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbsgAKCRC7dyhM23N6
+ 3mmREADDOjUFEnyCGoHVPugbaD7+MhKNifei6UDl8TtlA5EM5t/b3/kjkjgNUGEYOfzesxu9JnX
+ lpXP1k2vKWzjheIerkX6YeHpV8jI/8xQ74GEDZAaXbKlxJRTBvVZ7nM4X7LHVQeH8CAW7LwCrw8
+ Ej5CgD3tVoMZUt9J15HoiXtY3a0CG8JY5hUznVW5aq8kW4gY7Nx+zoFWmy4qN25G8f57jtNq8iq
+ gv7XH8+QwEwzHl4m7kXMTlLhl+lzlGiN2HTK0Y98PzFVJcDVXr/D4LwofSkGttAe/Jd+xqs3sBf
+ frvh624WHAbyEqrEi7hAVuVFdb9wSjCYMcgJL7MC7vvZHkPS9B69GFohm2lCrOiZTl6nzSlFF5H
+ aN2gki8qkQmp83fbWz5yLLZpYQKhIswmc09PegkKz5/MGZO0/N1S7p75+Ql5P/ajRLGjxcPYt7t
+ d8tQxwSreEx9YNDwAWIq6/nuefPo1GSjgzYMXcmNZDnFvhZV9JKGGQGE0SDDGwVmqW45aWxRpFB
+ tKxcDzHU/yuc9to1fR6yWn9w1pn2rKrtAcz1VvkDsiXGZPopprpRnly1FYhyWJw0KyJhhY6B8sW
+ /HEQVCG5YhzxREW495Uv3/AtFVpwUOze+4Y8tQGVVXgfF8O4Bb3W+2MTK015JRNnNI3UhjH9ygo
+ eo5G9w313J2r1gg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On 20/12/26 21:17, Jonathan Cameron wrote:
-
-> https://lore.kernel.org/all/20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me/
-> should proved helpful once it lands.
+On Sun, 20 Dec 2026 13:41:16 -0800, Chris Down <chris@chrisdown.name> wrote:
+> After a KHO kexec, the new kernel keeps the page holding the previous
+> kernel's kexec metadata reserved for as long as it runs. It only needs
+> the page once, since kho_in_kexec_metadata() copies the previous release
+> and the kexec count out of it at boot, and nothing reads it again.
 > 
-> +CC Fabio.
+> Free it with kho_restore_free() once copying is complete.
 > 
+> [...]
 
-Thanks for mentioning me. I submitted v3, let's see how it goes.
-https://lore.kernel.org/all/20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me/
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+
+-- 
+Pasha
 
