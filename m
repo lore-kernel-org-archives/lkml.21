@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873711;
-	b=4x0Zv6DN/T6LOryTLDx+iNRBWPyB4XNYiPG+2l54D0I3ivGDjsyLN/1FHYGPUxT1Rehz
-	 w5e5nmPnwDJetfcP/4nzj/pwxGh78LbpnwjMsHNfs9ZyaIeofX362ZPMM5AG/TpXAIdN/
-	 UAJ0AXYdu6eDJbg+Vql7ZSXRjNSseVv60v7XJ9hro79D76gbGiSso3XZXMfQUdcYco8Wl
-	 ZkqMuwc8HzZDTkFpWGk/bDZT0bkrrY5++BpLqN86amRamN2HqWJiTP/gpy187lLUySmFO
-	 nWrMdpobzCz/AErWR7z5RnVtMzbTf7NCxwAWIABWh9/5Pmh1iHIzdAGU2wgkhAsr3Ig==
+	t=1797873714;
+	b=uyLdj1ZzWUYfjFk23+OBjmcwC6DqZ+3P0tAu7S/2xD3xUfiuLW8+tJtoUJvj2cnF+ZVa
+	 O00Kh5r0wdO092t18F1teoiBiyVb2QHxfqcD7FJrRhQDxueFxyPwa9pGjka++peozFbXk
+	 7HlptLInQHkwRMOqf3cT9bBodcK94gk908pjspiXTWmaNvUN4fYoHcRa+saECOV1dj73t
+	 mgm7hZV98Y/Xg9h8s+MMhprupLCywA+CRhuAbdZ7FS5Smqt+j+2sbEsukDgfp7iG/h0ow
+	 aPRfgFP6AHpBcIqFs6fQi0wXyiuCH5eSdpaiwf9oS2HNGIe7fIKfuTfALElONyzfHDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
-	b=F5RBdyH7fHMVpZ4lP8t0R+cU5tlVWi7jWmynGV6KhfZH561hkosGuQRwNXUo2BpHsZM1
-	 xa88Ek78sE3yBgdYp0ry1q6L7zL8riWZNMImtSMGu81Yaeje8nan4PlQiTPc7SPASAdfK
-	 VQNoSTOhL08KD42ku5LQtXUqaqjyQ7sgzeihU416COgGqEMmpu9Vt7Y6q4CrLlYq52f7N
-	 F0gf6GfsiOsgOybedw3G0gsBfc8K87ZEAqozoSBWDwl1VM1FdiTFxGhcUjFD42v/TioJd
-	 fKtNEK/Tvx4EN4DlRGPCgZ32/LYNz2yxdq19aaZTJjg1tKWAZ+tGqIYiGRlt9mDeRvA==
+	bh=Y/c8ZXL5/8bnlrfz7wuMBtGMkkB+cZ9DiesLSKrsUT8=;
+	b=msooWzrT4iyckwTBWmlop8D5vu1RlD1jirJQFQkzqhj1iuBUEcdVvDPTCQoGc3ENzXi6
+	 qi17eHgGTH1VwzCDrDm0aAUwnZSTWL0UaxCaqMZwbp+8/KQuH8dXQhNyCbtyU/TlnaWVM
+	 gqHYSGLIRYIzQasIw3E2LSJ9PMX55x84/oZklUf2YCq20RufMq1gvVY56Plc8KAe5yqA8
+	 U7vJZMeikYMegiWTYlLKr+0UZZjzOgIDk9+NQX5xM/PiYM0kfGjw4caRf675SQFM88Uqs
+	 QAmhWbCVUpSyfEMBlQICb+I9B7Q7IebyQ1HRHeX0pu4EpnU4NCJAQYkk/pAL4qhtr8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzvmnxzS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE0A606F3AB;
-	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BE3607EB29;
+	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E231F000DB;
-	Mon, 21 Dec 2026 17:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzvmnxzS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F99F1F000D9;
+	Mon, 21 Dec 2026 17:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873711;
-	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
+	s=k20260515; t=1797873714;
+	bh=Y/c8ZXL5/8bnlrfz7wuMBtGMkkB+cZ9DiesLSKrsUT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SoKDYoiKqEkRXUtqA7VmmVMaTfkB94TXnzLMwgScbvCooWS6LeaQa6chPVs++LR3g
-	 A80Jzi2ic8U6OfJkNN0OLsJjFFetHchiIxTIArJCTkgFjcHZsd2bL8af6GVaN7I4qJ
-	 CaynFd2uDGgdYLXGbOdJzFUVtZP5je2HYAokBR+uCVrJ+8W0Nt1zYQaF7jOwql0EYm
-	 6OnCKhsz2cgCKbQlNqgxEyDXpxR/UKaSJUYZsrTViHpp2txlERZ68nwVrMwk6LHXJF
-	 1Ya35bGWN4THXLp2hZZ8ava8sXk96QiJhWUm0qWEiHUUQnsc/FlLWNedspfZSLvX3Z
-	 yDAW7Ic2QVvBw==
+	b=fzvmnxzS27HB6hI6coRJUGkYBSdOzL01yZQuqn5glxvTgL14apNbDxQJQhfHbXlKf
+	 bum2tSbcfE85gPTdbWs++XaCn/DfyUMg+w00n7TaED+gOJ4956KCFlA5zlTrpuhAI9
+	 UoUt77kwjXBvsp31Rn74MSqlHDJt61CprxtSMvxbJJYkQ/plSjt6pMajQgfkPrY1da
+	 FL5fbS5bimNqNoem7fCixdRWJT4UfQbVuSgo+SMnJQaQaRaqc4VF4zFgACuAaQKtF9
+	 66VDjaUVDWY9HgfDMyBmVt3r2KPpcnoJ0qchk3wRqFIauVmAomScadRY4QVgK97VRW
+	 DNipD8iEFHEGg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Niklas Cassel <cassel@kernel.org>,
+	syzbot+891c7b195b408052e519@syzkaller.appspotmail.com,
+	Damien Le Moal <dlemoal@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	damien.lemoal@opensource.wdc.com,
+	linux-ide@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5616: Move mclk acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:53:14 -0500
-Message-ID: <20261221171316.1184659-279-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ata: ata_generic: Do not bind to devices that are not IDE controllers
+Date: Mon, 21 Dec 2026 11:53:16 -0500
+Message-ID: <20261221171316.1184659-281-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,333 +71,448 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit b5c9df40ca561ac61df68834c667400640a24f75 ]
+[ Upstream commit 29b8602629661391a7586503b71628faade45e30 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clock with devm_clk_get_optional(component->dev, ...) in the
-component probe therefore leaks a clk reference on every card
-bind/unbind cycle.
+syzbot force-bound ata_generic to 0000:00:03.0 on a QEMU arm64 virt
+machine. That device is a virtio-blk-pci device holding the root file
+system, and it reports PCI class 0x010000, i.e. PCI_CLASS_STORAGE_SCSI.
 
-Move the devm_clk_get_optional() to rt5616_i2c_probe() so the clk
-reference is tied to the physical device lifetime.
+QEMU gives the virtio-blk-pci device a legacy virtio I/O BAR0 and a 4 KiB
+MSI-X BAR1, so both resources are non-empty, the port is not discarded,
+and the device control register ends up in the middle of the MSI-X table.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-11-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+The emulated device rejects the byte write, and arm64 reports the
+resulting bus error as a fatal synchronous external abort:
+
+  Internal error: synchronous external abort: 0000000096000050 [#1]  SMP
+  pc : ata_sff_freeze+0x7c/0x90 drivers/ata/libata-sff.c:1606
+  Call trace:
+   ata_sff_freeze+0x7c/0x90
+   ata_eh_freeze_port+0x34/0x5c
+   ata_host_start+0x13c/0x228
+   ata_pci_sff_activate_host+0x50/0x340
+   ata_pci_init_one+0x19c/0x1d8
+   ata_pci_bmdma_init_one+0x14/0x20
+   ata_generic_init_one+0xc4/0x1ac
+   local_pci_probe+0x40/0xa8
+   pci_device_probe+0xd8/0x288
+   really_probe+0xbc/0x2bc
+   device_driver_attach+0x48/0xb4
+   bind_store+0x7c/0xd8
+
+Refuse devices which neither report the IDE class nor appear in our ID
+table. Table entries keep binding as before, because some of the listed
+controllers cannot be assumed to report the IDE class. A controller which
+needs ata_generic but does not report the IDE class should get an ID table
+entry, which is what the table is for.
+
+Binding a driver to unrelated hardware requires root and is what
+driver_override is meant to do, so this does not fix a privilege boundary.
+
+This change only stops ata_generic from binding to a PCI device which it
+has no reason to believe to be an IDE controller.
+
+Reported-by: syzbot+891c7b195b408052e519@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/linux-ide/6a82bc54.10853dc7.22f513.001b.GAE@google.com/
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20260818094205.2672967-2-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b5c9df40ca56` to the checked-out v7.3.6 tree.** Each time an
-ASoC card binds while its RT5616 codec stays attached, the current
-driver acquires another managed clock handle. Card unbind leaves that
-handle on the I²C device’s resource list. The patch moves acquisition to
-the callback that owns the resource, applies without modification, and
-passed a driver-object build and a targeted callback test. RT5616
-hardware testing remains unverified.
+The checkout is Linux 7.3.6. The fatal `ata_generic` misbind is present
+here, and the upstream fix applies to this file as-is.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ASoC: codecs: rt5616`. Action `Move`. The
-  stated intent is to acquire the optional master clock once per I²C
-  driver binding.
-- **1.2 Record:** The three trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Link:` to the submission below, and `Signed-
-  off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. [Original submission](https://patch.msgid.link/2026092306130
-  5.4041197-11-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author describes a clock reference retained across
-  card unbind because `component->dev` is the codec’s I²C device. The
-  message identifies repeated binding as the trigger and gives no
-  affected version, crash trace, or observed audio failure.
-- **1.4 Record:** The subject describes a code move, but the body
-  explicitly identifies a resource leak. The local allocation and
-  teardown paths confirm it.
+**Step 1.1**
+Record: [ata] [Do not bind] Stop `ata_generic` from probing a PCI device
+that is neither an IDE-class device nor one of its own ID-table entries.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags present:
+- Reported-by: syzbot+891c7b195b408052e519@syzkaller.appspotmail.com
+- Closes: https://lore.kernel.org/linux-
+  ide/6a82bc54.10853dc7.22f513.001b.GAE@google.com/
+- Reviewed-by: Damien Le Moal <dlemoal@kernel.org> (LIBATA maintainer)
+- Link:
+  https://lore.kernel.org/r/20260818094205.2672967-2-cassel@kernel.org
+- Signed-off-by: Niklas Cassel <cassel@kernel.org> (LIBATA maintainer)
+- No Fixes: tag and no Cc: stable tag (expected for this review; not
+  treated as a negative signal)
 
-- **2.1 Record:** One file, `sound/soc/codecs/rt5616.c`, with five
-  insertions and five deletions across two probe callbacks. This is a
-  single-driver change.
-- **2.2 Record:** The first hunk removes the clock lookup and error
-  return from `rt5616_probe()`, which still stores the component
-  pointer. The second inserts the lookup and the same error check in
-  `rt5616_i2c_probe()`, after private data is installed and before
-  regmap setup or hardware access. [Component probe](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1221) · [I²C probe](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1336)
-- **2.3 Record:** This is a resource-lifetime bug. With a supplied
-  clock, each successful lookup allocates a clock consumer, takes a
-  clock-core reference, and registers a managed release. A later bind
-  overwrites `rt5616->mclk` while the earlier acquisition remains on the
-  device’s list. With the real managed-clock helper, even an absent
-  optional clock can leave a devres record containing `NULL`. [Clock
-  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
-  lookup and release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22)
-- **2.4 Record:** The lookup uses the same device and clock name. Its
-  meaningful behavior change is timing: a provider error, including
-  `-EPROBE_DEFER`, now exits I²C probe before component registration. An
-  absent optional clock still succeeds. Clock enable and disable remain
-  in the bias callback. [Optional-clock semantics](/home/sasha/linux-
-  cve/include/linux/clk.h:1251) · [Bias handling](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1178)
+The syzbot report is the only reporter. Upstream commit is
+`29b8602629661391a7586503b71628faade45e30` (not in this tree).
 
-### Phase 3 — Git history
+**Step 1.3**
+Record: syzbot set `driver_override` and wrote the device into
+`ata_generic`'s `bind` attribute, attaching the driver to QEMU virtio-
+blk-pci `0000:00:03.0` (class `0x010000`, `PCI_CLASS_STORAGE_SCSI`),
+which held the root filesystem. Probe mapped BAR0/BAR1 as ATA command
+and control blocks. The control-register write landed in the device's
+MSI-X BAR. QEMU rejected the byte write, and arm64 turned that into a
+fatal synchronous external abort in `ata_sff_freeze`. The author states
+that binding unrelated hardware this way requires root and does not
+cross a privilege boundary. The fix only refuses devices the driver has
+no reason to treat as IDE controllers. Listed ID-table devices still
+bind, including ones that do not report the IDE class.
 
-- **3.1 Record:** `76d3204eaa93` introduced managed MCLK acquisition in
-  the codec probe, first released in v4.6. `01f8902fe451` carried it
-  into the component probe. Blame attributes the current optional-get
-  lines to `f76de61ad1eb`, first released in v6.9. That change preserved
-  the original lifetime mismatch. Both clock changes are ancestors of
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target to follow. Blame, the
-  introducing diffs, and release ancestry establish provenance
-  independently.
-- **3.3 Record:** Recent local driver history includes `83a32d22b509`,
-  which propagates a resume cache-sync error, and `910714d4e79b`, which
-  changes I²C ID initializers. Neither changes clock ownership. The
-  submission belongs to a series of codec fixes.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `4c51a83a4fe8` on machine-driver MCLK management, and
-  upstream history includes the corresponding RT5640 fix `e68e66353b8e`.
-  `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown and
-  Liam Girdwood for ASoC. [Realtek maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:22991) · [ASoC maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate uses an existing private field, helper,
-  and I²C callback. The neighboring series patches modify other codecs.
-  The RT5616 change builds on this checkout independently.
+**Step 1.4**
+Record: This is an explicit bug fix, not a disguised cleanup. The
+subject and body describe a reproduced fatal abort and the probe
+rejection that stops it.
 
-### Phase 4 — Mailing lists
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched v2 patch 10/21 by patch ID. It found
-  v1 on September 21 and v2 on September 23, 2026. The v1 RT5616 diff
-  has the same patch ID as the commit. The cover letter credits Cezary
-  Rojewski with requesting the subject-prefix change. Mark Brown
-  confirmed upstream application. I found no RT5616-specific objection,
-  stable nomination, or newer revision in the retrieved discussion. [v1
-  patch](https://patch.msgid.link/20260921104640.1941554-11-
-  chancel.liu@oss.nxp.com) · [v2 cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Brown,
-  Girdwood, Chiou, Rojewski, `linux-sound`, and `linux-kernel`. Rojewski
-  reviewed neighboring codec patches. I found no individual review tag
-  for RT5616. [Submission](https://patch.msgid.link/20260923061305.40411
-  97-11-chancel.liu@oss.nxp.com)
-- **4.3 Record:** The author explicitly says the series came from code
-  inspection after observing the pattern during repeated WM8962 card
-  binding. The author did not hardware-test the individual codecs. I
-  found no RT5616-specific user report, affected-user count, or measured
-  memory loss. [Testing account in cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
-- **4.4 Record:** The 21-patch series addresses resources retained
-  across card unbind in several codecs. RT5616 needs no shared
-  infrastructure or sibling fix. [Series](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
-- **4.5 Record:** Stable-list searches produced no matching discussion
-  in the retrieved subjects. Direct archive access and narrower queries
-  returned HTTP errors, so a separate stable discussion remains
-  unverified. This carries no weight in the verdict.
+**Step 2.1**
+Record: One file, `drivers/ata/ata_generic.c`, +16/−0. Functions
+touched: a forward declaration of `ata_generic[]`, and a new guard at
+the start of `ata_generic_init_one()`. Single-file surgical fix.
 
-### Phase 5 — Code semantics
+**Step 2.2**
+Record: Before, `ata_generic_init_one()` trusted the `pci_device_id` the
+PCI core passed in. A `driver_override` or `new_id` match supplies a
+synthetic ID with `driver_data == 0`, so the later `ATA_GEN_CLASS_MATCH`
+/ `ATA_GEN_INTEL_IDER` checks do not reject it, and the function
+continues into `ata_pci_bmdma_init_one()`. After, if `pci_match_id()`
+does not find the device in the static table and `(dev->class >> 8) !=
+PCI_CLASS_STORAGE_IDE` (`0x0101`), probe returns `-ENODEV` before any
+BAR mapping or register write. Normal ID-table and IDE-class matches are
+unchanged, because `pci_match_id()` hits the static table (specific IDs,
+the Intel IDE-R entry, or the final `PCI_DEVICE_CLASS` IDE catch-all).
 
-- **5.1 Record:** The two modified functions are `rt5616_probe()` and
-  `rt5616_i2c_probe()`. Both already exist locally.
-- **5.2 Record:** `snd_soc_bind_card()` probes link components through
-  `soc_probe_link_components()` → `soc_probe_component()` →
-  `snd_soc_component_probe()`, which dispatches to `rt5616_probe()`. The
-  I²C core separately dispatches to `rt5616_i2c_probe()` through the I²C
-  driver’s `.probe`. [ASoC dispatch](/home/sasha/linux-
-  cve/sound/soc/soc-core.c:1582) · [Component
-  callback](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [I²C
-  dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:592)
-- **5.3 Record:** RT5616 registers its component using `&i2c->dev`, and
-  `snd_soc_component_alloc()` stores that device in `component->dev`.
-  Card teardown clears `component->card`. RT5616 provides no component
-  `.remove` callback to put the clock. The I²C core releases the
-  client’s managed resources on driver removal or failed probe.
-  [Registration](/home/sasha/linux-cve/sound/soc/codecs/rt5616.c:1383) ·
-  [Device assignment](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:32) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
-  core.c:1425) · [I²C cleanup](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:598)
-- **5.4 Record:** The RK3036 Kylin board describes a `simple-audio-card`
-  linked to an RT5616 with a named `mclk`. Its machine driver registers
-  the card on a separate platform device. Driver bind and unbind are
-  reachable through owner-writable sysfs attributes, so an
-  administrative machine-driver rebind can exercise the path while the
-  codec stays attached. [Board wiring](/home/sasha/linux-
-  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [Machine
-  driver](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732) ·
-  [Bind permissions](/home/sasha/linux-cve/drivers/base/bus.c:251)
-- **5.5 Record:** Local `rt5640_probe()` has the same component-device
-  clock lookup. Its separate upstream fix confirms that the series
-  handled the two drivers independently. [RT5640
-  lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2671)
+**Step 2.3**
+Record: Logic / correctness fix on the probe path. Category: fatal MMIO
+write to a non-ATA device during probe (synchronous external abort).
+`pci_match_id()` is used on purpose: it ignores dynamic IDs, which is
+what the comment in `drivers/pci/pci-driver.c` documents, and that is
+the behavior this guard wants.
 
-### Phase 6 — Local applicability
+**Step 2.4**
+Record: The guard is obviously correct against the ID table and
+`pci_match_device()` in this tree. It does not take locks, does not
+change the success path for table matches, and returns the same
+`-ENODEV` the function already uses for devices it declines. Regression
+surface: a root user who `new_id`s or `driver_override`s a controller
+that is not in the table and does not report the IDE class will now get
+`-ENODEV` instead of a probe. That is the fix. Real IDE-class devices
+and every static table entry still bind under the existing checks.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`; the Makefile independently reports 7.3.6. The affected
-  lookup is present at line 1226. [Local version](/home/sasha/linux-
-  cve/Makefile:2) · [Local lookup](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1226)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The second
-  hunk had an 11-line offset and required no edit. I applied the exact
-  diff to a temporary copy and built `sound/soc/codecs/rt5616.o` with
-  RT5616, ASoC, I²C, and the common clock framework enabled.
-- **6.3 Record:** Comparison with the candidate’s parent showed local
-  differences in resume handling and DAI format declarations. Neither
-  changes either probe’s clock handling. Path-limited history and the
-  current code show no equivalent repair.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1**
+Record: `ata_generic_init_one()` has been the probe hook since
+`669a5db411d85` (Jeff Garzik, 2006). The class-match gate is from
+`1529c69adce1e` (2010). `is_intel_ider()` is from `60039a5295b3d` (Alan
+Cox, 2010). The current `return ata_pci_bmdma_init_one(..., (void
+*)id->driver_data, 0)` is from `4f3075f629077` (Gary Guo, 2026-07-28),
+which is in this tree. The missing rejection of non-IDE, non-table
+devices has been the behavior of this probe for as long as
+`driver_override` could force a match.
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  patch changes only the Realtek RT5616 ASoC codec driver, behind
-  `CONFIG_SND_SOC_RT5616`, which depends on I²C.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1854)
-- **7.2 Record:** The local codec subsystem is active. Its last 20
-  commits include clock, power, and unbind fixes across several drivers.
-  The RT5616 acquisition itself is long-standing, as established by
-  blame and release ancestry.
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The bug is the absence of a
+class/table check, not a single later commit.
 
-### Phase 8 — Impact and risk
+**Step 3.3**
+Record: Recent history of this file in this tree ends at `4f3075f629077`
+("Don't store pci_device_id"), then `9986ce65bebb9` (constify the ID
+table). Upstream `ata_generic.c` log shows `29b860262966` as the newest
+commit on that file, with no follow-up. The submitted patch was a single
+`[PATCH]`, applied as `[1/1]`. Message-id `...-1-cassel@kernel.org` does
+not exist (404). Standalone, not a series that needs another patch
+first.
 
-- **8.1 Record:** Affected users are owners of RT5616-equipped systems
-  whose sound card rebinds while the codec driver remains attached. The
-  Kylin and NanoPC T6 device trees both describe the relevant hardware
-  and clock. [Kylin](/home/sasha/linux-
-  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [NanoPC
-  T6](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtsi:561)
-- **8.2 Record:** Each fresh component probe can add another
-  acquisition. Ordinary audio playback does not call that probe. The
-  verified manual trigger requires write access to the driver’s bind
-  controls. Deployment frequency and an unprivileged trigger remain
-  unverified.
-- **8.3 Record:** **MEDIUM severity.** Retained resources grow with
-  successive binds and are reclaimed at codec-driver detach. The code
-  establishes the leak; the available evidence establishes no crash,
-  data loss, or playback failure.
-- **8.4 Record:** **Moderate, targeted benefit and low regression
-  risk.** The fix stops cumulative retention using the same device,
-  clock name, and error handling. Earlier provider lookup is the
-  material change. A userspace harness exercised the patched probe
-  bodies with mocked hardware and provider calls. Present, absent,
-  deferred, and hard-error cases passed. The successful cases made one
-  lookup across three component probes and released the managed state at
-  simulated device teardown.
+**Step 3.4**
+Record: Niklas Cassel is a LIBATA maintainer (`MAINTAINERS`). Recent
+commits in `drivers/ata/` from him in this tree are real libata fixes
+(NO_FUA quirk shadowing, SFF IRQ/PIO race, probe error-path cleanup).
+Damien Le Moal, the other LIBATA maintainer, reviewed this patch.
 
-### Phase 9 — Synthesis
+**Step 3.5**
+Record: No prerequisite commit. `pci_match_id()` is exported in this
+tree. The static `ata_generic[]` table, the `PCI_CLASS_STORAGE_IDE`
+catch-all, and `ata_generic_init_one()` all exist in the form the patch
+edits. `git hash-object drivers/ata/ata_generic.c` is
+`18ea740ca582938a257615720d813683245eb0b7`, the same blob the committed
+diff indexes as `18ea740ca5829`.
 
-- **9.1 Record:** Evidence for backporting includes a demonstrable
-  lifetime mismatch, real board wiring, a clean standalone application,
-  and passing build and callback checks. The limitations are the driver-
-  specific rebind trigger, earlier error timing, and lack of RT5616
-  hardware testing. Field frequency and measured impact remain unknown.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+## Phase 4: Mailing list and external research
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Device ownership and release
-order verified. Patched driver compiled and callback tests passed.
-Hardware coverage remains unverified. |
-| Fixes a real bug | PASS | A card rebind acquires a new handle while
-the previous acquisition remains attached to the I²C device. |
-| Important issue | PASS | Repeatable cumulative kernel resource
-retention on supported hardware. |
-| Small and contained | PASS | Five lines moved within one driver. |
-| No new feature or API | PASS | Existing clock helper, field,
-callbacks, and clock name. |
-| Applies to this tree | PASS | Exact diff passed the applicability
-check and compiled against v7.3.6. |
+**Step 4.1**
+Record: Thread saved with `b4 mbox` for
+`20260818094205.2672967-2-cassel@kernel.org` (7 messages). Lore HTML
+itself is behind Anubis and was not fetched directly. One revision only;
+the committed diff matches the submitted diff (16 lines). Damien Le
+Moal: "Looks sensible to me" and Reviewed-by. He preferred the
+class/table check over a suggested alternative that rejected non-I/O
+BARs in `ata_resources_present()`. Niklas noted that a syzbot
+`driver_override` of a completely unrelated device is a blunt test, and
+that the patch is small enough to take so those reports stop. No NAK. No
+reviewer asked for Cc: stable. Applied to libata `for-7.4` on
+2026-08-31.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-leak fix.
-- **9.4 Record:** The verified leak and low-risk, independently
-  applicable fix justify backporting to this checkout.
+An automated review mentioned a pre-existing use-after-free if the
+`pci_device_id` pointer were stored and later freed by `remove_id`. That
+does not apply to the committed patch or to this tree: `4f3075f629077`
+already stores `id->driver_data`, not the ID pointer.
 
-### Verification
+**Step 4.2**
+Record: Author and reviewer are the two LIBATA maintainers. The patch
+went to linux-ide and was applied by Niklas Cassel.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked project-memory discovery; the matching project has no
-`memory/` directory. Read the upstream commit with `git show` and
-matched its subject, full message, and trailers to the submission. |
-| 2 | Inspected both diff hunks, blob IDs, diffstat, and whitespace
-check. Read the clock getter, managed cleanup, optional-clock semantics,
-and bias callback. |
-| 3 | Ran line-limited blame on both probes, inspected the three
-historical diffs, checked release and `HEAD` ancestry, and searched
-path-limited file and author histories. Cross-checked contributor roles
-against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved v2 thread,
-checked the v1 patch ID, and searched stable-list results. Direct web
-fetches failed, some lore requests returned 503, and an initial
-uninitialized `b4` library query was rerun successfully. The core
-submission, cover letter, and maintainer reply were recovered. |
-| 5 | Semcode was unavailable. Traced the callbacks and registration,
-allocation, teardown, and sysfs paths in local source. Checked the
-sibling codec and board descriptions. |
-| 6 | Checked `HEAD`, Makefile version, recent driver history,
-candidate-parent differences, and exact patch application. Built the
-patched object in a temporary tree and verified that it references
-`devm_clk_get_optional`. The checkout has no tracked changes. |
-| 7 | Checked driver Kconfig and Makefile selection, subsystem
-ownership, and the 20 most recent local codec changes. |
-| 8 | Checked board clock declarations, bind permissions, reference
-acquisition and release, and probe error handling. Ran all four
-callback-harness cases. No RT5616 device was available for a hardware
-run. |
-| 9 | Compared the verified scope, behavior, applicability, and test
-coverage with the checked-out stable rules. The decision does not depend
-on selection markers, an inferred crash, or a presumed user report. |
+**Step 4.3**
+Record: syzbot bug "Internal error in ata_sff_freeze", extid
+`891c7b195b408052e519`. Status: reported with a C reproducer on
+2026-08-17. Label `prio:high`. Subsystem: ide. Fix commit recorded by
+syzbot: `29b860262966`. Stack ends in `bind_store`. First crash ~105
+days before the dashboard fetch, last ~92 days (stopped after the fix).
+No human bugzilla reporter.
+
+**Step 4.4**
+Record: Not a multi-patch series. The BAR-type idea was discussion only
+and was not applied. This patch stands alone.
+
+**Step 4.5**
+Record: No stable-list discussion retrieved. The thread does not
+nominate or reject stable backport.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: Modified function: `ata_generic_init_one()`. Added declaration
+of the existing `ata_generic` ID table.
+
+**Step 5.2**
+Record: Only caller is the PCI driver probe. Chain in this tree:
+`bind_store()` (`drivers/base/bus.c`, mode `0200`) →
+`device_driver_attach()` → `pci_device_probe()` → `__pci_device_probe()`
+→ `pci_match_device()` → `pci_call_probe()` → `local_pci_probe()` →
+`pci_drv->probe()`, which is `ata_generic_init_one()`. `driver_override`
+is `DEVICE_ATTR_RW` on the PCI device. Both writes are root-owned sysfs.
+Normal PCI enumeration also calls this probe, but only after
+`pci_match_device()` hits the static table or a dynamic ID.
+
+**Step 5.3**
+Record: On the buggy path the function calls `ata_pci_bmdma_init_one()`
+→ `ata_pci_init_one()` → `ata_host_start()` → `ata_eh_freeze_port()` →
+`ata_sff_freeze()` → `ata_sff_set_devctl()` → `iowrite8()` at
+`ap->ioaddr.ctl_addr`. That address is set in `ata_pci_sff_init_host()`
+to `iomap[BAR1] | ATA_PCI_CTL_OFS` with `ATA_PCI_CTL_OFS = 2`.
+`ata_resources_present()` only checks that BAR0 and BAR1 are non-empty,
+which is true for the virtio legacy I/O BAR plus 4 KiB MSI-X BAR
+described in the report. The byte write therefore hits that MSI-X BAR.
+
+**Step 5.4**
+Record: Reachable from root sysfs (`driver_override` + `bind`), which is
+what syzbot did. Not reachable from an unprivileged syscall. Not on the
+normal boot path for a virtio-blk root disk, because that device does
+not match the ID table. `CONFIG_ATA_GENERIC` is tristate, "If unsure,
+say N", and depends on `PCI && ATA_BMDMA`.
+
+**Step 5.5**
+Record: The same "non-empty BARs are treated as an ATA taskfile" pattern
+lives in the shared helper `ata_pci_sff_init_host()`, used by other SFF
+PCI drivers. This patch only guards `ata_generic`, which is the driver
+whose table contains a class catch-all and which syzbot bound. No
+sibling change is required for this fix to work.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `drivers/ata/ata_generic.c` has the unfixed
+`ata_generic_init_one()`: no `pci_match_id()` guard. `git merge-base
+--is-ancestor 29b8602629661391a7586503b71628faade45e30 HEAD` exits 1.
+The crash functions (`ata_sff_freeze`, `ata_eh_freeze_port`,
+`ata_host_start`, `ata_pci_bmdma_init_one`, `bind_store`,
+`pci_match_id`) are all present. `dev->class` is the 24-bit class code,
+so `class >> 8` is the base/subclass comparison the patch uses. The
+vulnerable code predates 7.3 by many releases.
+
+**Step 6.2**
+Record: Clean apply. The committed diff's preimage blob is the file in
+this checkout. No context drift.
+
+**Step 6.3**
+Record: `git log --grep="not IDE" -- drivers/ata/ata_generic.c` is
+empty. No other fix for this misbind is in this tree.
+
+## Phase 7: Subsystem context
+
+**Step 7.1**
+Record: libata / parallel ATA, `drivers/ata/ata_generic.c`. Criticality:
+PERIPHERAL. It claims a short list of old PCI IDE controllers, and only
+claims every IDE-class device when `all_generic_ide` is set. The
+failure, when triggered, is a kernel oops in the ATA helper path and can
+touch another PCI device's BAR (in the report, the root virtio-blk
+device).
+
+**Step 7.2**
+Record: libata is actively maintained (several Cassel fixes already in
+this tree). `ata_generic.c` itself is quiet: two commits in 2024–2026
+before this fix, both mechanical, after a long gap.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Config-specific (`CONFIG_ATA_GENERIC`) and trigger-specific.
+Users who never force-bind the driver are unaffected. The machines that
+hit it lose the kernel.
+
+**Step 8.2**
+Record: Trigger is root writing `driver_override` and then `bind`.
+Syzbot has a C reproducer. An unprivileged user cannot write those
+files. It is not a boot-time or normal I/O path.
+
+**Step 8.3**
+Record: Failure mode is a fatal synchronous external abort (oops,
+`[#1]`) while probing. The write is into another device's MMIO.
+Severity: CRITICAL when triggered, with a narrow trigger.
+
+**Step 8.4**
+Record: Benefit is stopping a reproducible fatal oops and an MMIO write
+into whatever device root bound. Risk is low: 16 lines, one early
+`-ENODEV`, success path for real table entries unchanged, maintainer-
+reviewed, still present unchanged on mainline. Benefit outweighs risk
+for a stable tree that already contains this driver.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: reproduced syzbot oops with a stack and a C reproducer;
+`prio:high`; fatal arm64 external abort; MMIO write into a non-ATA BAR
+(the root disk in the report); 16-line probe guard; reviewed by Damien
+Le Moal and written by the other LIBATA maintainer; no follow-up fix
+needed; preimage matches this tree exactly; normal IDE binding
+preserved.
+
+Against: requires root `driver_override`/`bind`; the author describes
+the syzbot case as a blunt misbind and says it is not a privilege-
+boundary fix; `CONFIG_ATA_GENERIC` is off by default;
+`new_id`/`driver_override` of a non-IDE device that is not in the static
+table will start returning `-ENODEV`.
+
+Unresolved: the full syzbot C reproducer source was not downloaded. The
+stack and the code path are enough to confirm the mechanism. No stable-
+list thread was found.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The condition matches the ID
+   table and `pci_match_device()` behavior; maintainer reviewed; syzbot
+   had a reproducer; mainline still has this exact check.
+2. Fixes a real bug that affects users? PASS. Root can oops the kernel
+   through the driver's bind interface. Stable rules list an oops as a
+   qualifying bug. The trigger is privileged, and the bug is still real.
+3. Important issue? PASS. Fatal oops / external abort, severity CRITICAL
+   on that path.
+4. Small and contained? PASS. +16 lines, one function, one file.
+5. No new features or APIs? PASS. Probe refuses devices it cannot
+   identify. No new sysfs, ioctl, or parameter.
+6. Can apply to this tree? PASS. Same blob, same helpers, dependency
+   `4f3075f629077` is already here.
+
+**Step 9.3**
+Record: Not a device-ID, quirk, DT, build, or documentation exception.
+It qualifies as an oops fix.
+
+**Step 9.4**
+This tree has the unfixed probe. Force-binding `ata_generic` to a non-
+IDE PCI device maps that device's BARs as an ATA taskfile and writes the
+control register, which on the reported virtio-blk device is a fatal
+abort. The fix returns `-ENODEV` before that write, leaves every static
+ID-table and IDE-class probe alone, and drops onto this file without
+edits. That is a stable backport.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message and from
+  the upstream patch at `29b860262966`; syzbot Reported-by, Closes,
+  Reviewed-by Damien Le Moal, Link to the lore message-id.
+- [Phase 2] Diff is +16 in `ata_generic_init_one()`: forward declaration
+  plus `pci_match_id()` / IDE-class `-ENODEV` guard. Local file has no
+  such guard.
+- [Phase 2] `pci_match_id()` walks only the static table
+  (`drivers/pci/pci-driver.c`); `pci_match_device()` returns
+  `pci_device_id_any` when `driver_override` matches and the table does
+  not.
+- [Phase 2] ID table in this tree ends with the Intel IDE-R entry and
+  `PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_IDE << 8, ...)`, then `{ 0, }`.
+  `PCI_CLASS_STORAGE_IDE` is `0x0101`, `PCI_CLASS_STORAGE_SCSI` is
+  `0x0100`. `pci_dev.class` is the 24-bit class.
+- [Phase 3] `git blame` on `ata_generic_init_one()`: probe from 2006,
+  class-match check from 2010, `id->driver_data` store from
+  `4f3075f629077` (2026-07-28), present in this tree.
+- [Phase 3] `git log --oneline -30 -- drivers/ata/ata_generic.c` shows
+  no later fix. Upstream log of that file lists `29b860262966` as the
+  tip, still the same check in master's `ata_generic.c`.
+- [Phase 3] `git merge-base --is-ancestor 29b860262966 HEAD` exit 1.
+  `git hash-object` of the local file is `18ea740ca5829…`, the committed
+  diff's index.
+- [Phase 3] `b4` lookup of `…-1-cassel@kernel.org` returned 404. Applied
+  mail says `[1/1]`.
+- [Phase 4] `b4 mbox` retrieved 7 messages. Damien Reviewed-by; Niklas
+  applied it to libata for-7.4 on 2026-08-31. No NAK.
+- [Phase 4] syzkaller dashboard: "Internal error in ata_sff_freeze", C
+  repro, `prio:high`, fix commit `29b860262966`.
+- [Phase 5] `ata_sff_freeze()` calls `ata_sff_set_devctl()` which
+  `iowrite8`s `ctl_addr`. `ata_pci_sff_init_host()` sets `ctl_addr` from
+  BAR1 `| ATA_PCI_CTL_OFS` (`2`) when both BARs are non-empty.
+  `local_pci_probe()` calls `pci_drv->probe()`. `bind` is mode `0200`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy probe is in this tree;
+  patch preimage matches.
+- [Phase 7] `MAINTAINERS` lists Damien Le Moal and Niklas Cassel for
+  `drivers/ata/`. `CONFIG_ATA_GENERIC` help text says "If unsure, say
+  N".
+- [Phase 8] Failure mode taken from the commit's oops trace and matched
+  to the local call chain. Trigger is root sysfs, not an unprivileged
+  syscall.
+- UNVERIFIED: Full syzbot C source and a stable@ mailing-list thread
+  were not retrieved. Neither changes the code-level conclusion.
 
 **YES**
 
- sound/soc/codecs/rt5616.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/ata/ata_generic.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/sound/soc/codecs/rt5616.c b/sound/soc/codecs/rt5616.c
-index 73a3d1d008f41..6242deed25c6f 100644
---- a/sound/soc/codecs/rt5616.c
-+++ b/sound/soc/codecs/rt5616.c
-@@ -1222,11 +1222,6 @@ static int rt5616_probe(struct snd_soc_component *component)
- {
- 	struct rt5616_priv *rt5616 = snd_soc_component_get_drvdata(component);
+diff --git a/drivers/ata/ata_generic.c b/drivers/ata/ata_generic.c
+index 18ea740ca5829..2858aed4a648c 100644
+--- a/drivers/ata/ata_generic.c
++++ b/drivers/ata/ata_generic.c
+@@ -150,6 +150,9 @@ static int is_intel_ider(struct pci_dev *dev)
+ 	return 1;
+ }
  
--	/* Check if MCLK provided */
--	rt5616->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5616->mclk))
--		return PTR_ERR(rt5616->mclk);
--
- 	rt5616->component = component;
- 
- 	return 0;
-@@ -1346,6 +1341,11 @@ static int rt5616_i2c_probe(struct i2c_client *i2c)
- 
- 	i2c_set_clientdata(i2c, rt5616);
- 
-+	/* Check if MCLK provided */
-+	rt5616->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5616->mclk))
-+		return PTR_ERR(rt5616->mclk);
++/* Forward declaration for the pci_match_id() call in ata_generic_init_one() */
++static const struct pci_device_id ata_generic[];
 +
- 	rt5616->regmap = devm_regmap_init_i2c(i2c, &rt5616_regmap);
- 	if (IS_ERR(rt5616->regmap)) {
- 		ret = PTR_ERR(rt5616->regmap);
+ /**
+  *	ata_generic_init_one		-	attach generic IDE
+  *	@dev: PCI device found
+@@ -172,6 +175,19 @@ static int ata_generic_init_one(struct pci_dev *dev, const struct pci_device_id
+ 	};
+ 	const struct ata_port_info *ppi[] = { &info, NULL };
+ 
++	/*
++	 * A device matched through driver_override or through an ID added
++	 * with new_id does not come from our ID table, so pci_match_device()
++	 * hands us a synthetic ID with no driver_data and none of the checks
++	 * below apply. Probing maps BAR0 and BAR1 as the ATA command and
++	 * control blocks and writes to the device control register, so only
++	 * continue for devices which report the IDE class or which we list
++	 * ourselves.
++	 */
++	if (!pci_match_id(ata_generic, dev) &&
++	    (dev->class >> 8) != PCI_CLASS_STORAGE_IDE)
++		return -ENODEV;
++
+ 	/* Don't use the generic entry unless instructed to do so */
+ 	if ((id->driver_data & ATA_GEN_CLASS_MATCH) && all_generic_ide == 0)
+ 		return -ENODEV;
 -- 
 2.53.0
 
