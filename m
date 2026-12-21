@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873793;
-	b=c4aHxrXpehceyCiqy5Qa779oTR+H66TRWKkkuo5mB9IseKFoJoW18fD5YlQvjp77aE0+
-	 aqqzTI7c4aJL9Lqaet1452M9HH8hoj0spedRqd4nHQA+NxOdy9O55J6EAk+jatbPB6erT
-	 DxGc1yJAohHT6ig8UBF3sJ9TPulyUsHE4vfGz0dLmCuwyR1yED/Z0OfLJ8APyH+IOQ6Dh
-	 /RJ5ooaTuPgfGHszaJg1yARPVjwaOpInUTW0VNvp1s9X5Gt3xiiwUh3qj6h0jb4Ree32t
-	 qKTTpEqj4wrKvZf+BnRiCwqULRtxtBPWc8hNfrqvKLUh98crRtLvNWU2NQZpYMME/7Q==
+	t=1797873789;
+	b=kxCELrlgZkG4w1PFYIrqF256hVEdCfVngG0eracVb6atPG5icDtPB91FhaXHheIApM3V
+	 qdnkicG6zFRPZk1rCfBW2f1BT/B20OGoOLPbmt1upzZMNa5vsLw8DJ8PUTumxpWh6J1i+
+	 jqnhF2Lhd/9J+u1YQ/IPf3Jv94FbGXVuIe/VmCVmPYdYZZs09GMMM7k/uMs9hOKhqpTqQ
+	 T5QfD64p4eUCDU8Qta0Rm7NETmN0bcXKoahff8zH3QWheCFWw0ORvWoVV6HXh4MGSXocG
+	 Tbr4t5rCUKpU+xUFR6rH49hv6iorQNAza2ZS0AMlOSvgCimmEbWK+8rrvWIdVX5ufaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873789;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
-	b=WC8rJTDdcvuZG4KYYib9BTZDvJD9rY3C0Gpj5iUqhnZjhRUexNEzu7+s6W/IVg6C4fkJ
-	 dz2WnjCtQ8Go0GHXyYeWg7BLJKIAuO8TZhZvLJ19N2ikkj3Tosb+hd0bwA0iGi8slvdNV
-	 0ESHYRyShlcNdYDUx3kgNyrTdlIOBNG5KkXpL6SZgZS3F45+2ntdSaKZm7ATZ5Iz/HmyD
-	 vyrX50zZfbh338w4ehesrkq4c04Q+uegN+D3QQF6tNc8U7dhbX4bDtyMBZLgpZVbJEf33
-	 csK/cVs+gcsvQfAbi7HVDE99FYS4DNAGfoCv17inoekIo10icAiLUa9Xm2awJdBbf5Q==
+	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
+	b=sII8QWlTAPE1cWYZbnuPuoExfI2z67lwtVWCf94Lm+5q5f8jHbUB0bLT4CoNDAIAJlkZ
+	 uJ/1oluz3Muvtz/7KcdPo1eUrRAAHLe1Uq3ogDdq+LA1M13GiacofmbGSnOdAKtX/TCYm
+	 9poB9LsH7v87GiktopClAMRfA1hVQTPCibq3bJtvkWPp9+dxzVgdjZSCm3rRGTfBEabE+
+	 khwK8B25U6Sb00uChr3MqcbFAPqSrmw6Z+1eogGVhPRorBNK9QvYUJEd224TrPh2kJ7YN
+	 kLt9z+nXUMledMiq7oenICzKn16YbFkSVO8ri4FJEjqFacybn2eMBlUMCsgoY/3aT+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7586D6072050;
-	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8013960B7165;
+	Mon, 21 Dec 2026 17:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BBD81F008B4;
-	Mon, 21 Dec 2026 17:23:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6116E1F00AE9;
+	Mon, 21 Dec 2026 17:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873793;
-	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
+	s=k20260515; t=1797873789;
+	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D4lhedgj3K9v9ri2T8mrN5VY9chQBCA2mtXMDEXFKJpux2kBk0m7a/rpDprBR+10q
-	 7DCF0/EolfrhZbcS9ILQ+eocTOju3Dbx4+f5l9ox2NvBWs7LBdsjBFaW/uKuZ6h6Ux
-	 fBZ8H+aoTZ5l0jb6dDyjKlkQj+6O1z9D25BThQXpV1yOwxL6WU+ApvO2be5IYhLfVC
-	 lqt/JpgEhjMeo950JtLADksX7AtMqzmyY6n+lb1mwpeBfRVzijNsNgWegeZtEmUKYF
-	 nLQwFVxUeCcEY+2ypdgBUwQgfuYWg5kqYNfYDTKrqEDs+Aowknb+dzDJw+ImVEL+yu
-	 yWuznIHKrVX4A==
+	b=ZswoFxVrZofNO4GG4Bs/nBZ04rZVkPeK6I/0ZUj3rexSQEXG6sqagVaJbpsUagfgA
+	 hu3VwxhHwCKsU/+3bb5chQKKinjbOghP7182QS3u/B7FRSfFTqDm+6NngFOio9zkmA
+	 YIg/sRbKWbWsu/c5jJSMWpH5MkaGWTQV7kDXt2WetYGExnm3iSemRudRDCDhU0xnVZ
+	 c9ay+0TwVQbn3mu5DsDMTJcXQ8qQk2YrTxmsxZpJKqN6Z+vobcmucZmBb2KtH1GC/s
+	 xTFp7wnN6bHB8VOxcsHHpGdsBlvcNzN2Azj9kygzeXT84/IdmmMyBHkyEB1ABClR8h
+	 UZ5p+7s6kyFXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Schwarz <michael.neero@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Yuan Chen <chenyuan@kylinos.cn>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: logitech-dj: Add support for G915 receiver 0xc541
-Date: Mon, 21 Dec 2026 11:54:00 -0500
-Message-ID: <20261221171316.1184659-325-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] bpf: Fix range_tree_clear inconsistency on kmalloc_nolock failure in arena
+Date: Mon, 21 Dec 2026 11:53:58 -0500
+Message-ID: <20261221171316.1184659-323-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,288 +71,354 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Schwarz <michael.neero@gmail.com>
+From: Yuan Chen <chenyuan@kylinos.cn>
 
-[ Upstream commit fd2ae56889ee949348c878222be12f6448db793e ]
+[ Upstream commit 3941710a504a70502f3848145cee200807aae876 ]
 
-The Logitech G915 keyboard has a lightspeed receiver with a product id of
-0xc541. It seems to behave like its smaller brother, the G910 TKL which
-has a 0xc545 receiver.
+range_tree_clear() pre-allocates the right-half node before modifying
+the tree, so an allocation failure returns -ENOMEM without altering the
+range tree.
 
-Add a definition for this new receiver id and a mapping for the
-recvr_type_gaming_hidpp_ls_1_3 type, the receiver now reports battery
-status of the connected keyboard.
-
-Signed-off-by: Michael Schwarz <michael.neero@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd2ae56889ee9` to the checked-out **v7.3.6** tree. It adds the
-G915 receiver’s exact USB ID, `046d:c541`, to a driver that already
-implements its receiver type. The author reports that this makes the
-wireless keyboard’s battery status available. The patch applies cleanly,
-and a before-and-after build confirmed that the compiled receiver table
-gains exactly one entry. The local stable rules explicitly allow device-
-ID additions. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Backport `3941710a504a7` to the checked-out v7.3.6 tree.** A failed
+BPF arena allocation can make the requested range **and every free slot
+to its right in the same interval** disappear from the allocator’s
+records. Later allocations can fail and later page faults can deliver
+`SIGBUS`, even after memory becomes available. The patch applies
+unchanged. An isolated test of the patched function verified that both
+tree indexes retain the full interval on failure and produce the correct
+split on a successful retry.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | `HID: logitech-dj`. The verb is “Add.” The stated intent
-is to support the G915 Lightspeed receiver with product ID `0xc541`. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Michael
-Schwarz <michael.neero@gmail.com>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. |
-| 1.3 Body | The author identifies the missing receiver mapping and
-reports that adding it exposes the connected keyboard’s battery status.
-The message gives no affected kernel version or crash report. It calls
-the `0xc545` sibling “G910 TKL.” The commit that added that ID
-identifies it as **G915 TKL**. Both refer to the same numeric ID. |
-| 1.4 Hidden fix | The user-visible issue is explicit. “Add support”
-means enabling existing battery reporting for one more receiver. |
+| 1.1 Record: Subject | Subsystem `bpf`, action `Fix`. The stated intent
+is to preserve the arena range tree when `kmalloc_nolock()` fails during
+a split. |
+| 1.2 Record: Tags | `Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>`
+and `Signed-off-by: Alexei Starovoitov <ast@kernel.org>`. The only other
+trailer is `Link:
+https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com`.
+There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
+stable-copy trailers. |
+| 1.3 Record: Body | The author explains that allocating the right-half
+node first lets `range_tree_clear()` return `-ENOMEM` with the tree
+intact. The message gives no affected version, user report, stack trace,
+or reproduction. The local callers establish the user-visible
+consequences. |
+| 1.4 Record: Hidden fix | This is an explicit error-path fix. Its less
+obvious consequence is that a failed request can consume arena address
+space outside the requested range. |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
-`drivers/hid/hid-logitech-dj.c` gains four. Five insertions, zero
-deletions, zero functions modified. |
-| 2.2 Code flow | The header hunk defines
-`USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6` as `0xc541`. The
-table hunk makes normal USB HID enumeration match that Logitech product
-and supplies `recvr_type_gaming_hidpp_ls_1_3` to probe. |
-| 2.3 Mechanism | Hardware identification. Without the entry, the
-receiver misses the DJ driver’s static match table and therefore its
-paired-keyboard HID++ path. |
-| 2.4 Quality | The entry follows the adjacent `0xc545` mapping exactly.
-The compatibility risk is confined to how `046d:c541` behaves when bound
-to this driver. |
+| 2.1 Record: Inventory | One file, `kernel/bpf/range_tree.c`,
+**+11/−5**. One hunk changes one function, `range_tree_clear()`. |
+| 2.2 Record: Before and after | When a free interval strictly contains
+the requested range, the local code removes the node, shortens it to the
+left half, reinserts it, and then tries to allocate the right-half node.
+On `-ENOMEM`, only the left half remains. The patch allocates and checks
+the new node first. Success produces the same two intervals, with the
+same endpoints. |
+| 2.3 Record: Mechanism | Both the interval index and the size index
+record the shortened node. They agree with each other, but both
+understate the available space. Because the free intervals are disjoint,
+a node strictly containing the request is its only overlap. Returning
+before changing that node therefore preserves the entire tree, even
+though the function uses a loop. |
+| 2.4 Record: Quality and risk | The allocator, flags, NUMA argument,
+locking, return code, and number of allocations on success stay the
+same. Once allocation succeeds, the remaining split operations have no
+failure return. Regression risk is low. [Local split and index
+operations](/home/sasha/linux-cve/kernel/bpf/range_tree.c:114) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Blame | `5329fc30cbeab` introduced the receiver type, first
-present in the v6.19 mainline release. `f70a82e20d012` added the G915
-TKL `0xc545` entry, first present in v7.3. Both are ancestors of local
-`HEAD`. The history identifies a missing ID rather than a commit that
-removed working G915 support. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer is present, so there is no
-target to follow. |
-| 3.3 File history | Related entries include `ae9416f1f4adc` for
-`0xc54d` and `f70a82e20d012` for `0xc545`. The recent local report-
-validation change `28d0c18328218` is already reflected in the
-candidate’s driver preimage. |
-| 3.4 Author | The HID history search by Michael Schwarz’s author
-address returned this submission only. `MAINTAINERS` lists Jiri Kosina
-and Benjamin Tissoires for HID core and Filipe Laíns as reviewer for the
-Logitech HID drivers. |
-| 3.5 Prerequisites | The required enum, probe case, report handling,
-and table are present. The local `hid-logitech-dj.c` is byte-for-byte
-identical to the candidate’s parent version. No prerequisite cherry-pick
-is needed. |
+| 3.1 Record: Origin | Blame and the original source identify
+`b795379757eb0`, which introduced the BPF range tree. Its original
+allocator was `bpf_mem_alloc()`, and it already ran after the node was
+shortened. Ancestry checks place the introduction in the v6.13
+development cycle and confirm it is in local `HEAD`. |
+| 3.2 Record: `Fixes` target | The commit has no `Fixes:` trailer. I
+checked the introducing commit directly. The review bot later suggested
+`f8c67d8550ee6`, but that commit changed the allocator after the faulty
+ordering already existed. |
+| 3.3 Record: Related history | The local file history contains
+migration-handling changes, `f8c67d8550ee6` switching to
+`kmalloc_nolock()`, and `e66fe1bc6d25d` restoring memcg accounting. All
+retain the faulty ordering. The candidate was patch 1 of 2. |
+| 3.4 Record: Author | Yuan Chen has other BPF fixes in local history,
+including queue/stack index overflow and recycled hash-table elements.
+`MAINTAINERS` lists signatory Alexei Starovoitov as a BPF maintainer.
+[BPF maintainer entry](/home/sasha/linux-cve/MAINTAINERS:4950) |
+| 3.5 Record: Dependencies | The allocator and both tree helpers already
+exist locally. The companion commit `b51b058999e0c` has this candidate
+as its parent and fixes a separate allocation failure in
+`range_tree_set()`. The clear-side fix works independently. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and testing evidence
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch by exact patch
-ID. It found one revision, v1, submitted November 8, 2026. Jiri Kosina
-replied on November 19 that he had applied it. The two-message thread
-contains no objection, requested revision, or stable nomination.
-[Original submission](https://lore.kernel.org/linux-
-input/20261108170117.76927-1-michael.neero@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-input/821s2o67-orrq-o57p-s004-nq355ss5398n@xreary.bet/) |
-| 4.2 Recipients | The submission went to both HID maintainers, with
-Filipe Laíns and `linux-input` copied. Kosina’s reply confirms
-maintainer handling. The thread contains no independent test report. |
-| 4.3 Bug report | The original submission is the direct evidence for
-the battery result. It gives no separate bug report or affected-user
-count. |
-| 4.4 Series | `b4 dig -a` found a standalone `[PATCH]`. The author and
-receiver searches found no companion patch required for `0xc541`. |
-| 4.5 Stable discussion | The stable-list search found older G915 TKL
-material. None of the returned messages mentioned `0xc541` in its
-subject or body. I found no stable-specific objection or nomination for
-this receiver. |
+| 4.1 Record: Submission and revisions | `b4 dig` matched the patch by
+exact patch ID. It found v1 through v7, with v7 matching the commit.
+Alexei asked the author to drop an earlier third patch about free-path
+handling and resubmit the two tree fixes. The v7 bot response to patch 1
+suggested a `Fixes:` tag. I found no outstanding objection to the split
+change in the retrieved thread. [Original patch](https://patch.msgid.lin
+k/20260923085817.365930-2-chenyuan_fl@163.com) · [Maintainer reply](http
+s://lore.kernel.org/bpf/DLMBR82RJV2B.3401V0ZRMT392@gmail.com/) |
+| 4.2 Record: Recipients | `b4 dig -w` confirmed delivery to the BPF and
+Linux kernel lists and to BPF maintainers Alexei Starovoitov, Daniel
+Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya
+Dwivedi. Alexei signed the commit. |
+| 4.3 Record: Reports and CI | The linked message is the submission. I
+found no independent incident report or affected-user count. Series CI
+built the kernel and selftests on x86-64, arm64, and s390x. `test_progs`
+passed on x86-64 and arm64. The s390x run reported one failure,
+`cgrp_local_storage/yes_rcu_lock`. The separate automated review
+workflow also reported failure and posted trailer feedback on this
+patch. [Series CI](https://github.com/kernel-
+patches/bpf/actions/runs/35841442704) · [s390x
+annotations](https://api.github.com/repos/kernel-patches/bpf/check-
+runs/107120454463/annotations) · [Automated
+review](https://github.com/kernel-patches/bpf/actions/runs/35841441642)
+|
+| 4.4 Record: Series | The v7 cover letter distinguishes patch 1, which
+preserves a containing interval on a failed clear, from patch 2, which
+preserves overlapping intervals on a failed set. Applying patch 1 alone
+fixes the direct arena callers below. [Series cover letter](https://lore
+.kernel.org/bpf/20260923085817.365930-1-chenyuan_fl@163.com/) |
+| 4.5 Record: Stable discussion | A stable-list search for both function
+names returned two v7.3.6 release messages containing related code.
+Neither discussed this candidate by subject. I found no candidate-
+specific stable nomination or objection in the records retrieved. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Modified functions | None. The runtime change comes from the
-`logi_dj_receivers[]` initializer. |
-| 5.2 Callers | `logi_djreceiver_driver.id_table` points to that table,
-and `MODULE_DEVICE_TABLE` exports it. The HID bus matches the USB vendor
-and product and passes the matched entry to `logi_dj_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:2166)
-· [HID matching](/home/sasha/linux-cve/drivers/hid/hid-core.c:2233) |
-| 5.3 Callees | `logi_dj_probe()` uses `id->driver_data` to select
-receiver handling. On the HID++ interface it starts I/O and queries
-paired devices. Pairing work calls `logi_dj_recv_add_djhid_device()`,
-which registers the keyboard as a child HID device. [Receiver
-probe](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:1861) ·
-[Child registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-
-dj.c:789) |
-| 5.4 Reachability | USB enumeration and keyboard connection reach this
-path during ordinary hardware use. The HID++ driver matches the Logitech
-DJ child group, schedules `hidpp_connect_event()`, and calls
-`hidpp_initialize_battery()`. A successful battery query leads to power-
-supply registration. [HID++ child matching](/home/sasha/linux-
-cve/drivers/hid/hid-logitech-hidpp.c:4815) · [Battery
-initialization](/home/sasha/linux-cve/drivers/hid/hid-logitech-
-hidpp.c:4309) |
-| 5.5 Similar patterns | The local entries for `0xc547`, `0xc54d`, and
-`0xc545` all use `recvr_type_gaming_hidpp_ls_1_3`. The last is the
-closest keyboard precedent. [Receiver table](/home/sasha/linux-
-cve/drivers/hid/hid-logitech-dj.c:2105) |
+| 5.1 Record: Modified function | `range_tree_clear()` is the only
+function changed. |
+| 5.2 Record: Callers | The checkout has six call sites across five
+functions. `arena_vm_fault()` clears one slot. `arena_adjust_tree()` has
+explicit-address and best-fit allocation calls. `arena_free_range()`
+clears a span during synchronous or deferred free.
+`arena_reserve_pages()` clears an explicit reservation.
+`range_tree_set()` calls clear after an early containment check, which
+excludes this particular split. [Arena callers](/home/sasha/linux-
+cve/kernel/bpf/arena.c:736) · [Set-side containment
+check](/home/sasha/linux-cve/kernel/bpf/range_tree.c:200) |
+| 5.3 Record: Callees | `range_it_iter_first()` finds the overlap.
+`range_it_remove()` and `range_it_insert()` update both indexes.
+`kmalloc_nolock()` supplies the split node and documents `NULL` as
+allocation failure. `kfree_nolock()` is used in the separate whole-node
+removal branch. [Allocator contract](/home/sasha/linux-
+cve/include/linux/slab.h:1062) |
+| 5.4 Record: Reachability | An arena mapping installs
+`arena_vm_fault()` as its fault handler. A later fault on an unbacked
+slot lost from the free tree returns `VM_FAULT_SIGBUS`. Explicit-address
+allocation can return `NULL`, and reservation can reject the lost slot
+as busy. Automatic best-fit allocation starts at a free interval’s first
+slot, so it cannot initiate this interior split, but it can subsequently
+fail to find the lost capacity. The local free path also treats a failed
+split of an already-free span as a completed no-op. [Fault
+checks](/home/sasha/linux-cve/kernel/bpf/arena.c:546) · [Free
+path](/home/sasha/linux-cve/kernel/bpf/arena.c:936) ·
+[Reservation](/home/sasha/linux-cve/kernel/bpf/arena.c:1053) |
+| 5.5 Record: Similar pattern | The nearby `range_tree_set()` has its
+own clear-before-allocation case, addressed by the companion commit. The
+XFS `xbitmap32_clear()` code cited as the BPF implementation’s origin
+also shortens before allocating. The verdict here concerns the BPF
+function. [XFS comparison](/home/sasha/linux-
+cve/fs/xfs/scrub/bitmap.c:373) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Local state | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The driver and receiver type exist. A search of
-`drivers/hid/` found neither `0xc541` nor the proposed symbolic ID. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed with
-the supplied 20-line context. The header hunk moved nine lines. Both
-hunks applied without edits to temporary copies of the local sources,
-and the patched driver object compiled. |
-| 6.3 Equivalent fix | The local history search found the sibling
-`0xc545` change. Inspection of the compiled baseline table confirmed
-that `046d:c541` has no entry. |
+| 6.1 Record: Target and presence | `git describe HEAD` returned
+**v7.3.6** at `1a0388846138`. The Makefile independently reports 7.3.6.
+The checked-out `range_tree.c` hash is `2f28886f3ff75`, identical to the
+candidate’s parent blob. [Local version](/home/sasha/linux-
+cve/Makefile:2) |
+| 6.2 Record: Application | `git apply --check --index --verbose` passed
+for the exact commit diff. No conflict resolution, caller change, or
+prerequisite backport is required. |
+| 6.3 Record: Equivalent fixes | Recent local arena commits
+`a9406fd559128` and `6557d00d3ec22` address free/allocate
+synchronization and faulted-page revalidation. The current source still
+shortens the interval before allocating, so those changes leave this
+failure path intact. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL.** This is the Logitech USB HID
-receiver driver. The new match is specific to one vendor/product pair. |
-| 7.2 Activity | The latest 20 local HID commits include device support,
-probe fixes, and teardown fixes. The receiver driver’s own history
-includes both Lightspeed ID additions and report-validation work. |
+| 7.1 Record: Criticality | **Important, workload-specific.** The
+affected code manages virtual address space in BPF arena maps. The local
+Makefile builds it with `CONFIG_BPF_SYSCALL`, `CONFIG_MMU`, and
+`CONFIG_64BIT`; map creation also checks `bpf_jit_supports_arena()`.
+[Build conditions](/home/sasha/linux-cve/kernel/bpf/Makefile:19) ·
+[Arena creation](/home/sasha/linux-cve/kernel/bpf/arena.c:271) |
+| 7.2 Record: Activity | The most recent 20 local `kernel/bpf/` commits
+include active arena, verifier, map, and lifetime fixes. The narrower
+`range_tree.c` history contains five commits, and the split ordering
+dates to the first. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 Population | G915 users connecting through `046d:c541` on kernels
-with `CONFIG_HID_LOGITECH_DJ` available. That option selects
-`HID_LOGITECH_HIDPP`, which selects `POWER_SUPPLY`. [HID
-configuration](/home/sasha/linux-cve/drivers/hid/Kconfig:686) |
-| 8.2 Trigger | Normal receiver enumeration with a connected keyboard.
-The missing match is deterministic. With the drivers available, ordinary
-hardware use requires no privileged userspace operation to trigger it. |
-| 8.3 Severity | **LOW.** The demonstrated symptom is missing wireless
-battery status. The submission provides no evidence of lost typing, a
-crash, or data loss. |
-| 8.4 Risk versus benefit | The benefit is specific and observed.
-Regression risk is low because the compiled table adds one exact match
-and preserves every existing entry. Residual risk is model-specific
-keyboard or LED behavior, which I could not exercise on hardware. |
+| 8.1 Record: Affected users | Workloads using BPF arena maps on
+supported kernels. This checkout’s current `.config` disables
+`CONFIG_BPF_SYSCALL`, so a kernel built with that configuration excludes
+the affected objects. The v7.3.6 source supports configurations that
+build them. |
+| 8.2 Record: Trigger | The clear must fall strictly inside one free
+interval, and allocation of the split node must fail. No concurrent
+modification is required. Arena creation checks
+`bpf_token_capable(token, CAP_BPF)`. Once a process has a permitted
+arena mapping, its ordinary page faults reach the code without a fresh
+capability check. Field frequency is unverified. [Map permission
+check](/home/sasha/linux-cve/kernel/bpf/syscall.c:1523) · [Mapping and
+fault operations](/home/sasha/linux-cve/kernel/bpf/arena.c:619) |
+| 8.3 Record: Severity | **High for an affected arena.** A transient
+metadata allocation failure can cause persistent loss of usable virtual
+address space, including slots outside the failed request. The verified
+downstream consequences are allocation failure and `SIGBUS` on an
+unbacked, formerly free slot. |
+| 8.4 Record: Trade-off | **High benefit for affected workloads, low
+backport risk.** The fix eliminates the persistent effect of a single
+failed allocation. It changes only the order of operations in the one
+branch that needs a second node. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For inclusion:** author-observed battery reporting,
-an existing sibling mapping, maintainer acceptance, clean application,
-and a verified one-entry change in the compiled table. **Against:** the
-symptom is low severity. **Unresolved:** independent physical testing
-and the number of users affected. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** The author
-reports the hardware result, and local build and table checks passed.
-**2. Real user impact — PASS.** Battery status becomes available. **3.
-Serious failure — FAIL.** The documented symptom is low severity. **4.
-Small and contained — PASS.** Five additions in two HID files. **5. No
-new feature or API — PASS.** The ID enables existing driver
-functionality. **6. Applies locally — PASS.** No adjustment was needed.
-|
-| 9.3 Exception | **New device ID in an existing driver.** The checked-
-out stable rules expressly allow this category independently of the
-serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 Decision | Include `fd2ae56889ee9` in the checked-out tree. The
-implemented receiver type, exact ID match, and reported hardware result
-support the backport. |
+**9.1 Record: Evidence and limits.** The local tree contains the exact
+faulty source. The caller behavior makes the impact observable, the
+patch applies unchanged, and the focused test exercises the failure
+condition. The limits are the unknown field incidence, the absence of a
+full local boot test, and the reported s390x CI failure in a different
+named selftest. The recommendation rests on the local code and focused
+test.
+
+**9.2 Record: Stable criteria.** [Local stable-kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Allocation precedes the
+first mutation. The isolated test checked both indexes after `-ENOMEM`
+and after a successful retry. |
+| Fixes a real user-visible bug | **PASS** | Fault, allocation, and
+reservation paths consult the damaged free-space records. |
+| Important issue | **PASS** | Free arena capacity can become unusable
+beyond the failed request, causing later allocation failures or
+`SIGBUS`. |
+| Small and contained | **PASS** | One hunk, one function, one file,
++11/−5. |
+| No new feature or API | **PASS** | Existing function signature, caller
+contract, and successful split result are preserved. |
+| Applies to the local tree | **PASS** | Exact parent blob match and
+successful indexed apply check. |
+
+**9.3 Record: Exceptions.** None needed. This qualifies as a user-
+visible allocator correctness fix.
+
+**9.4 Record: Decision.** Backport this commit independently to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject with a path-limited history
-  search and read the commit body and trailers with `git show`. Cross-
-  checked the sibling model name against `f70a82e20d012`.
-- **Phase 2.** Inspected both hunks and `git show --numstat`. `git diff
-  --check` passed.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, and `git merge-base --is-ancestor` checks. Inspected
-  adjacent release tags for the receiver type and sibling ID. Compared
-  the local and upstream-parent driver blob IDs.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  messages in the saved mailbox. Direct web access to the thread failed,
-  but the mailbox retrieval succeeded. After initializing the b4 search
-  configuration, searched the archive by author, receiver ID, and stable
-  list, and filtered the returned messages for `0xc541`.
-- **Phase 5.** Semcode was unavailable. Traced the USB probe, HID match,
-  DJ child registration, HID++ work item, and power-supply registration
-  directly in the checked-out source.
-- **Phase 6.** Verified the tag, Makefile version, missing local ID, and
-  clean patch application. Built baseline and patched `hid-logitech-
-  dj.o` in temporary directories. Used `objdump` and `objcopy` to
-  compare the compiled tables. They contained **24 and 25 receiver
-  entries** respectively. The sole addition was USB `046d:c541` with
-  `driver_data=3`, the same value as `046d:c545`. Entry order and the
-  terminator were preserved.
-- **Phase 7.** Checked the applicable `MAINTAINERS` entries and the
-  latest 20 commits under `drivers/hid/` and against the receiver
-  source.
-- **Phase 8.** Checked Kconfig dependencies, the driver’s type-specific
-  report handling, and the author’s stated battery result. No
-  `046d:c541` device was attached to this host, so independent runtime
-  behavior remains **unverified**.
-- **Phase 9.** Read the checked-out stable rules, verified upstream
-  ancestry, and confirmed that the investigation left the tracked
-  checkout clean.
+- **Phase 1.** Located the original commit with a file-scoped subject
+  search and read its complete message with `git show`. Verified the
+  three trailers against the original submission.
+- **Phase 2.** Compared the parent and result blobs, checked
+  `--numstat`, read the whole function and both index helpers, and ran
+  `git diff --check`. Confirmed +11/−5 and no whitespace errors.
+- **Phase 3.** Ran line-limited blame, inspected the original function
+  in `b795379757eb0`, checked release and `HEAD` ancestry, and searched
+  file- and author-scoped history. Verified the later allocator changes,
+  the companion’s parent, and candidate ancestry in `origin/master`.
+- **Phase 4.** Ran `b4 dig` in patch-ID, revision, recipient, and mbox
+  modes. Read the cover letter, patch, replies, and companion. Direct
+  lore web access failed, so I used the retrieved mbox, b4 archive
+  search, and the local mail index. Checked Patchwork and GitHub job
+  results. The raw s390x log endpoint returned HTTP 403; the public job
+  annotations identified the failed subtest.
+- **Phase 5.** Semcode was unavailable. Searched the checkout for direct
+  calls and read the callers, allocation and free paths, VMA
+  registration, interval helpers, allocator contract, and comparable XFS
+  branch. The local arena selftest source also confirms the ordinary
+  userspace fault-in path.
+- **Phase 6.** Verified `HEAD`, Makefile version, index and working-file
+  hashes, recent local arena fixes, and clean application against the
+  index. The sandbox initially could not start because `/tmp` had
+  exhausted its inodes. The checks completed through an approved shell.
+  Temporary review files were removed and the tracked source files were
+  unchanged.
+- **Phase 7.** Checked `MAINTAINERS`, the BPF Makefile, arena creation
+  checks, `.config`, and the last 20 path-limited subsystem commits.
+- **Phase 8.** Read the capability check, mmap and fault handlers,
+  caller error returns, and best-fit lookup. Compiled the exact patched
+  `range_tree.c` with the checkout’s userspace rbtree implementation and
+  a controllable allocator. A failed interior split preserved the full
+  range in both indexes. A successful retry left both expected free
+  intervals and excluded the cleared slots.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  Production frequency, affected-user count, and full-kernel execution
+  of this particular allocation failure remain unverified.
 
 **YES**
 
- drivers/hid/hid-ids.h         | 1 +
- drivers/hid/hid-logitech-dj.c | 4 ++++
- 2 files changed, 5 insertions(+)
+ kernel/bpf/range_tree.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index b2a95fa5a06df..eaef8322c4635 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -979,6 +979,7 @@
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_3	0xc547
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_4	0xc54d
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5	0xc545
-+#define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6	0xc541
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_POWERPLAY	0xc53a
- #define USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER	0xc548
- #define USB_DEVICE_ID_SPACETRAVELLER	0xc623
-diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
-index 6e8db01d27ec0..230abff5fcd5e 100644
---- a/drivers/hid/hid-logitech-dj.c
-+++ b/drivers/hid/hid-logitech-dj.c
-@@ -2114,6 +2114,10 @@ static const struct hid_device_id logi_dj_receivers[] = {
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
- 		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5),
- 	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
-+	{ /* Logitech lightspeed receiver (0xc541) */
-+	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
-+		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6),
-+	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
+diff --git a/kernel/bpf/range_tree.c b/kernel/bpf/range_tree.c
+index 2f28886f3ff75..15b588377a769 100644
+--- a/kernel/bpf/range_tree.c
++++ b/kernel/bpf/range_tree.c
+@@ -143,16 +143,22 @@ int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
+ 		if (rn->rn_start < start && rn->rn_last > last) {
+ 			u32 old_last = rn->rn_last;
  
- 	{ /* Logitech 27 MHz HID++ 1.0 receiver (0xc513) */
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_MX3000_RECEIVER),
++			/*
++			 * Pre-allocate the right-half node before modifying
++			 * the tree. If allocation fails we return -ENOMEM
++			 * without altering the range tree.
++			 */
++			new_rn = kmalloc_nolock(sizeof(struct range_node),
++						__GFP_ACCOUNT, NUMA_NO_NODE);
++			if (!new_rn)
++				return -ENOMEM;
++
+ 			/* Overlaps with the entire clearing range */
+ 			range_it_remove(rn, rt);
+ 			rn->rn_last = start - 1;
+ 			range_it_insert(rn, rt);
+ 
+-			/* Add a range */
+-			new_rn = kmalloc_nolock(sizeof(struct range_node), __GFP_ACCOUNT,
+-						NUMA_NO_NODE);
+-			if (!new_rn)
+-				return -ENOMEM;
++			/* Add right-half range */
+ 			new_rn->rn_start = last + 1;
+ 			new_rn->rn_last = old_last;
+ 			range_it_insert(new_rn, rt);
 -- 
 2.53.0
 
