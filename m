@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874442;
-	b=CNtodepJ/jVPIBj8VH4v6gUm0Xo3ksFXca4A6UK7aWwRhnTAh8MqTjiNfJb2/fVgx8r+
-	 53AcpxH4+sv/v+lzAlEWB/SpC7uLXJnC1Z4GRyPXAIrga/rgAWlFuofXllCGYjVgB6Jux
-	 vyB4SkfpqIKbhQuyivSflkwF+PKH2HNNLDBEvKzlF2sTiyLeD5XKYydo6YQvkk4W21JYG
-	 1AkHvZTu7VU3CNpyYkOo3T4vhw7XLGYVpNo1mdn/bqW3R1Zw0zssY3bfc5BCtr9OAObpA
-	 /Xg9JFhA0KxflRh7e3+V/53P3cgoAmu9twJfkdOUc7DacPwHvCS6nDwDjZTie28s09A==
+	t=1797874459;
+	b=tHYPP7EZdU2PZARsJyOJTb5vGqyoWoxAXKh6zD+dBMg+S861uM8n9ZvA8DKMqWF4jauo
+	 5MSd4euAZRY3WYhVxTxDKV8K5hjAzYM6cDGWrAjsYIV8Em/c0YOKelnHyZJa6t63Y77S9
+	 GzrxXim8TcBEL/2Du5x/pnWHuOkT5JngxOSyC6LaZekyimZJ9mxv9VWoEKl3F4uoAnjyW
+	 6o/KRQeGbhFfIhkrDg5T2YHRMYKqx+ZuphhG51HYROA2rGayGyAfpOIbXP4LvZQO7zoY+
+	 Ljufi09CKid8hdIxtAEbDBqhP5u4IXB2aL3+XuuWxHWJdu7JWFL7iZQi8/BnDrGZNTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GE7IsfIi1VrQqjtI++MBwpISK0/UlzqNGji5OdzmbN8=;
-	b=idbuID4fzg0TLSt+IPkvjiljO1/RcQK8oE5UbdNXjGHcJ36+ExLDqz8ARROAKRVmfiFk
-	 b9PSz7ahaMn+jWBT8jh8fs3EnvDlUdZcfTaCu83rOvT4q9Hh0GPTnd2zYML0ai50vK1WX
-	 tUTEmInnmKDBAK/FA6sk39ZDMLj1so8nZkeTiq1kxz9Rox9xOKFbWse7/zX8OTqDa8o77
-	 m7WVj9zTeVsYfA5qSJ2w+hHQt9RsKhN44tVsGljyuOnU9aFo+DxBKHZ/5C5ctzmZjw+GA
-	 Ob4BYjDyHW+QqmF5oATZjRTSGdA0NSfDrb6tGRL54cUQwVVCPLIdFE057P82w03wX8g==
+	bh=m3Z+szZiwx1ptXsfw/QrLh8RLKQ6wvq4Sg/zQsk9YUM=;
+	b=23f3qbXNy8OYstO8SwdqNQEdpqRry6D8fMcAbDkOg3xCqcF43zujpxu2UnnsdVBbyQx4
+	 y5Jn89327ZIbkn5nUqo9Xn3kYygTsT1aJ38MtCjS2/6KSSqJIrZ6bjOBCT+6+tZ8Sbj0N
+	 /0Z7TH4DE5SQ/RG4hO0Y8fAG2X2KksRBxYKw3/QFqunN6AevDxo1KHQTlQXy88TtKvkl4
+	 NJeJWMpQRZtioyMwbRA0cLQyjjg/f6OG+WupLbPKLNKBOAvFRQE7FwDYHU1q4fTK6rPwO
+	 Ga1zMjS4wgrTAUqxUTw5XZGTqY6zWYnzhPH7CuVbFyI57Q8Ja5AT/GjaMwVJRJ3QQxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef0nuHPh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcXZQe53;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EF160A59A2;
-	Mon, 21 Dec 2026 17:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFB760A7C2F;
+	Mon, 21 Dec 2026 17:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef0nuHPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607B61F000DB;
-	Mon, 21 Dec 2026 17:34:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcXZQe53
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF8E1F000D9;
+	Mon, 21 Dec 2026 17:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874442;
-	bh=GE7IsfIi1VrQqjtI++MBwpISK0/UlzqNGji5OdzmbN8=;
+	s=k20260515; t=1797874459;
+	bh=m3Z+szZiwx1ptXsfw/QrLh8RLKQ6wvq4Sg/zQsk9YUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ef0nuHPhq8dq3pZohf4HyPRSHDAJw6FnSPrvSj+KR/Xb9f1k94a/ULRJgPaFCg1ts
-	 SXCCvfws+CTaUwFe19rWE/TZ0M3kXhoCapQ+SgEgp6ccQNDyUyRFjcDnBNCihQT2vM
-	 9HfZJHkj1gu5TxNocH7TjjQJw3e4+LfcG0yXvxH3y2TPV4EzFsrEHT5kaB/AQSxIrZ
-	 yFU8vXEdZWo59iVmlYXXHTCMrnKBhEggi76PgqGbIOhdCmS7tKQaedDylcu1TyWatx
-	 X+r/YRF0WkPdr6GAjQY1zZuA6m/7a+bMs8d5ppK50Xpc+60XXeOaRl+KKJziHKLs81
-	 Y8RcLEo5if49w==
+	b=mcXZQe53As6UFZt3RkPpOSV/vx1Ewq8CaM2WwDgX1P8pCVEyCw5YACf3JmwMcRCLL
+	 dAbfyN8cppHvTOJtlimpQwvmxLkCzAtz2g1suvRzmAf0MPjxT05/5k+QiStYT3i5Ql
+	 Uzp8A/c7jlC1f/r+dWcJ+PqRhDe7Gsm0LmX+1AbyXUVbalqKlhZZsHd7WiBciAUnnq
+	 W2LC3rBobyEun/9lX+nZfBPql9LHF6hNqU1/OaONX084Z8fb7GVj+CrUs8JMT+bltx
+	 ldt4qrRQlbzLoOlpX6mszxFly7guqUqcV6AJ2vIdNz3MN5yR+ofADeT6+sQwh8lECR
+	 qLi8rzOdXMxzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andy Chang <Andy.Chang@synaptics.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	support.opensource@diasemi.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: btbcm: Add Synaptics 4384 chip support
-Date: Mon, 21 Dec 2026 11:59:40 -0500
-Message-ID: <20261221171316.1184659-665-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: da7218: Fix devm resource leaks across card bind/unbind
+Date: Mon, 21 Dec 2026 11:59:51 -0500
+Message-ID: <20261221171316.1184659-676-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,263 +73,703 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andy Chang <Andy.Chang@synaptics.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit c5b9532d041b0de8e1b6006d21af977e33e7023a ]
+[ Upstream commit 116f1bd60ae33ed794c502f56152a0384a80a2d6 ]
 
-Add support for the Synaptics 4384 Bluetooth controller
-by adding the corresponding chip IDs.
+component->dev is the underlying I2C device, so resources requested
+with devm_*(component->dev, ...) in the component .probe are only
+released when the I2C device is removed, not on card unbind. This
+leaks the mclk clock, the regulator bulk, the platform data parsed
+from the device tree and the IRQ on every card bind/unbind cycle.
 
-Tested on the VIM3 platform. Verified that the controller initializes
-successfully and that firmware loading and basic Bluetooth operation
-work as expected.
+Move the mclk clock and the regulator supplies (pure hardware
+resources tied to the I2C device) to da7218_i2c_probe() using devm on
+&i2c->dev. Likewise move the device tree parsing (da7218_of_to_pdata()),
+which also allocates with devm, to da7218_i2c_probe() and store the
+result in da7218->pdata; the OF helpers now take a struct device so
+they no longer depend on the component. Keep the IRQ in the component
+.probe (it feeds the component) but request it with the non-devm API
+and free it in da7218_remove().
 
-The VIM3 is a Khadas single-board computer that I used as the host
-platform for testing the BCM4384 Bluetooth controller.
-
-Test log:
-
-  Bluetooth: hci0: BCM: chip id 206
-  Bluetooth: hci0: BCM: features 0x0f
-  Bluetooth: hci0: BCM4384B0
-  Bluetooth: hci0: BCM4384B0 (002.001.025) build 0000
-  Bluetooth: hci0: BCM4384B0 'brcm/BCM4384B0.hcd' Patch
-  Bluetooth: hci0: BCM: features 0x0f
-  Bluetooth: hci0: BCM4384B0 AP6684P CN iPA [Version: 1030.1021]
-  Bluetooth: hci0: BCM4384B0 (002.001.025) build 1021
-  Bluetooth: hci0: BCM: Using default device address (43:84:b0:00:76:93)
-
-Signed-off-by: Andy Chang <Andy.Chang@synaptics.com>
-Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-3-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should c5b9532d041b0 ("Bluetooth: btbcm: Add Synaptics 4384 chip
-support") go to the local 7.3.6 tree?
+**Backport `116f1bd60ae3` to the checked-out Linux v7.3.6 tree.** On an
+IRQ-equipped DA7217 or DA7218, unbinding the sound card leaves the
+codec’s non-shared IRQ registered. If the I²C device stays bound, the
+next card bind requests the same IRQ, gets `-EBUSY`, and fails to
+instantiate the card. The patch fixes that failure and the repeated
+acquisition of regulator, clock, and device-tree resources. It applies
+cleanly and the patched driver compiles. The principal evidence gap is
+runtime testing on physical hardware. [Local codec probe and
+remove](/home/sasha/linux-cve/sound/soc/codecs/da7218.c:2955) · [IRQ
+sharing check](/home/sasha/linux-cve/kernel/irq/manage.c:1635) · [ASoC
+card-bind error path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063)
 
-**Recommendation: YES.** It only adds chip IDs to an existing driver,
-which the stable rules allow. It applies cleanly here.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** Subsystem `ASoC: codecs: da7218`. Action `Fix`. The
+  claimed intent is to give each resource the lifetime of the device or
+  component that uses it.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-3-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, `Fixes`, or stable-copy trailers. [Original submission
+  ](https://patch.msgid.link/20260923061305.4041197-3-
+  chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author identifies four resources acquired at card
+  bind and owned by the longer-lived I²C device. The body describes
+  accumulation across bind cycles. It gives no affected version, crash
+  trace, or DA7218 hardware report. The `-EBUSY` consequence follows
+  independently from the local code.
+- **1.4 Record:** This is an explicit bug fix. The function-signature
+  changes allow device-tree parsing to run once during I²C probe, which
+  fixes one of the reported leaks.
 
-- **1.1 Subject.** Record: [Bluetooth: btbcm] ["Add"] [teach the
-  existing Broadcom/Synaptics UART Bluetooth driver to recognise the
-  BCM4384 chip].
-- **1.2 Tags.** Record:
-  - Signed-off-by: Andy Chang (Synaptics), the author.
-  - Reviewed-by: Paul Menzel and Linus Walleij.
-  - Signed-off-by: Luiz Augusto von Dentz, the Bluetooth maintainer who
-    applied it.
-  - There is no Fixes:, Reported-by:, Tested-by:, Link: or Cc: stable.
-- **1.3 Body.** Record: it adds chip IDs. The author tested it on a
-  Khadas VIM3 with an AP6684P module. The boot log shows chip id 206,
-  subver 002.001.025, firmware `brcm/BCM4384B0.hcd`, and "Using default
-  device address (43:84:b0:00:76:93)". It names no bug and no affected
-  versions.
-- **1.4 Hidden fix?** Record: not a bug fix. It enables new hardware. It
-  also flags the chip's factory-default address as invalid, which is a
-  correctness fix for that chip only.
+### Phase 2 — Diff and correctness
 
-## Phase 2: The diff
+- **2.1 Record:** One file, `sound/soc/codecs/da7218.c`, with **65
+  insertions and 64 deletions**. The patch changes 13 static functions:
+  eight DT value decoders, the DT parser, the supply helper, component
+  probe and remove, and I²C probe.
+- **2.2 Record:** The five supplied hunks have the following effects, in
+  order.
 
-- **2.1 Inventory.** Record: btbcm.c +5/−1 and hci_bcm.c +1. It touches
-  three data tables plus one condition in `btbcm_check_bdaddr()`. Small,
-  surgical, two files.
-- **2.2 What each hunk does.** Record:
-  - A new `BDADDR_BCM4384B0` define, added to the default-address check
-    in `btbcm_check_bdaddr()`. Before: a BCM4384B0 ran with the default
-    address that every unit shares. After: the driver tries the EFI
-    address, then sets `HCI_QUIRK_INVALID_BDADDR`. hci_bcm.c:646-647
-    then sets `HCI_QUIRK_USE_BDADDR_PROPERTY`, so a DT `local-bd-
-    address` is used.
-  - Two UART subver entries: 0x2128 is BCM4384A0 and 0x4119 is
-    BCM4384B0. Before: `hw_name` was NULL, so the driver only tried the
-    generic `brcm/BCM.hcd`. After: it first tries `brcm/BCM4384B0.hcd`
-    and still falls back to the generic name.
-  - A new OF compatible, `brcm,bcm4384-bt`. Before: a DT node with this
-    compatible did not bind to hci_bcm, so the board had no Bluetooth.
-    After: it binds.
-- **2.3 Category.** Record: (h) hardware enablement, i.e. new
-  device/chip IDs plus a default-address entry for that chip.
-- **2.4 Quality.** Record: obviously correct table additions. Neither
-  0x4119 nor 0x2128 appears in this tree's UART table, so there are no
-  collisions. The new address match only hits that exact address.
-  Regression risk is very low.
+  | Hunk | Before | After |
+  |---|---|---|
+  | DT helpers | The parser and eight decoders took a component and
+  obtained its device from it. | They use the I²C device directly.
+  Property mappings, defaults, and child-node puts are preserved. |
+  | Supply handling | Each component probe fetched three regulator
+  handles, then enabled the supplies. | The component uses previously
+  acquired handles. Voltage selection and supply enablement still occur
+  at card bind. |
+  | Component initialization | Each bind parsed DT or fetched platform
+  data, then acquired optional MCLK. | Each bind programs the codec from
+  the saved platform data. |
+  | IRQ and removal | Component probe requested a device-managed IRQ.
+  Remove only disabled supplies. | Probe requests the same threaded IRQ
+  with the same flags and cookie. Remove frees it before disabling
+  supplies. An IRQ-request failure still unwinds the supply enable. |
+  | I²C probe | The driver registered the component after regmap setup.
+  | It acquires the supplies and optional MCLK and obtains platform data
+  before registering the component. |
 
-## Phase 3: Git history
+- **2.3 Record:** This is a resource-ownership bug. There is an
+  additional reason the regulator fix matters:
+  `devm_regulator_bulk_get()` saves a pointer to the caller’s array, and
+  the next bulk get overwrites that same array’s consumer pointers.
+  Older devres records therefore cannot recover the overwritten handles
+  at I²C detach. [Regulator devres implementation](/home/sasha/linux-
+  cve/drivers/regulator/devres.c:241) · [Bulk get
+  implementation](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
+- **2.4 Record:** IRQ acquisition is the last fallible operation in
+  component probe. ASoC records whether probe succeeded and invokes the
+  driver’s remove callback accordingly. `free_irq()` waits for executing
+  handlers before the supplies are disabled. Two behavioral changes
+  merit attention: provider errors now surface during I²C probe, and a
+  failed DT allocation that leaves null or partial platform data is
+  retried only at the next I²C probe. [ASoC probe
+  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493) · [IRQ
+  teardown contract](/home/sasha/linux-cve/kernel/irq/manage.c:2004) ·
+  [DT allocation paths](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2433)
 
-- **3.1 Blame.** Record: the tables and `btbcm_check_bdaddr()` are long-
-  standing in this tree. The surrounding context (BDADDR_BCM43341B, the
-  0x2119 BCM4373A0 entry, the cyw55572 OF entry) is all present.
-- **3.2 Fixes: tag.** Record: none, so there is nothing to follow.
-- **3.3 File history.** Record: mainline after v7.3 has 371d16580886b
-  (BCM4356A3 entry) and a treewide devm change in these files. Neither
-  is needed here, and the patch applies without them. This commit is
-  patch 2/2. Patch 1/2 is 4f532f7276269, the DT binding yaml
-  (documentation only). The driver change works without it.
-- **3.4 Author.** Record: a Synaptics engineer (the chip vendor), not a
-  maintainer. The maintainer applied it.
-- **3.5 Dependencies.** Record: none. `git apply --check` succeeds on
-  7.3.6.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
+- **3.1 Record:** The ownership pattern dates to `4d50934abd226`, “ASoC:
+  da7218: Add da7218 codec driver,” first present in the v4.5 release
+  cycle. The original source already acquired the clock, regulators, DT
+  allocations, and IRQ against `codec->dev`. Blame identifies
+  `bc596c4256507` as the component conversion and `c6c3581a3e178` as the
+  optional-clock helper conversion.
+- **3.2 Record:** There is no `Fixes:` target. I checked the original
+  driver commit directly and verified that it is an ancestor of local
+  `HEAD`.
+- **3.3 Record:** The recent file history contains changes to I²C
+  matching, DAPM helpers, and DAI formats. The only source difference
+  between the local driver and the candidate’s parent is a 12-line DAI-
+  format addition outside the affected functions.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. The
+  scoped author history includes card binding, clock, and resume fixes.
+  Mark Brown is listed as an ASoC maintainer and signed the commit.
+  [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The submission was patch 2 of 21. Its implementation
+  uses APIs present in v7.3.6 and builds independently. Neither the
+  earlier CPCAP patch nor the DAI-format change is a prerequisite.
 
-- **4.1 Original thread.** Record: `b4 dig` matched it by patch-id to
-  "[PATCH 0/2] Bluetooth: add Synaptics BCM4384 support". The series
-  went through a long revision history, v1–v9 and then a fresh v1 in
-  Aug/Sep 2026. In the final thread, Paul Menzel asked for commit-
-  message fixes and Rob/Krzysztof/Conor commented on the DT binding.
-  patchwork-bot then confirmed both patches were applied to bluetooth-
-  next.
-- **4.2 Reviewers.** Record: the Bluetooth maintainers (Marcel, Luiz)
-  and the DT maintainers were on Cc.
-- **4.3 Bug report.** Record: none; this is hardware enablement.
-- **4.4 Series.** Record: 1/2 is the DT binding, 2/2 is this commit. 2/2
-  stands alone functionally.
-- **4.5 Stable discussion.** Record: nobody requested stable or objected
-  to it.
+### Phase 4 — Mailing-list evidence
 
-## Phase 5: Code reach
+- **4.1 Record:** `b4 dig` matched the committed diff to **v2 02/21** by
+  exact patch ID. It found v1 and v2. Mark Brown identified the DT
+  allocations omitted from v1 and clarified that his comment applied to
+  DA7218. V2 incorporated that feedback. I found no DA7218-specific NAK
+  or stable nomination in either thread. [Brown’s
+  clarification](https://lore.kernel.org/linux-
+  sound/arEup68eG4XrhnpI@sirena.co.uk/) · [V2 submission](https://patch.
+  msgid.link/20260923061305.4041197-3-chancel.liu@oss.nxp.com)
+- **4.2 Record:** `b4 dig -w` confirmed that Mark Brown, Liam Girdwood,
+  Dialog’s support address, `linux-sound`, and `linux-kernel` were
+  included. Brown’s reply establishes substantive review. The review
+  trailers on neighboring codec patches belong to those patches.
+- **4.3 Record:** The author explicitly says the DA7218 fix came from
+  code analysis and that the individual codecs were not hardware-tested.
+  The reported physical bind/unbind testing was on **WM8962**. I found
+  no independent DA7218 incident report or affected-user count. [V2
+  cover letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  hardware report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The series addresses similar ownership errors in
+  separate codec drivers. The DA7218 patch contains its own acquisition,
+  cleanup, and error-path changes. [Series and maintainer
+  response](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.5 Record:** I found no stable-specific discussion of this fix in
+  the retrieved results. Direct archive access and some searches
+  returned errors, so the absence of such discussion is **unverified**
+  and carries no weight in the verdict.
 
-- **5.1–5.3 Functions and callers.** Record:
-  - `btbcm_check_bdaddr()` runs from the btbcm setup path.
-  - The subver tables are used by `btbcm_initialize()` to build firmware
-    names (around line 614).
-  - The OF table is used by the hci_bcm serdev driver.
-- **5.4 Reach.** Record: only on systems with BCM4384 hardware.
-- **5.5 Similar patterns.** Record: same shape as earlier chip-entry
-  commits such as BCM4343A2 and BCM4373A0.
+### Phase 5 — Callers, callees, and reachability
 
-## Phase 6: Local tree
+- **5.1 Record:** The eight `da7218_of_*` decoders handle `micbias_lvl`,
+  `mic_amp_in_sel`, `dmic_data_sel`, `dmic_samplephase`, `dmic_clkrate`,
+  `jack_rate`, `jack_debounce`, and `jack_thr`. The other functions are
+  `da7218_of_to_pdata`, `da7218_handle_supplies`, `da7218_probe`,
+  `da7218_remove`, and `da7218_i2c_probe`.
+- **5.2 Record:** The DT parser calls all eight decoders. Component
+  probe calls the supply helper. The patch moves the parser’s caller
+  from component probe to I²C probe. The I²C driver and ASoC component
+  driver register their respective probe and remove callbacks. [Driver
+  callback table](/home/sasha/linux-cve/sound/soc/codecs/da7218.c:3015)
+  · [I²C driver](/home/sasha/linux-cve/sound/soc/codecs/da7218.c:3291)
+- **5.3 Record:** The parser reads properties and allocates platform
+  data. The supply helper reads VDDIO voltage, enables the bulk
+  supplies, and programs registers. The IRQ thread reads and clears
+  codec events and can report headphone status through the jack object.
+  That handler has a concrete dependency on component configuration.
+  [Supply handling](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2624) · [IRQ handler](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2253)
+- **5.4 Record:** Card registration reaches `snd_soc_bind_card()` →
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()` → `da7218_probe()`. Unregistering an
+  instantiated card removes its components and clears `component->card`,
+  permitting a later bind. The machine driver can be detached and
+  attached through owner-write-only driver sysfs attributes. [Card
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [Component
+  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Driver
+  sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** The neighboring DA7219 driver already uses a threaded
+  IRQ request paired with `free_irq()` in its accessory-detection
+  initialization and exit paths. [DA7219 IRQ
+  lifecycle](/home/sasha/linux-cve/sound/soc/codecs/da7219-aad.c:1019)
 
-- **6.1 Code present?** Record: the local tree is v7.3.6. btbcm.c and
-  hci_bcm.c (under `CONFIG_OF`) are present, and the BCM4384 entries are
-  absent.
-- **6.2 Apply.** Record: clean apply, checked with `git apply --check`.
-- **6.3 Already here?** Record: no earlier version of this change is in
-  the tree.
+### Phase 6 — Local applicability
 
-## Phase 7: Subsystem
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138e`. The checked-out driver contains all four problematic
+  acquisitions. Its remove callback only calls
+  `regulator_bulk_disable()`. [Local remove callback](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2976)
+- **6.2 Record:** `git apply --check --verbose` accepted all five
+  supplied-context hunks at a uniform 12-line offset. No edits were
+  required. I compiled the patched `da7218.o` in a temporary build with
+  the codec, I²C regmap, OF, regulator, and common-clock support
+  enabled.
+- **6.3 Record:** The local file history and the current implementations
+  of component probe, component remove, and ASoC card teardown show no
+  equivalent fix. The codec source in the checkout matched `HEAD`
+  throughout verification.
 
-- **7.1 Criticality.** Record: drivers/bluetooth, PERIPHERAL (driver-
-  specific).
-- **7.2 Activity.** Record: moderately active, with routine chip-ID
-  additions.
+### Phase 7 — Subsystem context
 
-## Phase 8: Impact and risk
+- **7.1 Record:** **PERIPHERAL** by affected population. This is the
+  ASoC codec driver for DA7217 and DA7218 I²C devices. The patch touches
+  one driver. [Device matches](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:3282) · [Driver
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1243)
+- **7.2 Record:** The local 20-commit codec-directory history shows
+  active maintenance, including power-down and unbind fixes. The
+  DA7218-specific history traces this ownership issue back to driver
+  introduction.
 
-- **8.1 Who is affected.** Record: owners of BCM4384 / AP6684P modules,
-  e.g. SBCs and embedded boards.
-- **8.2 Trigger.** Record: without the patch, a DT with
-  `brcm,bcm4384-bt` gets no Bluetooth. Other attach paths miss the chip-
-  specific firmware name and keep the shared default address.
-- **8.3 Severity.** Record: the hardware does not work (or works with an
-  invalid shared address). This is enablement, not a crash: MEDIUM.
-- **8.4 Risk/benefit.** Record: the benefit is real for that hardware.
-  Risk is very low: 6 lines of table data that cannot affect other
-  chips.
+### Phase 8 — Impact and risk
 
-## Phase 9: Synthesis
+- **8.1 Record:** The affected population is systems using this codec
+  driver. The IRQ failure requires a configured IRQ. DT allocation
+  growth applies to DT-described devices, and clock-reference growth
+  depends on a supplied MCLK.
+- **8.2 Record:** The trigger is card teardown and another bind while
+  the codec’s I²C driver remains attached. One such cycle suffices for
+  the IRQ conflict. The failure does not require a timing race. The
+  verified manual route requires permission to write driver sysfs
+  attributes. I found no ordinary unprivileged audio-operation trigger
+  or field-frequency measurement.
+- **8.3 Record:** **HIGH for the affected card.** A retained non-shared
+  IRQ causes `-EBUSY` when probe requests it again, and ASoC propagates
+  the failure during card instantiation. Repeated probes also accumulate
+  resources acquired before that request. The evidence establishes loss
+  of audio-card availability. A kernel crash, security impact, or
+  system-wide OOM is unverified.
+- **8.4 Record:** **High benefit for affected systems, low-to-moderate
+  regression risk.** The patch restores card rebinding and bounds
+  resource acquisition. The main risks are the change in probe timing
+  and the lack of physical codec testing. A local test of the patched
+  callbacks passed repeated binds across both device IDs, DT and
+  platform-data paths, and IRQ-present and IRQ-absent configurations.
+  Four injected failure paths also passed using mocked providers.
 
-**9.1 Evidence.**
-- For: it fits the new device-ID exception. It is tiny, reviewed by two
-  people and tested on real hardware. It applies cleanly with no
-  dependencies.
-- Against: it is not a bug fix, and the DT binding yaml is not in this
-  tree (that only matters for documentation and schema checks).
-- Unresolved: whether any USB-attached BCM4384 reporting the same
-  default address exists. If one does, it would now be marked
-  unconfigured until an address is set. This is the intended behaviour
-  for a shared default address.
+### Phase 9 — Synthesis
 
-**9.2 Stable rules checklist.**
+- **9.1 Record:** Evidence for backporting includes a longstanding local
+  bug, a traceable card-registration failure, correct IRQ teardown
+  ordering, maintainer feedback incorporated into v2, clean application,
+  and successful compile and callback tests. Evidence against includes
+  patch length, earlier provider acquisition, and the DT allocation
+  retry change. Physical-hardware behavior and field incidence remain
+  unverified.
+- **9.2 Record:** Applying the requested criteria and the checkout’s
+  written size rule gives the following results. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-1. Obviously correct and tested: PASS. Table entries only, and the
-   author tested it on a VIM3.
-2. Real issue for users: PASS. The hardware does not work without it.
-3. Important: PASS under the device-ID exception.
-4. Small: PASS, 7 lines.
-5. No new features or APIs: PASS. Chip and OF IDs fall under the
-   exception.
-6. Applies to this tree: PASS.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | 1. Obviously correct and tested | **PASS** | Ownership and error
+  unwind agree with the local core. The object compiled and the mocked
+  callback tests passed. Physical validation remains open. |
+  | 2. Fixes a real user-affecting bug | **PASS** | The retained IRQ
+  prevents an affected card from rebinding. |
+  | 3. Fixes an important issue | **PASS** | Loss of the sound card and
+  repeated resource acquisition. |
+  | 4. Small and contained | **FAIL** on the written size limit | One
+  driver, but 129 added/deleted lines before context already exceed the
+  documented 100-line limit. Much of the diff passes the device to DT
+  helpers. |
+  | 5. No new feature or API | **PASS** | Existing hardware, properties,
+  register mappings, and public interfaces are preserved. |
+  | 6. Applies to the local tree | **PASS** | Clean application and
+  successful v7.3.6 object build. |
 
-**9.3 Exception category.** Record: device ID addition to an existing
-driver.
+- **9.3 Record:** No device-ID, quirk, DT-description, build, or
+  documentation exception applies. The technical case is the driver
+  lifecycle failure.
+- **9.4 Record:** I recommend the backport on technical merit despite
+  the size-limit miss. The changes that account for much of its length
+  address a separate, verified allocation leak in the same bind path,
+  and the entire fix applies without dependencies.
 
-**9.4 Decision.** YES for this tree.
+### Verification
 
-## Verification
-
-- [Phase 1] Read the full message with `git show c5b9532d041b0`: tags as
-  listed, no Fixes: or Reported-by:.
-- [Phase 2] Read the diff: 3 tables and 1 condition. Grep found no
-  existing 0x4119 or 0x2128 subver entries locally.
-- [Phase 2] Confirmed that hci_bcm.c:646-647 turns an invalid address
-  into `USE_BDADDR_PROPERTY`.
-- [Phase 3] `git describe --contains` put this commit at next-20261015,
-  so it landed in mainline after v7.3.
-- [Phase 3] The binding commit 4f532f7276269 changes only the yaml.
-- [Phase 4] `b4 dig -a` and the saved mbox showed the review replies and
-  the patchwork-bot "applied to bluetooth-next" notice. Grepping the
-  mbox found no stable mention and no NAK.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeded, and `git log v7.3..HEAD` on both files shows no related
-  change.
-- UNVERIFIED: whether any USB-attached BCM4384 exists in the field.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, `git describe HEAD`, and
+Makefile version. The matching project directory had no `memory/` index.
+A path-limited subject search found `116f1bd60ae3`. `git show` confirmed
+the message, author, trailers, and file. |
+| 2 | Resolved both supplied blob IDs. Compared the full diff, zero-
+context diff, hunk headers, and `--numstat`. Read the clock, regulator,
+IRQ devres, and device-detach implementations to check ownership and
+cleanup. |
+| 3 | Ran targeted blame on allocation, IRQ, and removal lines. Read the
+original driver. `merge-base --is-ancestor` placed its introduction
+after v4.4 and by v4.5-rc1 and confirmed ancestry to local `HEAD`.
+Checked path-limited file, function-name, series, and author history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revision threads,
+Brown’s clarification, the v2 cover letter, and the earlier WM8962
+report. Direct web fetch failed and direct HTTP returned 403. The first
+archive-library query needed configuration initialization, then
+retrieved subject matches. Some stable searches returned 404 or server
+errors. An exhaustive negative stable-list finding remains unverified. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace callback registration, card bind/unbind, error propagation, IRQ
+conflict handling, sysfs permissions, and the DA7219 comparison. |
+| 6 | Compared `HEAD` with the upstream parent, checked standard and
+supplied-context patches, applied the change to a temporary source copy,
+and built the codec object. `file` and `nm` confirmed an x86-64 object
+referencing the real IRQ, regulator, clock, and OF APIs. The checked-out
+codec source still matched `HEAD`. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the codec Makefile, device match
+tables, and the 20 most recent local codec-directory commits. |
+| 8 | Compiled and ran a temporary harness using the four patched
+lifecycle function bodies with mocked providers and register I/O. Eight
+repeated-bind configurations and four injected failures passed. An
+initial mock discarded a register argument and triggered a compiler
+warning. The corrected mock compiled with `-Wall -Werror`. No physical
+DA7217/DA7218 bind test was performed. |
+| 9 | Compared the verified impact, patch size, test coverage, and
+clean-apply result against the local stable rules. No crash,
+exploitability claim, or unverified mailing-list conclusion was used in
+the decision. |
 
 **YES**
 
- drivers/bluetooth/btbcm.c   | 6 +++++-
- drivers/bluetooth/hci_bcm.c | 1 +
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ sound/soc/codecs/da7218.c | 129 +++++++++++++++++++-------------------
+ 1 file changed, 65 insertions(+), 64 deletions(-)
 
-diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
-index 463d59890befe..63c4c788d9c48 100644
---- a/drivers/bluetooth/btbcm.c
-+++ b/drivers/bluetooth/btbcm.c
-@@ -31,6 +31,7 @@
- #define BDADDR_BCM4334B0 (&(bdaddr_t) {{0x00, 0x00, 0x00, 0xb0, 0x34, 0x43}})
- #define BDADDR_BCM4345C5 (&(bdaddr_t) {{0xac, 0x1f, 0x00, 0xc5, 0x45, 0x43}})
- #define BDADDR_BCM43341B (&(bdaddr_t) {{0xac, 0x1f, 0x00, 0x1b, 0x34, 0x43}})
-+#define BDADDR_BCM4384B0 (&(bdaddr_t) {{0x93, 0x76, 0x00, 0xb0, 0x84, 0x43}})
+diff --git a/sound/soc/codecs/da7218.c b/sound/soc/codecs/da7218.c
+index 93bd045ed8701..2ed34d8abc82e 100644
+--- a/sound/soc/codecs/da7218.c
++++ b/sound/soc/codecs/da7218.c
+@@ -2286,7 +2286,7 @@ static const struct of_device_id da7218_of_match[] = {
+ MODULE_DEVICE_TABLE(of, da7218_of_match);
  
- #define BCM_FW_NAME_LEN			64
- #define BCM_FW_NAME_COUNT_MAX		4
-@@ -130,7 +131,8 @@ int btbcm_check_bdaddr(struct hci_dev *hdev)
- 	    !bacmp(&bda->bdaddr, BDADDR_BCM4345C5) ||
- 	    !bacmp(&bda->bdaddr, BDADDR_BCM43430A0) ||
- 	    !bacmp(&bda->bdaddr, BDADDR_BCM43430A1) ||
--	    !bacmp(&bda->bdaddr, BDADDR_BCM43341B)) {
-+	    !bacmp(&bda->bdaddr, BDADDR_BCM43341B) ||
-+	    !bacmp(&bda->bdaddr, BDADDR_BCM4384B0)) {
- 		/* Try falling back to BDADDR EFI variable */
- 		if (btbcm_set_bdaddr_from_efi(hdev) != 0) {
- 			bt_dev_info(hdev, "BCM: Using default device address (%pMR)",
-@@ -514,6 +516,8 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
- 	{ 0x4106, "BCM4335A0"	},	/* 002.001.006 */
- 	{ 0x410c, "BCM43430B0"	},	/* 002.001.012 */
- 	{ 0x2119, "BCM4373A0"	},	/* 001.001.025 */
-+	{ 0x2128, "BCM4384A0"	},	/* 001.001.040 */
-+	{ 0x4119, "BCM4384B0"	},	/* 002.001.025 */
- 	{ }
- };
+ static enum da7218_micbias_voltage
+-	da7218_of_micbias_lvl(struct snd_soc_component *component, u32 val)
++	da7218_of_micbias_lvl(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 1200:
+@@ -2308,13 +2308,13 @@ static enum da7218_micbias_voltage
+ 	case 3000:
+ 		return DA7218_MICBIAS_3_0V;
+ 	default:
+-		dev_warn(component->dev, "Invalid micbias level");
++		dev_warn(dev, "Invalid micbias level");
+ 		return DA7218_MICBIAS_1_6V;
+ 	}
+ }
  
-diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
-index 9a103db7e3558..e70b9f3fd9685 100644
---- a/drivers/bluetooth/hci_bcm.c
-+++ b/drivers/bluetooth/hci_bcm.c
-@@ -1593,6 +1593,7 @@ static const struct of_device_id bcm_bluetooth_of_match[] = {
- 	{ .compatible = "brcm,bcm4349-bt", .data = &bcm43438_device_data },
- 	{ .compatible = "brcm,bcm43540-bt", .data = &bcm4354_device_data },
- 	{ .compatible = "brcm,bcm4335a0" },
-+	{ .compatible = "brcm,bcm4384-bt" },
- 	{ .compatible = "cypress,cyw4373a0-bt", .data = &cyw4373a0_device_data },
- 	{ .compatible = "infineon,cyw55572-bt", .data = &cyw55572_device_data },
- 	{ },
+ static enum da7218_mic_amp_in_sel
+-	da7218_of_mic_amp_in_sel(struct snd_soc_component *component, const char *str)
++	da7218_of_mic_amp_in_sel(struct device *dev, const char *str)
+ {
+ 	if (!strcmp(str, "diff")) {
+ 		return DA7218_MIC_AMP_IN_SEL_DIFF;
+@@ -2323,39 +2323,39 @@ static enum da7218_mic_amp_in_sel
+ 	} else if (!strcmp(str, "se_n")) {
+ 		return DA7218_MIC_AMP_IN_SEL_SE_N;
+ 	} else {
+-		dev_warn(component->dev, "Invalid mic input type selection");
++		dev_warn(dev, "Invalid mic input type selection");
+ 		return DA7218_MIC_AMP_IN_SEL_DIFF;
+ 	}
+ }
+ 
+ static enum da7218_dmic_data_sel
+-	da7218_of_dmic_data_sel(struct snd_soc_component *component, const char *str)
++	da7218_of_dmic_data_sel(struct device *dev, const char *str)
+ {
+ 	if (!strcmp(str, "lrise_rfall")) {
+ 		return DA7218_DMIC_DATA_LRISE_RFALL;
+ 	} else if (!strcmp(str, "lfall_rrise")) {
+ 		return DA7218_DMIC_DATA_LFALL_RRISE;
+ 	} else {
+-		dev_warn(component->dev, "Invalid DMIC data type selection");
++		dev_warn(dev, "Invalid DMIC data type selection");
+ 		return DA7218_DMIC_DATA_LRISE_RFALL;
+ 	}
+ }
+ 
+ static enum da7218_dmic_samplephase
+-	da7218_of_dmic_samplephase(struct snd_soc_component *component, const char *str)
++	da7218_of_dmic_samplephase(struct device *dev, const char *str)
+ {
+ 	if (!strcmp(str, "on_clkedge")) {
+ 		return DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 	} else if (!strcmp(str, "between_clkedge")) {
+ 		return DA7218_DMIC_SAMPLE_BETWEEN_CLKEDGE;
+ 	} else {
+-		dev_warn(component->dev, "Invalid DMIC sample phase");
++		dev_warn(dev, "Invalid DMIC sample phase");
+ 		return DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 	}
+ }
+ 
+ static enum da7218_dmic_clk_rate
+-	da7218_of_dmic_clkrate(struct snd_soc_component *component, u32 val)
++	da7218_of_dmic_clkrate(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 1500000:
+@@ -2363,13 +2363,13 @@ static enum da7218_dmic_clk_rate
+ 	case 3000000:
+ 		return DA7218_DMIC_CLK_3_0MHZ;
+ 	default:
+-		dev_warn(component->dev, "Invalid DMIC clock rate");
++		dev_warn(dev, "Invalid DMIC clock rate");
+ 		return DA7218_DMIC_CLK_3_0MHZ;
+ 	}
+ }
+ 
+ static enum da7218_hpldet_jack_rate
+-	da7218_of_jack_rate(struct snd_soc_component *component, u32 val)
++	da7218_of_jack_rate(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 5:
+@@ -2389,13 +2389,13 @@ static enum da7218_hpldet_jack_rate
+ 	case 640:
+ 		return DA7218_HPLDET_JACK_RATE_640US;
+ 	default:
+-		dev_warn(component->dev, "Invalid jack detect rate");
++		dev_warn(dev, "Invalid jack detect rate");
+ 		return DA7218_HPLDET_JACK_RATE_40US;
+ 	}
+ }
+ 
+ static enum da7218_hpldet_jack_debounce
+-	da7218_of_jack_debounce(struct snd_soc_component *component, u32 val)
++	da7218_of_jack_debounce(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 0:
+@@ -2407,13 +2407,13 @@ static enum da7218_hpldet_jack_debounce
+ 	case 4:
+ 		return DA7218_HPLDET_JACK_DEBOUNCE_4;
+ 	default:
+-		dev_warn(component->dev, "Invalid jack debounce");
++		dev_warn(dev, "Invalid jack debounce");
+ 		return DA7218_HPLDET_JACK_DEBOUNCE_2;
+ 	}
+ }
+ 
+ static enum da7218_hpldet_jack_thr
+-	da7218_of_jack_thr(struct snd_soc_component *component, u32 val)
++	da7218_of_jack_thr(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 84:
+@@ -2425,76 +2425,76 @@ static enum da7218_hpldet_jack_thr
+ 	case 96:
+ 		return DA7218_HPLDET_JACK_THR_96PCT;
+ 	default:
+-		dev_warn(component->dev, "Invalid jack threshold level");
++		dev_warn(dev, "Invalid jack threshold level");
+ 		return DA7218_HPLDET_JACK_THR_84PCT;
+ 	}
+ }
+ 
+-static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *component)
++static struct da7218_pdata *da7218_of_to_pdata(struct device *dev,
++					       struct da7218_priv *da7218)
+ {
+-	struct da7218_priv *da7218 = snd_soc_component_get_drvdata(component);
+-	struct device_node *np = component->dev->of_node;
++	struct device_node *np = dev->of_node;
+ 	struct device_node *hpldet_np;
+ 	struct da7218_pdata *pdata;
+ 	struct da7218_hpldet_pdata *hpldet_pdata;
+ 	const char *of_str;
+ 	u32 of_val32;
+ 
+-	pdata = devm_kzalloc(component->dev, sizeof(*pdata), GFP_KERNEL);
++	pdata = devm_kzalloc(dev, sizeof(*pdata), GFP_KERNEL);
+ 	if (!pdata)
+ 		return NULL;
+ 
+ 	if (of_property_read_u32(np, "dlg,micbias1-lvl-millivolt", &of_val32) >= 0)
+-		pdata->micbias1_lvl = da7218_of_micbias_lvl(component, of_val32);
++		pdata->micbias1_lvl = da7218_of_micbias_lvl(dev, of_val32);
+ 	else
+ 		pdata->micbias1_lvl = DA7218_MICBIAS_1_6V;
+ 
+ 	if (of_property_read_u32(np, "dlg,micbias2-lvl-millivolt", &of_val32) >= 0)
+-		pdata->micbias2_lvl = da7218_of_micbias_lvl(component, of_val32);
++		pdata->micbias2_lvl = da7218_of_micbias_lvl(dev, of_val32);
+ 	else
+ 		pdata->micbias2_lvl = DA7218_MICBIAS_1_6V;
+ 
+ 	if (!of_property_read_string(np, "dlg,mic1-amp-in-sel", &of_str))
+ 		pdata->mic1_amp_in_sel =
+-			da7218_of_mic_amp_in_sel(component, of_str);
++			da7218_of_mic_amp_in_sel(dev, of_str);
+ 	else
+ 		pdata->mic1_amp_in_sel = DA7218_MIC_AMP_IN_SEL_DIFF;
+ 
+ 	if (!of_property_read_string(np, "dlg,mic2-amp-in-sel", &of_str))
+ 		pdata->mic2_amp_in_sel =
+-			da7218_of_mic_amp_in_sel(component, of_str);
++			da7218_of_mic_amp_in_sel(dev, of_str);
+ 	else
+ 		pdata->mic2_amp_in_sel = DA7218_MIC_AMP_IN_SEL_DIFF;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic1-data-sel", &of_str))
+-		pdata->dmic1_data_sel =	da7218_of_dmic_data_sel(component, of_str);
++		pdata->dmic1_data_sel =	da7218_of_dmic_data_sel(dev, of_str);
+ 	else
+ 		pdata->dmic1_data_sel =	DA7218_DMIC_DATA_LRISE_RFALL;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic1-samplephase", &of_str))
+ 		pdata->dmic1_samplephase =
+-			da7218_of_dmic_samplephase(component, of_str);
++			da7218_of_dmic_samplephase(dev, of_str);
+ 	else
+ 		pdata->dmic1_samplephase = DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 
+ 	if (of_property_read_u32(np, "dlg,dmic1-clkrate-hz", &of_val32) >= 0)
+-		pdata->dmic1_clk_rate = da7218_of_dmic_clkrate(component, of_val32);
++		pdata->dmic1_clk_rate = da7218_of_dmic_clkrate(dev, of_val32);
+ 	else
+ 		pdata->dmic1_clk_rate = DA7218_DMIC_CLK_3_0MHZ;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic2-data-sel", &of_str))
+-		pdata->dmic2_data_sel = da7218_of_dmic_data_sel(component, of_str);
++		pdata->dmic2_data_sel = da7218_of_dmic_data_sel(dev, of_str);
+ 	else
+ 		pdata->dmic2_data_sel =	DA7218_DMIC_DATA_LRISE_RFALL;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic2-samplephase", &of_str))
+ 		pdata->dmic2_samplephase =
+-			da7218_of_dmic_samplephase(component, of_str);
++			da7218_of_dmic_samplephase(dev, of_str);
+ 	else
+ 		pdata->dmic2_samplephase = DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 
+ 	if (of_property_read_u32(np, "dlg,dmic2-clkrate-hz", &of_val32) >= 0)
+-		pdata->dmic2_clk_rate = da7218_of_dmic_clkrate(component, of_val32);
++		pdata->dmic2_clk_rate = da7218_of_dmic_clkrate(dev, of_val32);
+ 	else
+ 		pdata->dmic2_clk_rate = DA7218_DMIC_CLK_3_0MHZ;
+ 
+@@ -2508,7 +2508,7 @@ static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *compone
+ 		if (!hpldet_np)
+ 			return pdata;
+ 
+-		hpldet_pdata = devm_kzalloc(component->dev, sizeof(*hpldet_pdata),
++		hpldet_pdata = devm_kzalloc(dev, sizeof(*hpldet_pdata),
+ 					    GFP_KERNEL);
+ 		if (!hpldet_pdata) {
+ 			of_node_put(hpldet_np);
+@@ -2519,14 +2519,14 @@ static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *compone
+ 		if (of_property_read_u32(hpldet_np, "dlg,jack-rate-us",
+ 					 &of_val32) >= 0)
+ 			hpldet_pdata->jack_rate =
+-				da7218_of_jack_rate(component, of_val32);
++				da7218_of_jack_rate(dev, of_val32);
+ 		else
+ 			hpldet_pdata->jack_rate = DA7218_HPLDET_JACK_RATE_40US;
+ 
+ 		if (of_property_read_u32(hpldet_np, "dlg,jack-debounce",
+ 					 &of_val32) >= 0)
+ 			hpldet_pdata->jack_debounce =
+-				da7218_of_jack_debounce(component, of_val32);
++				da7218_of_jack_debounce(dev, of_val32);
+ 		else
+ 			hpldet_pdata->jack_debounce =
+ 				DA7218_HPLDET_JACK_DEBOUNCE_2;
+@@ -2534,7 +2534,7 @@ static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *compone
+ 		if (of_property_read_u32(hpldet_np, "dlg,jack-threshold-pct",
+ 					 &of_val32) >= 0)
+ 			hpldet_pdata->jack_thr =
+-				da7218_of_jack_thr(component, of_val32);
++				da7218_of_jack_thr(dev, of_val32);
+ 		else
+ 			hpldet_pdata->jack_thr = DA7218_HPLDET_JACK_THR_84PCT;
+ 
+@@ -2626,18 +2626,7 @@ static int da7218_handle_supplies(struct snd_soc_component *component)
+ 	struct da7218_priv *da7218 = snd_soc_component_get_drvdata(component);
+ 	struct regulator *vddio;
+ 	u8 io_voltage_lvl = DA7218_IO_VOLTAGE_LEVEL_2_5V_3_6V;
+-	int i, ret;
+-
+-	/* Get required supplies */
+-	for (i = 0; i < DA7218_NUM_SUPPLIES; ++i)
+-		da7218->supplies[i].supply = da7218_supply_names[i];
+-
+-	ret = devm_regulator_bulk_get(component->dev, DA7218_NUM_SUPPLIES,
+-				      da7218->supplies);
+-	if (ret) {
+-		dev_err(component->dev, "Failed to get supplies\n");
+-		return ret;
+-	}
++	int ret;
+ 
+ 	/* Determine VDDIO voltage provided */
+ 	vddio = da7218->supplies[DA7218_SUPPLY_VDDIO].consumer;
+@@ -2875,21 +2864,8 @@ static int da7218_probe(struct snd_soc_component *component)
+ 	if (ret)
+ 		return ret;
+ 
+-	/* Handle DT/Platform data */
+-	if (component->dev->of_node)
+-		da7218->pdata = da7218_of_to_pdata(component);
+-	else
+-		da7218->pdata = dev_get_platdata(component->dev);
+-
+ 	da7218_handle_pdata(component);
+ 
+-	/* Check if MCLK provided, if not the clock is NULL */
+-	da7218->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(da7218->mclk)) {
+-		ret = PTR_ERR(da7218->mclk);
+-		goto err_disable_reg;
+-	}
+-
+ 	/* Default PC to free-running */
+ 	snd_soc_component_write(component, DA7218_PC_COUNT, DA7218_PC_FREERUN_MASK);
+ 
+@@ -2953,10 +2929,10 @@ static int da7218_probe(struct snd_soc_component *component)
+ 	}
+ 
+ 	if (da7218->irq) {
+-		ret = devm_request_threaded_irq(component->dev, da7218->irq, NULL,
+-						da7218_irq_thread,
+-						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+-						"da7218", component);
++		ret = request_threaded_irq(da7218->irq, NULL,
++					   da7218_irq_thread,
++					   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
++					   "da7218", component);
+ 		if (ret != 0) {
+ 			dev_err(component->dev, "Failed to request IRQ %d: %d\n",
+ 				da7218->irq, ret);
+@@ -2977,6 +2953,9 @@ static void da7218_remove(struct snd_soc_component *component)
+ {
+ 	struct da7218_priv *da7218 = snd_soc_component_get_drvdata(component);
+ 
++	if (da7218->irq)
++		free_irq(da7218->irq, component);
++
+ 	regulator_bulk_disable(DA7218_NUM_SUPPLIES, da7218->supplies);
+ }
+ 
+@@ -3247,7 +3226,7 @@ static const struct regmap_config da7218_regmap_config = {
+ static int da7218_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct da7218_priv *da7218;
+-	int ret;
++	int i, ret;
+ 
+ 	da7218 = devm_kzalloc(&i2c->dev, sizeof(*da7218), GFP_KERNEL);
+ 	if (!da7218)
+@@ -3272,6 +3251,28 @@ static int da7218_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	/* Get required supplies */
++	for (i = 0; i < DA7218_NUM_SUPPLIES; ++i)
++		da7218->supplies[i].supply = da7218_supply_names[i];
++
++	ret = devm_regulator_bulk_get(&i2c->dev, DA7218_NUM_SUPPLIES,
++				      da7218->supplies);
++	if (ret) {
++		dev_err(&i2c->dev, "Failed to get supplies\n");
++		return ret;
++	}
++
++	/* Check if MCLK provided, if not the clock is NULL */
++	da7218->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(da7218->mclk))
++		return PTR_ERR(da7218->mclk);
++
++	/* Handle DT/Platform data */
++	if (i2c->dev.of_node)
++		da7218->pdata = da7218_of_to_pdata(&i2c->dev, da7218);
++	else
++		da7218->pdata = dev_get_platdata(&i2c->dev);
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 			&soc_component_dev_da7218, &da7218_dai, 1);
+ 	if (ret < 0) {
 -- 
 2.53.0
 
