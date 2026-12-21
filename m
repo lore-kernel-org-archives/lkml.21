@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875422;
-	b=Kmqb24pbDbPRmwQIis2SDtE8W+Xq3aaTes1EpNw9iQr9D5wdupb9drU3QNjEpQRnGInd
-	 UQr/2CbKqJ+y8EuS6n8xAt9ruuZ8oSBi/PiXeeoXoQivCQ/E/GXLnSYMn8SyO4BR/qdh4
-	 98/YHojlD0GYiGpNrUvix90BX0VVnEuhiq3VOASepLcpshvLqyCwkU6RWIeE8TfymNER3
-	 6ET1FUvc9VLpZ8WGDkhIdoGimJx8bwVbjJWQbUNdk809Rb3YUhKLjSe4kKqjS9n4X2hor
-	 D+rw/JHeztLUMuCsagmyQtKpZipA6bPeJRB9dOl+lMmOgLfg07mzpmAw6WUTnYs6WIg==
+	t=1797875425;
+	b=Mx37/JjK7VYxzrDRku6U5+JDV501eM4aqLefivS5sk4WHnhoxKr45nCJVJLKFrhelI/H
+	 AuIVpfsVz8Rs8Icyf7ttd3c6StWmX095/EO1mYe8fWqaFRwPnIR7kyEqPeNOPauPFUtr8
+	 lueViStBvb+UEjWhnGh4s1vJoLKMEgqn4ezThz/xOlOTZ1TMKnJYsEgAZlNIAdpPAa7KZ
+	 txim8fYTxaLZrgM3+hXeHNyKc/xKWOpNhxttgf6V3bGf/Sfw+MdQb7hUrzIkGBHN8i+Lc
+	 MRnCjisaKyg+4xidNqKJ6jumLW3VXuFhuhOERqEBSjuicrC2ReOA01luYwPTjqlHksQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=F38i6asvEhEYbdRWS/aMLDaU5nHy8wg0dX5kfqw0Gss=;
-	b=BzBKVsESNk1WHIwv1G9vggbgX1mqumcg+q0LSbN3RHlphKsgim9sctEx3woSN22Q6Gs2
-	 roDcSjMFMSgtlxHViAjrSyayFI0twB2NVpy2pUVKJYLAdHn8nj3q5yy0je8aSLpo1S088
-	 1L9nukPm0I11KOPSui9cuB1K4Cf7dGJ4EKXy0Af8azi+EfwA5ow2NGx4gTZ23ccIYKqVF
-	 5fOKjmro/mbE8Hvhj1oKAN5VDbPTPNaZPo9s+R6B25ExC4nWkRuKKX2tUYtSOfIWe6nmG
-	 w+jBn0s9z24eybRM8E0hyuHsHDAhZUkiaH+edmACPfnEENXLzqswRsHQo7KVvkWD+9Q==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=ojbcg7XJ2c7ZeNcMY6kefWJZsHupPU+pgC0H02VXaC8=;
+	b=yDDPEhjGZ4ud/E0N+AP5ZwDuqqfhaZygdbBQh1Ah3I50JdVPI91u9fB+AwJoizN7+BBk
+	 hGOBz7RLt8d53OcJmO4gfrQ01bGNekGTKi/txyxwNgbyvPuHaRDo0sybBJ7FNje1HsHtY
+	 Pn41jt6mkC9by3Jg8pZ/56/w6PU8dZa/c8YiE+1DMVMBg5Hk60eOmX/orFbbKwzpaWcqg
+	 MKJyTpBObciu/otAfmM4+KSKtxZFp8V0ziRUvNbaCqBDD/HmSWXnmx1gDttfxR9zgzak1
+	 MvUy/pj8O1jY0PGJRNv44TTMIdsOXFC9PTzarAcOGMJMp8cRWSIZsP/FVuuWFRQ+cqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaGmBRrW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqn7JKxJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0649606BA77;
-	Mon, 21 Dec 2026 17:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1A960DAA1A;
+	Mon, 21 Dec 2026 17:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaGmBRrW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B602F1F000D9;
-	Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqn7JKxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229D31F000DB;
+	Mon, 21 Dec 2026 17:50:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875421;
-	bh=F38i6asvEhEYbdRWS/aMLDaU5nHy8wg0dX5kfqw0Gss=;
+	s=k20260515; t=1797875425;
+	bh=ojbcg7XJ2c7ZeNcMY6kefWJZsHupPU+pgC0H02VXaC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WaGmBRrWkpkNZhLMOzAdaqcNpDDpzN+YP/GeTeOgSf7HqGYyUMpmva9A0FQyDnlWZ
-	 iUF8yKCiE2BFIv1dDN4ayO09T5QwTHqbLvaL0pE2UMOOxIdpCjp60niW8aBWJizATn
-	 nlJuE1sfjQGE7IiL26wj7dAx6r6XLw+CQgvtjn2FY9KMYLP7mUvQD69lKVswX6bssz
-	 jJZLNaY1Tf5fgm1Ucky44lAxX042KHlojxtRKCZ+IJDgYURTFmP0xAabbO7w3JUlRs
-	 FxT45LYbZCVELEJ04U0XRY/HhIZZtlwQ17nRG3+8vnfxoekRwNjWKDaEHe33hDeumn
-	 zYsE3RNZHv38w==
+	b=dqn7JKxJsHAKc7Wl1jyFtQi0uDrakfjSWvwRZOSfQE56Ol26mIZXouB3LkZTJbG9P
+	 9Po97J8nzFhybifyJ0DRdGoBpabppTAlaIGg3cD5oCtAxZQCVxEeMrQKaq/Y4JxJyA
+	 GoANWwTguqKvtWEoulKBNSKU4Ho4OSwswcS/FZVvoDJow5dQzw+Lat5AsKLM2WURMO
+	 c9LIlKP4L9q/ZUFuLSEX8OxSpO42t4cor7L6uH37t5Gf2iH5hWz03pXylJhcCm6GS4
+	 psk4P0PoWBL1ChBs8fdI0eBaSOdmT6lV+Wvaya0QRcAE8ztYdtXEKz8UWBekPM5MFX
+	 A2NmnO/7Y3lhw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Navon John Lukose <navonjohnlukose@gmail.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Ernst Persson <ernstp@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: ideapad-laptop: Add Yoga Pro 7 14IAH10 Mode key
-Date: Mon, 21 Dec 2026 12:08:46 -0500
-Message-ID: <20261221171316.1184659-1211-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Extend quirk for HP Pavilion All-in-One 27-ca1xxx
+Date: Mon, 21 Dec 2026 12:08:48 -0500
+Message-ID: <20261221171316.1184659-1213-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,331 +65,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Navon John Lukose <navonjohnlukose@gmail.com>
+From: Ernst Persson <ernstp@gmail.com>
 
-[ Upstream commit 995b085f0e287fcab7075d635580dcf436cc8bab ]
+[ Upstream commit 8d61d55bedb7e1ee553ec3f43a9dc0feecb9da3c ]
 
-The F9 "Mode" key emits WMI fn-key event 0x46, which the keymap does not
-cover, so it reaches userspace as KEY_UNKNOWN and cannot be remapped from
-there. Under Windows it opens a performance profile chooser. The Fn+Q
-button already cycles platform_profile through
-ideapad_check_special_buttons(), so map 0x46 to KEY_PROG4 as a
-user-assignable key rather than cycling the profile a second way.
+A quirk was added in commit 704de5697008 ("ALSA: hda/realtek: Add quirk
+for HP Pavilion All-in-One 27-ca1xxx")
+Also enable the quirk for the actual 89e9 model named there.
 
-Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260914134216.1295740-1-navonjohnlukose@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=216139
+Signed-off-by: Ernst Persson <ernstp@gmail.com>
+Link: https://patch.msgid.link/20261027-realtek-alc274-v1-1-c0eae15d0c55@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `995b085f0e287` to the checked-out Linux `v7.3.6` tree.** The
-Yoga Pro 7 14IAH10’s F9 Mode key produces a firmware event the driver
-already receives. The missing keymap entry makes Linux report
-`KEY_UNKNOWN` and reject attempts to remap that scancode. I verified
-both behaviors against the local code. With the candidate applied to an
-isolated copy, the same test produced a `KEY_PROG4` press and release
-and successfully remapped the key. The patch applies cleanly. [Hardware
-measurements and patch](https://lore.kernel.org/all/20260914134216.12957
-40-1-navonjohnlukose@gmail.com/)
+## Analysis: 8d61d55bedb7e "ALSA: hda/realtek: Extend quirk for HP
+Pavilion All-in-One 27-ca1xxx" for the 7.3.y tree (v7.3.6)
 
-## Phase 1 — Commit message
+The patch adds one PCI subsystem ID, HP 103c:0x89e9, to two tables: the
+Realtek fixup table and the HDA controller power_save denylist. Both
+tables already hold the same quirk for the sibling board 103c:0x8a6b,
+added by 704de5697008e, which is in v7.3. This is a hardware quirk for a
+driver that already exists here, it applies cleanly, and it carries
+almost no risk.
 
-- **1.1 Record:** Subsystem `platform/x86`, driver `ideapad-laptop`,
-  verb `Add`. The stated intent is to make the existing F9 Mode key
-  assignable on the Yoga Pro 7 14IAH10.
-- **1.2 Record:** The commit has five trailers, in order: `Signed-off-
-  by: Navon John Lukose <navonjohnlukose@gmail.com>`, `Reviewed-by: Hans
-  de Goede <johannes.goede@oss.qualcomm.com>`, `Link:` to the v2
-  submission, `Reviewed-by: Ilpo Järvinen
-  <ilpo.jarvinen@linux.intel.com>`, and `Signed-off-by: Ilpo Järvinen
-  <ilpo.jarvinen@linux.intel.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailers. [Linked v2 submissio
-  n](https://patch.msgid.link/20260914134216.1295740-1-
-  navonjohnlukose@gmail.com)
-- **1.3 Record:** The author reports that F9 emits WMI event `0x46` and
-  opens a profile chooser under Windows. Linux lacks the mapping. Fn+Q
-  already cycles profiles through a separate path. The message specifies
-  the laptop model but gives no affected kernel version or crash report.
-- **1.4 Record:** The subject describes an addition, but the body
-  identifies a concrete failure: an ordinary keypress reaches the input
-  subsystem, yet the standard keymap interface cannot assign it a usable
-  keycode.
+### Phase 1: Commit message
+- **1.1 Subject.** Subsystem `ALSA: hda/realtek`, verb "Extend". It
+  enables an existing quirk for one more HP All-in-One board.
+- **1.2 Tags.** Link to bugzilla.kernel.org #216139. Signed-off-by Ernst
+  Persson, the author. Link to the patch msgid. Signed-off-by Takashi
+  Iwai, the ALSA maintainer. There is no Reported-by, Tested-by, Fixes:
+  or Cc: stable.
+- **1.3 Body.** It points to 704de5697008e, which added the quirk for
+  0x8a6b, and says the quirk should also cover "the actual 89e9 model
+  named there". In mainline, the denylist entry for 0x8a6b is already
+  labelled "HP 89E9". 704de5697008e describes the symptom on this
+  machine family: no sound from the internal speakers or the headphone
+  jack, plus clicks and pops unless power_save is disabled.
+- **1.4 Hidden fix?** No. It is openly a quirk-table addition, meant to
+  make audio work on 89e9 boards.
 
-## Phase 2 — Diff
+### Phase 2: Diff
+- **2.1 Scope.** Two files, +2/-0 lines, data tables only:
+  - `alc269_fixup_tbl[]` in `sound/hda/codecs/realtek/alc269.c`
+  - `power_save_denylist[]` in `sound/hda/controllers/intel.c`
+- **2.2 Effect.** Before the patch, a 103c:89e9 machine gets no fixup
+  and power_save stays on. After it, that machine gets
+  `ALC274_FIXUP_HP_VERBS`: COEF writes chained to
+  `ALC274_FIXUP_HP_89E9_GPIO`, which toggles GPIO to enable the amp. Its
+  controller is also forced to power_save=0.
+- **2.3 Category.** Hardware quirk (category h).
+- **2.4 Quality.** It is obviously correct: it copies the 0x8a6b entries
+  exactly. Only machines with SSID 103c:89e9 are affected, and nothing
+  else in `sound/hda/` uses 89e9.
 
-- **2.1 Record:** One file, one hunk, **2 insertions, 0 deletions**. The
-  additions are a comment and one `KE_KEY` initializer in
-  `ideapad_keymap[]`. No function changes. [Local keymap](
-  /home/sasha/linux-cve/drivers/platform/x86/lenovo/ideapad-
-  laptop.c:1317)
-- **2.2 Record:** Before the change, the normal F9 input path looks up
-  `0x146` (`0x46 | IDEAPAD_WMI_KEY`), misses, and emits `KEY_UNKNOWN`.
-  Afterward, that lookup finds `KEY_PROG4` and emits its press and
-  release. The new entry also gives the remapping code a scancode it can
-  update. [Sparse-keymap reporting](/home/sasha/linux-
-  cve/drivers/input/sparse-keymap.c:273) ·
-  [Remapping](/home/sasha/linux-cve/drivers/input/sparse-keymap.c:133)
-- **2.3 Record:** This is a hardware input mapping omission. The driver
-  already decodes the firmware event, and the input subsystem already
-  defines and handles `KEY_PROG4`. [WMI dispatch](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2300) · [Input
-  keycode definition](/home/sasha/linux-cve/include/uapi/linux/input-
-  event-codes.h:281)
-- **2.4 Record:** The fix is surgical. The main scope consideration is
-  that the table is shared: any machine using this driver’s WMI fn-key
-  path and emitting `0x46` gets the mapping. The patch adds no model
-  check, profile operation, locking, or error path.
+### Phase 3: Git history
+- **3.1 Blame.** Both 0x8a6b lines come from 704de5697008e. `git
+  describe --contains` puts that commit in next-20260722, and `merge-
+  base --is-ancestor 704de5697008e v7.3` confirms it is in v7.3.
+- **3.2 Fixes: target.** There is no Fixes: tag. The commit it builds
+  on, 704de5697008e, is in this tree.
+- **3.3 Related changes.** There are no other 89e9/ALC274 follow-ups
+  between 704de5697008e and origin/master. The patch is standalone, not
+  part of a series.
+- **3.4 Author.** This is Ernst Persson's only commit under `sound/` in
+  origin/master, so the author is most likely an affected user. The
+  maintainer applied it.
+- **3.5 Dependencies.** `ALC274_FIXUP_HP_VERBS`,
+  `ALC274_FIXUP_HP_89E9_GPIO` and `alc274_fixup_hp_89e9_amp()` are all
+  present in this tree (alc269.c:4064, 7235, 7239).
 
-## Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1 Thread.** Fetched with `lei q` on msgid 20261027-realtek-
+  alc274-v1-1-c0eae15d0c55@gmail.com. There was a single v1, and Takashi
+  Iwai replied "Applied now. Thanks." 26 minutes after posting. There
+  were no objections and no further revisions.
+- **4.2 Reviewers.** The ALSA maintainer applied it directly.
+- **4.3 Bug report.** bugzilla #216139 returned HTTP 403, so I could not
+  read the reporter details.
+- **4.4 Series.** This is a single patch.
+- **4.5 Stable discussion.** None appears in the thread.
 
-- **3.1 Record:** Blame traces the WMI scancode dispatch to
-  `f32e02417614`, present by `v6.2-rc1`, and the neighboring `0x44`,
-  `0x45`, and `0x3d` mappings to `02c6e43397c39`. Both commits are
-  ancestors of local `HEAD`. This dates the event path. The first kernel
-  used on hardware emitting `0x46` is unverified.
-- **3.2 Record:** No `Fixes:` target exists to follow. The evidence
-  establishes a missing mapping, with no identified commit that removed
-  it.
-- **3.3 Record:** Local file history includes a screenshot-key
-  reassignment, driver unregistration fix, and ACPI serialization
-  change. A nearby upstream patch, `ccc8c8481c1fc`, maps Smart Connect
-  scancode `0x48`. Its diff is independent of F9.
-- **3.4 Record:** The path-limited author search found this candidate as
-  Navon John Lukose’s only matching `drivers/platform/x86` commit on
-  `origin/master`, and none on local `HEAD`. `MAINTAINERS` lists Ike
-  Panhc for this driver and both reviewers, Hans de Goede and Ilpo
-  Järvinen, for x86 platform drivers. [Driver
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:12571) · [Subsystem
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
-- **3.5 Record:** The local tree supplies the WMI dispatch, scancode
-  namespace, sparse-keymap support, and keycode. The candidate is
-  standalone.
+### Phase 5: Code semantics
+- **5.1 Functions.** The diff changes no functions, only two tables.
+- **5.2 Callers.** `alc269_fixup_tbl` is consumed by
+  `snd_hda_pick_fixup()` during codec probe. `power_save_denylist` is
+  consumed by `set_default_power_save()` through
+  `snd_pci_quirk_lookup()`.
+- **5.3 Callees.** `alc274_fixup_hp_89e9_amp()` toggles GPIO 0x03 with a
+  100 ms sleep on `HDA_FIXUP_ACT_INIT`.
+- **5.4 Reachability.** Both lookups run at boot and probe on the
+  matching HP hardware.
+- **5.5 Similar patterns.** This is the routine HP SSID-quirk pattern
+  seen throughout the table.
 
-## Phase 4 — Mailing-list evidence
+### Phase 6: This tree
+- **6.1 Code present.** The tree is v7.3.6, and both the 0x8a6b quirk
+  and the fixup chain are present.
+- **6.2 Applying.** `git apply --check` succeeds with only line offsets
+  (-167 and -1).
+- **6.3 Existing 89e9 entry.** None exists in this tree.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to v2 and found
-  two revisions. On v1, Hans asked whether F9 should cycle profiles and
-  whether another key already did so. The author measured the two keys
-  separately and clarified the rationale in v2. Hans reviewed v2. Mark
-  Pearson preferred allowing either key to cycle profiles and suggested
-  `KEY_PERFORMANCE` as another possibility. His concern was the default
-  action. The retrieved threads contain no formal NAK or stable
-  nomination. [v1 review](https://lore.kernel.org/all/2eab84cb-6d2f-
-  4ec3-9869-e2aa9c1d75da@kernel.org/) · [Hans’s v2
-  review](https://lore.kernel.org/all/33b9e7fb-
-  be66-4680-b0c0-8c3f6cfa2671@kernel.org/) · [Mark’s reply](https://lore
-  .kernel.org/all/3c345c9f-ca1b-4f77-9641-
-  cb026704c6c1@app.fastmail.com/)
-- **4.2 Record:** `b4 dig -w` identified the author, Ike Panhc, Hans de
-  Goede, Ilpo Järvinen, Mark Pearson, Derek John Clark, `platform-
-  driver-x86`, and `linux-kernel` as original participants or
-  recipients. The driver and subsystem maintainers were included.
-- **4.3 Record:** The author tested a **Yoga Pro 7 14IAH10, machine type
-  83KF, BIOS QGCN35WW**, using dynamic debug and a probe on
-  `platform_profile_cycle()`. Two F9 presses produced two `0x46` events
-  and no profile change. Two Fn+Q presses produced two profile-cycle
-  calls from the ACPI path and no WMI fn-key event. This establishes one
-  observed machine. [Author’s measurements](https://lore.kernel.org/all/
-  20260914134216.1295740-1-navonjohnlukose@gmail.com/)
-- **4.4 Record:** v1 and v2 are revisions of one patch. The review
-  record identifies it as `1/1`. No companion patch is needed.
-- **4.5 Record:** Focused stable-archive searches for `14IAH10` with
-  `Mode` in the subject, and for `14IAH10` with `KEY_PROG4` in the
-  message, returned zero results. I found no stable-specific technical
-  objection or nomination. [Stable archive
-  search](https://lore.kernel.org/stable/?q=s%3A14IAH10+AND+s%3AMode)
+### Phase 7: Subsystem
+- **7.1 Subsystem.** HDA Realtek codec quirks, a common driver. Each
+  quirk affects only the matching hardware.
+- **7.2 Activity.** Quirk additions are frequent here and routinely go
+  to stable.
 
-## Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1 Who is affected.** Owners of HP Pavilion All-in-One 27-ca1xxx
+  machines with SSID 103c:89e9.
+- **8.2 Trigger.** Every boot on that hardware.
+- **8.3 Severity.** Inferred from 704de5697008e, not checked against
+  #216139: no speaker or headphone output, and pops while power_save is
+  on. For those users this is MEDIUM-HIGH, because audio does not work
+  at all.
+- **8.4 Risk vs benefit.** Two table lines limited to one SSID, so the
+  risk is very low. The benefit is working audio on real hardware.
 
-- **5.1 Record:** The only modified symbol is the data table
-  `ideapad_keymap[]`.
-- **5.2 Record:** During platform probe, `ideapad_acpi_add()` calls
-  `ideapad_input_init()`, which installs the table with
-  `sparse_keymap_setup()` and registers the “Ideapad extra buttons”
-  input device. [Probe call](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2405) · [Input
-  setup](/home/sasha/linux-cve/drivers/platform/x86/lenovo/ideapad-
-  laptop.c:1375)
-- **5.3 Record:** At runtime, `ideapad_input_report()` calls
-  `sparse_keymap_report_event()` with autorelease enabled. Separately,
-  `sparse_keymap_setkeycode()` requires an existing `KE_KEY` entry and
-  returns `-EINVAL` when lookup fails. This explains why the missing row
-  affects both reporting and remapping. [Driver
-  reporting](/home/sasha/linux-cve/drivers/platform/x86/lenovo/ideapad-
-  laptop.c:1419) · [Sparse-keymap setter](/home/sasha/linux-
-  cve/drivers/input/sparse-keymap.c:133)
-- **5.4 Record:** A physical F9 press reaches the WMI notification
-  callback, which passes the tagged scancode to the input device. The
-  separate Fn+Q path observed on this model is consistent with
-  `ideapad_acpi_notify()` calling `ideapad_check_special_buttons()`,
-  which can call `platform_profile_cycle()`. [WMI
-  callback](/home/sasha/linux-cve/drivers/platform/x86/lenovo/ideapad-
-  laptop.c:2275) · [ACPI dispatch](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:1976) · [Special-
-  button handler](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:1439)
-- **5.5 Record:** The same table maps WMI `0x44` to `KEY_PROG1`, `0x45`
-  to `KEY_PROG3`, and `0x3d` to `KEY_PROG4` when that event reaches
-  input reporting. The WMI profile-cycle branch specifically checks
-  `0x3d` and `priv->dytc`. [Neighboring mappings](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:1361) · [Profile-
-  cycle condition](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2309)
+### Phase 9: Synthesis
+- **Evidence for:**
+  - A standard hardware-quirk addition to an existing driver.
+  - It reuses a fixup already in 7.3.
+  - It applies cleanly.
+  - The maintainer applied it.
+  - It has a bug report link.
+- **Evidence against:** none of substance. The 89e9 symptom is inferred
+  from the sibling 0x8a6b commit because the bugzilla page could not be
+  read.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS. It copies the existing entries.
+  2. Fixes a real bug: PASS. There is a bugzilla link, though its
+     contents are unverified.
+  3. Important issue: PASS, under the hardware-quirk exception (no
+     audio).
+  4. Small and contained: PASS, +2 lines.
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category:** hardware quirk / ID addition.
 
-## Phase 6 — Local applicability
+### Verification
+- [Phase 1] Read the commit message: two Link tags and two SoBs, no
+  Reported-by, Tested-by or Fixes:.
+- [Phase 2] Diff: one `SND_PCI_QUIRK` line in each of `alc269_fixup_tbl`
+  and `power_save_denylist`.
+- [Phase 3] `git describe HEAD` gives v7.3.6. `merge-base --is-ancestor
+  704de5697008e v7.3` gives IN-v7.3. `git log -S0x8a6b` finds only
+  704de5697008e.
+- [Phase 3] Read the fixup definitions in the tree:
+  `ALC274_FIXUP_HP_VERBS` chains to `ALC274_FIXUP_HP_89E9_GPIO`, and
+  `alc274_fixup_hp_89e9_amp()` exists.
+- [Phase 3] `git log --author="Ernst Persson" origin/master -- sound/`
+  returns only this commit. No follow-ups after 704de5697008e touch 89e9
+  or ALC274.
+- [Phase 4] `lei q` returned 3 messages: v1 only, and Takashi Iwai's
+  "Applied now. Thanks."
+- [Phase 5] `grep -rni 89e9 sound/hda/` finds no existing 0x89e9 SSID
+  entry, only the fixup names and the "HP 89E9" label.
+- [Phase 6] `git show 8d61d55bedb7e | git apply --check` succeeds with
+  offsets only.
+- UNVERIFIED: the contents of bugzilla #216139 (HTTP 403), so the exact
+  89e9 symptom and reporter count are not confirmed. The symptom is
+  inferred from the sibling commit 704de5697008e for the same machine
+  family.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. This
-  checkout contains the affected driver and WMI input path and lacks a
-  `0x46` entry. [Kernel version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` passed for both the
-  upstream diff and the expanded 20-line context supplied in the
-  question. Both matched with a four-line offset. No edit or
-  prerequisite is needed.
-- **6.3 Record:** Local source, path-limited history, and the baseline
-  behavioral test agree: local `HEAD` reports `KEY_UNKNOWN` for `0x146`
-  and rejects its remapping with `-EINVAL`. There is no equivalent fix
-  on this path.
-
-## Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  affected code is the Lenovo IdeaPad x86 platform driver’s hotkey
-  table. [Driver configuration](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/Kconfig:6)
-- **7.2 Record:** The subsystem is active. The 20-entry local Lenovo
-  history includes recent ACPI, notifier, input, and device-specific
-  fixes. The relevant keymap and dispatch behavior were checked
-  directly.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The verified population is users of the reported Yoga
-  model with `CONFIG_IDEAPAD_LAPTOP` and the ACPI WMI path enabled.
-  Behavior on other models emitting the same code is unverified.
-  [Kconfig](/home/sasha/linux-cve/drivers/platform/x86/lenovo/Kconfig:6)
-  · [WMI configuration guard](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2248)
-- **8.2 Record:** The trigger is pressing the physical Mode key. An
-  ordinary laptop user can trigger it during normal use. The author
-  observed the same result on both presses.
-- **8.3 Record:** **LOW system severity.** The user loses normal use and
-  remapping of one dedicated key. The observed failure is an input-
-  function loss. There is no crash, data loss, or security impact in the
-  report.
-- **8.4 Record:** The benefit is concrete for affected users and the
-  regression risk is low. In an isolated test using the local sparse-
-  keymap routines, the patched table emitted `KEY_PROG4`, accepted
-  reassignment to `KEY_F20`, and then emitted `KEY_F20`. Control
-  scancodes `0x3d`, `0x45`, and `0x47` retained their expected reporting
-  behavior.
-
-## Phase 9 — Synthesis
-
-- **9.1 Record:** Supporting evidence includes measured hardware events,
-  a reproduced local remapping failure, a successful before-and-after
-  test, two maintainer reviews, and clean applicability. The
-  considerations against are the limited affected population, the shared
-  keymap, and the reviewer preference for a different default action.
-  The outstanding uncertainty is behavior on other hardware using
-  `0x46`. I did not boot a patched kernel on the laptop.
-- **9.2 Record:** The local stable rules explicitly recognize hardware
-  quirks and fixes for real problems that bother users. The candidate
-  also exists in mainline, as verified against `origin/master`. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Hardware measurements
-establish the scancode. The isolated local test verifies reporting and
-remapping before and after the patch. |
-| 2. Fixes a real user-visible bug | PASS | The physical key produces
-`KEY_UNKNOWN`; its scancode cannot be assigned through the driver’s
-keymap. |
-| 3. Important enough for stable | PASS | A dedicated hardware control
-is unusable through normal key mapping. This qualifies under the
-hardware-fix criterion despite low system severity. |
-| 4. Small and contained | PASS | One table entry and one comment,
-`+2/−0`. |
-| 5. No new feature or API | PASS | Uses the existing driver, input
-interface, and `KEY_PROG4` definition. |
-| 6. Applies to this tree | PASS | Both patch-context checks passed on
-`v7.3.6`. |
-
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  keymap correction in an existing driver**.
-- **9.4 Record:** The tested mapping restores an assignable hardware key
-  with a two-line backport and preserves the measured Fn+Q behavior.
-
-## Verification
-
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact subject with a path-limited `origin/master`
-search. `git show --format=fuller` verified the commit identity, body,
-author, committer, and five trailers. |
-| 2 | `git show --numstat --patch` verified one table hunk and `+2/−0`.
-`git diff --check` passed. Read the local keycode definitions and input
-implementation. |
-| 3 | Ran bounded `git blame`, path-limited file, author, and symbol
-history, inspected the neighboring commits, checked release ancestry
-with `git merge-base --is-ancestor`, and read both relevant
-`MAINTAINERS` entries. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Retrieved all three v1 messages
-and all four v2 messages with `b4 mbox`. Searched lore with `lei`.
-Direct web fetches failed, and the initial `lei` attempt hit `/tmp`
-inode exhaustion. The archive queries succeeded on retry using workspace
-temporary storage. |
-| 5 | Semcode was unavailable. Source searches and reads verified probe
-registration, WMI notification, ACPI special-button handling, sparse-
-keymap lookup and reporting, and the evdev keycode-setter path. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version, driver contents,
-file history, and both `git apply --check` variants. The final scoped
-status check showed no review artifacts or driver edits. Initial sandbox
-startup failed because `/tmp` had no free inodes; the repository checks
-succeeded on retry. |
-| 7 | Read the driver Kconfig, Makefile, and the 20 most recent local
-Lenovo-subsystem history entries. |
-| 8 | Compiled and ran the local reporting and remapping routines with a
-captured input-event sink, first against `HEAD`, then against a patched
-copy. The first test attempt stopped at source extraction. The corrected
-test passed for both versions, including press, release, reassignment,
-and control scancodes. |
-| 9 | Read the checkout’s stable rules, confirmed mainline ancestry, and
-weighed the reproduced functional benefit against the shared mapping and
-the documented default-action disagreement. **Unverified:** a patched-
-kernel hardware boot, other models’ use of `0x46`, and the first
-affected hardware/kernel combination. |
+This is a two-line hardware quirk that extends an existing fixup,
+already in this tree, to the board's other subsystem ID. It applies
+cleanly and carries negligible regression risk.
 
 **YES**
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ sound/hda/controllers/intel.c     | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 1335f4e488702..63186d655b34f 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1364,6 +1364,8 @@ static const struct key_entry ideapad_keymap[] = {
- 	{ KE_KEY,	0x45 | IDEAPAD_WMI_KEY, { KEY_PROG3 } },
- 	/* Performance toggle also Fn+Q, handled inside ideapad_wmi_notify() */
- 	{ KE_KEY,	0x3d | IDEAPAD_WMI_KEY, { KEY_PROG4 } },
-+	/* Mode, opens a profile chooser; the Fn+Q button cycles the profile */
-+	{ KE_KEY,	0x46 | IDEAPAD_WMI_KEY, { KEY_PROG4 } },
- 	/* shift + prtsc */
- 	{ KE_KEY,   0x2d | IDEAPAD_WMI_KEY, { KEY_SELECTIVE_SCREENSHOT } },
- 	{ KE_KEY,   0x29 | IDEAPAD_WMI_KEY, { KEY_TOUCHPAD_TOGGLE } },
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index ff7ca083fc4c8..1f028f628b369 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7864,6 +7864,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8a4f, "HP Victus 15-fa0xxx (MB 8A4F)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8a50, "HP Victus 15-fa0xxx (MB 8A50)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8a6b, "HP Pavilion All-in-One Desktop 27-ca1xxx", ALC274_FIXUP_HP_VERBS),
++	SND_PCI_QUIRK(0x103c, 0x89e9, "HP Pavilion All-in-One Desktop 27-ca1xxx", ALC274_FIXUP_HP_VERBS),
+ 	SND_PCI_QUIRK(0x103c, 0x8a6e, "HP EDNA 360", ALC287_FIXUP_CS35L41_I2C_4),
+ 	SND_PCI_QUIRK(0x103c, 0x8a74, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a75, "HP ProBook 450 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+index 9686684abf2e5..66b92556b5546 100644
+--- a/sound/hda/controllers/intel.c
++++ b/sound/hda/controllers/intel.c
+@@ -2330,6 +2330,7 @@ static const struct snd_pci_quirk power_save_denylist[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x5079, "Lenovo Thinkpad E15", 0),
+ 	/* https://bugzilla.kernel.org/show_bug.cgi?id=220694 */
+ 	SND_PCI_QUIRK(0x103c, 0x8a6b, "HP 89E9", 0),
++	SND_PCI_QUIRK(0x103c, 0x89e9, "HP 89E9", 0),
+ 	{}
+ };
+ 
 -- 
 2.53.0
 
