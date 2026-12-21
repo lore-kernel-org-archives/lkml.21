@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874308;
-	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
-	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
-	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
-	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
-	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
+	t=1797874314;
+	b=w0b9kJ4pVi4s1vkh7RSqMgQ+16Yvg3wrByte9NRxRZVaJVeY5IEuhq1ZU/Lt2g1r9A4l
+	 ErWGqZwnkYPE0hE5Frj6B1UCujgV/xQWbcwrbj/gAo/gZyWiw82F4t302i/aCfnLgiB9i
+	 dZM5WvbS8mjre3RgUGpYDrvD5V24yNQ6DTB+Q4Mu0TZvxEdiUh7g06XYmO/8yohxvJaM2
+	 rD47sZJ9NA9OsomI2t7WGM+OnI/SB9L0O5dfiwODiFxQUAtNm4NyfOlFlW9sW+3ImLi8M
+	 jRHb4yHpw+GyScj8Apcb6dn/xBMn/mXV6rM9q+SLXxSGUBHB9Ak8matMFvqIeAq8MmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874314;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
-	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
-	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
-	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
-	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
-	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
+	b=mkyEsTyQ/aSHhcAv0Nyl6g/DnMkJM/SrJpn1FRIupgDb5eVZdmcSphd0JOil+W0xxiKo
+	 758PRu8LCFXGMRbhYOfUoMCu863kQLPSre6BSenU+7KesOdmap7jAU6lCt9Cd1YctzzFf
+	 B7GhEcrc+zivXL2j+EDmfWdLqLHGRh+/g9RyQrWsKp5fV+HrJ7ephABzhvvKzuG3pTqmc
+	 8zn9l+jEq9fg9zVG3uf/13CtbkgyxHIo+LgXl+pmasFINcIq+J1MhGFOXaFxT6BaK3TtH
+	 LcY6X+gpAkmbXVbSJ9Iy0uCazuHS2HAGU1wn9SsJNCwFR2TZMWkMtKGZn83j871YdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
-	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B86106EE7;
+	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
+	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874307;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	s=k20260515; t=1797874314;
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
-	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
-	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
-	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
-	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
-	 UpyLDT6qtpwuQ==
+	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
+	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
+	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
+	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
+	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
+	 U/lPD1A9C/QwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-parisc@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
-Date: Mon, 21 Dec 2026 11:58:27 -0500
-Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card management
+Date: Mon, 21 Dec 2026 11:58:31 -0500
+Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,347 +71,337 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
+[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
 
-Correct kerneldoc comments that no longer matched the code.
+The harmony driver's remove callback is nothing but a simple
+snd_card_free() call, so let's use the devres for managing the card,
+for simplifying the handling.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Now the card is created via snd_devm_card_new() that is auto-cleaned
+up at probe for errors.
+
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
-documentation-fix exception. Its generated kernel-doc tells readers that
-runtime resume puts the device into low power and always succeeds. The
-local implementation enables two clocks and can return an error from
-either operation. The patch corrects that contract and the description
-of descriptor recycling. It applies cleanly, and I verified the
-corrected text with the local kernel-doc tool.
+**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
+already frees the card on every probe failure. The bug is on successful
+probe followed by detach. I cross-built the PA-RISC bus and verified
+that its remove callback compiles to `.remove = ((void *)0)`. The driver
+core therefore never reaches `snd_harmony_remove()`. The ALSA card and
+its IRQ handler stay registered, and module unload can leave the handler
+pointing into unloaded code. The candidate makes card cleanup run
+through the driver core’s devres release path. [PA-RISC
+bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
+core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
+resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
-verb is “Fix.” The stated intent is to bring stale kernel-doc into
-agreement with the driver. |
-| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
-`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
-bmission](https://patch.msgid.link/20260814045616.1661199-5-
-nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author identifies a mismatch between comments and code.
-The message gives no affected version, reporter, runtime symptom, trace,
-or reproduction procedure. |
-| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
-line is a comment or a blank line. |
+- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
+  harmony`, the verb as “Use,” and the stated intent as simplifying card
+  lifetime management with devres.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>` and `Link:
+  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202610
+  03105719.1070427-5-tiwai@suse.de)
+- **1.3 Record:** The author describes replacing a one-call remove
+  callback and simplifying probe-error cleanup. The message gives no
+  symptom, crash trace, affected release, or bug report.
+- **1.4 Record:** This is a hidden removal fix. The author’s description
+  assumes the old callback runs. The local bus build and driver-core
+  dispatch show why that assumption fails for Harmony.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and ownership
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
-insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
-and one removes a blank line. |
-| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
-removes trailing punctuation. **2.** Describes
-`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
-pool. **3.** Removes a blank line before
-`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
-`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
-Corrects the operation, clock effect, and return contract of
-`zynqmp_dma_runtime_resume()`. |
-| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
-descriptor helper moves the parent and its children onto `free_list` and
-increments `desc_free_cnt`. Runtime resume enables the main and APB
-clocks, propagates either enable error, and disables the main clock if
-APB enable fails. [Descriptor helper](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
-resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
-| 2.4 Quality | The new descriptions agree with the local function
-bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
-Comparing the rendered output showed exactly the intended text
-corrections. This establishes a documentation benefit without claiming a
-build failure. |
+- **2.1 Record:** `git show --numstat` reports one file,
+  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
+  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
+  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
+  appears only as diff context.
+- **2.2 Record:** Allocation changes from `snd_card_new()` to
+  `snd_devm_card_new()`. The four later failures—chip creation, PCM
+  setup, mixer setup, and card registration—formerly jumped to
+  `snd_card_free(card)`. Each now returns through the scoped
+  `__free(snd_card_free)` cleanup. Success stores the card in driver
+  data and clears the local pointer, leaving the card owned by the
+  parent device. [Original probe](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
+  definition](/home/sasha/linux-cve/include/sound/core.h:352)
+- **2.3 Record:** The bug category is **missing teardown on detach**.
+  The old card uses ordinary allocation. Its low-level ALSA destructor
+  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
+  the chip. Skipping card destruction skips that destructor. The managed
+  allocator attaches the card to the parent, and successful registration
+  adds a card-free action. [Harmony destructor](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:820) · [Managed
+  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
+  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
+- **2.4 Record:** The change is confined to card ownership. The existing
+  ALSA `card->releasing` check handles repeated cleanup calls on a
+  managed card. Registration can fail when adding the devres action, and
+  the new scoped error path covers that return. [ALSA free
+  guard](/home/sasha/linux-cve/sound/core/init.c:665)
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
-descriptor, `idle`, and probe wording, first released in v4.8.
-`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
-description, first released in v4.16. Both are ancestors of local
-`HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
-identified the origins independently. |
-| 3.3 File history | Local history includes PM rollback
-(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
-probe/remove error handling (`c91df62a47c8`). The candidate was a
-separate documentation patch in the same upstream series. |
-| 3.4 Author | Golla Nagendra also authored those three driver fixes and
-the earlier `zynqmp_dma_remove()` documentation correction,
-`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
-maintainer and Frank Li as reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Prerequisites | The candidate introduces no symbol or API and
-names no prerequisite. All documented operations exist locally. The
-unmodified patch passes the local application check. |
+- **3.1 Record:** `git blame` and the original file show the shared
+  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
+  The decisive change for **module unload** was `b86db40e1ecc`, which
+  replaced the bus’s direct remove callback with
+  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
+  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `b86db40e1ecc` and its parent directly and verified the callback
+  assignment on both sides.
+- **3.3 Record:** The last 20 Harmony file changes include
+  `33abb7491e89`, which initializes locks before requesting the IRQ, and
+  `c8dbaa226119`, which changed Harmony’s own section annotations.
+  Neither supplies a working bus remove callback. The candidate is patch
+  4 of 9.
+- **3.4 Record:** The path-limited author history shows Takashi Iwai
+  previously changed Harmony’s allocation, buffer management, and
+  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
+  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
+  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
+  cve/MAINTAINERS:11522)
+- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
+  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
+  scoped card cleanup. Path-limited history, the local declarations, and
+  the cross-build confirm the Harmony change stands alone.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list and reports
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
-4/8. Both submissions and the commit have the same Git patch ID. Frank
-Li reviewed v1. The automated replies raised possible pre-existing
-issues in cleanup and PM code. Those reports are unverified here and do
-not describe effects of the comment edits. I found no objection to the
-wording or stable nomination in the retrieved discussion. [Frank Li’s
-review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
-Michal Simek as recipients, along with the DMAengine, ARM kernel, and
-Linux kernel lists, AMD’s Git address, and the author. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.3 Bug report | The commit link identifies the patch submission. It
-gives no independent user report, affected-user count, or runtime
-failure attributable to these comments. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
-correction and describes the allocation, probe, and transfer fixes
-separately. Vinod Koul acknowledged the series. [Cover
-letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
-[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
-kernel/2026-September/1168245.html) |
-| 4.5 Stable discussion | The retrieved review and indexed search
-yielded no stable-specific rationale for or against this change. Direct
-stable-archive queries failed, so the wider archive history is
-**unverified** and carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
+  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
+  `b4 dig -m`. It contains the cover letter and nine patches. The cover
+  letter describes the series as cleanup. The retrieved thread contains
+  no reviewer objection, endorsement, or stable nomination. [Cover lette
+  r](https://lore.kernel.org/all/20261003105719.1070427-1-
+  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
+  719.1070427-5-tiwai@suse.de)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
+  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
+  independent review reply.
+- **4.3 Record:** The linked message is the patch submission. I found no
+  Harmony unload bug report, hardware test report, or affected-user
+  count. Direct archive fetches returned HTTP 403 and some `b4` requests
+  returned 503. The original thread was recovered through `b4`.
+- **4.4 Record:** The cover letter and upstream history show that the
+  other eight patches change other drivers. None provides code required
+  by Harmony.
+- **4.5 Record:** The stable archive’s Harmony subject search found
+  discussion of the separate IRQ lock-initialization fix. I found no
+  stable-specific discussion of this card-lifetime change. The initial
+  combined `b4` options were rejected as mutually exclusive and were
+  rerun separately.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
-`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
-`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
-`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
-| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
-`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
-probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
-and is also called directly by probe when runtime PM is disabled.
-[Descriptor callers](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
-cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
-[PM registration](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
-calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
-| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
-Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
-property, or IRQ error before its final `return 0`. Runtime resume
-checks both `clk_prepare_enable()` calls. [Channel
-probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
-| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
-descriptor cleanup and reaches the recycling helper. Device binding and
-power management reach the other documented functions. The documentation
-defect itself is observable by rendering the file, without hardware,
-privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
-| 5.5 Similar patterns | The old descriptor summary also appears on
-`zynqmp_dma_issue_pending()`, which actually starts pending work. The
-old resume description duplicates the adjacent runtime-suspend
-description, where disabling clocks and returning zero accurately
-describe the implementation. [Issue pending](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
-suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
+- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
+  the removed `snd_harmony_remove()`. The driver callback table is the
+  other changed object.
+- **5.2 Record:** `git grep` and source inspection traced probe through
+  `parisc_driver_probe()` to the Harmony callback. On detach, generic
+  `device_remove()` checks `dev->bus->remove`, then
+  `dev->driver->remove`. The built-in bus has a null callback, and
+  `register_parisc_driver()` leaves the embedded generic driver’s
+  callback unset. Harmony’s callback occupies a separate `struct
+  parisc_driver` field. [Bus dispatch and
+  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
+  · [Distinct callback fields](/home/sasha/linux-
+  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
+  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
+- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
+  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
+  ALSA. On the patched path, `device_unbind_cleanup()` calls
+  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
+  destructor calls `free_irq()`. [IRQ and destructor
+  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
+  [Devres release on unbind](/home/sasha/linux-
+  cve/drivers/base/dd.c:594) · [ALSA device
+  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
+- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
+  unregister reaches `driver_detach()` and generic device release.
+  Administrative sysfs unbind reaches the same release path. Ordinary
+  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
+  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
+  managed allocator, scoped error cleanup, and success-path pointer
+  clearing. [Existing ALSA use](/home/sasha/linux-
+  cve/sound/pci/ice1712/ice1712.c:2526)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local applicability and testing
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
-blocks and the extra blank line are present in that revision. |
-| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
-file between the candidate’s parent and local `HEAD` is an unrelated
-label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
-passed, and the patch applied to a temporary copy of the local source. |
-| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
-for removal and the tasklet. Direct inspection and the pre-patch
-rendering establish that these specific descriptions still need
-correction. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
+  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
+  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
+  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
+  verified the null remove callback in the compiler input.
+- **6.2 Record:** `git apply --check --index` passed without
+  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
+  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
+  host test using the patched probe body and actual cleanup macro, with
+  hardware and ALSA calls stubbed, passed the success case and all five
+  failure returns. It checked the returned error, cleanup count, and
+  ownership transfer. Hardware detach was not runtime-tested.
+- **6.3 Record:** Path-limited history searches and direct inspection
+  found no equivalent local fix. Local probe still uses
+  `snd_card_new()`, and the old detach path has neither a callable
+  remove hook nor a devres action for that card.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
-Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
-affected audience is readers of that driver’s documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
-rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
-| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
-include descriptor, IRQ, probe, and PM work. The misleading descriptions
-predate that recent maintenance, as the line blame confirms. |
+- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
+  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
+  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
+  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
+  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
+  cve/arch/parisc/configs/generic-32bit_defconfig:186)
+- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
+  maintenance, including allocation updates, locking changes, and the
+  separate IRQ fix. The bus history dates the missing module-removal
+  dispatch to 2018.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Developers and maintainers consulting this driver’s
-source or generated kernel-doc, particularly when investigating
-descriptor reuse or clock-enable failures. |
-| 8.2 Trigger | Reading or rendering the affected documentation exposes
-the incorrect statements deterministically. Runtime frequency and
-unprivileged syscall reachability do not apply to a documentation
-defect. |
-| 8.3 Severity | **LOW.** The observable failure is incorrect technical
-guidance. The patch changes no executable statement. |
-| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
-rendered output. Runtime regression risk is negligible, and the clean
-application requires no backport adjustment. |
+- **8.1 Record:** Exposure is limited to systems with a successfully
+  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
+  loadable-driver case directly.
+- **8.2 Record:** The trigger is administrative detach or unload of an
+  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
+  sysfs unbind attribute has mode `0200`. There is no timing race
+  required to skip the destructor. Field frequency is unverified.
+  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
+  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
+  module unload, the kernel runs the exit callback and then frees module
+  memory. An IRQ action retains its registered handler address, so a
+  later dispatch can call unloaded code. The retained registration
+  follows from the code. An actual interrupt or crash after unload was
+  not observed. [Module teardown](/home/sasha/linux-
+  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
+  cve/kernel/irq/handle.c:206)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch restores teardown through a path the local driver
+  core executes, preserves probe-error handling, applies without
+  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the incorrect local
-documentation, the verified replacement text, subsystem review, and
-clean application. The limiting consideration is severity: this corrects
-a driver reference and provides no crash, security, or runtime fix.
-Wider stable-list discussion remains unverified.
+- **9.1 Record:** Evidence for backporting includes the compiled null
+  bus callback, the unmanaged IRQ lifetime, the verified devres release
+  path, clean application, cross-build, and probe tests. Evidence
+  weighing against is the narrow hardware population and the author’s
+  cleanup-only characterization. **Unverified:** physical-hardware
+  detach, an observed crash, field incidence, and discussion outside the
+  retrieved archives.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6):
 
-**9.2 Record:** Applying the requested stable criteria gives the
-following results.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified dispatch and release
+  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
+  open. |
+  | Fixes a real bug | PASS | Detach skips the only driver callback that
+  frees the unmanaged card. |
+  | Important issue | PASS | The registered IRQ handler can outlive its
+  module. |
+  | Small and contained | PASS | One driver file, +7/−17. |
+  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
+  |
+  | Applies to this tree | PASS | Exact preimage, clean apply check,
+  successful compilation. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Checked against the
-implementations and rendered before and after with warnings treated as
-errors. |
-| Fixes a real bug affecting users | PASS | The generated reference
-gives readers incorrect descriptor semantics and an incorrect runtime-
-resume contract. |
-| Fixes an important runtime issue | FAIL | Documentation severity is
-low. |
-| Small and contained | PASS | One driver file, 6 insertions and 7
-deletions. |
-| No new features or APIs | PASS | Only kernel-doc and whitespace
-change. |
-| Applies to this tree | PASS | The exact patch passed the dry run and
-applied to a copy of v7.3.6 source. |
-
-**9.3 Record:** The documentation-fix exception specified for this
-review applies. The corrections to descriptor recycling and resume error
-handling establish a concrete benefit beyond the punctuation and
-whitespace edits.
-
-**9.4 Record:** Include the patch in this tree on that documentation
-merit.
-
-### Verification
-
-- **Phase 1.** Located the commit with a subject search restricted to
-  the driver path. Read its subject, body, author, and complete trailers
-  with `git log`.
-- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
-  and their surrounding function bodies, and ran `git diff --check`.
-  Confirmed one file, the 6/7 line counts, and comment-only changes plus
-  one blank line.
-- **Phase 3.** Ran line-range `git blame` against both the candidate
-  parent and `HEAD`. Inspected both originating commits and checked
-  ancestry against `HEAD` and adjacent release tags with `git merge-base
-  --is-ancestor`. File-, function-, and author-scoped history
-  established the related work.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
-  thread modes. Read the v1 review and v2 thread, checked the public
-  mailing-list copy, and compared both emailed patches with the commit
-  using `git patch-id --stable`. Direct Lore access returned HTTP
-  errors. The saved threads verified the review history. The separate
-  stable-list search remains inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
-  driver’s call sites, callback registrations, error returns, list
-  operations, clock calls, and neighboring comments.
-- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
-  Compared the candidate parent with the local file, ran `git apply
-  --check --verbose`, and applied the patch to a temporary copy. The
-  checkout’s driver file remained unchanged.
-- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
-  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
-  -Wall -Werror` on both local-source copies. Both exited zero without
-  diagnostics. The output diff verified the corrected `idle`,
-  descriptor, probe, and resume descriptions.
-- **Phase 9.** Compared those findings with the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8) and the documentation exception in the request.
-  Validation covered the changed documentation. No kernel build or
-  hardware test was performed.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** The decisive evidence is that normal driver detach in
+  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
+  callback. This commit puts the card on the release path that actually
+  runs.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ sound/parisc/harmony.c | 24 +++++++-----------------
+ 1 file changed, 7 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index 56464b6dc283f..41620facab31d 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
-  * @irq: Linux IRQ number, or -1 when not registered
-  * @is_dmacoherent: Tells whether dma operations are coherent or not
-  * @tasklet: Cleanup work after irq
-- * @idle : Channel status;
-+ * @idle: Channel status
-  * @desc_size: Size of the low level descriptor
-  * @err: Channel has errors
-  * @bus_width: Bus width
-@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
- }
- 
- /**
-- * zynqmp_dma_free_descriptor - Issue pending transactions
-+ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
-  * @chan: ZynqMP DMA channel pointer
-  * @sdesc: Transaction descriptor pointer
-  */
-@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
- 	zynqmp_dma_start(chan);
- }
- 
--
- /**
-  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
-  * @chan: ZynqMP DMA channel
-@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
-  * @zdev: Driver specific device structure
-  * @pdev: Pointer to the platform_device structure
-  *
-- * Return: '0' on success and failure value on error
-+ * Return: 0 on success and negative error code on failure
-  */
- static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 			   struct platform_device *pdev)
-@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
- }
- 
- /**
-- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
-+ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
-  * @dev:	Address of the device structure
-  *
-- * Put the driver into low power mode.
-- * Return: 0 always
-+ * Enable device clocks.
-+ * Return: 0 on success and failure value on error
-  */
- static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
+diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
+index a9625aedf2a47..6cdd09f5855b3 100644
+--- a/sound/parisc/harmony.c
++++ b/sound/parisc/harmony.c
+@@ -897,24 +897,24 @@ static int __init
+ snd_harmony_probe(struct parisc_device *padev)
  {
+ 	int err;
+-	struct snd_card *card;
++	struct snd_card *card __free(snd_card_free) = NULL;
+ 	struct snd_harmony *h;
+ 
+-	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
++	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
+ 	if (err < 0)
+ 		return err;
+ 
+ 	err = snd_harmony_create(card, padev, &h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_pcm_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_mixer_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	strscpy(card->driver, "harmony");
+ 	strscpy(card->shortname, "Harmony");
+@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
+ 
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	parisc_set_drvdata(padev, card);
++	card = NULL; /* probe succeeded, don't release as error */
+ 	return 0;
+-
+-free_and_ret:
+-	snd_card_free(card);
+-	return err;
+-}
+-
+-static void __exit
+-snd_harmony_remove(struct parisc_device *padev)
+-{
+-	snd_card_free(parisc_get_drvdata(padev));
+ }
+ 
+ static struct parisc_driver snd_harmony_driver __refdata = {
+ 	.name = "harmony",
+ 	.id_table = snd_harmony_devtable,
+ 	.probe = snd_harmony_probe,
+-	.remove = __exit_p(snd_harmony_remove),
+ };
+ 
+ static int __init 
 -- 
 2.53.0
 
