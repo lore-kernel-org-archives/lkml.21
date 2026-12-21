@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835932;
-	b=w+q2Zw+4s4tML5R1wYAIi5IVQm8rVTw4JIpZ7j0Kn7h/58PZ+DVzSRQuAmLCpRyaSFQR
-	 1L1bYtg73lFW7Ga/0VIkKwRX2sLjAnrk+WqwqMRZUHfBMAiyeso2GfLQJFAf8ttw6r7ve
-	 2Pvymjk84fWH3xRRUXvxgKZLZ0cpRfBsvBjNDdWVOxzlWAH86Wol/wxfWFaVO+dZPrh4m
-	 LgbB1lI5ipW2CJCgU38P7RlgW/iBydWriGO3/VpilA95qcwLcZ2xhRUpZ9wSTINwdLMQx
-	 bXjDjdrXBqwPqFN2fXdarWsEnAV7/gESh7Och9kfQcctVoN1qmrHFZiB+h5m/G+EFIQ==
+	t=1797835943;
+	b=cwNb0F2CHeW/jGBt2F8XnOEKpLH2JvZV+laqrkxXv0UfR4i8eTmj3x1d5w89yV4oDnrl
+	 fBkANUEkgcEVJ2DVY46x6pO5waXJbNKZCbrQwaHDJiZP2gAtjRVf67sbLG5e4+f+Io95c
+	 7gVhh/uaqg847LTBawgJC3/LyYmpW9EloGzfgX17aXroDpGPP4+NpBbjbyvuL/o8zv1KH
+	 F46bF/h/CRhc5hBS/y2NMCdPJSXqlnHsIxh+N4PKqy0SlhDdCJpi4P2W7Tle3pbCdbjIa
+	 cVxqWBXaY//Zy7PrKM1Cqav69DKbfLkLIq48YJwl1QP5HPa8mURNldeSLcrWJZUCmLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cL4+QE8EGJAUfXeA2KIrH0BVyY2aAr/4gELbUWGQGrc=;
-	b=zGECBi6Lpx1kpVWghr26qPi9eGwaUCFny8JCox9mdnJC9Hf6b5Xozvgsh/KJk6vdCpeC
-	 MK4sdfSLJiOBtM0eMi283G9t/vYU8Ko2kwLw7yFDgNixpKsMN9fXdf4qrWEVLOYXlcsf6
-	 iqk5aec4JLXwrgomDhvhTBoL0amKLs0BvwsVQMg9YtDaxCsMiz4V3fcWGl91sLaGuYI+O
-	 i+mLMNE1vyWiIBL10tFS5mCpCpRZPyqQDTd/vSZUhIz2zzUTdg+vWhnaMSh3Q+Q6sbYzO
-	 CgkoqAhqc1HLljc1G7LhdDbR/+6LMaFJUzyHGHgMx7GRuAzMBGRVsBUlIe7bRsSy6mw==
+	bh=kUctIbJ+ZmF9oT91Q8zW2D1QiiBbRyjJbe9doLR3axU=;
+	b=LkTff/dbxcZfsbPIcCFp6ay23moyXQVm4MGejvDtgxVSMQ3xbXa+s7WAJSZCqhE3D5hR
+	 /ejSF+ZLIS82LTW2XOERi3qg7zihcez3RaXguudtwBGKNPhP4uswLO3JNLO/0Q2Ae3TiB
+	 zyFlG+U+tDrEJL3nGBHi3Z8t5lOnUsS1lQpG9cJNFBrFXDgL+8lYFVmMdQoo8jEGdDkrv
+	 L5Ocrwezop7pQNmYgPQqpubCAmBWIuquePx4FDu6J8pjbjvmdhOWyyEe2GI/dK2kI+uaN
+	 7i3NoJQQRGxi7RnBGHvVMjzJ9xfKs1fS250xwmwKAASmh/5zMh90/TUROMJ+L67VOWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I82gzNMD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq73H3Hl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4A0F0606A334;
-	Mon, 21 Dec 2026 06:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A12BD606A31A;
+	Mon, 21 Dec 2026 06:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I82gzNMD
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 42AC81F000E4;
-	Mon, 21 Dec 2026 06:52:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq73H3Hl
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CA9691F000D9;
+	Mon, 21 Dec 2026 06:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797835931;
-	bh=cL4+QE8EGJAUfXeA2KIrH0BVyY2aAr/4gELbUWGQGrc=;
+	s=k20260515; t=1797835943;
+	bh=kUctIbJ+ZmF9oT91Q8zW2D1QiiBbRyjJbe9doLR3axU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I82gzNMDlM3KaBffCuwyiwaTOTx+EKerDnPxg0Es0GC0knBgrJ1K91OWMwxlR6aA+
-	 Lxn4gY25yFYvRe9RMDrl+YpIq4oz7C+WVgehzrt0RQpamZWgWY0UQxqf0i/fZE9yH1
-	 sn6PaOEivIimdVIP+IWb8TBmetXFpigNRnxRxwTlrT+84U9t4KTOAT6akVsJYj7JBy
-	 4uTS8cy5xiuwn5aXQlur8HELtIrODHEY/PNuZPpuW87jfN5qIckHKIzWQV/vt4i2Fz
-	 XWWm9Hic/7ey6MPvyznyFrdSViyT5HPMQlzDuCuxHdyzcpbc0QWNdardmQ6pY3GDTZ
-	 PqE7Q+8tobQCQ==
+	b=nq73H3HlICH5ddtUhgUzfhnzIlzR2/ltoZUw2ZZITkAGE+j8u9dwQq0iI+Uo8DUyg
+	 IggrbqwFsE6EGJu8K/SCr/fWkCwMAZbKbROelhtQIUcyahgbfONUd7eP3JIrF8aQsb
+	 D7jaEqSLfbJUDkNaJ2H56YebX6UPJ8OYDozzOWffQs1p0DxT0h7BqA6HoUUfrfkekO
+	 QNEmOt/YxUfZ4rjwJLKR33e9fMbBeVKPqhq6AU1eeUCnBJDMjAa2VMMbsQ+ICO0/h+
+	 LJ7fUtGEZygbErEt0Uv8KEGJ266ReJtf7MaN5dz7FHy/J+iviyZzx1tLBt8OlwrJ+I
+	 tfwH9JZxP7bEA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v3 02/15] tpm: Copy only modified data in tpm2_save_space()
-Date: Mon, 21 Dec 2026 08:51:36 +0200
-Message-ID: <20261221065150.3010904-3-jarkko@kernel.org>
+Subject: [PATCH v3 05/15] tpm: Allocate work_space only for /dev/tpmrmX
+Date: Mon, 21 Dec 2026 08:51:39 +0200
+Message-ID: <20261221065150.3010904-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221065150.3010904-1-jarkko@kernel.org>
 References: <20261221065150.3010904-1-jarkko@kernel.org>
@@ -91,295 +91,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Even a single live context costs two 16 KiB buffer copies in each
-direction. Load directly from the per-file buffers. After saving both
-objects and sessions, copy back only the bytes written to the workspace.
+tpm_chip_alloc() allocates two 16 KiB buffers for chip->work_space
+even when the chip does not expose /dev/tpmrmX.
 
-Skip the saved context of a missing session before loading the next
-one. Leave error cleanup to tpm2_prepare_space() and tpm2_commit_space()
-so that the same handles are not flushed twice.
+Allocate the buffers before publishing either cdev, and only if the
+chip will expose /dev/tpmrmX. This saves 32 KiB per TPM 1.2 chip and
+per TPM2 chip in firmware-upgrade mode.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm.h        |   6 +-
- drivers/char/tpm/tpm2-space.c | 115 +++++++++++++++-------------------
- 2 files changed, 54 insertions(+), 67 deletions(-)
+ drivers/char/tpm/tpm-chip.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
-index 2e74efbc652e..15e8da519a3f 100644
---- a/drivers/char/tpm/tpm.h
-+++ b/drivers/char/tpm/tpm.h
-@@ -133,15 +133,15 @@ static inline unsigned int tpm2_cmd_handles(u32 attrs)
- int tpm2_init_space(struct tpm_space *space, unsigned int buf_size);
- void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space);
- void tpm2_flush_space(struct tpm_chip *chip);
--int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
--		       size_t cmdsiz);
-+int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
-+		       u8 *cmd, size_t cmdsiz);
- int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space, void *buf,
- 		      size_t *bufsiz);
- int tpm_devs_add(struct tpm_chip *chip);
- void tpm_devs_remove(struct tpm_chip *chip);
- int tpm2_save_context(struct tpm_chip *chip, u32 handle, u8 *buf,
- 		      unsigned int buf_size, unsigned int *offset);
--int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
-+int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
- 		      unsigned int *offset, u32 *handle);
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index 610bb0a23c6a..634db653c46b 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -311,12 +311,6 @@ struct tpm_chip *tpm_chip_alloc(struct device *pdev,
+ 	cdev_init(&chip->cdev, &tpm_fops);
+ 	chip->cdev.owner = THIS_MODULE;
  
- void tpm_bios_log_setup(struct tpm_chip *chip);
-diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
-index 8985d44f3f7d..c624208f4a1f 100644
---- a/drivers/char/tpm/tpm2-space.c
-+++ b/drivers/char/tpm/tpm2-space.c
-@@ -55,10 +55,10 @@ void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space)
- 	kfree(space->session_buf);
- }
+-	rc = tpm2_space_init(&chip->work_space);
+-	if (rc) {
+-		rc = -ENOMEM;
+-		goto out;
+-	}
+-
+ 	chip->locality = -1;
+ 	return chip;
  
--int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
-+int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
- 		      unsigned int *offset, u32 *handle)
+@@ -362,8 +356,16 @@ EXPORT_SYMBOL_GPL(tpmm_chip_alloc);
+ 
+ static int tpm_add_char_device(struct tpm_chip *chip)
  {
--	struct tpm2_context *ctx;
-+	const struct tpm2_context *ctx;
- 	unsigned int body_size;
++	bool add_rm = (chip->flags & TPM_CHIP_FLAG_TPM2) &&
++		      !tpm_is_firmware_upgrade(chip);
  	int rc;
  
-@@ -69,7 +69,7 @@ int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
- 	tpm_buf_init(tbuf, TPM_BUFSIZE);
- 	tpm_buf_reset(tbuf, TPM2_ST_NO_SESSIONS, TPM2_CC_CONTEXT_LOAD);
- 
--	ctx = (struct tpm2_context *)&buf[*offset];
-+	ctx = (const struct tpm2_context *)&buf[*offset];
- 	body_size = sizeof(*ctx) + be16_to_cpu(ctx->blob_size);
- 	tpm_buf_append(tbuf, &buf[*offset], body_size);
- 
-@@ -91,6 +91,7 @@ int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
- 		 * flushed outside the space
- 		 */
- 		*handle = 0;
-+		*offset += body_size;
- 		return -ENOENT;
- 	} else if (tpm2_rc_value(rc) == TPM2_RC_INTEGRITY) {
- 		return -EINVAL;
-@@ -148,9 +149,6 @@ void tpm2_flush_space(struct tpm_chip *chip)
- 	struct tpm_space *space = &chip->work_space;
- 	int i;
- 
--	if (!space)
--		return;
--
- 	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++)
- 		if (space->context_tbl[i] && ~space->context_tbl[i])
- 			tpm2_flush_context(chip, space->context_tbl[i]);
-@@ -158,7 +156,7 @@ void tpm2_flush_space(struct tpm_chip *chip)
- 	tpm2_flush_sessions(chip, space);
- }
- 
--static int tpm2_load_space(struct tpm_chip *chip)
-+static int tpm2_load_space(struct tpm_chip *chip, const struct tpm_space *src)
- {
- 	struct tpm_space *space = &chip->work_space;
- 	unsigned int offset;
-@@ -175,7 +173,7 @@ static int tpm2_load_space(struct tpm_chip *chip)
- 			return -EFAULT;
- 		}
- 
--		rc = tpm2_load_context(chip, space->context_buf, &offset,
-+		rc = tpm2_load_context(chip, src->context_buf, &offset,
- 				       &space->context_tbl[i]);
- 		if (rc)
- 			return rc;
-@@ -187,18 +185,16 @@ static int tpm2_load_space(struct tpm_chip *chip)
- 		if (!space->session_tbl[i])
- 			continue;
- 
--		rc = tpm2_load_context(chip, space->session_buf,
--				       &offset, &handle);
-+		rc = tpm2_load_context(chip, src->session_buf, &offset, &handle);
- 		if (rc == -ENOENT) {
--			/* load failed, just forget session */
- 			space->session_tbl[i] = 0;
--		} else if (rc) {
--			tpm2_flush_space(chip);
--			return rc;
-+			continue;
- 		}
++	if (add_rm) {
++		rc = tpm2_space_init(&chip->work_space);
 +		if (rc)
 +			return rc;
- 		if (handle != space->session_tbl[i]) {
- 			dev_warn(&chip->dev, "session restored to wrong handle\n");
--			tpm2_flush_space(chip);
-+			space->session_tbl[i] = handle;
- 			return -EFAULT;
- 		}
- 	}
-@@ -260,8 +256,8 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
- 	return 0;
- }
- 
--int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
--		       size_t cmdsiz)
-+int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
-+		       u8 *cmd, size_t cmdsiz)
- {
- 	u32 attrs;
- 	int rc;
-@@ -273,29 +269,25 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
- 	if (rc)
++	}
++
+ 	rc = cdev_device_add(&chip->cdev, &chip->dev);
+ 	if (rc) {
+ 		dev_err(&chip->dev,
+@@ -373,7 +375,7 @@ static int tpm_add_char_device(struct tpm_chip *chip)
  		return rc;
- 
--	memcpy(&chip->work_space.context_tbl, &space->context_tbl,
-+	memcpy(chip->work_space.context_tbl, space->context_tbl,
- 	       sizeof(space->context_tbl));
--	memcpy(&chip->work_space.session_tbl, &space->session_tbl,
-+	memcpy(chip->work_space.session_tbl, space->session_tbl,
- 	       sizeof(space->session_tbl));
--	memcpy(chip->work_space.context_buf, space->context_buf,
--	       space->buf_size);
--	memcpy(chip->work_space.session_buf, space->session_buf,
--	       space->buf_size);
- 
--	rc = tpm2_load_space(chip);
--	if (rc) {
--		tpm2_flush_space(chip);
--		return rc;
--	}
-+	rc = tpm2_load_space(chip, space);
-+	if (rc)
-+		goto err_flush;
- 
- 	rc = tpm2_map_command(chip, attrs, cmd);
--	if (rc) {
--		tpm2_flush_space(chip);
--		return rc;
--	}
-+	if (rc)
-+		goto err_flush;
- 
- 	chip->last_cc_attrs = attrs;
- 	return 0;
-+
-+err_flush:
-+	tpm2_flush_space(chip);
-+	return rc;
- }
- 
- static bool tpm2_add_session(struct tpm_chip *chip, u32 handle)
-@@ -422,20 +414,21 @@ static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
- 	return 0;
- }
- 
--static int tpm2_save_space(struct tpm_chip *chip)
-+static int tpm2_save_space(struct tpm_chip *chip, struct tpm_space *dst)
- {
- 	struct tpm_space *space = &chip->work_space;
--	unsigned int offset;
-+	unsigned int context_size = 0;
-+	unsigned int session_size = 0;
- 	int i;
- 	int rc;
- 
--	for (i = 0, offset = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
-+	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
- 		if (!(space->context_tbl[i] && ~space->context_tbl[i]))
- 			continue;
- 
- 		rc = tpm2_save_context(chip, space->context_tbl[i],
- 				       space->context_buf, space->buf_size,
--				       &offset);
-+				       &context_size);
- 		if (rc == -ENOENT) {
- 			space->context_tbl[i] = 0;
- 			continue;
-@@ -446,65 +439,59 @@ static int tpm2_save_space(struct tpm_chip *chip)
- 		space->context_tbl[i] = ~0;
  	}
  
--	for (i = 0, offset = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
-+	for (i = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
- 		if (!space->session_tbl[i])
- 			continue;
+-	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
++	if (add_rm) {
+ 		dev_t devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
+ 		struct device *dev;
  
- 		rc = tpm2_save_context(chip, space->session_tbl[i],
- 				       space->session_buf, space->buf_size,
--				       &offset);
--		if (rc == -ENOENT) {
--			/* handle error saving session, just forget it */
-+				       &session_size);
-+		if (rc == -ENOENT)
- 			space->session_tbl[i] = 0;
--		} else if (rc < 0) {
--			tpm2_flush_space(chip);
-+		else if (rc)
- 			return rc;
--		}
- 	}
- 
-+	if (context_size)
-+		memcpy(dst->context_buf, space->context_buf, context_size);
-+	if (session_size)
-+		memcpy(dst->session_buf, space->session_buf, session_size);
-+
- 	return 0;
- }
- 
- int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
- 		      void *buf, size_t *bufsiz)
- {
--	struct tpm_header *header = buf;
-+	const struct tpm_header *header = buf;
- 	int rc;
- 
- 	if (!space)
- 		return 0;
- 
- 	rc = tpm2_map_response_header(chip, buf);
--	if (rc) {
--		tpm2_flush_space(chip);
--		goto out;
--	}
-+	if (rc)
-+		goto err_flush;
- 
- 	rc = tpm2_map_response_body(chip, buf, *bufsiz);
--	if (rc) {
--		tpm2_flush_space(chip);
--		goto out;
--	}
-+	if (rc)
-+		goto err_flush;
- 
--	rc = tpm2_save_space(chip);
--	if (rc) {
--		tpm2_flush_space(chip);
--		goto out;
--	}
-+	rc = tpm2_save_space(chip, space);
-+	if (rc)
-+		goto err_flush;
- 
- 	*bufsiz = be32_to_cpu(header->length);
- 
--	memcpy(&space->context_tbl, &chip->work_space.context_tbl,
-+	memcpy(space->context_tbl, chip->work_space.context_tbl,
- 	       sizeof(space->context_tbl));
--	memcpy(&space->session_tbl, &chip->work_space.session_tbl,
-+	memcpy(space->session_tbl, chip->work_space.session_tbl,
- 	       sizeof(space->session_tbl));
--	memcpy(space->context_buf, chip->work_space.context_buf,
--	       space->buf_size);
--	memcpy(space->session_buf, chip->work_space.session_buf,
--	       space->buf_size);
- 
- 	return 0;
--out:
-+
-+err_flush:
-+	tpm2_flush_space(chip);
- 	dev_err(&chip->dev, "%s: error %d\n", __func__, rc);
- 	return rc;
- }
 -- 
 2.47.3
 
