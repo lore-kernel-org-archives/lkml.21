@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874304;
-	b=wfid/w45IDNV7ZR1DecuPyvxk1PMjaSWGH5LSwbvceGYDBE1/eA1v917EOjWZ0G6CDjV
-	 R9pQ+vjEmBCI/totne7bFVLk+0PceI+Yr6M3kFEWF0KAsyEV5oxw6IaIM5T8EiE2UPlDn
-	 rG2BiEvoRpwR90J8GRS8xBPqb3eG9nRhvRS5DeQiLdnrTvMzBSordYtPMH8pNztzRy7hJ
-	 xPHvWDq4K0FiW/pMDKoT+RXzYwmP7IQY0No6t39+dwdUD7WQHi0vk5dLAc/1kQkkl5PF+
-	 ZJKJtnYztV+VemFEpmJhHe5wCsutm4P3YxWOY2xEFa4Z+KeitMVyDcBk0OQlsZWcRvg==
+	t=1797874289;
+	b=BXim4KTQUaNiZVRJCx3RYepGNcSgGe4uSbWGG2EtZphesH6iPj1FYBvztetgfh41kUbM
+	 RX5uPg2F1JpX1VsRm91PyxQ7Ys4N+2m1Iuu9bFyl6Zta/mbi5k7B3AvSlrXe6qprERtCP
+	 BVz/b7DhZJW+2sbUUbNKdgu12jyjHtxfTk4fZ5hx9/Vf9/Hdq78s3Qpk3jTZaqbZ2YE1p
+	 pPOugIIKttIvzeyUvD0aGyZldhsej3A6ZxcDPGwn8G7P922TfoNW19sIfGOJ5z1OJn+JF
+	 THm5LiDh5x2JabLrRdp7spcdCM9kZqytMUeezf2HZnAD3BZ9bizLnhK2/zYRbbAxC1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
-	b=oVSI4d4/hPxMYjlQWphyTilpfj+mzi6aJqhojNuppwlIKCS57knFvzXVFzAbXJqYEQUH
-	 IvZHwyG3klX0scofouHD7VUHBUqnuAcz3+RkIUoRaVg+zKmLnClAcVzZywPiBoDO7nwzr
-	 u3Q3P8d1jjF/wRg95vSmSKIppBPi70veIfj/0wLDxQyfvvoT6kZf7WY6zOV10VzkTKMpf
-	 NXW2ISMpo44+Nx/66GLIMGJAPinfZI2baIFQf5nTx098Uv9h9rLw4ToReTTdFQlH1SXgO
-	 w9lUMD6sO+qCFPCVOahpDu0b38vOYgX3DuNEGnO22yPNjlftYWTl0Uf3LltjVFKGAsg==
+	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
+	b=a7y7cv6D22XOi43xtdDgKr314k++4zLiI/IDD0zIb/bGOocPbpa/crT/rnjp4pZ9vwtu
+	 dr6AlKxJNjiE+oUsfV5IS5ytP5YAGw1NeH2bmBwamuJ2SWltKqwsBw3kSB7NPqa3PZnQS
+	 /by3ThDiP4NqmKrR+0BGx65nfikhaCSTRBzdoIfwEYuRsFYCdVD2mzLcKmem+uGh2txQv
+	 e4BuhLQLmMnBk/QU0FB5dtzA1/ItFkTc8F4l5+JXTrfaylQlTtFxPBmroJM56dZ/8u/mM
+	 q7+2nSG1Yh7SFJ910TyHZMOifMSdQZJt7idXkDVNmmv+hRBsm3KaKamsqNrQxsuFe/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DF261051F4;
-	Mon, 21 Dec 2026 17:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBA66099C2C;
+	Mon, 21 Dec 2026 17:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF331F000DA;
-	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906E91F000D9;
+	Mon, 21 Dec 2026 17:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874303;
-	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
+	s=k20260515; t=1797874289;
+	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UfIxcfv4ZFG5WrQDL0FOKZlu86BDIec2WHY2zNOxQdak46KMotFhW/dxlUgqyrS0+
-	 nEXqppSSOS9a757+gmlefh+rLsSpeaayNwAG+a1aseGL337JzFani4g/LGOFpi5sR3
-	 ogXtLSgh/fxBSCwKoOyPkXEOkrK5Dft7tAlARrPek27tD3eM7iBeSJLKC9mLJQL4sk
-	 PYkTa/OXqAFUsHILIkpwyaJx64qlgHI0Hp+Hxh10W9JgCrxqLurpWd9Ol8G1MdYqcT
-	 +tsjfUWcMgBBEL3DEN85U8C/hUrTVKeW5WraKKEKa9K2YW4u+FliuMPb1274quhuF0
-	 3n7qdkj6f02uw==
+	b=J61403ggXQBFUYfzte0ZeWt+ldjne6W/Kci2Ea2WlqXBVRuivc4KdaXt9/e1UE1ye
+	 E3jII3pliMA3Fjf29rHbfAacEC6NolKOOr1ET3h5L7IWx+zIW5J+EyoZDeUvDpsgef
+	 ZXootdz/D4wfgXIdl8pajTr4hFBsccNgD8YO1LuAsNN/710f5R8t0kkccYafnafzbk
+	 tjWrWYyRh95XZcNo1dokMQAyLX/pTia34/u6V+REJIeGanUuGOrJxXliZDK6+6rQwM
+	 ZhIf8piE7QebAmFGsVwvuvYhctG7YXHqqZo/jK80TC4Rsmw4h1RXnnJHRP/mr8LJeS
+	 nDUcFj41LdURg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+Cc: James Barnette <calmasacow@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	a.zummo@towertech.it,
-	shuah@kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftest: rtc: rtctest: make missing UIEs really skip
-Date: Mon, 21 Dec 2026 11:58:25 -0500
-Message-ID: <20261221171316.1184659-590-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit feedback quirk for Elgato XLR Dock
+Date: Mon, 21 Dec 2026 11:58:17 -0500
+Message-ID: <20261221171316.1184659-582-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,291 +71,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+From: James Barnette <calmasacow@gmail.com>
 
-[ Upstream commit 7980352c78f5aac7160941569826a260c6232589 ]
+[ Upstream commit 84ea739fa99f55d774817c885fc9deb69355d5c6 ]
 
-Use the proper framework call to mark a test as skipped. Currently, the
-test is considered good, only the printout mentions the skip.
+The Elgato XLR Dock (0fd9:00a6) returns digital silence from its
+microphone when the playback stream is started before the capture
+stream. Starting capture first works.
 
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Link: https://patch.msgid.link/20260916213108.9234-7-wsa+renesas@sang-engineering.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Enforcing the generic implicit feedback mode
+(quirk_flags=0fd9:00a6:0x20000) fixes it: with the flag set, capture
+returned valid data in both start orders, while without it every
+playback-first trial captured 0 nonzero samples.
+
+Add a quirk entry for the device.
+
+Suggested-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: James Barnette <calmasacow@gmail.com>
+Link: https://patch.msgid.link/20261123081549.2237366-1-calmasacow@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-My recommendation is YES for v7.3.6. This is a selftest-only fix: when
-the RTC has no update interrupts, `uie_read` and `uie_select` now report
-SKIP instead of a false PASS. It applies cleanly to this tree on its
-own, and nothing in it runs in the kernel.
+**Backport commit `84ea739fa99f` to the checked-out Linux v7.3.6 tree.**
+The Elgato XLR Dock can deliver a recording of the expected length
+containing nothing but zeros when playback starts first. The reporter
+tested both stream orders on the physical dock and found that the
+existing implicit-feedback flag restored microphone audio. The candidate
+enables that flag for one USB ID. It applies cleanly to v7.3.6, and the
+patched `quirks.o` compiles. [Hardware test
+results](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAF
+k=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1 (subject)**
-Record: [selftest: rtc: rtctest] [make … really skip, i.e. correct wrong
-behaviour] [tests that never run are counted as passed; they should be
-counted as skipped]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
+intent is to enable generic implicit feedback for the Elgato XLR Dock. |
+| 1.2 Tags | `Suggested-by: Takashi Iwai <tiwai@suse.de>` · `Signed-off-
+by: James Barnette <calmasacow@gmail.com>` · `Link:` [original submissio
+n](https://patch.msgid.link/20261123081549.2237366-1-
+calmasacow@gmail.com) · `Signed-off-by: Takashi Iwai <tiwai@suse.de>`.
+These are all the trailers. |
+| 1.3 Body | Playback followed by capture produces digital silence.
+Capture followed by playback works. Forcing the flag produced valid
+capture in both orders. The body gives no affected-version range and
+makes no claim about an internal firmware defect. |
+| 1.4 Hidden fix | The subject describes a table addition. The body
+identifies the user-visible bug it corrects: a microphone that stops
+delivering audio during normal duplex use. |
 
-**Step 1.2 (tags)**
-Record:
-- Signed-off-by: Wolfram Sang (author) and Alexandre Belloni (RTC
-  maintainer, who applied it).
-- Link: patch.msgid.link/20260916213108.9234-7.
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags
-  (no stable tag is expected for a candidate).
+### Phase 2 — Diff
 
-**Step 1.3 (body)**
-Record: when the `RTC_UIE_ON` ioctl fails with EINVAL, the test prints
-"skip" and returns, so kselftest records a PASS. The fix calls the
-harness `SKIP()` macro so the result is reported as a skip. No crash, no
-version information. The author's cover letter says patches 1 and 2
-"have been tested on HW".
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/usb/quirks.c`, **+2/−0**. One hunk
+adds one initializer to `quirk_flags_table[]`. No function body changes.
+|
+| 2.2 Before and after | At probe, the built-in table previously
+supplied no flag for `0fd9:00a6`. The new `DEVICE_FLG` entry makes the
+existing lookup set `QUIRK_FLAG_GENERIC_IMPLICIT_FB` for that exact
+vendor/product pair. |
+| 2.3 Mechanism | Hardware-specific feedback selection. On the tested
+dock, the active playback feedback source changed from explicit endpoint
+`0x81` to capture endpoint `0x82`. Clearing the override and rebinding
+restored `0x81`. [Reporter’s endpoint
+observations](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgN
+ZGrAFk=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
+| 2.4 Quality | The initializer sets the same bit tested on hardware.
+Its nonzero product ID makes it an exact match. Regression exposure is
+confined to that ID, including operating modes the reporter did not
+test. [Local table lookup](/home/sasha/linux-
+cve/sound/usb/quirks.c:2739) |
 
-**Step 1.4 (hidden fix?)**
-Record: not hidden. This is an open fix for wrong test-result reporting:
-a false PASS.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame on local `HEAD` and the candidate’s parent
+attributes the neighboring Hauppauge and SteelSeries rows to
+`ce47d47e5cc8` and `b98b69c38512`. Neither establishes when the dock
+first needed the missing entry. The enabling flag came from
+`0f1f7a666139`, first present in the v5.19 development cycle and an
+ancestor of local `HEAD`. The first affected kernel is unknown. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. The original
+reporter also could not identify a regression. [Original bug
+report](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) |
+| 3.3 File history | Recent local changes include a Behringer boot-quirk
+correction (`e1fc6021ada9`) and a PreSonus sample-rate quirk
+(`b732d57875d8`). The candidate is a standalone entry. |
+| 3.4 Author | The path-limited author search found this candidate as
+James Barnette’s only `sound/usb` commit through the candidate revision.
+He supplied the hardware tests. Takashi Iwai, who suggested the flag and
+signed the commit, is listed as a sound maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The macro, flag, table lookup and feedback
+implementation all exist locally. `sound/usb/implicit.c` is identical
+between v7.3.6 and the candidate’s parent. No prerequisite backport was
+identified. |
 
-**Step 2.1 (inventory)**
-Record: one file, `tools/testing/selftests/rtc/rtctest.c`, +2/−4 lines.
-It changes the `uie_read` and `uie_select` test bodies. Single-file
-surgical change in test code only.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2 (before → after)**
-Record: in both hunks, before the change the code ran `TH_LOG("skip …");
-return;`. The harness `exit_code` stays at PASS, so the test is reported
-as `ok`. After the change it runs `SKIP(return, "update IRQs are not
-supported.")`. That sets `_metadata->exit_code = KSFT_SKIP`
-(`kselftest_harness.h:140`) and returns, so the test is reported as `ok
-… # SKIP`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID and
+found v1 and v2. Iwai requested a resend because the mailer damaged v1’s
+whitespace. V2 corrected the formatting, and Iwai accepted it. Neither
+review reply raised a technical objection or requested stable inclusion.
+[V1 review](https://lore.kernel.org/linux-sound/877bi56zxa.wl-
+tiwai@suse.de/) · [V2 review](https://lore.kernel.org/linux-
+sound/87zeuzdiro.wl-tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` identified `linux-sound`, Takashi Iwai
+and Jaroslav Kysela. Both maintainers are listed in `MAINTAINERS`. Iwai
+replied. There is no formal `Reviewed-by:` or independent `Tested-by:`
+trailer. |
+| 4.3 Bug report | One dock owner reported repeated desktop microphone
+failures and reproduced them with direct ALSA access. On
+`7.2.5-3-omarchy`, playback-first failed 4/4 times and capture-first
+worked 4/4. In the controlled 48 kHz retest on `7.2.15-1-omarchy`,
+baseline playback-first returned **0/96,000 nonzero samples twice**.
+With the flag it returned **95,993 and 95,990**. Capture-first also
+worked in both flagged trials. [Initial
+report](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) · [Controlled
+retest](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAFk
+=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
+| 4.4 Related patches | V1 and v2 are revisions of one patch. A later
+submission applies the same flag to the Elgato Wave:3, a different
+product (`0fd9:0070`). The dock entry has no dependency on it. [Wave:3
+submission](https://lore.kernel.org/linux-sound/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg/) |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for `"XLR Dock" OR "0fd9:00a6"`. No stable-specific nomination or
+objection was found in the messages examined. |
 
-**Step 2.3 (mechanism)**
-Record: logic/correctness fix, category (g). The test framework reports
-the wrong result.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4 (quality)**
-Record: obviously correct, and it is the same `SKIP()` pattern this file
-already uses for missing devices and alarms. The only behaviour change
-is PASS→SKIP on RTCs without update interrupts. There is no kernel
-runtime risk.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static quirk
+table. |
+| 5.2 Callers | During USB probe, `usb_audio_probe()` calls
+`snd_usb_audio_create()`. Card creation calls
+`snd_usb_init_quirk_flags()`, which consults
+`snd_usb_init_quirk_flags_table()` on the default configuration path.
+[Card initialization](/home/sasha/linux-cve/sound/usb/card.c:710) |
+| 5.3 Callees | Stream parsing calls
+`snd_usb_audioformat_set_sync_ep()`, which checks the implicit-feedback
+quirk before ordinary explicit-feedback handling. For asynchronous
+playback, the generic helper checks neighboring interfaces for an
+asynchronous isochronous IN endpoint and records the matching endpoint
+in the playback format. [Sync selection](/home/sasha/linux-
+cve/sound/usb/pcm.c:330) · [Endpoint checks](/home/sasha/linux-
+cve/sound/usb/implicit.c:237) |
+| 5.4 Reachability | ALSA PCM hardware-parameter setup finds the
+matching capture format, opens the synchronization endpoint and
+associates it with playback. PCM preparation or trigger starts the
+endpoints. A user with access to the PCM device can encounter the
+failure through ordinary playback and recording, as the reporter
+demonstrated with `aplay` and `arecord`. [PCM setup](/home/sasha/linux-
+cve/sound/usb/pcm.c:506) · [Endpoint startup](/home/sasha/linux-
+cve/sound/usb/pcm.c:283) |
+| 5.5 Similar uses | Local entries for the Yamaha THR5, Steinberg UR22
+and M-Audio Fast Track C400 already use this flag on its own. [Existing
+entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1 (blame)**
-Record: the `TH_LOG`+`return` lines came from d8da8665e8e34 ("selftests:
-rtc: rework rtctest", 2018, v4.18). They have been present for years and
-exist in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Target and affected code | `git describe HEAD` returned
+**`v7.3.6`**, commit `1a0388846138`. The Makefile agrees. The driver and
+feedback path are present. The local USB-audio sources contain an entry
+for Hauppauge `0fd9:0008` and none for the dock’s `0fd9:00a6`. [Local
+insertion point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) |
+| 6.2 Application and build | `git apply --check --verbose` succeeded at
+line 2409 with a 275-line offset. No edit was needed. The patched
+`quirks.o` compiled against the prepared v7.3.6 tree. The checkout’s
+`.config` disables `CONFIG_SND_USB_AUDIO`, so the isolated object build
+explicitly selected it as a module. |
+| 6.3 Equivalent fixes | The local ID search, path-limited history
+search and feedback code inspection found no equivalent built-in dock
+fix. The existing manual override is how the reporter tested the change.
+|
 
-**Step 3.2 (Fixes: tag)**
-Record: there is no Fixes: tag. Following blame instead, the cause is
-d8da8665e8e34, which is in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3 (file history)**
-Record: this is patch 2/3 of the series "improve handling of skipped
-tests":
-- 1/3 ec55c6e9c5cfb reworded the SKIP messages. It is cosmetic and
-  **not** in this tree.
-- 3/3 bd55831c0bfc0 applies the same fix to the alarm tests. It was an
-  RFC and is independent of this patch.
-- 82e7babfb39fc, a separate flaky-test fix, is also upstream.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects ALSA USB-
+audio operation for one hardware ID. |
+| 7.2 Activity | The latest 20 local `sound/usb` commits include device
+quirks, mixer fixes and stream-locking fixes. The subsystem is actively
+maintained. |
 
-**Step 3.4 (author)**
-Record: Wolfram Sang is an established kernel maintainer (I2C, Renesas).
-He found these problems while checking RTC drivers. The RTC maintainer
-applied the series.
+### Phase 8 — Impact and risk
 
-**Step 3.5 (dependencies)**
-Record: none. The diff context includes 1/3's message text, but those
-lines are outside git's 3-line context window. `git apply --check`
-succeeds on v7.3.6 without 1/3 (offset −7 lines).
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of `0fd9:00a6` on kernels built with
+`CONFIG_SND_USB_AUDIO=y` or `m`. [Driver
+configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Playback is running when microphone capture starts. The
+reporter observed this during desktop use and reproduced it with direct
+PCM access. Triggering the audio failure requires access to the sound
+device. |
+| 8.3 Severity | **HIGH for affected users.** Recording appears to
+proceed, yet an entire capture can contain only zeros. The reporter
+observed completed USB capture transfers carrying silence. [USB and
+sample measurements](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) |
+| 8.4 Trade-off | **High benefit for dock users, low backport risk.**
+The controlled test restored a primary device function in the failing
+order and preserved capture-first operation. The two-line change uses
+the existing driver mechanism and matches one product. |
 
-## Phase 4: Mailing list
+### Phase 9 — Decision
 
-**Step 4.1 (thread)**
-Record: `b4 dig` found the series at 20260916213108.9234-*. It is v1
-only, with no later revisions. Sashiko AI review of 2/3: "found no
-issues". On 2026-10-08 the author asked whether 1 and 2 were ready to
-go. Alexandre Belloni said he would take them (discussed at LPC) and
-applied all three on 2026-10-19. There were no NAKs and no objections to
-2/3. Only patch 3/3 was marked RFC as possibly needing discussion.
+**9.1 Record:** The evidence for backporting is the measured failure and
+recovery, the endpoint change observed on hardware, the exact device
+match, and the clean local application and compile. The remaining
+uncertainty is hardware coverage. The published dock tests used 48 kHz
+on distribution kernels. Dock behavior at 96 kHz, the first affected
+release and a physical run on this exact checkout remain unverified.
 
-**Step 4.2 (reviewers)**
-Record: the RTC maintainer handled and applied the series. There are no
-human Reviewed-by tags.
+**9.2 Record:**
 
-**Step 4.3 (bug report)**
-Record: there is no external report. The author found it himself on real
-hardware.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the entry sets bit 17, the
+exact bit verified on the physical dock. |
+| Fixes a real user-visible bug | **PASS** — the reporter reproduced
+silent recordings during ordinary duplex use. |
+| Important issue | **PASS** — complete loss of microphone audio on
+affected starts. Hardware quirks are explicitly covered by the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15). |
+| Small and contained | **PASS** — two added lines in one device table.
+|
+| No new feature or API | **PASS** — selects existing driver behavior
+for one USB ID. |
+| Applies to the local tree | **PASS** — clean apply check and
+successful patched-object compilation. |
 
-**Step 4.4 (series)**
-Record: the three patches are independent. 2/3 stands alone.
+**9.3 Record:** The hardware-workaround exception applies. The driver
+already supports the dock, and the entry corrects its duplex behavior.
 
-**Step 4.5 (stable discussion)**
-Record: none found in the thread.
+**9.4 Record:** Backport the candidate unchanged to the checked-out
+v7.3.6 tree.
 
-## Phase 5: Code semantics
+### Verification
 
-**Step 5.1 (functions)**
-Record: the test functions `uie_read` and `uie_select` in rtctest.
-
-**Step 5.2 (callers)**
-Record: the kselftest harness calls them (`TEST_GEN_PROGS = rtctest`).
-CI systems run them through `make kselftest`.
-
-**Step 5.3 (callees)**
-Record: the `RTC_UIE_ON` ioctl. In this tree, `rtc_update_irq_enable()`
-returns −EINVAL when the RTC lacks `RTC_FEATURE_UPDATE_INTERRUPT` or
-`RTC_FEATURE_ALARM` (`drivers/rtc/interface.c:638-644`). That is exactly
-the path the test treats as "unsupported".
-
-**Step 5.4 (reachability)**
-Record: the bad result appears on any system whose RTC lacks update or
-alarm interrupts. This is a common hardware setup.
-
-**Step 5.5 (similar patterns)**
-Record: the alarm tests had the same false-PASS pattern. Patch 3/3 fixed
-it separately.
-
-## Phase 6: This tree
-
-**Step 6.1 (code present?)**
-Record: the tree is v7.3.6. The exact `TH_LOG("skip update IRQs not
-supported."); return;` code is at lines 163–168 and 192–197.
-
-**Step 6.2 (backport difficulty)**
-Record: clean apply, verified with `git apply --check`.
-
-**Step 6.3 (already fixed?)**
-Record: no. The file's history here has no equivalent change.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: RTC kselftests. PERIPHERAL. This is test infrastructure, not
-kernel code.
-
-**Step 7.2**
-Record: low activity. A handful of rtctest commits per year.
-
-## Phase 8: Impact and risk
-
-**Step 8.1 (who is affected)**
-Record: anyone running kselftests (LKFT, KernelCI, distribution QA) on
-stable kernels with an RTC that has no UIE support.
-
-**Step 8.2 (trigger)**
-Record: every run of rtctest on such hardware. Deterministic.
-
-**Step 8.3 (severity)**
-Record: tests that did no work are reported as passing, which hides
-missing coverage from stable CI. LOW–MEDIUM. No runtime kernel impact.
-
-**Step 8.4 (risk vs benefit)**
-Record: benefit low but real: correct test results on stable kernels.
-Risk essentially zero: 2 lines in userspace test code, using a pattern
-already in the same file. Favourable ratio.
-
-## Phase 9: Synthesis
-
-**Step 9.1 (evidence)**
-- For: real misreporting bug, 2018-era code present here, tested on
-  hardware by the author, applied by the maintainer, trivially correct,
-  applies cleanly, no kernel risk. Selftest fixes that correct pass/skip
-  results are regularly taken into stable so that stable CI results are
-  accurate.
-- Against: no crash, corruption or security impact. It only affects
-  test-result accuracy.
-- Unresolved: none that change the verdict.
-
-**Step 9.2 (stable rules)**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (hardware-tested per the cover
-letter; trivial) |
-| 2 | Fixes a real bug | PASS (false PASS on hardware without UIE) |
-| 3 | Important issue | FAIL in the strict sense (test-reporting only),
-within the usual selftest-fix allowance |
-| 4 | Small and contained | PASS (+2/−4, one file) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS (verified) |
-
-**Step 9.3 (exception category)**
-Record: none formally. It is closest to the low-risk test/build-
-correctness fixes that stable accepts.
-
-**Step 9.4 (decision)**
-Record: zero regression risk and a real correctness fix to the tree's
-own selftest results. Backport.
-
-## Summary
-- **What it fixes:** on RTCs without update-interrupt support,
-  `uie_read` and `uie_select` printed "skip" but were recorded as PASS.
-  Stable CI users therefore saw coverage that never ran.
-- **Stable rules:** obviously correct, small, no new feature, applies
-  cleanly. Severity is low, but the risk is nil because only selftest
-  userspace code changes.
-- **Dependencies:** none. The cosmetic 1/3 is not needed. 3/3 is an
-  independent sibling covering the alarm tests and is worth considering
-  on its own.
-
-## Verification
-- [Phase 1] Read the commit message: only SoB and Link tags. The cover
-  letter says patch 2 was tested on hardware.
-- [Phase 2] Diff: two hunks replace `TH_LOG`+`return` with `SKIP(return,
-  …)`. Confirmed in `kselftest_harness.h:133-143` that `SKIP` sets
-  `exit_code = KSFT_SKIP`.
-- [Phase 3] `git blame`: lines 163–168 come from d8da8665e8e34 (2018).
-- [Phase 3] `git log` upstream: series is ec55c6e9c5cfb (1/3),
-  7980352c78f5a (2/3), bd55831c0bfc0 (3/3). `git merge-base --is-
-  ancestor ec55c6e9c5cfb HEAD` returned 1, so 1/3 is absent from this
-  tree.
-- [Phase 4] `b4 dig -a`: v1 only. Saved the thread with `b4 dig -m` and
-  read it:
-  - Sashiko found no issues.
-  - Belloni said "I'll take the patches", then "Applied, thanks!" on
-    2026-10-19.
-  - No NAKs.
-- [Phase 5] `drivers/rtc/interface.c:638-644`: `rtc_update_irq_enable`
-  returns −EINVAL without the UIE or ALARM feature, so the skip path is
-  real.
-- [Phase 6] `git describe HEAD` = v7.3.6. The local file has the unfixed
-  code. `git apply --check` succeeds (offset −7).
-- UNVERIFIED: how many stable CI labs currently run rtctest on RTCs
-  without UIE. This doesn't drive the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the exact subject in upstream history. `git show`
+confirmed the author, committer, message and four trailers. |
+| 2 | `git show --stat --numstat` and the full diff confirmed one hunk,
+one exact-ID initializer and +2/−0. Read the `DEVICE_FLG` definition and
+table matching code. |
+| 3 | Blamed the insertion site on both trees and the flag consumer
+locally. Inspected the flag-introduction commit. Ancestry checks placed
+it in local `HEAD` and v5.19-rc1, after v5.18. Examined path-limited
+file, function and author histories, plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both submission
+threads, the original report, the hardware retest, Iwai’s replies and
+the separate Wave:3 submission. Direct web access failed. B4 retrieved
+the messages and the stable archive’s explicit no-results response. |
+| 5 | Semcode was unavailable. Searched local definitions and call sites
+and read USB probe, stream parsing, feedback selection, PCM operations,
+endpoint startup and sibling quirk entries. Confirmed bit 17 is
+`0x20000`. |
+| 6 | Verified `HEAD`, the Makefile version, absence of the dock ID and
+identical `implicit.c` contents. Dry-applied the upstream diff, then
+applied it to a temporary copy of the local driver. A fresh out-of-tree
+configuration was declined because the checkout was already prepared.
+Used its existing v7.3.6 build headers to compile the temporary patched
+object and verified the resulting ELF object. |
+| 7 | Read the sound maintainer entry, USB-audio Kconfig and Makefile,
+and the latest 20 path-limited subsystem commits. |
+| 8 | Cross-checked the sample counts, endpoint addresses and tested
+rate against the reporter’s messages. Local USB enumeration found no
+`0fd9:00a6`, so local verification covers compilation and code paths
+only. |
+| 9 | Checked the six requested criteria against the local stable rules,
+hardware evidence and applicability results. The verdict does not depend
+on an inferred firmware cause, untested sample rate or assumed first
+affected release. |
 
 **YES**
 
- tools/testing/selftests/rtc/rtctest.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
-index 8047d9879039c..edc97bbd6a1a7 100644
---- a/tools/testing/selftests/rtc/rtctest.c
-+++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -163,8 +163,7 @@ TEST_F_TIMEOUT(rtc, uie_read, NUM_UIE + 2) {
- 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
- 	if (rc == -1) {
- 		ASSERT_EQ(EINVAL, errno);
--		TH_LOG("skip update IRQs not supported.");
--		return;
-+		SKIP(return, "update IRQs are not supported.");
- 	}
- 
- 	for (i = 0; i < NUM_UIE; i++) {
-@@ -192,8 +191,7 @@ TEST_F(rtc, uie_select) {
- 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
- 	if (rc == -1) {
- 		ASSERT_EQ(EINVAL, errno);
--		TH_LOG("skip update IRQs not supported.");
--		return;
-+		SKIP(return, "update IRQs are not supported.");
- 	}
- 
- 	for (i = 0; i < NUM_UIE; i++) {
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 5817f44564dd5..6dfa262ab853d 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_FIXED_RATE),
+ 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
+ 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
++	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
++		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
 -- 
 2.53.0
 
