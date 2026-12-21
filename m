@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843950;
-	b=ZG+j1pCH91as4nY69ZvN3uZQF+HiiDWObgZurmExjuRiRXFHy10zzrZ6idE2wjGsNTF9
-	 sIhMArFRbQBDApDaaT3tDf5NEHUfogYHJLnepuwatMv8KZ3bmmLC3OGJIOmn1Ulh8uhx7
-	 a3T0K6Lsy2R9OUC0SBc/mgoNEJp4e8ctRUlf0sPyim12gzOAZkI29QP8JVbbcpMDlC7T0
-	 ceizZyaWOLZUTmHDdZrZOiTWx0WxfjDH+LcwxdNIeEdtK2UB5zsdQZ0K5Wl7B6HOxNO2f
-	 WFTpdIXo44JAEe8zkuVNLxyVl/NVWXSA1E0OjGq4U8lO9ntgZOTbESwHaB8pDFhPg4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843950;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8pSIV/SKqjx7dSE/XLYLqkZORCZjYt7eXU6R+TxK84M=;
-	b=bYPTs5t64AFSVl8hmK4oW47RAhnL6Kpv/SxpBqdV8prP5QejSVhEM9L85yJ6XhmHAtpS
-	 zEo1XMvSCHGOJbwgnXU1ttZrbabIHVXgjpK9d4p5xoLLD+ZL83Gi3CuLGHtc2IU5llr+E
-	 0XX0scPgm82DC2RlVfs2ZltQxkSenSocRYCRViLPaBRDJf52PexGHBljXXQyEste7tpT7
-	 4XoR+SbsNeIF9i4eJvplgTkHDcCUwJsIRKLyQ3y6g2K/Jancz6lPup8M2hBW5s6h9+fe5
-	 3fn2bz5IPdpLCgK56ZN5ZYUDRGxYpuNP5ShaLXMBoyKJFzTlA78EJdvx4H6LbUQfcrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JrwGohHS;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797843958;
+	b=1V70Ym39Cj60byK6xDn7E9ZNNXvqAAQacvfniYcoee/3k/P0foGOjputeOXiW3kjDc7U
+	 G2AfS4X07fDTHRm1HU8bdK+T1CMX5xXp+MGJicn6kB4GYnmj30qoWKMsg/kKrSOH/wo1j
+	 1wSm1tUIjlSFkDnpUMPNnIJCIuG4l/E90gnQjnndRdTnqhSx1Wv5PRxpomabxDAfX/HQc
+	 DfrqeWmt2+etPV0n/Bu/wQ6fVd8d6bgwYQq5JK+eabFNsPZeIoLAExL7wn7MkKEmKV/41
+	 viT4rAxkXvCKegQQqoPHy4wgHw7sJqQVQVKWY65601LvQ/DNG+Bztw3EdEmdDrUwIfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843958;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gwYg+ALajvG3OMbtvYNUkBOXfSCOKGWFiOAj9r2UaDA=;
+	b=j2vsrEeVjZrSB4oAEZWNtxIbul7/ger/7T7bVH3XXEbpSJcwPEiUqm3Y0ntgR8cIznNR
+	 J9ZAz75uq7YjlvI5+S9BgG3/wRtCGD5W/MQ53HfaVLSv4Oud4voCigAmcpkXUbnHmxBeE
+	 qvWCOh06CCv9nuJf/sBsJIYQLsrJzsLg7ul8/IScRyF7MjRl2s5TryCGT7CemV0xMZpfr
+	 K7LnbLMsz4qfkKttECxPcSPqNfrJHTbm5SKh1lZGToI3EE4o1v7g4XxoLEgBO1+gBrH82
+	 hjoi7a1BqlR4TX9R5/pmYBPD/Xvm9EV/6vjyJakbtmcPBSWnT/Ba0I/QiGi/X/ilMaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqOY+X85;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099FD606A31A;
+	Mon, 21 Dec 2026 09:05:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqOY+X85
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797843957;
+	b=dV2/TRBU5e7VbJnCs0jzcpVB3uFt8Ry70/T/zcU81wwtKJVW0cX1BhSbUbduvj5acZsk
+	 Tix5QV7PJGoRZZXeaOapZ4rHQaEKPu+YX+b5SpBAB74HFP230LzonY7CZzomO2tp4HZXL
+	 ZYSYNkmIGLCxEznl0ic3Hs7sQAIqaAu0ZilY9XAh6Ay3IXXa4EdrCirHeoiORJuJUjf8z
+	 v476TybfG2mkr0fCUKjrkV0lwxgap0LlD5dHrc4l0hcmsSJ2Wdl/x/eOQAAx1Xz8PlgNO
+	 FDHG2Mq10BHNXyiQm9UcA6/rBBnMVgpsf/VSs52bCFR0JtKBYBHqqF6s2nwbqRMPZQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797843957;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gwYg+ALajvG3OMbtvYNUkBOXfSCOKGWFiOAj9r2UaDA=;
+	b=wqVwcnEeSDotqnlmBlJSVUVnynpu6j0/NpD58kMbHrIDyqwcvj17wAtsClhoZRax/oeo
+	 9S2faQtzmDu6Mgw/PsRY6/CFQd/oKI9OICsDBZWdJOD2IrkxUCPG18qj5Aq3UhnjmbqZX
+	 xXNXryBBLtml9hhqNUJs7ONeZf0pH9jZKjNmb4IAMXyI03LQSmLzWJwzEtij6zdRFje1R
+	 7rw/aJIR/U+nioS01QiAiGKLSpy8E3dOoostT9tCEIWCfIiaDLGqoxmhGgj6vfUrn6v5b
+	 K13KUin2WaDx8rTM+Zg/ae98WiD2s//q5DzBEdfeJOz+SeDVAPwrd+6HOA8JI7PxfZg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E53606A332;
-	Mon, 21 Dec 2026 09:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E53606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JrwGohHS
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80JjG996952;
-	Mon, 21 Dec 2026 09:05:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=8pSIV/SKqjx7dSE/X
-	LYLqkZORCZjYt7eXU6R+TxK84M=; b=JrwGohHSeRx/Frq7hmC1xTsgD2larvucA
-	d8XjuvfTVMsXemPsJAj38zFrb9GXL13Al/xN3BZUIV9z0hVXd9Rp3MDK9eq6wMGj
-	UFUWdeRjYtwHqv64ZI00j3Kr+niTj8VA761KcHxn3ZsaLeOJuJUys9v1d4mix8v5
-	+GhKunESnXvqkIecr4y84mJ/S15zj0kGHhGdq3u79R/7a2plFxGWAmmdOmln2sPb
-	vBL2fSQelAkBMTGUrn+p1+EABT4lAmE0NEYfQ/5YIxoMLGN48/3GyMEfAIyxLO/o
-	YOBeakxeBvOwDjsLUs7Z2scnrJTUhjhbpYRCFHPspX5geFDgllqog==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uen2qr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 09:05:33 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oKSb3088970;
-	Mon, 21 Dec 2026 09:05:32 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xybutp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 09:05:32 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL95VDm45154766
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 09:05:31 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6F6F15805F;
-	Mon, 21 Dec 2026 09:05:31 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 77E115805E;
-	Mon, 21 Dec 2026 09:05:24 +0000 (GMT)
-Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.84.197])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 09:05:24 +0000 (GMT)
-From: Srish Srinivasan <ssrish@linux.ibm.com>
-To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
-        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
-        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
-        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
-        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
-Subject: [PATCH v10 9/9] pseries/plpks: expose PKWM wrapping key management to userspace via sysfs
-Date: Mon, 21 Dec 2026 14:34:02 +0530
-Message-ID: <20261221090402.848667-10-ssrish@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221090402.848667-1-ssrish@linux.ibm.com>
-References: <20261221090402.848667-1-ssrish@linux.ibm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 70AFD1F000D9;
+	Mon, 21 Dec 2026 09:05:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797843957;
+	bh=gwYg+ALajvG3OMbtvYNUkBOXfSCOKGWFiOAj9r2UaDA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PqOY+X85ZexGeR9sNmBYF9uXndAL+WS5dCyTz8AJlYetsh3jCLYNO8zB+6S5bMOpg
+	 7waRUOMxCvVPr9yBpDoqdk8jH6b5LimyZMCGoDsr+YFwTcNwT63tC2ijf29nzW9fY/
+	 7OyLniyhYfRmGFKYBBvujYqAT5p1iv+zbLbWapuEyE5i+KLgaPktCtNclmX+tjRHfd
+	 HJST4sGUfZuVGo+1GAkkDLIQfFP3XmocDyrMYjKtAjmNjnwLB2vJmm3xeUXal7Nl20
+	 PYNQYI5uwUDZuXin/0AI9QufRseam8eWNJCK5kHyi3fE7E2w0N8VCzAlFJb1rT8GuH
+	 n15rKdGmanz1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C3F8B56139;
+	Mon, 21 Dec 2026 09:05:55 +0000 (UTC)
+From: Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org>
+Date: Mon, 21 Dec 2026 17:05:41 +0800
+Subject: [PATCH v12] arm64: dts: amlogic: Add Amlogic S4 Audio
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,728 +82,868 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-audio_drvier-v12-1-edd696305f7f@amlogic.com>
+X-B4-Tracking: v=1; b=H4sIAOTrKGsC/23S207DMAwG4FeZek2RnTgHc8V7IITSNN0isRW1U
+ IGmvTvepNEtQbmKo++P5eTYzGnKaW6eNsdmSkue83iQDaqHTRN34bBNbe6l0ChQBhChDV99Ht/
+ 6aclpasEFoz1GYuoaIR9TGvL3Je/lVfa7PH+O088lfsFz9Rqk74MWbKH1Eck5GLQP8Bz27+M2x
+ 8c47ptz1KJWrpAKroRr5z0OQbvIqeb6hitfcC2874ZegwGXKNacVq6RC07CrZflhtA75Jqblbt
+ yiIs5305ozIDJkaWa2yu3gMoW3ApnTtqAN6aLqubuj6PMruBOuOo4pJA4dj7U3K+8+gGLF47kW
+ RHK4LyuOa9cQXk7C4+hkzOSdwdXc4RbX45e+sFW/g0DB0UJ/T8BeBOAZQNSQHm80BEEtpbxPuB
+ 0Ov0Cf7yDLiUDAAA=
+X-Change-ID: 20250110-audio_drvier-07a5381c494b
+To: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
+ Jiebing Chen <jiebing.chen@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797843954; l=26738;
+ i=jiebing.chen@amlogic.com; s=20250110; h=from:subject:message-id;
+ bh=H3sjGFR8FycUg2RPb/X865hsa5TiNIwJPM0Xbl4hmpU=;
+ b=5DR7gcySnq3sn5JMiCdKlj94kYJLxmOulRxYPy0ykbVCNATJRD7BafcDVAWak3K6mFpODnF5I
+ 0ZNjd2CNn8dC1YqB6JtaUpb4PeiT8AHkTpbrbYxtJQaJWY/ingEdMwH
+X-Developer-Key: i=jiebing.chen@amlogic.com; a=ed25519;
+ pk=6rFvvF45A84pLNRy03hfUHeROxHCnZ+1KAGw/DoqKic=
+X-Endpoint-Received: by B4 Relay for jiebing.chen@amlogic.com/20250110 with
+ auth_id=316
+X-Original-From: Jiebing Chen <jiebing.chen@amlogic.com>
+Reply-To: jiebing.chen@amlogic.com
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX76WQ0aTt5dTC
- /ndGJcRMqTOmFjQ8qZ8vlvxLcBuQL/nMOYeTqsF2ikfjVN5jG2DzByTGIvQVCtFWObtdC047EHY
- IioMmHiWZXH+58mJVBjAs7YE9VKPWy985i94QUAlvPV+9FoUu6L4YikPYxtAbsVTM2jbzfhyC2s
- KXnnU5j6QNdcPA7XLhSk7zOBNrR1n72idTlTgH+g1NmIiJouL6QQzIZw4z401BmGhfCUyZXm3LF
- vpv5TqJHoGmDeegA8q5LiauzBxQWsVsNCGNvsCLD7MzxAZbuCjUPaCGlzKrW1hidWb1rCrRzUQ3
- bwS69AiXCfSPZXskgi7vrsYTszPDAAJ5tp2CT/4mV+py6H5uInTD831RCDOFqreBzu93bBLWBpI
- McE2A6SbOemEPxQNZ5B21P27PvNyTuk9MrBa6nTS5w03pzaImo5ZmR+0jTyujR3ZcXh0ySFiygm
- M5jlIXH5e6CgLZ6LNQA==
-X-Proofpoint-ORIG-GUID: y7UNmakVOX2Ghg4n5troEkapa5vBHxOk
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b28ebde cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=io4N4l_eEib8EOrMvxEA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfXxno588hOtSQJ
- Pdk/2/NuxVc/eVFe/QXoirBd3chxmpBB/JZw9+XbDJDtzaHpL7jH+lbuD/dQJ58O1BxsBZ/oUdI
- +U911iuEjzb1XGDIJihzDi9vd0Q1atI=
-X-Proofpoint-GUID: CGj-pFBiCjZFdAYCOfcvPISv2sXL6y53
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210024
 
-The PKWM trusted source currently uses a single default wrapping key
-created during initialization. However, PKWM also supports user-created
-wrapping keys for better isolation between trusted keys.
+From: Jiebing Chen <jiebing.chen@amlogic.com>
 
-Expose wrapping key lifecycle operations through sysfs to allow users to
-create and manage their own wrapping keys.
+Add basic audio driver support for the Amlogic S4 based
+Amlogic AQ222 board.
 
-Create a sysfs interface at /sys/firmware/plpks/wrapkey with the following
-attributes:
-
-  create              - Create a new wrapping key with a user-provided
-			label
-  delete              - Delete a revoked wrapping key by label
-  keys/<label>/state  - Read the state ("active" or "revoked") of a
-                        wrapping key. Write "revoked" to revoke it or
-                        "active" to unrevoke it
-
-Represent each user-created wrapping key as a directory under keys/, named
-after the key label, with a state attribute for querying and changing its
-state. Enumerate the wrapping keys by listing the keys/ directory. Key
-labels may contain only alphanumeric characters.
-
-Wrapping key lifecycle constraints:
-- A wrapping key must be revoked before it can be deleted
-- Revoked wrapping keys cannot be used for {un}wrap operations until
-  unrevoked
-- The label "default-wrapping-key" is reserved for the default wrapping
-  key and cannot be used when creating a wrapping key through this
-  interface
-- The default wrapping key cannot be deleted, revoked, or unrevoked through
-  this interface and is not listed under keys/
-
-Wrapping keys are stored as confidential objects in PLPKS and are not
-exposed to userspace. Only the labels of user-created wrapping keys are
-exposed for identification and management.
-
-User-created wrapping keys can be selected for seal operations using the
-wrapping_key=<label> option.
-
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
+Signed-off-by: Jiebing Chen <jiebing.chen@amlogic.com>
 ---
- .../ABI/testing/sysfs-firmware-plpks          |  97 +++++
- arch/powerpc/include/asm/plpks.h              |   9 +
- arch/powerpc/platforms/pseries/Kconfig        |  15 +
- arch/powerpc/platforms/pseries/Makefile       |   1 +
- arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
- .../platforms/pseries/plpks-wrapkey-sysfs.c   | 410 ++++++++++++++++++
- arch/powerpc/platforms/pseries/plpks.c        |   1 -
- 7 files changed, 546 insertions(+), 1 deletion(-)
- create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
+Describe the S4 audio devices and enable them on the AQ222 board.
+The SoC node adds the audio clock controller, TDM, SPDIF, analog
+codec, to-ACODEC, to-HDMITX, and PDM, all disabled by default. AQ222
+enables the devices it uses and connects them with an AXG sound card
+for HDMI, coaxial SPDIF, and analog line output.
+---
+Changes in v12:
+- TDMIN_LB is back on the card and enabled. TDM_A/B/C Loopback go to TDMIN_LB IN 0/1/2, TDM_A/B/C Capture go to IN 3/4/5,
+  and TDMIN_LB OUT goes to TODDR_A/B/C IN 6.
+- TDM C is enabled (tdmif_c, tdmout_c). Playback is FRDDR_* OUT 2 → TDMOUT_C → TDM_C Playback, on dai-link-8 to toacodec IN_C with four slot masks.
+  Capture is TDMIN_A/B/C IN 2. Loopback is TDMIN_A/B/C IN 15. S/PDIF is dai-link-9, and the internal codec is dai-link-10.
+- Link to v11: https://patch.msgid.link/20261211-audio_drvier-v11-1-68ab40a96691@amlogic.com
 
-diff --git a/Documentation/ABI/testing/sysfs-firmware-plpks b/Documentation/ABI/testing/sysfs-firmware-plpks
-index cba061e4eee2..138ed36466da 100644
---- a/Documentation/ABI/testing/sysfs-firmware-plpks
-+++ b/Documentation/ABI/testing/sysfs-firmware-plpks
-@@ -56,3 +56,100 @@ Description:	Bitmask of the wrapping features indicating the wrapping
- 		algorithms that are supported for the H_PKS_WRAP_OBJECT requests
- 		, represented as a 8 byte hexadecimal ASCII string. Consult the
- 		hypervisor documentation for what these flags mean.
-+
-+What:		/sys/firmware/plpks/wrapkey
-+Date:		December 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	This directory provides an interface for creating and managing
-+		user-created PKWM wrapping keys.
-+
-+		The directory is present only when CONFIG_PLPKS_WRAPKEY_SYSFS is
-+		enabled and the system supports the H_PKS_WRAP_OBJECT and
-+		H_PKS_{UN}REVOKE_OBJECT interfaces.
-+
-+		Wrapping key labels may contain only alphanumeric characters.
-+		The wrapping keys themselves are stored as confidential PLPKS
-+		objects and are not exposed to userspace. Only the labels and
-+		states of user-created wrapping keys are exposed for
-+		identification and management.
-+
-+		Each user-created wrapping key is represented by a directory
-+		under keys/, named after the key label. User-created wrapping
-+		keys can be enumerated by listing the keys/ directory.
-+
-+		The label "default-wrapping-key" is reserved for the default
-+		wrapping key and cannot be used for a user-created wrapping key.
-+		The default wrapping key cannot be deleted, revoked, or
-+		unrevoked through this interface and is not listed under keys/.
-+
-+What:		/sys/firmware/plpks/wrapkey/create
-+Date:		December 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(WO) Create a wrapping key with the specified label, except
-+		"default-wrapping-key", which is reserved for the default
-+		wrapping key.
-+
-+		On success, the keys/<label> directory is created and the
-+		initial state of the wrapping key is "active".
-+
-+		For example, to create a wrapping key labelled "wk1":
-+
-+			echo -n wk1 > /sys/firmware/plpks/wrapkey/create
-+
-+		or:
-+
-+			printf '%s' 'wk1' > /sys/firmware/plpks/wrapkey/create
-+
-+What:		/sys/firmware/plpks/wrapkey/delete
-+Date:		December 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(WO) Delete a revoked wrapping key identified by the specified
-+		label. A wrapping key must be revoked before it can be deleted.
-+		The default wrapping key, named "default-wrapping-key", cannot
-+		be deleted.
-+
-+		On success, the directory keys/<label> is removed.
-+
-+		For example, to delete a revoked wrapping key labelled "wk1":
-+
-+			echo -n wk1 > /sys/firmware/plpks/wrapkey/delete
-+
-+		or:
-+
-+			printf '%s' 'wk1' > /sys/firmware/plpks/wrapkey/delete
-+
-+What:		/sys/firmware/plpks/wrapkey/keys
-+Date:		December 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	This directory contains one subdirectory for each user-created
-+		wrapping key, named after the label of the wrapping key. The
-+		wrapping keys can be enumerated by listing this directory. The
-+		default wrapping key, named "default-wrapping-key", is not
-+		listed.
-+
-+		For example:
-+
-+			ls /sys/firmware/plpks/wrapkey/keys
-+
-+What:		/sys/firmware/plpks/wrapkey/keys/<label>/state
-+Date:		December 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(RW) Read or change the state of the wrapping key identified by
-+		<label>.
-+
-+		Reading the attribute returns one of the following values:
-+
-+			active
-+			revoked
-+
-+		A revoked wrapping key cannot be used for seal or unseal
-+		operations until it is unrevoked.
-+
-+		Write "revoked" to revoke the wrapping key. Write "active" to
-+		unrevoke a revoked wrapping key.
-+
-+		For example, to revoke and then unrevoke a wrapping key
-+		labelled "wk1":
-+
-+			echo revoked > /sys/firmware/plpks/wrapkey/keys/wk1/state
-+			echo active > /sys/firmware/plpks/wrapkey/keys/wk1/state
-diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
-index b146dbbac8d9..239062c35adc 100644
---- a/arch/powerpc/include/asm/plpks.h
-+++ b/arch/powerpc/include/asm/plpks.h
-@@ -56,6 +56,8 @@
- // Component for a PKWM wrapping key
- #define PLPKS_WRAPKEY_COMPONENT	"PLPKSWR"
+Changes in v11:
+- Removed the S/PDIF input path. AQ222 has no S/PDIF input connector, so spdif_dir, the &spdifin enable,
+and the SPDIFIN Capture routes are gone. Those routes pointed at a widget that was never bound,
+and snd_soc_bind_card() would fail with -ENODEV.
+- The HDMI playback path is left out for now because the HDMI TX driver has not been added yet.
+TDM A and TDM B connect only to toacodec. Coaxial S/PDIF stays on spdifout_a. TDM C, spdifout_b, and &tohdmitx stay disabled.
+The DAI links are numbered 0 through 9.
+- Renamed the S/PDIF transmitter node from audio-spdif-out to audio-codec-0, which matches the names used on the other Amlogic boards.
+- Link to v10: https://patch.msgid.link/20261209-audio_drvier-v10-1-c14909a24e18@amlogic.com
+
+Changes in v10:
+- Remove SPDIF in sound card node due to AP222 does not have an SPDIF IN AUX port
+- Fixed the incorrect SPDIF IN interrupt.
+- Link to v9: https://patch.msgid.link/20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com
+
+Changes in v9:
+- Separate out the clk-related patches for independent submission. .
+- Link to v8: https://patch.msgid.link/20261110-audio_drvier-v8-0-1489241e4c83@amlogic.com
+
+Changes in v8: 
+- The S4 clock-enable macros now have an _S4 suffix, and S4 uses its own source mux at the correct bit instead of the SM1 one.
+- Align the new CTRL0_BCLK_ENABLE_SHIFT and CTRL0_MCLK_ENABLE_SHIFT macros with the existing style: two spaces after #define, 
+  and the values lined up with the other CTRL0_* macros.
+- Rename the DAPM supplies from I2S BCLK Gate and I2S MCLK Gate to I2S BCLK EN and I2S MCLK EN.
+- Connect both clock supplies directly to OUT EN. They are no longer chained, so the audio path does not pass through them. 
+  OUT EN enables BCLK and MCLK when it is powered on. The audio path remains IN -> SRC -> OUT EN -> OUT Capture.
+- 5 V regulator. Drop regulator-boot-on and regulator-always-on from vcc5v_reg. It stays the amplifier VCC-supply and is enabled only when the amplifier is in use.
+- Unused codec. Remove the dmics node. Nothing referenced it.
+- Amplifier name. Change sound-name-prefix from 10U2 to Analog_PA, and update the audio-routing entries to Analog_PA INL, 
+  Analog_PA INR, Analog_PA OUTL, and Analog_PA OUTR.
+- 64 kHz clocks. Keep CLKID_HIFI_PLL at 1179648000 for the 48 kHz family and CLKID_MPLL0 at 270950400 for the 44.1 kHz family. Add CLKID_MPLL1 at 393216000 for the 64 kHz family.
+- Coaxial SPDIF output. Add spdif_out_h_pins in meson-s4.dtsi. GPIOH_4 is muxed as spdif_out_h / spdif_out, with a 3 mA drive and the bias disabled. 
+  &spdifout_a uses that pinctrl so the coaxial output can be enabled.
+- Disabled by default. Mark the audio controllers, the audio clock controller, and the audio arbiter as status = "disabled" in meson-s4.dtsi. AQ222 enables only the instances it uses.
+- Codec supply. Move AVDD-supply = <&vddio_ao1v8> out of the SoC dtsi and onto the board-level &acodec node.
+- Add the missing blank lines after the new power-domains property and after the new allOf conditional block.
+- Link to v7: https://patch.msgid.link/20261021-audio_drvier-v7-0-2b9aeae9cb8a@amlogic.com
+
+Changes in v7:
+- Use the supply widget to manage the tocodec clock enable signal.
+- Remove redundant MPLL frequencies.
+- Fixed dt_binding warning
+- Link to v6: https://lore.kernel.org/r/20260126-audio_drvier-v6-0-99e350855bc2@amlogic.com
+
+Changes in v6:
+- Fix the problem of string for Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+- Remove clock pad register, and it will be submitted as an independent patch.
+- Redescribe sound/soc/meson/g12a-toacodec.c
+- Link to v5: https://lore.kernel.org/r/20250710-audio_drvier-v5-0-d4155f1e7464@amlogic.com
+
+Changes in v5:
+- Fix warning Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yam when make dt_binding_check
+- The audio reg is mounted below the APB bus in dts file.
+- Deal with pad clock in a distinct controller.
+- Fix warning for sound/soc/meson/g12a-toacodec.c
+- Link to v4: https://lore.kernel.org/r/20250319-audio_drvier-v4-0-686867fad719@amlogic.com
+
+Changes in v4:
+- fix dtb check warning 
+- add maxItems of power domain for dt-bindings
+- fixed audio clock pads regmap base and reg offset 
+- use dapm widget to control tocodec bclk and mclk enable
+- Link to v3: https://lore.kernel.org/r/20250228-audio_drvier-v3-0-dbfd30507e4c@amlogic.com
+
+Changes in v3:
+- remove g12a tocodec switch event
+- Modify the incorrect title for dt-bindings
+- Link to v2: https://lore.kernel.org/r/20250214-audio_drvier-v2-0-37881fa37c9e@amlogic.com
+
+Changes in v2:
+- remove tdm pad control and change tocodec base on g12a
+- change hifipll rate to support 24bit
+- add s4 audio clock
+- Link to v1: https://lore.kernel.org/r/20250113-audio_drvier-v1-0-8c14770f38a0@amlogic.com
+
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Jerome Brunet <jbrunet@baylibre.com>
+To: Michael Turquette <mturquette@baylibre.com>
+To: Stephen Boyd <sboyd@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Kevin Hilman <khilman@baylibre.com>
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-clk@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-sound@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+---
+ .../boot/dts/amlogic/meson-s4-s805x2-aq222.dts     | 258 ++++++++++++++
+ arch/arm64/boot/dts/amlogic/meson-s4.dtsi          | 395 +++++++++++++++++++++
+ 2 files changed, 653 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+index 0a3f81ea0fb0..882c3a7c5f61 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
++++ b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+@@ -75,6 +75,17 @@ vddio_ao1v8: regulator-vddio-ao1v8 {
+ 	       regulator-always-on;
+ 	};
  
-+#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
++	vcc5v_reg: regulator-vcc-5v {
++		compatible = "regulator-fixed";
++		vin-supply = <&main_12v>;
++		regulator-name = "VCC5V";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		gpio = <&gpio GPIOH_7 GPIO_ACTIVE_HIGH>;
++		startup-delay-us = <7000>;
++		enable-active-high;
++	};
 +
- struct plpks_var {
- 	char *component;
- 	u8 *name;
-@@ -144,6 +146,9 @@ int plpks_get_object_labels(u8 **output_buf, u64 *output_count,
+ 	/* SY8120B1ABC DC/DC Regulator. */
+ 	vddcpu: regulator-vddcpu {
+ 		compatible = "pwm-regulator";
+@@ -129,6 +140,166 @@ vddcpu: regulator-vddcpu {
+ 				<699000 98>,
+ 				<689000 100>;
+ 	};
++
++	dioo2133: audio-amplifier-0 {
++		compatible = "simple-audio-amplifier";
++		enable-gpios = <&gpio GPIOH_8 GPIO_ACTIVE_HIGH>;
++		VCC-supply = <&vcc5v_reg>;
++		sound-name-prefix = "Analog_PA";
++	};
++
++	spdif_dit: audio-codec-0 {
++		compatible = "linux,spdif-dit";
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "DIT";
++	};
++
++	sound {
++		compatible = "amlogic,axg-sound-card";
++		model = "aq222";
++		audio-widgets = "Line", "Lineout";
++		audio-aux-devs = <&tdmout_a>, <&tdmout_b>, <&tdmout_c>,
++				 <&tdmin_a>, <&tdmin_b>, <&tdmin_c>,
++				 <&tdmin_lb>, <&dioo2133>;
++		audio-routing = "TDMOUT_A IN 0", "FRDDR_A OUT 0",
++				"TDMOUT_A IN 1", "FRDDR_B OUT 0",
++				"TDMOUT_A IN 2", "FRDDR_C OUT 0",
++				"TDM_A Playback", "TDMOUT_A OUT",
++				"TDMOUT_B IN 0", "FRDDR_A OUT 1",
++				"TDMOUT_B IN 1", "FRDDR_B OUT 1",
++				"TDMOUT_B IN 2", "FRDDR_C OUT 1",
++				"TDM_B Playback", "TDMOUT_B OUT",
++				"TDMOUT_C IN 0", "FRDDR_A OUT 2",
++				"TDMOUT_C IN 1", "FRDDR_B OUT 2",
++				"TDMOUT_C IN 2", "FRDDR_C OUT 2",
++				"TDM_C Playback", "TDMOUT_C OUT",
++				"SPDIFOUT_A IN 0", "FRDDR_A OUT 3",
++				"SPDIFOUT_A IN 1", "FRDDR_B OUT 3",
++				"SPDIFOUT_A IN 2", "FRDDR_C OUT 3",
++				"TDMIN_A IN 0", "TDM_A Capture",
++				"TDMIN_B IN 0", "TDM_A Capture",
++				"TDMIN_C IN 0", "TDM_A Capture",
++				"TDMIN_A IN 13", "TDM_A Loopback",
++				"TDMIN_B IN 13", "TDM_A Loopback",
++				"TDMIN_C IN 13", "TDM_A Loopback",
++				"TDMIN_A IN 1", "TDM_B Capture",
++				"TDMIN_B IN 1", "TDM_B Capture",
++				"TDMIN_C IN 1", "TDM_B Capture",
++				"TDMIN_A IN 14", "TDM_B Loopback",
++				"TDMIN_B IN 14", "TDM_B Loopback",
++				"TDMIN_C IN 14", "TDM_B Loopback",
++				"TDMIN_A IN 2", "TDM_C Capture",
++				"TDMIN_B IN 2", "TDM_C Capture",
++				"TDMIN_C IN 2", "TDM_C Capture",
++				"TDMIN_A IN 15", "TDM_C Loopback",
++				"TDMIN_B IN 15", "TDM_C Loopback",
++				"TDMIN_C IN 15", "TDM_C Loopback",
++				"TDMIN_LB IN 0", "TDM_A Capture",
++				"TDMIN_LB IN 1", "TDM_B Capture",
++				"TDMIN_LB IN 2", "TDM_C Capture",
++				"TDMIN_LB IN 12", "TDM_A Loopback",
++				"TDMIN_LB IN 13", "TDM_B Loopback",
++				"TDMIN_LB IN 14", "TDM_C Loopback",
++				"TODDR_A IN 0", "TDMIN_A OUT",
++				"TODDR_B IN 0", "TDMIN_A OUT",
++				"TODDR_C IN 0", "TDMIN_A OUT",
++				"TODDR_A IN 1", "TDMIN_B OUT",
++				"TODDR_B IN 1", "TDMIN_B OUT",
++				"TODDR_C IN 1", "TDMIN_B OUT",
++				"TODDR_A IN 2", "TDMIN_C OUT",
++				"TODDR_B IN 2", "TDMIN_C OUT",
++				"TODDR_C IN 2", "TDMIN_C OUT",
++				"TODDR_A IN 6", "TDMIN_LB OUT",
++				"TODDR_B IN 6", "TDMIN_LB OUT",
++				"TODDR_C IN 6", "TDMIN_LB OUT",
++				"Analog_PA INL", "ACODEC LOLP",
++				"Analog_PA INR", "ACODEC LORP",
++				"Lineout", "Analog_PA OUTL",
++				"Lineout", "Analog_PA OUTR";
++		clocks = <&clkc_pll CLKID_HIFI_PLL>,
++			 <&clkc_pll CLKID_MPLL0>,
++			 <&clkc_pll CLKID_MPLL1>;
++		assigned-clocks = <&clkc_pll CLKID_HIFI_PLL>,
++				  <&clkc_pll CLKID_MPLL0>,
++				  <&clkc_pll CLKID_MPLL1>;
++		assigned-clock-rates = <1179648000>,
++				       <270950400>,
++				       <393216000>;
++
++		dai-link-0 {
++			sound-dai = <&frddr_a>;
++		};
++
++		dai-link-1 {
++			sound-dai = <&frddr_b>;
++		};
++
++		dai-link-2 {
++			sound-dai = <&frddr_c>;
++		};
++
++		dai-link-3 {
++			sound-dai = <&toddr_a>;
++		};
++
++		dai-link-4 {
++			sound-dai = <&toddr_b>;
++		};
++
++		dai-link-5 {
++			sound-dai = <&toddr_c>;
++		};
++
++		dai-link-6 {
++			sound-dai = <&tdmif_a>;
++			dai-format = "i2s";
++			dai-tdm-slot-tx-mask-0 = <1 1>;
++			mclk-fs = <256>;
++			codec {
++				sound-dai = <&toacodec TOACODEC_IN_A>;
++			};
++		};
++
++		dai-link-7 {
++			sound-dai = <&tdmif_b>;
++			dai-format = "i2s";
++			dai-tdm-slot-tx-mask-0 = <1 1>;
++			mclk-fs = <256>;
++			codec {
++				sound-dai = <&toacodec TOACODEC_IN_B>;
++			};
++		};
++
++		dai-link-8 {
++			sound-dai = <&tdmif_c>;
++			dai-format = "i2s";
++			dai-tdm-slot-tx-mask-0 = <1 1>;
++			dai-tdm-slot-tx-mask-1 = <1 1>;
++			dai-tdm-slot-tx-mask-2 = <1 1>;
++			dai-tdm-slot-tx-mask-3 = <1 1>;
++			mclk-fs = <256>;
++			codec {
++				sound-dai = <&toacodec TOACODEC_IN_C>;
++			};
++		};
++
++		/* spdif coax output */
++		dai-link-9 {
++			sound-dai = <&spdifout_a>;
++
++			codec {
++				sound-dai = <&spdif_dit>;
++			};
++		};
++
++		dai-link-10 {
++			sound-dai = <&toacodec TOACODEC_OUT>;
++
++			codec {
++				sound-dai = <&acodec>;
++			};
++		};
++	};
+ };
  
- bool plpks_revoke_is_supported(void);
- 
-+int plpks_init_child_kobj(struct kobject *kobj, const struct kobj_type *ktype,
-+			  const char *name);
+ &pwm_ef {
+@@ -235,3 +406,90 @@ &ethmac {
+ 	phy-handle = <&internal_ephy>;
+ 	phy-mode = "rmii";
+ };
 +
- #else // CONFIG_PSERIES_PLPKS
- static inline bool plpks_is_available(void) { return false; }
- static inline u16 plpks_get_passwordlen(void) { BUILD_BUG(); }
-@@ -151,6 +156,10 @@ static inline void plpks_early_init_devtree(void) { }
- static inline int plpks_populate_fdt(void *fdt) { BUILD_BUG(); }
- static inline int plpks_config_create_softlink(struct kobject *from)
- 						{ return 0; }
-+static inline int plpks_init_child_kobj(struct kobject *kobj,
-+					const struct kobj_type *ktype,
-+					const char *name)
-+						{ return 0; }
- #endif // CONFIG_PSERIES_PLPKS
- 
- #endif // _ASM_POWERPC_PLPKS_H
-diff --git a/arch/powerpc/platforms/pseries/Kconfig b/arch/powerpc/platforms/pseries/Kconfig
-index 7d125e288f6e..a2279da80387 100644
---- a/arch/powerpc/platforms/pseries/Kconfig
-+++ b/arch/powerpc/platforms/pseries/Kconfig
-@@ -215,3 +215,18 @@ config PPC_SVM
- 	 those guests.
- 
- 	 If unsure, say "N".
-+
-+config PLPKS_WRAPKEY_SYSFS
-+	bool "Enable sysfs interface to manage user-created PKWM wrapping keys"
-+	default n
-+	depends on PSERIES_PLPKS
-+	depends on SYSFS
-+	depends on TRUSTED_KEYS_PKWM
-+	help
-+	  The PKWM trusted source supports user-created wrapping keys that are
-+	  managed by the OS. These wrapping keys can be created, revoked,
-+	  unrevoked, and deleted through sysfs. Their labels can also be viewed
-+	  through sysfs.
-+
-+	  Say Y if PLPKS and PKWM are enabled and you want to isolate trusted
-+	  keys using user-created wrapping keys.
-diff --git a/arch/powerpc/platforms/pseries/Makefile b/arch/powerpc/platforms/pseries/Makefile
-index d5f9beec33cc..cad969818b0c 100644
---- a/arch/powerpc/platforms/pseries/Makefile
-+++ b/arch/powerpc/platforms/pseries/Makefile
-@@ -36,6 +36,7 @@ obj-$(CONFIG_FA_DUMP)		+= rtas-fadump.o
- obj-$(CONFIG_PSERIES_PLPKS)	+= plpks.o plpks-sysfs.o
- obj-$(CONFIG_PPC_SECURE_BOOT)	+= plpks-secvar.o
- obj-$(CONFIG_PSERIES_PLPKS_SED)	+= plpks_sed_ops.o
-+obj-$(CONFIG_PLPKS_WRAPKEY_SYSFS) += plpks-wrapkey-sysfs.o
- obj-$(CONFIG_SUSPEND)		+= suspend.o
- obj-$(CONFIG_PPC_VAS)		+= vas.o vas-sysfs.o
- 
-diff --git a/arch/powerpc/platforms/pseries/plpks-sysfs.c b/arch/powerpc/platforms/pseries/plpks-sysfs.c
-index f2436229f323..f462dc50a341 100644
---- a/arch/powerpc/platforms/pseries/plpks-sysfs.c
-+++ b/arch/powerpc/platforms/pseries/plpks-sysfs.c
-@@ -55,6 +55,17 @@ static umode_t plpks_config_attr_is_visible(struct kobject *kobj,
- 	return attr->mode;
- }
- 
-+int plpks_init_child_kobj(struct kobject *kobj, const struct kobj_type *ktype,
-+			  const char *name)
-+{
-+	kobject_init(kobj, ktype);
-+
-+	if (!plpks_kobj)
-+		return -ENODEV;
-+
-+	return kobject_add(kobj, plpks_kobj, "%s", name);
-+}
-+
- int plpks_config_create_softlink(struct kobject *from)
- {
- 	if (!plpks_config_kobj)
-@@ -89,6 +100,7 @@ static __init int plpks_sysfs_init(void)
- 	if (!plpks_config_kobj) {
- 		pr_err("Failed to create plpks config kobj\n");
- 		kobject_put(plpks_kobj);
-+		plpks_kobj = NULL;
- 		return -ENOMEM;
- 	}
- 
-@@ -96,7 +108,9 @@ static __init int plpks_sysfs_init(void)
- 	if (rc) {
- 		pr_err("Failed to create attribute group for plpks config\n");
- 		kobject_put(plpks_config_kobj);
-+		plpks_config_kobj = NULL;
- 		kobject_put(plpks_kobj);
-+		plpks_kobj = NULL;
- 		return rc;
- 	}
- 
-diff --git a/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-new file mode 100644
-index 000000000000..086f8d1f0b27
---- /dev/null
-+++ b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-@@ -0,0 +1,410 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2026 IBM Corporation <ssrish@linux.ibm.com>
-+ *
-+ * This code exposes wrapping key management options to the user via the
-+ * sysfs
-+ */
-+
-+#define pr_fmt(fmt) "wrapkey-sysfs: " fmt
-+
-+#include <linux/capability.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/ctype.h>
-+#include <linux/kobject.h>
-+#include <linux/mutex.h>
-+#include <linux/sysfs.h>
-+#include <linux/unaligned.h>
-+#include <asm/machdep.h>
-+#include <asm/plpks.h>
-+
-+/* Serialize wrapping key create/delete with their sysfs directories */
-+static DEFINE_MUTEX(wrapkey_lock);
-+
-+static struct kobject *wrapkey_kobj;
-+static struct kset *wrapkey_keys_kset;
-+
-+static bool is_wrapkey_label_alnum(const char *key_label, size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i++) {
-+		if (!isascii(key_label[i]) || !isalnum(key_label[i])) {
-+			pr_err("key label <%*pE> is not alphanumeric\n",
-+			       (int)len, key_label);
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			  char *buf)
-+{
-+	struct plpks_var var = { 0 };
-+	int rc;
-+
-+	var.name = (u8 *)kobject_name(kobj);
-+	var.namelen = strlen(kobject_name(kobj));
-+	var.os = PLPKS_VAR_LINUX;
-+	var.component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	rc = plpks_is_wrapping_key_revoked(&var);
-+	if (rc < 0)
-+		return rc;
-+
-+	return sysfs_emit(buf, "%s\n", rc ? "revoked" : "active");
-+}
-+
-+static ssize_t state_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			   const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	bool revoke;
-+	int rc;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (sysfs_streq(buf, "revoked"))
-+		revoke = true;
-+	else if (sysfs_streq(buf, "active"))
-+		revoke = false;
-+	else
-+		return -EINVAL;
-+
-+	var.name = (u8 *)kobject_name(kobj);
-+	var.namelen = strlen(kobject_name(kobj));
-+	var.os = PLPKS_VAR_LINUX;
-+	var.component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	if (revoke)
-+		rc = plpks_revoke_wrapping_key(&var);
-+	else
-+		rc = plpks_unrevoke_wrapping_key(&var);
-+
-+	return rc ? rc : count;
-+}
-+
-+static struct kobj_attribute state_attr = __ATTR_RW(state);
-+
-+static struct attribute *wrapkey_state_attrs[] = {
-+	&state_attr.attr,
-+	NULL,
++&acodec {
++	AVDD-supply = <&vddio_ao1v8>;
++	status = "okay";
 +};
 +
-+static const struct attribute_group wrapkey_state_group = {
-+	.attrs = wrapkey_state_attrs,
-+};
-+__ATTRIBUTE_GROUPS(wrapkey_state);
-+
-+static void wrapkey_key_kobj_release(struct kobject *kobj)
-+{
-+	kfree(kobj);
-+}
-+
-+static const struct kobj_type wrapkey_key_ktype = {
-+	.release	= wrapkey_key_kobj_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = wrapkey_state_groups,
++&arb {
++	status = "okay";
 +};
 +
-+static int wrapkey_key_add(const char *label, int len)
-+{
-+	struct kobject *kobj;
-+	int rc;
-+
-+	kobj = kzalloc_obj(*kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	kobj->kset = wrapkey_keys_kset;
-+	rc = kobject_init_and_add(kobj, &wrapkey_key_ktype, NULL, "%.*s", len,
-+				  label);
-+	if (rc)
-+		kobject_put(kobj);
-+
-+	return rc;
-+}
-+
-+/*
-+ * Add a directory for each user-created wrapping key that already exists in
-+ * the PLPKS. The default wrapping key is not managed through this interface.
-+ */
-+static int wrapkey_populate_keys(void)
-+{
-+	u8 *obj_labels_buf = NULL, *entry;
-+	u64 obj_labels_count = 0, i;
-+	u16 obj_label_len, namelen;
-+	const char *label;
-+	int rc;
-+
-+	rc = plpks_get_object_labels(&obj_labels_buf, &obj_labels_count,
-+				     PLPKS_WRAPKEY_COMPONENT, PLPKS_VAR_LINUX);
-+	if (rc) {
-+		pr_err("Retrieving object labels failed. rc=%d\n", rc);
-+		return rc;
-+	}
-+
-+	entry = obj_labels_buf;
-+	for (i = 0; i < obj_labels_count; i++) {
-+		obj_label_len = get_unaligned_be16(entry);
-+		namelen = obj_label_len - PLPKS_MAX_LABEL_ATTR_SIZE;
-+		label = (const char *)entry + PLPKS_OBJLABEL_LEN_FIELD_SIZE +
-+			PLPKS_MAX_LABEL_ATTR_SIZE;
-+		entry += PLPKS_OBJLABEL_LEN_FIELD_SIZE + obj_label_len;
-+
-+		if (!namelen)
-+			continue;
-+
-+		if (namelen == strlen(PLPKS_DEFAULT_WRAPKEY_LABEL) &&
-+		    !memcmp(label, PLPKS_DEFAULT_WRAPKEY_LABEL, namelen))
-+			continue;
-+
-+		if (!is_wrapkey_label_alnum(label, namelen))
-+			continue;
-+
-+		rc = wrapkey_key_add(label, namelen);
-+		if (rc)
-+			pr_err("Failed to add <%.*s>. rc=%d\n", namelen, label,
-+			       rc);
-+	}
-+
-+	kvfree(obj_labels_buf);
-+	return 0;
-+}
-+
-+/*
-+ * Validate a label written to create or delete and set up @var. On success
-+ * var->name is allocated and must be freed by the caller.
-+ */
-+static int wrapkey_prepare_var(const char *buf, size_t count,
-+			       struct plpks_var *var)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!count)
-+		return -EINVAL;
-+
-+	if (count > PLPKS_MAX_NAME_SIZE)
-+		return -ENAMETOOLONG;
-+
-+	if (!strcmp(buf, PLPKS_DEFAULT_WRAPKEY_LABEL))
-+		return -EPERM;
-+
-+	if (!is_wrapkey_label_alnum(buf, count))
-+		return -EINVAL;
-+
-+	var->name = kstrndup(buf, count, GFP_KERNEL);
-+	if (!var->name)
-+		return -ENOMEM;
-+
-+	var->namelen = count;
-+	var->os = PLPKS_VAR_LINUX;
-+	var->component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Revoke and delete a key that has no sysfs entry, so that it is not left
-+ * active and unmanageable.
-+ */
-+static void wrapkey_rollback(struct plpks_var *var)
-+{
-+	int rc;
-+
-+	rc = plpks_revoke_wrapping_key(var);
-+	if (rc) {
-+		pr_err("rollback: revoking wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var->name, rc);
-+		return;
-+	}
-+
-+	rc = plpks_del_wrapping_key(var);
-+	if (rc && rc != -ETIMEDOUT)
-+		pr_err("rollback: deleting wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var->name, rc);
-+}
-+
-+static ssize_t create_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			    const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	struct kobject *exists;
-+	bool created;
-+	int rc;
-+
-+	rc = wrapkey_prepare_var(buf, count, &var);
-+	if (rc)
-+		goto out;
-+
-+	var.policy = PLPKS_WRAPPINGKEY;
-+
-+	mutex_lock(&wrapkey_lock);
-+
-+	exists = kset_find_obj(wrapkey_keys_kset, (char *)var.name);
-+	if (exists) {
-+		kobject_put(exists);
-+		rc = -EEXIST;
-+		goto out_unlock;
-+	}
-+
-+	rc = plpks_gen_wrapping_key(&var, &created);
-+	if (rc) {
-+		pr_err("creation of wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+		if (created)
-+			wrapkey_rollback(&var);
-+		goto out_unlock;
-+	}
-+
-+	rc = wrapkey_key_add((char *)var.name, var.namelen);
-+	if (rc) {
-+		pr_err("adding sysfs entry for wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+		wrapkey_rollback(&var);
-+		goto out_unlock;
-+	}
-+
-+	rc = count;
-+out_unlock:
-+	mutex_unlock(&wrapkey_lock);
-+out:
-+	kfree(var.name);
-+	return rc;
-+}
-+
-+static ssize_t delete_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			    const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	struct kobject *key_kobj = NULL;
-+	int rc;
-+
-+	rc = wrapkey_prepare_var(buf, count, &var);
-+	if (rc)
-+		goto out;
-+
-+	mutex_lock(&wrapkey_lock);
-+
-+	rc = plpks_del_wrapping_key(&var);
-+	if (rc) {
-+		pr_err("deletion of wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+
-+		/*
-+		 * On -ETIMEDOUT the key was removed and only the flush is
-+		 * unconfirmed. On -ENOENT there is no such key. In both
-+		 * cases drop the directory.
-+		 */
-+		if (rc != -ETIMEDOUT && rc != -ENOENT)
-+			goto out_unlock;
-+	}
-+
-+	key_kobj = kset_find_obj(wrapkey_keys_kset, (char *)var.name);
-+
-+	/*
-+	 * kobject_del() is safe under wrapkey_lock:
-+	 * no keys/<label> attribute takes it.
-+	 */
-+	if (key_kobj) {
-+		kobject_del(key_kobj);
-+
-+		/* reference from kset_find_obj() */
-+		kobject_put(key_kobj);
-+
-+		/* reference from kobject_init() */
-+		kobject_put(key_kobj);
-+	}
-+
-+out_unlock:
-+	mutex_unlock(&wrapkey_lock);
-+
-+	if (rc)
-+		goto out;
-+
-+	rc = count;
-+out:
-+	kfree(var.name);
-+	return rc;
-+}
-+
-+static void wrapkey_kobj_release(struct kobject *kobj)
-+{
-+	kfree(kobj);
-+}
-+
-+static struct kobj_attribute create_attr = __ATTR_WO(create);
-+
-+static struct kobj_attribute delete_attr = __ATTR_WO(delete);
-+
-+static struct attribute *wrapkey_attrs[] = {
-+	&create_attr.attr,
-+	&delete_attr.attr,
-+	NULL,
++&clkc_audio {
++	status = "okay";
 +};
 +
-+static const struct attribute_group wrapkey_attr_group = {
-+	.attrs = wrapkey_attrs,
-+};
-+__ATTRIBUTE_GROUPS(wrapkey_attr);
-+
-+static const struct kobj_type wrapkey_ktype = {
-+	.release	= wrapkey_kobj_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = wrapkey_attr_groups,
++&frddr_a {
++	status = "okay";
 +};
 +
-+static __init int wrapkey_sysfs_init(void)
-+{
-+	int rc;
++&frddr_b {
++	status = "okay";
++};
 +
-+	if (!plpks_is_available())
-+		return -ENODEV;
++&frddr_c {
++	status = "okay";
++};
 +
-+	if (!plpks_wrapping_is_supported()) {
-+		pr_err("H_PKS_{UN}WRAP_OBJECT interfaces not supported\n");
-+		return -ENODEV;
-+	}
++&spdifout_a {
++	pinctrl-0 = <&spdif_out_h_pins>;
++	pinctrl-names = "default";
++	status = "okay";
++};
 +
-+	if (!plpks_revoke_is_supported()) {
-+		pr_err("H_PKS_{UN}REVOKE_OBJECT interfaces not supported\n");
-+		return -ENODEV;
-+	}
++&tdmif_a {
++	status = "okay";
++};
 +
-+	wrapkey_kobj = kzalloc_obj(*wrapkey_kobj);
-+	if (!wrapkey_kobj)
-+		return -ENOMEM;
++&tdmif_b {
++	status = "okay";
++};
 +
-+	rc = plpks_init_child_kobj(wrapkey_kobj, &wrapkey_ktype, "wrapkey");
-+	if (rc)
-+		goto out_put;
++&tdmif_c {
++	status = "okay";
++};
 +
-+	wrapkey_keys_kset = kset_create_and_add("keys", NULL, wrapkey_kobj);
-+	if (!wrapkey_keys_kset) {
-+		rc = -ENOMEM;
-+		goto out_del;
-+	}
++&tdmin_a {
++	status = "okay";
++};
 +
-+	rc = wrapkey_populate_keys();
-+	if (rc)
-+		goto out_unregister;
++&tdmin_b {
++	status = "okay";
++};
 +
-+	return 0;
++&tdmin_c {
++	status = "okay";
++};
 +
-+out_unregister:
-+	kset_unregister(wrapkey_keys_kset);
-+	wrapkey_keys_kset = NULL;
-+out_del:
-+	kobject_del(wrapkey_kobj);
-+out_put:
-+	kobject_put(wrapkey_kobj);
-+	wrapkey_kobj = NULL;
-+	return rc;
-+}
++&tdmin_lb {
++	status = "okay";
++};
 +
-+machine_late_initcall(pseries, wrapkey_sysfs_init);
-diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
-index b9c8e6da4f16..d6c27d5b8fb6 100644
---- a/arch/powerpc/platforms/pseries/plpks.c
-+++ b/arch/powerpc/platforms/pseries/plpks.c
-@@ -31,7 +31,6 @@
- #define PLPKS_OBJLABEL_BUF_SIZE	\
- 	roundup_pow_of_two(PLPKS_OBJLABEL_BUF_BASE_SIZE)
++&tdmout_a {
++	status = "okay";
++};
++
++&tdmout_b {
++	status = "okay";
++};
++
++&tdmout_c {
++	status = "okay";
++};
++
++&toacodec {
++	status = "okay";
++};
++
++&toddr_a {
++	status = "okay";
++};
++
++&toddr_b {
++	status = "okay";
++};
++
++&toddr_c {
++	status = "okay";
++};
+diff --git a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
+index dfc0a30a6e61..252c011a0007 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
+@@ -11,6 +11,10 @@
+ #include <dt-bindings/clock/amlogic,s4-peripherals-clkc.h>
+ #include <dt-bindings/power/meson-s4-power.h>
+ #include <dt-bindings/reset/amlogic,meson-s4-reset.h>
++#include <dt-bindings/clock/axg-audio-clkc.h>
++#include <dt-bindings/reset/amlogic,meson-axg-audio-arb.h>
++#include <dt-bindings/reset/amlogic,meson-g12a-audio-reset.h>
++#include <dt-bindings/sound/meson-g12a-toacodec.h>
  
--#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
- #define PLPKS_OBJLABEL_PREFIX_LEN	8
+ / {
+ 	cpus {
+@@ -584,6 +588,16 @@ mux {
+ 					};
+ 				};
  
- #define PLPKS_WRAP_INTERFACE_BIT	3
--- 
-2.52.1
++				/* SPDIF coax output on GPIOH_4 */
++				spdif_out_h_pins: spdif-out-h {
++					mux {
++						groups = "spdif_out_h";
++						function = "spdif_out";
++						drive-strength-microamp = <3000>;
++						bias-disable;
++					};
++				};
++
+ 			};
+ 
+ 			gpio_intc: interrupt-controller@4080 {
+@@ -863,4 +877,385 @@ emmc: mmc@fe08c000 {
+ 			assigned-clock-rates = <24000000>;
+ 		};
+ 	};
++
++	tdmif_a: audio-controller-0 {
++		compatible = "amlogic,axg-tdm-iface";
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TDM_A";
++		clocks = <&clkc_audio AUD_CLKID_MST_A_SCLK>,
++			 <&clkc_audio AUD_CLKID_MST_A_LRCLK>,
++			 <&clkc_audio AUD_CLKID_MST_A_MCLK>;
++		clock-names = "sclk", "lrclk", "mclk";
++		status = "disabled";
++	};
++
++	tdmif_b: audio-controller-1 {
++		compatible = "amlogic,axg-tdm-iface";
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TDM_B";
++		clocks = <&clkc_audio AUD_CLKID_MST_B_SCLK>,
++			 <&clkc_audio AUD_CLKID_MST_B_LRCLK>,
++			 <&clkc_audio AUD_CLKID_MST_B_MCLK>;
++		clock-names = "sclk", "lrclk", "mclk";
++		status = "disabled";
++	};
++
++	tdmif_c: audio-controller-2 {
++		compatible = "amlogic,axg-tdm-iface";
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TDM_C";
++		clocks = <&clkc_audio AUD_CLKID_MST_C_SCLK>,
++			 <&clkc_audio AUD_CLKID_MST_C_LRCLK>,
++			 <&clkc_audio AUD_CLKID_MST_C_MCLK>;
++		clock-names = "sclk", "lrclk", "mclk";
++		status = "disabled";
++	};
++};
++
++&apb4 {
++	acodec: audio-controller@1a000 {
++		compatible = "amlogic,t9015";
++		reg = <0x0 0x1a000 0x0 0x14>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "ACODEC";
++		clocks = <&clkc_periphs CLKID_ACODEC>;
++		clock-names = "pclk";
++		resets = <&reset RESET_ACODEC>;
++		status = "disabled";
++	};
++
++	clkc_audio: clock-controller@330000 {
++		compatible = "amlogic,s4-audio-clkc";
++		reg = <0x0 0x330000 0x0 0xd8>;
++		#clock-cells = <1>;
++		#reset-cells = <1>;
++		power-domains = <&pwrc PWRC_S4_AUDIO_ID>;
++		clocks = <&clkc_periphs CLKID_AUDIO>,
++			 <&clkc_pll CLKID_MPLL0>,
++			 <&clkc_pll CLKID_MPLL1>,
++			 <&clkc_pll CLKID_MPLL2>,
++			 <&clkc_pll CLKID_MPLL3>,
++			 <&clkc_pll CLKID_HIFI_PLL>,
++			 <&clkc_pll CLKID_FCLK_DIV3>,
++			 <&clkc_pll CLKID_FCLK_DIV4>,
++			 <&clkc_pll CLKID_FCLK_DIV5>;
++		clock-names = "pclk",
++				  "mst_in0",
++				  "mst_in1",
++				  "mst_in2",
++				  "mst_in3",
++				  "mst_in4",
++				  "mst_in5",
++				  "mst_in6",
++				  "mst_in7";
++		resets = <&reset RESET_AUDIO>;
++		status = "disabled";
++	};
++
++	toddr_a: audio-controller@330100 {
++		compatible = "amlogic,sm1-toddr",
++				 "amlogic,axg-toddr";
++		reg = <0x0 0x330100 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TODDR_A";
++		interrupts = <GIC_SPI 32 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_TODDR_A>;
++		resets = <&arb AXG_ARB_TODDR_A>,
++			 <&clkc_audio AUD_RESET_TODDR_A>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <8192>;
++		status = "disabled";
++	};
++
++	toddr_b: audio-controller@330140 {
++		compatible = "amlogic,sm1-toddr",
++				 "amlogic,axg-toddr";
++		reg = <0x0 0x330140 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TODDR_B";
++		interrupts = <GIC_SPI 33 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_TODDR_B>;
++		resets = <&arb AXG_ARB_TODDR_B>,
++			 <&clkc_audio AUD_RESET_TODDR_B>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <256>;
++		status = "disabled";
++	};
++
++	toddr_c: audio-controller@330180 {
++		compatible = "amlogic,sm1-toddr",
++				 "amlogic,axg-toddr";
++		reg = <0x0 0x330180 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TODDR_C";
++		interrupts = <GIC_SPI 34 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_TODDR_C>;
++		resets = <&arb AXG_ARB_TODDR_C>,
++			 <&clkc_audio AUD_RESET_TODDR_C>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <256>;
++		status = "disabled";
++	};
++
++	frddr_a: audio-controller@3301c0 {
++		compatible = "amlogic,sm1-frddr",
++				 "amlogic,axg-frddr";
++		reg = <0x0 0x3301c0 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "FRDDR_A";
++		interrupts = <GIC_SPI 36 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_FRDDR_A>;
++		resets = <&arb AXG_ARB_FRDDR_A>,
++			 <&clkc_audio AUD_RESET_FRDDR_A>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <512>;
++		status = "disabled";
++	};
++
++	frddr_b: audio-controller@330200 {
++		compatible = "amlogic,sm1-frddr",
++				 "amlogic,axg-frddr";
++		reg = <0x0 0x330200 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "FRDDR_B";
++		interrupts = <GIC_SPI 37 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_FRDDR_B>;
++		resets = <&arb AXG_ARB_FRDDR_B>,
++			 <&clkc_audio AUD_RESET_FRDDR_B>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <256>;
++		status = "disabled";
++	};
++
++	frddr_c: audio-controller@330240 {
++		compatible = "amlogic,sm1-frddr",
++				 "amlogic,axg-frddr";
++		reg = <0x0 0x330240 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "FRDDR_C";
++		interrupts = <GIC_SPI 38 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_FRDDR_C>;
++		resets = <&arb AXG_ARB_FRDDR_C>,
++			 <&clkc_audio AUD_RESET_FRDDR_C>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <256>;
++		status = "disabled";
++	};
++
++	arb: reset-controller@330280 {
++		compatible = "amlogic,meson-sm1-audio-arb";
++		reg = <0x0 0x330280 0x0 0x4>;
++		#reset-cells = <1>;
++		clocks = <&clkc_audio AUD_CLKID_DDR_ARB>;
++		status = "disabled";
++	};
++
++	tdmin_a: audio-controller@330300 {
++		compatible = "amlogic,sm1-tdmin";
++		reg = <0x0 0x330300 0x0 0x40>;
++		sound-name-prefix = "TDMIN_A";
++		resets = <&clkc_audio AUD_RESET_TDMIN_A>;
++		clocks = <&clkc_audio AUD_CLKID_TDMIN_A>,
++			 <&clkc_audio AUD_CLKID_TDMIN_A_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_A_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMIN_A_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_A_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	tdmin_b: audio-controller@330340 {
++		compatible = "amlogic,sm1-tdmin";
++		reg = <0x0 0x330340 0x0 0x40>;
++		sound-name-prefix = "TDMIN_B";
++		resets = <&clkc_audio AUD_RESET_TDMIN_B>;
++		clocks = <&clkc_audio AUD_CLKID_TDMIN_B>,
++			 <&clkc_audio AUD_CLKID_TDMIN_B_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_B_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMIN_B_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_B_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	tdmin_c: audio-controller@330380 {
++		compatible = "amlogic,sm1-tdmin";
++		reg = <0x0 0x330380 0x0 0x40>;
++		sound-name-prefix = "TDMIN_C";
++		resets = <&clkc_audio AUD_RESET_TDMIN_C>;
++		clocks = <&clkc_audio AUD_CLKID_TDMIN_C>,
++			 <&clkc_audio AUD_CLKID_TDMIN_C_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_C_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMIN_C_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_C_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	tdmin_lb: audio-controller@3303c0 {
++		compatible = "amlogic,sm1-tdmin";
++		reg = <0x0 0x3303c0 0x0 0x40>;
++		sound-name-prefix = "TDMIN_LB";
++		resets = <&clkc_audio AUD_RESET_TDMIN_LB>;
++		clocks = <&clkc_audio AUD_CLKID_TDMIN_LB>,
++			 <&clkc_audio AUD_CLKID_TDMIN_LB_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_LB_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMIN_LB_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMIN_LB_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	spdifin: audio-controller@330400 {
++		compatible = "amlogic,g12a-spdifin",
++				 "amlogic,axg-spdifin";
++		reg = <0x0 0x330400 0x0 0x30>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SPDIFIN";
++		interrupts = <GIC_SPI 35 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_SPDIFIN>,
++		<&clkc_audio AUD_CLKID_SPDIFIN_CLK>;
++		clock-names = "pclk", "refclk";
++		resets = <&clkc_audio AUD_RESET_SPDIFIN>;
++		status = "disabled";
++	};
++
++	spdifout_a: audio-controller@330480 {
++		compatible = "amlogic,g12a-spdifout",
++				 "amlogic,axg-spdifout";
++		reg = <0x0 0x330480 0x0 0x50>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SPDIFOUT_A";
++		clocks = <&clkc_audio AUD_CLKID_SPDIFOUT>,
++		<&clkc_audio AUD_CLKID_SPDIFOUT_CLK>;
++		clock-names = "pclk", "mclk";
++		resets = <&clkc_audio AUD_RESET_SPDIFOUT>;
++		status = "disabled";
++	};
++
++	tdmout_a: audio-controller@330500 {
++		compatible = "amlogic,sm1-tdmout";
++		reg = <0x0 0x330500 0x0 0x40>;
++		sound-name-prefix = "TDMOUT_A";
++		resets = <&clkc_audio AUD_RESET_TDMOUT_A>;
++		clocks = <&clkc_audio AUD_CLKID_TDMOUT_A>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_A_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_A_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_A_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_A_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	tdmout_b: audio-controller@330540 {
++		compatible = "amlogic,sm1-tdmout";
++		reg = <0x0 0x330540 0x0 0x40>;
++		sound-name-prefix = "TDMOUT_B";
++		resets = <&clkc_audio AUD_RESET_TDMOUT_B>;
++		clocks = <&clkc_audio AUD_CLKID_TDMOUT_B>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_B_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_B_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_B_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_B_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	tdmout_c: audio-controller@330580 {
++		compatible = "amlogic,sm1-tdmout";
++		reg = <0x0 0x330580 0x0 0x40>;
++		sound-name-prefix = "TDMOUT_C";
++		resets = <&clkc_audio AUD_RESET_TDMOUT_C>;
++		clocks = <&clkc_audio AUD_CLKID_TDMOUT_C>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_C_SCLK>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_C_SCLK_SEL>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_C_LRCLK>,
++			 <&clkc_audio AUD_CLKID_TDMOUT_C_LRCLK>;
++		clock-names = "pclk", "sclk", "sclk_sel",
++				  "lrclk", "lrclk_sel";
++		status = "disabled";
++	};
++
++	spdifout_b: audio-controller@330680 {
++		compatible = "amlogic,g12a-spdifout",
++				 "amlogic,axg-spdifout";
++		reg = <0x0 0x330680 0x0 0x50>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SPDIFOUT_B";
++		clocks = <&clkc_audio AUD_CLKID_SPDIFOUT_B>,
++			 <&clkc_audio AUD_CLKID_SPDIFOUT_B_CLK>;
++		clock-names = "pclk", "mclk";
++		resets = <&clkc_audio AUD_RESET_SPDIFOUT_B>;
++		status = "disabled";
++	};
++
++	toacodec: audio-controller@330740 {
++		compatible = "amlogic,s4-toacodec",
++				 "amlogic,g12a-toacodec";
++		reg = <0x0 0x330740 0x0 0x4>;
++		sound-name-prefix = "TOACODEC";
++		#sound-dai-cells = <1>;
++		resets = <&clkc_audio AUD_RESET_TOACODEC>;
++		status = "disabled";
++	};
++
++	tohdmitx: audio-controller@330744 {
++		compatible = "amlogic,sm1-tohdmitx",
++				 "amlogic,g12a-tohdmitx";
++		reg = <0x0 0x330744 0x0 0x4>;
++		#sound-dai-cells = <1>;
++		sound-name-prefix = "TOHDMITX";
++		resets = <&clkc_audio AUD_RESET_TOHDMITX>;
++		status = "disabled";
++	};
++
++	toddr_d: audio-controller@330840 {
++		compatible = "amlogic,sm1-toddr",
++				 "amlogic,axg-toddr";
++		reg = <0x0 0x330840 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "TODDR_D";
++		interrupts = <GIC_SPI 45 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_TODDR_D>;
++		resets = <&arb AXG_ARB_TODDR_D>,
++			 <&clkc_audio AUD_RESET_TODDR_D>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <256>;
++		status = "disabled";
++	};
++
++	frddr_d: audio-controller@330880 {
++		 compatible = "amlogic,sm1-frddr",
++				  "amlogic,axg-frddr";
++		reg = <0x0 0x330880 0x0 0x2c>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "FRDDR_D";
++		interrupts = <GIC_SPI 46 IRQ_TYPE_EDGE_RISING>;
++		clocks = <&clkc_audio AUD_CLKID_FRDDR_D>;
++		resets = <&arb AXG_ARB_FRDDR_D>,
++			 <&clkc_audio AUD_RESET_FRDDR_D>;
++		reset-names = "arb", "rst";
++		amlogic,fifo-depth = <256>;
++		status = "disabled";
++	};
++
++	pdm: audio-controller@331000 {
++		compatible = "amlogic,sm1-pdm",
++			     "amlogic,axg-pdm";
++		reg = <0x0 0x331000 0x0 0x34>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "PDM";
++		clocks = <&clkc_audio AUD_CLKID_PDM>,
++			 <&clkc_audio AUD_CLKID_PDM_DCLK>,
++			 <&clkc_audio AUD_CLKID_PDM_SYSCLK>;
++		clock-names = "pclk", "dclk", "sysclk";
++		resets = <&clkc_audio AUD_RESET_PDM>;
++		status = "disabled";
++	};
+ };
+
+---
+base-commit: a0c666c25aeefd16f4b088c6549a6fb6b65a8a1d
+change-id: 20250110-audio_drvier-07a5381c494b
+
+Best regards,
+--  
+Jiebing Chen <jiebing.chen@amlogic.com>
+
 
