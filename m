@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874275;
-	b=tct5Oq/QEtVHAq90wBAwKKdDIr6YAOeZz89cUmsM3Vp/rhKjZKAItjzdYcwsLJYmu/1/
-	 xnQoCiTYgQzAmKoVpG1N/M7mUSsMLRAAQW84ACsz0qrwC0p6KApMI34X4UfLFxWigokJQ
-	 hpbFMW1kDmtShEIUi8/oLaNY0p6m/3EEjLKXsANUr+JoovROc2R/coI7vzAZeAoxdvs84
-	 Y4YFD/gPV3iLtWRiW2l1FintHsHApw5sgmEiT9khnu1277Nn0vaVXnth1FkfJEzzbEk6X
-	 QlVasVE2pSyNw7+ETaN/6azEfN0bqIvHNW+5QWXpSfAa6KVHME5H+R6Dzp4tusq0yDg==
+	t=1797874265;
+	b=zDLu3ELt/qUKA3M9e7tW8jfWpfP8FyqlyyzDokJgiCDu7n2rb10HVOj6FCuPhn6xgDzG
+	 us7hj4QC2Ch/tAYlS6QQuXYFvrJ+MVu2/Q/y2Y0WdBcSBMA33jBQm7zs4/qQaLISN4hhn
+	 zLDmDlv5aJDwwAWHEsZ0CX40xcUA0UNI/Dg/8F7/37ixizEyE4v6askKLabrs5RU5PN4a
+	 iJlHxEfIXlcc+PPjg5oXgqyH/QjWKwSH0VwbP3mcvyOc4VG8OUiuPJErqVGzH7s9gSyc2
+	 2r3XsvNlXa0f8z9ExgCs+X/H7Iu5tEspHfz9n+/Ekmvq9Vh7rIz4msSleNH41Mz4pLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874265;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=NppqbK9umYeQop0iGtdIdJDPK5YKaR4JbXBOM8k9G9Q=;
-	b=dBUFoYYIOeuQ4QlhMJ87mFYnUcJR9ln3tmHB7fGOtVE5zcs0IaHQgWLk48sNFG+2Pjri
-	 5pVAu1YTh38XQK+xeNG+LklLxhMKTJWfZIG/Tkp+iU7ZrxSVp6qKoTKLrhX4SVFTFvy2h
-	 IDDcyyx9ruCLlEGIfNZaEZVKaFxC8XuyvV6zsGJSfu2nlEiU6RG+/kuAE7pCnCGlEBrdg
-	 4UfM1lRRypNsg7gY+G5QZX5BmCJkXZYSmbQcXWMvBR/KeZUbyjFkKH4mT43axCJxcMvvi
-	 yaWXHpGrQFALmE28SJepGYYl7z7qInTEDnHGm5Fv+qqdQ//eyCo9Gjqqz7vRnwjN56Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=qxOecDsjv4PDDn1TYDrjSo4WkdTTLKuj+epLIy3XNRc=;
+	b=FIVjIyAmOUSEfOoNbWCW56VUbG2x78S783pPIQ6ZPzYQprM5KN1veSjSxZ8q9SqfKJlV
+	 j8+V99JOGS4jIZsLRj0bPaMKeAgRv6sJNdm/YwBjemmVWNRWls5bmphlwmU52xM8+H+Uu
+	 oTXjSOxAP4XWWxGrg9LmKnHy+sLyIMCCJAk0fmjO8dG19wax1qif2J9fBFm0IPuonCgQe
+	 Vf+iWBLy3taad1cjB7Ztt7KtzUHZER/ceN4tqkCNcsp/5K+aplt50dQuYjqJNuXnJ2FrN
+	 CpwM8s+zFtpd2Z782GSa6sj+z8KOoBiIQMRf7HpxH5lWh5TPWEfmLBSCiox53/13GMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NAbe7i/c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E03609A00A;
-	Mon, 21 Dec 2026 17:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7A160987F1;
+	Mon, 21 Dec 2026 17:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5318D1F000E7;
-	Mon, 21 Dec 2026 17:31:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAbe7i/c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640B31F000D9;
+	Mon, 21 Dec 2026 17:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874275;
-	bh=NppqbK9umYeQop0iGtdIdJDPK5YKaR4JbXBOM8k9G9Q=;
+	s=k20260515; t=1797874265;
+	bh=qxOecDsjv4PDDn1TYDrjSo4WkdTTLKuj+epLIy3XNRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=faMsTE6U1wa4cwCHIRW4/h/dPX1FoYzt/s3VxJ9Rtph7fjc1aCIgRGu9oNwq+aVil
-	 NtLws6C8NwwbEHZh44/3OEV76ZMTwcRlLajTHvBfBEOSHQ1wKT5bkn9ls7Jv8mpCeu
-	 KnnAxL5sszwi15qJsHDrm2WrhdcGdht7qUGyluRpa4LuwnAuhVnvYt9XQO9KMazc+8
-	 Qh0ecBK9cxKrzZ8iQrWOIbdJ3ivgMNiKyg7OEcEl9kTsTGKpDZpq1VkKX6TlUa+oW2
-	 XFEyOIZ9zRc/vECeFzlDgEBtfGA0qpplj2k+TvXfU37TP7JYy+0tikeQRcUEhLRRnD
-	 cqqMEHviCNOEw==
+	b=NAbe7i/cWjrgLdoBklIJ0VzUoOuWflCZcfx1/Ffznyj7nuEEw2Tkd2rGgUToV9L+r
+	 i8GB4w8PGpCkUSjpst1dxphcvav0QAEmXX7+s2RYj8aJ1svOSXpdXT4RidMaAxWkX4
+	 9ujrtZFcfsXlTVWHTmI8UP/3DGQ+2wLN0c4TdZboZboWln8BrXKSZNXFn+E8znF46e
+	 dWxtZ9d34lCH20fje5lZTvI3waHsnkcdOQY/gSy9kqdOW9M6rH+vcawGfAbDAmTJG3
+	 z/UGjHqaZEXWuIPgdup5Q+nrRvhgnh4XUH6wGfRMsliU2eqbCwcElHs/osvvTrYaMf
+	 s6ENCfLSHz+tg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiannan Du <shatyuka@qq.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Suryansh Singh <technosfan14@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jirislaby@kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] tty: hvc: dcc: Detect JTAG connection only on CPU core 0
-Date: Mon, 21 Dec 2026 11:58:10 -0500
-Message-ID: <20261221171316.1184659-575-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add OMEN board 8D40 thermal profile support
+Date: Mon, 21 Dec 2026 11:58:05 -0500
+Message-ID: <20261221171316.1184659-570-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,277 +65,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Jiannan Du <shatyuka@qq.com>
+From: Suryansh Singh <technosfan14@gmail.com>
 
-[ Upstream commit 1184f87e2790e8af9be3116f608d2e86b4792d7d ]
+[ Upstream commit 73acb8e40710f5b9e06b5d221e6208b279eab5fe ]
 
-On SMP, migration can occur inside hvc_dcc_check() during device_initcall,
-so the CPU writing the probe character and the CPU reading the TXfull
-status may not be the same, which can hang the system.
+The HP OMEN Slim 16t-an000 (board ID: 8D40) uses the existing OMEN v1
+WMI interface but does not use the standard EC thermal profile
+parameters.
 
-Commit 4419da5d5d4b1788568b ("tty: hvc: dcc: Bind driver to CPU core0
-for reads and writes") cached the DCC availability detected on core 0
-during console_initcall. However, this is not sufficient: if core 0
-does not detect DCC as available and another CPU later calls
-hvc_dcc_check(), the check is not actually performed on core 0.
+Furthermore, it is the closest sibling of board 8D41 and 8D42, which
+are already included in the table with omen_v1_no_ec_board_params.
 
-Since JTAG is not expected to be plugged or unplugged during kernel
-boot, especially between console_initcall and device_initcall, checking
-DCC availability multiple times is unnecessary. Cache the return value
-from hvc_dcc_console_init and reuse it in hvc_dcc_init. This avoids
-complex SMP-related code and ensures the result is always from core 0.
+Add the DMI board name to hp_wmi_feature_boards[] and map it to
+omen_v1_no_ec_board_params.
 
-Signed-off-by: Jiannan Du <shatyuka@qq.com>
-Link: https://patch.msgid.link/tencent_77968AD30F111278CBAE934BCFD0AF00E807@qq.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+This enables the existing board-specific handling for 8D40, including
+platform profile and fan control support.
+
+(Tested-by tag not included due to invalid email address, see the
+github link below.)
+
+Link: https://github.com/CachyOS/kernel-patches/issues/157
+Signed-off-by: Suryansh Singh <technosfan14@gmail.com>
+Link: https://patch.msgid.link/20260827152226.35186-1-technosfan14@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES for this v7.3.6 tree.** It fixes a boot-time race
-that can lock up the system, the change is 8 lines added and 22 removed
-in one file, and it applies cleanly here.
+# Backport review: hp-wmi 8D40 board entry (upstream 73acb8e40710f) for
+v7.3.6
+
+## Verdict: YES
+
+This commit adds one DMI board-ID entry to an existing driver table. It
+works like a device-ID addition. It applies cleanly, and 7.3.y has
+already taken a sibling entry of the same kind (8A17).
 
 ## Phase 1: Commit message forensics
-- **1.1** Subsystem is `tty: hvc: dcc` (the ARM JTAG DCC console). The
-  verb is "detect ... only on CPU core 0". The intent is to make sure
-  the JTAG check result always comes from core 0.
-- **1.2** Tags: the author's SoB (Jiannan Du), a `Link:` to the v3
-  posting, and Greg KH's SoB. There is no Fixes:, Reported-by:, Tested-
-  by:, Reviewed-by: or Cc: stable.
-- **1.3** The bug: `hvc_dcc_check()` writes a probe character and then
-  polls the TX-full status. If the task migrates between the write and
-  the poll during device_initcall, the poll reads another CPU's DCC
-  status register. The commit says this "can hang the system". Commit
-  4419da5d5d4b1 cached a positive core-0 result, but when core 0 found
-  DCC unavailable, a later call on another CPU still ran a real check
-  there.
-- **1.4** This is an explicit hang fix, written as a simplification.
 
-Record: tty/hvc_dcc; a race in the JTAG probe leads to a false result
-and then a hang.
+**Step 1.1.** Subsystem is `platform/x86: hp-wmi`. The action is "Add" a
+board ID so it gets OMEN thermal profile support.
+
+**Step 1.2.** Tags:
+- Link to CachyOS GitHub issue #157 (user report).
+- Link to patch.msgid.
+- Reviewed-by and committed by Ilpo Järvinen, the pdx86 maintainer.
+- No Fixes:, no Cc: stable.
+- The commit says a Tested-by was dropped only because the tester's
+  email was invalid. The v1 posting carried `Tested-by: Otoniel Matute
+  <...noreply.github.com>`.
+
+**Step 1.3.** Board 8D40 is the HP OMEN Slim 16t-an000. It uses the OMEN
+v1 WMI interface without EC thermal-profile readback, and it is the
+closest sibling of 8D41 and 8D42, which already use
+`omen_v1_no_ec_board_params`. Without the entry the board falls through
+to the generic path. On this firmware that path never registers
+`platform_profile`, so there is no fan control either. The GitHub issue
+gives the exact symptoms:
+- `/sys/firmware/acpi/platform_profile` is never created.
+- power-profiles-daemon and GNOME cannot switch thermal modes.
+
+**Step 1.4.** This is not a hidden bug fix. It is a hardware enablement
+entry, the same class as a device-ID or quirk addition.
 
 ## Phase 2: Diff analysis
-- **2.1** One file, `drivers/tty/hvc/hvc_dcc.c`, +8/-22. It touches
-  `hvc_dcc_check()`, `hvc_dcc_console_init()` and `hvc_dcc_init()`.
-  Surgical, single file.
-- **2.2**
-  - The function-static `dcc_core0_available` moves to file scope.
-  - The `get_cpu()`/SERIALIZE_SMP shortcut is removed from
-    `hvc_dcc_check()`.
-  - The console_initcall now stores the check result.
-  - The device_initcall reads the cached value instead of probing again.
-- **2.3** Category: race / logic fix. Here is the failure path I traced:
-  1. With no JTAG attached, the console_initcall probe on CPU0 leaves
-     CPU0's TX-full bit stuck.
-  2. The device_initcall probe writes on CPU X and migrates to CPU Y,
-     whose TX bit is clear. `hvc_dcc_check()` returns true by mistake.
-  3. `hvc_alloc()` registers hvc0, and `hvc_check_console()` may
-     register it as the console.
-  4. The next write spins forever in `hvc_dcc_put_chars()` (`while
-     (__dcc_getstatus() & DCC_STATUS_TX) cpu_relax();`). That runs under
-     `spin_lock_irqsave(&hp->lock)` from `hvc_write()`, so it is a hard
-     lockup with interrupts off.
-- **2.4** The fix is obviously correct. `console_init()` runs in
-  `start_kernel()` (init/main.c:1127), before `smp_init()`
-  (init/main.c:1667), so the cached value always comes from the boot
-  CPU, which is CPU 0. The only behaviour change is that there is no
-  second probe: a JTAG attached between console_initcall and
-  device_initcall would no longer be seen. Regression risk is very low.
+
+**Step 2.1.** One file, +4/-0, inside the `hp_wmi_feature_boards[]` DMI
+table. Single-file, data-only change.
+
+**Step 2.2.** Before the change, on 8D40, `setup_active_board_params()`
+finds no match and `active_board_params` stays NULL. The board is also
+not in `omen_thermal_profile_boards[]` or
+`victus_thermal_profile_boards[]`. Result: no working platform profile.
+After the change, `dmi_first_match()` returns the new entry:
+- `active_board_params` becomes `omen_v1_no_ec_board_params`.
+- `is_victus_s_board` is set, so the victus_s/omen-v1 profile and fan
+  paths are used.
+- Because `ec_tp_offset` is `HP_NO_THERMAL_PROFILE_OFFSET`, EC readback
+  is skipped silently.
+
+**Step 2.3.** Category (h): a hardware ID / DMI table entry.
+
+**Step 2.4.** The entry is plainly correct. It reuses a params struct
+already used by five boards in this tree (8BB3, 8D41, 8D87, 8D88, 8DD6),
+and it can only affect machines whose DMI board name is "8D40".
+Regression risk is about zero.
 
 ## Phase 3: Git history
-- **3.1** Blame: `hvc_dcc_check()` comes from f377775dc0835 (v3.13). The
-  second probe in the device initcall dates from 3d27070108216 (v4.4) or
-  earlier. The SERIALIZE_SMP cache comes from 4419da5d5d4b1 (v5.19). All
-  of them are in this tree.
-- **3.2** There is no Fixes: tag. The referenced commit 4419da5d5d4b1 is
-  in HEAD.
-- **3.3** This is a standalone patch, not part of a series. Upstream it
-  is 1184f87e2790e, which is in v7.4-rc1. I found no later commits to
-  `drivers/tty/hvc/` that build on it or reference it.
-- **3.4** The author has no other tty commits (first-time contributor).
-  It was merged by Greg KH, the tty maintainer.
-- **3.5** No prerequisites. `git diff HEAD 1184f87e2790e~1 --
-  drivers/tty/hvc/hvc_dcc.c` is empty, so the file here is identical to
-  upstream's parent.
+
+**Step 3.1.** The neighbouring entries come from 8ca7515d3c76a (8D41)
+and 5badf5ebcd147 (8D87). The board-params framework is from
+08ecf6d131f38. All are in this tree.
+
+**Step 3.2.** No Fixes: tag. Not applicable.
+
+**Step 3.3.** Upstream 8D42 (84192e252ebef) is a sibling entry but is
+not a prerequisite. It only shows up in the posted diff's context. 7.3.y
+already has board additions 8A17 (b49027f170171, a stable backport of
+d35a1ea827a2e), 8D88, 8A43, 8BB3, 8BAA and 8BA9.
+
+**Step 3.4.** The author has several prior hp-wmi board additions in
+this tree (8D88, 8A43, 8BB3, 8BAA, 8BA9).
+
+**Step 3.5.** The only dependency is `omen_v1_no_ec_board_params`, which
+is at `drivers/platform/x86/hp/hp-wmi.c:178`. The commit stands alone.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig` found v2 and v3. The lei search also showed a v1
-  posting with three replies; I only read the bot's reply, not the other
-  two.
-  - v1 and v2: the sashiko-bot only flagged that the commit message had
-    the initcall order backwards. The author agreed it was a typo.
-  - v2 changed only the SoB name.
-  - v3 fixed the commit message and a comment. The bot reported no
-    issues, and v3 is what was applied.
-- **4.2** Sent to Greg KH, Jiri Slaby, linux-serial and LKML.
-- **4.3** There is no bug report. Nobody objected or NAKed. Nobody asked
-  for stable.
-- **4.4/4.5** Single patch, no series. No stable discussion of this fix
-  was found.
 
-## Phase 5: Code semantics
-- **5.1/5.2** `hvc_dcc_check()` has two callers, both `__init` initcalls
-  in this file.
-- **5.3** It calls `__dcc_putchar` and `__dcc_getstatus` (reads of the
-  per-CPU `mdccsr_el0` register).
-- **5.4** The racy path runs on every boot with CONFIG_HVC_DCC=y and
-  SMP. It is not reachable by unprivileged users.
-  - arm64 selects ARCH_HAS_PREEMPT_LAZY, and in 7.3 PREEMPT_NONE and
-    PREEMPT_VOLUNTARY are unavailable there. So the up-to-100 ms busy-
-    poll loop can be preempted and migrated.
-  - The hang shows up once hvc0 is written to, either as the console or
-    by userspace.
-- **5.5** No sibling code has the same pattern.
+**Step 4.1.** `b4 dig` found a single revision, sent twice on
+2026-08-27: 20260827151018 (with the Tested-by) and 20260827152226 (the
+applied one). Ilpo applied it to review-ilpo-next on 2026-09-18. There
+were no objections or change requests.
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The buggy two-probe code is present, with
-  the SERIALIZE_SMP cache from v5.19.
-- **6.2** The patch applies cleanly; the file is byte-identical to the
-  upstream parent.
-- **6.3** No earlier fix for this is in the tree.
+**Step 4.2.** Recipients were Hans de Goede, Ilpo Järvinen, platform-
+driver-x86 and LKML, so the right maintainers saw it.
+
+**Step 4.3.** CachyOS issue 157: tested by the reporter on 7.0.9, it
+"boots, registers, and switches profiles without errors."
+
+**Step 4.4.** Not part of a series.
+
+**Step 4.5.** A lore search for 8D40 found no stable discussion.
+
+## Phase 5: Semantic analysis
+
+- **Steps 5.1–5.3.** The table is read only by `dmi_first_match()` in
+  `setup_active_board_params()`, called from `hp_wmi_init()`. That then
+  drives the platform_profile, fan and powersource handler setup.
+- **Step 5.4.** Reachable only at module init, on 8D40 hardware.
+- **Step 5.5.** Every other OMEN/Victus board entry follows the same
+  pattern.
+
+## Phase 6: Local tree (v7.3.6)
+
+- **Step 6.1.** The table, the params struct and the 8D41/8D87/8D88 no-
+  EC entries all exist here. 8D40 is absent.
+- **Step 6.2.** `git apply --check` succeeds; the hunk applies at offset
+  1.
+- **Step 6.3.** No equivalent change is present.
 
 ## Phase 7: Subsystem
-This is a peripheral driver: a debug JTAG console for ARMv6+ and arm64,
-not in the arm64 defconfigs. The file changes rarely.
+
+- **Step 7.1.** platform/x86 laptop driver: peripheral, but used on a
+  consumer laptop line.
+- **Step 7.2.** Very active; board entries are added often, and 7.3.y
+  already takes them.
 
 ## Phase 8: Impact and risk
-- **Who is affected:** arm64 and ARMv6+ kernels built with
-  CONFIG_HVC_DCC and SMP.
-- **Trigger:** a timing-dependent migration during the boot probe,
-  usually with no JTAG attached.
-- **Failure mode:** a hard lockup when writing to hvc0. Severity is high
-  when it triggers.
-- **Benefit vs risk:** moderate benefit (rare, but it is a hang) against
-  very low risk (net 14 lines removed, init-only code, obviously correct
-  ordering).
+
+- **Step 8.1.** Affects only HP OMEN Slim 16t-an000 owners.
+- **Step 8.2.** Triggers on every boot on that hardware.
+- **Step 8.3.** Without the entry there is no platform_profile and no
+  fan or thermal mode control: a functional gap, MEDIUM severity.
+- **Step 8.4.** Benefit is real hardware support for a shipping laptop.
+  Risk is about zero: a DMI-gated table entry with already-proven
+  params.
 
 ## Phase 9: Synthesis
-- **For:** it fixes a real hang mechanism, which I verified by tracing
-  the code. The change is small and simplifies the code, applies
-  cleanly, was merged by the maintainer, needs no prerequisites and has
-  no follow-up fixes.
-- **Against:** niche config, no user report, and a race window that is
-  not easy to hit.
-- **Stable rules checklist:**
+
+**For:** the hardware-ID/quirk exception; a 4-line data addition;
+maintainer-reviewed; tested on real hardware; clean apply; the same kind
+of entry (8A17) was already taken into 7.3.y.
+
+**Against:** none of substance.
+
+**Stable rules:**
 
 | Rule | Result |
 |---|---|
-| Obviously correct | PASS |
-| Fixes a real bug | PASS |
-| Important issue (hang / hard lockup) | PASS |
-| Small and contained | PASS |
-| No new features or APIs | PASS |
+| Obviously correct and tested | PASS |
+| Fixes a real issue on shipping hardware | PASS |
+| Important enough | PASS (under the hardware-ID exception) |
+| Small and contained | PASS (+4 lines) |
+| No new features or APIs | PASS (hardware-ID exception) |
 | Applies to this tree | PASS |
 
-- **Exception categories:** none apply.
+**Exception category:** device-ID / DMI hardware quirk entry.
 
 ## Verification
-- [Phase 1] Read the upstream commit 1184f87e2790e with `git show`; tags
-  are as listed above.
-- [Phase 2] Read the current `hvc_dcc.c`; `hvc_dcc_put_chars()` busy-
-  waits on TX-full. `hvc_write()` holds `spin_lock_irqsave`, and
-  `hvc_alloc()` calls `hvc_check_console()`.
-- [Phase 2] init/main.c: `console_init()` (line 1127) runs before
-  `smp_init()` (line 1667).
-- [Phase 3] Blame gives f377775dc0835 (v3.13) and 4419da5d5d4b1 (v5.19);
-  both are ancestors of HEAD. 1184f87e2790e is in v7.4-rc1. No follow-
-  ups in `drivers/tty/hvc/`.
-- [Phase 3] `git diff` against upstream's parent is empty, so the patch
-  applies cleanly.
-- [Phase 4] Read the v2 and v3 threads with `b4 dig -a` and `b4 mbox`,
-  and the v1 bot reply via lei. Only bot comments about the commit
-  message; no NAKs.
-- [Phase 5] arm64/Kconfig selects ARCH_HAS_PREEMPT_LAZY; Kconfig.preempt
-  limits PREEMPT_NONE to ARCH_NO_PREEMPT.
-- [Phase 6] `git describe` gives v7.3.6.
-- UNVERIFIED: which distributions ship CONFIG_HVC_DCC=y, and whether
-  anyone has actually hit this hang (there is no report).
-- UNVERIFIED: the contents of the two other replies to the v1 posting.
+- [Phase 1] Read the commit tags; the v1 mbox confirmed the Tested-by
+  was dropped only for its noreply address.
+- [Phase 2] Read `setup_active_board_params()` and
+  `is_omen_thermal_profile()`: 8D40 is in no board list, and the entry
+  routes it through `omen_v1_no_ec_board_params`.
+- [Phase 3] `git log`/`git blame`: the params struct and sibling entries
+  are in HEAD, and 8A17 (b49027f170171) is an upstream-tagged stable
+  backport in 7.3.y.
+- [Phase 3] `git merge-base --is-ancestor`: neither 73acb8e40710f nor
+  84192e252ebef is in HEAD. Both are in v7.4-rc1.
+- [Phase 4] `b4 dig -c`, `-a`, `-w` and lei: one revision, Ilpo's thank-
+  you mail, no objections. A lore search for 8D40 found no stable
+  discussion.
+- [Phase 4] `gh issue view 157 -R CachyOS/kernel-patches`: confirms the
+  missing platform_profile symptom and the hardware test.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds (offset 1).
+- UNVERIFIED: I did not build the patched tree. The only symbol the
+  entry uses is present at `hp-wmi.c:178`.
 
 **YES**
 
- drivers/tty/hvc/hvc_dcc.c | 30 ++++++++----------------------
- 1 file changed, 8 insertions(+), 22 deletions(-)
+ drivers/platform/x86/hp/hp-wmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
-index dfc5c9c38f074..0223b26b5b284 100644
---- a/drivers/tty/hvc/hvc_dcc.c
-+++ b/drivers/tty/hvc/hvc_dcc.c
-@@ -29,6 +29,9 @@ static DEFINE_SPINLOCK(dcc_lock);
- static DEFINE_KFIFO(inbuf, u8, DCC_INBUF_SIZE);
- static DEFINE_KFIFO(outbuf, u8, DCC_OUTBUF_SIZE);
- 
-+/* Cached result of hvc_dcc_check() on core 0 */
-+static bool dcc_core0_available;
-+
- static void dcc_uart_console_putchar(struct uart_port *port, u8 ch)
- {
- 	while (__dcc_getstatus() & DCC_STATUS_TX)
-@@ -90,36 +93,18 @@ static ssize_t hvc_dcc_get_chars(uint32_t vt, u8 *buf, size_t count)
- }
- 
- /*
-- * Check if the DCC is enabled. If CONFIG_HVC_DCC_SERIALIZE_SMP is enabled,
-- * then we assume then this function will be called first on core0. That way,
-- * dcc_core0_available will be true only if it's available on core0.
-+ * Check if the DCC is enabled. This function will be called once on core 0.
-  */
- static bool hvc_dcc_check(void)
- {
- 	unsigned long time = jiffies + (HZ / 10);
--	static bool dcc_core0_available;
--
--	/*
--	 * If we're not on core 0, but we previously confirmed that DCC is
--	 * active, then just return true.
--	 */
--	int cpu = get_cpu();
--
--	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP) && cpu && dcc_core0_available) {
--		put_cpu();
--		return true;
--	}
--
--	put_cpu();
- 
- 	/* Write a test character to check if it is handled */
- 	__dcc_putchar('\n');
- 
- 	while (time_is_after_jiffies(time)) {
--		if (!(__dcc_getstatus() & DCC_STATUS_TX)) {
--			dcc_core0_available = true;
-+		if (!(__dcc_getstatus() & DCC_STATUS_TX))
- 			return true;
--		}
- 	}
- 
- 	return false;
-@@ -265,7 +250,8 @@ static int __init hvc_dcc_console_init(void)
- {
- 	int ret;
- 
--	if (!hvc_dcc_check())
-+	dcc_core0_available = hvc_dcc_check();
-+	if (!dcc_core0_available)
- 		return -ENODEV;
- 
- 	/* Returns -1 if error */
-@@ -279,7 +265,7 @@ static int __init hvc_dcc_init(void)
- {
- 	struct hvc_struct *p;
- 
--	if (!hvc_dcc_check())
-+	if (!dcc_core0_available)
- 		return -ENODEV;
- 
- 	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP)) {
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 12ef91eb846d9..d6b8c7774f19c 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -324,6 +324,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D26") },
+ 		.driver_data = (void *)&omen_v1_legacy_board_params,
+ 	},
++	{
++		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D40") },
++		.driver_data = (void *)&omen_v1_no_ec_board_params,
++	},
+ 	{
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D41") },
+ 		.driver_data = (void *)&omen_v1_no_ec_board_params,
 -- 
 2.53.0
 
