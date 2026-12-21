@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873850;
-	b=R5Zx3IIQqL9TELjJXH1clyNZdaEOMQe27su6HETPS2lCdR7oMm2fQWsDnF4ZdUDGhTF5
-	 xm9FI/2rV01ATnOm9dq2LEOKbVhcGJ+IPiMusO69K9PCaF2Z6T5O3QFhhqYvEb1+xIcSA
-	 HA6FjZBYTxeHMs/MSGhAr+lS9EDHO+otTPN+UREA0+YRkqEhorEnO+uNBXM5xP81WlX/a
-	 oEDq0U6nwQeHDqv04QREnaa3KFUSh6C9GSNddtnuwSUFme1vdwozSO+20xhde21zHwxsw
-	 kYirKV7ZRFOnQukH8x2mpXaZy0agMwnJYXq0uf2BRiKpZ5NJpmioYhBiBkJfzjTeDWQ==
+	t=1797873861;
+	b=q1mWq/j4k+yJhmBdTzEjuMo2495a+UQ5r7LYIWBclUc+VEbr4PN2teC9F/cDBIWsFI9P
+	 Ytmln8RyygoDenjbMxmwelspQQhh1XL/P9zrEkrE1Llg2ebKiTNeCz4FZ4DS9vLZ96cZe
+	 mwbOd7js4zBfzLUbRvCwV9zKFacgHWoYbVzlBo8+gr/6sITufTXC0HASQ8MxWbgHFH1RA
+	 GTLPNJvDQJ99IGcejBB0rAHCzCEEsJIZvSU4nust/diLQOSVbmQUw1gDcX13Td5r55bkX
+	 vhaNo5skhYzVD9tJxdJEYIRpSDy20863EoCRFUX5Mvwe0OGVu0TNRg9LKR2SKukxz5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
-	b=1pZbcyDxT1rtPUYHM8KfqkKxkcYnNYGt7WDAG6mE+QF8pdn451TnFQG0LvIoNfzWEYuM
-	 AOdBW0ZSWAXMXONnBxNFlB0WchTaSJJ9YYlxfhT8eGp6cJ6BL9HEv+kr6rYOAVKLRIt0r
-	 19TP7rMd1qHLp3FRTIuJApJ5ldEOSD1oeKODy4F/ZgdqNdr2Vapdyr4iNFWGVuXOFMrpk
-	 jOdpN6BVtwJrpqtYK/zNdmz2bcjcQ6nrDRr4N1YxY8GF1gSFS/dLRDxCugbKmu8gJkpCa
-	 cWXFkDUuG/Tu4vkRFr8n3Uf51r4NFXli3phecUp35zauuOej75R7hAMVp5jeP/LVIcw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
+	b=p1cmaOHKm+3UF3GbRpwJ9J5pX4k2L14stXPvtduUoqnA3BasdPBkJLwlakVLZJs72DfQ
+	 peluVvhzQeZqVBxFDQV7LcZMtm4JlOUmYI+L2K+8mX6aHqFv0HOX4ukmSVun3kAaEPNTr
+	 2GzSAAxUIHd0+Uzd8e5cJMfOjmrmmwvWRqvlXoSIXOTkRd1muN6b2tkuXCbagGGB82Tgg
+	 JY3nMHvYdfmKuZWGXi1ULQDWsQe8W4LdmGUo4tF9T8tBGnpj9fGcFWXvamgImqh9D9MS1
+	 BsIeJC0lSp/5mAutY6l4EPhHW/4z4S9HCM9eEaw0l2xTrI1LHdwVuoNwqywhTBJ97jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC26085577;
-	Mon, 21 Dec 2026 17:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAB460730DE;
+	Mon, 21 Dec 2026 17:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCA61F000DC;
-	Mon, 21 Dec 2026 17:24:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08BA21F000DD;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873850;
-	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
+	s=k20260515; t=1797873861;
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ErLPRZeT49/9He6Yv71zfPCVb+5HYmLvjh0hKeJvw9aHREWJdl3ON82hI9pMaDklS
-	 +gZApyG8bxKWxnEJJm9YWrlDfQ363nd4yV0bzsK6kodKT6jjA2FRzLBBwMwBr7ZN13
-	 JYFNwrGEjO+a80lJTLUTAqXq0kIzhN+k9vfvnM87tJ0lcEk9kCYQPKql2GhNCn9P3A
-	 xh0RJ/MyGQPrvAZ/cyPWIDUkK7BNQFxOV0GtS8MqMeWSdzM4v+Y0o3EkAr6WTXQg+s
-	 kWBhs+ZMiA/1w0MsDZXtt+fThjKHoSEmH0+0QpIDC2Xj9QUZwxHNHPgh9iKIyTptYZ
-	 mPYHGPNN1C/aA==
+	b=oF0TRaV3K3bI3lAtSqK9R+YnzxglSco7rAMDYE6Yi8a0EfooxXhCcPktRNZGCWT+R
+	 DhosUQFRziGs93nHMlrObrblBBdHaWTqn8eSb8OajCuYgpqMffOMEEjd8dPaS0s7bd
+	 Yqpcg/opey+v9AIJdHviC32jaqVzNEYDIRPHhKUWq+aavQr3BrSegkSZTopej18X4R
+	 gs0W9MwWV8/AtGmkJ5PRgQtN6OFqmhKnpsqaHf14/9fYCeO4CnRXvxQERVLqfY0ptQ
+	 Zs9UXlq5biwd2q9WHWXt9nLefR3bSFXPwsxJq41x6b8ZQ9P/IPiTZlFunGLIjIFhId
+	 /qELFUiPZJ4bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	kishon@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: ethtool: re-align module-fw-flash-status
-Date: Mon, 21 Dec 2026 11:54:32 -0500
-Message-ID: <20261221171316.1184659-357-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] phy: rockchip: usbdp: Re-init the PHY on orientation change
+Date: Mon, 21 Dec 2026 11:54:37 -0500
+Message-ID: <20261221171316.1184659-362-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,240 +69,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[ Upstream commit a9a98457342a8a353671bf09dee4bc226d84f209 ]
+[ Upstream commit 4d8349799c4be92750c0d73c9dfac09003233146 ]
 
-Correct the values for enum ethtool_module_fw_flash_status:
+Changing the cable orientation reconfigures the lane muxing, which
+requires re-initializing the PHY. Without this DP functionality
+breaks, if the cable is re-plugged with swapped orientation.
 
-- ETHTOOL_MODULE_FW_FLASH_STATUS_STARTED is 1, not 0.
-- ETHTOOL_MODULE_FW_FLASH_STATUS_IN_PROGRESS is 2, not 1.
-- ETHTOOL_MODULE_FW_FLASH_STATUS_COMPLETED is 3, not 2.
-- ETHTOOL_MODULE_FW_FLASH_STATUS_ERROR is 4, not 3.
-
-Re-align the YNL spec by explicitly setting the first value to 1.
-
-CC: Andrew Lunn <andrew@lunn.ch>
-CC: Oleksij Rempel <o.rempel@pengutronix.de>
-Reviewed-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260925213918.204767-7-ast@fiberby.net
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-part2-v15-3-8d507cb1174f@collabora.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "netlink: specs: ethtool: re-align module-fw-flash-
-status" for 7.3.6
-
-My verdict for this tree (v7.3.6) is YES. The patch changes only the YNL
-spec file, so the kernel binary does not change at all. It fixes a bug I
-reproduced here: in-tree YNL tooling gives the wrong name for every
-module firmware flash status, and the Python tool fails on an actual
-error status. The patch adds one line and applies cleanly.
-
-## Phase 1: Commit message
-
-- **1.1 Subject.** Subsystem `netlink: specs: ethtool:`. The verb is
-  "re-align", which means a correction. Intent: make the spec's enum
-  values match the uapi header.
-- **1.2 Tags.** Reviewed-by from Jakub Kicinski (netdev maintainer) and
-  Hangbin Liu. Signed-off-by from the author (Asbjørn Sloth Tønnesen)
-  and Paolo Abeni (netdev maintainer, who applied it). Andrew Lunn and
-  Oleksij Rempel are on CC. There is a Link: to the v2 submission. There
-  is no Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** The spec numbers `module-fw-flash-status` from 0
-  (started=0 … error=3). The uapi header numbers it from 1 (STARTED=1 …
-  ERROR=4). The patch sets `value: 1` on the first entry.
-- **1.4 Hidden fix?** No, it is an open correction. Anything that
-  decodes using the spec is off by one.
-
-## Phase 2: Diff
-
-- **2.1** One file, `Documentation/netlink/specs/ethtool.yaml`, +1/-0,
-  in the `module-fw-flash-status` definition.
-- **2.2** Before: the entries take implicit values 0..3. After: they are
-  1..4, the same as `include/uapi/linux/ethtool.h:1089-1092`.
-- **2.3** This is a logic/value fix (off by one). It falls in the
-  documentation exception: a machine-readable spec that was wrong.
-- **2.4** It is plainly correct when compared with the uapi enum. The
-  kernel binary does not change, so it has no runtime risk.
-
-## Phase 3: Git history
-
-- **3.1** `git blame` shows the uapi enum (`STARTED = 1`) came from
-  46fb3ba95b93d1 (Danielle Ratson, v6.11 cycle). The spec entries came
-  from 0187e602c03c87 ("ynl: add missing pieces to ethtool spec…", v6.14
-  cycle), which left out `value: 1`. The mismatch has existed since
-  v6.14 and is present in this tree.
-- **3.2** No Fixes: tag. The bug was introduced by 0187e602c03c8, which
-  is in this tree.
-- **3.3** In mainline this is a9a98457342a8, patch 6 of a 9-patch v2
-  series (merge 62d7b9186cad0, "netlink: specs: enum alignment fixes").
-  Its siblings fix other enums in other specs, plus `c33-pse-ext-state`
-  in the same file. They are independent, and none is needed for this
-  patch.
-- **3.4** The author regularly contributes YNL/spec work. Netdev
-  maintainers reviewed and applied the patch.
-- **3.5** No dependencies.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -a` found v1 as "[PATCH net-next 07/10]" (2026-09-11)
-  and v2 as "[PATCH net-next v2 6/9]" (2026-09-25, the version applied).
-  Jakub reviewed the whole series on v1 and his only request was to drop
-  the netkit patch. Hangbin Liu reviewed v2. No NAKs or concerns.
-- **4.2** The netdev maintainers and the relevant ethtool people were
-  included.
-- **4.3** No bug report. The author found the problem by auditing the
-  spec against uapi.
-- **4.4** The series patches are independent.
-- **4.5** There was no stable discussion. The series went to net-next,
-  not net, so the maintainers did not treat it as urgent.
-
-## Phase 5: Impact
-
-- **5.1** No C functions change. The consumers are YNL's spec loader and
-  code generator.
-- **5.2 Kernel side.** `net/ethtool/module.c:513` sends the status with
-  `nla_put_u32(…, status)` using the uapi values 1..4. Only the
-  attribute IDs are in `ethtool_netlink_generated.h`; the enum values
-  are not. The kernel build does not use this enum from the spec.
-- **5.3 Python ynl.** `tools/net/ynl/pyynl/lib/ynl.py:918-926`,
-  `_get_enum_or_unknown()`, maps raw values through `entries_by_val`.
-  For a value it doesn't know, it raises `KeyError` unless `--process-
-  unknown` is given.
-- **5.4 C ynl.** `ynl_gen_c.py` `put_enum_to_str()` builds
-  `[entry.value] = "name"` from the spec. As a result,
-  `ethtool_module_fw_flash_status_str(COMPLETED=3)` returns "error", and
-  `ERROR=4` returns NULL.
-- **5.5 Reproduced here.** I loaded the 7.3.6 spec with `SpecFamily`. It
-  gives `{'started': 0, 'in-progress': 1, 'completed': 2, 'error': 3}`,
-  and kernel value 4 maps to None.
-  - Effect: `ynl --family ethtool` monitoring of a module firmware flash
-    shows a successful flash as "error".
-  - Without `--process-unknown`, a real error crashes the tool with
-    `KeyError`.
-- **5.6** The same kind of misalignment exists elsewhere (`c33-pse-ext-
-  state` and others in the series).
-
-## Phase 6: This tree
-
-- **6.1** v7.3.6. The spec has no `value:` on `started` (lines 41-58),
-  and the uapi header has `STARTED = 1`. The bug is present.
-- **6.2** `git apply --check` succeeds; the patch applies cleanly.
-- **6.3** The spec commits after v7.3 here are two devlink spec fixes,
-  one of them carrying Fixes:. That shows 7.3.y already takes spec-only
-  fixes. Nothing here already fixes this enum.
-
-## Phase 7: Subsystem
-
-- **7.1** Networking/ethtool YNL spec and in-tree tooling. Peripheral:
-  it matters to YNL users who flash module firmware.
-- **7.2** The spec is actively maintained.
-
-## Phase 8: Risk and benefit
-
-- **8.1 Who is affected.** Users of the in-tree YNL tools (Python CLI or
-  C library built from this tree) who watch ethtool module firmware
-  flash notifications.
-- **8.2 Trigger.** Every flash notification is decoded wrong. Flashing
-  needs CAP_NET_ADMIN.
-- **8.3 Severity.** Low to medium: a userspace tool shows the wrong
-  status, and an exception on the error status. No kernel crash or data
-  corruption.
-- **8.4 Benefit and risk.** The benefit is small but real: correct
-  status decoding. The risk is essentially none: one YAML line, no
-  kernel object changes, and the new values are the ones the kernel
-  actually sends.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- The bug is real and I reproduced it in this tree.
-- The fix is obviously correct when checked against the uapi header.
-- It is one line, applies cleanly, and does not change kernel runtime
-  behaviour.
-- The netdev maintainer reviewed it.
-- Spec-only fixes already go into 7.3.y.
-
-**Against:**
-- It affects only userspace tooling, not the kernel.
-- It has no Fixes: tag and went through net-next, so the maintainers saw
-  it as low priority.
-
-**Stable rules checklist:**
-1. Correct: PASS (matches the uapi enum; reviewed by the maintainer).
-2. Real bug: PASS (wrong YNL decoding, reproduced).
-3. Important: borderline FAIL (wrong tool output and a Python exception,
-   not a kernel crash), but covered by the documentation/spec exception.
-4. Small: PASS (+1 line).
-5. No new features: PASS.
-6. Applies: PASS (clean).
-
-**Exception category:** documentation fix (machine-readable spec) with
-no runtime risk.
-
-**Decision:** The importance is low, but the bug is real and present in
-this tree. The patch carries no risk to the kernel, and spec corrections
-are already accepted into 7.3.y. Benefit outweighs risk.
+**Backport `4d8349799c4b` to the checked-out v7.3.6 tree.** When a USB-C
+cable is reinserted flipped, this driver can select a different pair of
+DisplayPort lanes while leaving the PHY programmed for the old pair. The
+patch makes the next PHY power-on program the new mapping. It applies
+cleanly, and the patched driver cross-compiles for ARM64.
 
 ## Verification
 
-- [Phase 1] Read a9a98457342a8 (found via `git log an/linus-next --grep
-  -- ethtool.yaml`). Tags are as listed above, with no Fixes:, Cc:
-  stable or Reported-by.
-- [Phase 2] `git show --stat`: 1 file, +1 line.
-- [Phase 3] `git blame` of uapi `ethtool.h:1089`: 46fb3ba95b93d1. `git
-  blame` of spec lines 44-49: 0187e602c03c87. `git describe --contains
-  0187e602c03c87`: acpi-6.14-rc1-2, so the 6.14 cycle.
-- [Phase 3] `git log 62d7b9186cad0^1..62d7b9186cad0^2`: 9 independent
-  series patches, none carrying Fixes:.
-- [Phase 4] `b4 dig -c a9a98457342a8 -a`: v1 (2026-09-11) and v2
-  (2026-09-25), v2 applied. Read the v1 cover letter and Jakub's reply:
-  Reviewed-by, no concerns, no stable mention.
-- [Phase 5] `net/ethtool/module.c:513/538-564`: the kernel sends uapi
-  values 1..4. `ethtool_netlink_generated.h` has only the attribute IDs,
-  not the enum values.
-- [Phase 5] Loaded the 7.3.6 spec with
-  `tools/net/ynl/pyynl/lib/nlspec.SpecFamily`: values 0..3, and 4 maps
-  to None. `ynl.py:918-926`: unknown values raise `KeyError` without
-  `process_unknown`.
-- [Phase 5] Read `ynl_gen_c.py:2031-2084`: the C strmap is indexed by
-  spec values, so the generated `_str()` helpers return wrong names or
-  NULL.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` on the
-  patch: clean. `git log v7.3..HEAD -- Documentation/netlink/specs/`:
-  two devlink spec fixes (496a3e469fe0f with Fixes:, d9a8d1dc40a65 as a
-  Stable-dep-of).
-- UNVERIFIED: how many distributions ship the YNL tools or specs built
-  from stable kernel sources.
+### Phase 1 · Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 | `git show` confirmed the subsystem is `phy: rockchip: usbdp` and
+the action is “Re-init.” The stated intent is to restore DisplayPort
+after an orientation change. |
+| 1.2 | The complete trailers are `Tested-by: Igor Paunovic
+<royalnet026@gmail.com> # Orange Pi 5 Plus`, `Signed-off-by: Sebastian
+Reichel <sebastian.reichel@collabora.com>`, `Reviewed-by: Manivannan
+Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below,
+and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
+`Reported-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link
+trailer](https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com) |
+| 1.3 | The author identifies a physical trigger and an observable
+failure. Replugging the cable in the opposite orientation changes the
+lane mux and DisplayPort stops working. The message gives no affected
+version, error message, or crash trace. |
+| 1.4 | The fix is explicit despite the series’ “cleanup” title. The
+author describes loss of an existing display function. |
+
+### Phase 2 · Diff and behavior
+
+| Step | Record: |
+|---|---|
+| 2.1 | `git show --numstat --patch` found five insertions and one
+deletion in `drivers/phy/rockchip/phy-rockchip-usbdp.c`. Both hunks
+modify `rk_udphy_orien_sw_set()`. |
+| 2.2 | The first hunk derives `flipped` from the incoming orientation.
+The second compares it with the saved `udphy->flip` while holding the
+existing mutex, sets `phy_needs_reinit` on a difference, then saves the
+orientation and updates the mapping. Detach exits before the comparison,
+preserving the last attached orientation for the next plug. |
+| 2.3 | This is a hardware-state tracking bug. In the local two-lane
+DP+USB mapping, normal orientation assigns DP to lanes 2–3 and reverse
+assigns it to lanes 0–1. Both use `UDPHY_MODE_DP_USB`, so
+`rk_udphy_mode_set()` can return early. If USB keeps the shared PHY
+active, DP power-on can then skip the initialization that writes the
+physical lane mux. [Mapping and mode check](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [Hardware mux
+write](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:794) |
+| 2.4 | The comparison covers both flip directions. Repeated
+notifications for the same orientation preserve any pending reinit
+request. The patch adds no lock, register sequence, or API. Its material
+risk is that a genuine flip now exercises the existing reset path on a
+shared USB/DP PHY. |
+
+### Phase 3 · Git history and prerequisites
+
+| Step | Record: |
+|---|---|
+| 3.1 | `git blame` and inspection of the original driver traced the
+omission to `2f70bbddeb457`. Its callback saved the orientation and
+changed the mapping without requesting reinit. Ancestry checks place the
+driver in v6.10-rc1 and v6.10, after v6.9. Blame attributes today’s
+assignment spelling to `0c5375b06060f`, whose diff only simplifies a
+boolean expression. |
+| 3.2 | There is no `Fixes` target to follow. I verified the original
+driver commit is an ancestor of local `HEAD` and inspected the
+intervening mode-change fixes directly. |
+| 3.3 | The path-limited file history shows `2e8aa152b3c04` added the
+mode-change helper, `043648faf553a` renamed its flag to
+`phy_needs_reinit`, and `93a4209b472a3` guarded USB3 during reinit. All
+three are ancestors of local `HEAD`. The candidate was patch 03/11 in
+its submission. |
+| 3.4 | The author-filtered Rockchip PHY history shows Sebastian Reichel
+authored the original driver commit and recent fixes to its mode
+handling, locking, and USB3 sequencing. `MAINTAINERS` lists Vinod Koul
+as generic PHY maintainer and Manivannan Sadhasivam as a PHY reviewer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10996) |
+| 3.5 | The immediate source prerequisite is the flag rename from patch
+02/11. It exists locally. Upstream also has a clock optimization,
+`31fadcc97c033`, absent here. Inspection shows that local
+`rk_udphy_setup()` still calls the required `rk_udphy_init()`. The
+candidate can use that path independently. |
+
+### Phase 4 · Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch ID
+`4f721e51f1f4d57284354cc0b99b6a092b4603da`. Its default, `-a`, and `-w`
+searches timed out while expanding 539 messages. I recovered the
+original lore mbox and checked the revisions directly. The v4 cover
+introduces this fix, v4 through v15 have the same patch ID, and v15 is
+the latest matching submission I found. The v15 patch reply gives
+Manivannan’s review without an objection or stable nomination. [v4
+cover](https://lore.kernel.org/all/20260428-rockchip-usbdp-
+cleanup-v4-0-7775671ece22@collabora.com/) · [v15 review](https://lore.ke
+rnel.org/all/5rmluc5rcni32h2f4yv63xvcfnavzfckibj3vls2spt5nnxynh@3bjtgsqh
+vm4j/) |
+| 4.2 | The original mail headers include Vinod Koul, PHY reviewers Neil
+Armstrong and Manivannan Sadhasivam, Rockchip maintainer Heiko Stuebner,
+and the PHY, ARM, Rockchip, and kernel lists. The commit and reply
+identify Manivannan as the reviewer of this patch. [Original
+submission](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com/) |
+| 4.3 | Igor Paunovic reported that the display returned after a
+physical hot-unplug/replug on an Orange Pi 5 Plus. He tested the full
+series with a local DT enabling DP Alt Mode. His report does not specify
+whether he reversed the cable. I found one named hardware tester and no
+independent affected-user count. [Hardware test report](https://lore.ker
+nel.org/all/20260815121608.64818-1-royalnet026@gmail.com/) |
+| 4.4 | The v15 cover says the full series addresses several distinct
+hotplug problems and flags a PHY-startup concern for the broader series.
+Earlier automated review also questioned USB-only connections that never
+request PHY power-on again. That limitation matters here: setting the
+flag defers the hardware operation. The local DP display path does
+request power-on. Local DP configuration also holds the mutex raised in
+the earlier review. [Series
+cover](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-0-8d507cb1174f@collabora.com/) · [Earlier review](https://lore
+.kernel.org/all/20260814035752.9B9F91F000E9@smtp.kernel.org/) |
+| 4.5 | Direct web and raw-message requests initially failed. The lore
+thread mbox and archive search endpoint succeeded. Stable-list searches
+for the exact subject, the swapped-orientation symptom, and `usbdp` plus
+`orientation` returned no matches. A control search found the related
+xHCI fix. I found no stable-specific technical objection. |
+
+### Phase 5 · Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 | Semcode was unavailable. Diff headers and scoped source searches
+identified one modified function, `rk_udphy_orien_sw_set()`. |
+| 5.2 | `rk_udphy_probe()` registers that callback when firmware
+supplies `orientation-switch`. The Type-C core invokes it through
+`typec_switch_set()` and the registered switch’s `set` method. The
+traced TCPM attach path runs in state-machine worker context. [Driver
+registration](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:1450) · [Switch dispatch](/home/sasha/linux-
+cve/drivers/usb/typec/mux.c:215) |
+| 5.3 | The callback uses the driver mutex, SBU GPIOs, the default-
+mapping helper, and the USB BVALID helper. The deferred operation runs
+in `rk_udphy_power_on()`. On an active PHY with the flag set, the local
+code disables the USB3 port, disables and sets up the PHY, and clears
+the flag after successful setup. [Local power-on
+sequence](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:962) |
+| 5.4 | TCPM attach derives orientation from CC polarity, then calls
+`tcpm_set_roles()` → `tcpm_mux_set()` → `typec_set_orientation()` →
+switch callback. On the display side, `dw_dp_link_enable()` calls
+`phy_power_on()`, which dispatches to `rk_udphy_dp_phy_power_on()` on
+the first power reference. The local Indiedroid Nova DT enables DP0, DP
+Alt Mode, and the orientation switch on its PHY. [TCPM role
+handling](/home/sasha/linux-cve/drivers/usb/typec/tcpm/tcpm.c:1315) ·
+[DP link enable](/home/sasha/linux-
+cve/drivers/gpu/drm/bridge/synopsys/dw-dp.c:1629) · [Board PHY
+wiring](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts:1043) |
+| 5.5 | Searching the Rockchip PHY drivers for the flag found the
+existing analogous case: `rk_udphy_mode_set()` requests reinit when the
+mode changes. No other writer in local `HEAD` covers an orientation-only
+change. |
+
+### Phase 6 · Local applicability and testing
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6** at `1a0388846138`; the
+Makefile confirms 7.3.6. The reviewed driver matches `HEAD` and still
+assigns `udphy->flip` directly. [Local callback](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:630) |
+| 6.2 | `git apply --check --verbose --whitespace=error` passed. Both
+hunks applied with a 12-line offset and required no edits. I applied the
+patch to a temporary export of this `HEAD` and cross-compiled the driver
+with ARM64 `defconfig` and `CONFIG_PHY_ROCKCHIP_USBDP=m`. Two initial
+build attempts exposed omitted build-support files in the temporary
+export. After adding those files from the same `HEAD`, the build
+produced an AArch64 object containing `rk_udphy_orien_sw_set`. |
+| 6.3 | Path-limited history and inspection of every flag writer found
+no equivalent fix. I also exercised the actual before-and-after
+callback, mapping, mode-setting, and power-on functions with hardware
+operations stubbed. Starting with USB active, the original code called
+setup **zero times** for either flip direction. The patched code called
+setup **once** for each flip direction and **zero times** for same-
+orientation replugs. Assertions also confirmed that detach and duplicate
+notifications preserve a pending request. |
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by the requested classification. This is the
+Rockchip USB3/DisplayPort combo PHY driver. Its local match table covers
+RK3576 and RK3588. The orientation-switch property narrows the affected
+configurations further. [Device matches](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1570) |
+| 7.2 | The last 20 path-limited Rockchip PHY commits show active
+maintenance, including USBDP reset error handling, DP configuration
+locking, and USB3 reinit protection. The orientation omission predates
+that recent work. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have a supported Rockchip combo PHY carrying
+DisplayPort over a reversible USB-C port. Kconfig requires Rockchip, OF,
+and Type-C support. [Driver configuration](/home/sasha/linux-
+cve/drivers/phy/rockchip/Kconfig:135) |
+| 8.2 | A person with physical access can trigger the reported failure
+through an ordinary reversed replug. The exposed case is an orientation
+change while the shared PHY remains active and the logical mode stays
+the same. A fully powered-down PHY already runs setup. The standard
+orientation sysfs attribute is read-only. No direct unprivileged
+software trigger was verified. [Type-C orientation
+attribute](/home/sasha/linux-cve/drivers/usb/typec/class.c:2094) |
+| 8.3 | **HIGH functional impact for affected users.** They lose the
+DisplayPort output after a normal cable operation. The evidence
+establishes display failure. It supplies no crash, corruption, or
+security impact for this candidate. |
+| 8.4 | **High benefit on affected ports, low regression risk.** The
+patch restores the hardware update through a tested driver path and adds
+no reset on a same-orientation notification. A flip can interrupt the
+shared PHY during reinit. The local xHCI protection is already in that
+sequence. |
+
+### Phase 9 · Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a concrete display failure, a locally verified missed
+setup call, both flip directions corrected, existing prerequisites,
+subsystem review, board testing, clean application, and a successful
+ARM64 object build. **Against:** reinit touches shared USB/DP hardware,
+and the published board test used the wider series. **Unverified:** an
+isolated physical reversed-replug test on patched v7.3.6, USB-only
+recovery, and the number of affected installations. |
+| 9.2 | Compared with the local stable rules, the six requested checks
+are **(1) PASS** for correctness and testing, with the hardware-test
+scope above; **(2) PASS** for a real user-visible bug; **(3) PASS** for
+loss of display functionality; **(4) PASS** for a single function at
++5/−1; **(5) PASS** for preserving existing features and APIs; **(6)
+PASS** for clean local application and compilation. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No exception is needed. This corrects lane programming for
+hardware the driver already supports. |
+| 9.4 | The decisive local result is that an orientation-only change now
+causes exactly one setup on the next DP power-on. The existing mode-
+change check misses that case in v7.3.6. |
 
 **YES**
 
- Documentation/netlink/specs/ethtool.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/phy/rockchip/phy-rockchip-usbdp.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/ethtool.yaml b/Documentation/netlink/specs/ethtool.yaml
-index 5dd4d1b5d94bb..ba34d853a5f5c 100644
---- a/Documentation/netlink/specs/ethtool.yaml
-+++ b/Documentation/netlink/specs/ethtool.yaml
-@@ -47,6 +47,7 @@ definitions:
-       -
-         name: started
-         doc: The firmware flashing process has started.
-+        value: 1
-       -
-         name: in-progress
-         doc: The firmware flashing process is in progress.
+diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+index c6fc578f13ff0..69e434e32a9eb 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
++++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+@@ -631,6 +631,7 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 				 enum typec_orientation orien)
+ {
+ 	struct rk_udphy *udphy = typec_switch_get_drvdata(sw);
++	bool flipped = orien == TYPEC_ORIENTATION_REVERSE;
+ 
+ 	mutex_lock(&udphy->mutex);
+ 
+@@ -642,7 +643,10 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 		goto unlock_ret;
+ 	}
+ 
+-	udphy->flip = orien == TYPEC_ORIENTATION_REVERSE;
++	if (udphy->flip != flipped)
++		udphy->phy_needs_reinit = true;
++
++	udphy->flip = flipped;
+ 	rk_udphy_set_typec_default_mapping(udphy);
+ 	rk_udphy_usb_bvalid_enable(udphy, true);
+ 
 -- 
 2.53.0
 
