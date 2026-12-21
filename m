@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797860253;
-	b=ThA/MqzH3azI2RRBA+pyeP+lvAB6XmBnUfCsIsnflkJGhUXulL5XxGDH0hC8ncHR2HsB
-	 S+/tfIyQZcn1R9JsUkIxC6qPULdMQL3k729Csh1bjcd8ZRqHO+b1WGhNo88vO6hN3IYej
-	 E0xOrfZssPVQ4RNU9oKb8uqojlsla9jax8BESz7X5OUXGAXErPWp9zt/uSR2zTgSXKdta
-	 km7KuTlLfTGA2typZEteg0ilsH+FfY8KAXuQvf82NB0+wBduc1BUgExX8Najw19qeRrzX
-	 zre2QfKLQS6PH9o0cmGnJPCWQxcxh8aj0Qd/6YD8hcnCGrga7QGnk0xkH7K9ymkqenw==
+	t=1797860252;
+	b=x0Sclc0eZAdPf3xljJsK1YLA66XSp4FxWRHHGyRZ4+tj4YnHKx560e0SZ2doQWPMlKOC
+	 6AIZ6kEy7Mpnhhz8P5fqkoMFwH2RxBFh9a7KNiLL6p1d+7qcee7lz+5yIsPsWLW5vcZ1s
+	 K5KL+IB1smhuGOrCaQ0gN0Krddj+8GrFCKd08YiLvc06IksqKVRs7HF0csCyAfainu+cC
+	 wB0VyMxpkAbUdKHVy+MDg0AWTTo4XTIzdfDGxQCVxm1aX40uRQGJxigf8Cnd0x0+4YWOG
+	 wPd3p7yObOCSlQL0uGSbeGheASKJoNqUx/0c8ujOXjCmCRj+Ylvi3DtYFJfOpXXxNbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860252;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d96WzEgk3UxCX6YxmYi4ghrxKS8lbb3SG+5TK5VhAxg=;
-	b=lEN/2bU9NsTFVlNUswInQ4zSr3glQz1R0Z4ZzlIShd7oIUSDY/LF9bHnonQvseUmRPg3
-	 EUTUBld6Rs224/m06HMTZ1dHGLzEsliz4BSI2eyRqZThI1bM2/ysXnYj7mBrtoG6V/c22
-	 OQe1jkLp2dr0R3lYF/+XJa80Gt280FRh5Yp25kftnD8aL+jl8GDHERE9ca4Kf8ZMj214m
-	 iRJaRHyQJWpoD67liajGOVLWwoEdZv4Wh/slBVOQ/MdDZF+kxA4LYPgT2swklnuNcHdgm
-	 sRCcLKUSCvi3KDseSOPn4zHS8foEmpS108QZXnFMeJbHAbrGFbITKCz/qWM2jV+yV4g==
+	bh=lhYZ1DR/Pac2JyZX3hVxLahnJJ7Rvx6my2pvPTJjGbw=;
+	b=y8MseybMwkolYKtwG3L3vavvXutV+ELQI7y7c3geNupwwLXYPIXVTKDy31TQ3ez3uUzM
+	 x3kz9LaxQEmJp9yPY+GJWl9CvetcyMI5Ytb4GlHU5Qnr2IfuBtVcgYW/mMtSrnB1vQQ8N
+	 f0PKiLTw6ZAkfLsc4Cao5Teo90FFiCtd4i/+LJ9XiKi9FN6agJdGMbB6prx01MNxqZASg
+	 LoHb7P1W/mmWdsLJphizEd72ynF9bFm71cSIifRB8eW4x2v1Rl/s9si+1N8GYkKftKqax
+	 uGIt8D8B8QFI8Lg4qiRjOvI44q+yos2zNT89vBdHMoS+qO9KLEsZJfqKT4mYuHysjOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy80e2IP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCJhGBXJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31222606A6A4
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14C2606A6A5
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy80e2IP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCJhGBXJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797860252;
-	b=QTRflkjs7zOWW9Ff3z6WWsdOiiAl9kqDzH5Bll7r5YJfVaP95C3n1UcrMMBFLmK3zty/
-	 bmSKH7X4mpD2jMX1n0fVdA2hsPTmt/34M5ouho28iOVoGqfjWu/KtWORPfJ2xPck9GJTu
-	 cHupzq0A9ZdFRxZb6T4a7nLCbXGWUZAKchMo/c0mEYEJ5DwMXFh7LE82MzCYQo8Ol+U7L
-	 0sYIecCpxsMmtKe4I4K1mAAzxvdyxiITJn7G/Wbdd5e50HTeM32IBgFUXr70Wsin62jJm
-	 AqZrGSgvx9tWnSLckwCZPbzkxLbrkLi0mGqsXfGJa9gBrTh3s2zGDmxrz7Pn+/4XfpA==
+	b=qWmgYi65o+GKZfZ7YIaElRYHnJCWOWk5NLnZDq5COi5dQ/QVXjKfSxM+Pu+fq7p2PA5Z
+	 pdsbfRU2j1HaBePwDxgS5Ckwe20CuOvbqIslMBe06hD2nk2PYlDqF/4AdzYunFkv3G0vI
+	 SoCjkN1EvyQTZfhupoF7ad8ZO7ux9R+1BEzRpSA9pLt2aQiW6kRkhTjhExaLz6Y9cheZx
+	 A9g5w8hTgN0vgLiZqTisDGTvopLkz6+Tdm5TCw+4HlyLSIf0bdKe2tbGvSAVCDwzzTy84
+	 HrU5LBsA08UfdBd6/Ch36F5VxZRRJaT4p07L+dcMoPwmT4ALzwKcYUIRUfgB7ZC7CQw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797860252;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d96WzEgk3UxCX6YxmYi4ghrxKS8lbb3SG+5TK5VhAxg=;
-	b=q5rc1a6AoCGxg1Z6onZcCItzpCCDKbZgnrmiexhNlCdLCVA0w8mhyuA5T23Wgxh3sEjO
-	 DEYi1mwb7f4zV6Q/a2rTjOAN3ZTb+l8abw80EZJa/J2VcTokZjTF3KYgg1tGTKkCUE2Bb
-	 nyHB2MUTRSS/brwtfMfbRK2G9xL/k9whYue8ypst11iz816kr8tmUtWhCDeP8GfDJt0Jd
-	 KrBOMo+AixHi4/IiAFmw0JtBWue9Ga6BSBstihh4nGvtHbYz+HGG8c38lLXx7DjbG7H6u
-	 WR65iLGdx5Q3GVI+k+iri0y/FuFRHMmRagdA+gnvNnHYgwelWwgBcF2kjjBFelpyI1g==
+	bh=lhYZ1DR/Pac2JyZX3hVxLahnJJ7Rvx6my2pvPTJjGbw=;
+	b=HyENuluh6oWoSw8lAjjYFSazVQZB/yy9A6XkouYAhUfUoGZ5yN1POEMRo7pN4ILWmDP9
+	 9Vz219GFzgWwtjmQzoTqa7tbYOQtFI57uxxFIaMNLUk3CECRG8XKX6WxJU8bHRfddDej+
+	 2ok6thzU9FZENjTs1k/3Oxz+HEuCyK6gxWo19AE4HNzkUDXMEhDwGXBA0MBwn0Q8tihNI
+	 P8TsWWUknXjKXYR9BnFdlrKpD3agQX7Cs1gCAb0MMVy6TtJEv2Mi6CRAHRzOjvIYPSek+
+	 BAcy7HKQDCeV1yzV3bBoHDh+OMfXscQFj+UsmsmWBkdLIoFulS8EH2ad42z6zK7kyVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B7271F000DB;
-	Mon, 21 Dec 2026 13:37:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E551F1F000DA;
+	Mon, 21 Dec 2026 13:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797860252;
-	bh=d96WzEgk3UxCX6YxmYi4ghrxKS8lbb3SG+5TK5VhAxg=;
+	bh=lhYZ1DR/Pac2JyZX3hVxLahnJJ7Rvx6my2pvPTJjGbw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Jy80e2IPLeMYT/bOh0f5mlv1KL0KkSz0GTtZvO9cZ+T6mIy+M64qxO2+i1gQaO5dr
-	 09CiCGBjk4qxwJSTW2xPGRtN9H2ZN2HmPRRltqotfS/lIxvMRGpKkLSzAWY5sBKCsZ
-	 7hofnTeicL8ice3pviADg9s3Fic0pr3fTet8u54ps8imY3Mc7H+uMx4O+7pKhFwZ/e
-	 TqPIOqxC+uVh9TILgmLXvSxCymtXr6bBpcCTAhb5BNpwHFgROewmTrlsSyfc2WyaRT
-	 Tkp6rfBSizLhJ3A5ptadiQ48dUqA79UfLYBHE0SnvgMJZtjh5O7ceAszU8l6wksE51
-	 QIXz/E/aGlB3g==
+	b=lCJhGBXJLAauRLvzGxkr/suwXb6v41XIBSl/xACILNIA8GroToD09iF2845ObOj1H
+	 ixJi2g9J0dg4SNPUwW3qnX25muxorBkrJb3s9t6vHFE2SLAJrxAAf3zlC4fZMLkoqz
+	 2rG34JT/P5sdNJZAXFVuvETv57XWkg7mFB//fJHKlTBZ5V9zNow/+ORZXZoXbc9gQ6
+	 Gtq6VtyzMKgQSUogA30/eLEoeOi2ov0/kbPHhLmX6f0BunaEvAYSomj/r4iR+orFuv
+	 X0aExM8L0o1J6S3iXx56vP3RErvyBH9l70ySBrbQuzZhsGo3SUoMDQXb8Mpv3Y6S0V
+	 FunhcTOlMQYEg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AFB74562C7;
+	by lkml.kernel.org (Postfix) with ESMTP id 75CDC562C3;
 	Mon, 21 Dec 2026 13:37:31 +0000 (UTC)
 From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 19:07:31 +0530
-Subject: [PATCH 2/2] drm/xe: Signal TLB invalidation fences only after the
- GT reset
+Date: Mon, 21 Dec 2026 19:07:30 +0530
+Subject: [PATCH 1/2] drm/xe: Re-arm TLB invalidation timeout on timeout_wq
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-fix-tlb-inval-reset-order-v1-2-345ba3e9df51@gmail.com>
+Message-Id: <20261221-fix-tlb-inval-reset-order-v1-1-345ba3e9df51@gmail.com>
 References: <20261221-fix-tlb-inval-reset-order-v1-0-345ba3e9df51@gmail.com>
 In-Reply-To: <20261221-fix-tlb-inval-reset-order-v1-0-345ba3e9df51@gmail.com>
 To: intel-xe@lists.freedesktop.org
@@ -94,11 +93,11 @@ Cc: Brian Nguyen <brian3.nguyen@intel.com>, linux-kernel@vger.kernel.org,
  =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
  Matthew Brost <matthew.brost@intel.com>, dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797860249; l=6859;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797860249; l=2035;
  i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=31tMsS2dmUrS+O2QdD5i9yb69+3JxtIgTlnn5cjhG5s=;
- b=694KIeTDTynamWIRNUdm1JcGcygLCEzGSvhCj8hHBk+RXYG62qr3I5F88xZ2mdULWpK6D1+gN
- yZMpWm/GqhTDlIFJTu4amjfIrprT5KC08pCuCcEJrwufRVuyixvxRBL
+ bh=jP+GDRKAEvKdI8MkmAi23A82ZorVfCxxKQkez+v9bBI=;
+ b=M7rlymmDHddOJGtmK1MuQr2vHSQSc2+TrfB/bBhhWZYxtqaRgNsjzHD+IGQq0gYrbfRGTse4V
+ LafvbIG5u52BABlcV6tybGzaPm/prEY2a4wEIP3mCbaNku20kchyxo2
 X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
  pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
 X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
@@ -109,163 +108,49 @@ Content-Transfer-Encoding: 7bit
 
 From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-A signalled TLB invalidation fence promises that the GPU can no longer
-translate the invalidated address range. In gt_reset_worker(), the
-driver currently calls xe_uc_stop(), then xe_tlb_inval_reset(), and only
-then do_gt_reset(). Nothing before do_gt_reset() halts engine execution
-(xe_gt_sanitize() only clears submission_state.enabled,
-xe_uc_stop_prepare() stops GSC/SLPC, and xe_uc_stop() stops CT and host
-schedulers), so non-hung engines keep running with stale TLB entries
-until GDRST completes.
+xe_gt_tlb_inval_init_early() sets tlb_inval->timeout_wq to gt->ordered_wq
+so that fence_tdr is serialized with gt_reset_worker() and
+gt_wedge_worker(), and every other caller in xe_tlb_inval.c queues or
+modifies fence_tdr on timeout_wq. xe_tlb_inval_reset_timeout(), called
+when a G2H ack arrives with TLB_INVALIDATION_SEQNO_INVALID, passes
+system_wq instead.
 
-The comment inside xe_tlb_inval_reset() states that it signals pending
-fences "under the assumption that we have completed a full GT reset".
-Fault-mode and long-running VMs rely solely on that fence: once it
-signals, xe_vma_userptr_do_inval() in xe_userptr.c calls
-drm_gpusvm_unmap_pages(), the MMU notifier returns, mm can free the
-pages, and a still-running GPU engine can write through stale entries
-into freed or reused memory.
+After such an ack, fence_tdr runs on system_wq and can overlap
+gt_reset_worker(). That lets fence_tdr signal -ETIME fences before
+do_gt_reset() completes and capture a devcoredump mid-reset, violating
+the serialized gt_reset expectation documented on __xe_devcoredump().
+Re-arm on tlb_inval->timeout_wq to match xe_tlb_inval_done_handler() and
+keep fence_tdr serialized with GT resets.
 
-A second path breaks the same contract: while the CT is STOPPED during
-the reset, __guc_ct_send_locked() returns -ECANCELED (and
-xe_guc_tlb_inval.c maps -ENODEV from a disabled CT to -ECANCELED), and
-xe_tlb_inval_issue() immediately signals the fence and returns 0.
-
-Move xe_tlb_inval_reset() in gt_reset_worker() to right after
-do_gt_reset(), and run it unconditionally before checking err so the
-error path clears defer_cancel and signals pending fences before
-err_out calls xe_uc_start() and wedges the GT. On a failed GDRST or
-wedged device (gt_wedge_worker(), mode 2, and -ENOTRECOVERABLE squash),
-no TLB invalidation guarantee exists; signalling here avoids blocking
-MMU notifiers indefinitely on a wedged device. No split of
-xe_tlb_inval_reset() is needed because do_gt_reset() does not restart
-the GuC or CT; both seqno_recv advancement and fence signalling still
-run before do_gt_restart() restarts uC submission.
-
-Add xe_tlb_inval_defer_cancel(), guarded by ops->initialized() (matching
-xe_tlb_inval_reset()) and seqno_lock, and cleared by
-xe_tlb_inval_reset(). Call it before xe_uc_stop() in gt_reset_worker().
-While set, -ECANCELED leaves the fence armed on pending_fences so the
-post-reset xe_tlb_inval_reset() sweep signals it. Scoping deferral to
-gt_reset_worker() avoids breaking callers that return -ECANCELED with
-no upcoming reset sweep: send_tlb_inval_ggtt() MMIO/VF paths, idle
-zero-queue send_tlb_inval_ctx_ppgtt(), -ENODEV remapped during suspend,
-and vf_post_migration_shutdown().
+Note that xe_tlb_inval_reset() still uses cancel_delayed_work() rather
+than cancel_delayed_work_sync(); teardown draining in tlb_inval_fini()
+is left unchanged here.
 
 This bug was found by reading the code and has not been reproduced on
-hardware. The changed objects (xe_gt.o, xe_tlb_inval.o,
-xe_guc_tlb_inval.o, xe_gt_sriov_vf.o) were built with W=1,
-CONFIG_DRM_XE=m, and CONFIG_DRM_XE_DEBUG=y on x86_64 with no warnings,
-and the change has not been run. This patch and message were drafted
-with help from an AI coding assistant.
+hardware. xe_tlb_inval.o was built with W=1, CONFIG_DRM_XE=m, and
+CONFIG_DRM_XE_DEBUG=y on x86_64 with no warnings, and the change has not
+been run. This patch and message were drafted with help from an AI
+coding assistant.
 
-Fixes: fc108a8b759f ("drm/xe: Add TLB invalidation fence")
+Fixes: 44ece2251859 ("drm/xe: Do not forward invalid TLB invalidation seqnos to upper layers")
 Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 ---
- drivers/gpu/drm/xe/xe_gt.c              |  4 ++--
- drivers/gpu/drm/xe/xe_tlb_inval.c       | 23 +++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_tlb_inval.h       |  1 +
- drivers/gpu/drm/xe/xe_tlb_inval_types.h |  6 ++++++
- 4 files changed, 30 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/xe/xe_tlb_inval.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
-index d52a4a330661..a8b7fec5f478 100644
---- a/drivers/gpu/drm/xe/xe_gt.c
-+++ b/drivers/gpu/drm/xe/xe_gt.c
-@@ -996,11 +996,11 @@ static void gt_reset_worker(struct work_struct *w)
- 	xe_uc_stop_prepare(&gt->uc);
- 	xe_pagefault_reset(gt_to_xe(gt), gt);
- 
-+	xe_tlb_inval_defer_cancel(&gt->tlb_inval);
- 	xe_uc_stop(&gt->uc);
- 
--	xe_tlb_inval_reset(&gt->tlb_inval);
--
- 	err = do_gt_reset(gt);
-+	xe_tlb_inval_reset(&gt->tlb_inval);
- 	if (err)
- 		goto err_out;
- 
 diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.c b/drivers/gpu/drm/xe/xe_tlb_inval.c
-index 72fc6b4dc92f..96417490d92f 100644
+index 1fd39434dc0e..72fc6b4dc92f 100644
 --- a/drivers/gpu/drm/xe/xe_tlb_inval.c
 +++ b/drivers/gpu/drm/xe/xe_tlb_inval.c
-@@ -209,6 +209,23 @@ int xe_gt_tlb_inval_init_early(struct xe_gt *gt)
- 	return drmm_add_action_or_reset(&xe->drm, tlb_inval_fini, tlb_inval);
+@@ -267,7 +267,7 @@ static void xe_tlb_inval_reset_timeout(struct xe_tlb_inval *tlb_inval)
+ {
+ 	lockdep_assert_held(&tlb_inval->pending_lock);
+ 
+-	mod_delayed_work(system_wq, &tlb_inval->fence_tdr,
++	mod_delayed_work(tlb_inval->timeout_wq, &tlb_inval->fence_tdr,
+ 			 tlb_inval->ops->timeout_delay(tlb_inval));
  }
  
-+/**
-+ * xe_tlb_inval_defer_cancel() - Defer signalling cancelled invalidations
-+ * @tlb_inval: TLB invalidation client
-+ *
-+ * Mark the client so -ECANCELED invalidations stay on @pending_fences until
-+ * xe_tlb_inval_reset() runs after the GT reset completes.
-+ */
-+void xe_tlb_inval_defer_cancel(struct xe_tlb_inval *tlb_inval)
-+{
-+	if (!tlb_inval->ops->initialized(tlb_inval))
-+		return;
-+
-+	mutex_lock(&tlb_inval->seqno_lock);
-+	tlb_inval->defer_cancel = true;
-+	mutex_unlock(&tlb_inval->seqno_lock);
-+}
-+
- /**
-  * xe_tlb_inval_reset() - TLB invalidation reset
-  * @tlb_inval: TLB invalidation client
-@@ -234,6 +251,7 @@ void xe_tlb_inval_reset(struct xe_tlb_inval *tlb_inval)
- 	 */
- 
- 	mutex_lock(&tlb_inval->seqno_lock);
-+	tlb_inval->defer_cancel = false;
- 	spin_lock_irq(&tlb_inval->pending_lock);
- 	cancel_delayed_work(&tlb_inval->fence_tdr);
- 	/*
-@@ -318,11 +336,12 @@ static void xe_tlb_inval_fence_prep(struct xe_tlb_inval_fence *fence)
- 	mutex_lock(&(__tlb_inval)->seqno_lock); 		\
- 	xe_tlb_inval_fence_prep((__fence));			\
- 	__ret = op((__tlb_inval), (__fence)->seqno, ##args);	\
--	if (__ret < 0)						\
-+	if (__ret < 0 && !(__ret == -ECANCELED &&		\
-+			   (__tlb_inval)->defer_cancel))	\
- 		xe_tlb_inval_fence_signal_unlocked((__fence));	\
- 	mutex_unlock(&(__tlb_inval)->seqno_lock);		\
- 								\
--	/* Undelivered: fence already signalled, report done */	\
-+	/* Undelivered: signalled now or deferred to reset */	\
- 	(__ret == -ECANCELED || __ret == -ENOTRECOVERABLE) ? 0 : __ret;	\
- })
- 
-diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.h b/drivers/gpu/drm/xe/xe_tlb_inval.h
-index 665072b4b81d..a4f5cf3f1806 100644
---- a/drivers/gpu/drm/xe/xe_tlb_inval.h
-+++ b/drivers/gpu/drm/xe/xe_tlb_inval.h
-@@ -16,6 +16,7 @@ struct xe_vm;
- 
- int xe_gt_tlb_inval_init_early(struct xe_gt *gt);
- 
-+void xe_tlb_inval_defer_cancel(struct xe_tlb_inval *tlb_inval);
- void xe_tlb_inval_reset(struct xe_tlb_inval *tlb_inval);
- int xe_tlb_inval_all(struct xe_tlb_inval *tlb_inval,
- 		     struct xe_tlb_inval_fence *fence);
-diff --git a/drivers/gpu/drm/xe/xe_tlb_inval_types.h b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-index 80d2019fa20b..6e2e1e53ba8c 100644
---- a/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-+++ b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-@@ -103,6 +103,12 @@ struct xe_tlb_inval {
- 	 * CT lock
- 	 */
- 	int seqno_recv;
-+	/**
-+	 * @defer_cancel: defer signalling -ECANCELED fences until
-+	 * xe_tlb_inval_reset() runs after the GT reset completes. Protected by
-+	 * @seqno_lock.
-+	 */
-+	bool defer_cancel;
- 	/**
- 	 * @pending_fences: list of pending fences waiting TLB invaliations,
- 	 * protected CT lock
 
 -- 
 2.53.0
