@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874534;
-	b=2C6Exjo1XOibfZowncnA1CsQ/qUpK/XWTT0aATpaWGgwLcWF1BKayQ9E3shRvAOApD8S
-	 v0+kJ89r+DSx70xc8IBntHlGb4Rj/R6uk+yBUECrMpdtErVa3tZ+Vk/iv6fb5tfoon48G
-	 67HjDm1FKkOypYbfkP6NQqpgqaHnOEiAW3O6LoDkarGZsmArXWWi0Ycf8KSCBvR+DXKcl
-	 zT/lRJgTEajfk+jyAiOR0hyOkFZwd8LvAAgN0i2B5r75WHQL2+KQqOcWTta9DbuPRsxS0
-	 ka7hHLIPGp99cSiTqiLSfL4IC7USwNQqDi8dR4vfLiv9QMlLVPbDWF6qf2MHAilV67Q==
+	t=1797874531;
+	b=GRsS9gRP8cYKDsgOEkPVDnpvCnTFAFR3QFBv4Ri4zQViL6W+VcTI/c9jJgYGZJb+8lX8
+	 G1yTKBgUKBuXPQg9OlA+PGfVig6WwYpYMlycWNnJ2o/ukC/IBHZVookABna8sHymiPthf
+	 CUMzulM+BzXIUuc9DlsX7ySIX+39TOFvsHmnVR5fYWfTn0Y11ACUthm1nkrCc4jQnArdY
+	 5RyWzL7bF9J6n/A+0skaM+wORCniOLefqiIvmx2iDzv8AWa3fRi1GmX3V36Ktcbb6kfHj
+	 AAS4rve25S9eToq0TeyWRP6H1OsmVP7s23dV0jdah+6auMC5y8dobs2AJ9LgOoh+K9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874531;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7oKNcX3KaxE44bvfyjsAIzcofkM0SdVmlT2TmxTwwXY=;
-	b=uOClnnteKRZGucvSo+HuIL1XICXTmWCfMeaTHjInJ1z7maP22yDnc6PWJXXXzFFV63iR
-	 CHYW4+NNe0chXWiMkj6Y/C6g+eWsU3uK6J8L5I9kUeBnMAblxngqBwHU0ObGCUb1hNEMt
-	 hXM5J5VmrfRaMBIItaPIiNwXogu6rapbxSG2SUqizWM6gPlQNqzlQ3HWio3T+1MMqaq/Q
-	 9N81sAGDojU1A561bRNQKrox2uTjZm5lhySfYmAYDr7npF+SlEjQlHs0+BY8owthrgjbJ
-	 7FDU5m2gfriho+90+FK6XB/XfFT2qSTZK6xc7GY1+o0r5m5s7gRcBeDy4eqK4CLOMbw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=GDfZvOdMaF9+b7lmHOL6kz8lmejVO09KiMAbMMOeFnM=;
+	b=jGAJFsw3Ud6Jl2EJBcCyizbLvAdw9OsJLDNAFmTIjz0ZSXL3WpWIWzWzVnYVnJCnbtZW
+	 13a79Y4dmLtQoFqDw397tWYc09CShXI13biMqsBt6xKYPNvPhn6PBaZq6Dd6nrzhqDpxs
+	 xI6+Yp8KlTPy9n+lOvijHfAmeuQvMwQFNNnnEuEUonwzo2TD5oIfJNdPXaXEbkMynczey
+	 Q78ulOGnapQIyPCjoZSd515a4nw9CQ9ayzMWowOMG3FzHeXia/FgFrWZqbn9LuQ7TRGMY
+	 JAUkknBLO6x/rdPWA0i6Ipao4f0+FaqRUNw5co8vtpJqhRD17g+Jr8sKRF79aJR/b+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cieZ7Q2H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NqhL/JQ3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF4F6126316;
-	Mon, 21 Dec 2026 17:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E395C607F8FF;
+	Mon, 21 Dec 2026 17:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cieZ7Q2H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461551F008B4;
-	Mon, 21 Dec 2026 17:35:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqhL/JQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52C641F00AE9;
+	Mon, 21 Dec 2026 17:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874534;
-	bh=7oKNcX3KaxE44bvfyjsAIzcofkM0SdVmlT2TmxTwwXY=;
+	s=k20260515; t=1797874530;
+	bh=GDfZvOdMaF9+b7lmHOL6kz8lmejVO09KiMAbMMOeFnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cieZ7Q2HhSUT0fcj8uppw/X0r7Xa7A0VDVWq7Q0wq9bhSD3kUHgTrAi3Kn5Tdd6h9
-	 K3XcqMFoSX2mi8HWITFq7Au+5EH9agQmDMNLtjvB3ol+jEq5oKu4VERM8bNgqXxP98
-	 MKwOw9KfJdohwxSv1+GiUd55AGH1HLZjJ8/DnoefZXdzqRFWFapQWtlZEO/uPQjG+E
-	 Z/wwhWhPTu7agZ+ZG2XPhSv4HCRBPMNFwwzI+FwEDQabyniIFAni3RAv5Clx7xzE6J
-	 oBO1QehB2EZM368sXv//gklJIKIonT8SuMDsGcLWLTLaZlGhwAfSvrda0TZVwry1EC
-	 2cdqQD8x/vJ3w==
+	b=NqhL/JQ375NhJ72VKARE7K/oznlvWLi4RQv/U4OEcOLHKxi679EMQ47aXZYDOdNLP
+	 pHeg9qEG6nxgG/9zUzPImvnRFMVrj6u5J92oR4NArx75sC+raeoQNX1Jo4kFlg9nSP
+	 43YeMNuabDx9OY04yXEoVNCyha9JQ0vj+uYGZuwR3+5rdTvthLZTpZUqSkyqbUaZbS
+	 erblFLA5aTuV9Bb8m4gY3bg44giEudBKVYAJu7Ec5R3eaUf/y2CYhUwIN2kD/jVb2y
+	 XoQE1XGbgO8kM0ki9O1ryjNCc6X5/xE8MlPuL6XKn9anjUVGrVmHo3jcu5DSFR7R5R
+	 fW+raKZ5D8Tmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li RongQing <lirongqing@baidu.com>,
-	Leon Romanovsky <leon@kernel.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-rdma@vger.kernel.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] RDMA/multicast: Fix rb-tree corruption on MGID reassignment in join_handler
-Date: Mon, 21 Dec 2026 12:00:37 -0500
-Message-ID: <20261221171316.1184659-722-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: require zero terminator in valid_regdb country table
+Date: Mon, 21 Dec 2026 12:00:35 -0500
+Message-ID: <20261221171316.1184659-720-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,341 +73,236 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li RongQing <lirongqing@baidu.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit d1fa82ef992bc18850d27bc0bdc7a5cd0821d7b3 ]
+[ Upstream commit 6c05e2aac50fc009e0c6fa16fcace0411411c640 ]
 
-When the SA assigns a wildcard (mgid0) join a concrete MGID that already
-has a group in the port table, join_handler() erases the group from the
-tree and calls mcast_insert() with allow_duplicates=false.  mcast_insert()
-then finds the existing group and returns it without re-inserting, but
-join_handler() discards the return value, leaving the group erased yet
-still alive.
+valid_regdb() walks the regulatory.db country table and returns
+true as soon as either:
+- a zero coll_ptr entry (the required terminator) is found, or
+- the next country entry would no longer fit in the buffer.
 
-When the orphaned group's refcount later drops to zero, release_group()
-calls rb_erase() on the node that is no longer in the tree, corrupting
-the rb-tree (a stale parent pointer causes a valid subtree link to be
-overwritten with NULL).
+The second case silently accepts a database image whose country
+table reaches the end of the buffer without a zero-terminator.
+The callers of valid_regdb() assume that every country is zero
+terminated.
 
-Clear the node with RB_CLEAR_NODE() after the erase in join_handler() so
-release_group() can detect via RB_EMPTY_NODE() that it is already out of
-the tree and skip the second erase.  A successful re-insert by
-mcast_insert() restores the in-tree state via rb_link_node().
+Exit immediately upon zero terminator, don't accept a database
+without a zero terminator.
 
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Link: https://patch.msgid.link/20260917052012.2181-1-lirongqing@baidu.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Assisted-by: GitHubCopilot:GPT-5.3-Codex
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260922133709.3d75b1440a1b.Ib92fa3a47e4cd5109c6139e9a4aac85c50f9be22@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d1fa82ef992b` to the checked-out v7.3.6 tree.** The local
-code can erase the same multicast group twice, damaging the per-port
-tree used to look up live groups. The candidate applies cleanly, the
-patched object builds, and focused tests passed for both linked and
-detached groups. The remaining uncertainty is how often a real subnet
-administrator returns a colliding multicast group ID (MGID).
+I couldn't delete the scratch directory `/tmp/regdb-thread`, which holds
+one downloaded mbox of the patch thread. It was my current working
+directory, so the safety check blocked the removal. You can delete it by
+hand.
 
-### Phase 1 — Commit message
+## Analysis: wifi: cfg80211: require zero terminator in valid_regdb
+country table (upstream 6c05e2aac50fc)
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `RDMA/multicast`. The verb is `Fix`. The stated intent
-is to prevent rbtree corruption when `join_handler()` processes a
-reassigned MGID. |
-| 1.2 Tags | `Signed-off-by: Li RongQing <lirongqing@baidu.com>`, `Link:
-https://patch.msgid.link/20260917052012.2181-1-lirongqing@baidu.com`,
-`Signed-off-by: Leon Romanovsky <leon@kernel.org>`. These are the
-complete trailers. There is no reporter, tester, reviewer,
-acknowledgment, `Fixes`, or stable trailer. |
-| 1.3 Body | The subnet administrator (SA) returns a concrete MGID
-already present in the port table. Reinsertion leaves the reassigned
-group detached but alive. Its last reference later drops, and teardown
-erases the detached node. The author describes a lost subtree link and
-supplies no affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The commit explicitly identifies the damaged
-structure, the two erase sites, and the intervening insertion outcome. |
+**Tree:** `git describe HEAD` gives v7.3.6 and the Makefile says 7.3.6,
+so this verdict is for 7.3.y.
 
-### Phase 2 — Diff and correctness
+### Phase 1: commit message
+- **1.1 Record:** subsystem `wifi: cfg80211:` (regulatory). The verb is
+  "require". The commit rejects a `regulatory.db` whose country table
+  has no terminator.
+- **1.2 Record:** Signed-off-by Emmanuel Grumbach (Intel wireless).
+  Reviewed-by Johannes Berg (the cfg80211 maintainer). Signed-off-by
+  Miri Korenblit and Johannes Berg. Link to the patch.msgid. Assisted-
+  by: GitHubCopilot:GPT-5.3-Codex. There are no Reported-by, Tested-by,
+  Fixes: or Cc: stable tags.
+- **1.3 Record:** `valid_regdb()` accepted a database whose country
+  table reaches the end of the buffer without the zero `coll_ptr`
+  terminator. The callers assume the terminator is there. The message
+  names no symptom, but the consequence follows directly (see Phase 2):
+  the walkers read past the end of the buffer.
+- **1.4 Record:** This is a hidden memory-safety fix. It is a validation
+  hardening that stops an out-of-bounds read.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/infiniband/core/multicast.c`, with
-6 insertions and 1 deletion across `release_group()` and
-`join_handler()`. |
-| 2.2 Hunk behavior | In `release_group()`, the last reference
-previously caused an unconditional erase. The patch checks
-`RB_EMPTY_NODE()` first and still frees the group and drops the port
-reference. In the successful MGID-change path of `join_handler()`, the
-patch calls `RB_CLEAR_NODE()` immediately after erasing the old entry
-and before attempting reinsertion. |
-| 2.3 Mechanism | This is a tree-membership bookkeeping bug. On a
-duplicate concrete key, `mcast_insert()` returns the existing group
-before it reaches `rb_link_node()`. On successful insertion,
-`rb_link_node()` overwrites the empty marker with the actual parent. The
-marker therefore distinguishes the two outcomes at final release. |
-| 2.4 Quality and risk | Both the membership change and the final check
-run under the existing port lock. The patch adds no lock, allocation, or
-error return. `acquire_group()` also handles an initial insertion
-collision by freeing the unused allocation directly, so that allocation
-never reaches `release_group()`. Regression risk is low. |
+### Phase 2: diff
+- **2.1 Record:** one file, `net/wireless/reg.c`, +2/-2, only in
+  `valid_regdb()`. A surgical change.
+- **2.2 Record:** In the loop, a zero `coll_ptr` used to `break` and
+  then `return true`. It now does `return true` directly, so behaviour
+  is the same. When the loop runs out of buffer without finding a
+  terminator, the function used to return true and now returns false.
+  Nothing else changes.
+- **2.3 Record:** the bug class is a missing bounds check (validator
+  gap), which leads to an out-of-bounds read. Validation runs on
+  `fw->data` and `fw->size`, and the image is then `kmemdup()`ed into
+  `global_regdb`. Two walkers trust the terminator:
+  - `query_regdb()` loops `while (country->coll_ptr)` with no size bound
+    (reg.c ~986).
+  - `reg_query_regdb_wmm()` uses the same loop (reg.c ~911).
 
-The local rbtree implementation explains why a second erase matters.
-`rb_erase()` uses the node’s stored links and does not mark it empty. An
-erase using stale links can overwrite a valid child link. A live group
-in the lost subtree can then disappear from lookups, and
-`ib_sa_get_mcmember_rec()` returns `-EADDRNOTAVAIL` on a miss.
-[Multicast lookup](/home/sasha/linux-
-cve/drivers/infiniband/core/multicast.c:693) · [Child-link
-replacement](/home/sasha/linux-cve/include/linux/rbtree_augmented.h:216)
-· [Node markers](/home/sasha/linux-cve/include/linux/rbtree.h:33)
+  Without a terminator, both read past the end of the kmemdup'ed slab
+object. A garbage `coll_ptr` taken from beyond the buffer is then fed to
+`regdb_query_country()`, which dereferences `db + (coll_ptr << 2)`, up
+to about 256 KB past the base. `valid_country()` never checked that
+pointer.
+- **2.4 Record:** The fix is obviously correct and behaves identically
+  on every well-formed database. The only regression risk would be a
+  legitimate database without a terminator. That cannot happen in
+  practice: the existing walkers already depend on the terminator, and
+  the shipped database has one (checked below).
 
-### Phase 3 — Git history
+### Phase 3: git history
+- **3.1 Record:** `git blame` puts the whole loop in 007f6c5e6eb45
+  ("cfg80211: support loading regulatory database as firmware file",
+  2015, v4.15 era). The bug has been there since then, so it exists in
+  this tree.
+- **3.2 Record:** there is no Fixes: tag. The effective origin is
+  007f6c5e6eb45, which is in this tree.
+- **3.3 Record:** the closest related commit is 73ec0cd32c6ad, "fix out-
+  of-bounds read in valid_rule()" (upstream 9d8ec0b5b529). It closes the
+  same class of bug, a malformed `regulatory.db` leading to an OOB read,
+  and **it is already in this 7.3.y tree**. Other reg.c commits (RCU
+  protection of the regdb pointer, NAN, RTNL reduction) are unrelated.
+  This patch is standalone.
+- **3.4 Record:** Emmanuel Grumbach is a long-time Intel wireless
+  developer, and the cfg80211 maintainer reviewed the patch.
+- **3.5 Record:** no prerequisites. `git apply --check` passes on v7.3.6
+  (hunk at offset +3).
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `faec2f7b96b5` introduced the insertion
-helper and unconditional final erase in 2007. The collision bug became
-possible with `514f3ddffe7c`, which changed reassignment from allowing
-duplicates to rejecting duplicate concrete MGIDs. That commit is absent
-from v3.18, present in v3.19-rc1 and v3.19, and an ancestor of local
-`HEAD`. |
-| 3.2 `Fixes` target | No `Fixes` trailer. Inspection of the actual diff
-for `514f3ddffe7c` independently identified the behavioral change. |
-| 3.3 File history | Later changes include the member and port refcount
-conversions `cd74db6cbb1e` and `58d33b4fa9d7`, and the separate
-`send_leave()` fix `68c6bcdd8bd0`. The duplicate-return and
-unconditional final erase remain together in v7.3.6. |
-| 3.4 Author | Li RongQing has multiple other RDMA fixes in the local
-history, including `0800efffa173` and `6061bdc4f5c7`. The local
-`MAINTAINERS` entry names Jason Gunthorpe and Leon Romanovsky as the
-subsystem maintainers. |
-| 3.5 Dependencies | No prerequisite patch was identified. Both rbtree
-macros and the insertion helper already have the required semantics in
-this checkout. The candidate changes no interface. |
+### Phase 4: mailing list
+- **4.1 Record:** `b4 dig -a` finds only v2 ("[PATCH v2 wireless-next]",
+  2026-09-22, posted twice). The committed patch is the latest version.
+  The thread I fetched has the patch and no replies, so there are no
+  objections and no stable discussion. It went to wireless-next rather
+  than the wireless fixes tree, which suggests the maintainers saw it as
+  hardening rather than an urgent fix.
+- **4.2 Record:** Johannes Berg (maintainer) gave the Reviewed-by.
+- **4.3 Record:** there is no bug report. The finding came from code
+  review assisted by an AI tool.
+- **4.4 Record:** single patch, not part of a series.
+- **4.5 Record:** I found no stable-specific discussion.
 
-### Phase 4 — Mailing-list evidence
+### Phase 5: semantics
+- **5.1 Record:** `valid_regdb()`.
+- **5.2 Record:** `valid_regdb()` is called from `regdb_fw_cb()` (the
+  async firmware load at init and on a regulatory hint) and from
+  `reg_reload_regdb()`. The second is reachable from
+  `NL80211_CMD_RELOAD_REGDB`, which has `GENL_ADMIN_PERM`.
+- **5.3/5.4 Record:** the consumers of the unchecked walk are
+  `query_regdb()`, which runs on every regulatory hint (country change,
+  driver hint), and `reg_query_regdb_wmm()`, which iwlwifi calls from
+  `iwl-nvm-parse.c:1868`. To trigger the bug, an attacker needs write
+  access to the firmware path. With
+  `CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y` they would also need a valid
+  signature, so the realistic case is `=n` or a distro-signed malformed
+  image. That means root/admin only.
+- **5.5 Record:** the sibling gap in `valid_rule()` was fixed the same
+  way and is already in this tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the upstream diff by patch
-ID and found one revision. Sashiko reported no issues in its automated
-review. Leon Romanovsky questioned whether the change made a practical
-difference, considered it harmless, and subsequently applied it
-upstream. The four-message thread contains no NAK, requested revision,
-stable nomination, or runtime test result. [Submission](https://patch.ms
-gid.link/20260917052012.2181-1-lirongqing@baidu.com) · [Maintainer’s
-assessment](https://lore.kernel.org/linux-
-rdma/20260923104002.GO563127@unreal/) |
-| 4.2 Recipients | `b4 dig -w` identified Li RongQing, Jason Gunthorpe,
-Leon Romanovsky, Kees Cook, and `linux-rdma@vger.kernel.org`. Both
-listed subsystem maintainers were included. Leon supplied the human
-response. |
-| 4.3 Bug report | The `Link` points to the patch submission. The thread
-and subject searches yielded no independent incident report, sanitizer
-finding, affected-user count, or hardware reproduction. |
-| 4.4 Series | `b4 dig -a` found only v1. The maintainer’s
-acknowledgment identifies it as patch 1/1. No companion patch was
-identified. [Acknowledgment](https://lore.kernel.org/linux-
-rdma/179016000721.3399728.5791117560056824769.b4-ty@kernel.org/) |
-| 4.5 Stable discussion | Stable-list queries for the subject phrase,
-MGID corruption, and commit ID yielded no matching discussion. A control
-query retrieved the v7.3.6 release correspondence. These searches
-establish no stable-specific endorsement or objection. |
+### Phase 6: this tree
+- **6.1 Record:** the buggy loop is present byte for byte at
+  reg.c:823-832.
+- **6.2 Record:** the patch applies cleanly.
+- **6.3 Record:** no other fix for this gap is present. The valid_rule()
+  fix covers a different missing check.
 
-### Phase 5 — Call paths and reachability
+### Phase 7: subsystem
+- **7.1 Record:** wireless core regulatory code (cfg80211). IMPORTANT:
+  it affects every Wi-Fi system that loads `regulatory.db`.
+- **7.2 Record:** an actively developed area with mature parsing code.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | `join_handler()` and `release_group()`.
-`mcast_insert()` supplies the existing insertion behavior on which the
-fix relies. |
-| 5.2 Callers | `send_join()` registers `join_handler()` as the SA
-member-record callback. `mcast_work_handler()` and
-`ib_sa_free_multicast()` are the two direct callers of
-`release_group()`. The successful SA response arrives through the MAD
-completion path, whose completion queue uses workqueue polling. |
-| 5.3 Callees | On success, `join_handler()` looks up the P_Key, updates
-the record under the port lock, rekeys the group when needed, and
-resumes multicast work. On error it calls `process_join_error()`. Final
-release decrements the group reference, handles tree removal, frees the
-group, and calls `deref_port()`. |
-| 5.4 Reachability | The userspace RDMA CM multicast join reaches
-`rdma_join_multicast()`, the InfiniBand-specific join, and
-`ib_sa_join_multicast()`. That queues work which issues the SA query.
-The CM code supports a wildcard MGID. IPoIB also calls the kernel join
-API. Userspace can initiate a join on a suitably configured device.
-Whether the reply collides depends on the SA response and local table
-state. [CM join path](/home/sasha/linux-
-cve/drivers/infiniband/core/cma.c:4955) · [SA
-callback](/home/sasha/linux-cve/drivers/infiniband/core/sa_query.c:1862)
-|
-| 5.5 Similar patterns | The two modified locations are the only group-
-node erase sites in `multicast.c`. The neighboring InfiniBand CM
-implementation already uses the same empty-check, erase, and clear
-convention for its SIDR tree. [CM precedent](/home/sasha/linux-
-cve/drivers/infiniband/core/cm.c:3682) |
+### Phase 8: impact and risk
+- **8.1 Record:** all cfg80211 users who load a firmware regdb.
+- **8.2 Record:** needs a malformed `regulatory.db`. Not reachable by
+  unprivileged users.
+- **8.3 Record:** when triggered, a slab OOB read past the kmemdup'ed
+  database while walking countries, and then wild reads up to about 256
+  KB away through an untrusted `coll_ptr`. The results are a KASAN
+  report, a possible oops, and garbage regulatory rules being applied.
+  Severity is MEDIUM-HIGH as memory safety, limited by the privilege
+  needed to trigger it.
+- **8.4 Record:** benefit is moderate: it closes the parser hole that
+  the already-backported valid_rule() fix left open. Risk is very low:
+  two lines, and only a database that would already be unsafe gets
+  rejected.
 
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The
-unconditional final erase and the unchecked reinsertion are both
-present. [Final release](/home/sasha/linux-
-cve/drivers/infiniband/core/multicast.c:185) · [MGID
-change](/home/sasha/linux-cve/drivers/infiniband/core/multicast.c:531) |
-| 6.2 Backport difficulty | Clean application. The entire local file has
-the same blob ID as the candidate’s upstream parent, `bea7df3dd8f32…`.
-`git apply --check` succeeded, and an isolated build produced the
-patched x86-64 `multicast.o`. No adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of both local erase sites and the
-path-limited MGID history found no equivalent membership guard. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is shared InfiniBand multicast
-core code. The affected table belongs to an individual multicast-capable
-port. |
-| 7.2 Activity | The local RDMA core history shows active maintenance,
-including fixes to LAG selection, port statistics, and address handles.
-Blame establishes that the specific multicast collision behavior
-predates that recent activity. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Kernels built with `CONFIG_INFINIBAND` that use SA-
-backed multicast on a capable port. The workspace’s current `.config`
-disables InfiniBand, so the object build explicitly compiled the
-candidate. The source-tree decision covers supported configurations that
-enable it. |
-| 8.2 Trigger | A wildcard join receives a concrete MGID already
-represented in that port’s table, followed by final release of the
-detached group. No locking race is required. The userspace CM device
-defaults to mode `0666`, but the evidence establishes neither field
-frequency nor an unprivileged user’s ability to force the SA response. |
-| 8.3 Severity | **CRITICAL under the stated data-corruption
-criterion.** The demonstrated consequence in source is corruption of
-kernel multicast bookkeeping, with potential loss of lookup access to
-live groups. A whole-system crash, persistent data loss, and privilege
-escalation are unverified. |
-| 8.4 Benefit and risk | High benefit for an affected port, low
-regression risk. The guard prevents an invalid tree mutation while
-preserving ordinary removal and reference cleanup. Focused tests passed
-for nonfinal release, detached final release, linked final release, and
-final release after relinking. |
-
-### Phase 9 — Synthesis and stable rules
-
-**9.1 Record:** The strongest evidence for backporting is the exact
-upstream preimage in v7.3.6, a verifiable path from rejected reinsertion
-to invalid removal, clean application, and passing focused tests. The
-evidence weighing against urgency is the absence of a field report and
-the maintainer’s uncertainty about practical impact. Collision frequency
-and end-to-end hardware behavior remain unverified.
-
-**9.2 Record:**
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The marker matches the local
-rbtree contract. The patched object built, and four isolated release-
-state checks passed. |
-| Fixes a real bug affecting users | PASS | A detached group reaches an
-unconditional erase in a table used for multicast lookups. |
-| Important issue | PASS | A second erase can disconnect live kernel
-multicast records. |
-| Small and contained | PASS | One implementation file, two functions,
-+6/−1 lines. |
-| No new feature or API | PASS | Both changes concern internal node
-membership. |
-| Applies to this local tree | PASS | Identical preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** No exception category is needed. The ordinary
-corruption-fix criterion applies.
-
-**9.4 Record:** Include the candidate in v7.3.6 on the technical merits
-of the fix.
+### Phase 9: synthesis
+- **For:** a real memory-safety gap in a parser of external input. The
+  fix is tiny and obviously correct, and reviewed by the maintainer. It
+  applies cleanly. The bug has existed since 2015 in this tree. A
+  sibling fix of the same class is already in 7.3.y, and this one
+  completes the hardening of the same validator. The shipped database is
+  unaffected.
+- **Against:** no reported crash. It needs root and an unsigned or
+  malformed database. The maintainers routed it via -next.
+- **Unresolved:** none that affect the decision.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (OOB read is reachable).
+  3. Important: PASS, borderline (memory safety, privileged trigger).
+  4. Small: PASS (2 lines).
+  5. No new feature: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
 
 ### Verification
+- [Phase 1] Read the full commit message: Reviewed-by Johannes Berg,
+  Assisted-by tag, no Reported-by or Fixes:.
+- [Phase 2] Read `valid_regdb`, `valid_country`, `query_regdb`,
+  `reg_query_regdb_wmm`, `regdb_query_country` and `regdb_fw_cb`.
+  Confirmed the walkers loop on `coll_ptr` with no size bound, and that
+  `kmemdup(fw->data, fw->size)` is the stored copy.
+- [Phase 3] `git blame`: the loop comes from 007f6c5e6eb45 (2015),
+  present in this tree. 73ec0cd32c6ad (valid_rule OOB fix) is in v7.3.6.
+- [Phase 3] `git describe --contains 6c05e2aac50fc`: next-20260928.
+- [Phase 4] `b4 dig -a`: a single v2 posting to wireless-next. The
+  fetched thread has no replies.
+- [Phase 5] `git grep`: the iwlwifi caller of `reg_query_regdb_wmm`, and
+  `nl80211_reload_regdb` with `GENL_ADMIN_PERM`.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds
+  (offset 3).
+- [Phase 8] Parsed the local `/lib/firmware/regulatory.db` (6348 bytes,
+  version 20): terminator at offset 736 after 182 countries, so
+  legitimate databases are unaffected.
+- UNVERIFIED: no actual KASAN reproduction was run. The OOB read is
+  inferred from reading the code.
 
-- **Phase 1.** Read the upstream Git object, full message, authorship,
-  and trailers. The message matches the supplied candidate.
-- **Phase 2.** Checked `git show --numstat --patch`, the complete local
-  insertion and release paths, `RB_CLEAR_NODE()`, `RB_EMPTY_NODE()`,
-  `rb_link_node()`, `rb_erase()`, and the child-link update. These
-  establish the membership transition and the corruption mechanism.
-- **Phase 3.** Ran targeted blame, inspected the original and 2014
-  diffs, checked ancestry against v3.18, v3.19-rc1, v3.19, and `HEAD`,
-  and reviewed path-limited function, file, and author histories.
-- **Phase 4.** Ran `b4 dig`, then `-a`, `-w`, and `-m` separately after
-  the tool rejected a combined invocation. Read all four archived
-  messages. Direct web fetches failed, including an HTTP 403 on the raw
-  message. `b4` recovered the thread. The archive search worked after
-  initializing its configuration. Stable-specific searches returned HTTP
-  404 for the candidate terms and results for the control query.
-- **Phase 5.** With no semcode tool available, used `git grep` and
-  direct source inspection across multicast, SA query, MAD, CM,
-  userspace CM, IPoIB, and the sibling CM tree code. Verified callers,
-  callback registration, workqueue context, and the lookup error path.
-- **Phase 6.** Checked the release tag, Makefile, commit and blob IDs,
-  clean applicability, and absence of changes to the checkout’s
-  multicast source. Built the patched object in a temporary directory
-  and confirmed both modified functions in its symbol table.
-- **Phase 7.** Read the InfiniBand `MAINTAINERS` entry and the 20 most
-  recent local RDMA core commits.
-- **Phase 8.** Inspected Kbuild, `.config`, multicast capability checks,
-  CM device permissions, and lookup behavior. Ran the candidate’s
-  `release_group()` body in an isolated test using the tree’s userspace
-  rbtree implementation with locking and lifetime operations stubbed.
-  All four cases passed. No InfiniBand device was exposed for a hardware
-  test.
-- **Phase 9.** Compared the evidence with the local [stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9). Field incidence, independent hardware testing, and
-  consequences beyond multicast-table corruption did not drive the
-  decision.
+The fix closes a real out-of-bounds read in the regulatory-database
+parser, the same class of hole as the valid_rule() fix this tree already
+carries. It is two lines, obviously correct, and applies cleanly.
 
 **YES**
 
- drivers/infiniband/core/multicast.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ net/wireless/reg.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/core/multicast.c b/drivers/infiniband/core/multicast.c
-index bea7df3dd8f32..f549fd928c1c6 100644
---- a/drivers/infiniband/core/multicast.c
-+++ b/drivers/infiniband/core/multicast.c
-@@ -189,7 +189,10 @@ static void release_group(struct mcast_group *group)
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index bd83743fb35d0..903e88297ce25 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -823,13 +823,13 @@ static bool valid_regdb(const u8 *data, unsigned int size)
+ 	country = &hdr->country[0];
+ 	while ((u8 *)(country + 1) <= data + size) {
+ 		if (!country->coll_ptr)
+-			break;
++			return true;
+ 		if (!valid_country(data, size, country))
+ 			return false;
+ 		country++;
+ 	}
  
- 	spin_lock_irqsave(&port->lock, flags);
- 	if (atomic_dec_and_test(&group->refcount)) {
--		rb_erase(&group->node, &port->table);
-+
-+		if (!RB_EMPTY_NODE(&group->node))
-+			rb_erase(&group->node, &port->table);
-+
- 		spin_unlock_irqrestore(&port->lock, flags);
- 		kfree(group);
- 		deref_port(port);
-@@ -533,6 +536,8 @@ static void join_handler(int status, struct ib_sa_mcmember_rec *rec,
- 		group->rec = *rec;
- 		if (mgids_changed) {
- 			rb_erase(&group->node, &group->port->table);
-+
-+			RB_CLEAR_NODE(&group->node);
- 			is_mgid0 = !memcmp(&mgid0, &group->rec.mgid,
- 					   sizeof(mgid0));
- 			mcast_insert(group->port, group, is_mgid0);
+-	return true;
++	return false;
+ }
+ 
+ static void set_wmm_rule(const struct fwdb_header *db,
 -- 
 2.53.0
 
