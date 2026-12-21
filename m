@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838122;
-	b=aZOfSNyrpryem0eHVCyR/YAwRgz0Qvxv6Jx/VIw0tN6q7y1Zn8ncgnko+Cn1j78IkUFN
-	 0SGGPCV0jH/LHP7f1dXViNlgsWSZFbHmmakNdzRt6nJW9HgMMVuHYUOTJqm0pkGRnRJP5
-	 0xivy6Nk4bJsSxZ7gaYJtqqdo5rxUTf5gYi/GR+5uzR5yGkuU5/Y6MOi2Y/a+mYiWQ3w0
-	 sA8LcBClkhZYUrOsxJ0VBw3Ur7J4K+2Mbs1t+DNqbdu5QoKmYMOSVvjhDBs3vrO3cyvHL
-	 4ziLGhOEpudvtxQRDuz/MANZWqBrDHYdObinocv35Cpe9zs5pjrpjdjomd1SYk8U3vg==
+	t=1797838163;
+	b=fc7WnnchoF7jr/L/8A2B3XF+XJruIU8VlPS6wKI/aYX8t6EbOs40wIwW5/9UiPhgtkUX
+	 2mBhTB6NyujzBQX+0h3x+azS2h1HloM+qX0yrCYefGE8a8l5FVuqgQS8UpsaSJI4cuUZF
+	 WYhKryHDS/nk+O89Ga7zWZ5vOF8i+RGjoCNYQ/BJ4eMTTUozprc43RBlbOtS4Kd3Jc2Q9
+	 DpdUWVXHwMWaxrtwyr0CpjpCeymEMw58g6ZEvKhUAu2WIrXs7fUqD3X/B0M+y41MBVWKm
+	 cBEUlz0biaeuPW5x5VJhuDXOjE6wPL/t7WdxjQktgbNDm9gbPRPLTJxqvyRHwy5aj1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838122;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=bNs/BGNn7f9oYZ/osZdeEYR3n2SbCMq/0YsZDibUW+w=;
-	b=GZxxtQkKUu0K+YLgSOQi4mvChMuOZrrLQGf4f1x5KHWxJ6Rqx+mGSvNlGP9xaIpE4Krc
-	 wzsxICu5EdvcaLqb9j5/8NsExMSyKDSL1scAXSYqCCx3DOmm/R8WqWMzKixi1noW57/ff
-	 bgcqxQXmaJfSuOSO2Mr69rERmZXXqRc9k1cfgb2jDSUevMC6LZVM/v5E+oL/70jA5mJKG
-	 fkLR/cLRSW7hLgZou7b6qR4WyJZ6BeG07lLsU8KrMvB5RFs9xChtBytovqD0SAauk77cu
-	 G/9CSJI51Bim9WMIxcN0kmvOw9n6iZl2mdEOMi6Eri1qUWOMx2Hy7jt5BEuzmmBx0+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838163;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=avfy7nx3x2c/FLX+t48ROkiceGTxlk/6QgtdS88/dzU=;
+	b=dr32FBp8uHXx8ADmIfEcrn6Yrck4IB82ewi4dmfIiQaAq2xMwOvLbfxEjyayl7Lv7jLH
+	 W2a214FJzbrJQgGlL313fhrqiuNIriucIdMsa1dgLND5zaA/eXjqGGKgop5RuLUMPgGVz
+	 BQfuSQeXVYcU3l+VOlBv0wL/PsfHHqd+C4NRPPXhPI0Kc7wMLTL7DpVw2Fw0SWtDq8QLF
+	 DKwOXNBbvoFQLdMmJUU/sdAKNy5u91arD4hsUWvqahNghQhopZkyZ13Ny4aXqkDfnvB7s
+	 fdggaqE8aIiTkQDTlmgpm8n3IsFwCHOSQHyVwRJRgjy3Wf/vZ+q9ozn3957H0oWOcxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IDCxiL2x;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBEAE606A31A;
-	Mon, 21 Dec 2026 07:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEAE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DXL5VDd6;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574D0606A31A;
+	Mon, 21 Dec 2026 07:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IDCxiL2x
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 41B041576;
-	Sun, 20 Dec 2026 23:28:38 -0800 (PST)
-Received: from localhost (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3147C3F86F;
-	Sun, 20 Dec 2026 23:28:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797838120; bh=LZxBk5xScssF5m9saANaYWXfHj7yVDoQn03fW0xFeP4=;
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DXL5VDd6
+Received: from killaraus.ideasonboard.com (2001-14ba-7086-3000--a06.rev.dnainternet.fi [IPv6:2001:14ba:7086:3000::a06])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 100F1228;
+	Mon, 21 Dec 2026 08:26:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797837981;
+	bh=bJhUGzBcPzprTDxHN+SU3L/cOZeigvznHgSPLD43L/8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=IDCxiL2xDkBCNPqnWpY3IQMuGlzcupXJtmdu6b9+1vHdGXF8Nnn3Z3GPONB47abWT
-	 FX2ti7raTbVoHDr+z3jvUZqAYLUnZrxcvO6oLv6f/pmoab5nfWR5keZHWp69Y8MQ+V
-	 077kYeEkwZQ9U8hQLQNSLZyWYC+X0WrnEhFYRG6s=
-Date: Mon, 21 Dec 2026 12:58:37 +0530
-From: Linu Cherian <linu.cherian@arm.com>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-Message-ID: <hqh7qesgwv2namqg2lr4gcgvnotzjgy4gjuwqqhrl7stzk4dw2@sjksgie5avpl>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+	b=DXL5VDd6P4DtuN6CafJSnc1Wfm1B2L9XBSyZZjHvX1dHbQwLcwsUxqiV4Jq6oRIgf
+	 GiOCdDFZkibRXx/u6QO2DMg9ou1sUe0Z2EAiBHenF2k6U48jM30DUkbqMCUO4+ToqL
+	 QfJDevlxC0uxg22ZTaEH/uYkSZeFWKazL2/FLKyY=
+Date: Mon, 21 Dec 2026 09:29:12 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sunyun Yang <syyang@lontium.com>
+Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI
+ to HDMI driver
+Message-ID: <20261221072912.GB1281875@killaraus.ideasonboard.com>
+References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
+ <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
+ <179312387051.631593.2688359681409940856.b4-review@b4>
+ <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
+ <179727073298.265576.18304638759878635869.b4-reply@b4>
+ <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
+ <DNO20P0VA1LP.14C4PVJCLAZU7@bootlin.com>
+ <20261218181820.GB1102805@killaraus.ideasonboard.com>
+ <ayjTWLRAvvr/Xyc7@hu-mdsor-hyd.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,52 +83,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayjTWLRAvvr/Xyc7@hu-mdsor-hyd.qualcomm.com>
 
-Hi Ryan,
-
-On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
-> On 15/12/2026 06:56, Linu Cherian wrote:
-> > Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > flushes pending TLB invalidations before installing a CoW folio, but
-> > uses flush_tlb_page. On arm64, that issues an invalidation with
-> > a level 3 TTL hint. This can go wrong if the old entry was at the L2
-> > level (block mapped).
+On Mon, Dec 21, 2026 at 12:50:56PM +0530, Mohit Dsor wrote:
+> On Fri, Dec 18, 2026 at 08:18:20PM +0200, Laurent Pinchart wrote:
+> > On Fri, Dec 18, 2026 at 07:02:09PM +0100, Luca Ceresoli wrote:
+> > > On Fri Dec 18, 2026 at 8:03 AM CET, Mohit Dsor wrote:
+> > > > On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
+> > > >> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
+> > > >> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
+> > > >> > > Hello,
+> > > >> > >
+> > > >> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
+> > > >> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
+> > > >> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
+> > > >> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
+> > > >> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
+> > > >> > > >
+> > > >> > > > The driver supports:
+> > > >> > > > - EDID read and mode filtering via custom MCU command protocol
+> > > >> > > > - HPD detection and interrupt handling
+> > > >> > > > - HDMI audio output via I2S
+> > > >> > > > - Firmware upgrade via sysfs
+> > > >> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
+> > > >> > > >
+> > > >> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
+> > > >> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > > >> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > > >> > > >
+> > > >> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Documentation/ABI/testing/sysfs-lontium-firmware
+> > > >> > > > new file mode 100644
+> > > >> > > > index 000000000000..8700933ba0f0
+> > > >> > > > --- /dev/null
+> > > >> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
+> > > >> > > > @@ -0,0 +1,10 @@
+> > > >> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
+> > > >> > > > +Date:		July 2026
+> > > >> > > > +KernelVersion:	7.3
+> > > >> > >
+> > > >> > > This should be 7.5 now.
+> > > >> > Will be fixed in v19
+> > > >> > >
+> > > >> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > > >> > > > +Description:
+> > > >> > > > +		Read: Returns the current firmware version loaded on the
+> > > >> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
+> > > >> > > > +
+> > > >> > > > +		Write: Triggers a firmware upgrade of the chip using the
+> > > >> > > > +		firmware file loaded via the firmware loader.
+> > > >> > >
+> > > >> > > Other then debugging, what is the use case for triggering a firmware
+> > > >> > > upgrade? It seems to creates lots of complications in the code and exposes
+> > > >> > > and race conditions (see sashiko-reported issues). Maybe starting with a
+> > > >> > > simpler driver which loads only at probe time would help reviewing.
+> > > >> > >
+> > > >> > > In case that was discussed previously: sorry, I didn't find the discussion
+> > > >> > > after a quick look at the (many!) previous iterations, can you point me to
+> > > >> > > the exact thread?
+> > > >> > The LT9611UXD ships with factory-flashed firmware that may contain bugs fixed in later Lontium releases. The sysfs trigger allows platform integrators to upgrade
+> > > >> > firmware post-deployment (e.g. via a distro package shipping a new .bin file).
+> > > >>
+> > > >> Sorry about the delay, but I'm still not sure about the use case.
+> > > >>
+> > > >> Can't the probe function just get the firmware from /lib/firmware as usual
+> > > >> and send it to the device, at probe time, before the device starts being
+> > > >> used?
+> > > >>
+> > > >> The distros do take care of upgrading the linux-firmware packages.
+> > > >>
+> > > >> What am I missing here?
+> > > > The LT9611C MCU has internal flash memory — the firmware is written permanently into the chip's onboard flash, not loaded to
+> > > > RAM at each boot. So request_firmware() here is not the typical "load firmware before device is used" pattern — it's a
+> > > > flash-write operation.
+> > > >
+> > > > At probe, the driver checks the version stored in the chip's flash:
+> > > > - If version == 0 (factory-blank flash), it provisions the chip from the file in /lib/firmware.
+> > > > - If version != 0, the chip is already running firmware and there's no need to reflash — doing so unconditionally would add
+> > > >   significant probe latency and risk disrupting an already-functional chip.
+> > > >
+> > > > The sysfs firmware attribute exists for the upgrade-after-provision case: when a distro ships a newer linux-firmware package
+> > > > with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash via the sysfs attribute. The driver intentionally
+> > > > does not auto-upgrade at probe because comparing file version vs chip version would add I2C reads and complicate error
+> > > > handling, with the upgrade being a disruptive flash-erase/write cycle.
 > > 
-> > Use flush_tlb_page_any_level for this fault path, which defaults to
-> > flush_tlb_page for other architectures and flush_tlb_range for arm64.
-> 
-> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
-> implementation is wrong, or it is incorrectly spec'ed for this job and we must
-> use flush_tlb_range() for all arches.
-> 
-> I was the one who added the optimisation to the arm64 implementation. From the
-> generic docs at Documentation/core-api/cachetlb.rst:
-> 
->   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
-> 
->         This time we need to remove the PAGE_SIZE sized translation from the
->         TLB...
-> 
-> So my interpretation is that we can only use flush_tlb_page() when we know the
-> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
-> there previously because we dropped the PTL before flushing, so we have to use
-> flush_tlb_range().
-> 
-> I vote for changing this to flush_tlb_range(). Alternatively, if others think
-> I've misinterpreted the spec, then we should improve the spec and fix
-> flush_tlb_page() to conform.
+> > Isn't this reinventing the wheel ? There's a firmware upload API,
+> > firmware_upload_register(), that creates sysfs attributes and exposes a
+> > standardized API to upload firmware in permanent storage. Is there a
+> > reason you can't use it ?
+>
+> The firmware_upload_register() API is designed for cases where userspace provides raw firmware bytes through sysfs.
 
-Following the offline discussion, we concluded that
-* flush_tlb_page on arm64 doesn't match the API's expectations 
-* flush_tlb_page documentation should clarify the expectations  
+Why is that a bad idea ? Unless there's a very compeling reason not to,
+following standard interfaces is usually better.
 
-Hence I will drop this patch and send follow up patches for fixing the
-arm64 implementation and clarifying the documenation. 
+> This
+>   driver takes a different approach: firmware lives in the standard linux-firmware package and is loaded via
+>   request_firmware(), the same mechanism used for every other kernel-managed firmware. The sysfs attribute here is a simple
+>   trigger to re-run the same load-and-flash logic as probe time, without requiring any userspace tooling beyond having the
+>   linux-firmware package installed.
+> 
+> > > I see, thanks for the clarification. I'm not sure I have read it in the
+> > > commit message, ,so maybe it's worth a mention.
+> > > 
+> > > I took note of your v20 to review it.
 
-Thanks,
-Linu Cherian.
+-- 
+Regards,
 
- 
+Laurent Pinchart
