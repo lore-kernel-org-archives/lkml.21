@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829945;
-	b=PBNpzzu/TM/P85k0AzBWXGCTyaZJHE3qVLydLwdbwg+sPY3vTbBv/UMMWFJe+//skVSW
-	 RJ0Ej01Mv01to5h/WvB+EOtRL3QWLKfNRXVHBjTCL7j21eFYJiVwaSEep2r1iyO2ynelZ
-	 ijndAhb8Fsbolnljg8o9PAi9F8fj5hMGhVu+Zps3E6FTwpqQb9V1LxKPKOGWy/GRsGQ0K
-	 rwnPpJZp2Fx4Q9y6cMQ0kJu+cyZKRaL0EOY36XTFb6AIcbov2ZIpxnWnAleN2b7UAdctw
-	 jAXgmwUgdJErHRG5FEZQ2wX/REEtaBvRLTxyMbOYyBcIdkO6LyzPNm+u6ej0OD7TpNQ==
+	t=1797829965;
+	b=qUg6ebTP2vLUwoTKjUnsK/NX+an5Tcr51StvOqy/+B8sMjuI/oineunFlghAPCiWYunC
+	 x0dOB2+SvPgohuiwQgEmVV1txJhAdY2hxbj9outUX5AClLg2mSRXTduEFgQlCGvVeXcKX
+	 M94FRSqdvJP0q8KySC+L4cD5bbWbgnCxr8myKmpu+zAP/CEk5vy5WFjv0B/kCfweH4FlI
+	 bri6OPdRox0WbnSyu+A0fzg8oiQxdo/zk1R1YsG3mq96cDvIDFz52DRKb+8bhHE82rNcw
+	 BKZ+WsqZ0Zn6V3XvBCbe+wIojb42lc/C16KNmyIMHmDTqWpirYNWMi5rijL1obF55Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829945;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=mmbu+AZQqlzBjVm3/uPHAlFR9xl+XySRjMD4wUu+0G0=;
-	b=llArQbD05o88r16o2wGaNGHUNns7C1GqicmVHIbPvczPWlV+uYFIbwD+iYeo9tazW1BV
-	 8siYLZEQuPzJaZo44Du9DXOq/kURZGRK2ReFFbdBhmFDhkdfAXmhmg+6Ag82ie7cEHROH
-	 Ult6l38tAEv47DSJtFdohXMJ1cfSqlr/A597hFcWACZAMkhhDiYtxQ0yxQX61J+tPxxkS
-	 VjI0L1r59HwLPs/qN8tnNb2x2HBvfzcK7gccuqzX+QoLfik5Uv61n2R1KbMWD+m/hLiWY
-	 meaUy+srosax/puOt4OUxPKKeLoe64rs0cdlPhHAu/LLJrXrZ7o1rkghmG+uZSkRU4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829965;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=WZHNrDFmeFV9+kMoFdADcYwvEAHRZD62SledOsvTAao=;
+	b=LBQGy9yZAk31MfMV4bsyY4ze6iK3CpBeTKQEkwKDS/cdfRH8oI5ZxZurR+PzbeFfF+Mf
+	 7b6Gj+tOpeno7G6zVPQwgvqZjNlV2DY5P0i/BhBiPtNZGgRzmOrOmoHIoAokw8f2Xi0TJ
+	 gukQ2PR+epvVOF3R5zWSn7WgKo5rUnldkXatgMH9TBRUdJ81+zjI+jNnLNy81q+rWehwh
+	 XpPMOlzqGB6uKBozUgHkOkJ0FbXi81VpaniRBw0pWWpdugnnSpptR7suDLoGSphiLC3k8
+	 wsEg7h4DkdE1c0JzpSI4Hvn0Qpb0yIfs38k8oEKGzYss/K+ftfaZGj6j2Q/KHykUVMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=YjlkXSCu;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E9D606A33B;
-	Mon, 21 Dec 2026 05:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E9D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=YjlkXSCu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797829936; bh=mmbu+AZQqlzBjVm3/uPHAlFR9xl+XySRjMD4wUu+0G0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YjlkXSCu5ZMjC1IUG5fWTwrX+eMnO36bATHBuxmTQqHqwc/3O2rfrP6rgltSr6ZgN
-	 dIUJisT85fiM2Cl7HDmRlOkCeE5VpKmH3SQt6XQYA8N9hfcm/0mABekEPjd6aP9nw0
-	 96aNRMXGRet9BDovCuSosKhPhVU3ko9RDxbc0+H8=
-Received: from [192.168.123.32] ([122.191.224.171])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 30D3CE9D; Mon, 21 Dec 2026 13:12:13 +0800
-X-QQ-mid: xmsmtpt1797829933tjfwaq916
-Message-ID: <tencent_1E02E7525900420AB58948074456FC44B309@qq.com>
-X-QQ-XMAILINFO: OQuKHW73zh5ZSZRaDVr77EdNn7dn2p81guzbk3S0zL/HFfHYOfDIwhFJOZruzU
-	 jSIQAFk5ifPXTyVOf6hntj4JJiSmI0GPDK4Een3CnyIgtYeOg/jCinahK+IQpQ2SmXZp1aQCwmj2
-	 xN8qduA2JDKMjFLJuX+nk+rTtXW9uhlwA/jmUphfEB3qpoNucbIMKTt6Pn7edcT8OsFTgX6JnMTW
-	 oPEusk2phPalLbGkVPf5Vr8M7Ng31E/eOb2DU6JBWZGTf3MZ5smb8P/H3WQBhr6JrOqod3vQTmyW
-	 6wpwXJ6O+nUNh9q2Hq9jhfHtkP40cTqGnToQ6/F/UIkSL0QDGSeO4Kj2It4xAEsdW1WIP+h2X8av
-	 wPLOKFgEO3xWhyOBW203wDZZZgIEeKeolX0PUinUf0LlRx9nmHyuYJoVD8Sg1tdDYzGKT8L/iMVS
-	 DISNoiZGIUXsaINdTHlArSglL4hnvjBRy1d24KqZN6UovPiVF3MgRimSDgFpDin/LuKDnRdCxS0L
-	 +kdwdtBhogw25rCbizBPmiF3TY64Fs0ejypnEkod2qBBiBz4DkGhqLaDpwL276davKLp3YuJ/mHX
-	 lHtCSHKNmVmTeVKIFyhJMQ2wwJf5bkzmUGcC7piPEdenVhvhIiYftZ/SKWYpTo7O6Mo0d9yCxKuI
-	 +SeKX+i5lYn8JofLvEhQ9IuMWVLHliT/E8hOagfbYEKTfbPur0fvu1OuZ7wgcvSKfgGpyaAb8VC0
-	 89i/WDi7wgqe/k8nmWyf+F2GG2sk+7qxdbenYkjCzu1yci1k5WyC21LjmdwiTcCA03vzmA9odXji
-	 UrPoDzhgCKfGC3ogPBo+pVJTT0zipiEspHpUeCORhtVJHPrOC147is+WmNLIg6zTu7b3HKoMlf8m
-	 Ub5ACMGXM7wLUvQES6Axla0smnKXqWs0/bahA2vZuuTDz0XTTpKVtK4izNV/X9A6FbT3QKf+Z2Lz
-	 h/clh1cn+6P0JeDSCybM9yTSmo9FqmQMS8H1yI/8o6Lt1rjzDG8vpfBlMcZN0DuryFims8orLVA+
-	 HlxH7MAAwfg7Sd0eN3V5xWtnlxS6BvUJGooO/ipwddHXTxVhiD6dFHS49EZnULdttuD2ho21gzgu
-	 G+OpIdbodRs26WZCY=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: NanamiKite <nanami@yosoro.hk>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siratul Islam <siratul.islam@linux.dev>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
-Date: Mon, 21 Dec 2026 13:12:05 +0800
-X-OQ-MSGID: <179782992534.59538.15508066079222482220@yosoro.hk>
-In-Reply-To: <20261220180637.5c59e2cf@jic23-hlaptop>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
- <20261220180637.5c59e2cf@jic23-hlaptop>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE9F606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE9F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S16;
+	Mon, 21 Dec 2026 13:12:42 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] irqchip/bcm2836: use wmb() instead of smp_wmb() before
+ writel_relaxed() IPI send
+Date: Mon, 21 Dec 2026 05:12:06 -0000
+Message-ID: <179782992659.3852368.15714944206299442250@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,47 +51,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S16
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4xCF4rZrWDWFW5Kr17KFg_yoW8GrykpF
+	48ArW2vr48tw1DJw1fAa18Zay3K3Z5K3y3K3yxt342qrZ8JrWkCFs7CFZ3Xr1kGw47Cw13
+	CF4rZrykW3WDArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52
+	x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
+	AwAv7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
+	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
+	1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY
+	6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
+	IE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU5-vKUUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Hi Jonathan,
+Replace `smp_wmb()` with `wmb()` before `writel_relaxed()` in `bcm2836_arm_irqchip_ipi_send_mask()` (`drivers/irqchip/irq-bcm2836.c`).
 
-On Sun, 20 Dec 2026 18:06:37 +0000, Jonathan Cameron wrote:
-> > +	regmap_write(map, QMI8658C_REG_CTRL7, 0);
-> > +	regmap_write(map, QMI8658C_REG_CTRL1, QMI8658C_CTRL1_SENSOR_DISABLE);
->
-> See below. I suspect these want to be split.
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `drivers/irqchip/irq-bcm2836.c:191`
 
-Will split in v4, see below.
+```c
+	void __iomem *mailbox0_base = intc.base + LOCAL_MAILBOX0_SET0;
 
-> > +	/* Enable auto-increment and clear default big-endian bit */
-> > +	ret =3D regmap_write(map, QMI8658C_REG_CTRL1, QMI8658C_CTRL1_ADDR_AI);
-> > +	if (ret)
-> > +		return dev_err_probe(dev, ret, "Failed to configure CTRL1\n");
-> > +
->
-> I think this also clears QMI8658C_CTRL1_SENSOR_DISABLE
->
-> Which means that any failures after this point won't set that and will leave
-> the device powered up?  If that's the case the ideal is probably to split
-> the devm_add_action_or_reset() call into two parts and call the one here th=
-at
-> deals with this and the other one at the end of the function rather than the
-> current unified call after this function is done.
+	/*
+	 * Ensure that stores to normal memory are visible to the
+	 * other CPUs before issuing the IPI.
+	 */
+	smp_wmb();
 
-Good catch. It is in fact cleared earlier, by the
-regmap_update_bits_check() ahead of the soft reset, and the reset
-itself restores the powered default too. So for v4 I'll split
-qmi8658c_power_down() into two devm actions:
+	for_each_cpu(cpu, mask)
+		writel_relaxed(BIT(d->hwirq), mailbox0_base + 16 * cpu);
+}
 
-- the one that sets CTRL1.SensorDisable is registered right after
-  clearing it (and waiting t0 when waking from Power-Down), so failures
-  in the soft reset or the CTRL1..CTRL7 writes also return the chip to
-  Power-Down;
-- the one that clears CTRL7 is registered right after enabling the
-  sensors at the end of qmi8658c_chip_init().
+static struct irq_chip bcm2836_arm_irqchip_ipi = {
+```
 
-The teardown order on release is still CTRL7 first, then CTRL1, and the
-unified devm_add_action_or_reset() in probe() goes away.
+Analysis:
+RAM-to-MMIO barrier defect in `drivers/irqchip/irq-bcm2836.c:191` (`smp_wmb()` before `writel_relaxed()`).
 
-Thanks,
-NanamiKite
+Verification:
+Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
+
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/drivers/irqchip/irq-bcm2836.c b/drivers/irqchip/irq-bcm2836.c
+--- a/drivers/irqchip/irq-bcm2836.c
++++ b/drivers/irqchip/irq-bcm2836.c
+@@ -188,7 +188,7 @@
+ 	 * Ensure that stores to normal memory are visible to the
+ 	 * other CPUs before issuing the IPI.
+ 	 */
+-	smp_wmb();
++	wmb();
+ 
+ 	for_each_cpu(cpu, mask)
+ 		writel_relaxed(BIT(d->hwirq), mailbox0_base + 16 * cpu);
 
