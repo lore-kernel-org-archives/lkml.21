@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873732;
-	b=1ur0i9ZHyVOXX/0WsVtVrnv0t+Eo+U/X9S3q6okRhlXDZ1r7/69Y/Q95ya8SgxEC20sX
-	 gGPaoMo3j2ohy8YK7KrcRLG+Y3C+kR4IINBV264x/euOPxAkeCkR1bxi5wWEUU5meCfWS
-	 M2D8h7D+BizYASDW20YLlaY57ayQ+yW3kpCv84JUKTH5kz5B4q7ywpIjRKFXgJ7eDDZky
-	 c322V4vGA6n7OGFSlGTMrvBhuwpluhOUKeHke8IsCrlsQWumtxXy8jY6VLtknoUhYeR6O
-	 1Fpy/cFQS1E3gxGl0i+1z6Au6g/AzLpBLek9aFYjH+VHdjsTVkW26hkT1zDpHlpT5aA==
+	t=1797873729;
+	b=VZRvH2vul1A0cQvX7i0jiuG3PlspqS3wfQtwQtjOuQtu/CIrw4ecWavBYY9fWrz/Z7YA
+	 TIfm9ZtPFjclWaWiEPXdGQiw+rZtmPKAYEvLcQNmA+FOoS+bKBMQckmeHWWrrTa+Wlng5
+	 +/TBI22zRGrnXGGXW2/L6h6bxkrbBthA9bvG2HirYwxuaUJeyeNbntN5/MUTXhi7dZqmK
+	 1V4naTIp9t5oljSHzfGitI95K6neHsf62TEJf+4nJ6y5uwO+R/9ubxU0Y/DQxvE8Irsck
+	 fOuAfN1jNA2VdIaSjbH/6pJnjl+ybVe3vNL2sJkHb7AlWtkitvyYW4GsMSdy8nZQ96Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873729;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ui8nRM7YfKF6LqW874zgm4UY5SPhQlXIVK7GBfS8hZE=;
-	b=mxrfhi0Ey9pa5A0NzX5bt9BBulzuPgrK2UeJ595QFo0OzXgSGrdJ+1bI7pKnM9f3sJIu
-	 x1Qh7G9PvEN0b+FjRGdLcJUwCCuOpTIaBi9OdYCu9Thb4vfoe74WEJRvIyHb9eGhatA66
-	 V0KjsuAV6kUJbKo/VaC9nDnFT3uyUHr4Yt9zXX9Ax8uo5UChwgTzxkkQvGmvdJshSzHb/
-	 CsUk6RNiu+N+LRTxPUCwKFA51FU+IogUzyHz18OTsXVkIkHqDHPRGGyrThWATtxJYN7mD
-	 e26ps4xydHjgtxpx0TK1VoTLIOQ8gBU1DjLAMqnqlFo4eMetddb4bz4uGUCIdmr895Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
+	b=kzl2MgBQNchCtFpkDd1UXW4WzUU5sOvgimNcjOIZM6D8oGwVtZTrq1Xs9J4LWxFOMQmq
+	 fDudiEo21KSll7G5xhkZeTKqK53mdE5m6dU6qyFujSMTmeMK7DE2YoO/5ZusuFSwKhLk/
+	 PLGCYmlFMa58h3axJEtV9P5lYz219L97UHfZufAyKNCdnAkqQwR/96DbOXWxbFWX3cFu9
+	 6KHpowAUXWaUb6+9FaarV+vpjNltun05odKhxJWulesY7qrKnkR0gJcAGu4w+wRW+6cff
+	 wX80XjlSOuXcLLUN/srn58MQUsc3UfG0C2x/tpvo8tgNMTtQrhqWsF3SNSscoK1Vnng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPTR7YId;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962E9606F9C1;
-	Mon, 21 Dec 2026 17:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D8760AE6C2;
+	Mon, 21 Dec 2026 17:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPTR7YId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1201F00AC4;
-	Mon, 21 Dec 2026 17:22:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D911D1F00AC4;
+	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873732;
-	bh=Ui8nRM7YfKF6LqW874zgm4UY5SPhQlXIVK7GBfS8hZE=;
+	s=k20260515; t=1797873728;
+	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DPTR7YId09KeVZG7YKI9bpi3M4NqiMkpCBViYfPQ+okWx3P+zHWabmsdNN24NUEnI
-	 Wqna1d5FBopxF8QnrBNHK9jpI2VJu/d8nBjSJmhIKv7+wsELpDUqbqFXYMqePb/Kqo
-	 Ez0EYgwIz1Mwx8MCR5mmmiEoB1rkasoylxMTd7E8Uk3oKnfIJc0x6sKXFU+jSN1GYq
-	 XgwvYDiY+3bIvMHySZdOZc8Ut93yysguvvdhtCqDBbHDAB3My/ojbTjjwDTiUseuRI
-	 tOoh4a6BBnHIu1Luc191wKcdtTA59wBrVK/2Lp8/WcGmQJRTo95leWZ1V4VpWYtZmg
-	 rU2wbb3TWjPIQ==
+	b=mA1ZTQBYa8L5z2jcESCJb9XX8uS2sP1AjMDP2f72g6NEpk78/PEZLLtCXjhTms24u
+	 gFYJQY8Zx8Ejp6rGChbu8eU979GmK0D84At+IietvlXvA0Lf++UOuxcR18o2cmGFog
+	 T1IhwuX1x9GINXghfIQoDZEMlodMuFtfSnYJhn6m7EFdkxnaZmA0P0UCjqEyaCsovs
+	 dmK8D6Y0gN+/QYq9vmydEohFpJoICJOrRU+XyHuVGAx1OeEpkFvkt3ouXOrK4v6Uwp
+	 CnmCYXs5UvSnjuvI7BRlChOI+RedMu0Rc+fuqrmXpcC7QJ66NvQ5ERiDZB4ts76BEn
+	 3U8l+WkrseYTA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Disha Goel <disgoel@linux.ibm.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/filesystems/openat2: fix O_LARGEFILE definitions for non-arm64 architectures
-Date: Mon, 21 Dec 2026 11:53:27 -0500
-Message-ID: <20261221171316.1184659-292-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] power: supply: restore hwmon if extension update fails
+Date: Mon, 21 Dec 2026 11:53:25 -0500
+Message-ID: <20261221171316.1184659-290-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,326 +64,332 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Disha Goel <disgoel@linux.ibm.com>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit caddcdb829b212595114ce21d2bc48edcb90a260 ]
+[ Upstream commit c996fa11ce8616aa3e8f5ebc34aa31a73dafac60 ]
 
-The openat2_test.c code previously hardcoded O_LARGEFILE to 0x8000 on
-all architectures other than arm64 (aarch64).
+power_supply_update_sysfs_and_hwmon() removes the existing hwmon group
+before recreating it. If recreation fails, register_extension() rolled
+back the extension but left hwmon absent.
 
-However, on several architectures this value is different. For example,
-on PowerPC (including ppc64le), O_LARGEFILE is defined as 0x10000,
-whereas 0x8000 is actually O_NOFOLLOW.
+After tearing down the failed extension, best-effort recreate hwmon so
+the supply keeps its previous monitoring attributes when possible.
 
-This mismatch caused the flag_validation test case to pass
-O_PATH | O_NOFOLLOW instead of O_PATH | O_LARGEFILE. Since
-O_PATH | O_NOFOLLOW is a valid and compatible flag combination, the
-kernel successfully opened the file instead of failing with -EINVAL,
-causing a false test failure on PowerPC.
-
-Fix this by introducing proper architecture-specific definitions for
-O_LARGEFILE matching their respective UAPI asm/fcntl.h values.
-
-Signed-off-by: Disha Goel <disgoel@linux.ibm.com>
-Link: https://patch.msgid.link/20260917095707.16986-1-disgoel@linux.ibm.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Link: https://patch.msgid.link/20260831155339.181487-3-ivanrwcm25@gmail.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `caddcdb829b2` to the checked-out v7.3.6 tree.** I ran the
-original and patched `openat2.flag_validation` binaries as UID 65534 in
-the same ppc64le guest running Debian’s 7.3.6 kernel. The original
-expected `-EINVAL` (`-22`) and received file descriptor `3`, failing the
-test. The patched binary passed with no skips. The change applies
-cleanly and touches only the selftest.
+Backport `c996fa11ce861` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). A failed extension registration can remove a working
+battery’s entire hwmon interface, including voltage readings the battery
+provided before the extension was attempted. The patch restores those
+readings when a retry succeeds and preserves the original registration
+error. It applies cleanly, and the patched code compiled against this
+checkout. [Registration and rollback](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1556) · [ACPI battery
+voltage property](/home/sasha/linux-cve/drivers/acpi/battery.c:350) ·
+[hwmon voltage mapping](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_hwmon.c:31)
 
-The patch has a coverage gap worth recording. PA-RISC GCC defines
-`__hppa__`, so it misses the new `__parisc__` branch. ARM32 and m68k
-also retain an incorrect fallback. All three mismatches predate the
-candidate.
+### Phase 1 — Commit message
 
-## Phase 1 — Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `power: supply:`. Action `restore`. The intent is to
+recover the supply’s previous hwmon attributes after extension
+registration fails. |
+| 1.2 | The complete trailer list is `Signed-off-by: Iván Ezequiel
+Rodriguez <ivanrwcm25@gmail.com>`, the `Link:` below, and `Signed-off-
+by: Sebastian Reichel <sebastian.reichel@collabora.com>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
+trailers. [Patch submission](https://patch.msgid.link/20260831155339.181
+487-3-ivanrwcm25@gmail.com) |
+| 1.3 | The author identifies a specific failure sequence. The update
+removes hwmon, recreation fails, and registration rolls back only the
+extension. The commit supplies no crash trace, affected-version range,
+or field reproducer. |
+| 1.4 | This is an explicit error-recovery fix. The user-visible symptom
+is the disappearance of monitoring attributes that worked before the
+failed operation. |
 
-- **1.1 Record:** Subsystem `selftests/filesystems/openat2`. Action
-  `fix`. The stated intent is to supply the kernel ABI value of
-  `O_LARGEFILE` to the existing flag-validation test.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Disha Goel
-  <disgoel@linux.ibm.com>`, `Link: https://patch.msgid.link/202609170957
-  07.16986-1-disgoel@linux.ibm.com`, and `Signed-off-by: Christian
-  Brauner (Amutable) <brauner@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-  trailers. [Original submission](https://patch.msgid.link/2026091709570
-  7.16986-1-disgoel@linux.ibm.com)
-- **1.3 Record:** On PowerPC, `0x8000` means `O_NOFOLLOW`. The test
-  therefore asks the kernel to perform a valid `O_PATH | O_NOFOLLOW`
-  open while expecting `-EINVAL`. The author reports a false failure on
-  PowerPC, including ppc64le. The message gives no affected release or
-  crash trace. [PowerPC flag definitions](/home/sasha/linux-
-  cve/arch/powerpc/include/uapi/asm/fcntl.h:5)
-- **1.4 Record:** This is an explicit correctness fix. The diff also
-  corrects the bit the test masks when comparing successful `F_GETFL`
-  results, a second use the message does not mention. [Flag
-  comparison](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:281)
+### Phase 2 — Diff and correctness
 
-## Phase 2 — Diff
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/power/supply/power_supply_core.c`,
+**+10/−0**. One hunk changes `power_supply_register_extension()`. |
+| 2.2 | Previously, `sysfs_hwmon_failed` removed the extension link and
+fell through to unlink, free, and return. The new branch removes the
+link, unlinks and frees the registration, calls
+`power_supply_add_hwmon_sysfs()` once, warns if that fails, and returns
+the original `ret`. An earlier failure to create the extension link
+still takes the original cleanup path. |
+| 2.3 | The bug is incomplete rollback. The update helper removes hwmon
+before its only error-returning operation, the rebuild. The deferred
+power-supply sysfs update does not recreate the separate hwmon device.
+[Update helper](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1556) · [Deferred
+work](/home/sasha/linux-cve/drivers/power/supply/power_supply_core.c:78)
+|
+| 2.4 | The ordering is correct. Registration holds `extensions_sem` for
+writing. After unlinking the attempted extension, the rebuild discovers
+properties from the base supply, battery info, and remaining extensions.
+The hwmon helper releases partial allocations on error. The added work
+is bounded to one retry on this failure path. [Property
+lookup](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1373) · [hwmon rebuild and
+cleanup](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_hwmon.c:372) |
 
-- **2.1 Record:** One file,
-  `tools/testing/selftests/filesystems/openat2/openat2_test.c`, with 9
-  insertions and 1 deletion in one preprocessor hunk. No function body
-  changes.
-- **2.2 Record:** Previously only AArch64 received `0x20000`. The
-  candidate extends that branch to Alpha and adds branches for PowerPC
-  (`0x10000`), SPARC (`0x40000`), MIPS (`0x2000`), and PA-RISC
-  (`0x800`). The fallback remains `0x8000`. These definitions feed both
-  the negative test input and the successful-open flag comparison.
-- **2.3 Record:** The bug is an architecture-specific ABI constant
-  error. The local VFS permits `O_NOFOLLOW` alongside `O_PATH` and
-  rejects `O_LARGEFILE` alongside `O_PATH`. Selecting the correct bit
-  makes the negative case test the intended rule. [Allowed
-  flags](/home/sasha/linux-cve/fs/open.c:1184) · [Rejection
-  check](/home/sasha/linux-cve/fs/open.c:1278)
-- **2.4 Record:** The five newly specified numeric values match their
-  local UAPI headers. Compiler checks confirmed the intended selection
-  on PowerPC, Alpha, SPARC, and MIPS. PA-RISC GCC still selects
-  `0x8000`. ARM32 and m68k also select `0x8000` although their headers
-  specify `0x20000`. The stale `XXX` comment remains. These limitations
-  do not undo the verified PowerPC correction.
+### Phase 3 — Git history
 
-## Phase 3 — Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the introducing diff identify `6037802bbae8` (`power:
+supply: core: implement extension API`). It introduced both remove-
+before-rebuild and the incomplete rollback. Ancestry checks place its
+first mainline release in v6.14 and confirm it is an ancestor of this
+checkout. |
+| 3.2 | There is no `Fixes:` target. I inspected the blame-identified
+commit directly. Later commits `288a2cabcf6b` and `21096800c5ac` added
+extension discovery and adjusted sysfs handling. The local rollback
+still lacks the hwmon retry. |
+| 3.3 | Recent changes to this file include callback lifetime protection
+(`5b4bd13e0552`) and supply discovery (`8d9c49185c1f`). The preceding
+series patch, `2648e3d4ca08`, changes an OCV-table allocation error in
+another function. |
+| 3.4 | The author search found this patch and the OCV fix in the
+upstream candidate’s history. `MAINTAINERS` identifies signer Sebastian
+Reichel as the power-supply maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:21775) |
+| 3.5 | All required helpers, labels, and locking exist in v7.3.6. The
+candidate applied and compiled independently of the other series
+patches. |
 
-- **3.1 Record:** `git blame` attributes both the `0x8000` fallback and
-  the negative test case to `b28a10aedcd4d`, “selftests: add openat2(2)
-  selftests.” Ancestry checks place it after v5.5 and in v5.6-rc1,
-  establishing v5.6 as its first mainline release. It is an ancestor of
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The blame-
-  identified origin and its local ancestry were verified independently.
-- **3.3 Record:** `d538ddb97e066` corrected AArch64 in 2021. Later
-  changes moved the test (`fe087927046cd`), migrated it to the harness
-  (`215be76e025d1`), and added `OPENAT2_REGULAR` coverage
-  (`6045a75399b45`). The PowerPC fallback survived each change.
-- **3.4 Record:** Disha Goel has other filesystem selftest
-  contributions, including `f8f42dbbb9c60` and `5550456dad376`. The same
-  submission included `26915b4664906`, a separate mount-namespace test
-  fix. `MAINTAINERS` identifies Christian Brauner as a VFS maintainer
-  and Shuah Khan as the selftest framework maintainer. [VFS
-  entry](/home/sasha/linux-cve/MAINTAINERS:10061) · [Selftest
-  entry](/home/sasha/linux-cve/MAINTAINERS:14225)
-- **3.5 Record:** No prerequisite was identified. The candidate edits
-  existing definitions, its parent’s file is byte-identical to the local
-  file, and its companion edits `resolve_test.c`.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4 — Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 2/5**. Its
+revision search found only v1. Reichel’s reply confirms upstream
+acceptance. The retrieved thread contains no objection or stable
+nomination for patch 2. [Original patch](https://patch.msgid.link/202608
+31155339.181487-3-ivanrwcm25@gmail.com) · [Maintainer reply](https://pat
+ch.msgid.link/179113599816.190565.6789295553108719903.b4-ty@b4) |
+| 4.2 | `b4 dig -w` identified Reichel, Rafael J. Wysocki, `linux-pm`,
+`linux-kernel`, and the author as recipients. Reichel’s maintainer
+action is documented. The thread supplies no separate `Reviewed-by:`
+endorsement. |
+| 4.3 | The commit link leads to the patch submission. The bug-text
+search found the series thread. I could not verify an independent
+incident report or an affected-user count. |
+| 4.4 | The cover letter reports a successful `power_supply_core.o`
+build with `CONFIG_POWER_SUPPLY=y` and a clean checkpatch run. The
+companion patches concern the OCV errno, documentation, and whitespace.
+The review comment on patch 4 concerns its ABI documentation. [Series
+cover letter](https://patch.msgid.link/20260831155339.181487-1-
+ivanrwcm25@gmail.com) |
+| 4.5 | Stable-archive searches by subject and helper name produced no
+matching discussion through the lore client. Direct web access to the
+archive failed. An exhaustive stable-discussion history is unverified. |
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
-  dig -a` found one revision, v1, patch 1/2. Brauner reported applying
-  the series to his VFS tree. The retrieved thread contains no
-  objection, requested revision, or stable nomination for patch 1. [Subm
-  ission](https://patch.msgid.link/20260917095707.16986-1-
-  disgoel@linux.ibm.com) · [Maintainer
-  reply](https://lore.kernel.org/all/20260925-entwurf-zierde-
-  ohrfeigen-551cda0dfa2b@brauner/)
-- **4.2 Record:** `b4 dig -w` listed Disha Goel, Shuah Khan, Aleksa
-  Sarai, Christian Brauner, `linux-kselftest`, and `linux-kernel`. The
-  independent testing reply explicitly covers only patch 2. [Testing rep
-  ly](https://lore.kernel.org/all/20260924063947.1824408-1-
-  andy23320@yahoo.com/)
-- **4.3 Record:** The linked submission is the author’s PowerPC failure
-  report. The targeted archive search found the same four-message
-  thread. A separate reporter and affected-user count remain unverified.
-- **4.4 Record:** Patch 2 makes `/tmp` a mountpoint for `resolve_test`.
-  The PowerPC before-and-after test passed with patch 1 alone.
-  [Companion patch](https://lore.kernel.org/all/20260917095707.16986-2-
-  disgoel@linux.ibm.com/)
-- **4.5 Record:** Date- and subject-limited stable-list searches found
-  no matching discussion. A broader keyword query returned nonspecific
-  results. I found no stable-specific technical objection or
-  endorsement.
+### Phase 5 — Call paths and reachability
 
-## Phase 5 — Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified function is
+`power_supply_register_extension()`. |
+| 5.2 | Direct callers are the battery-add callbacks in ChromeOS charge
+control, AYANEO EC, Dell WMI DDV, Lenovo IdeaPad, Lenovo WMI Other, OXP
+EC, Samsung Galaxy Book, Samsung Laptop, and Uniwill ACPI, plus
+`test_power_configure_battery_extension()`. Uniwill has two registration
+call sites. |
+| 5.3 | Registration validates properties, allocates and links the
+extension, adds its sysfs link, then updates hwmon. The rebuild
+allocates managed resources, gathers supported properties, and calls
+`devm_hwmon_device_register_with_info()`. Releasing the old group
+unregisters the old hwmon device. [Registration](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1570) · [Managed hwmon
+release](/home/sasha/linux-cve/drivers/hwmon/hwmon.c:1149) |
+| 5.4 | A concrete hardware path is ACPI battery registration →
+`battery_hook_add_battery()` → `ideapad_battery_add()` → extension
+registration. ACPI battery descriptors advertise `VOLTAGE_NOW`, which
+hwmon exposes as a voltage input. The test driver also reaches
+registration at initialization and through its owner-writable `0644`
+module parameter. I found no direct unprivileged registration trigger.
+[ACPI registration](/home/sasha/linux-cve/drivers/acpi/battery.c:949) ·
+[IdeaPad callback](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2152) · [Test
+parameter](/home/sasha/linux-cve/drivers/power/supply/test_power.c:755)
+|
+| 5.5 | The sibling unregister path also refreshes hwmon and ignores its
+return value. This patch addresses failed **registration**, where the
+previous extension set can be reconstructed exactly. [Unregister
+path](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1618) |
 
-- **5.1 Record:** No function is added or edited. The affected consumer
-  is `TEST_F(openat2, flag_validation)`. [Test body](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:161)
-- **5.2 Record:** The kselftest harness registers the fixture test and
-  invokes it from the test executable. The selftests Makefile lists
-  `filesystems/openat2` as a target. [Harness](/home/sasha/linux-
-  cve/tools/testing/selftests/kselftest_harness.h:406) ·
-  [Target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:41)
-- **5.3 Record:** The test calls `sys_openat2()`, which calls
-  `raw_openat2()` and converts a syscall failure to negative `errno`.
-  The successful-open path calls `fcntl(F_GETFL)` and compares returned
-  flags. [Syscall wrapper](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/helpers.h:33) · [Flag
-  readback](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:264)
-- **5.4 Record:** The relevant path is the userspace fixture →
-  `openat2(2)` → `do_sys_openat2()` → `build_open_flags()`. The guest
-  run confirmed reachability without privilege. [Syscall
-  entry](/home/sasha/linux-cve/fs/open.c:1443) · [Validation
-  call](/home/sasha/linux-cve/fs/open.c:1409)
-- **5.5 Record:** A search of `tools/testing/selftests` found this file
-  as the only local selftest defining `O_LARGEFILE`. The same test table
-  already has a positive `O_PATH | O_NOFOLLOW` case, so the old PowerPC
-  negative case duplicates that input with the opposite expectation.
-  [Adjacent cases](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:170)
+### Phase 6 — Local applicability
 
-## Phase 6 — Local applicability
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
+Makefile. The checkout contains both the destructive refresh and the
+rollback that returns with hwmon absent. [Local failure
+path](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1603) |
+| 6.2 | `git apply --check --verbose` succeeded at a 13-line offset. The
+original hunk also applied to a temporary copy with zero fuzz. Kbuild
+compiled the patched core and hwmon objects against this checkout with
+`CONFIG_POWER_SUPPLY_HWMON=y`. |
+| 6.3 | Path-limited history and direct source inspection found no
+equivalent restoration. The local deferred worker updates the power-
+supply device’s attribute groups, so it does not repair the missing
+hwmon child. |
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The checkout contains both the incorrect fallback and
-  the affected assertion. [Local definition](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:25) ·
-  [Negative case](/home/sasha/linux-
-  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:188)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The local
-  file and upstream preimage both have blob ID
-  `6f5afbe2d8d3101e2e4ede33e9c09ba4a64759d0`. No backport adjustment is
-  needed.
-- **6.3 Record:** Local path history and the current source confirm that
-  the earlier AArch64 correction is present. The PowerPC definition
-  still falls through to `0x8000`.
+### Phase 7 — Subsystem context
 
-## Phase 7 — Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — the change is in the shared power-supply class
+used by multiple hardware drivers. Exposure requires extension
+registration and enabled power-supply hwmon support.
+[Kconfig](/home/sasha/linux-cve/drivers/power/supply/Kconfig:18) |
+| 7.2 | The subsystem is actively maintained. Its latest 20 non-merge
+commits in this checkout include charger error handling, battery
+reporting, and power-supply driver fixes. The specific rollback predates
+that recent activity, as established by blame. |
 
-- **7.1 Record:** **IMPORTANT** for filesystem regression testing. The
-  changed file is a userspace test of VFS syscall behavior. The patch
-  changes no production kernel object or interface.
-- **7.2 Record:** The last 20 local commits under
-  `tools/testing/selftests/filesystems` show active maintenance,
-  including overlayfs expectation fixes and mount-namespace tests. Blame
-  establishes that this particular bug is longstanding.
+### Phase 8 — Impact and risk
 
-## Phase 8 — Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are those monitoring an existing hwmon-capable
+supply whose extension registration reaches the rebuild. With power-
+supply hwmon disabled, the add helper is a success stub. [Configuration
+stubs](/home/sasha/linux-cve/drivers/power/supply/power_supply.h:80) |
+| 8.2 | The trigger is a rebuild error after removal of the old device.
+A failed allocation is a verified example. The code establishes
+reachability without a timing race. Field frequency is unknown. |
+| 8.3 | **MEDIUM severity.** Monitoring software can lose the entire
+hwmon interface for that supply after a single transient failure. The
+ACPI voltage input is a concrete example. The evidence establishes loss
+of monitoring, with no demonstrated crash, corruption, or security
+impact. [hwmon userspace interface](/home/sasha/linux-
+cve/Documentation/hwmon/sysfs-interface.rst:33) |
+| 8.4 | **Moderate benefit, low regression risk.** One retry can restore
+all previously exposed readings. A persistent error can still leave
+hwmon absent, but the caller receives its original error and the kernel
+warns about the failed restoration. |
 
-- **8.1 Record:** The affected population is architecture-specific
-  selftest users. Direct runtime evidence covers ppc64le.
-- **8.2 Record:** Running `openat2.flag_validation` on the PowerPC guest
-  was sufficient. UID 65534 reproduced the original failure and passed
-  the patched test on the same kernel. The trigger is the compiled flag
-  value and requires no race.
-- **8.3 Record:** **MEDIUM for test reliability.** The harness marks the
-  entire `flag_validation` test failed when the kernel correctly opens
-  `.`. The observed consequence is a false regression report. No
-  production crash, corruption, or security failure was observed or
-  claimed.
-- **8.4 Record:** The benefit is a reliable regression test on PowerPC
-  and correct flag selection on additional verified compiler targets.
-  Regression risk is low because the change is confined to one test
-  constant and the generic path is unchanged. The remaining architecture
-  gaps limit coverage.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for backporting includes the unprivileged
-before-and-after reproduction, the exact local preimage, correct PowerPC
-UAPI value, and independence from patch 2. The limitations are test-only
-impact, incomplete architecture coverage, and runtime validation on only
-two architectures. The number of affected users is unknown.
+**9.1 Record:** The case for inclusion is the verified loss of an
+existing userspace interface, real hardware callers, a ten-line fix,
+clean applicability, and successful build and control-flow checks. The
+limits are the conditional trigger and best-effort recovery. Field
+incidence and an on-hardware failure-path test remain unverified.
 
 **9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS for the demonstrated fix | ppc64le
-changed from failure to pass on the same kernel. Patched x86-64 also
-passed. The PA-RISC guard remains ineffective with GCC. |
-| Fixes a real bug affecting users | PASS | An unprivileged run
-reproduced the false failure. |
-| Important issue | PASS for regression testing | The wrong bit
-invalidates an existing syscall validation test on PowerPC. Runtime-
-kernel severity is low. |
-| Small and contained | PASS | One preprocessor hunk, +9/−1, in one
-selftest. |
-| No new features or APIs | PASS | Only the values supplied to existing
-test logic change. |
-| Applies to this tree | PASS | Exact preimage and successful dry-run
-application. |
+| Obviously correct and tested | **PASS** | Correct rollback order,
+author-reported build, local Kbuild, and the focused before/after test
+below. |
+| Fixes a real user-visible bug | **PASS** | A failed extension can
+remove readings supplied by the original battery. |
+| Important issue | **PASS** | Loss of an existing monitoring interface
+is a functional regression of medium severity under the local stable
+rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| Small and contained | **PASS** | Ten added lines in one registration
+error path. |
+| No new feature or API | **PASS** | The change restores existing
+attributes using an existing internal helper. |
+| Applies to this tree | **PASS** | Zero-fuzz application and successful
+object builds against v7.3.6. |
 
-**9.3 Record:** No device-ID, hardware-quirk, DT, build, or
-documentation exception applies. The relevant stable rule is the
-ordinary real-bug criterion. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary functional bug fix.
 
-**9.4 Record:** The reproducible PowerPC fix has standalone value for
-v7.3.6. The remaining architecture mismatches are pre-existing and do
-not require delaying it.
+**9.4 Record:** The loss of pre-existing monitoring after a recoverable
+registration failure warrants the bounded retry in this tree.
 
-## Verification
+### Verification
 
-- **Phase 1:** Located `caddcdb829b2` on `origin/master`, verified
-  upstream ancestry, and read its full message and trailers.
-- **Phase 2:** Inspected the diff, numstat, test consumers, and
-  architecture UAPI headers. Preprocessed the candidate block for
-  PowerPC, ppc64le, AArch64, SPARC, MIPS, ARM32, m68k, and x86-64 with
-  Clang. Checked Alpha and PA-RISC with GCC 15 cross-preprocessors. PA-
-  RISC selected `0x8000`; ARM32 and m68k did likewise.
-- **Phase 3:** Ran line-limited blame, rename-following file history,
-  path-limited author and subject searches, original-commit inspection,
-  and release ancestry tests. These identified the v5.6 origin, the
-  AArch64 correction, and the independent companion patch.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four
-  archived messages. Direct web and Atom access failed. The b4/liblore
-  mbox interface recovered the thread and supported the targeted report
-  and stable-list searches.
-- **Phase 5:** Semcode was unavailable. Read the harness, fixture,
-  helpers, VFS validation, and Makefiles directly, and searched sibling
-  selftests for the same definition.
-- **Phase 6:** Checked the release, `HEAD`, local code, blob identity,
-  file history, and patch applicability. The review left the tracked
-  selftest unchanged.
-- **Phase 7:** Checked `MAINTAINERS` and the 20 most recent path-limited
-  filesystem selftest commits.
-- **Phase 8:** The patched native x86-64 test passed 1/1. A PowerPC
-  **user-mode** emulator returned success for both flag combinations and
-  was inconclusive. A **full-system** ppc64le guest running
-  `7.3.6+deb14-powerpc64le` resolved that discrepancy: original 0/1,
-  patched 1/1, zero skips, both as UID 65534. The guest used a Debian
-  kernel build, and the test sources matched the local file and
-  candidate. Runtime behavior on the remaining architectures is
-  unverified.
-- **Phase 9:** Checked the local stable rules against the observed
-  failure, diff scope, test results, and clean application. The guest
-  powered down, all verification commands finished, and the temporary
-  review directory was removed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, HEAD, release description, and Makefile.
+Matched the supplied subject and blob IDs to `c996fa11ce861`. Read the
+full commit and trailers. |
+| 2 | Inspected the parent source, candidate diff, `--numstat`, local
+rollback, hwmon allocation and release paths, and property lookup. `git
+diff --check` passed. Checkpatch reported zero errors and warnings. |
+| 3 | Ran line-limited blame, inspected the introducing diff, and used
+`merge-base --is-ancestor` against release tags and HEAD. Searched path-
+limited file, function, series, and author history. Confirmed the
+introducing commit and the independent OCV change. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
+eight archived messages. Direct web and Atom lookups failed. The b4
+archive client recovered the original thread and bug-text results.
+Stable-scoped queries returned the client’s no-match response. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+identified the callers, ACPI dispatch, test-driver parameter
+permissions, hwmon property mapping, and sibling unregister behavior. |
+| 6 | Verified the local file was unmodified, searched its history for
+alternative fixes, checked patch application, applied the hunk to a
+temporary copy, and compiled both objects. The reviewed source file
+remained unmodified. |
+| 7 | Read the power-supply `MAINTAINERS` and Kconfig entries and the
+latest 20 path-limited non-merge subsystem commits. |
+| 8 | Ran the original and patched registration and update functions in
+a userspace harness with stubbed kernel services. Both passed the
+success and early sysfs-link-error cases. On a one-shot `-ENOMEM`, the
+original lost the modeled base and prior-extension readings, while the
+patched version restored both and returned `-ENOMEM`. When the retry
+also failed with `-EIO`, the patched version warned once and still
+returned the original `-ENOMEM`. This tested control flow; live kernel
+and hardware behavior were not exercised. |
+| 9 | Compared the verified user impact, test scope, patch size,
+dependencies, and application result with the checked-out stable rules.
+The decision does not rely on field frequency or a stable nomination. |
 
 **YES**
 
- .../selftests/filesystems/openat2/openat2_test.c       | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/power/supply/power_supply_core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/testing/selftests/filesystems/openat2/openat2_test.c b/tools/testing/selftests/filesystems/openat2/openat2_test.c
-index 6f5afbe2d8d31..e08c94ce05305 100644
---- a/tools/testing/selftests/filesystems/openat2/openat2_test.c
-+++ b/tools/testing/selftests/filesystems/openat2/openat2_test.c
-@@ -23,8 +23,16 @@
-  * XXX: This is wrong on {mips, parisc, powerpc, sparc}.
-  */
- #undef	O_LARGEFILE
--#ifdef __aarch64__
-+#if defined(__aarch64__) || defined(__alpha__)
- #define	O_LARGEFILE 0x20000
-+#elif defined(__powerpc__) || defined(__ppc__)
-+#define	O_LARGEFILE 0x10000
-+#elif defined(__sparc__)
-+#define O_LARGEFILE 0x40000
-+#elif defined(__mips__)
-+#define O_LARGEFILE 0x2000
-+#elif defined(__parisc__)
-+#define O_LARGEFILE 0x800
- #else
- #define	O_LARGEFILE 0x8000
- #endif
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index c8e17e1d9a154..a0a3d878bf743 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1614,6 +1614,16 @@ int power_supply_register_extension(struct power_supply *psy, const struct power
+ 
+ sysfs_hwmon_failed:
+ 	power_supply_sysfs_remove_extension(psy, ext);
++	list_del(&reg->list_head);
++	kfree(reg);
++	/*
++	 * update_sysfs_and_hwmon() may have already torn down hwmon before
++	 * failing to recreate it. Recreate without the failed extension.
++	 */
++	if (power_supply_add_hwmon_sysfs(psy))
++		dev_warn(&psy->dev, "failed to restore hwmon after extension error\n");
++	return ret;
++
+ sysfs_add_failed:
+ 	list_del(&reg->list_head);
+ 	kfree(reg);
 -- 
 2.53.0
 
