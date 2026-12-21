@@ -1,109 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868230;
-	b=NLdPnAr9Egnc6qVxjbdXLx5LqFQ/ep3LKKX0g9/kp2ajMnuzE/beS76JJIgJgA9tSr3P
-	 CnT82Y/LHr1e99dnKMuv+2lMlrVHB+A3d1KAvMHLOT75mPt9fINgkbk7Ole3SfqU/ZJKi
-	 nQEDgqzLJUMD/DHkxZcS0CRLlEX0sT7Qgsuksqak752IbJbFtAhx+X7CyApPyAqKHa3Ux
-	 KGwLNneAPuELypxm92Xru5vgx72ZcBEweNhxcRjrSDrP7MwDJRDOJqi+QBLT3vLIk5eaU
-	 0tYDDnPKRyumXTroWgDZ42F9DJiB9tNEYoRBr0ww3A11CT3k6+MEXerSkaBgLgEQNug==
+	t=1797868311;
+	b=XxhIHNLk8LSK8JyAYoi0F9Ey4Rs+zFp/GMzKQh819hKIeEm4xeDtC5Q0t6cnekUYlBZ9
+	 Ur/UWVt5y8PwxtziOj+GH0ADXS3VdM/3z9sPJOdhKQ9pdQutk44n0OWIFN20gSp3DV5VG
+	 otjt58CR+cDvHcWFA6fvEJoPs2N48gTM6wBy2Pw387Y1FuFQtZ2Y4ueRo0vSjVgDG9Qs6
+	 MLOTYfU8b1FhKfjLCafjmgbJCCYZNTxNC4s0j+7c6eD0OU16YlUuHSClDD5FQyyJC2OXa
+	 qmxQBYyepFQ4qsF9nTbLHRWDywA97fiGaDlcmmEcxSFCPAL0q5wFext3B1UQZSVXomQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
-	b=EDUm5LKF2GtalYHKj5OeDAWJOFe+c2Oi58Iifdj2JBDcjwJL8eTvGypRjcCKWup9hHl0
-	 PwQFeZ4ZaIfTbkNATnLwfT/uTVXfte1Sjw42sbqjQfVDL8gDv0vD+XzdXDLhS9dHx2893
-	 w8oZZ9LZLjNvigm+IIlLdZz+GanG6TlfZbdEpMzVuSnFEz6EqONCKimgxPt3M+L1jrdY3
-	 iX9OW9P26wV021HZXheGPnX4QQMEGJJDwWsJKzIrIiTIEmQNSpeBCbiS8eh51zN/bi8SN
-	 /Xssk/tNRsqbTLb69yRx+ERebQ3z00b179znp+tHXp381FQWB/rxZDQhxelHZXCD18w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
+	b=bcWQ+RATgEakpH31RTiMWIoTh9O27ydGFNsViEKaSOKz8oWxGWH+/7f9P+eqO4Pw3utC
+	 yUgBXiP/X/0larGnsjWpuZyhNOTzsTLPa2IISs1O37aJn1UKAIt+jn06Rd0fnEIUImSqx
+	 EuPRnrn3ciL+uJTYYakjAuiGMGVA7KvD7xXK6B+to63H4d1piYmyNPVdiKd6gpY6gLqyL
+	 fnrB9+uCEwZh7kqQlWJnhe/V3/By8kcYliEa1wq7z6fLoZbCuAduXG1wkSg2ys1y/cR/f
+	 if6G59Q+JKuw9jzeU7Nx6zUOh5dNcnmx4aFiQ0X2z1saWw8kx3XrqMWuHMLXN6PuXWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ATxcLhNr;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R8j/Haru";
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2955606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2955606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327F2606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ATxcLhNr
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ece5e9717so3179451cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:50:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R8j/Haru
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86653b3fa1aso666561a34.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:51:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797868229; x=1798473029; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
-        b=ATxcLhNrrWjHlK3m+SJFp/VA416qFHSL9LBl7fokHS6e3sX0BVeRQ4+BYPCSMckbhr
-         3FeRGy/LVktD9uZszZJ+n9f+22IC7Kd7oViAVdRL/s7h7xJGBvteVp1OVwl03QiVzmwh
-         b2w6jvMxPZF4hUTjH/S8DR8AiMR6Gv8DFVRT+NmzmqUkgC5GnogoDsHmq1zZSYTfLnOp
-         pGiNYwWLUtaQnRr/BTRma8U+QfEkXQBuKlbx2HzRrpx00Qwi+bVPwNzip0JZ2OLVLzks
-         7Q3X8wnxGYrUiXCSI3vWcIyVM3nWPD33GEvsnMXv2ASD49JM7+AHqYqCJ7W2caTdl8sh
-         2mIg==
+        d=gmail.com; s=20260707; t=1797868310; x=1798473110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
+        b=R8j/HarusS+iEg31FzaC2kt/zNZ9Fa6T2mYY5Zr00QXxiStwZXCtQ427ANa2iIb+zC
+         ph5MWNGhk5FyDrj1Y9L/4WS3WIJf1WiemAeY25V9NMYlzZQLNG0CQFiaobXXPlKwSk9+
+         jwule2SdLRjVnKhHAMTfWcqUlqyJIZs2JDbn8Cfs1pReSHUifPgWSLj/AGH7smYN+5h6
+         0gHU8oxNyqGj1GwKDtquntzvBiONXMU2A0RkfdRNOFi0c6uErwAEpFwmsscNBBjN9AFk
+         6/YLkANOG8YIxK+pANVfapFhPj5KBFHs9fHMhZQ0urEuCkSsGQstr0PKI+dsY6ZD2YX+
+         Bclg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868229; x=1798473029;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
-        b=ga4HPR+nbL6t6lqLmldT9L/Kqg6qpDdO832cwIx4vkUxYIqUZotQ354cb88tisWGGt
-         UYYfkk7WyV6pU7GK4IqJZFnjBNMcGvTXme0dre3PElYxTz0nHmsONbzcmK35saJTadTH
-         Z+i5Ujy/XV6UCwSItVqMcfKVBzS1WrC7UAUs40f1m8VyW5nLByCDFPTVNwu2ymQbiZA4
-         TfMYhFMzQi0BxDJaJFiYzzxoWDzdco9gBnJQrAZKa+XcLUh35gNo38htswNbP5l1oLjb
-         ex19Hd7dJGWGLkppTOrNp16Ejha9ljviDekV79ghq5jc5jVRNRe9tBgZTVIklaoHj6a1
-         Vgow==
-X-Forwarded-Encrypted: i=1; AL+hErH2L8eaqHyYlTP3QfAAUvJarGTZnnQM7wWMfXna6Ies0FGC1qeEWY1ZLuQ+tfPjQYEs7kP8tw+XXocdgS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG98qTJ89XypT0c9x9i+5IgA0E1285DMp9SrGK5dLySHFp6uefF
-	xBEq7+G0vFsU1Tkz2g+Wv2Dii0V4854SDPAEz9Q5v5i3jZa55JBm36gz8R0b+n3Amdo=
-X-Gm-Gg: AZFdTZfCFNm9IQFb8bj7HCdGG3fRVg+7y2mSK0aWrVOr/PZr0RW0Yq8xEjC1fnGMS/u
-	d1pvlSqYzMxXy1dEPNX9Te/3JhbNgZ/MmKNp0snRO6Bg0m41KtT8KhyngEnbS2nn98j5kMvq2HP
-	L1HKkBoBLZLl1wZ1NrrX00GivxEiU3Vgk54k/jCdgzv3gKvcTnl/oWwWC4fSyrKk5J5M0OZKasJ
-	mNHHfFjBQ3DP50A4DiZc75mXr26Xfpx7oFAqqW4mEYgewamzGIOxlArCLI/Kyn8nyooMZxq+XF7
-	6uOM/MORN8rLXRyXoYLZaw2a7sM7pa4/2IOhYuTlRVilA6VXekqszv6pznssIi1D6AeBvP7Piou
-	nQvBwg6kvwTosD9M8T4YHsmXwkR9ICP8cq8HOkGSnJBfh157n9mjt33zNTgDK0ao5qs4qhss5r5
-	dFV8E+Ut1/ox1+8vYTCv7KwxQM9Gljuc/1Iai7QUnqDT9q+16B9HDrHAnqVXaqmYvYlnIWMmSkq
-	2LtZHhRbesiQjWSrzJ9ddyI8teZXPSRjFQpYvUive6kHkG0bqOgS2y6++7WTQieeWkbShqS3emD
-	Cun5hGXV9KHicszO8+Ky6CT6UocsYBw1YLT6wNXaVDM+mhSA67Vco/18tBYCJqgCI1nZ61zG28+
-	sa5+BHeUQTqj1rDIX04T7PSuzdW4kRdE=
-X-Received: by 2002:ac8:5dce:0:b0:560:25c4:4b33 with SMTP id d75a77b69052e-5608c93c112mr7561631cf.8.1797868228765;
-        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm14887426d6.26.2026.12.21.07.50.28
+        d=1e100.net; s=20260707; t=1797868310; x=1798473110;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
+        b=M7KOlRGs20MbCoW8+1WY2MNkKghwGscnbeDB/9Axr1Ponl937tx6emqmPwdM8j7gCI
+         uTvhnGyxhbMfTkknIU/bRVRCWivXKQnR6AtuB5eMpEIH5Y4GLLcPVxIqs1pH7pIhwbOU
+         574btdk8OaAQHaO2HvhZQ7vckXRTTbWPwrxvPu69L80UJBGqh6ZfROwAOemR+IxIYWvA
+         5D/qWASjHfLWr0Hs6vAlSZGN86NQQK5qQzTy8uWnSgrBVSqwnGOiV0dBbiFkY5I1I/+b
+         o5fQyut0Xxmgwm+l9BClFa8GA74NcX7aNwIfvO9mF54ecLNevxOVALDfzjW+0xgWiQvz
+         GhBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHs6GFFVdGrbSiVd3UJ+twMnRVmDg4MksmJQf7OMr3aqZq7E8uJtsm/JUiZzuPDTA4KQythRHVgsPnSafE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdzatXfRXn7U+ikiMeG75oNkESn5sZgfk9ibKLrLX9Q1AZQb+g
+	+75LSNITeiXftqsWlcN43SNQdrWX3K542jwDECfJ4kkuXojPOO0G3vxz
+X-Gm-Gg: AZFdTZczyvwhvBrFV2bBavhWmKILlNgkwt1f5K/pRlDDEXBA/NXG3Vvxel57pvi/9iO
+	VlUmx/ErKEd93zXZEQJiR2RVHfspI9f/5rVktF76gD3cmQZPdLHNNFqvzDaF2mFSuJfrIhDqJ48
+	IMxS1OJSwKod8shh6UP1cjv7Cl/GcVs3k4DgeCBosBQDHZAliQnimUROruhzLsVAss7himE9hzj
+	RzpwwD7usqDDk5QiRI7PPkE0b/FKYnmyy1Zp/wkkCWi1l8vrykRPdVOeKnRSg3uiTtItuVO5/9m
+	XSH65MnCW9Qfqcr4U90sGpVBngoHFRBnM4sSEhT0n3oAWrDzTZFo6CYtjs0F1wxs9b8O/czbYRE
+	lqOZD4FGrKnzSAIx9+fYNgUyDmIpSxc2wHoGmstQ72jtx+VDUW7gqWyULK10pzUaiIn+caCGyD6
+	tt+LG2MHFRYeEA3Jk/zPcmqPZEbtF01K9oNaPjvwTO0UBtSYv6l8HBJruTH1lNF8xZ2D6ZRl6aV
+	GvRmgmTvZP9CJ53CgiI62+P6vfuyUF1BnUpBm4YjD4WgEG2LpKVg6WDy1ynwXULgXKMrKGZnvRV
+	JWIhJ8h/UzxkjPeQSefH4L/biRhNcJRy3erxDXFBi9xGJZhEe5Cn6a6KypUYf2OxjQLMQT1Ax0w
+	j3BlM1qPxKeHEER/3jxtkZGU43dBp/+kBNjIZLju7MBL0u28JyTwsvljLSrNXtVHn+NSC2LX8jJ
+	BBo+1b3i5fMn7F
+X-Received: by 2002:a05:6830:448e:b0:864:5160:dfac with SMTP id 46e09a7af769-8664e538f0bmr5784705a34.3.1797868309959;
+        Mon, 21 Dec 2026 07:51:49 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm7129126a34.2.2026.12.21.07.51.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xffed-00000000hN1-2nAe;
-	Mon, 21 Dec 2026 11:50:27 -0400
-Date: Mon, 21 Dec 2026 11:50:27 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: Pranjal Shrivastava <praan@google.com>, Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Daniel Mentz <danielmentz@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Logan Odell <loganodell@google.com>, iommu@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/5] iommupt: Introduce IO page table shrinker
-Message-ID: <20261221155027.GC134039@ziepe.ca>
-References: <20261001230219.818128-1-praan@google.com>
- <20261002150844.GC3481470@ziepe.ca>
- <asMuigioXmHZmjO2@google.com>
- <avG97sxE2NFZFtvE@google.com>
- <20261109145250.GO663069@ziepe.ca>
- <aw2Xw-YHULUaP3Iy@google.com>
- <20261209144939.GD1074888@ziepe.ca>
- <ayLrAJhj2ox9qvj3@google.com>
+        Mon, 21 Dec 2026 07:51:49 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Gonglei <arei.gonglei@huawei.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	wangyangxin <wangyangxin1@huawei.com>,
+	virtualization@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH 0/2] crypto: virtio - Stop done_work before freeing the data queues
+Date: Mon, 21 Dec 2026 15:48:41 +0000
+Message-ID: <20261221155142.705582-4-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,57 +105,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayLrAJhj2ox9qvj3@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 07:48:16PM +0000, Mostafa Saleh wrote:
-> On Wed, Dec 09, 2026 at 10:49:39AM -0400, Jason Gunthorpe wrote:
-> > On Mon, Nov 30, 2026 at 03:35:31PM +0000, Pranjal Shrivastava wrote:
-> > > On Mon, Nov 09, 2026 at 10:52:50AM -0400, Jason Gunthorpe wrote:
-> > > > On Mon, Nov 09, 2026 at 12:34:54PM +0000, Mostafa Saleh wrote:
-> > > > 
-> > > > > I believe there is a value in supporting other users beyond IOMMUFD/VFIO
-> > > > > (eg. DMA domains) or even outside of iommupt, I haven't investigated this,
-> > > > > but it's worth looking into either integrating the "iommupt clean(gap)"
-> > > > > idea in the IOVA allocator or more generally rely on refcounting +
-> > > > > shrinker (or other method).
-> > > > 
-> > > > The main point is to avoid the refcounting because that is going to be a
-> > > > perf negative for everyone..
-> > > > 
-> > > 
-> > > IIUC, we are also wanting to avoid refcounting for observability, right?
-> > 
-> > Yes, I think we can lock and count just fine for that purpose. A new
-> > iommufd ioctl to query what is under an IOVA range would be
-> > appropriate.
-> > 
-> > We don't need to maintain live counters, IMHO.
-> > 
-> 
-> I have been thinking about the way forward for the reclaim part for the
-> DMA(or IOMMU) API case as it is important for mobile, and locking +
-> IOCTLs wouldn't be re-used easily in that case.
-> 
-> So the path forward can be either:
-> 1) Add a generic iommu_clean() helper, that can be called from the
->    IOVA allocator (while trying to avoid the fast path free_iova_fast()) or
->    unmanaged domains can do it themselves handling the locking.
+virtcrypto_remove() and virtcrypto_freeze() reset the device and then
+free the data queues. A data queue interrupt that comes in before the
+reset can leave done_work queued, and the work then runs on the freed
+queues. remove() cancels the work too early to prevent this, and
+freeze() does not stop it at all. Both patches use disable_work_sync().
+The probe() and restore() error paths also delete the queues without
+stopping the work; they are not covered by this series.
 
-This is what I was thinking, dma-iommu.c can lock its tree and clean
-it the same way as iommufd can, it just keeps the locking of the
-table in the caller which follows the general design of the
-iommu_domain ops.
+An LLM helped write this letter and the reproduction test, and ran
+the test.
 
-If the clean op is callable in an atomic context it should be pretty
-easy to implement, though you need an algorithm to locate the gaps.
+Tested on v7.4 (87b69755cfd3) with KASAN in a KVM guest with two vCPUs,
+using test-only changes: QEMU completes a data queue buffer and raises
+the interrupt when it gets a kick with nothing available (standing in
+for a request that completes in that window), remove() and freeze() kick
+dataq.0 right before the device reset, and done_work waits 3 s before it
+touches the queue, standing in for a vCPU the host does not run.
+remove() runs from a driver unbind, freeze() from hibernation with
+pm_test=devices, each on the vCPU that does not take the data queue
+interrupt. With the crypto engine thread kept on that vCPU, the
+unpatched kernel reports a slab-use-after-free in virtcrypto_done_work()
+3 of 3 times on each path (details in each patch). Without that,
+stopping the engine thread can wait for the delayed work, and the report
+shows up 2 of 3 (remove) and 2 of 5 (freeze) times. With the series, 6
+of 6 runs on each path are clean. W=1 builds of the driver show no
+warnings. No crypto request was sent after the thaw: restore() allocates
+the data queues and initializes their works again, so the disabled works
+do not carry over.
 
-> And do we want to tie those together in one series or split them to
-> not block the IOMMUFD work, (maybe we need to make one depend on the
-> other)?
+Yuho Choi (2):
+  crypto: virtio - Disable the data queue done work on remove
+  crypto: virtio - Disable the data queue done work on freeze
 
-I would not try to do dma-iommu.c at the same time. Introduce things
-in a way you can do it later
+ drivers/crypto/virtio/virtio_crypto_core.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Jason
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.56.1
+
