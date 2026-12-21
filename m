@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873945;
-	b=3Lso1ZfgCafKya6VuNsy4XBi3vfuXPR7zQbFWqBf+3kErnm5AvW+LlBZoC7nYf1W5tJP
-	 u1tyISLxqLVgF3gjDgxSV5bDVtaiJG4OqWkncOQwNZuxZmzl5vkYnP5yqOo77jMO6Ehzu
-	 y0lCLkgXjONRRjESIVMG2D8d5b0zepS2yYoy1dZc0DDjZoHW91EPzgTm8PMneS+XdIlIw
-	 HdYxLG73VSAI0RMgLYas9LqGjrJMPZYEjxgTtahy7C44nZe+TDmLWK9fYFiOGIpXwz1PC
-	 pxF4U8UXakVr153NvyN7ngcDj2KtZZTUBIAsnHqVJWebrpOAbBlLC8BWcMwgqIbKYWQ==
+	t=1797873951;
+	b=hNUc0XiwK48gv84v65B6peWEFBB1NFbqDDXcn8T6u8OUX2duJk5chjSlm3iFAs5+IcP0
+	 mnlGlmXQ8wPXBPLdLk5c7B1UX/rJvUiW6X/0SZKJidUJ4AFeBox+YL/5UDaUtW/4ir2Ko
+	 IBI8uz5jtLfYe6Lo/H6ceIvLuDJcDamtV56UqEkl/xPKHjR8zrrBFTakSK6C6lSeuI8vK
+	 1Vl2LqXLOr6ROQNKhcuL8KuKMh4MFvg2DWPG0yZuvZNe1Jb9IvIihTjMXrEcgv8kiCKsV
+	 wJbMEd4owhtn3bMUBmx8xrr4mKR0HbtXaHfKxy/rq2o0+ERcOW55JpNMuJjNeKqeulQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
-	b=o0Ke0Sxx5R+lOWpJWSFTZdin3nALvRoBhBxULj3r7ji8vQ/b4cpv7WiNC3U8ha8CMafG
-	 eR1d+Dvm202sAifKW0iOBuafO98U+UaonPIMtvNpIEQtCuWQa4nDXbvP46vBaRaEPsStg
-	 wJD7hJZLIk52H0cYKoK/ZRUPDP5N+egBJ8wXYu9hkNEDSHjqCMCLN/Nd4Kkk5h4c9wuk1
-	 fEHrcWb4qPK1V5Bj5ZnjIlWCqy61yO8PM3W4Bp7U/M8YzE2Y9XiHjmYypxigrMuEH/y/9
-	 kPojFzs+jgZFEQe46ftSxkCoHhnDfRnuGX8ugOJFVtiRx64vp0JMtEOgfnl3NI5/4yA==
+	bh=MOP6nIT0N5lk/oCPTpouXDgudbzTER5MJnk6k5Tbn6E=;
+	b=zRCK2oOVgxDCgUDvOAGno7lUYuZafemfBKycTluQcmQZvq4qiMNEnXej88ZdgQIJikSj
+	 /KFEUWCYZWA9VA6Jyg29VQH9I87jU0QYhHXpcNb/1ghJ2J3y/0w4g8eirSwn54jry5+dP
+	 MlywfXFdnGxeDu9qqSfsdHoXHB1e/VM1spi8+eZQ7YTCgsInRHybeaNgWLMbUojTs+reN
+	 zCB+WhgJaaoUT+WcWG4qCNQf7OILqZ+MyTrTqM+va+Zl6hEb30gHp6IgaYnVCjz+3Di1s
+	 t6M53+I8mimMitb/8buh4jGHSV3Oa0x0Parp4WTJaFULlcGs/RqvVm2usmOBtM7uLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWlWu3Vj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A1C606AB18;
-	Mon, 21 Dec 2026 17:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979A3608A8EA;
+	Mon, 21 Dec 2026 17:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16171F000DC;
-	Mon, 21 Dec 2026 17:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWlWu3Vj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03611F000DD;
+	Mon, 21 Dec 2026 17:25:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873945;
-	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
+	s=k20260515; t=1797873951;
+	bh=MOP6nIT0N5lk/oCPTpouXDgudbzTER5MJnk6k5Tbn6E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lCCS8dJ4ZxQkFmt8Ry3KbNggTr6ksg3fSJ7JuRRXQjH8a43OCzxrJYCS6O3w+z731
-	 OSJHZWHCRXtGn9sbp9iKKXCXGWbjdqCZXBIc55LlnkxdGq7QItlsZgtGgg+VgMacwA
-	 kc/LnafmwkkOFSEOTORkcsi0P3Uz5A0uYr9RT9qWZiIN0MDwMRhfzHsilWCSWdSdsH
-	 pTO38/WqFDQaqsDT3HFbfnaslV7XdtWK28lwRYzz7kWYsuFk+KAJiBNoaFgBUE2Rfv
-	 5HCUO+Vmi17IeAhZWu3D0oRrT7Ik388js53xr4ACIFW5IgbeoYIjnhXuE29U+a2jlh
-	 a/QfiqIjIT6DA==
+	b=IWlWu3Vj5tPYOr7D2X5RSJnXFpQrLTP87Rp5ULhapf1/75ab+hnQWKY9fmU8uNDOD
+	 39QnmzFw0cXuTgMX/g9GCbMfC5umRXn3Civo0l+tnD753QApv/XxkKnY3fS8t2J5AR
+	 4rG3kiBCGhJvFLufl+MGN6/0Oes3RZnws/N2Gs2Z4olLjAbXGWBXvVG7/Zg+W8qaAo
+	 og3JmIfBGi8Qlwv/h0vJrWA8Fm49XJNZDZnLB0/PrfAuPx/S9ppjd1GyYGtoVV5ezh
+	 FU9FdpuPXIsTPDlI7zb9y1Gv9e8z3Y4Crh1h0uAjyvw8NgHCaIQqSW+8xY8TqLFW6S
+	 H/vg5KiERcAmg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhixing Chen <running910@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	dinguyen@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Guard link cleanup in fexit_bpf2bpf
-Date: Mon, 21 Dec 2026 11:55:16 -0500
-Message-ID: <20261221171316.1184659-401-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] nios2: check the signal frame address before writing to it
+Date: Mon, 21 Dec 2026 11:55:19 -0500
+Message-ID: <20261221171316.1184659-404-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,294 +68,218 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhixing Chen <running910@gmail.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 80ed1435d97d1d77d706078f2f25c3d8673aac0a ]
+[ Upstream commit 1d82db25c9b6c9ada9629edd95e2ae8eeebc1cc2 ]
 
-test_fexit_bpf2bpf_common() can jump to the common cleanup path before
-the link array is allocated, for example if bpf_prog_get_info_by_fd()
-fails. The cleanup loop still indexes link[i] unconditionally, which can
-dereference a NULL pointer and hide the original failure.
+setup_rt_frame() never checks that the signal frame it builds is in
+user space.  The frame address comes from the user stack pointer (or
+the alternate signal stack), and nios2's __put_user() is a plain store
+with no address check.  The kernel runs in supervisor mode above
+TASK_SIZE, so those stores succeed.
 
-Guard the loop so the test reports the original failure instead.
+The errors are OR-ed together and the frame setup carries on, so even
+though copy_siginfo_to_user() fails its own check, the ucontext header
+and every saved register are still written.  A task that points its
+stack pointer at kernel memory and takes a signal gets its own register
+values written there.
 
-Signed-off-by: Zhixing Chen <running910@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com
+Check the whole frame with access_ok() before writing any of it, as the
+sigreturn side already does.  This goes back to the original nios2
+signal code in commit b53e906d255d ("nios2: Signal handling support").
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `80ed1435d97d` to the checked-out Linux v7.3.6 tree.** Two
-error paths reach cleanup with `link == NULL`, and all seven local
-callers pass a positive `prog_cnt`. Cleanup can therefore crash the
-userspace `test_progs` runner while it is handling an earlier failure.
-The patch applies cleanly, and a focused test verified that the guard
-handles a missing array while still destroying links after partial
-setup. [Local selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:82)
+## Analysis: nios2: check the signal frame address before writing to it
+(upstream 1d82db25c9b6c)
 
-### Phase 1 — Commit message
+**Tree:** v7.3.6 (`git describe HEAD` = v7.3.6, Makefile 7/3/6).
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`. Action `Guard`. The stated
-intent is to protect link cleanup in `fexit_bpf2bpf`. |
-| 1.2 Tags | `Signed-off-by: Zhixing Chen <running910@gmail.com>` and
-`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`. The sole `Link:`
-points to the [original submission](https://lore.kernel.org/bpf/20260917
-093928.48495-1-running910@gmail.com/). There are no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. |
-| 1.3 Body | The author identifies a failed `bpf_prog_get_info_by_fd()`
-call as one route to cleanup before allocation. The resulting NULL
-dereference can obscure the original test failure. The message gives no
-affected version, crash trace, or observed incident count. |
-| 1.4 Hidden fix | The bug is explicit. The message identifies both the
-invalid access and its consequence for the test runner. |
+**Recommendation: backport.** This closes a kernel-memory write that any
+unprivileged nios2 user can trigger. It is two lines and applies cleanly
+to this tree.
 
-### Phase 2 — Diff
+### Phase 1: Commit message
+- **1.1 Subject:** `nios2:`, verb "check". It adds a missing user-
+  address check to the signal frame setup.
+- **1.2 Tags:** only `Signed-off-by: Linus Torvalds`. There are no
+  Reported-by, Tested-by, Reviewed-by, Link or Cc: stable tags. The body
+  names the origin commit b53e906d255d ("nios2: Signal handling
+  support") in prose, not as a `Fixes:` tag.
+- **1.3 Body:**
+  - `setup_rt_frame()` builds the frame at an address taken from user
+    `sp` or the sigaltstack, and never checks that address.
+  - nios2 `__put_user()` is a plain store, and the kernel runs in
+    supervisor mode, so stores to kernel addresses succeed.
+  - The errors are OR-ed together, so the stores keep happening even
+    after `copy_siginfo_to_user()` fails its own check.
+  - **Symptom:** a task that points `sp` at kernel memory and takes a
+    signal gets its register values written there.
+- **1.4:** This is an explicit security fix, not a disguised one.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c`, one function,
-`test_fexit_bpf2bpf_common()`, and one hunk. Four lines added and two
-removed. |
-| 2.2 Before and after | Previously every exit through `close_prog`
-evaluated `link[i]` for each expected program. The patch checks `link`
-before entering that loop. Both object closes and both `free()` calls
-still execute. |
-| 2.3 Mechanism | This is a NULL **array-base** dereference.
-`bpf_link__destroy()` accepts a NULL element, but C evaluates `link[i]`
-before calling it. A failed info query leaves the base NULL. A failed
-`calloc()` for `link` reaches the same label. [Allocation and error
-paths](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:83) · [libbpf
-destructor](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:11439) |
-| 2.4 Quality | The guard tests exactly the condition needed to index
-the array. Once allocation succeeds, `calloc()` supplies NULL entries
-for unfilled slots and the loop visits every slot, including links
-attached before a later failure. Regression risk is very low. |
+### Phase 2: Diff
+- **2.1:** One file, `arch/nios2/kernel/signal.c`, +2/-0, in
+  `setup_rt_frame()`.
+- **2.2:**
+  - **Before:** unchecked `__put_user` stores (uc_flags, uc_link,
+    `__save_altstack`, and about 29 gregs in `rt_setup_ucontext`) go to
+    whatever address `get_sigframe()` returned.
+  - **After:** if the whole frame fails `access_ok()`, the function
+    jumps to `give_sigsegv` before writing anything.
+- **2.3 Category:** memory safety, a missing bounds check on a user
+  pointer. The result is a kernel write whose target and contents the
+  user controls.
+- **2.4 Quality:** obviously correct. It mirrors the `access_ok(frame,
+  sizeof(*frame))` that `do_rt_sigreturn()` already does. The only
+  behaviour change is that a bad frame now gets SIGSEGV without the
+  stray writes; before, it got SIGSEGV after them. Regression risk is
+  negligible.
 
-### Phase 3 — Git history
+### Phase 3: Git history
+- **3.1:** `setup_rt_frame()` dates from b53e906d255d7 (`git describe
+  --contains` → `pm+acpi-3.19-rc1`), so the bug has been present since
+  v3.19 and is in this tree.
+- **3.2:** The origin commit b53e906d255d7 is an ancestor of HEAD.
+- **3.3:** The last changes to signal.c in this tree are 411a76b721955
+  and 2d631bd58fe0e from 2022. There is no churn.
+  - Upstream, the fix is followed by 939e5a481a881 ("nios2: use scoped
+    user access for the signal frame"), a cleanup with no fix content.
+    It is not needed.
+  - Both arrived through merge 22a78a25438d2 ("Merge __{get,put}_user()
+    removal branch"), which went into v7.4-rc1.
+- **3.4:** The author is Linus Torvalds, as part of his
+  `__{get,put}_user()` removal series. That series has sibling fixes
+  such as 0a4e3e979b5ec ("ARM: signal: check the FDPIC function
+  descriptor address").
+- **3.5:** No dependencies. `access_ok()` comes from `asm-
+  generic/access_ok.h`, which `arch/nios2/include/asm/uaccess.h:21`
+  already includes.
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | `8f9081c92523` replaced a fixed array with a heap
-allocation and indexed it during allocation-failure cleanup. Its
-original per-element check already evaluated `link[i]`. Tag ancestry
-places this change first in v5.5. `463c2149ede7`, present by v5.13-rc1,
-added the pre-allocation info-query exit. Both are ancestors of local
-`HEAD`. |
-| 3.2 `Fixes` target | No trailer to follow. Inspection of the
-introducing diff independently established the origin. |
-| 3.3 File history | `bad2e478af3b` simplified per-element destruction.
-`c5a237a4db21` switched to the typed info-query API. Neither addressed
-the missing array check. The more recent upstream file change
-`0b9fc795f83f` added a separate subtest outside this helper. |
-| 3.4 Author | A path-limited author search found this candidate as
-Zhixing Chen’s only BPF-selftest commit through the candidate revision,
-and no matches at local `HEAD`. The local maintainer entry names Andrii
-Nakryiko and Eduard Zingerman as selftest maintainers.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5085) |
-| 3.5 Prerequisites | The patch uses the local `link` variable and
-existing destructor. It adds no dependency. Comparing the local file
-with the upstream preimage and checking the actual patch confirmed it
-can stand alone. |
+### Phase 4: Mailing list
+- `b4 dig -c 1d82db25c9b6c` returned "Server returned an error" on every
+  lookup, so it found nothing.
+- `lei` searches did not find the original submission either. The commit
+  came through Linus's own branch, and the merge message describes the
+  series.
+- The stable list search found no earlier request for, or discussion of,
+  this fix.
+- I could not look at review discussion.
 
-### Phase 4 — Mailing-list and CI evidence
+### Phase 5: Code semantics
+- **Call chain:** `entry.S` → `do_notify_resume()` → `do_signal()` →
+  `handle_signal()` → `setup_rt_frame()`. This runs on every signal
+  delivery to userspace.
+- **Callees:**
+  - `__put_user` in this tree is the unchecked `__put_user_common` asm
+    store.
+  - `__save_altstack()` in `kernel/signal.c:4545` also uses
+    `__put_user`.
+  - `copy_siginfo_to_user` and `copy_to_user` do check, but by then the
+    other stores have already landed.
+- **Reachability:** any unprivileged process can do this. It sets `sp`
+  to a kernel address, or calls `sigaltstack()` with a kernel `ss_sp`
+  (`do_sigaltstack` has no `access_ok`), and then raises a signal.
+- **5.5:** The same pattern was fixed in sibling architectures in the
+  same series.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch ID. `-a` found one
-revision, v1. The thread contains the submission, an automated review,
-and a maintainer-tree application notice. The review bot recognized the
-NULL dereference but suggested `cd241b77f5b7` as its origin. That object
-could not be resolved locally, and the original `8f9081c92523` diff
-establishes where the faulty allocation cleanup entered this history.
-The thread contains no NAK or stable nomination. [Review thread](https:/
-/lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` and the original headers identify
-`bpf@vger.kernel.org`, Andrii Nakryiko, Eduard Zingerman, Ihor Solodrai,
-and the author. Nakryiko signed and committed the patch. |
-| 4.3 Report and testing | The linked message is the patch submission.
-No separate user or syzbot incident was verified. The CI commit contains
-the exact candidate hunk. Its BPF CI run passed `test_progs` jobs on
-x86-64, arm64, and s390x. The separate AI review workflow recorded a
-failure and raised the `Fixes` attribution question. [BPF CI
-run](https://github.com/kernel-patches/bpf/actions/runs/35207994234) ·
-[Automated review run](https://github.com/kernel-
-patches/bpf/actions/runs/35207993886) |
-| 4.4 Series | The patch-ID match, revision listing, and author/subject
-search identified a single standalone submission. |
-| 4.5 Stable discussion | No stable-specific discussion was verified.
-Direct archive requests returned HTTP 403 or 404, and the indexed search
-returned no results. This finding carries no weight in the verdict. |
+### Phase 6: Local tree
+- **6.1:** The buggy code is present and identical. The local blob
+  `a5b93a30c6eb2` matches the patch's preimage index exactly.
+- **6.2:** `git apply --check` passes cleanly.
+- **6.3:** No related fix is already in this tree. `git log v7.3..HEAD
+  -- arch/nios2/` shows only the `__mulsi3` export change.
 
-### Phase 5 — Code semantics
+### Phase 7: Subsystem
+- nios2 architecture, a peripheral platform: Altera/Intel FPGA soft-
+  core, embedded use.
+- Low activity, so this is a long-standing bug in mature code.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `test_fexit_bpf2bpf_common()` changes. |
-| 5.2 Callers | Seven local functions call it: `test_target_no_callees`,
-`test_target_yes_callees`, `test_func_replace`,
-`test_func_replace_verify`, `test_func_replace_multi`,
-`test_func_replace_void`, and `test_func_replace_global_func`. Each
-passes `ARRAY_SIZE()` of a nonempty array. |
-| 5.3 Callees | The helper loads a target, fetches program information,
-allocates the link and program arrays, and attaches tracing programs.
-Cleanup calls `bpf_link__destroy()`, `bpf_object__close()`, and
-`free()`. The libbpf destructor and object-close functions both accept
-NULL arguments. [Helper](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:57) · [Object
-close](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9644) |
-| 5.4 Reachability | `test_progs` dispatches `run_one_test()` to
-`serial_test_fexit_bpf2bpf()`, which invokes the selected subtest and
-then the shared helper. The invalid access occurs in the userspace
-runner during that invocation. [Runner dispatch](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_progs.c:1436) · [Subtest
-registration](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:635) |
-| 5.5 Similar patterns | `bpf_obj_id.c` and `cgroup_link.c` also destroy
-indexed links during cleanup. Both declare their link arrays as local
-arrays, so their array storage exists when cleanup runs. |
+### Phase 8: Impact and risk
+- **Who is affected:** everyone running nios2 Linux, which is MMU-only
+  (`config MMU def_bool y`).
+- **Trigger:** any unprivileged user, deterministic, no race.
+- **Severity: critical.** It is a kernel write with user-chosen address
+  and contents (the saved registers), which allows privilege escalation.
+- **Risk:** very low (two lines, an early-exit check).
+- **Benefit:** high for nios2 users.
 
-### Phase 6 — Applicability to the checkout
+### Phase 9: Synthesis
+**For:**
+- Unprivileged write to kernel memory.
+- Two-line fix that copies the existing check on the sigreturn side.
+- Written by Linus.
+- The bug has existed since v3.19 and is present here.
+- Applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` reports `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The checked-out file matches its
-`HEAD` blob and still contains the unguarded loop at line 167. [Local
-cleanup](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:166) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-local file differs from the candidate’s upstream preimage only in later
-subtest code. The patch also applied to a temporary copy of the local
-file without adjustment. |
-| 6.3 Equivalent fixes | The local history search found related API and
-cleanup changes. Direct inspection confirms that both NULL-base paths
-remain reachable in this checkout. |
+**Against:** a niche architecture. That is not a reason to leave a
+privilege escalation open.
 
-### Phase 7 — Subsystem context
+**Unresolved:** no review thread was found, and there was no runtime
+test on nios2.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
-component is the userspace BPF selftest runner. The patch changes one
-test source file. |
-| 7.2 Activity | The latest 20 local commits touching
-`tools/testing/selftests/bpf/` include fixes to test timing, cleanup,
-and reporting. The subsystem is actively maintained. |
+**Stable rules:**
+1. Obviously correct: PASS (identical to `do_rt_sigreturn`'s check).
+2. Real bug: PASS (`__put_user` here does no address check).
+3. Important: PASS (security, kernel memory write).
+4. Small: PASS (+2 lines).
+5. No new features: PASS.
+6. Applies to this tree: PASS (`git apply --check` is clean, preimage
+   blob matches).
 
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | People and CI systems running the affected BPF
-selftests against the stable kernel. |
-| 8.2 Trigger | Target program load must first succeed. Then either the
-info query fails or the link-array allocation fails. A failed initial
-target load returns directly. The target program types have capability
-checks at load time. No ordinary unprivileged workload trigger or real-
-world failure frequency was established. [Target
-loader](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/testing_helpers.c:288) · [Kernel
-capability checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:3006) |
-| 8.3 Severity | **MEDIUM overall.** A secondary userspace crash can
-interrupt the serial test run and obscure which assertion originally
-failed. The demonstrated impact is confined to test execution and
-diagnostics. |
-| 8.4 Risk versus benefit | The benefit is preserving the original
-failure and allowing the runner to continue. The regression risk is very
-low because the guard skips iteration only when no link array exists.
-Four focused cleanup cases passed, including partial attachment. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** confirmed local defect, seven
-reachable callers, clean application, passing upstream CI, and focused
-cleanup tests. **Against:** the impact is limited to selftests and
-requires an earlier error. **Unresolved:** field frequency, stable-list
-discussion outside the retrieved thread, and whether upstream CI
-exercised either early error. |
-| 9.2 Stable criteria | **1 PASS** — the condition is directly justified
-and the cleanup cases were tested. **2 PASS** — the local code can
-access a NULL array. **3 PASS** — a test-runner crash can interrupt
-stable validation. **4 PASS** — one hunk, +4/−2. **5 PASS** — no feature
-or API addition. **6 PASS** — the upstream hunk applies cleanly. The
-candidate is also an ancestor of the Torvalds `origin/master` ref.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. The patch qualifies as a
-direct fix for a userspace selftest crash. |
-| 9.4 Decision | Backport the upstream hunk unchanged to the local
-v7.3.6 tree. |
+**Exception category:** none needed.
 
 ### Verification
-
-- **Phase 1:** Matched the supplied subject, body, trailers, and blob
-  IDs to `git show 80ed1435d97d`. Initial subject searches at `HEAD` and
-  the local `master` found no match. A path-limited upstream-ref search
-  recovered the commit.
-- **Phase 2:** Compared both supplied blobs and the upstream commit
-  diff. Read the complete local helper, its assertions, and both libbpf
-  cleanup implementations.
-- **Phase 3:** Used line-limited `git blame`, inspected the introducing
-  and follow-up diffs, checked ancestry against release tags and `HEAD`,
-  and searched the affected file and author history. These checks
-  distinguish the original allocation bug from the later info-query
-  path.
-- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three messages. Direct web and stable-archive searches
-  were unavailable or returned no matches. A Patchwork lookup timed out.
-  The GitHub API independently verified the exact CI hunk and the
-  separate build/test and automated-review results.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to enumerate all seven callers, verify their
-  positive counts, trace serial dispatch, and compare sibling cleanup
-  loops.
-- **Phase 6:** Checked the release tag, Makefile version, local blob,
-  upstream preimage, file history, and patch applicability. Applied the
-  candidate only to a temporary copy. The repository file remained
-  clean.
-- **Phase 7:** Read the BPF selftests maintainer entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8:** Checked the target programs, loader, capability gates,
-  runner dispatch, and crash handler. Compiled the exact patched cleanup
-  block with UBSan and instrumented cleanup calls. Missing array,
-  allocated empty array, one live link, and three live links all passed.
-  An initial indentation warning in the harness was corrected before the
-  successful run. The full local `test_progs` binary was not run.
-- **Phase 9:** Compared the findings with the checked-out stable rules
-  and confirmed mainline ancestry. The recommendation rests on the local
-  failure paths, clean applicability, and verified cleanup behavior.
+- [Phase 1] `git show 1d82db25c9b6c`: only Linus's SoB; the body names
+  b53e906d255d in prose.
+- [Phase 2] Diff: +2 lines adding `access_ok(frame, sizeof(*frame))` →
+  `give_sigsegv` in `setup_rt_frame()`.
+- [Phase 2] `arch/nios2/include/asm/uaccess.h`: `__put_user` →
+  `__put_user_common`, a plain `stw`/`sth`/`stb` with an extable entry
+  and no `access_ok`. `put_user` does check.
+- [Phase 2] `include/asm-generic/access_ok.h`: the limit is `TASK_SIZE`
+  (nios2 0x7FFF0000), applied when MMU is on and there is no alternate
+  address space. nios2 Kconfig has `MMU def_bool y` and no
+  `ALTERNATE_USER_ADDRESS_SPACE`.
+- [Phase 3] b53e906d255d7 is an ancestor of HEAD and was first in
+  v3.19-rc1.
+- [Phase 3] 1d82db25c9b6c and 939e5a481a881 are in origin/master
+  (v7.4-rc5) through merge 22a78a25438d2.
+- [Phase 3] `git log v7.3..HEAD -- arch/nios2/`: only 7723e8cc03768.
+- [Phase 4] `b4 dig`: lore returned server errors, no match. `lei`
+  searches did not find the submission or any stable discussion of this
+  patch.
+- [Phase 5] Callers: `do_notify_resume` (entry.S:317) → `do_signal` →
+  `handle_signal` → `setup_rt_frame`.
+- [Phase 5] `kernel/signal.c:4545`: `__save_altstack` uses the unchecked
+  `__put_user`.
+- [Phase 6] Local blob `a5b93a30c6eb2` equals the patch's preimage
+  index, and `git apply --check` succeeds on v7.3.6.
+- UNVERIFIED: no runtime reproduction on nios2 hardware or QEMU. That
+  supervisor-mode stores to kernel addresses succeed is inferred from
+  the uaccess implementation and the commit message.
 
 **YES**
 
- tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/nios2/kernel/signal.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-index 2523c07a16c65..99a81bbe66934 100644
---- a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-@@ -164,8 +164,10 @@ static void test_fexit_bpf2bpf_common(const char *obj_file,
- 		goto close_prog;
+diff --git a/arch/nios2/kernel/signal.c b/arch/nios2/kernel/signal.c
+index a5b93a30c6eb2..73a99c348158d 100644
+--- a/arch/nios2/kernel/signal.c
++++ b/arch/nios2/kernel/signal.c
+@@ -186,6 +186,8 @@ static int setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ 	int err = 0;
  
- close_prog:
--	for (i = 0; i < prog_cnt; i++)
--		bpf_link__destroy(link[i]);
-+	if (link) {
-+		for (i = 0; i < prog_cnt; i++)
-+			bpf_link__destroy(link[i]);
-+	}
- 	bpf_object__close(obj);
- 	bpf_object__close(tgt_obj);
- 	free(link);
+ 	frame = get_sigframe(ksig, regs, sizeof(*frame));
++	if (!access_ok(frame, sizeof(*frame)))
++		goto give_sigsegv;
+ 
+ 	if (ksig->ka.sa.sa_flags & SA_SIGINFO)
+ 		err |= copy_siginfo_to_user(&frame->info, &ksig->info);
 -- 
 2.53.0
 
