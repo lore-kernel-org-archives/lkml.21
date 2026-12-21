@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874150;
-	b=TIoc9CnTfcmbMk2iU7qgWMW4F1gtV7tFObyb/YAJINx6fQodcRq7nqwhMsfpiMuwfIRE
-	 6pMEyVic5zPDNSI1LE+8GXeaEWWLYJfaI4fEQAsNcBL9ECyxlhKiRzsd2UY/dkpA9oMTF
-	 NNqOx6oV8xEkBWvrRxvMZW3mdzGu4o9VQ6Jv8MlGGbdgvvSS51EVTB3R/iodiv9FABV8L
-	 1oUq77M5Z6bTufV+2yD0JVhrNLR1h5FZXYPYBcnl84WlDIGock44VVJfEKRs3fBmT2lYb
-	 gH8A5hdAy/Ki5n0j5pNQMpSe87+DpEo3Uh4ceqTa+Z/jD25fde9d/lUofGQii/iHjUw==
+	t=1797874155;
+	b=KEHew5BM/l7qygjmuKsq1klKdx9ktY1hJpg8bI9IiEQ42JiJqKN2f3rdzWtBznOsc6Ze
+	 N8te5WwQvyBLM38b3sB/0qcsU50syD+Ovop9fxKTq8woj6Yo8K7DkwOSXvdVsk3aWhK6r
+	 UAS6e1EoQYnCIEj2VsHHVmaeqV7U1dwQdneYOnL/wH8pjqOY6n9ir06KHEDSAiwUaqmO7
+	 IvX0Y2dTLDhHEyzje85UYwL80l6fXvpr9y0DpH1k/JiSSMjsgc/esaoOLc381lIphe06H
+	 KwinotyIK8VDXhTXbAK5DJkO1bynRFLOCYU56G9UTCFtQ91kbbqtLdKzVWzp390NOyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NLU6XdUNsIkR7+JU+52zsy48l61C7nQnzsvS5vYw9sk=;
-	b=ABvq4ukuppdYY+IbgBuL9TheFm0uTPVAFyJ8V0VXWMBtzOyT60DO7WaQFT/ESbYk9Lx8
-	 53nxf3MW0980xxZNFTHYu1MbqFhShKzJy0eEPb6izKZqS+7P3frnetnADQYPN8467+6pY
-	 rWI5AKiWMJuQYrhrFSrDflfxGTk08zCkeKVvB7Frbj33/mgrqsqXw8K2v9Ed1US7AzPEt
-	 FuSAitA0MP//XhqdYR9+K+z9Qt1QMp2N7SLFb06W2xZcThukRA+WzQMPvjHb8Z0zRIJbG
-	 il7YohYaQCbWlycZROFyB3eQoouzdwpzh8s1YQrnI7bKuRdFdzOp4VHaWxBKzENZOtA==
+	bh=LD3+0EPZM7vKspaPcc7vvml4n4legdt32LZTfOK81Aw=;
+	b=ChcZSq/kdBVa8ujsGPD/RO0DP4EdTN24i4+smFtNxYTGFZOXchI4idxhtbDF67/UgKD4
+	 RJ8JEjb7X+l7U6WtSDctq0bMkMHyTKY8yP7MwpL+0uRK71zO+onK+mWp5X40NbSfR+6Gu
+	 9SHC+eWiPK/kW6R04+i94gqy2trC2S9kwRkBQhsPl10oZDSfPH/Y8Tc9WaNGJtSOZ5u5A
+	 QE7mb654FpATD1rPABS0Bhg4cz8P+0TeI7NloOpL2xagrTh6n9++CgPNyvccmzN4SJcCw
+	 YCo/nUVd9b3QdV3CUShMfpfJK5u5L6EbZFlB9wiVAzuiU1RVS/DkFcVDb3pgqpyGG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQvWHXF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf61VfDQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F406093175;
-	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C363A6093EF8;
+	Mon, 21 Dec 2026 17:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQvWHXF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182EA1F008B3;
-	Mon, 21 Dec 2026 17:29:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf61VfDQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A4F1F000DE;
+	Mon, 21 Dec 2026 17:29:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874149;
-	bh=NLU6XdUNsIkR7+JU+52zsy48l61C7nQnzsvS5vYw9sk=;
+	s=k20260515; t=1797874155;
+	bh=LD3+0EPZM7vKspaPcc7vvml4n4legdt32LZTfOK81Aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FjQvWHXF4YZ8aElJDicnnHFsL3bke+juNZbXtxES+IEEXvaiRX2i4oNe9jNIYUZU+
-	 lAtjCcpsefQA437R25yGCm0NxKjBDudx3JhLONxgCepmXhsKj5/ssLMLYZfdOj7Nwp
-	 6AsORceFWUOSgfuYaMATYbKvf4a2Ncu4wiJTPrlZqrN+EoWdvArOKk/NCLZ1xWFICf
-	 GYIjW5EriRZELNwQv0X0nCkbMzR0jG3xb3jMzemBpkzdn1GJFqXE/ZvhdQXmlDNfRZ
-	 mgvHbtjGYZsg03eXnsuwOIenGLhBPaEkL1aoSnt+cyKe4ng/ZlPbTJDBI4omi3ES6K
-	 Im2tF8s5LhA7w==
+	b=Lf61VfDQ5CN+pgCJK1K6elmpl5EMzsBw7FVCGGW12pysTzGA2qkcvk01vFBMdDfLK
+	 zTvVy6LHPArhwJoX6SkjEpkfqECf1SQ32zDAGCDNbTDp0njFN6zCzOHmao0hcLgbEo
+	 0kt0GYnUo/DwSckvHZVvGT24RD1t6JPD0B75cpqhUHdEjcMfD4RFL0NPJXGQl7XOjf
+	 Cowbg3CZ1VxrvPNWv0rp/WSVmhbxZN4L6JcIpVZTtHmN501tzh9DXx0YOBtyIl1EAo
+	 25Vgrcaj6nqDhca3QaEck5/XAGPQi7jKBPAIkD7T8uMuG4EJId0QrcwrLJfw33GhT8
+	 F2ak/9b7BlmVg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Logan Gunthorpe <logang@deltatee.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: Octeon: offer the RedBoot parser when it is modular
-Date: Mon, 21 Dec 2026 11:57:00 -0500
-Message-ID: <20261221171316.1184659-505-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix chan_status_irq cleanup on create() error
+Date: Mon, 21 Dec 2026 11:57:03 -0500
+Message-ID: <20261221171316.1184659-508-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,267 +71,313 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Logan Gunthorpe <logang@deltatee.com>
 
-[ Upstream commit 17b0e14d7bb155299c7702dfe81973052001cadb ]
+[ Upstream commit 268f9159ebf38a7ed134e5008e705d8ff99e1c20 ]
 
-The bootbus flash driver lists "RedBoot" among the partition parsers to
-try under "#ifdef CONFIG_MTD_REDBOOT_PARTS", so building that parser as
-a module drops it from the list and the partitions on such a chip are
-never found.
+chan_status_irq stores an MSI-X vector index, but err_exit freed it
+with plain free_irq() instead of pci_free_irq(), which would free the
+wrong Linux IRQ. The guard also treated a valid vector index of 0 as
+unset, skipping the free entirely in that case and leaving the handler
+registered against soon-to-be-freed swdma_dev.
 
-Use IS_ENABLED(), like the USB device-tree fixups in octeon-platform.c.
+Initialize chan_status_irq to -1 and use the value being non-negative
+to signal when to free it with pci_free_irq().
 
-Untested - I have no board with RedBoot partitions; the change is by
-inspection, in the same family as the two above.
-
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
+Link: https://patch.msgid.link/20260902062153.31048-6-logang@deltatee.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `17b0e14d7bb1` to the checked-out **Linux v7.3.6** tree. With
-`CONFIG_MTD_REDBOOT_PARTS=m`, the Octeon flash driver omits the name
-that tells MTD to look up or load the RedBoot parser. I reproduced the
-omission in a MIPS64 driver object and verified that the one-line patch
-restores the name. The patch applies cleanly. Hardware partition
-discovery remains untested.
-
-## Verification
+**Backport `268f9159ebf38` to the checked-out Linux `v7.3.6` tree.** A
+failed Switchtec probe can free `swdma_dev` while its threaded IRQ
+handler is still registered. The patch fixes both the vector-zero case
+and the mismatch between a PCI vector index and a Linux IRQ number. It
+applies cleanly and the patched driver compiles.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `MIPS: Octeon` and the action verb is
-  “offer.” The stated intent is to let the bootbus flash driver try the
-  RedBoot parser when built as a module.
-- **1.2 Record:** `git show` confirmed three trailers: `Assisted-by:
-  Claude:claude-opus-5`, `Signed-off-by: Orgad Shaneh
-  <orgads@gmail.com>`, and `Signed-off-by: Thomas Bogendoerfer
-  <tsbogend@alpha.franken.de>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailers.
-- **1.3 Record:** The author describes missing flash partitions and
-  identifies the preprocessor guard as the cause. The message gives no
-  affected release or crash trace and explicitly says the author had no
-  board with RedBoot partitions. [Original submission](https://lkml.iu.e
-  du/hypermail/linux/kernel/2609.1/18190.html)
-- **1.4 Record:** This is an explicit configuration bug. The subject
-  says “offer,” but the body describes an existing parser that the
-  driver unintentionally omits.
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `dmaengine: switchtec-dma`. **Action** `fix`. The
+stated intent is to release the channel-status IRQ correctly when
+`switchtec_dma_create()` fails. |
+| 1.2 | `Reported-by: Sashiko <sashiko-bot@kernel.org>`. `Reviewed-by:
+Frank Li <Frank.Li@nxp.com>`. `Signed-off-by: Logan Gunthorpe
+<logang@deltatee.com>` and `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. Two `Link:` trailers point to the [original report]
+(https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kern
+el.org/) and the [patch submission](https://patch.msgid.link/20260902062
+153.31048-6-logang@deltatee.com). The commit has no `Fixes:`, `Tested-
+by:`, `Acked-by:`, or stable `Cc:` trailer. |
+| 1.3 | The body describes two cleanup failures. A valid vector index of
+zero skips cleanup entirely. A nonzero index is passed directly to
+`free_irq()`, which expects a Linux IRQ number. The body identifies the
+stale handler and its soon-to-be-freed argument. It supplies no affected
+version, crash trace, or runtime reproduction. |
+| 1.4 | This is an explicit bug fix. The cleanup determines whether a
+registered handler can outlive the object it accesses. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` reported one insertion and one
-  deletion in `arch/mips/cavium-octeon/flash_setup.c`. The sole hunk
-  changes the file-scope `part_probe_types[]` initializer. No function
-  changes. [Parser list](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:23)
-- **2.2 Record:** I compiled and ran the exact before-and-after
-  initializers with this tree’s Kconfig macros. All six results matched
-  the table below. [Kconfig macro definitions](/home/sasha/linux-
-  cve/include/linux/kconfig.h)
-
-  | RedBoot configuration | Before | After |
-  |---|---|---|
-  | `n` | `cmdlinepart` | `cmdlinepart` |
-  | `m` | `cmdlinepart` | `cmdlinepart`, `RedBoot` |
-  | `y` | `cmdlinepart`, `RedBoot` | `cmdlinepart`, `RedBoot` |
-
-- **2.3 Record:** This is a tristate logic error on the normal probe
-  path. Kconfig represents `m` with `CONFIG_MTD_REDBOOT_PARTS_MODULE`.
-  The old `#ifdef` misses it. `IS_ENABLED()` recognizes both enabled
-  states. [RedBoot Kconfig](/home/sasha/linux-
-  cve/drivers/mtd/parsers/Kconfig:153)
-- **2.4 Record:** The fix is minimal. The driver supplies a string and
-  acquires no link-time dependency on module code. The only additional
-  work is a RedBoot lookup and possible module load and flash scan when
-  `cmdlinepart` has yielded no partitions. [MTD parser
-  loop](/home/sasha/linux-cve/drivers/mtd/mtdpart.c:686)
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/dma/switchtec_dma.c`, **4 insertions and 2
+deletions**. Both hunks are in `switchtec_dma_create()`. |
+| 2.2 | The first hunk initializes the signed `chan_status_irq` field to
+`-1` after allocation. Successful IRQ registration subsequently stores
+the hardware vector index. The second hunk changes `err_exit` to release
+every recorded index `>= 0` through `pci_free_irq(pdev, index,
+swdma_dev)`. Failures before registration skip the release. |
+| 2.3 | **IRQ resource leak with possible use-after-free.**
+`pci_request_irq()` registers the handler on `pci_irq_vector(pdev,
+index)`. The old cleanup skipped index zero and could look up the wrong
+IRQ descriptor for other indices. The IRQ core also matches `dev_id`, so
+a wrong-number lookup can leave the real handler installed. |
+| 2.4 | The PCI release helper uses the same translation and cookie as
+registration, waits for executing handlers, and frees the allocated IRQ
+name. The driver already uses this helper on normal removal. Regression
+risk is low. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame -L 22,29` traced the guard to David Daney’s
-  `5b3b16880f404`, which introduced the Octeon flash setup. The parser
-  was already tristate in that commit. Ancestry checks place the
-  introduction after v2.6.28 and in v2.6.29, and confirm the commit is
-  an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the blame-identified commit independently confirmed both the original
-  guard and its use in partition discovery.
-- **3.3 Record:** Path-limited history shows that `5851becb5bae1`
-  converted MTD registration and `7f481716bc904` moved flash probing to
-  device tree. Both retained the guard. The candidate was submitted as
-  patch 2/2.
-- **3.4 Record:** Author-filtered MIPS history shows other Octeon
-  contributions from Orgad Shaneh, including the modular USB fix
-  `126f16e0a1b35`. `MAINTAINERS` identifies signatory Thomas
-  Bogendoerfer as the MIPS maintainer. [MIPS maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18207)
-- **3.5 Record:** Patch 1/2, `f1dd1f0c8d595`, changes OHCI bounce-buffer
-  sizing in `dma-octeon.c`. Inspection of both diffs and the clean
-  application check confirm that the RedBoot change stands alone.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the request, saved index, faulty guard, and
+`free_irq()` call to Kelvin Cao’s `30eba9df76adf`, “Implement hardware
+initialization and cleanup.” Ancestry checks place its first mainline
+release in **v7.1** and confirm it is an ancestor of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target. Inspection of the blame-identified
+commit establishes where the mismatch originated. |
+| 3.3 | Local history includes `01b4ef445a756`, which frees channel
+allocations on registration failure. Its diff leaves the faulty status-
+IRQ release in place. The candidate belongs to a series and fixes a
+distinct resource. |
+| 3.4 | `MAINTAINERS` lists author Logan Gunthorpe as a Switchtec DMA
+maintainer and Frank Li as a DMAengine reviewer. Logan’s local history
+includes fixes for this driver’s descriptor double-free and resource
+leaks. |
+| 3.5 | The preceding upstream commit `50bf400915d30` changes a channel-
+release helper’s return type. The candidate uses no part of that change.
+Its required field, PCI helpers, and error label all exist locally. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig -c 17b0e14d7bb1` matched the submission by
-  patch ID. `-a` found one revision, v1. I read the four-message series
-  with `-m`. Bogendoerfer replied that he applied the patch to `mips-
-  next`. The thread contains no objection, requested change, hardware
-  test, or stable nomination. [Original thread](https://patch.msgid.link
-  /20260915081828.25800-2-orgads@gmail.com) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/09/26/515)
-- **4.2 Record:** `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-
-  mips@vger.kernel.org`, and `linux-kernel@vger.kernel.org` as the
-  original participants. The maintainer replied directly.
-- **4.3 Record:** The submission contains no separate bug report.
-  Subject and symptom searches found no independent report of this
-  configuration failure. The number of affected users is unverified.
-- **4.4 Record:** The thread confirms that the board observation in
-  patch 1/2 concerns USB. It supplies no hardware test evidence for
-  RedBoot.
-- **4.5 Record:** I found no stable-specific discussion in the retrieved
-  messages or indexed searches. Direct stable-archive requests returned
-  HTTP 403, including on retry, and the list-filtered archive query
-  returned HTTP 404. An exhaustive negative result is **unverified**.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the commit by patch ID to **v6 05/10**.
+Archived messages show this particular fix in v2 through v6. Frank Li
+reviewed v3. The v6 cover says the retained patches were unchanged from
+v5. The reviewed thread contains no objection or stable nomination for
+this fix. [Frank Li’s
+review](https://lore.kernel.org/dmaengine/amfFzMyBpD5sQw6u@lizhi-
+Precision-Tower-5810/) · [v6 cover](https://lore.kernel.org/dmaengine/20
+260902062153.31048-1-logang@deltatee.com/) |
+| 4.2 | `b4 dig -w` confirmed that the submission included DMAengine
+maintainer Vinod Koul, reviewer Frank Li, Switchtec DMA co-maintainer
+Kelvin Cao, and the DMAengine, PCI, and kernel mailing lists. |
+| 4.3 | Sashiko flagged the mismatched IRQ and vector-zero case as high
+severity during code review. The report identifies a possible stale
+handler. It supplies no observed crash or affected-user count. A later
+automated reply also questioned vector teardown. The local probe caller
+explicitly calls `pci_free_irq_vectors()` after create fails. [Original
+report](https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@sm
+tp.kernel.org/) · [v6 review reply](https://lore.kernel.org/dmaengine/20
+260902063456.2C11B1F000E9@smtp.kernel.org/) |
+| 4.4 | Follow-up `5b4c561554b2f`, **v6 06/10**, releases the status IRQ
+before freeing individual channels. That closes an earlier window during
+channel teardown. The candidate independently fixes the handler
+surviving the final `kfree(swdma_dev)`. The follow-up also passes an
+apply check on top of the candidate locally. [Follow-up submission](http
+s://lore.kernel.org/dmaengine/20260902062153.31048-7-
+logang@deltatee.com/) |
+| 4.5 | Separate stable-list discussion remains **unverified**. Direct
+stable archive searches returned HTTP 403, and the web search found no
+matching discussion. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** Source inspection identified `part_probe_types[]` as
-  the sole changed object and `octeon_flash_probe()` as its sole
-  consumer. [Probe call site](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:113)
-- **5.2 Record:** `octeon_flash_init()` registers a platform driver
-  matching `cfi-flash`. The platform core invokes its `.probe` callback.
-  This puts the affected code on the device-binding path. [Driver
-  registration](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:122) · [Platform probe
-  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1507)
-- **5.3 Record:** After a successful CFI probe,
-  `mtd_device_parse_register()` passes the explicit list to
-  `parse_mtd_partitions()`. MTD looks up each named parser, calls
-  `request_module()` on a miss, and retries the lookup. The RedBoot
-  module registers `parse_redboot_partitions` and declares the exact
-  alias `RedBoot`. [MTD registration](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:1147) · [Parser lookup](/home/sasha/linux-
-  cve/drivers/mtd/mtdpart.c:705) · [RedBoot registration and
-  alias](/home/sasha/linux-cve/drivers/mtd/parsers/redboot.c:319)
-- **5.4 Record:** On success, RedBoot reads the flash image directory
-  and MTD registers its entries as child partitions. With the old
-  modular configuration and no command-line partitions, the Octeon
-  driver supplies zero fallback partitions, so MTD can register the
-  whole flash device alone. Users can observe the missing partition
-  names in `/proc/mtd` when procfs is enabled. [Partition
-  registration](/home/sasha/linux-cve/drivers/mtd/mtdpart.c:720) ·
-  [Whole-device fallback](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:1151) · [Procfs listing](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:2574)
-- **5.5 Record:** Nearby Octeon USB fixups use `IS_ENABLED()`. The
-  SA1100 flash driver also supplies `"RedBoot"` by name after
-  `"cmdlinepart"`. [Octeon USB precedent](/home/sasha/linux-
-  cve/arch/mips/cavium-octeon/octeon-platform.c:21) · [SA1100 parser
-  list](/home/sasha/linux-cve/drivers/mtd/maps/sa1100-flash.c:256)
+| Step | Record: |
+|---|---|
+| 5.1 | `switchtec_dma_create()` is the only modified function. |
+| 5.2 | Its sole caller is `switchtec_dma_probe()`, the driver’s PCI
+`.probe` callback. Creation runs during device binding. The registered
+status callback runs in an IRQ thread. |
+| 5.3 | Create allocates MSI-X vectors, reads the status-vector index,
+and calls `pci_request_irq()`. The handler uses its `swdma_dev` cookie
+to traverse `dma_dev->channels`. The error exit unmaps the BAR and frees
+that same `swdma_dev`. |
+| 5.4 | The verified path is PCI device probe → `switchtec_dma_probe()`
+→ `switchtec_dma_create()` → post-registration error cleanup. Manual
+driver binding is owner-write-only in sysfs. No direct unprivileged
+trigger was established. |
+| 5.5 | Both normal status-IRQ removal and per-channel IRQ cleanup use
+`pci_free_irq()` with the saved vector and matching cookie. The create-
+error call is the inconsistent one. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. The local file contains the original guard at line
-  25, and its blob exactly matches the candidate’s parent. [Local
-  guard](/home/sasha/linux-cve/arch/mips/cavium-octeon/flash_setup.c:25)
-- **6.2 Record:** `git apply --check --index` passed. In an isolated
-  build, I cross-compiled the original and patched MIPS64 flash driver
-  with `CONFIG_MTD=y` and `CONFIG_MTD_REDBOOT_PARTS=m`. ELF inspection
-  found only `cmdlinepart` in the original parser strings and both names
-  in the patched object. The compiled parser object advertised
-  `alias=RedBoot`. Clang rejected the default CN63XX pass-1 erratum
-  assembler flag, so both builds used `CONFIG_CAVIUM_CN63XXP1=n`.
-- **6.3 Record:** File history, a path-limited RedBoot search, and
-  inspection of the actual local parser list found no equivalent fix.
-  The working-tree file was unchanged by the checks.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+The faulty guard and raw `free_irq()` call are present at the [local
+error exit](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1326). |
+| 6.2 | `git apply --check --verbose` accepted both upstream hunks with
+a one-line offset each. No edits or prerequisite patches were needed. A
+temporary patched copy compiled to an x86-64 driver object against this
+checkout. |
+| 6.3 | Local file history, the IRQ-related history search, and
+inspection of the current function found no equivalent repair. The
+earlier channel-allocation fix leaves the mismatch intact. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
-  in the Cavium Octeon platform flash driver, built under `CONFIG_MTD`.
-  [Platform selection](/home/sasha/linux-
-  cve/arch/mips/Kbuild.platforms:10) · [Driver build
-  rule](/home/sasha/linux-cve/arch/mips/cavium-octeon/Makefile:18)
-- **7.2 Record:** The last 20 path-limited Octeon commits show ongoing
-  maintenance, including USB configuration fixes. The flash file’s
-  latest local change was a DT include update in 2023. Blame shows the
-  parser guard survived that work.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in reach. This is the DMAengine driver for
+matching Switchtec PCI functions. `CONFIG_SWITCHTEC_DMA` controls its
+build. |
+| 7.2 | The subsystem is active. The latest 20 local `drivers/dma`
+changes include fixes for probe cleanup, IRQ handling, and channel
+validation. The Switchtec file itself has received several targeted
+fixes since its introduction. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users run this Octeon driver on CFI bootbus
-  flash, rely on a RedBoot partition table, and build the parser as a
-  module.
-- **8.2 Record:** The omission is deterministic at probe when
-  `cmdlinepart` supplies no partitions. The corrected path requires the
-  module to be loaded or available to load at probe time. The traced
-  trigger is device binding. No ordinary unprivileged syscall trigger
-  was identified.
-- **8.3 Record:** **HIGH functional impact for the affected
-  configuration.** The RedBoot-defined partitions are unavailable as
-  individual MTD devices. The evidence establishes loss of partition
-  access. A crash, boot failure, or data corruption is unverified.
-- **8.4 Record:** **High benefit for affected systems, low regression
-  risk.** The compiled configuration matrix isolates the change to `m`,
-  command-line partition precedence is preserved, and the driver uses
-  MTD’s existing module-loading path.
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is hardware- and configuration-specific. It requires a
+matching PCI device and an enabled Switchtec DMA driver. |
+| 8.2 | Registration of the status IRQ must succeed before a later probe
+step fails. Verified exits include zero configured channels, failed
+channel enumeration, and failed DMAengine registration. Clean probes
+bypass the faulty exit. Field frequency is unverified. |
+| 8.3 | **HIGH** severity. Vector zero deterministically skips release
+on those exits. A mismatched nonzero index can also leave the handler
+registered. An executing handler can then access freed device state. A
+field crash was not verified. |
+| 8.4 | **High benefit for affected systems, low regression risk.** The
+patch restores IRQ ownership on a failed probe with two localized
+changes. Its remaining limitation is the earlier channel-teardown window
+addressed by `5b4c561554b2f`. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes a reproduced
-  configuration defect, a verified module alias and lookup path, a clean
-  application, and a successful target-object build. The principal
-  limitation is the absence of an end-to-end test on RedBoot-equipped
-  Octeon hardware. Deployment prevalence and exhaustive stable-list
-  history are also unverified.
-- **9.2 Record:** Applying the six requested criteria to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 — Record:** The local ownership mismatch, IRQ handler’s use of the
+freed object, established PCI helper pairing, maintainer review, clean
+application, and local tests favor backporting. Exposure is limited to
+failed probes on matching hardware. Hardware runtime behavior and field
+incidence remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Six initializer tests and
-  before/after MIPS64 object checks verify the changed behavior.
-  Hardware discovery remains untested. |
-  | Fixes a real user-visible bug | PASS | The old driver cannot select
-  the modular parser, even if it is already loaded. |
-  | Important issue | PASS | Affected systems lose individual partition
-  devices for their RedBoot layout. |
-  | Small and contained | PASS | One guard in one driver, `+1/−1`. |
-  | No new feature or API | PASS | Uses the existing parser, alias, and
-  MTD interface. |
-  | Applies to this tree | PASS | Exact parent blob match, clean patch
-  check, successful patched-object build. |
+**9.2 — Record:**
 
-- **9.3 Record:** No exception is needed. This is a functional fix for
-  an existing driver configuration.
-- **9.4 Record:** The verified loss of partition discovery and the
-  narrow, tested correction justify backporting the commit to v7.3.6.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matched request/release
+semantics, successful driver compilation, and four passing isolated
+cleanup tests. Hardware runtime testing remains unverified. |
+| Fixes a real bug | PASS | The checked-out error path skips a valid
+registration or looks up an IRQ using the wrong identifier. |
+| Important issue | PASS | A registered threaded handler can retain a
+pointer to freed kernel memory. |
+| Small and contained | PASS | Two hunks, one function, `+4/−2`. |
+| No new feature or API | PASS | Uses the existing signed field and PCI
+IRQ helper. |
+| Applies to the local tree | PASS | The exact upstream diff passed the
+apply check and compiled locally. |
+
+**9.3 — Record:** No exception is needed. This qualifies as a driver
+lifetime fix.
+
+**9.4 — Record:** The candidate corrects a verified failure on `v7.3.6`
+independently of the follow-up that moves IRQ release earlier in
+teardown.
+
+### Verification
+
+- **Phase 1:** Located the commit by a path-limited subject search and
+  checked its full message, authorship, and trailers with `git show`.
+- **Phase 2:** Checked `git show --numstat --patch`, the local create
+  and remove paths, the PCI helper implementations, and IRQ-core
+  `dev_id` matching. [PCI IRQ helpers](/home/sasha/linux-
+  cve/drivers/pci/irq.c:37) · [Vector translation](/home/sasha/linux-
+  cve/drivers/pci/msi/api.c:311) · [IRQ action
+  matching](/home/sasha/linux-cve/kernel/irq/manage.c:1890)
+- **Phase 3:** Ran line-limited blame, `git show` on the introducing and
+  neighboring commits, and path-limited file and author history. `git
+  merge-base --is-ancestor` excluded the introduction from `v7.0` and
+  confirmed it in `v7.1-rc1`, `v7.1`, and `HEAD`. [Driver
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
+- **Phase 4:** The first bounded `b4 dig` timed out. The retry and `-w`
+  completed. `-a` timed out, so I verified the revisions from archived
+  message headers and the v6 cover. Direct web and raw-message requests
+  encountered errors, but the downloaded thread mailbox and `b4` archive
+  contained the patch, original report, reviewer reply, and series
+  discussion. Stable-list history remains unverified.
+- **Phase 5:** Semcode was unavailable. Scoped searches and source
+  inspection verified the caller, PCI probe dispatch, threaded handler,
+  sibling cleanup paths, and bind permissions. [Probe
+  dispatch](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) ·
+  [Status handler](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:840) · [Bind
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
+- **Phase 6:** Checked the exact tag, Makefile version, file history,
+  and clean patch application. Applied the candidate only to a temporary
+  copy and compiled `switchtec_dma.o`. The local `.config` has the
+  driver disabled, so the build explicitly targeted that object. The
+  tracked driver remained unchanged.
+- **Phase 7:** Checked the driver’s Kconfig, Makefile entry, PCI match
+  table, maintainer entries, and the latest 20 DMA subsystem commits.
+  [Driver configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
+  · [PCI driver registration](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1457)
+- **Phase 8:** Traced all post-registration error exits. Tested the
+  patched initialization, saved index, guard, and helper arguments with
+  a mock release function. The unregistered case made zero calls.
+  Registered indices `0`, `7`, and `65535` each made one call with the
+  expected device, index, and cookie. [Local registration and failure
+  paths](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1266)
+- **Phase 9:** Compared the verified scope and behavior with the
+  checkout’s stable rules and inspected the exact follow-up diff to
+  distinguish the two lifetime fixes. [Local stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
 **YES**
 
- arch/mips/cavium-octeon/flash_setup.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/switchtec_dma.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/arch/mips/cavium-octeon/flash_setup.c b/arch/mips/cavium-octeon/flash_setup.c
-index 3395acde4d60a..66d173b57c3ff 100644
---- a/arch/mips/cavium-octeon/flash_setup.c
-+++ b/arch/mips/cavium-octeon/flash_setup.c
-@@ -22,7 +22,7 @@ static struct map_info flash_map;
- static struct mtd_info *mymtd;
- static const char *part_probe_types[] = {
- 	"cmdlinepart",
--#ifdef CONFIG_MTD_REDBOOT_PARTS
-+#if IS_ENABLED(CONFIG_MTD_REDBOOT_PARTS)
- 	"RedBoot",
- #endif
- 	NULL
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index 1708e7ff840dd..fecbc6cee7c49 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1250,6 +1250,8 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 	if (!swdma_dev)
+ 		return -ENOMEM;
+ 
++	swdma_dev->chan_status_irq = -1;
++
+ 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
+ 				 pci_resource_len(pdev, 0));
+ 
+@@ -1324,8 +1326,8 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 	switchtec_dma_chans_free(swdma_dev);
+ 
+ err_exit:
+-	if (swdma_dev->chan_status_irq)
+-		free_irq(swdma_dev->chan_status_irq, swdma_dev);
++	if (swdma_dev->chan_status_irq >= 0)
++		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
+ 
+ 	iounmap(swdma_dev->bar);
+ 	kfree(swdma_dev);
 -- 
 2.53.0
 
