@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890333;
-	b=0Z0gzPNiZXJUizjpNEG/niyX6iQwoHYEuCsYhvfrsJWMNHl7egUJtIzO0IbWpEkAbIpY
-	 VgIY2IwHGZsm19wlPmMoPkjvG4EH8ujCpKKXV2FRJlHHhEN7W2l+So/va7lNy2iiNgvix
-	 AQv+GxwHyY6S38yC3dcUG6uSSESpWnpjnnYjMVOR2hoU2Wl3ZZfgWmdSPpRxaXwM12yw8
-	 nW8+QxyQ0k/0NZlMXNQ0Per2S4lKKKuQbuNZMft+nqFTGAsrJ83eaZrnTnS2yPrTnsJXu
-	 cSTqTFnYmn95nwKNStxmt9HizwGkoAk/wzcAKAFo7KPAraaKDsa0Ig39AZIkL1Hn+5g==
+	t=1797890408;
+	b=t4LzqrUEI+FaHzRqTqOB47W5bZayaUDEutE872VnbOPOvKg60jadDhnQcwDuvUW3ym7E
+	 q7bG7QR3nNjEKxLvwwIhoWc2u5AdtjHntzLsS08DpqHrO7dVr0F7v6/3FjtKhJ0o30O1c
+	 O/PM7nifacsvt0ijcChoTDppTxrSUgt+GEaVV1LWzCS2PZn9MxdjKkxPMpe9NMK2mC8Kr
+	 bRwM3RGub5W3htyPPtN5AK2Yy/jO1mUluZPp3LiM2zt4Nqh18KN7g/hjEul2m1M4YgnZc
+	 XeCOHXyILQx+PX8V9y6ZEWQwbh/l8oYBjDU07gZTwlyZCHEDKU/0AK1utqC4O3JL4NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890333;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
-	b=hyeaYPK+r3XWPs2cM8e2ocL5ojS28gnVZekJ6pUx2dP1yEUzFwTfTzjrcDkrH9w/C960
-	 C7SPhuK+qBxEGafWtGB9GOqvMtyfHKgcyuDs4GYgUw24ksFdt1lSfe1/NV7PB+2q5ZxAr
-	 JE07tBKSEKwVWC5JViHjfpMj+1sF54kWCJwxmEujo5ovB7MbZ0MtxS57b+QDcnG7799pZ
-	 B0DC1+thszoAuyS8EzfYImyF//+lb7BEoqmc8n7+TsApiwMEVJ8f4PKRQapiTWLIEpyxx
-	 8SygtAVpPjWAmrgwwqMHjHR6s0H4Bsax6FaLkfLyxQJxWoS+aa9wFUzLxhdDZxnuK9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890408;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p0fUooxhMvLkxwtcRKqUqvttR44e5AMUaWjyKP3q0JQ=;
+	b=JAkBZAft9v4bJqjwvA7Cs3MaLovokhCom0qxJe+elC9dcwSY7L6EhWO66hm0kDJYjtMc
+	 v2GbwAv67gdeyTzjpZ9VGEPx/7njtbNfSks4H8WfOYc3Rz4Hc4rnDY+zpmNv/MbA6PklF
+	 J+32Swr+oWAyLjprU+CvK6FH7gV4FrgTXmiSvtuplJpSaAaKZEhVSTkmSr7UsZ9O8a4zK
+	 8JHOwJ7XUcX2VpwxprFlKTP0NUTvivlpo1AIzdhfYS+47kXPDNMLDWUdlye8GcjH0JwcT
+	 6VoozuRzFWVd/4GVl+3Hkj5wsw9dIb4U5BA1Ru/Rgjb6pDI49QrcHqdScm4gxvrr1HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wuJhLEOW;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A54606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5AD606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5AD606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so1639745e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:58:52 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wuJhLEOW
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8633b750a12so112039a34.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:00:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797890407; x=1798495207; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p0fUooxhMvLkxwtcRKqUqvttR44e5AMUaWjyKP3q0JQ=;
+        b=wuJhLEOWbjLqBqrzCJzUcxaCa24ikYLynHtOWGj+YFTizSAGgD2oQ5xNFuZrOkx9tq
+         5qlvuHLeN9SCxBby4w75WMcETX9+wFF+p1JS98Y3RWekrwenezGGdkHtBv67rHpa25js
+         d7CQ2TSGmdqIz5m08AM7Mh93xSvclBpjfpAycMBjDEro+MOtsn7bguSchL1ygyNe/dhu
+         OYR/KecUj2xadQet631/eGccrg0pAco65i/ml6DBlLgUZOKmCqvJBGCxU3v/gr4ngU/m
+         oz3lPc/n5RnqTVA+/nns6Rt/4r2WicoBmsETlzDrwZwvIbMsHDAM6Y/UpedHyZdLNXGq
+         MrrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890331; x=1798495131;
+        d=1e100.net; s=20260707; t=1797890407; x=1798495207;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
-        b=k2ka390ryiZEeLDI5Cz9qStS5PfqC1yzBtAXefZWufTaC8nZ3nn9ndncviPnGNwqAl
-         KXdBjmBa5if75CIlyk58fBt/NxfYHoTJDqrN+f0nLFebJ9lL380E0ohC3aiZ+7D0xakW
-         C9aNf5b7uqkmdTzkN07ZMKNRM6eNb7tYiXyZ8x+6wW5+SgxPOrJL1ux7mGdD43JETAFc
-         odFd6H4XMcW4BKlWU2lC2rEQ/ws+4ujByq7Qr90/ShTJZzIBf7UeEwSeeGoX+FG7YdsG
-         AyCYPq7vgKuieLR6jJaszORd+s6UwX1sDSdBD/JUGrmyeHA3JLzWnNAugPkQjgxukwcX
-         aA1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHv114H+LJxFaCVfeUI78M+7KYRXY5QCrePr1bp9K5qsmzwDg05ry1KxpGYNnpqJezdEb71jxxOEMKeIyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJxlMhfRRRgIqOJJbVJ9vdn3eOsHu83v67W5M29EVwjnZ3o4Yy
-	2HTS98+r1jC8n1Sl1RG9GimBqO4Gg2zb6eZUA9PsoAHbqAqt974jIGYf
-X-Gm-Gg: AZFdTZf3OIBHYewi2y1z1AmflncrmtcV3XtaSQm4pKsb3Y1EU9bhKHOxpfTVnlJGpjZ
-	HT28zvPmA+mk0jzXicsVnnjp5u/NjQmrhdqqG/DIvYj56R0t6rJSVqXN+CgcDtiCb8kL9Bac60z
-	ZZf1VpLBnenPI40z4B6oRUqwi8kuri8dcndWLzYtEpK7oErnCA6vLNqUHwFG+IeWtvLE9EHi0Lw
-	cIScbWFJDPIDVzEEWuIWdKjgGUAfkYDsydgLBLJP9aabYXwij4bSzOUlwxQeri59Wy9Bio8kFiU
-	tlndjCSk+EsR9Tb4CfL42XkFXNKPioIN/59SkUfNuRnj2npDgjiz3XKk/IXMRLeSXZliQEp/Zl/
-	zijhdeDWTr9sEWGXjn3T1BlOns2jM5UG29WHUXHo/sUJBL3IaoJ6FKlPyXcwGZxGtsEgpCW1fIG
-	3S43mNvpyMPDSPgdAtdHPXVgOgzOxnHsluJEFrerzToff/uqU3nP9u1D8m/ZubUI6/5uXlhEBmt
-	oh9mN7n07HGZ/XVrWup9fbPbfVNeuAM2guclJmJA94mI873HNQ3fcfRpfN2lBJLnNY11Jn3Lk2C
-	YQGOwzUB7llMhYcxWTgfA6Yfd0NyEAV74oYuvBCHuXPswQscNRx64jTx015bfieKHXOgmoVdHnu
-	EmKWPAjJPVhpOqoEqIJhU+RgCbDVaq01/K1bJLqeCucFeEBYJVbf3HPo+8MFcAMJ6Pi8=
-X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdcf8cc1a8mr2209735e9.16.1797890330595;
-        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm244292515e9.6.2026.12.21.13.58.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on Amlogic
-Date: Mon, 21 Dec 2026 21:58:48 +0000
-Message-ID: <20261221215848.1182615-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
+        bh=p0fUooxhMvLkxwtcRKqUqvttR44e5AMUaWjyKP3q0JQ=;
+        b=adlQ4O9NV0WSc6nmZW1k/9+AXoVkv310hYKb7E93BtZOCqa8dXiquyh2N23t4wZOKf
+         O6bakI9usYayIsMpAviEcZ9lUi9wVlK+IEvXdS3B4BNhWbwG4aTYZLjbHK+yBccNBTiA
+         zpQv3/HyFMjVZ4iJ8sP35ZMMSJ+7QDAzMvvK5R9G46Qx98sSNuP3HAOnrsdLT5CvbO8G
+         XyVzszqhXKlVT8wVh0kZMqAyKdjQpl67fTl7IPwOY8ZsMbtiAjpnQbhX6WyWdLmTqp9s
+         Gg0LqZEip3BzmMES/fu+CKLbAN9M0KBX3Bcxrqem/r9dm09lSN/fX3BjJbJoVSZDQ2N+
+         pQ0g==
+X-Forwarded-Encrypted: i=1; AL+hErFJiYGYnkBgRLqIxqcaQnYD6baCyqopyV2pPh0NpiY7zy7+1gSVZFKSjeQQOQiMBwbKAocRtlcLqDRfCeY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8qtQkVbeeEfYkzT8j3cdsOU00GYoJLKurrfhpvweHrF8FMQN5
+	wyoooEoaiPbvS/vJHKBQsqAIS6mxAvWtQgOBmQ9AHwGWQ3sP1lY3CxK5
+X-Gm-Gg: AZFdTZe4wQa8GyqDMvHJhAoo0gB9UJ4OFghhNfP5VkuF8MlQjkE+nEZWHnBos8DAMa4
+	hcpy1LHB8IcFXDcTc9m2JD7JLQBh/G2pldTeTovRtTLVn0zduBIaKOpl15pyEEkFKIOrBWBdTtk
+	XeNw6vBbUFy7IKNBoXlO04y6pC1Bw5bVYEBIGkj0gDZdGf36f685jCfY3wPfq34cgGHeaZ6qemT
+	YKBOgf7lhww4GH/q4gWrdhIpCFyBmGzjINfsesVv7LrZcsVAthiwqNzrqRQuYgNR6VXcKzUCcge
+	rMOXAwpoN1DjpyMixUNlTeQDOJmftUZ1AqcVsTwmlMG3EKTmwIVW7+CS2dHeJ4VC0tKydioPCsa
+	pxxF1St0HbF5vH2vKooei+Z4ssURz7Ce+9IWynCJdQCls72bXVDtCYsE7tM8l5YruRSRP1BLplR
+	zWY9eD/YEjuuqvhNXbE9YQBqYah8wXpzFMcfDhBWduYlJqCXfEFUUv7aOu8R/3y2CgvrjFlkyf7
+	scmj0PvaNJ1DU+K+F6S3iECsWbg7eeH/UiYes0glveU1CPHcwIp+J6NZqL8iuyQp6xtUg04faJh
+	18Cv/DMHKdWPtn0HHBvVUXP0zik4+A2QkVcLbhsXfWiFeMkTkg==
+X-Received: by 2002:a05:6820:c7cc:b0:725:897d:d89b with SMTP id 006d021491bc7-73ac720cf5emr36374eaf.67.1797890406918;
+        Mon, 21 Dec 2026 14:00:06 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512098a3e0esm8584609fac.3.2026.12.21.14.00.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 14:00:05 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v2] ntfs: check the new name of a hard link against windows_names
+Date: Mon, 21 Dec 2026 14:00:01 -0800
+Message-Id: <20261221220001.46608-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,103 +101,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel reads only the first rates of a clock and then the last one,
-which should be the maximum. When asked for only the last rate, the
-Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
-for the CPU clocks. The CPUs are then limited to 1704 MHz.
+With the mount option windows_names, creating or renaming a file with a
+name that Windows cannot use fails with -EINVAL.  ntfs_link() does not
+call ntfs_check_bad_windows_name(), so a hard link can still get such a
+name.  ntfs_unlink() does call it, so the name cannot be removed again
+on that mount:
 
-Reading the full list returns the correct rates.
+  # mount -t ntfs -o windows_names /dev/vda /mnt
+  # touch /mnt/PRN
+  touch: cannot touch '/mnt/PRN': Invalid argument
+  # touch /mnt/good
+  # ln /mnt/good /mnt/PRN
+  # ls /mnt
+  PRN
+  good
+  # rm /mnt/PRN
+  rm: cannot remove '/mnt/PRN': Invalid argument
 
-Fixes: 26d04d592a47 ("firmware: arm_scmi: Use bound iterators to minimize discovered rates")
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Check the new name in ntfs_link() as well.
+
+Fixes: af0db57d4293 ("ntfs: update inode operations")
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
+v2: leave through the existing "out" label instead of freeing the name
+in the new branch, as Namjae Jeon asked. No other change; the tags of
+Hyunchul Lee and Baolin Liu are kept.
+v1: https://lore.kernel.org/r/20261221012820.74133-1-evanfengff@gmail.com
+On ntfs-next (edf49e2d1190). The tests of v1 were run again on v1 and on
+v2 (QEMU, arm64): the same output line for line, and no report from a
+v2 kernel with KASAN and lockdep.
+Not changed here: with windows_names, ntfs_unlink() and ntfs_rmdir()
+refuse to remove an existing file or directory that has such a name
+(made on a mount without the option, or by another driver).
+Found and written with the help of an AI coding assistant.
 
-Tested on the Khadas VIM4 (Amlogic T7), where the kernel log says:
-SCMI Protocol v2.0 'AMLOGIC:' Firmware version 0x0
+ fs/ntfs/namei.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Maximum rate of the two CPU clocks, as seen by the kernel:
-- before: 1704 MHz
-- after: 2208 MHz
-
-The full list has 15 rates, from 100 MHz to 2208 MHz, in ascending
-order. 1704 MHz is the 11th one. With this patch the Cortex-A73 cores
-run at 2204 MHz, measured with a cycle loop.
-
-sparse reports errors for quirks.c. They are not new: sparse does not
-support the __VA_OPT__ already used in that file.
-
- drivers/firmware/arm/scmi/clock.c  | 11 ++++++++++-
- drivers/firmware/arm/scmi/quirks.c |  2 ++
- drivers/firmware/arm/scmi/quirks.h |  1 +
- 3 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
-index 08f0db58661a..273ed8d864b5 100644
---- a/drivers/firmware/arm/scmi/clock.c
-+++ b/drivers/firmware/arm/scmi/clock.c
-@@ -624,11 +624,17 @@ scmi_clock_describe_rates_get_lazy(const struct scmi_protocol_handle *ph,
- 	return ret;
- }
+diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
+index ca2d3baefcfd..a9fe01fae082 100644
+--- a/fs/ntfs/namei.c
++++ b/fs/ntfs/namei.c
+@@ -1797,6 +1797,10 @@ static int ntfs_link(struct dentry *old_dentry, struct inode *dir,
+ 		return -ENOMEM;
+ 	}
  
-+#define QUIRK_CLK_RATES_LAST_INDEX_WRONG	\
-+({						\
-+	lazy = false;				\
-+})
++	err = ntfs_check_bad_windows_name(vol, uname, uname_len);
++	if (err)
++		goto out;
 +
- static int
- scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 			      u32 clk_id, struct clock_info *cinfo)
- {
- 	struct scmi_clock_desc *clkd = &cinfo->clkds[clk_id];
-+	bool lazy = PROTOCOL_REV_MAJOR(ph->version) > 0x1;
- 	int ret;
+ 	ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY);
  
- 	/*
-@@ -636,7 +642,10 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 	 * be discovered in ascending order, lazy enumeration cannot be use for
- 	 * SCMI Clock v1.0 protocol.
- 	 */
--	if (PROTOCOL_REV_MAJOR(ph->version) > 0x1)
-+	SCMI_QUIRK(clock_rates_last_index_wrong,
-+		   QUIRK_CLK_RATES_LAST_INDEX_WRONG);
-+
-+	if (lazy)
- 		ret = scmi_clock_describe_rates_get_lazy(ph, clkd);
- 	else
- 		ret = scmi_clock_describe_rates_get_full(ph, clkd);
-diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
-index f07de6b9b7f4..bef79a014492 100644
---- a/drivers/firmware/arm/scmi/quirks.c
-+++ b/drivers/firmware/arm/scmi/quirks.c
-@@ -173,6 +173,7 @@ struct scmi_quirk {
- DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
- DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
- DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
-+DEFINE_SCMI_QUIRK(clock_rates_last_index_wrong, "AMLOGIC", NULL, "0x0");
- 
- /*
-  * Quirks Pointers Array
-@@ -184,6 +185,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
- 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
-+	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_last_index_wrong),
- 	NULL
- };
- 
-diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-index 11b57ffb2d4d..bb08fdac4f5a 100644
---- a/drivers/firmware/arm/scmi/quirks.h
-+++ b/drivers/firmware/arm/scmi/quirks.h
-@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
- DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
- DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
- DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
-+DECLARE_SCMI_QUIRK(clock_rates_last_index_wrong);
- 
- #endif /* _SCMI_QUIRKS_H */
+ 	ihold(vi);
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
 -- 
-2.56.1
+2.39.3 (Apple Git-146)
 
