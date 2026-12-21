@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838605;
-	b=l+3a+2ygrbliSDyLuVVXwmL25fBOf+f0L2Amod2HkiA5BTeKgcHttCZjT+UDG2nvSkKP
-	 AZNlRWFu9b+N62P3sSn2KAI0ZSG4j8EtjvaclK0ni3i0ZgeVeXe4ZnktEAk10cRcpSf8S
-	 GW3D1JejkwYAuHj5H5+R5ccL3wVTASgZR798RAWYr9ZvxsemNDaTUjLox92dWH3GSiXor
-	 9EMeq8pz8bjsD0K48Agr7jPXbFLSq1anIscokNu12GuJ3gsuntLyj8a811VqbQHcc6sK/
-	 zfnfZgbKFHydY0Oye6wfJr0xzbgzCzqUYbjE69shrq8JrL+IsTKzhii8d6LaQr0qrmg==
+	t=1797838657;
+	b=V2WmZamTTFMQaaiU7Lcyj+x17+eCh8MxVdykAuKtl8AW107gOG4QaUpZ6X86WtgdOQq8
+	 P5mdUmwaQLF8/IFcTY2Uvj6PYzafgpKKYLv7ZmsxtuCs/HqBnTJh3qoqiQsaMO5pccXPD
+	 6+Qlkolne9QWHOKR7a5Gk/ruLRYalYXUNGC4llvu+BvUssEqA0j21mPqDTGYhBj9yY8hn
+	 O/Xc+Kyo3wbMeAjlYoILxoq3I2ZPp5uMDpVZyHdet4zF4uFKaPQ2LWWAg6MEXKHLJ7kwZ
+	 gdWtfLkSkAP6ifSfs4M1FsZ1DGP1n2AfzfTbvGsgE7xN+v4aha/lM2ZOY67SU7UfjdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838657;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w68qBdm0zQJHjlAAbY/pJi0pp1MobtRj1q+CwQwV2f8=;
-	b=1LOR2KGaUCa0amc2zeTumfN4vLXCnksOPcLq6Yoxbej8R+Ez5siCOKaewCWqI8hSdqed
-	 mO7knIrNvMqIZzwpyRGVCIibBUS2KOjRuiDLIUq52d/4DzB82ypeE6IVbAqr2SXU9m+OT
-	 5lsqLRtCX1yBNrmcN5K6weUP/MdP2CPDviGZEgcIyKBTJjUJjhiw2UqtHHAdVrb2309+y
-	 CQ4Fhk0/r5+lkIW8uVdmRq9XbclKtZeupDBbGyi6u3cIGUOQWjBy508CniWI8FBYBV/ct
-	 DDt9q/cw0nvyPq3eawvbBzEN/QaBt1fZViMs6tC8k0bVBzhaNXQWqLnOAhn7rYW/1MQ==
+	bh=EQMP4qHMGfgvjHEN1Bl0pGgSkhZnLsAB/7J0lo5snkc=;
+	b=k2ATZVNd5Y6dgIPSb1Vyx/XLKTWW3bEnhwp1GRBQfKATygfcBZnr+uyBRWIaJPyyMk1M
+	 SqAfWlEaAAjY/a+XnU1V/98w0OK01wYZb4aJ5PfBgRTe4YdkIlLL8eZd4wKa1xSed51l8
+	 nxp9b+9w+3y+qZq+Clx0f9zute/nAbK4wkC6sT/hwcE0DTK0lBHnEZ4j7cqscAiif/20x
+	 cJI6wIv2yai4rLUI0BhiU7aBzPdXbakLxCO2jxVA4KsSkH0RERlwUFI1d3Iov74a2KVq+
+	 SGt1FqyG+Vhi2r2E2/OKMlW4zZRAILcjDfSB4hS2NVbSpyIu9OqdMKYQbrx+gms4zeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/aBv8or";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CK9DNTW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D5C606A33B;
-	Mon, 21 Dec 2026 07:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5B8606A335;
+	Mon, 21 Dec 2026 07:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/aBv8or
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781421F000E4;
-	Mon, 21 Dec 2026 07:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CK9DNTW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E861F000DA;
+	Mon, 21 Dec 2026 07:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838605;
-	bh=w68qBdm0zQJHjlAAbY/pJi0pp1MobtRj1q+CwQwV2f8=;
+	s=k20260515; t=1797838656;
+	bh=EQMP4qHMGfgvjHEN1Bl0pGgSkhZnLsAB/7J0lo5snkc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z/aBv8orY6Rj3XCFe2/w5+gimtDveNgA4II0ClfHmBAIvGu/pP3MPhtG3sXZHYzqu
-	 j8GsjPP0IQ4dUWz5686dKHERxOv+UZx4C2k2B4NZVQAbjj9rpx0mPk5bFcW2zRC0+0
-	 dBHqNN7B6RKbsnPo6MxAiEiya2iszBWyxYoAQNZ8rRMpxRLMkWbmaiKTQL3yvvdglX
-	 hLAHPToNke9V7QpqKVd3/hZ4+vSlEBwrpsPtZ80GgloNcWgQmyAQ6Hgxwcgr1PxSce
-	 vDD3JS2QumCcud6kSBerPPzwhJS4chYw8LIO/pgthlo5FIxy5elDAyClyFlpH0nfyX
-	 70j0st1tIyFJg==
-Date: Mon, 21 Dec 2026 08:36:42 +0100
+	b=CK9DNTW0Y9WBVOxjMdOkRGD2P+urVNG8GKBIz8N9zjaVQ5DITl+zw/gj6Jw+m/LDM
+	 KORB/9jcynQeuw0Z5af9A9utb7kSeei4HDmYGMLCfSRyR6i8RBs01f2DF/bR98uINl
+	 zsJ5Uzf/Y23Yu641unvppRGJE6w8uXRp1b8lhsA3gl8/2A7/sHp16TVU90IYYjoFlr
+	 4uINCbt61xDf7kHiZRkppB3j7w3B5WOSps2aHwPZp5TiqC21AvGXG2Px/Bq0pok0Sb
+	 r2GxeTyB9a2zXds6DbsvcLzQDmEbcZCvDFhTdTX+EYrKSnGP3Xu/VzAn1imZxG5tQ9
+	 hpvx6eFJv3ilw==
+Date: Mon, 21 Dec 2026 08:37:33 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Eric Chan <ericchancf@google.com>
-Cc: linux-arm-kernel@lists.infradead.org, Rob Herring <robh@kernel.org>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	coresight@lists.linaro.org, Mike Leach <mike.leach@arm.com>, devicetree@vger.kernel.org, 
-	Leo Yan <leo.yan@arm.com>, linux-kernel@vger.kernel.org, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, James Clark <james.clark@linaro.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: arm: coresight-tmc: Document ETS
- configuration
-Message-ID: <20261221-complex-serpent-of-cubism-fccd88@quoll>
-References: <20261215132233.3017967-1-ericchancf@google.com>
- <20261215132233.3017967-2-ericchancf@google.com>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, 
+	Arend van Spriel <arend.vanspriel@broadcom.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next v2 02/10] dt-bindings: bus: brcm,bus-axi:
+ Add BCM47622 WLAN subsystem
+Message-ID: <20261221-cherry-hippogriff-of-leadership-6dbed8@quoll>
+References: <20261215223908.177979-1-wafgo01@gmail.com>
+ <20261215223908.177979-3-wafgo01@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,26 +64,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215132233.3017967-2-ericchancf@google.com>
+In-Reply-To: <20261215223908.177979-3-wafgo01@gmail.com>
 
-
-On Tue, 15 Dec 2026 13:22:31 +0000, Eric Chan wrote:
-> Document the Embedded Trace Streamer (ETS) configuration alongside ETB,
-> ETF, and ETR in the Arm CoreSight TMC binding description. Like the
-> other TMC configurations, ETS uses the existing arm,coresight-tmc
-> compatible and is discovered from DEVID at probe time.
+On Tue, Dec 15, 2026 at 11:38:59PM +0100, Wadim Mueller wrote:
+> The BCM47622 has two WLAN slices. Each one is a small AXI bus with
+> its own ChipCommon, enumeration ROM and power domain. The ROM uses
+> internal bus addresses, so ranges is needed to map them.
 > 
-> Signed-off-by: Eric Chan <ericchancf@google.com>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+>  .../devicetree/bindings/bus/brcm,bus-axi.yaml | 53 ++++++++++++++++++-
+>  1 file changed, 52 insertions(+), 1 deletion(-)
 > 
+> diff --git a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+> index fa2c59f1f432..82e14bb3f0ac 100644
+> --- a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+> +++ b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+> @@ -26,7 +26,9 @@ description: |
+>  
+>  properties:
+>    compatible:
+> -    const: brcm,bus-axi
+> +    enum:
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Just use enum in previous patch. No need to change the same line twice.
+
+> +      - brcm,bus-axi
+> +      - brcm,bcm47622-wlan-axi
+>  
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
-
-
-
 
