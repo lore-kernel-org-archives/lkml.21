@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874776;
-	b=uLZ8pkOHE1idQSgbgzRxPI7vJ9RtzAzW/wDJ7KoJiBDHbZvn6Nss7k5MTXdnnnGsNiVx
-	 AKxn6gNj61W5oDqOkyvn+iT3rCWlpdEHcx6A4B2NEr2WVZ31ynjUfNkukLoZ/ZEe5Ehc7
-	 D9vfcHVP6+zRTLWKvzsLeu2xLszqEyuPx3OhSmAabPNCEXz/p8RQEIo9CoMXg0a7op8jP
-	 kff+OTzrSklaww7rkOoxyIBfHRkwJtCB8RL59kfNUMLZHeKTytm4m+9lCr7Dal65YWwMD
-	 rftpSvzdxMfomc6bhAqeTG4o+66I8APi0dXy19OLpLAbOo7pSQInC0X6Rg9NdEZcRAA==
+	t=1797874772;
+	b=PR8KE67kkEHrrbSU+LEu0Ih9Q+yAy/W1So8KIun3dZs1/klvTBf0Hq4wRwHBDBPPloXM
+	 jK8zDZ5Xw/duYrgQ8CucYy+4aqqwuqxwisL7yMCWDhb4DReJhw/oitHUyb8t2nEjOmVR0
+	 P9s42F77p2LtbCvH1n0vS1FXh4ME62iEQX5JfrKmsWLQla2zHgmx4JDYE4tDRmoLXGWKg
+	 0dkZTVnEKnXc/hl8MqlPQ9kndUZ9GEhh9PnrQXfIbyY52twbpfnQhwfOhj5mMw6UpQ1UM
+	 YTOd07fHnaYMeTd57Lu/Nywv6yW994bVIWq+1BPjnFtqc3K0lVzxlgvEHJIbJcGqV9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hXTtoon7H6m5oi349xZa1L5r4M1AEUV7Z4GBmdVQC9g=;
-	b=fxfN9D/R71zVUDgbBcwZ9VSUBqgT5OfM/2l4wF50rWdXY3bgpWuUekdEvNvQ4WV+cv1G
-	 FkBeLLnj0qJU44AatU7Fobb8nWD19YC5UNfNvOEzbXajsrUlQaYI+AGLJHbvMAW4+IHUP
-	 9GPVJeqnmn0GFw+rxG7tb5il96h186r0p+SdiwXo5btmeDh8xBZNF82BphQNuUnLABPTQ
-	 lVk29NwZuTv3zvrldrWTS/9kJeUpFAarvCMDlF5Tp5J7AWbwzhR3GUPwz6mZuNxTw6Igy
-	 rV323VwEh+HOX0cQJhZ8orlZe3oFTYP8/dqsI/t+vO4k9SJjZr4xeFNtLdlJOoriGEA==
+	bh=ylUpQh7REZmwznqZbjuUhQWtJFL06ddL7Mlz4ftX4vY=;
+	b=iJEMbsIqZjTHZTPQUcMeo37O34VAsxR6RfX73LKCzJLYLBL6bktYulo1xnh44yUfdAud
+	 zYndpM1bPBSXIKZhIcNftiCDZ3+QSPgWtl+hUGOG1M+VSGkHtahavqeK4LNycuesGHm7b
+	 GCq7iE7dAIIqEBJm3GOwau3PGpT7u8hsUMF/cvRd69fwBnoL7TYoAHA0jsVRHd3tPXRB7
+	 raGQscZS9MdtfMXs53trhLwRDsrgSo6Bp2y5HNRGm57Z3JXGfaTqir0x1nTzD6iP2dHpP
+	 nZR5XiQD0zQncwsFXJrS6QGrGb5jOOQ39HVcQApEEaK2qjSyVm5Ek+Du4Jp4JnyTKHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8GwCu45;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhnknNAv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1541D60B833F;
-	Mon, 21 Dec 2026 17:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D240606F9EF;
+	Mon, 21 Dec 2026 17:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8GwCu45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70E41F000DD;
-	Mon, 21 Dec 2026 17:39:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhnknNAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DE591F000DD;
+	Mon, 21 Dec 2026 17:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874775;
-	bh=hXTtoon7H6m5oi349xZa1L5r4M1AEUV7Z4GBmdVQC9g=;
+	s=k20260515; t=1797874772;
+	bh=ylUpQh7REZmwznqZbjuUhQWtJFL06ddL7Mlz4ftX4vY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d8GwCu45MVz8EkbQcMSXa5InsrFUoRurCTR8U66yAuL4bBGnWRz/olANkAIbhFxuM
-	 O6V4WM4qItHUcQbqSba+noT/2nRh7DZdQHfZfnunoDQKJpCgDtQSsN0oVzKPQFotMe
-	 /O+KxEs+SUI8v6VawjzvMfF8MO0+cQ8lx3qWesN1USkVH3GEUcikjumHrIbulZxR9W
-	 kQR0fjovnVc/UzwTcf7hDLbeBgnEI+amIZLyVIM+vEPzF0DX1hRZq8jSukg2oVCLRT
-	 ikbnRXV8iTllTbcf1oHGdkfj1j2FvlKXJmGe8u2W7AGMh2slgSeTtyg9xCdKyGpfJ5
-	 4BTnGHf/MHYOw==
+	b=BhnknNAvROVOBXtRtWOyneXJMBi8msqVscXXm+hpmrc3ddH1CGk3c8R7nkp4Bv3m9
+	 MnJOMlSHdMC6H0y28eAtuEj1qU0QUfm3NKpErLWZ7bJYQSGjozgz8O5nB550DEwe9q
+	 t8jE94rLKNZ4smxUfBJbr+N95LMTnhR9ooOzl2brAGLC2MKRCb1AtgHxKLOFHzxqRW
+	 Zs2MIsPB3rOVqB+m6dlW8drtper1Gr7GYT0LbX90rHl/EJYcz0NEiZueKD6PTtnHDV
+	 o08uhxere5HhBOXcq6rS4HDtFUsOrHP5h4S4zUKfP9FzeZYpSSaOPf/cGntE3RcunY
+	 lN+9jTsJCgOAw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
+Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Wait for the last maps of map_kptr to be freed
-Date: Mon, 21 Dec 2026 12:02:50 -0500
-Message-ID: <20261221171316.1184659-855-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: phy: avoid double-free after LED trigger registration failure
+Date: Mon, 21 Dec 2026 12:02:48 -0500
+Message-ID: <20261221171316.1184659-853-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,204 +74,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-[ Upstream commit 2ad395a3847113289e443aafd51f2a751bc32ea2 ]
+[ Upstream commit f7f619ecda5761bd48578764ef5ff9e8fd97b916 ]
 
-map_kptr_race/htab_leak fails occasionally in a complete run of test_progs:
+phy_led_triggers_register() frees phy_led_triggers when a speed trigger
+registration fails, but leaves the pointer set to the freed allocation
+before clearing phy_num_led_triggers.
 
-  test_htab_leak:FAIL:htab refcount unexpected htab refcount:
-  actual 6 != expected 2
+phy_probe() ignores the registration error. If a later probe step fails,
+its error path calls phy_led_triggers_unregister(); normal teardown during
+an unbind or MDIO bus removal calls the same helper from phy_remove().
+In either case, the trigger count is zero, so the per-trigger unregister
+loop is skipped, but the dangling pointer is still freed unconditionally.
 
-This is a race between two tests. It is not a leak in the kernel.
- - map_kptr runs immediately before htab_leak. The two tests examine the
-   refcount of the same test object.
- - The kernel frees maps asynchronously. Thus the maps drop their
-   references some time after close().
- - map_kptr waits for that after each subtest, but not after the last one.
+Clear the pointer when partial registration cleanup frees the array, and
+make phy_led_triggers_unregister() free the array only when its pointer is
+non-NULL.
 
-Wait after the last subtest too.
-
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261027190314.1440199-10-alexei.starovoitov@gmail.com
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Link: https://patch.msgid.link/20260823035600.188864-7-xuanqiang.luo@linux.dev
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm done with the checks. Here is the full analysis.
+The double-free and the follow-on NULL dereference are both present in
+this 7.3.6 tree, and the patch fixes them in place. It should be
+backported.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject.** The subsystem is `selftests/bpf`. The verb is "Wait
-  for", which is a test-reliability fix. It adds a missing wait after
-  the last `map_kptr` subtest.
-- **1.2 Tags.** There is one SoB (Alexei Starovoitov, BPF maintainer)
-  and a `Link:` to patch.msgid.link 20261027190314.1440199-10. There is
-  no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body.** `map_kptr_race/htab_leak` fails now and then in a full
-  `test_progs` run with "htab refcount: actual 6 != expected 2". The
-  author says this is a race between two tests, not a kernel leak:
-  - `map_kptr` runs just before `map_kptr_race`, and both count
-    references on the same test object.
-  - Maps are freed asynchronously, so their references drop some time
-    after close.
-  - `map_kptr` waits for the release after every subtest except the last
-    one.
-- **1.4 Hidden fix?** No. It is openly a selftest flake fix, with no
-  kernel bug behind it.
+**Step 1.1:** [net: phy] [avoid] a double-free after a speed LED trigger
+fails to register.
 
-## Phase 2: Diff
+**Step 1.2:** Tags in the submitted patch (the prepared commit text
+dropped `Fixes:`):
+- `Fixes: b7f0ee992adf ("net: phy: leds: fix memory leak")`
+- `Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>`
+- `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` (maintainer apply)
+- `Link: https://patch.msgid.link/20260823035600.188864-7-
+  xuanqiang.luo@linux.dev`
+- Subject on the list: `[PATCH net v5 6/6]`
+- No `Reported-by:`, `Tested-by:`, `Cc: stable`, or `Reviewed-by:` on
+  this patch. Andrew Lunn and Maxime Chevallier reviewed other patches
+  in the same series.
 
-- **2.1** One file, `tools/testing/selftests/bpf/prog_tests/map_kptr.c`,
-  +5/-0, in `serial_test_map_kptr()`.
-- **2.2** Before: the "success-map" subtest ends with
-  `test_map_kptr_success(true)` and returns. The maps it created may
-  still hold references to the testmod object while the next serial test
-  starts. After: the same three-step wait used between the earlier
-  subtests runs at the end too (`kern_sync_rcu_tasks_trace`,
-  `kern_sync_rcu`, `wait_for_map_release`).
-- **2.3** The bug is in the test, not the kernel: a missing wait lets
-  one test's leftover references show up in the next test's count.
-- **2.4** The change copies an existing pattern from the same function.
-  It touches no kernel code and adds no new helpers. The only possible
-  cost is a slightly longer test run.
+**Step 1.3:** `phy_led_triggers_register()` `kfree()`s the speed-trigger
+array on a partial failure and then clears `phy_num_led_triggers`, but
+leaves `phy->phy_led_triggers` pointing at the freed block.
+`phy_probe()` ignores that error. A later probe failure and normal
+unbind both call `phy_led_triggers_unregister()`, which skips the per-
+trigger loop because the count is 0 and then `kfree()`s the dangling
+pointer. Failure mode is a double-free. No version range is stated. Root
+cause is the missing NULL store after the error-path free, introduced
+when the memory-leak fix switched these allocations from `devm_*` to
+plain `kzalloc`/`kfree`.
+
+**Step 1.4:** This is an explicit bug fix, not a cleanup disguised as
+one.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** `drivers/net/phy/phy_led_triggers.c` only. About +7/−4.
+Functions: `phy_led_triggers_register()`,
+`phy_led_triggers_unregister()`. Single-file surgical fix.
+
+**Step 2.2:**
+- Error path `out_unreg`: after `kfree(phy->phy_led_triggers)`, the
+  pointer is now set to NULL before `phy_num_led_triggers` is cleared.
+- `phy_led_triggers_unregister()`: the unregister loop and `kfree()` run
+  only when `phy->phy_led_triggers` is non-NULL. The success path is
+  unchanged: a live array is still walked and freed, then the pointer is
+  cleared. The link trigger is still guarded by its own NULL check.
+
+**Step 2.3:** Double-free, plus a NULL dereference that the same guard
+closes.
+
+Verified in this tree:
+- `out_unreg` frees the array and does not clear the pointer
+  (`drivers/net/phy/phy_led_triggers.c`).
+- `phy_probe()` ignores the return value and, on any later error, calls
+  `phy_led_triggers_unregister()`. `phy_remove()` always does the same
+  for non-SFP PHYs.
+- `phy_led_triggers_unregister()` does not clear `phy_num_led_triggers`.
+  After a successful unregister the count stays at N and the pointer is
+  NULL.
+- The next `phy_probe()` that fails before `phy_led_triggers_register()`
+  takes the same `out` path. The loop then evaluates
+  `&phy->phy_led_triggers[0]` with a NULL base. `trigger` is the first
+  member of `struct phy_led_trigger`, so `led_trigger_unregister()`
+  immediately touches `trig->next_trig` and oopses.
+- `led_trigger_register()` itself fails only with `-EEXIST`, so the
+  double-free needs a duplicate trigger name. The NULL deref does not:
+  any successful bind, unbind, and failed rebind is enough. `phy_device`
+  is allocated once with `kzalloc_obj()` and is not reallocated across
+  `phy_remove()`.
+
+**Step 2.4:** Obviously correct. NULL after `kfree` makes a later
+`kfree` a no-op; the pointer check also skips the stale-count loop. No
+API or locking change. Regression risk is low: the normal
+register/unregister path still frees a non-NULL array.
 
 ## Phase 3: Git history
 
-- **3.1** The wait-free tail of the subtest goes back to `efad162f5a840`
-  and `2669dde7a8c67`. The test that exposes the race,
-  `map_kptr_race.c`, came from `2939d7b3b0e5f` (v7.0-rc2~). Both are
-  ancestors of HEAD.
-- **3.2** No Fixes: tag. The test that exposes the race
-  (`2939d7b3b0e5f`) is in this tree.
-- **3.3** `2e7c6cb4d8437` ("Exercise kptr map update lifetime") is also
-  in this tree. The local function body matches upstream's pre-image,
-  and nothing has touched `map_kptr.c` since v7.3.
-- **3.4** The author is the BPF maintainer.
-- **3.5** It needs `wait_for_map_release()`,
-  `kern_sync_rcu_tasks_trace()` and the `rcu_tasks_trace_gp` skeleton.
-  All three are already used in the local function, so there are no
-  prerequisites.
+**Step 3.1:** The dangling `kfree` in unregister comes from
+`b7f0ee992adf6` (2025-04-22, “net: phy: leds: fix memory leak”), which
+replaced `devm_kzalloc`/`devm_kfree` with `kzalloc`/`kfree` and added an
+unconditional `kfree(phy->phy_led_triggers)` without clearing the count.
+Clearing `phy_num_led_triggers` on registration failure is from
+`8a87fca8dd587` (v4.10 era). Both are ancestors of HEAD. The file blob
+in this tree is `4eb7716bb9d6c`, the same index as the patch, so the bug
+is the code the patch was written against.
+
+**Step 3.2:** `Fixes: b7f0ee992adf6` is in this tree. That commit is
+what made the second free a real double-free and what left a NULL array
+with a stale count. No later commit in
+`drivers/net/phy/phy_led_triggers.c` addresses it. `git log
+--grep='avoid double-free' -- drivers/net/phy/` is empty.
+
+**Step 3.3:** Recent history of the file is allocation-API conversion
+(`kmalloc_obj` / `kzalloc_objs`) plus `b7f0ee992adf6`. This patch is 6/6
+of “net: phy: fix cleanup after probe failure”. The other five patches
+change `phy_probe()` cleanup order. This one only touches
+`phy_led_triggers.c` and does not depend on them. The NULL deref they
+describe at the call site is already fixed inside
+`phy_led_triggers_unregister()` by this patch alone.
+
+**Step 3.4:** Xuanqiang Luo already has phylib fixes in this tree
+(`dp83640`). Not the PHY maintainer. Jakub Kicinski applied the series.
+
+**Step 3.5:** No prerequisite. The functions, the `out_unreg` label, and
+`phy->phy_led_triggers` all exist here. Standalone.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig` found "[PATCH v2 bpf 09/19] selftests/bpf: Wait for
-  the last maps of map_kptr to be freed" in the series "bpf: Remove
-  BPF_F_ARENA_SCALAR, fix scalar evolution and scalar forks". It was
-  posted to the `bpf` (fixes) tree.
-- **4.2** The cover letter says "Patches 9-10 make two selftests
-  reliable: map_kptr and rcu_reentry." I found no reviewer comments, no
-  NAK and no stable nomination for this patch.
-- **4.3** No external bug report. The failure output is quoted in the
-  commit message.
-- **4.4** The rest of the series is verifier and arena work that this
-  patch does not depend on.
-- **4.5** I found no stable discussion in the thread.
+**Step 4.1:** Lore thread: https://lore.kernel.org/netdev/20260823035600
+.188864-1-xuanqiang.luo@linux.dev/ (v5, 23 Aug 2026). Patch 6/6 is https
+://lore.kernel.org/netdev/20260823035600.188864-7-
+xuanqiang.luo@linux.dev/. The applied diff matches v5; no newer
+revision. Paolo Abeni (27 Aug) asked for a PHY-maintainer ack because
+the sashiko bot had flagged pre-existing issues as borderline for this
+series. The series was still applied.
+
+**Step 4.2:** To/Cc included Andrew Lunn, Heiner Kallweit, Russell King,
+Maxime Chevallier, and the netdev maintainers. Andrew acked patches 3
+and 4. Maxime reviewed patches 1 and 2 after the apply. This patch has
+no separate `Reviewed-by`.
+
+**Step 4.3:** No external bug tracker or syzbot report. The mechanism is
+fully visible in the current callers.
+
+**Step 4.4:** Cover letter lists patch 6 as its own item: “prevents a
+double-free after partial LED trigger registration.” The other patches
+are separate probe-unwind fixes.
+
+**Step 4.5:** No stable-list discussion found. pwbot recorded the series
+landing in `netdev/net-next`, not `net`:
+https://git.kernel.org/netdev/net-next/c/f7f619ecda57 (31 Aug 2026).
+That is why 7.3.6 does not have it. It is not a reason to reject the
+patch on technical merit; the rest of the series is larger than this
+fix.
+
+Sashiko’s specific notes returned 403, so their contents are unverified.
+Paolo described them as pre-existing issues, and the maintainer applied
+the patch anyway.
 
 ## Phase 5: Code semantics
 
-- **5.1–5.3** Only `serial_test_map_kptr()` changes.
-  `wait_for_map_release()` (local line 127) loops on `count_ref` until
-  the refcount drops.
-- **5.4** The shared state is real. Both `map_kptr` and `map_kptr_race`
-  (`progs/map_kptr_race.c:182`) read `p->cnt.refs` on the object
-  returned by `bpf_kfunc_call_test_acquire()`, which is the same global
-  testmod object. `serial_test_map_kptr_race` then asserts
-  `read_refs(watcher) == 2`, so leftover map references from `map_kptr`
-  make it fail.
-- **5.5** The earlier subtests in the same function already use this
-  exact wait, as does `test_map_update_kptr()`.
+**Step 5.1:** `phy_led_triggers_register`,
+`phy_led_triggers_unregister`.
 
-## Phase 6: Local tree (v7.3.6)
+**Step 5.2:** Only callers are in `phy_probe()` and `phy_remove()`
+(`drivers/net/phy/phy_device.c`). Both are driver-core bind/unbind, not
+interrupt context. `phy_probe()` calls unregister from the shared `out`
+label on every error after the driver probe starts. `phy_remove()` calls
+it on every non-SFP unbind.
 
-- **6.1** Both tests exist here and the race is present.
-- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
-- **6.3** No equivalent fix is in the tree.
+**Step 5.3:** Register calls `phy_supported_speeds()`,
+`phy_led_trigger_register()` → `led_trigger_register()`, and `kfree`.
+Unregister calls `phy_led_trigger_unregister()` →
+`led_trigger_unregister()` and `kfree`.
+
+**Step 5.4:** Reachable from PHY driver bind and unbind. Userspace can
+trigger that through sysfs driver bind (privileged). With
+`CONFIG_LED_TRIGGER_PHY`, a successful probe of a PHY that has at least
+one speed sets `phy_num_led_triggers > 0`. Unbind frees the array and
+leaves the count. A later probe that fails before registration (driver
+`probe` error, ability read, port setup, allocation failure)
+dereferences NULL. The double-free is the narrower path:
+`led_trigger_register()` returns `-EEXIST`, probe ignores it, and the
+next unregister frees the pointer again.
+
+**Step 5.5:** The link trigger is already handled correctly:
+`led_link_trigger` is set to NULL after free, and unregister checks it.
+The speed-trigger array is the one that was missed.
+`phy_led_trigger_change_speed()` can still observe a stale
+`last_triggered` after unregister; this patch does not touch that, and
+that leftover is not part of this decision.
+
+## Phase 6: This tree
+
+**Step 6.1:** HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`,
+`SUBLEVEL = 6`). The buggy `out_unreg` and unconditional `kfree` are in
+`drivers/net/phy/phy_led_triggers.c`. The introducing commit
+`b7f0ee992adf6` is an ancestor. The fix is not in the tree.
+
+**Step 6.2:** Clean apply. The preimage blob is
+`4eb7716bb9d6c020e396dd091f5cac33c9bda521`, identical to the patch
+index.
+
+**Step 6.3:** No other fix for this double-free or for the stale count
+in unregister.
 
 ## Phase 7: Subsystem
 
-BPF selftests. This is peripheral to kernel runtime, but CI systems that
-test stable kernels run these tests.
+**Step 7.1:** `drivers/net/phy/` — phylib, shared by Ethernet drivers.
+Important, not core-mm. Gated by `CONFIG_LED_TRIGGER_PHY` (depends on
+`LEDS_TRIGGERS`, not selected by in-tree defconfigs).
+
+**Step 7.2:** The file is old (trigger support from 2016) with
+occasional fixes. Active enough that the 2025 leak fix is what created
+this bug.
 
 ## Phase 8: Impact and risk
 
-- **Affected:** anyone running BPF `test_progs` on 7.3.y, such as stable
-  CI and distribution QA.
-- **Trigger:** a timing-dependent race during a normal full run.
-- **Failure mode:** an intermittent false FAIL in
-  `map_kptr_race/htab_leak`. That is LOW severity for users, but such
-  failures cost stable-testing triage time.
-- **Risk:** essentially zero. It is five lines in a selftest, with no
-  effect on kernel code.
+**Step 8.1:** Config-specific. Every non-SFP PHY when
+`CONFIG_LED_TRIGGER_PHY=y`. That option is how routers and boards drive
+link/speed LEDs; the leak fixed by `b7f0ee992adf6` was found on a router
+restart test.
+
+**Step 8.2:** NULL deref: successful probe, unbind, then a probe that
+fails before trigger registration. Double-free: speed-trigger
+`led_trigger_register()` fails (`-EEXIST` only) and a later probe error
+or `phy_remove()` runs. Not an unprivileged syscall bug. The NULL deref
+is deterministic once that rebind fails.
+
+**Step 8.3:** NULL dereference in `led_trigger_unregister()` is an oops.
+Double-free is slab corruption. Severity high on those paths.
+
+**Step 8.4:** Benefit is a real oops/double-free in phylib teardown.
+Risk is a 7-line pointer clear in one file, success path unchanged.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**For:**
-- It fixes a real intermittent failure of a selftest that exists in this
-  tree.
-- It is tiny, copies an existing pattern and applies cleanly.
-- It comes from the BPF maintainer and was sent to the `bpf` fixes tree.
-- It has no prerequisites.
+**For:** Real double-free and a reachable NULL deref after ordinary
+unbind; introducing commit is in this tree; fix is tiny, local, and
+applies with no dependency on the other five patches; netdev maintainer
+applied it.
 
-**Against:**
-- There is no kernel bug.
-- There is no explicit stable request.
+**Against:** Optional config; double-free needs a trigger-name
+collision; NULL deref needs a failed rebind rather than every boot; no
+`Tested-by` on this patch; the series went to net-next rather than net;
+sashiko comments were not readable.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS.
-2. Fixes a real bug: PASS (a test false-failure).
-3. Important issue: FAIL in the strict sense. Its value is reliable
-   stable testing.
-4. Small and contained: PASS (+5 lines).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
+**Stable rules:**
+1. Obviously correct and tested? **PASS** — the pointer invariant is
+   locally checkable; applied by the net maintainer. No separate
+   `Tested-by`.
+2. Fixes a real bug that affects users? **PASS** — confirmed in
+   `phy_probe` / `phy_remove` / `phy_led_triggers_unregister`.
+3. Important issue? **PASS** — oops and double-free.
+4. Small and contained? **PASS** — one file, +7/−4.
+5. No new features or APIs? **PASS**.
+6. Applies to this tree? **PASS** — identical blob, bug present, fix
+   absent.
 
-Stable trees routinely take selftest fixes that remove false failures,
-because a flaky BPF selftest creates noise in every stable test cycle.
-The fix carries no risk to kernel behavior.
+**Exception category:** none. It qualifies as a normal memory-safety
+fix.
 
-## Verification
-- [Phase 1] Read the upstream commit `2ad395a384711` in origin/master
-  (v7.4-rc5). `git describe --contains` gives v7.4-rc1~42^2~2^2~10.
-- [Phase 2] Diff: +5 lines in `serial_test_map_kptr()` only, copying the
-  existing wait sequence.
-- [Phase 3] `git merge-base --is-ancestor`: `2939d7b3b0e5f` (adds
-  `map_kptr_race.c`) and `2e7c6cb4d8437` are both in HEAD. `git log
-  v7.3..HEAD -- map_kptr.c` is empty.
-- [Phase 4] `b4 dig -c`: v2 bpf 09/19 found. The 25-message mbox has no
-  stable mention, no NAK, and the cover letter describes the patch as a
-  selftest-reliability fix.
-- [Phase 5] `progs/map_kptr_race.c:182` `count_ref` uses
-  `bpf_kfunc_call_test_acquire`, the same object `map_kptr`'s
-  `wait_for_map_release()` watches. `prog_tests/map_kptr_race.c:76`
-  asserts refs == 2.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
-  upstream patch passes.
-- UNVERIFIED: I did not reproduce the flake on 7.3.y. That relies on the
-  author's report and on the shared-object analysis above.
+Verification:
+- [Phase 1] Parsed the lore copy of v5 6/6: `Fixes: b7f0ee992adf`, no
+  `Reported-by` / `Cc: stable` / `Reviewed-by` on this patch.
+- [Phase 2] Read `phy_led_triggers_register()` /
+  `phy_led_triggers_unregister()` and `phy_probe()` / `phy_remove()`:
+  error path `kfree`s without clearing the pointer; unregister `kfree`s
+  unconditionally and does not clear `phy_num_led_triggers`.
+- [Phase 2] Read `led_trigger_register()`: only failure is `-EEXIST`.
+  Read `led_trigger_unregister()`: dereferences `trig->next_trig` with
+  no NULL check.
+- [Phase 2] `phy_device_create()` uses `kzalloc_obj()`; `phy_remove()`
+  does not free or reallocate `phy_device` and does not clear the
+  trigger count.
+- [Phase 3] `git blame` and `git show b7f0ee992adf6`: unconditional
+  `kfree` added there. `git merge-base --is-ancestor` confirms
+  `b7f0ee992adf6` and `8a87fca8dd587` are in HEAD. `git log
+  --grep='avoid double-free' -- drivers/net/phy/` found nothing.
+- [Phase 3] `git rev-parse HEAD:drivers/net/phy/phy_led_triggers.c` =
+  `4eb7716bb9d6c020e396dd091f5cac33c9bda521`, matching the patch.
+- [Phase 4] Fetched the v5 cover letter and patch 6 raw mail. Series
+  applied to net-next as `f7f619ecda57`. Paolo asked for a PHY ack;
+  sashiko page returned 403.
+- [Phase 5] `git grep` callers: only `phy_device.c` probe and remove.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy code present, fix
+  absent, clean apply.
+- [Phase 8] Failure mode: NULL deref on failed rebind, double-free if
+  speed-trigger registration hits `-EEXIST`.
+- UNVERIFIED: sashiko bot comments (HTTP 403). Not used for the verdict.
 
 **YES**
 
- tools/testing/selftests/bpf/prog_tests/map_kptr.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/net/phy/phy_led_triggers.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/map_kptr.c b/tools/testing/selftests/bpf/prog_tests/map_kptr.c
-index 17e707dddda8d..f103f8cd458b7 100644
---- a/tools/testing/selftests/bpf/prog_tests/map_kptr.c
-+++ b/tools/testing/selftests/bpf/prog_tests/map_kptr.c
-@@ -225,6 +225,11 @@ void serial_test_map_kptr(void)
+diff --git a/drivers/net/phy/phy_led_triggers.c b/drivers/net/phy/phy_led_triggers.c
+index 4eb7716bb9d6c..ff6e518395be0 100644
+--- a/drivers/net/phy/phy_led_triggers.c
++++ b/drivers/net/phy/phy_led_triggers.c
+@@ -126,6 +126,7 @@ int phy_led_triggers_register(struct phy_device *phy)
+ 	while (i--)
+ 		phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
+ 	kfree(phy->phy_led_triggers);
++	phy->phy_led_triggers = NULL;
+ out_unreg_link:
+ 	phy_led_trigger_unregister(phy->led_link_trigger);
+ out_free_link:
+@@ -141,10 +142,12 @@ void phy_led_triggers_unregister(struct phy_device *phy)
+ {
+ 	int i;
  
- 		/* Observe refcount dropping to 1 on map release. */
- 		test_map_kptr_success(true);
-+
-+		/* The next test counts the same references */
-+		ASSERT_OK(kern_sync_rcu_tasks_trace(skel), "sync rcu_tasks_trace");
-+		ASSERT_OK(kern_sync_rcu(), "sync rcu");
-+		wait_for_map_release();
- 	}
+-	for (i = 0; i < phy->phy_num_led_triggers; i++)
+-		phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
+-	kfree(phy->phy_led_triggers);
+-	phy->phy_led_triggers = NULL;
++	if (phy->phy_led_triggers) {
++		for (i = 0; i < phy->phy_num_led_triggers; i++)
++			phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
++		kfree(phy->phy_led_triggers);
++		phy->phy_led_triggers = NULL;
++	}
  
- 	rcu_tasks_trace_gp__destroy(skel);
+ 	if (phy->led_link_trigger) {
+ 		phy_led_trigger_unregister(phy->led_link_trigger);
 -- 
 2.53.0
 
