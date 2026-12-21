@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850943;
-	b=vsj5xmAARzuJE0XWLdMgxoCPNgQ2WRTxHRBMo81eGf9zIfjFL6u4S+Xkss34iQ9+fhMJ
-	 YFeerV8tOWZGVtPMHCh3AtdTBLrgoo87JEiVyUcbyEHbxrSlN6XQ4tZ1IdLyaPBPdo7yd
-	 0rbwWsS30d+TT2T7PmMHEvw1OQVzZRonVUmbxoHvH9v9m7NlbSrxvgs/8DZ0BM/Gb5wzI
-	 MdfHLFX5ErGTsY/537eZRYZ4doCsPz+g3sMkiiqCJqspgJFbT1ZEhZn0otpjDm5Zk4d2V
-	 dzAF0Wkw8hLwOy2KBqwQP7Yi/tBlhRQbch6lfnMgm4uvPiWVe7NMYw31NLgo2TR8F5w==
+	t=1797850939;
+	b=MM+fqI4AvTCe+yWToDjnQFhWwAD/IjWVahaj6/dXGTb9x4WSOCONUw2BZvYSn6uf/FyW
+	 CbHCNr6h0Dzq/O+Nbgm6miVJdlNo+4Sbf7Py8TMyHECvw85vcn98DSzG8uh5Cxxk1BSZb
+	 TNHj7FEjYTzNdAbOpi1wkjogCivQANJ1F24AZ+ZKH2r4IfcTFZp+X+COBYyhGxZwsvoCZ
+	 a9mmtDPqiMD8z8BHvs1nicSP4WLmV7Gd+HWw233Eyt8puXMG9V0j6QucRkpDeG1TTkq9y
+	 4kxV/NBjBO0rV3vebAN056ICsphp750+BMXYFSDk8lKHvMq3jAxzUVOFr1VbVXG9CSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850939;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OJGPs82jsr+17dQHA9Vw4sbkfqB2itzT3nm89c5Z+pc=;
-	b=1LRnpV3E8owQGwBMjt0dstpg2edkplz9LLBBP7fdh9yYixkkap7y9r/05wcJKwArHYsC
-	 gerrVYw4WSlt7XucKLKUMPJPwQuh7LKADdPlJKatuFlDdfsV5mmxUB9NbHA6r2rAYILcu
-	 fq5R02T8kKa3SYNe/5gwjoOJR/PiOYKlFyk0l1jZmuC+G24PKEs1PPIrxrf9ly95S/e3H
-	 OmstTAh44cTgR1ixWeogMYMb05A5MRwDsc18UeMLPqM0tRrUaRek7MGvRxogOjY0MysUh
-	 jdZRt/lGKg+eMpBAhbVzA8ttb8NLWU4qo/cyWkKUO08ipWOacWYm6T91CMdml/8iNJg==
+	bh=qvU9pe/qdBykIrOk8qLyenRz8GauaePRDAKlcd3yVG4=;
+	b=D6SZUOHfKGZNsD0OPh8M78hooUVhHAyN8q6JihV0lxOY/FenWC5j2BmqTyXilSoZUPc3
+	 BqwLUGHN9BNbugfFlbIe1HH/dXKSRJNKHsot2iQn+4trl1GoAU3K83Mu+0JLBLUypMzQi
+	 d/VnS38HCz9pwTXnJtdIYKANk5H7+/XI/LlQBEvALMD0PxrTiZXp4lCxFnrAqclJ/5BME
+	 UY7wMwORvLQ+37NcBa71dv6dIjv9dKCZO9eFIoSJwKToKLpS141plgEFIcxZ9RKVwKpO3
+	 Z+TNrIcr/saTQeO/uRxdwCwVdZuGr88pl7OvkXlwVLSVcW+pH+VF2XfWt3SW9pC44GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iddHg5UK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F65yh8tA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBAF606A332;
-	Mon, 21 Dec 2026 11:02:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97564606A31A;
+	Mon, 21 Dec 2026 11:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iddHg5UK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F13B1F000DA;
-	Mon, 21 Dec 2026 11:02:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F65yh8tA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCE271F000D9;
+	Mon, 21 Dec 2026 11:02:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850942;
-	bh=OJGPs82jsr+17dQHA9Vw4sbkfqB2itzT3nm89c5Z+pc=;
+	s=k20260515; t=1797850939;
+	bh=qvU9pe/qdBykIrOk8qLyenRz8GauaePRDAKlcd3yVG4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iddHg5UK7CYVERgJP6DdH7KbYusS+KRl0rVSuv4qdd3+B6tIsmasnb0IEyMBb8A1A
-	 xUPjp8wyvIqW2Ul/Ct+2vweU/Mmdz1ZoAzyvgxZVlx3YFGPbYRXlMAcA5lLhvWZKg8
-	 YLHHkueBts26AZLu+8Zxnuk2CDW1pUF9jmtZjy4/Pe+HYqnX+Eckikoyc2+5QwCdNs
-	 NvEbyXc9oactsG6APnK2L2FVIeWWGEN+ZtCkzGQGAxQKmBckTt+takQB+9x0lnJC1S
-	 ohx/EYlgbDuscuYowy50SF/aD3i8BOZc1268TS8NCl+bT/3TVFAiDcYfl3EPFmnvXS
-	 BdIe9vj0XRYuQ==
-Date: Mon, 21 Dec 2026 12:02:20 +0100
+	b=F65yh8tAgVZN/vm6xmUB4nzFiiNjBHp7aqt/z+Qujkf99NrJJN7gKmW03aFKlm/ig
+	 vdUTvPSaKz8kjCeZ7t5q/nqLUkx0El9ythsOhNMPDvfsCwXcKB2fZJEE25PD7PUofv
+	 SG6jp3TyoYUdTfTqtr/oJxbVa5tdpIdGDt90wZPTurTSnRI4aW81+c9bVf85ezO6EV
+	 Cnw/SevP07fG8PAsQhKZjCr/SV0dMCKhaDOUQ2pCKzOXSL6a6A/DzhUAc+9UZEbAX7
+	 fcfLOj8AoN/ACW831NBm6ouJrF+RkNHA7r9gtkmf79+GIwGb7QwHkkq9NPaRmDxt1m
+	 OpdjDf6YHlkpQ==
+Date: Mon, 21 Dec 2026 12:02:16 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Peter Yin <peteryin.openbmc@gmail.com>
-Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
-	linux-aspeed@lists.ozlabs.org, Joel Stanley <joel@jms.id.au>
-Subject: Re: [PATCH 1/2] dt-bindings: arm: aspeed: add Facebook Baliisland BMC
-Message-ID: <20261221-celestial-juicy-serval-ee1eb9@quoll>
-References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
- <20261211102821.1874867-2-peteryin.openbmc@gmail.com>
+To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: i2c: img,scb-i2c: Convert to DT schema
+Message-ID: <20261221-benevolent-evasive-ringtail-cdcbe5@quoll>
+References: <20261211122116.279507-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,23 +59,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211102821.1874867-2-peteryin.openbmc@gmail.com>
+In-Reply-To: <20261211122116.279507-1-ankitkhushwaha.linux@gmail.com>
 
+On Fri, Dec 11, 2026 at 05:51:16PM +0530, Ankit Khushwaha wrote:
+> index 000000000000..64c2c8972d88
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/img,scb-i2c.yaml
+> @@ -0,0 +1,60 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/img,scb-i2c.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: IMG Serial Control Bus (SCB) I2C Controller
+> +
+> +maintainers:
+> +  - Andi Shyti <andi.shyti@kernel.org>
 
-On Fri, 11 Dec 2026 18:28:20 +0800, Peter Yin wrote:
-> Add compatible string for Facebook Baliisland BMC based on AST2600.
-> 
-> Signed-off-by: Peter Yin <peteryin.openbmc@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+This should be rather this driver or platform maintainer.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+With this:
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
-
-
-
 
