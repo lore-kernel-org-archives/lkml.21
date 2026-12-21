@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874869;
-	b=COkWxfZfJ4pW1ruE5GA+81UZ/drziwvvyoaBIq9q7pTFYAPhzlTVD8DjJyfxrYw+1PKp
-	 D4wE0MgsAVxOYwrcE3810ntV8KLWVsNwohnJ+6sGLzpdBudlc0Z/BtriCSO/cD+726Xgm
-	 iYE4p3xEiYuiInQiRGMfnLfzTq89IL1a8G5qNsMkNC+FVurR3bZ49KGRZrkqYEdG+cz3F
-	 znKjNe8OLIE8lq0iHlSaeFVcVCp1FLSBLQujjaHr1sK2GE/ezAtNnKNnmHvcCICvPYg57
-	 EA+e/CLOS9C4+0O1go2fZVWV/lGjn5jzkO6r+OZMya1TNuCUQF063vKsJxNz0xaaFUQ==
+	t=1797874866;
+	b=icExmm8SvBS/iYBIFjR8vLuGGG3lFIUYkuZ7Miwe5LGnQ62bir23oD0o17FtS8tD8ceo
+	 siZLXp8CTOAb8FZFOaNX3Ra9V5F8XOflgLqxmSZHmjAasVhrg1cnszlsBbW86vUFM8dvn
+	 B+e/0VoUNK4E/Bi0zVsoKkanEMZ78vTNd+dyJ82mIwfesqHRFghLqzU8GcrBm8DdusmLg
+	 /3FAuAU46DPRw/XcYwnbas9GoMepKna6SFnVOJz8JsExRJK7qAZEmD4oqvvMAei/NbsAQ
+	 Xk/eXTVuLMAxZ9FZim+nYu5s350IIQX3DmqxHBxqO1jBkWCQHQGWN4Q+ER1XP2w7qxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=6va/4l4tU2o0IbcO2x6LL9ZJFeO6LWQFTUEwH2LwAfY=;
-	b=GM51xk3YQE01iaQcakWvoG2nxP/H5gpEUhe9mQ9HkDxlmupXhk5rBb8Mpg3pv5Vi81No
-	 k+phych3WQ5dXFkkq7PgMY4JtqmM9eZ0IoP2vVIqoSUopgT/bCx35WJoqIYrDf1QDV6OH
-	 Rt23iEs5rML/c56up5lL+hI21QHkhLOauyYQ/bdn2IqFMFvuRRaCfdD7QPDGNqurfiPxd
-	 zXRgXqBjWmcrWhgX7zqDnzTeGCiWVA+mEDFkrievQANY6Jm6IsAoYeTLzBrEpTHDTtGES
-	 K7C3IpWCQ35ZmbnrNZdTgnWCxi91G2dh7N+znzg2dQapLa/VthIC3N6W+sKDp68sphg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=OFcXYzzUyox32GPxW9JneXX0C5Fa/tquoV/UhTmZxI4=;
+	b=yb5o3J8NBZxFFcas3k4g/5DJv+38ont2T47MuSuOhYzsa6YQ4FfTJWlv9/wdLTWAOIwp
+	 q6K8bgO62uoULObQaj14rl20YUiS3y1ix47whxyVtVv9geZLeWFDeqIbKlLP+jPsbO55j
+	 cv3P8K0MjEom9yVTPHC6Hz6fkSbLFvju7p3pHUbERYti4w6E1yzl76wdG0hXxQd2uQlPN
+	 4lJvDuaMmzl31NPUJqHJT1z1cbDMnOltbr+TTonVLbBwWPML5TQD/rGBNgixlQTt+OJnn
+	 a63fkvmtuoA8IzWj4OoybuuXv0Gj/oz+WaQrgagn/+xSP92FP8LnJEWPhb8S/TmbRLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRNaayUT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjFPNNe5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19AB26084E87;
-	Mon, 21 Dec 2026 17:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025B06157C30;
+	Mon, 21 Dec 2026 17:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRNaayUT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4CD21F000D9;
-	Mon, 21 Dec 2026 17:41:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjFPNNe5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5481F000DA;
+	Mon, 21 Dec 2026 17:41:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874869;
-	bh=6va/4l4tU2o0IbcO2x6LL9ZJFeO6LWQFTUEwH2LwAfY=;
+	s=k20260515; t=1797874865;
+	bh=OFcXYzzUyox32GPxW9JneXX0C5Fa/tquoV/UhTmZxI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JRNaayUTq5aTtXVzVdXwoX9rbKXtk/34XqcI8geH1/qYLSBn/PP87n00UbSKwXUXL
-	 DFmiKZgN7ieukWni0ME1s/UnMu8/XVyChXlX+MxWHiilPV3W/hBOLJ1yGYsXFQAitP
-	 XMxqp34mQ8m1y/QUg0J0b0BH7I2TTOp9cS7Kcb3YnkKx//j4ti2Q9jWuL5Bm9T6oi+
-	 9/XypBe4BF8rwniEItRxxVybXVZD+hlosBH3hBaQNTj1GxjVgv2lcTpEqIhBQKLx0T
-	 gNHgTBB42IXvqNoNtEJ3CnjaU1C0owLiz5ygzMVK/lAGsj/SyMDUv7ENru4Ri2XxjY
-	 W3kK22n1ESfHw==
+	b=CjFPNNe5C4Pw/8qkBxE1RZgOEu/J4g25z1afVOSTkoLuTZqb8CkD8YlIslrvUOVn7
+	 yVKXbp8OoZ1jqTNvb7KLhniU3ZxsCJLz9z0KQVUqhktsBSLfy5FmWoJ+pVngtWrJcV
+	 mhrRio27LAftvXBCmK4CFyTi1sU3GkUf3zLAeq2w3H1JNyFPxAG9tbSnjqBeQ9kL8+
+	 Qst8YTxzVlXd7wI/phkQhPMYtpcEJWuY4TPRatfZxpCtuVFOU/VT0VqldXBBHD+XiT
+	 osHdkW3Modisn3ClRu9Hxd5WO+n6tukTGDZkaabytLT/PIYCLH2l7o9v4cOD72OSqx
+	 Fr64nYegO94sA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Beno=C3=AEt=20Monin?= <benoit.monin@bootlin.com>,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Brian Masney <bmasney@redhat.com>,
+Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	linux-clk@vger.kernel.org,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] clk: eyeq: Use devm_platform_ioremap_resource()
-Date: Mon, 21 Dec 2026 12:03:43 -0500
-Message-ID: <20261221171316.1184659-908-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on Asus Zenbook A14 (UX3407NA)
+Date: Mon, 21 Dec 2026 12:03:41 -0500
+Message-ID: <20261221171316.1184659-906-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,374 +66,303 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benoît Monin <benoit.monin@bootlin.com>
+From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 
-[ Upstream commit 904e5ef5ac48495ed439ca37dde7f0ce1e9c4af7 ]
+[ Upstream commit d3bacfccd82c974a541398a5ce310de7546b525f ]
 
-Convert eqc_probe() from the open-coded platform_get_resource() +
-ioremap() sequence to devm_platform_ioremap_resource(). Besides less
-code, this requests the memory region so the OLB registers are properly
-reserved in the iomem_resource tree.
+In line with other Glymur-based machines, the Asus Zenbook A14
+(UX3407NA) exposes EFI variables through the "uefisecapp". Add it to the
+QSEECOM allowlist to enable this access.
 
-Move devm_platform_ioremap_resource() before checking for device match
-data, so OLBs bound without match data also get their memory region
-mapped and reserved.
-
-Unregister the clocks before devres unmaps the region if the clock
-provider registration fails.
-
-Suggested-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
-Signed-off-by: Brian Masney <bmasney@redhat.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260915-zenbook-dts-v2-3-41de8669a7a8@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport this commit to the checked-out v7.3.6 tree.** If EyeQ clock-
-provider registration fails, `eqc_probe()` leaves successfully
-registered clocks in the common clock framework and leaks their lookup
-table. On a later probe, the framework rejects the surviving clock names
-with `-EEXIST`. The driver can then publish a table with error entries
-for clocks that consumers need. The candidate fixes that recovery path
-and reserves the OLB register range. It applies unchanged, builds for
-EyeQ6, and passed six isolated probe tests. [Local
-probe](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:509) · [Duplicate-
-name check](/home/sasha/linux-cve/drivers/clk/clk.c:4009)
+**Backport `87802d4dc485` to the checked-out Linux v7.3.6 tree.** Its
+Qualcomm firmware driver already supports EFI variable access through
+QSEECOM. The missing piece is one machine ID. I checked the UX3407NA’s
+two device-tree compatible strings against the local allowlist. Neither
+matches today. With the patch, exactly the board-specific string
+matches. A retail UX3407NA owner independently confirmed that this
+firmware path provided EFI variables on a 7.3-rc3-based kernel. [Local
+allowlist](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2312)
+· [Hardware report](https://lore.kernel.org/all/20261001055029.1960743-
+1-zeroknots@protonmail.com/)
+
+The qualification is that v7.3.6 does **not** ship the UX3407NA board
+DTB. This backport benefits systems that supply a matching DTB at boot.
+That is a supported arm64 boot arrangement, and the driver checks the
+live device-tree root. The separate upstream board-description commit is
+therefore not a prerequisite for the driver change. [arm64 boot
+protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165) · [Root-node
+matching](/home/sasha/linux-cve/drivers/of/base.c:488)
 
 ## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `clk: eyeq`. Action verb `Use`. The stated intent is
-to map and reserve the EyeQ Other Logic Block (OLB) registers with
-`devm_platform_ioremap_resource()`. |
-| 1.2 | All trailers are `Suggested-by: Vladimir Kondratiev
-<vladimir.kondratiev@mobileye.com>`, `Signed-off-by: Benoît Monin
-<benoit.monin@bootlin.com>`, and `Signed-off-by: Brian Masney
-<bmasney@redhat.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers in the commit. |
-| 1.3 | The author identifies an unreserved MMIO range, moves its
-acquisition ahead of the match-data check, and explains why clocks must
-be unregistered before devres releases the mapping on failed probe. The
-message gives no affected version, crash trace, reproducer, or field
-incident. |
-| 1.4 | The helper-conversion subject understates a real fix. The old
-probe returns the provider error directly, despite already having
-allocated `cells` and registered clocks through unmanaged APIs. |
+- **1.1 Record:** Subsystem `firmware: qcom: scm`. Action `Allow`. The
+  stated intent is to enable the existing QSEECOM interface on the Asus
+  Zenbook A14 UX3407NA.
+- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
+  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`, `Signed-off-by:
+  Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>`, `Reviewed-by:
+  Abel Vesa <abel.vesa@oss.qualcomm.com>`, the `Link:` to v2 patch 3,
+  and `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are
+  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers.
+  [Submission](https://lore.kernel.org/r/20260915-zenbook-
+  dts-v2-3-41de8669a7a8@oss.qualcomm.com)
+- **1.3 Record:** The author says the machine exposes EFI variables
+  through `uefisecapp` and needs an allowlist entry to access them. The
+  message gives no affected kernel version, crash trace, or reproduction
+  procedure.
+- **1.4 Record:** This is explicit hardware enablement. The concrete
+  omission is a board ID in an existing driver.
 
 ## Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One function, `eqc_probe()`, in `drivers/clk/clk-eyeq.c`. The
-diff has two hunks, 19 insertions, and 11 deletions. |
-| 2.2 | **First hunk.** Previously, a match without data returned
-immediately. Other matches obtained resource zero and called bare
-`ioremap()`. The new probe first requests and maps resource zero,
-propagates the helper’s error, and keeps the reservation on a successful
-no-data return. **Second hunk.** Previously, the probe returned the
-result of `of_clk_add_hw_provider()` directly. On failure it now
-unregisters valid late clocks by their declared index, frees `cells`,
-and returns the original error. |
-| 2.3 | Two resource-management defects are addressed. The old driver
-never marked its register range busy, and failed provider registration
-left the clock objects and lookup table behind. The managed helper
-claims the range in `iomem_resource`. Explicit rollback releases the
-unmanaged clock objects before probe teardown. [Resource
-helper](/home/sasha/linux-cve/lib/devres.c:124) |
-| 2.4 | The rollback uses existing type-specific unregister callbacks,
-skips error slots, and walks only late clocks. Early clocks belong to a
-separate provider. The main normal-path behavior change is deliberate: a
-conflicting reservation now fails probe with `-EBUSY`. |
+- **2.1 Record:** One file, `drivers/firmware/qcom/qcom_scm.c`, with **1
+  insertion and 0 deletions**. The only changed object is
+  `qcom_scm_qseecom_allowlist[]`. No function body changes.
+- **2.2 Record:** There is one hunk. On the normal SCM probe path, a
+  successful QSEECOM version query is followed by the machine check.
+  Before the change, the UX3407NA root matches neither entry and
+  initialization returns success after logging `qseecom: untested
+  machine, skipping`. With the new ID, initialization can proceed to
+  register the QSEECOM device. [Probe logic](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2376)
+- **2.3 Record:** The mechanism is an omitted device match. The existing
+  QA and RA entries identify different Zenbook A14 variants. The Glymur
+  reference-board entry is also board-specific and does not match the
+  generic `qcom,glymur` string.
+- **2.4 Record:** The new string agrees exactly with the upstream
+  UX3407NA board description. Regression risk is low. The version check
+  and secure-application lookup still run, and the patch adds no SoC-
+  wide match. The driver’s documented limitation on re-entrant QSEECOM
+  calls is the reason to keep the match this narrow. [Allowlist
+  rationale](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2308)
 
 ## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the bare mapping to `25d904946a0ba` (`clk: eyeq:
-add driver`). That commit also returned provider-registration errors
-without rollback. It entered mainline with v6.13 and is an ancestor of
-local `HEAD`. `d75fbc82ee9c0` later consolidated the provider call into
-the form seen here. |
-| 3.2 | No `Fixes` trailer to follow. I inspected the introducing commit
-identified by blame and verified its ancestry directly. |
-| 3.3 | Relevant history includes `a922374afc369` introducing `struct
-eqc_clock`, `5e80c4b4f4ae7` converting clock declarations, and
-`0fe7490b034c8` removing the older representations. All three are in
-this checkout. The candidate is patch 1 of 2. |
-| 3.4 | Benoît Monin is a listed Mobileye MIPS SoC maintainer. His local
-clock history includes the generic EyeQ clock representation, EyeQ6Lplus
-support, and EyeQ7H support. Vladimir Kondratiev is also listed for this
-driver. [Maintainers](/home/sasha/linux-cve/MAINTAINERS:18344) |
-| 3.5 | The platform helper, clock indices, and unregister callbacks all
-exist locally. Patch 2 adds a compatible to extend reservation coverage
-to one more OLB. Patch 1 works independently for the existing platform
-matches. |
+- **3.1 Record:** Blame traced the two-stage validation to
+  `00b1248606ba3`, first present in v6.7. Commit `56c8edc6eeaa1` added
+  the adjacent QA and RA entries. The UX3407NA omission has no
+  identifiable regression commit. Upstream introduced its board
+  description separately in `7e38885d78f7b`.
+- **3.2 Record:** There is no `Fixes:` target to investigate.
+- **3.3 Record:** Local file history includes equivalent additions for
+  the Glymur CRD (`87a1698cb8065`) and Zenbook A16 (`ca8c96d3187a1`).
+  The candidate was patch 3 of a three-patch board series.
+- **3.4 Record:** Local `MAINTAINERS` lists author Bjorn Andersson as a
+  Qualcomm maintainer covering `drivers/firmware/qcom/`. His path-
+  limited history includes another QSEECOM board-ID addition,
+  `a31ad9339eff4`, and earlier `uefisecapp` support. [Maintainers
+  entry](/home/sasha/linux-cve/MAINTAINERS:3432)
+- **3.5 Record:** All driver-side dependencies exist locally. Series
+  patches 1 and 2 document the compatible and build the board DTB.
+  Neither introduces a symbol or interface used by patch 3. A matching
+  DTB is a **runtime** requirement.
 
-## Phase 4 — Mailing-list investigation
+## Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. It found v1 on September
-11, v2 on September 14, and v3 on September 16, 2026. Théo Lebrun
-reviewed v1 and suggested a comment correction. Brian Masney requested
-the series split. On v2, Sashiko flagged the lifetime of registered
-clocks after managed unmapping, and Masney suggested managed cleanup. V3
-added explicit rollback. It was the latest revision found. No
-outstanding objection or stable nomination appeared in those threads.
-[V1 review](https://lore.kernel.org/linux-
-clk/DLCH5YITTX2H.2ZSGAKJ5WFCR6@bootlin.com/) · [V2
-review](https://lore.kernel.org/linux-clk/aqgnbA_yMRXczyao@redhat.com/)
-· [V3 cover letter](https://lore.kernel.org/linux-clk/20260916-clk-eyeq-
-res-v3-0-93a3b831a5d0@bootlin.com/) |
-| 4.2 | `b4 dig -w` confirmed that the Mobileye maintainers and common-
-clock maintainers Stephen Boyd, Brian Masney, and Jerome Brunet received
-the patch, along with `linux-mips`, `linux-clk`, and `linux-kernel`.
-Lebrun’s review applied to v1. Masney participated in the later review.
-[Submission](https://lore.kernel.org/linux-clk/20260916-clk-eyeq-
-res-v3-1-93a3b831a5d0@bootlin.com/) |
-| 4.3 | The commit has no linked bug report. The archive search found
-the review discussion. Sashiko’s finding concerned the proposed v2
-conversion. No field failure, sanitizer report, or affected-user count
-was verified. |
-| 4.4 | Patch 2, `2b3e81a40ecf8`, adds `mobileye,eyeq6h-central-olb` to
-the platform match table. That block has early clocks and no auxiliary
-devices. The candidate alone fixes the existing matches, but does not
-reserve that particular block. [Patch 2](https://lore.kernel.org/linux-
-clk/20260916-clk-eyeq-res-v3-2-93a3b831a5d0@bootlin.com/) |
-| 4.5 | The stable archive returned “No results found” for the exact
-subject and for `eyeq AND OLB AND ioremap`. A broader EyeQ search
-returned unrelated threads. I found no stable-specific technical
-objection or nomination. |
+- **4.1 Record:** `b4 dig` found an exact patch-ID match. It identified
+  v1 from June 23 and v2 from September 15, 2026. The committed patch
+  matches v2, the latest revision found. Dmitry reviewed v1 and Abel
+  reviewed v2. I found no objection or stable nomination for the
+  allowlist entry in either thread. [v1
+  thread](https://lore.kernel.org/all/20260623-zenbook-
+  dts-v1-3-3f80f680381d@oss.qualcomm.com/) · [v2
+  thread](https://lore.kernel.org/all/20260915-zenbook-
+  dts-v2-3-41de8669a7a8@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Qualcomm maintainers Bjorn
+  Andersson and Konrad Dybcio were included, along with Abel Vesa,
+  Dmitry Baryshkov, DT maintainers, `linux-arm-msm`, `devicetree`, and
+  `linux-kernel`. The two reviewers recorded on this patch are Dmitry
+  and Abel.
+- **4.3 Record:** An independent owner measured a retail UX3407NA
+  running BIOS `UX3407NA.315`. On a 7.3-rc3-based kernel,
+  `qcom.tz.uefisecapp` was found as app ID 7 and provided EFI variables.
+  The alternative QTEE UEFI service was absent on that firmware. This
+  verifies the user-visible function on one machine. The report does not
+  identify the exact patch hash or establish a broader affected-user
+  count. [Hardware report](https://lore.kernel.org/all/20261001055029.19
+  60743-1-zeroknots@protonmail.com/)
+- **4.4 Record:** Patch 1 added the binding. Patch 2 added the board DTS
+  and DTB build entry. Patch 3 added the SCM match. The cover letter
+  identifies an eDP dependency for board bring-up. The SCM diff has no
+  display dependency. [Series cover
+  letter](https://lore.kernel.org/all/20260915-zenbook-
+  dts-v2-0-41de8669a7a8@oss.qualcomm.com/)
+- **4.5 Record:** Stable-list searches for `UX3407NA` and the QSEECOM
+  subject found no matching discussion. A control search found the
+  v7.3.6 announcement in the same archive.
 
 ## Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | `eqc_probe()` is the only changed function. |
-| 5.2 | Its sole driver reference is `eqc_driver.probe`. The platform
-bus invokes it during device binding. The driver is built in and
-suppresses the ordinary sysfs bind/unbind attributes. [Driver
-registration](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:1203) |
-| 5.3 | The probe passes the mapped base to optional auxiliary devices,
-allocates the one-cell table, calls each late clock’s registration
-callback, then adds the OF provider. Divider clocks retain a register
-pointer derived from `base`. The provider can return `-ENOMEM` when its
-own allocation fails, after those clocks have registered. [Divider
-registration](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:387) ·
-[Provider allocation](/home/sasha/linux-cve/drivers/clk/clk.c:5147) |
-| 5.4 | The verified path is DT platform-device population → platform
-probe → `eqc_probe()` → clock registration → provider registration. On
-retry, duplicate names fail registration, their new table slots retain
-`ERR_PTR(-EINVAL)`, and the one-cell lookup returns the stored slot.
-EyeQ6H eMMC is a concrete consumer of the south OLB divider. Its host
-driver returns a probe error if it cannot obtain its clock. No direct
-unprivileged trigger was established. [One-cell
-lookup](/home/sasha/linux-cve/drivers/clk/clk.c:5083) · [EyeQ6H
-DT](/home/sasha/linux-cve/arch/mips/boot/dts/mobileye/eyeq6h.dtsi:114) ·
-[Host probe](/home/sasha/linux-cve/drivers/mmc/host/sdhci-cadence.c:557)
-|
-| 5.5 | `eqc_early_init()` already uses the same indexed unregister-and-
-free pattern on failure. The reset, pinctrl, and PHY auxiliary drivers
-obtain the parent-supplied base through platform data. The generic
-syscon path inspected uses `of_iomap()` without requesting the region.
-[Early cleanup](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:1304) ·
-[Syscon mapping](/home/sasha/linux-cve/drivers/mfd/syscon.c:58) |
+- **5.1 Record:** No function changes. `qcom_scm_qseecom_init()`
+  consumes the modified table.
+- **5.2 Record:** The table has one executable use, in
+  `qcom_scm_qseecom_init()`. Its caller is `qcom_scm_probe()`, the
+  platform driver’s probe callback. The machine check runs during device
+  initialization. [SCM probe call site](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2945)
+- **5.3 Record:** Initialization calls `qcom_scm_qseecom_get_version()`
+  and `of_machine_device_match()` before allocating and adding the
+  `qcom_qseecom` platform device. Its driver looks up
+  `qcom.tz.uefisecapp` and registers an auxiliary device when the
+  application is present. [Client registration](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_qseecom.c:38)
+- **5.4 Record:** The auxiliary driver’s `qcom_uefisecapp_probe()`
+  registers EFI variable operations for reading, writing, and
+  enumeration. Userspace can then use the existing `efivarfs` interface.
+  An ordinary userspace request does not initiate the board match. [EFI
+  operations](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:794) · [efivarfs
+  operations](/home/sasha/linux-cve/fs/efivarfs/file.c:151)
+- **5.5 Record:** The local Glymur CRD and Asus Zenbook A16 use the same
+  per-machine pattern. Neither entry admits the UX3407NA.
 
-## Phase 6 — Local applicability
+## Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138e`. The
-local driver contains both the bare mapping and the direct provider
-return. Its complete file blob, `cf37feccc734f`, matches the candidate’s
-preimage. |
-| 6.2 | `git apply --check` passed unchanged. The patched object also
-compiled with the local `eyeq6_defconfig`, producing a MIPS64r6 object
-with `CONFIG_COMMON_CLK_EYEQ=y`. |
-| 6.3 | The local file history and code show no equivalent fix. Every
-non-sentinel entry in the current platform match table has match data,
-so the new no-data branch does not extend normal DT coverage until a
-corresponding match is added. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The local driver, allowlist, secure-app client, and
+  Glymur SCM description are present. The local arm64 defconfig enables
+  both QSEECOM options. The checkout lacks the UX3407NA entry, DTS, and
+  DTB build target. [Configuration](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:276) · [Local Glymur DTB
+  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/Makefile:19)
+- **6.2 Record:** `git apply --check --verbose` succeeded against the
+  local file at a ten-line offset. No backport adjustment is needed.
+- **6.3 Record:** Path-limited history and direct table inspection found
+  no equivalent fix. Against the upstream board root, the current table
+  produced zero matches and the proposed table produced exactly one,
+  `asus,zenbook-a14-ux3407na`.
 
 ## Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by reach. This is a Mobileye-specific clock
-provider. Its clocks nevertheless serve important on-platform consumers,
-including storage. [Driver configuration](/home/sasha/linux-
-cve/drivers/clk/Kconfig:237) |
-| 7.2 | The latest 20 local `drivers/clk/` commits show active
-maintenance across drivers. EyeQ’s own recent history includes clock-
-description changes and SoC additions. The faulty cleanup predates those
-changes. |
+- **7.1 Record:** Qualcomm platform firmware, **PERIPHERAL** in scope
+  for this change. Only the identified machine gains a match.
+- **7.2 Record:** The latest 20 local Qualcomm firmware commits show
+  active maintenance, including SCM probe fixes, firmware memory-
+  management work, and other machine-ID additions.
 
 ## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run a matching Mobileye EyeQ platform with
-`CONFIG_COMMON_CLK_EYEQ`. The late-clock rollback matters on OLBs that
-register clocks during platform probe. |
-| 8.2 | The missing reservation occurs on ordinary successful probes.
-The leak requires provider registration to fail after clock
-registration. Its frequency in deployed systems is unknown. Neither
-condition requires a timing race. |
-| 8.3 | **MEDIUM** for the verified failure mode. A failed probe leaks
-the lookup table, and stale clock names can prevent a retry from
-restoring a required device clock. A field outage, panic, corruption, or
-security impact was not verified. |
-| 8.4 | **Moderate benefit, low backport risk.** The patch restores a
-viable retry and establishes MMIO ownership. The main compatibility risk
-is a pre-existing overlapping claimant that now gets detected. One
-limitation remains: rollback covers failed provider registration. The
-built-in driver has no `.remove` callback for clocks after a successful
-bind. Dynamic OF device removal exists in the core, but I found no
-evidence of it occurring on the affected hardware. [Driver
-definition](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:1203) · [OF
-removal path](/home/sasha/linux-cve/drivers/of/platform.c:761) |
+- **8.1 Record:** The affected population is UX3407NA users booting with
+  a matching DTB and the QSEECOM EFI client enabled.
+- **8.2 Record:** The trigger is deterministic at SCM probe after a
+  successful QSEECOM version query. No timing window or unprivileged
+  action is required.
+- **8.3 Record:** **MEDIUM** severity. The user loses EFI variable
+  access through the firmware interface verified on this model. Neither
+  the patch nor the hardware report describes a crash, corruption, or
+  security failure.
+- **8.4 Record:** The benefit is concrete for affected machines, and the
+  regression risk is low. A boot using only the DTBs shipped by this
+  checkout cannot exercise the new entry. A boot supplying the UX3407NA
+  DTB can use the existing driver without further SCM changes.
 
 ## Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a verified resource leak and retry failure, concrete
-clock consumers, a reviewed fix confined to one function, an exact
-preimage, a successful target build, and passing probe tests.
-**Against:** new `-EBUSY` behavior for overlapping claims and narrow
-platform reach. **Unresolved:** field frequency, hardware runtime
-behavior, and successful-bind teardown on dynamically removed hardware.
-|
-| 9.2 | **1. Correct and tested — PASS.** Source inspection, EyeQ6
-object build, and six isolated control-flow tests. **2. Real bug —
-PASS.** Failed registration leaves allocated state and registered clock
-names behind. **3. Important issue — PASS.** A transient provider
-failure can impair device initialization even after retry. **4. Small
-and contained — PASS.** One function, +19/−11. **5. No new feature or
-API — PASS.** Uses existing resource and clock interfaces. **6. Applies
-locally — PASS.** Exact preimage and clean apply check. |
-| 9.3 | No exception category is needed. This qualifies as a driver
-resource-management and error-recovery fix. |
-| 9.4 | Recommend the candidate unchanged for this checkout. The
-decisive benefit is that a transient probe failure no longer leaves
-registrations that defeat recovery. |
+**9.1 Record:** The exact compatible match, independent hardware
+evidence, two reviews, existing local driver, and clean application
+favor backporting. The missing in-tree DTB limits coverage. I did not
+verify a boot of this exact patched v7.3.6 checkout or establish which
+DTB the hardware reporter used.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Exact board string, two
+reviews, independent on-device confirmation of the EFI path, and a
+build-success report for the exact upstream commit. [Build
+report](https://lore.kernel.org/all/202610150930.M2ZkLsPE-
+lkp@intel.com/) |
+| 2. Fixes a real user issue | PASS | Local probe logic skips the model.
+Retail hardware uses this interface for EFI variables. |
+| 3. Severe crash, security, corruption, or deadlock | FAIL | The
+established impact is loss of firmware functionality. The device-ID
+exception applies independently. |
+| 4. Small and contained | PASS | One added table entry in one file. |
+| 5. No new feature or API | PASS | Reuses the existing firmware client
+and EFI variable operations. |
+| 6. Applies to this checkout | PASS | The unmodified patch passed `git
+apply --check`. |
+
+- **9.3 Record:** The applicable exception is **adding a device ID to an
+  existing driver**. The local stable rules explicitly accept this
+  category. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:16)
+- **9.4 Record:** Backport the single SCM entry to v7.3.6. It enables a
+  verified firmware service whenever the boot-supplied device tree
+  identifies this model.
 
 ## Verification
 
-- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
-  rev-parse`, and the Makefile. Located `904e5ef5ac484` with a driver-
-  path-limited subject search and read its full message and trailers
-  with `git show`. The project-specific memory directory had no
-  `memory/` index.
-- **Phase 2.** Used `git show --numstat --patch`, read the parent and
-  patched function, and followed the resource helper to
-  `devm_request_mem_region()` and managed unmapping. Verified both blob
-  IDs individually after a combined `rev-parse --verify` invocation
-  rejected two arguments.
-- **Phase 3.** Ran line-limited blame on the candidate parent and local
-  `HEAD`, inspected the introducing and related commits, and checked
-  ancestry with `git merge-base --is-ancestor`. The introducing commit
-  is absent from v6.12 and present in v6.13-rc1 and v6.13. File-limited
-  and author-limited logs and `MAINTAINERS` established the prerequisite
-  and maintainer history. Temporary sandbox inode exhaustion interrupted
-  some first attempts. The checks succeeded on retry.
-- **Phase 4.** Ran `b4 dig -c 904e5ef5ac484`, `-a`, and `-w`. The web
-  reader could not open lore directly, and some raw-message URLs
-  returned HTTP 403. Retrieved and read the v1, v2, and v3 thread
-  mboxes, inspected reviewer replies, and checked the stable archive’s
-  search-result bodies.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source reads to trace device population, platform probing, auxiliary-
-  device ownership, clock registration, duplicate detection, provider
-  lookup, driver-core cleanup, and the eMMC consumer. Compared the late
-  rollback with the existing early-clock rollback.
-- **Phase 6.** Compared `HEAD` and parent blobs, checked for local
-  driver changes, searched its history for equivalent fixes, and ran
-  `git apply --check`. Built the candidate driver in a temporary build
-  directory using Clang and `eyeq6_defconfig`. The tracked driver was
-  unchanged afterward.
-- **Phase 7.** Checked Kconfig, Kbuild, the driver match table, both
-  maintainer entries, and the 20 most recent path-limited clock-
-  subsystem commits.
-- **Phase 8.** Ran the candidate’s actual `eqc_probe()` body with mocked
-  kernel services. All six cases passed: busy region, absent match data,
-  zero late clocks, lookup-table allocation failure, partial clock
-  registration followed by provider failure, and successful retry. The
-  rollback test used nonsequential indices and checked which clocks were
-  unregistered. **Unverified:** EyeQ hardware execution, field failure
-  rates, and actual dynamic removal.
-- **Phase 9.** Compared the verified scope, behavior, and test results
-  with the checked-out stable rules. The decision rests on the local
-  resource leak and loss of clock availability on retry. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the Makefile version, `git describe HEAD`, and HEAD SHA. A
+search of the local `master` ref found no candidate. A path-limited
+search of `v7.4-rc1` located `87802d4dc485`. `git show` verified its
+subject, body, author, and all five trailers. |
+| 2 | Compared the supplied before/after Git blobs, then checked the
+commit diff and numstat. Both showed the same single insertion. |
+| 3 | Blamed the table and initialization code, checked release
+ancestry, searched the file and author histories, read `MAINTAINERS`,
+and inspected the binding and DTS commits. `git merge-base --is-
+ancestor` confirmed that neither companion commit is in HEAD. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. The combined `-a -w` invocation was
+rejected, so I ran each separately. Direct web access and some raw-
+message requests failed, and `lei` could not allocate a temporary file.
+Lore thread mboxes and public-inbox queries recovered the discussions,
+hardware measurements, build report, and stable-list search results. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace the SCM probe, live-root match, platform and auxiliary
+registration, EFI operations, and `efivarfs` access. |
+| 6 | Checked local DTS files, bindings, Makefile targets, config, and
+path-limited history. Compared the actual board root with the local
+table before and after the change. Verified the target file matched HEAD
+and ran the read-only patch application check. |
+| 7 | Read the local Qualcomm maintainer entry and the last 20 commits
+under `drivers/firmware/qcom/`. |
+| 8 | Cross-checked probe conditions against the driver, arm64 boot
+documentation, and retail hardware report. Severity and risk are
+assessments based on those findings. |
+| 9 | Read the checked-out stable rules and verified upstream ancestry.
+Initial sandbox startup failed because `/tmp` had exhausted its inodes.
+The read-only repository checks succeeded on retry. Exact-checkout
+hardware testing remains unverified. |
 
 **YES**
 
- drivers/clk/clk-eyeq.c | 30 +++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clk/clk-eyeq.c b/drivers/clk/clk-eyeq.c
-index cf37feccc734f..3c00be00889a4 100644
---- a/drivers/clk/clk-eyeq.c
-+++ b/drivers/clk/clk-eyeq.c
-@@ -513,21 +513,16 @@ static int eqc_probe(struct platform_device *pdev)
- 	const struct eqc_match_data *data;
- 	struct clk_hw_onecell_data *cells;
- 	unsigned int i, clk_count;
--	struct resource *res;
- 	void __iomem *base;
- 	int ret;
- 
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
- 	data = device_get_match_data(dev);
- 	if (!data)
--		return 0; /* No clocks nor auxdevs, we are done. */
--
--	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res)
--		return -ENODEV;
--
--	base = ioremap(res->start, resource_size(res));
--	if (!base)
--		return -ENOMEM;
-+		return 0; /* No clocks nor auxdevs, stop here but keep resource reserved */
- 
- 	/* Init optional auxiliary devices. */
- 	eqc_auxdev_create_optional(dev, base, data->reset_auxdev_name);
-@@ -559,7 +554,20 @@ static int eqc_probe(struct platform_device *pdev)
- 			dev_warn(dev, "failed probing clock %s: %d\n", clk->name, ret);
- 	}
- 
--	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, cells);
-+	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, cells);
-+	if (ret) {
-+		for (i = 0; i < data->clk_count; i++) {
-+			const struct eqc_clock *clk = &data->clks[i];
-+			struct clk_hw *hw = cells->hws[clk->index];
-+
-+			if (!IS_ERR_OR_NULL(hw) && clk->unregister)
-+				clk->unregister(hw);
-+		}
-+
-+		kfree(cells);
-+	}
-+
-+	return ret;
- }
- 
- #define DIV(_index, _parent_idx, _name, _parent_name,			\
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index af8400e956c3d..120b525ad82be 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2312,6 +2312,7 @@ EXPORT_SYMBOL_GPL(qcom_scm_qseecom_app_send);
+ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "asus,vivobook-s15" },
+ 	{ .compatible = "asus,vivobook-s15-x1p4" },
++	{ .compatible = "asus,zenbook-a14-ux3407na" },
+ 	{ .compatible = "asus,zenbook-a14-ux3407qa" },
+ 	{ .compatible = "asus,zenbook-a14-ux3407ra" },
+ 	{ .compatible = "asus,zenbook-a16-ux3607oa" },
 -- 
 2.53.0
 
