@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797874439;
-	b=U5rXhne0X8DK8ZAK/l2mZKWERs9tO8cCUAfrbjKJkvfhlSUOa2F7jUYxHKAGQSEEHJO3
-	 30r6vKorjPp7Y6kBfQ8DEPVH1lmF03B0E0qjjAuMrJZrMEbWEZ3tGOsFxCP0bZVWV0TyT
-	 gNlwRRi1bLhpSxejok5efx1Aw0SzhKUkyeeoDZFl56j3NL+hwo6IrXPsz9bVbYrluefZd
-	 gHXiGLFZP6XknUBCs/KkjmDjQAxaeRlki73OArnXcOzqnnj2oui1OHt+e2IQ6ibhJagdw
-	 SllUnCgKFAyLgFqx2ES09wQgTWM7/ooHVapC8bK1jXavKTBD8/+z6NLK99Xy0/ZQIWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874439;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QA2syuLaQ9syCex+H62dwiJ86c0HprDLGWDZAQgiphI=;
-	b=WaxesblEr6MCM4J+Gkd+TiPsWgVVNwZ1WYZOv6NO6gyOuqkV67uorf/m7NYCmAieeKj1
-	 t3PPfPOWCoUvDQOn7h8HXA17a5DxtwJmbq5B1tkFCCNn3eLmYcEKSipmwVBx5qcJ78Jsj
-	 rPM5wPsJJklrPcuN9A4aETP+brlcjTOcwrq/rcBTCccuT6l0tATX80st1JRUMN0HZSggK
-	 2K+bHn9DPPxeyma7TBxgg7Ca1LYvnr9lnGOp5y1cEAdfZ2Nl9ALbF8cYP9yc9pVGernEK
-	 KUrdOByk1faYqj6eS9qnyMzf7MiGn1Ww26PMuVJGO2X68QMHy8fAuDz5VFZ+RgWC/XA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2iuc+kO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874445;
+	b=ElvUDbns/4XlntQDiT9NiuwyXz7vpGV+MsCwaTBcOxeTXRFk9F82dJt4Ir+TlsrzvqG5
+	 6V7ag4KffT3XJoff0N4/Mcv0dLn99d52UkaRcZ6NxJ231+5uPz4OEJSSaEhgWEWEpHzCa
+	 jSIc0u1vNvPk/uk/GNO8t5mMEMnYQeF9IEaXOPr5QC3GRb6cWGfVEVHtsx1fWD6fDFd11
+	 oY+32ZHlXQNoA4iU9vxU5G0DsjEnAT+lVADDawwAjgencwhVJTrJ0bxSK2NdgAmwloRbK
+	 wm+ukabCZeonqgWslKQWkZf3E5tTXQQihqs4hGn0IlXrUcf/aujt86a4tQLQvC9GHjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874445;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=XIBpp8A4eot8IYT114mX5tDxuHZ6xQeMPID6RL6U7Lk=;
+	b=iRYxIqeAyGzZDIWyzphGoscMrNMryAy0l/7yCftmJ/CkhsHH69zK0GnNooBLjzdo4jhu
+	 QGXZu8TWRpKae044yUx5fNqGj/ooW6PJxpe4T2UnYwz8iXz14Pu30dDRbEwmUq/38ZsoI
+	 uOSmi5RAP80ePiMVcwx7/C7O6eJDf+PxLbMYl6p1ooWYVKfLBT1T9xp3S661nK3FC/SKS
+	 RL00TfJoXzx1c6YK9ISHUE2O3/+q7JzOvuj6SqPUhp/+p8pqN6TRiquB1ZHCAl1C0kdZk
+	 avnZ5lsXepfLtueT7M9gqtCMgkwux+XcINj+fvOgi+N0yshuKLPYHaN8Fzad0+czdag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ciW0V/dW";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5DC606EB02;
-	Mon, 21 Dec 2026 17:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A04D61168BB;
+	Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2iuc+kO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797874439;
-	b=E3aqQwoeImoTrpodGtY8cyhSw37f6fpVpNeVf31w/caAie2ec5Y17J7JpfxoJ7NPmXod
-	 pOaj//aqec4tq6dJxPxYfjYfdTD0/bTOc9fUKfyTWZBd8tnOgelf7u4W6po7eLmWOm6R6
-	 VPfa0F+sIBOa7Uh3r9MpYx27dQuTuaMo2EusWhAJsZFvg9ZYJ7WSW7bE0F39380yST025
-	 KNa6BJ5WcFS8msm8h4spnF72qV3NDJzJmt6hZ2OJg1LwN/xPuyZjqd5pyWAhQm7KUvz+X
-	 aJ2Qq4vV9F5KomOK+Ecth6TkkKLKmjWyO/WoskYvySWqbxlfOzEqGxJIHRKCHSmj9bg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797874439;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QA2syuLaQ9syCex+H62dwiJ86c0HprDLGWDZAQgiphI=;
-	b=q9DduQnEadY8CBN69aGx5kiDkxm/wSqqr5ZI6feh1DLnFT2EtIBVJZmTiV5RCbL7fo54
-	 OJOs8dgP/dFBidTBN4vnii92WkLym5PxyVJyeyLB4cxQ8aJoW8iBFkY++wMhmUggitj3X
-	 xQJ0O6hosIhLL58e9WaCrp9gnv8eHGyFqFNhd+N0x+KNBdz2UkYIfsHOuLlRq4BXuubJI
-	 G7Fq4//CzUTQKVGz7yvh0QFat5/v9Q98HOCNZRLPe8H2WuyMrZtU0TfiCEjxJyoNY5qEG
-	 BV5Hm03C7IDAVhfrSErGtpunbX0ULNXJTBIp7Puyqlim/+UCSbBkpI5jjFlCsOdUi4Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 49DA01F00ACA;
-	Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciW0V/dW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7627F1F000E8;
+	Mon, 21 Dec 2026 17:34:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874439;
-	bh=QA2syuLaQ9syCex+H62dwiJ86c0HprDLGWDZAQgiphI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Q2iuc+kOxvliQmptKXQ0IOLeGDsY6rtmWTuyJAcPnfrg93X/t0sIwDdurwgzaqXMu
-	 Gr0JAE3Z11hpaJ2C6Qxx2bUDClpsaV4iA4hmQ7LbXeJ8G8eUJ61f9u6KjlNYYrjPXF
-	 PuI48p3KDPY50AZpj/ciqcbIGxmijaIQTvzQfrFnN4Icjl5G4lS6rh1WVBcjqP1/RN
-	 ZLfg35Gnd3oLJn8HWzYPEmvqCKlZ5/UZDspBfilti3O/XPYMN3ShQy6lolhvjtQ3BW
-	 S91EA+zPkcP8l7d1bGvlj8aZlpJIR4qJoYuMaNbxHquaAWx9x5tNlXtRCUkEFxzi6p
-	 jpaSWSz5cNtbA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9EA9B563B6;
-	Mon, 21 Dec 2026 17:33:57 +0000 (UTC)
-From: Kristian Pios via B4 Relay <devnull+kristianism.pm.me@kernel.org>
-Date: Tue, 22 Dec 2026 01:33:56 +0800
-Subject: [PATCH v2] platform/x86: lenovo-wmi-hotkey-utilities: Add quirk
- for 83AY mic-mute LED
+	s=k20260515; t=1797874445;
+	bh=XIBpp8A4eot8IYT114mX5tDxuHZ6xQeMPID6RL6U7Lk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ciW0V/dWqqK+ui5cbA2xJK+zsdj0OdSY/1OvffWMBWJwMFZ9QwJiDoVTzUQ284JH3
+	 ns5wJJmbOL26MGiAEhiErZL+ScZKO5tVionXa1pML6STF54zloh/s2FnmbA0CTtpSU
+	 t/97pR/YZJgYezJs/5xvJOCfhB/AjZXjODZDslXVJcphyDMX2/mh4QvhN+NoYm8cF0
+	 gNWkqIA10eal3yl37XA7v2YxOLuJnicqZkuzeIObF6VCZ8u7ryLfbBJCtb+Adn5ohN
+	 XvlNYJ7qRFkK4WOqmAWx07cpX98WaclSGVaeFAetor1W855+AKBTnMX3ngobswbzCL
+	 Aqt48GIK8dXAg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Bruno Banelli <bbanelli@gmail.com>,
+	Yixun Lan <dlan@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	kishon@kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] phy: spacemit: enable K1 USB 2.0 PHY by default on ARCH_SPACEMIT
+Date: Mon, 21 Dec 2026 11:59:42 -0500
+Message-ID: <20261221171316.1184659-667-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,178 +65,323 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-yoga-13irp8-micmute-led-v2-1-c99ac79ae83b@pm.me>
-X-B4-Tracking: v=1; b=H4sIAANjKWsC/yXMyw6CMBBG4Vchs3YSmVqjvophQctfHCOXtGA0h
- Hen6PJbnLNQQlQkuhULRbw16dBnyKEg/6j7FqxNNslRzqWI8Hdoay6NxvHCnfpunsAvNAxrgrX
- OXF04Ua7HiKCf3/le/Z1m94Sf9h2t6wbJlxGTewAAAA==
-X-Change-ID: 20261222-yoga-13irp8-micmute-led-e53f55b39bf4
-To: Jackie Dong <xy-jackie@139.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>
-Cc: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797874435; l=5414;
- i=kristianism@pm.me; s=default; h=from:subject:message-id;
- bh=JRqm+qZUY+Nq/lwLgL5NLjGIU3VAwSkstwl7GNtqu7c=;
- b=G0HjIJ/7YASerp6kiWpZ1m2hhwKWFxoibINF4f4kb9mHRr48/ftcLVYqs9hxA7y+qR+IOoUWr
- 556fd20w4fBDEvZxF7O0kCC+r9rSGQqWZ0TGNHvz4xqCNPMsrjJG5T+
-X-Developer-Key: i=kristianism@pm.me; a=ed25519;
- pk=oREU8V9BgqmHD83SZ3Lr1E/NVgJpglUX5IWjxIkgBjo=
-X-Endpoint-Received: by B4 Relay for kristianism@pm.me/default with
- auth_id=1922
-X-Original-From: Kristian Pios <kristianism@pm.me>
-Reply-To: kristianism@pm.me
-Content-Transfer-Encoding: 7bit
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Kristian Pios <kristianism@pm.me>
+From: Bruno Banelli <bbanelli@gmail.com>
 
-The Lenovo Yoga Slim 7 Carbon 13IRP8 (DMI product name 83AY) has a
-microphone mute LED controlled through the Lenovo Utility Data WMI
-SET_FEATURE command. The ACPI WMSK method implements SET_FEATURE ids
-1 and 2 as SGOV(0x09070015, 0) and SGOV(0x09070015, 1), which drive
-PCH GPIO line 661 (pin IMGCLKOUT_2, active low).
+[ Upstream commit 392101240b22256105da3b5af6348d1889c63112 ]
 
-However, the firmware's GET_SUPPORT response for the mic-mute LED
-version query (20) is 0, so the driver treats the LED as unsupported
-and does not register platform::micmute. Toggling the GPIO directly
-confirms that it drives the mic-mute LED.
+PHY_SPACEMIT_K1_PCIE has "default ARCH_SPACEMIT", but
+PHY_SPACEMIT_K1_USB2, directly below it in the same file, does not.
+Since the symbol is also absent from arch/riscv/configs/defconfig, a
+plain "make defconfig" build for a SpacemiT K1 board ends up with the
+USB 2.0 PHY driver disabled.
 
-Add a DMI quirk for 83AY to register the mic-mute LED despite the
-zero version response. The existing SET_FEATURE path then lets the
-audio-micmute LED trigger control the hardware.
+dwc3-generic-plat needs that PHY, so the result is a kernel with no
+working USB at all on boards such as the Milk-V Jupiter, where all four
+USB 3.0 type-A ports hang off the single dwc3 controller.
 
-Co-developed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Kristian Pios <kristianism@pm.me>
+Give it the same default as its sibling.
+
+Signed-off-by: Bruno Banelli <bbanelli@gmail.com>
+Reviewed-by: Yixun Lan <dlan@kernel.org>
+Link: https://patch.msgid.link/20260825065007.69353-3-bbanelli@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Thanks for the review, Rong. Changes in v2:
-- Add the LENOVO driver maintainers to To/Cc.
-- Use Kristian Pios as the full sign-off name.
-- Include linux/bits.h for BIT().
-- Rework force_led_version handling and reverse-xmas-tree ordering.
-- Add Rong Zhang's Co-developed-by tag.
-- Add in-kernel runtime test results.
 
-Testing:
-- Tested on Lenovo Yoga Slim 7 Carbon 13IRP8 (DMI 83AY), BIOS LDCN22WW,
-  Linux 7.0.0-44-generic, with Secure Boot enabled and the MOK signing
-  key enrolled. The test build uses the 7.0 devm_kzalloc equivalent
-  because the running headers predate devm_kzalloc_obj.
-- Loaded the patched module over the stock driver: platform::micmute was
-  registered, PipeWire mute/unmute toggled the LED through ALSA numid 42
-  and the audio-micmute trigger, and dmesg showed no ACPI/WMI errors.
-- Ran an s2idle suspend/resume cycle with rtcwake: LED state survived,
-  and mute/unmute still updated the LED afterward.
-- Restored the stock module after testing.
+LLM Generated explanations, may be completely bogus:
 
-Link: https://lore.kernel.org/all/20261218-yoga-13irp8-micmute-led-v1-1-e1994feb72f2@pm.me/
----
- drivers/platform/x86/lenovo/wmi-hotkey-utilities.c | 33 +++++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+**Backport `392101240b222` to the checked-out Linux v7.3.6 tree.** With
+the Jupiter’s DWC3 controller and onboard hub drivers enabled, I
+verified that the local configuration still omits the USB2 PHY required
+by the controller. The patch changes exactly one generated configuration
+symbol, `PHY_SPACEMIT_K1_USB2`, from `n` to `y`. The prerequisite
+dependency fix is present, the patch applies cleanly, and the PHY driver
+compiles for RISC-V.
 
-diff --git a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c b/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-index b3a2549..b48c1da 100644
---- a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-+++ b/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-@@ -5,9 +5,11 @@
-  *  Copyright (C) 2025	Lenovo
-  */
- 
-+#include <linux/bits.h>
- #include <linux/cleanup.h>
- #include <linux/dev_printk.h>
- #include <linux/device.h>
-+#include <linux/dmi.h>
- #include <linux/leds.h>
- #include <linux/module.h>
- #include <linux/wmi.h>
-@@ -42,9 +44,29 @@ enum hotkey_set_feature {
- 
- #define LSH_ACPI_LED_MAX 2
- 
-+/*
-+ * The Lenovo Yoga Slim 7 Carbon 13IRP8 (83AY) implements the mic-mute LED
-+ * through the WMI SET_FEATURE command, but returns 0 from GET_SUPPORT for
-+ * the mic-mute LED version query.
-+ */
-+#define LSH_QUIRK_MICMUTE_LED	BIT(0)
-+
-+static const struct dmi_system_id lsh_wmi_dmi_quirks[] = {
-+	{
-+		/* Lenovo Yoga Slim 7 Carbon 13IRP8 */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83AY"),
-+		},
-+		.driver_data = (void *)LSH_QUIRK_MICMUTE_LED,
-+	},
-+	{}
-+};
-+
- struct lenovo_super_hotkey_wmi_private {
- 	struct led_classdev cdev[LSH_ACPI_LED_MAX];
- 	struct wmi_device *led_wdev;
-+	unsigned long quirks;
- };
- 
- enum mute_led_type {
-@@ -100,6 +122,7 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
- 	struct lenovo_super_hotkey_wmi_private *wpriv = dev_get_drvdata(dev);
- 	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
- 	struct acpi_buffer input;
-+	int force_led_version = 0;
- 	int led_version, err = 0;
- 	unsigned int wmiarg;
- 	acpi_status status;
-@@ -107,6 +130,8 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
- 	switch (led_type) {
- 	case MIC_MUTE:
- 		wmiarg = WMI_LUD_GET_MICMUTE_LED_VER;
-+		if (wpriv->quirks & LSH_QUIRK_MICMUTE_LED)
-+			force_led_version = WMI_LUD_SUPPORT_MICMUTE_LED_VER;
- 		break;
- 	case AUDIO_MUTE:
- 		wmiarg = WMI_LUD_GET_AUDIOMUTE_LED_VER;
-@@ -131,10 +156,11 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
- 	 * Output parameters define: 0 means mute LED is not supported, Non-zero means
- 	 * mute LED can be supported.
- 	 */
-+	if (led_version == 0)
-+		led_version = force_led_version;
- 	if (led_version == 0)
- 		return 0;
- 
--
- 	switch (led_type) {
- 	case MIC_MUTE:
- 		if (led_version != WMI_LUD_SUPPORT_MICMUTE_LED_VER) {
-@@ -190,11 +216,16 @@ static int lenovo_super_hotkey_wmi_leds_setup(struct device *dev)
- static int lenovo_super_hotkey_wmi_probe(struct wmi_device *wdev, const void *context)
- {
- 	struct lenovo_super_hotkey_wmi_private *wpriv;
-+	const struct dmi_system_id *dmi_id;
- 
- 	wpriv = devm_kzalloc_obj(&wdev->dev, *wpriv);
- 	if (!wpriv)
- 		return -ENOMEM;
- 
-+	dmi_id = dmi_first_match(lsh_wmi_dmi_quirks);
-+	if (dmi_id)
-+		wpriv->quirks = (unsigned long)dmi_id->driver_data;
-+
- 	dev_set_drvdata(&wdev->dev, wpriv);
- 	wpriv->led_wdev = wdev;
- 	return lenovo_super_hotkey_wmi_leds_setup(&wdev->dev);
+There is an important limit to the commit message’s claim. The stock
+v7.3.6 RISC-V defconfig also disables `USB_DWC3` and `USB_ONBOARD_DEV`.
+This patch fixes the missing PHY default. Restoring USB with an
+otherwise unmodified defconfig requires those drivers as well.
 
----
-base-commit: b066eaaed50ccb04e93a71a1e5015d50a3fd8fbf
-change-id: 20261222-yoga-13irp8-micmute-led-e53f55b39bf4
+## Phase 1 — Commit message forensics
 
-Best regards,
---  
-Kristian Pios <kristianism@pm.me>
+- **1.1 Record:** Subsystem `phy: spacemit`. Action `enable`. The stated
+  intent is to include the existing K1 USB2 PHY driver by default when
+  `ARCH_SPACEMIT` is enabled.
+- **1.2 Record:** `Signed-off-by: Bruno Banelli <bbanelli@gmail.com>`,
+  `Reviewed-by: Yixun Lan <dlan@kernel.org>`, `Link:
+  https://patch.msgid.link/20260825065007.69353-3-bbanelli@gmail.com`,
+  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The candidate has
+  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Original submission](https://patch.msgid.link/20260825065007
+  .69353-3-bbanelli@gmail.com)
+- **1.3 Record:** The author reports loss of USB on the Milk-V Jupiter
+  because DWC3 needs a PHY omitted from the default build. The commit
+  body gives no kernel version or trace. The cover letter reports a
+  hardware test on a Jupiter running mainline 7.2. [Series cover letter]
+  (https://lore.kernel.org/all/20260825065007.69353-1-
+  bbanelli@gmail.com/)
+- **1.4 Record:** This is a hardware functionality fix expressed as a
+  configuration default. The driver, its device-tree match, and its
+  consumer already exist locally.
 
+## Phase 2 — Diff analysis
+
+- **2.1 Record:** One file, one hunk, one insertion, zero deletions. The
+  only file is [drivers/phy/spacemit/Kconfig](/home/sasha/linux-
+  cve/drivers/phy/spacemit/Kconfig:17). No function changes.
+- **2.2 Record:** Previously, leaving the USB2 PHY unspecified produced
+  `n`. Adding `default ARCH_SPACEMIT` produces `y` in the local SpacemiT
+  defconfig. An explicit `n` still wins. The change takes effect during
+  kernel configuration.
+- **2.3 Record:** The bug is a missing build-time default. The existing
+  Makefile includes `phy-k1-usb2.o` only when the symbol is enabled.
+  Without that object, the driver cannot register the PHY provider
+  described by the board. [PHY Makefile](/home/sasha/linux-
+  cve/drivers/phy/spacemit/Makefile:3)
+- **2.4 Record:** The patch preserves the existing Kconfig dependencies
+  and matches the adjacent PCIe/combo PHY default. Its regression
+  exposure is limited to configurations that newly include the existing
+  driver. The default applies to SpacemiT-enabled builds, including
+  multiplatform builds.
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame and the introducing diff identify
+  `fe4bc1a086383` as the commit that added the USB2 PHY symbol without a
+  default. Release ancestry places its first mainline release at v7.0
+  and confirms it is in local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes` target. Inspecting the
+  introduction directly confirmed the omission. The intervening local
+  dependency fix, `6436877fbdfc8`, added `depends on HAS_IOMEM` and
+  `select REGMAP_MMIO`.
+- **3.3 Record:** The file history also shows the PCIe driver move and
+  K3 combo PHY addition. The candidate was patch 2/2. Patch 1/2
+  addressed the build dependencies before enabling the driver more
+  widely.
+- **3.4 Record:** Bruno Banelli authored both patches. The local
+  `MAINTAINERS` file identifies reviewer Yixun Lan as the SpacemiT SoC
+  maintainer and committer Vinod Koul as the generic PHY maintainer.
+  [SpacemiT entry](/home/sasha/linux-cve/MAINTAINERS:23601) · [PHY
+  entry](/home/sasha/linux-cve/MAINTAINERS:10996)
+- **3.5 Record:** Upstream patch 1/2, `882af55e42a4`, is the candidate’s
+  parent. Local commit `6436877fbdfc8` supplies its changes. The local
+  Kconfig blob exactly matches the candidate’s preimage. No prerequisite
+  remains to backport.
+
+## Phase 4 — Mailing-list research
+
+- **4.1 Record:** `b4 dig` matched v2 patch 2/2 by patch ID. `b4 dig -a`
+  listed v2. The cover letter and a separate archive search confirmed v1
+  was a single patch. V2 added the dependency fix first and retained the
+  original default change. The v2 thread contains Yixun Lan’s review and
+  Vinod Koul’s acceptance. Automated feedback raised issues in the
+  sibling PCIe and K3 entries. I found no NAK or stable nomination for
+  this hunk in the retrieved discussion.
+  [V1](https://lore.kernel.org/linux-
+  riscv/20260825052158.66367-1-bbanelli@gmail.com/) · [V2 review](https:
+  //lore.kernel.org/all/20260825230724-GKF631715@kernel.org/)
+- **4.2 Record:** `b4 dig -w` listed Vinod Koul, Neil Armstrong, Yixun
+  Lan, Ze Huang, Alex Elder, and the PHY, RISC-V, SpacemiT, and kernel
+  mailing lists. Yixun provided the recorded review.
+- **4.3 Record:** The cover letter supplies one first-hand report from
+  the author. I found no separate bug report or independent hardware
+  test of this candidate in the retrieved thread. The author’s hardware
+  result and the local configuration test are distinct evidence.
+  [Hardware report](https://lore.kernel.org/all/20260825065007.69353-1-
+  bbanelli@gmail.com/)
+- **4.4 Record:** The two-patch order matters because newly default-
+  enabled builds need the MMIO and regmap dependencies. Both are present
+  locally. [Companion patch](https://lore.kernel.org/all/20260825065007.
+  69353-2-bbanelli@gmail.com/)
+- **4.5 Record:** Stable-archive searches found the dependency patch and
+  its release diff. I found no discussion giving a technical reason to
+  accept or reject the default change. [Stable dependency patch](https:/
+  /lore.kernel.org/stable/20261118150332.399414932@linuxfoundation.org/)
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** No functions are modified or added. The relevant
+  existing functions are the PHY provider probe and the DWC3 consumer
+  probe.
+- **5.2 Record:** Platform-device matching calls
+  `spacemit_usb2phy_probe()` for `spacemit,k1-usb2-phy` and
+  `dwc3_generic_probe()` for `spacemit,k1-dwc3`. Jupiter enables both
+  nodes and specifies host mode. [PHY match and
+  probe](/home/sasha/linux-cve/drivers/phy/spacemit/phy-k1-usb2.c:184) ·
+  [Jupiter device tree](/home/sasha/linux-
+  cve/arch/riscv/boot/dts/spacemit/k1-milkv-jupiter.dts:446)
+- **5.3 Record:** The provider probe gets the clock, maps the registers,
+  initializes regmap, creates the PHY, and registers it. The consumer
+  follows `dwc3_generic_probe()` → `dwc3_core_probe()` →
+  `dwc3_core_init()` → `dwc3_core_get_phy()` → `devm_phy_get()`. [DWC3
+  glue](/home/sasha/linux-cve/drivers/usb/dwc3/dwc3-generic-plat.c:153)
+  · [DWC3 PHY lookup](/home/sasha/linux-
+  cve/drivers/usb/dwc3/core.c:1588)
+- **5.4 Record:** The controller’s `usb2-phy` phandle points to
+  `usbphy2`. For a declared PHY with no registered provider, lookup
+  returns `-EPROBE_DEFER`. DWC3 propagates that error, so host
+  initialization cannot complete while the provider is missing. This is
+  a device-probe path during boot or driver binding. [SoC
+  wiring](/home/sasha/linux-
+  cve/arch/riscv/boot/dts/spacemit/k1.dtsi:1304) · [Provider
+  lookup](/home/sasha/linux-cve/drivers/phy/phy-core.c:640)
+- **5.5 Record:** The sibling K1 PCIe/combo PHY already uses `default
+  ARCH_SPACEMIT`. Its relevance is concrete: the same DWC3 node
+  references that provider for `usb3-phy` and the affected provider for
+  `usb2-phy`. [Sibling default](/home/sasha/linux-
+  cve/drivers/phy/spacemit/Kconfig:12)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local driver and board wiring exist. The stock
+  RISC-V defconfig enables `ARCH_SPACEMIT` and omits the USB2 PHY
+  selection. Config generation confirmed the omission.
+- **6.2 Record:** `git apply --check` succeeded. I applied the exact
+  diff in a temporary source copy and built the RISC-V PHY object and
+  Jupiter DTB successfully. No backport adjustment was needed.
+- **6.3 Record:** Neither the local Kconfig nor the RISC-V defconfig
+  supplies an equivalent fix. The generated configurations show
+  precisely what this candidate changes.
+
+| v7.3.6 RISC-V configuration | DWC3 | Onboard hub driver | USB2 PHY
+before | USB2 PHY after |
+|---|---:|---:|---:|---:|
+| Stock defconfig | `n` | `n` | `n` | `y` |
+| Defconfig with DWC3 enabled | `y` | `n` | `n` | `y` |
+| Defconfig with DWC3 and onboard hub enabled | `y` | `y` | `n` | `y` |
+
+In each row, `scripts/diffconfig` found only the PHY change. The third
+row establishes the standalone benefit even after accounting for the
+other omissions in stock defconfig.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **Peripheral, platform-specific.** The change is in
+  the SpacemiT PHY configuration. Its user-visible consequence is loss
+  of a board’s USB host ports.
+- **7.2 Record:** The local subsystem history shows active maintenance,
+  including K3 PHY support, a clock-handling fix, and the K1 Kconfig
+  dependency repair. The proposed hunk is confined to the existing K1
+  USB2 entry.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users run a SpacemiT configuration that
+  relies on this PHY and leaves its value to Kconfig. The Jupiter board-
+  enablement commit identifies four downstream VL817 ports: two rear USB
+  3 Type-A sockets and two ports on the front-panel header. This
+  corrects the candidate’s description of four Type-A sockets. [Board-
+  enablement commit](https://git.kernel.org/pub/scm/linux/kernel/git/tor
+  valds/linux.git/commit/?id=dce01d8585a22f708b5f1eb621cacd9878258ac8) ·
+  [Milk-V hardware documentation](https://milkv.io/docs/jupiter/getting-
+  started/hardware)
+- **8.2 Record:** The failure requires a controller using the declared
+  PHY and a kernel configuration that omitted its provider. It is
+  deterministic at probe time and needs no unprivileged userspace
+  action.
+- **8.3 Record:** **High functional severity on the affected board.**
+  Losing the DWC3 host prevents use of its downstream ports. The
+  evidence establishes a peripheral outage. It does not establish a
+  kernel crash, corruption, or security issue.
+- **8.4 Record:** **High benefit for affected configurations, low
+  regression risk.** One default supplies a required driver. I verified
+  that an explicit opt-out still works and that `COMPILE_TEST=y` with
+  `ARCH_SPACEMIT=n` leaves the driver disabled. The paired builds
+  isolate the benefit to the intended symbol.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** The case for backporting rests on the verified missing
+  provider, the local board wiring, the author’s hardware report,
+  maintainer review, satisfied dependencies, clean application, and
+  successful object build. The limitations are the separate stock-
+  defconfig omissions and the absence of a v7.3.6 hardware boot test.
+  The latter leaves end-to-end USB enumeration unverified.
+- **9.2 Record:** The six requested criteria, assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6), are:
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Paired configuration tests,
+successful PHY build, author’s board test report |
+| Real user-affecting bug | PASS | Omitted provider for an enabled,
+board-described host controller |
+| Important issue | PASS | Loss of the controller’s downstream USB ports
+|
+| Small and contained | PASS | One insertion in one Kconfig entry |
+| No new feature or API | PASS | The change selects an existing driver
+by default |
+| Applies to the local tree | PASS | Exact preimage, clean apply,
+prerequisite present |
+
+- **9.3 Record:** No special exception is needed. This is an ordinary
+  hardware-functionality fix delivered through Kconfig.
+- **9.4 Record:** The standalone benefit is sufficient for v7.3.6: a
+  kernel configured with the controller and hub can still omit the
+  required PHY, and this patch corrects that omission at low risk.
+
+## Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream commit by path-limited subject search. `git
+show` verified its author, body, trailers, and link. |
+| 2 | `git show --numstat --patch` verified the single insertion. Read
+the local Kconfig, Makefile, and Kconfig default-value rules. |
+| 3 | Used line-limited blame, introducing and companion diffs, release
+ancestry, path-limited file and author history, parent and blob IDs, and
+`MAINTAINERS` to verify origin, series order, roles, and prerequisites.
+|
+| 4 | Used `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v2 mbox, cover
+letter, and review. Direct web access to lore failed, and one v1 archive
+request returned HTTP 503. A subsequent archive request retrieved v1.
+Stable subject and symbol searches found the companion patch and release
+diff. |
+| 5 | Semcode was unavailable. Source searches and direct reads traced
+the DT matches, provider registration, DWC3 probe, named PHY lookup, and
+deferred-probe return. |
+| 6 | Checked `git describe HEAD`, the top-level Makefile, local file
+history, patch preimage, and `git apply --check`. Generated and compared
+all three before/after configurations. Initial object-build attempts
+lacked inputs in the temporary source export. After supplying those
+files from `HEAD`, the PHY object and Jupiter DTB both built
+successfully. The reviewed checkout files were unchanged. |
+| 7 | Read the path-limited PHY and SpacemiT histories to verify
+subsystem scope and recent activity. |
+| 8 | Cross-checked Jupiter’s wiring against board commit
+`dce01d8585a22`, the DTS, the VL817 match in the onboard hub driver, and
+the hardware manual. Generated the explicit-disable and non-SpacemiT
+compile-test configurations. |
+| 9 | Checked each criterion against the local stable rules.
+**Unverified:** USB enumeration on physical Jupiter hardware running the
+patched v7.3.6 kernel and the total number of affected users. |
+
+**YES**
+
+ drivers/phy/spacemit/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/phy/spacemit/Kconfig b/drivers/phy/spacemit/Kconfig
+index cd7ae48d8ea2f..b5f36621b2075 100644
+--- a/drivers/phy/spacemit/Kconfig
++++ b/drivers/phy/spacemit/Kconfig
+@@ -22,6 +22,7 @@ config PHY_SPACEMIT_K1_USB2
+ 	depends on USB_COMMON
+ 	select GENERIC_PHY
+ 	select REGMAP_MMIO
++	default ARCH_SPACEMIT
+ 	help
+ 	  Enable this to support K1 USB 2.0 PHY driver. This driver takes care of
+ 	  enabling and clock setup and will be used by K1 udc/ehci/otg/xhci driver.
+-- 
+2.53.0
 
