@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797844497;
-	b=0d4UzB9Cpk/ya+QJbjBiipipMonDL1hikZN4NVp4tuUj86hHcACL6P8g9+mwFkFpnRRW
-	 bEssn//FEjWMrzJHh+vpVXZSWHiB9defvxPrhRc04TQUbexw9Ys9GNs8dg+JWKTvNnwE2
-	 mdiwjrhlgAZXhuV39kttPylrxFF3UJ7DRqSqqS1FwREnmCnKbaX/atP61ZmWC4yQVAoNt
-	 Hsmwu09yK7ixwa9DQGeeLFWaV05gHVu7/Hv8hAMOZLJ9pz9YoO6o09uLtn5m4yTs1vWqO
-	 kIMdJL0F0k98SejyixTK0gnNJNYBaQryGQWE+r6ixgKCgBR0OBSuBXVGHy1SYhCH1zg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=ungF55tlMpI7sip7if6bz/0VKLANNe8WOn6CelVPccJzRpIqK051rQ9tFW8MhylT9a5d
+	 ZEoVWM5vNjWn5Tm0cEeEq7kgPjy5TzX9GBBjp57LCjA5WckxTfR5Kre2EqnY3ctwUVjw3
+	 uezOn2BevQ7XZ4BeU0vuafhQUbxa2HAuwMw9NkyLiKqzank+FSnSanBRCmjNrHLJ7Z52c
+	 wwS4PvgKb1cmybkvb6pwxSmVAW6tYZwQmo5gt4WlR7+1f/S/O9yYNK2YN3v3Pw8+BTJ5g
+	 s6XOt9N9ajQ/6QpaVLPSPlFEe2C9tLHZeAYHvxb59ZCU9dkGZzWaOtXOP2hgRkGB6fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797844497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8NoYAwhnzq4xL7srH3UR6S+hgINz7zSzAvYWiYnG6E0=;
-	b=0ZeAvwzjpdww5CYpC2sBNqv/1qTeyzbdQBY2L8cwqQFfjnpIhmYMghY4K4msSM+/3Duc
-	 bZPg/HR1rKEnKlrTlb/XIToINUwaHvlzxQOA0BhVFrd0e7hY8JkL2/Pm8R4Y8oWRlA6HI
-	 Sc70bxOytb9BYHoaPUYUL7GdGGS/jEX7af9WJRmemaJFsCOyU73VMVsE7sJn9dzS3+tIR
-	 xVT8mQywo+/Y8vLxY7YtqrOYh35/RILGLtpi88xRpe1jWbEdxOD1vguTRn0jiezWAbqGP
-	 apMYa8eB/HtXW/PTLFT5TVcZcmcpRumFsSXacAFHfXaxufnNChzhgmt9raMChnXDrag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhlY1PHw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ywvh54eWwHjonp5BHnyqeRq0u+Jw89CiZp2HIetkeQ4=;
+	b=M97lgZEhwsn5TA8O7a964IQKD2n1Q8FIlUpXYPm2hzYD2vlVo1BnEioAvsmbGP9wvJDZ
+	 JG8XtIzTUKFQ8K/YE7LTB5qoxxrakqps4ZQbRRm4fA+aN0Z0NMIr2WKd8h7ZeQz80iVuA
+	 Zr8Pswt6urZrSCz8a7Dh0VhIsleNiwtf/BYlJPMYHIyCUIbkjcbslXcn7mE0NaoxJEVaC
+	 vTklRwisNqR3MteW3K6jz6ZnwXoIyl1YbWhqeow3mqNF+ZrJgKdIfoA3QxTLeA3iIcK6L
+	 gYwo27A/67xvge+mEVPs3qghhVJl6cNir5/4tXmC/wwKgxDbMSsrwOzFNx56rLiXoEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=KS7yK9oC;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142CB606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C60606A31A
 	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:14:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 142CB606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C60606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhlY1PHw
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94caa6bc4d1so568770585a.1
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=KS7yK9oC
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso9859128eec.0
         for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:14:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797844496; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ibXM9BZdiMcK0tsU5ermJZBJOZ608OBagE0oDJ7X/u6TKoN+BCto6HSrhw8u/f1dkX
-         wKjuAAXS/cHdDSofn6z9Irvpz5Und4YZYu6fDoQgemVPK/Hq5fbf295hDsHR3zdYFJKw
-         MJcugH+t1TEKZr+MsaBT/ZuTs4WOkA7w+IejzT8O1zJJTp6k7NrCkZV2/iQ2JTwxCMCP
-         lO+pI/VX3zPNjevvHTpdt3QJSKkNpKjXqNVShAgIgHv9A5SHEjyeM8dnU2h5bWSW4a/C
-         KgeModOc3+EabNAtkUAuCES0QYnEYVb2kUxwEv2JRLPY66N8D+m6odhOZYr2JDPhyZlu
-         zfig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=8NoYAwhnzq4xL7srH3UR6S+hgINz7zSzAvYWiYnG6E0=;
-        fh=59dqFalK0Dvr1MBGdIH/dkXtbZ56JHfV+sNp8b5CHuc=;
-        b=Wk6kuHxzHriMwkEZEcnOrYMvPn0mrJG5LeYl/c6sB3pNdMIbS6HOJWFrHet/EzzL2M
-         UXRnXBvtkNHIMnAOvC2F/BuA0FvDBTo6c8CbGiosTvMI68p47BDNIBxObnPhm03Bra08
-         UKkb3NzdGUbEYd0FXPlZEa+l3TrsBFAqSpOwyCnNwXMDUXH+JIi6793r5XIw5oJaW1n0
-         3vgakdFjg8tKsmcaPN/TzGiD21MhoQFbrYcUvLKJ6f+95gYwxPuGDB7m3tLh0I6XeBFW
-         AJamURdWAGHC6+sG5g46ynjYD4wWxFS/EM4a9JO5dbUS4GVGOtEkvmBcdts9Rgr/jpfV
-         249Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797844496; x=1798449296; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8NoYAwhnzq4xL7srH3UR6S+hgINz7zSzAvYWiYnG6E0=;
-        b=HhlY1PHwhM3S8vdIqjvw+YKf7233sVqK2/v51Af7bc0EVvDPA0KuNxTkNvU+wdFKcP
-         KjRGJvDtPZhrqwoWlQ2QmIJxepxOadtIsTb9fz8G4cnE5FrJEmAfNzlrQKPQLRPR6pc+
-         U3xfwG2fEb4Rdsx/W666GspQzR6QPeXoTVslL2T9jJTCeVTVgAdjxfNYqXicEMkTLpcJ
-         BHtzJZLY5VZGk+t9oG9dwf544d+huifcD5qEEeqAu9/S8lY+JXxY0Ig8BtcQUCkFUyGP
-         AVYf66dkwyEGJ1tUotExDs6PYBC6V0Wox//tYX4kbFEfNO7xHffStZrxKhIx9y/ISe7v
-         Qd1Q==
+        d=chromium.org; s=google; t=1797844496; x=1798449296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ywvh54eWwHjonp5BHnyqeRq0u+Jw89CiZp2HIetkeQ4=;
+        b=KS7yK9oClkDCi+42NMD1++7BQeoJmqyHzh4hAjQ+ADWwrUAbfpAxv4n5zNy3c/uepX
+         BznOtB00n0lvibpGu9PpnRaxD/Tx3/gE/JjQQrb+gTCmTxqyPrWSvJGzjYQnWlBd4+8J
+         0ULmkAX8zEv8KhzNa6oYjSWBSgr6VLblb9AbE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797844496; x=1798449296;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8NoYAwhnzq4xL7srH3UR6S+hgINz7zSzAvYWiYnG6E0=;
-        b=BWPnUXMeLnFQmOCT53GOQwguLxeNNTI3NrsjsPe1oXxDQQh9DIHhCPz44L4T2vHuri
-         DN7J58RWLpzSpnMMO6o4tnirddi3j8nl2Z59wKH0AtuBlxhnjVbd7joxoQLqC4mwulwt
-         UaQcFOu53o5mPyVPIJ4Dyt8dcujQRcsquDFUc5pgdXjbqCkpe6iFNBIcXELvAaW8JerO
-         8voiukNrzrBFot+hGkigk2xEjTCujEeqUfa3Eg/yDYBytppzdpZlplraZUEdtl7em8EO
-         6NSqcYV0kmwvBt3cXOrm1aYcp1THITzRwCeYABnwk2WoGswcQ6CKi1G0YZu40v8YTcpn
-         +wEg==
-X-Forwarded-Encrypted: i=1; AL+hErEjJ8q4tbMuQBz9Dkh/0Qnof2sJGCwe9AiJqHroNfuYG45b8O8YnvEn8pbTIbFFPHzqjfuMe3Rsi7jrtOU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHm/c+jyiCGarDP4kNLXR649t/4rWdd2EyVUm4nOsodo6KtDZTB
-	S4bugS0FDjNQbPUjqt8IyeKO44Zo+uJBraxyfLU+Kz36lzXjNKzKLUGgaslqHY8SabFxnB8QfaF
-	aMDgSNmOxQyW1S5OJqZR6Sy2dGUVFn18=
-X-Gm-Gg: AZFdTZckuh764+ueL7paMPfUSl1l3qFsir7wAAHWTseDGavs0JTQi3rd4cxp3tWGe6U
-	ldGZUaC8kda9Cci3feS7SzW1fK/AZiq959JjRRYc8ragBRKPTCEQ14i7l2juY9T51Cml6hF0y8g
-	k4UvGxWc9DSwZzxO1W47CD/QjFpiNKihwbIzECzyrrk9ztXLo7OB3xiNNwgG8xnbQQwASOgj9Ln
-	l79Nemy+3LZF/kjCEq5sBL6eurButMEhk07F1x4pTJFolA91xa+ncF45wzXeMDTMWIobvxOus2W
-	JdofkaZ9w9hlnZ8TWi7SgJJZ8lEauXrt3hb7ftXMhr1inZj3/+AumXFUtI4oM5pcE/JWqADN2BQ
-	AlgbQlyYXfJ2KDzzL7wLIeG3W6o5ISiXKEZpKYHv7oKo4V+6mycMw4xyOp129Bmms3iKiRLcICZ
-	+7P86GC1k2O16/9w==
-X-Received: by 2002:a05:620a:294c:b0:949:733e:dde5 with SMTP id
- af79cd13be357-9520c012b1fmr1078019085a.66.1797844496020; Mon, 21 Dec 2026
- 01:14:56 -0800 (PST)
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ywvh54eWwHjonp5BHnyqeRq0u+Jw89CiZp2HIetkeQ4=;
+        b=aMshKo0hoNobvpFu6knoo0Od+EMjxxARq0Z8TtWfMgQ7VTz2kLW+FScVN1IP16Whym
+         LPzjemEMEP2Y4PfeDR4WVNPeDSNhl2VGekv+nBXQV/oefgGBXZafIjNOJzdGAkVzerVU
+         w5jCCvq4oQISY6a3JD5cY/B72XtSRnFPp/w8v+LuxxZc2m2AHZJyHokRwPLh+5HaOEvJ
+         CLCh2vBL6/wPsGTblHGDOt1EdcdiyYEFIMe9qwc8RePjREU04tnGzYnHJMOAzNhoclx3
+         Vw4am+K7K3cxJCCDvVVCyQ3vrKzB4HZzYBdG0BN2wGRN8xWJGWO5mcJ0wcM13aWnzu2q
+         /iKg==
+X-Forwarded-Encrypted: i=1; AL+hErEU0NDMyWXjM1ytQdaCxmftGoHq8BHyiDbaLEIzIw3G+Cp2ENAQ6LNiJn1kW+5LECRu0bdImP8bSqr3PR4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpPdCTH6q6vgnNyhzdtTlOHmy7W9lBMsBu4Jr/RAtTH1D70Dl8
+	+LBrcqs17Zv3mimg8TM8v0czXb11nVqTAnvjfSr1sfwDOL7RZyPyq+MLl+ivDmkllw==
+X-Gm-Gg: AZFdTZcJi/BDGW36o6fw7gwRJYkutfTIyJkUg5ndam0FevVGL7z9FQeMdA+Eda0T1Vw
+	7rKDIz0c6rGE0cPAhxsRg8aMCZECucCDBhjCp7J/42OleanINyCJbcSUz26qG/5OCqJ/QM4PM99
+	4uiBzqj0sKr5e3DbN2szO9G0de2WCunwmBjgL0wJNe5eqd/MiYXSwb6eLsa6GcHq71au1jJJk94
+	z+hP47L/a0Xdg65hd0RdAnGHKssQdqNv18R+BPK2fImpujxdcMfv5pKKRmhNmrKPmcodoHJCcfc
+	UOs4woeW8tTWy5e0JytvfKEtj/8a7IOUd/kh2ydyrZp9fuVA6Z47zOcUiFCTp+F9CsXS31gSDVs
+	EilTmlYH3L6OHXZzNR0lb1Vf7tM/QFnWwLvIlET15JmpeUoYLEd7DmdSsreMrNSapcRyWtoGmue
+	FriPpemf88IEThtpASBroWeWgJqHVdVDTmxyObQdFmhGVZEdIwVsQpPrSafGPKvxWPUGSLV2JK4
+	xLwkVa0E58tggOswrAPoZyaFOZgKio/rXkY+PkKwxlZU6dTc9xY+Mc16zr09Dl0fR+joBPoylGk
+	GX7eVc+SMqeiA3GNEgfjZWIWNs6zkaS2zlBGLITDVWbd5ojUIeBmh6s5S9ugI30fqs0W/FC6zWI
+	W8hs2rZfQBVk+hIosm9/xqUw9
+X-Received: by 2002:a05:7300:5415:b0:381:c532:3d88 with SMTP id 5a478bee46e88-38a9cfa8874mr9712777eec.23.1797844495537;
+        Mon, 21 Dec 2026 01:14:55 -0800 (PST)
+Received: from localhost (158.137.197.35.bc.googleusercontent.com. [35.197.137.158])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a9a392856sm22009766eec.23.2026.12.21.01.14.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 01:14:55 -0800 (PST)
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Griffin Kroah-Hartman <griffin@kroah.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	shivakumarmar@chromium.org,
+	shivakumarmar@google.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/1] usb: core: sysfs: reject root hub removal before unconfiguring
+Date: Mon, 21 Dec 2026 09:14:49 +0000
+Message-ID: <20261221091449.3574914-1-shivakumarmar@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,24 +97,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-kernel-fix-atomisp-u-digit-fitting-v1-1-1d015f77614e@gmail.com>
- <2026121713-congenial-lustily-ee3f@gregkh>
-In-Reply-To: <2026121713-congenial-lustily-ee3f@gregkh>
-From: "Jessica H." <thedirtypanda001@gmail.com>
-Date: Mon, 21 Dec 2026 10:14:44 +0100
-X-Gm-Features: Aa3M54pfOjaHGz5SpK6e1rxDsB555W0k_24Gg-ABhqedLQXRR1mYA6y5qcw38M4
-Message-ID: <CACm3iL2WLwagvr8upgBZbe0FphyQB-y6306ANiD8zg8tN2HNkw@mail.gmail.com>
-Subject: Re: [PATCH] staging: media: atomisp: rename uDIGIT_FITTING() to u_digit_fitting()
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Andy Shevchenko <andy@kernel.org>, 
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-staging@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 at 15:30, Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> Why is "u_" still needed?
+Writing to the "remove" sysfs attribute on a root hub is supposed to be
+rejected by usb_remove_device() with -EINVAL because root hubs cannot be
+removed. However, remove_store() calls usb_set_configuration(udev, -1)
+before calling usb_remove_device(udev).
 
-Good point! I'll rename it to digit_fitting() in v2. Thanks!
+As a result, writing to a root hub's "remove" attribute (for example,
+when userspace such as usbguard rejects a root hub after an -EINTR read
+error during suspend/resume) unconfigures the root hub, unbinds the hub
+driver, sets maxchild to 0, and disconnects all downstream devices on
+that bus before usb_remove_device() finally returns -EINVAL. Because the
+root hub remains authorized, subsequent re-authorization attempts are
+no-ops and the bus stays unusable until reboot.
+
+Check is_root_hub(udev) before calling usb_set_configuration(udev, -1)
+so root-hub removal fails immediately with -EINVAL without altering its
+configuration.
+
+Fixes: 253e05724f92 ("USB: add a "remove hardware" sysfs attribute")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+---
+v1 -> v2:
+- Removed blank line between Cc: and Signed-off-by. 
+ drivers/usb/core/sysfs.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
+index d22dc78457d79..ebd9521794b78 100644
+--- a/drivers/usb/core/sysfs.c
++++ b/drivers/usb/core/sysfs.c
+@@ -763,8 +763,10 @@ static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
+ 	int rc = 0;
+ 
+ 	usb_lock_device(udev);
+-	if (udev->state != USB_STATE_NOTATTACHED) {
+-
++	if (is_root_hub(udev)) {
++		/* Can't remove a root hub */
++		rc = -EINVAL;
++	} else if (udev->state != USB_STATE_NOTATTACHED) {
+ 		/* To avoid races, first unconfigure and then remove */
+ 		usb_set_configuration(udev, -1);
+ 		rc = usb_remove_device(udev);
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
