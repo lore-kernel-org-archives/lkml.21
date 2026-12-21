@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874312;
-	b=azfPdvgV78+SfE5T8BJ2rCvNNKgvu9GTGkqf9TbciPo/hi2p7e6s8CBYZJ+9jmVcnt13
-	 oXt8RCRTM3gvPyKpKoJCmiX1jHmnOn8ggfNmDYgNxSV6Ovvcovy0HF791ZhCVvPg2UVmY
-	 g9JAtBjzAovH8p0VIFtVXRPQLg2OyuwnQXw78gWBKxFbuMg/091smHsmGaFWXdR+Y9ndP
-	 eLHrsQ3P/woRPIUjg4LpJr4e6HlyCW/kpw4VwhC8yq5xGuhjczRa5c//+43b+Ls/0Ax2Z
-	 hDSCr861OCWprG6i8iDAYQYue23GhMMJy1FOMRcVjnKuU36Z0WxQHN6ODC8JIQMr9nQ==
+	t=1797874308;
+	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
+	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
+	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
+	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
+	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
-	b=aHwlbdEqBpEzHLHiy655bp/P9UCME7fio3fCo9Ys/+CkWl9CehbRxGyXhEKogvU1J8ys
-	 NSZLA9Muar6Kfg/PBaebT3F4hYMQRWD6l1RIDKXneuRNzKEBc6rdLXtrdX4VhwK+ty+Ds
-	 wxGrWQJ/XriUou8i2WBON7ntMeEYtYyhipVr5GbIZUwdjnLVoaDJf8xmDZfZzJHJFuM2o
-	 BQBu28u2k4FQ/jDC9diM0fxAwPWINMBAb7dl3Jn/+wulLh3iGp0O1KcO8okSnt43cOBBx
-	 2Ne0b6Co74b838nWD3i7WkDOnkC2qrERGfvAlxaBta+6/gqHwaRSaBOndxloQi5VRtQ==
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
+	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
+	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
+	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
+	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHPgjpK/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43286106ECE;
-	Mon, 21 Dec 2026 17:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
+	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHPgjpK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D2C1F008B3;
-	Mon, 21 Dec 2026 17:31:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874312;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
+	s=k20260515; t=1797874307;
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YHPgjpK/yscoyd0weQX3hBhtW+nMzvyZmyX3wCBzMVlwtgrkcFBT0TJWAsP369ybM
-	 hbytmdZ+AyrmsXtqzZ0tNt5wkv6O0EuS+ognA/a3+R9uL0Nt5rpl2k5WshPLNEuR2M
-	 r4Q42FNmPflpmUzitJnhSH3hj9CLfIsDz2bC7LTfw3gCLRf3WpRKfcJM/d5jFucXWO
-	 esqwM58ep7xupWqJtG1Z7An0y9HkR6+g/dtFouRQTnpSEv4Kue/CdnjT7ydiTPU9ZQ
-	 nEx3Rjm6Ces+5uiak1/SbpyN7LGf4Z2/hq9olHltZG6TPos+m12eHdLjlojzFkoLgJ
-	 MyTW9LOGdsJQg==
+	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
+	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
+	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
+	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
+	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
+	 UpyLDT6qtpwuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
+Cc: Golla Nagendra <nagendra.golla@amd.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: timers: Count what tick is worth in the drift estimate
-Date: Mon, 21 Dec 2026 11:58:30 -0500
-Message-ID: <20261221171316.1184659-595-sashal@kernel.org>
+	michal.simek@xilinx.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
+Date: Mon, 21 Dec 2026 11:58:27 -0500
+Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,230 +72,347 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit a252cb93e1568d9f0754b9b2ac4829d896daa14e ]
+[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
 
-raw_skew measures the drift between CLOCK_MONOTONIC and
-CLOCK_MONOTONIC_RAW and compares it against the adjustment adjtimex()
-reports, but for the latter it reads only tx.freq. The kernel takes
-the tick value into the adjustment as well, worth a microsecond of the
-tick length per unit, a hundred ppm each, and a time synchronisation
-daemon does put the coarse part of its correction there.  Where it
-does, the two numbers cannot meet:
+Correct kerneldoc comments that no longer matched the code.
 
-  # Estimating clock drift: -51.724(est) 48.277(act)	[FAILED]
-
-On the machine measured, chronyd held freq at 48.278 ppm with tick at
-9999, so the correction really applied is -51.722 ppm, which is what
-the clocks show. The skip for an externally adjusted clock does not
-catch this: the clock is steady, the offset is zero, and neither freq
-nor tick moves during the run.
-
-Count what tick is worth alongside freq. On the same machine:
-
-  # Estimating clock drift: -51.724(est) -51.723(act)	[OK]
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20260917015237.2462954-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This one is a **YES** for 7.3.6. It only changes a test program, not the
-kernel. It stops the default `raw_skew` timers selftest from reporting a
-false FAILED when chronyd has adjusted the kernel's `tick` value. The
-patch applies cleanly here and carries no runtime risk to the kernel.
+Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
+documentation-fix exception. Its generated kernel-doc tells readers that
+runtime resume puts the device into low power and always succeeds. The
+local implementation enables two clocks and can return an error from
+either operation. The patch corrects that contract and the description
+of descriptor recycling. It applies cleanly, and I verified the
+corrected text with the local kernel-doc tool.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** the prefix is `selftests: timers:`. The verb "count"
-  means account for something that was being left out. The claimed
-  intent is to include the `tick` adjustment in the expected drift.
-- **1.2 Tags:**
-  - SoB from Eva Kurchatova (author) and Thomas Gleixner (tip
-    maintainer, who applied it).
-  - Acked-by John Stultz, who wrote the original test.
-  - `Link:` to patch.msgid.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body:** `raw_skew` compares the measured MONOTONIC-vs-RAW drift
-  with the adjustment it reads from `adjtimex()`, but it reads only
-  `tx.freq`. When chronyd puts the coarse part of its correction into
-  `tick`, the test fails:
-  - Before: `-51.724(est) 48.277(act) [FAILED]`
-  - After: `-51.724(est) -51.723(act) [OK]`
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
+verb is “Fix.” The stated intent is to bring stale kernel-doc into
+agreement with the driver. |
+| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
+`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
+bmission](https://patch.msgid.link/20260814045616.1661199-5-
+nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies a mismatch between comments and code.
+The message gives no affected version, reporter, runtime symptom, trace,
+or reproduction procedure. |
+| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
+line is a comment or a blank line. |
 
-  The SKIP path for an externally adjusted clock does not catch this
-case, because freq and tick stay constant during the run.
-- **1.4 Hidden fix?** It is openly a fix, but for a false test failure,
-  not a kernel bug.
+### Phase 2 — Diff analysis
 
-## Phase 2: The diff
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
+insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
+and one removes a blank line. |
+| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
+removes trailing punctuation. **2.** Describes
+`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
+pool. **3.** Removes a blank line before
+`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
+`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
+Corrects the operation, clock effect, and return contract of
+`zynqmp_dma_runtime_resume()`. |
+| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
+descriptor helper moves the parent and its children onto `free_list` and
+increments `desc_free_cnt`. Runtime resume enables the main and APB
+clocks, propagates either enable error, and disables the main clock if
+APB enable fails. [Descriptor helper](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
+resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
+| 2.4 Quality | The new descriptions agree with the local function
+bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
+Comparing the rendered output showed exactly the intended text
+corrections. This establishes a documentation benefit without claiming a
+build failure. |
 
-- **2.1:** one file, `tools/testing/selftests/timers/raw_skew.c`,
-  +12/−0, all in `main()`.
-- **2.2:** after averaging `freq`, the patch adds `(tx1.tick + tx2.tick
-  − 2·tick_nom) · (USEC_PER_SEC/tick_nom) · 1000 / 2`, where `tick_nom =
-  USEC_PER_SEC / sysconf(_SC_CLK_TCK)`.
-- **2.3 Category:** a logic fix in the test's expected-value
-  calculation. The kernel counts `tick_usec` in the length of a second:
-  `second_length = tick_usec * NSEC_PER_USEC * USER_HZ <<
-  NTP_SCALE_SHIFT` (`kernel/time/ntp.c:267` in this tree). With
-  USER_HZ=100, one unit of tick is worth 100 ppm. The test ignored that.
-- **2.4 Quality:** I checked the arithmetic by hand. tick=9999 gives
-  (−2)·100·1000/2 = −100000, i.e. −100.000 ppm in the test's
-  thousandths-of-a-ppm units, so 48.277 − 100 = −51.723. That matches
-  the commit message. Only a userspace test changes, so there is no
-  kernel regression risk. The worst case is a wrong test verdict.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
+descriptor, `idle`, and probe wording, first released in v4.8.
+`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
+description, first released in v4.16. Both are ancestors of local
+`HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
+identified the origins independently. |
+| 3.3 File history | Local history includes PM rollback
+(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
+probe/remove error handling (`c91df62a47c8`). The candidate was a
+separate documentation patch in the same upstream series. |
+| 3.4 Author | Golla Nagendra also authored those three driver fixes and
+the earlier `zynqmp_dma_remove()` documentation correction,
+`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
+maintainer and Frank Li as reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The candidate introduces no symbol or API and
+names no prerequisite. All documented operations exist locally. The
+unmodified patch passes the local application check. |
 
-- **3.1 Blame:** the freq-only calculation dates to 51f91cbdf5450b (John
-  Stultz, 2015). The average was later fixed in e8b03aef194c3 (2023). So
-  the gap is old and present in this tree.
-- **3.2 Fixes: tag:** there isn't one; the gap has existed since the
-  test was written.
-- **3.3 Related commits:** this is patch 1/2. Patch 2/2 (b03638013add0)
-  only touches `posix_timers.c`, so this patch stands alone. The latest
-  change to `raw_skew.c` in this tree is 54200b87489b3.
-- **3.4 Author:** an occasional selftests contributor; Thomas Gleixner
-  applied the patch.
-- **3.5 Dependencies:** `USEC_PER_SEC` comes from
-  `tools/testing/selftests/clock-helpers.h` (1000000LL), which this tree
-  already includes. No other prerequisites.
+### Phase 4 — Mailing-list research
 
-## Phase 4: Mailing list
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
+4/8. Both submissions and the commit have the same Git patch ID. Frank
+Li reviewed v1. The automated replies raised possible pre-existing
+issues in cleanup and PM code. Those reports are unverified here and do
+not describe effects of the comment edits. I found no objection to the
+wording or stable nomination in the retrieved discussion. [Frank Li’s
+review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
+Michal Simek as recipients, along with the DMAengine, ARM kernel, and
+Linux kernel lists, AMD’s Git address, and the author. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+gives no independent user report, affected-user count, or runtime
+failure attributable to these comments. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
+correction and describes the allocation, probe, and transfer fixes
+separately. Vinod Koul acknowledged the series. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
+[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
+kernel/2026-September/1168245.html) |
+| 4.5 Stable discussion | The retrieved review and indexed search
+yielded no stable-specific rationale for or against this change. Direct
+stable-archive queries failed, so the wider archive history is
+**unverified** and carries no weight in the verdict. |
 
-- **4.1:** `b4 dig -a` finds a single version, picked up by tip-bot2
-  into timers/core on 2026-09-29.
-- **4.2:** I pulled the thread with lei (6 messages). John Stultz acked
-  it: "I've not closely reviewed the math, but it looks roughly ok to
-  me… Thanks for fixing this!" The CC list covered the timekeeping
-  maintainers, Miroslav Lichvar (chrony) and linux-kselftest.
-- **4.3–4.5:** there is no bug report beyond the author's own
-  measurement. Nobody objected, and nobody discussed stable in the
-  thread.
+### Phase 5 — Code semantics
 
-## Phase 5: Code reach
+| Step | Record: finding |
+|---|---|
+| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
+`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
+`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
+`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
+| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
+`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
+probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
+and is also called directly by probe when runtime PM is disabled.
+[Descriptor callers](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
+cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
+[PM registration](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
+calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
+| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
+Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
+property, or IRQ error before its final `return 0`. Runtime resume
+checks both `clk_prepare_enable()` calls. [Channel
+probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
+| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
+descriptor cleanup and reaches the recycling helper. Device binding and
+power management reach the other documented functions. The documentation
+defect itself is observable by rendering the file, without hardware,
+privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
+| 5.5 Similar patterns | The old descriptor summary also appears on
+`zynqmp_dma_issue_pending()`, which actually starts pending work. The
+old resume description duplicates the adjacent runtime-suspend
+description, where disabling clocks and returning zero accurately
+describe the implementation. [Issue pending](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
+suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
 
-The only function touched is `main()` of a userspace test. `raw_skew` is
-in the timers `TEST_GEN_PROGS` list, the non-destructive set that runs
-by default under `make run_tests`. CI systems that run kselftests on
-stable kernels will run it. No kernel code is reachable from this
-change.
+### Phase 6 — Local applicability
 
-## Phase 6: This tree
+| Step | Record: finding |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
+blocks and the extra blank line are present in that revision. |
+| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
+file between the candidate’s parent and local `HEAD` is an unrelated
+label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
+passed, and the patch applied to a temporary copy of the local source. |
+| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
+for removal and the tasklet. Direct inspection and the pre-patch
+rendering establish that these specific descriptions still need
+correction. |
 
-- **6.1:** the tree is v7.3.6. The context in the file is identical to
-  the patch's preimage. The commit is not in the tree; it first appears
-  in v7.4-rc1.
-- **6.2:** `git apply --check` of the upstream patch succeeds.
-- **6.3:** no other fix for this is already present.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
+Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
+affected audience is readers of that driver’s documentation.
+[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
+rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
+| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
+include descriptor, IRQ, probe, and PM work. The misleading descriptions
+predate that recent maintenance, as the line blame confirms. |
 
-This is the timers selftests: peripheral test code, but used to validate
-core timekeeping on stable kernels.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Developers and maintainers consulting this driver’s
+source or generated kernel-doc, particularly when investigating
+descriptor reuse or clock-enable failures. |
+| 8.2 Trigger | Reading or rendering the affected documentation exposes
+the incorrect statements deterministically. Runtime frequency and
+unprivileged syscall reachability do not apply to a documentation
+defect. |
+| 8.3 Severity | **LOW.** The observable failure is incorrect technical
+guidance. The patch changes no executable statement. |
+| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
+rendered output. Runtime regression risk is negligible, and the clean
+application requires no backport adjustment. |
 
-- **8.1–8.2 Who hits it:** anyone running the timers selftests while
-  chronyd (or similar) disciplines the clock through `tick`. Chrony on
-  Linux uses `tick` once the correction passes roughly 50 ppm, as in the
-  example. I did not check chrony's source for the exact threshold.
-- **8.3 Severity:** a false FAILED from a default selftest. That is low
-  severity for the kernel, but it is noise in stable validation.
-- **8.4 Risk vs benefit:** the benefit is small but real, and the risk
-  to the kernel is effectively zero.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+**9.1 Record:** The evidence for backporting is the incorrect local
+documentation, the verified replacement text, subsystem review, and
+clean application. The limiting consideration is severity: this corrects
+a driver reference and provides no crash, security, or runtime fix.
+Wider stable-list discussion remains unverified.
 
-**For:**
-- It fixes a real, reproducible false failure in a default kselftest.
-- The change is small and obviously correct; the math checks out against
-  `ntp.c`.
-- The test's original author acked it.
-- It applies cleanly and needs nothing else.
-- It cannot affect the running kernel.
+**9.2 Record:** Applying the requested stable criteria gives the
+following results.
 
-**Against:**
-- It does not fix a kernel bug.
-- It only shows up on systems where a time daemon has moved `tick`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Checked against the
+implementations and rendered before and after with warnings treated as
+errors. |
+| Fixes a real bug affecting users | PASS | The generated reference
+gives readers incorrect descriptor semantics and an incorrect runtime-
+resume contract. |
+| Fixes an important runtime issue | FAIL | Documentation severity is
+low. |
+| Small and contained | PASS | One driver file, 6 insertions and 7
+deletions. |
+| No new features or APIs | PASS | Only kernel-doc and whitespace
+change. |
+| Applies to this tree | PASS | The exact patch passed the dry run and
+applied to a copy of v7.3.6 source. |
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (the commit shows before and after
-   results; the arithmetic is verified).
-2. Fixes a real bug: PASS (a false test failure).
-3. Important issue: FAIL as written. Selftest fixes are routinely
-   accepted anyway because they keep stable test results clean.
-4. Small and contained: PASS (+12 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (checked with `git apply --check`).
+**9.3 Record:** The documentation-fix exception specified for this
+review applies. The corrections to descriptor recycling and resume error
+handling establish a concrete benefit beyond the punctuation and
+whitespace edits.
 
-No exception category applies directly. The closest is a test or build-
-style fix with no runtime impact.
+**9.4 Record:** Include the patch in this tree on that documentation
+merit.
 
-## Verification
-- [Phase 1] Read the upstream commit message with `git show
-  a252cb93e1568`. Tags: two SoBs, Acked-by John Stultz, Link.
-- [Phase 2] Read the diff: +12 lines in `main()` of `raw_skew.c`.
-  Checked the formula against `kernel/time/ntp.c:267` in this tree.
-- [Phase 3] `git blame`: the freq-only average comes from 51f91cbdf5450b
-  (2015) and e8b03aef194c3 (2023).
-- [Phase 3] Confirmed `USEC_PER_SEC` is defined in
-  `tools/testing/selftests/clock-helpers.h`, which the test includes.
-- [Phase 3] Patch 2/2 (b03638013add0) only touches `posix_timers.c`, so
-  it is not needed here.
-- [Phase 4] `b4 dig -a`: single version, applied through tip
-  timers/core.
-- [Phase 4] Read the thread fetched with lei: John Stultz acked it, no
-  objections.
-- [Phase 5] Timers Makefile: `raw_skew` is in `TEST_GEN_PROGS` (the
-  default run).
-- [Phase 6] `git describe HEAD` gives v7.3.6. The preimage matches. The
-  commit is not an ancestor of HEAD (exit code 1) and first appears in
-  pm-7.4-rc1. `git apply --check` succeeds.
-- UNVERIFIED: chrony's exact threshold for moving `tick`, and how often
-  stable CI hits this failure.
+### Verification
+
+- **Phase 1.** Located the commit with a subject search restricted to
+  the driver path. Read its subject, body, author, and complete trailers
+  with `git log`.
+- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
+  and their surrounding function bodies, and ran `git diff --check`.
+  Confirmed one file, the 6/7 line counts, and comment-only changes plus
+  one blank line.
+- **Phase 3.** Ran line-range `git blame` against both the candidate
+  parent and `HEAD`. Inspected both originating commits and checked
+  ancestry against `HEAD` and adjacent release tags with `git merge-base
+  --is-ancestor`. File-, function-, and author-scoped history
+  established the related work.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
+  thread modes. Read the v1 review and v2 thread, checked the public
+  mailing-list copy, and compared both emailed patches with the commit
+  using `git patch-id --stable`. Direct Lore access returned HTTP
+  errors. The saved threads verified the review history. The separate
+  stable-list search remains inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
+  driver’s call sites, callback registrations, error returns, list
+  operations, clock calls, and neighboring comments.
+- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
+  Compared the candidate parent with the local file, ran `git apply
+  --check --verbose`, and applied the patch to a temporary copy. The
+  checkout’s driver file remained unchanged.
+- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
+  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
+  -Wall -Werror` on both local-source copies. Both exited zero without
+  diagnostics. The output diff verified the corrected `idle`,
+  descriptor, probe, and resume descriptions.
+- **Phase 9.** Compared those findings with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) and the documentation exception in the request.
+  Validation covered the changed documentation. No kernel build or
+  hardware test was performed.
 
 **YES**
 
- tools/testing/selftests/timers/raw_skew.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/timers/raw_skew.c b/tools/testing/selftests/timers/raw_skew.c
-index 0c87a8fb0d7f9..dfca3e2d50d2e 100644
---- a/tools/testing/selftests/timers/raw_skew.c
-+++ b/tools/testing/selftests/timers/raw_skew.c
-@@ -91,6 +91,7 @@ int main(int argc, char **argv)
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 56464b6dc283f..41620facab31d 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
+  * @irq: Linux IRQ number, or -1 when not registered
+  * @is_dmacoherent: Tells whether dma operations are coherent or not
+  * @tasklet: Cleanup work after irq
+- * @idle : Channel status;
++ * @idle: Channel status
+  * @desc_size: Size of the low level descriptor
+  * @err: Channel has errors
+  * @bus_width: Bus width
+@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
+ }
+ 
+ /**
+- * zynqmp_dma_free_descriptor - Issue pending transactions
++ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
+  * @chan: ZynqMP DMA channel pointer
+  * @sdesc: Transaction descriptor pointer
+  */
+@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
+ 	zynqmp_dma_start(chan);
+ }
+ 
+-
+ /**
+  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
+  * @chan: ZynqMP DMA channel
+@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
+  * @zdev: Driver specific device structure
+  * @pdev: Pointer to the platform_device structure
+  *
+- * Return: '0' on success and failure value on error
++ * Return: 0 on success and negative error code on failure
+  */
+ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+ 			   struct platform_device *pdev)
+@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
+ }
+ 
+ /**
+- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
++ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
+  * @dev:	Address of the device structure
+  *
+- * Put the driver into low power mode.
+- * Return: 0 always
++ * Enable device clocks.
++ * Return: 0 on success and failure value on error
+  */
+ static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
  {
- 	struct timespec mon, raw, start, end;
- 	long long delta1, delta2, interval, eppm, ppm;
-+	long tick_nom;
- 	struct timex tx1, tx2;
- 
- 	setbuf(stdout, NULL);
-@@ -129,6 +130,17 @@ int main(int argc, char **argv)
- 	/* Avg the two actual freq samples adjtimex gave us */
- 	ppm = (long long)(tx1.freq + tx2.freq) * 1000 / 2;
- 	ppm = shift_right(ppm, 16);
-+
-+	/*
-+	 * The tick value holds the coarse part of the adjustment, a
-+	 * microsecond of the tick length per unit, and time sync daemons
-+	 * do put part of their correction there. What it is worth has to
-+	 * be counted in as well, or a clock disciplined through it looks
-+	 * off by a hundred ppm a unit against what the two clocks show.
-+	 */
-+	tick_nom = USEC_PER_SEC / sysconf(_SC_CLK_TCK);
-+	ppm += (long long)(tx1.tick + tx2.tick - 2 * tick_nom) *
-+	       (USEC_PER_SEC / tick_nom) * 1000 / 2;
- 	printf(" %lld.%i(act)", ppm/1000, abs((int)(ppm%1000)));
- 
- 	if (llabs(eppm - ppm) > 1000) {
 -- 
 2.53.0
 
