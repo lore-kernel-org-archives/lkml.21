@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797894818;
-	b=BweK0knxGzJayDfZ152GZVO6ksfs0QWHMXKSMHolXpi/vJd0ljP9CuVhekcnIPrx6LDQ
-	 TxpNSSjY+SgC8zJl+e4ID0bOedUL6DoHCvxFe9Pv7AZXlmH2Xbl6pB5kxbnEpcpwoU0Xq
-	 JCLbkO6+LeZnQs82Gxb27hQR17MwKdDxiOu35cyEj/8ao78+BkQFHeL4vuHzZlCLWC5mz
-	 bRl9Yx6UnjX+dYK3xF1agjil93VZhml7hx6UxK5EAqH7RWUeuspf6egr3oLdGtA4Ds95e
-	 6pfAa+BsjN1UCwcrsnCvk+dbFQRTJ88sOJuvNbzlzPlN6u3k1dxiYj/2wz12CQxBoyQ==
+	t=1797895278;
+	b=jWxwi4ljeQfRGbsJzprsl3J5jkLve14/B8flqi826/08fx9leqgU6FkQWM9wOh9Yd46D
+	 51R6zYg4/if9bVFN0NzyrG5o/l+gWU0nJHk2cV5ClJaxKzpB3MGpj5+C2FrXOdRXDJ0tI
+	 ZABzCKaSB+SZwngVPfFy7e4H/ciT5ZaDmdeWHmoKsRWkC4YZm+Yzd77bjjK213wNWP7W8
+	 63HJCQC26+HeV9+wpS8rTuhui4uVR/xeuY79QqgiH/GPgWRb0iib3b695y/zA3AtPL5/I
+	 VHcKpMVfNaBW15HLLHGICScsu/Wmxk5LaIOjglELy3sc72wBmgBXlv6FyRnhldhDRVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797894818;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+3XoB6KzaZwmD0Nvs3U3klBhK26rFQ8w1Zdj7fdj+7U=;
-	b=4v8GL08xzAg/vcoTS42srI3FQ53cn4VCLcMue/s/nTvRTIIHkgCy4rq02zGHxtTknRyz
-	 PrccK3i7bGgnAraVK1ks3BkPx8lciSFonrzVh3Xl8BnOPcjJ8eafxBc6FrGGnf+diF3LV
-	 1gWI5TFobr2kbQ2EhmpLUePX17u/E6LD95ZyUb0XOuaat/4DT2lMYO0iOS/0DoREjCLC2
-	 L085l28JViCSZ63BSonJM/nXAz87u5i0QKdJuCQDAOZ6j4C+bUU4lptHsngLRtaHpakUY
-	 3Dx/b+CXSCeo5uIJAR/ES+Vp9b5Ex22rQr2N0cdUR7ZKTDL2srx7MIUKBTiCOOmmeAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=25DqYxSoZCJk3k26cr452smPNhYNEGU0nvL/fTKi6Lw=;
+	b=cotgLJHOKdgis+lYs/O7OQfkdLWepP19G+TnBVegU2om+mLGCRbA6pkuYYwbq9o76wQm
+	 jiiaiS/q4IbEqkaxEeg5nLvYHLR9Wz7QEMYW0J3t6fxagsZr08KMZWeDetJyXGkLBu9Em
+	 AC4klkKK6EimLRKKqozheRazFUdxAXPlapCzl8jI1TE3Ynwv0zHDHccSVCaZcpTUu3DZk
+	 hEGKbQvUDXBBL/+9x8wjltO4pLG34Vn5pnoQW7YiwpSVcyKuAv3SIYcdqRDZOLWJxWTO3
+	 knr/piAbXF8fst2/wVpElSLV3bYnlmzFpl4/9SR6Ko8tJpWR2yNLIByCWJ9ItKt4Fgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gy9HiNgV;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58AEA606A31A;
-	Mon, 21 Dec 2026 23:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=OcY0Pb6u;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAB3606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAB3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gy9HiNgV
+	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=OcY0Pb6u
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f596345d15so1467205ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:21:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=+3XoB6KzaZwmD0Nvs3U3klBhK26rFQ8w1Zdj7fdj+7U=;
-	b=gy9HiNgVnRwPAyxz2R+/1nA4vz/Jl3EIWDpyQ3ItijqvJ3WpPGARsaV5RxsNne
-	j5hDgMW7PnatB2Bl7jWvdmtWIOwzvguScTrNeQYPlK8NoHR48PWe8alxerWJLuEd
-	gmLhutMp9FKy1IttElN4fD5UxCrLqazT5erXXLd2UR/nA=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgCnVh6esilrRnG_AA--.46811S2;
-	Tue, 22 Dec 2026 07:13:34 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAH8umbsilrzFYzAQ--.49999S2;
-	Tue, 22 Dec 2026 07:13:32 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: "Pali Rohár" <pali@kernel.org>, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- [PATCH] power: supply: bq2415x_charger: fix timer_work self-deadlock on error
-Date: Tue, 22 Dec 2026 07:13:31 +0800
-Message-ID: <179789481175.243262.6262691829759516676@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=tle.id.au; s=google; t=1797895277; x=1798500077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=25DqYxSoZCJk3k26cr452smPNhYNEGU0nvL/fTKi6Lw=;
+        b=OcY0Pb6ucc2YRYcgLhUj/DcVnI5bAayAHrM3QkgHjEozxrwcjOM2GqjAbeHt+Ilpq3
+         u5jKOug+U7oLv6ChxZepLP6eG1Cfc+4OrcjS69H31ycUad56aZ1l2x/A7SLeuO+ng9ec
+         9rhko3+2uo+nDo4h3hYzSfZ6D2p5Iri6zzt0MkS48TPyaOAyHkPd/pNmFcy/8wyVhKBl
+         BClvDTdThI+6oFCP4/y9J6CuHg5H3wFvWLvUHqFUZiRIBHXLhe/7MyQIi966umSwao8V
+         07oEz41kQCn/Kb2Zi3FUhVlMF973R/6ILWwBg5nFcwwTQ4bztQRiEbI5TjZW+j3r8cA3
+         rJRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797895277; x=1798500077;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=25DqYxSoZCJk3k26cr452smPNhYNEGU0nvL/fTKi6Lw=;
+        b=JG17Ajx2evXUPLr6LtZYXrZM++EzlmA3BzI47HIKp6PhnOir1EEYfRZG+iouDmPgSY
+         puNqhF3hnCzJke9UL0biJzSZrbQ5jmbVr0LJg9xrZ1i7uabHPlfBRkC5w7I0Qwwo1z+V
+         h+5/Is6RayucZraKI+FM1yoUFo3KobSPOvoInl4putdcyGBbu2Ay8NQcDf+rBeBgPLUx
+         7W4ThatwQH9EtCn7RPu05sDFXMZAxANDSy2c3G3fkz8HWTHjR05i+b8tjJ1z72gpAeZE
+         RLNzyxs8HP8GaU0/sjtsy+lsSfVZ/NDVZLFLYi0E3JOfKBmdH5wU59HUUS2plUz8JMBl
+         mT9g==
+X-Forwarded-Encrypted: i=1; AL+hErFX7iJfbTzffYTwkkAxAFMZ81ZO+PMQDQa5bTFkOIW+e8AdgprUENTP4JI+rm7ynF7rURVjw0aogvK3+eE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrJA5XTbCHKq6OSoZFugc+Zrfn4JGQayxEaSBppDbctZhcOG6n
+	RLZIEoxdRU3yEIjckWL2JGo4xvxc2ysoagZzf1D4F0EwiHtLEzqd4rjUPMo+aEvr2Sw=
+X-Gm-Gg: AZFdTZc/DofVN+0N/uEFNmJNzbRIAaoF/UrK7exSM2IEro1ra9qL99caOZJuRMZZhHN
+	51+VRxVnXw/KBLJh125jwXonFVyIvYGyKu4zXG3TRHTi6wTiKDJRnRVGJKVzkk4Eq1gneA2OvMM
+	XAHNLkW9u3UoCmBHPReDIKMsB2eYH/QNyZTeOnF/CEvYHaVDGuOKSZdNNkB06OtVmfW3g4b+rYu
+	vLkTByL2CsmtE4iItuD33spTeiM5tsKdmoHIem18yKAty0QdTZ64Fr8Dw11h7FNIxjf1UdtmLuf
+	kQeZKJaRgkiEeEpvvAnU2JaqVun0SX21cNDGoVE30zP2ISyb75GlQqG1DxHW1elSfpan2z7aum8
+	MhJ/EsG6to76lW7pQ9R8JTO/zeggAt6XA7hKElYPANY1Mp5g1Zj2CPSs9LAM7ETmenAcGOPzNZY
+	pvJcHwKsns3n1nk/Fi+cVRTbbPrXk6DcqZa5wwAx9YijpA1gs2CdLyu3HGf2eyz7WW6V951nagM
+	fjya0iQRtDa0lGk6S0pE+wUU5S23DZrzAXvTQ5GAjnU7pnKBjg3unZfgxbgKMG1q1nsVxDzY/WL
+	FcaX3l0gCmwVxu0t5mAnwHFrbBO2Eaa04WUAEJ25xexA6nKiOHzFpuHBWOxb2GcpHgI9e7uEU2U
+	YEOHQ3TczntBIdxuJWuI46dIoz+L9ZFrkC8llpG4+XhnNXp9IxuWSzUKFnOAjCY1GjRqW5ETvof
+	1uwuyyl7Bkm5FxvcI=
+X-Received: by 2002:a17:902:ce01:b0:2f7:6094:2dba with SMTP id d9443c01a7336-2f772373407mr907345ad.57.1797895277223;
+        Mon, 21 Dec 2026 15:21:17 -0800 (PST)
+Received: from MacBookPro.lan (2403-4800-34cf-9200-e096-8d40-4dd5-751d.sta.dodo.net.au. [2403:4800:34cf:9200:e096:8d40:4dd5:751d])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm54448395ad.32.2026.12.21.15.21.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 15:21:16 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Segher Boessenkool <segher@kernel.crashing.org>,
+	Julian Vetter <julian@outer-limits.org>,
+	Madalin Bucur <madalin.bucur@nxp.com>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	Andrew Donnellan <andrew+kernel@donnellan.id.au>,
+	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [PATCH 0/2] powerpc/io: Speed up the I/O block operations
+Date: Tue, 22 Dec 2026 10:21:03 +1100
+Message-ID: <20261221232105.3275-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,122 +109,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgCnVh6esilrRnG_AA--.46811S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGFWkZFWrZF1kGFWUXr17GFg_yoW5KFWUpw
-	45GrZxJr4IqF47JFnFkrZ8ua4rKwsrJry8GrykJ34q9Fy7Jr47JFykJFyagFW7JrWkArsa
-	k3ZYqr1fJws3Kr7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUT5fHDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGspRmUH4gAAsC
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-bq2415x_timer_error() is called exclusively from bq2415x_timer_work() on
-fatal errors and calls bq2415x_set_autotimer(bq, 0).  However,
-bq2415x_set_autotimer(bq, 0) acquires bq2415x_timer_mutex and calls
-cancel_delayed_work_sync(&bq->work).
+_memcpy_fromio() reads the device four bytes at a time and executes an
+eieio after every read. On a POWER9 with a Radeon RX 6600 that makes one
+memcpy_fromio() of 32 MiB, which amdgpu does while probing the card,
+take 12 seconds of the boot. The same copy takes 58 seconds once the
+desktop is running.
 
-This deadlocks in two ways:
-1. bq2415x_timer_work() attempts to synchronously cancel its own
-   currently executing work item via cancel_delayed_work_sync(&bq->work).
-2. If a sysfs caller concurrently disables autotimer via
-   bq2415x_set_autotimer(bq, 0), it holds bq2415x_timer_mutex while
-   waiting in cancel_delayed_work_sync(&bq->work), while
-   bq2415x_timer_work() -> bq2415x_timer_error() ->
-   bq2415x_set_autotimer(bq, 0) blocks on bq2415x_timer_mutex.
+Patch 1 makes the three block operations use machine word accesses.
+This alone halves the time during probe (12.22 s -> 6.11 s).
 
-Because every caller of bq2415x_timer_error() immediately returns from
-bq2415x_timer_work() without rescheduling bq->work, clear bq->autotimer
-directly in bq2415x_timer_error() instead of calling
-bq2415x_set_autotimer(bq, 0), and use READ_ONCE()/WRITE_ONCE() for
-bq->autotimer accesses.
+Patch 2 removes the eieio after each read in _memcpy_fromio(). It makes
+no difference during probe, but once the system is up it takes the copy
+from 58 s to 10 s on its own, and to 5 s together with patch 1. I have
+not found out why the barrier is so much more expensive at that point;
+the numbers and what I ruled out are in the commit message.
 
-Fixes: 0bc98cc61552 ("power_supply: Add bq2415x charger driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+Removing the eieio was proposed by Julian Vetter last year [1] and not
+merged; the discussion asked what the benefit is. The patches are
+independent, so patch 1 can be taken alone if patch 2 is still not
+wanted. _insb() and friends are not touched.
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+With patch 1, callers that use these functions on registers get 8-byte
+accesses on 64-bit: fsl_lbc, fman and the ocxl global MMIO sysfs file.
+I have no hardware to test those, hence the Cc.
 
-Thank you very much for your time and review.
+Tested on a Raptor Blackbird (POWER9, PowerNV, little endian) only.
 
-Best regards,
-Keqin Zhang
+[1] https://lore.kernel.org/linuxppc-dev/20250128135711.1625747-1-julian@outer-limits.org/
 
- drivers/power/supply/bq2415x_charger.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Trung Lê (2):
+  powerpc/io: Use machine word accesses in the I/O block operations
+  powerpc/io: Do not order every read in _memcpy_fromio()
 
-diff --git a/drivers/power/supply/bq2415x_charger.c b/drivers/power/supply/bq2415x_charger.c
-index 4fa923396b0e..ed402cf7900c 100644
---- a/drivers/power/supply/bq2415x_charger.c
-+++ b/drivers/power/supply/bq2415x_charger.c
-@@ -854,12 +854,12 @@ static void bq2415x_set_autotimer(struct bq2415x_device *bq, int state)
- {
- 	mutex_lock(&bq2415x_timer_mutex);
- 
--	if (bq->autotimer == state) {
-+	if (READ_ONCE(bq->autotimer) == state) {
- 		mutex_unlock(&bq2415x_timer_mutex);
- 		return;
- 	}
- 
--	bq->autotimer = state;
-+	WRITE_ONCE(bq->autotimer, state);
- 
- 	if (state) {
- 		schedule_delayed_work(&bq->work, BQ2415X_TIMER_TIMEOUT * HZ);
-@@ -881,7 +881,7 @@ static void bq2415x_timer_error(struct bq2415x_device *bq, const char *msg)
- 	if (bq->automode > 0)
- 		bq->automode = 0;
- 	bq2415x_set_mode(bq, BQ2415X_MODE_OFF);
--	bq2415x_set_autotimer(bq, 0);
-+	WRITE_ONCE(bq->autotimer, 0);
- }
- 
- /* delayed work function for auto resetting chip timer */
-@@ -905,7 +905,7 @@ static void bq2415x_timer_work(struct work_struct *work)
- 		bq->charge_status = charge;
- 	}
- 
--	if (!bq->autotimer)
-+	if (!READ_ONCE(bq->autotimer))
- 		return;
- 
- 	ret = bq2415x_exec_command(bq, BQ2415X_TIMER_RESET);
-@@ -1045,7 +1045,7 @@ static int bq2415x_power_supply_get_property(struct power_supply *psy,
- 
- static void bq2415x_power_supply_exit(struct bq2415x_device *bq)
- {
--	bq->autotimer = 0;
-+	WRITE_ONCE(bq->autotimer, 0);
- 	if (bq->automode > 0)
- 		bq->automode = 0;
- 	cancel_delayed_work_sync(&bq->work);
-@@ -1120,7 +1120,7 @@ static ssize_t bq2415x_sysfs_show_timer(struct device *dev,
- 	if (bq->timer_error)
- 		return sysfs_emit(buf, "%s\n", bq->timer_error);
- 
--	if (bq->autotimer)
-+	if (READ_ONCE(bq->autotimer))
- 		return sysfs_emit(buf, "auto\n");
- 	return sysfs_emit(buf, "off\n");
- }
+ arch/powerpc/kernel/io.c | 53 +++++++++++++++++++++++-----------------
+ 1 file changed, 30 insertions(+), 23 deletions(-)
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
+2.56.1
 
