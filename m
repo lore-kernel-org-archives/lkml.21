@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854162;
-	b=U+SroOeZiSUJR1ecdeXuGsvIhaLYUxdi2EWy8B46XmBTyYwA+0yUflLZx6KT4D+s6LNz
-	 R0TCzkvskop0pjCNKHLxngKg6QmRjYFMZn2a7KhP+4qtWuKS5FSbw6M5AjHBJejOQ4FeM
-	 C35ProVWnw57mEI/wgZ9xk3uuKWzHMErz/GRDiHbOPO6UVX/J3v9oud+9YoEx422fqsz5
-	 2Wb1P0MLnVvZa9jTH3O8FWEd5uGXsoh132TZ418H10CX0kedRYNJXOFAFyt1/N+2tNMB3
-	 +zIy2A22/oQWDCLxu48CZBGuCVJqLt9akNoSbyoKemq4uYtb/avmPQRj3Zb2BvHAKGQ==
+	t=1797854171;
+	b=acdbgEqzxXwG9FxHXbAX/PxByWx4Y9Rvoc0pU3AkHW7IaLoYWtp/x8l1Wn1CwONEjuVw
+	 4eKS6jx7Mb8LWQ07vk6zGb84rjtuwTjnJlOnq0x2VOnDj8aR4oRd40WOjhF3P0OqWQxTD
+	 kmayh/yillsLBVvKryb/FGwTUVGEeg6eX/xgsNA/O+xCJdWgfWcrxR1AMAyLcAZh6gr56
+	 2SBOJmgKDJPVEGzy1csDRWu/i5QumyzCJdjKZ7ZTi+k0cYRtBBXBJO4lCm3DK/3OqBcby
+	 VgHpNgc5oWrZoecSKQtPmQghz7nVBwtbjwwxhh//T+GZh3npHnjxWZaKua85A949pEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854171;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
-	b=AuvivFiJCHVxVHPtNKW+fS36srX7eye5Z5XijwGSVRIk/fkmI+b6HYhlWfBuEs7Cnv3p
-	 sxZHqFUiQYrXvWuZ/D92/WUWK//yy9WUYkCQq1jTws++usub5uxHhPjWCq+8UD+f0zUXu
-	 zzYlNtwZOBVldzUDxwis8W5A+32/cAVFPY4MH7ZxCvN+xcKRlnkSKeMYmgNWlORHD6g4r
-	 oRMuLbw+6yIKu9Fj5QC3JmXvnp5lHjLJefrnnwkyQLX8thUzWtx3uB+/CHDHLZEb4Ure6
-	 8p1JDsqP9GGtNdeV3kihJpAUHv8fBdoNAugkYr0tUt1CM7vJECSv6DbYm0t60WI1asg==
+	bh=h2krvFLCepAm7OFJx9qxmQhJPBaWbWw4+L5aumlamSQ=;
+	b=w9N2xjiIOVoWPT+LaX0SxM8JUNtki/J3PEPuJy56zZFCFa06Hjv2eUNDextE9o5dJ2sz
+	 yZKYyTSBkOG9KzNy96AMB5/jXChQiIqltbZSkkHhwgZjyuLJIUAboGk8oFy8ctrEM2kve
+	 Qg39dHLwQgk8V70T/SdDl5PzdesVZZlzvY/m3MuDvlj0erDX8Rf4Vsya+1JuL+pVF/aEB
+	 Nol3K6F4qy1jL45xz+lt9jQgVCARu4gBE5PmSpThsXA2/I+iZzlyso+kQHwcHsO4wLQtc
+	 j+4vIIEblIUt0WAk0BeefMhl4vjHBLxosEEC9CqUeEy0v4na2P/HsWcXz+jNxG3oE3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=RCpq35Ya;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078DC606A31A;
-	Mon, 21 Dec 2026 11:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 078DC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31587606A683;
+	Mon, 21 Dec 2026 11:56:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31587606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=RCpq35Ya
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797854162; x=1829390162;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
-  b=KhiXoMh8j/AyjnZ6XyTgKcRoc5Lt5hPusIpFm+eqBLx9gb2CCZmFu1cv
-   yemt3BLkks/8oomSPgA8KfeeOfqn9FYJZls9XMirqcQ+ltMUqAtCv61Hu
-   bRIlObNuHApVyyjZFkiqRm8jCI9KNGsNZefvD/+YflvW/f896HC95kcjf
-   v5m/q6o2VujgoZ4g8E0EcHspQ5MEXYiEu8m8TTqydJ6EkoUX8/Tfx/WGO
-   jj3Iaj94IkBQ1Bc9p6UZRGkKxk/WOJWz5ytqUsFaK2KE3usHzSwQllcv5
-   gOmtesajMIeZx+Mj1D6MGYVFpINgTackmaikdm8Bi9T915cjkeO1HEFtV
-   w==;
-X-CSE-ConnectionGUID: ATWL0XiaS0mh1CTuI1ICAw==
-X-CSE-MsgGUID: AhOnGOP2TiCF5BLEXHRz7Q==
+  t=1797854171; x=1829390171;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=h2krvFLCepAm7OFJx9qxmQhJPBaWbWw4+L5aumlamSQ=;
+  b=RCpq35Ya2urLUoDRvt/D4t9zeSWxgBQxEtP3j5U5ayW2m9x6yXxe2FMC
+   jVUwdPgrdS4RrwVHUb+SYBcMlbZyjB5FjiZt4OYeQ3wwEtIMh5WjCr4kY
+   AevISofE1VsDOIXFOWtFNIbEmr8fEc3x2aQGKrnTNN6sZY1OojtLkRVcT
+   cJ3AI55pLAALEmXjc60CMIlC6DWomhHcwlo69+kHwROnBDHB9r6Mooxf8
+   q5QNN5sEgqevwlQ73Dp7XfKKGPqJHSnItqsOvxCwpzXFAn27V8WqTqTPW
+   GDChYX06Z4ETf8ln7nx9bxFlEhlpwfjudSre7T/ozvI+uGfEEWkIyFvkf
+   Q==;
+X-CSE-ConnectionGUID: Q+8XbXjLSfGCKvOdwaF7vA==
+X-CSE-MsgGUID: MWqFB+96T5uNFa6B8AIi+w==
 X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37547585"
+   d="scan'208";a="37573205"
 Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:55:59 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:31895]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
- id 50198270-eff8-40e2-b574-0c0dbefa3f54; Mon, 21 Dec 2026 11:55:58 +0000 (UTC)
-X-Farcaster-Flow-ID: 50198270-eff8-40e2-b574-0c0dbefa3f54
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:56:10 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:2636]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
+ id f4cbcf2c-d83a-4508-8480-1b12869a7c1d; Mon, 21 Dec 2026 11:56:10 +0000 (UTC)
+X-Farcaster-Flow-ID: f4cbcf2c-d83a-4508-8480-1b12869a7c1d
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 11:55:58 +0000
+ Mon, 21 Dec 2026 11:56:10 +0000
 Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 11:55:57 +0000
+ Mon, 21 Dec 2026 11:56:09 +0000
 From: Bjoern Doebel <doebel@amazon.de>
 To: <stable@vger.kernel.org>
 CC: David Hildenbrand <david@kernel.org>, Andrew Morton
@@ -72,12 +72,15 @@ CC: David Hildenbrand <david@kernel.org>, Andrew Morton
  Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
 	<linux-mm@kvack.org>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Bjoern Doebel <doebel@amazon.de>, "David S.
- Miller" <davem@davemloft.net>
-Subject: [PATCH 6.6.y 0/6] Backport of the pagecache folio refcount limit series to 6.6.y
-Date: Mon, 21 Dec 2026 11:55:38 +0000
-Message-ID: <20261221115544.3245732-1-doebel@amazon.de>
+	<linux-kernel@vger.kernel.org>, "Jose A. Perez de Azpillaga"
+	<azpijr@gmail.com>, Pedro Falcato <pfalcato@suse.de>, Bjoern Doebel
+	<doebel@amazon.de>
+Subject: [PATCH 6.6.y 4/6] mm/gup: limit pagecache folio refcount when grabbing references
+Date: Mon, 21 Dec 2026 11:55:42 +0000
+Message-ID: <20261221115544.3245732-5-doebel@amazon.de>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221115544.3245732-1-doebel@amazon.de>
+References: <20261221115544.3245732-1-doebel@amazon.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,80 +95,132 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi,
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-this backports the remaining pieces of the pagecache folio/page refcount
-limit series (David Hildenbrand) to linux-6.6.y, completing the series
-for this tree. 6.6.y already carries "mm/mmu_gather: flush pending
-references early before the folio limit" and "net: skbuff: limit folio
-refcount when splicing pages into skbs" in-tree, and 6.6.166 released
-"net: splice: Drop unused @pipe" and "net: skbuff: limit folio refcount
-when splicing from sockets".
+[ Upstream commit 2d9bcd380585abc436f055fbb618b34f98882004 ]
 
-The series prevents folio refcount (and mapcount) overflows with large
-pagecache folios. The missing pieces for 6.6.y are the mapping/GUP/splice
-mm legs and the skb copy/rearrange legs:
+Let's add __folio_ref_count_over_limit() checks in fast and slow GUP
+before acquiring additional references or pins.
 
-  mm: limit pagecache folio refcount when mapping pages
-  filemap: Add folio_next_pos()                    [ prerequisite ]
-  mm: limit pagecache folio refcount when splicing into pipes
-  mm/gup: limit pagecache folio refcount when grabbing references
-  net: skbuff: limit folio refcount when copying skb frag references
-  net: skbuff: limit folio refcount when rearranging skb frags
+Keep it simple and use the check for all folio types.
 
-The net patches follow the rollback convention of Sasha Levin's queued
-6.12.y backport of the copying patch (ee5c8fcd0263): plain
-try_get_page() acquisition with plain-release rollbacks
-(__skb_frag_unref(..., false)) - the extra references do not own
-page-pool recycling, so they must not be released through the
-pp_recycle path.
+Also propagate try_grab_folio() errors when grabbing additional
+references in __get_user_pages() and in memfd_pin_folios(), so hitting
+the limit returns -ENOMEM instead of -EFAULT and -EINVAL, respectively.
 
-Testing: every commit compiles warning-free on its own with
-CONFIG_WERROR; the series was boot-tested natively on EC2: driving a
-folio's refcount towards the limit gets capped at FOLIO_REF_COUNT_LIMIT
-(SIGBUS plus the ratelimited "reached refcount limit" warning). The skb
-copy/rearrange paths were exercised under load
-(AF_PACKET trimmed clones); no reference-count regression was observed
-there, though those runs stayed on the healthy-refcount path and did
-not hit the new rollback paths at the limit.
+Keep the existing invalid-refcount warnings.
 
-David: patch 1 ("mm: limit pagecache folio refcount when mapping pages")
-is not a pure cherry-pick - the checks move into 6.6's pre-batching
-copy_present_pte() and pre-is_cow finish_fault() forms, as described in
-its backport note. I'd specifically appreciate your review of that one.
-Patches 5 and 6 also change the rollback release semantics (plain page
-references instead of the pp_recycle-forwarding skb_frag_unref()),
-matching the 6.12.y backport convention; the rest are mechanical.
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-5-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-David Hildenbrand (Arm) (5):
-  mm: limit pagecache folio refcount when mapping pages
-  mm: limit pagecache folio refcount when splicing into pipes
-  mm/gup: limit pagecache folio refcount when grabbing references
-  net: skbuff: limit folio refcount when copying skb frag references
-  net: skbuff: limit folio refcount when rearranging skb frags
+[ Backport to 6.6.y: adapted to 6.6:
 
-Matthew Wilcox (Oracle) (1):
-  filemap: Add folio_next_pos()
-
+  - __get_user_pages() keeps 6.6's foll_flags local naming in the
+    try_grab_folio() error propagation.
+  - The memfd_pin_folios() propagation hunk is dropped: the function
+    does not exist in 6.6. ]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
 ---
- fs/fuse/dev.c           |    4 +-
- fs/ocfs2/alloc.c        |    2 +-
- include/linux/mm.h      |   88 ++++++++++++++++-
- include/linux/pagemap.h |   11 ++
- include/linux/skbuff.h  |   43 ++++++++++
- mm/filemap.c            |   29 +++---
- mm/gup.c                |   28 +++--
- mm/huge_memory.c        |   11 ++
- mm/internal.h           |    4 +-
- mm/memory.c             |   31 ++++-
- mm/migrate.c            |   12 ++
- mm/shmem.c              |    7 +-
- mm/swap.c               |   26 ++++
- mm/userfaultfd.c        |    4 +
- net/core/skbuff.c       |   70 +++++++++---
- net/ipv4/tcp_output.c   |    8 +-
- 16 files changed, 311 insertions(+), 67 deletions(-)
+ include/linux/mm.h | 11 +++++------
+ mm/gup.c           | 28 +++++++++++++++++++---------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
 
---
-2.48.1
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 5e55c39c8e8e5..1eca81045ed20 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1456,6 +1456,9 @@ bool folio_ref_count_over_limit_slowpath(struct folio *folio,
+  * to pagecache folios (!hugetlb), either before acquiring references or
+  * afterwards with rollback if the operation is refused.
+  *
++ * Also required when pinning folios without a dedicated pincount that use
++ * GUP_PIN_COUNTING_BIAS.
++ *
+  * Checking other folios does no harm.
+  *
+  * This check is an approximation; we leave some headroom such that concurrent
+@@ -2001,12 +2004,8 @@ static inline bool folio_maybe_dma_pinned(struct folio *folio)
+ 		return atomic_read(&folio->_pincount) > 0;
+ 
+ 	/*
+-	 * folio_ref_count() is signed. If that refcount overflows, then
+-	 * folio_ref_count() returns a negative value, and callers will avoid
+-	 * further incrementing the refcount.
+-	 *
+-	 * Here, for that overflow case, use the sign bit to count a little
+-	 * bit higher via unsigned math, and thus still get an accurate result.
++	 * Use unsigned math so even an unexpected negative refcount is
++	 * treated as possibly pinned.
+ 	 */
+ 	return ((unsigned int)folio_ref_count(folio)) >=
+ 		GUP_PIN_COUNTING_BIAS;
+diff --git a/mm/gup.c b/mm/gup.c
+index 05b0a06623dac..0267be23e8bd1 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -71,10 +71,14 @@ static inline void sanity_check_pinned_pages(struct page **pages,
+ static inline struct folio *try_get_folio(struct page *page, int refs)
+ {
+ 	struct folio *folio;
++	int ref_count;
+ 
+ retry:
+ 	folio = page_folio(page);
+-	if (WARN_ON_ONCE(folio_ref_count(folio) < 0))
++	ref_count = folio_ref_count(folio);
++	if (WARN_ON_ONCE(ref_count < 0))
++		return NULL;
++	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
+ 		return NULL;
+ 	if (unlikely(!folio_ref_try_add(folio, refs)))
+ 		return NULL;
+@@ -139,7 +143,13 @@ static void gup_put_folio(struct folio *folio, int refs, unsigned int flags)
+ int __must_check try_grab_folio(struct folio *folio, int refs,
+ 				unsigned int flags)
+ {
+-	if (WARN_ON_ONCE(folio_ref_count(folio) <= 0))
++	const int ref_count = folio_ref_count(folio);
++
++	if (WARN_ON_ONCE(ref_count <= 0))
++		return -ENOMEM;
++
++	if ((flags & (FOLL_GET | FOLL_PIN)) &&
++	    unlikely(__folio_ref_count_over_limit(folio, ref_count)))
+ 		return -ENOMEM;
+ 
+ 	if (unlikely(!(flags & FOLL_PCI_P2PDMA) && is_pci_p2pdma_page(&folio->page)))
+@@ -1217,18 +1227,18 @@ static long __get_user_pages(struct mm_struct *mm,
+ 				struct folio *folio = page_folio(page);
+ 
+ 				/*
+-				 * Since we already hold refcount on the
+-				 * large folio, this should never fail.
++				 * Grabbing more references can fail once we
++				 * hit folio refcount limits.
+ 				 */
+-				if (try_grab_folio(folio, page_increm - 1,
+-						       foll_flags)) {
++				ret = try_grab_folio(folio, page_increm - 1,
++						       foll_flags);
++				if (ret) {
+ 					/*
+-					 * Release the 1st page ref if the
+-					 * folio is problematic, fail hard.
++					 * Release the folio reference we
++					 * already took.
+ 					 */
+ 					gup_put_folio(folio, 1,
+ 						      foll_flags);
+-					ret = -EFAULT;
+ 					goto out;
+ 				}
+ 			}
+-- 
+2.50.1
 
