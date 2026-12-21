@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874041;
-	b=IIFB3oPo3LxJDu55omEK5eyrlcqbwoynMCAeXXU3yQokgaY0YU/W74+DoBy+asc3/4Wb
-	 Oe0aalyiSJNJ6FhBn2he5ud/Z4OWdSD6KcJRaScvBNEOVSzkGXalThPx6cJKyMTG10t5y
-	 RHg0gjQxH8rzO+0VXDUhpmVTtrfAhcDUiXTZQbHnZbmkalzO9ZBwA9cqXjv2P1HegC690
-	 lLzHldg2SQCIUp37Sy9zMKP0wo76aeM3rE4Apuj0tWn6A1YbPSLnnHiP/lGpzNFlt3LFa
-	 U690C0Rcf8vRbZeraAvLkY/xM7K2yZXx8jdU09dq7O+SuXXD9ynx/7w8luYWOyhDtGw==
+	t=1797874037;
+	b=tcIWLQx+msFStCQJzKMs2eUthb6XcWWZ0nnlZLLvoh7wLadlXQ8vpieRAxHfagyt9sxV
+	 C6Z1LzUZ45HZVXT17J2C/KODWBn+QfHdvko1jMcHhDdb7KbksQWpaxd1Vyn9ulfaiH4bu
+	 0dVMSbbICvA9jP+lANQ27I6tZjpd0Ibbppw8/j9b0CYkNSDLFjFvReSnvqlee8q84dGXU
+	 MNmMdgt/LNaEOAG/jEbI/n62bCSPnAtjTb9q3a/qLy3lUuctOsFsw7ypXj6xC9aFpAIkn
+	 kjCofpUWpT5NUadHHU73tWkNAiw86lDM0sUBqB/yRQlCWz7CwaeMbt0jYQYfJwumaeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
-	b=ElCLhTZeyMchoJ8Ri0Q0Jgg+wAp2cUgGTJKzjCcAk0pz2su4G0c8gKhi3fE2oFDESToY
-	 NuqtTCtupANhORj54ZQXY0SP4iy4xYMG6tHBpSVSNXgMJW1lkLkRmQ3c0QgWO+XNgtClp
-	 Dil0hFgcqpGYFfk3Xoz7HebiEOh+wf3Q9VIy52H+7DhXmtMtvjf6l1+A/8++IyoUSe80J
-	 sJ76vyDcteYcEn3h6lNVbbuS+EZwgCBbeodjROWfO1FGz7EPym+6lvQW8Q15JwyjoGG9I
-	 qdDJaV9PaM7rsWXT6cTcJLqRI8TlHjwadJWZZIjOI683akvYrvBuTnvVvc8L5ajRceQ==
+	bh=dYrzUmckpsSq20W9zWuse2z5AGrqi9OkSos18LsVOFk=;
+	b=R/jaeN0vZu1uTuT9XQHoza4VsqLHCfqFcwfD5dkyFGSWYt7dN0EmK+JESRZxyx8g8hBu
+	 0GQ8QKc74WY9wnGCF6U9gpNmsgyIAhCv3/etQg59WGar3urqH1AtM7Osdanrk1UPhunwx
+	 eYGr19RtqB5hCrW2iGeJDvEIWtRqktRgWlk4twT2jCZF2OQiUgRQjolrJu1DazYlo5NAL
+	 B89D/X3eo+C+Ky65Wm9v2vzta3nXDroYgl9fHnGgJ45gDB3MSqb2N4GafVwsZ7/Qo8liv
+	 gTLOqgTWCGNsHMrHNRbaiC/DLwpH+8D2OfOopP+dsXUcUITxcNvuoiSFVGyzjN7fqnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7lhIyKx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD08A60DAA30;
-	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D7A60DAA0E;
+	Mon, 21 Dec 2026 17:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A0F1F000DA;
-	Mon, 21 Dec 2026 17:27:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7lhIyKx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D735F1F008B4;
+	Mon, 21 Dec 2026 17:27:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874041;
-	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
+	s=k20260515; t=1797874036;
+	bh=dYrzUmckpsSq20W9zWuse2z5AGrqi9OkSos18LsVOFk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S1uuUruoFqqxst/vQaAU6czXGMpEZUnHJDi8rIs4AeqF8iwsV345U/39TdTxGCOyv
-	 tltMBxAvkMeoFuMz4AaNfx4SGW6QmTPRtAGoWjc6heWoITHIA7un954jpACGiscXzr
-	 cido3HW62fHV6DBccEp+6Lz/Uw4nY0q4IWla1PUKUQaLEO5qGTxluEzEMA6xF8xOBB
-	 JGVRgSflAxa8quYjGqii2yXwJyYuBAcwo+lj4TLOGbRsGPpu81sOb+6chdRntNCobi
-	 ezdQdvqycJnbxZ7fzOKbQgrjTYqIR2wgajDtI+du8OCsFzHqycSTH2c4hmySHFmNH9
-	 ttj0t7K8nhxKA==
+	b=O7lhIyKxVddv0qBIhEyVpJoJaoSdVTbprL2xssjn+n9GkaNqBgakAareJXdX+q7by
+	 oJatCTPYzySZXDydUekTXxEZNsiKZuK9t+0a/+SJH184vmitbvv6YDKlGaRC+ydMSC
+	 n+FJH6py3Sho1E4fjF6KNQ5aJMSLWr5KxMYUWlsufgphvG84IlUOFcXzqXccJ3BVkf
+	 zTiRf8k3TUPr+6bPeij7lII7Me0esn0qa0CNn+cC7rNIzgo941oVtHVuxtVHOYKiIb
+	 lT2khtLO2eFAM8USQ6cK5N8iWyaFREBmbKTimVJoXBuK1VmRWmDAbH5TLaYAw3WQFw
+	 Z/JnmOkUEFKRg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Huiwen He <hehuiwen@kylinos.cn>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+Cc: Yuehong Wu <wuyuehong@cmss.chinamobile.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
+	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: client: implement fileattr_set for compression flags
-Date: Mon, 21 Dec 2026 11:56:02 -0500
-Message-ID: <20261221171316.1184659-447-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] block: fix kernel-doc warnings in blk-map.c and blk-mq-dma.c
+Date: Mon, 21 Dec 2026 11:55:59 -0500
+Message-ID: <20261221171316.1184659-444-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,500 +69,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Huiwen He <hehuiwen@kylinos.cn>
+From: Yuehong Wu <wuyuehong@cmss.chinamobile.com>
 
-[ Upstream commit 273913b7c33a591e1747ffdc2bfc4daaf88bbb88 ]
+[ Upstream commit aa977f5d96745d5ce61eb2da4b121a3299004ca8 ]
 
-CIFS handles FS_IOC_SETFLAGS in cifs_ioctl() because it does not
-implement ->fileattr_set. This causes the request to fall back from the
-generic fileattr path and bypass its permission and serialization checks.
+make W=1 reports excess kernel-doc parameters for bio_copy_kern()
+and blk_rq_integrity_dma_map_iter_next():
 
-Implement ->fileattr_set for regular files and directories and use the
-existing compression helper for FS_COMPR_FL. Accept an unchanged
-FS_CASEFOLD_FL reported by fileattr_get so chattr can update compression
-on case-insensitive shares.
+  block/blk-map.c:366: warning: Excess function parameter 'op' description in 'bio_copy_kern'
+  block/blk-mq-dma.c:379: warning: Excess function parameter 'state' description in 'blk_rq_integrity_dma_map_iter_next'
 
-Tested chattr +c and -c on files and directories against Samba. Non-owner
-and read-only mount requests were rejected by the VFS checks.
+bio_copy_kern() derives the operation from @rq and has no @op argument,
+and blk_rq_integrity_dma_map_iter_next() lost its @state argument in
+commit 91e1c1bcf0f2 ("block, nvme: remove unused dma_iova_state function
+parameter").  Drop the stale parameter descriptions.
 
-Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Reviewed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+While at it, fix the "ft" typo in the return value description of
+blk_rq_dma_map_iter_start() and blk_rq_dma_map_iter_next().
+
+Signed-off-by: Yuehong Wu <wuyuehong@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261029091047.3085558-1-wuyuehong@cmss.chinamobile.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: 273913b7c33a5 "smb: client: implement fileattr_set
-for compression flags" for v7.3.6
+**Linux v7.3.6 would benefit from this backport.** The checked-out tree
+contains both incorrect parameter descriptions. I reproduced both
+warnings with its kernel-doc checker. With `-Werror`, each affected file
+failed with exit status 3. After applying the exact upstream patch to
+copies of the local files, both passed with exit status 0 and no
+diagnostics. All four edits are inside comments.
 
-My verdict is YES. On 7.3, a local user who can only read a file on a
-CIFS mount can change that file's compression setting on the server.
-This patch closes that hole. It also fixes `chattr +c`/`-c` on
-directories of case-insensitive shares. Both bugs came in with v7.2. The
-patch applies cleanly here and the patched files compile.
+## Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `block` is the subsystem and `fix` is the verb. Commit
+`aa977f5d9674` claims to correct kernel-doc warnings in two block-layer
+files. |
+| 1.2 Trailers | `Signed-off-by: Yuehong Wu
+<wuyuehong@cmss.chinamobile.com>`; `Link:` to the [original submission](
+https://patch.msgid.link/20261029091047.3085558-1-
+wuyuehong@cmss.chinamobile.com); `Signed-off-by: Jens Axboe
+<axboe@kernel.dk>`. These are the complete trailers. |
+| 1.3 Body | The author reports that `make W=1` flags `op` and `state`
+as excess parameter descriptions. The body also identifies two `ft`
+typos. It gives no affected release or runtime failure. Its explanation
+for `op` matches the code. Its attribution for `state` is incorrect, as
+detailed in Phase 3. |
+| 1.4 Hidden fix | The stated documentation defect accounts for every
+changed line. The diff contains no executable change. |
 
-**1.1 Subject.** Subsystem is `smb: client`. The verb is "implement",
-which reads like a feature. The body says what it fixes: FS_IOC_SETFLAGS
-on CIFS skips the generic VFS permission and serialization checks.
-Record: [smb client] [implement] [route FS_IOC_SETFLAGS through
-->fileattr_set so the VFS checks apply]
+## Phase 2 — Diff analysis
 
-**1.2 Tags.** Signed-off-by Huiwen He (author). Reviewed-by
-ChenXiaoSong. Reviewed-by David Howells. Signed-off-by Paulo Alcantara,
-who committed it. No Fixes:, Reported-by:, Link: or Cc: stable.
-Record: two reviewers, one of them David Howells; nothing from a bot or
-a user report.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `block/blk-map.c` has 0 additions and 1 deletion.
+`block/blk-mq-dma.c` has 2 additions and 3 deletions. Four comment edits
+cover four functions in one subsystem. |
+| 2.2 Before and after | In `bio_copy_kern()`, the patch removes `@op`
+because the function obtains the operation from `req_op(rq)`. In
+`blk_rq_dma_map_iter_start()` and `blk_rq_dma_map_iter_next()`, it
+changes “ft” to “if” in each return description. In
+`blk_rq_integrity_dma_map_iter_next()`, it removes `@state` because the
+signature takes only `req`, `dma_dev`, and `iter`. |
+| 2.3 Mechanism | Kernel-doc compares documented parameters with the C
+signatures. The two excess entries produce diagnostics. The two spelling
+corrections affect only the text readers see. |
+| 2.4 Quality | Each removal agrees with the local signature. Both DMA
+*start* functions still document the `state` argument they actually
+take. The patch changes no allocation, mapping operation, return value,
+or error path. |
 
-**1.3 Body.**
-- CIFS handles FS_IOC_SETFLAGS in `cifs_ioctl()`, so the VFS owner check
-  and inode-lock serialization are skipped.
-- The patch also accepts an unchanged FS_CASEFOLD_FL, so chattr can
-  update compression on case-insensitive shares.
-- The author tested it against Samba: non-owner and read-only-mount
-  requests were rejected.
+## Phase 3 — Git history
 
-Record: the bug is a missing owner/capability check plus a missing inode
-lock on the SETFLAGS path, and chattr failing on case-insensitive
-shares.
+| Step | Record: |
+|---|---|
+| 3.1 Origins | `05ce4c584cc6` made `op` a local variable and left `@op`
+behind, first released in v6.19. `fec9b16dc555` introduced the integrity
+next iterator with a `@state` comment and a three-argument signature,
+first released in v6.18. Both `ft` typos trace to `858299dc6160`, first
+released in v6.17. |
+| 3.2 Referenced commit | There is no `Fixes:` trailer. I checked the
+body’s reference, `91e1c1bcf0f2`. It removed `state` from
+**`blk_rq_dma_map_iter_next()`**, including that function’s `@state`
+comment. The integrity iterator already lacked the argument when
+introduced. The mistaken attribution does not affect the proposed edit.
+|
+| 3.3 Related changes | `6d7e3870af11` previously corrected the function
+*name* in the integrity iterator’s comment and left `@state` in place.
+Recent local changes to DMA state initialization and bio cleanup also
+leave these comments in place. |
+| 3.4 Author | The path-limited author search through the candidate
+found this submission as Yuehong Wu’s only matching `block/` commit.
+`MAINTAINERS` identifies signer Jens Axboe as the block-layer
+maintainer. |
+| 3.5 Dependencies | The relevant signatures and comments exist at
+`HEAD`. The exact patch applies on its own. It needs no code
+prerequisite or backport adjustment. |
 
-**1.4 Hidden fix?** Yes. "Implement fileattr_set" here is the way to get
-the permission check, and the FS_CASEFOLD_FL handling fixes a real
-chattr failure.
-Record: a bug fix written up as an implementation change.
+## Phase 4 — Mailing list
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
+revision, v1. The retrieved thread contains the submission and Axboe’s
+upstream acceptance. Neither message raises an objection, requests a
+revision, or nominates it for stable. [Patch
+thread](https://lore.kernel.org/linux-
+block/20261029091047.3085558-1-wuyuehong@cmss.chinamobile.com/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers confirm that Wu
+sent the patch to `linux-block` and copied Axboe and `linux-kernel`.
+Axboe replied. The thread contains no separate test or review
+endorsement. |
+| 4.3 Bug report | The linked submission itself reports the two
+diagnostics. I found no separate report establishing how many builders
+encountered them. |
+| 4.4 Series | The submission is an unnumbered `[PATCH]`, and the
+maintainer’s reply identifies it as `[1/1]`. The revision and author
+searches found no companion patch. |
+| 4.5 Stable discussion | Targeted stable-archive searches by Message-
+ID, filenames, and function names found no patch-specific discussion.
+The verdict relies on the local source and checker results. |
 
-**2.1 Inventory.** 3 files, +81/−14.
-- `ioctl.c`: `cifs_set_compression_by_path()` and
-  `cifs_ioctl_set_compression()` now take a dentry instead of a file
-  (the latter is renamed `cifs_set_compression()`). A new
-  `cifs_fileattr_set()` is added, plus a `!uniqueid` guard.
-- `cifsfs.c`: `.fileattr_set` is added to the dir and file
-  inode_operations. `cifs_fileattr_get()` now reads `cifsAttrs` with
-  READ_ONCE.
-- `cifsfs.h`: prototype.
+## Phase 5 — Code semantics
 
-Record: a small change confined to the SMB client.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The four documented functions are `bio_copy_kern()`,
+`blk_rq_dma_map_iter_start()`, `blk_rq_dma_map_iter_next()`, and
+`blk_rq_integrity_dma_map_iter_next()`. |
+| 5.2 Callers | `blk_rq_map_kern()` calls `bio_copy_kern()` on its copy
+path. In the NVMe PCI driver, `nvme_map_data()` calls the ordinary start
+iterator, `nvme_pci_prp_iter_next()` and `nvme_pci_setup_data_sgl()`
+call ordinary next, and `nvme_pci_setup_meta_iter()` calls integrity
+next. |
+| 5.3 Callees | `bio_copy_kern()` gets the operation from the request,
+allocates the bio and pages, and copies data for writes. Ordinary start
+initializes the iterator and calls `blk_dma_map_iter_start()`. Both next
+functions call `blk_map_iter_next()` and select bus or direct DMA
+mapping. |
+| 5.4 Reachability | NVMe request preparation reaches the data and
+metadata mapping paths. The defect itself is reached when a builder runs
+kernel-doc on the source files. It requires no device, I/O request, or
+privileged runtime operation. |
+| 5.5 Sibling comparison | Both start iterators accept `state`. Both
+next iterators omit it. The integrity iterator comments also provide the
+correctly spelled return wording used by the patch. |
 
-**2.2 Flow.**
-- Before: `ioctl_setflags()` runs `mnt_want_write_file()`, then
-  `vfs_fileattr_set()`. With no `->fileattr_set` that returns
-  -ENOIOCTLCMD, and the call falls through to `cifs_ioctl()`. That
-  handler checks neither owner nor capability, takes no inode lock, and
-  rejects any bit other than FS_COMPR_FL.
-- After: `vfs_fileattr_set()` checks `inode_owner_or_capable()`, takes
-  `inode_lock`, runs `fileattr_set_prepare()` and the LSM hook, then
-  calls `cifs_fileattr_set()`. That function reuses the existing
-  compression helper.
+## Phase 6 — Applicability to the checkout
 
-Record: the same compression operation, now behind the generic owner,
-LSM and lock checks.
+| Step | Record: |
+|---|---|
+| 6.1 Local evidence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The stale entries are at [blk-map.c line
+360](/home/sasha/linux-cve/block/blk-map.c:360) and [blk-mq-dma.c line
+366](/home/sasha/linux-cve/block/blk-mq-dma.c:366). The typos are at
+lines 218 and 248 of the latter file. |
+| 6.2 Application | `git apply --check --verbose` passed against the
+checkout. I then applied the upstream diff to temporary copies of both
+files taken from `HEAD`. Both applied cleanly. |
+| 6.3 Equivalent fix | Direct inspection and the baseline checker run
+establish that both diagnostics persist in this tree. The earlier
+function-name correction did not resolve either one. |
 
-**2.3 Mechanism.** In this tree, `cifs_ioctl_set_compression()` (since
-5693347de107a, v7.2) does three things:
-1. It skips the caller's handle if that handle lacks FILE_WRITE_DATA.
-2. It calls `cifs_get_writable_file(FIND_FSUID_ONLY)`.
-   `__cifs_get_writable_file()` says "only filter by fsuid on multiuser
-   mounts", so on a normal mount this returns any user's writable
-   handle.
-3. Otherwise it reopens the file by path with FILE_WRITE_DATA, using the
-   mount credential.
+## Phase 7 — Subsystem context
 
-So on a normal single-credential mount, a local user who can only open a
-file read-only can set or clear its compression on the server. They
-don't need to own it.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE** block layer. The affected material is the
+developer documentation for request-buffer and DMA-mapping helpers. |
+| 7.2 Activity | The latest 20 local `block/` commits include fixes to
+request queues, DMA state, flushing, and accounting. The history of the
+specific lines dates these documentation defects independently of that
+recent activity. |
 
-Separately, e50bc12f5a365 (v7.2) makes FS_IOC_GETFLAGS report
-FS_CASEFOLD_FL on directories. chattr writes that bit back and
-`cifs_ioctl` rejects it with EOPNOTSUPP, so `chattr +c dir` fails on
-case-insensitive shares.
+## Phase 8 — Impact and risk
 
-Record: a missing permission check (security) plus a logic bug in the
-flag check.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Affected users are kernel builders who enable
+documentation checks and developers reading these helper descriptions. |
+| 8.2 Trigger | Checking either unpatched file produces its excess-
+parameter warning. Passing `-Werror` to kernel-doc makes it fatal.
+Kbuild supports passing that flag through `KDOCFLAGS`. The result was
+reproducible without hardware or timing dependencies. |
+| 8.3 Severity | **LOW** for an ordinary warning-enabled check, which
+exits successfully. A strict documentation check fails on each file.
+There is no runtime failure in the reported defect. |
+| 8.4 Trade-off | The benefit is narrow and measured. Two misleading
+parameter descriptions disappear, and both strict checks pass. Runtime
+regression risk is negligible because every edit is inside a
+documentation comment. |
 
-**2.4 Quality.**
-- The code is simple and reuses the existing helper.
-- `vfs_fileattr_set()` already calls `fileattr_get` under the inode
-  lock, so the nested `cifs_fileattr_get()` call is safe.
-- The inode lock is now held across SMB open, FSCTL and close. I checked
-  `cifs_oplock_break()`: it doesn't take `i_rwsem`, so this adds no
-  deadlock with lease or oplock breaks.
-- There is a small change in errors returned. FS_IOC_FSSETXATTR now
-  gives EOPNOTSUPP (EPERM for non-owners) instead of ENOTTY.
+## Phase 9 — Synthesis
 
-Record: low regression risk.
+**9.1 Record:** The evidence for backporting is a reproducible strict-
+check failure, an exact match to the local signatures, a clean
+application, and passing post-patch checks. The case against is limited
+impact: ordinary checks already exit successfully, and the two spelling
+changes alone would offer little benefit. The number of affected
+builders is unverified. I tested the checker Kbuild invokes rather than
+running a full kernel build.
 
-## Phase 3: Git history
+**9.2 Record:**
 
-**3.1 Blame.** The by-path fallback came from 5693347de107a, and the
-clear-compression path from 3ecad5de621ef. FS_CASEFOLD_FL reporting came
-from e50bc12f5a365. All three are first in v7.2 and all are in this
-tree.
-Record: the bug was introduced in v7.2 and is present in 7.3.6.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both signatures confirm the
+removals. Both files pass the before-failing strict check after
+application. |
+| Fixes a real issue affecting users | PASS | Builders can reproduce the
+diagnostics and strict-check failures on v7.3.6. |
+| Important crash, security, corruption, or deadlock issue | FAIL |
+Impact is confined to documentation and build checks. |
+| Small and contained | PASS | Two additions and four deletions, all in
+comments in two block-layer files. |
+| No new feature or API | PASS | No declaration or executable statement
+changes. |
+| Applies to this tree | PASS | The upstream patch applied cleanly and
+passed the local checker. |
 
-**3.2 Fixes: tag.** None. The real origins are the three commits above,
-all in the tree.
+**9.3 Record:** This qualifies under the requested documentation-fix
+exception. The checked-out stable rules exclude trivial spelling fixes
+without user benefit. Removing two verified diagnostics and restoring
+strict-check success provides a concrete benefit beyond spelling. [Local
+stable kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
 
-**3.3 Related commits.** Upstream follow-ups:
-- c38f4e84c9356 (patch 2/2) only removes the now-dead `cifs_ioctl`
-  handlers. It is optional.
-- 2c455ddca7827 is Linus's merge fix for the const idmap. It isn't
-  needed here: in 7.3, `i_op->fileattr_set` and `vfs_fileattr_set` still
-  take a non-const `struct mnt_idmap *`, which matches this patch.
-
-Record: the patch stands alone; no other commit is needed.
-
-**3.4 Author.** Huiwen He also wrote the three v7.2 commits that this
-patch corrects.
-Record: the author is fixing up their own earlier work.
-
-**3.5 Dependencies.** The patch relies on the `CIFS_SB()` _Generic macro
-(handles a dentry), `kzalloc_obj` and `cifs_fileattr_get`, all present
-in this tree. `git apply --check` succeeded with offsets only.
-Record: applies cleanly.
-
-## Phase 4: Mailing list
-
-**4.1 Submission.** `b4 dig` found v1 on 2026-07-22 and a RESEND on
-2026-08-05, both as a 2-patch series. The posted patch matches the
-commit, including the `!uniqueid` and READ_ONCE changes. The cover
-letter says the aim is to make "FS_IOC_SETFLAGS use the generic VFS
-permission and serialization checks". The only reply is Namjae Jeon:
-"Will apply these to #for-next". There were no objections and no stable
-nomination.
-
-**4.2 Reviewers.** linux-cifs and linux-fsdevel were Cc'd, along with
-Steve French, Paulo Alcantara, David Howells and others.
-
-**4.3 Bug report.** None. The bugs were found by the author during
-development.
-
-**4.4 Series.** Patch 2/2 is dead-code removal and isn't needed.
-
-**4.5 Stable list.** I found no stable discussion.
-
-## Phase 5: Code semantics
-
-- **5.1 Functions:** `cifs_fileattr_set` (new), `cifs_set_compression`,
-  `cifs_set_compression_by_path`, `cifs_fileattr_get`.
-- **5.2 Callers:** `ioctl_setflags`/`ioctl_fssetxattr`/`file_setattr()`
-  → `vfs_fileattr_set` → `cifs_fileattr_set`; the remaining `cifs_ioctl`
-  caller becomes dead for SETFLAGS.
-- **5.3 Callees:** `cifs_get_writable_file`, `server->ops->open`,
-  `query_file_info`, `set_compression`, `close`.
-- **5.4 Reachability:** any local user who can open a file on a CIFS
-  mount can call `ioctl(FS_IOC_SETFLAGS)`. Read-only mounts are already
-  rejected by `mnt_want_write_file()` in `ioctl_setflags()`, so the gap
-  that matters is the owner check and the lock.
-- **5.5 Similar code:** other filesystems with SETFLAGS go through
-  `->fileattr_set`; CIFS was the odd one out.
-
-Record: unprivileged users can reach the bug through a syscall.
-
-## Phase 6: This tree
-
-**6.1** The tree is v7.3.6 (mainline is v7.4-rc5, and 7.3 is the newest
-stable). The buggy code is present at `fs/smb/client/ioctl.c:70`, `:143`
-and `:512-556`, and `cifsfs.c:1193`.
-
-**6.2** The patch applies cleanly. A targeted build of
-`fs/smb/client/{ioctl,cifsfs,namespace}.o` (defconfig plus CIFS=y)
-passed with no warnings, in a scratch worktree under `~/build` that I
-removed afterwards.
-
-**6.3** No other fix for this is in v7.3..HEAD.
-
-## Phase 7: Subsystem
-
-**7.1** The SMB/CIFS client is IMPORTANT: widely used against Windows,
-Samba and Azure.
-
-**7.2** It is very active, with many 7.3.y fixes.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected:** CIFS users with `CONFIG_CIFS` on 7.3.
-
-**8.2 Trigger:** for the permission gap, any local user with read access
-on a default (non-multiuser) mount. For the chattr bug, `chattr +c` or
-`-c` on a directory of a case-insensitive share, such as a Windows
-server.
-
-**8.3 Severity:** MEDIUM.
-- The permission gap lets a user change a server-side attribute of files
-  they don't own. This is an integrity violation, but compression
-  doesn't change file data.
-- No inode-lock serialization.
-- chattr fails on case-insensitive shares.
-
-**8.4 Benefit vs risk:** moderate benefit for low risk. It fixes a
-regression in the release just before this tree, and nothing else is
-needed.
-
-## Phase 9: Synthesis
-
-**9.1 For:**
-- It closes a real permission bypass introduced in v7.2.
-- It fixes the v7.2 regression in chattr on case-insensitive share
-  directories.
-- It is small and self-contained, with two reviewers (one David
-  Howells).
-- It has been in mainline since 7.4-rc1 with no functional follow-up
-  fixes.
-- It applies cleanly and the patched files compile.
-
-**Against:**
-- It is framed as adding an inode operation.
-- The FSSETXATTR error code changes slightly.
-- The impact of the bypass is limited, since compression doesn't change
-  data.
-
-**Unresolved:** I did no runtime test against a server.
-
-**9.2 Stable rules:**
-1. Obviously correct and tested: PASS (reviewed, author-tested against
-   Samba, compiles here).
-2. Fixes a real bug: PASS (permission bypass and chattr regression).
-3. Important issue: PASS, at medium severity (permission bypass).
-4. Small and contained: PASS (+81/−14, smb client only).
-5. No new features or APIs: PASS (no new userspace API; the existing
-   ioctl now goes through the VFS checks).
-6. Applies to this tree: PASS.
-
-**9.3 Exception category:** none applies.
+**9.4 Record:** The measured build-check benefit and comment-only scope
+justify backporting the complete commit to v7.3.6.
 
 ## Verification
-- [Phase 1] Read the commit message and tags from `git show
-  273913b7c33a5`: two Reviewed-by, no Fixes, Reported-by or Cc: stable.
-- [Phase 2] Read the tree's `ioctl.c` lines 70–177 and 455–560 and
-  `cifsfs.c` 1193–1241. Confirmed `cifs_ioctl` has no owner check and
-  rejects any bit other than FS_COMPR_FL.
-- [Phase 2] Read `fs/file_attr.c`: `vfs_fileattr_set` returns
-  -ENOIOCTLCMD without `->fileattr_set`, and otherwise applies
-  `inode_owner_or_capable`, `inode_lock` and the LSM hook.
-  `ioctl_setflags` calls `mnt_want_write_file` first.
-- [Phase 2] Read `__cifs_get_writable_file`: it filters by fsuid only on
-  multiuser mounts, and returns -EBADF when no handle is found.
-- [Phase 2] Read `cifs_oplock_break`: it takes no `i_rwsem`.
-- [Phase 3] Ran `git merge-base --is-ancestor` on e50bc12f5a365,
-  5693347de107a and 3ecad5de621ef: all first in v7.2 and all in HEAD.
-- [Phase 3] Read follow-ups c38f4e84c9356 (cleanup) and 2c455ddca7827
-  (const idmap, not needed). Confirmed `include/linux/fs.h:2037` takes a
-  non-const idmap.
-- [Phase 4] Ran `b4 dig -a` and fetched both threads with lei: v1 and
-  RESEND, Namjae's "Will apply", no objections, no stable nomination.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeded. Targeted compile in a scratch worktree succeeded; worktree
-  and output removed.
-- UNVERIFIED: no runtime test against an SMB server.
+
+- **Phase 1.** Located the upstream commit with a path-limited subject
+  search on `origin/master` and read its full message and trailers. The
+  initial search on local `master` returned no match.
+- **Phase 2.** Used `git show --numstat`, inspected all four diff hunks,
+  and compared them with the local function signatures. Totals were
+  `+2/−4`.
+- **Phase 3.** Used line-limited `git blame`, inspected the introducing
+  and related commits with `git show`, and checked release boundaries
+  and local ancestry with `git merge-base --is-ancestor`. Path-limited
+  file, author, and subject histories established the earlier name
+  correction and the scope of `91e1c1bcf0f2`.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read both messages from the retrieved thread. Direct web fetches
+  failed. `b4` recovered the thread, and `lei` completed the subject,
+  author, function-name, and stable-archive searches.
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and direct
+  function-body inspection established the callers, callees, sibling
+  signatures, and NVMe request-preparation path.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version, both
+  local files, recent file history, and `git apply --check`. Applied the
+  diff only to temporary copies from `HEAD`.
+- **Phase 7.** Read the block-layer `MAINTAINERS` entry and the last 20
+  local commits under `block/`.
+- **Phase 8.** Inspected Kbuild’s `W=1` checker invocation and
+  `KDOCFLAGS` support. Ran `tools/docs/kernel-doc -none` on each file
+  before and after, then repeated with `-Werror`. Ordinary mode went
+  from warnings to silence. Strict mode went from exit 3 to exit 0 for
+  each file.
+- **Phase 9.** Compared those results with the checkout’s stable rules
+  and the requested documentation exception. A full kernel build and the
+  number of downstream users affected remain unverified.
 
 **YES**
 
- fs/smb/client/cifsfs.c |  4 +-
- fs/smb/client/cifsfs.h |  2 +
- fs/smb/client/ioctl.c  | 89 ++++++++++++++++++++++++++++++++++++------
- 3 files changed, 81 insertions(+), 14 deletions(-)
+ block/blk-map.c    | 1 -
+ block/blk-mq-dma.c | 5 ++---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 2ee99d71c0eda..a6f01635f6089 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -1264,7 +1264,7 @@ int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
- 	u32 attrs;
- 
- 	/* Preserve FS_COMPR_FL previously reported by cifs_ioctl(). */
--	if (CIFS_I(inode)->cifsAttrs & ATTR_COMPRESSED)
-+	if (READ_ONCE(CIFS_I(inode)->cifsAttrs) & ATTR_COMPRESSED)
- 		fa->flags |= FS_COMPR_FL;
- 
- 	/*
-@@ -1325,6 +1325,7 @@ const struct inode_operations cifs_dir_inode_ops = {
- 	.get_acl = cifs_get_acl,
- 	.set_acl = cifs_set_acl,
- 	.fileattr_get = cifs_fileattr_get,
-+	.fileattr_set = cifs_fileattr_set,
- };
- 
- const struct inode_operations cifs_file_inode_ops = {
-@@ -1336,6 +1337,7 @@ const struct inode_operations cifs_file_inode_ops = {
- 	.get_acl = cifs_get_acl,
- 	.set_acl = cifs_set_acl,
- 	.fileattr_get = cifs_fileattr_get,
-+	.fileattr_set = cifs_fileattr_set,
- };
- 
- const char *cifs_get_link(struct dentry *dentry, struct inode *inode,
-diff --git a/fs/smb/client/cifsfs.h b/fs/smb/client/cifsfs.h
-index e3d820c9778bc..1196acd78afc0 100644
---- a/fs/smb/client/cifsfs.h
-+++ b/fs/smb/client/cifsfs.h
-@@ -91,6 +91,8 @@ extern const struct inode_operations cifs_namespace_inode_operations;
- 
- struct file_kattr;
- int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa);
-+int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
-+		      struct file_kattr *fa);
- 
- 
- /* Functions related to files and directories */
-diff --git a/fs/smb/client/ioctl.c b/fs/smb/client/ioctl.c
-index 2f152d76be7d8..7c7bffb805b24 100644
---- a/fs/smb/client/ioctl.c
-+++ b/fs/smb/client/ioctl.c
-@@ -10,6 +10,7 @@
- 
- #include <linux/fs.h>
- #include <linux/file.h>
-+#include <linux/fileattr.h>
- #include <linux/mount.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-@@ -67,11 +68,11 @@ static long cifs_ioctl_query_info(unsigned int xid, struct file *filep,
- 	return rc;
- }
- 
--static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
-+static int cifs_set_compression_by_path(unsigned int xid, struct dentry *dentry,
- 					struct cifs_tcon *tcon,
- 					__u16 compression_state)
- {
--	struct inode *inode = file_inode(filep);
-+	struct inode *inode = d_inode(dentry);
- 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 	struct TCP_Server_Info *server = tcon->ses->server;
- 	struct cifs_open_parms oparms;
-@@ -92,11 +93,11 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 	    cifs_sb->mnt_cifs_serverino_autodisabled)
- 		return -EOPNOTSUPP;
- 
--	if (d_unhashed(filep->f_path.dentry))
-+	if (d_unhashed(dentry))
- 		return -ESTALE;
- 
- 	page = alloc_dentry_path();
--	full_path = build_path_from_dentry(filep->f_path.dentry, page);
-+	full_path = build_path_from_dentry(dentry, page);
- 	if (IS_ERR(full_path)) {
- 		free_dentry_path(page);
- 		return PTR_ERR(full_path);
-@@ -123,6 +124,10 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 		goto close;
- 
- 	uniqueid = le64_to_cpu(data.fi.IndexNumber);
-+	if (!uniqueid) {
-+		rc = -EOPNOTSUPP;
-+		goto close;
-+	}
- 	if (uniqueid != CIFS_I(inode)->uniqueid) {
- 		rc = -ESTALE;
- 		goto close;
-@@ -140,14 +145,14 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 	return rc;
- }
- 
--static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
--				      struct cifs_tcon *tcon,
--				      struct cifsFileInfo *cfile,
--				      __u16 compression_state)
-+static int cifs_set_compression(unsigned int xid, struct dentry *dentry,
-+				struct cifs_tcon *tcon,
-+				struct cifsFileInfo *cfile,
-+				__u16 compression_state)
- {
- 	struct cifsFileInfo *wfile;
- 	struct cifs_tcon *wtcon;
--	struct inode *inode = file_inode(filep);
-+	struct inode *inode = d_inode(dentry);
- 	int rc;
- 
- 	if (!tcon->ses->server->ops->set_compression)
-@@ -172,10 +177,68 @@ static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
- 		return rc;
- 	}
- 
--	return cifs_set_compression_by_path(xid, filep, tcon,
-+	return cifs_set_compression_by_path(xid, dentry, tcon,
- 					    compression_state);
- }
- 
-+int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
-+		      struct file_kattr *fa)
-+{
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(dentry);
-+	struct inode *inode = d_inode(dentry);
-+	struct file_kattr current_fa = {};
-+	u32 allowed = FS_COMPR_FL;
-+	struct tcon_link *tlink;
-+	__u16 compression_state;
-+	bool enable_compression;
-+	struct cifs_tcon *tcon;
-+	unsigned int xid;
-+	int rc;
-+
-+	if (!fa->flags_valid)
-+		return -EOPNOTSUPP;
-+
-+	/*
-+	 * chattr writes back all flags returned by fileattr_get(). Accept
-+	 * FS_CASEFOLD_FL only when it reflects the share's casefold state.
-+	 */
-+	if (fa->flags & FS_CASEFOLD_FL) {
-+		rc = cifs_fileattr_get(dentry, &current_fa);
-+		if (rc)
-+			return rc;
-+		if (current_fa.flags & FS_CASEFOLD_FL)
-+			allowed |= FS_CASEFOLD_FL;
-+	}
-+	if (fa->flags & ~allowed)
-+		return -EOPNOTSUPP;
-+
-+	enable_compression = fa->flags & FS_COMPR_FL;
-+	compression_state = enable_compression ? COMPRESSION_FORMAT_DEFAULT :
-+						 COMPRESSION_FORMAT_NONE;
-+
-+	tlink = cifs_sb_tlink(cifs_sb);
-+	if (IS_ERR(tlink))
-+		return PTR_ERR(tlink);
-+	tcon = tlink_tcon(tlink);
-+
-+	xid = get_xid();
-+	rc = cifs_set_compression(xid, dentry, tcon, NULL, compression_state);
-+	free_xid(xid);
-+	cifs_put_tlink(tlink);
-+
-+	if (!rc) {
-+		spin_lock(&inode->i_lock);
-+		if (enable_compression)
-+			CIFS_I(inode)->cifsAttrs |= FILE_ATTRIBUTE_COMPRESSED;
-+		else
-+			CIFS_I(inode)->cifsAttrs &= ~FILE_ATTRIBUTE_COMPRESSED;
-+		spin_unlock(&inode->i_lock);
-+	}
-+
-+	cifs_dbg(FYI, "set compress flag rc %d\n", rc);
-+	return rc;
-+}
-+
- static long cifs_ioctl_copychunk(unsigned int xid, struct file *dst_file,
- 			unsigned long srcfd)
- {
-@@ -541,9 +604,9 @@ long cifs_ioctl(struct file *filep, unsigned int command, unsigned long arg)
- 				COMPRESSION_FORMAT_DEFAULT :
- 				COMPRESSION_FORMAT_NONE;
- 
--			rc = cifs_ioctl_set_compression(xid, filep, tcon,
--						pSMBFile,
--						compression_state);
-+			rc = cifs_set_compression(xid, filep->f_path.dentry,
-+						  tcon, pSMBFile,
-+						  compression_state);
- 			if (rc == 0) {
- 				spin_lock(&inode->i_lock);
- 				if (enable_compression)
+diff --git a/block/blk-map.c b/block/blk-map.c
+index 2685f6177ceb6..2145e1990dac3 100644
+--- a/block/blk-map.c
++++ b/block/blk-map.c
+@@ -357,7 +357,6 @@ static void bio_copy_kern_endio_read(struct bio *bio)
+  *	@rq: request to fill
+  *	@data: pointer to buffer to copy
+  *	@len: length in bytes
+- *	@op: bio/request operation
+  *	@gfp_mask: allocation flags for bio and page allocation
+  *
+  *	copy the kernel address into a bio suitable for io to a block
+diff --git a/block/blk-mq-dma.c b/block/blk-mq-dma.c
+index e0e7a18790b5b..b89f4e6a17c35 100644
+--- a/block/blk-mq-dma.c
++++ b/block/blk-mq-dma.c
+@@ -215,7 +215,7 @@ static bool blk_dma_map_iter_start(struct request *req, struct device *dma_dev,
+  * at unmap time, @iter is only needed at map time.
+  *
+  * Returns %false if there is no segment to map, including due to an error, or
+- * %true ft it did map a segment.
++ * %true if it did map a segment.
+  *
+  * If a segment was mapped, the DMA address for it is returned in @iter.addr and
+  * the length in @iter.len.  If no segment was mapped the status code is
+@@ -245,7 +245,7 @@ EXPORT_SYMBOL_GPL(blk_rq_dma_map_iter_start);
+  * arguments.
+  *
+  * Returns %false if there is no segment to map, including due to an error, or
+- * %true ft it did map a segment.
++ * %true if it did map a segment.
+  *
+  * If a segment was mapped, the DMA address for it is returned in @iter.addr and
+  * the length in @iter.len.  If no segment was mapped the status code is
+@@ -363,7 +363,6 @@ EXPORT_SYMBOL_GPL(blk_rq_integrity_dma_map_iter_start);
+  * 					 a request
+  * @req:	request to map
+  * @dma_dev:	device to map to
+- * @state:	DMA IOVA state
+  * @iter:	block layer DMA iterator
+  *
+  * Iterate to the next integrity mapping after a previous call to
 -- 
 2.53.0
 
