@@ -1,114 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876779;
-	b=u421jYLVp2S7VTzgqh1/dLjQiVH9e/4esmih1U/EUGw7DZ8BnRCdjhT4zrdxWSev1lN6
-	 2fRgVTvY/nb8m8Hygq95ZRuWAt4IZXUYd4lXCJM75G3TzVNHcimF7oSx2LtejifozB/2g
-	 o4PJx+PZYWwxZpce9Yuam3NfBOyFwAN9imu5zJ2XjV2lIdUqtv4O/UDfi7uHFvRduuqUl
-	 HpKECreM/HdEFEAuwPERyzkuvESWBROAa5/a1sAk7uxpE4tyuigtPtCwMw1qkB1tQWdyK
-	 76r/ChCMf6UCzjhE+EmvtmrQAmT0qPeXiPdruL3AHSX6SxITlYjsrrGHXKFc59iO1gA==
+	t=1797876789;
+	b=k7f0TjlKOhzNDsY6dA4/CiKge6Hv/2AQqcaY44wih2lca3F8w6NC+oblsJG/JAP5+bmM
+	 zaAc3QT64GX6ZkYBpV2qUZKXh4K9kkzjvCj5jHQfLjMOWpBfYZ2UlsgRNm+hxOdQnk4Ft
+	 6RHWloJQ5aZkzLEYPpAtbJWp/9ZLjNugtsx9JzudTILAdRFqu7hQBB5GtPCabe5TMD7ys
+	 4BouWG/NzQ21sSR5FMh/0i/HAsOaWo2XLTwZiGcqpYoZTZoJulHwgh5gKd4VpXpv4Rxzs
+	 09GNyvj/8Yh00hb/qghLvkeTT0agzFpW3aEgYtw29FZuE9qpQhftW2PMNQasTeRftQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876779;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kIcsP/MfIW5Lb9Eu0u6a4FeKRoC35AAyxd4tQj4/47U=;
-	b=xirfJVm6+V0lFnkRSfCEZTrjoLwolqv562XTHeB43TszUtlab1pMD8BmuVVHe2Mo8BqN
-	 pqKX98S208DATpwkvWHgcTjIIksp/X6S49q0zsHrVIvh9sgHTL3eTooiSD1g/sCxHQunT
-	 XJWUEJNljTS64H7A03cWOfJvhQgmoacELrTwWIsuE7oi39cl7CC8tT6XAnkUFyA5YNUpZ
-	 gZJQXNrAWgKNcEbvG+jdDcC4GxQZRhhn8AY5IT2PLdaqi/DbEmzMypJXHiXL9GPF5Jd39
-	 gV0Qg0Y2fQXK1wYbKLs7mL1qUzi0pAoWXtE/PcRAqgMs2tDDXz+tizCGz9NJ/U1waVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876789;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Xu5bgbFJwxKjQ2bZlB4cDSnfoek6kMq4P+B66gc6KxA=;
+	b=E28+Dr2MpXaabJ0nF3hb1pxyfpOX29o/25AVdPH1kXkCM2QFgZwXRryC2qwsC8QheuoZ
+	 qJtGEvmNMgjL7/od8qKNcuZEnSO2kiqv3YlTaAHCb7SNHj6LgJjZnWSp7FmTt/sEIXQIf
+	 ujEdu51RvCqXAZ0HFU6GU5ND44miRtT7Zs+159FG2xs+YV4o87cwJz1JNS4asxM1GXNbM
+	 fdBL9llRR6nXYDXDN1R7BeHLfs+M7XDgUgYbxXVRU4DtmESWT6MFH6uUUdm7PxIQYNVwd
+	 dfUQitM0hnKz+3Q6qJkX9Pcfl/coKAKeTP/21/lpsbgfHMN1ikToAQuo/04GdjaKrCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="gx7/yOFR";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="B9R/gQHE";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BF2606EB0B
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0BF2606EB0B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Uk8Xnd+2;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C188606EB0B;
+	Mon, 21 Dec 2026 18:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C188606EB0B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gx7/yOFR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B9R/gQHE
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQUkq3995025
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:12:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=kIcsP/MfIW5Lb9Eu0u6a4F
-	eKRoC35AAyxd4tQj4/47U=; b=gx7/yOFRIidHQ95nIVy313ibJTPTWAJnSajiU7
-	GeqUIJW2DmfKKb+hTNBQXDaWDFPAOhmyBd2Y2vkDtfDtwu7h53f8acjGM7mvCnGJ
-	moK806WNaGjtKrkUAUZEm877+2SRRDOgAlFw4NfJNny2FAh2P6iFYLHQRTbtaKJM
-	KhCSwfhXH2TslxfyrCANnY5OWE6R7PmDCtMO2l/+DJcBgUFFAQIW5mJOAyIDTqEa
-	InxTtEXOVgarwyAtTL+gLGr1CyYBXbvBE5BIh+PAyXC+and9t+L0JPK8bzCJai4y
-	f3Hh0ejcP5LeoipyU/GdQOpKnjZMesMss3IV+9HZOAUZ0ubQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2wyhg5u-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:12:57 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-952cd9b0194so376794385a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:12:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Uk8Xnd+2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797876777; x=1798481577; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kIcsP/MfIW5Lb9Eu0u6a4FeKRoC35AAyxd4tQj4/47U=;
-        b=B9R/gQHEYQEvkPQ6V32EuTWgosGBop3B3JouJk6aF5Y3+frkNIY9RmvYYqkiH7HxgC
-         ssttMm1krecEhtiB/WBqz0zc0d1KVshfgizfuDvAXWNnYJnrP+QTJ6+4kVmSw9fxcuDA
-         BC5Kwae2pRovHip1mOe6SnFUA7187SoL0VbLojfN1riiJyN+ivKNg07PjIcTH6FNUZKa
-         j/FNxEyD5v0PFld31enMnRuegL0xzca38aY9tDHSQctvPQgPignNHYzTxUIteIMRQ8he
-         NmNsZF+cLhlXlA2/o8cpSTfOdBVnc7BinKD/sZoe0bQvZKRYufWOcrgz1/VlbdrZjEd9
-         CeRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876777; x=1798481577;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kIcsP/MfIW5Lb9Eu0u6a4FeKRoC35AAyxd4tQj4/47U=;
-        b=UZIqBPEYb3lETpgUJ13Ox+IvH5OKLyUauu950vx+zoGBdZuG7+u8Om7qkANtNMtQhT
-         IXI0wJRCcLLdNnWiWlQuZSp1o2liKJviwBSUEHOU/TfUMWA1xN0UbXvOGz/bTAI3hRly
-         yiZw76uiWhoEkl7yFHW61dwAP6RpEXn7+tTgQVYuU7PNecrTDivPxYcdSUKlGcsVGg1z
-         JQknhMJdJ5fRE0IPciR0tpIv6mFRbimG5e4scHVymymI0AbNbiWpVoEd416q+xuZ7rfS
-         7ln1I17UgZ00nA3d5WXdHCsK5csJ1BIbf/3ZvsZOAeQa9z0LilrfvXaQlOFkQsG4NdX1
-         rs6w==
-X-Forwarded-Encrypted: i=1; AL+hErGaCk8wRAgQ2ZMxW+Ckes5vmtcJcftmHZ3rKZHnPzmhbTsydKlR2wcXXsE90tEPzyEu74z3Yfx6ZtXp3Uk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzrFXeqq0zPaNmU04I0VXhAyzfAqTp4+g8/dIjbB69rCm/Mr/O
-	pqT2B/ObFvq6F0KM/P4wrKPXh8M6Ko0du/mdN6OnW7MsUT+2ePgZ15xPxTtc8j/VwczLgdVsztA
-	yr0YQXSU9nLTXMRL6I5nnsb2+fdimIjItBYbOOmM3yyEKEVsJs1gh3PEmUU713eoWyeM=
-X-Gm-Gg: AZFdTZf0upwTjYlondL/jFchRcfZAzFb6/w3JknwvSgWervjySThtbLAPu+h1HzyaHG
-	Y1tsF4sCEA7/NslT6H9PVDOZCRSWX5cfvoA0/Al6t8QoOJY8RjoDgSvqo+2Qp8e43z8RMzrQT6u
-	9R0FnEy3QTuYJZMkFpK8ySQ16Fr21jmdZ8t6dOS1ksJgQhs1pe6eNisIi7NJXm9ML7mEXAwNXB2
-	j1Ds5E8dWC/2RVyKj0CoswmX1ALrbvxq4Zz6Bzrgw66jvRjpyxKE8jlnCNufiHBqDBS2aVdPeRK
-	zHTKJ4QDrepc1kvjMcbIL6lUCAUnNs8KEm70jxRBrWdy2YaGL9GCfwvWmBRrqGpqgdn6LEaPpS1
-	4MOHrNUjsLwj0y1cIOkTzbMl7pkgsER/ZBWCiYm96K3K6ELc/vcFhNTblkTKwRzyQsqSjmcK08F
-	DudT9aHkK55Tsz3pPdlCCOBkygzAAXEhpC9lD6ovHAmQ==
-X-Received: by 2002:a05:620a:1a0f:b0:953:2649:e4a5 with SMTP id af79cd13be357-9532649e744mr1055972285a.82.1797876776614;
-        Mon, 21 Dec 2026 10:12:56 -0800 (PST)
-X-Received: by 2002:a05:620a:1a0f:b0:953:2649:e4a5 with SMTP id af79cd13be357-9532649e744mr1055965785a.82.1797876776052;
-        Mon, 21 Dec 2026 10:12:56 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d0b9893065sm926378a12.34.2026.12.21.10.12.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:12:54 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Linus <torvalds@linux-foundation.org>, linux-mmc@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Subject: [GIT PULL] MMC/MEMSTICK updates for v7.5
-Date: Mon, 21 Dec 2026 19:12:49 +0100
-Message-ID: <20261221181253.361602-1-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=Xu5bgbFJwxKjQ2bZlB4cDSnfoek6kMq4P+B66gc6KxA=;
+	b=Uk8Xnd+271yV6vWA59Bcs4rUgfLng9mdZvYHRDX9SFG8iIAXyHtR/h5i+GuGh0
+	lbCtw8DeEaLhODT962zv/pqVZitcOdtd8ANyF7mg+YAeP0u2E+nADQMdZz+WACO8
+	Vm+AqUW0gMIC8VkOYBDOgFBEcjnfPR1oF0RorJiag7Mho=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgD36CAvbClr2RW_AA--.64852S2;
+	Tue, 22 Dec 2026 02:13:03 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wBXQuorbClrV4MyAQ--.49238S2;
+	Tue, 22 Dec 2026 02:13:01 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Subject:
+ [PATCH] serial: stm32: use async DMA termination in rx_dma_start_or_resume()
+Date: Tue, 22 Dec 2026 02:13:00 +0800
+Message-ID: <179787678030.243262.12253524350443819310@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,367 +66,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MiBTYWx0ZWRfXyPE5E1psA9Ku
- rVIHZ2Z2S8vy8FMSSrX9mLDpLZNIFZRh+zEng9zlioj7yLmMBXFvyJBjSLX4PrLO3SOByQgOc9g
- sfRU7svjoerHvV79aGpaHhZVO8dXqy4=
-X-Proofpoint-GUID: BmVWMR-yJ7RcEDnPFh7Miof5McFp-DfT
-X-Authority-Analysis: v=2.4 cv=Wre+otfv c=1 sm=1 tr=0 ts=6b296c29 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=hsrKT81l_YtjkM1KWUYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MiBTYWx0ZWRfX1tBXhJAq9ViD
- l1QD5UoYh6jmXL/AbodYCSWK+rwmcsxbXakWfbH88542P2aK7sOQD9Fzax5yHJtFkmW5DMfcwp2
- hJ3yGKCUPrl/CnN2g+8g2TzmyPCHPT6nirdRbZjrnZm8uS9fDZBa0gZx1Gg/JzixDp9LgvzjmcL
- WI6X9N9HNsWr3TS8nvntPWl7ukCREZ1CcLIV1risLiWffL8F3CrQomnNJAWmaqKQ3Dr+J2uEnEc
- gBIQlo/d1I2XQg550XkbaXFLcK/hg8TM8bxMS8l1CLdTnWHxUxUw4o/2XTkeyehXgGWqfpD/5im
- xhOjLPDX66OZrtGCKaTZ7IGr6w15SMDyf0qIWOUfMWCirj1vDER3GZCPxEvqHrTI6VNZcom2Zbk
- zEst6a9D1exTL05Ia8QnrIx48/Lpj1N0RP+DOecCqzqH12mBtbcJB1ePzcNdkS8pnwbjOkDLh7s
- 2DcaKMWcPyKVOOSGrrA==
-X-Proofpoint-ORIG-GUID: BmVWMR-yJ7RcEDnPFh7Miof5McFp-DfT
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 spamscore=0
- priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210042
+X-CM-TRANSID:Bg4BCgD36CAvbClr2RW_AA--.64852S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7ury3Wry8XrW8Ww4kWr1rZwb_yoW8ury5pa
+	1xtwnIya10vayrCw1DCF4jvFWv93yrJr9rW3yDXasa9F1YqF10ka45t3Z0vr4UAwn7t3s2
+	vr4qyrWrCrnFkFJanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UoE_NUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUDxwAAsw
 
-Hi Linus,
+stm32_usart_unthrottle() acquires port->lock via uart_port_lock_irqsave()
+and calls stm32_usart_rx_dma_start_or_resume(). On dmaengine_submit()
+error, stm32_usart_rx_dma_start_or_resume() calls
+dmaengine_terminate_sync(), which may sleep and waits for any running
+DMA completion callback to finish.
 
-Here's the pull-request with the updates for MMC and MEMSTICK for v7.5. Details
-about the highlights are as usual found in the signed tag.
+If stm32_usart_rx_dma_complete() is executing concurrently, it attempts
+to acquire port->lock via uart_port_lock_irqsave(), causing both a
+deadlock on port->lock and sleeping in atomic context.
 
-Note that, I have received a few reports about merge conflicts with other trees,
-but those should be trivial to resolve. Let me know if it causes problems.
+Use stm32_usart_rx_dma_terminate(), which calls
+dmaengine_terminate_async() and clears rx_dma_busy, matching the error
+handling already used earlier in stm32_usart_rx_dma_start_or_resume()
+and in stm32_usart_transmit_chars_dma().
 
-Please pull this in!
+Fixes: a01ae50d7eae ("serial: stm32: replace access to DMAR bit by dmaengine_pause/resume")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-Kind regards and enjoy the holidays!
-Ulf Hansson
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
+Thank you very much for your time and review.
 
-The following changes since commit 428260df6b8740cfbcbd83c6279109c996366d08:
+Best regards,
+Keqin Zhang
 
-  mmc: bcm2835: restore scatterlist after DMA setup failure (2026-11-30 17:01:45 +0100)
+ drivers/tty/serial/stm32-usart.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-are available in the Git repository at:
+diff --git a/drivers/tty/serial/stm32-usart.c b/drivers/tty/serial/stm32-usart.c
+index ad06b760cfca..70f45eac2bd5 100644
+--- a/drivers/tty/serial/stm32-usart.c
++++ b/drivers/tty/serial/stm32-usart.c
+@@ -591,8 +591,7 @@ static int stm32_usart_rx_dma_start_or_resume(struct uart_port *port)
+ 	/* Push current DMA transaction in the pending queue */
+ 	ret = dma_submit_error(dmaengine_submit(desc));
+ 	if (ret) {
+-		dmaengine_terminate_sync(stm32_port->rx_ch);
+-		stm32_port->rx_dma_busy = false;
++		stm32_usart_rx_dma_terminate(stm32_port);
+ 		return ret;
+ 	}
+ 
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git tags/mmc-v7.5
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
-for you to fetch changes up to 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3:
-
-  mmc: dw_mmc: restore IOS on runtime resume whenever card power is on (2026-12-16 16:12:04 +0100)
-
-----------------------------------------------------------------
-MMC core:
- - Add documentation for writing SDIO function drivers
- - Add secure erase/trim timing quirk for Kingston MW2816
- - Add support via DT to keep an eMMC powered on at system suspend
- - Add support via DT to reset a powered on eMMC at system resume
- - Fallback to retry without UHS for SDIO if UHS init fails
- - Limit the CMD23 block count on eMMC
- - Skip CMD11 for SDIO if I/O voltage is already 1.8V
- - Use the correct ios vdd when calculating vqmmc for 3.3V I/O
- - Wait for idle before switching partitions
-
-MMC host:
- - Various small fixes/improvements for probe, remove and error paths
- - dw_mmc: Restore all settings at runtime resume when a card is powered on
- - dw_mmc-hi3798mv200: Fix CIU clock management
- - jz4740: Apply DMA max_seg_size limit to unified tx-rx channel
- - mtk-sd: Add support for MT6797 and Airoha AN7581
- - renesas_sdhi: Add RZ/G3L SDHI support
- - sdhci-cadence: Enable probing from ACPI
- - sdhci-cadence: Improve support for tuning and DDR speed modes for SD6HC
- - sdhci-of-dwcmshc: Add support for StarFive JHB100
- - sdhci-of-k1: Add support for TX tuning parameter from DT
- - sdhci-pci-gli: Add support for the Genesys Logic GL9768 variant
- - sunxi: Build IDMA descriptors from mapped SG list
- - sunxi: Distinguish CRC and timeout errors
- - usdhi6rol0: Remove the driver for the obsolete HW
-
-MEMSTICK:
- - bcm577x5_ms: Add Broadcom BCM57765/BCM57785 memstick host driver
- - ms_block: Wait for a power cycle to complete
-
-misc/cardreader:
- - rtsx_pci: Fix support for system sleep
-
-----------------------------------------------------------------
-Adrian Hunter (1):
-      misc: rtsx: Avoid wakeup events from runtime resume during system sleep
-
-Andrew Goodbody (1):
-      mmc: omap_hsmmc: Do not log error on probe defer
-
-Arnd Bergmann (1):
-      mmc: sh_mmcif: fix error handling
-
-Avi Weiss (1):
-      memstick: tifm_ms: use the correct DMA direction on removal
-
-Bart Van Assche (1):
-      mmc: block: Wait for idle before switching partitions
-
-BeaCox (1):
-      mmc: dw_mmc: cancel the watchdog timer on remove
-
-Ben Chuang (1):
-      mmc: sdhci-pci-gli: Add Genesys Logic GL9768 support
-
-Ben Grisdale (2):
-      dt-bindings: mmc: mtk-sd: Add MT6797 compatible
-      mmc: mtk-sd: Add support for MT6797
-
-Biju Das (11):
-      dt-bindings: mmc: renesas,sdhi: Document RZ/G3L (r9a08g046) SoC
-      mmc: renesas_sdhi: Clean up whitespace and add OF table sentinels
-      mmc: renesas_sdhi: Add clk_mask to support wider clock dividers
-      mmc: renesas_sdhi: Add max_divider field to support SoC-specific clock ranges
-      mmc: renesas_sdhi: Add SDHI_SD_CLK_CTL_DIV1 macro for 1/1 option
-      mmc: renesas_sdhi: Make clock divider mask configurable
-      mmc: renesas_sdhi: Add tuning delay support for RZ/G2L
-      mmc: renesas_sdhi: Add TMIO_MMC_INTERNAL_DIVIDER flag
-      mmc: renesas_sdhi: Add optional axis/axim reset controls
-      mmc: renesas_sdhi: Add write32_hook for CTL_SD_CARD_CLK_CTL register writes
-      mmc: renesas_sdhi: Add RZ/G3L SDHI support
-
-Changhuang Liang (4):
-      dt-bindings: mmc: snps,dwcmshc-sdhci: Add starfive,jhb100-dwcmshc
-      mmc: sdhci-of-dwcmshc: Add support for StarFive JHB100
-      mmc: cqhci: Add support for setting the Send Status Command Idle Timer
-      mmc: sdhci-of-dwcmshc: Set CQHCI command idle time for StarFive JHB100
-
-Christian Marangi (2):
-      dt-bindings: mmc: mtk-sd: Document support for Airoha AN7581 SoC
-      mmc: mtk-sd: Add Airoha AN7581 MMC compatible
-
-David Yang (1):
-      mmc: dw_mmc-hi3798mv200: stop treating the CIU clock as the card clock
-
-Deomid rojer Ryabkov (2):
-      mmc: core: sdio: retry without UHS if UHS init fails
-      mmc: core: sdio: skip CMD11 if signalling is already 1.8V
-
-Eric Curtin (1):
-      mmc: mmc_test: Allocate the scratch buffer with the test buffer
-
-Francesco Saverio Pavone (1):
-      mmc: dw_mmc: Demote the data timeout message to dev_dbg
-
-Frank Li (2):
-      mmc: use dmaengine_get_dma_device() instead of chan->device->dev
-      mmc: use dmaengine_desc_set_callback()
-
-Guanxin Li (3):
-      mmc: wmt-sdmmc: release DMA descriptors after stopping the host
-      mmc: atmel-mci: fix PDC bounce buffer use-after-free
-      mmc: moxart: Stop host before releasing DMA channels
-
-Ho Jie Feng (3):
-      memstick: Add Broadcom BCM57765/BCM57785 host driver
-      memstick: ms_block: keep the power off during a full msb_reset()
-      memstick: ms_block: add the missing newline to the parallel switch error
-
-Jernej Skrabec (3):
-      mmc: sunxi: Set the IDMA DMA mask
-      mmc: sunxi: Build IDMA descriptors from mapped SG list
-      mmc: sunxi: Distinguish CRC and timeout errors
-
-Jiawen Liu (1):
-      mmc: sdhci-s3c: handle interface clock enable failures
-
-Jun Yan (1):
-      mmc: sdhci-of-dwcmshc: downgrade HS200/HS400 clock-reduce message to dev_dbg
-
-Kamal Dasu (2):
-      dt-bindings: mmc: Extend keep-power-in-suspend beyond SDIO
-      dt-bindings: mmc: Add reset-card-at-resume property
-
-Krzysztof Kozlowski (1):
-      MAINTAINERS: mmc: Drop Asutosh Das
-
-Lee Jones (11):
-      mmc: cavium: Remove MMC slots before destroying slot platform devices
-      mmc: cavium: Prevent slot_pdev[] out-of-bounds write during probe
-      mmc: sdhci-msm: Resume runtime PM before accessing registers on remove
-      mmc: meson-gx: Fail request when descriptor chain DMA mapping fails
-      mmc: jz4740: Skip DMA cleanup in PIO mode during post_req
-      mmc: tifm_sd: Synchronise timeout handler with request completion
-      mmc: omap: Shut down cover timer before disabling cover BH work
-      mmc: renesas_sdhi: Disable internal DMAC BH work items on release
-      mmc: jz4740: Apply DMA max_seg_size limit to unified tx-rx channel
-      mmc: dw_mmc: Disarm central watchdog when ending a request
-      mmc: sdhci-brcmstb: Handle absent optional sdio_freq clock in probe
-
-Long Wan (3):
-      dt-bindings: mmc: spacemit,sdhci: Add tx delay property
-      mmc: sdhci-of-k1: Add TX tuning parameter
-      mmc: sdhci-of-k1: No pinctrl state switching
-
-Luo Yifan (4):
-      mmc: mtk-sd: roll back clocks when msdc_ungate_clock() fails
-      mmc: sdhci-of-at91: handle clock enable failures in set_clks_presets()
-      mmc: mvsdio: handle clk_prepare_enable() failure in probe
-      mmc: mmci: handle clk_prepare_enable() failure on runtime resume
-
-Maoyi Xie (1):
-      memstick: ms_block: reject an invalid bad block table size
-
-Ovidiu Panait (1):
-      mmc: core: Limit the CMD23 block count on eMMC
-
-Paul Cercueil (1):
-      mmc: sdhci-cadence: enable probing from ACPI
-
-Pengpeng Hou (1):
-      mmc: meson-mx-sdhc: select REGMAP_MMIO
-
-Rosen Penev (1):
-      mmc: sdhci-pxav3: use managed clock enablement
-
-Samuel Wu (2):
-      mmc: sdhci-s3c: runtime-resume host before system suspend
-      mmc: dw_mmc: restore IOS on runtime resume whenever card power is on
-
-Shawn Lin (7):
-      mmc: sdhci-msm: Initialize the local ios in msm_toggle_vqmmc()
-      mmc: core: Use the ios vdd when calculating vqmmc for 3.3V signaling
-      mmc: core: Fix max_dtr passed to SD drive strength selection
-      mmc: core: Fix wrong comments in the regulator helpers
-      mmc: core: fix wrong comments in mmc_ops.c
-      mmc: dw_mmc: enable MMC_CAP_DONE_COMPLETE
-      docs: mmc: add introduction to writing SDIO function drivers
-
-Stefano Radaelli (1):
-      mmc: core: Add secure erase/trim timing quirk for Kingston MW2816
-
-Tze Yee Ng (3):
-      mmc: sdhci-cadence: abort failed tuning command on SD6HC
-      dt-bindings: mmc: cdns,sd6hc: add SD6HC DDR50 read-path tuning
-      mmc: sdhci-cadence6: tune SD6HC DDR50/DDR52 read path
-
-Ulf Hansson (11):
-      mmc: Merge branch fixes into next
-      mmc: Revert "mmc: dw_mmc: enable MMC_CAP_DONE_COMPLETE"
-      mmc: Merge branch fixes into next
-      mmc: Merge branch fixes into next
-      mmc: core: Add option to keep an eMMC powered on at system suspend
-      mmc: core: Split sdio_set_host_pm_flags()
-      mmc: core: Move and split reset functions for eMMC
-      mmc: core: Add support for resetting an eMMC at system resume
-      mmc: Merge branch fixes into next
-      mmc: Merge branch fixes into next
-      mmc: Merge branch fixes into next
-
-Uwe Kleine-König (1):
-      mmc: Don't include <linux/mod_devicetable.h> in <linux/mmc/card.h>
-
-Wolfram Sang (1):
-      mmc: usdhi6rol0: remove driver
-
-Xiangwu Lai (1):
-      mmc: sdhci-acpi: Fix free_irq() of a never requested IRQ
-
-Yixun Lan (1):
-      mmc: sdhci-of-k1: Handle clock probe deferral
-
-Yuanfu Xie (2):
-      mmc: rtsx_usb_sdmmc: init led_work before LED registration
-      mmc: alcor: init cmd_mutex and timeout_work before requesting the IRQ
-
- .../devicetree/bindings/mmc/cdns,sd6hc.yaml        |   19 +
- .../bindings/mmc/mmc-controller-common.yaml        |   10 +-
- Documentation/devicetree/bindings/mmc/mtk-sd.yaml  |    5 +
- .../devicetree/bindings/mmc/renesas,sdhi.yaml      |  109 +-
- .../bindings/mmc/snps,dwcmshc-sdhci.yaml           |   74 +-
- .../devicetree/bindings/mmc/spacemit,sdhci.yaml    |    9 +
- .../devicetree/bindings/mmc/usdhi6rol0.txt         |   39 -
- Documentation/driver-api/mmc/index.rst             |    1 +
- .../driver-api/mmc/sdio-function-drivers.rst       |  212 +++
- MAINTAINERS                                        |    9 +-
- drivers/memstick/core/ms_block.c                   |   10 +-
- drivers/memstick/core/mspro_block.c                |    2 +-
- drivers/memstick/host/Kconfig                      |   10 +
- drivers/memstick/host/Makefile                     |    1 +
- drivers/memstick/host/bcm577x5_ms.c                |  880 +++++++++
- drivers/memstick/host/bcm577x5_ms.h                |  157 ++
- drivers/memstick/host/tifm_ms.c                    |    4 +-
- drivers/misc/cardreader/rtsx_pcr.c                 |    8 +-
- drivers/mmc/core/block.c                           |   55 +-
- drivers/mmc/core/core.c                            |   10 +
- drivers/mmc/core/core.h                            |    1 +
- drivers/mmc/core/host.c                            |   20 +
- drivers/mmc/core/mmc.c                             |  111 +-
- drivers/mmc/core/mmc_ops.c                         |    7 +-
- drivers/mmc/core/mmc_test.c                        |    7 +-
- drivers/mmc/core/quirks.h                          |    2 +
- drivers/mmc/core/regulator.c                       |    8 +-
- drivers/mmc/core/sd.c                              |   25 +-
- drivers/mmc/core/sdio.c                            |   16 +-
- drivers/mmc/core/sdio_io.c                         |    7 +-
- drivers/mmc/host/Kconfig                           |    8 +-
- drivers/mmc/host/Makefile                          |    1 -
- drivers/mmc/host/alcor.c                           |    6 +-
- drivers/mmc/host/atmel-mci.c                       |   17 +-
- drivers/mmc/host/bcm2835.c                         |    3 +-
- drivers/mmc/host/cavium-octeon.c                   |   17 +-
- drivers/mmc/host/cavium-thunderx.c                 |   15 +-
- drivers/mmc/host/cqhci-core.c                      |   45 +
- drivers/mmc/host/cqhci.h                           |   13 +
- drivers/mmc/host/dw_mmc-hi3798mv200.c              |   16 +-
- drivers/mmc/host/dw_mmc.c                          |   23 +-
- drivers/mmc/host/jz4740_mmc.c                      |   14 +-
- drivers/mmc/host/meson-gx-mmc.c                    |    7 +
- drivers/mmc/host/mmci.c                            |   21 +-
- drivers/mmc/host/moxart-mmc.c                      |   33 +-
- drivers/mmc/host/mtk-sd.c                          |   69 +-
- drivers/mmc/host/mvsdio.c                          |    4 +-
- drivers/mmc/host/mxcmmc.c                          |   17 +-
- drivers/mmc/host/mxs-mmc.c                         |   19 +-
- drivers/mmc/host/omap.c                            |   15 +-
- drivers/mmc/host/omap_hsmmc.c                      |   19 +-
- drivers/mmc/host/owl-mmc.c                         |    7 +-
- drivers/mmc/host/pxamci.c                          |    7 +-
- drivers/mmc/host/renesas_sdhi.h                    |   10 +-
- drivers/mmc/host/renesas_sdhi_core.c               |  305 +++-
- drivers/mmc/host/renesas_sdhi_internal_dmac.c      |   64 +-
- drivers/mmc/host/renesas_sdhi_sys_dmac.c           |   16 +-
- drivers/mmc/host/rtsx_usb_sdmmc.c                  |    3 +-
- drivers/mmc/host/sdhci-acpi.c                      |    7 +-
- drivers/mmc/host/sdhci-brcmstb.c                   |    6 +-
- drivers/mmc/host/sdhci-cadence-core.c              |   33 +-
- drivers/mmc/host/sdhci-cadence-phy-v6.c            |   61 +-
- drivers/mmc/host/sdhci-msm.c                       |   10 +-
- drivers/mmc/host/sdhci-of-at91.c                   |   21 +-
- drivers/mmc/host/sdhci-of-dwcmshc.c                |  178 +-
- drivers/mmc/host/sdhci-of-k1.c                     |   29 +-
- drivers/mmc/host/sdhci-pci-core.c                  |    1 +
- drivers/mmc/host/sdhci-pci-gli.c                   |    7 +
- drivers/mmc/host/sdhci-pci.h                       |    1 +
- drivers/mmc/host/sdhci-pxav3.c                     |   38 +-
- drivers/mmc/host/sdhci-s3c.c                       |    6 +-
- drivers/mmc/host/sdhci.c                           |    3 +-
- drivers/mmc/host/sh_mmcif.c                        |   17 +-
- drivers/mmc/host/sunxi-mmc.c                       |  116 +-
- drivers/mmc/host/tifm_sd.c                         |   16 +-
- drivers/mmc/host/tmio_mmc.h                        |    7 +
- drivers/mmc/host/tmio_mmc_core.c                   |   20 +-
- drivers/mmc/host/uniphier-sd.c                     |    3 +-
- drivers/mmc/host/usdhi6rol0.c                      | 1905 --------------------
- drivers/mmc/host/wmt-sdmmc.c                       |    8 +-
- include/linux/memstick.h                           |    2 +
- include/linux/mmc/card.h                           |    2 +-
- include/linux/mmc/host.h                           |    1 +
- include/linux/platform_data/tmio.h                 |   12 +
- 84 files changed, 2738 insertions(+), 2394 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/mmc/usdhi6rol0.txt
- create mode 100644 Documentation/driver-api/mmc/sdio-function-drivers.rst
- create mode 100644 drivers/memstick/host/bcm577x5_ms.c
- create mode 100644 drivers/memstick/host/bcm577x5_ms.h
- delete mode 100644 drivers/mmc/host/usdhi6rol0.c
