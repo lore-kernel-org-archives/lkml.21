@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868199;
-	b=2unBjozyQJwOHIx36I5+0vvH1JMNTRy/LoTg2BknX4eEk7TKM7hOr5jF8Uh0tknb5BVj
-	 7Ts8WJyzjRxdXaXFLPeuftzXrtnhTj5lcvKOMnqWnAsMEPmSXrq+H5EIF1hd4flMZfv4q
-	 be8vtKcPue5v1TVOlALsiZkXjzj5SYU4g3qHTIVjpcpkNoVfnab+4KdKNBb9UO9psrzVI
-	 paKzWPzmzE3Jp8FTtpYwynqPllnw//cZb9mgdDB4Sm0XvcW0JiRPPPaZ7NVVkERWbi290
-	 N4rgs7ubMsTHr5m2JT0ngvBM9OQozwQ7qn5EXh+q0jYPoV16k/hBQRMySBKY8Wi+mwg==
+	t=1797868230;
+	b=NLdPnAr9Egnc6qVxjbdXLx5LqFQ/ep3LKKX0g9/kp2ajMnuzE/beS76JJIgJgA9tSr3P
+	 CnT82Y/LHr1e99dnKMuv+2lMlrVHB+A3d1KAvMHLOT75mPt9fINgkbk7Ole3SfqU/ZJKi
+	 nQEDgqzLJUMD/DHkxZcS0CRLlEX0sT7Qgsuksqak752IbJbFtAhx+X7CyApPyAqKHa3Ux
+	 KGwLNneAPuELypxm92Xru5vgx72ZcBEweNhxcRjrSDrP7MwDJRDOJqi+QBLT3vLIk5eaU
+	 0tYDDnPKRyumXTroWgDZ42F9DJiB9tNEYoRBr0ww3A11CT3k6+MEXerSkaBgLgEQNug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868199;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=7F8YWzjBVUBXsDvSPp5dOPYCpTMlNIWPygJhxYldKgs=;
-	b=YkmRE2PMbArDcDsi9Lor3vMcsSCP1PscTtM28vCy4Nuw/Xn9TFNWEv9s971lEwTYLhGK
-	 DRfPzjwEzcj9jiWwEuVhEYc5sJt8rAmRHpH/HOCL/sQ/w3G4Os8yzTd8NNFwgy0QqWu8w
-	 19/9gPq5vW+85KYrDunoaGOBHgPWRLTj03JRr3zEuCb2fd4Cw98S02RNSskduJlhYQcFT
-	 VwbEy3CExr8iJ8moAwBaKhQYrVBU3qd3cV77trR4POx5NYlKkLzMCe3ViSef2n89NyrFt
-	 HXqdEVFazxgwxMZnFJBG9xR65vfQJ08cAGX5G3nC3Nn3CrghE+3hj++MvKlh1ijF2zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868230;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
+	b=EDUm5LKF2GtalYHKj5OeDAWJOFe+c2Oi58Iifdj2JBDcjwJL8eTvGypRjcCKWup9hHl0
+	 PwQFeZ4ZaIfTbkNATnLwfT/uTVXfte1Sjw42sbqjQfVDL8gDv0vD+XzdXDLhS9dHx2893
+	 w8oZZ9LZLjNvigm+IIlLdZz+GanG6TlfZbdEpMzVuSnFEz6EqONCKimgxPt3M+L1jrdY3
+	 iX9OW9P26wV021HZXheGPnX4QQMEGJJDwWsJKzIrIiTIEmQNSpeBCbiS8eh51zN/bi8SN
+	 /Xssk/tNRsqbTLb69yRx+ERebQ3z00b179znp+tHXp381FQWB/rxZDQhxelHZXCD18w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1BRhUFEM;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ATxcLhNr;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A965606A684;
-	Mon, 21 Dec 2026 15:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A965606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2955606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2955606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1BRhUFEM
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=7F8YWzjBVUBXsDvSPp5dOPYCpTMlNIWPygJhxYldKgs=;
-	b=1BRhUFEMCTdk5mPpvNFs2HhjqElGqqipCniK02ZsCET48lI3vnD/05YuhyL4pZ124VH9AYfx7
-	G1b5t91PWZOtuQOJFEdbeqO1T3oDMg9HaDOqQIKUbQN2nnkaVqmgZ+8IHkbZLgSCoP5orgOC7vM
-	6VyaKE+nW5RXD/MrH32DgQQ=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jtN2N4c7rzLlTK;
-	Mon, 21 Dec 2026 23:48:12 +0800 (CST)
-Received: from dggpemr500007.china.huawei.com (unknown [7.185.36.121])
-	by mail.maildlp.com (Postfix) with ESMTPS id C103C4056C;
-	Mon, 21 Dec 2026 23:49:54 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr500007.china.huawei.com (7.185.36.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 21 Dec 2026 23:49:54 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 21 Dec 2026 23:49:52 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
-	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
-	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
-	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
- Fedorenko" <vadim.fedorenko@linux.dev>
-CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
-	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v01 2/3] hinic3: Protect vport up/down with port_state_mutex
-Date: Mon, 21 Dec 2026 23:49:40 +0800
-Message-ID: <d96c409a48681847e27e75f344652efae267a1bf.1797868220.git.gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <cover.1797868220.git.gongfan1@huawei.com>
-References: <cover.1797868220.git.gongfan1@huawei.com>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ATxcLhNr
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ece5e9717so3179451cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:50:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797868229; x=1798473029; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
+        b=ATxcLhNrrWjHlK3m+SJFp/VA416qFHSL9LBl7fokHS6e3sX0BVeRQ4+BYPCSMckbhr
+         3FeRGy/LVktD9uZszZJ+n9f+22IC7Kd7oViAVdRL/s7h7xJGBvteVp1OVwl03QiVzmwh
+         b2w6jvMxPZF4hUTjH/S8DR8AiMR6Gv8DFVRT+NmzmqUkgC5GnogoDsHmq1zZSYTfLnOp
+         pGiNYwWLUtaQnRr/BTRma8U+QfEkXQBuKlbx2HzRrpx00Qwi+bVPwNzip0JZ2OLVLzks
+         7Q3X8wnxGYrUiXCSI3vWcIyVM3nWPD33GEvsnMXv2ASD49JM7+AHqYqCJ7W2caTdl8sh
+         2mIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868229; x=1798473029;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Fl6edl/uxLL/9RgZjv60W+zI0nJwrZtEpyuz+vgVpu0=;
+        b=ga4HPR+nbL6t6lqLmldT9L/Kqg6qpDdO832cwIx4vkUxYIqUZotQ354cb88tisWGGt
+         UYYfkk7WyV6pU7GK4IqJZFnjBNMcGvTXme0dre3PElYxTz0nHmsONbzcmK35saJTadTH
+         Z+i5Ujy/XV6UCwSItVqMcfKVBzS1WrC7UAUs40f1m8VyW5nLByCDFPTVNwu2ymQbiZA4
+         TfMYhFMzQi0BxDJaJFiYzzxoWDzdco9gBnJQrAZKa+XcLUh35gNo38htswNbP5l1oLjb
+         ex19Hd7dJGWGLkppTOrNp16Ejha9ljviDekV79ghq5jc5jVRNRe9tBgZTVIklaoHj6a1
+         Vgow==
+X-Forwarded-Encrypted: i=1; AL+hErH2L8eaqHyYlTP3QfAAUvJarGTZnnQM7wWMfXna6Ies0FGC1qeEWY1ZLuQ+tfPjQYEs7kP8tw+XXocdgS0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG98qTJ89XypT0c9x9i+5IgA0E1285DMp9SrGK5dLySHFp6uefF
+	xBEq7+G0vFsU1Tkz2g+Wv2Dii0V4854SDPAEz9Q5v5i3jZa55JBm36gz8R0b+n3Amdo=
+X-Gm-Gg: AZFdTZfCFNm9IQFb8bj7HCdGG3fRVg+7y2mSK0aWrVOr/PZr0RW0Yq8xEjC1fnGMS/u
+	d1pvlSqYzMxXy1dEPNX9Te/3JhbNgZ/MmKNp0snRO6Bg0m41KtT8KhyngEnbS2nn98j5kMvq2HP
+	L1HKkBoBLZLl1wZ1NrrX00GivxEiU3Vgk54k/jCdgzv3gKvcTnl/oWwWC4fSyrKk5J5M0OZKasJ
+	mNHHfFjBQ3DP50A4DiZc75mXr26Xfpx7oFAqqW4mEYgewamzGIOxlArCLI/Kyn8nyooMZxq+XF7
+	6uOM/MORN8rLXRyXoYLZaw2a7sM7pa4/2IOhYuTlRVilA6VXekqszv6pznssIi1D6AeBvP7Piou
+	nQvBwg6kvwTosD9M8T4YHsmXwkR9ICP8cq8HOkGSnJBfh157n9mjt33zNTgDK0ao5qs4qhss5r5
+	dFV8E+Ut1/ox1+8vYTCv7KwxQM9Gljuc/1Iai7QUnqDT9q+16B9HDrHAnqVXaqmYvYlnIWMmSkq
+	2LtZHhRbesiQjWSrzJ9ddyI8teZXPSRjFQpYvUive6kHkG0bqOgS2y6++7WTQieeWkbShqS3emD
+	Cun5hGXV9KHicszO8+Ky6CT6UocsYBw1YLT6wNXaVDM+mhSA67Vco/18tBYCJqgCI1nZ61zG28+
+	sa5+BHeUQTqj1rDIX04T7PSuzdW4kRdE=
+X-Received: by 2002:ac8:5dce:0:b0:560:25c4:4b33 with SMTP id d75a77b69052e-5608c93c112mr7561631cf.8.1797868228765;
+        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm14887426d6.26.2026.12.21.07.50.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:50:28 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xffed-00000000hN1-2nAe;
+	Mon, 21 Dec 2026 11:50:27 -0400
+Date: Mon, 21 Dec 2026 11:50:27 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Mostafa Saleh <smostafa@google.com>
+Cc: Pranjal Shrivastava <praan@google.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Daniel Mentz <danielmentz@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Logan Odell <loganodell@google.com>, iommu@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/5] iommupt: Introduce IO page table shrinker
+Message-ID: <20261221155027.GC134039@ziepe.ca>
+References: <20261001230219.818128-1-praan@google.com>
+ <20261002150844.GC3481470@ziepe.ca>
+ <asMuigioXmHZmjO2@google.com>
+ <avG97sxE2NFZFtvE@google.com>
+ <20261109145250.GO663069@ziepe.ca>
+ <aw2Xw-YHULUaP3Iy@google.com>
+ <20261209144939.GD1074888@ziepe.ca>
+ <ayLrAJhj2ox9qvj3@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +113,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayLrAJhj2ox9qvj3@google.com>
 
-hinic3_vport_up() and hinic3_vport_down() program the port enable state
-through hinic3_maybe_set_port_state(), which takes port_state_mutex
-internally.  Keeping the lock inside the helper means a path that
-already serializes port state changes cannot reuse the helpers.
+On Wed, Dec 16, 2026 at 07:48:16PM +0000, Mostafa Saleh wrote:
+> On Wed, Dec 09, 2026 at 10:49:39AM -0400, Jason Gunthorpe wrote:
+> > On Mon, Nov 30, 2026 at 03:35:31PM +0000, Pranjal Shrivastava wrote:
+> > > On Mon, Nov 09, 2026 at 10:52:50AM -0400, Jason Gunthorpe wrote:
+> > > > On Mon, Nov 09, 2026 at 12:34:54PM +0000, Mostafa Saleh wrote:
+> > > > 
+> > > > > I believe there is a value in supporting other users beyond IOMMUFD/VFIO
+> > > > > (eg. DMA domains) or even outside of iommupt, I haven't investigated this,
+> > > > > but it's worth looking into either integrating the "iommupt clean(gap)"
+> > > > > idea in the IOVA allocator or more generally rely on refcounting +
+> > > > > shrinker (or other method).
+> > > > 
+> > > > The main point is to avoid the refcounting because that is going to be a
+> > > > perf negative for everyone..
+> > > > 
+> > > 
+> > > IIUC, we are also wanting to avoid refcounting for observability, right?
+> > 
+> > Yes, I think we can lock and count just fine for that purpose. A new
+> > iommufd ioctl to query what is under an IOVA range would be
+> > appropriate.
+> > 
+> > We don't need to maintain live counters, IMHO.
+> > 
+> 
+> I have been thinking about the way forward for the reclaim part for the
+> DMA(or IOMMU) API case as it is important for mobile, and locking +
+> IOCTLs wouldn't be re-used easily in that case.
+> 
+> So the path forward can be either:
+> 1) Add a generic iommu_clean() helper, that can be called from the
+>    IOVA allocator (while trying to avoid the fast path free_iova_fast()) or
+>    unmanaged domains can do it themselves handling the locking.
 
-Drop the inner lock and rename the helper to hinic3_set_port_state() to
-reflect that it no longer takes the mutex.  Take port_state_mutex in the
-callers instead: around the vport up sequence in hinic3_open() and
-around the teardown in hinic3_close(), so port state changes stay
-serialized and the helpers can be reused by a caller that already holds
-the lock.  The open and close paths are not changed otherwise.
+This is what I was thinking, dma-iommu.c can lock its tree and clean
+it the same way as iommufd can, it just keeps the locking of the
+table in the caller which follows the general design of the
+iommu_domain ops.
 
-Co-developed-by: Wu Di <wudi234@huawei.com>
-Signed-off-by: Wu Di <wudi234@huawei.com>
-Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
-Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
-Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Fan Gong <gongfan1@huawei.com>
----
- .../ethernet/huawei/hinic3/hinic3_netdev_ops.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+If the clean op is callable in an atomic context it should be pretty
+easy to implement, though you need an algorithm to locate the gaps.
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-index aacfb36790e3..2e1bc7d804a3 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-@@ -342,16 +342,12 @@ static void hinic3_close_channel(struct net_device *netdev)
- 	hinic3_free_qp_ctxts(nic_dev);
- }
- 
--static int hinic3_maybe_set_port_state(struct net_device *netdev, bool enable)
-+/* Callers must hold port_state_mutex. */
-+static int hinic3_set_port_state(struct net_device *netdev, bool enable)
- {
- 	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
--	int err;
- 
--	mutex_lock(&nic_dev->port_state_mutex);
--	err = hinic3_set_port_enable(nic_dev->hwdev, enable);
--	mutex_unlock(&nic_dev->port_state_mutex);
--
--	return err;
-+	return hinic3_set_port_enable(nic_dev->hwdev, enable);
- }
- 
- static void hinic3_print_link_message(struct net_device *netdev,
-@@ -381,7 +377,7 @@ static int hinic3_vport_up(struct net_device *netdev)
- 		goto err_flush_qps_res;
- 	}
- 
--	err = hinic3_maybe_set_port_state(netdev, true);
-+	err = hinic3_set_port_state(netdev, true);
- 	if (err) {
- 		netdev_err(netdev, "Failed to enable port\n");
- 		goto err_disable_vport;
-@@ -422,7 +418,7 @@ static void hinic3_vport_down(struct net_device *netdev)
- 	netif_tx_disable(netdev);
- 
- 	if (nic_dev->hwdev->chip_present_flag) {
--		hinic3_maybe_set_port_state(netdev, false);
-+		hinic3_set_port_state(netdev, false);
- 
- 		glb_func_id = hinic3_global_func_id(nic_dev->hwdev);
- 		hinic3_set_vport_enable(nic_dev->hwdev, glb_func_id, false);
-@@ -468,7 +464,9 @@ static int hinic3_open(struct net_device *netdev)
- 	if (err)
- 		goto err_uninit_qps;
- 
-+	mutex_lock(&nic_dev->port_state_mutex);
- 	err = hinic3_vport_up(netdev);
-+	mutex_unlock(&nic_dev->port_state_mutex);
- 	if (err)
- 		goto err_close_channel;
- 
-@@ -499,12 +497,14 @@ static int hinic3_close(struct net_device *netdev)
- 		return 0;
- 	}
- 
-+	mutex_lock(&nic_dev->port_state_mutex);
- 	hinic3_vport_down(netdev);
- 	hinic3_close_channel(netdev);
- 	hinic3_uninit_qps(nic_dev, &qp_params);
- 	hinic3_free_channel_resources(netdev, &qp_params, &nic_dev->q_params);
- 	hinic3_destroy_num_qps(netdev);
- 	hinic3_free_nicio_res(nic_dev);
-+	mutex_unlock(&nic_dev->port_state_mutex);
- 
- 	return 0;
- }
--- 
-2.43.0
+> And do we want to tie those together in one series or split them to
+> not block the IOMMUFD work, (maybe we need to make one depend on the
+> other)?
 
+I would not try to do dma-iommu.c at the same time. Introduce things
+in a way you can do it later
+
+Jason
