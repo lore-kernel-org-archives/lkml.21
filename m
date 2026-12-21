@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874412;
-	b=gOjoUQeAxxnIAoEvf00asDEYwBSeiw21am4HVn9PZpUnGEc0MnEknQHEQHrVXMpAVVjw
-	 hWioyQxARjAff9+cUjpaVoO8WQN+b4BMni9Sl2R4J9N7qPvPNbNMCRWPy2T3QGoXdvzGk
-	 pIublE1LdyHo05WYWDLSDSChP3q0dMBBmUyHSZi2xhagXDRkeKs+VhWT1JsCbwn7X5Whk
-	 hb2lycbadu6saIUUSUXiQFF+xOmHb1mU8tH2y5OHCcv79xzt905aYg2VV5tG4NpieeiT0
-	 yccSkK5fOcspl+qIkLoBeQD1gtCqqj8jq3djgFu9gDGBz9CLBF4oDgHlxQ6oQhEnrjw==
+	t=1797874408;
+	b=Atnyg34ASwtnyWGuoItqZkb3e0h16q0432uzmb9MeihoadtdXF6+HYyLuTO/mDqdlzg8
+	 qZwAFaw8xd5uncFT2dtaLKTAaw5buDnicNDIx4YSPwttWxh9A3hxJ+HMhO0WXDnZtTue/
+	 fgDVMN2o8TubddTyyqugqO782nJOIlaLhTUPQVG43qvug527VrLH9PAyzc3zpH75W4xpL
+	 XqE0CFIiSHqtSdj+IjTIPOQEaJJdcaGipWM1jDM2JsoEzNKWw4GfRTCf5/UzTqtDY+baA
+	 x3+WdR3edxcZioNZAUEx1b8a1C85IarPjp1nL3dqRoXgr/SPN0suG0WvNNoTWJZ6Y8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TMbi3CE0L/lchZYGlcmVprsuR3KcRfmJXqbrhJRuAGA=;
-	b=DanL9qFmVjFTQSclEs0+rFIeCx68ZpydE/K/q5Y015bfmjaIT/Mi/ty3ljhp+AD5l0c2
-	 BOETu0cAZhYG7XBei3VF6sBYB9vUjcmcqAaukMQZOILrbLyWrvxwyxmU8QeyGr00GnHgY
-	 Fjyvj0Id19DUX9vo8BnFD7GQlbJCqaPY8g1RNwy1wsCRhHVZicX+OE1QgZjkZBKvvwSoq
-	 Wim0LIQw2rK6SraOJ2zTGtVLuWbYKn53mc29YpkKInNUwW8j0e6D0TUNgePEHfJI9CqHv
-	 hVTADUW7CKN+sjDiJCGgSZt59SNchKq94qlaRJhGqdXP9kZcpLxhNzzISrx4tZuY2pw==
+	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
+	b=sZtgkd2i9hh1mbeO9y2Y9zCPrbqOXQfZ/begILAhjpB0tAL35o96POnevjj39nem1jpM
+	 V0ayH4yPkpm/iFFt7NHydRLswDXrEWKx/ZpmaD2b322YfPeY9Uf7nCewk8LDzJGKWEOKy
+	 A/WCGVA2n3M+r+3kul5UxVxOYejJjlEqcPMXhf/AbzXADsWdLlDF8UeGBSUpIUWhn4GBy
+	 XOF+puvVKbkqvKsF68fMe4G9voP6wfzRfcObHD0g5a/50FIUILAiNwTBR147Phj34lO26
+	 AM2s9iZoxVG1HuD15FUtGhGnoP7gkyVKvP3fS8xzHF3qZbgtSCExXr7Y+4RWWtwDfkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2gGkq5y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/3RHuQU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A5361142F4;
-	Mon, 21 Dec 2026 17:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEA260A5BE0;
+	Mon, 21 Dec 2026 17:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2gGkq5y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B211F000DD;
-	Mon, 21 Dec 2026 17:33:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/3RHuQU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE0D1F000D9;
+	Mon, 21 Dec 2026 17:33:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874412;
-	bh=TMbi3CE0L/lchZYGlcmVprsuR3KcRfmJXqbrhJRuAGA=;
+	s=k20260515; t=1797874407;
+	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2gGkq5yhN2Dy51mAHzf7Mx09abzRmwL9ooaivzn2Iw7sdZvF27EzEbh8kun5XUc3
-	 lNNGV6hCNzsN3xRnGU2ldxar1XyJsY2HfV06YDifiZlmFJ8L0uk7NtRlp7WuxMAuTb
-	 8dnZApJqAho7HU0iWaF9KffXSfFuarO5ZC8IzMW7gBNFpsLeipnWMWNh7UwK6sx6mX
-	 CPFRY6F50voHKGasG7m3Qx3AsydBKlHI+LzKYRYzPNblauVmJoLHJM2P4jvMH5EusV
-	 VRNiROWDMJ51yx9eMw7ilGAz41dQGRFqb2kb4EP62smYP5y6luqRMVB52or2eMH4d+
-	 hgYYHpymZqUVg==
+	b=L/3RHuQUj/MalAOUL3LdwqSlIAU+hoFgpadHeU6ygGuzw1g9yKjc2PLfyEg9ogE9f
+	 g3CB3OF6SbMB+Q79Ywqfnjaxsn7kYEMzfZun8yX7C6OLMcv13x61dhnClwSxwzkznk
+	 75Mc62PGZdS7SFPbzcFWtrz4pKut5Y+B+im9yoUh9AocWsi6QN2LTCu8bLrO9HSTuP
+	 ePX3WVf6K/oXLPm9MNY8QR1TWRDXYGndF2MI9EnbXZP/nHBzJb9p5sRuUhTih8m0xZ
+	 ZTbsyFJaW+Bz7JgyDTJsSR1WOeeET8kWvcHNAWJM0XbO+ntAGvXPd3y+8Z3wgyEs5x
+	 B1VP1R1cLOn8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lijo Lazar <lijo.lazar@amd.com>,
-	Asad Kamal <asad.kamal@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Li Youhong <liyouhong@kylinos.cn>,
+	Frank Li <Frank.Li@nxp.com>,
+	Martin Kaiser <martin@kaiser.cx>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	evan.quan@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	olivia@selenic.com,
+	shawnguo@kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/pm: Fix metrics formatting in SMUv15.0.8
-Date: Mon, 21 Dec 2026 11:59:22 -0500
-Message-ID: <20261221171316.1184659-647-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] hwrng: imx-rngc - check clk_prepare_enable() return value
+Date: Mon, 21 Dec 2026 11:59:19 -0500
+Message-ID: <20261221171316.1184659-644-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,240 +74,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lijo Lazar <lijo.lazar@amd.com>
+From: Li Youhong <liyouhong@kylinos.cn>
 
-[ Upstream commit b7d7649f7d99a0c3a938e960c6c38b54efa02a99 ]
+[ Upstream commit 8ba2b068e1b3607289ba5778e4c27c167fdbfee6 ]
 
-Use the right formatting for some fields which are encoded in Q10
-format.
+The driver ignored clk_prepare_enable() failures during probe and
+resume.  If enabling the RNG clock fails, subsequent register accesses
+or resume after system sleep may not work while the driver still reports
+success.
 
-Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
-Reviewed-by: Asad Kamal <asad.kamal@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Martin Kaiser <martin@kaiser.cx>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.y (v7.3.6). The fix is three lines, applies
-cleanly, and corrects two monitoring values that the local tree reports
-to userspace 1024 times too large.
+**Backport `8ba2b068e1b36` to the checked-out v7.3.6 tree.** Its probe
+and resume paths both discard clock errors. With an injected clock
+failure, I verified that the local probe reached its first register read
+and resume returned success. With the patch, probe stopped before that
+read and both callbacks returned the original error. The patch applies
+cleanly and the patched driver builds for ARM i.MX.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `drm/amd/pm` (SMU 15.0.8 power management), verb
-  "Fix". It claims to scale firmware metric fields that come in Q10
-  fixed point.
-- **1.2 Tags:** Author Lijo Lazar (AMD, a main SMU/PM developer).
-  Reviewed-by Asad Kamal (AMD). Signed-off-by Alex Deucher (amdgpu
-  maintainer). There is no Fixes:, Reported-by:, Tested-by:, Link: or
-  Cc: stable.
-- **1.3 Body:** "Use the right formatting for some fields which are
-  encoded in Q10 format." Firmware sends these fields as value×1024, and
-  the driver passed them through without converting. Userspace therefore
-  sees inflated numbers. No crash, trace or version is mentioned.
-- **1.4 Hidden fix?** No. It is plainly a bug fix for wrong data
-  reported to userspace.
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `hwrng: imx-rngc`. **Action** `check`. The stated
+intent is to handle the result of `clk_prepare_enable()` during probe
+and resume. |
+| 1.2 | `Signed-off-by: Li Youhong <liyouhong@kylinos.cn>` · `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Martin Kaiser
+<martin@kaiser.cx>` · `Signed-off-by: Herbert Xu
+<herbert@gondor.apana.org.au>`. These are all four trailers. |
+| 1.3 | The author describes register access after a failed clock enable
+and a resume callback that can report success despite that failure. The
+message gives no affected version, hardware incident, reproducer, or
+crash trace. |
+| 1.4 | This is an explicit error-handling fix. The unchecked return
+determines whether the driver may proceed to hardware access. |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff and correctness
 
-- **2.1 Scope:** one file, `smu_v15_0_8_ppt.c`, +3/−2, all in
-  `smu_v15_0_8_get_gpu_metrics()`. It is a surgical single-function fix.
-- **2.2 Hunks:**
-  - **Hunk 1:** `energy_accumulator = metrics->SocketEnergyAcc` becomes
-    `SMUQ10_ROUND(metrics->SocketEnergyAcc)`. Before, the raw Q10 value
-    went out, 1024× too big for the documented 15.259 µJ unit. After, it
-    is in the correct unit.
-  - **Hunk 2:** `xgmi_link_speed = metrics->XgmiBitrate` becomes
-    `SMUQ10_ROUND(metrics->XgmiBitrate)`. Before, the raw Q10 value was
-    stored in a U16 field (`smu_v15_0_8_ppt.h:120`), so it was 1024× too
-    large, and any bitrate ≥ 64 wraps the U16. After, the speed is
-    correct.
-- **2.3 Category:** logic/unit error in data reported to userspace.
-- **2.4 Quality:** obviously correct in context. Every other runtime
-  metrics field in the same function already goes through
-  `SMUQ10_ROUND`: temperatures, power, activity, clocks, xgmi read/write
-  accumulators, gfx busy. `SMUQ10_ROUND` is a shift-and-round macro
-  (`smu_v15_0_8_ppt.c:55-57`), so it is safe on the u64
-  `SocketEnergyAcc`. Regression risk is close to zero: only the scale of
-  two exported numbers changes.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/char/hw_random/imx-rngc.c`, with **4
+insertions and 4 deletions** across `imx_rngc_probe()` and
+`imx_rngc_resume()`. |
+| 2.2 | **Probe:** the local driver calls `readl(RNGC_VER_ID)`
+immediately after attempting clock enable. The patch first checks `ret`
+and returns it through `dev_err_probe()` on failure. **Resume:** the
+local callback discards the result and returns zero. The patch returns
+the clock helper’s result directly. |
+| 2.3 | The bug is lost error propagation. At probe it permits MMIO
+after a prerequisite failed. At runtime resume, returning zero tells the
+PM core to mark the device active. A callback error instead takes the
+`RPM_SUSPENDED` branch. |
+| 2.4 | The early return has the correct cleanup semantics.
+`clk_prepare_enable()` returns immediately on prepare failure and calls
+`clk_unprepare()` if enable fails after preparation. An additional
+driver-side disable on this branch would be incorrect. The successful
+path retains its original operations. [Clock helper](/home/sasha/linux-
+cve/include/linux/clk.h:1188) · [Runtime PM status
+handling](/home/sasha/linux-cve/drivers/base/power/runtime.c:940) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** both lines come from 0a66ca3b351f1 ("drm/amd/pm: add
-  get_gpu_metrics support for 15.0.8", Yang Wang), which `git describe
-  --contains` places at `amd-drm-next-7.1-2026-03-25`. The bug has
-  existed since the function was first written.
-- **3.2 Fixes: tag:** none, so there was nothing to follow.
-- **3.3 File history:** in this tree, 4ecf76a3fecf5 ("Align PPTable fill
-  with non-Q10 static metrics") shows firmware moved *static* metrics to
-  raw values. Runtime metrics stayed Q10, which matches this fix.
-  Upstream from v7.3 to origin/master, the only later commits to the
-  file are a PMFW header update, NPM metrics, node unload and a
-  kmalloc_obj refresh. None of them touch these lines or depend on this
-  fix. The fix is standalone.
-- **3.4 Author:** Lijo Lazar is a core AMD PM developer with many
-  commits in `swsmu/`.
-- **3.5 Dependencies:** none. It uses only the existing `SMUQ10_ROUND`
-  and existing fields.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and release-tag ancestry give two origins. The original
+driver, `1d5449445bd0af`, first released in **v4.14**, checked probe but
+ignored resume errors. `7a96a64e8689f`, first released in **v6.15**,
+introduced the current unchecked probe call when it replaced managed
+clock enablement to support runtime PM. Both commits are ancestors of
+local `HEAD`. |
+| 3.2 | There is no `Fixes:` trailer to follow. The origins above were
+established from the actual driver revisions. |
+| 3.3 | `6a2bc448423ce` previously used `devm_clk_get_enabled()` with an
+error check. The later `188bb9ad86c3b` fixes clock cleanup when hwrng
+registration fails, downstream of the first register read. It leaves
+both candidate sites exposed. |
+| 3.4 | The path-limited author search found this candidate as Li
+Youhong’s only matching hwrng commit on `origin/master`, and none on
+local `HEAD`. Herbert Xu is a listed hwrng maintainer. Reviewer Martin
+Kaiser authored both the original driver and its runtime-PM conversion.
+|
+| 3.5 | The candidate references no prerequisite. The existing driver
+already has the `ret` variable, clock helper, `dev_err_probe()`, and
+both PM callbacks. It applies standalone. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1** `b4 dig` found a single v1 posting:
-  https://patch.msgid.link/20260924051736.2567772-1-lijo.lazar@amd.com.
-  The saved thread holds one message with no replies, no NAK and no
-  stable discussion. The committed version is the posted v1.
-- **4.2** The Reviewed-by from Asad Kamal is carried in the posted
-  patch. It went through Alex Deucher's amdgpu tree.
-- **4.3** No bug report or Link: to follow.
-- **4.4** It is a standalone patch, not part of a series.
-- **4.5** A lore search (`lei`) by exact subject found only the drm
-  7.4-rc1 pull mails, so no stable-specific discussion.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by exact patch ID. `-a` found
+one revision, **v1**, dated August 28, 2026. The four-message thread
+contains the submission, reviews from Frank Li and Martin Kaiser, and
+Herbert Xu’s application reply. It contains no objection, requested
+revision, hardware test result, or stable nomination. [Original review t
+hread](https://lore.kernel.org/all/20260828025423.2149304-1-
+dayou5941@163.com/) |
+| 4.2 | `b4 dig -w` and the original headers confirm that both listed
+hwrng maintainers, Olivia Mackall and Herbert Xu, were addressed. The
+`linux-crypto` and `imx` lists were copied. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:11496) |
+| 4.3 | There is no `Reported-by:` or `Link:` trailer. A lore search for
+the clock-failure wording returned the patch thread. An independent
+hardware report and affected-user count remain unverified. |
+| 4.4 | The author/subject search also returned only that thread. The
+submission is a single patch, with no companion patch identified. |
+| 4.5 | The exact stable-list subject search returned no match. A
+broader driver-and-clock search found postings of the separate
+registration-failure fix. I found no stable-specific objection or
+nomination for this change. [Related registration-failure posting](https
+://lore.kernel.org/stable/20260912065647.631256770@linuxfoundation.org/)
+|
 
-## Phase 5: Code semantics
+### Phase 5 — Call paths and reachability
 
-- **5.1** Only `smu_v15_0_8_get_gpu_metrics()` is modified.
-- **5.2 Callers:** `.get_gpu_metrics` (`smu_v15_0_8_ppt.c:2366`) →
-  `smu_sys_get_gpu_metrics()` (`amdgpu_smu.c:3788`) →
-  `amdgpu_dpm_get_gpu_metrics()` → `amdgpu_get_gpu_metrics()`
-  (`amdgpu_pm.c:1777`). That is the `gpu_metrics` sysfs attribute,
-  `ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF`.
-- **5.3 Callees:** pure field assignments plus the macro.
-- **5.4 Reachability:** any read of
-  `/sys/class/drm/cardN/device/gpu_metrics` on SMU 15.0.8 hardware.
-  Monitoring tools such as amd-smi poll this file routinely.
-- **5.5 Similar code:** SMU 13.0.12 has the same raw assignments
-  (`smu_v13_0_12_ppt.c:898,1008`). That is a different firmware
-  interface, and the commit does not touch it.
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are `imx_rngc_probe()` and
+`imx_rngc_resume()`. |
+| 5.2 | `module_platform_driver_probe()` supplies the probe callback to
+the platform bus for synchronous binding. Resume is registered as the
+runtime-PM callback. System sleep uses `pm_runtime_force_resume()`,
+which invokes the runtime callback when the device requires resumption.
+Neither modified function is the IRQ handler. [Driver
+registration](/home/sasha/linux-cve/drivers/char/hw_random/imx-
+rngc.c:346) · [System resume](/home/sasha/linux-
+cve/drivers/base/power/runtime.c:2076) |
+| 5.3 | Probe obtains the mapping, clock handle and IRQ before enabling
+the clock. The next hardware operation is the version-register read.
+Resume retrieves driver data and enables the clock. `dev_err_probe()`
+returns the errno supplied by the caller. [Probe](/home/sasha/linux-
+cve/drivers/char/hw_random/imx-rngc.c:245) · [Error
+helper](/home/sasha/linux-cve/drivers/base/core.c:5151) |
+| 5.4 | A permitted `/dev/hwrng` read can reach `rng_dev_read()` →
+`rng_get_data()` → `imx_rngc_read()` when this RNG is selected and more
+data is needed. The driver calls `pm_runtime_resume_and_get()` before
+reading status or FIFO registers and exits on error. The hwrng fill
+thread also uses `rng_get_data()`. Propagating the resume error makes
+the driver’s existing guard effective. [Character-device
+read](/home/sasha/linux-cve/drivers/char/hw_random/core.c:238) · [Driver
+read](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:124) |
+| 5.5 | The local StarFive hwrng driver checks clock errors in both
+probe and resume. Commit `c88fe2dd8c288` provides a direct sibling
+example of the same correction. |
 
-## Phase 6: Local tree
+### Phase 6 — Local applicability
 
-- **6.1** The tree is v7.3.6 (`git describe`, Makefile). The buggy lines
-  are present at `smu_v15_0_8_ppt.c:1759` and `:1837`. SMU 15.0.8 is
-  wired up in `amdgpu_smu.c:838` and `amdgpu_discovery.c`, so the
-  hardware is supported in this tree. The fix is not in HEAD and is
-  first in v7.4-rc1, so no newer tree is missing it.
-- **6.2** `git apply --check` passes cleanly, with an offset of −14
-  lines on both hunks.
-- **6.3** No other fix for these two fields exists in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+unchecked calls are present. [Probe call](/home/sasha/linux-
+cve/drivers/char/hw_random/imx-rngc.c:269) · [Resume
+call](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:341) |
+| 6.2 | The entire local driver blob, `7693328f10564`, matches the
+candidate’s preimage. `git apply --check --index` passed. **No backport
+adjustment is needed.** |
+| 6.3 | File history and a clock-specific history search found the
+registration-failure cleanup. Direct inspection confirms that it handles
+a different failure and leaves both unchecked returns in place. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1** amdgpu power management for one datacenter-class GPU family
-  (SMU 15.0.8). This is peripheral and driver-specific.
-- **7.2** Very active: the file has dozens of commits since 7.1.
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, platform-specific.** The change is confined to the
+Freescale i.MX RNGB/RNGC driver under `CONFIG_HW_RANDOM_IMX_RNGC`.
+[Kconfig](/home/sasha/linux-cve/drivers/char/hw_random/Kconfig:270) |
+| 7.2 | The latest 20 local hwrng commits show ongoing maintenance,
+including clock-error, resume, and runtime-PM fixes. The i.MX file
+history identifies the specific changes responsible here. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Affected users:** owners of SMU 15.0.8 GPUs running 7.3.y.
-- **8.2 Trigger:** every read of `gpu_metrics`, every time. Reading that
-  attribute needs no special privilege beyond the sysfs file
-  permissions.
-- **8.3 Severity:** MEDIUM. Energy and power accounting is 1024× wrong,
-  and the XGMI link speed is wrong or truncated in the U16 field. There
-  is no crash or corruption, but data that fleet monitoring and power
-  capping tooling depend on is wrong.
-- **8.4 Benefit vs risk:** the benefit is correct telemetry on supported
-  hardware. The risk is very low: three lines in one reporting function,
-  no locking or memory changes.
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is limited to systems using this driver. The i.MX25
+device tree supplies the `rngb_ipg` gate. The matching i.MX6SL, i.MX6SLL
+and i.MX6ULL nodes specify dummy clocks, which limits the practical
+exposure suggested by counting compatible devices alone. [i.MX25 clock
+provider](/home/sasha/linux-cve/drivers/clk/imx/clk-imx25.c:190) ·
+[Example i.MX6ULL node](/home/sasha/linux-
+cve/arch/arm/boot/dts/nxp/imx/imx6ull.dtsi:73) |
+| 8.2 | The trigger is a clock-prepare or clock-enable error during
+binding or a required resume. A user with read access can exercise the
+runtime path. I found no evidence that an unprivileged reader can cause
+the underlying clock failure. Its field frequency is unknown. |
+| 8.3 | **Medium severity, device-level correctness.** The verified
+failures are an attempted register read after a clock error and a false
+successful resume that permits further RNG accesses. A board-level hang,
+data corruption, or security impact was not demonstrated. |
+| 8.4 | **Moderate benefit, low regression risk.** Affected systems gain
+accurate PM status and avoid MMIO on a known clock failure. The change
+is confined to two error paths, preserves success behavior in the
+control-flow test, and requires no new interface or locking. |
 
-## Phase 9: Synthesis
+### Phase 9 — Stable decision
 
-**For:**
-- It is a real, always-on, user-visible bug that exists in this tree.
-- The fix is 3 lines, matches every sibling field in the same function,
-  was reviewed by AMD, and applies cleanly with no dependencies.
+**9.1 Record:** Evidence for backporting includes both defects in the
+exact local source, the PM core’s reliance on the callback result,
+direct failure-path tests, a successful ARM object build, two reviews,
+and a clean apply. The limiting evidence is the narrow hardware scope
+and lack of a verified field incident. Actual board behavior and failure
+frequency remain unresolved.
 
-**Against:**
-- It is not a crash or security issue.
-- The hardware population is narrow.
-- That the two fields are Q10 rests on the author's word about the
-  firmware interface. The header has no unit annotation.
+**9.2 Record:** I applied the requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7).
 
-**Stable rules:**
-1. Obviously correct and tested: PASS. It is consistent with all
-   neighbouring Q10 conversions and was in mainline from v7.4-rc1
-   through rc4.
-2. Fixes a real bug: PASS. Wrong energy and link speed are reported to
-   userspace.
-3. Important issue: PASS, at medium severity. It fixes wrong telemetry
-   (energy 1024× too high), not a crash.
-4. Small and contained: PASS (+3/−2, one function).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean apply, offset only).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Clock unwind verified in source.
+Injected prepare and enable errors behaved correctly. Patched ARM object
+compiled. |
+| Fixes a real user-relevant bug | PASS | The local callbacks
+demonstrably lose errors on paths used to initialize and read the RNG. |
+| Important issue | PASS | Accessing peripheral registers after a
+required clock operation failed, and marking the device active after
+failed resume, are functional hardware errors. Severity is medium. |
+| Small and contained | PASS | One driver, two functions, +4/−4. |
+| No new features or APIs | PASS | Uses existing error and clock
+interfaces. |
+| Applies to the local tree | PASS | Exact preimage match and successful
+indexed apply check. |
 
-**Exception category:** none applies; it is an ordinary bug fix.
+**9.3 Record:** No exception category is needed. This is an ordinary
+driver error-handling fix.
 
-This is the kind of wrong-hardware-data fix stable takes: tiny,
-obviously right, and fixing values users and their tooling rely on.
+**9.4 Record:** The verified control-flow defect and low-risk correction
+justify backporting to v7.3.6.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the full upstream message of b7d7649f7d99a via `git
-  show`. Tags are only Signed-off-by Lazar, Reviewed-by Kamal and
-  Signed-off-by Deucher.
-- [Phase 2] Diff is +3/−2 in `smu_v15_0_8_get_gpu_metrics()` and changes
-  only the two assignments.
-- [Phase 2] `SMUQ10_ROUND` is defined at `smu_v15_0_8_ppt.c:55-57`.
-  Destination types are `energy_accumulator` U64 and `xgmi_link_speed`
-  U16 (`smu_v15_0_8_ppt.h:96,120`).
-- [Phase 2] The PMFW header defines `uint64_t SocketEnergyAcc` and
-  `uint32_t XgmiBitrate` in the runtime metrics struct.
-- [Phase 3] `git blame` attributes both lines to 0a66ca3b351f1, which
-  `describe --contains` places at `amd-drm-next-7.1-2026-03-25`.
-- [Phase 3] `git show 4ecf76a3fecf5` confirms static metrics were
-  switched to raw, while runtime fields stay Q10.
-- [Phase 3] `git log b7d7649f7d99a..origin/master` on the file shows 4
-  later commits, none touching these lines.
-- [Phase 4] `b4 dig -a`: single v1, msgid
-  `20260924051736.2567772-1-lijo.lazar@amd.com`.
-- [Phase 4] `b4 dig -m`: the thread has 1 message, no replies, no stable
-  mention.
-- [Phase 4] `lei` search on lore: only the drm 7.4-rc1 pull mails match,
-  so no stable discussion.
-- [Phase 5] Call chain traced from `.get_gpu_metrics` to the
-  `gpu_metrics` sysfs attribute (`amdgpu_pm.c:1777,2621`).
-- [Phase 6] `git describe HEAD` = v7.3.6. The buggy lines are at `:1759`
-  and `:1837`.
-- [Phase 6] `merge-base --is-ancestor`: the commit is in v7.4-rc1 and
-  not in HEAD.
-- [Phase 6] `git apply --check`: clean, offset −14 lines.
-- [Phase 6] SMU 15.0.8 is enabled in this tree (`amdgpu_smu.c:838`,
-  `amdgpu_discovery.c`).
-- **UNVERIFIED:** that firmware encodes `SocketEnergyAcc` and
-  `XgmiBitrate` in Q10. This rests on the author's statement and
-  consistency with the sibling fields; the header does not say.
-- **UNVERIFIED:** whether any user reported the wrong values. No report
-  was found.
+- **Phase 1:** Located `8ba2b068e1b36` by a path-limited subject search
+  on `origin/master`. `git show` confirmed the author, message and four
+  trailers. The local `master` search had no match.
+- **Phase 2:** Checked candidate numstat and both hunks against the
+  driver, clock helper and `dev_err_probe()` implementation. The diff
+  has 26 lines including headers and context.
+- **Phase 3:** Ran line-limited blame, inspected the original driver and
+  the managed-clock, runtime-PM and registration-cleanup changes, and
+  ran path-limited file, function and author histories. `git merge-base
+  --is-ancestor` verified local ancestry and the release boundaries for
+  both origins.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
+  modes. Read all four messages and searched lore by author, failure
+  wording and stable-list subject. The web viewer could not open lore,
+  and direct HTTP GET returned 403 even on retry. The b4/liblore archive
+  interface supplied the thread and search results.
+- **Phase 5:** No semcode tool was available. Traced the platform bus,
+  PM core, driver callbacks, hwrng character device and fill thread in
+  local source. Checked neighboring hwrng drivers and the StarFive fix.
+- **Phase 6:** Compared the Makefile version, `git describe`, the `HEAD`
+  blob and the candidate preimage. Checked application against the index
+  and confirmed the tracked driver remained unchanged.
+- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and the
+  20-entry subsystem history.
+- **Phase 8:** Checked the DT nodes and clock providers under
+  `arch/arm/boot/dts/nxp/imx`. A host harness exercised the source
+  through probe’s first MMIO and the complete resume callback, using the
+  actual `clk_prepare_enable()` helper with mocked clock operations.
+  With `-EIO` at prepare or `-ETIMEDOUT` at enable, local probe reached
+  MMIO and resume returned zero. Patched probe skipped MMIO and both
+  callbacks returned the injected errno. The success case reached the
+  register read and resumed successfully in both versions.
+- **Phase 9:** Built the patched driver object with the local x86
+  compile-test configuration and with ARM `imx_v6_v7_defconfig` in a
+  temporary build directory. The ARM configuration enabled this driver,
+  common clocks and system PM. `file` and `llvm-nm` confirmed an ARM
+  object containing both callbacks and references to the clock
+  operations. **Physical i.MX execution remains unverified.**
 
 **YES**
 
- drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/char/hw_random/imx-rngc.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-index 62423f486017f..8a79127693cd9 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-@@ -1765,7 +1765,8 @@ static ssize_t smu_v15_0_8_get_gpu_metrics(struct smu_context *smu, void **table
- 	gpu_metrics->mem_max_bandwidth = SMUQ10_ROUND(metrics->MaxDramBandwidth);
+diff --git a/drivers/char/hw_random/imx-rngc.c b/drivers/char/hw_random/imx-rngc.c
+index 7693328f10564..0545a18701467 100644
+--- a/drivers/char/hw_random/imx-rngc.c
++++ b/drivers/char/hw_random/imx-rngc.c
+@@ -266,7 +266,9 @@ static int __init imx_rngc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
- 	/* Energy counter reported in 15.259uJ (2^-16) units */
--	gpu_metrics->energy_accumulator = metrics->SocketEnergyAcc;
-+	gpu_metrics->energy_accumulator =
-+		SMUQ10_ROUND(metrics->SocketEnergyAcc);
+-	clk_prepare_enable(rngc->clk);
++	ret = clk_prepare_enable(rngc->clk);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Cannot enable rng_clk\n");
  
- 	for (i = 0; i < NUM_XCC(adev->gfx.xcc_mask); ++i) {
- 		xcc_id = GET_INST(GC, i);
-@@ -1843,7 +1844,7 @@ static ssize_t smu_v15_0_8_get_gpu_metrics(struct smu_context *smu, void **table
- 	}
+ 	ver_id = readl(rngc->base + RNGC_VER_ID);
+ 	rng_type = FIELD_GET(RNG_TYPE, ver_id);
+@@ -338,9 +340,7 @@ static int imx_rngc_resume(struct device *dev)
+ {
+ 	struct imx_rngc *rngc = dev_get_drvdata(dev);
  
- 	gpu_metrics->xgmi_link_width = metrics->XgmiWidth;
--	gpu_metrics->xgmi_link_speed = metrics->XgmiBitrate;
-+	gpu_metrics->xgmi_link_speed = SMUQ10_ROUND(metrics->XgmiBitrate);
+-	clk_prepare_enable(rngc->clk);
+-
+-	return 0;
++	return clk_prepare_enable(rngc->clk);
+ }
  
- 	gpu_metrics->firmware_timestamp = metrics->Timestamp;
- 
+ static const struct dev_pm_ops imx_rngc_pm_ops = {
 -- 
 2.53.0
 
