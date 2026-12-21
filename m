@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874476;
-	b=vr9gYJC2s5RJg6SBz7eGa2Vp5r+yhc83LCXmFkKPlHrBqXnQ/NgvQSnABki0ZiEJUggs
-	 6lChmtr4t4WYK0cA/QxkAhpD7jSvTHz/Z1psDeDbP6zDAoknkwQskQb++sv3CEOMqPoMY
-	 HKJAkv/VzQe+kphe/e2PpHudxpLtn/13+m4rvst9gPIA2P6MRLT7Dp/pnCYZ3Mdh8INkr
-	 c7pyNy880S+ThXXuvhWoachKT4HdMLSadXdDKmUU+JJW/7hHi04kISVIzkg8/x6GTuhxU
-	 Pd3W4aLcn7Cm/OZUi/xAp4EMyN8YdQ2vb4LoIvgSHWJSQrBuBzVI7Mvlrg7JmHQvnVQ==
+	t=1797874471;
+	b=DIKe3bBvAJy72LnKeF8+V5LpL47LuIHwYUbNS58R+IRe4MEN/DTuIj8DarhuIjtVsMQC
+	 VhkQoRuzdOJuSzddoWrV4FkQGhE3i7A9eIk9FVG2VY9VCFpz5avVYnV8LyEwFbZTxozkX
+	 I1rHbsQFL/kKzP3OGWm9uGk3ccErQyG9uI7ha7zLDzb8dC+CxFjSaCmbTZ84dOPdu9ZlX
+	 C43ZxALL6cBh8W17LiCilLNJ2WlMFlPL6xPeedosueHuyB+/Io71USZ2O/UDTcadn2X+O
+	 ExRv5rMo4pYJJPnEdQPFRoEUoyo0o/D+1EA1XxrVZSZOt2n9IpAU2Q4uZvQvBBYXBhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SRXBS8AGOPdC2soJvYpME7MhryK8Hz+HFo8r/b3VHUg=;
-	b=rqQjRHBI1UKu9F/De+NJScyJUpwAqfDdm9/K7HNWj5fssesnXBvY2lsW9wWw9HPMY0as
-	 mUqIdoKAaByE2E/AUgM5XTncHm2OGcTkJPPvNYIOzmmtafso+D7vFa5n7bgyIX8wFtM/y
-	 FiJhzkxU3WlLQs2GU4YJ4NsU+6yfJjxN2TWHCpO+5cewxqbjC1y+97yZyuiDG2Os1gNGl
-	 Mg/jJ2dVQA6K03tVs4iGbXWulg6zonFNam1zimHeU6gk3nn9NWO2V8/XC3HuvrjgkJ/Fv
-	 rBh3r9iabMSDY9Xl8T+bnVXRXBKpunuXlGrCGLANTpGNN+IHYfyides+exSSOn/oH8w==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
+	b=bScML7leQGHDlcyKeDANPo9uYQWuohpfv4zcCR3M8LJTIHsTQtB33II3TPpCDLsWFU6N
+	 9HtK76zgRlG/vAR/PmgnqDJJdzN6uWIirmnD1Ic5HtOt6NSWucSGniB9WDj0aPkKK0n7U
+	 upj/7Ror8SbijZTkSxxi5Gj2gSjHX9TFVUBX1zuGW8VWP3ddhM0y/IAImsUtntAkjkyZU
+	 Zsl+NA5X5FcK59tMh6Rtp8EYTNOVy9OsfzB48imtvBqI4yZ3B9uY3zpL99szXCDvMWlXw
+	 x1F4+M+ttU7mRgSV4k33TQtytapeIZthyoKcLJ3Y2R3rcb96IIic1Gxoylxan9hUA9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYEOKAy3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F10611D7C8;
-	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C83160A8D0E;
+	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYEOKAy3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2BD81F000D9;
-	Mon, 21 Dec 2026 17:34:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244441F000DC;
+	Mon, 21 Dec 2026 17:34:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874476;
-	bh=SRXBS8AGOPdC2soJvYpME7MhryK8Hz+HFo8r/b3VHUg=;
+	s=k20260515; t=1797874471;
+	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KYEOKAy3NYgNbV7Z9CYiSKrl5vrxmxZBMB1IMtb2u4HwA90Ey/Zv6s8JQprsOZKsT
-	 lEr004fh7So6w1TmRvXJFY3OI4tCYL0dA6iIzmMIelFnpVwRgBiaPeov3U9kJWkldX
-	 Wao3jHWDblED7cvyeBqw0+XxjXMYLKVqujAJnePhpwl5fpI5aZq/PpTWYS653eWuWw
-	 MCV7HzNTV3IpMHMw7wUzvDGzn8vlqDJKUtI0diGXH/UTyIg+eDwBFAp32yZ8tUva7D
-	 CXroEnYuklPRCLyQNNKdQwtz/iyB2vHuBehOj0byUYTpG67ILk8SMxGj7ux1PhS9Mw
-	 QbxKsm0AoI8cg==
+	b=F+M6cIQ19q73hkPhGxG452QhWrGh3atn3r3hOBsGj7fpZx6kKvADDNXNw1Aqg7dUj
+	 ykktgyJFxprIJvcJLI6hfyrFvrcTZ13hckJfDRi5dHIYV26uZ1JtbR81RBrjijsY83
+	 GzD2kBZg8JiT9lLvSk6yIt9qp6BJZFw2wxPKLFc4IZEmybHTYUI/HCIznQal+WHY/+
+	 ieqNzEC+kkEsBOkolFzockdsi7XWm7J1CvmQBykYOC2mAFTNpeLA3vxiX8PWrGlYkT
+	 ADuHN+45we0Nzku2BqFaK3U/2WhgcX1bk137PjJMuuxZFS1B0LxfDN3cnb/cS/OhqO
+	 W863jXrk94Ehg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrei-Alexandru Bleortu <me@andrei-z.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Marco Giunta <marco_giunta@outlook.it>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: keep the BSS color while a color change is pending
-Date: Mon, 21 Dec 2026 12:00:02 -0500
-Message-ID: <20261221171316.1184659-687-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: ideapad-laptop: Map Smart Connect hotkey to KEY_LINK_PHONE
+Date: Mon, 21 Dec 2026 11:59:59 -0500
+Message-ID: <20261221171316.1184659-684-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,345 +65,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrei-Alexandru Bleortu <me@andrei-z.com>
+From: Marco Giunta <marco_giunta@outlook.it>
 
-[ Upstream commit cd9c0566b5b3ccff979b47dbb4abc9e4ad1ada30 ]
+[ Upstream commit ccc8c8481c1fce1ec092a91883f3a7604f70fc06 ]
 
-When a BSS color change starts, mac80211 tells the driver that the BSS
-color is disabled, as the Beacon frames say during the countdown, but it
-also sets the color to 0. While the BSS Color Disabled subfield is 1, an
-HE STA shall keep using its nonzero color, the one it used before, in the
-BSS_COLOR of the HE PPDUs it transmits (IEEE Std 802.11-2024, 26.11.4),
-and a driver can only do so if it still knows the color.
+On certain 2025 Lenovo laptops, such as the Yoga Pro 7 14ASP10 and Legion
+Pro 7 16AFR10H, the F11 key includes a symbol showing a laptop, a tablet
+and a smartphone. According to the user manual, the key starts the Lenovo
+Smart Connect app, which connects the laptop to phones and tablets.
 
-Keep the current color and only clear enabled.
+These laptops send WMI hotkey event 0x48 (scancode 0x148) when the key
+is pressed, which is currently reported as KEY_UNKNOWN. Map it to
+KEY_LINK_PHONE as the closest match, as thinkpad_acpi does for the
+Microsoft Phone Link and Intel Unison keys, see
+commit 7ba618e893a4 ("platform/x86: thinkpad_acpi: Add support for new
+phone link hotkey") and commit b511bbfe4242 ("platform/x86: thinkpad_acpi:
+handle HKEY 0x1402 event").
 
-Assisted-by: LLM
-Signed-off-by: Andrei-Alexandru Bleortu <me@andrei-z.com>
-Link: https://patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.1791111135.git.me@andrei-z.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB2303EBD5288E51BA50D904EFFCB92@SN6PR19MB2303.namprd19.prod.outlook.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `cd9c0566b5b3` to the checked-out Linux `v7.3.6` tree.**
-During a BSS color-change countdown, this tree overwrites the access
-point’s current color with zero before notifying the driver. The patch
-preserves the current color while clearing the enabled flag. That
-changes a real firmware input on supported MediaTek access points. The
-upstream patch applies cleanly, and the patched `cfg.c` compiled against
-the local kernel configuration. [Faulty call](/home/sasha/linux-
-cve/net/mac80211/cfg.c:5801) · [MT7915 firmware
-command](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:4079) · [MT7996
-firmware command](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:5065)
+# ccc8c8481c1fc: ideapad-laptop, map the Smart Connect hotkey to
+KEY_LINK_PHONE (local tree v7.3.6)
 
-### Phase 1 — Commit message
+My verdict is YES. This adds a hotkey keymap entry for existing
+hardware, the same kind of change as a device-ID or quirk addition. It
+is one table line in a driver this tree already has. The patch doesn't
+apply cleanly but goes in with fuzz 1, and ideapad keymap additions have
+gone to stable at least eight times before.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Action verb `keep`. Preserve
-the current BSS color while a change is pending. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Andrei-Alexandru
-Bleortu <me@andrei-z.com>` · `Link:` to the [original submission](https:
-//patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.1791111135.g
-it.me@andrei-z.com) · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. These are all four trailers. |
-| 1.3 Body | The author cites IEEE 802.11-2024 §26.11.4: the AP
-continues transmitting its previous nonzero color in HE PPDUs during the
-disabled interval. mac80211 discards the value the driver needs to do
-that. The message gives no affected kernel version, crash trace, or
-observed client outage. [Submitted
-patch](https://lists.openwall.net/linux-kernel/2026/10/04/400) |
-| 1.4 Hidden fix | The subject uses “keep,” but the body identifies a
-specific state-transition bug. The diff corrects the value delivered to
-drivers during that transition. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff analysis
+**1.1 Subject.** Record: subsystem `platform/x86: ideapad-laptop`; verb
+"Map"; intent: report WMI hotkey 0x48 as KEY_LINK_PHONE instead of
+KEY_UNKNOWN.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `net/mac80211/cfg.c`, one hunk in
-`ieee80211_color_change()`, three lines added and one removed. One call
-argument changes. |
-| 2.2 Before and after | On the `if (changed)` branch, the helper
-previously received `(color = 0, enabled = 0)`. It now receives `(color
-= link_conf->he_bss_color.color, enabled = 0)`. The requested
-replacement color is already stored separately in `color_change_color`.
-Successful finalization publishes that value with `enabled = 1`.
-[Start](/home/sasha/linux-cve/net/mac80211/cfg.c:5795) ·
-[Finalization](/home/sasha/linux-cve/net/mac80211/cfg.c:5645) |
-| 2.3 Mechanism | A logic error conflates the color value with its
-enable flag. The notification helper writes both arguments into the link
-configuration, sets `BSS_CHANGED_HE_BSS_COLOR`, and also propagates the
-values to matching nontransmitting BSS profiles. [Notification
-helper](/home/sasha/linux-cve/net/mac80211/cfg.c:5598) |
-| 2.4 Quality | The replacement reads the same link configuration the
-helper updates, under the existing wiphy lock. The change is confined to
-the pending notification. Regression risk is low and concentrated in how
-drivers consume a nonzero color together with a cleared enable flag. |
+**1.2 Tags.** Record:
+- Signed-off-by: Marco Giunta, the author.
+- Link: patch.msgid.link/SN6PR19MB2303…
+- Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+- No Fixes:, Reported-by:, Tested-by: or Cc: stable.
 
-### Phase 3 — Git history
+**1.3 Body.** Record: on 2025 Lenovo laptops (Yoga Pro 7 14ASP10, Legion
+Pro 7 16AFR10H), the F11 "Smart Connect" key sends WMI event 0x48
+(scancode 0x148). The kernel reports it as KEY_UNKNOWN, so the key does
+nothing useful. The commit maps it to KEY_LINK_PHONE, as thinkpad_acpi
+already does for its phone-link keys.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Blame attributes the current call to
-`414e736c3db0`, which converted color changes to per-link handling. The
-original implementation, `5f9404abdf2a` (“mac80211: add support for BSS
-color change”), already passed `(0, 0)`. Ancestry checks place its first
-mainline release at **v5.15** and confirm it is in local `HEAD`. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The introducing diff
-independently establishes the origin. |
-| 3.3 Related history | `eb87d3e08992` added notification of
-nontransmitting BSS profiles. `414e736c3db0` added per-link handling.
-`f600832794c9` reworked transmitting-profile lookup. The zero argument
-survived these changes. The submitted candidate was patch 2/2. |
-| 3.4 Author | The path-limited author search found this candidate
-through its upstream commit and no earlier mac80211 commit by Andrei-
-Alexandru Bleortu in that history. The listed mac80211 maintainer,
-Johannes Berg, committed and signed it. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The local tree has the helper, the per-link
-configuration, and both color fields. The candidate references no symbol
-introduced by patch 1. Its standalone application and compilation were
-verified. |
+**1.4 Hidden bug fix?** Record: not a hidden memory-safety fix. It is a
+hardware-enablement fix: a key on shipping hardware does not work, and
+adding a keymap entry fixes it.
 
-### Phase 4 — Mailing-list research
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found the October 4 submission by
-author and subject after its patch-ID query returned a server error. `b4
-dig -a` identified one revision of this color patch. The posted version
-included a three-line explanatory comment omitted from the commit. The
-functional edit matches. The retrieved thread contained no objection,
-requested revision, or stable nomination for patch 2. [Original submissi
-on](https://patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.17
-91111135.git.me@andrei-z.com) |
-| 4.2 Recipients | `b4 dig -w` identified Johannes Berg, Felix Fietkau,
-`linux-wireless`, `linux-kernel`, and the author. Berg’s maintainer
-sign-off is recorded. The commit carries no formal `Reviewed-by` or
-`Tested-by` trailer. |
-| 4.3 Report and testing | The link is a patch submission. The cover
-letter reports that the series ran with the companion ath11k changes on
-the QCN9074 and IPQ5018 radios of two U6 Enterprise APs. The companion
-color patch specifically records testing on QCN9074. I found no
-independent user report or over-the-air capture establishing client
-impact. [Author’s hardware report](https://lore-
-kernel.gnuweeb.org/linux-
-wireless/cover.1791111135.1.git.me%40andrei-z.com/) · [ath11k test
-record](https://lore-kernel.gnuweeb.org/ath11k/c180e6f0f96e4d27d96130aae
-f7d7d363b67e549.1791111136.git.me%40andrei-z.com/) |
-| 4.4 Series context | Patch 1 adds a station airtime-weight operation.
-The later discussion of its rejection concerns that operation. The
-separate ath11k color patch fixes a second place that discards the color
-when building `WMI_VDEV_PARAM_BSS_COLOR`. Local ath11k needs that driver
-change for the transmit parameter to retain the color. Local MT7915 and
-MT7996 already encode color and enable separately. [ath11k
-submission](https://lkml.iu.edu/2610.0/06818.html) · [Local ath11k
-code](/home/sasha/linux-cve/drivers/net/wireless/ath/ath11k/mac.c:3815)
-|
-| 4.5 Stable discussion | The stable archive’s mbox search returned “No
-results found” for both the exact subject and a query pairing “BSS Color
-Disabled” with “countdown.” I found no stable-specific nomination or
-objection in those searches. |
+**2.1 Inventory.** Record: one file, +2/-0 (a comment and a `KE_KEY`
+entry in the static `ideapad_keymap[]` table). No function logic
+changes. Single-file, surgical.
 
-### Phase 5 — Code semantics and reachability
+**2.2 Flow.** Record: `ideapad_wmi_notify()` →
+`ideapad_input_report(priv, value | IDEAPAD_WMI_KEY)` →
+`sparse_keymap_report_event()`. Before the patch, 0x148 has no table
+entry and is reported as KEY_UNKNOWN. After it, 0x148 is reported as
+KEY_LINK_PHONE.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ieee80211_color_change()` is the sole
-modified function. |
-| 5.2 Callers | mac80211 registers it as the cfg80211 `.color_change`
-callback. `nl80211_color_change()` reaches it through
-`rdev_color_change()` from the `NL80211_CMD_COLOR_CHANGE_REQUEST`
-Generic Netlink handler. [Registration](/home/sasha/linux-
-cve/net/mac80211/cfg.c:6125) · [Dispatch](/home/sasha/linux-
-cve/net/wireless/rdev-ops.h:1474) |
-| 5.3 Callees | The function prepares the probe response and beacon,
-records the target color, and reports that the change started. A pending
-update reaches `ieee80211_color_change_bss_config_notify()` and then the
-driver’s `link_info_changed` or `bss_info_changed` callback. The
-immediate-completion branch calls `ieee80211_color_change_finalize()`.
-[Color-change path](/home/sasha/linux-cve/net/mac80211/cfg.c:5752) ·
-[Driver dispatch](/home/sasha/linux-cve/net/mac80211/driver-ops.c:493) |
-| 5.4 Reachability | Userspace can request the change on an up AP with
-an active beacon and `NL80211_EXT_FEATURE_BSS_COLOR`. The command
-requires `CAP_NET_ADMIN` in the relevant user namespace. A successful
-request with a beacon countdown greater than one exercises the pending
-path. [Request checks](/home/sasha/linux-
-cve/net/wireless/nl80211.c:18985) · [Command
-permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20611) ·
-[Capability enforcement](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1186) |
-| 5.5 Similar patterns | The ordinary AP beacon-update path already
-changes the color-enable flag independently. For supported AP hardware
-BSS slots, MT7915 and MT7996 copy the numeric color into a firmware
-command even when disabled. This establishes a concrete standalone
-effect in this checkout. [Beacon update](/home/sasha/linux-
-cve/net/mac80211/cfg.c:2016) · [MT7915](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:4079) ·
-[MT7996](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:5065) |
+**2.3 Mechanism.** Record: category (h), a hardware workaround. It is a
+keymap-table addition, the same class as a device-ID or quirk entry.
 
-### Phase 6 — Local-tree cross-check
+**2.4 Quality.** Record: obviously correct. KEY_LINK_PHONE (0x1bf)
+exists in uapi, and no other entry uses 0x48, so nothing conflicts. The
+only behaviour change is on machines that already send 0x48, which today
+get KEY_UNKNOWN. Regression risk is essentially zero.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports `7.3.6`. The zeroing
-call is present at [cfg.c line 5801](/home/sasha/linux-
-cve/net/mac80211/cfg.c:5801). |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted the exact upstream hunk with a 32-line offset. I
-applied it to a temporary copy of the `HEAD` file and built `cfg.o` with
-Kbuild against this checkout’s configuration. Compilation succeeded. |
-| 6.3 Equivalent fix | The local file history includes related beacon
-and multi-BSSID changes. Direct inspection confirms the live call still
-overwrites the color, and the driver notification helper stores the zero
-it receives. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**3.1 Blame.** Record: the neighbouring WMI keymap entries come from
+02c6e43397c39e, 36e66be874a7ea, f492f5f3e4e540, f32e02417614d3 and
+cbf3dc32609b97. The keymap infrastructure has been in the tree for many
+releases.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** mac80211 provides shared wireless
-behavior across drivers. This defect concerns access points using BSS
-color changes. |
-| 7.2 Activity | The 20 most recent local `net/mac80211` commits include
-beacon, encryption, queue, and mesh fixes. The subsystem is active,
-while ancestry traces this particular behavior to the original color-
-change implementation. |
+**3.2 Fixes:.** Record: no Fixes: tag, which is expected for a keymap
+addition.
 
-### Phase 8 — Impact and risk
+**3.3 File history.** Record: upstream, the commit sits between
+995b085f0e287 (adds the 0x46 Mode key) and 97fa641b21c0b. 995b085f0e287
+is not in v7.3.6, and its added line is in this patch's trailing
+context. That is the only interaction. There is no functional
+dependency.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Operators of color-change-capable mac80211 HE
-access points. MT7915 and MT7996 provide concrete local examples where
-the corrected value reaches the firmware command. |
-| 8.2 Trigger | An authorized AP color change enters its pending-
-notification branch while the current color is nonzero. The incorrect
-assignment is deterministic whenever those conditions hold. Deployment
-frequency is unverified. |
-| 8.3 Severity | **MEDIUM.** mac80211 gives supported drivers the wrong
-transmit-color configuration during the countdown. The evidence
-establishes the incorrect firmware input. Packet loss, disassociation,
-and throughput degradation attributable to it were unverified. |
-| 8.4 Risk versus benefit | **Moderate, targeted benefit and low
-regression risk.** One argument restores information that existing
-drivers consume. The verified limitation is ath11k’s separate handling
-of its transmit parameter. |
+**3.4 Author.** Record: occasional contributor (one other platform
+commit, 6f5f85d10e937). The pdx86 maintainer reviewed and applied it.
 
-### Phase 9 — Stable decision
+**3.5 Prerequisites.** Record: only KEY_LINK_PHONE (1bebc7869c99d),
+which is in this tree. The commit stands alone.
 
-**9.1 Record:** The case for backporting rests on the long-standing
-local bug, a reachable AP operation, two concrete firmware consumers,
-reported hardware testing, clean application, and successful
-compilation. The limiting evidence is that the hardware report covers
-combined patches and the client-visible effect was not measured
-independently.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**4.1 Discussion.** Record: `b4 dig -a` found a single v1 (2026-09-16)
+and no other revisions. The thread has two messages: the patch and
+Ilpo's "applied to review-ilpo-next" reply. No objections, no stable
+discussion.
 
-| Stable criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS.** The field has the required
-current value, the author reports combined hardware testing, and the
-local patched object compiles. |
-| Fixes a real bug affecting users | **PASS.** A supported AP operation
-sends zero in an existing firmware configuration field. |
-| Important issue | **PASS.** A deployed wireless protocol operation
-supplies incorrect transmit configuration. The local stable rules allow
-concrete functional defects of this kind. Severity is medium. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| Small and contained | **PASS.** One argument, one hunk, one file,
-`+3/−1`. |
-| No new feature or API | **PASS.** The fix uses the existing callback
-and configuration field. |
-| Applies to the local tree | **PASS.** The exact hunk applies without
-modification and the patched object builds. |
+**4.2 Reviewers.** Record: Ilpo Järvinen, the subsystem maintainer.
 
-**9.3 Record:** No exception category applies. This qualifies as a
-functional bug fix.
+**4.3 Bug report.** Record: none linked. The motivation is the author's
+own hardware and the user manual.
 
-**9.4 Record:** Backport the mac80211 commit on its own merits to
-`v7.3.6`. The verified correction to the MediaTek firmware commands is
-sufficient to justify it independently of the ath11k follow-up.
+**4.4 Series.** Record: standalone single patch.
 
-### Verification
+**4.5 Stable history.** Record: in ~/stable-queue, the only ideapad-
+laptop patch in 7.3.6 is an unrelated one (evaluate-acpi-methods).
+Earlier stable releases did take ideapad keymap additions: 6.1.4,
+6.1.50, 6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile, and project-memory
-location. The matching project directory had no memory index. A path-
-limited upstream subject search found
-`cd9c0566b5b3ccff979b47dbb4abc9e4ad1ada30`. `git show` confirmed the
-subject, body, author, committer, and four trailers. |
-| 2 | Compared the supplied preimage and postimage Git blobs, obtained
-`+3/−1` with `--numstat`, and read the local start, notification, and
-finalization functions. The sole functional difference is the color
-argument. |
-| 3 | Used line-limited blame, inspected the introducing diff, and
-checked ancestry against `v5.14`, `v5.15-rc1`, `v5.15`, and `HEAD`.
-Path-limited recent-history, author, and message searches identified the
-per-link conversion and related changes. `MAINTAINERS` confirmed Berg’s
-role. |
-| 4 | Ran `b4 dig` in its default, revisions, recipients, and saved-
-thread modes. Read the four-message mac80211 thread and the three-
-message ath11k thread. Direct lore web and Atom fetches failed, but the
-mbox retrieval and archive searches succeeded. The stable queries had
-zero matches. The author’s attribution to the 2024 IEEE clause was
-verified in the submission. Independent inspection of the full 2024
-clause was unavailable. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-traced the nl80211 handler, permission check, cfg80211 callback,
-mac80211 notification, and driver firmware encoders. Checked the feature
-advertisements and AP hardware-slot guards for both MediaTek examples. |
-| 6 | Confirmed `v7.3.6` with `git describe`, the Makefile, and the
-configured kernel release. Checked local file history and the current
-implementation. The exact patch passed `git apply --check`, and Kbuild
-produced an x86-64 `cfg.o` from the patched temporary copy. The
-checkout’s `cfg.c` matched `HEAD` afterward. |
-| 7 | Inspected the mac80211 maintainer entry, Kconfig, and the latest
-20 path-limited subsystem commits. |
-| 8 | Checked the request gates, beacon countdown branch, independent
-color and enable fields, and ath11k’s disabled-value encoding. Local
-radio behavior, packet captures, deployment frequency, and client
-symptoms remain unverified. |
-| 9 | Compared the verified results with the checkout’s stable rules.
-The decision relies on incorrect driver and firmware configuration
-demonstrated in this tree. |
+## Phase 5: Code semantics
+
+**5.1 Functions.** Record: none modified; only the data table changes.
+
+**5.2 Callers.** Record: the table is consumed by `ideapad_input_init()`
+through sparse_keymap. Lookups happen from the WMI fn-key notify path.
+
+**5.3 Callees.** Record: `sparse_keymap_report_event()` turns the
+scancode into an input event.
+
+**5.4 Reachability.** Record: reached when the user presses the physical
+key. No security relevance.
+
+**5.5 Similar patterns.** Record: thinkpad_acpi maps 0x1320 and 0x1402
+to KEY_LINK_PHONE (thinkpad_acpi.c:3289-3290). Both of the thinkpad
+commits the message cites (7ba618e893a4, b511bbfe4242) are in the tree.
+
+## Phase 6: Local tree
+
+**6.1 Code present?** Record: yes. `drivers/platform/x86/lenovo/ideapad-
+laptop.c` has `ideapad_keymap[]` with the WMI entries, and the 0x48 slot
+is unmapped.
+
+**6.2 Apply.** Record: `git apply --check` fails because the 0x46
+context line is missing. `patch -p1 --dry-run` succeeds with fuzz 1
+(offset 4), and `git apply -C2` succeeds. The resolution is trivial:
+drop the context line.
+
+**6.3 Related fixes.** Record: none already present.
+
+## Phase 7: Subsystem
+
+**7.1** Record: platform/x86 vendor driver; PERIPHERAL, but covering a
+large population of Lenovo consumer laptops.
+
+**7.2** Record: actively maintained, with regular keymap additions as
+new models ship.
+
+## Phase 8: Impact and risk
+
+**8.1** Record: owners of 2025 Lenovo Yoga/Legion models whose firmware
+sends 0x48.
+
+**8.2** Record: triggered every time the key is pressed.
+
+**8.3** Record: the key emits KEY_UNKNOWN and is unusable. Userspace can
+remap only through hwdb, by scancode. Severity is LOW-MEDIUM, a
+functional hardware issue.
+
+**8.4** Record: small benefit (a working key on current hardware)
+against near-zero risk (one table entry). The trade-off is favourable.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For: a hardware keymap addition to an existing driver, two lines,
+  reviewed by the maintainer, with a long record of the same kind of
+  change going to stable.
+- Against: not a crash or security fix, and it needs a fuzzed apply.
+- Unresolved: nothing material.
+
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS.
+2. Fixes a real issue: PASS (a non-working key on shipping laptops).
+3. Important issue: FAIL on strict severity, but the hardware exception
+   covers it.
+4. Small and contained: PASS (+2 lines).
+5. No new features or APIs: PASS. KEY_LINK_PHONE already exists, so this
+   only maps hardware to an existing code.
+6. Applies to this tree: PASS, with fuzz 1.
+
+**9.3 Exception.** Record: the hardware quirk/keymap category,
+equivalent to a device-ID addition.
+
+## Verification
+- [Phase 1] Read the upstream commit ccc8c8481c1fc on origin/master:
+  tags as listed; first in next-20261016.
+- [Phase 2] Read `ideapad_wmi_notify()`: fn-key events go through
+  `ideapad_input_report()`, then `sparse_keymap_report_event()`. No 0x48
+  entry exists in the local keymap.
+- [Phase 3] git blame on lines 1355-1370 shows a long-standing keymap.
+  `git merge-base --is-ancestor 995b085f0e287 HEAD` returned 1 (not in
+  tree), which explains the context mismatch.
+- [Phase 3] 1bebc7869c99d (KEY_LINK_PHONE), 7ba618e893a4 and
+  b511bbfe4242 are all ancestors of HEAD.
+- [Phase 4] `b4 dig -a` found only v1. The saved thread holds just the
+  maintainer's "applied" reply, with no objections and no stable
+  discussion.
+- [Phase 4] ~/stable-queue: ideapad keymap additions in 6.1.4, 6.1.50,
+  6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` failed
+  on context; `patch --dry-run` succeeded with fuzz 1; `git apply -C2
+  --check` succeeded.
+- UNVERIFIED: whether other Lenovo models send 0x48 with a different
+  meaning. If any did, they would get KEY_LINK_PHONE instead of
+  KEY_UNKNOWN, which is harmless.
 
 **YES**
 
- net/mac80211/cfg.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 070c421a41974..30d783e34e472 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -5832,7 +5832,9 @@ ieee80211_color_change(struct wiphy *wiphy, struct net_device *dev,
- 	cfg80211_color_change_started_notify(sdata->dev, params->count, link_id);
- 
- 	if (changed)
--		ieee80211_color_change_bss_config_notify(link, 0, 0, changed);
-+		ieee80211_color_change_bss_config_notify(link,
-+							 link_conf->he_bss_color.color,
-+							 0, changed);
- 	else
- 		/* if the beacon didn't change, we can finalize immediately */
- 		ieee80211_color_change_finalize(link);
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index 63186d655b34f..affd16a134a58 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -1362,6 +1362,8 @@ static const struct key_entry ideapad_keymap[] = {
+ 	{ KE_KEY,	0x44 | IDEAPAD_WMI_KEY, { KEY_PROG1 } },
+ 	/* Eye */
+ 	{ KE_KEY,	0x45 | IDEAPAD_WMI_KEY, { KEY_PROG3 } },
++	/* Lenovo Smart Connect */
++	{ KE_KEY,	0x48 | IDEAPAD_WMI_KEY, { KEY_LINK_PHONE } },
+ 	/* Performance toggle also Fn+Q, handled inside ideapad_wmi_notify() */
+ 	{ KE_KEY,	0x3d | IDEAPAD_WMI_KEY, { KEY_PROG4 } },
+ 	/* Mode, opens a profile chooser; the Fn+Q button cycles the profile */
 -- 
 2.53.0
 
