@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873726;
-	b=t/JLu8lO+MId4H+BoP6Hx9x6tn/t84Ug947/JDn/VBuY+r9luRGLq5BeOpdt+dPAs8T6
-	 CQVaLGC02NFWPSv7yWUinnhqBi00p8aSCJ4guoiTnopjmCRVw3K8Bi0rY60aro1Nfqetf
-	 lDmEHT/OkQPsDYM2l+ZpRRNHz4pWrprSIV3uusqy+fwPzlGpd7gBfoEPObhlxOqgWVXl1
-	 b9nf+XuaaHyBi2+j5QZB+PGh3k1lgvshypmXcF2RFdhZAfDbAMnP6sxWFqqUslFVHAv2H
-	 b8P6szCOh9TQo/5q5PLMJJmpe7EAimjvmreaV5P6EhHbWaMTRlkCGPmrBQ5eMy5tQgw==
+	t=1797873723;
+	b=rRt7MG7aUNg6g9cXj0UhttSzE54yO93qIo0Hr64d3eX2UpVqeNSAoiWSOS8ysZxPeF8O
+	 XqzXC1b0VV0rxy+S/yE7x9FMF6TWlaBwYIG3Q7PwUECkZA9ldxbQkeY643Hykn7zbiOEY
+	 J4iJsFLnOO/hjWKmY24xDPYLtRBLyiieWPJjRusjIzPWqNkichGIqyNGDBBPpZMccmwDU
+	 naqUNRPbB0F4eTs9rzfeP3dEHM8j3CWVCaoo/qcEaU0ExG/u7W8KQFIPNBkUXHV2a6Yjx
+	 3HiCnAKY4fd8LS4vhi2jWxqhhl364c7BUbWr62rJfUcBpTtODEuB/ly7yHEJj2/7syQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=qOWNp0S64Vl3GWiCKV6NzOVIijwPaNP0xnVltYOlH3A=;
-	b=2IJNMtLteyeBPtwd6ld5uEaE4ksknGCLNwQH9JspzWnf3lDSyNIUKKGfjTL1sjrF0+Ly
-	 ja9hGFR8VQDizVe+F51a7VUVd39EoAM/+m1nL4CB5zsn0RoqVsoo8KZh0qNhhideOBX1+
-	 yFW+ctk1H9OvhVPiPUFSxAcPu3ZI8U318FSG+f+zRfIhkbFOdPdkv5+NG+r68Q98BvS6y
-	 dX5KjiOvc4nUnGoJ9BnZE/5ei2adTzsyBA15ZEauyjmlP36fIHKecs/oOfElMwYzrMw4U
-	 3rrlMIs7ZSqy13I1IEgp9MRxaTrS776GnGwApm8++yd19ua17uQklpoU1/ttyfnG12A==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
+	b=ysDGZS/+XWRn0POx4+UfH3dt/cWtkNcTSmpC+WNqpaBUfzPWeDE58mkBN5G9QZMLpyK2
+	 N+KQ59m/m2yMIt6E7QfWXoEbS5QINvlM33udj3nViQRhefeW6kSloPN8k2FHkWKpD1GKC
+	 SLCfCLpsMPAsn0HKffdoG2l2ejoUz6f5yC6CbBSZJXZViDwwLUUxPR4a1vMWouRfGmImr
+	 HRNrCT+iYxm6JlhA7XZREcnswMNAOgNGGUrJ7h2H27NLZCTEV/gFPxixy0L5fOTxj0/5G
+	 RPU7DgpREnha4zELTsucegkVnJzQdKFsB2vstLizZCGPD7USux4gd4sJc30zzcB6RTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXDY01c9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC23606F651;
-	Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B69606A60F;
+	Mon, 21 Dec 2026 17:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXDY01c9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F56C1F000DC;
-	Mon, 21 Dec 2026 17:22:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3DF1F000DA;
+	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873726;
-	bh=qOWNp0S64Vl3GWiCKV6NzOVIijwPaNP0xnVltYOlH3A=;
+	s=k20260515; t=1797873723;
+	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FXDY01c9S70Jxc3muihhwn11/xzgqXCrudvr4jHqzZ0wVD+lC8Xlca51noOYQV+Ky
-	 mdzjZsGR4QgdLqWQtaJkTEjnzkLPxSM025fO0dtktvFSQRsdqGrRytLmLCIiX95qO7
-	 UkmMpT0WxT+O+GAN3Oy+vn0E9n/VhdWyig/i8HHsr4Hx9t+YUXm9FLRWgYspoKuB0n
-	 G+HUgDmJLxVLk2XEUuHS9izECsVavpyoNkcoEsIkqYqTMtKcbqkSbUlVW+WcSpdFmS
-	 8tAlSlypNH/dVa+TSjGYN5eVfQJapEV3Y26mpuH/N0RURMJSvKAnhv04u5zhxS4Fiu
-	 8/xzWIoza7/nQ==
+	b=M4G8JGkwXzDdTpSpFLywnDav6P13L9HlP6Fjlz9N2pemwf+UsPL+74wOEubDE0+A9
+	 TNUm6vYDzXqsItPiRy88Vkw+E+oc3GrovLou1UbMchCe3snNktphCl734oy6DU2O9/
+	 dGE34fjkC9vBEaf5iJbOBhR6u96WU3TDAhnZMTshF88djgxkey9Khfm0asgkNIVbel
+	 6yqj7t0DmjI7gz+BtvJD3OOTVQY0LCn0uuVQMmrKIgkd0HEj4LlnWekKMC+/GVyRdH
+	 mnZIjU/G3ZAdZZ+QpMQ/0ZJaP3YwGvZzWD0/gVTKPOMyf3vZbIoAWSnuRAbpaEYtd6
+	 YeTDJr82CQr3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vidhu Sarwal <vidhu.linux@gmail.com>,
-	syzbot+57f9327d593d301ce2a2@syzkaller.appspotmail.com,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: prevent positive E_NTFS_NONRESIDENT from reaching writeback error handling
-Date: Mon, 21 Dec 2026 11:53:23 -0500
-Message-ID: <20261221171316.1184659-288-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: validate TLV length before reading fields
+Date: Mon, 21 Dec 2026 11:53:21 -0500
+Message-ID: <20261221171316.1184659-286-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,249 +73,362 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vidhu Sarwal <vidhu.linux@gmail.com>
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-[ Upstream commit 2727ac2ba87af3d5469a17648207fcfd72f6be7f ]
+[ Upstream commit ef292778d590e9db4a4620175221786f84d6c34c ]
 
-attr_data_write_resident() returns the internal positive status code
-E_NTFS_NONRESIDENT when the DATA attribute becomes non-resident.
-ntfs_writepages() propagates this value into generic writeback error
-handling, which expects a standard negative errno and triggers
-WARN_ON_ONCE(err > 0).
+The INI/Yoyo debug TLVs are parsed from an untrusted firmware-debug
+file. The dispatcher only guarantees that the
+TLV length covers the 8-byte common header, yet several per-type
+handlers dereferenced fields located beyond that header before
+checking the TLV length.
 
-Translate positive E_NTFS_* status codes to -EIO before recording
-the writeback error. This prevents positive internal status codes from
-reaching generic writeback code while preserving the existing behaviour
-of treating this path as a writeback error.
+Add the missing minimum-length check in iwl_dbg_tlv_config_set() so
+the short TLV is rejected before it is stored, and move the field
+reads in the other handlers to after their existing length checks so
+no field is dereferenced before the buffer is known to be large
+enough.
 
-Reported-by: syzbot+57f9327d593d301ce2a2@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=57f9327d593d301ce2a2
-Signed-off-by: Vidhu Sarwal <vidhu.linux@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-4-8
+Link: https://patch.msgid.link/20260921233730.6127e849e40a.If963f766dbe29cbb8c226e163ab678be97240730@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The answer is YES for this tree (v7.3.6). It is a two-line fix for a
-WARNING that syzbot can reproduce with a plain `write()` on ntfs3, the
-bug is in this tree, and the patch applies cleanly.
+# wifi: iwlwifi: validate TLV length before reading fields (upstream
+ef292778d590e): backport review for v7.3.6
 
-**Upstream commit:** 2727ac2ba87af ("fs/ntfs3: prevent positive
-E_NTFS_NONRESIDENT from reaching writeback error handling"), first in
-v7.4-rc1.
+The local tree is **v7.3.6**. The upstream commit is ef292778d590e,
+first in v7.4-rc1. `iwl-dbg-tlv.c` here is the same blob (11763dec77eca)
+as the patch's parent, and `git apply --check` succeeds. Recommendation:
+backport. The `iwl_dbg_tlv_config_set()` part fixes a real heap out-of-
+bounds read and a near-unbounded register-write loop that a malformed
+debug TLV can trigger.
 
 ## Phase 1: Commit message
 
-- **1.1** Record: subsystem `fs/ntfs3`. The verb is "prevent", so it is
-  a bug fix: stop an internal positive status code from reaching the
-  generic writeback error handling.
-- **1.2** Record: Reported-by syzbot+57f9327d593d301ce2a2, Closes: link
-  to the syzkaller report. Author Vidhu Sarwal, committed by Konstantin
-  Komarov (ntfs3 maintainer). No Fixes:, Cc: stable, Tested-by or
-  Reviewed-by.
-- **1.3** Record: `attr_data_write_resident()` returns
-  `E_NTFS_NONRESIDENT` (556, positive) when the DATA attribute has
-  become non-resident. `ntfs_writepages()` passes it to
-  `mapping_set_error()` and `writeback_iter()`, which only expect 0 or a
-  negative errno. The visible symptom is a kernel WARNING. No kernel
-  versions are named.
-- **1.4** Record: not disguised; it says plainly that it fixes a WARN on
-  a bad error value.
+- **1.1 Subject.** Subsystem is `wifi: iwlwifi:` (the debug TLV parser).
+  The verb is "validate", so it adds a missing safety check.
+- **1.2 Tags.**
+  - Author SoB: Shahar Tzarfati (Intel).
+  - Committer SoB: Miri Korenblit (iwlwifi maintainer).
+  - `Assisted-by: GitHub-Copilot:claude-opus-4-8`.
+  - `Link:` to patch.msgid.link.
+  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
+    stable tags.
+- **1.3 Body.** Debug TLVs come from an untrusted file. The dispatcher
+  only guarantees the 8-byte common header, but per-type handlers read
+  fields past it before checking the length. The patch adds the missing
+  length check in `iwl_dbg_tlv_config_set()` and moves field reads after
+  the existing checks in the other handlers.
+- **1.4 Hidden fix?** It is an explicit input-validation fix. The
+  changelog plays down the config-set consequence, which turns out to be
+  the serious part (see 2.3).
 
-## Phase 2: Diff
+## Phase 2: Diff analysis
 
-- **2.1** Record: one file, `fs/ntfs3/inode.c`, +9/-0 (two lines of
-  code, the rest is a comment), all inside `ntfs_writepages()`. Single-
-  file surgical change.
-- **2.2** Record: the only change is in the resident-writeback error
-  branch.
-  - Before: `err2 = 556` went to `mapping_set_error()` and into `err`.
-    From there it reached `writeback_iter()` and was returned to the
-    caller.
-  - After: any positive value becomes `-EIO` first.
-- **2.3** Record: logic bug (wrong sign of error code). The failure
-  chain:
-  - `mapping_set_error(556)` calls `errseq_set()`. There, `WARN(err == 0
-    || (unsigned)-err > MAX_ERRNO)` fires on every occurrence (it is a
-    plain WARN, not WARN_ONCE).
-  - The next `writeback_iter()` call fires `WARN_ON_ONCE(*error > 0)`.
-  - The positive value is returned through `do_writepages()`.
-    `filemap_write_and_wait_range()` returns a non-zero `err` unchanged,
-    and `ntfs_file_fsync()` passes that back. So the positive value can
-    reach userspace from fsync / O_SYNC writes. That last step is my own
-    reading of the code; I did not observe it.
-- **2.4** Record: obviously correct. All 556 did was trigger WARNs and
-  record nothing in errseq, so treating it as `-EIO` is the safe choice.
-  Regression risk is minimal: only this error path changes, and it
-  already counted as a failure. One limitation: this does not fix the
-  underlying race (the folio loses its dirty bit without being written).
-  That data loss happens with or without the patch.
+**2.1 Scope.** One file, +24/−10, four functions:
+`iwl_dbg_tlv_alloc_hcmd`, `iwl_dbg_tlv_alloc_region`,
+`iwl_dbg_tlv_alloc_trigger` and `iwl_dbg_tlv_config_set`. It is a
+surgical single-file change.
+
+**2.2 Hunks.**
+- **hcmd, region, trigger:** the field reads (`time_point`, `id`,
+  `type`, `reset_fw`) move from before the existing `tlv->length` check
+  to after it. Logic is otherwise identical, including the region id
+  masking by `hdr.version`, which is inside the 8-byte header.
+- **config_set:** there was no length check at all. It now rejects TLVs
+  with `length < sizeof(struct iwl_fw_ini_conf_set_tlv)` (20 bytes:
+  header 8 + time_point + set_type + addr_offset).
+
+**2.3 Bug mechanism.**
+- **hcmd, region, trigger:** a read of a few bytes past the TLV payload,
+  whose value is thrown away because the length check then rejects the
+  TLV. This only matters if the TLV is the last one in the firmware
+  buffer, and then mostly as KASAN noise.
+- **config_set is a real bug.** A conf-set TLV of 8 to 19 bytes with a
+  valid time point and type is stored by `iwl_dbg_tlv_add()`, which
+  allocates exactly `len` payload bytes. Later,
+  `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:874) computes `len =
+  (le32_to_cpu(node->tlv.length) - sizeof(*config_list)) / 8` in u32.
+  - For a 16-byte TLV this underflows to about 0x1FFFFFFF iterations.
+  - Each iteration reads `addr_val[count]` beyond the heap node and
+    writes the values through `iwl_trans_write_prph()`,
+    `iwl_trans_write_mem32()` or `iwl_write32()`.
+  - In the PERIPHERY_MAC case the loop runs with NIC access held.
+  - It also reads `addr_offset` out of bounds.
+  - The result is a heap OOB read that runs off the slab, giving an oops
+    or lockup, plus garbage writes to device registers.
+
+**2.4 Quality.** The fix is obviously correct. Well-formed TLVs are
+never rejected:
+- `apply_config` already assumes `length >= 20`, so any shipped firmware
+  with a shorter conf-set TLV would already crash today.
+- Moving reads after the checks cannot change behaviour for valid input.
+
+Regression risk is negligible.
 
 ## Phase 3: Git history
 
-- **3.1** Record: blame puts the current loop in 65bd5da999eff
-  ("fs/ntfs3: fold resident writeback into writepages loop"), first in
-  v7.2-rc1. The `ntfs_resident_writepage()` it replaced also called
-  `mapping_set_error(mapping, ret)` with the same positive value, so the
-  bug is older than that commit.
-- **3.2** Record: no Fixes: tag. The effective origin, 65bd5da999eff, is
-  an ancestor of HEAD.
-- **3.3** Record: the fix stands alone and is not part of a series. The
-  v7.3..HEAD ntfs3 history in this tree has no related fix.
-- **3.4** Record: the author is a mentee-program contributor; the
-  subsystem maintainer applied the patch.
-- **3.5** Record: no prerequisites. Applied with `git apply --check` to
-  v7.3.6, it applies cleanly.
+- **3.1 Blame.** `iwl_dbg_tlv_config_set()` and
+  `iwl_dbg_tlv_apply_config()` came from f21baf244112e6 (Mukesh
+  Sisodiya, 2021-10) and 1a5daead217c4b (2021-10). The
+  hcmd/region/trigger ordering dates back to a9248de42464e5 (2019-07).
+  All of it is present in this tree.
+- **3.2 Fixes tag.** None; the buggy code is from 2021, so it is in this
+  tree.
+- **3.3 File history.** Since v7.3 upstream touched this file with:
+  - ef292778d590e (this commit)
+  - 5450e8b28cb4b ("dbg: validate dram_alloc_id from debug TLV")
+  - 1f602dd4678ab ("Don't allocate a DRAM buffer with an invalid ID")
+  - 80f864fa6fa79 and 27a4816f37ce9 (refactors)
+
+  The siblings are independent hardening; 5450e8b28cb4b sits on top of
+this one but is not needed by it. Earlier hardening already in the tree:
+856ab29632c50 ("bound aligned TLV walk length") and 9318bc0c41b24
+("guard against division by zero…").
+- **3.4 Author.** Intel iwlwifi developer with several recent input-
+  validation fixes (e.g. 56fe437aef2dc, a31b0e535fd11, 9d7657aae8c15).
+  Applied by the subsystem maintainer.
+- **3.5 Dependencies.** None. The patch only uses existing struct fields
+  and applies to the identical blob.
 
 ## Phase 4: Mailing list
 
-- **4.1** Record: `b4 dig` found one revision, "[RFC PATCH]" at
-  20260713084140.249515-1-vidhu.linux@gmail.com.
-  - Jori Koolstra asked whether `-EFSCORRUPTED` would fit better.
-  - The author replied that the cause is a race between `is_resident()`
-    and `attr_make_nonresident()`, not corruption, so `-EIO` is right.
-  - Konstantin Komarov replied "Your patch was applied". There were no
-    NAKs.
-- **4.2** Record: the ntfs3 maintainer, the ntfs3 list, linux-fsdevel
-  and LKML were all on Cc.
-- **4.3** Record: the syzbot report is "WARNING in errseq_set (2)",
-  prio:high, with C and syz reproducers.
-  - 68 crashes, all on upstream; the last was 2026/09/25.
-  - The trace is `errseq_set` (err = 556), `ntfs_writepages`,
-    `do_writepages`, `write_inode_now`, `ntfs_file_fsync`,
-    `generic_write_sync`, `vfs_write`, `ksys_write`.
-  - A predecessor bug, "WARNING in errseq_set", had 33 crashes and was
-    auto-obsoleted in 2024.
-- **4.4** Record: single patch, no series.
-- **4.5** Record: a lore search for `E_NTFS_NONRESIDENT` since 2026-07
-  found only the RFC thread, with nothing on the stable list.
+- **4.1 Submission.** `b4 dig` found it as `[PATCH iwlwifi-next 07/15]`
+  in the "wifi: iwlwifi: updates - 2026-09-21" batch. That batch is
+  unrelated patches, not a dependent series. Only v1 exists, and the
+  applied version matches it.
+- **4.2 Recipients.** To the maintainer (Miri), Cc linux-wireless.
+- **4.3 Bug report.** None; the problem was found by code inspection.
+- **4.4 Related patches.** Patches 06, 08, 10 and 11 in the same batch
+  are other independent validation fixes. Patch 07 stands alone.
+- **4.5 Discussion.** The saved thread had 16 messages (cover plus 15
+  patches) and no replies. A lei search for the subject turned up only
+  that thread, with no stable discussion.
 
 ## Phase 5: Code semantics
 
-- **5.1** Record: only `ntfs_writepages()` changes.
-- **5.2** Record: its caller is the `->writepages` hook: background
-  writeback, `write_inode_now`, fsync and O_SYNC writes.
-- **5.3** Record: the relevant callees are `attr_data_write_resident()`,
-  `mapping_set_error()` and `writeback_iter()`.
-- **5.4** Record: the race is reachable from userspace.
-  - `is_resident()` reads `NI_FLAG_RESIDENT` without `ni_lock`.
-  - `attr_make_nonresident()` clears that flag under the lock when a
-    file grows past the MFT record.
-  - So writeback that starts on a resident file and loses the race hits
-    the error path. syzbot reaches it through `write(2)`.
-- **5.5** Record: `E_NTFS_NONRESIDENT` is returned in exactly one place
-  (`attrib.c:1438`), and this is its only caller.
+- **5.1 Functions.** The four handlers above, plus the consumer
+  `iwl_dbg_tlv_apply_config()`.
+- **5.2 Callers.** Handlers are reached through the `dbg_tlv_alloc[]`
+  table from `iwl_dbg_tlv_alloc()`, which has two callers:
+  - `iwl-drv.c:1399` parses TLVs from the main `.ucode` file when
+    `enable_ini` is set. `enable_ini` defaults to `ENABLE_INI`, i.e. on.
+  - `iwl_dbg_tlv_parse_bin()` parses the optional `iwl-debug-yoyo.bin`.
+- **5.3 Consumer.** `apply_config` runs from `_iwl_dbg_tlv_time_point()`
+  (iwl-dbg-tlv.c:1392–1415), which is fired automatically during
+  firmware bring-up time points.
+- **5.4 Reachability.** Triggered by a malformed firmware or debug file
+  in the firmware search path. That needs root, not an unprivileged
+  user. Once present, it fires on every device start.
+- **5.5 Similar patterns.**
+  `IWL_FW_INI_CONFIG_SET_TYPE_PERIPH_SCRATCH_HWM` reads `addr_val[0]`
+  even when the TLV is exactly 20 bytes. This patch leaves that alone;
+  it is a minor 4–8 byte over-read.
 
-## Phase 6: This tree
+## Phase 6: Local tree
 
-- **6.1** Record: the tree is v7.3.6 and contains the exact buggy code.
-  The syzbot trace line `inode.c:1231` matches this tree's layout. The
-  fix is not in the tree.
-- **6.2** Record: applies cleanly.
-- **6.3** Record: no other fix for this bug is present.
+- **6.1** All the buggy code is present in v7.3.6.
+- **6.2** The patch applies cleanly (identical blob, `git apply --check`
+  OK).
+- **6.3** No equivalent fix is in this tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** Record: fs/ntfs3, a filesystem driver: IMPORTANT, widely used
-  for Windows interoperability.
-- **7.2** Record: very active; many fixes since v7.3.
+- **7.1** iwlwifi is IMPORTANT: it is the most common laptop Wi-Fi
+  driver.
+- **7.2** It is actively developed, with steady recent firmware-input
+  hardening.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Record: affects ntfs3 users.
-- **8.2** Record: triggered by writeback racing a resident-to-non-
-  resident conversion, for example O_SYNC writes or fsync while the file
-  grows. An unprivileged user with write access to a mounted ntfs3 file
-  can trigger it. There is a C reproducer.
-- **8.3** Record: a WARNING splat, which is a panic on `panic_on_warn`
-  systems; the writeback error is not recorded properly; and a positive
-  return can leak to callers. Severity: MEDIUM-HIGH.
-- **8.4** Record: benefit is medium (a reproducible WARN reachable by
-  syscall). Risk is very low (two lines on an error path). The trade-off
-  clearly favours backporting.
+- **8.1 Who is affected:** every iwlwifi user with family > 8000. Debug
+  TLVs in the main `.ucode` are parsed by default.
+- **8.2 Trigger:** a malformed or crafted firmware or debug file. It
+  needs root to install, and is unlikely with official linux-firmware.
+- **8.3 Failure:** heap OOB read leading to an oops, a long loop holding
+  NIC access, and arbitrary register writes. Severity is HIGH for
+  robustness; security impact is limited by the root precondition.
+- **8.4 Balance:** benefit is moderate (it closes a crash and memory-
+  corruption path from malformed firmware input). Risk is very low (24
+  lines, reordering plus one bounds check that valid TLVs always pass).
 
 ## Phase 9: Synthesis
 
-- **9.1** For backporting: syzbot report with a C reproducer and 68
-  crashes, the maintainer applied it, the buggy code is in this tree,
-  the fix is two lines, it applies cleanly and has no follow-up fixes.
-  Against: it suppresses the symptom, not the underlying race, but the
-  patch does not make that race worse.
-- **9.2** Stable rules checklist:
-  1. Obviously correct and tested: PASS (trivial errno translation; the
-     syzbot instances running it show the bug as patched).
-  2. Fixes a real bug: PASS (syzbot, 68 crashes).
-  3. Important issue: PASS (a WARN reachable by syscall, a panic under
-     `panic_on_warn`, and a bad error value reaching callers).
-  4. Small and contained: PASS (+9 lines, one function).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (`git apply --check` succeeds on
-     v7.3.6).
-- **9.3** Record: no exception category applies; it qualifies on its own
-  as a fix.
-- **9.4** Decision: YES.
+**Evidence for:**
+- A concrete u32 underflow leading to an out-of-bounds heap walk and
+  device writes.
+- Tiny, obviously correct and self-contained.
+- Applies cleanly.
+- The code has existed since 2021.
+- Applied by the maintainer, and it matches the earlier dbg-tlv
+  hardening already in this tree.
+
+**Evidence against:**
+- Needs a root-supplied malformed file.
+- No user report.
+- No public review discussion.
+
+**Unresolved:**
+- Whether any shipped firmware contains a conf-set TLV shorter than 20
+  bytes. This is very unlikely, since current code would already
+  misbehave on one.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS (verified by reading) |
+| 2 | Real bug | PASS (underflow in `apply_config`) |
+| 3 | Important | PASS (OOB read/oops and arbitrary register writes on
+malformed input) |
+| 4 | Small | PASS (+24/−10, one file) |
+| 5 | No new features | PASS |
+| 6 | Applies | PASS |
+
+**Exception category:** none. This is a plain bug fix.
 
 ## Verification
 
-- [Phase 1] Read the upstream commit 2727ac2ba87af with `git show`: tags
-  as listed in 1.2; contained in v7.4-rc1.
-- [Phase 2] Read `attr_data_write_resident()` (`attrib.c:1424`; returns
-  `E_NTFS_NONRESIDENT` = 556), `errseq_set()` (`lib/errseq.c`, WARN on a
-  positive err), `writeback_iter()` (`mm/page-writeback.c:2498`,
-  WARN_ON_ONCE on `*error > 0`) and `filemap_write_and_wait_range()` (a
-  positive err propagates).
-- [Phase 3] `git blame`: the loop comes from 65bd5da999eff (v7.2-rc1).
-  `git show 65bd5da999eff`: the replaced helper also passed 556 to
-  `mapping_set_error`. `merge-base --is-ancestor`: 65bd5da999eff is in
-  HEAD and 2727ac2ba87af is not.
-- [Phase 3] `git log --grep=2727ac2ba87a` on origin/master and linux-
-  next/master over fs/ntfs3: no follow-up fixes.
-- [Phase 4] `b4 dig -a`: one RFC revision. `b4 dig -w`: maintainer and
-  lists on Cc. `b4 dig -m`: read the four-message thread (Jori's errno
-  question, the author's race explanation, Konstantin's "applied").
-- [Phase 4] syzkaller page fetched: title, crash count, C repro, trace
-  through `ntfs_writepages`, `ntfs_file_fsync` and `ksys_write`, fix
-  commit 2727ac2ba87a.
-- [Phase 4] `lei q` on lore: only the RFC thread, nothing on stable.
-- [Phase 5] `is_resident()` reads the flag without a lock.
-  `attr_make_nonresident()` clears `NI_FLAG_RESIDENT` (`attrib.c:358`).
-  `E_NTFS_NONRESIDENT` has one producer and one consumer.
-- [Phase 6] `git describe` / Makefile: v7.3.6. `git apply --check` of
-  the upstream diff: applies cleanly.
-- NOT VERIFIED: I did not build the patched `fs/ntfs3/inode.o` or run
-  the syzbot reproducer on this tree.
-- NOT VERIFIED: that the positive value actually reaches userspace as an
-  fsync return. This comes from reading the code only and does not drive
-  the decision.
+- [Phase 1] Ran `git show ef292778d590e` on origin/master: tags as
+  listed. `git describe --contains` gives next-20261014; `merge-base
+  --is-ancestor` puts it in v7.4-rc1.
+- [Phase 2] Read the local handlers (iwl-dbg-tlv.c:166–311): they are
+  identical to the pre-patch code. Struct layouts in `fw/api/dbg-tlv.h`
+  confirm `iwl_fw_ini_conf_set_tlv` = 8 + 12 = 20 bytes.
+- [Phase 2] Read `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:866–960):
+  confirmed the unsigned `len` underflow and the per-iteration writes
+  through prph, mem32 and CSR.
+- [Phase 2] Read `iwl_dbg_tlv_add()`: the node payload is exactly
+  `tlv->length` bytes.
+- [Phase 3] Ran `git blame`: f21baf244112e6 and 1a5daead217c4b (2021)
+  for config set, a9248de42464e5 (2019) for the other handlers.
+- [Phase 3] Ran `git log v7.3..origin/master` on the file: sibling fixes
+  listed, none needed as prerequisites.
+- [Phase 3] Author history via `git log --author`.
+- [Phase 4] `b4 dig -a`: single v1, patch 07/15 of an iwlwifi-next
+  batch. Saved mbox: 16 messages, no replies, no stable Cc. A lei search
+  for the subject returned only that thread.
+- [Phase 5] Callers via `git grep`: `iwl-drv.c:1399` (gated on
+  `enable_ini`, default `ENABLE_INI`) and `iwl_dbg_tlv_parse_bin()`. The
+  `apply_config` call sites are in `_iwl_dbg_tlv_time_point()`.
+- [Phase 5] The `iwl-drv.c` TLV walker bounds `tlv_len` against the
+  remaining data (lines 846–858).
+- [Phase 6] `git describe HEAD` = v7.3.6. The file blob equals
+  `ef292778d590e~1`'s blob, and `git apply --check` passed.
+- UNVERIFIED: that no shipped Intel firmware carries a conf-set TLV
+  shorter than 20 bytes. This is reasoned from the existing
+  `apply_config` assumption, not checked against linux-firmware blobs.
 
 **YES**
 
- fs/ntfs3/inode.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../net/wireless/intel/iwlwifi/iwl-dbg-tlv.c  | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 70dc0a63c870c..6a1db7d57cc8b 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -1232,6 +1232,15 @@ static int ntfs_writepages(struct address_space *mapping,
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+index 7f2e157ceec39..5576598cc6e7b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+@@ -167,11 +167,13 @@ static int iwl_dbg_tlv_alloc_hcmd(struct iwl_trans *trans,
+ 				  const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_hcmd_tlv *hcmd = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(hcmd->time_point);
++	u32 tp;
  
- 			folio_unlock(folio);
- 			if (err2) {
-+				/*
-+				 * attr_data_write_resident() can return the
-+				 * positive internal code E_NTFS_NONRESIDENT;
-+				 * both mapping_set_error() and writeback_iter()
-+				 * need a negative errno and warn on a positive
-+				 * value.
-+				 */
-+				if (err2 > 0)
-+					err2 = -EIO;
- 				mapping_set_error(mapping, err2);
- 				if (!err)
- 					err = err2;
+ 	if (le32_to_cpu(tlv->length) <= sizeof(*hcmd))
+ 		return -EINVAL;
+ 
++	tp = le32_to_cpu(hcmd->time_point);
++
+ 	/* Host commands can not be sent in early time point since the FW
+ 	 * is not ready
+ 	 */
+@@ -194,9 +196,14 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ {
+ 	const struct iwl_fw_ini_region_tlv *reg = (const void *)tlv->data;
+ 	struct iwl_ucode_tlv **active_reg;
+-	u32 id = le32_to_cpu(reg->id);
+-	u8 type = reg->type;
+ 	u32 tlv_len = sizeof(*tlv) + le32_to_cpu(tlv->length);
++	u32 id;
++	u8 type;
++
++	if (le32_to_cpu(tlv->length) < sizeof(*reg))
++		return -EINVAL;
++
++	id = le32_to_cpu(reg->id);
+ 
+ 	/*
+ 	 * The higher part of the ID from version 2 is debug policy.
+@@ -205,9 +212,6 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 	if (le32_to_cpu(reg->hdr.version) >= 2)
+ 		id &= IWL_FW_INI_REGION_ID_MASK;
+ 
+-	if (le32_to_cpu(tlv->length) < sizeof(*reg))
+-		return -EINVAL;
+-
+ 	/* for safe use of a string from FW, limit it to IWL_FW_INI_MAX_NAME */
+ 	IWL_DEBUG_FW(trans, "WRT: parsing region: %.*s\n",
+ 		     IWL_FW_INI_MAX_NAME, reg->name);
+@@ -217,6 +221,8 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	type = reg->type;
++
+ 	if (type <= IWL_FW_INI_REGION_INVALID ||
+ 	    type >= IWL_FW_INI_REGION_NUM) {
+ 		IWL_ERR(trans, "WRT: Invalid region type %u\n", type);
+@@ -263,13 +269,14 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
+ 				     const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_trigger_tlv *trig = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(trig->time_point);
+-	u32 rf = le32_to_cpu(trig->reset_fw);
++	u32 tp, rf;
+ 	struct iwl_ucode_tlv *new_tlv;
+ 
+ 	if (le32_to_cpu(tlv->length) < sizeof(*trig))
+ 		return -EINVAL;
+ 
++	tp = le32_to_cpu(trig->time_point);
++
+ 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
+ 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
+ 		IWL_ERR(trans,
+@@ -278,6 +285,8 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	rf = le32_to_cpu(trig->reset_fw);
++
+ 	IWL_DEBUG_FW(trans,
+ 		     "WRT: time point %u for trigger TLV with reset_fw %u\n",
+ 		     tp, rf);
+@@ -300,8 +309,13 @@ static int iwl_dbg_tlv_config_set(struct iwl_trans *trans,
+ 				  const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_conf_set_tlv *conf_set = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(conf_set->time_point);
+-	u32 type = le32_to_cpu(conf_set->set_type);
++	u32 tp, type;
++
++	if (le32_to_cpu(tlv->length) < sizeof(*conf_set))
++		return -EINVAL;
++
++	tp = le32_to_cpu(conf_set->time_point);
++	type = le32_to_cpu(conf_set->set_type);
+ 
+ 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
+ 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
 -- 
 2.53.0
 
