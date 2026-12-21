@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883765;
-	b=KLCWLhOx2OY7Fw6JKcM0cTJI6VvXMa+m3c5w8941/yiU6h8w2ulZceTh4ME6Be1dAzD3
-	 WgW7wKOESjvKK8PTY12+7rk7ZrWsUrJo7S5ds64hhRPJKfX53g19KVQuPdqP9niy5ATQW
-	 Bq+BJ8mBSqXpsqUW5cbh1s+47r6HJa0+/Pml4qCX6juHLKaPN0QSgj151WUqCHJfHRxJA
-	 vRAVWmjy1WitkB7jCuMf2hoZ+YLrocxrSyWyz38rqPGj4bJWGMJDwIkeQJMoYEwwP044j
-	 Zc+K+gbLFRopmgWlKBTGjJo/JLs6zPiMIE0ImGfjsHQNkbZ1EmFg2XRnF5bCIfI3Svw==
+	t=1797883774;
+	b=aR5QbyeJr6MZ9VGJISAuWy+AmMSj4dO/ZmVXbiu0+bbKa2Dj4WoC8Om/9J0XFRSXkSgY
+	 FLJrETjmHH3b05BwHgQMMXhjBLN+KxoqiV5oOpR/HOQhoOdmLSHxJyWC8/t/ntrJPI7FB
+	 SxQsK8YC8CY9Kd5Y0wX4WDmaSCgPQkggMiew5Ec1qMOnXvrt+oJUgpRUo66NrFf0R7KOc
+	 y008Et9lZ4hkVbEkGU0+3bQ1Ok+nEx6ZNqpyL7SVR33k1/Q9jvb1NTeKID5Nrd62s254g
+	 eZyjw1zLvNi+WyCn00/kGegz8EM2yGPUZj1ynAkb3b0KhXKBYHaAzsHeymD+MG1fhBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883765;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1wOcgP8f8ItV/GN0TvYTBimsKF3P3TmP55Ew7uu8Mpg=;
-	b=ZQ9oLTLnRYc7cLP2JR99qk6QkdhcisVX1Fz4nYNtS1EF61ajgUGtdDWeKmZ4Ew9qnCU4
-	 C7aorGaz6D68gEOgIBmp9/nzlBNPR8Lj4VCj0nZ0Towklbmi96WYttHAA98g3bmY41NXK
-	 38CoIU3C/iQgwk1mO4mo9wRfTqOpOpGgj/ItkjGAlOUn+zFVnvGqvsUuCVEM8TEQWm5Mr
-	 36sNHiOcoykDlxDO8chopSpiMlLXAMRSaJfSxi1VpXuD9o8DJ5J7OxBsLApgBC1jnGIKH
-	 0rmLcV/D4p9WJGAxfm3OWUXyO1qc8Nh3qBUMCGaXMmZHXKa9vYk22rTNWox5ljKZAeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883774;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=WeKVEbY1GYGVctN5Wr02uF7LFd+iLFZunMUkOUJoDSU=;
+	b=dBcfSuxixgme7/UQPQy1B4gHrsvQ7V+KgmfBnsDcwqFOjWPW+ZHyUvUFVqnUz5jgvVR4
+	 3MPy/qLynvP3YaG2qbKG/E2+EZuMzW/oFesk/WaRaDQZ4bVcrcooSXK+CJOwL9kgsJvjJ
+	 TQatFoMzNqnGEiUWRhPoYFykf2K1oqy0cEQi0+UL3LGT1m/J0VgjbaTJJTWt/NVAaaQ7H
+	 hpbtFudhSiUQIe4QYI/e1gm6kZDgDPS3lSxRgGI+iH5wDxbmy8AyG0zAB1T7nvc8dUk/Y
+	 eDRrv4/f251/qTYD5tOcGYDWQrGlKLxyctT/jAvjUw7QJXmsMQovhUQwqfXmSKv450Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=maC7kt5K;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuQP20Rg;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8564606A31A;
-	Mon, 21 Dec 2026 20:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8564606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373B9606A333;
+	Mon, 21 Dec 2026 20:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373B9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=maC7kt5K
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1797883757;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=1wOcgP8f8ItV/GN0TvYTBimsKF3P3TmP55Ew7uu8Mpg=;
-	b=maC7kt5KxDPrBMODpQt7+3gCiIgtWDE2Tjplewcq3ZRqLVGqiAv13STJvD4gieRXO03vYo
-	xZMyXYIgISiuZezrpISVO2S/X5u/KrxtAaRKh12BbW654aeWgKh39xnDJ/Ja1HF7iQXpfZ
-	ZxlDC6WJOPHA1VwLbzzOB64hNQUYxPM=
-To: "David S. Miller" <davem@davemloft.net>,
-	Andreas Larsson <andreas@gaisler.com>
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Imre Kaloz <kaloz@kernel.org>,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stian Halseth <stian@itx.no>
-Subject: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the time data
-Date: Mon, 21 Dec 2026 21:09:01 +0100
-Message-ID: <20261221200901.515739-1-stian@itx.no>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuQP20Rg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797883773; x=1829419773;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=WeKVEbY1GYGVctN5Wr02uF7LFd+iLFZunMUkOUJoDSU=;
+  b=RuQP20RgGxHT8SNfX4YlAlMvqXboX+1iVfZqdOvP3VRe1iw+1LVpCHrR
+   5IWQe2VpYgJjjfy28iDlqV8PjYLK2ewsSQ0rtsjvRUl2qoKRzXYJX35Y2
+   Co9eaWVegPdfKa7HXDvk8WYXRQ8XtuBr9kW8KqW7aL8LGpZBtJgZqhk78
+   Z5httL3xQZxQzSe5+IOF9rVw9J3w0xKoj9p5IkIdhaQLeQgQzDsyIgQEG
+   mri5GA/2qsnSbE6kHPUZmwyr7pf1P/tFBr1VGOcVNLuNM9y71KbJqx3w/
+   SZAbyfussaVkybirI32ZOYbyNtQB6A2P4/FrpMcOJyyfxvBb0W9juiBq4
+   w==;
+X-CSE-ConnectionGUID: UIiPk66vQwqGZtsWJM4gCA==
+X-CSE-MsgGUID: PZt418EjRzyf8QFHDOHQfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6923850"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6923850"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:09:32 -0800
+X-CSE-ConnectionGUID: OmLmJbDoR1eLpiCzQdlWrQ==
+X-CSE-MsgGUID: 4+heqV8QTtmj2bZMQ26BfA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="20555306"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:09:30 -0800
+Date: Mon, 21 Dec 2026 22:09:27 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Joscha Loos <j.loos@posteo.net>
+Cc: jic23@kernel.org, dlechner@baylibre.com, andy@kernel.org,
+	nuno.sa@analog.com, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] iio: buffer-dma: reset next_dequeue when buffer is
+ enabled
+Message-ID: <aymHd8t9GmQQuMv4@ashevche-desk.local>
+References: <20261217150207.d773ad75835c4f47@analog.com>
+ <20261221195059.384822-1-j.loos@posteo.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,70 +81,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221195059.384822-1-j.loos@posteo.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The vDSO time data page is written through the kernel linear mapping.
-Userspace reads it through a mapping that is placed without colour
-alignment. The L1 D-cache on sun4u is virtually indexed. When the two
-addresses differ in colour, the stores of the timekeeping CPU leave
-stale lines behind the user alias in its own D-cache.
+On Mon, Dec 21, 2026 at 07:51:16PM +0000, Joscha Loos wrote:
+> Reading an odd number of times from a DMA buffer can lead to a
+> desynchronization between which buffer is submitted and which is
+> marked as next dequeue.
+> 
+> When the buffer is created or reconfigured,
+> `iio_dma_buffer_request_update()` appends each block to
+> `queue->incoming` starting from block 0.
+> Later when the buffer is disabled and re-enabled,
+> `iio_dma_buffer_enable()` submits block 0 first, regardless of which
+> block was read last. The value in `queue->fileio.next_dequeue`,
+> however, is not reset and therefore depends on which buffer
+> was read last.
+> 
+> As a result, if userspace disables the buffer while `next_dequeue` is on
+> any block other than the first, userspace reads stale data for one
+> block-read after the next enable.
+> 
+> The fix resets the `next_dequeue` to 0 before the buffer block is
+> submitted.
 
-The seqcount does not catch this. The line with seq and the lines with
-the clock data are refreshed independently. A reader can see an even,
-unchanged seq together with a mix of old and new fields.
+...
 
-On a Sun Fire V240 clock_gettime(CLOCK_MONOTONIC) through the vDSO is
-then wrong for most calls on the tick CPU, by up to a second. It
-happens in about half of all processes, those that got the other colour
-at exec. The syscall is correct. A deadline computed from the vDSO can
-already be in the past when the kernel gets it. The InnoDB log governor
-thread in MySQL spins on ETIMEDOUT this way.
+>  	queue->fileio.block_size = size;
+>  	queue->fileio.active_block = NULL;
 
-Flush the page after every update, as arm does. On sun4v
-flush_dcache_folio() does nothing, since the caches there are
-physically indexed.
+> 
 
-Fixes: 9a08862a5d2e ("vDSO for sparc")
-Fixes: 7c5fc16c7a56 ("sparc64: vdso: Switch to the generic vDSO library")
-Closes: https://github.com/sparclinux/issues/issues/94
-Signed-off-by: Stian Halseth <stian@itx.no>
----
-v3: rebased onto v7.4. The header that v2 added a declaration to is
-    gone. The hook is now a static inline in a new asm/vdso/vsyscall.h,
-    as on arm.
-    Tested again on a Sun Fire V240. v7.4 has up to 98% wrong vDSO
-    readings, with the patch none.
-    Dropped the tags from Thomas and Imre since the code changed.
-    v7.1 to v7.3 need the v2 form.
-v2: https://lore.kernel.org/all/20260925080250.2874750-1-stian@itx.no/
- arch/sparc/include/asm/vdso/vsyscall.h | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 arch/sparc/include/asm/vdso/vsyscall.h
+This blank line is not needed as the new code belongs to the above group of
+initialisations.
 
-diff --git a/arch/sparc/include/asm/vdso/vsyscall.h b/arch/sparc/include/asm/vdso/vsyscall.h
-new file mode 100644
-index 000000000..9567c3cd3
---- /dev/null
-+++ b/arch/sparc/include/asm/vdso/vsyscall.h
-@@ -0,0 +1,16 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_SPARC_VDSO_VSYSCALL_H
-+#define _ASM_SPARC_VDSO_VSYSCALL_H
-+
-+#include <vdso/datapage.h>
-+#include <asm/cacheflush.h>
-+
-+/* The user mapping may alias the kernel one in the VIPT D-cache. */
-+static __always_inline
-+void __arch_sync_vdso_time_data(struct vdso_time_data *vdata)
-+{
-+	flush_dcache_page(virt_to_page(vdata));
-+}
-+#define __arch_sync_vdso_time_data __arch_sync_vdso_time_data
-+
-+#endif /* _ASM_SPARC_VDSO_VSYSCALL_H */
+> +	queue->fileio.next_dequeue = 0;
+> +
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+But do not resend just for this, I hope Jonathan can tweak this.
+
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
