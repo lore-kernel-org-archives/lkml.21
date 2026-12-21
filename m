@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848040;
-	b=I9wEWAHbtVYOn+kkWhcGnQ4smFCuzanLe5tb4Ua1B32xbaCoGzkZzP63szpu9DbW+cgU
-	 O9R/GshTfNdFBXefnXaxg6QGS80mLrTffaNT3Mc8/14hKUUWt6Vo/cSCM7MYbceapptqJ
-	 fPxwVXWnhsjWjj9kWjrX/eQkTQ4uXZKzBfnxah21kpeGCi1IUR6gNXZ4yyGYRJ5PlmjVo
-	 /vn5G/L2C+FQenFhs3hD092W0Op6vzd57cpycwTIBtHUPWxY7rrfdg40TfBwXmqxa2be9
-	 Lb0tbEG9qK99bUj5dgB7hYxh/IlLCzdKrVv+LhFEl8kANzZ9OJZ44nznzAX8yNF2YCQ==
+	t=1797848170;
+	b=d/roVzamcEkrT12ozEqARbynbpISBXgqEamMRZKZMoXEUuhYw+7wZUpjvhmEwQpXoi0T
+	 aVBAI6B0Jaf1iG3wZj/u7YaeA0xCPUFQ5YM5F0JX+QrQTxvp4iDF1jztOCKebMHxCJgVU
+	 AdT9x9Q3I5GKOcN24XhIUyDRBJ95Wn1NaXGSu8Z/DWecMjytatXDIwq84Al3nsB2ifJ7H
+	 YQxPp9hy9AIP/iviAJH10TL++367mzcpZ2rlSItMHK3wPv80pmyBKlSQWHQLbAZCUlc5e
+	 ik+AywlRBnMZgIectrknK1s02ggd51Ab2542AMKaVVvxHFbb/qq4CEGtrBp5LxAvp+Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-	b=tH60JqyNOafBITwAB1L150A/NiHQVTdXIOK5BvQ481OJ7zuiB7To4kS6KXyKiQszDiEK
-	 pSwPEldGIM5ZB+PJ1xFv8y7b3eWeFB8JIlsP5WevFuBKVJaZPMWWvHGglSphLbG3vA9+o
-	 cZkglgTan6U0stxl/Ke+detv7nwnfrie8c8op6AFZ0Skurzh6rSuMvbfcEb+F3g3n3hNx
-	 PEWkNm5jB+nvgSqJ/xwAcX/tqej12hg6E3/lnFJ58UpMD7lDpJYoS1W3PUlHnbPhhsfJg
-	 wFhoTAZ4aobIVQLZexduQAV+FJrdap193kMqfYKRhpfCQIYzEAX/+Yiv9LtK5yoXP5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848170;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=laNVquqeRLZQOtJ0jwdd5UpBhINbF5paZvQ+nAZWUKI=;
+	b=C1oXSEhLRvbWFtCwuxTTAsBKVG2DZjtUA+0iRF+pXJuZnb9GoF/QRAQiRzkEIpzt2oy0
+	 28YR3EVjGzKM+9q/Ha0sRwBtK7yf7R/zB6qjjO4F0jqzl3S/Rx6Y4HCBUJ4h8qKFdBY7C
+	 P1SgHe38xposW1HPmhnf233LM7qbN+bWi0ZgfiImZaMcNnWcakOuRLUQXz44AFKmzUdy9
+	 +pjKLMxs3s/HHLuoB3uwNCkFr30itZYhI0FnGo1sWZuo1iQ79Q468521g5Y780xxIy8sK
+	 gMj8tDaLfchehVW8gAIv33zMiO/JxuBWbyFECXLppQ1QmvkWuUiXGG57pJfi54s88RQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fCy1/suw";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyDN+weh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06AD4606A339;
+	Mon, 21 Dec 2026 10:16:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyDN+weh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797848169;
+	b=rwzQOBRUe4pywe7ivHQN1ZboIz2OeXdUithL2tiw6kEKywZaakDg4rrzsN6gS7w1VA25
+	 +U3UiSp2zdrTZO6w7sbPW1MeoKqWWt/CLqdho3bvnbOAm2KltN09Si/BpG5E9QYdbFGR9
+	 pw3pbt61Q1tZuSTnvK4Mthma78MZnFvW83fISOYbn7STJy53Lsxr8STqfMta7uJesF2/o
+	 sYbpsZdTeQ3fjc5LsFgJ5g8x4/7NbAA1VGLloH8LbmnNVOSPpWd6UCrU85nJG7M8utngZ
+	 QzWlv+qqkSsa/V+zr2lwK4gAZc0HLTWo3DnEnlvccDBxt20wy5vnDx8AFQZrHJEub9A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797848169;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=laNVquqeRLZQOtJ0jwdd5UpBhINbF5paZvQ+nAZWUKI=;
+	b=2xd4W+twUSkqaClPwDu3B4kVYfDVhhX7zYlLrSfVt3TGyaAS0DQNo6P1bEWBZiSITRyF
+	 TnH6rZ9qwAUIp4K5XTioDNERZRI8g8SkInwQxeC8sP6bUJWd6E6sgGhlJOGAhBCzs5Kce
+	 BK4tQ/LRNDAex3Ue4tnxZKpQP1Fz143eb/VYe5TuuPN2sIXhnYEd4QTnzaEYA9GZHEJDd
+	 6md2hL85/QaSY71f8Q15BraX28Q4UUDMqie74tfmMQiQco8SBF09Wrh6xeJfac2kBrf3B
+	 7HoLqZaSI/eHJueP6NJ1ATle4uQP0POfE10kY/LRUUTnV+X2aR+gUgwBbC51ruifJpA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A13606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A13606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCy1/suw
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c568ad69ddso2691055e87.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:13:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797848038; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p9O9+7SKUGEjpo2IMZ/9Zf1kzco8Fo3pOy/L9aQAN+csqOhdFu72P3vnlTzq9yulop
-         mCb70wstqWWCzFOHxSBzT0f+cQyYbTX/pNNbQrNY5j0D6k8wCjty9Anh3xrcVCXtVq/n
-         rAiZdHHNjcvmw37gq01FaskAsNfvWfda5oqnpvxwY3WFyiNVFTdqEv2T/sVM5nm2VeHY
-         YRr01xnrY0WmSsL1kpNe9MRnJOMDq9V+tQQ1ujD4l0z12iopSlfiSl628BXgEX4WnNuF
-         a8me8xyxqJOTDWfHlhChFYyr+La4okvSoqGbTaOa78hwBBg/S7rLs66kEXe4QZ+frJ+z
-         ZLzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        fh=XnnGshm6MWnfKzbJdydYgD6kSp4rVRHkhZES0FLniDQ=;
-        b=AzPw/nPbaXgMaA75F9Mz0nPF2HN9p+W//ErtfdO/eitzBk0oLuFMUvjPPIK0FNzyQk
-         EfVJorqK8IioF9m6TS3f6Pn4Vh0WJOlLF77ovz4/0b2nbkfDjGebGB3xZks/KUjY+sOK
-         tIm5B9+WUFCUbnUChOjmDCsyzF7xtQsamA7jjS6RvsNfj1Avb4SNCRnxiFcycoskseKJ
-         /rOnW3LVvcNfNmN1rd+DWaS5GlVgjKeFjJJxDFBbsOcK921R5RVf6AolaHz19ha4BtlQ
-         zYZTXrQehp9SP8A7WmjmP4LoWZzesP047v9sOT+pSs0S/I+4VaX4ruxG5ReVdXh0q+O4
-         p9cA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848038; x=1798452838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        b=fCy1/suwQiUWJhZ7fEWuBfdDB0/emgTrY/TZR5bx0ciM+nHmRQQT0DfStjkME8Pdo6
-         BRfr30oYF9Wqwb4OaGDZ2xwBSNxvF714TykCdmMk2qZUc+kzZ6ChD3s+kPkstVUEFwZY
-         DLZnrvUguB5mEvpuYGfMwCinsNTWAC6DULSXKoVGdBeyeEz9qPaHTC6TVRm4rhCAscgM
-         L5CaKclhJRGjEviJdn63lcStFcUI0zPrtYXmTqtfkQKC2FgkxD9bN4P4yMMqiwcnYj6X
-         rMB/gBXSU/2yo+jHdZTbNC+7cI5i9ww94I2FqFyp0P58YyeQ75voZf5vCgvjJF7iy3H5
-         CnWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848038; x=1798452838;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        b=O2RSKjyCtVQtYunra/SRJdY9xqK2lai1Z9aKdh6mcadiYqTSVbQ4kHftODwG1MIM1A
-         sJMvhycTJ1jocdygm+pOrwwp9+ycUmHJADD9esM/Ce6owQpFF9MQjYM8YdJeKmWOlqO+
-         MzQc90lfkX/iARwl0LjSo4c7g/9Kg0eHrjwmB/QZRcCKnJJYcrqkFIgiXPQrmqEuRUfa
-         zoCSJLF/78BYUBmzhndU3X41tckFlcYB5Unpxrl1iiGJkwQzoGrRD24YlgzCs0sDE22+
-         o8EbUTqP7dfvhu+b8MYuj1huug2HMc5O4nOvTc4l7qmFhwrw86aZjXsIGB0mCgw5CjH8
-         aAUg==
-X-Forwarded-Encrypted: i=1; AL+hErEZd4WsvbjRtafpwXjhKAOunKVPSTW1irx4PN9Yurbuju92Cgan8iNCg3/5NZym0mwHizoq/5zk5ig+8Z8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhU1+i8DcOSqwVROjr5hRjRXO1tHtai6eO1fbj/V6D3QsYYPwS
-	nKO/T4j++9+RprRJMKNzNZIzz+quQo6tIR9Ysydjkho3PtwWP8Te8Pg3AwWkXQ0a5HtJp26hH7p
-	Pv2je/39MpPyLSWcWx8WdVcHxxt7Funs=
-X-Gm-Gg: AZFdTZclXijA5PFj8DxFIDLs47K9SBK3lAwBI2k7fy9lsRHKig+wTqZ4Qw+oTzO35q7
-	ls6mY6Jg6MckwuRmoBZECqyeLzw/lnLudxoEhMfTU2R3NvGOSmLk36a9Kon7CTr/3hqJDDyZV2H
-	r4abMzYS3wWSFaGHJMoRgmAoEivqhsBrjbo0mG8f9IROydNPTHWSILIa/j64Nmxn0pj8sEj+f8c
-	kdYXhYbmpnpebWqXunAP7yfjZUjpqgoxRK+VqsSYW+8Uzth3g6JS+47RJE/5u0bqqD9VJVEvZNA
-	mIwMiweInZhQ1p3GXT5GKI16WT+nH0BpK/h+9NZniZ3yj5aBqQ9IHEtC2LxU9G44Qm4qryf3r/f
-	WY+G+LJ9pIm7/GqY/dfXUJ59LP5yOZy84MyzUYla6N3MQgTDDTk9gRmXIh57XT50riDgxSyiEGB
-	eBUPsvA/NzVms=
-X-Received: by 2002:a05:6512:10d6:b0:5c3:a38e:cb0d with SMTP id
- 2adb3069b0e04-5c580a69143mr1355580e87.58.1797848037504; Mon, 21 Dec 2026
- 02:13:57 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id BF9C61F000DA;
+	Mon, 21 Dec 2026 10:16:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797848169;
+	bh=laNVquqeRLZQOtJ0jwdd5UpBhINbF5paZvQ+nAZWUKI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cyDN+weh7vWGjQ7TABY9tfXTk2ofDY7PTHFN1fqnbswyTkJfWPPtBVc1QAGlLKWwW
+	 MrCE8Hx3KsOwknBmsMzNjRbZilYCYvxwtsQT3dZB/m5DwQTKVu9x6BHXcnFQ/3gRGg
+	 nqr4/K3rvy24zcUNMTWKmvyRT3bpsiSjOVOGtsxHlCa4X5slMmRDtWH73X+SP5zuLl
+	 2CPaKi0AUSpp77KBSvqJpTRS8HT1VF9jUO3oroZiy0to09Ky4Hygpw11xzqNk0RcZ6
+	 1B6ZVnTwamue0gDmTzwzYVzf07CY/RPJ3X4XQGzerN/WpPQ4B8nSko9NIxMBypD86d
+	 3sgATDG7j+1pg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4767E5615D;
+	Mon, 21 Dec 2026 10:16:08 +0000 (UTC)
+From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
+Date: Mon, 21 Dec 2026 10:15:56 +0000
+Subject: [PATCH v2 01/11] dt-bindings: iio: frequency: add adi,admv1355
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,90 +82,251 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220064108.9457-1-wujianyue000@gmail.com> <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-From: Jianyue Wu <wujianyue000@gmail.com>
-Date: Mon, 21 Dec 2026 18:13:43 +0800
-X-Gm-Features: Aa3M54o0MeIakhULIyWP-XjzbPMGcrAwqv3ZgMe_NNp__cwLWLxPqOVi8qo1AMY
-Message-ID: <CAJxJ_jjNJGObJnVLMwy5rzvXrMdT11YW8cUZYKb9T9gM66OpWA@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-admv1355-driver-v2-1-c8e081967204@analog.com>
+References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+In-Reply-To: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
+ linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org
+Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=7331;
+ i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
+ bh=1Ykg+Vbg1uq3ZqK2cK/IBPPHduUyEJM34GEExDNjfZE=;
+ b=1VSD48i/LGdb65zUBwD/Xp7mE/U42Bcp0ikbyLq500pvr1EXcAECntaw56Io2F1Mdw8PRQb4H
+ tQ9iB5k5lPkAaU03bJ6pHvvza1pf0k7tpfJBFSLYwAESwM5PqI7UxJO
+X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
+ pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
+X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
+ with auth_id=561
+X-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+Reply-To: rodrigo.alencar@analog.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 6:49=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
-e:
->
-> On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.co=
-m> wrote:
-> >
-> > Attempting to hibernate a system with an active swapfile on a network
-> > filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-> > dereference.
-> >
-> > Network-backed swapfiles have no underlying block device, so
-> > claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-> > __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-> > SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-> > kernel, automatic hibernation crashes in find_first_swap() and
-> > SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-> > the NFS swapfile precedes a valid block swap device:
-> >
-> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
-> >   RIP: 0010:find_first_swap+0x64/0x80
-> >
-> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
-> >   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
-> >
-> > Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helper=
-s.
-> > Regular swapfiles on block-backed filesystems remain eligible because
-> > their sis->bdev is non-NULL.
-> >
-> > Verified with an in-kernel loopback NFSv4 swapfile:
-> > - NFS swapfile only: automatic test_resume returns -ENODEV without oops=
-.
-> > - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
-> >   /dev/vda, and automatic test_resume skips the NFS swapfile and comple=
-tes
-> >   snapshot write and restore on /dev/vda.
-> >
-> > Fixes: 21bd900572f3 ("mm: split swap_type_of")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-> > ---
->
-> Reviewed-by: Barry Song <baohua@kernel.org>
->
-> I'm also curious what would happen if the hibernation device were
-> zram, which is a block device but not persistent storage.
+From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-Hello Barry,
+Add the devicetree binding for the Analog Devices ADMV1355, a 17.7 GHz
+to 55 GHz wideband microwave upconverter. It integrates an LO chain with
+a x2 multiplier (8.85 GHz to 27.5 GHz LO input), an I/Q mixer fed by
+baseband, complex IF or IF hybrid inputs, and two switchable RF output
+chains. It is configured over a 3-wire or 4-wire SPI.
 
-Thanks for the comments.
+The LO input can be described as a clock. The clock is optional, as the
+LO source is not always a clock provider: it can be a synthesizer
+modeled by another subsystem, an external instrument, or external
+hardware that hops the LO frequency and selects the matching filter
+settings through the ADD_F balls. The device needs six supplies, and has
+optional reset and chip enable GPIOs. Up to four devices can share a
+chip select, selected by the CHIP_ADD0 and CHIP_ADD1 balls, which is
+described by the standard spi-device-addr property.
 
-claim_swapfile() sets a non-NULL sis->bdev for zram, so it does not
-trigger this NULL pointer dereference.
+The mixer input in use depends on how the board is wired, so it is
+selected by the required adi,input-mode property. The baseband
+common-mode voltage property only applies to the baseband input.
 
-However, hibernation does not check whether a block device is persistent.
-If hibernation selects zram as the target device, it writes the image
-into RAM. Even with a zram backing device, zram_write_page() stores new
-writes in RAM and the slot table is lost on power off. The write can fail
-under memory pressure, or finish and lose the image after power off. This
-is existing behavior before this patch.
+Co-developed-by: George Mois <george.mois@analog.com>
+Signed-off-by: George Mois <george.mois@analog.com>
+Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
+---
+ .../bindings/iio/frequency/adi,admv1355.yaml       | 162 +++++++++++++++++++++
+ MAINTAINERS                                        |   6 +
+ 2 files changed, 168 insertions(+)
 
-The block layer has no flag for non-persistent devices. We cannot reuse
-BLK_FEAT_SYNCHRONOUS because persistent pmem and btt devices also set it.
-Can we add a new BLK_FEAT_NON_PERSISTENT flag in a separate follow-up?
-zram, brd, and null_blk can set it so hibernation does not pick them as
-the image target. Hibernation can then use another persistent swap device
-if one exists, or fail cleanly instead of losing the image.
+diff --git a/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+new file mode 100644
+index 000000000000..f30f1ee6974a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright 2026 Analog Devices Inc.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/frequency/adi,admv1355.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Analog Devices ADMV1355 Microwave Upconverter
++
++maintainers:
++  - George Mois <george.mois@analog.com>
++  - Rodrigo Alencar <rodrigo.alencar@analog.com>
++
++description: |
++  The ADMV1355 is a highly integrated microwave upconverter optimized for
++  wideband radio designs operating in the 17.7 GHz to 55 GHz RF range.
++
++  The integrated local oscillator (LO) signal chain accepts LO input
++  signals in the 8.85 GHz to 27.5 GHz range with an internal 2x frequency
++  multiplier, programmable harmonic-reject filter, and I/Q phase-adjust
++  circuitry.
++
++  Three frequency translation mixer modes are supported: baseband I/Q
++  differential input (DC to 12 GHz), complex IF input (1 GHz to 12 GHz),
++  and IF hybrid input (8 GHz to 12 GHz).
++
++  Datasheet:
++    https://www.analog.com/en/products/admv1355.html
++
++properties:
++  compatible:
++    const: adi,admv1355
++
++  reg:
++    maxItems: 1
++
++  spi-max-frequency:
++    maximum: 50000000
++
++  spi-3wire: true
++
++  spi-device-addr:
++    maxItems: 1
++    items:
++      enum: [0, 1, 2, 3]
++    default: 0
++    description:
++      Chip address selected by the CHIP_ADD0 and CHIP_ADD1 balls, allowing up
++      to four devices to share a single SPI chip select. A ball left floating
++      reads as 1 due to its internal pull-up.
++
++  clocks:
++    description:
++      LO input clock. When absent, the LO input is driven by a source that is
++      not described as a clock, such as a synthesizer controlled by another
++      driver, or a test instrument. In frequency hopping systems, external
++      hardware, such as an FPGA, switches the LO frequency and selects the
++      matching filter settings through the ADD_F balls.
++    maxItems: 1
++
++  clock-names:
++    items:
++      - const: lo-input
++
++  dvdd-supply:
++    description: Digital supply (1.8 V).
++
++  vdd-bg-supply:
++    description: Bandgap reference supply (1.8 V).
++
++  vdd-lo-supply:
++    description: LO signal chain supply (1.8 V).
++
++  vdd-mix-supply:
++    description: Mixer supply (1.8 V).
++
++  vdd-vga-supply:
++    description: VGA supply (1.8 V).
++
++  vdd-drv-supply:
++    description: RF driver amplifier supply (3 V).
++
++  adi,input-mode:
++    description: |
++      Mixer input driven by the signal source, as wired on the board.
++      baseband - baseband I/Q differential inputs (DC to 12 GHz).
++      if-complex - complex IF I/Q inputs (1 GHz to 12 GHz).
++      if-hybrid - IF hybrid single-ended input, IF_HYB (8 GHz to 12 GHz).
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [baseband, if-complex, if-hybrid]
++
++  adi,baseband-vicm-microvolt:
++    description:
++      Common-mode voltage of the baseband I/Q inputs (BB_IP, BB_IN, BB_QP and
++      BB_QN), as set by the source driving them. At 0.5 V or less, the mixer
++      gate bias must be set manually for the given voltage. When absent, the
++      mixer gate bias is set automatically.
++    minimum: 0
++    maximum: 1550000
++
++  reset-gpios:
++    description: GPIO connected to the active-low RST pin.
++    maxItems: 1
++
++  enable-gpios:
++    description:
++      GPIO connected to the active-high CEN (chip enable) pin. CEN must be
++      held low until all supply voltages are stable and RST is deasserted.
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - dvdd-supply
++  - vdd-bg-supply
++  - vdd-lo-supply
++  - vdd-mix-supply
++  - vdd-vga-supply
++  - vdd-drv-supply
++  - adi,input-mode
++
++allOf:
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++  - if:
++      not:
++        properties:
++          adi,input-mode:
++            const: baseband
++    then:
++      properties:
++        adi,baseband-vicm-microvolt: false
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        mixer@0 {
++            compatible = "adi,admv1355";
++            reg = <0>;
++            spi-max-frequency = <1000000>;
++            spi-device-addr = <0>;
++            clocks = <&lo_input_clk>;
++            clock-names = "lo-input";
++            dvdd-supply = <&vdd_1v8>;
++            vdd-bg-supply = <&vdd_1v8>;
++            vdd-lo-supply = <&vdd_1v8>;
++            vdd-mix-supply = <&vdd_1v8>;
++            vdd-vga-supply = <&vdd_1v8>;
++            vdd-drv-supply = <&vdd_3v0>;
++            reset-gpios = <&gpio0 88 GPIO_ACTIVE_LOW>;
++            enable-gpios = <&gpio0 89 GPIO_ACTIVE_HIGH>;
++            adi,input-mode = "baseband";
++            adi,baseband-vicm-microvolt = <250000>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index db097828036f..4990c4430bc8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1893,6 +1893,12 @@ W:	https://ez.analog.com/linux-software-drivers
+ F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1014.yaml
+ F:	drivers/iio/frequency/admv1014.c
+ 
++ANALOG DEVICES INC ADMV1355 DRIVER
++M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
++S:	Supported
++W:	https://ez.analog.com/linux-software-drivers
++F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
++
+ ANALOG DEVICES INC ADMV8818 DRIVER
+ M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+ S:	Supported
 
-Thanks,
-Jianyue
+-- 
+2.43.0
+
+
