@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874423;
-	b=ZAhNpBEOH2a+9y50SA55xMdM0ocxQ63Wx/8F8IuAaJfP0qF0+zkAzf8t0pdFNB0GCOE/
-	 cq+OUrvJvHxvnik7RBCTRrbDKBMWfSXlyNKyA1nFwoEt2eA+3U5rwlN+pSx+gy3GWHZiV
-	 VG5kiGvHlZLgETV+LwzYYkmV9BFkLWHgjzava1qBxZCaJFFJPjbOQmtPTrqmWbZ0+AuXb
-	 NEQbJ6B58+46y7DdjUbeCrtlgGyHaI2sQtPRo60Y/UDRMgxdf/M/NW/P4EDzUi5WDFk+X
-	 py+7u9EgtICm1ChbfHoE8Urv00e33vkW5fLtgGiiqyjrP8CKAe7FsoHkPSoG9B71Yow==
+	t=1797874419;
+	b=yI2Q66v2nr0jTyfbaqRevxY71BTh4YATwE7CFqysU/1EwMZi/4/u3Dfz6YanDdO89ZLE
+	 Z6IBCqxO5Uz8d6LCKaMR9c1mQ+Kd/VBatPApsQpF8CR5Crpcekp3WFOw16xdyYmlqJ833
+	 OMcB6hRvQQPm4HTIkfx4kgMycLfpeJsd+Bo0wQ2/3V0Uq+Ad4+zfILO6ya54gBxaI0ycD
+	 +lypNejkW7NHbThyJbqf3fSdjSNhxUhrEFSrAKDEneGsN74j71rFHnJqPvcKUrw9T/cDn
+	 0jvb7yjcl6PrVTXKIWhndoIifPNq4QISbaAX22yNP2drul5CVYq/bSZMwO0V1f1nidg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=x/kshIR1/5aGNnEfnD/4V0h86XspFFeqbHI1NnZlS0E=;
-	b=sfuq8orX9A6gv6Er1lvqtiLZtJ3lj7zQ0AbX8GfnRsyq3uhrZTfpEHcgrRX9s3z6ZiBk
-	 TCkrQkPDNeAWDXmmgNMTGawb5NPdQCLM8vcirutAsyDXHKy5t6GVUKdPUHO5jTO0AlL0O
-	 WDVXweks5xUJtasu8kwBK/bIydiZlmV5vRRWeZz4os3QYhg1TQKfcPA4SRp0UY6Velsd7
-	 kB39WLXu8Utw8oh/D1U6yaqgoLGXwgwXsF8hW+of3HZ8uuXAycQAKgRTlQ4JaTsk2+rHZ
-	 /MHzl8AXfrcJ+Tf36sP1351EgyJaiYKSLCEEcJ8GpyPpjSA7unE7F3N8Fy56aHEWiJg==
+	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
+	b=2kDTebGdDIbexS8A8Ye7QyCe5vgCpzdPJiLPvmrznbENS0vrjGbe0qPIJRvxlAifAEVe
+	 7z+QQR4kr2fBZ4FUEgK2e3NhyQwptBq7aD6ZNY7qYPmDL4jmFNjrV0lHws4ZNqd03LSwO
+	 dKmUebQwRZUqC4a2X30lOJFYgKRsNOs4XXPG1R96UblnZTtyfJgTGSvcwLCf8R1VHkcHn
+	 h+TQmuqSCq0uFOf8Mt95B8MJSilh7ot+uph8Zoza5LBBNupKs8xs1D5IiL6pGlut3jN/G
+	 6WPMsf4zmpEpyIK2c7ehrOorPU99mqmCJSyiGe6MiVAoPfzBlIodKRIMPAT33CtXwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTZVRBCv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3771B607D6CB;
-	Mon, 21 Dec 2026 17:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1738607C8AE;
+	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTZVRBCv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C331F000DA;
-	Mon, 21 Dec 2026 17:33:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7F51F000DA;
+	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874422;
-	bh=x/kshIR1/5aGNnEfnD/4V0h86XspFFeqbHI1NnZlS0E=;
+	s=k20260515; t=1797874419;
+	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JTZVRBCvbbavwOBGF32QQoCSvdwXajk3E3IZmOANvxd3i9Bxqu7nScgR3E9oYQ2OO
-	 WmKSluwgf0EmxAPRrIkVA+hkRGqUP5tzfMeryKNAX56GyCdYcqCBYSRSaPUtTk0KZY
-	 hLgTj8F01P5v6Tv9KjClUzLccOYQ4G20WJizmZyzHjNzbdhliaB3vMg9m2DEbPAv18
-	 AU7usdHJVqJOJTRcYB3g8Xlv0tuJKp+smQYb8zKGlwvyLXbDnK0HGYcG7IzXlUbiHx
-	 YhTfdn/w/AfgKQ/EKF2PJnEzmpf8e4wlZuWZbvsfdyFujFGQcPZKu4ltYNEapG9/h0
-	 b/jLyZUOoXB8Q==
+	b=LTZP5ooEU7WTqNaDk8Dmxj3oNkMV7gqrIq8VFM7RRVaGcYQ3QxYhSi3ddjKrW5+PU
+	 CuIoMtTIlXiPuHNWseHlFoxzPXEKjA/iFxnZkpIZpXSD/LLVnbldzIrl3cOKJYgIlT
+	 QugkGzIrxHMB2l6qTLQ1jHKM+JcaVn9h1ZASAX2GtdrRDRi/ZK1udcNanEzmWo8JfV
+	 MhH6kfj4SlPSdoc+ixsHjpCnpnhsdzCAROm4scc5YZMROWM5iwC9rTHTw/MBI+aQAD
+	 oVBSWOlFu0YXNl+unGgCvOp5T9fr3jfWJp5BMRFruPjjVvV/esTIg2uYcA3awJoU44
+	 XN2Z0zv01Tzyg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Omar Alzand <omaribrahimfadel@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Micron 2200
-Date: Mon, 21 Dec 2026 11:59:28 -0500
-Message-ID: <20261221171316.1184659-653-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] interconnect: qcom: Enable Shikra interconnect driver by default for ARCH_QCOM
+Date: Mon, 21 Dec 2026 11:59:26 -0500
+Message-ID: <20261221171316.1184659-651-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,375 +73,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Omar Alzand <omaribrahimfadel@gmail.com>
+From: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
 
-[ Upstream commit 13af0fe8022a9cf906af214600e885f3bf9e9676 ]
+[ Upstream commit b62f6c2765dce3bc8701d2222e7361edc59aa932 ]
 
-The Micron 2200 (1344:5410) corrupts the last page of reads of exactly
-33 pages (132 KiB).  Such a read uses a 32-entry PRP list, which exactly
-fills a 256-byte small-pool descriptor, and the final page is dropped
-while the read still returns success.  On btrfs this appears as
-intermittent "csum failed" read errors that succeed on retry.
+Interconnect drivers provide fundamental NoC bandwidth management
+required for correct system behavior. Although systems can boot without
+them, power and performance are impacted.
+These drivers need to enabled irresepective of the board variant, design
+or configuration.
 
-A raw-device test (eight O_DIRECT readers of N pages into a 0xAA-filled
-buffer, plus mixed-size background load) isolates it to 33-page reads:
+Enable the Shikra interconnect driver by default on ARCH_QCOM by setting
+ "default ARCH_QCOM".
 
-  pages   reads    bad pages
-     32   23515    0
-     33   17715    1001   (all at page 33, ~5.65%)
-     34   13735    0
-
-Booting with nvme.quirks=1344:5410:dmapool_align_512 eliminates it
-(133280 reads at 33 pages, 0 bad) and clears the btrfs checksum errors.
-Splitting the read via max_sectors_kb=128 also avoids it; writes are
-unaffected.  This is the same quirk the Micron 4100AT needed.
-
-Verified through the nvme.quirks module parameter on a single 2200V
-(Micron_2200V_MTFDHBA512TCK, firmware P1MA0V4); this adds the equivalent
-id_table entry.
-
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Omar Alzand <omaribrahimfadel@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Micron 2200 entry is a two-line hardware quirk for silent read
-corruption, and the quirk it uses is already in this 7.3.6 tree. It
-should be backported here.
+The Shikra interconnect driver is already in this 7.3.6 tree, but it
+stays off in the arm64 defconfig. On the in-tree Shikra boards that
+leaves console UART, eMMC, and CPUFreq deferred forever. The one-line
+Kconfig default fixes that and should be backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [nvme-pci] [add] an existing DMA-pool alignment
-quirk for PCI ID 1344:5410 (Micron 2200). The verb is “add”, but the
-object is a device quirk, not a feature.
+**Step 1.1**
+Record: [interconnect: qcom] [Enable] [build the Shikra NoC driver by
+default whenever `ARCH_QCOM` is set].
 
-**Step 1.2.** Tags on upstream commit
-`13af0fe8022a9cf906af214600e885f3bf9e9676`:
+**Step 1.2**
+Record: No `Fixes:` tag (expected for this review). No `Reported-by:`,
+`Tested-by:`, or `Cc: stable`. `Reviewed-by: Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com>`. `Link: https://patch.msgid.link/20260
+526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`. Author sign-
+off: Raviteja Laggyshetty. Maintainer sign-off: Georgi Djakov. Sasha
+Levin’s sign-off ignored.
 
-- Suggested-by: Christoph Hellwig `<hch@lst.de>` (NVMe maintainer)
-- Signed-off-by: Omar Alzand `<omaribrahimfadel@gmail.com>`
-- Reviewed-by: Christoph Hellwig `<hch@lst.de>`
-- Signed-off-by: Keith Busch `<kbusch@kernel.org>` (NVMe maintainer,
-  committer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable tag. That
-  absence is expected for this review and is not a negative signal.
-- The local autosel copy adds an upstream-commit marker and `Signed-off-
-  by: Sasha Levin`. Those are pipeline markers and are ignored.
+**Step 1.3**
+Record: The message says interconnect drivers are required for correct
+NoC bandwidth behavior, that boards still boot without them, and that
+power and performance suffer. It asks for `default ARCH_QCOM` so the
+driver is selected for every Qualcomm config, not only a particular
+board. No stack trace, no version range, no crash.
 
-**Step 1.3.** Record: The Micron 2200 (1344:5410) drops the last page of
-reads of exactly 33 pages (132 KiB) and still returns success. A 33-page
-read builds a 32-entry PRP list that exactly fills a 256-byte small-pool
-descriptor. On btrfs this shows up as intermittent `csum failed` errors
-that succeed on retry. A raw `O_DIRECT` test (eight readers plus mixed
-background I/O) saw 1001 bad pages out of 17715 reads at 33 pages
-(~5.65%), every bad page at page 33, and zero bad pages at 32 and 34.
-`nvme.quirks=1344:5410:dmapool_align_512` cleared it (133280 reads, 0
-bad) and cleared the btrfs errors. `max_sectors_kb=128` also avoids it.
-Writes are unaffected. Verified on one 2200V
-(`Micron_2200V_MTFDHBA512TCK`, firmware `P1MA0V4`). No kernel version
-range is stated.
-
-**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk entry for a measured data-corruption bug.
+**Step 1.4**
+Record: This is a hidden functional fix, not a feature. The wording is
+about a Kconfig default, but the driver is what registers the providers
+the Shikra DTS already points at. Leaving the symbol at its implicit `n`
+is what breaks those devices.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: One file, `drivers/nvme/host/pci.c`, two lines
-inserted in `nvme_id_table[]`. No other functions change. Scope: single-
-file device-ID quirk.
+**Step 2.1**
+Record: `drivers/interconnect/qcom/Kconfig`, +1 line. Function: none.
+Scope: single-symbol Kconfig default.
 
-**Step 2.2.** Record: Before, 1344:5410 matches only the generic NVMe
-class entry at the end of the table and gets no device quirk. After, it
-matches `PCI_DEVICE(0x1344, 0x5410)` with
-`NVME_QUIRK_DMAPOOL_ALIGN_512`, placed between 1344:5407 and 1344:6001.
-Affected path: probe of that PCI ID, then small descriptor-pool
-creation.
+**Step 2.2**
+Record: Before, `INTERCONNECT_QCOM_SHIKRA` is a tristate with
+dependencies on `INTERCONNECT_QCOM` and `QCOM_SMD_RPM` and no `default`,
+so it defaults to `n`. After, `default ARCH_QCOM` selects it when
+`ARCH_QCOM` is enabled and those dependencies are met. This changes
+config generation (`defconfig` / `olddefconfig` when the symbol is
+unset), not a runtime error path.
 
-**Step 2.3.** Record: Hardware quirk. Category (h).
-`nvme_pci_alloc_dev()` takes `id->driver_data` as the quirk mask (v7.3.6
-`pci.c` around the `quirks = id->driver_data` assignment).
-`nvme_setup_descriptor_pools()` already does:
+**Step 2.3**
+Record: [logic / hardware enablement]. The driver and its `of_device_id`
+table already exist. The missing default means `qnoc-shikra.o` is not
+built, so nothing registers the `qcom,shikra-*` interconnect providers.
+Consumers then stay at `-EPROBE_DEFER`.
 
-```612:616:drivers/nvme/host/pci.c
-        if (dev->ctrl.quirks & NVME_QUIRK_DMAPOOL_ALIGN_512)
-                small_align = 512;
-
-        pools->small = dma_pool_create_node("nvme descriptor small",
-dev->dev,
-                        NVME_SMALL_POOL_SIZE, small_align, 0,
-numa_node);
-```
-
-`NVME_SMALL_POOL_SIZE` is 256. `mm/dmapool.c` then does `size =
-ALIGN(size, align)`, so the small pool blocks become 512 bytes. A
-33-page read puts the first page in PRP1 and the remaining 32 entries
-(`32 * 8 = 256` bytes) in the small pool (`DIV_ROUND_UP` check against
-`NVME_SMALL_POOL_SIZE / sizeof(__le64)` in `nvme_setup_prp`). That is
-the full 256-byte block the commit describes. The same flag is already
-used in this tree for the Micron 4100AT (1344:6004) and the KIOXIA XG10d
-(1e0f:0032).
-
-**Step 2.4.** Record: Obviously correct and minimal. Other PCI IDs are
-unchanged. Regression risk is limited to this device using 512-byte
-small descriptors instead of 256-byte ones, which is the behavior
-already shipped here for two other controllers. No new quirk bit, no
-API, no locking change.
+**Step 2.4**
+Record: Obviously correct and the same pattern as
+`INTERCONNECT_QCOM_MAILI` already in this file (`default ARCH_QCOM`). No
+API change, no locking, no behavior change on non-Shikra hardware beyond
+a built-in driver that does not match their compatibles. An existing
+`.config` that already has the symbol set to `n` is left alone; fresh
+defconfigs and configs that never mentioned the symbol pick up `y`.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: The pool behavior this quirk relies on came from
-`ebefac5647968` (“nvme-pci: 512 byte aligned dma pool segment quirk”,
-December 2024). That commit is an ancestor of v7.3.6. It documents the
-same class of bug: a controller treats a PRP entry that lands on the end
-of the small-pool block as a list link and corrupts data. `dma_pool`
-alignment was the fix, at the cost of 256 bytes of padding per small
-block.
+**Step 3.1**
+Record: `git blame` shows the symbol was added by `24761ddafd5c0`
+(“interconnect: qcom: add Shikra interconnect provider driver”, Raviteja
+Laggyshetty, committed 2026-05-10) with no default. That commit is an
+ancestor of HEAD. The omission has been in this tree since the driver
+landed in 7.3.
 
-**Step 3.2.** Record: There is no Fixes: tag. The bug is device errata
-against the long-standing 256-byte small pool, not a recent regression.
-The same flag was then bound to real devices that are in v7.3.6:
-`c72f9f7bd23c9` (Micron 4100AT; that commit itself carries `Cc: stable`
-for 6.4.x) and `f333182e88810` (KIOXIA XG10d).
+**Step 3.2**
+Record: No `Fixes:` tag. The introducing commit is the one above, and it
+is in this tree. Its Kconfig hunk matches the current symbol and also
+has no `default`.
 
-**Step 3.3.** Record: Recent `pci.c` history on this branch is mostly
-other quirk-table entries. This change does not depend on them. It is a
-one-patch series (the resend says “No changes” from the 7 Nov copy).
-Upstream is `13af0fe8022a`, committed by Keith Busch on 8 Dec 2026. It
-is not an ancestor of v7.3.6 (`git merge-base --is-ancestor` exit 1).
-v7.3.6 has no `0x5410` entry in `drivers/nvme/host/pci.c`.
+**Step 3.3**
+Record: Recent Kconfig history is new SoC drivers (Shikra, Maili, Hawi,
+Eliza, Glymur, Kaanapali). Maili (`fb8190f09bff`) was added later with
+`default ARCH_QCOM` from the start and is the only other symbol in this
+file with that default. No follow-up in this tree adds the Shikra
+default. Standalone one-liner, not part of a numbered series.
 
-**Step 3.4.** Record: Omar Alzand has no earlier NVMe commits in v7.3.6.
-The patch was suggested and reviewed by Christoph Hellwig and applied by
-Keith Busch. Both are listed as maintainers of `NVM EXPRESS DRIVER` in
-`MAINTAINERS`.
+**Step 3.4**
+Record: Raviteja Laggyshetty is the author of the Shikra driver, the
+Maili driver, and other qcom interconnect work. Konrad Dybcio reviewed
+it. Georgi Djakov, the interconnect maintainer, signed off the committed
+patch.
 
-**Step 3.5.** Record: No prerequisite commit is required.
-`NVME_QUIRK_DMAPOOL_ALIGN_512` and its `dmapool_align_512` module-
-parameter name already exist in v7.3.6 `drivers/nvme/host/nvme.h`. The
-upstream commit’s trailing diff context mentions the 1344:6001
-`NVME_QUIRK_APST_BUF_512` lines from `2dde11b69038a`, which is not in
-v7.3.6. That is adjacent context only. The two inserted lines do not use
-that quirk. The author’s original submission context still matches
-v7.3.6: 1344:6001 is “Micron Nitro NVMe” with only
-`NVME_QUIRK_BOGUS_NID`.
+**Step 3.5**
+Record: No prerequisite commit. The symbol, `select
+INTERCONNECT_QCOM_SMD_RPM`, the Makefile line
+`obj-$(CONFIG_INTERCONNECT_QCOM_SHIKRA)`, and `shikra.c` are already in
+this tree. The patch applies in place.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig -c 13af0fe8022a` found one revision, a
-resend:
+**Step 4.1**
+Record: The commit is not in this checkout, so `b4 dig -c <sha>` was not
+possible. The Message-Id from the `Link:` tag was fetched from lore.
+Original submission: https://lore.kernel.org/all/20260526-
+shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com/ (v1, 2026-05-26,
+linux-pm). Only revision found. Reply: https://lore.kernel.org/all/468b8
+2e4-dbe5-4fb8-984a-7f91089d3ee6@oss.qualcomm.com/ — Konrad Dybcio,
+`Reviewed-by`, no comments, no NAK, no `Cc: stable`.
 
-https://patch.msgid.link/20261121204652.16374-1-
-omaribrahimfadel@gmail.com
+**Step 4.2**
+Record: To: Georgi Djakov, Odelu Kukatla, Komal Bajaj. Cc: linux-arm-
+msm, linux-pm, linux-kernel. The interconnect maintainer was on the
+submission and later signed the commit. The Qualcomm reviewer who acked
+the original driver reviewed this follow-up.
 
-Hellwig replied “Looks good” and gave Reviewed-by
-(`20261125050102.GA19926@lst.de`). Keith Busch applied it to `nvme-7.4`
-(`179674646075.1810555.1505757399437695108.b4-ty@kernel.org`). The
-resend note says the quirk has no functional downside and that Bean Huo
-had no objection to 1344:5410. Bean’s own mail was not in the saved mbox
-because `b4` dropped parent messages, so that specific objection-free
-note is the author’s statement, not a mail I read. No NAK appears in the
-thread. Nobody added Cc: stable in review.
+**Step 4.3**
+Record: No bugzilla, syzbot, or `Reported-by`. Severity in the message
+is “boots, but power and performance suffer.” No user count.
 
-**Step 4.2.** Record: Original recipients were `linux-
-nvme@lists.infradead.org`, Keith Busch, Jens Axboe, Christoph Hellwig,
-Sagi Grimberg, and Bean Huo. That is the full NVMe maintainer set plus a
-Micron engineer.
+**Step 4.4**
+Record: Single patch, `change-id: 20260526-shikra_icc_kconfig`. Not a
+multi-patch series. The diff in the submitted mail matches the candidate
+(one added `default` line).
 
-**Step 4.3.** Record: There is no separate bugzilla or syzbot report.
-The bug report is the commit message itself: a reproducible O_DIRECT
-corruption test and matching btrfs checksum failures, cleared by the
-existing module parameter.
+**Step 4.5**
+Record: A lore stable search for this subject did not find a stable-list
+thread about it. No recorded reason it was rejected.
 
-**Step 4.4.** Record: Standalone. `b4 dig -a` shows only this resend,
-not a multi-patch series.
+## Phase 5: Code paths in this tree
 
-**Step 4.5.** Record: A lore stable-list search returned HTTP 403, so
-prior stable-list discussion is unverified. The same quirk was already
-explicitly stable-tagged for the 4100AT and the XG10d.
+**Step 5.1**
+Record: No function is modified. The affected code is the
+`INTERCONNECT_QCOM_SHIKRA` symbol, which builds `qnoc-shikra.o`. The
+driver registers `shikra_qnoc_driver` from
+`core_initcall(qnoc_driver_init)` and matches `qcom,shikra-clk-virt`,
+`qcom,shikra-config-noc`, `qcom,shikra-mc-virt`, `qcom,shikra-mem-noc-
+core`, `qcom,shikra-mmnrt-virt`, `qcom,shikra-mmrt-virt`, and
+`qcom,shikra-sys-noc`.
 
-## Phase 5: Code semantics
+**Step 5.2**
+Record: Those providers are what `of_icc_get_from_provider()` looks up.
+If none is registered, the lookup is left as `-EPROBE_DEFER`. Callers in
+this tree that then fail probe:
 
-**Step 5.1.** Record: No function body changes. The only addition is an
-`nvme_id_table[]` element consumed by `nvme_pci_alloc_dev()`.
+- `qcom-cpufreq-hw` → `dev_pm_opp_of_find_icc_paths()` on CPU0
+- `sdhci-msm` → the same helper, and `bus_clk_disable` returns that
+  `ret`
+- `geni_se_resources_init()` → `geni_icc_get()` for `qup-core` and `qup-
+  config`, used by `qcom_geni_serial` and `i2c-qcom-geni`
 
-**Step 5.2.** Record: `nvme_admin_init_hctx` and `nvme_init_hctx` (the
-admin and I/O `blk_mq_ops.init_hctx` hooks) both call
-`nvme_init_hctx_common()`, which calls `nvme_setup_descriptor_pools()`.
-Pools are created when queues are set up, which is normal probe and
-reset, not a rare error path. PRP setup then allocates from
-`descriptor_pools.small` whenever `IOD_SMALL_DESCRIPTOR` is set.
+**Step 5.3**
+Record: Provider registration is `platform_driver_register()` of the
+qnoc driver. Consumers call `of_icc_get_by_index()` /
+`devm_of_icc_get()`.
 
-**Step 5.3.** Record: The quirk path calls `dma_pool_create_node()` with
-alignment 512. Callers of the small pool are the PRP and SGL descriptor
-allocators used for ordinary NVMe I/O.
+**Step 5.4**
+Record: Reachable on every Shikra board in this tree, not from a special
+debug config. `shikra-evk.dtsi` sets `&uart0` and `&qupv3_0` to `okay`.
+`shikra-cqm-evk.dts` (and the CQS and IQS EVKs) set `serial0 = &uart0`,
+`stdout-path = "serial0:115200n8"`, `mmc0 = &sdhc_1`, and `&sdhc_1 {
+status = "okay"; }`. `uart0` has `qup-core` and `qup-config`
+interconnects. `sdhc_1` has interconnects plus an OPP table with `opp-
+peak-kBps`. CPU nodes have both interconnects and `opp-peak-kBps`. With
+`CONFIG_INTERCONNECT_QCOM=y` (set in `arch/arm64/configs/defconfig`) and
+the SoC driver off, those probes do not complete.
 
-**Step 5.4.** Record: Reachable from userspace. Any read whose PRP list
-exactly fills the 256-byte small descriptor can hit it. The reported
-trigger is a 132 KiB read, which is a normal I/O size, including
-unprivileged reads and `O_DIRECT`. Filesystems without checksums would
-return the truncated page as success.
-
-**Step 5.5.** Record: The same table already has this quirk for
-1344:6004 and 1e0f:0032. No second 1344:5410 entry exists in v7.3.6. The
-generic `PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_EXPRESS, ...)` entry is
-last, so a specific `PCI_DEVICE` row inserted earlier wins.
+**Step 5.5**
+Record: Maili already uses `default ARCH_QCOM`. The other qcom
+interconnect drivers in this file are turned on from
+`arch/arm64/configs/defconfig` instead. `INTERCONNECT_QCOM_SHIKRA` is in
+neither place. `CONFIG_ARCH_QCOM`, `CONFIG_INTERCONNECT_QCOM`, and
+`CONFIG_QCOM_SMD_RPM` are all `=y` in that defconfig, so the new default
+selects the symbol as built-in.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b` on
-`autosel`. `Makefile` is 7.3.6. The bug is present in v7.3.6: small
-pools are 256 bytes, and 1344:5410 is not quirked. The pool quirk itself
-has been in this tree since `ebefac5647968`. Upstream `13af0fe8022a` is
-not in v7.3.6.
+**Step 6.1**
+Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`).
+The Shikra Kconfig symbol, `shikra.c` (1836 lines), the Makefile hook,
+and the Shikra DTS are present. The `default` line is not. The bug was
+introduced with the driver on 2026-05-10, before Linux 7.3.6
+(2026-11-23).
 
-**Step 6.2.** Record: Backport difficulty is a trivial context
-adjustment. `git apply` of the upstream diff fails because the three
-lines after the insertion point were later edited in mainline (6001
-comment and `NVME_QUIRK_APST_BUF_512`). v7.3.6 still has the pre-image
-the author submitted against:
+**Step 6.2**
+Record: Clean apply. Local context is identical to the patch: `depends
+on INTERCONNECT_QCOM`, `depends on QCOM_SMD_RPM`, then `select
+INTERCONNECT_QCOM_SMD_RPM`.
 
-```4195:4198:drivers/nvme/host/pci.c
-         { PCI_DEVICE(0x1344, 0x5407), /* Micron Technology Inc NVMe SSD
-*/
-                .driver_data = NVME_QUIRK_IGNORE_DEV_SUBNQN },
-         { PCI_DEVICE(0x1344, 0x6001),   /* Micron Nitro NVMe */
-                 .driver_data = NVME_QUIRK_BOGUS_NID, },
-```
-
-The two new lines drop in between those entries. No rework of the quirk
-implementation is required.
-
-**Step 6.3.** Record: No earlier fix for 1344:5410 is in v7.3.6. `git
-grep 0x5410` on v7.3.6 `drivers/nvme/host/pci.c` is empty.
+**Step 6.3**
+Record: `git log --grep="Enable Shikra interconnect" --
+drivers/interconnect/qcom/Kconfig` is empty. No other fix for this
+default is in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: NVMe PCI driver (`drivers/nvme/host/pci.c`).
-Criticality: IMPORTANT. It is the driver for a widely shipped SSD, and
-this entry affects only that PCI ID.
+**Step 7.1**
+Record: [drivers/interconnect, Qualcomm NoC] [IMPORTANT for Shikra,
+peripheral for everyone else]. The provider is mandatory for devices
+that reference it; it is not a core-kernel path.
 
-**Step 7.2.** Record: The quirk table is actively extended. The
-mechanism those entries call has been stable in this tree since 2024.
+**Step 7.2**
+Record: Active. Many SoC providers were merged in the 7.3 cycle. Shikra
+support in this tree is new, not a long-standing stable bug.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific and device-specific. Users of
-Micron 2200 (1344:5410). Confirmed on the 2200V 512 GB SKU, firmware
-`P1MA0V4`. The ID match covers every function with that device ID, which
-is how the 4100AT entry already works.
+**Step 8.1**
+Record: Platform-specific. Shikra boards described in this tree, when
+built from arm64 defconfig or any config that leaves the symbol unset.
+Other Qualcomm boards only gain an unmatched built-in driver.
 
-**Step 8.2.** Record: Trigger is a 33-page (132 KiB) read whose 32-entry
-PRP list fills the small descriptor. Under the author’s mixed load about
-5.65% of those reads were wrong. Not every I/O, but ordinary filesystem
-and `O_DIRECT` reads. An unprivileged process can issue the read. Writes
-were unaffected.
+**Step 8.2**
+Record: Trigger is “driver not built,” which is the default today. Not a
+race and not limited to an error path. Unprivileged users cannot toggle
+it; it is a build-time switch. On hardware that matches the in-tree DTS,
+the failure happens on every boot.
 
-**Step 8.3.** Record: Silent data corruption. The command completes
-successfully with the last page dropped. btrfs turns that into checksum
-errors; other filesystems can store or return the bad page. Severity:
-CRITICAL.
+**Step 8.3**
+Record: The commit message only claims a power and performance loss, and
+that boot still succeeds. The code in this tree is stricter. Console
+UART, non-removable eMMC (`mmc0`), and CPUFreq all return
+`-EPROBE_DEFER` and never bind, because the interconnect core keeps the
+lookup deferred until a provider appears. Severity: HIGH for Shikra
+defconfig boots (serial, storage, and CPU frequency scaling do not come
+up). Not a panic by itself.
 
-**Step 8.4.** Record: Benefit is high for owners of this SSD (stops
-silent corruption on a common transfer size). Risk is very low: two
-lines, one PCI ID, an existing flag, and the only side effect is the
-512-byte small-pool alignment this tree already uses for other drives.
-Benefit outweighs risk.
+**Step 8.4**
+Record: Benefit is high for the boards this release already ships DTS
+for, and negligible for other machines. Risk is low: one Kconfig line,
+no new API, driver already reviewed and present. Image size grows for
+every `ARCH_QCOM` defconfig build. Saved configs that already recorded
+the symbol as disabled do not flip until the user reconfigures.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: measured silent read corruption, existing tested
-quirk, two-line change, maintainer review and apply, same pattern
-already in v7.3.6 for the 4100AT and the XG10d, userspace-reachable, no
-new API. Against: the upstream diff context does not apply byte-for-byte
-because a neighboring ID’s lines changed after 7.3.6; only one firmware
-was named in the test. Unresolved: stable-list archive search (lore
-returned 403); Bean Huo’s mail was not in the saved mbox.
+**Step 9.1**
+For: in-tree DTS requires the provider; defconfig does not build it;
+UART, eMMC, and CPUFreq stay deferred; one-line change; same default
+Maili already uses; maintainer sign-off and Qualcomm review; applies
+cleanly; driver commit is already in 7.3.6.
 
-**Step 9.2.** Stable rules:
+Against: the message describes power and performance rather than probe
+failure; no bug report or `Tested-by`; a Kconfig default does not
+rewrite existing `.config` files that set the option off; every
+`ARCH_QCOM` defconfig build grows by `shikra.o`.
 
-1. Obviously correct and tested? PASS. Two-line ID bind to an existing
-   quirk. Author reproduced and cleared it with
-   `nvme.quirks=...:dmapool_align_512`. Hellwig reviewed it; Busch
-   applied it.
-2. Fixes a real bug that affects users? PASS. Reproducible bad page on
-   132 KiB reads, seen as btrfs checksum failures.
-3. Important issue? PASS. Silent data corruption, which the stable rules
-   list explicitly, along with hardware quirks.
-4. Small and contained? PASS. Two insertions in one table.
-5. No new features or APIs? PASS. No new quirk bit and no userspace ABI
-   change.
-6. Can apply to this tree? PASS. The needed flag, pool setup, and
-   insertion point all exist in v7.3.6. Trailing context in the upstream
-   diff needs a trivial refresh; the change does not need
-   `2dde11b69038a`.
+Unresolved: no upstream SHA in this checkout (the commit is not in
+7.3.6). Mainline inclusion is taken from Georgi Djakov’s sign-off on the
+candidate and from the lore v1 plus Reviewed-by, not from a local commit
+object.
 
-**Step 9.3.** Record: Hardware quirk for an existing driver. Same class
-as the USB/PCI/codec quirk exceptions, and the same flag this tree
-already carries for other NVMe devices.
+**Step 9.2**
+1. Obviously correct and tested? PASS. One default line, identical to
+   Maili, reviewed by Konrad Dybcio. No `Tested-by`, but there is no
+   runtime logic to mis-apply.
+2. Fixes a real bug that affects users? PASS. Shikra EVK DTS in this
+   tree enables UART and eMMC that cannot probe without this driver, and
+   arm64 defconfig leaves it off.
+3. Important? PASS. Devices that are the console and the eMMC root disk
+   never bind. That is more than a tuning issue, even though the message
+   understates it.
+4. Small and contained? PASS. One line, one symbol.
+5. No new features or APIs? PASS. The driver is already in 7.3.6. This
+   only changes its default.
+6. Applies to this tree? PASS. Context matches.
 
-**Step 9.4.** v7.3.6 has the bug and the workaround machinery, and it
-does not yet bind that workaround to the Micron 2200. The fix is the
-kind of small, device-specific data-corruption quirk stable trees take.
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build-break, or documentation
+exception. It qualifies as a normal bugfix: the provider required by DTS
+already in this tree is omitted from the default build.
+
+**Step 9.4**
+Backport it to this 7.3.6 tree. The driver, Makefile entry, and boards
+are already here. Without the default, a standard arm64 defconfig never
+registers the Shikra NoC providers, and the console UART, eMMC, and
+CPUFreq in the in-tree DTS stay deferred. The change is one line,
+matches an existing symbol in the same Kconfig, and does not add an API.
 
 Verification:
-- [Phase 1] `git show -s --format=fuller 13af0fe8022a` and the local
-  copy `56412729feb4a`: tags and corruption description match the
-  analysis. Pipeline SOB and upstream marker ignored.
-- [Phase 2] Upstream diff is two added lines in `nvme_id_table[]`.
-  v7.3.6 `pci.c` uses `NVME_QUIRK_DMAPOOL_ALIGN_512` to set `small_align
-  = 512`. `NVME_SMALL_POOL_SIZE` is 256. PRP small-pool check is
-  `NVME_SMALL_POOL_SIZE / sizeof(__le64)` (32 entries). `mm/dmapool.c`
-  aligns pool size up to the alignment.
-- [Phase 3] `git merge-base --is-ancestor`: `ebefac5647968`,
-  `c72f9f7bd23c9`, `f333182e88810`, and `ddfb8b322bbd8` are in v7.3.6.
-  `13af0fe8022a` and `2dde11b69038a` are not. `git describe HEAD` is
-  `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is 7.3.6. `git grep 0x5410` on
-  v7.3.6 `drivers/nvme/host/pci.c` found nothing. `git log
-  --author='Omar Alzand' v7.3.6 -- drivers/nvme` is empty.
-- [Phase 4] `b4 dig -c 13af0fe8022a`, `-a`, `-w`, and `-m
-  /tmp/micron2200.mbox`. One resend. Hellwig Reviewed-by. Busch applied
-  to nvme-7.4. Recipients were the NVMe maintainers plus Bean Huo. Lore
-  WebFetch and the stable-list curl both returned 403.
-- [Phase 5] `nvme_admin_init_hctx` / `nvme_init_hctx` are the blk-mq
-  `init_hctx` ops and call `nvme_setup_descriptor_pools`.
-  `nvme_pci_alloc_dev()` sets quirks from `id->driver_data`. Class match
-  is the last ID-table entry.
-- [Phase 6] v7.3.6 lines at 1344:5407 and 1344:6001 match the author’s
-  submitted context (“Micron Nitro NVMe”, `NVME_QUIRK_BOGUS_NID` only).
-  `git apply` of the upstream diff fails on the later 6001 context.
-- [Phase 7] `MAINTAINERS` NVM EXPRESS DRIVER: Busch, Axboe, Hellwig,
-  Grimberg.
-- [Phase 8] Failure mode taken from the commit’s read counts and from
-  the PRP fill math above. Severity is silent successful reads with a
-  dropped last page.
-- UNVERIFIED: stable-list discussion (lore 403). Bean Huo’s own message
-  (parent thread stripped by b4). Whether every firmware behind
-  1344:5410, beyond `P1MA0V4`, shows the same rate. The alignment side
-  effect is the one already accepted for the 4100AT in this tree, so
-  that gap does not change the decision.
+- [Phase 1] Parsed the candidate message: no Fixes/Reported-by/Tested-
+  by/Cc:stable; Reviewed-by Konrad Dybcio; Link Message-Id
+  `20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`;
+  author and Georgi Djakov sign-offs.
+- [Phase 2] Diff is a single added `default ARCH_QCOM` under
+  `INTERCONNECT_QCOM_SHIKRA`.
+- [Phase 3] `git blame -L 342,350 drivers/interconnect/qcom/Kconfig` →
+  `24761ddafd5c0`, no default. `git merge-base --is-ancestor
+  24761ddafd5c0 HEAD` succeeded. `git show 24761ddafd5c0 --
+  drivers/interconnect/qcom/Kconfig` confirms the symbol was added
+  without a default. `git log -S "default ARCH_QCOM" --
+  drivers/interconnect/qcom/Kconfig` shows only Maili (`fb8190f09bff`).
+- [Phase 4] Fetched lore raw mails for the v1 patch and Konrad’s
+  Reviewed-by reply. No other revision, no NAK, no stable nomination.
+  Stable-list search returned no thread for this patch.
+- [Phase 5] `of_icc_get_from_provider()` initializes the node to
+  `-EPROBE_DEFER` and only replaces it when a provider matches
+  (`drivers/interconnect/core.c`). `sdhci_msm_probe()` returns that
+  error from `bus_clk_disable`. `qcom_cpufreq_hw_driver_probe()` returns
+  it. `geni_icc_get()` returns it for `qup-core`/`qup-config`.
+  `qcom_geni_serial` sets `.resources_init = geni_se_resources_init`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Local symbol has no `default`.
+  `rg INTERCONNECT_QCOM_SHIKRA arch/` found no defconfig entry.
+  `CONFIG_ARCH_QCOM=y`, `CONFIG_INTERCONNECT_QCOM=y`,
+  `CONFIG_QCOM_SMD_RPM=y` are in `arch/arm64/configs/defconfig`.
+- [Phase 6] `shikra-evk.dtsi` enables `uart0`. `shikra-cqm-evk.dts` sets
+  `mmc0 = &sdhc_1`, `stdout-path` to `serial0`, and `&sdhc_1 { status =
+  "okay" }`. `uart0` and `sdhc_1` in `shikra.dtsi` both have
+  interconnects; `sdhc_1` and the CPU OPP tables have `opp-peak-kBps`.
+- [Phase 8] Failure mode verified as permanent `-EPROBE_DEFER` of UART,
+  eMMC, and CPUFreq when the provider driver is not built. Not a panic.
+  Author’s “power and performance only” claim is weaker than the code.
+- UNVERIFIED: No local upstream SHA for the applied commit (it is not in
+  v7.3.6). Did not run `make defconfig` to print the resulting `.config`
+  line; the Kconfig default behavior is the standard one and the
+  dependencies are set in defconfig.
 
 **YES**
 
- drivers/nvme/host/pci.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/interconnect/qcom/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 6f02294bf77ed..0213de67d1ee1 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4242,6 +4242,8 @@ static const struct pci_device_id nvme_id_table[] = {
- 				NVME_QUIRK_IGNORE_DEV_SUBNQN, },
- 	 { PCI_DEVICE(0x1344, 0x5407), /* Micron Technology Inc NVMe SSD */
- 		.driver_data = NVME_QUIRK_IGNORE_DEV_SUBNQN },
-+	{ PCI_DEVICE(0x1344, 0x5410),	/* Micron 2200 */
-+		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
- 	 { PCI_DEVICE(0x1344, 0x6001),   /* Micron 2100AI/AT NVMe SSD */
- 		 .driver_data = NVME_QUIRK_BOGUS_NID |
- 				NVME_QUIRK_APST_BUF_512, },
+diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
+index b3187acf90b8d..3f933812eb70f 100644
+--- a/drivers/interconnect/qcom/Kconfig
++++ b/drivers/interconnect/qcom/Kconfig
+@@ -343,6 +343,7 @@ config INTERCONNECT_QCOM_SHIKRA
+ 	tristate "Qualcomm SHIKRA interconnect driver"
+ 	depends on INTERCONNECT_QCOM
+ 	depends on QCOM_SMD_RPM
++	default ARCH_QCOM
+ 	select INTERCONNECT_QCOM_SMD_RPM
+ 	help
+ 	  This is a driver for the Qualcomm Network-on-Chip on shikra-based
 -- 
 2.53.0
 
