@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873421;
-	b=H9tfUAy8vrHWULiEpU6vbtfS2Nmdofovu969I4kGrkDMmiPDjsiKIhMMYuUneixcLF86
-	 X15coDXPbNoZs549DOT1t+XkKVE7Ps3Qh69xu75M1WD9isC3nnUJKSGzAWe7L3j+OBjLH
-	 lItMR2D90l/XBBlOF/lUG2E+mmppQ3p6algpxQOXuM702a+1r9w8TSxOrr5bKDX5W2KKH
-	 VSIJz9oegt2UssDc1cybIuACINrGN9MjWBapKWrqwdCJPCF5yrxO9okEWKJbRXu6EPwI0
-	 f3h+0dZ1yV9hSowoQEf92mloD9OXeaJMUIedKJInoyJCA+98X1nsc1ylSmj4atBx31A==
+	t=1797873425;
+	b=LT2nIglIgYeH4mKQ5nb8Dqzo1umBRtuRKgJoPDua0p9ilepW+V1tYruu3TdXzCNM2HnY
+	 3G8H2RZeCxl446WJuEdnD2dAMJRkRETSWY89s/6I81LhAUnONJ0XPuY8GQ2ext81oPHcJ
+	 VY6XR9++a9vovzaqhxLuy/TWFoE44htr4A9oUWMql5nBdTlbxSJ6UTSOOwqw1Xo9UKz0A
+	 jO6CEj+cjXjpWcxzBv8SNXVBp6wUoeygy9yEijjJZQHRTmC9BjUKC+lpqkIflXPziPXOd
+	 WUMx3df8VwFZzQQpF1GAwcB6c14Lnb1MpdW9NYx/VwvHtPSNQIwwtHbu528soIEfJtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
-	b=JJEL7ilABAjlKkk8OhDoRx5guqONpU9u3hgjnZ/bAUblXy8SUDzhClBL/vTpERKXfA+8
-	 x41pEqT2qYL9gPnJL9V2Yf0W2v2CVR/TxsJud8T6C3ipmf2/PMqLV7zv3DUMG3BelEjx+
-	 O7/brAXIgd6F96/sL5/ABHbzRiIsFGMgX7GROlFw70zDIx7XiOMyyoG0gJDlR0VU9yw0G
-	 7+z0iWUvqyvCzogje/k/hPQDxVLcW1rtopJFAvTyPROIRCOgFP84S7JDtwfZXE45SYrAI
-	 amlSoWX9giMSM0k+YRDZwGcEpdXf/WJfm3z5OIZ+Z8POP5szn+jM72+81KW0Ho5NhYw==
+	bh=2dt8jdvvc4IudE7rudz6THaHx2bbRpcDNQcnmnBW9DU=;
+	b=PL/Yl10V9/kJpvt6yBwb6mdIzDvSVG71cHnHbyOkvSY42dUnmH+omFlTz7h1O9S4HsFR
+	 h1BHXi7rmggrYDh0J/ELUuF1OJzovjhonWnWnA7zeBqf6RzwnOjhKbja8APWifE7of+k6
+	 DbZc85iC/qsBpldBBAkr7ykn+I42sxCeX7VJQDpaBcD8HXw3thMFk4N0cdrP+4GJGM3kE
+	 cTnu43yBBAd40rQ8RLQEicA3eslwh0hWIjSAvO1xrnLFJEYO8sBxegkFtCrH/7YrrDXQv
+	 jsnnWbJuzNnTf+2WxKpFS/hsTt88IumSxvBqYg82qaSWwuZ0HDBkor5mkibGrebqtZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1VHRdGi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D269606EB0A;
-	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E00606EB27;
+	Mon, 21 Dec 2026 17:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F71B1F000D9;
-	Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1VHRdGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9942D1F00AC4;
+	Mon, 21 Dec 2026 17:17:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873421;
-	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
+	s=k20260515; t=1797873424;
+	bh=2dt8jdvvc4IudE7rudz6THaHx2bbRpcDNQcnmnBW9DU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RghR9cANkcUl0pQjHh8vw5hjC/5uocUp+Do3JSfE/S9ibW2hxwhBcZlVi9y01ToQD
-	 ZeOzX+0SnqxqEjrdJ0zHWiMWeeFin2ZjxHrOWrXKX3tLFImLYunminK0te4xRQZHLx
-	 J2ss8AZRWvVgS3oKFTVOkStyqxeKcbBa/VUmIpiVVV/6WleZ0ar9aQMtS0Px3tjR+z
-	 JQDdlBS9OyWwNLFXSa7jBFSOc4Q4qFgn1OKeB9XiXTS02V7tghhHq3SZ5TdZhsAUUB
-	 IhwJhpJsah6a4WSbOZjacfPA5VK6gFavjj4oWRh8ZDzH2sN2OMnzRxQ+FlZq5cf02K
-	 fwqfIfH+PnLug==
+	b=o1VHRdGiQ6k/IL1vAhv6JbdNT6PVu8TNJCxOPVHt56opGboVaY3WYinKrMa9/j9T6
+	 xKntLZNxP276k8+jmaVvjWKPIw8Rt0LxJ5O7l975V2gMhHO85vHz5zvTRJnJyrQGxb
+	 reRJWKOWx88K/Whir6B6NYEwmJ91A8Y2D9dzl6hz2Qv4bJjz9Iu8rbDvMSGc99LeaF
+	 nXUgC9pcRGRfGOZxK098xHgISmAKjSEqX/NtPJVE55fH2UcyKY9tgGENL0FPiu5NF6
+	 9XpVKLMfJ3pb98Mm/vyw9Lanp5p97rgbDXMRQvavy9dvE5yGk4n3zEXGdoibGOI99M
+	 ZF4/80KGYrYKQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Serin Yeh <serin.yeh@intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: ipu-bridge: Add support additional link frequency
-Date: Mon, 21 Dec 2026 11:50:34 -0500
-Message-ID: <20261221171316.1184659-119-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: Revert "scsi: target: iscsi: Fix hang for aborted WRITE_PENDING commands"
+Date: Mon, 21 Dec 2026 11:50:36 -0500
+Message-ID: <20261221171316.1184659-121-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,321 +72,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Serin Yeh <serin.yeh@intel.com>
+From: Dmitry Bogdanov <d.bogdanov@yadro.com>
 
-[ Upstream commit f9536a8065d9eed0d9114878c56ffc4e5a18bdfc ]
+[ Upstream commit 94196cd3413fba6cf6d1f71d6de401e56caaf29b ]
 
-Support additional frequency 900 MHz for the OV05C10 sensor
+This reverts commit d5869dae5080e976d4b03cc33eb7ceb527f242bf as it
+introduces double completion of the command and other issues.
 
-Signed-off-by: Serin Yeh <serin.yeh@intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20261027180123.13163-2-d.bogdanov@yadro.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. Upstream commit `f9536a8065d9` is not in
-this tree. It should be backported: OV05C10 modules that run at 900 MHz
-never bind, because the in-tree bridge advertises only 480 MHz.
+**Backport `94196cd3413f` to the checked-out v7.3.6 tree together with
+its immediate follow-up, `cae8db99f395`, in that order.** This tree
+contains both paths that can complete the same aborted iSCSI WRITE. The
+revert removes the extra completion from Data-Out processing. The
+follow-up fixes the original LUN reset hang that the revert alone would
+restore. Both patches apply cleanly, and the reviewer reported 3,000
+successful reset cycles with the pair. [Series test
+report](https://lore.kernel.org/linux-
+scsi/7e08a1f08defd24b42722ce0ad52326ff59236cd.camel@redhat.com/)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [media: ipu-bridge] [Add support] [second CSI-2
-link frequency, 900 MHz, for the OV05C10 / ACPI HID OVTI05C1 sensor].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `scsi:` is the prefix, `Revert` is the action, and the
+affected subsystem is the iSCSI target. The stated intent is to remove a
+command double completion introduced by `d5869dae5080`. |
+| 1.2 Tags | `Signed-off-by: Dmitry Bogdanov <d.bogdanov@yadro.com>` ·
+`Reviewed-by: Laurence Oberman <loberman@redhat.com>` · `Tested-by:
+Laurence Oberman <loberman@redhat.com>` · `Signed-off-by: Martin K.
+Petersen (Oracle) <mkp@kernel.org>`. The remaining trailer is `Link:` to
+the [original submission](https://patch.msgid.link/20261027180123.13163-
+2-d.bogdanov@yadro.com). |
+| 1.3 Body | The author names `d5869dae5080e976d4b03cc33eb7ceb527f242bf`
+and identifies double completion. The body gives no affected version,
+trace, or details for the additional issues it mentions. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The history
+explains why the code being removed also served a purpose: it unblocked
+a reset waiting for an aborted WRITE. |
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Serin Yeh <serin.yeh@intel.com> (author)
-- Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-- Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com> (media
-  maintainer, committer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes/Cc stable is expected for this review and is not a negative
-  signal.
-- Upstream identity: `f9536a8065d9eed0d9114878c56ffc4e5a18bdfc`, author
-  date 2026-04-24, commit date 2026-09-03.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: The body only says the patch supports an
-additional 900 MHz frequency for OV05C10. It does not include a stack
-trace, a version range, or a root-cause writeup. The failure mode is
-documented outside the message: the sensor driver refuses to probe when
-900 MHz is missing from the bridge’s `link-frequencies` property (`no
-link frequency 900000000 supported`, probe returns `-EINVAL`).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk, one function, one file, **+1/−3**. The only
+function changed is `__iscsit_check_dataout_hdr()` in
+[iscsi_target.c](/home/sasha/linux-
+cve/drivers/target/iscsi/iscsi_target.c:1534). |
+| 2.2 Before → after | On solicited Data-Out for an aborted WRITE, a
+final PDU decrements `outstanding_r2ts`. When the count falls below one,
+the current tree stops the timer and calls `target_complete_cmd()`. The
+revert leaves the timer stop and payload discard in place and removes
+the completion call. |
+| 2.3 Mechanism | This is a command-lifetime bug. For an aborted
+command, target core queues abort work and returns before setting
+`TRANSPORT_COMPLETE` or `CMD_T_COMPLETE`. Connection teardown can
+consequently find that same command still `TRANSPORT_WRITE_PENDING` and
+call completion again. [Target-core abort handling](/home/sasha/linux-
+cve/drivers/target/target_core_transport.c:885) · [Connection
+teardown](/home/sasha/linux-
+cve/drivers/target/iscsi/iscsi_target.c:4198) |
+| 2.4 Quality and risk | The diff is the exact inverse of the
+introducing change. It removes one source of duplicate completion
+without changing locking or interfaces. Its standalone risk is concrete:
+discarding the final payload can again leave the reset waiting for
+command release. |
 
-**Step 1.4:** Record: This is a hardware-enablement fix written as “add
-support.” The table already lists OVTI05C1; the change completes the
-frequency set the sensor driver requires. Without 900 MHz the camera
-does not bind.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame assigns the completion call at line 1538 to Maurizio
+Lombardi’s `d5869dae5080`. Ancestry checks place its first mainline
+release candidate at **v7.3-rc2**. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed the
+explicit revert target. Its message and diff identify a worker blocked
+in `target_put_cmd_and_wait()` after the target discarded the remaining
+Data-Out. The path-limited history from that commit to `HEAD` contains
+no intervening change to this file. |
+| 3.3 Related history | `ea87981a0ee8` added the connection-close
+completion and is present locally. Upstream, `cae8db99f395` immediately
+follows the candidate and removes the early exits that strand aborted
+WRITEs. |
+| 3.4 Author | Dmitry Bogdanov is a repeat target contributor and
+authored `ea87981a0ee8`, the change on the other side of this
+interaction. The local maintainer entry names Martin K. Petersen, who
+signed the candidate. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:24617) |
+| 3.5 Dependencies | The revert has its required preimage in v7.3.6 and
+applies independently. The companion is needed to preserve progress on
+the original reset path. It is a direct child of the revert and also
+applies here. |
 
-**Step 2.1:** Record: `drivers/media/pci/intel/ipu-bridge.c`, +1/−1. One
-entry in `ipu_supported_sensors[]`. Single-file, surgical.
+### Phase 4 — Mailing-list evidence
 
-```86:86:drivers/media/pci/intel/ipu-bridge.c
-        IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
-```
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID to **v1,
+patch 1/2**, dated October 27. Oberman initially questioned whether
+target core should prevent repeated abort work. Bogdanov acknowledged a
+pre-existing race and explained why the added fabric completion
+increased exposure. After testing, Oberman endorsed the pair. Lombardi,
+author of the reverted commit, also endorsed it. `b4` found no later
+revision of Bogdanov’s series. [Review thread](https://lore-
+kernel.gnuweeb.org/linux-scsi/DMPRS0MF3KC3.1H1C97P5ES18@arkamax.eu/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Petersen, Lombardi, Oberman,
+Mike Christie, Bogdanov, `target-devel`, `linux-scsi`, and
+`linux@yadro.com`. The target maintainer and both lists named in
+`MAINTAINERS` were included. |
+| 4.3 Field evidence | Oberman reported customer vmcore evidence and
+described an Oracle RAC deployment using two iSCSI sessions. Reset
+stalls on that deployment led to hung-task panics. He later reported
+**3,000 reset loops passed** with Bogdanov’s series. The evidence
+identifies one customer environment. [Field
+report](https://lists.openwall.net/linux-kernel/2026/10/27/1484) · [Test
+result](https://lore.kernel.org/linux-
+scsi/7e08a1f08defd24b42722ce0ad52326ff59236cd.camel@redhat.com/) |
+| 4.4 Series | Patch 2/2, `cae8db99f395`, allows the remaining data to
+be processed and the aborted WRITE to reach target core. The reported
+test covered these two patches together. [Companion patch](https://patch
+.msgid.link/20261027180123.13163-3-d.bogdanov@yadro.com) |
+| 4.5 Stable discussion | The stable-archive search found discussion of
+the original hang fix. Searches by candidate hash and series subjects
+found no explicit stable nomination or objection for this revert.
+Oberman’s alternative proposal mentioned stable separately. [Alternative
+proposal](https://lists.openwall.net/linux-kernel/2026/10/27/1484) |
 
-becomes `IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000)`.
-`MAX_NUM_LINK_FREQS` is 3 (`include/media/ipu-bridge.h`), so two
-frequencies fit the existing array.
+### Phase 5 — Code semantics
 
-**Step 2.2:** Record: Before, the bridge publishes one link frequency
-(480 MHz) on the OVTI05C1 software-node endpoint. After, it publishes
-480 MHz and 900 MHz. `ipu_bridge_create_fwnode_properties()` copies
-`cfg->link_freqs` for `cfg->nr_link_freqs` entries into the `link-
-frequencies` property. Normal probe path for that HID only. The 480 MHz
-value stays.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `__iscsit_check_dataout_hdr()` is the sole
+modified function. |
+| 5.2 Callers | Its direct callers are `iscsit_check_dataout_hdr()` and
+`cxgbit_handle_iscsi_dataout()`. The wrapper has callers in the software
+iSCSI, Chelsio offload, and iSER receive paths. A shared call site alone
+does not establish a failure on every transport. |
+| 5.3 Callees | In the affected branch, the relevant calls are
+`iscsit_stop_dataout_timer()`, `target_complete_cmd()`, and
+`iscsit_dump_data_payload()`. The middle call reaches
+`target_cmd_interrupted()` through `target_complete_cmd_with_sense()`.
+The aborted branch initializes and queues `target_abort_work`.
+[Completion path](/home/sasha/linux-
+cve/drivers/target/target_core_transport.c:953) |
+| 5.4 Reachability | On software iSCSI, the RX thread dispatches a Data-
+Out PDU to `iscsit_handle_data_out()`, then the wrapper and the modified
+helper. LUN reset marks affected commands aborted and waits for their
+release. This is reachable through an established initiator session. [RX
+dispatch](/home/sasha/linux-
+cve/drivers/target/iscsi/iscsi_target.c:3939) · [Reset
+drain](/home/sasha/linux-cve/drivers/target/target_core_tmr.c:350) |
+| 5.5 Similar paths | The other explicit iSCSI completion is in
+`iscsit_release_commands_from_conn()`. The normal completed-payload path
+instead hands the command to `target_execute_cmd()`, which checks for an
+abort before backend execution. That is the path the companion allows
+completed data to reach. [Payload handling](/home/sasha/linux-
+cve/drivers/target/iscsi/iscsi_target.c:1674) · [Target
+execution](/home/sasha/linux-
+cve/drivers/target/target_core_transport.c:2327) |
 
-**Step 2.3:** Record: [Hardware enablement / quirk-class table update].
-The bridge is the source of the firmware link-frequency list. The
-OV05C10 driver menu is `{900000000, 480000000}` and it rejects probe
-unless every menu entry is present in that list. A bridge that lists
-only 480 MHz fails the 900 MHz check.
+### Phase 6 — Local applicability
 
-**Step 2.4:** Record: Obviously correct and minimal. Same shape as the
-OV08x40 entry already in this file (`3, 400000000, 749000000,
-800000000`). No API, locking, or allocation change. Extra firmware
-frequencies are ignored by `v4l2_link_freq_to_bitmap()` when at least
-one driver frequency matches, so a 480 MHz-only consumer still matches.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` reports **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. The local `iscsi_target.c` blob
+exactly matches the candidate’s preimage, including the completion at
+line 1538. |
+| 6.2 Apply check | `git apply --check` passed for the candidate. I then
+applied both commits in order to temporary copies of the two files from
+`HEAD`. Both applied cleanly, and both resulting file hashes exactly
+matched upstream after `cae8db99f395`. No backport adjustment is needed.
+|
+| 6.3 Equivalent fixes | Local ancestry, path history, and the actual
+function bodies confirm the extra completion and the early returns are
+present. I found no equivalent local fix. |
 
-## PHASE 3: GIT HISTORY
+### Phase 7 — Subsystem context
 
-**Step 3.1:** Record: The OVTI05C1 line was introduced by
-`abe3f43438be8` (“media: ipu-bridge: Add OV05C10 to the list of
-supported sensors”, Hao Yao, committed 2025-11-13) as
-`IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000)`. That commit is in this
-tree. `git blame` attributes line 86 to that commit.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — the SCSI target’s iSCSI fabric
+serves storage to initiators. The relevant configuration is
+`CONFIG_ISCSI_TARGET` under `CONFIG_TARGET_CORE`. [Target
+Kconfig](/home/sasha/linux-cve/drivers/target/Kconfig:3) · [iSCSI
+Kconfig](/home/sasha/linux-cve/drivers/target/iscsi/Kconfig:2) |
+| 7.2 Activity | The last 20 local `drivers/target/` commits include
+recent fixes to iSCSI login, authentication, and target-core locking.
+The narrower file history identifies `d5869dae5080` as the latest local
+change to `iscsi_target.c`. |
 
-**Step 3.2:** Record: No Fixes: tag. The incomplete table is the
-original OV05C10 addition, which is in this tree. Not applicable as a
-separate Fixes lookup.
+### Phase 8 — Impact and risk
 
-**Step 3.3:** Record: Recent history of this file is a series of HID and
-frequency-table updates plus a few real bugfixes (IVSC use-after-free,
-DMI rotation). The closest precedent in-tree is `784e010ed1e1c` (“media:
-ipu-bridge: Add support for additional link frequencies”), which widened
-OV08x40 from one frequency to three. This patch is standalone, not
-“patch X/Y”.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Configured iSCSI storage targets processing initiator
+WRITEs. The documented deployment used two sessions against the target.
+|
+| 8.2 Conditions | The relevant conditions are a pending WRITE, an abort
+during reset, and overlapping command cleanup. Ordinary initiator
+traffic reaches the receive path. Frequency across deployments and
+access by an arbitrary unprivileged user are unverified. |
+| 8.3 Severity | **HIGH** for duplicate command completion. The
+associated recovery failure is **CRITICAL** where a stalled reset
+triggers a hung-task panic, as reported in the customer deployment. The
+field report attributes list corruption and refcount underflow to an
+earlier attempted fix, so those outcomes cannot be assigned specifically
+to this call from that report. [Field
+diagnosis](https://lists.openwall.net/linux-kernel/2026/10/27/1484) |
+| 8.4 Trade-off | **High benefit, low integration risk for the tested
+pair.** The local files match upstream exactly after application. The
+material risk of taking only the revert is restoring the original hang.
+The residual core race raised during review limits any broader claim
+about all abort paths. |
 
-**Step 3.4:** Record: Serin Yeh has no other commits under
-`drivers/media/pci/intel/` in this tree. Hans de Goede, who reviewed it,
-is the author of much of this table. Sakari Ailus committed it on the
-media tree.
+### Phase 9 — Synthesis
 
-**Step 3.5:** Record: No in-tree prerequisite. The macro,
-`nr_link_freqs`, and the OVTI05C1 row already exist. `git merge-base
---is-ancestor f9536a8065d9 HEAD` is false; the parent `a15976e69b1c` is
-also not in HEAD, but the patched line matches this file exactly, so the
-patch does not depend on that parent’s other changes.
+**9.1 Record:** In favor are the verified local regression, the second
+completion site, customer evidence, independent testing, and clean
+application. Against shipping the revert alone is the documented reset
+hang. The open limits are runtime validation on this exact build, wider
+incidence, and the extent of the residual core race.
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+**9.2 Record:** Assessment against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7).
 
-**Step 4.1:** Record: `b4 dig -c f9536a8065d9` found a single revision:
-[PATCH v1]
-https://patch.msgid.link/20260424021913.48020-1-serin.yeh@intel.com
-(2026-04-24). Hans de Goede replied on 2026-04-28: “Thanks, patch looks
-good to me” and gave Reviewed-by. No NAK, no requested changes, no Cc:
-stable in the thread. Applied version is v1.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact reversal of the extra
+completion. Independent testing covered the intended two-patch backport.
+|
+| Fixes a real user bug | PASS | Local code confirms the duplicate path.
+The reviewer reported customer vmcore evidence. |
+| Important issue | PASS | Command double completion and a documented
+storage-reset hang with hung-task panics. |
+| Small and contained | PASS | One hunk, one function, +1/−3. |
+| No new feature or API | PASS | Removes a call and its braces. |
+| Applies to this tree | PASS | Clean apply for the candidate and
+companion, with matching upstream result hashes. |
 
-**Step 4.2:** Record: Original recipients were linux-media, Sakari
-Ailus, Jimmy Su, and Sarang Sapre. The subsystem maintainer applied the
-patch.
+**9.3 Record:** No exception category is needed. This is a runtime
+regression fix.
 
-**Step 4.3:** Record: User impact is outside the commit message and is
-verified:
-- Ubuntu kernel-team SRU (2026-04-23, bug 2147409) shows `ov05c10
-  i2c-OVTI05C1:00: no link frequency 900000000 supported` and `probe ...
-  failed with error -22`. After the bridge change the sensor binds.
-- intel/ipu6-drivers PR 427 (merged 2026-03-18) adds this frequency so
-  the 2888x1808@30 mode, which uses link-frequency index 0 (900 MHz),
-  can run. The driver still also has the 2800x1576 mode at 480 MHz.
-- intel/ipu7-drivers issue 71: on HP EliteBook X G2i the in-tree table
-  lists only 480 MHz and the module runs at 900 MHz, so no media graph
-  forms. Reporters identify upstream `f9536a8065d9` as the bridge fix,
-  landed in 7.4.
+**9.4 Record:** Include `94196cd3413f` followed by `cae8db99f395` in the
+same v7.3.y update.
 
-**Step 4.4:** Record: The ipu6-drivers series also changes the out-of-
-tree `ov05c10.c` mode table and an INT3472 GPIO delay. Those are
-separate. This bridge hunk stands alone: the current out-of-tree driver
-already lists both frequencies and fails probe if either is absent.
+### Verification
 
-**Step 4.5:** Record: No stable-list discussion of `f9536a8065d9` was
-found. Ubuntu carried the same one-line change as a SAUCE backport
-before it was upstream.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used `git describe HEAD`, read the Makefile, located the candidate
+by path-limited subject search, and read its full Git message and
+trailers. The subject search matched on `origin/master`. |
+| 2 | Read `git show --numstat --patch` and the surrounding function at
+`HEAD`. Confirmed +1/−3, the final-PDU condition, timer handling,
+completion, and payload discard. |
+| 3 | Ran line-limited blame, inspected the original and companion diffs
+and parentage, checked ancestry against `HEAD` and release tags, and
+searched path-limited file, function, and author history. These
+established the introducing commit, first release candidate, teardown
+history, and patch order. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
+saved discussion, mirrored thread, and linked field report. Direct web
+access to lore failed, but `b4` retrieved the thread. Scoped stable-
+archive queries found the original fix and returned no matching
+candidate discussion. |
+| 5 | Used `git grep` and source reads in the iSCSI, Chelsio, iSER,
+target transport, and task-management code. Traced receive, abort-work,
+reset-wait, and connection-release paths. |
+| 6 | Compared Git blobs, checked local history and ancestry, dry-ran
+the revert, applied the pair to temporary `HEAD` files, and compared
+both output hashes. The checked-out source files were unchanged. |
+| 7 | Read `MAINTAINERS`, the target and iSCSI Kconfig files, the iSCSI
+Makefile, and the last 20 target-subsystem commits. |
+| 8 | Cross-checked trigger and severity against local control flow,
+Oberman’s customer diagnosis, and his series test result.
+**Unverified:** runtime behavior on this exact v7.3.6 build, population-
+wide frequency, and arbitrary unprivileged reachability. |
+| 9 | Read `Documentation/process/stable-kernel-rules.rst` and evaluated
+the six requested criteria using the local apply results and the
+published series test. |
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+**YES**
 
-**Step 5.1:** Record: No function body changes. Data change in
-`ipu_supported_sensors[]`, read by `ipu_bridge_connect_sensors()`,
-`ipu_bridge_connect_sensor()`, `ipu_bridge_ivsc_is_ready()`, and
-`ipu_bridge_create_fwnode_properties()`.
+ drivers/target/iscsi/iscsi_target.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-**Step 5.2:** Record: `ipu_bridge_init()` is called from
-`drivers/media/pci/intel/ipu6/ipu6.c`,
-`drivers/staging/media/ipu7/ipu7.c`,
-`drivers/media/pci/intel/ipu3/ipu3-cio2.c`,
-`drivers/media/pci/intel/ivsc/mei_csi.c`,
-`drivers/media/i2c/cvs/core.c`, and atomisp. It runs at device probe
-when the ACPI camera graph is missing. Only the OVTI05C1 iteration uses
-this row.
-
-**Step 5.3:** Record: The property writer stores a
-`PROPERTY_ENTRY_U64_ARRAY_LEN` of `cfg->link_freqs`. No allocation size
-depends on a hardcoded 1; the count is `nr_link_freqs`.
-
-**Step 5.4:** Record: Reachable on laptops whose ACPI HID is OVTI05C1
-and which use the IPU bridge. Not a syscall hot path. The out-of-tree
-`ov05c10` probe parses that endpoint and returns `-EINVAL` if 900 MHz is
-absent. There is no `drivers/media/i2c/ov05c10.c` in this tree; the in-
-tree half of the contract is the bridge table, which this tree already
-has.
-
-**Step 5.5:** Record: The same “every driver menu frequency must appear
-in firmware” loop exists in in-tree sensors (`ov13b10`, `ov08d10`,
-`ov5675`, and others) and in `drivers/media/i2c/ov05c10.c` from
-intel/ipu6-drivers. Multi-frequency `IPU_SENSOR_CONFIG` rows are already
-the pattern for OV08x40 and OV8856.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy row is present at
-`drivers/media/pci/intel/ipu-bridge.c:86`. `git log -S 900000000 --
-drivers/media/pci/intel/ipu-bridge.c` is empty. The bug has been in-tree
-since the OV05C10 row landed in November 2025.
-
-**Step 6.2:** Record: Clean apply. The surrounding lines (`OVTI02E1`
-above, `OVTI08A1` below) match the submitted diff. No structural drift
-in this array slot.
-
-**Step 6.3:** Record: No other fix for the 900 MHz OVTI05C1 frequency is
-in this tree.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: [Intel IPU ACPI camera bridge,
-`drivers/media/pci/intel/`] [IMPORTANT for IPU laptops, peripheral for
-everyone else]. It is the in-tree piece that builds the camera firmware
-graph.
-
-**Step 7.2:** Record: The file is actively updated with sensor HIDs,
-link frequencies, and DMI quirks through 2025–2026. The OV05C10 row is
-part of that ongoing hardware-support list, not a new subsystem.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Platform-specific. Laptops with an OV05C10 (ACPI
-OVTI05C1) on Intel IPU6/IPU7, including HP EliteBook X G2i boards
-reported upstream. Other sensors are untouched.
-
-**Step 8.2:** Record: Trigger is probe of that sensor. It happens every
-boot on the affected machines. An unprivileged user does not need to do
-anything; the camera simply never appears. Confirmed by Ubuntu and the
-ipu7-drivers report.
-
-**Step 8.3:** Record: [Camera probe failure / no media graph, `-EINVAL`]
-[HIGH for those users]. Not a panic, data corruption, or privilege bug.
-The device does not work.
-
-**Step 8.4:** Record: Benefit is high for those laptops and zero
-elsewhere. Risk is very low: one constant in an existing slot, 480 MHz
-retained, array bound already allows two frequencies, reviewed by the
-ipu-bridge reviewer and applied by the media maintainer. A separate
-INT3472 power-on delay (`844982d3b993`, also reported as needed for a
-cold-boot first frame) is not required for this frequency check to be
-correct.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: real probe failure on shipping hardware; one-line
-change; code and macro limits already in 7.3.6; same pattern as existing
-multi-frequency rows; maintainer review; user logs and a distribution
-backport. Against: worded as “add support”; the sensor driver itself is
-still out of tree, so the in-tree effect is the published property those
-drivers consume; no crash or CVE. Unresolved: no stable-list thread
-either nominating or rejecting it.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. One-line table update, reviewed
-   by Hans de Goede, same pattern already in this file. Ubuntu tested
-   streaming after the equivalent change.
-2. Fixes a real bug that affects users? PASS. OV05C10 probe fails when
-   900 MHz is omitted; reporters on 7.0/7.1/7.2-class kernels hit it.
-3. Important issue? PASS as hardware enablement (camera does not work).
-   It is not a crash, deadlock, or corruption bug.
-4. Small and contained? PASS. 1 line, 1 file.
-5. No new features or APIs? PASS. No new HID, ioctl, or driver. It fills
-   in a frequency on an existing sensor entry. That is the device-ID /
-   hardware-support exception, not a new feature.
-6. Applies to this tree? PASS. The OVTI05C1 row and `MAX_NUM_LINK_FREQS`
-   of 3 are present; the diff context matches.
-
-**Step 9.3:** Record: Hardware-support update to an existing driver
-table (additional link frequency for an already-listed sensor). Same
-class as device-ID and quirk additions that stable takes so specific
-hardware works.
-
-**Step 9.4:** Backport it to 7.3.6. The bridge already claims OV05C10
-support and then advertises a frequency list the sensor cannot probe
-with. The fix keeps 480 MHz, adds 900 MHz, and does not change any other
-sensor.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller f9536a8065d9`: subject, body,
-  and sign-offs match the candidate. Author Serin Yeh, committer Sakari
-  Ailus, Reviewed-by Hans de Goede. No Fixes/Cc stable tags.
-- [Phase 2] Local `ipu-bridge.c:86` is `IPU_SENSOR_CONFIG("OVTI05C1", 1,
-  480000000)`. `MAX_NUM_LINK_FREQS` is 3. Property copy is
-  `PROPERTY_ENTRY_U64_ARRAY_LEN(..., cfg->nr_link_freqs)` in
-  `ipu_bridge_create_fwnode_properties()`.
-- [Phase 2] `v4l2_link_freq_to_bitmap()` enables every firmware
-  frequency that matches a driver frequency and fails only when the
-  bitmap stays empty.
-- [Phase 3] `git blame -L 80,90` and `git show abe3f43438be8`: OVTI05C1
-  added 2025-11-13 with only 480 MHz, and that commit is in HEAD. `git
-  log -S 900000000 -- drivers/media/pci/intel/ipu-bridge.c` is empty.
-  Precedent `784e010ed1e1c` widened OV08x40 the same way.
-- [Phase 3] `git merge-base --is-ancestor f9536a8065d9 HEAD` exit 1.
-  `git describe --contains f9536a8065d9` reports `next-20260904~81^2`,
-  not v7.3.6.
-- [Phase 4] `b4 dig -c f9536a8065d9` and the saved mbox: v1 only, lore
-  `20260424021913.48020-1-serin.yeh@intel.com`. Hans de Goede Reviewed-
-  by, no NAK. `b4 dig -w`: linux-media and Sakari Ailus were on the
-  patch.
-- [Phase 4] Ubuntu SRU 167328/167329: probe log `no link frequency
-  900000000 supported`, error `-22`, fixed by this one-line change.
-  ipu6-drivers `ov05c10.c` menu is 900 MHz then 480 MHz, and the parse
-  loop fails if either is missing. ipu7-drivers issue 71 reports the
-  same 480-only table on HP EliteBook X G2i.
-- [Phase 5] `ipu_bridge_init()` callers: ipu6, ipu7, ipu3-cio2, mei_csi,
-  cvs, atomisp. No in-tree `ov05c10.c`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. The
-  patched line matches the submitted context, so the backport applies
-  cleanly.
-- [Phase 8] Failure mode verified from the driver check and the
-  Ubuntu/HP reports: sensor probe fails, camera does not appear.
-  Severity HIGH for those platforms, not a kernel oops.
-- UNVERIFIED: No stable@vger discussion of this SHA was found; that
-  search did not turn up a rejection either. The INT3472 delay commit
-  was not reviewed here and is not part of this verdict.
-
- drivers/media/pci/intel/ipu-bridge.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index 4d292ee2be595..a88c05edbddcd 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -83,7 +83,7 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
- 	/* Omnivision OV02E10 */
- 	IPU_SENSOR_CONFIG("OVTI02E1", 1, 360000000),
- 	/* Omnivision ov05c10 */
--	IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
-+	IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000),
- 	/* Omnivision OV08A10 */
- 	IPU_SENSOR_CONFIG("OVTI08A1", 1, 500000000),
- 	/* Omnivision OV08x40 */
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 181d8b12b6c9b..26e53d69b77ab 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -1533,10 +1533,8 @@ __iscsit_check_dataout_hdr(struct iscsit_conn *conn, void *buf,
+ 		 */
+ 		if (se_cmd->transport_state & CMD_T_ABORTED) {
+ 			if (hdr->flags & ISCSI_FLAG_CMD_FINAL &&
+-			    --cmd->outstanding_r2ts < 1) {
++			    --cmd->outstanding_r2ts < 1)
+ 				iscsit_stop_dataout_timer(cmd);
+-				target_complete_cmd(se_cmd, SAM_STAT_TASK_ABORTED);
+-			}
+ 
+ 			return iscsit_dump_data_payload(conn, payload_length, 1);
+ 		}
 -- 
 2.53.0
 
