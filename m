@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874282;
-	b=PhyBM9DnuR36wV+euv1rRGO5GdwzDNJKBGVytx4t8/+uTejt8BRAGwoTuobADnteZote
-	 Y8B0XKbzcMdN31+HdDW4NrN73ZD17lipwD3CjtnKmEvZG7ojlLwSACGrbEliqXv43kWvN
-	 qgp/Htn6YvchJB8mwvT9UBpiX4EA3pHjeTk3npo5gUn07p8NpAcEdJWZw6h5cmjbLF/Js
-	 LuVpwar3E8YSPCBXCo2YmuKnDzMtv16BPOoT/rGvtaEA9laRl6/yxJwmgM5VTf4S8k+g+
-	 NsYZD6ijSDB2DsiJ9gxGOCSJvrisnb8/xektzeOm2bV9OI2bpTvPiCs5aJrkYPogdgQ==
+	t=1797874277;
+	b=Y3eVX4lSPnc1K157DGYJm6TY1SCHPlcZfKXjkXUU0M80Dy6RtsTS7A7+h21ScWNpTmcZ
+	 HD2jds50ub8l+XIR8jw1TP2/ojsi+ciK54LHJVpzm2PqnwNLEI2UsRhSUBhG9RfWiqXnb
+	 k3NwfHA7NQt7QFQ8ZG21CTVsDzQuqQkbX1wNLiU9/C/rV7TVy1ONfxBeC5U0lGRtQv3z/
+	 odPlhyvPbVaivw7YiAV8RAl29Kt8N8AHt8ORRdOqWtPTchGJGIrn84BMJGMe7AYQny2DJ
+	 vCVOLGA4hjS+NxZQlkUj4PzLDty50bIQVidiY8wy0q0TvmIfKBC9vYjNVXWvxJoagZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874277;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
-	b=aZ6us8RJi1K+8SBc8n5+lbVvhBqi8amL1EWv1AR6XXqchOG6ZRA6PbCb2f5UmlFSMF+M
-	 5OPMEYvQRNPxy3MP9vug3+9RNDC1LEyA6td8Z1OYRnuTDtonH0/RRTNw75bQXhCDuYEHI
-	 1BAxDcWf9QWfiuQt/6TdrqN8sbo9dJZ4HwcH23mwB7H8P/mINdhYBM/x9zPURrzv3ZIQW
-	 4tOPihNEZIEHwaBbUB9kuugk+FvfrbGom60/eb4/WXeFVxsh5+HjzdvrUoMUB9B9f5qAD
-	 MRFcHEshfeEoDiuBmo6e7ZghV2bN614HzlnQ+kLJKDxfZ8cTEyd/SAOFVM/wz8HkreQ==
+	bh=Nw6XO0lx8zl7KQ7ju/AaKV6lz3Hn12fz8uoEAMB7qR0=;
+	b=pzNKUBWWJD7dzNc1iL/EMXaCNmNIu2nim/dvwpaNHcRvKf3I3pIjB+tM0DTl1Kg59NCC
+	 RZKwh2JOb0blcjfoLsnoEMaD3dR71xSzmm0/epwXren+W0XFMUOZhBectREihGV5xm1XU
+	 xmhnSiKQepiV2gBqd7Pw+sCv+zmhz+aE2gFen9OCD2aoxsbVMmqAigw2QLgmfPnLLFtV5
+	 aSu7Vgc4dJMB2kttKYg8sB9hI1e7VhzlVSq+4OaPAbtdEWmYLWugm/ZbwcuHVFAq+0Paw
+	 jn8zHoCrhEo5EEggCjPVu1XjG/O8LLHvBKXixlcdQmSGxJlMzavHxbaMhpsg+vbaNZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lErewUqW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F896099C1E;
-	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A128606A654;
+	Mon, 21 Dec 2026 17:31:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
-	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lErewUqW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CBC81F000DA;
+	Mon, 21 Dec 2026 17:31:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874281;
-	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
+	s=k20260515; t=1797874277;
+	bh=Nw6XO0lx8zl7KQ7ju/AaKV6lz3Hn12fz8uoEAMB7qR0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
-	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
-	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
-	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
-	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
-	 FSqvPKhbOTpDQ==
+	b=lErewUqW/NKvbgMxlu40T80sPqUky9NTliCnJ+ki/AVUmwW/qDW1adLcLQgmPfXJ/
+	 3jAk1Uk2V+QIWedxSvbwDoCljGTqKFckmQ1NrRseLn6phoGjUb2JXtj3nr3NMLuBy3
+	 6ElGfnamCebAu3Uj/UTeM5e1vdxTA5bIBqdhjVwdHoLFz6uKN37w20r/vMyeBHYwpG
+	 yy/WDoR2G3bIIT57+GcTouR7y8GniDyflAovUwOLZdxsJs+msWBLgy/Awcy6ssUfA/
+	 erNKXmgfx+VAqyIHKpi+q+xzIxYaRBjwL8qR8iGu0x6/919Y43cFpUGiDbunuUoOlS
+	 3JLUWqxwYNPiQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:58:13 -0500
-Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: downgrade BUG_ON EIOCBQUEUED in sock_sendmsg_nosec
+Date: Mon, 21 Dec 2026 11:58:11 -0500
+Message-ID: <20261221171316.1184659-576-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,325 +72,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Willem de Bruijn <willemb@google.com>
 
-[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
+[ Upstream commit ee1972def665f4ea965bd654925711261a9ad241 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+sock_sendmsg_nosec() runs in syscall context but calls BUG_ON() if
+proto_ops->sendmsg() returns -EIOCBQUEUED. Crashing the kernel on an
+unexpected return value is dangerous for production workloads.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+This risk is real: any signed integer overflow in a sendmsg handler
+that returns 0xfffffdef (-529, -EIOCBQUEUED) triggers this BUG_ON. In
+one month, two such bugs were reported in PF_PACKET, reachable by
+a local user with CAP_NET_RAW in a user namespace:
+- Commit 73e594c19b4f ("af_packet: Don't cast tpacket_hdr.tp_len to int
+  in tpacket_parse_header().")
+- In review ("net/packet: prevent TX_RING byte count overflow")
+  https://lore.kernel.org/netdev/20260925124829.6595-1-ilkka.lappetelainen@gmail.com/
+
+Replace the BUG_ON with DEBUG_NET_WARN_ON_ONCE() to retain debug and
+syzbot coverage, and return -EIO so that -EIOCBQUEUED does not leak to
+userspace or trigger the BUG_ON(ret == -EIOCBQUEUED) in VFS callers of
+sock_write_iter() such as new_sync_write().
+
+Failing gracefully is safe because the original reason for the BUG_ON
+is gone. It was added in commit 599bd19bdc4c ("fs: don't allow to complete
+sync iocbs through aio_complete") and commit d8725c86aeba ("get rid of the
+size argument of sock_sendmsg()") to prevent an async completion from
+corrupting a caller's on-stack kiocb. Commit 1b784140474e ("net: Remove
+iocb argument from sendmsg and recvmsg") removed that on-stack kiocb.
+More recently commit fcc77d33a34c ("net: Remove support for AIO on
+sockets") removed socket AIO support entirely.
+
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20260928020420.3097018-1-willemdebruijn.kernel@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
-audio driver leaves its reserved DMA pool attached after unbind or a
-later probe failure. On a Corsola board, a second probe of the same
-device then gets `-EBUSY` when it tries to attach the pool and switches
-to buffer preallocation. The one-line fix applies cleanly, its helper is
-present locally, and the patched arm64 driver builds. I verified the
-rebind behavior from source and the compiled board device tree. An on-
-hardware bind/unbind test remains unverified.
+# Analysis: net: downgrade BUG_ON EIOCBQUEUED in sock_sendmsg_nosec
+(upstream ee1972def665f)
 
-### Phase 1 — Commit message
+**Tree under evaluation:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6)
 
-- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
-  The stated intent is to release the reserved-memory assignment when
-  the audio device is removed.
-- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
-  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
-  scope of the review tag.
-- **1.3 Record:** The author identifies a missing release on device
-  removal. The message gives no affected version, user report, crash
-  trace, or reproducer. The additional failed-probe and rebind
-  consequences below come from the local code.
-- **1.4 Record:** The subject reads like a helper conversion, but the
-  old driver acquires a resource without arranging its release. This is
-  a lifetime bug.
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff and mechanism
+**Step 1.1.** Subsystem is `net:` (net/socket.c, the core socket layer).
+The verb is "downgrade": a `BUG_ON` becomes a warning plus an error
+return.
+Record: [net core sockets] [downgrade] [stop crashing the kernel when a
+sendmsg handler returns -EIOCBQUEUED]
 
-- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
-  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **2.2 Record:** Before the change, probe assigns the first `memory-
-  region` with `of_reserved_mem_device_init()`. Afterward, the managed
-  helper assigns the same region and registers a release callback on
-  success. If initialization returns an error, the driver still sets
-  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** Successful assignment allocates a `struct
-  rmem_assigned_device` and links it into the OF assignment list.
-  Release removes the entry, calls the pool’s device-release callback,
-  and frees the entry. For the Corsola coherent pool, that callback
-  clears `dev->dma_mem`. The leak is the per-device assignment and its
-  bookkeeping. The physical pool stays reserved by design. [OF
-  assignment and release](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
-  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
-- **2.4 Record:** The cleanup order is correct. The driver registers the
-  ASoC component after attaching the pool, and devres releases in
-  reverse order, so component teardown precedes pool detachment. The
-  helper adds one small devres allocation. If it fails, the existing
-  fallback handles the error. I found no competing MT8186 release that
-  could cause double cleanup. [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540) · [ASoC component
-  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
+**Step 1.2.** Tags:
+- Author SoB: Willem de Bruijn, a listed `M:` of NETWORKING [SOCKETS],
+  which covers net/socket.c.
+- Committer SoB: Paolo Abeni, a co-maintainer.
+- Link: patch.msgid.link/20260928020420.3097018-1-
+  willemdebruijn.kernel@gmail.com.
+- None of these: Fixes:, Cc: stable, Reported-by:, Reviewed-by:, Tested-
+  by:.
 
-### Phase 3 — Git history and prerequisites
+**Step 1.3.** The commit body says:
+- Any signed-int overflow in a sendmsg handler that produces 0xfffffdef
+  (-EIOCBQUEUED) hits this `BUG_ON`.
+- Two such bugs turned up in PF_PACKET within one month. Both are
+  reachable with CAP_NET_RAW inside a user namespace.
+- An -EIOCBQUEUED that gets past this point also reaches `BUG_ON(ret ==
+  -EIOCBQUEUED)` in VFS callers such as `new_sync_write()`.
+- The original reason for the BUG_ON (protecting an on-stack kiocb from
+  async completion) went away with 1b784140474e and fcc77d33a34c ("net:
+  Remove support for AIO on sockets").
 
-- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
-  reserved memory or enable buffer pre-allocation,” as the introduction
-  of the unpaired call. Ancestry checks place it in the v6.17
-  development cycle and confirm it is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
-  `ec4a10ca4a68` directly. It added both the assignment and the
-  fallback. The audio playback failures described in that older commit
-  concerned MT8173 and MT8183 under memory pressure, so they do not
-  establish a playback failure for this MT8186 bug.
-- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
-  changed this file in local history. They changed control access and
-  PCM callback naming, respectively. The older remove-path fix
-  `a93d2afd3f77` addressed clock teardown. None supplies the missing
-  pool release.
-- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
-  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
-  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
-  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
-  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
-  ancestor of local `HEAD`. The caller, declaration, implementation, and
-  disabled-configuration stub are present. No sibling conversion is
-  required. [Local header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:43) · [Exported
-  implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837)
+Record: the failure is a kernel BUG/oops (a panic with panic_on_oops) in
+syscall context. The trigger is any return-value wrap in a sendmsg
+handler.
 
-### Phase 4 — Mailing-list investigation
+**Step 1.4.** This is hardening that turns a user-reachable assertion
+crash into an error return. It is not a cleanup.
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
-  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
-  the same in both postings. The v2 cover letter describes a rebase and
-  carried review credit. V2 was the latest revision found. The retrieved
-  thread contains no objection or stable nomination specific to 7/12.
-  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
-  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
-  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
-  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
-  and Mali-DP display drivers.** The committed trailer is genuine, but I
-  could not verify a personal MT8186 review from him. Brown’s maintainer
-  response expressly lists patch 7/12. [Dudau’s
-  review](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109417.html) · [Brown’s
-  response](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-September/113608.html)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  MediaTek archive search found series discussion and no separate MT8186
-  incident report. User count, field frequency, and reporter-assessed
-  severity are unverified.
-- **4.4 Record:** The v2 series contains twelve driver conversions.
-  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
-  update an error message concerned that patch. Patch 7/12 can stand
-  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
-  stable-list mirror returned no results for the exact subject or for
-  MT8186 with the helper name. I found no stable-specific technical
-  objection or nomination and give that search result no weight in the
-  verdict.
+## Phase 2: Diff analysis
 
-### Phase 5 — Call paths and reachability
+**Step 2.1.** One file, net/socket.c, +4/-1, all in
+`sock_sendmsg_nosec()`. A single surgical hunk.
 
-- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
-  function. The patch adds no function.
-- **5.2 Record:** The only local reference to the function outside its
-  definition is the platform driver’s `.probe` initializer. Platform
-  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
-  invokes the callback during binding. [Driver
-  registration](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
-  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** After assigning the pool, probe can still fail during
-  register mapping, clock setup, IRQ setup, or component registration.
-  Driver core calls `device_unbind_cleanup()` after a failed probe and
-  during normal detach. Both paths therefore execute the new devres
-  callback. [Probe error paths](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** Automatic platform binding reaches the probe.
-  Userspace can also request driver bind and unbind through owner-write-
-  only sysfs attributes, mode `0200`. The affected function is a device-
-  lifecycle callback. I found no direct unprivileged PCM operation that
-  invokes it. [Bind and unbind handlers](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
-  assignment with an explicit devres cleanup action. Commits
-  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
-  identify `ec4a10ca4a68` as the origin. They provide a direct
-  comparison for the intended MT8186 lifetime. [MT8183
-  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
-  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
+**Step 2.2.**
+- **Before:** `BUG_ON(ret == -EIOCBQUEUED)` oopses.
+- **After:** the same condition gives `DEBUG_NET_WARN_ON_ONCE(1)` (a
+  WARN only with CONFIG_DEBUG_NET) and `ret = -EIO`.
+- Every other return value behaves exactly as before.
 
-### Phase 6 — Applicability to the checkout
+**Step 2.3.** Bug category: logic/robustness, an assertion that crashes
+the kernel on a path userspace can reach. The -EIO also keeps
+-EIOCBQUEUED away from the `BUG_ON`s in fs/read_write.c (lines 494, 596
+and 829 in this tree). `sock_write_iter()` → `__sock_sendmsg()` →
+`sock_sendmsg_nosec()` feeds those.
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
-  `1a0388846138`. The local driver calls the unmanaged initializer at
-  line 2839 and has no reserved-memory release action or `.remove`
-  callback. [Local call site](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **6.2 Record:** The entire driver file at local `HEAD` has the same
-  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
-  --check` passed without adjustments. In a disposable checkout of this
-  exact `HEAD`, the patched arm64 AFE object and OF helper object
-  compiled, and the complete AFE relocatable object linked.
-- **6.3 Record:** Path-limited history and a search of the MT8186 driver
-  found no equivalent local fix. The sibling cleanups operate on their
-  own devices.
+**Step 2.4.** The fix is obviously correct.
+- The new branch only runs for a value that cannot legitimately occur in
+  this tree: no net/ sendmsg code returns -EIOCBQUEUED, and socket AIO
+  is gone.
+- The `algif_*` hits are recvmsg-side only.
+- No locking change, and the hot path is unaffected (the check is
+  `unlikely`).
+- Regression risk is essentially nil.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. The
-  change is confined to the MediaTek MT8186 ASoC audio front end.
-  `CONFIG_SND_SOC_MT8186` controls the driver.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
-- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
-  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
-  file’s own history establishes the age of this particular bug.
+**Step 3.1.** `git blame` attributes the BUG_ON line to d8725c86aebaf
+(Al Viro, 2014). It has been present for over a decade.
 
-### Phase 8 — Impact and risk
+**Step 3.2.** There is no Fixes: tag. All the commits the message
+references are in HEAD:
+- 599bd19bdc4c
+- d8725c86aeba
+- 1b784140474e
+- fcc77d33a34c (v7.2-rc1)
+- 73e594c19b4f (v7.3-rc2)
 
-- **8.1 Record:** The affected population is MT8186 systems whose audio
-  front end successfully attaches a reserved-memory pool. I built the
-  Google Starmie SKU0 device tree and checked the compiled phandles. Its
-  enabled audio controller points to the 1 MiB `shared-dma-pool`
-  declared by Corsola. [Board pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
-  connection](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind or a later probe failure. On rebind of the same device,
-  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
-  returns `-EBUSY`. The driver then enables preallocation, and
-  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
-  follows directly from the code and requires no timing race. [DMA
-  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
-  [PCM preallocation](/home/sasha/linux-
-  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
-- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
-  assignment record, stale device attachment, and incorrect buffer
-  policy on reprobe. A crash, security impact, or loss of playback on
-  MT8186 remains unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  restores correct behavior for both teardown paths on a board
-  configuration present in this tree. It changes one call, uses the
-  existing release order, and preserves the driver’s fallback. The
-  additional devres allocation is the identifiable cost.
+Because fcc77d33a34c is in 7.3, the commit's safety argument ("socket
+AIO support removed") holds exactly for this tree.
 
-### Phase 9 — Stable decision
+**Step 3.3.**
+- Upstream ee1972def665f landed in v7.4-rc1 via net-next. It is a
+  standalone single patch.
+- The second PF_PACKET trigger, 2cf81fc9505b1 ("net/packet: prevent
+  TX_RING byte count overflow", Cc: stable), is in v7.3-rc6 and
+  therefore in this tree.
 
-- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
-  mismatch, concrete reprobe consequence, matching sibling fixes,
-  existing prerequisite, clean application, and successful arm64 build.
-  The limitations are platform-specific impact, unknown field frequency,
-  and lack of a hardware runtime test. None changes the verified
-  ownership error.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**Step 3.4.** The author maintains net sockets and reviews af_packet. He
+also reviewed the TX_RING overflow fix.
 
-| Criterion | Result | Basis |
+**Step 3.5.** No prerequisites. `DEBUG_NET_WARN_ON_ONCE` exists in
+include/net/net_debug.h:152 in this tree.
+
+## Phase 4: Mailing list
+
+**Step 4.1.** `b4 dig -a` found a single revision, "[PATCH net-next] …"
+(v1, 2026-09-27). The thread has only the patch and the patchwork-bot
+"applied" notice. No review comments, no NAKs, no stable nomination.
+
+**Step 4.2.** Sent to netdev with davem, kuba and others on Cc. It was
+applied by co-maintainer Paolo Abeni.
+
+**Step 4.3.** The linked TX_RING bug (2cf81fc9505b1) describes a two-
+thread TPACKET_V2 reproducer that triggered this exact BUG on 7.3-rc4
+arm64. A CAP_NET_RAW holder (including one in a user namespace) could
+panic the host.
+
+**Step 4.4.** It is standalone. The related PF_PACKET fixes are separate
+commits that are already in this tree.
+
+**Step 4.5.** ~/stable-queue has no queue or release entry for this
+commit. Both PF_PACKET trigger fixes were shipped to stable (for example
+6.12.111/113, 6.18.53/56, 7.2.7/10).
+
+## Phase 5: Code semantics
+
+**Step 5.1.** The only function modified is `sock_sendmsg_nosec()`.
+
+**Step 5.2.** Its callers in this tree:
+- `__sock_sendmsg()`, used by `sock_sendmsg()`, `sock_write_iter()` and
+  `__sys_sendto()`
+- the `____sys_sendmsg()` fast path at line 2710
+
+These cover send/sendto/sendmsg/sendmmsg/write on every socket family,
+and io_uring send.
+
+**Step 5.3.** It calls `proto_ops->sendmsg` and the tracepoint.
+
+**Step 5.4.** Reachability: this is the main userspace sendmsg path.
+Whether the bad value can appear depends on some protocol handler
+wrapping its return value.
+
+**Step 5.5.** I did not exhaustively audit all sendmsg handlers in 7.3.6
+for unbounded byte accumulation. The two known PF_PACKET instances are
+fixed here.
+
+## Phase 6: Local tree
+
+**Step 6.1.** The buggy BUG_ON is present at net/socket.c:803.
+
+**Step 6.2.** `git apply --check` of the upstream patch succeeds. It
+applies cleanly.
+
+**Step 6.3.** Neither this change nor an equivalent is present. The
+specific known triggers (73e594c19b4f, 2cf81fc9505b1) are already in
+this tree.
+
+## Phase 7: Subsystem
+
+- **Step 7.1.** net/socket.c is CORE: every socket user.
+- **Step 7.2.** It is actively maintained. The PF_PACKET overflow bugs
+  show this bug class is still being found.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affected users: all users.
+
+**Step 8.2.** The trigger needs a separate return-value wrap bug in some
+sendmsg handler. Historically those have been reachable by unprivileged
+users through user namespaces with CAP_NET_RAW. No known remaining
+trigger exists in 7.3.6.
+
+**Step 8.3.** If triggered, the result is an oops (a host panic with
+panic_on_oops), which is CRITICAL. After the fix, the same case returns
+-EIO.
+
+**Step 8.4.**
+- **Benefit:** moderate. Defense in depth that turns an entire class of
+  future sendmsg overflow bugs from a kernel crash into an -EIO.
+- **Risk:** very low. Four lines, and they only run on a value that
+  cannot occur legitimately in this tree.
+
+## Phase 9: Synthesis
+
+**Step 9.1.**
+
+Evidence for:
+- A user-reachable BUG_ON in the hottest socket syscall path.
+- Two real, reproduced crashes through it in a single month.
+- Written by the subsystem maintainer.
+- Trivial and applies cleanly.
+- Its safety rationale (fcc77d33a34c) holds in this tree.
+- It also protects the VFS `new_sync_write()` BUG_ON.
+
+Evidence against:
+- No known live trigger remains in 7.3.6, because both PF_PACKET fixes
+  are present. That makes this hardening rather than a fix for a
+  currently reproducible bug.
+- It went through net-next with no stable tag.
+
+Unresolved: I could not prove that no other sendmsg handler in 7.3.6 can
+wrap.
+
+**Step 9.2.** Stable rules checklist:
+
+| # | Criterion | Result |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | Acquisition and release match
-on both teardown paths. Patched arm64 code build-tested. Hardware
-runtime testing is unverified. |
-| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
-tree configuration reaches the unpaired assignment and the incorrect
-reprobe fallback. |
-| 3. Important issue | PASS | Persistent driver state survives teardown
-and changes the next probe’s DMA-buffer policy. Severity is medium. |
-| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
-driver. |
-| 5. No new feature or API | PASS | Uses an existing exported helper. |
-| 6. Applies to the local tree | PASS | Identical preimage, successful
-apply check, and successful patched build. |
+| 1 | Obviously correct and tested? | PASS: trivially correct, in
+mainline since v7.4-rc1 |
+| 2 | Fixes a real bug that affects users? | PASS (borderline): the
+crash is real and was demonstrated; the remaining exposure is latent |
+| 3 | Important issue? | PASS: kernel BUG, host panic from user
+namespace |
+| 4 | Small and contained? | PASS: +4/-1, one function |
+| 5 | No new features or APIs? | PASS |
+| 6 | Applies to the local tree? | PASS: clean |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** Recommend backporting this commit by itself to the
-  checked-out tree.
+**Step 9.3.** It falls in no exception category. It is closest to the
+commonly accepted "BUG_ON → WARN + error on a user-reachable path"
+hardening.
 
-### Verification
+**Step 9.4.** This removes a kernel crash point that userspace has
+demonstrably reached twice recently. The change is tiny and essentially
+free of risk, and its precondition (no socket AIO) is satisfied in 7.3.
+Even though the known triggers are already fixed here, I lean toward
+including it, because it prevents a crash for any future bug of the same
+kind.
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact upstream subject by path-limited `git log`. `git
-show --format=fuller` confirmed the hash, author, committer, body, and
-four trailers. |
-| 2 | `git show --numstat --patch` confirmed the single replacement.
-Read the full probe, OF initializer and release routine, coherent-pool
-callbacks, ASoC component release, and reverse-order devres walk. |
-| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
-history, and `git merge-base --is-ancestor` identified the introduction
-and prerequisite. The introducing commit is outside v6.16, present in
-v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
-`MAINTAINERS` and the intervening file changes. |
-| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
-initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
-July review, and archive searches. Direct lore access was intermittent.
-The stable mirror returned no exact match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-verified the platform callback, probe failures, driver-core cleanup,
-sysfs permissions, PCM policy, and sibling cleanup actions. |
-| 6 | `git describe`, Makefile version fields, and `git rev-parse`
-verified v7.3.6 and the matching file blobs. `git apply --check` passed.
-Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
-`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
-symbol defined by the OF object. Temporary-space and sparse-checkout
-build issues were resolved before the successful builds. The reviewed
-checkout’s driver file still matches `HEAD`. |
-| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
-the last 20 path-limited subsystem commits. |
-| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
-controller’s `memory-region` phandle matched the coherent pool. Traced
-attachment, `-EBUSY`, preallocation, and release in local source.
-**Unverified:** hardware bind/unbind execution, field frequency,
-affected-user count, and playback failure. |
-| 9 | Read the checkout’s stable rules, confirmed the commit is in
-upstream history, and assessed the six criteria using the local code and
-build results. |
+## Verification
+
+- [Phase 1] Read the full upstream commit ee1972def665f with `git show`:
+  tags are as listed, with no Reported-by, Fixes or Cc: stable.
+- [Phase 2] Checked the diff against net/socket.c:798-808 in this tree:
+  the context is identical. Confirmed `DEBUG_NET_WARN_ON_ONCE` is
+  defined in include/net/net_debug.h:152/155.
+- [Phase 2] `grep EIOCBQUEUED fs/read_write.c`: BUG_ONs at lines 494,
+  596 and 829 exist in this tree.
+- [Phase 3] `git blame -L 803,803 net/socket.c`: the line came from
+  d8725c86aebaf (Al Viro, 2014).
+- [Phase 3] `git merge-base --is-ancestor`: 73e594c19b4f, fcc77d33a34c,
+  1b784140474e, 599bd19bdc4c and d8725c86aeba are all in HEAD.
+- [Phase 3] `git describe --contains`: fcc77d33a34c is in v7.2-rc1,
+  73e594c19b4f in v7.3-rc2, 2cf81fc9505b1 (TX_RING overflow) in
+  v7.3-rc6, and ee1972def665f in v7.4-rc1.
+- [Phase 3] Read the 2cf81fc9505b1 message: it describes a reproducer
+  that hits this exact BUG on 7.3-rc4, with a CAP_NET_RAW panic risk.
+- [Phase 3] MAINTAINERS: Willem de Bruijn is an M: of NETWORKING
+  [SOCKETS], which includes net/socket.c.
+- [Phase 4] `b4 dig -a`: a single v1 "[PATCH net-next]".
+- [Phase 4] `b4 dig -m`: the thread is the patch plus the patchwork-bot
+  applied notice only. No review discussion, no NAK, no stable
+  nomination.
+- [Phase 4] ~/stable-queue grep: this commit is in no queue or release.
+  Both PF_PACKET trigger fixes are in several stable releases.
+- [Phase 5] `git grep EIOCBQUEUED net/ drivers/net/ crypto/`: no sendmsg
+  handler returns it. The algif hits are recvmsg-side.
+- [Phase 5] `grep sock_sendmsg_nosec/__sock_sendmsg net/socket.c`:
+  callers at lines 815, 838, 1266, 2281, 2710 and 2713.
+- [Phase 6] `git format-patch | git apply --check` on v7.3.6: applies
+  cleanly.
+- UNVERIFIED: whether any other sendmsg handler in 7.3.6 can still wrap
+  its return value to -529. I did not audit all of them exhaustively.
 
 **YES**
 
- sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/socket.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-index 44a521c3a6104..60576f885acdb 100644
---- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
- 	afe_priv = afe->platform_priv;
- 	afe->dev = &pdev->dev;
+diff --git a/net/socket.c b/net/socket.c
+index ed89e3b130afd..e657038e66900 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -800,7 +800,10 @@ static inline int sock_sendmsg_nosec(struct socket *sock, struct msghdr *msg)
+ 	int ret = INDIRECT_CALL_INET(READ_ONCE(sock->ops)->sendmsg, inet6_sendmsg,
+ 				     inet_sendmsg, sock, msg,
+ 				     msg_data_left(msg));
+-	BUG_ON(ret == -EIOCBQUEUED);
++	if (unlikely(ret == -EIOCBQUEUED)) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		ret = -EIO;
++	}
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
+ 	if (trace_sock_send_length_enabled())
+ 		call_trace_sock_send_length(sock->sk, ret, 0);
 -- 
 2.53.0
 
