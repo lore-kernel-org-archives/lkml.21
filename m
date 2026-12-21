@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828657;
-	b=Z9TRRcbgZlz8W4snaSrCXBak9QG/pcyNO1rwDSaQgs8YaA4/yLw2QQuQtct9s3JzQCAL
-	 Ru54/pgPgf6y169PGm4Ao4AJuWGaMh/7MzbWl+NfKqNaVRlxzELXU1avwfMDyM68IKbUv
-	 s+EwESSJP7x2qtcGwyOlKyiNOzKYYmZrz3dpQ71OC2lnH+IEPJJX/Ryn47xyjnIFqyc61
-	 Ygkb1d9rRWldX1ucLPzxeyZeVUa9+u1KKs9ZtTMEcQWWOlRW0hDCPFjthTyEGAu31m4ho
-	 DuK9Ye2a4NEgvfNmQgDRDThL1y4f5aRafEgZS7AFKA0L1yMPUep8nTJtcIwX6T3YF+w==
+	t=1797828708;
+	b=azH09Sb+e9vp7rrBVUxH8YO9hmBAtWl3vVVVRiAj/2IPuBcich3+pszcPtHf7qOmjueQ
+	 q491ePccpW2SFiDUDLjx/QMZC01OWks0hF4F37CgmCzkS73RGtAlsJLMDL2FT2FOoftKM
+	 wRmOUTsTxqEni2SZgB6g0jb9sj6/FHKIMM526djL7SPdDqkHaBRvvBjCW6d8CvDYTLRgQ
+	 Fa0Eop4i9SL3gaqfV3PPTJMdpVYH7mvwviKypHCF2VYzEtVVedwe+DUNALtgcwyQVoGVC
+	 +QyZKeWcYwi5yrMoxzDLPhrGKlxxN2LClRqf0ztLanTQaHw7eHcahxswUEdDgHvPwdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828657;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+wzdJLntzwj/igpNAsWiYsrGcxXPP+HpQI6ih9rnAGo=;
-	b=aF1T2hBXM7Cqv+S1fVVY7S70E1EhkPzgamgaSpDh/va4PGZ1Pcn1trhChXlEKIIJqB8h
-	 IyKks3oqRXbaDOK0g4RW4Nnrb++p8JRGbferzlD4Ri7qudvkS37sfieOC+5BaVkBGOw8N
-	 42dxz1WqOwPXzJayJCa1/W6bD/BtKPl3UNFdMX3uj6LJbQ5QiCl64au9C2B8Nh6mMYlOC
-	 ZpXVJOho5hVJYP5Y8S7Hb+2sbaR+xtffNV/5yxO4mBDHpFgkSeM7yQWDf7NmMR0czLYMe
-	 331YzAw8zrSaGvm7MgcOkRIhJNJloEZpxpNqTnu1SSzF72vokgCEHoFGaeS7yp+qn4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828708;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=itfYU++n32hYsxgpu1eVpuzcIw8FRK8zhu8nyAVxKBM=;
+	b=AWglgbkgbfT+TuNAy275GPnP1+xUuQ7nKMWbAgyXXxdSI2itEYvsfaVsdGnIC+b8yXgq
+	 GUeKFL+CGujtyn+xh5X7cKZ53i7NxnuNdVMiRWSf+UfHgYGytnbJI6IQjJqj8Bq2bfd5c
+	 eeNz5moiy0Na2BIUDVghR/xFXfthWcivUPXvbtLoH4HdFfWW58TMBKv9wqZDLqb9Mmo/M
+	 jbvOXlCSErOb4hP22ZvkGy1n97q+Bdh1HW3toHACKZu0RKux3L1KoZY9cJkAIqolOR/zM
+	 PKeLoBfH2NaUWeXzFK8C//ZB/7TYJADz+aEQCr6eeH+T2Esdunwup6S4G3GW3G1bnMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rmKhY/py";
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=P4jOUts9;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0F6606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:50:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C0F6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B649A606A31A;
+	Mon, 21 Dec 2026 04:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B649A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rmKhY/py
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ac0618b8fso874391eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:50:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797828656; x=1798433456; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+wzdJLntzwj/igpNAsWiYsrGcxXPP+HpQI6ih9rnAGo=;
-        b=rmKhY/pyVgRUqnoCZjfJqscTqVs3S0I2tuoUZ2rd5V0KGqnT6BEyQuJrFqBxjTztNg
-         mNOP0fV1eAg8YhX1sjSJWoP7Rq3Ynqs54dyWnwc/ulVbkjTIJL3FhqkyOJFTY9xbNDxU
-         htyOalRk9UvVCJhnA7SdN5U779pTwg+xk8pkemqYFWu0XhBsHJjkI7bsk+eoWiWuEaT9
-         HaXiypDFxZLLycj69uVJdNmLwfXc4AcTGAsOsw6tgZBLiCHur+fvAGgko1jhOckDdbZV
-         uv3kM44rcesJa8tDHxK09IKVPgonNyFy34xBcjFeN5ZNJvtUO2FM6co7JwBqeXm8yIDt
-         vIdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828656; x=1798433456;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+wzdJLntzwj/igpNAsWiYsrGcxXPP+HpQI6ih9rnAGo=;
-        b=TbtI8sccLMHCCU/zwg96D1pdtmfSO7QDjJjbbxiYMia0FBlZzlYY58eMGyjsRt4c06
-         Y9Wx5cuyzWVBKM6tDfzwwBzd3K/ZH+ZbpbfgJ/c8OFou24f6leI4JklhVSFPqoldp5Ah
-         HiHqXLlGRAVu9UDzEZudO49m+/HpCC1drCCDDH3M7Dgv/nZgqJnpBs1NAwpCM73nPwzA
-         0RhdT6OEHtNOY3r6fV+Crdj2MCHOuwE0N5nw4JmXicha1z8/qZL+u+cKPR1p8DGlBfGV
-         BAC1/ZojJhnaWfvJfg+DRW8sLYXeUf1wIOmTjglC9qZCrEkC5YOkUkQo5EmD5NcLBygW
-         As9g==
-X-Forwarded-Encrypted: i=1; AL+hErFfGFWdKGHavYSfL+8fYFWn+Q5RV0fWr9bHxR2BSL+fnFTsxMk0ISOUwFNP4qp497jgRRfMU7tRzbmY0ZM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2Xp5cWfonfGMeCfyMBweEsmUsGOxrwB8hHu4jJV/IWvAUsZwF
-	rRqrwXS0DFsJ0U1alS0oqqwmmWxstvv/mgCzYpyemgQwHGB80fmt+vwOWVaT8fIIo2B3KeH9
-X-Gm-Gg: AZFdTZdCb5aDcb/vSwLTEGoo0skDJeTIj9ds2TOTESVZ0mPdlAUuWtpfW2fzawjz4gk
-	XbQdzXSZHhwYFF0+wl5ay9kEWUWkrRpHVJjSIjq5yjycuS8KrEiVK7KSqQOsOuCtJ86ZZrud7S8
-	e9yfslcF9VN28/LumY9H/WGp/u0LQLB3J40FbvJCIN+++mpt7M2LKd1uRrJ+2c4/LSA55WY4/n7
-	eiiR+OQIarueruqTyYN/u7ykS6UC8frcHV5CN1HJNfFUbJMOYZLuXoeiIBJBhTVOIXXqWWDQz9e
-	OBIDzkFEQSCl46Md8oOfTkZwI0pMoe33/nr7BWYIiNOLcqePpXZnUyrCQO7ZgmzlHpXO/mdyUwj
-	EwtDAPqsGw83XjndMrHjjzGAjJ0g2jFIxkF+qFW1bvtPlGafmTJ4qsSXesdOlBVaz/gIoUgtxEm
-	yVsvpA6I34aQotWHPZc4eJJZP92b3aKAnunqsoT6fSG4Gv3OlJotBAeZl4QbEg2H5LKYrp1aunx
-	rJnLnV9rDXPytK9NTHzYeeUVAMC1Mg227h0wnjohJCrWmsY/GjOGlTBXkqYUHKoZExd5h6LWbrn
-	OWnR72+W+WVgtwzkVmMbLhAzSjDFe0NJIVFFPN1PaF/YykHWnrh3uTYynqYzobdcpSrv70CN7Mr
-	rPcc=
-X-Received: by 2002:a05:7300:8193:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38a9ce9fb35mr8508563eec.1.1797828656195;
-        Sun, 20 Dec 2026 20:50:56 -0800 (PST)
-Received: from [192.168.1.1] ([108.210.242.214])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20795134eec.17.2026.12.20.20.50.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:50:55 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Shuah Khan <shuah@kernel.org>
-Cc: linux-kselftest@vger.kernel.org, Brendan Jackman <brendan.jackman@linux.dev>, Hangbin Liu <hangbin.liu@linux.dev>, linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/run_kselftest.sh: Report failures for missing
- collections
-Date: Mon, 21 Dec 2026 12:50:37 +0800
-Message-ID: <179782863722.34224.13529767765107963232@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=P4jOUts9
+Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4caKg4035337;
+	Sun, 20 Dec 2026 20:51:26 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pfpt0220; bh=itfYU++n32hYsxgpu1eVpuzcI
+	w8FRK8zhu8nyAVxKBM=; b=P4jOUts9s9ZLS5MHsuFv0D22WsCIMC3X85MhcWQpd
+	xBgqVipFtNGB4JKYt3ZT9TvA3x147xXTl6DWeIvi2SZt0xpo8J8agc3z14I/lqsx
+	1Mw9xRAAQzliMcPAYVQMeW/m2C0NYQts2gpPHdWs6/HymjJnKXVulLbd7RxOIv0r
+	ZdVWxRvdXiT835tsQ7IZwLeaWdJ7j7BtgdQZBypzN/slzkUj7y6x1R3yhIRx9byS
+	1ei4gkyV/vrLDpguP+/xr7BDDIrFJVng+xYE0WOvo5Ed4EBfQQgVMYtTpiOnQHdT
+	igiKTLuD+xkfcbcoAJqiVmG9yTcaYqegM/V8JIM9fUzvw==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jpbja9kum-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 20:51:26 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Sun, 20 Dec 2026 20:51:25 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 20 Dec 2026 20:51:25 -0800
+Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
+	by maili.marvell.com (Postfix) with SMTP id 7E5D33F7070;
+	Sun, 20 Dec 2026 20:51:21 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:21:20 +0530
+From: Ratheesh Kannoth <rkannoth@marvell.com>
+To: Luyao Bai <bailuyao1997@gmail.com>
+CC: Sunil Goutham <sgoutham@marvell.com>,
+        Geetha sowjanya
+	<gakula@marvell.com>,
+        Subbaraya Sundeep <sbhatta@marvell.com>,
+        Bharat Bhushan
+	<bbhushan2@marvell.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>,
+        "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        "Naveen
+ Mamindlapalli" <naveenm@marvell.com>,
+        Hariprasad Kelam <hkelam@marvell.com>,
+        Tomasz Duszynski <tduszynski@marvell.com>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] octeontx2-pf: Fix unlock of unheld mbox lock in VF
+ VLAN setting
+Message-ID: <ayiwSFBz30UUugve@rkannoth-OptiPlex-7090>
+References: <20261220170006.3834318-1-bailuyao1997@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,60 +94,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261220170006.3834318-1-bailuyao1997@gmail.com>
+X-Proofpoint-ORIG-GUID: INqdlbSeJzp9IcPnPaejAz-KZAc5Uk2s
+X-Proofpoint-GUID: INqdlbSeJzp9IcPnPaejAz-KZAc5Uk2s
+X-Authority-Analysis: v=2.4 cv=OqbaWC/t c=1 sm=1 tr=0 ts=6b28b04e cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=l0iWHRpgs5sLHlkKQ1IR:22 a=qit2iCtTFQkLgVSMPQTB:22 a=pGLkceISAAAA:8
+ a=M5GUcnROAAAA:8 a=hm3UhgmTW9oyAiYChkoA:9 a=CjuIK1q_8ugA:10
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMyBTYWx0ZWRfX3YYkvnP+j9bB
+ q5vwrZhMTpSVHZbQs/UJM4xUuBjguOYsnT3PwsU9DoR4klfbfxr0AiTIyasObtqbyj4r8ClVLOS
+ fDbEVmO+FmKdm3fL9xbzxI2OM6wXamZF0LzeofsW7p79Fy2KnW9c03DDJrNuJuJInM8i2HYSCiQ
+ 6+c/kF/gQlMZods03u46tp7okiKgHrdcBUCq1xtTLkKYBNdNge5kcBXE3+2xMj5k/KJs9o+O9uL
+ ZHvK9v7KBwL7rqUpK8rL0ZQEBPzkGIs9bcKz6UAYn3HBFuqKG6WECQHaCG9Sw0wfSbDJ8BWwq56
+ 4Db3+hUL3Yj67lyvuFaYlCIdTrYlo0tcAvAEN7k+yyIcYd8eS60AKqMLpUkLOyTZsnQhG7WUeuj
+ Lb/+0Iz8Mr4zXvueqRtSJzvR+jsimAe+hB8+4CbDOebCYUAYpkeZGgnu+hRYwiVFmAnEVjZT1HQ
+ 5iqRuflsl/knon/Vd4w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMyBTYWx0ZWRfX3chB/OvXI6VS
+ 7+yPNVKaHo/Ldkf/FaAFk5jqW3FlOFKxknj4CMiYTCvW0Z8z/8g/VUjJONvrtC2zzbDllTzUIZq
+ g/tdB4YoUXOGBbJTvpL4Dao9Yid2Gtg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 
-The KTAP plan counts every selected test in kselftest-list.txt. If the
-runner cannot enter a collection directory, it skips run_many() without
-reporting any results for that collection. The failure count stays at
-zero, so a job can succeed without running a single test.
+On 2026-12-20 at 22:30:06, Luyao Bai (bailuyao1997@gmail.com) wrote:
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
+> @@ -2691,7 +2691,7 @@ static int otx2_do_set_vf_vlan(struct otx2_nic *pf, int vf, u16 vlan, u8 qos,
+>  	config = &pf->vf_configs[vf];
+>
+>  	if (!vlan && !config->vlan)
+> -		goto out;
+> +		return 0;
+Isn't an error case ?
+i agree, this is not introduced by this patch. May be we can address that in followup patch.
 
-For example, in a temporary kselftest installation, move the
-kselftest_harness directory aside and run:
+Acked-by: Ratheesh Kannoth <rkannoth@marvell.com>
 
-  ./run_kselftest.sh -c kselftest_harness
-
-The runner prints a plan of 1..1, reports zero passes and zero failures
-and exits with status 0.
-
-Report a failure for each selected test in the inaccessible collection
-and continue with the next one. This keeps the results in sync with the
-plan and lets the usual exit status handling honor --no-error-on-fail.
-
-Tested with dash and bash using installed kselftest_harness and size
-tests, including partial installations, filtering and dry runs.
-
-OpenAI Codex helped find and reproduce this runner bug, write the fix
-and changelog, and test it in response to a request to check selftest
-coverage and report a reproducible failure.
-
-Fixes: 2964f6b816c2 ("selftests: Use ktap helpers for runner.sh")
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
----
- tools/testing/selftests/run_kselftest.sh | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/run_kselftest.sh b/tools/testing/selftests/run_kselftest.sh
-index e11b0e93b..c5ec09d05 100755
---- a/tools/testing/selftests/run_kselftest.sh
-+++ b/tools/testing/selftests/run_kselftest.sh
-@@ -151,7 +151,13 @@ ktap_set_plan "$total"
- for collection in $collections ; do
- 	[ -w /dev/kmsg ] && echo "kselftest: Running tests in $collection" >> /dev/kmsg
- 	tests=$(echo "$available" | grep "^$collection:" | cut -d: -f2)
--	$dryrun cd "$collection" && $dryrun run_many $tests
-+	if ! $dryrun cd "$collection" ; then
-+		for test in $tests ; do
-+			ktap_test_fail "selftests: $collection: $test"
-+		done
-+		continue
-+	fi
-+	$dryrun run_many $tests
- 	$dryrun cd "$curdir"
- done
- 
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.47.3
-
+>
+>  	mutex_lock(&pf->mbox.lock);
+>
+>
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+> --
+> 2.43.0
+>
