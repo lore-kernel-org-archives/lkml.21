@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839571;
-	b=kI3ZDfv/JumZLW6ctw54w07CdQ07jtat7FU6fBL5Ysp8+nXv/svQPncCqFdlTH3iI6zc
-	 7H0tqMmSnmkAFza3DZVP4fYh8TXdb//ThLQxTGlddwn0P9V0r22O0ZmWn4ZbZu1EHg/XS
-	 oVJIHFVfBf1FmFiNZp29sg6mG2rlHNY1qR3K14qoTwOaVo/dCsQ+5jYJ5JU/jdJF8rlG2
-	 nYZ+Yc1V92N7pkf4XjKmVFRK6Iu+0F//C3szYzB7EMjUYdtbFk5thBUrSZ+c8uduIn364
-	 Rv2TbZeqQvmZ5D37KkFYNy5rFZIG69wAgqW4sagi/lvmKJ9YD3RWGvMrzAcEQkkUzHw==
+	t=1797839572;
+	b=CQjx4SUBW8q33e4yQveVCGUD3X+3as1NNK/iz0K6F1daaqlhRYEsze/SW3rFZbcVXe8V
+	 nZLYGIUHeSmwilbxhPmD02NeRqWzVl9hsY3OTBmQVxuKcmb4RHUnGUm5nKH4QXVBG7MmJ
+	 MoPjzlRqP1Pnwfof9AEujRKYjqr7d3CCQ2+InUz4vREXpqX8mH+6X1ZYyv+uSirjaexbJ
+	 zhKxDJkxy2mjO+MSCSFjQqZATvpKX2IgGnBqB79EOfyFYli/yOwQ9vJoS7nwooldShBai
+	 BPMfk6KN3r4zr6nR347CSVRkGJcr3yLhmwRYReOo8urG28nqFOFMQjox+M+1Dd3mb+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839572;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5QI0GKHF84/bUiMwaOplvwWgmaJLYjJR0KcyHyR7BAQ=;
-	b=JAObuSEGQEWXO5oO7hUYlzrRa6ieioUIRU9EAlwPr4PpSKmnslc5ofZX3Co6mwNG25+9
-	 H1X9SLFkVbKbf8ckuc/nTmUw9lbDsE6trurXH5sA8oPFIynvJVnz09p4RvkGaj9Abikrv
-	 LOBT7wYRKBLf3PsFmbxjEnfzl3YpsweI44COiXm6GUAn1QO3Luu5v3qUE1SJpO0ZAmxkP
-	 5+Za3rfZlm4aUeOdipdZdnYcIIz0+Rjwdaa7Lfsb/UMIxFzctF3es9Lt/+3FlQpkhFxaY
-	 a2VWG5K/7KmraXIE+BG/bFhClcl9p/0W6hxwgjuNeyf8ldFVfIzDn9Eq0tbPXyEpYvQ==
+	bh=xnvV8E10C/gPyDFyRbKh1fEK7QpkdZEdoLYGaKw4zFg=;
+	b=uj38shLfEQjR6QLJWU9AdybkiZ7nO2z5issvYWf50n6TEkj/DoHKkTnMu2RFNCt1JclD
+	 vRsEaW/8vfLOrL80msHe3aBsYgdjsFkm8ec29B4ibTwO+jjeWuaqEH9Ps0PntnPJYG/c/
+	 OqFiE/+NhgxoDINrAEzjaDZ7ooMqObmLzBjezvibHXN5SXT9KOt6R22WyONvW9tN83bAt
+	 nXIW1OYbgKr9IKw+la6FAZ3b96HFdmVWqwzmdcTLHWEZaIFjAJldIkKUn8uvS5eeXKq7f
+	 0RX0M9JNdSwsH1VbpkviL/Y1MV/lwjB4Abw9+dME15I/He6izmpFCRjsuWK7bYX+kjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=CMwVbUzq;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Y7L6fen1;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AEF60A383B
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AEF60A383B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F81C606F892
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:52:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F81C606F892
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=CMwVbUzq
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso1773620f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:52:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Y7L6fen1
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so1693341f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:52:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839569; x=1798444369; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839570; x=1798444370; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5QI0GKHF84/bUiMwaOplvwWgmaJLYjJR0KcyHyR7BAQ=;
-        b=CMwVbUzqGq7m4/Ar5fhDkno3LeXuLd219r4jmsoa0Owpy+FF7KEAnIp0kuF7iKwtZo
-         Wc4rqxPsaR6VhwPKwEtAPKFFfE6b4jvb3evuxFoywoNml1NfkBYanDhcHIq/eIluT/eg
-         MpBTBqlDVQTOtlUvydaXYX5kaoueNKf5j8uaKbUJ0ZcdDQzPHiWeLT6DJv4lPjHEfoWE
-         fS+hmYBbD60LJl8mCs+Mh1hs3VbdfXHv4TCHp1Pr/xOGKuerr742yclVHKwrDwljTS88
-         e/7HlphC3MTvfhPO3NblyS93QN9fDisK4zZa0XayCpVEzW6c6s60KDzgYVTBPZb8YN8E
-         rQgw==
+        bh=xnvV8E10C/gPyDFyRbKh1fEK7QpkdZEdoLYGaKw4zFg=;
+        b=Y7L6fen18/yIiiGHceyGQmNZwY9xMcOMc3Lrmb5MRHW43L5OPVzNg2nCYOf3dTi7gk
+         nZ7KC7JJLjnrCSj2/xBzh+s5F9UoeV4P/7CFDrTOlfmY2wV5QvTiCH347oij36PF3gDp
+         WT3RkAL7tUJLq+0NHiD2dmkmGsp71euOuW0FduB5IC4yCDQc1lCj35o6Gq1kJvyx1ASh
+         IKJY5IrnN4eCRspqjdEbHHDeQ8OeuztM85Bd9TNjMZWjNya3m4IREiyXOj2cKvpT9bLP
+         b0tv0FCp0YAaj1sPXbvLS/cni63iFYUeDlNsOZ3XeMs6f4bz/4MWgPUJQi6NXADdhcfW
+         OIzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839569; x=1798444369;
+        d=1e100.net; s=20260707; t=1797839570; x=1798444370;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5QI0GKHF84/bUiMwaOplvwWgmaJLYjJR0KcyHyR7BAQ=;
-        b=QhfOhmcKAW5FgvIcx4uPV0GS2ZX/1Vwvp1H10ESI3/JjatqXtPKUNuX/hchOknyiYD
-         JPTV8JV2Ly+08PXIiH9hUbbqugGwmluBkmNutwSTonbGOD3MCe5ClTKNRm+S0ToQEFwR
-         Ml2UiJUASu33STnDP0icumz7gEPZyh5939Z1dg3pB7u0y8+7wCC/MAejPedsMOAOa0CA
-         NX9bkRYBmhEoGYoxmqsgDXtvLHAqVBO08BJH1yU1r1qF+npRiycJwyK4uKmaQahdzQ13
-         YsyNY12WIDR878llfpZyIPitCIreiXuiF8sLho71MV5nuBTl5Z2xqJ6FBIa6GPWQXtNf
-         7d/g==
-X-Forwarded-Encrypted: i=1; AL+hErF04i4Iizbih6HsRSk2eQk7zCo737ZDzyp4MzK0W6UJdNLfHf+DdQYtiM1N4coX4dMmblhkNIFJcqhlywQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEq+yf3D3V+UWzOmh0JuRT+Hy3maaZd7JoYS6FNgpDF3t/tzneE
-	rsDUYSi9YUqbZauF42wvQwryqxlLBogpeysGbT3IEafLw42QBq8L+uSqJ/goNYCsFPU=
-X-Gm-Gg: AZFdTZcCh3eL4UZ/R7d1ADqodl08gKfGKdXwKzLMSyvgAXXELqXGpv44UlDjZ6UYAbQ
-	feTcZodIFAzvHEQsKhHNcE/HEUR5coEbvM9B8isTHpXabfPK6kJwlbA6u4hOs1tVYlvZyt9AFr5
-	raJaTXM3jXRbR/bN5oCWOH9ttQnMd5pGNrqR6TnJyKnIgjtoUeXjBC3xsTgYrjMppDfe2pE4a0D
-	jrMUIzuwBsAq27OM3pUjRNV4zETRbHpv+DCQkw73mmU2lHYJIoTOGXNCb/8nifSfet2eyRyxVNv
-	CEEz90lC2DFcAlmuVwx7yT5RSqJq6RAg6BGU1gufug++Y3lMHJNEQeSUnVAnOj4VNdtDIp/24lv
-	bBZR2buX7FQ8t4NXnPamyvr49WCjBoFLB79WKunNgeKQOwjhZUIQl1gOW0iNgsf70cLay4MClCI
-	C+N8Vt7vUzVQPo5H2y3hscDWWXAgzTsb0ELg6QBrW4q0fPk37K+RWDdRJ3oSqlIxL0OFuW32pOt
-	LVytKXVyGQtoXvWhNPKES2FEGydchc9n7K0z+8jUdjf5PWuU9NrXWyjACCeeWZMk96gS1SHqQ1W
-	5sesbrTStlOPMWacyHsSyVodMXFTzRpfTSlFfR5vU9KvgS9O0QHWjlwMRR7dPaia8PmJKXsN3Jc
-	FLsNZ0SQ6fH4+UOwZCBpZBnWI15iDrKoWli9A9qjKpKJugHDaaQ==
-X-Received: by 2002:a05:6000:2005:b0:4ef:a36f:ce5b with SMTP id ffacd0b85a97d-4efa36fd4edmr6696451f8f.15.1797839569169;
+        bh=xnvV8E10C/gPyDFyRbKh1fEK7QpkdZEdoLYGaKw4zFg=;
+        b=WPNUgSmwwS1u1zQnbe9qIHRRLjFDjPeszDmMEJU4/PtSir0pvX8gxxOdrUTEJusQyt
+         pyU1M2vHuEMpeURA3j+DHZ6QMQYUI8ee9B+vulD8/xqujUgktXBBWuy5ELarL9n47OlF
+         7wrb15pCT2rGSYZS24yu6ecfB9S2wtO7JUH8NG4twmsND9PQgvGutlb/DrEN74CZzdhE
+         cbKipze4uiret3fCw04aP9udZL935vWH9AecO043CoJgvJt1szz9jBlZm4pqwJqqHmAV
+         xaN1l54ZnWtulfD21gmgJIgtDfwWxAL19tmlyIWetyULRIVOI6/Mb8U7xpRiByW0eko/
+         XrPA==
+X-Forwarded-Encrypted: i=1; AL+hErHtWtelhcc7S6Hkf6hcKFinlzBzpudi8+qNvOLUdg3DvitvXtQkVN+AtUFCfLxZjq8XL9Mkl/beXXbkcZY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkbb5pA3z2pCGg2/O0DN2aJ1tui0PQnOEzSbpf6gz2P/lc6lVQ
+	W+Qf9g9Xgzu/FVOA1W72RI8WJAxMOii/D7rP+4iQStp12hw9dkuykjeagqrfCo+oLM0=
+X-Gm-Gg: AZFdTZdoqC+jyAgyJJO1/A8peQaf6S43fKWXjkW10s1d2AZABuWQQxM4OJyyVMM1FfV
+	PLjBEU+sOv92oTDnMPGRDucEglxwgWTUx5bO5SN8fvHwCKFsO6jDtuPQLNzm4yCnqA2CgDSJtA6
+	ZO35DC4FOtVghI2O4qe9oHQverxFKYSNrqGtegI6zWYvFaMmaPtZT7hMbSEKpA8btmIpDSYsFtA
+	nX0IqpFgJMJTRQDEoqg3KxzeMsvMQft0ZT7DBLHZ9uKTfWTIihiCwcj+t0GNEF+muxbSncGtVc6
+	yVXrn7LiDKaZk9CjhC6iGKkeFXmvhNkualApAunw7fAAqohLJ5ntGTntrcD9eTHidHJhYRNCBQ0
+	YTxE7uq+qDJsjESrXf0WDx16/G5kh3uGWPTAZgGbvBQUmmqqj3ApFZ/b2flvO1NSEzJ+FDHqikN
+	zXcaR78S9Xsk6dQwYdC8cP6ISoJV8RZF9GH1Rm7oxdZeAdLh+d8n0adA0BD0154uhH7x4vykpLq
+	i9AToXgvRIeHk4uDzr7+Fe/DAdJnzxhSuVSQe01t4wCn5dK5e21TEwSiQk2OgVaehR5ec5S7hNN
+	B8rQozPK5pCPJXeWfjVIA4TwAzNIBnS/Iae0FhOOm2TluHbe6rpeSbcrlzWyteZ7VEytxraOc6c
+	Csns56jxU48X06jXHe6bFDzNSeL2ZEHfjwpypKCVsVuPKKcdBjkg=
+X-Received: by 2002:a05:6000:22c4:b0:4e5:11ba:915e with SMTP id ffacd0b85a97d-4eee37bf6c0mr9028457f8f.43.1797839569874;
         Sun, 20 Dec 2026 23:52:49 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.52.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.52.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:52:48 -0800 (PST)
+        Sun, 20 Dec 2026 23:52:49 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 33/64] ceph: add no caps to a shut-down inode
-Date: Mon, 21 Dec 2026 08:51:38 +0100
-Message-ID: <20261221075220.308494-34-max.kellermann@ionos.com>
+Subject: [PATCH v6 34/64] ceph: mark a session opening only after allocating its OPEN message
+Date: Mon, 21 Dec 2026 08:51:39 +0100
+Message-ID: <20261221075220.308494-35-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -104,66 +104,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ceph_inode_shutdown() purges the caps of an inode for good, but a
-reply or a cap IMPORT may add a new one afterwards.
+__open_session() sets the session to OPENING before it allocates the
+OPEN message.  If the allocation fails, the session stays OPENING
+although no OPEN was sent: the next __open_export_target_session() or
+__do_request() for it waits for an OPEN reply that never comes instead
+of trying again.
 
-Let ceph_add_cap() add no cap to a shut-down inode, as to a session
-whose caps were removed.  handle_cap_import() checks for that itself,
-also after dropping i_ceph_lock to allocate the cap, and fails the
-IMPORT; the caller then queues a cap release, as for an unknown inode.
+Change the state only once the message is allocated, right before it
+is sent.
 
-Fixes: 5d6451b1489a ("ceph: shut down access to inode when async create fails")
+Fixes: 2f2dc053404f ("ceph: MDS client")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/caps.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ fs/ceph/mds_client.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index da1f56e62e5b..c25461042b3e 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -717,8 +717,9 @@ void ceph_add_cap(struct inode *inode,
- 	cap = __get_cap_for_mds(ci, mds);
- 	if (!cap) {
- 		spin_lock(&session->s_cap_lock);
--		/* torn down, see remove_session_caps() */
--		if (session->s_caps_removed) {
-+		/* torn down, see remove_session_caps(), or shut down */
-+		if (session->s_caps_removed ||
-+		    test_bit(CEPH_I_SHUTDOWN_BIT, &ci->i_ceph_flags)) {
- 			spin_unlock(&session->s_cap_lock);
- 			return;
- 		}
-@@ -4712,6 +4713,13 @@ static void handle_cap_import(struct ceph_mds_client *mdsc,
- 	doutc(cl, " cap %llx.%llx import from peer %d piseq %u pmseq %u\n",
- 	      ceph_vinop(inode), peer, piseq, pmseq);
- retry:
-+	/* gets no cap, see ceph_add_cap(); also after dropping the lock */
-+	if (test_bit(CEPH_I_SHUTDOWN_BIT, &ci->i_ceph_flags)) {
-+		if (new_cap)
-+			ceph_put_cap(mdsc, new_cap);
-+		*target_cap = NULL;
-+		return;
-+	}
- 	cap = __get_cap_for_mds(ci, mds);
- 	if (!cap) {
- 		if (!new_cap) {
-@@ -5003,6 +5011,14 @@ void ceph_handle_caps(struct ceph_mds_session *session,
- 		spin_lock(&ci->i_ceph_lock);
- 		handle_cap_import(mdsc, inode, h, peer, session,
- 				  &cap, &extra_info.issued);
-+		if (!cap) {
-+			spin_unlock(&ci->i_ceph_lock);
-+			up_read(&mdsc->snap_rwsem);
-+			if (realm)
-+				ceph_put_snap_realm(mdsc, realm);
-+			do_cap_release = true;
-+			goto flush_cap_releases;
-+		}
- 		handle_cap_grant(inode, session, cap,
- 				 h, msg->middle, &extra_info);
- 		if (realm)
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index c1faeb532d14..dedfe575486d 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -1858,14 +1858,14 @@ static int __open_session(struct ceph_mds_client *mdsc,
+ 	mstate = ceph_mdsmap_get_state(mdsc->mdsmap, mds);
+ 	doutc(mdsc->fsc->client, "open_session to mds%d (%s)\n", mds,
+ 	      ceph_mds_state_name(mstate));
+-	session->s_state = CEPH_MDS_SESSION_OPENING;
+-	session->s_renew_requested = jiffies;
+ 
+ 	/* send connect message */
+ 	msg = create_session_full_msg(mdsc, CEPH_SESSION_REQUEST_OPEN,
+ 				      session->s_seq);
+ 	if (IS_ERR(msg))
+ 		return PTR_ERR(msg);
++	session->s_state = CEPH_MDS_SESSION_OPENING;
++	session->s_renew_requested = jiffies;
+ 	ceph_con_send(&session->s_con, msg);
+ 	return 0;
+ }
 -- 
 2.53.0
 
