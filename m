@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875032;
-	b=uBJeTxTiRfM57RD1qWImcBTZjF4qiBIlseedxlgHfCsy+F+CKQXypaTfdw5sSMhILsP5
-	 5vaQSIpfZ2plDkVNao9aPS+3Xjp/5wQnFDo7VRQU125n+Mhg0BzMLjIlLZrT7jCLdJHEg
-	 W5us/i3Orr8eh6YgwCSWs6Q/wzSCzHxNVWQRFSu5RED6Zy03kC221XzsnKD2Wctt0O7ng
-	 YR1kGuv1HSerpZeRwyDcjZVG+CAGGOCHlAL6Sit988CMIA8j+AclWJds5EAV/lth6Ifcr
-	 e5mrkuaCNg8a+rwrKBut+V5Uyu6WDYAVR4H8IMeSk8hCPfFfOmDkvR7nISoBu+E6LBA==
+	t=1797875035;
+	b=W40FEqzaZzDy0RCuuvIRkZBWXoJ6tT7T61kbGzIUyxs4wwFeCYQI9mCzxE0eApM5/OwG
+	 62xpItmPF6eWQFnuVhnARpKagueIdgDR+JWmG+3z8RRMOUsqoGWAgMoNXNAN13ec+BuWW
+	 f2NloR3A2zyNwvO4ATu3zArKDzC/BaTePgKhNdPKiZgIQghwOiyslEs4Pi2mY22Ls2MaV
+	 k1ykFCIf7fj3UxMI49hdoMKBPDc7E8SevvvOwqY9miv/tsMtV9+vwshKq+W3dBZjcaoA7
+	 FPA2p+DnVxUv8IhgsY5W4PJ/tB8il2b0JLsvcFDXjgc9y2DnrokDIh0tF7boRcWvjZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bw/POxRpEDRUpVKm7ji8PL96P3Y5rUwgIVY8EJOxYrA=;
-	b=N3C9B+7wd1Sp18yHJY351KLrhr5dIMphwhLCEy+szpv6IEpgPW4w4qyCg8FkoRydpm1X
-	 0ynxLdkLyydhtgWxWYSlSev4BoUiulKaKFF+BHcKBusXMzqwPX36858EgJjbsyypo+Lkx
-	 9kH7TAyajHTbYq3uWUm5ENmumwyA12kmUeiuoQJ16qp0DXwMKBzuU1q1u3C2eI9zCD2At
-	 Ej7KrJkW9x18zMeNgmelZJQ6/s1jksp7+nZmqRIlZAkoKwDi5aplQkIMlxs36fWS/DFKR
-	 rZyi7OJgetaRTS/yfCErWON8KvkPjouEiNOb9B69uqD4Q0+//pysQ811vWBeKLSKvtA==
+	bh=HsiAZY/avk2V+Y6V1pV/JwBjIlQ6acWygwbbsZsX66Q=;
+	b=EhoOqacCaLRBeCqXgw8G4lO6P2q53dHaXhk5tl0YhGrU77wQUfm90Kw18uQVSlmprcmH
+	 ZvTGpVgUBWAW8DYPZRo0WUYfF8Vz3T0qh1LxkO8m/vmxhh64epozKeYJPy0Zhr5NYJlfY
+	 Ci+2ysGoUcTeAgO7DWPMjH3ELL2xRc1sCd5LDz4Ph4Q5iiJBmFPeStjzwQme621Y7aF8J
+	 9YTGlZ3+jcnoBguICoUVjpCMfkX463fF0kbFkTDA7lVqlvFTNcsVXWQTxV6nvpqBsZcIK
+	 zSFpHc1VPnkzkoOHf4tYkajB5HSJXg6Li1/Ry46Qiv0IlzGklUL9hLqNaVyPqsMLdZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZU8vc11v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAheq8pR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7A760C8A88;
-	Mon, 21 Dec 2026 17:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EFB60A263B;
+	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZU8vc11v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C4E1F000D9;
-	Mon, 21 Dec 2026 17:43:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAheq8pR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36DDF1F00ACA;
+	Mon, 21 Dec 2026 17:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875031;
-	bh=bw/POxRpEDRUpVKm7ji8PL96P3Y5rUwgIVY8EJOxYrA=;
+	s=k20260515; t=1797875035;
+	bh=HsiAZY/avk2V+Y6V1pV/JwBjIlQ6acWygwbbsZsX66Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZU8vc11vcMuD0bAql4GsNfTl3a/ULjK/4GQUo+5aOjsMqzES7SZksnfUUPEMyQD7+
-	 RXqMp20ymuSd1GYA5CVQcPfGXmMHte3X3gGSXMJMhLmxVE9ThCPAmDm6uydP+ft+Z2
-	 ZY1YRfBUoBOIjQMHMwPCsZlJ4vly2R8S51BDSTZy6IhghChEWrgQmp6pqwJ9FvwYlF
-	 +65AxH5javP5Md8M8TWqQIwuUayAWn9hkCvolQGZ6PWdG/9+2s67ULcTQ+fmC43d+L
-	 XGhTe/CsU17oLkJrd7qVBxQLhvn58cBL+LcEJTWJMhBse7cDW7xwXIXpaEaTSMO79/
-	 MH0NZLRjHlemQ==
+	b=hAheq8pRfiAp8zjdFX4SAnD0iafaRsoe7GuAybCqt199tlXpiA3yb22PQVLYxYA1S
+	 it0rPD4iKjLkLed65wI8m68hKJ89Vcpf8DuyfZ0U1sHMoetiI++WPL6Z41Yq3irGEF
+	 ALNMZAbnxKGFVbGRg4gb5RUVE5YWLjIl43PyAObHUda5fiSAsLBsI1Y/kg6WZIszEE
+	 6Iu1jhmhrUGrd3yEbmXIK/N40vlVmOdaI8WCYOiPJ1RPWwRsdCQkZIFRkHK1wTroYX
+	 o8czgIz3hf9KX9vTpZV469ZM+W7JGjOXA+S8dwgJSvmqTyfpVJuoWDT7MzCc03Y9CZ
+	 2A4CDYZkzvNpA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nazmi Maizan <nazmi.maizan1@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Dumitru Ceclan <dumitru.ceclan@analog.com>,
+	Quentin Freimanis <quentin@q-lab.dev>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	wsa@kernel.org,
+	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Fix speakers on COLORFUL L1 Plus
-Date: Mon, 21 Dec 2026 12:05:17 -0500
-Message-ID: <20261221171316.1184659-1002-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] i2c: atr: serialize attach/detach against bus transfers
+Date: Mon, 21 Dec 2026 12:05:19 -0500
+Message-ID: <20261221171316.1184659-1004-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,188 +71,354 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nazmi Maizan <nazmi.maizan1@gmail.com>
+From: Dumitru Ceclan <dumitru.ceclan@analog.com>
 
-[ Upstream commit ecefaa2dc097e07c51231e6831c406d1fdb17557 ]
+[ Upstream commit 424e37817b94264bc83d393ae45e8752002c4031 ]
 
-The COLORFUL L1 Plus (Rimbook L1 Plus) with an ALC233 codec has silent
-built-in speakers. Its firmware marks pin 0x1b as unused (0x411111f0),
-although it is connected to the speakers.
+The attach_addr() and detach_addr() callbacks may need to reconfigure
+the remote side of the bus. Maxim GMSL deserializers, for example,
+disable all links but one to reach a serializer at its default address,
+since all serializers power up at the same address.
 
-Retasking pin 0x1b to an internal speaker (0x90170110) restores audible
-output. I tested this pin-only correction with the early HDA firmware
-patch loader on Fedora and confirmed that it still worked after reboot.
+Transfers on other channels of the same ATR can run concurrently with
+these callbacks and fail with -EIO while the links are disabled.
 
-Add the subsystem ID 2782:a248 to the quirk table and reuse
-ALC233_FIXUP_MEDION_MTL_SPK, which applies the same pin correction.
+Take the ATR bus lock around both callbacks, before alias_pairs_lock.
+i2c_atr_replace_mapping_by_addr() already calls them under this lock,
+so ATR drivers see no new constraint.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222155
-Signed-off-by: Nazmi Maizan <nazmi.maizan1@gmail.com>
-Link: https://patch.msgid.link/20261020162323.23202-1-nazmi.maizan1@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Suggested-by: Quentin Freimanis <quentin@q-lab.dev>
+Signed-off-by: Dumitru Ceclan <dumitru.ceclan@analog.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It is a one-line hardware quirk:
-it adds the COLORFUL L1 Plus (subsystem ID 2782:a248) to the Realtek
-quirk table and reuses an existing fixup. That fixup is already in this
-tree, and the patch applies cleanly.
+**Backport `424e37817b94` to the checked-out Linux v7.3.6 tree.** The
+Maxim driver used in the original report is absent here, but the locking
+bug has a concrete consequence for an existing driver. On a TI FPC202, a
+native SMBus transfer can select an alias, then a concurrent client
+attachment can reprogram that alias before the parent adapter uses it.
+The patch keeps the mapping valid for the duration of the transfer. It
+applies cleanly, and the patched object compiled against the local tree.
+[ATR transfer path](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:469) ·
+[FPC202 translation table](/home/sasha/linux-
+cve/drivers/misc/ti_fpc202.c:314)
 
-## Phase 1: Commit message
-- **1.1** Record: subsystem is `ALSA: hda/realtek`; the verb is "Fix";
-  the intent is to make the built-in speakers work on the COLORFUL L1
-  Plus (ALC233 codec).
-- **1.2** Record: the tags are a `Link:` to bugzilla.kernel.org #222155
-  (user bug report), the author's `Signed-off-by:` (Nazmi Maizan), a
-  `Link:` to the patch msgid, and a `Signed-off-by:` from Takashi Iwai,
-  the ALSA maintainer. There is no `Fixes:` tag and no `Cc: stable`,
-  which is expected for these candidates.
-- **1.3** Record: the built-in speakers make no sound because the
-  firmware marks pin 0x1b as unused (0x411111f0) even though the
-  speakers are wired to it. Retasking the pin to 0x90170110 (internal
-  speaker) restores sound. The author tested this pin-only change with
-  the early HDA firmware patch loader on Fedora, and it kept working
-  after reboot.
-- **1.4** Record: nothing is hidden. This is an explicit hardware quirk
-  for a laptop whose speakers are silent.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `sound/hda/codecs/realtek/alc269.c`, +1/-0.
-  The only change is a new entry in `alc269_fixup_tbl[]`. Surgical.
-- **2.2** Record: before the change, a codec with SSID 2782:a248 matched
-  no quirk and pin 0x1b stayed unused, so there was no speaker output.
-  After it, the table matches and `ALC233_FIXUP_MEDION_MTL_SPK` sets pin
-  0x1b to 0x90170110.
-- **2.3** Record: category (h), hardware workaround. It is a quirk table
-  entry and a BIOS pin-config override.
-- **2.4** Record: obviously correct. It only fires for this exact
-  subsystem ID. The reused fixup is a pure `HDA_FIXUP_PINS` with no
-  chain, and other machines already use it. Regression risk is close to
-  zero.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `i2c: atr`. Action `serialize`. The intent is
+to exclude bus transfers while client attachment or detachment changes
+remote addressing. |
+| 1.2 Tags | `Suggested-by: Quentin Freimanis <quentin@q-lab.dev>` ·
+`Signed-off-by: Dumitru Ceclan <dumitru.ceclan@analog.com>` · `Signed-
+off-by: Sakari Ailus <sakari.ailus@linux.intel.com>`. These are all the
+commit trailers. |
+| 1.3 Body | The author describes Maxim deserializers temporarily
+disabling sibling links to reach one serializer at its power-up address.
+A transfer to a disabled link can return `-EIO`. The message identifies
+the missing ATR-wide lock and gives no affected kernel version or stack
+trace. |
+| 1.4 Hidden fix | This is an explicit synchronization fix. The subject
+names the missing exclusion, and the body identifies the failing
+operation. |
 
-## Phase 3: Git history
-- **3.1** Record: the fixup body comes from fe6900bd8156 (2022, in the
-  old `patch_realtek.c`). It moved to `alc269.c` in aeeb85f26c3b ("ALSA:
-  hda: Split Realtek HD-audio codec driver"). The neighbouring `0x2782,
-  0x4900 "MEDION E15443"` entry uses the same fixup.
-- **3.2** Record: there is no `Fixes:` tag. This adds hardware support;
-  it does not fix a regression.
-- **3.3** Record: recent history on the file is all independent one-line
-  quirk additions. There are no prerequisites and this is not part of a
-  series.
-- **3.4** Record: the author appears to be a first-time or occasional
-  contributor. The maintainer (Takashi Iwai) applied the patch.
-- **3.5** Record: the only dependency is the
-  `ALC233_FIXUP_MEDION_MTL_SPK` enum and its fixup, both present here
-  (`alc269.c:4415`, `alc269.c:7099`). The patch stands alone.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` found a single revision, v1 at https://pat
-  ch.msgid.link/20261020162323.23202-1-nazmi.maizan1@gmail.com. The
-  thread has 2 messages: the patch, and Takashi's "Applied now. Thanks."
-  There were no objections or NAKs.
-- **4.2** Record: the patch went to linux-sound@vger.kernel.org and
-  tiwai@suse.com, and the maintainer applied it directly.
-- **4.3** Record: I did not fetch bugzilla #222155. The user report and
-  the author's own test are described in the commit message.
-- **4.4** Record: there is no related series.
-- **4.5** Record: no stable-specific discussion found. I did not search
-  the stable list in depth.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/i2c/i2c-atr.c`, with 12 additions
+and zero deletions. Two existing functions change. Five added lines are
+mutex operations. |
+| 2.2 Before and after | `i2c_atr_attach_addr()` previously held only
+`chan->alias_pairs_lock`. It now takes `atr->lock` first and releases
+both at the common success/error exit. `i2c_atr_detach_addr()` now takes
+`atr->lock` before the driver callback and keeps it through mapping
+removal. Both the missing-mapping return and normal exit release it. |
+| 2.3 Mechanism | The per-channel mutex protects the alias list. The ATR
+mutex covers the child transfer through the parent I/O. Using the latter
+in the notifier closes the interval in which hardware addressing could
+change during a transfer. |
+| 2.4 Quality and risk | The order matches the existing transfer path,
+which takes the ATR lock before acquiring the channel lock and can
+already invoke both driver callbacks during alias replacement. All exits
+balance. The added cost is that a transfer on the same ATR can wait for
+a client attach or detach to finish. |
 
-## Phase 5: Code semantics
-- **5.1** Record: no functions change, only quirk table data.
-- **5.2–5.4** Record: the table is matched at codec probe through the
-  standard fixup-pick path, so it only affects machines whose codec
-  reports SSID 2782:a248.
-- **5.5** Record: the same fixup already serves two other machines
-  ("MEDION NM14LNL" 1e39:ca14 and "MEDION E15443" 2782:4900). This is
-  the normal way the subsystem handles BIOSes with broken pin configs.
+### Phase 3 — Git history
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** Record: the file, the fixup and the table all exist in this
-  tree. The 2782:a248 entry is missing; grepping `sound/` for `0x2782,
-  0xa248` found nothing, so nothing in the tree already claims that ID.
-- **6.2** Record: `git apply --check` of upstream ecefaa2dc097e succeeds
-  ("Hunk #1 succeeded at 8561 (offset -165 lines)"). It applies cleanly.
-- **6.3** Record: ecefaa2dc097e is not an ancestor of HEAD, and no other
-  fix for this machine is present.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `a076a860acae` introduced the ATR in v6.6 with
+a shared transfer lock and unlocked client callbacks. The specific local
+path that can replace a mapping during attachment dates to
+`b09d8a9cce26` in v6.16. Both commits are ancestors of this checkout. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. Inspection of the original
+implementation and the later mapping changes established the history
+independently. |
+| 3.3 Related changes | `c3f55241882b` added dynamic translation.
+`5988589eb381` split the mapping helpers. `b09d8a9cce26` explicitly
+allowed replacement when aliases run out during attachment.
+`ec8c1b92eaec` addressed lockdep classes for nested ATRs. None
+serializes the two notifier paths. |
+| 3.4 Author | The local `drivers/i2c` author search found no earlier
+commit by Dumitru Ceclan. He submitted the Maxim series that exposed the
+problem. The local `MAINTAINERS` entry names Tomi Valkeinen as ATR
+maintainer and Luca Ceresoli as reviewer. |
+| 3.5 Dependencies | The mutex, adapter lock operations, notifier, and
+mapping helpers all exist in v7.3.6. This patch has no code dependency
+on the Maxim series. |
 
-## Phase 7: Subsystem
-- **7.1** Record: HDA Realtek codec driver. It is a widely used driver,
-  but this change only affects one laptop model.
-- **7.2** Record: the file is very active, and almost every change is a
-  quirk addition, which stable routinely takes.
+### Phase 4 — Mailing-list evidence
 
-## Phase 8: Impact and risk
-- **8.1** Record: only COLORFUL L1 Plus (Rimbook L1 Plus) owners are
-  affected.
-- **8.2** Record: it triggers on every boot of that machine. Without the
-  quirk the speakers never work.
-- **8.3** Record: the failure is complete loss of built-in speaker
-  output. That is a real functional failure for the user, though not a
-  crash (MEDIUM–HIGH for affected users).
-- **8.4** Record: the benefit is high for affected users and the risk is
-  minimal (one line, matched by exact SSID). The trade-off is strongly
-  favourable.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v18
+13/23**. The v18 cover letter identifies ATR serialization as new since
+v17. The media archive returned only v18 for this patch subject. `b4 dig
+-a` timed out twice, so a complete revision census is unverified. No
+objection to patch 13 appeared in the retrieved thread. [Original patch]
+(https://lore.kernel.org/all/20260930-gmsl2-3_serdes-v18-13-
+43117818f499@analog.com/) · [Series
+changelog](https://lists.openwall.net/linux-kernel/2026/09/29/2923) |
+| 4.2 Recipients and review | `b4 dig -w` confirmed that Tomi Valkeinen,
+Sakari Ailus, Quentin Freimanis, `linux-media`, and `linux-kernel` were
+included. `linux-i2c` was absent from the returned recipients. The
+commit carries no formal review or test trailer. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/09/29/2927) |
+| 4.3 Bug report | Freimanis observed `-EIO` during probe on a MAX96724
+with four MAX96717 serializers and four different camera sensors. One
+camera requested a reset GPIO through a serializer whose link had
+temporarily been disabled. He reported that taking `atr->lock` in both
+wrappers fixed it on his setup. He used an older kernel with the series
+and his own camera drivers. This is one hardware report. [First-hand rep
+ort](https://lore.kernel.org/all/76b9381d-dcd6-40d3-84f2-661413f56521@q-
+lab.dev/) |
+| 4.4 Series context | Later patches add the Maxim framework and
+drivers. The cover letter reports hardware testing of the series. Sakari
+raised a series-level Smatch concern involving `field_prep()` in media
+CI. The ATR patch contains no such call. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/09/29/2923) ·
+[Maintainer reply](https://lore.kernel.org/all/arzcgO9KcD_2Qc2U@kekkonen
+.localdomain/) |
+| 4.5 Stable discussion | Direct lore stable searches returned HTTP 403.
+The stable archive mirror returned no results for the exact subject or
+the underlying lock/GMSL terms. I found no stable-specific nomination or
+objection in those searches. |
 
-## Phase 9: Synthesis
-- **9.1** For: this is a stable exception category (hardware quirk); it
-  fixes speakers that produce no sound on real hardware; the author
-  tested it; the maintainer applied it; it is one line; it reuses an
-  existing fixup and applies cleanly to 7.3.6. Against: nothing found.
-  Unresolved: I did not read the bugzilla report itself.
-- **9.2** Stable rules:
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS (speakers produce no sound).
-  3. Important issue: PASS (hardware is unusable; quirks are an accepted
-     exception).
-  4. Small and contained: PASS (+1 line).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (verified clean apply).
-- **9.3** Record: exception category is "hardware quirk / workaround",
-  specifically a Realtek codec quirk.
-- **9.4** Decision: YES.
+### Phase 5 — Code semantics
 
-## Verification
-- [Phase 1] Read the full upstream commit ecefaa2dc097e: one bugzilla
-  `Link:`, the maintainer's SoB, and a described user test.
-- [Phase 2] Diff: one `SND_PCI_QUIRK(0x2782, 0xa248, ...)` line added to
-  `alc269_fixup_tbl[]`.
-- [Phase 3] `git blame`: the `ALC233_FIXUP_MEDION_MTL_SPK` body (pin
-  0x1b → 0x90170110, no chain) is from fe6900bd8156 and was moved by
-  aeeb85f26c3b. It is present at `alc269.c:7099`.
-- [Phase 3] `git log -S`: the fixup is also used by "MEDION NM14LNL"
-  (e64826e5e367a) and "MEDION E15443".
-- [Phase 4] `b4 dig -a`: single v1 submission. The mbox has 2 messages,
-  the patch and Takashi Iwai's "Applied now. Thanks."
-- [Phase 6] `git describe HEAD`: v7.3.6. `git merge-base --is-ancestor`:
-  the commit is not in the tree. `git apply --check`: applies cleanly at
-  offset -165.
-- [Phase 6] grep `sound/` for 2782:a248: no existing entry.
-- UNVERIFIED: the contents of bugzilla #222155 (not fetched), and
-  whether any other machine ships with SSID 2782:a248 (0x2782 is a
-  vendor ID shared by many machines, but this exact SSID is not in the
-  tree). Neither affects the decision.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `i2c_atr_attach_addr()` and `i2c_atr_detach_addr()`. |
+| 5.2 Callers | Each has one direct caller,
+`i2c_atr_bus_notifier_call()`. It handles `BUS_NOTIFY_ADD_DEVICE` and
+`BUS_NOTIFY_REMOVED_DEVICE` for clients on this ATR’s child adapters.
+These are blocking device-model notifications.
+[Notifier](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:591) |
+| 5.3 Callees | Attach creates a mapping or, on a dynamic ATR, can
+replace one. Replacement calls the driver’s detach and attach
+operations. Detach calls the driver, looks up the mapping, releases the
+alias, and destroys the entry. [Mapping replacement](/home/sasha/linux-
+cve/drivers/i2c/i2c-atr.c:287) |
+| 5.4 Reachability | Client registration reaches the add notifier
+through `i2c_new_client_device()` and `device_register()`.
+Independently, kernel clients and permitted `i2c-dev` callers can issue
+SMBus transfers. The core holds the child adapter lock through the
+transfer. The ATR’s native SMBus callback copies the alias, releases the
+channel mutex, and only then submits the parent transaction.
+[Registration](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:961) ·
+[SMBus core](/home/sasha/linux-cve/drivers/i2c/i2c-core-smbus.c:537) ·
+[ATR callback](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:469) |
+| 5.5 Similar paths | The ordinary I²C message path marks selected
+mappings `fixed` during the transaction. The native SMBus callback does
+not. The two local driver implementations are TI DS90UB960 and FPC202.
+Both program hardware alias entries. FPC202 configures two aliases per
+port and enables dynamic mapping. [I²C mapping](/home/sasha/linux-
+cve/drivers/i2c/i2c-atr.c:380) · [FPC202 port setup](/home/sasha/linux-
+cve/drivers/misc/ti_fpc202.c:561) · [DS90UB960
+callbacks](/home/sasha/linux-cve/drivers/media/i2c/ds90ub960.c:1292) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Buggy code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both notifier paths lack the outer lock. The Maxim ATR
+framework from the report is absent. The FPC202 driver and attach-time
+replacement path are present. |
+| 6.2 Application | `git apply --check --verbose` passed. The only
+difference between the candidate parent’s ATR file and local `HEAD` is
+an unrelated adapter-pointer cleanup on registration failure. I applied
+the patch to a temporary copy of the local file and compiled `i2c-atr.o`
+successfully. The checkout’s `.config` disables ATR, so this was an
+explicit object build. |
+| 6.3 Equivalent fixes | File history and direct inspection found no
+equivalent serialization. The local adapter-pointer fix, `ad34235808b6`,
+affects a different function and failure path. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for users of I²C address translators.
+The change is confined to the ATR helper. |
+| 7.2 Activity | The last 20 local `drivers/i2c` commits include
+controller and core fixes through November 2026. The ATR file history
+separately establishes that the relevant locking and replacement
+behavior predates this release. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Hardware- and configuration-specific. The
+strongest local example is an FPC202 port on a parent adapter supporting
+native SMBus transfers. |
+| 8.2 Trigger | A transfer has selected an alias while registration of
+another client on the same port needs to reuse it. With both FPC202
+aliases occupied, the attach path may choose the unpinned mapping and
+reprogram its destination. No source-level lock in v7.3.6 prevents that
+ordering. Frequency is unknown. Userspace can submit transfers with
+device access. The explicit sysfs client-creation control is owner-
+write-only. |
+| 8.3 Severity | **HIGH potential impact** for a misdirected hardware
+write. The local code establishes that the parent operation can use a
+remapped alias. There is no verified FPC202 field incident or persistent
+corruption. The observed Maxim symptom was an I/O failure during probe.
+|
+| 8.4 Trade-off | The benefit is preserving the destination of in-flight
+I/O. Regression risk is low: two lifecycle paths acquire an existing
+mutex in the established order. The concrete cost is added waiting
+during reconfiguration. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting is the local alias-replacement
+path, the reporter’s successful test of the locking approach, balanced
+exits, a clean application, and a successful object build. The limits
+are the added contention, the absence of the reported Maxim driver here,
+and the lack of a local TI hardware test. The local recommendation rests
+on the FPC202 and ATR code paths.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — lock ordering and exits
+checked, equivalent locking verified by the hardware reporter, local
+object compiled. |
+| Fixes a real user-facing bug | **PASS** — an in-flight transfer needs
+its hardware mapping to remain valid through parent I/O. |
+| Important issue | **PASS** — a transfer can fail or reach the wrong
+downstream device. |
+| Small and contained | **PASS** — 12 additions in two functions in one
+file. |
+| No new feature or API | **PASS** — the change uses the existing ATR
+mutex and callback interfaces. |
+| Applies to this tree | **PASS** — clean application to v7.3.6 without
+adjustment. |
+
+**9.3 Record:** No exception category is needed. This is a
+synchronization fix in an existing helper.
+
+**9.4 Record:** Backport the single commit to this checkout. No
+companion Maxim patch is required.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject against path-limited history and read
+the full upstream commit with `git show`. Its body and trailers match
+the supplied candidate. |
+| 2 | Compared the supplied blob IDs, checked the commit stat, and
+examined each lock acquisition, return, and unlock. Confirmed `+12/−0`
+and both detach exits. |
+| 3 | Used scoped `git blame`, file and author logs, original commit
+inspection, and `git merge-base --is-ancestor` against release tags and
+`HEAD`. These establish the v6.6 locking origin, v6.16 attach-time
+replacement, and their presence here. |
+| 4 | Ran `b4 dig`, `-w`, `-m`, and `-a`. Read the v17 report, v18
+patch, cover letter, and replies. Checked media and stable archive
+mirrors after direct fetch failures. The exact submission and first-hand
+report were recovered. The exhaustive `-a` lookup remained incomplete. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection for
+both callers, notification dispatch, adapter lock operations, I²C and
+SMBus transfers, replacement eligibility, and every in-tree ATR driver
+callback table. |
+| 6 | Checked `git describe HEAD`, the Makefile, local blob differences,
+relevant history, local configuration, clean application, and the
+isolated Kbuild object build. |
+| 7 | Read the ATR and I²C `MAINTAINERS` entries and the last 20 scoped
+subsystem commits. |
+| 8 | Traced FPC202’s two-entry port configuration, hardware register
+writes, and dynamic ATR flags against the SMBus alias lifetime. Checked
+`i2c-dev` entry points and sysfs permissions. Local hardware behavior
+and incidence remain unmeasured. |
+| 9 | Applied the checked-out [stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) to the verified
+local behavior, patch scope, test evidence, and regression risk. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/i2c/i2c-atr.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2bafd01b29d9b..91b7071006d2a 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8732,6 +8732,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x2782, 0x4900, "MEDION E15443", ALC233_FIXUP_MEDION_MTL_SPK),
- 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
- 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
-+	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
- 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
- 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
- 		      ALC700_FIXUP_INTEL_HADES_CANYON),
+diff --git a/drivers/i2c/i2c-atr.c b/drivers/i2c/i2c-atr.c
+index ca29633dcd623..b98442ffff946 100644
+--- a/drivers/i2c/i2c-atr.c
++++ b/drivers/i2c/i2c-atr.c
+@@ -540,6 +540,12 @@ static int i2c_atr_attach_addr(struct i2c_adapter *adapter,
+ 	struct i2c_atr_alias_pair *c2a;
+ 	int ret = 0;
+ 
++	/*
++	 * attach_addr() may reconfigure the remote side of the bus, keep
++	 * transfers on other channels out until it is done.
++	 */
++	mutex_lock(&atr->lock);
++
+ 	mutex_lock(&chan->alias_pairs_lock);
+ 
+ 	c2a = i2c_atr_create_mapping_by_addr(chan, addr);
+@@ -557,6 +563,8 @@ static int i2c_atr_attach_addr(struct i2c_adapter *adapter,
+ 
+ out_unlock:
+ 	mutex_unlock(&chan->alias_pairs_lock);
++	mutex_unlock(&atr->lock);
++
+ 	return ret;
+ }
+ 
+@@ -567,6 +575,8 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
+ 	struct i2c_atr *atr = chan->atr;
+ 	struct i2c_atr_alias_pair *c2a;
+ 
++	mutex_lock(&atr->lock);
++
+ 	atr->ops->detach_addr(atr, chan->chan_id, addr);
+ 
+ 	mutex_lock(&chan->alias_pairs_lock);
+@@ -574,6 +584,7 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
+ 	c2a = i2c_atr_find_mapping_by_addr(chan, addr);
+ 	if (!c2a) {
+ 		mutex_unlock(&chan->alias_pairs_lock);
++		mutex_unlock(&atr->lock);
+ 		return;
+ 	}
+ 
+@@ -586,6 +597,7 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
+ 	i2c_atr_destroy_c2a(&c2a);
+ 
+ 	mutex_unlock(&chan->alias_pairs_lock);
++	mutex_unlock(&atr->lock);
+ }
+ 
+ static int i2c_atr_bus_notifier_call(struct notifier_block *nb,
 -- 
 2.53.0
 
