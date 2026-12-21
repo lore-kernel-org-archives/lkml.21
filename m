@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875722;
-	b=lNi2hvGPY+2yMPQ5afJP/uquHmNJhZ0JzLiu9+pg2260Z6Oc83j7Y1tI//kfFpIKEorj
-	 11rtzt8LmzLZ7fuDJk9gPAI/DrzvBzrASmE3KsqV5LB367aqPJw8kE4XcLPVSBezWSqW/
-	 mMuzQVELphWrc2l/B6Xvqx8t1pobY6QmdQIQiD6LJAd6Wt1t+A0PUCMkMiQeG3jlhj3Zy
-	 2VsLsZe4MLHkMXKvgXzqC/45vpoP8CAtHKqfPkogJaAGK1EnZP5QwkxJVY/EsT2dZRLFg
-	 VLnl2bI6DcSYKNZVV5RB/Z9mOJ4QNOIsxhh5xBTsKzw42xvK25SkbDxw1nwLPcB6FrQ==
+	t=1797875856;
+	b=wphlANd9V9LJbz6eJdZo4RDNIKspyttachEiBfQM3QVKHRMRcfnhB3vQWHk+JuyneYLN
+	 sDN49KtteVCSefWaDXOdGSLDpxynHiMPObkkTf/SAkTDN8QZ9w/FS0Jt8S4kCWP15viKo
+	 mPXa6dbFMzBz7jPO33etB/byP6bs/BnCIj8Klj81fXh0/9tW3AU09a5Wb7Qn9Ze7OyqYc
+	 o97pSmSyrGO3IBVdFQmEPuO4OinIjgH/AsgsWpNpC/kW0s4tRr8U1KJGioT8BT+4P7mPn
+	 ocZZHUjSXJXkURKwJDRE/2mjM9kPLd0P9rEVRfw/4Ab134S7x+JxqO0GdhguOzVsybw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875722;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4Qr95rJ2kmVHqGTjtUhUe1yQLmOIFvLiMy5dqopObfg=;
-	b=vVJv34pWaDP6pQMLZsOg4dxpWcR/zVXybwUADosJPhrrSSYyMCkVCTqIaUKLOZW4BC7Z
-	 O9t7r+Xc9unRlKsMzgL84TM4dmC69PQuGBT+sTS+XWUGO7RTIpCw6f0IXKMdeLvLNhHAN
-	 S3JoNarZsIWiNeVqYI+pqWlvUNWLHe61PdKPaT2jWRZxgYUv+Cd/XG16/vQFpR5rNbS6x
-	 WyFhBcfb7tRLXjaVXpmvsW/6zCpM3KivTiYjZQzFkYGQY8RilMBF6tIEzyvAwfDP1RyZd
-	 kbLqQj6x7Y1cMvB13diDV1p8ugBaXOw4pv9JkMJLIYrIaLL8zQY4iqHJ4VufQY+MWbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875856;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ELMxyBApLQZfgopM0XKG010lsr33nFbuPRieXkCNpqg=;
+	b=UEtLSn7D7nuaQ/eGq34waZ/wxnYRmCir/uNLvDGJs3p+aLotpY10zGigGdTOFH0YdNbo
+	 DYXKIQZwYLkET19RHNfP2yQn7ZL68vZh6uxc25zEycivq4E1IczI0TS3kqwZEQMh/tIM2
+	 A3Aq57YqZOvPmctSyq6zA1K2F7fd8/YpL83WEST4ALAe+ZdlEp7zjevkvrJkAUqAWkSYk
+	 uYK28Nd60pYRftw2AmcKWRz726l9b3KLrY7EkKVpXxlOFt9LLEUpjUVhh4238Oe8CbPfY
+	 EQcW6yk26XQd5Sur1ImjKgqnk7kxqj5TpiTdzKf+qkds84sdealKZas+0Dq25wPTqCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="QYc/BIT4";
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6116E606A6B5;
-	Mon, 21 Dec 2026 17:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6116E606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BhhRIZqi;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9F96606A69C;
+	Mon, 21 Dec 2026 17:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F96606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QYc/BIT4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=4Qr95rJ2kmVHqGTjtUhUe1yQLmOIFvLiMy5dqopObfg=;
-	b=QYc/BIT430chhqZOEQcOr8uFg7CZ08gOANtW4bBY2NEXei1Q2FPU0sZdvGTzLV
-	2X0b+4X0ql7S67OyQui9wRUIvutfEanbMXMTewEERZQbNxK1vrXa6pI0j8qciCzX
-	Id94NrOXpgY91CiqH1nAFV6XlsNu4jIbklGObJJdgUi9k=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBcFaClr_JeLAA--.29780S2;
-	Tue, 22 Dec 2026 01:55:17 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.153])
-	by mtasvr (Coremail) with SMTP id _____wCHcuoDaClrzXUyAQ--.49515S2;
-	Tue, 22 Dec 2026 01:55:16 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] usb: renesas_usbhs: deadlock and atomic-context
- dmaengine_terminate_sync() in usbhs_pkt_pop()
-Date: Tue, 22 Dec 2026 01:55:16 +0800
-Message-ID: <179787571613.243262.2098244453874417388@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BhhRIZqi
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1494D150C;
+	Mon, 21 Dec 2026 09:57:32 -0800 (PST)
+Received: from [10.57.0.232] (unknown [10.57.0.232])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 681CA3F86F;
+	Mon, 21 Dec 2026 09:57:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797875854; bh=LILtE9/Aja+tXFy77mxptW6fMh0TOIYNYwn3x0k3GHY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=BhhRIZqiD6g6SLruXz8bdUFY4KG9aZUUiuMWltgYV181HUiL11S4PwHRg7oprYS1k
+	 qPgP40i2nDFopEPoxYLYD8TOZ3yWk0Kyklq6t1xgZlWSK1toliDAjc9lYIRKPFQkhT
+	 aFZ4LQB8ax3r5M5J5QHnRG/BbRwCf/7pXNLecOfU=
+Message-ID: <790450a4-5f3e-4fe3-8b42-0eaba0cdcf47@arm.com>
+Date: Mon, 21 Dec 2026 17:57:28 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,106 +53,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgDXzBcFaClr_JeLAA--.29780S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXryDXF18ur45WFWktr18Zrb_yoWrWFyfpr
-	93JasrAw1vqr1qgFW7Wr1UZ34rGr4rGrW7Aws7Ga1rXFyFy3W8Zr40qr4FvFW3A3srJwn0
-	9w1ktF4ruFnrCrDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lYx0Ec7CjxVAajc
-	xG14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl
-	42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJV
-	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
-	1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
-	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
-	x4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvj
-	DU0xZFpf9x07jGCJQUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUDlAAAsy
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
+ changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com,
+ rafael@kernel.org, void@manifault.com
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+ <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi,
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-deadlock and sleeping-in-atomic bug in the renesas_usbhs driver when
-usbhs_pkt_pop() terminates an active DMA transfer with
-dmaengine_terminate_sync().
 
-I am sending this as a bug report rather than a patch because simply
-dropping priv->lock or switching back to dmaengine_terminate_async()
-would either still run in atomic/hard-IRQ context or reintroduce a
-use-after-free against usbhsf_dma_complete().
+On 12/21/26 17:21, Vincent Guittot wrote:
+> Hi Lukasz,
+> 
+> On Fri, 18 Dec 2026 at 19:14, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>>
+>> Hi Vincent,
+>>
 
-1. Deadlock and atomic-context hazard in usbhs_pkt_pop()
----------------------------------------------------------
-In drivers/usb/renesas_usbhs/fifo.c:106, usbhs_pkt_pop() acquires
-priv->lock via usbhs_lock(priv, flags) (spin_lock_irqsave) and calls
-dmaengine_terminate_sync(chan) at line 126:
 
-  usbhs_pkt_pop() (drivers/usb/renesas_usbhs/fifo.c:106)
-  -> usbhs_lock(priv, flags) (fifo.c:113)
-  -> dmaengine_terminate_sync(chan) (fifo.c:126)
+[snip]
 
-Meanwhile, the DMA completion callback usbhsf_dma_complete()
-(drivers/usb/renesas_usbhs/fifo.c:1376) calls usbhsf_pkt_handler()
-(fifo.c:1386), which acquires priv->lock via usbhs_lock(priv, flags)
-(fifo.c:167).  If a DMA callback is running or pending synchronization
-during dmaengine_terminate_sync(), it blocks on priv->lock held by
-usbhs_pkt_pop(), causing a deadlock.
+>>
+>>     * Mainline EEVDF already gave a large reduction in wakeup latency.
+>>       For the 4 threads, p95 fell from 2585 us at the default to
+>>       748 us at 500 us (-71%) and 380 us at 100 us (-85%).
+> 
+> Yeah, setting the slice already helps improving latency
+> 
+>>
+>>     * With the series, p95 for those threads fell a further 31% at
+>>       500 us (517 us) and 23% at 100 us (292 us) compared with
+>>       mainline at the same slice.
+> 
+> Good to see further improvements with this patchset which should cover
+> more use cases
 
-In addition, dmaengine_terminate_sync() may sleep and cannot safely be
-called from any of usbhs_pkt_pop()'s callers even if priv->lock were
-dropped around it:
+Exactly what I was looking for.
 
-  - Gadget dequeue / disable:
-    usbhsg_ep_dequeue() (drivers/usb/renesas_usbhs/mod_gadget.c:701)
-    and usbhsg_ep_disable() (mod_gadget.c:636) hold
-    spin_lock_irqsave(&uep->lock, flags) across usbhs_pkt_pop()
-    (mod_gadget.c:711, :562).
-  - Host URB dequeue:
-    usbhsh_urb_dequeue() (drivers/usb/renesas_usbhs/mod_host.c:1038)
-    calls usbhs_pkt_pop() (mod_host.c:1047) from USB core .urb_dequeue,
-    which may be invoked in atomic context.
-  - Host detach interrupt:
-    usbhs_interrupt() (drivers/usb/renesas_usbhs/mod.c:228) is a hard
-    IRQ handler that calls irq_dtch (mod.c:290) -> usbhsh_irq_dtch()
-    (mod_host.c:1345) -> usbhsh_queue_force_pop_all() (mod_host.c:1372)
-    -> usbhsh_queue_force_pop() -> usbhs_pkt_pop() (mod_host.c:715).
+> 
+>>
+>>     * The series had little effect on mean board power above idle
+>>       at matched slices. The difference from mainline was +0.2 mW
+>>       at 500 us and +1.7 mW at 100 us. On both kernels, shorter
+> 
+> Thanks for testing the power
+> 
+> 
 
-2. Why a simple change is unsafe
---------------------------------
-Commit b26fa800c537 ("usb: renesas_usbhs: use proper DMAENGINE API for
-termination") replaced dmaengine_terminate_all() with
-dmaengine_terminate_sync() specifically because the driver lacks
-synchronization for async DMA termination.
+No worries, I will get more of those soon-ish. You know the limitation:
+those power numbers are from 57 tasks of rt-app, which is quite
+artificial heavy floating point math computation, mainly in processor's
+registers w/o big impact on data caches and bigger context.
+My goal is also to check the migration cost in a more 'data' heavy
+workloads, since this side-effect +78% migrations worries me a bit.
 
-Switching back to dmaengine_terminate_async() without synchronizing
-with in-flight callbacks would leave a use-after-free: right after
-usbhs_pkt_pop() returns, usbhsg_ep_dequeue() / usbhsg_pipe_disable()
-call usbhsg_queue_pop() (mod_gadget.c:717, :566) and
-usbhsh_urb_dequeue() / usbhsh_queue_force_pop() call
-usbhsh_queue_done() (mod_host.c:1048, :724), giving back or freeing
-the request/pkt while usbhsf_dma_complete() may still access pkt->pipe
-and write pkt->dma_result (fifo.c:1380, :1385) before taking priv->lock.
+[snip]
 
-3. Possible fix directions
---------------------------
-1) Use dmaengine_terminate_async(chan) inside usbhs_pkt_pop() and defer
-   DMA unmap / request giveback / pkt freeing to a workqueue (or helper
-   that calls dmaengine_synchronize(chan) outside spinlocks) before
-   completing the request, or gate usbhsf_dma_complete() with a
-   refcounted/in-flight state tracked per channel or packet.
-2) Alternatively, move usbhsf_dma_complete() synchronization and host
-   detach cleanup out of hard IRQ and spinlock-held contexts, though
-   usbhsg_ep_dequeue() and usbhsh_urb_dequeue() still require
-   non-sleeping cancellation semantics.
 
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred synchronization
-design would be appreciated.
+>>
+>> Looking at all 57 threads, the difference in migration counts between
+>> kernels was already visible at the default slice. These are mean
+>> sched_migrate_task counts per run and the A55 share of task runtime.
+>>
+>>                     Migrations/run          A55 runtime (%)
+>>     Slice (us)    mainline    series      mainline    series
+>>     ----------    --------   -------      --------    ------
+>>           2800      6721.1   11642.5          71.5      78.0
+>>            500      6817.5   11974.9          71.8      77.8
+>>            100      6686.9   11892.5          72.2      78.4
+> 
+> The increase in migration can be explained (at least partly) by the
+> handling of several short tasks waking up on the same idle CPU. With
+> the patchset, a short slice task that doesn't run at wakeup because
+> another one wakes up on the same CPU will be migrated to a better CPU.
+> 
 
-Thanks.
+You are right, I went through that path suspecting those idle cpus and
+here are some test results.
 
+------------------------------------
+Results are at 500 us slice
+
+
+Each row has all patches up to + including the one printed.
+(e.g. comparing 17/20 with 18/20 isolates the FEEC change.)
+
+   4 tasks   SensorService, CameraData, ispout_2 and DisplaySync.
+             Only these four requested a shorter slice.
+   All 57    All rt-app tasks, including the four above.
+   A55       Share of rt-app CPU time spent on the four A55 CPUs.
+   Power     avg board input power above idle, in mW.
+
+                     Wakeup p95 (us)
+   Through          4 tasks    All 57    Migr/run     A55     Power
+   -------          -------    ------    --------    -----    -----
+    06/20             800.0    1728.8      6871.8    72.4%    515.9
+    07/20             819.6    1723.6      6786.9    73.1%    507.0
+
+    17/20             814.5    1751.9      6666.6    72.9%    510.5
+    18/20             526.5    1624.8     11836.4    78.1%    513.6
+
+    19/20             579.8    1624.4     11748.4    77.8%    520.9
+    20/20             487.7    1575.1     11835.2    78.1%    512.3
+
+
+
+I counted sched_migrate_task events for all 57 tasks. At 500 us,
+the number of wakeups was similar (37,025 vs 37,006 per run).
+
+   Migrations per run                17/20      18/20     Change
+   ------------------------------  -------    -------    -------
+   Between A55 CPUs                  457.5     3498.5    +3041.0
+   A55 to A76 or vice versa         6059.2     7344.6    +1285.4
+   Within an A76 pair                 33.5      827.0     +793.5
+   Between A76 pairs                 116.4      166.3      +49.9
+   Total                            6666.6    11836.4    +5169.8
+
+
+It loosk like we are mainly migrating inside the clusters,
+not that much cross cluster migrations.
+(we have 3 clusters: 4xA55, 2xA76, 2xA76).
+
+Here are compared 17/20 with 18/20 at each slice. The 2800 us row
+uses the default slice for all tasks.
+
+                4 tasks p95 (us)     Migrations/run     Power (mW)
+   Slice (us)    17/20    18/20      17/20     18/20   17/20   18/20
+   ----------   ------   ------    -------   -------   -----   -----
+         2800   2873.2   2731.0     6805.7   11752.2   491.7   512.2
+          500    814.5    526.5     6666.6   11836.4   510.5   513.6
+          100    371.0    304.4     6856.9   11851.7   511.2   528.2
+
+The migration increase was present even at the default slice. At
+500 us the power difference was small (+3.1 mW).
+The differences were larger:
+- at 100 us (+17.0 mW)
+- at the default slice (2800us) (+20.5 mW).
+
+
+So as you can see the power extra cost is very small, for these
+rt-app tasks. Although, in some other scenarios we might see a bit worse
+power. This would be an interesting trade-off because having
+e.g. ~800us wakeup at p95 vs. w/ v4 ~490us at p95 looks very
+attractive (w/ only < 1% power cost).
+
+Let me know if you have any particular experiment in mind.
+I will try to arrange it...
