@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858290;
-	b=C9PvHmphzSqd6BwHyzxz2a9aC2Ah2A6lXqIJHAlVFTClhChx/Z/j4XbSaaMIZc1xtNDa
-	 yKhTWibfnacDkl3JQNEo0X54CBHj2dXRsdl8x9DvNicIrEhovGATmHCWQ5jCchJm5Q2LO
-	 trlmGa8PLMB0czNrA4J5h/JkHyWbVyxGwy54lYn6I9g40RCvmIU3//N6AlcawGevOHfBj
-	 Rf3+x7CRxSPwFV7QXJtGvsqMZXll0/XeCuyQEBQYy2BhtVlQsJIrLK4fWLlZEfz9N3Tmm
-	 tu57z6Ol49QGSCXduFJgr4F9kqyBZ+unwGmxegUSUMqq6QEafr3wlGmmmg0KJzbINYw==
+	t=1797858298;
+	b=Qluq4PKPQp2FbuX9HX+4c7W09yzrdanIKH6bb07drngd1LgVRC8sRMKbIsKO2cB4ukRo
+	 wo2u0OeNuKu4wbbCOvlfpmU++gVF2KdHp3p6G091mEJwNU3BjfPDpxY7c9raacgeIKgE5
+	 hPutnKxgVtOoLoTxqstH1GFDm2bZDFQzpAR86qvWS6p7C98/bZyMMJVNl5jIMe0hzgopz
+	 NPk3/jde3+qlnLcDOk+D3NUwt2oYBVTxxe8B5G2wulZa/DIXtVFobq98Ig8E72Vk7QbPl
+	 fWo68BvRTtkTSmRUyUJKMMFqoLHBdd9n9HyQpYlI2vZ4jdDEHesxd8Yf81EUViheuiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858298;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Mailer:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=qRyl28VZaWjYjRMDch4ah5UJxCr3BREJMjJ2Zywn0nQ=;
-	b=FlGA6fPSsEH5nqeuwxOeQ8H+pjc0qN8HhOjcQSmp5QRGEpjmT2HDDlN+GIoWbKEl3Zae
-	 qDJXXC7pgTi7n91cgVVnuxch72QmbSOZiDx32U/y9rZK2701MZHO0I+Ku0i5LTWeOaeF+
-	 VX8ocyIznTb7w8E1gDAjqVz3JUkfHJHNnWODPvf3y4xQn3EkwRk1/uya7ZUvByuNLEAPG
-	 gLtEj3eKowCI8hEinMLEs3p7ZrTrXLlaVOQbblQPpOXsmYB002OdCTjY7VY83vYJ6uGii
-	 Iff/Y/8vYEzS6WNwPe0WQpZ/H6nG8wtLaeOFxnygbgxzkffJrJh1VWuJbs9DDWRvLig==
+	bh=Y5fsuofaptJBt5N411ymlmAOGm4svfMKTXA5TOEQCP4=;
+	b=HU1/8l1RwXNDbImXspbB/C833ubQ30Z3e5hYf5/YrHdvnY7wzh0thK8XeYGPPvoyNmF8
+	 Wtwnpag/ZMyZH1LBYeVhzFlw4WZnSI7XwRM3VimCPmnl216LGycAjHqMHKsyhtx0reAQJ
+	 yteJgicvIQVJlAGl2XEQlBi9w++fX02A+FTSPCzH5XnXqvPW701rcB3KFnLfANFt5iSTd
+	 LWaLxnwkKgbD8ORmvgZ4O/bcNpqv2X2qQWSsyNrxz3Pn/hR6KnYBovaJhLasYcmo0ZmRm
+	 y7Jo93zpyF4qKryLB55Itm5YzZKn7pBN0qzxKn3ILTDTVPlOaGjapHxksM30+IZMA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Hh4rHaSs;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SKuDvONM;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF63606A689
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF63606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1532F606A334;
+	Mon, 21 Dec 2026 13:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1532F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Hh4rHaSs
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SKuDvONM
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 19995C10B72;
-	Mon, 21 Dec 2026 13:05:08 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id EB94EC10B72;
+	Mon, 21 Dec 2026 13:05:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C6A1560360;
-	Mon, 21 Dec 2026 13:04:48 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 81351103C10BC;
-	Mon, 21 Dec 2026 14:04:37 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A282560360;
+	Mon, 21 Dec 2026 13:04:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D6B1D103C0FB2;
+	Mon, 21 Dec 2026 14:04:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797858285; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797858293; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=qRyl28VZaWjYjRMDch4ah5UJxCr3BREJMjJ2Zywn0nQ=;
-	b=Hh4rHaSscVXLRGzh5r9mox4fasmm6zhZWQOSSCRlHvExqHQT88gJPCB6uS0Rm62+HGW3mn
-	sciPsAbwN+C/MMp9Coeza72RSLEzJ95fIasx7KiawQazKpz06LrbTUUC4yNAR7QZ0uPRMp
-	0AieIMJdPOxDBqnwu7SrtHoTqZVctPWl/O7BHKJKrD9qMDSYMGunC9sQdAH4Qgc0AHDHGN
-	GYHk8S1qQqBqMJ0bfhfzsAVI5+swtI03WuESfx3yKwYoIpD5Dsjv134eKjMkwWoO2PsErN
-	BKXMk365QL0/15tJMM85/Skz6GUgp9ODUmI0jMAm2RVCU1M2x72tbLqqCcGSQQ==
+	bh=Y5fsuofaptJBt5N411ymlmAOGm4svfMKTXA5TOEQCP4=;
+	b=SKuDvONMmldpEbu4+xr6shzodcGdFg9c2K8m+NWIvBQea5n7kd79mlypGkMfZ0gor+YUcK
+	VPL5oAV1l/aSXWPFuNcxM+RlWoJwODqbSVCdf7vRAWEZ2NDB3RuJ9XVwDJ4+UsCWSujWGz
+	GsTDfYqawClKSTaH/5zkag2+qe+Yk8MPzSPbcOaSZeBlxqlDJfJ3GHrDfpZhMW9qfxpf1w
+	1aK2AnYfYf/cBfMjK80G2NOFys6DHF5ElXnkO07j6YRrwcfpm8IEHHzSGu8KkWUE0goUf2
+	zrR4noAC7V3jINPvPj6xayWy+MnOe+fUWbEa46bgOmpMrdo8MGUJH+KVsZ10/w==
 From: =?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
@@ -99,9 +99,9 @@ Cc: linux-mips@vger.kernel.org,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 	=?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
 	stable+noautosel@kernel.org
-Subject: [PATCH 15/21] MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
-Date: Mon, 21 Dec 2026 14:03:40 +0100
-Message-ID: <20261218-rt-mips-preempt-rt-v1-15-860f28dc63e9@bootlin.com>
+Subject: [PATCH 16/21] MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
+Date: Mon, 21 Dec 2026 14:03:41 +0100
+Message-ID: <20261218-rt-mips-preempt-rt-v1-16-860f28dc63e9@bootlin.com>
 In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -118,38 +118,32 @@ X-Mailer: b4 0.16.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-i8259_interrupt() demultiplexes the PCI-ISA bridge i8259 interrupts and
-calls generic_handle_irq() on the pending ISA interrupt. That type of
-irq demultiplexing was designed to be done in hard irq context, which
-needs to be explicitly requested using IRQF_NO_THREAD for PREEMPT_RT
-systems.
+ip22_eisa_intr() demultiplexes the EISA interrupts and calls do_IRQ() on
+the pending one. That type of irq demultiplexing was designed to be done
+in hard irq context, which needs to be explicitly requested using
+IRQF_NO_THREAD for PREEMPT_RT systems.
 
-But IRQF_NO_THREAD is not an option: the interrupt is a shared PCI INTA
-line, and handlers of a shared line must agree on IRQF_ONESHOT, which
-forced threading sets on the other handlers. Use
-generic_handle_irq_safe() instead, which disables irqs around the flow
-handler and can be called from a thread.
-
-Fixes: 89d63fe17952 ("[MIPS] TXx9: Reorganize PCI code")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/txx9/generic/pci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/mips/sgi-ip22/ip22-eisa.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/txx9/generic/pci.c b/arch/mips/txx9/generic/pci.c
-index a52082878e8c..dfe2e6358aa1 100644
---- a/arch/mips/txx9/generic/pci.c
-+++ b/arch/mips/txx9/generic/pci.c
-@@ -248,7 +248,7 @@ static irqreturn_t i8259_interrupt(int irq, void *dev_id)
- 	isairq = i8259_irq();
- 	if (unlikely(isairq <= I8259A_IRQ_BASE))
- 		return IRQ_NONE;
--	generic_handle_irq(isairq);
-+	generic_handle_irq_safe(isairq);
- 	return IRQ_HANDLED;
- }
+diff --git a/arch/mips/sgi-ip22/ip22-eisa.c b/arch/mips/sgi-ip22/ip22-eisa.c
+index f3b0e90e0135..37532e7d9556 100644
+--- a/arch/mips/sgi-ip22/ip22-eisa.c
++++ b/arch/mips/sgi-ip22/ip22-eisa.c
+@@ -131,7 +131,8 @@ int __init ip22_eisa_init(void)
  
+ 	init_i8259_irqs();
+ 
+-	if (request_irq(SGI_EISA_IRQ, ip22_eisa_intr, 0, "EISA", NULL))
++	if (request_irq(SGI_EISA_IRQ, ip22_eisa_intr, IRQF_NO_THREAD, "EISA",
++			NULL))
+ 		pr_err("Failed to request irq %d (EISA)\n", SGI_EISA_IRQ);
+ 
+ 	EISA_bus = 1;
 
 -- 
 2.56.1
