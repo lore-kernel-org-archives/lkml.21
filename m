@@ -1,156 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797861819;
-	b=ve6yhaxZkHeRl+sCbqJETk3ouyCAjBbA47UCr26GRWXd92SrSwFcmuT7GHnoJ+BcHMGi
-	 ywUM3JHINVteHEQiUhZF08Yi0ERttGkCesdJoVPaigOE/nijttfFSboMEy4jDTPGPP6AL
-	 kYJ1hLyV5Y/iVlgd3XeNvAFsSInH31A0s9Ws8XplsHMe+YmmYf5MBRvejgb9NOBE15gFQ
-	 qrHt55t9wOqtBVhJbZud9PA71gKXkrdUWJygeapKV6L63g/mCKjVzd36FyNO1W1Iw7AnP
-	 VFpPnbB93hmY+tUfmzok9T69boyvNJOWaCiz7+eEiwPX+47q/w7bnEiU2R21jXTNK/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861819;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ESjkefVvXqptp3ybmRwRiNRiulJXbwDJDmrUqdB5bMc=;
-	b=13qII3sVjwpOvxjCFNCL6GrjWrfX+ChGwt8woacMSw6cNZ33q21qhEpcMwp3KczgWUnD
-	 QgzrmtCCxbAkfOQB9Ys/S7hOO2MumBivfOlbnYX3XOFDvopP7kM915Vc7CF8yTIKYVapk
-	 Z+NEv7hm0Stc/+4IXI+Z5bjcv8ajvwqQyQBpTzMnFyEZKACHhDUjRO9s+V+MX+7n6AHxS
-	 xy05w0AlRPTNrxFmQBO/SyY0ruxDcNx5KnwYqzYUJ/EtbFXqJGFnezHA8EDvL8T9w5eVY
-	 mv3jt6bfteEqHZm7pGlbb0soMOnpl7Bgl0KssYR5s5/O/TAR9wfo7Ju+Z9NUFuFckRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=S4Yn9avJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.16
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011016.outbound.protection.outlook.com [52.101.125.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797861835;
+	b=KOQyy57aMjCl3vQWO7VaGb+vJltVaUN2ozL0CAzIlPCRZayXI3mO87lEahqVLprE8hsL
+	 0k/77f/mHsCD31qHGD+H3bI4OgrL55CiLf3j5rTNro9RHpblEr1BDx/XP2Rd82kAla0bz
+	 FACHF51gPO/JLQCH3kR/r2bK/xHAeAbinIxJq5OU0HopKOnGw9mOQuSsg1qyCOIBtnJcc
+	 QXH91As2Iz4qm4ETmbh34dNqgbI7ESQRXJ0xKluYAeUkMPwqbo6rEcUAlXfcjgZC15jl8
+	 6xPHeeNY9DiA9RPPt7VlDTVCWjS8DDt4CE/I9Ko1YTouoYbw4re4vdiR+MHeKzQdENw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861835;
+	h=DMARC-Filter:DKIM-Signature:X-Original-From:
+	 Content-Transfer-Encoding:X-Lms-Return-Path:Content-Type:Mime-Version:
+	 Message-Id:To:Subject:Date:X-Mailer:Cc:From;
+	bh=+53bNOVlSQ8eSwUsq8Fj1WMCAY7xm0dek2k6GAeZnao=;
+	b=yqOL+YHxIk7SR0ONVkwswXHbdZaFlF+gQsilwp2e0lTLPIpHvO7YviZ32gpMHYwGLmlZ
+	 ou3Rn0eBkusUsFCqX9TynDxOF/5AJzqogeWGt6JC5YhCDAzKPT3JH7IOeWbR00JoRz0RE
+	 RJEJjFIMRNa+dD75mHhum1svS42qocx9neBsZ8Vjo8LyJQvlryT7GEJPZe/hlvkad/K+t
+	 EcHxA5NJ/gn/xwdBP4AbhPbJBy8ZnUfew6TadZHe9oUjajEphyODfnvFMpa0VEulsJTEX
+	 HVs5/7ImMkiU9DgjAIdrwRK5iSDVB+XY7heW24+Qm667F4lDRfLvEum7JbqT9qiaiaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=iAcKojaL;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5103F606A337;
-	Mon, 21 Dec 2026 14:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5103F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B87D606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B87D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=S4Yn9avJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v6+/UfFKYA+R6g4h10UgxBobNkEuVw5q+3hvgXnYY3vkFNlSc2pbQOnH871HVposGk+V66Ou+yQcCmzTnhJxzBPAPd9HGenDQC/8ZfC0d4z8OTadZdNhGwDazMspAjG1/YeDj6m3ZzRwHwjmzRK3FQG4w3YzM/gfTEQHc4ONmJ2369Q5uM4ZDD2Qw/ye/3kFSl/P++cC1IMDrlbmpLTddX1mj7eXY9jRSaw70p6DGNGDr3GmWo+Q+7ktVazH5+SiEbcCDiO7q1DvesTGmFboAsQRBpjsGfnXdbxDdLI+PCjS1ICKI+NbkAVl8doEP1ivtmrGYnAD1v6o1XDXbIofhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ESjkefVvXqptp3ybmRwRiNRiulJXbwDJDmrUqdB5bMc=;
- b=MHEk9Wi67YURgHcICATYdEN/XGtw/q85jCYf7Hn3zj+n/2TGXlomOHD3d0FnG/rDZgValTScTpFuQQTqd8Z/wIR14DkrQl4jIrdybWywIBfBsQNW8PJc+53oZfKmRGdwNj0TDvDe3amM8IDKFAY46cpUCTz0L5NYuHEqgketNQ6VsgfQOAR0uHkNJ4DGSqJPUUMJceX2fBpaVCWxGfWGOQLrwy6Oc/rzDZg3et083T8B3fh2mbZzARVgg/U07gWGP49ufRQugGFA+amctej54khOu2CRku3jry2KKeth6uLNfPCiGm+nZAmKUxtLd6ksHUcYnjQF1itsXQ/cc6hOeg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ESjkefVvXqptp3ybmRwRiNRiulJXbwDJDmrUqdB5bMc=;
- b=S4Yn9avJ+KNR+Y9qhHQNgTs88ZQgP9nrTsm62GKlR7wPd3NdT81veIsglzFq0zHx66DDQfGFzSk1WE8YgNxr4R/6KqvUCytf5+TBHjWBY/9UJXjUYjolb8ceg05Qz9oymNUuFjrOzVMNXrAb1zqXTgSv9F2yGVx0HYKtSEk9X3I=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OS9PR01MB095850.jpnprd01.prod.outlook.com (2603:1096:604:539::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 14:03:36 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 14:03:35 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
-	<tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>
-CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
-	<magnus.damm@gmail.com>, Laurent Pinchart
-	<laurent.pinchart+renesas@ideasonboard.com>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
- output driven by several DUs
-Thread-Topic: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
- output driven by several DUs
-Thread-Index: AQHdjuNzjpYVYBJuAUi0AHItRrxCmbdniagQ
-Date: Mon, 21 Dec 2026 14:03:35 +0000
-Message-ID:
- <TYYPR01MB660358C4290E5E40F7B968F086592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-In-Reply-To:
- <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB095850:EE_
-x-ms-office365-filtering-correlation-id: f7fd6e06-301f-49d0-4b37-08df5f6b3494
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261028144727099003|10067099003|38070700021|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261102123227099003|56012099006|4143699003|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- rdbEvFGuSYQA3HAZkCu0wGHliJUDtydiKpICFjgJtiU5h/6Il45UzNCNsjhKj4/eZ3jxTnHCycPAJ158P4gAjhExeVLG4FxDJLTEgtzjHoJiFGfAkLGfnO5n4iX/wTC18wY/COZA6y+EqrQh/Q8NMSMd87MPTtwp5baPOI/hlOB1enh59v7zgqQibwSpvTeBg42l47y9ukqyaiye9I7B78sMGlYO40mzcR8LttZy1neZtwboRPZFVKL2D8hC+tGlxEvnHPdNBVBBMxIK/+B9x4DZ5QdfhMYVISYfKhfXthkbFJDV4KPy5UUc1ieQ0u/xlXtzu19lTnL8zKfcFCPRwr1sRMJMpKwj2aqN3lIAE62GOP8OMzDl0NVIJJjXTT12RnyunnStA7gTd8gudI2EIrmOIyM6rVq+lhKVG99scPAcjp46Af29Ha0WQpjOQ3uMJaI5Nr5YPari10H2jg4cDmrS+Xc3IHifrxauFjA42eDpWZP+EF37qS5Kz3d4R8q1TlrCu6U3BvN0uX27NFkQScEKFkl7hcwgLL3D7bC2zFSSInAWKWgczH96AXyMMUHkBI9AJPLgVrR3arW6s+/wpwv4Ak6cvzitSN5nzuDeC1TcTN6Y2O+FtRdzR6wMCbzt4WpYubW1VSskhfmdIzDG3+zODHa3cmx0zY0EQE2QDmAKXF0RDpnkZdywWc6Ncyia/MckJQ/qY309IJoOQB9FOHLKDL3eHEy2NufKREfzYlw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261028144727099003)(10067099003)(38070700021)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261102123227099003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?hcH9u7dXNfKIPymJltNvqgwFkVUAQ3CoIG7mXk6rqaMrJghWjSrQUi5cA/zB?=
- =?us-ascii?Q?/oCfqy1j5UmIq6cOpMYiv8FCQ2tTOyqOaOwBWS/Il92s9teQkfRXUieF13Hu?=
- =?us-ascii?Q?fKGqyMajKChfOhJVr/XOiRlsSnrGXHpBu/37nv43d/SzqpTORd6pRFDEXVKi?=
- =?us-ascii?Q?3+Ah8dSjtRSiyNLccHoB1fLhqq8eZtCL/ailsL9jsvPw1l6BmREiI7tKCP90?=
- =?us-ascii?Q?s1oqmVJNzxTI20xW1QuLI5i+vmy0Ui8DnXyTSZfujd+8F0mQabocdBHO8UmT?=
- =?us-ascii?Q?LoLjfR6KYzPB0xN3xMNPVKjSeMtCevGndiNnhlJ7KrErPI6S7QaGlwT/x58U?=
- =?us-ascii?Q?caifxeLx1Iftv1y/VzMTJw04zm5rsy1Lcy2Ub7ouhOcIZbaD0v1oLeSCaKJe?=
- =?us-ascii?Q?TjkpYgaT0PPNZgUf32UjW358zCdj3WA0UiD0zhThin+LHkD8+ZLia12L3nZ0?=
- =?us-ascii?Q?hlgyt2QYdXbmugW9zizXrdIFbzbzIg9xxyFPVw8lq5tTziA20FGZpuineg0L?=
- =?us-ascii?Q?H6r9SNEdLj9Jx2wg0WnTASpHsEVqKij25BMx30rfAMJM8M/BAgcWniHdvwXA?=
- =?us-ascii?Q?DzbU3nTs5MqUUzWciGVPQT1jmTJv7xaPcwrwN79Lw9Dc646y6/dEV7McqQYb?=
- =?us-ascii?Q?SxyvVrlNS/l1Gd583XnEtVmxMuez9yuZ8l72TTQwOeFvRZ4Sk09M+iu1z1N4?=
- =?us-ascii?Q?LUnBWDsp5GYGVZVndcHpfcuTg1I6LpsRpKCJ5iBpan6nc9RpMWRB7osf7+5p?=
- =?us-ascii?Q?YslPhFNR35ELFrxIQ4iOEqDoi4xdPIJMvIBUxzUNTUdjd+BlkXTDBXl4jbLZ?=
- =?us-ascii?Q?FV6tT067CQCZR01NyI48X5EChSYiKEcqMoKzMmBcp7EsLO11U8nEuWxDoSWX?=
- =?us-ascii?Q?IwknAZ/IADZekeivO0Dpv22Dc80ghtQMuaoPPP+pxkOpQDqbjiW/zKzuCS/p?=
- =?us-ascii?Q?pQm1PANktdIntP5+1/T5BQgFZNMtJC/CjJnbt1isyZr0MDuVJUDYzH/O2Qbp?=
- =?us-ascii?Q?jmRIHDYbwmCM+5YSduyOKT6NBq0NAwY/W6iZnJG2WvxBr+N2r3zWk/GzKvsW?=
- =?us-ascii?Q?JF87q/UuJ6t4WLCSqvqLP747wCkFQuWwrKHrJMje9q+YKd3OPH4SO1PE/Ycd?=
- =?us-ascii?Q?gmlY69r51+Jv/D0xHSVAIOd6bpyZ7pNAqOCPLwgsD1BeLArmRDo5ZTvVj+Uh?=
- =?us-ascii?Q?UuN9BK4lnGAE0M7Ts0qfEKVikE6jgoWNBhEFg6E/FUYLB9r8zy1NrnogLYdw?=
- =?us-ascii?Q?fMBMvG8Jbs62I73FV80dI41hdwobnq8tdI+/L4P8mao2skKTD6e/sEYwOrA5?=
- =?us-ascii?Q?bEobxeqOaTSO0a7NJMcsG95+/FIu2LR+L2hkkSov4YCmzyl9fjJBz1g5U0wQ?=
- =?us-ascii?Q?vbo1skLfg9tHcBuzvBAB59dVGew0GPnIgB/4cp89VlNByIFC/gIW5RJb11Hb?=
- =?us-ascii?Q?7NmrWmeA83AivP3Y9P8bzDREWQQCsS1tQ43J1EnsxPQICGVjc0mYG35tDzKk?=
- =?us-ascii?Q?0ELSLGeTCmcTOt833K0+mDD/HmFtbum9h0HKC/IRZX+VaMkaxZo76JinqOxv?=
- =?us-ascii?Q?1zyugwQuXIkuBenPJ3moHNDmysijCASlTJtq6mc8O7ynod7CUwp7m0rPmqRs?=
- =?us-ascii?Q?NKu2SfBouaF39c6avMfVqag2lhgzsKmqW2Nl7LqBTNjDl7FD42UCNlnDY7rp?=
- =?us-ascii?Q?ycEj9uhKwZ3rhaMWklxIsIKFzmh9mDNDamkotElJVHQ4fGvZKQKmFKcm41pa?=
- =?us-ascii?Q?uM6OIYRlfA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=iAcKojaL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797861829; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=+53bNOVlSQ8eSwUsq8Fj1WMCAY7xm0dek2k6GAeZnao=;
+ b=iAcKojaLO+NKLZqkaes5XtdMTXOHegE8HcJz0fUAYgR95SezJ+yAH3vYF7+62viXROL3NT
+ y7TD0nf4ohTzdpCkrIrtiwPPSV4ALG01IZzHKQemRzPp/+awIPYlLEIqX7QV6bDkKWOme/
+ eyoAfoHb1CtgzQ2cfrzl84hzzmRWHiOBtk3P913wU8hj1AmjQMbKAVcu8ZTrEOURgLw/7T
+ e2HT6nL56Gyjb6KMltex2d5QQ4c8fovkaW0Y0UUCzM9llhk5/o26kv2iyIKo/HT4BKOb4S
+ 1FUCHTVyCtTKC4Xenl9tEEPQSyZ717I+nyDhkQwSCvmEI3lp7GS3l+V75DlG2A==
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b2931c3+72f589+vger.kernel.org+zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -159,45 +55,183 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7fd6e06-301f-49d0-4b37-08df5f6b3494
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 14:03:35.7354
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 5djlrAsuMekq6CK/cqPqmuKwebibyZJe1Mp9ZWo9Q7meyVev35sMz+wc6xHin2MK/hXqJe3XBqonp/lrQZ70bB9eXs6QHI27bstLQ/+8K5w=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB095850
+Mime-Version: 1.0
+Message-Id: <20261221140344.4310-1-zhujia.zj@bytedance.com>
+To: "Sathya Prakash" <sathya.prakash@broadcom.com>, 
+	"Sreekanth Reddy" <sreekanth.reddy@broadcom.com>, 
+	"Suganath Prabu Subramani" <suganath-prabu.subramani@broadcom.com>, 
+	"Ranjan Kumar" <ranjan.kumar@broadcom.com>, 
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K . Petersen" <mkp@kernel.org>
+Subject: [PATCH] scsi: mpt3sas: Fix use-after-free when dead IOC removal races with hotplug
+Date: Mon, 21 Dec 2026 22:03:44 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Cc: <MPT-FusionLinux.pdl@broadcom.com>, <linux-scsi@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
 
+When an HBA drops off the PCIe bus, PCIe hotplug removal (pciehp) and
+the driver's fault watchdog (_base_fault_reset_work()) trigger at the
+same time:
 
+  pciehp                          fault_reset_work / dead_ioc kthread
+  ------                          -----------------------------------
+                                  _base_fault_reset_work()
+                                    /* doorbell == 0xffffffff */
+                                    kthread_run(..., ioc, ...)
+  pciehp_unconfigure_device()
+    pci_lock_rescan_remove()
+    pci_stop_and_remove_bus_device()
+      scsih_remove()
+        /* watchdog still active */
+        scsi_host_put()           mpt3sas_remove_dead_ioc_func(ioc)
+          /* ioc freed */           pdev = ioc->pdev; /* UAF */
+      pci_destroy_dev()             pci_stop_and_remove_bus_device_locked()
+        /* pdev freed */              /* UAF on pdev */
+    pci_unlock_rescan_remove()
 
-> -----Original Message-----
-> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> Sent: 18 December 2026 11:30
-> Subject: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an o=
-utput driven by several
-> DUs
->=20
-> On a SoC with several DU instances an output can be reachable from more t=
-han one of them, but a
-> drm_bridge can only be attached to one encoder.
->=20
-> In preparation for supporting RZ/G3E, where the DSI and the LVDS channel
-> 1 are reachable from both instances, let the first instance create the en=
-coder and the others add
-> their CRTC to its possible_crtcs mask, which
-> rzg2l_du_modeset_init_finish() then extends rather than overwrites.
->=20
-> Without this the second drm_bridge_attach() fails with -EBUSY, leaving be=
-hind the encoder
-> allocated just before it.
->=20
-> SoCs with a single instance are unaffected, as no encoder is ever already=
- attached.
->=20
-> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+If mpt3sas is unloaded right after removal, the detached kthread can
+also still be executing freed module text.
 
-Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
+Pin pci_dev and THIS_MODULE before spawning the removal kthread, pass
+pdev instead of ioc, and check device_is_registered() under
+pci_rescan_remove_lock before removing the device. Also stop the fault
+watchdog at the start of scsih_remove() and scsih_shutdown().
+
+Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+Testing:
+Verified in QEMU (CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y) with an
+out-of-tree virtual SAS2008 harness injecting doorbell 0xffffffff while
+racing sysfs PCI removal and rmmod against mpt3sas_dead_ioc:
+- Unpatched: deterministically triggers KASAN use-after-free in
+  mpt3sas_remove_dead_ioc_func+0x59/0x70 reading freed ioc->pdev, and
+  kernel panic (Oops: int3) if rmmod completes before the kthread exits.
+- Patched: 10/10 concurrent remove + rmmod/insmod cycles pass with zero
+  KASAN, lockdep, or oops warnings.
+
+ drivers/scsi/mpt3sas/mpt3sas_base.c  | 47 ++++++++++++++++++----------
+ drivers/scsi/mpt3sas/mpt3sas_scsih.c |  3 +-
+ 2 files changed, 32 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
+index b33a3e49608dd..ee4716bd2fa90 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -599,24 +599,21 @@ static void _clone_sg_entries(struct MPT3SAS_ADAPTER *ioc,
+ 
+ /**
+  *  mpt3sas_remove_dead_ioc_func - kthread context to remove dead ioc
+- * @arg: input argument, used to derive ioc
++ * @arg: input argument, used to derive pci_dev
+  *
+- * Return:
+- * 0 if controller is removed from pci subsystem.
+- * -1 for other case.
++ * Return: 0 on exit.
+  */
+ static int mpt3sas_remove_dead_ioc_func(void *arg)
+ {
+-	struct MPT3SAS_ADAPTER *ioc = (struct MPT3SAS_ADAPTER *)arg;
+-	struct pci_dev *pdev;
++	struct pci_dev *pdev = arg;
+ 
+-	if (!ioc)
+-		return -1;
++	pci_lock_rescan_remove();
++	if (device_is_registered(&pdev->dev))
++		pci_stop_and_remove_bus_device(pdev);
++	pci_unlock_rescan_remove();
+ 
+-	pdev = ioc->pdev;
+-	if (!pdev)
+-		return -1;
+-	pci_stop_and_remove_bus_device_locked(pdev);
++	pci_dev_put(pdev);
++	module_put_and_kthread_exit(0);
+ 	return 0;
+ }
+ 
+@@ -703,6 +700,10 @@ _base_fault_reset_work(struct work_struct *work)
+ 
+ 
+ 	spin_lock_irqsave(&ioc->ioc_reset_in_progress_lock, flags);
++	if (ioc->remove_host) {
++		spin_unlock_irqrestore(&ioc->ioc_reset_in_progress_lock, flags);
++		return;
++	}
+ 	if ((ioc->shost_recovery && (ioc->ioc_coredump_loop == 0)) ||
+ 			ioc->pci_error_recovery)
+ 		goto rearm_timer;
+@@ -710,6 +711,8 @@ _base_fault_reset_work(struct work_struct *work)
+ 
+ 	doorbell = mpt3sas_base_get_iocstate(ioc, 0);
+ 	if ((doorbell & MPI2_IOC_STATE_MASK) == MPI2_IOC_STATE_MASK) {
++		struct pci_dev *pdev;
++
+ 		ioc_err(ioc, "SAS host is non-operational !!!!\n");
+ 
+ 		/* It may be possible that EEH recovery can resolve some of
+@@ -740,15 +743,25 @@ _base_fault_reset_work(struct work_struct *work)
+ 		 * take some time to execute.
+ 		 */
+ 		ioc->remove_host = 1;
+-		/*Remove the Dead Host */
+-		p = kthread_run(mpt3sas_remove_dead_ioc_func, ioc,
+-		    "%s_dead_ioc_%d", ioc->driver_name, ioc->id);
+-		if (IS_ERR(p))
++		/* Remove the Dead Host */
++		pdev = pci_dev_get(ioc->pdev);
++		if (!pdev)
++			return;
++		if (!try_module_get(THIS_MODULE)) {
++			pci_dev_put(pdev);
++			return;
++		}
++		p = kthread_run(mpt3sas_remove_dead_ioc_func, pdev,
++				"%s_dead_ioc_%d", ioc->driver_name, ioc->id);
++		if (IS_ERR(p)) {
++			module_put(THIS_MODULE);
++			pci_dev_put(pdev);
+ 			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread failed !!!!\n",
+ 				__func__);
+-		else
++		} else {
+ 			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread success !!!!\n",
+ 				__func__);
++		}
+ 		return; /* don't rearm timer */
+ 	}
+ 
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
+index 04255286a2a69..43d0183abe68c 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
+@@ -12559,6 +12559,7 @@ static void scsih_remove(struct pci_dev *pdev)
+ 		return;
+ 
+ 	ioc->remove_host = 1;
++	mpt3sas_base_stop_watchdog(ioc);
+ 
+ 	if (!pci_device_is_present(pdev)) {
+ 		mpt3sas_base_pause_mq_polling(ioc);
+@@ -12659,6 +12660,7 @@ scsih_shutdown(struct pci_dev *pdev)
+ 		return;
+ 
+ 	ioc->remove_host = 1;
++	mpt3sas_base_stop_watchdog(ioc);
+ 
+ 	if (!pci_device_is_present(pdev)) {
+ 		mpt3sas_base_pause_mq_polling(ioc);
+@@ -12684,7 +12686,6 @@ scsih_shutdown(struct pci_dev *pdev)
+ 	_scsih_ir_shutdown(ioc);
+ 	_scsih_nvme_shutdown(ioc);
+ 	mpt3sas_base_mask_interrupts(ioc);
+-	mpt3sas_base_stop_watchdog(ioc);
+ 	ioc->shost_recovery = 1;
+ 	mpt3sas_base_make_ioc_ready(ioc, SOFT_RESET);
+ 	ioc->shost_recovery = 0;
+-- 
+2.39.5 (Apple Git-154)
