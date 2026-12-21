@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797827462;
-	b=Olsyt+B0l6CmexrB6LHQDOW2mIary0OemM8jMLA7isj8LtJwxWmO/2ZQfdADJz9R4omD
-	 IFTFEwg+FijavhFsrH8qjWTkZMihU/RldFa4o3BZKhCVctce8Ce7XeBHi26ISpqf9fHD+
-	 fIOqpXe8L/JRAct240wesvbiXVpe3i0jj2cf1PQ3QUF/c8eezYc/01BN3/8y+4MCKRRRJ
-	 FL6RVvtzGBpcgxWTUEsP45omhqcDncB2bauZzsT+C3D/iMtD7OEanPiSC1BFBn/nutn35
-	 ykQc/QmxlnKGiCBTLVncYLYXMcnjYb3YkAo0o1WTwfA0C/scPFuyGrMGOmFeMafnAtw==
+	t=1797828004;
+	b=ZWHbvhASL3IsKg78gy1i2h6nFETz6DkVjlJZvXBOfn9JWVeZlxgse7Iq9ibDHUPLtEYO
+	 tlX4wLO6DrT4GvmWusbIRoXDO8gnTuo/FLXnOjscC2hVICYzmXD+xYzq36wQny08PhJEX
+	 cIHIXWrEVjg+TIGMuSUji5de6BdMJJnGystzauDT2vKdDVtmLHK34Kzf2H97PvIhJ0DF0
+	 nmnL86oS7PB5PciK9PDuKol5pW8DU5/6OxBSOmQgza4XgLfognvpGAo78HeNZnuO/8vG9
+	 LeRT5Oh//YkNDGfi33NDopmWXsnvjoiv3MB49ckClM2zTHFN19WxY8Ff6WD5elKg82A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797827462;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=AJHW2LzSeVThTGNNOknDQ0HmSZTD3xZjhyqbovP4yH0=;
-	b=al102oXl2+RHhCwKS66nQlzm1G6L0dcmlBnDb7T+0nsbIoWmUT0tbTq3lIHlq3LlfSFT
-	 aaMuXNLTqeRqRXxmDCuEv7qNFYwYDhKLGg/m6R3Ylt82t51rn/j1yo9TZIRky60gr52yf
-	 KBHLDsyxCoue2QhZNwxXyQhXqaWKf1OmkxKpYmEQw5bD/K3tfRHJ7UQWYb5QkxeXHNKcf
-	 Rn1Z7NFJNOhIVeOWm5DPRj/Q40it22SdT1pm9PZurV3cwPIH9lgTw0NnpQXMhvyhwvWOX
-	 0KSXOexyU1h1vE14//coJBpJ7PoKzQ/CxCkzwUdOgSwfw/1foVALH3NuaK9lqfsGZKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=jRYvoiOHy66bqdhRa5M+uburPZ+rb1KjvPgf4KXVC1w=;
+	b=pbZP9hpTqU5LLo5hzKIBf/Kic8+d+lTk7Awv8/+tKK/2MjyMJY2bsGbPM57+wxjFisv7
+	 kJHBrrhGAqSADQ4r3Irtr1Hrp8/RWRDHsnB1iUh92nnbaVm28v8D6NTOENyKvssy4PUSF
+	 Li2hQh/X6H/6oqNvzshFX1+NDU95jSLY/as9obwfZ57EnGgyyW6nJ2GpU5KiARLF9BkIl
+	 w2BWkuT2eq82b6e0cc7D0YPun63dUmi09Djo98sBZRNcscZoOD7lkWdBBeJG1iZIktTQs
+	 F6Zn/N0aJmoWA1Zd8FbTM2DON2DM+e9HeZe6MZIbMCP7rsNWkpC4028FhBq+PRRpajg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SFcAQXjB;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XCxuU7F;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE20606A332;
-	Mon, 21 Dec 2026 04:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE20606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83AC6606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83AC6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SFcAQXjB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XCxuU7F
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso6838060eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:40:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797827461; x=1829363461;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=AJHW2LzSeVThTGNNOknDQ0HmSZTD3xZjhyqbovP4yH0=;
-  b=SFcAQXjB9d20hFCMipBMCfMHQie/5SUgcwRuacLZASxLPhZasIA16ogm
-   3XAuGRZ+FCPPClvsBLDMZt8Tdvj+uYghBycD/vfR9lGZhidmPnkMJVYnb
-   mUDUuYQ9zTb0NAu/ooRMRlHvCBQDm2K6l3SJMKt6UWyIUrIFNNBN7k/ZL
-   g4iptZw2OhKtv1G7oVN+kmboYcm8Z28nCqV9OTY41Cw2HKBYRwiBYZTS9
-   QkJpeT32ZolQtFar+KSSBc2v9mdCGG/Vw+VwyzearxcVDmyyFbFsG9ywY
-   R62wEKLphYW5VKbPc9Cwhzd7i9yg3XZ/ui7kLhNz0C4o5QLN3/1C/GAH7
-   g==;
-X-CSE-ConnectionGUID: h+D7adgGS0Si+Y9yi99few==
-X-CSE-MsgGUID: OsLNcXKZQ3Oqm3D/Ew15Vw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6765468"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6765468"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 20:31:00 -0800
-X-CSE-ConnectionGUID: ByeW8wyST9Oevsykg0ZrMQ==
-X-CSE-MsgGUID: WW6BANsyQ0iqGDnq8TMyvQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18641165"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 20 Dec 2026 20:30:56 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfV2z-000000000Jn-3zwN;
-	Mon, 21 Dec 2026 04:30:53 +0000
-Date: Mon, 21 Dec 2026 05:30:37 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: Re: [PATCH 6/7] RISCV: KVM: add SBI SSE extension support
-Message-ID: <20261221052721.8BQgEnNE-lkp@intel.com>
-References: <20261220140727.1258131-7-clement.leger@linux.dev>
+        d=gmail.com; s=20260707; t=1797828003; x=1798432803; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jRYvoiOHy66bqdhRa5M+uburPZ+rb1KjvPgf4KXVC1w=;
+        b=0XCxuU7FBmJD+1HA0tJRFRsJ/CYKl2bwmMowwBsSeqdqHEnh4YugJfXGrxbVqd6ql6
+         fqx9gOTfMSBYLJLGCtiSuHRLlEbORiz3aUSygqzSKLb0HxuNvSpc5rE7Ouml4GGfmXkn
+         uUt2NLcWAhd8EelSVkLxvWiT4hXBeHim627RB47aVzMN2cMQyhPMVul4tKp9S5efJevI
+         GjAQujNHIjawhLZRRcboioHUPWunWLi0vV1Mo+BUqXeSXG3uevZwGBj+IQGFtXW5clFu
+         38tFHKNlKlLfI7mNcdOn9AQymkMUNkYCbVO2xyr9z83b9bTBIOydKRirE/vLlcybRVaU
+         A0Bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797828003; x=1798432803;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jRYvoiOHy66bqdhRa5M+uburPZ+rb1KjvPgf4KXVC1w=;
+        b=wltlKNyOMXHpiUAAYcuJLpdchaauQ30e18beSjzm7w7YY9gII1yvnIRt1nBJ1JM6mk
+         zztlrzyUh/eJ8dNTBr9W7hTtvRafVYly9PUToBYb8ZwwDsN6mPhroAi0IWO0uruEGMlE
+         jaZZWwhsJiBIp1Wxnffspx1VXmYOiGGwv9Mj02jFdt1sSgTVrE4QkffSM8Rd4+ivxIJC
+         0+zDbevtezamkRwTrT7sikLBVeCmcosqLTGC4vWs0brk1B+wp3JAZGGQPYer3jnQPF5A
+         byWtD5kdtsBcoX1D5BABfCW9AxtO1ERaOCqi+F/l0CfI+y9kEkPpPKOgdvlkXNh+vX0f
+         7XFA==
+X-Forwarded-Encrypted: i=1; AL+hErEiznuSqIlNwpAa3iYz05Vy/LzFC/dVaRKNQ9q8lUh1YcpeOmtMYhHj0OjOSHAvbDppKgOeI32t+Y3Uovw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnlZLKCQMX0hNoKTL5eNDAHGU0gGTEUqp5DzQPNcVrv0lf6mcM
+	56VJmnHmeGq9OJmlrDKw8Gi5k2PEAuPixeA1DjpZU1OnmKtazGA1H7EELKt1Ng==
+X-Gm-Gg: AZFdTZeyc12JqW8LpMC0a2L4PxoKWrTfzQcq+of8yEgYG3Z6iZRnXo4WhyXkeQh4c+l
+	T2yVottVblkvd+aT5kiHRXyinTn5HarkAOAk7Dcp3lGfT51KtYqrnP5QdssHdpKz9Ebct8F+vHO
+	rK75sJbYFeyhhgBn/ux3DpuTYScjduEgazvTN5sPFoaaaXncd7t5Ul5n7ZM2vmXDeH0cl+OZH6d
+	rf/Y3UnkErukMOWSh/VldBlmPCoA+ZwrZslgALP901EF4CRnN+e2ZSq3ayOQUbh9i2hwAZLyFS5
+	e8x/GfYXgmbJBo87iZ82C4piDxPERvVBrG57Sn87kki4I/uiT4iIoVT/1REuQeLQMN3yne9l2C+
+	pDkg43O3lKd5HuZiLbCBU3hnDPeaW/aou5jic5CetWW1iIQSWiO0JXdyifcp57XJ3ksDWaC7bhZ
+	QbbhCpXaxbh9igEetccG7Px4a5iVM8+LO4R6DluRHNPBAaNCsT7h1O8IsYExMTT0yn4+ArCcB1o
+	VxZuX7PPTZ5Omv7bJ546fz/AoS4a9R4fDVPDMXd6xMGE0AdiW1KwyGGXRGlkPHQeevTzilfpGT3
+	YKWmqRzLbZ7Ke/NSIe9aQdQvFdCjnc/62UFEO5vra0Cns0PtFaGjc/jXSMugXTIKBa6zxpLoI7o
+	1I5qF02g=
+X-Received: by 2002:a05:7300:b213:b0:387:4726:abb3 with SMTP id 5a478bee46e88-38a9a55b210mr7788507eec.29.1797828003514;
+        Sun, 20 Dec 2026 20:40:03 -0800 (PST)
+Received: from [127.0.1.1] ([211.226.54.223])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm22309003eec.6.2026.12.20.20.40.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 20:40:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,79 +89,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261220140727.1258131-7-clement.leger@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 3/3] f2fs: add ioctl to force out-place-update per file
+From: Jeuk Kim <jeuk20.kim@gmail.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Yohan Joung <jyh429@gmail.com>, linux-f2fs-devel@lists.sourceforge.net, 
+ linux-kernel@vger.kernel.org, j-young.choi@samsung.com, 
+ yunjae00.jo@samsung.com, keosung.park@samsung.com, 
+ Jeuk Kim <jeuk20.kim@samsung.com>
+In-Reply-To: <20260828072017.44569-4-jeuk20.kim@samsung.com>
+References: <20260828072017.44569-1-jeuk20.kim@samsung.com>
+ <20260828072017.44569-4-jeuk20.kim@samsung.com>
+Date: Mon, 21 Dec 2026 13:39:58 +0900
+Message-Id: <179782799842.1077066.616868236840829595.b4-review@b4>
+X-Mailer: b4 0.17-dev
 
-Hi Clément,
+> [ ... 1 lines skipped ... ]
 
-kernel test robot noticed the following build errors:
+Hi Chao,
 
-[auto build test ERROR on kvm/next]
-[also build test ERROR on linus/master v7.4 next-20261218]
-[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kvm/linux-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Thanks for reviewing patch 1/3.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
-base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
-patch link:    https://lore.kernel.org/r/20261220140727.1258131-7-clement.leger%40linux.dev
-patch subject: [PATCH 6/7] RISCV: KVM: add SBI SSE extension support
-config: riscv-nommu_k210_defconfig (https://download.01.org/0day-ci/archive/20261221/20261221052721.8BQgEnNE-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221052721.8BQgEnNE-lkp@intel.com/reproduce)
+A gentle ping on patches 2/3 and 3/3.
+I'd appreciate any feedback when you have a chance.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221052721.8BQgEnNE-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from arch/riscv/kernel/asm-offsets.c:11:
-   In file included from include/linux/ftrace.h:10:
-   In file included from include/linux/trace_recursion.h:5:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from ./arch/riscv/include/generated/asm/hardirq.h:1:
-   In file included from include/asm-generic/hardirq.h:17:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/riscv/include/asm/io.h:148:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
-         |                                                   ~~~~~~~~~~ ^
-   In file included from arch/riscv/kernel/asm-offsets.c:13:
-   In file included from arch/riscv/include/asm/kvm_host.h:26:
->> arch/riscv/include/asm/kvm_vcpu_sbi_sse.h:55:9: error: use of undeclared identifier 'SBI_ERR_NOT_SUPPORTED'; did you mean 'DEV_DMA_NOT_SUPPORTED'?
-      55 |         return SBI_ERR_NOT_SUPPORTED;
-         |                ^~~~~~~~~~~~~~~~~~~~~
-         |                DEV_DMA_NOT_SUPPORTED
-   include/linux/fwnode.h:24:2: note: 'DEV_DMA_NOT_SUPPORTED' declared here
-      24 |         DEV_DMA_NOT_SUPPORTED,
-         |         ^
-   1 warning and 1 error generated.
-   make[3]: *** [scripts/Makefile.build:185: arch/riscv/kernel/asm-offsets.s] Error 1
-   make[3]: Target 'prepare' not remade because of errors.
-   make[2]: *** [Makefile:1417: prepare0] Error 2
-   make[2]: Target 'prepare' not remade because of errors.
-   make[1]: *** [Makefile:248: __sub-make] Error 2
-   make[1]: Target 'prepare' not remade because of errors.
-   make: *** [Makefile:248: __sub-make] Error 2
-   make: Target 'prepare' not remade because of errors.
-
-
-vim +55 arch/riscv/include/asm/kvm_vcpu_sbi_sse.h
-
-    52	
-    53	static inline int kvm_sbi_sse_inject_event(struct kvm_vcpu *vcpu, u32 event_id)
-    54	{
-  > 55		return SBI_ERR_NOT_SUPPORTED;
-    56	}
-    57	
+Thanks,
+Jeuk
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Jeuk Kim <jeuk20.kim@samsung.com>
