@@ -1,52 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845352;
-	b=1C12Xuu+K9ogv7m7HUZxiS7de5DrwidAjuKIShQzCIlJucoQhv0QKWbtQ+A4pWuJDiTR
-	 D/+2cA5fuh5DXFNElVfPHDeFNpGZbcJcVF4urOE/hi3OT4GMWrxfbyQShrhKeQlcl5bXt
-	 gNzFcxxwoMUg5UG7r/7KNyKghgXRUmsAsRMph0yR367SJDsfvPtV9uIlkBP5SD1A5csKb
-	 AlBTsa6DoXz7J+StwpZejl/xuOLwRzduTMiUqFQlESrB8NIY0CzlQdE+b9rJaW2x8D6Xb
-	 rchybHPdeNToe4xwBxDnI5yygLR4v2RYyAf9CrxH73dJeqkz4Rm/rKyvNER45yJktAA==
+	t=1797845360;
+	b=GmBbFrNItozbhx7O2+AEPC2t599LBpibf/WbX473ZllnxzU+vLyooLi55gZe66Piam6w
+	 0QW7ziVuattzE/rsXqJakR/OJqJ3LbQDtvxNK74F3AlVMWVQ9K78Y4MNGqsSPPNQzVI9m
+	 t0GOWBKUFiLEu3+xdfS3idVKrO042fSa9580WHAT+nwKrhN0XTfFqvsQY4dgNh5LKqmIG
+	 M9+VOxom45fiHBjmqD1kB9CY6YKkjr7PiXtWd5SSydkQIAHhCpeoDNKRdZwlPPyotkEN0
+	 ZKIvUGWWUB+QThK/rr8zPs6yth/zt5a2Pb1HKlbG0gWjsKtRS5Xkd7rhRXrINh8GIbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845352;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=5aHtfm7/hroPCW6siCijQ7tyNPC8uaw/A1/GNdmp6x8=;
-	b=TMGhDdVUbqs84NPN2WAOtFrPy+yJvpkdgoXWWoWplSUxC0WODHnZabXD+sgFYFAVcEXi
-	 faR+vdA7UkwOzdFPxaSODCGVhyZ/2xSE0umFTpKeFD0HPE9bK/e/4FbyABS+8L9kiP5DX
-	 Xsf3dfA7oYb+VtxMA/qNgaP5m6sCgFN8DEzF+U8iFLL7l4pUd5RXedBBrKfZIxquUdl7V
-	 RMBjbEekYFDRlmn8Kb492vZB9Qe/RrC5+G3Z5mmcXFcMpsTiMEqpB3OqM+BFbPl7zoUAd
-	 XgxVdp4hz6Dxdii3L8LkP8jjAX96RNr7h4WlU9gcB+n8vSGSGojgKdmpvbtkeLM/hug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845360;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5EK6ZIOUrT/4et1l5f4a7msborRY8VOfUef9HvqbBNU=;
+	b=HONjy6hK4/te6Xz0aZbPDI9rf7ROyZkkuRBqxMnQYzbgvYgEP7hHVASv8o67UtKLz8iA
+	 8TaZQBEOCsAv8pnXiCDkDvekzzsUkNbbdIx455MV6IBg3CdINou7COT35ySZGn8ljPjuG
+	 dg67VwLAWdQH/qVYAJKItTKnZb2XwcebJ3TrLj8bADaXLfSv0ZeeAFYF/3eeFP6bY0H3o
+	 3MxZTxbyjx/+r1NopuoSQ1vbrnKr9Z2hACJeHJ+y+J0unGkdNzv7zGKT1/oBUyLgfxWHE
+	 chOiVvKJeRJGdHLZ8n4pizzugjcMy/Gru5e3cfyTsvCbzI5bchavQuXZ4NYWkxuq4Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nsBa8gJe;
-	arc=none smtp.remote-ip=62.149.156.87
-Received: from smtpcmd0987.aruba.it (smtpcmd0987.aruba.it [62.149.156.87])
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401AF606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:29:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401AF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nsBa8gJe
-Received: from [192.168.0.184] ([151.47.140.245])
-	by Aruba SMTP with ESMTPSA
-	id fZhdxFeE22DgZfZhexJydr; Mon, 21 Dec 2026 10:29:10 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1797845350; bh=Ynkq4OnrpldQQk2Sz59s6kEfM6olXF+D01jykI0ENvc=;
-	h=Date:MIME-Version:From:Subject:To:Content-Type;
-	b=nsBa8gJe+At2o/p2HNA5rYbrm3pn6oxmKyxJUPB4/Bvtt9G2pth+umzZ4hYfcJHZ5
-	 wNwM5GCVU9PtxCjgRJXRCjde8LYS8GP1/YSLiNNvK2QGFDmIjRKOiqSy3fgEfFI1lV
-	 EAvqZOd9pKmou8fazdnms3Y73wVbpC+6L+u6ZPsUpnfnAE34JhSOrPs7qNBNevNpCs
-	 ycwoTsb2N0vi6DcIJScCkYnTy/Tz76hf39GMSgcUbi2rrSTm8h/NkPj71ImHwNnz8K
-	 Xg1VLU7vI4cEKybgCHha4YSpX00+1GG6H+V+dK2s9HrlkBejSVCWwd989gKi/VSU0a
-	 a9K1CgMh2LPlw==
-Message-ID: <2af530dc-9bc5-48b9-a8ec-5bf5f1cedde6@enneenne.com>
-Date: Mon, 21 Dec 2026 10:29:09 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CB5606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99CB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09722152|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0170896-0.000473912-0.982436;FP=8482560787569216571|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=fuhao@open-hieco.net;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kSeG-4N_1797845334;
+Received: from higon..(mailfrom:fuhao@open-hieco.net fp:SMTPD_---.kSeG-4N_1797845334 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 17:29:10 +0800
+From: Fu Hao <fuhao@open-hieco.net>
+To: puwen@hygon.cn,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com
+Cc: linux-kernel@vger.kernel.org,
+	tingyin.duan@gmail.com,
+	Fu Hao <fuhao@open-hieco.net>
+Subject: [PATCH v6 0/3] Add support for Hygon family 18h models 4h-8h
+Date: Mon, 21 Dec 2026 17:28:28 +0800
+Message-Id: <cover.1797842595.git.fuhao@open-hieco.net>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,137 +58,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Rodolfo Giometti <giometti@enneenne.com>
-Subject: Re: [PATCH 2/4] pps: generators: cancel TIO timer outside spinlock
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jonathan Corbet <corbet@lwn.net>
-Cc: Thomas Gleixner <tglx@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
- <20261202172254.1188109-3-khai.wen.tan@linux.intel.com>
-Content-Language: en-US
-In-Reply-To: <20261202172254.1188109-3-khai.wen.tan@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfKey6nSwxCvMPwQeUTS9xM9W/otQhgF74Lu6jmCoaFOtOUzSoHceTbfG4jfd2ZXZ9gQMyruLqzWHT0cIGlxVOLVRqd3lTwUTOuDGwQI5Dx/0zjAhn9eW
- byq/iEdHfCK/G1GHDgsN8z3cEeM+EIwDHi5KITUM8pdbS5vNb0kbZNdT51+R02YpRKrjx6WbFs4HyMzRHOl3xu7hvnz4Tm0xBVXW0XRVCstUwlhtzmZiWdbj
- qk1s53yoDHVEKbuhkcL8nkF3OJSa9y2P3FjngjBDWtAjZmg5eXls4oibaF8d9HqRJhD/BxlJ4KHGy3qXDCwAmE8fDe3YQtPl0iPonkizZJsG0dwrOHnvGN1z
- IhADM92/m3jNQl5Oyrc45CNn8tt3grOfUr85QUacLYhHI0j4U4Q6Feb4Bgqslk40kFfGbkIt06kv7yYJAxJcD9djrvGNIHm+7QuhjzY6s2v4FNhA2gbnJ+fV
- 2u5wBkWflDqhIu7c9zM0iClvE1D5hsSxvUKmmJjD0ro4kS5UFRzwkcZ5ZBE7EKB4MRY83/KTdZAtZ/4ZSklAvKWZTemDP9/BZRtTFQys/BhxAYkcB/ZdgLdR
- SlQF2PGHrzmKNc2Ql+edinJw
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 02/12/2026 18:21, KhaiWenTan wrote:
-> From: Voon Weifeng <weifeng.voon@intel.com>
-> 
-> Move hrtimer_cancel() out of the spinlocked section. The timer
-> callback takes the same lock, so cancelling while holding it can
-> deadlock. Serialize enable, disable and removal with a mutex.
+This patch series introduce support for the new-generation Hygon
+processor models 0x4–0x8, addressing five key areas:
 
-About the mutex: after 1/4 every ->enable() call runs under
-pps_gen->info_lock, so what does it protect besides removal?
+1. CPU Topology Updates
+The new processor introduces a revised CPU topology hierarchy
+compared to previous generations. This patch updates the kernel's
+topology detection logic to correctly identify core/socket
+relationships and cache sharing patterns.
 
-If the mutex is needed only from 3/4 on, could it move there, and
-this patch just move hrtimer_cancel() out of the spinlock?
+2. L3 Performance Monitoring Updates
+The L3 perf registers of model 6h differ from those of the
+previous processor.
+This patch will be submitted together with the DF PMU patch,
+so as to decouple the Hygon uncore PMU driver from the AMD implementation.
 
-> 
-> Fixes: c89755d1111f ("pps: generators: Add PPS Generator TIO Driver")
-> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
-> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
-> ---
->  drivers/pps/generators/pps_gen_tio.c | 25 +++++++++++++++++++++----
->  1 file changed, 21 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
-> index c6d41fb2105f..9e3142041269 100644
-> --- a/drivers/pps/generators/pps_gen_tio.c
-> +++ b/drivers/pps/generators/pps_gen_tio.c
-> @@ -13,6 +13,7 @@
->  #include <linux/hrtimer.h>
->  #include <linux/io-64-nonatomic-hi-lo.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/platform_device.h>
->  #include <linux/pps_gen_kernel.h>
->  #include <linux/timekeeping.h>
-> @@ -44,6 +45,7 @@ struct pps_tio {
->  	struct hrtimer timer;
->  	void __iomem *base;
->  	u32 prev_count;
-> +	struct mutex mutex;
->  	spinlock_t lock;
->  	struct device *dev;
->  };
-> @@ -167,22 +169,31 @@ static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
->  static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
->  {
->  	struct pps_tio *tio = container_of(pps_gen->info, struct pps_tio, gen_info);
-> +	unsigned long flags;
-> +	int ret = 0;
->  
-> +	mutex_lock(&tio->mutex);
->  	if (!timekeeping_clocksource_has_base(CSID_X86_ART)) {
->  		dev_err_once(tio->dev, "PPS cannot be used as clock is not related to ART");
-> -		return -ENODEV;
-> +		ret = -ENODEV;
-> +		goto out_mutex;
->  	}
->  
-> -	guard(spinlock_irqsave)(&tio->lock);
-> +	if (!enable)
-> +		hrtimer_cancel(&tio->timer);
-> +
-> +	spin_lock_irqsave(&tio->lock, flags);
->  	if (enable && !pps_gen->enabled) {
->  		pps_tio_direction_output(tio);
->  		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
->  	} else if (!enable && pps_gen->enabled) {
-> -		hrtimer_cancel(&tio->timer);
->  		pps_tio_disable(tio);
->  	}
-> +	spin_unlock_irqrestore(&tio->lock, flags);
->  
-> -	return 0;
-> +out_mutex:
-> +	mutex_unlock(&tio->mutex);
-> +	return ret;
->  }
->  
->  static int pps_tio_get_time(struct pps_gen_device *pps_gen,
-> @@ -206,6 +217,7 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
->  	tio = devm_kzalloc_obj(dev, *tio);
->  	if (!tio)
->  		return -ENOMEM;
-> +	mutex_init(&tio->mutex);
->  
->  	tio->gen_info.use_system_clock = true;
->  	tio->gen_info.enable = pps_tio_gen_enable;
-> @@ -233,9 +245,14 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
->  static void pps_gen_tio_remove(struct platform_device *pdev)
->  {
->  	struct pps_tio *tio = platform_get_drvdata(pdev);
-> +	unsigned long flags;
->  
-> +	mutex_lock(&tio->mutex);
->  	hrtimer_cancel(&tio->timer);
-> +	spin_lock_irqsave(&tio->lock, flags);
->  	pps_tio_disable(tio);
-> +	spin_unlock_irqrestore(&tio->lock, flags);
-> +	mutex_unlock(&tio->mutex);
->  	pps_gen_unregister_source(tio->pps_gen);
->  }
->
+3. Microcode loading
+Add microcode loading support for Hygon processor.
 
-Ciao,
+4. Audio Controller Driver
+Add initial support for the integrated HD-Audio controller.
+This patch has been accepted and merged into mainline.
 
-Rodolfo
+5. New SB IOAPIC information support
+The southbridge IOAPIC of Hygon's new-generation processors is
+located at 00:0b.0.
+This patch has been accepted and merged into mainline.
+
+v5->v6:
+  - Rebase to 7.4-rc4.
+  - Rework the logic for retrieving the LLC ID on Hygon CPUs.
+  - Drop the patch concerning the Spectral Chicken comment.
+  - The L3 PMU patch will be folded into the DF PMU patch when posting.
+
+v4->v5:
+  - Add HYPERVISOR check for patch x86/cpu/hygon.
+  - Refine the commit messages for the third patch.
+  - Use per-CPU MSR read for microcode revision retrieval.
+ 
+v3->v4:
+  - Rebase to 7.2-rc2.
+  - Refine the commit messages and comments for patch x86/cpu/hygon.
+  - Add bounds checks to the microcode patch.
+  - The HD-Audio patch has been applied to for-next branch.
+ 
+v2->v3:
+  - Refine the commit messages for patch x86/cpu/hygon.
+  - Update the logic for deriving the LLC ID from the APIC ID on Hygon
+    processors.
+  - Clean up and refine Hygon microcode support code.
+  - Refine the code of Hygon HD-Audio device ID.
+  - The iommu/hygon patch has been accepted and merged into iommu branch.
+
+v1->v2:
+  - Refine the patch x86/cpu/hygon.
+  - Do a separate compilation unit on hygon microcode loading support.
+  - Use "access_sdnctl_in_dword" instead of "hygon_dword_acess" for
+    accessing the HDA registers.
+
+Fu Hao (3):
+  x86/cpu/hygon: Adjust the die_id and logical_die_id for Hygon models
+    0x4 through 0x8
+  x86/cpu: Get LLC ID for Hygon family 18h model 4h
+  x86/microcode/hygon: Add microcode loading support for Hygon
+    processors
+
+ arch/x86/Kconfig                         |   2 +-
+ arch/x86/kernel/cpu/cacheinfo.c          |  31 +-
+ arch/x86/kernel/cpu/hygon.c              |  14 +
+ arch/x86/kernel/cpu/microcode/Makefile   |   1 +
+ arch/x86/kernel/cpu/microcode/core.c     |  17 +-
+ arch/x86/kernel/cpu/microcode/hygon.c    | 860 +++++++++++++++++++++++
+ arch/x86/kernel/cpu/microcode/internal.h |  20 +
+ 7 files changed, 930 insertions(+), 15 deletions(-)
+ create mode 100644 arch/x86/kernel/cpu/microcode/hygon.c
 
 -- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+2.34.1
+
