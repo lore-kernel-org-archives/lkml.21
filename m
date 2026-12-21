@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875000;
-	b=sJxLVsqzz1bg9XSl/AbqSzH+Fc7GCDutAiY4OAGyicbeOitHiZ34AwwdeFLfsUHdqve5
-	 cJR77x8pOGcdIp7fSMMbMaakA/rU/Hmv0UvWVJHUNuSPaBhEZIN4WKT5SlvClYS5Pe61n
-	 x58HaR/YvIUYATFz8MypE7xHcW5b7nhnT3YNV4ErhzQBcbEHsNBCUoZE9xrCPOYuJWPcw
-	 K+OF/LDNjFbdJeKUtzvn7eDtyLZDCGAbb9EwAHfom3oXMP/KMJ/gH/7FQXXtNiNCsY1FB
-	 BkIYBA57Bjtv1jCLNFldxb8j7E73sr7NN277yKk247etIs4YBNiVaPlqJipOX1tZEjg==
+	t=1797875004;
+	b=g3HXHE4yXQcVG/QXocKEoffK8hxDjevEiSHL6knFmPbzXfP47k5OJ9fbWFhHmxcrqT8X
+	 UhBKmBDBhqOsXFlldwHRfN514pTviRQ5LKr9Jg/sdxDrptyHs2JrZgBMNHCVmaEs/PEeh
+	 1nkfSr9yEazTCHwb4PLUfzZkpB89//oQlE/MotRgFZVIt4UUROabt6eYKRZU4vzLp2zdt
+	 YTGcMv5cXDyMPkjUcKBfysq7SFE95cQhJ2Bm0SJAwNJDx7OqwpadQ+DsGJXGFeqfYZs4w
+	 s3hXL3AC06kZyPOCM14ZPV5RsaaIIWMKt50N2iMsGlcymOF2RtdBGQVCLE+okf7PdNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875004;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=s5yaf1mIc7oDpXJMgQd8qNpE6yN74Xte27k6s7/xPu0=;
-	b=JpMkl9iMCNtRMIpFDET7xb9QABf8EBwY36BHdMdN0xIfMAW1cPNdx9BXhcK6OhXTrfR1
-	 TGCt53q6quGIB1nxOXEfp4te+oDHErbCrD8rxrgAjW6j0he4yxWG/g7VOhPnqF0zw2Tor
-	 Xnxx/10BtSI//YUaiZ3aedv3n/EoOClooHRaC/APdhaenE5LQK2dn+02Cn5rvyQFfR78R
-	 hcXvxEQB4bvxw4X6ASUgA26uuySf0NGkVO3rp6/Jgtr74TFeDW9ut08a4fDYpJVlG2gsV
-	 1htfa+8v3N+21Upb9n2BS5mBVd2LABWYcnuFDU3ejLGnzogwBd2bsq0CNfKJokbUNGw==
+	bh=0BQQbgNKK1uC5hjVRlbPcWxcazbZSJhUqvM4nqkPWig=;
+	b=vd4n0jTFRvxUkvcgkNO4hRZ5Uy00PdJHiP6xy0bTDXwZtHpcGn64eyUGi45gr5lFNHht
+	 tTJpV+jFXHgET/nbOUZrr8grnIkenZCvhU6/FcHYbsRhOgPIZLLZ0sbpLLtPKK8Q/7I7j
+	 PEFm4gT6rWutHIRo91Xl5Ci40PoVQUXSzVS1dxZGdgqTgmoAfIZspg1yAc00e3vPc6Ol+
+	 ZicZdoAld4oeRO5qcIKKUo11TIrMjSXiEupnZj59zwjGirfwdMsDlIoZLHIDdOfd+Z35s
+	 VLHjwwiWCdl03ivz7bXA5VzQ6R565huA8TfpQNcR/9B64zQt5TvAri417ywHKcuokJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAgaF7rf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhelRTXZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC57C60C6568;
-	Mon, 21 Dec 2026 17:43:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943D9616EF85;
+	Mon, 21 Dec 2026 17:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAgaF7rf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57261F000DA;
-	Mon, 21 Dec 2026 17:43:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhelRTXZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782821F000DE;
+	Mon, 21 Dec 2026 17:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875000;
-	bh=s5yaf1mIc7oDpXJMgQd8qNpE6yN74Xte27k6s7/xPu0=;
+	s=k20260515; t=1797875004;
+	bh=0BQQbgNKK1uC5hjVRlbPcWxcazbZSJhUqvM4nqkPWig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kAgaF7rfYZR0vTrj2PsazNMaAWEAHI9I9rGp3yEZu2u2SzfxxMXRf0X3T4JwUP2Q0
-	 7z5gerbxvKBgdjvwtkEVss0aetZWJ/HdICG3YYKyZqh/csSo7SKKDn4Lneg0yiSKe2
-	 JQ9BJqlcWVegYe8tsg8kZRpaNsbMUhSNpvEey+GzafDVgyT20mmzDC60913UJcjEZt
-	 dtB64ljaM0kRu3iC04OtCZaOKSH08oE0760FbxPi0wW8KosFKemAx0FdcLNrJ5kPNw
-	 3tiCyAvR5UeHy+71IY2KyLO+hKuzvTZzEBwhRU/GBiQ8jpTX4TBeFNKh7ppdnThfVd
-	 abMgLEd/JSw8w==
+	b=mhelRTXZ3FlD883WVLdHjZWKh0f49XTvLdY7Vuarg0Yo0NwJH3F4JIhsuZHfRtFSJ
+	 Wor/FAjaXqVpPutSe1PN3uxCUZivHfZ0E+amWGT4VWuBX2Nw7ROpqITWCk2VM29afJ
+	 4T2o03/il8O0IczwjNlMlSUKXWZBjmBBelvX1axMekZtXjuM0SybIqOoRQmrPKmDvR
+	 LqwbhYBEGICmEbY66JScVrzlPbhdoRC3AKKE5DSL1XmQFVPzB6c7y0ZcNaJrEOzAYo
+	 2u6pqHB2lZSzOoAVIk5b212AYPadSHR9/Z+QrgHO6ms/KKTRrnp6zQLsLbd0TC2S29
+	 Ld8M0+uOU8DrQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mangesh Gadre <Mangesh.Gadre@amd.com>,
-	Asad Kamal <asad.kamal@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: renpanpan <renpanpan@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Updated compute partition validation
-Date: Mon, 21 Dec 2026 12:05:00 -0500
-Message-ID: <20261221171316.1184659-985-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda: Force MSI for Hygon H34M51A board
+Date: Mon, 21 Dec 2026 12:05:02 -0500
+Message-ID: <20261221171316.1184659-987-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,304 +71,232 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mangesh Gadre <Mangesh.Gadre@amd.com>
+From: renpanpan <renpanpan@kylinos.cn>
 
-[ Upstream commit ae6552ed047ddbbac335179e717e682b12e48695 ]
+[ Upstream commit 677dc50304129465dc4626da01a3c0991dc89537 ]
 
-DPX is only valid partition mode in NPS2.
-Updated check which was making CPX as
-available compute partition mode instead of DPX
+The Hygon HDA controller (PCI 1d94:14a9) has AZX_DCAPS_NO_MSI set in
+the PCI ID table to use legacy INTx, as MSI may lose interrupts under
+heavy load on some Hygon platforms (commit 41212ff3e4ed ("ALSA: hda:
+Add support for Hygon family 18h model 5h HD-Audio")).
 
-Signed-off-by: Mangesh Gadre <Mangesh.Gadre@amd.com>
-Reviewed-by: Asad Kamal <asad.kamal@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+However, on the Kunlun H34M51A board (PCI subsystem 1d94:c950) the
+INTx interrupt line is not wired.  /proc/interrupts shows zero count
+for the HDA IRQ from boot, so the RIRB interrupt handler is never
+called.  Without RIRB processing, azx_rirb_get_response() times out
+after 1 s, switches to polling mode, and the resulting slow codec
+communication delays card registration by ~20 s and breaks
+unsolicited jack-detection event delivery.
+
+Force MSI on for subsystem 1d94:c950 by adding it to msi_deny_list
+with value 1.  The list is consulted in check_msi() before the
+AZX_DCAPS_NO_MSI check, so H34M51A gets MSI enabled while other
+Hygon platforms retain INTx.
+
+Signed-off-by: renpanpan <renpanpan@kylinos.cn>
+Link: https://patch.msgid.link/20261022085438.1315679-1-rppxj178543@163.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6, and it still has the old `soc_v1_0` partition
-checks. This commit corrects them and should be backported here.
+My recommendation is to backport this to the local v7.3.6 tree. It is a
+one-line PCI subsystem-ID quirk that fixes a board-specific problem
+caused by the Hygon HDA controller support, which first shipped in v7.3.
+The patch applies cleanly.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [Updated] [compute partition
-validation on soc v1.0]. The verb is not “fix,” but the body describes a
-wrong mode being accepted.
+- **1.1 Subject:** `ALSA: hda:`; the verb is "Force". It turns on MSI
+  for one Hygon board (subsystem ID 1d94:c950) because that board's
+  legacy INTx interrupt line is not wired.
+  Record: [ALSA/HDA controller] [force] [hardware quirk enabling MSI on
+  Kunlun H34M51A]
+- **1.2 Tags:**
+  - Author: renpanpan (Kylin). SoB from the ALSA maintainer, Takashi
+    Iwai.
+  - Link: patch.msgid.link/20261022085438.1315679-1-rppxj178543@163.com.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+  - The body names commit 41212ff3e4ed as the context.
+  Record: maintainer-applied quirk, references 41212ff3e4ed.
+- **1.3 Body:**
+  - The Hygon controller 1d94:14a9 carries AZX_DCAPS_NO_MSI, so the
+    driver uses INTx.
+  - On the H34M51A the INTx line is not connected, so /proc/interrupts
+    shows zero for the HDA IRQ and the RIRB handler never runs.
+  - `azx_rirb_get_response()` then times out after 1 s and falls back to
+    polling mode.
+  - User-visible effect: card registration is delayed by about 20 s, and
+    jack-detection events no longer arrive.
+  Record: broken audio-controller interrupts on a specific board;
+concrete, measured symptoms.
+- **1.4 Hidden fix?** It is not hidden. This is a standard hardware
+  quirk for a board whose wiring does not match the driver default.
 
-**Step 1.2:** Record: Signed-off-by: Mangesh Gadre
-<Mangesh.Gadre@amd.com>; Reviewed-by: Asad Kamal <asad.kamal@amd.com>;
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>. No Fixes:,
-Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of those tags is
-expected for this review and is not a negative signal.
+## Phase 2: Diff
 
-**Step 1.3:** Record: In NPS2, DPX is the only valid compute partition
-mode. The old check treated CPX as valid and rejected some DPX
-configurations. Symptom is a wrong available-mode set and a successful
-switch into CPX. No stack trace, no version range, no crash text.
-
-**Step 1.4:** Record: Yes, this is a hidden correctness fix. “Updated
-check which was making CPX available instead of DPX” is a predicate bug,
-not a feature.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: `drivers/gpu/drm/amd/amdgpu/soc_v1_0.c` only,
-function `__soc_v1_0_is_valid_mode()`. Mailing-list copy is +5/−3.
-Single-file surgical change.
-
-**Step 2.2:**
-- DPX: `num_mem_partitions <= 2 && (num_xcc % 4) == 0` becomes `(num_xcc
-  % 2) == 0`. Even XCC counts pass; counts that are even but not a
-  multiple of 4 (2, 6) newly pass.
-- CPX: previously any `num_xcc > 1` evenly divisible by
-  `num_mem_partitions`. Now also requires `num_mem_partitions` of 1 or 4
-  (NPS1 or NPS4). NPS2 no longer passes.
-
-**Step 2.3:** Record: Logic/correctness bug.
-`soc_v1_0_get_xcp_res_info()` already lists CPX as compatible only with
-NPS1 and NPS4. The validator did not. NPS2 therefore kept CPX in
-`avail_xcp_modes` and `soc_v1_0_switch_partition_mode()` accepted it.
-AUTO mode (`__soc_v1_0_get_auto_mode()`) already returns DPX when
-`num_mem_partitions == 2` and that count is not equal to the XCC count,
-but the `% 4` test rejected DPX when the XCC count was not a multiple of
-4.
-
-**Step 2.4:** Record: The predicates match the existing NPS masks and
-the author’s rule. Scope is one static helper. CPX becomes stricter. DPX
-becomes looser only for even non-multiples of 4. For the XCC counts that
-already advertise DPX (4 and 8, in
-`amdgpu_xcp_update_supported_modes()`), `% 4` and `% 2` are the same, so
-DPX behavior does not change. Regression risk is low. The sysfs writer
-in `amdgpu_gfx_set_compute_partition()` still rejects DPX unless
-`num_xcc % 4 == 0`, so this does not open a new sysfs mode for 6 XCCs.
+- **2.1** One file, +1/-0. The only change is an entry in the static
+  table `msi_deny_list[]`; no function code changes. Record: one-line
+  table addition.
+- **2.2** `check_msi()` (`sound/hda/controllers/intel.c:1674`) looks up
+  the subsystem ID in `msi_deny_list` and returns before it reaches the
+  `AZX_DCAPS_NO_MSI` check at line 1693.
+  - Before: H34M51A gets `chip->msi = 0`, so INTx is used and no
+    interrupts arrive.
+  - After: `chip->msi = 1`, so `azx_acquire_irq()` (line 797) allocates
+    an MSI vector.
+- **2.3** Category (h): hardware quirk table entry.
+- **2.4** Obviously correct.
+  - `snd_pci_quirk_lookup_id()` (`sound/core/misc.c:40`) matches the
+    exact subvendor/subdevice pair, so no other Hygon board's behaviour
+    changes.
+  - If MSI allocation fails, line 797 already falls back to INTx.
+  - Regression risk is effectively zero outside boards with SSID
+    1d94:c950.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame -L 629,662` attributes the whole
-function to `a936896135633` (“drm/amdgpu: Add soc_v1_0_xcp_funcs”,
-Hawking Zhang, 2025-06-06). `git merge-base --is-ancestor` confirms that
-commit is in HEAD. The buggy predicates have not been touched since.
-
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
-
-**Step 3.3:** Record: Recent `soc_v1_0.c` history is GFX 12.1 bring-up
-(clockgating, VCN, reset, register accessors). `a101cfbd27711` already
-aborts probe when `num_mem_partitions` is 0, so the CPX modulo is not a
-new divide-by-zero fix. `fd25254f0bdd8` only changes where the current
-mode is read. This patch is standalone relative to those commits. It was
-mailed as patch 4/7 of `20260821160541`, mixed with unrelated GFX 12.1
-fixes. It does not depend on them.
-
-**Step 3.4:** Record: Mangesh Gadre is an amdgpu contributor (PSP, RAS,
-NBIO, SMU). Asad Kamal reviewed it. Alex Deucher applied it. Not a
-drive-by patch.
-
-**Step 3.5:** Record: The diff uses only fields and enums already in
-this tree (`num_mem_partitions`, `NUM_XCC`, `AMDGPU_*_PARTITION_MODE`).
-No missing helper. A later series the same day (`20260821161546`) adds
-DPX to the 6-XCC supported-mode mask and then skips that advertisement
-on GC 9.4.3/9.4.4/9.5.0. Those patches sit in `amdgpu_xcp.c`. This
-commit does not need them: `__soc_v1_0_is_valid_mode()` is soc v1.0 / GC
-12.1 only, and those GC versions are not this file.
+- **3.1 Blame:** `msi_deny_list` dates back to 2009–2013, so the
+  mechanism is long established. The Hygon PCI ID entry with
+  `AZX_DCAPS_NO_MSI` (lines 2870–2872) comes from 41212ff3e4ed4 (Fu Hao,
+  2026-06-15).
+- **3.2** No Fixes: tag. The commit the body refers to, 41212ff3e4ed4,
+  is an ancestor of v7.3 and is in this tree. The related Hygon fix
+  e096c24e7f97f is also in v7.3.
+- **3.3** Since v7.3 this file changed only through the probe/card-free
+  fixes, which are already in 7.3.y. There are no prerequisites; the
+  patch is standalone, not part of a series.
+- **3.4** The author has a few ALSA quirk-type commits. The patch was
+  applied by the subsystem maintainer.
+- **3.5** No dependencies. `SND_PCI_QUIRK` and `msi_deny_list` both
+  exist here. `git apply --check` of 677dc50304129 succeeds on HEAD.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: Posted 21 Aug 2026, Message-ID
-`20260821160541.752029-4-alexander.deucher@amd.com`, subject `[PATCH
-4/7] drm/amdgpu: Updated compute partition validation`. Body matches the
-commit. Reviewed-by was already on the submission. No later revision and
-no NAK in the July–October 2026 amd-gfx archives. It was pulled in `amd-
-drm-next-7.4-2026-09-10` (10 Sep 2026).
+- **4.1** `b4 dig` finds a single revision (v1, 2026-10-22). Takashi
+  Iwai replied "Applied now. Thanks." on 2026-10-23. There were no
+  objections and nobody nominated it for stable.
+- **4.2** Recipients: alsa-devel, Takashi, Jaroslav Kysela, Fu Hao
+  (author of the Hygon support) and LKML.
+- **4.3** There is no separate bug report; the evidence is the author's
+  /proc/interrupts observation in the commit message.
+- **4.4** A lore search for "H34M51A" finds only the patch, Takashi's
+  reply, and the "[GIT PULL] sound fixes for 7.4-rc1" pull, which lists
+  "Force MSI for Hygon H34M51A board" among the fixes.
+- **4.5** There is no stable-list discussion.
 
-**Step 4.2:** Record: Sent by Alex Deucher. Reviewed-by Asad Kamal. No
-public thread replies beyond that.
+## Phase 5: Code semantics
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report. The bug is
-described by the hardware owner.
+- **5.1** Only the data table changes; the function that consumes it is
+  `check_msi()`.
+- **5.2** `check_msi()` is called once, from `azx_create()` (line 1814)
+  during PCI probe.
+- **5.3** Its result decides between
+  `pci_alloc_irq_vectors(PCI_IRQ_MSI)` and shared INTx in
+  `azx_acquire_irq()`.
+- **5.4** The path runs at every boot on the affected hardware; no user
+  action is needed to trigger it.
+- **5.5** The same idiom is used elsewhere in the table: ten existing
+  entries (value 0) override MSI per board, so this follows an
+  established pattern.
 
-**Step 4.4:** Record: Same-day follow-ups “add DPX mode for 6-XCC
-configuration” and “skip DPX mode for unsupported GC parts” build on the
-`% 2` check. They are not required for the NPS2/CPX rejection, and they
-do not change this function.
+## Phase 6: Local tree
 
-**Step 4.5:** Record: No stable-list discussion. The 7.4 pull lists it
-under new amdgpu partitioning work, not as a stable nomination. `b4 dig`
-was not run: the commit is not an object in this checkout, so there is
-no local SHA to match.
-
-## Phase 5: Call chain
-
-**Step 5.1:** Record: `__soc_v1_0_is_valid_mode()` only.
-
-**Step 5.2:** Record: Called from
-`__soc_v1_0_update_available_partition_mode()` (builds
-`avail_xcp_modes`, shown by `available_compute_partition`) and from
-`soc_v1_0_switch_partition_mode()` (rejects the request with `-EINVAL`).
-The switch runs from `amdgpu_gfx_set_compute_partition()` (root sysfs
-`current_compute_partition`) and from `gfx_v12_1_cp_resume()` when the
-queried mode is unknown, using `amdgpu_user_partt_mode` (default AUTO).
-
-**Step 5.3:** Record: On a passing check the switch locks KFD, calls
-`amdgpu_xcp_pre_partition_switch()` (which runs
-`amdgpu_amdkfd_device_fini_sw()`), then
-`imu_v12_1_switch_compute_partition()` → `psp_spatial_partition()`. The
-PSP return value is ignored. The driver then re-inits XCP and KFD in the
-requested geometry.
-
-**Step 5.4:** Record: Reachable from root sysfs and from device init.
-Not an unprivileged syscall. Selecting CPX in NPS2 is not a harmless
-rejected ioctl: KFD is torn down and brought back in CPX while memory
-stays in NPS2.
-
-**Step 5.5:** Record: `aqua_vanjaram` (GC 9.4.x / 9.5.0) has its own
-validator and still uses `(num_xcc % 4) == 0` for DPX. This patch does
-not change that file. GC 9.5.0 CPX-in-NPS2 support that already went to
-stable stays untouched.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The old predicates are at `soc_v1_0.c`
-lines 639–656. The bug has been in this tree since the June 2025 xcp-
-callback commit.
-
-**Step 6.2:** Record: Clean apply. The mailed diff’s removed lines match
-this file exactly. No conflicting edit to the function.
-
-**Step 6.3:** Record: `git log --grep='compute partition' --
-drivers/gpu/drm/amd/amdgpu/soc_v1_0.c` shows reporting and init fixes
-only. Nothing equivalent to this validator change is present.
+- **6.1** The tree is v7.3.6. The Hygon controller ID with
+  `AZX_DCAPS_NO_MSI` has been here since v7.3, so H34M51A boards running
+  7.3.y hit the bug.
+- **6.2** The patch applies cleanly; `git apply --check` passed.
+- **6.3** No other fix for this board is in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM amdgpu, soc v1.0 / GC 12.1 compute
-partitioning (Instinct-class multi-XCC). Criticality: IMPORTANT for
-users of that GPU, peripheral for everyone else.
-
-**Step 7.2:** Record: The file is actively developed in this tree
-(clockgating, VCN, reset, partition reporting). The validator itself has
-been unchanged since it was added.
+The HDA controller driver is an important subsystem, but this change
+only affects one board. ALSA HDA is actively maintained, and quirks like
+this go to stable routinely.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific. GC 12.1 / soc v1.0 only. Other
-AMD GPUs use `aqua_vanjaram.c`.
-
-**Step 8.2:** Record: Trigger is NPS2 (a normal memory mode on these
-parts) plus either an explicit CPX switch or AUTO/DPX when the XCC count
-is not a multiple of 4 and the current mode is unknown. Root or the
-module parameter can trigger the switch. Not unprivileged.
-
-**Step 8.3:** Record: Failure mode is a wrong spatial partition: KFD is
-reinitialized with CPX geometry against NPS2 memory, or, for a non-
-multiple-of-4 XCC count, AUTO→DPX returns `-EINVAL` from
-`gfx_v12_1_cp_resume()` and the device does not finish init. Severity
-HIGH for that GPU. No oops, hang, or memory-safety bug was demonstrated
-in the commit or the code.
-
-**Step 8.4:** Record: Benefit is high for GC 12.1 NPS2 users (the
-validator stops programming an unsupported mode and allows the DPX mode
-AUTO already chooses). Risk is low: one predicate, stricter CPX, DPX
-unchanged for 4- and 8-XCC parts that already support it.
+- **Who is affected:** H34M51A (Kunlun, Hygon) users only.
+- **Trigger:** every boot.
+- **Failure mode:** about 20 s audio probe delay, codec communication
+  stuck in degraded polling mode, broken headphone/mic jack detection.
+  Severity is MEDIUM–HIGH: the hardware works badly, but nothing
+  crashes.
+- **Benefit vs. risk:** clear benefit for affected users at essentially
+  zero risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: real mode bug, matches the NPS mask already in
-`soc_v1_0_get_xcp_res_info()`, wrong mode is actually programmed through
-PSP and KFD, tiny and reviewed, code is in v7.3.6 and the patch applies
-cleanly, same class of fix AMD has sent to stable for older GC parts.
-Against: no crash report, root-only trigger, the `% 2` half is also what
-a later 7.4 patch uses to advertise 6-XCC DPX. That follow-up is not
-required here and does not make this commit unsafe on GC 12.1.
-Unresolved: no upstream SHA in this clone, so `b4 dig` was not run; no
-public confirmation that a 2-XCC NPS2 SKU exists (AUTO would return CPX,
-and this patch would reject it).
+**For backporting:**
+- It is a hardware quirk, which the stable rules explicitly allow.
+- It is one line, applied by the maintainer, and sent to Linus as a fix
+  in the 7.4-rc1 sound pull.
+- The bug exists in this tree because the Hygon `NO_MSI` entry first
+  shipped in v7.3.
+- It applies cleanly.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Predicate matches the in-file NPS
-   policy and was reviewed by Asad Kamal and applied by Alex Deucher. No
-   separate Tested-by.
-2. Fixes a real bug that affects users? PASS. NPS2 accepts CPX and can
-   reject DPX.
-3. Important? PASS. Unsupported partition reprogramming of a multi-XCC
-   GPU, and possible failure of device init. Not a security bug.
-4. Small and contained? PASS. One function, about eight lines.
-5. No new features or APIs? PASS. No new sysfs, ioctl, or mode value. It
-   changes which existing modes the validator accepts.
-6. Applies to this tree? PASS. Old lines are present and unchanged.
+**Against:** it affects a single board model, and it has no Tested-by
+beyond the author's own measurements.
 
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
+**Unresolved:** none that affects the decision.
 
-**Step 9.4:** Backport it. v7.3.6 contains the broken check, the fix is
-self-contained, and selecting the mode it currently allows tears down
-KFD and reprograms the GPU.
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Real bug: PASS (non-working INTx, measured symptoms)
+3. Important enough: PASS (quirk exception; audio badly broken on the
+   board)
+4. Small: PASS (+1 line)
+5. No new feature or API: PASS
+6. Applies to this tree: PASS
 
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
-  by Asad Kamal, SOB Mangesh Gadre and Alex Deucher; no Fixes/Reported-
-  by/Cc stable
-- [Phase 2] Diff compared with `soc_v1_0.c:629-662`: DPX `% 4` → `% 2`;
-  CPX limited to 1 or 4 memory partitions
-- [Phase 2] `soc_v1_0_get_xcp_res_info()` CPX mask is NPS1|NPS4 only;
-  DPX mask is NPS1 only in this tree
-- [Phase 2] `amdgpu_xcp_update_supported_modes()`: DPX is in the mask
-  only for 4 and 8 XCCs; both are divisible by 4 and by 2
-- [Phase 3] `git blame -L 629,662`: introduced by `a936896135633`
-  (2025-06-06); `git merge-base --is-ancestor` true
-- [Phase 3] `git log --grep='compute partition' -- soc_v1_0.c`: no
-  equivalent validator fix; `a101cfbd27711` is a separate zero-divisor
-  guard
-- [Phase 4] August 2026 amd-gfx archive: Message-ID
-  `20260821160541.752029-4-alexander.deucher@amd.com`, patch 4/7, same
-  diff; no replies or NAKs in July–October archives
-- [Phase 4] Follow-ups in series `20260821161546`: 6-XCC DPX
-  advertisement and a GC 9.4.3/9.4.4/9.5.0 skip, both in `amdgpu_xcp.c`,
-  not required by this function
-- [Phase 4] Listed in the 10 Sep 2026 drm-next-7.4 pull; no stable
-  nomination found
-- [Phase 4] UNVERIFIED via `b4 dig`: commit object is not in this
-  checkout
-- [Phase 5] Callers: update of `avail_xcp_modes` and
-  `soc_v1_0_switch_partition_mode()`; sysfs in `amdgpu_gfx.c`; init in
-  `gfx_v12_1_cp_resume()`; PSP submit ignores its return after KFD fini
-- [Phase 6] `git describe HEAD` = v7.3.6; old checks still at lines 640
-  and 655–656; clean context match
-- [Phase 8] Failure mode verified as bad partition programming /
-  `-EINVAL` on init, not as an oops
+**Exception category:** hardware quirk/workaround (PCI SSID quirk
+table).
+
+## Verification
+
+- [Phase 1] Read the commit message of upstream 677dc50304129. It has no
+  Reported-by or Tested-by; it references 41212ff3e4ed.
+- [Phase 2] The diff is +1 line in `msi_deny_list[]`. Confirmed that
+  `check_msi()` consults the list before `AZX_DCAPS_NO_MSI` (lines
+  1683–1696).
+- [Phase 2] `snd_pci_quirk_lookup_id()` matches the exact SSID, so the
+  quirk applies only to 1d94:c950.
+- [Phase 3] `git describe HEAD` gives v7.3.6. 41212ff3e4ed4 and
+  e096c24e7f97f are ancestors of v7.3 and present in this tree.
+- [Phase 3] `git blame`: the Hygon entry with `AZX_DCAPS_NO_MSI` comes
+  from 41212ff3e4ed4. The `msi_deny_list` entries date from 2009–2013.
+- [Phase 3] Upstream commit 677dc50304129 was first contained in
+  v7.4-rc1.
+- [Phase 4] `b4 dig -a`: single v1 revision. The thread mbox shows
+  Takashi Iwai replying "Applied now." with no objections.
+- [Phase 4] `lei` search for "H34M51A": only the patch, the reply and
+  the sound fixes pull for 7.4-rc1 (listed under fixes).
+- [Phase 5] `check_msi()` is called only from `azx_create()` (line
+  1814). `azx_acquire_irq()` (line 797) uses `chip->msi` and falls back
+  to INTx if MSI allocation fails.
+- [Phase 6] `git apply --check` of the upstream patch succeeds on HEAD.
+- UNVERIFIED: the ~20 s delay and the broken jack detection come from
+  the author's commit message; I could not reproduce them without the
+  hardware.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ sound/hda/controllers/intel.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 1918313d14960..7ae41592eba9c 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -637,7 +637,7 @@ static bool __soc_v1_0_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 	case AMDGPU_SPX_PARTITION_MODE:
- 		return adev->gmc.num_mem_partitions == 1 && num_xcc > 0;
- 	case AMDGPU_DPX_PARTITION_MODE:
--		return adev->gmc.num_mem_partitions <= 2 && (num_xcc % 4) == 0;
-+		return adev->gmc.num_mem_partitions <= 2 && (num_xcc % 2) == 0;
- 	case AMDGPU_TPX_PARTITION_MODE:
- 		return (adev->gmc.num_mem_partitions == 1 ||
- 			adev->gmc.num_mem_partitions == 3) &&
-@@ -652,8 +652,10 @@ static bool __soc_v1_0_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 		 * (num_xcc % adev->gmc.num_mem_partitions) == 0 because
- 		 * num_compute_partitions can't be less than num_mem_partitions
- 		 */
--		return ((num_xcc > 1) &&
--		       (num_xcc % adev->gmc.num_mem_partitions) == 0);
-+		return (adev->gmc.num_mem_partitions == 1 ||
-+			adev->gmc.num_mem_partitions == 4) &&
-+		       (num_xcc > 1) &&
-+		       (num_xcc % adev->gmc.num_mem_partitions) == 0;
- 	default:
- 		return false;
- 	}
+diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+index 7d3f2b6030788..9686684abf2e5 100644
+--- a/sound/hda/controllers/intel.c
++++ b/sound/hda/controllers/intel.c
+@@ -1668,6 +1668,7 @@ static const struct snd_pci_quirk msi_deny_list[] = {
+ 	SND_PCI_QUIRK(0x1179, 0xfb44, "Toshiba Satellite C870", 0), /* AMD Hudson */
+ 	SND_PCI_QUIRK(0x1849, 0x0888, "ASRock", 0), /* Athlon64 X2 + nvidia */
+ 	SND_PCI_QUIRK(0xa0a0, 0x0575, "Aopen MZ915-M", 0), /* ICH6 */
++	SND_PCI_QUIRK(0x1d94, 0xc950, "Hygon H34M51A", 1), /* INTx broken */
+ 	{}
+ };
+ 
 -- 
 2.53.0
 
