@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875137;
-	b=qdit9T799+yhV0YjJNZk47Ic92YqvtUvzgWK/K3wgDPVxQm56ILX/xDWL0DQ/EYomk4R
-	 1i2I3+f8Qd9AcnKDTxsAQnHmb6tNsp0ClMDPm0fwvaeC7CJBA/I1IJ34BBHVY2uky1KUD
-	 iGfg74i/oFPvJyaUDIe5XotGq255ZuQN4kzTj5j1JW+0KTzcMK1509CIInf2VLrPiqYPE
-	 QhEgPbnBNP+fCapVwPTVIT1X2hx7Z/dw29fLUWOeyTlVGHt0rXrsqrwn0uJHDlTfQVcU6
-	 lfV1wnEAGTtf9kyv8jnpW1SVTe6xzuD0smYfvbd/RLLnKrcl/05s9AcZ4i4mJe0XKZA==
+	t=1797875143;
+	b=xPxtE80LDggevgoF+X/MszRcq4ldrA0fa20Nxo87uMlqyCI+S422+FhRpm4NUO7RDy3S
+	 pUwPvjH8aFG6yoe7V7+dHFGRDwDyL5CvhQ5bd65Up1YnnyvhqtCM1W4ynhAZsoTDTsrzA
+	 oo5fFLCl5g5T3jQi4NWUgF40uvWq9Sd4ey9Y38/L4OV+B4+jPIi7OYwLNzXpvxzD9gQza
+	 FHE7FoRP7kmv+sP1XkYSGMp54O1I8jwobZ3HLMvFaNzQzX9c4IJrvWeem+PVA4mTplyBr
+	 R4zR1Tk/iYJvKSnACgwJLalaKA0R+rcSGT64DInTYeRUUmhlYAMZd9gJ6OxVj+trCKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xCJjg2wfrF4Fnf9jBZQaxlOl8pVeENkrB+cAOUILuTA=;
-	b=O0UHqZ2M7SRukZxj+hGluTaztAxVSOsw+miMXbqxzEXNhdpk+4XBpFM9qakDwrwb6WKL
-	 AsTK7CAOaNPtArDekQ7gHsJQWx7ePbPrbl1swwVilooAsnGQqiVXrV/BEqJmAClZIDFz6
-	 s7hPWfehc0ciCdWeVTlBEX/AZhH5z/bHVkc1u7D8u+oa0sWD+Zlp0QPcX5vk1w7W1cyh8
-	 gs9u3aPglf86GETzxpsjCzVPC+EjcxL3GiFYnSaMhPdFklslrUo8ZfiTwIZgMxZ07Q7M5
-	 nF31wEPfU1Mc+vTcSFm1phSxXlifqoFXHIMrJtN536b1nEprEKo02BL4kv2u6u2KyQg==
+	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
+	b=Zfzr0dBqYEpML09qfvioyuZ3DCU+DFQH5y05kVayZ+mKHKe4JHirCl10xr1GcpfxwjpG
+	 13uzRWMhyX8EUAFqo9JUOES2SJkl7TzEU1V5nAErmg2LsL3HOoh0hSaR+Hh5r4JTnaJ0R
+	 l9ZZkrXgqIwVAVuJ3KEib1P3RW4pRDh1SlQ8/DMOpF5fonjrdbwKXQpLwgCJyD4K4DKHL
+	 EvBlaMAy4hMozTnVL4fTs9NNbi2vLvV7KpoW0tHxSyhB84otEMno+siFXTj9PTHlCqEQZ
+	 K210lGkD3ir4XkX/Gga3KkIlogbHjy4ObzHuyrpPF447pxdMLl5+tJv5f387vSKsnlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnnsNjtA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581CF60894ED;
-	Mon, 21 Dec 2026 17:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1ABA608A206;
+	Mon, 21 Dec 2026 17:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnnsNjtA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4D11F000DA;
-	Mon, 21 Dec 2026 17:45:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1E1F000DA;
+	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875137;
-	bh=xCJjg2wfrF4Fnf9jBZQaxlOl8pVeENkrB+cAOUILuTA=;
+	s=k20260515; t=1797875142;
+	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gnnsNjtAYsr9b1gjbrxZxRICSbxkx3IwgX5cov/60geJtnJ9i3le68E8B285qesRS
-	 GJwrAagkod5QdK+mfNyw6lTtClTG/YJDgnPgIa7OiHdzC7TnTjPlm4RhECVrEkaVgZ
-	 oiUk9W0k/x58e3BOQY2ExjKYqk1jNOlPwYkKpwkYpm4fwN9CnhyOMH2FsnkfMAlrKg
-	 30QU6i4xcDGgj8pNe0V/WHpyyqnJEbnmw9G8PeOCIbsdNd73OvpqzSh39Q6JsGq1Al
-	 3nyBZhkKdj5RHDCrU0CyBHWohs2vYREowI/H6WuDUmRUdV8Q8RWGOG4l9NyW1tkTuO
-	 1E4MBOSatE+mQ==
+	b=ZaCyQDn6LX4KliPm99+bwnXHP6FLx81DBhbl/dpcnk3liKb4ibjwsq1xhyvV9SuTh
+	 9k5UUAz2q9mk5uPMzMC7GPQfBI4s2m9DW1uldps8+frVse3dHgR2UBsW4snqMD0ev4
+	 kb2aq3byLvDD12D2Uhpn9V3LarkzFn/wykL7EBrPDc8WTWcyPSo1nOyNUdznVnhjHG
+	 giZOscVBAo0u2w74Xosg77GjCpxe6TTkrqP237S9+nbX187CNs3MHIFOLsuKIKU5PW
+	 AMAcJT/I08Di7esoafK9NkIBJUbELgcStOgW8u87QO6NKovUJrg7Fs+WdDhAp1iT/N
+	 v4mLDLmWiedzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Walleij <linusw@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: Chunfa Zhang <zcf1810@163.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linus.walleij@linaro.org,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] power: supply: ab8500_fg: Drop nonexistent AB8505 controls
-Date: Mon, 21 Dec 2026 12:06:17 -0500
-Message-ID: <20261221171316.1184659-1062-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] spi: fix zero-length scatterlist entries for vmalloc buffers
+Date: Mon, 21 Dec 2026 12:06:20 -0500
+Message-ID: <20261221171316.1184659-1065-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,511 +69,345 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Walleij <linusw@kernel.org>
+From: Chunfa Zhang <zcf1810@163.com>
 
-[ Upstream commit 0bc9adf42698de962e845a9355b53bdbee5b5895 ]
+[ Upstream commit daa9bdb942a6d90f6560f94f4a4804c66430b1dc ]
 
-The AB8505 RTC register map has no register at offset 0x15, but
-the fuel-gauge driver initializes and exposes that offset as a
-power-cut flag-time control. PcutCtlAndStatus bit 4, exposed as
-powercut_flag, is reserved as well.
+spi_map_buf_attrs() sizes the sg table with
 
-Remove both nonexistent controls and their internal configuration
-field so the driver no longer accesses reserved hardware locations.
+	DIV_ROUND_UP(len + offset_in_page(buf), desc_len)
 
-Assisted-by: LLM
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260916-ab8500-charging-v1-4-e986ed321cc6@kernel.org
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+but fills the entries with
+
+	min(desc_len, min(len, PAGE_SIZE - offset_in_page(buf)))
+
+Those two expressions only agree when a page boundary coincides with a
+chunk boundary.  On 64K pages with a controller whose max_seg_size is
+smaller than PAGE_SIZE, a buffer that is not page aligned produces a
+table that is one or more entries too large, and the trailing entries are
+filled with length 0.
+
+dma_map_sgtable() maps every entry up to sgt->orig_nents, so such an
+entry reaches dma_direct_map_sg() -> dma_direct_map_page(size = 0).
+dma_capable() computes end = addr + size - 1, i.e. addr - 1 for a zero
+sized mapping, which is false for any buffer above the device DMA mask,
+and swiotlb_map() then calls swiotlb_tbl_map_single(size = 0) ->
+swiotlb_do_find_slots(), where
+
+	BUG_ON(!nslots);
+
+fires because nr_slots(0) is 0.  On 4K pages desc_len always equals
+PAGE_SIZE and the page boundary absorbs the offset, which is why this has
+only been observed after switching to 64K pages.
+
+Fix the entry count to match the way the loop consumes the buffer.
+
+Signed-off-by: Chunfa Zhang <zcf1810@163.com>
+Link: https://patch.msgid.link/179334613930.227576.16591083055909656623@163.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `0bc9adf42698` to the checked-out **v7.3.6**
-tree. The AB8505 fuel-gauge driver writes `112` to RTC offset `0x15`
-during probe. The historical AB8505 register table independently
-corroborates the gap at that address. If the write returns an error,
-probe exits before registering the fuel-gauge power supply. The patch
-applies cleanly, and all five AB8500 battery-management objects compile
-for ARM with it applied. [Local probe path](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_fg.c:3169) · [Historical AB8505 register
-table](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi
-t/tree/drivers/mfd/ab8500-
-debugfs.c?id=6ceb5f173ff15136f3d76e8d22aa8c6e784ea126#n748)
+**Backport `daa9bdb942a6` to the checked-out `v7.3.6` tree.** Its SPI
+mapper contains the faulty scatterlist count, and the patch applies
+without modification. The change prevents a reported kernel `BUG()` by
+making the allocation agree with the loop that fills it. The corrected
+count passed independent arithmetic tests. Hardware validation of the
+fix remains unverified.
 
 ## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `power: supply: ab8500_fg`, action **Drop**. The stated
-intent is to remove two controls for hardware functions the AB8505 does
-not implement. |
-| 1.2 Tags | `Assisted-by: LLM`; `Signed-off-by: Linus Walleij
-<linusw@kernel.org>`; `Link:` to the original submission; `Signed-off-
-by: Sebastian Reichel <sebastian.reichel@collabora.com>`. These are all
-the trailers. There is no reporter, tester, reviewer, acknowledgment,
-`Fixes`, or stable trailer. [Original submission](https://patch.msgid.li
-nk/20260916-ab8500-charging-v1-4-e986ed321cc6@kernel.org) |
-| 1.3 Body | The author identifies two register-map errors. RTC offset
-`0x15` has no register, and bit 4 of `PcutCtlAndStatus` is reserved. The
-message describes the invalid accesses and misleading controls. It gives
-no affected kernel version, board failure, trace, or reproducer. |
-| 1.4 Hidden fix | This is a hardware correctness fix behind a removal
-subject. Deleting the initialization write eliminates a transaction that
-occurs without anyone accessing sysfs. |
+| 1.1 Subject | `spi` is the subsystem and `fix` is the action. The
+stated intent is to eliminate zero-length scatterlist entries when
+mapping vmalloc buffers. |
+| 1.2 Tags | `Signed-off-by: Chunfa Zhang <zcf1810@163.com>` and
+`Signed-off-by: Mark Brown <broonie@kernel.org>`. The `Link` trailer
+points to the [v2 submission](https://patch.msgid.link/179334613930.2275
+76.16591083055909656623@163.com). These are the complete trailers. |
+| 1.3 Body | The author describes a crash observed after switching to 64
+KiB pages. The allocator counts the initial page offset as transfer
+data, while the fill loop consumes only actual bytes and restarts
+segmentation at each page boundary. An overcount can therefore send a
+zero-length entry to DMA mapping. The body identifies the SWIOTLB
+assertion but gives no kernel release or stack trace. |
+| 1.4 Hidden fix | This is an explicit correctness fix. Its scope also
+includes the `CONFIG_HIGHMEM` kmap case because that case shares the
+vmalloc counting branch. |
 
-## Phase 2 — Diff analysis
+## Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `ab8500-bm.h` −3, `ab8500_bmdata.c` −1, `ab8500_fg.c`
-−85. Total **0 additions, 89 deletions** in one driver family. One
-initialization function changes, three sysfs callbacks disappear, and
-two entries leave the attribute table. |
-| 2.2 Before and after | Three header hunks remove the register
-constant, field documentation, and field. One board-data hunk removes
-the default `112`. The initialization hunk removes the `0x15` write and
-its error exit. Two callback hunks remove flag-time read/write and the
-bit-4 status read. The final two hunks remove the corresponding sysfs
-entries. |
-| 2.3 Mechanism | The old flag-time reader masked the byte at `0x15` to
-seven bits. Its writer returned `count` even when the register write
-failed, so userspace could receive success for a failed operation. The
-separate `powercut_flag` reader extracted bit 4 from register `0x12`.
-The patch removes that interpretation of the bit. [Flag-time
-callbacks](/home/sasha/linux-cve/drivers/power/supply/ab8500_fg.c:2587)
-· [Flag callback](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_fg.c:2833) |
-| 2.4 Quality and risk | The deletion follows both controls through
-configuration, initialization, callbacks, and registration. Attribute
-creation and removal both iterate over `ARRAY_SIZE`, so shortening the
-table also handles teardown correctly. The compatibility cost is that
-programs opening either old filename will find it absent. [Attribute
-table and lifetime](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_fg.c:2930) |
+| 2.1 Inventory | One hunk in `drivers/spi/spi.c`, 18 insertions and 2
+deletions, all in `spi_map_buf_attrs()`. |
+| 2.2 Before and after | The old code rounds up `(len + offset) /
+desc_len` once. The replacement counts the bytes in the first page, the
+chunks needed for each subsequent full page, and the chunks in the final
+partial page. This models the existing fill loop, which stops at either
+the segment limit or the page boundary. [Local count and fill
+loop](/home/sasha/linux-cve/drivers/spi/spi.c:1342) |
+| 2.3 Mechanism | This is a scatterlist sizing error on the normal DMA
+preparation path. An overcount can leave entries after all bytes have
+been consumed. Independent arithmetic tests also found undercounts when
+the segment size does not divide the page size. In that case the local
+loop can exhaust its entry count with bytes left over. |
+| 2.4 Quality | The fix changes only the count for page-backed buffers.
+The revised calculation matched the fill loop in 113,712 exhaustive
+reduced-page cases, 384 comparisons using 4 KiB and 64 KiB pages, and
+30,000 compiled C comparisons. The C checks included zero lengths and
+used the count and fill expressions extracted from the candidate. |
 
 ## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `93ff722e8853` introduced the write, default, register
-definition, and both sysfs controls. It is an ancestor of local `HEAD`.
-Release-tag ancestry places its first mainline release at **v3.10**.
-[Introducing commit](https://git.kernel.org/pub/scm/linux/kernel/git/tor
-valds/linux.git/commit/?id=93ff722e88530b9719cbf53be4f3197722461394) |
-| 3.2 Introducing change | There is no `Fixes` trailer to follow.
-Inspection of the blame-identified commit confirmed it introduced these
-accesses as part of power-cut support. Later changes visible in blame
-include sysfs formatting and driver-data access. Both hardware accesses
-survive in v7.3.6. |
-| 3.3 Related history | Recent local changes include `3e4af19fa095` for
-a reserved **coulomb-counter** configuration bit and `ec6db97e0ad9` for
-current measurements. The former changes `CCConf` handling. The RTC
-flag-time write and bit-4 reader are still present. |
-| 3.4 Author | `MAINTAINERS` names Linus Walleij for the AB8500 battery
-and charger drivers. His path-limited history includes the two related
-fixes above. Sebastian Reichel is the power-supply subsystem maintainer.
-[Driver entry](/home/sasha/linux-cve/MAINTAINERS:198) · [Subsystem
-entry](/home/sasha/linux-cve/MAINTAINERS:21775) |
-| 3.5 Prerequisites | The preceding upstream patch, `b4d3dc743df0`,
-changes charger-current and battery-temperature definitions. This
-candidate uses none of those changes. Applying and compiling this patch
-by itself on local `HEAD` verified standalone applicability. |
+| 3.1 Blame and introduction | `65598c13fd66` introduced the offset
+formula in v4.3, when `desc_len` equalled `PAGE_SIZE`. `df88e91bbfd1`
+first allowed a smaller device segment size in v4.6 while retaining that
+formula. `ce99319a182f` supplied the present page-aware fill calculation
+in v4.17. All three are ancestors of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame, the
+historical diffs, and release-tag ancestry establish the sequence above
+independently. |
+| 3.3 Related history | Recent local changes address partial-map
+rollback, DMA-device bookkeeping, and KUnit coverage. They leave the
+count intact. The candidate was submitted as a standalone patch. |
+| 3.4 Author | A path-limited author search found this candidate as
+Chunfa Zhang’s only `drivers/spi/` commit in the inspected
+`origin/master` history. Mark Brown is the listed SPI maintainer and
+signed the commit. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25838) |
+| 3.5 Prerequisites | The patch uses existing local variables and
+arithmetic helpers. The complete local `spi_map_buf_attrs()` body
+matches the candidate’s parent. No prerequisite backport was identified.
+|
 
-## Phase 4 — Mailing-list investigation
+## Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1, patch 04/15**, dated September 16, 2026. The revision lookup found
-v1. The retrieved thread contains an author follow-up and Reichel’s
-series acceptance. It contains no patch-04 objection, requested
-revision, or test report. [Patch](https://lore.kernel.org/linux-
-pm/20260916-ab8500-charging-v1-4-e986ed321cc6@kernel.org/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-pm/179114243483.217534.9005482513094826920.b4-ty@b4/) |
-| 4.2 Recipients | `b4 dig -w` identified Linus Walleij, Sebastian
-Reichel, and `linux-pm@vger.kernel.org`. Reichel’s acceptance is
-documented. There is no separate `Reviewed-by` or `Tested-by` for this
-patch. |
-| 4.3 Bug report | The `Link` leads to the submission. The cover letter
-says the author audited the drivers against revision 3 hardware manuals.
-Searching for the exact write-error text found patch discussions, with
-no identified report of a board rejecting this write. The number of
-affected users is unknown. [Cover letter](https://lore.kernel.org/linux-
-pm/20260916-ab8500-charging-v1-0-e986ed321cc6@kernel.org/) |
-| 4.4 Series | Patches 01–02 address charging status and charge
-reporting, patch 03 corrects other register definitions, and patch 04
-removes the two controls. The cover letter’s explicit stable nomination
-concerns the first two patches. The local build establishes that patch
-04 works independently of the series. |
-| 4.5 Stable discussion | Searches of the stable archive mirror for the
-exact subject and `powercut_flagtime` returned no results. The retrieved
-thread contains no patch-specific stable request or objection. [Stable
-archive subject search](https://yhbt.net/lore/stable/?q=s%3A%22Drop+none
-xistent+AB8505+controls%22) |
+| 4.1 Revisions and review | `b4 dig` matched v2 by patch ID. It found
+v1 on October 21 and v2 on October 30, 2026. The additional v1 posting
+was a sign-off spelling resend. Brown objected to v1 returning success
+for a wholly zero-length transfer because callers and KUnit rely on an
+error. V2 dropped that early return. It was the latest revision found.
+[Maintainer review](https://lore.kernel.org/r/179304133837.199157.673055
+0891265304113.b4-review@b4) · [v2 submission](https://patch.msgid.link/1
+79334613930.227576.16591083055909656623@163.com) |
+| 4.2 Recipients | `b4 dig -w` identified Chunfa Zhang, Mark Brown,
+`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown
+reviewed v1 and acknowledged applying v2 to his SPI tree. [Maintainer re
+ply](https://lore.kernel.org/r/179357789840.1716893.13299052372879866631
+.b4-ty@b4) |
+| 4.3 Bug report and testing | The v2 submission says a reporter hit the
+`BUG()` on an arm64 board running 6.1.158 with 64 KiB pages. The author
+reported 20,000 randomized comparisons against the fill loop and
+explicitly said the fix had not been boot-tested on hardware. The number
+of affected systems is unknown. [Author’s test notes](https://patch.msgi
+d.link/179334613930.227576.16591083055909656623@163.com) |
+| 4.4 Series | The maintainer identified the patch as `[1/1]`. The
+review change concerned zero-length error handling. The sizing change
+carried forward from v1. |
+| 4.5 Stable discussion | Searches of the stable archive by exact
+subject and by `spi_map_buf_attrs` plus `nslots` returned no matches.
+Neither retrieved review thread contained a stable nomination or an
+objection to backporting. |
 
-## Phase 5 — Code semantics
+## Phase 5 — Call paths and impact surface
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Modified `ab8500_fg_init_hw_registers()`. Removed
-`ab8505_powercut_flagtime_read()`, `ab8505_powercut_flagtime_write()`,
-and `ab8505_powercut_flag_read()`. |
-| 5.2 Callers | The sole direct caller of the initialization function is
-`ab8500_fg_probe()`. The three removed callbacks are reached through the
-two entries in `ab8505_fg_sysfs_psy_attrs`. The driver creates those
-entries only when `is_ab8505(di->parent)` succeeds.
-[Probe](/home/sasha/linux-cve/drivers/power/supply/ab8500_fg.c:3169) ·
-[Attribute creation](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_fg.c:2949) |
-| 5.3 Callees | Initialization and the flag-time writer call
-`abx500_set_register_interruptible()`. The readers call
-`abx500_get_register_interruptible()`. These dispatch to the parent
-chip’s register operations, which return I/O errors to the caller.
-[ABX500 dispatch](/home/sasha/linux-cve/drivers/mfd/abx500-core.c:62) ·
-[Register write](/home/sasha/linux-cve/drivers/mfd/ab8500-core.c:225) |
-| 5.4 Reachability | The AB8505 device tree describes a
-`stericsson,ab8500-fg` child. During its platform probe, register
-initialization precedes `devm_power_supply_register()`. After successful
-probe, both attributes permit reads by any user with sysfs access. Flag-
-time writes require owner or group write permission. [Device
-tree](/home/sasha/linux-cve/arch/arm/boot/dts/st/ste-ab8505.dtsi:103) ·
-[Registration and error return](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_fg.c:3169) |
-| 5.5 Similar patterns | The neighboring `powercut_enable_status` reads
-**bit 5** from the same `0x12` register. The patch preserves it.
-Comparing the tables before and after confirmed that exactly the two
-targeted names disappear and the other seven retain their order.
-[Sibling status reader](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_fg.c:2903) |
+| 5.1 Function | `spi_map_buf_attrs()` is the sole modified function. |
+| 5.2 Callers | `__spi_map_msg()` calls it for TX and RX buffers on
+transfers accepted by the controller’s `can_dma()` callback. The other
+direct caller is `spi_map_buf()`, used by the SPI-memory DMA helper.
+[Message mapping](/home/sasha/linux-cve/drivers/spi/spi.c:1449) · [SPI-
+memory mapping](/home/sasha/linux-cve/drivers/spi/spi-mem.c:39) |
+| 5.3 Callees | The mapper allocates the table with `sg_alloc_table()`,
+resolves each page with `vmalloc_to_page()` or `kmap_to_page()`, fills
+entries with `sg_set_page()`, and calls `dma_map_sgtable()`. The DMA
+layer passes `sgt->orig_nents` to the backend. [SPI
+mapper](/home/sasha/linux-cve/drivers/spi/spi.c:1352) · [DMA
+mapping](/home/sasha/linux-cve/kernel/dma/mapping.c:331) |
+| 5.4 Reachability | The synchronous transfer path and SPI worker both
+reach the message pump, which invokes `spi_map_msg()`. Userspace
+`spidev` operations can reach the pump, but `spidev` allocates its
+transfer buffers with `kmalloc()`. That trace establishes ordinary SPI
+I/O reachability only. An unprivileged trigger for the affected buffer
+branch was not verified. [Message pump](/home/sasha/linux-
+cve/drivers/spi/spi.c:1990) · [spidev buffers](/home/sasha/linux-
+cve/drivers/spi/spidev.c:589) |
+| 5.5 Similar patterns | A search under `drivers/spi/` found the faulty
+offset-plus-length expression only in this mapper. TX, RX, and the SPI-
+memory wrapper share the correction. |
 
 ## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**,
-commit `1a0388846138`. The checkout contains the `0x15` definition,
-default `112`, initialization write, and both sysfs controls. [Register
-definition](/home/sasha/linux-cve/drivers/power/supply/ab8500-bm.h:249)
-· [Board default](/home/sasha/linux-
-cve/drivers/power/supply/ab8500_bmdata.c:101) · [Probe
-write](/home/sasha/linux-cve/drivers/power/supply/ab8500_fg.c:2373) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` passed. Git found the header hunks one line later and the
-driver hunks 15 lines later. Applying the upstream diff to an isolated
-copy of `HEAD` required no edits. All five battery-management objects
-built with `ARCH=arm`, `LLVM=1`, and `u8500_defconfig`. |
-| 6.3 Equivalent fix | Path-limited history and direct inspection found
-no equivalent RTC fix in local `HEAD`. Historical commit `9581ae39de88`
-provides independent evidence for the address error. Its AB8505
-register-dump table covers `0x00–0x14` and `0x16–0x17`, skipping
-precisely `0x15`. That table supplies address-level corroboration only.
-[Historical table](https://git.kernel.org/pub/scm/linux/kernel/git/torva
-lds/linux.git/tree/drivers/mfd/ab8500-
-debugfs.c?id=6ceb5f173ff15136f3d76e8d22aa8c6e784ea126#n748) |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The old count and page-limited fill loop are both
+present. [Local source](/home/sasha/linux-cve/drivers/spi/spi.c:1344) |
+| 6.2 Apply check | `git apply --check --index --verbose` succeeded. The
+sole hunk matched with a nine-line offset and required no edits. |
+| 6.3 Other fixes | Local history includes fixes for element size,
+integer types, and zero-length dummy transfers. None corrects this
+count. Comparing the function with the candidate parent also ruled out
+an equivalent local fix. |
 
 ## Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the AB8505 fuel-gauge
-path under `CONFIG_AB8500_BM`. The device check compares the parent
-version directly with `AB8500_VERSION_AB8505`.
-[Configuration](/home/sasha/linux-cve/drivers/power/supply/Kconfig:916)
-· [Variant check](/home/sasha/linux-
-cve/include/linux/mfd/abx500/ab8500.h:392) |
-| 7.2 Activity | The latest 20 local power-supply commits include
-several AB8500-family corrections involving charging, measurement, USB
-detection, and reserved bits. Blame establishes that this particular
-defect predates that recent work. |
+| 7.1 Criticality | **IMPORTANT**. This is shared SPI core code used by
+DMA-capable controllers. Exposure depends on the transfer buffer and DMA
+device. |
+| 7.2 Activity | The latest 20 local `drivers/spi/` commits include DMA
+setup and mapping-error fixes in OMAP and Meson drivers. The core file
+also has recent DMA error-handling work. |
 
 ## Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems running the AB8505 fuel-gauge driver. The
-standard U8500 configuration used for the build enables
-`CONFIG_AB8500_BM`. |
-| 8.2 Trigger | Every AB8505 probe that reaches power-cut initialization
-attempts the reserved-address write. No userspace action or timing race
-is required. Reading either sysfs file also reaches the affected code,
-as does a permitted write to `powercut_flagtime`. |
-| 8.3 Severity | **MEDIUM** for the established behavior: the driver
-performs invalid register I/O and presents unsupported controls. A
-returned write error has a more serious, verified consequence: the
-entire fuel-gauge probe fails. A mock-register test exercised that error
-path. Its frequency on physical hardware is unknown. |
-| 8.4 Trade-off | **Favorable.** The patch removes an invalid probe
-transaction and two misleading controls. Its principal regression risk
-is userspace depending on the existence of those filenames. The seven
-remaining attributes and their order were verified, as was error
-propagation for a retained register. |
+| 8.1 Population | Exposed systems use SPI DMA with a vmalloc or
+qualifying highmem kmap buffer and a device segment limit smaller than
+the page. The workspace’s current `.config` disables SPI. That
+configuration cannot exercise the path, but the checked-out tree
+supports affected configurations. |
+| 8.2 Conditions | The mismatch depends on the page offset, length, and
+segment limit. It is deterministic. The 64 KiB observation is credible,
+but page size alone does not determine exposure. The local DMA helper
+accepts a device-specific segment limit and defaults to 64 KiB.
+Frequency and unprivileged reachability remain unverified. [DMA segment
+limit](/home/sasha/linux-cve/include/linux/dma-mapping.h:667) |
+| 8.3 Severity | **CRITICAL when the assertion fires.** The local
+direct-mapping backend passes each entry’s length to
+`dma_direct_map_phys()`. If an empty entry takes the bounce path and the
+resulting allocation size is zero, this tree reaches `BUG_ON(!nslots)`
+in `swiotlb_search_pool_area()`. These are the local function names
+corresponding to the reporter’s stack description. [Direct DMA
+mapping](/home/sasha/linux-cve/kernel/dma/direct.c:608) · [SWIOTLB
+sizing](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1586) ·
+[Assertion](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1174) |
+| 8.4 Trade-off | **High benefit for exposed systems, low regression
+risk.** The change prevents malformed DMA tables and a reported crash.
+Its scope is one calculation, its arithmetic was independently checked,
+and v2 addresses the maintainer’s error-handling concern. The main
+residual uncertainty is hardware validation. |
 
-## Phase 9 — Synthesis and stable rules
+## Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on the automatic probe
-write, independent historical evidence for the register gap, the driver
-maintainer’s register-map audit, and successful application,
-compilation, and mock-I/O testing. The costs are the removal of two
-longstanding sysfs names and a diff that exceeds the local rules’
-literal 100-line limit when ordinary context is counted. The vendor
-manual’s bit-4 entry, the response of physical hardware to `0x15`, and
-deployed userspace dependencies remain independently unverified. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:11)
+**9.1 Record:** The case for backporting rests on the reported hardware
+failure, the matching local defect and assertion, the tested correction,
+maintainer review, and a clean apply. The limits are the configuration-
+specific exposure, unknown incidence, and lack of a verified post-fix
+hardware run.
 
-**9.2 Record:**
+**9.2 Record:** The candidate meets the requested stable criteria.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
 
-| Requested criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Register-map audit,
-historical address table, five-object ARM build, and before/after
-mock-I/O tests. Physical-board testing is unverified. |
-| Fixes a real bug affecting users | **PASS** | The driver attempts the
-invalid write automatically and exposes both controls through sysfs. |
-| Important issue | **PASS** | A hardware-access error here prevents
-fuel-gauge registration. The invalid transaction and false controls also
-occur independently of whether a board returns an error. |
-| Small and contained | **PASS on scope** | Two controls in one driver
-family, 89 deleted lines. The separate literal size check **fails** at
-143 lines with default three-line context. |
-| No new features or APIs | **PASS** | The patch only deletes code.
-Removing two sysfs attributes is the identified ABI cost. |
-| Can apply to the local tree | **PASS** | Clean application and
-successful ARM object builds on v7.3.6. |
+| Obviously correct and tested | PASS | The count models the existing
+loop page by page. Both the author’s tests and independent comparisons
+passed. |
+| Fixes a real user-affecting bug | PASS | Reported arm64 board failure
+and independently verified local counting error. |
+| Important issue | PASS | A malformed DMA entry can reach a kernel
+`BUG()`. |
+| Small and contained | PASS | One function, one hunk, 18 additions and
+2 deletions. |
+| No new feature or API | PASS | Internal arithmetic change. |
+| Applies to the local tree | PASS | Index-aware dry run succeeded
+without adjustment. |
 
-**9.3 Record:** The applicable category is a hardware-specific register-
-map correction in an existing driver.
+**9.3 Record:** No exception category is needed. This qualifies as a
+runtime crash fix.
 
-**9.4 Record:** The verified probe-time access justifies the backport
-even without assuming a field failure. The deletion-only scope and the
-preservation of the remaining power-cut controls outweigh the sysfs
-compatibility and patch-size concerns.
+**9.4 Record:** Backport the reviewed v2 commit unchanged to `v7.3.6`.
 
 ## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the repository and release using `git rev-parse`, `git
-describe HEAD`, and the Makefile. The matching project directory had no
-memory index. Located the candidate by path-limited subject search on
-`origin/master` and read the full message and trailers. |
-| 2 | Read all nine diff hunks. `git show --numstat` and `git diff-tree
---numstat` agreed on 89 deletions across three files. Counted 54
-additional context lines in the default diff. |
-| 3 | Blamed the affected lines in all three files, inspected the
-introducing commit, and ran `git merge-base --is-ancestor` against
-`HEAD` and release tags. Checked the recent file history, author
-history, related subjects, preceding patch, and both maintainer entries.
-|
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
-installed version rejected combining those options. Read the saved cover
-letter, patch, author follow-up, and maintainer reply. Direct Lore
-requests encountered HTTP errors, including intermittent 503s from `b4`.
-The retrieved mailbox and archive mirror supplied the thread. The mirror
-found one exact-subject submission on `linux-pm` and no stable-list
-match for either search. Searches for the write-error text found patch
-discussions. Vendor and archive searches did not yield the manual.
-[Retrieved mailbox](/tmp/ab8505-review.ICOikLHZ/thread.mbox) |
-| 5 | Semcode was unavailable. Source searches and function-body
-inspection traced the device-tree match, platform probe, register
-operations, error return, sysfs callbacks, permissions, creation, and
-teardown. Compared the neighboring bit-5 reader and the before/after
-attribute lists. |
-| 6 | Checked local file contents and history, read and blamed the
-historical AB8505 debug table, ran the clean-apply check, and applied
-the patch in a temporary source copy. Initial build attempts exposed
-missing build inputs in that partial copy. Restoring them from the same
-`HEAD` produced five ARM EABI5 objects. The three files in the working
-checkout match `HEAD`. [Successful build
-log](/tmp/ab8505-review.ICOikLHZ/arm-build.log) |
-| 7 | Read Kconfig, Kbuild, `u8500_defconfig`, the AB8505 variant
-predicate, and the last 20 subsystem commits. Confirmed the hardware
-gate and enabled ARM build configuration. |
-| 8 | Compiled the original and patched initialization bodies with a
-mock RTC backend. Rejecting `0x15` returned `-EIO` before the fix and
-success afterward. Rejecting retained register `0x16` returned `-EIO` in
-both versions. The non-AB8505 case produced no power-cut writes in
-either version. No physical-board failure or test result was verified. |
-| 9 | Compared those results with the six requested criteria and the
-checkout’s stable rules. The verdict relies on the verified hardware-
-access bug. Field failure frequency, independent verification of bit 4
-from the vendor manual, and deployed use of the removed filenames remain
-unknown. |
+| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
+describe`. Scoped subject searches located the upstream object on
+`origin/master`. Read its full message and trailers. |
+| 2 | Read the patch, `--numstat`, and the local fill loop. Compared old
+and revised counts against loop consumption. All 113,712 reduced-page
+cases and 384 page-size checks passed for the revision. Compiled the
+extracted C expressions with undefined-behavior instrumentation and
+passed 30,000 further comparisons across 4, 16, and 64 KiB pages. |
+| 3 | Ran bounded line blame, inspected the introducing and intermediate
+diffs, checked ancestry against release tags and `HEAD`, and searched
+file and author history. Verified the count’s origin, the introduction
+of sub-page segment limits, the later fill-loop fix, and the SPI
+maintainer entry. |
+| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
+Read both review threads and the v1 resend. Direct web fetches failed,
+and one `lei` query timed out. `b4` and its archive client recovered the
+messages. Two scoped stable-archive searches returned the archive’s no-
+match response. |
+| 5 | With semcode unavailable, searched the source for direct callers,
+wrapper callers, sibling expressions, and `spidev` buffer allocation.
+Read the SPI pump, scatterlist allocator, DMA dispatch, direct mapper,
+and SWIOTLB allocation path. |
+| 6 | Compared the full local mapper with the candidate parent, searched
+local history for equivalent fixes, and ran the index-aware apply check.
+The function bodies matched, the patch applied, and the tracked worktree
+had no changes. |
+| 7 | Read `MAINTAINERS` and the latest 20 path-limited subsystem
+commits to verify ownership and activity. |
+| 8 | Checked `.config`, DMA segment defaults, bounce-buffer size and
+alignment handling, and the zero-slot assertion. **Unverified:** post-
+fix hardware behavior, incidence, and an unprivileged trigger. Kernel
+KUnit tests were inspected but not run. |
+| 9 | Compared the verified results with the checked-out stable rules.
+The technical decision requires neither a stable nomination nor an
+assumption about deployment prevalence. |
 
 **YES**
 
- drivers/power/supply/ab8500-bm.h     |  3 -
- drivers/power/supply/ab8500_bmdata.c |  1 -
- drivers/power/supply/ab8500_fg.c     | 85 ----------------------------
- 3 files changed, 89 deletions(-)
+ drivers/spi/spi.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/power/supply/ab8500-bm.h b/drivers/power/supply/ab8500-bm.h
-index 180a016b3662e..623b859d5e77f 100644
---- a/drivers/power/supply/ab8500-bm.h
-+++ b/drivers/power/supply/ab8500-bm.h
-@@ -246,7 +246,6 @@ enum bup_vch_sel {
- #define AB8505_RTC_PCUT_CTL_STATUS_REG	0x12
- #define AB8505_RTC_PCUT_TIME_REG	0x13
- #define AB8505_RTC_PCUT_MAX_TIME_REG	0x14
--#define AB8505_RTC_PCUT_FLAG_TIME_REG	0x15
- #define AB8505_RTC_PCUT_RESTART_REG	0x16
- #define AB8505_RTC_PCUT_DEBOUNCE_REG	0x17
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 17bf07182358f..bd4d7cdd0634b 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -1340,8 +1340,24 @@ static int spi_map_buf_attrs(struct spi_controller *ctlr, struct device *dev,
+ 	int i, ret;
  
-@@ -287,7 +286,6 @@ struct ab8500_fg;
-  *				battery full while in maintenance, in per cent
-  * @pcut_enable:			Enable power cut feature in ab8505
-  * @pcut_max_time:		Max time threshold
-- * @pcut_flag_time:		Flagtime threshold
-  * @pcut_max_restart:		Max number of restarts
-  * @pcut_debounce_time:		Sets battery debounce time
-  */
-@@ -308,7 +306,6 @@ struct ab8500_fg_parameters {
- 	int maint_thres;
- 	bool pcut_enable;
- 	u8 pcut_max_time;
--	u8 pcut_flag_time;
- 	u8 pcut_max_restart;
- 	u8 pcut_debounce_time;
- };
-diff --git a/drivers/power/supply/ab8500_bmdata.c b/drivers/power/supply/ab8500_bmdata.c
-index 9e95bd6e4ae67..0f04893d6bf92 100644
---- a/drivers/power/supply/ab8500_bmdata.c
-+++ b/drivers/power/supply/ab8500_bmdata.c
-@@ -98,7 +98,6 @@ static const struct ab8500_fg_parameters fg = {
- 	.user_cap_limit = 15,
- 	.pcut_enable = 1,
- 	.pcut_max_time = 127,
--	.pcut_flag_time = 112,
- 	.pcut_max_restart = 15,
- 	.pcut_debounce_time = 2,
- };
-diff --git a/drivers/power/supply/ab8500_fg.c b/drivers/power/supply/ab8500_fg.c
-index 7e8416adb2ce5..069e7fee1d167 100644
---- a/drivers/power/supply/ab8500_fg.c
-+++ b/drivers/power/supply/ab8500_fg.c
-@@ -2370,14 +2370,6 @@ static int ab8500_fg_init_hw_registers(struct ab8500_fg *di)
- 			goto out;
- 		}
- 
--		ret = abx500_set_register_interruptible(di->dev, AB8500_RTC,
--			AB8505_RTC_PCUT_FLAG_TIME_REG, di->bm->fg_params->pcut_flag_time);
--
--		if (ret) {
--			dev_err(di->dev, "%s write failed AB8505_RTC_PCUT_FLAG_TIME_REG\n", __func__);
--			goto out;
--		}
--
- 		ret = abx500_set_register_interruptible(di->dev, AB8500_RTC,
- 			AB8505_RTC_PCUT_RESTART_REG, di->bm->fg_params->pcut_max_restart);
- 
-@@ -2584,56 +2576,6 @@ static int ab8500_fg_sysfs_init(struct ab8500_fg *di)
- 	return ret;
- }
- 
--static ssize_t ab8505_powercut_flagtime_read(struct device *dev,
--			     struct device_attribute *attr,
--			     char *buf)
--{
--	int ret;
--	u8 reg_value;
--	struct power_supply *psy = dev_to_psy(dev);
--	struct ab8500_fg *di = power_supply_get_drvdata(psy);
--
--	ret = abx500_get_register_interruptible(di->dev, AB8500_RTC,
--		AB8505_RTC_PCUT_FLAG_TIME_REG, &reg_value);
--
--	if (ret < 0) {
--		dev_err(dev, "Failed to read AB8505_RTC_PCUT_FLAG_TIME_REG\n");
--		goto fail;
--	}
--
--	return sysfs_emit(buf, "%d\n", (reg_value & 0x7F));
--
--fail:
--	return ret;
--}
--
--static ssize_t ab8505_powercut_flagtime_write(struct device *dev,
--				  struct device_attribute *attr,
--				  const char *buf, size_t count)
--{
--	int ret;
--	int reg_value;
--	struct power_supply *psy = dev_to_psy(dev);
--	struct ab8500_fg *di = power_supply_get_drvdata(psy);
--
--	if (kstrtoint(buf, 10, &reg_value))
--		goto fail;
--
--	if (reg_value > 0x7F) {
--		dev_err(dev, "Incorrect parameter, echo 0 (1.98s) - 127 (15.625ms) for flagtime\n");
--		goto fail;
--	}
--
--	ret = abx500_set_register_interruptible(di->dev, AB8500_RTC,
--		AB8505_RTC_PCUT_FLAG_TIME_REG, (u8)reg_value);
--
--	if (ret < 0)
--		dev_err(dev, "Failed to set AB8505_RTC_PCUT_FLAG_TIME_REG\n");
--
--fail:
--	return count;
--}
--
- static ssize_t ab8505_powercut_maxtime_read(struct device *dev,
- 			     struct device_attribute *attr,
- 			     char *buf)
-@@ -2830,30 +2772,6 @@ static ssize_t ab8505_powercut_write(struct device *dev,
- 	return count;
- }
- 
--static ssize_t ab8505_powercut_flag_read(struct device *dev,
--					 struct device_attribute *attr,
--					 char *buf)
--{
--
--	int ret;
--	u8 reg_value;
--	struct power_supply *psy = dev_to_psy(dev);
--	struct ab8500_fg *di = power_supply_get_drvdata(psy);
--
--	ret = abx500_get_register_interruptible(di->dev, AB8500_RTC,
--						AB8505_RTC_PCUT_CTL_STATUS_REG,  &reg_value);
--
--	if (ret < 0) {
--		dev_err(dev, "Failed to read AB8505_RTC_PCUT_CTL_STATUS_REG\n");
--		goto fail;
--	}
--
--	return sysfs_emit(buf, "%d\n", ((reg_value & 0x10) >> 4));
--
--fail:
--	return ret;
--}
--
- static ssize_t ab8505_powercut_debounce_read(struct device *dev,
- 					     struct device_attribute *attr,
- 					     char *buf)
-@@ -2928,8 +2846,6 @@ static ssize_t ab8505_powercut_enable_status_read(struct device *dev,
- }
- 
- static struct device_attribute ab8505_fg_sysfs_psy_attrs[] = {
--	__ATTR(powercut_flagtime, (S_IRUGO | S_IWUSR | S_IWGRP),
--		ab8505_powercut_flagtime_read, ab8505_powercut_flagtime_write),
- 	__ATTR(powercut_maxtime, (S_IRUGO | S_IWUSR | S_IWGRP),
- 		ab8505_powercut_maxtime_read, ab8505_powercut_maxtime_write),
- 	__ATTR(powercut_restart_max, (S_IRUGO | S_IWUSR | S_IWGRP),
-@@ -2939,7 +2855,6 @@ static struct device_attribute ab8505_fg_sysfs_psy_attrs[] = {
- 		ab8505_powercut_restart_counter_read, NULL),
- 	__ATTR(powercut_enable, (S_IRUGO | S_IWUSR | S_IWGRP),
- 		ab8505_powercut_read, ab8505_powercut_write),
--	__ATTR(powercut_flag, S_IRUGO, ab8505_powercut_flag_read, NULL),
- 	__ATTR(powercut_debounce_time, (S_IRUGO | S_IWUSR | S_IWGRP),
- 		ab8505_powercut_debounce_read, ab8505_powercut_debounce_write),
- 	__ATTR(powercut_enable_status, S_IRUGO,
+ 	if (vmalloced_buf || kmap_buf) {
+-		desc_len = min_t(unsigned long, max_seg_size, PAGE_SIZE);
+-		sgs = DIV_ROUND_UP(len + offset_in_page(buf), desc_len);
++		size_t off = offset_in_page(buf);
++		size_t first = min_t(size_t, len, PAGE_SIZE - off);
++		size_t rest;
++
++		desc_len = min_t(size_t, max_seg_size, PAGE_SIZE);
++		/*
++		 * The buffer is first split at page boundaries, then every
++		 * piece is split into desc_len chunks.  Sizing the table with
++		 * DIV_ROUND_UP(len + off, desc_len) does not model that and
++		 * leaves zero-length entries whenever a page boundary does
++		 * not coincide with a chunk boundary (which trips
++		 * BUG_ON(!nslots) in swiotlb on 64K pages).
++		 */
++		sgs = DIV_ROUND_UP(first, desc_len);
++		rest = len - first;
++		sgs += (rest / PAGE_SIZE) * DIV_ROUND_UP(PAGE_SIZE, desc_len);
++		if (rest % PAGE_SIZE)
++			sgs += DIV_ROUND_UP(rest % PAGE_SIZE, desc_len);
+ 	} else if (virt_addr_valid(buf)) {
+ 		desc_len = min_t(size_t, max_seg_size, ctlr->max_dma_len);
+ 		sgs = DIV_ROUND_UP(len, desc_len);
 -- 
 2.53.0
 
