@@ -1,89 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841401;
-	b=fXy+kbBd64hw50IHvkLuMLX0fWg9zvhH6O/MXibnJLsHrwLjzUFrgk/BV3XyUkrbsqeB
-	 l+WuOgT2g3xO1Ao6ITfjxNvlU1WO6taL2LacV/V+3sgxphT/p1rjVlkwdI+eVZHOZpQ5f
-	 RCObJcesHXmAXd7lRftlNUkn13YdZzxbb9azFabiLZF8kK9WI5N4wnIqmtWVLqPz2qrW0
-	 P2k7OzJkk+94xC4BXbULV0PnCmuCfT7o3zNjN9pJn21j7WXiL5+Va27jFhc0JUvHMN4fm
-	 iTv2/0gQtt/M2jIz5FEUP90Pj36IeJSOYJi2qpQIIRNtVYK6duDs0FnTAg5nkx5HhxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
-	b=bsXRAO5urWscl0ev7d2PqH4ms82CyhYzEysRoyHRHbeY9PQiYrZah1fm3dSoA5dZXp0/
-	 SIlcy4LcAGcnOKLdpjjpEsxrCJDwGCyRFUtZ1D206qcsgenGZVyCoOsjjfvejWvlsV1+6
-	 ufM4TYlw/F+Ad45ptMNrcfT7+Sd0a7ckp60RpOwI+ttT5qyoDa9pmX2r3vC+SmlcDdBYZ
-	 Mq2iLSqMwJBTCDtmwU74rchbF4o4J04WlVeqnmfjkDkIuukCXDk5fjeIJJr12oenF6lEL
-	 5lnUXDXNfSKKrdp0jssmB0IDPQ48Zey1S5I0alywgcZbpzUy0d5p4fSz7CQOddDbNxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jP+ZjnMD;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797841406;
+	b=dOG3Xs78GIAzLFdSNd1RZ374JC7/V80/M3Cx/1bVXH8PzItXA0S7ei5wxSHlDcyvUGU0
+	 rTDSD/EUNemoRYJVsdkpKl3H/NU9IuvTocN2tuMLo6FQbKu9Kt+JZq7eRmr2bha5V2PIN
+	 Idf3fhyZFWRMhqWmF1fTMNsYbKu95n+uyQqcONMUmWZ+dCa1lBa+C35UtM+D5J8eNEpjZ
+	 7gs14jibtylRL49nsteSsfkg21no/gJ0JXHcukea+wTxEgK/+0ncmGGGxGk111oVXXXWX
+	 rK1KTS0zrq7mAM9A07P2SUWcVpsxkja17SX7KyYX0fEZUDIU3kIHQ8f5Z1EwGMVMi1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841406;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
+	b=C7PvcgciKGzJWR9fTV+wW3LnKrUc+N+tVRGWuZlt50FORJRHX32PKHwBAZOhK1lwl/Sb
+	 zUb0uMUBcYG2RFlE76qY87PZNQzZ04X+D3GfbNKCHwilrKUWuPpSpQfqKjCbhHeL43zjz
+	 uiVzGfXRSYpaTHqdFaMftNuH8U7t3kyoxYd45dqu+4lAQYehjXjodmlwe9q8atmoA7GxA
+	 afd1xc/tVixflUSok0Y4b6e2SvhOf/URWEQ/mI23zERNqHVZGPKoQGKfWqVuNHfBWhSxn
+	 ez8+d1doRm1PlhARqScRRfiFOeggrt8N7JwIYFGZTQPtsSQ8egdXZN5sQ/IwgHF3b1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfjmvZeg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZXWDyCD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB27606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB27606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1262606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1262606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jP+ZjnMD
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so23434275e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:23:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfjmvZeg;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZXWDyCD
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pE5l2421180
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=; b=WfjmvZegHulMFq7M
+	PfhbQzZjEI+qs9fvQtfuWwMwr76cbX6ZoJYV/XKmiWw1AhFSqU0aikV0BPURbZRI
+	cr1rCEshwM4BZPS5jVpcLhh3QJm8FUf5Rlo3g3uRuXM1kAnzbaAkDGLlENSP0gR4
+	Wvu6pqB8zIgzZbL49yiwUM7RJGbz1eyUtD/mPt2LU/6dQrqJpl8EbdPiDup5tb10
+	jY2cJrWaRBqfkQbi3i7zrGh1GnYxXFUJTID7/9Rc3fU2/ZbC4wV1Utx1W5/du9bV
+	9LvQNOSCxcwqWcIlsfAbhve0n1i9itAsToV3QJAW/NuHamfOZeEmwQFezjDPxtE+
+	gYqkUw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3jrb81-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:24 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b075c37d7so967254585a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:23:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797841404; cv=none;
+        d=google.com; s=arc-20260327;
+        b=URjqCt9azaHXLD/wg5UQgAUDNeOStQlW8mGL585z+YN46rOoE9yI5RL7sd3mRQUrlH
+         GhvXGtvW3HcOesHvPH+wj4i/TE/9rQKlYRhscaie+RZpmQI3pLMRC+GYt5BlGT6Gaq0S
+         PBMPIY0PITe45W8tm6V8BGh3uwNqjZIcKX14YqrjDHFyno+OqdwVUhO6MaLz50XNDIuw
+         p2O6OdKn/inpyyqAH5+TlazEjJKmZug6PW4BoIlKfH1nfZOLqz7Z0YFa0frW/EhnIkLK
+         dj2IOoJ8IMFbX8xT17z2UhBZckz5G7S/3r/7sXzrZK3pMi9ZsZIceBV3o9UWxhSTi0LU
+         Wk5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
+        fh=mKYyKYaSYvNIxT6zGSmAzVwewmGqRKsq/hVrNRHq0Io=;
+        b=eoaP6TvgsURghi1k96yl3jWZKZPhf33E8AIwxihLduwpWLvldeor78ip4bdc3LBmbS
+         T/Bu6vzhOrRknPPdzNKhExmS02H53O3LXFAruMHiRE9i3uhdRX1YIZm11ppKddr2HqKe
+         CMOx53fzhwOfM8WY4ZeBbxso3y+netMnwqugOT/tayLXGtD7UqxYRbRACg6jt94P4VS7
+         P9p8jRG2KHilQS10K1Lakp4EDHz+XwD55wZnArkPo2ZhfW4+qKqelG/E5zIdJ0wFEut2
+         SrFCfrMIqnPGpwk2LoL2EWB6oJF9WFTYpvFjnoaCJpRly2tnbaC5Jf1F8JVHmINhNv0n
+         TnOg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797841400; x=1798446200; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
-        b=jP+ZjnMD1YChAMuZvPb/4FpTdhHbYAMZQXPCLxJ/mN5NeOqj3PuvDHqjnfYBDBtSmf
-         ddkWD4W3ys5x1kQqsR/GqEkihhS+g/50njJJFH+jJQtmtezGXjIQl3gZf2/9x++w1Oxj
-         H7zf6oHtmsYE43qkyCSqaomv1PTUxbnZ2zw+xw5BgYK9z+I2wVnOKUYUmklnMghsGIAU
-         mkxSm8YnC7GHlPbIdx9DcMlBScOmri/vkvPo+/WFd+dqOb0niPDKVKr2nqX4Pa2TaC+K
-         Ug6G/e0nYeK8oHkmTZohxzs3DR4W297lLKM8Uu3ayuTIb3/eThSP8LBEsQDUiT+wY0b/
-         XLIw==
+        d=oss.qualcomm.com; s=google; t=1797841404; x=1798446204; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
+        b=jZXWDyCD+hcKiHNCJL3SBOvZrj1brQ2EWWUru3VZtxU1djL9tQNS8wtUTC4lDWCcdI
+         oUl5rMTBm+LshTuyuv9vwAVdtR69axJ8+CWe2m0PTjJTggcIEHqyxTwRi0970yxkCB69
+         7dKvhoslikUG0A5uUPJbED96KkrvcMsc/R/5POw2m+2uG0wCW2MeKnrMYgrEGb52DrVf
+         J/F45QHifzO36W8mMLHRuWF5qS+PZezHkPX8FZINUZyxqHhxbXfP6D2yuJ/lsYjNHyk0
+         jXTlr+CFnawhtbIuEB3iQFYf91e73a3zyWhYyL62rrBetk7x3IHXttNdVRg0bX+btBse
+         1v9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797841400; x=1798446200;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
-        b=pmHfeSMBfLvbi8QYS2ToTyqGa2Cdg50usUBmr1nqGsfs6QyULEsD/rJOTqKAL0oTz2
-         ErR9pwKxG+8Ga+kdSOyHvUk67NHDXRPZCkBkx14TGUnLaXj8VRKA0AduIMK8GNg2Pyew
-         EYzGqU3bYcNYXxYdDtvhQToO02xrTRy/Qwk39JXVLerBQFwpTAxHZ0lu2jlfUkEWwjOh
-         SvAMzIsljizpZD5AzHuKtAqtbUjH3fnX2K6BQS4K+88E84FaMWMusIdTCGWfn81XgFsE
-         Wl4xVd6ftctt2NqgntoTvBisex0uda1Id9LcJS4wskUtmwQOQgzFuXsnW5NTRHH+aGYd
-         COSg==
-X-Forwarded-Encrypted: i=1; AL+hErETy9mewIJd8tpzzAWngkIeWvdJwTcBSXCpcwFFwBNGVI5bbtIeoC+plEBM/DfYQRBDijYTJZr4Z8cjwI8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTnzxz/8bA8frdAGFICsOR6+PmIudlCEu1//MOMWRfsP0z+97e
-	Q0UIck4ZzsFAkmnOXxp9V/6UFqoQEyc+y0bNtziycF+qg/ZyEi/IVzZHS2rF0B7Y1QI=
-X-Gm-Gg: AZFdTZd9kGI5TYVaPZ4B/7wqtTT5FTU8T7Hc4VwImAqUQ1rhp/k9kE3D82rxSSLriea
-	iwDsHTGSppAw4YHOK8arRhkEoYsJnDXHjzUGHyUSrMaDBNDjSmY9hkRiWuVUNrLVdM/U251FrlK
-	Ij/OKKTQXVHsttOPxTt6ZuRzNJxQ+Ez1B95YoZnrHHAucqreHch6GaYtLsX/ubT5//wSJnQOMCc
-	caS6JfW01u11M7mqlpj3ccqqBx30hzTwmeTMEId0/cyrVKpL/EdMZM3pqdDwjtiI8iEvp3/WiqG
-	ZmR3UqzamCiXVW8Q8cL/aZ3wn4bft71q9yPwm4h4TIGGLluf/+QWeawieDe+PwKqwFASxGozWWP
-	ldMvP1Ps3XTUqD4OmKPgiS8KHyRlkRrnxArALErZxgJOeYSSaMKXnzq6WRc+/L9TnhSCglcFvx4
-	f8PoKw6HaRu3QYKlnlxRkzj4NqgQLtSSC9ahTDHtCGgExnAkYPeu7M1cMRf1D0VpOpMnTEPR79I
-	C4RunXGDdq6sKdz9IafzpLsV/Oq7zNA+KDuAscnDh6U4v3HwxvJoe9Si6zgvGRmKljdGbRrRtvg
-	bh8HBS9p1dp/FCu4X2yc785P+vGQcBIqwB1OJEo8B9GmrGokbAGCS5bu297cUBcVH1V2ftmPtRw
-	WjGT0VFSrWXAHzqtyoaRcP1Sa1HY=
-X-Received: by 2002:a05:600c:8a18:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdb27346aamr76005165e9.1.1797841398780;
-        Mon, 21 Dec 2026 00:23:18 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14? ([2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm40825185e9.13.2026.12.21.00.23.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:23:18 -0800 (PST)
-Message-ID: <e77a63e6-ec01-41f2-9e59-8e46cbc385c5@linaro.org>
-Date: Mon, 21 Dec 2026 09:23:17 +0100
+        d=1e100.net; s=20260707; t=1797841404; x=1798446204;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
+        b=Noq02EOheWjDVUV2PCeV10MLMA0JB/ki3x823JbGKKw6fyPsUtRAt8hyrVV2DlN7dV
+         o2iig6H25C6kbosYE5Nm777R3xOlkxdC9VtbYZVkaqTN8aRp+++itdgJL4TF1Xe5S39T
+         RM0Fuq9UyToqnoKP2srbSfxKSHmK3gV1cKdzsLV+m9EEMH/M/IugODMx5EccV9juVY3f
+         O38F70dypTQo0dJPgQ2KfWWxVE+sLzFcSuLhWQhDXYlWYkd5/ZxyMxzb7enLkbW0xp5r
+         517mSCdgFfurU5w9MIAkVTsFFQRif69MBgtMIq8r005N7XeGTtq//lvdO7jnh+RTdeJ/
+         G5uA==
+X-Forwarded-Encrypted: i=1; AL+hErFt0qq8AXmpqgHPQlYdJ5gGhYiQtl+ixVKLKCIR4F0V7yuMy2AZsMi+M7oVOX9WFmuAn/Pm310nAnOLOos=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzgYgQuo5GrDFRU7pjJCewANBuJ/mfIJZIovyxkcnoyP/9fza3
+	+y7W/3T1vlwbAW0rqnXqtZTK24YjlmszRDcLo+YazUACBZW7QIlMelxTQY0ASOA8kcmgJxXxeDz
+	MjGu4hsu1EuwX7lkzsbog6vBZc0GxMXo8K60x1X54swuYuhm98i1ITMrKPjSITJoxl6Ila8nNau
+	ZTjFgaYpkGajLoBZ/EyYDftz0EBNTGopJqvVSOPPwt4w==
+X-Gm-Gg: AZFdTZehLldF+zhTRzkPFq01mjSkKhFEEBJg2EGWUC8zCw7jnZZUUEVsf483jFy710r
+	TBETKxS+KXbEhV013sVu2lb6kZBOxp6T49X0e2m5JXhxBhUMk1sIxbJPqja8EgvIa38HQtwpcQW
+	+9NVMHYP/zI4cvWwNpasnyoa8kfTvV3K0srHiKRWYpnTKbftF6i0t17cUY9fPujeqiEDcc5L10W
+	Y1uE7AqwcvffzpA/8hUXbdQkTLzg2Rzu3w/0ebZaWM3RM2zZZe5CTWhNJQ7fMmhJI/OSGsAlHsE
+	p2m2AXeGfxO2qGw8OEHHYcvUqt2bjlwo1bma++s=
+X-Received: by 2002:a05:620a:4711:b0:94a:70bf:23a4 with SMTP id af79cd13be357-951dd5b7034mr1234644185a.50.1797841404052;
+        Mon, 21 Dec 2026 00:23:24 -0800 (PST)
+X-Received: by 2002:a05:620a:4711:b0:94a:70bf:23a4 with SMTP id
+ af79cd13be357-951dd5b7034mr1234641785a.50.1797841403659; Mon, 21 Dec 2026
+ 00:23:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,130 +129,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 2/2] phy: amlogic: phy-meson-g12a-usb2: Add SC2 support
-To: msingh2127@gmail.com, Vinod Koul <vkoul@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, Jerome Brunet
- <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
- <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261209133448.1144601-1-mick@yoxcu.de> <20261209133448.1144601-4-mick@yoxcu.de>
+In-Reply-To: <20261209133448.1144601-4-mick@yoxcu.de>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 09:23:12 +0100
+X-Gm-Features: Aa3M54rlH8pTU1h314XouOpKCbqbyy7lUcUmRYy9g8c5WvtNv579u0TQo0BNPyQ
+Message-ID: <CAFEp6-0AznE+TQDbeSikisqdx2WeKGjKqW8ZfcmNOoM5XWFL5A@mail.gmail.com>
+Subject: Re: [PATCH v3 3/3] wifi: ath10k: report WoW wakeups to the PM core
+To: Michael Auer <mick@yoxcu.de>
+Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: iQ34LH_Rqlhm_QIy72x2qok9lrkD5vIO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX6O7QfIL0eWU9
+ ALXgYI23ddpGkLk4RuiNFu/gnm7ZYKarM9bRtKv4eDkXMQlqxAt/dzE6QDZ5rQkK0uV0MmQMc6A
+ 7xFfcUPcej7A7aZUAjbi1OnkTA7xpTs=
+X-Authority-Analysis: v=2.4 cv=PuoG/AM3 c=1 sm=1 tr=0 ts=6b28e1fd cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=VuIZg8p9lIojdXLxNgoA:9
+ a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: iQ34LH_Rqlhm_QIy72x2qok9lrkD5vIO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfXx2Ulc5k6zY5M
+ SHYpaqiTW1nM42Ps+Om8hwc92pSxQdxoIUQZJCnwxF4MUnW5QL8rDolLSbFt5NQdpniTmirYnqk
+ I9xx/DcT/1SAxozP7ccStFnhVsd0Z5iLyCcEY2g5y+8WsbYsJK5gAylDwkCzhbO/sjEo5seG3CW
+ w0cE7kdwtRk7FCGTKRRDLIOea3Y7HIpo4dq1Jgtqk6TDPu9Pqdgf6WSkP56MzQ5CjVHC4nzB55l
+ 1Xgiub7mLZG6gqE8DHwtQKRF+jAx8ju31ttfJ8aaHy0E5UwYSYy4gFITnQuBK1ROjMjd7R21+Hf
+ VAEnHJ13kCrcP80KftwAbRkFD1BYXsYgqwfOn9v4wJdE6gJQVawWxV+tAdJOJP3dyzvZfiWXL7z
+ ypvWoXDljdXK0Oq4VLcuU1DowSW4VxbMLqHMP0j5ZUXacvnwZnhvDTvY1tGTEH/rJ6PzV4C6g2T
+ 1WXyPVbUjd7gc643QhA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 impostorscore=0 phishscore=0 spamscore=0
+ malwarescore=0 suspectscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210023
 
-On 12/20/26 14:26, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
-> 
-> The Amlogic SC2 (S905X4) USB2 PHY needs the PLL DCO clock select bit
-> set in R18, as on A1 and S4. Amlogic's SC2 device tree specifies
-> 0xac5f69e5 for R18, edge-drive trim 3 in R20 and 0x78000 in R13.
-> Use the G12A tuning path with the additional DCO bit rather than the
-> S4 edge-drive trim and disconnect threshold.
-> 
-> Keep the G12A R4 calibration setting (0x080f0f0f) used during USB
-> peripheral testing. The vendor DT lists 0x08000fff for pll-setting-5;
-> the two values are not identical.
-> 
-> Extend the S4 support added by Christian Stefan Kövér-Draxl.
-> 
-> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#704
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+On Wed, Dec 9, 2026 at 2:35=E2=80=AFPM Michael Auer <mick@yoxcu.de> wrote:
+>
+> ath10k does not report a WoW wakeup to the PM core, so the wakeup
+> source of the device never counts it, and user space cannot tell a
+> network wakeup from other resumes. Plasma's powerdevil, for example,
+> checks the wakeup_count of each wakeup source after resume. It keeps
+> the display off after a network wakeup and turns it on otherwise.
+>
+> Call pm_wakeup_event() when the firmware reports a wake reason other
+> than WOW_REASON_UNSPECIFIED, which it uses when the host resumed for
+> another reason. iwlwifi does the same since commit 06ae2ad413d2
+> ("iwlwifi: mvm: report wakeup for wowlan").
+>
+> Report it before completing wow.wakeup_completed. Once the resume path
+> continues, the system resume can finish and stop counting wakeup
+> events before the report.
+>
+> On a OnePlus 6 the wakeup source of the WLAN device now counts WoW
+> wakeups, and powerdevil keeps the display off for them.
+>
+> Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
+>
+> Signed-off-by: Michael Auer <mick@yoxcu.de>
+
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+
 > ---
->   drivers/phy/amlogic/phy-meson-g12a-usb2.c | 15 +++++++++++----
->   1 file changed, 11 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/phy/amlogic/phy-meson-g12a-usb2.c b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
-> index 5fe9d484d349..349859c2cbce 100644
-> --- a/drivers/phy/amlogic/phy-meson-g12a-usb2.c
-> +++ b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
-> @@ -151,6 +151,7 @@ enum meson_soc_id {
->   	MESON_SOC_G12A  = 0,
->   	MESON_SOC_A1,
->   	MESON_SOC_S4,
-> +	MESON_SOC_SC2,
->   };
->   
->   struct phy_meson_g12a_usb2_priv {
-> @@ -222,9 +223,11 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
->   	/*
->   	 * The S4 shares the A1's MPLL programming: its stock "pll-setting-3"
->   	 * (0xac5f69e5) is the G12A R18 value with MPLL_DCO_CLK_SEL (bit 13)
-> -	 * set, which is exactly what the A1 path adds here.
-> +	 * set, which is exactly what the A1 path adds here. The SC2 uses the
-> +	 * same value.
->   	 */
-> -	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4)
-> +	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
-> +	    priv->soc_id == MESON_SOC_SC2)
->   		value |= PHY_CTRL_R18_MPLL_DCO_CLK_SEL;
->   
->   	regmap_write(priv->regmap, PHY_CTRL_R18, value);
-> @@ -255,7 +258,7 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
->   		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 3);
->   	regmap_write(priv->regmap, PHY_CTRL_R20, value);
->   
-> -	if (priv->soc_id == MESON_SOC_G12A)
-> +	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_SC2)
->   		regmap_write(priv->regmap, PHY_CTRL_R4,
->   			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_7_0, 0xf) |
->   			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_15_8, 0xf) |
-> @@ -296,7 +299,7 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
->   		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 1);
->   	regmap_write(priv->regmap, PHY_CTRL_R3, value);
->   
-> -	if (priv->soc_id == MESON_SOC_G12A) {
-> +	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_SC2) {
->   		/* Analog Settings */
->   		regmap_write(priv->regmap, PHY_CTRL_R14, 0);
->   		regmap_write(priv->regmap, PHY_CTRL_R13,
-> @@ -391,6 +394,10 @@ static const struct of_device_id phy_meson_g12a_usb2_of_match[] = {
->   		.compatible = "amlogic,s4-usb2-phy",
->   		.data = (void *)MESON_SOC_S4,
->   	},
-> +	{
-> +		.compatible = "amlogic,sc2-usb2-phy",
-> +		.data = (void *)MESON_SOC_SC2,
-> +	},
->   	{ /* Sentinel */ }
->   };
->   MODULE_DEVICE_TABLE(of, phy_meson_g12a_usb2_of_match);
-> 
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Thanks,
-Neil
+> v3: unchanged
+> v2: report the wakeup before complete(), also on the parse error path
+>
+>  drivers/net/wireless/ath/ath10k/wmi.c | 13 ++++++++++---
+>  1 file changed, 10 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless=
+/ath/ath10k/wmi.c
+> index eca6bb189577..e12fdd5aabc8 100644
+> --- a/drivers/net/wireless/ath/ath10k/wmi.c
+> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
+> @@ -4665,16 +4665,23 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath1=
+0k *ar, struct sk_buff *skb)
+>         struct wmi_wow_ev_arg ev =3D {};
+>         int ret;
+>
+> -       complete(&ar->wow.wakeup_completed);
+> -
+>         ret =3D ath10k_wmi_pull_wow_event(ar, skb, &ev);
+>         if (ret) {
+>                 ath10k_warn(ar, "failed to parse wow wakeup event: %d\n",=
+ ret);
+> -               return;
+> +               goto out;
+>         }
+>
+>         ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
+>                    ev.wake_reason, wow_reason(ev.wake_reason));
+> +
+> +       /* UNSPECIFIED: the host resumed for another reason. Report befor=
+e
+> +        * the completion, so the system resume cannot finish first.
+> +        */
+> +       if (ev.wake_reason !=3D WOW_REASON_UNSPECIFIED)
+> +               pm_wakeup_event(ar->dev, 0);
+> +
+> +out:
+> +       complete(&ar->wow.wakeup_completed);
+>  }
+>
+>  void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff=
+ *skb)
+> --
+> 2.43.0
+>
