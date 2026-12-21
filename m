@@ -1,175 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797831090;
-	b=FFW1LphZN7JH9frmkSDRclCw981AHW41B2F9FOoFpbkOHBx3DlObb3bGOVl7KL4Fwj3D
-	 mytN+mKGuw9SetLG+g1tnYDiR1ykWcPnxv5SCSOx9AEpsCjjlnQDnyJDeQhYFs7qxIfUI
-	 xLp0OQu/UJ3pK1KNWBlMPDrIbovvcGGzxaMxbGM+cHWOW2kLQ7Ld0KwhioaQ05GI0gHrL
-	 AFXTfOLiHhgiPLkdZmGzWDKaPK3drVzpVTNlURGxacY0XFvtx93ZYoksxAEBm8ZUjMyOl
-	 dPdJp0JLzk2FmtpjoGYSUrb+/eBD37yyq07VXjjlxPNJGgOR4pOiB9tserzqM1ra8Dg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831090;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=UJ1IOOCKpIkIbho8EjKKuxymxF28j827C7gsOgDSjm4=;
-	b=ojruzu/O7OkoHmsOR+dcnrh31Hz0BQ1PMqcQEDm688riO+5QoRZG6FgyhReWrCFBU3IX
-	 P4Lu4w+VpMYvF4l5doxcIi4vHnR6HqvYMM4VAaAu9uJ2AIlzeBL3R/AwXr9p55lWhp/P/
-	 X+QvM9lzWoRzT8RAff7zZaNZpIMP5lE0gBQZ21GTJN9/2QxC6A59OaCre/WIVj33f996m
-	 IrnrcrJY5K6yxOh65k0NISf5mVT7pdlfKvqgfnXBnbNcU/3q0ajTtjmeJQp/rlire3Kes
-	 mTY89YLA+f2QEcpCE9Q3g3IkmLTVzPHTenZEPM79W8vrMg2ZsL+T/SuY7rypGE07AHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="POXpY/VX";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA00606A31A;
-	Mon, 21 Dec 2026 05:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA00606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797831122;
+	b=j+GMFXEDnkPsWzxWtYm6b63T9iusX5eIKX1qfCiKAu1QyYI/O982kCD8qqU5N3Hy69T/
+	 vcx4l21/eaAVolaHuG6cVFQvlJknvD2s3nRxhg0/c82NbDy2Hg+djIISCVQsxP09jL6FX
+	 FIR/gk/T+6uScV9Zbac7e9DTf+QEvVZnFr1Fq1zR/GupZ/xuTYmaCoBKdjay2mNpUckOx
+	 bH+lXlCnVvwweMplkz0SZMGEiRatkHp294dIKk1Lap2UDGy3/Wyl7Z3MApZV/SxxfXRiP
+	 rWSt9qbQHydaROwT2yhZMH7ETyQmo5oWMcorVb8Yp+d/tPI7XmwyLBYqB+uba2nf2ew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831122;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kKwrHtSuUMKrmtvWQjHOdyXNrFNrcutkmKLDHVhW5vg=;
+	b=JFVXbOZoQmvqd6UsZ91SmgQ7LasK1+i0XG7+nx4/PlpZ9YCAg+uEn9vRmXvchlAMBSLg
+	 B2NPmMspIT7V3rF1yBaYxtZg8zqJMf4ev5rm+GL0KtQyPN/T+xInfa9gXSiciOvn70H5L
+	 OC7UPX8SF3XM1xv5JvWcrSDysNh+h9Ut6rtX3LG/Ph/xd5hvbgVx7ZuNtQ5PnbbnC5w60
+	 K4yJQwiPludQx87GcQ9sjF7zMy8nDTS5kuF2ppdVzADleVLivV052trEyH27xmEXrPqB9
+	 wIUTq126lt96DBIW0ADmU3srY+tt0niXwCU7L8D+LfnSLhg3Mgrq3LryOy9cQ4YWrzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=L5b4YtR4;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B97CD606A333;
+	Mon, 21 Dec 2026 05:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97CD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=POXpY/VX
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=L5b4YtR4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797831090; x=1829367090;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=UJ1IOOCKpIkIbho8EjKKuxymxF28j827C7gsOgDSjm4=;
-  b=POXpY/VXVkxp+DaKnqQrhPPFOhpFzxnVLoQU/wzvrAYJLKlvYuI5LSNV
-   bDgJgZjvWZHI+pPpfQc7LxDkQpicc120fmzPE5yPxWBTX6tDVGAX1DXlB
-   dkCU90oKunU1H2XAyWdXXr3udIkfPr4INglILda2WCcUobqUWKMKRT+Ku
-   lha2kEcEaakDl/AM/sPT5RkBzGTa5caPlp/RX13lwlTwq8H7Yuq2SPw0L
-   WRSb3NZTkhLHikG9SOCP4XyiSTtOm9y+NrTbMysZpJ/ploxBJ4x+Au+jt
-   JhN5fZKj23uU9PmFJLQERAYyiYnmrRTNQPtnswvDGyD6yX7i9l0hbB4CB
-   g==;
-X-CSE-ConnectionGUID: /2dkMecxTZKb+7Ono4rECQ==
-X-CSE-MsgGUID: lxmue79BROmrg6D4Uk2pgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6770866"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6770866"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:31:29 -0800
-X-CSE-ConnectionGUID: PqG5mSw2QhWvteTDTXAt2A==
-X-CSE-MsgGUID: trhY/3gGTrOVYjjfPK/arA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18519233"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:31:29 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 21:31:28 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 20 Dec 2026 21:31:28 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.63) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 21:31:27 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HyB3PUh+ro4YoWMaPobwQcMoa9k+JXM4cNEZhqQwZhqWBi3AgM5y/jYnLD5zDBLQrCxEmIjW2kuaS/5UBPvRY0LrMeVRu9dh07CBWWPmTgwxpI4E2PMMt/XUQyIPy/CqLZkmM238MYyxkFk57dV7aNKmqU57P9H7TeiwriBbJVq/qJAEsVDmdOyq+ii/hEk/SQD8j9F2Q+4Oha6pOwgNY9Ce85EQyjGx6pzUibvE1OgBoJ5iaa85eEAtKtEs2+LV/B3axCRjX3u7FFDzxnlBfSR9vWN6gURFlPGXZ6wBcC2UswQGVlUKTZ5j/ovnb46DkSyWuuczG4pHBxvN6Dgchw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UJ1IOOCKpIkIbho8EjKKuxymxF28j827C7gsOgDSjm4=;
- b=JR23cbJ/jLCZXV3KIAJjlLJE05C17UiDcUmDWd/39bBYd440APvQVQAeXG8eJjcWuX10iqub3d5jImMOyLpox3QQcH0wLQJacsXpfO/bUYF2jYfplrUIxtNfdITXYDumbU+bX3s9m/93nhYxWkQVW9799BzYc82ECDFF+lZkm7rmPE44NO6mOxJC4OWQkzJDcBwIGgA6mQoL5CWa4sn6EEaQREk0+L4zbH9DDyXT9MYzG10D4jtwc93T+Zb1eGl56yyun09DCPk3uNY42n939VWB5FXZBQVKASwuP7AwKKDSMIWMJ3FkY5axVLHce6mmSo0EfazDpZbqeAkLSo67DQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
- by MW4PR11MB7008.namprd11.prod.outlook.com (2603:10b6:303:227::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 05:31:22 +0000
-Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
- ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
- ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Mon, 21 Dec 2026
- 05:31:22 +0000
-From: "Xu, Even" <even.xu@intel.com>
-To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
-Subject: RE: [PATCH v13 5/6] HID: intel-thc-hid: intel-ipts: Handle system
- sleep
-Thread-Topic: [PATCH v13 5/6] HID: intel-thc-hid: intel-ipts: Handle system
- sleep
-Thread-Index: AQHdj6wbwIGMKCFQ8k296OVuNzxuyLdm+ZGg
-Date: Mon, 21 Dec 2026 05:31:22 +0000
-Message-ID: <SJ0PR11MB770463EAB57C08C49898DDF7F4592@SJ0PR11MB7704.namprd11.prod.outlook.com>
-References: <20261219112741.11-1-emfox@debian.org>
- <20261219112741.11-6-emfox@debian.org>
-In-Reply-To: <20261219112741.11-6-emfox@debian.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|MW4PR11MB7008:EE_
-x-ms-office365-filtering-correlation-id: 4363f7b6-53e3-4726-bb9f-08df5f23a631
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|56012099006|11063799006|4143699003|6133799003|261009223027099003|38070700021|18002099003|22082099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|10067099003;
-x-microsoft-antispam-message-info: CZ+AbG3dr2YMxZtUR3Y34YHqeH2ILWq0tqRoXF1qBwrCUqH+oSnLBGAax1g3xh4GMeCHOLKcJHPyf5NreLnKcYN2OH4lsujoajwcO2DPpF5p3XGn2+69EI+ROEdtWITBVpk68gSxBlOtSFIBH9dl/BrwtB7kiDOkS/c2acSEpkL/P7DxLNFGSUWPDeG+26DCDzOeUVx7xZcUHoh1w/PK6eWHrk9lObe8NkihqmRI3ahHgLgbiuEM+2Te9Ww60LKsGKb5kzBXMvJVP/U6IlanMZOmvWrZ/beBqa8KXXanvcjyylwXvHMnHtxjoAqYRscPjeum+ftnBtj0Tv8FG1wCOk8q0deqgqibruKSMhaRJR8QsnxfAAbupatA8JjYk7Dmlgw3bmWyNeHpr8N9WBsD5+gayYzp8Q0AESHDBlbiA+WAZv29UyIO+7qlHhturoOtEMS9QlRWEUHX9R6x5v6KPGgBag/5XRjq2SRKRzHxGL0/V0ixzsOLZ7Qyw/OOnbcJTgWnOI179Se72wNNTjaYRF2DArzkh8szwMrwvpOI0gFLFn4XD9J4mi5tA/HcFmJITe7NXKjf/4Bha5yOJUG6eG6alhl53cdqBSS2nynBjgn5a2HRMXqKyPePCKlZiofjFHfk0QM+HJfzGN/gixE7wH/zru2NlJhiT8Oe+/zG9R1/ar1izPlebCgKj+HzyFJqpMlhGcAuToG9Sg62GzOYukHNjx7y+LJnqtuGK7AXn3E=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(6133799003)(261009223027099003)(38070700021)(18002099003)(22082099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?Od64jZIy8FPBhC5gliE4c/ScJjStPptWMddiNE7q2I/w7XeN9SJpCZq5YLts?=
- =?us-ascii?Q?wiw8ZMaprpPQv30fXqHQQG9aKb7jeiTcInfP8mn1o0AkKppDcn+hP1rKkUar?=
- =?us-ascii?Q?Vim1YuXF2jG4k9jspOwXb2x4O2OPjVrsJjDPVltHmqo1Eo23WtO70SwuUvRU?=
- =?us-ascii?Q?Ont0LiXs9H20IrsutC28sWxy+RSWuKq0wHgMekvHYb790cJFs1mrb3ilU6fZ?=
- =?us-ascii?Q?wq7CiiI5SgUeKjjRKKKdTOrkQm1+ZisH1BMPOqL+XMDZmol51+Eanr7K3TYo?=
- =?us-ascii?Q?3VCNM8bB9mEGGrEY+hyULZ9S/lFBtBESS6HSmGULYlfKPv+3uddg0pRUeIa1?=
- =?us-ascii?Q?fd/sVLUMQKybhKjJzldO3b3nfviOAkbweTTkAZV3XimDxDrbBrYY4Hj6h2dw?=
- =?us-ascii?Q?hKphpValmluYucFCDWcWjK7O7NGhyHxDhNRXnmcOWRmiVeiQx/HrvBI1tmJt?=
- =?us-ascii?Q?2QcSB4Q2UF53vwgEFN2QyEx6EZeG3TuxYM1awtpeoBOz0lz1QGkHqAWxMCy7?=
- =?us-ascii?Q?s0U4s+3zRPFomsonFHs5/w6x+dTlo2PBpfs3QBqAajPc3RN5dFR4O3dIci/s?=
- =?us-ascii?Q?SBBkgnckjdoxStbLDq3pZrhXy3hIdvGMilNcMxsI/xSuuZECPQip82NgcGMG?=
- =?us-ascii?Q?JUo5YjvceXYXi++88qKv/qF/u8CTl9yRbucdrRR0C3TQjn7TVXf5nAFx9w1s?=
- =?us-ascii?Q?0pkoZw84zC9Gmja7s+lS9FB2HCLnmTeQFObB6tZ5L9Gdpa/SjDxn+/uxvYG2?=
- =?us-ascii?Q?AwM39/0NoG3eGazFyH6mwBHyfJZBrWey+vSiQYCnjUX+6akMTNzZuufqhfcV?=
- =?us-ascii?Q?KmaLWubSHZUEgC74VUYRFTOwNQXkXC3uV9AiHp2HQuKx8SQ08e3k3jyyZb57?=
- =?us-ascii?Q?t/5LF59QAFb0dsYmnV8ZSasJwc2IjgaSs84tEP/XalbZbO+wV8GfwmbWN9rM?=
- =?us-ascii?Q?Ksvri0xDoSHcvt9GY2kwqH7rFQpkQ6EF6Gbnyt8aDnGN+Buq6mqmPjuvurSw?=
- =?us-ascii?Q?kQb/di97PVcI07EXCesQtBTpBLDf3/R0LPTS+hcU+a2D54L0TXOo8DH24TRj?=
- =?us-ascii?Q?QM1xxhKS6EgjBHTLia0O4Z+K0hvXoLnww3yHP8PdEIdR21VPk+zgF3Qs08a8?=
- =?us-ascii?Q?Q0r3kHjr7p2TkAqMoXZ1DA/LdFEhaTfKWhme1mPD2zUd/m4NK2pUEeFbvbd2?=
- =?us-ascii?Q?lPp2KKsRUMBL9nB6euAPzc86jHEFSGgOG/FeWI3nQNeiyp9/PxjQGtdzt2pM?=
- =?us-ascii?Q?gEfF4LCqntUR+PFmU3vRcioxXOv9gzETK1Zk/ihJa6xSPENC4P4dRYB1G2Pa?=
- =?us-ascii?Q?vdXRQMm3ZEXwABHgtvYUcoZ4kYKPohJy8Wbeo47km0vL1s8TWCA+hr0E80UQ?=
- =?us-ascii?Q?njnAe6jBWLsOCXq1ciqILXE1N5j7V3uLBR53RGJ/OY9Ui1AoJ8hqgZIiHK9t?=
- =?us-ascii?Q?RAX+WeZdh+lr1SWFLDedZn9zk8Mx2hMhE04E7GDU+Pdzcn/xiFfHr3OjIkJT?=
- =?us-ascii?Q?3HnP61ILpAJ/Pm3aBIOI7m80hWKonB23Wez1SEMlDS0ZoFdE0maFbQAShRvD?=
- =?us-ascii?Q?+irAwNfPBmaqzjIk5DDvbTqbWvS6hJNo/5Jy8m5o0CXYw5AWWCaubNXzDB45?=
- =?us-ascii?Q?OPIkWkuV872O1Zk8tWBt5mGEEHChwLHJFYJ/vtZxsas5y/L3Mn7fbS7+sk6X?=
- =?us-ascii?Q?UNQvGbOxrxDz8NfEh/xIq96Q+mjsJwFC+yKW+qgxwnN0Y2QE?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=kKwrHtSuUMKrmtvWQjHOdyXNrFNrcutkmKLDHVhW5vg=;
+	b=L5b4YtR4JtVvKWaWBkSKhBhxpGS0sWP6PHQ3ljwXSCW1ws2A9sXXWtEM161uJh
+	T9l3UWBQAn0PImBrn1dg+5oSbkkD0TLvFWVVJ3nxz0W84yDUGB7tc9cWvB2PSOY4
+	cZCIOxRvgVwu9Hg1+LG8klzHtSfWErAozt1tCS8VkX2ZY=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgD36CDNuShrKfi9AA--.62662S2;
+	Mon, 21 Dec 2026 13:31:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wAXHl7NuShrPNoaAQ--.38346S2;
+	Mon, 21 Dec 2026 13:31:57 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: mac80211: avoid cancelling restart_work synchronously
+ under rtnl_lock
+Date: Mon, 21 Dec 2026 13:31:57 +0800
+Message-ID: <179783111737.187511.9947793249592806905@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -179,105 +61,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: VpuTpPMBMEG/1ln3jCbCQ0YeNcRmy5p8v95FsS43ybUG7ph+N1FhmryceF7u/irkwIECTkN0o//P0vbMNjGxjrDPo2ZrCLC9wTy3xeJb34dNc/C7SJAx9hbBBCbwjorUe5yEetbzit8UDdHSOLY88IraqMNDXp6yPJVvqEXza5vgfsA2w1Mczvvt5goNsDQFnwWtjtz5CQlN/Zr3KR/RCM8MTnDeKSsLCMqEWZ1VG9Sdf7BjmeVAXNsanP4RLy3QUmCtdznWBNiY/KrtM6lt1e00rBIw8tsX8spAJT9C4ihSekFajhDgXKjNoNHmj7kw2n26/eDNR0etdNuLrge8AQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4363f7b6-53e3-4726-bb9f-08df5f23a631
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 05:31:22.6056
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: bRT2DB6XC3VSa8nZZeofhwOlgzEkFSEOTNS+2/vpOknAe5nKJBjicmjO6taQMcjzz51YPBLx2IgFBaxdrwcVwQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB7008
-X-OriginatorOrg: intel.com
+X-CM-TRANSID:Bg4BCgD36CDNuShrKfi9AA--.62662S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxAr13Zw15JFWUWr4kuw45ZFb_yoW5Cr1fpr
+	nIqrW5KF4UJa4rZws3Ww18WFy8C3y5Kw45CrW8AFsxAFnxZF93Aw12kF9IqF98JFs7XryS
+	vFZ8tFy5Cr4qkFDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
+	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
+	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4AY6r
+	1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
+	Y7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
+	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI
+	42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42
+	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280
+	aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OUbqgABsr
 
+debugfs reset_write() acquires rtnl_lock() and wiphy_lock() and calls
+__ieee80211_suspend() followed by __ieee80211_resume() ->
+ieee80211_reconfig().  When local->in_reconfig is set,
+ieee80211_reconfig() calls cancel_work_sync(&local->restart_work),
+assuming system_freezable_wq is frozen as in system suspend.  However,
+debugfs reset runs without freezing workqueues, so if
+ieee80211_restart_work() is active and waiting on rtnl_lock(),
+cancel_work_sync() deadlocks on rtnl_lock (and wiphy->mtx).
 
+Use cancel_work() in ieee80211_reconfig() and have
+ieee80211_restart_work() bail out if local->in_reconfig has already been
+cleared after acquiring rtnl_lock() and wiphy_lock().
 
-> -----Original Message-----
-> From: Emfox Zhou <emfox@debian.org>
-> Sent: Saturday, December 19, 2026 7:28 PM
-> To: Xu, Even <even.xu@intel.com>; Sun, Xinpeng <xinpeng.sun@intel.com>; J=
-iri
-> Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
-> Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org; linux-
-> doc@vger.kernel.org
-> Subject: [PATCH v13 5/6] HID: intel-thc-hid: intel-ipts: Handle system sl=
-eep
->=20
-> Take the port down before system sleep and bring it back up after resume,=
- with
-> the HID device still registered: the hidraw node survives, so a daemon ke=
-eps its
-> file descriptor. resume_noirq masks the interrupt early.
->=20
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
->  .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   | 48 +++++++++++++++++++
->  1 file changed, 48 insertions(+)
->=20
-> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hi=
-d/intel-thc-
-> hid/intel-ipts/pci-ipts.c
-> index 8bcec19acf..eb4c332177 100644
-> --- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-> +++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-> @@ -494,6 +494,53 @@ static void thc_ipts_remove(struct pci_dev *pci)
->  	pci_clear_master(pci);
->  }
->=20
-> +static int thc_ipts_suspend(struct device *dev) {
-> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
-> +
-> +	thc_ipts_stop(idev);
-> +
-> +	return 0;
-> +}
-> +
-> +static int thc_ipts_resume(struct device *dev) {
-> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	thc_interrupt_enable(idev->thc, false);
-> +
-> +	ret =3D thc_ipts_start(idev);
-> +	if (ret)
-> +		thc_ipts_stop(idev);
-> +
-> +	return ret;
-> +}
-> +
-> +/*
-> + * Mask as soon as configuration space is back: the line may already be
-> + * asserted.
-> + */
-> +static int thc_ipts_resume_noirq(struct device *dev) {
-> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
-> +
-> +	thc_interrupt_enable(idev->thc, false);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct dev_pm_ops thc_ipts_pm_ops =3D {
-> +	.suspend	=3D thc_ipts_suspend,
-> +	.resume		=3D thc_ipts_resume,
-> +	.freeze		=3D thc_ipts_suspend,
-> +	.thaw		=3D thc_ipts_resume,
-> +	.poweroff	=3D thc_ipts_suspend,
-> +	.restore	=3D thc_ipts_resume,
-> +	.resume_noirq	=3D thc_ipts_resume_noirq,
-> +	.restore_noirq	=3D thc_ipts_resume_noirq,
-> +};
-> +
->  static void thc_ipts_shutdown(struct pci_dev *pci)  {
->  	struct thc_ipts *idev =3D pci_get_drvdata(pci); @@ -508,6 +555,7 @@
-> static struct pci_driver thc_ipts_driver =3D {
->  	.probe		=3D thc_ipts_probe,
->  	.remove		=3D thc_ipts_remove,
->  	.shutdown	=3D thc_ipts_shutdown,
-> +	.driver.pm	=3D pm_sleep_ptr(&thc_ipts_pm_ops),
->  	/* Bring-up waits for the controller, up to a few seconds. */
->  	.driver.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,  };
+Fixes: 43d6df007c0c ("mac80211: use freezable workqueue for restart work")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-Reviewed-by: Even Xu <even.xu@intel.com>
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ net/mac80211/main.c |  5 +++++
+ net/mac80211/util.c | 10 +++++++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index 76e85754deff..7da05af6bfb2 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -483,6 +483,11 @@ static void ieee80211_restart_work(struct work_struct *work)
+ 	rtnl_lock();
+ 	/* we might do interface manipulations, so need both */
+ 	wiphy_lock(local->hw.wiphy);
++	if (!local->in_reconfig) {
++		wiphy_unlock(local->hw.wiphy);
++		rtnl_unlock();
++		return;
++	}
+ 	wiphy_work_flush(local->hw.wiphy, NULL);
+ 
+ 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 44feb80274c6..08f437cf0718 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1959,11 +1959,15 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	 * In case of hw_restart during suspend (without wowlan),
+ 	 * cancel restart work, as we are reconfiguring the device
+ 	 * anyway.
+-	 * Note that restart_work is scheduled on a frozen workqueue,
+-	 * so we can't deadlock in this case.
++	 * Use cancel_work() rather than cancel_work_sync(): during
++	 * real suspend restart_work is on a frozen workqueue, while
++	 * debugfs reset calls this under rtnl_lock()/wiphy_lock()
++	 * without freezing workqueues and would deadlock waiting on an
++	 * active restart_work.  Any in-flight restart_work will see
++	 * local->in_reconfig cleared once we release the locks.
+ 	 */
+ 	if (suspended && local->in_reconfig && !reconfig_due_to_wowlan)
+-		cancel_work_sync(&local->restart_work);
++		cancel_work(&local->restart_work);
+ 
+ 	local->started = false;
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
