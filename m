@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863053;
-	b=cXmU5i1O+8ZIpISGSb6jg9zTADfd7lB5jwZ8PZwO34U+DTrNBHyLSzaGDGkgLFn/Mb6I
-	 5DdndbiWrR0iyBhFNmjxCViD9pbxbL7tjOlLc0de0h3QHCvgH4pHVWrogtQRyFvGRTw37
-	 zjXylyRUynO9BJ6eiSHtcE80arOrwjHY6XERF5zcl38ko4vIju5g0D0VWi6DGdF9FmdTN
-	 DaNMnmiGrzTuxzPH4PgTtk2XUDw3F+9qnYjBFLRwFVpqpE1ilypbZsmFxEVxSDsZFQztd
-	 FfwqnZdR5wZu3UA8mI8enJBRC/n3+i+7lH6VFhr0SaKKNOF6J0KHfVeNqvyz5cz4GCw==
+	t=1797863054;
+	b=1ggINy/5q6QJNo05mgsUNjaX4w9mtF8OgsiTlstFNsImhn0LEkYHeLiO4WCYpKkysFpV
+	 t3kBddUO6hb5KNYLj9msOcx+1Zpa7+YiU2ZMF9sJD/nFCAXQ0fpsqTQ4BUgkxIMNk0tQ1
+	 sazwiV0DmLEYBWcX8Yet6KuZHmvfwcpOWvdudZN8RUAKXJUnenL527yAexR7UCKCZgkBU
+	 Dkygr3ByNOxRZIJ7NBVFEc7IO3AgZTqG8LymxKvdfLOBxYMpWyatRGAzYEgVfkR5CunHM
+	 pESQoaHxPeurZnWlxtWOqfuC2Jkx5pyw/ZlPpTnQoHoEWSRwF6UFXuq6r3fAoyj+KcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863053;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info;
-	bh=Mcx3MWCrCzItBo2ypFVDT37UmR/McWC4GBiSQMEqYcs=;
-	b=Z600dTsMPU2SnMSfsOh8oza3Whz6//MYdSp8OmZ9D78RXTaAHWCVQM2b1zjb+l3+0Hw8
-	 RFR7EKl/vvxUkUbSDk45o9eXGCxbFfHUZFa8HUSeXd7JQjRpwbz0+fnl/nGkLhggMDlkX
-	 LV3jGroKtjExfYVOeBN5+RTkO/g6GWcVFm6Alstb85R1GDyK7A2RfbVIH7TDs95QXb3sk
-	 fUqExBuEyXDrOHzTbCN4/j7MG4mIChZVuBcCmgGmsMMcTTwxu2AwW7R0ny+Z7MmzNHM3G
-	 p2p8NpWXxVE0D8RZ5raolasx3/V5ng94uekWFwKUKGkbx+G58XzrSkp+ztpeAwKs8Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863054;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID;
+	bh=gNAUI9pjFv/lQbzKcVZBsuqS074CJ3comGwHg5sCKfc=;
+	b=JaJD816F3xinu/Mxooh1I0/I+OJZcKsRWMHuPFHzZj0rU12pKOLKSNVXChpDi5gi0h3H
+	 QebNriMNv5XAN2Y97tt3GmT9gDGztK1V5XXiTXu9ebXMvd7gkN3Xz+dbjgVYtc9O3PZpi
+	 x7r3XP6G4Tz5r0GjHFttag18D2PomPScjxag+hUPysDNAQjS4KzlKUP11T77U553o4gWl
+	 JMYA4SZ9/N24PKgimBPJYxTsImWUJ0l/kBVXLyXXQJWevjVV4epLXP51LBTiifgCEmH5n
+	 4uO4ueNMf0H6Y18XFzfQE8c+qRm+5Oj7dL+IuRjN2z3jKP3Ykm1Eoa78mQwWJtzBt9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=nK3sjA0j;
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=YGjphHdc;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AC4606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE358606A685
 	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03AC4606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE358606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=nK3sjA0j
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BLCxrpR3974869;
-	Mon, 21 Dec 2026 14:23:51 GMT
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=YGjphHdc
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BLEHcPP081411;
+	Mon, 21 Dec 2026 14:23:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=M
-	cx3MWCrCzItBo2ypFVDT37UmR/McWC4GBiSQMEqYcs=; b=nK3sjA0jOusEWmmhF
-	WMo+Qqs0b1HFlTD8/ANLaoRw3Vn6I0plXlHBopFHUjHBnv6WheloRECN9HmQzHJ8
-	wWIHcibF/q9ayjFHVS61CcC0zidP2j7KPciTYEHz6EkJ6pUgvSR/D3E/GeX8zrEE
-	e4ai5r4GTJHWo0aTwTX+JdYdLDfc5oqDiOS4BcpfuAHohojNsRebxzuWa8BH9Ld6
-	IEzTD3BhWtRyQzjdTI/pBA+tNu4VlwOWtJrIUjXKacYae0Q+7WMULcKaMksxvytZ
-	lpRg4uNQO8GFrXJ+VGIu5alELTsRR+hgDnC+UJ0NBvo7+zCz8sj49oPVOqFH/fyK
-	jReLA==
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=gNAUI9pjFv/lQbzKcVZBsuq
+	S074CJ3comGwHg5sCKfc=; b=YGjphHdcSskkQcRMyn0whoxLJaJ/ny8XhJttWnk
+	BGhEzfaLMlNLPjOEEhAuAF1q/Nxc+AQU83aai+gyfivyag62H6jZO0CxpwMu3/sf
+	rzM42QKyKQ5ol40k7CdSWNJJDUFTMR+tK5o34TBJUm3MU+hV0II4UoILolbLUDON
+	l1C6Wszox7abA5aD7TcL4fMpkNv4HuciSV7Ok0UQ+tWkfxajY4BRBpKsR3C4xg8A
+	3USqtsu3YqzojZ9p4L27LRejCPJxOg7dKJI7qrlYm8o29c+ePNDwKZajhJsAe1kv
+	2HiGJeye82HQfzPR3zbIaDcsZJlEwfjSGhZgEJzqwbIJ+Rw==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2whc6p-1
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jnjw11ht9-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Mon, 21 Dec 2026 14:23:51 +0000 (GMT)
+	Mon, 21 Dec 2026 14:23:46 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
- 2026 14:23:49 +0000
+ 2026 14:23:44 +0000
 From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Mon, 21 Dec 2026 16:23:31 +0200
-Subject: [PATCH v11 3/4] drm/imagination: Improve some logging in error
- paths
+Subject: [PATCH v11 0/4] drm/imagination: Clean up MIPS firmware interfaces
+Date: Mon, 21 Dec 2026 16:23:28 +0200
+Message-ID: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,9 +71,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261221-b4-simplify-mips-pte-defs-v11-3-09670c55065e@imgtec.com>
-References: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
-In-Reply-To: <20261221-b4-simplify-mips-pte-defs-v11-0-09670c55065e@imgtec.com>
+X-B4-Tracking: v=1; b=H4sIAGA2KWsC/43RS07DMBAG4KtUWWPkmfjJinsgFn5MWiPSRnGIq
+ KreHacsGhFkdWl7/M3496XJNCbKzcvu0ow0p5xOx7IAeNo14eCOe2Iplo0GOSrgIJgXLKd++Ez
+ dmfVpyGyYiEXqMiP0BJ2CNoJoyv1hpC593/C39991/vIfFKYFXCoOKU+n8XzrPsNS90ifGRgvx
+ y5q75UhxNfU7ycKz+HUN0ujGVcUYo3CQhGh4Bh464TfUO2aUjWqLZQ0mhsdjUMjNpRYU7ZGiUJ
+ ZJRUXQFzw7VTyThWrRslCRelDp6OVDtyGUmuqOpUqlJIgWx+s0xA2lL5TCNWs9PKDitsgFFL8J
+ yuzpkyNMgsVy9OM4k52sKHsikKoUbZQIIUkKyLXepsV8Ict4AXTXQQJqJX4k9b1ev0BXn+9/ns
+ DAAA=
+X-Change-ID: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
 To: Alessio Belle <alessio.belle@imgtec.com>,
         Luigi Santivetti
 	<luigi.santivetti@imgtec.com>,
@@ -96,99 +99,129 @@ CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
         "Matt
  Coster" <opensource@mtcoster.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797863024; l=2641;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797863024; l=4387;
  i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=2Auesd3vP7DfiluHbKUjiMnx6c4mXTzjicMutDVchtk=;
- b=Jvf37frVQVjU/wukZhYL0S62uP0oo3sQwh7+6mjBWPz3CYYgALlTiQnU7r+7KBjLSUG3adJCf
- 3reKnvs4zSKBloPWqL9TCz5dw0hifLx1c5RiEXzjc8f5KFck2pbrfIm
+ bh=jLr3InuF2vPBBg4WD3UYM20r87BeReecSLQGR8z1x9s=;
+ b=Hz6CNYLJu91Xrc3teGe8C7gpM9jPU4G3sq0KiVJSBP2wq6EXHrcfPUqFJoXBNUEf0mJoSpKgS
+ edQHKXuUF+tCc1ul0W73zWH9twA2yhq7J4tfIyJ94pF7hzBM7yKvzW2
 X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
  pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-ORIG-GUID: v2jqJYnUk9dQuj3D61JF2UDiBY83qN-o
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b293677 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX6WnjIEZPtKud
+ ZlGHn1+g2AOZIFinrKTNGaODKmzK+th9f/6mgd69VipVx5NhXwQq4b2615BEbWN9FLzG+nMswjZ
+ XXYHSC/yfIWg16ic8B7Mg91yDf1Bh+NaQFQkV1vljbMDVAB6LRp8UtlPccxLYFjZuXQ4KFRv00a
+ c4VghgWET3hMyHHnK+VqxWEuZmxLL3o8HyAM3UY1yQsdh2vQnHLO+Rje09+hehQGoZLQR5WaIMm
+ 22Rx9CjkqqS0lUDaWMNPjDRHRsM5Mxsp86L6WSrhhjJ/SnvQoY+1lEjsf3Ngc5x/WgyeRb7Iybu
+ jbfEzMzQSqcL2sllQGQLUDq7z2B2n0KjJcRDLamxj9ktKSXu3mB7Bbm73eOJpXILpGxPm4IcrL5
+ d8A46/7qCRd3yQ5oZTR5u7/KVcROBEYyHKz0Grw9n4fPm+AwIBCkdjgaCwRYlr2WUl5tcGo8Q1P
+ utGEd8xcGbvwKdbYi7Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX+qyvJ9y183rn
+ FPCAPXMUvwcIbe2oQYRGE716E2YOzoqzezYp+4nfsQJfDwsFFj+3HJ+m9v41wGSSRPVKY6CfqAb
+ rlE6Ej14u8vo/SKdhxo0NBMe6a5YpSE=
+X-Proofpoint-GUID: tHEKW7yElavYqxh2GJ-aYhRSMkF8XEdw
+X-Authority-Analysis: v=2.4 cv=Uuv2pOwB c=1 sm=1 tr=0 ts=6b293672 cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=CNbiELROydHnTOGMemMA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/Bwgr/80JSll
- KlKb4TAuBEX8zAdRaj8KeeAYeqWcZCU/sx7Gb1F81fJsXZvSNB9tNyz7MGsC0WqZwd+QOJXGvAM
- vKpwckSNmwDGHXQqBqd8MJgjfrBMclONTV3KdmzX2NO3CyYVWYafHHgVNfbZ2nAB97nZsPljbqj
- fWKn13DEp5qNorail0sMNTaOWhX8u+qn0fs3Xj9bIb/12Itp6KEuo897iJIxRVROgCaOwLjetEn
- N0Nn7Ld5fh2z9OMvbtRMMnHN+PXMBSvoRd7YbsfJFqb5kszdghznoQII88lcwRudzUVIT65Dd4/
- 6Rw0ja6BIfdXgubyrDrBp0z38s4KkZKn3qJWboWMufwDGQaRclq63cfgnlIbPARPO/N14Ulosdi
- Oetf5d0ieM9mLDKHGNYQEZuvUDQKLzXpm/V/bjQjVxW6Dhuh9tbrV9u4yCn3g6pyLXZTp8ybWus
- I6Snea5C21jK4KnojJA==
-X-Proofpoint-GUID: v2jqJYnUk9dQuj3D61JF2UDiBY83qN-o
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX8W5LWxo1GgqV
- 6LFw0M5AoltBQBrpJ2dti5D+0anSPxvuuux1udMzTH2Ga6pyEUTe1oNgV2YynzM/qAo3+uA+TFH
- EeVN11ua/bzMYKpEykqoNW34ik+klMM=
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=QyXUC8HyAAAA:8 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=_O3DOGVWAAAA:8 a=e5mUnYsNAAAA:8 a=Epjr2bh0dWxRFF0fu90A:9
+ a=QEXdDO2ut3YA:10 a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+ a=2TKV-7w1aU1AVAwN0oqT:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: tHEKW7yElavYqxh2GJ-aYhRSMkF8XEdw
 
-From: Matt Coster <matt.coster@imgtec.com>
+1. Limits access to the MIPS firmware interface, keeping its state
+   within the relevant implementation.
+2. Align MIPS firmware headers with the other processor headers and add
+   "_fw_" component to the headers filename.
+3. Improved logging in error paths.
+4. Simplify MIPS PTE definitions.
 
-Add error messages for attempts to map an already mapped firmware
-object, unmap an already unmapped firmware object, and provide too few
-DMA address slots for the firmware page table.
-
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
 Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Reviewed-by: Alessio Belle <alessio.belle@imgtec.com>
-Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- drivers/gpu/drm/imagination/pvr_fw.c      | 6 ++++--
- drivers/gpu/drm/imagination/pvr_vm_mips.c | 7 ++++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
+Changes in v11:
+- Intentionally remove #include <linux/bitfield.h> from from pvr_fw_mips.c
+- Link to v10: https://patch.msgid.link/20261221-b4-simplify-mips-pte-defs-v10-0-7fd15127641c@imgtec.com
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index d620141b5df0..5bed98881713 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -1143,8 +1143,9 @@ pvr_fw_object_fw_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj, u
- 	spin_lock(&fw_dev->fw_mm_lock);
- 
- 	if (drm_mm_node_allocated(&fw_obj->fw_mm_node)) {
--		err = -EINVAL;
--		goto err_unlock;
-+		spin_unlock(&fw_dev->fw_mm_lock);
-+		drm_err(from_pvr_device(pvr_dev), "FW object is already mapped!\n");
-+		return -EINVAL;
- 	}
- 
- 	if (!dev_addr) {
-@@ -1210,6 +1211,7 @@ pvr_fw_object_fw_unmap(struct pvr_fw_object *fw_obj)
- 
- 	if (!drm_mm_node_allocated(&fw_obj->fw_mm_node)) {
- 		spin_unlock(&fw_dev->fw_mm_lock);
-+		drm_err(from_pvr_device(pvr_dev), "FW object is already unmapped!\n");
- 		return -EINVAL;
- 	}
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.c b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-index 3a8a357b658b..f1d1d01f3ce4 100644
---- a/drivers/gpu/drm/imagination/pvr_vm_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-@@ -9,6 +9,7 @@
- #include "pvr_vm_mips.h"
- 
- #include <drm/drm_managed.h>
-+#include <drm/drm_print.h>
- #include <linux/dma-mapping.h>
- #include <linux/err.h>
- #include <linux/slab.h>
-@@ -279,8 +280,12 @@ pvr_vm_mips_get_pt_phys_addrs(struct pvr_device *pvr_dev, u64 *phys_addrs, u32 m
- 	static_assert(PVR_MIPS_PT_PAGE_COUNT * PAGE_SIZE >=
- 		      PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES * PVR_MIPSFW_PAGE_SIZE_4K);
- 
--	if (max_num_addrs < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES)
-+	if (max_num_addrs < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES) {
-+		drm_err(from_pvr_device(pvr_dev),
-+			"Minimum %d pages required for FW PT, but only %u DMA address slots were provided\n",
-+			PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES, max_num_addrs);
- 		return -EINVAL;
-+	}
- 
- 	for (u32 page_nr = 0; page_nr < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES; page_nr++) {
- 		/* Firmware expects 4k pages, but host page size might be different. */
+Changes in v10:
+- Add #include <linux/bitfield.h> to pvr_vm_mips.c
+- Fix the removal of #include <linux/bitfield.h> from from pvr_fw_mips.c
+- Link to v9: https://patch.msgid.link/20261221-b4-simplify-mips-pte-defs-v9-0-1545e94d077a@imgtec.com
 
--- 
-2.43.0
+Changes in v9:
+- Remove #include <linux/bitfield.h> from pvr_fw_mips.c (by mistake, will be fixed in v10)
+- Link to v8: https://patch.msgid.link/20261218-b4-simplify-mips-pte-defs-v8-0-bd5a1860a5f1@imgtec.com
+
+Changes in v8:
+- Update with fixes reported by Sashiko.
+- Link to v7: https://patch.msgid.link/20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com
+
+Changes in v7:
+- Update the pvr_vm_get_pt_phys_addrs() to use PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES.
+- Remove include guards around the include of pvr_rogue_mips_internal.h.
+- Added "Reviewed-by" tag.
+- Link to v6: https://patch.msgid.link/20261109-b4-simplify-mips-pte-defs-v6-0-65153bc9a71c@imgtec.com
+
+Changes in v6:
+- Included linux/types.h in pvr_vm_mips.h (issue reported by Sashiko). 
+- Link to v5: https://patch.msgid.link/20261102-b4-simplify-mips-pte-defs-v5-0-d5bcf7d95a1a@imgtec.com
+
+Changes in v5:
+- Update documentation for pvr_fw_device struct (pointed out by Sashiko).
+- Link to v4: https://patch.msgid.link/20261029-b4-simplify-mips-pte-defs-v4-0-9656041e040b@imgtec.com
+
+Changes in v4:
+- Update the commit messages to better describe the changes.
+- Link to v3: https://patch.msgid.link/20261026-b4-simplify-mips-pte-defs-v3-0-587087d8a284@imgtec.com
+
+Changes in v3:
+- Squash a commit that ads "_fw_" component to the MIPS firmware headers filename. 
+- Link to v2: https://patch.msgid.link/20261022-b4-simplify-mips-pte-defs-v2-0-ee2402c03a4b@imgtec.com
+
+Changes in v2:
+- propagate the commit update to PVR_MIPSFW_TLB_GET_PA().
+- removed the RISC-V group from the target group of this update.
+- Link to v1: https://patch.msgid.link/20261014-b4-simplify-mips-pte-defs-v1-0-b4ad7bb68e22@imgtec.com
+
+To: Alessio Belle <alessio.belle@imgtec.com>
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org
+Cc: imagination@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+
+---
+Alessio Belle (2):
+      drm/imagination: Limit access to the MIPS firmware interface
+      drm/imagination: Make the MIPS firmware headers arch-independent
+
+Matt Coster (2):
+      drm/imagination: Improve some logging in error paths
+      drm/imagination: Simplify MIPS PTE definitions
+
+ drivers/gpu/drm/imagination/pvr_fw.c               |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw.h               |  11 +-
+ drivers/gpu/drm/imagination/pvr_fw_mips.c          |  79 +++--
+ drivers/gpu/drm/imagination/pvr_fw_mips.h          |  49 ---
+ drivers/gpu/drm/imagination/pvr_fw_mips_internal.h | 305 +++++++++++++++++++
+ .../drm/imagination/pvr_fw_mips_internal_check.h   |  35 +++
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c         |   1 -
+ drivers/gpu/drm/imagination/pvr_rogue_mips.h       | 335 ---------------------
+ drivers/gpu/drm/imagination/pvr_rogue_mips_check.h |  35 ---
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          | 164 +++++++---
+ drivers/gpu/drm/imagination/pvr_vm_mips.h          |   4 +
+ 11 files changed, 519 insertions(+), 505 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
