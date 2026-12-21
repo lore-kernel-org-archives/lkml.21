@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881913;
-	b=cb+to4o9VJAKchUvjvOhO11eD7phoiLSandcV1fM5t/KJg4H7iYCHiv3gFDURYfJq55f
-	 Q3A+2kRu5OmScV8/w4/ANcsacFj8WXcI81ysmCEZjYrl0lxX0n0B3T6x2ZwKzWwI25sft
-	 CLZ5EFgUwFmNW4rHTkmrMYX9msiAv7UzRwGEk/uNpUXjMdll9Fve5bAJgCahGzj8eYzkg
-	 IyHWVUF6pwfLsGQEiwR5kTFm9QuDLB3CWNEmd+PzvS+Cksb6k013W09LrdXCR7UI1tcDk
-	 8yrc/3frOC6711N5H6r/jUQ5LRXdfSmy9il2RnGrE/7sB02fskPmEzLQICnaHBOGBIg==
+	t=1797881992;
+	b=ZLgy5aYhRSJ8FWu9pXYwcwu4+FvZLRkdMAqDbVLQJAzIrQtVUni0JqMvx6TZJ7Cdh43b
+	 d3ZrjLYDqECUuyAPjWLdg6jMVbIPQ78cH1fp3vpydahezySDiKWl29NP/iOw6qpn4Tx0Y
+	 nrxU0Tz/aC20UPIqg6mxy5tcqEC7EKp7Bu4riMh3j4Cxp83gbOm+QbM+PTyTpUxbP/wHR
+	 aLT7i6I1YjMuktqY3uIPkew9RmemY7RBGb/AIfx6UM1iupIjtWTDVUiPbIbWN+eFR3L/v
+	 xRWV7YuucEVTlWmPquhSNcZY+1JdrMwLsxKcGeIWaa/UGJOPQlRcXYxFFwVT/B189Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881992;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ccJF4+015IyubYoPOTEiV+U1ygqpbVSQnyqSFkxfJFY=;
-	b=MpCho9OM7Ub5xOAdYo2SfakLznUv0soY+nwaDRMF1IBVZxxhMbSeWZ/buXdJSjF2W/IK
-	 X7+ATOhwKEgIIpLLu57TBV48QoqT+vJMi+rcoNv9grxsWHJ2S+BWpCZDV9eieJ3p06V9b
-	 nuyWZeYAn4YkkxgQznzfwG7CEHtrjA8FnbgpqM6MaJCwbE1NJVQVgGPl/PEVE/oqTt1Qa
-	 bpOKkP8zAXLSC1DILF70itkj3ZyaJWE/Nt5LHs1qz/XLPXS2d/JE5MX7teGFfD1QKjodT
-	 kle5UbLC6DsjMLm4Ggry8GuDoanAvMfBfG2d3dXWD4tYGF2Yx7mrRjIGamqL/x0nfHQ==
+	bh=4SjAiR53mQaBQ3nJEfLw3mJcE8Z8//rVOCeDAqPsoys=;
+	b=fs9zstDuSJPZWyGbPB/8LTHmnksQFnDzMbGwaJmhhRBgWnO4vpIQg7+umXxyoBvp559r
+	 6sv5F9VHtR9iyX3tf12hvcEeVaBNUPAU6ib9+F1PqdQ+g6/BjISkjpaaoCgp8FJR3ARhy
+	 yLr7TPL3iBbqmRIiYEzloFgLif+gKc+Q/h7NrSssHx7Ov6FujUdh0KEVxYw7KgdM3lSh+
+	 Tmf3CEc/aCd5hie4ILcgfCqtddd7ttangNw09+jxnwLKPz7UlBzl5qzpQ1iUYVxWRvj+c
+	 W5IkkKyGJrFbbKuhdjIQBWn8j+ShKpxjCbRHggFegA+xAfC3sPLsN/+GKOLFerSUhvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+cFWyLR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="czf/xcUn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420D8606A333;
-	Mon, 21 Dec 2026 19:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4897606A31A;
+	Mon, 21 Dec 2026 19:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+cFWyLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB261F000D9;
-	Mon, 21 Dec 2026 19:38:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czf/xcUn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D9E1F000D9;
+	Mon, 21 Dec 2026 19:39:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881912;
-	bh=ccJF4+015IyubYoPOTEiV+U1ygqpbVSQnyqSFkxfJFY=;
+	s=k20260515; t=1797881992;
+	bh=4SjAiR53mQaBQ3nJEfLw3mJcE8Z8//rVOCeDAqPsoys=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C+cFWyLRuNsW6et2z2gPZoC1GjsBJ5FW4qLPHFR915UVVKdnmfY2MTv3ImU6yuqKa
-	 +5poku3LlG92x3PBFMw95OCGF/vivwfToYi0ItFqzA3LbETT7Qs+LwS2kUgqvsn+nG
-	 cZYA6tDkpJH/c54zAN/LkdRlYFLF+5W0fHMLIDYeRlb2TZ463/el2aU4HjQCi2M2H9
-	 PyRu9V3GbUwJdEkDNlhKbkAlCueFFkBsy9M099MLBkBaJB9GFyfrK/AvjYIpPOmrFx
-	 gvvPtj1I1/42h9yzAhqFfylYNwlN4cw5UDq9PuEozazZOJKQIU5zpdoBaHY54ZCAeq
-	 U42IT5jAql29w==
-Date: Mon, 21 Dec 2026 19:38:28 +0000
+	b=czf/xcUnlb3o240pRhrARXRncN1MNNH01aMDJtCsYPJyYLS+QKdgyHALW+cYj23av
+	 M0MAh0IqzzTe+x7shdta1PozAriueDF6t5gGvPlK+omrkyOpFP4d32EvzQ0G/w2Aj0
+	 M6BOAhIqOc+0Ve9K1H/WunLUf3+qi1RppMZpz71z3QYuYOe+29XV3TBJ6uFFVpq0R7
+	 fWN4ZbYuQCRmagt46B3zBaAFF/hxEQdu4cTfhrhlT2U5sQJngjmGSWCzlCKCmQSHs6
+	 BWhCtpndXxPWcuH3yMTrxY5Z+P4mZz11mZrmudi8UGr0CcuN7UjMx+MAmIta3TQ2wW
+	 BHeDKPxOfDh+w==
+Date: Mon, 21 Dec 2026 19:39:48 +0000
 From: Conor Dooley <conor@kernel.org>
-To: msingh2127@gmail.com
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: media: amlogic,meson6-ir: Add Amlogic SC2
-Message-ID: <20261221-spiral-comment-57180b2623ae@spud>
-References: <20261221-sc2-ir-v1-1-218f266fdbb3@gmail.com>
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Jonas Karlman <jonas@kwiboo.se>
+Subject: Re: [PATCH v11 04/05] dt-bindings: iommu: rockchip: Add the
+ rockchip,rk3568-npu-iommu compatible
+Message-ID: <20261221-channel-subway-90c4901a5767@spud>
+References: <20261221115714.99826-1-midgy971@gmail.com>
+ <20261221115714.99826-5-midgy971@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,93 +65,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cOm+IE3XwjE9wXtX"
+	protocol="application/pgp-signature"; boundary="MWAVVGjLeaTrp27/"
 Content-Disposition: inline
-In-Reply-To: <20261221-sc2-ir-v1-1-218f266fdbb3@gmail.com>
+In-Reply-To: <20261221115714.99826-5-midgy971@gmail.com>
 
---cOm+IE3XwjE9wXtX
+--MWAVVGjLeaTrp27/
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 12:01:09PM +0000, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
+On Mon, Dec 21, 2026 at 12:57:13PM +0100, Midgy BALON wrote:
+> The NPU's MMU is not the same revision as the other RK356x MMUs: per
+> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
+> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
+> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
+> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
+> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
 >=20
-> Amlogic's SC2 (S905X4) and S4 device trees use the same IR receiver
-> binding, register ranges and NEC decoder configuration. Document
-> amlogic,sc2-ir with amlogic,meson-s4-ir as the fallback to select the
-> existing hardware decoder support.
+> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu, and
+> add it to the rockchip,iommu binding.  Leave rockchip,rk3568-iommu
+> untouched: RK3576/RK3588 DT nodes list it as a fallback compatible and
+> must keep the plain v2 behavior.  (The ISP MMU has the same limitation
+> and can use the new compatible when its DT node is added.)
 >=20
-> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3=
-826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-s=
-c2.dtsi#1440
-> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3=
-826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-s=
-4.dtsi#1774
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml =
+b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+> index 6ce41d11f..2c275d59d 100644
+> --- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+> +++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+> @@ -23,6 +23,9 @@ properties:
+>        - enum:
+>            - rockchip,iommu
+>            - rockchip,rk3568-iommu
+> +          # NPU/ISP MMUs are an earlier revision whose page walkers fetch
+> +          # DTE/PT through a 32-bit bus (see rk3568-npu-iommu in the dri=
+ver)
 
-What is the point of these links? The only sort of links you could in
-theory have for a patch like this with any value are documentation of
-the device, not some downstream kernel repo.
-Drop if respinning,
+Not really sure why this comment is required, but not askin for a
+removal.
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
-Thanks,
-Conor.
-
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
-> ---
-> The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
-> same peripheral register map for most blocks. Mainline has no SC2
-> support yet; this is part of a set of small series adding it, ending
-> with the SC2 SoC and Jio JMSC200A board device trees.
->=20
-> Testing: Built on next-20261217 with the combined SC2 series.
-> The revised device tree has not yet been booted on the board.
-> The IR receiver is disabled on the Jio JMSC200A. IR reception
-> and hardware decoding were not tested.
->=20
-> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-> builds, hardware tests and drafting these notes.
-> ---
->  Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml | 3 +++
->  1 file changed, 3 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.ya=
-ml b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-> index 27c89f8f8c3d..ffc41b594427 100644
-> --- a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-> +++ b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-> @@ -20,6 +20,9 @@ properties:
->            - amlogic,meson8b-ir
->            - amlogic,meson-gxbb-ir
->            - amlogic,meson-s4-ir
-> +      - items:
-> +          - const: amlogic,sc2-ir
-> +          - const: amlogic,meson-s4-ir
+> +          - rockchip,rk3568-npu-iommu
 >        - items:
->            - const: amlogic,meson-gx-ir
->            - const: amlogic,meson-gxbb-ir
->=20
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261221-sc2-ir-8926c7a39655
->=20
-> Best regards,
-> -- =20
-> Mayank Raut <msingh2127@gmail.com>
->=20
+>            - enum:
+>                - rockchip,rk3576-iommu
+> --=20
+> 2.39.5
 >=20
 
---cOm+IE3XwjE9wXtX
+--MWAVVGjLeaTrp27/
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymANAAKCRB4tDGHoIJi
-0ppVAQD6rd3ymOtKwcG0OZfdX2h9HsfWCgiQV2Q0z634Im+jPAEAwMzV599PyP7B
-qLSW4HcrZ3WGfQMCAzf1q/fuw2nlUg4=
-=eExp
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymAhAAKCRB4tDGHoIJi
+0sRdAQCUFJ8m/9YntkHuPAj+vDphej/7hiEnqgr0IUPLAR4hhgD/QIZQx77Vmp0m
+8z8kpzHjZniX8O8OtMMAby6InXbszg4=
+=m2hg
 -----END PGP SIGNATURE-----
 
---cOm+IE3XwjE9wXtX--
+--MWAVVGjLeaTrp27/--
