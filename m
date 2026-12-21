@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879909;
-	b=0q19ePSlkc3VQSfIOYOsC9tmPFlO/5Fs7+tGUYcfRbJzHCTyhQyFwQE/F9hM6rJCKjRN
-	 iWH7iTMge+cFl//AkeNtQnlBLgr5fwLLaTYpaAFOCVX/n1Oezx9olfXsnxdrBLytL1wzI
-	 ZwNWywZ+jH01I4uKVVb2TSIoONOTJu9MFN33iJBuncuIg2vvadSoPDltZ/2u21OcZLsX7
-	 zVtB4lWiPtNCPsALMhrg+n2Kq+JNmwp3fI0+o3/pl5tBYTeXqIq7ynwdhW0ZIRIhy/OZ4
-	 JgWLe/1Cr6Le7OIquZRL5TDiAT8+/AYCrfiG5BeWNkyqcidJ4g6Ut6Bhy5Yg4n5Pavg==
+	t=1797880075;
+	b=gw9QWNUTf1Y2mGkXpJAFa8XqF4Djny7FJ/tcf96yhwIAJ/6QiRhb16zvPcmdV6lYzjRt
+	 UWAC1uaiDOQ+kJxo9gKTREG/GVakqd7viK6SLA0rH6nIdR7RRfTUJlJVrBNkPwO0+hZb9
+	 /bDHsvgKY9OsGVCXCT8bx/6wn6cOtQSqRBybKvFCS3uPvDDbckkBJHcCvWGawlePyyvHt
+	 Ike4nzC7dEQLUkfqBZ4fz8ZVmaQ9jvvhVUT2AbIISS/8WC0OExzAe4rOKxVry+ozA7cW5
+	 zTLpJ+ZvJjSJcFJGRVcqq8MGrL+s7Kw2pvPUHiFc/QVMha4+ZZ+FMD3IxJDiRt7XlWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879909;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=Tgs8QImguIAAxvCcLfX3QcoWsWzh8Hxi3vTZPf4zQHw=;
-	b=IexnUtck0x/wPgdnux9mwaRdnPy3hDF8n5bGEEfMVIK4MhLPVH4lxKw/59SjGTujc1Bc
-	 CZnNY01JUZYUSGSw1IpN626gIRpdT2fNqu+9FF1C4OFb0gT0HorpNIfESUl9QSKgg7kv0
-	 KZmGDClrSuXI6YNA1EW57Dw9JLKU0viOgGU0mixaDDmIYEgiksT94kLYTfoEAGed+sIhI
-	 pqsOpdiYvsrbGlnxwf8DB6siCrpX7bWH+qBac0pGTudOZYgYu354lkuK3eit8ZlcUBnqL
-	 DPYKnkS5/0EqzB3tvm4uVG9kRA70EoL/+kyOqYoRGlM7fGVYl/HJKGGmReoAy1aZ1aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880075;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
+	b=2IZ0pn41PDGML57/D3WkBqgBknfDHVs2W7qPRq2fmb4rQIFoh3rdGA+oa8VbTGB/hsEP
+	 6L59Ocpk75vHRBF+abOpIOYZG+Q/lV5UWxPKoucpmWr6meLiZVn8ene2ZYmbZaUrLY2nn
+	 IuOFwHps2JoMXjUhoqByj5u9gOANulK5omlZ8CX2+uy7RYI9Zvr+kHUD+7tHiO30x6x4m
+	 VOGM3kDsZt3ZF0CuJ4cpvptVNmeEb9VYpSV/rkrxt/amCpfcxKEMAgMvd2tY+7gG0TdML
+	 aIuS5oRGnVhOoFHdhpcxVpZ9PTxQux7ZEdcZdyaAX5wf+RE5xXKw5yD5hRZSBsRLE3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RcAGmDoE;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B1606AB39
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B1606AB39
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB6606A685;
+	Mon, 21 Dec 2026 19:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RcAGmDoE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797879907;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Tgs8QImguIAAxvCcLfX3QcoWsWzh8Hxi3vTZPf4zQHw=;
-	b=RcAGmDoEkOYJxSYa/mqEi9C1Kl2LFZ2/89inWrRqvCTWPJ003h9DsYwWTa9CT3u5pCAmBL
-	pJp8vpr2aU+zRybfqnh9osaN2lqfUSYegaHPLNTSuzKBZbe6Nn/IyZJgXj+dpD9adleh1u
-	hYc9p6Gj7R+i2QkSHd6tEDNECIOw9nY=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-231-8jL-74ceO4-Jn6fvn2MEeA-1; Mon,
- 21 Dec 2026 19:05:00 +0000
-X-MC-Unique: 8jL-74ceO4-Jn6fvn2MEeA-1
-X-Mimecast-MFC-AGG-ID: 8jL-74ceO4-Jn6fvn2MEeA_1797879898
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CBD7F1800366;
-	Mon, 21 Dec 2026 19:04:58 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6F9791800488;
-	Mon, 21 Dec 2026 19:04:57 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Sean Christopherson <seanjc@google.com>,
-	kvm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0741F000DD;
+	Mon, 21 Dec 2026 19:07:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797880075;
+	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OzZuXXhPwfEXctLpxe5Di6VJ6fQPIhKqFxWSAmsr4jprizkbx9obS29RmUfLd94mW
+	 3CUdZ6Rt5JWLJS3hUYcSMqUyPKMexEAN399VrbyQRpR32wSjRTDo4D1qJM6K7qXsQm
+	 8fE8x8Rjb2IlUU/kkGT3ETfo/BHCCpVYuGp4OkqNpCQW7qf2gEf+R4RXSB5BpUoYZD
+	 faDz9+uZ7pIMZMBWBjzZOXb/z6fSIcv/E8plL/eKaLYX5pecYL6UXdPgwGqn+G4NWQ
+	 6qOIwn14zd0X16zyTh4gVdi46fjvAnC32FTl7cKTMdXBBpkc1958F3z5uR5ZUwiRF8
+	 zGkjJi5DCpD6Q==
+Date: Mon, 21 Dec 2026 19:07:49 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Siratul Islam <siratul.islam@linux.dev>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] KVM: Uaccess hardening for 7.5
-Date: Mon, 21 Dec 2026 20:04:55 +0100
-Message-ID: <20261221190455.223281-1-pbonzini@redhat.com>
-In-Reply-To: <fe852e0c-2969-4f60-9f90-a49e46a62447@redhat.com>
-References: <20261216042525.65520-1-seanjc@google.com> <20261216042525.65520-7-seanjc@google.com> <CABgObfYcFxejfqmJ7WT457b5_iLgFNqKggrEBe9_fLmeCKZYYg@mail.gmail.com> <aylmoP_8pokydSvB@seanjc-mac.roam.internal> <fe852e0c-2969-4f60-9f90-a49e46a62447@redhat.com>
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Message-ID: <20261221-umbilical-oboe-77f809496043@spud>
+References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
+ <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+ <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+ <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
+ <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
+ <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
+ <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+ <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
+ <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
+ <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,51 +74,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="decdVyqgn6uWmvG9"
+Content-Disposition: inline
+In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
 
-On Mon, 21 Dec 2026 20:01:43 +0100, Paolo Bonzini wrote:
->> The resolution in kvm/queue is wrong.  Looks like you clobbered the changes from:
->> 
->>    fca5e4804655 ("KVM: Set mn_active_invalidate_count when the VM's mm is released")
->>    fd00a80aa395 ("KVM: WARN if there are in-flight memslot updates when a VM's process exits")
->
-> Yes, I did.  It is fixed now (generally I do check against linux-next 
-> after finishing the pulls, but this time I just wanted to get a test 
-> kernel and it was late on Friday...).
+--decdVyqgn6uWmvG9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Here is the diff between the incorrect resolution and the correct one, FWIW:
+On Mon, Dec 21, 2026 at 05:50:07PM +0100, Joshua Crofts wrote:
+> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
+> > On 21/12/2026 13:00, NanamiKite wrote:
+> >> On Mon, 21 Dec 2026 12:38:44 +0100
+> >> Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> >>=20
+> >>> It is a completely standard requirement, mentioned on the lists many
+> >>> times already, one of the easier ways to fulfill the known identity.
+> >>=20
+> >> As an alternative to a keyring signature, my public record under this
+> >> handle and email is on GitHub (https://github.com/NanamiKite), with
+> >> public projects and upstream contributions to Hamlib, libwacom, and
+> >> the kernel.
+> >=20
+> > This does not solve any "known" aspect of identity (or rather
+> > "unknown"), at least to me.
+> >=20
+> >>=20
+> >> Does this suffice, or what non-PGP alternative would you accept?
+> >=20
+> > Whatever makes the identity known to someone from the community. PGP is
+> > the easiest thus I proposed that one, but people also meet and verify
+> > others identity that way.
+> AFAIK this is probably the first time I'm seeing someone request a PGP key
+> from someone with a "known identity" instead of a legal name in the SOB (=
+then again
+> I haven't been around a long time). There were a few patches in IIO that =
+were
+> applied only after a Google search of the user's name and their name popp=
+ed up
+> in other projects, github repos etc.
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 9b86c9eb227c..93bd8526ba8e 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -1376,11 +1376,16 @@ static void kvm_destroy_vm(struct kvm *kvm)
- 	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
- 	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
- 	 */
--	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
--	if (kvm->mn_active_invalidate_count)
--		kvm->mn_active_invalidate_count = 0;
--	else
--		WARN_ON_ONCE(kvm->mmu_invalidate_in_progress);
-+	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
-+
-+	/*
-+	 * Squash the invalidate count so that arch code can update memslots
-+	 * as part of VM destruction.
-+	 *
-+	 * TODO: Drop this once KVM x86 no longer relies on setting internal
-+	 *       memslots to munmap() the corresponding VMAs.
-+	 */
-+	kvm->mn_active_invalidate_count = 0;
- 	kvm_destroy_memslots(kvm);
- 
- 	kvm_arch_destroy_vm(kvm);
+> If NanamiKite already has commits merged/queued for mainline, I think thi=
+s point
+> is moot?
 
+I'm not willing to ack patches submitted under online handles unless
+someone I think is credible has vouched for them.
 
-Commit dac9b004693f68b02a2848ead4a70c190233fdb2 is now at kvm/next too,
-not just queue.
+--decdVyqgn6uWmvG9
+Content-Type: application/pgp-signature; name=signature.asc
 
-Paolo
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl5AwAKCRB4tDGHoIJi
+0j2RAP9YYY/V48hW7BaF7z64g00jgRdeialC1jH6sppwyCtxPAD/adtDmYGwrjYY
+An3cZR2SIJUlmC0Cra4Uvo0PtEr5JQc=
+=tZlJ
+-----END PGP SIGNATURE-----
+
+--decdVyqgn6uWmvG9--
