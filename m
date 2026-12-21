@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873895;
-	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
-	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
-	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
-	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
-	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
+	t=1797873909;
+	b=XWw4Ty1/bg6gkEebVx6Twk7KkvE+PZzxe7iXyXAvB5y4VKP8NbUmfk3pw1ct01P1lCjr
+	 JZPhsoNGoYdCWwgEBgcNsTDpZtM/oEkRlNuZZNkOCs8HO0fc6wm9GaUwTKbo3mfhKmuZM
+	 f8zA8DoQ/8y1bUTkMpu07No1Uc1xroWWyXZdcADNxwTrDk9oBB7RyzsZFjVvLnRFO1i3V
+	 IaMJAfWTyKLbnyj/Cp46rgUGcPIrXi1NCuaOvLIlMs8BMw1G2nmeoPp9+m6adGgAqV5//
+	 278t0aDa1bqjGhYaK1FS//Q06OJJoKbZl75KEdd8ooRyIOoPyFdzjKEjiBKLRaVXF3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
-	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
-	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
-	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
-	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
-	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
+	b=z7w2HlVlTHCMlWqhRMLadHHpQhwlkmshuz9BTBgdS/O7NsxpC5r2flI/YGrPvAaWfyM1
+	 fvGP214J6wwoNlra88+j/pMa9gR5GO/+otWoZ5giP4Zo62nzyudd+OKn2Grv18fFjOKIo
+	 JQxieYqz50WATc3icz9uuAtKzofV9XxfvlkZNwcts5k74DG/Cej7cenu7ThQUcIqkdSAU
+	 7/X5AR7W+nSxoImYdsBfcuAzh1Mc0sgMjkJjTJgrmztNpzG/xetfRYrk9odI0kfRO0EoF
+	 a67CwqkbYI6YcFf4uy7IdbkW2Zq9uLoDdUd6XaFnHmlLNp+NlCq/cXMYfq0eDEVZSaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MD//igBA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
-	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5DA6073537;
+	Mon, 21 Dec 2026 17:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MD//igBA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE081F000D9;
+	Mon, 21 Dec 2026 17:25:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873895;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	s=k20260515; t=1797873908;
+	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
-	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
-	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
-	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
-	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
-	 cBkn6guAT1MwQ==
+	b=MD//igBAmIrzRd8Kw5A4NUYMvAD0KST3NosVrMW4jlPYqGX85+LojMuMKpXmzl2QX
+	 BEUGMfm3dJpDUiXhwCzpiLrAMbu6DN8V/Hdy/J8nvdyNzajKGSJNRo2Awz1ohkMDW2
+	 tGODsO55BVfVL6gGqmWJz0WMZJVAWlM2LLbQMi/B+Y4+hLg+4SAJVsCpeXMrvYJMiD
+	 0I0uDYo7xEvbgbiUVHlNHoWKf2q5EZ0PKGClxErO+2BUY2aveKWFWtxHMq5M5K+IyB
+	 c5HWJPcCcWH9lpoUN53TIlwdnqCkiYFc1N3ftllwiOUeingC89IYR8TCtopgq18TU+
+	 dC8finODvEUKw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xiang Mei <xmei5@asu.edu>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Tinoy Thomas <yo@t69.dev>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
-	linux-fsdevel@vger.kernel.org,
+	corentin.chary@gmail.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	acpi4asus-user@lists.sourceforge.net,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
-Date: Mon, 21 Dec 2026 11:54:53 -0500
-Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: asus-wmi: add tablet-mode switch quirk for ASUS ProArt PX13
+Date: Mon, 21 Dec 2026 11:54:59 -0500
+Message-ID: <20261221171316.1184659-384-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,298 +67,328 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Tinoy Thomas <yo@t69.dev>
 
-[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
+[ Upstream commit aa5e0d0fa3cce4e5e54e51b68676ce659a6fd156 ]
 
-fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
-server's buffer, since the value may legitimately be that large.  The
-io-uring transport fails the copy with -EIO instead.  Map it so both
-transports agree.
+The ProArt PX13 (HN7306WV) is a 360-degree convertible. It exposes no
+dedicated SW_TABLET_MODE input switch, but the firmware implements the
+ASUS WMI lid-flip query (DSTS dev_id 0x00060062): it returns 0x10000
+with the lid open and 0x10001 when the screen is folded back, and the
+0xfa (NOTIFY_LID_FLIP) WMI event fires on every fold/unfold transition.
 
-Assisted-by: Claude:claude-opus-4-8
-Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Add a DMI quirk selecting the lid-flip dev-id so the driver registers
+SW_TABLET_MODE on the "Asus WMI hotkeys" input device and reports the
+hinge state, matching the existing UX360 behavior.
+
+Signed-off-by: Tinoy Thomas <yo@t69.dev>
+Link: https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ab38882862f7` to the checked-out **Linux
-v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
-solely because the FUSE io-uring payload buffer is too small. The
-conventional FUSE transport reports `E2BIG` for that condition. The
-patch corrects the caller-visible error, its prerequisite is present,
-and it applies without adjustment. The companion fix already handles the
-panic.
+Backport `aa5e0d0fa3cce` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138e`). On the ASUS ProArt PX13 HN7306WV, the current driver
+maps a hinge transition to `KEY_PROG2` and exposes no tablet-mode switch
+under the default configuration. The patch selects an existing, tested
+path that reports the initial hinge position and subsequent transitions
+through `SW_TABLET_MODE`. It applies cleanly, and the patched driver
+object compiled against this checkout.
 
-### Phase 1 — Commit message
+The one concrete regression concern is the panel backlight. The new
+quirk also clears a flag set by the default quirk, which can suppress a
+firmware call at probe. The code change is verified. Its physical effect
+on the PX13 remains unverified.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
-return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
-| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
-Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
-<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
-<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
-| 1.3 | The body identifies two transports reporting different errors
-when the server buffer cannot hold a SETXATTR request. It gives no
-affected version, crash trace, or separate bug report. |
-| 1.4 | This is an explicit correctness fix. The error travels back to
-the application that called `setxattr()`. |
-
-### Phase 2 — Diff
+### Phase 1. Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
-`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
-explain the change and two implement it. |
-| 2.2 | Previously the function returned the payload-copy error directly
-after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
-the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
-failure. |
-| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
-attribute name and value as ordinary input arguments. When they exhaust
-the destination iterator, `fuse_copy_fill()` receives zero bytes and
-returns `-EIO`. The ring uses an iterator here and does not configure
-pipe buffers. [SETXATTR arguments](/home/sasha/linux-
-cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
-cve/fs/fuse/dev.c:1064) |
-| 2.4 | The opcode, error value, and location of the check bound the
-regression risk. Header-copy and setup errors return at their own sites.
-The change adds no allocation, locking, or buffer arithmetic. [Target
-function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
+| 1.1 Subject | Subsystem `platform/x86: asus-wmi`. Action `add`. The
+stated intent is to select the existing lid-flip switch for the PX13. |
+| 1.2 Tags | `Signed-off-by: Tinoy Thomas <yo@t69.dev>` · `Link:
+https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev` · `Reviewed-
+by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>` · `Signed-off-by:
+Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`. These are the complete
+trailers. |
+| 1.3 Body | The author reports that WMI device `0x00060062` returns
+`0x10000` open and `0x10001` folded, and that event `0xfa` fires in both
+directions. With no dedicated switch, userspace lacks the hinge state.
+The message gives a model and observed readings, with no affected kernel
+release or crash report. |
+| 1.4 Hidden fix | This is a hardware reporting fix described as an
+addition. A momentary key event cannot tell an input consumer whether
+the machine is currently folded, particularly if it was already folded
+at probe. |
 
-### Phase 3 — Git history
+### Phase 2. Diff and fix quality
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
-present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
-`10a58bf0107a`, first present in this stable series at v7.3.2. The
-conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
-2006. |
-| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
-independently identify the relevant changes. |
-| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
-`BUG_ON` into a return of `-EIO`. Other file history includes copy
-cleanup, buffer pools, and zero-copy support. The candidate is patch 2
-of a two-patch series. |
-| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
-FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
-Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
-core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
-| 3.5 | The functional prerequisite is an exhaustion error that the
-candidate can translate. Local commit `10a58bf0107a` supplies it and is
-an ancestor of HEAD. This tree can take the candidate on its own. |
+| 2.1 Inventory | `drivers/platform/x86/asus-nb-wmi.c`, **13 additions,
+0 deletions**, two data hunks. No function body changes. |
+| 2.2 Before and after | Hunk 1 adds `quirk_asus_proart_px13` with
+`.tablet_switch_mode = asus_wmi_lid_flip_devid`. Hunk 2 adds a DMI entry
+before the table terminator. Vendor must contain `ASUSTeK COMPUTER INC.`
+and product must contain `HN7306WV`. On a match, normal probe selects
+the new entry in place of `quirk_asus_unknown`. |
+| 2.3 Mechanism | The default mode is `asus_wmi_no_tablet_switch`.
+Selecting lid-flip mode enables the existing device query, initial
+switch report, and `0xfa` event handler. The handler consumes that event
+before the generic keymap reaches `KEY_PROG2`. |
+| 2.4 Quality and risk | The device ID, event, and switch polarity agree
+with the reported hardware readings. One other field matters:
+`quirk_asus_unknown` and the UX360 quirk set
+`wmi_backlight_set_devstate` to true. The new PX13 entry leaves it
+false. If ACPI selects a non-vendor backlight, probe therefore skips
+`asus_wmi_set_devstate(ASUS_WMI_DEVID_BACKLIGHT, 2, NULL)` on the
+matched machine. [Default quirk](/home/sasha/linux-
+cve/drivers/platform/x86/asus-nb-wmi.c:91) · [Backlight
+branch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:5302) |
 
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
-errno patch first appeared in v7. Koong reviewed it and suggested
-explaining why `-EIO` identifies a short payload here. V8 added that
-comment and retained the same two executable lines. Mei reported testing
-v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
-review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
-WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
-report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
-wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
-thread](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
-| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
-FUSE core maintainer, `fuse-devel`, and the stable list received the
-submission. Koong supplied the recorded review. |
-| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
-companion patch credits Weiming Shi and records a crash on the earlier
-exhaustion path. That report establishes that the path was reached. I
-found no separate field report or affected-user count for the errno
-mismatch. [Companion submission](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-1-xmei5@asu.edu/) |
-| 4.4 | In v6 review, Koong identified a zero-copy read regression in
-the proposed bounds check and recommended separating the panic fix from
-the SETXATTR errno correction. The final series follows that advice. The
-candidate contains no bounds check on reads. [V6
-review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
-8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
-| 4.5 | The stable-archive subject search returned the v7 submission,
-Koong’s review, and v8. I found no explicit stable nomination or
-objection specific to patch 2 in those messages. The explicit stable
-trailer belongs to patch 1. |
-
-### Phase 5 — Code semantics
+### Phase 3. Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
-| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
-`fuse_uring_prepare_send()`. Both ring task work and the next-request
-fetch path call `fuse_uring_prepare_send()`. [Send
-preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
-| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
-`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
-SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
-copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
-| 5.4 | `setxattr()` goes through the VFS xattr handler to
-`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
-ring-copy failure, `fuse_uring_req_end()` stores the error in
-`req->out.h.error`. The waiting `fuse_simple_request()` returns that
-field, and `fuse_setxattr()` propagates it. [Request
-completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
-caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
-| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
-oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
-The errno belongs to the filesystem operation. [Conventional
-transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
+| 3.1 Blame | `ea856ec266c1` introduced the UX360 lid-flip
+implementation in v5.11. `00aa846955fb` introduced the current enum
+representation in v6.1. Both are ancestors of local `HEAD`. These date
+the infrastructure. An omitted PX13 table entry has no identifiable
+introducing line or first affected release. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The original UX360
+commit explains why an allowlist is necessary: the firmware device ID
+also appears on laptops without a convertible hinge. |
+| 3.3 Related history | `73fcbad69111` selected the same lid-flip path
+for the TP200s. The recent PX13 commit `6303451189a6` maps the separate
+ProArt button, event `0x8b`. It does not handle the hinge. |
+| 3.4 Author | Path-limited author history found this candidate on its
+upstream ancestry and no Tinoy Thomas commits under
+`drivers/platform/x86` at local `HEAD`. `MAINTAINERS` lists Ilpo
+Järvinen, the reviewer, as an x86 platform-driver maintainer. |
+| 3.5 Prerequisites | The DMI callback, enum, firmware ID, notification
+handler, and input switch all exist locally. The candidate introduces no
+helper or dependency on a companion patch. |
 
-### Phase 6 — Applicability to the checkout
+### Phase 4. Mailing list and hardware evidence
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-the exhausted-iterator `-EIO` and the unqualified ring error return are
-present. |
-| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
-exactly the candidate’s preimage. `git apply --check --index` passed.
-The patched translation unit also compiled against this checkout’s
-headers with FUSE io-uring enabled for the object build. |
-| 6.3 | The local companion fix handles iterator exhaustion. Inspection
-of the ring path and a path-limited history search found no equivalent
-SETXATTR errno translation. |
+| 4.1 Original discussion | `b4 dig` found the August 5 submission by
+author and subject after its patch-ID query returned a server error.
+`-a` found v1 only. The retrieved thread contains the submission and
+Ilpo’s September 16 reply, with no objection, requested change, or
+stable nomination in either message. [Original
+submission](https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev)
+· [Maintainer reply](https://lore.kernel.org/all/178951448930.41627.6418
+065202371869211.b4-ty@b4/) |
+| 4.2 Recipients and review | `b4 dig -w` and the original headers
+agree: the patch went to `platform-driver-x86@vger.kernel.org`, with the
+author on Cc. Ilpo replied and supplied the review recorded in Git.
+[Subsystem maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
+| 4.3 Hardware report | The Linux submitter supplied the raw DSTS
+readings. Independently, an HN7306WV owner reported WMI event 250
+(`0xfa`) on transitions under Windows. Their attached scans show device
+`00060062` changing from `0` to `1`. This corroborates the firmware
+behavior. The number of affected Linux users and an independent on-
+device test of the patched kernel remain unknown. [Owner’s report and
+scans](https://github.com/seerge/g-helper/issues/4001) |
+| 4.4 Series | The maintainer’s reply identifies the patch as `[1/1]`.
+The diff and revision search agree that it stands alone. |
+| 4.5 Stable discussion | Direct stable-list searches returned HTTP 403.
+Searches through b4’s configured archive returned 404. No separate
+stable-list discussion could be verified. |
 
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
-transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
-`IO_URING`, and the connection negotiates use of the transport.
-[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
-[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
-| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
-include November fixes for request handling, folio state, direct reads,
-and copy replies. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are applications setting extended attributes on a
-FUSE filesystem using io-uring. |
-| 8.2 | The request must pass VFS size and permission checks, and its
-name plus value must exceed the ring payload capacity. A caller with
-ordinary write permission can reach this path for a `user.*` attribute.
-The condition depends on sizes, with no timing race. Field frequency is
-unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
-[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
-| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
-The defect is that applications receive a generic I/O error for a size
-limitation. The verified local failure mode is an incorrect errno. |
-| 8.4 | **Modest benefit, very low risk.** Applications gain the same
-actionable size error under either transport. Two executable lines
-implement that correction on an existing failure path. An isolated test
-of the actual function passed eight cases before and after the change. |
-
-### Phase 9 — Stable rules and decision
+### Phase 5. Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** the wrong errno reaches userspace, the conventional
-transport establishes the intended behavior, the prerequisite is
-present, the exact hunk applies, and the code was reviewed and tested.
-**Against:** the affected configuration and failure condition are
-narrow, and the operation already fails safely. **Unresolved:** field
-frequency and an end-to-end run on a patched v7.3.6 mount. |
-| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
-V8 has identical executable changes. The patched object compiled
-locally, and the isolated before-and-after test passed. |
-| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
-syscall return paths preserve the incorrect `EIO`. |
-| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
-The verified impact is an errno mismatch. The checked-out stable rules
-also admit concrete user-visible bugs below crash severity. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.2.4 — Small and contained | **PASS.** Six added lines in one
-function, including the four-line comment. |
-| 9.2.5 — No new feature or API | **PASS.** The change restores
-established FUSE error behavior. |
-| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
-apply check, and prerequisite verified in HEAD. |
-| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies. |
-| 9.4 | Backport to v7.3.6. The established error contract and the
-tightly bounded change justify taking this correction despite its low
-severity. |
+| 5.1 Changed functions | None. The two changed objects are the quirk
+definition and the `asus_quirks[]` table. |
+| 5.2 Callers | `asus_nb_wmi_init()` registers the driver.
+`asus_wmi_probe()` calls `asus_wmi_add()`, which invokes
+`asus_nb_wmi_quirks()` through `detect_quirks`, then calls
+`asus_wmi_input_init()`. The existing `tablet_mode_sw` override still
+takes precedence over the DMI selection. [Quirk
+selection](/home/sasha/linux-cve/drivers/platform/x86/asus-nb-wmi.c:568)
+|
+| 5.3 Callees | `asus_wmi_tablet_sw_init()` queries the device, checks
+the result, enables `EV_SW/SW_TABLET_MODE`, reports the initial state,
+and records the device and event IDs. The state helper checks presence
+and reads bit 0. A failed query does not register the switch. [State
+decoding](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:629) ·
+[Switch initialization](/home/sasha/linux-cve/drivers/platform/x86/asus-
+wmi.c:715) |
+| 5.4 Reachability | A physical fold invokes `asus_wmi_notify()` →
+`asus_wmi_handle_event_code()` → `asus_wmi_tablet_mode_get_state()` →
+`input_report_switch()` and `input_sync()`. Resume and hibernation
+restore also refresh the state. Userspace receives the switch through
+the existing `Asus WMI hotkeys` input device. [Event
+dispatch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:4740) |
+| 5.5 Similar patterns | The local UX360 and E205SA entries select the
+same device ID and event. Keyboard-dock models use a separate, inverted
+path. The PX13 selects the non-inverted path, consistent with its folded
+reading of `1`. [Existing model entries](/home/sasha/linux-
+cve/drivers/platform/x86/asus-nb-wmi.c:473) |
+
+### Phase 6. Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` and the Makefile identify
+**v7.3.6**. Its ASUS notebook DMI table has no HN7306WV entry. A source-
+based matching check selected the default quirk for a representative
+PX13 DMI string and the new quirk after the patch. |
+| 6.2 Backport difficulty | **Clean apply.** The local driver file and
+the candidate’s parent have the identical Git blob `aeb461b1644dd`. `git
+apply --check --verbose` passed. An isolated copy of the patched source
+compiled as an x86-64 driver object against the checkout’s prepared
+headers. |
+| 6.3 Equivalent fixes | Local source and path-limited history show the
+ProArt key mapping and the manual tablet-mode override. Neither provides
+automatic PX13 hinge detection. |
+
+### Phase 7. Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The change is in the ASUS x86
+notebook platform driver. Its DMI selection limits the behavior change
+to matching machines. |
+| 7.2 Activity | The latest 20 commits under `drivers/platform/x86`
+include fixes across several drivers. The ASUS notebook file’s own
+recent history includes model quirks and key mappings. The lid-flip
+implementation predates that recent activity. |
+
+### Phase 8. Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | HN7306WV systems using `CONFIG_ASUS_NB_WMI`, which
+depends on `CONFIG_ASUS_WMI`, under the default tablet-mode setting.
+[Driver configuration](/home/sasha/linux-
+cve/drivers/platform/x86/Kconfig:301) |
+| 8.2 Trigger | The omission is visible at input-device registration and
+on ordinary fold/unfold transitions. A person physically moving the
+hinge needs no kernel privilege. The traced trigger is a firmware
+notification. |
+| 8.3 Severity | **MEDIUM functional impact.** Input consumers lack a
+reliable current tablet/laptop state on this convertible. The evidence
+establishes an input-reporting failure, with no reported crash,
+corruption, or security impact. |
+| 8.4 Trade-off | **High benefit for affected machines, low overall
+regression risk.** The patch enables initial and ongoing state reporting
+with a narrow model match. The specific residual risk is the conditional
+panel-backlight call identified in step 2.4. |
+
+### Phase 9. Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** observed firmware behavior, independently
+corroborated polarity and event, established local implementation,
+maintainer review, clean application, and passing build and focused
+checks. **Against:** the extra backlight flag change. **Unresolved:**
+its physical effect, end-to-end testing on a PX13 running patched
+v7.3.6, the first affected PX13 release, and separate stable-list
+discussion. |
+| 9.2 Rules | **1. Correct and tested — PASS** for the hinge mapping,
+with firmware evidence, compilation, DMI checks, and a host-side test of
+the driver helpers. **2. Real user-visible bug — PASS. 3. Important
+issue — PASS** as a hardware quirk correcting a missing input state.
+**4. Small and contained — PASS**, 13 added lines in one file. **5. No
+new API or feature infrastructure — PASS**, the switch and handler
+already exist. **6. Applies locally — PASS**, verified directly. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | **Hardware-specific quirk for an existing driver.**
+The local stable rules explicitly include hardware quirks. |
+| 9.4 Decision | Backport to the checked-out v7.3.6 tree. The verified
+hinge-reporting benefit outweighs the model-specific backlight
+uncertainty. |
 
 ### Verification
 
-- **Phase 1.** Matched the subject in path-limited history and read the
-  full upstream commit with `git show`. Its message and trailers match
-  the supplied candidate.
-- **Phase 2.** Inspected the patch, numstat, surrounding function,
-  iterator handling, and conventional FUSE read path. Confirmed one
-  hunk, six insertions, and the two distinct errno paths.
-- **Phase 3.** Ran targeted blame, inspected the introducing and
-  companion commits, checked ancestry against HEAD and release tags, and
-  searched file and author history with path limits. Confirmed the ring
-  code’s origin, the local prerequisite, and the maintainer roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the v6, v7, and v8 mailboxes and compared the executable additions in
-  v7 and v8. Direct web archive views failed, but lore’s mailbox
-  endpoint returned the submissions, review, and stable-list search
-  results. The reporter search yielded no separate errno report.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the VFS handler, request queue, both ring-send
-  contexts, copy helpers, completion, and return to the caller.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  file blob identity, ancestry, related-fix history, and `git apply
-  --check --index`. Compiled the patched `dev_uring.o` in a temporary
-  directory with this checkout’s headers. The tracked FUSE sources were
-  clean afterward.
-- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
-  negotiation, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Checked VFS permissions, VFS size validation, ring
-  sizing, and error propagation. Compiled and ran the actual before-and-
-  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
-  passed in each version, covering the intended translation, other
-  opcodes, other errors, success, and cleanup.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
-  production incidence. This environment has no `/dev/fuse`, and its
-  existing build configuration disables FUSE.
+- **Phase 1** — Located the candidate by subject in path-limited
+  history. `git show -s --format=fuller` verified the author, committer,
+  body, dates, and four trailers.
+- **Phase 2** — `git show --numstat` and the diff verified both hunks
+  and the line count. Read the default, UX360, and candidate
+  initializers, the DMI matching implementation, the keymap, and the
+  backlight flag consumer.
+- **Phase 3** — Range-limited `git blame`, `git show`, path-limited file
+  and author logs, and `git merge-base --is-ancestor` verified the
+  historical commits, release boundaries, local prerequisites, and
+  upstream ancestry.
+- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Retrieved and decoded
+  the two-message thread mbox when the web view failed. Checked the
+  independent owner report and downloaded both firmware scans directly.
+  Archive errors limited the broader stable-list search.
+- **Phase 5** — Semcode was unavailable. Traced registration, quirk
+  selection, input setup, notification, resume, and restore directly in
+  source. A host-side test compiled the checkout’s state-decoding and
+  switch helpers with stubbed WMI and input endpoints. It passed initial
+  open, folded, reopened, saved event `0xfa`, and missing-presence
+  cases.
+- **Phase 6** — Verified the release with Git and the Makefile, compared
+  the file blobs, ran the patch application check, and compiled the
+  patched object. DMI fixtures covered the target, a different product
+  suffix, a different vendor, and the existing UX360 case. The reviewed
+  source files matched `HEAD` afterward.
+- **Phase 7** — Read both relevant `MAINTAINERS` entries and the latest
+  20 path-limited subsystem and driver-file commits.
+- **Phase 8** — Checked Kconfig, the default module parameter, the
+  existing input ABI, the firmware constants, and event dispatch. The
+  host identifies as Lenovo, so neither physical hinge operation nor
+  panel-backlight behavior was tested locally on a PX13.
+- **Phase 9** — Checked the local `stable-kernel-rules.rst` against the
+  diff, hardware evidence, build, and test results. The initial sandbox
+  mount failed because `/tmp` had exhausted its inodes. The checkout
+  checks and isolated tests subsequently completed.
 
 **YES**
 
- fs/fuse/dev_uring.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/platform/x86/asus-nb-wmi.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index c6dd420c4034a..460776cd69cdc 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
- 	fuse_copy_finish(&cs);
- 	if (err) {
- 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
-+		/*
-+		 * fuse-uring does not use pipe buffers, so -EIO here can only
-+		 * mean the in-args did not fit ent->payload
-+		 */
-+		if (err == -EIO && args->opcode == FUSE_SETXATTR)
-+			err = -E2BIG;
- 		return err;
- 	}
+diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
+index aeb461b1644dd..5f8cdd92aa59d 100644
+--- a/drivers/platform/x86/asus-nb-wmi.c
++++ b/drivers/platform/x86/asus-nb-wmi.c
+@@ -137,6 +137,10 @@ static struct quirk_entry quirk_asus_use_lid_flip_devid = {
+ 	.tablet_switch_mode = asus_wmi_lid_flip_devid,
+ };
+ 
++static struct quirk_entry quirk_asus_proart_px13 = {
++	.tablet_switch_mode = asus_wmi_lid_flip_devid,
++};
++
+ static struct quirk_entry quirk_asus_tablet_mode = {
+ 	.wmi_backlight_set_devstate = true,
+ 	.tablet_switch_mode = asus_wmi_lid_flip_rog_devid,
+@@ -562,6 +566,15 @@ static const struct dmi_system_id asus_quirks[] = {
+ 		},
+ 		.driver_data = &quirk_asus_z13,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "ASUS ProArt PX13",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HN7306WV"),
++		},
++		.driver_data = &quirk_asus_proart_px13,
++	},
+ 	{},
+ };
  
 -- 
 2.53.0
