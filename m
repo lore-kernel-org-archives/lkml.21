@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873822;
-	b=I1Nc0iidrmg9rekDQDX6zIJW/fIEn03jZHp8ZsBErnlVGcbTn8Ldu5VgDwgpE138IrF9
-	 CUDbzu0ImWnO9+MGuJyySiRRNVgLQ/PZxDmPz9J1UZL03BWAaR7WEJ4wtZ9/8YTj1BhX1
-	 g56zlEEe8hmZYFWtzKy9F1H1+f1ffEjeVGnGNsYmus0X3bFeWvOIX0fTyQ7D6tPNM6Sii
-	 i0P2T7scvyhmzGXdvg59atfvB/exj8q8ruvZt0JXsFLtFU1FMsIKL6FFfJ4z1KGVsn/BG
-	 ryv5mGVwWWi/ZkFhl1g957EYlojeVpd1YMcMlevTPVjGM0ZBX8kZhP+upqp4HLQLwIw==
+	t=1797873829;
+	b=vJHDdBjD1YxTm/E1QeD+aOlCFRdTDtWur4m0pNJyw8WziDHOILcRjyMJjxNVZEhl0pZG
+	 38XhaGOup/lVpD95zEGM6epaH5T3I9G9KPvGZIcLoPKZqs7DISsLjKnp8FowAa1l41kjP
+	 LpQyKv+Uj1han1FzXzwA+F5CUJ/gB8dRwWOCClC3YTjJmRHdKzeJzVyTBvOyXYjM7Lz4A
+	 d41V6FfzgwUwRg1GIuHnmALjHgG1SsKjOCxvuAAAsjvB8N67YzLrY8MZ1IGiTE21DkdeX
+	 rLqkoek8aIJpI0VQJbbScOowSpY/O09PGWBAjA9qZYVTb1izncZDNs4aZbqRk+x8QvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
-	b=tohq2aPn8WrFK6ddYiXnQkOao+ED2ajqd2bh2lG0sLWACuPXigajYmbRVOj6fRc2t9Gr
-	 eCCIj1MERb1CfCMTCXIrsjDl4yateOeCJTZxO8KmdZx6fs2M2CwEVlqWZgpGYr3itbxiP
-	 lnbQVFnZEb3UC7AguCl0dm0h803UYFc/ZM0vmiRsH89lrcd4zEF2f18EKIcqN9SRWqioS
-	 bmtBvbx5NneqsCZ3kR1tlgsV7dHQZDYuE2FCoPX1CgNiMUBDkzQiUJQDKP2ODbmeIBCmc
-	 qdJcGSzB5QOGvID96AgNaNbYrbTXcZMei/GCm+p5YePDmFF6BsQCm72TVC8pIF3+hsw==
+	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
+	b=bDsFv27znRfpyvZ+rWwh0eJsniuewUILl3+hWGDvI37isg/hN3v17If6VsyfAGw4Q4n8
+	 XjFh/CpuKZYZ3JsRiyUHIh5eyIKVuQQA7RISrBDaVHtVysmylGdIdv0lkRw6ZkGBXGe9L
+	 gCI1/wIymFjZKhA/+8ypfHzvk1LuQFXpqoz6FvK4w2gu58371ZlgVNOgj9Oh0AXKTzIaG
+	 zprKaV/6LzONzSB0z1vWHgdCs9ARTUycW5StPOER2w6oPtbpw9ExHM/IGi5BGgc+NQO5c
+	 Yap+A0GR8PpZ3NkFH0DrKcwynqD+xqyRsTnwe0nztJBbTNjH6PsQyVUssmZvUS/QITg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ImmCsEz/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22326084258;
-	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAA60A2611;
+	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AD61F00AC4;
-	Mon, 21 Dec 2026 17:23:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImmCsEz/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41ED1F000DA;
+	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873822;
-	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	s=k20260515; t=1797873828;
+	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5mOsZHrkzq3vW6q9SWFiWx7h6K1KPEjriTqVuaT4u2F1H+PaGUBw+giYvTnZH/Cv
-	 i0eLe8WzqHO12SjmYXejshxEScwY3dAy2bSNMs4RNhnMTfaGmPLzR/UNWeGdApHhl6
-	 l96ZOrJDaYwOGPlIRB98jCJEji9xxO4npbeXRkB0wi4zSRh9xUshoqfLkVPMvzL7xT
-	 6utruT3RzZIywHOQv/d35PGweXRxuxeB4CiUSLXj2IO7d6w27q6rLIJovwWTP91Hv9
-	 jcbup7vJjKDupbg1eY5ZiK1IogjOatofzowRmnaPlBmdqpLXd1zCODTwT4GXNcrwk6
-	 mlJXVOvHq8l6A==
+	b=ImmCsEz/TWSXdPe4B4i2cMyYfreCk4wXDQ8hEEJZyGjmVL3FPtlBZJVDL07QwMHYW
+	 GUnFbXtEpZk/QZH/qeve68PV7gyI4uHDdOgQpMnbig2poLXRDikKX3ydEoEh2u7dfZ
+	 OBS/wIGd45oeF+V8ii45ZqfFUE1TkmTKZ7DRUaACY8lF+u4PJnEJEFZMC0GaO5elsW
+	 BiLdKwarwD1U9er/CN0K0VQ+YAbWhmoQ/gK+pGaELdUdi3JyLK9EoXkchyiSM1zZzx
+	 OZpNdnBXUxahuz+0/2M4F4xyhNaV0dfxHeEi5U7fZv0YMkud3JbJF90fNR6vjNuGUx
+	 Rja2d++zOSXpQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	jiri@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] devlink: fix the enum behind DEVLINK_ATTR_RELOAD_LIMITS
-Date: Mon, 21 Dec 2026 11:54:15 -0500
-Message-ID: <20261221171316.1184659-340-sashal@kernel.org>
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] soc: qcom: rpmh-rsc: Update CMD_MSGID_LEN to 4 bytes for read request
+Date: Mon, 21 Dec 2026 11:54:19 -0500
+Message-ID: <20261221171316.1184659-344-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,346 +73,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Maulik Shah <maulik.shah@oss.qualcomm.com>
 
-[ Upstream commit 6c53effab88df871c5196b4f026cdac6943283e2 ]
+[ Upstream commit 7990c024226030b7ecf424f8ed8bd0f1aca22e17 ]
 
-DEVLINK_ATTR_RELOAD_LIMITS carries enum devlink_reload_limit, the spec
-says enum devlink_reload_action. The two are unrelated, and have
-a different set of values (bits 1, 2 vs bits 0, 1).
+Newer SoC like hawi with RSC version v4.5 support 4 byte message read
+request instead of default 8 byte on older SoCs. The write request
+continues to be 8 bytes.
 
-AFAICT this is a cosmetic change - both DEVLINK_RELOAD_LIMIT_UNSPEC
-and the out of bounds bit 2 will be rejected either way because drivers
-don't declare them as supported. User will see either a policy
-validation failure or "Requested limit is not supported by the driver".
+The CMD_MSGID_LEN field is [3:0] bits. Describe the length bits as a
+GENMASK() and use FIELD_PREP() when programming 4-byte or 8-byte message
+length.
 
-While at it annotate the right enum for reload-stats-limit
-
-Link: https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> #Hawi
+Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c53effab88df` to the checked-out v7.3.6 tree.** The current
-kernel rejects the documented `devlink dev reload DEV action fw_activate
-limit no_reset` request before the driver sees it. iproute2 sends
-selector `0x3` and value `0x2`. In a focused test using v7.3.6’s own
-validator, that request returned `-EINVAL` with the current policy and
-passed with the candidate. This restores an existing administrative
-operation on supporting devices. [iproute2 request encoder](https://gith
-ub.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L2476-L2483) ·
-[Kernel reload documentation](/home/sasha/linux-
-cve/Documentation/networking/devlink/devlink-reload.rst:49) · [Bitfield
-validator](/home/sasha/linux-cve/lib/nlattr.c:66)
+This commit should be backported to the checked-out 7.3.6 tree. Hawi is
+already supported here, and RPMH reads on its RSC v4.5 controller are
+programmed with the wrong message length. The hardware tester reported
+that the SoC does not boot without this change. Older RSC versions and
+all writes keep the existing 8-byte length.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `devlink`. Action `fix`. The stated intent is
-to associate `DEVLINK_ATTR_RELOAD_LIMITS` with the reload-limit enum. |
-| 1.2 Tags | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
-| 1.3 Body | The author identifies the wrong enum and expects only a
-difference in where unsupported values are rejected. The body also
-mentions annotating the statistics attribute. It gives no affected
-version, crash trace, or user report. |
-| 1.4 Hidden impact | The body considers which **value** bits drivers
-support. Netlink also validates the **selector** independently. iproute2
-sets selector bit 0 while leaving value bit 0 clear. That distinction
-explains the failure of a valid request. |
+**Step 1.1.** Record: [soc: qcom: rpmh-rsc] [Update] [program a 4-byte
+`CMD_MSGID_LEN` for read requests on RSC v4.5 and newer, while writes
+and older controllers stay at 8 bytes].
 
-### Phase 2 — Diff
+**Step 1.2.** Record:
+- Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> on Hawi
+- Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+- Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+- Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20261007-rsc_read-v3-1-
+  7501c014fb37@oss.qualcomm.com
+- Signed-off-by: Bjorn Andersson <andersson@kernel.org> (Qualcomm
+  maintainer)
+- No Fixes:, Reported-by:, or Cc: stable tag. That absence is expected
+  for this review.
+- The pipeline trailer on the local object was ignored.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `Documentation/netlink/specs/devlink.yaml` changes by
-+14/−1 and `net/devlink/netlink_gen.c` by +1/−1. Total +15/−2. The only
-changed C object is the static policy table `devlink_reload_nl_policy`.
-|
-| 2.2 Hunks | The first YAML hunk defines `reload-limit` with `unspec=0`
-and `no-reset=1`. The second assigns that enum to the request bitfield.
-The third assigns it to the `u8` statistics field. The generated C hunk
-changes the request mask from `0x6` to `0x3`. |
-| 2.3 Mechanism | Request-validation logic error. For selector `0x3`,
-the existing check evaluates `0x3 & ~0x6` to `0x1` and returns
-`-EINVAL`. With mask `0x3`, validation passes and the handler extracts
-`0x2 & 0x3 = 0x2`, selecting `NO_RESET` alone. |
-| 2.4 Quality | The new mask matches `DEVLINK_RELOAD_LIMITS_VALID_MASK`
-in the local UAPI. The compatibility risk is specific: a client sending
-undefined selector bit 2 alongside a valid value can now receive
-`-EINVAL`. The statistics annotation also changes how schema-aware tools
-can display the existing `u8`. [UAPI definition](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:370) |
+**Step 1.3.** Record: RSC v4.5, used by Hawi, expects a 4-byte read
+message. The driver always programmed 8 bytes, which is correct for
+older SoCs and for writes. `CMD_MSGID_LEN` is bits [3:0]; the patch
+turns that into a `GENMASK()` and uses `FIELD_PREP()` for 4 or 8. The v3
+note says patch 2 of the earlier series was dropped and this change is
+unchanged and standalone. Mukesh Ojha replied on the v3 thread: without
+this patch, Hawi does not boot.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is a hardware protocol fix, not a disguised
+cleanup. The `GENMASK()`/`FIELD_PREP()` change is how the length field
+is written correctly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `f2f9dd164db079` introduced both the wrong YAML enum and
-generated mask `6`. Its parent used the UAPI mask in the handwritten
-policy. `cebe7306073d4` removed the old small-ops table. The generated
-reload policy was in use by v6.7-rc1, and both commits are ancestors of
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit shows the error arose when
-devlink commands were described for generated split operations. |
-| 3.3 File history | Recent changes include devlink index support,
-resource dumping, and nested-device descriptions. The candidate is the
-first patch in its series and needs none of those other series patches
-to correct this mask. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a general
-networking maintainer and Jiri Pirko as the devlink maintainer. Path-
-limited author history also shows Kicinski maintaining this
-specification, including its nested-device descriptions. |
-| 3.5 Prerequisites | The local tree already has the UAPI enum,
-`bitfield32` generator support, reload handler, and statistics field.
-Applying the candidate by itself and regenerating the C policy confirmed
-it is standalone. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1.** Record: `drivers/soc/qcom/rpmh-rsc.c` only. About +11/−3.
+Functions touched: the `CMD_MSGID_LEN` macro and `__tcs_buffer_write()`.
+Single-file surgical change. `CMD_MSGID_LEN` is not used anywhere else.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
-It found v1 1/8 on September 10 and v2 1/9 on September 15, 2026. For
-this patch, v2 added the commit-message sentence about statistics. In v2
-review, Sashiko identified the full-selector failure and suggested a
-`Fixes:` tag. Kicinski replied that bit 1 was the only practically
-useful limit. The iproute2 encoder confirms the selected value is bit 1
-**and** the selector includes bit 0. [v1](https://lore.kernel.org/netdev
-/20260910200312.2665792-2-kuba@kernel.org/) · [v2](https://lore.kernel.o
-rg/netdev/20260915161341.1053476-2-kuba@kernel.org/) · [Author’s reply](
-https://lore.kernel.org/netdev/20260917181926.5bb21a6b@kernel.org/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that netdev, Jiri Pirko,
-networking maintainers, and driver contributors were included. The
-retrieved discussion contains automated review and the author’s
-response. It establishes neither an independent human test nor a formal
-NAK. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-selector issue was raised in review. I found no independent field report
-or affected-user count. |
-| 4.4 Series | The other v2 patches concern port, nested-device, region,
-line-card, padding, and rate attributes. The local application and
-regeneration checks succeeded with patch 1 alone. [Series cover letter](
-https://lore.kernel.org/netdev/20260915161341.1053476-1-
-kuba@kernel.org/) |
-| 4.5 Stable discussion | The reviewer explicitly raised stable-backport
-implications on netdev. The successful stable-list search returned
-unrelated results, and narrower archive queries encountered server
-errors. A separate stable-list request remains unverified. [Review messa
-ge](https://lore.kernel.org/netdev/178958611873.22033.170375096187910352
-32@kernel.org/) |
+**Step 2.2.** Record:
+- Before: `#define CMD_MSGID_LEN 8`, then `cmd_msgid = 8`, then OR in
+  response-required and write bits. Every command, read or write, got
+  length 8 in bits [3:0].
+- After: `cmd_msgid` starts at 0 or `CMD_MSGID_RESP_REQ`. Reads on
+  `major > 4` or `(major == 4 && minor >= 5)` get `FIELD_PREP(GENMASK(3,
+  0), 4)`. Every other command gets `FIELD_PREP(..., 8)`. Writes still
+  set `CMD_MSGID_WRITE`.
+- `FIELD_PREP(GENMASK(3, 0), 8)` is 8. `CMD_MSGID_RESP_REQ` is bit 8 and
+  `CMD_MSGID_WRITE` is bit 16, so they do not overlap the length field.
+  Older controllers and all writes keep the previous msgid bits.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: Hardware protocol / quirk. The length field was a
+hardcoded value. On RSC v4.5+ reads it must be 4. The fix selects that
+length from the version already read in `rpmh_rsc_probe()`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Affected code | No function body changes. `DEVLINK_CMD_RELOAD`
-references the modified `devlink_reload_nl_policy` table and dispatches
-to `devlink_nl_reload_doit()`. [Operation
-registration](/home/sasha/linux-cve/net/devlink/netlink_gen.c:992) |
-| 5.2 Callers | Generic Netlink parses the request attributes before
-invoking the operation’s `pre_doit` and `doit` callbacks. A policy
-failure returns immediately. [Dispatch](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1092) |
-| 5.3 Callees | `validate_nla_bitfield32()` checks selector, value, and
-their consistency. Once parsing succeeds, `devlink_nl_reload_doit()`
-checks the selected limit, driver support, and action/limit combination
-before calling `devlink_reload()`. Statistics use
-`devlink_reload_stat_put()` to emit the limit as `u8`. [Reload
-handler](/home/sasha/linux-cve/net/devlink/dev.c:520) · [Statistics
-encoder](/home/sasha/linux-cve/net/devlink/dev.c:58) |
-| 5.4 Reachability | iproute2 parses `no_reset`, constructs
-`DEVLINK_CMD_RELOAD`, and emits the full UAPI selector. The command
-requires `CAP_NET_ADMIN`. Both mlx5 and bnxt implement a firmware live-
-patch path for `FW_ACTIVATE` with `NO_RESET`. [Permission
-check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
-[mlx5](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/devlink.c:228) ·
-[bnxt](/home/sasha/linux-
-cve/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:468) |
-| 5.5 Sibling patterns | The flash-overwrite bitfield already uses its
-own enum and generated mask. The reload-actions-performed field
-correctly uses `reload-action`. The mismatch identified here is on
-`reload-limits`. |
+**Step 2.4.** Record: Obviously correct for the stated hardware rule,
+and limited to one field in one function. Regression risk on existing
+SoCs is low because non-v4.5 traffic still encodes length 8. The version
+check treats every future major version above 4 the same way; that
+matches the author's description of the new format.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
-commit `1a0388846138e`. Its YAML assigns `reload-action` to `reload-
-limits`, and the compiled-source policy still specifies `6`. [Local
-YAML](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:776) · [Local
-policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:337) |
-| 6.2 Application | `git apply --check` passed for both files. I also
-applied the unmodified patch to temporary copies of the local files and
-regenerated the policy with this checkout’s YNL generator. The output
-matched the patched C file byte for byte. |
-| 6.3 Equivalent fixes | Path-limited history and direct inspection
-found no equivalent correction. The old mask is active in the registered
-reload operation. |
+**Step 3.1.** Record: In tag `v7.3.6`, `__tcs_buffer_write()` still does
+`u32 cmd_msgid = CMD_MSGID_LEN` with `#define CMD_MSGID_LEN 8`. Read
+support and the version registers are already there. `drv->ver.major`
+and `drv->ver.minor` are filled from `RSC_DRV_ID` in probe. Minor-
+version support came from `88704a0cd7190` (2023). RSC v4 register
+support came from `84684c57c9cd4` (2025). Both are ancestors of
+`v7.3.6`.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: No Fixes: tag. The behavior dates from the
+original length constant; it became wrong for Hawi once RSC v4.5 reads
+were exercised. Read support itself is `edbafe65eef2b` (7 Aug 2026, “Add
+support to read back resource settings”), which is an ancestor of
+`v7.3.6`.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — devlink is the networking device-
-management interface. This failure is confined to a privileged reload
-operation with an explicit limit. |
-| 7.2 Activity | The latest 20 local `net/devlink/` changes include
-active work on reload, regions, parameters, and rate management. The
-mask itself still blames to the original generated-policy change. |
+**Step 3.3.** Record: Recent rpmh-rsc history in this tree includes the
+read-support commit, RSC v3/v4 work, and PM-notifier devres conversion.
+None of those is a prerequisite missing from this tree. v3 of the series
+dropped the companion “Skip read requests on unsupported platforms”
+patch and a cover letter. That second patch is not in this tree and is
+not required for this change.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Maulik Shah wrote both the read API and this
+length fix. Konrad Dybcio and Abel Vesa reviewed it. Bjorn Andersson
+applied it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Administrators using iproute2 to request no-reset
-firmware activation on supporting devices. The local mlx5 and bnxt
-implementations establish concrete hardware paths. |
-| 8.2 Trigger | An authorized request with `action fw_activate limit
-no_reset`. The policy rejection is deterministic for iproute2’s encoding
-and occurs before hardware state matters. |
-| 8.3 Severity | **MEDIUM** — the kernel blocks a documented maintenance
-operation that lets an administrator require activation without reset or
-link flap. The observed failure is `-EINVAL` during validation. |
-| 8.4 Trade-off | **High benefit for affected users, low regression
-risk.** The patch restores the documented operation and confines
-stricter validation to an undefined selector bit. Passing validation
-still leaves firmware and device-specific checks in force. |
+**Step 3.5.** Record: The patch uses `msg->is_read`, `drv->ver.major`,
+`drv->ver.minor`, and `linux/bitfield.h`. All of those exist in
+`v7.3.6`. It applies on its own. Upstream object
+`7990c024226030b7ecf424f8ed8bd0f1aca22e17` is not an ancestor of
+`v7.3.6` or of `HEAD`.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For** — an established client sends the rejected
-encoding, two local drivers implement the operation, the focused test
-confirms the failure and correction, and the patch applies cleanly.
-**Against** — clients using undefined selector bit 2 can lose previously
-accepted behavior, and schema-aware statistics output can change.
-**Unresolved** — field prevalence, independent hardware testing, and
-separate stable-list discussion. |
-| 9.2 Stable rules | **1 PASS** — UAPI agreement, six validator cases,
-and byte-identical regeneration. **2 PASS** — a real iproute2 command is
-affected. **3 PASS** — a supported no-reset maintenance operation is
-blocked, a functional regression of medium severity. **4 PASS** — +15/−2
-across one spec and its generated policy. **5 PASS** — the UAPI already
-defines the operation and enum. **6 PASS** — clean application to
-v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. The documentation change
-accompanies a verified runtime fix. |
-| 9.4 Decision basis | Restoring the established userspace request
-warrants the small, independently applicable correction on this
-checkout. |
+**Step 4.1.** Record: `b4 dig` matched upstream `7990c0242260` to https:
+//patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com.
+Evolution: v1 → v2 (length expressed with `FIELD_PREP()`) → v3 (patch 2
+dropped, patch 1 unchanged). v3 is what was applied. No NAKs. Konrad and
+Abel sent Reviewed-by. Bjorn applied it as `[1/1]`. Mukesh Ojha, who
+tested it on Hawi, wrote that without this patch Hawi does not boot.
 
-### Verification
+**Step 4.2.** Record: Recipients included Bjorn Andersson, Konrad
+Dybcio, Dmitry Baryshkov, Kamal Wadhwa, Mark Brown, `linux-arm-msm`, and
+`linux-kernel`. The subsystem maintainer applied it.
 
-- **Phase 1.** Matched the supplied subject against path-limited
-  upstream history and read the full commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected `git diff`, `--numstat`, both UAPI enums, and
-  the generated policy. Confirmed four logical hunks, two files, and one
-  changed C initializer.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  commit and its parent, checked ancestry with `git merge-base --is-
-  ancestor`, and read path-limited file, author, and policy history.
-  This identifies the generated mask’s origin and the removal of the
-  handwritten policy.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read the archived v1 feedback, v2 thread, author response, and series
-  cover. Direct web access failed and some archive requests returned
-  HTTP 403/503. The retrieved mbox established the review discussion.
-  The stable-list results were inconclusive.
-- **Phase 5.** Traced registration, permission checking, attribute
-  parsing, handler dispatch, statistics encoding, and driver callbacks
-  in the checkout. Cross-checked the request construction against
-  iproute2’s released source and bundled UAPI header. [iproute2 encoder]
-  (https://github.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L
-  2476-L2483) · [iproute2 UAPI header](https://github.com/iproute2/iprou
-  te2/blob/v6.12.0/include/uapi/linux/devlink.h#L362-L373)
-- **Phase 6.** Confirmed the exact release by Git tag and Makefile,
-  checked clean application, regenerated the C file from the patched
-  local YAML, and compared it byte for byte. The tracked files were
-  unchanged by the investigation.
-- **Phase 7.** Checked `MAINTAINERS`, devlink’s Kconfig entry, and the
-  latest 20 commits scoped to `net/devlink/`.
-- **Phase 8.** Compiled the checkout’s `validate_nla_bitfield32()` in a
-  focused harness. For `(selector, value) = (3, 2)`, the result changed
-  from `-22` to `0`. `(2, 2)` passed both policies, and `(6, 2)` changed
-  from `0` to `-22`, confirming the compatibility trade-off. All six
-  assertions passed. End-to-end firmware activation on physical hardware
-  was unverified.
-- **Phase 9.** Compared the verified operation failure, diff size, test
-  results, and local applicability against
-  `Documentation/process/stable-kernel-rules.rst`. The decision rests on
-  the userspace regression and its tested policy correction.
+**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
+report is the on-hardware test: Hawi does not boot if reads use an
+8-byte msgid length.
+
+**Step 4.4.** Record: v2 also had “Skip read requests on unsupported
+platforms”. The author deferred it. This commit does not depend on it.
+
+**Step 4.5.** Record: The thread asks for the fix so Hawi can boot.
+There is no discussion of a reason to keep it out of stable. It was
+submitted 7 Oct 2026 and applied 13 Oct 2026, after the 7.3 release
+branch, which is why `v7.3.6` (23 Nov 2026) does not contain it.
+
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `__tcs_buffer_write()` is the only function
+changed.
+
+**Step 5.2.** Record: Callers in `rpmh-rsc.c` are `rpmh_rsc_send_data()`
+(active transfers, including reads) and `rpmh_rsc_write_ctrl_data()`
+(sleep/wake programming). `rpmh_rsc_send_data()` waits indefinitely for
+a free TCS. The TCS is released from the completion IRQ in
+`tcs_tx_done()`. A read that the hardware does not complete leaves that
+TCS allocated.
+
+**Step 5.3.** Record: The function writes `RSC_DRV_CMD_MSGID`,
+`CMD_ADDR`, and, for writes only, `CMD_DATA`, then updates `CMD_ENABLE`.
+
+**Step 5.4.** Record: `rpmh_read()` sets `is_read` and calls into
+`rpmh_rsc_send_data()`. Callers on the boot path in this tree:
+- `rpmh_regulator_determine_initial_mode()` from
+  `rpmh_regulator_probe()`, plus voltage and mode readback
+- `qcom_icc_bcm_get_bw()` from `qcom_icc_rpmh` probe, once per BCM
+
+Both are reachable on a normal Hawi boot. `rpmh_read()` waits up to 10
+seconds (`RPMH_TIMEOUT_MS`). If the completion IRQ never arrives, later
+active RPMH traffic can block forever in `wait_event_lock_irq()` inside
+`rpmh_rsc_send_data()`. That matches the reported boot failure. The
+hardware’s refusal of an 8-byte read is the tester’s report; the
+indefinite TCS wait is what the code does if completion never comes.
+
+**Step 5.5.** Record: `CMD_MSGID_LEN` has no other users. Sleep/wake
+writes go through the same function with `is_read` clear, so they stay
+at length 8.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is Linux 7.3.6 (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`; `git describe` is
+`v7.3.6-9106-gd1461b6bd0c5b`). The buggy assignment is in
+`v7.3.6:drivers/soc/qcom/rpmh-rsc.c`. Hawi is already in that tag
+(`qcom,hawi-rpmhpd` from `596ca99cf04f3`, plus clock, pinctrl,
+interconnect, LLCC, and other Hawi drivers). Regulator readback
+(`09d99ff7fc3c8`) is also in `v7.3.6`. The bug is in this tree; the fix
+is not in the `v7.3.6` tag.
+
+**Step 6.2.** Record: The `v7.3.6` function matches the patch context
+(`cmd_msgid = CMD_MSGID_LEN`, the same surrounding write of
+msgid/addr/data). It applies cleanly. `linux/bitfield.h` is a core
+header.
+
+**Step 6.3.** Record: No other fix for this length is in `v7.3.6`. `git
+log --grep='Skip read requests' -- drivers/soc/qcom/rpmh-rsc.c` is
+empty.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `drivers/soc/qcom/` RPMH RSC. Important, not core:
+every Qualcomm platform that uses RPMh for regulators, clocks, power
+domains, and interconnect. The behavior change is only Hawi / RSC v4.5+.
+
+**Step 7.2.** Record: The driver is mature (versioned register maps back
+to v2.7) and still actively updated for new SoCs. Hawi support landed in
+this series before 7.3.6; the read-length fix did not.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Hawi, and any other RSC with
+major > 4 or major == 4 and minor >= 5. Other Qualcomm SoCs keep the
+8-byte encoding.
+
+**Step 8.2.** Record: Triggered on boot, when the regulator and
+interconnect drivers issue `rpmh_read()`. Not a userspace-triggered
+security bug. It happens on every boot of the affected hardware.
+
+**Step 8.3.** Record: Failure mode is failure to boot the SoC, as
+reported by the Hawi tester. Severity is critical for that platform. A
+malformed read that never completes holds a TCS, and
+`rpmh_rsc_send_data()` waits forever for a free one, so later RPMH votes
+(power, clocks, bandwidth) can stall.
+
+**Step 8.4.** Record: Benefit is high: Hawi is already enabled in this
+tree and does not boot correctly. Risk is very low: one file, the old
+length is preserved for every command that is not a v4.5+ read, and the
+change was tested on that hardware.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real boot failure on hardware this tree already
+supports; tested on Hawi; reviewed by Konrad Dybcio and Abel Vesa;
+applied by the Qualcomm maintainer; tiny and behavior-preserving for
+older RSC versions; all prerequisites (`is_read`,
+`ver.major`/`ver.minor`, read API, Hawi drivers) are in `v7.3.6`.
+Against: none that hold up. The deferred “skip reads” patch is a
+separate change, not a dependency. Unresolved: no public programming
+manual was checked; the length rule comes from the author and the Hawi
+test.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Hardware test on Hawi, two
+   reviewers, maintainer applied it. Old msgid bits are unchanged.
+2. Fixes a real bug that affects users? PASS. Hawi does not boot with
+   the 8-byte read length.
+3. Important issue? PASS. Boot failure on a supported SoC.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS. Corrects an existing register field.
+6. Can apply to this tree? PASS. `v7.3.6` context matches, and the
+   symbols the patch uses are already present.
+
+**Step 9.3.** Record: This is a hardware workaround for RSC v4.5+ read
+commands, in a driver that already exists here. It is also a functional
+boot fix, not a new driver or a new API.
+
+**Step 9.4.** The 7.3.6 tree has Hawi and the RPMH read path, and it
+still programs every read as 8 bytes. That is the bug this commit fixes,
+and the fix is small enough to take.
+
+Verification:
+- [Phase 1] Parsed the message: Tested-by on Hawi, Reviewed-by Konrad
+  Dybcio and Abel Vesa, Link to the v3 msgid, maintainer SOB. No Fixes:
+  or Cc: stable.
+- [Phase 2] Diff is only `drivers/soc/qcom/rpmh-rsc.c`: `CMD_MSGID_LEN`
+  becomes `GENMASK(3, 0)`; reads on RSC >= 4.5 use length 4; everything
+  else uses length 8. `FIELD_PREP` of 8 into bits [3:0] equals the old
+  constant. Grep shows no other `CMD_MSGID_LEN` users.
+- [Phase 3] `v7.3.6` still has `#define CMD_MSGID_LEN 8` and `cmd_msgid
+  = CMD_MSGID_LEN`. `ver.major`/`ver.minor` are set in probe.
+  `edbafe65eef2b`, `84684c57c9cd4`, and `88704a0cd7190` are ancestors of
+  `v7.3.6`. Upstream `7990c0242260` is not an ancestor of `v7.3.6` or
+  `HEAD`.
+- [Phase 4] `b4 dig -c 7990c0242260` found the v3 thread. v2→v3 dropped
+  the unrelated skip-read patch. Mukesh Ojha: without this, Hawi does
+  not boot. Konrad and Abel Reviewed-by. Bjorn applied it as 1/1. `b4
+  dig -w` shows Bjorn, Konrad, linux-arm-msm, and linux-kernel were on
+  the patch.
+- [Phase 5] `__tcs_buffer_write()` is called from `rpmh_rsc_send_data()`
+  and `rpmh_rsc_write_ctrl_data()`. `rpmh_read()` callers are the RPMH
+  regulator probe/readback path and `qcom_icc_bcm_get_bw()` during
+  interconnect probe. `rpmh_rsc_send_data()` waits indefinitely for a
+  free TCS; release happens only in `tcs_tx_done()`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. `git grep qcom,hawi v7.3.6` shows Hawi drivers,
+  including `rpmhpd.c`. `596ca99cf04f3` and `09d99ff7fc3c8` are
+  ancestors of `v7.3.6`. No earlier length fix in this file.
+- [Phase 8] Failure mode from the Hawi tester is failure to boot. The
+  kernel side of a non-completing read is a TCS held until the IRQ, then
+  an indefinite wait. Severity is critical for that platform and
+  unchanged for older ones.
+- UNVERIFIED: The RSC v4.5 programming manual was not read. The 4-byte
+  requirement and the boot failure rest on the author’s description and
+  the on-hardware test, not on a datasheet check.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 15 ++++++++++++++-
- net/devlink/netlink_gen.c                |  2 +-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ drivers/soc/qcom/rpmh-rsc.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 31667f43b8488..5a01304ef9715 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -174,6 +174,18 @@ definitions:
-         value: 1
-       -
-         name: fw-activate
-+  -
-+    type: enum
-+    name: reload-limit
-+    entries:
-+      -
-+        name: unspec
-+        doc: no constraints
-+      -
-+        name: no-reset
-+        doc: >-
-+          No reset allowed, no down time allowed, no link flap and no
-+          configuration is lost.
-   -
-     type: enum
-     name: param-cmode
-@@ -775,7 +787,7 @@ attribute-sets:
-       -
-         name: reload-limits
-         type: bitfield32
--        enum: reload-action
-+        enum: reload-limit
-         enum-as-flags: true
-       -
-         name: dev-stats
-@@ -793,6 +805,7 @@ attribute-sets:
-       -
-         name: reload-stats-limit
-         type: u8
-+        enum: reload-limit
-       -
-         name: reload-stats-value
-         type: u32
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index dec00133178d1..30f01901b5877 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -334,7 +334,7 @@ static const struct nla_policy devlink_reload_nl_policy[DEVLINK_ATTR_INDEX + 1]
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- 	[DEVLINK_ATTR_RELOAD_ACTION] = NLA_POLICY_RANGE(NLA_U8, 1, 2),
--	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(6),
-+	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(3),
- 	[DEVLINK_ATTR_NETNS_PID] = { .type = NLA_U32, },
- 	[DEVLINK_ATTR_NETNS_FD] = { .type = NLA_U32, },
- 	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
+diff --git a/drivers/soc/qcom/rpmh-rsc.c b/drivers/soc/qcom/rpmh-rsc.c
+index f881af35ecfc5..1fb3a6d35eba7 100644
+--- a/drivers/soc/qcom/rpmh-rsc.c
++++ b/drivers/soc/qcom/rpmh-rsc.c
+@@ -7,6 +7,7 @@
+ #define pr_fmt(fmt) "%s " fmt, KBUILD_MODNAME
+ 
+ #include <linux/atomic.h>
++#include <linux/bitfield.h>
+ #include <linux/cpu_pm.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -86,7 +87,7 @@ enum {
+ #define TCS_AMC_MODE_TRIGGER		BIT(24)
+ 
+ /* TCS CMD register bit mask */
+-#define CMD_MSGID_LEN			8
++#define CMD_MSGID_LEN			GENMASK(3, 0)
+ #define CMD_MSGID_RESP_REQ		BIT(8)
+ #define CMD_MSGID_WRITE			BIT(16)
+ #define CMD_STATUS_ISSUED		BIT(8)
+@@ -499,13 +500,20 @@ static void __tcs_buffer_write(struct rsc_drv *drv, int tcs_id, int cmd_id,
+ 			       const struct tcs_request *msg)
+ {
+ 	u32 msgid;
+-	u32 cmd_msgid = CMD_MSGID_LEN;
++	u32 cmd_msgid;
+ 	u32 cmd_enable = 0;
+ 	struct tcs_cmd *cmd;
+ 	int i, j;
+ 
+ 	/* Convert all commands to RR when the request has wait_for_compl set */
+-	cmd_msgid |= msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
++	cmd_msgid = msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
++
++	if (msg->is_read && (drv->ver.major > 4 ||
++			     (drv->ver.major == 4 && drv->ver.minor >= 5)))
++		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 4);
++	else
++		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 8);
++
+ 	if (!msg->is_read)
+ 		cmd_msgid |= CMD_MSGID_WRITE;
+ 
 -- 
 2.53.0
 
