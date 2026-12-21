@@ -1,89 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881375;
-	b=OMzklxw9ckiV0rctJeP55jciByfqrTS55OoyMppG6lHInvHfYTfmRvFWu/Sez7Pz/7KB
-	 yNh5hwoX0pMdoImyoijx/Pg0P5+uUdg5/FzyVcGH/mY0qzKo04NT7hw6ePUult11NejlT
-	 nnCyx2ISpOBZ/e0IUTh32DmpvGawylvsVffDeHZLL7MJIZdT6gByHOhoMHZl4GFpehFpT
-	 drq1wgbkV2h2lUEmpbJazWDCbFl7q5dhGEBc0jShNT1mxaT6lm3Cn4eGmqhVJ8QO6wCT/
-	 6mZTssOwJefY5+rOzVjr5HQToEGPJXwUzj65HEeLC+w/ceJFmU2CMWpC0b7VHxvATsw==
+	t=1797881412;
+	b=ojvkkKtEeUpj+QTPh6Jrpd8geYtfzEakOiUWQb7EJUuhLafQBZea5tu+sHOBkX90Ib6B
+	 k2M1pvba0ZqCgsmlhbtt0IBETILoDJaHcy+3bJqHWI2PJcsPXHhoufdATWuLw67tGEbkG
+	 PztIN6pRsf1x5E+quSNYWbVlbSsrORgltoX1RisZbr2tVp5CxoSChSB8EbkcnmVMrp2wC
+	 nSfn4A6sLXBNBC298tZzFZzY5UIiC3CDIB3JsaZJDuhouJdxRWG3c8klu79pn9OclZ8n3
+	 6zi2GogaO33BfEKDDJhjZzuIeiH7HnHEoKpZxW71XRj/QtjpqCWK4AztAawcJsn+WGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881375;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
-	b=W3NSgwZgQGVHhjSL4GeZLrk4vi4DSRtnvisZZk2adG2LIObNWWTCh+DbaHx+5qG8a3Uz
-	 CTjSmPvf95jpKqx3hK3EI1Rjx6uISNwfmXXIPgOhcxmFErlItIoyDx0QHYpNPNNjANhey
-	 fKvyHru3TOPixxuN/LRYpEHo53URayVBBwm6CC66pyBzu7YSA6/NO2ZnsMjh6JTBj8JKh
-	 XnCNSfH+803p9QN+bxFtc/Qh9RiC2tSpFXmGX9OoHAk9Nflj8Xq4/5wYespWUb8SRak4e
-	 yLtIkzy+DROciCKAUhk0g4eKT5691flUZ1szCz7cXKEzXT0DkdOxp/oiu4jtDDSzFzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881412;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rblQtYV59rXqG44KDGGbemJr4JzTfEhXxgvUvrhys3o=;
+	b=OJdNMRnberaZuLoEJz748/l+mFLkN2LichMC05dhKnULzdAfWQNUv1zrXegU0+4CY+Oj
+	 NGnWzJgMelWC5i2dNF4ciT4aYe56VgfYLGsc/BDFgCf/4S08/Ywx20LE3fgyvzeWf199/
+	 WoNcWSUJ+Q539AOQClGVm/EQaLODCCWacAPxrtE1uhPuE6310FFLXa0XKp6UIF99qylpS
+	 tzcxpoKLBFkc7x1yfWR6COA3ckXZ2RXfWKyE6i1v9ASfk4oR9blW0gxZA4RR1Nqd08CbT
+	 Nxtwawt+YkOMhT+cclPvgrO9S0c+Wl2uGPugPWg/1oZjSus1b4wuF00DGkJ+RyLLnUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OD9uyFL7;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxqx5WKY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3162606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3162606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0E8606A336;
+	Mon, 21 Dec 2026 19:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OD9uyFL7
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38acbc73b74so535390eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:29:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797881373; x=1798486173; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
-        b=OD9uyFL7uXqE/Bebsb1iT6GPW6td0zT3C6ieH/9BIb6Bl9VC1twnFxQvgCm6fQy4WM
-         EKha9+FN+yCNBxUFVmIrK1uEa94AticjQTqx+J7+C4ZSQ7+tkQclXHseGd1C21pAq66U
-         +1sL1PVuBE6KFdtCa2rnDqeG9r9oGsSM0uKHGjpaySTiKmkUhtvgSloW57yuBLqV1sT4
-         6beZyeJ4AMhd18oZ4QzrS6xLIK9hFIFT0EzGPLaWkqpJeIQKcTbuQX6zZlln+VfoFKai
-         Z/buvP/YFUrkub0+w/I8GEKHa6c9aBX4B+471xxk3s6ybNs+JYYbTQBVNZNG+GdDXvNR
-         dGHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797881373; x=1798486173;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
-        b=FlvS2CYxm9yUlUtgDTYGZWKLKirzeiWNS2Abw2d5TSS0j7ZP0himLu/9cnBbNkw80Q
-         2k0c+E5Tk4d3+MyJC/r/uBvVM2irrEVVq2j8mwHwMUn09h0t+z+YSnEbX9s+V/40TaGD
-         43mSKzs/jDPob2ZT+GaDQ5HYmklUpdAmpgss/I8VIwsu17G1iKQGH3LNjW1cIihLVHU6
-         KXk/rfqX6BKtHHoW5GGCRZavkPGEzFc6JKMqsK84D5RmZxE+RpUw6EaZVBQQ1cMkO0VW
-         iGFbOjHEopR8hVdzv6BevQO+XRS2DhUV3Cu+7rELedfL2P/I0EiF8E70LYKx8PcAftho
-         O6kg==
-X-Gm-Message-State: AB4q+uFBdr3rNxczVk1iuXZEZYEIwnIu9Vuejg3NxjjlJNBjA5oy3o9i
-	KA1klDE7bTVSBKbzun2WDmC1H6S+kTf0Ofl+s4FgeQ3O6ic3lUCsO/ZYl2hI89+PFyhKZL0spKT
-	U9v+g09k=
-X-Gm-Gg: AZFdTZdeunDGIlZ3eqdMwnjTSBRLmlEV+yB4H/LIoXUtCjgkVaCJz73tIzzwV9k0kcL
-	3DqAOekC5qLLJbNq5vXSWUpdyJlaTf/PbUfwt1cYJGWdXMCjikYRLDWzAypCjdTlvI7D5mVUoOG
-	pqpXBehgP4biybA077s/eZhbh77RWvySdfMPnK870IQCpCUlN31yMl/AcRazWA9SJo4xtTV+oUc
-	vTX79jMVQXmd+WqKeuq0AzBipt3c+i+xUIVxtNq10Z9nWJ4DGsGwGZOhpxuvteBmrZn7Z1vRAkP
-	kFTuksQpXyaMk89gbKYMIrsSqlbSPCa5IQiaOsNNbznzcvBKSM0l4Or6e1u58cOLTBSybfbSzUK
-	Fl6GvpY8BZOTbvVkPe59Kp0HmM7IK3c9IWJQHeUs2s2m5XzM/s/KKusOpcA5+ehlrVgmey61GwJ
-	Wl7I/5gtrTYmP/cwCYQMInTvo0zH0yu9AjlEsuYszTD/OHid4EF/wG7B4rBKQ/9b8IFrKjtdUni
-	R5tHP3IPhmyGSsx55Onv2fT0iO948mcKRBufdCp5EeKcltmCHSydnoYmdKIA5+BiLWOXtd55Ufw
-	oAwIIdQ6aXfvuQH/B8W/DP6kvIx66wjupp8ngS8cOim9RHkaM6X4zYLU68OFUDVT4vyA1Ld7Y//
-	o8xSg26MCSY56LWrZgCVzYf1CpTBYFHlLh38xjdjBUKkzHtazVwDetuQ5NLUpw06dZpEANGuMlD
-	bw5SOgdblM2flkTIY=
-X-Received: by 2002:a05:7301:712:b0:38a:b8a7:832 with SMTP id 5a478bee46e88-38ad4a4957cmr884657eec.3.1797881373242;
-        Mon, 21 Dec 2026 11:29:33 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm26343723eec.21.2026.12.21.11.29.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 11:29:32 -0800 (PST)
-Message-ID: <12a57439-6ba1-441b-99ed-4724b43f56dd@kernel.dk>
-Date: Mon, 21 Dec 2026 12:29:32 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxqx5WKY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7431F000D9;
+	Mon, 21 Dec 2026 19:30:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797881411;
+	bh=rblQtYV59rXqG44KDGGbemJr4JzTfEhXxgvUvrhys3o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Pxqx5WKYGxRrY0PSQWg+1RCJXV9sWKgHWV6sqUds349Ho37kEp0U/90/U2kXSrVhl
+	 7yZoZKdqaahgeOZwWEwMqnMiKusGBqXu/UrmKY0w2JdS2r1HJch1E3u0TVyjvlIvo0
+	 b9MvPLOEU91jR4YPoeJfyqKTFX5EkNS3raFMqlcsgFA1VuQ+0YQbYFJPXXL8ACIgIa
+	 YQRDVi5mV2Y8H/uWZqOHkjXf7EMVnlnQ1E7CMjfEO4Dl5OaDPJpFLGQyLC7V4i7R/r
+	 rj5maqioDYADnQC1oXolBlfbVC40eooFeA1SuKL8nPa7kZsQMSo0SOo1Di3kWdlV+y
+	 A7qiReF0bD2Bw==
+Date: Mon, 21 Dec 2026 19:30:05 +0000
+From: Conor Dooley <conor@kernel.org>
+To: azkali.limited@gmail.com
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Sam Ravnborg <sam@ravnborg.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: display: panel: Document LG
+ LH500WX1-SD03 properly
+Message-ID: <20261221-wrongdoer-header-478cbc762f06@spud>
+References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+ <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,30 +73,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Missing signoff in the block tree
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-References: <ayPvap44K7SVmgDO@sirena.org.uk>
- <459f02ef-cecb-461e-9ef8-1fd0cbb1cbda@sirena.org.uk>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <459f02ef-cecb-461e-9ef8-1fd0cbb1cbda@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Q0LlveYNQmwPmY43"
+Content-Disposition: inline
+In-Reply-To: <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
 
-On 12/21/26 10:57 AM, Mark Brown wrote:
-> On Thu, Dec 17, 2026 at 02:19:22PM +0000, Mark Brown wrote:
->> Commit
->>
->>   a8a5057be6f46 ("md/raid5: grow stripe hash table with the size of stripe cache")
->>
->> is missing a Signed-off-by from its committer
-> 
-> This is still present today.
+--Q0LlveYNQmwPmY43
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Yes, I did not rebase for this, wasn't planning on doing that.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
--- 
-Jens Axboe
+--Q0LlveYNQmwPmY43
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl+PQAKCRB4tDGHoIJi
+0pY2AP0cjeWIAnDwH1JIf1mpAttSUGRoiwFvtjTGYSvJEHDm/AEAxvaERN7xLUVp
+wIyCpWtHRUKfECAnRwsQDTIXGPR7Vgw=
+=Bk4R
+-----END PGP SIGNATURE-----
+
+--Q0LlveYNQmwPmY43--
