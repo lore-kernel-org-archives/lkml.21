@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875285;
-	b=Otvw8PB2yDnzacATxwQvigPBt5+NKHw7+K4MeHARvNeBfj6Red/IrEDL0xISuo85L3db
-	 +n6blkAjhbtwdBGG/cveWa67ER9EOEWZrSbOImG1qsIQ1Uhy8chLmPY4iunFrnZ6JR/js
-	 jkYl0Y0HjxdD7wyyRC0Zzuzv2kMDFsd4drw45Pm97RscM7I/TjL49p/ZjCy5bbm+qd0sn
-	 xlbEJgZBQrqHgVeEq6JiDt43p+l+md2H34K+sfxisBXpPClxhDgMydR46vX49pGp+gwzi
-	 gm7NrfOgp99fwiANUPHOhbCv7Y/aw+P7fP8sd6WmsVpIoSJbd1WC2l2h2lUCoM0fcJw==
+	t=1797875296;
+	b=rrH4mwd4bh++x3rn6CQtyWrCBG4JzzL+EZTv+WsmVxHEwF/kztErvHBnVavvIFD5m9DZ
+	 6YUfLYvbqC/5rkLf1AGP1/z5oW92tBTY2jOR06bxpEi8QfYrNgMks+KH7ac6Wf1KbU4oo
+	 ze+Yz6r3CHl9yPZLZyiMiM8YL5xV+CYq7AqpiAaTtJt7HcURCPCeLBkaAiGVzOvkQ1dBo
+	 L8JrNU53kZiL0upfi2XO99IqRVPEsVHv8sw+kt7QEOVCsomPLrYvcQ75qPgyxa8gM3vBe
+	 Pz6eyz22AinWgedAReO1uaey3A/N8WYZVqnYag1jDCPN3kqRSUg0mjUDNygd4ZmxVhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875296;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
-	b=FNdF5Adj75saZfbFcVUiFzzb065BVQqp2yTFFmh6BvedXdpALuqh4IuEPGIy0Udwiwc0
-	 Btj1zKMTxJ42PT2XRkZ3GPXzPFga0VAvn643AP/pSrE6vbR9X1AAtPnC8+Uso6BfdrZJS
-	 cAznzx8pizxz+ruOxjCUEjU9+M6KitIYsHVbio4k6N3dmPfLcrQQ1H/ri4qjnUOLO/CpV
-	 CtkyKG3lXOVxwoEHELTb3PvXFoZHlQtv8EIZCBg8ZraMxX/kYx6Zac1vCSqxrp5t2hqQ5
-	 Gl/4uSvRuDInLPf/OuvltQmcIPxSpbIbLbEOqJrupsFxWTngLAi1NM9ZhtapKjeaU9g==
+	bh=ot7iwSghqjory/opTKSK2/1adbXpWs6Uda39T0UJsh8=;
+	b=mZWl5KKV7QfnCnyAwAl7cGNI11iYOAvjfRxqr2glaR0/L9JSkrhgpjOeVXZNjMET4Na5
+	 2cCath03baz1bp7dRiUgQCSAOVtaY5lAC8yP9J/5nE3sLMuBeL/gCcRxRGHCR8rZjGlTq
+	 XCcF6v6pYPodcH31Bxp7or0BP9RVe8WBLaKweff/rOIdjYh17WKcZtFgUFIyn1soWowdd
+	 c5gIScE4Hl2/VivXImvRmOgFiLtE6HI2UY1GbJrvHXVAPWaOIYuuqQWMQNHk8I7RRrtr4
+	 /kgKTuOK81mtRSXUPPvPb7ANRIMf7wOg7v2gSlEW5ncucd+bJ5ag8RzAWotG2O/1IFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDIhUuCH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAD3619A0E5;
-	Mon, 21 Dec 2026 17:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7F860D51C3;
+	Mon, 21 Dec 2026 17:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4569C1F00AC4;
-	Mon, 21 Dec 2026 17:48:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDIhUuCH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99381F000DC;
+	Mon, 21 Dec 2026 17:48:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875285;
-	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
+	s=k20260515; t=1797875296;
+	bh=ot7iwSghqjory/opTKSK2/1adbXpWs6Uda39T0UJsh8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EaTT0QwLPvj5zaR+VcXKTPUlabpk+Kdr0CwZDbTQ2WSxjaGITHwTqXU2FBHWKPjbR
-	 XGlkiwNdy3Yd7DVMmRofgeuAQdLOwkkFgNOoLHiwvpwmRowsfSHuHz3n/903IhAsC6
-	 0kcbDZ3RM4vGp5yiWngsbbrMiNVbS623HVSCpSwtxc7733UkyN01Fz5UH+mSvFJcKn
-	 zIWRYgs89lr5fuQN4KGRxHNuEYGdSyI6YNtq6mmmNUStS4PDP3Qh/PPcckPOzBiLGj
-	 E1eDO8LOhTaTpFFknh2yfDwnlfgl7aQkU0r+2AgD0/Vz+DpeinlGtTQ77e5emh60pN
-	 0VdaWFyiMdixg==
+	b=PDIhUuCHjX5QSr41CJqrRTZPiKikQPyoCVDVKa3JWyFwIULZ8yN6kcZHSu3FN4ZYy
+	 OFS4+EvunPdVKzs77e4aE2FvarrFfC2Vvie1j9pjrhFlTzNITHJI9a3OfPD7kzvVf/
+	 z6EsnQ2gq/enALEN9OV5x7fqg3HpgP0N2rpsaA+82IWaJqLGCgdf7WLw7W/xGiPjic
+	 96Qat+x2/wmIc3v87UsUdZ6/bOYisHv5b5I2o/mSicsQQblA/UQei1RMncoV+7hMJ4
+	 tvncS8UbWsjXQ+yATMP3SCu1W7hwHpQBC9OcGSfVGcyalJM4hlXMJ14C2B4dEgA+Qy
+	 4vOmmqOUtxynw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
 	Sasha Levin <sashal@kernel.org>,
 	kvalo@kernel.org,
 	davem@davemloft.net,
@@ -53,9 +53,9 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: fix potential channel crash
-Date: Mon, 21 Dec 2026 12:07:31 -0500
-Message-ID: <20261221171316.1184659-1136-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mm81x: copy new sband for each module
+Date: Mon, 21 Dec 2026 12:07:36 -0500
+Message-ID: <20261221171316.1184659-1141-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,404 +74,447 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
 
-[ Upstream commit abc142dab56c649ec11ec3615f2b3b6f50478de5 ]
+[ Upstream commit 4ec869de9c62ff34db1a31fca84c096961175035 ]
 
-If wmediumd is used together with a hwsim radio that has
-channel contexts enabled, the channel pointer can be NULL.
+the sband information existed as a single static struct and was
+directly modified in place by both the stack and the driver. If the
+regdom was ever changed to 00 where all the S1G channels are NO_IR
+and a bus module then removed, these flags would remain even after
+changing the regdom and prevent channels from being used.
 
-Track the frequency so we don't need it at that point,
-avoiding the crash but still reporting the right freq.
+Instead, make sure we copy the sband each time we init our mac80211
+hw such that when a bus module is removed the state is reset and
+flags don't persist.
 
-Link: https://patch.msgid.link/20260911154632.44cf5d8492c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20261007050000.127009-4-lachlan.hodges@morsemicro.com
+Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `abc142dab56c` to the checked-out **Linux v7.3.6** tree. Its
-transmit-status handler can pass a NULL radio-wide channel to the
-monitor even though the frame was transmitted on a valid channel. The
-patch saves the frequency with the frame, so both the frame report and
-its ACK report use the correct value. It applies cleanly, and the
-patched driver compiled against this checkout. [Local completion
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444)
+**Backport `4ec869de9c62` to the checked-out Linux v7.3.6 tree
+(`1a0388846138e`).** On this tree, MM81x gives each wireless device the
+same writable channel table. When a device registers again, cfg80211 can
+save restrictions left by the previous registration as permanent
+hardware restrictions. The patch gives each device a fresh band and
+channel table. It applies cleanly, builds against v7.3.6, and passes a
+focused test that demonstrates the stale state with the original code.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: finding |
+- **1.1 Record:** Subsystem `wifi: mm81x`. Action `copy`. The intent is
+  to initialize private S1G band state for each mac80211 hardware
+  registration.
+- **1.2 Record:** The commit has two trailers. `Signed-off-by: Lachlan
+  Hodges <lachlan.hodges@morsemicro.com>` and `Link: https://patch.msgid
+  .link/20261007050000.127009-4-lachlan.hodges@morsemicro.com`. It has
+  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailer. [Original submission](https://patch.msgid.link/20
+  261007050000.127009-4-lachlan.hodges@morsemicro.com)
+- **1.3 Record:** The author describes channels retaining `NO_IR` after
+  regulatory domain `00`, bus-module removal, and a subsequent domain
+  change. The stated cause is that the stack and driver both modify
+  static storage. The message gives the sequence and symptom, with no
+  kernel version, crash trace, or separate bug report.
+- **1.4 Record:** This is a functional fix despite the subject’s neutral
+  wording. The copy changes the lifetime of regulatory flags and
+  firmware capability bits. The series cover letter also identifies
+  shared band state as a bug. [Series cover letter](https://patch.msgid.
+  link/20261007050000.127009-1-lachlan.hodges@morsemicro.com)
+
+## Phase 2 — Diff
+
+- **2.1 Record:** One file,
+  `drivers/net/wireless/morsemicro/mm81x/mac.c`, with **37 additions and
+  10 deletions**. The patch changes two static objects and four existing
+  functions, and adds one private helper.
+- **2.2 Record:** Hunks 1–2 make the 26-channel array and band
+  descriptor read-only templates and remove the shared channel pointer
+  and count from the descriptor. Hunks 3–4 use the current device’s band
+  for firmware-response sizing, bounds checking, and channel updates.
+  Hunk 5 directs capability writes to that device’s band. Hunk 6 removes
+  the global band assignment from `mm81x_mac_config_hw()`. Hunk 7 adds
+  `mm81x_mac_set_sband()`, which copies both objects and publishes the
+  pointer after both allocations succeed. Hunk 8 calls it before scan
+  and timer initialization and before `ieee80211_register_hw()`.
+- **2.3 Record:** The bug is a lifetime and ownership error.
+  `wiphy_register()` copies each channel’s current `flags` into
+  `orig_flags`. Regulatory processing subsequently starts from
+  `orig_flags`. Reusing the array can therefore turn a temporary
+  restriction into the baseline for the next device. Copying only the
+  outer band would leave this bug intact. [Registration
+  snapshot](/home/sasha/linux-cve/net/wireless/core.c:1101) ·
+  [Regulatory baseline](/home/sasha/linux-cve/net/wireless/reg.c:1954)
+- **2.4 Record:** The change preserves the firmware-response bound and
+  the original channel defaults. Its new failure mode is `-ENOMEM`
+  during registration. Neither allocation failure publishes a partial
+  band. Both allocations are device-managed, and the driver core
+  releases managed resources on probe failure and unbind. [Managed copy
+  helper](/home/sasha/linux-cve/include/linux/device/devres.h:82) ·
+  [Device cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the writable array, band descriptor,
+  and wiphy assignment to `b1906cea00b02`, “wifi: mm81x: add mm81x Wi-Fi
+  HaLow driver.” It is an ancestor of local `HEAD` and `v7.3-rc1`, and
+  was absent from the preceding release. The bug dates to the driver’s
+  introduction in the v7.3 development cycle.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Blame, the
+  introducing commit, and ancestry independently establish local
+  applicability.
+- **3.3 Record:** Local commit `9565748578648` added the response-count
+  validation that the candidate preserves. Other local `mac.c` changes
+  concern beaconing, timer teardown, and allocation cleanup. None gives
+  the band per-device storage.
+- **3.4 Record:** Lachlan Hodges is a listed MM81x maintainer and
+  authored the original driver. Path-limited author history also shows
+  his work on beacon handling, receive processing, and monitor mode.
+  [MM81x maintainer entry](/home/sasha/linux-cve/MAINTAINERS:18398)
+- **3.5 Record:** The two earlier series commits, `48d051024430f` and
+  `71a6d9ba64ddb`, are outside local `HEAD`. The firmware bounds check
+  and both managed allocation helpers are present. Applying and building
+  the candidate alone verified that neither earlier series patch is
+  required.
+
+## Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig` found v1, patch 3/3, posted October 7, 2026.
+  The exact patch-ID lookup returned a server error. The author-and-
+  subject fallback found the submission matching the commit’s `Link`.
+  `b4 dig -a` and the cover-thread revision check found only v1. The
+  retrieved thread contains the cover and three patches, with no review
+  replies, objections, or stable nomination. [Patch
+  thread](https://lore.kernel.org/linux-
+  wireless/20261007050000.127009-4-lachlan.hodges@morsemicro.com/)
+- **4.2 Record:** `b4 dig -w` identified Lachlan Hodges, co-maintainer
+  Dan Callaghan, listed reviewer Arien Judge, and `linux-
+  wireless@vger.kernel.org` as recipients. The thread provides no
+  independent review or test endorsement.
+- **4.3 Record:** The link leads to the patch itself. A lore search for
+  `mm81x`, `NO_IR`, and `regdom` returned this series. The maintainer’s
+  account is the available report. The number of affected users is
+  unverified.
+- **4.4 Record:** Patch 1 passes the station to mac80211 on receive.
+  Patch 2 adds monitor mode. Comparing the posted and committed diffs
+  found one substantive difference in patch 3: the commit also converts
+  the intervening firmware-response bounds check to `sband->n_channels`.
+  That check exists on local `HEAD`. Use the committed diff. [Series](ht
+  tps://patch.msgid.link/20261007050000.127009-1-
+  lachlan.hodges@morsemicro.com)
+- **4.5 Record:** The exact-subject stable archive query returned no
+  match. A broader query returned two v7.3.6 release messages about
+  other changes. I found no stable-specific nomination, objection, or
+  technical reason to exclude this fix.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** The affected functions are
+  `mm81x_mac_check_fw_disabled_chans()`, `mm81x_mac_caps_init()`,
+  `mm81x_mac_config_hw()`, `mm81x_mac_register()`, and the new
+  `mm81x_mac_set_sband()`.
+- **5.2 Record:** USB and SDIO probes call `mm81x_core_register()`,
+  which calls `mm81x_mac_register()`. Registration calls
+  `mm81x_mac_config_hw()` and, with the patch, `mm81x_mac_set_sband()`.
+  `mm81x_mac_restart()` calls both the capability initializer and the
+  firmware channel checker. Restart is reached from the regulatory
+  notifier and the interface-add path. [USB probe](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/usb.c:784) · [SDIO
+  probe](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/sdio.c:559) · [Core
+  registration](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/core.c:108) ·
+  [Restart](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/mac.c:2112)
+- **5.3 Record:** `mm81x_mac_set_sband()` uses `devm_kmemdup()` and
+  `devm_kmemdup_array()`. The firmware checker calls
+  `mm81x_cmd_get_disabled_channels()` and `ieee80211_get_channel_khz()`
+  and modifies channel flags. The capability initializer writes
+  firmware-derived bits into `s1g_cap`. `ieee80211_register_hw()`
+  ultimately calls `wiphy_register()`. [Firmware channel
+  updates](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/mac.c:262) · [Capability
+  writes](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/mac.c:338) · [mac80211
+  registration](/home/sasha/linux-cve/net/mac80211/main.c:1630)
+- **5.4 Record:** The failure is visible to userspace. nl80211 exports
+  `NO_IR` and `DISABLED` channel flags. Its scan handler skips disabled
+  channels and returns `-EINVAL` when none remain. One qualification
+  matters: the author reports `NO_IR` under `00`; the kernel’s built-in
+  `00` fallback has no S1G rule and can set `DISABLED` instead. Either
+  flag can be carried into the next registration. The scan failure is
+  specifically verified for `DISABLED`. [Built-in world
+  domain](/home/sasha/linux-cve/net/wireless/reg.c:233) · [Unmatched-
+  channel handling](/home/sasha/linux-cve/net/wireless/reg.c:2018) ·
+  [nl80211 flags](/home/sasha/linux-cve/net/wireless/nl80211.c:1404) ·
+  [Scan failure](/home/sasha/linux-cve/net/wireless/nl80211.c:11408)
+- **5.5 Record:** There is a local precedent. `mt76_init_sband()` makes
+  a device-managed copy of its channel array before assigning it to the
+  band. In the patched MM81x source, references to the global templates
+  are confined to initialization. [mt76 band
+  initialization](/home/sasha/linux-
+  cve/drivers/net/wireless/mediatek/mt76/mac80211.c:318)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. This checkout
+  still assigns `&mors_band_s1ghz` directly to each wiphy, and the
+  descriptor still points at the writable global channel array. [Channel
+  array](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/mac.c:83) · [Global
+  assignment](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/mac.c:2292)
+- **6.2 Record:** All eight committed hunks passed `git apply --check
+  --verbose` with line offsets only. In a temporary copy of the local
+  driver, the patch applied with zero fuzz and Kbuild produced
+  `mm81x_core.o`, `mm81x_usb.o`, and `mm81x_sdio.o`. No source
+  adjustment was needed.
+- **6.3 Record:** Path-limited history searches and inspection of the
+  live assignment found no equivalent fix. The local firmware validation
+  commit protects the response length and leaves band ownership shared.
+
+## Phase 7 — Subsystem
+
+- **7.1 Record:** **PERIPHERAL** in reach. This is the Morse Micro Wi-Fi
+  HaLow driver. The failure can affect the entire radio for its users,
+  but the patch changes only the driver’s `mac.c`. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/Kconfig)
+- **7.2 Record:** The subsystem is active. Local history since
+  introduction includes firmware, SDIO, receive-framing, timer, beacon,
+  and bounds-check fixes. The shared band assignment survived those
+  changes.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is users of MM81x hardware
+  through USB or SDIO. Both transports select the same driver core,
+  which owns `mac.o`. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/Kconfig) · [Driver
+  Makefile](/home/sasha/linux-
+  cve/drivers/net/wireless/morsemicro/mm81x/Makefile)
+- **8.2 Record:** The trigger requires a restrictive channel state
+  followed by another registration while the core’s static storage
+  survives. The sequence requires no timing race. For the explicit
+  administrative path, a regulatory request requires `CAP_NET_ADMIN` and
+  module removal requires `CAP_SYS_MODULE`. Field frequency is
+  unverified. [Regulatory command](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20002) · [Netlink permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) · [Module-
+  removal permission check](/home/sasha/linux-
+  cve/kernel/module/main.c:812)
+- **8.3 Record:** **HIGH functional impact for the affected radio.**
+  Stale restrictions can survive a move to a domain that permits the
+  channels. If every S1G channel retains `DISABLED`, a scan has no
+  eligible frequency. The evidence establishes loss of wireless
+  functionality. It does not establish a kernel crash or security
+  impact.
+- **8.4 Record:** **High benefit for affected devices, low regression
+  risk.** The patch adds two allocations per hardware registration and
+  retains the channel count, firmware bound, and regulatory processing.
+  A focused test with the actual setup code and kernel types observed
+  stale flags and capabilities with the old assignment, clean defaults
+  with the new helper, and correct handling of either allocation
+  failure. The test used an allocator substitute and did not exercise
+  physical hardware.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes a verified local
+  ownership bug, a user-visible failure path, maintainer authorship,
+  independent application of the series member, successful driver-object
+  builds, and a before/after test. The costs are two registration-time
+  allocations. The remaining uncertainties are physical-device behavior
+  with the reporter’s regulatory database, field prevalence, and
+  independent hardware testing.
+- **9.2 Record:** The checklist below uses the checked-out [stable
+  kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:5).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | The patch copies both levels
+of mutable storage. Local builds and the focused ownership and
+allocation-failure test passed. |
+| 2. Fixes a real user bug | PASS | Re-registration can preserve old
+restrictions in `orig_flags`; nl80211 exposes and acts on those flags. |
+| 3. Important issue | PASS | Loss of usable channels can prevent
+scanning on the affected radio. |
+| 4. Small and contained | PASS | One driver file, +37/−10. Counting
+both additions and removals, the standard three-line-context rendering
+has 102 hunk lines. The identical change has 86 with two context lines
+and also passes `git apply --check`. |
+| 5. No new feature or API | PASS | The helper is private. The patch
+changes storage ownership without adding a userspace or driver API. |
+| 6. Applies to the local tree | PASS | All eight hunks apply to v7.3.6.
+The patched core and transport objects build. |
+
+- **9.3 Record:** No exception is needed. This qualifies as an ordinary
+  driver correctness fix.
+- **9.4 Record:** Backport the committed change on its own to the
+  checked-out tree. The receive and monitor-mode patches are
+  unnecessary.
+
+## Verification
+
+| Phase | Verification actions and results |
 |---|---|
-| 1.1 | **Record:** Subsystem `wifi: mac80211_hwsim`. Action `fix`. The
-claimed intent is to prevent a channel-related crash during monitoring.
-|
-| 1.2 | **Record:** The complete trailer list is `Signed-off-by:
-Johannes Berg <johannes.berg@intel.com>` and one `Link:` to the
-[original submission](https://patch.msgid.link/20260911154632.44cf5d8492
-c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid). |
-| 1.3 | **Record:** The author identifies wmediumd operating with a
-channel-context radio, a potentially NULL channel pointer, and a crash.
-The proposed fix tracks the transmit frequency. The message gives no
-affected release, crash trace, or test result. |
-| 1.4 | **Record:** This is an explicit crash fix. Tracking frequency
-also preserves the information the monitor needs to report the frame
-correctly. |
-
-### Phase 2 — Diff and correctness
-
-| Step | Record: finding |
-|---|---|
-| 2.1 | **Record:** One file,
-`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 14 insertions
-and 12 deletions across six functions. The ordinary three-line-context
-diff contains 92 changed and context lines. |
-| 2.2 | **Record:** Hunks 1–4 change `mac80211_hwsim_monitor_rx()` and
-`mac80211_hwsim_monitor_ack()` to accept a frequency and write it into
-their radiotap headers. Hunk 5 saves `channel->center_freq` in the
-original skb’s `rate_driver_data[1]`. Hunks 6–7 update the synchronous
-RX and ACK callers to pass their transmit channel’s frequency. Hunks
-8–11 declare and recover the saved frequency in the completion handler,
-move the skb control-block lookup ahead of status clearing, and pass the
-value to both monitor calls. |
-| 2.3 | **Record:** The bug is a NULL dereference on the normal
-completion path. Channel-context TX can select `chanctx_conf->def.chan`
-while `data->channel` is NULL. Completion currently passes
-`data2->channel` to helpers that dereference it when the monitor is
-running. The frame-report call occurs before the ACK decision, so the
-crash does not require an acknowledged frame. |
-| 2.4 | **Record:** The fix records the same `u32` frequency already
-sent in `HWSIM_ATTR_FREQ`. Slot 0 retains the cookie. Slot 1 has room in
-the existing driver-private array, and completion copies it to a local
-variable before `ieee80211_tx_info_clear_status()` wipes the array. Both
-radiotap fields retain their existing little-endian encoding. Regression
-risk is low. [TX frequency](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1708) · [TX
-control-block layout](/home/sasha/linux-cve/include/net/mac80211.h:1417)
-· [Status clearing](/home/sasha/linux-cve/include/net/mac80211.h:1518) |
-
-### Phase 3 — Git history
-
-| Step | Record: finding |
-|---|---|
-| 3.1 | **Record:** Blame identifies two origins. `e75129031f1c` moved
-frame monitoring into deferred completion, first present in v7.2. The
-ACK call dates to `c0e30763f7ef`, first present in v3.13, whose
-rationale assumed wmediumd lacked multichannel support. `361c3e0485c7`,
-first present in v3.15, allowed a **single-channel** radio to use
-channel contexts. All three changes are ancestors of this checkout. |
-| 3.2 | **Record:** The candidate has no `Fixes:` trailer. The
-originating diffs and release ancestry above were checked directly. |
-| 3.3 | **Record:** Local file history includes `f15350104130` for TX-
-status link reporting, `3dc723ac78a6` for TX-info length validation, and
-`87840d4a3a21` for receive handling during stop. The current completion
-handler still contains both radio-wide channel uses. |
-| 3.4 | **Record:** Johannes Berg is the listed maintainer for this
-driver and a regular contributor. His local history includes
-`87840d4a3a21` and `847f7ead7bdc` in hwsim.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 | **Record:** The private storage, cookie handling, pending queue,
-and both monitor helpers exist locally. The candidate works as the first
-patch of its series and applies independently. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: finding |
-|---|---|
-| 4.1 | **Record:** `b4 dig` matched the exact patch ID. It found v1,
-posted September 11, 2026, as patch 1/2. The retrieved thread contains
-the two submissions and no review replies, objections, revision
-requests, or stable nominations. [Original
-thread](https://lore.kernel.org/linux-wireless/20260911154632.44cf5d8492
-c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid/) |
-| 4.2 | **Record:** `b4 dig -w` and the message headers identify `linux-
-wireless@vger.kernel.org` and Johannes Berg at his `sipsolutions.net`
-and Intel addresses. The maintainer authored the patch. Independent
-review is unverified. |
-| 4.3 | **Record:** The link leads to the patch submission. The wireless
-archive search returned the series. I found no separate incident report,
-sanitizer trace, or affected-user count. |
-| 4.4 | **Record:** Patch 2/2, `41416127e37e`, changes which skb is
-reported and adds a monitor-suppression attribute. Neither is needed to
-save and recover the transmit frequency. [Companion submission](https://
-patch.msgid.link/20260911154632.c06da6d18055.Iaba24acec4c5765fbad7737641
-8b17d1b863791b@changeid) |
-| 4.5 | **Record:** Exact-subject and date-limited underlying-bug
-searches found no matching stable-list discussion. The broader search
-surfaced unrelated hwsim patches. No stable-specific endorsement or
-objection was verified. |
-
-### Phase 5 — Call paths
-
-| Step | Record: finding |
-|---|---|
-| 5.1 | **Record:** The six modified functions are
-`mac80211_hwsim_monitor_rx`, `mac80211_hwsim_monitor_ack`,
-`mac80211_hwsim_tx_frame_nl`, `mac80211_hwsim_tx_frame_no_nl`,
-`mac80211_hwsim_tx`, and `hwsim_tx_info_frame_received_nl`. |
-| 5.2 | **Record:** `monitor_rx` is called by `tx_frame_no_nl` and the
-completion handler. `monitor_ack` is called by `tx` and the completion
-handler. Both `tx_frame_*` functions are called by `tx` and
-`mac80211_hwsim_tx_frame`. `tx` is a mac80211 driver callback and is
-called by `ieee80211_hwsim_wake_tx_queue`. Generic netlink and the
-virtio receive dispatcher both call the completion handler. |
-| 5.3 | **Record:** The netlink TX helper sends the frame description
-and queues the original skb. Completion unlinks the cookie-matched skb
-under the pending-queue lock, reports it to the monitor, and calls
-`ieee80211_tx_status_irqsafe()`. The monitor helpers allocate or copy a
-report skb and deliver it through `netif_rx()`. |
-| 5.4 | **Record:** The userspace path is reachable during ordinary
-wmediumd operation. Radio creation permits channel contexts with one
-channel, while wmediumd registration checks the channel count.
-Consequently, registration can succeed for a radio whose transmit path
-uses a context-specific channel. [Radio
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6838) ·
-[Registration check](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6611) |
-| 5.5 | **Record:** The synchronous path already uses the frame’s
-selected channel. The sibling cloned-frame receive handler separately
-handles channel contexts and checks for a missing channel before its
-fallback frequency dereference. [Cloned-frame
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6488) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: finding |
-|---|---|
-| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both unsafe arguments are present in this checkout at
-lines 6444 and 6474. [Frame report](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444) · [ACK
-report](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6474) |
-| 6.2 | **Record:** `git apply --check --index` passed for the upstream
-diff. I also applied it to a temporary copy of the exact `HEAD` sources
-and compiled the combined x86-64 `mac80211_hwsim.o`. No adaptation was
-needed. |
-| 6.3 | **Record:** A path-limited history search and direct inspection
-found no equivalent local repair. The local driver stores the cookie but
-does not save a per-frame frequency for completion. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: finding |
-|---|---|
-| 7.1 | **Record:** **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` is the
-optional simulated-radio driver used to test the mac80211 networking
-stack. Exposure is specific to hosts using that driver. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
-| 7.2 | **Record:** The subsystem is active. The latest 20 local
-virtual-wireless changes include fixes to TX status, queue draining,
-userspace message validation, and shutdown handling. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: finding |
-|---|---|
-| 8.1 | **Record:** The affected population is hwsim users monitoring
-simulated wireless traffic, including test hosts running wmediumd with
-channel-context radios. |
-| 8.2 | **Record:** A valid TX completion can reach the dereference when
-the radio-wide channel is NULL, the monitor is running, and report
-allocation succeeds. This follows from the configured state without a
-timing race. Wmediumd registration requires `CAP_NET_ADMIN` in the
-relevant network namespace’s owning user namespace, and ordinary netlink
-completions must match the registered sender. Incident frequency and
-independent unprivileged setup are unverified. [Netlink
-permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 | **Record:** **CRITICAL under the requested oops
-classification.** The handler can dereference NULL in kernel context. A
-host panic was not observed, and the evidence does not establish
-privilege escalation or data corruption. |
-| 8.4 | **Record:** Benefit is high for affected test hosts. Risk is low
-because the patch carries one scalar through existing per-skb storage,
-preserves the cookie and queue locking, and leaves the userspace
-interface intact. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is a reachable kernel fault
-in local code, correct per-frame frequency reporting, a clean
-application, and successful build and focused data-path checks. The
-considerations against are limited exposure and the absence of an end-
-to-end runtime test. Independent incident frequency and external testing
-remain unverified.
-
-| 9.2 Record: stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The selected TX frequency
-survives through completion. The driver compiled, and a focused test
-verified frame and ACK frequency reporting across status clearing. |
-| Fixes a real user-affecting bug | **PASS.** A supported hwsim
-configuration reaches a NULL channel dereference with the monitor
-running. |
-| Important issue | **PASS.** Kernel oops in the simulated-radio
-transmit-status path. |
-| Small and contained | **PASS.** One driver file, 26 changed lines, 92
-lines including ordinary diff context. |
-| No new feature or API | **PASS.** The patch changes driver-private
-storage and internal helper arguments. |
-| Applies to this tree | **PASS.** Exact upstream diff accepted and
-patched driver object built on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary crash fix under the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8).
-
-**9.4 Record:** Backport the candidate alone to v7.3.6. The companion
-patch is unnecessary for this fix.
-
-### Verification
-
-- **Phase 1:** Located the upstream object by path-limited subject
-  search and read its full message and trailers with `git show`. The
-  initial searches of local `master` and `HEAD` had no subject match.
-  The mainline release-candidate history supplied the exact object.
-- **Phase 2:** Read the complete diff, counted its hunks and context,
-  and checked the frequency type, radiotap fields, private-array
-  capacity, and status-clearing implementation against the checkout.
-- **Phase 3:** Ran line-limited `git blame`, inspected the originating
-  diffs, checked ancestry against `HEAD` and the bounding release tags,
-  and searched path-limited file, author, and function history.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  archived messages. Direct HTML retrieval failed, but the public-inbox
-  mbox endpoint returned the thread and answered the wireless and stable
-  searches.
-- **Phase 5:** Traced definitions, callers, pending-queue operations,
-  radio configuration, sender checks, and virtio dispatch in the source.
-  Semcode was unavailable, so the call review used repository searches
-  and direct source reads.
-- **Phase 6:** Verified the tag, commit, Makefile version, exact
-  application against the index and worktree, and successful build of
-  the combined driver object from patched temporary sources. The tracked
-  driver files remained untouched.
-- **Phase 7:** Checked `MAINTAINERS`, driver Kconfig, hwsim
-  documentation, and the latest 20 path-limited subsystem changes.
-- **Phase 8:** Checked the monitor-running and allocation guards,
-  channel selection, netlink capability check, and registered-sender
-  check. A focused userspace test using the local kernel types, the
-  patch’s frequency operations, and the actual status-clearing helper
-  passed two pairs of frequencies completed in reverse order. Both frame
-  and ACK fields retained the expected values.
-- **Phase 9:** Compared the results with the checkout’s stable rules.
-  **Unverified:** end-to-end wmediumd execution on a booted patched
-  kernel, an independently observed crash or panic, and the number of
-  affected users.
+| 1 | Read the full Git commit and trailers, then compared them with the
+supplied message and archived submission. The subject, mechanism,
+author, sign-off, and link match. |
+| 2 | Inspected the preimage and postimage blobs, `git diff-tree`,
+`--numstat`, and all eight hunks. Traced both managed allocations,
+publication order, and driver-core cleanup. |
+| 3 | Ran line-limited blame, inspected the introducing and bounds-check
+commits, checked ancestry, and searched path-limited file and author
+history. Confirmed the introduction, local validation dependency, and
+maintainer role. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then fetched the
+cover thread with `b4 mbox -c`. Both mailboxes contained the same four
+messages. Compared the posted and committed diff lines. Direct web
+access to lore failed, but b4 recovered the thread and archive queries
+returned the two unrelated stable release messages. |
+| 5 | Semcode was unavailable. Source searches and function reads traced
+both bus probes, registration, restart, regulatory updates, flag export,
+and scan rejection. Checked the analogous mt76 implementation. |
+| 6 | Verified the release using `git describe`, the Makefile, and
+`HEAD`. Checked patch application, applied it to a temporary driver
+copy, built the three objects against the prepared v7.3.6 tree, and
+verified that the checked-out driver file remained unchanged. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and path-limited
+subsystem history. Confirmed ownership, transport scope, and recent
+activity. |
+| 8 | Inspected the privilege checks and ran the before/after ownership
+test. The old code retained the injected restrictions and capability
+bit. The patched helper returned clean defaults and left the band
+unpublished when either allocation failed. **Unverified:** physical
+MM81x reproduction, field frequency, and the reporter’s exact regulatory
+database. |
+| 9 | Checked the local stable rules, upstream commit ancestry, diff
+size with two and three context lines, and clean applicability of both
+renderings. |
 
 **YES**
 
- .../wireless/virtual/mac80211_hwsim_main.c    | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 47 ++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index bcc24eb87107d..7b9843dc233af 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -1337,7 +1337,7 @@ mac80211_hwsim_get_tx_rate(struct ieee80211_hw *hw,
- 
- static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
- 				      struct sk_buff *tx_skb,
--				      struct ieee80211_channel *chan)
-+				      u32 freq)
- {
- 	struct mac80211_hwsim_data *data = hw->priv;
- 	struct sk_buff *skb;
-@@ -1369,7 +1369,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
- 	hdr->rt_tsft = __mac80211_hwsim_get_tsf(data);
- 	hdr->rt_flags = 0;
- 	hdr->rt_rate = bitrate / 5;
--	hdr->rt_channel = cpu_to_le16(chan->center_freq);
-+	hdr->rt_channel = cpu_to_le16(freq);
- 	flags = IEEE80211_CHAN_2GHZ;
- 	if (txrate && txrate->flags & IEEE80211_RATE_ERP_G)
- 		flags |= IEEE80211_CHAN_OFDM;
-@@ -1387,8 +1387,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index 9818cb2c59e6b..c98abd5a936df 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -83,7 +83,7 @@
+ 	.max_power = 30,					\
  }
  
+-static struct ieee80211_channel mors_s1ghz_channels[] = {
++static const struct ieee80211_channel mors_s1ghz_channels[] = {
+ 	CHANS1G(1, 902, 500, IEEE80211_CHAN_S1G_NO_PRIMARY),
+ 	CHANS1G(3, 903, 500, 0),
+ 	CHANS1G(5, 904, 500, 0),
+@@ -114,11 +114,9 @@ static struct ieee80211_channel mors_s1ghz_channels[] = {
  
--static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
--				       const u8 *addr)
-+static void mac80211_hwsim_monitor_ack(u32 freq, const u8 *addr)
- {
- 	struct sk_buff *skb;
- 	struct hwsim_radiotap_ack_hdr *hdr;
-@@ -1410,7 +1409,7 @@ static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
- 					  (1 << IEEE80211_RADIOTAP_CHANNEL));
- 	hdr->rt_flags = 0;
- 	hdr->pad = 0;
--	hdr->rt_channel = cpu_to_le16(chan->center_freq);
-+	hdr->rt_channel = cpu_to_le16(freq);
- 	flags = IEEE80211_CHAN_2GHZ;
- 	hdr->rt_chbitmask = cpu_to_le16(flags);
+ /* clang-format on */
  
-@@ -1735,6 +1734,9 @@ static void mac80211_hwsim_tx_frame_nl(struct ieee80211_hw *hw,
- 	if (nla_put_u64_64bit(skb, HWSIM_ATTR_COOKIE, cookie, HWSIM_ATTR_PAD))
- 		goto nla_put_failure;
+-static struct ieee80211_supported_band mors_band_s1ghz = {
++static const struct ieee80211_supported_band mors_band_s1ghz = {
+ 	.band = NL80211_BAND_S1GHZ,
+ 	.s1g_cap.s1g = true,
+-	.channels = mors_s1ghz_channels,
+-	.n_channels = ARRAY_SIZE(mors_s1ghz_channels),
+ 	.bitrates = NULL,
+ 	.n_bitrates = 0,
+ 	.s1g_cap.cap[4] = 0x80 /* STA type sensor only for AP & STA */
+@@ -268,8 +266,10 @@ static void mm81x_mac_check_fw_disabled_chans(struct ieee80211_hw *hw)
+ 	u32 i;
+ 	struct mm81x *mors = hw->priv;
+ 	struct host_cmd_resp_get_disabled_channels *resp;
++	struct ieee80211_supported_band *sband =
++		hw->wiphy->bands[NL80211_BAND_S1GHZ];
+ 	u32 resp_len = sizeof(struct host_cmd_disabled_channel_entry) *
+-			       ARRAY_SIZE(mors_s1ghz_channels) +
++			       sband->n_channels +
+ 		       sizeof(*resp);
  
-+	/* track the frequency */
-+	info->rate_driver_data[1] = (void *)(uintptr_t)channel->center_freq;
-+
- 	genlmsg_end(skb, msg_head);
- 
- 	if (hwsim_virtio_enabled) {
-@@ -1912,7 +1914,7 @@ static bool mac80211_hwsim_tx_frame_no_nl(struct ieee80211_hw *hw,
- 
- 	mac80211_hwsim_write_tsf(data, skb, sim_tsf);
- 
--	mac80211_hwsim_monitor_rx(hw, skb, chan);
-+	mac80211_hwsim_monitor_rx(hw, skb, chan->center_freq);
- 
- 	memset(&rx_status, 0, sizeof(rx_status));
- 	rx_status.flag |= RX_FLAG_MACTIME_START;
-@@ -2276,7 +2278,7 @@ static void mac80211_hwsim_tx(struct ieee80211_hw *hw,
- 	ack = mac80211_hwsim_tx_frame_no_nl(hw, skb, channel);
- 
- 	if (ack && skb->len >= 16)
--		mac80211_hwsim_monitor_ack(channel, hdr->addr2);
-+		mac80211_hwsim_monitor_ack(channel->center_freq, hdr->addr2);
- 
- 	ieee80211_tx_info_clear_status(txi);
- 
-@@ -6397,6 +6399,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 	int i;
- 	unsigned long flags;
- 	bool found = false;
-+	u32 freq;
- 
- 	if (!info->attrs[HWSIM_ATTR_ADDR_TRANSMITTER] ||
- 	    !info->attrs[HWSIM_ATTR_FLAGS] ||
-@@ -6442,7 +6445,9 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 	if (!found)
+ 	resp = kzalloc(resp_len, GFP_KERNEL);
+@@ -282,13 +282,13 @@ static void mm81x_mac_check_fw_disabled_chans(struct ieee80211_hw *hw)
+ 	if (ret)
  		goto out;
  
--	mac80211_hwsim_monitor_rx(data2->hw, skb, data2->channel);
-+	txi = IEEE80211_SKB_CB(skb);
-+	freq = (uintptr_t)txi->rate_driver_data[1];
-+	mac80211_hwsim_monitor_rx(data2->hw, skb, freq);
- 
- 	/* Tx info received because the frame was broadcasted on user space,
- 	 so we get all the necessary info: tx attempts and skb control buff */
-@@ -6451,8 +6456,6 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 		       info->attrs[HWSIM_ATTR_TX_INFO]);
- 
- 	/* now send back TX status */
--	txi = IEEE80211_SKB_CB(skb);
--
- 	ieee80211_tx_info_clear_status(txi);
- 
- 	for (i = 0; i < IEEE80211_TX_MAX_RATES; i++) {
-@@ -6472,8 +6475,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 	if (!(hwsim_flags & HWSIM_TX_CTL_NO_ACK) &&
- 	   (hwsim_flags & HWSIM_TX_STAT_ACK)) {
- 		if (skb->len >= 16)
--			mac80211_hwsim_monitor_ack(data2->channel,
--						   hdr->addr2);
-+			mac80211_hwsim_monitor_ack(freq, hdr->addr2);
- 		txi->flags |= IEEE80211_TX_STAT_ACK;
+-	if (le32_to_cpu(resp->n_channels) > ARRAY_SIZE(mors_s1ghz_channels)) {
++	if (le32_to_cpu(resp->n_channels) > sband->n_channels) {
+ 		ret = -EINVAL;
+ 		goto out;
  	}
+ 
+-	for (i = 0; i < ARRAY_SIZE(mors_s1ghz_channels); i++) {
+-		struct ieee80211_channel *ch = &mors_s1ghz_channels[i];
++	for (i = 0; i < sband->n_channels; i++) {
++		struct ieee80211_channel *ch = &sband->channels[i];
+ 
+ 		if (ch->flags & IEEE80211_CHAN_DISABLED)
+ 			continue;
+@@ -341,7 +341,8 @@ static int mm81x_tx_h_get_max_bw(struct mm81x *mors)
+ static void mm81x_mac_caps_init(struct mm81x *mors)
+ {
+ 	struct mm81x_fw_caps *fw_caps = &mors->fw_caps;
+-	struct ieee80211_sta_s1g_cap *s1g = &mors_band_s1ghz.s1g_cap;
++	struct ieee80211_sta_s1g_cap *s1g =
++		&mors->hw->wiphy->bands[NL80211_BAND_S1GHZ]->s1g_cap;
+ 
+ #define __FW_CAP_N(_n, _cap, _bit)                \
+ 	do {                                      \
+@@ -2309,7 +2310,6 @@ static void mm81x_mac_config_hw(struct mm81x *mors)
+ 	for (i = 0; i < NUM_NL80211_BANDS; i++)
+ 		hw->wiphy->bands[i] = NULL;
+ 
+-	hw->wiphy->bands[NL80211_BAND_S1GHZ] = &mors_band_s1ghz;
+ 	hw->wiphy->interface_modes = BIT(NL80211_IFTYPE_AP) |
+ 				     BIT(NL80211_IFTYPE_STATION);
+ 	hw->wiphy->reg_notifier = mm81x_reg_notifier;
+@@ -2383,6 +2383,28 @@ static void mm81x_mac_stale_tx_status_timer_init(struct mm81x *mors)
+ 	timer_setup(&mors->stale_status.timer, mm81x_stale_tx_status_timer, 0);
+ }
+ 
++static int mm81x_mac_set_sband(struct mm81x *mors)
++{
++	struct ieee80211_supported_band *sband;
++
++	sband = devm_kmemdup(mors->dev, &mors_band_s1ghz, sizeof(*sband),
++			     GFP_KERNEL);
++	if (!sband)
++		return -ENOMEM;
++
++	sband->channels = devm_kmemdup_array(mors->dev, mors_s1ghz_channels,
++					     ARRAY_SIZE(mors_s1ghz_channels),
++					     sizeof(*mors_s1ghz_channels),
++					     GFP_KERNEL);
++	if (!sband->channels)
++		return -ENOMEM;
++
++	sband->n_channels = ARRAY_SIZE(mors_s1ghz_channels);
++	mors->hw->wiphy->bands[NL80211_BAND_S1GHZ] = sband;
++
++	return 0;
++}
++
+ int mm81x_mac_register(struct mm81x *mors)
+ {
+ 	int ret;
+@@ -2397,6 +2419,11 @@ int mm81x_mac_register(struct mm81x *mors)
+ 		return ret;
+ 
+ 	mm81x_mac_config_hw(mors);
++
++	ret = mm81x_mac_set_sband(mors);
++	if (ret)
++		return ret;
++
+ 	mm81x_mac_hw_scan_init(mors);
+ 	mm81x_mac_stale_tx_status_timer_init(mors);
  
 -- 
 2.53.0
