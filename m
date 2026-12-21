@@ -1,88 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835380;
-	b=MwuuRYrqUYHyrhVtpUCYt9jvY+QtwsEBMIK8b/bYU6xIT1wmlyhzvmQ2tKfjD8Gd5p4C
-	 zcHytX1kz4XrN8mKiICEtRWfhPwBwrYk03xK8q1/LOeiinVOlE1GxbgwxxcKPM1RaYClq
-	 F5zeAxFrIZeAvbOIci2XBRsyBoyUn8XuGgyVxRTbJheGLQmi/tg8Furg8bEcFFgZKfYN0
-	 vImYm46+oyicGoGVidDe/zlOwOMPptw8M3wzupy6BTO0SNvnHm1r+U757NRe67x9xdM6x
-	 m7Zm6pCt/3n9jctnXlgeuAab+z6CrGjgHj81+xPpwKtqWDMpblPot2aL+cjdtLmdKRg==
+	t=1797835382;
+	b=WAknFu1ZMxOHsDhYrlRsehOwTzxdEOMx5pw9iskmKj9yHVAACggiPKGsaUShPsf5BT5g
+	 hEuu0FRo0NNe3r/7G2w7Pgk64Zc0mJyv/j959nm8uZTjEsCnZPeL9bejt90NYI579Xj5n
+	 xSWGeY4+EK/lFDcpT6iAJQrmaK7qRydLXAf1fufNkseJxStMLEKzkJB5tB99FFKlFss0i
+	 LyePeh4VA16sSgNdTBXCfVUO1jIudoFa0J9Iem92dLnsJ7HqAfL5UkMkPmmVre+dAQIqZ
+	 VlL+dO2YyasXN+LOeV3hcfa7zeGmoNs6g++yldQ8wO+IoHCocw6DfklHH3bXc5jwXOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835380;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=F3gLF5PoFDTBYT71VXEnkB32Muhfucx98vMhbmQ3k1M=;
-	b=jtE7haTQEHXZwXhOilYvtCAQasjHJqc2D4PN4Q4E4Z3axCddeDzfPOoms1TTmo4bz4dC
-	 7vx8B76wwceXTTl7wwpa6wk2xOzTsdgh3aabZJhlwsEIb5qHLV7eA3LcQkONhYqg7xQBu
-	 4rHaPIoNomgIaaDAFLi7J2qYh2LknFl1LOdGjgZszmYSHU/1Wa4bRXQloFrqCkFk03u2O
-	 2K9ZbN6mnit9LtNICLOgGeG4f8wAbvUwICmyQOhgHqdUSWJtmjMU8gorOThPTYgOBcp0+
-	 hhLqwSZirRxxLMQYmkDMYBdnkYTMbzF6F6bBWCHZrAzJl0Q/e8oup9r5e5n6afb1wnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835382;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HMARC7pSz7r2LunqWMiA41+mmhoNpp/O/ml3vFHCh8I=;
+	b=ZC6/N4nEsh/osAsMuHPWXdu3IRPhFocek9YF/3xKVKeFJXxqG+bexrBWjzxn4iSD0rHV
+	 gEX8bwNBTGJdSKOPtzz3L6tQPOIKcexIzPuxuKgFFNTKRn13gtTj1GB+X5SqSRFQLJ3sC
+	 4YMcfdk1WrpiYwGuWQ1D9h6zQQJDw3Z5S465b8iF5Wwb2NwXaT5a649Hlr9ga5OG3LzUo
+	 v2Pjd1G0WzdPrZuDuylO39hKD/xAsew01b/TSIPlW4dXUD7+sx4OOQDszMnMiYdOUeXDB
+	 U9xxpSKvgyOdCh8j4aLMbm6zwICK8i+Y0YxbVHlr+0y9YWDadXmZJxxmdX6GLIO39Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=NHExJxSN;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IJZMGqEu;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C8C606A31A;
-	Mon, 21 Dec 2026 06:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C8C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D9A606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D9A606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=NHExJxSN
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL6gAweD444517, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1797835331;
-	bh=F3gLF5PoFDTBYT71VXEnkB32Muhfucx98vMhbmQ3k1M=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=NHExJxSNC1+AvSlgib/1QHgYJcSEWoBWYE3ZphKgBVU6Rlb9umUrHXKdaM/S9Ipa+
-	 qCjsi3SwsjsI8z/WN+miPzu9L1UeBf5B8b7dDza950jyykgEIIqlVHgXzAkBT4ZdZE
-	 5Mlfe+duIvpn4zDEXUhRr4LkwMaExQdMdyhLtStLkonFw3NFPaYZf0lVsfeo+QzhJ9
-	 Clxsix9qqAK2kyZdpbXoo4ZqzdcIPMjdmoVHSrf250aofLg2GBHk3TcwaFrlqY/4Au
-	 +obPsInPXlOfrXhpe39C2nwdSbumjOpcxI5bpRFt37pP4G3e5HzT6yniiIjfgSiVgK
-	 49NVaXKXNRvnA==
-Received: from RS-EX-MBS4.realsil.com.cn ([172.29.17.104])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL6gAweD444517
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 21 Dec 2026 14:42:11 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS4.realsil.com.cn (172.29.17.104) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 14:42:10 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.058; Mon,
- 21 Dec 2026 14:42:10 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
-	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
-	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>, "vladimir.oltean@nxp.com"
-	<vladimir.oltean@nxp.com>
-Subject: RE: [PATCH net-next v8 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
-Thread-Topic: [PATCH net-next v8 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
-Thread-Index: AQHdi5YsVdMnFA3Rk02A8lqgxbEuZ7dg3SKAgAY26fA=
-Date: Mon, 21 Dec 2026 06:42:10 +0000
-Message-ID: <4eacf3bb4986423e8be71d808f804b32@realsil.com.cn>
-References: <20261214064136.617-4-javen_xu@realsil.com.cn>
- <179752214377.3147.2649604744941891191@kernel.org>
-In-Reply-To: <179752214377.3147.2649604744941891191@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IJZMGqEu
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3869f03af6aso3135048eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:43:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797835381; x=1798440181; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HMARC7pSz7r2LunqWMiA41+mmhoNpp/O/ml3vFHCh8I=;
+        b=IJZMGqEuIacj+sGR8M4QPVFaDiNmqHXrBodHYmwTJ3hHdwsheWCRXZt6/D3f156VAi
+         3WZ1HYd1O25EbVYbPm3anw57hsEycaqO3RP9ei7itr5D4wOgFr8nl/Aklu4MuTL5GNOe
+         e6KviUl4033CbLx7gdI+QkB1ReX9m1Sx60Z5inh6kNyxz/VhFXXfL5DqPqmwzRIlu+dr
+         qkC5bpGYXldpCyb2/AZd/qlnx7/gcdKkd1WygKhIY0luqGVUxbotkVm1RY3Gfc+gLRRU
+         wsxRGo2voTtkrQ1uDp1HRx361P1J+A2agrB9123z3O/LcUMD6NA5tJTbgmKVLfmMHJNw
+         WlGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797835381; x=1798440181;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HMARC7pSz7r2LunqWMiA41+mmhoNpp/O/ml3vFHCh8I=;
+        b=e8sGsC35PeHvuWg0qiKMd7/F9oKkp2GNvS5dpmWyNhi1AU7JTneSP4hMNl66zutKuH
+         ir0JSBFfy5zNWjBpAfmBHQUuonS7VwtayT/Nh7zLyagb3mlKGy0+RWggDhe0NCQR0vXp
+         V4itE4IEH/Za/f2sM9RMtE4YSOlpJATt7ctEOLAW1zBgrYS9r4OHZhpsnCVTuaRZ9VMq
+         iLPsk6ic26GnOrF9ib/9PL6zBYW3D+nv082fihdGGBkn6pb5SKvQpwHPBDP3bF7xNUur
+         SqAlIYKYJL9AKU/h9XKCSg9HOjtAbx/sRXFos9YnVeBNsoXPsOKpqwskWXcgdLHeaHAS
+         3K1g==
+X-Forwarded-Encrypted: i=1; AL+hErF0vTxbBbW5P7D9k8bAxexmqM+xKDOtpNAg0WX1boZti4J6fTCVlLmghy6MeD3LdA+McJDFccd5xytmFzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwYtzbdrjkTJUmpHKqAjTX4ZXNq/FhrOks2aZN6+GdVigY2uAY
+	Zxi3K0Fmhp8ZcEKrdhk6hNOAyLqWcqgObDMzMcP6ubrIHPOsNbGVbcj/
+X-Gm-Gg: AZFdTZdj3aLvZuCMXHPSHCiZbXkB9OOjRiDf45OFr55bkft8sWwT644dPxR11EFXqJB
+	MN5NADuKUTy3JLueAnPz+Emz6FflpK1vnEmska3Lha7xVaNWLDuC5nnm0rGf0AIMsAaZnwUXOW1
+	lzA/9c2cKVWy2hm5fCmJ3lvj3Z4vWszQh7mLC/ZO7F/W/qgQw+WrU/ZU4uoPCx86ApvZRfRaEK+
+	Tx1OtYLzptwqUKAvoKlW0vLsXPx5d8I/xE+17l9GRz7Ctxza3B2dDJKMFlGA+LbC+X15LoQY9oz
+	QDPtLZkxu1YqHijCgXHUveW4rXEcxgUB0ZJNGhbKMO2NuVQcszBgqmI7Sb9alO063ksxalEEyhK
+	YzE+sQu8bwT29gaAx4TkHhHVDOF4pH9iAuDPAT6eO2yS4m7oYZCvaUYAFp00uNP9Ks9LnJM2DQh
+	IhmueDdOZ8dsra0Xa06PKzLBbBElwYAi7f/rh2aaplPzXemHiZrcZLCCx4BtQ9P5bm0VDvMyvhL
+	SSW1NCzaMTIEfJ6tPrhYN8pqgr63uptQmK1rr5lOCZ/dVGqadS/Rw4ZhFZoNBjaMRjsTTmp05VJ
+	dqrVjXLOtQMPikiYA1Kye95RK17R82nj2Am0rNh4yOYluLyqYiCd6fYnXDW6Uec=
+X-Received: by 2002:a05:7301:1926:b0:38a:4653:4fd5 with SMTP id 5a478bee46e88-38a9a30abf9mr9591537eec.14.1797835380919;
+        Sun, 20 Dec 2026 22:43:00 -0800 (PST)
+Received: from penguin.lxd ([12.187.136.98])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm23283106eec.6.2026.12.20.22.42.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 22:42:50 -0800 (PST)
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+To: hannes@cmpxchg.org,
+	yosry@kernel.org,
+	nphamcs@gmail.com,
+	chengming.zhou@linux.dev,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	kanchanapsridhar2026@gmail.com,
+	linux-kernel@vger.kernel.org
+Cc: rientjes@google.com,
+	willy@infradead.org,
+	senozhatsky@chromium.org,
+	baohua@kernel.org
+Subject: [PATCH v8 04/10] mm: zswap: Batched objcg charging/referencing and pool referencing
+Date: Sun, 20 Dec 2026 22:42:32 -0800
+Message-Id: <20261221064238.7333-5-kanchanapsridhar2026@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
+References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,218 +109,329 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Pg0KPlRoYW5rIHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZv
-dW5kIDYgcG90ZW50aWFsDQo+aXNzdWUocykgdG8gY29uc2lkZXIuDQo+DQo+Q3JpdGljYWw6IDAg
-wrcgSGlnaDogMCDCtyBNZWRpdW06IDQgwrcgTG93OiAyDQo+DQo+SWYgeW91IGJlbGlldmUgbm9u
-ZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBpc3N1
-ZSBvZg0KPk1lZGl1bSBzZXZlcml0eSBvciBoaWdoZXIgYW5kIGV4cGxhaW4gd2h5IHRoZSBBSSBp
-cyB3cm9uZy4NCj5JZiBhbnkgb2YgdGhlbSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4gdG8g
-cmVzcGluLCBwbGVhc2UgbGV0IHBhdGNod29yayBrbm93DQo+YnkgaW5jbHVkaW5nICJwdy1ib3Q6
-IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChvbmUgc3Vj
-aA0KPnJlcGx5IHBlciBzZXJpZXMgaXMgZW5vdWdoKS4NCj4NCj4tIFtNZWRpdW1dIHJ0bDgxMjdh
-X3B0cF9od3RzdGFtcF9kaXNhYmxlKCkgaW4NCj4gIGRyaXZlcnMvbmV0L3BoeS9yZWFsdGVrL3Jl
-YWx0ZWtfcHRwLmMgZW5kcyB3aXRo4oCmDQo+LSBbTWVkaXVtXSBydGw4MTI3YV9wdHBfcG1fZ2V0
-KCkgb25seSBjaGVja3MNCj4gIHBtX3J1bnRpbWVfZ2V0X2lmX2FjdGl2ZShwaHlkZXYtPm1kaW8u
-YnVzLT5wYXJlbnQpID4gMC4NCj4tIFtNZWRpdW1dIHB0cC0+bG9jayBvbmx5IHNlcmlhbGl6ZXMg
-UFRQIG9wZXJhdGlvbnMgYWdhaW5zdCBlYWNoIG90aGVyLg0KPi0gW01lZGl1bV0gVGhlIFBUUCBi
-bG9jayBzdGF0ZSAocmF0ZSByZWdpc3RlciBwcm9ncmFtbWVkIHRvIDAsIFN5bmNFIG9mZiwNCj4g
-IHRpbWVzdGFtcCBJUlFzIG9mZiwgUFRQX0NUTF9FTiBjbGVhcmVkKSBpcyBzZXQgb25seSBvbmNl
-LCBpbuKApg0KPi0gW0xvd10gVGhlIG5ldyBvcHRpb25hbCBib29sIFJFQUxURUtfUEhZX1BUUCBp
-bg0KPiAgZHJpdmVycy9uZXQvcGh5L3JlYWx0ZWsvS2NvbmZpZyBpcyAnZGVmYXVsdCB5Jy4NCj4t
-IFtMb3ddIG5ldDogcGh5OiByZWFsdGVrOiByZXRhaW4gZGVhZCBkZXZtIHJlc291cmNlcyBvbg0K
-PiAgcnRsODEyN2FfcHRwX3Byb2JlKCkgZXJyb3INCj4NCj4tLQ0KPg0KPm5ldDogcGh5OiByZWFs
-dGVrOiBhZGQgUFRQIGNsb2NrIHN1cHBvcnQgZm9yIFJUTDgxMjdhDQo+DQo+VGhpcyBwYXRjaCBy
-ZWdpc3RlcnMgYSBQVFAgaGFyZHdhcmUgY2xvY2sgZm9yIHRoZSBQVFAgYmxvY2sgaW4gdGhlIGlu
-dGVybmFsIFBIWQ0KPm9mIFJUTDgxMjdBIChSVEw4MjYxQykuIFRoZSBibG9jayBpcyBhY2Nlc3Nl
-ZCB0aHJvdWdoIHZlbmRvciBNTUQNCj5yZWdpc3RlcnMuIEF0IHByb2JlIHRoZSBQVFAgYmxvY2sg
-aXMgcHV0IGludG8gYSBjbGVhbiBzdGF0ZSwgYW5kIFBIQyBvcGVyYXRpb25zDQo+cmV0dXJuIC1F
-QlVTWSB3aGlsZSB0aGUgTUFDIGlzIHJ1bnRpbWUgc3VzcGVuZGVkLg0KPg0KPj4gZGlmZiAtLWdp
-dCBhL2RyaXZlcnMvbmV0L3BoeS9yZWFsdGVrL0tjb25maWcNCj4+IGIvZHJpdmVycy9uZXQvcGh5
-L3JlYWx0ZWsvS2NvbmZpZyBpbmRleCBhNzQxYjM0ZDE5M2VkLi40Njc4NDQ2MWNiZDgwDQo+PiAx
-MDA2NDQNCj4+IC0tLSBhL2RyaXZlcnMvbmV0L3BoeS9yZWFsdGVrL0tjb25maWcNCj4+ICsrKyBi
-L2RyaXZlcnMvbmV0L3BoeS9yZWFsdGVrL0tjb25maWcNCj4+IEBAIC0xMyw0ICsxMywxNSBAQCBj
-b25maWcgUkVBTFRFS19QSFlfSFdNT04NCj4+ICAgICAgIGhlbHANCj4+ICAgICAgICAgT3B0aW9u
-YWwgaHdtb24gc3VwcG9ydCBmb3IgdGhlIHRlbXBlcmF0dXJlIHNlbnNvcg0KPj4NCj4+ICtjb25m
-aWcgUkVBTFRFS19QSFlfUFRQDQo+PiArICAgICBib29sICJQVFAgc3VwcG9ydCBmb3IgUmVhbHRl
-ayBQSFlzIg0KPj4gKyAgICAgZGVmYXVsdCB5DQo+DQo+W1NldmVyaXR5OiBMb3ddDQo+VGhpcyBp
-c24ndCBhIGJ1ZywgYnV0IGlzIHRoZXJlIGEgcmVhc29uIGZvciBkZWZhdWx0IHkgaGVyZT8NCj4N
-Cg0KRHJvcHBlZC4NCg0KPkRvY3VtZW50YXRpb24va2J1aWxkL2tjb25maWctbGFuZ3VhZ2UucnN0
-IGFza3MgbmV3IG9wdGlvbnMgdG8gZGVmYXVsdCB0byBuDQo+IndpdGggZmV3IGV4Y2VwdGlvbnMi
-LiBUaGUgc2libGluZyBSRUFMVEVLX1BIWV9IV01PTiBoYXMgbm8gZGVmYXVsdCwgYW5kDQo+bm90
-aGluZyBpbiBkcml2ZXJzL25ldC9waHkvS2NvbmZpZyB1c2VzIGRlZmF1bHQgeS4NCj4NCj5XaXRo
-IGRlZmF1bHQgeSwgbWFrZSBvbGRjb25maWcgc2lsZW50bHkgdHVybnMgdGhpcyBvbiBmb3IgYW55
-IGV4aXN0aW5nIGNvbmZpZyB0aGF0DQo+YWxyZWFkeSBoYXMgUkVBTFRFS19QSFksIFBUUF8xNTg4
-X0NMT0NLIGFuZA0KPk5FVFdPUktfUEhZX1RJTUVTVEFNUElORy4gVGhvc2Ugc3lzdGVtcyBnZXQg
-dGhlIG5ldyBQSEMsIGFuZCB0aGUNCj5wcm9iZS9yZW1vdmUgdGltZSBQSFkgcmVzZXQgZGlzY3Vz
-c2VkIGJlbG93Lg0KPg0KPj4gKyAgICAgZGVwZW5kcyBvbiBQVFBfMTU4OF9DTE9DSyAmJiBORVRX
-T1JLX1BIWV9USU1FU1RBTVBJTkcNCj4NCj5bIC4uLiBdDQo+DQo+PiBkaWZmIC0tZ2l0IGEvZHJp
-dmVycy9uZXQvcGh5L3JlYWx0ZWsvcmVhbHRla19wdHAuYw0KPj4gYi9kcml2ZXJzL25ldC9waHkv
-cmVhbHRlay9yZWFsdGVrX3B0cC5jDQo+PiBuZXcgZmlsZSBtb2RlIDEwMDY0NA0KPj4gaW5kZXgg
-MDAwMDAwMDAwMDAwMC4uOGQxNTYwMzRiNWRhZg0KPj4gLS0tIC9kZXYvbnVsbA0KPj4gKysrIGIv
-ZHJpdmVycy9uZXQvcGh5L3JlYWx0ZWsvcmVhbHRla19wdHAuYw0KPg0KPlsgLi4uIF0NCj4NCj4+
-ICtzdGF0aWMgaW50IHJ0bDgxMjdhX3B0cF9od3RzdGFtcF9kaXNhYmxlKHN0cnVjdCBydGw4MTI3
-YV9wdHAgKnB0cCkgew0KPg0KPlsgLi4uIF0NCj4NCj4+ICsgICAgIHJldCA9IHJ0bDgxMjdhX3B0
-cF9tb2RpZnkocHRwLCBSVEw4MTI3QV9QVFBfQ1RMLA0KPj4gKyAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICBSVEw4MTI3QV9QVFBfQ1RMX0VOLCAwKTsNCj4+ICsgICAgIGlmIChyZXQpDQo+
-PiArICAgICAgICAgICAgIGdvdG8gb3V0Ow0KPj4gKw0KPj4gKyAgICAgcmV0ID0gcnRsODEyN2Ff
-cHRwX21vZGlmeShwdHAsIFJUTDgxMjdBX1BIWV9SU1RfQ1RMLCAwLA0KPj4gKyAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICBSVEw4MTI3QV9QSFlfUlNUKTsNCj4NCj5bU2V2ZXJpdHk6IExv
-d10NCj5UaGlzIGlzbid0IGEgYnVnLCBidXQgdGhlIGRldm0gcmVzb3VyY2VzIHRha2VuIGhlcmUg
-b3V0bGl2ZSBhIGZhaWxlZCBQVFAgc2V0dXAuDQo+DQoNCkZpeGVkLCB0aGUgY29udGV4dCBpcyBu
-b3cgYWxsb2NhdGVkIHdpdGgga3phbGxvYyBhbmQgZnJlZWQgb24gZXJyb3IuDQoNCj5ydGxfaW50
-ZXJuYWxfbmJhc2V0X3Byb2JlKCkgZGVsaWJlcmF0ZWx5IHN3YWxsb3dzIGFueSBlcnJvciBmcm9t
-DQo+cnRsODEyN2FfcHRwX3Byb2JlKCksIGxvZ3MgYSB3YXJuaW5nIGFuZCByZXR1cm5zIDAuIHBo
-eV9wcm9iZSgpIHRoZW4NCj5zdWNjZWVkcywgc28gdGhlIGRyaXZlciBjb3JlIG5ldmVyIHJ1bnMg
-ZGV2cmVzX3JlbGVhc2VfYWxsKCkgZm9yDQo+cGh5ZGV2LT5tZGlvLmRldi4NCj4NCj5TdXBwb3Nl
-IHJ0bDgxMjdhX3B0cF9wcm9iZSgpIGZhaWxzIGFmdGVyIHRoaXMgYWxsb2NhdGlvbiwgZm9yIGV4
-YW1wbGUgaW4NCj5kZXZtX211dGV4X2luaXQoKSwgcG1fcnVudGltZV9yZXN1bWVfYW5kX2dldCgp
-LA0KPnJ0bDgxMjdhX3B0cF9od3RzdGFtcF9kaXNhYmxlKCksIHJ0bDgxMjdhX3B0cF9hZGpmaW5l
-KCkgb3INCj5wdHBfY2xvY2tfcmVnaXN0ZXIoKS4gVGhlIHN0cnVjdCBydGw4MTI3YV9wdHAgc3Rh
-eXMgYXR0YWNoZWQgdG8gdGhlIGRldmljZSB1bnRpbA0KPnRoZSBQSFkgZHJpdmVyIGlzIHVuYm91
-bmQuIFdpdGggQ09ORklHX0RFQlVHX01VVEVYRVMsIHRoZQ0KPm11dGV4X2Rlc3Ryb3kgYWN0aW9u
-IHRoYXQgZGV2bV9tdXRleF9pbml0KCkgcmVnaXN0ZXJzIHN0YXlzIGF0dGFjaGVkIHRvby4NCj5w
-aHlkZXYtPnByaXYgaXMgc3RpbGwgTlVMTCBpbiB0aGF0IGNhc2UsIHNvIG5vdGhpbmcgd2lsbCBl
-dmVyIHVzZSB0aGVtLg0KPg0KPlRoZSBjb3N0IGlzIGJvdW5kZWQgYW5kIGV2ZXJ5dGhpbmcgaXMg
-cmVsZWFzZWQgb24gdW5iaW5kLCBzbyB0aGlzIGlzIG9ubHkgZGVhZA0KPm1lbW9yeSBmb3IgdGhl
-IGJvdW5kIGxpZmV0aW1lIG9mIHRoZSBQSFkuIFdvdWxkIGl0IGJlIGNsZWFuZXIgdG8gd3JhcCB0
-aGUgUFRQDQo+c2V0dXAgaW4gZGV2cmVzX29wZW5fZ3JvdXAoKS9kZXZyZXNfcmVsZWFzZV9ncm91
-cCgpLCBzbyBhIGZhaWxlZCBQVFAgcHJvYmUNCj5kcm9wcyBpdHMgcmVzb3VyY2VzPyBBbHRlcm5h
-dGl2ZWx5LCBwbGFpbiBremFsbG9jKCkgYW5kIG11dGV4X2luaXQoKSBjb3VsZCBiZQ0KPmZyZWVk
-IG9uIHRoZSBlcnJvciBwYXRocyBhbmQgaW4gcnRsODEyN2FfcHRwX3JlbW92ZSgpLg0KPg0KPltT
-ZXZlcml0eTogTWVkaXVtXQ0KPldoYXQgZG9lcyBzZXR0aW5nIGJpdCAxNSBvZiAweGE2NDAgcmVz
-ZXQgaGVyZT8NCj4NCg0KVGhpcyBiaXQgcmVzZXRzIHRoZSB3aG9sZSBQSFksIHdoaWNoIGlzIHJl
-cXVpcmVkIGZvciB0aGUgUFRQIGNvbmZpZ3VyYXRpb24gdG8gdGFrZSBlZmZlY3QuIFdyaXRpbmcg
-MSB0cmlnZ2VycyBpdCwgbm8gY2xlYXIgb3Igd2FpdCBpcyBuZWVkZWQuIEl0IGlzIG9ubHkgd3Jp
-dHRlbiBpbiBwcm9iZSwgYmVmb3JlIHRoZSBNQUMgYXR0YWNoZXMgdGhlIFBIWSwgYW5kIGluIHJl
-bW92ZSwgYWZ0ZXIgdGhlIE1BQyBkZXRhY2hlZCBpdC4gVjkgc3VwcHJlc3NlcyB0aGUgc3lzZnMg
-dW5iaW5kIG9mIHRoZSBQSFkgZHJpdmVyLg0KDQo+VGhlIGNvbW1pdCBtZXNzYWdlIGxpc3RzIHRo
-ZSBwcm9iZSB0aW1lIGNsZWFuIHN0YXRlIGFzIFN5bmNFIG9mZiwgdGltZXN0YW1wDQo+aW50ZXJy
-dXB0cyBvZmYsIFBUUF9DVExfRU4gY2xlYXJlZCBhbmQgdGhlIGZyZXF1ZW5jeSBhZGp1c3RtZW50
-IGNsZWFyZWQuIEl0DQo+ZG9lc24ndCBtZW50aW9uIGEgUEhZIHJlc2V0IG9uIHByb2JlIG9yIHJl
-bW92ZS4gMHhhNjQwIGlzbid0IHVzZWQgYW55d2hlcmUNCj5lbHNlIGluIGRyaXZlcnMvbmV0LCBz
-byB0aGUgdHJlZSBkb2Vzbid0IHNob3cgd2hhdCBpdCBhZmZlY3RzLg0KPg0KPkEgZmV3IHRoaW5n
-cyBhYm91dCBob3cgdGhlIHJlc2V0IGlzIGlzc3VlZCBsb29rIHF1ZXN0aW9uYWJsZS4NCj4NCj5O
-b3RoaW5nIHdhaXRzIGZvciB0aGUgcmVzZXQgdG8gZmluaXNoLiBJbiBydGw4MTI3YV9wdHBfcHJv
-YmUoKSB0aGUgbmV4dCBzdGVwIGlzOg0KPg0KPiAgICAgICAgcmV0ID0gcnRsODEyN2FfcHRwX2h3
-dHN0YW1wX2Rpc2FibGUocHRwKTsNCj4gICAgICAgIGlmICghcmV0KQ0KPiAgICAgICAgICAgICAg
-ICByZXQgPSBydGw4MTI3YV9wdHBfYWRqZmluZSgmcHRwLT5pbmZvLCAwKTsNCj4NCj5UaGF0IHdy
-aXRlcyBDRkdfVElNRSBOU19MTy9OU19ISSwgaXNzdWVzIFJBVEVfV1JJVEUgdGhyb3VnaA0KPkNM
-S19DRkcuRVhFQyBhbmQgcG9sbHMgZm9yIEVYRUMgdG8gY2xlYXIuIElmIHRoZSBibG9jayBpcyBz
-dGlsbCBpbiByZXNldCwgY291bGQgdGhvc2UNCj53cml0ZXMgYmUgbG9zdD8gQW4gRVhFQyBiaXQg
-dGhhdCByZWFkcyAwIHN0cmFpZ2h0IGF3YXkgd291bGQgdGhlbiBiZSB0YWtlbiBhcw0KPnN1Y2Nl
-c3MuDQo+DQo+Tm90aGluZyBldmVyIGNsZWFycyB0aGUgYml0IGVpdGhlci4gQmVjYXVzZSB0aGlz
-IGlzIGEgcmVhZC1tb2RpZnktd3JpdGUgd2l0aCBtYXNrDQo+MCwgZXZlcnkgb3RoZXIgYml0IG9m
-IDB4YTY0MCB0aGF0IHJlYWRzIGFzIDEgaXMgYWxzbyB3cml0dGVuIGJhY2suIERvZXMgdGhlIGJp
-dA0KPmNsZWFyIGl0c2VsZj8NCj4NCj5UaGUgc2FtZSByZXNldCBydW5zIGFnYWluIGZyb20gcnRs
-ODEyN2FfcHRwX3JlbW92ZSgpLCBmb3IgZXhhbXBsZSBvbiBhIHN5c2ZzDQo+dW5iaW5kIG9mIHRo
-ZSBQSFkgZHJpdmVyIHdoaWxlIHI4MTY5IHN0aWxsIGRyaXZlcyB0aGUgbGluay4gSWYgaXQgcmVz
-ZXRzIG1vcmUgdGhhbg0KPnRoZSBQVFAgYmxvY2ssIGNvdWxkIHRoYXQgZHJvcCB0aGUgbGluayBh
-bmQgZGlzY2FyZCB0aGUgUEhZIGNvbmZpZ3VyYXRpb24gcjgxNjkNCj5hcHBsaWVkLCB3aXRob3V0
-IHRoZSBNQUMga25vd2luZz8NCj4NCj5MYXRlciBpbiB0aGUgc2VyaWVzLCBpbiAibmV0OiBwaHk6
-IHJlYWx0ZWs6IGFkZCBoYXJkd2FyZSB0aW1lc3RhbXBpbmcgZm9yDQo+UlRMODEyN2EiLCBfX3J0
-bDgxMjdhX3B0cF9od3RzdGFtcF9lbmFibGUoKSBhbHNvIGlzc3VlcyB0aGlzIHJlc2V0IG9uIGV2
-ZXJ5DQo+aHd0c3RhbXBfc2V0IGVuYWJsZSBhbmQgZGlzYWJsZS4gVXNlcnNwYWNlIGNhbiB0aGVu
-IHRyaWdnZXIgaXQgdG9vLg0KPg0KPj4gK291dDoNCj4+ICsgICAgIG11dGV4X3VubG9jaygmcHRw
-LT5sb2NrKTsNCj4+ICsNCj4+ICsgICAgIHJldHVybiByZXQ7DQo+PiArfQ0KPj4gKw0KPj4gKy8q
-IFRoZSBQSFkgaXMgYWNjZXNzZWQgdGhyb3VnaCB0aGUgTUFDLCB3aGljaCBtYXkgYmUgc3VzcGVu
-ZGVkIHdoaWxlDQo+PiArICogdGhlcmUgaXMgbm8gbGluayBvciBkdXJpbmcgc3lzdGVtIHN1c3Bl
-bmQuIERvbid0IHJlc3VtZSBpdCBmb3IgdGhlDQo+PiArICogUEhDLCBmYWlsIGluc3RlYWQuIFJl
-dHVybnMgMCB3aXRoIGEgcmVmZXJlbmNlIHRha2VuLCBvciAtRUJVU1kuDQo+PiArICovDQo+PiAr
-c3RhdGljIGludCBydGw4MTI3YV9wdHBfcG1fZ2V0KHN0cnVjdCBydGw4MTI3YV9wdHAgKnB0cCkg
-ew0KPj4gKyAgICAgLyogV2l0aG91dCBDT05GSUdfUE0gdGhlIE1BQyBpcyBhbHdheXMgcG93ZXJl
-ZCAqLw0KPj4gKyAgICAgaWYgKCFJU19FTkFCTEVEKENPTkZJR19QTSkpDQo+PiArICAgICAgICAg
-ICAgIHJldHVybiAwOw0KPj4gKw0KPj4gKyAgICAgaWYgKHBtX3J1bnRpbWVfZ2V0X2lmX2FjdGl2
-ZShwdHAtPnBoeWRldi0+bWRpby5idXMtPnBhcmVudCkgPiAwKQ0KPj4gKyAgICAgICAgICAgICBy
-ZXR1cm4gMDsNCj4NCj5bU2V2ZXJpdHk6IE1lZGl1bV0NCj5Eb2VzIHRoaXMgY2hlY2sgY292ZXIg
-dGhlIHN5c3RlbSBzdXNwZW5kIGNhc2UgdGhlIGNvbW1lbnQgbWVudGlvbnM/DQo+DQoNCkZpeC4g
-djkgbWFya3MgdGhlIFBUUCBibG9jayBzdXNwZW5kZWQgZnJvbSB0aGUgUEhZIHN1c3BlbmQgY2Fs
-bGJhY2sgYW5kIHRoZSBQSFkgb3BlcmF0aW9ucyByZXR1cm4gLUVCVVNZIHRoZW4uDQoNCj5EdXJp
-bmcgc3lzdGVtIHNsZWVwLCBydGw4MTY5X3N1c3BlbmQoKSB0YWtlcyB0aGUgTUFDIGRvd24gYW5k
-IG1heSBnYXRlIGl0cw0KPmNsb2NrLCBidXQgaXQgbGVhdmVzIHRoZSBydW50aW1lIFBNIHN0YXR1
-cyBhbG9uZToNCj4NCj5kcml2ZXJzL25ldC9ldGhlcm5ldC9yZWFsdGVrL3I4MTY5X21haW4uYzpy
-dGw4MTY5X3N1c3BlbmQoKSB7DQo+ICAgIC4uLg0KPiAgICAgICAgcnRsODE2OV9uZXRfc3VzcGVu
-ZCh0cCk7DQo+ICAgICAgICBpZiAoIWRldmljZV9tYXlfd2FrZXVwKHRwX3RvX2Rldih0cCkpKQ0K
-PiAgICAgICAgICAgICAgICBjbGtfZGlzYWJsZV91bnByZXBhcmUodHAtPmNsayk7DQo+ICAgIC4u
-Lg0KPn0NCj4NCj5JZiB0aGUgTUFDIHdhcyBSUE1fQUNUSVZFIChsaW5rIHVwKSwgcG1fcnVudGlt
-ZV9nZXRfaWZfYWN0aXZlKCkga2VlcHMNCj5yZXR1cm5pbmcgMSB1bnRpbCBfX2RldmljZV9zdXNw
-ZW5kX2xhdGUoKSBkaXNhYmxlcyBydW50aW1lIFBNLiBEdXJpbmcgdGhhdA0KPndpbmRvdyBQSEMg
-b3BlcmF0aW9ucyBwYXNzIHRoaXMgY2hlY2suIFRoZXkgdGhlbiBkbw0KPnI4MTY4X3BoeV9vY3Bf
-d3JpdGUvcmVhZCBNTUlPIG9uIGEgTUFDIHRoYXQgaXMgYWxyZWFkeSBzdXNwZW5kZWQgYW5kDQo+
-cG9zc2libHkgY2xvY2sgZ2F0ZWQuDQo+DQo+QW4gb3BlcmF0aW9uIHRoYXQgdG9vayBpdHMgcmVm
-ZXJlbmNlIGJlZm9yZSBydW50aW1lIFBNIHdhcyBkaXNhYmxlZCBjYW4gYWxzbw0KPnN0aWxsIGJl
-IHBhcnR3YXkgdGhyb3VnaCBpdHMgc2VxdWVuY2UgdW5kZXIgcHRwLT5sb2NrIHdoZW4gdGhlIFBD
-SSBub2lycSBwaGFzZQ0KPnB1dHMgdGhlIGRldmljZSBpbnRvIEQzaG90LiBOb3RoaW5nIHdhaXRz
-IGZvciB0aGF0IHVzYWdlIHJlZmVyZW5jZS4NCj4NCj5QSEMgY2FsbGVycyBjYW4gcnVuIGR1cmlu
-ZyB0aGlzIHBoYXNlLiBwdHBfY2xvY2tfcmVnaXN0ZXIoKSBjcmVhdGVzIHRoZSBwdHAgY29yZQ0K
-PmF1eCB3b3JrZXJzIHdpdGgga3RocmVhZF9ydW5fd29ya2VyKDAsIC4uLiksIHNvIHRoZXkgYXJl
-IG5vdCBmcmVlemFibGUuIEZvcg0KPmV4YW1wbGUsIGEgdmNsb2NrIG9uIHRoaXMgUEhDIHJ1bnMg
-dGhpcyBldmVyeSAyIHNlY29uZHM6DQo+DQo+cHRwX3ZjbG9ja19yZWZyZXNoKCkNCj4gIHB0cF92
-Y2xvY2tfZ2V0dGltZSgpDQo+ICAgIHBjbG9jayBnZXRjeWNsZXMgLT4gcnRsODEyN2FfcHRwX2dl
-dHRpbWV4NjQoKQ0KPg0KPkxhdGVyIGluIHRoZSBzZXJpZXMsIHJ0bDgxMjdhX3B0cF9kb19hdXhf
-d29yaygpIGNhbiBhbHNvIGtlZXAgcG9sbGluZyBhDQo+cGVuZGluZyBUWCB0aW1lc3RhbXAgZm9y
-IHVwIHRvIDE1IHNlY29uZHMuDQo+DQo+PiArDQo+PiArICAgICByZXR1cm4gLUVCVVNZOw0KPj4g
-K30NCj4NCj5bIC4uLiBdDQo+DQo+PiArc3RhdGljIGludCBydGw4MTI3YV9wdHBfc2V0dGltZShz
-dHJ1Y3QgcnRsODEyN2FfcHRwICpwdHAsDQo+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBjb25zdCBzdHJ1Y3QgdGltZXNwZWM2NCAqdHMpIHsNCj4+ICsgICAgIGludCByZXQ7DQo+PiAr
-DQo+PiArICAgICByZXQgPSBydGw4MTI3YV9wdHBfcG1fZ2V0KHB0cCk7DQo+PiArICAgICBpZiAo
-cmV0KQ0KPj4gKyAgICAgICAgICAgICByZXR1cm4gcmV0Ow0KPj4gKw0KPj4gKyAgICAgbXV0ZXhf
-bG9jaygmcHRwLT5sb2NrKTsNCj4+ICsgICAgIHJldCA9IHJ0bDgxMjdhX3B0cF93cml0ZV90aW1l
-KHB0cCwgdHMpOw0KPj4gKyAgICAgaWYgKCFyZXQpDQo+PiArICAgICAgICAgICAgIHJldCA9IHJ0
-bDgxMjdhX3B0cF9jbGthZGoocHRwLCBSVEw4MTI3QV9QVFBfRElSRUNUX1dSSVRFKTsNCj4+ICsg
-ICAgIG11dGV4X3VubG9jaygmcHRwLT5sb2NrKTsNCj4NCj5bU2V2ZXJpdHk6IE1lZGl1bV0NCj5w
-dHAtPmxvY2sgc2VyaWFsaXplcyBQVFAgb3BlcmF0aW9ucyBhZ2FpbnN0IGVhY2ggb3RoZXIuIFdo
-YXQga2VlcHMgdGhlc2UNCj5tdWx0aS1zdGVwIHNlcXVlbmNlcyBmcm9tIG92ZXJsYXBwaW5nIHdp
-dGggcjgxNjkgcmUtaW5pdGlhbGl6aW5nIHRoZSBzYW1lIFBIWT8NCj4NClBIWSBzb2Z0IHJlc2V0
-LCBmaXJtd2FyZSBsb2FkLCBNQUMgcmVzZXQsIEQzIGFuZCBsaW5rIGNoYW5nZXMgZG9uJ3QgdG91
-Y2ggdGhlIFBUUCBibG9jaywgc28gdGhlcmUgaXMgbm90aGluZyBlbHNlIHRvIHNlcmlhbGl6ZSBh
-Z2FpbnN0Lg0KDQo+cnRsX29wZW4oKSBjYWxscyBwbV9ydW50aW1lX2dldF9zeW5jKCksIHNvIHRo
-ZSBNQUMgaXMgUlBNX0FDVElWRSBhbmQNCj5ydGw4MTI3YV9wdHBfcG1fZ2V0KCkgc3VjY2VlZHMu
-IEl0IHRoZW4gZ29lcyB0aHJvdWdoOg0KPg0KPnJ0bF9vcGVuKCkNCj4gIHJ0bDgxNjlfdXAoKQ0K
-PiAgICBydGw4MTY5X2luaXRfcGh5KCkNCj4gICAgICBwaHlfaW5pdF9odygpDQo+ICAgICAgcGh5
-X3Jlc3VtZSgpDQo+ICAgICAgcjgxNjlfaHdfcGh5X2NvbmZpZygpICAgLyogUEhZIGZpcm13YXJl
-ICovDQo+ICAgICAgZ2VucGh5X3NvZnRfcmVzZXQoKQ0KPg0KPk5vbmUgb2YgdGhlc2UgdGFrZSBw
-dHAtPmxvY2suIEEgY29uY3VycmVudCBQSEMgY2FsbCBjYW4gaW50ZXJsZWF2ZSB3aXRoIHRoZW0s
-DQo+Zm9yIGV4YW1wbGUgcGhjMnN5cyBwb2xsaW5nIC9kZXYvcHRwTiBkdXJpbmcgaXAgbGluayBz
-ZXQgdXAuDQo+DQo+VGhlIHYzL3Y0IGNoYW5nZWxvZyBub3RlcyBhbmQgdGhlIGxhdGVyICJSZXBy
-b2dyYW0gdGhlIFBUUCBibG9jayBpbiBjYXNlIGl0DQo+d2FzIHJlc2V0IG1lYW53aGlsZSIgY29t
-bWVudCBzdWdnZXN0IFBIWSBpbml0IGNhbiByZXNldCB0aGUgUFRQIGNvdW50ZXIuDQo+U3VwcG9z
-ZSB0aGF0IHJlc2V0IGxhbmRzIGJldHdlZW4gdGhlIHN0YWdlZCBDRkdfVElNRSB3cml0ZXMgYW5k
-IHRoZSBFWEVDDQo+bGF0Y2gsIGhlcmUgb3IgaW4gcnRsODEyN2FfcHRwX2FkanRpbWUoKSBhbmQg
-cnRsODEyN2FfcHRwX2FkamZpbmUoKS4gQ291bGQgdGhlDQo+b3BlcmF0aW9uIHRoZW4gc2lsZW50
-bHkgZG8gbm90aGluZywgd2hpbGUgRVhFQyByZWFkcyBiYWNrIDAgYW5kIHRoZSBjYWxsIHJldHVy
-bnMNCj5zdWNjZXNzPw0KPg0KPlRoZSBzYW1lIGFwcGxpZXMgdG8gcnRsODEyN2FfcHRwX2dldHRp
-bWV4NjQoKS4gQSByZXNldCBiZXR3ZWVuIHRoZQ0KPkRJUkVDVF9SRUFEIGxhdGNoIGFuZCB0aGUg
-Zml2ZSBDRkdfVElNRSByZWFkcyBjb3VsZCBwcm9kdWNlIGEgdGltZXN0YW1wDQo+YnVpbHQgZnJv
-bSBhIG1peCBvZiBsYXRjaGVkIGFuZCByZXNldCB2YWx1ZXMsIHN0aWxsIHdpdGggYSAwIHJldHVy
-biBjb2RlLg0KPg0KPj4gKyAgICAgcnRsODEyN2FfcHRwX3BtX3B1dChwdHApOw0KPj4gKw0KPj4g
-KyAgICAgcmV0dXJuIHJldDsNCj4+ICt9DQo+DQo+WyAuLi4gXQ0KPg0KPj4gK2ludCBydGw4MTI3
-YV9wdHBfcHJvYmUoc3RydWN0IHBoeV9kZXZpY2UgKnBoeWRldikgew0KPg0KPlsgLi4uIF0NCj4N
-Cj4+ICsgICAgIHJldCA9IHBtX3J1bnRpbWVfcmVzdW1lX2FuZF9nZXQocGh5ZGV2LT5tZGlvLmJ1
-cy0+cGFyZW50KTsNCj4+ICsgICAgIGlmIChyZXQpDQo+PiArICAgICAgICAgICAgIHJldHVybiBy
-ZXQ7DQo+PiArDQo+PiArICAgICByZXQgPSBydGw4MTI3YV9wdHBfaHd0c3RhbXBfZGlzYWJsZShw
-dHApOw0KPj4gKyAgICAgaWYgKCFyZXQpDQo+PiArICAgICAgICAgICAgIHJldCA9IHJ0bDgxMjdh
-X3B0cF9hZGpmaW5lKCZwdHAtPmluZm8sIDApOw0KPg0KPltTZXZlcml0eTogTWVkaXVtXQ0KPlRo
-aXMgaXMgdGhlIG9ubHkgcGxhY2UgdGhlIFBUUCBibG9jayBzdGF0ZSBpcyBwcm9ncmFtbWVkOiBy
-YXRlIHNldCB0byAwLCBTeW5jRQ0KPm9mZiwgdGltZXN0YW1wIGludGVycnVwdHMgb2ZmIGFuZCBQ
-VFBfQ1RMX0VOIGNsZWFyZWQuIElzIGFueXRoaW5nIG1lYW50IHRvDQo+cmVhcHBseSBpdCBhZnRl
-ciByODE2OSByZS1pbml0aWFsaXplcyB0aGUgUEhZPw0KPg0KT25seSB0aGUgMHhhNjQwIHJlc2V0
-IGluIHByb2JlL3JlbW92ZSBjbGVhcnMgdGhlIFBUUCBibG9jay4NCg0KPlRoZSBkcml2ZXIgaGFz
-IG5vIGNvbmZpZ19pbml0IG9yIHJlc3VtZSBob29rIGZvciB0aGlzLiBNZWFud2hpbGUNCj5ydGw4
-MTY5X3VwKCktPnJ0bDgxNjlfaW5pdF9waHkoKSBydW5zIHBoeV9pbml0X2h3KCksIHRoZSBQSFkg
-ZmlybXdhcmUgbG9hZCBpbg0KPnI4MTY5X2h3X3BoeV9jb25maWcoKSBhbmQgZ2VucGh5X3NvZnRf
-cmVzZXQoKS4gVGhhdCBoYXBwZW5zIG9uIGV2ZXJ5DQo+bmRvX29wZW4gYW5kIG9uIGV2ZXJ5IHJ1
-bnRpbWUgcmVzdW1lIGFmdGVyIGxpbmsgbG9zcy4NCj4NCj5UaGUgdjMvdjQgY2hhbmdlbG9nIG5v
-dGVzIGFuZCB0aGUgbGF0ZXIgIlJlcHJvZ3JhbSB0aGUgUFRQIGJsb2NrIGluIGNhc2UgaXQNCj53
-YXMgcmVzZXQgbWVhbndoaWxlIiBjb21tZW50IGltcGx5IHRoaXMgY2FuIHJlc2V0IHRoZSBQVFAg
-YmxvY2suIElmIGl0IGRvZXMsDQo+dGhlIGhhcmR3YXJlIHJhdGUgZ29lcyBiYWNrIHRvIGl0cyBk
-ZWZhdWx0IGFuZCB0aGUgY291bnRlciBqdW1wcyB3aXRoIG5vDQo+bm90aWZpY2F0aW9uLiBUaGUg
-UFRQIGNvcmUsIGhvd2V2ZXIsIHN0aWxsIHJlcG9ydHMNCj5wdHAtPmRpYWxlZF9mcmVxdWVuY3kg
-dG8gY2xvY2tfYWRqdGltZShtb2Rlcz0wKSBjYWxsZXJzIHN1Y2ggYXMgcHRwNGwgb3INCj5waGMy
-c3lzLg0KPg0KPlRoZSB0aW1lc3RhbXBpbmcgcGF0Y2ggbGF0ZXIgaW4gdGhlIHNlcmllcyBvbmx5
-IHJlLWNoZWNrcyBQVFBfQ1RMX0VOLiBJdA0KPmRvZXNuJ3QgcmVzdG9yZSB0aGUgZnJlcXVlbmN5
-IHdvcmQgb3IgdGhlIHRpbWUuDQo+DQo+PiArDQo+PiArICAgICBydGw4MTI3YV9wdHBfcG1fcHV0
-KHB0cCk7DQo+PiArICAgICBpZiAocmV0KQ0KPj4gKyAgICAgICAgICAgICByZXR1cm4gcmV0Ow0K
-Pg0KPlsgLi4uIF0NCj4NCj4tLQ0KPlNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vbmV0ZGV2
-LQ0KPmFpLmJvdHMubGludXguZGV2L3Nhc2hpa28vIy9wYXRjaHNldC8yMDI2MTIxNDA2NDEzNi42
-MTctMS0NCj5qYXZlbl94dSU0MHJlYWxzaWwuY29tLmNuDQoNCnB3LWJvdDogY3INCg0K
+With this patch, zswap_store_pages() does the zswap atomics counter
+increments, getting pool references, getting objcg references and objcg
+zswap charging at the batch level.
+
+A new obj_cgroup_charge_zswap_many() is added to enable batch charging
+of compressed bytes for multiple pages/incompressible pages in order to
+accurately update the MEMCG_ZSWAP* counters. As suggested by Sashiko, we
+charge whole pages directly and pass only the sub-page remainder to
+obj_cgroup_charge() to preserve the per-CPU obj_stock byte cache, which
+is u16-bounded on 64KiB base-page kernels.
+
+The xarray zswap "tree" store loop for the batch now does this, which
+changes the error handling for batched stores:
+
+1) Calls xa_store() for each batch zswap entry. An error here branches
+   to a "store_pages_failed" label that calls xa_erase() for previous
+   batch entries stored in the xarray; frees zsmalloc memory allocated
+   for the batch and frees all batch entries before it returns false to
+   zswap_store(), which in turn will call zswap_invalidate() to clean up
+   previous batches for this folio.
+2) If xa_store() is successful, the total compressed length bytes along
+   with number of incompressible pages for the batch are aggregated in
+   local variables.
+3) Once all batch entries are successfully stored in the xarray, the
+   objcg for zswap is charged, objcg/pool references are incremented and
+   the "zswap_stored_pages" & "zswap_stored_incompressible_pages" atomic
+   counters are updated for the batch.
+4) Finally, all batch entries are added to the LRU once they are in the
+   xarray and accounted, to preserve the publishing order.
+
+Performance validation with ZSTD on Intel Sapphire Rapids:
+==========================================================
+usemem30 with Silesia dataset at 100% over-commit:
+  usemem -w --read-silesia -O -b 5 -s 10 -n 30 6g
+  Cgroup memory.high: 90G
+  zswap max_pool_percent: 50%
+  zswap compressor: ZSTD
+  mTHP enabled: 2048kB
+
+ -------------------------------------------------
+                         before          after
+ -------------------------------------------------
+ Workload metrics (Average across 10 iterations):
+
+ Sys time (sec)      3,725.2198     3,731.5372
+ CoV Sys time             0.85%	         0.63%
+ Throughput (KB/s)       63,329	        63,260
+ CoV Throughput           0.88%	         0.71%
+ zswap_store()       2,271.4653	    2,265.9400
+   aggregate
+   latency (sec)
+ CoV zswap_store()        0.04%	         0.03%
+   latency
+
+ zswap_store() latency distribution - PMD folios:
+ Average (us)        15,925.824     15,850.314
+ p50 (us)            16,801.496     16,713.317
+ p95 (us)            20,269.154     20,199.495
+ p99 (us)            20,591.615     20,543.885
+ Calls                  922,600        922,607
+
+ zswap_store() latency distribution - 4K folios:
+ Average (us)            29.155         29.203
+ p50 (us)                29.068         29.114
+ p95 (us)                31.695         31.709
+ p99 (us)                33.533         33.509
+ Calls              275,130,861	   275,170,246
+ -------------------------------------------------
+
+ Note:
+   zswap_store() bpftrace latency runs were done separately, so as to
+   not allow bpftrace overhead to skew workload level metrics
+   (Sys time/Throughput).
+
+ CoV (Variance):
+   Coefficient of variation (relative standard deviation) measures
+   spread relative to the mean rather than statistical variance.
+
+Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+---
+ include/linux/memcontrol.h | 13 ++++--
+ mm/memcontrol.c            | 32 ++++++++++----
+ mm/zswap.c                 | 90 ++++++++++++++++++++++----------------
+ 3 files changed, 86 insertions(+), 49 deletions(-)
+
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 968789451035..de1df6da511f 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1248,6 +1248,11 @@ struct mem_cgroup *mem_cgroup_from_css(struct cgroup_subsys_state *css)
+ 	return NULL;
+ }
+ 
++static inline void obj_cgroup_get_many(struct obj_cgroup *objcg,
++				       unsigned long nr)
++{
++}
++
+ static inline void obj_cgroup_get(struct obj_cgroup *objcg)
+ {
+ }
+@@ -1950,7 +1955,8 @@ static inline void mem_cgroup_calculate_protection_path(struct mem_cgroup *root,
+ 
+ #if defined(CONFIG_MEMCG) && defined(CONFIG_ZSWAP)
+ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+-void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
++void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t size,
++				  u8 nr_pages, u8 nr_incomp_pages);
+ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+ bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
+ 
+@@ -1964,8 +1970,9 @@ static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ {
+ 	return true;
+ }
+-static inline void obj_cgroup_charge_zswap(struct obj_cgroup *objcg,
+-					   size_t size)
++static inline void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg,
++						size_t size, u8 nr_pages,
++						u8 nr_incomp_pages)
+ {
+ }
+ static inline void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg,
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index f077e59a339f..13bbbaf5b75f 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6348,16 +6348,22 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ }
+ 
+ /**
+- * obj_cgroup_charge_zswap - charge compression backend memory
++ * obj_cgroup_charge_zswap_many - bulk charge compression backend memory
++ *                                from compressing a batch of pages.
+  * @objcg: the object cgroup
+- * @size: size of compressed object
++ * @size: total compressed length of a batch of compressed objects
++ * @nr_pages: # of pages that were compressed to store in zswap
++ * @nr_incomp_pages: # of incompressible pages to store in zswap
+  *
+  * This forces the charge after obj_cgroup_may_zswap() allowed
+  * compression and storage in zswap for this cgroup to go ahead.
+  */
+-void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
++void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t size,
++				  u8 nr_pages, u8 nr_incomp_pages)
+ {
++	unsigned int nr_whole_pages;
+ 	struct mem_cgroup *memcg;
++	size_t rem;
+ 
+ 	if (!cgroup_subsys_on_dfl(memory_cgrp_subsys))
+ 		return;
+@@ -6367,16 +6373,26 @@ void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
+ 
+ 	VM_WARN_ON_ONCE(!(current->flags & PF_MEMALLOC));
+ 
+-	/* PF_MEMALLOC context, charging must succeed */
+-	if (obj_cgroup_charge(objcg, GFP_KERNEL, size))
++	/*
++	 * PF_MEMALLOC context, charging must succeed. Charge whole pages
++	 * directly and pass only the sub-page remainder to obj_cgroup_charge()
++	 * to preserve the per-CPU obj_stock byte cache (which is u16-bounded
++	 * on 64KiB base-page kernels).
++	 */
++	nr_whole_pages = size >> PAGE_SHIFT;
++	rem = size & (PAGE_SIZE - 1);
++	if (nr_whole_pages &&
++	    obj_cgroup_charge_pages(objcg, GFP_KERNEL, nr_whole_pages))
++		VM_WARN_ON_ONCE(1);
++	if (rem && obj_cgroup_charge(objcg, GFP_KERNEL, rem))
+ 		VM_WARN_ON_ONCE(1);
+ 
+ 	rcu_read_lock();
+ 	memcg = obj_cgroup_memcg(objcg);
+ 	mod_memcg_state(memcg, MEMCG_ZSWAP_B, size);
+-	mod_memcg_state(memcg, MEMCG_ZSWAPPED, 1);
+-	if (size == PAGE_SIZE)
+-		mod_memcg_state(memcg, MEMCG_ZSWAP_INCOMP, 1);
++	mod_memcg_state(memcg, MEMCG_ZSWAPPED, nr_pages);
++	if (nr_incomp_pages)
++		mod_memcg_state(memcg, MEMCG_ZSWAP_INCOMP, nr_incomp_pages);
+ 	rcu_read_unlock();
+ }
+ 
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 87613267985b..e16a1dec7c1b 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -481,12 +481,12 @@ static int __must_check zswap_pool_tryget(struct zswap_pool *pool)
+ }
+ 
+ /* The caller must already have a reference. */
+-static void zswap_pool_get(struct zswap_pool *pool)
++static inline void zswap_pool_get_many(struct zswap_pool *pool, u8 nr)
+ {
+-	percpu_ref_get(&pool->ref);
++	percpu_ref_get_many(&pool->ref, nr);
+ }
+ 
+-static void zswap_pool_put(struct zswap_pool *pool)
++static inline void zswap_pool_put(struct zswap_pool *pool)
+ {
+ 	percpu_ref_put(&pool->ref);
+ }
+@@ -1571,7 +1571,8 @@ static bool zswap_store_pages(struct zswap_store_context *zc,
+ 			      struct zswap_pool *pool,
+ 			      struct obj_cgroup *objcg)
+ {
+-	u8 i, store_fail_idx = 0;
++	u8 i, store_fail_idx = 0, nr_incomp = 0;
++	size_t total_batch_comp_length = 0;
+ 	bool ret;
+ 
+ 	VM_WARN_ON_ONCE(start >= end || (end - start) > ZSWAP_MAX_BATCH_SIZE);
+@@ -1621,10 +1622,8 @@ static bool zswap_store_pages(struct zswap_store_context *zc,
+ 			zswap_reject_alloc_fail++;
+ 			/*
+ 			 * Entries up to this point have been stored in the
+-			 * xarray. zswap_store() will erase them from the xarray
+-			 * and call zswap_entry_free(). Local cleanup in
+-			 * 'store_pages_failed' only needs to happen for
+-			 * entries from [@i to @nr_pages).
++			 * xarray. Local cleanup in 'store_pages_failed' needs
++			 * to unwind entries from [0 to @store_fail_idx).
+ 			 */
+ 			store_fail_idx = i;
+ 			goto store_pages_failed;
+@@ -1638,47 +1637,62 @@ static bool zswap_store_pages(struct zswap_store_context *zc,
+ 		if (unlikely(old))
+ 			zswap_entry_free(old);
+ 
+-		/*
+-		 * The entry is successfully compressed and stored in the tree,
+-		 * and further failures will be cleaned up in zswap_store().
+-		 * Grab refs to the pool and objcg, charge zswap memory, and
+-		 * increment zswap_stored_pages. The opposite actions will be
+-		 * performed by zswap_entry_free() when the entry is removed
+-		 * from the tree.
+-		 */
+-		zswap_pool_get(pool);
+-		if (objcg) {
+-			obj_cgroup_get(objcg);
+-			obj_cgroup_charge_zswap(objcg, entry->length);
+-		}
+-		atomic_long_inc(&zswap_stored_pages);
++		total_batch_comp_length += entry->length;
++
+ 		if (unlikely(entry->length == PAGE_SIZE))
+-			atomic_long_inc(&zswap_stored_incompressible_pages);
++			++nr_incomp;
++	}
+ 
+-		/*
+-		 * We finish by adding the entry to the LRU while it's already
+-		 * in xarray. This is safe because:
+-		 *
+-		 * 1. Concurrent stores and invalidations are excluded by folio lock.
+-		 *
+-		 * 2. Writeback is excluded by the entry not being on the LRU yet.
+-		 *    The publishing order matters to prevent writeback from seeing
+-		 *    an incoherent entry.
+-		 */
+-		zswap_lru_add(entry);
++	/*
++	 * Each batch entry is successfully compressed and stored in the tree,
++	 * and further failures will be cleaned up in zswap_store().
++	 * Next, we do bulk accounting for the batch: grab refs to the pool and
++	 * objcg, charge zswap memory, increment zswap_stored_pages and
++	 * zswap_stored_incompressible_pages. The opposite actions will be
++	 * performed by zswap_entry_free() when the entry is removed from the
++	 * tree.
++	 */
++	zswap_pool_get_many(pool, zc->nr_pages);
++	if (objcg) {
++		obj_cgroup_get_many(objcg, zc->nr_pages);
++		obj_cgroup_charge_zswap_many(objcg, total_batch_comp_length,
++					     zc->nr_pages, nr_incomp);
+ 	}
++	atomic_long_add(zc->nr_pages, &zswap_stored_pages);
++	if (unlikely(nr_incomp))
++		atomic_long_add(nr_incomp, &zswap_stored_incompressible_pages);
++
++	/*
++	 * We finish by adding all batch entries to the LRU once they are in
++	 * the xarray and accounted. This is safe because:
++	 *
++	 * 1. Concurrent stores and invalidations are excluded by folio lock.
++	 *
++	 * 2. Writeback is excluded by the entry not being on the LRU yet.
++	 *    The publishing order matters to prevent writeback from seeing
++	 *    an incoherent entry.
++	 */
++	for (i = 0; i < zc->nr_pages; ++i)
++		zswap_lru_add(zc->entries[i]);
+ 
+ 	return true;
+ 
+ store_pages_failed:
+-	for (i = store_fail_idx; i < zc->nr_pages; ++i) {
++	/*
++	 * We only cleanup the current batch here. The cleanup of other
++	 * batches in the folio is deferred to zswap_store().
++	 */
++	for (i = 0; i < store_fail_idx; ++i) {
++		xa_erase(swap_zswap_tree(zc->entries[i]->swpentry),
++			 swp_offset(zc->entries[i]->swpentry));
++	}
++
++	for (i = 0; i < zc->nr_pages; ++i) {
+ 		if (zs_handle_is_allocated(&zc->entries[i]->handle))
+ 			zs_free(pool->zs_pool, &zc->entries[i]->handle);
+ 	}
+ 
+-	zswap_entries_cache_free_batch(&zc->entries[store_fail_idx],
+-				       zc->nr_pages - store_fail_idx);
+-
++	zswap_entries_cache_free_batch(zc->entries, zc->nr_pages);
+ 	return false;
+ }
+ 
+-- 
+2.39.5
+
