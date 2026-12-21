@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873678;
-	b=07ptG+tLiLrKTmguYOxCVkjsoVzCTJHIoWc1xt9HwGfE5iUmlE/liPrTqU+y/qXRQhG8
-	 TDwN8MSLO2pXWPWUPC9BKx5BZuK/Hy8+rWxEkrYA1PF8uwquMQOHpGWCPq/fhW3Li5MyZ
-	 /n6TzA8GBEMVTmcC/HZ6NCj4rPsCYLRmX/zli95NQYta9vfmf/vF03HWAPqUmZ1ST+xGn
-	 2O6qbGiw9ZZ8uoXoygX+ahn9rpQNu+eYfz61jj1AQIosts03NcG9/vFWBE8djKZHragmL
-	 uS96ohuf1KB6qf9GMMOOJrhMJtXuKHVEq9XVUky7evDpoJBO5IW6bleloC9KpTRtBdQ==
+	t=1797873674;
+	b=OUYBjhGHV53bjQzdzZLa+QL/vqmS9yacBmyHyzMwtY0byQTdhZoNG9H+R0O+/lRHtJTV
+	 +yzglZ3Bmn6KIwuzMJT8lLQ7XTbVNo3F9+tFzvUg0x6QHFBpkRUynyl3dvH2ljQzWxWYQ
+	 vIcTzB7vBmKDe1wE8v9VSU4XgUVcIdPbBnoLIwTLYL93NrKgIoZw471m6E/CjhIgd8IMm
+	 aYyhXKB1mfLgnOB/KUKjR7QiMtB02jj3gs/xanq6oQFm9p6kyPBztQNQrkvz3uQCZs8cP
+	 jCApCe2D4IW1wjPsOk1B0GH78UrnmiTLdGrjcM9+wcZatUoUkqkX1/ETAtRwMK33Wsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873674;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=S292Md848uGFy5ZLUTVhUL0WLCRJDzBWloM8b4G9Qkk=;
-	b=illVmGfNxHfkj44Ivr2Ou5DqKJEWgbnfb3f4JHp7uOExD6UOoBgkPCVs9Bl7teMF+qtl
-	 ZUz9eWJAwGdZbgEBVIBLDzOA7Rgeor5LZgPZIF1me5RUcUyk+1JNb0ZlvDKXMoB+myJOJ
-	 2mQwrWTjyj7he9pqmonXcSh4UIZTvWFBOCSsq14tjuH0mC9NUcFnXhiMSRZcvn3Kx67NX
-	 4ZMeWmU/m39uk0SWPbD2Ld80fh4ONPts+NGgKauG7dzp764b+WzNo7VFzoQAod+4Bg5xL
-	 ETl/7rV2jVBKA+RSDnB9xs5ffasdCJEA5tUBsF9FXTXa+SxOgewl8G7Qv61n85uz6Xw==
+	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
+	b=YBD1mcuNa/EHlG7e6DkERai7l+Gl+JUwFdzjsovjaOGLuTvUAZMfM7Ob2fC6vk2V3Dr0
+	 Y/WHcmD5jDLna59IajK1rTqbukKekuMeRaKTBmLL8p2nxmFXFrk+gQeY+4tgmFnyeH6c0
+	 OnMOiuDbzA0wGIbtaFc7/s5u+C2w2XL+wUBSQDAr5gsMXCGRebehouxbnt70wRlQwiIMf
+	 bx+BStIILj+DTf1FG1P2S/hQsEYxKkMz8oIaQcUiPnAI+8h4Z82QmtImMTNIA/iEOStt3
+	 qqsJ4XhT3UturyTZk9qPKFATkUAYglIDoT2QMf+y21/1v3rGo6StK4Q/owHetIVJDaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MhXQw3n/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF56607C89A;
-	Mon, 21 Dec 2026 17:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C3607D6F7;
+	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhXQw3n/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C8E1F00AEA;
-	Mon, 21 Dec 2026 17:21:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835A1F000E7;
+	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873678;
-	bh=S292Md848uGFy5ZLUTVhUL0WLCRJDzBWloM8b4G9Qkk=;
+	s=k20260515; t=1797873674;
+	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MhXQw3n/3vIL8qR+7S0Me0KbSoGH5J4a69LZJudccE5Leah/NolNoYFgkgUfFAS0w
-	 umi2HgyG/OIaQ0UdlsGgyFw8JiFsmY52BPnUpIjOFJi/LltchwP3zyWZJnGEbihuUr
-	 zPLjCTJrYDAvu+kyKvkl/tSKi7DTf9DRauq2Ud8OnbvLLC7qDU52/6NVPPjPJC0HPX
-	 TM7fCefAKHHVEGab3QLn/FE29cUFTwZsdD7TJUeeZhDeSkuQIZ3FG2HzXWdJZNAEYO
-	 sLyeyFMDe2K6KLQfuaUH+A1Ovfkzq3kRzIVO60BzXG8b78+pYZDJBoyw7XGQufemHK
-	 apz1QkyH8tYGA==
+	b=QTxQLV3QR9NCBjYdR2FP54bZD+b5iNu/Y/Z/SyDB+uZRIMMJNcgO8oxAh+z7PkYoe
+	 X/9FEFVSNE7pnpzODZNwr9v/TBn152HclgpniKE+J7bCDfFP7ltwJxX56iHpJiCGH2
+	 xIHG2lKyvukL/hN93StFj8dWc9haYI/YNvQ31iH4yLzbVIvqasp1KxQmLNM2aXhJXe
+	 jiV23IJJB1NYhegPwbfJ8z5XGAsPi4s1h2N7cWFcPpTE7SSIDOFajG1qRaXZ4T6dQh
+	 RYLCyfRGI+hXGpgG6vdJQTrjqhaF0er6Ubc5xh2e0vcZujX9OIKEDLhfNGqtYeDmdH
+	 e9Q/No1mnnwIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: mconsole: use bounded version string formatting
-Date: Mon, 21 Dec 2026 11:52:56 -0500
-Message-ID: <20261221171316.1184659-261-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: detect BT HID activity from scoreboard
+Date: Mon, 21 Dec 2026 11:52:54 -0500
+Message-ID: <20261221171316.1184659-259-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,300 +75,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 5bde583d13efe2592803e3bffaf5462b05003c72 ]
+[ Upstream commit 98ded88f18c0012d213351e01c4fc83aebb59be6 ]
 
-mconsole_version() formats several UTS strings into a fixed 256-byte
-local buffer with sprintf() and no length bound.
+The BT scoreboard reports HID activity on a dedicated bit, but the
+driver only mirrored the A2DP, PAN and HFP activity bits into the BT
+link info. HID was therefore never marked present, so coexistence
+decisions that depend on an active HID device treated it as absent.
 
-Use snprintf() so the version reply stays within the local buffer.
+Read the HID activity bit alongside the other profile bits so that an
+active HID link is reflected in the BT link state.
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260408160001.1-um-mconsole-v2-pengpeng@iscas.ac.cn
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-13-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `5bde583d13ef` to the checked-out Linux v7.3.6 tree.**
-Its UML management console still formats five UTS fields into a 256-byte
-stack buffer with `sprintf()`. The ordinary `Linux` / `x86_64` case
-fits, even with the other three fields at their maximum lengths. The
-consequential detail is that this tree permits a build-time override of
-`UTS_SYSNAME`. Individually valid, NUL-terminated fields can then
-produce a reply longer than the buffer. The patch applies cleanly and
-preserves every reply that already fits. [Local
-formatter](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:105) ·
-[UTS defaults](/home/sasha/linux-cve/include/linux/uts.h:8)
+I recommend backporting `98ded88f18c0` to the checked-out **Linux
+v7.3.6** tree (`1a0388846138e`). When a Bluetooth scoreboard update is
+the only indication that HID became active, this driver can select the
+idle coexistence policy for an active HID link. The two-line patch
+applies cleanly and corrects that decision. A local test also confirmed
+the reverse transition: clearing the HID bit restores the idle policy.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `um: mconsole`. Action verb `use`. The stated
-intent is to bound formatting of the version reply. |
-| 1.2 Tags | `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>` ·
-`Link: https://patch.msgid.link/20260408160001.1-um-
-mconsole-v2-pengpeng@iscas.ac.cn` · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. These are the complete committed trailers. |
-| 1.3 Body | The author identifies the fixed 256-byte destination and
-the unbounded write. The message gives no observed crash, affected
-release, reproducer, or sanitizer report. |
-| 1.4 Hidden fix | The message describes the memory-safety issue
-directly. The technical question left open by the message is whether
-valid inputs can exceed the destination. |
+| 1.1 Subject | Subsystem `wifi: rtw89: coex`. The verb is “detect.” The
+intent is to recognize Bluetooth HID activity reported by the
+scoreboard. |
+| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The only other
+trailer is the `Link:` to the [original submission](https://patch.msgid.
+link/20260916072238.62574-13-pkshih@realtek.com). |
+| 1.3 Body | The author identifies a missing profile bit in scoreboard
+decoding. The claim that HID was “never marked present” applies
+specifically to that path. The local Bluetooth-info message handler
+independently sets `hid->exist` from `btinfo.lb2.hid`. The message gives
+no affected release, trace, or observed peripheral symptom. [Bluetooth-
+info parser](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:9068) |
+| 1.4 Hidden fix | This corrects an existing policy input. The tree
+already implements HID-specific coexistence actions and already consumes
+the field this patch updates. [Policy selection](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:6744) |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `arch/um/drivers/mconsole_kern.c`, one
-function, `mconsole_version()`, one hunk, **3 insertions and 3
-deletions**. |
-| 2.2 Before and after | On the normal version-query path, `sprintf()`
-writes the full result and its terminator. The replacement passes
-`sizeof(version)` to `snprintf()`, which stores at most 255 payload
-bytes and a terminator. The five fields, their order, the separators,
-and the reply call are identical. |
-| 2.3 Mechanism | This is a stack out-of-bounds write when the formatted
-payload reaches 256 bytes. At exactly 256, the terminating NUL alone
-falls outside the array. The bound covers that edge case. |
-| 2.4 Quality and risk | The caller discards the formatting return
-value. `mconsole_reply()` uses `strlen()` on the stored string, so a
-truncated reply transmits only the bytes present. The observable trade-
-off is loss of the tail of an oversized version reply. [Reply
-implementation](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_user.c:167) |
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
+with **2 additions and 0 deletions**. The two hunks touch `enum
+btc_b2w_scoreboard` and `_update_bt_scbd()`. |
+| 2.2 Before and after | The first hunk names bit 23 `BTC_BSCB_HID_ACT`.
+The second assigns its Boolean value to `bt_2g->hid_desc.exist`
+alongside A2DP, PAN, and HFP. Previously, a scoreboard refresh preserved
+whatever HID value was there before. [Local decode
+site](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7884) |
+| 2.3 Mechanism | This is a stale-state bug in the normal update path.
+It works in both directions: the driver can miss HID activation or
+retain HID after the scoreboard reports inactivity. |
+| 2.4 Quality | The assignment follows the three neighboring decoders.
+It adds no allocation, lock, I/O, or interface change. The material risk
+is that a stale scoreboard with bit 23 clear can overwrite HID state
+previously learned from Bluetooth-info. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | The 256-byte buffer and unbounded five-field `sprintf()`
-are visible in `1da177e4c3f41`, the **v2.6.12-rc2 initial Git import**.
-This establishes a lower bound on the code’s age. Blame attributes later
-lines to `e9ff3990f08e9` and `ae2587e41254e`. |
-| 3.2 `Fixes` history | The committed message has no `Fixes:` trailer.
-Both mailed revisions named `e9ff3990f08e`, which is an ancestor of
-local `HEAD`. Its diff switched from `system_utsname` to the namespace
-accessor while retaining the existing buffer and `sprintf()`. The
-overflow-prone construction therefore predates the mailed attribution. |
-| 3.3 File history | Recent local changes include `69050f8d6d075` for
-allocation and `1a3a6a2a035bb` for stop/go handling. The intervening
-history and current source show no repair to the version formatter. |
-| 3.4 Author | Pengpeng Hou also authored adjacent UML bounds fix
-`2f897199494f8`, in `add_arg()`. The UML maintainer entry lists Johannes
-Berg, who signed off and committed this patch. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 3.5 Prerequisites | The adjacent fix touches
-`arch/um/kernel/um_arch.c`. This candidate changes one existing
-formatting call and applies independently to local `HEAD`. |
+| 3.1 Blame | `04e91bb237a43` added PAN and HFP alongside A2DP.
+`36f90091ee57d` established the current per-radio assignments. Both
+first appeared in the v7.3 development cycle and are ancestors of this
+checkout. That dates the current code layout. The first firmware release
+to report HID in bit 23 is unverified. |
+| 3.2 Fixes target | There is no `Fixes:` trailer. Blame and the
+introducing diffs establish the history of the neighboring assignments.
+|
+| 3.3 Related changes | Local history includes `cf7f33eb04618` for
+Bluetooth-info parsing and `dd7e70e76bf63` for profile-based low-power
+control. Neither decodes scoreboard HID. The candidate was submitted as
+patch 12/15. |
+| 3.4 Author | Ching-Te Ku regularly contributed to this code, including
+both changes above. `MAINTAINERS` names the second signatory, Ping-Ke
+Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:23045) |
+| 3.5 Dependencies | The local tree supplies every field and function
+the patch needs. A later upstream change, `d6c34b67ad5c1`, repairs
+scoreboard acquisition on non-firmware-event paths. That change is
+absent locally. It matters for the stale-cache risk, but the HID decode
+works independently on an incoming scoreboard event. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched the patch ID. The recovered thread
-contains v1, Johannes Berg’s request to wrap the changelog, and v2. The
-v2 changelog identifies wrapping as its revision. The committed diff
-matches. The thread contains no technical objection, test result, or
-stable nomination. [Original submission](https://patch.msgid.link/202603
-29030946.32410-1-pengpeng@iscas.ac.cn) · [Reviewer reply](https://patch.
-msgid.link/cedc3888ff787d821508f51f54ae7876ebc71bda.camel@sipsolutions.n
-et) · [v2 submission](https://lkml.iu.edu/hypermail/linux/kernel/2604.1/
-00359.html) |
-| 4.2 Recipients | `b4 dig -w` identified all three listed UML
-maintainers, Richard Weinberger, Anton Ivanov, and Johannes Berg, plus
-the `linux-um` and `linux-kernel` lists. Berg’s reply is the review
-feedback visible in the thread. |
-| 4.3 Bug report | The commit link leads to the patch submission.
-Neither revision includes a crash report, `Reported-by`, or affected-
-user count. A separate incident remains unverified. |
-| 4.4 Series | Both revisions are standalone patches. The author-and-
-subject archive search returned the same two submissions and reviewer
-reply. |
-| 4.5 Stable discussion | Direct lore searches returned HTTP 403, and
-b4’s stable-specific searches returned server errors. A fallback web
-search surfaced no separate stable discussion. The wider stable-list
-history remains unverified. |
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1. The retrieved thread contains the maintainer’s
+series-application reply. It contains no patch-specific objection, test
+report, or stable nomination. [Original
+patch](https://lore.kernel.org/linux-
+wireless/20260916072238.62574-13-pkshih@realtek.com/) |
+| 4.2 Participants | Ping-Ke Shih submitted the patch to `linux-
+wireless@vger.kernel.org`, copying Ching-Te Ku. The maintainer’s sign-
+off and reply establish involvement. The patch carries no separate
+`Reviewed-by:` or `Tested-by:` trailer. |
+| 4.3 Bug report | The linked message is the patch itself. Archive
+searches located the patch and series discussion. A separate user
+report, affected-user count, or measurement of HID disruption remains
+unverified. |
+| 4.4 Series | The cover letter identifies RTL8922DE coexistence as the
+series focus. Patch 11 changes per-band Hi-LNA handling and patch 13
+checks firmware statistics. The HID patch applies and builds
+independently of both. [Series cover
+letter](https://lore.kernel.org/linux-
+wireless/20260916072238.62574-1-pkshih@realtek.com/) |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject,
+`BTC_BSCB_HID_ACT`, and the HID-scoreboard description returned no
+matches. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `mconsole_version()` is the sole modified function. |
-| 5.2 Callers | The command table registers `version` as
-`MCONSOLE_PROC`. Normal dispatch invokes its handler from
-`mc_work_proc()` after the socket interrupt queues work.
-`mconsole_stop()` can also dispatch it directly from the stopped-console
-loop. [Command table](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_user.c:22) · [Worker](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:61) · [Stopped-console
-loop](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:225) |
-| 5.3 Callees | `utsname()` supplies the current UTS namespace’s fields.
-The formatter builds the text, then `mconsole_reply()` measures it and
-passes it to `mconsole_reply_len()` for transmission. |
-| 5.4 Reachability | The documented host-side client can request
-`version` over the UML instance’s Unix datagram socket. The request
-selects the command. Its payload does not supply the five strings. [UML
-management-console documentation](/home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:772) |
-| 5.5 Similar code | `setup_hostinfo()` already formats the same five-
-field layout using `snprintf(buf, len, ...)`. [Sibling
-implementation](/home/sasha/linux-cve/arch/um/os-Linux/util.c:70) |
+| 5.1 Modified function | `_update_bt_scbd()` is the sole modified
+function. It updates the selected Bluetooth radio’s 2.4 GHz link
+information. [Function body](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7808) |
+| 5.2 Callers | There are three direct callers. `rtw89_btc_c2h_handle()`
+handles a Bluetooth scoreboard event, `btc_fw_event()` reconciles
+firmware report readback, and `_run_coex()` refreshes cached state
+during initialization or radio-state changes. [Event
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:9809) · [Report
+readback](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3599) · [Initialization
+and radio state](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8476) |
+| 5.3 Callees | The function can call `_reset_btc_var()` when Bluetooth
+re-enables and calls `_update_bt_ctrl_lps()` after decoding. The latter
+checks A2DP, HFP, and PAN. The verified HID effect is in coexistence
+policy selection. [Low-power control](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7779) |
+| 5.4 Reachability | Firmware work dispatches the scoreboard event to
+`rtw89_btc_c2h_handle()`, which decodes it and calls `_run_coex()`. In
+the 2.4 GHz station path, `_action_by_bt()` can dispatch an HID-only
+profile to `_action_bt_hid()` and an empty profile to
+`_action_bt_idle()`. Those actions program coexistence policy. This is
+an ordinary device-event path. [Firmware dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:9144) · [Station
+dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8604) · [HID
+action](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:5846) |
+| 5.5 Sibling patterns | The scoreboard uses the same Boolean assignment
+for the three neighboring profiles. The separate Bluetooth-info parser
+updates all four, including HID. This explains why the fault depends on
+which report supplies the latest state. |
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. The Makefile independently reports 7.3.6. The local
-file’s blob is `e2a9e8879f584`, exactly the candidate’s preimage. |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
-the exact upstream diff. No context adjustment or prerequisite is
-needed. |
-| 6.3 Equivalent fix | The local function still calls `sprintf()`. The
-path-limited history search found no equivalent version-reply fix. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
+Makefile reports `7.3.6`. The local scoreboard block updates A2DP, PAN,
+and HFP and omits HID. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. The second moved by 71 lines with intact
+context. Both the original and patched `coex.c` compiled as kernel
+objects against the local v7.3.6 build headers. |
+| 6.3 Equivalent fix | Inspection of the decoder and path-limited
+history found no equivalent scoreboard assignment. Bluetooth-info can
+supply HID state separately, but it cannot correct the decision made on
+a scoreboard-only transition. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in scope. This is the UML management-
-console driver. `CONFIG_MCONSOLE` depends on `PROC_FS` and defaults on
-when available. [Kconfig](/home/sasha/linux-cve/arch/um/Kconfig:195) |
-| 7.2 Activity | The last 20 local `arch/um` commits include November
-2026 fixes. The formatter itself has remained substantially the same
-since the initial Git import. |
+| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Realtek Wi-
+Fi/Bluetooth radio coexistence. The local tree includes RTL8922DE
+support, the hardware named in the series. [Driver
+Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
+| 7.2 Activity | The latest 20 local rtw89 commits show active
+maintenance, including coexistence, firmware parsing, USB, and Kconfig
+fixes. The recent local `coex.c` GPIO-MUX fix touches a different part
+of the file. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | UML instances with the management console
-enabled. The relevant subset has sufficiently long combined UTS values.
-|
-| 8.2 Conditions and access | With `Linux`, `x86_64`, and 64 bytes each
-for nodename, release, and version, the result is **207 payload bytes**,
-or 208 including NUL. A long hostname alone therefore does not establish
-an overflow. The local header permits an overridden system name, and the
-UTS initializer uses it. I verified that the header accepts a 64-byte
-system name and that the resulting field lengths can exceed the reply
-capacity. A host client needs access to the management socket. An
-unprivileged guest-only trigger and deployment frequency remain
-unverified. [UTS layout](/home/sasha/linux-
-cve/include/uapi/linux/utsname.h:24) · [UTS
-initializer](/home/sasha/linux-cve/init/version-timestamp.c:10) |
-| 8.3 Severity | **HIGH** for the conditional stack overwrite. The
-source establishes the out-of-bounds write. A particular crash outcome
-or privilege escalation remains unverified. |
-| 8.4 Benefit and risk | The fix prevents memory corruption in the
-affected configurations. Regression risk is very low. In a focused test
-of the patched function, replies through 255 bytes were preserved, and
-longer replies were correctly truncated and terminated. |
+| 8.1 Population | Users of scoreboard-capable rtw89 hardware whose
+Bluetooth firmware reports HID activity in bit 23. The RTL8922D chip
+data enables scoreboard support. [Chip data](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3777) |
+| 8.2 Trigger | A scoreboard reports a different HID state from the
+cached one, and coexistence policy consults the profile before a
+separate Bluetooth-info update corrects it. The event comes from
+firmware. Field frequency and direct unprivileged control were not
+established. |
+| 8.3 Severity | **MEDIUM, functional.** A focused test reproduced idle
+policy for an HID-only report, plain A2DP policy for an A2DP-plus-HID
+report, and retained HID policy after HID cleared. The patch corrected
+all three. Physical input loss or latency was not measured. |
+| 8.4 Balance | **Moderate benefit, low risk.** The change corrects a
+reproducible policy error in two lines. The main caveat is the local use
+of cached scoreboard data on radio-state changes. Firmware coverage and
+hardware behavior on that path remain unverified. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the verified size
-mismatch, a reachable management command, a clean application, and a
-bounded replacement whose edge behavior was tested. The limiting
-evidence is the narrow configuration, the absence of a reported incident
-in the recovered thread, and the absence of a booted UML integration
-test. The decision does not depend on a crash or exploit claim.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The bound is the
-destination’s actual size. A host-side test of the exact patched handler
-verified the reply prefix and NUL termination at the boundary. |
-| Fixes a real bug affecting users | **PASS** | The host-facing command
-formats a combination of valid UTS field lengths that can exceed its
-stack destination. |
-| Important issue | **PASS** | A kernel-stack write past the destination
-warrants correction despite the narrow conditions. |
-| Small and contained | **PASS** | One function, one file, +3/−3 lines.
-|
-| No new feature or API | **PASS** | Existing command, fields, reply
-format, and interface. |
-| Applies to the local tree | **PASS** | Exact preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** No exception category applies. This qualifies as a
-memory-safety fix under the local [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7).
-
-**9.4 Record:** The benefit of bounding a kernel-stack write outweighs
-the limited cost of truncating an oversized diagnostic reply on v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the local omission, reachable policy consumer,
+reproduced wrong actions, clean application, and successful compilation.
+**Against:** a clear bit can replace an earlier Bluetooth-info value
+even when the cached scoreboard is stale. **Unresolved:** firmware
+coverage, event frequency, and end-user symptom severity. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** for the decode and
+policy dispatch in a focused software test. **2. Real bug — PASS**
+because valid scoreboard data produces the wrong driver action. **3.
+Important issue — PASS** as a functional hardware-policy error of medium
+severity. **4. Small and contained — PASS**, two additions in one file.
+**5. No new feature or API — PASS**, existing HID state and policy. **6.
+Applies locally — PASS**, clean application and object build. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This is a correction to an
+existing driver’s interpretation of hardware state. |
+| 9.4 Decision basis | The demonstrated benefit is correct coexistence
+policy selection on a valid scoreboard event. That is sufficient to
+backport the patch to this tree without assuming a crash, a security
+impact, or a particular peripheral symptom. |
 
 ### Verification
 
-- **Phase 1.** Located the candidate with path-limited Git history. Read
-  the full commit, authorship, and trailers with `git show`.
-- **Phase 2.** Compared both supplied blobs, checked `--numstat`, and
-  read local `sprintf()`, `snprintf()`, `vsnprintf()` termination, and
-  the reply-length implementation. [Kernel formatter](/home/sasha/linux-
-  cve/lib/vsprintf.c:2980)
-- **Phase 3.** Ran line-limited blame, inspected the initial import and
-  namespace conversion, checked ancestry with `merge-base --is-
-  ancestor`, and examined path-limited file, function, and author
-  histories. Compared the adjacent commit’s changed path and checked
-  UML’s `MAINTAINERS` entry.
-- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and
-  mailbox. Its patch ID matched local `git patch-id --stable`. Read the
-  recovered three-message thread and cross-checked v2 against the public
-  LKML archive. Direct web fetches and broader archive searches
-  encountered access or server errors. A b4 search initialization error
-  was corrected before retrying.
-- **Phase 5.** Semcode was unavailable. Traced the command table,
-  request parser, IRQ registration, workqueue, stopped-console dispatch,
-  namespace accessor, reply sender, and sibling formatter in source.
-  Checked the documented client operation.
-- **Phase 6.** Verified the root, HEAD, version tag, Makefile version,
-  local blob, clean patch application, and target-file diff. The initial
-  sandbox process could not start because `/tmp` had exhausted its
-  inodes. The local checks succeeded after retry. The matching project-
-  memory directory had no memory index.
-- **Phase 7.** Read UML Kconfig and the driver Makefile. Compared recent
-  `arch/um` history with the target file’s history and blame.
-- **Phase 8.** Inspected UTS initialization, release and version length
-  limits, hostname handling, sysctl permissions, and UML’s host-derived
-  machine name. Compiled the exact **patched** function body against
-  local UTS headers with host `snprintf()` and a reply stub. Input
-  payloads of 26, 207, 255, 256, and 266 bytes produced stored lengths
-  of 26, 207, 255, 255, and 255. All prefix and termination checks
-  passed. This was a formatter test, not a UML boot test.
-- **Phase 9.** Read the checkout’s stable rules and verified the
-  candidate’s mainline ancestry. Production incidence, an unprivileged
-  guest trigger, a specific crash outcome, and independent runtime
-  testing remain unverified.
+- **Phase 1.** Located the commit by its message ID in path-limited
+  upstream history. `git show` confirmed the author, subject, body, and
+  three trailers.
+- **Phase 2.** `git diff-tree`, blob comparison, and `--numstat`
+  confirmed the supplied preimage and postimage, both hunks, and the
+  `+2/−0` scope.
+- **Phase 3.** Blamed the enum, profile assignments, Bluetooth-info
+  writer, and HID policy reader. Inspected the introducing commits, file
+  history, author history, and `MAINTAINERS`. Release-tag ancestry
+  checks dated the current layout to v7.3. `git show` and ancestry
+  checks confirmed the later non-event scoreboard fix is absent from
+  `HEAD`.
+- **Phase 4.** Ran `b4 dig` in its default, revision, recipient, and
+  mbox modes. Read the cover letter, patch, and series reply. Direct web
+  and HTML archive fetches failed, including with HTTP 403. The mbox was
+  retrieved successfully, and public-inbox searches returned the
+  wireless series and no matching stable discussion.
+- **Phase 5.** Used `git grep` and source inspection to trace all three
+  direct callers, firmware dispatch, the separate HID writer, and the
+  policy branches. Semcode was unavailable.
+- **Phase 6.** Verified the tag, Makefile version, and local decoder.
+  Ran `git apply --check --verbose`, applied the patch to a temporary
+  copy, and built the original and patched `coex.o`. The checkout’s
+  `.config` disables rtw89, so these were explicit object builds.
+- **Phase 7.** Checked the driver Kconfig, RTL8922D scoreboard
+  capability, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Compiled and ran the actual profile assignments and
+  `_action_by_bt()` dispatch in a host test with stubbed hardware
+  actions. It exercised all 16 combinations of HID, A2DP, PAN, and HFP
+  with both prior HID values. **Stale HID results fell from 16/32 to
+  0/32.** The three sibling profiles decoded correctly in both versions.
+  These counts describe test cases, not field incidence.
+- **Phase 9.** Compared the results with the checked-out stable rules.
+  On-device behavior, firmware-by-firmware bit support, and peripheral
+  latency remain unverified.
 
 **YES**
 
- arch/um/drivers/mconsole_kern.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/um/drivers/mconsole_kern.c b/arch/um/drivers/mconsole_kern.c
-index e2a9e8879f584..18d0ec15557c9 100644
---- a/arch/um/drivers/mconsole_kern.c
-+++ b/arch/um/drivers/mconsole_kern.c
-@@ -106,9 +106,9 @@ void mconsole_version(struct mc_request *req)
- {
- 	char version[256];
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index 5ef548339d2ad..8962b46dfe91b 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -517,6 +517,7 @@ enum btc_b2w_scoreboard {
+ 	BTC_BSCB_BT_CONNECT_56G = BIT(17),
+ 	BTC_BSCB_BT_LNAB0_56G = BIT(18),
+ 	BTC_BSCB_BT_LNAB1_56G = BIT(19),
++	BTC_BSCB_HID_ACT = BIT(23),
+ 	BTC_BSCB_BT_15DOT4 = BIT(24),
+ 	BTC_BSCB_BT_PROTECT = BIT(27),
+ 	BTC_BSCB_PAN_ACT = BIT(28),
+@@ -7897,6 +7898,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
+ 		bt_2g->a2dp_desc.exist = !!(val & BTC_BSCB_A2DP_ACT);
+ 		bt_2g->pan_desc.exist = !!(val & BTC_BSCB_PAN_ACT);
+ 		bt_2g->hfp_desc.exist = !!(val & BTC_BSCB_HFP_ACT);
++		bt_2g->hid_desc.exist = !!(val & BTC_BSCB_HID_ACT);
  
--	sprintf(version, "%s %s %s %s %s", utsname()->sysname,
--		utsname()->nodename, utsname()->release, utsname()->version,
--		utsname()->machine);
-+	snprintf(version, sizeof(version), "%s %s %s %s %s",
-+		 utsname()->sysname, utsname()->nodename, utsname()->release,
-+		 utsname()->version, utsname()->machine);
- 	mconsole_reply(req, version, 0, 0);
- }
- 
+ 		bt->lna_constrain = 4 + !!(val & BTC_BSCB_BT_LNAB0) +
+ 				    !!(val & BTC_BSCB_BT_LNAB1) * 2;
 -- 
 2.53.0
 
