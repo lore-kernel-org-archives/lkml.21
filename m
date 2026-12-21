@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873894;
-	b=WmSlEZV+TXLfzaRKwh9y0O5/dVYs5AwoAon0TNDX4SLTimpZ3Z3MczddssEMi4K0noc+
-	 sI4QQcBjalpCCkCgpoTToxmtDIy+TcFuuK4B2IdzGiegdzuW8RpZFyhnAZi22S4YxT6jB
-	 wfFNs/EsEHGd5eUk5UXHyffN3HMM8RsMt56PAMyncMuJOzFCMgTZZGzhhpMug/KG8Pnka
-	 Uyqh8m27yJ2bV70DwCtwSHg/wQ9CVqzJ7LHpGi4prmCcp/zY2cqYZXE6C+VZNv/ieuPNH
-	 6G55IbShj0z1TVtqChaDFhenF6/gE+mHuHPn15TsZNoNcQ1zl929O3B47Ggnx/Lr/4w==
+	t=1797873897;
+	b=QNLgd3C6GLKbfGlhRiEzFJm5RAmTLpIhd0Nim9HxyufWmgnjdll5vtR242CkjKM3YSgy
+	 Ja7s4WDBflyJgdhZokLsTTSl06IThxxO+0/fO3wkZHLofm0BrYIuolIrVSaWcYaZ6iwwP
+	 vb4AjuMSdUJK6awTjgvalrYPtclkBsKi76S4u6QdjAOg3DzjUdYPcLqhTY46lx4dpQu/p
+	 D8ziaW3HHdXOm6RYVQGK4drgDodhk04NXXaXcGCRQZZP4Sg9vb1anDH5b3NqfO8FOCbuB
+	 sFFoHzMBXn/Jmg6ci66Q3mI80f6xreH5Odmeu6FnLRcnTWk9SKA9ACl1+E929kBLWeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
-	b=X9SOoaxZmJXj/e+PYUXUEzgwXVsuRi4IzPsJ0pGMLnWNxEFNxgpSBdZ5U9U2LyZ3844D
-	 bErGSH2spVmPWxa++ufBLm4tsj4lQkZQ31hUfCg+FNI8J/qK/yK1E61By3jPJNnHN0UBN
-	 7Trl65GmtVkwjyey6bY1mKfeFIruZ1aafjdZeYE0ZDoyhl5/GAotJyPC36hhX8le3m/sv
-	 LeiqyfPQnE01ljH+eUPSupJrDW/xqC7fYEFBu7PKOLBZB5d0q1JAxgf8+jjgV8uXYVgx8
-	 gkR0MDEUW21gBavsNOq5ScNDL0WEckuswfxEHP4EoEcYkK3RMaiQFfj2TXnzNxNmC2Q==
+	bh=pbNJlYLp+CWGRZMEtHtKODUN2K1dWyVIyavZ58v4aZA=;
+	b=Lh9x5VQaMtJ13EKuu5N6DNcouUNWNSdSa8/bz4BJ0F1NqdoF6HDTmsorxl4rrn+Ur2MA
+	 KotKH85yqD46j8KIYsjHxHFx4gylr+kScjQ2iCflp2X2j1h3ulsxFe4rJd5uvUSPjvOPA
+	 2NQIwH/qH/KrMrOyPE0JLaRA/PXf868cZw1LTQYnh+QzljGkKUNBKGaiK5CHs9H2JYFtC
+	 VTWD8sSzmlu4SZIDdwLLZDfzm8dvU4eTny/BPz9Pg32N61a7qVBUwJgo1+tIvcmpZe1ra
+	 4N0y46yF/b8+2LdO+4f+Q/hXFHTv814YKftr9JvpSSWUga4jx46dMRxTxdhSf8AuCzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djCy93gO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8097D60C857D;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889DD6073516;
+	Mon, 21 Dec 2026 17:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10781F000DA;
-	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djCy93gO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAC71F000DB;
+	Mon, 21 Dec 2026 17:24:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873894;
-	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	s=k20260515; t=1797873897;
+	bh=pbNJlYLp+CWGRZMEtHtKODUN2K1dWyVIyavZ58v4aZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dS6SvLxdZwP5YpmegqaP3XFD9N6IhjxS34WG5NCWUfxFA/NPXt4IiZqqRCaYjZ8Bn
-	 uOuRVHXat3KbV5rCmWNTwID5jmaMCXwQZSstjdkfmDOIuU5K4h1cGGSdQCqd2lMD29
-	 jykwjxT80ql9c91VWuavVSWqpGtQnH7SI678AxvhGFiimlfmHUA88R64OsGc4Z8tGA
-	 0Z5jexOC0HjBmsS26XYOOu7WOqx6mzufJziNtw2//hW6AMDvjS+UxhyRzC5Pve5iV6
-	 jNrzIL/jPrCn6u2Ud7LYtBAr6I9vQte2G91hTkf7MyuVz+o9EHyex+bILQPuWWq2HO
-	 jC4/3gqbu83bw==
+	b=djCy93gOnVxXciP/bqXlSG5GPJlv2inwsa/pbkX3qmZa+fXt7cx4HX/rs93U8OfXO
+	 cxLtMY7GASfUZneQk9OwQIH1d+2kx2gwA8AFFPK05Xz3BPbnhR0yFZINhg1+uGt+r5
+	 f6ZOo63eJ9w/ovGD/y5MsI4z53FlZ35htwFEpZnTew/oAhqnEuYi+3HfwSsCKOEMMF
+	 N286eyoKwyDssNcF+exagfDKnTv1dxohIarSHBgtW2FASDj5YaQwOk4D7xoUU/b49u
+	 lbmAJqXXAyGfNhOR28VBTKfLO5UFZYCAZGDr61NkOmaIltk9IroIu+4QMc7CO8Aq38
+	 KUBIeYwcNOFig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Eckelmann <sven@narfation.org>,
+Cc: Niklas Cassel <cassel@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mareklindner@neomailbox.ch,
-	sw@simonwunderlich.de,
-	a@unstable.cc,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	b.a.t.m.a.n@lists.open-mesh.org,
-	netdev@vger.kernel.org,
+	damien.lemoal@opensource.wdc.com,
+	linux-ide@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] batman-adv: tt: remove only the entry which was looked up from the hash
-Date: Mon, 21 Dec 2026 11:54:52 -0500
-Message-ID: <20261221171316.1184659-377-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ata: libata-core: Fix the ata_host_register() kdoc
+Date: Mon, 21 Dec 2026 11:54:54 -0500
+Message-ID: <20261221171316.1184659-379-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,435 +70,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Eckelmann <sven@narfation.org>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit bbfb0d2cf03538d3db0580849720bc5fe773d515 ]
+[ Upstream commit 52d19459ca79fef362126e472b9e9a3bfc5020b8 ]
 
-batadv_hash_remove() searches a bucket with a compare callback and unlinks
-the first matching entry. batadv_compare_tt() matches any entry for the
-same MAC address and VLAN, not the object which was passed in, and the
-callers in batadv_tt_local_remove() and batadv_tt_global_free() are not
-serialized against the rest of the translation table in any way.
+ata_host_register() does not start the ports of the host, it requires
+them to have been started already:
 
-So when the looked up entry was already unlinked by another context and a
-new entry for the same client was added in the meantime, these two
-functions unlink that new entry instead.
+	/* host must have been started */
+	if (!(host->flags & ATA_HOST_STARTED)) {
+		dev_err(host->dev, "BUG: trying to register unstarted host\n");
+		WARN_ON(1);
+		return -EINVAL;
+	}
 
-Add batadv_compare_tt_entry(), which matches the very object which is
-searched for, and use it for both removals. Nothing is unlinked when the
-entry is gone already, batadv_hash_remove() then simply returns NULL and
-only the reference of the calling context is dropped.
+Fix the kdoc accordingly, and fix the grammar of the last sentence while
+at it.
 
-As a side effect the returned hlist_node can no longer belong to a
-different object, so both functions can operate on the entry they were
-given.
-
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20260915084127.692494-14-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The whole-tree mainline search timed out with no data. A narrower lookup
-of `net/batman-adv/translation-table.c` had already found the commit, so
-the timeout does not change the result.
+**Backport `52d19459ca79f` to the checked-out `v7.3.6` tree.** Its
+published libata documentation tells driver authors that
+`ata_host_register()` starts the ports. The implementation requires the
+caller to start them first and returns `-EINVAL` if that prerequisite is
+missing. The candidate corrects three comment lines, applies cleanly,
+and passes a before-and-after kernel-doc rendering check. It qualifies
+under the requested documentation-fix exception. [Local kernel-
+doc](/home/sasha/linux-cve/drivers/ata/libata-core.c:6255) ·
+[Registration guard](/home/sasha/linux-cve/drivers/ata/libata-
+core.c:6278)
 
-The buggy translation-table removal path is still present in this 7.3.6
-tree, and the mainline fix applies cleanly. It stops a live client entry
-from being unlinked when an older lookup races with a replacement.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ata: libata-core`. Action `Fix`. The stated
+intent is to correct the kernel-doc for `ata_host_register()`. |
+| 1.2 Tags | `Reviewed-by: Damien Le Moal <dlemoal@kernel.org>` ·
+`Signed-off-by: Niklas Cassel <cassel@kernel.org>` · `Link:` [original s
+ubmission](https://lore.kernel.org/r/20260915084127.692494-14-
+cassel@kernel.org). These are the complete trailers. |
+| 1.3 Body | The author quotes the existing `ATA_HOST_STARTED` check. An
+unstarted host produces a diagnostic, invokes `WARN_ON(1)`, and returns
+`-EINVAL`. The message identifies the misleading comment and a
+grammatical error. It gives no affected version, incident report, or
+stack trace. |
+| 1.4 Hidden fix | The defect is an explicit error in the documented
+calling convention. The diff contains no executable change. |
 
-**Step 1.1:** Record: [batman-adv: tt] [remove] [unlink only the
-translation-table object that was looked up, instead of any entry with
-the same MAC and VLAN]
+### Phase 2 — Diff
 
-**Step 1.2:** The message as given has one tag: `Signed-off-by: Sven
-Eckelmann <sven@narfation.org>`. Sven Eckelmann is a batman-adv
-maintainer (`MAINTAINERS`). There is no `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Link:`, or `Cc: stable` in that text. The same change
-in mainline is `bbfb0d2cf035` ("batman-adv: tt: remove only the entry
-which was looked up from the hash", authored and committed 2026-08-30).
-The out-of-tree batman-adv.git copy (`742a0e3573e5`) adds `Fixes:
-af912d77181f ("batman-adv: protect tt_local_entry from concurrent delete
-events")`. That standalone hash is this tree's `ef72706a0543`, which is
-an ancestor of `HEAD`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/ata/libata-core.c`, **+3/−3**,
+entirely within the comment for `ata_host_register()`.
+`async_port_probe()` appears in the hunk header only as surrounding
+context. |
+| 2.2 Before and after | The old text assigns port startup to
+registration. The replacement gives the sequence: allocate the host,
+initialize it in the low-level driver, start it with `ata_host_start()`,
+then register it. It also corrects “probe” to “probes.” |
+| 2.3 Mechanism | `ata_host_start()` invokes each available `port_start`
+callback and sets `ATA_HOST_STARTED` on success. `ata_host_register()`
+checks that flag before adding transport or SCSI hosts.
+[Startup](/home/sasha/linux-cve/drivers/ata/libata-core.c:6113) ·
+[Registration](/home/sasha/linux-cve/drivers/ata/libata-core.c:6278) |
+| 2.4 Quality | The new wording agrees with both functions. The hunk
+changes no declaration, statement, or error path. A rendering comparison
+showed only the intended paragraph changed. |
 
-**Step 1.3:** Record: `batadv_hash_remove()` unlinks the first bucket
-entry for which the compare callback returns true. `batadv_compare_tt()`
-matches MAC plus VLAN, so a lookup that has already lost the race
-unlinks a newer entry for the same client. Symptom: that newer entry
-disappears from the local or global translation table. Root cause:
-`batadv_tt_local_remove()` and `batadv_tt_global_free()` are not
-serialized with the rest of the table between lookup and removal.
+### Phase 3 — Git history
 
-**Step 1.4:** Record: This is an explicit race fix. The subject is a
-removal of the wrong object, and the body describes the interleaving.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f31871951b38d` introduced both the incorrect wording and
+the already-started guard. Its original diff shows them together.
+Ancestry checks put it after `v2.6.21`, in `v2.6.22-rc1`, and in local
+`HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer. The introduction was
+independently identified by blame and confirmed from the introducing
+diff. |
+| 3.3 File history | Local commit `1a27d5b8124ad` added the adjacent
+paragraph about cleanup after registration failure. Its diff retains the
+incorrect startup claim immediately above. |
+| 3.4 Author | `MAINTAINERS` lists both Niklas Cassel and reviewer
+Damien Le Moal as libata maintainers. Cassel’s local subsystem history
+includes the related host-activation cleanup and multi-IRQ fixes.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14902) |
+| 3.5 Prerequisites | The cleanup commit explains the surrounding hunk
+context. That context exists locally, and the documentation patch
+applies on its own. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing list
 
-**Step 2.1:** Record: `net/batman-adv/translation-table.c`, +26/−12. New
-static helper `batadv_compare_tt_entry()`. Modified functions:
-`batadv_tt_global_free()`, `batadv_tt_local_remove()`. Single-file,
-surgical.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified v5 6/6. The
+archived v3 3/3, v4 5/5, and v5 6/6 messages all produce the same patch
+ID, `9aaedfe2d1f5`. V5 was the latest match found. Damien Le Moal
+supplied his review on v4, and v5 carries it. His reply requested no
+changes. [Reviewer’s reply](https://lore-kernel.gnuweeb.org/linux-
+ide/1897c1cc-7732-4aca-910a-b5bea41272e3@kernel.org/raw) |
+| 4.2 Recipients | `b4 dig -w` and the archived headers identify Niklas
+Cassel, Damien Le Moal, Brian Norris, and `linux-ide@vger.kernel.org`.
+The review is attributable to Le Moal. |
+| 4.3 Bug report | The `Link:` leads to the patch submission. Neither
+the message nor the patch-specific review cites a user incident. The
+number of affected users is unverified. |
+| 4.4 Series | The v5 cover letter explicitly identifies patch 6 as an
+independent documentation correction noticed while documenting the other
+changes. The series’ resource-release failures belong to separate
+patches. [Author’s cover letter and thread](https://kernelthread.org/t/2
+0260915084127.692494-8-cassel%40kernel.org) |
+| 4.5 Stable discussion | I found no patch-specific stable nomination,
+objection, or exclusion rationale in the retrieved discussion. The
+stable archive mirror’s function-name search returned 121 entries with
+no `kdoc` match in the result listing. Direct and narrower searches
+encountered HTTP errors, so this finding is limited to the material
+retrieved. |
 
-**Step 2.2:** Record:
-- Compare helper: `batadv_compare_tt()` stays key-based (MAC and VLAN)
-  for inserts and lookups. The new helper returns true only when `node
-  == &tt->hash_entry`.
-- `batadv_tt_global_free()`: removal uses the identity compare. On
-  success it drops the hash reference on the object it was given. If
-  that object is already gone, it returns without dropping another
-  reference.
-- `batadv_tt_local_remove()`: same identity removal for the immediate
-  purge of a `BATADV_TT_CLIENT_NEW` entry. The lookup reference is still
-  dropped on the `out` path.
+### Phase 5 — Code semantics
 
-**Step 2.3:** Record: Race / logic fix. Key compare during a non-atomic
-lookup-then-remove unlinks a successor object. Identity compare makes
-`batadv_hash_remove()` a no-op when the looked-up object is already
-unlinked. `batadv_hash_add()` still uses `batadv_compare_tt()`, so
-duplicate MAC/VLAN inserts stay rejected.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `ata_host_register()` is the sole documented function
+affected. No function body changes. |
+| 5.2 Callers | A search of tracked C sources and headers found five
+calls in four functions: `ata_host_activate()` has two paths, and
+`ahci_host_activate_multi_irqs()`, `ata_pci_sff_activate_host()`, and
+`cs5520_init_one()` each have one. All four functions call
+`ata_host_start()` first. |
+| 5.3 Callees | Registration calls `ata_tport_add()` and
+`ata_scsi_add_hosts()`, then schedules `async_port_probe()` per port.
+The callback calls `ata_port_probe()`, waits for error handling, and
+calls `ata_scsi_scan_host()`. [Probe callback](/home/sasha/linux-
+cve/drivers/ata/libata-core.c:6227) · [Probe
+scheduling](/home/sasha/linux-cve/drivers/ata/libata-core.c:6325) |
+| 5.4 Reachability | The CS5520 PCI `.probe` callback provides a
+concrete path: `cs5520_init_one()` starts the host, checks success,
+requests IRQs, then registers it. No unprivileged trigger for an
+ordering violation was established. [Driver probe](/home/sasha/linux-
+cve/drivers/ata/pata_cs5520.c:193) |
+| 5.5 Similar patterns | The neighboring kernel-doc for
+`ata_host_start()` assigns port startup to that helper. The
+`ata_host_activate()` documentation also puts startup before IRQ setup
+and registration. [Startup documentation](/home/sasha/linux-
+cve/drivers/ata/libata-core.c:6066) · [Activation
+documentation](/home/sasha/linux-cve/drivers/ata/libata-core.c:6343) |
 
-**Step 2.4:** Record: The change is obviously correct for this tree.
-`hash_entry` is embedded in `struct batadv_tt_common_entry`
-(`net/batman-adv/types.h`). The caller holds a kref, so the pointer is
-stable. A successful remove still drops exactly the hash reference; the
-caller's lookup reference is dropped by `batadv_tt_global_del()`,
-`batadv_tt_local_add()`, and the `out` label of
-`batadv_tt_local_remove()`. `batadv_tt_local_entry_put(NULL)` is already
-safe. No new lock, so no new deadlock. `git apply --check` succeeds
-(hunk offsets only).
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The top-level Makefile agrees. Both the erroneous
+sentence and the guard are present. |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 6253
+with a 16-line offset. Applying the same diff to a temporary copy of the
+local file also succeeded. No manual adjustment is needed. |
+| 6.3 Equivalent fix | Local history contains the adjacent cleanup
+documentation. Inspection of `HEAD` and rendering its kernel-doc both
+confirm that the startup sentence still needs correction. |
 
-**Step 3.1:** Record: `git blame` places the key-based
-`batadv_hash_remove()` calls in `f131a56880d1` (global, 2019-02-23) and
-`3d65b9accab4` / `ef72706a0543` (local, 2019 and 2015).
-`batadv_compare_tt()` has matched MAC and VLAN since 2011–2015. Both
-2019 commits are ancestors of `HEAD`.
+### Phase 7 — Subsystem
 
-**Step 3.2:** Record: Those 2019 commits already describe this window.
-`f131a56880d1` says `batadv_tt_global_free()` is not protected against
-another modification between search and `batadv_hash_remove()`, so the
-removed object may not be the needle, and putting the needle underflows
-the refcount (`Reported-by: Martin Weinelt <martin@linuxlounge.net>`,
-"refcount_t: underflow; use-after-free"). They fixed the underflow by
-putting whichever object was actually unlinked. They left the key
-compare in place, so the successor entry is still unlinked. This commit
-closes that remaining hole.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — libata is the shared Serial and
+Parallel ATA driver subsystem. Its driver guide includes exported
+kernel-doc from this file, so the error reaches the published API
+reference. [libata driver guide source](/home/sasha/linux-
+cve/Documentation/driver-api/libata.rst:587) |
+| 7.2 Activity | The latest 20 local `drivers/ata/` commits include
+host-activation, IRQ handling, device-quirk, SCSI translation, and
+documentation changes. The subsystem is active. |
 
-**Step 3.3:** Record: Recent history of this file in 7.3.6 includes
-later TT fixes (`326bea8dbc9d` and neighbors, dated 2026-11-17) stacked
-on code that still has the 2019 remove path. `git log --grep` for this
-subject and for `compare_tt_entry` under `net/batman-adv/` is empty.
-Standalone fix; not a "patch X/Y" series. Mainline later refactors the
-same functions (2026-08-30 extracts and 2026-09 lock-ordering cleanups).
-Those refactors are not in this tree and are not prerequisites: the pre-
-refactor functions here match the patch.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Sven Eckelmann is a listed batman-adv maintainer
-and the author of the 2019 refcount fixes and of the TT fixes already in
-this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The direct beneficiaries are developers writing or
+maintaining libata drivers against this stable tree. The executable
+registration path is part of `CONFIG_ATA`. [Build
+configuration](/home/sasha/linux-cve/drivers/ata/Makefile:5) |
+| 8.2 Trigger | A driver would have to call registration without a
+successfully started host to hit the quoted guard. All inspected in-tree
+callers perform startup first. There is no verified occurrence rate or
+user report attributable to the wording. |
+| 8.3 Severity | **LOW** for the documentation defect. Violating the
+prerequisite would cause a warning and failed registration. This commit
+corrects the guidance and leaves that guard intact. |
+| 8.4 Risk and benefit | The benefit is a correct calling convention in
+the stable driver guide. Runtime regression risk is negligible because
+the diff changes only a comment. The targeted render also verifies the
+documentation output. |
 
-**Step 3.5:** Record: Depends only on `batadv_hash_remove()`,
-`batadv_choose_tt()`, and the embedded `hash_entry`. All of those exist
-here. `git merge-base --is-ancestor bbfb0d2cf035 HEAD` fails, so the fix
-itself is absent.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list and external research
+**9.1 Record:** The local guide gives an instruction contradicted by the
+implementation and every direct caller. A libata maintainer reviewed the
+correction, the exact patch applies, and the rendered result was tested.
+The limiting factor is its narrow impact: no runtime incident was
+verified. Complete stable-list discussion history remains unverified and
+does not drive the decision.
 
-**Step 4.1:** Record: `b4 dig` could not be used because `bbfb0d2cf035`
-is not an object in this repository. lore.kernel.org returned an Anubis
-challenge (403). The commit text was taken from mainline cgit and from
-git.open-mesh.org. Mainline log order shows this change immediately
-before unrelated TT refactors, not as a patch that was replaced by a
-later revision.
+**9.2 Record:**
 
-**Step 4.2:** Record: Mainline committer is Sven Eckelmann.
-`MAINTAINERS` lists Marek Lindner, Simon Wunderlich, Antonio Quartulli,
-and Sven Eckelmann, with the list `b.a.t.m.a.n@lists.open-mesh.org`.
-Reviewer mail on lore was not retrieved.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The implementation and callers
+establish the ordering. Kernel-doc rendered the patched entry with
+`-Werror`. |
+| Fixes a real bug affecting users | PASS | Readers of the generated
+libata API reference receive an incorrect startup contract today. |
+| Fixes an important runtime issue | FAIL | Severity is low. No crash,
+corruption, deadlock, or security fix is attributable to this hunk. |
+| Small and contained | PASS | Three comment lines replaced in one file.
+|
+| No new feature or API | PASS | The function signature and executable
+code are unchanged. |
+| Applies to the local tree | PASS | Both the applicability check and
+temporary application succeeded. |
 
-**Step 4.3:** Record: No new bug-report URL on this commit. The same
-window was user-reported in 2019 as a refcount underflow
-(`f131a56880d1`).
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit.
+Correcting which function the driver must call before registration
+provides a concrete benefit beyond the accompanying grammar correction.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
 
-**Step 4.4:** Record: In mainline this commit stands alone. Follow-up
-refactor commits are not required for the identity compare.
+**9.4 Record:** Backport the standalone documentation correction to
+`v7.3.6` as written.
 
-**Step 4.5:** Record: No stable-list discussion was retrieved. The
-mainline message has no `Cc: stable` line. That absence is not treated
-as a negative signal.
+### Verification
 
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: `batadv_compare_tt_entry()` added.
-`batadv_tt_global_free()` and `batadv_tt_local_remove()` modified.
-
-**Step 5.2:** Record:
-- `batadv_tt_global_free()` is called from `batadv_tt_local_add()` (roam
-  canceled) and from `batadv_tt_global_del()` (last originator gone, or
-  client roamed to this node).
-- `batadv_tt_local_add()` is the mesh transmit path (`batadv` xmit in
-  `mesh-interface.c`), plus VLAN and MAC-address updates.
-- `batadv_tt_global_del()` runs from `_batadv_tt_update_changes()`,
-  which applies TT changes from OGMs and full-table responses.
-- `batadv_tt_local_remove()` is also called from
-  `batadv_tt_global_add()`, multicast listener retract, MAC address
-  change, and VLAN teardown.
-
-**Step 5.3:** Record: Removal takes the per-bucket `spin_lock_bh` inside
-`batadv_hash_remove()` (`net/batman-adv/hash.h`) and then
-`hlist_del_rcu()`. The lookup uses `rcu_read_lock()` plus
-`kref_get_unless_zero()`. Release is `kfree_rcu()`. Concurrent unlinkers
-that do not go through these two functions hold the same bucket lock
-only for their own `hlist_del_rcu()`: `batadv_tt_global_purge()` from
-the delayed `batadv_tt_purge` worker, `batadv_tt_global_del_orig()`, and
-the table-free paths.
-
-**Step 5.4:** Record: Reachable from ordinary mesh traffic and from the
-periodic TT worker. No single lock is held from
-`batadv_tt_global_hash_find()` / `batadv_tt_local_hash_find()` until
-`batadv_hash_remove()`. `tt.commit_lock` covers commit of the changelog,
-not these removals. After the looked-up object is unlinked,
-`batadv_hash_add()` accepts a new object for that MAC and VLAN because
-its compare no longer sees the old one. The stale
-`batadv_hash_remove(batadv_compare_tt)` then unlinks that new object.
-
-**Step 5.5:** Record: The only `batadv_hash_remove()` callers in
-`translation-table.c` are these two. Other `batadv_compare_tt()` uses
-are inserts, where key matching is the intended duplicate check. Bridge-
-loop-avoidance has its own hash and is untouched.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
-`PATCHLEVEL 3`, `SUBLEVEL 6`). `batadv_compare_tt_entry()` is absent.
-Both remove sites still pass `batadv_compare_tt`. The bug has been in
-this lineage since the 2019 refcount fixes.
-
-**Step 6.2:** Record: Clean apply. `git apply --check` succeeded; hunk 2
-offset −3, hunk 3 offset +22. The functions still have the pre-refactor
-shape this diff was written against.
-
-**Step 6.3:** Record: No other commit in this tree's `net/batman-adv/`
-history fixes this wrong-object unlink. The 2019 commits fixed only the
-refcount side of the same race.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `net/batman-adv/`, `CONFIG_BATMAN_ADV`. Important
-for mesh users, peripheral for everyone else.
-
-**Step 7.2:** Record: Active. This file has maintainer fixes through
-2026-11-17 in this tree, and the same subsystem continued in mainline
-after 7.3 branched.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Users of batman-adv meshes. The translation table
-is the client forwarding database.
-
-**Step 8.2:** Record: Normal mesh operation. A global entry is looked
-up, then a purge or `batadv_tt_global_del_orig()` unlinks it, then a TT
-add inserts a replacement, then `batadv_tt_global_free()` removes the
-replacement. The local immediate-purge path does the same for
-`BATADV_TT_CLIENT_NEW` entries while `batadv_tt_local_add()` runs from
-transmit. The 2019 underflow report shows this window has been hit. It
-is not an unprivileged privilege-escalation primitive; mesh peers and
-local traffic exercise it as part of the protocol.
-
-**Step 8.3:** Record: The successor entry is removed from the hash and
-its hash reference is dropped. Lookups take a kref and free uses
-`kfree_rcu()`, so this remaining bug is a lost forwarding entry rather
-than another refcount underflow. Effect is client blackholing until a
-later announcement or packet recreates the entry. Severity HIGH for that
-mesh client, not a kernel oops.
-
-**Step 8.4:** Record: Benefit is high for batman-adv users and zero
-elsewhere. Risk is very low: one file, under 40 lines, pointer equality,
-no API or lock-order change, already in mainline since 2026-08-30.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real race, previously seen as a refcount underflow,
-still able to delete a live TT entry; tiny maintainer fix; present buggy
-code; clean apply; in mainline. Against: optional mesh config;
-consequence is lost connectivity rather than a panic; no `Cc: stable`
-and no new reporter on this specific follow-up; lore review thread not
-retrieved. Unresolved: the lore thread itself.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Pointer identity is locally
-   verifiable; the change has been in mainline since 2026-08-30.
-2. Fixes a real bug that affects users? PASS. Wrong TT entry removed
-   during roaming, OGM updates, and the purge worker.
-3. Important issue? PASS. Lost mesh forwarding entry ("oh, that's not
-   good"), same window as a reported refcount underflow. Severity HIGH
-   for affected clients.
-4. Small and contained? PASS. +26/−12, one file.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. `git apply --check` succeeded on
-   v7.3.6.
-
-**Step 9.3:** Record: No device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a bug fix.
-
-**Step 9.4:** Backport it to this tree. The 2019 fixes stopped the
-refcount underflow and left the key compare, so a stale removal still
-deletes the client that replaced the looked-up entry. This tree still
-has that code, and the mainline fix drops only the object the caller
-actually holds.
-
-Verification:
-- [Phase 1] Parsed the given message: subsystem `batman-adv: tt`, action
-  `remove`, only `Signed-off-by: Sven Eckelmann`. No `Reported-by`,
-  `Fixes:`, or `Cc: stable` in that text.
-- [Phase 1] Mainline cgit `bbfb0d2cf03538d3db0580849720bc5fe773d515`
-  matches this diff, including index `88aeefa97db6e..66456a2d45e26`,
-  dated 2026-08-30. Found via the file-scoped log of `translation-
-  table.c`, not the timed-out whole-tree search.
-- [Phase 1] open-mesh `742a0e3573e53034b39491bea416fec22afd4e90` is the
-  same change plus `Fixes: af912d77181f`.
-- [Phase 2] Read `batadv_compare_tt()`, `batadv_tt_global_free()`,
-  `batadv_tt_local_remove()`, and `batadv_hash_remove()` in this tree.
-  Key compare unlinks the first MAC+VLAN match under the bucket lock.
-- [Phase 2] `struct batadv_tt_common_entry` embeds `hash_entry`
-  (`types.h`). Release paths use `kfree_rcu()`.
-- [Phase 2] `git apply --check` succeeded on the current file.
-- [Phase 3] `git blame` on the remove sites: `f131a56880d1`,
-  `3d65b9accab4`, `ef72706a0543`. `git merge-base --is-ancestor`
-  confirms both 2019 commits and `ef72706a0543` are in `HEAD`.
-  `bbfb0d2cf035` is not.
-- [Phase 3] `git show -s f131a56880d1` and `3d65b9accab4`: user-reported
-  refcount underflow when the removed object is not the needle.
-  `Reported-by: Martin Weinelt`.
-- [Phase 3] `git log --oneline -30 -- net/batman-adv/translation-
-  table.c` and `git log --grep` for this subject: fix not present.
-  Author's recent commits are other TT fixes by Sven Eckelmann.
-- [Phase 4] lore fetch blocked by Anubis. `b4 dig` not run: commit
-  object is not local. Commit text verified via kernel.org and open-mesh
-  cgit. Mainline file history lists this commit before later refactors
-  that are absent here.
-- [Phase 4] Whole-repository mainline subject search timed out after 30
-  seconds with 0 bytes. The file-scoped log succeeded and is the source
-  used above.
-- [Phase 5] Callers: `batadv_tt_local_add` from mesh xmit;
-  `batadv_tt_global_del` from `_batadv_tt_update_changes`;
-  `batadv_tt_local_remove` from global add, multicast retract, MAC
-  change, VLAN destroy. Purge worker calls `batadv_tt_global_purge`,
-  which `hlist_del_rcu`s under the bucket lock.
-- [Phase 5] No `commit_lock` or bucket lock held across lookup and
-  `batadv_hash_remove()` in these two functions.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `batadv_compare_tt_entry`
-  grep: no matches. Blob `HEAD:net/batman-adv/translation-table.c` is
-  `ed8dcb8a66b1`, different from the patch's preimage, but the hunks
-  still apply.
-- [Phase 7] `MAINTAINERS` batman-adv entry lists Sven Eckelmann.
-- [Phase 8] Failure mode verified as unlink plus `batadv_tt_*_entry_put`
-  of the matched object. After 2019 that put matches the unlinked
-  object, so the leftover bug is deletion of the replacement client.
-- UNVERIFIED: lore review comments, `Tested-by`, and any stable-list
-  discussion. Those gaps do not change the code-level result.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the candidate by path-limited subject search and read
+its commit object. The subject, body, author, and three trailers match
+the supplied candidate. |
+| 2 | Inspected `git show --numstat --patch` and both local function
+bodies. Confirmed one comment hunk, +3/−3, and the flag setter and
+guard. |
+| 3 | Ran line-limited blame, inspected the introducing diff, and tested
+ancestry against the release tags and `HEAD`. Checked file history,
+author history, function-name history, the adjacent cleanup diff, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Direct
+lore requests returned HTTP 403/503 and the b4 mbox export failed.
+Retrieved the three revision threads from the lore mirror, compared
+their patch IDs, read the review reply and cover letter, and searched
+the stable archive. An exhaustive stable-list result remains unverified.
+|
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to enumerate direct callers, trace the PCI probe and async scan, and
+compare sibling documentation. Two sandbox reads initially failed at
+launch and succeeded on retry. |
+| 6 | Checked `git describe`, `HEAD`, the Makefile, and the target file
+against `HEAD`. Ran `git apply --check`, applied the patch to a
+temporary copy, and compared kernel-doc output before and after with
+warnings treated as errors. The rendered diff contains only the three-
+line correction. |
+| 7 | Read the libata maintainer entry, driver-guide inclusion
+directive, and 20 path-limited subsystem history entries. |
+| 8 | Checked the `CONFIG_ATA` build mapping, all direct registration
+call sites, and the failure return. These support the low-severity
+assessment. No hardware or runtime test was run. |
+| 9 | Compared those results with the local stable rules and the
+requested documentation exception. The positive decision rests on
+verified documentation accuracy and clean applicability. |
 
 **YES**
 
- net/batman-adv/translation-table.c | 38 ++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+ drivers/ata/libata-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index ed8dcb8a66b13..2fd4b7702a999 100644
---- a/net/batman-adv/translation-table.c
-+++ b/net/batman-adv/translation-table.c
-@@ -95,6 +95,26 @@ static bool batadv_compare_tt(const struct hlist_node *node, const void *data2)
- 	return (tt1->vid == tt2->vid) && batadv_compare_eth(data1, data2);
- }
- 
-+/**
-+ * batadv_compare_tt_entry() - check if a hash node is a specific TT entry
-+ * @node: the list element pointer of the TT entry stored in the bucket
-+ * @data2: pointer to the tt_common_entry which is looked for
-+ *
-+ * Unlike batadv_compare_tt(), this only matches the very object which is
-+ * passed as @data2 and not just any entry for the same TT client. It is meant
-+ * for batadv_hash_remove() callers which must not unlink an entry they did not
-+ * look up themselves.
-+ *
-+ * Return: true if @node belongs to @data2, false otherwise
-+ */
-+static bool batadv_compare_tt_entry(const struct hlist_node *node,
-+				    const void *data2)
-+{
-+	const struct batadv_tt_common_entry *tt = data2;
-+
-+	return node == &tt->hash_entry;
-+}
-+
- /**
-  * batadv_choose_tt() - return the index of the tt entry in the hash table
-  * @data: pointer to the tt_common_entry object to map
-@@ -572,7 +592,6 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
- 				  struct batadv_tt_global_entry *tt_global,
- 				  const char *message)
- {
--	struct batadv_tt_global_entry *tt_removed_entry;
- 	struct hlist_node *tt_removed_node;
- 
- 	batadv_dbg(BATADV_DBG_TT, bat_priv,
-@@ -580,18 +599,16 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
- 		   tt_global->common.addr,
- 		   batadv_print_vid(tt_global->common.vid), message);
- 
-+	/* remove exactly this object when still present in hash */
- 	tt_removed_node = batadv_hash_remove(bat_priv->tt.global_hash,
--					     batadv_compare_tt,
-+					     batadv_compare_tt_entry,
- 					     batadv_choose_tt,
- 					     &tt_global->common);
- 	if (!tt_removed_node)
- 		return;
- 
- 	/* drop reference of remove hash entry */
--	tt_removed_entry = hlist_entry(tt_removed_node,
--				       struct batadv_tt_global_entry,
--				       common.hash_entry);
--	batadv_tt_global_entry_put(tt_removed_entry);
-+	batadv_tt_global_entry_put(tt_global);
- }
- 
- /**
-@@ -1314,7 +1331,6 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
- 			   unsigned short vid, const char *message,
- 			   bool roaming)
- {
--	struct batadv_tt_local_entry *tt_removed_entry;
- 	struct batadv_tt_local_entry *tt_local_entry;
- 	struct hlist_node *tt_removed_node;
- 	u16 curr_flags = BATADV_NO_FLAGS;
-@@ -1347,18 +1363,16 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
- 	 */
- 	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
- 
-+	/* remove exactly this object when still present in hash */
- 	tt_removed_node = batadv_hash_remove(bat_priv->tt.local_hash,
--					     batadv_compare_tt,
-+					     batadv_compare_tt_entry,
- 					     batadv_choose_tt,
- 					     &tt_local_entry->common);
- 	if (!tt_removed_node)
- 		goto out;
- 
- 	/* drop reference of remove hash entry */
--	tt_removed_entry = hlist_entry(tt_removed_node,
--				       struct batadv_tt_local_entry,
--				       common.hash_entry);
--	batadv_tt_local_entry_put(tt_removed_entry);
-+	batadv_tt_local_entry_put(tt_local_entry);
- 
- out:
- 	batadv_tt_local_entry_put(tt_local_entry);
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index 8ad22ec2c4419..cf574da88c7dc 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -6257,9 +6257,9 @@ static void async_port_probe(void *data, async_cookie_t cookie)
+  *	@sht: template for SCSI host
+  *
+  *	Register initialized ATA host.  @host is allocated using
+- *	ata_host_alloc() and fully initialized by LLD.  This function
+- *	starts ports, registers @host with ATA and SCSI layers and
+- *	probe registered devices.
++ *	ata_host_alloc(), fully initialized by the LLD and started using
++ *	ata_host_start().  This function registers @host with the ATA and
++ *	SCSI layers and probes the registered devices.
+  *
+  *	On failure, the host remains started, i.e. the devres action
+  *	registered by ata_host_start() is kept, so ->host_stop() is called by
 -- 
 2.53.0
 
