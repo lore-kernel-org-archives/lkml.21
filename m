@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862249;
-	b=Znt2rV0vxpZfb/aNwitkoSNZmHELQ5eOPZ9wrrtXxhOJwvPbTMVuShUsSETIa6cYu5db
-	 EEbHS9sEANQhy2CdFts2DqOXgiSfXDjYlgk1IhGbhkvJeMNMex5wlr42DCUqhB+Sb+xv3
-	 MUqNbAsXBbKYXbHGEDAualJ6vxB0kCz1eU0Jk9qVfkbOnypDB0NJTOCS6258bjAGwCGqV
-	 EOTA/8wjqrv655FPtN5zGvhLibBEqzGLoluqU8oSwOW/SQDk1kd5vIT3kVa5+MUkytTRp
-	 x+V/PPhtCADg7PTuzHWXix3k2cl4ZJawZxNU+dkwkezSmTdBmOnC8w4XLAVve8jpodQ==
+	t=1797862287;
+	b=4exibgJwBhSYset3/kHY4K4gBzSCWkC6PwcFZocuAEqGguH6GDyQP6GjaDO76fDfLUuj
+	 TiSe7vlDBE7P8WIZH4tEzt501JBaMVLrbeamZo4BF0uCIxd6MAbAUuRgcSUzQYX+qjYFX
+	 s238K5zLwFDQ0uzrZP0qLcoU36Oy6ip7Gol/DotLzH/PG1xlak/gqRP5o7eTyNzQ5rV8A
+	 FqES7sykAdarwE/aFs5U6EjYCVtihhWPBFAYETfJOQZBF96xbftTOPEMpFH9vLjQQVDfx
+	 MjDv+IpPDn6nsqDAEvUpBDwun7+iHbFuRVLboNld24Ns2NLcQHOyAl8XSvL8MeMTN8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862249;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bem0v1cAxrq2ZN860jNntZbUAIvkAolhmEaTafAe63I=;
-	b=ho1JnKfQyPzCo9HBYpxbEUnxsWLwv/ESac1P/XFGgML7ILKfcU+bEaDitqITi01A4Fhr
-	 nXllldjyI7rDP8jV9HJJPaEXYqOsBJWS1r0g6Egi1Nimrqs4U4EA/XyJEL/Nm6PwlLULp
-	 maz/pDOGgpjQqZhl83XlP6/iIgs8lGYM2jR3CCspeJ63+1oEcn85R3HOICny671GbKzsY
-	 PjhZuxgpzGd2IFPM8CTDftgEEic1dCPg+BvNls/XT9lCodaLBOVn9r669h/pBg1jJ0jb5
-	 NHpu31jVbsStZlfaq70Mz5qgxUV4L+iZIcPd5C1Goep7Vz6YcHpcR+vxEMxrh+ggXcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862287;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BhVrYQXMEuJ0hGlSqRgeeMiCAvYIm/DXTDPOveOhDpk=;
+	b=WxZV4wBhRwKhz1MRQDyT9m1rcqumSo+xeuL9g0RBxuMRRN9jfXAuTskxNdxfATPdKIUq
+	 bzHxGl9IzSEj8OdP1mIq5os8NsL3EUFNZVQOOdHYoTPJFUMB2PPT4ubnTCdWshJ+VrMtx
+	 0LfubklCz+V8IWkbFb8ctUOlkb4dWFAse9vywsKKtrsoHmzNplSvDkeKTQKS6XKM31qf3
+	 dBDqQtc1GzPfTpDjFlTx720++9nOkABweJ6H1OrDwC+cmXYuYN3w7tQ7IaGfa3wpRMC2v
+	 WrcZV25YFOSUBHV324hIwcbw64fXPqjRcj9JoxSoMLU1c2wW7Sj4bI3ozo0aPSqYknw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkKdrERY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998F2606A31A;
-	Mon, 21 Dec 2026 14:10:49 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QZ8em2dl;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1026C606A31A;
+	Mon, 21 Dec 2026 14:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1026C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkKdrERY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D4821F000D9;
-	Mon, 21 Dec 2026 14:10:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862249;
-	bh=Bem0v1cAxrq2ZN860jNntZbUAIvkAolhmEaTafAe63I=;
-	h=From:To:Cc:Subject:Date;
-	b=XkKdrERY0i5dHOrKmRD4cp8mg0poQTo6yNzUhXk2hIUi64M+LVzVrUWaq7ebF5YBH
-	 PNMczK6+tseEBrMqQmrpIms1/JRCdVCEnKVSAD/8cuTDPJ21r2FBAuFTwncAcf/pgd
-	 zbo7vtXVxpg5jgeHfd50BqFTTZdIO+JpUkUgdb+80Y9WY1io9/siJq8wVn6PnfqfJa
-	 HWwKgrMRQL5JjrcBWLYfR2pDKfYtxn3lPiGEVUL07QcBKFcdqkMBrIebOPRxZ1KfgI
-	 QRpUIrscEU5Xdz9s9zfltLTW2agyiMK3v1cZLX9o8yV9hJmP75HV3m092jCxVQR2fV
-	 f20CDyvisFT9g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Vojtech Pavlik <vojtech@suse.cz>,
-	Michael Haboustak <mike-@cinci.rr.com>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-usb@vger.kernel.org,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Alexander Trafimchuk <atrafimchuk@google.com>
-Subject: [PATCH] HID: usbhid: Prevent buffer double-free in usbhid_stop()
-Date: Mon, 21 Dec 2026 14:10:31 +0000
-Message-ID: <20261221141045.4115916-1-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QZ8em2dl
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 6B369C9336; Mon, 21 Dec 2026 23:11:24 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1797862284;
+	bh=/wzIA4aF7fE4fMVolOf+VtsOMbZOcwG3ocJI9HN1PRE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=QZ8em2dlgjyk7Gka2i1j4PlIJCrySyCvmHdoWDNjR5am1STTByCeyPcvgsbrZX9Qx
+	 WhM7o9HDPlSO/7eEJ+91AchZFQNhJtqTg4SARLknPHgopErjJqy9uJMl3xJwP9JTmN
+	 XENo9hf9aiIYJ8WHzCuF5+eLpxRJs9COTcr/smwI1GWJ3gIgnlI4yzHV2g+zswM7Z7
+	 n1kVsqESgjCLm03D2ZWPC4v9HjRKcGsAdei3SUF35KYS93Wi0gjDphPFNFL7O8LjKp
+	 pvttpH8IF8RSzUBiYEKrLWFd7TOecsTjTpHzZ7zdjbx3jX3oo9mzG+F1Ch8D9xipNE
+	 cl7wKUxLn0dEA==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: trondmy@kernel.org,
+	anna@kernel.org
+Cc: linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	cel@kernel.org,
+	jlayton@kernel.org,
+	zakinko@snowrabbit.org
+Subject: [PATCH] NFSv4.2: return EOPNOTSUPP, not ENOTSUPP, from the xattr operations
+Date: Mon, 21 Dec 2026 23:11:24 +0900
+Message-ID: <20261221141124.4849-1-zakinko@snowrabbit.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,82 +64,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Because struct usbhid_device persists across start and stop cycles,
-usbhid_stop() nulls out urbin, urbctrl, and urbout after freeing them so
-that subsequent calls do not operate on stale pointers.  However,
-hid_free_buffers() frees inbuf, outbuf, ctrlbuf, and cr without clearing
-those pointers to NULL, and usbhid_stop() clears HID_STARTED
-unconditionally rather than returning early when the device is not
-started.
+A server that does not support an extended attribute operation on an
+object answers NFS4ERR_NOTSUPP, which the client decodes to -ENOTSUPP.
+The four xattr procedures hand that straight up, so setfattr and
+getfattr on such a file report "Unknown error 524".  When the mount is
+re-exported, nfsd gets the same value, warns of a non-standard errno
+and returns NFS4ERR_IO to its own client.
 
-If a HID driver invokes hid_hw_stop() twice without an intervening
-usbhid_start(), or stops a device whose usbhid_start() failed after
-allocating buffers, hid_free_buffers() frees the same coherent DMA
-buffers and control request allocation a second time, leading to
-dma_pool freelist corruption and a slab double-free.
+f2fs mounted nouser_xattr is one such server filesystem: it has user.*
+handlers, so nfsd advertises xattr support, but they refuse with
+-EOPNOTSUPP.
 
-Clear inbuf, outbuf, ctrlbuf, and cr to NULL in hid_free_buffers() (both
-usb_free_coherent() and kfree() safely ignore NULL pointers), guard
-usbhid_stop() with test_and_clear_bit(HID_STARTED, &usbhid->iofl) under
-usbhid->mutex, move the HID_QUIRK_ALWAYS_POLL cleanup inside that guard
-so it cannot race on an already-stopped device, and clear HID_STARTED on
-the usbhid_start() failure path so it cannot remain set if
-usb_autopm_get_interface() fails.
+Turn -ENOTSUPP into -EOPNOTSUPP in nfs42_proc_getxattr(),
+nfs42_proc_setxattr(), nfs42_proc_listxattrs() and
+nfs42_proc_removexattr(), as nfs42_proc_llseek() and the other
+NFSv4.2 operations already do.
 
-Fixes: 3d5afd324a4b ("HID: fix oops during suspend of unbound HID devices")
-Cc: stable@vger.kernel.org
-Reported-by: Alexander Trafimchuk <atrafimchuk@google.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- drivers/hid/usbhid/hid-core.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+I came across this while following up a sashiko comment on my NFSv4 ACL
+RFC, which pointed at -ENOTSUPP reaching nfserrno() on a re-export.
 
-diff --git a/drivers/hid/usbhid/hid-core.c b/drivers/hid/usbhid/hid-core.c
-index d9fd0b13710e..91c6822a0f40 100644
---- a/drivers/hid/usbhid/hid-core.c
-+++ b/drivers/hid/usbhid/hid-core.c
-@@ -984,6 +984,10 @@ static void hid_free_buffers(struct usb_device *dev, struct hid_device *hid)
- 	usb_free_coherent(dev, usbhid->bufsize, usbhid->outbuf, usbhid->outbuf_dma);
- 	kfree(usbhid->cr);
- 	usb_free_coherent(dev, usbhid->bufsize, usbhid->ctrlbuf, usbhid->ctrlbuf_dma);
-+	usbhid->inbuf = NULL;
-+	usbhid->outbuf = NULL;
-+	usbhid->cr = NULL;
-+	usbhid->ctrlbuf = NULL;
- }
- 
- static int usbhid_parse(struct hid_device *hid)
-@@ -1221,6 +1225,7 @@ static int usbhid_start(struct hid_device *hid)
- 	return 0;
- 
- fail:
-+	clear_bit(HID_STARTED, &usbhid->iofl);
- 	usb_free_urb(usbhid->urbin);
- 	usb_free_urb(usbhid->urbout);
- 	usb_free_urb(usbhid->urbctrl);
-@@ -1239,15 +1244,18 @@ static void usbhid_stop(struct hid_device *hid)
- 	if (WARN_ON(!usbhid))
- 		return;
- 
-+	mutex_lock(&usbhid->mutex);
-+
-+	if (!test_and_clear_bit(HID_STARTED, &usbhid->iofl)) {
-+		mutex_unlock(&usbhid->mutex);
-+		return;
-+	}
-+
- 	if (hid->quirks & HID_QUIRK_ALWAYS_POLL) {
- 		clear_bit(HID_IN_POLLING, &usbhid->iofl);
- 		usbhid->intf->needs_remote_wakeup = 0;
- 	}
- 
--	mutex_lock(&usbhid->mutex);
--
--	clear_bit(HID_STARTED, &usbhid->iofl);
--
- 	spin_lock_irq(&usbhid->lock);	/* Sync with error and led handlers */
- 	set_bit(HID_DISCONNECTED, &usbhid->iofl);
- 	while (usbhid->ctrltail != usbhid->ctrlhead) {
+I checked it with knfsd exporting an f2fs mounted nouser_xattr, and a
+second knfsd re-exporting an NFSv4.2 mount of it. Before the patch,
+setfattr -n user.x on the direct mount gives "Unknown error 524", and
+through the re-export it gives EIO with "nfsd: non-standard errno: -524"
+from nfsd_getxattr in dmesg. With the patch, both give "Operation not
+supported" and nfsd is quiet. W=1/2/3 and sparse add no warnings;
+checkpatch --strict warns that ENOTSUPP is not a SUSv4 code on the four
+lines that test for it.
+
+ fs/nfs/nfs42proc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/fs/nfs/nfs42proc.c b/fs/nfs/nfs42proc.c
+index 09b4a6eca..df08660bc 100644
+--- a/fs/nfs/nfs42proc.c
++++ b/fs/nfs/nfs42proc.c
+@@ -1638,6 +1638,10 @@ ssize_t nfs42_proc_getxattr(struct inode *inode, const char *name,
+ 			pages, np * PAGE_SIZE);
+ 		if (err >= 0)
+ 			break;
++		if (err == -ENOTSUPP) {
++			err = -EOPNOTSUPP;
++			break;
++		}
+ 		err = nfs4_handle_exception(NFS_SERVER(inode), err,
+ 				&exception);
+ 	} while (exception.retry);
+@@ -1660,6 +1664,10 @@ int nfs42_proc_setxattr(struct inode *inode, const char *name,
+ 		err = _nfs42_proc_setxattr(inode, name, buf, buflen, flags);
+ 		if (!err)
+ 			break;
++		if (err == -ENOTSUPP) {
++			err = -EOPNOTSUPP;
++			break;
++		}
+ 		err = nfs4_handle_exception(NFS_SERVER(inode), err,
+ 				&exception);
+ 	} while (exception.retry);
+@@ -1678,6 +1686,10 @@ ssize_t nfs42_proc_listxattrs(struct inode *inode, void *buf,
+ 		    cookiep, eofp);
+ 		if (err >= 0)
+ 			break;
++		if (err == -ENOTSUPP) {
++			err = -EOPNOTSUPP;
++			break;
++		}
+ 		err = nfs4_handle_exception(NFS_SERVER(inode), err,
+ 				&exception);
+ 	} while (exception.retry);
+@@ -1694,6 +1706,10 @@ int nfs42_proc_removexattr(struct inode *inode, const char *name)
+ 		err = _nfs42_proc_removexattr(inode, name);
+ 		if (!err)
+ 			break;
++		if (err == -ENOTSUPP) {
++			err = -EOPNOTSUPP;
++			break;
++		}
+ 		err = nfs4_handle_exception(NFS_SERVER(inode), err,
+ 				&exception);
+ 	} while (exception.retry);
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.54.0 (Apple Git-157)
 
