@@ -1,88 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830081;
-	b=wXovDpTU4n4p7opjEqmyOW3kRydL7mvWeW/mgUpnZFpiuPhFnEkXOegeNodsCFDKXz3J
-	 St0LqAwef8KKjQTWLcgLLsj0Qi1JHRcp0i6Ji7+QHa12CDyXdm8OE5C7KwMh7cxeHDGSs
-	 aktA14Y1BVfqor5NQAZn5347X8Ljq6b2qMCtRve0D4Ku4QnUU2qD2+GvQIsXoUtkWGlIr
-	 23eUtZ5E+5AfcDwYBB1eLwKIan3LXz+nOqsA6hi5lKzz/eS4HXgxcLOMlT8sINy/yfEnh
-	 7QhWJJJacwJ42lItRPFdfknQoJkIRZbwyt9DPMj5Aj8+7OSt054RrOsqWjCwLDBFKdA==
+	t=1797830138;
+	b=aCIuQaBVdOj/A4Mb2RwkqupoD07DCk/n7JmAGDKKcpBcSeL75ZTl+xxY+Y2YAWuitj7w
+	 Sn9zKNpq1qqPwSsSz6zNzVk3uEZpXF551lLtFznveA4KCNdUds113BtU+EH7DIR61yNMJ
+	 0vAo2HE0jHIXxBzXx71uVt5TgUdhzd1wGxz+nz9oorfGZ7VFe02HjLKPA+fCb/jshiwEd
+	 Jec3LNU2B9safucsU+RGbtImEkcVDJV44OI/3/g/ikb67zBlU80O1Gsre2Kd0F1wpAYoa
+	 2BaGZaC8ypmq1O5aInqNAaMA7OfgPiWE4BJoaY+w+DujKz7loDkgIt6WqDP0xtEt2OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830081;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=I2tu4gZPjMCI00CPIpibo37eDvifIciNRtXbUUdiS6k=;
-	b=NBL1jSjsegWJmqmPQo4FFqSewHztUMd0rtpad+9r+XHb1pBqjEjFY0oP2mK5ADR92lNS
-	 0ds6y6/7M0f4kMWsb54nYsngnzq0y5y1mhN8vY/v0iAROOO8asXbb8/yYF0RAILeEW3vt
-	 G8afxjgNb7C4qRH+ahzoccoY+i2DtKIroEr+MeLGBDeOt6I2OrKoa2h4IopubJeNNyEZJ
-	 Y6vuFgwmYU066vMf+AnXmx4FFU39SfdE0vDK0YyPm2faZZAfSExs+kAc7Y6TcbR2VNfgq
-	 Gjg1Ss54xTMRUeqHIdoJDfzRXw3uEuw2btzW4p7TpvNoIWLXYBW8mFV3ELO2F9n4faQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830138;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KT01AQE/dpB7KbiCazZclTltDvAlBfHLdYRtFLhFGy0=;
+	b=DNbBo2UdfQKO42SxdNOI3NHwMfrbq6EYLbTuSdS/MjanMb6aTlylE3DJ1w+Be1Kez7w6
+	 M6Ry2Xtoj1r9/eaCVAItktf4Qu4Tu5cREH5didU7fhGk8u6wy2AiOtNdpLnhxmCXpZvry
+	 391Yslu7iNK2G1agtOQV55+k7Ctj0zoWWI1qTTl5sj5SCqhSDkmK4KhnPuCyV/uZQVt/L
+	 bUlycHufTwZaqv9CK0XtYFyxN5bgBPMM/pyIYFnJM3+lXy4d+TGjS2b+5urZ01d1IQIQZ
+	 TIZKa356/rdE80g9Xe/GJr0mO/5FcQ3gNkOxYSpbOzNN1gPtgqGHcfkVWlYEenvbrTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=a9yF7DUq;
-	arc=none smtp.remote-ip=67.231.156.173
-Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ikUFmVXp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iEpwDETC;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6798606A31A;
-	Mon, 21 Dec 2026 05:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6798606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57BB606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57BB606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=a9yF7DUq
-Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4cUxA684724;
-	Sun, 20 Dec 2026 21:14:26 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pfpt0220; bh=I2tu4gZPjMCI00CPIpibo37eD
-	vifIciNRtXbUUdiS6k=; b=a9yF7DUqtFjUVrwYkrUOSS7VY47wOq4G/W1VjYXRS
-	nxBHSJFO/3Q8C9ux1l5xTBqMlPKqQ4XVXpvV1vTGkk7RNehaZLV7ZydYYfP1f913
-	GwIQ/j+aA3y4phbQfAwrAlNd4WMaCvjSzOD0JROovB9HLW1fqJ1fHgjYZHD7amES
-	SNP0YovL+ljLdR9w4CYyeKjgZfuBoasj6toaPlYdDVBoCP41FoeOhs/sm7XV9G3F
-	2S/fV+pnl8IfkoDKst1STa/vzBQ6jXUE4IAvydzv1NUKPig0YUHQUxQt1p92U/20
-	EDmknT6dlZ+19vMKMQmBrizB+xcTNvobE+qg3SEKKUnSQ==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jntan38gt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 21:14:26 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Sun, 20 Dec 2026 21:14:25 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Sun, 20 Dec 2026 21:14:25 -0800
-Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
-	by maili.marvell.com (Postfix) with SMTP id 46A383F7053;
-	Sun, 20 Dec 2026 21:14:21 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:44:20 +0530
-From: Ratheesh Kannoth <rkannoth@marvell.com>
-To: Runyu Xiao <runyu.xiao@seu.edu.cn>
-CC: Sunil Goutham <sgoutham@marvell.com>,
-        Geetha sowjanya
-	<gakula@marvell.com>,
-        Subbaraya Sundeep <sbhatta@marvell.com>,
-        Bharat Bhushan
-	<bbhushan2@marvell.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S .
- Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Sabrina Dubroca
-	<sd@queasysnail.net>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, Jianhao Xu <jianhao.xu@seu.edu.cn>,
-        <stable@vger.kernel.org>
-Subject: Re: [PATCH net] octeontx2-pf: macsec: Fix RCU dereference usage
-Message-ID: <ayi1rOItxbVp8Yow@rkannoth-OptiPlex-7090>
-References: <20261220103337.4086040-1-runyu.xiao@seu.edu.cn>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ikUFmVXp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iEpwDETC
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aw7x3351994
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:15:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KT01AQE/dpB7KbiCazZclTltDvAlBfHLdYRtFLhFGy0=; b=ikUFmVXpKQND5Qq1
+	N5j3E4Z8hp01PUMYvE0DsxSffF1zWBYTcUj5uKsMIDtTd2Ld9xFBE7mrkz7eIRhQ
+	yHv6FtMYquVhuYN6MRiqQU+jjzG77IOGZuKWTV4gv4eapCx2xl5Cer2UvoCZwMAT
+	RPxnRnwAHWuDMe3i+e2qXM1mfpBkqX9zZRnaEyyNp9ZcRcXKvDGcVBWgSB4V3uBj
+	FQis4ZkTFpmj4fpe9S33RxZ80XBMFo8OpjDcXAzE7hcHmu3SILD3nUhtBm4g29Dc
+	VaatOvcdZiXWLR5MkinxeaId7tY7KTpv8h7O4TgA4rPkE3PqaZcgsUlaNoGK3aaj
+	BVV0Wg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnj0umrau-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:15:36 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b94b4d05a7so2881033a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 21:15:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797830136; x=1798434936; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KT01AQE/dpB7KbiCazZclTltDvAlBfHLdYRtFLhFGy0=;
+        b=iEpwDETClt9QVSssKyPLSjVkbGClIIPjBMTp4BhqTDoGbCaeHSlHyUHkzzgZel5MV1
+         ek7C5YidVU3gGAWIMvB2tAf8w2BWCh2OEVMY/X/2RT3EEnaYqZZQfhIl4O8Q97DhfqTs
+         rXu2+VZqWBReNmw9/odlFEpFxSudN8TC2OrfKQLHOgSDnHuNDK3XedJmzoLkN4NFm/eX
+         tVDZpydm6OyGGEFZ0LS71NN6InhMtQLopNUiPNMmuRyFVCQXfIDzJJ7jvvDEGT/3Qz66
+         CKQYHQHoLHENq+WH6ZBi3CYF6u1wi5X+DSFMDlSxqHPjatSyN9xisRfYNswK+AE0TWdN
+         lJVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797830136; x=1798434936;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KT01AQE/dpB7KbiCazZclTltDvAlBfHLdYRtFLhFGy0=;
+        b=Ew0+KohJli+njo0mdUHBb9OD/+VQuyZOeq+LBewq0SaHCEwgML625NPkFzcWPFWBr1
+         Bl+tZsrTHGJAMT+aZqYljweAlI6a9N0FA3k2pjT85KnBxid6VtnYyerEfc9MWw2hPE+z
+         DMhkpMW2ljcew+mt+CosIbCUKB7camZkKBTDafQ02Ozr0lvlOPD1DECKme75W9gh8/5s
+         DEaYRqqZAEY1KgH2WMErNSUplz3JWlxW8pKcZ7XuNyCTg/uqR+0f69HK2figVDgyfPoP
+         yuKKx+PI4B6k8FKVwwRoEvR1ivtR/JMzjS1+09ZPaMVlhjmdebvxapYfUHLCn79aaQ7a
+         8uqA==
+X-Forwarded-Encrypted: i=1; AL+hErHcdCaqVUd08ug/qMJjDN9DQq/K5jYm+9W6NqpW+GqUMnMdMaQ8qX9bTPP15DD7XfzCITIfz5FUWaFwtvE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdOFPl/tEVGL2OILtQTM7vTHkRwhe1apXPPwHC5cy6YM1t79bk
+	LpVxUl4WbqxGSdcJ2WdcAcBYlEjqaCHIiYc7ze6+Y9IVpwIf3ZFUk1xblVdreUCRNUaXveTC8N+
+	wp2iu6SkF/Zf9RgvTqM3nXyRUIZtH4ifH7AhVzGEqswmm11bTCEVw3UTb/prtoIZ0cR0=
+X-Gm-Gg: AZFdTZfgRuGCyGFP6tKCU/nsCXDzzcqb7sR+G3/vYcxr7epbkDfbius6doWHJ2jnL+t
+	/LOCRnB/Ai0BMGs2YUjSLx7cX/+XfAqCffj4ZlhKN3b5HGDEbBOONDTlkHCXvCq0eCWcRC9lPql
+	wFu6tTZA2NmJKkiZoH/qLRVQaK3zmEsG5amxtvGyC1l6sppFlApIwRK3LIGiV136D3T4diaQAQR
+	iPogLMKzvsCRTQM8AX2Z63nD50iZDOSnYtPvoHBhiDhY7Gzy54BHakGXTwIRFd1T0G9h3OV1v7e
+	DLxC4IbHz7H2fsCXAQRP43YXyGIjM3e9CaiIhLpxk+28IrSqp4yBOp0vYqqeG8ID8fQYJJkdvMb
+	O1PfW422rwhx21Rivlc8X+LyLDdLrDFagY36ginCNrcfTz8h8Ej+fWLvBJ7ttNjj4rjFgzsghHs
+	Icb8e7tCucpNwgEyt9nX9pRCrcZ+egZV/UcS7xbHKaAYmpDmDj
+X-Received: by 2002:a17:90b:5251:b0:3b0:91ce:672e with SMTP id 98e67ed59e1d1-3b9b690046dmr4160524a91.17.1797830135288;
+        Sun, 20 Dec 2026 21:15:35 -0800 (PST)
+X-Received: by 2002:a17:90b:5251:b0:3b0:91ce:672e with SMTP id 98e67ed59e1d1-3b9b690046dmr4160510a91.17.1797830134768;
+        Sun, 20 Dec 2026 21:15:34 -0800 (PST)
+Received: from [10.133.33.172] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm9210294a91.1.2026.12.20.21.15.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 21:15:34 -0800 (PST)
+Message-ID: <443adcfd-28a7-44d7-b7a3-0bc57ec7cf3a@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 13:15:28 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,138 +116,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261220103337.4086040-1-runyu.xiao@seu.edu.cn>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNCBTYWx0ZWRfX3R1z72vy9WOv
- CQkqmSR/BNy9PnyeYfVkDVE838b2XOeZSDlKMoIuflhTUoZvBu/DJiDyhpCaKQ6uxGEPbA3q96K
- 6sn7B3XT9QyRkRN8iHQWP65+qqRe7js=
-X-Proofpoint-ORIG-GUID: mzM-ATPITj4Y-fm97vOBmQCwK71-MQx8
-X-Authority-Analysis: v=2.4 cv=dNAzC+Zb c=1 sm=1 tr=0 ts=6b28b5b2 cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=VwQbUJbxAAAA:8
- a=4ody46hSD_0aKuAuCvAA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: mzM-ATPITj4Y-fm97vOBmQCwK71-MQx8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNCBTYWx0ZWRfX/4d9XoM5ljXL
- ZQ7GTrLnig/TVQYTxRtitOeMDgsfz4sf7Jx5ixUOijLaMzCsg4fKx2XSzvMqBE5Qr/BLZQvokHG
- BILucJ0Hmf0wmxXKfdGWSqXAg4JX/Il0vcOXyNKaVLcofRA4/ssi6Iuf/8Jqky5zfxrwr5Wt/id
- Nxv5hWf1UXhLCFocUfbBCkDbwfa1QBC1h9O8sIzEPCBfKxYE1/lM5YRvAgMoiFZs0rhhTBqz6II
- sXmRjIZxgyugAcMTSgHVCqkcMt85SlZxNYKVkVBi4F7KgvH8WUcCVHyknIvWNwF05Fncf/3/+No
- wZb93r2wDjvCrw0klmX05ugNFy8KO9dEo2G1ujuxgXdvr2jkgxs5D2KC4/ZbJIlqddLv8EZwO6B
- bAu64MLa7tWL0+2HUiUX0Of+A60jMGKSpfuORFH05qytzrZmcXQsV9BE9pJ/8nxtjfpLEVbXvvw
- KqieN3ROYSFe0Gl8Elg==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] arm64: dts: qcom: ipq5210: Add NSS clock
+ controller node
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org, netdev@vger.kernel.org,
+        quic_kkumarcs@quicinc.com, quic_linchen@quicinc.com,
+        quic_leiwei@quicinc.com
+References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+ <20261116-qcom_ipq5210_nsscc-v3-4-1eaf92698379@oss.qualcomm.com>
+ <cc9e601e-8574-49b5-bd00-385dc5a77402@oss.qualcomm.com>
+Content-Language: en-US
+From: Jie Luo <jie.luo@oss.qualcomm.com>
+In-Reply-To: <cc9e601e-8574-49b5-bd00-385dc5a77402@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNCBTYWx0ZWRfXyXfmy6NPOMbk
+ wbcUMlltmS6C2oVE9sKj5VUMe7uAnlRUuJMN3LudYOGxYDARNiRTdxsn1ZQQtBPzUDWWq6uNHAr
+ tWGYrVs1rPs+MVBPLJrZ9JSLHvHOfGeVgYdUyCRWbW+10hxyXz6UdZvwfeAReB/n69O/jBbvgUb
+ ZYOnrr/tm5Zxhxc6U+PlqWLpLZUic0mj0kESCOWrH8x0VTJa2lthqXLDcyfqHYtN1JQOYCL6yrP
+ FdFuWb3wCr+gr7zlCny0fcQz3ErttXAmPQfACIpSa92wPHSehmD9jdicvN2Jb5CvRhRjjoLmeSm
+ R8nzZLVfKho2NTGMZ7dy7pGebJS5HRlJJKQFvMFGq+xCJjd9DpwCHw41OtoHaju44jNLAXExMnp
+ mzQblnBn0MRkJyyITp9GQcWh6nfH+LZ68vC+x/BnGvD/d0CGXiHRVd0AD/qLC9DnZokgmpTsyiG
+ aPWXyFfoicQY+OycSkQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNCBTYWx0ZWRfXwhJ2s//3XGCR
+ ck0M2+EIniwI4EzMtL+fWrLUhJXOQY4QPx5HYCY0tt0gnvfbgQdnDtRTwuELhErgLcGXBxTYjem
+ joJRLEcxlPZtmZtx7YuzSA0j6eJlRGU=
+X-Proofpoint-ORIG-GUID: brTEsAI3-XJKAtq9aTncGop7IdrmvNhD
+X-Authority-Analysis: v=2.4 cv=P86vFSAu c=1 sm=1 tr=0 ts=6b28b5f8 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=le7G2npM_9UIWpD_OBcA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: brTEsAI3-XJKAtq9aTncGop7IdrmvNhD
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 clxscore=1015 impostorscore=0 spamscore=0
+ malwarescore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210014
 
-On 2026-12-20 at 16:03:37, Runyu Xiao (runyu.xiao@seu.edu.cn) wrote:
-> All rcu_dereference_bh() calls in cn10k_macsec.c run in process context
-> without holding rcu_read_lock_bh() or disabling bottom halves, triggering
-> suspicious RCU usage warnings under CONFIG_PROVE_RCU:
->
-> - cn10k_mdo_open(), cn10k_mdo_upd_secy(), cn10k_mcs_secy_rx_cfg(), and
->   cn10k_mcs_disable_rxscs() are macsec_ops control paths invoked under
->   rtnl_lock() and acquire sleeping mbox->lock while iterating RX SCs/SAs.
->   Use rtnl_dereference() in these paths, matching drivers/net/macsec.c.
-Will it protect race with BH ? i agree that code was not safe before the patch, but as
-you attempt to fix race, fix those as well if possible. Address sashiko comments as well as
-you are unable to test these changes.
 
-> - cn10k_handle_mcs_event() runs from the otx2_pfaf_mbox_up_handler
->   workqueue without rtnl_lock() or rcu_read_lock_bh(). Wrap the
->   rcu_dereference_bh() lookup and macsec_pn_wrapped() call (which only
->   takes spin_lock_bh(&tx_sa->lock)) in rcu_read_lock_bh() and
->   rcu_read_unlock_bh().
->
 
-> This issue was found by a static analysis tool and validated by manual
-> code inspection (not reproduced at runtime). An LLM assisted with this
-> patch.
->
-> No Marvell OcteonTX2/CN10K hardware was available for runtime testing.
-> Compile-tested only (x86_64 allyesconfig and allmodconfig W=1 builds
-> with GCC 15.2.0 and CONFIG_WERROR disabled, plus ARCH=arm64 defconfig
-> W=1 build with Clang 21.1.8; zero warnings in
-> drivers/net/ethernet/marvell/octeontx2/nic/cn10k_macsec.c). Kernel
-> selftests were not run.
->
-> Fixes: c54ffc73601c ("octeontx2-pf: mcs: Introduce MACSEC hardware offloading")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
-> ---
->  .../marvell/octeontx2/nic/cn10k_macsec.c       | 18 +++++++++++-------
->  1 file changed, 11 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_macsec.c b/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_macsec.c
-> index 9524d38f15822..6fc27f4a12fc8 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_macsec.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_macsec.c
-> @@ -1034,14 +1034,14 @@ static int cn10k_mcs_secy_rx_cfg(struct otx2_nic *pfvf,
->  	struct macsec_rx_sa *sw_rx_sa;
->  	u8 sa_num;
->
-> -	for (sw_rx_sc = rcu_dereference_bh(secy->rx_sc); sw_rx_sc && sw_rx_sc->active;
-> -	     sw_rx_sc = rcu_dereference_bh(sw_rx_sc->next)) {
-> +	for (sw_rx_sc = rtnl_dereference(secy->rx_sc); sw_rx_sc && sw_rx_sc->active;
-> +	     sw_rx_sc = rtnl_dereference(sw_rx_sc->next)) {
->  		mcs_rx_sc = cn10k_mcs_get_rxsc(cfg, secy, sw_rx_sc);
->  		if (unlikely(!mcs_rx_sc))
->  			continue;
->
->  		for (sa_num = 0; sa_num < CN10K_MCS_SA_PER_SC; sa_num++) {
-> -			sw_rx_sa = rcu_dereference_bh(sw_rx_sc->sa[sa_num]);
-> +			sw_rx_sa = rtnl_dereference(sw_rx_sc->sa[sa_num]);
->  			if (!sw_rx_sa)
->  				continue;
->
-> @@ -1067,8 +1067,8 @@ static int cn10k_mcs_disable_rxscs(struct otx2_nic *pfvf,
->  	struct macsec_rx_sc *sw_rx_sc;
->  	int ret;
->
-> -	for (sw_rx_sc = rcu_dereference_bh(secy->rx_sc); sw_rx_sc && sw_rx_sc->active;
-> -	     sw_rx_sc = rcu_dereference_bh(sw_rx_sc->next)) {
-> +	for (sw_rx_sc = rtnl_dereference(secy->rx_sc); sw_rx_sc && sw_rx_sc->active;
-> +	     sw_rx_sc = rtnl_dereference(sw_rx_sc->next)) {
->  		mcs_rx_sc = cn10k_mcs_get_rxsc(cfg, secy, sw_rx_sc);
->  		if (unlikely(!mcs_rx_sc))
->  			continue;
-> @@ -1155,7 +1155,7 @@ static int cn10k_mdo_open(struct macsec_context *ctx)
->  		return -ENOENT;
->
->  	sa_num = txsc->encoding_sa;
-> -	sw_tx_sa = rcu_dereference_bh(secy->tx_sc.sa[sa_num]);
-> +	sw_tx_sa = rtnl_dereference(secy->tx_sc.sa[sa_num]);
->
->  	err = cn10k_mcs_secy_tx_cfg(pfvf, secy, txsc, sw_tx_sa, sa_num);
->  	if (err)
-> @@ -1229,7 +1229,7 @@ static int cn10k_mdo_upd_secy(struct macsec_context *ctx)
->  	if (txsc->encoding_sa != secy->tx_sc.encoding_sa) {
->  		txsc->encoding_sa = secy->tx_sc.encoding_sa;
->  		sa_num = txsc->encoding_sa;
-> -		sw_tx_sa = rcu_dereference_bh(secy->tx_sc.sa[sa_num]);
-> +		sw_tx_sa = rtnl_dereference(secy->tx_sc.sa[sa_num]);
->  		active = sw_tx_sa ? sw_tx_sa->active : false;
->  		cn10k_mcs_link_tx_sa2sc(pfvf, secy, txsc, sa_num, active);
->  	}
-> @@ -1722,6 +1722,8 @@ void cn10k_handle_mcs_event(struct otx2_nic *pfvf, struct mcs_intr_info *event)
->  	if (!(event->intr_mask & MCS_CPM_TX_PACKET_XPN_EQ0_INT))
->  		return;
->
-> +	rcu_read_lock_bh();
-> +
->  	/* Find the SecY to which the expired hardware SA is mapped */
->  	list_for_each_entry(txsc, &cfg->txsc_list, entry) {
->  		for (an = 0; an < CN10K_MCS_SA_PER_SC; an++)
-> @@ -1733,6 +1735,8 @@ void cn10k_handle_mcs_event(struct otx2_nic *pfvf, struct mcs_intr_info *event)
->
->  	if (secy && sw_tx_sa)
->  		macsec_pn_wrapped(secy, sw_tx_sa);
-> +
-> +	rcu_read_unlock_bh();
->  }
->
->  int cn10k_mcs_init(struct otx2_nic *pfvf)
-> --
-> 2.34.1
->
+On 12/18/2026 9:25 PM, Konrad Dybcio wrote:
+> On 11/16/26 11:19 AM, Luo Jie wrote:
+>> NSS clock controller provides the clocks and resets to the networking
+>> hardware blocks on the IPQ5210, such as PPE (Packet Process Engine) and
+>> the integrated EPHY.
+>>
+>> Note that the CMN PLL output clock names are reversed with respect to the
+>> hardware block they actually feed: IPQ5210_PPE_CLK is wired to the NSS
+>> hardware block, and IPQ5210_NSS_CLK is wired to the PPE hardware block.
+>> Documentation is added in the DTS file to call this out and avoid
+>> confusion.
+> 
+> But is that a SoC-level confusion, i.e. are the internal connections
+> mislabeled, or is that just a mistake in the Linux driver?
+> 
+> Konrad
+
+It is at the SoC level, not a driver mistake. The CMN PLL clock IDs
+(IPQ5210_NSS_CLK, IPQ5210_PPE_CLK) follow the names of the CMN PLL's
+output divider registers in the hardware documentation. On IPQ5210,
+the SoC integration routes these two outputs crossed: the CMN PLL "PPE"
+output feeds the NSS clock input of the NSS hardware block, and the
+CMN PLL "NSS" output feeds its PPE clock input.
+
+This cross-connection only exists on IPQ5210. It is corrected on later
+SoCs such as IPQ9650.
