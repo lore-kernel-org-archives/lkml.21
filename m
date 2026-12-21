@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873377;
-	b=wViPEQLsmgbklAHy8+ZHOhano02ujF3abImsszOE2q71TxlSy3AZOQkYdVVXK53y67mx
-	 LxNTLWQUUUh/vw8finu1CKgHLCKzfSNxIIrgBNiWiC6PalcYhznNoq4wcqv1f/a1k3gIh
-	 lDoFWzF7yyA4ufNoRiOca3sRMPOFb+Kzkh0Vmf42n0oo8Qn4/KfpmsIRLNY+O5Uni78UD
-	 DCySOq3k+OZMYzoSJZ+r+1YuGDAg4s+E50NsauZb6LBqhelGMiV4waUER/WamtO+IRmoT
-	 bgqMtKqgbOLHdurRVdnBaDbDejnr6EjqaXzYi+w9WzhK19XvWWd9IYaZQkuhj2sEj8Q==
+	t=1797873382;
+	b=QIecm1d9rxcAAZ07F1/sw1ZALscWEdAPHUVD1/McjIEbyF/dZH+GafXJc02mmfplBfhu
+	 UIMv6OunQFPmP98rj5Guia76T+WLDwZxZ778mupcbRUPDIsMDsGPzKQDEgyvvY7vaRmQR
+	 CRtRSx3IpYrH/PoNjOXZWMUY8s1UOfWakrh5CIWC0ZLTZ59sz+WP/T1pyiCmTyoCHdafK
+	 BLzj1oPlWvvQRiVHQ/RbebjDY/rRKevRTTHX24eopg3MbGscl31LM9xMCVs8lQJZ2qjmT
+	 kCiQ1HFYbMbsjXMMBrk3UxFW86Ccih/YJ5n0sIvS+x7UgDiATSHnZP88M65JJpD/1Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
-	b=PB7qssZdsXB9B7ERJ3kU0Ja3EQwwV3U0BAhgDGlN9c/UfQYvGkKEJjvlFsdhz4Uk7RF8
-	 tR/q/D8zu5MN3VKutvKION1Rhts8KkjBHgTlYkC4RyCsrfHnTkwC94aKoKJYJsN8ed7gq
-	 D9zit/N73Vtve9AGhad928+63KecBZSjdMGsHKdIXLUn4HhxJ6303u43BSAfSw9nuJ915
-	 UvmVdDd/1miG4Ow1urfUG914j5znV5VOJJuuCdeJlFIXZZJpAXbLuilAZ/vo4y+nCKt9M
-	 9wcQIbBdtvXC4Rl2czFIMzVutOA1IXrY/Eo0XprpKLMtiDSF8nJ1daym3BBvvzJyWhQ==
+	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
+	b=HkOveV0vEdj76QIYDV6hHhxqvZmomplSLKZS+ArdAlNwuTNsFAulZfasBL04C37L+zz0
+	 8YLxqLTh8KRa3lCh6lIOHgFFG6jl4uSGUE6RuOcwpRAL7/qFFbRvMDca7BhCvvMeTRDea
+	 zsl/1ii1JDsHeND79D1nU9yfmc54H05wgB1vnZ30kAm3kDgvki2azjRRkhCSiKVsSp+hy
+	 cFApmjGYVR81+5WjqqG5mVYuz+qbdh+/FLYLggjKcyzwcNj80ovq0S3hhQOyVGS8kZPjv
+	 i3msg/IJvI+JLrGsJxnLWO5fRPHTJsAKLTt6YJUQvaq3M8jVJWVXHCnJ1BFy/xGF+ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E72606CBA3;
-	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA0606BA5A;
+	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75911F000D9;
-	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794B1F000D9;
+	Mon, 21 Dec 2026 17:16:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873377;
-	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
+	s=k20260515; t=1797873382;
+	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Di4EvIF3gHgboBgn5QkUcxsgs0Xv+w7z22/J1pm75afecTPgsa3t0P9kcnRM2Xzn4
-	 SWnwCauI8Vw8vgeXfWSWDeHSt3dHBu0yUnJFB5+LQ/zQMCDJLUSrdbIyK9cjoH4CQ9
-	 8xj3GR2wMyfHk57LUQUvhJ7EtqffJtgFbtgZwOALeSuytAuQOCnQvvATYA6AFDqZ6v
-	 KzybMGH75xbEEOw5bQm+g99yG81l2QqKqPW/GqTSg/dR5Hf0vs8tSRDorInblYyrBD
-	 mQWEwi0z0N3pfGyNoqzXOv1xkE7yltGViB/TBJ8vOJzsFefqRBDahCec681z1a+zv5
-	 vzsXgAWci+oxA==
+	b=o1WV+uwNbZZGw/EUg42dx8P2qh6C1ZwbOBFQxLWdMSbYib1dHoSLPGCcMlXYUDL+T
+	 E/fdxiBfB+Y920ZQ36V4CYtBAtz0Z00UVJCuQoxGHz1Y/NCz8B4qwXuXlgpcDPaxoC
+	 Z0cxyWl1xTipT+NzDxSoGD9Do/LNitwG/L/UD+3n6OEN8lfYyRZNND88XgjermcfdU
+	 JbRMHNbXupAoL8qNYQS474Rox6hCM44+3Zk3Gb6bA0sdKEVjOtRrTNVjEeS8k31HzM
+	 6Abe9l8WjYgp5Kq8s/3yzEZio0x0hMCqwztC89KVeDbC9qBuLM3q5kk1CBpxIz+BEs
+	 PHgbzKvxsiSyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Kyle Smith <kyles@hpe.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: set SP in reg connectivity with any channel
-Date: Mon, 21 Dec 2026 11:50:13 -0500
-Message-ID: <20261221171316.1184659-98-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] nvme: Fix potential gendisk leak in nvme_alloc_ns
+Date: Mon, 21 Dec 2026 11:50:16 -0500
+Message-ID: <20261221171316.1184659-101-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,319 +72,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Kyle Smith <kyles@hpe.com>
 
-[ Upstream commit c8189e0929509c743e104de9cec236d2af5fa5e3 ]
+[ Upstream commit 1e1d36e7610fc2c2c425ea246caf8ea0380d5fd6 ]
 
-The regulatory connectivity element is informational and for
-debug, per spec, but that didn't stop some situations/tests
-from requiring certain bits to be set, notably the SP bit to
-be set if any channel is available for AFC client behaviour,
-even if that seems to reduce the utility of the bit.
+Multiple BUGs were seen after the following sequence:
+1) ctrl A in subsys A allocs ns nvmeAcAn1 and ns_head nvmeAn1 and sets
+   both as live
+2) ctrl B in subsys A allocs ns nvmeAcBn1 under ns_head nvmeAn1, but is
+   interrupted or stalled between nvme_init_ns_head and healthy return
+3) the namespace is removed from subsystem, triggering rescan
+4) nvmeAcAn1 completes nvme_ns_remove
+5) nvmeAcBn1 allocation returns through an error pathway in nvme_alloc_ns
 
-Set the bit accordingly by initialising the flags to NO_AFC
-and then masking for all enabled channels.
+In this sequence, when nvmeAcBn1 returns, it is the last path and has the
+responsibility of shutting down the live ns_head, but does not call
+nvme_mpath_shutdown_disk. Failure to call nvme_mpath_shutdown_disk leaves
+the gendisk active in sysfs/devfs while components around it are freed.
+The result is that a new nvme_ns_head with the same namespace number
+cannot be created in sysfs and freed memory can be accessed through
+remaining userspace files. Most observed panics were seen from paths
+utilizing nvme_find_path, such as nuse_show or blkdev_ioctl, though
+occasionally corruption of the dpm list was detected as well.
 
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Fix here is to simply keep ns_head cleanup the same as nvme_ns_remove.
+This ensures we don't break delayed removal and that we clean up the
+gendisk when appropriate.
+
+Signed-off-by: Kyle Smith <kyles@hpe.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `c8189e092950` to the checked-out **Linux
-v7.3.6** tree. When one enabled 6 GHz channel permits AFC client
-operation and another forbids it, this tree sends an association request
-that marks the Standard Power (SP) indication **valid but clear**. The
-patch sets SP for that case, as required by the situations and tests the
-author describes. It applies cleanly, and testing the local helper
-confirmed that only the SP value changes. The recommendation rests on
-the incorrect capability advertisement. An access point rejecting a
-connection because of it remains unverified. [Local element
-writer](/home/sasha/linux-cve/net/mac80211/util.c:2709) · [Original
-submission](https://lore.kernel.org/linux-wireless/20260930120507.2ba7e2
-905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/)
+**Backport `1e1d36e7610f` to the checked-out Linux `v7.3.6` tree
+(`1a0388846138`).** When a failed namespace allocation removes the last
+path to a live NVMe multipath disk, this tree drops the namespace-head
+reference without unregistering the disk. The author observed kernel
+panics and failed namespace recreation. The patch uses the same teardown
+helper as normal removal, applies without edits, and passed focused
+local checks. [Allocation error path](/home/sasha/linux-
+cve/drivers/nvme/host/core.c:4363) · [Normal removal](/home/sasha/linux-
+cve/drivers/nvme/host/core.c:4413) · [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/11/05/4075)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Verb `set`. Advertise SP
-when any enabled 6 GHz channel permits AFC client operation. |
-| 1.2 Tags | In order, `Signed-off-by` Johannes Berg
-`<johannes.berg@intel.com>`, `Reviewed-by` Emmanuel Grumbach
-`<emmanuel.grumbach@intel.com>`, `Signed-off-by` Miri Korenblit
-`<miriam.rachel.korenblit@intel.com>`, [`Link` to the submission](https:
-//patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4
-537c8c8e2aeb7415@changeid), and `Signed-off-by` Johannes Berg
-`<johannes.berg@intel.com>`. No `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailers. |
-| 1.3 Body | Berg describes the element as informational and reports
-that some situations and tests require SP when any channel permits AFC
-client behavior. He proposes intersecting channel restrictions. The
-message gives no affected version, named test, device, crash trace, or
-failed association. |
-| 1.4 Hidden fix | This is a correctness fix despite the subject’s
-neutral verb. The existing aggregation produces a demonstrably different
-capability indication for mixed channel permissions. |
+| 1.1 Subject | Record: `nvme` · `Fix` · Correct last-path gendisk
+cleanup in `nvme_alloc_ns()`. |
+| 1.2 Tags | Record: `Signed-off-by: Kyle Smith <kyles@hpe.com>`,
+`Reviewed-by: Christoph Hellwig <hch@lst.de>`, `Signed-off-by: Keith
+Busch <kbusch@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | Record: One controller had made the shared head live. A
+second controller attached a path but failed to finish allocation.
+Removing the first path left the second controller’s error handler
+responsible for teardown. Smith reported a stale disk, failure to
+recreate the same namespace number, panics in path lookup, and
+occasional device power-management list corruption. The message gives no
+affected version or stack trace. |
+| 1.4 Hidden fix | Record: The fix is explicit. “Leak” understates the
+impact because the surviving disk registration exposes callbacks after
+teardown has begun. |
 
-## Phase 2 — Diff and behavior
+### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | `net/mac80211/util.c`, **2 insertions and 2
-deletions**, entirely inside `ieee80211_put_reg_conn()`. |
-| 2.2 Hunks | The first hunk initializes `flags` to
-`IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT`. The second changes `\|=` to `&=` in
-the enabled-channel loop. Both affect normal association-frame
-construction. |
-| 2.3 Mechanism | The old OR retains the prohibition if **any** enabled
-channel has it. The new AND retains it only if **every** enabled channel
-has it. The existing final test sets SP when the prohibition is clear. |
-| 2.4 Quality | A compiled test of the original and patched local
-helpers passed **4,682 cases**. All **1,912** differing cases had mixed
-enabled-channel permissions. Each difference was exactly `0x07` → `0x0f`
-in the element’s final byte. A missing band, an empty band, or all
-channels disabled produced no element in either version. |
+| 2.1 Inventory | Record: One file, `drivers/nvme/host/core.c`, one
+function, `nvme_alloc_ns()`, **4 additions and 12 deletions**. |
+| 2.2 Before and after | Record: At `out_unlink_ns`, the old code always
+unlinked an empty head from the subsystem and marked it as the last path
+only if it had a disk. The patch honors the existing queue-if-no-path
+policy before unlinking and records every last path. After the existing
+SRCU grace period, it replaces the extra `nvme_put_ns_head()` with
+`nvme_mpath_remove_disk()`. The namespace still drops its own head
+reference. |
+| 2.3 Mechanism | Record: This is a disk-registration lifetime bug.
+`device_add_disk()` publishes the head disk. A reference drop alone
+skips its matching `del_gendisk()`. The removal helper handles immediate
+or delayed teardown and drops the disk’s head reference when removal
+completes. [Disk registration contract](/home/sasha/linux-
+cve/block/genhd.c:795) |
+| 2.4 Quality | Record: The helper runs after the subsystem mutex is
+released. It handles a missing disk, rechecks the path list under the
+mutex, and uses the live flag to decide whether to unregister the disk.
+This preserves the existing delayed-removal policy and the single
+reference drop for diskless heads. Regression risk is low. [Removal
+helper](/home/sasha/linux-cve/drivers/nvme/host/multipath.c:1383) ·
+[Final teardown](/home/sasha/linux-
+cve/drivers/nvme/host/multipath.c:694) |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Blame | `a3262f61d102` introduced both the zero initializer and
-the OR. It deliberately aggregated restrictions across the band.
-Ancestry places it in **v7.3-rc1**, and it is an ancestor of local
-`HEAD`. The earlier `a11ec0dc920b` introduced the element using the
-individual channel’s flags. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
-inspected the blame-identified commit directly. Its diff shows the
-transition from a single channel to the band-wide scan. |
-| 3.3 File history | The local file history contains `a3262f61d102` and
-subsequent unrelated changes. Comparing the complete helper showed that
-local `HEAD` matches the candidate’s upstream parent byte for byte. |
-| 3.4 Author | `MAINTAINERS` lists Johannes Berg as the mac80211
-maintainer. He authored both the band-wide scan and this correction. The
-author-filtered history also shows regular mac80211 contributions.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The band-wide helper and flag definitions are
-present locally. The patch requires no companion change. |
+| 3.1 Blame and origin | Record: `5396fdac56d8`, first present in
+`v5.14-rc3`, moved live-disk shutdown into normal last-path removal
+while allocation unwind still only put the head. Blame traces the exact
+extra put in this checkout to `ba806c900379`, first present in
+`v6.16-rc5`. That change addressed reference accounting for a head that
+might never become live. |
+| 3.2 Fixes target | Record: The candidate has no `Fixes:` trailer. The
+attribution above comes from blame, historical diffs, and release-tag
+ancestry. |
+| 3.3 Related history | Record: `62188639ec16` introduced delayed head
+removal. `ef248d5de446` added the SRCU grace period in this error path.
+Both are ancestors of the target. The grace period protects readers
+already traversing the path list, but leaves the head disk registered. |
+| 3.4 Author | Record: The path-limited author search found this
+candidate in its upstream history and no earlier NVMe-host commit under
+Kyle Smith’s name in the target history. The local `MAINTAINERS` lists
+reviewer Christoph Hellwig and signatory Keith Busch as NVMe
+maintainers. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19580)
+|
+| 3.5 Prerequisites | Record: The target has the queue policy, removal
+helper, delayed worker, and cancellation handling. `9e221d8cf90b`
+explains the naming difference between `nvme_mpath_shutdown_disk()` in
+the commit message and `nvme_mpath_remove_disk()` in the diff. No
+prerequisite backport was identified. |
 
-## Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
-revision, **v1**, posted September 30, 2026. Both `b4 -m` and a separate
-Lore thread retrieval returned one message. The retrieved thread
-contains no reply, objection, revision request, or stable nomination.
-[Patch thread](https://lore.kernel.org/linux-wireless/20260930120507.2ba
-7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/) |
-| 4.2 Review | `b4 dig -w` and the message headers identify Miri
-Korenblit as sender, Berg as the maintainer addressed, and `linux-
-wireless`, Berg’s Intel address, and Emmanuel Grumbach on Cc. Grumbach
-supplied the review trailer. |
-| 4.3 Bug report | The commit links to the patch submission. The
-retrieved material contains the author’s account of the bit requirement.
-Independent verification of a particular test failure, affected AP, or
-user count was unavailable. |
-| 4.4 Series | The matching submission is a standalone, unnumbered
-`[PATCH wireless-next]`. The earlier change introducing the scan is a
-separate submission. |
-| 4.5 Stable discussion | Stable-list subject and identifier searches
-found no discussion specific to this SP calculation. A related thread
-concerns the four bytes reserved for the element, a separate sizing
-issue. |
+| 4.1 Original discussion | Record: `b4 dig` matched the submission by
+patch ID. Its revision search found one v1. Hellwig reviewed it and
+Busch confirmed the upstream commit. The three-message thread contains
+no objection, requested change, stable nomination, or post-fix test
+result. [Original submission](https://lore.kernel.org/linux-nvme/DM4PR84
+MB1590C08CB556D28CBA707E74A0772@DM4PR84MB1590.NAMPRD84.PROD.OUTLOOK.COM/
+) · [Full review thread](https://lore.landau.one/lkml/179398160956.36510
+19.17847243207833237031.b4-ty@kernel.org/T/) |
+| 4.2 Recipients | Record: `b4 dig -w` identified LKML, linux-nvme,
+Keith Busch, Jens Axboe, Christoph Hellwig, and Sagi Grimberg. Hellwig
+supplied the review. |
+| 4.3 Bug report | Record: The original email adds an observation absent
+from the commit body. Smith’s setup had a faulty target and a namespace
+Identify command timed out in `nvme_update_ns_info_block()`. One
+reporting setup is documented. The number of affected users is unknown.
+[Original report](https://lists.openwall.net/linux-
+kernel/2026/11/05/4075) |
+| 4.4 Series | Record: The archive search found the submission and its
+two replies. Busch identified it as patch `1/1`. |
+| 4.5 Stable discussion | Record: Searches of the stable-list archive by
+exact subject and by bug terms returned no matches. I found no stable-
+specific technical objection or nomination. |
 
-## Phase 5 — Call path and regulatory behavior
+### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Function | `ieee80211_put_reg_conn()` is the sole modified
-function. |
-| 5.2 Callers | Its single direct caller is
-`ieee80211_add_link_elems()`, guarded by `if (link)`. The main
-association link supplies that pointer. Per-STA profile construction
-passes `NULL`. [Call site](/home/sasha/linux-
-cve/net/mac80211/mlme.c:2309) |
-| 5.3 Callees | The helper reads the 6 GHz channel flags and calls
-`skb_put_u8()` four times to append the element. It does not write
-channel flags or select a transmit power. [Element
-writer](/home/sasha/linux-cve/net/mac80211/util.c:2721) |
-| 5.4 Reachability | `NL80211_CMD_ASSOCIATE` reaches
-`cfg80211_mlme_assoc()`, the mac80211 association callback, and
-`ieee80211_mgd_assoc()`. Managed-station work proceeds through
-`ieee80211_do_assoc()`, `ieee80211_send_assoc()`, and the link-element
-builder. This is the ordinary association and reassociation request
-path. [Netlink operation](/home/sasha/linux-
-cve/net/wireless/nl80211.c:20069) · [Frame
-construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2684) |
-| 5.5 Similar patterns | The symbol search found one SP-value writer.
-Separately, cfg80211 checks the **individual channel’s** AFC restriction
-when evaluating an SP access point. That check continues to apply with
-this patch. [Per-channel check](/home/sasha/linux-
-cve/net/wireless/scan.c:2310) |
+| 5.1 Changed functions | Record: Only `nvme_alloc_ns()` changes. |
+| 5.2 Callers | Record: Its sole direct caller is `nvme_scan_ns()`,
+reached through sequential scanning or asynchronous namespace-list
+scanning. `nvme_scan_work()` takes a per-controller scan mutex, so scans
+on different controllers can overlap. [Scan caller](/home/sasha/linux-
+cve/drivers/nvme/host/core.c:4513) |
+| 5.3 Callees | Record: `nvme_init_ns_head()` links the path before
+namespace update and disk registration finish. An update error, a frozen
+controller, or failed path-disk registration can unwind through the
+changed block. On the fixed path, the removal helper rechecks whether
+the head is empty and either removes it, schedules delayed removal, or
+leaves it for a returning path. |
+| 5.4 Reachability | Record: A controller namespace-change notification
+queues scan work. On the userspace side, the head’s `nuse` attribute and
+block-device ioctl handler both reach `nvme_find_path()`. This
+corroborates the author’s reported crash locations. [Notification
+handler](/home/sasha/linux-cve/drivers/nvme/host/core.c:4926) · [Sysfs
+reader](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:187) · [NVMe
+ioctl](/home/sasha/linux-cve/drivers/nvme/host/ioctl.c:745) |
+| 5.5 Sibling pattern | Record: A search of the NVMe host driver found
+the corresponding last-path test in `nvme_ns_remove()`. It already uses
+the queue-policy check and `nvme_mpath_remove_disk()` that the patch
+brings to allocation unwind. |
 
-## Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`; the Makefile
-independently reports `7.3.6`. `HEAD` is `1a0388846138`. The OR
-aggregation is present at [util.c:2728](/home/sasha/linux-
-cve/net/mac80211/util.c:2728). |
-| 6.2 Application | `git apply --check --verbose` accepted both hunks
-with a 22-line offset and no edits. Applying them to a temporary copy
-produced a helper byte-identical to the upstream candidate. |
-| 6.3 Related fixes | Local history includes `1373f94148a5`, which fixed
-element-size accounting. The current function body and path-limited
-history confirm that the SP aggregation still needs correction. |
+| 6.1 Local bug | Record: The final checkout was exactly `v7.3.6`,
+`1a0388846138`. Its allocation unwind still calls the bare
+`nvme_put_ns_head()` at line 4384. The shared checkout moved during
+review, so I repeated the relevant source and history checks against
+this pinned commit and reconfirmed `HEAD` before answering. [Affected
+line](/home/sasha/linux-cve/drivers/nvme/host/core.c:4384) |
+| 6.2 Application | Record: `git apply --check --verbose` succeeded at
+line 4364 with a 14-line offset. The original patch also applied to an
+isolated copy of the pinned source and compiled without adaptation. |
+| 6.3 Equivalent fixes | Record: The local SRCU fix protects list
+readers. The local cdev reference fix addresses failure of
+`cdev_device_add()`. Inspection of the allocation unwind confirms the
+head-disk unregister operation is still missing. |
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to managed stations using the
-mac80211 wireless stack. `CONFIG_MAC80211` builds the affected code and
-depends on `CFG80211`. |
-| 7.2 Activity | The last 20 commits touching local `net/mac80211/`
-include fixes to beacon allocation, encryption tailroom, station
-addressing, and mesh handling. The subsystem is active. |
+| 7.1 Criticality | Record: **IMPORTANT**. This is NVMe host multipath
+block-device lifetime management. The failure affects storage hosts with
+a live multipath namespace head. |
+| 7.2 Activity | Record: The last 20 local NVMe-host commits include
+namespace-list synchronization, cdev lifetime, and PCI, TCP, and RDMA
+fixes. The subsystem is active. |
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 Population | The output changes for mac80211 stations with at
-least one enabled 6 GHz channel permitting AFC client operation and
-another forbidding it. The association itself can be on another band
-because the helper explicitly consults the radio’s 6 GHz band. |
-| 8.2 Trigger | Building an association or reassociation request with
-that channel mix deterministically produces the difference. The direct
-netlink operation requires `CAP_NET_ADMIN` in the relevant namespace.
-Deployment frequency is unknown. |
-| 8.3 Severity | **LOW operational severity on the available evidence.**
-The verified failure is an incorrect, explicitly valid capability
-indication in a transmitted management frame. The author reports that
-the bit is checked. A connection failure or regulatory violation was not
-established. |
-| 8.4 Trade-off | **Modest benefit, very low implementation risk.** The
-patch corrects the advertised capability for affected stations. Testing
-isolated the change to one bit, and source inspection confirmed that
-per-channel eligibility is enforced separately. |
+| 8.1 Affected population | Record: Hosts using native NVMe multipath
+with a live head disk. The reported case involved multiple controllers
+sharing a namespace. |
+| 8.2 Trigger | Record: Timing-dependent overlap between path removal
+and a failed allocation on another controller. The author observed it
+after an Identify timeout. Local source exposes `nuse` read-only with
+mode `0444`. An ordinary reader can therefore encounter the stale head
+where sysfs permissions allow access. Unprivileged ability to create the
+underlying device condition and its field frequency are unverified. |
+| 8.3 Severity | Record: **CRITICAL** for a host that encounters it. The
+author reported kernel panics, failed namespace recreation, and
+occasional power-management list corruption. The verdict does not depend
+on assuming privilege escalation or on-disk data loss. |
+| 8.4 Trade-off | Record: **High benefit, low regression risk.** The
+patch addresses an observed host crash in a narrow error path, reuses
+exercised removal logic, and passed checks for immediate removal,
+delayed removal, a diskless head, and a surviving path. |
 
-## Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is a reproducible protocol-
-output error introduced in this release line, a maintainer-authored and
-reviewed correction, a clean application, and a verified one-bit effect.
-The limiting evidence is that the element is advisory and the thread
-documents no field outage. The affected device population and hardware-
-level outcome remain unverified.
+**9.1 Record:** Evidence for backporting is the observed panic,
+confirmed teardown mismatch, maintainer review, clean application,
+successful builds, and focused cleanup tests. The remaining uncertainty
+is hardware validation of the patched kernel and how often the overlap
+occurs in production.
 
-**9.2 Record:**
+**9.2 Record:** I applied the six requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-| Criterion | Result | Basis |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The AND implements the stated
-any-permitted-channel rule. Compiled helper tests verified the emitted
-bytes and boundary cases. |
-| Fixes a real bug affecting users | PASS | On the normal station
-association path, a mixed channel set produces an SP capability false
-negative. |
-| Important enough for stable | PASS | The regression affects a
-capability explicitly marked valid in association requests, and the
-author reports consumers that require the corrected value. This is a
-narrow protocol compatibility benefit. |
-| Small and contained | PASS | Two insertions and two deletions in one
-helper. |
-| No new feature or API | PASS | Corrects the value of an existing bit
-in an existing element. |
-| Applies to this tree | PASS | Both hunks apply directly to v7.3.6. |
+| Obviously correct and tested | **PASS** | Matches normal removal.
+Patched objects compiled in both configurations and six isolated cleanup
+cases passed. Hardware validation remains unverified. |
+| Fixes a real user-visible bug | **PASS** | The author observed panics
+and failure to recreate a namespace. |
+| Important issue | **PASS** | Kernel panic in a storage-device lifetime
+path. |
+| Small and contained | **PASS** | One error path in one function,
+`+4/−12`. |
+| No new feature or API | **PASS** | Uses existing internal teardown and
+queue-policy helpers. |
+| Applies to the local tree | **PASS** | Clean application and
+successful object builds against pinned `v7.3.6`. |
 
-**9.3 Record:** No device-ID, hardware-specific quirk, device-tree,
-build, or documentation exception is needed. The ordinary bug-fix
-criterion applies. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:11)
+**9.3 Record:** No exception category is needed. This qualifies as a
+crash fix.
 
-**9.4 Record:** The incorrect advertisement is sufficient to justify the
-contained correction in this checkout. The decision does not depend on
-inferring a failed connection.
+**9.4 Record:** The missing unregister operation is present in the local
+source, the failure was observed, and the established teardown
+implementation is available on this tree. Those findings support
+backporting the candidate as written.
 
-## Verification
+### Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. Read the full Git message and trailers, then compared them
-  with the submitted mail.
-- **Phase 2.** Inspected `git show --numstat --patch`, the complete
-  helper, and the kernel flag definitions. Compiled both versions
-  against a minimal socket-buffer stub and checked complete output bytes
-  for a missing band and every list of zero to four channels combining
-  disabled, AFC-prohibited, and an unrelated flag. All 4,682 cases
-  passed.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  commits, checked release and `HEAD` ancestry with `git merge-base
-  --is-ancestor`, and reviewed file-, subject-, and author-limited
-  history plus `MAINTAINERS`.
+- **Phase 1.** Located the exact upstream commit with a file-scoped
+  history search. `git show` and `git interpret-trailers --parse`
+  confirmed the subject, body, authorship, and three trailers.
+- **Phase 2.** `git show --numstat -p` and `git show --check` confirmed
+  the diff and scope. Compared the allocation unwind, normal removal,
+  disk registration, final reference release, and block-layer unregister
+  contract.
+- **Phase 3.** Ran line-range blame, path-limited file and author
+  histories, historical `git show`, and `git merge-base --is-ancestor`
+  checks against the target and release tags. These established the
+  shutdown split, the later extra put, the helper rename, and the
+  prerequisites.
 - **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the saved mail and independently retrieved the thread with `lei`.
-  Direct web fetches failed, HTTP archive searches returned 403, and an
-  initial `lei` text-output invocation failed. The retried mbox queries
-  succeeded for the thread, related subjects, bug-report terms, and
-  stable identifiers. The IEEE search was blocked, so the specification
-  characterization is attributed to the author.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the netlink callback, station work, frame builder,
-  element writer, and cfg80211 per-channel eligibility check.
-- **Phase 6.** Checked `git describe`, Makefile version fields, `HEAD`,
-  file status, scoped history, clean patch application, and complete
-  helper identity before and after applying the patch to a temporary
-  copy.
-- **Phase 7.** Read mac80211 Kconfig and Makefile entries and the latest
-  20 local subsystem commits.
-- **Phase 8.** Checked the association-link guard, association and
-  reassociation subtypes, transmission call, netlink permission check,
-  and per-channel flag handling. No hardware or end-to-end association
-  test was performed.
-- **Phase 9.** Compared the verified scope, behavior, review, testing,
-  and applicability with the checked-out stable rules. The local
-  checkout was not modified.
+  all three archived messages. Direct browser access to the canonical
+  Lore message failed and direct archive-feed requests returned HTTP
+  403. The `b4` mailbox, archive-query interface, and web mirrors
+  supplied the thread and search results. [Archived discussion](https://
+  lore.landau.one/lkml/179398160956.3651019.17847243207833237031.b4-
+  ty@kernel.org/T/)
+- **Phase 5.** Semcode was unavailable. Used `git grep` and pinned
+  source reads to trace both scan paths, the per-controller lock, head
+  publication and removal, sysfs access, and ioctl dispatch.
+- **Phase 6.** Verified the exact tag, Makefile version, and source
+  match. Checked patch application in the checkout and applied it in an
+  isolated snapshot. Built x86-64 `core.o` with `CONFIG_NVME_MULTIPATH`
+  enabled and disabled, plus `multipath.o` when enabled. The initial
+  isolated build lacked an objtool makefile. Restoring the build support
+  files from the same commit resolved it, and both builds completed.
+- **Phase 7.** Checked the pinned `MAINTAINERS`, Kconfig, driver
+  Makefile, and the last 20 path-limited NVMe-host commits.
+- **Phase 8.** Checked attribute permissions and the controller-rescan
+  privilege check. Ran six isolated tests using the patched cleanup
+  block and actual removal-helper bodies with mocked kernel primitives.
+  All passed, covering diskless, never-live, immediate, delayed, and
+  surviving-path cases.
+- **Phase 9.** Checked the local stable rules and confirmed upstream
+  ancestry. **Unverified:** post-fix hardware behavior, production
+  incidence, and independent crash traces. The focused tests establish
+  cleanup decisions and reference handling under their mocks.
 
 **YES**
 
- net/mac80211/util.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/nvme/host/core.c | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 6b9349a4ec6d6..5f384cd9b9994 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -2735,13 +2735,13 @@ int ieee80211_put_he_cap(struct sk_buff *skb,
- void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
- 			    struct sk_buff *skb)
- {
-+	u32 flags = IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT;
- 	struct ieee80211_local *local = sdata->local;
- 	u8 reg_conn = IEEE80211_REG_CONN_LPI_VALID |
- 		      IEEE80211_REG_CONN_LPI_VALUE |
- 		      IEEE80211_REG_CONN_SP_VALID;
- 	struct ieee80211_supported_band *sband;
- 	bool available_channels = false;
--	u32 flags = 0;
- 	int i;
- 
- 	sband = local->hw.wiphy->bands[NL80211_BAND_6GHZ];
-@@ -2751,7 +2751,7 @@ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
- 	for (i = 0; i < sband->n_channels; i++) {
- 		if (sband->channels[i].flags & IEEE80211_CHAN_DISABLED)
- 			continue;
--		flags |= sband->channels[i].flags;
-+		flags &= sband->channels[i].flags;
- 		available_channels = true;
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 0c4423d98f32e..8b15ec0604c12 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4396,24 +4396,16 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+ 	mutex_lock(&ctrl->subsys->lock);
+ 	list_del_rcu(&ns->siblings);
+ 	if (list_empty(&ns->head->list)) {
+-		list_del_init(&ns->head->entry);
+-		/*
+-		 * If multipath is not configured, we still create a namespace
+-		 * head (nshead), but head->disk is not initialized in that
+-		 * case.  As a result, only a single reference to nshead is held
+-		 * (via kref_init()) when it is created. Therefore, ensure that
+-		 * we do not release the reference to nshead twice if head->disk
+-		 * is not present.
+-		 */
+-		if (ns->head->disk)
+-			last_path = true;
++		if (!nvme_mpath_queue_if_no_path(ns->head))
++			list_del_init(&ns->head->entry);
++		last_path = true;
  	}
+ 	mutex_unlock(&ctrl->subsys->lock);
  
+ 	/* guarantee not available in head->list */
+ 	synchronize_srcu(&ns->head->srcu);
+ 	if (last_path)
+-		nvme_put_ns_head(ns->head);
++		nvme_mpath_remove_disk(ns->head);
+ 	nvme_put_ns_head(ns->head);
+  out_cleanup_disk:
+ 	put_disk(disk);
 -- 
 2.53.0
 
