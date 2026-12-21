@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841467;
-	b=R014TOiB9VL4pXswiD0uqb+IiUWWKWaNJ/bGu58ks35KuQPOeYqOfON4W8bCH3TGKZKN
-	 UAqHP3+sdK/VmZvFOw2vdFrYHAm0VVIoCtjmZQqvYwd2DalSaFL/96g4ou7PW1YFM94Z4
-	 P0tMzyGk8tZg+xADrFAsxcihxqGmdKWB0VKhge99T0qPYHCdIjwa7lYRVqXhc7yB8ZS80
-	 0NcmjTDQ1N35x4vKl3fwuMtuocL27Qkv0nTY1vYh33HL+zJ58//t4g/9PIsLREtBXLQnK
-	 oOE2XD7RiddiRFv5/VupSIw5SdtCxDkAOhNvaf+BP0WNoY2cezECkhbV9BsMfb0PKPg==
+	t=1797841544;
+	b=O1UFOyMx7wT2KcWCIw2Sop8y3ppyQb4Pgth/ZabmCh0HKQfi/OJgrYGhXbsr8MoXNBRk
+	 QUdADy6pHwzv/6lwd6StbwLteeJszjvSnnsrh65NvcFelStt9nV2Xvw0Vz9CeXi9m7oJP
+	 vQxyrOZ6MsbUwMnMoJHtuwiU9jFE4+8gA49qs00wgiw8VJSnSJzLw4DJkNzY99GJtNnKG
+	 dzEyuYTgQlHOCxM/oghMSyuTQpP++6leE7hzu39TnBBXPuS9kZ7QF6gM1+poNOzwuhGUs
+	 OAVfkhjIabS6L1wVrxw0cLnGVVC21FXYou7RHfZZRTUgkD+gT3UpdmQq/BBOOmKsNQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841467;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Qfe2Z+SX1/1Iwa5bSuFrPW9fxYDFnKzH0POMOXx2qTk=;
-	b=unXt/dBrQ8XhuCdgkbY7WbcPR4Us0n6pX4CoLXuCERZKI3ZzGWfPdZQPlIsKwDZ37n0/
-	 9R2113EyYJ1+/CTmHQDPc8lRl7FrQwRTEUPRuEuPKqu+6nvROq84WuUmmrCHy8KlAARbA
-	 cHyV25QWcEDX2m3leIj/HCYV2R5oxIoGeWtqNYP5UxyXygcDFPYstUopQmYhNCt7Q3hXc
-	 n9F8Br5kl9YyEK8hikbS92oBPGuwNz2BTnjULOZnxIXLMupJflTundHQ27jZ50XOpD+lt
-	 E/nVmeKJp3da/wrBEiOGG7qsj/r+EPVn6dwwUmVT1JUX+rQB9RENEvjUFZvUXSzZ1Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841544;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:X-Mailer:Thread-Index:
+	 Content-Language:X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:
+	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=TJjdPMNlDBls7MG7PeJ18wjY3p/AtqTzboNacaK+JJs=;
+	b=e7DMWSTc7fvemSvcRBFrU6T1b6IbUQa2aaYJkeeEbzAgl3GyKf0ywxs7lUbQ5gc2U8Tl
+	 YNy5cTuOu4K4g19A2HbAjf1BEq/EzPYVFUU25CiAcJJxZiJUgCI/nVsrlGAhdrx/bqSsz
+	 6370EedhvITvOMgl4o+uca2SfScWXMNSmqe9yo2oB+CZU1lQvtHjtZTUmM3esmU2H4fga
+	 zQRLKiGywR03QagOE1/fpnhNsZkr8tXa1BvgYfUTYT4lp1JmJkfAPhm7UXBlsWFZAxmpz
+	 6SuCYJcSy5jsoqaaQCkPzenUDotI7ImoiL6V4gtJmHGcN/Pd/IYHpbz5XDhWZD/hj7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlA2fZ64;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oCIvZEUZ;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26BE606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:24:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A26BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2918A606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:25:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2918A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlA2fZ64
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1414801fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:24:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797841465; x=1798446265; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Qfe2Z+SX1/1Iwa5bSuFrPW9fxYDFnKzH0POMOXx2qTk=;
-        b=qlA2fZ64cS0YnM9FV1wohRVvUFwy5I/XXwDt/Tsd8e0LvlYbeSSlJtIN7nhXePF0L6
-         hS5Qlp4lBhXUMrep4PXVCyz2HDHsCvESOFvdvx2lP/lucU7Qr+aqB55aNjHLG4rs+VgZ
-         8m8FONDTuX0tniz2OT8qFY84w5y8ctB9QDo6h4Tg/Y0jMfvjgldmMPjh0sq8upKYXASY
-         XhVeEVdterClAHg6EvWcL2pPHJQilB7GpL4l2I6xOBtdyarj5aAE4ydvcdjCGhPKBhr+
-         wDfyqCIFw1odLzZquTGxmZEShTLvuX9VC4GcftXC3D1R7g2DM7Lup0d3PaxetemhBtwL
-         qkMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797841465; x=1798446265;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Qfe2Z+SX1/1Iwa5bSuFrPW9fxYDFnKzH0POMOXx2qTk=;
-        b=LBwPpGTcwMuAtZUyNau4X4OX9ypRpMd0/ogR/rdIOb1pLJZ5HK0YRISQio+zf/7KkR
-         3CfBWjNOf7YViOSIhHgOoiJ1bvuwilN1jNQTZTsoxbgTOvzJGYIvda4Yj2Q156uYoHGS
-         VcmfShw0pIhU6cuIQs8gumyqAn6yFigNOHidZHDKUzsC42qEgGJpf+0gj7+SKBbPa7tJ
-         W6bptxDwZOlmepgqbKv4CAJZGsLOa9BkRUEMGDbbg0qaHIkFl8Z+CoJ2+OAley/ivn8N
-         WnYIfGMxTviJfSbwtQFewR8/5haJCQH/hP42GwmmHGXOjgaVFnl/BKQmZYREpT+4T4cI
-         4PkQ==
-X-Forwarded-Encrypted: i=1; AL+hErH725207Ax9V+7riiO21wD6jrBW6BSZyaonSIxT+G2LimbsxTOElUWhfCuwdLTIQTg7WJkKNYCr7Y0Tk20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZ1NL3soy7MV2ebydLBCZF7l1XqLuqGhcrXdffF0Xi+gKdcenP
-	NFENCFSLnlpXlIBZlYwoS5qsuScQVuw46qi1P0R1UniMaHOx7hvzUDBbtT2P2Vx4
-X-Gm-Gg: AZFdTZczs+W79+XLN+GwBQwrlZGjeY2iWmyQJvWhdIYm3zhs+dXsDrSeEkzpm/UBwE5
-	Tq1OhUYgR60cFCjg0MhmwuvTbondvmct7YDvbmVNobbYAb0LkLupqHQ6fk/Vw9/ORq8jkTCTl+y
-	Qj1HQcygLyIm87Bc3irb4KvDuxUJtvE92ijY1FDOVb1CtpkNLAUwj+V2PLW2S7AK+ontKrMw7FN
-	VUpw4iEGC84eKWb9G5CQl8qqWgnNLsUSxp1jpY3+lK9x2yx4amr0wanJibGFEwSneii4YaXZ4yb
-	naJmvxAyNQ2gcmXEYVvn0VUXW2UCqLLDkq0WhoT0s9u4wgWOGNlF6s0KvGU3708qxzSO28aBGsp
-	7zTagCGMJOzIwjzlXayLVOgO2CIPqmbMdXEgqeteA0yTHjLsD4mRDumpQqHFW5LWr21UNr7SIrb
-	XzOv4Rs1EfPF6zQA6XhzUKfgni9tO76cf6GUyQH+wafx2eTeGAFTdqCK0xyWRUnnFnOn/ox/gcE
-	xn96cSVXY2xcWGAeboL9RoW08V27STMTH7lkYxitXSRk74aYTPMJ+J+vTYL0/KSlFtsE+r2WzUg
-	F5WJFgL42gy+RiPj9Fmd78K8p6o8Z94Ti01TRsfRD61oD2Z1xQiML9vx27tASmc=
-X-Received: by 2002:a05:651c:a1ac:b0:3ac:4b79:5726 with SMTP id 38308e7fff4ca-3be727151f7mr13467271fa.17.1797841464521;
-        Mon, 21 Dec 2026 00:24:24 -0800 (PST)
-Received: from [192.168.110.140] ([31.41.93.217])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bffe67b54dsm8197341fa.35.2026.12.21.00.24.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:24:23 -0800 (PST)
-From: Artem Martus <artemmartus2012@gmail.com>
-Date: Mon, 21 Dec 2026 10:24:19 +0200
-Subject: [PATCH v3] mmc: sdhci-brcmstb: wait for forced card detect before
- power-on on BCM2712
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oCIvZEUZ
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261221082535epoutp04e425c58a076016790cc91e87d15fb07d~zN1nx2PpQ2065120651epoutp04I
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:25:35 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261221082535epoutp04e425c58a076016790cc91e87d15fb07d~zN1nx2PpQ2065120651epoutp04I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797841535;
+	bh=TJjdPMNlDBls7MG7PeJ18wjY3p/AtqTzboNacaK+JJs=;
+	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
+	b=oCIvZEUZIrUmUVylOwND2UQu2Qs9FInBiXc3B774ozNQ8cFV+tzfDcIrhHJccould
+	 UcoqHgrweD5zbco8eb2TCTJg6zkkMDd4MtleaxXzXJpEd/fS0pettaC9pk3CEo4aPJ
+	 z7WVg+PW7jUEeVdaWDTW6zU9506MF4DA0zMYu5co=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261221082535epcas5p25c05a62db7ad4bbba098f1e2a52b2b8b~zN1nVHex61845318453epcas5p2H;
+	Mon, 21 Dec 2026 08:25:35 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.94]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jtBCf3LpSz3hhT7; Mon, 21 Dec
+	2026 08:25:34 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261221082533epcas5p208abaa975d9efaa5c66908bd6219a81f~zN1mC6cEf1191011910epcas5p2y;
+	Mon, 21 Dec 2026 08:25:33 +0000 (GMT)
+Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip2.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261221082531epsmtip2e3fb0b5379f914b9a765c3d83bfe9a14~zN1jsV2Mx1331113311epsmtip2X;
+	Mon, 21 Dec 2026 08:25:31 +0000 (GMT)
+From: "Alim Akhtar" <alim.akhtar@samsung.com>
+To: "'Raghav Sharma'" <raghav.s@samsung.com>, <krzk@kernel.org>,
+	<s.nawrocki@samsung.com>, <cw00.choi@samsung.com>,
+	<peter.griffin@linaro.org>, <sboyd@kernel.org>, <bmasney+clk@redhat.com>,
+	<jbrunet+clk@baylibre.com>, <robh@kernel.org>, <conor+dt@kernel.org>
+Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <is.gandhi@samsung.com>,
+	<ts.amit@samsung.com>, <pokala.reddy@samsung.com>
+In-Reply-To: <20261210065023.3056582-1-raghav.s@samsung.com>
+Subject: RE: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
+Date: Mon, 21 Dec 2026 13:55:29 +0530
+Message-ID: <000501dd9124$d8e688a0$8ab399e0$@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,161 +82,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQKE52TNYXyw8X5JwYsW7/R6fUbq5gL+b42gtgCFvMA=
+Content-Language: en-us
+X-CMS-MailID: 20261221082533epcas5p208abaa975d9efaa5c66908bd6219a81f
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-bcm2712-emmc-cd-power-v3-1-042eb1f10b98@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOyw6DIBBFf6VhXVrBB9pV/6PpAoZRSQoaMNbG+
- O8FV26aZlY3uefcWUlAbzCQ22klHmcTzOBiyM8nAr10HVKjYyY84xXjWU0VWC4Yp2gtUNB0HN7
- oaS5qpQQUqmk0iezosTXL7n08Y1YyIFVeOuiTLbJXh8uUqr0J0+A/+wczS8C/sZnReCWUVdtih
- aK4d1aa1wUGS9LYzA8Wxn5ZeLToTGvWgGKlUEfLtm1fi2PDLBsBAAA=
-X-Change-ID: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
-To: Adrian Hunter <adrian.hunter@intel.com>, 
- Kamal Dasu <kamal.dasu@broadcom.com>, Al Cooper <alcooperx@gmail.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Ulf Hansson <ulfh@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Stefan Wahren <wahrenst@gmx.net>, 
- Andrea della Porta <andrea.porta@suse.com>
-Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Artem Martus <artemmartus2012@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841461; l=5782;
- i=artemmartus2012@gmail.com; s=20261208; h=from:subject:message-id;
- bh=lVPesh4tlSdrsFUWKq1ZksCWKJuu1ycGJfNwwWyhlcA=;
- b=4Uw7nJwDT4DweVb0EQ8VkAZtUOPiw0D8gMIa/HHzkE4Tv9n6jsl6sl7RDziqV9eICsZwVDJ+p
- aTFSXBf+3NvCeb7oNxCwU7MQOeJypHYJ0t+hH+LBvWppibfhVW59dac
-X-Developer-Key: i=artemmartus2012@gmail.com; a=ed25519;
- pk=/sSmEB5RJcv57mQk2ahLm6x/m5+7VFZOSR4MaZTa06M=
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
+	<20261210065023.3056582-1-raghav.s@samsung.com>
 
-For non-removable and polled slots, sdhci_brcmstb_cfginit_2712() forces
-card presence through the SDCD test override. If the bootloader left
-the override disabled, as U-Boot releases before v2026.07 do for the
-Compute Module 5 eMMC, card detect still has to debounce after cfginit
-enables it. If SD Bus Power is switched on before card detect reports
-the card, the controller clears the power bit again, and
-sdhci_set_power_noreg(), which caches host->pwr, does not write it a
-second time. Every command then times out until the core power-cycles
-the card, which delays eMMC detection by more than two minutes.
+Hi Krzysztof , Peter=20
 
-Before powering up a slot whose card presence is forced, wait for
-PRESENT_STATE to report the card present and stable, similar to
-SDHCI_ARASAN_QUIRK_ENSURE_CD_STABLE in sdhci-of-arasan. Check the
-override in SDIO_CFG_CTRL rather than the host caps: the core adds
-MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO without an
-interrupt, as on the Raspberry Pi 5 SD slot, where card presence is not
-forced.
 
-Fixes: 78d08697e393 ("mmc: sdhci-brcmstb: Add BCM2712 support")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-Signed-off-by: Artem Martus <artemmartus2012@gmail.com>
----
-Tested on a Compute Module 5 whose U-Boot leaves the override disabled,
-with the same check and wait on the Raspberry Pi rpi-6.18.y kernel:
-100 of 100 warm reboots found the eMMC in under a second, with no
-request timeouts and no warning from the wait; without the change, 10
-of 10 found it only after 134 s. The tested build differs from this
-patch only in the helper's name and in using dev_warn() rather than
-dev_warn_once().
-
-On mainline, v2 was boot-tested on a CM5 with eMMC in a Waveshare
-CM5-NANO-B carrier, with next-20261211, a draft CM5 device tree and a
-test-only logging patch. The eMMC came up in all 9 boots. Card detect
-is already stable at power-on on that setup, so the wait returns within
-a few microseconds; for the same reason the failure does not occur there
-without this patch either.
-
-Raspberry Pi kernel pull request: https://github.com/raspberrypi/linux/pull/7836
----
-Changes in v3:
-- No code changes; rebased on mmc/next.
-- Replace the paragraph about the AI assistant with an Assisted-by tag
-  (Stefan Wahren, Adrian Hunter).
-- Add Adrian's Acked-by.
-- Add mainline boot test results to the notes.
-- Link to v2: https://lore.kernel.org/r/20261211-bcm2712-emmc-cd-power-v2-1-d0dd19cb157b@gmail.com
-
-Changes in v2:
-- Wait only while SDIO_CFG_CTRL shows card presence forced (TEST_EN set,
-  TEST_LEV clear) instead of on every NONREMOVABLE or NEEDS_POLL slot:
-  the core adds MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO
-  without an interrupt (Sashiko AI review).
-- Warn at most once (Stefan Wahren).
-- Shorter commit message, test results moved below the --- line
-  (Stefan Wahren).
-- Link to v1: https://lore.kernel.org/r/20261208-bcm2712-emmc-cd-power-v1-1-15c56ffe6e74@gmail.com
----
- drivers/mmc/host/sdhci-brcmstb.c | 42 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 41 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
-index 7a50ee4b35bc..5549e32b79a6 100644
---- a/drivers/mmc/host/sdhci-brcmstb.c
-+++ b/drivers/mmc/host/sdhci-brcmstb.c
-@@ -293,6 +293,46 @@ static void sdhci_brcmstb_cfginit_2712(struct sdhci_host *host)
- 	}
- }
- 
-+/*
-+ * cfginit_2712 forces card presence through the SDCD test override, and card
-+ * detect then takes a millisecond or two to report the card. If SD Bus Power
-+ * is switched on before that, the controller clears the bit again, and
-+ * sdhci_set_power_noreg(), which caches host->pwr, never writes it a second
-+ * time: every command then times out until the core power-cycles the card.
-+ */
-+static void sdhci_brcmstb_wait_cd_2712(struct sdhci_host *host)
-+{
-+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-+	struct sdhci_brcmstb_priv *priv = sdhci_pltfm_priv(pltfm_host);
-+	u32 forced = SDIO_CFG_CTRL_SDCD_N_TEST_EN | SDIO_CFG_CTRL_SDCD_N_TEST_LEV;
-+	u32 want = SDHCI_CARD_PRESENT | SDHCI_CD_STABLE;
-+	u32 present;
-+
-+	/*
-+	 * Check the override itself rather than the caps: the core sets
-+	 * MMC_CAP_NEEDS_POLL after probe when a card-detect GPIO has no
-+	 * interrupt, as on the Raspberry Pi 5 SD slot, which is not forced.
-+	 */
-+	if ((readl(priv->cfg_regs + SDIO_CFG_CTRL) & forced) !=
-+	    SDIO_CFG_CTRL_SDCD_N_TEST_EN)
-+		return;
-+
-+	if (read_poll_timeout(sdhci_readl, present, (present & want) == want,
-+			      100, 50000, false, host, SDHCI_PRESENT_STATE))
-+		dev_warn_once(mmc_dev(host->mmc),
-+			      "forced card detect not settled before power-on (present %08x)\n",
-+			      present);
-+}
-+
-+static void sdhci_brcmstb_set_power_2712(struct sdhci_host *host,
-+					 unsigned char mode, unsigned short vdd)
-+{
-+	if (mode != MMC_POWER_OFF && !host->pwr)
-+		sdhci_brcmstb_wait_cd_2712(host);
-+
-+	sdhci_set_power_and_bus_voltage(host, mode, vdd);
-+}
-+
- static void sdhci_brcmstb_set_72116_uhs_signaling(struct sdhci_host *host, unsigned int timing)
- {
- 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-@@ -342,7 +382,7 @@ static struct sdhci_ops sdhci_brcmstb_ops = {
- 
- static struct sdhci_ops sdhci_brcmstb_ops_2712 = {
- 	.set_clock = sdhci_set_clock,
--	.set_power = sdhci_set_power_and_bus_voltage,
-+	.set_power = sdhci_brcmstb_set_power_2712,
- 	.set_bus_width = sdhci_set_bus_width,
- 	.reset = sdhci_reset,
- 	.set_uhs_signaling = sdhci_set_uhs_signaling,
-
----
-base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
-change-id: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
-
-Best regards,
--- 
-Artem Martus <artemmartus2012@gmail.com>
-
+> -----Original Message-----
+> From: Raghav Sharma <raghav.s=40samsung.com>
+> Sent: Thursday, December 10, 2026 12:20 PM
+> To: krzk=40kernel.org; s.nawrocki=40samsung.com; cw00.choi=40samsung.com;
+> peter.griffin=40linaro.org; alim.akhtar=40samsung.com; sboyd=40kernel.org=
+;
+> bmasney+clk=40redhat.com; jbrunet+clk=40baylibre.com; robh=40kernel.org;
+> conor+dt=40kernel.org; raghav.s=40samsung.com
+> Cc: linux-samsung-soc=40vger.kernel.org; linux-clk=40vger.kernel.org;
+> devicetree=40vger.kernel.org; linux-arm-kernel=40lists.infradead.org; lin=
+ux-
+> kernel=40vger.kernel.org; is.gandhi=40samsung.com; ts.amit=40samsung.com;
+> pokala.reddy=40samsung.com
+> Subject: =5BPATCH v5 00/14=5D Add clock support for Exynos8855 SoC
+>=20
+> This patch series adds clock support for below blocks found in Exynos8855
+> SoC TOP & PERIC PERIS HSI USB There are many other blocks, for which the
+> support will be added in a forthcoming patch series.
+> Signed-off-by: Raghav Sharma <raghav.s=40samsung.com>
+> ---
+> Changes in v5:
+> - Addressed Peter comments about name mangling
+> - Addressed Sashiko review comments
+> - collected Rb tag on patch-5
+> Changes in V4:
+> - Addressed Peter Griffin comments about adding QCH clocks etc
+> - splited CMU_PERIC to a seperate patch
+> - collected Reviewed-by tags
+> - no change in dt-binding, only .h in include/dt-binding is
+>   updated with new clock defination, so kept all earlier Rb tags Chanegs =
+in v3:
+>  - Addressed Sashiko review comments
+>  - Collected Reviewed-by tags
+>  - In patch=232, added samsung,sysreg property to the binding,
+>    somehow this was not cought by dt_binding_check
+>    Have kept reviewed-by of Krzysztof on this patch Changes in v2:
+> - Removed name duplicates login, as pointed by Krzysztof Kozlowski -
+> Corrected the sequence of binding, driver and DT entries
+> - Removed <linux/mod_devicetable.h>, as pointed by Uwe
+> - Added all the TOP clocks in single patch
+> - Organised the patches in the order: dt-bindings =E2=86=92=20clk-driver=
+=20=E2=86=92=20dtsi=0D=0A>=20-=20Added=20Automatic=20Clock=20Gating,=20as=
+=20suggested=20by=20Peter=20Griffin=20-Since=20we=20are=0D=0A>=20adding=20A=
+CG,=20we=20need=20to=20add=20SYSREG,=20hence,=20added=20that=0D=0A>=20-=20F=
+ollowed=20the=20name=20mangling=20strategy=20as=20mentioned=20in=20clk-gs10=
+1=0D=0A>=20=0D=0A>=20link=20to=20v4:=20https://lore.kernel.org/all/20261203=
+151046.1562399-1-=0D=0A>=20raghav.s=40samsung.com/=0D=0A>=20Link=20to=20v3:=
+=20https://lore.kernel.org/all/20261113110612.3265841-1-=0D=0A>=20raghav.s=
+=40samsung.com/=0D=0A>=20Link=20to=20v2:=20https://lore.kernel.org/all/2026=
+1009120137.2801911-1-=0D=0A>=20raghav.s=40samsung.com/=0D=0A>=20Link=20to=
+=20v1:=20https://lore.kernel.org/all/20260728121111.2077860-1-=0D=0A>=20rag=
+hav.s=40samsung.com/=0D=0A>=20=0D=0ACan=20you=20please=20take=20a=20look=20=
+at=20v5?=0D=0A=0D=0ADo=20let=20us=20know=20if=20you=20have=20further=20revi=
+ew=20comments=20on=20this=20series.=0D=0A=0D=0A
