@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819303;
-	b=cKsW7wXZcu0ayfcHuqymdFbrokBchtQ+fdW9O8JGWWmTNUTtNntTKdbcPkoKvrGf1F4B
-	 e0c3+TkRjnEWHEVJdKwggHkvtkp5cgIX8LkZZwTs/2c7jFWOm7zIE6cbaTF/RAdPEB0u2
-	 MtXU83pvOQ8ICTH+G7gTwfhyrQ0vTskOL4O0nvwJcmGf46eiSiz7R+ucKjtqwkoD6kfDM
-	 lhSvsOj9LgzQ0fvQWqyR3jafaOkIiQmG433Bk7DcSYBRsZMsgKYlkoe8L4w8uAquSckYE
-	 qsIQg6dYGmLJMaGEd+naqYMVsRzi4vGa9g4cdw1Y4yLnVja/Tf2uIT6xwV8RgZZZZ8w==
+	t=1797819528;
+	b=pDdiHMa4GIiyI2vZvosPh64r0BArm4Aj/5dGq2/fpyXX4T/YRyjmRgD4vfaF3wHabALm
+	 igVhmeQfLSB/xEPwn3weaxXMj7tDqRJmBWNA4zpvHPEIavkEJQE03ny7OPBFQenrjf8bR
+	 C8JeLCDvxXogFCQ4s8AXCkRvVNPRy8WYk3X+B75YV1Zf+50QY47GBjDe41njGWJsPtZzq
+	 kZOpy4PgYogVry0CsNrpJhubPPiRwYJkBAPitQ5rKiEU3+JRpEvbj+QMeXfj4W+UL2vVN
+	 7CzC7uBD3Wbe++/5VevlMWEpDDUQ9bAKOI1W6SlzGLf/z3XDRAsaPel3pV2vruSanbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819303;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
-	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hjVi0Zmj0W+G1hWpSjm9EXsh4XJpK2pjMi/SxY/ItxY=;
-	b=cHcjSAeiv7Oi2UPTqeYcdYbbyZ+ktrxHJfcf2nRNzCmyHzM4uRXEnuvqb6h8Vf/GhW1E
-	 nWRWkzNjA937SE4NoTiLwamwr8KpqURmYLtqGwQHhOWBmMDoF9bBFDO0NU0/eVKMOoSBw
-	 rmH1rF/c/jMKAkj6Ln8bqte1HCxjbeX5zGVnijEQwM7/4mp5XRySBnKb0xQ/herTGBHth
-	 yUxtb0UAgQwG/cn6jjrR+iruQpAFBjnH4TuFKUkuAO+3pnd4QuRqXhu47S7gSxa6z8aUg
-	 vX50Cg0CfOszvl8lo2X9f5SdrtvrYsgWbdyWcPYW3tu1jEEzlUSxUCOukDojgL3BWzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819528;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=EaNrhXLKo6lpYtA7f5ITiv9t5/dcRNDiPj4Ipj8AvzE=;
+	b=NuOqXvjd/k98LJmjbWXDJhxYl3CrhNSUyAcNdhe2k+DQwNhuv2RWO8HfsYRmc2/qBT5S
+	 FqSpK9cGDUxhqDWmDT418+ewyLI9HJ96137nJoZaGd+AZxhdwM0IbtJfKA5YxHgpZYROD
+	 oCK0u2lkXF8HMrH6aDl4UlQhlCIAKZh10FFV1O30/U/L19aCDyjfgRk4jBqVUf3Daq5mz
+	 Ae71OrXMoFgyGUEAzcWt1Bu91V5ZnLcrwKNvWg2BCwLm7q9QywrJRhc9LMQPiXyK2rBia
+	 NBwiM8oIjC/yGtzC4FQSJPGZiC0N9HqsqxccCwM3qLDTiA9wbR0wisYN62htGzEsnUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.52
-Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE58606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE58606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO lgemrelse6q.lge.com) (156.147.1.121)
-	by 156.147.23.52 with ESMTP; 21 Dec 2026 11:14:52 +0900
-X-Original-SENDERIP: 156.147.1.121
-X-Original-MAILFROM: youngjun.park@lge.com
-Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
-	by 156.147.1.121 with ESMTP; 21 Dec 2026 11:14:52 +0900
-X-Original-SENDERIP: 10.177.112.156
-X-Original-MAILFROM: youngjun.park@lge.com
-Date: Mon, 21 Dec 2026 11:14:52 +0900
-From: Youngjun Park <youngjun.park@lge.com>
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>, Kunwu Chan <kunwu.chan@linux.dev>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether
- swap is full
-Message-ID: <ayiLnOAV/tueUSia@yjaykim-PowerEdge-T330>
-References: <20261220142710.2727-1-lianux.mm@gmail.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=52.229.205.26
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91E41606A31A;
+	Mon, 21 Dec 2026 02:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E41606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=EaNrhXLKo6lpYtA7f5ITiv9t5/dcRNDiPj4Ipj8AvzE=;
+	b=q1D1P6XbXAu+YW8D/fnNk+2DbxYrus0p8r/yTrLRJAM+wX6I6/Vrr18WRWNU3O
+	1cwzyqG6eIWLAZVhNFm8Hzy1vZ74mn8IB8Otbc/QNFmwJLBiowEOApbxHp5yM1/9
+	8wr44BK9wg76NOBATLlCHVa5Kcme1xoT3TC1oXl6yw8t8=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2XutwjChrfG8OAA--.48061S2;
+	Mon, 21 Dec 2026 10:18:25 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Elad Nachman <eladv6@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    netdev@vger.kernel.org,
+    stable@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH net v2] net: marvell: prestera: Fix double destruction of FIB
+ hash tables
+Message-ID: <179781948576.20564.667073585469090929@stu.xidian.edu.cn>
+Date: Mon, 21 Dec 2026 10:18:05 +0800
+X-CM-TRANSID:BbQMCkC2XutwjChrfG8OAA--.48061S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw48ZF17tr1kCw4rCryrXrb_yoW5Kr48pa
+	y0kFWayr17t3y8Z397J3yxZFyrXan8X3yjgw4kCw4Sva18Gr9rAryUua4xWFnxJr48Zry2
+	qr4Y93WDursxXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
+	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
+	4UMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
+	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
+	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
+	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
+	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUb9NVDUUUUU=
+	=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUOCWsn6oIwGwAAsM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,61 +78,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
 
-On Sun, Dec 20, 2026 at 10:26:52PM +0800, Lian Wang wrote:
-> If try_to_unuse() fails before freeing any slots on a full swap
-> device, swapoff calls reinsert_swap_info() while the device is
-> still full.
-> 
-> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
-> atomic_long_fetch_and_relaxed(), which returns the old value with
-> the bit still set. Comparing that value directly with si->pages
-> puts the full device back on the available list, so subsequent
-> allocations can keep trying a device with no free slots.
-> 
-> Mask the state bit when comparing the page count. Keep the existing
-> cmpxchg so that a concurrent free can still make the device available.
-> 
-> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
-> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4df@linux.dev/
-> Cc: stable@vger.kernel.org
-> Acked-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
-> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
-> separately because it also fixes the current plist allocator. The
-> one-line change is the same. The commit message now describes the
-> swapoff error path.
+KASAN reported a use-after-free in prestera_router_fini() during
+QEMU fuzzing. The free stack points to prestera_k_arb_abort(), which
+already destroys kern_fib_cache_ht. Code review showed the same
+problem with fib_ht in prestera_router_hw_fini().
 
-Yeah. The swapoff error path looks like the only way to reach this in the
-current plist allocator, since frees hold ci->lock.
+Both paths call rhashtable_free_and_destroy() with a callback and
+then call rhashtable_destroy() on the same table. The first call
+frees both the entries and the bucket table. The second call reads
+the freed bucket table and can free it again.
 
-> The xswap v8 series also includes this fix [2].
-> 
-> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.1795439990.git.lianux.mm@gmail.com/
-> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.dev/
-> 
->  mm/swapfile.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 29a53951b628..3c79ff7f53ff 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
->  	 * that updater happen to be here, just skip adding.
->  	 */
->  	pages = si->pages;
-> -	if (val == pages) {
-> +	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
->  		/* Just like the cmpxchg in del_from_avail_list */
->  		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
->  					    pages | SWAP_USAGE_OFFLIST_BIT))
+Remove both redundant calls to rhashtable_destroy(). Keep the separate
+cleanup of kern_fib_cache_ht on the prestera_router_init() error path
+because it does not call prestera_k_arb_abort().
 
-LGTM :)
+AI assisted with code review and drafting. Compile-tested on x86_64
+with allmodconfig and allyesconfig. No hardware, reproducer or kernel
+selftests were run on the patched kernel.
 
-Reviewed-by: Youngjun Park <youngjun.park@lge.com>
+Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@kernel.org
+Fixes: 333fe4d033fa ("net: marvell: prestera: Add strict cleanup of fib arbiter")
+Fixes: 1e7313e83ef7 ("net: marvell: prestera: Add cleanup of allocated fib_nodes")
+Cc: stable@vger.kernel.org
+Reviewed-by: Elad Nachman <eladv6@gmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+v2:
+  - Combine the two fixes as requested by Jakub Kicinski.
+  - Explain how the second destroy can also double-free the bucket
+    table. The code changes are identical to the two v1 patches.
+
+v1:
+  https://lore.kernel.org/netdev/20261216062550.2959-1-23159100078@stu.xidian.edu.cn/
+  https://lore.kernel.org/netdev/20261216062550.2959-2-23159100078@stu.xidian.edu.cn/
+
+ drivers/net/ethernet/marvell/prestera/prestera_router.c    | 1 -
+ drivers/net/ethernet/marvell/prestera/prestera_router_hw.c | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router.c b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+index 0c4f462baa6ef44deea97236b8c8066a0becc4f0..5d958e0737c7390a99c6d84e97cc1eaeac4cd3e8 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_router.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+@@ -1636,7 +1636,6 @@ void prestera_router_fini(struct prestera_switch *sw)
+ 	prestera_k_arb_abort(sw);
+ 
+ 	kfree(sw->router->nhgrp_hw_state_cache);
+-	rhashtable_destroy(&sw->router->kern_fib_cache_ht);
+ 	prestera_router_hw_fini(sw);
+ 	kfree(sw->router);
+ 	sw->router = NULL;
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
+index ccf6cf98920f2f5fbe93aae3b28e0c81610be37d..63d34468abe49760f7b587acc466523f088c5ce9 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
+@@ -102,7 +102,6 @@ void prestera_router_hw_fini(struct prestera_switch *sw)
+ 				    prestera_fib_node_destroy_ht_cb, sw);
+ 	WARN_ON(!list_empty(&sw->router->vr_list));
+ 	WARN_ON(!list_empty(&sw->router->rif_entry_list));
+-	rhashtable_destroy(&sw->router->fib_ht);
+ 	rhashtable_destroy(&sw->router->nexthop_group_ht);
+ 	rhashtable_destroy(&sw->router->nh_neigh_ht);
+ }
+-- 
+2.34.1
+
