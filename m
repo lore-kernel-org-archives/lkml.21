@@ -1,110 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797878901;
-	b=yVxNEU/QG8SOdjaSehEh4fXZarXeMAbVMVJ/VXZWqNDJttMGSS1KM2hh9MhN4+cte0WA
-	 NvtLQF3Yurzy1iQ4DoMnjRmVEmFXNdLaP1Njb7iGHmUHMlpQx5kvQRoOfyb7C6Bp5mKuN
-	 Qk5V8U5t4hGc+tsPpneWHLsn78qkEHLyYopgcwf3zNnK46MfGD8HcUhTyK2bER5ZtkrBn
-	 IPn8aMG5uw0pBzadf/HypMMqRwruJDH7aYo96xsVmE6Q1gX5m4SqH9OH4pGAexHlPdmT5
-	 uY9r04x5x/CC5+l2T4TB0rvylIoeErhjNHDWpJw+WrH6gnWmNYmUssUiewtU7cgBx0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878901;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=34WN/BppikPboh8/6R/q7etUbSBIgLQzWe34xlv9SSI=;
-	b=vDQMLsJxGbhKM+FAb+AEf2FzLJ3Z2LoFnPgzZr4gsJ6WQ1PgC5vIJZd465M4HHeyzFwH
-	 TOa8tSSkB/C7m/wVcwi6h70l8uR3g0kgheToNQomNqkwm1KdIKs2t/nts+813L7UmTjBU
-	 Up6cfrK2MylRQifdFI4u7SW4/mzNb8l3dIjXY9KFyqZR24zu1YmPKSBnMQfintgFmiIWM
-	 e6XZVIXBlWeKIH1BPu8uL2vOq458zaQ9Pmw3UIKpgb167hlKZ9g7Enu0Tf7lzeEqQjONQ
-	 U0am8coyXQE13wUITuw7a3FmYh08WzsTh54h/vnTibz4gjZL5mkg4atd0MVFmZ74hfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j8TY+FIU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797878919;
+	b=TuYLSmcHYE76follB80ogAmL5pq33+iPhrbQTJAvklWp5s7iSq2ACtfml6OI8lQ84KzE
+	 39Cp6xLBwDmT/0Y6usOBRUFqPSH7X41GOoBsFeAlKVUHJxzImeNNfyB8M6Cvg1PVEmHnP
+	 7DVPM9uELxv5cD974q6/ONytT9iQ+gjb0BLnuIe4HI06woNzppOMBjQZCtBxRkHn4VZUs
+	 50027zDt80h2VjjOCmmxFJ6jmHAOx9kghzpIfW1Q4r9mpr87Pkc+mbTr8b1U6xmYwjBp0
+	 5nkHIkQar1lM2BbK+829mjYEK9FL9qnDou/8N/HUC3boPjc5LlNF6Tul3Ro2oWNZJqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878919;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
+	b=GraN4ORUwVTObfxoGfkSWKiVgkvX0+QNFnxiqMBYjlN47G7mRNRbuxn8HXz8+W0RXxTa
+	 b8IfMYHrW7v0xJbW6Wkf3Lb3gq/WRaP83xwF+oIQAQHCJrp0n3vTYyIp2e+4qeQeOkTBG
+	 p0p35W/raQjZzouWvPASPM1ckHQrIldCWpNn2wn+X92yiahgC6nDOcJ72QumKIbOIWnZh
+	 Ax7BXRJbRJEGAcYX3mIHw+9VHIkxp18YpD6QKx9cjFcbiuwQC50qLZYRo2qy6hqBflh1j
+	 PQDflTVToeMVZwcskZVtzvIultwlSJyu+3SV4u4KZeU/l0wcWcNAxDteKqUeOKj3/7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVp0qZcx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1811C606F678
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:48:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1811C606F678
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296C7606AB01;
+	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j8TY+FIU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YJSMiM3FD428G/0o8nAwwHq9obF+vqRGB71GisXCtUsMni7TVjXCtUmOwE8WWn9g4UEApHfuLkZ1cU1+71CuYahgRbaxIwEZKGL3fLj8gcfQvaVoweT4paQqCxsVKgX/WcAblCUS0Rrjkky5rHemMom5Aokqv3roWvdtxLRzOChiiOpvV6DJzr5ULS9tf0BWGmnfoc9/kXIcwoyWU1w10oeEYI0O5x22umIQYg0xwm2IovQrXYw9TcX4+UNBkuSXv8vwGaSWTY8bX0Km1HIk3pSn+Lw9CkdcMu8WweLCl/8I+NlLeCKTEJYjMIa4ER+2XHP0xxsxbhIjf0yFqohrNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=34WN/BppikPboh8/6R/q7etUbSBIgLQzWe34xlv9SSI=;
- b=LareD8/iCNRDlp1t5w3fi3NaN7DYiyqb/Nx7HBk6ncMbPINdwbjK/rHxtZ7kFKQ8euCfDdRj5ux5pGLIlg7wz76ck2fQ7qSN7X+Schvo1ueCmf9N2TMsjhxrqL9BSHytO0/15z4nRJJz1MW235WAS2wVXAyXBkoqPaR22bGRpqY1BBvN47V0+OdY+O0n+POinDo4M2+Nrw9+L0DaP5YqrMZ3cPS3D57Zv3JOEcUK0dAaW6c0fYt2t+ySobtzqmnHc3VF29Pva0aXxT/D8jkvD0ofvkS1EFb5W67deiaDySnZ/WPeDHnGpKpbtiKEeGBePiULySZ6mW4gZFcL74JKBQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=34WN/BppikPboh8/6R/q7etUbSBIgLQzWe34xlv9SSI=;
- b=j8TY+FIU7T934P+WcacaTYzP0utRZmf2oZgxlfYrblukRhOXMzeWpt3GlmdUMjsSl7he0wxK4GMz+I0eQVcPePARajWS2jgt3uEBU1nBWV7YDIPUhXfxqEsTJ3wK1UX2z+7EjEYC3GBsPIqIqbbb5ftxDtrvME3JlzEYkNusids=
-Received: from CY5PR22CA0004.namprd22.prod.outlook.com (2603:10b6:930:16::29)
- by MW4PR12MB7336.namprd12.prod.outlook.com (2603:10b6:303:21a::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 18:48:00 +0000
-Received: from MWH0EPF000DD30B.namprd05.prod.outlook.com
- (2603:10b6:930:16:cafe::5c) by CY5PR22CA0004.outlook.office365.com
- (2603:10b6:930:16::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 18:48:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- MWH0EPF000DD30B.mail.protection.outlook.com (10.167.249.11) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 18:47:59 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 12:47:59 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Mon, 21 Dec
- 2026 10:47:59 -0800
-Received: from xsjdavidzha51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 21 Dec 2026 12:47:58 -0600
-From: David Zhang <yidong.zhang@amd.com>
-To: <quic_jhugo@quicinc.com>, <karol.wachowski@linux.intel.com>,
-	<max.zhen@amd.com>, <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-CC: "Sv. Lockal" <lockalsash@gmail.com>, <sonal.santan@amd.com>,
-	<mario.limonciello@amd.com>, David Zhang <yidong.zhang@amd.com>
-Subject: [PATCH] accel/amdxdna: Drop dev_lock around pm_runtime_forbid() in pm fini
-Date: Mon, 21 Dec 2026 10:47:33 -0800
-Message-ID: <20261221184744.38017-1-yidong.zhang@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <yidong.zhang@amd.com>
-References: <yidong.zhang@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVp0qZcx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4471F000D9;
+	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878918;
+	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lVp0qZcxT77xU5xwFkIkLxzPICmJxtLMiq8TpABSdrpj20Kwa8Mn+IdgBukZ3EoLD
+	 9dPJD9bdWj6BcnCq8nKlRrPFMe8XlwNRrTAhU4rJuXfkP1ah91RM+zterVT0eGqJc+
+	 KOQGDcXgfYB71KBR+gxlE3DFS1WKg4X2HiPymchdG9DclF7dnJodUPqKtT9dj6Os5U
+	 8vZoYZDaxiykLGhhonhEUbEaGQ+4jDczH4uWPaXKYng+S70Vvk8mXdhC5gY4y93Rqy
+	 6GXe0Iwy/ZN3dH+IV30GF4yEuwn7V46CBt6FU57rCk3pf6VnaPvBP7OLyypa9mJVZG
+	 EaWeQoaXbsDtg==
+Date: Mon, 21 Dec 2026 08:48:37 -1000
+Message-ID: <dbe26a7de00fa862c09386a507959ddf@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Pavee Zheng <pavee.zheng@gmail.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
+ Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>,
+ Cheng-Yang Chou <yphbchou0911@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mm@kvack.org,
+ Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: Re: [PATCH 0/2] sched_ext: Fix two lockdep-invisible fork/hotplug deadlocks
+In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,81 +73,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30B:EE_|MW4PR12MB7336:EE_
-X-MS-Office365-Filtering-Correlation-Id: 615e7540-4030-40bb-5048-08df5f92efac
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|11063799006|56012099006|22082099003|18002099003|260925022911599003|260925021311599003|260925021911599003|10067099003|261022105027099003|261009223027099003|261009223327099003|261021121427099003|261009221727099003|261009221227099003|261028144727099003|261009220027099003|261026140227099003|261102123227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	b8cUYjeUAIkEq22wSAuVQZsdqArHTfev/p5Y4ZhyGSCjyzDsSVxhVVsimMOZj/SAu5Fik0/4FvmzFCWQZnPm0Pcbs889hypGGdkZvwRw6e0g6yLY5oNsVGSk2Z56L/R5PHU9U535DFTwaQaYykCqeakU9uKzSXX4/LjmI0GDg8o5/WALE7HjTYnrt3IPU/cP8Wbhgt/YaMBYQ49fHCbNpSn8XsIe8UuA3ebiw3tPZ9g3coV0YE1ZTwc0CF3l5rC//7ghNkG7rxTArf1L/uf9T6dLKAURLQ96CMSEG5r68wFL8uqeU4O0wdpqLUDZUaEJReHMkjWosbCo+9OUqWEg+0Jr9f4GnBktlkl0DM6R1LJ9YpWVbFPIv0Ahwm8q0cFbk5zRKLyujJBcHMtszlTQqaUe33HfN8v0bLxvSr/kRg7jlWh9MicWEIobpxDoxtoI/k323fMXI8phqMQ1HASH6NaZFvPNUAZYGuNjXK+tgDglT+/qpd0rjk2fOEXpZt8HDG3EffHEWAJDP430RCUlZTxspwB+blgoWJljF8m9E2cPW2XItnPq6bsKZMRUXFcrM/v5m6DnOSTmwuwlqjiOesZ7BG5MY8sRX+3TqQ7o876pjsuZqatWrcp1TXxfmTrXTpftqwNUaXzCibLmxK01/c/GhOJC9ZeF0eQMZwUoed3Irtrpejb/rVU97YHqGZv3iEkyn9kqXp/D0sh//63YyQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(11063799006)(56012099006)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(10067099003)(261022105027099003)(261009223027099003)(261009223327099003)(261021121427099003)(261009221727099003)(261009221227099003)(261028144727099003)(261009220027099003)(261026140227099003)(261102123227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	jgO2eO5tak0+8dIsPXyZi1wWymZ/BFHFGv1d0fBmag4FgbQmM2ZijdfXF3GygnO0k0QUgc5uF2C9juipBfJEAoNxaRYVl7J7u3vaWsAiQ8eJZW4mUh8Uvn0mn+n23shSbSmnfEDM2wLopXn1T0cifS2f67MeF9XUsuCEFOHAHmqeBZ+a429ACNsRafWWqiLU7SYILgmWxKL8PRXyKSz9Rmfb01mKNmCEWwG2Hx/pJJz8/JZln7SgIV7VEFryzsvoNL/THrO4XcCoNwsRAu4DkNFi/TlwgLcUQGlOG8BZJhz+XTtDvRfL9hMs6xvujrsdLZ8qLH6SPNZ3rbC10e/HIEySt/CMNYYCTurtoZzrkjjVq2XBXUdIMo4e+2c6+XKMlpGgz9bEOMLy/dSMAn3hwUckySnaBadVjAzfmUKQ1Lia/kQRczYNUI7A4ovq97RM
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 18:47:59.9463
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 615e7540-4030-40bb-5048-08df5f92efac
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MWH0EPF000DD30B.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7336
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-From: "Sv. Lockal" <lockalsash@gmail.com>
+Hello, Pavee.
 
-ops->fini() calls amdxdna_pm_fini() with dev_lock held. On a suspended
-device, pm_runtime_forbid() runs the resume callback, which also takes
-dev_lock, so rmmod hangs:
+On Mon, Dec 21, 2026 at 06:29:32PM +0800, Pavee Zheng wrote:
+> This 2-patch series fixes two lockdep-invisible deadlocks in sched_ext
+> between scx_fork_rwsem, CPU hotplug (kthreadd creation via completion),
+> and cgroup_mutex:
 
-  amdxdna_pm_runtime_resume+0x1f/0xc0 [amdxdna]
-  rpm_resume+0x4fc/0x730
-  pm_runtime_forbid+0x42/0x50
-  aie2_fini+0x1a/0x40 [amdxdna]
-  amdxdna_remove+0x8b/0xb0 [amdxdna]
-  pci_device_remove+0x4a/0xb0
+Thanks for tracking this down. It's a subtle problem. Given that CPU
+onlining depends on fork making progress, moving scx_fork_rwsem inwards in
+the locking order makes sense to me.
 
-Drop dev_lock around the forbid.
+> 1. Patch 1 moves static_branch_enable(&__scx_tid_to_task_enabled) out of
+>    the scx_fork_rwsem write section in scx_root_enable_workfn() so
+>    static_branch_enable() -> cpus_read_lock() cannot deadlock against
+>    _cpu_up() -> kthread_create_on_cpu() -> kthreadd -> scx_pre_fork().
 
-Fixes: 063db451832b ("accel/amdxdna: Enhance runtime power management")
-Suggested-by: Max Zhen <max.zhen@amd.com>
-Signed-off-by: Sv. Lockal <lockalsash@gmail.com>
-Signed-off-by: David Zhang <yidong.zhang@amd.com>
----
- drivers/accel/amdxdna/amdxdna_pm.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+I don't think this one is right. Can we instead set the locking order to
 
-diff --git a/drivers/accel/amdxdna/amdxdna_pm.c b/drivers/accel/amdxdna/amdxdna_pm.c
-index 9503693102dc..22c10d20dc0b 100644
---- a/drivers/accel/amdxdna/amdxdna_pm.c
-+++ b/drivers/accel/amdxdna/amdxdna_pm.c
-@@ -95,10 +95,16 @@ void amdxdna_pm_init(struct amdxdna_dev *xdna)
- 	pm_runtime_put_autosuspend(dev);
- }
- 
-+/* The resume callback takes dev_lock, so drop it around the forbid. */
- void amdxdna_pm_fini(struct amdxdna_dev *xdna)
- {
- 	struct device *dev = xdna->ddev.dev;
- 
-+	drm_WARN_ON(&xdna->ddev, !mutex_is_locked(&xdna->dev_lock));
-+
- 	pm_runtime_get_noresume(dev);
-+
-+	mutex_unlock(&xdna->dev_lock);
- 	pm_runtime_forbid(dev);
-+	mutex_lock(&xdna->dev_lock);
- }
+  cgroup_mutex -> cpus_read_lock() -> scx_fork_rwsem
 
-base-commit: 1223ebe9604b2eca5d8f56c15a239b03ae332a83
--- 
-2.53.0
+and follow that everywhere? Then, the key can keep being flipped under
+scx_fork_rwsem.
 
+> 2. Patch 2 defers scx_pre_fork() from sched_fork() to
+>    sched_cgroup_fork() (re-evaluating p->sched_class under
+>    CONFIG_SCHED_CLASS_EXT, scx_fork_rwsem, and p->pi_lock) and reorders
+>    all four sched_ext writer paths (root/sub enable and disable) to take
+>    scx_cgroup_lock() before percpu_down_write(&scx_fork_rwsem).
+
+The direction looks right but picking the class twice is rather nasty and
+sched_cgroup_fork() becomes a misnomer. How about something like the
+following?
+
+1. Rename sched_fork() to sched_pre_fork() and sched_cgroup_fork() to
+   sched_fork() so that they line up with sched_post_fork() and the
+   scx_*_fork() hooks. No functional change.
+
+2. Move the class selection from sched_pre_fork() to sched_fork() so that
+   it's picked once there with __setscheduler_class(), along with whatever
+   else can be moved. AFAICS, nothing in between looks at p->sched_class.
+   What has to stay in sched_pre_fork() is the resetting of the sched
+   fields copied from the parent, TASK_NEW, the prio and reset-on-fork
+   handling and the -EAGAIN for deadline.
+
+3. Establish the locking order.
+
+   - Fork: Move scx_pre_fork() to sched_fork() so that scx_fork_rwsem is
+     read-locked after cgroup_can_fork() and thus nests inside cgroup_mutex
+     for CLONE_INTO_CGROUP. As the class selection is already there after
+     the previous patch, it stays under the rwsem.
+
+   - copy_process(): Add bad_fork_cancel_sched right above
+     bad_fork_cancel_cgroup and drop bad_fork_sched_cancel_fork. When
+     sched_fork() fails, can copy_process() jump to the new label instead
+     of the function calling scx_cancel_fork() itself? The current code
+     already cancels through the error label in that case and it'd keep a
+     single cancel site.
+
+   - Root and sub enable and disable: Take scx_cgroup_lock() before
+     scx_fork_rwsem as in this patch.
+
+4. In scx_root_enable_workfn(), take cpus_read_lock() between
+   scx_cgroup_lock() and scx_fork_rwsem, leave the
+   __scx_tid_to_task_enabled flip where it is and switch it to
+   static_branch_enable_cpuslocked().
+
+Thanks.
+
+--
+tejun
