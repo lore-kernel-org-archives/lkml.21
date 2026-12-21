@@ -1,98 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878778;
-	b=UCfnVFGwDCM1h9z6TZNzgnDmFQNgyvAmCq+x8oMBFEI29RWYXWCfeo6AfG1DY/LiHuKZ
-	 Qqa2EAzGs3n06pwvPICJ2QasOXYbinnD8XV7Wtaw3NNXY7m/X8sq6s7at6I1hVOP8idW+
-	 wouI1LGmz71XGexs+HGkUdUp51S9ElTrO0RFKBYdVsNwRevJHhRmNtk2BK9bBmKQgxbe0
-	 IOYCIofKXuOMii9VoGts0a4tQqk0n5RzkLBgsKkL5V7lVjR1UDCSNW6Tg9YtJa8+A0VEc
-	 oCdW57JRB9rRAcT6oGbNNEwsX8JS0f+9NWoOA8xaPv76EGZrxFDa5RK/r9zEkk7Q+3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878778;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=UgNnw20ycZY9swDYdLkdxV9D3V0/UwQc6disCHHKDHM=;
-	b=j1hd/TxUJ2eUwpdVYB/8UzIKCRzi2Vun8OGAh55fK7pOAPl8vJo7sAT51E9SViKPhT4T
-	 Gh2+CYG5g2vWGfGzqCNX28DPF+pZdnS3MDGZfLZHzg+iUzrBe6ptPW8vJbHlghNKsJ+X+
-	 vsyjumMfxeQwR/BVys0uTP2jIl/MxX24J7Ev0nVEoGlE5IVomB7njyjK6TH5K86GXPRdT
-	 oiUeNRUnodDMGWjL+1CSopP3xXiGQJ0gMy4zORrUUwaKrc6LyuliIJSz5HSGL47d/t93b
-	 YV8LfsMfnbPQJWm42y9bomYC1+rifi8lEMxJzWQh+FtiHbHMyYIsoFFhBAx8EowOmyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=bx7PU895;
-	arc=none smtp.remote-ip=34.218.115.239
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797878889;
+	b=4WxXf/BqTBiFN/zC9eKZUFeo8TzDq1hZJnspmH+/tOukdj6pJrbeOPKTbbpC8UyTT4WB
+	 QGdrVUNX2DyWmBG3WXubYrFBjAQPgYZ9HPFEyvIal2rNQauIUxVZ+Pb1oi3VLbrRHesFg
+	 nDXfMIuKXqvyXkFIek0uYleBpISr3+YqKTD+YsdqGszwSsM6YLsA8GXFidZ/Xt5RRz475
+	 OYLOwuVt4lduOi0j42VgADGo9n/16WaDMQHrUFB6EO3ioUde5a1bpbCmHuLcR+AiKUJfa
+	 VE6AioZFrCY70bIUqNmgHFXrgZRxUpZGdiegnO1GM6LOaLHXCv5MBrOVMAm43crPR+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878889;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qKf3iadqdB21PMv58Z1hZDcGmtY1H9qef3iUXm4N+vs=;
+	b=zmQMB81KnVekikN9p0e1NQ4TELb4QFMq4LBxhDs6KdTiPARrkIeJ4OBdTyeFaTaLi21f
+	 ux70+qOsaMFBB/uDNB3BA/CxQPN52geVBpWVXvWSaWo8jURaepdvt0hczoAa33cKNgAvD
+	 wOSEFZupC8XWHeJBBP3h1QaTQaDEUlvJc1cN7O6Ln5gwooGIqnxrRURooQzJdQey+QE1+
+	 GM+BPOwd1BULNhBOk+sUXgiBJE4GcGXqecHjTUTmZgKiOjUoV6OvHzBqIMdFm4ZfYfiMD
+	 rXOT6HjEjLZ53bZ0rfyUgsY0ahGe8YYpd1Q7tMiugO7NZfIxhEeN2GFqHV06/CBTIzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xqkCnhzX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.47
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012047.outbound.protection.outlook.com [40.107.209.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E9B606F678
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E9B606F678
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C5D606F678
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C5D606F678
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=bx7PU895
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797878777; x=1829414777;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UgNnw20ycZY9swDYdLkdxV9D3V0/UwQc6disCHHKDHM=;
-  b=bx7PU895HtRnWpxFY8Iw6o8GJWgFewkziVtkvQ1JkINNBK5c7gAT91JB
-   Oz6XxP1hFtEqJL796/PSw/EF+uKJnq+YdkbkTVpFGZKZihYn+5zCtW3Kf
-   7KSL6jVQhTI4fcWUZze5E/rI3FthcozzRSO6ji4b4pGuO3sb6ivKkOO9i
-   l15czRgCshDsB8P4Nzd7ZXZXFD7azTtNxWNnkvcOUWO4DWHPDAQo3ZRuI
-   I1XyR4QcM4G9/xfU3q7myelSnNdMIxRTVAvmKO+hBR56pKd0U1SrEg301
-   wBFTJ+5fwdeAM46jF3TI3ZnEwJ0fKlmeaI1hx8B+58/FvndvRQyun21qB
-   Q==;
-X-CSE-ConnectionGUID: IMdMrrVPQeaoXglJUjBvUg==
-X-CSE-MsgGUID: PZ8bFg14TcG6ZVGnWg4pcw==
-X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37435481"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:46:15 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:10533]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
- id abd08af3-9c52-4d73-b602-0ac4a1e379fc; Mon, 21 Dec 2026 18:46:15 +0000 (UTC)
-X-Farcaster-Flow-ID: abd08af3-9c52-4d73-b602-0ac4a1e379fc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 18:46:14 +0000
-Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
- (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xqkCnhzX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kSrzABlgwARZdh+yXhcRe71Ix9M8VJserNVRvNrhyZych8XvtiC/ZQqE6fJpeiFGI0wFXtyTKPOaZ+q23yRfzoYpJ1DiaCKEi9e3mu5ScrX6HdH9sHbu91MAjtlha58K7iOpZOW+b8l6X4qPWxW9V808EIhbhAhGlr8DLQJZZVTPcW3nVycmiJ+pAMHKoOgHFkS8F2sM0tfdk94WqZlWqo3TpVWXp1zh/LT3RD5CZ79Q7HPkAIg6OJxC20xlvn7FTNzmX3Rc42al+DjZNmqkl9IykwGJ8yiIzyLzeD1ltNXhMyiljhcqp7A8dpJOvcOXi3zjiKKHk6WC1o6ihFtTUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qKf3iadqdB21PMv58Z1hZDcGmtY1H9qef3iUXm4N+vs=;
+ b=ye1emmlIutEd51MH2X69bbH6q7TQwhaV8E2Ri/1q8ovb3DQI5r1mEhBQGN/tU/4nwvi+z9WfbarAaYii8E/ZlPqqw1gLfoMWJ8JeEgpH8AndqHOtZ9/tuojrnBzXn6XemI3jNtFTxaiuoRUEfp0hJvqNemI/8SPNYclRCLjWlhZ4pSwxI4SbizkfDt3qHADBnmaKSk0HACgkRqeNCD44TnLr2zcku/tYN/gQx+jG7eKyLqcFzsKSoLJ7ZcmGEkpclmMufPI1RP5+b40XcqtWJ1+tG4ehrdf7gaWC8R9Ri6ebRr1kTr+MzzoZYyojvZ67kt9N9N6rxfG+yj5OiNQm1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qKf3iadqdB21PMv58Z1hZDcGmtY1H9qef3iUXm4N+vs=;
+ b=xqkCnhzXpAQIIdzvP91UwBralXAnApsTmFpPemEBX4cpGdgmNlisZgu7KLGfFcthDUvJspl9+Vc7kCxRevkzwa2L0dsgCOMLriT7VqbUD7AnQXZ4tQABYlrh/JPPndQWaOzFHB4l1vHfpupYyhb4MP247SjiGR40KAQLoG3jxe0=
+Received: from CY5PR22CA0018.namprd22.prod.outlook.com (2603:10b6:930:16::30)
+ by SA1PR12MB8917.namprd12.prod.outlook.com (2603:10b6:806:386::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 21 Dec 2026
- 18:46:10 +0000
-From: Evangelos Petrongonas <epetron@amazon.de>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>, Thomas Gleixner
-	<tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
-	<mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>
-CC: Evangelos Petrongonas <epetron@amazon.de>, Michael Ellerman
-	<mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy
- (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
-	<ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>,
-	Phil Auld <pauld@redhat.com>, Oleg Nesterov <oleg@redhat.com>, "Frederic
- Weisbecker" <frederic@kernel.org>, Gabriele Monaco <gmonaco@redhat.com>,
-	Waiman Long <longman@redhat.com>, Will Deacon <will@kernel.org>, Aaron Tomlin
-	<atomlin@atomlin.com>, Tejun Heo <tj@kernel.org>, Michael Neuling
-	<mikey@neuling.org>, Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	"Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Mahesh Salgaonkar
-	<mahesh@linux.ibm.com>, David Woodhouse <dwmw@amazon.co.uk>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<nh-open-source@amazon.com>, <stable+noautosel@kernel.org>
-Subject: [PATCH 3/3] cpu/hotplug: Count the boot CPU once against maxcpus=
-Date: Mon, 21 Dec 2026 18:33:54 +0000
-Message-ID: <20261221183356.3433664-4-epetron@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261221183356.3433664-1-epetron@amazon.de>
-References: <20261221183356.3433664-1-epetron@amazon.de>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 18:48:03 +0000
+Received: from MWH0EPF000DD30B.namprd05.prod.outlook.com
+ (2603:10b6:930:16:cafe::62) by CY5PR22CA0018.outlook.office365.com
+ (2603:10b6:930:16::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 18:48:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ MWH0EPF000DD30B.mail.protection.outlook.com (10.167.249.11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 18:48:02 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 12:48:01 -0600
+Received: from xsjdavidzha51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 12:48:01 -0600
+From: David Zhang <yidong.zhang@amd.com>
+To: <quic_jhugo@quicinc.com>, <karol.wachowski@linux.intel.com>,
+	<max.zhen@amd.com>, <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: Nishad Saraf <nishad.saraf@amd.com>, <sonal.santan@amd.com>,
+	<mario.limonciello@amd.com>, <soham.donwalkar@amd.com>, David Zhang
+	<yidong.zhang@amd.com>
+Subject: [PATCH] accel/amdxdna: Use correct dpm_clk_tbl layout on AIE4
+Date: Mon, 21 Dec 2026 10:47:34 -0800
+Message-ID: <20261221184744.38017-2-yidong.zhang@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221184744.38017-1-yidong.zhang@amd.com>
+References: <yidong.zhang@amd.com>
+ <20261221184744.38017-1-yidong.zhang@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,106 +115,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30B:EE_|SA1PR12MB8917:EE_
+X-MS-Office365-Filtering-Correlation-Id: 684f34ec-d9fc-420a-b900-08df5f92f149
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|10067099003|261009223027099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|260925021911599003|260925021311599003|260925022911599003|4143699003|11063799006|56012099006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	/pbxUh7vi3bBbpZQt2xc2EEdweEN1dR3CJdWpfkdV6veefFpSM2nxiNHn8SHcWPLoYWf5wXPGEMDS4ZTdlMhWO1MtJk5B5tiGqxerJksi0g/xdvPy3azfC5J2M5la4dn/wdowjTQnMyfqB2QM4CMKBzRQaknnVsyGEQhZRZPQQwjHsJaN/sXOTc5bEAI5jmfJ4bHo/NzKTOAbTkKxOIZ6J2q/ZU9ezpG2VwUUGI6sHoPkn/QkiyLRMr8Av6CHVey5ydglANr4ILBHqiurpl4Oz1saTgTWjrM2gU6AisAqQmxCjWlYhzrW/fGPdkMAz4RRk/FjNoiR4TDFvxNkVuii4pE29E4RtXQBjiua9V7PLh5TUO4y4C9KH93wvMciJRfuI/73lmm5gLkm/TVZG9vIqQhS2R+3dFlQ7ytdiGavnyxGX2PSr1uJo2yzgkCMIxfsX1YVl5lzqM7zwDoyLdbavtZcWEUQhvVnxa8N00yOTiJkxZI5HACMNtBidJcjxCrKQ8mWNq2DkdoYVd3yhqTtVVLahb9YGrYmWAnAZjNwNxOp38wXfVaKSBssbSVx42SF1zdM3lHI62BCiGXCGdERRlLYojPoG3ix6g+yYVLUMbYHUB6MADcmdP5i5D61qO8L1xovkYL4I+tFLn0/qoNTXZd8WXoLnVq7Cg8geSf9XM1JEfx3XBpvz5WlHSD56S2fPnBAjRdgxkJTPM6X+aJSA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(10067099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(260925021911599003)(260925021311599003)(260925022911599003)(4143699003)(11063799006)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	mWKse2zSFoMoNR275RT8d0Ywyn4eFLMrqOpysoDmnRe/t6PfzU8utZKskVNGpfIAqf+aCfodEsuDm9MBu33zcMs707T6oiRFsiLHZov2C+93ql3mY1zYFslATeOVwMa35jto+APRLNaS8CJOTuDPmQltS2HELI50quxhT7CcYozrNXC1Ov/vNDygfJIWBhug6KxS8/w0W06qn/TnuFoInc1jKrZnLBfmyY6KJ9q0KGZVeCBETFuqan6neuQdxOfPKvXiIOgTdEIkvpHS2luYRyvOEKH7Llhx3r1KJDqw8PLno8ZDIBWTC+HwT45z9PClF5SlqXmM1J7arpSL4zw5gchL7tWiJotz+IlpWDcTLCiLvRhXYPlDfjCBMD9kRPt5Ed/x4bR4BGojxqFUguNJaGTJVTek/Xf9f1FQbmP585TcYZ7zcCllsFTw9YIIUYOn
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 18:48:02.7084
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 684f34ec-d9fc-420a-b900-08df5f92f149
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000DD30B.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8917
 
-maxcpus=N limits the kernel to N online CPUs at boot, the boot CPU
-included. cpuhp_bringup_mask() counts each present CPU it visits, so
-the boot CPU is counted only when the walk reaches it. When it is not
-among the first N present CPUs, N + 1 CPUs come up.
+From: Nishad Saraf <nishad.saraf@amd.com>
 
-The SMT-aware parallel path also subtracts num_online_cpus() after the
-primary threads, which counts the boot CPU even when it is a secondary
-thread. The remaining count can then underflow, and every secondary
-thread comes up. The secondary walk can also count the boot CPU again,
-and one CPU too few comes up.
+Use dpm_clk_tbl[] on AIE4 as on AIE2:
 
-On powerpc a kexec can start the next kernel on a CPU outside the
-first N. On x86 the next kernel can boot on a secondary thread, for
-example when /sys/kernel/reboot/cpu selects one.
+          .hclk        .npuclk
+  AIE2    AIE clock    MP-NPU clock
+  AIE4    AIE clock    MP-NPU clock
 
-Count the boot CPU once, in bringup_nonboot_cpus(), and skip online
-CPUs in cpuhp_bringup_mask(). In the SMT-aware path, subtract only the
-CPUs that came up.
-
-Fixes: 18415f33e2ac ("cpu/hotplug: Allow "parallel" bringup up to CPUHP_BP_KICK_AP_STATE")
-Fixes: 06c6796e0304 ("cpu/hotplug: Fix off by one in cpuhp_bringup_mask()")
-Cc: <stable+noautosel@kernel.org> # needs patches 1 and 2 of this series
-Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
+Fixes: 0cd98e7c8fa0 ("accel/amdxdna: Add clock, DPM frequency, and resource info queries for AIE4")
+Signed-off-by: Nishad Saraf <nishad.saraf@amd.com>
+Signed-off-by: David Zhang <yidong.zhang@amd.com>
 ---
-This patch needs patches 1 and 2, see the cover letter. With it,
-Will's "cpu/hotplug: Avoid trying to bring up CPUs that are already
-online" from his arm64 parallel bringup series is no longer needed:
-https://lore.kernel.org/all/20261009100738.31288-3-will@kernel.org/
+ drivers/accel/amdxdna/aie4_message.c |  4 ++--
+ drivers/accel/amdxdna/aie4_pci.c     |  6 +++---
+ drivers/accel/amdxdna/npu3_regs.c    | 18 +++++++++---------
+ 3 files changed, 14 insertions(+), 14 deletions(-)
 
-Tested in QEMU. CPUs online after boot, before -> after:
-
-x86_64 KVM guest, 8 CPUs (4 cores of 2 threads), kexec from CPU 1
-(/sys/kernel/reboot/cpu set to 1). The next kernel boots on that
-secondary thread and sees 7 CPUs.
-
-  maxcpus=1    5 -> 1
-  maxcpus=2    6 -> 2
-  maxcpus=3    7 -> 3
-  maxcpus=5    4 -> 5
-
-pseries guest, 4 CPUs, kexec from CPU 0. The next kernel boots on
-logical CPU 3.
-
-  maxcpus=1    2 -> 1
-  maxcpus=2    3 -> 2
-
-An AI coding assistant helped with the development and testing of this
-patch, under my supervision.
-
- kernel/cpu.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index 376d297a6292..a36c28b49d07 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -1766,7 +1766,8 @@ static void __init cpuhp_bringup_mask(const struct cpumask *mask, unsigned int n
- {
- 	unsigned int cpu;
+diff --git a/drivers/accel/amdxdna/aie4_message.c b/drivers/accel/amdxdna/aie4_message.c
+index cb3135789398..1cecd8a7b6f3 100644
+--- a/drivers/accel/amdxdna/aie4_message.c
++++ b/drivers/accel/amdxdna/aie4_message.c
+@@ -213,10 +213,10 @@ int aie4_init_dpm_freq_table(struct amdxdna_dev_hdl *ndev)
  
--	for_each_cpu(cpu, mask) {
-+	/* Skip the boot CPU, the only CPU in @mask that can be online */
-+	for_each_cpu_andnot(cpu, mask, cpu_online_mask) {
- 		struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
+ 	memset(ndev->dpm_clk_tbl, 0, sizeof(ndev->dpm_clk_tbl));
+ 	for (i = 0; i < aie_levels; i++)
+-		ndev->dpm_clk_tbl[i].npuclk = resp.aieclk_table.values[i];
++		ndev->dpm_clk_tbl[i].hclk = resp.aieclk_table.values[i];
  
- 		if (cpu_up(cpu, target) && can_rollback_cpu(st)) {
-@@ -1831,6 +1832,7 @@ bool __weak arch_cpuhp_init_parallel_bringup(void)
- static bool __init cpuhp_bringup_cpus_parallel(unsigned int ncpus)
- {
- 	const struct cpumask *mask = cpu_present_mask;
-+	unsigned int online = num_online_cpus();
+ 	for (i = 0; i < npu_levels; i++)
+-		ndev->dpm_clk_tbl[i].hclk = resp.npuhclk_table.values[i];
++		ndev->dpm_clk_tbl[i].npuclk = resp.npuhclk_table.values[i];
  
- 	if (__cpuhp_parallel_bringup)
- 		__cpuhp_parallel_bringup = arch_cpuhp_init_parallel_bringup();
-@@ -1849,8 +1851,8 @@ static bool __init cpuhp_bringup_cpus_parallel(unsigned int ncpus)
- 		cpumask_and(&tmp_mask, mask, pmask);
- 		cpuhp_bringup_mask(&tmp_mask, ncpus, CPUHP_BP_KICK_AP);
- 		cpuhp_bringup_mask(&tmp_mask, ncpus, CPUHP_ONLINE);
--		/* Account for the online CPUs */
--		ncpus -= num_online_cpus();
-+		/* Account for the CPUs that came up */
-+		ncpus -= num_online_cpus() - online;
- 		if (!ncpus)
- 			return true;
- 		/* Create the mask for secondary CPUs */
-@@ -1869,8 +1871,10 @@ static inline bool cpuhp_bringup_cpus_parallel(unsigned int ncpus) { return fals
+ 	ndev->max_aieclk_level = aie_levels - 1;
+ 	ndev->max_npuhclk_level = npu_levels - 1;
+diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
+index 3222cc8b9255..ddf21a68af64 100644
+--- a/drivers/accel/amdxdna/aie4_pci.c
++++ b/drivers/accel/amdxdna/aie4_pci.c
+@@ -889,9 +889,9 @@ static int aie4_query_clock_metadata(struct amdxdna_client *client,
  
- void __init bringup_nonboot_cpus(unsigned int max_cpus)
- {
--	if (!max_cpus)
-+	/* The boot CPU is the only online CPU and counts against max_cpus */
-+	if (max_cpus <= 1)
- 		return;
-+	max_cpus--;
+ 	aie_update_counters(ndev);
+ 	snprintf(clock->mp_npu_clock.name, sizeof(clock->mp_npu_clock.name),
+-		 "MP-NPU Clock");
++		 "NPU H Clock");
+ 	clock->mp_npu_clock.freq_mhz = ndev->aie.npuclk_freq;
+-	snprintf(clock->h_clock.name, sizeof(clock->h_clock.name), "H Clock");
++	snprintf(clock->h_clock.name, sizeof(clock->h_clock.name), "AIE Clock");
+ 	clock->h_clock.freq_mhz = ndev->aie.hclk_freq;
  
- 	/* Try parallel bringup optimization if enabled */
- 	if (cpuhp_bringup_cpus_parallel(max_cpus))
+ 	buf_sz = min_t(u32, args->buffer_size, sizeof(*clock));
+@@ -914,7 +914,7 @@ static int aie4_query_resource_info(struct amdxdna_client *client,
+ 	ndev = xdna->dev_handle;
+ 
+ 	aie_update_counters(ndev);
+-	res_info.npu_clk_max = ndev->dpm_clk_tbl[ndev->max_npuhclk_level].hclk;
++	res_info.npu_clk_max = ndev->dpm_clk_tbl[ndev->max_aieclk_level].hclk;
+ 	res_info.npu_tops_max = ndev->aie.max_tops;
+ 	res_info.npu_tops_curr = ndev->aie.curr_tops;
+ 	/* Context accounting is populated in later patches in the series. */
+diff --git a/drivers/accel/amdxdna/npu3_regs.c b/drivers/accel/amdxdna/npu3_regs.c
+index 4d38aeaea6d0..0cae94b25db8 100644
+--- a/drivers/accel/amdxdna/npu3_regs.c
++++ b/drivers/accel/amdxdna/npu3_regs.c
+@@ -51,9 +51,9 @@ static const struct amdxdna_fw_feature_tbl npu3_cert_feature_table[] = {
+ 
+ static const struct dpm_clk_freq npu3_dpm_clk_table[] = {
+ 	{  400,  400 },
+-	{  960,  576 },
+-	{ 1108,  576 },
+-	{ 1200,  847 },
++	{  576,  960 },
++	{  576, 1108 },
++	{  847, 1200 },
+ 	{ 1200, 1200 },
+ 	{ 1200, 1200 },
+ 	{ 1200, 1200 },
+@@ -75,9 +75,9 @@ static int npu3_set_dpm(struct aie_device *aie, u32 dpm_level)
+ 	aie_lvl = min(dpm_level, ndev->max_aieclk_level);
+ 	npu_lvl = min(dpm_level, ndev->max_npuhclk_level);
+ 
+-	aie->npuclk_freq = ndev->dpm_clk_tbl[aie_lvl].npuclk;
+-	aie->hclk_freq = ndev->dpm_clk_tbl[npu_lvl].hclk;
+-	aie->max_tops = NPU3_DPM_TOPS(ndev, ndev->dpm_clk_tbl[ndev->max_npuhclk_level].hclk);
++	aie->npuclk_freq = ndev->dpm_clk_tbl[npu_lvl].npuclk;
++	aie->hclk_freq = ndev->dpm_clk_tbl[aie_lvl].hclk;
++	aie->max_tops = NPU3_DPM_TOPS(ndev, ndev->dpm_clk_tbl[ndev->max_aieclk_level].hclk);
+ 	aie->curr_tops = NPU3_DPM_TOPS(ndev, aie->hclk_freq);
+ 
+ 	XDNA_DBG(aie->xdna, "MP-NPU clock %d, H clock %d\n",
+@@ -107,10 +107,10 @@ static int npu3_update_counters(struct aie_device *aie)
+ 		return -EINVAL;
+ 	}
+ 
+-	aie->npuclk_freq = ndev->dpm_clk_tbl[aieclk_level].npuclk;
+-	aie->hclk_freq = ndev->dpm_clk_tbl[npuhclk_level].hclk;
++	aie->npuclk_freq = ndev->dpm_clk_tbl[npuhclk_level].npuclk;
++	aie->hclk_freq = ndev->dpm_clk_tbl[aieclk_level].hclk;
+ 	aie->max_tops = NPU3_DPM_TOPS(ndev,
+-				      ndev->dpm_clk_tbl[ndev->max_npuhclk_level].hclk);
++				      ndev->dpm_clk_tbl[ndev->max_aieclk_level].hclk);
+ 	aie->curr_tops = NPU3_DPM_TOPS(ndev, aie->hclk_freq);
+ 
+ 	return 0;
+
+base-commit: 1223ebe9604b2eca5d8f56c15a239b03ae332a83
 -- 
-2.50.1
+2.53.0
 
