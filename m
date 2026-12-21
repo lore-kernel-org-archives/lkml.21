@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884977;
-	b=qDRvjayvS5xNlsVGNCio/L0aYFtZz+pPOye0L1xKMVLZnHFieLaU2uZ0NNE2PwkqGQ7Z
-	 jd4oBxehpq9/90RYfKxNdhQc2JNN63Vo/Z5GGUbQax1IvTtvAHxJjKPtNux2sLBP16esD
-	 ujZzWiNexriq4hC5T2Y4Ml9yTVpmSIAWdSr6wFPU4aku6Q8l6/FXAiZaud2lyby8exfRu
-	 Wr4d8l7Du3CGVrfbnXRH9dFizANDFSI75/GkomjzW7euFuMoPogD7Cq8UuKVa0kjSOib5
-	 kyNiIwR8eQ5qi+YjXFZUofPGhNuo7GpOa68B5KGEwhyhbUKRkWcZcCFqe/33Cd1RYUg==
+	t=1797885091;
+	b=xdQAvfnrFquOJvg2Bw/z5Dp24fTgvNoltDtl3NWaRV6+eg+O19uQFW7OkCGYKdOQ6WH7
+	 ZW/zt1D/8r3a7ydtyT3tInZHFwULrBSube8tsiMfgN2pw6125gxvvL6B/qr6Lkft2pMAW
+	 GQI7j/XUOK5aq3vvI8Gc5zVivdS/e0FIxqCVBGUbCxUMY9AVflhNb5ox3lzAIzlYOPMxc
+	 aEcFYMs8GUM5YBAKL18l709dRm++YxYjpl9yE8EXXin/OvhElOc75UpVozdlLFd4yB573
+	 0orzo/1Tbrg8FSiYvAsUYS6xiEtCpzb+M6BmJV40skHa9rDV4KFFBa13u6e2jN1F5RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884977;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:Organization;
-	bh=smX5VQFMc96ZCQDML9lqtdGUMAqOvS3QE4Rs77aGmx4=;
-	b=AcqR8RXdhUXV49UVefIOnQ4PEmtHgxyenXwOY2Du85igdFiGmhlSfiRIRXR41BI4PhXx
-	 cHyCuxDRpmhzc7P/6M9M22vhxGvqc0c/NJ98Pyj/Q7KItgdc8rWhd0OE9QLFcZr/MJ+Qm
-	 mJ7fFPXPQBd0kUgPOMfEHNr1iNh22HccWdiXWjMHsxuCAVYcyZoV87uwR0p3igg57LdPG
-	 6/wVIwF3eHO19IAKMGIYQOIr1FAMTzq7S9bzNDxk/VtwSNWbTC82sitlT59OE8Ag01GWg
-	 DzY9/KdovQmtYX3+iqw+mlbYhq8H4V3TG7orUQ+e+nyPfkQTYBcNBpVCsE0OR5lUeDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885091;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6IR5XrP3106lgS6r0cjGCTpdFLybprR9vHJo3AYdViQ=;
+	b=uDO+dy40OEQGkFJR04m82TIIbBWgIgU8AxYQ5cHsTKlBBR40DRBVI5uNT6VBrFE65tEj
+	 koigGj1hIKSBK7EWoEtr5mTfl6L1exr9qeM91z3jAs3g3HAcUuoc1O2yJAaoS2EUQGy4B
+	 lTscM1nsm77wGYAeWWb5wXJKMy9l3d5xtwQKabEJn16Ce3uaYdpJlUXg/6Z1JwJc+u4TT
+	 D3O7aP4JQB5NowcLvjhYH1vRDBwMqJ0m86kCLM64N7xKsbqhJ/oXlx27eDBwGEQpMWg78
+	 Gd5sUt9DHQTNzz25DM7zyJU1ii+bUfgLD+6aFcjVlHpFgbpkNNw9V0uIDZTZbezVIEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2dcQyEu;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGsJyDCL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01182606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01182606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D12606A31A;
+	Mon, 21 Dec 2026 20:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2dcQyEu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797884977; x=1829420977;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=smX5VQFMc96ZCQDML9lqtdGUMAqOvS3QE4Rs77aGmx4=;
-  b=U2dcQyEu9gLTpeSEDALRdAactT/gmph2s/pugADlpT2WZPRfZvfjB8RX
-   lENnBdOtojDwGy5H1Jo6wVbbROeX9SVVGY65nWUbMMWOPSO7hi6W3RZcX
-   wyt1bz1ww65LekSTB1oM3VWsyo4JmLai02mrosybRaNGn1IOpmpwejF7t
-   K9IolB9oo0uYMd0X04ot30IQOz5wHICVm+i4+51ro3Kf6H5R/FZoeOr3R
-   t39+1Ck9PapRIXjaqoQpSl62oenDPdx/8+9z2AJI0tqwZnj35zIixLrTY
-   dvdsaghaX0/O/55E3ZmsRhO9JYawLC+fQKZIzyaUf5zpvvGFXub1DFhnY
-   g==;
-X-CSE-ConnectionGUID: /GvakBTaSVCvJwTMx54OEw==
-X-CSE-MsgGUID: eTOnY+g0SDOedAEExPLbFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6868879"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6868879"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:29:37 -0800
-X-CSE-ConnectionGUID: Q1GcnarYRYyTtnPX8yumCw==
-X-CSE-MsgGUID: sMQkZZZ/RmO1GWDNnHe9dQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18763285"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 21 Dec 2026 12:29:35 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id 3EB5399; Mon, 21 Dec 2026 21:29:34 +0100 (CET)
-Date: Mon, 21 Dec 2026 21:29:34 +0100
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>
-Subject: [GIT PULL] auxdisplay for 7.5-1
-Message-ID: <aymMLmqYybCGLJJ6@black.igk.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGsJyDCL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F211F000D9;
+	Mon, 21 Dec 2026 20:31:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797885091;
+	bh=6IR5XrP3106lgS6r0cjGCTpdFLybprR9vHJo3AYdViQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=NGsJyDCLhwe/r+4Bg/JqRsgaMNXFin7yVCt7f4bZoGhpTShozm1L3ubQGJYuyZ64h
+	 uFQKHfc21aZhmyGENfesGreGcYH3u1IBNKmCBn3MChYTVcQvgD13lSoIQ1Am57+oaI
+	 E4b705sYOQT7q6iCehbmGHbolT8BGY8sV4fUotkGG26SpAxvU3rUb6UQ34nXCKuXrv
+	 HPYsKxDnOp4/q/XyZOdOIVYJAW75wyw7tEaXDJ8i7lU4k6cvmh/gT0dutm/GNPNZ15
+	 uPFaQKtC9LRVyepxgRrg9kH9QvuTTYKskZCCWXGZ2kBS5A+HYIDClZ+/cpP3T+5qsa
+	 fulZBmroIc/6Q==
+Date: Mon, 21 Dec 2026 10:31:30 -1000
+Message-ID: <aba311e60ad8c1b9c464732a28b40219@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Hari Kulendran <me@hari.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, JP Kobryn <jp.kobryn@linux.dev>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] cgroup/rstat: unlink from the updated list in O(1)
+In-Reply-To: <20261219201615.4031644-1-me@hari.dev>
+References: <20261219201615.4031644-1-me@hari.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,70 +57,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7, 02160 Espoo
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
+Hello, Hari.
 
-Here is a small set of different fixes against auxdisplay drivers. They were
-staying in Linux Next for a few weeks without any regression reports. Please,
-pull this for v7.5-rc1.
+On Sat, Dec 19, 2026 at 08:16:15PM +0000, Hari Kulendran wrote:
+> @@ -418,6 +418,13 @@ struct css_rstat_cpu {
+>  	 */
+>  	struct cgroup_subsys_state *updated_children;
+>  	struct cgroup_subsys_state *updated_next;	/* NULL if not on the list */
+> +	/*
+> +	 * Address of the pointer which points to this css on the list: the
+> +	 * parent's ->updated_children or the previous sibling's
+> +	 * ->updated_next. Only valid while ->updated_next is not NULL and
+> +	 * the css has a parent. Allows unlinking without walking the list.
+> +	 */
+> +	struct cgroup_subsys_state **updated_pprev;
 
-Thanks,
+This is too heavy for a back link. Maybe a short trailing comment like the
+one on ->updated_next?
 
-With Best Regards,
-Andy Shevchenko
+> +		if (next != parent)
+> +			css_rstat_cpu(next, cpu)->updated_pprev =
+> +				&rstatc->updated_next;
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Can you put this on one line? The line break is unnecessary.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> +			/*
+> +			 * The whole sibling list is consumed, so there is
+> +			 * no need to fix up ->updated_pprev of the others.
+> +			 */
+>  			child = crstatc->updated_next;
+>  			crstatc->updated_next = NULL;
 
-are available in the Git repository at:
+Instead of the comment, how about clearing ->updated_pprev wherever
+->updated_next is cleared? It doesn't cost anything.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/andy/linux-auxdisplay.git tags/auxdisplay-v7.5-1
+> +		/* Should never happen, but don't write through a bad link */
+> +		if (WARN_ON_ONCE(!pprev || *pprev != root))
+> +			pprev = css_rstat_find_pprev(root, parent, cpu);
 
-for you to fetch changes up to cd84806c3193692826788143f932e35c4c181ba2:
+I don't think the fallback is necessary. Can you drop it along with
+css_rstat_find_pprev()?
 
-  Merge patch series "auxdisplay: Set missing .owner = THIS_MODULE in miscdevice fops" (2026-12-07 23:44:36 +0100)
+Thanks.
 
-----------------------------------------------------------------
-auxdisplay for v7.5-1
-
-* Fix ownership to avoid races with module removal in charlcd and panel
-* Fix error path in init of cfag12864bfb to prevent leak and HW state
-* Fix race during initial work setup in linedisp when preparing a message
-* Use designated initializers for arrays of ID tables in the drivers
-
-----------------------------------------------------------------
-Andy Shevchenko (1):
-      Merge patch series "auxdisplay: Set missing .owner = THIS_MODULE in miscdevice fops"
-
-Haoxiang Li (1):
-      auxdisplay: cfag12864bfb: Fix init cleanup and simplify error paths
-
-Ian Rogers (2):
-      auxdisplay: panel: Set .owner = THIS_MODULE in keypad_fops
-      auxdisplay: charlcd: Set .owner = THIS_MODULE in charlcd_fops
-
-Uwe Kleine-König (1):
-      auxdisplay: Use designated initializers for arrays of i2c_device_data
-
-Yibo Tan (1):
-      auxdisplay: linedisp: prepare message before registration
-
- drivers/auxdisplay/cfag12864bfb.c | 34 +++++++++++----------
- drivers/auxdisplay/charlcd.c      |  1 +
- drivers/auxdisplay/ht16k33.c      |  6 ++--
- drivers/auxdisplay/lcd2s.c        |  2 +-
- drivers/auxdisplay/line-display.c | 64 ++++++++++++++++++++++++++-------------
- drivers/auxdisplay/max6959.c      |  2 +-
- drivers/auxdisplay/panel.c        |  1 +
- 7 files changed, 68 insertions(+), 42 deletions(-)
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+--
+tejun
