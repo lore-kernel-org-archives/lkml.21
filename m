@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797850231;
-	b=MkuL/hdCnPPJ7QS3fZ+5/9pIr6Db3dNvmFexNFmX5bP+NTtRvwb2KVN5y0+pP6PW4Jqh
-	 6eVqCv+eltnxqKwxlL6bJoeipFnk/hA9ovBB7/0icZ5mItX25fNRvPx//sQy/W1oP+kWb
-	 6FGeMTZhR/Kg09Y0vXHli9aGNZzCqckdP4+9TbQ5M068Mg0f8oZLiYpxJYI4f+N7q2qjj
-	 KJeP2GKxCsI+43JMmVwdD4bgnqwybIqXO+LIrGwcCGYCjj5VsyWOOp9sUl567xQM3c3ZE
-	 KAeO7007uy/05I5x5nIRKK5mw57CYet0qyBxLps/BtY5oNQPQ4jtMFqsPqMbpzg/KZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850231;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=V3tmLLAXGEpwkRiE9sE2G9GcQxjScGiVKePhvg1RVyc=;
-	b=h0aDJJSeweVeDhqj7YvEgB8o7zNn4Bi39L5Atx7NZmSsB1mMKF8vr+Mwk1sEIKH8e3z5
-	 wHlab/vqEViHsNC6ty9nLs2TQUppS8GFAvnElF4oYUjxAOVbNqTdfcLsnoPvOG7V7UNlN
-	 SuOrkLC7w7VcGITPDZFePnUphhx0BhQ66tWfg4UUOxsnh2oKD+LYB0iCtZTTKhqhEPxFV
-	 qujwQiEPUYd58wn1ncRkccRjwI65DoYFulUu3O8mrQtca5WUnNuiv/Y2UKPbq07k/A5L8
-	 JaNKYxSWvy/Ccepg6pPSWWMtWat0MzYZseVLwe6Es0GWYOr0HKxj2RC9V2TVQV3iEuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qnPFo+PC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.38
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010038.outbound.protection.outlook.com [52.101.85.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797850242;
+	b=xuY7oPCSN/83GBJl7FmSc5+yq0Glt6e9BVQfktBlPFiMi7rNQhW0hXkPqNGDKUhqxHVB
+	 cAxBlj8kVoKexskhLN1Z0R+QZSovnXYNFtHnOSFLfab2tTNbeh/fYYn2lenrGtoVEVbl7
+	 PfPu1HbAuUGnJLTH5KBwrlhXxOsjw0Z88N3gNJE59RgaiNS85AEOT0qdvs458+qbeM2i9
+	 QUgUpCraFocQ8UbcfKh9Ae8bzJBsWkPEj4KpHZaxa9M0/eQF2MH3xrUl/puvjHyPEPVkL
+	 colseyVjHsYOXUK2ZBxHW2x0kl4EjLVPB9rHjw5SE6QyLp0Nr/0kwqb0OcVSNKdXKzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=QrmCCkSuPIXpCXDIWMQ5d6kIYrTcaIsqlR2xaErlynA=;
+	b=4x7YQf9ipv9rCgSkngV+eXoV9Z0WGF0JfKuZajp3SoPv7wZL/SMjTc2i4lxK729+68+D
+	 2TQapsXD/FJQy409tMld4JhfT72suzA1YrH0DXkNOxP/TFN/DOJWrFgc05ZeOQwRYKyQ6
+	 1oLY+ieVeMvfoHej5I79EWWI4bdji8PJS+eu8a6cMPDtk91eIIKKN1TLtWdGAusXUQyaI
+	 22WsRTPbfsjGO9/M25TZi209wC3w7LzyFyLLCFKigWgHKM4jKL0SsYDTKQCVGCVVrkgMM
+	 mAsdXpYJ3gRdOKJmub5TWf2dzxSaSKje2AXxbJqSuVIidNEIk3AMfJF23jyT2zcxRGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=rn09vcOa;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA50D606A31A;
-	Mon, 21 Dec 2026 10:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA50D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6155F606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:50:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6155F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qnPFo+PC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B/vSigVZ3jVAjdRc4vH1qCmU+f43QybNbDgdXdbfzn0++U8bVroOruUNh/rKS9x1QjALILA2XQr1morZsc0S7TsRR0xaQX2c2gvweEzVz+nNMlk6sgQSk0098HYmd4kQuPyQqTWa0OZhKKXbVPa3Dr0+LHtpR9jwE13LLKvXCUAEsVY5apLnUet2rAlBHCeoPGLbafmCUOmiX0cEjalMWxKNkpp6BnoPG3gpgvOgjhoNu5BqKKv7jlPz/o2d9nvEZOFXLH+ojvsdXJIn0oxLK92z0WhjFnojSZvjnHQtzsTcsuSa2tEEQN2FdOSE4dl5FV+J7iN1O9I7pdLucxfx3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V3tmLLAXGEpwkRiE9sE2G9GcQxjScGiVKePhvg1RVyc=;
- b=jNum0mVYX/uT2OFyLeQ0YW/KAFNxmx/1Yg4C/HCJyGGxG4LJwQnsuoq2U3PTMATFSF4C7BFFDwpWcWuPs6m04nR0GO9+2frodypWXtNjTjpk+v1pXXq0ftYSAJHG5R/cJDU2DjI2DhNVSuKUSVl4biJZCt7cZ6/owCqHdTpe7mTGGSG8dnjWcVbmrs7VwwvKKgo+pKlmZUVd4DwtsrKb1xxd9rW/2a0RrGYi4ofI6YyKKSOhqD5RtW7qAKy39I5ltnmv0sA4+MCdOZFRcMYEJ9ML07DnV4Q76cSeyMX2aToMQ4hXIZZu/KJ4xI3SkvSvEukV90bHlnSL7/vW9ZwG6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=V3tmLLAXGEpwkRiE9sE2G9GcQxjScGiVKePhvg1RVyc=;
- b=qnPFo+PC7XPk655pcTskCiajGG2QdNZeB3zk+0jt8XGDc4NjPjMR8xxP9JIuvqpL6nmMTz3Ems4KI/O6KmsFbNjhg3eMItFu8ThDpHlU1CbHLqNxU0qBSTpcW2YTSAmro3dztnII2GabO2/KI15R3RIIN3ODW8QEq3Mn5SIUb9w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV0PR12MB259608.namprd12.prod.outlook.com
- (2603:10b6:408:3ef::11) by CY8PR12MB8266.namprd12.prod.outlook.com
- (2603:10b6:930:79::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 10:50:28 +0000
-Received: from LV0PR12MB259608.namprd12.prod.outlook.com
- ([fe80::d791:2bb7:b2ca:7b9f]) by LV0PR12MB259608.namprd12.prod.outlook.com
- ([fe80::d791:2bb7:b2ca:7b9f%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 10:50:27 +0000
-Message-ID: <88290115-02ef-4c13-891f-3e096d19e038@amd.com>
-Date: Mon, 21 Dec 2026 16:20:18 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/4] dt-bindings: hwmon: add DIMM thermal sensor
- properties
-To: Rob Herring <robh@kernel.org>, Akshay Gupta <Akshay.Gupta@amd.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux@roeck-us.net,
- krzk+dt@kernel.org, conor+dt@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, arnd@arndb.de,
- gregkh@linuxfoundation.org, naveenkrishna.chatradhi@amd.com,
- Anand.Umarji@amd.com
-References: <20261116120228.865196-1-Akshay.Gupta@amd.com>
- <20261116120228.865196-3-Akshay.Gupta@amd.com>
- <20261201024149.GA3978064-robh@kernel.org>
-Content-Language: en-US
-From: "L k, Prathima" <prathima.Lk@amd.com>
-In-Reply-To: <20261201024149.GA3978064-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0093.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d4::19) To LV0PR12MB259608.namprd12.prod.outlook.com
- (2603:10b6:408:3ef::11)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=rn09vcOa
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so1167752a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:50:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797850241; x=1798455041; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QrmCCkSuPIXpCXDIWMQ5d6kIYrTcaIsqlR2xaErlynA=;
+        b=rn09vcOa5ICqy8anRDEMArpJZh752aEXUHGI51noTpVCOIPCPqC2LP+draP+xQ16h2
+         oGXy5DvGzNiw03d7nRz8pQ3GrwNdHMNQEAt8ykkk0BbHH85c7jEGM3UdJCyu3JgipUWT
+         nWGBkExmLmNYPjp1ZJPNVbBT5gYh9lNjdU6uT7ev9Xp80i24QBKkJ4nNcZFbUYE9MQLZ
+         oD6lFhoRGZA7zSEIpv+GsnReHXFHVSppUFlL52dnuUCXOgD28yHQW5UZBYhiEuPFH9FC
+         YodVqHP6aCx1kH0LGTOtNgr5Ffe9bcR6m+fCHVsOcMCU/Bo52nHpHe1uJ7tld5rnY0c8
+         5shw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797850241; x=1798455041;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QrmCCkSuPIXpCXDIWMQ5d6kIYrTcaIsqlR2xaErlynA=;
+        b=NUouMZHqfWhWjiJ/AbisWDePX+47NeCFLXqpQuxgpYrqusauBH8JxpQKRtwUj35BXO
+         lXy1NxJuur57vbLQRYUzFQzvCgzhIPQeMDohBrlyI/h117Pi64jtvQHa//VAT0hBaKNb
+         ea2FXOYS4J9muHt/M8Up3WZOwZnGjer0uPX4R/vbOqQT5wfMuh9vsKn9cUWZt18c3Ymw
+         ZrQ30wdSTTn+sAzlsx2ABT4AcX5Own/d0oKw0+PFT5q3AGqMcE5iff1zbRN1INocA6Ko
+         A6zQzep/dPZ/uwpoAU0yC6yK0OfterPcXfq83mV/QuQFZF/zv3taOj1gRecW1n3pPyQy
+         YudA==
+X-Forwarded-Encrypted: i=1; AL+hErFYeLXBgPdL90cjWIYj5HbLGpvql+WxFRowoEiik7L1+lShQ/cUG5tK0clK8B9kzJRALT+lnnrBOHonArI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP/cSx6SJ/jwcYwfcavEzgeWq0W21q7Cphroid74MkPcV5nSMR
+	0yhyCfqSrKxekDp9cCrQa9NUNrYwrB0FLyAKcgEdhQJpo0Ge74t7INpwFJeFfewwGPE=
+X-Gm-Gg: AZFdTZdi9CunedTcJim9QQkiwYHZ1goIRrXrabTbKttzh9wLf2askp4PvzDA5BcC+gx
+	8qEF37bEgjBN76akVqZtSBmisJ8TkyCh9DbhF5/T0jnr1sxGGvI7ANQS8HYnsZ4FafFQ3uHRwkr
+	S05YMsa12+ENtWFdnGrUDv0oe7/NyXk5lw7cq2xdwxT5hroECaU6FI66H7kSrd/d8PUxy69JG/6
+	Z6+TirtfeFQZWYR0TqO8tHJl+3rnSql/m1kEH2mptvv2qp1ceWp4nJOn7JBs3kWbBNab8heMshn
+	peSzIrSuNjcu4tcSmWE/pRsj32WOQBDk8imqdmlDfqA0JFR9eF3EjnvYrIEg82TFrD8ciULfJa9
+	T7kByVc85oIln7lLDdQknGL3oClWzkxAtfpUv0dysYAFeob3tUh3BTLD6sQXq172BYEfaumiqhb
+	SkDaz+M9G94exYr8DDWxVkhjQQzSlzMgjDh838XjqL4LR++q6/7KkXfYQNfyupypMeWpCZhpG6+
+	l13BzmBm3oGCwGZvJQfNQv5g+KXE0tmfCW5flLdrH5giRzUAyTJ+bw4CJhxiSLFSl5qg+KiKzmz
+	Ami89l600Yauk6s+PB2MFbtytxUHEuPmEEUJhbBBJCh9/nUVSyiznTHO0JVj+98UTL29c15Ba64
+	iQNl9WfroajbL3cxfWKgT98ozPxyfAeQ=
+X-Received: by 2002:a05:6402:280d:b0:6bb:bf76:37a0 with SMTP id 4fb4d7f45d1cf-6ce64e62053mr3505333a12.32.1797850240686;
+        Mon, 21 Dec 2026 02:50:40 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm866941a12.25.2026.12.21.02.50.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 02:50:40 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Mon, 21 Dec 2026 14:50:25 +0400
+Subject: [PATCH 2/3] drm/tests: edid: Add an EDID with 600MHz TMDS but no
+ SCDC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,218 +94,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV0PR12MB259608:EE_|CY8PR12MB8266:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5672e191-9acc-4c50-a8cf-08df5f503999
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|10067099003|261009223027099003|18002099003|22082099003|3023799007|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|11063799006|4143699003|56012099006|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	jzfHzyKrY/G2xuvGxXUyQIYdAxp3JcUCN6j+AOTYRoWhQ+s00iNZt5t/rEezVn93UMP/3OkGnVwBGPebG/mub7rVRWyVNRo15GPsfYTkYQZNtjgE5LoB5HOcjWcvTGCvroSLTd5kJg2HNukIaRb6xfFyDN9pkvgs6AkON2MmnXQnYVDyFyxSEPpeOVCvNAcVvFnKYbV3E6ZXUz3zHsDlL5ETcamr8OFK2Lo62w0s9abPcicoiIJP73emGvfcHOlKFJRbtbZJ1EbUvUytm2xcK0HnPuYgHEv8Vf363pcTM0iEK6Gf4xj93x66DzpycZ9j73E6GoK5FB7B2Q3VMxYZpz2yQGYGQNBeBW3AKL3I+y3y0DIC7HgfmDq87qMvHksBU1WSPVFubQnm24o0kZLhpEEzDeM0iGWDCG3efDNAOvXaS45m/ta81008t/1ShJUopQKaNOsGxldXs+pzd/SxQMXjhADLB64bB6+7YtQdS4Tq600Hs/QgxlXHd/G/cY5r5GwESku1Rnn57haViJSNk9Us/2RBcwzd6HfU961GGaqkneekRI39YKGIEtpAjiqGhMjt6FSb3QWC8SAXwCafTf1Hjw1S+ifAf9j2yFnFjKk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV0PR12MB259608.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10067099003)(261009223027099003)(18002099003)(22082099003)(3023799007)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(11063799006)(4143699003)(56012099006)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MFRjVjhxMXhnVzZRV2x3dm1qRHUwdnpnTlVyVi9XSXRiLzJjd3BqYzBQaS8x?=
- =?utf-8?B?OXdNSkVJbzdxeVBRWTNKVU5vVmlYRklhOWh5ZkxMR0lEdEIyblJRZXJTWGN3?=
- =?utf-8?B?Y3ZtQ2pFRnZJZHFsOUYzb1NUYVBGd1VsZ3FGdXdDcm5PYWhWZkJ1ZXBjNDM5?=
- =?utf-8?B?Sk9OOTBxb1kzMmxDa3ZRRmpKWGszamc5dy9CWE1EbXFpWlRpZldjdjZ4R0ds?=
- =?utf-8?B?SGs2UHFjY3VOSkhhR2JnVGNpb2xMNm9aRUFKSzRzU1d1Zm5YVFRvWXd5MGJ5?=
- =?utf-8?B?UkRDMldWUUY4UGNpQjJQcksxYW9zUWlLS1RlSTdRaE1IMGt6NThsSDhVZlhy?=
- =?utf-8?B?MXk4dkpQM1poM1JQWWFEVDRQQVJIbXZvZzVSZ1hhRmpsOEJUbGJGYi9lUmR4?=
- =?utf-8?B?eERwWGovUmdVVnQ2ekNrd0laRWJlQ1VLZkxzWXhOUzlTdkpHMFR0cEZlZ3Uv?=
- =?utf-8?B?dW1SSWxwcWVZdUxPVVdENmgxZXhPdHlqZ1pCaFRPenA5K0FLVHVEWmlQSEEy?=
- =?utf-8?B?dmJremd3TkxNdHY3eVVFemhBNzlhVU1zODJBR3ZYbHZySmRvam9oUHFyWHlG?=
- =?utf-8?B?V0YrakU3U2MveXZmbVJlNW1uZ3M2eEQyZUd0Zm1Ea3FJdEU0VnYrSHNZd1dt?=
- =?utf-8?B?VTNSWklUbEF6NldjSzNMTEI3anJEZUVUN0VOMUIzdzByUncyYWdlbmRMWUtE?=
- =?utf-8?B?OVRvMXc2elpLV3FNQW14Tk84Nll3Kzhxd0JCZjAybkt0NTZ5ZW9IWlVDMWxj?=
- =?utf-8?B?d29XZHdYSzdpWHd3RjBMa21QTU9haTdwWGF6QTRpM2ozVVZMOTFrRWtpVXhS?=
- =?utf-8?B?dFZ2bk9yR0NKa0xZVGdlb2tjZFpOb3BHOVFYNERmbHhYTzFTWTMwQzNWRlZr?=
- =?utf-8?B?RTNodmY0R0tIcWZkY3B3QlFVTCsyQmRXMjBmRURKTG5jWFIveFdtUXVZQXFL?=
- =?utf-8?B?RUNQUlAvRmlXZUNKUEY2dmo4aFgvbyszTkNvKzRRS3VlbVlFc3hUM1lGdTQ3?=
- =?utf-8?B?VTZwSHJ1OWtESkE0MmtWWlNyZE5SQUJXRThVbDhOOGlERzd6b2tJZ29kOXdh?=
- =?utf-8?B?b3FBVzR6ckwxbk10UzFpTnBvM0UrYjNHQmVMRjlLRnd1RFVPYWVtVnNHbkE5?=
- =?utf-8?B?Y2F0UFR3OVVnbENKcTZhMnRXZDRXbDM0S3p3eEZxMFNTcWNpL1drYzJvYVEw?=
- =?utf-8?B?OUJZcFZJTVVtL0lmWk01VlVickQ3OFpaZEppU2ZsaHBhMDFnTkxzbGV2YjdE?=
- =?utf-8?B?M2o1VlB1anNpS2VyaVZWeXNLMys3dnlpMWtwZXdBVW1IYTZmekxBNkRMak1M?=
- =?utf-8?B?cUQ2cjBHRVlzL25nS0EvU25hU3E4Qks3YWtQa2lyUDdRWEVDVFoydGEybnMy?=
- =?utf-8?B?MlB4MEZEam1GdlMvMG1yTjFpOXhlVjBYSHpUTEJ0VjVTbjRVNVd2RUdHQVpt?=
- =?utf-8?B?eXBwWVQrajFVc3pIYlB0Y2tpa1lPY29jcHBxc0pLQlRncHJIQjhORE5qUnNa?=
- =?utf-8?B?ZXJuY0QyeHhpK3pwWUdmNDNEL09SRXFYMlR1K09xRGdHWU5UdHRrbGY2OHpm?=
- =?utf-8?B?WkJCcldiUEVGd0hKRllMMklaTHR6QWxaUTZGMXRpdkVxcjg5SmpJQW1qRXIr?=
- =?utf-8?B?US9NalpKOFVhdkM0S1ZsZ054UHhnTFZGaGRpbXhQTElkTittRzYrVWJ3bUxF?=
- =?utf-8?B?NWJIUm5jbElVbThRRFk2alc3aDhjWWh4UkhEbFR1b1FIUXpOVkRrcktPeVRQ?=
- =?utf-8?B?YnczQytKOU5HWngvcFV5TWFPT3drb0RvQ1FVTVN5L0FyakpuVEJWTTR3RWVS?=
- =?utf-8?B?ZGtjMExTWkxhUTg2QitNcnkwNFh3cnhwWkhvekR0bjYzMm1tVEZwWXp4Zmhk?=
- =?utf-8?B?ZzhxdE1vMDBOM05kYVRwbDVhVVdlNnFCbWV3WTFTckR5WXh3NkJqQ2hiV2pG?=
- =?utf-8?B?MHdtQ25jWUQ1TUdXVTU5dGF5U0JvbmU0TlppSDBNOWxQZisrekFlQkpETlB1?=
- =?utf-8?B?QW41THp5UUlvelZtQzByMlRrSkFVK1JybWtEd3YyNFE3eVp6MEoxY0c4TE1N?=
- =?utf-8?B?eGZhRGNQSXRQWTVuTGJWUFZiRTdkR041VUZhZzFxOGpQanFnTGM2cGpZRVhL?=
- =?utf-8?B?Uk4yQUptei8yU2UreHBjUlB3SXhDQVdUdXVBMkNWK2U4MjZaeXNlK3RFZDN4?=
- =?utf-8?B?a0g4SzQ3TmxPeEZyQzRSWGozWWt6UFN0Z3Qzd2VoSFoxNHh2VVMvUUJKZk9U?=
- =?utf-8?B?WkFSOXlzNXZJYldseUVPTUFBbzlHZGhBaVozMUxoaXllOVFDb1BoZGxiV2hE?=
- =?utf-8?Q?oSKa6OumQm7iiJ4+10?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5672e191-9acc-4c50-a8cf-08df5f503999
-X-MS-Exchange-CrossTenant-AuthSource: LV0PR12MB259608.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 10:50:27.9218
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: I67OJpPUMkott/quEx4PUFR4q4gojlBuwBvf+vRndY6jZEHCe4b6CbhVT44dzeig
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8266
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-hdmi-scdc-max-rate-v1-2-d0c2a13cb690@flipper.net>
+References: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
+In-Reply-To: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7619; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=j8/PdCO3iju7Lout2e07unzJm1v86RUDvXNa7jpq8ZE=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrstRubV59Xe3Cl6INHUmlTVo9W5gNTvFyWORkf6xe7
+ W/q/Sa0YyILgxgXg6WYIsvcb0tspxrxzdrl4fEVZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ NNIx1jFi4OIUgKmWYWdkmLRiu6hBgnRxaJML06dZ3gF1+nILDF1//Ok4c+XAOcVFLYwMd5zk4y5
+ F9yx+8oTN9E5K8+q8l0rrrrs4JHI/5KrhncXGBgA=
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
+Some sinks advertise a Max_TMDS_Character_Rate above 340MHz in their
+HDMI Forum VSDB while leaving SCDC_Present clear, so a source may not
+set up the scrambling such rates require. Add an EDID with the VSDBs and
+preferred mode of one of them, the Acer V277U, plus a 3840x2160@60Hz
+mode, so the HDMI state helper tests can check that such rates are never
+selected.
 
-On 01-12-2026 08:11, Rob Herring wrote:
-> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
->
->
-> On Mon, Nov 16, 2026 at 05:32:26PM +0530, Akshay Gupta wrote:
->> From: Prathima Lk <Prathima.Lk@amd.com>
->>
->> The SB-RMI mailbox also reports the temperature of the TS0/TS1 thermal
->> sensors on each DIMM (command 0x48, Mode 1 DIMM_ADDRESS). Boards differ
->> in how many DIMMs are fitted per memory channel and which sensors are
->> populated, so describe both in the binding.
->>
->> Add two optional properties:
->>
->>   - amd,dpc: uint8, DIMMs per channel, 1 or 2 (default 1).
->>
->>   - amd,dimm-ids: uint8 array of 1 to 32 unique Mode 1 DIMM_ADDRESS
->>     values, one per sensor to report. Encoding: bit[7]=1 (Mode 1),
->>     bit[6] sensor (0=TS0, 1=TS1), bit[5] reserved, bit[4] DIMM slot,
->>     bit[3:0] memory channel. When absent, the TS0 and TS1 sensors of
->>     all 16 DIMMs are reported.
-> All this is defined in the diff itself. No need to put in the commit msg
-> too.
-Thank you Rob. I will address this in v2.
->
->> The allowed amd,dimm-ids values depend on amd,dpc: with one DIMM per
->> channel 0x80-0x8f and 0xc0-0xcf; with two, 0x80-0x87, 0x90-0x97,
->> 0xc0-0xc7 and 0xd0-0xd7. This rejects the reserved bit, a slot bit
->> without a second DIMM, and channels above 7 with two DIMMs per channel.
->>
->> Also mention the DIMM sensors in the title and description and extend
->> the example.
->>
->> Signed-off-by: Prathima Lk <Prathima.Lk@amd.com>
->> Signed-off-by: Akshay Gupta <Akshay.Gupta@amd.com>
->> ---
->>   .../devicetree/bindings/hwmon/amd,sbrmi.yaml  | 59 +++++++++++++++++--
->>   1 file changed, 55 insertions(+), 4 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml b/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
->> index 353d81d89bf5..f08b62133996 100644
->> --- a/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
->> +++ b/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
->> @@ -4,9 +4,7 @@
->>   $id: http://devicetree.org/schemas/hwmon/amd,sbrmi.yaml#
->>   $schema: http://devicetree.org/meta-schemas/core.yaml#
->>
->> -title: >
->> -  Sideband Remote Management Interface (SB-RMI) compliant
->> -  AMD SoC power device.
->> +title: AMD SoC SB-RMI power and DIMM thermal sensor
->>
->>   maintainers:
->>     - Akshay Gupta <Akshay.Gupta@amd.com>
->> @@ -16,7 +14,8 @@ description: |
->>     interface that reports AMD SoC's Power (normalized Power) using,
->>     Mailbox Service Request and resembles a typical 8-pin remote power
->>     sensor's I2C interface to BMC. The power attributes in hwmon
->> -  reports power in microwatts.
->> +  reports power in microwatts. The same mailbox also reports the
->> +  temperature of the TS0/TS1 thermal sensors on each populated DIMM.
->>
->>   properties:
->>     compatible:
->> @@ -33,10 +32,60 @@ properties:
->>         \[open source SoC register reference\]
->>           https://www.amd.com/en/support/tech-docs?keyword=55898
->>
->> +  amd,dpc:
-> amd,dimms-per-chan
-I will update the naming in v2
->
->> +    $ref: /schemas/types.yaml#/definitions/uint8
->> +    enum: [1, 2]
->> +    default: 1
->> +    description:
->> +      DIMMs per channel (dimms-per-channel), the number of DIMM slots per
->> +      memory channel.
-> You've said the same thing 3 times.
-I will rephrase the description.
->
->> +
->> +  amd,dimm-ids:
->> +    $ref: /schemas/types.yaml#/definitions/uint8-array
->> +    minItems: 1
->> +    maxItems: 32
->> +    uniqueItems: true
->> +    description: |
->> +      Mode 1 SB-RMI DIMM_ADDRESS of each DIMM thermal sensor to report.
->> +      Encoding: bit[7]=1 (Mode 1), bit[6] sensor (0=TS0, 1=TS1), bit[5]
->> +      reserved, bit[4] DIMM slot, bit[3:0] memory channel ID. With one DIMM
->> +      per channel bit[4] is 0; with two, the memory channel ID is 0-7.
->> +      When absent, the TS0 and TS1 sensors of all 16 DIMMs are reported.
->> +
->>   required:
->>     - compatible
->>     - reg
->>
->> +allOf:
->> +  - if:
->> +      required:
->> +        - amd,dpc
->> +      properties:
->> +        amd,dpc:
->> +          const: 2
->> +    then:
->> +      properties:
->> +        amd,dimm-ids:
->> +          items:
->> +            anyOf:
-> oneOf
->
-> An entry can't be more than 1 number.
-Thank you, I will update.
->
->> +              - minimum: 0x80
->> +                maximum: 0x87
->> +              - minimum: 0x90
->> +                maximum: 0x97
->> +              - minimum: 0xc0
->> +                maximum: 0xc7
->> +              - minimum: 0xd0
->> +                maximum: 0xd7
->> +    else:
->> +      properties:
->> +        amd,dimm-ids:
->> +          items:
->> +            anyOf:
-> oneOf
->
->> +              - minimum: 0x80
->> +                maximum: 0x8f
->> +              - minimum: 0xc0
->> +                maximum: 0xcf
->> +
->>   additionalProperties: false
->>
->>   examples:
->> @@ -48,6 +97,8 @@ examples:
->>           sbrmi@3c {
->>               compatible = "amd,sbrmi";
->>               reg = <0x3c>;
->> +            /* TS0 sensors of the DIMMs on memory channels 0-7 */
->> +            amd,dimm-ids = /bits/ 8 <0x80 0x81 0x82 0x83 0x84 0x85 0x86 0x87>;
->>           };
->>       };
->>   ...
->> --
->> 2.34.1
->>
+Its preferred 2560x1440@75Hz mode fits below 340MHz only at 8 bpc, so
+the atomic check has to fall back from 10 bpc, and the 3840x2160@60Hz
+mode needs 594MHz at any bpc, so mode validation has to drop it.
+
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+ drivers/gpu/drm/tests/drm_kunit_edid.c | 126 +++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h |   1 +
+ 2 files changed, 127 insertions(+)
+
+diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
+index c807ae0d9faa..d5bdd6132c33 100644
+--- a/drivers/gpu/drm/tests/drm_kunit_edid.c
++++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
+@@ -990,6 +990,132 @@ const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[] = {
+ };
+ EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
+ 
++/*
++ * Preferred:      2560x1440@75Hz with RGB
++ * Max resolution: 3840x2160@60Hz with RGB
++ * Max BPC:        10
++ * Max TMDS clock: 300 MHz in the HDMI VSDB, 600 MHz in the HDMI Forum VSDB
++ *
++ * The HDMI Forum VSDB leaves SCDC_Present clear, so the source may not use
++ * SCDC, hence scrambling, which puts rates above 340 MHz out of reach. The
++ * VSDBs and the preferred mode follow the Acer V277U; the 3840x2160@60Hz
++ * mode is added as one that needs such a rate even at 8 bpc.
++ *
++ * edid-decode (hex):
++ *
++ * 00 ff ff ff ff ff ff 00 31 d8 35 00 00 00 00 00
++ * 00 23 01 03 80 3c 22 78 0f ee 91 a3 54 4c 99 26
++ * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
++ * 01 01 01 01 01 01 f0 73 00 a0 a0 a0 0f 50 30 20
++ * 35 00 58 54 21 00 00 1a 00 00 00 fc 00 54 65 73
++ * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
++ * 55 18 87 3c 00 0a 20 20 20 20 20 20 00 00 00 10
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 6e
++ *
++ * 02 03 19 80 41 61 e2 00 ca 67 03 0c 00 10 00 10
++ * 3c 67 d8 5d c4 01 78 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 69
++ *
++ * ----------------
++ *
++ * Block 0, Base EDID:
++ *   EDID Structure Version & Revision: 1.3
++ *   Vendor & Product Identification:
++ *     Manufacturer: LNX
++ *     Model: 53
++ *     Made in: 2025
++ *   Basic Display Parameters & Features:
++ *     Digital display
++ *     Maximum image size: 60 cm x 34 cm
++ *     Gamma: 2.20
++ *     RGB color display
++ *     Default (sRGB) color space is primary color space
++ *     First detailed timing is the preferred timing
++ *     Supports GTF timings within operating range
++ *   Color Characteristics:
++ *     Red  : 0.6396, 0.3300
++ *     Green: 0.2998, 0.5996
++ *     Blue : 0.1503, 0.0595
++ *     White: 0.3125, 0.3291
++ *   Established Timings I & II:
++ *     DMT 0x04:   640x480    59.940476 Hz   4:3     31.469 kHz     25.175000 MHz
++ *   Standard Timings: none
++ *   Detailed Timing Descriptors:
++ *     DTD 1:  2560x1440   74.994946 Hz  16:9    109.118 kHz    296.800000 MHz (600 mm x 340 mm)
++ *                  Hfront   48 Hsync  32 Hback   80 Hpol P
++ *                  Vfront    3 Vsync   5 Vback    7 Vpol N
++ *     Display Product Name: 'Test EDID'
++ *     Display Range Limits:
++ *       Monitor ranges (GTF): 24-85 Hz V, 24-135 kHz H, max dotclock 600 MHz
++ *     Dummy Descriptor:
++ *   Extension blocks: 1
++ * Checksum: 0x6e
++ *
++ * ----------------
++ *
++ * Block 1, CTA-861 Extension Block:
++ *   Revision: 3
++ *   Underscans IT Video Formats by default
++ *   Native detailed modes: 0
++ *   Video Data Block:
++ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
++ *   Video Capability Data Block:
++ *     YCbCr quantization: Selectable (via AVI YQ)
++ *     RGB quantization: Selectable (via AVI Q)
++ *     PT scan behavior: No Data
++ *     IT scan behavior: Always Underscanned
++ *     CE scan behavior: Always Underscanned
++ *   Vendor-Specific Data Block (HDMI), OUI 00-0C-03:
++ *     Source physical address: 1.0.0.0
++ *     DC_30bit
++ *     Maximum TMDS clock: 300 MHz
++ *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
++ *     Version: 1
++ *     Maximum TMDS Character Rate: 600 MHz
++ * Checksum: 0x69  Unused space in Extension Block: 102 bytes
++ *
++ * ----------------
++ *
++ * edid-decode 1.32.0
++ *
++ * Warnings:
++ *
++ * Block 1, CTA-861 Extension Block:
++ *   Video Data Block: VIC 97 and the first DTD are not identical. Is this intended?
++ *
++ * EDID conformity: PASS
++ */
++const unsigned char test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc[] = {
++	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x35, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0x3c, 0x22, 0x78,
++	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
++	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
++	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0xf0, 0x73, 0x00, 0xa0, 0xa0, 0xa0,
++	0x0f, 0x50, 0x30, 0x20, 0x35, 0x00, 0x58, 0x54, 0x21, 0x00, 0x00, 0x1a,
++	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
++	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
++	0x55, 0x18, 0x87, 0x3c, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x6e, 0x02, 0x03, 0x19, 0x80,
++	0x41, 0x61, 0xe2, 0x00, 0xca, 0x67, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x10,
++	0x3c, 0x67, 0xd8, 0x5d, 0xc4, 0x01, 0x78, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x69
++};
++EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc);
++
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
+ MODULE_DESCRIPTION("EDID Definitions for KUnit tests");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.h b/drivers/gpu/drm/tests/drm_kunit_edid.h
+index 28b4df93a555..dac0d83c8b14 100644
+--- a/drivers/gpu/drm/tests/drm_kunit_edid.h
++++ b/drivers/gpu/drm/tests/drm_kunit_edid.h
+@@ -12,5 +12,6 @@ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz[256];
+ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz[256];
+ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz[256];
+ extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[256];
++extern const unsigned char test_edid_hdmi_4k_rgb_dc_max_600mhz_no_scdc[256];
+ 
+ #endif // DRM_KUNIT_EDID_H_
+
+-- 
+2.56.1
+
