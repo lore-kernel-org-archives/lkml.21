@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797859196;
-	b=PdzddkZcYjYR8jDYHwsq7ZkkeDtmHsZ1xRRLGPx0lXxxKSPPkuCvQrHaYbcnMNWHJ2lS
-	 lYTRzcJ45OiYZT81XLT27GJY06nh3K/eRio6ggwSEFdvp/vkC27wOfZvyGoR+Hmbbnza+
-	 CQYEoHQq7XjWYFGBWsNvbKcWOd6MqZnXm6L8zibC3MnaPldKPBHbrym1LRrZ+i0bLuCSY
-	 sb79T4D40RFou8Pzirrlsi9+5ZR203IbmNC6XZmPG1chwt68WhENhnHH+I9PTTpg2gTNz
-	 UIdO7NFxHB2O7nQ+ewwajIUocC+DrIZIUH6y7w2ZlMN57UtHm3tNnmBiPNAAxMsMbSw==
+	b=oSG31VpIM5JNseedSbWEUWxPjKRiv7JJlmNACt8fwmQyBijYk579002PEH6fC89hA+yq
+	 NWZNPoHLIaFeCtLehjz/A3Z0Op6j2vvaDRd2cOAH+eAJ1kRKTKVAq6aWMS3oBVtxo3nUc
+	 ssEFl2+l+OmGWqoXTGIEu/1kL6B6IXy0ZEF1d55VvM0ft02i9GT7uQcP6+az/JM7xBwcR
+	 X9fDcP4NkeupNY2AE5fwYoLAKT1g7bnJxWhCp5afV2vr4EfoYG+gmEPBLmI0zf5eCr8Fv
+	 kCLwe/HmjWhI4Zg8+P2T19iLAgJm8MZJ+xOu+2PqJmQa6v8eYqSD9RmVdAhbdQOA4FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797859196;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EPB+wL09u2cTU8+WzNKWeLguxVg2mBxkW/vCeNmtkRo=;
-	b=cJVg7CJDhWOM4nB6JAporBEh+z4Eh08h3wetLctFZ7Ez3SzgyxYpOyyd2ae1VZTj8CUD
-	 MIPeMmaIEb80gTo170WbQTQvrrVr6VdneTP9JtK9F0aDrFSTW9l2VTEaPVjmfKaG+uPS4
-	 nOFTZ7q0e/p4/lYwHOYnG6/PK7obGxPI949svIh8vhJ3YFYyHbkkICepUoJPi4+84J2B0
-	 frmdLvrmVcrxGycGMZNfr57melMAaOmaTs2kFbpBrVwfxii+zt6XRVcil7PKKO6xme8AB
-	 lY9QDHZSsO076rpP4W3V+sB+m2KYovpPJPmsYmbEzB7Hku0IGA9LJKCPmS1NO48M+UA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N4E7RL/bDisP/ATujHpvYmIQJxehfBwtXgbV4IGT3R0=;
+	b=TQukOYP6Vz8syb3jY8kebq0tujYDcOqqg5pG/9Q7RyTWxKbmuWU1Yo/EAckS4/VC957I
+	 ad0ihFN4AYiBhvCR9YjKDzs5o+8HQKvXevZ6kHmfVfZWTRUGCqxbKw5CmYfdhdlyK7Nvb
+	 ZjlUpaOah73sQfzJ2EDk/KWVFJNGDcYHkZGHZxFVl2J9pUHYdcvUusnmlifFnoyBoBsh3
+	 BjIrA2NgTgO3B1jTh+KlZgwmFI7w+z9suzgA5tCf1A8gZ0inVxWNsAiW+oHs6kOuRe2xq
+	 55giua1heRjAi4KGd8fXPIk+RVSStzSkXC+i0HSeKvs/94SKdl7k3TS/ZcZ9yn7uO3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=KylDLg2x;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GULWQfPg;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EE1606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EE1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C25606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C25606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=KylDLg2x
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so5083385e9.2
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GULWQfPg
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd999df950so30029285e9.3
         for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:19:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=ionos.com; s=google; t=1797859194; x=1798463994; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EPB+wL09u2cTU8+WzNKWeLguxVg2mBxkW/vCeNmtkRo=;
-        b=KylDLg2xKPsSWwM1XrxZ7k5RAaGMrt1f7GQN7OY20WmrKHgBvEjTGVd76OsGKP8esq
-         2Fy2igX92q2wLy4hb64psgWzBzBwM/6erHvEPZbcxAmzGlJDiT8gNUukWROclrVhEJRl
-         4e9ML2c0axoaiE8puyo1lJYjWiSYVCf9wxgklAKoFGa60MKEqPltkLBClAkyh92qwpCm
-         Wn42bb52rfdDhlTo/KbRajxaAzQGrQhx6ZsC5A1iepKSvlHeMdrCn8MPxPQ0UCC5HvlK
-         5I3GXiRgrxeBM/WNyaiM4S30Nu04R4AZ7N7NL+bMPTmoMHJkQyf+1D/u3U+/X4jgpLX+
-         YwDg==
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N4E7RL/bDisP/ATujHpvYmIQJxehfBwtXgbV4IGT3R0=;
+        b=GULWQfPgqGcfa01q6iAIizU0G/8rXFqXgPjr2Gl/1AbVoKjZZ18P7aOOZFfWnNMxBh
+         2h1p9ulD67r/9ihqsTjlzdBA1pyNRrl1KqIXG4PPgH4pOPrapRF6dLvTXDLH+Fh3lo/s
+         ht0fyD9MUpoAkkiVNgwxmR1TjAlB2MS2vT+ntacA6rFyCEF9lJPQ2HIu7s5S0czR/t2l
+         NgqnBGOJlJfsZvsdzyB1I9RUYX+TQn3C0wDNLcaBYxp5vzTpGJxOWgo4XsclORQDWEKz
+         EHv+CiRH1XV7mvSNupYVwPS1MFAAFxEiXiT4BspefubYuddVWHFipOtskqPyg7aGhwcp
+         aFKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797859194; x=1798463994;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EPB+wL09u2cTU8+WzNKWeLguxVg2mBxkW/vCeNmtkRo=;
-        b=u32Zk1kkLZeNgwrKxHDtOak48XGDjANSPc2KEdfSDRHyDNfBYuBpFY1QOVwm7A56Wm
-         c5XuDrjW3w2hikw3dr8NRNZi5LxHfDy4xKgbhdIRaj+4xuiObWrmcFw5NHNbMnJCDW0N
-         /p3/Ur4tV0+NUmO0NBZB2kKXrRiM+jj3HNWcl2u7RLjFbePjAOd6eHPNHR5J/dSFFESE
-         Kt2DExeKHA2wmc/KmWG4sZxah+aGZZ1RIT2bTjAVWWh5TurPPpIEFWAGLTLYeuiZtyK0
-         L1dHm81pnrRI977ue387oAx8UIMDfrKhWplyCEPrWa8DgplXWRMuG0v0DI7UKwcI8ZsG
-         7tew==
-X-Forwarded-Encrypted: i=1; AL+hErFa0owGvbP06p8qgwMqhmHT9NOgRAbC7EKbIIiTGuKptzV3N6E2A0EOHSEtpKR1s9NDKHJbbMNc0RhVyzQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECmD3isGercSfy5ZnAZBHBaPNKQLL4Xq9l2gKF+GoKbigMyA7K
-	cva5Ks5kPIkEK8szxgZ9ZcE1rTkzI7o1u6jhNeQQ0CqBPCMGbCrHWyVmnTyINGWkZv4=
-X-Gm-Gg: AZFdTZc24249bme2MOlYULrXp26Fc/lV4iSCYripol2HpbUbX2y1n5lPbxwm47Hayc7
-	tcQeUEqboKQjdcd3CunWvVCiTK7sFXQ1yKgiIFCU+XSCubT12Mta3sWd/+rxuUEtBFgk/yWN6CO
-	KTne5hAZ/5IFqxevIHosmZRjL1JfrfK4PxoiS//isTMjSvnklNolWgU1G+Rv1JzOtVc3yT3FLaf
-	SXCYyMADUduGCjZUjKn+SS+rs+PuNfjb7cAgz+4hCnx7H3JkhlDF3lI+9uVGAR2vO9YkYqoAxwx
-	I+m3x8yjA3wOsl0yJppxIMsfuTdjYAR1jB8cUiNAPeteVRGgfgRJG/nV1fQt0iwZu2HEqzwple0
-	/ttyz+P3kkcVLNku40pNfkxZeUigu7fYO7HRm/uF6ANvSM+81arg7G+9tnxexfBgza3kfXOxn7f
-	QHwzTu1HkUtNwZdJMNDTPVuDrobNFEQ6B2fi9EfGZ5KPP9Eh2xg7ZiZUmK/UC2JG5zqFSlt/OKe
-	Nh/M5lwxXsCt+U29VDWjVACQkMf+0vAIzoERaS3Tc02zEo1X0PCij7D59Awzz9dcsr/DaBuHtIx
-	6pu+8Ewj/EfYiZpq4GxZsdrXV6gkP+YMNe+AJ1vnX0DBQGX2oNhb8taf3YLMNB4qxDsJ2ol4gHc
-	CvLBOYUlpujWXq7cJ6XPMMTqWFXXRkTLX2mFFxEMw5H0+CdM7aT/skLDmHNpTK+yf58AnF/oP
-X-Received: by 2002:a05:600c:37ca:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdb256aa27mr114529075e9.24.1797859194562;
-        Mon, 21 Dec 2026 05:19:54 -0800 (PST)
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N4E7RL/bDisP/ATujHpvYmIQJxehfBwtXgbV4IGT3R0=;
+        b=MHNMdW47uxPKu+Em50aLuyeXeiiMoUJ23pI9Ntpmoueswl3RLtmbQu1UXp4T3iFQR0
+         IDnRY32BCEROlpfSqQhl43xsuOjAi4ZQMrx9aNwJVeXRABJWjI8KBHw0Xg6qVuGFdkzU
+         rWDa99wZcZRmRM9xR7EhMtxmFUx+w3bxb14m103osYnAsItH7Kv7JpGJXAaekaiwMpOQ
+         VWqcqsaa5sHmtE1023WvLsv20pxABDWMPm9Egvlt4xc1x4C+ps7ITbFanaPUSciZwn2z
+         cwPYu7oJbwvum7jczuiMQclosC002woGOkjwcTfdzS1BELWuHDxRpkVcAvi4XLUMZa93
+         aPBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHD6udFPBv1SCMSmGSVn5/hXoKadDelkGlVk6lfJh7Uw9j0desLevevw/ZtQhW916hNnjZL99Q7KHLRc8Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6ba4MT5UU4kw94+10idGrEPqogJFvxvM7yuSDXRrdnE0rUWoK
+	zHmyRZb0o50MuD6HJZVTED4ErkBNtrckWSEENMLYLsRDDXdqqamAgs+fOunFI8qw5bQ=
+X-Gm-Gg: AZFdTZfLZjDGZ87cM2KCFO5vGMQF5BIkBauaLr4vd6V/+s/aaYCzULNHxvf9f+nV7km
+	ddFDCuLy5OI962eapTfxCI8MXA69+7eCm4PQ+rqleyElcVx9wUPYSgxaZXwiqfsdHJ7VhbNei7A
+	A2zlHdDLQwQ6mDduP9lhaZte1MtFTRIijvh/FPvdAwrypaxqPW+kdzo8W3KslxvhQ/YD0+2KFIb
+	o5YVzEt78M6ngKT2EkDaeTqSQEsdAIQQtL5KhWL3jfg7N33cJlEvnHz9y2djRnctHfbjcJXuQFO
+	zOwwkU6uen857daC/RCXUWdetZ592fMg4TKm9VsNuOv4i5h1TiPIIrl0lxQvjs7BaMoqMJjFMHx
+	pNHFdKQwDMdPpMcihf60EW8zq6gee9yCgVMFWCjTvfzNZcroQ/BEyXoXu1VPw5w6faYi9V4Gpry
+	jYm92R9IsmK5vE7XopA6104qaIu6uLYebmcB57I2sS6BF62B2wBrtby01rblBiASLaPCntrCUHt
+	Z6Ns4n99+L4glArC1dHdMDxlhzP+cJLKIVR/CSqz1j/ESY7NoiD4wRVJdTABzHy9jdRnaohNHBP
+	38mgwl9Q4QQtpvMPgti4TCO9xoEkjhGzSes4C1FA629ZvgQcbYriVkk1NUttgV1dbJV/5MjuLWd
+	fnrfOLLF+G/n6PMq+HK59AYfmDBAxZA73vSPUTBZibzEb+iD/oqs=
+X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr91908575e9.12.1797859193935;
+        Mon, 21 Dec 2026 05:19:53 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm203804935e9.9.2026.12.21.05.19.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm203804935e9.9.2026.12.21.05.19.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:19:54 -0800 (PST)
+        Mon, 21 Dec 2026 05:19:53 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -86,12 +85,10 @@ To: idryomov@gmail.com,
 	ceph-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>
-Subject: [PATCH v2 2/4] ceph: drop dropbehind folios after unlocking them
-Date: Mon, 21 Dec 2026 14:19:48 +0100
-Message-ID: <20261221131950.787808-2-max.kellermann@ionos.com>
+Subject: [PATCH v2 1/4] netfs: pass the kiocb to netfs_write_begin()
+Date: Mon, 21 Dec 2026 14:19:47 +0100
+Message-ID: <20261221131950.787808-1-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221131950.787808-1-max.kellermann@ionos.com>
-References: <20261221131950.787808-1-max.kellermann@ionos.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,42 +100,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-writepages_finish() ends the writeback of a folio while it still holds
-the folio lock, so folio_end_writeback() fails to lock it and never
-drops a dropbehind folio from the page cache.
+netfs_write_begin() gets its folio with __filemap_get_folio() and
+FGP_WRITEBEGIN, so it loses the IOCB_DONTCACHE flag of the write, and
+an RWF_DONTCACHE write never marks the folio for dropbehind.
 
-End the writeback with folio_end_writeback_no_dropbehind() and drop the
-folio with folio_end_dropbehind() after unlocking it, like NFS does
-since commit 902893e39076 ("NFS: Enable use of the RWF_DONTCACHE flag
-on the NFS client").
+Pass the kiocb to netfs_write_begin() and get the folio with
+write_begin_get_folio(), which turns IOCB_DONTCACHE into FGP_DONTCACHE.
+It also passes the length of the write as a folio order hint, which
+changes nothing for mappings without large folios.  Ceph is the only
+user of netfs_write_begin().
 
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/addr.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/ceph/addr.c           | 2 +-
+ fs/netfs/buffered_read.c | 6 +++---
+ include/linux/netfs.h    | 7 ++++---
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 6eb1b88c4138..28463872375b 100644
+index 66aeb41d0a73..6eb1b88c4138 100644
 --- a/fs/ceph/addr.c
 +++ b/fs/ceph/addr.c
-@@ -1322,7 +1322,8 @@ static void writepages_finish(struct ceph_osd_request *req)
- 				fsc->write_congested = false;
+@@ -2501,7 +2501,7 @@ static int ceph_write_begin(const struct kiocb *iocb,
+ 			r = ceph_write_begin_noread(file, mapping, pos, len,
+ 						    foliop, &dr);
+ 		if (!r)
+-			r = netfs_write_begin(&ci->netfs, file,
++			r = netfs_write_begin(iocb, &ci->netfs, file,
+ 					      inode->i_mapping, pos, len,
+ 					      foliop, NULL);
+ 		if (r < 0) {
+diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
+index 69e68ef0652a..3eb7e41e4ef1 100644
+--- a/fs/netfs/buffered_read.c
++++ b/fs/netfs/buffered_read.c
+@@ -736,6 +736,7 @@ static bool netfs_skip_folio_read(struct folio *folio, uoff_t pos, size_t len,
  
- 			ceph_put_snap_context(ceph_folio_detach_snapc(folio));
--			folio_end_writeback(folio);
-+			/* still locked: drop a dropbehind folio after unlocking */
-+			folio_end_writeback_no_dropbehind(folio);
+ /**
+  * netfs_write_begin - Helper to prepare for writing [DEPRECATED]
++ * @iocb: The kiocb describing the write request
+  * @ctx: The netfs context
+  * @file: The file to read from
+  * @mapping: The mapping to read from
+@@ -767,7 +768,7 @@ static bool netfs_skip_folio_read(struct folio *folio, uoff_t pos, size_t len,
+  * Note that this should be considered deprecated and netfs_perform_write()
+  * used instead.
+  */
+-int netfs_write_begin(struct netfs_inode *ctx,
++int netfs_write_begin(const struct kiocb *iocb, struct netfs_inode *ctx,
+ 		      struct file *file, struct address_space *mapping,
+ 		      uoff_t pos, unsigned int len, struct folio **_folio,
+ 		      void **_fsdata)
+@@ -778,8 +779,7 @@ int netfs_write_begin(struct netfs_inode *ctx,
+ 	int ret;
  
- 			if (atomic64_dec_return(&mdsc->dirty_folios) <= 0) {
- 				wake_up_all(&mdsc->flush_end_wq);
-@@ -1336,6 +1337,7 @@ static void writepages_finish(struct ceph_osd_request *req)
- 							  folio);
+ retry:
+-	folio = __filemap_get_folio(mapping, index, FGP_WRITEBEGIN,
+-				    mapping_gfp_mask(mapping));
++	folio = write_begin_get_folio(iocb, mapping, index, len);
+ 	if (IS_ERR(folio))
+ 		return PTR_ERR(folio);
  
- 			folio_unlock(folio);
-+			folio_end_dropbehind(folio);
- 		}
- 		doutc(cl, "%llx.%llx wrote %llu bytes cleaned %d pages\n",
- 		      ceph_vinop(inode), osd_data->length,
+diff --git a/include/linux/netfs.h b/include/linux/netfs.h
+index e5961450f3f1..c92f61d475f1 100644
+--- a/include/linux/netfs.h
++++ b/include/linux/netfs.h
+@@ -435,9 +435,10 @@ int netfs_writeback_single(struct address_space *mapping,
+ struct readahead_control;
+ void netfs_readahead(struct readahead_control *);
+ int netfs_read_folio(struct file *, struct folio *);
+-int netfs_write_begin(struct netfs_inode *, struct file *,
+-		      struct address_space *, uoff_t pos, unsigned int len,
+-		      struct folio **, void **fsdata);
++int netfs_write_begin(const struct kiocb *iocb, struct netfs_inode *ctx,
++		      struct file *file, struct address_space *mapping,
++		      uoff_t pos, unsigned int len, struct folio **foliop,
++		      void **fsdata);
+ int netfs_writepages(struct address_space *mapping,
+ 		     struct writeback_control *wbc);
+ bool netfs_dirty_folio(struct address_space *mapping, struct folio *folio);
 -- 
 2.53.0
 
