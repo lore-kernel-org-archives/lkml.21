@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869287;
-	b=e+yqP73kBr9ZjZvB0akEf1Ngk0lrRK4Kz5cfcbYtfxHr7/rzuoMt2ExMWYzqnPK0vuPl
-	 ypSCogaSubtmFpeHgiAlAbtARbOtQC6iGrZ34yjIIuytWFKpSLzq3i5VWvdvQ9+UxY57B
-	 9gg6Qqbxn4acB/VY73mmgt0u8OQp/Qx9OBA2TDuN9wzSKGhznYp8JUCrd5R+m9A7wB39W
-	 AhEnxfaY8OKeR0gVVHWQWdmr8fPLEqrNB0innUHakOiBD1mKVc6RHbpQGwwlzBEekzq2o
-	 eeAmF6Cfeec2nTo1aKTQaua7NqosGY22fQim4eGDjVmHxhZnikBlNOkSUrLDPAQdcSA==
+	t=1797869409;
+	b=AqWTwWgwEG9m8iAGFpDty38NsGzoHC4Cjp+DasDg1u8/AZ6MgO52O6VTk+gJllHmV32n
+	 JO3OC6nHsUOBa+nI1RauO2A21+XUxiDET4BNy0P4Sad6qoCWRapvAyqBFyEiimoZDW51N
+	 AxdMyuYIjmwQaGSVcgq3gfoslIGIGBUqUwdjKJKHcCQW2zBmY7lPfxETbLHcJvySATyhM
+	 +8bQexTJhAmcViX+1EAA95idulSRP1Uzo8PgKOvtGEmzMkt6/nJLF9sSgQT6B9VCIExha
+	 ze+8vfp1CDslHtmhikvCltTaHvRrU+QLrP0CCtxbNASpsmXTNTUckRb6qhs1lvDCtYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869287;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=szfnNa6GUBbE5nEwFFP8CpcNb2MHJkho4rmR5FqZRa8=;
-	b=1HUoY3CR5HgxVoatkZRx8+2gQDQpaR4izRtvHGfV+fvAoi5/7DgoIPJrfkh6OaGY7qjP
-	 04psJQfKR5rN5eXxLFuUaVYd8iyk2yU53Bse3wjH7zK1iBWAHhLsAENNVO0z5Aeogxm5x
-	 /qf3U6DvdhYmbp7zFgWmjXkgiqDOZTKl/CUdkTF3ryDSUVVGYhoPKAmGjicOsYCTYNxBa
-	 V61h3K4FHhXl+gvQU5rXvSvZMRsyk1rH509Jq74Gm56m4Q7QjhR8Ix4MBKQ+06ogH4tsh
-	 8gVBMQnNMdqBTzNXuhyUmmklu18QGoY3NXXQN8rc5IeZQptK8kTqpScRJrtJ7uGEyvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869409;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
+	b=SL5Hc70hehcotPu1Bhc1HnOInn3OcRC9xwnopRAt+RP4r5vngrFYLjsJqcpPTwn/RqUF
+	 6Ojw5pOxMM8mMEtLh0N0aSvs3vSRNUl6ck4nI/JK5MEPJO7H9Y76d8cVxe96aNAEqt7m6
+	 IfPlgkE+7K1sBAFlcsi46q2qWkEqvZhJj0qOul1H385Y0PR0M1C/2HP58iQujbFUzcUax
+	 9GM2qyYrhC2v9DY6Ex7oodyalfEdxuQ5ZDCFdg9X+hAplptBAzkOBsrcWqBN7RlZT9S//
+	 x4yndazjxN3idsKCDtDi8DUeo7okph6MUMFD+Op8gqMxnuR4SYy457G8U79zuSX9SpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ejkx0cbO;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 379CE606A333;
-	Mon, 21 Dec 2026 16:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379CE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792F8606A334;
+	Mon, 21 Dec 2026 16:10:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792F8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ejkx0cbO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=szfnNa6GUBbE5nEwFFP8CpcNb2MHJkho4rmR5FqZRa8=;
-	b=Ejkx0cbOsEqQWzEaslzRPn5tfj2XGA1W91VQCYhU4LkqT/TWKoyb2jmuZA++ta
-	zO892A5TI+UzTINbRjMiUDbuAFgu2RwzZqxysnwwFNDvSpCKUHe9e6wLLNMFUse8
-	prQ4uscTIHWkoLC/4ommsiyBQ8hFmKs2Z0Px7cfBe9NX0=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3LBfhTilrynqLAA--.55134S2;
-	Tue, 22 Dec 2026 00:08:01 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAH8undTilrmB8yAQ--.49448S2;
-	Tue, 22 Dec 2026 00:07:59 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [BUG] ice: lock inversion between rtnl, devlink, and vfs.table_lock
-Date: Tue, 22 Dec 2026 00:07:57 +0800
-Message-ID: <179786927792.243262.1910643588047344726@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797869407; x=1829405407;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
+  b=PZ0LaAuQrynjRY7g59jckeXb5wWEr/nftLCJVwSWsdQhiO3alK4rl+Vd
+   zkOPMnuNzjz07WFabH3Ez2QiF7GbJb6KaFNaoe+DRgVwNBQLeQUWRfuQr
+   8mJu8cIeyJksCLlBBrzIMF/VDwxP+PCYTjyvCzVHe2JnjK60hXJdDnRy8
+   vmXicPzkV7mwK+/6hxAlr1qdI/wqvlsEnOA8LfPszwryt0O1Gpg5a/2MF
+   DcEq9ZLGEG/LlAsm5yNaL3LPjq5JbTmpunzZCYk16ovOANWF/6l2Fggri
+   mwUbMDgUVVTXqywxyKjp2CBVbAglPF1GZ3q1QT0QHQzAOIQGQzcCfKoRK
+   w==;
+X-CSE-ConnectionGUID: powj/skLS6iI0yoHcjzG0A==
+X-CSE-MsgGUID: hJxMw2RfQJei5FuQ+0NWUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6896875"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6896875"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:10:06 -0800
+X-CSE-ConnectionGUID: yGDpbq1YQuiqM4liYuugVA==
+X-CSE-MsgGUID: Gy1EJPuWRuSkTZvEYxZjwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18863578"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 21 Dec 2026 08:10:01 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xffxX-000000000RD-0QOC;
+	Mon, 21 Dec 2026 16:09:59 +0000
+Date: Mon, 21 Dec 2026 17:09:40 +0100
+From: kernel test robot <lkp@intel.com>
+To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
+ as part of "make all"
+Message-ID: <20261221170532.V1QeQtzu-lkp@intel.com>
+References: <20261220024640.1480089-10-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,141 +100,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgA3LBfhTilrynqLAA--.55134S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Gw4DtF4rZFW5AFW5Cw48WFg_yoW7uw15pr
-	ZagFy7Gr17Xa4jgw4DWw18ArW7Ww4DKr4UKr1IkF4rAa1rAryFqF1UK34fCFyrCrZrC3ZI
-	vFyqvw1xua1DJa7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2kKe7AKxV
-	WUAVWUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
-	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF
-	4lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r1q6r43MxkI
-	ecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
-	xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42
-	IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY
-	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aV
-	CY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUTfHjUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUBGgAAs+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
 
-Hi,
+Hi Sasha,
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-lock-ordering inversion in the ice driver involving rtnl_mutex, the
-devlink instance lock (devl_lock), pf->vfs.table_lock, and the switchdev
-bridge workqueue (br_offloads->wq / ice_eswitch_br_update_work).
+kernel test robot noticed the following build warnings:
 
-I am sending this as a bug report rather than a patch because fixing it
-cleanly depends on the intended lock hierarchy between rtnl_mutex,
-devl_lock(devlink), and pf->vfs.table_lock across DCB/MQPRIO teardown
-and SR-IOV / switchdev VF setup and teardown.
+[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
 
-1. Lock order A: rtnl_mutex -> devl_lock -> pf->vfs.table_lock
---------------------------------------------------------------
-When configuring multiple traffic classes via ndo_setup_tc or DCBNL
-under rtnl_lock(), ice tears down the devlink rate tree:
+url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
+base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
+patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+config: x86_64-randconfig-r2109-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/reproduce)
 
-  [caller holds rtnl_mutex]
-  - ice_setup_tc_mqprio_qdisc()
-      (drivers/net/ethernet/intel/ice/ice_main.c:9182)
-    or ice_pf_dcb_cfg() when num_tc > 1, e.g. from DCBNL ops in
-      drivers/net/ethernet/intel/ice/ice_dcb_nl.c:290,848,950,994
-      (drivers/net/ethernet/intel/ice/ice_dcb_lib.c:372)
-  -> ice_tear_down_devlink_rate_tree(pf)
-      (drivers/net/ethernet/intel/ice/devlink/devlink.c:692)
-    -> devl_lock(devlink)
-      (drivers/net/ethernet/intel/ice/devlink/devlink.c:700)
-    -> mutex_lock(&pf->vfs.table_lock)
-      (drivers/net/ethernet/intel/ice/devlink/devlink.c:701)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221170532.V1QeQtzu-lkp@intel.com/
 
-Note that ice_dcb_process_lldp_set_mib_change()
-(drivers/net/ethernet/intel/ice/ice_dcb_lib.c:1108) also acquires
-rtnl_lock() -> ice_pf_dcb_recfg() (:1119) -> ice_dcb_noncontig_cfg()
-(:764) -> ice_dcb_sw_dflt_cfg() (:716) -> ice_pf_dcb_cfg() (:667),
-though ice_dcb_sw_dflt_cfg() configures 1 TC so it does not enter the
-num_tc > 1 branch at ice_dcb_lib.c:366. However, the DCBNL and
-ice_setup_tc_mqprio_qdisc() paths do reach
-ice_tear_down_devlink_rate_tree() while holding rtnl_mutex.
+All warnings (new ones prefixed by >>):
 
-2. Lock order B: pf->vfs.table_lock -> devl_lock -> rtnl_mutex
---------------------------------------------------------------
-Conversely, both SR-IOV VF enable (on error rollback) and SR-IOV VF
-teardown acquire pf->vfs.table_lock before devl_lock(devlink), and then
-wait on br_offloads->wq and acquire rtnl_lock():
+   coredump_worker_test.c: In function 'find_thread':
+>> coredump_worker_test.c:241:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
+     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
+         |                                                             ^~
+   coredump_worker_test.c:241:17: note: 'snprintf' output between 19 and 284 bytes into a destination of size 64
+     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   coredump_worker_test.c: In function 'log_threads':
+   coredump_worker_test.c:317:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
+     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
+         |                                                             ^~
+   coredump_worker_test.c:317:17: note: 'snprintf' output between 21 and 286 bytes into a destination of size 64
+     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  Path B1 (SR-IOV enable error path in switchdev mode):
-  ice_sriov_configure()
-      (drivers/net/ethernet/intel/ice/ice_sriov.c:1041)
-  -> ice_pci_sriov_ena() (ice_sriov.c:812)
-  -> ice_ena_vfs()
-    -> mutex_lock(&pf->vfs.table_lock) (ice_sriov.c:760)
-    -> ice_start_vfs() (ice_sriov.c:467, :776)
-      -> ice_eswitch_attach_vf() (ice_sriov.c:488)
-        -> devl_lock(devlink)
-            (drivers/net/ethernet/intel/ice/ice_eswitch.c:519)
-        -> ice_eswitch_attach() (ice_eswitch.c:455, :520)
-          -> [err_create_repr] ice_eswitch_disable_switchdev()
-              (ice_eswitch.c:328, :494)
-            -> ice_eswitch_br_offloads_deinit()
-                (ice_eswitch.c:330)
-              -> cancel_delayed_work_sync(&br_offloads->update_work)
-                  (drivers/net/ethernet/intel/ice/ice_eswitch_br.c:1239)
-              -> destroy_workqueue(br_offloads->wq)
-                  (ice_eswitch_br.c:1243)
-              -> rtnl_lock() (ice_eswitch_br.c:1249)
-
-  Path B2 (SR-IOV VF teardown in switchdev mode):
-  ice_free_vfs()
-    -> mutex_lock(&pf->vfs.table_lock) (ice_sriov.c:154)
-    -> ice_eswitch_detach_vf() (ice_sriov.c:159)
-      -> devl_lock(devlink) (ice_eswitch.c:591)
-      -> ice_eswitch_detach() (ice_eswitch.c:552, :592)
-        -> ice_eswitch_disable_switchdev() (ice_eswitch.c:560)
-          -> ice_eswitch_br_offloads_deinit() (ice_eswitch.c:330)
-            -> cancel_delayed_work_sync / destroy_workqueue / rtnl_lock()
-
-  Meanwhile, br_offloads->update_work runs on br_offloads->wq:
-  ice_eswitch_br_update_work() (ice_eswitch_br.c:1276)
-  -> ice_eswitch_br_update() (ice_eswitch_br.c:1254, :1282)
-    -> rtnl_lock() (ice_eswitch_br.c:1262)
-
-There are two interlocking inversions here:
-1) devl_lock(devlink) vs pf->vfs.table_lock:
-   ice_tear_down_devlink_rate_tree() takes devl_lock -> vfs.table_lock,
-   whereas ice_ena_vfs() and ice_free_vfs() take vfs.table_lock ->
-   devl_lock.
-2) rtnl_mutex vs pf->vfs.table_lock / devl_lock / br_offloads->wq:
-   ndo_setup_tc / DCBNL hold rtnl_mutex while calling
-   ice_tear_down_devlink_rate_tree(), whereas VF enable/free paths hold
-   vfs.table_lock and devl_lock while synchronously flushing
-   br_offloads->update_work (which takes rtnl_lock()) and calling
-   rtnl_lock() directly in ice_eswitch_br_offloads_deinit().
-
-3. Questions and possible fix directions
-----------------------------------------
-Before proposing a patch, could maintainers clarify the intended lock
-ordering across rtnl_mutex, devl_lock(devlink), and pf->vfs.table_lock?
-
-Possible directions:
-1) Enforce a consistent order where devl_lock(devlink) (and rtnl_mutex,
-   when needed) is always taken outside pf->vfs.table_lock, or avoid
-   holding pf->vfs.table_lock across ice_eswitch_attach_vf() /
-   ice_eswitch_detach_vf() / ice_eswitch_br_offloads_deinit() (for
-   instance, by using VF references or moving switchdev representor
-   attach/detach and bridge offload teardown outside vfs.table_lock).
-2) In ice_tear_down_devlink_rate_tree(), check whether devl_lock()
-   must wrap pf->vfs.table_lock or whether VF rate leaves can be
-   collected or detached under an ordering compatible with SR-IOV
-   setup/teardown, and ensure rtnl_mutex is not nested inside
-   devl_lock / vfs.table_lock during ice_eswitch_br_offloads_deinit().
-
-I have not reproduced this on hardware; it was found by code
-inspection against v7.4-rc4. Any guidance on the preferred locking
-hierarchy would be appreciated.
-
-Thanks.
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
