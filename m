@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873350;
-	b=WFBP2qedLAOmlxdnNUeJtC6j8ImTeKDFl63M7pAQ+rqooRexYW8LCi56Zvg9K08BKLfW
-	 /PvN5dV38kF1vh0SCwgKpmeJn1l08lE5OPkugd3liuf7WvoLpckKWNwue73Y2l9HQdr7V
-	 xclP4PWrKk7uHztDb1c68mQq6TqySj9SpLxXzHNvvySi9nXUATDQ9cawPYToCna5j6iB9
-	 vqiU6cwFY3qZoSngasWtBYwRR31krqda+BlZeCo+vs0caf8pfYsfQsw6aIUSzQODUXF5N
-	 mrfsHGOeXz5WksLzgPGlCitc4q4aW7coKqO69gZpPGVkFZ6wLtfQ0UEyJfGx9MgUqxA==
+	t=1797873345;
+	b=HjGLu8n9UvlZC2Nnx0xkos02VpJiROvbgHcaRF98eat3c8GeJ5Joxs85vkFja4XySSvd
+	 8PTrOU5dWiRUldrvjaPiTZiQwAyV6tfoOS46LNhyxdpzSaX0pMHyoBmFCqDAIsmPv3sJT
+	 h1ZSFGKop4RqSDUa2UehtaMzRkDJlbx2vDIn9ZHccHBgiQA+74z5SI0SOr5XzS4h473cT
+	 WtSCi1rAt/1rTbzHT/WRlmN7dYNn6VJ6LqEIph2cVEMEHrFcGhTrjOVJ2NG2q8kDb0h8K
+	 v0SiIxEOu0oBYQPapSZxcsAas+A4GAdrCA7ATzuJ/V5FwlacrGBSVJ4rdmJW2/9K/7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
-	b=05MePmVyzQzBeSpCONIJld8cr6Puo2txlSgtVTgLcq/AUriKKSD6/5KWLJfdAm4pghdD
-	 rDbXjHrgiwjM/3LiNLVBcsYO91nJBRZc29WUbSNOaGn47Z159AexG+iEEHFwMnpPIiZbg
-	 f3cNu/tXQtE956VyPOUAaFeO54sv6c5HhAUmHE49kXcrhYMqDooeWbmh4NbNLayshqjH4
-	 xfTkwv2wrIQZvoXSpLw+tXaobFsb7vUgy+/0Pv3IhirTUoV3vUah+ASoHqDc+FDGd0LV4
-	 yfTnlf+BuH53FKJaDeLCgNYYoBVvcj1tY1P2PCEuY3HWai59orTZ0RlCDS+tPLk0oAg==
+	bh=CfLqFCPdDgmT3mnIs+iihpiL0wYxbL/c9A5xqEFtyoA=;
+	b=XxjiXFJ4f0aTa6dYJKrgCQOp2Mny8d7id5QPGOmNRm7J5r/TwO0O1mMTBq/hMUGTmxXV
+	 aDyGHLqKLAOGY9VnXUABZdm+cd3aVJ4NTQ+Xfvm1C5eJpwvFVW/aH77tqdtNvm+hAA6Mi
+	 8Nv1GEIVk4E4FSmSEftmhLvrVvW38htnX8h1T3cJht9GlAqPrLj0QhwV/LZPTviEeTY8L
+	 /5PlMcUlJCkHoiEYmavPZRCbLkv4+YmH5+ofoHtDKFWHm7shZzuCCqH+UUrRoNPuNhHo0
+	 kcvZyGSTUoKjrVkVXrewmpEg4gIKHl+rcaw8CBDg43kBZxCoNZwMJ6YziNIpN782tgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbuGcaOi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D87260A3831;
-	Mon, 21 Dec 2026 17:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9353F60A262D;
+	Mon, 21 Dec 2026 17:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3BD1F00AEE;
-	Mon, 21 Dec 2026 17:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbuGcaOi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D31F1F000DA;
+	Mon, 21 Dec 2026 17:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873350;
-	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
+	s=k20260515; t=1797873345;
+	bh=CfLqFCPdDgmT3mnIs+iihpiL0wYxbL/c9A5xqEFtyoA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dksWBxm4zzJT89YzmoYkos1Ov75mzbW82XtUJvYmC2PTGj6SsjHY/Y9AF32rmpHY+
-	 Nsqm+9v0PEEnc5oq7Gq4/x72fusmRwhCc1f3z1DPE0vvvqZO9dms88wsqMNxOpUE4k
-	 rNR8rnmGXrFbrVOl+QO580mpuMK/F3nAyHTgRcpRcJbuQ9mOXzcl6fi2W7jGL9k1jb
-	 Ys3BcTJyyPoJ7ciygNIlqSBcurHao2Ok8SMWodSX4QhxW4OE+EoOfkovdU1jXrqOuu
-	 JPNQVUzF2GveQ7NsWfoD7ji1vjOq/Bu26isWkmxkFgvvZnvnUaDRe87+xrFDTfczOU
-	 Zupcp5zriratw==
+	b=AbuGcaOirY2gY1j4HpmoSM9ZWU9WmuQ90PwKXhbHWdNaZ15qva7qP5cyPVrYOuWfB
+	 QbJKfNACH1NonaQl+KBlB+u/LJbERkFcLCY4qF8tAJirNBf63vpbBNKRbmUzFfa8JA
+	 qZQDzJtq6Yxe2tViFUX/lwx9lMYouPW3TH7oqYTp667UXNn3ybD540gdkiMfrtY8vT
+	 G2xmQNFOsQqaLnNloimwTU+iYKGc6dsMCrWH73JCVk6DmuKXCwonvPZIaEvxWLLXLv
+	 tEV4mrQxvfRkT0WzT7aod/VOwZNjv9VXVLpHqmU0CjgMu67DKBKBcpB68z4sNIH7B3
+	 1P7W0qDS7z2Aw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: tc-testing: keep IPv6 autoconf out of exact-counter checks
-Date: Mon, 21 Dec 2026 11:49:59 -0500
-Message-ID: <20261221171316.1184659-84-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] spi: spi-master: use literal blocks for commands
+Date: Mon, 21 Dec 2026 11:49:56 -0500
+Message-ID: <20261221171316.1184659-81-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,256 +68,260 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Victor Nogueira <victor@mojatatu.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit eeb63e1e0bfc6203086dd496247e905b84704343 ]
+[ Upstream commit 3c82e199d411af3a0fff00ca3c54baaf04abbbb3 ]
 
-Several tc-testing cases assert an exact bytes/packets value from a single
-injected frame, but count every frame that traverses an egress qdisc (or
-match with "protocol all"). Every case creates a fresh veth pair (and, for
-the gso_skb cases, a netdevsim device) and brings it up with IPv6 enabled;
-a device whose link-local autoconfiguration runs then emits neighbour
-solicitations, MLD reports and router solicitations for a few seconds.
-Those are ordinary Ethernet frames (0x86DD) and are counted too, so the
-exact assertions race with the autoconf burst and fail intermittently. The
-$DEV0 peer of the veth pair lives in the init netns, so its frames follow
-the init-netns IPv6 sysctls.
+Use literal blocks for console I/O to separate it from the
+surrounding text. Otherwise the lines run together, without any
+clear break before or after the commands.
 
-Conditions to recreate the bug:
-Run the affected cases with IPv6 enabled (the tdc default) on net-next
-(7.3.0-rc6+). 4e6b fails intermittently (4/6 here); the four netdevsim
-"gso_skb" cases fail intermittently too (fb6c 1/25, 0235 4/15, 476f 4/8).
-1922 did not trip in the sampled runs but shares the same setup and is
-fixed for uniformity. Each failure carries a stray autoconf frame, e.g.
-"bytes: 98 != 188".
-
-The Fix:
-Fix the affected cases:
-
- - actions/ife.json 4e6b injects only an 0xED3E frame but matches with
-   "protocol all"; scope the filter to that ethertype.
-
- - The four netdevsim "gso_skb" cases (fb6c, 1922, 476f, 0235) create $ETH
-   from within the case and bring it up immediately before installing the
-   qdiscs, so the autoconf burst overlaps the measurement. Set
-   "addrgenmode none" before the link is brought up, so the device
-   generates no link-local address and the counter holds only the injected
-   packet. IPv6 stays usable (a manually added address still works), so
-   cases that exercise IPv6 are unaffected. On a kernel without IPv6
-   (CONFIG_IPV6=n, or booted with ipv6.disable=1) the attribute is not
-   available, so the line is made non-fatal like every neighbouring setup
-   line.
-
-With this change the affected cases pass 20/20, and the whole ife.json
-(51/51) and infra/qdiscs.json (48/48) suites pass, as do the protocol-ipv6
-matchall cases (filters/matchall.json 0596, 41df, 8bd2, 2a4a).
-
-Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Victor Nogueira <victor@mojatatu.com>
-Link: https://patch.msgid.link/QDISC-L9J8.v1.r0.20261014162217-1@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260921044713.93122-1-rdunlap@infradead.org
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending **YES** for 7.3.y. This is a test-only fix with no
-runtime risk: it stops five tc-testing cases that exist in this tree
-from failing at random, and it applies cleanly.
+Backport `3c82e199d411` to the checked-out **v7.3.6** tree. I reproduced
+the defect in the generated SPI ABI reference. The three `new_device`
+commands render in one ordinary paragraph, and the `delete_device`
+command runs into its example label. With the patch, Sphinx emits two
+preformatted blocks and preserves all four commands exactly. The patch
+applies cleanly.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `selftests: tc-testing:`, verb "keep". It makes flaky
-  exact-counter test cases deterministic.
-- **1.2 Tags:** Reviewed-by Jamal Hadi Salim (tc maintainer), SoB Victor
-  Nogueira (the author), SoB Jakub Kicinski (net maintainer) and a
-  patch.msgid Link. There is no Fixes:, Reported-by: or Cc: stable.
-- **1.3 Body:** Five cases check an exact bytes/packets count after
-  injecting one frame. But they count every frame on the qdisc, or match
-  with "protocol all". New veth and netdevsim devices send IPv6 link-
-  local autoconf traffic (neighbour solicitations, MLD reports, router
-  solicitations) for a few seconds, and those frames get counted too.
-  The result is intermittent failures such as "bytes: 98 != 188". The
-  author measured failure rates of 4/6 (4e6b), 1/25 (fb6c), 4/15 (0235)
-  and 4/8 (476f).
-- **1.4 Hidden fix?** It is plainly a fix for flaky tests, not a kernel
-  bug.
+- **1.1 Record:** The subsystem is `spi: spi-master`. The action is “use
+  literal blocks” to preserve command boundaries in the rendered
+  documentation.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Randy Dunlap
+  <rdunlap@infradead.org>`, the `Link` to the submission, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There are no reporter,
+  tester, reviewer, acknowledgment, `Fixes`, or stable-copy trailers.
+  [Submission link](https://patch.msgid.link/20260921044713.93122-1-
+  rdunlap@infradead.org)
+- **1.3 Record:** The author describes a visible symptom and its cause.
+  Ordinary paragraph formatting lets console lines run together. The
+  message gives no affected version, crash, or runtime failure.
+- **1.4 Record:** The subject describes the documentation fix directly.
+  The diff contains no hidden kernel behavior change.
 
-## Phase 2: Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Scope:** 2 files, +5/−1, all in JSON test definitions.
-- **2.2 Changes:**
-  - In `ife.json` case 4e6b, the filter changes from `protocol all` to
-    `protocol 0xED3E`. Only the injected IFE frame can now reach the
-    decode action.
-  - In `qdiscs.json`, cases fb6c, 1922, 476f and 0235 add `$IP link set
-    dev $ETH addrgenmode none || true` before the link is brought up, so
-    no link-local autoconf traffic is sent.
-- **2.3 Category:** Test reliability, a race between the measurement and
-  background traffic.
-- **2.4 Quality:** Obviously correct. The new setup line ends in `||
-  true`, so it is harmless on kernels built without IPv6. The expected
-  values are unchanged.
+- **2.1 Record:** One ABI document changes, with four insertions and two
+  deletions across two hunks. No function changes. [Affected
+  file](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-spi-
+  master:20)
+- **2.2 Record:** Each hunk changes `Example:` to `Example::` and
+  inserts a blank line. The first applies to three device-creation
+  examples, the second to one removal example.
+- **2.3 Record:** The defect is in documentation rendering. Before the
+  change, the HTML puts each label and its commands in a `<p>`.
+  Afterward, the label has its own paragraph and the commands occupy a
+  `<pre>` block.
+- **2.4 Record:** A focused before-and-after Sphinx build verified the
+  intended output. Both versions built successfully with warnings
+  treated as errors, and all four rendered command strings matched the
+  source. The edit is confined to the two example labels and their
+  spacing.
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 / 3.2:** There is no Fixes: tag. The affected cases came from
-  1704cc8640702 (the multiq/taprio gso_skb tests) and a4004aa0debf6 (the
-  IFE truncated-header test). `git merge-base --is-ancestor` confirms
-  both are in v7.3.
-- **3.3:** Upstream there are no later commits to these two files after
-  eeb63e1e0bfc6 and no revert. The commit stands alone.
-- **3.4:** Victor Nogueira (Mojatatu) wrote the tests being fixed and is
-  a regular tc-testing contributor.
-- **3.5:** No prerequisites. `git apply --check` passes on 7.3.6.
+- **3.1 Record:** Blame attributes both labels and their command lines
+  to `036d4b059be01`, “docs: spi: add documentation for userspace device
+  instantiation.” That commit entered with v7.3 and was present by
+  v7.3-rc1.
+- **3.2 Record:** There is no `Fixes` trailer to follow. An ancestry
+  check independently confirmed that the introducing commit is in local
+  `HEAD`.
+- **3.3 Record:** The file’s local history contains only its creation.
+  The upstream file history shows the candidate as the next change.
+- **3.4 Record:** `MAINTAINERS` lists Randy Dunlap as a documentation
+  reviewer. His history includes an SPI documentation formatting fix,
+  `afd2a4ae296d5`, and a contemporaneous PCI ABI literal-block fix,
+  `c6a6c48034b99`. [Documentation maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:7793)
+- **3.5 Record:** The documented sysfs interface was introduced by
+  `e0db3f62dbe6b`, which is in `HEAD`. The formatting change is
+  standalone and needs no parser or driver prerequisite.
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1:** `b4 dig` found a single v1, "[PATCH net-next] …", sent
-  2026-10-15. Patchwork-bot confirms it was applied to net-next.
-- **4.2:** Reviewed by Jamal Hadi Salim and merged by Jakub Kicinski.
-- **4.3:** No external bug report; the author measured the failure rates
-  themselves.
-- **4.4:** Not part of a series.
-- **4.5:** The thread has no stable nomination and no objections. I did
-  not search the stable list separately.
+- **4.1 Record:** `b4 dig` found the submission by author and subject
+  after its patch-ID lookup returned a server error. It found one
+  revision, v1. The retrieved thread contains the patch and Mark Brown’s
+  acceptance reply, with no objection, requested revision, or stable
+  nomination. [Original submission](https://lore.kernel.org/linux-
+  spi/20260921044713.93122-1-rdunlap@infradead.org/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  spi/178998119672.153388.4193614944500459208.b4-ty@b4/)
+- **4.2 Record:** Recipients included SPI maintainer Mark Brown,
+  original ABI author Vishwaroop A, Jonathan Corbet, Shuah Khan, and the
+  kernel, SPI, and documentation lists. Brown’s reply confirms
+  maintainer acceptance. [SPI maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25838)
+- **4.3 Record:** The commit links to the patch submission. The issue
+  search found the same two-message thread. An independent user report
+  and affected-user count are unverified.
+- **4.4 Record:** The maintainer identified the submission as `[1/1]`.
+  The revision and SPI-list searches found no companion patch.
+- **4.5 Record:** Stable-archive searches by subject and by filename
+  plus symptom returned no matches. The verdict does not depend on
+  mailing-list nomination.
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1–5.4:** Not applicable; the change is JSON test data only, with
-  no kernel functions. tdc runs these setup commands as shell commands.
-- **5.5:** The same pattern (fresh device, exact counters) could exist
-  in other tdc cases. This commit fixes only the five that failed in the
-  author's runs.
+- **5.1 Record:** No kernel or documentation-tool function is modified.
+- **5.2 Record:** No changed function has callers to trace. The consumer
+  of the edited text is the admin guide’s `kernel-abi:: testing`
+  directive. [ABI reference](/home/sasha/linux-cve/Documentation/admin-
+  guide/abi-testing.rst:21)
+- **5.3 Record:** The directive obtains the ABI parser’s generated
+  reStructuredText and passes it to Sphinx’s nested parser. This is the
+  rendering path exercised by the test. [Sphinx
+  extension](/home/sasha/linux-
+  cve/Documentation/sphinx/kernel_abi.py:127)
+- **5.4 Record:** Readers encounter the defect by opening the generated
+  ABI reference. Executing a command, accessing hardware, or entering a
+  kernel syscall path is unnecessary.
+- **5.5 Record:** The local SPI device-instantiation guide already uses
+  `Examples::` for commands addressing these same sysfs files. [SPI
+  guide](/home/sasha/linux-cve/Documentation/spi/instantiating-
+  devices.rst:56)
 
-## Phase 6: This tree (v7.3.6)
+### Phase 6 — Applicability to this checkout
 
-- **6.1:** All five cases exist with the pre-fix lines. In this tree,
-  4e6b uses `protocol all` (`ife.json:1411`), and fb6c, 1922, 476f and
-  0235 bring `$ETH` up right after creating the netdevsim device
-  (`qdiscs.json:1558/1601/1643/1683`).
-- **6.2:** Applies cleanly.
-- **6.3:** No equivalent fix is already present.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. Both affected labels are present at lines 20 and 33.
+  [Local ABI entry](/home/sasha/linux-
+  cve/Documentation/ABI/testing/sysfs-class-spi-master:20)
+- **6.2 Record:** The local file and the candidate’s parent have the
+  identical blob ID `0a524fcd96d25`. `git apply --check` succeeded
+  without adjustment.
+- **6.3 Record:** The file history has no intervening fix, and the local
+  HTML render independently confirms that the defect persists.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1:** Selftests for net/sched. They run in CI (tdc), so they affect
-  kernel users only indirectly.
-- **7.2:** tc-testing is actively developed. 7.3.y has taken 86 selftest
-  commits since v7.3, including flake fixes such as `61281b6c9231b
-  selftests/bpf: Time tc_edt from its first packet with data`.
+- **7.1 Record:** SPI userspace ABI documentation is subsystem-specific.
+  Its criticality is **PERIPHERAL** for this change because the affected
+  output is a reference page.
+- **7.2 Record:** The local SPI subsystem history shows active driver
+  maintenance, including DMA and interrupt fixes. The affected ABI file
+  has had one local commit since creation.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1:** It affects people who run tdc against 7.3.y: CI systems and
-  stable validation.
-- **8.2:** It triggers often with IPv6 enabled, which is the tdc default
-  (4/6 runs for 4e6b).
-- **8.3:** The failures are false test failures with no kernel impact.
-  Severity is LOW for the kernel, but they create noise when validating
-  stable releases.
-- **8.4:** The benefit is reliable stable test runs for tests that exist
-  in this tree. The risk is essentially zero because no kernel code
-  changes.
+- **8.1 Record:** The affected population is readers consulting the SPI
+  `new_device` and `delete_device` ABI examples. The underlying sysfs
+  handlers exist under `CONFIG_SPI_DYNAMIC`. [SPI
+  implementation](/home/sasha/linux-cve/drivers/spi/spi.c:302)
+- **8.2 Record:** Rendering and viewing the page exposes the issue
+  deterministically. Reading it requires no device access or elevated
+  privileges.
+- **8.3 Record:** Severity is **LOW**. The demonstrated failure is loss
+  of visual command boundaries. No runtime failure was reported in the
+  submission or observed in the documentation test.
+- **8.4 Record:** The benefit is modest and verified. Readers can
+  distinguish three alternative creation commands and the separate
+  removal command. Regression risk is very low given the exact preimage,
+  unchanged command text, and successful render.
 
-## Phase 9: Synthesis
+### Phase 9 — Stable decision
 
-**For backporting:**
-- The flaky tests exist in 7.3.y.
-- The fix is tiny and obviously correct, and the tc maintainer reviewed
-  it.
-- It applies cleanly.
-- 7.3.y routinely takes selftest reliability fixes.
+- **9.1 Record:** Evidence favoring backporting is the reproduced
+  defect, verified output correction, standalone diff, and exact
+  applicability. The limiting factor is low severity. The number of
+  readers affected is unknown and carries no weight in the decision.
+- **9.2 Record:** The six requested criteria assess as follows. The
+  local stable rules exclude trivial edits *without user benefit*. The
+  render test establishes a concrete benefit here. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
-**Against:**
-- No kernel bug is fixed.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Before-and-after Sphinx builds
+  verified both blocks |
+  | Fixes a real user-facing defect | PASS | Local HTML collapses
+  command boundaries |
+  | Important runtime or security issue | FAIL | Low-severity
+  documentation defect |
+  | Small and contained | PASS | One file, +4/−2 |
+  | No new feature or API | PASS | Only example markup changes |
+  | Applies to this tree | PASS | Identical preimage and successful
+  apply check |
 
-**Stable rules checklist:**
-1. Correct and tested: PASS (20/20 runs, full suites pass, reviewed).
-2. Real bug: PASS (a real test flake hitting CI).
-3. Important: borderline in general, but PASS under the usual selftest-
-   fix practice.
-4. Small: PASS (+5/−1).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
+- **9.3 Record:** The documentation-fix exception applies. The change
+  corrects how existing ABI instructions are presented to readers.
+- **9.4 Record:** The verified readability improvement and very low
+  regression risk justify inclusion in this checkout.
 
-**Exception category:** Test fix, with no runtime risk.
+### Verification
 
-## Verification
-
-- [Phase 1] I read the commit message and tags: Reviewed-by Jamal, SoB
-  Kuba, no Fixes:/Reported-by.
-- [Phase 2] I reviewed the diff (+5/−1, JSON only) and `git diff --stat`
-  of eeb63e1e0bfc6.
-- [Phase 3] I confirmed with `git merge-base --is-ancestor` that
-  1704cc8640702 and a4004aa0debf6 are in v7.3.
-- [Phase 3] `git log eeb63e1e0bfc6..master` on both files found no
-  follow-ups or reverts.
-- [Phase 4] `b4 dig -a` found only v1. The saved mbox shows the
-  patchwork "applied to net-next" note, with no stable discussion or
-  objections.
-- [Phase 6] `git describe` reports v7.3.6. Grepping the files showed all
-  five cases with the pre-fix lines. `git apply --check` was clean.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/` showed 86
-  selftest commits in 7.3.y, including flake fixes.
-- UNVERIFIED: I did not run tdc locally to reproduce the flakiness. The
-  failure rates are the author's numbers.
+- **Phase 1:** Read the upstream commit subject, body, author, and
+  trailers with `git show` and compared them with the supplied message.
+- **Phase 2:** Inspected `git show --numstat`, both hunks, and the
+  numbered local file. Built isolated before-and-after HTML with the
+  checkout’s ABI extension. An initial single-page build warned about
+  the omitted ABI file index. Including both admin-guide pages resolved
+  those warnings. The final `sphinx -W` builds passed and HTML
+  inspection verified all four commands.
+- **Phase 3:** Ran line-range blame, inspected the introducing commit,
+  checked release and `HEAD` ancestry with `git merge-base --is-
+  ancestor`, and searched path-limited file and author history. Checked
+  Dunlap’s and Brown’s roles against `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read both messages and compared the submitted hunks with the
+  commit. Direct web fetches returned access errors. Archive queries
+  through `liblore` recovered the SPI and issue-search results and
+  returned no matches for the two stable-list searches.
+- **Phase 5:** Semcode was unavailable. Inspected the directive, parser
+  call sites, SPI handlers, and companion guide using scoped source
+  searches.
+- **Phase 6:** Checked the version tag, Makefile, `HEAD`, local file
+  status, preimage blob, path history, `git diff --check`, and `git
+  apply --check`. The target file was clean and the patch applied in
+  check mode.
+- **Phase 7:** Read the SPI and documentation maintainer entries and
+  inspected the latest 20 path-limited SPI history entries alongside the
+  target file’s history.
+- **Phase 8:** Compared the actual HTML elements and command strings,
+  then checked the diff scope and driver configuration guard to
+  distinguish reader impact from runtime impact.
+- **Phase 9:** Compared the verified findings with the checkout’s stable
+  rules and the requested documentation exception. Independent user
+  incidence remains unverified.
 
 **YES**
 
- tools/testing/selftests/tc-testing/tc-tests/actions/ife.json  | 2 +-
- tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ Documentation/ABI/testing/sysfs-class-spi-master | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-index ece7ec41bf997..135e9fdc6e026 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-@@ -1408,7 +1408,7 @@
-                 "packet": "Ether(type=0xED3E) / Raw(b'\\x00\\x02\\xaa')"
-             }
-         ],
--        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol all matchall action ife decode pipe index 10",
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol 0xED3E matchall action ife decode pipe index 10",
-         "expExitCode": "0",
-         "verifyCmd": "$TC -s -j actions get action ife index 10",
-         "matchJSON": [
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-index 0cf12c50fb74b..556a1dda10472 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-@@ -1555,6 +1555,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1598,6 +1599,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1640,6 +1642,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1680,6 +1683,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
+diff --git a/Documentation/ABI/testing/sysfs-class-spi-master b/Documentation/ABI/testing/sysfs-class-spi-master
+index 0a524fcd96d25..4e1e8a7ca83c6 100644
+--- a/Documentation/ABI/testing/sysfs-class-spi-master
++++ b/Documentation/ABI/testing/sysfs-class-spi-master
+@@ -17,7 +17,8 @@ Description:	(WO) Instantiate a new SPI device on bus B, where B
+ 		with delete_device; platform and DT devices are not
+ 		affected.
+ 
+-		Example:
++		Example::
++
+ 		# echo spidev 0 > /sys/class/spi_master/spi0/new_device
+ 		# echo spidev 0 10000000 > /sys/class/spi_master/spi0/new_device
+ 		# echo spidev 0 10000000 3 > /sys/class/spi_master/spi0/new_device
+@@ -30,5 +31,6 @@ Description:	(WO) Remove a SPI device previously created via
+ 		new_device. Takes a single parameter: the chip select
+ 		number of the device to remove.
+ 
+-		Example:
++		Example::
++
+ 		# echo 0 > /sys/class/spi_master/spi0/delete_device
 -- 
 2.53.0
 
