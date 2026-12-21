@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863663;
-	b=4fMX0tskeT8Yje5+ynTsntvu7lL89grzUoCaHZyKMoyw/Yu1JLY4BmG462ydsgsWOit8
-	 lX3bp4lEBSx387W7P7ucTPQn9vowEGkNdt2JyvHmEAOXV8iJhuuYivNkWKDRaaSE/7YNZ
-	 RD7RIGnOddNtxECwK8vzlORVkYRjWMRZQf7s3UIVBsoJ40I0h0lHbtqr6fhp98Lg1dfNc
-	 bfik4V3CzkEEW0jWYYDT97xzxO4bfZWiFczNN0t0CfkQ2xYncxXkY6LSIUiVTXIAJYinj
-	 jV1IQbb2TbLDm2/TZvxsXfWeC/OQsqCU1HnxVQMldUD7dfjExX9+yEPPgzBNOqJ32kg==
+	t=1797863668;
+	b=AqsMPMhBuklYH7qFivrhhc364/F74aY01fnn217WJzb5ODmWktKz2AJ8TcH9C510IOdE
+	 wd9UVV8SP/aVSdOO181alwQf6vdVmD3B8wnqehPdg/qejTtIOAo/gmqI00eB4GKjlUcw5
+	 zRPx0rSXh59Rpir1fVZ31N28aAifyb4D4ege/lGZ8pkLRlAz8keCQ+vr0PtPYgWrtpODL
+	 OfP8O3Zo1+osBfr6E7PfsTpK6YIXfXOb5gaoWbuEGc3rXmm6udMerDTkc1rgv3AYMVX2t
+	 OWNYegKRwiSJiCSVGPUaDuRCUE9gunb7UF/5jL4o2iFSRLJRJVviddZeyE1vO6q5eBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863663;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
-	b=32z0TaJwzAjITdRzMrXIiL4JcZalrefR9bSAX4uQ89loOAmZuuD8jmD4vjC9pk1lhOWr
-	 O7g7wo/D9MZnGABAqkpIF64nCb4fvSF2pp8UU4sJ74KV/vRbO35e/nDKl131k+XBTCUJU
-	 4qUJtgJ9OY6SlfBi5PRPwAWIlw/ijuA/NAHo4vygjdRwo/aDtgmUtJ8TPNMCjXUi52ME4
-	 5VPogSl82aOIqKB6zto3ZAKw1U0hCl2lppCIf+AF22FvQtlDagDoGWSmzugwUSRqQMuoY
-	 Th4Ie8RytBDiPjx4II7XVGJuzayeAU9x44lGBYJ7RcDauOCzwwcgYkGEydtYkSQwxIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863668;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YXvNu/hCaRoGAY6re9DpBdrgU0CPCUcH1qf+2axAe7E=;
+	b=Ige94EQc5x9tapPiuxZeP1SiuzOHpqpIzGMeRCNQkFtNGuhJur5oNFJvYWqzDVpMwJC6
+	 tMiCtB0jrMnwm4VxFLEK6ctIuLqLiY/87vOU3xSep1figBf666QfjGBU+G+fgwTF97qTK
+	 pV5MgEB8wc/9JQFVNKOfhI1Z8SMWZDlMGjk9FsOQLOsR2OiyJ+RuYZjH27tJWFRJaNvKr
+	 GntAOoAUHR676dF8Byi47bTIzll7Jg+oD+FZfV5H70moYV18NDRs2kHlVhOBFUEUW7mEE
+	 blVzUGgfGZVZ6fiS6yvIR0xqDXL7zEaw3x3YR1MZqySp5aq5GPWS/RLTRhB70vkdeCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg;
-	arc=none smtp.remote-ip=83.166.143.170
-Received: from smtp-8faa.mail.infomaniak.ch (smtp-8faa.mail.infomaniak.ch [83.166.143.170])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ipFtKbxG;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AC4606A6A2
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AC4606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B34606A31A;
+	Mon, 21 Dec 2026 14:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B34606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg
-Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtLNz3RCRztQM;
-	Mon, 21 Dec 2026 15:34:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797863651;
-	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OgrCipKg7eFxLCbILQISG3uIBe+GXrAjBphexqPsGyhE1VfVJTAcKs6Jpp4Z/u0sL
-	 Z5BRzD/8tw3ZMDACQbkfg7VXcxAKEpTQZIaqaFwH0Q1BrKGNGn4u14KAV6yGmbByrP
-	 +YX0mNuMOF9khsUtL+Bj0dkF4iK7svV1zm0ecZNE=
-Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtLNw3GqHzJNB;
-	Mon, 21 Dec 2026 15:34:08 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:34:03 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Paul Moore <paul@paul-moore.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
-	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <20261221.Gie0aere7fiz@digikod.net>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com>
- <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
- <20261219.phepheiYa2ih@digikod.net>
- <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ipFtKbxG
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUGSC174184;
+	Mon, 21 Dec 2026 14:34:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=YXvNu/hCaRoGAY6re
+	9DpBdrgU0CPCUcH1qf+2axAe7E=; b=ipFtKbxGtHoOGAPITiueQXAbp+KfNZWx+
+	SqnvzQf6TJ9GfT+SzEIkt3OcmycCnhoUahj1z0vAV3H/eMPECO2WJJ00h0yHjKBo
+	PgPzbSnaColno0z3ng46AejsV0VW7eWyCT+X/ZWtl2nXxuogX0XtryfMcBnjzsCP
+	jRSrJvWd+kotaKphr1N/vfNk4Z9i2sL0hUW1R79NdKLroMssrZ8QCByz25kRymkH
+	WAnpNtQF37q2R+WijCjDt1VGIamx4ueeuAz0d6nWKtDtxnTCurPYSRnrrTwCnN3g
+	sXXdyTW45yEN59RKX7p3POjnOiaZDUn4LK74Pm8x57AMQjJOc/pjA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpar8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:34:07 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYEon3326929;
+	Mon, 21 Dec 2026 14:34:06 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xycwb6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:34:06 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEY5WX31719948
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:34:05 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5021958064;
+	Mon, 21 Dec 2026 14:34:05 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D224258052;
+	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Vipin Sharma <vipinsh@google.com>,
+        Raghavendra Rao Ananta <rananta@google.com>,
+        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
+        Josh Hilke <jrhilke@google.com>,
+        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
+        linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH 15/15] vfio: selftests: Test sPAPR DMA window failures
+Date: Mon, 21 Dec 2026 20:01:09 +0530
+Message-ID: <20261221143109.90438-16-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,142 +106,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
-X-Infomaniak-Routing: alpha
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Nvw0nD8oRBGvjnqAr7au_ypyO6g2HhpP
+X-Proofpoint-GUID: 1SwBG7NwhzJ4P7A6sdvtD-KIMjUQ4VZT
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2938df cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=KStT5h2BCY5t2cmy8UYA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1Lnr9nBIRsXV
+ VUIA46X2ap7q+U/7w3/iN5kw2RdlSGUToYh9g2NB+COB83Qdg1NX2P/WYbyhSzHiD55OrbwGz3N
+ egaxhctS0pbSyt6iny1gl0FDbVAMqsU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX54y+pGPkSiOW
+ hkMpiuK/6bbVwrlFPza9ma+3P5zU+V5O6ejKXrslb6S8YiJVUPwj5+sKxq7QZZffPzimWRihDmc
+ yaON43Ems7fzkasptVfuQ6XzFi8wbX8HXpboDCisvhUgDZCYCucGpGU1l+v3vb7c1yosssXYbiL
+ kRn5n2L5jru69T42OcpJnzPQOxCqqjc8BKhhh3K28X+b2lnozC8fm6jhJnZN/DY03Vg+Ej3E+ri
+ Ed9oqTdpnrkayxi4hblItND0BTI9ryCdH/uO++Kjixxd/kX1Z/7AFqOTFPru3yuiK7JH6xN6ECE
+ fe5IJFUFLJN2gu+bzIEZZqpxSy+LFIsCutOT8J4TY+xbTcyD7MWrkOIcsjievNYEdNMx2cz+UdK
+ nz6okPDThzj37AsdVfeoc43BmbQoYgC5C/QdZWeBI6cxTP6tDFBB1GzAxBYCEhotsn+QlGVi/pj
+ XG2qeudr2NU8cQIM8PQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210035
 
-On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
-> On Sat, Dec 19, 2026 at 5:34 PM Mickaël Salaün <mic@digikod.net> wrote:
-> > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> > > On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
-> > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > > > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > > > > > >
-> > > > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > > > > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > > > > > other stacked LSMs should not have to authorize these capabilities,
-> > > > > > > which may mean something else for their security model.  This also hides
-> > > > > > > these capability uses from LSMs that restrict capability use in general:
-> > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > > > > > from managing AppArmor policy.
-> > > > > > >
-> > > > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > > > > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > > > > > see these checks, so LSMs that only implement the capable hook are still
-> > > > > > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > > > > > the capability guards, so that BPF LSM programs can tell these checks
-> > > > > > > apart, and so that an LSM calling the helper can recognize its own
-> > > > > > > checks.  Landlock implements this hook in the next commit.
-> > > > > > >
-> > > > > > > The new hook changes nothing for current users of the capable hook, and
-> > > > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > > > > > the caller's would not keep this property: BPF LSM programs attached to
-> > > > > > > the capable hook would start seeing, and could deny, these checks after
-> > > > > > > a kernel update, and the other MAC LSMs would be asked about another
-> > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > > > > > explicitly ignore the flagged checks.
-> > > > > > >
-> > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > > > Cc: Günther Noack <gnoack@google.com>
-> > > > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > > > > > ---
-> > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > > > >  include/linux/security.h      |  9 +++++++
-> > > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > > > > > >  3 files changed, 58 insertions(+)
-> > > > > >
-> > > > > > My apologies, you had a couple of patchsets in flight with similar
-> > > > > > names and when I was clearing out my review queue I mistakenly thought
-> > > > > > this was superseeded by the patchset below (based solely on the name).
-> > > > > > I'll try to get to this today, this weekend, or early next week.
-> > > > > >
-> > > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
-> > > > >
-> > > > > I'm quickly skimming the code and descriptions and I thought I would
-> > > > > put this out for a quick sanity check: this patchset allows any LSM
-> > > > > that registers a security_capable_lsm() to enforce policy on other
-> > > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
-> > > >
-> > > > Yes.
-> > > >
-> > > > I was wondering whether there would be objections on those grounds.  But
-> > > > it's what landmark needs (well, wants).
-> > >
-> > > Yeah, to be honest I'm kinda surprised this was even proposed, but I
-> > > guess it doesn't hurt to toss an idea out to see if there is any
-> > > interest.  However, in this particular case I'm not convinced the new
-> > > security_capable_lsm() hook has much value as it is currently
-> > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-> > > behavior in SELinux at this moment (patch 5/6).
-> > >
-> > > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-> > > is being introduced as a way of enforcing a capability check on a
-> > > specific LSM.  Unfortunately, the only LSM to register a callback in
-> > > this patchset is Landlock, and it ignores the LSM parameter, removing
-> > > the only thing that makes this hook unique, effectively turning this
-> > > into another security_capable() hook.  This is not a very convincing
-> > > argument for the new hook.
-> >
-> > The reason for the separate hook is to preserve what the existing
-> > capable hook sees. These call sites deliberately use cap_capable() so
-> > that existing capable consumers aren't asked to authorize capability
-> > checks that guard another LSM's policy. Changing the call sites to
-> > security_capable() would expose these checks to those consumers,
-> > including existing BPF LSM programs. The separate hook keeps the
-> > commoncap check and lets interested consumers opt in.
-> >
-> > Landlock applies the same restriction in both hooks, but the distinction
-> > is which consumers are called, not how Landlock decides. Landlock
-> > doesn't need the LSM ID, and I'd leave it out unless there's a concrete
-> > use for it.
-> 
-> There is no practical distinction in this patchset, and the argument
-> that this new hook is different from the existing security_capable()
-> hook simply because no other LSMs (currently) provide a callback
-> implementation is tenuous at best.
+Exercise failed dynamic DMA window creation and removal.
 
-Does that mean that you're ok to just use the security_capable() hook?
+  remove_failure_keeps_ownership
+                   the kernel refuses to remove a window at an
+                   address outside of all windows
+  failed_create_keeps_active_window
+                   a window size that is not a power of two is
+                   refused
 
-How would current LSMs handle their own capability checks?
+Verify that the unsuccessful operations preserve window ownership and
+the active window, and that the platform default window is untouched.
 
-> 
-> > > Even if Landlock incorporated the specified LSM into the capability
-> > > check, I'm not convinced this is a good idea, or even in keeping with
-> > > the basic concept of capabilities.  If Landlock wants to enfoce
-> > > capability restrictions on other LSMs, LSMs that have explicitly
-> > > avoided this in the past, I think Landlock first needs to convince
-> > > those other LSMs to use security_capable().
-> >
-> > Wherever the kernel checks a task's capability to authorize an
-> > operation, that check should be subject to LSM mediation. That includes
-> > checks made by SELinux. A direct call to cap_capable() checks the
-> > capability without invoking the LSM capability hooks, so other stacked
-> > LSMs cannot deny that capability use at this call site.
-> >
-> > In the SELinux case, Landlock would enforce the task's restriction on
-> > using CAP_MAC_ADMIN, not decide what a security context means or
-> > whether SELinux policy allows the operation. SELinux would still make
-> > its own policy decision. I'd keep SELinux in scope for the design
-> > discussion: the goal is to mediate the task's use of the capability
-> > without changing what existing capable consumers see or how SELinux
-> > makes its own policy decision.
-> 
-> As I mentioned in my last response, I see no reason to change the
-> existing SELinux behavior.
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+---
+ .../selftests/vfio/vfio_spapr_ddw_test.c      | 139 ++++++++++++++++++
+ 1 file changed, 139 insertions(+)
 
-Do you think SELinux is special wrt capability checks?
+diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
+index 316f37e4c4e0..afdb051ae2b7 100644
+--- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
++++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
+@@ -1164,6 +1164,145 @@ TEST_F(vfio_spapr_ddw_test, map_tracked_region_rejected)
+ 	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
+ }
+ 
++/*
++ * Pick an address that no window of the container contains, for a removal
++ * that the kernel must refuse. The kernel removes the window that contains the
++ * address, whichever it is, so the address must not lie in the default window
++ * either, which the platform may allow to be removed. Address 0 is left out as
++ * well: with a pending default window the kernel takes it for a request for
++ * that window and returns success. Returns false if there is no such address.
++ */
++static bool ddw_outside_address(const struct iommu_spapr *spapr, u64 *addr)
++{
++	const struct iommu_spapr_window *ddw = &spapr->ddw;
++	u64 cand[2];
++	int i;
++
++	/*
++	 * Just above the window, and one window size below its start, unless
++	 * that wraps around.
++	 */
++	if (check_add_overflow(ddw->start, ddw->size, &cand[0]))
++		cand[0] = 0;
++	cand[1] = ddw->start >= ddw->size ? ddw->start - ddw->size : 0;
++
++	for (i = 0; i < ARRAY_SIZE(cand); i++) {
++		if (!cand[i] ||
++		    iommu_spapr_iova_inside_window(&spapr->default_window, cand[i], 1) ||
++		    iommu_spapr_iova_inside_window(ddw, cand[i], 1))
++			continue;
++
++		*addr = cand[i];
++		return true;
++	}
++
++	return false;
++}
++
++TEST_F(vfio_spapr_ddw_test, remove_failure_keeps_ownership)
++{
++	struct iommu_spapr *spapr = self->spapr;
++	struct iommu_spapr_window saved, current;
++	u32 page_shift;
++	u64 bogus;
++	int ret;
++
++	SKIP_IF_NO_DDW(self);
++
++	page_shift = ddw_page_shift(spapr);
++	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
++					    ddw_size(page_shift),
++					    spapr->levels ?: 1));
++	saved = spapr->ddw;
++
++	if (!ddw_outside_address(spapr, &bogus)) {
++		ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++		SKIP(return, "No address outside of both windows\n");
++	}
++
++	/*
++	 * Make the library ask the kernel to remove a window that does not
++	 * exist, which fails, by pointing it at the wrong address. Put the
++	 * address back before anything is asserted, so that a failing
++	 * assertion leaves the teardown with the real window. If the kernel
++	 * did remove something, the library has dropped its own bookkeeping
++	 * and there is nothing to put back.
++	 */
++	spapr->ddw.start = bogus;
++	ret = iommu_spapr_ddw_remove(self->iommu);
++	if (ret)
++		spapr->ddw.start = saved.start;
++
++	ASSERT_EQ(-EINVAL, ret);
++
++	/* The window is still live, so it stays owned and active. */
++	ASSERT_TRUE(spapr->ddw.valid);
++	ASSERT_TRUE(spapr->ddw.owned);
++	ASSERT_EQ(saved.start, spapr->ddw.start);
++	ASSERT_EQ(saved.size, spapr->ddw.size);
++	ASSERT_EQ(saved.page_shift, spapr->ddw.page_shift);
++	ASSERT_EQ(spapr->active, &spapr->ddw);
++	ASSERT_TRUE(spapr->default_window.valid);
++	ASSERT_FALSE(spapr->default_window.owned);
++
++	/* The kernel still reports the platform default window unchanged. */
++	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &current));
++	ASSERT_EQ(spapr->default_window.start, current.start);
++	ASSERT_EQ(spapr->default_window.size, current.size);
++
++	/* The removal works with the right address, and only once. */
++	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++	ASSERT_FALSE(spapr->ddw.valid);
++	ASSERT_EQ(spapr->active, &spapr->default_window);
++	ASSERT_EQ(-EINVAL, vfio_iommu_spapr_tce_remove_window(self->iommu, saved.start));
++}
++
++TEST_F(vfio_spapr_ddw_test, failed_create_keeps_active_window)
++{
++	struct iommu_spapr *spapr = self->spapr;
++	struct iommu_spapr_window current;
++	struct iommu_iova_range *ranges;
++	u32 page_shift, nranges;
++	u64 size;
++
++	SKIP_IF_NO_DDW(self);
++
++	page_shift = ddw_page_shift(spapr);
++	size = ddw_size(page_shift);
++
++	/*
++	 * A window size that is not a power of two. The library passes it on,
++	 * and the PowerNV and pseries window code of the kernel both reject it
++	 * with -EINVAL. The request stays small, unlike an unsupported size.
++	 */
++	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, page_shift,
++						  size + (1ULL << page_shift),
++						  spapr->levels ?: 1));
++
++	ASSERT_FALSE(spapr->ddw.valid);
++	ASSERT_FALSE(spapr->ddw.owned);
++	ASSERT_EQ(spapr->active, &spapr->default_window);
++
++	/* The kernel still reports the platform default window unchanged. */
++	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &current));
++	ASSERT_EQ(spapr->default_window.start, current.start);
++	ASSERT_EQ(spapr->default_window.size, current.size);
++
++	/* IOVA allocation still comes from the default window. */
++	ranges = iommu_iova_ranges(self->iommu, &nranges);
++	ASSERT_NE(NULL, ranges);
++	ASSERT_EQ(1, nranges);
++	ASSERT_EQ(ranges[0].start, spapr->default_window.start);
++	ASSERT_EQ(ranges[0].last,
++		  spapr->default_window.start + spapr->default_window.size - 1);
++	free(ranges);
++
++	/* The platform is unharmed: a valid request still works. */
++	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
++					    spapr->levels ?: 1));
++	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++}
++
+ static bool is_bdf_str(const char *str)
+ {
+ 	unsigned int s, b, d, f;
+-- 
+2.54.0
 
-Why do you think SELinux behavior would be changed with this series?
