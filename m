@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829965;
-	b=qUg6ebTP2vLUwoTKjUnsK/NX+an5Tcr51StvOqy/+B8sMjuI/oineunFlghAPCiWYunC
-	 x0dOB2+SvPgohuiwQgEmVV1txJhAdY2hxbj9outUX5AClLg2mSRXTduEFgQlCGvVeXcKX
-	 M94FRSqdvJP0q8KySC+L4cD5bbWbgnCxr8myKmpu+zAP/CEk5vy5WFjv0B/kCfweH4FlI
-	 bri6OPdRox0WbnSyu+A0fzg8oiQxdo/zk1R1YsG3mq96cDvIDFz52DRKb+8bhHE82rNcw
-	 BKZ+WsqZ0Zn6V3XvBCbe+wIojb42lc/C16KNmyIMHmDTqWpirYNWMi5rijL1obF55Rg==
+	t=1797829966;
+	b=JsDo62pwtLiMHbTdpwM2BSOJ9WY52N02rdx7DvxkY1Zxk1BZ9fG5u2UMO32L9RpO+nEz
+	 a3wbrCIscZE8sxripB40ldJEuFo5Dhdro1hKKWe2lJenzifJQv5ETfZO5PBHvi6br0DeW
+	 6yioGJEfHM3gjvJ60XQfLiap4mNbsvQvZhApoIiKpc8EhGsLpbnzs+oKF+laCIkQcxfrO
+	 P0RkA5dO6WwnxXxvxArm24p17jF/9thDE1SZnmzdO2WmnyMRHJ6QGkfosB9HGPaCEn/Sr
+	 5nOT+zw6I4ivRZyGqKpm/nv8BgXNFb3IHLo/zg3Z5jd6FLAqyZxFNjiYAJFbTlEXh6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829966;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=WZHNrDFmeFV9+kMoFdADcYwvEAHRZD62SledOsvTAao=;
-	b=LBQGy9yZAk31MfMV4bsyY4ze6iK3CpBeTKQEkwKDS/cdfRH8oI5ZxZurR+PzbeFfF+Mf
-	 7b6Gj+tOpeno7G6zVPQwgvqZjNlV2DY5P0i/BhBiPtNZGgRzmOrOmoHIoAokw8f2Xi0TJ
-	 gukQ2PR+epvVOF3R5zWSn7WgKo5rUnldkXatgMH9TBRUdJ81+zjI+jNnLNy81q+rWehwh
-	 XpPMOlzqGB6uKBozUgHkOkJ0FbXi81VpaniRBw0pWWpdugnnSpptR7suDLoGSphiLC3k8
-	 wsEg7h4DkdE1c0JzpSI4Hvn0Qpb0yIfs38k8oEKGzYss/K+ftfaZGj6j2Q/KHykUVMg==
+	bh=NlWJINlc9snEGc8roNsKt8L/ug2LywqxqGHol6i2l7U=;
+	b=PqC7J+xLds0n5shTSFbFaKOsFjwezpAZAMctP1U/VNZ3GzUjPoexRYimdBrTR7JvcU83
+	 JdmlMbsoZZRYHa8pW8Lfu7WS46Ln85xti3yUZReKavyJbCHghIDMkjFwoMX+vwqu4kmi8
+	 YnuySnfNRNTz8KaTREEus0sTlA/zBeosZcnYtaL9sP+13Xxpz8m1INYWy3SYyuPjiGR3S
+	 VC0IagSTXqH7LJ/CYywiuxKckQU8OkYdKim0YMIvzjqrifmL1Ohh0e93n+NhPaVr8xC94
+	 F76qkh5eqxpV4uQ2W78BhTVjc0wKUjhlio446AtmWWSJx4r8oiKDkn8xn5yFts7j2dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,21 +25,22 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE9F606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE9F606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDAA606A334;
+	Mon, 21 Dec 2026 05:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDAA606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S16;
-	Mon, 21 Dec 2026 13:12:42 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S15;
+	Mon, 21 Dec 2026 13:12:39 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] irqchip/bcm2836: use wmb() instead of smp_wmb() before
- writel_relaxed() IPI send
+To:
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing: replace smp_mb__after_atomic() with smp_rmb() after
+ atomic_read() in trace_recursion_record.c
 Date: Mon, 21 Dec 2026 05:12:06 -0000
-Message-ID: <179782992659.3852368.15714944206299442250@otcaix.iscas.ac.cn>
+Message-ID: <179782992659.3852368.12015866900263678465@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -51,10 +52,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S16
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4xCF4rZrWDWFW5Kr17KFg_yoW8GrykpF
-	48ArW2vr48tw1DJw1fAa18Zay3K3Z5K3y3K3yxt342qrZ8JrWkCFs7CFZ3Xr1kGw47Cw13
-	CF4rZrykW3WDArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S15
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF13Aw48uF4DGr15WFW7Arb_yoW8ZF4fpr
+	s3GrnFkF4vqw4vyas5Cr4FvFyxurW0y34xWa1rJr1fX3s3trW0qryjqr1Yq3WrXFyYkF9Y
+	v3WUA3yFgr45ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
@@ -65,52 +66,70 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4xCF4rZrWDWFW5Kr17KFg_yoW8GrykpF
 	AwAv7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
 	CY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
 	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
-	1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY
+	126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY
 	6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
 	IE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
 	43ZEXa7IU5-vKUUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Replace `smp_wmb()` with `wmb()` before `writel_relaxed()` in `bcm2836_arm_irqchip_ipi_send_mask()` (`drivers/irqchip/irq-bcm2836.c`).
+Replace `smp_mb__after_atomic()` with `smp_mb()` after `atomic_set(&nr_records, -1)` and with `smp_rmb()` after `atomic_read(&nr_records)` in `kernel/trace/trace_recursion_record.c`.
 
 Affected Location:
 - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `drivers/irqchip/irq-bcm2836.c:191`
+- File: `kernel/trace/trace_recursion_record.c:189`
 
 ```c
-	void __iomem *mailbox0_base = intc.base + LOCAL_MAILBOX0_SET0;
+	guard(mutex)(&recursed_function_lock);
 
-	/*
-	 * Ensure that stores to normal memory are visible to the
-	 * other CPUs before issuing the IPI.
-	 */
-	smp_wmb();
-
-	for_each_cpu(cpu, mask)
-		writel_relaxed(BIT(d->hwirq), mailbox0_base + 16 * cpu);
-}
-
-static struct irq_chip bcm2836_arm_irqchip_ipi = {
+	/* If this file was opened for write, then erase contents */
+	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC)) {
+		/* disable updating records */
+		atomic_set(&nr_records, -1);
+		smp_mb__after_atomic();
+		memset(recursed_functions, 0, sizeof(recursed_functions));
+		smp_wmb();
+		/* enable them again */
+		atomic_set(&nr_records, 0);
+	}
+	if (file->f_mode & FMODE_READ)
 ```
 
 Analysis:
-RAM-to-MMIO barrier defect in `drivers/irqchip/irq-bcm2836.c:191` (`smp_wmb()` before `writel_relaxed()`).
+LKMM combinator misbinding across writer/reader paths in `kernel/trace/trace_recursion_record.c:38,110,189`.
 
 Verification:
 Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
 
 Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-diff --git a/drivers/irqchip/irq-bcm2836.c b/drivers/irqchip/irq-bcm2836.c
---- a/drivers/irqchip/irq-bcm2836.c
-+++ b/drivers/irqchip/irq-bcm2836.c
-@@ -188,7 +188,7 @@
- 	 * Ensure that stores to normal memory are visible to the
- 	 * other CPUs before issuing the IPI.
- 	 */
--	smp_wmb();
-+	wmb();
+diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -35,7 +35,7 @@
  
- 	for_each_cpu(cpu, mask)
- 		writel_relaxed(BIT(d->hwirq), mailbox0_base + 16 * cpu);
+ 	i = atomic_read(&nr_records);
+ 	/* nr_records is -1 when clearing records */
+-	smp_mb__after_atomic();
++	smp_rmb();
+ 	if (i < 0)
+ 		return;
+ 
+@@ -107,7 +107,7 @@
+ 	 * be recorded again.
+ 	 */
+ 	i = atomic_read(&nr_records);
+-	smp_mb__after_atomic();
++	smp_rmb();
+ 	if (i < 0)
+ 		cmpxchg(&recursed_functions[index].ip, ip, 0);
+ 	else if (i <= index)
+@@ -186,7 +186,7 @@
+ 	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC)) {
+ 		/* disable updating records */
+ 		atomic_set(&nr_records, -1);
+-		smp_mb__after_atomic();
++		smp_mb();
+ 		memset(recursed_functions, 0, sizeof(recursed_functions));
+ 		smp_wmb();
+ 		/* enable them again */
 
