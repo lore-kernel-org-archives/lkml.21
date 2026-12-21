@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874302;
-	b=pwjNY3Erc7VyKffG+YJVawunjoM3qK1SEXXpwpT89AcO2F5J/xEPWShZSrwqkG46lONV
-	 YrNCG9TEItAwjWM5+rYJcl2CXic2H5RGiJTVCdjDMv8UI9YiVqo962fos79zyf3PXgAjl
-	 cLnqvu4P/UC30443vbNQ1qCoqThuLnl49HSYc4BYeIAaxnx1FRYmxOwPwlHEz/qH2+Int
-	 jcnyFg6Yzv9dFukmw1WGWlhw2rls7ZEUOoeNlW92Zzy2Qkjpvns1Bf8e8W9dBP35vXDAg
-	 7WF/5+MGvatV2RgVeelChpVnSiSfRyBEwJpPgxyYFd2JfOI/4ycIlOTnOwxZwEZD02w==
+	t=1797874310;
+	b=sNC3jDLKqhgqtFxWcIlFqyrGp2fvHtfT2g7wNsmZqIr/0C3PHVEZi5+dLM4DTFkSsi3f
+	 AmNH7/g+rcTurNCCgXCHRyR1kxEMhRPN3d9pZOaCMoMaI4ICkAoYfj3LTJRvqZr8nKVRr
+	 GursFC4aXuZVm+sTMhtLaZIGmPUZgg5J5NEf9z28p68Jfw2f9T0ZCwGpMawvOIL/eMNY1
+	 kGodDIu3ZMs+z22XE23S+e8UgUWcasGgG/FmiDt57cKE5Gh7MzNcVGZIUv4ZoWzEh4XMA
+	 rwRG3RrZ0ytqcVCHmZZ5rT6QRSAL28W1FLzne8hjwYMXHMfgwbLgVSsFtCorfQAYXQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874302;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=9R6rILeuazSQ5QDMhdL7mzHMfOqLjXC8TEGVvH3pXI0=;
-	b=DiAJFHZ7BUl+RjX5B2yn283IUXK2UPIqMgZ3HK7veVavW3uSxZzJfXs6SgbZ5X8HWAsS
-	 TnlVvgwF+zTt1AkDLIwP15xgBJBdQaRGLGmxrc+HuHd5hS00CAgmM9cn7fpMCeXiCzpt4
-	 f9nuzw0vKPx9rcnbCG+jYkMk+EG8yU1bQsa1tlCLbYpnXI1wEGqi/h3aXzyOzjyPB0y1o
-	 2xeQVa0l8XFvH5AmmpiYUgUuGQQa6/yznYbKeJWC/3UMyUnqiQnJPbvUEM+/3exaWgBtm
-	 1CiJLVzgqpTsT+4Ivs2X61k9Gj6NV4kWth61Zagmkfq0CeMHuQmfOibeBTgbBoaq5Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874310;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=XqZm1rurjw6V3l0wNJA48HvoLgsxCK7v44dTlZTY9pM=;
+	b=CqpA03qPqwpf5UdS2vGndoLhsbuPCWXFEx/DLoxEY5YVwgYKHWi04nhT9UDh5HFp8Ifv
+	 DopbBudHl7RJaq8QlSHkjx90Wj2ro7ZNit89gm+3v53HvndVvbTR+56Dy1DA+dLht87xT
+	 Zjr643opLmNVBda+dexedOLZdjPNkW4xP0GPqSLFKMGcJyoisxgsTv+Lm819KdGxtjE7y
+	 kj1LiSlv7baFb463CZPzB9xV1cpVSlAVzCY+VtjhNzewHk3pkFjJWmQUyikX3arRrj5G4
+	 GrizOyO1Ojuy5ldUIIOE51jJcll7amwUbTItmfsQAeZU61dryUeK7VVdEFuRCpRUzRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0POZr5x;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC52B61051C3;
-	Mon, 21 Dec 2026 17:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC52B61051C3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbhFkaiW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC8A606E116;
+	Mon, 21 Dec 2026 17:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0POZr5x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=9R6rILeuazSQ5QDMhdL7mzHMfOqLjXC8TEGVvH3pXI0=;
-	b=Z0POZr5x+e1GyK9ttMTZULltE99S3I7eJmycVJEfvCRKAMzzkicCY9WLaFj9dz
-	2J0/bYUvGuf8BhUdFXA//yczOfiAOXZ5VLRxxg2EDoUL+O99Mix1YbdV4Gv3HpJ6
-	5Ejox3TikXtwwrrGAmpD7mzfh+Lf3HXfzDVuEuskoRszQ=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgB3aCB4Yilr3Qi_AA--.62690S2;
-	Tue, 22 Dec 2026 01:31:36 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.153])
-	by mtasvr (Coremail) with SMTP id _____wAX8rJ1YilrbmQyAQ--.17201S2;
-	Tue, 22 Dec 2026 01:31:34 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
- Matt Johnston <matt@codeconstruct.com.au>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] net: mctp: i3c: separate per-bus device list lock from busdevs_lock
-Date: Tue, 22 Dec 2026 01:31:33 +0800
-Message-ID: <179787429364.243262.16531032434996920426@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbhFkaiW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ADCC1F000D9;
+	Mon, 21 Dec 2026 17:31:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874309;
+	bh=XqZm1rurjw6V3l0wNJA48HvoLgsxCK7v44dTlZTY9pM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QbhFkaiWyuyCEtOCrIohQ6zXREez5tEW7XKfOCU9O9OeCVqMKSiuiFBRolTgNcwLg
+	 MMifzpdX4r+1I/bwcQ7tSpZoVmbeGweJ6TD/Xo1ulRfbEvjbzWs+kzpt3mRwqUNv7q
+	 7EBfH9AOcCQFZQichCfwiQi5iLCbPC8glffLGHSg56Z10hB1wZ3lwMYh2ncNI+bWqY
+	 PonyvDgyqDuwDMOshCDksOxWLhWRiyJk7Q08QPmpjOVxTAKHz8BHOxV5xiEx5Jw0sW
+	 qkcMHZZ0LgnSIyfn3+4LdRN02GW1uEaYghRXdoc4ZujX/MZ+F2WXxg8K0sm1WNAGQz
+	 WutqlB+9ct+Fg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	james.smart@broadcom.com,
+	dick.kennedy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: lpfc: Check fc4_xpt_flags before decrementing ndlp kref on FDISC error
+Date: Mon, 21 Dec 2026 11:58:28 -0500
+Message-ID: <20261221171316.1184659-593-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,173 +67,355 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgB3aCB4Yilr3Qi_AA--.62690S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxCFy8WF1fGFy8XryxGr1Utrb_yoWrtFWfpr
-	1YgFWIyry8XrsrWa1kCF429ws5Gw1j9a18t3sagw1akF1qy3WIqFy8AFy5ZFy5KrZrJFZ8
-	tr1jyw1rArWrAF7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcIj6xkF7I0En7xvr7AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcV
-	Cjz48v1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvjxUfGQDUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGspRzUDIgAAsU
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 
-mctp_i3c_bus_remove_all() and mctp_i3c_notify_bus_remove() acquire
-busdevs_lock and invoke mctp_i3c_bus_remove() -> mctp_unregister_netdev()
--> mctp_i3c_ndo_uninit() -> mctp_i3c_bus_free(), which calls
-kthread_stop(mbus->tx_thread) while busdevs_lock is still held.
-Meanwhile, mctp_i3c_tx_thread() calls mctp_i3c_xmit() ->
-mctp_i3c_lookup(), which also acquires busdevs_lock, causing a deadlock
-during bus removal or module unload if a packet is being transmitted.
+From: Nigel Kirkland <nkirkland2304@gmail.com>
 
-Introduce a per-bus devs_lock mutex on struct mctp_i3c_bus to protect
-mbus->devs (ordered busdevs_lock -> mbus->devs_lock -> mi->lock).
-mctp_i3c_lookup() then only acquires mbus->devs_lock, which is not held
-across kthread_stop(mbus->tx_thread) in mctp_i3c_bus_free(). Also read
-i3cdev_get_drvdata() under busdevs_lock in mctp_i3c_remove() to keep
-device lookup and removal serialized.
+[ Upstream commit 57b0a51937ef4a94cb6c86d42136d122be841694 ]
 
-Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+The current initial kref count drop logic for an ndlp that fails FDISC
+assumes that the ndlp has never registered with transport layer and thus
+the lpfc_dev_loss_tmo_callbk never called.  However, a failed FDISC can
+occur after a successful transport layer registration too.  So,
+lpfc_dev_loss_tmo_callbk can occur and there is a potential
+use-after-free on the ndlp.
+
+Check ndlp->fc4_xpt_flags if previously registered with an upper layer
+transport and check ndlp->nlp_flags if there is a LPFC_EVT_DEV_LOSS work
+pending.  If not previously registered nor LPFC_EVT_DEV_LOSS work pending,
+then set the NLP_DROPPED flag as before and decrement the initial kref on
+FDISC error.  However, if ndlp has been previously registered, then let the
+pre-existing logic for each transport's respective dev_loss_tmo_callbk
+perform the initial kref decrement.
+
+Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+Link: https://patch.msgid.link/20261013001648.62289-5-nkirkland2304@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Hi maintainers,
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+LLM Generated explanations, may be completely bogus:
 
-Thank you very much for your time and review.
+# scsi: lpfc: Check fc4_xpt_flags before decrementing ndlp kref on FDISC
+error
 
-Best regards,
-Keqin Zhang
+The local tree is v7.3.6. Upstream commit: 57b0a51937ef4, patch 4/8 of
+the "lpfc: Update lpfc to revision 15.0.0.1" v6 series, currently in
+linux-next.
 
- drivers/net/mctp/mctp-i3c.c | 35 +++++++++++++++++++++++------------
- 1 file changed, 23 insertions(+), 12 deletions(-)
+## Phase 1: Commit message forensics
 
-diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-index 5f225999d715..2eb49980a89e 100644
---- a/drivers/net/mctp/mctp-i3c.c
-+++ b/drivers/net/mctp/mctp-i3c.c
-@@ -65,8 +65,10 @@ struct mctp_i3c_bus {
- 	u64 pid;
+**Step 1.1, subject**
+- Record: Subsystem is `scsi: lpfc:`. The verb is "Check" (a missing
+  check is being added). The claimed intent is to stop the FDISC failure
+  path from dropping the ndlp's initial kref when the transport's
+  dev_loss callback will drop it.
+
+**Step 1.2, tags**
+- Record: Signed-off-by Nigel Kirkland (author) and Martin K. Petersen
+  (SCSI maintainer). There is a Link: to patch.msgid.link
+  20261013001648.62289-5.
+- Record: There is no Fixes:, no Reported-by:, no Tested-by: and no Cc:
+  stable.
+
+**Step 1.3, body**
+- Record: The current code assumes an ndlp that fails FDISC was never
+  registered with the FC transport. That is wrong: FDISC can fail after
+  a successful registration earlier on.
+- Record: In that case `lpfc_dev_loss_tmo_callbk` can still run after
+  the initial ref has been dropped. The failure mode is a use-after-free
+  of the ndlp.
+- Record: No kernel versions are named.
+
+**Step 1.4, hidden fix?**
+- Record: Not hidden. The message names the use-after-free directly.
+
+## Phase 2: Diff analysis
+
+**Step 2.1, inventory**
+- Record: One file, `drivers/scsi/lpfc/lpfc_els.c`, +21/-5, all in
+  `lpfc_cmpl_els_fdisc()`. This is a surgical fix to a single function.
+
+**Step 2.2, flow change**
+- Record: Before the change, on final FDISC failure the code ran
+  `test_and_set_bit(NLP_DROPPED)` and then `lpfc_nlp_put()`
+  unconditionally.
+- Record: After the change, it takes `ndlp->lock` and drops the ref only
+  when all three hold:
+  - neither `SCSI_XPT_REGD` nor `NVME_XPT_REGD` is set;
+  - `NLP_IN_DEV_LOSS` is clear;
+  - `NLP_DROPPED` was not already set.
+- Record: Otherwise the drop is left to the dev_loss path. The 0126
+  warning message also gains more fields; that part is log-only.
+
+**Step 2.3, mechanism**
+- Record: This is a refcount bug that leads to a use-after-free. I
+  traced it in the local code:
+  - `lpfc_register_remote_port()` stores `rdata->pnode =
+    lpfc_nlp_get(ndlp)`. Fabric nodes pass `lpfc_valid_xpt_node()` via
+    `NLP_FABRIC`, so they do register.
+  - `lpfc_unregister_remote_port()` calls `fc_remote_port_delete()` and
+    then `lpfc_nlp_put()` straight away. It leaves `SCSI_XPT_REGD` set
+    and `rdata->pnode` pointing at the ndlp. The flag is only cleared
+    later, in `lpfc_dev_loss_tmo_callbk()`.
+  - If FDISC then fails, the current code drops the initial ref, and the
+    ndlp can be freed once the ELS command ref is released.
+  - When dev_loss_tmo fires, `lpfc_dev_loss_tmo_callbk()` dereferences
+    `rdata->pnode`, which now points at freed memory.
+- Record: With the fix, `SCSI_XPT_REGD` still being set (or
+  `NLP_IN_DEV_LOSS` being set) defers the drop.
+  `lpfc_dev_loss_tmo_handler()`'s Fabric branch then drops it under the
+  same `NLP_DROPPED` guard.
+
+**Step 2.4, quality**
+- Record: The fix is small and leans on existing state flags and an
+  existing lock. `ndlp->lock` is already taken around `fc4_xpt_flags` in
+  the dev_loss callback, and the new code calls `lpfc_nlp_put()` after
+  unlocking.
+- Record: The worst case is a leak rather than a crash: if no dev_loss
+  callback ever arrived, the ndlp would linger until vport teardown.
+  That was the behaviour before b5bf6d681fce69.
+
+## Phase 3: Git history
+
+**Step 3.1, blame**
+- Record: The unconditional drop came from b5bf6d681fce69, "scsi: lpfc:
+  Decrement ndlp kref after FDISC retries exhausted" (Justin Tee, Sep
+  2025, merged for v6.18). It is present in v7.3.6.
+
+**Step 3.2, Fixes target**
+- Record: There is no Fixes: tag. The effective culprit is
+  b5bf6d681fce69, an ancestor of HEAD, so this is a regression fix for a
+  regression that exists in this tree.
+
+**Step 3.3, file history**
+- Record: The commit is part of an 8-patch series. Patches 1 to 3
+  (aef36d2e16f49, 86866706d0a9b, e7e065ec672af) touch `lpfc_ct.c`,
+  `lpfc_nportdisc.c` and `lpfc_sli.c`. None of them touches this hunk.
+
+**Step 3.4, author**
+- Record: Nigel Kirkland posted the lpfc 15.0.0.1 update series, the
+  vendor driver update that normally comes from the Broadcom lpfc team.
+  Martin Petersen applied it.
+
+**Step 3.5, dependencies**
+- Record: None. `lpfc_els.c` is identical between upstream
+  57b0a51937ef4~1 and v7.3.6, and `git apply --check` succeeds. It
+  stands alone.
+
+## Phase 4: Mailing list
+
+**Step 4.1, the thread**
+- Record: The series went through v5 (Sep 28) and then v6 (Oct 12); the
+  committed version is v6.
+- Record: On v5, the Sashiko bot flagged a lockless check-then-use race
+  between this check and the dev_loss callback. v6 fixed it by adding
+  `ndlp->lock`, and Sashiko raised nothing on patch 4 in v6.
+- Record: In the cover-letter reply the author says the series "contains
+  important fixes that address real world crashes" and has had "many
+  months of extensive testing". No NAKs.
+
+**Step 4.2, reviewers**
+- Record: The SCSI maintainer (mkp) applied it to 7.4/scsi-queue.
+
+**Step 4.3, bug report**
+- Record: None is linked.
+
+**Step 4.4, series**
+- Record: The other patches are separate fixes. Patch 8 is only the
+  version bump. No prerequisite.
+
+**Step 4.5, stable list**
+- Record: A lei search found no stable-specific discussion of this
+  commit. The only hits were release announcements.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1, functions**
+- Record: Only `lpfc_cmpl_els_fdisc()` is modified.
+
+**Step 5.2, callers**
+- Record: It is the ELS completion handler for FDISC on NPIV vports and
+  runs from the completion path.
+
+**Step 5.3, callees**
+- Record: `lpfc_nlp_put()` and the flag tests.
+
+**Step 5.4, reachability**
+- Record: The path runs when the FDISC for an NPIV vport fails after the
+  vport's Fabric node has been registered with the FC transport and then
+  unregistered. That happens on fabric or link disruption followed by
+  FDISC rejection or retry exhaustion. It is driven by the fabric, not
+  by unprivileged userspace.
+
+**Step 5.5, similar patterns**
+- Record: `lpfc_dev_loss_tmo_callbk()` already guards its initial-ref
+  drop with `fc4_xpt_flags` (the NVME check) plus `NLP_DROPPED`. The fix
+  brings the FDISC path in line with that.
+
+## Phase 6: Local tree
+
+**Step 6.1**
+- Record: The buggy code is present at
+  `drivers/scsi/lpfc/lpfc_els.c:11433-11435`.
+
+**Step 6.2**
+- Record: The patch applies cleanly; the file is byte-identical to the
+  upstream parent.
+
+**Step 6.3**
+- Record: No alternative fix is present here. 07caedc6a3887 (FLOGI
+  `NLP_DROPPED` reuse) is in the tree but deals with a different path.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+- Record: The lpfc Emulex FC HBA driver. Its importance is high for
+  enterprise and SAN users.
+
+**Step 7.2**
+- Record: The driver is actively maintained. Its kref handling has
+  needed repeated fixes.
+
+## Phase 8: Impact and risk
+
+**Step 8.1, who is affected**
+- Record: lpfc users running NPIV vports.
+
+**Step 8.2, trigger**
+- Record: FDISC failure after an earlier successful registration (fabric
+  disruption, rejection). This is realistic in SAN operations. It is not
+  triggerable from unprivileged userspace.
+
+**Step 8.3, severity**
+- Record: A use-after-free in the FC transport dev_loss callback, which
+  means memory corruption or an oops. HIGH.
+
+**Step 8.4, risk-benefit**
+- Record: The benefit is high (it removes a UAF that b5bf6d681fce69
+  introduced into this tree). The risk is low (one function, about 20
+  lines, uses existing flags and lock). Favourable.
+
+## Phase 9: Synthesis
+
+**Step 9.1, evidence**
+- For:
+  - It fixes a UAF regression from b5bf6d681fce69, which is in v7.3.6.
+  - The mechanism is confirmed in the local code.
+  - The fix is small and local, and the v5 race finding was addressed in
+    v6.
+  - The vendor reports long soak testing.
+  - The SCSI maintainer applied it, and it applies cleanly.
+- Against:
+  - No crash report or reproducer is cited.
+  - The 0126 log message change is extra, though harmless.
+- Unresolved:
+  - I did not reproduce the exact sequence on hardware.
+  - Whether every link-down path for a vport Fabric node runs
+    `lpfc_nlp_unreg_node()` before FDISC was not traced exhaustively.
+
+**Step 9.2, stable rules**
+1. Obviously correct and tested: PASS. The logic is simple and the
+   vendor reports soak testing.
+2. Fixes a real bug: PASS. The UAF path is verified in the code.
+3. Important issue: PASS. A UAF in a storage driver.
+4. Small and contained: PASS. +21/-5 in one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. `git apply --check` succeeds.
+
+**Step 9.3, exception category**
+- Record: None applies.
+
+**Step 9.4, decision**
+- Record: Backport. This is a targeted fix for a use-after-free that a
+  commit already in this tree introduced.
+
+## Verification
+- [Phase 1] `git describe HEAD` gives v7.3.6. The upstream commit was
+  found as 57b0a51937ef4 in linux-next/master.
+- [Phase 2] Read `lpfc_dev_loss_tmo_callbk()`,
+  `lpfc_dev_loss_tmo_handler()` (Fabric branch),
+  `lpfc_register_remote_port()`, `lpfc_unregister_remote_port()`,
+  `lpfc_nlp_unreg_node()` and `lpfc_valid_xpt_node()` in
+  `lpfc_hbadisc.c`. This confirms the transport-ref drop with
+  `SCSI_XPT_REGD` left set and `rdata->pnode` still in place, and the
+  deferred initial-ref drop in the dev_loss handler.
+- [Phase 3] `git blame` puts lines 11433-11435 at b5bf6d681fce69. `git
+  describe --contains` places it in the v6.18 merge window, and it is an
+  ancestor of HEAD.
+- [Phase 3] The sibling patches touch other files. `git diff
+  57b0a51937ef4~1 HEAD -- lpfc/` shows no difference in `lpfc_els.c`.
+- [Phase 4] `b4 dig -a` found v5 (2026-09-28) and v6 (2026-10-12). The
+  v6 mbox has the cover letter, the author's replies to Sashiko and
+  mkp's "Applied to 7.4/scsi-queue". The v5 mbox has the Sashiko lock-
+  race comment on patch 04/10, which v6 fixed with `ndlp->lock`.
+- [Phase 4] The lei stable search found no discussion of this commit.
+- [Phase 6] `git apply --check` on the format-patch succeeded (rc=0).
+- [Phase 6] Searched linux-next for follow-ups to 57b0a51937ef4: none.
+- UNVERIFIED: the bug was not reproduced at runtime, and no real-world
+  report of this specific UAF is cited.
+
+**YES**
+
+ drivers/scsi/lpfc/lpfc_els.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+index 176dccd4b6347..1285a8959d339 100644
+--- a/drivers/scsi/lpfc/lpfc_els.c
++++ b/drivers/scsi/lpfc/lpfc_els.c
+@@ -11412,6 +11412,7 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 	struct serv_parm *sp;
+ 	uint8_t fabric_param_changed;
+ 	u32 ulp_status, ulp_word4;
++	unsigned long flags;
  
- 	struct i3c_bus *bus;
--	/* Head of mctp_i3c_device.list. Protected by busdevs_lock */
-+	/* Head of mctp_i3c_device.list. Protected by devs_lock */
- 	struct list_head devs;
-+	/* Protects devs list */
-+	struct mutex devs_lock;
- };
+ 	ulp_status = get_job_ulpstatus(phba, rspiocb);
+ 	ulp_word4 = get_job_word4(phba, rspiocb);
+@@ -11433,7 +11434,6 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 		ulp_status, ulp_word4, vport->fc_prevDID);
  
- struct mctp_i3c_device {
-@@ -253,7 +255,7 @@ static int mctp_i3c_setup(struct mctp_i3c_device *mi)
- /* Adds a new MCTP i3c_device to a bus */
- static int mctp_i3c_add_device(struct mctp_i3c_bus *mbus,
- 			       struct i3c_device *i3c)
--__must_hold(&busdevs_lock)
-+__must_hold(&mbus->devs_lock)
- {
- 	struct mctp_i3c_device *mi = NULL;
- 	int rc;
-@@ -301,7 +303,9 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
- 		/* probably no "mctp-controller" property on the i3c bus */
- 		rc = -ENODEV;
- 	} else {
-+		mutex_lock(&mbus->devs_lock);
- 		rc = mctp_i3c_add_device(mbus, i3c);
-+		mutex_unlock(&mbus->devs_lock);
- 	}
- 	mutex_unlock(&busdevs_lock);
- 
-@@ -309,7 +313,7 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
- }
- 
- static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
--__must_hold(&busdevs_lock)
-+__must_hold(&mi->mbus->devs_lock)
- {
- 	/* Ensure the tx thread isn't using the device */
- 	mutex_lock(&mi->lock);
-@@ -329,16 +333,20 @@ __must_hold(&busdevs_lock)
- 
- static void mctp_i3c_remove(struct i3c_device *i3c)
- {
--	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
-+	struct mctp_i3c_device *mi;
-+	struct mctp_i3c_bus *mbus;
- 
--	/* We my have received a Bus Remove notify prior to device remove,
-+	mutex_lock(&busdevs_lock);
-+	mi = i3cdev_get_drvdata(i3c);
-+	/* We may have received a Bus Remove notify prior to device remove,
- 	 * so mi will already be removed.
- 	 */
--	if (!mi)
--		return;
+ 	if (ulp_status) {
 -
--	mutex_lock(&busdevs_lock);
--	mctp_i3c_remove_device(mi);
-+	if (mi) {
-+		mbus = mi->mbus;
-+		mutex_lock(&mbus->devs_lock);
-+		mctp_i3c_remove_device(mi);
-+		mutex_unlock(&mbus->devs_lock);
-+	}
- 	mutex_unlock(&busdevs_lock);
- }
+ 		if (lpfc_fabric_login_reqd(phba, cmdiocb, rspiocb)) {
+ 			lpfc_retry_pport_discovery(phba);
+ 			goto out;
+@@ -11444,12 +11444,28 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 			goto out;
+ 		/* Warn FDISC status */
+ 		lpfc_vlog_msg(vport, KERN_WARNING, LOG_ELS,
+-			      "0126 FDISC cmpl status: x%x/x%x)\n",
+-			      ulp_status, ulp_word4);
++			      "0126 FDISC cmpl status: (x%x/x%x) ndlp x%px "
++			      "Data: x%lx x%x x%x x%x x%x x%x x%x x%x x%x\n",
++			      ulp_status, ulp_word4, ndlp, ndlp->nlp_flag,
++			      ndlp->nlp_DID, ndlp->nlp_last_elscmd,
++			      ndlp->nlp_type, ndlp->nlp_rpi, ndlp->nlp_state,
++			      ndlp->nlp_prev_state, ndlp->fc4_xpt_flags,
++			      kref_read(&ndlp->kref));
  
-@@ -348,14 +356,14 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
- {
- 	struct mctp_i3c_device *mi = NULL, *ret = NULL;
+-		/* drop initial reference */
+-		if (!test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
++		/* If have not previously registered with transport layer and no
++		 * LPFC_EVT_DEV_LOSS work pending, then drop initial reference.
++		 * Otherwise, let the dev_loss_tmo_callbk drop the initial
++		 * reference.
++		 */
++		spin_lock_irqsave(&ndlp->lock, flags);
++		if (!(ndlp->fc4_xpt_flags & (SCSI_XPT_REGD | NVME_XPT_REGD)) &&
++		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
++		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
++			spin_unlock_irqrestore(&ndlp->lock, flags);
+ 			lpfc_nlp_put(ndlp);
++		} else {
++			spin_unlock_irqrestore(&ndlp->lock, flags);
++		}
  
--	mutex_lock(&busdevs_lock);
-+	mutex_lock(&mbus->devs_lock);
- 	list_for_each_entry(mi, &mbus->devs, list)
- 		if (mi->pid == pid) {
- 			ret = mi;
- 			mutex_lock(&mi->lock);
- 			break;
- 		}
--	mutex_unlock(&busdevs_lock);
-+	mutex_unlock(&mbus->devs_lock);
- 	return ret;
- }
- 
-@@ -487,9 +495,11 @@ __must_hold(&busdevs_lock)
+ 		goto fdisc_failed;
  	}
- 
- 	/* Remove any child devices */
-+	mutex_lock(&mbus->devs_lock);
- 	list_for_each_entry_safe(mi, tmp, &mbus->devs, list) {
- 		mctp_i3c_remove_device(mi);
- 	}
-+	mutex_unlock(&mbus->devs_lock);
- 
- 	kfree_skb(mbus->tx_skb);
- 	list_del(&mbus->list);
-@@ -598,6 +608,7 @@ __must_hold(&busdevs_lock)
- 	mbus = netdev_priv(ndev);
- 	mbus->ndev = ndev;
- 	mbus->bus = bus;
-+	mutex_init(&mbus->devs_lock);
- 	INIT_LIST_HEAD(&mbus->devs);
- 	list_add(&mbus->list, &busdevs);
- 
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
+2.53.0
 
