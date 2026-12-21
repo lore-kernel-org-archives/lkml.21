@@ -1,99 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882777;
-	b=zXREuCHxOy49rapA8Pf/Y1pdFJ1b3tNoWIoRcfa88UrY6j2b4Ve+PTnMBASDtpiaYnpn
-	 2PFUHFxIqEKLE9NG/bFuTAodjdw3n1eb5K6nFoOqQBdbCxNJADeyQiBdx24IEMJquHEgY
-	 9V0G1E3ZoiJpwk3j3a1WD7AlgkXpqXcDjxUae2DyOrgxiObCNfYy73/rnHFXqj2x8PQkP
-	 TU3NY5edBJJ1t7YMMTxpyVziT2VkE5fPdawJzUaUaizvYUH4LtKUwd0z9YGPi0dfeQLHp
-	 4tlk4aU4R2Hapz5/7CSqaC6Rr75v6esi0Np1WNNrkbpvJKsZP0rBtTyfTU0ATdmLuDw==
+	t=1797882778;
+	b=WbqboQRwTolst3iNetYoXWDu61EOu7IZmkbsTSVfm1kQIkaVoOiTpaJcJeLsHsDXd+L+
+	 fQQnJdCUCAb7i3U/TcLQhTOam5RNjeYfbQFH+V4048O+pPWHSkTC2305mNeLBzSTLLMyW
+	 VGrIMGomFFDOmTr01UoVd4TegY7WJBtEHIcRFS5+nbwacty1tB4cwlccGzssDsvZ3Dc9S
+	 OcqG/QAvHaNn3ouaAu9/DGXAA5eX9EoM+xqyHuLasx8kHVWgyLv3/ttW+AKI7d3q8Z0jz
+	 JC9eqfcDrcrom+WIsnO6rSMMnt9FcItOZrF6Q+28Fg9SMD53PpcdTONXJJhl5hfsZ6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882777;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=d3nCsjFT0/2WqcUdqKFtY4zH94I7sWUA5dhpz5EfbQo=;
-	b=OiqMoJCGWJXyWGWw2hulYC0kDtZBIzUpGrLxE96o7BghoOd4bksX/t1k+sArTDoXTwaO
-	 0NwcqdpPQINfuUSDn/nQje9UPNsj6w8o7lQAiIthsPuXGenRGU6Mmc0Ht2Z2cdT1ma7wU
-	 v9z1osQNzRkokAxrqSWHixJh7f5IM5vBA3IAYA++XSIgftOF4IVlyuZ1AkSrMQrOZQ/Pu
-	 tiWBIL5xK3U60UqL99ayaXr0iNIoYoIm47BfBDpLe5Fj3hfwAwPJXIiG/Ogn4DxC2bfZx
-	 fftSItPTAujBL9qOY2+rdr+eVdBHE0M+viA49b2Gxgwpr9/d3fJmH4HtsT/r0kFuCNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882778;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=VcEPYh4m3HLj487R7lkhmtE7uG4vWbDILGPCYSUOaQg=;
+	b=PUlaNYCpkpk8sPNJUgBf5LXIA+kSbVbyTroqKeX0OcT7Xh7TQSPWgM5Bf9ODhuV/95OT
+	 vrzTYUnM05mQ8k40csNIATBpgqXTUaVtrcBVKBB9E0rOtDURDqsA0hMdFu8+wOIUc9wMP
+	 VuDXLWe4FGSnMdmoTUvazQY69OdB3jIjfjiqPgTNB4bXAVxFLKOrz9Gnam5AB2f2sdMW+
+	 mlUvuPKnfrds1a7yYr/ERcz4U5e7Nkj0ZJbq8H5WX0gW4x7PMwfQxMZHbZ/LS8yWBB96B
+	 L5D25D+LR/2Pe8/V8qbUhQPgyWYqsaIXJVZ2UhAoYE2QUc9rlhDoIVMq7+h7wuLrcug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D08cUG2A;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Uxsdtosm;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840E0606A33C
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 840E0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1564606A330;
+	Mon, 21 Dec 2026 19:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1564606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D08cUG2A
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so9557a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:52:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797882777; x=1798487577; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d3nCsjFT0/2WqcUdqKFtY4zH94I7sWUA5dhpz5EfbQo=;
-        b=D08cUG2ALXQw5vySmotBeREnemJPZ2KAsOBd+Z08aoQtDwAEx6jg4YLnD4KRTH6OBU
-         DZH7Io5JyDzVf3ci5SEYTHeIXpoLmKA9DMtz+Jl+IFaFC29VzTBMSzzocrCWWTxyWE47
-         e5ckQWZ4RfAVvM2hUFg1HRsgKCuuunLtVoRPdGO2mo8kUh3ZjRDUtPtLOY+9kra51EdV
-         0s8xRhtR4mlgU5Uw+WT928rGPOOCSTawebE2FbODcDQp0S8V0fFa3u/2AMVULBUydp4+
-         yw8KlMerz3d/UmvELrrFL7gAQrbPj8M1RMgeII06Aj9sOTqbwK/dggUhJg+RBmb5g6kO
-         bX+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882777; x=1798487577;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d3nCsjFT0/2WqcUdqKFtY4zH94I7sWUA5dhpz5EfbQo=;
-        b=j5OAcIqmxinNDkUlZ/RvPqDQo50kdy++RJ9WJ5bQfP1+JxnHNTY5Scv60e6lXbOgbW
-         HtKLYFKA8UvGqy+9tNgEhrdrD9T3BDzSgPx0UphfUBsrN6MK3q7in5PyIlSiPdXHM1Pn
-         bV/EQDx77ASn8E6C04yWmHxXNpniOph5rpXNUD4NVk/ALuafeMKfW5Ohi2aLOfz1V0Dk
-         D7CqdcUjgfB3qa9jGkLKnuxIw7cAPywWGxGwm83Fsu6o2SS5wDoYTWdjvYKpdMAfihtI
-         TeqFW5f+8a33bbJaX4EmMxl8VWpqbcXYX5UEXarvoKoDLcOjpMbr7rW2ZSBiZgyyWQI2
-         al1g==
-X-Forwarded-Encrypted: i=1; AL+hErFwx2xAfzhHSypnRguxWa0TIyk8D7hoVI9MoxV4ZlA4ov1dok2gYbsMYodUVBTkzz0tJOfMBu7AoIhPE+4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG79wemVmX46cQd4A1LcTOWZnLoY/p+6K/nF80ojqNV9I19Uus/
-	OADp2kmhRxa0Xe4SaHCa0CTLs/kkILSicgJL7z4XzxSjIbqCc+eEEk53
-X-Gm-Gg: AZFdTZfm+Kpjy4DOIwwg7JWycu/+8a4M/b6VPL8mrUm5u0CwVxYrYyamtpkmDvFO+4H
-	qfnP4Lc/tFWD2N+mlrz16EBuRiZDvon+x8IfVfC4ZS5aYQFt1Iim7DJ5MprNv+z2JT47MlQsX2t
-	d+DYt2aqI1uxzCxKTtgt1qhUy3ZSTcHS4jM7o4xd5NBpSeqP+I5XVBkYZkEnD6x0Fi3fx+pa95X
-	Afy5fsGClGiqDeuqLYUkR2r9zLb5Ll+QWAdP18OeDXqvvIZ/QoO0tBD7t6GbuaYaJZxq38kU/Uv
-	u28qtYuLYS6RBW/xlTpbkelqCcoYHqQbP1py7dJLYJYZi56Xvxj30ym2/N4Nen5qtLW8Et2jRtC
-	ib9u7v6NzK6XCm4R54QiVrorbE0exIBDlUwnztiqstod5nXQu0QNvN1umK+tj6RAQWdBio063FT
-	ZM0YtsK7v5yBWmJ9IR2d/9c8aRiBe13Zum0+Mke5GwjvspSjPg0i+uOxbyFvBDN4ZWBgX0IzFzU
-	Nl9sziAtrCqO7ODCY1/7oGKAiDNHkr0Iakp2s1+vsCmDWxVQVrrZP7ibPJsI6bLq2dIIY7P//iH
-	oI/lWk478YNiT62FJkskdBknJfvNd5kEhUVNWlMRiNmvmZs9+4Gmk+Y=
-X-Received: by 2002:a17:90b:5249:b0:3b7:e613:3408 with SMTP id 98e67ed59e1d1-3b9b3891b53mr5941133a91.4.1797882776765;
-        Mon, 21 Dec 2026 11:52:56 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm5318741a91.4.2026.12.21.11.52.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:52:56 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Marco Elver <elver@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linux-kernel@vger.kernel.org,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC 10/10] pseries/papr-hvpipe: Annotate locks for Clang context analysis
-Date: Tue, 22 Dec 2026 01:21:20 +0530
-Message-Id: <ae9141565e08aca6b9fa68256f114499e3e5f2ed.1797881986.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <cover.1797881986.git.ritesh.list@gmail.com>
-References: <cover.1797881986.git.ritesh.list@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Uxsdtosm
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUIx41980859;
+	Mon, 21 Dec 2026 19:52:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=VcEPYh
+	4m3HLj487R7lkhmtE7uG4vWbDILGPCYSUOaQg=; b=UxsdtosmWv2/piAtftZTwv
+	PbX+/EmYBzSirEOsI+e74a44DBbGRkjJaUrYJrMdkfdpYSanHrxm2aRnz/lYMTtM
+	/bzKQPLPGlpP+Hxk4xklCbhj3WDQy8cRUuYdC0tvGVmsYGCxKUf0bW8/VLs7Qxp6
+	bRN17VFb99+rSWTKNKbQHRe+WTdCRSL9D1Xr0xjsNPaGA3KabjOFPoOQNmfS0EXd
+	2k/v52D9pQ8Zd8VVNJyYlyVNXwDTvf7MvdLnLO9ZRHvgJiv/3Ii3k+uzcr4ZAwZA
+	MLtrV0Xhph51b3aA/iBVrvjaQMzg4Xba4G/qaBlQA+51BRMC3PMsLZhxREso2BiA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmka95u-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 19:52:56 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLJnK6Y1190042;
+	Mon, 21 Dec 2026 19:52:56 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jx5j4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 19:52:56 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLJqsAR30606010
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 19:52:54 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C5D7258053;
+	Mon, 21 Dec 2026 19:52:54 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 85F7558043;
+	Mon, 21 Dec 2026 19:52:53 +0000 (GMT)
+Received: from [9.61.137.152] (unknown [9.61.137.152])
+	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 19:52:53 +0000 (GMT)
+Message-ID: <c620668f-e328-4251-a850-d38a38319cd7@linux.ibm.com>
+Date: Mon, 21 Dec 2026 14:51:22 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,112 +85,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/7] s390/vfio-ap: bound the wait for queue reset
+ verification
+To: Anthony Krowiak <akrowiak@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261221141358.48320-1-jjherne@linux.ibm.com>
+ <20261221141358.48320-4-jjherne@linux.ibm.com>
+ <b720a558-222a-4b10-9c3e-697825f8a614@linux.ibm.com>
+Content-Language: en-US
+From: "Jason J. Herne" <jjherne@linux.ibm.com>
+In-Reply-To: <b720a558-222a-4b10-9c3e-697825f8a614@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: x8zpksSmSWA3KeBc-OCX4YpDmPpCT67V
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0NSBTYWx0ZWRfX9rXPJMctLEGU
+ DcAKpdE+/2Hxt2hyevy34+kzuYEVYnDnajEJmRJuvU197/9bRuvknDPYmjGfy9Gbe+t6iWLeOgC
+ 2wPVHqjH4KAQGhOwUsI5MRcQQeFTNeQ=
+X-Proofpoint-ORIG-GUID: x8zpksSmSWA3KeBc-OCX4YpDmPpCT67V
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b298398 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=fKQvNrFTXPoFMcJaDMcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0NSBTYWx0ZWRfX9MUYrXH+QFhi
+ atolv0rul5bzbKgxH3yjrDlIddb5a8K6IdAuS7QKb4k/CQ9kGGIBLd/+Vx7kRcQphRv+1D96eSG
+ fQeY+GX53kRmSSdXzOK7kHUyr7FiGg+VJqfI2vK+lo3fmmg9cOA1/EyiIDUPLoQUM7F6hzIE6QX
+ FWfkTcwsIQWkBmQpEY/JnHZNys6rJraTOAQEDYjaI+YGQFW9K4Oz1pG2x5dXWlyew3SpFMri7+1
+ SFAM/kPLxtRyqQtuLSRVClXPwFUbh2iUBRxD8NhCmp4lK7e2alMwNVVVWBH6xoyZ+yGBAnZHM2n
+ TwdbBjkds50pjMANo5KEwzbL9X+vTsxZjG1d2o4WqI8aQrChQeWa2MASGzNL3Lnl7H5px1OPYDT
+ sxjGkQ4K97IKRW1F6Psdyl186aXQNqbu2FrTTogX7HOjKddEipwQKeDHUXH0gPhW4gRJ/ol/CVY
+ ytscSeCurq+fTGBLLMg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210045
 
-This adds Clang context analysis annotations for the locks used in
-the papr-hvpipe driver i.e.:
 
-- hvpipe_src_list_lock: This protects the list of sources and the
-  hvpipe_status of each source.
 
-- rtas_ibm_{send|receive}_hvpipe_msg_lock: These serialise the send
-  and the receive RTAS call and must be held while making the call.
+On 12/21/26 12:16 PM, Anthony Krowiak wrote:
+> 
+> 
+> On 12/21/26 9:13 AM, Jason J. Herne wrote:
+>> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+>> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+>> reset to complete") removed the time limit, because the architecture
+>> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing 
+>> the
+>> AQIC resources could let a still-active queue write to a reused NIB page.
+>>
+>> That left the loop with no exit if the reset never completes. This can
+>> happen when TAPQ keeps returning a busy/reset-in-progress response, or
+>> when the ZAPQ is repeatedly rejected with reset-in-progress or
+>> state-change-in-progress (or the queue keeps reporting an asynchronous
+>> association failure) and is reissued on every pass. The work item then
+>> spins forever, and anything that flushes it, such as
+>> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+>> forever with it.
+>>
+>> Give up after 2 seconds. A timeout does not confirm the queue was
+>> reset, so do not free the AQIC resources, which leaks the pinned NIB page
+>> rather than risk a write to memory that has been reused.
+>> Record the last TAPQ status in q->reset_status, substituting
+>> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+>> considered passable and the reset callers report -EIO.
+>>
+>> This keeps the original safety property (never free resources for a queue
+>> whose reset is unconfirmed) while removing the hang.
+>>
+>> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for 
+>> queue reset to complete")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+>> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+> 
+> 
+> I noted a very minor nit below, but you can keep this r-b.
+> 
+>> ---
+>>   drivers/s390/crypto/vfio_ap_ops.c | 101 ++++++++++++++++++++----------
+>>   1 file changed, 68 insertions(+), 33 deletions(-)
+>>
+>> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/ 
+>> vfio_ap_ops.c
+>> index dfb3928d4dc2..f4cd58be0368 100644
+>> --- a/drivers/s390/crypto/vfio_ap_ops.c
+>> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+>> @@ -31,6 +31,7 @@
+>>   #define AP_QUEUE_IN_USE "in use"
+>>   #define AP_RESET_INTERVAL        20    /* Reset sleep interval 
+>> (20ms)        */
+>> +#define VFIOAP_RESET_TIMEOUT        2000    /* Max wait for reset to 
+>> complete (2s)    */
+>>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev 
+>> *matrix_mdev);
+>>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+>> @@ -1971,6 +1972,38 @@ static int apq_status_check(int apqn, struct 
+>> ap_queue_status *status)
+>>       }
+>>   }
+>> +/*
+>> + * Record the status of a ZAPQ and act on it.
+>> + *
+>> + * Returns true if the ZAPQ was accepted (or is still pending) and 
+>> the caller
+>> + * must verify completion with TAPQ. Returns false if the outcome is 
+>> final and
+>> + * the AQIC resources have already been dealt with; q->reset_status 
+>> holds the
+>> + * ZAPQ status so the queue is not passable.
+>> + */
+>> +static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
+>> +                      struct ap_queue_status status)
+>> +{
+>> +    memcpy(&q->reset_status, &status, sizeof(status));
+>> +    switch (status.response_code) {
+>> +    case AP_RESPONSE_NORMAL:
+>> +    case AP_RESPONSE_RESET_IN_PROGRESS:
+>> +    case AP_RESPONSE_BUSY:
+>> +    case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
+>> +        return true;
+>> +    case AP_RESPONSE_DECONFIGURED:
+>> +    case AP_RESPONSE_CHECKSTOPPED:
+>> +    case AP_RESPONSE_Q_NOT_AVAIL:
+>> +        vfio_ap_free_aqic_resources(q);
+>> +        return false;
+>> +    default:
+>> +        WARN(true,
+>> +             "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+>> +             AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+>> +             status.response_code);
+>> +        return false;
+>> +    }
+>> +}
+>> +
+>>   #define WAIT_MSG "Waited %dms for reset of queue %02x.%04x (%u, %u, 
+>> %u)"
+>>   static void apq_reset_check(struct work_struct *reset_work)
+>> @@ -2002,6 +2035,28 @@ static void apq_reset_check(struct work_struct 
+>> *reset_work)
+>>               vfio_ap_free_aqic_resources(q);
+>>               return;
+>>           }
+>> +        if (ret == 0 &&
+>> +            q->reset_status.response_code == AP_RESPONSE_NORMAL) {
+>> +            /* Tapq rc is 0, and the last zapq was accepted. */
+>> +            memcpy(&q->reset_status, &status, sizeof(status));
+>> +            if (q->saved_isc != VFIO_AP_ISC_INVALID)
+>> +                vfio_ap_free_aqic_resources(q);
+>> +            return;
+>> +        }
+>> +        if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+>> +            /*
+>> +             * Reset timed out. The queue could still be active so
+>> +             * leak AQIC resources rather than risk wild DMA write.
+>> +             */
+>> +            pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: 
+>> leaking NIB page to prevent host crash\n",
+>> +                        AP_QID_CARD(q->apqn),
+>> +                        AP_QID_QUEUE(q->apqn));
+>> +            memcpy(&q->reset_status, &status, sizeof(status));
+>> +            if (!q->reset_status.response_code)
+>> +                /* Record BUSY status so queue is not passable. */
+>> +                q->reset_status.response_code = AP_RESPONSE_BUSY;
+>> +            return;
+>> +        }
+>>           if (ret == -EBUSY) {
+>>               pr_notice_ratelimited(WAIT_MSG, elapsed,
+>>                             AP_QID_CARD(q->apqn),
+>> @@ -2009,19 +2064,18 @@ static void apq_reset_check(struct work_struct 
+>> *reset_work)
+>>                             status.response_code,
+>>                             status.queue_empty,
+>>                             status.irq_enabled);
+>> -        } else {
+>> -            if (q->reset_status.response_code == 
+>> AP_RESPONSE_RESET_IN_PROGRESS ||
+>> -                q->reset_status.response_code == AP_RESPONSE_BUSY ||
+>> -                q->reset_status.response_code == 
+>> AP_RESPONSE_STATE_CHANGE_IN_PROGRESS ||
+>> -                ret == -EAGAIN) {
+>> -                status = ap_zapq(q->apqn, 0);
+>> -                memcpy(&q->reset_status, &status, sizeof(status));
+>> -                continue;
+>> -            }
+>> -            if (q->saved_isc != VFIO_AP_ISC_INVALID)
+>> -                vfio_ap_free_aqic_resources(q);
+>> -            break;
+>> +            continue;
+>>           }
+>> +
+>> +        /*
+>> +         * ret == -EAGAIN, or ret == 0 and our previous ZAPQ was 
+>> rejected.
+> 
+> Nit, but the period ('.') should be a comma.
+> 
 
-poll() reads hvpipe_status without the lock. Mark that read with
-data_race(READ_ONCE()), because poll() only needs a hint there. The
-IRQ handler wakes it up after setting the status, so poll() looks
-again if it has missed an update.
-
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
----
- arch/powerpc/platforms/pseries/papr-hvpipe.c | 22 +++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
-
-diff --git a/arch/powerpc/platforms/pseries/papr-hvpipe.c b/arch/powerpc/platforms/pseries/papr-hvpipe.c
-index 8841286361c6..d49b518e334b 100644
---- a/arch/powerpc/platforms/pseries/papr-hvpipe.c
-+++ b/arch/powerpc/platforms/pseries/papr-hvpipe.c
-@@ -20,10 +20,13 @@
- #include "pseries.h"
- #include "papr-hvpipe.h"
- 
-+/* Protects hvpipe_src_list and hvpipe_status of each source, also from IRQ */
-+static DEFINE_SPINLOCK(hvpipe_src_list_lock);
-+
- struct hvpipe_source_info {
- 	struct list_head list;	/* list of sources */
- 	u32 srcID;
--	u32 hvpipe_status;
-+	u32 hvpipe_status __guarded_by(&hvpipe_src_list_lock);
- 	wait_queue_head_t recv_wqh;	 /* wake up poll() waitq */
- };
- 
-@@ -41,8 +44,8 @@ struct hvpipe_event_buf {
- 				/* with specified src ID */
- };
- 
--static DEFINE_SPINLOCK(hvpipe_src_list_lock);
--static LIST_HEAD(hvpipe_src_list);
-+static struct list_head hvpipe_src_list __guarded_by(&hvpipe_src_list_lock) =
-+	LIST_HEAD_INIT(hvpipe_src_list);
- 
- static unsigned char hvpipe_ras_buf[RTAS_ERROR_LOG_MAX];
- static void papr_hvpipe_work_fn(struct work_struct *work);
-@@ -97,6 +100,7 @@ static bool hvpipe_feature;
-  */
- static int rtas_ibm_receive_hvpipe_msg(struct rtas_work_area *area,
- 					u32 *srcID, u32 *bytesw)
-+	__must_hold(&rtas_ibm_receive_hvpipe_msg_lock)
- {
- 	const s32 token = rtas_function_token(RTAS_FN_IBM_RECEIVE_HVPIPE_MSG);
- 	u32 rets[2];
-@@ -143,6 +147,7 @@ static int rtas_ibm_receive_hvpipe_msg(struct rtas_work_area *area,
-  * @srcID: Target source for the send pipe message.
-  */
- static int rtas_ibm_send_hvpipe_msg(struct rtas_work_area *area, u32 srcID)
-+	__must_hold(&rtas_ibm_send_hvpipe_msg_lock)
- {
- 	const s32 token = rtas_function_token(RTAS_FN_IBM_SEND_HVPIPE_MSG);
- 	s32 fwrc;
-@@ -183,6 +188,7 @@ static int rtas_ibm_send_hvpipe_msg(struct rtas_work_area *area, u32 srcID)
- }
- 
- static struct hvpipe_source_info *hvpipe_find_source(u32 srcID)
-+	__must_hold(&hvpipe_src_list_lock)
- {
- 	struct hvpipe_source_info *src_info;
- 
-@@ -427,6 +433,12 @@ static ssize_t papr_hvpipe_handle_read(struct file *file,
- 	return ret;
- }
- 
-+static bool hvpipe_event_pending(struct hvpipe_source_info *src_info)
-+{
-+	/* Lockless hint for poll(), the IRQ handler wakes it up on an event */
-+	return data_race(READ_ONCE(src_info->hvpipe_status));
-+}
-+
- /*
-  * The user space waits for the payload to receive.
-  * The hypervisor sends HVPIPE event message to the partition
-@@ -452,7 +464,7 @@ static __poll_t papr_hvpipe_handle_poll(struct file *filp,
- 	 * If hvpipe already has pending payload, return so that
- 	 * the user space can issue read().
- 	 */
--	if (src_info->hvpipe_status)
-+	if (hvpipe_event_pending(src_info))
- 		return POLLIN | POLLRDNORM;
- 
- 	/*
-@@ -460,7 +472,7 @@ static __poll_t papr_hvpipe_handle_poll(struct file *filp,
- 	 * hvpipe_event_interrupt() wakes up this wait_queue
- 	 */
- 	poll_wait(filp, &src_info->recv_wqh, wait);
--	if (src_info->hvpipe_status)
-+	if (hvpipe_event_pending(src_info))
- 		return POLLIN | POLLRDNORM;
- 
- 	return 0;
--- 
-2.39.5
-
+Fixed in v5.
