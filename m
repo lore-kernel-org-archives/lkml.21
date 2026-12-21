@@ -1,85 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858237;
-	b=S9ypt3VxHfmSY4h2EEiyheAXO76jmUBt8xLkktA4ETa7e1yl99NBlWLAKttQUA4pWoV7
-	 3xR/s90if5LY4Y9G2CjXvSMxiF7x78n83dVY1a9s60KWh6pNR9olpWF/adlz46oRo9uLj
-	 zkMCHx35JWgGseJF2ZxlujPLcCfKJYxaTfMOH8xQyQqYh0mgk31Lr4adDNAJmdFEcGbkQ
-	 GKCgm8zoqjpfSYRsqMnK+ESyJekiM7hqDs604+u3kXOW1hSArIFtbMGX7zQGnfmJ5jB13
-	 M/DobJjMH7yJyV5MT6p0H3gjAw+zp0dEVISDH9lP0F70qXMSdOOwePaOF4DVHR8DEVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=9msFC5N+5rKKo73XBrG3mMr+sGRnSTdTAXCJ5WTY3so=;
-	b=vlxKHw1Gzx7jWIWvuJEk0kaYiuJ8hroQSTuOnuwniwIBXeNleyg+ABi5xYnp3LNfmBwi
-	 zpfVk0kD1F0uPk8bQWxA2E22F4m1ElNocJ01xUxewrqc7gUowN7c3na7m0ElaFmpqqZez
-	 agPqb8O7ORhj1TIXmgdmtMbAQLsyEsuC5jlxhkSgLLD0febn3Zj2lQmTG6RGcjcg06SHe
-	 WEqVIzRWSdb3leqFpsYkMh5U+LNhe+U+9Ea9sdkWkypNStv6lnjgt8LE7DJUTSEW8N+LD
-	 jqSgnjnBSlJEg6Lp/PVWD0VxGGok1r6dRlTyqI7ZozGHtfy+jjagnKJVAliKFYHTOgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=BRvaeZMh;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.74
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797858244;
+	b=Yxv6Q1Bl1kjhwo9qIyR4tP3KTt11RclUp6yXIeRg2ct9KEH9Rq4gKlkNMoPY1+6DVTOP
+	 1Mw3OflfzD1TwTSCRfqq0Y9Uo/UxfgHQ/Q8QaLg8xVM/VoHYFJQhaPrLmxlN5EUAGMnLw
+	 t4VNJ98NmfmTuG/L85k65kW0907LImT/cHB2q6WKL/qD5CukO1U4qZi5JdUZTHa8UK4f8
+	 s+lkHvkw9BmFG9Yi28pJX8rJs71cP9Y0XuiT+jwhvXJu858X9W2vu/OTAm74LzC9bnFQx
+	 DMYzXa8xl0Ilh7aFOkSJFLGF40ZydX9u+kFNUeO6LIrtEBVHivsRqMsADf+rzlmhJGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858244;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WP03kgHrUJBtpgOHCA5wDFZ5N+kmixs7ScnHE/bPWfI=;
+	b=U0lmiI67XMsZUyapFxMWbGek9VE87xjtjkeqhm9PTupWFWCBh10h4JoMLYbqHXYYFmIf
+	 YfcCA25Yv0oXeqoaiHFrxUR7i43cJv3ZQkoeSoOIvuJ519z/wbP4Oqs5EDkFn7ue0+lVl
+	 K62IZ4HmXM8EoP/BMA/lhU5yJRiJsmKx68TaN6+ouIqv/zQ/B5HNwPvNAR8P505KvxDNF
+	 4w69WBxGXTQoBYUlcBQ+rATsXoa1FUtOBRFKGtsa6+l76CUgTCuz0yZ5Yq8SxVdJEzYB7
+	 IKwEM6SyEAQ0/Q7mIRtJk+GetJCbl0JFraiMvReg2Pgvri0TRgUu/aiN+cNPsRfoSqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Y2LjbBye;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.74
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012074.outbound.protection.outlook.com [52.103.11.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD70A606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD70A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90BE606A335;
+	Mon, 21 Dec 2026 13:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B90BE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=BRvaeZMh
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c599d98db65so245092466b.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:03:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797858234; x=1798463034; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9msFC5N+5rKKo73XBrG3mMr+sGRnSTdTAXCJ5WTY3so=;
-        b=BRvaeZMhotjN6MK5nvK+iKPaXlEOjs/oEMQQwlll+d6y3CCDCCT+s0Ydlyz8XLs3Ni
-         /uKyXOa5bOcGaChYofcNjOMwwahb8dQ76WtST8HfaWBFUW1PYibTsRmzfLwFc3sVC86e
-         3ETq5VQfV1brHg6tq338xo9ZMqpzlHHt9JQ+B32KBmHQ3EZwKYXfRm++tRPTI51T9/PB
-         pAGJotejPJkEqZ6HnjidFnBHNyGcanzngrHKt5OjKIgrcsdrTbUWM6EHSOr68UVBDWRP
-         4jpXW4BjmMVWgkzqxhXEgT0OK6j/cuAXF1T9SVnwiVgBRCUvVDww73fv1yP1F+n1AjR7
-         Epcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797858234; x=1798463034;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9msFC5N+5rKKo73XBrG3mMr+sGRnSTdTAXCJ5WTY3so=;
-        b=gUqeZpiFuH7cUPOVpCj21AHbFpVxulev4LTnWLBXQVAvmLGlIDegv7oWQjNcFHsxui
-         J0yMJMxp4FnOL9Y3bQpl6K5IHIh0mixKznNm3BajzAIvLpf4LrfWXBPafi0ELKOfNgjB
-         cP4jPXgE60cLeJ6FhecdQDjeUqnShWlSmO+HRnVzCaRDWApojvCn2Fwg6B4y+MnMvnj7
-         YwPHqocBWYgv3LUQpXvTMsfoMd/0pn4PGoGZXXJJKfF+DjtR7I5RcqagCWp/Jglng/I7
-         J75u3zFDx664Vw4fGbIpdZ6+pvQ/w/hjUHQYf+vLr4pBtyT3jJRoSJakiI50IJsqn9Kg
-         +aLA==
-X-Forwarded-Encrypted: i=1; AL+hErGT6ohigfemPOSho5/VRJUkX3wjFNk4ghT9KTaYnFUvsIGIp6/psOiPp5mk6xhINLaG1dhI+1+wYPmACO8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG03zrmvonIC5juYnhzgrxCl7hylLWtifieWnphxVwp+iWL9CIb
-	4N6PZayBa5jJ7sutyFJVijRor8JJ2lkD8Vj+b4Jlnkkwkmtrvj2uiDhJHvkRzUjkFM8=
-X-Gm-Gg: AZFdTZe7ZcZzs8AWHgHO3awciAkb5yVvwFkQPWwVBy6i79ymDYM8R592dLbB8edpPZ+
-	OsEvw/asBPFnaXEmTvIPW3Yoqa4Na29RO5I9XomzHIc6vNBPGWt5Gx847ecEGzJJ39SolCwA4aJ
-	5DG3ftkfyFtEENrGA0HOb93FVQGlkbE1Xnx7YiklUo8aSl/E3DwEGeLb2jByeEzkK0P0j0u3yu3
-	NNJZKDO87PE6g8aWZFKnc9UVgViatCoJ8IMVfQzY4S33uqhBWWvju4r5OM5KKdXZkzP66baFQrZ
-	nD4KfCR8ICQMOaspKyo7rRvK0eelGw3x1Tc04l9ozlkt8XSdagAVW+NWIQ6wpefRGwdwQ7BwZ++
-	6rYIZXp8Uoy8c/FD3hj2HaKi72elU59Hf96fQeMYrqaTQI5QM9hrsrbGoip68VBjg9F08elFnzn
-	0Tuw5Y0VroWAK6+HTVcRxG92cMAok5IWtIkA9JwMTOLtLOqpEYOLKZOp50WDdqLIs93Rqy2N8x6
-	TUcwzCL7QXKXzGloqZ3RVrzmeVe6bhMAtIG+bav20Jzlne7ks3L9+jBA3rCaZBr5YKw0g1xIumw
-	qvJWPRopinhe87FLFPk8TcnNye3g+gFfqO3Pnqt/5oDqvRkUCbLpTPwpAS+iSgQ4nosXnxB1las
-	NgdzIX+USJj7oAY+3LhpV
-X-Received: by 2002:a17:906:4fc8:b0:c52:750d:881c with SMTP id a640c23a62f3a-c599c71927bmr403249866b.42.1797858234032;
-        Mon, 21 Dec 2026 05:03:54 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3368sm170817966b.38.2026.12.21.05.03.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:03:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Y2LjbBye
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=X32cNvNY1svQDLaHnCDjkQqZ6es1LxjB2VK42G+GKbK5wxyneqzqHsR79Hi+YVcdz7DDcTqtQ7TE4SHuTdTo8+Ri67yrgO355Z36515q/XKuu/cVz6+dykL0saFCKS4EsA+fvlcqS6qbXTKZNiXb4S9cdzHsnzbCI2toTNyQJojAnQuWdnUVcpM3ipXb+R3efCSHcCAelHYRbfGQp5LUctmJurtfMhoGDWOaTetyr058IQ7hBFUNVdAVDGDmqHmQLzmI4cNgDkBmzfCTUE3/nWQB2wYoKWFyaYnOJzboHpRcHJdCD1dBeOiKmq+lgF+d0ggZF22Z1UIA3lvldRBcNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WP03kgHrUJBtpgOHCA5wDFZ5N+kmixs7ScnHE/bPWfI=;
+ b=nvyHJtHDGfkX7kNx3JqqeGeK+XcMQZDOOE1ecPXIeXD8XkprJrDkCogXa5UdOAPdomb199LBRR8IEvVUCQMzXR97c4JGcrguU3BBu86TMAKO4pY9ISf6I11OgX8CwLOF7bBKxzVmwFAdyskkN+zGTMv3cwhnMOula7kisD6iRYr9ypBYD4gOscsUxL4MxHh8+dVFQ30WpDA+VGY4eyza/J1Tr+tN7N+7vax8pujqUtsvrNK2Ix5AvfEVa3z8maEO4/+dTQWpDndj6BjSRn9U9jSb4E0u3vs7fQnCgbt/1ZG5qthuFLLk7cjBVoh0ESkUxt4XN4ABqvxToRZOjYpOrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WP03kgHrUJBtpgOHCA5wDFZ5N+kmixs7ScnHE/bPWfI=;
+ b=Y2LjbByezvXBQZVVQOsqLmX9WmPuXwVUfpJc4E+VqlzYRXP2O//Eey+8y+WTRFX8j+0gO+Dwcm3XcjALn7GsxisYcI6PHECnlrzkcPHO93Bmf18KyU7tEf4LlrxTP/MJuSyQQXNr/1JmVk3ReVvfB2ck4sY+ew77Ss3Ch7+dt03Z2RW+BCF3/aoCUCiaEsGxYTivFfRyqiNP4noDTWLzNiQrwdD8ttaS9zEhI2VdQleKtUhLBcHhGYYVdRjiK7e+Hc8KZgsqYguoaaaMnow6vp3FfIDdNmOfG2/2fP9SHCqv1zq6JNloMHTWXEiUyRHKC4tCqa3vvws7nCKOTjy0Jw==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by SA6PR12MB999200.namprd12.prod.outlook.com (2603:10b6:806:450::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 13:04:02 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 13:04:02 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Subject: [PATCH 1/2] hwmon: add missing MODULE_DEVICE_TABLE(of, ...)
+Date: Mon, 21 Dec 2026 07:03:47 -0600
+Message-ID:
+ <SN1PR12MB252859F27BC5DDB80EDA344BA5592@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <SN1PR12MB25281AFFF52F34DFB602BC02A5592@SN1PR12MB2528.namprd12.prod.outlook.com>
+References: <SN1PR12MB25281AFFF52F34DFB602BC02A5592@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0P221CA0029.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:610:11d::7) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261221130350.193029-2-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,105 +96,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 14:03:53 +0100
-Message-Id: <DNQFJY8OHF50.3G4H13IE2ZM6M@fairphone.com>
-Cc: <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
- <luca.weiss@fairphone.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
- <lumag@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Robert
- Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
- <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
- <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
- <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
-In-Reply-To: <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|SA6PR12MB999200:EE_
+X-MS-Office365-Filtering-Correlation-Id: 46adf3de-df61-4069-a6b4-08df5f62e257
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|21061999006|260925184616899003|24021099003|24121999003|15080799012|22091999003|23021999003|5072599009|25010399006|19110799012|8060799015|8022599003|26121999007|440099028|3412199025|3071699003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?zuXv0AqtVJyGoF8NhTsg1bLDzxGm5VQ4zjgYeHMAHSc6CD3gC285YjZwoZas?=
+ =?us-ascii?Q?CyPRKgRrrsKVVEQwQ7uDcDeQ4/gEz9d2hyY4NP1fIMQV3gGHBY4nzFNNQLaP?=
+ =?us-ascii?Q?AyECUlOFbBM2nXgw9uYdTZhPvWJaNzHCepqntEMnD7hbUBO7v1MW0AKpshQf?=
+ =?us-ascii?Q?UXlbb97g+cntYaGEBbNxskOaHCQmWsdofM/xgaixubqy7h+5wWdcw5x7R9wy?=
+ =?us-ascii?Q?a1l5nEGxxVG6ZUhlIoZ58mTKR5bQRLt1uT2/yF3yotF0qDifzUD8GVyE7amt?=
+ =?us-ascii?Q?M9KAC0gdStek99UmTXiT6U6AmhoKgEVbumTOsoWqzSmCCAFyeZX3NkAsor3n?=
+ =?us-ascii?Q?DOl6wogd/1o1wgkumAG/Xfurbl2YmNAmDzWrj7uuALqCiADvDx/wHzVxD+ME?=
+ =?us-ascii?Q?OPJlzTHcAAp8p1qkc28eFR7zxrjk/SVofaXP/xt1QOcknzRWHGsXPnIS7aCn?=
+ =?us-ascii?Q?2Nrg9mdGsN7kd+zVPBXqFu2fS8aZURow2ttSX36LVRskvzhlaDVOFqo+PPwD?=
+ =?us-ascii?Q?3cJWvrRgjWXelfg9jgCmNCJeB6GyHZm64dOVPvMbf08TBrBMPmOP+OpHBSVA?=
+ =?us-ascii?Q?z6DDRk4mkwhoxggRdllSBvGmMqyT/Cx44Gxrp/4441zXHzl5gV6bttN14EmE?=
+ =?us-ascii?Q?BzWDM4d4yrJhml3FdAhiCv3kWdWyhvZMgWmcbpN6P2LcQgTbj8QYJVuYfZKn?=
+ =?us-ascii?Q?Zt7RXE6GMHKmzlhWkkhNX4tdCoR1hkQgMvtE1TE+YTvYaMOR0evu4grLitF3?=
+ =?us-ascii?Q?F/tSEIG4eCMJLvPrO2bnHy2HedLn8iXGUAsMsUDJyonLWd0SskvPWn65MqGR?=
+ =?us-ascii?Q?37xKce1FvjfxzefRV6d9q8+br7onkhpvRT4/z3g7f+szZ+TqFXYiBVwAFce6?=
+ =?us-ascii?Q?oGCXE1FrmqbpSAdVtnoQgA3TuujFOg6eTID4JfWSaxc0rmGgesZhWvC2uGEw?=
+ =?us-ascii?Q?S36UGdsnt+Y+30xfQW1JWicYpCuyYeJT/JjPxn7gSSzuDs08oq6y5VgnQt8m?=
+ =?us-ascii?Q?a/Gm2/fIGJQsEIED9jQ1wZI+YBBZ5SlPDBpnh+8qcz1SGbcud0R/sWC3L58F?=
+ =?us-ascii?Q?syqIP8SRczk303jmKOg5u4JGlUJ2LA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?buud7aPh9P88wTrZoz7Q1LfvUKeWPnHefjlh6SZk4sNy8o99EwF84OK8dqiX?=
+ =?us-ascii?Q?meyiKuI0xW2dAsqRD2Ce8nzWaMTEMxlOlDNwyxmZZx6AOsJpYwoSa65NN7Kb?=
+ =?us-ascii?Q?RjHZxAfvflmwsCJPtK2/JSMVg44EcTbreyumcEvCGCx2XJlh+1XGFs4JUMdK?=
+ =?us-ascii?Q?AX5jdJQP2YvlpHE+Q+XpqiiuJB18b1MuMh2BoeXIVMtcQCEOsktCEAIlNdPv?=
+ =?us-ascii?Q?GwqmzcJy0Kxvnpb8TZzuNZGY7jnn+mcQSYteBY1Ayzlw/ey9odk96THW+avO?=
+ =?us-ascii?Q?1y3pxdYgom7Dh9doW9B4212uOi2ebm6H6XhVqkCmnwVq7WFUKJAzulHRrDYM?=
+ =?us-ascii?Q?/lID9E66xvJKXvIlPcsl//dyGbPkfZKKFjSnUO2iMbDHEk+gD+rqWNSuqTHA?=
+ =?us-ascii?Q?mbS3rTgGFc3Fneio4bwVfKXE0a7sNBdkKaK9LPZ563f6v2pzgxLrkmVs2OjG?=
+ =?us-ascii?Q?RKxkmtUirJeTJeozcsEIaDrAhoPNEYP5p2dilBpvEdC/PgShrIfgk5Z3i/ju?=
+ =?us-ascii?Q?vS8IHYMiRM60ekTvOjc/lTETyKObdRO2QuD76h3yPkOf6A0ZWabIvumZ1N4N?=
+ =?us-ascii?Q?DA4/wGAP+8YHRsvp4AQSMSQimQWZmvaGXMqJ5mizHtgTpZ2Sx+ld7bsHbmqD?=
+ =?us-ascii?Q?2yTqhZZJK7HTjmulid81BX3mh/ST8MWJ5jjZxralpaj1VID95+TjVRrqPPoh?=
+ =?us-ascii?Q?G7EHUM2meLO8+IaVtDcXIvhKhJRmevUzvZuSLvAc2S1w654zixSRiG4JiuSy?=
+ =?us-ascii?Q?d3yCGhJJ8rfjhgpvPdmogQPk8veTOohJcZP80w+97gHXo3wjqG1tqDY82rGM?=
+ =?us-ascii?Q?mhGHg1PvMoK7hrtt7Ho3lPkioPimonwgvsL2FrhJqpBR3VpyLOFhM40olE84?=
+ =?us-ascii?Q?i4L0dxAd8WPiPSeUr8CVRTe9iWyLbjnw0Sis8HcP+ibplAyqcaZPXhL4Jr7h?=
+ =?us-ascii?Q?3F633izCfRM1FB1YzRvNkzgFs4JHGSfc63yNrfu5o0mNe9rokndRuWqPaX4O?=
+ =?us-ascii?Q?mol5bb9D75i8iskyAc5kN2uVv7XZV2S0nFnMXoPf8wwY58j4JU+Q2NdlZTYJ?=
+ =?us-ascii?Q?dvtjQf23CKXQLLwuxzW4l1AMkCFnPOqJKDiu3BT0qEgzRF4+7QwqON3Zqk/B?=
+ =?us-ascii?Q?05XYiA2OjMzVV3RFlMLpLm7Dp5kkkvPr/9YNErpVFSI8GUqpzwge7N1YjHKp?=
+ =?us-ascii?Q?DTm+wrkte/wWVPdviUqT8GRGC+LTmIjWxOPebeqr1hSMtd7k0zAOyQRubUIm?=
+ =?us-ascii?Q?sOJQvQoW1HLIKIui6GMhqy1bfOj1ccOyRfXIcdpNy3d0IJLpvFOjihYV8L32?=
+ =?us-ascii?Q?ODHwBcO/mjQCjl+G1HNhmxnx8r6oC/G9Bl7JEqiq5HbeWTm/k5mIUbSsTUqz?=
+ =?us-ascii?Q?/ECPOsEjPsr7zqUWzJPr34AIeK8TQM7elle0/NsF1ze18oqI+w=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 46adf3de-df61-4069-a6b4-08df5f62e257
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 13:04:02.1782
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PR12MB999200
 
-On Mon Dec 21, 2026 at 1:35 PM CET, Konrad Dybcio wrote:
-> On 12/21/26 1:32 PM, Luca Weiss wrote:
->> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
->>> On 12/18/26 5:39 PM, Luca Weiss wrote:
->>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
->>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (specia=
-l
->>>> function 2).
->>>>
->>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
->>>> ---
->>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
->>>>  1 file changed, 10 insertions(+)
->>>>
->>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot/d=
-ts/qcom/pmk8350.dtsi
->>>> index 565752af2204..b846af3f5ec3 100644
->>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
->>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
->>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
->>>>  			status =3D "disabled";
->>>>  		};
->>>> =20
->>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
->>>> +			compatible =3D "qcom,spmi-clkdiv";
->>>> +			reg =3D <0x5e00>;
->>>> +			#clock-cells =3D <1>;
->>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer */
->>>> +			clock-names =3D "xo";
->>>
->>> I think we can skip the -names here in bindings
->>>
->>>> +			qcom,num-clkdivs =3D <1>;
->>>
->>> This should be a hardware fact (# of instances of this block)
->>=20
->> Are you suggesting to update the bindings and driver? Both are a
->> requirement by bindings+driver currently.
->
-> We can surely drop the -names requirement (as it doesn't impact
-> anyone) and use index-based lookup (since there's only one input
-> clk that's trivial)
->
-> For the other property, it seems like there are no in-tree users
-> of this anyway, so perhaps we should just add another compatible
-> (pmk8350-spmi-clkdiv or what have you) and not require it there.
+Any driver that defines an of_device_id table should
+export it using the MODULE_DEVICE_TABLE macro. Most
+drivers are good about that, but these few were
+missing it.
 
-Looking at the .FLAT file for pm8150 (which has DIV_CLK1 0x5b00 and
-DIV_CLK2 0x5c00), I think it would even be reasonable to have two
-devicetree nodes for it, as it's probably just hardware copy-paste. And
-I'm guessing they're just completely indepent clocks with no need to
-manage two clocks from within the same driver.
+Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+---
+ drivers/hwmon/pmbus/lt7182s.c   | 1 +
+ drivers/hwmon/pmbus/pm6764tr.c  | 1 +
+ drivers/hwmon/pmbus/stef48h28.c | 1 +
+ 3 files changed, 3 insertions(+)
 
-Or otherwise have it like the PMIC GPIO driver, a one-line compatible
-entry that defines the number of GPIOs on a given PMIC. We could have
-the same here.
-
-Most PMICs seem to have DIV_CLK1 only also.
-
-Regards
-Luca
-
->
-> We can then probably drop the generic compatible given it was
-> never exercised.. Krzysztof?
->
-> Konrad
-
+diff --git a/drivers/hwmon/pmbus/lt7182s.c b/drivers/hwmon/pmbus/lt7182s.c
+index f8971a786f25..3bb00fbc9436 100644
+--- a/drivers/hwmon/pmbus/lt7182s.c
++++ b/drivers/hwmon/pmbus/lt7182s.c
+@@ -177,6 +177,7 @@ static const struct of_device_id __maybe_unused lt7182s_of_match[] = {
+ 	{ .compatible = "adi,lt7182s" },
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, lt7182s_of_match);
+ 
+ static struct i2c_driver lt7182s_driver = {
+ 	.driver = {
+diff --git a/drivers/hwmon/pmbus/pm6764tr.c b/drivers/hwmon/pmbus/pm6764tr.c
+index 613654b15b4a..a97901d5fb14 100644
+--- a/drivers/hwmon/pmbus/pm6764tr.c
++++ b/drivers/hwmon/pmbus/pm6764tr.c
+@@ -57,6 +57,7 @@ static const struct of_device_id __maybe_unused pm6764tr_of_match[] = {
+ 	{.compatible = "st,pm6764tr"},
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, pm6764tr_of_match);
+ 
+ /* This is the driver that will be inserted */
+ static struct i2c_driver pm6764tr_driver = {
+diff --git a/drivers/hwmon/pmbus/stef48h28.c b/drivers/hwmon/pmbus/stef48h28.c
+index 6aa536c37c75..4fd21b3a0885 100644
+--- a/drivers/hwmon/pmbus/stef48h28.c
++++ b/drivers/hwmon/pmbus/stef48h28.c
+@@ -56,6 +56,7 @@ static const struct of_device_id __maybe_unused stef48h28_of_match[] = {
+ 	{.compatible = "st,stef48h28"},
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, stef48h28_of_match);
+ 
+ static struct i2c_driver stef48h28_driver = {
+ 	.driver = {
+-- 
+2.53.0
 
