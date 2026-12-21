@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879458;
-	b=yfpENyMuoS3vxziFDZ9yX/knQ9J4jvyqO0FZfbEwVsB5SQR8rJ9V+Rfx1pdDXGo+VRs1
-	 iD7+dJhfpD1Eq+tohQ5agKxN9zgnzFdFcWA6wAK9zgHyISD4Exmo0FYLzmHq3Gb+XOnbe
-	 hiRaTMhxzEmuCfx1kw6g1A692vWF0i1pstMMFUQcZjNr0qNMvMNeLwLr4nxtx0Qg9srNx
-	 BiK59R/XYpGXzEdZwE61YTq3nqljIF5hgu6NzdviREu19gX/ZxXLgtkVncWdLWcnofdb8
-	 tEl1w/8HhpAYVBAvQEgoOMaLblSRUr6Y3sqa1A7ZR0rGaWbc27lU2A/NKgiYtBcnqng==
+	t=1797879646;
+	b=5cu2i82VSHowdGSZ1uHL6IfmWMdiYXvn8G7Wtyt8qFHWgfAguYLYxkaHe0L7B9Q1ZHcT
+	 1VGXeBh9v6LwUd/yQ1uXpEg/HHeXeam6DGmtOaKT8lHB67QROxP2qwnUlQhtvw7mi1W6R
+	 exiqmEgXCJ0EVP2ixsQAFjSF5zZCZSTpDRPuRGodasYJ96mQIvvCS9geVtHpFPIsuF6N3
+	 C0RrXSLhOY4Xk7L54eUAXgaSgGNV/O9yyXzl4WRUqR2BXPiEJHteuyza3NOVHoLDWybwA
+	 u/dtQfosgxBDoLZIG5ht0TarXuta4Yoo0HxwdULSorW/jPu8YRlrekjKXuiH7bF3Dyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879646;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JlPnv7+2tC1pRBDrrgC00doGp1r2Y0MYcMoi024Safw=;
-	b=U1WLetJ1hFNlMG0CneTj8gjDiRd9IltKOC5vQhOyOjTwBWJ0rzqtXlEcthEMFz+VkVro
-	 ms1MwxYnS8g04jE78VUi9MTVKRS0XGjAJ9GE1XfqEEbxHiWqbjD1imVED6SzZj+Cy7I4E
-	 cqqoZ9S9/81huR8ns9bN+iIhGPpkeOHd5r3fwYtV0kTmVj7MalpeRRYAtVkAaQItDJ9gx
-	 4TPEKZ9VqbVnp1XH1fvUHeCOPF4SBEfrfSio3mKYaFw7biuOp0Ztv8p7DjgT8H+OuCyla
-	 reqR+/xzcTNykW9cLKNDbumUx27PTJIfH6NjGXP8gzLrIxKF1zkIsn/GCt/NzqAVZ6Q==
+	bh=mOQTrLOh4slbsj6jSJky9Azs6+GcngwrNYhWfNlfWxM=;
+	b=fsdOoIbAzfV9PN08FYMM2ZM4QYBq7rgOxiRQbrs1LAAUGAvJQ8cgF0b/JwmXR6oiDeC/
+	 JJbQEkaAM9NP8GbWCRuX8tgOJJdZhuQlZujkZp3AaeUCrae//PbmBDQqlEeh5Kr6ui8hW
+	 pKPEJZhh+p3/Sq+i3MUYFn9UyTe/Tfcpav70WZQ3FQew8p+x4S2axaD9rkgs3pBkkHkEA
+	 dRuPaXIHyMDgpL8LCYLFRAj2fKsThKidz9PyWrwKAqdL0vU0/S3WJ19jmrkyceHqMYfwP
+	 sdyutjtjyJDnQaEdzYGF2A0IZraO7HHuMi2NjonvajIRpWuZoxYYTOPZaTYG74upl6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiMhjX0E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEf3LZat;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E42606AF0B;
-	Mon, 21 Dec 2026 18:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4166D606AB1D;
+	Mon, 21 Dec 2026 19:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiMhjX0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0B3B1F000DB;
-	Mon, 21 Dec 2026 18:57:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEf3LZat
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8891F000DD;
+	Mon, 21 Dec 2026 19:00:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879458;
-	bh=JlPnv7+2tC1pRBDrrgC00doGp1r2Y0MYcMoi024Safw=;
+	s=k20260515; t=1797879645;
+	bh=mOQTrLOh4slbsj6jSJky9Azs6+GcngwrNYhWfNlfWxM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YiMhjX0ES7MyiSaknCWC04gSTXTVie8Uwzf31eQ63knw+2AVsf4oPr/mMX89a+7Zs
-	 9kh20BjmpsICZVHLEp4oGWW40ySDHm+mAaQBxxvgOfSUHIfbZtvtv9Vp1Zx/Ryjpw/
-	 Bqla+qcjMUEO+fuODW9ePTN5IG4M9+c2xZLFgyrXEon6st8wRP3TW+6G4Cq8B/aI/J
-	 Yxl4bQeVS+FRXqvLfxeQOWJ/q6QOOrrca0Gk4vE5tdvUEl1x2kea3+KwNyj0Q4oi7U
-	 Yvkwa+v/3Y5d+H1LNx4+3oQ6WRulbmn06UGNf2A7Fb5RpP8/uB+NxJQsC89awNw9J6
-	 MEFR01IcpY20w==
+	b=kEf3LZatZ4CS/6DNfC6+Alm+6WpYq+qnKH5JUxXsWq7cXpEOh3T10WkB6qRDKET8I
+	 HLKm6cRCGG69LmQo/v7QrzDujxfH6r5lrovlQT3JlWSUjtr5dd40ID8SS6sLT7V/Qw
+	 bkNYUZu8G4K+o47NbnTdOwKBAppHFAnCHpubzmetu/J24xyZ3gzJMJ7U7oJncq0DDi
+	 X1eBBKkTNBor4dBbTNR/jV7cVcIRRYkNtFggcwH3Pog0En3xYbMh+1MiM0S+FVrMU2
+	 5SBsiWnqDjHrpsEROiHw2/RCu04CluV8H5pxW3VrSp3/vA/lbjWndsydd06ngHKxEV
+	 rH3L70NgsP0fQ==
 Subject:
- Re: [PATCH wpan v3 2/2] mac802154: Fix the cleanup after a failed start
+ Re: [PATCH net-next v4 1/6] dt-bindings: reset: add HPE GXP reset controller
 From: netdev-bot+sashiko@kernel.org
-To: shyckless@gmail.com
-Cc: miquel.raynal@bootlin.com, alex.aring@gmail.com, davem@davemloft.net,
- linux-wpan@vger.kernel.org, michael.hennerich@analog.com,
- linux-kernel@vger.kernel.org, pabeni@redhat.com, horms@kernel.org,
- kuba@kernel.org, edumazet@kernel.org, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch
-Date: Mon, 21 Dec 2026 18:57:37 +0000
-Message-ID: <179787945727.3147.3707385663005606843@kernel.org>
-In-Reply-To: <20261217-wpan-v3-2-dd4004475a78@gmail.com>
-References: <20261217-wpan-v3-2-dd4004475a78@gmail.com>
-X-sashiko-severity: Medium
+To: michal.gorlas@9elements.com
+Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
+ ratbert@faraday-tech.com, marcello.bauer@9elements.com, linux@armlinux.org.uk,
+ tan.siewert@9elements.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ georg.hackel@9elements.com
+Date: Mon, 21 Dec 2026 19:00:44 +0000
+Message-ID: <179787964439.3147.12386142076949050350@kernel.org>
+In-Reply-To: <20261217-umac-v4-1-5b09ed224277@9elements.com>
+References: <20261217-umac-v4-1-5b09ed224277@9elements.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,228 +69,88 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch silently depends on the previous patch in the
-  series, "mac802154: Do not stop a device that is already stopped", and…
-- [Medium] at86rf230_start() does not undo its hardware state when it
-  fails, even though the new kernel-doc contract in…
-- [Medium] adf7242_start() does not put the radio controller back into
-  IDLE when it fails.
+- [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
+  reset.yaml describes one 32-bit register (reg = <0xc00000c0 0x4>, one…
 
 --
 
-mac802154: Fix the cleanup after a failed start
+dt-bindings: reset: add HPE GXP reset controller
 
-With this patch, the at86rf230, adf7242 and mcr20a start() callbacks
-disable the interrupt on their error paths, and adf7242 also cancels its
-calibration work. drv_start() now clears local->started when start()
-fails, so a later drv_stop() returns early and stop() is not called after
-a failed start.
+This commit adds a devicetree binding for the HPE GXP SoC reset
+controller. The controller is a single register with one reset line
+per bit, and the binding describes it as a standalone device on the
+GXP AHB bus.
 
-> diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
-> index cc7ddc40020fd..47e71788b1ed9 100644
-> --- a/drivers/net/ieee802154/adf7242.c
-> +++ b/drivers/net/ieee802154/adf7242.c
-> @@ -697,13 +697,21 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
->  static int adf7242_start(struct ieee802154_hw *hw)
->  {
->  	struct adf7242_local *lp = hw->priv;
-> +	int ret;
->  
->  	adf7242_cmd(lp, CMD_RC_PHY_RDY);
->  	adf7242_clear_irqstat(lp);
->  	enable_irq(lp->spi->irq);
->  	set_bit(FLAG_START, &lp->flags);
->  
-> -	return adf7242_cmd_rx(lp);
-> +	ret = adf7242_cmd_rx(lp);
-> +	if (ret) {
-> +		disable_irq(lp->spi->irq);
-> +		cancel_delayed_work_sync(&lp->work);
-> +		clear_bit(FLAG_START, &lp->flags);
-> +	}
-
-[Severity: Medium]
-Should this error path also put the radio controller back into IDLE?
-
-By this point adf7242_start() has already sent CMD_RC_PHY_RDY, which turns
-the PLL on. FLAG_START is also set before adf7242_cmd_rx() runs.
-adf7242_cmd_rx() calls adf7242_wait_status() and ignores its result. If
-that poll times out without STAT_RC_READY, adf7242_soft_reset() is called,
-and it ends with:
-
-adf7242_soft_reset() {
-    ...
-	if (test_bit(FLAG_START, &lp->flags)) {
-		enable_irq(lp->spi->irq);
-		return adf7242_cmd(lp, CMD_RC_RX);
-	}
-    ...
-}
-
-So the controller may already be in RX when the final CMD_RC_RX spi_write
-returns an error.
-
-adf7242_stop() quiesces the device with:
-
-	adf7242_cmd(lp, CMD_RC_IDLE);
-	clear_bit(FLAG_START, &lp->flags);
-	adf7242_clear_irqstat(lp);
-
-The new error path skips the CMD_RC_IDLE and adf7242_clear_irqstat()
-steps. drv_start() now clears local->started, so a later drv_stop()
-returns early.
-
-Before this patch, two paths still ended in adf7242_stop():
-
-  - a failed resume followed by ifdown
-  - a failed final restart in mac802154_scan_cleanup_locked() followed
-    by ifdown
-
-CMD_RC_IDLE might not succeed after an SPI error, but the error path does
-not try it.
-
-Can the ADF7242 now stay in PHY_RDY or RX while the stack treats it as
-stopped, until a later start/stop cycle succeeds? This also seems to fall
-short of the new "must undo what it did" rule in include/net/mac802154.h.
-
-> diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
-> index f1adca942e3dc..416ed8e210d81 100644
-> --- a/drivers/net/ieee802154/at86rf230.c
-> +++ b/drivers/net/ieee802154/at86rf230.c
-> @@ -913,11 +913,16 @@ static int
->  at86rf230_start(struct ieee802154_hw *hw)
->  {
->  	struct at86rf230_local *lp = hw->priv;
-> +	int ret;
->  
->  	at86rf230_awake(lp);
->  	enable_irq(lp->spi->irq);
->  
-> -	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-> +	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-> +	if (ret)
-> +		disable_irq(lp->spi->irq);
-
-[Severity: Medium]
-Does this error path leave the transceiver awake and in RX_AACK_ON?
-
-at86rf230_awake() drives SLP_TR low and takes the chip out of sleep.
-at86rf230_sync_state_change() can only fail through its 100 ms timeout:
-
-at86rf230_sync_state_change() {
-    ...
-	if (!rc) {
-		at86rf230_async_error(lp, &lp->state, -ETIMEDOUT);
-		return -ETIMEDOUT;
-	}
-    ...
-}
-
-at86rf230_async_error() queues STATE_FORCE_TRX_OFF, followed by
-at86rf230_async_error_recover(), which does:
-
-	at86rf230_async_state_change(lp, ctx, STATE_RX_AACK_ON,
-				     at86rf230_async_error_recover_complete);
-
-So after start() has returned -ETIMEDOUT, the recovery still moves the
-chip into auto-ACK receive mode. The new error path only undoes
-enable_irq().
-
-drv_start() now clears local->started, so a later drv_stop() returns early
-and at86rf230_stop() (STATE_FORCE_TRX_OFF plus at86rf230_sleep()) no longer
-runs.
-
-Before this patch, a failed resume followed by ifdown reached
-at86rf230_stop() and put the chip back to sleep. So did a failed final
-restart in mac802154_scan_cleanup_locked() followed by ifdown.
-at86rf230_remove() does not put the chip to sleep either.
-
-Could the radio keep receiving and auto-ACKing frames that match its
-address filter while mac802154 treats it as stopped? If a later start()
-calls enable_irq() while a TRX_END interrupt is still latched, could a
-stale frame be delivered?
-
-This also seems to conflict with the new kernel-doc text:
-
- *	  If it fails, it must undo what it did, because stop is
- *	  not called after a failed start.
+> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> new file mode 100644
+> index 0000000000000..715e26f8fe41a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
 
 [ ... ]
 
-> diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
-> index 1f5fe1df3e108..4e6c5c6d920e5 100644
-> --- a/net/mac802154/driver-ops.h
-> +++ b/net/mac802154/driver-ops.h
-> @@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
->  	smp_mb();
->  	ret = local->ops->start(&local->hw);
->  	trace_802154_drv_return_int(local, ret);
-> +	/* A failed start() cleans up after itself, do not call stop() for it */
-> +	if (ret)
-> +		local->started = false;
+> +properties:
+> +  compatible:
+> +    const: hpe,gxp-reset
 > +
->  	return ret;
->  }
+> +  reg:
+> +    maxItems: 1
 
-[Severity: Medium]
-Does this patch need a stable prerequisite on the previous patch in the
-series, "mac802154: Do not stop a device that is already stopped"?
+[ ... ]
 
-The commit message says clearing local->started here means "drv_stop()
-returns early". That depends on this guard in drv_stop(), which the
-previous patch added:
+> +examples:
+> +  - |
+> +    reset-controller@c00000c0 {
+> +        compatible = "hpe,gxp-reset";
+> +        reg = <0xc00000c0 0x4>;
+> +        #reset-cells = <1>;
+> +    };
 
-drv_stop() {
-	...
-	/* The scan code may stop a device that is already stopped */
-	if (!local->started)
-		return;
-	...
-}
+[Severity: Low]
+Is this 4-byte register really a separate IP block? It could also be
+one register inside a larger GXP system control region.
 
-The previous patch is tagged Fixes: 57588c71177f ("mac802154: Handle
-passive scanning"), which went into v6.3.
+The commit message says:
 
-This patch has much older Fixes tags (e6f7ed9dc116, 7302b9d90117,
-22e8860cf8f7) and Cc: stable, but no prerequisite note. Its hunks do not
-touch drv_stop(), so it would apply cleanly to 5.10, 5.15 and 6.1, which
-do not have the guard.
+    The reset controller is a standalone device on AHB bus of the GXP SoC.
 
-In those trees, ieee802154_resume() returns the drv_start() error while
-open_count stays above zero:
+No register map or block boundaries back this up.
 
-ieee802154_resume() {
+The GXP SoC already has a shared system register block.
+Documentation/devicetree/bindings/mfd/syscon.yaml lists
+hpe,gxp-sysreg, and other GXP peripherals reach their control bits
+through it with a phandle plus an offset. For example, in
+drivers/mmc/host/sdhci-of-dwcmshc.c:
+
+dwcmshc_hpe_gsc_init() {
     ...
-	ret = drv_start(local, local->phy->filtering, &local->addr_filt);
-	if (ret)
-		return ret;
+    soc_ctrl = syscon_regmap_lookup_by_phandle_args(dev->of_node,
+                    "hpe,gxp-sysreg", 1, &reg_offset);
     ...
 }
 
-The IRQ depth would then go like this:
+drivers/i2c/busses/i2c-gxp.c uses the same block for the shared I2C
+INTSTAT/INTEN registers.
 
-suspend -> ieee802154_stop_device() -> stop() -> disable_irq()   (depth 1)
-resume  -> drv_start() -> start() -> enable_irq()                (depth 0)
-           start() fails -> new error path -> disable_irq()      (depth 1)
-ifdown  -> ieee802154_stop_device() -> drv_stop() -> stop()
-           -> disable_irq()                                      (depth 2)
-ifup    -> start() -> enable_irq()                               (depth 1)
+In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 under ahb@c0000000
+sits among small sub-blocks, between timer@80 (reg = <0x80 0x16>) and
+serial@e0/e8/f0.
 
-Would the IRQ then stay disabled until the driver is reloaded? Without
-this patch, the same path is balanced in those older trees.
+What happens if 0xc00000c0..0xc00000c3 falls inside the hpe,gxp-sysreg
+block or another shared control window? This binding would then add a
+second, overlapping node for the same hardware. The reset driver and
+the syscon users would do uncoordinated read-modify-write on
+neighbouring registers.
 
-Could the Cc: stable line name the previous patch as a prerequisite?
+Moving the reset function into the sysreg syscon later, as a child
+node or a provider, would change the DT ABI. Could you check the GXP
+register map and confirm this register is not part of hpe,gxp-sysreg?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-wpan-v3-0-dd4004475a78%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-umac-v4-0-5b09ed224277%409elements.com
