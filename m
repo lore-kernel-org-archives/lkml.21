@@ -1,72 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.58.85.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870406;
-	b=FgCsg+Afr/uLcMMJYIZm8FIFoP8GH+vGipZdiFtim+wv5p6Dz57pH6i+9eCwMwgKU6Zg
-	 TzoDBTDSp2IXOshoSohvwGrQScZBK4B1BK7CK/SJebVGtR0xg/UWcXJs5ycrHyWakAdz1
-	 3m+7/XU4HihchY8PDAnhgsp90Igd/nfpnxGc0/dqG3QXZveYYH25lwaRrvjcLzZVmbIAQ
-	 7Dd0VYmccEEjj1Qhk4JL/zhHeutmDaqxhHTED8JUwDIcFGptAdGaqF97Ffnq1FF6TvmYR
-	 BQ/sASxAp4bYxkG1gOefBYlmNPDFhtKTjXPrNuYR53vYMQ5yulAqxnG8JAN79Xbsz1A==
+	t=1797870470;
+	b=qv4j1FPQy0f22WeDWMZSP9uorC+IQH+okjDx+HowwesIxBIe9X5d9ZvcCt1PxytuB5+S
+	 RkfigzGasOb196VHzV3hq9op+qmKerIfAI8sIBxG8Jqol7yuXEwfyCfp4qEBHjpXxrrNG
+	 v7yT22RKQUD7Pws4m3Dq0EPg6LTWGwkXJmyjSASaQdn03rDESm9ZaIdCroO5zNJAKu7wM
+	 DTCNeFZ2Ku2dRLE9f+GYrFN0fMyVm0WojCKVwuh9USnsilrlSZB1BVuopFXUp0o4J9rmY
+	 KAEBrcr4exyswIOoEe/jwaDU3RmDucL7bOCa7NjjnZMctE46Wo2zufCM4ciTncTzwiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870406;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DCHGYQu4h8ViZBZr4HfG6WeQwcRsOZECvhAVZafh2Z8=;
-	b=uQl0Y9KMmQptGOJTWdiGwBfZqGuKkzJte28P0kVka+GhxnOmrx+h6XXss+bxghfwX/9F
-	 wMvDBfvq23Jm7vesGQXhYx+xF2eZsoQVrcqUvwJ3oYhSBvZaFKLrfmpZs2Rb7g2vVFyO8
-	 CqVMDAN2+BFBHyDg3k54q6Zui7KnbW/PvfeU3d25G3xMPJLPuucda/KsAv6l+mpmZilVG
-	 6pmJuq4awdrfNHR+bwnUVM008VuA6jIK/KadwOOiXL4GUH2O4W7Kx9KfYUQ/2CnAu+Av7
-	 vIfZsMSIiaxXjjkdK1CMxYYan68q2ZHpr37e7VBcCDuh+00+Uie0v3tQ4WYAyabSMHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870470;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=GL6VoNmp3WMmTIRnuB7KEn5FDfC03DlxGB+tfwiw29c=;
+	b=1Dj0yrfakx+8SmIXoye7v/vfs5IyiDG6h4q8HXruUlbncLl1RNufr3qFAe/GMStRMCDE
+	 4LwvQvqHv2lfiSaQxN01zESwMJQQRTXKfIl2csGRozZjsNOVdgrNiW2znA4w8UNyB+64P
+	 F4pANp/efiiamtJvrazT7DoI2X2A8mnypTo636y1gC5xMl2ND2GxTvRoXIy7z7iuUXoYH
+	 vlzFH5kyVMh6Ge6n0WKoM+i2AQrm4nu6zWj34uq2V1dgyHZB17fZiOW6MTevTxBKxhl88
+	 FV4cwY5iwPKV5zHlptF+4JXzz85sdPF44KhdFBih5wReJUjmkWj+5iRMriHwnwaYrBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SEYGMOLn;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=camlingroup.com;
+	spf=pass smtp.mailfrom=camlingroup.com;
+	dkim=pass header.d=camlingroup.com header.i=@camlingroup.com header.a=rsa-sha256 header.s=mimecast20250414 header.b=FkAX9Ayu;
+	arc=none smtp.remote-ip=185.58.85.197
+Received: from eu-smtp-delivery-197.mimecast.com (eu-smtp-delivery-197.mimecast.com [185.58.85.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B566606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:26:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B566606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773DC606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 773DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=camlingroup.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=camlingroup.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SEYGMOLn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=DCHGYQu4h8ViZBZr4HfG6WeQwcRsOZECvhAVZafh2Z8=;
-  b=SEYGMOLn8gk4EGZaP1pXc8jdUi3JHcXZZHzcQLvgUpQp0zNEVbqzELqT
-   5gT6phLDEDPq0B/XMi35UuD3JSFiQWECizaSf3wufT8DP9kNQD5zYAPNl
-   xStNkaSdEnn5gFjcqla+MqIF/I4FJEFFDWy9gtJUaH80XJXtW7auhAySQ
-   Q=;
-X-CSE-ConnectionGUID: UEen2z+tQNqN8J0nimzHEQ==
-X-CSE-MsgGUID: WoR5LjpbR+6kPlhXyfKrfA==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,118,1794870000"; 
-   d="scan'208";a="311513648"
-Received: from nr-lil-536.grid5000.fr (HELO gros-91.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 17:26:42 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Tim Chen <tim.c.chen@linux.intel.com>,
-	Chen Yu <yu.c.chen@intel.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] sched/cache: Fix incorrect accounting of throttled tasks in llc_counts
-Date: Mon, 21 Dec 2026 17:25:11 +0100
-Message-Id: <20261221162510.429809-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=camlingroup.com header.i=@camlingroup.com header.a=rsa-sha256 header.s=mimecast20250414 header.b=FkAX9Ayu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=camlingroup.com;
+	s=mimecast20250414; t=1797870462;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=GL6VoNmp3WMmTIRnuB7KEn5FDfC03DlxGB+tfwiw29c=;
+	b=FkAX9AyusUMCPwp+txcvYMjw5T4G5EwinnrZ7REtpH4phSQgcqnZ0E309Qspk/tZS5Oy/n
+	XVIARQ+mB+/ncdNRiz/B8P7wgnjbMgdzMg3cfBu0EgJdWs2suO/mlT9X73HsWZykdAXrgJ
+	gDuwce2Yn5ifJFAkODAB4oWb9pxMOmKGOxaqLR3sOKXs50QnsyERHypM6QniUAwNOuW0M+
+	HB1GDMk7Xwye6HR5uJy4hroBiFtgbmsybYB8IQhTjBnYi8JpHA2AZ/vWp5P/Gb48fD7d1s
+	VyACfF4zN1M6vZEGp7eZGZApkwtzsC/bhjcgGbt+92E37coZ9VRdMc6YS+EKwg==
+Received: from LO0P265CU003.outbound.protection.outlook.com
+ (mail-uksouthazon11022127.outbound.protection.outlook.com [52.101.96.127])
+ by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id uk-mta-122-uoAkaFE7Py-FwEU-OASi3Q-1; Mon,
+ 21 Dec 2026 16:27:39 +0000
+X-MC-Unique: uoAkaFE7Py-FwEU-OASi3Q-1
+X-Mimecast-MFC-AGG-ID: uoAkaFE7Py-FwEU-OASi3Q_1797870459
+Received: from LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:d4::21)
+ by LO6P123MB7096.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:340::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 16:27:37 +0000
+Received: from LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
+ ([fe80::53b4:793c:fe8f:1728]) by LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
+ ([fe80::53b4:793c:fe8f:1728%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 16:27:37 +0000
+From: Jan Kuliga <jan.kuliga@camlingroup.com>
+To: dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	linux-kernel@vger.kernel.org,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+CC: Jugunu George <jugunu.george@camlingroup.com>,
+	Jan Kuliga <jan.kuliga@camlingroup.com>
+Subject: [PATCH 0/1] drm: bridge: samsung-dsim: Enable imx7d support
+Date: Mon, 21 Dec 2026 17:27:27 +0100
+Message-ID: <20261221162728.916533-1-jan.kuliga@camlingroup.com>
+X-Mailer: git-send-email 2.43.0
+X-ClientProxiedBy: WA1PEPF00005B82.POLP291.PROD.OUTLOOK.COM
+ (2603:10a6:1d8::60f) To LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:d4::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,80 +113,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LNXP123MB2154:EE_|LO6P123MB7096:EE_
+X-MS-Office365-Filtering-Correlation-Id: 83f4eb98-38eb-49d2-9f9c-08df5f7f536f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|10067099003|3023799007|6133799003|261022075727099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003|921020|56012099006|11063799006|18002099003
+X-Microsoft-Antispam-Message-Info: zYKoEYMppmSMqvSOT5Xlrd5Aocc7+475RwDNLausn6InLPBYvpfsC8KYN7R0ClxppSiQTzOGKQQWIH7cXxzjDkx7r/sM7MIZE7Z6ip679+bPK1mgGZtitQ+Fg8d7gGcszKDUNKVdpgYQu+I/xehBFFWZx+SDt5tgzmE3CNxYu9EhIIlktQVAhpOmynm/1ainDVh8wD7/uEqwQZNAQM/otINdFedZPEwQ3M9bkUl0AKYuVVuAZyxGv8r+uGKq1Awtl8wuKQWMVdnLyCbhw0KfjXgOYGbxrC/stZKMhS0gmt8Zt0v2taBSYx/8F+eFwRI1l8sw+wV9vxUXe3Nt5dVWo8GQbMbjcWbKqk7Pye+Z9Ip++sXrU0U6w6LrK4pdGRC4giZeTbJ85XsO1Ionsp32LsbHYU1t2E7BgInOBf71XLvuh9RsBNS6x0ecmN11znt7P7um/rq16mbshy/r+J6w+0O5h8Np6d12IykTvfL971KCsZ+vk1LcJxOd3/eB98mZWdhsrxsN8iYuSAIlEl+Vj8ytotz2RhGkx236Ov2btNRDcxH5+fvMDpC3yXBxeqEJtJusN+T1pI/p09dxXzlfw8BN0ab4CLMcmpFb0o118Zdk9hwHt5Wee3hK4vkEjm2J0o9AH0LJZghBCQ0x33m3yvbSIV1Q2CqLoJB3h1L7E2QvSoUDNsQQpPELVQpBnXjmITzybNMLUo782EcbjUtFSg==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(10067099003)(3023799007)(6133799003)(261022075727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003)(921020)(56012099006)(11063799006)(18002099003);DIR:OUT;SFP:1102
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NpKtyXLVhcWA4nnVzbGLcQc0AnTnpLIWAjHZFfH5QYXeyp/hG+j9qghHp88W?=
+ =?us-ascii?Q?lyPYXIhQWDhNZT5RRE+TrhjydQPil35R9QBGDKySZGdBQ9pPqsOzPB79jUNn?=
+ =?us-ascii?Q?Zf+nP2T/JyZBPXbTYKNTIJ56A2Gcw7lPKGbMgI+ZJiQwsypJntr/4ICJpHN/?=
+ =?us-ascii?Q?JhtNVAOXzkfMrJKjvtqxxQkQhxazndiQ6VzKyoCwz7Hkc9Jb9l8vC7gOOMdD?=
+ =?us-ascii?Q?loh2zSIChshm67wNJFmTU/qclmbFcuYldbb8/Fq5mfhG4fIW2wJ/X5R++58j?=
+ =?us-ascii?Q?onrpsghMgfZUDEmqq4z6lVVWCotu9huZ4p47wPi2MS0cVgJ+LGv0HL0Adg7k?=
+ =?us-ascii?Q?TeBvPkv2g6Ik2y0Bivv6gznosFbfprAYFhNiZScAhsnT5cUawq7cTg/pBZ2z?=
+ =?us-ascii?Q?64gwNG4SHqrAHbMwaLWfL0Eyp98xxC6rLJ1Colv5Tn4xuPC3QzLti6gWgZKd?=
+ =?us-ascii?Q?WPl5y1++HJ84oGm6IlWwZ/MCo0IZPUVq9zSZTkZc7d1Kx2S2BLaHuSfrt2z2?=
+ =?us-ascii?Q?mU+kNuvQvgDMSzeICLfhOgntPJsUhHozKHvcgIT1gzbr5kjlYwYBGl1VIs4A?=
+ =?us-ascii?Q?XHno8ljAH6HLadZ9JX8arN4rCH/o2GIdJt3FmWpQryWZOZwaHpp4aUj6SmY6?=
+ =?us-ascii?Q?D/PaYGr7gtKya9vSD2bU/v3nFzxHASOU0r82vi4Zo57uOhdWD3YM5IL18Rtr?=
+ =?us-ascii?Q?cSCDsq2uHXljo44/lo1plPlWgnoeY92IWunImgytwKBHc+EG7/8YNSwoioQO?=
+ =?us-ascii?Q?U1s+vP8B877ya4hPPbFQY5caMe6V5oLeNyb1tEdQz3x9S3Kh6SGQd9sviMqT?=
+ =?us-ascii?Q?SxiMAVrfxv/xozvJJTfbPOpCsLCG04qW91Utwhot+VSPqfwYDmJsETCafcim?=
+ =?us-ascii?Q?2cHF5xyFlhn2E6ugQNXKbnTJOZ/RYK/GYjjcAEdzDa0d5CLykq1WVwod5+sL?=
+ =?us-ascii?Q?f9ZvxQ0HdaGkQmc1/FWf//prz7QUe30cW2rjl6irdEZh6ZTA9kgCpjyAQp6x?=
+ =?us-ascii?Q?ZwjrAEKJ70J/ybMZRfuLwx6dzDOccQfIG1kQ5TLerS+UxpxUjWwQFhuF10Vl?=
+ =?us-ascii?Q?F1pyMWD1x3JPRPWHUPDAjbKd1P2Dwzme/Y/5EH8aG8W8/gVgfAUCK2B69DRT?=
+ =?us-ascii?Q?ic9ck+DeBOunka/LDdvM7mdTq/YyOjOJ4uPeDQxiGvufbwn8qM92gwmpErui?=
+ =?us-ascii?Q?1YWLgA3BbNCQOSppXSZl+jhhyGzfzlF0emMEDTjzfFDZj+pHBNIxs3zompPl?=
+ =?us-ascii?Q?pcWzAsTRexgcWgv6aP/0mA4DBkdMK1zC1N2/ZYycklLA1151u2OBVhJpqXf+?=
+ =?us-ascii?Q?NjBvP44SDNUt+lzHWOwLPxl6nEBpyhxR+PkDVAxMDSdlw2cTzthAw22/KBNB?=
+ =?us-ascii?Q?oWlReTMdSBaDyp4X7Ju1QW4zs3M9UllDiSmk0agyN7LCAYrjMGVL0yAWfVpq?=
+ =?us-ascii?Q?TM7nHXrr1x19vws99e4rkUXX/lHXuLemn/eskkTMpGkrHPJRh4Ub65bzbiRU?=
+ =?us-ascii?Q?WAVag88U3E50eZcOEnIY8DmyFgzqzmNeKl06N3YEGCVxcwBRrFv18BPGYNLy?=
+ =?us-ascii?Q?doCtW8x+X8ZYljZpE4Bl5JRzgOrl2WC0OCovQVj02cg3gF3EHuP577fANI8j?=
+ =?us-ascii?Q?gsm4Hkgp74XmV3jJd/43NqIJh8OujEvAyFh+psTQQ7tgm3DG9p96zKD7sZxY?=
+ =?us-ascii?Q?y/IN4IVNy5ED6OWdVAivvFcH6lYAQP3HgQ3KhUlO4m7XrZE/iOxQnZU5Bs0W?=
+ =?us-ascii?Q?2gNtOHwgl3lFBM4e1/rlLDBbFR/SJ1Y=3D?=
+X-Exchange-RoutingPolicyChecked: eKFAwiLBSlpFFOWlK57OEndC/0+cJLunbYOgsiXkxmM9Ajmnx2LeDv9qejOAT0NAgSvgiTdoHMcr3+QhQk7LggKna2TAPeuy4dM36kQ1ihNeVLFw8kURMC0T7skP0UKLVyquCj5XefFZi/0WMpJmm7Si5KMagmqf5bnJdw0vGe8miN9UtiH2Gc0bDLIa5/N/pD6V6oBn9pwLKggrJSv2Qm9Axc27nkyzOUCYe7tk80iKH3b4Knrsd2CnOu5Uzp4XWXlQ0O+0Lyiw2Cf25iGAJmbhT8PRnUe9rG8a4UPy2P2LEykbK5m0XLY4rWeQjjRs3ORo0pd3Q6rBvCIcQeD7aw==
+X-OriginatorOrg: camlingroup.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 83f4eb98-38eb-49d2-9f9c-08df5f7f536f
+X-MS-Exchange-CrossTenant-AuthSource: LNXP123MB2154.GBRP123.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 16:27:37.6946
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fd4b1729-b18d-46d2-9ba0-2717b852b252
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MgpK4k19DyF9QHTEa2wZ1LsuaYO0WwKhrG7rV28FdMx8t64QFWIE4bqfyCB9qEULIsi1zCgzyG0WZmrYlZ0zoPnYxIWp6K2/EH3EE13Y1yk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO6P123MB7096
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: BOpKk6vRw9Usbbe_kknzmFdnakTGnOVlEnXXQKIdhrA_1797870459
+X-Mimecast-Originator: camlingroup.com
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=WINDOWS-1252
 
-When throttling is activated, a fair task in a runqueue may be
-!p->se.on_rq.  In the cache-aware scheduling, llc_counts tracks the
-number of tasks preferable on the LLC. When updating llc_counts,
-account_mm_sched() does not check p->se.on_rq, so llc_counts is updated
-wrongly when all of the following happen:
-1. On CPU0, current (p) runs out of its bandwidth and is dequeued by
-   throttle_cfs_rq_work(), but is not switched out yet.
-2. Before p is switched out, the period timer on CPU1 calls
-   update_curr() for p.
-3. At that point, p's preferred LLC has changed.
+The MIPI DSI controller found in the imx7d soc is closely
+related to the one used in the imx8m family, making it possible
+to reuse the existing Samsung DSIM driver.
 
-Consider the following situation where LLC A has two LLC-preferable
-tasks (p and the other):
+This patch introduces imx7d-specific platform data, including
+PLL configuration, D-PHY timing parameters and register layout.
 
-  CPU0 (current = p)          CPU1                         llc_counts
-                                                           [A]  [B]
-                                                            2    0
-  throttle_cfs_rq_work()
-    dequeue_task_fair()
-      ...
-      account_llc_dequeue()                                 1    0
-    resched_curr()
+It's been tested on a custom imx7d-based board with a TFT LCD panel
+connected via MIPI D-PHY 2 lane interface.
 
-  /* p->on_rq == TASK_ON_RQ_QUEUED, !p->se.on_rq */
+Jan Kuliga (1):
+  drm: bridge: samsung-dsim: Add platform-specific data for the imx7d
+    soc
 
-                              distribute_cfs_runtime()
-                                update_curr()
-                                  ...
-                                  account_mm_sched()
-                                    account_llc_dequeue()   0    0*
-                                    p->preferred_llc = B
-                                    account_llc_enqueue()   0    1*
+ drivers/gpu/drm/bridge/samsung-dsim.c | 79 ++++++++++++++++++++++++---
+ include/drm/bridge/samsung-dsim.h     |  1 +
+ 2 files changed, 73 insertions(+), 7 deletions(-)
 
-  unthrottle_cfs_rq()
-    ...
-    enqueue_task_fair()
-      ...
-      account_llc_enqueue()                                 0    2
 
-The updates with * should not occur. The resulting counts are (0, 2)
-instead of (1, 1).
-
-Check p->se.on_rq before updating llc_counts in account_mm_sched().
-
-This issue was found through random testing. I used coding agents to
-help write this patch.
-
-Fixes: 46afe3af7ead ("sched/cache: Track LLC-preferred tasks per runqueue")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
- kernel/sched/fair.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index ea90e0c3d0ce..38b84437b350 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -1929,8 +1929,12 @@ void account_mm_sched(struct rq *rq, struct task_struct *p, s64 delta_exec)
- 
- 	mm_sched_llc = get_pref_llc(p, grp);
- 
--	/* task not on rq accounted later in account_entity_enqueue() */
--	if (task_running_on_cpu(rq->cpu, p) &&
-+	/*
-+	 * Task not on rq accounted later in account_entity_enqueue().
-+	 * Check p->se.on_rq too, since throttling can clear it while
-+	 * p->on_rq remains set.
-+	 */
-+	if (task_running_on_cpu(rq->cpu, p) && p->se.on_rq &&
- 	    READ_ONCE(p->preferred_llc) != mm_sched_llc) {
- 		account_llc_dequeue(rq, p);
- 		WRITE_ONCE(p->preferred_llc, mm_sched_llc);
--- 
-2.34.1
+base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
+--=20
+2.43.0
 
