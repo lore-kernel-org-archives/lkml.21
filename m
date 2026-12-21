@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874125;
-	b=L1UcXkNT3ezPYb+K/njQNDBXbq4k7CqGDt+W8aAsnkuFvSqve0LvK6AOqISoT3paug6M
-	 4TW+SUVet+nmoC51L8H0WF7N6qZZixcVdhA57EUEshlzhKKn3aymxD3FqKmBY7GYrUEAG
-	 pVVeFoakQWGcfFgN2otQXyZ9R2XzKlCXmrbmuTfNtO6ZJJ+3g5GOR7VbYiFQTIz9EcNRT
-	 njnIkFaI8Z/9z+ImWpU/o1xPfboeNNmZ76QLAuP6NZOYVcn3FtIkteo/zrFfPF7Hj3uzW
-	 4l35Ozseo22ANa86C5MxHN81POVmOazPrgp6zC8ogBCC+um7yc9ukvgWg43Uo+IcDFA==
+	t=1797874120;
+	b=rZOCPu941eBIHvi/762Vpaucf0hmEgRBZhE472Yp8Z4RNz++f0bbMjhvJFX22ywd3LSG
+	 NoMO2xgLtLFQNjQX0lL2g7+vGvszBg9O9IiAEfNl68EAJBsGQXjOI/FmSXQLVR5BBQYua
+	 akQbYqCEPinP3rkFAXuANBq4NT5TeALgE5vwEoqibtyCnm/Kq79q9hmgE7Q0hYKqpcsSY
+	 4xig9cq8kAtVRjhpuQ3u2rrave70wejrsGLJ5E/joUOtphyESR7XtWu3wX8ncw7/C8h6Z
+	 az638lbGYOjgOji+adZo78HbPy/s4pIRTEWwi579RuGF0dZEWkEhARwbq3KQP9016PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
-	b=AySM3y79ktD7omcxhSQuf1xLDisbTAUZQfNnpGrdoBsCfD58bm9OdltdnOzQ7Qa3oWvv
-	 MlvWSIkiK23ucngoSeVVIIT8YB/DOFUelOYADTYLVkbT9tiljYTKRZiEdcUdhoDtkpQ0C
-	 Kb1BJQIMP0oIz5e1TcP7eVEJ66zOUKWvCNaU//5lUVSmMuP6qyz/9g7SN3nu7iYXTQErM
-	 ZfQRtIqmpi5UAZswd9Wy4lCnQjRPbgFbU5A7Z645JN2dtP0PdzyCVdyYQZ1CRCT1D3H9O
-	 9JbfvCVVmY/EQY7dz7MnJk2K79E6pE15NwD3BZJRYWsGmeFpFIR2d/wyGerkUzaKKaA==
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
+	b=aT/uj4TN1eXV3p7lvs+7g9Xvlu4tnZ7+IvPu57iFWuDdechrjt3i8d2vCYGPSBDJJEqY
+	 cXnZkLY+a8Q+UftJBYaY8ZfaX+GtKShvQ5O/ugqpOR7Z/1razvHwK82JxZrtJTOXWO1nL
+	 1CFrwqXhf5SfFyukvfkGwjWMp7jymax8LGAeQMl82FxAIrnx/0JtFeTVP6gNQPVCqGc7i
+	 vjB+dtbG/H845qcnnP3cOKi/spv6pSYpSe6PXGyDGe+SMkq2P0YS39PBXijDzRN3PsH6r
+	 rkZg5G20FDIOY5drX1qb44HCu/FnV0NhZg68yNJFITu4J8GOR0r0UPe18hTDt/JdbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDBD60E8D2B;
-	Mon, 21 Dec 2026 17:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F2760929F2;
+	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B1B1F000E8;
-	Mon, 21 Dec 2026 17:28:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B761F000DB;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874124;
-	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
+	s=k20260515; t=1797874120;
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ByHI6T3hy3MgDSx57w+FjXl3naJXXsWd8bM9IJWob0N59VfK+uu8LI1p20wbmdsfP
-	 G+MwDbh9TstmstdSINxpA49OqBASYq/lkac+i5oAZg85PNsMxs55ous/4eFN5HECbv
-	 IsZr6INC5eYDAT9ie3I3IbRhzYIKnzcsXHauT2Vvh/yXMhsnm+0Q29O0J9iO6ZmLH6
-	 YIMB8S45p+Bcw2zPJ6xJaIPt2YLXontBVw5Aj5yZRMwVq6kMTGp52dkFNEyvkbZioS
-	 tG0MRaQYfg6hLMNpQ39gxnPZdWPUgzhvbp3qcz/xMuQnbLigekSdmdaB12I8wx3yJO
-	 393qxdJWE+OLQ==
+	b=SA88RnOSAmuuINnmJdK2hGHUtHt7QXsdHz9oJYVD9LMVd349eXJKL0PHIGxIN9s1E
+	 9QHlSSMZI9y8AVVK+lnST9c8arfslbRgWL0rfhQ8PwkMSeQhxJ34MqzAUNrAWpd28A
+	 0SOFPWZKTgqV7cyFkh54MYYvCBaIsL1Nf5I6EJfcwwFYUzA1/C5fmeJOb8jRAGNkg7
+	 or/4S51yqrM8M0DdQZmctJUJcsi4sjA4NCe5q/cpBkdugN039WikiNre4k3KKEfCv9
+	 qSgcfo7pw/vv9ULpfTEJ+jx/+1I6hPnkMopc1y1UNa5Cvrs0H2rOBRxYQeCnhBeF9g
+	 v3av7t6CFEmPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Divyanshu Jha <divyanshuj2006@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	oliver@neukum.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1
-Date: Mon, 21 Dec 2026 11:56:48 -0500
-Message-ID: <20261221171316.1184659-493-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: usb: cdc_ncm: add Apple Silicon MacBook Air (05ac:1903) device ID
+Date: Mon, 21 Dec 2026 11:56:46 -0500
+Message-ID: <20261221171316.1184659-491-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,339 +75,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+From: Divyanshu Jha <divyanshuj2006@gmail.com>
 
-[ Upstream commit da352ff193187e6e09a9bd98b61307486fc20a88 ]
+[ Upstream commit a8d0451967fc0a34c4b0c21368986a81b4e14862 ]
 
-NICs attached to remote GPUs are unable to access VRAM coherently.
-Hence, use DEVICE_PRIVATE for GFX12.1
+The Apple Silicon MacBook Air exposes a CDC-NCM interface (05ac:1903)
+when connected host-to-host over USB-C.
 
-v2: Squash in Fix migrate_vma DEVICE_COHERENT setting
+The device tested is an Apple MacBook Air (13-inch, M1, 2020), Model A2337
+(MacBookAir10,1) with an Apple M1 chip. Unlike
+commit a5148bc2fa27 ("net: usb: cdc_ncm: add Apple Mac USB-C direct networking quirk")
+which hypothesized all Apple Silicon Macs share PID 0x1905 ("Mac"), this
+M1 MacBook Air exposes PID 0x1903 with iProduct string "MacBook Air".
 
-Signed-off-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Reviewed-by: Felix Kuehling <Felix.Kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Like other Apple CDC-NCM peripherals (0x1902 and 0x1905), Apple's
+firmware omits the CDC status interrupt endpoint. This causes the
+standard cdc_ncm probe to fail with a missing endpoint error:
+
+  cdc_ncm 1-7:1.0: bind() failure
+  cdc_ncm: probe of 1-7:1.0 failed with error -22
+
+Add device ID 05ac:1903 to cdc_devs binding to
+apple_private_interface_info so the driver bypasses the interrupt
+check and initializes host-to-host networking successfully:
+
+  cdc_ncm 1-7:1.0 usb0: register 'cdc_ncm' at usb-...,
+  CDC NCM (Apple Private), ...
+
+Relevant 'lsusb -v' descriptor output:
+
+  Device Descriptor:
+    bcdUSB               2.10
+    idVendor           0x05ac Apple, Inc.
+    idProduct          0x1903 MacBook Air
+    bcdDevice           10.01
+    iManufacturer           1 Apple Inc.
+    iProduct                2 MacBook Air
+    Configuration Descriptor:
+      Interface Descriptor:
+        bInterfaceNumber        0
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        1
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+      Interface Descriptor:
+        bInterfaceNumber        2
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        3
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Divyanshu Jha <divyanshuj2006@gmail.com>
+Link: https://patch.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6, and this GFX12.1 change is a small hardware
-workaround that belongs in it. VRAM on that GPU is registered as
-coherent memory even though NICs on remote GPUs cannot access it
-coherently, so those transfers see the wrong data.
+Backport `a8d0451967fc` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its CDC-NCM driver has the Apple private-interface
+profile, but the M1 MacBook Air’s `05ac:1903` interfaces fall through to
+a generic profile that requires a status endpoint the device does not
+provide. The six-line patch applies cleanly. The author documented
+successful network-interface registration on the affected hardware.
+[Hardware report and
+patch](https://lists.openwall.net/netdev/2026/10/24/83)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [drm/amdkfd] [Don't use] [DEVICE_COHERENT on
-GFX12.1]. The subject is a hardware restriction, not a feature.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: usb: cdc_ncm`. Action `add`. The intent
+is to match the MacBook Air’s USB product ID to the existing Apple
+profile. |
+| 1.2 Tags | `Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>` · `Signed-
+off-by: Divyanshu Jha <divyanshuj2006@gmail.com>` · `Link: https://patch
+.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com` · `Signed-
+off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identified a 13-inch M1 MacBook Air, model A2337
+(`MacBookAir10,1`). Its descriptors show zero endpoints on NCM control
+interfaces **0 and 2**, and two endpoints each on data interfaces **1
+and 3**. The author reported bind failure before the patch and `usb0`
+registration afterward. The test kernel version was unspecified.
+[Original submission](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 1.4 Hidden fix | The subject describes a device-ID addition. The body
+explicitly documents its user-visible purpose: recovering a USB network
+interface that fails to register. |
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Harish Kasiviswanathan (author)
-- Reviewed-by: Felix Kuehling (amdkfd maintainer)
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review.
-- Changelog line: `v2: Squash in Fix migrate_vma DEVICE_COHERENT
-  setting`. The migration-flag change was found necessary and folded
-  into the same commit.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: On GFX12.1, NICs attached to remote GPUs cannot
-access VRAM coherently. The driver still classifies that VRAM as
-`MEMORY_DEVICE_COHERENT` whenever `xgmi.connected_to_cpu` is set, so
-those NIC accesses are wrong. The fix registers GFX12.1 VRAM as
-`MEMORY_DEVICE_PRIVATE` and makes VRAM-to-RAM migration select pages by
-the type that was actually registered. No kernel version, stack trace,
-or reproducer is in the message.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/net/usb/cdc_ncm.c`, **6
+additions, 0 deletions**. Only the `cdc_devs[]` table changes. |
+| 2.2 Before and after | During normal USB probe, the generic NCM match
+selects `cdc_ncm_info`. The two new entries take precedence for
+`05ac:1903` interfaces 0 and 2 and select
+`apple_private_interface_info`. [Local ID table and generic
+fallback](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
+| 2.3 Mechanism | `cdc_ncm_bind_common()` requires bulk IN and OUT for
+both profiles. It requires a status endpoint only when `FLAG_LINK_INTR`
+is set. The generic profile sets that flag. The Apple private profile
+omits it. [Endpoint check](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:937) · [Profile
+definitions](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:1918) |
+| 2.4 Quality | The USB match macro checks vendor, product, and
+interface number. Both entries correspond to control interfaces in the
+descriptor dump. The patch reuses the full Apple profile, including its
+existing `FLAG_SEND_ZLP` behavior. Regression exposure is confined to
+those matches. [Match definition](/home/sasha/linux-
+cve/include/linux/usb.h:1077) |
 
-**Step 1.4.** Record: This is a bug fix stated as a restriction. The v2
-line is the matching migration-flag fix; without it, migration would
-look for coherent pages after the zone was registered as private.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The original driver, `900d495a189d` (first released in
+v2.6.38), required a status endpoint. `3ec8d7572a69` (v6.11) introduced
+the conditional check and Apple private profile. `a5148bc2fa27` (v7.1)
+added Mac PID `1905`, and `746fc0787f61` (v7.3) added `1902`. This is a
+missing hardware ID. The first kernel on which someone observed the
+`1903` failure is unknown. |
+| 3.2 Fixes target | No `Fixes:` target. I inspected the body’s
+reference, `a5148bc2fa27`, and verified it is an ancestor of local
+`HEAD`. It added entries specifically for `1905`. |
+| 3.3 File history | The relevant follow-up was the analogous `1902`
+addition. The latest local file change, `8b70445ba6d5`, concerns
+transmit-side netpoll handling. The candidate is a standalone patch. |
+| 3.4 Author | The scoped `drivers/net/usb/` author search found this
+candidate upstream and no earlier commit by Divyanshu Jha in the local
+history. `MAINTAINERS` names Oliver Neukum for USB CDC Ethernet and
+Jakub Kicinski among the networking maintainers. [USB CDC
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28189) · [Networking
+maintainership](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Prerequisites | The conditional endpoint check, Apple profile,
+match macro, and neighboring Mac entries all exist locally. No
+prerequisite patch is needed. |
 
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`. The posted diff is 3
-insertions and 2 deletions. Functions: `svm_migrate_vma_to_ram` and
-`kgd2kfd_init_zone_device`. Scope: single-file, surgical.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.**
-- `kgd2kfd_init_zone_device`: before, any `connected_to_cpu` GPU maps
-  the real HBM aperture and sets `pgmap->type = MEMORY_DEVICE_COHERENT`.
-  After, that path is taken only when the GC IP is not `IP_VERSION(12,
-  1, 0)`. GFX12.1 falls through to `devm_request_free_mem_region()` and
-  `MEMORY_DEVICE_PRIVATE`, which is the existing discrete-GPU path. This
-  runs at device init.
-- `svm_migrate_vma_to_ram`: before, `MIGRATE_VMA_SELECT_DEVICE_COHERENT`
-  vs `MIGRATE_VMA_SELECT_DEVICE_PRIVATE` follows `connected_to_cpu`.
-  After, it follows `adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT`.
-  This is the runtime migration path.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found v1 by patch ID. Nicolai
+Buchwitz requested the exact model, descriptors, probe logs, and a
+correction to the table name in the message. Jakub Kicinski invited
+resubmission to `net` and explicitly identified pure ID additions as
+acceptable for stable. V2 supplied the evidence and retained the same
+six-line change. V2 is the revision linked to the commit. I found no
+technical NAK. [V1 discussion](https://lore.landau.one/lkml/aee715a0295e
+51cf132e8897459ebb19@tipi-net.de/T/) · [V2 thread](https://lore-
+kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.2 Reviewers and recipients | `b4 dig -w` confirmed Oliver Neukum and
+`netdev` were addressed, with Buchwitz, the networking maintainers,
+`linux-usb`, and `linux-kernel` included. Buchwitz supplied the review
+tag. Kicinski participated directly. [Review exchange](https://lore.land
+au.one/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
+| 4.3 Bug report | The submission itself contains the hardware report
+and before-and-after logs. It documents one tested machine. The success
+excerpt establishes registration on interface 0. Independent testing,
+registration on interface 2, and packet transfer were not separately
+demonstrated. [Hardware
+report](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 4.4 Series | V1 and v2 are revisions of one patch. The posted diff and
+the upstream commit contain the same two table entries. [V2 submission
+and changelog](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.5 Stable discussion | Kicinski’s stable-suitability comment is
+verified. Searches of the stable archive did not establish a separate
+nomination or objection. Direct archive access was intermittent, so that
+search is inconclusive. [Maintainer’s reply](https://lore.landau.one/lkm
+l/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
 
-**Step 2.3.** Record: Hardware workaround plus a logic fix.
-`mm/migrate_device.c` skips a zone-device page unless the migrate flag
-matches its pgmap type (`MIGRATE_VMA_SELECT_DEVICE_PRIVATE` around the
-private-page check, `MIGRATE_VMA_SELECT_DEVICE_COHERENT` around the
-coherent-page check). Registering GFX12.1 as private while still
-selecting coherent pages would collect nothing. For every other ASIC,
-`pgmap.type` is still set from `connected_to_cpu`, so the flag change
-does not change their behavior.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The fix is small and matches the types it
-registers. `adev->kfd.pgmap` is `struct dev_pagemap` (`struct
-amdgpu_kfd_dev` in `amdgpu_amdkfd.h`), and `type` is `enum memory_type`.
-Regression surface is GFX12.1 with `connected_to_cpu` set: CPU access to
-that VRAM goes through HMM migration instead of a coherent mapping of
-the HBM aperture. That is the intended workaround. If
-`devm_request_free_mem_region()` fails, zone init returns an error and
-SVM stays off (`pgmap.type` remains 0). The caller in `amdgpu_device.c`
-already ignores that return.
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. The changed object is the static
+`cdc_devs[]` table. |
+| 5.2 Callers and context | `cdc_ncm_driver.id_table` references the
+table. During interface probe, USB core’s `usb_match_id()` returns the
+first matching static entry and passes it to the driver’s `usbnet_probe`
+callback. [USB probe](/home/sasha/linux-
+cve/drivers/usb/core/driver.c:345) · [First-match
+lookup](/home/sasha/linux-cve/drivers/usb/core/driver.c:817) · [Driver
+registration](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2136) |
+| 5.3 Callees | `usbnet_probe()` takes `driver_info` from the matched
+entry and calls its bind callback. Both profiles use `cdc_ncm_bind()`,
+which calls `cdc_ncm_bind_common()`. That function finds the endpoints
+and enforces the profile’s requirements. A bind error exits probe before
+`register_netdev()`. [Bind dispatch](/home/sasha/linux-
+cve/drivers/net/usb/usbnet.c:1822) · [NCM bind](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:1067) · [Network
+registration](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1906) |
+| 5.4 Reachability | Connecting the Mac in the reported USB-C networking
+mode reaches the driver through ordinary USB enumeration and interface
+probe. No userspace networking command is needed to reach the failing
+check. [USB interface creation](/home/sasha/linux-
+cve/drivers/usb/core/message.c:2275) · [Observed
+probe](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 5.5 Similar patterns | The local `1902` and `1905` entries select the
+same private profile for interfaces 0 and 2. The iPhone and iPad entries
+also distinguish private from tethering interfaces. [Existing Apple
+matches](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `git blame` attributes both sites to
-`c83dee9b639469` ("drm/amdkfd: add SPM support for SVM", Alex Sierra,
-2022-07-17). That commit registers xGMI-to-CPU VRAM as
-`MEMORY_DEVICE_COHERENT` and selects the coherent migrate flag. It is an
-ancestor of HEAD. GFX12.1 support arrived later, in `ad5f1ee0a9b03`
-("drm/amdgpu: Add initial support for gfx v12_1", 2025-12-08), also an
-ancestor. GFX12.1 inherited the 2022 heuristic.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent with
+the Makefile. The local table lacks `1903`, and the generic profile
+still requires the missing status endpoint. |
+| 6.2 Backport difficulty | **Clean apply.** The local `cdc_ncm.c` and
+the candidate’s upstream parent have the identical Git blob
+`3bd7cb66f3fc`. `git apply --check --index` succeeded on the upstream
+diff. No adjustment is needed. |
+| 6.3 Equivalent fixes | A local USB-network-driver ID search found no
+`0x1903`. The scoped file-history search found no MacBook Air fix. The
+existing Mac matches specify different product IDs. |
 
-**Step 3.2.** Record: No Fixes: tag. The introducing commit is
-`c83dee9b639469`, and it is in this tree. The bug becomes reachable once
-GFX12.1 sets `connected_to_cpu`, which `gmc_v12_0_early_init` does via
-`smuio.funcs->is_host_gpu_xgmi_supported`. SMUIO 15.0.8, used with this
-generation, implements that callback.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Record: Recent `kfd_migrate.c` history is unrelated SVM,
-GART, and TTM work. Nothing in this tree already special-cases GFX12.1
-in these two functions. The only `MEMORY_DEVICE_COHERENT` /
-`MIGRATE_VMA_SELECT_DEVICE_COHERENT` sites under amdgpu/amdkfd are these
-two.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The change affects
+a hardware-specific match in the USB CDC-NCM network driver. |
+| 7.2 Activity | The latest 20 local `drivers/net/usb/` commits include
+USB-network fixes through November 23, 2026. The most recent CDC-NCM
+change addressed netpoll. |
 
-**Step 3.4.** Record: Harish Kasiviswanathan has a run of GFX12.1 fixes
-already in this tree (MTYPE, XNACK limits, DMA mask, SDMA debugfs).
-Felix Kuehling reviewed the patch. Alex Deucher sent it.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: No prerequisite commit. `amdgpu_ip_version()`,
-`IP_VERSION(12, 1, 0)`, `adev->kfd.pgmap.type`, and both memory-type
-enums already exist here. The patch stands alone.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Linux hosts using `CONFIG_USB_NET_CDC_NCM` with a
+Mac presenting `05ac:1903` in the reported USB-C mode. The driver
+depends on `USB_USBNET`. [Local Kconfig](/home/sasha/linux-
+cve/drivers/net/usb/Kconfig:258) |
+| 8.2 Trigger | Ordinary probe of the authorized device with the
+reported endpoint layout. The failure follows from the descriptor and
+selected flags, without a timing window. A user with physical access can
+initiate the connection. |
+| 8.3 Severity | **MEDIUM overall, with complete loss of this networking
+function on the reported device.** The local missing-endpoint path logs
+`bind() failure` and returns `-ENODEV` (`-19`). The author’s log gives
+`-22`. I could verify the bind failure mechanism, but could not
+reconcile that numeric difference with this checkout. [Local error
+return](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:987) · [Reported
+log](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 8.4 Risk–benefit | **High benefit for the affected hardware, very low
+regression risk.** The change enables interface registration using an
+established profile, with the match limited to one vendor/product pair
+and two interface numbers. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` had no hash to resolve. Lore search found the submission:
-https://lore.kernel.org/amd-
-gfx/20260821160541.752029-3-alexander.deucher@amd.com/ (21 Aug 2026),
-subject `[PATCH 3/7] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1`.
-The mailed diff is the v2 text, including both hunks. The thread
-contains the seven patches and no review replies, NAKs, or stable
-nomination. It was pulled for 7.4 in https://lore.kernel.org/amd-
-gfx/20260910213040.826425-1-alexander.deucher@amd.com/ (10 Sep 2026),
-listed under Harish Kasiviswanathan.
+**9.1 Record:** The evidence for backporting is the documented probe
+failure and successful registration, the descriptor-to-table match, two
+local Mac precedents, maintainer review, and exact applicability. The
+limits are one documented hardware test, no independent packet-transfer
+result, and the unexplained errno difference. The local code establishes
+the endpoint rejection independently of the reported error number.
 
-**Step 4.2.** Record: To: amd-gfx. Cc: Harish Kasiviswanathan, Felix
-Kuehling, Alex Deucher. Felix's Reviewed-by is on the patch.
+**9.2 Record:** The checked-out stable rules explicitly admit device-ID
+additions and hardware quirks. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
-**Step 4.3.** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is the author's hardware statement, corroborated by the
-code path below. No separate user report was found.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — both entries match the
+submitted descriptors, and the author documented successful registration
+on the A2337. |
+| 2. Real user-visible bug | **PASS** — bind failure prevents the USB
+network device from appearing. |
+| 3. Important issue | **PASS** — complete loss of the affected USB
+networking function, covered by the hardware exception. |
+| 4. Small and contained | **PASS** — six added lines in one static
+table. |
+| 5. No new feature or API | **PASS** — the entries select an existing
+driver profile. |
+| 6. Applies to the local tree | **PASS** — identical preimage and
+successful index-aware dry run. |
 
-**Step 4.4.** Record: Numbered 3/7, but the siblings are independent
-GFX12.1 partition / XCC / XGMI fixes (`GFX_IMU_PARTITION_SWITCH`,
-compute-partition validation, shadow register, skip xgmi ops,
-`master_xcc_ids[]`). They do not touch `kfd_migrate.c` and are not
-required for this diff.
+**9.3 Record:** The exception is a **new USB device ID in an existing
+driver**, selecting an existing hardware workaround.
 
-**Step 4.5.** Record: No stable-list discussion found. Lore's stable
-archive query returned 404.
+**9.4 Record:** The technical evidence supports taking the upstream
+change verbatim for the checked-out v7.3.6 tree.
 
-## Phase 5: Code semantic analysis
+### Verification
 
-**Step 5.1.** Record: `kgd2kfd_init_zone_device`,
-`svm_migrate_vma_to_ram`.
-
-**Step 5.2.** Record:
-- `kgd2kfd_init_zone_device` is called from `amdgpu_device_init`
-  (`amdgpu_device.c`) during probe, and from `amdgpu_reset.c` after
-  reset. Then `kfd_update_svm_support_properties` publishes
-  `HSA_CAP_SVMAPI_SUPPORTED` only if `kfd.pgmap.type != 0`.
-- `svm_migrate_vma_to_ram` is called only from
-  `svm_migrate_vram_to_ram`. Callers of that are the CPU-fault callback
-  `svm_migrate_to_ram` (`svm_migrate_pgmap_ops.migrate_to_ram`), GPU-
-  fault handling in `kfd_svm.c`, and `svm_migrate_vram_to_vram`.
-
-**Step 5.3.** Record: Init calls `devm_memremap_pages` on either the
-real aperture (coherent) or a `DEVICE_PRIVATE` hole. Migration calls
-`migrate_vma_setup`, which filters by the select flag, then
-`svm_migrate_copy_to_ram`.
-
-**Step 5.4.** Record: Reachable from KFD SVM users (ROCm page faults,
-prefetch, GPU-to-GPU migration) and from CPU faults on those VMAs.
-`MEMORY_DEVICE_COHERENT` pages sit at the real HBM physical addresses
-(`aper_base`/`aper_size`, which `gmc_v12_0_mc_init` sets from the
-framebuffer offset when `connected_to_cpu` is set). A remote NIC that
-DMAs to that aperture does not get coherent data on GFX12.1.
-`MEMORY_DEVICE_PRIVATE` pages are not CPU-addressable; access migrates
-them to system RAM first. GUP already refuses to long-term pin coherent
-device folios and migrates them (`mm/gup.c`,
-`migrate_device_coherent_folio`).
-
-**Step 5.5.** Record: No second copy of this check in the AMD driver.
-`include/linux/memremap.h` documents `MEMORY_DEVICE_COHERENT` as cache-
-coherent from both CPU and device. Using it on hardware that is not
-coherent for remote NICs is the bug.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; `make
-kernelversion` is `7.3.6`. Both buggy sites are present and match the
-pre-patch code (`kfd_migrate.c` lines 732–735 and 1066–1069). GFX12.1
-support is in this tree. The fix itself is not (`git log --grep` on this
-file finds only the 2022 introduction).
-
-**Step 6.2.** Record: Clean apply. The surrounding lines,
-`adev->kfd.pgmap`, `amdgpu_ip_version()`, and `IP_VERSION(12, 1, 0)` all
-match what the patch edits. No backport edit is required.
-
-**Step 6.3.** Record: No other fix for this condition is in the file.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/gpu/drm/amd/amdkfd`, AMD KFD SVM/HMM
-migration. Criticality: IMPORTANT for users of that GPU and ROCm SVM,
-peripheral for everyone else.
-
-**Step 7.2.** Record: The file and the GFX12.1 driver are actively
-changing in this tree. The bad heuristic is old (2022); the hardware it
-mis-handles has been supported here since December 2025.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and config-specific. Affected
-machines are GFX12.1 GPUs with host xGMI (`connected_to_cpu`) using KFD
-SVM, particularly when a NIC on a remote GPU DMAs to that VRAM. Other
-GPUs keep the previous type and migrate flag.
-
-**Step 8.2.** Record: Trigger is using VRAM that was registered
-coherent, then accessing it from a NIC on a remote GPU. KFD device
-access is required. It is not a timing race.
-
-**Step 8.3.** Record: Incoherent NIC reads/writes of VRAM: wrong data on
-the wire. Severity HIGH (data corruption on that path). Leaving the
-migrate flag tied to `connected_to_cpu` after the type change would also
-make VRAM-to-RAM migration collect zero pages, so CPU faults and SVM
-migration would not move the data.
-
-**Step 8.4.** Record: Benefit is high for GFX12.1 xGMI systems this tree
-already drives. Risk is low: five lines, one file, IP-gated, reviewed by
-the KFD maintainer. The behavior change on that ASIC (migration instead
-of a coherent HBM mapping) is the workaround.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real coherence bug on hardware this tree supports;
-data corruption for remote-NIC access; migration flag kept consistent
-with the registered type; tiny diff; clean apply; maintainer review; no
-dependency on the rest of the 7-patch posting. Against: no public bug
-report beyond the commit text; the population is one ASIC with xGMI-to-
-CPU; GFX12.1 SVM init can fail the private-memory reservation the same
-way discrete GPUs already can, which disables SVM rather than crashing.
-Unresolved: no stable-list thread, and no separate test report beyond
-Felix's Reviewed-by.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The type check and the migrate
-   flag describe the same condition; Felix Kuehling reviewed it; it
-   shipped toward 7.4.
-2. Fixes a real bug that affects users? PASS. GFX12.1 with
-   `connected_to_cpu` is mis-labeled coherent, and this tree exposes
-   that path.
-3. Important? PASS. Incoherent NIC access to VRAM is data corruption,
-   and the flag mismatch would break migration.
-4. Small and contained? PASS. One file, about five lines, two functions.
-5. No new features or APIs? PASS. It selects an existing zone-device
-   type.
-6. Applies to this tree? PASS. Pre-image matches v7.3.6.
-
-**Step 9.3.** Record: Hardware workaround for GFX12.1. It also corrects
-the migrate-flag logic so it follows the type that was registered.
-
-**Step 9.4.** Backport it. v7.3.6 has the GFX12.1 driver and the wrong
-`connected_to_cpu` → `DEVICE_COHERENT` path. The patch stops advertising
-coherent VRAM on hardware whose remote NICs cannot use it that way, and
-it keeps page migration selecting the type that was actually registered.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Harish
-  author, Felix Reviewed-by, Alex Deucher SOB, v2 squash note; no
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is two hunks in `kfd_migrate.c`: IP check in
-  `kgd2kfd_init_zone_device`, `pgmap.type` check in
-  `svm_migrate_vma_to_ram`.
-- [Phase 2] `mm/migrate_device.c` skips private pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_PRIVATE`, and coherent pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_COHERENT`.
-- [Phase 2] `struct amdgpu_kfd_dev` contains `struct dev_pagemap pgmap`;
-  `MEMORY_DEVICE_COHERENT` is in `include/linux/memremap.h`.
-- [Phase 3] `git blame`: both sites from `c83dee9b639469` (2022-07-17).
-  `git merge-base --is-ancestor` of that commit and of `ad5f1ee0a9b03`
-  against HEAD both succeeded.
-- [Phase 3] `git log --oneline -30 --
-  drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`: this subject is not
-  present. `git log --grep=DEVICE_COHERENT --` that file shows only the
-  2022 commit.
-- [Phase 3] `git log --author=Harish` shows prior GFX12.1 fixes in this
-  tree.
-- [Phase 4] Lore: patch 3/7 at https://lore.kernel.org/amd-
-  gfx/20260821160541.752029-3-alexander.deucher@amd.com/ ; thread is
-  seven independent patches, no replies. Listed in the 7.4 pull
-  https://lore.kernel.org/amd-
-  gfx/20260910213040.826425-1-alexander.deucher@amd.com/.
-- [Phase 4] `b4 dig -c` not run against this commit: it is not in the
-  checkout and no SHA was available. Stable-list query returned 404.
-- [Phase 5] Callers: `amdgpu_device.c:4178`, `amdgpu_reset.c`,
-  `svm_migrate_vram_to_ram`, `kfd_svm.c` GPU-fault path,
-  `svm_migrate_to_ram`.
-- [Phase 5] `gmc_v12_0_early_init` sets `connected_to_cpu` from
-  `is_host_gpu_xgmi_supported`; `smuio_v15_0_8` provides that and is
-  selected for SMUIO 15.0.8.
-- [Phase 6] `git describe HEAD` = v7.3.6; `make kernelversion` = 7.3.6.
-  Current lines 732–735 and 1066–1069 match the pre-patch text.
-- [Phase 8] Failure mode taken from the commit text plus the coherent-
-  vs-private pgmap placement in `kgd2kfd_init_zone_device` and the GUP
-  coherent-folio migration in `mm/gup.c`. No separate user report was
-  found.
-- UNVERIFIED: No independent test log or bugzilla beyond the maintainer
-  Reviewed-by.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `HEAD`, the version tag, and Makefile. Located the exact
+candidate with path-limited Git searches. Read its full message, author,
+commit metadata, and trailers. |
+| 2 | Inspected the complete diff, file list, numstat, USB match macro,
+profile flags, and endpoint guard. A descriptor-to-table comparison
+verified that the added entries are exactly `05ac:1903` interfaces 0 and
+2 and precede the generic match. |
+| 3 | Blamed the endpoint guard, Apple profile, and adjacent IDs. Read
+the original driver and three Apple commits. Checked release-tag and
+local ancestry with `git merge-base --is-ancestor`. Searched the file
+and author histories and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Intermittent HTTP 503 responses
+interrupted the first revision lookup. A retry identified v2. Direct
+lore fetches were unavailable, so I verified both revisions, review
+comments, recipients, and the hardware report through archived copies of
+the original mail. Web and `lei` stable-list searches established no
+separate stable-specific discussion. [V1 thread](https://lore.landau.one
+/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) · [V2
+thread](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace USB enumeration, ID lookup, bind dispatch, endpoint validation,
+error propagation, and netdev registration. Compared the neighboring
+Apple entries. |
+| 6 | Compared local and upstream-parent blob IDs, searched local driver
+IDs and history for an equivalent fix, and ran `git diff --check` and
+`git apply --check --index`. Both checks passed. The driver file was
+left untouched. |
+| 7 | Checked the USB CDC and networking maintainer entries and read the
+20 most recent local USB-network-driver commits. |
+| 8 | Checked Kconfig, the module build rule, USB probe authorization,
+and local errno definitions. Compared the local failure and registration
+paths with the author’s reported logs. The numeric discrepancy remains
+unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+evidence above. Verification here was source analysis and a patch-
+application dry run. I did not perform a local kernel build, hardware
+test, or traffic test. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/usb/cdc_ncm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index 44c5ab87bc243..090ca315fd137 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -749,7 +749,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	migrate.start = start;
- 	migrate.end = end;
- 	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
--	if (adev->gmc.xgmi.connected_to_cpu)
-+	if (adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT)
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_COHERENT;
- 	else
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
-@@ -1084,7 +1084,8 @@ int kgd2kfd_init_zone_device(struct amdgpu_device *adev)
- 	 * should remove reserved size
- 	 */
- 	size = ALIGN(adev->gmc.real_vram_size, 2ULL << 20);
--	if (adev->gmc.xgmi.connected_to_cpu) {
-+	if (adev->gmc.xgmi.connected_to_cpu &&
-+	    amdgpu_ip_version(adev, GC_HWIP, 0) != IP_VERSION(12, 1, 0)) {
- 		pgmap->range.start = adev->gmc.aper_base;
- 		pgmap->range.end = adev->gmc.aper_base + adev->gmc.aper_size - 1;
- 		pgmap->type = MEMORY_DEVICE_COHERENT;
+diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
+index 3c6ac561fe863..e92dc7f011ea7 100644
+--- a/drivers/net/usb/cdc_ncm.c
++++ b/drivers/net/usb/cdc_ncm.c
+@@ -2022,6 +2022,12 @@ static const struct usb_device_id cdc_devs[] = {
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1902, 2),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 0),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 2),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1905, 0),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
 -- 
 2.53.0
 
