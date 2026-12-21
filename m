@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797820524;
-	b=kapp09pjp3dhXj7NoHYWoakwjuXlz+Enxfi3pJ1t2NCmXambNMWg20ywxWUEMLTMOHA4
-	 AY1LzSXcZhWGKX3gKZ7bv1DOqQWY6GhQocOF9QcaXVSJlWQPUUEvP1ATXL9DhwCDsqMgH
-	 0rhmkTTLuZr2LOkKlQCHCv3sf3J3HtoTU6WcRB6xl4Hf2kh7qLVszf+hPWN6FzulFcyza
-	 U3rLwB8v+lQyXX1qbl2M9zmxp1UNNFqM8ikekE2KOvtjmDRlhJ6gxScS3QtWyEAsCaaDy
-	 qW4jk+DAu9Ro0m3ykhKKIJQEL6rN1fYU2flxJwCsRKPOYX3sOVrnSDayKGpQD/559nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797820524;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=oO8InRZ4ubLnTUCpgpqwJSTG7T855Dn/y6Rtkpc5btk=;
-	b=4tbMTlOMeCpIV6z/hZPP6x+za95EkuJq+e7kp7n3dUw6KHPbbBCHZQNTsMzZVth3Zx4V
-	 30WA6psk4S0bSbvSDFL5QLOcj8vkMvi8/coTeIlM0mgJvudlZtwxie/l68dDBahMRuvgl
-	 sKNXXa1phmSHs/XKfxhj6fgHbQLzhS9d73AEHsB0VYpemkf38kwVf5zIRWpN4bHcmLz6N
-	 DihT6effrOZd/59HM1ngFJoQvGabzNcgGhIryhGESrDmfplll/IaN+8HG23i8FX6kn3lM
-	 vGgF2o7+Ja/I0o8179Gw2Ol9P89XB7ae8sAd1qHu9O4LMpE2S6J/umVTAbK6Bb1uAAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sggmaiFk;
-	arc=none smtp.remote-ip=95.215.58.230
-Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797820549;
+	b=lj8YAoxRIMQzp4GbMZrLlHBlmIrO7lEPmys6t0OEaMepNwT7wftcaCGv2WF2dUQ5oV4C
+	 fLj4LnJmPuoXYQBrL9FibaeNL/eI94zZZfGrLMYKsTAjJaDf/5TshuaRkYV3migE1ECWA
+	 woX8kx/CbjBKavJQQlIfe4RIItHm+3WWliREA86POYN33q+nx4dJN1Cd7JPJ9fGt2CJP2
+	 8VmQG7T5dA/TgQazKajg/Smcz7sBhsjr7yBih8QWaiDVdZ0v6ebHj/qgdLbbzaST3BRKk
+	 F0wi9nU20fFSeq0Ux9ExZXEnK8HCTPFZfMOg1dGssWxKqx9rqoBsdn8HWmpumIMs+7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797820549;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+	b=TeA5q263i1EFwCo0A+za+GTg/5Cb14reIzF7EeANQiHzf0FVNrz+Wsu39KkOtwXlHIV2
+	 uGZtAgb1AJQ1ZYlHAbVa6DtS/EdDw9ejDZ9EfZz1MlkNyHm7lhjkP3TCKzMB9akfVV1W9
+	 V55t3MDKWkoohLN8ykxNnojh4Nf0eXVjq9oNg4Zt2ae7CDZbTWDgfM+Fb128E9YMYKZlA
+	 bWJx6LnX50HEgESFoRmle4DVl5pvukYHvd7r5NBmjD3NvWVnRbSgkJGvXMeaho33tognP
+	 vYjFSN9QnufZ/Z2zIOAbD5mYCb/t9F2sWGYQNacT9F2I0V2typ/7J/BK30I6iJBQqAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="e/N1EJUH";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7993C606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7993C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E75606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E75606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sggmaiFk
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IVinZR3gAdWr9wk3TzFq2OKc/wj6KEa326fTbxvyP8Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797820521; v=1; x=1798425321;
- b=sggmaiFkAJ4l1xvWJekBbxhwP3wb6x4W9u1/hKr1d/L9K4VzK5hhxIzklqs/i2vMejKKjUB0
- irYYmX4hJ3I8hwk4aY+qw3M1xRmoJYV6aYrLOw0MDkgtO4WZ8grXLZja2MjeB+rJCsnuVfsipGi
- FK78Vwn0Gfk4Va++HH6dFix8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d56f10cb67c8bac4;
-	Mon, 21 Dec 2026 02:35:20 +0000
-X-Mizu-Trace-ID: d56f10cb67c8bac4
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 20 Dec 2026 21:35:15 -0500
-Subject: [PATCH] tracing: Drop the grace period before resetting a ring
- buffer
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=e/N1EJUH
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-866154e7ca4so1652052a34.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:35:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797820547; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pV1WdNRbQjHBv07qugGe5DEAS5BxK6GIRo+2gRdUcTcNnFTF00cGbQoBm3vsdbf9Jf
+         ymrESeHuIHNMtSs0ZzSn8a8wcDb7JgONEzHJTFWvaLjI6DG3BE3TTvLX5TEcCma2vcox
+         SV6YDhvqdoLHQDl2PP4iqvT+MvckSEN5cfBpdH9tjKmwFHgo0wPJ+770MNc/4McgNzdw
+         kbXO1ibpbjpiKkGUSDlcyGGl9AHm8sMyjD4/WmTrruO+LRbelUObaDHkG5wjIWsPKFC3
+         lR+GQ50z0+7DNHeuSULwIH4ooawEfOfEtgAfYA+QGr6//j/6RW1fDJpo0tdfA9dqd/He
+         8ceg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+        fh=IBcAJeJKRrUuJHrpLKLKv6JTomZunFWn3fLaOog1ol4=;
+        b=SSSgNkGMaYy+9Xu4oTfDYy0YQdpXLCoCl+KU3VByKqfCWJ1RW9uKTmqpD7+oZ+9HyA
+         hx7zZskVhDBLSiWQHCT9KbsIEOxtgbF8rozg9b2VkZOn0gD3nK8ds5o6N/bZt5OX7CS8
+         ttzAPLBZbxHTWJtC+LnqwwX7uYdj+HqdEa2+Ol40IXLoB2HHi2HaE0dZlA0TpqDAxJ+r
+         3UuVyDoJhq2Iyw9+gFoFHxyn3sRZ0CVgoQF2rORKS6s+5Rm1IM3nlstzyK8cPILQ63ik
+         j4rLLJj1VDguSFiTvHsCxbi1dbP1WY5Tm1qW/ALzyJ2alUJKII2sYp/QAOjcPgYGmu+n
+         Fvvg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797820547; x=1798425347; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+        b=e/N1EJUHUl3I6glHgAqMVotY2q1SADYgp+Lq6S07XH72k3rPAJPqEpCsyqf7+HytwM
+         7HSRfqCAA3B7WDy9KBBjpBoB9IfdWb/zPgDz7IsjbV0HC7O4LvSnkXoeS5picD8qfeuf
+         2rtblhe+BexTyRD9Cb53MDNh8wC+xUeDklrUAzhsoPJ32ixBqOHq32h0Cy02i2fADTxE
+         v7fYtt9gE9gzu1MJdF/s9WpcVCBmeRxUwgFPnjNi0DOwlGPs+LwmUcHr5F4CKWMBvf5n
+         9uI87Sx5Bd1igs7DP6uQHSNJqi+sJ1lvFoNch16Pmn1jmwKNGZG4BlefnKga1KsxNViG
+         /nMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797820547; x=1798425347;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+        b=MoQdWmi/Sn+dh0ChnoNpH1qgt7BIlNzw5YIOg5A7QCfAJgeVi7BvHQOxsoWyUAGQq3
+         LUVB2UdhwVrJ+tMgDsFg9rwZ2cY/4gi7Z6xoUg004Jjns4ZE3z3EBdSHev/oqeY8REpa
+         b4XWspm8RnfFqxXF5xWKgLHuLcAmj4rJQm5nu+OFIxOB2oGgsTi08yEaaeUOK09HHxCf
+         /U+OrNYoPVn8434JuHPIyxsohwACBq+S0g7tAi9u1jkvxrrOzkXiYPAj4vX8rbcApEJy
+         SGeU8Wz12NgvNe5hDjXvcRmAMjZqBgqpYpAG3Y/GNNwb2I8WpLCxopPybTzb2u2xg3tG
+         8qgg==
+X-Forwarded-Encrypted: i=1; AL+hErEH0JaI0ArBvLInbxLkFbs5dsUGYt2fJnwGVtPZYLLtFaVbhwgqKPu9ShsRlq/KoNbdTilfYbmM6xSHTQk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHP2vBr//H93TZZjp/reWAcllCY8mD3guSRMjcdlsNg3PAbEzo4
+	K6jXkdtaJF3NM/xcV5dFrdRpc02RKop8y817FMm17ufxiPooihaNyx7CZl8Fw3ig9YU49t13bGT
+	NhAF/aJKMIzT9R8OuyBefaEeh9j+NC4lyqtAZZAPFJw==
+X-Gm-Gg: AZFdTZcybAFCwE7M6WuIztCzVwpG/QgkxEQXsP2DAlKDxzz1Yqb6zALjuaZr40JdvMh
+	JGZB1aBp8P32YenMJx0O+4rgRbXTTTJpkggaXvtkdttHAB7d1wtyGQZJa/KWSOU1F8Jz2tr9Etk
+	m2j0NEc0IQSG2kCCiSmkJJ/R+dyMSAbIvMb5KSw7w5WV0H5LNix+wCiMkBAaaiIxNpvi8WXtOdT
+	qtW21PqqgT8Vz4hXyQa/xk6uVjMP1VBOOY1KMzlczGl863XjgTQl6KI1qquMDYXbnn05TXmv0hl
+	n0jKSp/oXHT3kOrANi6EqL6npWRj3ex2+r+FT3OfTyQxqMFJCzrUt+/9RD1HTKuqK9cmWqzp2Od
+	bM4US1uH5xzqye2zdZ93P2oWMPkemLBWpEJ4jrYlPqN/GCDj8luxQW3gfino67iyX
+X-Received: by 2002:a05:6830:310a:b0:866:723e:356a with SMTP id
+ 46e09a7af769-866723e408emr15403a34.24.1797820547546; Sun, 20 Dec 2026
+ 18:35:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,94 +104,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAGKQKGsC/x3MQQqDMBBG4avIrB2IsU3Rq4iLGP+ks1GZhFIQ7
- 25w+S3eOylDBZnG5iTFT7LsW0XXNhS+fktgWavJGus6aw1H+MJFfQArMgqng4cY8Oo/b7O4lWp
- 5KKL8n+s0X9cN1/KZHGUAAAA=
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+References: <20261117-acpi-rqsc-v1-0-381ce645751e@kernel.org>
+ <20261117-acpi-rqsc-v1-2-381ce645751e@kernel.org> <CAEEQ3w=C=kY4k+m5GTGDYFw6u6H5cLM7t_-E4R9aYhbytD2SJg@mail.gmail.com>
+ <aybhoC6MfQpqwMP0@x1>
+In-Reply-To: <aybhoC6MfQpqwMP0@x1>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 21 Dec 2026 10:35:35 +0800
+X-Gm-Features: Aa3M54ogzHENENPbw35k-GWIKymJwDWmLcnAl8tRF7zBsRFSPzGBguFFCyepK1U
+Message-ID: <CAEEQ3wnvyObfg6qSOkXAeD5YEz8L31phxngfuKz8Cju175nt3w@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH 2/3] ACPI: RISC-V: Enumerate CBQRI
+ controllers from the RQSC table
+To: Drew Fustini <fustini@kernel.org>
+Cc: Sunil V L <sunilvl@oss.qualcomm.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Len Brown <lenb@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Atish Patra <atish.patra@linux.dev>, Anup Patel <anup.patel@oss.qualcomm.com>, 
+	Chen Pei <cp0613@linux.alibaba.com>, Reinette Chatre <reinette.chatre@intel.com>, 
+	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>, 
+	Zeng Heng <zengheng@picoheart.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>, 
+	Tony Luck <tony.luck@intel.com>, Adrien Ricciardi <aricciardi@baylibre.com>, 
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
+	Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
+	Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+	=?UTF-8?Q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
+	Samuel Holland <samuel.holland@sifive.com>, guo.wenjia23@zte.com.cn, 
+	liu.qingtao2@zte.com.cn, Dave Martin <Dave.Martin@arm.com>, 
+	Babu Moger <babu.moger@amd.com>, Fenghua Yu <fenghuay@nvidia.com>, 
+	Peter Newman <peternewman@google.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
+	Jonathan Cameron <jic23@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, linux-acpi@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tracing_reset_cpu(), tracing_reset_online_cpus() and
-tracing_reset_all_cpus() disable recording on the buffer and call
-synchronize_rcu() before handing it to the ring buffer reset helpers.
-Those helpers disable recording on each per-CPU buffer they reset and
-call synchronize_rcu() themselves, so that in-flight commits finish
-before the pages are reset.
+Hi Drew,
 
-Every reset therefore waits for two grace periods back to back. An
-off-CPU profile of tracefs operations showed the time in both of
-them, and clearing the trace file, switching trace_clock, changing
-the tracer or removing a dynamic event that has been enabled all go
-through these resets, some of them once for the main buffer and once
-for the snapshot buffer.
+On Sun, Dec 20, 2026 at 3:57=E2=80=AFAM Drew Fustini <fustini@kernel.org> w=
+rote:
+>
+> On Thu, Dec 03, 2026 at 11:51:12AM +0800, yunhui cui wrote:
+> > Hi Drew,
+> >
+> > On Wed, Nov 18, 2026 at 6:11=E2=80=AFAM Drew Fustini (Tenstorrent)
+> > <fustini@kernel.org> wrote:
+> > >
+> > > Walk the RQSC table at ACPI init and create a platform device for eac=
+h
+> > > CBQRI controller, so one platform driver can serve device tree and AC=
+PI
+> > > systems. Nothing selects ACPI_RQSC until the CBQRI driver can bind to
+> > > these devices.
+> [..]
+> > > +static struct platform_device * __init
+> > > +rqsc_add_device(unsigned int idx, const struct acpi_rqsc_controller =
+*ctrl,
+> > > +               const struct acpi_rqsc_resource *res)
+> > > +{
+> > > +       bool is_cc =3D ctrl->type =3D=3D ACPI_RQSC_CONTROLLER_TYPE_CA=
+PACITY;
+> > > +       struct platform_device *pdev __free(platform_device_put) =3D
+> > > +               platform_device_alloc(is_cc ? "cbqri-capacity" : "cbq=
+ri-bandwidth",
+> > > +                                     idx);
+> > > +       phys_addr_t addr =3D ctrl->address.address;
+> > > +       /* The GAS carries no length, so claim up to the end of the p=
+age. */
+> > > +       struct resource mem =3D DEFINE_RES_MEM(addr, PAGE_SIZE - offs=
+et_in_page(addr));
+> >
+> > In the QEMU test shown in the cover letter, the controller base
+> > addresses are page-aligned and lie in separate pages, so the resources
+> > do not overlap. However, if two non-overlapping 48-byte register blocks
+> > are located at 0x4820000 and 0x4820040, their resources would both exte=
+nd
+> > to 0x4820fff, causing one controller's probe to fail with -EBUSY when
+> > requesting the MMIO region.
+>
+> Thanks for reviewing and sorry for the delay in my reply. You make a
+> good point that it is wrong to claim the remainder of the page.
+>
+> > Since RQSC provides the base address but does not define the MMIO size,
+> > could we first request and map the fixed 8-byte cc_capabilities registe=
+r
+> > to read NCBLKS, then release the temporary mapping and reservation,
+> > update the platform resource, and request/map the calculated register
+> > span?
+> >
+> > For a capacity controller, cc_block_mask starts at offset 0x20 and its
+> > size is roundup(NCBLKS, 64) / 8 bytes. With cc_cunits following it, the
+> > span can be calculated as:
+> >
+> > span =3D 0x20 + roundup(NCBLKS, 64) / 8 + 8;
+> >
+> > This would make the MMIO resource follow the CBQRI register layout
+> > without depending on the kernel page boundary.
+>
+> Your calculation looks correct but I think a fixed size is enough for
+> now.
+>
+> cbqri_probe_cc() rejects a capacity controller with NCBLKS > 32 because
+> resctrl uses a u32 for the cache bitmask. I think changing that would
+> need a separate effort and probably real silicon to justify the changes.
+>
+> With NCBLKS <=3D 32, cc_block_mask is 8 bytes, and your formula gives 48.
+> I will change rqsc_add_device() to size the resource to 48 bytes for a
+> capacity controller and 40 bytes for a bandwidth controller.
 
-Drop the outer synchronize_rcu(). The grace period in the ring buffer
-helper comes after recording is disabled on every per-CPU buffer
-being reset, so it already covers the writers the outer one waited
-for.
+Sounds good. Fixed 48/40 bytes is fine given NCBLKS <=3D 32.
 
-On a 32-vCPU guest, tracefs writes take (median of three boots of
-twenty runs each, range of the boot medians in parentheses; trace_clock
-x2 switches the clock twice, the kprobe event cycle adds, enables,
-disables and removes one event):
+Thanks,
+Yunhui
 
-  operation                     before (ms)           after (ms)  change
-  clear trace           16.92 (16.82-17.91)    9.93 (9.15-10.25)  -41.3%
-  clear instance trace  16.94 (16.48-19.57)    9.98 (8.79-10.23)  -41.1%
-  trace_clock x2        47.35 (47.02-47.62)  31.21 (30.47-31.37)  -34.1%
-  kprobe event cycle    58.65 (53.78-60.76)  49.16 (48.94-50.14)  -16.2%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- kernel/trace/trace.c | 9 ---------
- 1 file changed, 9 deletions(-)
-
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index f3d603b80a6e2..c7906943d382d 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
- 		return;
- 
- 	ring_buffer_record_disable(buffer);
--
--	/* Make sure all commits have finished */
--	synchronize_rcu();
- 	ring_buffer_reset_cpu(buffer, cpu);
- 
- 	ring_buffer_record_enable(buffer);
-@@ -1570,9 +1567,6 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
--
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
- 	ring_buffer_reset_online_cpus(buffer);
-@@ -1589,9 +1583,6 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
--
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
- 	ring_buffer_reset(buffer);
-
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+>
+> Thanks,
+> Drew
+>
