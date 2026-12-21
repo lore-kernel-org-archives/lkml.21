@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873716;
-	b=vdERAAxF39BUykdex7lAOJ73OTxEjT3dYUd3hYR9741NENt8EREdKRcmx16s1Fu/IM5N
-	 O+W7uba0kOGkaqnn9mmQFOU9cNCKW/hTca43L65BxnDwPc0wcFeI+/RbYFCjS8Xli3mRV
-	 cawh3YUa1a0I5U/8aJKiqFWhJL6DjfO9FZDF8wUmLpTH66IDL3JTKuC3dKtuiCPav6Mt8
-	 hqo9HV04k4ucPFf5IkKNH3AOXQFa4gmdinggubascNN3RR2oEDDSxT2X0vuT4bFNbJxaF
-	 iaY0wdzoSClhxMcvtTzuf2Q2W7R3wrj//6Svz3R8LFweQIwC1E/Ymltebaa6WBhBVWg==
+	t=1797873721;
+	b=2RgR3J/POi8rf6UwBx9mk2dgtQqpAk9vuk0PBFYQ7VSOisltLO69klCRJ4fv+OSfHvJF
+	 JdKegpTJn2WuqnMjJNalIeufQqWsp8DuxMxo7wiv70vJFjjt9psuBNWeMlSdoPPz/zx+z
+	 qWsO5eLhPiLL6AoXjo0tz0IUKWPwCwheu9o9/eCfV6AwIpcKkaQ7P4Afwjb3Eh5CVdQEx
+	 NSbayxCkQhAJIH/VIrE9UDTyLWhxyUTu8g8wtc5XPbfmI3VWXHzzEHuO0MnmC+ipNht1f
+	 AqT358MbNgMo/yOMkchENj+X6UBc7LkZTO5jXbDYWF415mZuk8Qaco7VaENQyV5hzKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873721;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
-	b=wakiG6XR5ZUcm8RkgVfXEE6dUAZTgrT3x0YENz9dLat3TfVdAzWGTUkqBO3tijk0wv83
-	 x9Ic+/6XpNTDChMGf3QlTcbXer+3rKWctLQ1YJUGxjahGZUGe50k3Y7aZbzla6cNvskkM
-	 KIxh/cOgfJVzMITLrjOneHJsYRUrD7ef8bbrKhWtQWifTkm9GbjlerDZlsBTGaCan3bjn
-	 5xWpCrOxVv+xjdcHT+ikQdWmZevz5QQeQSqSvWzQS06uNVRWQKJ9xwvhtuzJzZ/ve+oap
-	 jFTgReslBRf+JTjanJ7Qt4Tn6uhgVdYQoUhMwHs/VNtDBKQ4HCzDdmQxJ8n9oghUVTg==
+	bh=h31gKrcxoTkr1rP7WMQCOEZjJm6PLviSZan7a583+iA=;
+	b=e98aZVgiwcrCh9SKxquThwTDD+U35bsfsjT4IMmaLgXIAiITg0WL3HQLH4VuquXkQnCI
+	 mDT8hcuGun43aRCoji1yljO+7opxCKtvPU5W7pLIbGEiDqb/kujITEDb7NqO1ai4qi14x
+	 y9JLfKZ+NbBAO7tQdFO2bjsuU2If9CEGZ8dGKkMFmrDFtlYcfQRyzS1d+D97EYU1kjUsH
+	 cIFra45ULVz/atDAOlK/gUUlLFM3G24OCAJe8FMqT0QcSsRVvyJm/FhN33SgX4zPs4B2h
+	 n5j7UBxpTAC5Xgqw746RjVWnZwgL6dJYfdxp+7QmJrFuCU7kQdw2RvABXt82NC4Jvfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk5QJNux;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725D460AB5E7;
-	Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A256060AC570;
+	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087641F000D9;
-	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk5QJNux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2951F000DA;
+	Mon, 21 Dec 2026 17:22:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873716;
-	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
+	s=k20260515; t=1797873721;
+	bh=h31gKrcxoTkr1rP7WMQCOEZjJm6PLviSZan7a583+iA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R09Q4eQNKbN5LhrrZx6UQ+Jt/GlzRHnmDSbfk7vsUrIIwKubhgrszXdy5ONBPupjw
-	 r/CW/gwcJ/Ml6Jkrc9Ae+p+L+N0wQgVmonrUHej9hBEjfdvW79gwUagf87wjXuJeE8
-	 XWehTKYn62qpQ+e+hS6ibTJt0vOTnAuVi7qx/vdrtPX/rTXjzBu0PaqrkYLxb3BK2w
-	 WYzDIbtrT/LVrg612cyfog7lIpV3D1gpjE4vTmR3xXUg5H7XIcZvXjua44ISg9mAeK
-	 fmGB1P+fOeOQoevdZr8pSc/eLFO/I0EaKLcV6RZxKBvRomJhc9wJB5uktZGgutYGiJ
-	 7mrRQeUtTbQug==
+	b=Bk5QJNuxgfPsZ8BHNH7ri89nAU8l4LCBBmntnMZCJluQN6uiErBCMfZ88trueem8m
+	 2YdDwscE4uOUpW4rqiBokbnWDypqn4O+dLGHSdTOckeJzMsTdLwgpUJFJ/o+op20iD
+	 X9sxpMdjQlrT5287KmOYbMUaH2AtS/C2meDLrLH4W6GIemq/dBuzU89EdE3Rr2dlZs
+	 1uosJbeBGh83PNe+2e3+89K32fg1oBGQ4eFeyIhBUoNNH+OJGKmSZxOGzxir+c23Pe
+	 43l33dPK1d/086bNMgtCNzY14U5/5sWQ611XlMIjBI1+hcAzHNqbBWH4ZJBxmZSuoy
+	 C2yA4p0QOYWTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	netdev@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: mv88e6xxx: check the port when deleting a policy rule
-Date: Mon, 21 Dec 2026 11:53:17 -0500
-Message-ID: <20261221171316.1184659-282-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] netlink: specs: devlink: drop the stale port dump reply value
+Date: Mon, 21 Dec 2026 11:53:20 -0500
+Message-ID: <20261221171316.1184659-285-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,278 +71,301 @@ Content-Transfer-Encoding: 8bit
 
 From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 242ebf4c51148d5202b9c57841082c44c4284082 ]
+[ Upstream commit b8ffb7e5b9a1b1ff27b2529b41573d0960df2968 ]
 
-ETHTOOL_SRXCLSRLDEL removes the policy the location names out of the
-switch-wide IDR without checking which port owns it, then hands it to
-mv88e6xxx_policy_apply() along with the port the request arrived on.
-Deleting another port's rule therefore purges an ATU entry on and clears
-the policy register of the requesting port, while the owning port keeps
-its hardware policy - and, with the software object freed, no longer has
-a location that can be used to remove it.
+The bug the comment describes was fixed by
+commit 61c43780e944 ("devlink: fix port dump cmd type") two years ago.
+devlink_nl_port_get_dump_one() fills DEVLINK_CMD_PORT_NEW (7), not
+DEVLINK_CMD_NEW (3) now.
 
-Initially I thought that we're just able to delete a rule from one port
-using another port as a handle. But if the reading of the code outlined
-above is correct, this is just broken, not a "feature" someone could
-depend on.
+Note that this change is likely a noop. _dictify_ops_directional()
+picks the "do" section's value when an op has both "do" and "dump".
 
+Link: https://patch.msgid.link/20260915161341.1053476-3-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `242ebf4c5114` to the checked-out **Linux
-v7.3.6** tree. A delete request on the wrong switch port can discard the
-owning port’s only software handle for a hardware drop rule. Matching
-traffic can then continue to be dropped even though ethtool no longer
-lists the rule. The patch applies cleanly, the patched driver object
-builds, and all three ownership cases passed an isolated test.
-
-## Verification
+Backport `b8ffb7e5b9a1` to the checked-out **v7.3.6** tree. Its
+installable devlink specification explicitly says a port dump returns
+command `3`. The local kernel sends `DEVLINK_CMD_PORT_NEW` (`7`), and
+the specification already gives `7` as the shared reply ID. The
+candidate deletes the contradictory line. Both versions passed schema
+validation and produced byte-identical kernel and userspace C sources
+and headers. The benefit is accuracy for readers of the published YAML,
+with very low regression risk.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `net: dsa:
-  mv88e6xxx` and the action as **check**. The stated intent is to verify
-  port ownership before deleting a policy rule.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`, `Link:
-  https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org`,
-  and `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There is no
-  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailer. [Original submission](https://patch.msgid.link/20260918185326
-  .3940857-3-kuba@kernel.org)
-- **1.3 Record:** The author describes a switch-wide rule lookup
-  followed by hardware cleanup on the *requesting* port. The owning port
-  loses the rule location while its hardware policy can persist. The
-  message gives no affected version, crash trace, or field report.
-- **1.4 Record:** This is an explicit correctness fix. The deletion path
-  changes which requests can remove a live configuration object.
+- **1.1 Record:** Subsystem `netlink: specs: devlink`, action `drop`.
+  The stated intent is to remove an obsolete reply value from the `port-
+  get` dump specification.
+- **1.2 Record:** The complete trailer list is `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>` and `Link:
+  https://patch.msgid.link/20260915161341.1053476-3-kuba@kernel.org`.
+  There are no other trailers. [Original submission](https://patch.msgid
+  .link/20260915161341.1053476-3-kuba@kernel.org)
+- **1.3 Record:** The body identifies `61c43780e944` as the earlier
+  kernel fix and explains that YNL takes the reply ID from `do` when an
+  operation supports both `do` and `dump`. It gives an elapsed time of
+  two years, but names no affected release and reports no crash,
+  reproducer, or failed port dump.
+- **1.4 Record:** This is an explicit specification fix. The kernel
+  behavior that made the old comment accurate had already changed. I
+  found no hidden runtime fix in the candidate.
 
-### Phase 2 — Diff and hardware behavior
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat -p` found one hunk in
-  `mv88e6xxx_set_rxnfc()`, **3 insertions and 2 deletions** in one file.
-  [Local delete handler](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2490)
-- **2.2 Record:** The old handler calls `idr_remove()` before examining
-  the rule. The patched handler first calls `idr_find()`. A missing or
-  foreign rule returns `-ENOENT` before mutation. An owned rule proceeds
-  through removal, hardware update, and free.
-- **2.3 Record:** This is a port-ownership error. Insertion records
-  `policy->port`, but deletion passes the requesting port to
-  `mv88e6xxx_policy_apply()`. The hardware consequence is conditional:
-  the ATU helper clears that port’s bit and purges the entry only if no
-  bits remain. The policy helper resets that port’s mapping only if no
-  other rule there needs it. That explains how the owner’s drop policy
-  can survive the loss of its software handle. [ATU
-  update](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2267) ·
-  [Policy application](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2304) · [Ownership
-  assignment](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2422)
-- **2.4 Record:** Lookup, ownership check, and removal all run under the
-  existing chip register mutex. The patch adds no lock ordering or
-  allocation. One pre-existing limitation remains relevant: an owned
-  deletion can still lose its software handle if the hardware update
-  fails. [Register mutex](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.h:877)
+- **2.1 Record:** One file, one hunk, zero additions, one deletion. The
+  only file is `Documentation/netlink/specs/devlink.yaml`. No function
+  changes.
+- **2.2 Record:** Before the edit, `port-get.do.reply.value` is `7` and
+  `port-get.dump.reply.value` explicitly says `3`. After the edit,
+  `do.reply.value` supplies the shared ID. The dump reply retains its
+  full attribute list. [Local
+  YAML](./Documentation/netlink/specs/devlink.yaml)
+- **2.3 Record:** The defect is a contradiction in a machine-readable
+  protocol specification. The local directional-ID documentation says
+  that `do` and `dump` share IDs and directs authors to put the value in
+  `do`. Deleting the override follows that rule. [Directional ID
+  rules](/home/sasha/linux-cve/Documentation/userspace-
+  api/netlink/genetlink-legacy.rst:138)
+- **2.4 Record:** The fix is minimal. I tested the exact deletion
+  against the local schema, parser, and generators. All 57 parsed
+  message-ID pairs matched before and after, including `port-get`
+  request `5`, reply `7`. Both generated C sources and both headers
+  matched byte for byte.
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 — Git history
 
-- **3.1 Record:** `git blame -L 2498,2518 HEAD` traced the delete
-  sequence to Vivien Didelot’s `da7dc8755304`, “net: dsa: mv88e6xxx: add
-  RXNFC support.” Ancestry checks placed it outside `v5.3`, inside
-  `v5.4-rc1`, and in local `HEAD`. Its first mainline release was v5.4.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Independently,
-  `git show da7dc8755304` confirmed that this commit introduced ethtool
-  configuration of per-port Layer 2 drop policies.
-- **3.3 Record:** Path-limited history identified `b1fffc273112e`, which
-  bounds the rule-list dump, and `e3624f5eeac4`, which checks ownership
-  during single-rule readback. Inspection of both diffs confirmed that
-  they change the getter. The candidate changes the setter.
-- **3.4 Record:** The author-filtered DSA log showed that Jakub Kicinski
-  also wrote both related changes. `MAINTAINERS` lists Jakub and Paolo
-  Abeni as general networking maintainers and Andrew Lunn as the Marvell
-  driver maintainer. [Networking maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:19014) · [Driver maintainer](/home/sasha/linux-
-  cve/MAINTAINERS:15748)
-- **3.5 Record:** The local tree already has the IDR, stored owner,
-  lookup helper, and mutex. The readback companion is outside local
-  `HEAD`. Applying and compiling the deletion patch alone confirmed its
-  independence.
+- **3.1 Record:** `git blame` attributes the `3` and its comment to
+  `7199c86247e9`, which first appeared in v6.6. The line originally
+  described the implementation correctly. It became stale when
+  `61c43780e944` changed the dump handler from `DEVLINK_CMD_NEW` to
+  `DEVLINK_CMD_PORT_NEW`, first present in v6.8-rc6.
+- **3.2 Record:** The candidate has no `Fixes:` trailer. I followed the
+  body reference instead. `git show` confirmed the one-line runtime
+  correction, and `git merge-base --is-ancestor 61c43780e944 HEAD`
+  succeeded. The local handler still uses the corrected command. [Dump
+  handler](/home/sasha/linux-cve/net/devlink/port.c:628)
+- **3.3 Record:** File history shows later changes to nested devlink
+  attributes and network namespace IDs. `78a2f5e6c15d` fixed the
+  separate port-*creation* reply. None removed the stale port-*dump*
+  value.
+- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski for both general
+  networking and YAML Netlink. His nearby commits include the devlink
+  reload-limit enum correction and other devlink specification work.
+  [YNL maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
+- **3.5 Record:** The immediately preceding series patch,
+  `6c53effab88d`, changes reload-limit metadata. The candidate applies
+  and passes the local checks independently. Its relevant prerequisite
+  is the corrected port-dump behavior, which is present in `HEAD`.
 
-### Phase 4 — Mailing list and external review
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Separate `-a`,
-  `-w`, and `-m` runs recovered the revision, recipients, and six-
-  message thread after `b4` rejected combining those options. It found
-  one revision, **v1, patch 2/2**. The cover letter says the series was
-  build-tested only and characterizes the outcome as unlikely
-  misconfiguration. Automated review suggested a `Fixes` trailer for
-  stable tracking and raised the existing hardware-error issue. The
-  thread contains no human NAK or explicit human stable nomination.
-  [Cover letter](https://lore.kernel.org/netdev/20260918185326.3940857-
-  1-kuba@kernel.org/) · [Review of the deletion patch](https://lore.kern
-  el.org/netdev/179001694385.2160803.5943748264874534397@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that netdev, Andrew Lunn,
-  Vladimir Oltean, Florian Fainelli, Vivien Didelot, and networking
-  maintainers received the patch. The thread records Paolo applying the
-  series to `net-next`. It contains no independent hardware-test
-  endorsement. [Maintainer application notice](https://lore.kernel.org/n
-  etdev/179007720874.3575540.14084472427997041384.git-patchwork-
-  notify@kernel.org/)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  cover letter attributes discovery to Sashiko’s review of the earlier
-  dump fix. The archive search returned the submission thread without an
-  independent user report. Field incidence and the number of affected
-  users are unverified.
-- **4.4 Record:** The cover letter and both diffs identify patch 1 as
-  single-rule readback and patch 2 as deletion. Only patch 2 is required
-  to correct deletion. [Readback companion](https://lore.kernel.org/netd
-  ev/20260918185326.3940857-2-kuba@kernel.org/)
-- **4.5 Record:** Direct web fetches failed, and the stable archive
-  returned HTTP 403/404 through the attempted interfaces. A working
-  cross-list subject search returned only the netdev thread. A separate
-  stable-list discussion therefore remains **unverified** and carries no
-  weight in the verdict.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. The first
+  submission was patch 2/8 on September 10, 2026. The matching revision
+  was patch 2/9 on September 15. Its revision note says the patch was
+  unchanged. The recovered threads contain no objection, review tag, or
+  stable nomination directed at this patch. [v1](https://patch.msgid.lin
+  k/20260910200312.2665792-3-kuba@kernel.org) · [v2](https://patch.msgid
+  .link/20260915161341.1053476-3-kuba@kernel.org)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that
+  `netdev`, devlink maintainer Jiri Pirko, and YNL maintainer Donald
+  Hunter were among the recipients. The commit records Jakub’s sign-off.
+  Recipient status alone does not establish independent review.
+- **4.3 Record:** The `Link:` identifies the patch submission. Neither
+  submission contains a separate bug report, a reporter count, or an
+  example of a client failing on this YAML entry.
+- **4.4 Record:** The v2 cover letter groups nine devlink changes. The
+  neighboring patches address reload limits, nested attributes, policy
+  generation, and validation. The isolated application and generator
+  tests establish that this deletion can stand alone. [Series cover lett
+  er](https://patch.msgid.link/20260915161341.1053476-1-kuba@kernel.org)
+- **4.5 Record:** The locally indexed stable mail had zero exact-subject
+  matches for this candidate and two February 2024 postings for the
+  earlier runtime fix. Direct stable-archive searches returned HTTP 403,
+  so wider stable discussion remains unverified. [Earlier runtime-fix po
+  sting](https://lore.kernel.org/stable/20240227131634.663948444@linuxfo
+  undation.org/)
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The diff modifies only `mv88e6xxx_set_rxnfc()`. No
-  semcode tool was available, so I traced the definitions and operation
-  tables in the checkout.
-- **5.2 Record:** The Marvell switch operations register that setter.
-  `dsa_user_set_rxnfc()` obtains the DSA port from the selected
-  netdevice and passes `dp->index` to it. This is an ethtool
-  configuration path. [DSA caller](/home/sasha/linux-
-  cve/net/dsa/user.c:1765) · [Marvell operation
-  table](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:7278)
-- **5.3 Record:** On deletion, the setter updates the IDR, calls
-  `mv88e6xxx_policy_apply()`, and frees the object. The hardware callees
-  use the supplied port for the ATU update and for the selected policy-
-  register field. [Port register implementations](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/port.c:1673)
-- **5.4 Record:** The socket ethtool ioctl reaches
-  `ethtool_set_rxnfc()`, the DSA callback, and then the Marvell setter.
-  Deletion requires `CAP_NET_ADMIN` in the user namespace governing the
-  network namespace. [Capability check](/home/sasha/linux-
-  cve/net/ethtool/ioctl.c:3334) · [Delete dispatch](/home/sasha/linux-
-  cve/net/ethtool/ioctl.c:3466)
-- **5.5 Record:** Local count and list operations already filter on
-  `policy->port`. Local single-rule readback has the analogous omission
-  addressed by patch 1. These sibling operations establish that ethtool
-  presents the rules per port. [Local getter](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2435)
+- **5.1 Record:** No function is added or modified. The relevant
+  existing functions are `SpecFamily._dictify_ops_directional()` for
+  interpreting the YAML and `devlink_nl_port_get_dump_one()` for
+  constructing the reply.
+- **5.2 Record:** `SpecFamily.resolve()` selects the directional parser
+  for this specification. On the kernel side, the `DEVLINK_CMD_PORT_GET`
+  dump entry selects `devlink_nl_port_get_dumpit()`, which passes
+  `devlink_nl_port_get_dump_one()` to `devlink_nl_dumpit()`. [Parser
+  dispatch](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:630)
+  · [Kernel operation table](/home/sasha/linux-
+  cve/net/devlink/netlink_gen.c:730)
+- **5.3 Record:** The parser reads `do.reply.value` and passes the
+  resulting ID to `new_operation()`. The dump handler passes
+  `DEVLINK_CMD_PORT_NEW` to `devlink_nl_port_fill()`, which passes that
+  command to `genlmsg_put()` for the message header. The UAPI enum gives
+  `DEVLINK_CMD_NEW` value `3` and `DEVLINK_CMD_PORT_NEW` value `7`.
+  [Parser](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:570)
+  · [Header construction](/home/sasha/linux-cve/net/devlink/port.c:497)
+  · [UAPI enum](/home/sasha/linux-cve/include/uapi/linux/devlink.h:26)
+- **5.4 Record:** A userspace Generic Netlink port-dump request can
+  reach this handler. The dump operation carries `GENL_CMD_CAP_DUMP`
+  with no administrative-permission flag. For each returned port, the
+  existing handler supplies command `7`. [Permission checks and
+  dispatch](/home/sasha/linux-cve/net/netlink/genetlink.c:1177)
+- **5.5 Record:** The single-port `doit` handler also supplies
+  `DEVLINK_CMD_PORT_NEW`. The neighboring `rate-get` and `linecard-get`
+  YAML operations share reply definitions across `do` and `dump`. The
+  obsolete “port dump returns” comment occurs once in the devlink
+  specification. [Single-port reply](/home/sasha/linux-
+  cve/net/devlink/port.c:607) · [Sibling
+  specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:2347)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-  reports `7.3.6`, and `HEAD` is `1a0388846138`. Its delete handler
-  still contains the unconditional `idr_remove()`. [Local
-  source](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2504)
-- **6.2 Record:** `git apply --check --verbose` passed. I applied the
-  upstream diff to a temporary copy of the local file and built
-  `drivers/net/dsa/mv88e6xxx/chip.o` with DSA and the Marvell driver
-  enabled. `nm` confirmed that the object contains the setter. The
-  checkout’s own `.config` disables DSA, so the build used a separate
-  configuration. The checked-out driver file still matches `HEAD`.
-- **6.3 Record:** The path-limited local history and current source show
-  no equivalent delete guard. The related dump-bound fix is present and
-  leaves deletion untouched. A subsequent upstream source check also
-  found the candidate’s guard intact.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`, consistent with the Makefile. This checkout contains
+  both the stale YAML line and the runtime correction that makes it
+  wrong. [Local stale entry](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:1441)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The hunk
+  located its context with a 37-line offset and required no edits. I
+  applied the patch to a temporary copy of the `HEAD` specification for
+  testing.
+- **6.3 Record:** The local history contains the runtime fix and the
+  separate port-creation fix. Inspection of `HEAD` confirms that the
+  specification still explicitly advertises dump reply `3`.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL, driver-specific.** The affected code
-  configures receive filtering on Marvell 88E6xxx DSA switches with a
-  `port_set_policy` operation. [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/Kconfig:2) · [Hardware support
-  check](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2316)
-- **7.2 Record:** The 20-entry driver-directory log shows active
-  maintenance, including statistics, PTP, PCS, and rule-dump fixes. Line
-  blame establishes that this particular delete sequence dates to 2019.
+- **7.1 Record:** **IMPORTANT** under the requested classification. This
+  is the devlink networking management interface. The affected artifact
+  is also distributed separately from the kernel binary: YNL’s `install-
+  specs` target installs the raw YAML files. [Installation
+  rule](/home/sasha/linux-cve/tools/net/ynl/generated/Makefile:77)
+- **7.2 Record:** The local 20-commit `net/devlink/` history shows
+  active development, including port attributes, rate management, and
+  reference-leak fixes. Blame and release ancestry establish the age of
+  this specific discrepancy.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to users configuring hardware-
-  offloaded source- or destination-MAC discard rules on supported
-  switches. The insertion code verifies those supported rule types.
-  [Rule insertion](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2353)
-- **8.2 Record:** The trigger is a privileged delete whose location
-  belongs to another port on the same switch. No race is required. The
-  author considers it unlikely, and the available evidence provides no
-  frequency estimate.
-- **8.3 Record:** **MEDIUM severity.** The concrete failure is loss of
-  configuration control: a hardware rule can continue dropping matching
-  traffic after its software location disappears. The evidence
-  establishes neither a kernel crash nor unprivileged deletion.
-- **8.4 Record:** **Moderate benefit, low regression risk.** An isolated
-  compiled test exercised the patched setter with mocked IDR and
-  hardware operations. Missing and foreign locations both returned
-  `-ENOENT` with no removal, hardware call, or free. An owned location
-  performed one removal, one hardware call, and one free. Physical-
-  switch behavior was not tested.
+- **8.1 Record:** The directly affected audience is people reading the
+  source or installed devlink YAML to determine the reply command.
+  Kernel port enumeration itself is specific to `CONFIG_NET_DEVLINK` and
+  visible devlink ports. [Build selection](/home/sasha/linux-
+  cve/net/Makefile:26)
+- **8.2 Record:** The discrepancy is visible whenever someone consults
+  the raw `port-get.dump.reply` declaration. It requires no race,
+  unusual state, or privilege to read. Although the dump operation is
+  available without an administrative flag, the local kernel and tested
+  YNL code already agree on `7`.
+- **8.3 Record:** **LOW severity.** The verified failure is incorrect
+  protocol information in the distributed YAML. I found no concrete
+  third-party client failure. Generated reference text also matched
+  before and after once source-line annotations were excluded.
+- **8.4 Record:** **Modest benefit, very low risk.** The patch removes a
+  specific, demonstrably false command ID from a published interface
+  description. The exact backport passed validation without changing the
+  command map or generated C code.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The case for backporting is the verified loss of a
-  hardware rule’s management handle, the existing per-port ownership
-  convention, clean application, successful build, and passing ownership
-  tests. The limiting evidence is the privileged and reportedly uncommon
-  trigger, absence of a field report or hardware test, and separate pre-
-  existing hardware-error path.
-- **9.2 Record:** Against the requested checklist and the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7):
+- **9.1 Record:** Evidence for backporting is the local spec/kernel
+  contradiction, the documented shared-ID rule, clean application, and
+  identical generated code. The limiting consideration is impact: the
+  bundled parser already handles the operation correctly. Third-party
+  failures, the number of affected readers, and exhaustive stable-list
+  history remain unverified and do not drive the decision.
+- **9.2 Record:** Stable criteria applied to this checkout:
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Existing mutex covers the
-  guard. Patched object built and three isolated ownership cases passed.
-  |
-  | Fixes a real user-visible bug | PASS | A foreign delete removes the
-  owner’s software handle while its hardware rule can persist. |
-  | Important issue | PASS | Losing control of an active traffic-discard
-  rule is a material configuration failure. |
-  | Small and contained | PASS | One hunk, one function, three lines
-  added and two removed. |
-  | No new feature or API | PASS | Uses the existing owner field, IDR
-  API, and `-ENOENT` result. |
-  | Applies to the local tree | PASS | Clean application and compilation
-  on v7.3.6 without the companion patch. |
+  | 1. Obviously correct and tested | PASS | Matches the kernel and
+  directional-ID rule. Both schema and generation tests passed. |
+  | 2. Fixes a real user-facing bug | PASS | The installable raw
+  specification explicitly gives the wrong wire command. |
+  | 3. Fixes an important runtime issue | FAIL | Low-severity
+  documentation defect. No runtime failure established. |
+  | 4. Small and contained | PASS | One deleted line in one YAML file. |
+  | 5. No new feature or API | PASS | The wire command, attributes, and
+  generated interfaces are preserved. |
+  | 6. Applies to this tree | PASS | Exact patch applied to the v7.3.6
+  specification without adjustment. |
 
-- **9.3 Record:** No exception category is needed. This is an ordinary
-  driver correctness fix.
-- **9.4 Record:** The ownership check prevents a privileged
-  configuration mistake from orphaning an active drop rule, at a
-  verified low cost to the local tree.
+- **9.3 Record:** The requested **documentation correction** exception
+  applies. The checkout’s stable rules also distinguish changes with a
+  user benefit from trivial edits. Correcting an explicit protocol
+  number gives readers a concrete benefit. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** Include the one-line correction in this tree. The
+  stale declaration is present, the kernel behavior supporting its
+  removal is present, and the patch works independently.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited history and read the
+full commit with `git show`. Confirmed author, body, reference, and both
+trailers. |
+| 2 | Inspected the complete hunk and `--numstat`. Confirmed `+0/−1`,
+retained reply attributes, and the shared-ID rule in the local
+documentation. |
+| 3 | Blamed the affected lines in `HEAD` and the candidate parent.
+Inspected both historical commits, checked release-tag and `HEAD`
+ancestry, and ran path-limited file, subject, and author histories.
+Checked maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and retrieved v1 with `b4
+mbox`. The installed `b4` requires separate `-a` and `-w` invocations.
+Read the 15-message v1 and 21-message v2 mailboxes, including headers,
+revision notes, cover letter, and replies. Some `b4` lookups returned
+503, but both mailboxes were recovered. Direct archive requests returned
+403, including a retry outside the sandbox. A web search returned no
+results. A separate subject search of the local stable-mail index found
+the two earlier runtime-fix postings. |
+| 5 | Semcode was unavailable. Traced parser dispatch, operation
+registration, permission checks, dump callbacks, message-header
+construction, and enum values directly in source. Compared sibling
+handlers and specifications. |
+| 6 | Checked `git describe HEAD`, the Makefile version, target-file
+history, and the actual YAML in `HEAD`. Ran `git apply --check`, applied
+the exact diff to a temporary copy, and verified the checkout’s target
+file remained untouched. |
+| 7 | Read the devlink build selection, YNL installation rule,
+maintainer entries, and the 20 most recent local subsystem commits. |
+| 8 | Validated both specifications with the local `SpecFamily`.
+Compared all 57 message-ID pairs, kernel and userspace generated `.c`
+and `.h` files, and generated RST. The only RST differences were 126
+source-line annotations shifting by one. No live hardware dump or third-
+party client test was performed. |
+| 9 | Checked the local stable rules against the verified scope,
+applicability, and user benefit, and applied the documentation exception
+specified in the request. |
 
 **YES**
 
- drivers/net/dsa/mv88e6xxx/chip.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index ee25a4695bc18..a067f9b34c051 100644
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -2503,8 +2503,9 @@ static int mv88e6xxx_set_rxnfc(struct dsa_switch *ds, int port,
- 		break;
- 	case ETHTOOL_SRXCLSRLDEL:
- 		err = -ENOENT;
--		policy = idr_remove(&chip->policies, fs->location);
--		if (policy) {
-+		policy = idr_find(&chip->policies, fs->location);
-+		if (policy && policy->port == port) {
-+			idr_remove(&chip->policies, fs->location);
- 			policy->action = MV88E6XXX_POLICY_ACTION_NORMAL;
- 			err = mv88e6xxx_policy_apply(chip, port, policy);
- 			devm_kfree(chip->dev, policy);
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 7a7b6208c78ff..d61b6bf14a9c5 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1459,7 +1459,6 @@ operations:
+         request:
+           attributes: *dev-id-attrs
+         reply:
+-          value: 3  # due to a bug, port dump returns DEVLINK_CMD_NEW
+           attributes: *port-id-attrs
+ 
+     -
 -- 
 2.53.0
 
