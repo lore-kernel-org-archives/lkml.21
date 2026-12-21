@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874992;
-	b=lTMqiFQnFV4Zr1sasdSJf/5IFHqCJj1cicUUQY66jUKKzi0e8+R0VJ3WKzSa9j01xoxK
-	 zUkkiI3B67iF5aNbW/MmcMZ/dqU0wsKxWRZ2IGmRFKcyXcsxj16lrkdHTez4xohvvjZNx
-	 y6M/QTvM75Szsu1lOfAiA5xiZySR+nfL53RgYjbPo1O+k7NM4YC05L1qVhODzJkg8ekjj
-	 QPpoxlFi7k0lqubNAECxwmJ452vbhizaHPGTlpChxitO9h/2vmOX+5MTKIkSklxIwVz+Y
-	 /qnCaUFn7WEBJ5rLYFEgDncRkin/Wx3UlBP5cpK5S+IhIjkYkbTJ5QevvDGEFrIYWLg==
+	t=1797874990;
+	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
+	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
+	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
+	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
+	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/2616/RVA6q7xA4DryeCvfYkl6YH3MVM+F54/9vDjho=;
-	b=T1lBoP6tAb43S5sh4eYs5n9akjTH/nCs1bZyIVC1wOyYfSYQUUrgYyhwmekoBuZSMJzO
-	 P3NJSg/d/0wLbFE4U0VSkZIWlG+7BuVjkiP3EmOHgvTVRUwYckLLe0ILPxYiZ5unOSXGR
-	 NYTdSTYFXWphOvR2/WiY6Z/PG3dYwqJ4Pdbf2KpetPkI/DhxnuRR+1aMKMCQHV0IUrw4z
-	 okT8wVjWePHII3AdMBC7NAeXmKULhEwS9csliqmDFvKCoeudUEZ3gaohSQi6BPFOipQKL
-	 Fp4RxhgBeglheg4adhrzYG3yGBdskyY5kXp0nAOFae+s+1YOZ5jbEIjcUECeDC7upTg==
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
+	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
+	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
+	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
+	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M79DJpfP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99C66086CCB;
-	Mon, 21 Dec 2026 17:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
+	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M79DJpfP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4641F000DA;
-	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
+	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874992;
-	bh=/2616/RVA6q7xA4DryeCvfYkl6YH3MVM+F54/9vDjho=;
+	s=k20260515; t=1797874989;
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M79DJpfPTwMlF3HU4IBa5Y5fp3MbDbLMa0aWOOV4p80wpMXOclR206rrFFXTFWOvH
-	 D1a3wml4OQo1LCxWHmPYhsylE7CxyxFIrt6UplN7OlRgrMkk1KRDV5ypm391FbhnGG
-	 HdElVhjJlW6qhg1kWT4nkOUQY9RwXv+vL1AZVHBDhkAmxyi2XZcYL4c8Ia8OAeiY1b
-	 2VeNMUuaBfRXrXeKj8RwQVZf3fXn6dhFvDNIntwDF3v2ag2VTg2VUtLB8agPiG/l+0
-	 G0nnP3Iw7m6wiB1g8ieS44FNPqAkHhyMdBkm0uQuHnrvFNIjqjm+++n5rtXjkFqs3g
-	 vaW+ILP7QDilQ==
+	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
+	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
+	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
+	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
+	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
+	 XSQx0kxmFrIBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vadym Shevchuk <0xsheff@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <nikolay@nvidia.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add quirk for Shanling UP4
-Date: Mon, 21 Dec 2026 12:04:56 -0500
-Message-ID: <20261221171316.1184659-981-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
+Date: Mon, 21 Dec 2026 12:04:54 -0500
+Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,318 +76,486 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vadym Shevchuk <0xsheff@gmail.com>
+From: Ido Schimmel <idosch@nvidia.com>
 
-[ Upstream commit b42663cecdf4403a230baafb31bae136e90fd142 ]
+[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
 
-The Shanling UP4 (0a12:1244, CSR-based, UAC1, full speed) sets the
-MaxPacketsOnly bit in its AS isochronous endpoint descriptor. With
-UAC_EP_CS_ATTR_FILL_MAX set, the driver fills every 1 ms packet up to
-wMaxPacketSize, i.e. 48 frames, regardless of the sample rate. At
-44.1 kHz the device expects 44/45 frames per packet and outputs only
-silence. 48 kHz works because both packet sizes are the same there.
+Add a test that checks that MDB entries that are rejected because the
+port reached its maximum number of MDB entries (mcast_max_groups) do not
+count towards the maximum number of MDB entries in the bridge
+(mcast_hash_max).
 
-Measured with aplay on hw:UP4,0, 4 s of S16_LE stereo:
+The test lowers mcast_hash_max so that only three more entries can be
+added. It then configures the port's maximum so that new (*, G) entries
+are rejected and tries to add four of them. Next, it raises the maximum
+by one so that a new (*, G) entry is accepted, but its (S, G) entry is
+rejected, and tries this with four groups. Finally, it checks that
+multicast snooping was not disabled because the bridge ran out of MDB
+entries.
 
-  before: 44.1 kHz consumed at ~48030 frames/s, done in 3.68 s, silent
-  after:  44.1 kHz consumed at ~44220 frames/s, done in 4.00 s, audible
+Like the other tests, the test is run for entries added both by the
+control path (IGMP / MLD reports) and by the configuration path
+(RTM_NEWMDB), and for both the port and port-VLAN maximums.
 
-48 kHz plays fine both before and after the change. Regular music
-playback at 44.1 kHz through PipeWire sounds fine as well.
+Without "bridge: mcast: Delete empty MDB entry when port group creation
+fails", the new tests fail (other tests omitted):
 
-Clear the attribute for this device, as is already done for the MOTU
-MicroBook IIc. Since the packet sizes are equal at 48 kHz, this does
-not change anything for other devices that may share this CSR USB ID
-and only use 48 kHz.
+ # ./bridge_mdb_max.sh
+ INFO: 802.1d tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q mcast_vlan_snooping 1 tests
+ TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
 
-Link: https://lore.kernel.org/all/CAPHAwzdUNRbZjBQuYKLf18EK_QGq0gR6Vx3YMZ=ffYKBogUtLA@mail.gmail.com/
-Signed-off-by: Vadym Shevchuk <0xsheff@gmail.com>
-Link: https://patch.msgid.link/20261005125953.190316-1-0xsheff@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b42663cecdf4` to the checked-out Linux 7.3.6 tree.** The
-Shanling UP4 produces silence at 44.1 kHz because this tree honors an
-incorrect USB endpoint flag. The author measured audible, correctly
-timed playback after clearing that flag and confirmed that 48 kHz still
-worked. I verified that the eight-line patch applies cleanly and that
-the patched source compiles against this checkout. [Upstream
-commit](https://git.zx2c4.com/linux-
-rng/commit/sound/usb?id=b42663cecdf4403a230baafb31bae136e90fd142)
+## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
+rejected MDB entries (upstream 335ae22c2e9db)
 
-## Verification
+The local tree is **v7.3.6**. I recommend backporting. This test is
+patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
+already in this tree as 3842c22aaf34d. The test applies cleanly, changes
+no kernel code, and gives 7.3.y a regression check for that fix.
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
+- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
+  adds a regression test for rejected MDB entries.
+- **1.2 Tags:**
+  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
+  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
+  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
+  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
+  - No Fixes:, Reported-by: or Cc: stable tags.
+- **1.3 Body:** The test checks that entries rejected because of the
+  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
+  It lowers `hash_max` to leave three free slots, then pushes rejected
+  (*,G) and (S,G) entries. Last, it checks that snooping is still
+  enabled. The commit shows all 12 variants failing without "bridge:
+  mcast: Delete empty MDB entry when port group creation fails".
+- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
+  kernel fix.
 
-| Step | Record: finding and verification |
-|---|---|
-| 1.1 Subject | `git show` identifies the subsystem as `ALSA: usb-
-audio`, the verb as `Add`, and the intent as correcting packet sizing on
-the Shanling UP4. |
-| 1.2 Tags | Four trailers, in order: [Link to the bug report](https://l
-ore.kernel.org/all/CAPHAwzdUNRbZjBQuYKLf18EK_QGq0gR6Vx3YMZ=ffYKBogUtLA@m
-ail.gmail.com/), `Signed-off-by: Vadym Shevchuk <0xsheff@gmail.com>`,
-[Link to the v2 submission](https://patch.msgid.link/20261005125953.1903
-16-1-0xsheff@gmail.com), and `Signed-off-by: Takashi Iwai
-<tiwai@suse.de>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author played four seconds of S16_LE stereo through
-`aplay`. Before the fix, 44.1 kHz playback consumed about 48,030
-frames/s, finished in 3.68 seconds, and was silent. Afterward it
-consumed about 44,220 frames/s, finished in 4.00 seconds, and was
-audible. The author also tested 48 kHz before and after, and 44.1 kHz
-music through PipeWire. The commit gives no affected-version range.
-[Author’s test results](https://patch.msgid.link/20261005125953.190316-
-1-0xsheff@gmail.com) |
-| 1.4 Hidden fix | The subject describes a quirk addition. The body
-documents the functional defect directly: the driver already recognizes
-the device, but one of its two reported playback rates produces no
-sound. |
+### Phase 2: Diff
+- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
+  - Three new helpers: `bridge_mcast_snooping_get`,
+    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
+  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
+    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
+  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
+    unchanged.
+- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
+  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
+- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
+  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
+  limit can disable snooping on the whole bridge.
+- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
 
-### Phase 2 — Diff
+### Phase 3: Git history
+- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
+  selftest"). The latest local change is a8470953b4caf. The kernel bug
+  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
+  here.
+- **3.2 Fixes target:** None on the test itself. The companion fix
+  carries `Fixes: b57e8d870d52`, which is in this tree.
+- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
+  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
+  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
+  confirms it is in HEAD.
+- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
+  and the fix.
+- **3.5 Dependencies:**
+  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
+    arguments (file lines 186-312).
+  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
+    1335).
+  - It applies standalone.
 
-| Step | Record: finding and verification |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the full diff show one hunk,
-**+8/−0**, entirely in `snd_usb_audioformat_attributes_quirk()` in
-`sound/usb/quirks.c`. |
-| 2.2 Before and after | Before the patch, USB ID `0a12:1244` passes
-through the switch with its descriptor attributes intact. The new case
-clears `UAC_EP_CS_ATTR_FILL_MAX` in the parsed audio format and breaks.
-This happens during normal stream discovery. [Local quirk
-switch](/home/sasha/linux-cve/sound/usb/quirks.c:2119) |
-| 2.3 Mechanism | The reported maximum packet is 192 bytes. At four
-bytes per stereo frame, that is 48 frames. The local driver returns
-`maxframesize` when `fill_max` is set. At 1,000 packets/s, the nominal
-calculation instead gives 44 or 45 frames at 44.1 kHz and exactly 48 at
-48 kHz. This explains both the failure and the successful control test.
-[Packet sizing](/home/sasha/linux-cve/sound/usb/endpoint.c:186) · [Rate
-calculation](/home/sasha/linux-cve/sound/usb/endpoint.c:1377) |
-| 2.4 Quality and risk | The patch clears one bit using the same
-operation as the adjacent MOTU quirk. It adds no allocation, locking, or
-interface change. Its scope is the USB ID: the case has no product-
-string or playback-direction check. The hardware evidence covers UP4
-playback. |
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds one revision only (v1). The series is
+  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
+  entries". The 5-message thread has the cover letter, both patches,
+  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
+  notice. There are no objections and no explicit stable discussion.
+- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
+  applied it.
+- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
+  Closes:). The test has no report of its own.
+- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
+- **4.5** I found no stable-specific discussion in the thread. I did not
+  do a separate lore/stable search.
 
-### Phase 3 — Git history
+### Phase 5: Code semantics
+- **5.1-5.4** The test drives the paths the fix changed:
+  - The ctl tests send IGMP/MLD reports, which go through
+    `__br_multicast_add_group()` and then
+    `br_multicast_new_port_group()` failure followed by
+    `br_multicast_del_group()`.
+  - The cfg tests use RTM_NEWMDB, which goes through
+    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
+    are present in this tree with the fix.
+- **5.5** It follows the same pattern as the existing
+  `test_maxgroups_too_many_entries` tests.
 
-| Step | Record: finding and verification |
-|---|---|
-| 3.1 Blame | Line-limited `git blame` attributes the existing MOTU
-workaround to `2edb84e3047b`, the endpoint maximum-size branch to
-`8fdff6a319e7`, and the attribute-to-flag assignment to `85f71932e5f2`.
-Looking further back, `git show v2.6.12-rc2:sound/usb/usbaudio.c`
-already shows the driver honoring this bit. That dates the generic
-behavior. The first kernel on which a UP4 user encountered the mismatch
-is unverified. |
-| 3.2 Introducing commit | There is no `Fixes` target to follow. The
-evidence identifies an incorrect device descriptor and a missing device
-exception. It does not establish a kernel regression that introduced the
-UP4 symptom. |
-| 3.3 File history | The last 20 local `quirks.c` changes include
-independent Logitech, PreSonus, and Behringer quirks. On the upstream
-side, the preceding change concerns a Yamaha sample-rate quirk. The UP4
-hunk uses none of those changes. |
-| 3.4 Author | Path-limited author searches found this candidate as
-Vadym Shevchuk’s only matching `sound/usb` commit through the candidate,
-with no later match through the inspected `origin/master`. The hardware
-report and testing came from Shevchuk. `MAINTAINERS` lists committer
-Takashi Iwai as a sound maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | Searches for the helper, flag, and related commit
-messages found all required code in this checkout. `git merge-base --is-
-ancestor` confirmed that the MOTU precedent is in `HEAD`. The UP4 patch
-stands alone. |
+### Phase 6: Local tree
+- **6.1** Both the test file and the fixed kernel code exist here.
+- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
+  so the local file matches upstream's pre-image byte for byte. `git
+  apply --check` passes.
+- **6.3** The companion fix is present. The test itself is not.
 
-### Phase 4 — Mailing-list investigation
+### Phase 7: Subsystem
+- Selftests for net/bridge multicast snooping. The bridge is in the
+  IMPORTANT tier, and its tests are regularly maintained.
+- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
+  1c7e736601bf7 and 781f1375270ef.
 
-| Step | Record: finding and verification |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig -c b42663cecdf4` matched v1.
-`b4 dig -a` listed only v1, but the downloaded thread contains **v1 and
-v2**. `git patch-id --stable` returned the same patch ID for both
-submissions and the commit. V2 supplied the author’s full name. Iwai
-requested a formal patch after hardware confirmation and acknowledged
-applying v2. The retrieved discussion contains no technical objection or
-stable nomination.
-[V1](https://patch.msgid.link/20261005094433.32960-1-0xsheff@gmail.com)
-·
-[V2](https://patch.msgid.link/20261005125953.190316-1-0xsheff@gmail.com)
-· [Maintainer reply](https://lore.kernel.org/linux-sound/87ece4s2us.wl-
-tiwai@suse.de/) |
-| 4.2 Recipients | `b4 dig -w` identified the author, sound maintainers
-Takashi Iwai and Jaroslav Kysela, and `linux-sound@vger.kernel.org`.
-Iwai replied. The retrieved thread establishes no review or test by
-Kysela. |
-| 4.3 Bug report | Direct retrieval of the original message failed, but
-`b4 mbox` recovered Iwai’s reply quoting the detailed report. One user
-documented the failure on Ubuntu kernel `7.0.0-34-generic`, including
-descriptor value `0x81`, 192-byte packets, PCM pointer measurements, and
-repeatable silence without a kernel error. The subsequent patch
-submission records the post-fix test. [Quoted original
-report](https://lore.kernel.org/linux-sound/87mrsvxi2e.wl-
-tiwai@suse.de/) |
-| 4.4 Series | The downloaded mboxes, newer-revision check, and
-author/subject searches identified two revisions of one patch. The v2
-change note and identical patch IDs confirm there is no companion code
-change. |
-| 4.5 Stable discussion | The subject search returned the sound-list
-discussion. Direct stable-archive requests and list-filtered queries
-returned access or lookup errors. Separate stable-list discussion is
-**unverified** and carries no weight in the verdict. |
+### Phase 8: Impact and risk
+- **8.1** It affects only people who run kselftests: CI, distros and the
+  stable testing farms.
+- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
+  changes.
+- **8.4**
+  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
+    a host behind a limited port can trigger.
+  - **Risk:** essentially zero. The worst case is a test failure in
+    environments with an old iproute2, and the script already gates on
+    that (line 1423).
 
-### Phase 5 — Code semantics and reachability
+### Phase 9: Synthesis
+- **For:**
+  - It pairs with a fix already in this tree.
+  - Same author and series.
+  - Acked and tested.
+  - Applies cleanly.
+  - Zero runtime risk.
+  - It checks a security-relevant fix (snooping can be disabled from a
+    port that hit its limit).
+- **Against:** It is not itself a bug fix.
+- **Unresolved:** I did not run the test in a VM.
 
-| Step | Record: finding and verification |
-|---|---|
-| 5.1 Modified function | The diff changes only
-`snd_usb_audioformat_attributes_quirk()`. Semcode was unavailable, so I
-traced definitions and calls with `git grep` and source reads. |
-| 5.2 Callers | The sole direct call is in
-`snd_usb_get_audioformat_uac12()`, immediately after
-`parse_uac_endpoint_attributes()`. For UAC1, that parser copies the
-descriptor’s `bmAttributes`. [Descriptor parsing](/home/sasha/linux-
-cve/sound/usb/stream.c:585) · [Quirk call](/home/sasha/linux-
-cve/sound/usb/stream.c:848) |
-| 5.3 Callees | The new case calls no function. Its downstream consumer,
-`snd_usb_endpoint_set_params()`, reads the corrected bit into
-`ep->fill_max`. During playback, `prepare_playback_urb()` obtains frame
-counts through `snd_usb_endpoint_next_packet_size()`. [Endpoint
-setup](/home/sasha/linux-cve/sound/usb/endpoint.c:1379) · [Playback
-preparation](/home/sasha/linux-cve/sound/usb/pcm.c:1567) |
-| 5.4 Reachability | The USB probe creates streams, parses the audio
-interface, and reaches the UAC1 format helper. On the userspace side,
-ALSA PCM hardware parameters configure the endpoint and the playback
-trigger installs the URB preparation callback. Ordinary playback by a
-user with access to the PCM device reaches the affected behavior, as the
-`aplay` report confirms. [USB probe](/home/sasha/linux-
-cve/sound/usb/card.c:1065) · [PCM operations](/home/sasha/linux-
-cve/sound/usb/pcm.c:1807) |
-| 5.5 Similar patterns | The adjacent MOTU MicroBook IIc case clears the
-same erroneous bit. The Jieli case explicitly sets it for a microphone
-that needs maximum packets. Both support keeping the correction device-
-specific. [Neighboring quirks](/home/sasha/linux-
-cve/sound/usb/quirks.c:2150) |
+**Stable rules checklist:**
 
-### Phase 6 — Application to the local tree
-
-| Step | Record: finding and verification |
-|---|---|
-| 6.1 Local applicability | `git describe HEAD` returned **`v7.3.6`**,
-commit `1a0388846138`; the Makefile independently reports 7.3.6.
-Searches of `HEAD:sound/usb` found neither a UP4 entry nor product ID
-`0x1244`. The descriptor parser and forced-maximum packet sizing are
-present. [Kernel version](/home/sasha/linux-cve/Makefile:2) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-supplied 20-line-context diff with a −226-line offset and no edits. I
-applied it to a temporary copy of the local source, compiled `quirks.o`
-with this checkout’s Kbuild, and confirmed the quirk function in the
-object with `nm`. The tracked source remained unchanged. |
-| 6.3 Equivalent fixes | Path-limited history and code searches found no
-equivalent UP4 fix. Local commit `d0199ae1666f` corrects buffer
-allocation when `fill_max` is set. Inspection confirmed it still honors
-the flag, so it leaves the UP4 packet-size mismatch in place. [Local
-buffer sizing](/home/sasha/linux-cve/sound/usb/endpoint.c:1179) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: finding and verification |
-|---|---|
-| 7.1 Subsystem | **IMPORTANT — ALSA USB audio.** The existing `snd-usb-
-audio` driver has a generic USB AudioControl class match. The candidate
-adjusts an already recognized device. [Driver match
-table](/home/sasha/linux-cve/sound/usb/card.c:1326) |
-| 7.2 Activity | `git log -20 -- sound/usb` showed active maintenance,
-including stream interval, mixer, and device-specific corrections. The
-author and subject searches found no subsequent UP4 correction in the
-inspected upstream history. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: finding and verification |
-|---|---|
-| 8.1 Affected population | Users of the UP4 in USB DAC mode with
-`CONFIG_SND_USB_AUDIO` enabled. This workspace’s `.config` disables the
-driver, but the affected code ships in the checked-out source and is
-selectable in Kconfig. [USB audio configuration](/home/sasha/linux-
-cve/sound/usb/Kconfig:13) |
-| 8.2 Trigger | Normal 44.1 kHz stereo playback on the reported device.
-The author reproduced it through both direct ALSA playback and PipeWire.
-The trigger requires PCM device access and has no reported timing or
-privilege requirement beyond that access. |
-| 8.3 Severity | **HIGH functional impact for the affected mode.**
-Playback appears to proceed but produces complete silence at 44.1 kHz.
-The evidence establishes a sound-output failure; it supplies no crash,
-corruption, or security claim. |
-| 8.4 Benefit and risk | **High benefit for affected users, low backport
-risk.** The fix restores an advertised rate and preserves measured 48
-kHz playback on the tested UP4. The residual risk is another product
-sharing `0a12:1244` with different endpoint requirements. History
-documents a CSR ID collision at `0a12:1243` in `5ebf6b1e4596`.
-Compatibility of every product using `0a12:1244` remains unverified. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is a measured playback
-failure, successful hardware retesting, a matching local code path, an
-established quirk pattern, and a clean application and object build. The
-main concern is the breadth of the USB ID match. No UP4 was visible in
-local USB sysfs, so hardware results are the author’s. Independent
-hardware testing, other products sharing the ID, and separate stable-
-list discussion remain unverified.
-
-**9.2 Record:** I checked the candidate against the [local stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
-
-| Criterion | Result | Evidence |
+| # | Criterion | Result |
 |---|---|---|
-| Obviously correct and tested | **PASS** | The local packet arithmetic
-explains both rates, and the author tested both on hardware. |
-| Fixes a real user bug | **PASS** | Audible playback was restored at
-44.1 kHz. |
-| Important issue | **PASS** | Complete loss of output at a supported
-rate qualifies as a hardware quirk under the local rules. |
-| Small and contained | **PASS** | Eight added lines, one case, one
-function, one file. |
-| No new feature or API | **PASS** | Clears an existing descriptor bit
-for one USB ID. |
-| Applies to the local tree | **PASS** | Clean apply check and
-successful compilation of the patched translation unit against 7.3.6. |
+| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
+| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
+by 3842c22aaf34d |
+| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
+disable) |
+| 4 | Small and contained | PASS (+138, test-only) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS (`apply --check` clean) |
 
-**9.3 Record:** The applicable exception is a hardware workaround in an
-existing driver.
+- **9.3 Exception category:** A selftest that accompanies a fix
+  backported to the same tree. Stable routinely takes these.
+- **9.4 Decision:** YES.
 
-**9.4 Record:** For this checkout, restoring verified 44.1 kHz playback
-justifies the narrowly scoped change.
+### Verification
+- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
+  by: on the test.
+- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
+  and 12 wrappers wired into the existing suites.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
+  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
+  b57e8d870d52`.
+- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
+  335ae22c2e9db, both in next-20261021, so they are one series.
+- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
+  and calls it on failure in `br_mdb_add_group()`,
+  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
+- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
+  is a8470953b4caf.
+- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
+  the local copy is identical to the upstream pre-image.
+- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
+  succeeds.
+- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
+  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
+- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
+- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
+  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
+  stable discussion.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
+  commits, so selftest backports already happen in 7.3.y.
+- UNVERIFIED: I did not run the test in this tree.
 
 **YES**
 
- sound/usb/quirks.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
+ 1 file changed, 138 insertions(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index a69a7904a8c96..7aaf026b66d17 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2304,6 +2304,14 @@ void snd_usb_audioformat_attributes_quirk(struct snd_usb_audio *chip,
- 		 */
- 		fp->attributes &= ~UAC_EP_CS_ATTR_FILL_MAX;
- 		break;
-+	case USB_ID(0x0a12, 0x1244):  /* Shanling UP4 */
-+		/*
-+		 * MaxPacketsOnly is set, but the device expects nominal-size
-+		 * packets. Filling 48 frames per packet at 44.1 kHz results
-+		 * in silence. No effect at 48 kHz, where both sizes match.
-+		 */
-+		fp->attributes &= ~UAC_EP_CS_ATTR_FILL_MAX;
-+		break;
- 	case USB_ID(0x1224, 0x2a25):  /* Jieli Technology USB PHY 2.0 */
- 		/* mic works only when ep packet size is set to wMaxPacketSize */
- 		fp->attributes |= UAC_EP_CS_ATTR_FILL_MAX;
+diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+index 625162fd7e8b4..4ebffe4588a20 100755
+--- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
++++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
+ 	bridge vlan set $locus mcast_max_groups $max
+ }
+ 
++bridge_mcast_snooping_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_snooping'
++}
++
++bridge_mcast_hash_max_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_hash_max'
++}
++
++bridge_mdb_entries_count()
++{
++	bridge -j mdb show dev br0 |
++	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
++}
++
+ test_ngroups_reporting()
+ {
+ 	local CFG=$1; shift
+@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
+ 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
+ }
+ 
++test_maxgroups_hash_max()
++{
++	local CFG=$1; shift
++	local context=$1; shift
++	local locus=$1; shift
++
++	local hash_max n i
++
++	RET=0
++
++	hash_max=$(bridge_mcast_hash_max_get)
++
++	# Make sure the port has entries, so that max == n is not 0 (no limit).
++	${CFG}_entries_add "$locus" temp 2 120
++	check_err $? "$locus: Couldn't add MDB entries"
++	n=$(bridge_${context}_ngroups_get "$locus")
++
++	# Leave room for three more MDB entries.
++	ip link set dev br0 type bridge \
++		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
++	check_err $? "Couldn't set mcast_hash_max"
++
++	# Port at its maximum: (*, G) entries are rejected.
++	bridge_${context}_maxgroups_set "$locus" "$n"
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 121 124); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	# One more slot: (*, G) is accepted, (S, G) is rejected.
++	bridge_${context}_maxgroups_set "$locus" $((n + 1))
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 125 128); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	[[ $(bridge_mcast_snooping_get) == 1 ]]
++	check_err $? "Multicast snooping disabled by rejected MDB entries"
++
++	bridge mdb flush dev br0
++	ip link set dev br0 type bridge mcast_snooping 1
++	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
++	bridge_${context}_maxgroups_set "$locus" 0
++	check_err $? "$locus: Couldn't set maximum to 0"
++
++	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
++}
++
++test_8021d_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1"
++}
++
++test_8021q_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
++}
++
+ test_maxgroups_too_many_cross_vlan()
+ {
+ 	local CFG=$1; shift
+@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
+ 	test_8021d_maxgroups_zero_cfg4
+ 	test_8021d_maxgroups_too_low_cfg4
+ 	test_8021d_maxgroups_too_many_entries_cfg4
++	test_8021d_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021d_maxgroups_ctl4()
+@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
+ 	test_8021d_maxgroups_zero_ctl4
+ 	test_8021d_maxgroups_too_low_ctl4
+ 	test_8021d_maxgroups_too_many_entries_ctl4
++	test_8021d_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021d_maxgroups_cfg6()
+@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
+ 	test_8021d_maxgroups_zero_cfg6
+ 	test_8021d_maxgroups_too_low_cfg6
+ 	test_8021d_maxgroups_too_many_entries_cfg6
++	test_8021d_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021d_maxgroups_ctl6()
+@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
+ 	test_8021d_maxgroups_zero_ctl6
+ 	test_8021d_maxgroups_too_low_ctl6
+ 	test_8021d_maxgroups_too_many_entries_ctl6
++	test_8021d_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021q_maxgroups_cfg4()
+@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
+ 	test_8021q_maxgroups_zero_cfg4
+ 	test_8021q_maxgroups_too_low_cfg4
+ 	test_8021q_maxgroups_too_many_entries_cfg4
++	test_8021q_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021q_maxgroups_ctl4()
+@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
+ 	test_8021q_maxgroups_zero_ctl4
+ 	test_8021q_maxgroups_too_low_ctl4
+ 	test_8021q_maxgroups_too_many_entries_ctl4
++	test_8021q_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021q_maxgroups_cfg6()
+@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
+ 	test_8021q_maxgroups_zero_cfg6
+ 	test_8021q_maxgroups_too_low_cfg6
+ 	test_8021q_maxgroups_too_many_entries_cfg6
++	test_8021q_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021q_maxgroups_ctl6()
+@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
+ 	test_8021q_maxgroups_zero_ctl6
+ 	test_8021q_maxgroups_too_low_ctl6
+ 	test_8021q_maxgroups_too_many_entries_ctl6
++	test_8021q_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021qvs_maxgroups_cfg4()
+@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
+ 	test_8021qvs_maxgroups_too_low_cfg4
+ 	test_8021qvs_maxgroups_too_many_entries_cfg4
++	test_8021qvs_maxgroups_hash_max_cfg4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
+ }
+ 
+@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
+ 	test_8021qvs_maxgroups_too_low_ctl4
+ 	test_8021qvs_maxgroups_too_many_entries_ctl4
++	test_8021qvs_maxgroups_hash_max_ctl4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
+ }
+ 
+@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
+ 	test_8021qvs_maxgroups_too_low_cfg6
+ 	test_8021qvs_maxgroups_too_many_entries_cfg6
++	test_8021qvs_maxgroups_hash_max_cfg6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
+ }
+ 
+@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
+ 	test_8021qvs_maxgroups_too_low_ctl6
+ 	test_8021qvs_maxgroups_too_many_entries_ctl6
++	test_8021qvs_maxgroups_hash_max_ctl6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
+ }
+ 
 -- 
 2.53.0
 
