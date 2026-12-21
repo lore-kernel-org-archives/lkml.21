@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797828309;
-	b=fMMJrWVQpYuyMCUTX3yJjFuJpVNtzyxrUrixtglW+p6UMYrVMOenUdaza7V2WZN57yKE
-	 wFpKh1p2qeXnH+GkO+3f0ffX3+CQWaCeiMnHM73FKxzrnQzIwYAR6/sOk/1qW/ZLOX21O
-	 9vock0P8QCYnzH9Ka9XphUqTmUAfat2cjSDiZ21qsOFcLhyVMpT/rA3qG+O5elbv7eOrb
-	 k9iWvgm+GlVtsJHJqHrc6yBVoFkn5cJz9uT2zm6Ew0ZACDJ0Y+G0rLrTfOKLSCFcbbC+o
-	 32bVkxBJzT2wwpkn58SU1djCm2XY0K86Mj2nusnbbGTAqeN2AMUGAjq2MLERxbvKtjg==
+	t=1797828352;
+	b=z1Wk2k74DId+EhaXLXkExKioYaxdsZqXAmBEiII4obIbin5bTrrmEN5N7YEKdA7bZ6xH
+	 S8ecj9Lb4Q1k8jVUiZvxbAVqR7yXx1LeHTj+yCpMYA8ZAp6ZTJj5ODqhktnmusM1cawPA
+	 WnNeR95QwlUAA17/i3bN5dr0Yz2N65s8fpAaQiu7fUVGzrGAA/K5aYw3ShgWWhxpAzAfK
+	 NcMjx1D3vqTfwLGSjAncpUJOthxRD1AS8tTEDHgTJWOz6+OvCcphUdTycc4AtmaUS7YtZ
+	 abMNcdJBMBwmsw20AeN46IMm8XflFMOonWVP/ar5Ams3mGjjKA7sXTDebI4BlcuU55Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828352;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
-	b=XY2p+AR2bCyg2W0iXDRgcAYSdNO/y9h25Mb7R+0/1aOKw9JD0Y4fUUPuokrsUNhEYz1B
-	 6dK6xfnTPfiISu3ikvKY4MmpOKefc/aIOsJrveHiZRaXxvzoWr29BRJaeGioCw48lMYqI
-	 6fc8nFmRdV1CsV5Yu8dE+qRRQBp+Qmiv2Jr1DRZ6zc7FsivKj0SYYk8Q4QxtQFyIauXYF
-	 2UMVjv7gdfyXzEGtQ9n/GuAAQ71djSXxqmf0AHatojBI6nD8JNrkgBWDR2XTW+Pxolw7C
-	 g1gcsS3jQLeH8nkYo5PaWqVHjdmC8RtBAICnHKQLg6/SERY4Q3pn3NuwE1trdDkSFfQ==
+	bh=zvQHCrYtLCtiR1iWwsU3OuapzN6U3jgvvwWCkZQeRYA=;
+	b=NZlEnNBuFgQP+JxreQCYs0SaXI4vH5Zgy+uTMswblSd1by5htktwxyuy7uYodUC2i+Js
+	 1gWHWL4VG3jLj2f7347/QGiYdt1+GbF9sOrAJhpBPW5xAp1P27V2oXbCD59GPksXLbzdN
+	 ryJJYiwJoEVXn2rQNuo7xq3xGzIfiqcjeAZaK3QgxMwllGRTN0thC9zy1cnXev907ikeC
+	 qaF2iJUZ5qtJKOaO+z2jnDdnuHhpGLYKUqpmwMHUibF92bmTeI+bqKC28tDrlKEw5051A
+	 adPPveaCTiyfw3/u9nAojxPt8DOB07lJixL69QR01F3Uwl47k7TUjwOaxoUbTeXX/Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omVGvvXt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E6A606A31A;
-	Mon, 21 Dec 2026 04:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A662606A31A;
+	Mon, 21 Dec 2026 04:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omVGvvXt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797828309;
-	b=w1OG56NHzbrfyPuqgoNJXl5BKwzPa0cESSvSFWYs0VfoLBYSSLGeXbF5BqSWv5ZWTMeJ
-	 zH8qR1dVuqwjX34nx4Yj2ppHZwq1eqFH7J0oBkYIDEdnFFohT8Td4aSC1j79InJWGgkkU
-	 IohhKBclWpYmZpyT7YwxKc82P5Bf6V2qJu5MObCxIi7a6sj7PZ6A7IIXMLVEwW6HP2yuq
-	 v4GJeFq8SHHtSozBaSJeeXErY2udPO8Q/YPe3RQ9SqrBEMfnYwafxhlWAVHUZOQpc2BhW
-	 I8F5IdIoq5r/KUW+VecgDmNGVaFfaY74yiIy48mxeTnJQXwpZXcn05hxyeUkwVO0oGQ==
+	t=1797828352;
+	b=JXlFObjIxMVxT5gf8DCWSGd3c4cstY17Yhv4DFem8oihVopPz+SGNDhxpvQ4EouqTGFp
+	 SFiR5y4LWSr8cFqIu+3PVTXD46cKZMyE2ef3gIQuDJHfcm3I9OK/pAH14VDjpLPOY/7sM
+	 esPV9ynMvCaaF88l1NDbXOCa/SAr3If8aHD7FMT49LintOChuafYSByqHPuXviy5oD/dD
+	 pnZAmKmp0yc3vJK0UyJOR7VxDNBB8UWqkIbdJQUJXaLB6/wSPfTDmN1IEKnxQA2kTW3kz
+	 YX6/yBk5zbsy+lPEQEcB1bR+j84aoL/OYUZwJ37/ZCmtC2rbRNZJ26tzBRSiVjJzikw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797828309;
+	c=relaxed/relaxed; t=1797828352;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
-	b=YvNblSKIqHoTseXq+ZfofGBmWRZrmf16hsze3gurGz6SsumBOGZI5vZVt7FTXdy9f0z7
-	 67Qv9y/biK7XpkR0MuMXEiKCzku7XaCD4SoaZJ7jvbde3SCEwLPXNL7dMX7gbiioI95OI
-	 MFWR+0B4DUHNZu9w+bQqb+2LpgkjYsQ9ninJIn/gbc4EF+mAZLtul2oglMm9SaFaDcW7d
-	 e56W2DmI3cUIdEmpHXWKJ7nUXjA+B/H10+PEcLkROKz/00KqZ9/4vMl0cgRFIB/dcOkxw
-	 SXr0+5ph4gfrJQqMRpvdLOHI3YVoBb1Ugiis/7NZU6FbcMAIx4DTBpb3+OuH2HPRaSA==
+	bh=zvQHCrYtLCtiR1iWwsU3OuapzN6U3jgvvwWCkZQeRYA=;
+	b=eR++OSl2k4Z1IkiYeHqqkFe8lKevhL4q0sC0M5V5r1oKF1uphzfgbUHnV14irYjTFzNp
+	 DLUXMoelGlW6fD4MBqNlje35Do8Td/UaDqGZeRWq0tHOAaHbIp1Sq0d7K2GKiAmYTqHIs
+	 e10QI7MxjobL/3vPhE+AbV3cawYGEMRu9hVyW74mToya/YwyATwm0f1NY0QRaNLB/dQbc
+	 NnDpN/LOFiRDyukmJKjC3cmucl8WkoLvQSC75in9frqgFzAPyeoA6N2wAfnsdQ6mDJwYz
+	 F86c4lAV4K1vTXowUi2Ky/A3tzKMuvv9XZ+IK/T4LlByfWBg2SKYlY3gNhkfXXoRXqQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 912E41F000D9;
-	Mon, 21 Dec 2026 04:45:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 662EE1F000D9;
+	Mon, 21 Dec 2026 04:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797828309;
-	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	s=k20260515; t=1797828352;
+	bh=zvQHCrYtLCtiR1iWwsU3OuapzN6U3jgvvwWCkZQeRYA=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CvJknLbpa/a/K8Ym9ddwi1ZEZ9VUwCh8ExHtxFfhPJd6xCobHO89mrpAvm5Ys+QE7
-	 NJ61biccjWmVSpRwlWdrJdeRy6LCOZGVUnkiLOAssUwcIRKGWrpVfE795133gutowN
-	 dP9S5E90kFe56zmaxMhPQWnuEnR0XQiRIURkSq9qX+bzI+5Y6NSgcUhgnUORbLFfKC
-	 /YwGi4W2oE5mol2pGNJTdn17ABnJJ2ORhrTcnYzeqRMFYADQc5BJ88q8lu8mDzQwS1
-	 WM8j6xHaqZcVLiZv5glNta/cjc8p2Eol9Ku5Dx6pQADYjDVAk6rw65hdiflNFGMtXe
-	 dkaeosYWbg6Jg==
+	b=omVGvvXt5UT7vm8vJyzzHCPBRgoZGeVe8bNLGdfca8KRKb9GJn0TW74lMckm4gnxr
+	 PIRpqQ6pu2SXVPBvgBQYkLG90a9xF2xSj/6Xb3HVCCTvmCDOsu14hcjU1RR07fSURM
+	 93USlnHQbZ8yeD8XJVBnUM04zImVF651zpBiAaU77sQtrA3ecqZHqqQIns66zn44MM
+	 HzGjimJF0B1f6+/lT5C2OpP79l3OjR0zZ0d3iLPdYA31/+hhQ0TC3eNDRMlOrexZR5
+	 kY+GhiipRXTgTp7/UTsiCersgSuulOhJYv7ATq19moKkcVSw7DN2RJ4/UigLugEgOX
+	 DZpCvsz6wo9KA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E19D555F1B;
-	Mon, 21 Dec 2026 04:45:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E2B2655EF0;
+	Mon, 21 Dec 2026 04:45:50 +0000 (UTC)
 From: Zhuangzhuang Wang via B4 Relay <devnull+2509741240.qq.com@kernel.org>
-Date: Mon, 21 Dec 2026 04:45:07 +0000
-Subject: [PATCH] locks: skip the blocked list walk when no conflict is
- possible
+Date: Mon, 21 Dec 2026 04:45:50 +0000
+Subject: [PATCH] tty: pty: Handle flip buffer allocation failures
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,21 +83,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-lockq-v1-1-71cb19b31e84@qq.com>
-X-B4-Tracking: v=1; b=H4sIANKuKGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMD3Zz85OxCXQvDJENjs7TUtMTUZCWg2oKi1LTMCrA50bEQfnFpUlZ
- qcglIs1JtLQBW0uE+aQAAAA==
-X-Change-ID: 20261220-lockq-81b136fefaec
-To: viro@zeniv.linux.org.uk, cel@kernel.org, jlayton@kernel.org, 
- alex.aring@gmail.com, brauner@kernel.org, jack@suse.cz
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- NeilBrown <neil@brown.name>, Zhuangzhuang Wang <2509741240@qq.com>
+Message-Id: <20261221-ptyfix-v1-1-ee768ff319d1@qq.com>
+X-B4-Tracking: v=1; b=H4sIAP2uKGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3YKSyrTMCl1zSxOLFEsTo7RUUwsloOKColSgMNig6FgIv7g0KSs
+ 1uQSkW6m2FgBpyz0zagAAAA==
+X-Change-ID: 20261220-ptyfix-7948d942fe58
+To: jirislaby@kernel.org, gregkh@linuxfoundation.org
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Zhuangzhuang Wang <2509741240@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797828307; l=8996;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797828350; l=7809;
  i=2509741240@qq.com; s=20261220; h=from:subject:message-id;
- bh=G7l/MTpMsFHqR6k9Xm1dTUAvhd7Q0+s7BQeQ7UDcmjY=;
- b=yCgI/SMz7bMiQyuMSCgqPNGoBlNXv4T7x2wZod90vlqe0Y7QUlaR/bAO2/ScuJ3ImIRcHc1ap
- xOx6FrtEr5SD4c2k9r+vZ4/T39I/2nzCDIEgAmUes3vzocRBiLvV9Ls
+ bh=omjWeTqgUPzjVXpgp5HAmi/BHtRka5gY7v0Mfp5Mol8=;
+ b=WQQ2svc7i/fafaTje9Tn5EXzBrB3dsETsU6PPV1bnPRN/MgfVlnhGlk0rt3tbwsG2CPQEKSKP
+ D2vjqDKx5QIBpU4g0mKTRqEUYaVvkNU5LOmkD2w6VFdsiwL+kHCud67
 X-Developer-Key: i=2509741240@qq.com; a=ed25519;
  pk=TOp+GjtaDk2Y9UhlGweNV+/YgF4nwjd0NJyI74uYls0=
 X-Endpoint-Received: by B4 Relay for 2509741240@qq.com/20261220 with
@@ -109,237 +107,195 @@ Content-Transfer-Encoding: 7bit
 
 From: Zhuangzhuang Wang <2509741240@qq.com>
 
-__locks_insert_block() walks the blocked list of a lock to find the first
-request on it that conflicts with the new waiter, and queues the new
-waiter behind that request. Requests that do not conflict with each
-other all end up on the same list, so the walk gets longer with every
-one of them: when N such requests wait for the same lock, the i-th of
-them walks i-1 entries, N^2/2 conflict checks in total, all under the
-global blocked_lock_lock.
+pty_write() queues the data for the other side with
+tty_insert_flip_string_and_push_buffer() and returns the number of bytes
+that were queued.  When tty_buffer_alloc() fails, the data cannot be
+queued and 0 is returned, the same value as for a flip buffer that is
+full.  The callers cannot tell the two apart.
 
-This is what happens when the threads of one process wait for a POSIX
-lock held by another process, since locks of the same owner do not
-conflict, and when readers wait for a writer to give up its lock, no
-matter who owns the read requests.
+Without OPOST, n_tty_write() calls the driver directly and leaves the
+loop as soon as the driver returns 0.  A full flip buffer is drained
+later by flush_to_ldisc(), and the writer is woken up once the line
+discipline has consumed the data.  After a failed allocation there is
+nothing to drain: the work item finds no data and nobody wakes the
+writer on tty->write_wait, and the allocation is not retried.  write()
+does not return until the process gets a signal or the tty is hung up,
+and it keeps tty->atomic_write_lock all the time, so a second writer on
+the same tty is blocked as well.  Every write() to a pty master takes
+this path: the termios of the master is fixed with OPOST cleared (a
+tcsetattr() on the master changes the slave).
 
-Keep a summary of each blocked list in the lock that owns it, in two
-bits of a new ->flc_blocked_flags field: whether a write lock was
-requested and whether requests of different owners were queued. Both
-are only ever set and are cleared when the list becomes empty, so they
-are cheap to maintain and can only be stale in a way that causes a walk
-that was not needed. A new waiter that asks for a read lock while no
-write lock was requested, or that owns every request on the list,
-cannot conflict with anything on it and is appended without a walk.
+With OPOST, process_output_block() passes the return value of the driver
+on to n_tty_write(), which then tries the character it could not write
+through process_output().  do_output_char() ignores what tty->ops->write()
+and tty_put_char() return and reports the character as written.  All
+characters are dropped silently, and write() returns the full count
+although nothing was delivered.  This is the path of a write() to the
+slave of a pty in the default termios, for example a shell running in
+the pty.
 
-A waiter that may conflict is queued exactly as before, so the
-resulting queue is the same in every case. Chains of conflicting
-requests, where each list holds a single entry, gain nothing from this.
+Return -ENOMEM from pty_write() when nothing was queued although the
+flip buffer of the other side has room left, so that a full buffer (0,
+wait) and a failed allocation (error) can be told apart.  n_tty_write()
+already passes errors from the block output path to the caller; let the
+single character path pass errors other than "no room" (-1, -EAGAIN) on
+as well.  write() then fails with ENOMEM instead of hanging or losing
+data.
 
-Measured in a QEMU TCG guest, so only the comparison within a column
-is meaningful. N threads of one process block in F_SETLKW on a range
-locked by another process; the table gives the time from the first
-pthread_create() until all of them sleep on the lock (two runs, median
-of 3 repetitions each, averaged):
-
-			before		after		pipe instead of the lock
-	N =  6400		 1.44 s		 1.27 s		 1.22 s
-	N = 12800		 4.41 s		 2.65 s		 2.74 s
-	N = 25600		15.7 s		 5.18 s		 4.79 s
-
-system time:
-
-	N =  6400		 3.17 s		 2.23 s		 2.18 s
-	N = 12800		 9.04 s		 4.92 s		 4.77 s
-	N = 25600		30.5 s		 9.72 s		 8.44 s
-
-The last column is the same program with the threads blocking in
-read() on a pipe instead of on the lock: with the patch, queueing on
-the lock costs about as much as blocking on a pipe.
-
-Tested with a program that queues POSIX, OFD and flock requests from
-threads and processes behind a held lock, checking the order of the
-grants, that no two conflicting locks are ever held, and that nothing
-is left waiting. The queue built for a fixed insertion order is
-identical before and after the patch.
+Verified on v7.4-rc7 (741be8d29b7e) with failslab, restricted by its
+stacktrace filter to __tty_buffer_request_room() so that every flip
+buffer allocation fails (tty_buffer_alloc() is inlined there).  A print
+in tty_buffer_alloc() confirmed that this is the allocation that fails.
+With the allocation failing every time, write() to the master does not
+return and neither does write() to a slave in raw mode, while the other
+end receives nothing; write() to the slave in the default termios
+returns the number of bytes given, and the master receives nothing.
+With this patch all of these write() calls fail with ENOMEM.
 
 Signed-off-by: Zhuangzhuang Wang <2509741240@qq.com>
 ---
- fs/locks.c               | 99 ++++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/filelock.h |  9 +++++
- 2 files changed, 108 insertions(+)
+How to reproduce (kernel with CONFIG_FAILSLAB=y and
+CONFIG_FAULT_INJECTION_STACKTRACE_FILTER=y, as root):
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..f5b634c6d 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -465,6 +465,9 @@ static void locks_move_blocks(struct file_lock *new, struct file_lock *fl)
- 	list_for_each_entry(f, &new->c.flc_blocked_requests,
- 			    c.flc_blocked_member)
- 		f->c.flc_blocker = &new->c;
-+	/* The summary of the list moves along with it. */
-+	new->c.flc_blocked_flags = fl->c.flc_blocked_flags;
-+	fl->c.flc_blocked_flags = 0;
- 	spin_unlock(&blocked_lock_lock);
- }
- 
-@@ -752,8 +755,12 @@ static void locks_delete_global_blocked(struct file_lock_core *waiter)
-  */
- static void __locks_unlink_block(struct file_lock_core *waiter)
+  D=/sys/kernel/debug/failslab
+  awk '$3 == "__tty_buffer_request_room" { s = $1; next }
+       s && $1 > s { printf "0x%s\n0x%s\n", s, $1; exit }' /proc/kallsyms > /tmp/ttyrange
+  echo 0 > $D/task-filter; echo N > $D/ignore-gfp-wait; echo 24 > $D/stacktrace-depth
+  echo 1 > $D/interval; echo -1 > $D/times
+  head -1 /tmp/ttyrange > $D/require-start; tail -1 /tmp/ttyrange > $D/require-end
+  echo 100 > $D/probability
+
+Then open /dev/ptmx, unlock it and open the slave: write() to the
+master, or to the slave after cfmakeraw(), does not return; write() to
+the slave in the default termios returns, but nothing arrives on the
+master.  echo 0 > $D/probability ends the injection.
+
+The stacktrace filter is needed because tty_buffer_alloc() is inlined
+into __tty_buffer_request_room() and allocates with __GFP_NOWARN: there
+is no symbol of its own to aim failslab at, and failslab does not print
+anything when it hits.  Restricting the injection to this call site also
+matters: file_tty_write() allocates a copy of the buffer for every
+write(), and when that allocation fails, write() returns ENOMEM before
+the pty driver is called.
+---
+ drivers/tty/n_tty.c | 29 +++++++++++++++++++++--------
+ drivers/tty/pty.c   | 12 +++++++++++-
+ 2 files changed, 32 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+index e6a0f5b40..350c6cab4 100644
+--- a/drivers/tty/n_tty.c
++++ b/drivers/tty/n_tty.c
+@@ -402,7 +402,7 @@ static inline int is_continuation(u8 c, const struct tty_struct *tty)
+ static int do_output_char(u8 c, struct tty_struct *tty, int space)
  {
-+	struct file_lock_core *blocker = waiter->flc_blocker;
-+
- 	locks_delete_global_blocked(waiter);
- 	list_del_init(&waiter->flc_blocked_member);
-+	if (blocker && list_empty(&blocker->flc_blocked_requests))
-+		blocker->flc_blocked_flags = 0;
- }
+ 	struct n_tty_data *ldata = tty->disc_data;
+-	int	spaces;
++	int	spaces, res;
  
- static void __locks_wake_up_blocks(struct file_lock_core *blocker)
-@@ -838,6 +845,87 @@ int locks_delete_block(struct file_lock *waiter)
- }
- EXPORT_SYMBOL(locks_delete_block);
- 
-+/*
-+ * ->flc_blocked_flags summarises the requests on ->flc_blocked_requests while
-+ * that list is not empty:
-+ *
-+ *   FLC_BLOCKED_WRITER  a request for a write lock was queued
-+ *   FLC_BLOCKED_MIXED   requests with more than one owner were queued
-+ *
-+ * The flags are only ever set, and are cleared when the list becomes empty, so
-+ * they may describe requests that are gone again. They are protected by
-+ * blocked_lock_lock.
-+ */
-+
-+/*
-+ * Whether a conflict between @flc1 and @flc2 is ruled out because they have the
-+ * same owner: POSIX and OFD locks with the same ->flc_owner never conflict,
-+ * and so flock locks on the same file. This does not apply to leases.
-+ */
-+static bool locks_same_owner(struct file_lock_core *flc1,
-+			     struct file_lock_core *flc2)
-+{
-+	if (flc1->flc_flags & FL_FLOCK)
-+		return flc1->flc_file == flc2->flc_file;
-+	if (flc1->flc_flags & (FL_POSIX | FL_OFDLCK))
-+		return flc1->flc_owner == flc2->flc_owner;
-+	return false;
-+}
-+
-+/*
-+ * Whether @waiter may conflict with a request on the non-empty
-+ * ->flc_blocked_requests list of @blocker. False is exact, true only means
-+ * that the list has to be walked.
-+ *
-+ * Must be called with blocked_lock_lock held.
-+ */
-+static bool locks_may_be_blocked(struct file_lock_core *blocker,
-+				 struct file_lock_core *waiter)
-+{
-+	struct file_lock_core *flc;
-+	unsigned char flags = blocker->flc_blocked_flags;
-+
-+	lockdep_assert_held(&blocked_lock_lock);
-+
-+	/* Two read locks never conflict. */
-+	if (waiter->flc_type != F_WRLCK && !(flags & FLC_BLOCKED_WRITER))
-+		return false;
-+
-+	if (flags & FLC_BLOCKED_MIXED)
-+		return true;
-+
-+	/* Every request on the list has the owner of the first one. */
-+	flc = list_first_entry(&blocker->flc_blocked_requests,
-+			       struct file_lock_core, flc_blocked_member);
-+	return !locks_same_owner(flc, waiter);
-+}
-+
-+/*
-+ * Record @waiter, which was just added to the ->flc_blocked_requests list of
-+ * @blocker, in the summary of that list.
-+ *
-+ * Must be called with blocked_lock_lock held.
-+ */
-+static void locks_note_blocked(struct file_lock_core *blocker,
-+			       struct file_lock_core *waiter)
-+{
-+	struct file_lock_core *flc;
-+
-+	lockdep_assert_held(&blocked_lock_lock);
-+
-+	if (waiter->flc_type == F_WRLCK)
-+		blocker->flc_blocked_flags |= FLC_BLOCKED_WRITER;
-+
-+	if (blocker->flc_blocked_flags & FLC_BLOCKED_MIXED)
-+		return;
-+
-+	/* @waiter is the only request on the list: start the summary anew. */
-+	flc = list_first_entry(&blocker->flc_blocked_requests,
-+			       struct file_lock_core, flc_blocked_member);
-+	if (flc != waiter && !locks_same_owner(flc, waiter))
-+		blocker->flc_blocked_flags |= FLC_BLOCKED_MIXED;
-+}
-+
- /* Insert waiter into blocker's block list.
-  * We use a circular list so that processes can be easily woken up in
-  * the order they blocked. The documentation doesn't require this but
-@@ -862,14 +950,25 @@ static void __locks_insert_block(struct file_lock_core *blocker,
- 
- 	BUG_ON(!list_empty(&waiter->flc_blocked_member));
- new_blocker:
-+	/*
-+	 * Requests that don't conflict with each other all end up on the same
-+	 * list, so walking it for each of them is quadratic once many of them
-+	 * queue up behind the same lock. Walk it only when the new waiter may
-+	 * conflict with something on it.
-+	 */
-+	if (list_empty(&blocker->flc_blocked_requests) ||
-+	    !locks_may_be_blocked(blocker, waiter))
-+		goto add;
- 	list_for_each_entry(flc, &blocker->flc_blocked_requests, flc_blocked_member)
- 		if (conflict(flc, waiter)) {
- 			blocker =  flc;
- 			goto new_blocker;
+ 	if (!space)
+ 		return -1;
+@@ -415,7 +415,9 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
+ 			if (space < 2)
+ 				return -1;
+ 			ldata->canon_column = ldata->column = 0;
+-			tty->ops->write(tty, "\r\n", 2);
++			res = tty->ops->write(tty, "\r\n", 2);
++			if (res < 0)
++				return res;
+ 			return 2;
  		}
-+add:
- 	waiter->flc_blocker = blocker;
- 	list_add_tail(&waiter->flc_blocked_member,
- 		      &blocker->flc_blocked_requests);
-+	locks_note_blocked(blocker, waiter);
+ 		ldata->canon_column = ldata->column;
+@@ -456,7 +458,9 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
+ 		break;
+ 	}
  
- 	if ((blocker->flc_flags & (FL_POSIX|FL_OFDLCK)) == FL_POSIX)
- 		locks_insert_global_blocked(waiter);
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index e909db319..ffac9846d 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -23,6 +23,14 @@
+-	tty_put_char(tty, c);
++	res = tty_put_char(tty, c);
++	if (res < 0)
++		return res;
+ 	return 1;
+ }
  
- #define FL_CLOSE_POSIX (FL_POSIX | FL_CLOSE)
+@@ -468,7 +472,7 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
+  * Output one character with OPOST processing.
+  *
+  * Returns: -1 when the output device is full and the character must be
+- * retried.
++ * retried, other negative values are errors from the driver.
+  *
+  * Locking: %output_lock to protect column state and space left (also, this is
+  *called from n_tty_write() under the tty layer write lock).
+@@ -476,13 +480,15 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
+ static int process_output(u8 c, struct tty_struct *tty)
+ {
+ 	struct n_tty_data *ldata = tty->disc_data;
++	int res;
  
-+/*
-+ * Flags for file_lock_core::flc_blocked_flags, a summary of the requests on
-+ * ->flc_blocked_requests that lets locks.c skip walking that list when a new
-+ * waiter cannot conflict with any of them.
-+ */
-+#define FLC_BLOCKED_WRITER	BIT(0)	/* a write lock was requested */
-+#define FLC_BLOCKED_MIXED	BIT(1)	/* requests of several owners */
+ 	guard(mutex)(&ldata->output_lock);
+ 
+-	if (do_output_char(c, tty, tty_write_room(tty)) < 0)
++	res = do_output_char(c, tty, tty_write_room(tty));
++	if (res == -1)
+ 		return -1;
+ 
+-	return 0;
++	return min(res, 0);
+ }
+ 
+ /**
+@@ -2338,6 +2344,7 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
+ 	const u8 *b = buf;
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	ssize_t num, retval = 0;
++	int res;
+ 
+ 	/* Job control check -- must be done at start (POSIX.1 7.1.1.4). */
+ 	if (L_TOSTOP(tty) && file->f_op->write_iter != redirected_tty_write) {
+@@ -2374,8 +2381,14 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
+ 				nr -= num;
+ 				if (nr == 0)
+ 					break;
+-				if (process_output(*b, tty) < 0)
+-					break;
++				res = process_output(*b, tty);
++				if (res < 0) {
++					/* no room: wait and retry the character */
++					if (res == -1 || res == -EAGAIN)
++						break;
++					retval = res;
++					goto break_out;
++				}
+ 				b++; nr--;
+ 			}
+ 			if (tty->ops->flush_chars)
+diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
+index 9a37008c4..5981596a2 100644
+--- a/drivers/tty/pty.c
++++ b/drivers/tty/pty.c
+@@ -113,7 +113,17 @@ static ssize_t pty_write(struct tty_struct *tty, const u8 *buf, size_t c)
+ 	if (tty->flow.stopped || !c)
+ 		return 0;
+ 
+-	return tty_insert_flip_string_and_push_buffer(to->port, buf, c);
++	c = tty_insert_flip_string_and_push_buffer(to->port, buf, c);
++	/*
++	 * Nothing was queued even though the flip buffer has room left: the
++	 * allocation of a new buffer failed.  A full buffer is drained later
++	 * and that wakes the writer, but nothing retries a failed allocation,
++	 * so report it instead of leaving the writer blocked forever.
++	 */
++	if (!c && tty_buffer_space_avail(to->port))
++		return -ENOMEM;
 +
- /*
-  * Special return value from posix_lock_file() and vfs_lock_file() for
-  * asynchronous locking.
-@@ -117,6 +125,7 @@ struct file_lock_core {
- 	fl_owner_t flc_owner;
- 	unsigned int flc_flags;
- 	unsigned char flc_type;
-+	unsigned char flc_blocked_flags;	/* FLC_BLOCKED_* */
- 	pid_t flc_pid;
- 	int flc_link_cpu;		/* what cpu's list is this on? */
- 	wait_queue_head_t flc_wait;
++	return c;
+ }
+ 
+ /**
 
 ---
 base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261220-lockq-81b136fefaec
+change-id: 20261220-ptyfix-7948d942fe58
 
 Best regards,
 --  
