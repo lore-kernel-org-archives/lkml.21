@@ -1,67 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797891400;
-	b=badi0ftDOlk7QD5lRApdb6l/rAhuDJrGkMqIk+QLSYhwowBBXBLoC91AM6DYBfC9Qm3i
-	 /gKtpA2M3Fqzf1pztnyapXpCorniozyjkApiVhXH9M5CUXJyEJUW7gsF8pppPEBn/MQ4L
-	 6xB0RkR0+Ug+fIauFlUW7RkKcgmDoSuid4x2Ox4/eJ32SIUK97jcG52bdpQ3wJ1q46Bst
-	 32Pg/uXXXcI+UmeuX2rnc/GplvddLpI24rObwhZDAgn2Tsd5F9NTPCBA5Jr79FeIKT4w1
-	 SHt31CXxjw5Lwfhh+NZrBEgTmRiqU7F992tdctFpOYriGZXiE90SWhvjgohIcNts0ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891400;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=;
-	b=Lot/CsOIBs2jBZHWCEU+HwMvRPh/E8VP8OvmZUMopQfTOUxK3fkUzUXTlUS6axts6mlE
-	 GeoIoUSUf4D1UEU5HZUx72pCAia5QhQqrskzd3zVnYoYKEk45tUvdctqjLqPmZ+vQePJX
-	 3c+7h1Wrf9UWsU/pCsUaiAIn7E6mLZ7+0dzYVBu2gF9BzqVG7CesQRYcBY+ovYHiaJeVl
-	 bYhtvPdCU5AM27ga4Ree9JsOTl6EZe0zcqfrK3EijTNGuFGs5HMWKZOHfEWpvaBNJrCYX
-	 4AkqbmHvdUaC1AL4sF/mppUSnPgFGQq28MGhzxmb3uWCN/W6CriDlkAw+d/0osuejug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJmHLpQA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
-Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.96.110
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797891405;
+	b=g2wWtiTCWUzX69K2zEF/cemgiAesRhRojl9LISmHWJ6WQovENXPbERlU/+e23zclx2S+
+	 VmiZcTJP6gFapsLpXYsXlcMa3uBlSVRyuUcB7tgmtSE1NmaIx1SmebLbA4tP2eEkW3auN
+	 vupDyi8a7/kc2krBGDOtlJ0CX4fgIDs3n9qJtBMx12zDtJFkOgxtoN1k3uLtxWXfcmhz3
+	 5XbbO0YBcjeMA5TlBOT9tWQ+/kAeHAogSzTaWAJqCHA/Cy0twCPWj2+ag+i/DzmN65JLs
+	 3U2LkOpfA2vBdQBf/YVIbMfmHnMvxyzpg1zk5Jkca2paeCHUoAvTuEk+LE+iO/aCyew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891405;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
+	b=yRi1yc8L51P4G3rIcBy8JvX5xsXqDwH5q8AIBr7vUBpHFjsvDP4zcXhfTUZEBsuVcOYl
+	 TqB0n0ZtN2h8sVtfB76L7Mrsh9sTFY2sbcouy0qLKfCBRkCqAujBCBKKNJ30RnPdLgpTZ
+	 eyTixmJkl8UHvckNsGk1VcDg/sqU3A6ohJ2tF6/0IuzI94lxOQl0UfbqTUSSrbP2QbVb8
+	 Ya8j93xEPtDNFXSYTehdznkMoJAB3OV7xAFbPe7gCj7DX3didqLIcsCFub0im64LxfeW1
+	 pexZCufEgXhwdsd37pmPtE4D17PPmTofZCMtLYGBiIEuARlwxqhCPAT8ZdX1+SnTB0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	dkim=pass header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b;
+	arc=none smtp.remote-ip=178.32.96.110
+Received: from 11.545.mail-out.ovh.net (11.545.mail-out.ovh.net [178.32.96.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4115A606A31A;
-	Mon, 21 Dec 2026 22:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4115A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C3A606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C3A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJmHLpQA
-ARC-Seal: i=1; a=rsa-sha256; t=1797891365; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=dkkl+flvMSXlj56jHLOYzhjuU0qPgDWq+jyw8mBphQl+NWydMxlVZSh7KNLs8BAHjjPsqiLRyOg3mptWTG/uAHh+nF9qfafC+RlIxDcPQuukuJOLI6yjgJidB6mVKLbSxtyLQXf9Y/Yv2xLjmV6uTUqVd7llT17PUn41HsWXbHA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797891365; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=; 
-	b=f66ucnzeSbDvzXYRfgXKF19Lc5sD/EAcUMrlfLChXtZQPliS14RnoLw0QiOX8iMcPazDzXqsS5kjziBxUteELDrvDrBjiBPK0rDp3mJ2v6Abcj39vZgBaIhhtu6BQNhaCUGodUu/OhOfqD+hYwSIVBLSNZKEHXRyxxQ7Bf2ljoU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=OJmHLpQAvXA+RI3MNFldv4wgMDJzLzvWPszENBuf9Ec2PefpO4x4ehHOJ+PlAJUs5FTRMgNNQD1POLRCgnRoohPX9NRuVf27y131e7GvrSOAoRi4s2VnT594rOJ08WincM86sxub20WA1xPFqQa1lg9tkZTCOHzvibsjQK0G49o=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797891363793116.51133485956109;
-	Mon, 21 Dec 2026 14:16:03 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH v2 0/9] hwmon: (it87) Add IT8696E support, MMIO, and fan control fixes
-Date: Mon, 21 Dec 2026 14:15:33 -0800
-Message-ID: <20261221221542.12374-1-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b
+Received: from ex.mail.ovh.net (unknown [10.108.54.185])
+	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jtXfW5qK7z9s3q;
+	Mon, 21 Dec 2026 22:16:35 +0000 (UTC)
+Message-ID: <d12c13f2-03a1-4958-a7f1-60462b7db9b7@aliel.fr>
+Date: Mon, 21 Dec 2026 23:16:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,135 +49,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH RFT v3 11/11] clk: meson: g12a: enable rate setting for
+ vid_pll_div
+To: Lucas Tanure <tanure@linux.com>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet
+	<jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
+	<bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin
+ Blumenstingl <martin.blumenstingl@googlemail.com>, Jian Hu
+	<jian.hu@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>,
+	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr>
+ <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
+ <20261219092954.916158-1-tanure@linux.com>
+Content-Language: en-US
+In-Reply-To: <20261219092954.916158-1-tanure@linux.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CAS5.indiv.local (172.16.1.5) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797891395; h=from:to:subject:date;
+ bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
+ b=is+Tcr7bG3ilJ63+BUE9lGe2eSUqIyTiGyrw8RHi8UX4cMBKalBBaDm6aZ9aZ9L/Uzq7Y5bVmLm4rP6a8DaB32xM256TrmcGxXYIs7imPmOWBwkkmc8vHVlFH+fwvIAUKl2v9rSD3oKkHJNJVD6dXbdtcYNaU+bnpm51ezy3ePPo9F8e/LB2oFfgYCi4YtsG9SKjSZMO9k3IGs+37Ty2Ono0RxGDF98DH12B08mU8ISXV8bz1K7qMEzLATIYDjFnwMxZffK50KMpk2uAYR4t9RmamTylrpx0E7/0ROsMtQij1YhQ3MSmvWztunWUUq4LDvieCnQbzV9N1wxeHfGlEQ==
+x-ovh-tracer-id: 11908643317420592444
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGRz0PNYoNm3cguc+ShDKDrxY2YGe6RMfku8LxGxvy0Sq+j8SjoIBPTy3/NnE+Ccl2A8S2q8Gjcd1i/CYaiHXAgUPj6KlkTz7WpAnP7/BkTiFmjYF3f3wPBZxJUqOTwS0gi1Szmap/E6Tb/76NN7WkMQHwBhhl2gkjUHPE6I2C/gsOte6E3A4f7ppjNW/imesXyinRS9I9u3IXQacX3kyl7kQOx6RZCQMhUDudp5lvYHhG0sYj2548ikkorn42R5l/dZ7LEwaEsDwex+xQhGViyQ2tMZCB/jvLDqtey9DL//SO+S45Z3YOI6gSa98SE0s+fc2YUeePJYhlj64TYuEShmcAKlZ/qyxzD5EVhsdooh1iemjYIlstiK6WlKnbyMXwUTvQ8orJXx3VkNKWneWcn26vxRq1rOaBiCIxaGuGvS6LjW1FYrveB+TmYtPC92VXBoTg0LqJTXLtsfvQgBQkhVgMREQUqUJn4tZzQLeR9KOCbXnspbWuQdURZ1yGeGDMTrFPbQ7oylDqUGeSmtxwMnHSUDHxcTNLDBBZMhiV7w9Hs+aR0OrnN9M4yNT2B1JAmoyQ6UH12tCvfh+jWbt6qt+yhCfAJWiAeqXEnR/NSOmdcPVOCbwUlXA9BI0s1dARcBAy5vOPtaYYiYxBuwaPJW/27SIP3FrmKle1UiHgTNQ
 
-This series adds support for the ITE IT8696E Super I/O chip, which is used
-on recent Gigabyte boards, and fixes issues found during testing.
+On 12/19/26 10:29, Lucas Tanure wrote:
+> Hi Ronald,
+> 
+> On 17/12/26 19:24, Ronald Claveau wrote:
+>> Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
+>> disabled and its "hdmi_pll" parent is enabled.
+> 
+> I tested v3 on a Khadas VIM3 (G12B, A311D), on a4b9f7723cd9 with
+> Jian's meson_refactor_n v4. DRM_MESON is built in, and the monitor runs
+> 1920x1080@60 (pixel clock 154.19 MHz).
+> 
+> With this patch the screen goes black at boot. It is the High item
+> from sashiko: at "clk: Disabling unused clocks", CLK_OPS_PARENT_ENABLE
+> on vid_pll_div makes the core enable and then disable the hdmi_pll
+> chain. The enable does nothing, because the PLL already runs. The
+> disable drops the count to 0, and meson_clk_pll_disable() puts the PLL
+> in reset. CLK_IGNORE_UNUSED on hdmi_pll_dco does not stop this.
+> 
+> What I see:
+> - One second after the unused clocks are disabled:
+>   "[CRTC:44:meson_crtc] vblank wait timed out", then "flip_done timed
+>   out" every 10 s. User space comes up after about 9 minutes.
+> - clk-measure: encp, enci, hdmi_tx_pixel and vid_pll_div_out read 0 Hz.
+> - clk_summary: hdmi_pll_dco hardware enable is N.
+> 
+> With clk_ignore_unused, the picture stays. With only
+> CLK_OPS_PARENT_ENABLE removed from g12a_vid_pll_div, the picture also
+> stays, hdmi_pll_dco stays enabled, and encp measures 154.19 MHz.
+> 
+> I think it depends on the order. Here the DRM driver sets the mode
+> before the unused clocks are disabled. If meson-drm is a module, it
+> programs the PLL again after that, which may be why it works on your
+> VIM1. 06/11 adds the same flag to gxbb_vid_pll_div, so GXBB/GXL with
+> DRM_MESON=y may show the same. I have no GX board to check.
+> 
+> vid_pll_div has no gate, so the parent enable/disable during the
+> unused walk does nothing useful for it. If the flag is needed for the
+> set_rate sequence, maybe the parent can be enabled only there, until
+> the DRM driver holds a reference on the clock.
+> 
+> Also from sashiko: the commit message says gxbb_vid_pll_div, but this
+> patch changes g12a_vid_pll_div.
+> 
+> About the DRM part you dropped from v3: Neil suggested that my T7
+> display series should follow your work. Do you plan to post the
+> meson_vclk.c conversion as its own series? I would like to base on it,
+> and I can test it on the VIM3.
+> 
+> Thanks,
+> Lucas
 
-Patch 1 restores the start value of the fan curve when leaving manual mode,
-on chips with the newer automatic fan control. The manual duty cycle and
-the start value share a register, so the start value is overwritten in
-manual mode. Without this patch, a case fan on my machine retains its
-manually set speed when switching from manual to automatic mode.
+Thanks for your feedback Lucas, very interesting.
+I will send a new version of both series tomorrow.
 
-Patch 2 reads the temperature sensor types in the probe function, while
-SMBus accesses are disabled. On chips which need SMBus accesses disabled,
-the types are currently read with SMBus accesses enabled when the sysfs
-attributes are created. This is also in preparation for patch 6.
-
-Patch 3 adds support for the IT8696E through the I/O ports.
-
-Patch 4 fixes false alarms for in5 and in6 on the IT8696E. High limit
-register values of 0x80 and above, including the default, always trigger an
-alarm for these two inputs. The high limits are restricted to the range
-that works. It appears this issue only affects the IT8696E, so other chips
-are not changed. On the IT8696E, the low limits of these inputs have no
-effect, so in5_min and in6_min are not created.
-
-Patch 5 adds MMIO support for the IT8696E. On my machine, the ACPI tables
-claim the I/O ports of the chip, and the driver refuses to load unless
-ignore_resource_conflict=1 is set. With this patch, the driver uses MMIO in
-this case, provided that the BIOS has enabled it. This also applies with
-acpi_enforce_resources=lax or no. The I/O ports are still used if there is
-no conflict, or if ignore_resource_conflict=1 is set. Other chips are not
-affected, unless the user sets mmio=1, which skips the check for whether
-the chip supports MMIO.
-
-Patch 6 takes the ACPI global lock if the driver uses the I/O ports and
-ACPI claims them. This can happen with ignore_resource_conflict=1, or with
-acpi_enforce_resources=lax or no. This applies to all chips. It is only
-effective if the ACPI code takes the lock as well, so the I/O ports are
-still not used by default if there is a conflict.
-
-Patch 7 adds limits, alarms, beep settings, and offsets for temp4 to temp6
-on the IT8696E.
-
-Patch 8 enables the low limits of temp1 to temp4 on the IT8696E, which do
-not trigger alarms by default. It changes the default of these limits from
-127 C to -128 C, so there are no alarms initially, until the user sets and
-triggers the limits.
-
-Patch 9 restores the limits, temperature offsets, and beep settings after
-resume, since some systems reset the chip during suspend. This applies to
-all chips. Fan control settings are not restored.
-
-There is no public datasheet for this chip. However, the changes were
-tested on my machine.
-
-Test results on a Gigabyte Z890 AORUS ELITE WIFI7:
-- Manual fan control and the return to automatic mode work through MMIO and
-  through the I/O ports with the ACPI global lock.
-- The start value of the fan curve is restored when switching back to
-  automatic mode, and the fan returns to its normal speed.
-- in5 and in6 do not report false alarms anymore. Alarms now work properly.
-- The driver selects MMIO or the I/O ports as expected for the different
-  values of the mmio and ignore_resource_conflict parameters.
-- Sensor readings through the I/O ports and MMIO work properly.
-- Reading the chip through gigabyte-wmi while this driver reads or writes
-  it results in wrong values without the ACPI global lock, and none with
-  it. The update interval was reduced to 5 ms for these tests.
-- High limits of temp4 to temp6 work properly, and offsets change the
-  reading of the right input. Negative high limits do not work for temp5,
-  but do for the other temperature inputs.
-- The low limits of temp1 to temp4 work properly, even across suspend and
-  resume.
-- Fans and temperatures are correct after suspend and resume, both with the
-  I/O ports and with MMIO. The chip is reset during suspend on my machine.
-  All voltage, fan, and temperature limits, the offsets, and the beep
-  settings are restored.
-
-Changes in v2:
-- Patch 4: Do not create in5_min and in6_min on the IT8696E, and do not
-  write their registers. Store only the clamped value of a high limit.
-  Rename it to "hwmon: (it87) Fix in5 and in6 limits on IT8696E".
-- Patch 5: Check for the conflict with acpi_check_address_range(), which
-  does not log a warning, and which also reports the conflict with
-  acpi_enforce_resources=lax or no.
-- Patch 6: Take the ACPI global lock if the I/O ports are used because of
-  acpi_enforce_resources=lax or no. Do not take it on kernels built with
-  CONFIG_ACPI_REDUCED_HARDWARE_ONLY. Drop the stubs for CONFIG_ACPI=n, as
-  they are not needed.
-- Patch 8: Skip temperature sensors which are not present, and low limits
-  which are already enabled.
-- Patch 9: Do not restore the low limits of in5 and in6 on the IT8696E.
-
-These changes mainly address the review of v1 by Sashiko.
-
-v1: https://lore.kernel.org/all/20261221092829.1053733-1-brian@bmak.me/
-
-Based on the latest hwmon-next tree.
-
-Guenter, patches 5 and 7 are based on code you wrote for the out-of-tree
-driver. Patch 5 is based on your MMIO support (commits "Add MMIO support",
-"Fix mmio resource request", and "Print MMIO address into kernel log").
-Patch 7 is based on your limit support (commits "Add limit support for temp
-4-6", "Various improvements", and "Fix up temp offset register addresses").
-In patch 5, new behavior includes using MMIO by default on the IT8696E when
-encountering an ACPI resource conflict, and mmio=1 for other chips. In
-patch 7, new behavior includes the alarm bit of temp6 and the restriction
-to the IT8696E. The changes that patches 5 and 7 are based on are only
-acknowledged in the commit messages of both patches. Would you prefer to be
-credited differently, such as with authorship or a Co-developed-by tag?
-
-Brian Mak (9):
-  hwmon: (it87) Restore start pwm value when leaving manual mode
-  hwmon: (it87) Read temperature sensor types in probe
-  hwmon: (it87) Add support for IT8696E
-  hwmon: (it87) Fix in5 and in6 limits on IT8696E
-  hwmon: (it87) Add MMIO support for IT8696E
-  hwmon: (it87) Take ACPI global lock on resource conflicts
-  hwmon: (it87) Add limits and offsets for temp4 to temp6 on IT8696E
-  hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
-  hwmon: (it87) Restore limits and settings after resume
-
- Documentation/hwmon/it87.rst |  65 +++-
- drivers/hwmon/Kconfig        |   4 +-
- drivers/hwmon/it87.c         | 617 ++++++++++++++++++++++++++++++-----
- 3 files changed, 590 insertions(+), 96 deletions(-)
-
-
-base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
 -- 
-2.56.1
-
+Best regards,
+Ronald
