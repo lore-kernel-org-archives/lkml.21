@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873242;
-	b=HnEJ9nKvIbi91dP43YnIHvaUHcryZnGsf6+6tMnH9FTddpUj0ImrJA67qk1eeH3Wsvcq
-	 wh50NVNwQb9hvzeq8mTiELqg1WhJatTHx7sznJh4npQNqLspzQSzvAksjsu/Wr8GiZJ62
-	 KVsaCh3s0GBwyr/PyHI2HIrOepk97E4vBwJqOtK3OW4a87ejhnQKjOYw5y87YVH7rydqD
-	 egDw3xpKDyNjhPGyTKzkWZqxvnWbl4yANPyO8Xv+Ai9jAs8SpLV7b2uBZNCjyr6rEUO/W
-	 j8wsnKnYFwlmPg1t+0i+lyYkXEslugHzX1gtVYdiReq+f67xVgl/+OtoNw+6p0P4GxA==
+	t=1797873238;
+	b=CzEIWsFsl+buagSDXTZhlwwxBphZkF14aouMTp5Slzt1seH4mfivMdDoSVo+Kn3a7Fhs
+	 E2Hx982d/xbexCZW54LHgIlEyayB02MeEWaYQhPY0GPrfCs31OLQe5TD0v0faOJvLGVt/
+	 n8rfnwgAnTi5dtAMhOhBSBdDU8BgxInVpqW9KAqSxWehghl617aP+YxNqI5WytU42pOzR
+	 nVhXyPAY0Ew8x0FhLeW4vh65kxLhVBWgYDahgyVlAMqVCo7gXKjtx0EO3OpdjLT/EMfmp
+	 S24ZFC2X7RKqhgeS5ecITMeiLqOYTpHX4buwKpMxv5tgU4UloY7zU2hsolrHJQNMuFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
-	b=2lq/HQNAZAu0fy0XUdexrl48eI0+ljiZmw2n4FtTMEgaM7UgGeV8EQr2AipdG8qqkOTg
-	 gTJ5YnBeBgvuPy+bWiKI2/rFo0tiTA7w2DE95q3ZhQ4/xepFL2mOMJi4jYbvw5QNxcttx
-	 MG2u8Z7lg6ytzYGnXGinMmE27f2APybr0w1iW+WnX0UsreLFOl+yy+uuKBhzkogxQFmOq
-	 IFnZbezVeRoDESx2h/k0G5iWk6LeWDO/mKejcyB1Ti87/uiiCTcAFQwjE9FtJqc+tz6P3
-	 icPtLqtvpWA1mYG6iKWbi4mnpZUqAJaF/51nLqs1ZGPcJAqE/3CPOAeRx+BHmS2SzAw==
+	bh=PfnJWXnRUDVdyYMoDESLalTWKDTOvYOx7J77gXZJr3g=;
+	b=RFaGv+CIiwGWT8AH8Qiz/bI/A2FRzggTCI7AK+krTvsNc2EcV2P3WmTr8bPun3L9tj7y
+	 IADzv7qgEjHUmOr79Gh/17fGDrz12O0Q/eJQNmDyliIaz1BotlDmzIgULDUdOX0kP+aeH
+	 1zvM5yqHkIvgsMuslLBnxUSu9/GHi1gOH0zdOMtjefTFeCwR/kON+RE7nOJwOwaJWbNFK
+	 wmq6jDmZerW5LEsPI0xh4l4xM52ob7/xOz/hAC1DNFzfyBPFQ322fBAp3GAQa2PCKj7Yx
+	 +cLn+6FBXmNXaJwM3iL+DPAbFQG2TJAtus/9eHJSHecZZbaq9ebhAqH50fKtDcUGPyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tt41A/Ku";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41439606A680;
-	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF4C606A699;
+	Mon, 21 Dec 2026 17:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06D91F000D9;
-	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt41A/Ku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F011F000DA;
+	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873242;
-	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
+	s=k20260515; t=1797873238;
+	bh=PfnJWXnRUDVdyYMoDESLalTWKDTOvYOx7J77gXZJr3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I59Qccco23T5jlqgpUxIHSWnQFGA9SoOMAB9IlBQIeyI4GtXlAesbJftZOntFfBK/
-	 pXOAHwNa6xcBqXnkD85Go6VTUdT0pquImxoraF6zBt3vSUgsPpNyLcC7C2wqcCoZPt
-	 OEIBGVK6pVY4GFIMB9ZlWsffmzoieMCfaEIzgEYZ3wVZrjd6KjN6FaR0MTZA4ghW3i
-	 H2xxSczFAhS6hVxxBXo+BZU8f5hNarJvBHqdPFNDPtnFvOo4ZcZHLGR5b3IZrJOenv
-	 NIzI0zDdSXm0TL0Nqt5+RLpPKe5wQX02u8qN8W360L2IysTsgaoFqYyamSBF65JSrZ
-	 Lmu0LIG9iINew==
+	b=Tt41A/Kus7hvTEA01MpBwbklRb/r3jfrZ34JFPyN9W6Vr31Vh4vZzClf0gRt4mwaM
+	 tK4FoNxFyEau+NXcN3ZXagt5tKNG0+tVrfpnKJmPHqsGRle23GXtZurWoBAcwKHZP8
+	 9NENWKveLwP98VwY/Ama9aBXVaz3WDYZLee1qRcGNBOtk++1xCiZuKh6jsJvWQoU0i
+	 ZowmipEQBPY+lkuNLDeYrSuJ+/HmfZgVnWDVw5qMX4IwtZNHieCmqj/4YrxKUxjszO
+	 FuJTbBAIDAtA0s14qB5CdcLSH2x5ttXpM+XUTxmFZRBhiGzrmWO0bE8846o4rRb9UZ
+	 WB0pnFpC39KXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Tal Zussman <tz2294@columbia.edu>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	patches@opensource.cirrus.com,
-	alsa-devel@alsa-project.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8955: Move regulator acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:49:00 -0500
-Message-ID: <20261221171316.1184659-25-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] btrfs: use folios for reading super blocks from the block device
+Date: Mon, 21 Dec 2026 11:48:58 -0500
+Message-ID: <20261221171316.1184659-23-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,353 +72,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Tal Zussman <tz2294@columbia.edu>
 
-[ Upstream commit 07bcfafa4719046cca821917aa01e74ed7afef4b ]
+[ Upstream commit cf7ded644ed72747748b62dd7eda7e67c2d1b547 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind.  Getting
-the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
-in the component probe therefore leaks the regulator references on every
-card bind/unbind cycle.
+btrfs_read_disk_super() and the zoned super block log comparison go
+through read_cache_page_gfp() and page_address(), and
+btrfs_release_disk_super() recovers the page with virt_to_page(). Use
+mapping_read_folio_gfp(), folio_address(), and virt_to_folio() instead.
+This removes the last callers of read_cache_page_gfp() and put_page()
+in btrfs.
 
-Move the devm_regulator_bulk_get() to the i2c probe so the supplies are
-tied to the physical device lifetime.
+Compute the super block address with offset_in_folio() as
+write_dev_supers() does, rather than assuming it is at the start of
+the page.
 
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: Claude:claude-fable-5-1
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `07bcfafa4719` to the checked-out v7.3.6 tree.** Each
-successful WM8955 card rebind overwrites four regulator consumer handles
-while the I²C driver still owns their cleanup records. The old handles
-can no longer be released through those records. Acquiring the supplies
-once in I²C probe fixes that mismatch. The patch applies cleanly,
-compiles against this checkout, and passed a mocked probe test. WM8955
-hardware testing remains unverified.
+I recommend **YES** for 7.3.y, though it's borderline. It is presented
+as a folio conversion, but the `offset_in_folio()` change fixes a latent
+superblock misread for zoned btrfs when PAGE_SIZE > 4K. On 4K-page
+kernels it changes no behaviour, so the risk is close to nil. Nobody has
+reported the bug, and I did not reproduce it on a large-page kernel.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `ASoC: codecs: wm8955`. Action `Move`. The
-  stated intent is to acquire regulators once per I²C driver bind.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Charles Keepax
-  <ckeepax@opensource.cirrus.com>`, `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, the submission `Link`, and `Signed-off-by:
-  Mark Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission](https://
-  patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author describes regulator references accumulating
-  when the card unbinds and rebinds while its I²C codec stays bound. The
-  message identifies the lifetime mismatch and gives no affected
-  version, crash trace, or count of affected users.
-- **1.4 Record:** The subject describes code movement. The body
-  explicitly identifies a resource leak, and the local regulator
-  implementation confirms it.
+- **1.1 Subject:** `btrfs:`, verb "use". The stated aim is to switch the
+  superblock read helpers from page to folio APIs.
+- **1.2 Tags:**
+  - Reviewed-by: Qu Wenruo (btrfs reviewer).
+  - Reviewed-by and Signed-off-by: David Sterba (btrfs maintainer).
+  - Assisted-by: Claude.
+  - No Reported-by, Fixes:, Link: or Cc: stable.
+- **1.3 Body:** it is mostly a conversion. The second paragraph is the
+  one behaviour change: "Compute the super block address with
+  offset_in_folio() as write_dev_supers() does, rather than assuming it
+  is at the start of the page." No symptom is described.
+- **1.4 Hidden fix?** Yes. The read side assumes the superblock starts
+  at the page boundary, while the write side places it with
+  `offset_in_folio()`. When PAGE_SIZE > 4K, those two disagree for any
+  superblock that is not page-aligned.
 
-### Phase 2 — Diff and fix quality
+## Phase 2: Diff
 
-- **2.1 Record:** One file, `sound/soc/codecs/wm8955.c`, with 12
-  insertions and 12 deletions. Two existing functions change. [WM8955
-  driver](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
-- **2.2 Record:** The first upstream hunk removes supply-name
-  initialization, bulk acquisition, and acquisition-error handling from
-  `wm8955_probe()`. The second adds the loop variable to
-  `wm8955_i2c_probe()`. The third initializes and acquires the supplies
-  before component registration and propagates any acquisition error.
-  The component probe still enables the supplies before resetting the
-  codec.
-- **2.3 Record:** The managed bulk-get records a pointer to
-  `wm8955->supplies`. On the next get, `_regulator_bulk_get()` clears
-  and repopulates the same array. Old and new cleanup records therefore
-  point at the same four slots. At I²C detach, `regulator_bulk_free()`
-  puts the current handles and clears the slots. Subsequent cleanup
-  records cannot recover earlier handles. [Managed regulator
-  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:241) ·
-  [Bulk get](/home/sasha/linux-cve/drivers/regulator/core.c:5330) ·
-  [Bulk free](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
-- **2.4 Record:** The ordering is sound in both directions. The supplies
-  exist before ASoC can probe the component. On I²C detach, reverse
-  devres order unregisters the component before releasing the supplies.
-  The material behavior change is that a supplier error, including probe
-  deferral, now surfaces at I²C probe. [Component
-  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
-  [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
+- **2.1 Scope:** `volumes.c` (+7/−9) and `zoned.c` (+6/−6). Functions
+  touched: `btrfs_release_disk_super()`, `btrfs_read_disk_super()` and
+  `sb_write_pointer()`. It is a small fix confined to one subsystem.
+- **2.2 Before and after:**
+  - The read changes from `read_cache_page_gfp()` to
+    `mapping_read_folio_gfp()`.
+  - The address changes from `page_address(page)` to
+    `folio_address(folio) + offset_in_folio(folio, bytenr)`.
+  - The release changes from `put_page(virt_to_page())` to
+    `folio_put(virt_to_folio())`.
+  - In `sb_write_pointer()`, the `page[]` array goes away; the same
+    offset fix applies.
+- **2.3 Mechanism:** this is a logic bug (wrong buffer offset).
+  - In zoned mode, `btrfs_advance_sb_log()` moves the write pointer by
+    `SUPER_INFO_SECTORS` (4K) per commit.
+  - `sb_log_location(READ)` returns `wp - 4K`, and the full/full compare
+    case reads `ALIGN_DOWN(zone_end, 4K) - 4K`. Both are 4K-granular.
+  - With 16K or 64K pages, `page_address()` returns the start of the
+    page, which holds a different log entry. That entry is either an
+    older superblock or unwritten space.
+  - Every log entry stores the same `btrfs_sb_offset(i)` in its bytenr
+    field. So a stale superblock passes both the magic check and the
+    `btrfs_super_bytenr() != bytenr_orig` check.
+- **2.4 Quality:** the change is obviously correct and mirrors
+  `write_dev_supers()`, which already uses `offset_in_folio()` here.
+  - On 4K pages the offset is always 0, so behaviour is identical.
+  - For block devices with large logical blocks (a bdev page cache with
+    larger folios), the old and new code both find the right address.
+  - `bd_mapping` uses `GFP_USER` (`block/bdev.c:512`), so there is no
+    highmem and `folio_address()` is safe.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the current call spelling to
-  `69b626e68207c`, the 2018 codec-to-component conversion. The lifetime
-  bug originated in `e90c7b456b58a`, which adopted managed acquisition
-  and removed explicit bulk frees from error and removal paths. The
-  first mainline release containing that change was v3.16.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `e90c7b456b58a` and its ancestry independently establishes that the
-  introducing change is in local `HEAD`.
-- **3.3 Record:** Recent local file history includes the Treble Cutoff
-  control fix, I²C ID initializer changes, and DAPM changes. None
-  supplies a prerequisite for this move.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `de27e0cadcce0`, which moved FSL card setup to
-  `late_probe`, and `d091132889c13`, a resume fix. `MAINTAINERS` lists
-  Mark Brown and Liam Girdwood for ASoC. [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate introduces no helper, field, or external
-  symbol. Its neighboring series commits change WM8985 and ES8389
-  independently. The WM8955 patch builds on its own.
+- **3.1 Blame:**
+  - The `zoned.c` read came from 12659251ca5df0 ("implement log-
+    structured superblock", v5.11).
+  - The `volumes.c` read came from 63f32b7b5d5a9 (v6.16). That merge
+    removed the old scan-path `disk_super = p + offset_in_page(bytenr)`
+    and adopted the variant without an offset. So the scan path in 7.3
+    also lost the offset handling.
+- **3.2 Fixes: tag:** none.
+- **3.3 Related commits:** this is patch 7/7 of a folio-conversion
+  series. The other six touch tests and compression and are independent
+  of it. No mainline follow-up fixes reference cf7ded644ed72.
+- **3.4 Author:** an occasional contributor; reviewed by Qu and merged
+  by Sterba.
+- **3.5 Dependencies:** none. `mapping_read_folio_gfp()` exists in 7.3
+  (`include/linux/pagemap.h:999`). `git apply --check` succeeds cleanly
+  on v7.3.6.
 
-### Phase 4 — Mailing-list investigation
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched patch 16/21 by patch ID. It found v1
-  on September 21 and v2 on September 23, 2026. Both WM8955 diffs have
-  patch ID `d7e2522eb5bdcf4178ef7a2ce244bb8ebfb58692`. Charles Keepax
-  reviewed v1 and v2 carries his review. I found no WM8955 objection,
-  later revision, or reviewer request for stable in the retrieved
-  discussion. [Keepax review](https://lore.kernel.org/linux-
-  sound/arEN3gmxqxc3G0oA@opensource.cirrus.com/) · [v2
-  submission](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-17-chancel.liu@oss.nxp.com/)
-- **4.2 Record:** `b4 dig -w` identified Mark Brown, Liam Girdwood,
-  Charles Keepax, Jaroslav Kysela, Takashi Iwai, the Linux sound list,
-  and the Cirrus patches list among the recipients. Keepax provided the
-  explicit review. Brown signed the commit.
-- **4.3 Record:** The author says the WM8955 finding came from code
-  inspection and that these individual fixes lacked hardware testing.
-  The earlier WM8962 hardware exercise demonstrated the broader card-
-  rebind lifetime problem with different resources. No WM8955 field
-  report or affected-user count was found. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
-  hardware report](https://lore.kernel.org/linux-
-  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
-- **4.4 Record:** The 21-patch series fixes resource lifetimes in
-  individual codecs. The v2 cover letter attributes the common subject-
-  prefix change to review. The identical WM8955 patch IDs and standalone
-  build confirm that the other patches are unnecessary here.
-- **4.5 Record:** A stable-list search for `s:wm8955 AND regulator`
-  returned no matches. A broader search found release and review
-  traffic. I found no separate stable-specific technical objection or
-  nomination for this change.
+- **4.1 Thread:** `b4 dig` found it at
+  https://patch.msgid.link/20260907-btrfs-folio-
+  conversions-v2-7-b5fe79f7607b@columbia.edu. v1 had 10 patches; v2 has
+  7, and only the dropped v1 space-cache patches changed. Qu pushed it
+  to for-next. The only open request from Sterba concerns a cast in
+  patch 5.
+- **4.2 Reviewers:** Sterba, Chris Mason, Qu and Willy were on the To/Cc
+  lines. No objections were raised.
+- **4.3 Bug report:** none found. A lore search for zoned superblock
+  problems on 64K pages found nothing relevant.
+- **4.4 Series context:** in the 2024 subpage+zoned thread, Qu says he
+  tested on aarch64 with tcmu-runner emulating a zoned HDD. HM-SMR
+  layouts normally put conventional zones at LBA 0, where the primary
+  superblock has a fixed, aligned location. That plausibly explains why
+  this misread was never seen.
+- **4.5 Stable discussion:** none.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Code reach
 
-- **5.1 Record:** The modified functions are `wm8955_probe()` and
-  `wm8955_i2c_probe()`.
-- **5.2 Record:** Each has one callback registration in this driver.
-  ASoC invokes `wm8955_probe()` through
-  `soc_component_dev_wm8955.probe`. The I²C core invokes
-  `wm8955_i2c_probe()` through `wm8955_i2c_driver.probe`. These are card
-  and device initialization paths. [Callback
-  registrations](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:944) ·
-  [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593)
-- **5.3 Record:** I²C probe allocates driver state, sets up regmap, and
-  registers the component. The patch places bulk-get immediately before
-  registration. Component probe enables supplies, resets and configures
-  the codec, sets standby bias, and disables the extra enable. Its
-  reset-error path also disables the supplies. [Component
-  probe](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
-- **5.4 Record:** `snd_soc_bind_card()` → `soc_probe_link_components()`
-  → `soc_probe_component()` → `snd_soc_component_probe()` →
-  `wm8955_probe()`. Card cleanup removes the component from the card and
-  clears `component->card`, allowing the next bind to probe it again.
-  The I²C device remains the devres owner throughout. [Card
-  bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2006) · [Component
-  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Component
-  device assignment](/home/sasha/linux-cve/sound/soc/soc-component.c:32)
-- **5.5 Record:** Local WM8904, WM8962, and WM8993 drivers already
-  acquire supplies in I²C probe. Local WM8985 has the analogous
-  component-probe pattern and received its own series patch.
-  [WM8904](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2510) ·
-  [WM8985](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
+- **Callers of `btrfs_read_disk_super()`:**
+  - `open_ctree()` (mount).
+  - `super.c:2348` (`drop_cache` check).
+  - `btrfs_get_bdev_and_sb()`.
+  - `btrfs_scan_one_device()`.
+  - `btrfs_scratch_superblock()`.
+- **`sb_write_pointer()`:** reached from device scan and mount through
+  `btrfs_sb_log_location_bdev()`.
+- **Reachability:** both paths run on every mount and device scan.
 
-### Phase 6 — Applicability to this checkout
+## Phase 6: Local tree (v7.3.6)
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The affected managed get is present in the component
-  probe at line 878. [Local acquisition](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8955.c:878)
-- **6.2 Record:** `git apply --check --index --verbose` accepted all
-  three upstream hunks at an offset of −18 lines. No edits or
-  prerequisite cherry-picks were needed. The differences from the
-  upstream parent concern DAI formats and the Treble Cutoff control,
-  outside the changed probes.
-- **6.3 Record:** The local component still reacquires the supplies, its
-  driver has no component removal callback to free them, and the card
-  core does not release the I²C device’s devres on card unbind. The
-  local code and path-limited history establish that no equivalent fix
-  covers this case.
+- **6.1** The affected code is present (`volumes.c:1399-1404`,
+  `zoned.c:135-143`), and nothing blocks zoned mode on large pages:
+  `btrfs_check_zoned_mode()` has no PAGE_SIZE or sectorsize restriction.
+  Subpage+zoned has been supported since 2024.
+- **6.2** The patch applies cleanly.
+- **6.3** No alternative fix is present in the tree.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, an individual Wolfson ASoC codec
-  driver. The patch changes one driver and leaves the shared ASoC and
-  regulator implementations untouched.
-- **7.2 Record:** The last 20 local codec commits show active
-  maintenance, including power-down, runtime-PM, clocking, and control
-  fixes. The WM8955 acquisition lifetime itself dates to 2014.
+- **7.1** btrfs: important filesystem code, though this path only
+  matters for zoned devices.
+- **7.2** The subsystem is actively developed.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** Exposure is limited to systems using this I²C codec
-  with `CONFIG_SND_SOC_WM8955` and regulator support. When
-  `CONFIG_REGULATOR` is disabled, the bulk-get stub returns success
-  without allocating consumer handles. [Codec
-  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2667) ·
-  [Regulator stub](/home/sasha/linux-
-  cve/include/linux/regulator/consumer.h:446)
-- **8.2 Record:** The trigger is a card rebind while the codec’s I²C
-  driver stays bound. Each successful reacquisition replaces the
-  previous handles. The administrative driver bind/unbind attributes
-  have mode `0200`. No direct unprivileged playback trigger was
-  verified, and real-world rebind frequency is unknown. [Driver
-  attributes](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **8.3 Record:** **MEDIUM severity.** Each successful rebind strands
-  four consumer objects and their provider references. This is a
-  cumulative resource leak on a device-lifecycle path. A WM8955 crash,
-  system hang, or security impact was not established. [Consumer
-  allocation](/home/sasha/linux-cve/drivers/regulator/core.c:2024) ·
-  [Provider reference accounting](/home/sasha/linux-
-  cve/drivers/regulator/core.c:2509)
-- **8.4 Record:** **Moderate benefit, low regression risk.** Affected
-  systems avoid a deterministic leak. The principal trade-off is earlier
-  supply lookup, which can defer I²C registration even before a card
-  requests the codec. The patched probe returned the supplier error
-  before registration in the mocked test.
+- **8.1 Who is affected:** zoned btrfs users whose superblock log zones
+  are sequential-write-required (for example ZNS NVMe drives, which have
+  no conventional zones) on kernels with pages larger than 4K. That
+  means arm64 16K/64K, ppc64 64K and LoongArch 16K.
+- **8.2 Trigger:** any mount or scan after more than one superblock
+  write in the log zone.
+- **8.3 Failure mode:** either a stale superblock is accepted (lost
+  recent transactions and inconsistent state) or mount fails with
+  -EINVAL. That is high severity, but the population is small.
+- **8.4 Benefit versus risk:** low-to-medium benefit against near-zero
+  risk. There is no change at all on 4K pages, the patch is 13+/15−
+  lines, and it has been in mainline since v7.4-rc1 with no follow-ups.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the demonstrated
-  local ownership bug, cumulative loss of four handles per successful
-  rebind, independent review, clean application, successful object
-  build, and passing callback tests. The limits are narrow hardware
-  exposure, earlier supplier lookup, and the absence of WM8955 hardware
-  validation or field-frequency data.
-- **9.2 Record:** The six requested criteria are assessed against the
-  local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**For backporting:**
+- A concrete read/write offset mismatch that can silently load a stale
+  superblock.
+- Two btrfs maintainers reviewed it.
+- It is tiny, applies cleanly and has no dependencies.
+- No behaviour change for 4K-page users.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Ownership and teardown order
-  verified in source. Patched object compiled, and mocked success and
-  error paths passed. |
-  | Fixes a real user-affecting bug | PASS | Card rebind overwrites live
-  regulator handles on affected configurations. |
-  | Important issue | PASS | Repeated, permanent consumer-reference
-  loss, assessed as medium severity. |
-  | Small and contained | PASS | One driver, two probes, 12 lines added
-  and 12 removed. |
-  | No new feature or API | PASS | Reuses the existing regulator call,
-  supply names, and private array. |
-  | Applies to this tree | PASS | Exact upstream diff applies and the
-  patched local source compiles. |
+**Against backporting:**
+- It is framed as a cleanup, and nobody called it a bug fix.
+- There is no user report.
+- The affected configuration is rare.
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary resource-leak fix.
-- **9.4 Record:** The demonstrated leak and low-risk correction justify
-  backporting to v7.3.6.
+**Unresolved:** I did not reproduce the misread on a large-page kernel.
+The mechanism comes from reading the code.
 
-### Verification
+**Stable rules checklist:**
 
-| Phase | Actions and results |
+| Criterion | Result |
 |---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show --format=fuller` confirmed the commit identity, author, committer,
-message, trailers, and blob IDs. |
-| 2 | Compared the supplied blobs and inspected the complete upstream
-patch, both local probes, regulator get/free, component registration,
-and reverse devres teardown. Confirmed the line counts, shared-array
-overwrite, and cleanup ordering. |
-| 3 | Ran bounded `git blame`, file-limited `git log -S`, subject
-searches, recent file history, and author history. Inspected
-`e90c7b456b58a` and `69b626e68207c`. Ancestry checks and tagged source
-confirmed explicit frees in v3.15, managed acquisition in v3.16, and the
-introducing commit in local `HEAD`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Direct web fetches failed, and `b4 -m` encountered HTTP 503. Recovered
-the 61-message archive discussion with `lei`, read the cover letters and
-Keepax reply, and calculated identical patch IDs from both submissions.
-Searched the stable archive separately. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace both callback registrations, card bind/unbind, I²C dispatch,
-and sibling drivers. |
-| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
-and upstream-parent diff. Checked the patch against the local index and
-applied it only to a temporary source copy. The tracked checkout
-remained clean. |
-| 7 | Read `MAINTAINERS`, codec Kconfig and Makefile entries, and the
-last 20 path-limited codec commits. |
-| 8 | Checked regulator stubs, consumer allocation, provider reference
-accounting, and sysfs permissions. Built the patched `wm8955.o` against
-this checkout with regulator support enabled for the compile. `nm`
-confirmed references to the real regulator APIs. A host harness using
-both patched probe bodies and mocked kernel calls passed supplier
-deferral, registration ordering, three component probes sharing one
-acquisition, enable failure, and reset-error unwind. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** physical WM8955 operation after the change, deployment
-frequency of card rebinds, and affected-user count. The decision rests
-on the verified local leak. |
+| 1. Obviously correct and tested | PASS (mirrors `write_dev_supers()`,
+reviewed, in mainline) |
+| 2. Fixes a real bug | PASS (code-verified offset mismatch; runtime
+unverified) |
+| 3. Important issue | PASS (stale superblock or mount failure, on a
+narrow configuration) |
+| 4. Small and contained | PASS (28 lines, 2 files) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to the local tree | PASS |
+
+No exception category applies.
+
+## Verification
+
+- [Phase 1] Read the commit cf7ded644ed72 with `git show`: tags as
+  listed, no Fixes: or Reported-by:. `git describe --contains` places it
+  in the v7.4-rc1 merge window.
+- [Phase 2] Read the local `volumes.c:1358-1420` and `zoned.c:87-160`.
+  The read uses `page_address()` with no offset. `sb_log_location()`
+  gives READ = `wp - BTRFS_SUPER_INFO_SIZE`. `btrfs_advance_sb_log()`
+  moves `wp` by `SUPER_INFO_SECTORS`.
+- [Phase 2] `write_dev_supers()` (`disk-io.c:3920-3946`) uses
+  `offset_in_folio()` and `folio_address() + offset`, which confirms the
+  asymmetry.
+- [Phase 2] `block/bdev.c:512` sets the bdev mapping to `GFP_USER`, so
+  there is no highmem concern.
+- [Phase 3] `git blame`: lines from 63f32b7b5d5a9 (v6.16) and
+  12659251ca5df0 (v5.11). `git show 63f32b7b5d5a9` shows the removed
+  `offset_in_page(bytenr)`.
+- [Phase 3] `git log origin/master --grep=cf7ded644ed7 -- fs/btrfs`
+  found no follow-ups.
+- [Phase 4] `b4 dig -a`: v1 → v2, and the applied version is v2. The
+  mbox shows no objections, Qu pushed it to for-next, and nobody
+  mentions stable.
+- [Phase 4] `lei` searches found no report, plus Qu's 2024 subpage+zoned
+  thread with the tcmu-runner test setup.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean.
+  `mapping_read_folio_gfp()` is declared at `pagemap.h:999`.
+  `btrfs_check_zoned_mode()` has no page-size restriction.
+- UNVERIFIED: no runtime reproduction on a 16K/64K-page kernel with
+  sequential superblock log zones.
 
 **YES**
 
- sound/soc/codecs/wm8955.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ fs/btrfs/volumes.c | 16 +++++++---------
+ fs/btrfs/zoned.c   | 12 ++++++------
+ 2 files changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/sound/soc/codecs/wm8955.c b/sound/soc/codecs/wm8955.c
-index d872d4e00529e..e973c79ae1475 100644
---- a/sound/soc/codecs/wm8955.c
-+++ b/sound/soc/codecs/wm8955.c
-@@ -870,17 +870,7 @@ static int wm8955_probe(struct snd_soc_component *component)
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	struct wm8955_priv *wm8955 = snd_soc_component_get_drvdata(component);
- 	struct wm8955_pdata *pdata = dev_get_platdata(component->dev);
--	int ret, i;
--
--	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
--		wm8955->supplies[i].supply = wm8955_supply_names[i];
--
--	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8955->supplies),
--				 wm8955->supplies);
--	if (ret != 0) {
--		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
--		return ret;
--	}
-+	int ret;
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index df6c3a1819f8d..d2da626642d00 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -1358,16 +1358,14 @@ int btrfs_open_devices(struct btrfs_fs_devices *fs_devices,
  
- 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8955->supplies),
- 				    wm8955->supplies);
-@@ -972,7 +962,7 @@ static const struct regmap_config wm8955_regmap = {
- static int wm8955_i2c_probe(struct i2c_client *i2c)
+ void btrfs_release_disk_super(struct btrfs_super_block *super)
  {
- 	struct wm8955_priv *wm8955;
--	int ret;
-+	int i, ret;
+-	struct page *page = virt_to_page(super);
+-
+-	put_page(page);
++	folio_put(virt_to_folio(super));
+ }
  
- 	wm8955 = devm_kzalloc(&i2c->dev, sizeof(struct wm8955_priv),
- 			      GFP_KERNEL);
-@@ -989,6 +979,16 @@ static int wm8955_i2c_probe(struct i2c_client *i2c)
+ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
+ 						int copy_num, bool drop_cache)
+ {
+ 	struct btrfs_super_block *super;
+-	struct page *page;
++	struct folio *folio;
+ 	u64 bytenr, bytenr_orig;
+ 	struct address_space *mapping = bdev->bd_mapping;
+ 	int ret;
+@@ -1388,7 +1386,7 @@ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
+ 		ASSERT(copy_num == 0);
  
- 	i2c_set_clientdata(i2c, wm8955);
+ 		/*
+-		 * Drop the page of the primary superblock, so later read will
++		 * Drop the folio of the primary superblock, so later read will
+ 		 * always read from the device.
+ 		 */
+ 		invalidate_inode_pages2_range(mapping, bytenr >> PAGE_SHIFT,
+@@ -1396,12 +1394,12 @@ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
+ 	}
  
-+	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
-+		wm8955->supplies[i].supply = wm8955_supply_names[i];
-+
-+	ret = devm_regulator_bulk_get(&i2c->dev, ARRAY_SIZE(wm8955->supplies),
-+				      wm8955->supplies);
-+	if (ret != 0) {
-+		dev_err(&i2c->dev, "Failed to request supplies: %d\n", ret);
-+		return ret;
-+	}
-+
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 			&soc_component_dev_wm8955, &wm8955_dai, 1);
+ 	filemap_invalidate_lock_shared(mapping);
+-	page = read_cache_page_gfp(mapping, bytenr >> PAGE_SHIFT, GFP_NOFS);
++	folio = mapping_read_folio_gfp(mapping, bytenr >> PAGE_SHIFT, GFP_NOFS);
+ 	filemap_invalidate_unlock_shared(mapping);
+-	if (IS_ERR(page))
+-		return ERR_CAST(page);
++	if (IS_ERR(folio))
++		return ERR_CAST(folio);
  
+-	super = page_address(page);
++	super = folio_address(folio) + offset_in_folio(folio, bytenr);
+ 	if (btrfs_super_magic(super) != BTRFS_MAGIC ||
+ 	    btrfs_super_bytenr(super) != bytenr_orig) {
+ 		btrfs_release_disk_super(super);
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 6a7ffbf8bf57a..040e26b1d93df 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -123,24 +123,24 @@ static int sb_write_pointer(struct block_device *bdev, struct blk_zone *zones,
+ 	} else if (full[0] && full[1]) {
+ 		/* Compare two super blocks */
+ 		struct address_space *mapping = bdev->bd_mapping;
+-		struct page *page[BTRFS_NR_SB_LOG_ZONES];
+ 		struct btrfs_super_block *super[BTRFS_NR_SB_LOG_ZONES];
+ 
+ 		for (int i = 0; i < BTRFS_NR_SB_LOG_ZONES; i++) {
+ 			u64 zone_end = (zones[i].start + zones[i].capacity) << SECTOR_SHIFT;
+ 			u64 bytenr = ALIGN_DOWN(zone_end, BTRFS_SUPER_INFO_SIZE) -
+ 						BTRFS_SUPER_INFO_SIZE;
++			struct folio *folio;
+ 
+ 			filemap_invalidate_lock_shared(mapping);
+-			page[i] = read_cache_page_gfp(mapping,
+-					bytenr >> PAGE_SHIFT, GFP_NOFS);
++			folio = mapping_read_folio_gfp(mapping, bytenr >> PAGE_SHIFT,
++						       GFP_NOFS);
+ 			filemap_invalidate_unlock_shared(mapping);
+-			if (IS_ERR(page[i])) {
++			if (IS_ERR(folio)) {
+ 				if (i == 1)
+ 					btrfs_release_disk_super(super[0]);
+-				return PTR_ERR(page[i]);
++				return PTR_ERR(folio);
+ 			}
+-			super[i] = page_address(page[i]);
++			super[i] = folio_address(folio) + offset_in_folio(folio, bytenr);
+ 		}
+ 
+ 		if (btrfs_super_generation(super[0]) >
 -- 
 2.53.0
 
