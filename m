@@ -1,55 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847663;
-	b=rRk/l3YeSvx7Fitw6NIBWDI9AHIOtXDHsp+eSPG9ewgLg6DKIDk/WO1q2jlUFrz6NfTr
-	 PAhWwophyXoDOy867XmF/h86ouItcU1rvTMUhwgubZKKC00xUWMm1QMbpiPc+T3UxNeLA
-	 03EkuUp/7F0gEMFCiozv+VZ44rwNhj7ZoveR9hemuG/DgYcpT/cvG5Sn54W0glI1B46+X
-	 PoWnUI3qkC3ag2TqrwCTGHN5Filo2xV+bfjJ7v12C6NE2u6Os4ap+SW/VRRbpWdDeO6R/
-	 bRrU5HfZqzOdt4nCDP4MulzZKR6wkyaWJR05vo5MxcfqMcBV+VyaznB9rMCtwB+dK8w==
+	t=1797847674;
+	b=4tsJgb/AkdNlYgQPfMu0Jy1eDaMtbcxFCwSYoW7Wu2138BKh+VlFb/b31qW0CpnU7k3g
+	 pu1XlOkz7+uXPyjZfqy0KgtWJ1WaDSCmrc9m/vUchECtLRpc0LD2P1UDj8vU5yXIaRhF3
+	 5Fgh8ZIAf1cfIYMtTm83B0JISFmwYunGReCgbLMfCpEeJ2ZthRt+QV1sOUhJm01o3S7wq
+	 SBuHPCAa4+t0JD0qXXI9lr/5ZZ5K+hZA+8Xhk9aSi5kJYyyOn0FwRiZ4NpWu8ueZau1bZ
+	 j/ckGcrqAwlSGrOR2mh7OlTT+YzssOiiXhP29kG0xz4OhfcNLAu2byZk3b+C15UwOxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847663;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3QAZHWrncPFgk3HXNUSJi+7LsLIN9TEXy3Vm/CAf1s0=;
-	b=xeCQZe+WTplRaALF/xRCxIZ26Fr/InRXfehiGlkLjtyyUSjtBj6aM7kKQaJ+LAato22N
-	 pIWfEPVdhzbel8x8vacuSMPXzERgcrAhjQh7Q9qDJ6PNe6D57HdmEbJP3eK609Mkq0OBj
-	 mG15FcfWgwS2adxGmEj2dZDXlocS810Fd1HK8qhtlMHa7k5ocj87+GR90Daaj6YMqQWKp
-	 dj7U3cpMT3ZVYnMJc2l9qkUst7drlAqlsJmv07WMPkUCc+JgRKL16lUxt3UauLePCtReT
-	 zq4LfbNnLvh/5nzd7g7H+sb+MgdmZpQPxJYMJTki+0qeEdcBzCUPvQQTbrNZ2Rg2WyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847674;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=4kunrp9fMKaPBFUfZk3Pxp2lh9viRjxmDkZjXgAv0Wc=;
+	b=l4hdnkpjjkqYaCCa2PdbG6AVmFYf6EIAMjcIua20jNfWJxqtqfFLQphcF7ixIgErwmNs
+	 qK9rRIH6TjdFOZ7dkYc0m2zdbNc2IpNyEVsbhgqQbtSn1Dj3rfqLLr/XhCApDa6kWr//H
+	 mqnRheHCA6a0Tc2ixkQAEnyEcDuUNeSkWxJtMJikHt9CnVWV/X2e+X/7umOSNT8s6kgcB
+	 mfeqAM2AB/puwhGWmlAn3CtUJOayzrWRyNxfB7MfziYieMT+GxDPNC20hs4wV1YJRnZR2
+	 XAVSpIHPV+NmEZ0x6lRqR8BIWD0TRVI1Di8UrmsrNuJEgqRiJADeT14FIq9tXsRpYkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEYFrq+W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764DC606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:07:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEYFrq+W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2931F000D9;
-	Mon, 21 Dec 2026 10:07:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847663;
-	bh=3QAZHWrncPFgk3HXNUSJi+7LsLIN9TEXy3Vm/CAf1s0=;
-	h=From:To:Cc:Subject:Date;
-	b=MEYFrq+WW2f0IMH94OsbKNoDGY3VAVanXWxe27iFwqdvdykNx1/VlLPCYFpmbgkOR
-	 ZtJ+TntjbRtCjymYt488XG2n7z+DS6u2XtQEpcJKknAr0VbN4DD6SYUAiIHhQQvRa6
-	 PpWoFv+CPCMGXX+BiIQVKnUHgq1Rgo5Muksh/iqKuej7XhCLG69lWffff/59LDc/cM
-	 VR1YUlQiMaisWx76+6oLdf/CbycmCHU0xLQCrIiYCeqTngx+ZHAPLKK1L8UY/xfdPD
-	 oOsaYLzfnperun2oESTCTl7bCav9wu5h2Z2aAFt/9qNGBuBfY7V1SUMZGoi9ZSa9gR
-	 aTcunXeMqiXmA==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Greg Ungerer <gerg@linux-m68k.org>,
-	linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>
-Subject: [GIT PULL] m68k updates for v7.5
-Date: Mon, 21 Dec 2026 11:07:38 +0100
-Message-ID: <20261221100738.3168545-1-geert@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E84606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-01 (Coremail) with SMTP id qwCowABHDe1v+ihrwWN9AA--.53655S2;
+	Mon, 21 Dec 2026 18:07:43 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] m68k: add "memory" clobber to arch_atomic_*_return/fetch asm
+Date: Mon, 21 Dec 2026 09:30:27 -0000
+Message-ID: <179784542785.438758.16122252794934104699@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,130 +50,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qwCowABHDe1v+ihrwWN9AA--.53655S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7GF18Gw4fJF48Jr1rCr1kuFg_yoWkuFc_Ca
+	1xuw4Uur93Aay5Xw4UA3WS9ryjvwsavFnxWw17W3WfAF1vkr12yw4vqFn3Xr1j9F92yr45
+	CFnYvrWrtrn8AjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbs8YjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l
+	c2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
+	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
+	XVWUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
+	CY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
+	wI0_Gr1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43
+	ZEXa7IU5DsgUUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-From: Geert Uytterhoeven <geert@linux-m68k.org>
+Under CONFIG_RMW_INSNS, the CAS loops in arch_atomic_##op##_return() and
+arch_atomic_fetch_##op() list "+m" (*v) but omit a "memory" clobber.
+Because Linux's value-returning atomic RMW APIs act as full memory
+barriers (including compiler ordering against unrelated memory accesses
+observed from interrupt handlers), add "memory" to both clobber lists,
+matching __arch_xchg() in arch/m68k/include/asm/cmpxchg.h.
 
-	Hi Linus,
+Not build- or runtime-tested on m68k hardware (verified patch context
+against current mainline).
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/arch/m68k/include/asm/atomic.h b/arch/m68k/include/asm/atomic.h
+--- a/arch/m68k/include/asm/atomic.h
++++ b/arch/m68k/include/asm/atomic.h
+@@ -48,7 +48,8 @@
+ 			"	casl %2,%1,%0\n"			\
+ 			"	jne 1b"					\
+ 			: "+m" (*v), "=&d" (t), "=&d" (tmp)		\
+-			: "di" (i), "2" (arch_atomic_read(v)));		\
++			: "di" (i), "2" (arch_atomic_read(v))		\
++			: "memory");					\
+ 	return t;							\
+ }
+ 
+@@ -63,7 +64,8 @@
+ 			"	casl %2,%1,%0\n"			\
+ 			"	jne 1b"					\
+ 			: "+m" (*v), "=&d" (t), "=&d" (tmp)		\
+-			: "di" (i), "2" (arch_atomic_read(v)));		\
++			: "di" (i), "2" (arch_atomic_read(v))		\
++			: "memory");					\
+ 	return tmp;							\
+ }
+ 
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k.git m68k-for-v7.5-tag1
-
-for you to fetch changes up to d96ad826a0b38852a58642cb77b63eadabb564a2:
-
-  m68k: Handle all six syscall arguments in syscall_[gs]et_arguments() (2026-12-15 22:37:35 +0100)
-
-----------------------------------------------------------------
-m68k updates for v7.5
-
-  - Add initial BPF JIT compiler support,
-  - Defconfig updates,
-  - Miscellaneous fixes and improvements.
-
-Thanks for pulling!
-
-----------------------------------------------------------------
-Christian Zietz (1):
-      m68k: Preserve fixups during dead code elimination
-
-Daniel Palmer (7):
-      m68k: Define m68k-specific syscalls with SYSCALL_DEFINEn()
-      m68k: mm: Set min_low_pfn to the start of RAM
-      m68k: Add and use wrapper for FPU inline asm
-      m68k: Add and use defines for 68060 PCR register
-      m68k: Add helpers to read and write the 68060's PCR
-      m68k: Show the 68060's PCR in /proc/cpuinfo
-      m68k: Handle all six syscall arguments in syscall_[gs]et_arguments()
-
-Finn Thain (1):
-      m68k: Handle put_user() faults more carefully
-
-Geert Uytterhoeven (1):
-      m68k: defconfig: Update defconfigs for v7.4-rc1
-
-Graeme Harker (1):
-      m68k: irq: Fix irq numbering in m68k_setup_user_interrupt()
-
-Kuan-Wei Chiu (1):
-      m68k, bpf: Add initial BPF JIT compiler support
-
-Nicolas Schier (1):
-      m68k: Use target specific temporary files
-
-Thorsten Blum (6):
-      m68k: atari: Reject bare switches parameter
-      m68k: atari: Use strscpy() in atari_switches_setup()
-      m68k: amiga: Mark amiga_model as __initdata
-      m68k: amiga: Mark sine_data as __initconst
-      m68k: amiga: Use clamp() in amiga_mksound()
-      m68k: Bound writes in *_get_model() callbacks
-
- .../features/core/eBPF-JIT/arch-support.txt        |    2 +-
- MAINTAINERS                                        |    6 +
- arch/m68k/Kbuild                                   |    2 +-
- arch/m68k/Kconfig                                  |    1 +
- arch/m68k/Makefile                                 |   20 +-
- arch/m68k/amiga/amisound.c                         |   14 +-
- arch/m68k/amiga/config.c                           |    8 +-
- arch/m68k/apollo/config.c                          |   12 +-
- arch/m68k/atari/config.c                           |   49 +-
- arch/m68k/bvme6000/config.c                        |    6 +-
- arch/m68k/configs/amiga_defconfig                  |    2 -
- arch/m68k/configs/apollo_defconfig                 |    2 -
- arch/m68k/configs/atari_defconfig                  |    2 -
- arch/m68k/configs/bvme6000_defconfig               |    2 -
- arch/m68k/configs/hp300_defconfig                  |    2 -
- arch/m68k/configs/mac_defconfig                    |    2 -
- arch/m68k/configs/multi_defconfig                  |    2 -
- arch/m68k/configs/mvme147_defconfig                |    2 -
- arch/m68k/configs/mvme16x_defconfig                |    2 -
- arch/m68k/configs/q40_defconfig                    |    2 -
- arch/m68k/configs/sun3_defconfig                   |    2 -
- arch/m68k/configs/sun3x_defconfig                  |    2 -
- arch/m68k/hp300/config.c                           |    4 +-
- arch/m68k/include/asm/fpu.h                        |    6 +
- arch/m68k/include/asm/m68060.h                     |   36 +
- arch/m68k/include/asm/machdep.h                    |    2 +-
- arch/m68k/include/asm/syscall.h                    |   20 +-
- arch/m68k/include/asm/syscalls.h                   |   16 +-
- arch/m68k/include/asm/uaccess.h                    |   10 +-
- arch/m68k/kernel/head.S                            |    3 +-
- arch/m68k/kernel/ints.c                            |    3 +-
- arch/m68k/kernel/process.c                         |   19 +-
- arch/m68k/kernel/setup_mm.c                        |   28 +-
- arch/m68k/kernel/signal.c                          |   63 +-
- arch/m68k/kernel/sys_m68k.c                        |   38 +-
- arch/m68k/kernel/vmlinux-nommu.lds                 |    2 +-
- arch/m68k/kernel/vmlinux-std.lds                   |    2 +-
- arch/m68k/kernel/vmlinux-sun3.lds                  |    2 +-
- arch/m68k/mac/config.c                             |    7 +-
- arch/m68k/mm/motorola.c                            |    2 +-
- arch/m68k/mvme147/config.c                         |    6 +-
- arch/m68k/mvme16x/config.c                         |   17 +-
- arch/m68k/net/Makefile                             |    2 +
- arch/m68k/net/bpf_jit_comp.c                       | 1752 ++++++++++++++++++++
- arch/m68k/q40/config.c                             |    6 +-
- arch/m68k/sun3/idprom.c                            |    4 +-
- arch/m68k/sun3/sun3.h                              |    3 +-
- arch/m68k/virt/config.c                            |   11 +-
- arch/m68k/virt/platform.c                          |    3 -
- 49 files changed, 1975 insertions(+), 236 deletions(-)
- create mode 100644 arch/m68k/include/asm/m68060.h
- create mode 100644 arch/m68k/net/Makefile
- create mode 100644 arch/m68k/net/bpf_jit_comp.c
-
-Gr{oetje,eeting}s,
-
-						Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-							    -- Linus Torvalds
