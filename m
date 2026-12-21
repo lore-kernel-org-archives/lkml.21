@@ -1,99 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822516;
-	b=mXtRMfKzgn+H1ftXpYt/40s0phxBHzNPe/XCcQ5gWMhsLNaxKVzMwcWsbl5jhTneenpV
-	 1JwhQdE3KejLly1BYoeE3MZTbM9YFAhWolz4mM2MXP/w9dhhfPAbCVw85Xs4+MJg/ArE3
-	 Zp0+ARQLXffBXu3Lob0XgeMe+Hs3aBAXykx73NXpGStiolYgYoI5TVS9fTGnhLO3vtLP9
-	 ZNrZtjCr7WFev3Y8T8hjnQckeTsVKHAXIbGO1mhRlhCFYztBurcFVGor7BOHnHMz52oBV
-	 0QP6f5GtYJJWSSxOpJC4LPzNNB2PXGojVl3YEZMSBb/MDBq6JqO5t3BqvyB2ZOGxB2g==
+	t=1797822598;
+	b=2XR0lt20fgMOgcWRH8xMwtzCuSlzyeomOTGXvgnQfj/Mspdv/RbwQ3012kKoqfPrpEzm
+	 E5WiG1LsAxxd/LyOp9eYENORJd85TeQZvV1BEaL5g47WJvSiIAwzVZ9oe6pIDmHNZmpnm
+	 Jg/rVw2JQyR8MKBtqS1Pgh/6AtFD6huzBNOi/Lja/Mgb4xi8AVVkdYj9yiI64Gn0dZUxr
+	 CErxSpYUy3pdm3QULRsqLh5eYM29Dujvf9S00YeZdzYotq1x9iad3K3J0D1VpwpfB6MFC
+	 CToBEznJk7TnfQyC5lm4D3dO60To2v/BJZZu74QTuygL/o35Etjm///bqk0GPDi4VHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822516;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p2d5yXl32x0NhoZbg0rISjRsWzfhWOIk+zg9BqeR7ZI=;
-	b=GRGoRNaG4bA07MokpitFATcyetYFAL12Ro85EaObQjMxfngqcEf2ZDYNZHzvPujbbsiD
-	 npJ7hlzC83efiCPG/ryZK6wdv87vNvNOXFvo+j1Vt6deI9FA3YnXfOsYFzBUUTPq+sXe0
-	 9IR4RCiRH/a71UZ9qRpdUakJ6RO0PfNkJp1xqZqvH6hGKQD76hGO/sz1PgOidDu5+pRsH
-	 os1smwiRg2NQBiLvhQuhk2Q7nUYXmd5ULWp7YQYrdnbpQf93h+qfNC70Vda5E0M3KXvMH
-	 IYIU3yCIS+i8ZX0NYZ4eWrOObAPjrCxGYyheUxd/tjHH7Scy0xQaRCcaSTx/aDFDuzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822598;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=jWQVjU1CF6jPmVtFX3NIXDeKT/EP8jymROS7uNYjfpI=;
+	b=28n0Z20zl6g39BPiV5H0j1qcz4HkKUI9Rd7t3Ur8KBCO4zaC9hkNWto1tnnmLMgjqXOo
+	 Zm4gLKgXLIU7IZi/Szk5ixoUHJdAAq22aubNA4VSvmpGmidC2Ne3bUFAI6hIEpDaUXhwn
+	 99XUil/xofKLP5FSbGBNb6DEPSzY/coIB9b30oSmh1ebviuJOszqJH8xxEFWGC9wRuBN/
+	 k+kUWDU59NNWoXIpiiTeqYPaXZTDf5glCZWqNE4MMyZgxqQtpsr9Eu1Zj97A8znoPwrlh
+	 qfPQaux5805iT1FahXx3Kc6BUt2RDsO5AkSyZygNfNhtWXsAujpJru7il+r6oBxyBNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cSpaBvgc;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CqUVnnoH;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 310B660A2604
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 310B660A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC99606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC99606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cSpaBvgc
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8dd58ed59so15390747b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822514; x=1798427314; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p2d5yXl32x0NhoZbg0rISjRsWzfhWOIk+zg9BqeR7ZI=;
-        b=cSpaBvgcIBE7SRh5d44LoljMTmbrXeanz1H/uFHAnxoygbZl0kJsX4FGZ+Im9n11zh
-         Vwqp4f9p90EQyhGSrj7N1pcLBHygxY2Ta8r/jv+sV8JmRNrNNord1WWT5exJfkzg9RxO
-         gXpBT5CKrr8lZRAJQt5lD33o3LMF87uwCsFWWtI1cXYqK/ciFnNr96DEB5mxkL+A6xfD
-         KyZ9izz0EkNnF1jBicw+hSDoi0HEu19AqNT6+jrtErInnwpsw50EKJOVMaTttN7Z3fjx
-         /iPRpo3Zsu3MjAAiPuySWRegaJW3y0bfHS1bPeebsrXk6+f0y80++RawB9J2u91tYEC5
-         cjPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822514; x=1798427314;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p2d5yXl32x0NhoZbg0rISjRsWzfhWOIk+zg9BqeR7ZI=;
-        b=L/Wa+QiY0IcyuaBAqIYp4qv5UYhpAWlE3MJhcJnnMlQEEz01/9P4wtcdEqdan9sAoU
-         YibXq906uAVzxhVyWFXjx+8sWYnmzoM3riLTTlKRdLvj85EyZWrgLwVFQsHT2CHlgdcU
-         8y5ZGGWB8IdtFdTbcPpHUu0KDRwoJpx5MSEtPZZ6SUX7lEjpaGfWYMaF/f4aZd0S+jS9
-         AbWM0RDQDcGaU6q+7U3oCjxwd50bWyYktYvo/lmUmia8zwL61u6/EpJhxdLynu0cVukt
-         xt8lbjbG1eCBX1XVbdiT+ndcbC0LX7hYjmhrUWX9kZrpXo5VBZAX1BMVkSopFKkHjcKq
-         Kxig==
-X-Forwarded-Encrypted: i=1; AL+hErGgbm24uYz9xmI/A17bnk80woQAWYEp5PWYqlaqLPdwfGFTmvYmajWe8HHbvJLGROfVOmb5cY4oWLyNldA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMtKVb9+7NT0mloi8ZIunRi+p03DBN3O+8TNGH+NSgTGZTFN81
-	3+XP7J2rNjmCqSt4fWvskcu5G/6JTJGwjsMtqOKq3xMF6eZmrfYztxzr
-X-Gm-Gg: AZFdTZeZKjUu7uR9e2MwwqemaErwVQFro7iXPHhQd7QnKYU+xq2o+7gZfwJTZofvW31
-	Q28NaD6wj+5H+I+2BY/Aia+xRd+4rKB5Ivq1EWhuXjPG2Wgktt/sppJN+oJbD/Fbhwnn3JKh0dO
-	V9CahMU+6GKfBWhdQb4DObRyaowH12ooJ+6F1GuNEUPLXDQHMbekn2rEkyihdDRoN40jz+fIUbs
-	5BjEfKNhOdwywV6jIiO8lkJ2QML9csuijHglpU/bm2AJsU2XRBeRosj/Fm5rGWouC9mmWDDVAUA
-	mIopvWwNJPjMHUasF8zRCYW1xSM/TMQB7diDxHDf7va9mGuhIoTUHbXfzuRC4UYVXKY5a0i0GFR
-	cfFesA1EW9Etw/5bwumjhBqCToQiJkgk5yWhkrFP4HvYp+2lIyvE3qLPdCauXHDDyFqUvOf/GM2
-	GM/ggAkN+Fzo1pFGBhChGarX27czpOzHhoEE4x/inlJ9xCLTOGPUHFs3jUJROv0T5fOu3VUwN2j
-	EI/MPYiKGFwru7FAcarT6Z3GSSGYd4VvSsWoX6qLPqcEXUMaYssdQl89WIq6Qvo7u6AX1XZSPRs
-	YMjKh5fj3Lq2WwAzeDRbi4weSDnjmA//Ge0ZC858tXatAcb8HWHHE3kC4ow4PJ7SHmBYPbwZyCo
-	iAKIRmA==
-X-Received: by 2002:a05:690c:4cb3:b0:8b8:eff3:b3db with SMTP id 00721157ae682-8b8eff3c1femr11644077b3.41.1797822514182;
-        Sun, 20 Dec 2026 19:08:34 -0800 (PST)
-Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c522sm28532297b3.14.2026.12.20.19.08.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:33 -0800 (PST)
-From: James Widner <jameswidner2@gmail.com>
-To: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: qat-linux@intel.com,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Xin Zeng <xin.zeng@intel.com>
-Subject: [PATCH 5/5] crypto: qat - record the remote setup size only after it is validated
-Date: Mon, 21 Dec 2026 03:08:26 +0000
-Message-ID: <20261221030826.2625330-6-jameswidner2@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221030826.2625330-1-jameswidner2@gmail.com>
-References: <20261221030826.2625330-1-jameswidner2@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CqUVnnoH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797822597; x=1829358597;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sWIHUMYhlmm/UCmbTf2gm4ITxS9Gbpvu/HvI5zkkSVs=;
+  b=CqUVnnoH9nqOutDdSNvhNe6vaedxRtUNLUCOXQTw61Y3vvsoGRU2cX8f
+   xXZEC7BEvP+rctKjxfv2KKcCNQGXtZOhmK01c18158C7M1BpjcieqJ9BM
+   AoRpJan7HYm8VS1w9lfk0OjU3qb1LjGMQFr/No6pa6LRvOP+bFgbI2SzT
+   Q1FYw/rj2bHeFh4X3eD6Qx8mbsvp/OL4qK5hwR0GJXi4H7U9aZI/c33Ye
+   Ok+WX7olCnPvImbe8ML0cLMlxtNRWYm4wwo2FdCuBV+AeiIbuG1s3GNuk
+   Adn4sT0gp2xjsE8u5B9xeUkGZW2P+3td0s0tBvQ5+2Pd9e+queto1sAZB
+   Q==;
+X-CSE-ConnectionGUID: WRmBCR34RtSeusIHnIqLag==
+X-CSE-MsgGUID: OGvHYl6USnWMyjthFdZpqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="208935"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="208935"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:09:57 -0800
+X-CSE-ConnectionGUID: AXxLlKOtQKeafStgh/YHhQ==
+X-CSE-MsgGUID: OwA2raZmRaCmcnzDgq06Bw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18483818"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 19:09:54 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfTma-000000000JH-24LO;
+	Mon, 21 Dec 2026 03:09:52 +0000
+Date: Mon, 21 Dec 2026 04:09:04 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, alex@ghiti.fr,
+	guoren@kernel.org, qingfang.deng@linux.dev,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] riscv: errata: use the T-Head cache operations on the
+ C908
+Message-ID: <20261221040630.gXt5gY02-lkp@intel.com>
+References: <20261219133601.1600094-1-matjss3346@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,61 +85,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219133601.1600094-1-matjss3346@gmail.com>
 
-adf_gen4_vfmig_load_setup() stores the size of the remote setup data in
-mdev->remote_setup_size before adf_gen4_vfmig_load_config() has compared
-the remote device configuration with the local one, and it returns 0
-right away on later calls when that size is set.
+Hi Mateusz,
 
-When the comparison fails the error is returned, but the size stays set.
-qat_vf_resume_write() calls the function again on the next write, and
-adf_gen4_vfmig_load_state() calls it before loading the state; both then
-succeed without looking at the setup data. A writer that continues after
-the failed write gets the state loaded although the capabilities, the
-ring to service mapping or the compression capabilities of the source
-device were found to be incompatible.
+kernel test robot noticed the following build warnings:
 
-Set remote_setup_size once the configuration has been accepted.
+[auto build test WARNING on linus/master]
+[also build test WARNING on v7.4 next-20261218]
+[cannot apply to linux-review/Mateusz-Trzesi-ski/riscv-errata-wait-for-cache-operations-on-the-T-Head-C908/20261218-194613]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This finding was researched and validated with substantial assistance
-from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
-Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
-and take responsibility for it.
+url:    https://github.com/intel-lab-lkp/linux/commits/Mateusz-Trzesi-ski/riscv-errata-use-the-T-Head-cache-operations-on-the-C908/20261219-133601
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261219133601.1600094-1-matjss3346%40gmail.com
+patch subject: [PATCH v2] riscv: errata: use the T-Head cache operations on the C908
+config: riscv-randconfig-2001-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221040630.gXt5gY02-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221040630.gXt5gY02-lkp@intel.com/reproduce)
 
-Fixes: f0bbfc391aa7 ("crypto: qat - implement interface for live migration")
-Signed-off-by: James Widner <jameswidner2@gmail.com>
----
-Not tested on QAT hardware or through the VFIO ioctl and write() path.
-remote_setup_size is cleared only when the device is set up, opened or
-reset, so it also stays set from one resume to the next; that is not
-changed here.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221040630.gXt5gY02-lkp@intel.com/
 
- drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+All warnings (new ones prefixed by >>):
 
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c b/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c
-index c79b916fd..de8a64ad2 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c
-+++ b/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c
-@@ -994,8 +994,6 @@ static int adf_gen4_vfmig_load_setup(struct qat_mig_dev *mdev, int len)
- 		return ret;
- 	}
- 
--	mdev->remote_setup_size = setup_size;
--
- 	ret = adf_gen4_vfmig_load_config(accel_dev, vf_nr);
- 	if (ret) {
- 		dev_err(&GET_DEV(accel_dev),
-@@ -1003,6 +1001,8 @@ static int adf_gen4_vfmig_load_setup(struct qat_mig_dev *mdev, int len)
- 		return ret;
- 	}
- 
-+	mdev->remote_setup_size = setup_size;
-+
- 	return 0;
- }
- 
+>> arch/riscv/errata/thead/errata.c:121:14: warning: result of comparison of constant 9223372037007084800 with expression of type 'unsigned long' is always true [-Wtautological-constant-out-of-range-compare]
+     121 |         if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
+         |             ~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~
+   1 warning generated.
+
+
+vim +121 arch/riscv/errata/thead/errata.c
+
+   110	
+   111	static bool errata_probe_cmo(unsigned int stage,
+   112				     unsigned long arch_id, unsigned long impid)
+   113	{
+   114		if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
+   115			return false;
+   116	
+   117		/*
+   118		 * The C908 also has Zicbom, but a fence does not wait until the data
+   119		 * of a cache clean has reached the memory. th.sync.s does.
+   120		 */
+ > 121		if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
+   122			return false;
+   123	
+   124		if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
+   125			return false;
+   126	
+   127		if (stage == RISCV_ALTERNATIVES_BOOT) {
+   128			riscv_cbom_block_size = L1_CACHE_BYTES;
+   129			riscv_noncoherent_supported();
+   130			riscv_noncoherent_register_cache_ops(&thead_errata_cmo_ops);
+   131		}
+   132	
+   133		return true;
+   134	}
+   135	
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
