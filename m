@@ -1,126 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887704;
-	b=4ovVNWJ/Z2Pc/ihVNOzEq6xwnZblTMOwDfQhkjm0Kp0i4i/WzsUJoGS0Bc0SLO7mWX4P
-	 KVRzOGmq3wlqLugCHOSUgQN/fZZwSQhtWKi4WI1ph/+rk/szuMrYqMoKpDkf4YhCeWtm+
-	 6garQ0rZx27QTIj7EvCHl/5VhsafMrTgCjk9o8SabEueyklWfeRQFC40zAxcWo9V+O3Zf
-	 33GNLs8BOwThc2QkWia5iHdnKV0cH+tQo3fsorf8hFQmVx2EcWBhlBccWinKHYxvo/Cdl
-	 C9ci0Zd6U5CpcNDqbLYTLsS/nMYV2fKEuVaxHVC/SNnnJ66JZScjaWJiQlOPCNssJhw==
+	t=1797887727;
+	b=cfdPfK1Ugja59piKP0eVHC0BpfjfCYjToXWcF/F4OftSKKq9gIkCdogPAuWM9bNU7z5/
+	 jgGbI8YUzOvUaKL9SD1XzsNSISHxzHCf29WggEJUVyIGZ5J/vYombpxqAHEz0MctVDARP
+	 WakzmFdbH9yQAMCswvI4SL5XNK/tTHjKWiUgRowdKSvHxqDErIZAGrfw/ZOdPibeb7YzQ
+	 0w7/RRJ6mQml2Zn4TwuEfl5eednxlNi0R2wNLW2x0Ks3ZqZdYEMBezCWJx5ltIiLYpa4z
+	 V8KfmVYc6dpxc5vGc/BITli4YbnYcd6Lx8WhzjQDK5xLBdtMe5fKGwqxvzLs8/MEVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887704;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=wHvGfT+nrIPl/jpOzibRBs3C/dIIVKOuoeEcZvpO5g4=;
-	b=xMk8GAWf51KAc8YWPxIKtrpwJ/FDZlSDrYkeyaXoNfT1AjKLhPzn/qO9em1iMA6doQWs
-	 4RcrXTTgXPHRtbFjQMzZ/sKtll0wCnTNj5t5f6YtnZ57+TulZJMs7aX+OuZYW9emwD7O4
-	 vM+P86D9/kMi5VCZG/3FgFA5it2gtAwV1RV+Le5a1nA8Y+SBPgdFoIva3MyMCcPpQnp4n
-	 M5/IO84W8rU72LM3drWIJqrxfJ7YRoi0Wemj/zmiXBnMp71knuGtviPbVqChOnysJstlm
-	 4bQKdEs/N8ciERHzZMq+qNHaKYZjUIYUUdBwzPfaMXDnRLLwvG0mvT6G7xKOBMIp0Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887727;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=U7efO9gN+HfewMeV7oqPRU+7YWMu6OGk36857SXTFes=;
+	b=ISSm+DmvmwDuYbQY1gc0NMyY/5UfsmE/6r4cAJedG6q0FuryHqtLjmA7QY7FbUMrbEnB
+	 WAmAdaediEZfrjSvvcazBgRTCIH0cA4HxiOiUlM+MQoRSBzeFSK2wThe3qAl2aPWV0uoL
+	 Czzfh2B1YOyYpmdwS/t6BaoZ8Wfafakb4PCBNpfUgp9rkloRqEgcV6QWGO9J+u66UgyH9
+	 FKjCMDKjSQwYWrVO1x8cTAIwXt3cXb2FyEugsCfezlKUYN9Q3yej4jM76yyYnrlQgAYtR
+	 mLC171wfHvAYUUlgL7OF77S/yaAhJHeeF7zrBp3BLIcUrMBK4SB0GPPwJKLyNNERmGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=YFUc3i1Z;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3BbOYJWb;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818E6606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818E6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MeD5FxW6;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88820606A31A;
+	Mon, 21 Dec 2026 21:15:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88820606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=YFUc3i1Z;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3BbOYJWb
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id F079A1D0019D
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:15:02 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Mon, 21 Dec 2026 16:15:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797887701;
-	 x=1797974101; bh=wHvGfT+nrIPl/jpOzibRBs3C/dIIVKOuoeEcZvpO5g4=; b=
-	YFUc3i1ZBqExyqetTkmXag3WLd856Z7vvFeeZ55VV36NszznlgrIen0NbSotraih
-	RBqf5XX7teWyCUt0vw2wugD/iVDhQ1Ak5V522AWc3WAnxejVU/iXK5fnQWyT8Fcw
-	ewGZK9c91MP3+BkGdWrKVwp04q0NMAKxJgk1I+rss/l9OYGiY3osRBC8nicBXeBX
-	onD6RUkQ4sGtNboM+/aCs/FdzysuhstxlNlQ2J9naCcKixP9I67ccDgliKj1IKga
-	l/ST9K9MQUNOtVCTQSexYZr5x1FqNnQ6Yb8HWrXFOUQt6qZB9fQ33cCYIZe2h9Hq
-	uDHC+oALumD9KCKstxpA3g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797887701; x=
-	1797974101; bh=wHvGfT+nrIPl/jpOzibRBs3C/dIIVKOuoeEcZvpO5g4=; b=3
-	BbOYJWbcXFNBuYV9vf+QBsq0saxR5AaBitiAmKeHXZen71DMMJZ3dVl1c4UpwAeG
-	7FmQtc0QUvz4Ct+jv94ZhekelVARKqq3cdcizLSoas1lKdZcUwo5aWL9+fVjgKna
-	W3Q0tnEgfdkREaf8nVkDUolEgQVftMyBD1UFQSwUzRhz+/77Dk0nOOKSzUvkbmYw
-	3zPl0Xeour6hHnPfvj+PGB2aJn2Zk4k7m+lFHKY84U2/SQXnRoIxQRit7xL3lWlQ
-	1TIBcuXWYTb7pK1DgDNruiRrpNJiHtVT7gqbctdiqxoAA7NyL7RtVd/FgKjH9S/J
-	UGGtEsEP3uERJNqYPXPtQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797887701; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:AVXyvadDBsf2QUnznmDTEpDmxEx+1Kx/eiKinUiPJZ81ckt
-	mlSlHJ/8fKNu6naBTgLyVtRSFDQmL4TsCVHZ7SBClzdBKro/HLTezv5smJiH0+W/
-	kiZwOpZBXMWnkutMSXCtuWNkGoWVvMtpaw8LnHvZwyqScWtj2TTV6qR9IgxzaYO2
-	OpBahCuRMZlHL48B2af3T0OCd7zfJ3Fc5hjxA0qk4odZKAwos81l8V+AukkHJOHd
-	L+ro6fxXymhL8jL89LBkaXECV9dcaUpY9zdy7AMasxduhA7NF9W5oItIWaz6V9JJ
-	DbVGKoX3ZT0olwHOz4wBFT5t2tcK0vw+dyswM6g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:9GqUPh4eE8kaWUyDTdEsULPA+EUy1v4mEm+cDAjXapI=:yvwB756f0s47MrSgJjaAchew1eeUX/O+nsxUXHgcZgA=;
-X-ME-Sender: <xms:1JYpa5v4P_lVV-a5als4kCXXDAa4IQKo2MmVSipUJ4CwO8A7R6EYuw>
-    <xme:1JYpawQqnAtbI_YVJm2ONR24PX0bnoF6QLfFPOpl7ob54HtyUoKBGtWznYcTI7eka
-    0qwhdGkW0vvChYP8NT5JL5R5AOwQJuCnfxyA2hdWyOpCfYcFi_dzwwh>
-X-ME-Received: <xmr:1JYpa3OxLiBTEXvpR3eaX-DGakZG-dOkLgBrceFiIePS-ihHx_u41VjP2FnuzplomVWlyH6dAIbeznwTV_k>
-X-ME-Proxy-Cause: dmFkZTFG+gMSZRd2Jtvyv+WSD9fkiOM/+JZ+xhsri121biJ0HyK0FpZkeu/7+GVy6PmTJW
-    YWnh1tGJ43z3uZ3ZnArCzx+BPbM23M1AZnOD1nfHTA6R8fNe6AVkLRVfLRDkUu1cHV8Iwa
-    4IO7uUD1jY7mQeEwd8zBfuQiCF3/dXJXS/z+wmbI/mTixyFdKJ2EhBzvJr12oWDquOAEAd
-    EUvSQuXZHsQ9hzIYgYQKkEyFKh7PuKEKyFBjNiRVXjAS0INR2MuRnw3sE8uvZBrJa73XNS
-    nIpAPlTUTHOILK1IkibS+nk2ypNVzfFCejV/PK7vpbYzRQaBbcEtL+v+fLnj3Zfyz290pg
-    2Y+mt6KbyKbEDDos7DJnjXEryGkplGALo4Je2Yz5SDoSYVJFErSuEYeFQildfvWyf67BMa
-    RLBO3ow3YyJ+U7X76aU5PGFT9PLripyZ4RskmGetyPH5MtbyjHlpjqiyoc83cj7sgcUpvv
-    orGHGTGvUQI2rGDTQ41R+3Fg4bHzKxWRZ9R/XRtsQoutsDE//m4a/GQcC0Qq/E55XA7BXb
-    3rxJTudWpbqQ+ehciXGKQV8CQvpWwfmIUwIW4MCWoNx88JWC/G5nNs6A+XQCznfti+HFs9
-    Szemu40Nxgz+IUrvwtV2CSlLBp4nUtNOD7ErMMnXFwaJb0VZ9FYV4giuRRiA
-X-ME-Proxy: <xmx:1JYpa9Yt6UXmwmzkRGrPn9u6zRWuK8Ctz4nkyMlRtrEtnqChpkEy1A>
-    <xmx:1JYpa5zbqaCpUNFsGe5xuK-q9gQEEZF-QfLv2NOyu3mZU3pFNOMY1w>
-    <xmx:1JYpawKQndr7wZhAXMY6-IyNteakVgcIs4pmJ7PUbhbKCTnT8JeQHQ>
-    <xmx:1JYpa7qvYsUO8CP4bC7YoGHioR1LlfSzBi_CPcAEx6lKAROldD3b0Q>
-    <xmx:1ZYpa0RT0NhsvzO3tDSzIw6-ZPZV4MHiO2g275m3Ez0QaBI9DSjFKkQe>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 16:15:00 -0500 (EST)
-Date: Mon, 21 Dec 2026 13:15:00 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
- syncs
-Message-ID: <aymVZlK_Hr49TLh0@devvm8761.dkl0.facebook.com>
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
- <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
- <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
- <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
- <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MeD5FxW6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=U7efO9gN+HfewMeV7oqPRU+7YWMu6OGk36857SXTFes=;
+	b=MeD5FxW6aNrgygytYK+9+oZYqZ0n7TEleU3uP0sGIMGL/rPFrJfl+e6GHONOyp
+	g6FJcdVMqOMgBziR8T22LmLU/lw6UjQtgHIN4NdiheGFBdWGiN1JHPEVUxVcHcnU
+	6HBg2GBcDN4Jlj3kkYNLuY0ZZ3bqKwxRK5UHJXGtJOZzk=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgAHtx7olilrR06_AA--.44716S2;
+	Tue, 22 Dec 2026 05:15:20 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wDHsOjllilr8gYzAQ--.48090S2;
+	Tue, 22 Dec 2026 05:15:18 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Pavan Chebbi <pavan.chebbi@broadcom.com>,
+ Michael Chan <michael.chan@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] tg3: rtnl_lock deadlock in tg3_reset_task()
+Date: Tue, 22 Dec 2026 05:15:17 +0800
+Message-ID: <179788771749.243262.15216793041515259081@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,117 +63,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
+X-CM-TRANSID:Bg4BCgAHtx7olilrR06_AA--.44716S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxCF1UKw4UGr45uFy5WF1fCrg_yoW5Gry7p3
+	W3tFy3Ka45Xr1qvFWIg3WrAr1UJa1Fk3y7Gr1xtFsYka1jyr4UKF1IkFyxuFW3Gry3AF9I
+	qw1jg3yUuF4UJFUanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnuOJ7UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUGVwAAs0
 
-On Wed, Dec 09, 2026 at 02:38:09PM +0000, Robin Murphy wrote:
-> On 09/12/2026 8:11 am, Marek Szyprowski wrote:
-> > On 05.12.2026 00:07, Juanlu Herrero wrote:
-> > > Partial syncs may search many hash buckets. Track a conservative size
-> > > bound per bucket and skip those unable to contain the requested range.
-> > > 
-> > > The bound grows on insertion and resets when the bucket empties; ordered
-> > > map/sync/unmap lifetimes keep it conservative. Bucket locking orders
-> > > updates even when later insertions do not change the bound.
-> > > 
-> > > Use the full lookup for overflowing ranges and retry failed searches
-> > > that skipped buckets to preserve diagnostic selection.
-> > > 
-> > > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> > > ---
-> > >   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
-> > >   1 file changed, 47 insertions(+), 9 deletions(-)
-> > > 
-> > > diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-> > > index f5605ac800fbe..e9d72e7dc5e82 100644
-> > > --- a/kernel/dma/debug.c
-> > > +++ b/kernel/dma/debug.c
-> > > @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
-> > >   struct hash_bucket {
-> > >   	struct list_head list;
-> > >   	spinlock_t lock;
-> > > +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
-> > > +	unsigned long max_entry_size;
-> > 
-> > This should be u64 probably to match the type of entry->size.
-> > 
-> > 
-> > >   };
-> > >   /* Hash list to save the allocated dma addresses */
-> > > @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
-> > >   						   struct dma_debug_entry *ref,
-> > >   						   unsigned long *flags)
-> > >   {
-> > > -
-> > >   	struct dma_debug_entry *entry, index = *ref;
-> > > +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
-> > >   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
-> > > +	/*
-> > > +	 * Wrapped ranges and misses after skipping buckets need the full
-> > > +	 * lookup to preserve diagnostic selection.
-> > > +	 */
-> > > +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
-> > > +	bool skipped = false;
-> > > +
-> > > +retry:
-> > > +	entry = __hash_bucket_find(*bucket, ref, containing_match);
-> > > +	if (entry)
-> > > +		return entry;
-> > > +	put_hash_bucket(*bucket, *flags);
-> > > -	for (int i = 0; i < limit; i++) {
-> > > +	for (int i = 1; i < limit; i++) {
-> > > +		unsigned long max_entry_size;
-> > > +
-> > > +		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> > > +		*bucket = &dma_entry_hash[hash_fn(&index)];
-> > > +		if (use_bound) {
-> > > +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
-> > > +			if (max_entry_size < ref->size ||
-> > > +			    max_entry_size - ref->size < min_offset) {
-> > > +				skipped = true;
-> > > +				goto next;
-> > > +			}
-> > > +		}
-> > > +
-> > > +		*bucket = get_hash_bucket(&index, flags);
-> > >   		entry = __hash_bucket_find(*bucket, ref, containing_match);
-> > >   		if (entry)
-> > >   			return entry;
-> > > -		/*
-> > > -		 * Nothing found, go back a hash bucket
-> > > -		 */
-> > >   		put_hash_bucket(*bucket, *flags);
-> > > -		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> > > -		*bucket = get_hash_bucket(&index, flags);
-> > > +next:
-> > > +		min_offset += 1ULL << HASH_FN_SHIFT;
-> > >   	}
-> > > +	*bucket = get_hash_bucket(ref, flags);
-> > > +	if (skipped) {
-> > > +		index = *ref;
-> > Nit: Can we avoid starting the retry from the same bucket that has been
-> > already checked during the first, failed scan here?
-> 
-> Hmm, in fact maybe it's simpler not to view it as a conditional "retry" at
-> all, just an effective reordering of the search - we do one pass scanning
-> just the buckets for which size <= max_entry_size, then a second pass
-> scanning just the buckets for which size > max_entry_size, and in the normal
-> case we simply expect to have found something and returned early before even
-> getting to that second pass.
-> 
-> Thanks,
-> Robin.
-> 
+Hi,
 
-Actually, isn't this vulnerable to another thread removing an
-overlapping mapping between the two passes? Rescanning from the
-beginning can then find the still-live mapping.
+In Linux v7.4-rc4 (7cd8495c0f16), tg3_stop() and tg3_suspend() in
+drivers/net/ethernet/broadcom/tg3.c call tg3_reset_task_cancel() ->
+cancel_work_sync(&tp->reset_task) while holding rtnl_lock(), whereas
+tg3_reset_task() unconditionally blocks on rtnl_lock().
 
-I've reproduced this locally: v2 finds the mapping on retry, while v3
-returns NULL. I'd prefer a full rescan to checking only buckets where
-size > max_entry_size.
+1. Deadlock call paths
+----------------------
+Path A (close / set_channels / suspend holding rtnl_lock):
+  tg3_close()                        (drivers/net/ethernet/broadcom/tg3.c:11872)
+  / tg3_set_channels()               (tg3.c:12830) [both under rtnl_lock()]
+  -> tg3_stop(tp)                    (tg3.c:11780)
+    -> tg3_reset_task_cancel(tp)     (tg3.c:7249, :11784)
+      -> cancel_work_sync(&tp->reset_task) (tg3.c:7252)
 
--- 
-Juanlu Herrero
+  tg3_suspend()                      (tg3.c:18207)
+  -> rtnl_lock()                     (tg3.c:18212)
+  -> tg3_reset_task_cancel(tp)       (tg3.c:18217)
+    -> cancel_work_sync(&tp->reset_task) (tg3.c:7252)
+
+Path B (reset worker acquiring rtnl_lock):
+  tg3_reset_task()                   (tg3.c:11275)
+  -> rtnl_lock()                     (tg3.c:11280)
+
+If tg3_reset_task() is queued or begins executing before tg3_stop() or
+tg3_suspend() acquires rtnl_lock(), tg3_reset_task() blocks on
+rtnl_lock() while tg3_reset_task_cancel() waits indefinitely in
+cancel_work_sync(&tp->reset_task).
+
+2. Why a minimal fix is non-trivial
+-----------------------------------
+- Simply replacing rtnl_lock() in tg3_reset_task() with a
+  rtnl_trylock() / usleep_range() polling loop is fragile, and note also
+  that tg3_stop() (tg3.c:11784) and tg3_suspend() (tg3.c:18217) invoke
+  tg3_reset_task_cancel() *before* tg3_netif_stop() and
+  tg3_timer_stop(), meaning TG3_FLAG_RESET_TASK_PENDING can be cleared
+  while tg3_timer() (tg3.c:11106) or tg3_tx_timeout() (tg3.c:7312) can
+  still call tg3_reset_task_schedule() and re-set the flag / re-arm
+  reset_task.
+- Furthermore, tg3_reset_task() uses rtnl_lock() to synchronize with
+  dev_close() on failure (tg3.c:11318), netdev_lock(tp->dev), and
+  ethtool/interface state transitions across multiple call sites
+  (tg3_remove_one, tg3_shutdown, tg3_io_error_detected).
+
+Possible fix directions:
+- Replace the raw rtnl_lock() + cancel_work_sync() pattern with
+  wiphy/netdev-style trylock/requeue or a dedicated reset serialization
+  state that cancels/stops timer and NAPI before cancelling reset_task
+  (or moves reset_task cancellation outside rtnl_lock() where
+  applicable, while ensuring tg3_reset_task_schedule() cannot re-arm
+  after teardown begins).
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.
+
+Thanks.
+
