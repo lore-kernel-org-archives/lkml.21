@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874958;
-	b=c9zju4rGjpIscY6OqMRhnCbldACAPzdxFDGLYcSJ3M3xcMC+cDSeqX07wEAQQGac/O5d
-	 PAbOshBG+HzF/1ZBkqvzTYO9BKEdVDVONRwWPVxVcIITg2gXZsaBSD+KhaAWgPdwg1Gjh
-	 RhgZCkZCAgRI7C3kbxPUiZJ3SjLrjuFNmaMca8Q8wwnfPmkjFBqz1EDbIepOuXUQTJozr
-	 SafxZ5IDkZiy502HKhrUEMMxvFkvpfXqWTqhsdyrJ4tnmnkeHAdfD/ulpRjiBECPRbNap
-	 xnPx46wTIK4i77SVwwfBhIyybM+NveSZR/s6NCisnL8REPRYBgoqG4SzrooWF1MmDYw==
+	t=1797874963;
+	b=2HjrrSWZlvfnOgcerax+UFVaxhJCVVyiiGCjlyOlnqe4SbFv3bZNM3JFRMuqayHlvXPJ
+	 BURgVrHxleS/yRGZqmanKXZPaskzVdlFv8t0ZidmgJkOl97V9+SHn+DFbnt06C208FKSW
+	 WVTOtP60EWv5p/hC/+lxvpojHJ4casPywdRCWF2GAhWs8BVR14xHakUmFpZVrRUYAtwp3
+	 POjdqEMPu6oGJzhgIdquwPnHW/8L5SMN4Lnq2XFWn3msvnS35wWf5j/2y7DQmYG+iKzSJ
+	 GgmV7IZgl11SoSjG/DdBXZ1mukCw8+W89mdJcWAR4qlfXOcLeF3Gx0rCyODQrDwsJgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wFoQfSTGwNmDIueX36ItvZhCz06PzThYlprkmqP3Yws=;
-	b=GGWGyZO4Q+3fb+XiiiPEwMZwCkFOTW/9WxCEtQrM+RMoPPGAq3/8q/lx8GvZr71h/rrz
-	 /k/deNvulOvSju2j2Ut9ugt9ZOGOj3sOjh4rSLCnHVQZaaXEwjWyugzcuroaO8VPyK9cL
-	 0tlDcSXeg+Ty7eCSbjCjcbLzuS4/jmDRrfQdInanW0Di5zclaBWr6OpPl0xvUzVG5YPnq
-	 kDWtZrtsXCXSI+EzKFkyvQk9f4KR/5RksVBUzIUrrsd1KsvC7Vp91sC9ThEF/dgnhW1Ay
-	 QyLp1n3S2gTjpkwZC69fagxNDEoI5yWJuU6d1XBnaY1zP0POpr/EIafPV/HBER5SSuQ==
+	bh=O/Ci0CYVLkTJzWvfVEQobD9jHfs1g+HFU5kP4pUp7sA=;
+	b=Aoe5jYsU4Bzj2KM3L2Iz88xfa0iD0NxoaKiFNGel04gFhL0x6m7W5CMo20Nk1K/SJ3F5
+	 25hS7KMxpx2MkhFXjmF9EBRy2+WWh7cc/ySnd0H22C95IgBUawIEQ9tESluIcYrMNYQqX
+	 aopGu66k1XV3TNS8M+/YyHl8VACai/yAAXvJmvOXU5gO5T1qCr/IRAq22wpoK9V76Sjlx
+	 5yK6ENjDVmg+j04whaGYp6Y0HpxJHFx9nJimIQD+BR15toDxrnhJpYY+dDoCIu+pzF5eC
+	 nQkZhIgz4piN89Ce8ERDfJZHDQW4NTCkffl/GXrRZsP0QOHTq/He6G3RNy471g/oe8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7mr4q4E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOShB6Fs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A9260730DB;
-	Mon, 21 Dec 2026 17:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C066160730EC;
+	Mon, 21 Dec 2026 17:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7mr4q4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E121F000DD;
-	Mon, 21 Dec 2026 17:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOShB6Fs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75321F000DE;
+	Mon, 21 Dec 2026 17:42:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874958;
-	bh=wFoQfSTGwNmDIueX36ItvZhCz06PzThYlprkmqP3Yws=;
+	s=k20260515; t=1797874963;
+	bh=O/Ci0CYVLkTJzWvfVEQobD9jHfs1g+HFU5kP4pUp7sA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h7mr4q4E7GJNuWvPoVqBtMGeuOypg/1ZGt/OhPZBHk76KCShp1c9RRD3oGnXqVLvX
-	 zBRiROo2RM0438snO+oUSUH0xyoo8AE7yVb8cvO3i+Fnut8YL4AQ6eqXr1uQuprAYa
-	 GIU+9Z8kpRcawR+obU3mCaG7s3KBoV3XUwHL3Y+PPbffuLvrcJBVFHZIMs4K10lLB5
-	 0KbqDld08rUwQigM5tH2do4DZPlciw96rky0LDgLblCcxJeVYE4VimZjZ9avp7yZrf
-	 1RxHV/KhhDCJTV56VDBBQkRFohgpzvEvNID84eXwm552inrgIhnJog9L0g2yfgQEtr
-	 7ewasZ3qn0YdA==
+	b=HOShB6FsgSVYCPsbjhSUQN/0/InWmHTxg+gN642kVNZi7MooO2un1zrOphUyj0VII
+	 96R3ThAQdchmmmXSbDzYTWBISYnYobjwdA176g+aKQeh5LMuJNFbNSj2SbNdR9TpnO
+	 D0xiUmqT4UhCmvP5G1wT+JXHRzJnbqlMqWPdimfY46yyeruSoxotXGRLs+i8jHPI6t
+	 mWf17bKoYfytjRujpvtVATYzx8BYxR6Me4+Vw7Pte1IO9Nci5v5VhG8PCYAL7EmY35
+	 Sydy5u+p9KvDLWCGrsA5qMeAt0JklvCUX80ABeRf1PDv+ObseQTUXhJ790rMHEZ+eg
+	 4j3Jz1sEJ5++w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kate Hsuan <hpa@redhat.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: i2c: imx471: Set max analog gain to 960
-Date: Mon, 21 Dec 2026 12:04:35 -0500
-Message-ID: <20261221171316.1184659-960-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: pcmtest: Use platform_device_register_simple()
+Date: Mon, 21 Dec 2026 12:04:38 -0500
+Message-ID: <20261221171316.1184659-963-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,323 +70,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kate Hsuan <hpa@redhat.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 3942272da7f6896a76ba071d5b7d490067b53c06 ]
+[ Upstream commit 7973a5fb95d106369b8e77ac88c38136b2aeb865 ]
 
-The maximum analog gain was previously restricted to resolve image
-flickering and overexposure issues. With recent developments in
-libcamera, this limit can now be restored to its original value of
-960 to ensure image brightness is properly evaluated and adjusted.
+It's more standard for this kind of device that doesn't need any
+special handling.  This allows us to delete the stub release callback.
 
-Link: https://raw.githubusercontent.com/intel/ipu6-drivers/refs/heads/master/drivers/media/i2c/imx471.c
-Signed-off-by: Kate Hsuan <hpa@redhat.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261007172533.14667-4-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3942272da7f6` to the checked-out **Linux
-7.3.6** tree. It still caps the Sony IMX471 at about **4.57× analog
-gain**. A ThinkPad user tested the exact one-line change to **16×** and
-reported that it corrected dim camera output. The main risk is
-compatibility with older camera software that previously overexposed the
-image at high gain. The upstream commit merges cleanly into this
-checkout. [Hardware
-report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) ·
-[Maintainer’s
-account](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9)
+**Backport `7973a5fb95d1` to the checked-out v7.3.6 tree, with one
+adjustment: pass platform device ID `0` to preserve `pcmtest.0`.** The
+commit fixes a missing reference drop on failed registration. It also
+moves the device and its release callback out of module-owned storage,
+which matters when final device cleanup runs after module unload. The
+upstream ID `-1` would unnecessarily rename the device in sysfs. [Local
+registration path](/home/sasha/linux-cve/sound/drivers/pcmtest.c:732) ·
+[Platform device naming](/home/sasha/linux-
+cve/drivers/base/platform.c:785)
 
-### Phase 1 · Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `media: i2c: imx471`, verb **Set**. Restore the sensor’s
-maximum analog gain code to 960. |
-| 1.2 Tags | `Link:` [Intel’s IMX471 driver](https://raw.githubuserconte
-nt.com/intel/ipu6-drivers/refs/heads/master/drivers/media/i2c/imx471.c).
-`Signed-off-by:` Kate Hsuan `<hpa@redhat.com>` and Sakari Ailus
-`<sakari.ailus@linux.intel.com>`. These are the complete trailers. |
-| 1.3 Body | The author says the 800 limit addressed flicker and
-overexposure, and that libcamera improvements allow 960 to be restored
-for correct brightness adjustment. The message names no kernel version,
-libcamera version, or specific userspace commit. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/02/555) |
-| 1.4 Hidden fix | The neutral subject understates a functional fix. A
-user observed insufficient brightness with the lower cap and tested the
-correction on hardware. [Before-and-after
-report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
-
-### Phase 2 · Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/media/i2c/imx471.c`, one insertion
-and one deletion. The single hunk changes a macro. It edits no function
-body. |
-| 2.2 Before and after | `imx471_init_controls()` advertises a maximum
-of 800 before the change and 960 afterward. Minimum 0, step 1, and
-default 0 are identical. Raising the ceiling does not program maximum
-gain at startup. [Control registration](/home/sasha/linux-
-cve/drivers/media/i2c/imx471.c:722) |
-| 2.3 Mechanism | The V4L2 integer control limits the value delivered to
-`imx471_set_ctrl()`. That callback writes the value directly to sensor
-register `0x0204`. The lower ceiling therefore makes codes 801–960
-unavailable through the control. [V4L2 range
-handling](/home/sasha/linux-cve/drivers/media/v4l2-core/v4l2-ctrls-
-core.c:478) · [Sensor write](/home/sasha/linux-
-cve/drivers/media/i2c/imx471.c:327) |
-| 2.4 Quality | The edit targets the limit responsible for the observed
-symptom. Intel’s driver specifies 960, and a hardware tester
-independently changed the same line. The regression concern is how
-existing auto-exposure software uses the wider range. [Intel driver](htt
-ps://raw.githubusercontent.com/intel/ipu6-
-drivers/refs/heads/master/drivers/media/i2c/imx471.c) · [Tested
-change](https://github.com/BenBJD/imx471-dkms/pull/14) |
+| 1.1 Subject | `ALSA: pcmtest:` · **Use** · Convert the virtual sound
+card to `platform_device_register_simple()`. |
+| 1.2 Tags | `Signed-off-by: Takashi Iwai <tiwai@suse.de>` and `Link:
+https://patch.msgid.link/20261007172533.14667-4-tiwai@suse.de` are the
+complete trailers. There are no reporter, tester, reviewer,
+acknowledgment, `Fixes`, or stable trailers. |
+| 1.3 Body | Iwai describes standardizing device registration and
+removing an empty release callback. The message gives no symptom,
+affected version, crash trace, or test result. |
+| 1.4 Hidden fix | The conversion changes who owns the device until its
+last reference is dropped. It also selects a registration helper that
+balances the initial reference on failure. Both differences are
+verifiable in v7.3.6. [Old registration contract](/home/sasha/linux-
+cve/drivers/base/platform.c:888) · [New helper’s error
+path](/home/sasha/linux-cve/drivers/base/platform.c:970) |
 
-### Phase 3 · Git history
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both local `HEAD` and the candidate’s parent attribute the
-800 definition to `be1589e567ae`, which introduced the driver. Ancestry
-checks place its first mainline release in v7.3. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introduction identified by blame. The driver entered
-mainline with 800. Its v4 submission explicitly records lowering the
-limit to mitigate flicker. [Original driver cover
-letter](https://lore.kernel.org/linux-
-media/20260609124926.1038981-1-hpa@redhat.com/) |
-| 3.3 File history | Local history contains two subsequent fixes.
-`b272a1780e85` corrected error handling for exposure and vertical
-blanking. `3df0e313f8c6` corrected the width of the **digital** gain
-enable register. Neither corrects the analog limit. |
-| 3.4 Author | Kate Hsuan introduced the driver, authored the digital-
-gain fix, and is its listed maintainer. Sakari Ailus, the second
-signatory, maintains V4L2 camera sensor drivers. [IMX471
-maintainership](/home/sasha/linux-cve/MAINTAINERS:25568) · [V4L2 sensor
-maintainership](/home/sasha/linux-cve/MAINTAINERS:28599) |
-| 3.5 Dependencies | No additional kernel commit is required. The
-candidate only changes an existing constant and merges into the local
-driver. Userspace compatibility is a separate consideration assessed
-below. |
+| 2.1 Inventory | One file, `sound/drivers/pcmtest.c`, **10 insertions
+and 13 deletions**. Four hunks cover the release callback, declarations,
+`mod_init()`, and `mod_exit()`. |
+| 2.2 Before and after | **Hunk 1** removes the empty callback. **Hunk
+2** replaces the static device object with a pointer and shares the
+driver-name constant. **Hunk 3** registers a core-allocated device,
+propagates `PTR_ERR()` on failure, and unregisters the returned pointer
+if driver registration fails. **Hunk 4** uses that pointer at module
+exit. |
+| 2.3 Mechanism | The old `platform_device_register()` initializes a
+reference even when adding the device fails. pcmtest then cleans up
+debugfs and its pattern buffers but skips `platform_device_put()`. The
+new helper drops that reference. On successful registration, the
+platform core owns the allocated device, a copy of its name, and its
+release function through final cleanup. [Driver
+unwind](/home/sasha/linux-cve/sound/drivers/pcmtest.c:729) · [Platform
+allocation](/home/sasha/linux-cve/drivers/base/platform.c:630) |
+| 2.4 Quality and risk | The ownership change is contained. The
+compatibility issue is the ID: the old static initializer gives it `0`,
+producing `pcmtest.0`. Upstream passes `-1`, producing `pcmtest`. The
+bus uses that name for its sysfs link. Passing `0` preserves the path
+and both lifetime fixes. [Naming switch](/home/sasha/linux-
+cve/drivers/base/platform.c:785) · [Bus link
+creation](/home/sasha/linux-cve/drivers/base/bus.c:583) |
 
-### Phase 4 · Mailing lists and hardware evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, v1, posted September 2, 2026. The retrieved thread contained
-only the submission, with no reviewer objections, requested changes, or
-stable nomination. [Patch thread](https://lore.kernel.org/linux-
-media/20260902070653.29186-1-hpa@redhat.com/) |
-| 4.2 Recipients | Mauro Carvalho Chehab, Hans de Goede, and Sakari
-Ailus were addressed. `linux-media` and `linux-kernel` were copied.
-Sakari signed the committed patch. There is no independent `Reviewed-
-by:` or `Tested-by:` trailer on this commit. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/09/02/555) |
-| 4.3 Bug report | One reporter on a ThinkPad X9 15p explicitly tested
-both caps. They reported dim output with libcamera at 800 and corrected
-brightness at 960. Some low-light green tint persisted with icamera.
-Kate separately reported that an earlier setup produced a white image at
-gain 960 and maximum exposure 1280. [Reporter’s
-comparison](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) ·
-[Kate’s
-observations](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9) |
-| 4.4 Related work | This was a standalone kernel patch. Libcamera’s
-IMX471 helper implements `1024 / (1024 − code)`, measured on hardware
-through code 800. That gives 4.57× at 800 and 16× at 960. The separate
-hardware report supplies the evidence for improved brightness at 960.
-[Libcamera helper and measurements](https://github.com/libcamera-
-org/libcamera/commit/e64b507de18774352cbe0bdfd51b637b00a56873) |
-| 4.5 Stable discussion | The stable archive mirror returned no match
-for `imx471 "analog gain"`. A broader search found discussion of other
-IMX471 changes. I found no stable-specific technical objection or
-endorsement for this change. [Stable archive search](https://lore-
-kernel.gnuweeb.org/stable/?q=imx471+%22analog+gain%22) |
-
-### Phase 5 · Code semantics and reachability
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | No function is modified. `imx471_init_controls()`
-consumes the constant, and `imx471_set_ctrl()` programs the selected
-gain. |
-| 5.2 Callers | The I²C driver invokes `imx471_probe()`, which calls
-`imx471_init_controls()`. V4L2 invokes `imx471_set_ctrl()` through
-`.s_ctrl`. Stream startup also applies the configured controls.
-[Probe](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:860) ·
-[Callback](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:366) ·
-[Stream startup](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:601) |
-| 5.3 Callees | `v4l2_ctrl_new_std()` registers the range. The callback
-checks `pm_runtime_get_if_in_use()` before calling `cci_write()` with
-`ctrl->val` and the 16-bit analog gain register. [Driver
-callback](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:300) |
-| 5.4 Reachability | A camera process with device-node access can query
-the maximum and set gain through ordinary V4L2 subdevice ioctls.
-`VIDIOC_S_CTRL` reaches V4L2 validation, then the driver’s `.s_ctrl`
-operation. The control path has no capability check of its own.
-[Subdevice ioctls](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-subdev.c:677) · [Control
-dispatch](/home/sasha/linux-cve/drivers/media/v4l2-core/v4l2-ctrls-
-core.c:2711) |
-| 5.5 Similar patterns | Sibling drivers also supply sensor-specific
-limits to this control. IMX319 uses 960 and IMX258 uses 480. The
-evidence for choosing 960 here comes from the IMX471 vendor driver and
-hardware test. [IMX319](/home/sasha/linux-
-cve/drivers/media/i2c/imx319.c:51) · [IMX258](/home/sasha/linux-
-cve/drivers/media/i2c/imx258.c:48) |
+| 3.1 Blame | `315a3d57c64c` introduced the static device, empty release
+callback, and registration call with the original driver. It first
+appeared in the v6.5 development cycle and is an ancestor of this
+checkout. |
+| 3.2 Fixes target | The candidate has no `Fixes:` target.
+Independently, `4ff036f95238` identified the same missing put and added
+it. `2724fbc90e5c` reverted that change while the maintainer pursued a
+driver-core solution. The local core still explicitly requires the
+caller to drop the reference. |
+| 3.3 Related history | `d5d5f80416a3` fixed debugfs and pattern-buffer
+unwind. `67285ef93662` fixed a sound-card leak in `pcmtst_probe()`.
+Those fixes cover different resources. |
+| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a sound subsystem
+maintainer and Ivan Orlov as the pcmtest maintainer. Iwai’s local
+history includes both the pcmtest probe-leak and PCM-pointer fixes.
+[Sound maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) · [pcmtest
+maintainer](/home/sasha/linux-cve/MAINTAINERS:29087) |
+| 3.5 Prerequisites | The helper and error-pointer APIs exist locally.
+All four hunks apply, and the patched driver compiles against this tree
+without importing another series member. |
 
-### Phase 6 · Local applicability
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
-Line 44 still defines `IMX471_ANA_GAIN_MAX` as 800. [Local
-definition](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:44) |
-| 6.2 Backport difficulty | The upstream commit’s normal three-line-
-context diff passes `git apply --check`. The supplied 20-line-context
-rendering fails because it includes the independently corrected digital-
-gain register width. I verified a three-way merge against `HEAD`
-produces **only** the intended 800-to-960 change and preserves that
-local correction. |
-| 6.3 Equivalent fix | The local file history, definition, and control-
-registration path confirm that no equivalent fix has raised the
-effective analog gain ceiling. |
+| 4.1 Submission and revisions | `b4 dig` matched **v3 3/7** by patch
+ID. The cover letter says patch 3 was added in v2 as a simplification.
+Its v2 and v3 diffs have identical patch IDs. The retrieved replies
+discuss patch 7. I found no objection, test report, or stable nomination
+for patch 3 in those threads. [Submission](https://lore.kernel.org/all/2
+0261007172533.14667-4-tiwai@suse.de/) · [Revision history](https://lore.
+kernel.org/all/20261007172533.14667-1-tiwai@suse.de/) |
+| 4.2 Participants | `b4 dig -w` listed Iwai, `linux-
+sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. The
+retrieved discussion establishes no independent review of this patch. |
+| 4.3 Bug report | In April, Guangshuo Li reported the registration
+reference leak from static analysis and manual review. Iwai’s replies
+explain the subsequent revert. I found no runtime incident or affected-
+user count in that thread. [Original report and discussion](https://lore
+.kernel.org/all/20260415193138.3861297-1-lgs201920130244@gmail.com/) |
+| 4.4 Series | Patch 2 fixes the separate `snd_card` probe leak. Its
+reporter and evidence belong to patch 2. The cover letter explicitly
+distinguishes the two changes. [Patch
+2](https://lore.kernel.org/all/20261007172533.14667-3-tiwai@suse.de/) |
+| 4.5 Stable history | The stable archive returned correspondence about
+the earlier missing-put fix. The candidate-subject query returned no
+match. Some archive requests failed, so an exhaustive absence of later
+discussion is unverified. |
 
-### Phase 7 · Subsystem
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change affects the Sony IMX471 media I²C sensor driver, built with
-`CONFIG_VIDEO_IMX471`. [Kconfig](/home/sasha/linux-
-cve/drivers/media/i2c/Kconfig:292) |
-| 7.2 Activity | The latest 20 local `drivers/media/i2c` history entries
-include ongoing sensor fixes. The IMX471 file itself has three local
-commits, its introduction and the two corrections identified in Phase 3.
+| 5.1 Functions | `mod_init()` and `mod_exit()` change.
+`pcmtst_pdev_release()` is removed. No PCM operation or probe function
+body changes. |
+| 5.2 Callers | `module_init()` and `module_exit()` register the
+lifecycle entry points. The device core calls the old callback through
+`dev->release`. [Lifecycle declarations](/home/sasha/linux-
+cve/sound/drivers/pcmtest.c:762) · [Device release](/home/sasha/linux-
+cve/drivers/base/core.c:2616) |
+| 5.3 Callees | `platform_device_register_simple()` delegates to
+`platform_device_register_full()`, which allocates the device and
+handles add failures. `platform_device_unregister()` deletes the device
+and drops its reference. [Helper contract](/home/sasha/linux-
+cve/include/linux/platform_device.h:208) · [Unregister
+implementation](/home/sasha/linux-cve/drivers/base/platform.c:908) |
+| 5.4 Reachability | With `CONFIG_DEBUG_KOBJECT_RELEASE`, the last put
+schedules delayed cleanup using work embedded in the kobject. The module
+unload path can free pcmtest’s data and text after `mod_exit()` returns,
+before that work finishes. The old embedded device and callback
+therefore have a concrete lifetime hazard. Direct module load and unload
+require `CAP_SYS_MODULE`. [Delayed cleanup](/home/sasha/linux-
+cve/lib/kobject.c:701) · [Module unload](/home/sasha/linux-
+cve/kernel/module/main.c:804) · [Module memory
+release](/home/sasha/linux-cve/kernel/module/main.c:1397) |
+| 5.5 Similar patterns | The local ALSA dummy and loopback drivers both
+use `platform_device_register_simple()` with explicit numeric instance
+IDs. [Dummy](/home/sasha/linux-cve/sound/drivers/dummy.c:1181) ·
+[Loopback](/home/sasha/linux-cve/sound/drivers/aloop.c:2052) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The static device, empty callback, and missing put are
+present in this checkout. [Static device](/home/sasha/linux-
+cve/sound/drivers/pcmtest.c:608) |
+| 6.2 Application | `git apply --check --verbose` accepted all four
+hunks with line offsets. I compiled both the upstream form and the ID-
+preserving form as `pcmtest.o` against the local build tree. |
+| 6.3 Equivalent fixes | The local driver still takes the unbalanced
+registration-error path and unregisters a module-owned device. Neither
+the probe fix nor the debugfs module-pin fix resolves those two issues.
 |
 
-### Phase 8 · Impact and risk
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users capturing images through this sensor driver.
-The direct brightness comparison came from a ThinkPad X9 15p with an
-IMX471. [Hardware
-report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
-| 8.2 Trigger | During capture, the scene requires more analog gain than
-code 800 permits. Ordinary camera use reached this condition in the
-report. It is independent of timing or a race. Frequency across
-installations is unknown. |
-| 8.3 Severity | **MEDIUM.** The verified failure is visibly
-underexposed camera output under ordinary lighting conditions reported
-by the tester. That materially impairs the camera’s function. [Observed
-symptom](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
-| 8.4 Trade-off | The benefit is substantial for affected users. Kernel
-integration risk is low. The meaningful compatibility risk is earlier
-auto-exposure software selecting excessive gain. The direct brightness
-comparison, vendor limit, and retention of the existing default favor
-backporting. [Hardware
-comparison](https://github.com/BenBJD/imx471-dkms/pull/14) · [Earlier
-overexposure](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9) |
+| 7.1 Criticality | **PERIPHERAL.** `CONFIG_SND_PCMTEST` selects a
+virtual ALSA test driver and depends on `DEBUG_FS`. The affected code
+manages that driver’s device. [Kconfig](/home/sasha/linux-
+cve/sound/drivers/Kconfig:112) |
+| 7.2 Activity | The latest 20 commits under `sound/drivers/` include
+pcmtest changes to its enable parameter, fill mode, debugfs file
+ownership, probe cleanup, and PCM pointer handling. The device ownership
+pattern dates to the driver’s introduction. |
 
-### Phase 9 · Stable criteria and decision
+### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For:** a local, reachable limit causes a reported
-hardware problem, the exact edit was tested, Intel uses 960, and the
-change merges cleanly. **Against:** 800 was a deliberate workaround, and
-the maintainer observed overexposure on an earlier setup.
-**Unresolved:** the minimum compatible libcamera version, behavior
-across all older camera stacks, and the number of affected
-installations. I did not run a local camera test. |
-| 9.2 Stable rules | The six criteria are assessed below against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7). |
-| 9.3 Exception | Hardware-specific functional correction to an existing
-driver. The demonstrated brightness defect supplies the normal real-bug
-justification without relying on an automatic exception. |
-| 9.4 Decision | Backport the upstream commit to this checkout. The
-exact change has demonstrated user benefit, and the merge preserves the
-local digital-gain fix. |
+| 8.1 Population | Systems that enable pcmtest. The unload hazard
+concerns modular builds. The workspace’s current `.config` disables
+pcmtest, but the checked-out tree supports it as a module. |
+| 8.2 Trigger | The reference leak needs a failed device registration
+during initialization. The demonstrated source-level unload hazard
+involves deferred final cleanup. Ordinary PCM reads and writes do not
+call the changed functions. Trigger frequency in deployed systems is
+unverified. |
+| 8.3 Severity | **HIGH** for possible access to freed module storage
+during deferred cleanup. **LOW** for the isolated failed-initialization
+reference leak. The source establishes the lifetime mismatch. I did not
+observe a crash or verify a security exploit. |
+| 8.4 Trade-off | The affected population is narrow, but the conversion
+removes a memory-lifetime hazard and gives the error path a balanced
+reference. Regression risk is low with ID `0`. The verbatim upstream
+patch carries the additional sysfs rename. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Vendor value agrees, and a
-hardware user tested the identical one-line change. |
-| Fixes a real user bug | PASS | The user compared brightness with both
-gain ceilings. |
-| Important issue | PASS | Medium-severity impairment of the camera’s
-primary function in reported lighting conditions. |
-| Small and contained | PASS | One macro in one driver, `+1/−1`. |
-| No new feature or API | PASS | Corrects the advertised range of an
-existing V4L2 control. |
-| Applies to this tree | PASS | Normal-context patch check and three-way
-merge both succeeded. |
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a previously documented reference leak, a
+separately traceable deferred-release hazard, a small change, existing
+helper support, clean application, and successful object builds.
+**Against:** limited driver exposure and the upstream device rename.
+**Unresolved:** runtime incidence, an in-kernel lifetime test, and
+whether any external consumer relies on `pcmtest.0`. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS** for the ID-
+preserving conversion at source, compile, and mocked control-flow level.
+In-kernel execution remains unverified. **2. Real bug — PASS**,
+confirmed reference imbalance and module/device lifetime mismatch. **3.
+Important issue — PASS**, possible access to freed storage. **4. Small
+and contained — PASS**, one driver, +10/−13. **5. No new feature or API
+— PASS**, existing helper and preserved device name. **6. Applies
+locally — PASS**, dry-run application and object compilation succeeded.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7) |
+| 9.3 Exceptions | None applies. The justification is device lifetime
+and error-path correctness. |
+| 9.4 Decision | Take the conversion for v7.3.6 with
+`platform_device_register_simple(SND_PCMTEST_DRIVER, 0, NULL, 0)`. |
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited `origin/master`
-  history. `git show` verified the author, commit body, trailers, and
-  upstream SHA. The retrieved submission corroborated the stated intent.
-- **Phase 2.** `git show --numstat`, the single diff hunk, and searches
-  for the macro and gain register verified the scope, default, control
-  range, and register write.
-- **Phase 3.** `git blame` on `HEAD` and the candidate’s parent
-  identified `be1589e567ae`. `git merge-base --is-ancestor` placed it in
-  `HEAD` and v7.3-rc1, after v7.2. Path-limited file, author, and
-  subject histories, individual commit bodies, and `MAINTAINERS`
-  verified the related fixes and maintainership.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch-ID
-  match, single revision, recipients, and one-message thread. Direct
-  lore web access was blocked. The saved thread, mailing-list copy, and
-  archive mirror supplied the records. The vendor source, Bugzilla
-  comments 8–9, downstream PR diff, and libcamera helper verified the
-  hardware limit, test results, historical concern, and gain
-  calculation. The stable mirror’s HTML query supplied the search result
-  after its exact-subject feed failed.
-- **Phase 5.** Semcode was unavailable. Source searches and function
-  reads traced probe, registration, query, integer validation, control
-  dispatch, runtime power handling, stream startup, and the sensor
-  write. The sibling-driver definitions verified the comparison.
-- **Phase 6.** `git describe --exact-match HEAD`, the Makefile, the
-  local macro, file history, and the diff from the candidate’s parent
-  verified the target and its sole contextual difference. Both patch-
-  context checks completed. A temporary three-way file merge verified
-  the result byte-for-byte against local `HEAD` with only `800` replaced
-  by `960`.
-- **Phase 7.** The local Kconfig, driver Makefile, and last 20 path-
-  limited media I²C commits verified the configuration scope and
-  subsystem activity.
-- **Phase 8.** The hardware report, maintainer’s reply, and traced
-  device-node control path support the population, trigger, severity,
-  and compatibility assessment. A minimum safe userspace version and
-  deployment-wide incidence remain **unverified**.
-- **Phase 9.** Compared those findings with the checkout’s stable-kernel
-  rules. The testing evidence is the published hardware comparison. No
-  local build or hardware run was performed.
+- **Phase 1.** Matched the supplied subject to
+  `7973a5fb95d106369b8e77ac88c38136b2aeb865` and read its complete
+  message and trailers.
+- **Phase 2.** Inspected the Git diff and numstat, then read the
+  platform allocation, naming, registration, rollback, and release
+  implementations. Initial reads hit a sandbox space error and succeeded
+  on retry.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  history, and ancestry checks. The introducing commit is absent from
+  v6.4 and present in v6.5-rc1 and `HEAD`. Read the earlier leak fix,
+  its revert, the init-unwind fix, the probe fix, and the maintainer
+  entries.
+- **Phase 4.** Ran `b4 dig` with `-a`, `-w`, and `-m`. Read the v2 and
+  v3 mailboxes and the six-message April thread. Compared patch IDs and
+  queried the stable archive for both subjects. Direct web reads failed
+  and some `b4` requests returned HTTP 503. The retrieved messages
+  support the discussion findings above, while exhaustive archive
+  coverage remains unverified.
+- **Phase 5.** Semcode was unavailable. Traced the callers and callees
+  directly through pcmtest, platform and device core, kobject release,
+  module unload, and async synchronization. Checked sibling drivers, PCM
+  operation tables, and sysfs link construction.
+- **Phase 6.** Verified the tag, SHA, Makefile version, local source,
+  and clean patch application. Built both temporary variants and checked
+  their object references to platform registration and unregistration.
+  The two variants differed only in the device ID.
+- **Phase 7.** Checked Kconfig, the driver Makefile, `MAINTAINERS`, the
+  pcmtest documentation and selftest, and the latest 20 subsystem
+  commits.
+- **Phase 8.** Checked the local `.config`, privilege checks, deferred-
+  work implementation, and module memory release. The host ran a
+  different kernel and the checkout lacked a bootable v7.3.6 image.
+  Runtime failure, deployment frequency, and external sysfs consumers
+  remain **unverified**.
+- **Phase 9.** Compared the result with the local stable rules. A
+  temporary harness exercised the actual patched `mod_init()` and
+  `mod_exit()` bodies with mocked helpers. Both variants passed six
+  cases covering disabled initialization, buffer failure, debugfs
+  failure, device-registration failure, driver-registration failure, and
+  successful initialization followed by teardown. These tests verify
+  control flow and error propagation. Kernel-managed deferred release
+  was assessed from source.
 
 **YES**
 
- drivers/media/i2c/imx471.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/drivers/pcmtest.c | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/media/i2c/imx471.c b/drivers/media/i2c/imx471.c
-index b442b083286d5..180a2449851f9 100644
---- a/drivers/media/i2c/imx471.c
-+++ b/drivers/media/i2c/imx471.c
-@@ -41,7 +41,7 @@
- /* Analog gain control */
- #define IMX471_REG_ANALOG_GAIN			CCI_REG16(0x0204)
- #define IMX471_ANA_GAIN_MIN			0
--#define IMX471_ANA_GAIN_MAX			800
-+#define IMX471_ANA_GAIN_MAX			960
- #define IMX471_ANA_GAIN_STEP			1
- #define IMX471_ANA_GAIN_DEFAULT			0
+diff --git a/sound/drivers/pcmtest.c b/sound/drivers/pcmtest.c
+index a42d9d818e4ad..66bee8a2ce343 100644
+--- a/sound/drivers/pcmtest.c
++++ b/sound/drivers/pcmtest.c
+@@ -465,10 +465,6 @@ static snd_pcm_uframes_t snd_pcmtst_pcm_pointer(struct snd_pcm_substream *substr
+ 	return bytes_to_frames(substream->runtime, v_iter->buf_pos);
+ }
  
+-static void pcmtst_pdev_release(struct device *dev)
+-{
+-}
+-
+ static int snd_pcmtst_pcm_prepare(struct snd_pcm_substream *substream)
+ {
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
+@@ -605,15 +601,14 @@ static int pcmtst_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
+-static struct platform_device pcmtst_pdev = {
+-	.name =		"pcmtest",
+-	.dev.release =	pcmtst_pdev_release,
+-};
++#define SND_PCMTEST_DRIVER	"pcmtest"
++
++static struct platform_device *pcmtst_pdev;
+ 
+ static struct platform_driver pcmtst_pdrv = {
+ 	.probe =	pcmtst_probe,
+ 	.driver =	{
+-		.name = "pcmtest",
++		.name = SND_PCMTEST_DRIVER,
+ 	},
+ };
+ 
+@@ -729,12 +724,14 @@ static int __init mod_init(void)
+ 	err = init_debug_files(buf_allocated);
+ 	if (err)
+ 		goto err_free_patterns;
+-	err = platform_device_register(&pcmtst_pdev);
+-	if (err)
++	pcmtst_pdev = platform_device_register_simple(SND_PCMTEST_DRIVER, -1, NULL, 0);
++	if (IS_ERR(pcmtst_pdev)) {
++		err = PTR_ERR(pcmtst_pdev);
+ 		goto err_clear_debug;
++	}
+ 	err = platform_driver_register(&pcmtst_pdrv);
+ 	if (err) {
+-		platform_device_unregister(&pcmtst_pdev);
++		platform_device_unregister(pcmtst_pdev);
+ 		goto err_clear_debug;
+ 	}
+ 
+@@ -753,7 +750,7 @@ static void __exit mod_exit(void)
+ 	free_pattern_buffers();
+ 
+ 	platform_driver_unregister(&pcmtst_pdrv);
+-	platform_device_unregister(&pcmtst_pdev);
++	platform_device_unregister(pcmtst_pdev);
+ }
+ 
+ MODULE_DESCRIPTION("Virtual ALSA driver for PCM testing/fuzzing");
 -- 
 2.53.0
 
