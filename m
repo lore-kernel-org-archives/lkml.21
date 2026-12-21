@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874083;
-	b=eVtYKIXQM8dJGcqxujsZfVG2leqMTicZLd2MRxPGT++cu7Oynxn3OL3J10yuV7+/OjPp
-	 d6aKM3wpnzMP/VB08Fnjor2G3nZj/5+xaCq9UXrcjpHg/UDsVhaJLJn4TwgrUzUMdfVAQ
-	 3xkuPJsF6UikZDJaZ190SNw/nc0vfkLTZw2hEqSYKCvNj+0szgJ73L2HITV0DlLZylYKi
-	 9k6MH2kwTHY+lkD1QTEELChkLDBmm7sNPX/mdld1sNBOWNDO8hosviPBe9GhiNz7zOlXb
-	 4xGtHA+zVsZpTdRg0Tx3ExP3bPC23FKZQukZmnAEbfcw0NoofANQzPS/Nox+PPy1pvQ==
+	t=1797874080;
+	b=mkKzmJtstFZmyAbJPNS9JhLPgJL/zk9DSa/S8iHFAoePNSKjLLBLJ/dZpK4+xEQbVzVs
+	 SZWSlksPGoIBZJGPNFYZfMYT3Y0OjOnmZ24QqSpV5Om2JnooizOcgWYeGeQRMRbICpsQV
+	 FAJMGgO+ruc/SlLi+ySgiOaMr9aerLvAW7e6KxEsyCpgIBYP58JEXKeDXdqb2s9J2t5AK
+	 Q10Ykozta76pjIdGUiI2bIgyVuC70TeCZZGkBWJgEkXFNfW1q17eBikSqU15e7W6XTBlq
+	 MpPyK0BeWzlCJoGguU4ef+oXxBTWSAy2JaOgUfGlNbL+GHI+NfodWxDdIDgpMUGE9eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874080;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
-	b=rXdVRb3oitM8arzFHkv7JGPDviteUlHDIFzhKgLV7I9VKcpQBwwPaDih0iGyVX72HP8p
-	 +yJEO7c3TGVR8uxEZdKXU84MXPJHYa+j+RaHRoI03cBVUrFwAnw5kx1N+rxknR7KtzVRT
-	 v5UmHPT5OQZHKbt5x4tQyxUA2t+Bzvrbc6+zAzn9+vcefit/zmSjYHZ/TniwP3M714/YU
-	 8p7eabiygaf9Cjb8mumXLw7O0sRr9CTulBv+58YE7UvHFTIleKyx8jfED//t+d+IeinUz
-	 rFZEcv7Bw+XdZ+d+0iMX5JUAoBktKLJ86ALsdWLkkWH46jSr8ip45AiyrE0U8fmJ/1g==
+	bh=9mMkZDVMQi7svqwZYq4RpkJ1UH8HUCUeYaZI/dk277g=;
+	b=mQv12HMjCuXIFdUqDlpvkD7hX4wuFpT2e14nBqg+SIakPHPfQsT5ksM92r51wL/NpwQ3
+	 48V5CiUB68qHfW3jwlqS/lVhY+6CfMfSoVnPAzgz2WjflE1qQYQSDq+3UFCgDL4P3s6x7
+	 GTj9Ni14bTNzE7hK6D8SFlV3YY1zNENiAX9ktYSoEa/2VtBuBHhcsljg/1eHxaOWmoPIh
+	 W80rW3bFz369/qWctw06aXmvx1aZYRU7IZelJPLdsvJMc3dh7FQKrEUuQd+pEsq2KpJWK
+	 QmbG+t+cdgtRnQqwszUdDBHygGfNm9HVKtpLuqGpwhp9L9nQc820Iixt8lmHf/J5cwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1ZxD5cm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BF66090858;
-	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA8606C8BE;
+	Mon, 21 Dec 2026 17:28:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8111F000DB;
-	Mon, 21 Dec 2026 17:28:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1ZxD5cm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF83B1F000D9;
+	Mon, 21 Dec 2026 17:27:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874083;
-	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
+	s=k20260515; t=1797874080;
+	bh=9mMkZDVMQi7svqwZYq4RpkJ1UH8HUCUeYaZI/dk277g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IkhIOtMx391OVyg9XcMpUiyNovsESc30lIFpuBnOa6NdAIHYcqYAyezqVfNWvVMWi
-	 81DyAptJvXjGwsRbnfagVN7GBEslRKWTgMhag3D1X6YYn4C9FSBDPROkB/kPdR9VsR
-	 P0BqKMCyns2oPNa9bo0Qqybxa44LnDNl3PEyoFnewkLlKmYXyssi7QakrWbrPBMCCT
-	 FOHX3nMvzUTvdchwYHrPfdgd/sfO8cF7qK1LWRcqf8C0Px8joFmWfhss8ViXzkY0dG
-	 fzOK1scjYOn6aZWGlNTdrt4yJy/J9+OarW/77YhDhgJlHKXO3EDcHK/N7MTK+upmfc
-	 3cQsI+B0RN/cw==
+	b=U1ZxD5cmC09TO56MDf+eJWc223CSo+Z26qmBNLfspE4he8KeVY17a6AHbSrH8yxG9
+	 jd7rPSs7V7t717XL1ldHhQf/8r61MMNluI46k4tH+F9LtfMNdXhdmtvPZzIu6M8tlQ
+	 WUHyJRsKAV5/v5Fas0cCqJLsAseE1wAiYU4JjFr83YlyPrlQ6QMkwbgD8jQVKmuGVf
+	 8KbOa6zUdp3P/9T4/eyR2qOCYZr9obk+JUt/b/KdVMDdJVWbq9sSvK7BjiLYykP52F
+	 mItliZRLIkGsWOW2b12YKIQup62HTtJJxI+8vJfflxP6U7RdcYkjCzIIoXchnskd5z
+	 XQRyBKL5H9DKQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
-	Sheetal <sheetal@nvidia.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	alsa-devel@alsa-project.org,
-	linux-tegra@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/tegra: Add Tegra268 HDMI/DP codec ID
-Date: Mon, 21 Dec 2026 11:56:25 -0500
-Message-ID: <20261221171316.1184659-470-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211_hwsim: send config events to the radio's net namespace
+Date: Mon, 21 Dec 2026 11:56:23 -0500
+Message-ID: <20261221171316.1184659-468-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,287 +75,370 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-[ Upstream commit 42bbdb212cb37d3653ef7542114b8cd3e6263657 ]
+[ Upstream commit eb0a9f21deb3632d9285bbc80a3adb6e87c4c0ab ]
 
-The Tegra268 HDMI/DP HDA codec reports codec ID 0x10de0037, which is
-not present in the Tegra HDMI codec driver's device table. Add this
-ID so the driver can bind to the Tegra268 codec.
+hwsim_mcast_config_msg() falls back to genlmsg_multicast() when it has no
+genl_info, and that only reaches init_net. A radio in another namespace
+therefore has its DEL_RADIO announced in init_net, while its own namespace
+hears nothing.
 
-Tegra268 uses the same HDMI/DP codec programming model as Tegra234.
-Reuse MODEL_TEGRA234 to enable DP MST, dynamic pin output assignment
-and HDMI interrupt trigger control for Tegra268.
+Multicast to wiphy_net() instead, the net that GET and DUMP already filter
+on. Tested with a config-group listener in each namespace, on a base and a
+patched kernel.
 
-Signed-off-by: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
-Signed-off-by: Sheetal <sheetal@nvidia.com>
-Link: https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Assisted-by: Claude:claude-opus-5 codeql
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Link: https://patch.msgid.link/20260904140300.3402053-1-maoyixie.tju@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `42bbdb212cb37` to the checked-out v7.3.6 tree.** Its Tegra
-HDMI driver already implements the required codec model, but its device
-table cannot match `0x10de0037`. The patch applies cleanly and the
-patched driver object compiles. A test using v7.3.6’s actual HDA
-matching function confirmed that the new ID selects `MODEL_TEGRA234` and
-all 13 existing entries retain their mappings. Physical playback on
-Tegra268 remains unverified.
+I recommend backporting `eb0a9f21deb36` to the checked-out **v7.3.6**
+tree. When a simulated radio is automatically deleted in a non-initial
+network namespace, its listener misses `DEL_RADIO`, while a listener in
+`init_net` can receive the radio’s ID and name. The author verified the
+delivery error with listeners in both namespaces. All seven patch hunks
+apply cleanly, and I compiled the patched driver object against this
+checkout.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: hda/tegra`. Action `Add`. The stated
-  intent is to bind the existing Tegra HDMI/DP driver to the Tegra268
-  codec.
-- **1.2 Record:** The trailers, in order, are `Signed-off-by: Anupama
-  Kunkulagunta <akunkulagunt@nvidia.com>`, `Signed-off-by: Sheetal
-  <sheetal@nvidia.com>`, `Link:
-  https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com`,
-  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original submission](https://patch.msgid.link/20261104
-  102955.1089991-1-sheetal@nvidia.com)
-- **1.3 Record:** The author identifies the hardware-reported ID and
-  states that Tegra268 uses Tegra234’s programming model. The described
-  failure is specific to driver binding. The message gives no affected
-  kernel version, crash trace, or playback test result.
-- **1.4 Record:** The subject describes the change directly. It corrects
-  a missing device match without changing executable code.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: mac80211_hwsim`. Action `send`. The
+stated intent is to deliver configuration events in the radio’s network
+namespace. |
+| 1.2 Tags | `Assisted-by: Claude:claude-opus-5 codeql` · `Signed-off-
+by: Maoyi Xie <maoyixie.tju@gmail.com>` · `Link:` to the September 4
+submission · `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`.
+These are the complete trailers on the commit. [Submission](https://patc
+h.msgid.link/20260904140300.3402053-1-maoyixie.tju@gmail.com) |
+| 1.3 Body | The author identifies the missing `genl_info` as the
+condition that selects `genlmsg_multicast()`, which targets `init_net`.
+The reported symptom is an event delivered to the wrong listener. The
+author tested base and patched kernels but gave no kernel version or
+crash trace. |
+| 1.4 Hidden fix | The subject describes routing. The body identifies a
+concrete userspace failure and the test used to verify it. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `sound/hda/codecs/hdmi/tegrahdmi.c`, changes
-  by **+1/−0**. The sole hunk edits `snd_hda_id_tegrahdmi[]`. No
-  function changes.
-- **2.2 Record:** Before the patch, an ordinary lookup of `0x10de0037`
-  reaches the table terminator. Afterward, it finds the new entry with
-  `driver_data = MODEL_TEGRA234`. This affects normal codec enumeration.
-  [Local table]( /home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:292) · [HDA
-  matcher](/home/sasha/linux-cve/sound/hda/common/bind.c:21)
-- **2.3 Record:** This is a hardware-identification fix. The existing
-  probe sets `dp_mst`, `dyn_pin_out`, and `hdmi_intr_trig_ctrl` when the
-  matched model is `MODEL_TEGRA234`. [Tegra probe](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:261)
-- **2.4 Record:** Regression risk is very low for existing devices. The
-  vendor/codec ID match is exact, and the test preserved every earlier
-  mapping. The remaining hardware-specific uncertainty is whether
-  Tegra268 behaves as the author describes during playback.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 10 insertions
+and 9 deletions across five static functions. |
+| 2.2 Hunk behavior | **1.** `hwsim_mcast_config_msg()` takes a
+namespace and uses it for fallback multicast. **2–3.**
+`hwsim_mcast_new_radio()` accepts and forwards that namespace. **4.**
+`mac80211_hwsim_new_radio()` supplies the wiphy namespace after
+successful registration. **5–6.** `hwsim_mcast_del_radio()` accepts and
+forwards it. **7.** `mac80211_hwsim_del_radio()` supplies the wiphy
+namespace before hardware unregistration. |
+| 2.3 Mechanism | A destination-selection error. The old helper
+explicitly passes `&init_net`. The replacement sends through the
+supplied namespace’s Generic Netlink socket. Request-driven operations
+still use `genl_notify()`, which obtains the namespace from the request.
+[Multicast implementation](/home/sasha/linux-
+cve/include/net/genetlink.h:526) · [Request
+notification](/home/sasha/linux-cve/net/netlink/genetlink.c:1998) |
+| 2.4 Quality | The fix selects the same namespace that local GET and
+DUMP use to decide who can see the radio. It preserves the message
+attributes, multicast group, allocation behavior, and error handling.
+Regression risk is low. [GET filter](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7036) · [DUMP
+filter](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7080) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the split Tegra table to
-  `73cd0490819d2` and the present model-selection code to
-  `ad781b550f9a8`. This driver path and model check are present in
-  v6.17. A missing ID has no line to blame, and the history examined
-  identifies no commit that removed `0x10de0037`. There is no
-  established regression-introduction release.
-- **3.2 Record:** There is no `Fixes` target to follow. The
-  superficially similar `1148bb0c5827e` restored Tegra IDs `0x10de0033`
-  and `0x10de0035`.
-- **3.3 Record:** The closest local precedent is `5f4338e5633dc`, which
-  added Tegra238 to this same table with `MODEL_TEGRA234`. The candidate
-  is a standalone change.
-- **3.4 Record:** Anupama Kunkulagunta has prior sound contributions in
-  this checkout, including Tegra MVC change `116c535ea4770` and codec
-  IRQ change `b613e2b407503`. Takashi Iwai, the candidate’s committer
-  and final signatory, is a listed sound maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** The upstream parent contains high-bit-rate audio
-  change `91efff289f410`, which is absent locally. It adds a separate
-  pin-setup callback. The ID entry uses none of its additions, as
-  confirmed by applying and compiling the candidate against v7.3.6
-  alone.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `62759361eb49` introduced the fallback and `579a05f29611`
+added deletion notifications, both first released in v3.19.
+`100cb9ff40e0` enabled radio management from non-initial namespaces in
+v4.8, establishing the reported scenario. All three are ancestors of
+local `HEAD`. |
+| 3.2 Origin | The committed message has no `Fixes:` trailer. The
+original submission named `100cb9ff40e0`. Its diff added namespace-aware
+creation, GET and DUMP filtering, and namespace-exit cleanup. |
+| 3.3 Related history | `28ef8b49a338` fixed a missing announcement for
+radio index zero. `c74619e7602e` restricted which radios socket release
+removes. Neither corrects the notification destination. |
+| 3.4 Author | Maoyi Xie also authored local wireless fixes
+`240c8d2c717b` and `aa6dcd5c8dd9`, in other drivers. Johannes Berg is
+the listed maintainer for this file and signed off the candidate.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15662) |
+| 3.5 Dependencies | The required namespace accessor and multicast API
+both exist locally. File history, the standalone submission, clean
+application, and successful compilation support taking this commit on
+its own. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, an unnumbered single patch submitted November 4, 2026.
-  Takashi Iwai replied that he had applied it. The two-message thread
-  contains no objections, requested changes, test results, or stable
-  nomination. [Submission](https://patch.msgid.link/20261104102955.10899
-  91-1-sheetal@nvidia.com) · [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87y0b8u08g.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** Original recipients included sound maintainers
-  Jaroslav Kysela and Takashi Iwai, Tegra maintainers Thierry Reding and
-  Jonathan Hunter, and the `linux-sound`, `linux-tegra`, and `linux-
-  kernel` lists. Iwai’s reply is the only review response in the
-  retrieved thread. [Original submission](https://patch.msgid.link/20261
-  104102955.1089991-1-sheetal@nvidia.com)
-- **4.3 Record:** The `Link` points to the patch submission. The archive
-  search found no separate user bug report or count of affected systems.
-- **4.4 Record:** The revision and sender searches identified one patch.
-  Neither the submission nor the reply names a companion patch.
-- **4.5 Record:** Stable-list searches for `Tegra268 HDMI codec` and
-  `0x10de0037` both returned “No results found.” [Stable archive
-  query](https://lore.kernel.org/stable/?q=0x10de0037)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by ID. I
+verified v1 from August 9 and v2 from September 4. Both have the same
+patch ID. Berg asked for a commit-message rewrite and questioned the
+`Fixes:` and stable trailers. V2 records their removal. Its newer-
+revision query found no later submission. [V1](https://patch.msgid.link/
+20260809113908.2218030-1-maoyixie.tju@gmail.com) ·
+[Review](https://lore.kernel.org/linux-wireless/cbbf805aae72d8a605cff52a
+5264d1048a476f7c.camel@sipsolutions.net/) · [V2](https://patch.msgid.lin
+k/20260904140300.3402053-1-maoyixie.tju@gmail.com) |
+| 4.2 Reviewers | Both revisions went to Berg, `linux-wireless`, and
+`linux-kernel`. V1 also copied `stable`. Berg’s reply addresses the
+explanation and trailers. The commit records his sign-off. |
+| 4.3 Bug report | In v1, Xie reports reproducing the event misdelivery
+as an unprivileged user in QEMU. V2 records testing with a listener in
+each namespace on base and patched kernels. The archive search found one
+reporting author and no independent test report. [Author’s report](https
+://patch.msgid.link/20260809113908.2218030-1-maoyixie.tju@gmail.com) |
+| 4.4 Series | Both submissions contain a single patch. Comparing their
+patch IDs confirms that the revision changed the explanation while
+retaining the code. |
+| 4.5 Stable discussion | The stable archive returned v1 and Berg’s
+reply. The nomination came from the author. Berg questioned whether the
+trailers were needed, and the retrieved discussion contains no reviewer
+endorsement for stable or technical objection to the implementation.
+[Stable-list reply](https://lore.kernel.org/stable/cbbf805aae72d8a605cff
+52a5264d1048a476f7c.camel@sipsolutions.net/) |
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and reachability
 
-- **5.1 Record:** No function is added or modified. The affected objects
-  are the ID table, its HDA module-device-table export, and the codec
-  driver that references it. [Driver registration](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:308)
-- **5.2 Record:** `hda_bus_match()` dispatches to `hda_codec_match()`.
-  On a match, the latter saves the entry in `codec->preset`.
-  `hda_codec_driver_probe()` passes that entry to the registered
-  `tegrahdmi_probe()` callback. [Bus match](/home/sasha/linux-
-  cve/sound/hda/core/hda_bus_type.c:45) · [Probe
-  dispatch](/home/sasha/linux-cve/sound/hda/common/bind.c:124)
-- **5.3 Record:** `tegrahdmi_probe()` calls
-  `snd_hda_hdmi_generic_alloc()`, sets the three model flags, and calls
-  `tegra_hdmi_init()`. Initialization parses the codec and sets up its
-  converters and pins. [Tegra initialization and
-  probe](/home/sasha/linux-cve/sound/hda/codecs/hdmi/tegrahdmi.c:230)
-- **5.4 Record:** The Tegra controller’s probe worker calls
-  `azx_probe_codecs()` and `azx_codec_configure()`, which invokes
-  `snd_hda_codec_configure()` for each codec. Driver selection happens
-  during device setup, before an application opens an audio stream. The
-  core can try a generic fallback after a vendor match fails, so the
-  demonstrated impact is loss of the Tegra-specific path. Total audio
-  loss is unverified. [Controller worker](/home/sasha/linux-
-  cve/sound/hda/controllers/tegra.c:589) · [Per-codec
-  configuration](/home/sasha/linux-
-  cve/sound/hda/common/controller.c:1245) · [Generic
-  fallback](/home/sasha/linux-cve/sound/hda/common/bind.c:290)
-- **5.5 Record:** Five existing entries, `0x10de0031` through
-  `0x10de0035`, already use `MODEL_TEGRA234`. The candidate follows that
-  same pattern. [Local table](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:301)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The five modified functions are the common multicast
+helper, the NEW and DEL message builders, and the driver’s radio
+creation and deletion functions listed in 2.2. |
+| 5.2 Callers | The two builders call the common helper. Each builder
+has one caller, its corresponding lifecycle function. Creation runs from
+the netlink NEW handler and module initialization. Deletion runs from
+explicit DEL, socket-release cleanup, namespace exit, and the driver’s
+bulk cleanup. |
+| 5.3 Callees | The builders allocate and finalize a netlink message.
+DEL puts the radio ID and name in it. The driver sends that message
+before unregistering and freeing the hardware. [Deletion
+path](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6215) |
+| 5.4 Reachability | For a destroy-on-close radio, socket release
+reaches `mac80211_hwsim_netlink_notify()`, then `remove_user_radios()`,
+then `mac80211_hwsim_del_radio(..., NULL)`. This reaches the faulty
+branch through an ordinary lifecycle operation. Explicit DEL supplies
+`info`. Module initialization creates its radios in `init_net`. [Socket-
+release cleanup](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7170) |
+| 5.5 Similar patterns | The common helper contains the driver’s sole
+plain `genlmsg_multicast()` call. Nearby nl80211 code already uses
+`genlmsg_multicast_netns()` with `wiphy_net()` for configuration events.
+[nl80211 example](/home/sasha/linux-cve/net/wireless/nl80211.c:20743) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the Tegra driver and the required probe branch
-  exist. The ID is absent. [Local Makefile](/home/sasha/linux-
-  cve/Makefile:2) · [Local driver](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:271)
-- **6.2 Record:** `git apply --check --verbose` succeeded at line 303
-  with a −35-line offset. The same patch applied to a temporary copy of
-  the checked-out source and compiled without edits.
-- **6.3 Record:** Searches of local HDA code and path-limited history
-  found no equivalent match for `0x10de0037`. The before-patch matcher
-  test independently confirmed the miss.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The faulty fallback is present at line 4411. [Local
+driver](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4411) |
+| 6.2 Application | `git apply --check --verbose` accepted all seven
+hunks with a five-line offset. The local file differs from the
+candidate’s parent in unrelated stop and frame-receive code. No backport
+edits were needed. |
+| 6.3 Equivalent fix | Local history and direct inspection confirm that
+the related cleanup and notification fixes leave this fallback in place.
+|
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** ALSA HDA, NVIDIA Tegra HDMI/DisplayPort codec.
-  Criticality is **peripheral** because this change affects one hardware
-  ID.
-- **7.2 Record:** The HDA subsystem is actively maintained. Its 20 most
-  recent local commits include probe, unbind, and hardware-specific
-  fixes. The Tegra codec file itself has only four commits in the
-  checked-out history.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` enables a
+virtual 802.11 radio driver used to test mac80211 and wireless userspace
+tools. [Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/Kconfig:1) |
+| 7.2 Activity | The latest 20 local commits under
+`drivers/net/wireless/virtual/` include active work on radio cleanup, TX
+status, and PMSR. Blame independently establishes the much older origin
+of this fallback. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems that expose codec
-  `0x10de0037` and enable `CONFIG_SND_HDA_CODEC_HDMI_TEGRA`. [Driver
-  Kconfig](/home/sasha/linux-cve/sound/hda/codecs/hdmi/Kconfig:80)
-- **8.2 Record:** The trigger is deterministic whenever the codec is
-  enumerated and normal vendor matching runs. HDA reads the ID from the
-  codec. The traced path requires no unprivileged application action or
-  timing window. [Hardware ID read](/home/sasha/linux-
-  cve/sound/hda/core/device.c:71)
-- **8.3 Record:** **Medium severity** for affected hardware. The missing
-  match prevents the Tegra driver from selecting its display-audio
-  configuration. Neither the code change nor the report establishes a
-  crash, corruption, security issue, or complete playback failure.
-- **8.4 Record:** Benefit is direct for the affected codec. Risk to
-  other devices is very low. The before-and-after test preserved all 13
-  old entries, selected the intended model for the new ID at two
-  revision values, and left the neighboring unlisted IDs unmatched.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the hwsim driver who manage or monitor
+simulated radios across network namespaces. The checkout’s `.config`
+disables hwsim by default for this build. |
+| 8.2 Trigger and permissions | Automatic deletion of a radio in a non-
+initial namespace takes the affected path. The socket-close case is
+deterministic. Creating a radio requires `CAP_NET_ADMIN` in the user
+namespace governing the network namespace. A listener needs no such
+capability to join hwsim’s `config` group. Deployment frequency is
+unknown. [Group definition](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:724) ·
+[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **MEDIUM.** A listener misses a real lifecycle event,
+and the radio ID and name cross a namespace boundary. The author
+describes the exposed simulator metadata as low value. The documented
+impact is limited to event delivery and metadata visibility. |
+| 8.4 Balance | Moderate benefit for affected users, low implementation
+risk. The change corrects a tested namespace boundary in an existing
+notification with a private, single-file change. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for inclusion is the verified matching
-  failure, an existing compatible model identified by the submitter, a
-  one-line diff, a clean application, a successful compile, and a
-  passing matcher test. The material limitation is the absence of a
-  Tegra268 hardware test. End-to-end board enumeration and playback
-  remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules explicitly admit device-ID additions independently
-  of the serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The driver object compiled and
-the actual matching logic passed before-and-after tests. Physical
-playback was outside the test. |
-| Fixes a real functional issue | PASS | The unpatched table misses the
-hardware ID identified in the submission. |
-| Important crash, security, corruption, or deadlock issue | FAIL | The
-established impact is hardware recognition. The device-ID exception
-applies. |
-| Small and contained | PASS | One insertion in one existing table. |
-| No new feature implementation or API | PASS | The entry selects an
-existing probe branch. |
-| Applies to the local tree | PASS | Clean application and successful
-object build on v7.3.6. |
-
-- **9.3 Record:** The qualifying exception is **a new device ID for an
-  existing driver**.
-- **9.4 Record:** Include the commit as written for this checkout. No
-  prerequisite or backport adjustment was identified.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** observable misdelivery, unprivileged
+visibility of another namespace’s radio metadata, author testing,
+matching local code, clean application, and successful compilation.
+**Against:** a specialized test driver, limited metadata exposure, and
+the maintainer’s reservation about stable nomination. **Unresolved:**
+deployment prevalence and independent runtime confirmation on this exact
+checkout. |
+| 9.2 Stable criteria | **1. PASS** — destination verified in code and
+behavior tested by the author. **2. PASS** — listeners receive incorrect
+lifecycle information. **3. PASS** — cross-namespace delivery and a lost
+event are a concrete isolation and correctness issue. **4. PASS** — one
+file, +10/−9. **5. PASS** — existing command, attributes, and multicast
+group. **6. PASS** — clean application and successful driver-object
+build. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7) |
+| 9.3 Exception | None applies. This qualifies as an ordinary bug fix. |
+| 9.4 Decision | Backport the commit to v7.3.6 as written. The verified
+delivery failure and small correction justify inclusion despite the
+driver’s narrow audience. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. Read
-the Git author, committer, full message, and trailers. Confirmed the
-commit is an ancestor of `origin/master`. |
-| 2 | Inspected `git show`, `--numstat`, the local ID macro, table, and
-probe. Confirmed one insertion and no function changes. `git diff
---check` passed. |
-| 3 | Blamed the table and model branch. Read file and author histories,
-inspected the prior ID restoration and high-bit-rate change, and checked
-ancestry with `git merge-base --is-ancestor`. The historical path lookup
-at v6.16 found no such file. The v6.17 lookup found the model check. |
-| 4 | Ran `b4 dig -c 42bbdb212cb37` with its revision, recipient, and
-mbox options. Read both thread messages. Direct archive-page fetches
-failed, but public-inbox mbox queries succeeded for the submission,
-related mail, and stable-list searches. |
-| 5 | With no semcode tool available, traced registration, matching,
-probe dispatch, controller enumeration, generic fallback, and the model
-flags through local source. Compared the five sibling model entries. |
-| 6 | Checked HEAD and the Makefile, searched local code and file
-history for the ID, and compared the local file to the upstream parent.
-Ran the apply check and compiled the patched translation unit as an
-x86-64 object using the v7.3.6 build environment. The tracked driver
-file remained unchanged. |
-| 7 | Checked `MAINTAINERS`, the 20-entry `sound/hda` history, and the
-history of `tegrahdmi.c`. |
-| 8 | Ran a host-side harness with the checkout’s `hda_codec_match()`,
-ID macros, and before-and-after tables. All assertions passed. Checked
-the host’s enumerated HDA IDs. Neither was Tegra268, so physical
-playback and generic-fallback behavior on that codec remain
-**unverified**. |
-| 9 | Checked the six criteria against the local stable rules, including
-their explicit device-ID provision. |
+- **Phase 1:** Identified the repository root and detached `HEAD`,
+  checked the Makefile and `git describe`, and located the exact subject
+  on `origin/master` with a path-limited search. Read the stored commit
+  body and all trailers. The matching project directory had no `memory/`
+  index.
+- **Phase 2:** Read the complete Git diff and numstat, the local
+  lifecycle functions, and the implementations of `genl_notify()`,
+  `genlmsg_multicast()`, and `genlmsg_multicast_netns()`. Confirmed five
+  functions and seven hunks.
+- **Phase 3:** Ran line-limited blame, inspected the origin commits, and
+  checked ancestry at the adjacent release tags and at `HEAD`. Searched
+  path-limited file, function, author, and subsequent upstream history.
+  Checked the maintainer entry.
+- **Phase 4:** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes.
+  Different modes selected different matching revisions, so I read both
+  mailboxes, compared patch IDs, and queried for newer revisions. Direct
+  web opens and some archive queries failed. Successful mailbox queries
+  against `linux-wireless` and `stable` recovered the submissions and
+  review described above.
+- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and function-
+  body inspection established the callers, callees, socket-release
+  notifier, permission checks, namespace filters, and comparable nl80211
+  event path.
+- **Phase 6:** Compared the candidate parent’s file with `HEAD`,
+  searched local history for equivalent changes, and ran the application
+  check. Applied the patch to a temporary copy of the v7.3.6 driver and
+  built `mac80211_hwsim.o` with `CONFIG_MAC80211_HWSIM=m`. `file` and
+  `nm` confirmed the compiled object and affected symbols. The
+  checkout’s driver source remained clean.
+- **Phase 7:** Read the driver Kconfig, Makefile, documentation, and
+  latest 20 path-limited subsystem commits.
+- **Phase 8:** Cross-checked the reported observations against the DEL
+  payload, config-group flags, Generic Netlink access checks, and
+  destroy-on-close path. Local runtime behavior and the number of
+  affected deployments remain **unverified**.
+- **Phase 9:** Compared the evidence with the checkout’s stable rules
+  and confirmed the candidate is an ancestor of `origin/master`. The
+  recommendation rests on the verified routing error, its reported test,
+  and local applicability.
 
 **YES**
 
- sound/hda/codecs/hdmi/tegrahdmi.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../wireless/virtual/mac80211_hwsim_main.c    | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/sound/hda/codecs/hdmi/tegrahdmi.c b/sound/hda/codecs/hdmi/tegrahdmi.c
-index ebb6410a48313..0b9bed98e8cdf 100644
---- a/sound/hda/codecs/hdmi/tegrahdmi.c
-+++ b/sound/hda/codecs/hdmi/tegrahdmi.c
-@@ -303,6 +303,7 @@ static const struct hda_device_id snd_hda_id_tegrahdmi[] = {
- 	HDA_CODEC_ID_MODEL(0x10de0033, "SoC 33 HDMI/DP",	MODEL_TEGRA234),
- 	HDA_CODEC_ID_MODEL(0x10de0034, "Tegra264 HDMI/DP",	MODEL_TEGRA234),
- 	HDA_CODEC_ID_MODEL(0x10de0035, "SoC 35 HDMI/DP",	MODEL_TEGRA234),
-+	HDA_CODEC_ID_MODEL(0x10de0037, "Tegra268 HDMI/DP",	MODEL_TEGRA234),
- 	{} /* terminator */
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index ea56b87cf0ea6..bcc24eb87107d 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -4401,15 +4401,15 @@ struct hwsim_new_radio_params {
+ 	bool background_radar;
  };
- MODULE_DEVICE_TABLE(hdaudio, snd_hda_id_tegrahdmi);
+ 
+-static void hwsim_mcast_config_msg(struct sk_buff *mcast_skb,
++static void hwsim_mcast_config_msg(struct sk_buff *mcast_skb, struct net *net,
+ 				   struct genl_info *info)
+ {
+ 	if (info)
+ 		genl_notify(&hwsim_genl_family, mcast_skb, info,
+ 			    HWSIM_MCGRP_CONFIG, GFP_KERNEL);
+ 	else
+-		genlmsg_multicast(&hwsim_genl_family, mcast_skb, 0,
+-				  HWSIM_MCGRP_CONFIG, GFP_KERNEL);
++		genlmsg_multicast_netns(&hwsim_genl_family, net, mcast_skb, 0,
++					HWSIM_MCGRP_CONFIG, GFP_KERNEL);
+ }
+ 
+ static int append_radio_msg(struct sk_buff *skb, int id,
+@@ -4493,7 +4493,8 @@ static int append_radio_msg(struct sk_buff *skb, int id,
+ 	return 0;
+ }
+ 
+-static void hwsim_mcast_new_radio(int id, struct genl_info *info,
++static void hwsim_mcast_new_radio(int id, struct net *net,
++				  struct genl_info *info,
+ 				  struct hwsim_new_radio_params *param)
+ {
+ 	struct sk_buff *mcast_skb;
+@@ -4513,7 +4514,7 @@ static void hwsim_mcast_new_radio(int id, struct genl_info *info,
+ 
+ 	genlmsg_end(mcast_skb, data);
+ 
+-	hwsim_mcast_config_msg(mcast_skb, info);
++	hwsim_mcast_config_msg(mcast_skb, net, info);
+ 	return;
+ 
+ out_err:
+@@ -6195,7 +6196,7 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+ 	hwsim_radios_generation++;
+ 	spin_unlock_bh(&hwsim_radio_lock);
+ 
+-	hwsim_mcast_new_radio(idx, info, param);
++	hwsim_mcast_new_radio(idx, wiphy_net(data->hw->wiphy), info, param);
+ 
+ 	return idx;
+ 
+@@ -6213,7 +6214,7 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+ }
+ 
+ static void hwsim_mcast_del_radio(int id, const char *hwname,
+-				  struct genl_info *info)
++				  struct net *net, struct genl_info *info)
+ {
+ 	struct sk_buff *skb;
+ 	void *data;
+@@ -6239,7 +6240,7 @@ static void hwsim_mcast_del_radio(int id, const char *hwname,
+ 
+ 	genlmsg_end(skb, data);
+ 
+-	hwsim_mcast_config_msg(skb, info);
++	hwsim_mcast_config_msg(skb, net, info);
+ 
+ 	return;
+ 
+@@ -6251,7 +6252,7 @@ static void mac80211_hwsim_del_radio(struct mac80211_hwsim_data *data,
+ 				     const char *hwname,
+ 				     struct genl_info *info)
+ {
+-	hwsim_mcast_del_radio(data->idx, hwname, info);
++	hwsim_mcast_del_radio(data->idx, hwname, wiphy_net(data->hw->wiphy), info);
+ 	debugfs_remove_recursive(data->debugfs);
+ 	ieee80211_unregister_hw(data->hw);
+ 	device_release_driver(data->dev);
 -- 
 2.53.0
 
