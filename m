@@ -1,54 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797828282;
-	b=nJZy6AhDAZ7y5b7JVCvOAJfxO91AOkHPHAksixs5CEfZKsm6H6U/tJx6nIR+yz2LdAIE
-	 cjPz1DlG6BZJMnqmw/ZfswJCAB583l794XhCMfhimGksOPrP/fvYufJUv3WP5glasDJjl
-	 T6rs6M5zy+4PdJV/p8WGko2fDGFNykBot75T89wxpmZyDFvVtU1E3O6yl5K2aA7hePovo
-	 Fti3bzgXpStpgfydO8v3eJxG3GBHqrq02itV1iUYDZETfSh7dFj9OihKfQRnltfJSVA4j
-	 0Y4DgwWyU6xln0H/oZukpVEbBerWfUw/fjIcFHXXrVKydOiW0ULqjaPe83gd3ZR/GAw==
+	b=XMFZ0k2boNfGppTVZ8dBGoqkM2sQ8rXOqn7p6GEZuFXdx0oGigKQ6rZjYSMbbEmT4Ucu
+	 LQpomv9A64tRyFBYB+2NbPFCqbZKf5TEN6aeEJOqmB6e9ALx8wY17V1DXL+BZPQnOypZ3
+	 ux/DuPMKbehqZa8jxQ2Ne0mm9CbAlsWL0KfkdQ4u+YpDI9S3S0MF4gdIiz5v95trf8qyG
+	 HdKQ170gRHQDU7l+z64sGhm2NqihrCLDU0fzcDRrj6nI7r0sPKFF+u+xU+KxNFw23ZnFf
+	 NyKOCg0/OCnTKuHr1uJvcJL+n8GQXaISyOffOtjlVneJ5fmWF9q8zvNgGlUNm1bU5WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797828282;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
-	b=gntQVPVjuXt7g+J4ejte6ph9+DoednFUk/EjzWyMsJULsND3YeqsLoiT/UCXmxNMdjkr
-	 8gApXD/zvmhCXuE8q5vP3bAyxjgd/oToXx1TWtG7raf/cXAu3g7BSTIst7nowsqwk75F7
-	 QGfUGDs5NMxqNNJG5evby0FsRLRnAOGWflbJx6xl4yP+Tu988a2Q+dN//OungQ0qAfkbe
-	 YiCK1RBQTsYbmJyWO4QSj4xZ1/xlee140RQtK/kWMtQ0JkQfneETbcSYCcYwUxRDGFCmj
-	 7indPscinPf5ABb0QZAN2okOhZla1fa9Sx2FrY0U37b/p3hc0npTXwbFOWUSTo0OxBw==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
+	b=2ON4kofXJoiQyUooK1Z0aZryT69QeC5I2Dmz/28XTrD+lmdZ5a6QMOI/ogxAPLiqvVP/
+	 WyRszhrU3kXa5UwrLqI1EKkxPBYwK2xuIQwjgQFL/J2Cb1WQhQf0o7VAHn2XfIf35fnUc
+	 ctZSlbzkwY1gygPJB7SIu630wUqhH4BJo0oUYz7IP0L9n6haU62M2WLnV3p1vHrK6tb7d
+	 YpPValFfOZebzs3WDAMrPvPsXNwIFtjXb1zwSTYxk+rYVVJmJJ2b0lACK1IeAFObq6sSf
+	 5OQMm5XMeyT9wCxjP0JKUKIP6kbmQfqb6BpALsSPI39ZRRmUf7gGIcoc38VJK64hQaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="o7wnW/hC";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DDE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D177606A336
 	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DDE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57e3f40cc16so2868883b6e.3
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D177606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7wnW/hC
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aa699ce1cso2282137eec.1
         for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:44:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797828282; x=1798433082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
+        b=o7wnW/hCWOv/b9+qaDO6x2Z40hFYKTB65aGR6Vce6k9TZljlshC33HDpTgJaUyBUGT
+         ruzvOvlvvnTl87gObv2cMdYgBv0POVMZaixMZx0ql1fKc/NKf9psQttvOkiyJJgaU0sF
+         thlG/8qhmaKRej08YuOFEYNaaXXGi4Bqbz7BvCaGzYGQcFxQqPtDcdn3fCleOZiczOgr
+         5Vv7hvejtfzq+wISGoXmsIYHCvDNZUkYO70kxtJGQlJEaARztJDPsSq+bdyINB09VM1z
+         AcWY9jtldSDMWwwIXOcwc6zCnEJg+fQP6ijaXd5k8RoP7bJqEosUV0PUoSzfvdXvtx0X
+         66qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828281; x=1798433081;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
-        b=wg1W+nu88uo3HFsEVTaPLJEWjInaECvqQppn6yKDv9GCZ3TEEF69GgQM2CsnmJ1QqI
-         sYeprd4IlVe7mtehxuFmDDg+C1G7uAI738YsFtDf0hsr7+sqZ3ODPOoAgMVQGtKXwEQC
-         rqu31Ww8YK1AZ9IfIiYsR382P7FnoWtmohywMesxHB/mvAxrR+aM7C/bdNp/k9JhmZ8g
-         wf+8qqN/Vy64FFHdtNCvHtFpNrqzEBOquI1r0m+JNMYYKMOesYwiPZL5TFMOW03t8TQB
-         /UjuQgx/orqWLZVtgZElzQ1qVNteQmYBdVSJBi67wsvUNirhl7fWwNBmsQ1cxFl/pLB3
-         C1ug==
-X-Forwarded-Encrypted: i=1; AL+hErFZAzJT8xF1K351pWl3mupd4Ck3dS9lqRJcEYeBTpxsj2H5f0LOuFeVyKi9KuqYln2MfsJ+nQ328WrXVbE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZ00z+ECgqpMYIz0WTn1dqyDg6mUhLgXoI1W6/szupON/oWNSw
-	ZLBQ7jku+JvsfUAWriDv6POpqNV4v6rwnERMV+gxkzfcjntcirPcaEDa9PrZD51Io0KsRxUw/9E
-	4K+ovUxKk+SY6d8+nx0dj+rIKaXhtZD5ieWHSLh9ZI3EUUdJZIyW43ixGKOM=
+        d=1e100.net; s=20260707; t=1797828282; x=1798433082;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
+        b=Cjm2tlINTSAaIS9dfX6SvlhTyj7fMwA4sCD0ToVLyWBiogtM9W5pbyQHWd0z3BgmOc
+         eyYya9sAYVEhmS2rc8jlpHZvapxuc/kADi/qfPbgfdLtQvNqQ5EM35QxSNpVKCgTFrlM
+         F3r3dqxMPLqhyZe40/V6DAdegwJGnDpgFIQWgynVcnWgYdNaA4VbztkroIoptFhICfB5
+         51M+yfg6IyFDafBjX7J0rCGMcRsO89UKORvjGA4QDOeJvqrq3m6C/OlH/mRNHVdG364h
+         HTb/g2j0oLV0pRIS0BWWk3s0NC6Xy+HL7qjDc9tsXYHqekKz+R3eMbrQ6D/DMuCb8ytz
+         fNiQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmO01OUBMQGq43qk6EsIi6ULRv3gOcjD7C1WFjHts5YCZ5tQ7wuq+mGXf/iB1bK5TfrUWIQHqVltjTD4s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxA6ZwLXrI+lK+kyi3ze33cfdytAK2lfTzqmHlo9YhrDPinHnk
+	vDefLIOEy0FM81nlx4JtFGpAtAPC8kFf3FGiRNOUAHpwTq4jZioDCRFElA935iGiRSg=
+X-Gm-Gg: AZFdTZf7DZyZDysQhPrTRhFGT+YKGSdRucr8F8vxBQ7QVV40MJC3nmRYvHc9Dt97Nd6
+	OYUFZtWhMRvk/PTioAaJfexDfmwFfU0G+A6NvRPe2ITmHzTje1P2tFhg31KMzkXhmPj21UG+Hig
+	riQ7keyh+J76L6pF14KBsWcXdaYHyRwA7L0B38jJ2QPRC3cem2BgXrVAfEESsje5Cxb7sAkuV7h
+	zLr9DzpomM4bipyWdOJ1/6wBPB3IYwerefpuB1zp+oA/PtxhGSlST2zznDEOAu6RhhW3NLUE8wM
+	bDo64i/pfAh9sTfQe0ig4iOSK8o84fkSd3vPISxONlmstm6sOCNFAcmu9/XJRtAbSTWOe1Lor/i
+	7zmS77yhj5z/bS+oVkUddgLe4MAxDKAOkqUEGjQSCy8UtYAtOYdBs3cQ4sggRd8wybH2A552pcT
+	hZDEeUKI/lT5k6j7UNL8m70c6wUX4AtpEh9O3Q97UgUfd/QfLwe4l+yIvOTxaTIX9PEpwMU4wef
+	4GQubkVYfktseM992iNiqmSWQkcqRO59HLpyu2Ricu/xVL/9OGg7C5d/iy7Jn0rKAkNvsEwifmL
+	h80y7SvF1PCyQox9hElwqlwXbgHW58mPF7zu0QwllxUqKMiFy5x4ti6UwKkAwbLuwD0LI4kESAM
+	rXEz+jJxY1rosebX/wHOmmjH3jWUM8wbCXbD2Y3Uz42XV
+X-Received: by 2002:a05:693c:894b:20b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38ab3243e10mr2869278eec.11.1797828281612;
+        Sun, 20 Dec 2026 20:44:41 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm20745270eec.27.2026.12.20.20.44.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 20:44:41 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+c4bff1ab7d214997@bugs.sh,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH bpf v2] bpf, lsm: Reject sk_storage helpers on untrusted hooks
+Date: Sun, 20 Dec 2026 20:40:19 -0800
+Message-ID: <20261221044017.2504294-3-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,101 +118,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6717:b0:573:1dfa:f0c6 with SMTP id
- 5614622812f47-5856c721457mr5277830b6e.68.1797828281310; Sun, 20 Dec 2026
- 20:44:41 -0800 (PST)
-Date: Sun, 20 Dec 2026 20:44:41 -0800
-In-Reply-To: <6b287650.17e21be8.380889.01f6.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b28aeb9.32eedea3.a494a.0004.GAE@google.com>
-Subject: Re: [syzbot] [perf?] WARNING in hrtimer_forward (5)
-From: syzbot <syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com>
-To: acme@kernel.org, anna-maria@linutronix.de, frederic@kernel.org, 
-	irogers@google.com, kan.liang@linux.intel.com, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
-	netdev@vger.kernel.org, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
-	tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+sk_clone() runs security_sk_alloc() and security_sk_clone() before
+clearing newsk->sk_bpf_storage or initializing newsk->sk_refcnt, and
+sk_prot_free() runs security_sk_free() after bpf_sk_storage_free().
+bpf_lsm_func_proto() exposes bpf_sk_storage_get() and
+bpf_sk_storage_delete() to all LSM hooks, and
+ARG_PTR_TO_BTF_ID_SOCK_COMMON accepts plain PTR_TO_BTF_ID without
+PTR_TRUSTED, so calling them from those hooks hits uninitialized or
+freed socket state:
 
-HEAD commit:    db76e4b3b62c Merge tag 'bpf-fixes' of git://git.kernel.org..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=13131f9b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
-dashboard link: https://syzkaller.appspot.com/bug?extid=ef889e7199356cfa917c
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14609687580000
+  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+  Read of size 8 at addr ffff88800ee8e500 by task python3/127
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+   bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
+   bpf_trampoline_6442563747+0x65/0xfd
+   security_sk_alloc (security/security.c:4577)
+   sk_prot_alloc (net/core/sock.c:2284)
+   sk_clone (net/core/sock.c:2517)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   ...
 
-The issue was bisected by AI to:
+Add bpf_lsm_sk_clone_security alongside sk_alloc_security and
+sk_free_security in untrusted_lsm_hooks, and reject sk_storage helpers
+on untrusted LSM hooks.
 
-commit bc4394e5e79cdda1b0997e0be1d65e242f523f02
-Author: Kan Liang <kan.liang@linux.intel.com>
-Date:   Fri Jun 6 19:25:46 2025 +0000
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Fixes: c0c852dd1876 ("bpf: Do not mark certain LSM hook arguments as trusted")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - Drop dead prog->aux->dst_prog checks and freplace mention, since
+    commit f44d0e6a1d68 ("bpf: Check that an extension fits the hook of
+    its target") already disallows freplace on BPF_PROG_TYPE_LSM.
+v1: https://lore.kernel.org/bpf/20261219192910.1142731-5-bestswngs@gmail.com/
+  - Context from prior netdev discussion:
+    https://lore.kernel.org/netdev/20261207171102.3101477-1-bestswngs@gmail.com/
 
-    perf: Fix the throttle error of some clock events
+ kernel/bpf/bpf_lsm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=f195c061-ecd6-49f6-9f61-ee2226d8917b
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..d02afa7805b1 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -262,8 +262,12 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_inode_storage_delete_proto;
+ #ifdef CONFIG_NET
+ 	case BPF_FUNC_sk_storage_get:
++		if (!bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_get_proto;
+ 	case BPF_FUNC_sk_storage_delete:
++		if (!bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_delete_proto;
+ #endif /* CONFIG_NET */
+ 	case BPF_FUNC_spin_lock:
+@@ -417,6 +421,7 @@ BTF_ID(func, bpf_lsm_namespace_init)
+ BTF_ID(func, bpf_lsm_namespace_free)
+ #ifdef CONFIG_SECURITY_NETWORK
+ BTF_ID(func, bpf_lsm_sk_alloc_security)
++BTF_ID(func, bpf_lsm_sk_clone_security)
+ BTF_ID(func, bpf_lsm_sk_free_security)
+ #endif /* CONFIG_SECURITY_NETWORK */
+ BTF_ID(func, bpf_lsm_task_free)
+-- 
+2.56.1
 
-AI-generated root cause summary:
-In `kernel/events/core.c`, `perf_swevent_cancel_hrtimer()` skips calling
-`hrtimer_try_to_cancel(&hwc->hrtimer)` whenever `hwc->interrupts ==
-MAX_INTERRUPTS`. If a sampling `task_clock` or per-task `cpu_clock` perf event
-is throttled (for example via `perf_event_throttle_group()`), its hrtimer
-remains queued on the old CPU even after the task schedules out and migrates to
-another CPU. On the new CPU, `event_sched_in()` unthrottles the event, clears
-`PERF_HES_STOPPED`, and calls `perf_swevent_start_hrtimer()` ->
-`hrtimer_start()` concurrently with the stale hrtimer firing
-`perf_swevent_hrtimer()` on the old CPU, causing `hrtimer_start()` to re-enqueue
-the timer (`timer->is_queued = HRTIMER_STATE_ENQUEUED`) before
-`perf_swevent_hrtimer()` calls `hrtimer_forward_now()` and hits
-`WARN_ON(timer->is_queued)`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef889e7199356cfa917c
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
-
-------------[ cut here ]------------
-timer->is_queued
-WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099, CPU#0: syz-executor384/6063
-Modules linked in:
-CPU: 0 UID: 0 PID: 6063 Comm: syz-executor384 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099
-Code: 4c 89 33 48 8b 04 24 eb 07 e8 0a 17 14 00 31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 ef 16 14 00 90 <0f> 0b 90 eb df 48 89 e8 4c 09 f8 48 c1 e8 20 74 0a 48 89 e8 31 d2
-RSP: 0000:ffffc900036a7a80 EFLAGS: 00010002
-RAX: ffffffff81b53e81 RBX: ffff88807af7baa8 RCX: ffff88807ec61f40
-RDX: 8000000001000001 RSI: 0000000001000001 RDI: 0000000000000000
-RBP: 0000000000012e2f R08: 0000000001000001 R09: 0000000000000001
-R10: 000000000000000b R11: 8000000001000001 R12: 0000000000017318
-R13: 000000211d99e07a R14: 1ffff1100f5ef75a R15: ffff88807af7bae0
-FS:  00007f7c33c686c0(0000) GS:ffff8881233eb000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f7c33c68600 CR3: 0000000072dcc000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- hrtimer_forward_now include/linux/hrtimer.h:331 [inline]
- perf_swevent_hrtimer+0x4dc/0x650 kernel/events/core.c:12501
- __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
- __hrtimer_run_queues+0x371/0xa10 kernel/time/hrtimer.c:2136
- hrtimer_interrupt+0x4cd/0xaa0 kernel/time/hrtimer.c:2255
- local_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1051 [inline]
- __sysvec_apic_timer_interrupt+0x102/0x430 arch/x86/kernel/apic/apic.c:1068
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0x52/0xc0 arch/x86/kernel/apic/apic.c:1062
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0033:0x7f7c33c7d390
-Code: 24 08 48 c7 04 24 01 00 00 00 48 89 d7 48 89 e2 f3 48 ab 31 ff e8 e0 19 02 00 83 f8 ff 75 0b e9 76 ee ff ff 66 0f 1f 44 00 00 <8b> 05 6e 37 0c 00 85 c0 74 f6 31 c0 48 81 c4 88 00 00 00 c3 66 2e
-RSP: 002b:00007f7c33c68190 EFLAGS: 00000246
-RAX: 0000000000000000 RBX: 00007f7c33c68cdc RCX: 00007f7c33c9ed67
-RDX: 00007f7c33c68190 RSI: 0000000000000080 RDI: 0000000000000000
-RBP: 0000000000000021 R08: 0000000000000000 R09: 00007f7c33c686c0
-R10: 0000000000000008 R11: 0000000000000246 R12: ffffffffffffffd0
-R13: 0000000000000000 R14: 00007ffeeddfd4f0 R15: 00007ffeeddfd5d8
- </TASK>
