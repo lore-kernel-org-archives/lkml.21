@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873904;
-	b=EZapqZt9cex60asxA85oZ0TjCKkE83YDimbs9khml+by4xHIlMvIfGXvzstX4qkvJYm5
-	 XnCGdSNDArFn5+UfmhoxNImErwbrsMKHwp01mxuyv4pJ5wncEi+kYCIjarALftFXChwWa
-	 2tboEOzugMXhqFAnW2WeYjnWE2oE+KjVdet6q+WElBa8lbfyCL741Hzb+CRZBg0ZoZ+GA
-	 Z0qJk6vMBsMWB2m9pRT2s2W1Wo9lkAUlEG/FfBfmA3ezdCUImfVyadXxjJt2wruSviuI3
-	 y7UNAAGPQa0heX3MJa73H7GB2ch1KUrzDFz7Dv/m9O4ricukBV9yP66kO0bj2RiMKRA==
+	t=1797873895;
+	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
+	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
+	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
+	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
+	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
-	b=PIDZ7lJk6AAGY09hvh54RA/4IiCcy6n0X1kV029CTmJve9P/RV5e6MsbNk2n8UfYBlhG
-	 iAWukM8+K90pk2N77k7wsFVyKR0HbgrR+04xOqPHQN8ZZ1omWJPGjMBMM00tPyOkfKNK8
-	 tTT7mJkHj/7vPTwXok6GxEN9EO44OYK1Rwkw+CDD+gyLrlcBjEcUhwR3IxytGlBy+q5y2
-	 dBE7BSPvyzRpD7xCDqJDLIL4rAlzgIFtUyj2DnV9wd8BAQsbklTCdmrk52fbxa6t99ITk
-	 3xQqS/hHb/+bXeEJx7F59APMZ3JNHStcHx9GOuEaTm3NEy+deA76g/c0QoM/PjW3C5w==
+	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
+	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
+	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
+	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
+	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63476073526;
-	Mon, 21 Dec 2026 17:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
+	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A85B1F000DA;
-	Mon, 21 Dec 2026 17:25:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
+	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873903;
-	bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
+	s=k20260515; t=1797873895;
+	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=be6KIJYG+zCgIEUpyII6OV/y8d7XrDYzE5Gw5i87YrqGspAKoEgOnY3J6czQAzN58
-	 m+Ubj82E3wcxWv5uZCALN3yKiHQJQ2JltJLC09fXjHDRau8jlLIFkA3sW+XXqE1PtC
-	 akX4A20KoLl30o0NS8VugO+mdhM3c6/GN8qqPGyS6LCdsL9gkN3YQaupYjvUEFCxwI
-	 zxFzFyyAu8YJjfP43WBWfgQw2Ve3cV1oWqRcXm2Vd/KQt3Qe9xiehNtBUmY7y6mGbz
-	 0YA24ySXmMcJyKpmj4ZiIvYI7Hw2jqw44p0bm0w4HJ8zbcrd8Id0aiSzd7PrXOb8p6
-	 RoaPoNt6YHyQA==
+	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
+	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
+	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
+	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
+	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
+	 cBkn6guAT1MwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xilin Wu <sophon@radxa.com>,
-	Daniele Briguglio <hello@superkali.me>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+Cc: Xiang Mei <xmei5@asu.edu>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrzej.hajda@intel.com,
-	neil.armstrong@linaro.org,
-	robert.foss@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	miklos@szeredi.hu,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/bridge: simple: add Chrontel CH7218A
-Date: Mon, 21 Dec 2026 11:54:57 -0500
-Message-ID: <20261221171316.1184659-382-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
+Date: Mon, 21 Dec 2026 11:54:53 -0500
+Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +71,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xilin Wu <sophon@radxa.com>
+From: Xiang Mei <xmei5@asu.edu>
 
-[ Upstream commit f146c6086b792cb2c6b3ce5106f0cce62e408df8 ]
+[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
 
-The Chrontel CH7218A automatically boots its embedded firmware and
-operates without host-side configuration.
+fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
+server's buffer, since the value may legitimately be that large.  The
+io-uring transport fails the copy with -EIO instead.  Map it so both
+transports agree.
 
-Add the CH7218A to the simple bridge driver and expose its output as an
-HDMI Type-A connector.
-
-Tested-by: Daniele Briguglio <hello@superkali.me>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Assisted-by: Claude:claude-opus-4-8
+Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f146c6086b79` to the checked-out Linux v7.3.6 tree.** It
-adds the `chrontel,ch7218a` device-tree ID to an existing driver. The
-local driver is byte-for-byte identical to the candidate’s parent, and
-the patch passes `git apply --check`. The stable rules explicitly accept
-device-ID additions. The practical limit is that v7.3.6 does not ship
-the Radxa Dragon Q8B device tree, so this backport benefits systems that
-supply a matching device tree separately. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+I recommend backporting `ab38882862f7` to the checked-out **Linux
+v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
+solely because the FUSE io-uring payload buffer is too small. The
+conventional FUSE transport reports `E2BIG` for that condition. The
+patch corrects the caller-visible error, its prerequisite is present,
+and it applies without adjustment. The companion fix already handles the
+panic.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `drm/bridge: simple` is the subsystem, `add` is the
-  action, and the stated intent is to recognize the Chrontel CH7218A and
-  expose HDMI Type-A output.
-- **1.2 Record:** The complete trailers, in order, are `Tested-by:
-  Daniele Briguglio <hello@superkali.me>`, `Signed-off-by: Xilin Wu
-  <sophon@radxa.com>`, `Reviewed-by: Dmitry Baryshkov
-  <dmitry.baryshkov@oss.qualcomm.com>`, `Link: https://patch.msgid.link/
-  20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com`, and `Signed-off-by:
-  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`. There are no
-  other trailers.
-- **1.3 Record:** The author explains that the chip boots its embedded
-  firmware and requires no host-side configuration. That explains why
-  the existing simple bridge driver is suitable. The message gives no
-  crash, reproduction steps, regression, or affected kernel version.
-  [Original submission](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  2-eda11e5dea8b@radxa.com/)
-- **1.4 Record:** This is an explicit hardware-ID addition. Both the
-  subject and the implementation describe the same change.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
+return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
+| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
+Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
+<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
+<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
+| 1.3 | The body identifies two transports reporting different errors
+when the server buffer cannot hold a SETXATTR request. It gives no
+affected version, crash trace, or separate bug report. |
+| 1.4 | This is an explicit correctness fix. The error travels back to
+the application that called `setxattr()`. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/gpu/drm/bridge/simple-bridge.c` is the only
-  file changed, with five lines added and zero removed. The single hunk
-  modifies the `simple_bridge_match[]` data table. It changes no
-  function.
-- **2.2 Record:** Before the patch, a DT node specifying only
-  `chrontel,ch7218a` has no match in this table. Afterward, that string
-  selects a `simple_bridge_info` with `.connector_type =
-  DRM_MODE_CONNECTOR_HDMIA`. The affected path is normal device matching
-  and initialization. [Local match table](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:256)
-- **2.3 Record:** The mechanism is a missing OF device ID. The patch
-  supplies the mapping that lets the platform driver bind and register
-  the bridge.
-- **2.4 Record:** Regression risk is very low. The entry follows the
-  adjacent HDMI bridge entries, uses an existing connector type, and
-  changes no executable code, timing, resource handling, or existing
-  match data.
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
+`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
+explain the change and two implement it. |
+| 2.2 | Previously the function returned the payload-copy error directly
+after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
+the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
+failure. |
+| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
+attribute name and value as ordinary input arguments. When they exhaust
+the destination iterator, `fuse_copy_fill()` receives zero bytes and
+returns `-EIO`. The ring uses an iterator here and does not configure
+pipe buffers. [SETXATTR arguments](/home/sasha/linux-
+cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
+cve/fs/fuse/dev.c:1064) |
+| 2.4 | The opcode, error value, and location of the check bound the
+regression risk. Header-copy and setup errors return at their own sites.
+The change adds no allocation, locking, or buffer arithmetic. [Target
+function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the per-device connector data to
-  `272378ec0eb9`, “Add support for non-VGA bridges.” Ancestry checks
-  place that infrastructure in v5.7 and in local `HEAD`. The neighboring
-  ASL and MStar entries came from `d525f967e7a4` and `7dbca56a79fe`.
-  There is no identified bug-introducing release for an ID being added
-  for the first time.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** The driver’s recent history includes comparable
-  entries for Algoltek, ASL, MStar, Parade, Realtek, and Radxa bridges.
-  The candidate’s immediate parent, `377682cf9170`, adds the CH7218A
-  string to the DT binding schema. It changes one YAML line.
-- **3.4 Record:** The path-limited author search found no earlier
-  bridge-driver commit by Xilin Wu in local `HEAD`. Searching from the
-  candidate found this commit. `MAINTAINERS` lists other developers for
-  DRM bridge chips. [Bridge maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:8737)
-- **3.5 Record:** The driver entry has no missing code prerequisite. Its
-  structure, connector constant, match table, and consumer all exist
-  locally. The companion YAML change documents the ID for schema
-  validation. The board DTS supplies a runtime consumer.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
+present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
+`10a58bf0107a`, first present in this stable series at v7.3.2. The
+conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
+2006. |
+| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
+independently identify the relevant changes. |
+| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
+`BUG_ON` into a return of `-EIO`. Other file history includes copy
+cleanup, buffer pools, and zero-copy support. The candidate is patch 2
+of a two-patch series. |
+| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
+FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
+Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
+core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
+| 3.5 | The functional prerequisite is an exhaustion error that the
+candidate can translate. Local commit `10a58bf0107a` supplies it and is
+an ancestor of HEAD. This tree can take the candidate on its own. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. The driver
-  change was v1 patch 3/6 and v2 patch 2/4. Both revisions have the same
-  patch ID, `e56ea26f6f125bd77e547e932617046275f8a29c`. V2 was the
-  latest driver revision found. Dmitry Baryshkov and Neil Armstrong each
-  sent a `Reviewed-by`. The retrieved driver replies contained no NAK or
-  stable nomination. Krzysztof Kozlowski disputed a trailer on the
-  companion binding patch. [Driver review](https://lore.kernel.org/all/p
-  34hqt4x5pthm5ailvwvde4le3ubhcsxsiixi4y4f3mae2qehrr@54mthvv3carp/) ·
-  [Neil Armstrong’s review](https://lore.kernel.org/all/6b9cdfd7-9f01-
-  4ed9-a4d7-6b2949452b6c@linaro.org/) · [Binding objection](https://lore
-  .kernel.org/all/9a2f4dd8-c300-4ec7-b45c-a9f7df4d0bd3@kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified all three listed bridge
-  maintainers among the recipients, Andrzej Hajda, Neil Armstrong, and
-  Robert Foss, along with `dri-devel`, `devicetree`, and `linux-arm-
-  msm`. Neil’s reply provides direct bridge-maintainer review.
-- **4.3 Record:** The commit links to the submission. Daniele Briguglio
-  supplied `Tested-by` in a reply to the v1 series cover letter. The
-  reply gives no HDMI test procedure or results for individual modes. No
-  separate bug report or affected-user count was identified. [Tester’s r
-  eply](https://lore.kernel.org/all/20260903110024.2385113-1-
-  hello@superkali.me/)
-- **4.4 Record:** The v2 board DTS connects the Qualcomm DP output to a
-  node whose sole compatible is `chrontel,ch7218a`, then connects that
-  node to an HDMI Type-A connector. The cover letter assigns the
-  separate PCI boot dependency to the board DTS and explicitly allows
-  the display patches to proceed independently. [Board DTS](https://lore
-  .kernel.org/all/20261009-q8b-dts-v2-4-eda11e5dea8b@radxa.com/) ·
-  [Series cover letter](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  0-eda11e5dea8b@radxa.com/)
-- **4.5 Record:** Stable-specific discussion remains **unverified**.
-  Direct stable-archive access returned HTTP 403, list-scoped b4 queries
-  returned server errors, and a web search returned no results. This did
-  not affect the recommendation.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
+errno patch first appeared in v7. Koong reviewed it and suggested
+explaining why `-EIO` identifies a short payload here. V8 added that
+comment and retained the same two executable lines. Mei reported testing
+v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
+review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
+WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
+report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
+wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
+thread](https://lore.kernel.org/fuse-
+devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
+| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
+FUSE core maintainer, `fuse-devel`, and the stable list received the
+submission. Koong supplied the recorded review. |
+| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
+companion patch credits Weiming Shi and records a crash on the earlier
+exhaustion path. That report establishes that the path was reached. I
+found no separate field report or affected-user count for the errno
+mismatch. [Companion submission](https://lore.kernel.org/fuse-
+devel/20260910235110.3922068-1-xmei5@asu.edu/) |
+| 4.4 | In v6 review, Koong identified a zero-copy read regression in
+the proposed bounds check and recommended separating the panic fix from
+the SETXATTR errno correction. The final series follows that advice. The
+candidate contains no bounds check on reads. [V6
+review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
+8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
+| 4.5 | The stable-archive subject search returned the v7 submission,
+Koong’s review, and v8. I found no explicit stable nomination or
+objection specific to patch 2 in those messages. The explicit stable
+trailer belongs to patch 1. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The only modified symbol is `simple_bridge_match[]`.
-  No function was added or modified.
-- **5.2 Record:** `simple_bridge_driver.driver.of_match_table` points to
-  the table, and `MODULE_DEVICE_TABLE` exports it for module matching.
-  The platform bus checks OF matches and invokes `simple_bridge_probe()`
-  through the driver’s probe callback. [Driver
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:318) · [Platform matching](/home/sasha/linux-
-  cve/drivers/base/platform.c:1436)
-- **5.3 Record:** Probe reads `of_device_get_match_data()`, resolves the
-  downstream bridge, obtains optional regulator and GPIO resources, and
-  calls `devm_drm_bridge_add()`. During attach, the driver passes the
-  selected type to `drm_connector_init_with_ddc()` when it is
-  responsible for creating the connector. [Probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:170) ·
-  [Attach](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:104)
-- **5.4 Record:** The user-visible consequence is traceable on the
-  submitted board topology. The Qualcomm DP probe looks up its
-  downstream bridge. With a described endpoint and no registered panel
-  or bridge, the lookup returns `-EPROBE_DEFER`, which the DP probe
-  propagates. Matching the CH7218A lets the simple driver register that
-  link once its own downstream bridge is ready. This is a device-probe
-  path. [Qualcomm DP probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/dp/dp_display.c:1069) · [DRM
-  lookup](/home/sasha/linux-cve/drivers/gpu/drm/drm_of.c:285)
-- **5.5 Record:** The neighboring `algoltek,ag6311`, `asl-tek,cs5263`,
-  and `mstar,tsumu88adt3-lf-1` entries use exactly the same HDMI-A
-  match-data pattern. [Sibling entries](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:269)
+| Step | Record: |
+|---|---|
+| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
+| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
+`fuse_uring_prepare_send()`. Both ring task work and the next-request
+fetch path call `fuse_uring_prepare_send()`. [Send
+preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
+| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
+`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
+SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
+copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
+| 5.4 | `setxattr()` goes through the VFS xattr handler to
+`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
+ring-copy failure, `fuse_uring_req_end()` stores the error in
+`req->out.h.error`. The waiting `fuse_simple_request()` returns that
+field, and `fuse_setxattr()` propagates it. [Request
+completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
+caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
+| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
+oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
+The errno belongs to the filesystem operation. [Conventional
+transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The
-  driver and the HDMI match infrastructure exist. Searches found no
-  CH7218A entry in the local driver, display binding, or in-tree board
-  device trees.
-- **6.2 Record:** **Clean apply.** Both `HEAD` and the candidate’s
-  parent resolve this driver file to blob
-  `3fba7002322e95262f6fd454abe13dafdcc78bbe`. The working copy matched
-  `HEAD`, and `git apply --check --verbose` accepted the upstream patch
-  without adjustments.
-- **6.3 Record:** The path-limited history and source search found no
-  equivalent local match or alternate fix. The companion binding commit
-  is also absent. Its absence affects schema recognition, while the
-  compiled driver uses the C table.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
+the exhausted-iterator `-EIO` and the unqualified ring error return are
+present. |
+| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
+exactly the candidate’s preimage. `git apply --check --index` passed.
+The patched translation unit also compiled against this checkout’s
+headers with FUSE io-uring enabled for the object build. |
+| 6.3 | The local companion fix handles iterator exhaustion. Inspection
+of the ring path and a path-limited history search found no equivalent
+SETXATTR errno translation. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one chip
-  handled by the DRM display bridge driver. The Kconfig entry for
-  `CONFIG_DRM_SIMPLE_BRIDGE` depends on OF. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/Kconfig:341)
-- **7.2 Record:** The bridge subsystem is active. The latest 20 local
-  commits under `drivers/gpu/drm/bridge/` include probe, resource-
-  lifetime, DT-property, and hardware-specific fixes. The exact target
-  file nevertheless matches the candidate’s parent.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
+transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
+`IO_URING`, and the connection negotiates use of the transport.
+[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
+[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
+| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
+include November fixes for request handling, folio state, direct reads,
+and copy replies. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems with a CH7218A, an
-  appropriate DT graph, and the simple bridge driver enabled. The
-  submitted Dragon Q8B description establishes a concrete consumer. The
-  checkout ships no such board DTS.
-- **8.2 Record:** The trigger is enumeration of that compatible during
-  device probe. It is deterministic for the described configuration. No
-  unprivileged userspace trigger was identified.
-- **8.3 Record:** **MEDIUM**, as a functional limitation. Without a
-  driver match, the described HDMI display chain cannot complete through
-  this bridge. The code supports that conclusion. There is no reported
-  system crash, data loss, or security impact attributable to the
-  missing ID.
-- **8.4 Record:** The benefit is substantial for a matching display path
-  and narrow across the overall stable population. The regression risk
-  is very low because the five-line entry selects existing behavior for
-  one newly recognized ID.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are applications setting extended attributes on a
+FUSE filesystem using io-uring. |
+| 8.2 | The request must pass VFS size and permission checks, and its
+name plus value must exceed the ring payload capacity. A caller with
+ordinary write permission can reach this path for a `user.*` attribute.
+The condition depends on sizes, with no timing race. Field frequency is
+unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
+[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
+| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
+The defect is that applications receive a generic I/O error for a size
+limitation. The verified local failure mode is an incorrect errno. |
+| 8.4 | **Modest benefit, very low risk.** Applications gain the same
+actionable size error under either transport. Two executable lines
+implement that correction on an existing failure path. An isolated test
+of the actual function passed eight cases before and after the change. |
 
-### Phase 9 — Decision
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** The evidence for backporting is the explicit device-ID
-  rule, a concrete board consumer, independent test and review trailers,
-  an established driver pattern, and an exact preimage match. The
-  principal limitation is the absence of a bundled board DTS. Deployment
-  count, individual HDMI test results, and stable-list history remain
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Identical sibling pattern,
-series-level `Tested-by`, and two driver reviews |
-| Fixes a real bug affecting existing support | FAIL as an ordinary bug
-fix | This introduces recognition of a device. The local rule expressly
-accepts a device ID as an independent ground for inclusion. |
-| Fixes a serious stability or security issue | FAIL | The demonstrated
-impact is loss of the affected display path. |
-| Small and contained | PASS | Five additions, one table, one file |
-| No new feature or API beyond the permitted ID | PASS | Uses the
-existing driver and HDMI-A connector type |
-| Applies to this checkout | PASS | Identical preimage and successful
-apply check |
-
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. An OF compatible is the identifier used by this
-  driver’s device-match table. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The device-ID exception applies directly to v7.3.6.
-  The driver change can be backported independently of the board series.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** the wrong errno reaches userspace, the conventional
+transport establishes the intended behavior, the prerequisite is
+present, the exact hunk applies, and the code was reviewed and tested.
+**Against:** the affected configuration and failure condition are
+narrow, and the operation already fails safely. **Unresolved:** field
+frequency and an end-to-end run on a patched v7.3.6 mount. |
+| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
+V8 has identical executable changes. The patched object compiled
+locally, and the isolated before-and-after test passed. |
+| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
+syscall return paths preserve the incorrect `EIO`. |
+| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
+The verified impact is an errno mismatch. The checked-out stable rules
+also admit concrete user-visible bugs below crash severity. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.2.4 — Small and contained | **PASS.** Six added lines in one
+function, including the four-line comment. |
+| 9.2.5 — No new feature or API | **PASS.** The change restores
+established FUSE error behavior. |
+| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
+apply check, and prerequisite verified in HEAD. |
+| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies. |
+| 9.4 | Backport to v7.3.6. The established error contract and the
+tightly bounded change justify taking this correction despite its low
+severity. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and exact release
-tag. Located the candidate with a file-scoped history search and read
-its full Git message. Initial sandbox commands failed during temporary-
-mount setup and were rerun successfully. The matching project had no
-memory index. |
-| 2 | Used `git show --numstat` and inspected the full hunk and
-surrounding table. Confirmed `+5/-0` and a single new initializer. |
-| 3 | Ran line-limited blame, file and author histories, a symbol-scoped
-history search, commit inspection, and `merge-base --is-ancestor`
-checks. Verified driver provenance, comparable IDs, and the YAML-only
-companion change. |
-| 4 | Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read both threads with
-`b4 mbox` after direct web access failed. Compared the mailed diffs with
-`git patch-id --stable`, read the review and testing replies, and
-inspected the board graph. Retried the stable-list query through b4
-after initializing its configuration. The stable-specific archive result
-remained unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace platform matching, probe, bridge registration, connector
-creation, Qualcomm DP lookup, and the deferred-probe return. |
-| 6 | Compared Git blob IDs, checked the working copy against `HEAD`,
-dry-ran the patch, searched local DTS and binding files, and inspected
-path-limited history and ancestry. Confirmed a clean apply and no
-equivalent local ID. |
-| 7 | Read `MAINTAINERS`, Kconfig, the bridge Makefile, and the latest
-20 bridge-subsystem commits. Verified ownership, configuration scope,
-and activity. |
-| 8 | Cross-checked the submitted board wiring against the local probe
-paths. The checkout’s build configuration has `CONFIG_OF` disabled. No
-local build or hardware test was performed. |
-| 9 | Read the checked-out stable rules and applied their device-ID
-alternative to the verified diff and local preimage. |
+- **Phase 1.** Matched the subject in path-limited history and read the
+  full upstream commit with `git show`. Its message and trailers match
+  the supplied candidate.
+- **Phase 2.** Inspected the patch, numstat, surrounding function,
+  iterator handling, and conventional FUSE read path. Confirmed one
+  hunk, six insertions, and the two distinct errno paths.
+- **Phase 3.** Ran targeted blame, inspected the introducing and
+  companion commits, checked ancestry against HEAD and release tags, and
+  searched file and author history with path limits. Confirmed the ring
+  code’s origin, the local prerequisite, and the maintainer roles.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the v6, v7, and v8 mailboxes and compared the executable additions in
+  v7 and v8. Direct web archive views failed, but lore’s mailbox
+  endpoint returned the submissions, review, and stable-list search
+  results. The reporter search yielded no separate errno report.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the VFS handler, request queue, both ring-send
+  contexts, copy helpers, completion, and return to the caller.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  file blob identity, ancestry, related-fix history, and `git apply
+  --check --index`. Compiled the patched `dev_uring.o` in a temporary
+  directory with this checkout’s headers. The tracked FUSE sources were
+  clean afterward.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
+  negotiation, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Checked VFS permissions, VFS size validation, ring
+  sizing, and error propagation. Compiled and ran the actual before-and-
+  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
+  passed in each version, covering the intended translation, other
+  opcodes, other errors, success, and cleanup.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
+  production incidence. This environment has no `/dev/fuse`, and its
+  existing build configuration disables FUSE.
 
 **YES**
 
- drivers/gpu/drm/bridge/simple-bridge.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/fuse/dev_uring.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
-index 3fba7002322e9..fab793fb12b5a 100644
---- a/drivers/gpu/drm/bridge/simple-bridge.c
-+++ b/drivers/gpu/drm/bridge/simple-bridge.c
-@@ -275,6 +275,11 @@ static const struct of_device_id simple_bridge_match[] = {
- 		.data = &(const struct simple_bridge_info) {
- 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
- 		},
-+	}, {
-+		.compatible = "chrontel,ch7218a",
-+		.data = &(const struct simple_bridge_info) {
-+			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
-+		},
- 	}, {
- 		.compatible = "mstar,tsumu88adt3-lf-1",
- 		.data = &(const struct simple_bridge_info) {
+diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+index c6dd420c4034a..460776cd69cdc 100644
+--- a/fs/fuse/dev_uring.c
++++ b/fs/fuse/dev_uring.c
+@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
+ 	fuse_copy_finish(&cs);
+ 	if (err) {
+ 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
++		/*
++		 * fuse-uring does not use pipe buffers, so -EIO here can only
++		 * mean the in-args did not fit ent->payload
++		 */
++		if (err == -EIO && args->opcode == FUSE_SETXATTR)
++			err = -E2BIG;
+ 		return err;
+ 	}
+ 
 -- 
 2.53.0
 
