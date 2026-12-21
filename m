@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797828352;
-	b=z1Wk2k74DId+EhaXLXkExKioYaxdsZqXAmBEiII4obIbin5bTrrmEN5N7YEKdA7bZ6xH
-	 S8ecj9Lb4Q1k8jVUiZvxbAVqR7yXx1LeHTj+yCpMYA8ZAp6ZTJj5ODqhktnmusM1cawPA
-	 WnNeR95QwlUAA17/i3bN5dr0Yz2N65s8fpAaQiu7fUVGzrGAA/K5aYw3ShgWWhxpAzAfK
-	 NcMjx1D3vqTfwLGSjAncpUJOthxRD1AS8tTEDHgTJWOz6+OvCcphUdTycc4AtmaUS7YtZ
-	 abMNcdJBMBwmsw20AeN46IMm8XflFMOonWVP/ar5Ams3mGjjKA7sXTDebI4BlcuU55Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828352;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zvQHCrYtLCtiR1iWwsU3OuapzN6U3jgvvwWCkZQeRYA=;
-	b=NZlEnNBuFgQP+JxreQCYs0SaXI4vH5Zgy+uTMswblSd1by5htktwxyuy7uYodUC2i+Js
-	 1gWHWL4VG3jLj2f7347/QGiYdt1+GbF9sOrAJhpBPW5xAp1P27V2oXbCD59GPksXLbzdN
-	 ryJJYiwJoEVXn2rQNuo7xq3xGzIfiqcjeAZaK3QgxMwllGRTN0thC9zy1cnXev907ikeC
-	 qaF2iJUZ5qtJKOaO+z2jnDdnuHhpGLYKUqpmwMHUibF92bmTeI+bqKC28tDrlKEw5051A
-	 adPPveaCTiyfw3/u9nAojxPt8DOB07lJixL69QR01F3Uwl47k7TUjwOaxoUbTeXX/Zw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omVGvvXt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A662606A31A;
-	Mon, 21 Dec 2026 04:45:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omVGvvXt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797828352;
-	b=JXlFObjIxMVxT5gf8DCWSGd3c4cstY17Yhv4DFem8oihVopPz+SGNDhxpvQ4EouqTGFp
-	 SFiR5y4LWSr8cFqIu+3PVTXD46cKZMyE2ef3gIQuDJHfcm3I9OK/pAH14VDjpLPOY/7sM
-	 esPV9ynMvCaaF88l1NDbXOCa/SAr3If8aHD7FMT49LintOChuafYSByqHPuXviy5oD/dD
-	 pnZAmKmp0yc3vJK0UyJOR7VxDNBB8UWqkIbdJQUJXaLB6/wSPfTDmN1IEKnxQA2kTW3kz
-	 YX6/yBk5zbsy+lPEQEcB1bR+j84aoL/OYUZwJ37/ZCmtC2rbRNZJ26tzBRSiVjJzikw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797828352;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zvQHCrYtLCtiR1iWwsU3OuapzN6U3jgvvwWCkZQeRYA=;
-	b=eR++OSl2k4Z1IkiYeHqqkFe8lKevhL4q0sC0M5V5r1oKF1uphzfgbUHnV14irYjTFzNp
-	 DLUXMoelGlW6fD4MBqNlje35Do8Td/UaDqGZeRWq0tHOAaHbIp1Sq0d7K2GKiAmYTqHIs
-	 e10QI7MxjobL/3vPhE+AbV3cawYGEMRu9hVyW74mToya/YwyATwm0f1NY0QRaNLB/dQbc
-	 NnDpN/LOFiRDyukmJKjC3cmucl8WkoLvQSC75in9frqgFzAPyeoA6N2wAfnsdQ6mDJwYz
-	 F86c4lAV4K1vTXowUi2Ky/A3tzKMuvv9XZ+IK/T4LlByfWBg2SKYlY3gNhkfXXoRXqQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797828381;
+	b=hHUWWJQfxj1vppvqRdITP1vGTPkZJc6BO+Xgt5YzjSOhJBdvZhZOjBFdEXOLBYvp3vn6
+	 WsuNQHlmRhxPxERYHaQEy/6XTVGrRKYvIe1QPKOCX69ri3wXfAVIbWY+PRJZCH8ayjz98
+	 Ob3R7UHMGtwylUjcr//G20OfH8FD+kJZ7zTnnDxRtcc+F+GU2yFpefsC2CO6ydKobzdA8
+	 DutCgbdw4UMOM7VWqx48uoWbmyyQeoJXmZJqhxZi9PzOufChrwQDIji67jOhAURgKYCom
+	 dhB2OzSTLvAgelqw+DZ8EsX6S5rAZ/KnsrgBJxvN/uAiB3m3K1VEEXcTdgMMurOgLsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828381;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=AymBiYfYA/dJchHMUen4hm0pe9sMYSvlrz2MNhxh/4Y=;
+	b=BeiSh9kMUXuf4j+l1Fk00pEcpfxuBDiLYeBNGoXHylLMURgrB8rJbz8roehxoYAkN94z
+	 3+n67rv6Ga3wn1rjyu8oDOT5ffzM4LbvNqtaiyhFw4G/GdV/JNlcvEkXlUb/QaW//4/GO
+	 RNiybb4zwLsTjBL74PpZ8mprp935CjQC0gUW3toj6LBesQmtcuALyhTQob1JD9MAM0Aw+
+	 6obQ7+YdqcQ1bDmKDgNZlB8Xwqrm4ihwLzz1LTnnqiaTBmrLpw1Uzg930BDOx6OjIFQ5n
+	 qmgE6foHoyKlaFis4Hi3sLD69TySb1e7RbYQSv+3PDqxJwQNXGCog7kb47xrkk9XMRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GQPRwrjv;
+	arc=none smtp.remote-ip=91.218.175.44
+Received: from mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 662EE1F000D9;
-	Mon, 21 Dec 2026 04:45:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797828352;
-	bh=zvQHCrYtLCtiR1iWwsU3OuapzN6U3jgvvwWCkZQeRYA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=omVGvvXt5UT7vm8vJyzzHCPBRgoZGeVe8bNLGdfca8KRKb9GJn0TW74lMckm4gnxr
-	 PIRpqQ6pu2SXVPBvgBQYkLG90a9xF2xSj/6Xb3HVCCTvmCDOsu14hcjU1RR07fSURM
-	 93USlnHQbZ8yeD8XJVBnUM04zImVF651zpBiAaU77sQtrA3ecqZHqqQIns66zn44MM
-	 HzGjimJF0B1f6+/lT5C2OpP79l3OjR0zZ0d3iLPdYA31/+hhQ0TC3eNDRMlOrexZR5
-	 kY+GhiipRXTgTp7/UTsiCersgSuulOhJYv7ATq19moKkcVSw7DN2RJ4/UigLugEgOX
-	 DZpCvsz6wo9KA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E2B2655EF0;
-	Mon, 21 Dec 2026 04:45:50 +0000 (UTC)
-From: Zhuangzhuang Wang via B4 Relay <devnull+2509741240.qq.com@kernel.org>
-Date: Mon, 21 Dec 2026 04:45:50 +0000
-Subject: [PATCH] tty: pty: Handle flip buffer allocation failures
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02926606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02926606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GQPRwrjv
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wRnhSA8agLGi3TIGOHDre5vIGCD1d69lVXtnljCoEYU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797828377; v=1; x=1798433177;
+ b=GQPRwrjvMVP+UWUJuX3kmYk1LXpGfkf04hF3kSwj7mDuoAxCZMZ3nnrTyTWPmZha9/Bkr5+r
+ KB3p0tQbncyXDoh1RGhHyP2RzpEji3ukYwqUFFL6leS57tsV4NRrz4LydnNYAFBAYJdBxufpmu6
+ UjmETaOdraYlGeQxih1vNk9Q=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f8441a9e13417102;
+	Mon, 21 Dec 2026 04:46:17 +0000
+X-Mizu-Trace-ID: f8441a9e13417102
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 21 Dec 2026 04:46:07 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
+	siratul.islam@linux.dev, maxwell@maxwelld.cc
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v5 0/2] iio: chemical: Add driver and bindings for acd10
+Message-ID: <cover.1797825470.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,223 +66,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ptyfix-v1-1-ee768ff319d1@qq.com>
-X-B4-Tracking: v=1; b=H4sIAP2uKGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMD3YKSyrTMCl1zSxOLFEsTo7RUUwsloOKColSgMNig6FgIv7g0KSs
- 1uQSkW6m2FgBpyz0zagAAAA==
-X-Change-ID: 20261220-ptyfix-7948d942fe58
-To: jirislaby@kernel.org, gregkh@linuxfoundation.org
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Zhuangzhuang Wang <2509741240@qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797828350; l=7809;
- i=2509741240@qq.com; s=20261220; h=from:subject:message-id;
- bh=omjWeTqgUPzjVXpgp5HAmi/BHtRka5gY7v0Mfp5Mol8=;
- b=WQQ2svc7i/fafaTje9Tn5EXzBrB3dsETsU6PPV1bnPRN/MgfVlnhGlk0rt3tbwsG2CPQEKSKP
- D2vjqDKx5QIBpU4g0mKTRqEUYaVvkNU5LOmkD2w6VFdsiwL+kHCud67
-X-Developer-Key: i=2509741240@qq.com; a=ed25519;
- pk=TOp+GjtaDk2Y9UhlGweNV+/YgF4nwjd0NJyI74uYls0=
-X-Endpoint-Received: by B4 Relay for 2509741240@qq.com/20261220 with
- auth_id=1940
-X-Original-From: Zhuangzhuang Wang <2509741240@qq.com>
-Reply-To: 2509741240@qq.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: Zhuangzhuang Wang <2509741240@qq.com>
+This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
+dioxide) sensor driver in IIO subsystem. 
 
-pty_write() queues the data for the other side with
-tty_insert_flip_string_and_push_buffer() and returns the number of bytes
-that were queued.  When tty_buffer_alloc() fails, the data cannot be
-queued and 0 is returned, the same value as for a flip buffer that is
-full.  The callers cannot tell the two apart.
+Patch 1: Adds bindings for this hardware
+Patch 2: Adds driver code for acd10 under drivers/iio/chemical
 
-Without OPOST, n_tty_write() calls the driver directly and leaves the
-loop as soon as the driver returns 0.  A full flip buffer is drained
-later by flush_to_ldisc(), and the writer is woken up once the line
-discipline has consumed the data.  After a failed allocation there is
-nothing to drain: the work item finds no data and nobody wakes the
-writer on tty->write_wait, and the allocation is not retried.  write()
-does not return until the process gets a signal or the tty is hung up,
-and it keeps tty->atomic_write_lock all the time, so a second writer on
-the same tty is blocked as well.  Every write() to a pty master takes
-this path: the termios of the master is fixed with OPOST cleared (a
-tcsetattr() on the master changes the slave).
+Why new driver under iio/chemical ?
+I have checked existing chemical drivers from iio/chemical.
+Many of the drivers are for other vendors and are I2C based with
+different register layout. They do not match with serial interface of
+acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
+with a different protocol. There are few drivers with serial
+interface - scd30, pms7003, sps30, and mhz19b. however their framing,
+command positions, padding, checksum calculation, supported commands, reply etc,
+all differ from acd10. Given the above differences from existing drivers,
+it is my judgement to add a new driver for it.
 
-With OPOST, process_output_block() passes the return value of the driver
-on to n_tty_write(), which then tries the character it could not write
-through process_output().  do_output_char() ignores what tty->ops->write()
-and tty_put_char() return and reports the character as written.  All
-characters are dropped silently, and write() returns the full count
-although nothing was delivered.  This is the path of a write() to the
-slave of a pty in the default termios, for example a shell running in
-the pty.
+Quick overview of acd10: 
+- This is CO2 sensor based on NDIR technology.
+- Can measure CO2 concentration up to 5000ppm
+- Supports serial interface over UART with 1200 baud rate. 
 
-Return -ENOMEM from pty_write() when nothing was queued although the
-flip buffer of the other side has room left, so that a full buffer (0,
-wait) and a failed allocation (error) can be told apart.  n_tty_write()
-already passes errors from the block output path to the caller; let the
-single character path pass errors other than "no room" (-1, -EAGAIN) on
-as well.  write() then fails with ENOMEM instead of hanging or losing
-data.
+Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
 
-Verified on v7.4-rc7 (741be8d29b7e) with failslab, restricted by its
-stacktrace filter to __tty_buffer_request_room() so that every flip
-buffer allocation fails (tty_buffer_alloc() is inlined there).  A print
-in tty_buffer_alloc() confirmed that this is the allocation that fails.
-With the allocation failing every time, write() to the master does not
-return and neither does write() to a slave in raw mode, while the other
-end receives nothing; write() to the slave in the default termios
-returns the number of bytes given, and the master receives nothing.
-With this patch all of these write() calls fail with ENOMEM.
+Protocol: 
+acd10 defines 4 types of UART frames - read co2, get software version,
+get instrument number and set single point calibration.
+Frame format: fixed header, length of data, command code, Actual data,
+checksum. Response from the sensor follows same format. 
+Total length of each tx and rx frame for 4 commands is fixed and defined in
+the datasheet. Driver uses this information to write and read from
+sensor for each command over serdev interface.
 
-Signed-off-by: Zhuangzhuang Wang <2509741240@qq.com>
----
-How to reproduce (kernel with CONFIG_FAILSLAB=y and
-CONFIG_FAULT_INJECTION_STACKTRACE_FILTER=y, as root):
+Testing: 
+Driver is tested on Texas Instruments am62x sk board with sensor
+connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
+bidirectional logic translator is used to interface with 3.3v IOs of
+am62x. Values are read using iio sysfs interface. Also I have blown into
+the sensor to observe sensor output increase due to CO2 in my exhale.
+Waveforms for read co2, get sw rev and get ins num commands are
+validated on logic analyzer. 
 
-  D=/sys/kernel/debug/failslab
-  awk '$3 == "__tty_buffer_request_room" { s = $1; next }
-       s && $1 > s { printf "0x%s\n0x%s\n", s, $1; exit }' /proc/kallsyms > /tmp/ttyrange
-  echo 0 > $D/task-filter; echo N > $D/ignore-gfp-wait; echo 24 > $D/stacktrace-depth
-  echo 1 > $D/interval; echo -1 > $D/times
-  head -1 /tmp/ttyrange > $D/require-start; tail -1 /tmp/ttyrange > $D/require-end
-  echo 100 > $D/probability
+Slight deviation from datasheet: 
+For command get software version, datasheet mentions frame length of 16
+bytes including D11 reserved, however it is observed that sensor sends
+15 bytes with length field 0xb (11 bytes of data), but actual data is 10
+bytes. Hence, this is handled in the driver.
 
-Then open /dev/ptmx, unlock it and open the slave: write() to the
-master, or to the slave after cfmakeraw(), does not return; write() to
-the slave in the default termios returns, but nothing arrives on the
-master.  echo 0 > $D/probability ends the injection.
+Scope of this series:
+Driver supports reading co2, getting sw version and instrument number(serialnumber).
+As sensor serial protocol is fairly simple, I have intentionally kept receiver
+implementation simple. Single point calibration and preheat implementation is left for
+future contributions and are marked as TODO items in the driver file.
 
-The stacktrace filter is needed because tty_buffer_alloc() is inlined
-into __tty_buffer_request_room() and allocates with __GFP_NOWARN: there
-is no symbol of its own to aim failslab at, and failslab does not print
-anything when it hits.  Restricting the injection to this call site also
-matters: file_tty_write() allocates a copy of the buffer for every
-write(), and when that allocation fails, write() returns ENOMEM before
-the pty driver is called.
----
- drivers/tty/n_tty.c | 29 +++++++++++++++++++++--------
- drivers/tty/pty.c   | 12 +++++++++++-
- 2 files changed, 32 insertions(+), 9 deletions(-)
+Changes in v5:
+- Moved IIO headers to their own group 
+- Used __nonstring on inst_num[10] 
+- Comment changes, "sw rev" to "SW rev"
+- Renamed drv_state to acd10 in entire driver file.
+- Added <linux/minmax.h> to follow IWYU
+- Removed redundant dev_dbg() which prints baudrate during probe. 
+- Link to v4:
+  https://lore.kernel.org/linux-iio/cover.1797475662.git.akhilesh.patil@linux.dev/#t
 
-diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-index e6a0f5b40..350c6cab4 100644
---- a/drivers/tty/n_tty.c
-+++ b/drivers/tty/n_tty.c
-@@ -402,7 +402,7 @@ static inline int is_continuation(u8 c, const struct tty_struct *tty)
- static int do_output_char(u8 c, struct tty_struct *tty, int space)
- {
- 	struct n_tty_data *ldata = tty->disc_data;
--	int	spaces;
-+	int	spaces, res;
- 
- 	if (!space)
- 		return -1;
-@@ -415,7 +415,9 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
- 			if (space < 2)
- 				return -1;
- 			ldata->canon_column = ldata->column = 0;
--			tty->ops->write(tty, "\r\n", 2);
-+			res = tty->ops->write(tty, "\r\n", 2);
-+			if (res < 0)
-+				return res;
- 			return 2;
- 		}
- 		ldata->canon_column = ldata->column;
-@@ -456,7 +458,9 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
- 		break;
- 	}
- 
--	tty_put_char(tty, c);
-+	res = tty_put_char(tty, c);
-+	if (res < 0)
-+		return res;
- 	return 1;
- }
- 
-@@ -468,7 +472,7 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
-  * Output one character with OPOST processing.
-  *
-  * Returns: -1 when the output device is full and the character must be
-- * retried.
-+ * retried, other negative values are errors from the driver.
-  *
-  * Locking: %output_lock to protect column state and space left (also, this is
-  *called from n_tty_write() under the tty layer write lock).
-@@ -476,13 +480,15 @@ static int do_output_char(u8 c, struct tty_struct *tty, int space)
- static int process_output(u8 c, struct tty_struct *tty)
- {
- 	struct n_tty_data *ldata = tty->disc_data;
-+	int res;
- 
- 	guard(mutex)(&ldata->output_lock);
- 
--	if (do_output_char(c, tty, tty_write_room(tty)) < 0)
-+	res = do_output_char(c, tty, tty_write_room(tty));
-+	if (res == -1)
- 		return -1;
- 
--	return 0;
-+	return min(res, 0);
- }
- 
- /**
-@@ -2338,6 +2344,7 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
- 	const u8 *b = buf;
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	ssize_t num, retval = 0;
-+	int res;
- 
- 	/* Job control check -- must be done at start (POSIX.1 7.1.1.4). */
- 	if (L_TOSTOP(tty) && file->f_op->write_iter != redirected_tty_write) {
-@@ -2374,8 +2381,14 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
- 				nr -= num;
- 				if (nr == 0)
- 					break;
--				if (process_output(*b, tty) < 0)
--					break;
-+				res = process_output(*b, tty);
-+				if (res < 0) {
-+					/* no room: wait and retry the character */
-+					if (res == -1 || res == -EAGAIN)
-+						break;
-+					retval = res;
-+					goto break_out;
-+				}
- 				b++; nr--;
- 			}
- 			if (tty->ops->flush_chars)
-diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
-index 9a37008c4..5981596a2 100644
---- a/drivers/tty/pty.c
-+++ b/drivers/tty/pty.c
-@@ -113,7 +113,17 @@ static ssize_t pty_write(struct tty_struct *tty, const u8 *buf, size_t c)
- 	if (tty->flow.stopped || !c)
- 		return 0;
- 
--	return tty_insert_flip_string_and_push_buffer(to->port, buf, c);
-+	c = tty_insert_flip_string_and_push_buffer(to->port, buf, c);
-+	/*
-+	 * Nothing was queued even though the flip buffer has room left: the
-+	 * allocation of a new buffer failed.  A full buffer is drained later
-+	 * and that wakes the writer, but nothing retries a failed allocation,
-+	 * so report it instead of leaving the writer blocked forever.
-+	 */
-+	if (!c && tty_buffer_space_avail(to->port))
-+		return -ENOMEM;
-+
-+	return c;
- }
- 
- /**
+Changes in v4:
+- Wrapped binding description lines to 80 chars
+- Dropped iio list line from MAINTAINERS file
+- Carry forwarding Acked-by: Conor Dooley <conor.dooley@microchip.com>
+  for bindings patch
+- Made Kconfig prompt, MODULE_DESCRIPTION() and driver header comment
+  same 
+- Dropped <linux/iio/types.h> as iio.h guarantees that.
+- Resized inst_num[] in acd10_state structure to 10, as only 10 bytes are
+  needed.
+- Used "%.*s" format specifier for printing inst_num/serialnumber.
+- rewritten acd10_receive_buf() using min3(), the acd10 rename, and the
+  unsigned loop index.
+- Analyzed sashiko report, no code change required.
+- Link to v3:
+  https://lore.kernel.org/linux-iio/cover.1796958811.git.akhilesh.patil@linux.dev/ 
 
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261220-ptyfix-7948d942fe58
+Changes in v3:
+- Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
+- Coding standard/style changes: remove extra commas
+- Removed sw_rev[] member from driver state structure due to it's
+  limited usage.
+- Directly printed sw rev from drv_state buffer and printed it as %.10s
+- Made vcc-supply as required property in device tree bindings, updated
+  example accordingly. 
+- Split MAINTAINERS file entry between dt-bindings patch and driver
+  patch.
+- Reviewed AI tool Sashiko reports.
+- Link to v2:
+  https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
 
-Best regards,
---  
-Zhuangzhuang Wang <2509741240@qq.com>
+Changes in v2:
+- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
+- Added regulator support in driver.
+- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
+- Dropped device.h from include files.
+- Initialized all enum acd10_cmds members explicitly.
+- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
+- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
+- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
+- Removed obvious comments from acd10_serdev_transfer().
+- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
+- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
+- Used guard() instead of scoped_guard() inside acd10_read_raw()
+- Arranged _probe function's local variables as per reverse xmas tree convention.
+- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
+- Used dev_err_probe() to handle err during probe wherever applicable.
+- Clean up of devm_iio_device_register() call from _probe function.
+- Added section "Why new driver" in cover letter of the patch series.
+- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
 
+Akhilesh Patil (2):
+  dt-bindings: iio: chemical: Add aosong acd10
+  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+
+ .../bindings/iio/chemical/aosong,acd10.yaml   |  37 ++
+ MAINTAINERS                                   |   6 +
+ drivers/iio/chemical/Kconfig                  |  10 +
+ drivers/iio/chemical/Makefile                 |   3 +
+ drivers/iio/chemical/acd10.c                  | 385 ++++++++++++++++++
+ 5 files changed, 441 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+ create mode 100644 drivers/iio/chemical/acd10.c
+
+-- 
+2.47.3
 
