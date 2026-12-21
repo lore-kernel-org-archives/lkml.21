@@ -1,112 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845657;
-	b=yRVOhPMG2Fj1xpiqEDA2E8MWyyIpMSEITSgt2jIHa8nXgHr6IQAkb3n/tjFSKcD3tPK0
-	 GMR18sC7Sm2/+J5TDUCfC5DBMMmO9kX3d1+cMS9vNd7euVWGtX2KKupzyayvqTX513cQp
-	 rQs7WBPXBm1ILjOPBPlGqIEXLCl7bS7fhaTJAXOlrcrjQ9uKtLRR5IKQO7AI5b/n1XfnW
-	 8G9pyRCF1RjkTpr2cVb6WCNfeoklJdDfyC5he0NdErKrxkVJ/eu7T+lhV9BqrJoQjYQoW
-	 choy1ltK8heXWeUsc5e5YaCWDXXzA14kyA5g13QDRj8oW/yiAWk6sTqj/BvAKiTdH6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845657;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VrEVdyFLeQQtU5u+JCO64e19AKDIlRysuxb+x7OT/gg=;
-	b=IQhwwiWUo5NGp48pGSkOlN+coPlAXjzv7SPsQKc9nKhrpW/UYMgrHfK6sgmvQ5KRst/L
-	 ArS7swPyyW65UpHQ5f5UVzJLlrG1Lc/DqrugEBWcQv5KV57Sa3yZ+DnT4yiogwE7cQk9U
-	 AmITMNseWMcdx5AFFfuGcgLHkjnkLRNtrvCU83tBv1/1VBim68STlIMKkH5aPauiHppkw
-	 Njyb4q3ulvLB4E+AJbrbyiugjGga3UiTsIm/UHut+XWanwGJMGeYg5GkJnxMQLXBMgrjy
-	 EV3xxSU0Efm0UfceLYA9u2YAShgUqW2y/X2dAYAD183Y3yTBYp3dPGuItceqIBiqt+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RPub21AJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SsBv75mB;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797845670;
+	b=eV39r4eBJ+wLmO/mCgp0tRhnTawaEotQXqo+FHZlbvN0lRbExMKjRkMsmqvhnXmFhJDT
+	 w5FyYRwkUHu9ymD1Na9KhDoSxq/0JwyN7fdzZ5peytBGOzlrzgflgEl+uHZZ7F4XCA7UO
+	 2kqgV+dQPedvAv5NhnoC6B6P9zP4WCP0tXewFN6JIO44pIx0XJcOHFH6KUOZQ13pKGE9K
+	 Lr8PuAMGtnmn7oQIX5K6SzwGw4XBu7gwj8zFNIUzwH9YNrXg/NAXydhWaeJ1QRNndlne7
+	 I/UXC31EMvVVP3T2ykqK4FopSRCumgz+C/oRP+FucdAPoNOIxBrXR6jcq6mupK5t1ug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845670;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=jTzjTMK0zBk9D/kIDgAzS9fVQBKcniDx5PVBMtEHCJk=;
+	b=XZI9lh8gADWU0YZtEFuN0/POQxgLtd58FuGNe21KhLRxmt9rzntwG7KJwdNnM1sFMWqZ
+	 1UI5OhIfQt9/BS/0A+WcK4bKefCoRnyQ04OUeN4mZmpVZIFOeofhExQJ8++LBeUHj47iA
+	 9cA/QflnNB26jEmpiSr6WeiABa/o6OFOzG4MW6Zvk/xotc5+f2QvRdtbS0LKny2UoZ6by
+	 +lanMn7SH3oz6CieFiqQy0864hXOF3XwhMSXEYOX4NoYq2czYf2VRflyhuwnzfFoqnyo5
+	 4ZahONUC5Rackegow8M/4NsSHM7WzmYFPw4A/cp9X7r8tSmIhgt0q8m8B3yLcglk1uQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QHPT8Lj1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+Received: from sender6-pp-f119.zoho.com (sender6-pp-f119.zoho.com [165.173.180.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DB1606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DB1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A944606A31A;
+	Mon, 21 Dec 2026 09:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A944606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RPub21AJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SsBv75mB
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pCNp1846844
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:34:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VrEVdyFLeQQtU5u+JCO64e19AKDIlRysuxb+x7OT/gg=; b=RPub21AJhs3XImRZ
-	p41GwgI1y32H1OvAzuQ35ZfZoJxaa1u/tBblaXHSAk7ixku1TuC88AmGMs8FTFuZ
-	nJa/xgSM6q7o48WaJjA5+l5kgHU3+KIhtY66Wg2h5GVu3eegyuRxB62TqMcJ45R3
-	SLHZMfszWM2MN/q5SkcTOnlGtrLJ84PrE3pyJtmZuDfsjStRTmQ7urJtBW7qOGyQ
-	S8+YMPTJlL9B8W6+9+1rkhNUSyfUp+L2vdoL6EiML4PU/2XpbrNEZelmDpH4Ngbh
-	3loSTSuLY9dZqj0WcXabzK/OXLd6eKxr2ekR6KHy10xwobkQkJhea7T2e9wQgVAc
-	de8a/A==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy1j8ks8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:34:15 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-56075ab7cdbso4149741cf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:34:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797845655; x=1798450455; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VrEVdyFLeQQtU5u+JCO64e19AKDIlRysuxb+x7OT/gg=;
-        b=SsBv75mBXJUXF61rvbjn8aCM3phwVKA/XAah/L3bhFKPBNGXFmMdAdc6yiegZeEGf8
-         WFuQiEA7Heh3lVKD9G8Pat1B/PSr1I5OCTm9O+ufMS3KYT1OH3OzOew0VVevaMlDS5YT
-         W7MgQDEQRLIUPgWU4WFLa+TuMhIJUPdvV9SB108yZRe7rruJhO3Mirxtsc7yluA5dQDL
-         52pfTe7TIe1dwwPly3JSBQ6sWVuvjfIhiWaTvSVnMdwUVRs+8OCcZRzr0IPkuVjqYcK6
-         sMi6bjDkm4bjMopiDMXVXAMZ0Tqjc+kxmPVn1sJLDruc/3Obco9ZJKsZXEard+ltGpkI
-         Ecpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797845655; x=1798450455;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VrEVdyFLeQQtU5u+JCO64e19AKDIlRysuxb+x7OT/gg=;
-        b=fgBAVsh0dHCYVQaH3GQVqggFP+02ZcI7/UlFijdqiFpg63cL9JJOxYdjTdlLARanjX
-         3yX/eKEmjNfqxHBW6H4rDhN7QjJTuQNFLL5mXFUn9JZEQg+j1F1bdMHDD16iRcwDXVwm
-         IU+RKptHcI6UvC5U75eRP5QgO39kRrc4FvH0EwhnvWJbzKFOj/rVoJRTKgdHm7ny1wOZ
-         sktzpTt/Swc3tscr8cRTlqyQoa1iQdCfbzesdYR9L/mAZ8bX/M8zpi94AS38V4i8HL9e
-         e8QZRjJvA08e8+7SEMRMCYTF7whR5R/ysOcKYtNHbD605fWwbWZJx6f6TWYxL9Rb1CYH
-         b/wA==
-X-Forwarded-Encrypted: i=1; AL+hErEYN78MacgPFXf6+2RY0fvRsOsT5AR2xoej7ewgJOseNK7JM9kOd34GZsC6oxJi0z1zS6rgfb6wmSyakxQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVMw4gBF0tl3Gn+TnmeZh8zqNqiBaLEKsnnCW0LVyVvkdTbs60
-	KvK92tOpzQxW1Z2gqRwsleWybbUlTfKVC7RRTIgE49ytl4DBdbhl6qJCOMLwaIpcCVdjqUb4g8v
-	fbY7ck4FnxrXRvNL1gul+UpX29iQkMxFpPoMTLT6OoMoZOjHe4jo6cP1xzXbyxwAQBn8=
-X-Gm-Gg: AZFdTZd0AOxz6+NRgv2RitP30cJkq0aoC64zTmHjjOcGVSq3c76UQNkmTVfo9zsOARZ
-	XDkNuGvl5LZt+ZWscdRbNJGcay3/qldRpp8NL7fSFKhg3s2kdeGqr69GbPfqmZyaLELXtWmaE8P
-	fD2P7DEaENAy/XwkC0Yr7h1RWHsaOcxpPltm9C/6bqbzg2UCs9fjsSx+R2zu/XGJ6/SbeVVQXd2
-	hmYphbFV8apaXWT7SO/mLjf/NfLFo/iUhlwGrOdYpXiAb4Iykd8eODVs43vySELmv+eFJO0fSw/
-	g8XmCH/LYROcB786hbtcWeh52vpnogjhw5wKCHaQI62C5FM1CtchAOipRrL96y7U5CTqNUxAveM
-	Gd3XADQKjZ91uLgmFyLNjx7uP0fM60hVxciEf+BVS9i+P5nYXP9wcI62tx1IRhNR+NsCiz+Fc5j
-	gSSvRK4w==
-X-Received: by 2002:a05:622a:4259:b0:560:7c8b:23a5 with SMTP id d75a77b69052e-5607c8b252fmr52846681cf.5.1797845655030;
-        Mon, 21 Dec 2026 01:34:15 -0800 (PST)
-X-Received: by 2002:a05:622a:4259:b0:560:7c8b:23a5 with SMTP id d75a77b69052e-5607c8b252fmr52846361cf.5.1797845654557;
-        Mon, 21 Dec 2026 01:34:14 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de39sm163076766b.73.2026.12.21.01.34.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 01:34:13 -0800 (PST)
-Message-ID: <003c4781-71c2-42c8-83ad-bc44b864d369@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 10:34:12 +0100
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QHPT8Lj1
+ARC-Seal: i=1; a=rsa-sha256; t=1797845383; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=PLdPkfaoPP5zS1XCPjTqnxLSA0i1hQFeTI8H4Ltv1CTcaITmjn7scyY+6rBDZeZHxOwZnNPnKHsnA9ZhzWWzwwFp8h0lswWr8i1SvNy/QfF0CnkQuMbuuHnYfQ03gi0uAqRm0K4lRFJa8eDYd2+Pm26P9WKv87GxjYdndqXSbHI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797845383; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=jTzjTMK0zBk9D/kIDgAzS9fVQBKcniDx5PVBMtEHCJk=; 
+	b=g1OL6eAQtErdBqbynAeC1bqmYW/wHLBSDn421PRuQtBU/OgwNKVaj5RmtujBw9apAIezjeAcd7uhnnQpPtqcIq4/sG0fND4ayV0qi7+okOx8ePAgsryANxopmkybtSfuce1SVlIHXizwYExEO84eDkabZiV4AkpdRjJj0YIa9qM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=QHPT8Lj1TrIkQd866RxU2uHVWM+/853wWMu7r4dZaK7dWbNwFMQK4rhYASOLQABdF+5L0d4g7FDHBVhRGGY+x83TNt+PrNme7ru4rWdDUANOA+ZdeKG3ZBYPTmCX8soo309BFc5AtxbdKZ3xdI5kl8gbNsx0KEug7t0uEyWibxE=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=jTzjTMK0zBk9D/kIDgAzS9fVQBKcniDx5PVBMtEHCJk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797845381726836.5974822778886;
+	Mon, 21 Dec 2026 01:29:41 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	Brian Mak <brian@bmak.me>
+Subject: [PATCH 3/9] hwmon: (it87) Add support for IT8696E
+Date: Mon, 21 Dec 2026 01:28:23 -0800
+Message-ID: <20261221092829.1053733-4-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
+References: <20261221092829.1053733-1-brian@bmak.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,70 +73,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ARM: dts: qcom: msm8974-hammerhead: Link the fuel
- gauge to its charger
-To: emcp@enser.io, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221-b4-hammerhead-gauge-supply-v2-1-6dd427d1acd4@enser.io>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261221-b4-hammerhead-gauge-supply-v2-1-6dd427d1acd4@enser.io>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX8TPs81JesT9z
- eGrpadncJ5X65KHFytMm0a89BxS27QbJoHbqh/VDyo7mhUQMIL1aaGEudnDNGjiVlt+iRHnuUqR
- 4cY/NZH0JOyfUDeWkrO1TXRtYmYwUj0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX5czHeX6PuTBp
- e10vSXuSZ9242fILnlZ0eQLHMytpflsey1m4HjcP6w3G/iFPdnge4Q31EDEJsEskX+IP1KjiEwZ
- yFDV4mQB4RGE3GYz+PvxmEWHGqbfN9SKqrhrHOXkoZejAgvoZfseBxjt1I+Ftr55eM+swMRpPZ6
- 5PJrQEdJzimOuuAOqZ38vxnilsbdXGXQgMg3CkkHGjMhit9QaexuMdUF5saGajY2x6Q5RFxUmc5
- rp78Mt78f9fhbyYCH8ffgjLsvI+cbZtxdD81zR40+OS3wbVkWH0SvAODHY9/fsNukGV6snhqzpA
- k5efnWiS2CNt4deoaHPDNxj8UaTfXBITbyMTfiq1mAAZOXd10rm6eglpmPWVr5PMNx8M99GKAt0
- zz9ARJQxRlpW3+LZLEk59/Iv5V61saSJ6OQBq0Hk2OlSFZtniEftvSKqDpY9U6C5RHYpX50q+Vu
- pVhBqrrox5dHB+qT8yA==
-X-Authority-Analysis: v=2.4 cv=Y95tIReN c=1 sm=1 tr=0 ts=6b28f297 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=KWQafdZA6I-zbl-kF60A:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: ypF2nGTRe4gY4dNGxIw_WrTtqvyxbEUq
-X-Proofpoint-GUID: ypF2nGTRe4gY4dNGxIw_WrTtqvyxbEUq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210026
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On 12/21/26 8:48 AM, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
-> 
-> The max17048 driver takes the battery status from the power supply
-> that feeds the gauge, but the gauge node does not name one, so the
-> status reads Unknown whatever the charger is doing. Point it at the
-> bq24192 charger with power-supplies.
-> 
-> The driver passes its fwnode to the power supply core, and so finds the
-> supplier, only since commit d7dc0a8b2467 ("power: supply: max17040:
-> pass the device fwnode to the power supply core"). Before that commit
-> the property has no effect.
-> 
-> Tested on a Nexus 5 running a 6.16-based kernel with that commit
-> applied: with a charger attached the battery status reads Charging, as
-> the charger's does.
-> 
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
+Add support for the ITE IT8696E Super I/O chip, which is used on recent
+Gigabyte boards. Its hardware monitoring registers are close to those of
+the IT8689E, with a 12mV ADC, 16-bit fans, six fans, six PWM channels, six
+temperature inputs, and AVCC3 on in9. It uses the extended PWM temperature
+map, with seven temperature sources.
 
-Same as the other patch
+No datasheet is available. The chip parameters match those used by the
+out-of-tree it87 driver [1].
 
-Konrad
+The location of the temperature sensor type configuration is not known, so
+do not report or allow changing the sensor types.
+
+One step of the fan curve slope is 1 pwm per degree C on this chip, not
+1/8 pwm as on some other chips. The driver only passes on the register
+value, so just mention this in a comment.
+
+The chip uses the generic pin configuration code path in it87_find(). AVCC3
+is always reported on in9, so do not label in3 as AVCC as well.
+
+On Gigabyte boards such as the Z890 AORUS ELITE WIFI7, the ACPI tables
+claim the I/O ports of the chip, and the driver only loads with
+ignore_resource_conflict=1.
+
+[1] https://github.com/frankcrawford/it87
+
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ Documentation/hwmon/it87.rst | 30 ++++++++++++++++++++----------
+ drivers/hwmon/Kconfig        |  4 ++--
+ drivers/hwmon/it87.c         | 28 +++++++++++++++++++++++++---
+ 3 files changed, 47 insertions(+), 15 deletions(-)
+
+diff --git a/Documentation/hwmon/it87.rst b/Documentation/hwmon/it87.rst
+index defbcff4d5b8..8539dc66793a 100644
+--- a/Documentation/hwmon/it87.rst
++++ b/Documentation/hwmon/it87.rst
+@@ -57,6 +57,14 @@ Supported chips:
+ 
+     Datasheet: Not publicly available
+ 
++  * IT8696E
++
++    Prefix: 'it8696'
++
++    Addresses scanned: from Super I/O config space (8 I/O ports)
++
++    Datasheet: Not publicly available
++
+   * IT8705F
+ 
+     Prefix: 'it87'
+@@ -259,10 +267,11 @@ motherboard models.
+ Description
+ -----------
+ 
+-This driver implements support for the IT8603E, IT8607E, IT8620E, IT8623E, IT8628E,
+-IT8686E, IT8689E, IT8705F, IT8712F, IT8716F, IT8718F, IT8720F, IT8721F, IT8726F,
+-IT8728F, IT8732F, IT8758E, IT8771E, IT8772E, IT8781F, IT8782F, IT8783E/F,
+-IT8786E, IT8790E, IT8792E/IT8795E, IT87952E and SiS950 chips.
++This driver implements support for the IT8603E, IT8607E, IT8620E, IT8623E,
++IT8628E, IT8686E, IT8689E, IT8696E, IT8705F, IT8712F, IT8716F, IT8718F,
++IT8720F, IT8721F, IT8726F, IT8728F, IT8732F, IT8758E, IT8771E, IT8772E,
++IT8781F, IT8782F, IT8783E/F, IT8786E, IT8790E, IT8792E/IT8795E, IT87952E,
++and SiS950 chips.
+ 
+ These chips are 'Super I/O chips', supporting floppy disks, infrared ports,
+ joysticks and other miscellaneous stuff. For hardware monitoring, they
+@@ -312,8 +321,9 @@ with ``ignore_resource_conflict=1``.
+ The IT8620E and IT8628E are custom designs, hardware monitoring part is similar
+ to IT8728F. It only supports 16-bit fan mode. Both chips support up to 6 fans.
+ 
+-The IT8686E and IT8689E support newer autopwm, 12mV ADC, 16-bit fans, six fans, six PWM
+-channels, PWM frequency 2, six temperature inputs, and AVCC3 (in9).
++The IT8686E, IT8689E, and IT8696E support newer autopwm, 12mV ADC, 16-bit fans,
++six fans, six PWM channels, PWM frequency 2, six temperature inputs, and AVCC3
++(in9). The temperature sensor types are not reported for the IT8696E.
+ 
+ The IT8790E, IT8792E/IT8795E and IT87952E support up to 3 fans. 16-bit fan
+ mode is always enabled.
+@@ -342,14 +352,14 @@ of 0.016 volt.  IT8603E, IT8721F/IT8758E and IT8728F can measure between 0 and
+ 2.8 volts with a resolution of 0.0109 volt.  The battery voltage in8 does not
+ have limit registers.
+ 
+-On the IT8603E, IT8620E, IT8628E, IT8686E, IT8689E, IT8721F/IT8758E, IT8732F, IT8781F,
+-IT8782F, and IT8783E/F, some voltage inputs are internal and scaled inside the
+-chip:
++On the IT8603E, IT8620E, IT8628E, IT8686E, IT8689E, IT8696E, IT8721F/IT8758E,
++IT8732F, IT8781F, IT8782F, and IT8783E/F, some voltage inputs are internal and
++scaled inside the chip:
+ 
+ * in3 (optional)
+ * in7 (optional for IT8781F, IT8782F, and IT8783E/F)
+ * in8 (always)
+-* in9 (IT8603E, IT8622E, and IT8689E: always AVCC3;
++* in9 (IT8603E, IT8622E, IT8689E, and IT8696E: always AVCC3;
+   IT8686E: AVCC3 if enabled; others: optional)
+ 
+ The driver handles this transparently so user-space doesn't have to care.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 2513ad19b0f5..bd2c80bdeb0e 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -963,8 +963,8 @@ config SENSORS_IT87
+ 	  If you say yes here you get support for ITE IT8705F, IT8712F, IT8716F,
+ 	  IT8718F, IT8720F, IT8721F, IT8726F, IT8728F, IT8732F, IT8758E,
+ 	  IT8771E, IT8772E, IT8781F, IT8782F, IT8783E/F, IT8786E, IT8790E,
+-	  IT8603E, IT8607E, IT8620E, IT8623E, IT8628E, IT8686E, and IT8689E
+-	  sensor chips, and the SiS950 clone.
++	  IT8603E, IT8607E, IT8620E, IT8623E, IT8628E, IT8686E, IT8689E,
++	  and IT8696E sensor chips, and the SiS950 clone.
+ 
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called it87.
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index c205353b8bd1..3590a85fb397 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -19,6 +19,7 @@
+  *            IT8628E  Super I/O chip w/LPC interface
+  *            IT8686E  Super I/O chip w/LPC interface
+  *            IT8689E  Super I/O chip w/LPC interface
++ *            IT8696E  Super I/O chip w/LPC interface
+  *            IT8705F  Super I/O chip w/LPC interface
+  *            IT8712F  Super I/O chip w/LPC interface
+  *            IT8716F  Super I/O chip w/LPC interface
+@@ -68,7 +69,8 @@
+ 
+ enum chips { it87, it8712, it8716, it8718, it8720, it8721, it8728, it8732,
+ 	     it8771, it8772, it8781, it8782, it8783, it8786, it8790,
+-	     it8792, it8603, it8607, it8613, it8620, it8622, it8628, it8686, it8689, it87952 };
++	     it8792, it8603, it8607, it8613, it8620, it8622, it8628, it8686,
++	     it8689, it8696, it87952 };
+ 
+ static struct platform_device *it87_pdev[2];
+ 
+@@ -170,6 +172,7 @@ static inline void superio_exit(int ioreg, bool noexit)
+ #define IT8628E_DEVID 0x8628
+ #define IT8686E_DEVID 0x8686
+ #define IT8689E_DEVID 0x8689
++#define IT8696E_DEVID 0x8696
+ #define IT87952E_DEVID 0x8695
+ 
+ /* Logical device 4 (Environmental Monitor) registers */
+@@ -600,6 +603,17 @@ static const struct it87_devices it87_devices[] = {
+ 		.num_temp_map = 3,
+ 		.smbus_bitmap = BIT(1) | BIT(2),
+ 	},
++	[it8696] = {
++		.name = "it8696",
++		.model = "IT8696E",
++		.features = FEAT_NEWER_AUTOPWM | FEAT_12MV_ADC | FEAT_16BIT_FANS
++		  | FEAT_TEMP_OFFSET | FEAT_SIX_FANS | FEAT_IN7_INTERNAL
++		  | FEAT_SIX_PWM | FEAT_PWM_FREQ2 | FEAT_SIX_TEMP | FEAT_AVCC3
++		  | FEAT_NEW_TEMPMAP,
++		.reg_pwm = IT87_REG_PWM,
++		.num_temp_map = 7,
++		.smbus_bitmap = BIT(1) | BIT(2),
++	},
+ 	[it87952] = {
+ 		.name = "it87952",
+ 		.model = "IT87952E",
+@@ -1036,7 +1050,8 @@ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ 						IT87_REG_AUTO_TEMP(nr, i));
+ 		/*
+ 		 * 0: start pwm value (base + 3)
+-		 * 1: pwm slope (base + 4, 1/8th pwm)
++		 * 1: pwm slope (base + 4), 1 pwm per degree C on IT8696E,
++		 *    1/8 pwm per degree C on some other chips
+ 		 *
+ 		 * The start pwm value and the manual duty cycle share a
+ 		 * register. In manual mode, keep the last known start value.
+@@ -1402,6 +1417,9 @@ static int get_temp_type(struct it87_data *data, int index)
+ 		if (!(reg & 0xc0) && index == 3)
+ 			type = ttype;
+ 		break;
++	case it8696:
++		/* Sensor type configuration is unknown, do not report it */
++		return 0;
+ 	default:
+ 		break;
+ 	}
+@@ -3027,6 +3045,9 @@ static int __init it87_find(int sioaddr, unsigned short *address,
+ 	case IT8689E_DEVID:
+ 		sio_data->type = it8689;
+ 		break;
++	case IT8696E_DEVID:
++		sio_data->type = it8696;
++		break;
+ 	case IT87952E_DEVID:
+ 		sio_data->type = it87952;
+ 		break;
+@@ -3481,7 +3502,8 @@ static int __init it87_find(int sioaddr, unsigned short *address,
+ 			sio_data->need_in7_reroute = true;
+ 			pr_notice("Routing internal VCCH5V to in7\n");
+ 		}
+-		if (reg & BIT(0))
++		/* in3 is not AVCC if AVCC3 is always reported on in9 */
++		if ((reg & BIT(0)) && !has_avcc3(config))
+ 			sio_data->internal |= BIT(0);
+ 		if (reg & BIT(1))
+ 			sio_data->internal |= BIT(1);
+-- 
+2.56.1
+
