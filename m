@@ -1,89 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797889921;
-	b=IOzgjt9Optw6C6BuHjDGxf95RRwVCdUJTno3C8DWEpYF+9su6MK1anPFEAUi0qoMZE2O
-	 FeatOSy+rXG+Qdpi+ZTgK+X2B1u4qXYiVPvVD802Eu4+pnf9MHW8d9OBTsZNZsRt0bkfy
-	 +l4oxZG7es0GowuD0mqzP1p6scj196O5HtEbYo3AjICurBfFZOTllx65CCmoOC4Y7W7az
-	 IYbDxtKrsb4dI/qkSAOCksTBUguZEkQH+iPJlmGGCltiOD0KDVrffxocnJvaDGOMQ6xjN
-	 WkRjtUc0gkoFYa+luteyV8gz43AaM5Q7hLZe7kZyaGogRhOryJ33Mj+NiF6yzYLLmig==
+	t=1797889922;
+	b=wpmK1CfBfgC5kMe4WtLZLwvKKx+xMI3zJsl39CPUQTEMeyQqdTvzAj4xzAgWdb+twCGq
+	 BFuM/snIa4h8Us5hpR/YtUw24sZ1Fyvp1inErGA/lrMCZ+u2BYk70/6xPvTMZn2NpPcjh
+	 iZh8fAAMJbO18NZljDK9APK7igg3jYPfJO774Cis2gAdFvYwk53g3+guvtwnNpAoYehUB
+	 p4txn+5DTWAa3og/sI5Rq9yYbg9psmZOG8hQ/g4BRAGsMwCeg89Tew6n4fcpTpilkDQQR
+	 nX2lcpvEnVTBl/aB1QWncA9VADBF3T1/t6TRJsjGjthICnzPoLG0ABLOLLRrK/dcUwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797889921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=hiYN1o0oNGOQhcmt1X5x/ab5V/ZmTpYVz74N7xU8pOg=;
-	b=t2qa2bcriEj9TPA8ym7xjg4ZLG4cQA+4Bl845zhVPF33HO8a6Xx0RD3WtNKKKPknk3y2
-	 VGNshoLhL+9S5nYETVtat3lol6/MmI4R3VaowhnCC8ofExH2h5ZK9atrgt6QcBTQl6ry2
-	 6BDZI/SptCNVZ3g2hreje1kF8PmhtXsGT3ZPBhp5+CwPjxLml95MPTUL6ep3a1iQ9gIVt
-	 lfK3Uq7CpAW1CK8PoS/B+K+ftmL3hDzxcnEWnO2btqtS97/U0vIZPeZTcAGAtlr/0MzuC
-	 +mCYZN2cng8Wycko6ckbQMtgoqhHCz5+u16e1fRYpJUFAJ6+Ijdp0mqpQfxec2edNeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797889922;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9oDD95rCV7BhhlpY3/okFe9W+sovWb6NlkmmAuJr4Kc=;
+	b=CwlWDMgSz9EngRio0EdyRsNtgKYpSZ6iOnuza+AxBh/rjpFwhIr75hI7r7eoh+NrwZH9
+	 rOUO34YXD7Rk+RatAFI8RF5G8kadm0osQoyn1jU99i356AtVdX1u0pcj2Z67J97ZB8YLg
+	 g3vmVXsN6DR3bNHCMm7bo4tcn3PdFd9Ig+pxHwtKW/2TpALeUZEqei1zT0Fd+sUXT6Lht
+	 UhN6YZ01RO76dMi2HztmBKwrriTBtjGsqdo+uJHmLy5ZfqY6sIER7SAsidurxlyG9fqP8
+	 hf9xJGF8vD+6+Koyev+NNBY5UTIsH3hcCL58nApRuJLO+YAHfyUmxnx3voQoljyyZvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aH2VkAfg;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NDoCBZXI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jGT2ZOPm;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC31606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:52:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC31606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E76606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E76606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aH2VkAfg
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1c00498b961so255902c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:52:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NDoCBZXI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jGT2ZOPm
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLJcKeJ2392622
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:52:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9oDD95rCV7BhhlpY3/okFe9W+sovWb6NlkmmAuJr4Kc=; b=NDoCBZXItUZzmQEa
+	Zh7eZ+lUJaaTloYO1NyLfmJd9aC2/VPftCyCHLpdvFEBSYiPs/bEkx4Elpecmr4/
+	KhF0yWz9nd7/QcVhg+eTgq1IOn9MVrVDb7XxMNeIa2U++ImWubIxctJJajtwle5d
+	SUL31UJPIkk5VCLWp1k6HCVIcni/4EH5ejsxLbHDtmR4ndVRMDZF3PG6aJOg1RIl
+	tWAsdF7kb0WYqrD85zuJJczItPTfmsNxTdk+E4VcvR5cbHfyUaTQClK96jCdF4fH
+	r5+rfVqlJczGjCCO7JCx4o4lm7pXZQIfAXg+fuw9CyiWbMA7G9ntYshHj5Lp7PAG
+	SWHU4g==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq63phnf6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:52:01 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b7c13ed6a6so2351277b3.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:52:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797889919; x=1798494719; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1797889920; x=1798494720; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hiYN1o0oNGOQhcmt1X5x/ab5V/ZmTpYVz74N7xU8pOg=;
-        b=aH2VkAfgYH6uFQjAFIXyK9+0NEID8vdfgqh8YHar8PpxVd5wHTKVL4Bt4RgBRkoMrz
-         pkiro86mUcOCLVJlFEZ60/RIR0GrF1pyDoWhAkqq2YUdCE1idG9yt3YBQ7JryVQDbOah
-         LcCaBPZm8QJHXcrzVAuRjux9WtZImGPJBu6fuwZgQ4zhEEFBM86bCzbpg6g31tRclmOA
-         KcVRQXwVxNGcpLPrPVOFVsHnyqZTXRNf83TrE5SUJLMMPhfuU5gNvdmcQRhImG/WqPj+
-         usjfSrmqnuKiuAykaD6ZjiYkW//ppvRrYkPyhdDDN+fM/AmN6ae9DXHhEsSeZS4USoJx
-         kQAw==
+        bh=9oDD95rCV7BhhlpY3/okFe9W+sovWb6NlkmmAuJr4Kc=;
+        b=jGT2ZOPmkBbSmyj2NmVYTclqEgiLVnI4mF1N+wMxEz0IVY0EoqDBe0O7nPyEK08gaL
+         KmfDHgnZTgHPCSPWSPbFVOFORw3DMy51S84PDTmeqpn4Fsst6PUINHuw0lCIvKx2wM3B
+         bdEMbWoyd7tHyfJPc1/Xh4xG/fqPUMuxmQrRX6GKpVsbOwtknIS2mWC+QheVjbdkfZUC
+         F4e0VJZuFVfHi6856s0ipqApw2L2bGaHiCvlQZUduBkW94aunMKGofGdnL0tp3GqMYX4
+         YAFZbB3WqtO+hgZSog8D2Xpt2Ot+otT7P2rOC5/IRSdPV44UyzcaxKPhkbHsXCdzjktT
+         GJIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797889919; x=1798494719;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797889920; x=1798494720;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hiYN1o0oNGOQhcmt1X5x/ab5V/ZmTpYVz74N7xU8pOg=;
-        b=P7nchcc793KhZ9FBqcKihxlKXQ4d501/BnLTDE3aZPIquAW/y4s5FpUKyqr4Dp+BPP
-         nAwq4ygJXV9r/Jpp/AtMoIqfdZ3cO4u5RhURMCxFn1iSI7Alwo9t0/+jckxrtMYzcHNT
-         96Zg5vcXDND6Yw8fucpv4+k/cS9ZXq+qDgcsSbMzuawrTwz783QvREIGTng9u9fNlq0N
-         oQj0RXYv6jo4S5DBFp0o2tvXdU7W6NQHnJ0eGqPCNft62I0ovwC2zWgrJRm28tvGx1kb
-         adlCzpUXglzpeosq9McQllE0d0zCiaKjamc+AaHTcbNqhO45zOCbI0aEqh59wevXbFtH
-         8+Rg==
-X-Forwarded-Encrypted: i=1; AL+hErFDLZqCDxzT8cCvHLYOKn6L+EIAdkF/DoBukiDNCLWMxMtqPY199PgcLrbCJO+kY6ng57+W9cTBONlPb/k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBI6zDZRwtMKcw7AnKVfcwOvIn6hGO6/bABqJt6qfXcNPtlvQD
-	U0QycMsRUPxrQw4k88/dC/ctxJGJFoM4IwFXNu15c7ga9YCLk7TG5urd
-X-Gm-Gg: AZFdTZeJVdgqaWI55rmDSy1j04VjGdu10EO7cEOsL0Qfi7q+B2tIA0jQkIZx1MaGHx3
-	yohQ+K/u7H8e6rB/xvb3Jbtf+Pyk92bRAi8NozgHtHsymwbg9c78u5OK+IBOVyVOyBt7dMOsSSe
-	nren0xQH6O5A87j7mHigpfh6EhF9BhUY4K2lymgkKOADgcnYeIMOiG8XodNwfgpWI/C0dHNPzbb
-	rbuua79A+2Kpl22k++GNgXv9DZrBE5s7FmPPUZ91pIgIWMcFxpm9E5tg4SXfROBWmujzRUzGHNo
-	DztDkWlK4zD1ztdCymJ6yELXZY2s/8Kcup3speKZTmG8wxRtsBpyahLyU9Nsnn+nc1Z9kliFYiL
-	PcqYDft7aYbGkh+vfEIt73hvqjwXeKVRT9IoRvtSYaT50/xXT4udWQmeIAvCX5rQpXKn0ktRf/8
-	IjDFOzCzoBRcoUIzjkvXUGo5uPZK9Vgg2jWT3CVFbDCMuqgFgFt6e8Cxk2HZ12h0omDs3KEnCNK
-	7P5A0grXoL2rZ7i0LnDEWCdVbKzTGCJ7VFrUQbeVsDhRV6Jv0Pec83caYOBT5udTrKsOOlpFI6t
-	F5id1gmHbW381qxPlAcPvXQbrPsDP+tHMbH3x6k9h7P48y3NyB9WK55Qx3RNkT/iICg8WcOwjLi
-	tHCU2
-X-Received: by 2002:a05:701a:cc49:10b0:1c2:a14d:7ebc with SMTP id a92af1059eb24-1c2a14d81ddmr6729977c88.21.1797889919264;
+        bh=9oDD95rCV7BhhlpY3/okFe9W+sovWb6NlkmmAuJr4Kc=;
+        b=emqiC/UkQC6DxBymV9INlEGhjfnANhRX1AO2J/5eoqtj9A8PCnXC+NG7hwAGdSo4Qe
+         6pMImsx3PMpW/jHUXb0mSAJUJ6O83nkd5qYCXFhVKV5vUgVBA0pECd/Acg+8R9KLu+F8
+         lOQXS9nb6Be7xl5iy445rZGByimm1ykG97Iv3l9EscPy3YNiPE5d5nbeMNPbt9VfKXrO
+         0qPq/pXg7jJoilCYok+QZVdYSpROwsV/csOECEH3Uk8/TmQKNHUM/zSXpmfWrP4Rmszh
+         Et7qxW89ZIqvAA9aa+zGh33Gt5OSxOatyV1VGcTOMMa7GynaXd06eJQCotOtbowUFzVF
+         gEoA==
+X-Forwarded-Encrypted: i=1; AL+hErHFyg/tYlmv36Ih5CSyon2PiVJhbvA3rsyWLaohXLqMo8uZMx5EJcQbgaCSGrrOhyi/AOcZICPGm/km5V0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYnSP/4YOl6xjxInvA8/IWWpVQ08DBE21wu4Z8ddwgnYIQVkIY
+	v4/XYt7dLgCkDX4rSe3ckOsEftmY+3ct1vM++Teg9SFHK5bHIYdytULsBFQ1NnCe32kRqXi5v7b
+	b0JOZLGAiz6NCgpJ+NOIVjMB6zH89G5oSbNgIWx5WaDSeJZ6jltntMTxIOOLaWR6BbHs=
+X-Gm-Gg: AZFdTZc81U7VjDq+vbnok//K3fj/DicBlVBdouKPGwGDQ8RWPg0QF/C7VJoJpWXNrlX
+	mIXXhNLIiukmXI9U9Pl+mZPR0qg2U/5SvdoScAY/ecRLOXx/nsJSW4GeNwvWd04mP+SCZ4yl7F3
+	YbhFuDC07qzO9J37r6/6IYp453j0rO1x4df8WSJWCoJ7MZzcjdmZ54sSdtsl1FI4H9rzfCaUzrr
+	Gu4FWhRKUF+5MrcTIfx77dNlynDbT/5mlIV1X1i0UhHPJGsKqWntBugD44WdHXQwuBqw1irgbCO
+	3oZUB1iqVJfq2RgCHrikNk2vmASC98mMpuD00EHJcnpq0Sm4S0nab0Jvt6pCm+DtBXNH6ruZ1WR
+	RF/aq/vDqpSxi5PG4LDio22QAMvpzGaHpTaZOlJ5R6ZKvvoQI+8HRjBJ9ipnZH/3ychAqZsgCFt
+	AUj0nH+GTgx8y+Hr8E/xiRGKw50Ev5CugGpU6swY/v6sLUU+suz/Mr8+o=
+X-Received: by 2002:a05:690c:61c2:b0:8b0:a01e:2ce2 with SMTP id 00721157ae682-8b911a3d3a3mr5084017b3.15.1797889920519;
+        Mon, 21 Dec 2026 13:52:00 -0800 (PST)
+X-Received: by 2002:a05:690c:61c2:b0:8b0:a01e:2ce2 with SMTP id 00721157ae682-8b911a3d3a3mr5083777b3.15.1797889919962;
         Mon, 21 Dec 2026 13:51:59 -0800 (PST)
-Received: from [192.168.0.2] ([197.250.83.30])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm28206745c88.0.2026.12.21.13.51.49
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2efcbc0sm38723327b3.37.2026.12.21.13.51.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 13:51:58 -0800 (PST)
-From: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Date: Tue, 22 Dec 2026 00:50:04 +0300
-Subject: [PATCH v2 4/6] phy: zte: Add a zx29 USB PHY driver.
+        Mon, 21 Dec 2026 13:51:59 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Subject: Re: [PATCH 4/9] arm64: dts: qcom: hawi-mtp: Enable camera subsystem
+ for Hawi MTP
+In-Reply-To: <c6dd0eca-3a18-42c4-a9ed-9cf01b13ff33@linaro.org>
+References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
+ <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
+ <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
+ <c6dd0eca-3a18-42c4-a9ed-9cf01b13ff33@linaro.org>
+Date: Mon, 21 Dec 2026 21:51:58 -0000
+Message-ID: <179788991804.65743.408417373610376177@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,316 +134,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-zx29usb-v2-4-24b72874c3e5@gmail.com>
-References: <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
-In-Reply-To: <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
-To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>, 
- Navid Ghahremani <ghahramani.navid@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-phy@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9310;
- i=stefandoesinger@gmail.com; h=from:subject:message-id;
- bh=xLCs9a9D5uwdcg1ugn/hhDjEcFFEt9/KU0o8ruJFRtc=;
- b=owEBiQJ2/ZANAwAIAT0TvMhUTxoiAcsmYgBrKZ8d6Ux/obINnqndymweHNd3nHnUPnbfyodwk
- PRfoZE3m/6JAk8EAAEIADkWIQRDFvS2qgVbJ5UyXWw9E7zIVE8aIgUCaymfHRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQPRO8yFRPGiLkJxAAknwHgjRuJVe7LLTbqXvAvKuPdBrAlsw
- nKtozpd8S3rhFaPVjYtEPg+8YiQCTK0mW+DCvIJQvVgu9UdDOP6eyOIG0SgoN6gScGTO4LzYgGL
- InqhqwDcvqNi+OHbiMB3Vb9IlhjrCEbrVpKBA/GblO0a9MkE9X1ggeKuFUYw8FeInQbHuZmQkzI
- S0w3d0Jb3kz9LcwECHmP4dykBsSVGIglOv8HXrcR87tMvAjicwWnqQMM5N8wu9aC4f9BsbdV7yU
- UNPQGTVO2IjBIbWC53F3TL2VAWf2QP/vKTXhletQdppkHJeo1WwXASdE6KCCFSlGhX8aXwmlMqK
- 3ZcRhxM4oNw5/PQ6Dt6k69w6ibjNwst67o8lyDcydrWyM8Ti5PUG8kvl/eBi8ZOEMzoe1X2m9Hx
- Zmqr6MkWsi0xSm1AW/4b4H2KJJAplUgGK7a7DraMRB34qA8CnRkQZSPgRIoEW6iliG6jJTOYWe6
- Jes0KaXalmCLPKcGPW3wZ6gN0EAmRyK6AsiZ1EzjzHyq6QD0sZnUkRg5rImuO8tY38P8GAzBE5P
- dpjq+wQ65Od3UmohjrmnGjTsGQtkcIN9cDi8tRY7XAe5vjpVsqhHjsSN/3mRuG/KQTNke44sdJ4
- NUmn2D/aNw/3NqGyFBoou4o8fxoEq1H2HSqTbaELTZTyUNII7NAg=
-X-Developer-Key: i=stefandoesinger@gmail.com; a=openpgp;
- fpr=4F9C2C8728019633893EBBB98CB81F9A72BBA155
+X-Authority-Analysis: v=2.4 cv=Su0Fe/O0 c=1 sm=1 tr=0 ts=6b299f81 cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=6jbKIeu7AAAA:8 a=BdbA_NT-rPZY5Amr7QoA:9
+ a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22 a=cvBusfyB2V15izCimMoJ:22
+ a=-0VUF4iAjVmhXKmeMUOz:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA1NCBTYWx0ZWRfX2GTkHP9sygq8
+ Y6IEdwFEzoVWA7zFbdn8hTKxAA+sQjfZczWozZ9g2x9hToE6++gBK14m0XQEVHnzEZuMvZDcWcN
+ aIW9EojrANdVb9phkqPfgNKHIdOEgqk=
+X-Proofpoint-GUID: f75pugetWiI2ebqpIa4zgReucozi8BTO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA1NCBTYWx0ZWRfX+HOaGmUcltnT
+ WTIOemSDDP09Ija0fw4uKAsUMHy6gVCEuldhWc27VBW/aRvFhQS49I165Flhj5TYXoSCpB5+q2Y
+ 1P5PAWpIEhA//Su1ORUlxyuah8MHHvGmw2M9hkJblBsl/JrwksRBPFbBgb+5tbjLdcwr47MlLAV
+ HGgWxigdoDBed0oNqenQ15unssjgSgH1sbQKHXxYTtz5O2QzAmtsNsJCWvhsEutROvbMANsG1jc
+ pGDtOMsSqd8x+90DTwiHIJLBgMIq/Jh/ke5hYJeu/J/9wQPzw5COh1fDydOwFUS8e6ce8sA/Gxn
+ TZFeyOV2YJw2SoLKUvTcKDkoedQPH4t4ABYS3owt5xhYA6Uz+lIa962pv2biOMXBxnYkmN6Kclp
+ zPDk3CrJdzAHS/XjND9LoPa0yC9nNRNLDQIDfCJm3GJUrB9umOvsAHTP7LQ09rUVcW6163ucAoF
+ UXMGGMyaTWQIEBH4OsA==
+X-Proofpoint-ORIG-GUID: f75pugetWiI2ebqpIa4zgReucozi8BTO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 impostorscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210054
 
-This driver's responsibility is the correct reset sequencing of the USB
-and HSIC PHYs. Before the ready flag is set in topcrm+0x84, the dwc2
-controller mmio space reads zeroes. Waiting for them is therefore
-necessary to avoid race conditions on boot.
+On Sat, Dec 19, 2026 at 10:19:44PM +0200, Vladimir Zapolskiy wrote:
+> This is a well known problem, the working solutions has been already
+> presented with no further progress or discussion:
+>
+> https://lore.kernel.org/linux-clk/20260331140142.892579-1-vladimir.zapolskiy@linaro.org/
 
-Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
+Ah, I missed that series, thanks for the pointer. Yeah, that's the same
+thing I'm hitting on the Hawi MTP [1].
 
----
+> Like in the series add ".cc_gdsc = &cam_cc_titan_top_gdsc," to the wanted
+> camera clock controller.
 
-Changes v1->v2:
-- Use platform_device_set_of_node_from_dev (Sashiko)
+I gave it a try and it does fix the resume. The catch on Hawi is that
+the MCLKs live in cambistmclkcc while the GDSC is in camcc, so I could
+only add it in camcc-hawi.c, and then TITAN_TOP just stays on even when
+the sensor is idle [2].
 
-Possible future features are host mode support and adjusting the USB PHY
-to mpll over/underclocking. But both are unlikely to have productive use
-on this platform. None of the zx29 boards I have seen so far can provide
-power on VBUS.
+What worked better here was giving cambistmclkcc the TITAN_TOP GDSC as
+another power domain in the DT. The sensor resumes fine and TITAN_TOP
+goes back off when it's idle [3]. Does that sound reasonable to you for
+Hawi, or would you rather handle it in the clock driver?
 
-The PHY driver reuses the topcrm node for the MFD child device because
-the PHY subsystem enforces that the device either matches the of_node or
-is a parent of the of_node (__of_phy_provider_register). Krzysztof
-rejected a PHY child node [0] for the purpose of satisfying the check.
+Tyler
 
-One issue - and that's possibly the reason for the PHY subsystem's
-behavior - is that nothing prevents the PHY driver from being unbound
-because the DT producer-consumer relationship targets the MFD parent. I
-have set suppress_bind_attrs = true, but that feels ugly. Because the
-PHY subsystem holds a reference to the module while the PHY is in use,
-unloading the driver while USB is in use is prevented and doesn't cause
-dangling pointers.
-
-0:
-https://lore.kernel.org/linux-arm-kernel/20260717-uncovered-feathered-groundhog-eab16e@quoll/
----
- MAINTAINERS                |   1 +
- drivers/phy/Kconfig        |  11 +++
- drivers/phy/Makefile       |   1 +
- drivers/phy/phy-zx29-usb.c | 183 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 196 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ee18efbfd876..5f9bd0a16f4e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4067,6 +4067,7 @@ F:	arch/arm/boot/dts/zte/
- F:	arch/arm/mach-zte/
- F:	drivers/clk/zte/
- F:	drivers/mfd/zte-zx297520v3-crm.c
-+F:	drivers/phy/phy-zx29-usb.c
- F:	drivers/pmdomain/zte/
- F:	include/dt-bindings/clock/zte,zx297520v3-clk.h
- F:	include/dt-bindings/phy/zte,zx297520v3-topcrm.h
-diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
-index d3c879ceb82d..7294ef89bf3b 100644
---- a/drivers/phy/Kconfig
-+++ b/drivers/phy/Kconfig
-@@ -159,6 +159,17 @@ config PHY_XGENE
- 	help
- 	  This option enables support for APM X-Gene SoC multi-purpose PHY.
- 
-+config PHY_ZTE_ZX29_USB
-+	tristate "ZTE zx29 USB phy"
-+	depends on MFD_SYSCON && OF && (ARCH_ZTE || COMPILE_TEST)
-+	select GENERIC_PHY
-+	help
-+	  This option enables support for ZTE zx29 USB PHYs. You will need this
-+	  if you have a ZTE zx29 board and want to use its external USB
-+	  connector for data transfer. This driver is not required purely for
-+	  providing power to the board. If M is selected, the module will be
-+	  called phy-zx29-usb.
-+
- source "drivers/phy/airoha/Kconfig"
- source "drivers/phy/allwinner/Kconfig"
- source "drivers/phy/amlogic/Kconfig"
-diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
-index 57f26b1a43f8..1cf5737bbdea 100644
---- a/drivers/phy/Makefile
-+++ b/drivers/phy/Makefile
-@@ -18,6 +18,7 @@ obj-$(CONFIG_PHY_NXP_TJA1145)		+= phy-nxp-tja1145.o
- obj-$(CONFIG_PHY_PISTACHIO_USB)		+= phy-pistachio-usb.o
- obj-$(CONFIG_PHY_SNPS_EUSB2)		+= phy-snps-eusb2.o
- obj-$(CONFIG_PHY_XGENE)			+= phy-xgene.o
-+obj-$(CONFIG_PHY_ZTE_ZX29_USB)		+= phy-zx29-usb.o
- 
- obj-$(CONFIG_GENERIC_PHY)		+= airoha/	\
- 					   allwinner/	\
-diff --git a/drivers/phy/phy-zx29-usb.c b/drivers/phy/phy-zx29-usb.c
-new file mode 100644
-index 000000000000..788e4796ec7a
---- /dev/null
-+++ b/drivers/phy/phy-zx29-usb.c
-@@ -0,0 +1,183 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ZTE zx29 USB2 PHY driver
-+ *
-+ * Copyright (C) 2026 Stefan Dösinger <stefandoesinger@gmail.com>
-+ */
-+
-+#include <dt-bindings/phy/zte,zx297520v3-topcrm.h>
-+#include <linux/err.h>
-+#include <linux/iopoll.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+/* This driver controls the PHY reset bits found in zx297520v3-topcrm register 0x80 and waits for
-+ * the ready bits in 0x84.
-+ *
-+ * More USB related controls can be found in zx297520v3-socsys+0x20 and 0x24:
-+ *
-+ * Bit 0: Limits the PHY to USB 1
-+ * Bit 1: Unknown
-+ * Bit 2: DWC2 controller endianness
-+ * Bit 3: DWC2 DMA endianness
-+ * Bits 7:4: PHY clock adjustments. Adjusting these is necessary if mpll is changed from its default
-+ *           624 MHz.
-+ * Bits 9:8: PHY electrical configuration. Setting them both to 1 allows operating in host mode.
-+ *
-+ * They are a fairly useless curiosity though. So far no zx297520v3 based device has a working 5v
-+ * VBUS supply, so host mode only works when injecting power externally. The clock bits are too
-+ * coarse to be of much use. The default value is 2 (0b0010). Setting it to 1 allows lowering mpll
-+ * from 624 to about 530 MHz. The next higher setting might be around mpll=718 MHz, but the SoC is
-+ * not able to operate stably at that frequency anyway.
-+ */
-+
-+struct phy_zx29_drv_priv;
-+
-+struct phy_zx29_phy_priv {
-+	struct phy_zx29_drv_priv	*drv;
-+	struct phy			*phy;
-+	u32				resetflag;
-+	u32				waitflag;
-+};
-+
-+struct phy_zx29_drv_priv {
-+	struct regmap			*regmap;
-+	struct phy_zx29_phy_priv	phy[2];
-+};
-+
-+static const struct {
-+	const char			*name;
-+	u32				resetflag;
-+	u32				waitflag;
-+} phy_data[] = {
-+	{"usb",		0x8, 0x2},
-+	{"hsic",	0x1, 0x1},
-+};
-+
-+#define PHY_ADDR_ZX297520V3		0x80
-+
-+static int phy_zx29_init(struct phy *phy)
-+{
-+	struct phy_zx29_phy_priv *phypriv = phy_get_drvdata(phy);
-+	struct phy_zx29_drv_priv *priv = phypriv->drv;
-+	int res;
-+	u32 val;
-+
-+	dev_dbg(&phy->dev, "Initializing, reset 0x%x, wait 0x%x\n",
-+		phypriv->resetflag, phypriv->waitflag);
-+
-+	/* If the bootloader used the USB device it sometimes fails to re-initialize without a
-+	 * reset.
-+	 */
-+	res = regmap_clear_bits(priv->regmap, PHY_ADDR_ZX297520V3, phypriv->resetflag);
-+	if (res)
-+		return res;
-+
-+	fsleep(10);
-+
-+	res = regmap_set_bits(priv->regmap, PHY_ADDR_ZX297520V3, phypriv->resetflag);
-+	if (res)
-+		return res;
-+
-+	/* The wait time is usually in the single digit microsecond range, but it can be
-+	 * considerably longer in some situations. The upper ceiling isn't clear though - 50 us is
-+	 * not reliably enough, but every time I add timing, the usb wakeup time goes back below 10
-+	 * us.
-+	 */
-+	res = regmap_read_poll_timeout(priv->regmap, PHY_ADDR_ZX297520V3 + 0x4, val,
-+				       val & phypriv->waitflag, 10, 500);
-+	if (res) {
-+		dev_err(&phy->dev, "PHY reset failed: %d\n", res);
-+		regmap_clear_bits(priv->regmap, PHY_ADDR_ZX297520V3, phypriv->resetflag);
-+	}
-+
-+	return res;
-+}
-+
-+static int phy_zx29_exit(struct phy *phy)
-+{
-+	struct phy_zx29_phy_priv *phypriv = phy_get_drvdata(phy);
-+	struct phy_zx29_drv_priv *priv = phypriv->drv;
-+
-+	return regmap_clear_bits(priv->regmap, PHY_ADDR_ZX297520V3, phypriv->resetflag);
-+}
-+
-+static const struct phy_ops phy_zx29_ops = {
-+	.init		= phy_zx29_init,
-+	.exit		= phy_zx29_exit,
-+	.owner		= THIS_MODULE,
-+};
-+
-+static struct phy *phy_zx29_xlate(struct device *dev,
-+				const struct of_phandle_args *args)
-+{
-+	struct phy_zx29_drv_priv *priv = dev_get_drvdata(dev);
-+
-+	if (args->args_count != 1)
-+		return ERR_PTR(-EINVAL);
-+	if (args->args[0] >= ARRAY_SIZE(priv->phy))
-+		return ERR_PTR(-EINVAL);
-+
-+	return priv->phy[args->args[0]].phy;
-+}
-+
-+static int phy_zx29_probe(struct platform_device *pdev)
-+{
-+	struct phy_provider *phy_provider;
-+	struct device *dev = &pdev->dev;
-+	struct phy_zx29_drv_priv *priv;
-+	unsigned int i;
-+
-+	platform_device_set_of_node_from_dev(pdev, dev->parent);
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+	platform_set_drvdata(pdev, priv);
-+
-+	priv->regmap = syscon_node_to_regmap(dev->of_node);
-+	if (IS_ERR(priv->regmap)) {
-+		return dev_err_probe(dev, PTR_ERR(priv->regmap),
-+				     "Failed to get regmap\n");
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(phy_data); ++i) {
-+		priv->phy[i].drv = priv;
-+		priv->phy[i].waitflag = phy_data[i].waitflag;
-+		priv->phy[i].resetflag = phy_data[i].resetflag;
-+
-+		priv->phy[i].phy = devm_phy_create(dev, NULL, &phy_zx29_ops);
-+		if (IS_ERR(priv->phy[i].phy))
-+			return dev_err_probe(dev, PTR_ERR(priv->phy[i].phy),
-+					"failed to create %s PHY\n", phy_data[i].name);
-+
-+		phy_set_drvdata(priv->phy[i].phy, &priv->phy[i]);
-+	}
-+
-+	phy_provider = devm_of_phy_provider_register(dev, phy_zx29_xlate);
-+	return PTR_ERR_OR_ZERO(phy_provider);
-+}
-+
-+static const struct platform_device_id phy_zx29_ids[] = {
-+	{
-+		.name = "zx297520v3-usb-phy",
-+	},
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, phy_zx29_ids);
-+
-+static struct platform_driver phy_zx29_driver = {
-+	.probe	= phy_zx29_probe,
-+	.driver	= {
-+		.name		= "zx297520v3-usb-phy",
-+		.suppress_bind_attrs = true,
-+	},
-+	.id_table = phy_zx29_ids,
-+};
-+module_platform_driver(phy_zx29_driver);
-+
-+MODULE_AUTHOR("Stefan Dösinger <stefandoesinger@gmail.com>");
-+MODULE_DESCRIPTION("ZTE zx29 USB2 PHY driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
-
+[1] https://lava.infra.foundries.io/scheduler/job/733604#L2057
+[2] https://lava.infra.foundries.io/scheduler/job/733602#L2026
+[3] https://lava.infra.foundries.io/scheduler/job/733603#L2026
