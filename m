@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848455;
-	b=xcXMo9cFXkZXxnqbn9gsFznyR9AqzAd7gvlgSnftZ/FXytWzKaCswmZbnBxzg3PFmA15
-	 wsYfcvhvZahjUW3WY/Wj8NxuE5G+va8AANPr1etza3TG7ndlSTTVMLHV/NcpJbvLV+sTj
-	 9tYNsA6sB5S9PclU85L76tSiXKaxbPU3Z9DPyicnJld6q4J+rf4fGkJ5IyqYmpJihnv/k
-	 g9zpcQJCC5oVJSgSLwZ3TPZDljykWVXc6xZfQf1U0C2mQ3td91Y1wKtQiHGoy63gpEBsp
-	 sx9VGcXbcg9JQCEGyilusdFmRQQI/Vg+9wHCrPGJaEh5RF85BpwVKIrCHRpNzdd0yiw==
+	t=1797848465;
+	b=FY1IWG0n63aPFqfwl1WveLGz1MLkoC8Wt8NXcyblW6pQiyMr0YUpgVPDxpS+PzsFE6GI
+	 qC3pzpZ/jZ2AIIFLAdVb63hNW5lqLVdE/ZCvlPnnq+SR0I9SZ8zUDsGKGxJ/H2XjG48jN
+	 nJ4CPYs+E6FN569qahu1bauMXn+HnLAE1sipI97r5J14VZZkho73DRuKGcrYmmCnROGTM
+	 6kIgmhnlmTTuWrcIA8gdu5S/uqQ0snOfB7sexuvk2yIaScocTa7/Cxfcr/htsIHusqi4E
+	 8l/83QI387GGobq0zw6ebZcYf4xeoIBmyl5YyNZhru2kaPCMmiBPitb0TyGJMwA8SAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848465;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8lamSc2MibkadfDGDlaff9Gf6iqEzq3qWKaD0eKPADo=;
-	b=cegwWNhJZuOr3TmTIw6xMSh9WvHn1Mt7TulzDguIZRpDucZEYeezxJfuXCqQWWXXwx67
-	 Kgxy6C1jZLwnPrKJOAoo98oydENROXwJzZnPYDRSprlc/4J3DvSycBTTNkL8+mbExoVK/
-	 3kNwSkwYZg31tsmzIfbehdYc8Od5F/qjj7RWh/ViA0PRal3ZpbDMsOiJB6UW+CX1vkE9v
-	 B4F/JOEEI+b7vY6zFWFzZEw4rhbi+oY1qeoOG4lGKTEBWItNCz2MTa0TTExJfVQgzrPyd
-	 +hFOmxAHs7vHR1a5Kj5ofvcjw9ZD3eJtvK0E9tqyiwmUG+pK56EK66uK+oDp48gEN/w==
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p54OTCucfhaWK1hJgFxCrFQvghsZGTyQ+eBXcjdTIwQ=;
+	b=fWkQh7O67NOmvtuI4N9jJ1HNvz6sR3y3vzg0FGn47bYCHd8c9FtFpuqdCZBVb/ixOZlK
+	 f0gzWJHxKbHUthurRKjOuyEpjfdbXnoBd4HEPVAf7yqeuXykzpqwaMH1XS4gSwFLjFU+n
+	 Rmogk3syNbOHgbWTO4u1WHmffPAZRtcj9PaKlbOHjdMYe1JEYyT0Xl1MG3IhJPmTqNn23
+	 SVhsPt08HRfkY7to7PxhvFL4DWj16zytRJAs5u8NBm9gPw+mswJnbsg8qEQ98MDonVwdR
+	 zgbFXDQ/miWnpdvnOkAsDzSU43dWtpw2/uKbkSVQIuRLBADXZgkl2PCh6HEsMoEp88w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=S+S4CMzG;
-	arc=none smtp.remote-ip=115.124.28.194
-Received: from out28-194.mail.aliyun.com (out28-194.mail.aliyun.com [115.124.28.194])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=fU2qPXo7;
+	arc=none smtp.remote-ip=115.124.28.135
+Received: from out28-135.mail.aliyun.com (out28-135.mail.aliyun.com [115.124.28.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82454606A332;
-	Mon, 21 Dec 2026 10:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82454606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18792606A31A;
+	Mon, 21 Dec 2026 10:21:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18792606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=S+S4CMzG
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=fU2qPXo7
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797848451; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	bh=8lamSc2MibkadfDGDlaff9Gf6iqEzq3qWKaD0eKPADo=;
-	b=S+S4CMzGQVztxCFsRGW5EBav6hBba95K6D1Jvtv3gcfqEMq8+EetbMvWAtQB9SSkDjXMe4av//Sy1rcFa4WoqnbHbkkChubt5V/BPw/y0S71dK0s2gG8cqKrKJcckltKM5cw4KWH++SFRPWPFs833adKunYMOZDQieqozaEpJwY=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1313538|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00456855-0.000334635-0.995097;FP=13758599742295715194|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kShHcA3_1797848450;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kShHcA3_1797848450 cluster:ay29)
+	t=1797848456; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=p54OTCucfhaWK1hJgFxCrFQvghsZGTyQ+eBXcjdTIwQ=;
+	b=fU2qPXo7+dB7zEILODmy9XvnD3wdm5xRXnN+bWQmvYzhtNJIo/8IMq3SXemuRPmAG3jlY7BJwi331ENm4OrhAKaIGu8xDuOT9bXL8daE67jy3V4S7NWHlpg/euTAiCM44PsuJ5lLmXoqQt/1efR+ZTsiA/eDm0XCJFeyc9cz1+g=
+X-Alimail-AntiSpam:AC=SUSPECT;BC=0.6204661|-1;BR=01201311R151b1;CH=blue;DM=|SUSPECT|false|;DS=CONTINUE|ham_system_inform|0.0146043-0.00107505-0.984321;FP=10156964320901607234|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kSrAZ09_1797848454;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kSrAZ09_1797848454 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 18:20:50 +0800
+          Mon, 21 Dec 2026 18:20:55 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
- an invalid buffer
-Date: Mon, 21 Dec 2026 18:20:50 +0800
-Message-ID: <179784845003.757270.7502428389606008409@xiaopeng.com>
-In-Reply-To: <179784234816.3147.3955582994654138773@kernel.org>
-References: <20261217072118.2322030-1-guozh23@xiaopeng.com>
- <179784234816.3147.3955582994654138773@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net: slicoss: reject transmit completions that name an invalid buffer
+Date: Mon, 21 Dec 2026 18:20:54 +0800
+Message-ID: <20261221102054.757760-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,40 +65,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+slic_next_compl_idx() derives the transmit buffer index from the status
+descriptor the device writes:
 
-Thanks for the review.
+        idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
 
-On the [Medium] point: you are right that an out of range completion
-index is not the same thing as an empty status ring.  By the time the
-index is known to be out of range, slic_next_compl_idx() has already
-cleared the descriptor and advanced stq->done_idx, so returning
-SLIC_INVALID_STAT_DESC_IDX there ends the loop early and leaves the
-completions the device posted behind it for a later interrupt -- while
-the sentence in the commit message saying the two are handled the same
-way was wrong as well.
+The value is only compared against SLIC_INVALID_STAT_DESC_IDX, so only a
+low field of zero is rejected.  Every other result up to 65534 is returned
+as an index into txq->txbuffs[], which holds SLIC_NUM_TX_DESCS entries, and
+slic_xmit_complete() then unmaps the DMA address stored there and frees the
+skb pointer stored there.
 
-v2 posts in a moment: slic_next_compl_idx() returns a separate
-SLIC_SKIP_STAT_DESC_IDX for an index that does not name a ring entry,
-and slic_xmit_complete() warns about it (under net_ratelimit()) and
-continues, in the same way as the existing check for a completion that
-has no skb.  The low field of zero, which also ended the loop before,
-takes the same path now.
+The handles are written by the driver in slic_init_tx_queue() as i + 1 for
+i in 0 .. SLIC_NUM_TX_DESCS - 1, so a device that behaves correctly only
+echoes a value that maps into the ring.  An index that does not name a ring
+entry can only come from faulty or malicious hardware.
 
-The [Low] point is addressed in the v2 commit message: it now says that
-slic_init_tx_queue() writes the handle as i + 1, so a working device
-only echoes in range values and an out of range index can only come
-from faulty or malicious hardware, and that the AddressSanitizer report
-comes from a userspace copy of slic_xmit_complete(), not from real
-hardware.
+Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
+slic_xmit_complete() warn about it and continue draining the status ring,
+in the same way as it already does for a completion that has no skb.  A
+low field of zero, whose computed index is 0xffffffff, now takes this path
+too instead of ending the loop.
 
-The two pre-existing issues (the unchecked RX length in
-slic_handle_receive() and the missing dma_rmb() between the status and
-hnd reads) are outside the scope of this patch; I will look at them
-separately.
+The out of range index is produced by a userspace copy of
+slic_xmit_complete(), not by real hardware.  Given a status descriptor
+with hnd = 0x101, that copy indexes txbuffs[256] and is reported by
+AddressSanitizer:
 
-Regards,
-Guo Zihao
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  READ of size 8
+  0 bytes to the right of 10240-byte region
 
-pw-bot: cr
+Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+v2: Report an out of range completion index as SLIC_SKIP_STAT_DESC_IDX and in
+    slic_xmit_complete() warn about it and keep draining the ring, instead of
+    returning SLIC_INVALID_STAT_DESC_IDX (which ends the loop) and losing the
+    completions behind it (Sashiko).  Also say in the commit message that the
+    handle is written by the driver, so only faulty hardware triggers this,
+    and that the ASan report comes from a userspace copy.
+
+ drivers/net/ethernet/alacritech/slic.h    | 1 +
+ drivers/net/ethernet/alacritech/slicoss.c | 8 ++++++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/drivers/net/ethernet/alacritech/slic.h b/drivers/net/ethernet/alacritech/slic.h
+index f5bb2d9a61be8..0ca4d89f90d5f 100644
+--- a/drivers/net/ethernet/alacritech/slic.h
++++ b/drivers/net/ethernet/alacritech/slic.h
+@@ -264,6 +264,7 @@
+ 
+ #define SLIC_NUM_STAT_DESC_ARRAYS	4
+ #define SLIC_INVALID_STAT_DESC_IDX	0xffffffff
++#define SLIC_SKIP_STAT_DESC_IDX		0xfffffffe
+ 
+ #define SLIC_UPR_LSTAT			0
+ #define SLIC_UPR_CONFIG			1
+diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+index c1949ca060ca8..3e0cfad675d75 100644
+--- a/drivers/net/ethernet/alacritech/slicoss.c
++++ b/drivers/net/ethernet/alacritech/slicoss.c
+@@ -90,6 +90,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
+ 		return SLIC_INVALID_STAT_DESC_IDX;
+ 
+ 	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
++	if (idx >= SLIC_NUM_TX_DESCS)
++		idx = SLIC_SKIP_STAT_DESC_IDX;
+ 	/* reset desc */
+ 	stat->hnd = 0;
+ 	stat->status = 0;
+@@ -356,6 +358,12 @@ static void slic_xmit_complete(struct slic_device *sdev)
+ 		if (idx == SLIC_INVALID_STAT_DESC_IDX)
+ 			break;
+ 
++		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
++			if (net_ratelimit())
++				netdev_warn(dev, "invalid tx completion idx\n");
++			continue;
++		}
++
+ 		txq->done_idx = idx;
+ 		buff = &txq->txbuffs[idx];
+ 
+-- 
+2.50.1
+
