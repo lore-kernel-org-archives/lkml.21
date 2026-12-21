@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845523;
-	b=ix5hHlMKG5tW6Zh12Sf72LMkB4i3RpHrxjbDon3cpd2uRhniXPyysClQPIU6QNsXnSBi
-	 wWf5RmVOUy35utPnO1Z8Zgt9k58rzIrP6RxBhMsl3fBde0tmBaPYGcF0Z0OpDsBoC5oWV
-	 aW4/b0FrjK/2vqLUNqBqwKMRbtmSPf9RZCAPTGjfqDrUrRuaiQzhagJp6BR1RrGL3d5gH
-	 hJSlKyV7T4inIAPIWragWYshygjvTY8sdyIrYMfl3P6VY/LC2eAqxKn1bCBQWPsGj9dge
-	 VoL9AVTrsSWDbp81WaudrKA3mYR0flBPglXXQRqZSdCwlGEiTByEbxkYuQdG3ZT0Oug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845523;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2zyYIqH6eNerb0mbM03DSVh3FKM2CRkILNXAtbCeCKc=;
-	b=E46XYEo0rDH8KNsQWWBiSy1N/g6QVjyRtj9ZRjUnUoqCpvCNqujCChcu2njGkoz1PO4p
-	 SdWW+Uj5alvqAE9NJ7qtEnEjHId3rsrsfMcAo/M/la3l2tD+Fun9LKYGv39/S/hcifQbE
-	 qGX5Qucs6jObvQf7BU9MKQqfJ+P0u2jUyxoMgllj+fMLbgkrtdGgj/3k92a/Notb5VO1h
-	 8nZwn+1yP1CfaI9I6WKxP2fcLbmUCEfIRnCphi9Fsl+FocCdJwcqztgNAb/wVL4H2TREL
-	 K6TzsgFwt7QOY5rYP7X8hpJUq1bh3quiFIKq6RfGIxBxX9WKHxclXmmuDL5Di+lRJHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797845558;
+	b=DMn8ZSCJFSkSxL5lkVytTSELJCuiDjkKUqcNw2eGZ1ED7WBDDxkvYEcorWexRVW8/Z1I
+	 IkOIlIPlkP6KINNiVINGsD8aywB7Prq82JtCsX6qtv2anyI9CAROJwdAKfX9lElD7OOaI
+	 b8b5W4Loum9So0I1wh7PrSDunGOb8t4vV9udQJXAs+hxP/e6N9cNNYkB1d0CgWL99RtJf
+	 th3lhPvzgxF99pErvwCREQuDSAFwSMH4Qv5F4J7blOFd2aI3HcjziKVqMqXMQDWhmh4iL
+	 SUWzjCBM+rKyhasvT9Oggsi1QO/z6fpTiSF8xioiRPDm0Uc9FQpEHHeFIPMubhEubBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845558;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=p+gvITXauXpExiZ1SlCOUSzJRyrDX8lBkwz+Gn59qh8=;
+	b=3vHzbz+0y3BlJK0X2MH2DEQgdCnceMs7f7xxVlNkK7FOtDBql6g/MapAe/Skudae4iQk
+	 NxIAchCkFDE3iH+DMn7m03xs8T6FVEY6z2qlrVNsslVXjp0btdw+5DfjUjrZjbCycLWRT
+	 MT7uhQaoVO0m15o7NQcYHt0jJbl71JCgLuOfW0J3rEOA7MkPLmmd766jwdMi42eujh7zO
+	 ICD7feruV477DriTlQiSli9t97aU8ftccTVL5epxXf+Cx0xfcGVFE0kXiWbQbmF+unQMz
+	 kuS5L4YT7gdcrLiYyGNr1InBfC0w+mbFIChHu8v/tts97DIWeL6tK4dNd5b08Xe3m9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=LClKLMAx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
+Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F73606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F73606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07453671|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0304843-0.000394835-0.969121;FP=5184585697391641790|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=fuhao@open-hieco.net;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kSk07y4_1797845508;
-Received: from higon..(mailfrom:fuhao@open-hieco.net fp:SMTPD_---.kSk07y4_1797845508 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 17:31:52 +0800
-From: Fu Hao <fuhao@open-hieco.net>
-To: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	hpa@zytor.com
-Cc: linux-kernel@vger.kernel.org,
-	tingyin.duan@gmail.com,
-	Fu Hao <fuhao@open-hieco.net>
-Subject: [PATCH v6 2/3] x86/cpu: Get LLC ID for Hygon family 18h model 4h
-Date: Mon, 21 Dec 2026 17:31:49 +0800
-Message-Id: <a81396fa5af209facdbe07346d437cb96a2b62d0.1797842595.git.fuhao@open-hieco.net>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1797842595.git.fuhao@open-hieco.net>
-References: <cover.1797842595.git.fuhao@open-hieco.net>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70809606A31A;
+	Mon, 21 Dec 2026 09:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70809606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=LClKLMAx
+ARC-Seal: i=1; a=rsa-sha256; t=1797845381; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=DwmOpnoNpzxRz7U+IsKoXqIkJ1WpQTGF3CgJa0UHxSKknAgsqWkng8R1GLODrsjJFsi44rBijjGH/ZXL4mVkP4f6v+LIrFDJ8glh/6FLFzRRiMpNhPWzvqYRqadq/tBrcIIohLthI6D1bwkBykD9yubz9azW1zl3PB9Z6KXsGUk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797845381; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=p+gvITXauXpExiZ1SlCOUSzJRyrDX8lBkwz+Gn59qh8=; 
+	b=mIFAN89MCp5hBP6fPZWs+BPEuhhyY6wrrVq8XDa+0r//rbYLKHQaGe7jIwFRqEFcCJgKFV+e0463n3yGpPQbK+2s248mxyatdJT+vf+Kc2arnza+ejLZN26phU2F7cY1pSsTBLqxGgAuO+fYuzJktkp9NfGpQQHNta/kXxu98SY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=LClKLMAxazwT7HPeQ48bmqOdzrWKoloDGVt19vIM+kBOpOqyTZpbZkteGZ6PVHVR6xGSlW7qY9Z1sZGmKmRo5kqPZi6n5eZzzAs0u6vaSTM8j+x43Noqu4jyPYLhAX48ys8WIjPTO62ddC7WFInQRlbOt0RbVW8M+hVNNr+KNNA=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=p+gvITXauXpExiZ1SlCOUSzJRyrDX8lBkwz+Gn59qh8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797845378681658.1909624640914;
+	Mon, 21 Dec 2026 01:29:38 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	Brian Mak <brian@bmak.me>
+Subject: [PATCH 0/9] hwmon: (it87) Add IT8696E support, MMIO, and fan control fixes
+Date: Mon, 21 Dec 2026 01:28:20 -0800
+Message-ID: <20261221092829.1053733-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,75 +72,112 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Add support to calculate LLC ID from the number of threads sharing
-the cache for Hygon family 18h model 4h processor.
+This series adds support for the ITE IT8696E Super I/O chip, which is used
+on recent Gigabyte boards, and fixes issues found during testing.
 
-Signed-off-by: Fu Hao <fuhao@open-hieco.net>
----
- arch/x86/kernel/cpu/cacheinfo.c | 31 ++++++++++++++++++-------------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+Patch 1 restores the start value of the fan curve when leaving manual mode,
+on chips with the newer automatic fan control. The manual duty cycle and
+the start value share a register, so the start value is overwritten in
+manual mode. Without this patch, a case fan on my machine retains its
+manually set speed when switching from manual to automatic mode.
 
-diff --git a/arch/x86/kernel/cpu/cacheinfo.c b/arch/x86/kernel/cpu/cacheinfo.c
-index 13ed16527..4d8833c15 100644
---- a/arch/x86/kernel/cpu/cacheinfo.c
-+++ b/arch/x86/kernel/cpu/cacheinfo.c
-@@ -305,10 +305,19 @@ static unsigned int get_cache_id(u32 apicid, const struct _cpuid4_info *id4)
- 	return apicid >> index_msb;
- }
- 
-+/* LLC ID is calculated from the number of threads sharing the L3 cache. */
-+static void __calc_llc_id(struct cpuinfo_x86 *c)
-+{
-+	u32 llc_index = find_num_cache_leaves(c) - 1;
-+	struct _cpuid4_info id4 = {};
-+
-+	if (!amd_fill_cpuid4_info(llc_index, &id4))
-+		c->topo.llc_id = get_cache_id(c->topo.apicid, &id4);
-+}
-+
- /*
-  * AMD/Hygon CPUs may have multiple LLCs if L3 caches exist.
-  */
--
- void cacheinfo_amd_init_llc_id(struct cpuinfo_x86 *c, u16 die_id)
- {
- 	if (!cpuid_amd_hygon_has_l3_cache())
-@@ -324,15 +333,7 @@ void cacheinfo_amd_init_llc_id(struct cpuinfo_x86 *c, u16 die_id)
- 		 */
- 		c->topo.llc_id = c->topo.apicid >> 3;
- 	} else {
--		/*
--		 * Newer families: LLC ID is calculated from the number
--		 * of threads sharing the L3 cache.
--		 */
--		u32 llc_index = find_num_cache_leaves(c) - 1;
--		struct _cpuid4_info id4 = {};
--
--		if (!amd_fill_cpuid4_info(llc_index, &id4))
--			c->topo.llc_id = get_cache_id(c->topo.apicid, &id4);
-+		__calc_llc_id(c);
- 	}
- }
- 
-@@ -342,10 +343,14 @@ void cacheinfo_hygon_init_llc_id(struct cpuinfo_x86 *c)
- 		return;
- 
- 	/*
--	 * Hygons are similar to AMD Family 17h up to 1F models: LLC is
--	 * at the core complex level.  Core complex ID is ApicId[3].
-+	 * Hygon model 4h and later: LLC ID is calculated from the
-+	 * number of threads sharing the L3 cache.
-+	 * Other models: ApicId[3].
- 	 */
--	c->topo.llc_id = c->topo.apicid >> 3;
-+	if (c->x86_model >= 0x4)
-+		__calc_llc_id(c);
-+	else
-+		c->topo.llc_id = c->topo.apicid >> 3;
- }
- 
- void init_amd_cacheinfo(struct cpuinfo_x86 *c)
+Patch 2 reads the temperature sensor types in the probe function, while
+SMBus accesses are disabled. On chips which need SMBus accesses disabled,
+the types are currently read with SMBus accesses enabled when the sysfs
+attributes are created. This is also in preparation for patch 6.
+
+Patch 3 adds support for the IT8696E through the I/O ports.
+
+Patch 4 fixes false alarms for in5 and in6 on the IT8696E. High limit
+register values of 0x80 and above, including the default, always trigger an
+alarm for these two inputs. The high limits are restricted to the range
+that works. It appears this issue only affects the IT8696E, so other chips
+are not changed.
+
+Patch 5 adds MMIO support for the IT8696E. On my machine, the ACPI tables
+claim the I/O ports of the chip, and the driver refuses to load unless
+ignore_resource_conflict=1 is set. With this patch, the driver uses MMIO in
+this case, provided that the BIOS has enabled it. The I/O ports are still
+used if there is no conflict, or if ignore_resource_conflict=1 is set.
+Other chips are not affected, unless the user sets mmio=1, which skips the
+check for whether the chip supports MMIO.
+
+Patch 6 takes the ACPI global lock if ignore_resource_conflict=1 is set and
+there is a conflict on the I/O ports. This applies to all chips. It is only
+effective if the ACPI code takes the lock as well, so the I/O ports are
+still not used by default if there is a conflict.
+
+Patch 7 adds limits, alarms, beep settings, and offsets for temp4 to temp6
+on the IT8696E.
+
+Patch 8 enables the low limits of temp1 to temp4 on the IT8696E, which do
+not trigger alarms by default. It changes the default of these limits from
+127 C to -128 C, so there are no alarms initially, until the user sets and
+triggers the limits.
+
+Patch 9 restores the limits, temperature offsets, and beep settings after
+resume, since some systems reset the chip during suspend. This applies to
+all chips. Fan control settings are not restored.
+
+There is no public datasheet for this chip. However, the changes were
+tested on my machine.
+
+Test results on a Gigabyte Z890 AORUS ELITE WIFI7:
+- Manual fan control and the return to automatic mode work through MMIO and
+  through the I/O ports with the ACPI global lock.
+- The start value of the fan curve is restored when switching back to
+  automatic mode, and the fan returns to its normal speed.
+- in5 and in6 do not report false alarms anymore. Alarms now work properly.
+- The driver selects MMIO or the I/O ports as expected for the different
+  values of the mmio and ignore_resource_conflict parameters.
+- Sensor readings through the I/O ports and MMIO work properly.
+- Reading the chip through gigabyte-wmi while this driver reads or writes
+  it results in wrong values without the ACPI global lock, and none with
+  it. The update interval was reduced to 5 ms for these tests.
+- High limits of temp4 to temp6 work properly, and offsets change the
+  reading of the right input. Negative high limits do not work for temp5,
+  but do for the other temperature inputs.
+- The low limits of temp1 to temp4 work properly, even across suspend and
+  resume.
+- Fans and temperatures are correct after suspend and resume, both with the
+  I/O ports and with MMIO. The chip is reset during suspend on my machine.
+  All voltage, fan, and temperature limits, the offsets, and the beep
+  settings are restored.
+
+Based on the latest hwmon-next tree.
+
+Guenter, patches 5 and 7 are based on code you wrote for the out-of-tree
+driver. Patch 5 is based on your MMIO support (commits "Add MMIO support",
+"Fix mmio resource request", and "Print MMIO address into kernel log").
+Patch 7 is based on your limit support (commits "Add limit support for temp
+4-6", "Various improvements", and "Fix up temp offset register addresses").
+In patch 5, new behavior includes using MMIO by default on the IT8696E when
+encountering an ACPI resource conflict, and mmio=1 for other chips. In
+patch 7, new behavior includes the alarm bit of temp6 and the restriction
+to the IT8696E. The changes that patches 5 and 7 are based on are only
+acknowledged in the commit messages of both patches. Would you prefer to be
+credited differently, such as with authorship or a Co-developed-by tag?
+
+Brian Mak (9):
+  hwmon: (it87) Restore start pwm value when leaving manual mode
+  hwmon: (it87) Read temperature sensor types in probe
+  hwmon: (it87) Add support for IT8696E
+  hwmon: (it87) Fix in5 and in6 high limits on IT8696E
+  hwmon: (it87) Add MMIO support for IT8696E
+  hwmon: (it87) Take ACPI global lock on resource conflicts
+  hwmon: (it87) Add limits and offsets for temp4 to temp6 on IT8696E
+  hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
+  hwmon: (it87) Restore limits and settings after resume
+
+ Documentation/hwmon/it87.rst |  64 +++-
+ drivers/hwmon/Kconfig        |   4 +-
+ drivers/hwmon/it87.c         | 584 ++++++++++++++++++++++++++++++-----
+ 3 files changed, 560 insertions(+), 92 deletions(-)
+
+
+base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
 -- 
-2.34.1
+2.56.1
 
