@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797834363;
-	b=wsCCwgF0LXkYerSkBO+FIw2/XC/o2X3M+ZUugPDDkJyqlCISM8bGz1OkAtUhGD/Bqv+w
-	 cRcKvlQdtPTKB3rYcGpqiuPfg/iv5E8/vjpaDJ2q0S+Z8fvHC6B36hDUr9gX3iurRgD4T
-	 PBRLsAw5GPc36Xtz0XzGEpGnMch+0C6JnshKDmp01g9dPwxmBoVyU2F6w919dVxA4muGz
-	 /qb/pf96y9puwDu3YHHesGogRfwkFz6FFN/s5XgNM6+dnD1y2ac07VffBQeOMyp/DW0p2
-	 EfyUaKKxRp+witbwAENLT5fMj+z6U5c44Lra3RkuQJhlf3UbiQi1BsGPF6oBuHQ6e0A==
+	t=1797834442;
+	b=2u6GLOKwSgBSUkSWTYHuwnXrV5IrIRb0B3xwW4STDfCI5Lblo0gqJCAsyBlGkHvhqQcz
+	 w/5v444VnEI4brDWE5y2semWmT2DfyeJzELB9NFjPUhlwpsDMKn9E52DmhdNy3JnTVxP3
+	 vDPiLdGgsSIg/PcYjdq8gKKtmBWCPGuYSRPcdZWSwzRTiscCAYWxih2tw9QkTUMhMya7o
+	 uH1f3KmR0S3Wur03KV+rKuSUnTolpYlfTAa7XdlZASsTwjuzYHoEqH2gwFgvZDkUuyQOK
+	 VFKGp9vMhv4uD/oOF3/RPvobVk3o12QlQzba3aK9+mHAla3ZAGFB36kCqVVRvG4UGCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797834363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797834442;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QsgdTWL3jMtSmQcw4EORrOWaifVO+OcoE9RZ6GGtvWA=;
-	b=JE3qdjb1NrqmSw/a4CBc0YGkKa4Rii+qvkQtgOAxzpsOl4fSjQ3SzHXC2juxyqbnlSGV
-	 xlue8Zw+4AvQSyl5nQcLNsihRODj6HLAKr+df8ahZ7P0iW6iJG+7ckv4BVwRyPmcW6ElC
-	 RfNpDIfX9xEIsdzs4uqnRUouzuSh+ZyisMVNDFnAhv7fj/UWyo/dcTNMX97YVPDU+kmDo
-	 Not9DUTnAg4jCOYhiqYYSDz9/kK/o7EXHgH5BVxirCSmwH/FW6HXcXYgyT9UZR7ssW+nT
-	 fPMGwm8/T9TzLstttt+qsoYUR8DQI6bFp4IoU+owRzDmzc2r2iFRReHD/g7AONyYH1Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3lINUuXrVz+YXXgtsKpVkZo2iTEDgD9TDvw7UewR+Jo=;
+	b=GbclPomZchCreCMbeNbIj/X0y9gxdsOoX25HFVwmtSX9vAJ4qWV57APliiu+yE/U6Op0
+	 4U/SsmAD8N/BBTqdGfC7deyCXw8YBCkG4lBaCnaoAVYesttgS151c8jKKFC8thjsdC+/4
+	 ToQ1+nVbBPSA4I3BALSPKZDUa1Q/1P4Dcg+BbXLqSTLghvNgaW0F6JNhGr9EER5YvU3yy
+	 xH3C3wNsJrFM4F/KKaVEN+gpTATxOxersPlYvHH/c1nis/y9/5qACAorXlqr1z26u6TZT
+	 u95t89lVuJNMYqDAjlfFKsND2XkDehvv4FuGQTvoN/WY/0r2KEQRhKPjP4qtwE71mPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmS99qJQ;
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hKn2MEwt;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE7B606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:26:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE7B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F26606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F26606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmS99qJQ
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-1c4e1dfc432so191005c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:26:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hKn2MEwt
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f71fe5dfaaso11698525ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:27:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797834362; x=1798439162; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QsgdTWL3jMtSmQcw4EORrOWaifVO+OcoE9RZ6GGtvWA=;
-        b=hmS99qJQ/+qczt3DBOMA4sDz6zpa2xWx4Vo5cn8ZD5XW8Sg8VoVFtVThcTuQrQDblB
-         Uln0Uh+yLFZd+qeesHcjTiLmaUPD8/wAN+PE2TeTfG8+11QIrQPbHd5M8NGFieZqnILz
-         O6x09WIp6Ge7GDM+7GDdZCMQITNHI0wIx6u6+CIAaW+EUnPMa1nnRvgkJZOrpyuTJCEm
-         4qUoCIubdU4+ScbXYxYn8DONs9Ftm7XAm2DbfjZhvXN/gBmHaENai9bBUD5Yz0WtszHs
-         tGtvIVwrRKroLOPKZg50OxMa+Y7cKr+VryIX1b48FUg4hwErnWT/kcXLf1fPRhsAp9or
-         svhQ==
+        d=google.com; s=20260707; t=1797834442; x=1798439242; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3lINUuXrVz+YXXgtsKpVkZo2iTEDgD9TDvw7UewR+Jo=;
+        b=hKn2MEwtVP5Lp9doDkKfRBr8Lgh6fXdFhk3tlMxXamY+gqvtVoSp2Eny3flkmHxorZ
+         P+9gYwk7VxLyQOfbdVu87BdUju/coUV4Lcm4NhzjJ/WU9C0U9zUZTJOZLzS/qUmdQPW0
+         1w4+FW5A2a85D0GurH9J/C3E973CfdETSww3jgCZgMuxpmcDOS4nm+Tq0Szvmgs9ZyXW
+         Sz7CxT1tPr+WcBoguivKrejC76mq+3ZJmCJRHh+DUT+UJtniE9uYe8OhddULLG5ieYHx
+         zCwUcjvv32kUhURJXM5QMdpZMm2n57Sgx7FqQwaQ1RzhMO1nk2pTlUSqtgzKaQoh8z07
+         Ie6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797834362; x=1798439162;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QsgdTWL3jMtSmQcw4EORrOWaifVO+OcoE9RZ6GGtvWA=;
-        b=lUcFrLzr3iDJqln/3rZwRFbQsX5pZVih8P+3Mhs8BpnfnGvJXl23PCTgieLbCyVSk9
-         k/3eDKv9B+pQqceU6mlEy8s8ZeI/jj+mRucI05prmf1io05qAgm9tHLbW6S4vQ0A8f4H
-         qm7QDIrX0CSYp6+T/MogwUaM+8I/1OAt+HTwl3oUsEPnlsxuZyNIlKEh/UAgCTh1iKim
-         9EYPWulpZCBpmP4g2DPXvgrugkshojtyrGTW2188Q+atxcX5QrS1J09nY845IibfFJn2
-         K4K3Y9Ojjqcw8nWvg6cOnTNeQvh116gL0OXm1/WEkX2TuZbBZcyDi+55a+nStLWV35m0
-         ryVQ==
-X-Forwarded-Encrypted: i=1; AL+hErGOZ1vQ8M6T98FeFyql8U6Sd0MHNesLW5a30m3xc8qkb9t1oNV5v3UMl66JDAdyzzIkXN4XgahQOkeKSz8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWR9OzB6rG/+DDaK4CqA/3hngH18lMAe8re/A9JYIyjQ5aPEp5
-	4EbRCvyNsM9JITjIeusm35L7SlHtSnoh73YY5GWxu39KZvIPT9K6kugd
-X-Gm-Gg: AZFdTZfsWnhhrr0/OIZrd+Y9wIz1pO93D3QClVG0Jx8ZYOXoO11oTiwawJrxHD0mUHY
-	aIkBdLCsjY35HP7yDnlETS0p5eEqMdmQkXr6n6UbXIgKZLE+DkhFDIDSUjqs93KI6NheYgTXzuC
-	BXaXDoRdS4VqAPMzVRklzGdZSE7uKGgNbj1Jr9Xu6h0bC1XgqtgsTo93LWRxYd5sXs5NtDMEGct
-	Udgw+ZwDD4WDuRrAp686ACeLa4r6p7A0nUKhGLjnNKrkPHx95VOepKu6Bhn5ozdvWWa/uH5tpjM
-	JJGofTQsqW9w4ZD645Nadnd6E7+RSbzgRincXn5JfFQEA45jndJ1LU8fqvjV5ngF9aA/BsLv3Al
-	wyXiUsG0z26NfvWxUialRGNUETCusy55YtP64zmdRKaHBB8JV7RZDL01tdM3/Rh8GdsLyX6yDut
-	gjfGY0jw/AU9M9lw8itG3k6u7EcuqRWkwuLt5sbHBiRanHa2scCd5zhqG0ITd9Wr1liaKly16vl
-	wwEmBGu+AR7leQAsPbJtbmDV0zExLB96gi3JalGQKFLLOIdP4BzHKtu85cGlBt9jVshUgr01e5m
-	nn7yXE8HBfaFO2ydjKVvfxuVK+bfNe4UyveUHFqfvpF/zGXGgHDa5dyVX6sscz2KXgdSqHNc3BK
-	9rg==
-X-Received: by 2002:a05:701a:814c:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c1c1a16d30mr5743289c88.9.1797834361677;
-        Sun, 20 Dec 2026 22:26:01 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm20819715c88.13.2026.12.20.22.25.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:26:01 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] RDMA/mad: Wait for the CQ work before destroying the MAD QPs
-Date: Mon, 21 Dec 2026 06:25:47 +0000
-Message-ID: <20261221062547.894540-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217123922.GU32164@unreal>
-References: <20261214170657.977974-1-zhangjiayi1014@gmail.com> <20261217123922.GU32164@unreal>
+        d=1e100.net; s=20260707; t=1797834442; x=1798439242;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3lINUuXrVz+YXXgtsKpVkZo2iTEDgD9TDvw7UewR+Jo=;
+        b=MbW5RV4/YtGkwpiWQ5z2Bdlj9aCe4EO81CO6RMOdYNDntyVF5al5p7Z2cSMvBHURf6
+         TqQMuUa7z0rTX/tSeBxgOo9cTFLizRsokiYsBicknDD33Ee2dB8nmpDYhOc22+FLkFn8
+         MVDQ8B4Xm1qhBcgt9+kAIvvAv5hscAQzgWHlH2o3FCKUdK4eT/Ijt5IqzKLT2E77OTj3
+         E/dIzmSMv+u/FdxBkMFzqLHnDyLLZ6SADMmFkC1R8SP3m6xPuDj/sd3GHKpRn92vffie
+         cfWUt+QpGhYJ/X1kyXFdVE9d+tD0TIuzP2CbeBrQHzcLNjTfN+ff1jaFyb6xCqiHaGAC
+         uMLA==
+X-Forwarded-Encrypted: i=1; AL+hErHkjMNsL6tVya/yNI4Zb1bdkr61FHenD6VREaYCU0ZuasQ+XWcYnp00+t0s9W8ILZ7P0mIIAR2AW2vJJ8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6Cd0mz7fcVXNnicWPY7DoxR27AmOJ7snK6mgdrtAYWPE4IWtZ
+	HEtqNV0G80CQJpjRYWaKYiBr8W3LlSRbkHfsTsVG0KFaNINAgsGKZ7WTL8hb4g/Jml7519eUUn9
+	GP2BxlQkOXTCe71Xn0rAdLvLJ9ooC/tzMbQ==
+X-Received: from plbla14.prod.google.com ([2002:a17:902:fa0e:b0:2ed:e740:3702])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:ce0b:b0:2f0:4f8d:376d with SMTP id d9443c01a7336-2f58cffb89dmr46772265ad.37.1797834441284;
+ Sun, 20 Dec 2026 22:27:21 -0800 (PST)
+Date: Mon, 21 Dec 2026 06:27:20 +0000
+In-Reply-To: <20261220055753.336779-1-huanggaobin23@semi.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,50 +79,29 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261220055753.336779-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221062720.3267041-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] cxl/pmem: release device locks before put_device() in devm_cxl_add_nvdimm()
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Gaobin Huang <huanggaobin23@semi.ac.cn>
+Cc: linux-cxl@vger.kernel.org, dave@stgolabs.net, jic23@kernel.org, 
+	dave.jiang@intel.com, alison.schofield@intel.com, vishal@kernel.org, 
+	djbw@kernel.org, iweiny@kernel.org, ming.li@zohomail.com, icheng@nvidia.com, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 02:39:22PM +0200, Leon Romanovsky wrote:
-> On Mon, Dec 14, 2026 at 05:06:57PM +0000, Jiayi Zhang wrote:
-> > When an RDMA device is removed, ib_mad_port_close() destroys the MAD
-> > QPs before it frees the CQ. The CQ work is only stopped in ib_free_cq(),
-> > so a receive completion can still be handled in ib_mad_recv_done() at
-> > that point.
-[...]
-> Why is this a MAD-layer fix rather than an RXE fix? RXE was expected to stop all
-> activity at that point.
+Hey Gaobin,
 
-rxe does stop new work: rxe_flush_qps() moves the QPs to the error
-state when the netdev goes away. The problem is a receive completion
-that was polled before that. ib_mad_recv_done() handles it in the
-core's CQ work, and at the end it reposts the receive buffer with
-ib_post_recv() on the same QP. ib_mad_port_close() can destroy that QP
-at the same time:
+v2 looks clean =E2=80=94 factoring cxl_register_nvdimm() removes all gotos =
+from
+the guarded section and ensures both device locks are dropped before
+either the put_device(&cxl_nvb->dev) error path or
+devm_add_action_or_reset().
 
-  CQ work                         ib_mad_port_close()
-  ib_mad_recv_done()
-    (successful completion)
-                                  destroy_mad_qp()   /* frees the QP */
-    ib_mad_post_receive_mads()
-      ib_post_recv()              /* uses the freed QP */
-                                  ib_free_cq()       /* stops the CQ work */
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-The flushed completions are not a problem, because ib_mad_recv_done()
-returns early for them.
-
-This is not specific to rxe. ib_destroy_qp_user() frees the ib_qp in
-the core, so the same handler uses freed memory with any driver. On
-rxe, WARN_ON_ONCE(!qp->valid) in rxe_post_recv() only makes it
-visible. Commit 770b7d96cfff ("IB/mad: Fix use-after-free in ib mad
-completion handling") fixed the same ordering problem for the PD in
-2019. Its KASAN report, on mlx4, was also in
-ib_mad_post_receive_mads(): CQ work was still running when the PD was
-freed.
-
-ib_free_cq() cannot simply be moved before destroy_mad_qp(), because it
-warns and returns while QPs still use the CQ. So the patch cancels the
-CQ work before the QPs are destroyed. If a helper in cq.c is preferred
-over using cq->work in mad.c, a v2 can add one.
-
-thanks,
-Jiayi
+Thanks,
+Priyank
