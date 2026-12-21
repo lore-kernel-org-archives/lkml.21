@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875183;
-	b=bTSuYpz3n2Hqwss7KMdc4JriCwmMXl5AKtWZ28AvnDT1s4hZ/Z7wjnzWiRpZnXBPFULk
-	 cEB1FgBYJYT0nRF3EVOu+ZsoBxaw1w1MWEmUkEie9M3oCTSK5xqjKLQWW9V5JKCqy4btV
-	 haQmI+riFcHp11wBu9DnB92yUGVGusTEGTWCGEJ6pZoW9MivVA2ikCn6Kg+t9kHDyyJQy
-	 Kc13wuW4YgjTKVfp4l7DJpNngOkB5B+ewZTZwnjF+KaBKtUua1HZ6HRkoVT/LqeamXqHB
-	 F1oHlFsYNK7VwzbYbt6FQ8xKxKECyDPe0nm/nt11tH5wUlgkQVPn2WiPEka0NWlB1uQ==
+	t=1797875174;
+	b=jEaZ7k5hqWOUiCtDtc4OwSx6p86KzLaZVG0mnKA/KNpFBtj6u0+kSyPn/Jf5rMufzbOr
+	 EJ5vkXPP1iV7H5sYjwkT3J8icmP95SlDcJxwnpLcyu8sJ2hfr9PsYLiHpxr74ARMTV/gs
+	 6vdFsk1c7Yu0+7MFEIZRSUcLWTqv2jRHWmrViJanH0Fcm06SGclbdouYnmc4zFQtoy5C8
+	 0OJWvzXuZg7/IydI2GxXKuSVO7ExrlUp5i6mQMrcZsswM2PZUSFli5xjWjRN6v+hX/1k6
+	 JGkmXkrvB3B8PP8Tk8hf/px4o3m2ejHENUeqDPVQgXyFWfHecLOfMh6xpuMMd6jENkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875174;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=;
-	b=PIAJzEVwYNEhodfgpSctcGvEz7aqU/x0SehsVWYSn9yXGI49GxcJopET4CUvkIm03ve1
-	 ojSLSy470rJD6rPgHOgUQiNYMVi+bhXDm66o+BlRJaPYEO/CoefukMP0AlSBlAk5FLwyB
-	 n7tfhmhxXYy729533z1RX8fbffLwu1m8mrAgkA9ki+SJjDH57ki0/rdvIQkDul4/Om4VF
-	 Vo3OX8zbzrsFJF/fm8Z2WGCuZyxnKU0d7sMZdTgUQISR8odNDTjg1WgOu1qUaMcdZgVUw
-	 dPTMKbhljAoAjABT0HD5wymmQoDVyzTS/kd7DayaARvKJLnHpw3yRdozGD6gSAVhQCg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=wIGPeCrJwyhrbEzzoS0rnvZ5ZCwwnE+Q7U12ARo4c2A=;
+	b=zySpDPhE5kooGCLeC7gjGWzezCcpmfuF08MRAewGSapUGnXZ7q8iadWahGn2cA3ht7mw
+	 wiY4NvpfmcV6/NZDdbF3EbZU/FAAOh/FuwWrAEMqxkw5WbFVpVG6h7lYHF6Znpgc6nLWI
+	 7lmBEtlfWLj/TdIz+PPPlcz2fgnH9DYG4/g8hnMe5tyETQbGRC4zqk0NN6FDkRJe7nBcy
+	 gtgagrDnfnisJONvZQTgYXH2xxOIX4jnGNTzdaRmyO9pfIsFnuDzNcQM0f+2xCmPBwKtW
+	 4p6O90YYJ8JARKPGwdHsCl+s2AXLj6ck3Jh6qHJhApySgZSvsY2UfvBFHngmxekwuqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FY8/igy+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZG8XzQZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACE76189286;
-	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81583608A8CE;
+	Mon, 21 Dec 2026 17:46:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY8/igy+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E21F000D9;
-	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZG8XzQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 587991F000DA;
+	Mon, 21 Dec 2026 17:46:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875183;
-	bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=;
+	s=k20260515; t=1797875174;
+	bh=wIGPeCrJwyhrbEzzoS0rnvZ5ZCwwnE+Q7U12ARo4c2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FY8/igy+3buIU52WD/L4r02zl/hb0wTbXJa82EaJ/0L3ILyE26FRNmXGMv3L5McLx
-	 0AEga7NlAj3LMdALmuISobqqUwH6dztorHX/5yYp/nfOOruI7q80sS4ohLW+Cpx1IO
-	 diUsc5bblxMHym/vCQ7XDrnHXascX5MByXt0sPY6BrKSBhhtvAgvW4tLuFTD8hSH1X
-	 ylzDSRHYp/NElVmgz1gL+FPIhizLqdz09Z51zzqfpoRkqP6p9KPqfvBCzXQJHAZTby
-	 BziZ10g1zQVWVWKZgHSF2C8aCkcM+8m6jz3MAoECGNqGbeIhXoFxW3riR6Dq7eAzVO
-	 cTbPEFl4I89mQ==
+	b=fZG8XzQZiSDOe75jEBFZr7kh3LQnek/4JN5813QjCaknkLprXZ4ZR5G3TgN4sCOMA
+	 9pi4sq/6YnJ8tiEZR1TnTvBaFOcFVsQCMs7wUidw3JiBjv8lZ6Rt95R7uqlgdQCoTK
+	 KYEZTuDCo8424eLGEtC38hTSqq3oCxdIXwYl9YN6ZRaNtxcry+Q0tE5G0Pv+mHeWd+
+	 gfsZgfF7Peaj0MqqNEQA9IPcntuVDtZlpLD9HxI/GlGZToWQqgfl9Qae74milBQyiF
+	 XdjO5MlECavLIpYev+c56+6D5yaW2GXaYT+BJhn9uqAd3b+kJ+xjE0yYN5xYeoKL5R
+	 VFtDkdY/tFv9g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Suraj Gupta <suraj.gupta2@amd.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Aritra Das <aritra.rohit2003@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	radhey.shyam.pandey@xilinx.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	michal.simek@xilinx.com,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: xilinx: axienet: Fix IRQ error handling
-Date: Mon, 21 Dec 2026 12:06:42 -0500
-Message-ID: <20261221171316.1184659-1087-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: Add USB ID 13d3:3556 for RTL8821CE
+Date: Mon, 21 Dec 2026 12:06:37 -0500
+Message-ID: <20261221171316.1184659-1082-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,348 +69,219 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Aritra Das <aritra.rohit2003@gmail.com>
 
-[ Upstream commit bb2b71024976a39ed57d66bad8f9ca7e93bc3f33 ]
+[ Upstream commit 7adde1e5216e984480a7e29f00028951fd7f3dc1 ]
 
-irq_of_parse_and_map() returns 0 when parsing or mapping an IRQ fails,
-while platform_get_irq() returns a negative error code on failure.
+The onboard Realtek RTL8821CE combo card on the ASUS PRIME B550-PLUS
+AC-HES presents its Bluetooth function as USB ID 13d3:3556. This ID is
+missing from quirks_table, so btusb matches the device only through the
+generic Bluetooth class entry in btusb_table and driver_info stays zero.
+BTUSB_REALTEK is therefore never set, btrtl never runs, and the
+controller keeps executing its on-chip ROM firmware instead of loading
+rtl_bt/rtl8821c_fw.bin and rtl_bt/rtl8821c_config.bin.
 
-Handle both failure cases appropriately: return -EINVAL when
-irq_of_parse_and_map() fails, and propagate the original error code
-returned by platform_get_irq() instead of returning -ENOMEM.
+In that state BLE HID peripherals are unusable. A HHKB Hybrid keyboard
+pairs and enumerates as a HID device, then the link drops within 10-30
+seconds, repeatedly. The same keyboard is stable on the same host under
+other operating systems.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Reviewed-by: Suraj Gupta <suraj.gupta2@amd.com>
-Link: https://patch.msgid.link/20260909045450.16176-4-phucduc.bui@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Adding the ID lets btusb run the Realtek setup path:
+
+  Bluetooth: hci0: RTL: examining hci_ver=08 hci_rev=000c lmp_ver=08 lmp_subver=8821
+  Bluetooth: hci0: RTL: rom_version status=0 version=1
+  Bluetooth: hci0: RTL: loading rtl_bt/rtl8821c_fw.bin
+  Bluetooth: hci0: RTL: loading rtl_bt/rtl8821c_config.bin
+  Bluetooth: hci0: RTL: cfg_sz 10, total sz 34926
+  Bluetooth: hci0: RTL: fw version 0x75b8f098
+
+With the firmware loaded the same keyboard has stayed connected for over
+11 hours without a single drop.
+
+Device descriptor:
+
+T:  Bus=01 Lev=01 Prnt=01 Port=04 Cnt=02 Dev#=  2 Spd=12   MxCh= 0
+D:  Ver= 1.10 Cls=e0(wlcon) Sub=01 Prot=01 MxPS=64 #Cfgs=  1
+P:  Vendor=13d3 ProdID=3556 Rev=01.10
+S:  Manufacturer=Realtek
+S:  Product=Bluetooth Radio
+S:  SerialNumber=00e04c000001
+C:  #Ifs= 2 Cfg#= 1 Atr=e0 MxPwr=500mA
+I:  If#= 0 Alt= 0 #EPs= 3 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
+E:  Ad=02(O) Atr=02(Bulk) MxPS=  64 Ivl=0ms
+E:  Ad=81(I) Atr=03(Int.) MxPS=  16 Ivl=1ms
+E:  Ad=82(I) Atr=02(Bulk) MxPS=  64 Ivl=0ms
+I:  If#= 1 Alt= 0 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
+E:  Ad=03(O) Atr=01(Isoc) MxPS=   0 Ivl=1ms
+E:  Ad=83(I) Atr=01(Isoc) MxPS=   0 Ivl=1ms
+
+Signed-off-by: Aritra Das <aritra.rohit2003@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bb2b71024976a` to the checked-out v7.3.6 tree, with a
-context adjustment.** When a required DMA interrupt is not ready,
-`axienet_probe()` can turn `-EPROBE_DEFER` into `-ENOMEM`. The driver
-core can then leave the device unbound instead of retrying, and probe
-exits before registering the Ethernet interface. I verified that the
-required-IRQ fix applies independently of the other two patches in its
-series. [Local probe](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034) · [Driver-
-core retry decision](/home/sasha/linux-cve/drivers/base/dd.c:893) ·
-[Checked v7.3.6 backport](/tmp/axienet-irq-
-review.V5vXDLfh/candidate-v7.3.6.patch)
+## Analysis: Bluetooth: btusb: Add USB ID 13d3:3556 for RTL8821CE
+(upstream 7adde1e5216e9, in v7.4-rc1)
 
-### Phase 1 — Commit message
+**Local tree:** v7.3.6. In 7.3.y the btusb driver now lives in
+`drivers/bluetooth/btusb_main.c`. The file was renamed by the stable
+backport 10ed5a995f9f8, which is upstream be58267a34ae.
 
-- **1.1 Record:** Subsystem `net: xilinx: axienet`. Action `Fix`. The
-  stated intent is to return the correct error when either required DMA
-  IRQ lookup fails.
-- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
-  Simon Horman <horms@kernel.org>`, `Signed-off-by: bui duc phuc
-  <phucduc.bui@gmail.com>`, `Reviewed-by: Suraj Gupta
-  <suraj.gupta2@amd.com>`, the `Link` below, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
-  r](https://patch.msgid.link/20260909045450.16176-4-
-  phucduc.bui@gmail.com)
-- **1.3 Record:** The body identifies two failure conventions.
-  `irq_of_parse_and_map()` returns zero, while `platform_get_irq()`
-  returns a negative errno. The driver reports `-ENOMEM` for both. The
-  message supplies no affected version, hardware report, reproducer, or
-  crash trace.
-- **1.4 Record:** This is an explicit bug fix. Its less obvious
-  consequence is loss of deferred probing. That consequence is
-  verifiable in the local IRQ and driver-core implementations. [OF IRQ
-  lookup](/home/sasha/linux-cve/drivers/of/irq.c:528) · [Deferred
-  probe](/home/sasha/linux-cve/drivers/base/dd.c:893)
+### Phase 1: Commit message
+- **1.1 Record:** The subsystem is Bluetooth/btusb. The verb is "Add" (a
+  device ID). It adds the 13d3:3556 Realtek RTL8821CE ID to
+  `quirks_table`.
+- **1.2 Record:** The only tags are the author's SoB (Aritra Das) and
+  the SoB of the Bluetooth maintainer Luiz von Dentz. There are no
+  Fixes:, Reported-by:, Tested-by: or Link: tags.
+- **1.3 Record:** Without the ID, the device binds only through the
+  generic class entry, so `driver_info` is 0. BTUSB_REALTEK is never
+  set, btrtl never runs, and the controller stays on its ROM firmware.
+  BLE HID devices then disconnect every 10-30 seconds. With the ID, the
+  rtl8821c firmware and config load, and the link stayed up for 11+
+  hours. The commit includes dmesg output and the full USB descriptor.
+- **1.4 Record:** This is an openly stated hardware enablement fix, not
+  a hidden one.
 
-### Phase 2 — Diff
+### Phase 2: Diff
+- **2.1 Record:** One file, +2 lines, one entry in the `quirks_table`
+  initializer. No function changes.
+- **2.2 Record:** Before, 13d3:3556 matched only
+  `USB_DEVICE_INFO(0xe0,0x01,0x01)` (btusb_main.c:83) with `driver_info`
+  0. After, the fallback `usb_match_id(intf, quirks_table)` in
+  `btusb_probe()` (btusb_main.c:4204-4210) returns `BTUSB_REALTEK |
+  BTUSB_WIDEBAND_SPEECH`, and the Realtek setup path (line 4274) runs.
+- **2.3 Record:** Category (h), a device ID addition to an existing
+  driver.
+- **2.4 Record:** The entry has the same flags as the sibling 8821CE IDs
+  0x3529 and 0x3533. The change cannot affect any other device.
 
-- **2.1 Record:** One file,
-  `drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with **6
-  insertions and 2 deletions** in one hunk of `axienet_probe()`.
-- **2.2 Record:** Previously, either RX or TX IRQ being `<= 0` led to a
-  diagnostic and `-ENOMEM`. With the patch, a zero mapping produces the
-  diagnostic and `-EINVAL`. A negative RX error is returned first,
-  otherwise a negative TX error is returned. Two positive IRQs continue
-  to the existing probe sequence.
-- **2.3 Record:** This is an error-propagation bug. On the Ethernet-node
-  lookup path, `of_irq_get()` explicitly returns `-EPROBE_DEFER` if the
-  IRQ domain does not yet exist. `platform_get_irq()` preserves that
-  value. The AXI Ethernet check is where it is lost. [OF
-  implementation](/home/sasha/linux-cve/drivers/of/irq.c:528) ·
-  [Platform IRQ implementation](/home/sasha/linux-
-  cve/drivers/base/platform.c:185)
-- **2.4 Record:** The fix matches both helper contracts. RX and TX use
-  the same helper within each branch, and both fields are signed `int`.
-  The change is confined to probe failure handling. The separate-DMA-
-  node helper still cannot distinguish an unavailable IRQ domain from
-  other mapping failures because it returns zero for both. [IRQ
-  fields](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet.h:611) · [Mapping
-  failure](/home/sasha/linux-cve/kernel/irq/irqdomain.c:921)
+### Phase 3: Git history
+- **3.1 Record:** The 8821CE block came from 1eec3b95b5ce7 (2022,
+  13d3:3529). 0x3533 was added by 525459da4bd62a in 2025. Both are in
+  this tree.
+- **3.2 Record:** There is no Fixes: tag. This is a missing ID, not a
+  regression.
+- **3.3 Record:** A sibling commit, ac043b566ac3e ("Add Realtek
+  RTL8821CE device 13d3:3558", also in v7.4-rc1), adds the entry that
+  this patch uses as trailing context. ac043b566ac3e is not in 7.3.y.
+  The candidate has no code dependency on it, only a textual one.
+- **3.4 Record:** The author is a one-off contributor. The maintainer
+  applied the patch.
+- **3.5 Record:** The only dependency is the context issue described in
+  Phase 6.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` found a single v1 (msgid
+  20260903170322.47004-1-aritra.rohit2003@gmail.com) and a patchwork-bot
+  "applied" notice. There were no later revisions and no objections.
+- **4.2-4.5 Record:** `b4 dig -w` and lore were not checked. The
+  maintainer SoB shows the right people reviewed it. A two-line ID
+  addition does not justify more digging.
 
-- **3.1 Record:** The original driver, `8a3b7a252dca9`, already used
-  `-ENOMEM` for IRQ mapping failure and first appeared in v3.4. The
-  functional deferral bug dates to `28ef9ebdb64c6`, first released in
-  v5.3. It introduced `platform_get_irq()` for DMA IRQs on the Ethernet
-  node and retained the shared `-ENOMEM` exit. Later blame points to
-  `6b1b40f704fc3` for moving the check and `808d077f5b538` for
-  converting the error exit to a direct return.
-- **3.2 Record:** The committed message has no `Fixes` target. Earlier
-  submissions named `28ef9ebdb64c6`. Its diff confirms the introduction,
-  and `git merge-base --is-ancestor` confirms it is in local `HEAD`.
-  [Earlier submission](https://lore.kernel.org/netdev/20260903073252.339
-  250-4-phucduc.bui@gmail.com/)
-- **3.3 Record:** The upstream file history places this after
-  `90ab44517ee1f`, which propagates optional Ethernet-core IRQ errors,
-  and `2d2f18d492218`, which adjusts the optional-IRQ informational
-  check. Recent local changes include RX/TX buffer-release fixes. The
-  required-IRQ error exit is still present.
-- **3.4 Record:** The author’s path-limited upstream history returned
-  the three patches in this series. The local `MAINTAINERS` entry names
-  Radhey Shyam Pandey as AXI Ethernet maintainer. He explicitly
-  identified the earlier revision of patch 3 as a bug fix and reviewed
-  it. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29879) ·
-  [Maintainer review](https://lore.kernel.org/netdev/a371aac8-2723-45d1-
-  a226-1f523cd3d881@amd.com/)
-- **3.5 Record:** Neither companion commit is an ancestor of local
-  `HEAD`. The first supplies trailing diff context missing locally.
-  Neither supplies a function, field, or behavior needed to correct the
-  required RX/TX IRQ returns. The isolated backport passed its
-  application and return-code checks.
+### Phase 5: Semantics
+- **Record:** No functions change. Only `btusb_probe()` consumes the
+  entry, and only when this VID:PID is plugged in.
+- **Record:** btrtl.c:192-198 in this tree has the `RTL_ROM_LMP_8821A`,
+  rev 0xc, HCI_USB entry with `rtl_bt/rtl8821c_fw` and
+  `rtl_bt/rtl8821c_config`. This matches the commit's log
+  (lmp_subver=8821, hci_rev=000c), so the Realtek path works here.
+- **Record:** 0x3556 does not appear anywhere else in btusb_main.c, so
+  there is no conflicting entry.
 
-### Phase 4 — Mailing list
+### Phase 6: Local tree
+- **6.1 Record:** The driver, the 8821CE table and the btrtl support all
+  exist in this tree. The ID is absent.
+- **6.2 Record:** I adjusted the patch path to btusb_main.c and tested
+  it:
+  - `git apply --check` failed, because the trailing context contains
+    the 0x3558 entry that 7.3.y lacks.
+  - `patch -p1` with fuzz also failed.
+  - Applying ac043b566ac3e first worked, and the candidate then applied
+    cleanly with an offset only. The resulting table is 3529, 3533,
+    3556, 3558, identical to v7.4-rc5.
+  - Otherwise the patch needs a trivial one-line context fixup.
+- **6.3 Record:** `presence.sh` reports both 7adde1e5216e9 and
+  ac043b566ac3e as ABSENT in pending-7.3.
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v6, patch
-  3/3**. The cover letter traces v1 through v6. Required platform IRQ
-  propagation appeared in v3, OF failure handling in v4, and `-EINVAL`
-  in v5. In v6 the author carried Simon Horman’s review and dropped the
-  historical `Fixes` trailer. Gupta had requested the more accurate OF
-  errno. Horman agreed that the OF helper’s inability to defer was pre-
-  existing. I found no later revision or outstanding NAK in the
-  retrieved threads. [Series history](https://lore.kernel.org/netdev/202
-  60909045450.16176-1-phucduc.bui@gmail.com/) · [Horman’s review](https:
-  //lore.kernel.org/netdev/20260908084944.GN40544@horms.kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified Pandey, the networking
-  maintainers, Simon Horman, and the `netdev`, `linux-arm-kernel`, and
-  `linux-kernel` lists among the original recipients. Horman and Gupta
-  reviewed the final change. [Submission](https://lore.kernel.org/netdev
-  /20260909045450.16176-4-phucduc.bui@gmail.com/) · [Gupta’s review](htt
-  ps://lore.kernel.org/netdev/b2dfea6f-078d-4a8c-9b92-
-  db956e6cd18e@amd.com/)
-- **4.3 Record:** The author reported manual code inspection and compile
-  testing only. I found no board-level failure report or affected-user
-  count. A later Smatch report questioned the zero check. After the
-  author explained that zero comes from the OF helper, Dan Carpenter
-  agreed the code works. [Author’s testing statement](https://lore.kerne
-  l.org/netdev/20260909045450.16176-1-phucduc.bui@gmail.com/) · [Smatch
-  follow-up](https://lore.kernel.org/oe-kbuild-
-  all/arOIr1dTk46HVFFn@stanley.mountain/)
-- **4.4 Record:** Patches 1 and 2 concern `eth_irq`, the optional MAC
-  interrupt. Patch 3 concerns `rx_irq` and `tx_irq`, the required DMA
-  interrupts. The backport can carry patch 3’s behavior alone. [Series
-  and patch subjects](https://lore.kernel.org/netdev/20260909045450.1617
-  6-1-phucduc.bui@gmail.com/)
-- **4.5 Record:** No explicit stable nomination or objection appeared in
-  the retrieved review threads. The author left stable suitability to
-  the maintainer. A broader stable-list search found AXI Ethernet
-  **clock** deferral discussions. The exact-subject archive query
-  failed, so an exhaustive absence of stable discussion is unverified.
-  [Author’s stable comment](https://lore.kernel.org/netdev/CAABR9nEGBohT
-  LYGh9N7z5u2hMAwY3ZpU+zTpxi4_imLat8PgBA@mail.gmail.com/)
+### Phase 7: Subsystem
+- **Record:** This is Bluetooth USB, an IMPORTANT driver that ships on
+  many desktop boards and laptops. The subsystem is active, and device
+  ID additions to btusb are routinely taken into stable.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **Who is affected:** Owners of this IMC/AzureWave RTL8821CE module,
+  such as the ASUS PRIME B550-PLUS AC-HES onboard combo card.
+- **Trigger:** Every boot with the device present.
+- **Failure mode:** BLE peripherals are unusable because of repeated
+  disconnects. This is MEDIUM-HIGH for affected users: their hardware
+  does not work properly.
+- **Risk:** Very low. It is two lines in an ID table and only affects
+  this VID:PID.
 
-- **5.1 Record:** `axienet_probe()` is the sole modified function.
-- **5.2 Record:** `axienet_driver.probe` registers it as the platform
-  driver’s probe callback. `platform_probe()` invokes it during device
-  binding. Packet transmission, reception, and interrupt handling do not
-  call this check. [Driver registration](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3274) ·
-  [Platform callback](/home/sasha/linux-
-  cve/drivers/base/platform.c:1481)
-- **5.3 Record:** Without a `dmas` property, probe obtains both required
-  IRQs from the referenced DMA node using `irq_of_parse_and_map()`, or
-  directly from the Ethernet node using `platform_get_irq()`. Probe
-  validates the DMA register mapping before checking the IRQs. Core
-  reset and `register_netdev()` come later. [Resource
-  selection](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3003) ·
-  [Interface registration](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3191)
-- **5.4 Record:** On the automatic binding path, the driver core calls
-  the platform probe and examines its result. `driver_probe_device()`
-  queues deferral on `EPROBE_DEFER` in either sign convention. An
-  ordinary `ENOMEM` result misses that test. The core also has a best-
-  effort supplier mode that can independently convert a probe failure to
-  deferral, so loss of the retry is conditional. Userspace can request a
-  bind through an owner-writable sysfs attribute. [Core error
-  handling](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Retry
-  queue](/home/sasha/linux-cve/drivers/base/dd.c:893) · [Bind
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
-- **5.5 Record:** The sibling Xilinx EMAC Lite driver already returns a
-  negative `platform_get_irq()` result directly. AXI Ethernet’s
-  DMAengine branch also propagates optional IRQ errors other than the
-  documented absence case. [EMAC Lite](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_emaclite.c:1113) · [AXI
-  DMAengine branch](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3083)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
-  commit `1a0388846138e`. The local source still returns `-ENOMEM` for
-  either nonpositive DMA IRQ. [Local error exit](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034)
-- **6.2 Record:** The unmodified upstream diff failed `git apply
-  --check`, and a three-way file merge reported a conflict. Replacing
-  only the matching RX/TX validation block resolves it. The adjusted
-  patch passed `git apply --check`, and the adjusted driver source
-  compiled to an x86-64 object against this checkout. [Checked
-  backport](/tmp/axienet-irq-review.V5vXDLfh/candidate-v7.3.6.patch)
-- **6.3 Record:** Local file history and direct source inspection found
-  no equivalent required-IRQ fix. The existing error propagation in the
-  DMAengine branch handles a different interrupt and cannot correct this
-  exit.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL** in tree-wide scope. This is the Xilinx
-  AXI Ethernet platform driver, selected by `CONFIG_XILINX_AXI_EMAC`.
-  [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/Kconfig:26)
-- **7.2 Record:** The subsystem is active. Its latest 20 local path-
-  limited commits include DMA buffer cleanup, descriptor handling, and
-  probe changes. The relevant error conversion nevertheless predates
-  those changes.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is hardware- and
-  configuration-specific. The retry benefit applies to AXI Ethernet
-  devices whose required DMA IRQs are obtained from the Ethernet node.
-  The separate DMA-node path gains a more accurate failure code.
-  [Device-tree binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/net/xlnx,axi-ethernet.yaml:40)
-- **8.2 Record:** The functional trigger is probe reaching a required
-  platform IRQ lookup before its IRQ domain is ready. This is a device-
-  binding condition. I found no ordinary unprivileged network operation
-  that triggers it. Its frequency on deployed boards is unverified.
-- **8.3 Record:** **HIGH for the affected interface.** Probe exits
-  before `register_netdev()`, and a lost retry can leave that interface
-  unavailable after the IRQ provider becomes ready. The evidence
-  establishes a device availability failure. No crash, corruption, or
-  security impact was reported.
-- **8.4 Record:** The benefit is restoration of the normal retry
-  mechanism for affected devices. Regression risk is low because the
-  change is local to failure returns. Eleven isolated before-and-after
-  cases passed, covering valid IRQs, zero mappings, deferral on either
-  IRQ, other negative errors, and simultaneous failures. These tests
-  exercised the return logic without hardware.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** The case for backporting is the verified loss of a
-  meaningful probe return code, its effect on interface registration,
-  maintainer review, and a small, tested adaptation. The limitations are
-  hardware-specific reach, no board reproduction, and a minor textual
-  conflict. The separate DMA-node helper’s inability to request deferral
-  remains a known limitation.
-- **9.2 Record:** The six requested stable-rule checks are below. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matches both API contracts.
-Author compile-tested, local object compiled, and 11 return-code cases
-passed. |
-| Fixes a real bug affecting users | PASS | A required IRQ’s deferral
-can be lost before the interface registers. |
-| Important issue | PASS | An affected Ethernet interface can remain
-unavailable after its provider becomes ready. |
-| Small and contained | PASS | One hunk, one function, 6 additions and 2
-deletions. |
-| No new feature or API | PASS | Changes existing probe error returns
-only. |
-| Can apply to this tree | PASS | The context-adjusted backport passed
-`git apply --check`. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** Apply the required RX/TX IRQ change with local
-  context. Its benefit is independent of the optional MAC IRQ changes.
+### Phase 9: Synthesis
+- **Evidence for:** It is a textbook device ID addition to an existing
+  driver. The commit documents a real hardware failure and verifies the
+  fix. It has the maintainer's SoB and carries essentially no risk.
+- **Evidence against:** It does not apply without help in 7.3.y, which
+  is purely a context problem.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS. The entry matches its siblings exactly.
+  2. Fixes a real bug: PASS. BLE disconnects were reported with logs.
+  3. Important issue: PASS, under the device ID exception.
+  4. Small and contained: PASS. +2 lines.
+  5. No new features or APIs: PASS. Only a device ID.
+  6. Applies to this tree: PASS, either with ac043b566ac3e (13d3:3558,
+     itself an equally valid ID backport) queued first, or with a
+     trivial context fixup.
+- **Exception category:** New device ID for an existing driver.
 
 ### Verification
+- [Phase 1] Parsed the tags: only the author's and maintainer's SoBs. No
+  Reported-by:, Link: or Fixes:.
+- [Phase 2] Read `btusb_probe()` (btusb_main.c:4204-4210): the
+  `quirks_table` fallback runs only when `driver_info` is 0, which
+  confirms the mechanism.
+- [Phase 3] `git blame` on the 8821CE block: 1eec3b95b5ce7 (2022) and
+  525459da4bd62a (2025), both present.
+- [Phase 3] `git merge-base --is-ancestor`: 7adde1e5216e9 and
+  ac043b566ac3e are both in v7.4-rc1 and neither is in HEAD.
+  10ed5a995f9f8 (the rename) is a 7.3.y stable backport of be58267a34ae.
+- [Phase 4] `b4 dig -c -a`: a single v1 and a patchwork "applied"
+  notification.
+- [Phase 5] btrtl.c:192-198 has the 8821C USB entry with the rtl8821c
+  fw/config names.
+- [Phase 6] Test-applied in a scratch copy: the patch alone fails on
+  context (0x3558). With ac043b566ac3e first, both apply with offsets
+  only.
+- [Phase 6] `presence.sh`: both commits are ABSENT in pending-7.3.
+- UNVERIFIED: the `b4 dig -w` recipient list and the content of the
+  BlueZ CI reply.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit object with `git show` and checked its subject,
-body, author, committer, and all trailers against the supplied message.
-|
-| 2 | Read the complete diff and `--numstat`, then checked both IRQ
-helper implementations and the signed driver fields. Confirmed one hunk
-and the two failure conventions. |
-| 3 | Ran line-limited blame, inspected the introducing and refactoring
-diffs, and checked release-tag and `HEAD` ancestry with `merge-base
---is-ancestor`. File-, subsystem-, and author-limited histories
-identified the series and distinguished the functional introduction from
-later line movement. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access failed
-and some revision queries returned HTTP errors. Retrieved the revision
-threads by message ID with `b4 mbox`, checked for newer revisions, and
-read the review and Smatch replies. Stable-list searches were only
-partially successful. |
-| 5 | Semcode was unavailable. Source searches and function reads traced
-the registered callback, IRQ providers, core retry decision, sysfs bind
-permissions, interface registration, and sibling handling. |
-| 6 | Checked the exact tag, Makefile version, and local driver
-contents. Tested the upstream diff and three-way merge, generated the
-local-context adaptation, checked its application, and compiled the
-adjusted translation unit. The tracked driver source was unchanged by
-verification. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, and the
-latest 20 local Xilinx Ethernet commits. |
-| 8 | Compiled and ran the original and adjusted validation blocks
-against 11 IRQ pairs. Read the driver-core supplier override and
-deferred-probe queue conditions to bound the impact claim. |
-| 9 | Compared the results with the checkout’s stable rules.
-**Unverified** items are board-level reproduction, field frequency,
-affected-user count, and exhaustive stable-list coverage. |
+**Backport note:** Queue ac043b566ac3e (13d3:3558) before this patch, or
+fix up the one line of context by hand.
 
 **YES**
 
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/bluetooth/btusb_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index f9b12a7ecb511..612d34350f442 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -3031,10 +3031,14 @@ static int axienet_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "could not map DMA regs\n");
- 			return PTR_ERR(lp->dma_regs);
- 		}
--		if (lp->rx_irq <= 0 || lp->tx_irq <= 0) {
-+		if (!lp->rx_irq || !lp->tx_irq) {
- 			dev_err(&pdev->dev, "could not determine irqs\n");
--			return -ENOMEM;
-+			return -EINVAL;
- 		}
-+		if (lp->rx_irq < 0)
-+			return lp->rx_irq;
-+		if (lp->tx_irq < 0)
-+			return lp->tx_irq;
- 		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO)
- 			return lp->eth_irq;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index dc12898cf4fd3..f7a7e96a50131 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -527,6 +527,8 @@ static const struct usb_device_id quirks_table[] = {
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x13d3, 0x3533), .driver_info = BTUSB_REALTEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
++	{ USB_DEVICE(0x13d3, 0x3556), .driver_info = BTUSB_REALTEK |
++						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x13d3, 0x3558), .driver_info = BTUSB_REALTEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
  
 -- 
 2.53.0
