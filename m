@@ -1,84 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813500;
-	b=bgGEqf/P/Vz9MwD6BUXcfPUXpqrwqUFNC9GmtSKRWbl23BuWjWnSknb2L84V5lqLrLeo
-	 OnER/MsBSAvL/PRtGasiadB3Im9GIcqtqRstd94ugksiFAyJBX0q+7U4Q17keI0mH9vf9
-	 zE1cgRUtqmxDAyBNp5UiYZS+AN8Aq3S/YRVmK15TdFTvjxcZvssoDwSvuQ7QzIOjpWpho
-	 zTqW1NDTNich9KgEyL4kb33c7sWTTkdrmssM8TVlltPQtCUytomR4hJkOYF94QpLE/oRd
-	 uemdss1j5a1Z1jX/2jFPwNYPam/yH0wwrxGicQ/HrtBSb89fUDIUaLIqLd4RO44MFwA==
+	t=1797813682;
+	b=XXqzqwKpoMixOvFupWTLU2mSl5x87rtzHQ0TjOycFeIXERMheA3a+d2ChoFTZnDk0vFX
+	 d0fOCO+sFaS+vxSabUMk3ChKYDvh8CzQ10wmCiw18QByIQGaJO3ljc/h3AQ+krLvPIDo6
+	 0dH+5U6HgEfweWuPJmQlJi+bAOEUlPfJSZ3/0JgEGG2lpHq1T4H1iU25pP1T4Zc7GX7lR
+	 1ea0p71iF4QBlqC3hJH14JsWYlDqQe0aFomsw7SOvW4j90nELtYEz4FOAx4z8hiCrQC6J
+	 t+aW8rivo7fNCKOEIqz8RUa2T0py9Dlv0qreWAC39l2DsqabsSOU/vzw7VfCP3xheiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813500;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VvTrBjbPd56KjlzR791tF7oZ5cgm41xWv3NyyrG/rQI=;
-	b=v1hlJT8YDM4mrkb6clF6U+LK6IL4X5YSiyMCdq88geKNbWsK12IWk+NUEHNmjn1jYW/P
-	 +Hmntal6E41WF09FVTM5+xJmr4togdn+cyWwjRt1q53+O8YLY/q0MBDRYTkJQQoAVTDZ7
-	 dn8qyVi427e8Ajp3KIhJBBdel16JsB/Xn4GK/RAwIRp55CHXVlOdiWteG5azTb3pIDrTi
-	 Zw7iFzEOvd31uyXZo+O/cQOFwYLa3avaKUx3mAVBkwNe4ULK6Ci6g8PiOXbLKpxRKExok
-	 zE5QjHfAfKSwA0zIYSse36N+Jj5lVev3fG3H0L7ogoibc24eeobbOyHfmLt1sctjTUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813682;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=zkqXHvY28LYooX9GGG92orwp/I4h832YSw3bR53BCbc=;
+	b=ZoqIqXSWwbpZN63pQ94nDtqI/K/ySLcapx8iKBz98eRJthTOJqz/VM75NYK/5yjTK5qz
+	 WU0wHc5IGCJSch6BKqHjx1i/n6nHgTqkn7GI14PLT3f0rLu4/UgL1p8i+MH/fwtJIIKEQ
+	 PQmTl2DLiuEJJ9hLYM/HTZWZKqXZaPpVSNhN2FClI1a3lbklTTcopai6O64IDH90nV7lt
+	 CDxDRU85PLqgjqetOQZrAFSSVNSAoIT11pWIpfddZ2So5+JnWY3KouSS1/A/3fN0AJ17v
+	 qQFkFjo0IdFCaQymrPHp8KiTV41rOeJq96qZStZjKU6ovfQF/IqA+dTR2uPRlWwtP0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfuoQpH3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ElDytkNL;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5B318606A31A;
-	Mon, 21 Dec 2026 00:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8340606A32F;
+	Mon, 21 Dec 2026 00:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8340606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfuoQpH3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 29FEB1F000D9;
-	Mon, 21 Dec 2026 00:38:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813499;
-	bh=VvTrBjbPd56KjlzR791tF7oZ5cgm41xWv3NyyrG/rQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DfuoQpH3FlHZhdrscMmOzgJcIORGFaQ5u5LWSPBgDatb7/SDGSEIAUbyDTEDLcddB
-	 ymLC/KqigpvXniUNSr73uQXVP3kTGbvWUSury/QqWl3mCP7cpHgXybQ98L6m86c1zC
-	 v8FTPp22IxIDqVBVozwpNoGnfujOWtRFH9UmT6AecYxsAm63IxTdSnYKP0Iej7pLR2
-	 gtBLeouUhRor7KrktxMp/Ij+Vgn0eF1ow4WHaJnFOb2o8/12B7Kn0WlAuhxSAglZMb
-	 KFqJYQ3oYcCw0hNC2DuRavbvzaaZJuZOrbFcB0u44/N9Ea6v2Ts8b2XBCExsr2+opC
-	 3CInVPE2vsT9Q==
-Date: Mon, 21 Dec 2026 02:38:16 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v10 00/15] KEYS: Drop key_type_dead
-Message-ID: <ayh0-FYG-9Jq5ezB@kernel.org>
-References: <20261221000657.335245-1-jarkko@kernel.org>
- <ayhznOESc00XmUlS@kernel.org>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ElDytkNL
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 8C01140105;
+	Mon, 21 Dec 2026 11:41:15 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1797813675;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=zkqXHvY28LYooX9GGG92orwp/I4h832YSw3bR53BCbc=;
+	b=ElDytkNLsCAueZVW6CUs0F1TF0Ttu5XwOVBlYhd6QBw0DQYrtcmTAlAfgnM76dRnqzL6q2
+	zz1ULkLL3S2oQFxlNBc+ZRb7URgaK5lMQ7i4+EAGEUt990eAMaZ/Jt36gEN9KtxysInwc0
+	PX/9LZSCDmVY3/3m7b8U6UNBGmFQ896dApWGallkrtKrYdtCxxuP3R3o6Z00ucgdwPM0Mm
+	dR8L5FLmTf84QnGR24/8dbMrBtY+Z1wo2bhdNb4ehjr1zGjp8GH+3h7Vj2dv7Ua6Hp7g50
+	+iTi3UP6puHYdd7OIs+uJvdk+Ergx8zy16IDklnACvynod86Qr4Pyvf6/PMq4g==
+Message-ID: <86bc7221653b19ef4d6e9050cc0ba6b07ea81302.camel@d-silva.org>
+Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>,  Samuel Holland <samuel@sholland.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern	
+ <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
+ =?ISO-8859-1?Q?Jos=E9?= Rolim Braga Filho	 <paulojjj@gmail.com>, Arnd
+ Bergmann <arnd@arndb.de>, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 11:41:15 +1100
+In-Reply-To: <20261221012958.49b9dcef@ryzen.lan>
+References: <20261220223254.3478569-1-alastair@d-silva.org>
+		<20261220223254.3478569-2-alastair@d-silva.org>
+	 <20261221012958.49b9dcef@ryzen.lan>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,27 +102,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayhznOESc00XmUlS@kernel.org>
 
-On Mon, Dec 21, 2026 at 02:32:32AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 21, 2026 at 02:06:42AM +0200, Jarkko Sakkinen wrote:
-> > When a module unregisters a key type, the garbage collector makes several
-> > passes over the serial tree to find live keys of that type, change their
-> > type to key_type_dead and destroy their payloads.
-> > 
-> > Let keys and keyring restrictions pin the module that provides their key
-> > type. This prevents module unload while the type is in use and removes
-> > the need for key_type_dead.
-> > 
-> > Release cached keys before module unload. Where keys can outlive their
-> > users, move the key type into a separate module so that the keys do not
-> > pin the client module.
-> 
-> OK, it's at least better than week ago. Good enough to continue next
-> year so spamming stops here for the time being. 
+On Mon, 2026-12-21 at 01:29 +0100, Andre Przywara wrote:
+> On Mon, 21 Dec 2026 09:32:47 +1100
+> Alastair D'Silva <alastair@d-silva.org> wrote:
+>=20
+> Hi,
+>=20
+> > Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> > controllers.
+> >=20
+> > Each controller uses its peripheral clocks, resets, PHY, and the
+> > MSI-Lite2 power domain for MBUS DMA access.
+> >=20
+> > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> > ---
+> > =C2=A0.../usb/allwinner,sun60i-a733-ehci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 78 +++++++++++++++++++
+> > =C2=A0.../usb/allwinner,sun60i-a733-ohci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 73 +++++++++++++++++
+> > =C2=A02 files changed, 151 insertions(+)
+> > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwinne=
+r,sun60i-a733-ehci.yaml
+> > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwinne=
+r,sun60i-a733-ohci.yaml
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a73=
+3-ehci.yaml
+> > b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> > new file mode 100644
+> > index 000000000000..51d46b576b2c
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.=
+yaml
+> > @@ -0,0 +1,78 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml=
+#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: Allwinner A733 USB EHCI Controller
+> > +
+> > +maintainers:
+> > +=C2=A0 - Alastair D'Silva <alastair@d-silva.org>
+> > +=C2=A0 - Chen-Yu Tsai <wens@kernel.org>
+> > +=C2=A0 - Jernej Skrabec <jernej.skrabec@gmail.com>
+> > +=C2=A0 - Samuel Holland <samuel@sholland.org>
+> > +
+> > +allOf:
+> > +=C2=A0 - $ref: usb-hcd.yaml#
+> > +
+> > +properties:
+> > +=C2=A0 compatible:
+> > +=C2=A0=C2=A0=C2=A0 const: allwinner,sun60i-a733-ehci
+> > +
+> > +=C2=A0 reg:
+> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
+> > +
+> > +=C2=A0 clocks:
+> > +=C2=A0=C2=A0=C2=A0 items:
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Companion OHCI AHB bus c=
+lock
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: EHCI AHB bus clock
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Companion OHCI 12 MHz mo=
+dule clock
+>=20
+> But having just three clocks would be supported by the existing generic
+> binding? So in this case Rob's comment on v2 to use a separate binding
+> wouldn't apply, since he was apparently aiming at not wanting to
+> support more than 4 clocks?
+>=20
+> The fact that patches 2 and 3 do not add anything to the driver code
+> except the compatible seems to support that.
+>=20
+> So can't we use the existing generic binding, add the platform
+> specific compatible, but keep the generic fallback? This would also
+> mean no driver changes at all - as we always did in the past with new
+> Allwinner SoCs, at least for the host controller part.
+>=20
+> Cheers,
+> Andre
+>=20
 
-S390 patch went through both Sashiko rounds, which is great.
+Yup, your right.
 
-Br, Jarkko
+I will wait for any other review comments on v4, then switch back to the
+generic bindings with the generic-ehci/generic-ohci fallbacks and drop the
+driver patches in v5.
+
+Cheers,
+
+--=20
+Alastair D'Silva
