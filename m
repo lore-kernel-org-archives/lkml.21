@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875126;
-	b=shIiE+uQ8jmnMsNy/r9dp/k2Pb0dQOeNOARFxNzmNUs111y0hVu9IWLJ43RB771dI62j
-	 ATf0xhvzeukavNmHt1mWn6GtLqfwn7cbbO3e7QtqYYuJcBzPgH9HWnA62JUtgr6DfJeqd
-	 prEUFUvCLnj5ZxmktZaG+LpK2Kf9ru7UK+OgedysDpImah2Ijdp7aDwrpGIUD72tjDZlj
-	 vREmYti06qg0Okec5tmOtBzT2YvaXoiHf1olrqwJ3xXulqyHq9aokf2g+wlMJRM8+J+BZ
-	 V/XOwUqKl/ulGKm/WhH0kVN1d+l/gMN8j7xCwRGZhZBM8bXAJVkUbHnuN0ewH0y7nKw==
+	t=1797875121;
+	b=vKkwYiVxL1L1hDDZur6O7iINdehbr9kmJx1IHZqDKPsX61tzSrDeiZMXTiPYvkDhEAcp
+	 16KtnKFV3QyWJnu/3AlqJ4WM5WTVbGI8KDoWxL9k/LUInQ7djvtTV513KC157H0+mgMGP
+	 Ei7bms6XkHLWid1KmiUSE1snnWHqOFtRfO218Um8q9KppjuxpbsyAKuh3ftuQIiAPQkDo
+	 R+QZNrOwAqNk64BkJvAYRz2oYWvtDMDuMmiBDsjx5pGgh9xbtLKt92SGKUnjwOEP5IpY4
+	 W5NascVHcK8w8/wyojZVAMoYD7yXwm8x7JGG13sVFHWEvrG/zqvMfSjkV4O9JnoWifg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875121;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dXJHlgOTk7cXgbI7BGMWBu2tyyf4XXxTfFEtYSLKYsw=;
-	b=AIXx+pIui2S80X6vGLKeTrbaPJzgRqSpaJNhQieJp4BXE9w5v9j73UIHEtPLOh2Aqd63
-	 1qJew83E7A8IXdc0fGwruqIK/D/Pwdr+KZbOLo+Yoyjtp5jlHshOe/Jr0adBDtizLUuzW
-	 hLS9O6W9uwslW5pjAOR8b7YihXLhXoqXN1aXvXGUX0p/Rcq/wqo0GvCQyIFfiUXtL9YKz
-	 0dlhITaUXsvrjKhwo+BP0dKPNt4FZ9aesrYCXZ3x4kmQXG0+x3DPSmWJd+0XxYz4ZIoxG
-	 oa3Ln3F0jqIPDdOdYsng2r0Xs6vmGKdSf+eONqVMjMkn82DhU6Q5ICqKzGw+uDWDhdg==
+	bh=F4j6Kg/zlIV0Rv/ZoFJwTSqE8M3h99cvZT/k8gLohlE=;
+	b=oVN2+xkub66zrkNz0RhR9l9FTBRx7zOOvF4j45sSxcYx0T44fE+/PuC/Gp4l6rVN26iz
+	 ZZuWQJUTdrbHQjgjUk7HkTbpChJHFPHjy7ZQXB79i1q1bvEZRJ3Gw6btUbTLncnp0peG2
+	 hxgWUo31ffcdbmBwJss1HyAaTR0kr8lwOT7xM8UDyv539NW9zLnzjCVIzBCJFX6mUqbfm
+	 mvvbK/viJtVky7Vg9LZY6F876icRuDl6yvCb9gTh6u1lXOn/QPk0mPsRBipo9ug834gxa
+	 DJZ4tEbCbTW8vqJjZwJH3t8sV3U1FRckp0Mj74s0X4wev6z3eM7e5NImSQJ5FfyNcTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBZsO5qZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpFjLETY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D2E618064F;
-	Mon, 21 Dec 2026 17:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325B660CCAB5;
+	Mon, 21 Dec 2026 17:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBZsO5qZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA8E81F00AEB;
-	Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpFjLETY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C255C1F000DC;
+	Mon, 21 Dec 2026 17:45:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875125;
-	bh=dXJHlgOTk7cXgbI7BGMWBu2tyyf4XXxTfFEtYSLKYsw=;
+	s=k20260515; t=1797875120;
+	bh=F4j6Kg/zlIV0Rv/ZoFJwTSqE8M3h99cvZT/k8gLohlE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XBZsO5qZL1yWzk9vZLuc58xScZ+bjR1imu1YjnKR5LvrVthxs0KbrZ9iQ2aUs6LWW
-	 JpCM+LU6gcGIhxZw2uCdGVEXECtK4xMMajCYzySx4zVT3tlZ+ONESOnNJUFNGAKlSz
-	 kyDOMi+vXaToIqQslYFF0mUz+Rc3Y8i7MBkk/2lK1oPvjMLviSzvSkdwqBDP1uZQCt
-	 BFIiz6wSa2a5oLEZ7t90rJPNsPK5aCqP2tEl6EgJ7Q1cN3I2UarcgGZaMSC29yMODg
-	 QmFy4CF49OIUeWo2K0Bi3gWPa0BL0qJRsuJ60x0NpWszZgV4uyP/esFVGLaCdI548d
-	 fc/5oacAHWoKQ==
+	b=KpFjLETYAzHNskTfFqNHJls9FWbmbTuRPcfGiwqEOAIsn/Qsa4A+BAHIQSaEGEENN
+	 o32R356katHJ2/sImbyo41puhXFO4y/gQYYLcHhtUkEor8iUD/XaTvX7nDABazJtxJ
+	 JKQBzFJwTaqDGjsiDUZeM1zB5Lm9/DhlX8iEHamO8Lt6HA13IPrD/i3IwWxtfO0Xei
+	 YV8Ycv2IB4iaEc3FJYgaeSOdhC6o/O4lz9fSlEtwkIrFI34Fxzq9Pb3p1j8eMlr+m8
+	 53Pld2xEFA6sZxYBg/WxRqQaGLQNRZsXgm8Lehd+2jAClaZeVStuzo2yV1LdbIfQcy
+	 +rofxZpEOZzsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hans van Essen <hans@kilurion.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Shirong Zhao <shxzhaosr@163.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	gor@linux.ibm.com,
+	agordeev@linux.ibm.com,
+	linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: asus: Resume the device before sending feature reports
-Date: Mon, 21 Dec 2026 12:06:11 -0500
-Message-ID: <20261221171316.1184659-1056-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] s390/fs3270: Return -ENOTTY for unknown ioctls in fs3270_ioctl()
+Date: Mon, 21 Dec 2026 12:06:08 -0500
+Message-ID: <20261221171316.1184659-1053-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,328 +71,281 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hans van Essen <hans@kilurion.com>
+From: Shirong Zhao <shxzhaosr@163.com>
 
-[ Upstream commit 7c2f5e907f236844d147b09a4019f553488f7ffa ]
+[ Upstream commit 74a31be974dde1d12ed9db131b413c519f8fc429 ]
 
-asus_kbd_set_report() sends a SET_REPORT control request through
-hid_hw_raw_request(). usbhid does not take a runtime PM reference for
-raw requests, so the request fails while the keyboard is runtime
-suspended. On a ROG Zephyrus G16 (GU605CW, N-KEY 0b05:19b6) with
-power/control set to auto, every deferred backlight change from
-asus_work() is lost:
+fs3270_ioctl() initializes rc to 0 and its cmd switch has no default
+branch, so an unrecognized ioctl command returns success without doing
+anything. Follow the ioctl convention and reject unknown commands with
+-ENOTTY.
 
-  asus 0003:0B05:19B6.0002: Asus failed to set keyboard backlight: -108
+[hca@linux.ibm.com: shortened commit description]
 
-Wrap the request in hid_hw_power(), as hidraw does, so the device is
-resumed for the write and can autosuspend again afterwards.
-
-Assisted-by: LLM
-Signed-off-by: Hans van Essen <hans@kilurion.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7c2f5e907f23` to the checked-out **Linux v7.3.6** tree. Its
-ASUS driver can lose a keyboard-backlight change whenever the USB
-keyboard is runtime-suspended. The author verified on the affected
-laptop that the patch restores brightness control and allows autosuspend
-afterward. The patch applies cleanly to v7.3.6, and the patched driver
-object compiled locally. [Original submission and hardware
-test](https://lore.kernel.org/linux-input/20261006-hid-asus-
-autosuspend-v1-1-0c3df3121063@kilurion.com/)
+**Backport `74a31be974dd` to the checked-out v7.3.6 tree
+(`1a0388846138`).** The driver reports success for an ioctl it never
+handled. `FIONREAD` gives a concrete example. The VFS forwards it to
+this character driver, and the current handler returns `0` without
+writing the byte count. I verified that behavior in a function-level
+s390x test. With the patch, the handler returns `-ENOTTY`, and all five
+supported commands pass the same checks. The three-line patch applies
+cleanly. [VFS dispatch](/home/sasha/linux-cve/fs/ioctl.c:549) · [Local
+driver](/home/sasha/linux-cve/drivers/s390/char/fs3270.c:322) ·
+[Documented ioctl convention](/home/sasha/linux-
+cve/Documentation/driver-api/ioctl.rst:68)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `HID: asus`. Action `Resume`. The intent is
-  to wake the device before writing a feature report.
-- **1.2 Record:** The complete committed trailers are `Assisted-by:
-  LLM`, `Signed-off-by: Hans van Essen <hans@kilurion.com>`, and
-  `Signed-off-by: Jiri Kosina <jkosina@suse.com>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc`
-  trailers. The author’s test is documented in the submission.
-- **1.3 Record:** On a ROG Zephyrus G16 GU605CW with USB keyboard
-  `0b05:19b6` and `power/control=auto`, deferred brightness writes
-  failed with `-108` (`-ESHUTDOWN`). The commit identifies the missing
-  runtime-PM reference around the raw USB HID request. The commit body
-  gives no kernel version. The submission identifies the hardware test
-  kernel as v7.3-rc5.
-- **1.4 Record:** This is an explicit functional fix. The user-visible
-  failure is that the requested brightness never reaches the keyboard.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `s390/fs3270`. Action verb “Return”. The stated intent
+is to reject unknown ioctl commands with `-ENOTTY`. |
+| 1.2 | Complete trailers, in order: `Signed-off-by: Shirong Zhao
+<shxzhaosr@163.com>`, `Reviewed-by: Heiko Carstens <hca@linux.ibm.com>`,
+`Signed-off-by: Heiko Carstens <hca@linux.ibm.com>`. The bracketed note
+credits Carstens with shortening the description. The commit has no
+other trailers. |
+| 1.3 | The author identifies both the cause and the symptom. `rc`
+starts at zero, the switch has no `default`, and an unmatched command
+returns success without performing an operation. The committed body
+names no affected version and gives no crash trace or field report. |
+| 1.4 | This is an explicit correctness fix. The subject describes the
+return-value change and the body explains why callers need it. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/hid/hid-asus.c`, with 10 insertions
-  and 2 deletions. The single hunk changes only `asus_kbd_set_report()`.
-  `asus_raw_event()` appears in the hunk heading as context. [Local
-  helper](</home/sasha/linux-cve/drivers/hid/hid-asus.c:577>)
-- **2.2 Record:** Previously, after copying the buffer, the helper
-  immediately returned the raw `SET_REPORT` result. The patch first
-  requests `PM_HINT_FULLON`. A failed resume returns its error before
-  I/O. A successful resume is followed by the same raw request,
-  `PM_HINT_NORMAL`, and return of the raw request result, including on
-  transfer failure.
-- **2.3 Record:** The bug is a missing runtime-PM reference during I/O.
-  In this tree, USB HID maps `FULLON` to `usb_autopm_get_interface()`
-  and `NORMAL` to `usb_autopm_put_interface()`. Its raw `SET_REPORT`
-  path calls `usb_control_msg()` without acquiring that reference. [USB
-  HID power handling](</home/sasha/linux-cve/drivers/hid/usbhid/hid-
-  core.c:1285>) · [Raw USB write](</home/sasha/linux-
-  cve/drivers/hid/usbhid/hid-core.c:914>)
-- **2.4 Record:** The reference is balanced on every path that acquires
-  it. Allocation failure occurs before acquisition, and the existing
-  automatic buffer cleanup covers early returns. The principal
-  regression exposure is the shared helper’s other callers. All six run
-  from probe or deferred work in this checkout.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/s390/char/fs3270.c`; one function,
+`fs3270_ioctl()`; one hunk, **+3/−0**. |
+| 2.2 | Before the patch, an unmatched command reaches `mutex_unlock()`
+and returns the initial zero. The added `default` sets `rc = -ENOTTY`
+and reaches the same unlock. The five named cases each have their own
+`break`. |
+| 2.3 | The bug is a false success at the userspace interface. For an
+unsupported output query, the caller receives a success indication even
+though the driver supplied no result. |
+| 2.4 | The fix follows the documented ioctl convention and preserves
+the common unlock path. The compatibility exposure is confined to
+callers that observe the old success return for an unsupported command.
+|
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the current direct-return spelling to
-  `43b3d1a95a58`. Inspection of `af22a610bc38` shows that it introduced
-  both the unguarded raw write and deferred USB keyboard-backlight work.
-  Release ancestry places that change first in v4.12. The reported
-  `0x19b6` device ID came later in `9a0b44fbfea1`. Both commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The introduction
-  above was established from blame, the original diff, and release
-  ancestry.
-- **3.3 Record:** Relevant local history includes helper simplification
-  `43b3d1a95a58`, workqueue refactoring `47669bec44fe`, and worker
-  teardown hardening `dbd52e2e25ab`. The resulting worker still calls
-  the unguarded helper. The candidate is a standalone patch.
-- **3.4 Record:** The path-limited author search found this candidate as
-  Hans van Essen’s only matching HID commit in the inspected mainline
-  history. The local HID maintainers are Jiri Kosina and Benjamin
-  Tissoires. Kosina committed the patch. [HID maintainer
-  entry](</home/sasha/linux-cve/MAINTAINERS:11598>)
-- **3.5 Record:** No prerequisite was identified. The helper, both PM
-  hints, and the USB transport implementation exist locally. Differences
-  between this tree and the candidate’s parent lie outside the modified
-  helper.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces `rc = 0`, the switch, its closing brace, and
+`return rc` to `1da177e4c3f41`, the **v2.6.12-rc2** initial Git import.
+Inspection of that snapshot confirms the same behavior. Its precise pre-
+Git origin is unknown. |
+| 3.2 | There is no `Fixes:` target to follow. An ancestry check
+confirms the initial import is in the local tree’s history. |
+| 3.3 | Relevant file history includes `8e0b986c59c67` removing s390
+compat support and `bf4afc53b77ae` changing allocation syntax. Neither
+implements unknown-command handling. Local and candidate-parent file
+history agree on the last change to the file. |
+| 3.4 | An author-filtered search of `drivers/s390` found no commit by
+Shirong Zhao at local `HEAD` and only this candidate in its upstream
+history. `MAINTAINERS` lists reviewer Heiko Carstens as an s390
+maintainer covering `drivers/s390/`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:24076) |
+| 3.5 | The candidate references no prerequisite commit. Its parent and
+local `HEAD` contain the identical driver blob, `f8e2cc17ac53b`. The
+added branch needs no other change. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
-  found one revision, v1. The retrieved thread contains the submission
-  and Kosina’s upstream acceptance reply. Neither message raises an
-  objection or requests stable inclusion.
-  [Submission](https://lore.kernel.org/linux-input/20261006-hid-asus-
-  autosuspend-v1-1-0c3df3121063@kilurion.com/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  input/34rqnq66-8885-op7o-649q-43p893474qs6@xreary.bet/)
-- **4.2 Record:** The author sent the patch to Kosina and Tissoires and
-  copied `linux-input` and `linux-kernel`. Kosina’s reply confirms
-  acceptance. There is no separate reviewer endorsement in the thread.
-- **4.3 Record:** The author tested one GU605CW with
-  `power/control=auto` and `usbhid.ignoreled=1`. Before the patch, every
-  tested backlight change while suspended failed. Afterward, writing
-  `asus::kbd_backlight` woke the keyboard, applied the brightness, and
-  allowed it to suspend again after `autosuspend_delay_ms`. This is a
-  before-and-after hardware test by the reporter. [Hardware
-  test](https://lore.kernel.org/linux-input/20261006-hid-asus-
-  autosuspend-v1-1-0c3df3121063@kilurion.com/)
-- **4.4 Record:** The archive identifies a single `[PATCH]`. The
-  revision and author searches found no companion patch required for the
-  fix.
-- **4.5 Record:** Stable-list searches for the patch subject and for
-  `GU605CW` with `autosuspend` returned no matches. A control search
-  returned known v7.3.6 stable-list messages. No stable-specific
-  rationale was found in those searches.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by exact patch ID. It found one
+revision, v1. The three-message thread contains the submission, an
+automated review reporting no issue, and Carstens’s acceptance. No reply
+raises an objection, requests a revision, or nominates the patch for
+stable. [Original thread](https://lore.kernel.org/all/20261005055825.20-
+1-shxzhaosr@163.com/) · [Maintainer reply](https://lore.kernel.org/all/2
+0261005083807.10967B78-hca@linux.ibm.com/) |
+| 4.2 | `b4 dig -w` lists Carstens, Vasily Gorbik, Alexander Gordeev,
+Christian Borntraeger, Sven Schnelle, `linux-s390`, and `linux-kernel`,
+along with the author. Carstens’s review is also recorded in the commit.
+|
+| 4.3 | The submission describes a source audit against Linux 7.3-rc6.
+The thread and targeted archive searches yielded no separate user
+report, affected-user count, or hardware test result. |
+| 4.4 | `b4 dig -a` and the author/subject archive search identify a
+standalone `[PATCH]`. No companion patch or later revision surfaced. |
+| 4.5 | A stable-list search returned two unrelated release messages.
+Inspection found no discussion of this fix, stable nomination, or
+technical objection in those results. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `asus_kbd_set_report()` is the only modified function.
-- **5.2 Record:** Its six direct callers are `asus_kbd_init()`,
-  `asus_kbd_get_functions()`, `asus_kbd_disable_oobe()`,
-  `mcu_request_version()`, `asus_kbd_set_fn_lock()`, and
-  `asus_kbd_set_brightness()`. The first four are reached through probe
-  and initialization. The last two run in `asus_work()` after it
-  releases the worker spinlock. The local resume callback queues
-  brightness restoration. [Worker](</home/sasha/linux-
-  cve/drivers/hid/hid-asus.c:762>) · [Resume
-  callback](</home/sasha/linux-cve/drivers/hid/hid-asus.c:1387>)
-- **5.3 Record:** The relevant callees are `kmemdup()`,
-  `hid_hw_power()`, and `hid_hw_raw_request()`. USB’s PM get
-  synchronously resumes the interface and takes a usage reference on
-  success. Its put marks the device busy and releases the reference. A
-  transport without a `.power` callback returns success from
-  `hid_hw_power()`. [HID wrapper](</home/sasha/linux-
-  cve/include/linux/hid.h:1241>) · [USB PM get](</home/sasha/linux-
-  cve/drivers/usb/core/driver.c:1866>) · [USB PM
-  put](</home/sasha/linux-cve/drivers/usb/core/driver.c:1790>)
-- **5.4 Record:** The LED brightness sysfs write reaches the ASUS WMI
-  brightness callback, which notifies the HID listener.
-  `asus_kbd_backlight_set()` queues `BRIGHTNESS_SET`. The worker calls
-  `asus_kbd_set_brightness()`, which sends the feature report. On
-  failure it logs the error, and the worker frees the action without
-  retrying. This explains why the brightness change is lost. [WMI
-  listener dispatch](</home/sasha/linux-cve/drivers/platform/x86/asus-
-  wmi.c:1925>) · [HID queueing](</home/sasha/linux-cve/drivers/hid/hid-
-  asus.c:740>)
-- **5.5 Record:** `hidraw` uses the same power hints over its open
-  lifetime. The SteelSeries HID driver brackets an individual USB
-  control write with them. The ASUS driver also has separate raw reads
-  and a multitouch initialization write. The hardware report concerns
-  the keyboard feature-write helper. [hidraw](</home/sasha/linux-
-  cve/drivers/hid/hidraw.c:302>) · [SteelSeries control
-  write](</home/sasha/linux-cve/drivers/hid/hid-steelseries.c:477>)
+| Step | Record: |
+|---|---|
+| 5.1 | `fs3270_ioctl()` is the only modified function. |
+| 5.2 | `fs3270_fops.unlocked_ioctl` points to it. The driver registers
+those operations for the `3270/tub` multiplexer and per-device
+`3270/tub%d` nodes. This is a process-context file operation.
+[Registration](/home/sasha/linux-cve/drivers/s390/char/fs3270.c:506) |
+| 5.3 | The handler takes `fs3270_mutex`. The two setters assign command
+fields, the two command getters use `put_user()`, and `TUBGETMOD` uses
+`copy_to_user()`. The unknown-command branch requires only an error
+assignment. |
+| 5.4 | On a successfully opened device, `ioctl()` checks the file
+security hook and invokes `do_vfs_ioctl()`. For a character device, its
+`FIONREAD` case calls `vfs_ioctl()`, which invokes `.unlocked_ioctl`.
+The driver’s success or `-ENOTTY` propagates to the syscall.
+[Syscall](/home/sasha/linux-cve/fs/ioctl.c:583) · [Callback
+dispatch](/home/sasha/linux-cve/fs/ioctl.c:44) |
+| 5.5 | Nearby s390 drivers confirm the convention. `sclp_ctl_ioctl()`
+returns `-ENOTTY` in its default case, while `kbd_ioctl()` returns
+`-ENOIOCTLCMD`, which `vfs_ioctl()` translates to `-ENOTTY`.
+[SCLP](/home/sasha/linux-cve/drivers/s390/char/sclp_ctl.c:99) ·
+[Keyboard](/home/sasha/linux-cve/drivers/s390/char/keyboard.c:572) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out helper still sends the unguarded
-  request, and the USB device table matches `0b05:19b6` with the
-  keyboard-backlight quirk. [Local device table](</home/sasha/linux-
-  cve/drivers/hid/hid-asus.c:1716>)
-- **6.2 Record:** `git apply --check` passed against both the working
-  tree and the index. The hunk has an eight-line offset and needs no
-  edits. A temporary patched copy of `hid-asus.o` compiled against the
-  checkout’s prepared headers, including a build with the ASUS WMI
-  listener path enabled.
-- **6.3 Record:** The local helper, its callers, the USB transport, and
-  the path-limited history search show no equivalent fix protecting this
-  write.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**. The local handler
+initializes `rc` to zero at line 333 and reaches the end of the switch
+at line 358 without a default case. [Affected code](/home/sasha/linux-
+cve/drivers/s390/char/fs3270.c:333) |
+| 6.2 | `git apply --check --index` passed against the local index and
+working tree. No context adjustment is needed. |
+| 6.3 | Local file history and direct inspection found no equivalent
+correction. The before-patch test independently confirmed the false
+success. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  change is confined to the ASUS HID device driver. The failure is
-  directly visible to users of the affected keyboard.
-- **7.2 Record:** HID is actively maintained in this checkout. Its
-  latest 20 path-limited commits include fixes for ASUS, Wacom,
-  Logitech, and other drivers. The ASUS teardown fix is among them.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in reach. This is the s390 fullscreen character
+driver for IBM 3270 terminals. `CONFIG_TN3270_FS` depends on
+`CONFIG_TN3270` and controls compilation of `fs3270.o`.
+[Kconfig](/home/sasha/linux-cve/drivers/s390/char/Kconfig:12) ·
+[Makefile](/home/sasha/linux-cve/drivers/s390/char/Makefile:28) |
+| 7.2 | The latest 20 local `drivers/s390/char` commits show active
+maintenance, including vmcp and console changes. The fs3270 ioctl fall-
+through itself dates to at least the initial Git import. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. The
-  demonstrated path requires the ASUS USB HID keyboard, its registered
-  backlight listener, and runtime suspension. The saved local `.config`
-  disables `HID_ASUS` and `ASUS_WMI`. The v7.3.6 source supports the
-  affected configuration.
-- **8.2 Record:** The trigger is an ordinary brightness change after
-  autosuspend. It was repeatable in the author’s setup. The LED sysfs
-  attribute defaults to mode `0644`, so direct writes require owner or
-  delegated access. The local WMI driver also handles physical keyboard-
-  brightness notifications. [LED attribute](</home/sasha/linux-
-  cve/drivers/leds/led-class.c:47>) · [Keyboard
-  notifications](</home/sasha/linux-cve/drivers/platform/x86/asus-
-  wmi.c:4716>)
-- **8.3 Record:** **MEDIUM severity.** A supported hardware control
-  repeatedly fails under the tested power policy. The documented outcome
-  is lost brightness updates and a logged transfer error.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The fix restores the failed operation while retaining
-  autosuspend. Its scope includes other ASUS keyboard writes, but the PM
-  calls run in sleepable contexts, the reference is balanced, and the
-  change is confined to one helper.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected callers are processes using the fullscreen 3270 device
+on s390 with the driver enabled. |
+| 8.2 | The failure is deterministic whenever an unsupported command
+reaches the handler with valid private data. An unprivileged process
+with a permitted open descriptor can reach it, subject to the ioctl
+security hook. Deployment permissions and trigger frequency are
+unverified. |
+| 8.3 | **MEDIUM functional severity.** In the s390x handler test,
+`FIONREAD` returned `0` and left the output integer at its sentinel
+value of `123`. The patched handler returned `-ENOTTY`. This
+demonstrates a misleading syscall result without relying on a crash or
+security claim. |
+| 8.4 | The benefit is reliable error detection for affected callers.
+Regression risk is very low. Tests of all five supported commands, the
+`-EFAULT` paths, and the missing-private-data `-ENODEV` path passed
+before and after the change. |
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the local defective
-  path, an exact device match, a before-and-after hardware test, a clean
-  application, and a successful object build. The limiting evidence is
-  one tested model and a shared helper. Runtime behavior on the exact
-  v7.3.6 build was not independently tested here.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly admit real user-visible hardware problems. [Stable
-  kernel rules](</home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9>)
+| Step | Record: |
+|---|---|
+| 9.1 | **For inclusion:** a demonstrated user-visible error, maintainer
+review, identical local preimage, clean application, and passing
+before/after tests. **Against inclusion:** narrow hardware scope and a
+change to a longstanding observable return value. **Unresolved:** field
+prevalence, whether an application relies on the false success, and
+behavior on physical 3270 hardware. |
+| 9.2 | The six requested criteria are assessed below. |
+| 9.3 | No exception category applies. This qualifies as a driver
+correctness fix under the ordinary stable rules. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.4 | The demonstrated error and clean, three-line correction justify
+inclusion in v7.3.6. |
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Balanced get/put on success
-  and error paths, plus the author’s hardware test |
-  | Fixes a real user bug | PASS | Failed writes and restored brightness
-  control on the GU605CW |
-  | Important issue | PASS | Repeatable loss of a supported hardware
-  function under autosuspend |
-  | Small and contained | PASS | One helper, one file, +10/−2 |
-  | No new feature or API | PASS | Uses the existing HID power interface
-  for an existing operation |
-  | Applies to this tree | PASS | Working-tree and index checks passed,
-  and the patched object compiled |
-
-- **9.3 Record:** This qualifies under the ordinary driver bug-fix rule.
-  It requires no device-ID, quirk-table, build, or documentation
-  exception.
-- **9.4 Record:** The tested benefit and direct applicability justify
-  taking the patch for v7.3.6.
+| Stable criterion | Result and evidence |
+|---|---|
+| Obviously correct and tested | **PASS** — documented errno, maintainer
+review, and s390x function-level tests. |
+| Fixes a real bug affecting users | **PASS** — an unsupported output
+query reports success without producing output. |
+| Important issue | **PASS** — a caller cannot trust success to mean its
+query completed. The demonstrated impact is functional and scoped to
+this device. |
+| Small and contained | **PASS** — three added lines in one switch. |
+| No new feature or API | **PASS** — existing ioctl error semantics,
+with the same five supported commands. |
+| Applies to the local tree | **PASS** — identical preimage and
+successful index/worktree apply check. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `HEAD` from Git and the Makefile. A path-scoped, non-
-merge subject search located `7c2f5e907f23` on `origin/master`. `git
-show` verified the subject, body, author, committer, and trailers. |
-| 2 | Read the complete patch and `--numstat` output. Inspected the HID
-wrapper, USB request dispatch, synchronous control transfer, and USB PM
-get/put implementations. |
-| 3 | Used line-limited blame, original diffs, release-ancestry tests,
-and path-limited file, author, and subject history. These distinguished
-the original missing reference from later rewrites and confirmed the
-device-ID commit in `HEAD`. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-both retrieved messages. Direct web access failed and direct archive
-HTTP requests returned 403. A standalone b4-library query also failed to
-initialize. The configured lore client completed the subject, hardware,
-and stable-list searches, including the positive control. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
-inspection to trace all six callers, the LED/WMI/worker path, USB PM
-behavior, resume callback, and sibling-driver precedents. |
-| 6 | Compared the local file with the candidate’s parent, searched for
-equivalent fixes, checked both normal and expanded patch context, and
-compiled the patched object in `/tmp`. Symbol inspection confirmed the
-WMI-enabled object retained the worker and report helper. |
-| 7 | Checked `MAINTAINERS`, HID Kconfig, the ASUS device table, and the
-latest 20 local HID commits. |
-| 8 | Cross-checked the author’s trigger and errno against the local USB
-suspend code, errno definition, LED attribute permissions, WMI
-notifications, worker error handling, and saved configuration. |
-| 9 | Read the checkout’s stable rules and weighed the verified
-functional failure against the shared-helper scope. **Unverified:**
-hardware execution of the patched v7.3.6 build and impact beyond the
-reported model. No matching keyboard was enumerated on the review host.
-|
+- **Phase 1.** Located the subject in path-limited upstream history.
+  `git show` verified the hash, author, committer, body, and all
+  trailers. The initial local `master` search had no match. The upstream
+  search and ancestry check succeeded.
+- **Phase 2.** `git show --numstat` and the full-context diff verified
+  the single hunk, line count, command cases, and shared unlock. Read
+  the local ioctl documentation for the expected errno.
+- **Phase 3.** Ran line-limited blame, inspected the initial-import
+  function and version, checked ancestry, and searched path-limited
+  file, function, and author histories. Compared the local and upstream-
+  parent blob IDs and checked the s390 maintainer entry.
+- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` individually
+  after the combined options were rejected. Read all three messages from
+  the matched mbox. Direct web access to lore failed, but the archive
+  queries through `liblore` succeeded. Inspected the two stable-list
+  hits for relevance.
+- **Phase 5.** No semcode tool was available. Source searches and direct
+  reads verified device registration, open, the file-operations
+  callback, VFS dispatch, all five UAPI commands, and sibling handlers.
+- **Phase 6.** Verified the version with `git describe` and the
+  Makefile, checked the exact file against `HEAD`, searched local
+  history for an equivalent fix, and ran the patch application check.
+  The driver file remained unmodified.
+- **Phase 7.** Read the driver Kconfig and Makefile and inspected the 20
+  most recent path-limited subsystem commits.
+- **Phase 8.** Cross-compiled the exact before/after function bodies and
+  ran both under `qemu-s390x`, using the s390 UAPI command definitions
+  and test substitutes for locking and user copies. Both runs passed.
+  This was a handler test; physical-device and full-kernel runtime
+  results are **unverified**.
+- **Phase 9.** Compared the reproduced behavior, diff, review, and local
+  applicability with `Documentation/process/stable-kernel-rules.rst`.
+  The decision relies on the verified return-value defect.
 
 **YES**
 
- drivers/hid/hid-asus.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/s390/char/fs3270.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 844f6e4b839a6..2610bc5222540 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -576,16 +576,24 @@ static int asus_raw_event(struct hid_device *hdev,
- 
- static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
- {
-+	int ret;
- 	u8 *dmabuf __free(kfree) = kmemdup(buf, buf_size, GFP_KERNEL);
- 	if (!dmabuf)
- 		return -ENOMEM;
- 
-+	/* The device may be runtime suspended, e.g. for a deferred backlight change */
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
-+		return ret;
-+
- 	/*
- 	 * The report ID should be set from the incoming buffer due to LED and key
- 	 * interfaces having different pages
- 	 */
--	return hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
--				  HID_REQ_SET_REPORT);
-+	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
-+				 HID_REQ_SET_REPORT);
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+	return ret;
- }
- 
- static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+diff --git a/drivers/s390/char/fs3270.c b/drivers/s390/char/fs3270.c
+index f8e2cc17ac53b..25f0a85d92fa7 100644
+--- a/drivers/s390/char/fs3270.c
++++ b/drivers/s390/char/fs3270.c
+@@ -355,6 +355,9 @@ static long fs3270_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 		if (copy_to_user(argp, &iocb, sizeof(struct raw3270_iocb)))
+ 			rc = -EFAULT;
+ 		break;
++	default:
++		rc = -ENOTTY;
++		break;
+ 	}
+ 	mutex_unlock(&fs3270_mutex);
+ 	return rc;
 -- 
 2.53.0
 
