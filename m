@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874898;
-	b=q/WxYrPfeQtxdF8XkVs0nHknatxBRJeePGqsqCUz8X25gvcGKxGQH+uMMArKkVEvTHsG
-	 JUB/9QM+tAiiFLeEdE4KdOEfElSiBmkAhqA1/nyH9HFeYwEjC5oqIIHiVfcMSvHxiED5x
-	 aEt5DfEiCgyeXlJHLrdnUOyI3Xv6Y1BmimlZIIZjaKRSXpJmoxGERv1c/wlUhQLHm5dPV
-	 ACSs7MizTibBhwUElJw0Ay6bwMT1IZuuIfiJzhQxyn7kfgmlOAWwqiY2Tb2cLN20LVeU1
-	 vfohNXXba7TZvBwNUbj2yxBrSoNJXRxJa3pohZsMlqgZn1/p6LDx798XzNwFoJNM2fw==
+	t=1797874894;
+	b=cmOVDDthqrqVJeT72MSPbnlOKFp0lx0vwZvWL7Qx+kflTCjk2UWs9kwwMF8vbSi/65hC
+	 ncK+hb3qvdjPgUh7tpXYUa0YQQ2SKsJ6R4ufRZI/InmNOM3uyLk9vR2LvzdbTxUhyZSw4
+	 Zl/YnfN0I1iJLy/Xa+ThTKjFeLBKUbnqJ5VqIg5yl1KyR4BKjUP7XQsbSipTYCWA5k5LJ
+	 +AhmP3CmOdK7YNjRrPFD5y06b/xLkGBpf41dKWniRyODIQfJDsgKkV59zaIoj+42KpyL9
+	 lGs6GLHyKUBkQGTq+TVSqxqnj6FWvK4zYz0w9QDNpq3wXg+VPg9mWj5UUu3S5fyhKxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hvlUGKZJ3xopD73e66fACQcG4G/Rbp5ixi/6P9AgBO0=;
-	b=3dbfG3ash53jFniFz0K8nriA3IjG5vh1W/a/7JiFMSz8w3GGEVn6f1IeAN4+IZHadwh3
-	 HfLquB4C9vQ6mPZ/1x/Kuk0ZoukmN5ikyVLm5mFJSS+ZdSQihOUdt0N9ONIn4eQUTwPOg
-	 270tCecnMLXskOD614ZMPhiOWIhpMnVaMaOsg4XMOMvsp6Bja6ep7A5l+DP6IjrnUaOGv
-	 f8TRpHqt1LZX6RokZiVReXnIB5qKMPtPXxwOgJJhcWaORhIyHzze/p+piTYl+rM8yTSqh
-	 L8bzG+encSTWkJKn1yAzMbnLGVy43xYLCBaN/y5pNdueYNSNSLIZQa2+mYmU9bJZN7g==
+	bh=buAwnLw7QwLP/YW5QdT8VpDBkvUL1oWHi4LviVCpW8o=;
+	b=dz7OSc3V5cBDjPCfgnlm0z9dFfCgV4rYXYgxKTeNnXiFyP2kWv4VY7KP4/ptlPbJGOcx
+	 O8nAEcYVl18+snAk8vYfPS22i6Gddw46qVXRoFv9wLWaqx5KsDTqFackZGHEam6c50yRT
+	 JIgtWZreMHaYKS+T7P2zrPc6oWVkXdF+o5K6LRNvyfYBoBk1fU+dVjEsyVcLrcMDQeEjQ
+	 Hia5/wxzw/5hQ9sMM2q1CT1I/Jo8+ApMRDVhVEYS3EibHBAWhxWajMEpm29v4QYPY56v3
+	 qAC8qIaeZAbUbw3rNIOtVheLQhPzUdcI6gwV5FgAhYOT9/iRkp7mqNi14PoPFSBy4RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTZxap9C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i75xTb3o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8E960C0479;
-	Mon, 21 Dec 2026 17:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB35615D007;
+	Mon, 21 Dec 2026 17:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTZxap9C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25211F000DD;
-	Mon, 21 Dec 2026 17:41:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i75xTb3o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38FA1F000DD;
+	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874898;
-	bh=hvlUGKZJ3xopD73e66fACQcG4G/Rbp5ixi/6P9AgBO0=;
+	s=k20260515; t=1797874894;
+	bh=buAwnLw7QwLP/YW5QdT8VpDBkvUL1oWHi4LviVCpW8o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oTZxap9Cr2oIUbx2QT05LsqO2Z4UCW5x+4nK9L2eg7mtZlxV4KhymbYR6KiClzV/F
-	 grGS/k/Dio3hGx2Jf8rFC1eDYWANb4MJeyA9MuBESJD9hfGXl9183WWEd8rma8BKss
-	 vTjCKcCZw5s/PJvTqjQB+QAfFhfX+6M1Etx0nyLKxzqBefyrNNJyZD7QAshiLHmVbd
-	 YEn0oNDp5928iUGAuGXBF09lkeU+/GQvqeXMFmiqVbIrtG8jldmp/nnH/m2ecxu5ob
-	 5MSi65ybLCnXbJ+ZZUO2Ciwje+GZTtCge7DJU6QC/vLTMUJejUsKjxNq+s1npa0VGe
-	 bbG+EvuJxhj8w==
+	b=i75xTb3oBt4zrjkcewqptoGuMwaG8BRPXn91ARDn14WMatYCkIQsPgm8peRRdVMzP
+	 7xpgRDzA+sSktNFrXRmurIdunqnpfKoup2IVCgCq766POsfo1AM3VZIy2yQvxa0uyZ
+	 KNoij/5E+25bShPWNqYbbDU5gHCBPxMEBS+Z0P4WqG1VXuKF/ib0jD/ybt+htXka1Z
+	 NHBLaLUPXUUd1HQkKQZK/v0qCOIicelPrwhGwPFLReEhPMnB4/D9+uTnf4/xlOhoYW
+	 JaFircmt5cZhiYIT2kOWzTlBObBN8xNm2v3i4/0+Oy5PFkZh3nNvyQ1Iewadte0NbX
+	 m1Plh6w6Z+8EQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philipp Stanner <phasta@kernel.org>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+Cc: Jonathan Seth Mainguy <jon@soh.re>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	andrey.grodzovsky@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/sched: Lock drm_sched_entity_is_idle()
-Date: Mon, 21 Dec 2026 12:04:00 -0500
-Message-ID: <20261221171316.1184659-925-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: set Roland Capture rate during stream preparation
+Date: Mon, 21 Dec 2026 12:03:58 -0500
+Message-ID: <20261221171316.1184659-923-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,331 +71,512 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Jonathan Seth Mainguy <jon@soh.re>
 
-[ Upstream commit 0e118b936dc5904cf0d9859882a40c96057b083d ]
+[ Upstream commit bdeed0642157667bd14912241c83ffd50f9fec22 ]
 
-drm_sched_entity_is_idle() contains a badly documented memory barrier
-and an invalid lockless access to entity->stopped. Moreover, it also
-accesses entity->list which is at all other places protected by
-entity->lock.
+Roland OCTA-CAPTURE and QUAD-CAPTURE select their hardware clock with
+a vendor control request. Streaming fails when the hardware clock differs
+from the rate selected for the USB endpoint.
 
-This function is in no way performance critical, so it is safer, more
-readable and more maintainable to take the spinlock.
+During stream preparation, read the hardware rate and send the rate
+request only when it differs from the selected endpoint rate. The control
+transfer can complete before the device reports the new clock rate, so
+poll readback every 25 ms and continue as soon as it matches. Forty
+attempts avoid hammering the control endpoint while bounding an
+unresponsive transition to one second.
 
-Add locking to drm_sched_entity_is_idle().
+Run the transaction from the existing format-setup quirk, after ALSA has
+selected the endpoint rate and before data URBs are submitted. Hold the
+USB-audio device mutex so playback and capture preparation cannot issue
+overlapping clock changes.
 
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org
+Apply the quirk to:
+
+  0582:0120  Roland OCTA-CAPTURE
+  0582:012f  Roland QUAD-CAPTURE
+
+Tested on physical OCTA-CAPTURE and QUAD-CAPTURE units. Rate changes
+followed by full-duplex streaming succeeded at 44.1, 48, 96 and 192 kHz
+on both. External digital clocking on the OCTA-CAPTURE was tested at all
+supported rates: 44.1, 48 and 96 kHz. The OCTA-CAPTURE disables its
+digital input and output at 192 kHz, so external clocking is unavailable
+at that rate.
+
+Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260829005001.534571-5-jon@soh.re
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The idle check in this tree still samples the entity without
-`entity->lock`. That race sits on the GPU-scheduler teardown path, and
-the fix is small enough to take.
+This commit should be backported to the checked-out 7.3.y tree. It is a
+self-contained hardware-clock quirk for two Roland USB interfaces that
+are already supported here, and streaming fails on those devices when
+the hardware clock does not match the endpoint rate.
 
-This tree is v7.3.6 (`VERSION`/`PATCHLEVEL`/`SUBLEVEL` in the Makefile,
-tag `v7.3.6`). The buggy `drm_sched_entity_is_idle()` is present and the
-lock fix is not.
+The local tree is Linux 7.3.6 (`stable/linux-7.3.y`,
+`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6). The commit is
+`bdeed06421576` on mainline and is not in this tree. `git apply --check`
+succeeds with a 32-line offset.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-**Record:** [drm/sched] [Lock] [take `entity->lock` inside
-`drm_sched_entity_is_idle()`]
+**Step 1.1:** Record: [ALSA: usb-audio] [set] [program the Roland OCTA-
+CAPTURE / QUAD-CAPTURE hardware clock during stream preparation so it
+matches the USB endpoint rate].
 
-Tags present:
-- Reviewed-by: Tvrtko Ursulin \<tvrtko.ursulin@igalia.com\>
-- Signed-off-by: Philipp Stanner \<phasta@kernel.org\>
-- Link:
-  https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org
+**Step 1.2:** Record: Tags present:
+- `Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>` (author)
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer,
+  applied the series)
+- `Link: https://patch.msgid.link/20260829005001.534571-5-jon@soh.re`
+  (patch 4/4 of the series; message id ends in `-5` because of the cover
+  letter)
+- No `Fixes:`, no `Reported-by:` on this commit, no `Cc: stable`, no
+  `Tested-by:` from a third party. The cover letter and patch 1 carry
+  `Reported-by: Niklas Aldervall` for the related white-noise bug, which
+  this commit does not fix.
+- Absence of `Fixes:` and `Cc: stable` is expected for this review and
+  is not a negative signal.
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
-absence is expected for a candidate and is not treated as a negative
-signal.
+**Step 1.3:** Record: [The devices pick their hardware clock with a
+vendor control request. Streaming fails when that clock differs from the
+rate ALSA selected for the endpoint.] [Failure mode: the stream does not
+run, not an oops.] [No version range named. Tested on physical OCTA-
+CAPTURE (`0582:0120`) and QUAD-CAPTURE (`0582:012f`) at 44.1, 48, 96 and
+192 kHz, plus external digital clock on the OCTA-CAPTURE at 44.1, 48 and
+96 kHz.] [Root cause: nothing in the existing driver issues that vendor
+request, so a mismatched device clock is left in place. The control
+write can complete before the device reports the new rate, so the fix
+polls readback.]
 
-The body says the helper has a badly documented `rmb()`, an invalid
-lockless read of `entity->stopped`, and a read of `entity->list` that
-every other site takes `entity->lock` for. It argues the helper is not
-performance-critical, so the spinlock is safer. No stack trace,
-reproducer, or version range is given.
+**Step 1.4:** Record: [Not a disguised cleanup. The subject and body
+describe a device-specific clock quirk. It is patch 4/4 of “support
+Roland Capture sample rates”; the other three patches add alternate
+settings and MIDI cables. This patch itself only synchronizes the
+clock.]
 
-**Record:** Hidden bug fix: yes. The wording is “safer / more readable,”
-but the mechanism is a data race on fields that are otherwise lock-
-protected. The July draft of the same diff also said the lock would
-enable later cleanup; the applied August patch drops that and stands by
-itself.
+## Phase 2: Diff analysis
 
-## Phase 2: Diff
+**Step 2.1:** Record: [`sound/usb/quirks.c`, +74/−0.] Functions added:
+`roland_capture_read_rate()`, `roland_capture_set_rate()`. Function
+modified: `snd_usb_set_format_quirk()` (two new `USB_ID` cases). Single-
+file, device-specific quirk. Mainline stat is the same 74 insertions.
 
-**Record:** One file, `drivers/gpu/drm/scheduler/sched_entity.c`. One
-function, `drm_sched_entity_is_idle()`. About +7/−3. Single-function
-change.
+**Step 2.2:** Record:
+- New read: vendor IN request 3, value `0x0001`, 4 bytes. First three
+  bytes are a 24-bit little-endian rate via `combine_triple()`; the
+  fourth byte is a transition status and is ignored.
+- New set: under `chip->mutex`, read the current rate and return if it
+  already equals `subs->data_endpoint->cur_rate`. Otherwise vendor OUT
+  request 3, value `0x0008`, payload `0x40` plus the 24-bit rate. On a
+  short or failed write, warn and return. Otherwise poll up to 40 times,
+  25 ms apart (about one second), and warn if the readback never
+  matches.
+- `snd_usb_set_format_quirk()` calls this only for `0582:0120` and
+  `0582:012f`.
+- Path: PCM prepare, after `snd_usb_endpoint_prepare()` returns > 0 (the
+  endpoint configuration changed), which is before data URBs are
+  started.
 
-Before: `rmb()`, then return true if `list_empty(&entity->list)` or
-`spsc_queue_count() == 0` or `entity->stopped`. After: the same
-predicate under `spin_lock(&entity->lock)`, with the result stored so
-the lock is dropped on every return.
+**Step 2.3:** Record: [Hardware workaround / logic correctness.] The
+driver never programmed these devices’ vendor clock. The quirk writes it
+only when it differs from the endpoint rate and waits until the device
+reports the new rate, because the control transfer completes before the
+clock has switched. Playback and capture prepare share `chip->mutex`, so
+the two directions cannot issue overlapping clock changes.
 
-**Record:** Category is a synchronization / data-race fix.
-`entity->stopped` is a plain `bool` written under `entity->lock` in
-`drm_sched_entity_kill()` and read here with no `READ_ONCE`.
-`entity->list` is inserted and deleted only from
-`drm_sched_rq_add_entity()` / `drm_sched_rq_remove_entity()`, both of
-which `lockdep_assert_held(&entity->lock)` and also hold `rq->lock`.
-`list_empty()` only compares `next` to the head, so it does not crash by
-itself, but the lone `rmb()` is not paired with the writer’s
-`spin_unlock()`. Because the three checks are OR-ed, a transient
-`list_empty()` makes the helper return idle even when
-`spsc_queue_push()` has already bumped the job count and has not yet
-linked the entity. That window is inside `drm_sched_entity_push_job()`,
-which in this tree holds `entity->lock` across the push and the run-
-queue add.
-
-The fix is obviously correct for that snapshot: the lock is the one the
-writers already take, and it is released before return.
-`spsc_queue_count()` stays an atomic read. No new API, no unrelated
-edits. Regression risk is a deadlock if a caller already held
-`entity->lock`, or if the wait-queue lock were held across this
-spinlock. Neither is true here (Phase 5).
+**Step 2.4:** Record: [The protocol matches the comment and was tested
+on both units, including the already-supported 44.1 kHz rate. Scope is
+two USB IDs and one existing quirk hook. Failure to program the clock
+warns and continues; prepare is not failed.] Regression risk is low and
+limited to these two devices. The mutex is `struct mutex`
+(`sound/usb/usbaudio.h`), so `msleep()` under it is legal.
+`snd_usb_endpoint_prepare()` takes `chip->mutex` with a function-scoped
+`guard()` and drops it before return; the quirk runs after that return,
+so it does not nest the same mutex. `snd_usb_pcm_prepare()` holds the
+shutdown/autoresume ref (`CLASS(snd_usb_lock)`), not `chip->mutex`, and
+takes that ref first. A failed read still attempts the write; on
+hardware where the request works, a matching rate returns immediately
+and does not write. Worst case when the clock will not move (external
+clock the device will not leave) is a warning plus about one second of
+delay, then streaming proceeds as it does today.
 
 ## Phase 3: Git history
 
-**Record:** `git blame` attributes the helper and the `rmb()` to
-Christian König, 2018-08-06 (`620e762f9a984f`) and the “cleanup entity
-coding style” commit `7b10574eac0b44` (2018-08-27). The `stopped` / job-
-count terms were added by Andrey Grodzovsky in `c61cdbdbffc169`
-(2021-05-19), “drm/scheduler: Fix hang when sched_entity released,” so a
-scheduler that had already stopped would not leave
-`drm_sched_entity_flush()` waiting forever. Both commits are ancestors
-of HEAD. There is no Fixes: tag on this patch. `git log
---grep='entity_is_idle' -- drivers/gpu/drm/scheduler/` shows only that
-2021 hang fix; the lock change is not in this history.
+**Step 3.1:** Record: [No single “buggy line”. The devices were added by
+`b7f33917bcd99` (2013-06-16, “ALSA: usb-audio: add quirks for Roland
+QUAD/OCTO-CAPTURE”) with the comment “only 44.1 kHz works at the moment”
+and a fixed 44100 `S32_LE` format. `snd_usb_set_format_quirk()` has
+existed since `e5779998bf8b70` (2010).] That quirk table is unchanged in
+this tree: both IDs are still 44100-only.
 
-Recent history of the same file in this tree includes the fair-policy
-run-queue work and Philipp Stanner’s `d25e3a610bae0` (“drm/sched: Fix
-race in drm_sched_entity_select_rq()”), which is the same class of bug
-(entity fields read without `entity->lock`, called a data race and
-potential UB) and was marked Cc: stable. In this tree,
-`drm_sched_entity_push_job()` and `drm_sched_entity_pop_job()` already
-take `entity->lock` around the queue and run-queue updates, so the new
-lock in the idle helper pairs with those writers. The patch does not
-depend on another commit in its series. The August mail is a standalone
-`[PATCH]`, not `[PATCH n/m]`.
+**Step 3.2:** Record: [No `Fixes:` tag. The missing vendor clock program
+dates from the 2013 quirk, which is in this tree. Not applicable as a
+SHA lookup.]
 
-Philipp Stanner is a drm/sched maintainer in this tree (the `select_rq`
-race, the `drm_sched_fini()` lifetime cleanup, making
-`drm_sched_entity_kill()` public).
+**Step 3.3:** Record: [This is patch 4/4. The other mainline commits,
+none of which are ancestors of `HEAD`, are:
+- `a13515c7f1d52` OCTA-CAPTURE multirate altsettings, and `S32_LE` →
+  `S24_3LE` (the white-noise bug)
+- `a334881bcb592` OCTA-CAPTURE control MIDI cables
+- `b4801a387ca39` QUAD-CAPTURE multirate altsettings
+
+Recent `sound/usb/quirks.c` history in this tree is other device quirks
+(Behringer, Presonus, Logitech, and so on). None of them touch these
+Roland IDs. This commit does not reference symbols those three commits
+add.]
+
+**Step 3.4:** Record: [Jonathan Seth Mainguy’s only `sound/usb` commits
+on `origin/master` are this four-patch series. Takashi Iwai, the ALSA
+maintainer, committed it (`CommitDate: 2026-08-31`) and replied on the
+list “Applied to for-next branch.”]
+
+**Step 3.5:** Record: [No missing dependency. It uses `combine_triple()`
+(`sound/usb/usbaudio.h`), `snd_usb_ctl_msg()`,
+`subs->data_endpoint->cur_rate` (set in `snd_usb_endpoint_open()` from
+`params_rate()`), `chip->mutex`, `guard(mutex)`, and `usb_audio_warn()`.
+`linux/cleanup.h` is already included; the patch adds `linux/delay.h`.
+`msleep()` is already used later in this file. Standalone.]
 
 ## Phase 4: Mailing list
 
-**Record:** `b4 dig` matched
-https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org (13
-Aug 2026). An earlier form was `[PATCH 4/5] drm/sched: Lock
-drm_sched_entity_is_idle()` in
-https://patch.msgid.link/20260701085920.3253248-6-phasta@kernel.org,
-part of “Introduce the miracle of locking to entity” (1 Jul 2026). The
-cover letter’s goal was to replace barriers, RCU, and `entity_idle` with
-the entity spinlock. Tvrtko Ursulin replied to 4/5 on 1 Jul 2026: “I
-think this is fine and indeed not performance critical,” and gave
-Reviewed-by. The rest of that series (protect `last_scheduled`, lock the
-spsc queue in `pop_job`, break a lock cycle, delete `entity_idle`) was
-not what got applied. On 13 Aug the idle-helper change was resent alone.
-Tvrtko noted he had already given R-b. Stanner replied on 18 Aug 2026:
-“Applied to misc-next with your r-b.” No NAK, no stable nomination, no
-bugzilla or syzbot link.
+**Step 4.1:** Record: [b4 dig matched `bdeed06421576` to
+https://patch.msgid.link/20260829005001.534571-5-jon@soh.re. One
+revision only (v1, 2026-08-28). Cover letter: “[PATCH 0/4] ALSA: usb-
+audio: support Roland Capture sample rates”. Takashi Iwai’s only reply
+was “Applied to for-next branch. Thanks.” No NAK, no requested changes,
+no `Cc: stable` suggestion. Direct lore fetches returned an anti-bot
+page; the thread was read from the b4 mbox.]
 
-Recipients on the applied submission: Matthew Brost, Danilo Krummrich,
-Christian König, Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann,
-David Airlie, Simona Vetter, dri-devel, linux-kernel.
+**Step 4.2:** Record: [Recipients from `b4 dig -w`: `linux-
+sound@vger.kernel.org`, `linux-kernel@vger.kernel.org`, Jaroslav Kysela
+(`perex@perex.cz`), Takashi Iwai (`tiwai@suse.com`), and the white-noise
+reporter `niklas@aldervall.se`. The subsystem maintainer applied it.]
 
-The patch’s `base-commit` `c9a2c8ddcd65` is in the object store (13 Aug
-2026) but `git merge-base --is-ancestor` says it is not an ancestor of
-this HEAD. The idle helper at that commit is byte-for-byte the helper in
-v7.3.6.
+**Step 4.3:** Record: [This commit has no `Reported-by`. The series
+closes the Aldervall white-noise report, which patch 1 fixes by
+switching OCTA-CAPTURE to `S24_3LE`. That report is not the bug this
+commit fixes. Severity of this commit’s bug, from the author’s hardware
+tests: full-duplex streaming fails until the vendor clock matches the
+endpoint rate.]
 
-## Phase 5: Call paths
+**Step 4.4:** Record: [The other three patches are not required to build
+or run this one. They are required to advertise 48/96/192 kHz. On this
+tree those rates stay unavailable, and `cur_rate` for these IDs stays
+44100. This quirk then forces the hardware clock to 44100 when it is
+something else, which is the failure the commit describes for the only
+rate this tree exposes.]
 
-**Record:** Only `drm_sched_entity_is_idle()` is modified. It is static.
-The only callers are the `wait_event_timeout` and `wait_event_killable`
-conditions in `drm_sched_entity_flush()` (`sched_entity.c`).
+**Step 4.5:** Record: [The saved thread has no stable discussion. A
+separate stable-list search could not be fetched because lore returned
+an anti-bot page. Nothing in the thread says the patch was rejected for
+stable.]
 
-Those waits are reached from:
-- `drm_sched_entity_destroy()` → flush, then `drm_sched_entity_fini()` →
-  `drm_sched_entity_kill()`
-- amdgpu file `flush` (`amdgpu_ctx_mgr_entity_flush`,
-  `amdgpu_vm_wait_idle`)
-- msm `msm_submitqueue_close()`
-- direct `drm_sched_entity_destroy()` in amdgpu, msm, panfrost, panthor,
-  etnaviv, lima, v3d, imagination, and the amdxdna / ethosu / rocket
-  accel drivers
+## Phase 5: Code semantic analysis
 
-`prepare_to_wait_event()` drops the wait-queue lock before the condition
-runs, and the new spinlock is dropped before `schedule()`.
-`drm_sched_run_job_work()` calls `wake_up(&sched->job_scheduled)` only
-after `drm_sched_entity_pop_job()` has released `entity->lock`. Writers
-take `entity->lock` and then `rq->lock`; the idle helper takes only
-`entity->lock`. Every existing `entity->lock` user in the scheduler uses
-`spin_lock`, not the irqsave variant, and flush is process context
-(`wait_event` may sleep). The path is reachable from ordinary fd close
-and context teardown.
+**Step 5.1:** Record: [`roland_capture_read_rate` (new),
+`roland_capture_set_rate` (new), `snd_usb_set_format_quirk` (modified).]
 
-`spsc_queue_count()` is also used locklessly from
-`drm_sched_entity_is_ready()` and `drm_sched_entity_select_rq()`. This
-patch does not change those.
+**Step 5.2:** Record: [`snd_usb_set_format_quirk()` has one caller:
+`snd_usb_pcm_prepare()` in `sound/usb/pcm.c`, and only when
+`snd_usb_endpoint_prepare()` returns > 0. That is the PCM prepare
+callback (process context, after `hw_params`), not an interrupt handler.
+`need_prepare` is set when the endpoint is first opened
+(`snd_usb_endpoint_open`) and cleared at the end of a successful
+prepare. The quirk therefore runs when the endpoint is (re)configured,
+which is when `cur_rate` is already stored.]
+
+**Step 5.3:** Record: [Callees: `snd_usb_ctl_msg()` →
+`usb_control_msg()` (sleeps; copies the buffer with `GFP_KERNEL`),
+`msleep()`, `usb_audio_warn()`, `guard(mutex)(&chip->mutex)`.
+`snd_usb_ctl_msg_quirk()` returns immediately unless the request is
+`USB_TYPE_CLASS`. These requests are `USB_TYPE_VENDOR`, so that quirk
+does not add another delay or take `chip->mutex`.]
+
+**Step 5.4:** Record: [Userspace `SNDRV_PCM_IOCTL_PREPARE` / ALSA start
+→ `snd_usb_pcm_prepare` → endpoint prepare → format quirk → vendor
+control transfer. Reachable by any process that can open the PCM device.
+Not a privileged-only or init-only path. On this tree the selected rate
+is always 44100, so the write happens only when the device clock is not
+already 44100.]
+
+**Step 5.5:** Record: [Same hook already programs sample rate for
+Pioneer DJM, Digidesign Mbox 3, and RME Digiface. Mbox 3 does the same
+read-compare-write-readback pattern without the mutex or the poll loop.
+No second copy of the Roland request exists in this tree.]
 
 ## Phase 6: This tree
 
-**Record:** v7.3.6 still has the `rmb()` and the unlocked predicate at
-`sched_entity.c:205`. The bug dates from 2018, with the `stopped` term
-from 2021. The file has moved on since the patch’s base (per-priority
-run queues, fair policy, `entity->rq->sched` instead of `container_of`
-on an embedded rq), so a patch generated against `c51101ec70c1` needs a
-line offset. The function body the hunk replaces is identical, and
-`entity->lock` is already a `spinlock_t` initialized in
-`drm_sched_entity_init()`. No other commit in this tree fixes this
-helper.
+**Step 6.1:** Record: [The buggy devices are present. `sound/usb/quirks-
+table.h` still has `USB_DEVICE(0x0582, 0x0120)` and `USB_DEVICE(0x0582,
+0x012f)` fixed at 44100, comment “only 44.1 kHz works at the moment”.
+`snd_usb_set_format_quirk()` has no Roland case. The limitation has been
+in tree since 2013, long before 7.3 branched (`v7.3` is 2026-10-18; this
+commit is not an ancestor of `v7.3` or of `HEAD`). It went to the sound
+`for-next` branch on 2026-08-31, after 7.3-rc1, and is only on later
+mainline.]
+
+**Step 6.2:** Record: [Clean apply with offset. `git apply --check` of
+`bdeed06421576`: hunks succeed at lines 1888 and 1987, offset 32,
+because later quirk cases were added above the insertion point. The
+switch context (RME Digiface, then the closing brace) matches. No
+rework.]
+
+**Step 6.3:** Record: [`git log --grep="Roland Capture rate" --
+sound/usb` on this tree is empty. No earlier clock quirk for these IDs.]
 
 ## Phase 7: Subsystem
 
-**Record:** DRM GPU scheduler, `drivers/gpu/drm/scheduler/`. Criticality
-is IMPORTANT: not core mm/vfs, but it is the job submission and teardown
-path for amdgpu and the other drivers listed above. The subsystem is
-actively changing in this tree (fair scheduling, fini lifetime fixes).
+**Step 7.1:** Record: [ALSA USB audio, `sound/usb/`. IMPORTANT for users
+of these interfaces, PERIPHERAL for everyone else. Two specific USB
+device IDs.]
+
+**Step 7.2:** Record: [The USB-audio quirk file is actively maintained
+(many quirk commits on this branch). The Roland entries themselves have
+been stable since 2013 apart from the 2024 `QUIRK_DRIVER_INFO` macro
+conversion (`d79e13f8e8abb5`).]
 
 ## Phase 8: Impact and risk
 
-**Record:** Affected users are anyone whose driver uses the DRM
-scheduler. The trigger is `drm_sched_entity_flush()` running while
-another thread is in `drm_sched_entity_push_job()` or
-`drm_sched_entity_kill()`. That happens on process exit and on entity
-destroy, including an unprivileged close of a DRM fd. The window is
-short (the push/kill critical section), but a single true return ends
-`wait_event`. The failure mode is a false idle: flush stops waiting, and
-`drm_sched_entity_fini()` then kills whatever is still queued (`-ESRCH`
-fences) instead of letting the queue drain. Missing a concurrent
-`stopped = true` plus list removal has the same shape as the 2021 hang,
-if the scheduler will not wake `job_scheduled` again. Severity is HIGH
-for a teardown race (canceled GPU work, possible hang in
-`wait_event_killable`), not a demonstrated oops.
+**Step 8.1:** Record: [Driver-specific. Only Roland OCTA-CAPTURE and
+QUAD-CAPTURE. Other USB audio devices do not enter the new switch
+cases.]
 
-Benefit is a consistent snapshot of the idle predicate on a real
-teardown path. Risk is low: the critical section is three reads and the
-lock is not held across the sleep. Benefit outweighs risk.
+**Step 8.2:** Record: [Trigger: PCM prepare when the endpoint needs
+setup and the hardware clock readback is not the endpoint rate. On this
+tree that rate is 44100, so the write runs when the front panel, a
+previous host, or an external clock left the device at another rate.
+Opening the device at an already matching 44100 clock only does one
+vendor read. A process that can open the PCM device can trigger it. Not
+a timing race in the scheduler sense; the poll exists because the device
+updates its reported clock after the control write returns.]
+
+**Step 8.3:** Record: [Failure mode: streaming does not work when the
+clocks differ. Not a panic, deadlock, or memory-safety bug. For these
+devices that is a functional failure of the only mode the driver claims
+to support. Severity: HIGH for owners of these interfaces, LOW for
+everyone else.]
+
+**Step 8.4:** Record: [Benefit: those devices keep working when the
+hardware clock is not already 44100, which is the case the 2013 quirk
+never handled. Risk: low. About 74 lines, two IDs, no API change,
+maintainer-applied, hardware-tested, applies cleanly. The up-to-one-
+second poll holds `chip->mutex` only while a rate change is in progress.
+Benefit outweighs risk.]
+
+The 48/96/192 kHz results in the commit message need the other series
+patches, which this tree does not have. Backporting this commit does not
+enable those rates. It also does not fix the OCTA-CAPTURE white noise
+(`S32_LE` vs packed `S24_3LE`); that is `a13515c7f1d52`. Neither gap
+makes this patch incorrect on the 44100-only descriptions that are
+actually in 7.3.y.
 
 ## Phase 9: Synthesis
 
-For backporting: real lockless read of `entity->stopped` and
-`entity->list`; false idle can finish `drm_sched_entity_flush()` while a
-job is still being queued; used by amdgpu fd close and by
-`drm_sched_entity_destroy()` across several GPU drivers; the same
-maintainer’s similar entity-lock race was accepted as a stable fix; the
-patch is tiny, reviewed by Tvrtko Ursulin, and applied on its own; the
-code it changes is in v7.3.6.
+**Step 9.1:** Record:
 
-Against: no syzbot or user report; the author also described it as
-readability and as enabling later cleanup; the race window is a few
-instructions; `drm_sched_entity_kill()` still cleans up jobs if flush
-returns early, so this is not a proven panic.
+For:
+- Real, hardware-tested streaming failure when the vendor clock does not
+  match the endpoint rate.
+- Devices and the format-quirk hook are in this tree and have been since
+  2013/2010.
+- Same class of fix as the existing Pioneer, Mbox 3, and RME format
+  quirks.
+- Small, USB-ID-scoped, no new userspace API, no new driver.
+- Uses only facilities present in 7.3.6. `git apply --check` succeeds.
+- ALSA maintainer applied it. No review objections.
+- Locking matches existing USB-audio order and does not nest
+  `chip->mutex` with `snd_usb_endpoint_prepare()`.
 
-Unresolved: lore’s web UI is behind Anubis, so the thread was read via
-`b4`’s cached mbox rather than a browser fetch. No stable-list
-discussion of this subject turned up in that thread.
+Against:
+- Patch 4/4 of a feature series. Multi-rate playback is a different
+  commit and is not delivered by this backport.
+- Not a crash, CVE, or data-corruption fix. Impact is “this audio
+  interface does not stream”.
+- A failed clock read still issues a write. That is limited to these two
+  IDs and was tested, including at 44.1 kHz.
+- Holds `chip->mutex` for up to about a second if the device never
+  reports the new rate.
 
-Stable-rules checklist:
-1. Obviously correct and tested? PASS. The lock matches the writers;
-   unit tests were mentioned for the July series; Tvrtko reviewed this
-   hunk. No separate Tested-by on the August mail.
-2. Fixes a real bug that affects users? PASS. Unlocked idle state on
-   entity flush/destroy.
-3. Important? PASS. Teardown race that can cancel in-flight scheduler
-   jobs or leave flush waiting; severity HIGH, not a cosmetic cleanup.
-4. Small and contained? PASS. One static function, about ten lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Same function body; line offset only
-   because the rest of the file moved.
+Unresolved:
+- The Aldervall bug-report page was not fetched separately. The series
+  text already attributes white noise to patch 1, not to this commit.
+- lore’s stable archive was blocked by an anti-bot page. The patch
+  thread itself contains no stable nomination and no rejection.
 
-Not a device-id, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
+**Step 9.2:** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Straight vendor
+   read/compare/write/poll; both units tested; maintainer applied it;
+   the same pattern already exists for Mbox 3.
+2. Fixes a real bug that affects users? PASS. Streaming fails when the
+   hardware clock and the endpoint rate differ. Those devices are
+   supported in this tree.
+3. Important issue? PASS as a hardware quirk. Severity is a non-working
+   audio device, not a system crash.
+4. Small and contained? PASS. One file, 74 lines, two USB IDs.
+5. No new features or APIs? PASS for this commit. It does not advertise
+   new rates or add a control/sysfs interface. New rates are the other
+   patches.
+6. Can apply to the local tree? PASS. `git apply --check` succeeds with
+   a context offset.
 
-`drm_sched_entity_is_idle()` is what `drm_sched_entity_flush()` polls
-before an entity is destroyed. In v7.3.6 it still does that with an
-`rmb()` and unlocked reads, while `push_job`, `pop_job`, and `kill`
-update those fields under `entity->lock`. Taking that lock makes the
-idle result match a real critical section, which is what the flush wait
-is for. The change does not add an API, does not depend on the
-unfinished July cleanup series, and does not nest with the wait-queue
-lock.
+**Step 9.3:** Record: [Hardware quirk / workaround for two devices the
+driver already binds. Not a new device ID, not a DT update, not a build
+fix.]
+
+**Step 9.4:** The clock mismatch is a real functional bug on hardware
+this tree already supports. The fix is small, tested, maintainer-acked,
+and does not need the rest of the series to be correct at the only rate
+7.3.y exposes.
 
 Verification:
-- [Phase 1] Parsed subject `drm/sched: Lock drm_sched_entity_is_idle()`
-  and tags: Reviewed-by Tvrtko Ursulin, SOB Philipp Stanner, Link msgid
-  `20260813094539.2407911-2`. No Fixes, Reported-by, syzbot, or Cc:
-  stable.
-- [Phase 2] Diff is only `drm_sched_entity_is_idle()`: drop `rmb()`,
-  take `entity->lock`, keep the same OR predicate, unlock before return.
-- [Phase 3] `git blame`: `rmb()` from `7b10574eac0b44` (2018), `stopped`
-  from `c61cdbdbffc169` (2021). Both are ancestors. `git merge-base
-  --is-ancestor` used for those; no `--all`.
-- [Phase 3] `git log --oneline --grep='entity_is_idle' --
-  drivers/gpu/drm/scheduler/` found only the 2021 hang fix. The lock
-  commit is not in this history.
-- [Phase 3] `d25e3a610bae0` in this tree is the same author’s entity-
-  lock data-race fix and carries Cc: stable.
-- [Phase 4] `b4 dig` found the 13 Aug 2026 standalone patch and the 1
-  Jul 2026 `[PATCH 4/5]` revision. Tvrtko R-b on 1 Jul; “Applied to
-  misc-next with your r-b” on 18 Aug. No NAK.
-- [Phase 4] `b4 dig -w`: DRM maintainers and dri-devel were on the
-  August mail. No stable nomination in the thread.
-- [Phase 5] Grep: only callers are the two waits in
-  `drm_sched_entity_flush()`. `prepare_to_wait_event()` unlocks the wait
-  queue before the condition. `wake_up(&sched->job_scheduled)` in
-  `sched_main.c` runs after `pop_job` drops `entity->lock`.
-- [Phase 6] `git describe HEAD` / Makefile: v7.3.6. Idle helper at line
-  205 still has the `rmb()`. Patch base `c9a2c8ddcd65` is not an
-  ancestor; its copy of this function matches HEAD.
-- [Phase 6] `git diff` of `sched_entity.c` from that base to HEAD shows
-  run-queue refactor and new `entity->lock` around push/pop, not a
-  change to `drm_sched_entity_is_idle()`.
-- [Phase 8] Failure mode: false idle in flush during push/kill, then
-  entity teardown. Not a traced oops. Unverified as a field crash: no
-  Reported-by.
-- UNVERIFIED: direct browser fetch of lore returned 403 (Anubis). Thread
-  text came from `b4 dig -m`.
+- [Phase 1] Parsed subject and body from the commit shown as
+  `bdeed06421576`. Tags: two Signed-off-by lines and the msgid Link. No
+  Fixes, Reported-by, Cc stable, or Tested-by on this commit.
+- [Phase 2] Diff is `sound/usb/quirks.c` +74. New helpers read/write
+  vendor request 3 and `snd_usb_set_format_quirk` gains `0582:0120` and
+  `0582:012f`.
+- [Phase 2] `snd_usb_endpoint_prepare()` (`sound/usb/endpoint.c`) holds
+  `chip->mutex` only until it returns. `snd_usb_pcm_prepare()` calls the
+  quirk after that return. `chip->mutex` is `struct mutex` in
+  `sound/usb/usbaudio.h`.
+- [Phase 2] `snd_usb_ctl_msg()` in `sound/usb/helper.c` uses
+  `usb_control_msg()` and does not take `chip->mutex`.
+  `snd_usb_ctl_msg_quirk()` ignores non-class requests.
+- [Phase 3] `git blame` on `quirks-table.h`: Roland entries from
+  `b7f33917bcd99` (2013), still 44100-only. Format quirk from
+  `e5779998bf8b70` (2010).
+- [Phase 3] `git merge-base --is-ancestor`: `bdeed06421576`,
+  `a13515c7f1d52`, `a334881bcb592`, and `b4801a387ca39` are not in
+  `HEAD`. Series base `548e7bcd0c54` is an ancestor.
+- [Phase 3] `git log --author=Mainguy -- sound/usb` on `origin/master`:
+  only these four commits.
+- [Phase 4] `b4 dig -c bdeed06421576` found the v1 thread. `b4 dig -a`:
+  single revision. `b4 dig -w`: linux-sound, Iwai, Kysela, Aldervall.
+  Mbox saved; Takashi’s reply is “Applied to for-next branch.”
+- [Phase 4] UNVERIFIED as a separate fetch: lore stable search and the
+  Aldervall bug URL (anti-bot page). The mbox already shows no stable
+  tag and places the white-noise report on patch 1.
+- [Phase 5] `git grep snd_usb_set_format_quirk`: definition in
+  `quirks.c`, only caller `sound/usb/pcm.c:699`. `cur_rate` assigned in
+  `snd_usb_endpoint_open()`. `need_prepare` set there and cleared at the
+  end of endpoint prepare. `combine_triple()` is in `usbaudio.h`, which
+  `quirks.c` includes.
+- [Phase 6] `git describe HEAD` / Makefile: v7.3.6. `git apply --check`
+  of `bdeed06421576` succeeds, offset 32. No existing Roland rate quirk
+  in this tree’s `quirks.c` log.
+- [Phase 8] Failure mode taken from the commit text and the 44100-only
+  quirk table still present in this checkout: stream does not run when
+  the device clock is not 44100. Not a NULL dereference on the prepare
+  path (`snd_BUG_ON(!subs->data_endpoint)` runs first).
 
 **YES**
 
- drivers/gpu/drm/scheduler/sched_entity.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ sound/usb/quirks.c | 74 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index 0206bbad2ce09..80a52f0232508 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -204,14 +204,18 @@ EXPORT_SYMBOL(drm_sched_entity_modify_sched);
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 902843af119b2..0bfcc9a8b0800 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -3,6 +3,7 @@
+  */
  
- static bool drm_sched_entity_is_idle(struct drm_sched_entity *entity)
- {
--	rmb(); /* for list_empty to work without lock */
-+	bool idle = false;
-+
-+	spin_lock(&entity->lock);
- 
- 	if (list_empty(&entity->list) ||
- 	    spsc_queue_count(&entity->job_queue) == 0 ||
- 	    entity->stopped)
--		return true;
-+		idle = true;
- 
--	return false;
-+	spin_unlock(&entity->lock);
-+
-+	return idle;
+ #include <linux/cleanup.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/init.h>
+ #include <linux/slab.h>
+@@ -1887,6 +1888,75 @@ static int rme_digiface_set_format_quirk(struct snd_usb_substream *subs)
+ 	return 0;
  }
  
- /**
++#define ROLAND_CAPTURE_RATE_REQUEST		3
++#define ROLAND_CAPTURE_RATE_READ_VALUE		0x0001
++#define ROLAND_CAPTURE_RATE_WRITE_VALUE		0x0008
++#define ROLAND_CAPTURE_RATE_WRITE_PREFIX	0x40
++#define ROLAND_CAPTURE_RATE_RETRIES		40
++#define ROLAND_CAPTURE_RATE_POLL_MS		25
++
++/*
++ * OCTA-CAPTURE and QUAD-CAPTURE use the same vendor request for their
++ * hardware clock.  A read returns the 24-bit little-endian rate followed by
++ * a transition-status byte.  A write carries 0x40 followed by the rate.
++ */
++static int roland_capture_read_rate(struct usb_device *dev, u32 *rate)
++{
++	u8 data[4];
++	int err;
++
++	err = snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
++			      ROLAND_CAPTURE_RATE_REQUEST,
++			      USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      ROLAND_CAPTURE_RATE_READ_VALUE, 0,
++			      data, sizeof(data));
++	if (err != sizeof(data))
++		return err < 0 ? err : -EIO;
++
++	*rate = combine_triple(data);
++	return 0;
++}
++
++static void roland_capture_set_rate(struct snd_usb_substream *subs)
++{
++	struct snd_usb_audio *chip = subs->stream->chip;
++	struct usb_device *dev = chip->dev;
++	u32 rate = subs->data_endpoint->cur_rate;
++	u32 current_rate;
++	u8 data[4];
++	int err;
++	int i;
++
++	/* Serialize playback and capture endpoint starts during a clock change. */
++	guard(mutex)(&chip->mutex);
++	err = roland_capture_read_rate(dev, &current_rate);
++	if (!err && current_rate == rate)
++		return;
++
++	data[0] = ROLAND_CAPTURE_RATE_WRITE_PREFIX;
++	data[1] = rate;
++	data[2] = rate >> 8;
++	data[3] = rate >> 16;
++	err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
++			      ROLAND_CAPTURE_RATE_REQUEST,
++			      USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      ROLAND_CAPTURE_RATE_WRITE_VALUE, 0,
++			      data, sizeof(data));
++	if (err != sizeof(data)) {
++		usb_audio_warn(chip, "cannot set Roland sample rate to %u Hz: %d\n",
++			       rate, err < 0 ? err : -EIO);
++		return;
++	}
++
++	for (i = 0; i < ROLAND_CAPTURE_RATE_RETRIES; i++) {
++		err = roland_capture_read_rate(dev, &current_rate);
++		if (!err && current_rate == rate)
++			return;
++		msleep(ROLAND_CAPTURE_RATE_POLL_MS);
++	}
++	usb_audio_warn(chip, "Roland sample rate did not reach %u Hz\n", rate);
++}
++
+ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 			      const struct audioformat *fmt)
+ {
+@@ -1917,6 +1987,10 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 	case USB_ID(0x2a39, 0x3fa0): /* RME Digiface USB (alternate) */
+ 		rme_digiface_set_format_quirk(subs);
+ 		break;
++	case USB_ID(0x0582, 0x0120): /* Roland OCTA-CAPTURE */
++	case USB_ID(0x0582, 0x012f): /* Roland QUAD-CAPTURE */
++		roland_capture_set_rate(subs);
++		break;
+ 	}
+ }
+ 
 -- 
 2.53.0
 
