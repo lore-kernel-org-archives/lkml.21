@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848316;
-	b=xT3j1qLeLeePVmEEi4neIJNh5Uq6Ri6mzn9zAOVw5OjsWfMUo6U6v/QFuIA8e1FLUyp8
-	 6BfsSA8BOSTVfxbvFOajRm1Iv2wQZ9DHZlgx9GVuhgIpwNFt6PIwAGbpzaSP1K0OKgOJp
-	 3AIbtlsUI/eiBBjLru9SffsXRpKDd+1H7020gKFQOQUw1s67MzGfg0Ci3t6Hg4KeOt9+U
-	 1jOSfwylDLkskINWB4AEz9BX3hLiMGYXzzKkczdNa9Of/F3rpa1FEmVeSbAdUBf63kARv
-	 6ARTLgsx3TSOeNOG5qhx2AzgM4fdG179hYtCIqRuzkxEGOUpP+qy9f2QO7Lan2iSEmw==
+	t=1797848449;
+	b=pmnvzJePyQm7VThGapdo+sYqM/awHUddTFLA1cerCZM0yxYcwHPD2Z/S4jHKaGeraE1Z
+	 KXuvpLaCbzyJI0ba/m2DRIXPoPE3EgRkVJUaD31sYGMSzkiLlCmakwfXP3M7euXQtgRz2
+	 6Q6bYRiojboh7pik3+uzGQVq3Ztk1phyAhJirnOquPjVK2aA9eKDHD+VzH3NDE3pY/Obl
+	 hpNut725srJvpT4+v7o1fmfuaX6u+rIq7RHcHfD5xgAtLrqr3kQ2pPYoCDvOFlZBQYxLf
+	 KXP6uEytD3Or14NHvxw99odC/PkyszXQI04nDYsOpqar0HXdTZBgrty0MYYdvE8AxVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848316;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=4T2VEZro4KuzH7UhVhNRwtY7tjiTx0oH5QaLEq8zZEc=;
-	b=rkwI2CHy6VDFDALd0sRV6I5cUc/Sc6drLUhqkYMbYEbjEzPzxjjFNrr9niewvTd/e/O/
-	 3TgMPsUiYO85rNE0MGwT5FQm+eymAiZFltw4IlYgOI5h9Qvn2Zih+oOukRfDMMe13BEb6
-	 slpZX5Ge3ahFfblnfFM/QeOeoR0l698TRHQFTsi3hQFVKHAAbr8LokH5sI6fVj7lvhleC
-	 elzAGslvzQTqatPedWBzh0Q1osutNYfWAWKZXck3jbnWzMsVqtHa0VfBTIE6kPdhdsrxG
-	 IoWcsuxmtF6pLfXVOHX8eFrCcG/0P3RwCC6XMxkcIV/21UmA2WstB49dWmAP6Re7/ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=TR8NIdvXljGABMx7lSoCoTKQSWGezVHetZDAiOU4sDo=;
+	b=W/PbjtiwV3/SbXHB81hlFKY666H/HTpxzuBTo4v6nqUFPf2ERPwHi5U9z85hj6Z1I7H/
+	 t9ikVYoRNbj6ZQxpRxpXdsjp3JpWNtIjasyDdA9KVT2lYY2ZYC2IBmJ889JweqqBoI1E9
+	 Goq/X/RLoUd15eSvykn94S/KgarOvV8ZsXgSyOX/cHci6dF8J3kBfegRdTFl5nEYiHhLU
+	 De7E2RM44Yyx1z4UOG6gmcvmGlu4C8U/v5nqpc0dGCcamx06fQw6PhpicURfuLTd3tOXk
+	 yd8gI/X/3nACc+4dZ/sKvi2/xfTQz9fyVP92aek52xKCoVya35Gb+OfeBuyHdjXVPbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dl8zvSi9;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C178606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C178606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-4c3bb46aaf0so1364147b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:18:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2167606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2167606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dl8zvSi9
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1989982f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:20:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797848447; x=1798453247; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=TR8NIdvXljGABMx7lSoCoTKQSWGezVHetZDAiOU4sDo=;
+        b=dl8zvSi9NgUpe7BSMiNqFf9fcgshz6Zyg5VuGcVaRKyKIn+96iteXslco60FjczXSJ
+         nYun+u1oFD8i7s6ycmRSOnpkHAQn+z8KyuBHDf67D0yfJIdGYhYBXp6UuTWQBtD/hPUo
+         l+Wv8/X5AzlO/eBES8r0+69lHqmGDK6UIjirT5Ojz5+oft9WOo8mX2/QkeeAxbxHa/78
+         Jiro9VJEfCLpljP3gYCxiyUE+LBG1UyHIbR257XxdAa/ZZMv2joJtIsZCUGJlZ7LP2Xi
+         Qvh1C2XtR1pYN4rNok/9gP9qvoecGT2y6iuY1G0zXEeZP4PzjuO4wBk8ZtU11x76aHU5
+         gqtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848315; x=1798453115;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797848447; x=1798453247;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4T2VEZro4KuzH7UhVhNRwtY7tjiTx0oH5QaLEq8zZEc=;
-        b=d/XCXmST/cZc0ioT7PnURTKIVV2+chVTmnRaIxIeGCH79rLv2Zjjhx6qZc910Q5k2G
-         YpYVgMExhUaZyc6ACJ87XxtHdXXKahOsPQhUVFoIrzeOceBoNgm1NVwZw+W/FP2t35Ed
-         reoEJU5F6ydTN2MME/DATdoiWyXFHZHqUIMNPkf9Yl5bnvBPEGyXtrx6qbA6cE7XQfLn
-         1lbP3WBHJ0VnuVdq1mpCCWgXCkPOx5CCS4ak0i+9DuUzx0KbQ+I1wZfsEbbBQ63qg03g
-         g8uGSUy6LAANeRrxHgMvXxHn6I0n0QHDKM4FLFBDU8yHS5SbF/3WTeRGYxVE+ayLCHuu
-         gDog==
-X-Forwarded-Encrypted: i=1; AL+hErE6Rp8/D7ONoVbpVOGsE2HAMu12LZBi81uasug1bR6AB77gcF61VmNkUMQn8i3EMrtHBAJkwAFAZGwr2PM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjP17aEZZrhGjVWQP9owug+8XQXmmO1xq0LJVdI+L91ivicMEI
-	nJl8RwJd0fvR3zbkSblNYCbcuGIryUQXlVQGMKEjgMsPzHZmTOasFzIv2aq7ypPetMohF/SN53e
-	QZtiGqD22ElZkLEPdPAWZE6yQBh17ZkkjFVmiDmZHRrBN8bsyCXh7B+xSs+M=
+        bh=TR8NIdvXljGABMx7lSoCoTKQSWGezVHetZDAiOU4sDo=;
+        b=gTKWPej7Lqxt9T+w9vUzDmdwpKNCGd5BoSgtWVPLVqmqIK7pYmnCq1162y8y4Hth+J
+         ZUq3PTQrYseXQ9ynW78gvRB/pkYTQLxPQNNGIlXSKwcoxW59KOWnokXBWe4/1BQKqxI0
+         Cu0wtblE/QsJVI1quuFhTZEzF3mwFoAEfZVBx8tAGng9n9q9+xdJXY3zZmQS555nVqlN
+         QKXG0udbc3OcY+nnJ8k75ta/8toR+WL0LgQZV+oineX/Z6ArwMFqni3mlhg3TtCVh41M
+         /WX7f5+kSO/Wrr3MGkfkckR6/NNaJDQrahdo479Lo3ey92gIAjay39lXO469G4B2L2sa
+         W9/A==
+X-Forwarded-Encrypted: i=1; AL+hErFHLiJK7TPl1XHYrmVSPkzgengN8GzbN6er/qVExiky8ajSl1qrM24GfBVY48c7aw7LpTy07YKvUjWFMaY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhDgQpgoAiEWULx3ushFA8SamZdvlPDKJF2vgZMztEna/Lad9H
+	/i0bpdGbXwyCYqezOrKz1pV9YiQFC1oxlw7cfD4Yro1qorMS0VNj0GT3fs0OpuOqoDQ=
+X-Gm-Gg: AZFdTZeiqmTk4wUJ7ZjnVZ9OKQCdOXC3HB5H51IGLF3W0gkIB1w2NEs263PS6V/6H33
+	rrd6ymDDshnbqX5St0tizb1InCt1FUh7msU0lqoAaFuqqo1GnhD6UH/CHOJbQ7GmcrAd4cAB07q
+	5VF5EEhAP1OdIt8HDXmlLJ2/3AXYecVrSLyf/WIxuXq9Tg4wIWPIlo5Pn+wvQYFhfnKqvE7uA9F
+	dZNMe7LPcIpIrg2ssjXqK0wuPMwcLcKgArd712AhYNHr3pzw+TufT4RQHV44Hw8oCuKZKlZSBUq
+	OGuawv9WgnFvH88Epu+rBCvKyEfUSi5IlSCqTDJ6ICfg85/FrgHJ1FDUpr62OVHaT39hkDWuJe4
+	xyr5uIaUTVoHoRI2TB7NdfuajxAF0gDSHrTZqeeCpY6gCImL9+3vk8T9qFYJpcHNHpT+wfgn/W+
+	8MnsC4FLhXJi1Eh7N3uQmEiKBr7V0rAWc6yWgidJieofgJXOGoUIWGlhg98CVOldQs2HBBsS2YO
+	yM5M3cTGzUoXON1rZWEvfQUJG/hOF12AXvYURzEE1j9pRcSY3e1nkX5tfXUNBZdy8dR/z1rYqHj
+	9ZzBqMLB8UaSHR4mqBgJ69/Fa8m/xhe4fc8O/+elQwgvHX89rfKJ3qP1DwPubP5bMbnsBmHunV2
+	D
+X-Received: by 2002:a5d:6584:0:b0:4ba:18fa:1187 with SMTP id ffacd0b85a97d-4eee37bf69cmr8445360f8f.46.1797848446910;
+        Mon, 21 Dec 2026 02:20:46 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0307sm15730367f8f.43.2026.12.21.02.20.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 02:20:46 -0800 (PST)
+Message-ID: <f17b9103ae57ee38a8040a847a165629fd553d02.camel@linaro.org>
+Subject: Re: [PATCH 1/5] power: supply: max17042_battery: Treat a missing
+ platform IRQ as no IRQ
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: emcp@enser.io, Sebastian Reichel <sre@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+  Marek Szyprowski <m.szyprowski@samsung.com>, Sebastian Krzyszkowiak
+ <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, Rob
+ Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 10:21:33 +0000
+In-Reply-To: <20261221-b4-max17042-v1-1-90ae61a26cc5@enser.io>
+References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+	 <20261221-b4-max17042-v1-1-90ae61a26cc5@enser.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,155 +107,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6809:396:10b0:587:159b:ebfd with SMTP id
- 5614622812f47-587159bef6bmr1910242b6e.68.1797848315353; Mon, 21 Dec 2026
- 02:18:35 -0800 (PST)
-Date: Mon, 21 Dec 2026 02:18:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b28fcfb.649a30c8.2d8e6e.0236.GAE@google.com>
-Subject: [syzbot] [bpf?] WARNING in reg_bounds_sanity_check (3)
-From: syzbot <syzbot+2f71e62a78c78f5a4bf9@syzkaller.appspotmail.com>
-To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
-	linux-kernel@vger.kernel.org, martin.lau@linux.dev, memxor@gmail.com, 
-	song@kernel.org, syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Hi Erik,
 
-syzbot found the following issue on:
+Thanks for your patch!
 
-HEAD commit:    d36794e01533 nospec: hide the resulting array index mask f..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=123419e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
-dashboard link: https://syzkaller.appspot.com/bug?extid=2f71e62a78c78f5a4bf9
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=10f27e4b580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=136b08ed580000
+On Mon, 2026-12-21 at 07:48 +0000, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
+>=20
+> The platform driver serves gauges that a multi-function device registers
+> as a cell, such as the MAX77705's. Such a cell may have no interrupt,
+> and max17042_probe() supports that: irq 0 means "no ALRT interrupt".
+> But max17042_platform_probe() uses platform_get_irq(), which logs an
+> error and returns -ENXIO when there is no interrupt, and
+> max17042_probe() then passes that negative number to
+> devm_request_threaded_irq():
+>=20
+> =C2=A0 max17042 max77705-battery.0.auto: error -ENXIO: IRQ index 0 not fo=
+und
+> =C2=A0 max17042 max77705-battery.0.auto: Failed to get IRQ
+>=20
+> This happens on a Samsung Galaxy Tab S7+, whose MAX77705 gauge is
+> registered by simple-mfd-i2c without an interrupt. The gauge then works
+> without alerts, as it should, after two misleading errors.
+>=20
+> Use platform_get_irq_optional(). Pass a probe deferral on, and treat any
+> other error as no interrupt, as the I2C probe path does for a client
+> without one.
+>=20
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+>=20
+> Signed-off-by: Erik Peterson <emcp@enser.io>
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-d36794e0.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/641315b5f80a/vmlinux-d36794e0.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/680554903fa8/bzImage-d36794e0.xz
+Missing Fixes:
 
-The issue was bisected by AI to:
+> ---
+> =C2=A0drivers/power/supply/max17042_battery.c | 6 +++++-
+> =C2=A01 file changed, 5 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supp=
+ly/max17042_battery.c
+> index e965659cd49a..71f2e82833fb 100644
+> --- a/drivers/power/supply/max17042_battery.c
+> +++ b/drivers/power/supply/max17042_battery.c
+> @@ -1608,7 +1608,11 @@ static int max17042_platform_probe(struct platform=
+_device *pdev)
+> =C2=A0=09device_set_of_node_from_dev(dev, dev->parent);
+> =C2=A0
+> =C2=A0=09id =3D platform_get_device_id(pdev);
+> -=09irq =3D platform_get_irq(pdev, 0);
+> +=09irq =3D platform_get_irq_optional(pdev, 0);
+> +=09if (irq =3D=3D -EPROBE_DEFER)
+> +=09=09return irq;
+> +=09if (irq < 0)
+> +=09=09irq =3D 0;
 
-commit 0892ef2a7ef31e8dcf16706f3163aa25694da88c
-Author: Eduard Zingerman <eddyz87@gmail.com>
-Date:   Fri Oct 9 10:47:37 2026 +0000
+I think this should be something like the following instead:
 
-    bpf: Representation for intervals with steps
+    irq =3D platform_get_irq_optional(pdev, 0);
+    if (irq =3D=3D -ENXIO)
+        irq =3D 0;
+    else if (irq < 0)
+        return dev_err_probe ...
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=7bc964f2-9227-4209-ab66-ad7e4f0d2544
-
-AI-generated root cause summary:
-During scalar evolution (SCEV) loop widening in bpf_widen_scev_regs(), register
-r8 is widened to a range with a non-power-of-two stride (step=426+513). When a
-subsequent conditional jump tests a 32-bit equality condition on r8 (w8 !=
-0x76), the verifier does not detect that no integer congruent to 426 mod 513 in
-the 64-bit range can have a 32-bit subregister equal to 0x76, allowing the dead
-branch to be explored. On the subsequent loop iteration's ALU instruction (r8 +=
--513), 32-bit and 64-bit bounds deduction in reg_bounds_sync() narrows r64 to a
-span smaller than 2^32, causing cnum64_intersect_linear() and
-deduce_bounds_32_from_64() to empty r32 (cnum32_is_empty). The resulting empty
-bounds are caught by reg_bounds_sanity_check(), triggering a verifier_bug
-WARNING.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=2f71e62a78c78f5a4bf9
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+2f71e62a78c78f5a4bf9@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 0892ef2a7ef3 ("bpf: Representation for intervals with steps")
-
-------------[ cut here ]------------
-verifier bug: REG INVARIANTS VIOLATION (alu): range bounds violation r64={.base=0xffffffc9, .size=0xfffffe1f} r32={.base=0xffffffff, .size=0xffffffff} var_off=(0xfffffe75, 0x100000000) step=426+513
-WARNING: kernel/bpf/verifier.c:2451 at reg_bounds_sanity_check+0x1d5/0xf60 kernel/bpf/verifier.c:2451, CPU#2: syz.0.17/5999
-Modules linked in:
-CPU: 2 UID: 0 PID: 5999 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:reg_bounds_sanity_check+0x1ed/0xf60 kernel/bpf/verifier.c:2451
-Code: 03 80 3c 07 00 0f 85 cd 0b 00 00 48 8d 3d 6b c7 49 10 41 50 56 51 ff 75 88 52 4d 8b 46 30 48 8b 4d 90 48 8b 55 a8 48 8b 75 98 <67> 48 0f b9 3a 48 89 da 48 83 c4 28 48 b8 00 00 00 00 00 fc ff df
-RSP: 0018:ffffc900034b71f8 EFLAGS: 00010246
-RAX: dffffc0000000000 RBX: ffff88802ceed2c2 RCX: 00000000ffffffc9
-RDX: ffffffff8c1998c0 RSI: ffffffff8c19e7e0 RDI: ffffffff926f4700
-RBP: ffffc900034b72b8 R08: 00000000fffffe1f R09: 00000000ffffffff
-R10: ffffc900034b7354 R11: 0000000000000000 R12: ffff88802ceed2bc
-R13: ffff88802ceed298 R14: ffff88802ceed280 R15: ffff88802ceed2b0
-FS:  0000555590de6500(0000) GS:ffff8880d464d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b30163fff CR3: 000000003e2c2000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- check_alu_op+0x6b6/0x4780 kernel/bpf/verifier.c:18102
- do_check_insn kernel/bpf/verifier.c:20369 [inline]
- do_check kernel/bpf/verifier.c:20815 [inline]
- do_check_common+0x4418/0xbf70 kernel/bpf/verifier.c:22067
- do_check_main kernel/bpf/verifier.c:22169 [inline]
- bpf_check+0x7ee2/0xa1b0 kernel/bpf/verifier.c:24241
- bpf_prog_load+0x1c69/0x2d80 kernel/bpf/syscall.c:3174
- __sys_bpf+0x146f/0x4b60 kernel/bpf/syscall.c:6483
- __do_sys_bpf kernel/bpf/syscall.c:6605 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6602 [inline]
- __x64_sys_bpf+0xce/0x140 kernel/bpf/syscall.c:6602
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f0ad81a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffd541a8158 EFLAGS: 00000246 ORIG_RAX: 0000000000000141
-RAX: ffffffffffffffda RBX: 00007f0ad8435fa0 RCX: 00007f0ad81a9c99
-RDX: 0000000000000094 RSI: 0000200000000280 RDI: 0000000000000005
-RBP: 00007f0ad823d203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 0000000000000000 R14: 00007f0ad8435fa0 R15: 00007f0ad8435fa0
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	03 80 3c 07 00 0f    	add    0xf00073c(%rax),%eax
-   6:	85 cd                	test   %ecx,%ebp
-   8:	0b 00                	or     (%rax),%eax
-   a:	00 48 8d             	add    %cl,-0x73(%rax)
-   d:	3d 6b c7 49 10       	cmp    $0x1049c76b,%eax
-  12:	41 50                	push   %r8
-  14:	56                   	push   %rsi
-  15:	51                   	push   %rcx
-  16:	ff 75 88             	push   -0x78(%rbp)
-  19:	52                   	push   %rdx
-  1a:	4d 8b 46 30          	mov    0x30(%r14),%r8
-  1e:	48 8b 4d 90          	mov    -0x70(%rbp),%rcx
-  22:	48 8b 55 a8          	mov    -0x58(%rbp),%rdx
-  26:	48 8b 75 98          	mov    -0x68(%rbp),%rsi
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	48 89 da             	mov    %rbx,%rdx
-  32:	48 83 c4 28          	add    $0x28,%rsp
-  36:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
-  3d:	fc ff df
+You still need to propagate errors other than ENXIO instead of
+swallowing them. platform_get_irq_optional() returns -ENXIO when
+no interrupt is present and other negative errors indicate real
+failures, not just EPROBE_DEFER.
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Cheers,
+Andre'
