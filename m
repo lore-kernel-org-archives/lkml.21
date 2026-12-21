@@ -1,92 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848216;
-	b=ExhSEHO1Y0YVGnyzY4fxmG9q2zGhmgJIj/UGkLKnKn7bAkqm2r2L1YpZEMJqSwEFY/OI
-	 Vx1+DOhjO1CoTNr53BYZ2D9sLpoE0OqL+zAnlogLVbHLeNvKt+sKrdlOHlVuHUUtteENl
-	 EFH7o1mK+p93pNalTTZlMHPZBFebHW0Wmix2v9NZej3AjMh/6X0tQXVAxDk0Q2eCS+M5R
-	 n8VaPQRzCTc87ICO7xJEkvu+uLcYTezQV13e11kzXt8VGOKabCmaKS3+mTjwdAfDuc9uE
-	 QHEPdCkSPW8UHCO4fm/zS9xv70suPthWSeSQ0qZN3m+3Ervr2IU98ko0iVIw/7q9DLA==
+	t=1797848222;
+	b=G14WM08M2GrN6bWj2U8ErjsdepGqySC/OQO8A8UY0g8xWsYw5ikWvmgO5ss93MYwOLWH
+	 9WxchWfadRloyYKNwaF4wI6/2FwjkJ1S5aqzKmTL9RxtJV21tzTlvgSPCcTB90IvY6Rn3
+	 PtlcswNWXmlPqqOMVEJCJ3OjIkVRvfRHbdl3bi4aQLMQhzkC7pgCs/zOmEEjbcL6r/I7i
+	 1lVy6CcxUAhH3pM0bWyHeL8gLoqOt3qeXlvRmRL7Akg9G0bsTN/40ABJj+WHY5fcN4TMu
+	 V6c3rLWFMRAWGpOy7MViRPHZt0Ut9QlQrJyjJfIWVli7q3cdO55F/8hoKXBcH0thNgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848222;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6xgvRPNgQqjFYliGc54F7qskEhJuMRyNKpgqa/esfYE=;
-	b=jpPEJcHfE8j9nK0/q9wDyGfH/92bigLEHfEKFZftQcHbuGczlxw+zvQ7EJuWmnHYh0L/
-	 VzFKrenViH1Q7AwBJ4Ccd1WTnrgkLx49x8Zby3ClYzmjOAYAuZQdmXnc+0S3oW3bXtVnz
-	 u7Sb8AU+NqTe0uc7v/hwonGZNbRVBXt3SGXRWHTG+fER2rSdPLbdad1rxnYWv7XrHWVfI
-	 6x6eeOtGnGD518f5lpA9MSgB8WULmtCAOBtpoH19h7YgNPzbVyLfLNdU97yE51nXldyMz
-	 F9mD78SMIK0oLgzN70pE/wbqrno+j/wiiAUFwWi9IxzzPXMi9a+phKsCV+pD8FMw/nA==
+	bh=Pyh4A/jMgNivLfZFxJEzq6ire6rT2EfPe7bIVy7RuxQ=;
+	b=jaOiTfkZmvQ6avn/H96+VT16F4/UoAdYMci5T0X7ka2yoJ2XzQf7oZcL9ZDwp1AGDrfE
+	 a/mZzu5soDgMIJ02N7o4v+zlHVaEzS3xqtNk6yXZ1su3OFNXlxuzmgao2e/gwUUyTTdAK
+	 x5mPeREmI8edef7X0PfxoQicrKSZu2ST0r0gIAbI4Zfps6038k9YadpEn/8R7ddu9K4Ns
+	 kVL+5A1jUtmlvNcf/eJj8IT/qIH18KLzVuOtbwEj+uGCu6CEa/W0WEyuru1K/Nlx9y/Tk
+	 s49puYDUxoaQL+R4hhQNNbZ93PsqSBzgXuWLrE0ymvhw13+JLrlYvpGzlHI6WQaSnQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S4T4Ezwm;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eiuO2eZA;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F78E606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F78E606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41EFD606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41EFD606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S4T4Ezwm
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b53c453402so401325a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:16:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eiuO2eZA
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so30806135e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:17:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848216; x=1798453016; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797848220; x=1798453020; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6xgvRPNgQqjFYliGc54F7qskEhJuMRyNKpgqa/esfYE=;
-        b=S4T4EzwmXZ0umvhHRotkgb7IHvG7Jj1KFFeB28VnNG75IGQCsVxXvW9WURFlxpbGJ7
-         KOmpfkk8LhUYgI1MNhmvZkdIoj4syrpsii+e9CPPqB5h++5JHNYXh0roSJSK3rr/13Aw
-         Umq3pa6SV9WaDgroNn65p/or0bdS/QSb35Z7mK+IUhm9ePwz19p9eTgk7WQv3UKI2X4p
-         /cZw3tubS+yvCz/Qwi1DWSVX0InAVuOk2WixDJJtyxgD7b/FIbulqYs7DtmrCjGZBawJ
-         Q/4n6gt0esJqlFgvzUcOiYPzQf71ms8R+zUA258MRc34CbKwO8lkQ1hXqDaN5ESnnEcJ
-         M+IA==
+        bh=Pyh4A/jMgNivLfZFxJEzq6ire6rT2EfPe7bIVy7RuxQ=;
+        b=eiuO2eZAfbm0rZbMy1JoV/pD2E3rN0xySLaHE6mQhWUUJ0bfoJNGkj26yHNoAZn767
+         hurpf4tnimd4CwO2ssJee9vORQPiZ7n08XSVFt8Q41Kkess4oOGNpu4/T8dBF7DkULlt
+         pf5H00x89ZE6Ybm/T7rgL6JRUioERFIPXYjVpgQtfRnExzq/brSBjWyCiUkjZ8a/050O
+         jZVHsAF8pepTlAHHxbOc+ZihDCtpH+xTkouDBmrjy6dnbKkkKQNSlmuGMGrDXAot5uDv
+         GEx7PgA1HPH7JiYfFe7jzjV98POAef1W37qU+4WrW3toYqlnWh8L35+7klFwB+6qVHu0
+         NVwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848216; x=1798453016;
+        d=1e100.net; s=20260707; t=1797848220; x=1798453020;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6xgvRPNgQqjFYliGc54F7qskEhJuMRyNKpgqa/esfYE=;
-        b=cVIfrXqq2WL46Wa1ksIMkOJ5HcEEOx8rm5vnrtVpD6uNDok4+iNCk+T6dzxycEZIy/
-         PjGfbPoo+ZOEhk304fUbO4WXkdr54m9CyTIuA55IPfx8nJ0n2oFyMYzD2BVzGtuI6ru+
-         HPQzLbnoMM4kpZFn/58LwfsdAiD9vFNSUhHbaXysAqPEceQrry2XWifxpB6/ggvZPKHw
-         wtrj+DPVgnEmmV1xm8JSmt5o5GfZO44uBZc8nLOH6DsxivNzC3nO7XtZQBvn4UHSYtj2
-         tu9OjEn1M8QA4eprhT5qfV0hXjDJvSdH8A6jAHlXwiNVa+3tDfJ7MnJAK/xRjoygkaW1
-         acQw==
-X-Forwarded-Encrypted: i=1; AL+hErEXKOzxqHRL3F/MsaTJt6eU2E5BV4Pg9VmGyC9r78+JwD3/VwoOAUQHY4Nwir+eNwW4SnJOH4BGxL5YKfg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYrZd9kw8e+2G8JCb2voA2/xWNX0ucVVZ1UOIblrbk84nSXyOp
-	pEhct7kYOpW2aZnXqAmlkgkWZoi7Yj+PEDu00GWMW6ReD+k0NtsGZngy
-X-Gm-Gg: AZFdTZeSTZuFk7DQ1jS9IQ6F0Rc8mSZ1pUP2m85RwZVQRhl63uDw33xmI2pv663tVas
-	WGD8dKf83okFZFpjuTQWo4uiZ8KnX/WRWOv38J/T6lGvs22/O7DKrIyuumOi1Zi7f3KCx5bRMsM
-	s3eGqmr53npNWDO8v8RqEXI13qT7X6Xxc+6grvPTPI8lcVESQRg90pq2lsVge3Wr17VBInmPHn8
-	ogjjsreMj2Xu7GXexIgRqS3HQjjqI/WbudOWMeMlTR9UznDj/rKAF7e9i1PT3aSPBuBaoAQzjWk
-	PH6an2f8356PJR2h5YKXVJvvG5af8cFYk03kbLqG099HX2IV1+yIsX+WwclKSaPq0gkFhkuN6Gc
-	Zo6oHYiR68lEg002nC2E0h6oG4XOSZTV+1s5nKso7kl3TuvoWdqkNJOomoskZN+rk7n/VIaDWPU
-	WmvyoddxfasVlYnx5scJbIJNYDPI6L0aq/cHG3Bq0Wpzftym3oCUM9hZfdqacq8mFWg3rnOD6xt
-	zA/fLpI5xFHlyEWInDK9iaEFdP2lHmt8NHyvxjGPMVDBcF2WW30ayZW8FVX5R2vpqmPIIEviSSF
-	ame4AB7KPDx6tCAvmJTaMyZf6D0A1WYItxojpTWGIez8Iw==
-X-Received: by 2002:a17:90b:5805:b0:3b8:adae:e1d2 with SMTP id 98e67ed59e1d1-3b9b3ef1c1bmr8245898a91.4.1797848215686;
-        Mon, 21 Dec 2026 02:16:55 -0800 (PST)
-Received: from [127.0.0.1] ([204.152.208.132])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm5542198a12.30.2026.12.21.02.16.52
+        bh=Pyh4A/jMgNivLfZFxJEzq6ire6rT2EfPe7bIVy7RuxQ=;
+        b=EcTEuDV2Zrx0p2U/rdhHTrzKUa4C3/f/6Phf8b/lVfXfudl7XW/DHs3ayW/Vberh9q
+         Ng2cF+6+F9Q097U+FyQ+EFbFDj+ijZWp8m0pzT+V9aYFGPCBQ+f3HMHpyPW69dTklHMb
+         zdyWRiGKkfhXv1qFP3q5tyweOSuR87ZDzhVAahLDopfiF95O6VTIQy1bXDaBlW+p51Uz
+         D59FpM82q2NrFbATsHSOViNWEDepM9WsWqETMi3jCvRk5QWIMnNKgkjcMTpUySu9Js/5
+         MPE/jxVl/R/ua4DxUQiuFlvA1R66x66AG3vFjTy6MaynNToaS0vfMg/DDidPaQkdlNbT
+         ucpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQqpkexg+eEsy2Uvz4k2NamVa8tjgbPhWQwXfLj4v4bmHtRl7D4qVoL0CPJBFE1a8UbFKO6ICRYS6Hcfw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEM0k22GYfYQ/XCSMJFTPzg5twAGhtY8ZHhMky/6giONeuxwuTI
+	NmTJmeyivhl/e+WoOAW0xJPVGyQARhBOKN/HTLNlD7YtmxufvMwzn5j0
+X-Gm-Gg: AZFdTZenJuG1XDGLSbMuXUCknzPExoNYgaBKuc0Jt4CDny7OKzWQ1Fc/WqhthPlgDoo
+	f4J/p7eXCN76zMPayLTbUPx1/Aim+yNbqzHPAa9wXzXIRIhTckc6uNPy9OGOUKMlobpG4lvl5fI
+	82WiTRUp+oR/6nYAhgCsK5AqmaZu0j7tS5yHxe3oivUIW/gF/j2iz5qybkOXTp9ejWLub0DZCh0
+	8MQzoKyVyGPJNqn8RLOCerIPcDq8Cc4gGmAh5Kc7YM3TUph6LcCFSvQkxcDp1yj4QXjH3ZRmayx
+	OKc2AoynihBjoo8DfuN6TERutY+B06sQuknxlz1TS4MAlfMa3Mfa3OCdW5eYRNS7EV2kLRmilg2
+	ChhFrIJ4BSn6dgbo+QyPBZ+wKpPdC5v56fr1HcfgK/6ePiIv34z+4cKbW9AyW5i6VLrY4gQmZoa
+	8ZjEAw5tBY40K3TKJg9vXEfO25AJrwARKrkBUxDBcotsScY3RrKDJKvBK6ubMYE5TbcMQyLZKoM
+	UwXYIa2YG+NuH4EnD285TpJ93DktxPIi2mbepw3xdVKz3cpHaSonz/EAeMdxLqJuYgqssuCsP7l
+	GJfK7y92fmNc3WP7Wyrq92HSi0+juuZo7anpVyS0aw==
+X-Received: by 2002:a05:600c:1d01:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdb9c90922mr63288355e9.23.1797848220302;
+        Mon, 21 Dec 2026 02:17:00 -0800 (PST)
+Received: from mbp16 ([79.112.76.191])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm183285915e9.2.2026.12.21.02.16.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:16:55 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Qiang Yu <yuq825@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/2] drm/lima: fix NULL entity dereference in error task dump
-Date: Mon, 21 Dec 2026 18:16:37 +0800
-Message-ID: <20261221101637.2175315-2-wirsbf@gmail.com>
-In-Reply-To: <20261221101637.2175315-1-wirsbf@gmail.com>
-References: <20261221101637.2175315-1-wirsbf@gmail.com>
+        Mon, 21 Dec 2026 02:16:59 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: arend.vanspriel@broadcom.com,
+	linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	michael.reeves077@gmail.com,
+	marcan@marcan.st,
+	j@jannau.net,
+	asahi@lists.linux.dev,
+	sebastian.reichel@collabora.com,
+	Soeren Coremans <sorencoremans@gmail.com>,
+	Yossef Osman <Yossef.Osman@proton.me>
+Subject: Re: [PATCH wireless-next v3 5/5] wifi: brcmfmac: pcie: support inband device wake and deep sleep
+Date: Mon, 21 Dec 2026 11:15:45 +0100
+Message-ID: <20261221101623.284097-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127173549.29335-6-dev@deq.rocks>
+References: <20261127173549.29335-6-dev@deq.rocks>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,186 +111,126 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lima_sched_build_error_task_list() derives the lima_ctx from
-task->base.entity, but since commit 96c7c2f4d5bd ("drm/scheduler: set
-entity to NULL in drm_sched_entity_pop_job()") the entity is cleared
-before the job runs, so a timed-out job oopses when error task dumping
-is enabled. Before that commit the ctx could already be freed, as
-lima_ioctl_gem_submit() drops its reference right after queuing.
+Hi Andre,
 
-Move the pname and pid debug info from lima_ctx to lima_vm, which is
-already referenced for the lifetime of each task, initialize them in
-lima_drm_driver_open() before exposing the VM to userspace, and read
-them from task->vm in lima_sched_build_error_task_list(). This avoids
-per-task submission overhead and leaves the driver-load empty_vm
-untouched.
+I've been testing 5/5 on the same MacBookPro16,1 (BCM4364 B3, firmware
+9.30.514.0.32.5.94) and with the same out-of-tree build as in my reply
+to 2/5.
 
-Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
-Cc: stable@vger.kernel.org
-Suggested-by: Qiang Yu <yuq825@gmail.com>
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
-v4 -> v5:
-- Move vm->pid and vm->pname initialization from lima_vm_create() to
-  lima_drm_driver_open() so it does not run for empty_vm at driver load
-  time (Qiang Yu).
+Deep sleep seems to work fine here and the package now reaches C8.
 
-v3 -> v4:
-- Move pname and pid from lima_ctx to lima_vm (and initialize in
-  lima_vm_create()) instead of copying them into lima_sched_task on
-  submit, as suggested by Qiang Yu. This also fixes the data race on
-  lima_ctx_create() initialization reported by Sashiko.
+With the 7.3.6 driver the root port LTR stayed at 0x883c883c (61 us)
+and the package never got past C7 (150 s with power save on). With
+your patch I can see the LTR go up to 0x90039003 (3.1 ms) and the
+package enter C8.
 
- drivers/gpu/drm/lima/lima_ctx.c   |  4 ----
- drivers/gpu/drm/lima/lima_ctx.h   |  5 -----
- drivers/gpu/drm/lima/lima_drv.c   |  4 ++++
- drivers/gpu/drm/lima/lima_sched.c | 18 +++++++-----------
- drivers/gpu/drm/lima/lima_vm.h    |  5 +++++
- 5 files changed, 16 insertions(+), 20 deletions(-)
+The firmware has three LTR values (61 us active, 102 us and 3.1 ms
+sleep) and only reports the last one while in deep sleep. Turns out
+ltr_show and package_cstate_show in /sys/kernel/debug/pmc_core are
+quite handy for checking this without enabling driver debug.
 
-diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_ctx.c
-index 68ede7a72..c3f993378 100644
---- a/drivers/gpu/drm/lima/lima_ctx.c
-+++ b/drivers/gpu/drm/lima/lima_ctx.c
-@@ -1,7 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0 OR MIT
- /* Copyright 2018-2019 Qiang Yu <yuq825@gmail.com> */
- 
--#include <linux/pid.h>
- #include <linux/slab.h>
- 
- #include "lima_device.h"
-@@ -28,9 +27,6 @@ int lima_ctx_create(struct lima_device *dev, struct lima_ctx_mgr *mgr, u32 *id)
- 	if (err < 0)
- 		goto err_out0;
- 
--	ctx->pid = task_pid_nr(current);
--	get_task_comm(ctx->pname, current);
--
- 	return 0;
- 
- err_out0:
-diff --git a/drivers/gpu/drm/lima/lima_ctx.h b/drivers/gpu/drm/lima/lima_ctx.h
-index 5b1063ce9..95cdb305f 100644
---- a/drivers/gpu/drm/lima/lima_ctx.h
-+++ b/drivers/gpu/drm/lima/lima_ctx.h
-@@ -5,7 +5,6 @@
- #define __LIMA_CTX_H__
- 
- #include <linux/xarray.h>
--#include <linux/sched.h>
- 
- #include "lima_device.h"
- 
-@@ -13,10 +12,6 @@ struct lima_ctx {
- 	struct kref refcnt;
- 	struct lima_device *dev;
- 	struct lima_sched_context context[lima_pipe_num];
--
--	/* debug info */
--	char pname[TASK_COMM_LEN];
--	pid_t pid;
- };
- 
- struct lima_ctx_mgr {
-diff --git a/drivers/gpu/drm/lima/lima_drv.c b/drivers/gpu/drm/lima/lima_drv.c
-index 9a0eb1092..99f533fd8 100644
---- a/drivers/gpu/drm/lima/lima_drv.c
-+++ b/drivers/gpu/drm/lima/lima_drv.c
-@@ -3,6 +3,7 @@
- 
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/pid.h>
- #include <linux/platform_device.h>
- #include <linux/uaccess.h>
- #include <linux/slab.h>
-@@ -225,6 +226,9 @@ static int lima_drm_driver_open(struct drm_device *dev, struct drm_file *file)
- 		goto err_out0;
- 	}
- 
-+	priv->vm->pid = task_pid_nr(current);
-+	get_task_comm(priv->vm->pname, current);
-+
- 	lima_ctx_mgr_init(&priv->ctx_mgr);
- 
- 	file->driver_priv = priv;
-diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lima_sched.c
-index 9a1e6b9ec..2457286f1 100644
---- a/drivers/gpu/drm/lima/lima_sched.c
-+++ b/drivers/gpu/drm/lima/lima_sched.c
-@@ -277,11 +277,7 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 	struct lima_ip *ip = pipe->processor[0];
- 	int pipe_id = ip->id == lima_ip_gp ? lima_pipe_gp : lima_pipe_pp;
- 	struct lima_device *dev = ip->dev;
--	struct lima_sched_context *sched_ctx =
--		container_of(task->base.entity,
--			     struct lima_sched_context, base);
--	struct lima_ctx *ctx =
--		container_of(sched_ctx, struct lima_ctx, context[pipe_id]);
-+	struct lima_vm *vm = task->vm;
- 	struct lima_dump_task *dt;
- 	struct lima_dump_chunk *chunk;
- 	struct lima_dump_chunk_pid *pid_chunk;
-@@ -294,15 +290,15 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 	mutex_lock(&dev->error_task_list_lock);
- 
- 	if (dev->dump.num_tasks >= lima_max_error_tasks) {
--		dev_info(dev->dev, "fail to save task state from %s pid %d: "
--			 "error task list is full\n", ctx->pname, ctx->pid);
-+		dev_info(dev->dev, "fail to save task state from %s pid %d: error task list is full\n",
-+			 vm->pname, vm->pid);
- 		goto out;
- 	}
- 
- 	/* frame chunk */
- 	size = sizeof(struct lima_dump_chunk) + pipe->frame_size;
- 	/* process name chunk */
--	size += sizeof(struct lima_dump_chunk) + sizeof(ctx->pname);
-+	size += sizeof(struct lima_dump_chunk) + sizeof(vm->pname);
- 	/* pid chunk */
- 	size += sizeof(struct lima_dump_chunk);
- 	/* buffer chunks */
-@@ -340,14 +336,14 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 	chunk = (void *)(chunk + 1) + chunk->size;
- 	memset(chunk, 0, sizeof(*chunk));
- 	chunk->id = LIMA_DUMP_CHUNK_PROCESS_NAME;
--	chunk->size = sizeof(ctx->pname);
--	memcpy(chunk + 1, ctx->pname, sizeof(ctx->pname));
-+	chunk->size = sizeof(vm->pname);
-+	memcpy(chunk + 1, vm->pname, sizeof(vm->pname));
- 	dt->num_chunks++;
- 
- 	pid_chunk = (void *)(chunk + 1) + chunk->size;
- 	memset(pid_chunk, 0, sizeof(*pid_chunk));
- 	pid_chunk->id = LIMA_DUMP_CHUNK_PROCESS_ID;
--	pid_chunk->pid = ctx->pid;
-+	pid_chunk->pid = vm->pid;
- 	dt->num_chunks++;
- 
- 	buffer_chunk = (void *)(pid_chunk + 1) + pid_chunk->size;
-diff --git a/drivers/gpu/drm/lima/lima_vm.h b/drivers/gpu/drm/lima/lima_vm.h
-index 3a7c74822..e0d237022 100644
---- a/drivers/gpu/drm/lima/lima_vm.h
-+++ b/drivers/gpu/drm/lima/lima_vm.h
-@@ -6,6 +6,7 @@
- 
- #include <drm/drm_mm.h>
- #include <linux/kref.h>
-+#include <linux/sched.h>
- 
- #define LIMA_PAGE_SIZE    4096
- #define LIMA_PAGE_MASK    (LIMA_PAGE_SIZE - 1)
-@@ -36,6 +37,10 @@ struct lima_vm {
- 
- 	struct lima_vm_page pd;
- 	struct lima_vm_page bts[LIMA_VM_NUM_BT];
-+
-+	/* debug info */
-+	char pname[TASK_COMM_LEN];
-+	pid_t pid;
- };
- 
- int lima_vm_bo_add(struct lima_vm *vm, struct lima_bo *bo, bool create);
--- 
-2.56.1
+I didn't see any "no deep sleep exit" or "deep sleep request in state"
+messages in any of the runs. The 20 MB download completed in all the
+runs where I tried it, and the module unloads fine too.
+
+I also tried S3 once with deep sleep active, leaving the machine
+suspended for about 3 minutes. The driver asserted device wake and got
+the D3 ACK 6 ms later. On resume it reloaded the firmware (3/5) and
+reassociated in 4 s, this time on 5 GHz. Deep sleep was still working
+afterwards (13 requests, 13 exits in 60 s).
+
+I haven't tried repeated or longer suspends, long uptimes or throughput
+tests.
+
+
+Deep sleep and traffic
+----------------------
+
+At first I was getting wildly different numbers of DS requests between
+runs on the same AP. Looking at the traffic seems to explain most of
+that.
+
+These are from the PCIE debug log, 150 s per run on a 2.4 GHz BSS with
+power save on. I wasn't controlling the traffic at this point. Most of
+it in the busier runs was probably an interactive SSH session, going by
+a packet capture I took later.
+
+  tx pkt/s  rx pkt/s  DS req / exit  time in DS  median DS
+     2.8       3.5      135 / 134       77 %       611 ms
+     3.7       3.0      193 / 192       56 %       243 ms
+     4.2       3.9      271 / 271       39 %       157 ms
+      23        23       28 / 28        0.2 %        9 ms
+      59        31        9 / 9         0.1 %       10 ms
+
+I'm counting the time between a DS request and the next exit note as
+time in deep sleep.
+
+With power save off I didn't get a single DS request while associated
+(two runs of 150 s), although both runs were with the heavier traffic
+so that probably doesn't tell us much. I do get about 10 requests
+between probe and association.
+
+
+Device wake timeout
+-------------------
+
+I wondered how much of this was down to the 200 ms we wait before
+deasserting device wake, so I made it a module parameter for testing.
+
+I ran a few 45 s tests on a 5 GHz BSS, first with just the background
+traffic and then pinging the gateway at different rates.
+
+  idle time   no ping (4-6 pkt/s)   5 pkt/s   10 pkt/s   20 pkt/s
+   200 ms      44 % in DS             0 %       0 %        0 %
+   100 ms      47 %                   0 %       0 %        0 %
+    50 ms      38 %                   0 %       0 %        0 %
+    20 ms      51 %                   0 %       0 %        0 %
+
+Even with the timeout down to 20 ms, one ping every 200 ms was enough
+to keep the firmware from requesting deep sleep at all. Device wake
+was already deasserted during those windows.
+
+The interesting bit is that the median time from the last H2D write
+to the DS request was 209-216 ms with the timeout set to 200, 100
+and 50 ms.
+
+I suspect we're hitting the firmware's own power save timer here
+(pm2_sleep_ret, 200 ms by default in this tree), though I haven't
+tried changing it to confirm that.
+
+I'd leave the 200 ms as is. I couldn't see any benefit from shortening
+it. Average ping RTT was much the same throughout (2.3-2.5 ms, no
+loss).
+
+
+A couple of observations from macOS
+------------------------------------
+
+I also had a look at how the macOS driver handles this on the 4364.
+
+It seems to decide whether to use inband device wake based on the
+shared flags alone. If the firmware sets inband DS (bit 30) it sets
+DS_NO_OOB_DW | DS_INBAND_DW in host_cap. This firmware reports
+0x78010007.
+
+That's the same flag you already test (BRCMF_PCIE_SHARED_INBAND_DS),
+with the chip ID checks on top. I wonder if we could eventually drop
+those once a few more chips have been tested. I only have the 4364
+here.
+
+The other thing I noticed is that it holds device wake around every
+access to the dongle, whereas here we do it around H2D ring writes
+and on suspend. If a DS request comes in while an access is in
+progress it also defers the ack until the access is done.
+
+Is there anything else that might access TCM while the firmware is
+asleep? The only thing I could find was the firmware console read
+from the timer in DEBUG builds. I haven't actually seen that fail.
+
+
+For 5/5:
+
+Tested-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com> # BCM4364 B3, one S3 cycle
+
+Thanks,
+Ignacio
