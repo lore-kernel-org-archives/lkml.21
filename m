@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874828;
-	b=vB6BQGmXN/c05tMoefZ3MHb2dX/DNdUbUujca7P5C2FlaDsWg9WbmF3zqhf/JwtPuiSn
-	 n6yWgA8Qslj4T/oCHsDgLH9DRSMwOpqTxH5oT/vzJj7whtbbaznMaCygoLlplkO1MoWps
-	 C8D2RD+DQ6vth9ZBGCqPspbD5as/5LY24JXW255edyd+ThZ7BhFgpGu9uaGjLLgyiEPHn
-	 xjDuis78a7w2a98v5P/DxZ4iRCvsPN0oBlObPFNDzhxf3mMt6sYMP8zZ2WQ/J+vpwhnKk
-	 x3dCXIIyqQskr9DMBwAtIRlkbq2maAxt6Vqfp7H1Dezgrv6LuzYOt/PfH9jb2ncXO2A==
+	t=1797874831;
+	b=2yoDQ40Ka3ZQZDPuhkPhta6zhORpJ/5enehvgUVFR6JTI1zRWJdhgB+jOrwYsLAYuWi7
+	 J49OCO9Tk+pZ5cp421JT9Y72Xy9tnCvCgt1aMqk2eNll0lX3Kc6hDxmXQi41EOOrzQUwo
+	 ksIUrcGLLuoogtc0YSLUQw5aF7R4UMbXZykcNdI8APoQFe6Kqdz6biG8A9tHyZtxXDePd
+	 uRn7W/woWzGVIGJ+szmVeTao2YR1KvK5QQd1NhgnZBzZUo0UYwu2FvEUOZ/CaTEBb2gxo
+	 yNQUnHoEgQf+cARUsG15zqA6PutHHgqeDAXABXwS9/6jz8OHMffCLQC2McwJUbfHVjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3bVfvpFxlOAS9ro0pHHTyOR/afiASN8bqcKZDirxPC0=;
-	b=U3HfBRHlgQgrvjziBhLCbskeQjt9fCL8JKqLzDJHiNSQziDXtZw7U7BMDsqnEujqU9k4
-	 8qQGm2BOK6GXezxJ4+5Y+kh3LJO10V/agHXc13aSdp4ze2oPN3R8c45SjBQe2amWy6PKj
-	 nVOzkf1rpyy1D1zbypepDmlqsmhAPaAGf2di5SOdA1guKMPiqMC3YDCwTBq2g3EXRvn3e
-	 fK+A2jj+UFDk5GlZhxBnkQKSkUGLLaKPFG6UK/2X2QBAqdPPpAKKIu/vRWiUBMSGA8fhQ
-	 g89hrWoBtHOoYjQlOVeTuG9HvlI3sLBaL7rKKeH/FrR440+pu5HmUkznf/vZ02EXprg==
+	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
+	b=t8l9uQnIm5IAvxkemO1Zy/SiL3dolIXJ1QGQOKKnoNGqePCHjTHBbGJbMNWrNf9FnSgF
+	 eSYCOSbgfv4RSBAkosImfiMyUFpxvCXArmLRzxS2RPhqILHxIAUWL/+CIQtZZ8kIErVG9
+	 ZCtANucM29WTlv6Qc/3K/7o5KJtcevfJCdw0GTyiJyMIJ9mdsMBSvQEMTMc9t/nTVbzIw
+	 rVV76+bTGFDlb0azaRM98A3Kj3qvdyeh52ZyDY+vUHGz3yyISLq72nYtUhL8xtD2u34tr
+	 ZKi5NpHE4WyJWybBEOrLBJq8qoVaPdkEj9w3b8nmTlqwBalntq7L9mFyWzMvPsWDOyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxrICauY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281226150A4B;
-	Mon, 21 Dec 2026 17:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A0960726CD;
+	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxrICauY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C031F000D9;
-	Mon, 21 Dec 2026 17:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888631F000DA;
+	Mon, 21 Dec 2026 17:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874827;
-	bh=3bVfvpFxlOAS9ro0pHHTyOR/afiASN8bqcKZDirxPC0=;
+	s=k20260515; t=1797874831;
+	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MxrICauYj40twYIHsQTTbuhvXlSJ/3Lt2VwLJDnsOaGNcgTtpy0nUEL7nmjUOyn6T
-	 TV8nCC+SmxncCuD+/B/FIGdnXFgyquZdlIiscmU9BUnEkIFoMqzaHPuhmhDA5naMdF
-	 TRZLubEFpvgt+eWk7+O1SXLmE3o9sgrn6m7Tj4LIbTnY09m4Gww6KSm4fD+xqvAm5j
-	 JZ+XlaYqy+O8EkRFbDRJljklEV//TR8MoKkN5rSiKXuovga/XYaleiPUpdW+Q6c/GL
-	 9v+pUnQvs8VWDZsBLkb2w8mgoUoCWch8VZw2KQbvimjLt5P1gZ/nj2M0Hw7Aru1Ac5
-	 lPTDFOy3ejitg==
+	b=aRpxRqc+gpUs0F1mZPrxJYw7ZsmtQeXSS960YNAkrNL88MHL1uTSrrKt77cFNu5hc
+	 1/sYiiVasMdbPFR+1apvUqGd5Y+rkgnbyPTTCFKCI1iDthA7bW420Ug40Ir4M5EFvF
+	 W5hoG8boEHRARwBsTDwVvSm8/qGK7rXmtEt67u8hi9lZINaDauPxgHl0IV8QrPyc5F
+	 0SX9XEI3KDXn34xqkR7uPqEY1goIkux32Y8cIKgBDr5yIK70z2z6XuXkfdZ90hDqDL
+	 1CHhctPjYGUOpCRLjqyjTVbTi6GyLPX2Oac/RiZac7NAayW9xakTMLIJdv4L5Nma2z
+	 4n+huYbRXPfZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
+	kadlec@netfilter.org,
+	fw@strlen.de,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a bad frag_list layout in skb_segment()
-Date: Mon, 21 Dec 2026 12:03:18 -0500
-Message-ID: <20261221171316.1184659-883-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netfilter: conncount: use GFP_KERNEL_ACCOUNT
+Date: Mon, 21 Dec 2026 12:03:20 -0500
+Message-ID: <20261221171316.1184659-885-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,308 +76,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit 7b32bee7db821e6b4d92d29708c24539e2b5464f ]
+[ Upstream commit 0e28586ee444ae85513c09a7a211483c540df9f5 ]
 
-skb_segment()'s frag_list walk assumes the GRO-shaped layout it expects
-and BUG()s when the layout doesn't match.  Anybody who can get a
-malformed GSO skb to a segmentation point gets to crash the box.  Most
-recently commit d5dc1e69fd72 ("inet: frags: strip GSO state from
-fragments before reassembly") fixed one that an unprivileged user could
-trigger with two writes to a tap device in their own user namespace.
-commit 3382a1ed7f77 ("net: fix udp gso skb_segment after pull from
-frag_list") fixed another.
+GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
+GFP_KERNEL by GFP_KERNEL_ACCOUNT.
 
-skb_segment() already has an error path for a bad layout: the
-too-many-frags check sets -EINVAL and frees the partial segment list.
-Take that path for the four layout checks, with a
-DEBUG_NET_WARN_ON_ONCE() for debug kernels.  The packet gets dropped,
-which is what should happen to a packet we can't segment.
+Allocate the internal nf_conncount datastructure via
+GFP_KERNEL_ACCOUNT.
 
-The one check that runs after skb_clone() and before the clone is
-linked into the segment list frees the clone itself.
-
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-2-b9a5f732895b@toxicpanda.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 7b32bee7db821 ("net: skbuff: don't BUG() on a bad frag_list
-layout in skb_segment()") go to the local 7.3.6 tree?
+**Backport `0e28586ee444` to the checked-out v7.3.6 tree.** Each xtables
+`connlimit` match allocates a private connection-counting table that
+lives until the match is destroyed. Open vSwitch also allocates one
+during network-namespace setup. On this tree, those allocations omit the
+memory-cgroup charge. In the x86-64 configuration I built, each request
+was **4,184 bytes**. The patch applies cleanly, and the only change in
+the compiled initializer is the accounting flag. [Allocation
+site](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695) · [Kernel
+allocation guidance](/home/sasha/linux-cve/Documentation/core-
+api/memory-allocation.rst:53)
 
-Yes. The four `BUG_ON()`s exist unchanged in 7.3.6, and one of them has
-crashed production systems. The patch applies cleanly. Each new exit is
-the error path `skb_segment()` already uses, so behaviour only changes
-where the kernel used to crash.
+## Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** The subsystem is `netfilter: conncount`. The action is
+  “use `GFP_KERNEL_ACCOUNT`” for the internal conncount allocation.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
+  <pablo@netfilter.org>`. The commit identifies no reporter, tester,
+  independent reviewer, `Fixes:` target, link, or stable nomination.
+- **1.3 Record:** The author describes the allocation flag and gives
+  memcg accounting as the reason. The message supplies no incident,
+  crash, reproducer, or affected version. [Posted
+  patch](https://lists.openwall.net/netdev/2026/09/11/149)
+- **1.4 Record:** The understated wording covers a correctness fix. The
+  local allocator defaults to `GFP_KERNEL`, while the kernel’s
+  allocation guide calls for charging untrusted userspace-triggered
+  allocations. The xtables caller makes the omission concrete. [Default
+  allocation flag](/home/sasha/linux-cve/include/linux/gfp.h:18) ·
+  [xtables caller](/home/sasha/linux-
+  cve/net/netfilter/xt_connlimit.c:98)
 
-**1.1 Subject.** Record: subsystem `net: skbuff:`; verb "don't BUG()".
-It turns crash-on-bad-input into an error return, so it is a robustness
-fix.
+## Phase 2 — Diff
 
-**1.2 Tags.** Record:
-- Signed-off-by: Josef Bacik (author) and Jakub Kicinski (net
-  maintainer, applied it).
-- Link: `20261007-b4-skbuff-bug-on-v2-2-...`, i.e. patch 2/8 of v2 of
-  "net: skbuff: replace most BUG_ON()s with error returns".
-- No Fixes:, Reported-by:, Tested-by: or Cc: stable. Mina Almasry gave a
-  Reviewed-by on v1 of this patch, but it was not carried into v2.
+- **2.1 Record:** One file, `net/netfilter/nf_conncount.c`, one
+  insertion and one deletion. The single hunk modifies
+  `nf_conncount_init()`.
+- **2.2 Record:** After validating the key length, the initializer
+  previously called `kvzalloc_obj(*data)`. It now passes
+  `GFP_KERNEL_ACCOUNT`. Allocation failure still returns
+  `ERR_PTR(-ENOMEM)`. Successful allocation proceeds to the same root
+  and work-item initialization. [Initializer](/home/sasha/linux-
+  cve/net/netfilter/nf_conncount.c:685)
+- **2.3 Record:** The defect is missing kernel-memory accounting.
+  `GFP_KERNEL_ACCOUNT` adds `__GFP_ACCOUNT` to `GFP_KERNEL`, charging
+  the allocation to the active cgroup context when accounting is
+  enabled. `kvzalloc` supplies zeroing in both cases. [GFP
+  definition](/home/sasha/linux-cve/include/linux/gfp_types.h:372) ·
+  [Zeroing allocation](/home/sasha/linux-cve/include/linux/slab.h:1359)
+- **2.4 Record:** The change is surgical. Its behavioral consequence is
+  that a cgroup’s memory limit can now affect this setup allocation.
+  Both direct callers handle allocation failure. The compiled
+  initializer has identical control flow before and after the patch.
+  [xtables error handling](/home/sasha/linux-
+  cve/net/netfilter/xt_connlimit.c:98) · [Open vSwitch error
+  handling](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1621)
 
-**1.3 Body.** Record: the frag_list walk in `skb_segment()` assumes a
-GRO-shaped layout and calls BUG() when the layout doesn't match. Anyone
-who can get a malformed GSO skb to a segmentation point can crash the
-machine. The body cites two earlier producers of such skbs:
-- d5dc1e69fd72: an unprivileged user could trigger it with two writes to
-  a tap device inside their own user namespace.
-- 3382a1ed7f77: UDP GSO after a pull from frag_list.
+## Phase 3 — Git history
 
-The fix sends the four layout checks to the existing `-EINVAL` error
-path, and the packet is dropped.
+- **3.1 Record:** Blame attributes the current `kvzalloc_obj` line to
+  `eae341ecfc24`, first present in v7.2-rc1. The accounting omission is
+  older. `625c556118f3` introduced the shared backend with
+  `kmalloc(sizeof(*data), GFP_KERNEL)` in the v4.16 cycle. Its diff also
+  shows that the predecessor in `xt_connlimit` used `GFP_KERNEL`. Both
+  commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I verified the backend’s
+  origin from blame, the introducing diff, and release ancestry.
+- **3.3 Record:** Recent file history includes per-instance locks,
+  sequence counters, garbage collection, and tuple-comparison fixes. The
+  candidate belongs to a wider accounting series. Its one hunk applies
+  independently.
+- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer.
+  His adjacent commits changed allocation flags in x_tables, nfnetlink,
+  nf_tables, synproxy, sysctl, and NAT. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:18837) · [Series cover
+  letter](https://lists.openwall.net/netdev/2026/09/11/154)
+- **3.5 Record:** No prerequisite is missing. The local tree has the
+  allocation helper, its explicit-flags form, and the flag itself. The
+  isolated build used this patch alone.
 
-**1.4 Hidden fix?** Record: this is hardening that removes a remotely or
-locally triggerable panic. The trigger is always an upstream producer of
-malformed skbs. The consequence fixed here is a crash of the whole
-system.
+## Phase 4 — Mailing lists
 
-## Phase 2: Diff
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. The recovered
+  submissions were v1 **10/10** on August 21, v2 **7/8** on September 3,
+  and v3 **7/8** on September 7. All three contain the same conncount
+  change. The September 11 net-next posting also matches. I found no
+  conncount-specific objection, requested change, or independent test in
+  the recovered messages. [Original v3
+  submission](https://lore.kernel.org/netfilter-
+  devel/20260907185552.1422008-7-pablo@netfilter.org/) · [Net-next
+  posting](https://lists.openwall.net/netdev/2026/09/11/149)
+- **4.2 Record:** `b4 dig -w` identified Pablo and `netfilter-
+  devel@vger.kernel.org`. The net-next posting also copied `netdev` and
+  Netfilter maintainer Florian Westphal. The recipient lists establish
+  who received it. I found no independent review endorsement. [Posting
+  headers](https://lists.openwall.net/netdev/2026/09/11/149)
+- **4.3 Record:** There is no linked bug or reporter to follow. I could
+  not verify a production incident or a count of affected users.
+- **4.4 Record:** The cover letter describes a group of Netfilter memcg-
+  accounting changes. The other patches edit separate allocation sites.
+  [Cover letter](https://lists.openwall.net/netdev/2026/09/11/154)
+- **4.5 Record:** I could not verify a stable-specific nomination or
+  objection. The direct stable archive search returned HTTP 403, the
+  alternate b4 query returned 404, and the indexed search produced no
+  relevant stable discussion.
 
-**2.1 Inventory.** Record: one file, `net/core/skbuff.c`, +21/−4, all
-inside `skb_segment()`. Surgical.
+## Phase 5 — Code semantics
 
-**2.2 Hunk by hunk.**
+- **5.1 Record:** `nf_conncount_init()` is the only modified function.
+- **5.2 Record:** A tree-wide C call-site search found two direct
+  callers. `connlimit_mt_check()` allocates state per xtables match.
+  `ovs_ct_limit_init()` allocates state per network namespace when Open
+  vSwitch conntrack and conncount support are active.
+  [xtables](/home/sasha/linux-cve/net/netfilter/xt_connlimit.c:78) ·
+  [Open vSwitch](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1600)
+- **5.3 Record:** The initializer allocates the object, initializes 256
+  roots, obtains a hash seed, and initializes GC work.
+  `nf_conncount_destroy()` disables the work, destroys the trees, and
+  calls `kvfree(data)`. The omitted charge therefore lasts for the
+  object’s lifetime. [Object layout](/home/sasha/linux-
+  cve/net/netfilter/nf_conncount.c:35) ·
+  [Destruction](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:736)
+- **5.4 Record:** IPv4 and IPv6 table replacement validate each match
+  through `xt_check_match()`, which invokes its `checkentry` callback.
+  The Open vSwitch per-net callback calls `ovs_ct_init()`, then
+  `ovs_ct_limit_init()`. Both are setup paths. Packet processing uses
+  the previously allocated state. [xtables dispatch](/home/sasha/linux-
+  cve/net/netfilter/x_tables.c:563) · [Open vSwitch per-net
+  setup](/home/sasha/linux-cve/net/openvswitch/datapath.c:2711)
+- **5.5 Record:** The enclosing xtables table allocation already uses
+  `GFP_KERNEL_ACCOUNT`. Native nftables connlimit also charges its
+  separately allocated list during initialization. The candidate covers
+  the shared backend object only. Packet-path tuple and tree-node
+  allocations are separate sites. [xtables table](/home/sasha/linux-
+  cve/net/netfilter/x_tables.c:1278) · [Native nftables
+  list](/home/sasha/linux-cve/net/netfilter/nft_connlimit.c:74) ·
+  [Packet-path allocations](/home/sasha/linux-
+  cve/net/netfilter/nf_conncount.c:465)
 
-| Check | Location | Before | After |
-|---|---|---|---|
-| `skb_headlen(list_skb) > len` | before `skb_clone()` | BUG |
-`err=-EINVAL; goto err`. Nothing is allocated yet; `segs` gets
-`kfree_skb_list`. |
-| `i >= nfrags` | after `skb_clone()`, before the clone is linked | BUG
-| `kfree_skb(nskb)`, then `goto err`. Same pattern as the existing
-`pskb_trim()` failure path a few lines below. |
-| `!nfrags` | SG loop | BUG | `goto err` |
-| `!list_skb->head_frag` | SG loop | BUG | `goto err` |
+## Phase 6 — Local applicability
 
-In the SG loop, `nskb` is already linked into `segs`. The state is
-identical to the existing "too many frags" `-EINVAL` path a few lines
-further down, which also just does `goto err`.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The uncharged allocation is present at line 695.
+  [Local source](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695)
+- **6.2 Record:** The working file, `HEAD` blob, and candidate parent
+  blob all matched `4292c3d9addde`. `git apply --check --index` passed.
+  Applying the candidate in an isolated copy produced the expected
+  `eca7a8d330ce6` blob. No adjustment is required.
+- **6.3 Record:** I found no equivalent local fix. The file-history
+  search’s “accounting” hit, `35d8deb80c30`, concerns counting network
+  connections. The allocation itself still uses the default flags.
 
-**2.3 Bug class.** Record: crash/DoS (BUG on attacker- or packet-
-influenced input) becomes an error return. In every case the function
-bails out instead of carrying on, so no out-of-bounds access follows.
+## Phase 7 — Subsystem
 
-**2.4 Quality.** Record: obviously correct, minimal, and no new API. It
-only takes effect where BUG would have fired. `DEBUG_NET_WARN_ON_ONCE`
-means `panic_on_warn` production systems don't panic either; that was
-the v1→v2 change requested by Willem de Bruijn and Fernando Fernandez
-Mancera.
+- **7.1 Record:** **IMPORTANT.** This is Netfilter connection-counting
+  infrastructure shared with Open vSwitch. The affected population is
+  limited to configurations and operations that instantiate this object.
+  [Netfilter build selection](/home/sasha/linux-
+  cve/net/netfilter/Makefile:81) · [Open vSwitch configuration
+  guard](/home/sasha/linux-cve/net/openvswitch/conntrack.c:2045)
+- **7.2 Record:** The local 20-commit Netfilter history shows active
+  maintenance across conntrack, flowtables, nftables, and IPVS. The
+  file-specific history independently establishes that this allocation
+  policy predates the recent work.
 
-## Phase 3: Git history
+## Phase 8 — Impact and risk
 
-**3.1 Blame.** Record: the checks come from 1a4cedaf6549 (2014),
-9d8506cc2d7e (2013) and 13acc94eff12 (2018). All are long-standing and
-present in this tree.
+- **8.1 Record:** The users who benefit are those relying on kernel-
+  memory accounting for cgroups whose tasks configure xtables connlimit
+  matches or initialize the affected Open vSwitch namespace state.
+- **8.2 Record:** The charge is omitted on each qualifying
+  initialization, without a race or traffic prerequisite. Legacy rule
+  configuration requires `CAP_NET_ADMIN` in the relevant user namespace.
+  Network-namespace creation has its own namespace-relative capability
+  check. A host-unprivileged process can consequently reach the relevant
+  setup where namespace policy grants those capabilities. Deployment
+  frequency is unverified. [IPv4 capability check](/home/sasha/linux-
+  cve/net/ipv4/netfilter/ip_tables.c:1618) · [IPv6 capability
+  check](/home/sasha/linux-cve/net/ipv6/netfilter/ip6_tables.c:1632) ·
+  [Namespace capability check](/home/sasha/linux-
+  cve/kernel/nsproxy.c:221)
+- **8.3 Record:** **MEDIUM.** The verified failure is under-accounting
+  of resident kernel memory against the active cgroup’s budget. The
+  x86-64 build requested 4,184 bytes per object, so the omission grows
+  with the number of live objects. I found no evidence of a crash, host
+  OOM, or data corruption attributable to this site. [Memory-controller
+  limit semantics](/home/sasha/linux-cve/Documentation/admin-
+  guide/cgroup-v2.rst:1403)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  restores enforcement for a repeatable allocation with a lifetime
+  controlled by configuration. The main compatibility consequence is
+  that setup under a tight memory limit can encounter allocation
+  failure. Both callers already propagate the error and unwind their
+  preceding setup.
 
-**3.2 Fixes: target.** N/A, there is no Fixes: tag. Both cited producer
-fixes, d5dc1e69fd72 and 3382a1ed7f77, are ancestors of HEAD.
+## Phase 9 — Stable decision
 
-**3.3 Series.** Record: patch 2/8 of v2.
-- Patch 1/8 (c7d8bc3dd511, `pskb_expand_head`) touches a different
-  function. It is not a prerequisite; its absence only produces a 6-line
-  offset.
-- Patch 5/8 (56453199d28f) is already in 7.3.6 as 5fe6757584ab7.
-- Later follow-ups are independent: e447e46ce9766 (NULL `list_skb`),
-  7d02a2b237645 (KUnit tests) and c0073ae6e9d33 (comment updates). None
-  carries a Fixes: tag against this commit.
+- **9.1 Record:** The case for backporting rests on a verified
+  accounting omission, two reachable callers, existing error handling,
+  an exact source match, and a successful build. The limiting evidence
+  is the absence of a verified field incident or live memcg test. The
+  resource-accounting defect is directly visible in the code and
+  compiled allocator arguments.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-**3.4 Author.** Record: Josef Bacik is a regular contributor. Jakub
-Kicinski applied the series, and Willem de Bruijn (GSO expert) endorsed
-the approach.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both versions compiled.
+Disassembly and compile-time assertions verified the exact allocator
+flag change. Testing was at object-code level. |
+| Fixes a real user-affecting bug | PASS | A persistent allocation made
+on behalf of a cgroup omits its charge. |
+| Important issue | PASS | The omission weakens enforcement of a
+configured memory limit and accumulates across live instances. |
+| Small and contained | PASS | One allocation argument in one function.
+|
+| No new feature or API | PASS | Uses existing allocator and memcg
+behavior. |
+| Applies to this tree | PASS | Exact preimage, successful apply check,
+and successful patched-object build. |
 
-**3.5 Dependencies.** Record: none. `DEBUG_NET_WARN_ON_ONCE` exists at
-`include/net/net_debug.h:152`.
-
-## Phase 4: Mailing list
-
-**4.1 Thread.** Record:
-- `b4 dig` found v1 (2026-10-06, 9 patches) and v2 (2026-10-07, 8
-  patches); the applied version is v2.
-- In v1 review, Willem suggested `DEBUG_NET_WARN_ON_ONCE` so that
-  `panic_on_warn` systems don't panic, and Fernando agreed.
-- The one patch that was a real fix (stale bytes in
-  `skb_copy_and_csum_bits()`) was split out and sent to net with Cc:
-  stable. The remaining patches, this one included, went to net-next as
-  hardening. That is a mild signal that the author didn't nominate this
-  one for stable.
-- The Sashiko AI review raised a Medium finding: a NULL `list_skb` with
-  nested frag_lists can still oops. That is a separate, pre-existing gap
-  with no known in-tree producer, fixed later by e447e46ce9766. It does
-  not affect this patch's correctness. No NAKs.
-
-**4.2 Reviewers.** Record: netdev, Willem, Mina Almasry and Fernando
-were involved, and Jakub applied it.
-
-**4.3 Bug reports.** Record: 679f6929a66db shows
-`BUG_ON(skb_headlen(list_skb) > len)` firing on a production router
-("kernel BUG at net/core/skbuff.c:4917", forwarding TCP over VXLAN with
-generic XDP). 12d07c38e1b0f shows another `bpf_skb_adjust_room` path
-reaching a NULL dereference in `skb_segment`. So this function's
-assertions keep getting hit by new producers.
-
-**4.4 Related.** Record: the series is a sweep; this patch stands alone.
-
-**4.5 Stable list.** Record: `lei` found no stable discussion of this
-patch.
-
-## Phase 5: Semantics
-
-**5.1–5.4 Callers and reachability.** Record: `skb_segment()` is called
-by `tcp_gso_segment`, `udp_offload` (IPv4 and IPv6) and sctp. All check
-`IS_ERR` / `IS_ERR_OR_NULL`. The path is reached from
-`validate_xmit_skb` → `__skb_gso_segment` on forwarding and transmit.
-Inputs come from GRO, tun/tap virtio headers and bpf. Per d5dc1e69fd72,
-an unprivileged user can reach it from a user namespace.
-
-**5.5 Similar patterns.** Record: other BUG_ONs remain in `skbuff.c`;
-the rest of the series addresses them.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record: `git describe` gives v7.3.6. The four
-BUG_ONs are at `net/core/skbuff.c:4933`, `:4946`, `:5053` and `:5055`,
-identical to upstream's pre-image.
-
-**6.2 Apply.** Record: `git apply --check` succeeds; all three hunks
-apply at a 6-line offset.
-
-**6.3 Already applied?** Record: no, the tree has neither this fix nor
-an alternative.
-
-## Phase 7: Subsystem
-
-Record: net/core, CORE criticality. It is actively developed, and there
-have been many `skb_segment` fixes since v7.3.
-
-## Phase 8: Impact and risk
-
-- **Affected:** anyone who segments in software, which includes
-  forwarding, tunnels, tun/tap, bpf and veth.
-- **Trigger:** a malformed GSO skb from any present or future producer
-  bug. Some past producers were reachable without privileges.
-- **Failure mode:** kernel BUG, a full system crash. CRITICAL.
-- **Risk:** very low. 21 lines, and the existing error path only runs
-  where BUG would have fired.
-- **Ratio:** high benefit, very low risk.
-
-## Phase 9: Synthesis
-
-**For:**
-- Removes system-crash assertions that real systems have hit.
-- The error path is already proven in the same function.
-- Applies cleanly, with no dependencies.
-- Patch 5/8 of the same series is already in 7.3.y.
-
-**Against:**
-- No Cc: stable; the author sent it as net-next hardening.
-- The known producers are already fixed in 7.3.6.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug: PASS. A malformed packet panics the machine instead of
-   being dropped.
-3. Important: PASS. Crash/DoS.
-4. Small: PASS. +21/−4.
-5. No new features: PASS.
-6. Applies: PASS.
-
-**Exception category:** none.
+- **9.3 Record:** No exception category applies. This qualifies as a
+  resource-accounting correction.
+- **9.4 Record:** Backport the individual commit to v7.3.6. Its benefit
+  is independent of the other Netfilter accounting patches.
 
 ## Verification
 
-- [Phase 1] Read the upstream commit 7b32bee7db821 (`linus-next`). It is
-  in v7.4-rc1 and carries no Fixes:, Cc: stable or Reported-by: tags.
-- [Phase 2] Read the local `skb_segment()` and confirmed the error-path
-  state for each hunk, including the existing `-EINVAL` "too many frags"
-  exit.
-- [Phase 3] `git blame`: checks date from 2013, 2014 and 2018.
-  d5dc1e69fd72 and 3382a1ed7f77 are ancestors of HEAD. Of the series,
-  only patch 5/8 (local 5fe6757584ab7) is in 7.3.y.
-- [Phase 3] No upstream commit has a Fixes: tag referencing
-  7b32bee7db82.
-- [Phase 4] `b4 dig -a` found v1 and v2; the applied version is v2. Read
-  the v1 replies (Willem, Fernando, Mina's R-b) and the v2 Sashiko
-  review with its Medium finding.
-- [Phase 4] Read 679f6929a66db (production BUG at this exact check) and
-  12d07c38e1b0f. Both are in 7.3.6.
-- [Phase 4] `lei` search of the stable list found no discussion of this
-  patch.
-- [Phase 5] `git grep` of the callers in tcp, udp and sctp offload: all
-  handle `IS_ERR`.
-- [Phase 6] `git apply --check` on v7.3.6: clean, offset 6.
-  `DEBUG_NET_WARN_ON_ONCE` is defined at `include/net/net_debug.h:152`.
-- UNVERIFIED: the patched file was not compile-tested. It only uses
-  symbols already in the file, so I don't expect a problem.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject with a path-limited Git search. `git show -s
+--format=fuller` verified the author, body, and sole trailer. |
+| 2 | Compared the supplied blobs and checked `git show --numstat`. Read
+the local initializer, `default_gfp`, `kvzalloc_obj`, `kvzalloc`, and
+`GFP_KERNEL_ACCOUNT`. Together they establish the one-line scope,
+retained zeroing, and added charge. |
+| 3 | Ran line-limited blame, inspected both historical diffs, and
+checked ancestry against `HEAD` and release boundaries. Path-limited
+file, function, and author histories established the related changes.
+`MAINTAINERS` confirmed the author’s role. |
+| 4 | Ran `b4 dig` by hash and with `-a`, `-w`, and `-m`. The initial
+lookup encountered HTTP 503. The retry recovered a patch-ID match.
+Compared the three archived hunks, v3 mailbox, net-next posting, and
+cover letter. The direct stable-list check remained inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection for
+both callers, callback registration, permission checks, allocation and
+destruction, sibling allocations, and the separate packet path. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version, working-file
+hash, both commit blobs, the index-aware apply check, and local file
+history. All source-applicability checks passed. |
+| 7 | Checked Kconfig, Makefile selections, Open vSwitch guards, and the
+20 most recent path-limited Netfilter commits. |
+| 8 | Read the slab and page charging paths and cgroup documentation.
+Built baseline and patched `nf_conncount.o` in an isolated x86-64 copy
+with `CONFIG_MEMCG=y` and `CONFIG_NETFILTER_CONNCOUNT=y`. Initial
+partial-checkout builds lacked build-support headers. After restoring
+them, both builds passed. `objdump` showed a 4,184-byte request and a
+single changed immediate, `0xdc0` to `0x400dc0`. Compile-time assertions
+verified that the difference is exactly `__GFP_ACCOUNT`. |
+| 9 | Compared the findings with the checked-out stable rules. Live
+memcg behavior, deployment frequency, a production incident, and a
+stable-list endorsement remain unverified. None is assumed in the
+decision. |
 
 **YES**
 
- net/core/skbuff.c | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ net/netfilter/nf_conncount.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index cd3e24a05d8b3..339520b5824e7 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4967,7 +4967,11 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+diff --git a/net/netfilter/nf_conncount.c b/net/netfilter/nf_conncount.c
+index 4292c3d9addde..eca7a8d330ce6 100644
+--- a/net/netfilter/nf_conncount.c
++++ b/net/netfilter/nf_conncount.c
+@@ -692,7 +692,7 @@ struct nf_conncount_data *nf_conncount_init(struct net *net, unsigned int keylen
+ 	    keylen == 0)
+ 		return ERR_PTR(-EINVAL);
  
- 		if (hsize <= 0 && i >= nfrags && skb_headlen(list_skb) &&
- 		    (skb_headlen(list_skb) == len || sg)) {
--			BUG_ON(skb_headlen(list_skb) > len);
-+			if (unlikely(skb_headlen(list_skb) > len)) {
-+				DEBUG_NET_WARN_ON_ONCE(1);
-+				err = -EINVAL;
-+				goto err;
-+			}
+-	data = kvzalloc_obj(*data);
++	data = kvzalloc_obj(*data, GFP_KERNEL_ACCOUNT);
+ 	if (!data)
+ 		return ERR_PTR(-ENOMEM);
  
- 			nskb = skb_clone(list_skb, GFP_ATOMIC);
- 			if (unlikely(!nskb))
-@@ -4980,7 +4984,12 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 			pos += skb_headlen(list_skb);
- 
- 			while (pos < offset + len) {
--				BUG_ON(i >= nfrags);
-+				if (unlikely(i >= nfrags)) {
-+					DEBUG_NET_WARN_ON_ONCE(1);
-+					kfree_skb(nskb);
-+					err = -EINVAL;
-+					goto err;
-+				}
- 
- 				size = skb_frag_size(frag);
- 				if (pos + size > offset + len)
-@@ -5087,9 +5096,17 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 				skb_shinfo(nskb)->flags |= skb_shinfo(frag_skb)->flags & SKBFL_SHARED_FRAG;
- 
- 				if (!skb_headlen(list_skb)) {
--					BUG_ON(!nfrags);
-+					if (unlikely(!nfrags)) {
-+						DEBUG_NET_WARN_ON_ONCE(1);
-+						err = -EINVAL;
-+						goto err;
-+					}
- 				} else {
--					BUG_ON(!list_skb->head_frag);
-+					if (unlikely(!list_skb->head_frag)) {
-+						DEBUG_NET_WARN_ON_ONCE(1);
-+						err = -EINVAL;
-+						goto err;
-+					}
- 
- 					/* to make room for head_frag. */
- 					i--;
 -- 
 2.53.0
 
