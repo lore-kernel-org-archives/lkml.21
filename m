@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874445;
-	b=ElvUDbns/4XlntQDiT9NiuwyXz7vpGV+MsCwaTBcOxeTXRFk9F82dJt4Ir+TlsrzvqG5
-	 6V7ag4KffT3XJoff0N4/Mcv0dLn99d52UkaRcZ6NxJ231+5uPz4OEJSSaEhgWEWEpHzCa
-	 jSIc0u1vNvPk/uk/GNO8t5mMEMnYQeF9IEaXOPr5QC3GRb6cWGfVEVHtsx1fWD6fDFd11
-	 oY+32ZHlXQNoA4iU9vxU5G0DsjEnAT+lVADDawwAjgencwhVJTrJ0bxSK2NdgAmwloRbK
-	 wm+ukabCZeonqgWslKQWkZf3E5tTXQQihqs4hGn0IlXrUcf/aujt86a4tQLQvC9GHjA==
+	t=1797874448;
+	b=whOXZNSRxITGdwwCy3qrFti4FIUwp4cF9LoQ/6b1yeBlxjaSytjs48+u7ZQS1lIUoSJM
+	 MCJNIetwxteoG6REwXwbAqr5VRdFpDen9+eRYJtFpa1M2HpJ4+3WXRq7nfsdG/F8jCeIw
+	 0ihUorbNcfvgyen80ZDxlXLHXeXYZT5oXzrYQmSVDp83e/Sl/B5IUD56oo/csP1N62ZJK
+	 zw8D/CHUdgUds6VwGfLIDr/lMeofpMBUfE2gsoyEnrl3x97tocx7gERz0bYcv8iM94DvM
+	 5ZqRZlnfeHNejbFuI1+gRO6kB1wSq4+5qw5w8LsrvB2gWDPYVCmf91gpp2/qejFUU7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874448;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XIBpp8A4eot8IYT114mX5tDxuHZ6xQeMPID6RL6U7Lk=;
-	b=iRYxIqeAyGzZDIWyzphGoscMrNMryAy0l/7yCftmJ/CkhsHH69zK0GnNooBLjzdo4jhu
-	 QGXZu8TWRpKae044yUx5fNqGj/ooW6PJxpe4T2UnYwz8iXz14Pu30dDRbEwmUq/38ZsoI
-	 uOSmi5RAP80ePiMVcwx7/C7O6eJDf+PxLbMYl6p1ooWYVKfLBT1T9xp3S661nK3FC/SKS
-	 RL00TfJoXzx1c6YK9ISHUE2O3/+q7JzOvuj6SqPUhp/+p8pqN6TRiquB1ZHCAl1C0kdZk
-	 avnZ5lsXepfLtueT7M9gqtCMgkwux+XcINj+fvOgi+N0yshuKLPYHaN8Fzad0+czdag==
+	bh=KUgiohq5BGB8MQsnknW20dxggQpDTbFKHdccThas4ac=;
+	b=AbxkPm6bnUwdnqLjNMKp/H+EuRgpuBpNQ64Vkri+3PZUlfnC3cYe5dhJ9ljvjpXmAuC8
+	 6UEpnYcY1NXK8rtQBkzCfcC85UfM04MCrDR77SGcj/fQQqSZvZxKFLOHF6LnleLeghNRK
+	 z44yKeGbIVZFEWEGZC59rCl3oaAcJITPtgPduYblELdD/YggJY+K2LI+nhhfyecXzxToU
+	 rYsba+0gqlyPv7XYotb0JPELVGurA7eR3bh6jprjXGzXr55PQW+XvQzD1Ww8UvwOT5XbO
+	 YfQdQhVQxlTqsCDWT0rf/9+YIWFqKi5xofBDdnQ0B6rHr3zN7EEQ7NYwUGU4Msgm+9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ciW0V/dW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bz8478eT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A04D61168BB;
-	Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98202606F16D;
+	Mon, 21 Dec 2026 17:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciW0V/dW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7627F1F000E8;
-	Mon, 21 Dec 2026 17:34:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bz8478eT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207B61F000DA;
+	Mon, 21 Dec 2026 17:34:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874445;
-	bh=XIBpp8A4eot8IYT114mX5tDxuHZ6xQeMPID6RL6U7Lk=;
+	s=k20260515; t=1797874448;
+	bh=KUgiohq5BGB8MQsnknW20dxggQpDTbFKHdccThas4ac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ciW0V/dWqqK+ui5cbA2xJK+zsdj0OdSY/1OvffWMBWJwMFZ9QwJiDoVTzUQ284JH3
-	 ns5wJJmbOL26MGiAEhiErZL+ScZKO5tVionXa1pML6STF54zloh/s2FnmbA0CTtpSU
-	 t/97pR/YZJgYezJs/5xvJOCfhB/AjZXjODZDslXVJcphyDMX2/mh4QvhN+NoYm8cF0
-	 gNWkqIA10eal3yl37XA7v2YxOLuJnicqZkuzeIObF6VCZ8u7ryLfbBJCtb+Adn5ohN
-	 XvlNYJ7qRFkK4WOqmAWx07cpX98WaclSGVaeFAetor1W855+AKBTnMX3ngobswbzCL
-	 Aqt48GIK8dXAg==
+	b=bz8478eTcC8mVaf9tRUF44TOnGwBjUOLbvYvw/NdM5arYKHPMoTu/qoKANiY2hDcU
+	 ddOS0rt7Y5WtpvFpRMvdCMtphtGuZ22YlMKd2JbEpwf9utmWA7dMc7FRewrpHlYQ57
+	 10u/cvJ+tKkc23kAuq1VzuFmFZTocgbdeaDxfX3Grmau2pe5+uhLOYDaxO9BcwCzON
+	 rZ4CEt26MKaXsEda6MU14Wgr/jWxjcfrPuEeQhzOsAulFK0Ibc3vqvOWtrUn3Qcrp8
+	 5QmcJCW0mBw57ytXGCjnzi5N9la6pB1hcXIrROS0wIsQUnR0EihF/hW8zj1CN1BF5R
+	 bTrsQ5OGOyhHQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bruno Banelli <bbanelli@gmail.com>,
-	Yixun Lan <dlan@kernel.org>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Felix Fietkau <nbd@nbd.name>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kishon@kernel.org,
-	linux-phy@lists.infradead.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] phy: spacemit: enable K1 USB 2.0 PHY by default on ARCH_SPACEMIT
-Date: Mon, 21 Dec 2026 11:59:42 -0500
-Message-ID: <20261221171316.1184659-667-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: use the AP address as RA for a 4-addr MLO station
+Date: Mon, 21 Dec 2026 11:59:44 -0500
+Message-ID: <20261221171316.1184659-669-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,317 +75,315 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bruno Banelli <bbanelli@gmail.com>
+From: Felix Fietkau <nbd@nbd.name>
 
-[ Upstream commit 392101240b22256105da3b5af6348d1889c63112 ]
+[ Upstream commit b6f009284138884c4b07bbef7b07d780aa9b5daf ]
 
-PHY_SPACEMIT_K1_PCIE has "default ARCH_SPACEMIT", but
-PHY_SPACEMIT_K1_USB2, directly below it in the same file, does not.
-Since the symbol is also absent from arch/riscv/configs/defconfig, a
-plain "make defconfig" build for a SpacemiT K1 board ends up with the
-USB 2.0 PHY driver disabled.
+In 4-address mode, ieee80211_build_hdr() and ieee80211_check_fast_xmit()
+set A1 to sdata->deflink.u.mgd.bssid, which is not valid for an MLO
+connection.
 
-dwc3-generic-plat needs that PHY, so the result is a kernel with no
-working USB at all on boards such as the Milk-V Jupiter, where all four
-USB 3.0 type-A ports hang off the single dwc3 controller.
+Use sdata->vif.cfg.ap_addr instead, like the 3-address case does.
 
-Give it the same default as its sibling.
-
-Signed-off-by: Bruno Banelli <bbanelli@gmail.com>
-Reviewed-by: Yixun Lan <dlan@kernel.org>
-Link: https://patch.msgid.link/20260825065007.69353-3-bbanelli@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+Link: https://patch.msgid.link/20260930084819.3000572-2-nbd@nbd.name
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `392101240b222` to the checked-out Linux v7.3.6 tree.** With
-the Jupiter’s DWC3 controller and onboard hub drivers enabled, I
-verified that the local configuration still omits the USB2 PHY required
-by the controller. The patch changes exactly one generated configuration
-symbol, `PHY_SPACEMIT_K1_USB2`, from `n` to `y`. The prerequisite
-dependency fix is present, the patch applies cleanly, and the PHY driver
-compiles for RISC-V.
+**Backport `b6f009284138` to the checked-out v7.3.6 tree.** Both
+mac80211 transmit paths can put the wrong receiver address in four-
+address data frames from an MLO station. A focused test confirmed the
+mismatch in both paths and verified that the two-line fix selects the AP
+address for MLO while preserving the BSSID for non-MLO. The patched
+transmit object also compiled against this checkout.
 
-There is an important limit to the commit message’s claim. The stock
-v7.3.6 RISC-V defconfig also disables `USB_DWC3` and `USB_ONBOARD_DEV`.
-This patch fixes the missing PHY default. Restoring USB with an
-otherwise unmodified defconfig requires those drivers as well.
+## Phase 1 — Commit message
 
-## Phase 1 — Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: mac80211:` · `use` · Select the associated AP’s
+address as the receiver address (RA) for a four-address MLO station. |
+| 1.2 Tags | The commit has three trailers. `Signed-off-by: Felix
+Fietkau <nbd@nbd.name>`, `Link:
+https://patch.msgid.link/20260930084819.3000572-2-nbd@nbd.name`, and
+`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. The original
+email also carried a `Fixes:` trailer, documented in Phase 3. |
+| 1.3 Body | The author identifies an incorrect address in A1 of both
+the per-packet header and the cached header. The message gives no
+affected release, packet capture, crash, or end-user report. |
+| 1.4 Hidden fix | This is a protocol correctness fix. The subject says
+“use,” but the body identifies the wrong field and the existing three-
+address code supplies the correct comparison. |
 
-- **1.1 Record:** Subsystem `phy: spacemit`. Action `enable`. The stated
-  intent is to include the existing K1 USB2 PHY driver by default when
-  `ARCH_SPACEMIT` is enabled.
-- **1.2 Record:** `Signed-off-by: Bruno Banelli <bbanelli@gmail.com>`,
-  `Reviewed-by: Yixun Lan <dlan@kernel.org>`, `Link:
-  https://patch.msgid.link/20260825065007.69353-3-bbanelli@gmail.com`,
-  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The candidate has
-  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. [Original submission](https://patch.msgid.link/20260825065007
-  .69353-3-bbanelli@gmail.com)
-- **1.3 Record:** The author reports loss of USB on the Milk-V Jupiter
-  because DWC3 needs a PHY omitted from the default build. The commit
-  body gives no kernel version or trace. The cover letter reports a
-  hardware test on a Jupiter running mainline 7.2. [Series cover letter]
-  (https://lore.kernel.org/all/20260825065007.69353-1-
-  bbanelli@gmail.com/)
-- **1.4 Record:** This is a hardware functionality fix expressed as a
-  configuration default. The driver, its device-tree match, and its
-  consumer already exist locally.
+## Phase 2 — Diff
 
-## Phase 2 — Diff analysis
-
-- **2.1 Record:** One file, one hunk, one insertion, zero deletions. The
-  only file is [drivers/phy/spacemit/Kconfig](/home/sasha/linux-
-  cve/drivers/phy/spacemit/Kconfig:17). No function changes.
-- **2.2 Record:** Previously, leaving the USB2 PHY unspecified produced
-  `n`. Adding `default ARCH_SPACEMIT` produces `y` in the local SpacemiT
-  defconfig. An explicit `n` still wins. The change takes effect during
-  kernel configuration.
-- **2.3 Record:** The bug is a missing build-time default. The existing
-  Makefile includes `phy-k1-usb2.o` only when the symbol is enabled.
-  Without that object, the driver cannot register the PHY provider
-  described by the board. [PHY Makefile](/home/sasha/linux-
-  cve/drivers/phy/spacemit/Makefile:3)
-- **2.4 Record:** The patch preserves the existing Kconfig dependencies
-  and matches the adjacent PCIe/combo PHY default. Its regression
-  exposure is limited to configurations that newly include the existing
-  driver. The default applies to SpacemiT-enabled builds, including
-  multiplatform builds.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `net/mac80211/tx.c`, with two insertions and
+two deletions. Each hunk replaces the source of one `ETH_ALEN` copy. |
+| 2.2 Before and after | `ieee80211_build_hdr()` copies
+`vif.cfg.ap_addr` into `hdr.addr1` for ordinary four-address station
+data. `ieee80211_check_fast_xmit()` makes the same substitution in the
+cached header. Both previously copied `deflink.u.mgd.bssid`. |
+| 2.3 Mechanism | Association sets `ap_addr` from the AP multi-link
+device address for MLO and from the associated BSS’s BSSID otherwise.
+MLO setup allocates separate link structures. The embedded default link
+therefore cannot supply the connection-wide AP address. |
+| 2.4 Quality | The change matches the adjacent three-address branches
+and the existing four-address null-frame builder. It preserves the
+header layout, other address fields, locking, and allocation behavior.
+Regression risk is low. |
 
 ## Phase 3 — Git history
 
-- **3.1 Record:** Blame and the introducing diff identify
-  `fe4bc1a086383` as the commit that added the USB2 PHY symbol without a
-  default. Release ancestry places its first mainline release at v7.0
-  and confirms it is in local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes` target. Inspecting the
-  introduction directly confirmed the omission. The intervening local
-  dependency fix, `6436877fbdfc8`, added `depends on HAS_IOMEM` and
-  `select REGMAP_MMIO`.
-- **3.3 Record:** The file history also shows the PCIe driver move and
-  K3 combo PHY addition. The candidate was patch 2/2. Patch 1/2
-  addressed the build dependencies before enabling the driver more
-  widely.
-- **3.4 Record:** Bruno Banelli authored both patches. The local
-  `MAINTAINERS` file identifies reviewer Yixun Lan as the SpacemiT SoC
-  maintainer and committer Vinod Koul as the generic PHY maintainer.
-  [SpacemiT entry](/home/sasha/linux-cve/MAINTAINERS:23601) · [PHY
-  entry](/home/sasha/linux-cve/MAINTAINERS:10996)
-- **3.5 Record:** Upstream patch 1/2, `882af55e42a4`, is the candidate’s
-  parent. Local commit `6436877fbdfc8` supplies its changes. The local
-  Kconfig blob exactly matches the candidate’s preimage. No prerequisite
-  remains to backport.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both default-link reads trace to `bfd8403adddd`, the MLD
+data-structure reorganization. Both neighboring three-address reads
+trace to `8a9be422f5ff`. Ancestry checks place those changes in v6.0,
+together with initial MLO station association support in `81151ce462e5`.
+The checkout contains all three. |
+| 3.2 Origin of the omission | The committed message has no `Fixes:`
+trailer. The original submission names `8a9be422f5ff` (“wifi: mac80211:
+tx: use AP address in some places for MLO”). Its diff confirms that it
+converted the three-address branches in both functions and left the
+four-address branches using the default link. |
+| 3.3 Related history | Local commit `26ecca35d1e61` fixes A2 on an AP
+transmitting to a non-MLO four-address station. The candidate fixes A1
+in the opposite direction. The two local station-side reads still need
+correction. |
+| 3.4 Author | Felix Fietkau authored the original mac80211 AP/client
+four-address support in `f14543ee4d06` and the related AP-side
+correction. `MAINTAINERS` lists Johannes Berg, who signed off and
+committed this change, as the mac80211 maintainer. |
+| 3.5 Prerequisites | The AP address field, its association-time
+initialization, and both transmit paths exist locally. The candidate
+applies independently of its series companion. |
 
-## Phase 4 — Mailing-list research
+## Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched v2 patch 2/2 by patch ID. `b4 dig -a`
-  listed v2. The cover letter and a separate archive search confirmed v1
-  was a single patch. V2 added the dependency fix first and retained the
-  original default change. The v2 thread contains Yixun Lan’s review and
-  Vinod Koul’s acceptance. Automated feedback raised issues in the
-  sibling PCIe and K3 entries. I found no NAK or stable nomination for
-  this hunk in the retrieved discussion.
-  [V1](https://lore.kernel.org/linux-
-  riscv/20260825052158.66367-1-bbanelli@gmail.com/) · [V2 review](https:
-  //lore.kernel.org/all/20260825230724-GKF631715@kernel.org/)
-- **4.2 Record:** `b4 dig -w` listed Vinod Koul, Neil Armstrong, Yixun
-  Lan, Ze Huang, Alex Elder, and the PHY, RISC-V, SpacemiT, and kernel
-  mailing lists. Yixun provided the recorded review.
-- **4.3 Record:** The cover letter supplies one first-hand report from
-  the author. I found no separate bug report or independent hardware
-  test of this candidate in the retrieved thread. The author’s hardware
-  result and the local configuration test are distinct evidence.
-  [Hardware report](https://lore.kernel.org/all/20260825065007.69353-1-
-  bbanelli@gmail.com/)
-- **4.4 Record:** The two-patch order matters because newly default-
-  enabled builds need the MMIO and regmap dependencies. Both are present
-  locally. [Companion patch](https://lore.kernel.org/all/20260825065007.
-  69353-2-bbanelli@gmail.com/)
-- **4.5 Record:** Stable-archive searches found the dependency patch and
-  its release diff. I found no discussion giving a technical reason to
-  accept or reject the default change. [Stable dependency patch](https:/
-  /lore.kernel.org/stable/20261118150332.399414932@linuxfoundation.org/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
+to v1, patch 2/2, dated September 30, 2026. `b4 dig -a` and a newer-
+revision check found one revision of this change. The retrieved thread
+contained the two submissions and no review replies, objections, or
+stable nomination. [Original submission](https://lore.kernel.org/linux-
+wireless/20260930084819.3000572-2-nbd@nbd.name/) |
+| 4.2 Recipients | Felix sent the patch to `linux-
+wireless@vger.kernel.org` and copied Johannes Berg at
+`johannes@sipsolutions.net`. The commit records Berg’s sign-off. There
+is no separate `Reviewed-by:` or `Tested-by:` trailer. |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+contains the address-selection diagnosis. There is no separate reporter,
+reproducer, or count of affected users in the retrieved thread. |
+| 4.4 Series | Patch 1/2 addressed the AP-side transmitter address.
+Felix later reposted that change separately. The station-side
+candidate’s two assignments do not use the companion’s AP address-
+selection helper. [Original companion](https://lore.kernel.org/linux-
+wireless/20260930084819.3000572-1-nbd@nbd.name/) · [Separate
+posting](https://lore.kernel.org/linux-
+wireless/20261007105249.1234601-1-nbd@nbd.name/) |
+| 4.5 Stable discussion | Stable-list searches for the subject phrase
+and the four-address/default-link diagnosis returned no matches. [Stable
+archive search](https://lore.kernel.org/stable/?q=s%3A%22use+the+AP+addr
+ess+as+RA%22) |
 
 ## Phase 5 — Code semantics
 
-- **5.1 Record:** No functions are modified or added. The relevant
-  existing functions are the PHY provider probe and the DWC3 consumer
-  probe.
-- **5.2 Record:** Platform-device matching calls
-  `spacemit_usb2phy_probe()` for `spacemit,k1-usb2-phy` and
-  `dwc3_generic_probe()` for `spacemit,k1-dwc3`. Jupiter enables both
-  nodes and specifies host mode. [PHY match and
-  probe](/home/sasha/linux-cve/drivers/phy/spacemit/phy-k1-usb2.c:184) ·
-  [Jupiter device tree](/home/sasha/linux-
-  cve/arch/riscv/boot/dts/spacemit/k1-milkv-jupiter.dts:446)
-- **5.3 Record:** The provider probe gets the clock, maps the registers,
-  initializes regmap, creates the PHY, and registers it. The consumer
-  follows `dwc3_generic_probe()` → `dwc3_core_probe()` →
-  `dwc3_core_init()` → `dwc3_core_get_phy()` → `devm_phy_get()`. [DWC3
-  glue](/home/sasha/linux-cve/drivers/usb/dwc3/dwc3-generic-plat.c:153)
-  · [DWC3 PHY lookup](/home/sasha/linux-
-  cve/drivers/usb/dwc3/core.c:1588)
-- **5.4 Record:** The controller’s `usb2-phy` phandle points to
-  `usbphy2`. For a declared PHY with no registered provider, lookup
-  returns `-EPROBE_DEFER`. DWC3 propagates that error, so host
-  initialization cannot complete while the provider is missing. This is
-  a device-probe path during boot or driver binding. [SoC
-  wiring](/home/sasha/linux-
-  cve/arch/riscv/boot/dts/spacemit/k1.dtsi:1304) · [Provider
-  lookup](/home/sasha/linux-cve/drivers/phy/phy-core.c:640)
-- **5.5 Record:** The sibling K1 PCIe/combo PHY already uses `default
-  ARCH_SPACEMIT`. Its relevance is concrete: the same DWC3 node
-  references that provider for `usb3-phy` and the affected provider for
-  `usb2-phy`. [Sibling default](/home/sasha/linux-
-  cve/drivers/phy/spacemit/Kconfig:12)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `ieee80211_build_hdr()` constructs a header for an
+individual frame. `ieee80211_check_fast_xmit()` constructs the reusable
+station transmit header. |
+| 5.2 Callers | The direct callers of `ieee80211_build_hdr()` are
+`__ieee80211_subif_start_xmit()` and `ieee80211_build_data_template()`.
+Direct fast-cache callers cover TX preparation, station insertion and
+state changes, power-save transitions, key changes, IBSS station
+updates, and the interface-wide and device-wide cache refresh functions.
+The changed branch selects station interfaces. |
+| 5.3 Callees and effects | The normal builder pushes the constructed
+header into the skb. The fast builder duplicates its template with
+`kmemdup()` and publishes it through `sta->fast_tx`. Fast transmission
+copies that template and fills A3 and A4 from the Ethernet frame, so the
+cached A1 persists into subsequent packets. |
+| 5.4 Reachability | The station network device’s `ndo_start_xmit`
+reaches `ieee80211_subif_start_xmit()`, then
+`__ieee80211_subif_start_xmit()`. That function looks up the AP by
+`vif.cfg.ap_addr`, tries fast TX when eligible, and otherwise calls the
+normal builder. Ordinary traffic on a configured interface reaches these
+paths. |
+| 5.5 Comparable code | Both three-address station branches and
+`ieee80211_send_4addr_nullfunc()` already use `vif.cfg.ap_addr` for A1.
+A separate default-link lookup exists when toggling four-address mode
+after association in `cfg.c`. Its runtime impact was not established
+here. |
 
 ## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local driver and board wiring exist. The stock
-  RISC-V defconfig enables `ARCH_SPACEMIT` and omits the USB2 PHY
-  selection. Config generation confirmed the omission.
-- **6.2 Record:** `git apply --check` succeeded. I applied the exact
-  diff in a temporary source copy and built the RISC-V PHY object and
-  Jupiter DTB successfully. No backport adjustment was needed.
-- **6.3 Record:** Neither the local Kconfig nor the RISC-V defconfig
-  supplies an equivalent fix. The generated configurations show
-  precisely what this candidate changes.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Both incorrect reads are present. [Per-packet
+A1](/home/sasha/linux-cve/net/mac80211/tx.c:2973) · [Cached
+A1](/home/sasha/linux-cve/net/mac80211/tx.c:3323) |
+| 6.2 Apply and build | The upstream commit diff applies cleanly with
+standard Git context, and the patched `tx.o` compiled. The supplied
+20-line-context rendering fails a strict apply at the second hunk
+because its trailing AP-VLAN context has changed. Reducing context
+succeeds with the exact same two replacements. No code adaptation is
+required. |
+| 6.3 Equivalent fix | The local history search and direct inspection
+found no equivalent station-side fix. The nearby AP-side change accounts
+for the context difference. |
 
-| v7.3.6 RISC-V configuration | DWC3 | Onboard hub driver | USB2 PHY
-before | USB2 PHY after |
-|---|---:|---:|---:|---:|
-| Stock defconfig | `n` | `n` | `n` | `y` |
-| Defconfig with DWC3 enabled | `y` | `n` | `n` | `y` |
-| Defconfig with DWC3 and onboard hub enabled | `y` | `y` | `n` | `y` |
+## Phase 7 — Subsystem
 
-In each row, `scripts/diffconfig` found only the PHY change. The third
-row establishes the standalone benefit even after accounting for the
-other omissions in stock defconfig.
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **Peripheral, platform-specific.** The change is in
-  the SpacemiT PHY configuration. Its user-visible consequence is loss
-  of a board’s USB host ports.
-- **7.2 Record:** The local subsystem history shows active maintenance,
-  including K3 PHY support, a clock-handling fix, and the K1 Kconfig
-  dependency repair. The proposed hunk is confined to the existing K1
-  USB2 entry.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — mac80211 is shared wireless
+networking code. The affected branch serves four-address station traffic
+using mac80211 header construction. |
+| 7.2 Activity | The latest 20 local mac80211 changes include active
+work on TX, encryption, queues, and AP addressing. Blame dates this
+particular omission to the original MLO conversion. |
 
 ## Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users run a SpacemiT configuration that
-  relies on this PHY and leaves its value to Kconfig. The Jupiter board-
-  enablement commit identifies four downstream VL817 ports: two rear USB
-  3 Type-A sockets and two ports on the front-panel header. This
-  corrects the candidate’s description of four Type-A sockets. [Board-
-  enablement commit](https://git.kernel.org/pub/scm/linux/kernel/git/tor
-  valds/linux.git/commit/?id=dce01d8585a22f708b5f1eb621cacd9878258ac8) ·
-  [Milk-V hardware documentation](https://milkv.io/docs/jupiter/getting-
-  started/hardware)
-- **8.2 Record:** The failure requires a controller using the declared
-  PHY and a kernel configuration that omitted its provider. It is
-  deterministic at probe time and needs no unprivileged userspace
-  action.
-- **8.3 Record:** **High functional severity on the affected board.**
-  Losing the DWC3 host prevents use of its downstream ports. The
-  evidence establishes a peripheral outage. It does not establish a
-  kernel crash, corruption, or security issue.
-- **8.4 Record:** **High benefit for affected configurations, low
-  regression risk.** One default supplies a required driver. I verified
-  that an explicit opt-out still works and that `COMPILE_TEST=y` with
-  `ARCH_SPACEMIT=n` leaves the driver disabled. The paired builds
-  isolate the benefit to the intended symbol.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of mac80211 MLO stations configured for four-
+address traffic, including stations bridging a network behind them. The
+local configuration enables `CONFIG_MAC80211`. |
+| 8.2 Trigger | Ordinary non-TDLS, non-control-port data on such an
+association takes the affected software header path. Enabling four-
+address mode through nl80211 requires `CAP_NET_ADMIN` in the relevant
+namespace. Once configured, ordinary unprivileged traffic can exercise
+it. The wrong selection is deterministic when the two address values
+differ. |
+| 8.3 Severity | **HIGH for connectivity in the affected
+configuration.** The focused test demonstrated an incorrect A1 in both
+paths. One concrete packet-loss mechanism follows from the code:
+software CCMP authenticates A1, and the receiver drops a frame if
+verification against the reconstructed MLD header fails. An over-the-air
+loss rate was not measured. |
+| 8.4 Trade-off | The benefit is correcting a repeatable error in
+ordinary data traffic. The risk is low because the change selects an
+existing, initialized field, and the non-MLO checks passed for both
+transmit paths. |
 
 ## Phase 9 — Synthesis
 
-- **9.1 Record:** The case for backporting rests on the verified missing
-  provider, the local board wiring, the author’s hardware report,
-  maintainer review, satisfied dependencies, clean application, and
-  successful object build. The limitations are the separate stock-
-  defconfig omissions and the absence of a v7.3.6 hardware boot test.
-  The latter leaves end-to-end USB enumeration unverified.
-- **9.2 Record:** The six requested criteria, assessed against the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6), are:
+**9.1 Record:** The local code, association semantics, historical
+omission, and before-and-after header test support backporting. The
+principal limits are the narrow affected configuration and the lack of
+an end-to-end radio test or field report. The wider-context apply
+failure is mechanical and was resolved without changing either
+replacement.
+
+**9.2 Record:** Applying the requested stable criteria gives the
+following results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Paired configuration tests,
-successful PHY build, author’s board test report |
-| Real user-affecting bug | PASS | Omitted provider for an enabled,
-board-described host controller |
-| Important issue | PASS | Loss of the controller’s downstream USB ports
-|
-| Small and contained | PASS | One insertion in one Kconfig entry |
-| No new feature or API | PASS | The change selects an existing driver
-by default |
-| Applies to the local tree | PASS | Exact preimage, clean apply,
-prerequisite present |
+| Obviously correct and tested | PASS | Field semantics, patched-object
+build, and focused execution of both four-address header blocks. |
+| Fixes a real user-facing bug | PASS | Both original blocks produced an
+incorrect RA for distinct MLO addresses in the station data path. |
+| Important issue | PASS | Incorrect addressing can prevent delivery of
+protected data in an existing networking mode. |
+| Small and contained | PASS | Two one-line substitutions in one file. |
+| No new feature or API | PASS | Uses an existing field for an existing
+frame format. |
+| Applies to this tree | PASS | Standard-context diff applied and
+compiled against v7.3.6. |
 
-- **9.3 Record:** No special exception is needed. This is an ordinary
-  hardware-functionality fix delivered through Kconfig.
-- **9.4 Record:** The standalone benefit is sufficient for v7.3.6: a
-  kernel configured with the controller and hub can still omit the
-  required PHY, and this patch corrects that omission at low risk.
+**9.3 Record:** No exception category is needed. This is a functional
+networking fix.
+
+**9.4 Record:** The verified address error and the low-risk correction
+justify backporting to this checkout.
 
 ## Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Located the upstream commit by path-limited subject search. `git
-show` verified its author, body, trailers, and link. |
-| 2 | `git show --numstat --patch` verified the single insertion. Read
-the local Kconfig, Makefile, and Kconfig default-value rules. |
-| 3 | Used line-limited blame, introducing and companion diffs, release
-ancestry, path-limited file and author history, parent and blob IDs, and
-`MAINTAINERS` to verify origin, series order, roles, and prerequisites.
-|
-| 4 | Used `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v2 mbox, cover
-letter, and review. Direct web access to lore failed, and one v1 archive
-request returned HTTP 503. A subsequent archive request retrieved v1.
-Stable subject and symbol searches found the companion patch and release
-diff. |
-| 5 | Semcode was unavailable. Source searches and direct reads traced
-the DT matches, provider registration, DWC3 probe, named PHY lookup, and
-deferred-probe return. |
-| 6 | Checked `git describe HEAD`, the top-level Makefile, local file
-history, patch preimage, and `git apply --check`. Generated and compared
-all three before/after configurations. Initial object-build attempts
-lacked inputs in the temporary source export. After supplying those
-files from `HEAD`, the PHY object and Jupiter DTB both built
-successfully. The reviewed checkout files were unchanged. |
-| 7 | Read the path-limited PHY and SpacemiT histories to verify
-subsystem scope and recent activity. |
-| 8 | Cross-checked Jupiter’s wiring against board commit
-`dce01d8585a22`, the DTS, the VL817 match in the onboard hub driver, and
-the hardware manual. Generated the explicit-disable and non-SpacemiT
-compile-test configurations. |
-| 9 | Checked each criterion against the local stable rules.
-**Unverified:** USB enumeration on physical Jupiter hardware running the
-patched v7.3.6 kernel and the total number of affected users. |
+| 1 | Located the matching commit with a path-limited subject search.
+`git show -s --format=fuller` confirmed the author, committer, body, and
+three trailers. |
+| 2 | `git show --numstat` and the contextual diff confirmed the two
+replacements. Checked the field definition, association assignments, and
+allocation of separate MLO links. [Field definition](/home/sasha/linux-
+cve/include/net/mac80211.h:2122) · [Association address
+selection](/home/sasha/linux-cve/net/mac80211/mlme.c:10362) · [Link
+setup](/home/sasha/linux-cve/net/mac80211/link.c:315) |
+| 3 | Ran bounded blame on both sites, inspected the historical diffs
+and author history, and checked ancestry with `git merge-base --is-
+ancestor`. Path-limited file, function, and subject searches
+distinguished the local AP-side fix. Checked the maintainer entry.
+[mac80211 maintainership](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then `b4 mbox -c`. Read the
+two archived messages, including the submission-only `Fixes:` trailer.
+Direct web fetches failed, but `b4` retrieved the thread, and direct
+archive searches returned the wireless and stable results recorded
+above. |
+| 5 | Semcode was unavailable. Used `git grep` and function-body
+inspection to trace callers, skb construction, cache publication and
+use, and the comparable null-frame path. [TX
+dispatch](/home/sasha/linux-cve/net/mac80211/tx.c:4530) · [Cached header
+use](/home/sasha/linux-cve/net/mac80211/tx.c:3888) · [Four-address null
+frame](/home/sasha/linux-cve/net/mac80211/mlme.c:2863) |
+| 6 | Verified the tag, HEAD, Makefile version, and both local reads.
+Tested standard and extended-context application, applied the patch to a
+temporary copy of HEAD’s `tx.c`, and compiled it with Kbuild against
+this checkout. The tracked source file has no diff. |
+| 7 | Checked the mac80211 Makefile, local configuration, `MAINTAINERS`,
+and the last 20 path-limited subsystem commits. |
+| 8 | Checked nl80211 mode validation and permissions, the network-
+device transmit entry, and the CCMP authentication and receive-drop
+paths. A compiled harness executed the two extracted four-address blocks
+with controlled addresses. Before the patch, both MLO cases mismatched.
+Afterward, both matched. Both non-MLO cases matched before and after.
+[Mode validation](/home/sasha/linux-cve/net/wireless/nl80211.c:5001) ·
+[TX authentication data](/home/sasha/linux-cve/net/mac80211/wpa.c:357) ·
+[RX address translation](/home/sasha/linux-cve/net/mac80211/rx.c:5245) ·
+[CCMP verification](/home/sasha/linux-cve/net/mac80211/wpa.c:589) |
+| 9 | Compared the evidence with the checkout’s stable rules.
+**Unverified** items are end-to-end radio behavior, the number of
+affected users, and independent hardware testing. The demonstrated
+result is the header correction in both transmit paths. |
 
 **YES**
 
- drivers/phy/spacemit/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ net/mac80211/tx.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/phy/spacemit/Kconfig b/drivers/phy/spacemit/Kconfig
-index cd7ae48d8ea2f..b5f36621b2075 100644
---- a/drivers/phy/spacemit/Kconfig
-+++ b/drivers/phy/spacemit/Kconfig
-@@ -22,6 +22,7 @@ config PHY_SPACEMIT_K1_USB2
- 	depends on USB_COMMON
- 	select GENERIC_PHY
- 	select REGMAP_MMIO
-+	default ARCH_SPACEMIT
- 	help
- 	  Enable this to support K1 USB 2.0 PHY driver. This driver takes care of
- 	  enabling and clock setup and will be used by K1 udc/ehci/otg/xhci driver.
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 25a4050450058..65b4cb501ebce 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2983,7 +2983,7 @@ static struct sk_buff *ieee80211_build_hdr(struct ieee80211_sub_if_data *sdata,
+ 			fc |= cpu_to_le16(IEEE80211_FCTL_FROMDS |
+ 					  IEEE80211_FCTL_TODS);
+ 			/* RA TA DA SA */
+-			memcpy(hdr.addr1, sdata->deflink.u.mgd.bssid, ETH_ALEN);
++			memcpy(hdr.addr1, sdata->vif.cfg.ap_addr, ETH_ALEN);
+ 			memcpy(hdr.addr2, sdata->vif.addr, ETH_ALEN);
+ 			memcpy(hdr.addr3, skb->data, ETH_ALEN);
+ 			memcpy(hdr.addr4, skb->data + ETH_ALEN, ETH_ALEN);
+@@ -3333,7 +3333,7 @@ void ieee80211_check_fast_xmit(struct sta_info *sta)
+ 			fc |= cpu_to_le16(IEEE80211_FCTL_FROMDS |
+ 					  IEEE80211_FCTL_TODS);
+ 			/* RA TA DA SA */
+-			memcpy(hdr->addr1, sdata->deflink.u.mgd.bssid, ETH_ALEN);
++			memcpy(hdr->addr1, sdata->vif.cfg.ap_addr, ETH_ALEN);
+ 			memcpy(hdr->addr2, sdata->vif.addr, ETH_ALEN);
+ 			build.da_offs = offsetof(struct ieee80211_hdr, addr3);
+ 			build.sa_offs = offsetof(struct ieee80211_hdr, addr4);
 -- 
 2.53.0
 
