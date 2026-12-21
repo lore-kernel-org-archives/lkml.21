@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869847;
-	b=FgAVXemCuB811JYu6Qhk1Xqtrll+sE8oV3eFqV7TWvmC6X6T5sFxeop1ifgYmhVUAp2M
-	 6L2jUOQodHUM/NHTRg6FXqY0fftzyBpPk7g48wWPTS5ek4Or9FXZ606vvcQdsM4Hmv3bl
-	 Ez4oCgJQL3F36l1y9j7w4E9gnoDWiPD2E9VudhJFNeitLA0wwA+FCjs4m6Txgb1bgSngZ
-	 dYqpSk/N9aP8hSPmLhRBDa8uqMkRgYgkdQhfA4NvlfkawFlc0oTK9mcs3MkfodhrBKD9/
-	 56IMksBLCGAKO6mkJNJUe+DPmcevsLQMlVQkRzoatf8Bkj8TrVmHSrJ1+lw78WdbX2A==
+	t=1797869877;
+	b=NJxAWaEW02xwHhvqwQVO2ix3loGeBZc+r0NyDQn6r2qeidZvnxbfcZSX4Lu8YsCWavx1
+	 DSnniY5VtEMSA4AGr92PvP/V5btxvTeWpeq6n8SD93h6eBYrHxxaeRbI709DzQaGlwfEU
+	 2bjlVz4D63YyI/Rs/ZdKHaAJ9N9JJNSJsJdjYObPDqQI61k8UqzIyv47QJbIZ1ACw0j2z
+	 JLqYc7Grrh5/VLcbnI0r7tQ8zvqHzkn2XLrDNndsGXnvvsiGVfTwuTkwoz2di84tHo+cZ
+	 2x87+yQ91unoDfNr6lKQQqmh4bGEAAfo4f0GlfLgd/f7hcU7tswqYw+8T7f7NgXpVhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869847;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lokzuDH29vEGPsWQb03oEOJfk1gQ6TdF6n9+9TV7rMU=;
-	b=cRbtOEPAVuDQCAl7SWrRjhBu80talDVZI+ma0kfInwx2WqJM72nSoFjWP5ilT1snPI8V
-	 zJDxfUapkpDryrFeMQ12YvF+azg5dVBQj0QZwy1+jh6wGlPzlpIU17K16SBiKQXQTGC0O
-	 PE3AmFQwKJ2Esb2vuHF0QSeL3TifB9p90Ngr1DQ7OElC5QkOm/aBshBfCF/fvCXI89CiG
-	 GLEFXZSOr8LYyn8wTy3g7/R9P1cR5RWUSP+h91kqmnuPcxIAxG3g0QaThy2tdSIJWxzOp
-	 MHmG3fTAVY8vPqHXTyf/bNh1OBFt2dCV+1U5Gw4/NrnFTfiqlMv+0tNNrm72fa6w0AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869877;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=g9BccaTaDTNBWOsv/WUPCzmFjXNM1/xHjI53/3xOwS4=;
+	b=sR5jDBoofmEjkhA0O2idsDq/KdytoiFaJh4vZJlL5cVfbtlIMi93i4JaPNM9/TrZdrHl
+	 dYAsVliVOcMxXXFPljft38/4z1TnOAN56eGsuriC1A0zmGloAO9faDbv0psKIYWk6EH8t
+	 PPkM4iT0RD1DRJvvJJlLdmVG5eDL9IAyw703w056alP6D1O6KwDbFetlOKP+iHUlIuayT
+	 Qf1LiiUt26joHzbBdHSXX7hRXbfEmWKve42TT7K+FOf1Xe0pswlCFf6V7TZ3RtZRv2OZQ
+	 GGt+0NNIvxdsIV7BBn48dBYoXqGb21blJtbcDJE/4LKuqRbRniLcAmWwSnVIN2WxTOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PfaPLCE1;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9pw0GdA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468A7606A338;
-	Mon, 21 Dec 2026 16:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468A7606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA66606A31A;
+	Mon, 21 Dec 2026 16:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PfaPLCE1
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797869842; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=lokzuDH29vEGPsWQb03oEOJfk1gQ6TdF6n9+9TV7rMU=;
-	b=PfaPLCE1Jbjd6VUhomNpIfkaEYksyQm+VmOX/BI3t8DJveG2ch9XyykgzP8oU1R5WEIA4KyASfaYRO1sQOgDfCbpfLXFLJGHF4c17Lb6GwROMOvD2ebWgYHbeVKDE3qiNtlFPIIRT4Rl92m6wkHPiHd3tMelUVQ6B2dURJ7h26Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHwxjnu_1797869820;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHwxjnu_1797869820 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 00:17:22 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: will@kernel.org,
-	mark.rutland@arm.com
-Cc: bwicaksono@nvidia.com,
-	ilkka@os.amperecomputing.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH] perf/arm_cspmu: nvidia: Preserve legacy PMU matching
-Date: Tue, 22 Dec 2026 00:16:58 +0800
-Message-ID: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9pw0GdA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480AE1F000D9;
+	Mon, 21 Dec 2026 16:17:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869876;
+	bh=g9BccaTaDTNBWOsv/WUPCzmFjXNM1/xHjI53/3xOwS4=;
+	h=Date:From:To:Cc:Subject;
+	b=k9pw0GdAyjTZhpcS9C9yRIQWpku1LDlLgfguNdQjPa6dYVrPKsFiOx3inQfM5/nKI
+	 EqRtX2w5xuagH3VRh3VKmKSgcGNqdZiVa4pC23qjtqDLLdsvUaXD7osLMnBEptqhPv
+	 wze9QEcQ/B/PbzedYa3HIIdj5blzmfxeb1Is+4z3uQmnspZJ1roCoDZ5SjxMu58Y+M
+	 cN21ewd3tqx/DTMaGDwrPjqBNuEontjaDBhdqJin86ARvRYY37rxuldgCaB2kVsF2R
+	 YPTw6qpJB4XSfbhmVnSAgizbfLx9j+jFhBAnOw5w9R7Ws2TurxpxUfPDC9598YLtmo
+	 92ZEaCxXu7Vdg==
+Date: Mon, 21 Dec 2026 16:17:51 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Alexander Graf <graf@amazon.com>, Shivank Garg <shivankg@amd.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+	Ankur Arora <ankur.a.arora@oracle.com>, Greg KH <greg@kroah.com>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the char-misc tree
+Message-ID: <aylRLzGVXHE_k7th@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,158 +61,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="c8A3cuW44xugeNHP"
+Content-Disposition: inline
 
-Commit 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id
-matching") included variant and revision bits in every match. This
-dropped the existing product-only behavior for legacy PMUs when either
-field is nonzero.
 
-Restore product-only matching for products that have no version-specific
-entries. Do not use this fallback for products with exact entries: an
-unknown version must use the generic implementation rather than the
-events and operations of another implementation sharing the product ID.
-Add the observed SCF variant/revision as an exact entry.
+--c8A3cuW44xugeNHP
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Match exact entries first, use the generic implementation when a product
-has exact entries but none matches, then try product-only legacy entries,
-and finally fall back to the generic implementation.
+Hi all,
 
-Fixes: 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id matching")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+After merging the char-misc tree, today's linux-next build (x86_64
+allmodconfig) failed like this:
+
+/tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: us=
+e of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
+ 4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
+      |                      ^
+
+Caused by commit
+
+  2dba97359cd78 (nitro_enclaves: Add NE_ALLOC_MEMORY ioctl)
+
+interacting with commit
+
+  ba9ec212f5839 (mm/memory: drop PROCESS_PAGES_NON_PREEMPT_BATCH)
+
+=66rom the mm tree.  I've fixed this up in a way that builds below but I'm
+not sure that's a good idea, and the comment above the function
+definitely needs a refresh - this needs some attention.
+
+=46rom bb761ca5f1745a6b71937bb6e75b1742050b9455 Mon Sep 17 00:00:00 2001
+=46rom: Mark Brown <broonie@kernel.org>
+Date: Mon, 21 Dec 2026 16:12:19 +0000
+Subject: [PATCH] nitro_enclaves: Fix up merge with mm
+
+/tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: us=
+e of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
+ 4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
+      |                      ^
+
+Signed-off-by: Mark Brown <broonie@kernel.org>
 ---
- drivers/perf/arm_cspmu/nvidia_cspmu.c | 76 ++++++++++++++++++++++-----
- 1 file changed, 63 insertions(+), 13 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-index af256f662731..44ab9edf737f 100644
---- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
-+++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-@@ -63,6 +63,7 @@
- #define NV_GENERIC_FILTER_ID_MASK    GENMASK_ULL(31, 0)
- 
- #define NV_PRODID_MASK	(PMIIDR_PRODUCTID | PMIIDR_VARIANT | PMIIDR_REVISION)
-+#define NV_PRODID_LEGACY_MASK	PMIIDR_PRODUCTID
- 
- #define NV_FORMAT_NAME_GENERIC	0
- 
-@@ -810,7 +811,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	},
- 	{
- 	  .prodid = 0x10400000,
--	  .prodid_mask = NV_PRODID_MASK,
-+	  .prodid_mask = NV_PRODID_LEGACY_MASK,
- 	  .name_pattern = "nvidia_nvlink_c2c1_pmu_%u",
- 	  .name_fmt = NAME_FMT_SOCKET,
- 	  .template_ctx = {
-@@ -828,7 +829,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	},
- 	{
- 	  .prodid = 0x10500000,
--	  .prodid_mask = NV_PRODID_MASK,
-+	  .prodid_mask = NV_PRODID_LEGACY_MASK,
- 	  .name_pattern = "nvidia_nvlink_c2c0_pmu_%u",
- 	  .name_fmt = NAME_FMT_SOCKET,
- 	  .template_ctx = {
-@@ -846,7 +847,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	},
- 	{
- 	  .prodid = 0x10600000,
--	  .prodid_mask = NV_PRODID_MASK,
-+	  .prodid_mask = NV_PRODID_LEGACY_MASK,
- 	  .name_pattern = "nvidia_cnvlink_pmu_%u",
- 	  .name_fmt = NAME_FMT_SOCKET,
- 	  .template_ctx = {
-@@ -880,6 +881,24 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 		.init_data = NULL
- 	  },
- 	},
-+	{
-+	  .prodid = 0x2CF7B000,
-+	  .prodid_mask = NV_PRODID_MASK,
-+	  .name_pattern = "nvidia_scf_pmu_%u",
-+	  .name_fmt = NAME_FMT_SOCKET,
-+	  .template_ctx = {
-+		.event_attr = scf_pmu_event_attrs,
-+		.format_attr = scf_pmu_format_attrs,
-+		.filter_mask = 0x0,
-+		.filter_default_val = 0x0,
-+		.filter2_mask = 0x0,
-+		.filter2_default_val = 0x0,
-+		.get_filter = nv_cspmu_event_filter,
-+		.get_filter2 = NULL,
-+		.data = NULL,
-+		.init_data = NULL
-+	  },
-+	},
- 	{
- 	  .prodid = 0x2CF20000,
- 	  .prodid_mask = NV_PRODID_MASK,
-@@ -1001,26 +1020,57 @@ static char *nv_cspmu_format_name(const struct arm_cspmu *cspmu,
- 			impl->name = default_op; \
- 	} while (false)
- 
-+static bool nv_cspmu_product_has_exact_entry(u32 pmiidr)
-+{
-+	const struct nv_cspmu_match *match;
-+
-+	for (match = nv_cspmu_match; match->prodid; match++) {
-+		if (match->prodid_mask == NV_PRODID_MASK &&
-+		    FIELD_GET(PMIIDR_PRODUCTID, match->prodid) ==
-+		    FIELD_GET(PMIIDR_PRODUCTID, pmiidr))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+static const struct nv_cspmu_match *nv_cspmu_match_get(u32 pmiidr)
-+{
-+	const struct nv_cspmu_match *match;
-+
-+	for (match = nv_cspmu_match; match->prodid; match++) {
-+		if (match->prodid_mask == NV_PRODID_MASK &&
-+		    (match->prodid & NV_PRODID_MASK) ==
-+		    (pmiidr & NV_PRODID_MASK))
-+			return match;
-+	}
-+
-+	/* Products with exact entries use generic for unknown versions. */
-+	if (nv_cspmu_product_has_exact_entry(pmiidr))
-+		return match;
-+
-+	for (match = nv_cspmu_match; match->prodid; match++) {
-+		if (match->prodid_mask == NV_PRODID_LEGACY_MASK &&
-+		    (match->prodid & NV_PRODID_LEGACY_MASK) ==
-+		    (pmiidr & NV_PRODID_LEGACY_MASK))
-+			return match;
-+	}
-+
-+	/* The terminating entry is the generic implementation. */
-+	return match;
-+}
-+
- static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro=
+_enclaves/ne_misc_dev.c
+index e131502560683..5c8921169347d 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -4493,11 +4493,7 @@ static int ne_zero_span(void *arg, struct page *page=
+, u64 off, u64 len)
+  */
+ static unsigned long ne_zero_span_pages(void)
  {
- 	struct nv_cspmu_ctx *ctx;
- 	struct device *dev = cspmu->dev;
- 	struct arm_cspmu_impl_ops *impl_ops = &cspmu->impl.ops;
--	const struct nv_cspmu_match *match = nv_cspmu_match;
-+	const struct nv_cspmu_match *match = nv_cspmu_match_get(cspmu->impl.pmiidr);
- 
- 	ctx = devm_kzalloc_obj(dev, struct nv_cspmu_ctx);
- 	if (!ctx)
- 		return -ENOMEM;
- 
--	/* Find matching PMU. */
--	for (; match->prodid; match++) {
--		const u32 prodid_mask = match->prodid_mask;
+-	if (preempt_model_preemptible())
+-		return NE_ZERO_SPAN_PAGES;
 -
--		if ((match->prodid & prodid_mask) ==
--		    (cspmu->impl.pmiidr & prodid_mask))
--			break;
--	}
--
- 	/* Initialize the context with the matched template. */
- 	memcpy(ctx, &match->template_ctx, sizeof(struct nv_cspmu_ctx));
- 	ctx->name = nv_cspmu_format_name(cspmu, match);
+-	return min_t(unsigned long, NE_ZERO_SPAN_PAGES,
+-		     PROCESS_PAGES_NON_PREEMPT_BATCH);
++	return IS_ENABLED(CONFIG_PREEMPTION) ? NE_ZERO_SPAN_PAGES : 1;
+ }
+=20
+ /**
+--=20
+2.47.3
+
+
+--c8A3cuW44xugeNHP
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspUS4ACgkQJNaLcl1U
+h9C41Qf+OkRkj8aRYjNaNkkdTHQOtmQHeXGZd1YlEyoelnh6OAIsd8kaNcZb5hwQ
+y4amC+zmLAjdt+eVtQtRzcfW/DYwtaKjaFYm+CFblbYP11Q/KZTOKgtrUgnK/JgD
+MBIPsT2SWpNzm1J7p4Q63DA0vL/fm15DfO2KmEhYQKlxmNNVKOvSHpVuzmkZTWyG
+m18L42z6aLHAnO0CAdEe/0BedrhM+SkeRIivKLv76rGEQykSxa/dXOUjpqCNCBQJ
+VEJrv2yLMG4bmLDrs5FhF/Z+VkDx/uIkwJO1RCfI63bvs3prsIFls0JTXLwI77qO
+GrE1E2LcYZ7+o1w+Huyu7/fVT3NrMg==
+=wnOV
+-----END PGP SIGNATURE-----
+
+--c8A3cuW44xugeNHP--
