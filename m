@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.3
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797823450;
-	b=3bnI06H+CySQqhuRkbBsxFPwxR4QQPT+2lbsXNqhFJiIXAPZ4u/u5/HATRHp9JJgkCro
-	 nrm9qlW474sWmDR++npez3ANhXkyLjin/8tZ6/nlwf7tXeKgyZTXcEboGC+3HCBbJFXrs
-	 00FOXFnSjkE+xZgLYRAuWVk7cSi36KGp14fh7ZfYY8By0bGS7jWnipSwWroKo3N7OQNTU
-	 VcC+zupZTyi2J3miO4xTkQz2tHwmpjYEjHEqxizNOI5qT/8JiJLHiWaxXxhxtt+F0lUSx
-	 PTpsPnfjEAkCKQ507GBYxtotpub6pPfxbUN6Xu5i3SE4aOUVpe2qRnStz6w8xoDyvpg==
+	t=1797823604;
+	b=3ku2h+BaoSW4XmYTtbWmd04LeMDnipwFBkFxNvvLrsDYrRl6yDeFapib0MwRQqBxWqJA
+	 YUd5IuQ3IR9UbPYmZLxThJny0lC+rQBanSZpZXcAv4H5eUP+Am9owQQnR/Oq4ulyHGsDw
+	 Xxij0MHcFgRRif8gRW6YhIVS6Rk3zM87ZmVhbODW0NT4mTXoOQSV3nPsOLtwtYU59xXj7
+	 sEu5dAcamhcjPsefTDCs+Hl0CIxcs+7XH2+XHecrOUl8IOWXZFB2gXFwMsjShbtzR8lOi
+	 m3K722BWslg/SmYbFIlV6xa6tcN7bD24qm65bMs1OBB35y+ryB8TLXUyYhy6YriVnVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823450;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sPEQ8I47FQsDn9ud+IEFUWrxeN6CxKyOlQFti+UXcM0=;
-	b=IxY9TQwXI5h7FXcAL6MOwDyUHpEujth3Z+rZ5jmxT4bh6Blm8JSqV94WQ3r6AQws+90n
-	 jWOiVFQdjF7w6DC5w1IKeuKHt0jEaWyJ2qv43q1EkTr2T0Kd1j09MVfjxxTFq3B8184Np
-	 3MC2rjgH9z94HG2bSd3tn+r87bsDbKXMEJAh04sZOf5Yl3FMmnK4jEIiZ6QLr2ky30Jy9
-	 jCIlmNnDhyXS36fV2b7uBkUoWi3l/YX+fee2S7OPoBMQcPwEmsGRDug4TSRS2g3lGf/xa
-	 bob4oygje9r045kArSfv7UbtlKgeEWLaGOEGErkBO5MrVOJXvLcrPY5a4BQHCni0SVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+	b=0i/HmoBMSCuUHUCFyFNJO57NuP2s3hIL2o4E717PUYqPzFafFeTeS6xxfLmDpF0CmFEk
+	 ieKiydoRI3b5Cal6iq6g6sLyVL5hooSKu5Rc3zMi21A7t0okPwe4pGww7K50Ugy9HpRDh
+	 L7XHH+a08U/THUPdWQEAEXXdqqI+uuYA0iGXOiOK/RVqGDPPQolH905lb44SM5oisL6GM
+	 ESw8XAm3L0hgbIsj8CQ3QuAZd6VhlibiPN2KK9mpqCmoXgsWjqFr/ZAF6ph8mvIoJ4Bkq
+	 MO6d8nos1f4SUwgPbaBCY3Mz/+tlh80L7GLb0rVq6mHuplabZF8xZ2a5/its0D7y8Bg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AADRCLNk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.3
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013003.outbound.protection.outlook.com [52.101.72.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zov+W/1m";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE73606A31A;
-	Mon, 21 Dec 2026 03:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE73606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D21A606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D21A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AADRCLNk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oMl8rMH8kSx6YfkTiGuZfUzf7vNbpWRgAfBhuKmMnuLZMKWz6pweU90LpEJCMkqJyclKaGvYsnx69/yKj/n8Q7vm0UMpX2MDausjI56P3TpAKMsihJM9aV8VhvGsUBxqqBRft0aI8fBPGxwk4KE3k4DzDJ/QSdyWjUBL9CJEd6FSMVRAsbjhQ+oWpaU+v78AKmSRe9qPklmYO4ewf2bHzEsc/QhrqKZwPa2cHYjq7tQrEaSu9MlgdtMq6ipMYOqGjNG54EIQ5UHwudP9HFBwQl8q6wqmT2LRl6UuDQd45pCc7pDuTA7s+vuhg3/rMqysz4IoPopqcSMvTFkhruPh2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sPEQ8I47FQsDn9ud+IEFUWrxeN6CxKyOlQFti+UXcM0=;
- b=nEmB3uEH0m816k0MiIk27ucv9N4xnA1PqhuFIi0Gp1Y86QD2jWsyrYIeo2+Een7T+Q+7V1+S/I/GvZr9wFIKk3APDQYnatybb53aE30hdcBTySzTKcOmJU5O3AKmZVz4Ccz2mSSReDKFvv1vvmJiwuwIYBk+u6LftCgvrwDErQgBSUDHUth5cOyvUemBI9b/D4u5J3G5CVPF58WQjQgwFhnPxae1CplbrR01osO5o0rSMzoMclXk8jQGYSr5b3GKKjSOYHMaZbUNKgdw/aQyzJ4OeCirnYk2PpoQ3HmvABX+06xATNjgd2vaAvDf/To30bGlyMnAM1nKrcdWyzbjgg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sPEQ8I47FQsDn9ud+IEFUWrxeN6CxKyOlQFti+UXcM0=;
- b=AADRCLNkrdncV4CjFROE+UFzUewP8YH6G31gOFrn24sUZZZGz6xGqTHw5HCSPqVHRwStRvnHjJUY6u22a5/doxP3NYTKvgvRp+VPNntQkrj5y8TaoP/byEzSPlMZcPOW3OOMJ6Ts5NguKv/Tmjc5CFm6fxKmKZfH7KjTH9qsoDYL7DptFH2HTS//RqV+7E3fwYcQ2uZVKrpmHGUQ/3De77E+h7vx2fEgMQv8dCmdnDdrEnTbB8udODbNyCYqTC3IxKe4IwWR7HQ9hrY1Y6mjCaOcl8+1x99oseh5/a2V8S4fmFNKZ5iO2vMjXiwFCk8U4ZlhE701CbNF+BEd+5oXFw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by DU4PR04MB10458.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 03:24:06 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Mon, 21 Dec 2026
- 03:24:06 +0000
-Date: Mon, 21 Dec 2026 11:20:45 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Peter Chen <peter.chen@oss.qualcomm.com>, 
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "Frank.Li@nxp.com" <Frank.Li@nxp.com>, 
-	"s.hauer@pengutronix.de" <s.hauer@pengutronix.de>, "kernel@pengutronix.de" <kernel@pengutronix.de>, 
-	"festevam@gmail.com" <festevam@gmail.com>, "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"jun.li@nxp.com" <jun.li@nxp.com>, "advaitd@mechasystems.com" <advaitd@mechasystems.com>
-Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Message-ID: <nn6jn6vpsrijgi5zymbanbdjfmsnj7npsbwsmb235bj6rcuq6v@7eswvxwussba>
-References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
- <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
- <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
- <aySWMp653s5Pm9Kh@hu-petche-lv.qualcomm.com>
- <aySaHgoSU8lkr-cz@vbox>
- <ayS4hLRyk2pFNQ-s@hu-petche-lv.qualcomm.com>
- <hror6dprmssoxjiqwzri377cxxl4t2ghkvqwyzjzd4ee6wxjen@be2xaztlcvgm>
- <ayW3viC4hHZVKLi4@vbox>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayW3viC4hHZVKLi4@vbox>
-X-ClientProxiedBy: SI1PR02CA0050.apcprd02.prod.outlook.com
- (2603:1096:4:1f5::12) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zov+W/1m
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8665653f0b6so693594a34.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:26:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797823603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XXtgBQcTj03d0LE4gIgMZTqshJEJzJQxza1iFK/7a9vPC6Gpu2fPVqh339mjVI71de
+         0ong62CO7mm8UgAzRgQmkab7fZSDsKvw2C4xr1/estz6hqir+OwZsbXU5inPuCRMb0nq
+         FNYjKIqs1asHabzPOqbJnwOO2ckKr1ebgrRaUc4r6u0yhl8WUEmCl4i2Ylia8445mSgd
+         5iQlIKrqYq3k01fO35Wm1lY3VKnlNSqEJthtRxlY0tHM4UAzgzi2M+5xDC8s60bKS7Iw
+         3qDw4Kg9qPjmN7sZkEl3sAU86tcmv4kDSA77ZEj5HnvGrlRq0ulDY4ZZAy1f/X4TxAOq
+         0hHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+        fh=AG5xX5l+pJIgnqjOaEPxEQiqABDICvBbIiMviWDs5wo=;
+        b=jCLRdx4iMDZZwQcihwgfN/aFgszlSgHSn3xLPT4bpMOyrGXvYtoKdXmS+wT4Bu9JLm
+         1T6hnph3oSwnWSUUBFh7Q/8aicVquzqkiOM+72h2qkWuPcNvuuij5GUADsB4R8XO06+J
+         5bEfVjMMyl1jlhBV2nrNR+cA9bJmjeZ2SsxWpPNPCPFyAdfJRvW1hLJsvmGjyq8sVY1E
+         5bEtGJad64wl4vax2y90qrX9tJFw2p2zicJIku18TDE7kTEk3xs2M8wOik/vKBWpvO4+
+         ek7kYPB9Ihf8k79N4xofWAuhCrPR25naXSvKdBjQtqKDZwznQrq3Ykczq6qwciy6Fa9b
+         QRZA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797823603; x=1798428403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+        b=Zov+W/1mS1oaGEoOhMJMMKYx74QiQuwVldlj1+rRNsLqMzZHy/QbIPiGVF1z98pj6g
+         +xxJSiQn57ZH6tSITNeeT9NOextSisKp1I1xavJ0cSYtBAIm09BvebosMR987KQ86k2Z
+         AzJQQoFbrskNNJWP//lykz6CNEpmnHVh3hk78M7fgmweirgdymaAtEmtmLa/0fbKJ8we
+         u1arPCfz55b2V3e8hGSABnXpsgh+tOeBvzEroJCWo32n3QYnhPkZV5GpanIyx//FjITX
+         tW7LSF43OYpBbEDXGFcCv7BKS0lQzj7VgBsQZUHaU72uno9l8A07ZTmC+z9y+1cyHMxB
+         4/Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797823603; x=1798428403;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
+        b=We/9ZrIBWgA9ajDGxsJgZ0tLVfH9MmOIX4QHcZA9Pt4NbLP2JkOXYVy4gIn9yWx4NQ
+         Pp55e+3SVkFp0fWBxB58bWd3fU8TV7GoVraoqzzJyDUDe+KZhBCau1tHQklQhFztfZB0
+         6qfq6UkrnVOyOTzopcGmUwmt1Y0GWsQrQ5tI/jZPOs7caGzSxSclmnmOB6WqkRqD+p5R
+         7JTeuD5c7QXCZpJ0edxAZEp8lw8P+yfwo5g5jsY9Gv/7ekdZ4yPelhrypERItcjbryHh
+         B+O4cP+Kqpf4uQL4jJjfIP6myqLsqlCwJHbriC7FRPPni4VqnCino7izAaLktGfYR3ru
+         F3DA==
+X-Forwarded-Encrypted: i=1; AL+hErFYXRNCS59HIZQHIbj0QL0+9OuLqC8sbkGvMdkfijD/EfNGJMCKnKXN4/aD5C/xClEqt9oTlZyNaWkTeOk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEww7AxOLSI+Hf9lJekae4vNqA3CNFEU9eyaC9d9XlC1+emCLHO
+	8Mz4X4HVdQIGfCNm4z7QjAY8ejNBz2mv+QFvPLoCdO0UJQJw/EkFCLZFxqSt8VULXyIyUsQWJNd
+	MnR5PwqA7jIqdwilfhAq7R8bKGcSW/x+I0d1FyTR0bvwdZ78=
+X-Gm-Gg: AZFdTZc2t+ql8bMiQAQIoSSvEb9d+zprGR24zDwUcH9pbwe3pgJnp0f1Ntf+Lpqj7I2
+	qtSKeEhF8a3j3nlJsmiajgbu5746lIhQGANedWKDMZfBNeFvtu7w1LvnWQhdMvJsY8LKKWHMuZi
+	h6LnItcQZp9WksR2DK0DsXbrnNJdAQzWjyqQD8VWhFb4cQelG5V46LlUCUaPFWb/5eBJEHw+yQ3
+	1bYdd3QarYV3BMAM/AXTF5AHu+39L1FI+lromIRCNcT7XhH+OqNV+Nj4hhy4C3NAFdbSEYT9kOp
+	hLdEMVGQNFzHJA3CdQ+dih4Dmp+sSCGMfc/aY27lvr0u5PEVcQxjARgKD58Jv6T8L3+6hYQuT9D
+	SXLKGobn1V6+7vbZsAUS+ShBG2LVIr8tNk7P69HPiIvyiA9IyzK8iAQYC9GR7G98iumlvNR0bcw
+	XVXmBmXTxtWL9x0Wi7SmImc97Dchnbuyxl+YLpvIz3
+X-Received: by 2002:a05:6820:1899:b0:71a:fec1:da41 with SMTP id
+ 006d021491bc7-72ecad222e9mr3831327eaf.37.1797823602763; Sun, 20 Dec 2026
+ 19:26:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,177 +105,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|DU4PR04MB10458:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1a2de25c-a426-47bd-acf0-54142637659a
-request-id: e9e5d168-c400-4f0d-4a04-08df5f11de9a
-X-MS-Office365-Filtering-Correlation-Id: e9e5d168-c400-4f0d-4a04-08df5f11de9a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|19092799006|7416014|376014|23010399003|366016|4143699003|11063799006|56012099006|22082099003|18002099003|6133799003|10067099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	S0RXeM6csAkI3IbryQj9ozB7JwcZrpPanM2XKVfuzA2wSLpNTixvvH9w5SpgzOHmZYvba0+GzPJCEHsubCFJM4zcMEKkUbuHLX07zl7Iu0MS+NKvBTLI5S/W1uu28KZWinpxxBsVe92wdsJ7QnO9YW2tGDJMhbeuBkHCH2896fXElJT+eUCZ3HL+zC3auVgfvWJOh8UFlr27eL82dYY/VYrvNKTJ7BFfl6rRaXM0tgdAZ9vdRfiizqSWSSrtCSe/1VNxzEUcc22tGIozhAmICqLTK7vRkRQM32SJA2w1snp05joiogJvAITAW6ikJf0MZG+IRYyQBn+svAtbmqFv09tZOorxtGI7zAjKdWPXtMaL9rfYJu+bUrLj3pnJw5Xbf2lTNafHZKoAEpXGhyvJEz07dd8SxCaUGM68EkhRhNqRauDHOTSbhSRpbkVnmvB32kT1vE1J2OnsKR/+VTH/WNVFUEme2o/CTnmZBJNjujs/bF9g0mscqwfEoUigAPhnrKqPTxkMAIiDEvihJ4RGuOTJ0D+1hhoe2zLib2uw0IYD7AI0vRKf0FJRp4UylAlo+juP6uetykl8Q7ySGucdatZBlkkjD3FlV5gnYhS6rdtZvLCykeWW0k/Ktaz0PxPUqoZ/54cNbJMNlRuZhbTFzrLsLD0bBtUY5/AzmJ6niSI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(7416014)(376014)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(6133799003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?GHKCdIpC4usDubRC2GryCspFoHWJRqM68IWZpYy3K4/bMGRTFNRxUzwETKL8?=
- =?us-ascii?Q?8VGXs5MKxgrdfykG2Y5Ldh+YgYewsf4Dd41wfN+RKqV5Mt465NAWYT4gxZw2?=
- =?us-ascii?Q?NF1SSWpsuiYUDYAcj3FEemUKp0A+/Ll3UlkIFuLLVrE1hp5mR7Ds5jEmEbSS?=
- =?us-ascii?Q?uq7R0X3+Teubn6L0NROCd3ONFYE1Kewl6/hdv7vuQih7c+HtkXzFMrPVIYrP?=
- =?us-ascii?Q?+01JDaP1FyPoc4nXsHx2U23em+NXkE2T2SG/hCgSfEMGiFpG6FmaSlST08B4?=
- =?us-ascii?Q?QqSz/6834u9YGH/TYV6wKt7pfxF6fsk8i0f963On4atYw1Iasp4iD70kCQDc?=
- =?us-ascii?Q?bFtGO9Sg/iKkFZnjOJLv6wt9rLjhKsbyLPZ2YcTmwJU6OKoVUYjFEJ+XlW1f?=
- =?us-ascii?Q?6eSNwFd/Cal7Llw/CJVDdUXlFvnIzWsWzjqJz69N9Y98Q26TF4PtdqMWTdRL?=
- =?us-ascii?Q?SaxHhhigZDfKGqczPY1/ph/FTyXqx2097h6QvALBOFUQA5ySu7pJgX6BM0OR?=
- =?us-ascii?Q?NfelZPmQh912wDFgJqHteXbMclGxSYM0ZIF4Sli5G+ALL1PW79P11fXqjxQ4?=
- =?us-ascii?Q?zGUPNweWPnN4SMZtRAB5R2i+hml8Mort4o57FBOZkcxn0k+HNhsUZcWomOmm?=
- =?us-ascii?Q?8NreMO0iGu6Jk6bTcJYnfYqbPSoKb4iS1qAdFWwHWY3mNir9pjI1wGPaYgAC?=
- =?us-ascii?Q?hPkeyXG0lZF8y0f7jI0jzD7oUOiaQ//zlm1hBNMxdzIjTBwkcpGGnjtOPRyi?=
- =?us-ascii?Q?1O3bO5rKIQfZ5c9daw4FeXZ75T4IJg4E0tSgk9tMjMIcIZ+/B8zX+Fea6ye9?=
- =?us-ascii?Q?hzhs9EA1SbPrxE97n07PY+vpQ0MOQQ7DgmIys18hlMyfK78NEEtEzxrWmJ5t?=
- =?us-ascii?Q?kOdy0sgAPnkSwXroB/DWhLXouExSDMWBmMyn155L0jcVg0kvCPepGZgrrR0j?=
- =?us-ascii?Q?5/cR4ksFIuwLm69tgfJP0nMJ/CCgXQa1O3+VmTbvrPW/wZxj13XN0EmhiuXr?=
- =?us-ascii?Q?2Ck9a+DOgfKgutl1DXvC9yhR8/UBQClLSyBtKfngNjJPhqMTfqdYXaqPqoGU?=
- =?us-ascii?Q?YIS3sFK3Ei3zAz3RVNUZzHAyLDNy4QhPMZ1G8iPOAwlMSLlNVlrDp5YiMSiL?=
- =?us-ascii?Q?hmRlIHHN2YcReQ2fVvVNLpjfIJ+wxdaJFVkZAHEQqeHoXf0J5kTgWMgooTwc?=
- =?us-ascii?Q?aEaQpeO8X8r2b009QwYrN1TyzPIZBRqjezXdk3stL7/RLgzgTYgfXGdcl3o4?=
- =?us-ascii?Q?KX/ttCD/s4xlRoM3e+JsEgFcGdeQ3OUWjHjf8ns8nXkwF8bCvyl1ftzsCB21?=
- =?us-ascii?Q?yysWoz0UXMOqUFpRy+9fbqunc6ZFrLcHtSHlUM95lLZ/9k2iRsCV7555gpCn?=
- =?us-ascii?Q?1Gd2NcWo/kftkEQvdlEG1lcffOj58sy5l3JDhWri0rNdHLuInn0kKChfFZBx?=
- =?us-ascii?Q?A5TYMiDvZhBdC3E5/Dh77ViwiRZ0kSjDDpe/yiUzAwyBts+GaNIhPcnNBvwW?=
- =?us-ascii?Q?7av/EcXG2nKUrFaN1FQ4qNjVvausTI4LDWaNZkgti+7OL2lDarWej9O/yVTG?=
- =?us-ascii?Q?C+TLl2FPGNUOMJ3IvOfDAbrNOICSzZACcRS1lT6Wp9bXSPuRwhDH0aYzFiLr?=
- =?us-ascii?Q?POnZAUb/3jIfRMIQ0+WYTWE1mMoAt68y77eFLrX4VOFcWim44MBwY/DRF1M1?=
- =?us-ascii?Q?vgfHa5UudKK9K0yMWdelStXsYUqY0c2IA57JjLYsZX7EOAoyVFF9vASxXBjO?=
- =?us-ascii?Q?1fYlqdTG0aOWkqyJS5Q8IP3lOANIM6upCE6U75D0yipeQTbdzZ90?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e9e5d168-c400-4f0d-4a04-08df5f11de9a
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:24:06.4816
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sSgynCXgmnJvY94FGgkWwy5HEl7SmJatWBH7bPqxQ7FQeWvMKCwupi4uBSFuVokF7GKoaKytAxlgdJLeeThC0g2oUKXsYCDiaQdSLVcKCd9nPoG2aQeVdq40RgzivGv7
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10458
+References: <20261220102128.1492541-1-wirsbf@gmail.com> <20261220102128.1492541-3-wirsbf@gmail.com>
+In-Reply-To: <20261220102128.1492541-3-wirsbf@gmail.com>
+From: Qiang Yu <yuq825@gmail.com>
+Date: Mon, 21 Dec 2026 11:26:31 +0800
+X-Gm-Features: Aa3M54rPo14CrxeJFCORn_bmsbmRjhWS0he1ZNnCj3L8LQZaq7LreO4ISN5nVp0
+Message-ID: <CAKGbVbvX6Wvz-V3-8HjfVRRrriyrxgcStRa4QXvd1F8cijGRrg@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] drm/lima: fix integer overflow in error task dump
+To: Li Sheng <wirsbf@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Thinh,
-
-On Fri, Dec 18, 2026 at 11:06:28PM +0000, Thinh Nguyen wrote:
-> On Fri, Dec 18, 2026, Xu Yang wrote:
-> > On Thu, Dec 17, 2026 at 08:37:24PM -0800, Peter Chen wrote:
-> > > On 26-12-18 02:37:57, Thinh Nguyen wrote:
-> > > > > > 
-> > > > > > After restoring PRTCAPDIR to host mode, I observed that the port remained
-> > > > > > in the Disconnected (RxDetect) state instead of transitioning to Polling
-> > > > > > within 2 ms, even though HCRST and RUN_STOP had been set to 1.
-> > > > > 
-> > > > > It is strange that the xHCI register bits HCRST & RUN_STOP are 1 without
-> > > > > software intervention, especially it is from power loss. I dumped the
-> > > > > related registers at qcom platform for power loss situation:
-> > > > > 
-> > > > > [before fsleep] USBCMD=0x00000004 HCRST=0 RUN_STOP=0 USBSTS=0x00000011 HCH=1 CNR=0
-> > > > 
-> > > > The xhci_resume() sets them. The problem is that it does so while the
-> > > > port is still in RxDetect.
-> > > 
-> > > Yang, after you add 2ms delay, when you see the PLS changes to polling?
-> > > Just after 2ms delay before xhci_resume() or after set RUN_STOP=1 at xhci_resume()?
-> > > I had thought before xhci_resume is called, so was I wrong?
-> > 
-> > The PLS transitions from RxDetect to Polling during fsleep(). Then xhci_resume() starts
-> > to run.
-> > 
-> > > 
-> > > > > > If HCRST and RUN_STOP are set to 1 during this period, the USB3 device
-> > > > > > will not exit the suspended state because it expects either a GoToU0 or
-> > > > > > a Warm Reset.
-> > > > > 
-> > > > > I suspect imx8/imx9's controller and phy's power are not really lost,
-> > > > > otherwise the link should be at disconnection state during system suspend.
-> > > > 
-> > > > The device stays powered by vbus and remains in U3 either way. If HCRST
-> > > > lands while the host port is still in RxDetect, no Warm Reset is issued,
-> > > > so the device stays stuck.
-> > > > 
-> > > 
-> > > If both of controller and phy are powered off, who powers rx/tx, how could link
-> > > is at U3?
-> > 
-> > On i.MX8/9 SoCs, the PHY analog circuitry remains powered during system suspend,
-> > while the controller and PHY digital circuitry are powered down. An isolation
-> > module between the controller and PHY preserves certain signal states before they
-> > are powered down.
-> 
-> Can we capture this info in the commit message?
-
-OK, sure.
-
-> 
-> <snip>
-> 
-> > > > 
-> > > > We can't know whether a device is attached until Rx detection has run.
-> > > > 
-> > > > I'm fine with keeping this generic. But we should move the delay to
-> > > > dwc3_resume_common() right after PRTCAPDIR is restored to host, since
-> > > > that's where the window starts. Also skip it if there's no usb3 port.
-> > > 
-> > > If the delay is for waiting PHY stable, we may need it after PHY is active,
-> > > after below code at dwc3_resume_common().
-> > > 
-> > > 		/* Restore GUSB2PHYCFG bits that were modified in suspend */
-> > > 		for (i = 0; i < dwc->num_usb2_ports; i++) {
-> > > 			reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
-> > > 			if (dwc->dis_u2_susphy_quirk)
-> > > 				reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
-> > > 
-> > > 			if (dwc->dis_enblslpm_quirk)
-> > > 				reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
-> > > 
-> > > 			dwc3_writel(dwc, DWC3_GUSB2PHYCFG(i), reg);
-> > > 		}
-> > > 
-> > > 		for (i = 0; i < dwc->num_usb2_ports; i++)
-> > > 			phy_pm_runtime_get_sync(dwc->usb2_generic_phy[i]);
-> > > 		for (i = 0; i < dwc->num_usb3_ports; i++)
-> > > 			phy_pm_runtime_get_sync(dwc->usb3_generic_phy[i]);
-> > > 		break;
-> > 
-> > In power lost case, the dwc3_resume_common() won't go to above code.
-> > And dwc3_core_init_for_resume() has already completed necessary PHY setup before
-> > restore PRTCAPDIR to host.
-> > 
-> 
-> By generic, I meant something like this instead of the delay in
-> dwc3_xhci_resume_quirk() (not tested):
-
-OK, I will rework a v4 later.
-
-> 
-> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> index 46d793d20576..18a9529192b3 100644
-> --- a/drivers/usb/dwc3/core.c
-> +++ b/drivers/usb/dwc3/core.c
-> @@ -2713,6 +2713,15 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
->  			if (ret)
->  				return ret;
->  			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
+On Sun, Dec 20, 2026 at 6:21=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
+>
+> lima_sched_build_error_task_list() sums the size of all task BOs in a
+> u32, which can wrap with large BOs. kvmalloc() then returns an
+> undersized buffer that the following memcpy() calls overflow.
+>
+> Compute the size in a u64 and skip the dump if the accumulated dump
+> size would exceed INT_MAX, the kvmalloc() limit. This also keeps the
+> u32 dev->dump.size from wrapping.
+>
+> Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> ---
+>  drivers/gpu/drm/lima/lima_sched.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lim=
+a_sched.c
+> index 5e418ed39..2850f75bb 100644
+> --- a/drivers/gpu/drm/lima/lima_sched.c
+> +++ b/drivers/gpu/drm/lima/lima_sched.c
+> @@ -281,7 +281,8 @@ static void lima_sched_build_error_task_list(struct l=
+ima_sched_task *task)
+>         struct lima_dump_chunk *chunk;
+>         struct lima_dump_chunk_pid *pid_chunk;
+>         struct lima_dump_chunk_buffer *buffer_chunk;
+> -       u32 size, task_size, mem_size;
+> +       u64 size;
+> +       u32 task_size, mem_size;
+>         int i;
+>         struct iosys_map map;
+>         int ret;
+> @@ -308,6 +309,10 @@ static void lima_sched_build_error_task_list(struct =
+lima_sched_task *task)
+>                 size +=3D bo->heap_size ? bo->heap_size : lima_bo_size(bo=
+);
+>         }
+>
+> +       if (dev->dump.size + size + sizeof(struct lima_dump_task) +
+> +           sizeof(*et) > INT_MAX)
+> +               goto out;
 > +
-> +			/*
-> +			 * Give the usb3 port some time to leave RxDetect before
-> +			 * the xhci driver issues HCRST so a connected device in
-> +			 * U3 can receive a warm reset.
-> +			 */
-> +			if (dwc->num_usb3_ports)
-> +				fsleep(2000);
-> +
->  			break;
->  		}
->  		/* Restore GUSB2PHYCFG bits that were modified in suspend */
+Mali4xx GPU has VM space less than 4G. It's possible to exceed only
+when a task uses ~4G
+buffer and add some metainfo. If you're really afraid the overflow,
+just use u64 for task_size
+and mem_size too, so kvmalloc just fail by itself instead of check by us.
 
-Thanks,
-Xu Yang
+>         task_size =3D size + sizeof(struct lima_dump_task);
+>         mem_size =3D task_size + sizeof(*et);
+>         et =3D kvmalloc(mem_size, GFP_KERNEL);
+> --
+> 2.56.1
+>
