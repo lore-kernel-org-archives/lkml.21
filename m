@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797877245;
-	b=ogbZkZp5o4VwMfL2fCyCi5Xo6MWsPdheXgkTmtrT/kD6flTRTd1Zp5kNeImSXb/DGjqa
-	 MPLc+0BCWITwe2ehc8MZCVUNfQxYaKg3x/rcKUupFmAV/YA204LJspE2tk2dlUoWgt2Xh
-	 QvZZJpfMx2bo+hAV1iqAsgfCnqTfJG4h0OejG/7Z1/uyRJDcxPz4FSZlm1i5m2ofuGFzH
-	 zks8dw/BfuFfVtTIcTEljh8HnqczMk6QzGLrAcUpmAmWS8sgbHl32CO6wyqQJRzZF3KT4
-	 W7Y1QCaW8W7+vUwG+RViLScIhAtBCIWZVp6cNOYaV3IZUZOQC8blNYKpAjEbaT/ZBFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
-	b=gTGS0YFJbNBGTEcGm8Bl074MQzu2XJR57mspa8ELT1GTufHeNtxTCv1vLqZfEL5C6ZXF
-	 +IpaDl0jH+EOJ9oVjlYZhiOIafcqP8wBgpqSwcjHPryHkwGLhxsl0twlPZ6gR2GQcc/uF
-	 OTeTgGyxwsfrXG7t1HUnc4NnLrZGi4Ar1ZJO2vOJU/TnVA7/h/LJCiFjQM+SVMY08LFDZ
-	 kIhaiwChDLkg43BRxHMDsA1x9mrBHDVR3JZ7Xd1VgFNrAlP2HzY38rCofU+LBeplPqZC4
-	 2VWxe+Si//yMHJnP6rLkRseKGaM7AIYmoyxXMjFm9KsB069CG+8N8CrtTSH0537lvkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797877270;
+	b=vb8TrW7H9SltRoTzl3OA4ruAn7O18ol7U3jfb+QGlQGS+jmtW07qFF2P7/K0trBYZ8MX
+	 ElpU0R3pLtm8Dsx6Bwm5d8rO1M8LN1d4prtQsfSNnxxGDQT0zDWpIhm3K/kXKIIdfXaaI
+	 eopQLQetMpa9qRFiuwXhqRhE6dk76JDUSWeMKk4Nn7XKd+BQWhe2KFaVKQRSUJNbroPJ0
+	 uvS2PycebI4mV/qvVRz+EZyE4v4CiRXR2MHGYtKSwpef+3iYDj/QRyS//E4g+6FS/Ifsn
+	 A67JHINrRaBNfm16mJrHQO8tNYyxzj+aaf1kWFog+nwwTwqGKx2NjcOK3fEFYVf65BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877270;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NTzFXya0Cn8uhJ8+tEYsb7+r3cy5gH0b+SEXgw7Ql0s=;
+	b=IHhrrMgguuzET65rmlVtBtFfSyeemJvmwL+wtwmo9+zRAsvdaqIUzfVr5xnQtrhbFZ8P
+	 MDlUWvYKP9XZzfvgUeKZhojQPasplyrsJr/IFaknMFcMXdqcZXNiargHONhxZLZceBNBA
+	 iwh+qbNYl0EwhgDCjpawOtnHoRPuNlBWAqtVLtdOKePue2bOiRv4DWOJIJEw8pGL0iBcj
+	 ib1MJth9XxIXng6OsEds3/4uyVzrnkQNKKIb3Qp/1qf2JnoTON6aFBM0M60m02IoovnEJ
+	 WLBKmsxO5gHndl7R549sm++Vzo5RdCzHdA/7LtTKzssFLTstXrpvKSBYLqYjCNyqo/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7tfwTew;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.67
-Received: from mail-lr2-f3.google.com (mail-lr2-f3.google.com [74.125.230.67])
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE0D606A604
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE0D606A604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EFF606A604
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7EFF606A604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7tfwTew
-Received: by mail-lr2-f3.google.com with SMTP id 38308e7fff4ca-3b0291f7d29so280411fa.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:20:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797877243; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kSAAYA7RKLXqbBQeIYD2amjf7K+qR6V0C9u/t9+qNv/tCv2vzifRNhAqtIVTurAVmn
-         GAIb1L6aqFO6VZ5an2R/rR1sinCW39OndPNLeZK7AiZic37tpaCMc/HcIC7sW0TuVdUs
-         XOF9uSzClwVQxccYIxGjZEb6Ab9kotRn/4fzHq+G+jyzQcIDOTNdB+O3pzbLiKCNpb/a
-         hv1OEGChMXuFiR4JxFAry4T2QEaQtVQ0me4KPFPGEC/9IvUAio4ForOcvN3tWu1xKQoT
-         sViKpyB0o+9/VJpk+i31sIZUa0cPOLaE4tjPsprJ0O2e7jS9OqI4FwyDQ8NIroCTZfT+
-         bzIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
-        fh=mK7qQJ8xFne2vomBjD0FDRr0e4n2b0r311mHF0SzVlA=;
-        b=c/lHR3WIl1tlJrKHpDHM7rug0TdwmTdMz7Vp394KMATjHmEOpfISGGhDmJysufvufC
-         JmrWyLmFhCLzMrTKsxXnYDzDQwKN7OyHUhfqK6jyJVXXzR7O9aA7ByaOsvkk703GAt5P
-         2xT5Aa29ucSfm3jP0f5Sp1yLOReIZmBtjcVLI2iZRdeuIO9ayiuIVvSROPEFdd29OvCg
-         Apb01hmKDpzxrAihuYiPXFq3vAAmrDOZCDaIACgjoMDjaM7WEI0vk9VoRkZm+lR4GGh6
-         LEmuVynBtLfb8l4OAwKZ1WFuSGK2idccWcpUFQksvvh02MZlFCHmhu6LjtK4EJ4b7NxT
-         E/7g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797877243; x=1798482043; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
-        b=j7tfwTew0G+sInKzctoQAPGKATVm8mSFLCP3CXLmZhlrp7utK/Qj8ZjJ3d4KYYsC+k
-         3uyPWLMheoSg9QyCzP08uI3ooZP4Lw3Cjc7Ff2pwcK7C/QhSpkS7d1ILQ9vBLF/fR6jL
-         /fvvkQEANJRKKQtBM+mSJifgQ8R9uwBVRhaFCL8otf/cF60VEcB6qUSzP50UNnkLsuL0
-         nogknQtC2R7bjI1w+9UndAsvb/9JN9iNUacDjcfWhquUHlnRr6fu0aFMewOZsT7krYeJ
-         MTQCQSyUbBiaZGoHXnf5ygz5/iWx3Ezjs/d+OkQ6DopD25ExQlxjrXlSxGEpQhS844+a
-         Jdzg==
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso362775e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:21:09 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877243; x=1798482043;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FvAZmHInUETjmmHC9abPKL/+xKas2uW/GxF4Ho9DWGk=;
-        b=ywp3iuU6jLJeHXlSDfI2LwI28gJJJzrcJLVDpORL8L1L0lvepXHscfxKdImlyHcjwa
-         D3ttPjBrsc8XB46wsCseO+aaD7FsEPt2ZlLPJU9FFY1lsGvxw/7mLDmzqa1LOp+MYvTd
-         wqsmMcLuvPNcY9XPYUUBbJuN6ag6Y1qRQd7t/i0/UTI6FPVlqEk7zw66NJa1yF7haYBO
-         odSTymzjShADHRxYYkwZ3C9nvc0H9r7/Mu1dPfx+pec/JB/Imma2hCnxasuM/PjjY3LS
-         cSCdUaMysj1fmZr6bP1EPAwgsmlgbfZggmnRrTAvl6pcc/TXSjBUBRvEAeMUXaDmYsVg
-         30ew==
-X-Forwarded-Encrypted: i=1; AL+hErFqA1ntN7+1yZx4TJTapGKyBQEUkFz+WKRXCfSA/lEmoY9GLqsf8L6OGW7WVd6CKVpyY1fdSEY/Pk4bbYc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1JucaRxC7E6ZCgyDR83hjblIOEz0VndSaNrV+P7q1GRV7m6sz
-	m2JuZRuGVjslbBV9JOuFWvAVHjekPsc5/q35LLmIHzKQWct4AgvRf+0/AFP0pr2ZmW4G8LfGj99
-	6vamyAEk4kjj8xAruSjZOavJq1iNy4MWmcC0UQGgEIfAN
-X-Gm-Gg: AZFdTZdZzHnLVJce4vHj6Wex19AUXmGNkEEaBgWI/kWbcVEoUHFaQ+RvuNShPzD54Cc
-	9esTiTSn76PikmbkfcbSOUOTmhf7m6s2zOV1tAhszgwzg8fuDBw07Ue/OQ8jO5RGQP21qRVMoR1
-	XGK4h5YV4ZA9HqxBzC5AUJgBvRWLS5KgSzKhnT52LTtmxsLvifu5Qr+FKXAs/pYGnmnGxa/K5Qn
-	fetXNpa/kYe7sSZTKk2PEYhecPxv9Raj8+2DfP5Lz77gQ4ZAErqWdkCWNW3jmYwKzPPUQi2L4Cz
-	IgvdFvsFTqB8rJQm/tofTYi6VVtlAg+fPk7YO7K3+vh8C4dPXwE8H/zdG7MosEnYEORCGlkyTzW
-	1IjF30dkqy1SlphCtSKqy1oJKcXQk1Q7cO0tmlHi++u/h3a955VxjLYezsjEfmusPpCNRJTrFs8
-	aIvuo4eIUCG1H83VolcEr/UtQ7IcY9+3RmGmBbTDZ8v1/6lzo3KtM12TmkhTn/QY0rkw==
-X-Received: by 2002:a05:6512:6193:b0:5c1:5746:9c3a with SMTP id
- 2adb3069b0e04-5c580a94eedmr1507293e87.62.1797877242539; Mon, 21 Dec 2026
- 10:20:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797877268; x=1798482068;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NTzFXya0Cn8uhJ8+tEYsb7+r3cy5gH0b+SEXgw7Ql0s=;
+        b=uGWIyxx7/fxfpgxBIpCsHxF5d/MoCON6l4uBX+MHjMWI8u0BCqpgR4+hY1gtij7DsT
+         C0jf4kR6ikH9BYj+iz8AvbkT0WVNp4c9PrbVEFy0jcGEyH+T2qpoObGWFmbSM0Va8Oqj
+         jxK0FjSY8LraV0s/Gg3cIAWulmaLFky4tB3hxNbWNhsMRyD2AJ+W5chztWkrmhKX/T17
+         8hSbjMbOmEfiC4Sxbly7kGhYlGe3ne6+aUxd8mS4//stR6ZTOUvDhSo7tXTKs1thoVcr
+         +EWC5x3xRrWDVs8VQv6tYMVkRyMTH6X63qUiSuz7U16arIIyUwjdjrzQiLDjUgLL0yqQ
+         RiaA==
+X-Forwarded-Encrypted: i=1; AL+hErErcBfyq4A34TuCbT0wsyPltihAnMwc6Gne/93tfx44blf2WmTBwBM3oU7jG3E8ODSu9odTJn4gTgDaJNQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwfldjtkMZzmJjcKclQMlnajwR1lNkQa4e7/wLsQwWjMs0PKx0
+	Nep/8uYb0ZcKJaeLRFbOsi4oZVfAS0ItqY3jK5lgWWp6dGybaVV2D8Ae
+X-Gm-Gg: AZFdTZc9MPY0ndYL82IoDDPRYruw0n1Z22B5Q3gZAxJKUmd7z8iaAIPxul6mkk72Pvh
+	ez4Ado85FMbFfpLJPEI7E5at25o2/DZY/LvLk5wCfEHyLxkVs8QPphFxHMjnaURRdid/QzaTVkK
+	k3HNFnvVrTbyduErHXuVuE6ZwvS28DnW5TNJQhDIwryCQ4uozcJW4yGh1IJwHwaEt+U1BEMPs/O
+	kzpONg2l44gq7CV78h654cMLSEgYntgNL1JKbAeleLduz7Qnq6pKGvXT+veiRIcfprF6kb4VnWv
+	fMiH8LGWJOeePQ35yn+CyRdpMnYkq8HwOnM00S++RIN0nabKi7tUAqy7+SlF3zfaoNTNH9D3Hih
+	SL110z4muOGKsCfvbvZ15464BdS5jmT8EuSbZDf44IU8TzFnui+5mqlWIELCUhuy8+UjfM+D1gu
+	kpHsBaU+q8PMLL3ovDpsfFmPy3Cl7Q9Ko/iCf6AS/QGCDR7TitNiVg3CBUjsSyV99A0tnseyy//
+	MrygsjNojDdbR4QFRDwtdCpg5sWekFcZ6ZuBiTh4NyNMw1kt0H7O0LADLciMp4TkMCj6RwM4aIL
+	1o6ZwvW5NKZjobZ4UXUFscgVjAsSfuRRrTBdwi0ws8dGp6BwdOSjDjbr8XU0jKfdUsOX9VI382u
+	b00lCVTTLzkjBNVK5m3pYRzDmJKFTtAbDLZvI/1KCOyEhjg==
+X-Received: by 2002:a05:600c:314a:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bdb258b276mr150919075e9.25.1797877268107;
+        Mon, 21 Dec 2026 10:21:08 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm211400695e9.10.2026.12.21.10.21.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 10:21:07 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Igor Velkov <iav@iav.lv>
+Cc: Yue Wang <yue.wang@Amlogic.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] PCI: meson: Add system suspend/resume support
+Date: Mon, 21 Dec 2026 18:21:05 +0000
+Message-ID: <20261221182105.634263-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv>
+References: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,50 +97,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221060026.34610-1-langerseth15@gmail.com>
- <20261221060026.34610-2-langerseth15@gmail.com> <2026122150-daily-pencil-793e@gregkh>
- <CAAY2dPnj4Ck=Tax0X7wpsSHbeb4LWt5rLHFb7tiDyOLJTiPySQ@mail.gmail.com> <2026122152-affluent-angler-9714@gregkh>
-In-Reply-To: <2026122152-affluent-angler-9714@gregkh>
-From: Seth <langerseth15@gmail.com>
-Date: Mon, 21 Dec 2026 12:20:27 -0600
-X-Gm-Features: Aa3M54ocdqp395_w_VH-r00G9LoxsuZH7wH4IprNemnO2ttkCPt6Uu2BFiJZCX4
-Message-ID: <CAAY2dPm1RWkSKx3WHb0szUHckCp0UcZ6MF1U4CuBgLh5SC_k2A@mail.gmail.com>
-Subject: Re: [PATCH 1/2] scripts/dev-needs: document interpreter requirements
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: saravanak@kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> And please do not top-post.
+Hi Igor,
 
-Understood, apologies.
+On 19/12/26 01:17, Igor Velkov wrote:
+> Lucas, patch 2 changed, so I have not carried your Tested-by.  Could you
+> run v3 on the T7?
 
-> Where is that?
+v3 works on the Khadas VIM4 (T7) with a Samsung NVMe in the M.2 slot. The
+kernel was next-20261215 with pci-meson.c from next-20261218, your v3, and
+my unmerged T7 support on top.
 
-I reproduced the syntax error on Starch Linux (Arch-based) using
-the BusyBox ash interpreter provided by mkinitcpio:
+With pm_test=platform, 4 deep suspends and 1 s2idle all passed, one of
+them during a 1.5 GiB read. genpd switched the T7 PCIE domain off each
+time. After each resume the link was at Gen2 x1, the first 64 MiB of the
+disk had the same SHA-1, and there were no AER errors. I did not test a
+real firmware suspend or hibernation.
 
-/usr/lib/initcpio/busybox ash -n scripts/dev-needs.sh
+One T7 difference touches patch 1: on T7 the APB reset puts the PHY
+register back to its default value. So my T7 patch will run
+meson_pcie_reset() before the PHY power-on, for T7 only.
 
-The syntax check failed with exit status 2. This was not
-tested on an Android device.
+About the L2 timeout, you asked if the T7 glue or the NVMe is different.
+Bit 12 does work on the T7, but when the link starts in L1 the bit is
+cleared too early. I held it for different times before clearing it, with
+the link in L1 (0x14) at the start:
 
-> Why not just stick with bash? What's the problem with that?
+  hold time       reached L2 (0x15)
+  none, as in v3  0 of 5
+  10 us           0 of 1
+  100 us          0 of 1
+  300 us          0 of 1
+  500 us          0 of 1
+  1 ms            2 of 5
+  2 ms            4 of 4
+  5 ms            3 of 3
 
-A previous patch proposing a change to the Bash shebang was
-rejected by Saravana in November 2022 because it would break
-his Android use case. There is also the previously mentioned
-issue that there were non-POSIX conventions used in a script
-that calls for a POSIX interpreter. I have a POSIX-compatible
-implementation locally that in my testing maintains the desired
-functionality.
+In the runs that failed, the link was still in recovery (0xd or 0xf) when
+the bit was cleared, and then it went back to L1. In one run the link
+started in L0, and there the short pulse was enough. Reading the vendor ID
+of the NVMe just before the short pulse did not help (1 try).
 
-Referenced thread:
+Could v4 keep the bit set until the LTSSM reads L2 idle, with a timeout?
+These numbers are from one board and one drive, so I would not use a fixed
+2 ms. I can test v4 here.
 
-https://lore.kernel.org/all/CAGETcx9fx3TcgeD+pMyp+LuGfd=hOo5_Weeii2W1Mbd1T2Ua0Q@mail.gmail.com/
-
-Saravana, is this restriction still relevant? If Bash is now
-acceptable for the intended target systems, I'm happy to
-pursue the simpler interpreter change instead.
+Tested-by: Lucas Tanure <tanure@linux.com> # T7, Khadas VIM4
 
 Thanks,
-Seth
+Lucas
