@@ -1,113 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874556;
-	b=Y2wfSWOHkrIoZh3FNll+mC+A9qxHzrzy8ZsrdmQeeXYA3IruUKGJDw821GlSa+sGRdHv
-	 4LKdtH2EFnPxDPpJGyTFGxRdi33hhK21t8cYCZJHEGn8kVkYG4JS/D2SkDKXFi9w+Gzkw
-	 +b8mJ/ILO2J2f5RNjYo3aEFbsmuM1RqHWqOH3bGbdFaLjOwjfH52EBwdsn2Cf1/HL0CHT
-	 CYD68MN/FqgJft1brSB+nf1pZGLDGEk0b+BBDZD7ql/M5RgL67y58hTjqdj5M8xo9g43C
-	 Ith89/sfzImQ/Z3rj23MBYGfoSd9jhyI78MpEpbcLvPMpPFD9pey9VHoFrLmb4YnDsA==
+	t=1797874559;
+	b=I+/UspmB3TjhG5Op2a7H3hqRLuLFW9rOxHhtAmLH8+6L4echiQAGya6HX6t5xkSDpFK0
+	 IHd0/ah60D8UmQgqeJfbFUZ3Ekt74It54jHyvOiNMTXQeMGGkg2ZpYUtX4SzMtBwV19R4
+	 FYkYXOJFxBxYfP5uand9BQ7um+bZEVoy5mYjV+sf2Qjt1yTU9v6S+4oc5CtkBKoe3eVWM
+	 KYDeXH1ThOyvrPXqiokurYh83oL45poPsZeKjkj6GUQowyGsGIEI2w14BXrY6YlxvnvhM
+	 AQQp3G6iKJ6WmMUngR74/nrmjXAs/AbwPgEUqgaFtl9nAREo8zvdLzkTk8Y7QRfomkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874556;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-	b=f7H7RMKfaQ+3c8xlSKgxjSOWV1XNUMcbbyMrolDjqO2TjxGe+jKpnC/ii/08UV9GcC09
-	 oy+8wmdiaSL0O7haHLcu8KfCHmaNIcG0UoSDOt7yNuiIOrzaBVow/VXegSuIx3k3J5Uev
-	 Bwdi95zHPB6EzP5Z2HucTqQFCSmwnhSMB/VfAeYJC+A9KlbUy1RdJCq/pY0Ev3+Ka9HK9
-	 gomY2j6x4MP3rBc8wFs/TAvcAMtxgomjTnzdOFZ2gtVKSrGU72DFbdUvYRoBvv5hZCG30
-	 F01lthI5LnQllgZ5kUM8vBZAbSg8ddA+7udu7FUITvp6JBbGPavlMjXFplI4HIdPr6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874559;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=WnbAAZMhu+wOPtvOTJO3Xav2SLoem55vW9CEn1Dbqaw=;
+	b=vWt1bObhYUK1FKibH2WpUQscNKgZnCaugY7CYNK6cROucRpEdqAOj5QrO+1N97RdWQVh
+	 6VeBla5H+JZoGALMt57jCejcG/IaIhO8H8igFQvjI344rTBSrzCoj5F6fTkUAdomRQJTH
+	 Pxw6qLiRjSmU+6clrF0AGqXnSefc4bN24jcb1k6YG4/RWrvnTFrx6prAZmupVt5CP+2lE
+	 wGRGvx52m0tme3PMmgbAEj+WQ7S/qNcisLgGVd4rIp4AmeiBWxktOyuoKRtkg5maN7MxF
+	 rQL74V5tep7ebhWaK9KEEX8E52M2gJk5aHfCVBZz89Z35QBuwynC9gTILTRNdEhG7cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BEKniP/U";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnthSN31;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF7361292E2
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAF7361292E2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6445A61292E2;
+	Mon, 21 Dec 2026 17:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BEKniP/U;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQRxe624128
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:35:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=; b=BEKniP/Uaf0yutfK
-	qW78ub4cdmI9kEjzoBaLbqVj6ESxU2Q3bW2fRTjLPSmLI/SNevLaBfnBTC0PO9CS
-	myAEcl9ot/YMl20IHKibrFS67sbbomadn3IwmO9OeMHu4gbYYr+wE+RsXtHV/DZ2
-	34JqCAHNVMdlu9SULFC+fnV+u7w2QRBjop5MrSulMuHFlcVmy+x8RaLIvopdnCPN
-	fzf9XzdMVl/WkA1qE3B52evdLnHJ+TydVFFmui8HScvV571+DoiLmYMB8B2gCNFq
-	dlD0Q5aXGaIi/rZ0lzKCZ3jsujirFJ8TJ0dtmOmb7Iw0E5PlyEx4llxsPiYjy1LA
-	6hX2mg==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy2ajaj7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:35:53 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b92ffca1d0so3882274a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:35:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797874553; x=1798479353; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-        b=EV0B8DkLi2Lnx37KkHJMjOGuRrO3FV7XuTOqtjo1gzewEFfoRSCMpoEy5T/9Lmm9Q+
-         S+935rF7w4Gg8V3nk/H120rv/nfP/R9Czcof9g6jHTeZAD8iy8OpXykdnRm02AYNcXtL
-         wsEfEuMsmsd5rJsA+w0I6/5iep5q61wgtkJUz9OD3eWP4QDUfg+4tvvFue1STZUvKTrx
-         wysDiYEO+ZVVHUzDB6OfG17t031QO+R3eE+u0FMyK7teQZltnDdDmk2dcTJOXksLork1
-         1erv3PXKFqRngfQAMXSzhMDPvDNrwbeB2OOo7xvLa8wPooysMsO/09QKdacemgdDnseU
-         wxsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874553; x=1798479353;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-        b=py1TEmpXxMSitgFKDnVPK7yGX+WtV1FOQ5hZdZEk1KkP8scgd2rM+C5DXRQo9fEnIH
-         JuEYO5PBg158zqFDNdnZCs4Td5cKTMQkgmCddZYq101SngDd7MPu8oEPihPavOU3l7ym
-         JutUDn3OopJDyaa3UDSDzg9fkv0UlrlO14crrJmnEesw1xEXtmhbuKfx4PY3DaJLcfR3
-         vkK8bjb8DDocJk3yVzYyp6bZHKcTtZAUc9SLSJgWmv8FvaG9jfWyU6LW9S5WZN6Eq9En
-         Gnj60rnOxDsGOzMTKvklP1HgDnRdPqtYcqL1IATtfxicAIAfTdHx2ZQ+8vcoh/EVwOPe
-         jy+Q==
-X-Forwarded-Encrypted: i=1; AL+hErH/VS4imMdG5MwaQ5UcO2skM1TE5vf/mL569S61Oo+bdGM+tXy0YLCN9YpHXcoiluuwrRuJFPf6raa8FTc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhd/cgrmnWLY2UuYk51HT1EqKV2VWIQy/QpjaTeng5a/1dm6y2
-	MOF5fRJfyHCoxAiRo7b0Gfp4Qq2p/3pi3DMjTtTqW5Mfa0xBzHntgYaFBeX6ejffz+VCGUByPB9
-	/JRU+3Vng40weooUPvj1e9uzsyHlSRxcTRn1hRl/SpqjcxLvi4qUWqkU9WeCROGLWct0j7NhPmE
-	s=
-X-Gm-Gg: AZFdTZdN84zyZJjRcWpbM2J+kvhmiV+Ti45+4avIpfmadN+g1XRufq7XRPFSnUQtPnG
-	4BmTNs/G0aGxymrBuBMOSo3A3Cfuuth7G6/g7pujFd/O7UR9IrE4o0Q1nn+GXJNigYgoAUui9TD
-	cbNZ6Z/oReC5kKtM3P7zvIze0N7NVqtLiIsW24vHEcxiJQg/Wm8aUfKzz2WSdjFv8mIW0ELU8Mk
-	I81s+6HTEeJH9HN9jkzH9YnUkYAPuO4muUDnyOJpnwEZBn1Qf5TXNBLzs6S0nvnzDg2bNhVJnXc
-	4iRPfqMQq5bnYd/b4IAkzULsfHJ1FD4N+fvh/fe3DY7XfVtb/a2RoS1Ix14+p9JvIzuXh9gBPZ2
-	Pnkajg1d3kkL1hxnxz2zhpB+xWfl1sFYJkX7Xl8tWX1s8ikvJvKi2w3NmBJOh7AaSPZ4+/RzEwC
-	u4bqunHsGpW2Enug==
-X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62235205ad.24.1797874552354;
-        Mon, 21 Dec 2026 09:35:52 -0800 (PST)
-X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62234915ad.24.1797874551701;
-        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
-Received: from [192.168.0.195] ([124.123.199.249])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51b5f8sm50448485ad.65.2026.12.21.09.35.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
-Message-ID: <356eec44-77b0-474f-ab70-56ac01c3ecec@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 23:05:44 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnthSN31
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387821F000E7;
+	Mon, 21 Dec 2026 17:35:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874559;
+	bh=WnbAAZMhu+wOPtvOTJO3Xav2SLoem55vW9CEn1Dbqaw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PnthSN31RlaJZS/4yapBRmXGviWwCPkkNqYB2ryHG2he+qX8XMrJQ9UVTFMZ2CbyA
+	 lG/P1oy6Gqob4vXIwtOx0u1ioxNh+Hz4jyw+8hYEJ0YuoHvHX6radMkn29mDhB6ywx
+	 gAFJcHsR/0jZGaNqO4qyNWxxCp0LczxFt3cAs6YBQm/MfnhYRnFqf6xoMdL6ZGzjbQ
+	 qeE/mJJFiw/T5iGPnLz+0wzuuILtSP6bcs32hn/8+ROOcl5yEaNooANuxOlYY61A49
+	 o6mkhR17ZrGttLASOqK9PL1AsHL9NInvTdU7UoGwU7GxbEbbWz55vztYGB/Mqmn7w5
+	 NE/hb2XLNf8sA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	sudeep.holla@arm.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] firmware: arm_scmi: Set generated device fwnode with platform helpers
+Date: Mon, 21 Dec 2026 12:00:50 -0500
+Message-ID: <20261221171316.1184659-735-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,902 +63,330 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] pwm: qcom: add Shikra PWM controller support
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com>
- <20261116-pwm_qcom_shikra-v1-2-67ee4553adc5@oss.qualcomm.com>
- <avxh7fQliDF_wCms@monoceros>
-Content-Language: en-US
-From: Taniya Das <taniya.das@oss.qualcomm.com>
-In-Reply-To: <avxh7fQliDF_wCms@monoceros>
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX90O1Nx8ie64f
- x4gYzmHU1biG9RnF4d4gljJwjGNmTmppmzd0BAdwEyB3PhD7ighWCwNUKS6nHzvynywF6eKAMpC
- v1SgRqw6C//TCn/3p8eMgZfj8XiAPEE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX+nkADPNEsNGW
- 5McaHcQ/oq1x9+gUcVJ4pjhWLl1N3LWjw4m3WKU0/kdA90bSvkIg/dO8mQuiogue9If6OY7qqs0
- 4koHpwG7f5fSXKDjoWW1+8ENUL/IZNFqJ5peygzxpbpgZZpyZcisFgtNu5nbYTxTVLivAUYgWCP
- PzIHl4vEKsfQT/YMWuJQn/LAdgYhNcPq8UL0kS+aiBBMczxG38BSGRLPOyv/Yi7MV1Cdm6Rdu9V
- l67Z0177iKRbJNuXecgsrkefVuCUhcxyKCD0MZVYcOond7T6Wxsd5IyDNkTC7Cii3M9LNX5yX+z
- 2bva/xkssRn6+t0a/sV098nzCMT+0gY0FYpuHBW+upHQrUT/15t5f4s/Hx9PNJ71qJiEhUgBR9Q
- UCqWsf6mQVDRgqZk7EnhqqfwWlK7QHR6/YYmk9f4rFAQll0z1w9OWDZH1Z9wZoLFCO5C85ZCGtg
- fk568RNjgfod6u0tihA==
-X-Authority-Analysis: v=2.4 cv=RLkmjIi+ c=1 sm=1 tr=0 ts=6b296379 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=/P2AzGli5I2Ihnb2EUehgg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=y9X9Ilh9IBI5kIyrxWEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-GUID: dA9cANmhUvx7gnP0Ls0YRTATmuBHHFP8
-X-Proofpoint-ORIG-GUID: dA9cANmhUvx7gnP0Ls0YRTATmuBHHFP8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 adultscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
+From: Sudeep Holla <sudeep.holla@kernel.org>
 
+[ Upstream commit 146af926951d5ce25d8c7e352f071de56aecc021 ]
 
-On 11/17/2026 8:14 PM, Uwe Kleine-König wrote:
-> On Mon, Nov 16, 2026 at 12:29:49PM +0530, Taniya Das wrote:
->> Add support for the Pulse Width Modulation (PWM) controller on Qualcomm
->> Shikra SoCs.
->>
->> The controller has a shared output-enable register and up to ten frame
->> blocks with independent configuration registers. Model each available
->> frame from its DT child node, and retain the shared AHB and PWM core
->> clocks while an output is active.
->>
->> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
->> ---
->>  drivers/pwm/Kconfig    |  13 +
->>  drivers/pwm/Makefile   |   1 +
->>  drivers/pwm/pwm-qcom.c | 685 +++++++++++++++++++++++++++++++++++++++++++++++++
->>  3 files changed, 699 insertions(+)
->>
->> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
->> index aacd800687e7c98b2272ddb01447356349425032..ae229e922521e97d88610887da5ccb0f7433fbd3 100644
->> --- a/drivers/pwm/Kconfig
->> +++ b/drivers/pwm/Kconfig
->> @@ -566,6 +566,19 @@ config PWM_PXA
->>  	  To compile this driver as a module, choose M here: the module
->>  	  will be called pwm-pxa.
->>  
->> +config PWM_QCOM
->> +	tristate "Qualcomm PWM support"
->> +	depends on ARCH_QCOM || COMPILE_TEST
->> +	depends on COMMON_CLK && HAS_IOMEM && OF
->> +	select REGMAP_MMIO
->> +	help
->> +	  PWM framework driver for the PWM block found on Qualcomm SoCs,
->> +	  which supports multiple PWM frames. Each frame can be
->> +	  configured independently of the others.
->> +
->> +	  To compile this driver as a module, choose M here: the module will
->> +	  be called pwm-qcom.
->> +
->>  config PWM_RASPBERRYPI_POE
->>  	tristate "Raspberry Pi Firmware PoE Hat PWM support"
->>  	# Make sure not 'y' when RASPBERRYPI_FIRMWARE is 'm'. This can only
->> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
->> index 7e2c34cc4f6a955b04edcdd08721264d0d477f2e..a7e0095b573448cb643b19f4da2e6f02ada4bc39 100644
->> --- a/drivers/pwm/Makefile
->> +++ b/drivers/pwm/Makefile
->> @@ -50,6 +50,7 @@ obj-$(CONFIG_PWM_NTXEC)		+= pwm-ntxec.o
->>  obj-$(CONFIG_PWM_OMAP_DMTIMER)	+= pwm-omap-dmtimer.o
->>  obj-$(CONFIG_PWM_PCA9685)	+= pwm-pca9685.o
->>  obj-$(CONFIG_PWM_PXA)		+= pwm-pxa.o
->> +obj-$(CONFIG_PWM_QCOM)		+= pwm-qcom.o
->>  obj-$(CONFIG_PWM_RASPBERRYPI_POE)	+= pwm-raspberrypi-poe.o
->>  obj-$(CONFIG_PWM_RENESAS_RCAR)	+= pwm-rcar.o
->>  obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
->> diff --git a/drivers/pwm/pwm-qcom.c b/drivers/pwm/pwm-qcom.c
->> new file mode 100644
->> index 0000000000000000000000000000000000000000..9b15cdcaa5c76a3f2a9d7871b4e12d52cf89610a
->> --- /dev/null
->> +++ b/drivers/pwm/pwm-qcom.c
->> @@ -0,0 +1,685 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + *
->> + */
-> 
-> Please describe the general hardware properties in a "Limitations"
-> paragraph. Look at other drivers for the format and what to mention
-> there.
-> 
+The SCMI transport probe helper creates a platform device for the SCMI
+core. device_set_of_node_from_dev() propagates the supplier's OF node,
+but leaves generated devices for non-DT transports without a firmware
+node.
 
-Sure, will update in the next patch.
+Use platform_device_set_of_node_from_dev() for devicetree suppliers so
+the shared OF node is referenced and marked as reused. For all other
+suppliers, use platform_device_set_fwnode() so ACPI and other firmware
+nodes are propagated with a reference that platform_device_release()
+can balance.
 
->> +
->> +#include <linux/bitops.h>
->> +#include <linux/clk.h>
->> +#include <linux/math64.h>
->> +#include <linux/mod_devicetable.h>
-> 
-> Don't include <linux/mod_devicetable.h>. <linux/platform_device.h>
-> already gives you of_device_id, so just drop it.
-> 
+Link: https://patch.msgid.link/20260915-acpi_scmi_pcc-v5-1-298579e9f359@kernel.org
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-Sure, will drop it.
+LLM Generated explanations, may be completely bogus:
 
->> +#include <linux/module.h>
->> +#include <linux/mutex.h>
->> +#include <linux/of.h>
->> +#include <linux/of_address.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/pwm.h>
->> +#include <linux/regmap.h>
->> +
->> +/* Offsets */
->> +#define PWM_TOPCTL0			0x0
->> +
->> +/* offsets per frame */
->> +#define PWM_CTL0			0x0
->> +#define PWM_CTL1			0x4
->> +#define PWM_CTL2			0x8
->> +#define PWM_CYC_CFG			0xc
->> +#define PWM_UPDATE			0x10
->> +#define PWM_RESET			0x18
->> +
->> +#define PWM_FRAME_POLARITY_BIT		BIT(0)
->> +#define PWM_FRAME_ROLLOVER_CNT_BIT	BIT(4)
->> +#define PWM_FRAME_RESET_BIT		BIT(0)
-> 
-> Please add a proper prefix to these defintions. "PWM_UPDATE" sounds much
-> more generic than it is.
-> 
-> Also ideally the bit defintions start with the register name.
-> 
+**Backport `146af926951d` to the checked-out Linux v7.3.6 tree.** Its
+existing SCMI Device Tree transports take an OF-node reference when they
+create the `arm-scmi` platform device. Platform teardown releases
+`dev.fwnode`, but the SCMI probe populated only `dev.of_node`. With
+`CONFIG_OF_DYNAMIC=y`, that leaves one reference outstanding each time
+the generated device is released. The candidate fixes that imbalance on
+its own and applies cleanly. [SCMI probe](/home/sasha/linux-
+cve/drivers/firmware/arm_scmi/common.h:674) · [OF-node
+assignment](/home/sasha/linux-cve/drivers/base/core.c:5354) · [Platform
+release](/home/sasha/linux-cve/drivers/base/platform.c:597)
 
-Will update the next patch.
+### Phase 1 — Commit message
 
->> +/* All per-frame 16-bit value fields (CYC_CFG, CTL1, CTL2). */
->> +#define PWM_FRAME_VAL_MASK		GENMASK(15, 0)
->> +
->> +/*
->> + * struct qcom_pwm_priv_data - per-compatible hardware description
->> + * @max_channels: number of frames supported by this hardware variant.
->> + * @pwm_reset_support: whether PWM_RESET is implemented, allowing the period
->> + *	to be changed after it has already been set once.
->> + * @pwm_cnt_rollover: whether PWM_FRAME_ROLLOVER_CNT_BIT is implemented,
->> + *	needed so period changes don't get stuck waiting on the counter.
->> + */
->> +struct qcom_pwm_priv_data {
->> +	unsigned int max_channels;
->> +	bool pwm_reset_support;
->> +	bool pwm_cnt_rollover;
->> +};
->> +
->> +/*
->> + * struct qcom_pwm_frames - Information regarding per PWM frame
->> + * @frame_id: Id number associated with each frame.
->> + * @polarity: Current polarity of the particular frame.
->> + * @regmap: regmap covering this frame's own register block. Each frame now
->> + *	owns its own "reg" range in DT, so registers are accessed at their
->> + *	plain offsets within this regmap instead of as an offset into a
->> + *	shared parent regmap.
->> + * @current_period_ns: Current period of the particular frame.
->> + * @current_duty_ns: Current duty cycle of the particular frame.
->> + * @current_freq: Current frequency of frame.
->> + * @freq_set: This bool flag is responsible for setting period once per frame.
->> + * @frame_lock: mutex lock per frame.
->> + * @cnt_rollover_en: This bool flag is used to set rollover bit per frame.
->> + */
->> +struct qcom_pwm_frames {
->> +	u32	frame_id;
->> +	u32	polarity;
->> +	struct regmap *regmap;
->> +	u64	current_period_ns;
->> +	u64	current_duty_ns;
->> +	unsigned long current_freq;
->> +	bool	is_enabled;
->> +	bool	freq_set;
->> +	struct mutex frame_lock; /* PWM per frame lock */
->> +	bool cnt_rollover_en;
-> 
-> Only a single space between type name and member name.
-> 
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `firmware: arm_scmi`. Action verb `Set`. The stated
+intent is to assign the transport’s firmware node to the generated SCMI
+core device using platform-device helpers. |
+| 1.2 | The complete upstream message has two trailers. `Signed-off-by:
+Sudeep Holla <sudeep.holla@kernel.org>` and `Link:` pointing to the [v5
+submission](https://patch.msgid.link/20260915-acpi_scmi_pcc-v5-1-
+298579e9f359@kernel.org). |
+| 1.3 | The author describes a missing firmware node on non-DT
+transports and explains how ownership should balance at release. The
+message gives no affected version, crash trace, reproducer, or observed
+user symptom. |
+| 1.4 | The change also fixes a DT reference leak that the message does
+not name explicitly. The old helper already took the OF reference and
+marked the node reused. The consequential change on this checkout is
+making that reference visible to platform teardown. |
 
-Sure, will take care in the next patch.
+### Phase 2 — Diff and ownership
 
->> +};
->> +
->> +/*
->> + * struct qcom_pwm_chip - Information regarding per PWM block
->> + * @regmap: regmap of the shared PWM_TOPCTL0 enable register.
->> + * @frames: structure for all frames of each PWM block.
->> + * @priv_data: per-compatible hardware description.
->> + * @ahb: AHB clock providing access to the PWM block.
->> + * @core: shared clock providing the PWM frame rate.
->> + * @lock: mutex lock per chip (enable/disable path).
->> + * @num_frames: number of frames in each PWM block.
->> + */
->> +struct qcom_pwm_chip {
->> +	struct regmap		*regmap;
->> +	struct qcom_pwm_frames	*frames;
->> +	const struct qcom_pwm_priv_data	*priv_data;
->> +	struct clk		*ahb;
->> +	struct clk		*core;
->> +	/* This lock to be used for Enable/Disable as it is per PWM channel */
->> +	struct mutex		lock;
->> +	u32			num_frames;
->> +};
->> +
->> +static inline struct qcom_pwm_chip *to_qcom_pwm_chip(struct pwm_chip *chip)
-> 
-> If you rename that to qcome_pwm_from_chip it also has the common
-> function prefix.
-> 
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/firmware/arm_scmi/common.h`, with four
+insertions and one deletion in one hunk. It changes the
+`__tag##_probe()` generated by `DEFINE_SCMI_TRANSPORT_DRIVER`. |
+| 2.2 | Previously, every generated device used
+`device_set_of_node_from_dev()`. The new DT branch calls
+`platform_device_set_of_node_from_dev()`, which performs the same OF get
+and reuse marking, then stores the corresponding handle in `dev.fwnode`.
+The non-DT branch passes `dev_fwnode(dev)` to
+`platform_device_set_fwnode()`. Assignment occurs after allocation and
+before adding platform data or registering the device. |
+| 2.3 | This is a reference-counting bug. The old DT path takes one
+reference. The platform release path puts the raw `dev.fwnode`, which is
+NULL on a freshly allocated device assigned through the old helper. With
+the new helper, the put reaches `of_fwnode_put()` and then
+`of_node_put()`. [Platform helpers](/home/sasha/linux-
+cve/drivers/base/platform.c:732) · [OF firmware-node
+operations](/home/sasha/linux-cve/drivers/of/property.c:1045) |
+| 2.4 | The fix uses the ownership API documented for
+`platform_device_alloc()`. It preserves the DT reuse flag and the
+existing cleanup paths. Regression risk is low. The non-DT branch
+received a host-side ownership check, but hardware behavior was not
+tested locally. |
 
-Will take care in the next patch.
+### Phase 3 — Git history
 
->> +{
->> +	return pwmchip_get_drvdata(chip);
->> +}
->> +
->> +static int qcom_pwm_clks_enable(struct qcom_pwm_chip *chip)
->> +{
->> +	int ret;
->> +
->> +	ret = clk_prepare_enable(chip->ahb);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = clk_prepare_enable(chip->core);
->> +	if (ret)
->> +		clk_disable_unprepare(chip->ahb);
->> +
->> +	return ret;
->> +}
->> +
->> +static void qcom_pwm_clks_disable(struct qcom_pwm_chip *chip)
->> +{
->> +	clk_disable_unprepare(chip->core);
->> +	clk_disable_unprepare(chip->ahb);
->> +}
->> +
->> +static int qcom_pwm_calc_frequency(struct qcom_pwm_chip *chip,
->> +				   u64 period_ns, unsigned long rate, u32 hw_idx)
->> +{
->> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
->> +	u64 cycles;
->> +	int ret;
->> +
->> +	/*
->> +	 * PWM client can set the period only once if the HW version does
->> +	 * not support reset functionality.
->> +	 */
->> +	if (chip->frames[hw_idx].freq_set && !chip->priv_data->pwm_reset_support)
->> +		return 0;
->> +
->> +	/*
->> +	 * Number of core-clock cycles in one PWM period. Round down so the
->> +	 * implemented period never exceeds the requested one, as the PWM API
->> +	 * requires. PWM_CYC_CFG holds (cycles - 1) in its low 16 bits, so
->> +	 * cycles is bounded to [2, 65536], i.e. an output frequency from
->> +	 * rate / 2 down to rate / 65536.
->> +	 */
->> +	cycles = mul_u64_u64_div_u64(period_ns, rate, NSEC_PER_SEC);
->> +	if (cycles < 2 || cycles > 65536) {
->> +		dev_dbg(regmap_get_device(frame_regmap),
->> +			"period %llu ns out of range for rate %lu Hz\n",
->> +			period_ns, rate);
->> +		return -ERANGE;
->> +	}
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CYC_CFG,
->> +				 PWM_FRAME_VAL_MASK, cycles - 1);
->> +	if (ret)
->> +		return ret;
->> +
->> +	chip->frames[hw_idx].current_freq = div64_ul(rate, cycles);
->> +	chip->frames[hw_idx].freq_set = true;
->> +	chip->frames[hw_idx].current_period_ns = period_ns;
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_get_state(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
->> +			      struct pwm_state *state)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
->> +	unsigned long rate;
->> +	u32 topctl, ctl0, ctl1, cyc_cfg, cycles;
->> +	int ret;
->> +
->> +	if (!frame->regmap)
->> +		return -ENODEV;
->> +
->> +	/* Both clocks are needed for register access. */
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	rate = clk_get_rate(chip->core);
->> +	if (!rate) {
->> +		ret = -EINVAL;
->> +		goto err_clks;
->> +	}
->> +
->> +	mutex_lock(&frame->frame_lock);
->> +
->> +	ret = regmap_read(chip->regmap, PWM_TOPCTL0, &topctl);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CTL0, &ctl0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CTL1, &ctl1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CYC_CFG, &cyc_cfg);
->> +	if (ret)
->> +		goto out;
->> +
->> +	cycles = (cyc_cfg & PWM_FRAME_VAL_MASK) + 1;
->> +	state->enabled = !!(topctl & BIT(frame->frame_id));
->> +	state->polarity = (ctl0 & PWM_FRAME_POLARITY_BIT) ?
->> +			  PWM_POLARITY_INVERSED : PWM_POLARITY_NORMAL;
->> +	/*
->> +	 * Round up so re-applying the returned state reproduces the same
->> +	 * register values, since qcom_pwm_config() rounds the period and duty
->> +	 * cycle down.
->> +	 */
->> +	state->period = DIV_ROUND_UP_ULL((u64)cycles * NSEC_PER_SEC, rate);
->> +	state->duty_cycle = DIV_ROUND_UP_ULL((u64)(ctl1 & PWM_FRAME_VAL_MASK) *
->> +					     NSEC_PER_SEC, rate);
->> +out:
->> +	mutex_unlock(&frame->frame_lock);
->> +err_clks:
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_config(struct qcom_pwm_chip *chip,
->> +			   u32 hw_idx, u64 duty_ns, u64 period_ns, int polarity)
->> +{
->> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
->> +	u64 ctl1, duty_percent;
->> +	unsigned long rate;
->> +	u64 current_period = period_ns;
->> +	bool clks_enabled = false;
->> +	int ret;
->> +	u32 cyc_cfg;
->> +
->> +	mutex_lock(&chip->frames[hw_idx].frame_lock);
->> +
->> +	if (!chip->frames[hw_idx].is_enabled) {
->> +		ret = qcom_pwm_clks_enable(chip);
->> +		if (ret)
->> +			goto err_unlock;
->> +		clks_enabled = true;
->> +	}
->> +
->> +	rate = clk_get_rate(chip->core);
->> +	if (!rate) {
->> +		ret = -EINVAL;
->> +		goto out;
->> +	}
->> +
->> +	/*
->> +	 * Set the counter rollover enable bit, so that counter doesn't get stuck
->> +	 * in period change configuration.
->> +	 */
->> +	if (chip->priv_data->pwm_cnt_rollover && !chip->frames[hw_idx].cnt_rollover_en) {
->> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
->> +					 PWM_FRAME_ROLLOVER_CNT_BIT,
->> +					 PWM_FRAME_ROLLOVER_CNT_BIT);
->> +		if (ret)
->> +			goto out;
->> +
->> +		chip->frames[hw_idx].cnt_rollover_en = true;
->> +	}
->> +
->> +	if (chip->frames[hw_idx].freq_set &&
->> +	    chip->frames[hw_idx].current_period_ns != period_ns) {
->> +		if (chip->priv_data->pwm_reset_support) {
->> +			ret = regmap_update_bits(frame_regmap, PWM_RESET,
->> +						 PWM_FRAME_RESET_BIT,
->> +						 PWM_FRAME_RESET_BIT);
->> +			if (ret)
->> +				goto out;
->> +		} else {
->> +			ret = -EINVAL;
->> +			goto out;
->> +		}
->> +	}
->> +
->> +	ret = qcom_pwm_calc_frequency(chip, current_period, rate, hw_idx);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if (chip->frames[hw_idx].polarity != polarity) {
->> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
->> +					 PWM_FRAME_POLARITY_BIT, polarity);
->> +		if (ret)
->> +			goto out;
->> +
->> +		chip->frames[hw_idx].polarity = polarity;
->> +	}
->> +
->> +	ctl1 = DIV_ROUND_CLOSEST(rate, chip->frames[hw_idx].current_freq);
->> +	duty_percent = mul_u64_add_u64_div_u64(duty_ns, 100, current_period / 2, current_period);
->> +	ctl1 = mul_u64_add_u64_div_u64(ctl1, duty_percent, 50, 100);
->> +
->> +	ret = regmap_read(frame_regmap, PWM_CYC_CFG, &cyc_cfg);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if ((ctl1 > cyc_cfg || ctl1 == 0) && duty_ns != 0) {
->> +		dev_err(regmap_get_device(frame_regmap),
->> +			"duty cycle out of valid range\n");
->> +		ret = -ERANGE;
->> +		goto out;
->> +	}
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, ctl1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_UPDATE, BIT(0), 1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	chip->frames[hw_idx].current_duty_ns = duty_ns;
->> +out:
->> +	if (clks_enabled)
->> +		qcom_pwm_clks_disable(chip);
->> +err_unlock:
->> +	mutex_unlock(&chip->frames[hw_idx].frame_lock);
->> +
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_enable(struct qcom_pwm_chip *chip,
->> +			   struct pwm_device *pwm)
->> +{
->> +	struct device *dev = regmap_get_device(chip->regmap);
->> +	int ret;
->> +	u32 val, hw_idx = pwm->hwpwm;
->> +
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +
->> +	dev_dbg(dev, "enable: hw_idx=%u frame_id=%u\n",
->> +		hw_idx, chip->frames[hw_idx].frame_id);
->> +
->> +	val = BIT(chip->frames[hw_idx].frame_id);
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, val);
->> +	if (!ret)
->> +		chip->frames[hw_idx].is_enabled = true;
->> +
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (ret)
->> +		goto err_clks;
->> +
->> +	return 0;
->> +
->> +err_clks:
->> +	qcom_pwm_clks_disable(chip);
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_disable(struct qcom_pwm_chip *chip,
->> +			    struct pwm_device *pwm)
->> +{
->> +	struct device *dev = regmap_get_device(chip->regmap);
->> +	u32 val, hw_idx = pwm->hwpwm;
->> +	int ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +
->> +	dev_dbg(dev, "disable: hw_idx=%u\n", hw_idx);
->> +
->> +	val = BIT(chip->frames[hw_idx].frame_id);
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, 0);
->> +	if (!ret)
->> +		chip->frames[hw_idx].is_enabled = false;
->> +
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (ret)
->> +		return ret;
->> +
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_apply(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
->> +			  const struct pwm_state *state)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +	struct pwm_state curr_state;
->> +	u32 hw_idx = pwm->hwpwm;
->> +	int ret;
->> +
->> +	pwm_get_state(pwm, &curr_state);
-> 
-> Don't call PWM functions from callbacks. pwm_get_state() doesn't take
-> the chip lock, but that's an implementation detail that you shouldn't
-> rely on.
-> 
+| Step | Record: |
+|---|---|
+| 3.1 | Blame identifies `8b76a8c95930` as introducing the SCMI
+assignment, first present in v6.12. The DT leak began with
+`7b5b51b2b05c`, which changed platform release from
+`of_node_put(dev.of_node)` to `fwnode_handle_put(dev.fwnode)`. Ancestry
+places that change between v7.2 and v7.3-rc1 and confirms it is in this
+checkout. |
+| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspecting the
+actual release-path diff independently identifies `7b5b51b2b05c`. The
+later `7d80509ff0da` retained the raw-fwnode put for OF devices. |
+| 3.3 | Recent header changes include transport-instance handles,
+supplier management, and teardown lookup. The candidate is patch 1 of 9.
+Its DT fix stands alone. |
+| 3.4 | `MAINTAINERS` names Sudeep Holla as SCMI maintainer. His path-
+limited history includes fixes for transport teardown, OF-node
+ownership, and mailbox error unwinding. [SCMI maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:26611) |
+| 3.5 | The local tree contains both helper introductions,
+`5b84ef0b029e` and `8877c06885ce`, and the required release semantics.
+The later ACPI matching and PCC transport commits are unnecessary for
+the DT fix. |
 
-Sure will remove this code.
+### Phase 4 — Mailing-list evidence
 
->> +
->> +	if (state->period &&
->> +	    (state->period != curr_state.period ||
->> +	     state->duty_cycle != curr_state.duty_cycle ||
->> +	     state->polarity != curr_state.polarity)) {
-> 
-> Don't do these checks, the PWM core already handles stuff like that.
-> 
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v5 patch 1/9 by patch ID. It found series
+revisions v1 through v5. During v3 review, Jonathan Cameron questioned
+combining two node setters. Sudeep Holla identified the ownership
+problem, and Bartosz Golaszewski confirmed the platform helper’s
+reference-counting contract. V4 adopted the helpers. The v5 changelog
+concerns protocol enumeration elsewhere in the series. I found no
+outstanding objection to patch 1 in the retrieved v5 thread. [V3 review]
+(https://lore.kernel.org/all/20260824095121.00001b9c@oss.qualcomm.com/)
+· [Helper discussion](https://lore.kernel.org/all/20260902-tireless-
+steadfast-mongoose-cccac7@sudeepholla/) · [V5 cover letter](https://lore
+.kernel.org/all/20260915-acpi_scmi_pcc-v5-0-298579e9f359@kernel.org/) |
+| 4.2 | `b4 dig -w` listed Holla, SCMI reviewer Cristian Marussi,
+Cameron, Breno Leitao, the Arm SCMI and Linux ARM lists, and Meta’s
+kernel team. Cameron’s review is visible in the thread. The candidate
+carries no formal review or test trailer. |
+| 4.3 | The `Link:` leads to the patch submission. No separate user
+report, affected-user count, or hardware reproduction of the DT leak was
+verified. |
+| 4.4 | Later patches add ACPI matching, convert SCMI core paths to
+generic firmware nodes, and introduce the PCC transport. The checked-out
+tree has four transport source files and no PCC driver. The ACPI feature
+series supplies no prerequisite for this backport. [Series overview](htt
+ps://lore.kernel.org/all/20260915-acpi_scmi_pcc-v5-0-
+298579e9f359@kernel.org/) |
+| 4.5 | I found no stable nomination in the retrieved discussion.
+Dedicated stable-archive queries returned access or server errors, and a
+separate web search returned no results. A separate stable-list
+discussion remains unverified. |
 
-Sure, will take care.
+### Phase 5 — Call paths
 
->> +		ret = qcom_pwm_config(chip, hw_idx, state->duty_cycle,
->> +				      state->period, state->polarity);
->> +		if (ret) {
->> +			dev_err(pwmchip_parent(pwm_chip),
->> +				"failed to update PWM configuration\n");
->> +			return ret;
->> +		}
->> +	}
->> +
->> +	if (state->enabled != curr_state.enabled) {
->> +		if (state->enabled)
->> +			return qcom_pwm_enable(chip, pwm);
->> +
->> +		ret = qcom_pwm_disable(chip, pwm);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_request(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +
->> +	if (!chip->frames[pwm->hwpwm].regmap)
->> +		return -ENODEV;
->> +
->> +	return 0;
->> +}
->> +
->> +/*
->> + * Reset the software state and the frame's own registers (the same
->> + * PWM_CTL0/PWM_CTL1/PWM_CYC_CFG registers qcom_pwm_get_state() reads back)
->> + * to their power-on defaults, and disable an active PWM frame.
->> + */
->> +static void qcom_pwm_free(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
-> 
-> The variable name "chip" is reserved for variables of type pwm_chip. So
-> please use "chip" instead of "pwm_chip" and something else for the
-> struct qcom_pwm_chip variables.
-> 
+| Step | Record: |
+|---|---|
+| 5.1 | The sole changed function is the macro-generated transport
+probe. The SCMI core’s own `scmi_probe()` is a separate function. |
+| 5.2 | Four local drivers instantiate the macro, generating
+`scmi_mailbox_probe`, `scmi_smc_probe`, `scmi_optee_probe`, and
+`scmi_virtio_probe`. Each is a platform-driver probe callback. |
+| 5.3 | The probe allocates the child, assigns its node, adds transport
+data, and registers it. Failure in data attachment or registration calls
+`platform_device_put()`. Successful setup registers a managed action
+that calls `platform_device_unregister()` on teardown. Both paths
+eventually use the platform release callback. [Probe and managed
+cleanup](/home/sasha/linux-cve/drivers/firmware/arm_scmi/common.h:640) |
+| 5.4 | A matching DT transport reaches this code during driver binding.
+The local RK3562 description, for example, declares `arm,scmi-smc`,
+which the SMC transport matches. Administrative unbind/rebind can repeat
+the lifecycle. The driver-core bind controls have mode `0200`. No
+unprivileged trigger was verified. [RK3562 SCMI node](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3562.dtsi:209) · [SMC match
+table](/home/sasha/linux-
+cve/drivers/firmware/arm_scmi/transports/smc.c:301) · [Bind
+controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 | Other generated platform devices already use
+`platform_device_set_of_node_from_dev()`, including ChipIdea USB and the
+RZ/G2L USB PHY reset driver. Within SCMI, protocol devices have a
+separate ownership path and release callback. [ChipIdea
+example](/home/sasha/linux-cve/drivers/usb/chipidea/core.c:882) · [SCMI
+protocol-device release](/home/sasha/linux-
+cve/drivers/firmware/arm_scmi/bus.c:401) |
 
-Will update the variable name.
+### Phase 6 — Local applicability
 
->> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
->> +	bool enabled;
->> +	int ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +	enabled = frame->is_enabled;
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (enabled) {
->> +		ret = qcom_pwm_disable(chip, pwm);
->> +		if (ret) {
->> +			dev_err(pwmchip_parent(pwm_chip),
->> +				"failed to disable PWM on free\n");
->> +			return;
->> +		}
->> +	}
->> +
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret) {
->> +		dev_err(pwmchip_parent(pwm_chip),
->> +			"failed to enable clocks on free\n");
->> +		return;
->> +	}
->> +
->> +	mutex_lock(&frame->frame_lock);
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL0,
->> +				 PWM_FRAME_POLARITY_BIT | PWM_FRAME_ROLLOVER_CNT_BIT, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CYC_CFG, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_UPDATE, BIT(0), 1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if (chip->priv_data->pwm_reset_support) {
->> +		ret = regmap_update_bits(frame->regmap, PWM_RESET,
->> +					 PWM_FRAME_RESET_BIT, PWM_FRAME_RESET_BIT);
->> +		if (ret)
->> +			goto out;
->> +	}
->> +
->> +	frame->freq_set = false;
->> +	frame->current_period_ns = 0;
->> +	frame->current_duty_ns = 0;
->> +	frame->current_freq = 0;
->> +	frame->polarity = 0;
->> +	frame->cnt_rollover_en = false;
->> +out:
->> +	mutex_unlock(&frame->frame_lock);
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	if (ret)
->> +		dev_err(pwmchip_parent(pwm_chip),
->> +			"failed to reset PWM registers on free\n");
->> +}
->> +
->> +static const struct pwm_ops qcom_pwm_ops = {
->> +	.request = qcom_pwm_request,
->> +	.apply = qcom_pwm_apply,
->> +	.free = qcom_pwm_free,
->> +	.get_state = qcom_pwm_get_state,
-> 
-> I don't accept new drivers with .apply() and .get_state(). Please use
-> the waveform callbacks instead.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, and the Makefile
+independently reported `7.3.6`. HEAD is `1a0388846138`. Both the old
+SCMI call and the affected platform release implementation are present.
+|
+| 6.2 | `git apply --check --verbose` passed on the original upstream
+diff. The local header and the candidate’s parent have the identical
+blob `a5492dd90b417`. No backport adjustment is needed. |
+| 6.3 | `659705f5eb37`, despite its similar subject, fixes references on
+SCMI protocol devices in `bus.c` and `driver.c`. It does not repair the
+generated platform device. Local source and path-limited history show no
+equivalent fix for this assignment. |
 
-Will move to use the waveform callbacks in the next patch.
+### Phase 7 — Subsystem context
 
->> +};
->> +
->> +static const struct regmap_config pwm_regmap_config = {
->> +	.reg_bits   = 32,
->> +	.reg_stride = 4,
->> +	.val_bits   = 32,
->> +	.fast_io    = true,
->> +};
->> +
->> +static int qcom_pwm_parse_dt(struct platform_device *pdev,
->> +			     struct pwm_chip *pwm_chip,
->> +			     struct qcom_pwm_chip *chip)
->> +{
->> +	struct device *dev = pwmchip_parent(pwm_chip);
->> +	struct device_node *np = pdev->dev.of_node;
->> +	struct device_node *frame_node;
->> +	void __iomem *base;
->> +	unsigned long frame_ids = 0;
->> +	int ret;
->> +
->> +	base = devm_platform_ioremap_resource(pdev, 0);
->> +	if (IS_ERR(base))
->> +		return PTR_ERR(base);
->> +
->> +	chip->regmap = devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
->> +	if (IS_ERR(chip->regmap))
->> +		return dev_err_probe(dev, PTR_ERR(chip->regmap),
->> +				"failed to initialise regmap\n");
->> +
->> +	chip->ahb = devm_clk_get(dev, "ahb");
->> +	if (IS_ERR(chip->ahb))
->> +		return dev_err_probe(dev, PTR_ERR(chip->ahb),
->> +				"failed to get ahb clock\n");
->> +
->> +	chip->core = devm_clk_get(dev, "core");
->> +	if (IS_ERR(chip->core))
->> +		return dev_err_probe(dev, PTR_ERR(chip->core),
->> +				"failed to get core clock\n");
->> +
->> +	chip->frames = devm_kcalloc(dev, chip->num_frames,
->> +				    sizeof(*chip->frames), GFP_KERNEL);
-> 
-> I think devm_kzalloc_objs is the right function to use here.
-> 
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT.** The affected subsystem is Arm SCMI firmware
+transport. The shared probe serves four transports, and the effect is
+confined to systems using that path. |
+| 7.2 | The latest 20 local SCMI commits include fixes for device
+lifetime, receiver setup, registration rollback, and teardown races. The
+specific release regression is dated independently by the platform-core
+history in phase 3. |
 
-Okay, will update in the next patch.
+### Phase 8 — Impact and risk
 
->> +	if (!chip->frames)
->> +		return -ENOMEM;
->> +
->> +	for_each_available_child_of_node(np, frame_node) {
->> +		u32 n;
->> +		struct resource res;
->> +
->> +		if (of_property_read_u32(frame_node, "qcom,frame-index", &n)) {
->> +			of_node_put(frame_node);
-> 
-> If you use for_each_available_child_of_node_scoped you don't need to
-> care about the of_node_put() calls for earch error path.
-> 
+| Step | Record: |
+|---|---|
+| 8.1 | The verified impact is on DT-backed SCMI transports with
+`CONFIG_OF_DYNAMIC=y`, where `of_node_get()` and `of_node_put()` operate
+on a real reference count. With dynamic OF disabled, those operations
+are stubs. [OF reference-count configuration](/home/sasha/linux-
+cve/include/linux/of.h:127) |
+| 8.2 | The imbalance occurs when a generated child is released after
+node assignment, either during probe error unwinding or ordinary
+transport teardown. It is deterministic and tied to the device
+lifecycle. |
+| 8.3 | **MEDIUM.** One reference remains per released child. An
+outstanding reference can pin a dynamically allocated node. The OF
+overlay teardown code explicitly diagnoses excess references on removed
+overlay nodes. I verified the diagnostic in source, but did not observe
+it on an SCMI system. No crash, corruption, or security impact was
+established. [Dynamic OF-node release](/home/sasha/linux-
+cve/drivers/of/dynamic.c:344) · [Overlay reference
+check](/home/sasha/linux-cve/drivers/of/dynamic.c:532) |
+| 8.4 | **Moderate benefit, low regression risk.** The patch restores
+balanced teardown for existing hardware with a one-hunk change. It adds
+no locking or public API and requires no companion patches. |
 
-Will remove this implementation.
+### Phase 9 — Stable decision
 
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"missing qcom,frame-index property in DT node\n");
->> +		}
->> +
->> +		if (n >= chip->priv_data->max_channels) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"invalid qcom,frame-index %u\n", n);
->> +		}
->> +
->> +		if (test_and_set_bit(n, &frame_ids)) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"duplicate qcom,frame-index %u\n", n);
->> +		}
->> +
->> +		chip->frames[n].frame_id = n;
->> +
->> +		ret = of_address_to_resource(frame_node, 0, &res);
->> +		if (ret) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, ret,
->> +					"failed to get frame-%u resource\n", n);
->> +		}
->> +
->> +		base = devm_ioremap_resource(dev, &res);
->> +		if (IS_ERR(base)) {
->> +			of_node_put(frame_node);
->> +			return PTR_ERR(base);
->> +		}
->> +
->> +		chip->frames[n].regmap =
->> +			devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
->> +		if (IS_ERR(chip->frames[n].regmap)) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, PTR_ERR(chip->frames[n].regmap),
->> +						 "failed to initialise frame regmap\n");
->> +		}
->> +
->> +		mutex_init(&chip->frames[n].frame_lock);
->> +	}
->> +
->> +	/* The hardware requires all PWM outputs to be disabled at probe. */
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0,
->> +				 GENMASK(chip->priv_data->max_channels - 1, 0), 0);
->> +
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return ret;
->> +}
->> +
->> +static const struct qcom_pwm_priv_data shikra_pwm_data = {
->> +	.max_channels = 10,
->> +};
-> 
-> As long as there is only a single variant, just hardcode the info here.
-> 
+**9.1 Record:** The evidence for backporting is the identifiable v7.3
+regression, a reachable teardown path, a demonstrated reference
+imbalance, existing platform helpers, and an exact patch fit. The
+limiting evidence is severity and testing scope. The leak occurs at
+device release, hardware incidence is unquantified, and the focused
+tests did not exercise a running SCMI system.
 
-Sure, will hardcode it.
+**9.2 Record:**
 
->> +static const struct of_device_id qcom_pwm_of_match[] = {
->> +	{ .compatible = "qcom,shikra-pwm", .data = &shikra_pwm_data },
->> +	{ },
-> 
-> Drop the trailing comma after the list terminator.
-> 
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Source inspection and a focused
+host test verified reference balance and DT reuse marking. The patched
+mailbox transport also passed two syntax checks. Hardware validation
+remains unverified. |
+| Fixes a real bug | PASS | The local acquire and release paths use
+different fields. The candidate makes them refer to the same node. |
+| Important issue | PASS | A repeatable kernel resource leak can prevent
+dynamic-node reclamation. Severity is medium. |
+| Small and contained | PASS | One hunk, one SCMI header, four
+insertions and one deletion. |
+| No new feature or API | PASS | The candidate uses existing helpers.
+The PCC driver and ACPI matching changes are separate commits. |
+| Applies to the local tree | PASS | Identical preimage and successful
+`git apply --check`. |
 
-Will take care.
+**9.3 Record:** No exception category is needed. This qualifies as a
+resource-lifetime fix.
 
->> +};
->> +MODULE_DEVICE_TABLE(of, qcom_pwm_of_match);
->> +
->> +static int qcom_pwm_probe(struct platform_device *pdev)
->> +{
->> +	struct pwm_chip *pwm_chip;
->> +	struct qcom_pwm_chip *chip;
->> +	const struct qcom_pwm_priv_data *priv;
->> +	struct device_node *np = pdev->dev.of_node;
->> +	u32 child_count;
->> +	int rc;
->> +
->> +	priv = of_device_get_match_data(&pdev->dev);
->> +	if (!priv)
->> +		return -EINVAL;
->> +
->> +	/* At least one available frame resource must be described. */
->> +	child_count = of_get_available_child_count(np);
->> +	if (!child_count)
->> +		return dev_err_probe(&pdev->dev, -EINVAL,
->> +				"at least one PWM frame must be described\n");
-> 
-> Error messages start with a capital letter.
-> 
+**9.4 Record:** Backport the upstream commit by itself to v7.3.6.
 
-will take care.
+### Verification
 
->> +	pwm_chip = devm_pwmchip_alloc(&pdev->dev, priv->max_channels, sizeof(*chip));
->> +	if (IS_ERR(pwm_chip))
->> +		return PTR_ERR(pwm_chip);
->> +
->> +	chip = to_qcom_pwm_chip(pwm_chip);
->> +	chip->priv_data  = priv;
-> 
-> Single space before = please
-> 
+- **Phase 1.** Read the complete upstream commit, author, subject, body,
+  and trailers with `git show`. Verified the candidate is reachable from
+  the local upstream `origin/master` ref.
+- **Phase 2.** Compared the parent and candidate diff and line counts.
+  Read allocation, assignment, generic fwnode lookup, and release
+  implementations. Confirmed generic lookup can derive the OF handle
+  while platform release reads the raw field.
+- **Phase 3.** Ran line-limited blame on SCMI and platform core,
+  inspected the introducing diffs, and checked release-tag and HEAD
+  ancestry with `git merge-base --is-ancestor`. Searched file history,
+  author history, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read the
+  archived v3–v5 threads with `b4 mbox` and searched earlier threads for
+  testing evidence. Direct web fetches failed, but b4 recovered the
+  patch and review. The stable-list-specific search remained
+  inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace the four callbacks, match tables, a board
+  DTS, error unwinding, managed unregister, platform release, sysfs
+  permissions, and sibling helper users.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  file blob IDs, transport inventory, related fixes, and the unmodified
+  diff with `git apply --check`. The initial sandbox mount failed
+  because `/tmp` had exhausted its inodes. The checkout checks succeeded
+  on retry.
+- **Phase 7.** Examined the latest 20 path-limited SCMI commits and the
+  subsystem maintainer entry.
+- **Phase 8.** Checked OF reference-count configuration, kobject
+  get/put, dynamic-node reclamation, and the overlay diagnostic. A
+  temporary host test exercised the candidate’s assignment and the local
+  setter and release function bodies with modeled low-level reference
+  operations. DT, a counted generic fwnode, and NULL all passed.
+- **Phase 9.** Checked the local stable rules. GCC syntax-checked the
+  patched mailbox transport against local headers with OF disabled and
+  with OF plus dynamic OF enabled. These were focused checks. A full
+  kernel build, hardware teardown test, and field incidence remain
+  unverified. [Stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-Will take care.
+**YES**
 
->> +	chip->num_frames = priv->max_channels;
->> +	mutex_init(&chip->lock);
->> +
->> +	pwm_chip->ops = &qcom_pwm_ops;
->> +
->> +	rc = qcom_pwm_parse_dt(pdev, pwm_chip, chip);
->> +	if (rc)
->> +		return rc;
->> +
->> +	rc = devm_pwmchip_add(&pdev->dev, pwm_chip);
->> +	if (rc)
->> +		return rc;
->> +
->> +	return 0;
->> +}
->> +
->> +static struct platform_driver qcom_pwm_driver = {
->> +	.driver		= {
->> +		.name		= "qcom-pwm",
->> +		.of_match_table	= qcom_pwm_of_match,
->> +	},
->> +	.probe		= qcom_pwm_probe,
-> 
-> Please use a single space before =.
-> 
+ drivers/firmware/arm_scmi/common.h | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-will take care.
-
-
+diff --git a/drivers/firmware/arm_scmi/common.h b/drivers/firmware/arm_scmi/common.h
+index a5492dd90b417..d717d5df1463c 100644
+--- a/drivers/firmware/arm_scmi/common.h
++++ b/drivers/firmware/arm_scmi/common.h
+@@ -671,7 +671,10 @@ static int __tag##_probe(struct platform_device *pdev)			       \
+ 		goto err_mem;						       \
+ 	}								       \
+ 									       \
+-	device_set_of_node_from_dev(&spdev->dev, dev);			       \
++	if (dev_of_node(dev))						       \
++		platform_device_set_of_node_from_dev(spdev, dev);	       \
++	else								       \
++		platform_device_set_fwnode(spdev, dev_fwnode(dev));	       \
+ 									       \
+ 	strans.supplier = supplier;					       \
+ 	memcpy(&strans.desc, &(__desc), sizeof(strans.desc));		       \
 -- 
-Thanks,
-Taniya Das
+2.53.0
 
