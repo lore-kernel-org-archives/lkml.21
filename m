@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875169;
-	b=YxW8PBo/QD7MSoX2HwVgyN+kYq3gMVJrYs2Pq1MmF6133ybPX2476CIrOB9tjxii+QVG
-	 VB3BuQzobcb5cxZ6luEIIvCcyzBNJsg7HE69jaAjuKGumFmObXN+G21MyKaPBxGCQ8k+F
-	 YgFVxogzxf1IF+aXOZtr6cYMbDJmBPAiSvNoCnSeh6zsqW0AB3spblfFNta/UhpdrWvIo
-	 1CAsrH7p0CN/XGRqg6+LVEfGClI1+kMht9BnkMlxfv1L6XZ9mXRwrNCcEMLUWCl/p3t7N
-	 m+XI4LdR47zP//ptAD7dA7kSkzqBlX45RZ5QIQOJzYgs1gBd5Ob/W9Rl8aKxyVdHQxg==
+	t=1797875176;
+	b=apKvphegQKZ9xu3t5toNJDiKKdBpy9g3SC/9DiE0Ddq3odeoCpGwSG0j1rpg48F6gBxP
+	 vQjOg+BJVXeXAeCmYZgJhCiWqQmT9LjbQyoh+bYU9QM+vii/kh6A+7/TDenQkTYjiWy1n
+	 CvK/7FiX7UVGTtkKE9C0qd192+rwFPm8YDqaoAChu9iY4sJwlXMJkcXW5XdoF7Pu4dHkP
+	 Gi3Fq/hcC+EUpEu4a+pZUJDjBDTRpp9Xs5y2dgJl28FvMh405XQuvfQDYPodYEgkXaVIA
+	 OvgZS3Y8fNUjiuHyYvfJcKqZ8ktNOskhXcv8Hhjk+b1v5sy6byJ775J/jBDg91MObqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=N8Htt1rjlFBy4kCKE34ExI2qUsgCw8q8SYuN2wY+BwE=;
-	b=ebu23Li7vol065pd925TEWpkaKqUUoHX1EHHzR3O6V83oZCRudKflKOuyKJEGqGrUTyt
-	 iFcT0O2hPUxjP7rhvemtV+XNPwGEacl8LZdqMOt5VduCY14e3H+uUjb/hhTRdoPmpZQFt
-	 eapcLUz+c4KWnvdA3c9kYc7rslZaPwB8ewRYJ1Wh3jq8UhalefkalSIOwOr6E01/sbFxH
-	 TYygecIngkdidJSu+TKMrwXTbEtJpmQRmWYJ0x/8zEbY/uQZDuQAR3q3qEg6+kB/Hlc+b
-	 0rcQ6hPma0LmqYrmij/i73hDDXpcLpjHyrEnkliATkJWBo1YtxbO61cG8IWDkmX4nWg==
+	bh=igQCyOJOdDcIAaCQhPs7fGsvtKzCJCmgbq/ANM9xzG8=;
+	b=nM5mrwP6USGjbfZxxZ9L3Y/8zlyGUWSFeOXx27rvsjmh+hPQtfILtKMSJqJjOKlUbdAm
+	 Lncw8YHyJbH3OWOtLSeTAesXDSqD9fFjdRvAu/yKAW2lkN2Pk067dT5BM1rlD3EL4GDUn
+	 uLRkH4Qj+lzapnCi/wJ5CVSiNyzJCubs310bqfj808q1WUXRK5xE5ZHC8vC9zwEbmSB6r
+	 JpAX51pkT+1FkCKj8rNXjhDjWsi+cRYBobxelAFiFp2nqbqY2Ms5lTrfFsCCgv63nAZ4l
+	 +BXFmHyE4II1zWuvQyFL5Gtjgv7r1IvcISCAVGEE68ZcdH3NOCSzVsoeS+xXlJqAqkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VglZSCsp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdXrDMPm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F79260CF5DC;
-	Mon, 21 Dec 2026 17:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA25618830B;
+	Mon, 21 Dec 2026 17:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VglZSCsp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74DA1F000DA;
-	Mon, 21 Dec 2026 17:46:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdXrDMPm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD0A1F000D9;
+	Mon, 21 Dec 2026 17:46:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875168;
-	bh=N8Htt1rjlFBy4kCKE34ExI2qUsgCw8q8SYuN2wY+BwE=;
+	s=k20260515; t=1797875176;
+	bh=igQCyOJOdDcIAaCQhPs7fGsvtKzCJCmgbq/ANM9xzG8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VglZSCsp6TrGcYIMTv6BkDFdSk7s3V4FvQYTHbZ0F+86TbXm968azMJpiS/bM2hQ5
-	 Nna7Y5oekF9GvHRTNjWxbvVsRDATmW/WqRMFbMW2QuWW7eVhiFXQOQM9p6RW+Gi+Ds
-	 38QvaADL96gFbSO6zdR08EZMr8PDl6fxau4bM5j6At5wWFCP6DczM4/VqS5P7jncEB
-	 Rbp5EU1jArfrBwVoHRWfVfheGsAZm1kHeYOwSysW9lOPpPotMvOaqYUuSiGP6GNUfR
-	 KZGEU0pRsDMFbovt8o75b46hCz3MfdI0lEK/kU0ORYcoXewX+paLG/LAcosq2kigbm
-	 ygwNijVqjVeBg==
+	b=OdXrDMPm3YVNt/2yHZ/2vAqVRZCnyhB2LJ7PrehqIQOJzgZwfVP9a1wRzRycHYex6
+	 MSmYLJQ4K3VOv70G48agD59AY1lWQdfinTRglYCg7qiZ8sTlWWYMUneXQ9nB1GeGSa
+	 Ouf/iPFSHOwf8s0nIUlSzGc1mTl212h6/Z1vF8wyuuzpnmno+pDr7NB0UaYMf5C4ca
+	 PLm4/MG/rEf8lBhVi5Ymvg2Cw8ux2pby7sbo8t4fQ5hrfa4uid5H/51evCQIW+fGM3
+	 weeKsWH4yQ9SepUYsUnVZku/EE7+mvIbibaCF3uRqf7cFC8O93txIb1QjfY8ULq4D0
+	 KnZsodZA/IeaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	alsa-devel@alsa-project.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] soundwire: dmi-quirks: Disable ghost Realtek on Lenovo Yoga 7 Pro
-Date: Mon, 21 Dec 2026 12:06:34 -0500
-Message-ID: <20261221171316.1184659-1079-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] arm64: tegra: Add I2C aliases for Tegra264
+Date: Mon, 21 Dec 2026 12:06:38 -0500
+Message-ID: <20261221171316.1184659-1083-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,290 +73,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Thierry Reding <treding@nvidia.com>
 
-[ Upstream commit 21f4552fbaafa75628ed7bf7693303920da0545c ]
+[ Upstream commit f9c64aeacd1f0d19c718e8f15350a8a0dfdab284 ]
 
-Another Lenovo module that has a Realtek device in the ACPI that
-doesn't exist in the physical hardware.
+List all aliases for the I2C controllers found on Tegra264 so that they
+are numbered according to the TRM.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20260928105640.3014318-2-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `21f4552fbaaf` to the checked-out v7.3.6 tree.** On the
-Lenovo Yoga Pro 7 15IPH11 (`83SN`), firmware advertises a nonexistent
-RT722 codec. A user reported that a duplicate sysfs entry then prevents
-the internal sound card from initializing. This tree already has the
-correct RT722 address filter. The candidate adds the missing model
-match, and the seven-line change passed a local build and focused
-enumeration tests. [Hardware report and maintainer
-response](https://lore-kernel.gnuweeb.org/alsa-devel/SJ2PR11MB842439739B
-72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.outlook.com/)
+**Backport `f9c64aeacd1f0` to the checked-out v7.3.6 tree.** Both
+Tegra264 board DTBs in this checkout expose a BPMP I2C controller whose
+firmware bus ID is 5, but neither gives it a fixed Linux adapter number.
+The patch assigns it `i2c-5` and supplies the hardware numbers for the
+other 15 controllers. I compiled both board DTBs before and after
+applying the candidate alone. All 16 aliases resolved, and the aliases
+were the only node or property differences.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **Subsystem:** `soundwire: dmi-quirks`. **Action:** “Disable.”
-The subject identifies the ghost Realtek device and the affected Lenovo
-model. |
-| 1.2 | The complete trailers are `Signed-off-by: Bard Liao <yung-
-chuan.liao@linux.intel.com>`, `Link:` to the September 28 submission,
-and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no other
-trailers. [Linked
-submission](https://patch.msgid.link/20260928105640.3014318-2-yung-
-chuan.liao@linux.intel.com) |
-| 1.3 | The body identifies the root cause as an ACPI device with no
-physical counterpart. It gives no kernel version, error message, or test
-result. The probe failure is documented separately in the hardware
-report. |
-| 1.4 | This is an explicit firmware workaround. The short message
-understates its impact on sound-card registration. |
+| 1.1 Subject | `arm64: tegra:` is the subsystem prefix. The verb is
+`Add`. The stated intent is to number Tegra264 I2C controllers according
+to the technical reference manual (TRM). |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no reporter, tester, reviewer,
+acknowledgement, link, fixes, or stable trailers. |
+| 1.3 Body | The author identifies a controller-numbering problem. The
+message gives no affected release, crash, failed transfer, or
+reproduction report. |
+| 1.4 Hidden fix | The word “Add” describes a functional correction.
+Linux reads these aliases when allocating adapter numbers, so the change
+affects the names users see. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk, one file, **7 additions and 0 deletions** in
-`drivers/soundwire/dmi-quirks.c`. It adds one `adr_remap_quirk_table[]`
-entry and changes no function. |
-| 2.2 | Before the change, `83SN` retains the ACPI address
-`0x000330025d072201`. Afterward, the `LENOVO` vendor and `83SN` product
-match selects `ghost_realtek`, which maps that link-3 RT722 address to
-zero. `find_slave()` then skips the child before registration. [Address
-map](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:105) ·
-[Enumeration check](/home/sasha/linux-cve/drivers/soundwire/slave.c:125)
-|
-| 2.3 | **Hardware-description bug.** Suppressing the phantom codec
-during discovery keeps it out of the peripheral list used to construct
-the sound card. |
-| 2.4 | The fix reuses the same map as neighboring Lenovo entries. Its
-scope is narrow, with one qualification: `DMI_MATCH` uses substring
-matching for both fields. The subsequent codec-address comparison is
-exact. [DMI matching](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847) · [Address
-comparison](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:251) |
+| 2.1 Inventory | One hunk in
+`arch/arm64/boot/dts/nvidia/tegra264.dtsi`, **19 insertions, 0
+deletions**. No functions change. |
+| 2.2 Before and after | The hunk adds 16 properties under `/aliases`,
+covering `i2c0`–`i2c12` and `i2c14`–`i2c16`. Fifteen reference
+controller labels. `i2c5` references `/bpmp/i2c`. There is no `i2c13`
+controller node in the local DTS. |
+| 2.3 Mechanism | This fixes adapter-number allocation during
+registration. In particular, `nvidia,bpmp-bus-id = <5>` selects the bus
+for firmware transfers. The Linux adapter number is allocated
+separately, so that property alone cannot assign `i2c-5`. |
+| 2.4 Quality and risk | Every alias resolves to the intended existing
+node in both compiled DTBs. The compatibility risk is renumbering.
+Software that hard-codes a formerly dynamic `/dev/i2c-N` path may need
+to change. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame identifies `4dab2b904414f` as the addition of
-`ghost_realtek` and the `83QK` and `83SF` entries. Release ancestry
-places that workaround first in v7.2. The firmware defect’s introduction
-date is unknown. |
-| 3.2 | No `Fixes:` target was supplied. The original workaround
-documents that an ACPI-only codec confuses sound-card construction from
-firmware topology. |
-| 3.3 | File history shows other model-specific uses of the same map,
-including `ca02ffd4975ca` and `6d49beec658f6`. The September submission
-is a two-patch series. The candidate stands independently. |
-| 3.4 | `MAINTAINERS` lists both author Bard Liao and signer Vinod Koul
-as SoundWire maintainers. Liao’s local subsystem history includes
-`b7a5d101d7d26`, which added the global ghost-address list.
-[Maintainers](/home/sasha/linux-cve/MAINTAINERS:25714) |
-| 3.5 | The address map, Intel override callback, and zero-address skip
-all exist at `HEAD`. The neighboring upstream `83QM` entry is patch
-context only. |
+| 3.1 Blame and introduction | `65ef237e4810f` introduced the Tegra264
+description and BPMP bus in v6.17. `e1899da95f592` added the MMIO I2C
+controllers in v6.18. Blame attributes the current BPMP lines to
+`96c5696a58fa5`, a later device reorder. A path-limited history search
+traced the property back to its introduction. |
+| 3.2 Fixes target | No `Fixes:` trailer. The introducing commits above
+were identified from the code history. |
+| 3.3 Related changes | The preceding upstream change, `b385a7d1fa071`,
+adds `#address-cells` and `#size-cells` to describe I2C children. The
+alias hunk references only the controller nodes themselves. |
+| 3.4 Author | `MAINTAINERS` lists Thierry Reding as a Tegra
+architecture maintainer. His local subsystem history includes Jetson AGX
+Thor board support and Tegra264 PCIe and PWM changes. |
+| 3.5 Prerequisites | All target nodes and the alias-consumption code
+exist at local `HEAD`. The preceding cells patch is absent from `HEAD`,
+and the standalone DTB builds verify that the alias patch works without
+it. |
 
-### Phase 4 — Mailing lists and hardware evidence
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the patch ID. `-a` found a September 11
-standalone posting and a September 28 resend as patch 1/2, both labeled
-v1. The latter matches the commit. The retrieved thread contains Koul’s
-acknowledgment of application to his subsystem tree and no objection or
-stable nomination for patch 1. [First
-posting](https://lists.openwall.net/linux-kernel/2026/09/11/102) ·
-[Series response](https://lkml.indiana.edu/hypermail/linux/kernel/2610.0
-/05583.html) |
-| 4.2 | `b4 dig -w` and the message headers show the resend went to
-Vinod Koul and `linux-sound`, with `linux-kernel`, Pierre-Louis Bossart,
-Peter Ujfalusi, and Bard Liao copied. Charles Keepax’s `Reviewed-by`
-reply explicitly names patch **2/2**. |
-| 4.3 | Fabio Lima reported a duplicate sysfs entry during probe and
-failure of internal audio on `LENOVO 83SN`. Liao identified this exact
-commit as the fix. A separate hardware report documents the real RT721,
-phantom RT722, duplicate `SDW3-Playback-SimpleJack` name, and an
-equivalent DMI/address workaround. The total affected population is
-unknown. [Mailing-list report](https://lore-kernel.gnuweeb.org/alsa-deve
-l/SJ2PR11MB842439739B72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.out
-look.com/) · [Hardware test and
-findings](https://github.com/tpsteiner/yoga-83sn-speaker-fix#the-issue)
-|
-| 4.4 | Patch 2, `e0cb731652a1b`, addresses a different codec, the RT711
-on a Yoga Slim 7. Patch 1 uses none of its changes. [Series response](ht
-tps://lkml.indiana.edu/hypermail/linux/kernel/2610.0/05583.html) |
-| 4.5 | No stable-specific nomination or objection was verified. Direct
-stable-archive queries returned HTTP 403/404, and the indexed search
-found no relevant stable discussion. |
+| 4.1 Original discussion | `b4 dig` matched the exact patch ID to **v1,
+patch 2/5**, posted September 18, 2026. It found one revision. The only
+reply in the retrieved thread concerns a subject typo in patch 5. There
+was no objection, requested change, or stable nomination for patch 2 in
+that thread. [Original submission](https://lore.kernel.org/all/20260918-
+tegra264-i2c-v1-2-3adac7aae717@nvidia.com/) |
+| 4.2 Recipients and review | The original recipients included Tegra
+maintainers Thierry Reding and Jonathan Hunter, DT maintainers Rob
+Herring, Krzysztof Kozlowski, and Conor Dooley, and the `devicetree`,
+`linux-tegra`, and `linux-kernel` lists. The retrieved thread records no
+independent review or test of patch 2. |
+| 4.3 Bug report | The submission links no separate report. A published
+Jetson AGX Thor adapter listing independently shows the BPMP adapter at
+`i2c-5`. It corroborates that numbering on hardware. It does not
+establish a failure in v7.3.6 or a count of affected users. [Jetson AGX
+Thor adapter
+listing](https://forums.developer.nvidia.com/t/i2c-810c680000-i-o-
+expander-detection/366126) |
+| 4.4 Series context | The cover letter identifies consistent numbering
+as patch 2’s purpose. Patch 1 describes child address cells, patches 3
+and 4 add EEPROMs, and patch 5 adds a thermal sensor. None is needed to
+resolve the aliases. [Series cover letter](https://lore.kernel.org/all/2
+0260918-tegra264-i2c-v1-0-3adac7aae717@nvidia.com/) |
+| 4.5 Stable discussion | Targeted stable-list searches for the exact
+subject and for Tegra264 I2C alias or numbering subjects returned no
+matches. I found no stable-specific technical objection or nomination. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | The changed object is `adr_remap_quirk_table[]`. Its consumer is
-`sdw_dmi_override_adr()`. |
-| 5.2 | Intel installs that function as `.override_adr`. `find_slave()`
-invokes it during ACPI discovery, including the duplicate-child check.
-[Intel callback](/home/sasha/linux-
-cve/drivers/soundwire/intel_auxdevice.c:289) · [ACPI
-callers](/home/sasha/linux-cve/drivers/soundwire/slave.c:149) |
-| 5.3 | The override calls `dmi_first_match()` and looks up the supplied
-address in the selected map. `sdw_acpi_find_one()` returns before
-`sdw_slave_add()` when `find_slave()` rejects the zero address. [Local
-discovery path](/home/sasha/linux-cve/drivers/soundwire/slave.c:181) |
-| 5.4 | The call path is `intel_link_probe()` → `sdw_bus_master_add()` →
-`sdw_acpi_find_slaves()` → `sdw_acpi_find_one()` → `find_slave()`. Intel
-collects the resulting slaves for SOF machine selection. This happens
-during driver probe without a userspace audio request. [Bus
-registration](/home/sasha/linux-cve/drivers/soundwire/bus.c:130) ·
-[Peripheral collection](/home/sasha/linux-
-cve/drivers/soundwire/intel_init.c:263) · [SOF machine
-selection](/home/sasha/linux-cve/sound/soc/sof/intel/hda.c:1423) |
-| 5.5 | Local Lenovo products `83QK` and `83SF` already use this exact
-RT722 map. The global ghost list covers a different address. [Local
-Lenovo entries](/home/sasha/linux-cve/drivers/soundwire/dmi-
-quirks.c:224) |
+| 5.1 Modified functions | None. The relevant existing consumers are the
+OF alias scanner, the Tegra adapter probes, and the I2C core. |
+| 5.2 Callers | `tegra_bpmp_i2c_probe()` calls `i2c_add_adapter()`
+directly. `tegra_i2c_probe()` calls `i2c_add_numbered_adapter()` with
+`pdev->id`. For these DT-created platform devices the ID is `-1`, which
+routes registration through `i2c_add_adapter()`. |
+| 5.3 Callees | `of_alias_scan()` records the node and numeric suffix.
+`i2c_add_adapter()` calls `of_alias_get_id()` and passes the result into
+adapter registration. With no alias, `i2c_allocate_adapter_id()`
+allocates from the dynamic range. `i2c_init()` places that range above
+the highest I2C alias, so this patch raises its lower bound to at least
+17 on these boards. |
+| 5.4 Reachability | Numbering occurs at driver probe. Registration
+names the adapter `i2c-N`. With `i2c-dev` enabled, opening `/dev/i2c-N`
+selects the adapter by that number. No userspace action is needed to
+trigger allocation. |
+| 5.5 Similar patterns | The local Tegra234 SoC DTS already assigns I2C
+aliases, including its BPMP adapter. Tegra194 board descriptions also
+alias `/bpmp/i2c`. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checked-out tree
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
-The target file, address map, and enumeration path exist. The local
-quirk table lacks `83SN`. |
-| 6.2 | **Use the commit’s standard diff.** `git apply --check` passed
-at a five-line offset. Applying it to a temporary copy inserted `83SN`
-between `83QK` and `83SF`, with exactly seven additions. The supplied
-20-line-context diff failed, and a three-way file merge conflicted
-around the missing `83QM` context. No code adjustment or prerequisite
-backport is needed. |
-| 6.3 | Scoped code and history searches found no equivalent local
-`83SN` fix. The baseline test confirmed that the checkout still accepts
-the phantom address. |
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Both local Tegra264 DTBs contain all 16 target nodes and
+start with zero I2C aliases. Of those controllers, only `/bpmp/i2c` is
+enabled in the two stock board descriptions. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted the upstream hunk with a three-line offset. Both
+board trees compiled without warnings before and after. No edit to the
+patch was required. |
+| 6.3 Equivalent fix | The local path history showed no equivalent
+numbering change. Inspection of the unpatched compiled DTBs also ruled
+out aliases supplied by a board include. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** for this change. The affected object belongs to
-the Intel SoundWire driver and the quirk selects a particular laptop
-model. [Build wiring](/home/sasha/linux-
-cve/drivers/soundwire/Makefile:30) |
-| 7.2 | The latest 20 local SoundWire commits show active work on
-controller drivers, stream validation, and model-specific quirks. The
-Lenovo change follows an established table pattern. |
+| 7.1 Criticality | **PERIPHERAL**, under the requested classification.
+The change is confined to the arm64 NVIDIA Tegra264 hardware
+description. |
+| 7.2 Activity | The latest 20 local NVIDIA DTS commits include Tegra264
+PCIe, PWM, pinctrl, and interrupt changes. The platform description is
+actively maintained. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users run the Intel SoundWire/ACPI audio path on a
-matching Lenovo `83SN` whose firmware advertises the phantom RT722.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/soundwire/Kconfig:36) |
-| 8.2 | Normal driver probe encounters the bad firmware description.
-Timing and unprivileged user actions are unnecessary. |
-| 8.3 | **HIGH functional severity on the affected laptop.** The
-reported collision prevents the internal sound card from registering.
-This establishes user impact independently of any crash or security
-claim. [Hardware report](https://lore-kernel.gnuweeb.org/alsa-devel/SJ2P
-R11MB842439739B72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.outlook.c
-om/) |
-| 8.4 | **High benefit for affected users, low regression risk.** The
-fix removes the false device early. Tests preserved the RT721 address,
-an RT722 address on another link, and behavior on control systems. |
+| 8.1 Population | Tegra264 systems booting a DTB with this change. The
+BPMP mapping matters on both stock board descriptions. The MMIO mappings
+take effect for those controllers when a board enables them. |
+| 8.2 Trigger | Normal adapter registration with the corresponding
+driver enabled. An unprivileged process need not trigger the condition.
+Access to the resulting device node is a separate matter. |
+| 8.3 Severity | **LOW.** The verified defect is that Linux does not
+guarantee the documented hardware bus number. Neither the code change
+nor the retrieved discussion establishes a failed transfer, crash, or
+corruption. |
+| 8.4 Trade-off | **Modest benefit, low but real compatibility risk.**
+Users can identify a bus by its hardware number. In exchange, an
+existing numeric device path can move, including the path of an
+unrelated dynamically numbered adapter on the same board. The correction
+is confined to Tegra264 DTBs. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** model-specific failure report, maintainer
-identification of the fix, existing local mechanism, successful build
-and behavior tests. **Against:** limited model coverage, substring
-matching, and a context conflict if using a three-way merge.
-**Unverified:** an on-hardware boot of this exact v7.3.6 build, the
-first affected firmware revision, and stable-list discussion. |
-| 9.2 | **1. Correct and tested — PASS.** Patched object built, focused
-tests passed, and equivalent hardware behavior is documented. **2. Real
-user bug — PASS.** Internal audio probe failure reported on `83SN`. **3.
-Important issue — PASS.** Loss of the internal sound card. **4. Small
-and contained — PASS.** Seven lines in one table. **5. No new feature or
-API — PASS.** Existing address map reused. **6. Applies locally —
-PASS.** Standard diff applied and its result was tested. |
-| 9.3 | **Hardware quirk/workaround.** The local stable rules explicitly
-include hardware quirks that fix real user problems. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.4 | The benefit of fixing a documented sound-card registration
-failure outweighs the narrow matching risk in this tree. |
+| 9.1 Evidence | **For:** existing hardware, a verified userspace-
+visible numbering effect, all 16 targets present, successful standalone
+builds, and only the intended properties changed. **Against:** low
+severity and possible disruption to hard-coded bus paths.
+**Unverified:** a boot of this exact patch on v7.3.6 hardware, the full
+mapping against the TRM itself, and the number of affected deployments.
+|
+| 9.2 Stable rules | **1. Correct and tested — PASS** for the DT change,
+through compilation and property-level comparison on both boards. **2.
+Real user-visible issue — PASS** because the alias controls the adapter
+number exposed to userspace. **3. Serious failure — FAIL** because the
+demonstrated issue is numbering. **4. Small and contained — PASS**, 19
+added lines in one DTSI. **5. No new feature or API — PASS**, existing
+controllers and an existing alias mechanism. **6. Applies locally —
+PASS**, verified with the exact upstream diff. |
+| 9.3 Exception | **Device-tree correction for existing hardware.** The
+BPMP controller provides a concrete local case for applying that
+exception. |
+| 9.4 Decision | Backport the standalone commit to v7.3.6. The tested
+mapping corrects the platform description without pulling in the rest of
+the series. |
 
 ### Verification
 
-- **Phase 1:** Located the non-merge commit on `origin/master` with a
-  path-limited subject search. Read its full message and all three
-  trailers with `git show`.
-- **Phase 2:** Checked `git show --numstat`, the full hunk, the local
-  address map, and the DMI matching implementation. Confirmed one table
-  entry, two DMI conditions, and one exact codec address.
-- **Phase 3:** Ran scoped blame, file history, author history, helper-
-  name searches, and release ancestry checks. Read the original
-  workaround and related commits. Verified the maintainers against the
-  local `MAINTAINERS` file.
-- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Initial HTTP 503
-  failures for recipient and thread retrieval were recovered on retry.
-  Read the five-message series mailbox, the earlier submission, the
-  independent hardware report, and Liao’s reply. Direct stable-list
-  searches remained inconclusive.
-- **Phase 5:** Traced the callback, both `find_slave()` callers, slave
-  registration, Intel peripheral collection, and SOF machine selection
-  in local source. Compared the sibling Lenovo entries and global map.
-- **Phase 6:** Verified `HEAD` against the Makefile, checked local
-  history and ancestry, tested both patch context widths, and tested a
-  three-way file merge. Inspected the successfully patched temporary
-  copy and confirmed the checkout’s source file was unchanged.
-- **Phase 7:** Read the SoundWire Kconfig, Makefile, subsystem
-  maintainer entry, and latest 20 path-limited subsystem commits.
-- **Phase 8:** Built the patched `dmi-quirks.o` with the local kernel
-  build system. Ran the local DMI matching, address override, and
-  `find_slave()` code with simulated firmware inputs. **8/8 cases passed
-  before and 8/8 after.** Only the target model’s link-3 RT722 changed
-  from accepted to skipped. These were object and logic tests; the
-  hardware evidence comes from the cited reports.
-- **Phase 9:** Checked the six requested criteria against the local
-  stable rules, the verified patch result, and the documented hardware
-  failure.
+- **Phase 1.** Located the exact subject with a path-limited Git search
+  and read `git show --format=fuller`. The commit, body, trailer, and
+  before/after blob IDs match the supplied candidate.
+- **Phase 2.** Inspected the complete hunk and `--numstat`. Compared
+  alias indices with controller labels, reset names, and the BPMP
+  firmware bus property. [Local Tegra264 DTSI]( /home/sasha/linux-
+  cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:4293)
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, a property-origin search, and `merge-base --is-ancestor`
+  checks against release tags and local `HEAD`. Read the adjacent cells
+  patch and the Tegra maintainer entry. [Tegra
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26866)
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms, then
+  read all seven messages in the saved thread. Direct Lore web requests
+  failed. The `b4` retrieval succeeded, and targeted archive queries
+  supplied the stable-list search results. The separate Thor board
+  listing corroborated BPMP bus 5.
+- **Phase 5.** Semcode was unavailable. Traced OF platform creation,
+  alias lookup, both Tegra probes, I2C registration, and `i2c-dev` by
+  source inspection. Checked sibling Tegra DTS aliases. [BPMP
+  probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-tegra-bpmp.c:299)
+  · [MMIO probe](/home/sasha/linux-
+  cve/drivers/i2c/busses/i2c-tegra.c:2349) · [I2C alias
+  lookup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:1685)
+- **Phase 6.** Verified the tag and Makefile version, dry-ran the patch,
+  then applied it to a temporary copy of the `HEAD` sources. Compiled
+  the P3971 and P4071 board DTBs before and after. The auxiliary
+  `fdtget` build and an initial text-decoding check failed, so I
+  compared the binary DTB node and property records directly. Both
+  comparisons passed with exactly 16 alias additions and zero other
+  differences. The checkout’s DTSI was unchanged. [Local DTB
+  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:39)
+- **Phase 7.** Checked the file scope, `MAINTAINERS`, and the latest 20
+  path-limited NVIDIA DTS commits.
+- **Phase 8.** Checked controller status in both DTBs, the driver
+  Kconfig entries, the dynamic allocation bound, and how `i2c-dev` opens
+  an adapter by minor number. These establish the conditional
+  renumbering risk. [Dynamic allocation bound](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:2122) · [Userspace
+  interface](/home/sasha/linux-cve/Documentation/i2c/dev-
+  interface.rst:26)
+- **Phase 9.** Compared the verified scope, build results, user-visible
+  behavior, and compatibility risk with the local stable rules and the
+  requested existing-hardware DT exception. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
 **YES**
 
- drivers/soundwire/dmi-quirks.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/soundwire/dmi-quirks.c b/drivers/soundwire/dmi-quirks.c
-index 62a10398a973d..7156261743678 100644
---- a/drivers/soundwire/dmi-quirks.c
-+++ b/drivers/soundwire/dmi-quirks.c
-@@ -249,6 +249,13 @@ static const struct dmi_system_id adr_remap_quirk_table[] = {
- 		},
- 		.driver_data = (void *)ghost_realtek,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83SN"),
-+		},
-+		.driver_data = (void *)ghost_realtek,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+index 3a8fc61949847..26994402a2682 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+@@ -14,6 +14,25 @@ / {
+ 	#address-cells = <2>;
+ 	#size-cells = <2>;
+ 
++	aliases {
++		i2c0 = &i2c0;
++		i2c1 = &i2c1;
++		i2c2 = &i2c2;
++		i2c3 = &i2c3;
++		i2c4 = &i2c4;
++		i2c5 = &{/bpmp/i2c};
++		i2c6 = &i2c6;
++		i2c7 = &i2c7;
++		i2c8 = &i2c8;
++		i2c9 = &i2c9;
++		i2c10 = &i2c10;
++		i2c11 = &i2c11;
++		i2c12 = &i2c12;
++		i2c14 = &i2c14;
++		i2c15 = &i2c15;
++		i2c16 = &i2c16;
++	};
++
+ 	reserved-memory {
+ 		#address-cells = <2>;
+ 		#size-cells = <2>;
 -- 
 2.53.0
 
