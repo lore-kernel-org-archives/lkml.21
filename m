@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874248;
-	b=A1x+11lLCce/34EcbqNHjURpYUNRx4oEDC4ZQ9aWLiDaxDzoBhT8UCd6791Ku2Hu4kkY
-	 Ynq8nuIvR3bQTZXHbjaDVm5ucjVSk7l7FUYxVMNRMte55XWDAqfc6zed+O3GBqHrajXgu
-	 8dpGZDxxNVZhR5UjM86W5fGc99ye6utI4M+JkGMuNXwaKSZwoZ7X5QyRtVJmqt8ZgpDmo
-	 Qn7zyDERCBqUihWbCSDnvKHFoGAY1vyX9ntwNQ5XYjkDJxwfjjGA0O0Sb7DwibpgOJbC0
-	 m7LYj2Rb/oBtxyoSsFD0QPI/LH2/aIwi1lZwgMTAXe/gYCxyDKlSDlfJ6zPNt4ol2hg==
+	t=1797874252;
+	b=J15z4S1sC5RjmDSzS6LGIpySgqaTOhRmVrMfOemI0WuSgXOReXBh7fCqXNC1DT4VU/Zd
+	 HE72wdAr+RQrzsjrdBcoJ4PTgrOveAJENnLpgp6nywWdfEGiLjnE//9TOKXaxh4O6RIx8
+	 dY+3auflygvi74kJY2+DcbYMIXeixeZCV+lE8rPjCHJhciE8NlAjgCRoOTStqdRz0Rcz+
+	 YKpJ2iVyRt31zaY4C4CmGPQIz0xzbnIqv1rKmit4sMau5hKszI9cfcbUADZBBwr249ut0
+	 mMWmCJur9v2KSeA/VieZi7XmmsVSFXzYm1V+tUhu/w3Y0bEmMm77eC8d9Mi88XPMLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874252;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=kH0h7YYwYN4jv8YE0JPsT6nSQWHgWXXMp1aOKAQ3cNA=;
-	b=OHhw0/E3yJN+Roqr3n6fmk1qUA7yxw7mRtDvn791Y8Q6pqbZ+/A86ruz5J/ii14DDhEX
-	 dYeSRlk0MDRm/zhIvWOEtkcV+El1ffI7vatRS6RYVd7VD2cQuprHbnc0KO6kBS2u8jw6A
-	 CpCiiOdXpiK6+c3Kp6jfruCIXwHx9xeeUSN+AAW93BopIRZCD1NpWlfyzCg+bzxUajzGx
-	 /eFUM4Hub3QbVRu0EWKGboc6AcAZ06Am+3gNqq/mRFNYOv3ow95XFVKUguhHUk+temVLN
-	 t0LSk4sIBjssldAXX6kPBKFB7rcyCo7/hapEKXTvXb7QvojErjHIhs+mq1IWpqvgw8A==
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
+	b=EXl1z/6oHg8+72N6I29wfmTtZaz7lhXVjStVwOWb5hZWMGbcMNYuImDV24BqhlqwttTZ
+	 sdy9EMgETcqd0FYzYOzf3ytt5tC9qo4rNmJamVqJazqF2a2rypbpv5TIn5y3a94BG0+2r
+	 OgC3uyHmAP02eoy+/lrNrchxJuFMOxsq2c/aXvMdJb9Hl2kZwEkD2j+Hkm7X70jW433OZ
+	 5qQXUagx+W7t5qwbAd18gyDiWOzKlRBL2nux0ZvR+Le3S2BIxLjhfjfH4CTXgBfvq389B
+	 6bHxJbdjjhyNl9KvlyFkIPNFQGRFjqf3eW/P5XLh0oBopVMPF7VPaJBYEKHPtIjjN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isc3j6ev;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DB060987C6;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDE66098ACD;
+	Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isc3j6ev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6002A1F000D9;
-	Mon, 21 Dec 2026 17:30:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59251F000D9;
+	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874248;
-	bh=kH0h7YYwYN4jv8YE0JPsT6nSQWHgWXXMp1aOKAQ3cNA=;
+	s=k20260515; t=1797874251;
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=isc3j6evN2twzfT+uXcjAGdyyVQC0+2YZW9lic3uiUIsemilCJ5TkVtjEOwkNNd6M
-	 IG7B5tLDKTxx7Ixma6ql6Q8h3neuOFj4gNBDNh8RMq2CUHfgijU8+dDebUUZOMqFqq
-	 E7Fs5BSEtOQhvznYwvzUBGVzQTEV0QNHMFXlRYYlkjgz3KbkW7RjQYMN+iJMUuW6hT
-	 0QHxrneS3M3SZ4ofdhB4Vhyc9Hx+RvhyFi4BiOCPv2ffMZENwiSSYmPo3dP9YnNQG4
-	 YcxauV+aiyouRCYVNn9eaDVxaVmDJeGXUjI0dSDP9k8aOU4GHEFQIL4sJRtrSJ8ySW
-	 aerciM9ud0LNQ==
+	b=BJRrr9pq33vftsa7YCUHV1zMGtJEW3Z7+4g77Om6mP/WLf8Jc/KAMndjcbNHB+bXZ
+	 wGsld7sxW8V5+GaaiY1HzPGQ/zhIAviFDi5CmQUGN6V0Ognd6r9B3BlvVXkqnQF4rH
+	 VLJR0XHrRb77x9tLYoCUAdO0SkojxkGw2D2GeVxzAc0cw8Lcf1hkcKxWplW9cF5s9k
+	 YpMxUqI7IGmcgXlLItAHNkAEmT2RKgGKDTxytuy2mAkh8ZpT6fl/um+uo6jzq2vaIN
+	 fb7mRtDZrvQj/8cGZrZPVzoiKXe81u+QIHChR93QmFC8jEHgmCezpjIXbaXbJP0t1b
+	 vIFD4SDDVmjJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Lincoln Wallace <locnnil0@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	linux-wireless@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: ieee80211: fix FTM bufferable check
-Date: Mon, 21 Dec 2026 11:57:56 -0500
-Message-ID: <20261221171316.1184659-561-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] doc: describe CONFIG_LSM and lsm= as the selection mechanism
+Date: Mon, 21 Dec 2026 11:57:58 -0500
+Message-ID: <20261221171316.1184659-563-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,296 +70,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Lincoln Wallace <locnnil0@gmail.com>
 
-[ Upstream commit 94fe252cd763c3e09399dea3fd28e555090599f5 ]
+[ Upstream commit 5a06263597a8b7b528d92999cf654667f61d92a7 ]
 
-The FTM action frames don't have a protected dual, in
-fact their numbers are assigned otherwise. Remove the
-wrong check.
+The LSM usage document states that security modules are selectable at
+build time via CONFIG_DEFAULT_SECURITY and can be overridden at boot
+time via the "security=..." kernel command line argument.
 
-Link: https://patch.msgid.link/20260916120232.d3c05305173e.I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+CONFIG_DEFAULT_SECURITY no longer exists: LSMs are enabled via
+CONFIG_LSM, an ordered list of the LSMs to initialize, which can be
+overridden at boot time with the "lsm=" parameter. The "security="
+parameter remains as a deprecated way to choose a legacy "major"
+security module, and is ignored when "lsm=" is specified; see commit
+89a9684ea158 ("LSM: Ignore "security=" when "lsm=" is specified").
+
+Update the paragraph to describe CONFIG_LSM and "lsm=" as the current
+selection mechanism, keeping "security=" documented as the deprecated
+legacy option, matching the wording in kernel-parameters.txt.
+
+Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
+[PM: subject tweak, dropped refs to earlier rejected revisions]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `94fe252cd763` to the checked-out v7.3.6 tree.** The local
-kernel misclassifies two Protected Dual action codes as non-bufferable
-Fine Timing Measurement (FTM) frames. That decision makes mac80211
-bypass a sleeping station’s transmit buffer. On the MT7603 power-save
-loopback path, it can cause the driver to discard the frame. The
-upstream patch applies cleanly, and testing the compiled helper
-confirmed that only the intended classifications change.
+**Backport `5a06263597a8` to the checked-out Linux v7.3.6 tree.** Its
+LSM usage guide directs administrators to `CONFIG_DEFAULT_SECURITY`, a
+symbol this tree does not define. The proposed paragraph correctly
+identifies `CONFIG_LSM` as the default ordered list, `lsm=` as its boot-
+time override, and `security=` as the legacy major-module selector. The
+exact patch applies cleanly, and the corrected paragraph renders without
+warnings. [Current guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:9) · [Kconfig definition](/home/sasha/linux-
+cve/security/Kconfig:268) · [Boot-time selection](/home/sasha/linux-
+cve/security/lsm_init.c:433)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: ieee80211`. Action verb `fix`. The
-  stated intent is to restrict the FTM buffering exception to Public
-  action frames.
-- **1.2 Record:** The complete trailers are `Link:` to the [original
-  patch submission](https://patch.msgid.link/20260916120232.d3c05305173e
-  .I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid) and `Signed-off-
-  by: Johannes Berg <johannes.berg@intel.com>`. There are no other
-  trailers.
-- **1.3 Record:** Berg explains that FTM Request and Response have no
-  protected dual and that their numeric values have other assignments in
-  that category. The message gives no affected version, incident report,
-  reproducer, or crash trace.
-- **1.4 Record:** This is an explicit protocol-correctness fix. The
-  removed condition determines how callers handle a frame.
+| Step | Record: finding and verification |
+|---|---|
+| 1.1 Subject | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+The Makefile independently gives 7.3.6. A path-limited subject search
+found `5a06263597a8`. Prefix `doc`, verb `describe`, intent to correct
+the LSM selection instructions. |
+| 1.2 Tags | `git show` found exactly two trailers: `Signed-off-by:
+Lincoln Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
+<paul@paul-moore.com>`. Moore’s bracketed note records a subject edit
+and removal of references to earlier rejected revisions. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or `Cc` trailers in the commit. |
+| 1.3 Body | The author identifies an obsolete configuration symbol and
+explains the precedence of the two boot parameters. The body cites
+`89a9684ea158`. It gives no affected release, crash trace, reproducer,
+or report of a deployed system failure. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+confirms that the entire change is in the administrator guide. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One hunk changes `ieee80211_is_bufferable_mmpdu()` in
-  `include/linux/ieee80211.h`, with one insertion and two deletions.
-- **2.2 Record:** Before the patch, both Public category 4 and Protected
-  Dual category 9 reached the FTM action-code comparison. After the
-  patch, only Public frames reach it. For a sufficiently long Action
-  frame, the complete behavior change is:
-
-  | Category | Action code | v7.3.6 | With patch |
-  |---|---:|---|---|
-  | Public | 32 or 33 | Non-bufferable | Non-bufferable |
-  | Protected Dual | 32 or 33 | Non-bufferable | Bufferable |
-
-- **2.3 Record:** The bug is a category-dependent interpretation error.
-  The code used the Public meanings of action codes 32 and 33 while
-  examining a different category. The IEEE assigned-numbers database
-  confirms the two Public assignments. [IEEE 802.11 assigned-numbers
-  database, `PublicActionFrames`
-  sheet](https://mentor.ieee.org/802.11/dcn/11/11-11-0270-81-0000-ana-
-  database.xls)
-- **2.4 Record:** The change is surgical. I compiled the original and
-  patched helpers against the local headers and compared 16,777,216
-  inputs. Exactly four results differed: the two affected action codes,
-  each with the frame-control Protected bit clear and set. All results
-  matched expectations, including frames one byte short of the action-
-  code boundary.
+| Step | Record: finding and verification |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the patch show one hunk, **5
+additions and 3 deletions**, in `Documentation/admin-
+guide/LSM/index.rst`. No function changes. |
+| 2.2 Before and after | The old paragraph names
+`CONFIG_DEFAULT_SECURITY` and presents `security=` as the override. Its
+replacement names the ordered `CONFIG_LSM` list, gives `lsm=` as the
+override, and retains the narrower purpose of `security=`. |
+| 2.3 Mechanism | The defect is incorrect configuration guidance. The
+similar-looking `CONFIG_DEFAULT_SECURITY_*` choices still exist, but
+their Kconfig help explains their role in supplying a default during
+configuration migration. The actual list is `CONFIG_LSM`. [Compatibility
+choice](/home/sasha/linux-cve/security/Kconfig:234) · [Ordered list and
+help](/home/sasha/linux-cve/security/Kconfig:268) |
+| 2.4 Quality | The replacement agrees with both parameter-reference
+entries and the implementation. `git diff --check` passed. I rendered
+the edited heading and paragraph with Docutils, checked all three
+command-line literals, and got no warnings. The patch changes no
+executable code. [Parameter reference for `lsm=`](/home/sasha/linux-
+cve/Documentation/admin-guide/kernel-parameters.txt:3747) · [Entry for
+`security=`](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:6938) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes the category condition to
-  `2c9abe653bc5`, “wifi: ieee80211: correctly mark FTM frames non-
-  bufferable.” Its diff introduced both the intended Public FTM
-  exception and the erroneous Protected Dual check. Ancestry checks
-  place its first mainline release at v6.4 and confirm it is in local
-  `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. I
-  inspected the blame-identified introducing commit directly.
-- **3.3 Record:** Local header history includes `08e6183ed256`, which
-  moved the action-code field, and `ac798f757d64`, which changed
-  association-frame transmit queue handling. Neither corrected this
-  predicate. The candidate is a standalone patch.
-- **3.4 Record:** `MAINTAINERS` lists Johannes Berg for both 802.11 and
-  mac80211. His path-limited history includes the original FTM buffering
-  change and other mac80211 transmit fixes. He authored and committed
-  this correction. [802.11 maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:112)
-- **3.5 Record:** No missing prerequisite surfaced. The local header is
-  byte-for-byte identical to the candidate’s parent header, and the diff
-  uses only existing fields and constants.
+| Step | Record: finding and verification |
+|---|---|
+| 3.1 Blame and first affected release | `git blame -L 5,11` traces the
+wording to `e163bc8e4a0c`, first released in v3.3, with RST formatting
+from `504f231cda56`. The wording became obsolete in **v5.1**. Path-
+limited history found `13e735c0e953` introducing `CONFIG_LSM`,
+`79f7865d844c` introducing `lsm=`, and `70b62c25665f` removing `config
+DEFAULT_SECURITY`. Ancestry checks place all three in v5.1 and outside
+v5.0. The v5.1 guide still contained the old wording. |
+| 3.2 Referenced commit | There is no `Fixes:` target. I inspected the
+body reference `89a9684ea158`. Its diff explicitly gives `lsm=`
+precedence over `security=`, and `git merge-base --is-ancestor
+89a9684ea158 HEAD` succeeded. |
+| 3.3 File history and series | Local path history since `89a9684ea158`
+shows IPE and Landlock documentation additions. Upstream companion
+`7dfacee94c9c` edits a different paragraph about
+`/sys/kernel/security/lsm` display order. Its diff confirms that it is
+independent of the selection correction. |
+| 3.4 Author | Path-limited author logs show Wallace also authored the
+companion correction and the IMA fix `5ff232d31106`. `MAINTAINERS` lists
+signatory Paul Moore as a security subsystem maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:24772) |
+| 3.5 Prerequisites | All four implementation commits identified above
+are ancestors of local `HEAD`. A function-name history search found
+later LSM initialization renames and reorganization. The proposed prose
+uses no internal function names, and the current implementation verifies
+the same behavior. |
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing-list review
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
-  dig -a` found only v1. The retrieved thread contained one message, the
-  patch itself, with no reviewer reply, objection, or stable nomination.
-  [Original submission](https://patch.msgid.link/20260916120232.d3c05305
-  173e.I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Berg as
-  sender, `linux-wireless@vger.kernel.org` as recipient, and Berg’s
-  Intel address on Cc. The appropriate subsystem list received it. No
-  independent reviewer is recorded.
-- **4.3 Record:** The link leads to the patch. I found no separate user
-  or syzbot bug report establishing field incidence. Syzbot **CI**
-  independently records passing patched KASAN build, boot, and fuzz
-  checks, with no findings. [CI results for this patch](https://ci.syzbo
-  t.org/series/611f4d51-cd20-4bcd-b772-55fe9c3f4371)
-- **4.4 Record:** The submission contains one patch. The broader archive
-  search also found the older series that introduced FTM buffering,
-  which the local tree already contains.
-- **4.5 Record:** No stable-specific technical discussion surfaced in
-  the broader archive search. Direct stable-inbox queries returned HTTP
-  403 or 404, so I could not independently verify the absence of a
-  separate discussion.
+| Step | Record: finding and verification |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c 5a06263597a8` matched the
+exact patch ID. `-a` returned v1, patch 1/2. The author-and-subject
+archive search found no later revision. Casey Schaufler raised a
+possible Kconfig simplification, Wallace treated it as separate work,
+and Moore accepted the documentation patch. I found no objection to this
+wording or stable nomination in the seven-message thread. [Submission
+and discussion](https://lore.kernel.org/all/20260714013832.977443-2-
+locnnil0@gmail.com/) · [Moore’s reply](https://lore.kernel.org/all/81cbd
+4589373304334c7df4c1eba3660@paul-moore.com/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers confirm the patch
+went to Moore and documentation maintainer Jonathan Corbet, with the
+security, documentation, and kernel lists copied. Shuah Khan, Tetsuo
+Handa, and Randy Dunlap were also copied. Moore’s reply verifies his
+involvement. [Submission headers](https://lore.kernel.org/all/2026071401
+3832.977443-2-locnnil0@gmail.com/) · [Documentation
+maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) |
+| 4.3 Original problem | The posted version links an earlier proposal by
+Dunlap. In that thread Handa and Moore explained why direct substitution
+changes the selected modules. Moore gave a concrete example:
+`security=apparmor` can preserve Yama from the built-in list, while
+`lsm=apparmor` omits Yama. This documents real confusion over the
+instructions. The number of affected installations is unknown. [Earlier
+discussion](https://lore.kernel.org/all/20250114225156.10458-1-
+rdunlap@infradead.org/) |
+| 4.4 Companion patch | The cover letter and patch 2 confirm that the
+companion corrects the *display order* of active modules. Patch 1 stands
+on its own. [Series cover letter](https://lore.kernel.org/all/2026071401
+3832.977443-1-locnnil0@gmail.com/) |
+| 4.5 Stable discussion and retrieval limits | Stable-archive searches
+by subject and by the two configuration symbols found no matching
+discussion. Direct web access to the lore pages failed. `b4 -m` and
+`lei` successfully retrieved the review thread, and `lei` retrieved all
+five messages in the earlier discussion. Two searches initially used an
+unsupported `lei` output option and succeeded when retried with JSONL. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The only modified function is
-  `ieee80211_is_bufferable_mmpdu()`. [Local
-  implementation](/home/sasha/linux-cve/include/linux/ieee80211.h:2401)
-- **5.2 Record:** A checkout-wide `git grep` found eight call sites in
-  seven functions:
+`semcode` was unavailable. I checked the following paths with `git
+grep`, `rg`, and direct source reads.
 
-  | Local caller | How it uses the result |
-  |---|---|
-  | mac80211 `ieee80211_tx_h_unicast_ps_buf` | Sets
-  `IEEE80211_TX_CTL_NO_PS_BUFFER` and bypasses the sleeping station’s
-  queue on a false result. |
-  | mac80211 `ieee80211_get_txq` | Uses the result at two sites when
-  choosing a station or interface management transmit queue. |
-  | iwlwifi `iwl_mvm_get_ctrl_vif_queue` and `iwl_mld_get_tx_queue_id` |
-  Uses the classification in AP/ad-hoc transmit queue selection. |
-  | mt76 `mt76_txq_schedule_pending_wcid` | Uses the classification when
-  selecting `MT_TXQ_PSD`. |
-  | MT7603 `mt7603_rx_loopback_skb` | A false result reaches
-  `dev_kfree_skb()`. A bufferable management frame proceeds to the
-  station’s power-save queue. |
-  | Morse Micro `mm81x_tx_h_fill_info` | Uses a false result to set the
-  firmware no-power-save-buffer flag. |
-
-- **5.3 Record:** The helper reads frame control, checks management
-  subtype and minimum length, then reads category and action code. It
-  performs no allocation, locking, I/O, or packet mutation. [Helper and
-  guards](/home/sasha/linux-cve/include/linux/ieee80211.h:2401)
-- **5.4 Record:** I traced an on-channel userspace management
-  transmission from `NL80211_CMD_FRAME` through
-  `cfg80211_mlme_mgmt_tx()`, mac80211’s `ieee80211_mgmt_tx()`, and the
-  transmit handlers to `ieee80211_tx_h_unicast_ps_buf()`. For an AP
-  sending this category, the path checks for a known destination
-  station. The netlink operation requires `CAP_NET_ADMIN` in the
-  applicable namespace. [Netlink operation](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20205) · [AP station
-  check](/home/sasha/linux-cve/net/mac80211/offchannel.c:865) · [Power-
-  save decision](/home/sasha/linux-cve/net/mac80211/tx.c:443)
-- **5.5 Record:** Two sibling helpers corroborate the correction.
-  `ieee80211_is_protected_dual_of_public_action()` explicitly excludes
-  both FTM codes, and `ieee80211_is_ftm()` requires a Public action
-  frame. [Protected-dual check](/home/sasha/linux-
-  cve/include/linux/ieee80211.h:2511) · [FTM response
-  check](/home/sasha/linux-cve/include/linux/ieee80211.h:2714)
+| Step | Record: finding and verification |
+|---|---|
+| 5.1 Modified functions | None. The hunk is entirely prose. |
+| 5.2 Callers | For the behavior being documented, the `__setup`
+registrations connect `security=` to `lsm_choose_security()` and `lsm=`
+to `lsm_choose_lsm()`. Both run during boot argument processing.
+[Handler registrations](/home/sasha/linux-cve/security/lsm_init.c:67) ·
+[Boot argument parsing](/home/sasha/linux-cve/init/main.c:1025) |
+| 5.3 Callees | The handlers save separate values. `security_init()`
+clears the legacy choice when `lsm=` is present and passes the command-
+line list to `lsm_order_parse()`. Otherwise it parses the built-in list
+initialized from `CONFIG_LSM`. [Built-in value](/home/sasha/linux-
+cve/security/lsm_init.c:25) · [Precedence branch](/home/sasha/linux-
+cve/security/lsm_init.c:433) |
+| 5.4 Reachability | `start_kernel()` processes the boot arguments and
+later calls `security_init()`. The parser matches list entries to built-
+in mutable LSMs and handles fixed-order modules separately. The
+documented choice concerns kernel configuration and boot, with no
+syscall trigger for the documentation defect. [Boot call
+site](/home/sasha/linux-cve/init/main.c:1169) · [List
+parser](/home/sasha/linux-cve/security/lsm_init.c:198) |
+| 5.5 Similar guidance | An exact-symbol search found the obsolete name
+in the guide and in Kconfig’s migration explanation. The local AppArmor
+guide already describes `CONFIG_LSM` as controlling order and selection.
+[AppArmor guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/apparmor.rst:23) |
 
 ### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The faulty comparison is present
-  at [ieee80211.h line 2424](/home/sasha/linux-
-  cve/include/linux/ieee80211.h:2424).
-- **6.2 Record:** `git apply --check --verbose` succeeded. Local `HEAD`
-  and the upstream parent both have header blob
-  `26e67403886542ae03a6fc810ecd377f8ce3e089`. I also compiled the local
-  `net/mac80211/tx.c` with each header successfully. No backport
-  adjustment is needed.
-- **6.3 Record:** The local predicate, its active callers, and the path-
-  limited history show that this tree still makes the erroneous
-  buffering decision.
+| Step | Record: finding and verification |
+|---|---|
+| 6.1 Defect present | Line 9 of the v7.3.6 guide still names the
+removed symbol. The local file, its `HEAD` blob, and the candidate’s
+parent blob have the same object ID, `b44ef68f6e4da…`. [Affected
+paragraph](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:8) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` passed. Applying the exact diff to a temporary copy produced
+a byte-for-byte match with upstream blob `c24310c709dcd…`. The checkout
+remained unmodified. |
+| 6.3 Equivalent local fix | A path-limited history search found no
+equivalent correction. The identical preimage and the text at `HEAD`
+independently establish that the defect remains. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** The affected code is shared 802.11
-  management-frame handling used by mac80211 and multiple wireless
-  drivers. [mac80211 configuration](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** The latest 20 local `net/mac80211/` commits show
-  active maintenance, including transmit queue scheduling, encryption
-  tailroom, and transmit-status fixes. Blame independently establishes
-  that this particular condition dates to 2023.
+| Step | Record: finding and verification |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for administrators configuring the
+Linux Security Module framework. The changed file is its administrator-
+facing usage guide. |
+| 7.2 Activity | The last 20 changes under `security/` and the LSM
+documentation include recent LSM, AppArmor, IPE, and LoadPin work. The
+index file’s own history and blame show that its opening instructions
+persisted across that activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is Wi-Fi configurations that
-  transmit these Protected Dual actions through a caller that uses the
-  buffering decision. An AP delivering management traffic to a power-
-  saving station is a verified example.
-- **8.2 Record:** Misclassification requires a complete Action header
-  with category 9 and code 32 or 33. The mac80211 buffer bypass
-  additionally requires a station in a relevant power-save state. Field
-  frequency and an unprivileged trigger are unverified.
-- **8.3 Record:** **MEDIUM.** The verified consequences are incorrect
-  queue handling and, on the MT7603 loopback branch, disposal of an
-  affected management frame. This is a functional delivery failure. I
-  found no evidence of a crash, corruption, or security impact. [MT7603
-  classification and drop path](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7603/dma.c:81)
-- **8.4 Record:** **Targeted benefit, very low regression risk.** The
-  patch restores buffering eligibility where callers can use it. The
-  compiled comparison bounds the behavior change to two category/action
-  combinations, and the local transmit code builds with the correction.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the live local bug,
-  a concrete frame-discard path, agreement with sibling helpers, an
-  exact preimage match, focused test coverage, and passing upstream CI.
-  The limiting evidence is narrow exposure and no verified hardware
-  incident or affected-user count.
-- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Sibling helpers, compiled
-  classification test, and passing CI agree. |
-  | Fixes a real bug affecting users | PASS | A reachable transmit
-  decision bypasses buffering, and a driver path discards the frame. |
-  | Important issue | PASS | Preventable management-frame loss meets the
-  rule for a real functional problem. Severity is medium. |
-  | Small and contained | PASS | One condition in one helper, `+1/−2`. |
-  | No new feature or API | PASS | Only the category predicate changes.
-  |
-  | Applies to this tree | PASS | Exact preimage match, clean apply
-  check, and successful caller compilation. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary correctness fix.
-- **9.4 Record:** The verified delivery consequence and tightly bounded
-  change justify backporting it to v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
+| Step | Record: finding and verification |
 |---|---|
-| 1 | `git show` verified the subject, author, body, and two trailers. |
-| 2 | `git show --numstat -p`, header inspection, and the IEEE Public
-action table verified the hunk and constants. The compiled comparison
-covered all category/code byte pairs, all frame type/subtype
-combinations, both Protected-bit states, and lengths at and immediately
-below the action-code boundary. All 16,777,216 cases passed after
-correcting the temporary harness’s include path. |
-| 3 | Line-limited `git blame`, `git show`, tag ancestry checks, and
-path-limited file and author logs verified the introducing commit, first
-release, later field move, and author history. `git merge-base --is-
-ancestor` confirmed the correction is in mainline. |
-| 4 | `b4 dig -c`, `-a`, and `-w` verified patch identity, revision, and
-recipients. The first mbox download returned HTTP 503. A retry
-succeeded, and parsing it yielded one message. Broader archive searches
-and the patch-specific CI page supplied the remaining review and test
-evidence. Direct stable-list search remained inconclusive. |
-| 5 | Full-tree symbol search and inspection of each caller verified the
-eight sites. Reading nl80211, cfg80211, mac80211, and generic-netlink
-permission handling verified the transmit path and capability check. |
-| 6 | `git describe`, Makefile inspection, blob comparison, `git apply
---check`, and compilation of both versions of the local mac80211
-transmit object verified the target and clean applicability. |
-| 7 | `MAINTAINERS`, Kconfig, and the 20-entry subsystem log verified
-ownership, configuration scope, and maintenance activity. |
-| 8 | Reading both the mac80211 power-save branch and the MT7603
-queue/free branches verified the consequences. Over-the-air behavior on
-hardware and deployment frequency remain unverified. |
-| 9 | Compared the verified behavior, scope, tests, and local
-applicability with `Documentation/process/stable-kernel-rules.rst`. |
+| 8.1 Population | Kernel builders and administrators selecting LSMs are
+the affected readers. The local `LSM` Kconfig entry depends on
+`SECURITY`. [Kconfig dependency](/home/sasha/linux-
+cve/security/Kconfig:268) |
+| 8.2 Trigger | Consulting the guide to choose the build default or boot
+override exposes the error. Any reader can encounter it. Changing the
+selected list requires control over the configuration or boot arguments.
+Frequency is unverified. |
+| 8.3 Severity | **LOW** for the demonstrated failure: incorrect
+administrative instructions. Reviewers established that choosing the
+wrong form can change which optional LSMs initialize. I found no report
+of a crash, data loss, or security incident attributable to this
+paragraph. [Review discussion](https://lore.kernel.org/all/2025011422515
+6.10458-1-rdunlap@infradead.org/) |
+| 8.4 Risk and benefit | **Concrete benefit, very low regression risk.**
+The correction tells readers how to select the intended LSM list and
+preserves the legacy option for those who need it. The single prose hunk
+applies exactly and changes no configuration default, parser, or ABI. |
+
+### Phase 9 — Stable rules and decision
+
+**9.1 Record:** The evidence for backporting is the demonstrably wrong
+symbol in this checkout, confirmed boot-parameter semantics, documented
+reader confusion, maintainer acceptance, and exact patch applicability.
+The limiting evidence is severity: the verified defect concerns
+instructions. The incidence of deployment mistakes is unknown. Testing
+covered the exact patch and the edited RST paragraph. I did not run a
+kernel boot test or a full documentation build.
+
+**9.2 Record:** I checked the six requested criteria against the local
+rules, which require a real user benefit and exclude trivial edits
+without one. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
+
+| Criterion | Result | Basis |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified against Kconfig, both
+boot handlers, the selection branch, and the parameter reference. The
+edited paragraph rendered cleanly. |
+| Fixes a real user-facing bug | PASS | The guide points readers to a
+removed symbol and omits the ordered-list override. |
+| Serious runtime issue | FAIL | No verified crash, corruption,
+deadlock, or security incident. |
+| Small and contained | PASS | One paragraph in one file, +5/−3. |
+| No new feature or API | PASS | Documents existing behavior. |
+| Applies to this tree | PASS | Dry run succeeded and an isolated
+application reproduced the upstream file exactly. |
+
+**9.3 Record:** The requested **documentation-fix exception** applies.
+This corrects operational instructions for selecting security modules.
+
+**9.4 Record:** Backport the patch unchanged to the checked-out v7.3.6
+tree. It corrects a verified error for administrators and requires no
+prerequisite backport.
 
 **YES**
 
- include/linux/ieee80211.h | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ Documentation/admin-guide/LSM/index.rst | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/ieee80211.h b/include/linux/ieee80211.h
-index 26e6740388654..7fbc51f873ff1 100644
---- a/include/linux/ieee80211.h
-+++ b/include/linux/ieee80211.h
-@@ -2421,8 +2421,7 @@ static inline bool ieee80211_is_bufferable_mmpdu(struct sk_buff *skb)
+diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
+index b44ef68f6e4da..c24310c709dcd 100644
+--- a/Documentation/admin-guide/LSM/index.rst
++++ b/Documentation/admin-guide/LSM/index.rst
+@@ -6,9 +6,11 @@ The Linux Security Module (LSM) framework provides a mechanism for
+ various security checks to be hooked by new kernel extensions. The name
+ "module" is a bit of a misnomer since these extensions are not actually
+ loadable kernel modules. Instead, they are selectable at build-time via
+-CONFIG_DEFAULT_SECURITY and can be overridden at boot-time via the
+-``"security=..."`` kernel command line argument, in the case where multiple
+-LSMs were built into a given kernel.
++CONFIG_LSM, an ordered list of the LSMs to enable, and can be
++overridden at boot-time via the ``"lsm=..."`` kernel command line
++argument. The ``"security=..."`` kernel command line argument remains
++available to choose a legacy "major" security module, but has been
++deprecated by the ``"lsm=..."`` parameter.
  
- 	/* action frame - additionally check for non-bufferable FTM */
- 
--	if (mgmt->u.action.category != WLAN_CATEGORY_PUBLIC &&
--	    mgmt->u.action.category != WLAN_CATEGORY_PROTECTED_DUAL_OF_ACTION)
-+	if (mgmt->u.action.category != WLAN_CATEGORY_PUBLIC)
- 		return true;
- 
- 	if (mgmt->u.action.action_code == WLAN_PUB_ACTION_FTM_REQUEST ||
+ The primary users of the LSM interface are Mandatory Access Control
+ (MAC) extensions which provide a comprehensive security policy. Examples
 -- 
 2.53.0
 
