@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875081;
-	b=U76XVHeIiHMB/09B0KurqW+KOFbMfqiIkOIAQel9nRz3xQQ7F5cFYp3gS2LJKnuxjNOO
-	 17KjIZ/DZMVFuuMopBAlxHS+s1Wo8iRpZNRtNC0r9tSm/g8KndI8slNQF4HKeY3pZH2xa
-	 n+aVMZZ5kcGj1WpTDPZE5xdlFwHdrfpmTkh33CWelsztLsf2TeN4QlTtCsCITg5CV1m4I
-	 li4oYF5DNOlWeNWjVJ6ScRez109yare92BGawGKh27X6WwmQkKZjDIs97MA2ByXUjz2r4
-	 WuEi1/iWw+y6nLXNX+it1giFzojldBWiPboEai93Vv4ycbEOiGWNlnaFy/OXuzE41vw==
+	t=1797875076;
+	b=4cOm5P8dKQMup85Y7vsLMEXTUC3ikK8DFClMZjFHrSdnRn5c5WYhLakqsBDLX6phGcMp
+	 9pp0diNP6+aGLL9LYnl7e3ugwy9Nhg7KTl7cUMAUMWz5qr/jMQGl+fi9d3ydOX61AQ+hx
+	 xy9BmworksYcuMyO+kn4uBSwRiN1QlFygiE8vsJMpQZQecmUYKMwfbTt1b2OqREF9MKL/
+	 /D43omyOb+GqZGWiPmZ6PbrSsa+gx84rYW3D+Te3rdvTRLksVe7XVz8qEHdo7xOIWl06s
+	 pKwdabbOMoFOmlDfV+RSUz83/PZWSKtLNfzVexni/Pzvh/ugeFduo0ZlRlR0nz7z51Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
-	b=db1gPPCWwKIOOTXXPkw+Czytk4le65Nkl1JAVWqgIYPzFFQ6JwreAW1wvvSewkKiupFr
-	 GDIY7JsC2yB+t9NJ24dWEs1szXepAIC/oVE8Og/qaQbYKeTScJTof04+OLbMbssZw+KdK
-	 VQzv87rPGdQptUSpRr/j+y3FAZlMNKk3jqonxVuVzx+YNGVvRWfuaKROFep9lhwGh47bJ
-	 62AhGeb7L51YOmV9IJLf2/OsysCPwwZjIPa5unsi9fkuxOby7YVXkKEYEEP7rNMeH+maV
-	 htocX9svenV2DfD+JRqyv11BiwU1NdKHw8tkyS0NnTz/Ii2oAKOKATHuKZUANOuDR+Q==
+	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
+	b=mqRPx+Tff0fcy8qR4i6biupsAdpQav0+gC3S5wAxkzNHfRfGMdF2Jw+1Uo9qRJU6prWX
+	 nItKw+rb6re9cUHVqy/mztqCqSxbrhaPeZC4wboKidee6P7yeFBZHWKkSmWjtmpdUvc48
+	 wABuqCXXsS5QjTjzjR37fqYbL2tg0PGXxNLLq3v+ZAvnMIIj4rBPuPmtr7Lb9UYYCAU/R
+	 nkp6/evqwaT1mSaDT/920Xx5AC3inCC3jjLcl9GHj4SCSscfe3inO3A6T3r1yG8gS6jg8
+	 FRi4dk3XzS481z3Dq2v6BR99PmjZvOIrhDvwi8RfuLyArDVbFxmCBrLr2MNKhkWT1jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35B76073534;
-	Mon, 21 Dec 2026 17:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835466178E57;
+	Mon, 21 Dec 2026 17:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7B11F000D9;
-	Mon, 21 Dec 2026 17:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9101F000DB;
+	Mon, 21 Dec 2026 17:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875080;
-	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
+	s=k20260515; t=1797875076;
+	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f1tru8QO6Qjst5dUYh0mCKCm+Uw4+PYo6dDEINLa4rUhAuOdT/zaTi0YR/Ii+93ih
-	 4TU1s0/iCySE39y+G2YGF6zswCSIic+SVef3C1mxEyqXfLfUYy01xku46XdRumE02R
-	 TZYb7DBRzMsnV8x9uLj7tkcC+51mPh3T0yiDVc97Z+RnD/BgkQ9gjkJlc/41iKcoIX
-	 Nq1CW3XiPTaev0EisxJASGXUOJRRFcnXraN9d4NpUXVN8UxwQklco+Mji4laO2QHyp
-	 KKNkrUugujSL0OLoohe3V+4kF00xN+gIIU3ta4ZrNmYXRPGT7cAIIJ03QuxZGaKnSN
-	 88IkVQ8MiXbrg==
+	b=jYinEFMzRYvdK65EaK9zXLW9GV4TbBwycAiyrj0V36cAymX01prcvRxPqLXLum7BB
+	 jUCPlSUi9X8HXZ5JNOM8hv/EoOqwQ56gYjqbmhhvxLq2+w+3C+9hClmI7Wi7m48giy
+	 CVGa0TeYzXtk1ri63HeWZkj5YklWppAc7oGQ0tdDENyXahLVsZ5ZcmUtVCv9h3f4bz
+	 M8nSGEVC33LvBKzKeRGFPRj4oX4rQQycOqu4+KZVOu2bMQvXUbhPsjIcUxgCFerXyF
+	 HjLJT5ne7Gce6kT9HX1KXlqtr1GEsp7uE26tKEveS48Ugy5odd9hvS+/wQ2S9Tf4hU
+	 5yc91ijy8jYAg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Michal Luczaj <mhal@rbox.co>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: OSL: Use vsnprintf() in acpi_os_vprintf()
-Date: Mon, 21 Dec 2026 12:05:45 -0500
-Message-ID: <20261221171316.1184659-1030-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf, sockmap: Restrict iter-context sockmap updates to iter/sockmap
+Date: Mon, 21 Dec 2026 12:05:42 -0500
+Message-ID: <20261221171316.1184659-1027-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,336 +74,377 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
+From: Michal Luczaj <mhal@rbox.co>
 
-[ Upstream commit 412746bb6652ddc6fa435bc11a9b1253d63bf8a6 ]
+[ Upstream commit 18f6c47d1097b703814e97c79239ce9dafb160f8 ]
 
-acpi_os_vprintf() formats every ACPICA diagnostic into a 512-byte static
-buffer with an unbounded vsprintf():
+Among tracing progs, allow only iter/sockmap to update sockmaps and
+sockhashes. Previously, any BPF_TRACE_ITER program could perform these
+updates, which caused locking issues in specific scenarios [1][2][3]. This
+tightening is part of the broader effort to lock down the BPF API [4].
 
-    static char buffer[512];
+[1]: commit 4d328dd69538 ("bpf, sockmap: Fix af_unix iter deadlock")
+[2]: commit 64c2f93fc325 ("bpf, sockmap: Take state lock for af_unix iter")
+[3]: https://msgid.link/87echn2fhd.fsf@cloudflare.com
+[4]: https://msgid.link/akRZ_e7DJh2aP-2i@john-p8
 
-    vsprintf(buffer, fmt, args);
-
-ACPICA interpolates table-derived namespace paths into its messages, so the
-length is driven by table content. A malformed ACPI table can therefore
-produce a diagnostic longer than the buffer and overwrite whatever follows
-it.
-
-From the System.map of an x86_64_defconfig build, acpi_ioremap_lock sits 624
-bytes into that buffer - 112 bytes past its end - so bytes 624..631 of an
-over-long message land on the mutex's owner field, which __mutex_lock() then
-dereferences.
-
-The overwritten bytes are attacker-influenced but not attacker-controlled:
-they are printable ASCII from a NUL-terminated string, so the resulting
-pointer is always non-canonical and always faults. This is a reliable denial
-of service, not a demonstrated pointer-control primitive.
-
-Because acpi_tb_load_namespace() parses the DSDT and every SSDT during
-acpi_init(), a table supplied by firmware triggers this in PID 1 inside
-do_one_initcall(), panicking the kernel before userspace exists.
-
-Bound the write with vsnprintf(). Truncating a diagnostic is strictly better
-than corrupting adjacent kernel objects.
-
-Tested on pristine Linux 7.2.2 - tag: v7.2.2., Stock x86_64_defconfig
-(no KASAN, no debug options), table supplied by firmware via
-"qemu -acpitable":
-[    0.022259] ACPI: SSDT 0x000000003FFE1C52 000640 (v01 _ASUS_
-Notebook 00000005 MSFT 0100000D)
-[    0.353684] Oops: general protection fault, probably for
-non-canonical address
-               0x41435f2e345f2e64: 0000 [#1] SMP NOPTI
-[    0.353727] RIP: 0010:__mutex_lock.constprop.0+0xbd/0xa40
-[    0.353727] RAX: 41435f2e345f2e30 RBX: 00000000fed00000
-[    0.353727] R15: ffffffff8c248530
-[    0.353727] Call Trace:
-[    0.353727]  acpi_os_map_iomem
-[    0.353727]  acpi_ex_system_memory_space_handler
-[    0.353727]  acpi_ev_address_space_dispatch
-[    0.353727]  acpi_ex_access_region
-[    0.353727]  acpi_ex_read_data_from_field
-[    0.353727]  acpi_ex_resolve_node_to_value
-[    0.353727]  acpi_ds_evaluate_name_path
-[    0.353727]  acpi_ps_parse_loop
-[    0.353727]  acpi_ps_execute_method
-[    0.354729] Kernel panic - not syncing: Attempted to kill init!
-exitcode=0x00000009
-
-RAX is the corrupted owner; the faulting address is RAX + 0x34.
-R15 matches acpi_ioremap_lock. On a KASAN build the overflow is
-reported directly as:
-BUG: KASAN: global-out-of-bounds in string.
-
-Signed-off-by: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
-[ rjw: Subject tweak ]
-Link: https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Suggested-by: Jakub Sitnicki <jakub@cloudflare.com>
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-2-7c0bad1ad036@rbox.co
+Closes: https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `412746bb6652` to this checkout, **Linux v7.3.6**. Its ACPI
-logger writes into a 512-byte array without passing the array’s size to
-the formatter. The patch applies cleanly, builds with the local x86-64
-configuration, and passed a boundary test using the patched logging
-function and this tree’s kernel `vsnprintf()`.
+**Backport `18f6c47d1097` to the checked-out v7.3.6 tree.** Its verifier
+still treats every tracing iterator as a safe context for sockmap
+mutation. The two earlier AF_UNIX fixes are present, but their locks
+protect the UNIX socket iterator. They do not supply socket ownership to
+`iter/task_file`, the specific gap the sockmap maintainers identified.
+The candidate closes that gap at program load time and applies cleanly.
+
+Carry the selftest adjustment `271e7fdce958` with the fix. For
+regression coverage, also take `e16c83fa764f` and its GCC BPF test
+correction `7543d8d314b2`. I verified that all three test changes apply
+in sequence to this checkout.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ACPI: OSL`. Action verb `Use`. The stated
-intent is to bound diagnostic formatting in `acpi_os_vprintf()`. |
-| 1.2 Tags | `Signed-off-by: Vlatko Kosturjak
-<vlatko.kosturjak@gmail.com>` and `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>`. The `[ rjw: Subject tweak ]` annotation
-records a title edit. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
-identifies the [original submission](https://patch.msgid.link/CAPAw8HEMd
-sNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com). |
-| 1.3 Body | The author reports that a firmware-derived namespace path
-produced an overlong diagnostic. On the reported v7.2.2 x86-64 build,
-adjacent memory corruption led to a mutex fault and a panic before
-userspace started. The author also reports a KASAN global-out-of-bounds
-finding. The exact adjacent object and crash sequence are specific to
-the reported build. |
-| 1.4 Hidden fix | The neutral subject understates the impact. The body
-explicitly describes a memory-safety fix, and the local source confirms
-the missing destination bound. |
+| 1.1 Subject | `bpf, sockmap` · `Restrict` · Among tracing iterators,
+permit only `iter/sockmap` to mutate sockmaps and sockhashes. |
+| 1.2 Trailers | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`.
+`Suggested-by` Jakub Sitnicki `<jakub@cloudflare.com>`. `Signed-off-by`
+Michal Luczaj `<mhal@rbox.co>` and Alexei Starovoitov
+`<ast@kernel.org>`. `Reviewed-by` Jiayuan Chen
+`<jiayuan.chen@linux.dev>`. `Link` points to the [v3
+submission](https://patch.msgid.link/20261107-sockmap-update-limit-
+iter-v3-2-7c0bad1ad036@rbox.co). `Closes` points to the [Sashiko
+report](https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org).
+No `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` appears. |
+| 1.3 Body | The author identifies the blanket iterator permission as
+the root cause and cites two earlier AF_UNIX locking fixes, a discussion
+of socket ownership, and the broader BPF API restriction effort. The
+message gives no affected release or new crash trace. [Ownership
+discussion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [API
+discussion](https://msgid.link/akRZ_e7DJh2aP-2i@john-p8) |
+| 1.4 Hidden fix | The locking purpose is explicit. One detail is
+clearer in the code than in the subject: the restriction covers generic
+**delete** as well as **update**. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/acpi/osl.c`, one insertion and one
-deletion. The sole hunk changes `acpi_os_vprintf()`. |
-| 2.2 Code flow | The old call uses `vsprintf(buffer, fmt, args)`. In
-this kernel, `vsprintf()` delegates to `vsnprintf()` with `INT_MAX`. The
-patch passes `sizeof(buffer)` instead. Formatting occurs before debugger
-or kernel-log routing, so the bound covers both routes. |
-| 2.3 Mechanism | A formatted result of 512 characters already exceeds
-the array once its terminator is included. With the patch, the formatter
-stores at most 511 characters and a terminating NUL. [Local OSL
-call](/home/sasha/linux-cve/drivers/acpi/osl.c:162) · [Kernel
-formatter](/home/sasha/linux-cve/lib/vsprintf.c:2978) |
-| 2.4 Quality | The bound comes directly from the array declaration. The
-caller discards the formatter’s return value, so truncation cannot
-supply an oversized length to a downstream consumer. The observable
-trade-off is the loss of the tail of an oversized diagnostic. |
+| 2.1 Inventory | One file, `kernel/bpf/verifier.c`, **+3/−1**. Only
+`may_update_sockmap()` changes. |
+| 2.2 Before and after | The first edit reads the attachment name from
+`prog->aux`. The second changes the tracing condition from accepting any
+`BPF_TRACE_ITER` to requiring the exact suffix `sockmap` after
+`bpf_iter_`. Other iterator targets reach the existing rejection
+diagnostic. This happens during normal program verification. |
+| 2.3 Mechanism | This corrects a permission check whose safety
+assumption depends on the iterator target. Both socket-map types use
+that check for generic mutation. Lookup, redirect, and the dedicated
+socket helpers have separate verifier cases. |
+| 2.4 Quality and risk | The local verifier validates the BTF target
+name and iterator prefix before it examines helper calls. The suffix
+comparison therefore has the precondition it needs. The material
+regression risk is compatibility: a previously accepted non-sockmap
+iterator using either mutation helper will fail to load. [Local
+verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:9088) · [Iterator
+target validation](/home/sasha/linux-cve/kernel/bpf/bpf_iter.c:346) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both the array and the unbounded call trace to
-`1da177e4c3f41`, the initial Git import tagged `v2.6.12-rc2`, which is
-an ancestor of local `HEAD`. This establishes the earliest Git evidence.
-The original pre-Git introduction is unknown. |
-| 3.2 Fixes target | No `Fixes` trailer identifies a target. Blame and
-direct inspection establish local applicability. |
-| 3.3 File history | `83f5ad58daf15` added the format-checking
-attribute. `abc4b9a53ea81` changed log-level handling. Neither bounded
-the write. The candidate is a standalone change. |
-| 3.4 Author | The path-limited author search through the candidate
-found this submission and no earlier `drivers/acpi/` commit by Vlatko
-Kosturjak. `MAINTAINERS` lists Rafael J. Wysocki, the committer and
-second signatory, as ACPI maintainer. [ACPI
-maintainership](/home/sasha/linux-cve/MAINTAINERS:278) |
-| 3.5 Prerequisites | The local tree provides the required `vsnprintf()`
-declaration and implementation. The candidate’s parent and local `HEAD`
-have the identical `osl.c` blob, `ed2162a97bd2`. No prerequisite or
-adaptation is needed. |
+| 3.1 Blame | `0126240f448d` introduced the broad iterator permission.
+`6550f2dddfab` enabled updates using the BTF socket pointers available
+to iterators. Both first appear in the v5.10 release cycle.
+`98e948fb60d4` later routed deletion through the same policy. All three
+are ancestors of local `HEAD`. |
+| 3.2 Introducing fix reference | The candidate has no `Fixes` trailer.
+I followed both body references. `4d328dd69538` records a recursive
+AF_UNIX socket lock. `64c2f93fc325` records a KASAN use-after-free
+involving the UNIX peer during a state transition. Both fixes are in
+v7.3.6, and its UNIX iterator takes `lock_sock()` and
+`unix_state_lock()` around the callback. [Local UNIX
+iterator](/home/sasha/linux-cve/net/unix/af_unix.c:3755) |
+| 3.3 Related history | `be39165224d0` already restricts mutation from
+several packet-processing program types. It leaves the tracing-iterator
+allowance intact. The candidate is patch 2 of an eight-patch series. Its
+immediate neighbors adjust the old positive selftest and add a negative
+one. |
+| 3.4 Author | Local history shows Michal Luczaj contributed multiple
+sockmap fixes, including `66efd3368ae1` for unhashed UDP sockets and
+`ed1fc5d76b81` for element replacement versus close. The local sockmap
+maintainer entry lists Jakub Sitnicki, Jiayuan Chen, and John Fastabend.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5005) |
+| 3.5 Prerequisites | The cover letter identifies two iterator-target
+validation changes that allowed v2 to drop an extra program-type check.
+Their local equivalents, `b741414a94a7` and `85ffb0a65f29`, are both
+present. The latter rejects iterator programs with a target program
+before their target name can be used here. No missing runtime
+prerequisite was found. [Series cover
+letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
+iter-v3-0-7c0bad1ad036@rbox.co/) |
 
-### Phase 4 — Mailing list and report
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` recovered one v1 submission and one reply.
-Rafael acknowledged applying it upstream. The thread contains no
-objection, requested revision, or stable nomination. The submitted and
-committed diffs have the same patch ID after rejoining a mail-wrapped
-hunk header. [Maintainer reply](https://lore.kernel.org/linux-
-acpi/CAJZ5v0iOvjTz5viMUwAovjiMi80eaS-
-YxU8Uu5yL+2a4oggDWA@mail.gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Vlatko Kosturjak, `linux-
-acpi@vger.kernel.org`, Rafael J. Wysocki, and Len Brown. Local
-`MAINTAINERS` identifies Brown as an ACPI reviewer. The thread records a
-reply from Wysocki. |
-| 4.3 Bug report | The submission itself contains the boot panic trace
-and KASAN report. It documents one author’s testing. I found no
-independent reproduction in the thread or separate linked bug ticket.
-[Original report](https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ
-2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com) |
-| 4.4 Series | `b4 dig -a` identified one unnumbered patch at v1. No
-companion patch or later revision surfaced. |
-| 4.5 Stable discussion | The stable archive returned HTTP 403, and
-targeted indexed searches yielded no matching discussion. Stable-list
-history remains unverified and carries no weight in the verdict. |
-
-### Phase 5 — Callers and reachability
+### Phase 4 — Mailing list and external evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `acpi_os_vprintf()` is the sole modified function. |
-| 5.2 Callers | Direct kernel callers are `acpi_os_printf()` in `osl.c`,
-the two debug-print functions in `utdebug.c`, the three predefined-
-object diagnostic functions in `uterror.c`, and the seven error,
-exception, warning, information, and BIOS diagnostic functions in
-`utxferror.c`. |
-| 5.3 Callees | The function formats first. Depending on the build and
-output route, it then uses `kdb_printf()`, `acpi_debugger_write_log()`,
-or `printk_get_level()` and `printk()`. |
-| 5.4 Reachability | The local boot path is `acpi_init()` →
-`acpi_bus_init()` → `acpi_load_tables()` → `acpi_tb_load_namespace()` →
-namespace table loading and parsing. ACPICA’s namespace-error code
-builds a pathname and passes it through `acpi_os_printf()` to the
-affected formatter. This establishes a firmware-driven path before
-userspace. An unprivileged userspace trigger was not established. [Boot
-initialization](/home/sasha/linux-cve/drivers/acpi/bus.c:1366) · [Table
-loading](/home/sasha/linux-cve/drivers/acpi/acpica/tbxfload.c:158) ·
-[Pathname diagnostic](/home/sasha/linux-
-cve/drivers/acpi/acpica/uterror.c:207) |
-| 5.5 Similar patterns | The ACPI subtree search found this as the sole
-literal `vsprintf()` call under `drivers/acpi/`. The application-only
-`vprintf()` in ACPICA’s `utprint.c` provides a nearby example of passing
-the static print buffer’s size. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found v1 on October 16, v2 on November 2, and v3 on November 7, 2026. V1
+discussion raised target-name validation and whether the retained
+`iter/sockmap` context guarantees the provenance of every socket
+argument. V3 is the matched revision. Jiayuan reviewed patch 2. I found
+no NAK or stable nomination for it in the retrieved v3 thread. [V1 discu
+ssion](https://lore.kernel.org/bpf/DM6O08VBRY20.1PFUYACCZ38JL@gmail.com/
+) · [V3 review](https://lore.kernel.org/bpf/47eae9bc-6d8b-4b73-8fe7-
+869753ef9600@linux.dev/) |
+| 4.2 Recipients | `b4 dig -w` identified all three local sockmap
+maintainers, BPF maintainer Alexei Starovoitov, iterator maintainer
+Yonghong Song, and the BPF, netdev, and kselftest lists among the
+recipients. Jiayuan’s review is independently present in the thread. |
+| 4.3 Report | Sashiko’s report concerned socket state and reference
+handling. In the replies, Michal identified `iter/task_file` as a
+context without exclusive socket access. Jakub agreed and proposed this
+restriction. John endorsed it. This establishes a concrete locking gap.
+The thread gives no production-user count or v7.3.6 crash attributable
+to that path. [Michal’s analysis](https://lore.kernel.org/bpf/26ecbce0-
+48ad-4b53-a0b7-34b59870e010@rbox.co/) · [Jakub’s
+conclusion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [John’s
+endorsement](https://lore.kernel.org/bpf/akWbSP5aMxLYSmM8@john-p8/) |
+| 4.4 Series and tests | Patch 1 removes a now-invalid update from the
+UNIX iterator selftest. Patch 3 adds rejection coverage. Later patches
+cover iterator documentation, `bpf_sock_destroy()`, trusted pointers,
+and a build issue. The standard `test_progs` jobs passed on x86-64,
+arm64, and s390x. Two GCC BPF jobs failed specifically on the new
+negative test. `7543d8d314b2` identifies the CO-RE relocation error that
+prevented that test from reaching the verifier check. Both GCC BPF jobs
+passed in the correction’s CI run. [Original
+CI](https://github.com/kernel-patches/bpf/actions/runs/42401258507) ·
+[Test correction](https://patch.msgid.link/20261117122417.340562-1-
+jiayuan.chen@linux.dev) · [Corrected CI](https://github.com/kernel-
+patches/bpf/actions/runs/44083943280) |
+| 4.5 Stable history | The archive search located historical stable
+postings of the earlier AF_UNIX deadlock fix. Searches for an
+independent stable nomination or objection to **this** restriction were
+inconclusive. Neither result determines the verdict. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `may_update_sockmap()` is the sole modified
+function. |
+| 5.2 Callers | Its two call sites are the `BPF_MAP_TYPE_SOCKMAP` and
+`BPF_MAP_TYPE_SOCKHASH` branches of `check_map_func_compatibility()`,
+reached from `check_helper_call()`. [Verifier call
+sites](/home/sasha/linux-cve/kernel/bpf/verifier.c:9256) |
+| 5.3 Callees | The predicate resolves the effective program type,
+checks the helper and attachment, and issues the existing `verbose()`
+diagnostic on rejection. Its new operation is a string comparison. It
+acquires no socket or map lock. |
+| 5.4 Reachability | `BPF_PROG_LOAD` reaches `bpf_prog_load()` and
+`bpf_check()`. At execution time, a read of an iterator FD dispatches
+its `show` callback. The task-file callback runs the program with a file
+reference and takes no socket ownership. The local socket-map update
+operation takes `bh_lock_sock()` and checks socket state. That spinlock
+does not establish exclusive process-context ownership. This agrees with
+the maintainer discussion. [Program load](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2940) · [Task-file callback](/home/sasha/linux-
+cve/kernel/bpf/task_iter.c:345) · [Map update](/home/sasha/linux-
+cve/net/core/sock_map.c:600) |
+| 5.5 Similar patterns | The local TCP and UDP iterators explicitly take
+the socket lock for full TCP sockets and UDP sockets respectively. The
+UNIX iterator also takes its state lock. These callbacks demonstrate why
+`BPF_TRACE_ITER` alone cannot establish a common locking guarantee. The
+local positive `iter/sockmap` selftest exercises the retained
+permission. [TCP](/home/sasha/linux-cve/net/ipv4/tcp_ipv4.c:3233) ·
+[UDP](/home/sasha/linux-cve/net/ipv4/udp.c:3558) · [Positive verifier
+test](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/verifier_sockmap_mutate.c:108) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both committed and working-tree source contain the
-unbounded call at `drivers/acpi/osl.c:162`. |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
-patched `osl.o` also compiled against this checkout’s configured kernel
-headers. |
-| 6.3 Equivalent fixes | The local source still passes no object-size
-bound. File history and searches for formatter and overflow fixes found
-no equivalent repair. |
+| 6.1 Tree and code | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. The Makefile agrees. The broad condition is present at
+[verifier.c:9102](/home/sasha/linux-cve/kernel/bpf/verifier.c:9102). |
+| 6.2 Application | `git apply --check --verbose` accepted both
+candidate hunks with a line-number offset and no conflict. The current
+UNIX selftest calls the newly forbidden helper and expects program load
+to succeed. I applied the three companion test changes to temporary
+copies of the local files in sequence. All applied cleanly. [UNIX
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/bpf_iter_unix.c:87) · [Load
+expectation](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/bpf_iter.c:593) |
+| 6.3 Equivalent fixes | The AF_UNIX locking fixes, UDP state check, and
+restrictions on other program types are present. Inspection of the
+actual predicate confirms that none implements this iterator-target
+restriction. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** The ACPI OS Services Layer is shared
-by ACPICA diagnostics. Kbuild includes `osl.o` with `CONFIG_ACPI`, which
-is enabled in the local x86-64 configuration. |
-| 7.2 Activity | The latest 20 local `drivers/acpi/` history entries
-include parser, table-loading, lifetime, and driver fixes. The subsystem
-is active, while blame shows this particular write has persisted since
-the initial import. |
+| 7.1 Criticality | **IMPORTANT.** The changed file is the BPF verifier.
+The behavior change is confined to socket-map operations from tracing
+iterators. |
+| 7.2 Activity | The last 20 path-limited commits show active verifier
+maintenance, including stack validation, callback restrictions, and
+iterator-target checks. Blame establishes that this particular
+permission substantially predates that recent work. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | ACPI-enabled systems that process firmware tables
-capable of producing an oversized diagnostic. |
-| 8.2 Trigger | The relevant condition is one formatted diagnostic
-exceeding 511 characters. The reported firmware path runs during boot
-and requires no userspace process. Field frequency and unprivileged
-control of the triggering input are unverified. |
-| 8.3 Severity | **CRITICAL.** The local code permits an out-of-bounds
-kernel write. The submitter observed a boot-blocking panic. The
-assessment does not depend on which object follows the array in a
-particular build. |
-| 8.4 Trade-off | **High benefit, very low regression risk.** Supplying
-the correct size prevents the overwrite. The boundary test preserved
-complete messages through 511 characters and confirmed safe truncation
-above that limit. |
+| 8.1 Population | Config- and workload-specific: kernels supporting the
+BPF syscall and networking, running tracing iterators that mutate
+sockmaps or sockhashes. The workspace `.config` has `CONFIG_BPF_SYSCALL`
+disabled. The v7.3.6 source supports affected configurations. |
+| 8.2 Trigger | A suitably authorized user loads a tracing iterator
+using a generic socket-map mutation helper, and the iterator executes on
+read. Tracing-program load checks BPF and performance-monitoring
+capability, with the kernel’s capability fallback and token rules.
+Ordinary unprivileged load is rejected. Deployment frequency is
+unverified. [Capability checks](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) · [Token rules](/home/sasha/linux-
+cve/kernel/bpf/token.c:11) |
+| 8.3 Severity | **High for locking correctness.** The remaining
+ownership gap is verified in local source and confirmed in review. The
+cited deadlock and KASAN use-after-free demonstrate the seriousness of
+incorrect socket-lock assumptions. Both historical failures have their
+own fixes in this tree. A fresh crash or leak through `iter/task_file`
+on v7.3.6 is unverified. |
+| 8.4 Balance | **Benefit outweighs the compatibility risk.** The
+verifier can exclude the identified context before execution, with four
+changed lines and no change to runtime locking. The cost is concrete:
+programs relying on mutation from another iterator will fail
+verification, including the existing UNIX selftest until updated. |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The local defect, documented panic, exact source match,
-clean application, successful object build, and passing boundary test
-support backporting. The cost is truncated diagnostic text. A full
-patched-kernel boot with the reporter’s firmware was not verified, nor
-was the exact crash layout on this checkout.
+**9.1 Record:** The case for backporting rests on the local ownership
+gap, agreement from the sockmap maintainers, validated attachment names,
+retained `iter/sockmap` coverage, and clean application. The evidence
+against is the deliberate narrowing of accepted programs and the need to
+carry the test adjustment. Production prevalence, a new local crash, and
+independent stable-list nomination remain unverified. The candidate
+restricts iterator targets; it does not establish the provenance of
+every pointer a permitted program can obtain.
 
-**9.2 Record:** The candidate meets the requested stable criteria. I
-also verified that the commit is an ancestor of an upstream release
-candidate, as required by the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10).
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Actual array size supplied.
-Patched object built, and eight formatter cases passed. |
-| Fixes a real user-affecting bug | PASS | Unbounded local write and a
-documented boot failure. |
-| Fixes an important issue | PASS | Kernel memory corruption with a
-reported pre-userspace panic. |
-| Small and contained | PASS | One line replaced in one function. |
-| No new feature or API | PASS | Existing kernel formatter and existing
-logging interface. |
-| Applies to the local tree | PASS | Identical source blob and
-successful `git apply --check`. |
+| Obviously correct and tested | **PASS** | Target validation precedes
+the comparison. Local predicate checks and upstream standard BPF test
+jobs passed. The GCC negative-test failure was identified and corrected.
+|
+| Fixes a real bug | **PASS** | The verifier admits a context that lacks
+the required socket ownership. Local code and the maintainer exchange
+agree. |
+| Important issue | **PASS** | The faulty permission concerns socket-
+state synchronization during map mutation, with documented serious
+failures in this class. |
+| Small and contained | **PASS** | One verifier function, +3/−1. |
+| No new features or APIs | **PASS** | Narrows an existing helper
+permission. |
+| Applies to this tree | **PASS** | Clean application to v7.3.6. Both
+attachment-validation prerequisites are present. |
 
-**9.3 Record:** No exception is needed. This qualifies under the
-ordinary memory-corruption and oops criteria.
+**9.3 Record:** No exception category is needed. This is a verifier
+correctness fix.
 
-**9.4 Record:** The technical evidence supports backporting the
-candidate as written to `v7.3.6`.
+**9.4 Record:** Include the runtime fix and align the selftests as
+described above.
 
 ### Verification
 
-- **Phase 1.** Read the candidate’s Git subject, full body, author,
-  committer, and trailers. Matched the report against the original
-  mailing-list submission.
-- **Phase 2.** Inspected the full hunk, file inventory, `--numstat`,
-  formatter declaration, `vsprintf()` delegation, and `vsnprintf()`
-  termination logic.
-- **Phase 3.** Ran line-limited blame, checked the import tag and
-  ancestry, searched path-limited file and author histories, read
-  `MAINTAINERS`, and compared Git blob IDs.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. The
-  initial patch-ID lookup returned a server error, but the
-  author/subject fallback recovered the two-message thread. Compared its
-  diff with the commit and verified the normalized patch ID. Direct web
-  access and stable-archive searches did not establish stable-list
-  history.
-- **Phase 5.** Used `git grep` and source inspection for direct callers,
-  output routing, boot initialization, table parsing, pathname
-  diagnostics, and sibling formatter calls. Semcode was unavailable.
-- **Phase 6.** Checked `HEAD`, the version Makefile, source hashes,
-  candidate ancestry, recent file history, clean application, and an
-  isolated Kbuild of the patched object. The checkout’s `osl.c` was
-  unchanged.
-- **Phase 7.** Checked ACPI Kconfig, Kbuild, local `.config`,
-  maintainership, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Ran the compiled patched OSL function with this tree’s
-  compiled `vsnprintf()` in an isolated harness with a captured log
-  sink. Inputs of 0, 19, 510, 511, 512, 513, 1024, and then 1 character
-  all produced the expected contents and terminating NUL. Guard bytes on
-  both sides of the actual 512-byte array stayed intact. This tested
-  formatting directly. The boot panic and KASAN observation are
-  attributed to the submitter.
-- **Phase 9.** Read the checkout’s stable rules, confirmed upstream
-  ancestry with `git merge-base --is-ancestor`, and evaluated the six
-  criteria against the local results.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the checkout root and project memory location. No matching
+`memory/` directory existed. A bounded search on local `master` returned
+no match. A path-limited search including `origin/master` identified
+`18f6c47d1097b703814e97c79239ce9dafb160f8`. `git show` verified its
+author, subject, references, and trailers. |
+| 2 | `git show --numstat` and the full diff verified +3/−1. Read the
+local predicate, both callers, the BTF name assignment, the prefix
+check, and the order of attachment and instruction validation. |
+| 3 | Ran line-limited blame, path-limited file and author history,
+targeted message searches, `git show` on the introducing and related
+commits, and `merge-base --is-ancestor` against `HEAD` and release tags.
+These established the v5.10 origin, later delete policy, earlier fixes,
+and local prerequisite equivalents. Cross-checked reviewer roles in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web fetches failed
+and an initial mbox request returned HTTP 503. A retry retrieved v3, and
+`b4 mbox` retrieved v1, v2, the report, and both linked discussions.
+Stable-index queries encountered HTTP 403/404; a configured archive
+query recovered postings of the historical fix. Cross-checked Patchwork,
+GitHub job results, failure annotations, the test correction, and its
+successful CI jobs. Raw GitHub job logs required repository-admin
+access. |
+| 5 | No semcode tool was available. Traced callers, helper dispatch,
+target registration, iterator reads, callback locking, socket lookup,
+and map operations directly in local source. Compared UNIX, TCP, UDP,
+and task-file iterator callbacks and the positive sockmap test. |
+| 6 | Verified `HEAD` and Makefile version. Dry-ran the runtime patch
+and applied the companion diffs to temporary copies. Compiled the exact
+baseline and patched predicate bodies in an isolated harness with
+program-type resolution and logging stubbed: **33 assertions passed
+before and 33 after**. This tested the decision logic. No patched v7.3.6
+kernel was booted. |
+| 7 | Read the BPF, iterator, and sockmap maintainer entries and
+inspected the last 20 path-limited commits for the verifier and
+subsystem. |
+| 8 | Checked Kbuild, `.config`, load authorization, iterator execution,
+socket locking, the earlier lockdep and KASAN reports, and the local
+selftest’s load expectation. No production incident count or new v7.3.6
+runtime failure was verified. |
+| 9 | Checked the conclusion against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7), confirmed upstream ancestry, and verified that the tracked
+checkout remained clean. |
 
 **YES**
 
- drivers/acpi/osl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/bpf/verifier.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
-index ed2162a97bd2a..5b7aefb48eeb0 100644
---- a/drivers/acpi/osl.c
-+++ b/drivers/acpi/osl.c
-@@ -159,7 +159,7 @@ void __printf(1, 0) acpi_os_vprintf(const char *fmt, va_list args)
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 8af8d02332a41..57424172f8548 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -9114,6 +9114,7 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
  {
- 	static char buffer[512];
+ 	enum bpf_attach_type eatype = env->prog->expected_attach_type;
+ 	enum bpf_prog_type type = resolve_prog_type(env->prog);
++	const char *afname = env->prog->aux->attach_func_name;
  
--	vsprintf(buffer, fmt, args);
-+	vsnprintf(buffer, sizeof(buffer), fmt, args);
- 
- #ifdef ENABLE_DEBUGGER
- 	if (acpi_in_debugger) {
+ 	if (func_id != BPF_FUNC_map_update_elem &&
+ 	    func_id != BPF_FUNC_map_delete_elem)
+@@ -9124,7 +9125,8 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
+ 	 */
+ 	switch (type) {
+ 	case BPF_PROG_TYPE_TRACING:
+-		if (eatype == BPF_TRACE_ITER)
++		if (eatype == BPF_TRACE_ITER &&
++		    !strcmp(afname + strlen(BPF_ITER_FUNC_PREFIX), "sockmap"))
+ 			return true;
+ 		break;
+ 	case BPF_PROG_TYPE_SOCK_OPS:
 -- 
 2.53.0
 
