@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874658;
-	b=q5+S1+bZOUQL9h91PKuaiYUAY7PmWyup06VR+yboJpXs4gO4I/6i2SeDwcCp8Gaq6s85
-	 BGse33JxwKFAQF66cEICyRxhtKlEZmC1CJnpguZRSur0D/e7mUeqK0mBHIsw3EmbqC9Oo
-	 h7UT5JbxiihZ4bpDAkADXweWCPuFAc374Q+RG7wpaWwzW4k0b/V/rKMXKCGkgGxC60N1W
-	 S2P92s3jtqR3Kq4aVnnys68iBpXwIrKfHdZWWTkc8Qomq6toZpSdWKAGRsRoNSdiRMKyU
-	 xLBD2Ac0zPhxWK2qYnk9xA0VbBe7bTswCmzLtZGxgNUx9UQRo+eVEnT6cNVYh2m4/Fw==
+	t=1797874664;
+	b=QcXzZJBpP3qxMYaDD6IovUSPIxgQ9URvszJB7YIxcGnqsiRPYc1oLovftomEwL7GiXjv
+	 ubsJz0OcXiqRvBSR3hnZRs2a536ia+fky2/HB+EKGfK0VkfFLMJ+g9Y3mhgqC2xOhhe3t
+	 K7YOOeec3kCc/cc92gsvtey8YsDrXAFIbdjpbK+GiuTljzUGrLhf7vhUKcMmC8T5swNa8
+	 T7D1dKnlcwlJ/q1WzBwQ6eT06dnXV8i6T3sEJhiX82bAmLo+I6yb7Fm3vMoZ+pkb9OEH2
+	 wNY/AQd1wIjc7T8inTIXUb7zap7UMiv8u1m9PEoEyO3wK8p+pj3kS8CS2O0wDFGTCew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IgD3hWHqnW4lWo9G7+smsJr0xr5SyPDtXpPMaCPbWWY=;
-	b=aDijW/VzTHVcZn8aiQrZEDb2vRFgzN5lcPJPym7gnQudVMufTkxaDOXgM/slMRHTB4K7
-	 foP4ZCSbWZIgya83jykl62EPFr8VkFo6lwUcsc8C7oNg2xfrJA3p9noUBZcnn/v58kj0q
-	 nDpWakKhexi+UpXoH4j1tBGSFgKe16rGIt6CU1ZZ5lF9ueVDxH2zlLNbRVcEEH231FmPK
-	 iCBnARb1XufAohkN9r70o6c1zoDz49o9yx2fkY6baVbne8dSKZM2HM4m4x2y2ed0Xuy6z
-	 /sSvlx85hJiWi6zsgJxpVUs6XWwtMVp8Egoc5M7Da6/KR5hfqc1aIrIuJzfa9la765g==
+	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
+	b=n0e9+o08k+8+Wb4Cm6SXo9bc0ecIJqFXePnjw997hErquT8Ji3yeMDrV2fL7+O8taGCa
+	 dkiTt7RmsEeFeLp9LbEQUdml3FdP7OFCShnd/k4dp/8ozjov95bQSgc06mtO/nDHK5IyR
+	 WCW530FAT83Xzq+IfONISls6ycvCLNLzP5WTxP+TVFhuNaJ7pXEVDZCJdBFZ3Ho6cbbkY
+	 PtV6Ut76/DZjImxiv+OYVrx5DSK6dlQ0d/ZCtpLupDBrAebSa2drYqXNMRYXmrTgB85EZ
+	 4mMd8WXH0BKyFCbRLW7uM4XZpTRJQwgw7UlJW+nR/g6+y+zCAHrMNeffZPRrIeTuAVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1kXKc7L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8cLg/Mz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09A761395CD;
-	Mon, 21 Dec 2026 17:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE661395E1;
+	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1kXKc7L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395A71F000DB;
-	Mon, 21 Dec 2026 17:37:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cLg/Mz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8041F000D9;
+	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874658;
-	bh=IgD3hWHqnW4lWo9G7+smsJr0xr5SyPDtXpPMaCPbWWY=;
+	s=k20260515; t=1797874663;
+	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L1kXKc7L5yJL4HowaYlXA1N+z8PWemjgw2V1xoYH5+YIQE9x5wZmj4jAxOs7B5Gf2
-	 hqKLUv392uLykJ5gn0Clx9cEqPmMPXt6GIqVpNRh//to6wQ4tzd09oOIptMhYo2z44
-	 59Y5+lHlrDcu8KduHbeICFP3hdSkssGvoPc5p4G9ZFj/tDbXIGbwW5lMMrORhevXrF
-	 iccCzCwO7isQwgi9FPJljcTwWetoSZDfTFSbN4mrlYXyNCEyPdgDY5lImCLT7W7SFl
-	 ry1Y5wLX5QxYPFUqP2SPEtj/mIsTut7u9h/4LGtYA1yXkl7mBH9MZgd03dqwoKDx+p
-	 0IvDp6nYrUrfg==
+	b=I8cLg/MzwDxwvxOd5YaRoBqXoY8s87ufSLyDdMAQa8R1qtWdxHiZ84vlx8M83rEFw
+	 2R9BmzgOiTo9wdYkKKpAqiitfmyn6XLJkyZRhwvK/+ERPCXZWLKrLrmLSpNxlU2jLX
+	 kQAKGcE+RozffMVuEAQcyvNc8E2Xv6qoHVU/BNDeYKWUEB1YdyrTG+UE7ygOfVVT8x
+	 1c3RoAURxt8fT8tjBR/r0h4pekfel74j52UXmbto7fsbVtVktOZThYdQNK159eXn/4
+	 8qwKPNp6xpeFgFVKbmhDiavhSqrcV/EmK1yqjYGKaLDWMCv5alMZc2M/0mrgrf2F2E
+	 tGeZ72TzBLrTw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rodnei Cilto <rcilto1@lenovo.com>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Add DMI quirk for Lenovo V15 AMN G6
-Date: Mon, 21 Dec 2026 12:01:45 -0500
-Message-ID: <20261221171316.1184659-790-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix SCTP conntrack state names
+Date: Mon, 21 Dec 2026 12:01:48 -0500
+Message-ID: <20261221171316.1184659-793-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,300 +70,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rodnei Cilto <rcilto1@lenovo.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit ac0113d24575f56678c1d39891fadba3002ddbdb ]
+[ Upstream commit 924c8a610d3acb186248dd7256e8787cf6a0e422 ]
 
-The Lenovo V15 AMN G6 (product name 83VD and 84CS) uses the ACP6x PDM
-interface for its internal digital microphone array.
+Correct the names of constants:
 
-Its firmware exposes neither the AcpDmicConnected _DSD property
-nor the _WOV method, causing acp6x_probe() to fall through to
-the DMI check and return -ENODEV. As a result, acp_yc_mach.0
-is not bound and no capture device is registered.
+Value 1 is SCTP_CONNTRACK_CLOSED, not "cloned".
+Value 6 is SCTP_CONNTRACK_SHUTDOWN_RECD, not "shutdown-received".
+Value 8 is SCTP_CONNTRACK_HEARTBEAT_SENT, there is no "shutdown-heartbeat"
+state.
 
-Add a DMI quirk entry for this model. With it, the machine
-driver binds correctly and the DMIC capture device becomes
-available.
+Note that there's also a value of 9 (HEARTBEAT_ACKED) but sctp_nla_policy
+caps the attribute at HEARTBEAT_SENT and HEARTBEAT_ACKED is marked no
+longer used in the header.
 
-Capture was verified working with arecord and PipeWire.
-
-Signed-off-by: Rodnei Cilto <rcilto1@lenovo.com>
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Link: https://patch.msgid.link/20261030-ideapad-mic-support-v1-1-7677371af384@lenovo.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ac0113d24575` to the checked-out **Linux
-v7.3.6** tree (`1a0388846138`). On the reported Lenovo firmware, the
-local driver returns `-ENODEV` before registering the internal
-microphone. The patch adds the two missing DMI matches, applies cleanly,
-and uses the capture card already present in this tree. The author
-verified recording with `arecord` and PipeWire. [Original submission and
-review](https://lore.kernel.org/linux-sound/20261030-ideapad-mic-
-support-v1-1-7677371af384@lenovo.com/T/)
+Backport `924c8a610d3a` to the checked-out **v7.3.6** tree. Its YNL
+decoder displays a closed SCTP connection as `cloned` and a heartbeat as
+`shutdown-heartbeat-sent`. I tested identical Netlink attributes against
+the original and patched specifications. The patch corrected exactly
+three labels, preserved all nine supported numeric values, and applied
+cleanly on its own.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: amd: yc`. Action `Add`. The stated
-  intent is to enable the existing ACP6x microphone driver on two Lenovo
-  V15 AMN G6 machine types.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  Rodnei Cilto <rcilto1@lenovo.com>`, `Reviewed-by: Vijendar Mukunda
-  <Vijendar.Mukunda@amd.com>`, `Link:
-  https://patch.msgid.link/20261030-ideapad-mic-
-  support-v1-1-7677371af384@lenovo.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. There is no separate reporter or tester
-  trailer. The author records the capture test in the body.
-- **1.3 Record:** The author reports that firmware supplies neither the
-  `AcpDmicConnected` property nor the `_WOV` method. Without a DMI
-  match, `acp_yc_mach.0` fails to bind, leaving applications without the
-  internal microphone capture device. The report names both product IDs
-  and gives no affected kernel version. [Patch
-  submission](https://patch.msgid.link/20261030-ideapad-mic-
-  support-v1-1-7677371af384@lenovo.com)
-- **1.4 Record:** This is a functional fix under an “Add” subject. The
-  symptom is observable before the change, and the author reports
-  successful recording afterward.
+- **1.1 Record:** `git show -s` identified the subsystem as `netlink:
+  specs: conntrack` and the action as `fix`. The stated intent is to
+  correct SCTP conntrack state names.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
+  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
+  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
+  ://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org). There
+  is no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:`
+  trailer.
+- **1.3 Record:** The author identifies incorrect names at values 1, 6,
+  and 8. The explanation for excluding value 9 matches the checkout. The
+  UAPI marks `HEARTBEAT_ACKED` as no longer used, and `sctp_nla_policy`
+  caps the attribute at `HEARTBEAT_SENT`, value 8. The message gives no
+  affected version, crash trace, or field report. [SCTP UAPI
+  enum](/home/sasha/linux-
+  cve/include/uapi/linux/netfilter/nf_conntrack_sctp.h:8) · [Netlink
+  policy](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:592)
+- **1.4 Record:** This is an explicit correctness fix. Its less obvious
+  effect is on software that reads the specification. The wrong names
+  appear in decoded replies as well as generated documentation, both
+  verified below.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one hunk, **14 additions and zero
-  deletions**. The only modified object is `yc_acp_quirk_table[]` in
-  `sound/soc/amd/yc/acp6x-mach.c`. No function changes.
-- **2.2 Record:** Before the patch, neither `84CS` nor `83VD` has a
-  matching entry. Afterward, each has a row pairing its product name
-  with board vendor `LENOVO` and selecting `&acp6x_card`. The affected
-  path is machine-driver initialization.
-- **2.3 Record:** This is a hardware-detection quirk. When `_WOV`
-  evaluation fails, the local probe jumps directly to `check_dmi_entry`.
-  Without a selected card, it returns `-ENODEV`. A matching row supplies
-  the card and lets the probe reach `devm_snd_soc_register_card()`. An
-  explicit firmware `_WOV` value of zero still exits before DMI lookup.
-  [Local probe](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:964)
-- **2.4 Record:** Regression risk is low. Both DMI fields must match.
-  The qualification is that `DMI_MATCH` uses substring matching, so a
-  longer Lenovo product string containing either ID can also match. The
-  adjacent Lenovo entries use the same convention. [DMI
-  implementation](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847)
+- **2.1 Record:** `git show --numstat` and the full diff show one file,
+  one hunk, three additions, and three deletions. The hunk changes `nf-
+  ct-sctp-state` in `Documentation/netlink/specs/conntrack.yaml`. It
+  modifies no function. [Local enum](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:71)
+- **2.2 Record:** The single hunk makes these substitutions on the
+  normal state-decoding path.
+
+  | Value | v7.3.6 label | Patched label | Local UAPI constant |
+  |---:|---|---|---|
+  | 1 | `cloned` | `closed` | `SCTP_CONNTRACK_CLOSED` |
+  | 6 | `shutdown-received` | `shutdown-recd` |
+  `SCTP_CONNTRACK_SHUTDOWN_RECD` |
+  | 8 | `shutdown-heartbeat-sent` | `heartbeat-sent` |
+  `SCTP_CONNTRACK_HEARTBEAT_SENT` |
+
+- **2.3 Record:** The bug is a value-to-name mapping error. YNL assigns
+  these enum values by position and looks up each received value by
+  number. The patch changes the names at the existing positions. [Enum
+  construction](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/nlspec.py:109) ·
+  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:918)
+- **2.4 Record:** All three replacements match the local UAPI and the
+  kernel’s own state-name table. The compatibility risk is confined to
+  symbolic consumers. I verified that YNL’s symbolic lookup rejects all
+  three old spellings with the patched spec. A script matching one of
+  those output strings would need adjustment. [Kernel state
+  names](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:30)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and release ancestry trace the DMI gate and
-  `-ENODEV` return to `fa991481b8b22`, the original YC machine driver,
-  first released in v5.16. The current missing-`_WOV` fallback comes
-  from `984795e76def5`, first released in v6.13. These dates establish
-  the driver history. The first kernel used on the affected laptop is
-  unverified.
-- **3.2 Record:** The commit has no `Fixes:` target to investigate.
-  Blame identifies the origin of the detection mechanism; the evidence
-  identifies a missing model entry rather than a particular regression
-  that removed support.
-- **3.3 Record:** The closest local precedent is `d395e1b62d969`, which
-  added `83UU` for the V15 G6 **ARP**. That entry does not cover either
-  **AMN** ID. Recent file history also includes separate Acer, HP, and
-  ThinkPad quirks.
-- **3.4 Record:** The path-limited author search found Rodnei Cilto’s
-  candidate in its upstream history and no earlier commit by him under
-  `sound/soc/amd/` in the checked-out history. The local `MAINTAINERS`
-  file identifies reviewer Vijendar Mukunda as the AMD ASoC maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:1047)
-- **3.5 Record:** No prerequisite patch is needed. The table, card,
-  matching macros, probe fallback, and neighboring entry all exist
-  locally. The upstream submission is a single patch.
+- **3.1 Record:** `git blame -L 70,83` attributes all three names to
+  Florian Westphal’s `23fc9311a526`, which added the conntrack dump and
+  stats specification. `git merge-base --is-ancestor` found it absent
+  from `v6.14` and present in `v6.15-rc1`, `v6.15`, and local `HEAD`.
+  Its first mainline release was v6.15.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the
+  introducing commit identified by blame and verified its ancestry
+  directly.
+- **3.3 Record:** Path-limited history showed later local corrections to
+  conntrack filter types and dump masks. The upstream candidate follows
+  `68fd293d99e4` and `19be13c9c1e9`, which change timestamp attributes
+  and GET reply lists, respectively. Their diffs touch separate
+  sections.
+- **3.4 Record:** The author-filtered Netlink history shows Jakub
+  Kicinski authored both neighboring corrections. The local
+  `MAINTAINERS` file lists him as a maintainer of YAML Netlink and
+  general networking. [YNL maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:30079)
+- **3.5 Record:** Neither preceding series commit is an ancestor of
+  `HEAD`. The candidate applied and passed the decoder test without
+  either one. No prerequisite backport is needed.
 
-### Phase 4 — Mailing list and hardware evidence
+### Phase 4 — Submission and review
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
-  revision search found v1 only. The three-message thread contains the
-  submission, Mukunda’s review, and Brown’s upstream application notice.
-  Neither reply requests changes, raises an objection, or nominates it
-  for stable. [Review thread](https://lore.kernel.org/linux-
-  sound/20261030-ideapad-mic-support-v1-1-7677371af384@lenovo.com/T/)
-- **4.2 Record:** Original recipients included Mukunda, Venkata Prasad
-  Potturu, Liam Girdwood, Mark Brown, Jaroslav Kysela, Takashi Iwai,
-  `linux-sound`, and `linux-kernel`. Mukunda supplied the explicit
-  review.
-- **4.3 Record:** The submission is the firsthand failure and test
-  report. Lenovo’s product catalog independently lists both `83VD` and
-  `84CS` under the V15 G6 AMN. The thread gives neither a user count nor
-  separate test results for each machine type. [Lenovo model
-  catalog](https://psref.lenovo.com/Product/Lenovo_V15_G6_AMN?tab=model)
-- **4.4 Record:** Brown’s reply identifies the submission as `[1/1]`.
-  The revision and author searches found no companion patch required for
-  the fix.
-- **4.5 Record:** Stable-archive searches for the exact model subject
-  and for both IDs with `DMIC` or `acp6x` returned no matches. A control
-  search for the local release returned stable-list messages. No stable-
-  specific endorsement or objection was found in those searches.
+- **4.1 Record:** `b4 dig -c 924c8a610d3a` matched patch 3/7 by exact
+  patch ID. `b4 dig -a` found one revision, v1. Direct web access
+  failed, and the first `b4` lookup encountered transient HTTP 503
+  responses. A subsequent `b4 dig -m` retrieved the 11-message thread.
+  Hangbin Liu reviewed the series against the conntrack code. The
+  retrieved discussion contained no objection or stable nomination. [Sub
+  mission](https://patch.msgid.link/20260910003852.2184031-4-
+  kuba@kernel.org) ·
+  [Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
+  `netdev`, `netfilter-devel`, YNL maintainer Donald Hunter, and
+  Netfilter maintainers Florian Westphal and Pablo Neira Ayuso. Hangbin
+  Liu supplied the recorded review.
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  cover letter describes issues found during review. I found no separate
+  user report establishing an incident or affected-user count. [Series
+  cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-1-
+  kuba@kernel.org/)
+- **4.4 Record:** The other six patches cover timestamps, GET reply
+  lists, NAT attribute IDs, helper information, per-CPU stats, and
+  obsolete attributes. The series listing and standalone application
+  test establish that the SCTP correction can be taken independently.
+- **4.5 Record:** Direct stable-archive web access returned HTTP 403.
+  Archive queries through `liblore` found the netdev thread and returned
+  no matches for the stable-list subject and old-label searches. I found
+  no stable-specific rationale in either direction.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The diff changes only `yc_acp_quirk_table[]`. Its sole
-  direct consumer in this driver is `acp6x_probe()`.
-- **5.2 Record:** `acp6x_probe()` is the `.probe` callback of
-  `acp6x_mach_driver`. The platform bus invokes it when binding
-  `acp_yc_mach`. [Driver registration](/home/sasha/linux-
-  cve/sound/soc/amd/yc/acp6x-mach.c:998)
-- **5.3 Record:** The relevant calls are `acpi_dev_get_property()`,
-  `acpi_evaluate_integer()`, `dmi_first_match()`, the platform driver-
-  data accessors, and `devm_snd_soc_register_card()`. The selected card
-  has one capture-only link, `acp6x-dmic-capture`. [Card
-  definition](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:31)
-- **5.4 Record:** In PDM mode, `snd_acp6x_probe()` registers the PDM
-  DMA, DMIC codec, and `acp_yc_mach.0` platform devices. Machine-driver
-  binding then reaches the DMI lookup. The failure occurs during device
-  discovery, before an application can open this capture device. [PCI
-  parent probe](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:238)
-- **5.5 Record:** Nearby Lenovo entries for `83Q2`, `83Q3`, and `83UU`
-  pair the same vendor field with a product code and select the same
-  card. [Existing Lenovo entries](/home/sasha/linux-
-  cve/sound/soc/amd/yc/acp6x-mach.c:378)
+- **5.1 Record:** No function is added or modified. Semcode was
+  unavailable, so I traced the enum reference and its consumers using
+  local source searches.
+- **5.2 Record:** The `sctp-state` attribute references `nf-ct-sctp-
+  state` and has type `u8`. The Python YNL CLI passes dump replies
+  through `YnlFamily`, whose `_decode()` follows the nested attributes
+  and calls `_decode_enum()`. [Attribute definition](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:255) · [CLI dump
+  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:313)
+- **5.3 Record:** `_decode_enum()` obtains the label through
+  `entries_by_val[raw].name`. On the kernel side, `sctp_to_nlattr()`
+  writes `ct->proto.sctp.state` with `nla_put_u8()`. This explains how
+  the kernel can emit the correct byte while the tool displays the wrong
+  state. [YNL lookup](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/ynl.py:918) · [Kernel
+  serialization](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:559)
+- **5.4 Record:** I traced a userspace GET dump through
+  `ctnetlink_get_conntrack()`, `ctnetlink_dump_table()`,
+  `ctnetlink_fill_info()`, and `ctnetlink_dump_info()` to
+  `ctnetlink_dump_protoinfo()` and the SCTP serializer. The CLI prints
+  the decoded reply. [GET handler](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:3773) · [Protocol
+  dispatch](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:197)
+- **5.5 Record:** A scoped `git grep` over Netlink documentation, YNL,
+  Netfilter, and its UAPI headers found the three old enum entries only
+  in `conntrack.yaml`. The sibling TCP state attribute uses the same
+  enum-reference mechanism.
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. The checkout contains the failing fallback, and a search
-  of `HEAD` found neither product ID in `sound/soc/amd/`.
-- **6.2 Record:** `git apply --check --whitespace=error` passed for the
-  upstream diff. I also applied it to a temporary copy of the file from
-  `HEAD`. All 127 original table rows retained their order. A static
-  matching check changed both target IDs from unmatched to matched, kept
-  `LENOVO`/`83UU` matched, and kept a different vendor paired with
-  `84CS` unmatched. No backport adjustment is needed.
-- **6.3 Record:** Path-limited history and source inspection found no
-  equivalent local fix. The nearby `83UU` quirk covers a different
-  machine type.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The Makefile
+  independently reported `7.3.6`. The checked-out specification matches
+  `HEAD` and contains all three incorrect entries at lines 75, 80, and
+  82. [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:75)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff. I separately applied it with zero fuzz to a temporary copy of
+  the `HEAD` file. Both original and patched specifications passed
+  validation against the checkout’s `netlink-raw.yaml` schema.
+- **6.3 Record:** Path-limited history searches for the SCTP names found
+  the original definition and no intervening correction. Decoding with
+  the unmodified local file independently confirmed that the defect is
+  still present.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. This
-  is the AMD Yellow Carp ASoC machine driver.
-  `CONFIG_SND_SOC_AMD_YC_MACH` depends on `SND_SOC_AMD_ACP6x` and ACPI.
-  [Local Kconfig](/home/sasha/linux-cve/sound/soc/amd/Kconfig:105)
-- **7.2 Record:** The local YC history shows active maintenance,
-  including laptop DMI additions, a PCI resume fix, and a PDM DMA
-  rollback fix. The candidate touches only the machine table.
+- **7.1 Record:** **IMPORTANT**, scoped to the Netfilter conntrack
+  Netlink specification and its consumers. The affected file falls under
+  the local YNL maintainers. Live SCTP conntrack reporting uses the
+  objects selected by `CONFIG_NF_CT_PROTO_SCTP` and
+  `CONFIG_NF_CT_NETLINK`. [Netfilter build rules](/home/sasha/linux-
+  cve/net/netfilter/Makefile:16)
+- **7.2 Record:** The latest 20 non-merge commits under
+  `Documentation/netlink/specs` show active maintenance, including
+  conntrack filter and mask fixes. Blame shows that the three SCTP
+  labels survived those edits.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of the two Lenovo
-  machine types with the reported firmware and the YC driver enabled.
-- **8.2 Record:** The trigger is ordinary driver binding on that
-  hardware. Given the reported missing firmware indicators, the local
-  failure follows deterministically. An unprivileged recording
-  application encounters the missing device without needing to trigger a
-  race or an error-recovery path.
-- **8.3 Record:** **MEDIUM severity, complete loss of one hardware
-  function.** The internal digital microphone is unavailable for
-  recording. The evidence establishes that functional loss; it contains
-  no crash or data-corruption report.
-- **8.4 Record:** **High benefit for affected owners, low backport
-  risk.** Two narrowly qualified entries restore access to the built-in
-  microphone through an existing, author-tested capture path. The
-  residual risk is the substring matching described in step 2.4.
+- **8.1 Record:** The affected population is readers of the conntrack
+  specification and users of tools that consume it. Running the
+  checkout’s RST generator before and after produced exactly the three
+  documented label changes.
+- **8.2 Record:** The display error occurs every time a spec-based
+  decoder encounters 1, 6, or 8 in an SCTP state attribute. A live
+  conntrack dump requires `CAP_NET_ADMIN` in the relevant network
+  namespace. Reading the documentation or decoding saved attributes
+  needs no live dump. Field frequency is unverified. [Netfilter
+  permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650)
+- **8.3 Record:** **LOW severity.** I compiled the enum and attribute
+  constants from local UAPI headers, constructed nested Netlink
+  attributes, and ran the checkout’s YNL decoder against identical bytes
+  before and after the patch. All nine supported values round-tripped
+  under both specifications. Only 1, 6, and 8 changed their displayed
+  names, and all nine patched names matched the UAPI. This was an
+  offline decoder test.
+- **8.4 Record:** **Modest benefit, low risk, favorable trade-off.** The
+  fix removes a demonstrably misleading diagnostic, particularly the
+  implication that a heartbeat signifies shutdown. The wire values and
+  kernel state machine are unaffected. Dependence on old output strings
+  is the specific compatibility concern. No deployed dependency on them
+  was verified.
 
-### Phase 9 — Stable criteria and synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a verified failure
-  path in this tree, vendor-reported recording success, subsystem-
-  maintainer review, existing driver support, and a clean apply. The
-  limitations are substring matching and the absence of separate
-  hardware test results for each ID. I did not build or boot the patched
-  kernel or independently repeat capture on hardware.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules explicitly include hardware quirks. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+- **9.1 Record:** In favor are the reproduced decoder error, incorrect
+  generated documentation, independent review, three-line scope, and
+  clean standalone application. Against are the low severity and the
+  change to three observable strings. The number of affected deployments
+  and any scripts relying on the old labels remain unverified.
+- **9.2 Record:** I checked the requested criteria against the patch,
+  the local tests, and the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both entries select the existing
-capture card. The author verified `arecord` and PipeWire capture. |
-| Fixes a real user-visible bug | PASS | The local probe exits before
-registering the internal microphone on the reported firmware. |
-| Fixes an important issue | PASS | A built-in hardware function is
-wholly unavailable on the affected machines. |
-| Small and contained | PASS | One constant table, one hunk, 14 added
-lines. |
-| No new feature or API | PASS | Existing card, codec, DMA path, and
-registration interface. |
-| Applies to this tree | PASS | Strict dry-run and application to a
-temporary copy of the `HEAD` file both succeeded. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All nine patched labels
+  matched the compiled UAPI constants in the decoder test. |
+  | Fixes a real user-visible bug | PASS | The local decoder and
+  generated documentation both produced the incorrect names. |
+  | Serious failure such as crash, corruption, or deadlock | FAIL | The
+  verified consequence is incorrect state reporting, rated LOW. |
+  | Small and contained | PASS | One YAML hunk, three lines replaced. |
+  | No new feature or API | PASS | The existing attribute, numeric
+  values, and supported state set are preserved. |
+  | Applies to this tree | PASS | Clean apply to v7.3.6 without
+  prerequisites or adjustments. |
 
-- **9.3 Record:** The applicable exception is a model-specific hardware
-  quirk in an existing driver.
-- **9.4 Record:** The technical evidence supports taking the upstream
-  change as written for the checked-out v7.3.6 tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show --format=fuller` verified the commit identity, author, committer,
-body, and four trailers. |
-| 2 | `git show --numstat --patch` verified the single `+14/−0` hunk.
-Read the local table, probe, DMI macros, and `dmi_matches()` to verify
-selection and substring semantics. |
-| 3 | Ran line-limited blame, inspected the originating driver and
-neighboring Lenovo commit, and used release ancestry checks for the
-historical dates. File-, function-, and author-scoped history verified
-the precedents and contributor findings. |
-| 4 | Ran `b4 dig -c ac0113d24575` and its `-a`, `-w`, and `-m` forms.
-Read all three messages from the saved thread. Direct archive GETs
-failed, including an HTTP 403 on retry; an alternate mirror also failed.
-Lore’s mailbox search succeeded and verified the subject, author,
-hardware-ID, and stable-list search results. Checked Lenovo’s catalog
-for both model prefixes. |
-| 5 | Semcode was unavailable. `git grep` and direct source reads traced
-the PCI parent, platform-bus callback, DMI lookup, card registration,
-and capture-only link. |
-| 6 | Checked the release, Makefile, target-file status, IDs, ancestry,
-and file differences against the candidate’s parent. Ran the clean-apply
-check and isolated before/after table checks described above. |
-| 7 | Read `MAINTAINERS`, Kconfig, and the YC Makefile. Inspected the
-latest 20 path-limited history entries for YC and AMD ASoC. |
-| 8 | Compared the reported recording failure with the local return path
-and the published post-fix test. Physical testing on each machine type
-and the total number of affected users remain unverified. |
-| 9 | Read the checkout’s stable rules and verified the candidate is an
-ancestor of the local `origin/master` ref for Torvalds’ tree. Assessed
-the six criteria against the local code, patch, and test report. |
+- **9.3 Record:** The requested exception is a **documentation
+  correction**. The local stable rules exclude trivial spelling changes
+  *without user benefit*. The before-and-after decoder test establishes
+  that benefit here.
+- **9.4 Record:** Backport the candidate independently to v7.3.6. It
+  corrects what users see for existing kernel states with a tested,
+  narrowly scoped change.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ Documentation/netlink/specs/conntrack.yaml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 4a5a05877ce67..baaf9d0a46a97 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -395,6 +395,20 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83UU"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "84CS"),
-+		}
-+	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83VD"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index 1357a34b88831..81da2c02a43fb 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -72,14 +72,14 @@ definitions:
+     type: enum
+     entries:
+       - none
+-      - cloned
++      - closed
+       - cookie-wait
+       - cookie-echoed
+       - established
+       - shutdown-sent
+-      - shutdown-received
++      - shutdown-recd
+       - shutdown-ack-sent
+-      - shutdown-heartbeat-sent
++      - heartbeat-sent
+   -
+     name: nf-ct-status
+     type: flags
 -- 
 2.53.0
 
