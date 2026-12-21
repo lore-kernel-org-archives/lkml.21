@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875095;
-	b=pDFwZ9ip+F6LnfNnZCmPZwzyLq7JjA79QgOeqeKP3jnoSKfG01pOgaJy0ZzEu3CVCTqR
-	 keelOYQhcS4E1SWAe+xVujdp4831pqGnLaCyCiLRaiM9uQWZ7u9rUqo/ih7KB5u5vWsks
-	 wj7rptBk+7IyVOvwdP3CDt8uorN+bhEv/LD+xHNFEXjUCm9ShF8t6ELlzRcd++Io1AG8l
-	 +GZv+BR4dwOsnplVkr1LJEcBVHi4gAfVmDgwc0kj8kobYbZ/iv8xsJ17U5hPBNdsJy17Z
-	 HW02OuMaxmZ8mIoeU13yn5irDYem22jVsn3uvzTI9MOSo3bZ3jVFUOcHxTud6SlmUMw==
+	t=1797875101;
+	b=Hb/+3ZCKYI1fEhlEiU3IkvKAN+6yi+9zaMHqiPF4AILbggiV7IFjZfVGYI9aKR/AjLQ1
+	 ne0/5hERb5fBrDnoRC8sEAL+JJugVY5p07nEAxcN5jk8xRVe/Grsfe5zAl3peRKQ6BIXL
+	 Ol7DEznXyaE8PE/6Tr9kod80Z6e60GCIOEFTszK99ZpvGkGp0ziYqJ00yRSiH/yT0Ulk/
+	 JsDu+eLBXT8bwpGA45vZRsgNBggUEtAJgFuCWxmxRgguij2ZPRvVq8J3gQ8aJQhE6k8yk
+	 QB4rTXQEKmQkG6RR1L5fdXm9O0p6m+PNhfWLzC7pjJiDzsBPKOJv9w4rmSLo9I2/BPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875101;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
-	b=5SPVl2dgQrKxLU1HgavjMbkgxRIZTqEgUG+u0XqdLGYBMXpeIVk09w2HDMH0x26+DQy/
-	 eM5c6wM/fTj3hDfAv/TmSHXEMsHuLrQfcZtx0UhXbigtzbeVwZLa3XvMVYprMmi16GvKL
-	 u+AcfStim5JsYKlsxr5wD4wo6ibU4cFlQLGHP/t5w4GEr5ooKjB0hiFoT9PjWppWnPTU1
-	 fOITt8HZDQ0uVlrl6sWLLItkV6k6XddoBc+o4KYfjzcpk+TXfHGFxB4YeUWi6fDbzLxnJ
-	 Kh9cymK2/k5aHwsdVVDNYo9Ly5OiOuw7rkT1ZUqkMqBw2UOJ9bVIdjoRP8t9KU1VnzQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=S+wgS5SS0xukD/OBcya4SBfUUhSMP9XTPOCe+xyo3NA=;
+	b=UUEBuqrKO/ROBHWdP1/1CwssmJauulQNzY0bY8MirbLNZmKlyleFL/EznNLzzpLXZfjf
+	 Vvr2sWl2JCSzksqD44Nn6Bov1tLCfh3XEOwVwXOFGlH+5p+PuGjKebRgki4aI9Smy8fbz
+	 X1h3Q/m7ParKzRwxVFATp1/MVEuO6/trTZoBL5vZoPDjxItynzsOqZ2CX8d+ONZuNUbpt
+	 f6DTtkrVgAe9BoahQmDofUR1qKMcZEzAZCuDMShKfcPP6e4bL32jPTV5XK+rLDHUhPPQ8
+	 wy00RNU6OoD2DDvOjj6JSK3AphqZLifrxV35WEQvdDyRbye/yK27TP+a8dt7DBOLPbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrkURquG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFB66073B75;
-	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4862360CC089;
+	Mon, 21 Dec 2026 17:45:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6471F000E8;
-	Mon, 21 Dec 2026 17:44:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrkURquG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B520E1F000D9;
+	Mon, 21 Dec 2026 17:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875095;
-	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
+	s=k20260515; t=1797875101;
+	bh=S+wgS5SS0xukD/OBcya4SBfUUhSMP9XTPOCe+xyo3NA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQ+40YeJcQu2zOCLQQAP7cHky5vDB6R7jkN6oySam/6NV0WE1LLZMQB9x3U/CyVOn
-	 MwszjhJdOOmQsuogLb+LzAuVIRgMeNuHQlYfiVlYmsCnyrccI4FbaZ69rc5DozRSvS
-	 y5LLBj47uM21LQ0Ytd9BGKqYr6jY/WEkw+7TFpYnCyceShLBZXflNWNzrMchhWkHXf
-	 zfeyBSWi5Bg3MB75GwBApalp0mrQU30TEtpkBpOtsk7ZGKdP0SZ/Q14mHcXGLCw+Jt
-	 ewvzrW4R81K5iGsyOweKjavBZTTcYssFlNZZyweu1J24rhVMe6XoCG/lz4p2Nou2Hb
-	 EQDfWH35+vATw==
+	b=FrkURquGHi9eti5nNY7wJcT5MMJZuatIk8yBv2NuxCMwe0qTNWsuXOyISXjGeNU8c
+	 zKbcKnCFxFgI5+QMfKsLQWgzXUTq787biZe+tu0UPfXxSLaqk4c76qKV/fH3Iq3XGj
+	 d3YM8qh1NTgVbx9WEJ7r1RQRqw6tC3QJmjLyhMAAyLoGmJ4CAIRK8WM4UTfiMEpHkz
+	 fkTNaaOIyMYBH+pV6OOjD/czHyxaF9Sg9eQo7jh9m4RyKAcA7GhVDgBHIIEATVdVKR
+	 TX5B4DVeCHq/dMJUMtsNDDyeWeKRIpudb8qEWqx0wQTSvd4wBU5MdXnMZt2EiidT/N
+	 tFBjnfW54xDhA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+Cc: Laurence Oberman <loberman@redhat.com>,
+	=?UTF-8?q?Kai=20M=C3=A4kisara?= <Kai.Makisara@kolumbus.fi>,
+	=?UTF-8?q?Kai=20M=C3=A4kisara?= <kai.makisara@kolumbus.fi>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sumit.garg@linaro.org,
 	jejb@linux.ibm.com,
-	zohar@linux.ibm.com,
-	dhowells@redhat.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] KEYS: trusted: TEE: Disable sysfs bind attributes
-Date: Mon, 21 Dec 2026 12:05:53 -0500
-Message-ID: <20261221171316.1184659-1038-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: st: Restore the drive buffering mode after reset
+Date: Mon, 21 Dec 2026 12:05:56 -0500
+Message-ID: <20261221171316.1184659-1041-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,319 +67,461 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Laurence Oberman <loberman@redhat.com>
 
-[ Upstream commit a361f81c2db79f92e5af145d7728ab757d81f55d ]
+[ Upstream commit 614f374472127b8e279fc14bb6c45a23319f6b96 ]
 
-Suppress sysfs bind and unbind attributes on trusted_key_driver so that
-userspace cannot unbind the driver and unregister key_type_trusted while
-the trusted module remains loaded.
+A device reset also returns the drive's buffered mode to its default.
+check_tape() reads the buffered mode with MODE SENSE on every open, so st
+follows the drive and a mode set by the user with MTSETDRVBUFFER is lost
+without any indication.  The value is also written back by every later MODE
+SELECT, including the one that restores a changed block size.
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Unlike density and block size, the buffered mode has no "changed" state
+that could be used to restore it.  Record the value set with MTSETDRVBUFFER
+and restore it after a reset together with density and block size: when
+MTREW, MTSEEK or MTEOM clear the reset condition, and after MTLOAD and
+MTRETEN.  It is restored first, so that the MODE SELECTs for density and
+block size carry the right value.
+
+The buffered mode is a drive setting, not a property of the medium, so it
+is not cleared when a new session starts.
+
+Suggested-by: Kai Mäkisara <Kai.Makisara@kolumbus.fi>
+Assisted-by: Claude sashiko
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Kai Mäkisara <kai.makisara@kolumbus.fi>
+Link: https://patch.msgid.link/20260929192821.997675-4-loberman@redhat.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `a361f81c2db7` to the checked-out **v7.3.6**
-tree. A privileged sysfs unbind of one TEE client unregisters the global
-`trusted` key type while the module remains loaded. On this tree,
-unregistration marks existing keys of that type dead and destroys their
-payloads. Rebinding can restore the type for new keys, but it cannot
-restore those live key instances. The patch closes that administrative
-path with one driver flag and applies cleanly. [TEE
-driver](/home/sasha/linux-cve/security/keys/trusted-
-keys/trusted_tee.c:247) · [Key-type unregistration](/home/sasha/linux-
-cve/security/keys/key.c:1263) · [Payload destruction](/home/sasha/linux-
-cve/security/keys/gc.c:366)
+**Backport `614f37447212` to the checked-out Linux v7.3.6 tree.** On an
+IBM LTO-5 drive, the author measured an explicit request for unbuffered
+mode being silently lost after reset. That changes when the drive may
+report a write as successful. The required recovery code exists in this
+checkout, the patch applies cleanly, and I compiled the patched driver
+object. [Hardware test and review thread](https://kernelthread.org/t/202
+60929192821.997675-1-loberman@redhat.com) · [Drive write-completion
+semantics](https://man7.org/linux/man-pages/man4/st.4.html)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `KEYS: trusted: TEE`. Action `Disable`. The
-  stated intent is to prevent userspace from manually detaching the
-  trusted-key driver through sysfs.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Sumit Garg
-  <sumit.garg@oss.qualcomm.com>` and `Signed-off-by: Jarkko Sakkinen
-  <jarkko@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author identifies a lifetime mismatch. Userspace
-  can trigger device removal and key-type unregistration independently
-  of module unload. The message gives no affected version, crash trace,
-  or incident report.
-- **1.4 Record:** This is an explicit behavioral fix. The important
-  consequence established from the local code is that unregistering the
-  type also invalidates existing keys. [Submitted patch](https://lore.ke
-  rnel.org/keyrings/20261112040242.247168-9-jarkko@kernel.org/) · [Local
-  key garbage collector](/home/sasha/linux-cve/security/keys/gc.c:226)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `scsi: st`, verb **Restore**. Preserve the
+drive buffering mode selected before a device reset. |
+| 1.2 Tags | `Suggested-by: Kai Mäkisara <Kai.Makisara@kolumbus.fi>` ·
+`Assisted-by: Claude sashiko` · `Signed-off-by: Laurence Oberman
+<loberman@redhat.com>` · `Reviewed-by: Kai Mäkisara
+<kai.makisara@kolumbus.fi>` · `Link:
+https://patch.msgid.link/20260929192821.997675-4-loberman@redhat.com` ·
+`Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. No
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+|
+| 1.3 Body | A reset can return the drive to its default. On open,
+`check_tape()` reads the current mode with MODE SENSE. The driver has no
+separate record of the requested buffering mode, and subsequent density
+or block-size MODE SELECT commands carry the value read from the drive.
+The message identifies silent configuration loss and gives no affected-
+version range or crash trace. |
+| 1.4 Hidden fix | This is an explicit recovery fix. The existing ioctl
+succeeds before reset, but its setting can disappear during recovery. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `security/keys/trusted-keys/trusted_tee.c`,
-  with two lines added and one removed. The sole hunk modifies the
-  static `trusted_key_driver` initializer. No function body changes.
-- **2.2 Record:** Previously the zero-initialized `suppress_bind_attrs`
-  field allowed the driver core to publish `bind` and `unbind`. Setting
-  it to `true` skips publication of both files at registration. The
-  `.name` edit changes alignment only.
-- **2.3 Record:** The bug category is object lifetime and availability.
-  A device-level control can tear down a system-wide key type. The fix
-  prevents that specific teardown path.
-- **2.4 Record:** The implementation is surgical. Automatic attachment
-  has a separate condition in `bus_add_driver()`. The compatibility cost
-  is that administrators lose both manual controls for this driver.
-  [Driver registration and attribute creation](/home/sasha/linux-
-  cve/drivers/base/bus.c:775) · [Flag definition](/home/sasha/linux-
-  cve/include/linux/device/driver.h:107)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/scsi/st.c` adds 28 lines and removes 15.
+`drivers/scsi/st.h` adds two. The changes affect `st_int_ioctl()`,
+`st_restore_changed_settings()`, `st_ioctl()`, `st_probe()`, and private
+`struct scsi_tape`. |
+| 2.2 Hunk behavior | **Set mode:** `st_int_ioctl()` now records the low
+three bits of the request and marks them valid. **Restore helper:** it
+attempts buffering first, retries once on failure, then proceeds with
+density and block size. **Ioctl entry:** a `-1` sentinel distinguishes
+an absent request from valid mode 0. **Rewind, seek and end-of-media:**
+the reset branch attempts buffering before the other settings. **Load
+and retension:** the branch snapshots the request before the operation.
+A successful, ready load passes it to the helper. Successful non-
+immediate retension also runs the readiness check when buffering is the
+only saved setting. **Probe and header:** two per-drive fields hold the
+flag and value, and probe initializes the flag to zero. |
+| 2.3 Mechanism | This fixes lost configuration state. A successful
+buffering MODE SELECT updates `STp->drv_buffer`. Restoring it first
+makes subsequent density and block-size commands carry the intended
+bits. The saved request survives the new-session flag clearing. |
+| 2.4 Quality and risk | The ordering, mode-zero handling, and readiness
+gates are correct for the reported case. One limitation is that the
+patch remembers an *attempted* setting before the drive acknowledges it.
+A rejected request can therefore be retried at a later reset. Internal
+applications of a configured drive default also pass through the same
+setter. Recovery remains best-effort. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the registration, unregistration, and
-  original driver initializer to Sumit Garg’s `0a95ebc91305a`, *KEYS:
-  trusted: Introduce TEE based Trusted Keys*. It is an ancestor of
-  `HEAD`. The file is absent at `v5.12` and present at `v5.13-rc1`,
-  making v5.13 its first final release.
-- **3.2 Record:** The candidate has no `Fixes` target. I verified the
-  introducing commit independently through blame, its diff, release
-  tags, and ancestry.
-- **3.3 Record:** Local commits `7b7e532b58e89` and `c6ef3e90575b7`
-  migrated the driver to TEE-specific registration and bus callbacks.
-  Both are present. Upstream, the candidate follows `f8b462c497549` for
-  static-call initialization and `b8d381d5ed798` for session lifetime.
-- **3.4 Record:** Jarkko Sakkinen is a listed trusted-keys maintainer
-  and a recurring contributor to this directory. Sumit Garg is the
-  listed trusted-keys TEE maintainer and wrote the original backend.
-  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:14457) · [TEE
-  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14496)
-- **3.5 Record:** Neither neighboring upstream change is an ancestor of
-  local `HEAD`. Neither is required for this flag. The local driver
-  already embeds `struct device_driver`, and the local driver core
-  already honors the field. Parent-device teardown remains a separate
-  issue.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The MODE SENSE assignment, MODE SELECT buffering bits, and
+current-mode field trace to `1da177e4c3f41`, the v2.6.12-rc2 Git import.
+That is the earliest verified presence. `7081dc75df79` later added
+recovery of density and block size and is present by v6.15-rc1. |
+| 3.2 `Fixes` target | No target is named. I inspected `7081dc75df79` as
+the origin of the adjacent recovery logic. Its omission of buffering is
+visible in the local code. |
+| 3.3 File history | Local commit `0bb62dc4316d` introduced the
+load/retension restore helper. `0663d3ff1848` corrected tape position
+after load. Both are ancestors of this checkout. Upstream history
+identifies the candidate as the third patch of the series. |
+| 3.4 Author | Laurence Oberman also authored the local load-recovery,
+load-position, and partition fixes. Local `MAINTAINERS` marks the tape
+driver **Orphan**. Kai Mäkisara is credited in the driver and authored
+the earlier recovery logic. Martin K. Petersen is a listed SCSI
+maintainer. |
+| 3.5 Dependencies | The candidate requires the restore helper and its
+call sites, all present here. The position patch changes
+`do_load_unload()` bookkeeping. The later door-lock patch changes reset
+detection. Neither supplies a missing buffering dependency. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list and hardware evidence
 
-- **4.1 Record:** `b4 dig -c` matched RFC v3, and `-a` found v1 through
-  v3. A subject search found v4 through v6 as well. The v6 posting,
-  patch 8 of 13, has the **same Git patch ID** as the candidate. The
-  later v7 series omitted this hunk and proposed a separate change to
-  key-type unregistration. [Initial
-  submission](https://lore.kernel.org/linux-
-  integrity/20261102121518.1197453-2-jarkko@kernel.org/) · [b4 match](ht
-  tps://lore.kernel.org/keyrings/20261105005311.804098-7-
-  jarkko@kernel.org/) · [v6 patch](https://lore.kernel.org/keyrings/2026
-  1112040242.247168-9-jarkko@kernel.org/) · [v7 follow-up](https://lore.
-  kernel.org/keyrings/20261129170543.2915157-13-jarkko@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
-  Sumit Garg, David Howells, James Bottomley, Mimi Zohar, `keyrings`,
-  and `linux-integrity`. Garg explicitly reviewed v5, and v6 carries his
-  trailer. I found no patch-specific NAK or request for a change in the
-  reviewed replies. [Garg’s
-  review](https://lore.kernel.org/keyrings/avF19RckYZWu_3FD@sumit-
-  xelite/)
-- **4.3 Record:** The commit provides no reporter or bug link. I found
-  no user incident, affected-user count, or hardware test report for
-  this hunk in the retrieved discussion.
-- **4.4 Record:** The series covered key garbage collection and module
-  pinning. Its cover letter distinguishes the static-call ordering fix,
-  TEE session synchronization, and suppression of the sysfs attributes.
-  Only the last behavior is under consideration here. [Series cover
-  letter](https://lists.openwall.net/linux-kernel/2026/11/12/569)
-- **4.5 Record:** I found no explicit stable nomination or objection for
-  this hunk in the retrieved replies. Direct queries to the stable
-  archive returned HTTP 403, including on retry, so a separate stable-
-  list discussion remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v4
+3/4**. The series went through v1–v4. Mäkisara suggested the buffering
+fix, it entered in v3, and the v4 cover letter records it as unchanged.
+Mäkisara reviewed the whole v4 series. The retrieved thread contains no
+NAK or stable nomination. [Original patch](https://patch.msgid.link/2026
+0929192821.997675-4-loberman@redhat.com) · [Revision history and replies
+](https://kernelthread.org/t/20260929192821.997675-1-
+loberman@redhat.com) |
+| 4.2 Recipients | `b4 dig -w` identified linux-scsi, SCSI maintainers
+Petersen and James Bottomley, Mäkisara, John Meneghini, Laurence
+Oberman, `emilne@redhat.com`, and `bgurney@redhat.com`. Mäkisara
+supplied the review. |
+| 4.3 Bug evidence | In test **R15**, Oberman set mode 0 and read the
+actual drive setting through the SCSI generic device. With patches 1–2,
+the IBM ULTRIUM-TD5 returned to mode 1 after reset and recovery. With
+patch 3, mode 0 was restored for `MTREW`, `MTLOAD`, and `MTRETEN`. The
+report identifies one tested drive model for this issue. `scsi_debug`
+does not implement this mode. [R15 results](https://kernelthread.org/t/2
+0260929192821.997675-1-loberman@redhat.com) |
+| 4.4 Series context | Patch 1 supplied the helper this candidate
+extends. Patch 2 corrected position and partition state. Patch 4
+addressed door locking. R15 compared against patches 1–2 already
+applied, isolating the buffering change. |
+| 4.5 Stable discussion | Searches of the stable archive mirror by exact
+subject and by `MTSETDRVBUFFER` plus `reset` returned no results. Direct
+lore access failed. I found no stable-specific objection or nomination
+and used neither as decision evidence. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed object is `trusted_key_driver`. Its
-  relevant callbacks are `trusted_key_probe()` and
-  `trusted_key_remove()`. The patch changes neither body.
-- **5.2 Record:** `init_trusted()` selects the backend and calls its
-  initializer. `trusted_tee_init()` registers `trusted_key_driver`. The
-  TEE bus dispatches probe and remove through that driver’s callback
-  table. [Backend selection](/home/sasha/linux-
-  cve/security/keys/trusted-keys/trusted_core.c:376) · [TEE bus
-  callbacks](/home/sasha/linux-cve/drivers/tee/tee_core.c:1445)
-- **5.3 Record:** Probe opens the TEE context and session, then
-  registers `key_type_trusted`. Remove unregisters the type before
-  closing the session and context. The key core removes the type from
-  its lookup list and runs garbage collection. [Probe and
-  remove](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:205) · [Unregistration](/home/sasha/linux-
-  cve/security/keys/key.c:1267)
-- **5.4 Record:** The verified path is `unbind_store()` → device detach
-  → `device_remove()` → TEE bus remove → `trusted_key_remove()`.
-  Existing trusted keys are marked dead. A subsequent `add_key()` for
-  `"trusted"` reaches a failed type lookup, which the creation path maps
-  to `-ENODEV` while the type is absent. [Sysfs
-  handler](/home/sasha/linux-cve/drivers/base/bus.c:235) · [Driver-core
-  removal](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Key
-  creation](/home/sasha/linux-cve/security/keys/key.c:835)
-- **5.5 Record:** The DCP and CAAM trusted-key backends unregister the
-  type in their backend exit paths. Other drivers also use
-  `suppress_bind_attrs` to opt out of manual binding. [DCP
-  exit](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_dcp.c:354) · [CAAM exit](/home/sasha/linux-
-  cve/security/keys/trusted-keys/trusted_caam.c:181) · [Another driver
-  using the flag](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2986)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `st_int_ioctl()`, `st_restore_changed_settings()`,
+`st_ioctl()`, and `st_probe()`. The hunk following `st_common_ioctl()`
+changes the restore helper. |
+| 5.2 Callers | `st_ioctl()` is the tape character device’s
+`unlocked_ioctl` and is reached by the compat handler. It is the sole
+caller of the restore helper. `st_int_ioctl()` is called by
+`st_ioctl()`, the helper, `check_tape()`, `st_set_options()`,
+`set_mode_densblk()`, `flush_buffer()`, `st_flush()`, `read_tape()`, and
+itself. `st_probe()` is the SCSI driver’s probe callback. |
+| 5.3 Callees | `st_int_ioctl()` constructs MODE SELECT, calls
+`st_do_scsi()`, checks the result, and updates the current mode on
+success. The helper calls `st_int_ioctl()`. The relevant `st_ioctl()`
+paths call `reset_state()`, `do_load_unload()`, `check_tape()`, and the
+restore operations under the tape mutex. Probe allocates and initializes
+the per-drive state. |
+| 5.4 Reachability | A process with tape-device access reaches
+`st_ioctl()` through `MTIOCTOP`. Setting `MTSETDRVBUFFER` requires
+`CAP_SYS_ADMIN`. After reset detection marks the position unknown, a
+permitted recovery ioctl reaches the affected branch. Opening the tape
+reaches `check_tape()` through `st_open()`. [Ioctl entry and permission
+check](/home/sasha/linux-cve/drivers/scsi/st.c:3685) |
+| 5.5 Similar patterns | Density and block size already have separate
+requested values and changed flags. Their setters also record an attempt
+before command completion. The local buffering setter only retains the
+current mode. [Mode-setting code](/home/sasha/linux-
+cve/drivers/scsi/st.c:2946) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local Makefile agrees. The initializer omits the
-  flag, and the remove callback unregisters the type. [Local
-  initializer](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:261)
-- **6.2 Record:** `git apply --check --verbose` succeeded at a 44-line
-  offset. I applied the unmodified commit diff to a temporary copy and
-  compiled both original and patched driver objects against this
-  checkout. GDB read the field as `false` before and `true` after. The
-  compiled `.text` was identical, and `.data` differed by exactly one
-  byte.
-- **6.3 Record:** The local file history, initializer, and driver-core
-  gate show no equivalent suppression. The checkout’s own `.config`
-  disables trusted keys and TEE. The object builds were targeted compile
-  checks, and I did not run a live OP-TEE test.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The checkout reads the drive’s current buffering mode
+and restores only density and block size in the affected branches. [MODE
+SENSE](/home/sasha/linux-cve/drivers/scsi/st.c:1190) · [Reset
+recovery](/home/sasha/linux-cve/drivers/scsi/st.c:3775) |
+| 6.2 Application | `git apply --check --verbose` accepted every hunk.
+Several `st.c` hunks moved by six lines. I applied the patch to
+temporary copies of the local sources and compiled `st.o` against the
+checkout’s x86-64 build headers. No backport edits were necessary. |
+| 6.3 Equivalent fix | Source inspection and path-limited history found
+the related density, block-size, and position fixes. The two buffering
+fields and buffering restore calls are absent at `HEAD`. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with platform-specific exposure. The
-  changed code implements the TEE backend of kernel trusted keys. Its
-  build is gated by `CONFIG_TRUSTED_KEYS_TEE`, and its context match
-  requires OP-TEE with registered-memory support.
-  [Kconfig](/home/sasha/linux-cve/security/keys/trusted-keys/Kconfig:41)
-  · [Context match](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:196)
-- **7.2 Record:** The latest 20 local trusted-keys directory commits
-  include active maintenance of several backends. The TEE file itself
-  has only six commits in the checked-out history, beginning with its
-  introduction.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to SCSI tape drives handled
+by `st`. The changed setting controls write completion on that hardware.
+|
+| 7.2 Activity | The latest 20 local SCSI commits include active tape
+recovery work. The tape-file history also contains partition, ioctl, and
+device-lifetime fixes. The buffering behavior itself predates those
+changes. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected systems have the TEE trusted-key backend
-  enabled, selected, and bound to a matching device. Consumers of
-  existing TEE-backed trusted keys can lose their live keys even though
-  the trusted module remains loaded.
-- **8.2 Record:** The trigger is an explicit administrative detach of
-  the bound client. Both sysfs attributes have mode `0200` and default
-  root ownership. No timing race is needed for the verified availability
-  failure. Its frequency in deployments is unknown. [Attribute
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Default
-  ownership](/home/sasha/linux-cve/lib/kobject.c:50)
-- **8.3 Record:** **HIGH for affected workloads with live keys.**
-  Unregistration destroys existing payloads, and re-registering the type
-  does not recreate them. The evidence establishes loss of in-memory
-  keys and temporary loss of key creation. It does not establish a
-  kernel crash, privilege escalation, or loss of a separately saved
-  sealed blob. [Garbage collection](/home/sasha/linux-
-  cve/security/keys/gc.c:366) · [Trusted payload
-  destructor](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_core.c:323)
-- **8.4 Record:** The benefit outweighs the low implementation risk. A
-  device-level administrative operation currently invalidates every live
-  key of the type. The cost is concrete and narrow: workflows using this
-  driver’s manual sysfs bind or unbind files lose those operations.
-  Parent-device removal still follows its own path. [OP-TEE device
-  teardown](/home/sasha/linux-cve/drivers/tee/optee/device.c:183)
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_CHR_DEV_ST` and a tape drive
+whose reset default differs from the requested mode. The local `.config`
+disables the driver, so I built the object explicitly. The checked-out
+source supports it as a module or built-in. |
+| 8.2 Trigger | A privileged caller selects a mode, the drive resets,
+and tape recovery follows. A process with device access can encounter
+the changed behavior after an administrator configured the drive. Field
+frequency is unknown. |
+| 8.3 Severity | **HIGH for affected workloads.** In mode 0, the drive
+acknowledges a SCSI WRITE after recording the data on the medium. In
+mode 1, it may acknowledge once the data reaches its internal buffer.
+R15 established the silent mode change. It did not report data loss from
+this bug. [Drive buffering modes](https://man7.org/linux/man-
+pages/man4/st.4.html) |
+| 8.4 Trade-off | **High benefit for affected users, low regression
+risk.** The patch restores an explicitly selected write-completion
+policy through existing commands. Residual risks are replay of a
+rejected request and ignored restore errors. Immediate retension and a
+load that returns before the drive is ready remain outside the restore
+path. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified
-  destruction of live keys, the TEE maintainer’s review, the existing
-  driver-core flag, the clean application, and the before-and-after
-  object check. Evidence against is the loss of an administrative
-  interface for a privileged trigger. Deployment frequency, independent
-  hardware testing, and any separate stable-list discussion remain
-  unverified.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9):
+**9.1 Record:** Evidence for backporting includes direct hardware
+readback, a documented change in write-completion semantics, driver-
+expert review, prerequisites present in v7.3.6, clean application, and a
+successful object build. Evidence against is limited to best-effort
+error handling, remembering attempted values, and the ordinary diff’s
+context-inclusive length. I did not independently run the hardware test.
+R15 does not independently establish buffering restoration for `MTSEEK`
+or `MTEOM`, although both use the inspected rewind branch.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The driver-core gate is
-  explicit. Both objects compiled, and the field change was verified
-  directly. Testing was at object level. |
-  | Fixes a real user-visible bug | PASS | Manual detachment unregisters
-  the global type and invalidates existing trusted keys. |
-  | Important issue | PASS | Loss of live key payloads affects every
-  consumer holding those keys on the affected system. |
-  | Small and contained | PASS | One initializer, +2/−1, one functional
-  assignment. |
-  | No new feature or API | PASS | Uses an existing driver-core flag to
-  suppress two existing controls. |
-  | Applies to this tree | PASS | The original diff applies without
-  edits and the patched object compiles. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category applies. The technical basis is
-  a driver and key-type lifetime bug.
-- **9.4 Record:** Backport the candidate to the checked-out tree. Its
-  standalone benefit is preventing manual TEE client detachment from
-  destroying live trusted keys.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Buffering is restored before the
+commands that reuse it. R15 confirmed the drive’s resulting mode. |
+| Fixes a real user-visible bug | PASS | The drive silently switched
+from selected mode 0 to mode 1. |
+| Important issue | PASS | The change affects when the drive may
+acknowledge a write. |
+| Small and contained | PASS | 30 insertions and 15 deletions in one
+driver. The standard three-line-context diff is 112 lines, above the
+documented 100-line limit. I verified that a 92-line, two-line-context
+diff applies cleanly and produces byte-identical patched sources. |
+| No new feature or API | PASS | The ioctl, its arguments, and the SCSI
+commands already exist. Both new fields are driver-private. |
+| Applies to this checkout | PASS | Clean application and successful
+compilation of the patched `st.o`. |
+
+**9.3 Record:** Ordinary driver correctness fix. No device-ID, quirk,
+device-tree, build, or documentation exception is needed.
+
+**9.4 Record:** Backport the candidate to v7.3.6. The demonstrated loss
+of the selected write-completion policy outweighs the limited recovery-
+path risks.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject in path-limited Git history. `git
-show` confirmed the body, author, and two trailers. |
-| 2 | Inspected the patch, numstat, driver flag declaration, and both
-driver-core attribute gates. Confirmed one functional initializer
-change. |
-| 3 | Used line-limited blame, scoped file and author logs, commit
-inspection, release-tag file checks, and `merge-base --is-ancestor`.
-Established introduction, maintainer roles, and the status of the two
-neighboring changes. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read archived
-submissions and replies, checked later revisions, and compared the v6
-and commit patch IDs. Both were
-`c2da93870719160faeb9228bc9b080ecf487ed6d`. General archive searches
-succeeded. Direct stable-list searches failed as recorded above. |
-| 5 | Semcode was unavailable. Used source searches and call-site reads
-in the driver core, TEE bus, trusted-key backends, key syscalls, and
-garbage collector to trace registration, removal, and user-visible
-effects. |
-| 6 | Verified `HEAD`, Makefile version, local configuration, file
-history, clean patch application, and both object builds. Checked the
-compiled field with GDB and compared the `.text` and `.data` sections.
-The tracked checkout was clean afterward. |
-| 7 | Read Kconfig, Kbuild, `MAINTAINERS`, the OP-TEE matching code, and
-subsystem-scoped history to establish exposure and activity. |
-| 8 | Checked sysfs mode and ownership, dead-key marking, the payload
-destructor, failed type lookup, and the independent parent-removal path.
-Severity and risk are judgments based on those effects. |
-| 9 | Compared the verified behavior and test scope with
-`Documentation/process/stable-kernel-rules.rst`. The decision relies on
-the local key-loss path. |
+| 1 | Checked `git describe HEAD`, the Makefile version, and `git show`
+for the exact subject, body, author, and trailers. Matched the supplied
+before/after blob IDs for both files. |
+| 2 | Read every candidate hunk and the surrounding setter, success
+path, default-setting paths, and restore branches. `git show --numstat`
+reported `+28/−15` and `+2/−0`. |
+| 3 | Ran line-limited `git blame` on both files, inspected the
+historical commits, and checked ancestry with `git merge-base --is-
+ancestor`. Examined path-limited file, author, and function histories
+and the local maintainer entries. These identify the original code
+boundary, local prerequisites, and series relationships. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the eight-message
+mbox. An initial revision lookup returned HTTP 503 and succeeded on
+retry. Direct lore and MARC web requests failed. The mbox, archived
+thread, and upstream merge message `bdb20c40e22f` supplied the revision
+notes, recipients, review, and R15 results. The stable mirror returned
+explicit empty search results. |
+| 5 | No semcode tool was available. Used `git grep` and source reads to
+trace file operations, probe registration, ioctl dispatch, capability
+checks, mode commands, and every restore-helper call. |
+| 6 | Compared candidate-parent blobs with `HEAD`, checked recent file
+history, ran `git apply --check`, and built the patched object from
+temporary sources. `file` and `nm` confirmed an x86-64 object containing
+all four affected functions. The tracked driver files remained
+unchanged. |
+| 7 | Read SCSI and tape entries in `MAINTAINERS`, the driver’s Kconfig
+and Makefile entries, and the latest 20 local SCSI commits. |
+| 8 | Cross-checked R15 against the driver documentation, the `st(4)`
+buffering-mode definitions, and the actual reset, readiness, privilege,
+and error branches. Production incidence, actual data loss, and hardware
+coverage beyond the reported R15 cases remain unverified. |
+| 9 | Compared the patch against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). `checkpatch.pl` reported zero errors and warnings over 112
+lines. Independently applied the 92-line rendering and compared both
+resulting source files byte for byte. |
 
 **YES**
 
- security/keys/trusted-keys/trusted_tee.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/scsi/st.c | 43 ++++++++++++++++++++++++++++---------------
+ drivers/scsi/st.h |  2 ++
+ 2 files changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index ad9c7baddcef4..87ea549f7f0b9 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -307,7 +307,8 @@ static struct tee_client_driver trusted_key_driver = {
- 	.remove		= trusted_key_remove,
- 	.id_table	= trusted_key_id_table,
- 	.driver		= {
--		.name		= DRIVER_NAME,
-+		.name			= DRIVER_NAME,
-+		.suppress_bind_attrs	= true,
- 	},
- };
+diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+index f7d9c67aaf87a..6868abf99edd1 100644
+--- a/drivers/scsi/st.c
++++ b/drivers/scsi/st.c
+@@ -2963,9 +2963,11 @@ static int st_int_ioctl(struct scsi_tape *STp, unsigned int cmd_in, unsigned lon
+ 		direction = DMA_TO_DEVICE;
  
+ 		memset((STp->buffer)->b_data, 0, 12);
+-		if (cmd_in == MTSETDRVBUFFER)
++		if (cmd_in == MTSETDRVBUFFER) {
+ 			(STp->buffer)->b_data[2] = (arg & 7) << 4;
+-		else
++			STp->drv_buffer_changed = 1;	/* At least we tried ;-) */
++			STp->changed_drv_buffer = arg & 7;
++		} else
+ 			(STp->buffer)->b_data[2] =
+ 			    STp->drv_buffer << 4;
+ 		(STp->buffer)->b_data[3] = 8;	/* block descriptor length */
+@@ -3617,16 +3619,19 @@ static long st_common_ioctl(struct scsi_tape *STp, struct st_modedef *STm,
+ }
+ 
+ /*
+- * Re-apply a density and block size that were changed by the user before a
+- * device reset (a negative value means "not changed").  A unit attention
+- * still pending after the operation (e.g. new medium after a load) fails the
+- * first MODE SELECT, so retry each once.  As in the other post-reset restore
+- * path, errors are ignored and one setting failing does not prevent
+- * restoring the other.
++ * Re-apply a drive buffering mode, density and block size that were changed
++ * by the user before a device reset (a negative value means "not changed").
++ * The buffering mode goes first: the other MODE SELECTs send the current
++ * STp->drv_buffer.  A unit attention still pending after the operation
++ * (e.g. new medium after a load) fails the first MODE SELECT, so retry each
++ * once.  As in the other post-reset restore path, errors are ignored and one
++ * setting failing does not prevent restoring the others.
+  */
+-static void st_restore_changed_settings(struct scsi_tape *STp, int density,
+-					int blksize)
++static void st_restore_changed_settings(struct scsi_tape *STp, int drv_buffer,
++					int density, int blksize)
+ {
++	if (drv_buffer >= 0 && st_int_ioctl(STp, MTSETDRVBUFFER, drv_buffer))
++		st_int_ioctl(STp, MTSETDRVBUFFER, drv_buffer);
+ 	if (density >= 0 && st_int_ioctl(STp, MTSETDENSITY, density))
+ 		st_int_ioctl(STp, MTSETDENSITY, density);
+ 	if (blksize >= 0 && st_int_ioctl(STp, MTSETBLK, blksize))
+@@ -3641,7 +3646,7 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
+ 	int retval = 0;
+ 	unsigned int blk;
+ 	bool cmd_mtiocget;
+-	int restore_density = -1, restore_blksize = -1;
++	int restore_drv_buffer = -1, restore_density = -1, restore_blksize = -1;
+ 	struct scsi_tape *STp = file->private_data;
+ 	struct st_modedef *STm;
+ 	struct st_partstat *STps;
+@@ -3784,6 +3789,9 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
+ 					STp->partition = 0;
+ 					switch_partition(STp);
+ 				}
++				if (STp->drv_buffer_changed)
++					st_int_ioctl(STp, MTSETDRVBUFFER,
++						     STp->changed_drv_buffer);
+ 				if (STp->density_changed)
+ 					st_int_ioctl(STp, MTSETDENSITY, STp->changed_density);
+ 				if (STp->blksize_changed)
+@@ -3795,6 +3803,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
+ 				 * new session, which clears the "changed" flags:
+ 				 * save the values and restore them afterwards.
+ 				 */
++				if (STp->drv_buffer_changed)
++					restore_drv_buffer = STp->changed_drv_buffer;
+ 				if (STp->density_changed)
+ 					restore_density = STp->changed_density;
+ 				if (STp->blksize_changed)
+@@ -3884,7 +3894,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
+ 			 * does not wait and the drive may still be loading.
+ 			 */
+ 			if (!retval && STp->ready == ST_READY)
+-				st_restore_changed_settings(STp, restore_density,
++				st_restore_changed_settings(STp, restore_drv_buffer,
++							    restore_density,
+ 							    restore_blksize);
+ 			goto out;
+ 		}
+@@ -3905,7 +3916,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
+ 		else
+ 			retval = st_int_ioctl(STp, mtc.mt_op, mtc.mt_count);
+ 		if (!retval && mtc.mt_op == MTRETEN && !STp->immediate &&
+-		    (restore_density >= 0 || restore_blksize >= 0)) {
++		    (restore_drv_buffer >= 0 || restore_density >= 0 ||
++		     restore_blksize >= 0)) {
+ 			/*
+ 			 * Retension reloads the medium and the drive may
+ 			 * report a new medium.  Let check_tape() start the new
+@@ -3915,7 +3927,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
+ 			 */
+ 			if (check_tape(STp, file) >= 0 &&
+ 			    STp->ready == ST_READY)
+-				st_restore_changed_settings(STp, restore_density,
++				st_restore_changed_settings(STp, restore_drv_buffer,
++							    restore_density,
+ 							    restore_blksize);
+ 		}
+ 		goto out;
+@@ -4523,7 +4536,7 @@ static int st_probe(struct scsi_device *SDp)
+ 	tpnt->modes[0].defined = 1;
+ 
+ 	tpnt->density_changed = tpnt->compression_changed =
+-	    tpnt->blksize_changed = 0;
++	    tpnt->blksize_changed = tpnt->drv_buffer_changed = 0;
+ 	mutex_init(&tpnt->lock);
+ 
+ 	idr_preload(GFP_KERNEL);
+diff --git a/drivers/scsi/st.h b/drivers/scsi/st.h
+index 0d7c4b8c2c8a8..c580024880c31 100644
+--- a/drivers/scsi/st.h
++++ b/drivers/scsi/st.h
+@@ -162,10 +162,12 @@ struct scsi_tape {
+ 	unsigned char in_use;
+ 	unsigned char blksize_changed;
+ 	unsigned char density_changed;
++	unsigned char drv_buffer_changed;
+ 	unsigned char compression_changed;
+ 	unsigned char drv_buffer;
+ 	unsigned char density;
+ 	unsigned char changed_density;
++	unsigned char changed_drv_buffer;
+ 	unsigned char door_locked;
+ 	unsigned char autorew_dev;   /* auto-rewind device */
+ 	unsigned char rew_at_close;  /* rewind necessary at close */
 -- 
 2.53.0
 
