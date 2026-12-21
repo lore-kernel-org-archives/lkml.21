@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888998;
-	b=f6ZFRFkBalVLsBIODC5UmX63AfhYquVb3XNcF7/Sj/SfKEMTFdCsz0qQkWN1fzWd5ngt
-	 USm8kOIY71GqRnEbi+wRW9X2jpshOpMX0iorocUcNcTH85FEMy38Qgxu6c357e4S5Ko/r
-	 8FIq0sfBaexww32Zh0I8N8e7U5SsVzWPnqkCH2u69pRiXMrX1TJD4Od/USG/ueaXAYRha
-	 0DmB8DQtMDQo4+ejDg0ZJmO47x4wa8vKCkD2PRmChGb6489RE0tW5cEZEMGqZGp4OMWFw
-	 vxvNDtnC+pgNKEJZ/Ng1ZaRdS//3rTk5NeZ5cmTpEJjNyXfqg9uv6mVonMSrrr3Na0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888998;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pEC1Vr2sqy4BXdusBYW0q47RtYK+65nxzM4Hifro560=;
-	b=SD80+tsnFv8ogxht6Go9JmeKS6F85qim2yjyWHjS2u4EjGgUceP5XFbflJOUj4g0Gthk
-	 sjmZ799GB34JrqSAZMDywEKaHmdyoKDyzPE6jHxLsMYxxYp8/MRIvyNf0gFsQTb61hW5e
-	 3JghJUjAkr6JrgQvhCHGN66FkknvE/d7nqIKSTL8tNlEFhy3hGTMTMYI0oP7LJt5mE9rh
-	 7qbT76fLeS2OuQaVbUty1tRHN40L+WwyxP3Aa3NY/Mnjla7HMv06K0t/8/ag6H04vEbWQ
-	 yG56wlQQBV9KLuxMMuj+DRlHn6EkzzEpJo5gRmEIi+1Sjm5szCgVDRjrRZpkc6hj6JQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Kw1Au/ti";
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BCD0606A333;
-	Mon, 21 Dec 2026 21:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BCD0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797889036;
+	b=YjLBW9ndfgzxRDyrWlTflnRAZYbCZzvpojV9tw+GN9OxMC6vv1RpqX4tYUz1rH/mnxG8
+	 4Ks8SyNwXqmIPuEQ2A1F0Oekbb/ZNBQoxEqpu0a75ME4/GE9SUnHcMbQ2dG/ctd6J48Yx
+	 FtfZzS0pdj2mqlHqHvJWwSAysDfFuxFVJHZZONTPP8kJYp50LTzKpLCwYUs64T/SOkSI0
+	 gRbZABY/UOi0QfV1dcEr5AXOl5aEWJvSgIg2iRmuaLUkyhafLTehhevpzuLILrWMh3L8d
+	 Jh+8yY0OyWYa0qkLZL+abmKUqMw+WFr01G04d/P6nuqMqHMb8SIFmgtxSEo6REKA2aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797889036;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/rI6fH8/p7+Mub8d5QjEaIEcKLiBMzz6Lo8U+7agAGY=;
+	b=xcQmlxODgV5Qow/EQ2aezzTX1s5mEufcqtfGK+DQ3l7BHgcSp98cU+WnLcKeuvNLiZdU
+	 lsMjlPBY3kcXVnZLWS21SidVB7mlD6GAJBqCIcpSqYCO563+Za2VmkYm0n/pB3yuAGHI/
+	 BXFKyVxm6/rhXMkQNihSEth73qDuCQvkus0NVCg/yw1UWuCOjb+EmgFLkRk/yyNkmyaFn
+	 idREcg8F/FgT2jWHgpJkOBqY+yCsiQcFtDp0z6UqRaAkWCi6YVdZvJBlEHfBupPSffErZ
+	 unpG+XsjJw4volDCMinmVRXfjgc099bkcYcjAcSMt8mbiT+zDBCEC7eA5+SEll02PKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEUL3vvk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BA1606A31A;
+	Mon, 21 Dec 2026 21:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Kw1Au/ti
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=pEC1Vr2sqy4BXdusBYW0q47RtYK+65nxzM4Hifro560=;
-	b=Kw1Au/tiYyN0awywYWB0XdZjZg1kLUzUx3xKg6t7spyh1Kjp+EkE8CydCo4J0B
-	HxDa5s5SZPZZhLGiT2JM7QFjx3uno1+9M2sxFBFhUN8z4xfeJ4fkecopcOWatfm6
-	mNAe/Zj2/FK0PofOjOGKCJw3JZ5qZUSj8VNJvE/n/0x3A=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgA35h3hmylriVS_AA--.36796S2;
-	Tue, 22 Dec 2026 05:36:33 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wA3IVvfmylrGhQzAQ--.47555S2;
-	Tue, 22 Dec 2026 05:36:33 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Oliver Neukum <oneukum@suse.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] USB: cdc-acm: release write_lock before unlinking URBs in
- flush_buffer
-Date: Tue, 22 Dec 2026 05:36:31 +0800
-Message-ID: <179788899167.243262.4803851753874749477@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEUL3vvk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797889035;
+	b=PO3e27yNqPnfM87t9SqxuQeRjhOThr4ebPNcpw/Jq2x3RJcJ75KK3El7Ljz4V48/EEF9
+	 LVw2aKgmoEe3hyMfVjOhEI7Deem1tdAdQzvmELltE0v/jciksiF39jFgDiRGb1OnruHd0
+	 Y1Aqt/A3eYj1jLdNHr5mx3NJNPYlpIlP+iZCBgUWRGwqXAwjlMM0d7Y07XwoSAYsG8uwo
+	 QnVuLdNIb194MaE47Z5eKkpCQyumAWnHO9kIJrn5yIUZ+sovsyCTfvXg/cqjZOsmfWBng
+	 2S8Jw+gYOjBezbWRu55G+oDC0ORnUVy88BhTf+JtxD+y6clYm8Dq/PGuJW4DI08BQIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797889035;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/rI6fH8/p7+Mub8d5QjEaIEcKLiBMzz6Lo8U+7agAGY=;
+	b=xz6fq/MGLA9yrfBBKWE8WU84EQQ8P31kKx/hpNBTjxCN8AfTiqaRyXYckYQL1Th6f3L2
+	 ASpsSU/sPQtsczxqZqXSYchASOAbboMk5tSwLnHDmZiASuj0xjHNGHE1IJLB0ALeCi1Yl
+	 iw+oRDCJ922PnXhskNganwvO6cw4vzERFWv2ZTTfPwDEemidtwZtiQiuewZEXj33PUyGT
+	 fHg8cb9jxBxBrbnfCsGmdTh+hdNT0j2aDgqEkRH9yAjFP8Kz0D2ERM/LnglxXo2nyugT0
+	 Nx2L3yUIYH60v99q3rE9bk2XNI4rhgvzuJ3Z04r9cL/97OQsrpOJWU8GFLHdDws+2zw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 26AF51F000DA;
+	Mon, 21 Dec 2026 21:37:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797889035;
+	bh=/rI6fH8/p7+Mub8d5QjEaIEcKLiBMzz6Lo8U+7agAGY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lEUL3vvkU7hK5llD30TUX7UMD6njrxaZoRRLYDR2DdGE46NCfE13l3yRckkzH6tgU
+	 8Vrd2VnbSx0WAr2nvpqHF3eC4qsZeoChPg3EyzGVrqOss5DDTJFG8tdFYomjqHEdiC
+	 ELE+FIbtWu/M8ghJXsmXtLsq75Xx5S78jggH4u5yJhPVfjKoWqIg27b/tckM+Rma5f
+	 g3r8u22uPtB4l/C9+M2obNDGr8YA2Txot7xw+4Z6VFDGi2u4aaJMO4YhYskutimOJE
+	 8tjpUKjE1znRrrmPni8qYc4xFMpHyAZV51c/9cGdN0mt89t7wQHADIr3gFy1fusAP+
+	 RYhEGS6yWDZiA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A734056493;
+	Mon, 21 Dec 2026 21:37:14 +0000 (UTC)
+From: Ahmet Zeren via B4 Relay <devnull+niko3x.proton.me@kernel.org>
+Date: Tue, 22 Dec 2026 00:37:10 +0300
+Subject: [PATCH rtw-next v4 1/2] wifi: rtw88: use the rate, bandwidth and
+ GI of injected frames
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,86 +83,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgA35h3hmylriVS_AA--.36796S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFy8ury3WF4Uuw4xXF1UKFg_yoW8uF1DpF
-	WIg34Ykr4qqrZ2gFnrGr1qyFWS9as7KasrCry3Wa45ZF1UXw15Wa4Iya4Svr1jqws7X3ZI
-	qry8t34rWF4UC3DanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij
-	64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
-	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_
-	Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IUejZX7UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUGnQAAs9
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-b4-rtw88-inject-v4-1-c9bf511b7e30@proton.me>
+References: <20261222-b4-rtw88-inject-v4-0-c9bf511b7e30@proton.me>
+In-Reply-To: <20261222-b4-rtw88-inject-v4-0-c9bf511b7e30@proton.me>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, Luka Gejak <luka.gejak@linux.dev>, 
+ Bitterblue Smith <rtl8821cerfe2@gmail.com>, Martin <martin@rfdeck.de>, 
+ linux-kernel@vger.kernel.org, Ahmet Zeren <niko3x@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797889033; l=4806;
+ i=niko3x@proton.me; s=20261119; h=from:subject:message-id;
+ bh=c/U9BVb3OMF65LzWTx7nN+AkWPnERDPbDUeUZrLB/iE=;
+ b=SmWkiuD1W1cQ69dQCk3lWjg5FtODfAEthcMW52Ma4ODlAenM6p/stAai4R/7cMb4Vp0SmeU0h
+ 1EIH/Y9r774A4WzAwUG/NwyX6BYVh/SAFeiwv0gjqbu2ELTia2m0Xap
+X-Developer-Key: i=niko3x@proton.me; a=ed25519;
+ pk=J4zNm2pudzQ/wF+pQ8xO+wW6jpcNa9EJ2C1g4DUAjhM=
+X-Endpoint-Received: by B4 Relay for niko3x@proton.me/20261119 with
+ auth_id=1575
+X-Original-From: Ahmet Zeren <niko3x@proton.me>
+Reply-To: niko3x@proton.me
+Content-Transfer-Encoding: 7bit
 
-acm_tty_flush_buffer() calls usb_unlink_urb(acm->wb[i].urb) while
-holding acm->write_lock.  When a host controller driver completes an
-unlinked URB synchronously, usb_unlink_urb() invokes the completion
-callback acm_write_bulk(), which calls
-spin_lock_irqsave(&acm->write_lock, flags) and self-deadlocks.
+From: Ahmet Zeren <niko3x@proton.me>
 
-Collect the active write URBs with usb_get_urb() while holding
-acm->write_lock, release the spinlock, and then unlink and put each URB.
-Taking a reference on each URB keeps it valid across the unlocked
-usb_unlink_urb() call.
+Injected frames ignore the rate, bandwidth and guard interval requested
+in their radiotap header. Data frames have no station, so USE_RATE is not
+set and the firmware rate adaptation picks the rate. Management frames
+are sent at the lowest basic rate.
 
-Fixes: 09867af36969 ("USB: cdc-acm: support flushing write buffers (TCOFLUSH)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Use the injected rate, bandwidth and guard interval and disable rate
+fallback, like rtw89 does since commit e96abe4fd7cd ("wifi: rtw89:
+consider data rate/bandwidth/GI for injected packets"). Injected frames
+without a radiotap rate are unchanged.
+
+Injected VHT frames also get the VHT rate ID that a station would get.
+With the default legacy rate ID, injected VHT MCS8 frames never went
+out on an RTL8812AU, while station frames fixed to VHT MCS8 did. Make
+get_rate_id() non-static and rename it to rtw_get_rate_id() for this.
+
+Tested-by: Martin <martin@rfdeck.de>
+Signed-off-by: Ahmet Zeren <niko3x@proton.me>
 ---
-Hi maintainers,
+ drivers/net/wireless/realtek/rtw88/main.c |  4 ++--
+ drivers/net/wireless/realtek/rtw88/main.h |  1 +
+ drivers/net/wireless/realtek/rtw88/tx.c   | 38 +++++++++++++++++++++++++++++++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/usb/class/cdc-acm.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index 4a0c7806fc0b..39cd152e11cc 100644
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -900,14 +900,20 @@ static unsigned int acm_tty_write_room(struct tty_struct *tty)
- static void acm_tty_flush_buffer(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
-+	struct urb *urbs[ACM_NW];
- 	unsigned long flags;
--	int i;
-+	int i, n = 0;
- 
- 	spin_lock_irqsave(&acm->write_lock, flags);
- 	for (i = 0; i < ACM_NW; i++)
- 		if (acm->wb[i].use)
--			usb_unlink_urb(acm->wb[i].urb);
-+			urbs[n++] = usb_get_urb(acm->wb[i].urb);
- 	spin_unlock_irqrestore(&acm->write_lock, flags);
-+
-+	for (i = 0; i < n; i++) {
-+		usb_unlink_urb(urbs[i]);
-+		usb_put_urb(urbs[i]);
-+	}
+diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
+index e0aee595e47..fd814bcc7d1 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.c
++++ b/drivers/net/wireless/realtek/rtw88/main.c
+@@ -1040,7 +1040,7 @@ static u64 get_vht_ra_mask(struct ieee80211_sta *sta)
+ 	return ra_mask;
  }
  
- static unsigned int acm_tty_chars_in_buffer(struct tty_struct *tty)
+-static u8 get_rate_id(u8 wireless_set, enum rtw_bandwidth bw_mode, u8 tx_num)
++u8 rtw_get_rate_id(u8 wireless_set, enum rtw_bandwidth bw_mode, u8 tx_num)
+ {
+ 	u8 rate_id = 0;
+ 
+@@ -1319,7 +1319,7 @@ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si,
+ 	    sta->deflink.ht_cap.ht_supported)
+ 		tx_num = efuse->hw_cap.nss;
+ 
+-	rate_id = get_rate_id(wireless_set, bw_mode, tx_num);
++	rate_id = rtw_get_rate_id(wireless_set, bw_mode, tx_num);
+ 
+ 	ra_mask &= rtw_rate_mask_rssi(si, wireless_set);
+ 	ra_mask = rtw_rate_mask_recover(ra_mask, ra_mask_bak);
+diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
+index f10733ddfd7..42d1bb4e36e 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.h
++++ b/drivers/net/wireless/realtek/rtw88/main.h
+@@ -2271,6 +2271,7 @@ void rtw_chip_prepare_tx(struct rtw_dev *rtwdev);
+ void rtw_vif_port_config(struct rtw_dev *rtwdev, struct rtw_vif *rtwvif,
+ 			 u32 config);
+ void rtw_tx_report_purge_timer(struct timer_list *t);
++u8 rtw_get_rate_id(u8 wireless_set, enum rtw_bandwidth bw_mode, u8 tx_num);
+ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si,
+ 			 bool reset_ra_mask);
+ void rtw_core_scan_start(struct rtw_dev *rtwdev, struct rtw_vif *rtwvif,
+diff --git a/drivers/net/wireless/realtek/rtw88/tx.c b/drivers/net/wireless/realtek/rtw88/tx.c
+index b2d800535d0..1afd32273f2 100644
+--- a/drivers/net/wireless/realtek/rtw88/tx.c
++++ b/drivers/net/wireless/realtek/rtw88/tx.c
+@@ -422,6 +422,41 @@ out:
+ 	}
+ }
+ 
++static void rtw_tx_injected_pkt_info_update(struct rtw_dev *rtwdev,
++					    struct rtw_tx_pkt_info *pkt_info,
++					    struct ieee80211_tx_info *info)
++{
++	struct ieee80211_tx_rate *rate = &info->control.rates[0];
++	u8 nss, mcs;
++
++	if (!(info->control.flags & IEEE80211_TX_CTRL_RATE_INJECT))
++		return;
++
++	if (rate->flags & IEEE80211_TX_RC_80_MHZ_WIDTH)
++		pkt_info->bw = RTW_CHANNEL_WIDTH_80;
++	else if (rate->flags & IEEE80211_TX_RC_40_MHZ_WIDTH)
++		pkt_info->bw = RTW_CHANNEL_WIDTH_40;
++	else
++		pkt_info->bw = RTW_CHANNEL_WIDTH_20;
++
++	if (rate->flags & IEEE80211_TX_RC_VHT_MCS) {
++		nss = ieee80211_rate_get_vht_nss(rate);
++		mcs = ieee80211_rate_get_vht_mcs(rate);
++		pkt_info->rate = DESC_RATEVHT1SS_MCS0 + (nss - 1) * 10 + mcs;
++		pkt_info->rate_id = rtw_get_rate_id(WIRELESS_OFDM | WIRELESS_VHT,
++						    pkt_info->bw,
++						    rtwdev->efuse.hw_cap.nss);
++	} else if (rate->flags & IEEE80211_TX_RC_MCS) {
++		pkt_info->rate = DESC_RATEMCS0 + rate->idx;
++	} else {
++		pkt_info->rate = ieee80211_get_tx_rate(rtwdev->hw, info)->hw_value;
++	}
++
++	pkt_info->short_gi = rate->flags & IEEE80211_TX_RC_SHORT_GI;
++	pkt_info->use_rate = true;
++	pkt_info->dis_rate_fallback = true;
++}
++
+ void rtw_tx_pkt_info_update(struct rtw_dev *rtwdev,
+ 			    struct rtw_tx_pkt_info *pkt_info,
+ 			    struct ieee80211_sta *sta,
+@@ -449,6 +484,9 @@ void rtw_tx_pkt_info_update(struct rtw_dev *rtwdev,
+ 	else if (ieee80211_is_data(fc))
+ 		rtw_tx_data_pkt_info_update(rtwdev, pkt_info, sta, skb);
+ 
++	if (unlikely(info->flags & IEEE80211_TX_CTL_INJECTED))
++		rtw_tx_injected_pkt_info_update(rtwdev, pkt_info, info);
++
+ 	bmc = is_broadcast_ether_addr(hdr->addr1) ||
+ 	      is_multicast_ether_addr(hdr->addr1);
+ 
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
+2.56.1
+
 
