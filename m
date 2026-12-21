@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829775;
-	b=QL3PTwPEV3th3JTncX6hisISQW+ThCFrv6PGFyXM0Z1oyeYDOex8nSQRAldIe5Qo0V8L
-	 2hwVhpfY21Jn1dq5P3fsjucvi8USo1sHkSqbNSpQuQ5EAP9WnzmvKZlkfR70Ldl+RwUzs
-	 Ot90AHn52Fv7c/ZPS2iFnzH7a07UYnvF0qpq6Y79Al6uyirjOIenjueZHtZXJOqdsNiST
-	 RB1kcnNn6lFZPYlVZjf8mamIxS94SWQlFhaJYkG/86IMHznQIZ9Q4WQukVSYirM4A8dqh
-	 nBVK8yH3UdfcCOybUsrt9BHfs+ZOsxZiIwdwbJ2DGPNUj6By32Jp5ycjCTxb0hMiQfA==
+	t=1797829786;
+	b=QFO+nCCgO1bkIU38W2yAKZfMxVQozhwTbdxEE+4lN3k01y20uTB8TfxfI8U9Bgue69X8
+	 t+CHa890E3X09qTgO75+UpdUZ+/1WWxfCLVBpijfdQ8eEQxqwyyIU3wmv4Ob3ooUomUy/
+	 5DtTqb2RiKFkGxV2hzgdLiYChxDeFVBWnAhaQKmcAk3GwtAn6+ppDZ8ZBuX83O82n0J4D
+	 tPmxvxtDOTHh7qJ9z9XA3+N+7LwDgsPP6/WlnExrPZ8x+M7l3EXhN/Z85G8KZ6Rl2Iv/M
+	 qNwxrnST1uJCTxciEkJxPesAjcNMBMeG4W6eGmpJPnW8T1ec8vf1s1+q+G00rZRN1XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=LAPdWJLIGDHGgY6NqBDIhn0boPFn+1acrfGAE2oI6zAHtKBumgdseZJWec3ZHxFcY66s
-	 lOXFHHo87Qio7xo9zkdqazWPQuCDokoLhaoz09GDRbdAeRBzr+6hNjVsGWGsQ0lWsASYt
-	 1dczKCpn4mI3CobeA+HRlmpYohQ0goKZ0YOoRo17YWZI3v/bbtSisUSfyLYfankZvvNUQ
-	 RgASFbm3frlhzDggZK8PWO05y7BldmM0khctehQh739AYz7jg+lQjvCmok+p1yww4nrCp
-	 NTRJqHeNUaKt4/Hsq59rER3dpbiiasK98+ILcZBV2UxTkLVXzDAP39QimtRnvJvMvDQ==
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=2F21+jiYpq1CnyHfDmmSstoXMWQSrfsvjiOAOb+9ljLkV6gHwSYANgy5pFiDzYpKjgVx
+	 ybhNDs1Lh8CPQ3GVCmbTp+0FqW0pYoqsfmzdojZrG+I5/1TojF+vU50Ue1MXC2pZOMdb/
+	 vSgOw8PJPYB9DdMg7iD8tSg6auvKlHeJl6kIOFvecc1/OQZYHXuTz2gcrxCMi9eaI+Xqe
+	 ya/iwCngqNcYB63edsV5s4kKqpt2B9g5PRJRYeOt+4nYPkov84BTig5Pa2oi4Q89xxUoh
+	 pQ7py8F4OCgG352lbi3c1NW0wc6frR6H0niA8PToP7jkkj5e32Cl30WxI0U1d6D8qDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igjwZD73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aYaBNi/8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4FC606A333;
-	Mon, 21 Dec 2026 05:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968C3606A332;
+	Mon, 21 Dec 2026 05:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igjwZD73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7561F000DC;
-	Mon, 21 Dec 2026 05:09:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYaBNi/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1091F000D9;
+	Mon, 21 Dec 2026 05:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797829775;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	s=k20260515; t=1797829786;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=igjwZD73U0y2l3hZYT8LYsgOKJ5SglFp5WeFTaEaityRM8+tUHy1r0wba0/sf4O6t
-	 0HtKHuQKtKHjWPPDCbJezjcjdTY3q9OSq2NZHzbal1/RgzWMT9Zxmy1erSanv8eHPN
-	 2UePY6t+tSrfQzFU2inWQHvIn65cUr529TldR9nF0I6MOjUeKx/iB8w/o0WgWxtNAn
-	 zlFRz3zEyF5CseDhupg9ucNpnXhN2SjwOmigm4EkdxoYr/rr8qXGQwatKI1UfFk6VL
-	 M4FmjsWxowDEqdgq1z8sHm2o2DBduuwCUdDJvQmCljG+E1BEJYI8nGMMBNsViAwv8h
-	 A82TQKFnQXiOw==
+	b=aYaBNi/8gbKNDd172B+J7HsQB1XPV0z/8sLVjNNyNCUQSBWpSB68u1W+ilNqbRIK4
+	 s1089rGVu48TDVMNGhm/Z4cDkA3n0aVNRuwEdShNCdn6jwBP8Yc5XnmwVrGiKQiCeP
+	 IE1lVtLjw2auObTFEC+gdCtegdR5L+ZSwUqGD/Scsy5ur/FyngBiA3NH4BT3qR5Fb+
+	 KPXxlyhVjQjZBjsOOmwXZsYk/OgAKA3yy5RI2IQO+la00MXAaT/bH7ID+2196v8aWN
+	 sh8v33iOIRR2lMcGeArZYM9QqNMbZ3o5WJPPF9tDccqN9vYS2RV8QLn6q/ypmO9g9g
+	 WKHHcViTYxeRQ==
 From: netdev-bot+sinfo@kernel.org
 To: wangyang <wangyang25@otcaix.iscas.ac.cn>
-Cc: Guo-Fu Tseng <cooldavid@cooldavid.org>, netdev@vger.kernel.org,
+Cc: Kevin Brace <kevinbrace@bracecomputerlab.com>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net: jme: replace smp_wmb() with smp_mb__after_atomic()
- in jme_stop_queue_if_full()
-Date: Mon, 21 Dec 2026 05:09:34 +0000
-Message-ID: <179782977426.382735.4165922279840436722@kernel.org>
-In-Reply-To: <179782946957.3834726.2329080068939711782@otcaix.iscas.ac.cn>
-References: <179782946957.3834726.2329080068939711782@otcaix.iscas.ac.cn>
+Subject: Re: [PATCH] net: via-rhine: replace smp_rmb() with
+ smp_mb__after_atomic() in rhine_start_tx()
+Date: Mon, 21 Dec 2026 05:09:45 +0000
+Message-ID: <179782978547.382735.1464892001350493218@kernel.org>
+In-Reply-To: <179782946958.3834726.11712716810685720988@otcaix.iscas.ac.cn>
+References: <179782946958.3834726.11712716810685720988@otcaix.iscas.ac.cn>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -71,10 +71,6 @@ commit messages seem to be missing some information:
  - How the issue was discovered, e.g. hit in production, hit during
    development, syzbot report, manual code inspection, LLM or static
    analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
 
  - What hardware the change was tested on. For driver fixes please
    mention the device (and if relevant firmware version) used for
