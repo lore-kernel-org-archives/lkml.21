@@ -1,92 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797832395;
-	b=EU5OPHH8rLtAbiqQIij5F0w5ISa5ECtcEyDX9m6WSqkfxkZ3eX9asD30A5RM2mUqt3Z0
-	 gY2x4NaWC2eUSmFSitiLqmDgSSRe+8wmVncdRfz2Eb6j8q+2G60V9Ar/Jv8cpf+aQxztY
-	 x1Zh1WsNfSbuJ4fbRQNk6iXc1VZXJ88lfZvb2O8UTO3Z5jboFrxsFIJaX5QKVUW0eCtAW
-	 Oj4qz2az962EbNY8MPdbRWH478QFJ2cbp6/2iVzTjqjcLRsZdup8YDZugNKcGqO0oL/ND
-	 BjQOWoqadYSuMXNsW8vaPlzPtIfw/dxuZ2cLgW2jtT1T7drL5ojPiNGVByCQ+cn6XjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832395;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TYTlKTiA9nEPsktKBcdjCR4xKLYKTVpqASkX8eBzBpM=;
-	b=Jm2qoy3HMSHMBKZwqbdCIhTBXniBpz+iKg+dEqB9CxJ1tP5pwV9jvegNKQDVfEiFXWRa
-	 EX1Xc2dJ/UG47zkQHhayZwTLk/P83oWCLYrqxD7Vapf09NuHRluHIOxZuKV9qABnM4dlY
-	 sL9LvuNNG+/GK/xyQtVkGTeDUjTUsCo/7RA3UtFfgqktf5W+iZ/oBXgr5bWyEQakwdRfZ
-	 Jgu++tvtlsNXvwW1ZcTL52YeLQXaPlaAo0i79y0ShIJgQWv+SOWYDuEUmlGULiELcanBR
-	 kkSad/SFpcE5fuoSuNMoJw9hMaL1QBB1SRIO4bixxvAsVsBD12OCE0XNzJ+HQGwMYyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vhcQyQfK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.12
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011012.outbound.protection.outlook.com [40.107.130.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797832503;
+	b=zfwfaKuMDKe2ES2g3aN/lEGaQPnmWAs9JMfkmbpo7PQCIRqv4KjYgd07kzpt0FRlhA8X
+	 3hgnkdTi5P+hJCwechAifwF80FKfK8T22Z/oll6H/ixNWczLFj/RQrSRuTF0rWQES+/yE
+	 YCVjeg4X6FJ+c+KZHNa7GNkFDKxczuiP6Ar7/9QHJdFG5kDiWzpKmOaMPt8+dnVuhJLza
+	 gI4wQ0FMmw+dCd6P3SGEXlqJgrQDtam0NPHGzfqOe88RpCcr9Citdck1gJv2SvPCytycq
+	 tw+wFVA2DL5nOcTEOS8NExihirgQStglLK2Qq5AEQ+BEugu59xJMkOMVZ/FbAPRIIDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832503;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=jmI/+QXIbympAoquGujpBDdUQFekZ71WTaai1q/B+Sc=;
+	b=OVI23u9vCbjlInInj9nPxkT6LzeAQO9/lgsP047oxBbOj8jCO/1o/791iCNbCWKeYbC/
+	 DmhslgMfY/NLg71/CeUJV+G/In3h0gUHujl3IToNFttockx8rwXr9sr1JRAFnQ8moLvrk
+	 AdgSInw/BYph4kZ7CfekW0EY5kye/wg4xmNAg0T3PdSMzsgKmym3Z1stR3ztc2AaOCTP2
+	 NENvzNKYrNljP29euYcH2UL94OXpHBEdy3IiAPGpfFwvcyTI90gdpOFsdu8EX3jy6Fntk
+	 qjmM8yGuGNMiZf7W/1dCEJe1DNxwLfGANqEbFLdw0Dt5a+ZR8pbv/cyC5+Wb4vDTJjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="E1/wCPCL";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39677606A31A;
-	Mon, 21 Dec 2026 05:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39677606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D34E606A333;
+	Mon, 21 Dec 2026 05:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D34E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vhcQyQfK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ooZY2LT3egyQ1iTqSRl4a3x/1JDRk5Wz55bn3KIkjs/iO1X+IvYTpNLlj+A7/Kyw4x+60O7yEKpEgvbPjkiAvg2UcwtmIZSwbw+Dk7LeCfPv+T8C0VdWVBQQMhksMjlKpBJ7VPZEF0vELglH48DrmEvx0Su0YY5FQJOKzw8LcNZguSbt/Y2tE7P9Ib1USsZE/A7Nsh0thwrHLkZTSYXaSAVGT6H9JcWH1Rfic0mk0AnKpTeRDu2y/iARWEuOrYWioO5UyFkOd50HwTomhW1RO5BNw/6esRPN9zcZDuf00YmxFmpYyT8LwSqj0LVHfiFwhYddoHrobaWOFMBO2pWrLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TYTlKTiA9nEPsktKBcdjCR4xKLYKTVpqASkX8eBzBpM=;
- b=KDW7YjOW5LM0Ub6QE7BWLrvZyUJTG6Sa4XKB7La4HYrGnYGbXkz+vyZphMs2OGfOGbx7qh79kJn3ioIANkLP+txhMh5W5WBk/EKbp1Nh6G/SAFPBFv0c6fPSqFWUK7npB/GmrYFF/Ta/Cd9ep5ieppc/XngbzMS+z79DHAQkVxjqha5Frfw1SDHbXUfxlNS2PvRqOLtJXE3APINWboqZheJabjaGE/rfKyeUa/VxEtvUC/mJVfvGZZBnxBn5rhk5pn1u8Kr+8mg9Hk/JCGz6iUIuHKj+gObz/kDkfjIkoNmIYY7/Kn1iGBK6ISpC2blPFNB68/B4Za9O0u481H+2/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TYTlKTiA9nEPsktKBcdjCR4xKLYKTVpqASkX8eBzBpM=;
- b=vhcQyQfK/9f8dHPSMQ3Fa6LUZxV1u3k4dBzTmzlSOfbB4iWaZRPOkntIlYNVYFuIK799BQ2LArwoFO+cBQl5vFkuiSTkl2uIFBcpIx0S3ph9L9QuEyYqMpLYg0mjF/8LcPyCaZ436xdXLYBJKn1jEMgU1IoLT2z/CjR8WXT5mwHwNKr13YE0axg6wDdjcsca0vTEgeGC0zjjAPO3QcWGxpyrcU+rHqOpT1sT1RuzwYiTlF5PIAw2JoU/76ovDIOWBRdBdqF0TrxA0KBINUPerzXYNpIttO0+xR/DcqM260Ktw68g+5xrOirbNRxNXJK3z6IZv70eKfFhIO/5HTgzNw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by VI3PR04MB354279.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 05:53:11 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Mon, 21 Dec 2026
- 05:53:11 +0000
-Date: Mon, 21 Dec 2026 13:49:50 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Cc: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Dmitry Osipenko <digetx@gmail.com>, 
-	Thierry Reding <treding@nvidia.com>, Peter Geis <pgwipeout@gmail.com>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, linux-usb@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] usb: chipidea: host: Bounce pre-mapped URBs properly
-Message-ID: <forbdcmbmhs53szno7x6wvn4sk5aqhaslvzepvjaom45enrmw6@5hnja7ghggye>
-References: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
-X-ClientProxiedBy: SI2P153CA0011.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:140::14) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1/wCPCL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797832502; x=1829368502;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=jmI/+QXIbympAoquGujpBDdUQFekZ71WTaai1q/B+Sc=;
+  b=E1/wCPCLnmzTL2R2aCJE95dJczUU7Hz6sfW4Cxkjr3bRKX9XcsPQvLC2
+   BWsKTArBV6xGdOCHKFmgVff/KJoboUjPpChvPog5/h/8eFhCc0Mve2fAq
+   6vDdn6RuZR0c3+MTBkMwMDIwR79AsgAypFPoZeyKNxjTMHmy7tCiOITMg
+   OkUemLvHsgnBvjhJjqKlN0/TgLEc9u2mBUBGeCORz8DIfrQfCJts35j0P
+   RSwDmSmTxkX+DUVZPuSTA4zWK0duAnCb7HobmbdacXbmeL4TVayq/SgE3
+   HAdOKqgGIDSgvFMzwgfqtkRLk/JtWq5Pl4NqY7iF6v/Em+5AXZ9c3XYkV
+   Q==;
+X-CSE-ConnectionGUID: 4adOi+SATAWUux5apMnVqg==
+X-CSE-MsgGUID: 9WZfw6mtRjeljY5SAWlTgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6871504"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6871504"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:55:02 -0800
+X-CSE-ConnectionGUID: pxjOtzWVSaGYwkk88F3kxQ==
+X-CSE-MsgGUID: otSsyoM6QCGKxOjGuGlaEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18921230"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 20 Dec 2026 21:54:59 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfWML-000000000KZ-0NnI;
+	Mon, 21 Dec 2026 05:54:57 +0000
+Date: Mon, 21 Dec 2026 06:54:09 +0100
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
+Cc: oe-kbuild-all@lists.linux.dev, "Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: Re: [PATCH 1/2] nvme-pci: do not shut the controller down before a
+ hibernation restore
+Message-ID: <20261221065023.sb0P3e8h-lkp@intel.com>
+References: <20261220075435.1269722-2-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,166 +87,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|VI3PR04MB354279:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d4575af7-0da8-4aee-8eca-67bc12f3bffa
-request-id: f4a3e7f7-5a61-4f5a-613d-08df5f26b229
-X-MS-Office365-Filtering-Correlation-Id: f4a3e7f7-5a61-4f5a-613d-08df5f26b229
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|5023799004|18002099003|22082099003|261022105027099003|261028144727099003|261022113327099003|261021123027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	wF/tEu/PPfEh0LerYf6+hgiSYPkKECVgDUusDe9iKkGayJJC9kqzvNfSmr8Hk4Slwn0Wqg1HR/ySny27F4Cc6Wj5w8ZyWgTWtJMvm5ji83f/QWjQmFDAPNGpI+Zwoqfhgx4DqGyrbtbv7zuwocQ0Ms6RJVl434CFa8ZnfXyED5wq8Y10Lzl56N+ZrgvXNGGMwOpmEh1JCF+fYdyrAYJ7iDrK9TOLszDl56PX9/oFbeYdtpL5dFrFh9cPeZolfZw2+sYkATsnCKHG6XioRLhxxRm7eV3HLZ2939xsATNQXK9lKgHZXWggR5PybW2sNkOfB4K4JSKTwakzXq+REPNXnqFjXgsJadSMJJiyqGUGYTxOQ29MPiSP3oRHe0QnAyL+g/AhzYQIUNEarpqr4RnTpV51P8G/dCVX8dDjUOnVL6CMG0FxxnnvNAa4cylL8jT8Hab6iUYl/rKy4foqgWI4KGcfXqBPJsGC5dcAAwgcA6dxtk36DQh6KiY/+eycLRiZpgAg/FLQlxsVC3x5U8zcaO6LkTOuxl3EW8D+ITzmJnNkymLKDT6r5xyHeulJckSmhf7KcjX5R9PLmAJGxPhKVwfuXirTaf6dGPZmn07ks/hxJllgTI8GmGRdfsG8SM5i
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(5023799004)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(261022113327099003)(261021123027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?SR1aMi4bqmQGWZubA/icxZ5cnDC8ao1HHpqNAxxgWuAXMRjQsbv90Tjpc7GZ?=
- =?us-ascii?Q?2vr7jQ3iOV7U0bGJqj7a3FhDSRyqU5Sv1Y+JI2I3Li5zoDB2XbVIykyQb6AI?=
- =?us-ascii?Q?XwqDw/DBOyWLVY/koWMUtPtXyne3I7/5KRqy6xq4rMW+ot8FoQiNqRZ8/Rpv?=
- =?us-ascii?Q?hGV8+54zk/tGPEbtzduZLVcv8dBGpGdFINgUS21/s8wRPElAIuyk8F4wfOTf?=
- =?us-ascii?Q?f4IEwEEyGiUDcgw+qYvcmeac4NjbCcxCRE+NI60fzs63UatgcNDtj8AdOSqK?=
- =?us-ascii?Q?E2znuGMtYzZGeZhouWj7ktQd4yreMIyeK5q5nOXxciE0MgEs8teuBW8tWqqe?=
- =?us-ascii?Q?xa6CjZLpS+sF3hwGh6vCxkFkI8/Xj3oe4aVcCYH3QD2sVgA1x6WCZwxCvlTO?=
- =?us-ascii?Q?M2m87VesrWSLJxQd3DY8F9F+s6sGgvUN+YxSS7oCDELanPoY9MHQw8iXR4fe?=
- =?us-ascii?Q?eKyUFWhU7Uuhqcvhep0s0tqHtB0fyIttXo6LccN1dav9ZpmSUMrZaW6VgCu+?=
- =?us-ascii?Q?GCgYMjdzhUYYDP1Q4zhfFTgPy5+fRXU/bnHJTNppr49U4+4KMOvZJCaksa2n?=
- =?us-ascii?Q?LS23q2c9PYZVaHoRBzR0ns+iUxTNl771kYSNxmR/E86EVsygVi3MYCSJfcxQ?=
- =?us-ascii?Q?7+dz/Xp1NcYIz1b+pAqPSZZRT45QD1+16BlN/9AbC78/IV7XDxHOXt7tv3YJ?=
- =?us-ascii?Q?dAzApX+JTWr249CSE0ZsWyiKjUkQ/Qxae6zPzTQHkv7RRKTWyCUtg2Oesfni?=
- =?us-ascii?Q?2NWNhTiZNT0td9/CWzrmW+uSHNNoYj0JEdIEVozoArCqpcaBbIx7MvwyVZce?=
- =?us-ascii?Q?1D7GhEpZxda/0u0g8bE/3FyMp2eT7wH/VnDLPOsIY6VfIru0deWawkOrMW7S?=
- =?us-ascii?Q?j2AfC8mFof9WJMMqt5ATJUVqlP03QYC7gApjv4x7zAfXXOH1NUS06smC+F26?=
- =?us-ascii?Q?cS5kYmnTiiayb4zTcw1REflUT4dtYdezgiAp0BwLnMWgy29aoXTPGlmVtBg+?=
- =?us-ascii?Q?K/g1FvcDM6damanM8W/QsteLPIwDvGPy6LruSlBwXOnktTHmcSfdxQGqoJ6T?=
- =?us-ascii?Q?8o81hScOHbVpz9zqvJCHRRqZL4Hh088ZkKCazyRDfyaTT19kO8UdtEEfNUef?=
- =?us-ascii?Q?Ju3fkyVHS83HWQ5PGs+dZXUtZhJ/6rLRHTOfADrcvm9iqIh2JV99xYfmjLc5?=
- =?us-ascii?Q?Ok8nmEB/d9v804HIVhl/Fr7cbSidahorT+2pWvXK1YS1IAJtbxf2pXTKGym4?=
- =?us-ascii?Q?fXLoQULR9mU1BT9n/8HNCPsy0SbdxvPdoGxTzicYq4416ZsRcrpKMTikWpxE?=
- =?us-ascii?Q?1lKvavEI6z0Be7FUqWxK2GYMaZw8ctxsoX0gChKYyVqieKPZA1EI77Hx3/ev?=
- =?us-ascii?Q?6VGlKeCPGObnQ7sb78n21f5bTdKLvPKA3xzYLjcQsTPRN45OGx08Rmy1c+Ah?=
- =?us-ascii?Q?AxBk4SyMM12u3RcZ8LVwkoYnzejXt5hc4wGqP3IdhkLrwNzkIjchwbbzxxjI?=
- =?us-ascii?Q?DAxA+2ppiMnWc3DI1UIgNiG1gdE8Io5eufrtKcF6AqKVGVREC+a+eb966woM?=
- =?us-ascii?Q?Ga4alqgxGtUtPTh5S3blSbFVIdRP2f4kdWI+Rd2qSA9mbNx8Kv648oc4HpS5?=
- =?us-ascii?Q?djbJVJ8JtGfYLJ27fYguqa5oN3+gjO9+9fMsmCxbZijPK4zI7E4F3ZcV2s3l?=
- =?us-ascii?Q?jpSrr6GfkdTIg/I+GDXvfr10/AdHmnV461+LjWApex8+RIwb0Z1exZSQspzl?=
- =?us-ascii?Q?upNBd39lxcZHoGkY8GufWKMkpoellRJg+r8YDa5jIiHxoUrI9sGj?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f4a3e7f7-5a61-4f5a-613d-08df5f26b229
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 05:53:11.6075
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5IPCZP3Jvwgg8MU8eV9TTZRgdYveUjZa64SjcEmFHs1pm22qkqkQfcDXBgHiZkEJ6tnd5zMunaN3cbPutwS1T6sf5KosOpww7ELMsf+G43Nm2XkkgPL9YtnWunmbaS+M
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI3PR04MB354279
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261220075435.1269722-2-ramonjesusmiranda@gmail.com>
 
-On Sat, Dec 19, 2026 at 01:18:38AM +0700, Alexandre Hamamdjian wrote:
-> With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
-> replacing urb->transfer_buffer with a bounce buffer changes nothing: the
-> transfer still goes to the original buffer, and for IN the untouched
-> bounce buffer is then copied over the received data.
-> 
-> This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-> reports never change.
-> 
-> Check the alignment of transfer_dma for these URBs and drop the flag
-> while the bounce buffer is in place, so the core maps it. transfer_dma
-> and the flag are restored afterwards. Pre-mapped URBs without a CPU
-> address or with an sg table are left alone.
-> 
-> Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-> ---
-> Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
-> the built-in gamepad reports stick and button state again.
-> 
-> I wrote v1. The v2 rework was written by the Claude AI assistant after
-> the Sashiko review; I reviewed it and tested it on the device.
-> ---
-> Changes in v2:
-> - Bounce unaligned pre-mapped URBs instead of skipping all of them
-> - Fixes tag points at the commit that added the bounce code
-> - New subject, was "Do not bounce pre-mapped URBs"
-> - Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
-> ---
->  drivers/usb/chipidea/host.c | 22 ++++++++++++++++++++--
->  1 file changed, 20 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-> index 3862aebccb23..8c50c486b0e0 100644
-> --- a/drivers/usb/chipidea/host.c
-> +++ b/drivers/usb/chipidea/host.c
-> @@ -32,6 +32,8 @@ struct ehci_ci_priv {
->  
->  struct ci_hdrc_dma_aligned_buffer {
->  	void *original_buffer;
-> +	dma_addr_t original_dma;
-> +	unsigned int original_flags;
+Hi Ramón,
 
-No, the "original_" is misleading as you only save URB_NO_TRANSFER_DMA_MAP in it.
+kernel test robot noticed the following build warnings:
 
->  	u8 data[];
->  };
->  
-> @@ -397,6 +399,10 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
->  	temp = container_of(urb->transfer_buffer,
->  			    struct ci_hdrc_dma_aligned_buffer, data);
->  	urb->transfer_buffer = temp->original_buffer;
-> +	if (temp->original_flags) {
-> +		urb->transfer_dma = temp->original_dma;
-> +		urb->transfer_flags |= temp->original_flags;
-> +	}
+[auto build test WARNING on next-20261218]
+[also build test WARNING on linus/master v7.4]
+[cannot apply to linux-nvme/for-next v7.4-rc7 v7.4-rc6 v7.4-rc5]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Is the if condition required?
+url:    https://github.com/intel-lab-lkp/linux/commits/Ram-n-Jes-s-Miranda/nvme-pci-do-not-shut-the-controller-down-before-a-hibernation-restore/20261220-075434
+base:   next-20261218
+patch link:    https://lore.kernel.org/r/20261220075435.1269722-2-ramonjesusmiranda%40gmail.com
+patch subject: [PATCH 1/2] nvme-pci: do not shut the controller down before a hibernation restore
+config: i386-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221065023.sb0P3e8h-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221065023.sb0P3e8h-lkp@intel.com/reproduce)
 
->  
->  	if (copy_back && usb_urb_dir_in(urb)) {
->  		size_t length;
-> @@ -415,11 +421,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
->  static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
->  {
->  	struct ci_hdrc_dma_aligned_buffer *temp;
-> +	bool aligned;
->  
->  	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
->  		return 0;
-> -	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
-> -	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
-> +
-> +	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
-> +		if (!urb->transfer_buffer || urb->sgt)
-> +			return 0;
-> +		aligned = IS_ALIGNED(urb->transfer_dma, 4);
-> +	} else {
-> +		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
-> +	}
-> +
-> +	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
->  		return 0;
->  
->  	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
-> @@ -431,7 +446,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
->  		       urb->transfer_buffer_length);
->  
->  	temp->original_buffer = urb->transfer_buffer;
-> +	temp->original_dma = urb->transfer_dma;
-> +	temp->original_flags = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
->  	urb->transfer_buffer = temp->data;
-> +	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
->  	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
->  
->  	return 0;
-> 
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
-> 
-> Best regards,
-> --  
-> Azkali Manad <azkali.limited@gmail.com>
-> 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221065023.sb0P3e8h-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/nvme/host/pci.c:4187:13: warning: variable 'nvme_pm_restoring' set but not used [-Wunused-but-set-global]
+    4187 | static bool nvme_pm_restoring;
+         |             ^
+   1 warning generated.
+
+
+vim +/nvme_pm_restoring +4187 drivers/nvme/host/pci.c
+
+  4182	
+  4183	/*
+  4184	 * Set between PM_RESTORE_PREPARE and PM_POST_RESTORE, i.e. while the boot
+  4185	 * kernel quiesces devices before jumping to the hibernation image.
+  4186	 */
+> 4187	static bool nvme_pm_restoring;
+  4188	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
