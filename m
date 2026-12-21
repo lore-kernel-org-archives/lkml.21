@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874161;
-	b=Qp5L3/sPjZ6pqZoOV7+TYQcJujte4MuxR5kolbDLj63co57TkDo4eZ/CqHxWQTU7WLku
-	 UXcE2e0rLBd8hvF7RUqrq9jxuqt2L5GUBnQavm/uxDZ3sNO6Y3V0dountTW4LFJk+zIYa
-	 jj0yfmXmMtcyOpEx9XjOKRxAHxywDjiDOawZN1pcZzC/JUqO3rjMfrOOkcaghDR05BKP8
-	 f7SDW6A1dVG4PqaIbDc3SQExNZ6LCQ2Fr5deDl2FUOwUbcWpkDCVEZhsvQNOnSF0lbY5o
-	 k4be/meJCnXzrGavpWm/zrc+1L9WEKwjQ9l+gA6ra7viNZGP6rjGaPvDweexX+JNPhA==
+	t=1797874158;
+	b=g4IRcun9MksDWWI/F85wwWTUPjGlkZTe/ggOxZbmX40tIZsO7asigb2GG8ICnuofqOUH
+	 IgCexCBqBt/WpQv7H52ZIM2B76mmB9LbUWDVSM8DOf5hVrHUX/heBuxe+MBVAE0/2z72m
+	 UpeqFDcx9jCqV+3KPtlJSWAG5EaaUUvfqNVD0n/j/BMFMk4mk2cv6PneVQnlsH5lNnlxD
+	 pGjNerTMAbA0gzPYyKeZrcd1i3VM9FEM6eX6XUA89OUHC9k97Z36AtU3WAgbtjgRj96j4
+	 RifBHM8Ztcun7hV/BHKw3jncANDSqgrcIZkXbpOTLju8Lhp6Wgs4fJlQCQvOlNAdcaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Transfer-Encoding;
-	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
-	b=y0zDEy2jLIPlsCm2ylQaUH78mjSp4jhUXOQvi8l24MYzlfd2nwLZOJ8Q4VS0N+okN5kS
-	 d7nDJEGJBs7YA8RS3aGxx+AmWWZUnghlPIy3p7G453zVtWIAkq0texd3xlga+oVjGgCdv
-	 SazIXVvJ0Q4SebeOQe1lramKB1aLngNC5kFwe5I4kCfGiWOZdzOLkBD2ORHR4lIC280xB
-	 rgR4CYnzpqrtlFtgEbo3wCBloV1fsyCOd1vKJakgInBiUpXFbf5yh6q0VakRppH09VGft
-	 kH4Owgshx4dwyIrlOD3YB10TCQaRDw9u0nq4FApj5crxgwndzgTAJ9c6qehMT6Rq4tg==
+	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
+	b=QWebiEWtr6tVWb8kYqM6wBqBDxYFbLpofFeHjec4TNcWyjzeZkRRdn54IcWxulW0YIw7
+	 dRMSGeQDs9IrDHsUv2pRz4Ioy3/C68/EGJobUmqDPdDrrDg+QJ42C5PKxOZP4SO+KmHOK
+	 CtOTPijUe0IE4kwrt1UTBPGs1gm3//NkU3CrTU+VsDe7XnGXW5+RBsi8lwMRF+CEDJVoO
+	 eefeMtTmWT1BgSa/NO+HVL8EimPThc41TrnTJBQiyqskyt+kdJEqxwXv9jB1NeCm2VE0j
+	 V5zAKJ2TF2U+k5Tmm7r1eOZDbR3f9+JgC/H93D4tZcZSTVDl0jlUL4upWW37mtCObMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7ED606CBBC;
-	Mon, 21 Dec 2026 17:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC8160ED49D;
+	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E701F000D9;
-	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E161F000D9;
+	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874161;
-	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
+	s=k20260515; t=1797874158;
+	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gDRhB8W70YZ8F3rfyC+JbtcWCYfFcONEBHKhbqY5NLM6LdZE/sGxiD/nz8vSRHMdS
-	 YA/QJhDjX4OMFkgsHnzeolsk5QcFb5ef5v8Pv5/Ee53Cq9mlaxQthm6r4juFCN3jOE
-	 UTr4I0mqmpvdA76DIeOCtkU9c83d2msX4J4P0uVYoowCQ4KIdKkUeNs+Z4rurcfFaT
-	 kSFsDna/RPgecBAJil2KDZ3hT0DFSXkgTYPpK9X/iI7RtsocbwwDtJswQDO66/Ujlu
-	 aALNH+j4W/JG+0kLnv1+kAxwTsGrklfEEIXtsfWiUQEYAhbNE3XxVxiC16K/IXKmyy
-	 rViDIMEWGf94w==
+	b=JF22otv4iBObwZOhoXpbEXIwcTXzsdddgp76SAKgb1tTFMMDjaFJwUwSz+pAi73mS
+	 PyN4mpwZOEs3tuMKo2HnTNwvP5d5X8qVMD8KCaH3+mLSlZ4o9EQcLVczX8BGWHU7ap
+	 SSdUwHVfrOxd03tP1BA8va0TdKE8Qmgg/8jmBmLzGFzK42PFnAjvSvyAeRNrLX3G1Y
+	 KFaSq1maoEIKZdbEx0hc2uPpA9VS72vcUI4kEwFgzVrWuXaANQD9vg4j+IWaUIsPiR
+	 SpNzKVrRUN5jlhkpUrGcHQQ9kYaMPx/Fe47iibPBMrnQV5t84btbeyZvfvJJWTBHj/
+	 wWm88xyvxacdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
-	syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rihyeon Kim <rihyeon8648@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-pci@vger.kernel.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PCI/sysfs: Reject unaligned resource I/O port accesses
-Date: Mon, 21 Dec 2026 11:57:07 -0500
-Message-ID: <20261221171316.1184659-512-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: reject unaligned hole punching on compressed files
+Date: Mon, 21 Dec 2026 11:57:05 -0500
+Message-ID: <20261221171316.1184659-510-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,217 +67,245 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Deepanshu Kartikey <kartikey406@gmail.com>
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-[ Upstream commit c6479aac4f877d2c64b0eb3553ddd529423a9074 ]
+[ Upstream commit c9d3f5031aa911cf0da848d7f72ed0c7d626f713 ]
 
-pci_resource_io() validates that off+count stays within the BAR's range but
-never checks that the resulting port is aligned to the access size. A
-pwrite64()/pread64() on a resourceN file with an odd offset and count=2 or
-count=4 reaches outw()/outl() with a misaligned address. On arm64 this
-becomes a store/load to a Device-memory mapping (PCI_IOBASE + port), which
-architecturally requires natural alignment, causing an alignment fault and
-kernel oops.
+attr_punch_hole() handles a range that is not cluster aligned by
+reporting the frame size back to the caller, which zeroes the partial
+clusters and retries.
 
-Reject misaligned accesses before they reach the low-level accessor.
+Return -EINVAL for an unaligned punch on a compressed attribute; the
+sparse case is unaffected.
 
-Reported-by: syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=7134530b25073b4ef373
-Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Tested-by: Rihyeon Kim <rihyeon8648@gmail.com>
-Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260809045946.15638-1-kartikey406@gmail.com
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The lore search for stable-list discussion timed out, so I'm writing up
-with that check marked unverified.
+I recommend **YES** for 7.3.6, with medium confidence. The commit
+message describes no bug and has no Fixes:, reporter or stable tag. The
+case for it comes from my reading of the 7.3.6 code; I did not reproduce
+it on a running kernel.
 
-## Analysis: PCI/sysfs: Reject unaligned resource I/O port accesses
-(upstream c6479aac4f877)
+## Phase 1: Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `PCI/sysfs`. The verb is "Reject", which adds a
-  missing input check. The commit stops unaligned 2- and 4-byte I/O port
-  accesses through the `resourceN` sysfs files.
-- **1.2** Tags:
-  - Reported-by: syzbot+7134530b25073b4ef373, with a Closes: link to the
-    syzkaller report. It is fuzzer-found.
-  - Tested-by: Rihyeon Kim.
-  - Acked-by: Manivannan Sadhasivam (PCI controller co-maintainer).
-  - Applied by Bjorn Helgaas, the PCI maintainer.
-  - Link: to the patch.msgid of the v1 submission.
-  - No Fixes: or Cc: stable tag, which is expected for a commit that
-    needs manual review.
-- **1.3** The bug: `pci_resource_io()` checks that `off + count` stays
-  inside the BAR, but it never checks that the port is aligned to the
-  access size. `pread64()` or `pwrite64()` with an odd offset and
-  `count` of 2 or 4 then calls `inw()/outw()/inl()/outl()` on a
-  misaligned port. On arm64 that becomes an access to Device memory at
-  `PCI_IOBASE + port`, which must be naturally aligned. The result is an
-  alignment fault and a kernel oops.
-- **1.4** This is an explicit crash fix, not a hidden one.
+- **1.1 Subject:** `fs/ntfs3:`; verb "reject"; makes an unaligned hole
+  punch on a compressed NTFS file fail with -EINVAL.
+- **1.2 Tags:** only the author's Signed-off-by (Konstantin Komarov, the
+  ntfs3 maintainer). No Fixes:, Reported-by:, Tested-by:, Reviewed-by:,
+  Link: or Cc: stable.
+- **1.3 Body:** describes the current flow (`attr_punch_hole()` returns
+  the frame size and the caller zeroes the partial clusters itself, then
+  retries) and the new rule (-EINVAL when the attribute is compressed;
+  sparse files are unchanged). It names no symptom.
+- **1.4 Hidden fix?** Yes. It closes off a path that sends compressed
+  files through the generic iomap write path, which ntfs3 does not
+  support for them elsewhere (details in Phase 2).
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/pci/pci-sysfs.c`, gains 3 lines in
-  `pci_resource_io()`. It is a surgical, single-function change.
-- **2.2** Before the change, any in-bounds offset with `count` of 1, 2
-  or 4 went straight to the port accessor. After it, a port not aligned
-  to `count` returns -EINVAL first.
-- **2.3** The bug class is missing input validation that leads to an
-  alignment fault and an oops.
-- **2.4** The fix is obviously correct:
-  - For `count` of 1, 2 or 4, `IS_ALIGNED(port, count)` is exactly the
-    right check.
-  - For any other `count`, the mask test is meaningless, but the
-    `switch` already rejects those sizes with -EINVAL. Sashiko raised
-    this point, and both the tester and Maciej Rozycki confirmed it
-    makes no difference.
-  - The only behaviour change is that unaligned multi-byte accesses now
-    fail. On x86 those used to succeed, because unaligned `in`/`out`
-    instructions are legal there. Such accesses are nonsensical for
-    device registers, so the regression risk is negligible.
+## Phase 2: Diff
 
-### Phase 3: Git history
-- **3.1** Blame shows the bounds checks date from 8633328be2426 (Alex
-  Williamson, 2010) and dca40b186b757 (2017). The bug has existed since
-  the I/O BAR read/write support was added.
-- **3.2** There is no Fixes: tag. The bug predates every active stable
-  tree.
-- **3.3** Recent file history includes 04fbecc947ec3 ("Only allow
-  supported resource types in I/O and MMIO helpers"), which is already
-  in this tree. Upstream, the only change to this file between v7.3 and
-  c6479aac4f877 is c6479aac4f877 itself. The commit is standalone, not
-  part of a series.
-- **3.4** The author is an occasional syzbot-fix contributor. The commit
-  went in through Bjorn's `pci/sysfs` branch.
-- **3.5** No prerequisites. `IS_ALIGNED` is long-standing.
+- **2.1 Scope:** `fs/ntfs3/attrib.c`, +6 lines, one hunk in
+  `attr_punch_hole()`.
+- **2.2 Before and after:**
+  - Before: an unaligned range on a non-resident sparse or compressed
+    attribute returned `E_NTFS_NOTALIGNED` with `*frame_size = mask +
+    1`. `ntfs_fallocate()` then zeroed the head and tail with
+    `iomap_zero_range(..., &ntfs_iomap_ops, ...)` and punched the
+    aligned middle.
+  - After: a compressed attribute returns -EINVAL right away. Sparse
+    attributes behave as before.
+- **2.3 Bug mechanism** (logic error: wrong I/O path for compressed
+  files), all checked in this tree:
+  - `ntfs_aops_cmpr` (`fs/ntfs3/inode.c:2313`) has only `read_folio`,
+    `dirty_folio`, `release_folio` and `invalidate_folio`. It has **no
+    `writepages`**; only `ntfs_aops` has one (inode.c:2305).
+  - `do_writepages()` (`mm/page-writeback.c:2561`) returns 0 when
+    `->writepages` is missing, so the folio stays dirty and nothing is
+    written.
+  - Compressed writes never go through writeback. `ntfs_write_iter`
+    sends them to `ntfs_compress_write()`, which calls
+    `ni_write_frame()` directly (`file.c:1295`, `file.c:1081`). Writable
+    mmap of a compressed file is refused with "mmap(write) compressed
+    not supported" (`file.c:409`).
+  - `ntfs_fallocate` allows a punch when `is_sparsed(ni) ||
+    is_compressed(ni)`. The `NI_FLAG_COMPRESSED_MASK` WARN at
+    `file.c:514` covers only externally (WOF) compressed files, not
+    native NTFS compression.
+  - Result: the zeroed head and tail of the punch exist only in the page
+    cache and never reach disk, yet fallocate returns success. After the
+    inode is evicted or the volume remounted, the old data is back.
+  - In `ntfs_iomap_begin`, a lookup that hits the run cache returns the
+    raw LCN of compressed data clusters. A sub-block zero range then
+    reads raw compressed bytes into a folio and marks it uptodate.
+    Readers can see those bytes, and a later `ntfs_compress_write` in
+    the same frame skips re-reading uptodate folios, so it could
+    compress them and write them to disk.
+  - When the run is not cached, the slow path returns `COMPRESSED_LCN`,
+    which `ntfs_iomap_begin` rejects with -EOPNOTSUPP ("should never be
+    here").
+- **2.4 Fix quality:** the check is a plain early return, before
+  `run_lock` is taken and before any state changes. It cannot deadlock
+  or leak. The only behaviour change is that some calls now get -EINVAL
+  instead of a success that was not real.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found `[PATCH] PCI: sysfs: Reject unaligned resource
-  I/O port accesses` at 20260809045946.15638-1-kartikey406@gmail.com.
-  The thread went as follows:
-  - Sashiko flagged the non-power-of-two `count` point.
-  - David Laight suggested putting per-case `& 1` / `& 3` checks in the
-    switch instead, and the author sent a v2 along those lines.
-  - Maciej Rozycki argued that v1 was clearer and correct.
-  - Bjorn applied v1 to `pci/sysfs` for v7.4. The upstream diff matches
-    v1.
-  - There were no NAKs.
-- **4.2** Bjorn Helgaas applied it, Manivannan Sadhasivam acked it, and
-  both are PCI maintainers.
-- **4.3** Rihyeon Kim tested it on v7.2-rc4 arm64 defconfig under QEMU,
-  over every offset and width on an I/O BAR:
-  - Unaligned 2- and 4-byte accesses went from an oops to -EINVAL, in
-    both read and write directions.
-  - Aligned accesses were unchanged.
+## Phase 3: Git history
 
-  Rihyeon also noted that the read path has no lockdown check, so reads
-still fault even when lockdown is at integrity level or above.
-- **4.4** The patch is standalone. v2 was not applied.
-- **4.5** A lore search for stable discussion timed out (UNVERIFIED).
+- **3.1 Blame:** the unaligned-handling block in `attr_punch_hole` dates
+  from `be71b5cba2e64` (2021, the original ntfs3). The iomap zeroing in
+  the punch path comes from `099ef9ab9203d` ("fs/ntfs3: implement iomap-
+  based file operations"), which is in v7.0 and therefore in this tree.
+  Before that conversion `ntfs_aops_cmpr` had no `writepages` either.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Series:** patch 10/11 of "[PATCH 00/11] Bugfix and refactoring".
+  The cover letter lists patch 11 as the main fix and says patch 10
+  "rejects unaligned hole punching on compressed attributes". Patch 10
+  does not depend on any other patch in the series.
+- **3.4 Author:** the ntfs3 maintainer.
+- **3.5 Dependencies:** none. `is_attr_compressed()` exists in this tree
+  (`ntfs.h:422`). `git apply --check` succeeds with a -10 line offset.
 
-### Phase 5: Code semantics
-- **5.1/5.2** `pci_resource_io()` is called only from
-  `pci_read_resource()` and `pci_write_resource()`. Those are the
-  read/write handlers of the `resourceN` bin attributes, which are mode
-  0600 (`pci-sysfs.c:1298`, `:1307`).
-- **5.3** It calls `inb/inw/inl` and `outb/outw/outl`. On arm64,
-  `_inw()` in `include/asm-generic/io.h:596` does
-  `__raw_readw(PCI_IOBASE + addr)`, which is a Device-memory MMIO
-  access.
-- **5.4** The crash is reachable from userspace via `pread`/`pwrite` on
-  `/sys/bus/pci/devices/*/resourceN` for any I/O BAR. It needs root, and
-  syzbot reproduced it.
-- **5.5** No sibling accessors with the same issue are in scope.
+## Phase 4: Mailing list
 
-### Phase 6: The local tree
-- **6.1** The tree is v7.3.6, and the buggy code is present at
-  `drivers/pci/pci-sysfs.c:1195-1239`.
-- **6.2** The local blob `1f21856aac8a7` is exactly the pre-image index
-  in the upstream commit, and `git apply --check` succeeds. It applies
-  cleanly.
-- **6.3** No equivalent fix is already in the tree.
+- **4.1** `b4 dig` found
+  `20261009171704.11379-11-almaz.alexandrovich@paragon-software.com`.
+  The saved mbox has no replies, so no review, objections or stable
+  nomination. Only one revision was found.
+- **4.2** Sent to ntfs3@lists.linux.dev, with Cc to linux-kernel and
+  linux-fsdevel.
+- **4.3** No bug report exists.
+- **4.4** No other patch in the series is needed.
+- **4.5** A `lei` search found no stable-list discussion. The search
+  matched loosely, so this is only a weak negative.
 
-### Phase 7: Subsystem
-PCI core sysfs is an important subsystem. Impact is limited to
-architectures where port I/O is MMIO-backed with strict alignment
-(arm64, and likely others using `PCI_IOBASE`) and that have I/O BARs.
+## Phase 5: Code semantics
 
-### Phase 8: Impact and risk
-- **Who is affected:** arm64 and similar platforms with PCI I/O BARs.
-- **Trigger:** a root user, or a root-run tool or fuzzer, reads or
-  writes a `resourceN` file with an unaligned offset. The read side
-  bypasses lockdown.
-- **Severity:** a kernel oops (alignment fault), which is HIGH.
-- **Risk:** 3 lines of input validation, so very low.
-- **Benefit vs risk:** moderate benefit for very low risk, a clearly
-  favourable trade.
+- **5.1** One function changes: `attr_punch_hole()`.
+- **5.2** It is called only from `ntfs_fallocate()`, at file.c:539 (with
+  `frame_size`) and file.c:569 (aligned range, `NULL`). The second call
+  is not affected.
+- **5.3** The functions that matter are `iomap_zero_range`,
+  `ntfs_iomap_begin`, `attr_data_get_block` and `do_writepages`.
+- **5.4 Reachability:** `fallocate(FALLOC_FL_PUNCH_HOLE)` with an
+  unaligned range on a natively compressed ntfs3 file. Any user with
+  write access to such a file can trigger it.
+- **5.5 Same pattern elsewhere:** ntfs3 already refuses page-cache
+  writes for compressed files (mmap write, `ntfs_compress_write`). This
+  change makes the punch path follow the same rule.
 
-### Phase 9: Synthesis
-- **For backporting:** syzbot-reproduced oops, tested on arm64, acked
-  and applied by the PCI maintainers, 3 lines, applies cleanly, and the
-  bug has existed since 2010.
-- **Against:** the trigger needs root, and the affected architectures
-  are a subset.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS
-  2. Fixes a real bug: PASS (syzbot)
-  3. Important issue: PASS (oops)
-  4. Small and contained: PASS (3 lines)
-  5. No new features or APIs: PASS
-  6. Applies to this tree: PASS (clean)
+## Phase 6: This tree
+
+- **6.1** This is v7.3.6. The code the patch touches is identical here,
+  and the iomap punch path has been present since v7.0.
+- **6.2** The patch applies cleanly at a -10 line offset.
+- **6.3** No related fix is in v7.3..v7.3.6. Upstream has no follow-up
+  or revert of `c9d3f5031aa9` up to v7.4-rc5.
+
+## Phase 7: Subsystem
+
+- **7.1** fs/ntfs3, a specific filesystem, rated IMPORTANT. Volumes
+  shared with Windows often use NTFS compression.
+- **7.2** ntfs3 is actively developed, with many fixes in v7.3.y.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** ntfs3 users who punch holes in natively
+  compressed files.
+- **8.2 Trigger:** an unprivileged fallocate punch that is not aligned
+  to the compression frame (usually 64K). A 4K-aligned punch is enough.
+- **8.3 Severity:** HIGH for the affected users. The punched data is not
+  persistently removed despite a success return, raw compressed bytes
+  can show up in the page cache, and a later write to the same frame
+  could put that garbage on disk.
+- **8.4 Risk-benefit:** six lines, early return, low risk. The benefit
+  is moderate (a niche case, but a data-integrity one). The change to
+  -EINVAL is visible to applications, but the success it replaces was
+  false.
+
+## Phase 9: Decision
+
+**For:**
+- Stops a path that reports success while leaving the data on disk.
+- Stops a path that can put raw compressed bytes in the page cache and
+  possibly on disk.
+- Tiny and self-contained, written by the maintainer, applies cleanly,
+  no upstream follow-up needed.
+
+**Against:**
+- The commit message claims no bug, there is no report, and no one
+  reviewed it on the list.
+- It is a user-visible change from success to -EINVAL.
+- The corruption analysis is from code reading, not a runtime test.
+
+**Stable rules:**
+1. Obviously correct: PASS (an early return before any state changes).
+2. Fixes a real bug: PASS from code analysis (not reproduced at
+   runtime).
+3. Important: PASS, a data-integrity problem on a filesystem.
+4. Small: PASS (+6 lines).
+5. No new feature: PASS (it removes a broken case).
+6. Applies here: PASS.
+
+No exception category applies.
 
 ## Verification
-- [Phase 1] Ran `git show c6479aac4f877`. The tags match the candidate:
-  syzbot Reported-by and Closes, Tested-by, Acked-by, Bjorn's SoB.
-- [Phase 2] The diff is +3 lines in `pci_resource_io()` only.
-- [Phase 3] `git blame -L 1204,1213`: the bounds checks come from
-  8633328be2426 (2010) and dca40b186b757 (2017), and 04fbecc947ec3 is
-  present locally.
-- [Phase 3] `git describe --contains`: the upstream commit is in
-  v7.4-rc1 (pci-v7.4-changes).
-- [Phase 4] `b4 dig -c` plus a saved mbox of 12 messages. I read
-  Sashiko's comment, Rihyeon's test report, Laight's v2 suggestion,
-  Maciej's support for v1, and Bjorn's "Applied to pci/sysfs for v7.4".
-- [Phase 5] `_inw()` in `include/asm-generic/io.h:596` uses
-  `__raw_readw(PCI_IOBASE + addr)`, and arm64 defines `PCI_IOBASE`.
-- [Phase 5] The `resourceN` attributes are mode 0600, so the trigger
-  needs root.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The local blob
-  `1f21856aac8a7` equals the upstream pre-image, and `git apply --check`
-  passes.
-- UNVERIFIED: the lei search of lore for stable-list discussion and the
-  v2 posting timed out.
-- UNVERIFIED: I did not fetch the syzkaller report page itself. The
-  crash details come from the commit message and the tester's arm64 QEMU
-  reproduction.
 
-This is a small, obviously correct fix for a syzbot-found kernel oops
-whose bug is present in v7.3.6, and the patch applies cleanly.
+- [Phase 1] `git show c9d3f5031aa9`: only the author's SoB; dated Oct
+  2026; in origin/master before v7.4-rc5.
+- [Phase 2] Read `attr_punch_hole` (attrib.c:2323-2389), the
+  `ntfs_fallocate` punch path (file.c:469-575), and
+  `ntfs_iomap_begin`/`_end`/`put_folio` (inode.c:940-1162).
+- [Phase 2] Confirmed `ntfs_aops_cmpr` has no `writepages`
+  (inode.c:2313-2318) and that only `ntfs_aops` sets `.writepages`
+  (inode.c:2305).
+- [Phase 2] Confirmed `do_writepages` returns 0 without `->writepages`
+  (mm/page-writeback.c:2561-2565).
+- [Phase 2] Confirmed compressed writes use `ntfs_compress_write` and
+  `ni_write_frame` (file.c:1295, 987-1100), and that writable mmap is
+  refused for compressed files (file.c:409-414).
+- [Phase 2] Confirmed the fast path in `attr_data_get_block` returns
+  cached LCNs without checking for compression, and the slow path
+  returns `COMPRESSED_LCN` (attrib.c:963-971, 1107-1115).
+- [Phase 3] `git blame`: the unaligned branch is from `be71b5cba2e6`
+  (2021); the iomap zeroing in the punch path is from `099ef9ab9203d`
+  (in v7.0 and v7.1).
+- [Phase 3] `git log v7.3..v7.3.6 -- fs/ntfs3`: no related fix present.
+- [Phase 3] `git log c9d3f5031aa9..origin/master -- fs/ntfs3`: no revert
+  or follow-up.
+- [Phase 4] `b4 dig -c`: found patch 10/11; saved the mbox; no replies;
+  the cover letter describes patch 10 as rejecting unaligned compressed
+  punches.
+- [Phase 4] `lei` search: no stable-list discussion found (the query
+  matched loosely).
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
+  (Hunk #1 at 2376, offset -10).
+- UNVERIFIED: I did not run the pre-patch behaviour in a VM. The claims
+  that the punch data is not persisted and that raw compressed bytes
+  reach the page cache come from code reading only.
 
 **YES**
 
- drivers/pci/pci-sysfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-index 1965c02532db3..d337b9649f874 100644
---- a/drivers/pci/pci-sysfs.c
-+++ b/drivers/pci/pci-sysfs.c
-@@ -1212,6 +1212,9 @@ static ssize_t pci_resource_io(struct file *filp, struct kobject *kobj,
- 	if (port + count - 1 > pci_resource_end(pdev, bar))
- 		return -EINVAL;
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 73ccb4816e691..03f1a68abb6c9 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -2383,6 +2383,12 @@ int attr_punch_hole(struct ntfs_inode *ni, u64 vbo, u64 bytes, u32 *frame_size)
  
-+	if (!IS_ALIGNED(port, count))
-+		return -EINVAL;
+ 	if ((vbo | bytes) & mask) {
+ 		/* We have to zero a range(s). */
++		if (is_attr_compressed(attr_b)) {
++			/* Compressed file punch must be frame aligned. */
++			return -EINVAL;
++		}
 +
- 	switch (count) {
- 	case 1:
- 		if (write)
++		/* Sparse files can be punched. */
+ 		if (!frame_size) {
+ 			/* Caller insists range is aligned. */
+ 			return -EINVAL;
 -- 
 2.53.0
 
