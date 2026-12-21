@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831215;
-	b=D2ZXfgeD81A+VjMOAVyk5Iv6CSa1SuCeDiAlGcr4sa++TRzowohU8Y27XqU15qXYgUGO
-	 D7h6bKvhglNDuGder3R1RP8lcCvsXzwUwLhXrKw4lSuIJBsvm7CzWr5GHV6eM51uuxN8K
-	 75bEd6lQU+tWjAoQ5MKnIZY9VsNLCzxs15UijdJ+9tzGPJMPaDAsCOkFV4iSvyTwPDEsW
-	 lhjIrZkGQvyKcjtL1h//LWWRFHwNUVmfALDiVVlJ21n6uaTOIFmohkf40LlaX3Q+7UZWz
-	 rsA/r6+b4eEWwoHpl3dh4xKSlmRRoU/haNW5nIr2xZRF5tKW8hVF6001f24Nqi6IReg==
+	t=1797831217;
+	b=lqaqgC3CyYyItsWvxEeiYQgVyDhtKVN1LnNyPcNByRF3Uy8HZWkPDkBBc6ereCxry5iS
+	 28Z5iYP63GoiK3Dlzin37tFU/CT80v6haWAv493Q3NZ5b90kQIjnNBPbDAjNgESbe98tt
+	 9Au7f12xEDH0EH9mjX+aqjfPxjgJ0iz+mkTgQ+azjd5g52lSC2IoBx9y5zggxBF/OxczH
+	 wdXfWOu9FKllMYWyq75mjhx4Qf3bXnKJShJfmeF5jxOkmqAsjp5W6xmydwzQPLg/fcYtL
+	 lhGald4j+4hIKGkAD7zzhXHqVq6P7LyoDZHXwyos9ZzwzqQnRCX3xZB4k57iAlAOeIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831217;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=y17QCKmEXky9gCnbShRqueHJB8yKtmtuSjfsBPHLpEQ=;
-	b=F5fvgrOpDTEcxRsEh4sN3dGjHX3oZSKg8caz0ENO8tBuXvgzavQUfNureS4WIpD+MFo1
-	 svQilVprFEDQ7QqSwSZJB8a46LLZPWNh9/vVBdfSZVdzEDsFptJ2nRzsOy1k4hmd9dDaj
-	 D6O1vNQeUghsErkG0lYqDwWpgI7r7xg3mcTzkmn32wjbg+ob4NHNyxmmDUMOY9voNpY55
-	 EcZcozwqFbIbGOudrJAU1elGuXbcfKPsytLT5+PKC49m3CDkm07dkpryY7agTRyXKk7Fv
-	 et8KkdyXaB0nIUCG9BWOwHPZ+rzGCWDnVdi/zDA9BfYPnr2IEKUcbpR72wXNQJHa4Dw==
+	bh=qUU6ZnCfh6I+l2KdBfKy5CPTPOpv6wDz5iNNhqNbPQA=;
+	b=sr9dhxkov3X77s1pF21tepdFFufKL5Mkmrdr83ZwwmvHSkpJAzyTjC7XQ3HKjNaMntej
+	 2CKKiSz52p3EBUAWlhb80OXmqvMabMWG6kzLJJB9aZO51atmoWQUIQcJ9ogXa18iynvK1
+	 BymtLaBzpx59Af45c1OZYqH36r5fAi88SlPgI3+0NfzuC8dF1k98SDvKR2uNne/7Gh25s
+	 MZa7zLJOQGc7S+uAS9kkvdSWk5XGjPRSuiX0gGHaXmtDyPl2QPsNMPPrk0p1pwNP5rKPm
+	 kb5AyIL+ep4lwv4/NeBtt3+P2nKHX4YDxnBcARMH710MkV6R48dZFyBXupUbp9J54hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiekZR9t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWucvZrZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53C4606A690;
-	Mon, 21 Dec 2026 05:33:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E7F606A69C;
+	Mon, 21 Dec 2026 05:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiekZR9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DC4D1F008B4;
-	Mon, 21 Dec 2026 05:33:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWucvZrZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 476D41F000DC;
+	Mon, 21 Dec 2026 05:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831215;
-	bh=y17QCKmEXky9gCnbShRqueHJB8yKtmtuSjfsBPHLpEQ=;
+	s=k20260515; t=1797831217;
+	bh=qUU6ZnCfh6I+l2KdBfKy5CPTPOpv6wDz5iNNhqNbPQA=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=YiekZR9tk4KGRBEglwVEyQ5D0OsiN4N/EWkWg9UF0UPT8nOel0COogjLLr57Jt2Bw
-	 UwxJM1R8vZgzzi1fHEUM9sufAUDN8AT7VmX6KNHsHjbsgcbW26XUfW3SeFrMaQK17d
-	 bkQhLX+wFfReE86py7y/Pn1ucWOM5iI8+M+EpjGlRmw7Gocnug0ySaKKW2URhbFy4K
-	 lUNBCYKrQWDpCnhSGjCCIdSkfMk9nUsag3JyikpxTQCmxjXtxFyQ2RvEMQgthu3FBf
-	 7bUrf0HB6L6rjlE1TcaTKmRn2TF/F8+ZYVji5Z0cel+Gdjqu4fOwTPTOAgvD9v60+8
-	 G020tTzOffN6A==
+	b=eWucvZrZjMAYtwSNvJkQJPfubLkf/UDiIoVzAnImc8gjuEmJnIskGmr+fpdZYklvd
+	 XMFwP/kRS7IjZEewGg8ZsU6VC7bXJBolWPyvtGvXzfgx/M4iXANYIZPhCUc3Wfo7YY
+	 nukEYBL+hK56yVvmICIwSl/qDa9UNlMe+e/whDqeTTlSQmOIsE2TfJkWLOZjJtiSx8
+	 htIU3IpfOqvDgXB+7vEehF7Y8fm7WX/Mmfrw/KMI4YZJGYACVnt0VzgaH7lVeecoAk
+	 W3wplCYIeE4cVndMkBM+fOLu0Tx74MdD0sbNYuGU2pBsg5IsDF3oV0bWe4VziWhMrS
+	 KfqeJrVnb8/wg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32AB43AAA0CC;
-	Mon, 21 Dec 2026 05:33:35 +0000 (UTC)
-Subject: Re: [GIT PULL 13/21 for v7.5] vfs mount
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 337E73AAA0CD;
+	Mon, 21 Dec 2026 05:33:37 +0000 (UTC)
+Subject: Re: [GIT PULL 11/21 for v7.5] vfs lookup
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261218-vfs-7.5-rc1.mount-3f153297d017@brauner>
-References: <20261218-vfs-v75-0b0253d279f9@brauner> <20261218-vfs-7.5-rc1.mount-3f153297d017@brauner>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261218-vfs-7.5-rc1.mount-3f153297d017@brauner>
-X-PR-Tracked-Remote: git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.mount
-X-PR-Tracked-Commit-Id: b309d33ec57dd598b952e8a80e55d0e1b279b856
+In-Reply-To: <20261218-vfs-7.5-rc1.lookup-c86d7bb453e7@brauner>
+References: <20261218-vfs-v75-0b0253d279f9@brauner> <20261218-vfs-7.5-rc1.lookup-c86d7bb453e7@brauner>
+X-PR-Tracked-List-Id: <linux-fsdevel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261218-vfs-7.5-rc1.lookup-c86d7bb453e7@brauner>
+X-PR-Tracked-Remote: git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.lookup
+X-PR-Tracked-Commit-Id: c12cdbbd335a9522dd4956f766dfe66d152ba652
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: c5e4e52325298a1ddcc2a39d39a74a2173fc593d
-Message-Id: <179783121385.3581709.5776206195818147096.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 05:33:33 +0000
+X-PR-Merge-Commit-Id: 4d9ad90f404f91bf52b8d398c006f6f6bfc136a9
+Message-Id: <179783121616.3589283.626854013099917345.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 05:33:36 +0000
 To: Christian Brauner <brauner@kernel.org>
 Cc: Linus Torvalds <torvalds@linux-foundation.org>, Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Fri, 18 Dec 2026 18:18:57 +0100:
+The pull request you sent on Fri, 18 Dec 2026 18:18:55 +0100:
 
-> git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.mount
+> git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.lookup
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/c5e4e52325298a1ddcc2a39d39a74a2173fc593d
+https://git.kernel.org/torvalds/c/4d9ad90f404f91bf52b8d398c006f6f6bfc136a9
 
 Thank you!
 
