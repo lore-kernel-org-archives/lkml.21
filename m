@@ -1,72 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.81.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845696;
-	b=n3nq+b+7MU13aZ94D5V6yiMz4Cs/m2ZkH4iAu2XCl224boLh/3i9uP9jtX/O+AS2QugP
-	 iLHl9Bl4McngCv4boxiEHaR55aMQVSMFQI8KTROocxjbKiH4Ag1vmB6I7O9zKZetV7JQJ
-	 94vB/UKw/EKFIcovHuCzMXsKYFokHKyrV2hQghgOf1ZVrU2A8qZxST663Cu+7+/z9HrFQ
-	 XkokEszJvpV/Gd71xsZBe/XKgzt/2tsSEz6Gvg//usvuBydkaLmOVCK75DmiWZ8Lvm7AT
-	 TJLkWdop7qtnqrfZILIIxeZKenaCEhHzyqXqi23ogKuQRmWpqxq0oEZy88e2FHUJFjA==
+	t=1797845707;
+	b=ieOCFu3DUQfaIIQT+opQubro6TtzzQibs7PHReknSshjvA8qoL2xj99sneqPJQ0PLngK
+	 pgdEkZW69TYSPVoWreZwjbtWf+zuE4bcxa++TMn/Kb1z9mPgZVPNnE3U2TcbL7erNuxyR
+	 SPfWR12JWQByuZZh9W19VgmEzHty/rI4r+FRCV3djxs91g0ABM16IjJO2JOTOWuc9tsWe
+	 t2s22Xh3Z0TroWiQaJT/7egnV/7tpuiM5X7x4uK+BjNlPxIT7A4CTb6ssacbBDTU7OxkV
+	 UwsiD6HltJyONTPSNC9ol3tg0fUf7EVmI+VwZQAUzqM7Ani24odzSO5f7Dv/qJGdQUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845696;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=T1zeb3uSLyFL3g1lSW00VivqVdbOrKKxLJHA2A5WJA4=;
-	b=L4YFhw2VM6P1ng5lPGR+UVIJSe1tzrmh47G6e49iqqyP6sh6iHPyjF/7sBYdUvmb8rQy
-	 v14HKefvtFk79qDxOHpknf2PwhFEg4hDWiEqqnIM+FFFG1xjXiTdXNIV7Jdn6E4VRdYBC
-	 PPDK1UsWHt9u7tVnU8TvZjweq4L+eLwYJBA4p+x7CBUqzvPbvS6rM+rEgMVDYFPNyb8JS
-	 8zHotBXb0814c/Kbwjf2uvdAZz3Pj1e3ZiRJSfiH3A63ebtp0KFcoosiNdrqn/eJ+xzG8
-	 iU4gaOJ2JBSkeIXq9mpZPXx7jfStCqwxA0LG4phtFuLRwU9MUTiqJIng4AL55pnM/RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845707;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yVjezmAZyliMC1gwrNdoZHfRoV4qFsU7XytviNWoQEo=;
+	b=xIbsXS5Lz/uNzXnUAnokt5BP+rjq87kLORBWTwugEDuMv6Wy3Aj7iuRm5vbyUoWLaZm8
+	 DERdLMg4TtkSC9NQgnewbgOHibl7R3BFGnvg9SyFi8xf1K8uEXgW9j7+/IKVDjpV/fGOq
+	 ZviXspH418l/4xBjGyPhLv7qB9UTh2Y4yKA4Qa6HujaMYdlmhBVv3PPoDEwY7mLhbZMwO
+	 Xq0mI0B+zQZtCGvfTcS2MFDuK3WBHy+lXsLtBjC4bHHHz+MBONbyJ21vHBZcLhs6P7JJU
+	 8n/w7TEk0WdqqICN3XwlUrbMHRlknbFuJIvgHjFqnOHKKbL+tMOOZyUauYcf9vje/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=aWnrdq59;
-	arc=none smtp.remote-ip=156.224.81.200
-Received: from mail-m81200.xmail.ntesmail.com (mail-m81200.xmail.ntesmail.com [156.224.81.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=LfyrQ0cj;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EE9606A33F;
-	Mon, 21 Dec 2026 09:34:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EE9606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E103B606A339
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E103B606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=aWnrdq59
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71ad9ee4e;
-	Mon, 21 Dec 2026 17:34:39 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v10 5/5] arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
-Date: Mon, 21 Dec 2026 17:34:24 +0800
-Message-Id: <20261221093424.3662272-6-damon.ding@rock-chips.com>
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=LfyrQ0cj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=yVjezmAZyliMC1gwrNdoZHfRoV4qFsU7XytviNWoQEo=;
+  b=LfyrQ0cjvXXK4w+A+YaZadDoFhrvctwoHbIGIdrjiIcfU2binlAZFdJ7
+   5EvIswiSpmeNr5zgPXyi14F2LhUVmO6bspjsoX7hC6UEhYUQAdVmOWpyi
+   vzwepa9vqi3S0qXNG72dgNmCRKpMShNjBjsp1vn3Ahiqn5scPkZGmYuzo
+   c=;
+X-CSE-ConnectionGUID: zBGO7c6CRYaTY0MeFxMVtg==
+X-CSE-MsgGUID: qc1TSnxSQ2+NzTLSYyaKjg==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,118,1794870000"; 
+   d="scan'208";a="311451186"
+Received: from nr-lil-536.grid5000.fr (HELO gros-91.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 10:34:55 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Subject: [PATCH v3] sched/deadline: Use active CPUs of root domain for DL affinity checks
+Date: Mon, 21 Dec 2026 10:34:45 +0100
+Message-Id: <20261221093444.119245-1-keisuke.nishimura@inria.fr>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261221093424.3662272-1-damon.ding@rock-chips.com>
-References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,278 +76,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa297f3fc7103a8kunm444ef2902041fd
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkNKH1ZOTEofGk9MSU
-	JNShhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=aWnrdq59RUOZtoWUNQYyT2iSGNpFr9gd6YvWiOsEGH3Tu8QS4Dog/P6M1CZ/4ehLwbiFNgg7BEV7NvCuyiH1InL9FEeKfN8d3Iz1koG6FaVKtlxLrAiz9fT5eN6BiE9Tcs8wFcQt3hkIM9JMT9wTO3ylZh4hHfsIYM1C1MA3C88=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=T1zeb3uSLyFL3g1lSW00VivqVdbOrKKxLJHA2A5WJA4=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+When creating a new DL task, its affinity needs to cover all the CPUs
+in the root_domain. A task on an isolated CPU (i.e., isolated by a
+cpuset partition or the isolcpus= kernel parameter) belongs to
+def_root_domain. If another CPU goes offline and the CPU is moved to
+def_root_domain, the task cannot become a DL task; the span of
+def_root_domain includes the offline CPU, which cannot be in the
+affinity of the task.
 
-The RK3576 has 16 PWMv4 channels across three controllers: two channels
-in the PMU1 domain (PWM0), six channels (PWM1) and eight channels
-(PWM2). Each channel is a multi-function hardware block: PWM
-generation, capture and other functions share the same register range,
-clocks and interrupt.
+Check the active CPUs of a root domain, over which its DL bandwidth is
+accounted, instead of its span. Also keep its offline isolated CPUs in
+the check, since they come back to the same root domain when they go
+online, while offline housekeeping CPUs go back to another root
+domain. The same applies to the affinity check of an existing DL task.
+Fail the check if the root domain has no active CPU, e.g., for a DL
+task asleep on an offline CPU.
 
-Add one controller node per channel, carrying the shared resources and
-the pinctrl of the default output mux. The function of a channel is
-selected with the "rockchip,pwm-mode" property, which defaults to PWM
-generation.
+This does not fix the case of two isolated partitions, whose CPUs all
+share def_root_domain.
 
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+This issue was found through random testing. I used coding agents to
+help write this patch.
 
+Fixes: e4099a5e9294 ("sched/deadline: Fix up the smp-affinity mask tests")
+Suggested-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
-
-Changes in v8:
-- Move pinctrl-0 before pinctrl-names in the channel nodes, matching
-  the property ordering required by dt-check-style.
-
-Changes in v7:
-- Model each channel as a single controller node: the pwm and capture
-  child nodes are gone, and the function is selected by the
-  "rockchip,pwm-mode" property of the channel node.
-
-Changes in v6:
-- Model each channel as a PWMv4 controller node with function child
-  nodes.
-- Add a PWM generation child and a capture child per channel.
+v3:
+- Keep offline isolated CPUs of the root domain in the check (Mathieu)
+v2:
+- Test rd->span & cpu_active_mask instead of rd->online, and fail
+  when it is empty (Juri, Sashiko)
+- Update comments and changelog
+v1: https://lore.kernel.org/all/20261207144504.294612-1-keisuke.nishimura@inria.fr/
 ---
- arch/arm64/boot/dts/rockchip/rk3576.dtsi | 208 +++++++++++++++++++++++
- 1 file changed, 208 insertions(+)
+ kernel/sched/syscalls.c | 38 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-index 9d9e9d7868a0..aedd655b5609 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-@@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
- 			status = "disabled";
- 		};
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index d12d3ef9cd1c..883343d57b0d 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -510,6 +510,31 @@ static bool fair_params_changed(struct task_struct *p,
+ 	return false;
+ }
  
-+		pwm0_2ch_0: pwm@27330000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x27330000 0x0 0x1000>;
-+			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-+				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm0m0_ch0>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
++/*
++ * Return true if @mask covers the active CPUs of @rd and its offline
++ * isolated CPUs, and false if @rd has no active CPU.
++ *
++ * An offline isolated CPU comes back to @rd when it goes online, while an
++ * offline housekeeping CPU goes back to another root domain. Keep the
++ * former in the check, so that @rd is not overcommitted once it is back.
++ */
++static bool dl_rd_active_subset(struct root_domain *rd,
++				const struct cpumask *mask)
++{
++	bool any = false;
++	int cpu;
 +
-+		pwm0_2ch_1: pwm@27331000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x27331000 0x0 0x1000>;
-+			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-+				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm0m0_ch1>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
++	for_each_cpu(cpu, rd->span) {
++		if (!cpu_active(cpu) && !cpu_is_isolated(cpu))
++			continue;
++		if (!cpumask_test_cpu(cpu, mask))
++			return false;
++		any |= cpu_active(cpu);
++	}
 +
- 		pmu: power-management@27380000 {
- 			compatible = "rockchip,rk3576-pmu", "syscon", "simple-mfd";
- 			reg = <0x0 0x27380000 0x0 0x800>;
-@@ -2809,6 +2835,188 @@ uart9: serial@2adc0000 {
- 			status = "disabled";
- 		};
++	return any;
++}
++
+ int __sched_setscheduler(struct task_struct *p,
+ 			 const struct sched_attr *attr,
+ 			 bool user, bool pi)
+@@ -643,10 +668,11 @@ int __sched_setscheduler(struct task_struct *p,
  
-+		pwm1_6ch_0: pwm@2add0000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add0000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch0>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_1: pwm@2add1000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add1000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch1>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_2: pwm@2add2000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add2000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch2>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_3: pwm@2add3000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add3000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch3>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_4: pwm@2add4000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add4000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch4>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_5: pwm@2add5000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add5000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch5>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_0: pwm@2ade0000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade0000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch0>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_1: pwm@2ade1000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade1000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch1>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_2: pwm@2ade2000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade2000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch2>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_3: pwm@2ade3000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade3000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch3>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_4: pwm@2ade4000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade4000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch4>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_5: pwm@2ade5000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade5000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch5>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_6: pwm@2ade6000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade6000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch6>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_7: pwm@2ade7000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade7000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch7>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
- 		saradc: adc@2ae00000 {
- 			compatible = "rockchip,rk3576-saradc", "rockchip,rk3588-saradc";
- 			reg = <0x0 0x2ae00000 0x0 0x10000>;
+ 			/*
+ 			 * Don't allow tasks with an affinity mask smaller than
+-			 * the entire root_domain to become SCHED_DEADLINE. We
+-			 * will also fail if there's no bandwidth available.
++			 * the active and offline isolated CPUs of the
++			 * root_domain to become SCHED_DEADLINE. We will also
++			 * fail if there's no bandwidth available.
+ 			 */
+-			if (!cpumask_subset(rd->span, &p->cpus_mask) ||
++			if (!dl_rd_active_subset(rd, &p->cpus_mask) ||
+ 			    rq->rd->dl_bw.bw == 0) {
+ 				retval = -EPERM;
+ 				goto unlock;
+@@ -1145,11 +1171,11 @@ int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask)
+ 	/*
+ 	 * Since bandwidth control happens on root_domain basis,
+ 	 * if admission test is enabled, we only admit -deadline
+-	 * tasks allowed to run on all the CPUs in the task's
+-	 * root_domain.
++	 * tasks allowed to run on all the active and offline isolated
++	 * CPUs in the task's root_domain.
+ 	 */
+ 	guard(rcu)();
+-	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)->rd)->span, mask))
++	if (!dl_rd_active_subset(rcu_dereference_root_domain(task_rq(p)->rd), mask))
+ 		return -EBUSY;
+ 
+ 	return 0;
 -- 
 2.34.1
 
