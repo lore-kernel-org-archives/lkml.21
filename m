@@ -1,85 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895278;
-	b=jWxwi4ljeQfRGbsJzprsl3J5jkLve14/B8flqi826/08fx9leqgU6FkQWM9wOh9Yd46D
-	 51R6zYg4/if9bVFN0NzyrG5o/l+gWU0nJHk2cV5ClJaxKzpB3MGpj5+C2FrXOdRXDJ0tI
-	 ZABzCKaSB+SZwngVPfFy7e4H/ciT5ZaDmdeWHmoKsRWkC4YZm+Yzd77bjjK213wNWP7W8
-	 63HJCQC26+HeV9+wpS8rTuhui4uVR/xeuY79QqgiH/GPgWRb0iib3b695y/zA3AtPL5/I
-	 VHcKpMVfNaBW15HLLHGICScsu/Wmxk5LaIOjglELy3sc72wBmgBXlv6FyRnhldhDRVw==
+	t=1797895284;
+	b=F9r1K0a+nOukzTWikjyRjukU3We+MATygJ9aWOfMhvEexbBhUakumb2Mswv39exx9zQA
+	 kwAYvDMj5VPz893vCtFJhBRsI+yRLRKG8/ozjHP1JMACXbkq80zFFJn57YZoncIX1HYlf
+	 4810Ah0ych1ist9HuYeRVTEhd/3t7Don9Q5wgGekHSO/5u9DdS39pKiQXl1vHgJvW0YKV
+	 Ja2Db837i0dkg9cBGmtIhkRQPADM1shZzV/X5YMRS70GOpyHTleohHfhIKwHK9yxn3YmV
+	 oGzsjvvqA8hmnv+1x8lLKHwUGYMk2w0sS5DixSK3Y378liD3CKicZz+BjlYhmFvS3SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895284;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=25DqYxSoZCJk3k26cr452smPNhYNEGU0nvL/fTKi6Lw=;
-	b=cotgLJHOKdgis+lYs/O7OQfkdLWepP19G+TnBVegU2om+mLGCRbA6pkuYYwbq9o76wQm
-	 jiiaiS/q4IbEqkaxEeg5nLvYHLR9Wz7QEMYW0J3t6fxagsZr08KMZWeDetJyXGkLBu9Em
-	 AC4klkKK6EimLRKKqozheRazFUdxAXPlapCzl8jI1TE3Ynwv0zHDHccSVCaZcpTUu3DZk
-	 hEGKbQvUDXBBL/+9x8wjltO4pLG34Vn5pnoQW7YiwpSVcyKuAv3SIYcdqRDZOLWJxWTO3
-	 knr/piAbXF8fst2/wVpElSLV3bYnlmzFpl4/9SR6Ko8tJpWR2yNLIByCWJ9ItKt4Fgw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0vzuHQsJESL614eZKJ67cW+2ZRWl10ntrwSGGl5fS5U=;
+	b=0wzvyJD3RUwU6brHjUpDeMiMg4fWYusqdT6LY7+nTw9+X7DhHeym5T1RYRMiA7vkYKAK
+	 P4mErhDnVTIB2FEdtaAP01F1I7UmlBipetTM/Jmab+AB0TMovalkOUvWxnJNRHCXFvryV
+	 HskMTeWn9T5urC5v+kgVTQRawc8kr69a9+sOmZxzI+TRZCBJmoTmf2r0GlWKHTrhL5nCe
+	 mM1l7ey5r0dC7GzP8YfQ3iNPabQDgw/PixcQQPXEIqrQx61XIXmkPi47eu2lYyocgk1q7
+	 Dgz8I2e8ss8JkmmHbfimZre5u0zfyQ6TodOSaGWihXGX2a9tX+t8oumXCO4pon9SBmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tle.id.au;
 	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=OcY0Pb6u;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=SnZH58TY;
 	arc=none smtp.remote-ip=209.85.214.171
 Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAB3606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAB3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B106D606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B106D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=OcY0Pb6u
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f596345d15so1467205ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:21:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=SnZH58TY
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f712c0186cso1551845ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:21:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797895277; x=1798500077; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=25DqYxSoZCJk3k26cr452smPNhYNEGU0nvL/fTKi6Lw=;
-        b=OcY0Pb6ucc2YRYcgLhUj/DcVnI5bAayAHrM3QkgHjEozxrwcjOM2GqjAbeHt+Ilpq3
-         u5jKOug+U7oLv6ChxZepLP6eG1Cfc+4OrcjS69H31ycUad56aZ1l2x/A7SLeuO+ng9ec
-         9rhko3+2uo+nDo4h3hYzSfZ6D2p5Iri6zzt0MkS48TPyaOAyHkPd/pNmFcy/8wyVhKBl
-         BClvDTdThI+6oFCP4/y9J6CuHg5H3wFvWLvUHqFUZiRIBHXLhe/7MyQIi966umSwao8V
-         07oEz41kQCn/Kb2Zi3FUhVlMF973R/6ILWwBg5nFcwwTQ4bztQRiEbI5TjZW+j3r8cA3
-         rJRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797895277; x=1798500077;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=tle.id.au; s=google; t=1797895283; x=1798500083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=25DqYxSoZCJk3k26cr452smPNhYNEGU0nvL/fTKi6Lw=;
-        b=JG17Ajx2evXUPLr6LtZYXrZM++EzlmA3BzI47HIKp6PhnOir1EEYfRZG+iouDmPgSY
-         puNqhF3hnCzJke9UL0biJzSZrbQ5jmbVr0LJg9xrZ1i7uabHPlfBRkC5w7I0Qwwo1z+V
-         h+5/Is6RayucZraKI+FM1yoUFo3KobSPOvoInl4putdcyGBbu2Ay8NQcDf+rBeBgPLUx
-         7W4ThatwQH9EtCn7RPu05sDFXMZAxANDSy2c3G3fkz8HWTHjR05i+b8tjJ1z72gpAeZE
-         RLNzyxs8HP8GaU0/sjtsy+lsSfVZ/NDVZLFLYi0E3JOfKBmdH5wU59HUUS2plUz8JMBl
-         mT9g==
-X-Forwarded-Encrypted: i=1; AL+hErFX7iJfbTzffYTwkkAxAFMZ81ZO+PMQDQa5bTFkOIW+e8AdgprUENTP4JI+rm7ynF7rURVjw0aogvK3+eE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrJA5XTbCHKq6OSoZFugc+Zrfn4JGQayxEaSBppDbctZhcOG6n
-	RLZIEoxdRU3yEIjckWL2JGo4xvxc2ysoagZzf1D4F0EwiHtLEzqd4rjUPMo+aEvr2Sw=
-X-Gm-Gg: AZFdTZc/DofVN+0N/uEFNmJNzbRIAaoF/UrK7exSM2IEro1ra9qL99caOZJuRMZZhHN
-	51+VRxVnXw/KBLJh125jwXonFVyIvYGyKu4zXG3TRHTi6wTiKDJRnRVGJKVzkk4Eq1gneA2OvMM
-	XAHNLkW9u3UoCmBHPReDIKMsB2eYH/QNyZTeOnF/CEvYHaVDGuOKSZdNNkB06OtVmfW3g4b+rYu
-	vLkTByL2CsmtE4iItuD33spTeiM5tsKdmoHIem18yKAty0QdTZ64Fr8Dw11h7FNIxjf1UdtmLuf
-	kQeZKJaRgkiEeEpvvAnU2JaqVun0SX21cNDGoVE30zP2ISyb75GlQqG1DxHW1elSfpan2z7aum8
-	MhJ/EsG6to76lW7pQ9R8JTO/zeggAt6XA7hKElYPANY1Mp5g1Zj2CPSs9LAM7ETmenAcGOPzNZY
-	pvJcHwKsns3n1nk/Fi+cVRTbbPrXk6DcqZa5wwAx9YijpA1gs2CdLyu3HGf2eyz7WW6V951nagM
-	fjya0iQRtDa0lGk6S0pE+wUU5S23DZrzAXvTQ5GAjnU7pnKBjg3unZfgxbgKMG1q1nsVxDzY/WL
-	FcaX3l0gCmwVxu0t5mAnwHFrbBO2Eaa04WUAEJ25xexA6nKiOHzFpuHBWOxb2GcpHgI9e7uEU2U
-	YEOHQ3TczntBIdxuJWuI46dIoz+L9ZFrkC8llpG4+XhnNXp9IxuWSzUKFnOAjCY1GjRqW5ETvof
-	1uwuyyl7Bkm5FxvcI=
-X-Received: by 2002:a17:902:ce01:b0:2f7:6094:2dba with SMTP id d9443c01a7336-2f772373407mr907345ad.57.1797895277223;
-        Mon, 21 Dec 2026 15:21:17 -0800 (PST)
+        bh=0vzuHQsJESL614eZKJ67cW+2ZRWl10ntrwSGGl5fS5U=;
+        b=SnZH58TY+ib3pdNBLQL5EGt8yPGDUi/vZkrPtHlaOmHakLkddJ7fLRoWpdMyA6wdfW
+         XPxHBOlPfb5WhCIFdupfKDRt1D+xtjluiIug2r5XnAiZnG59RA5r1eCWfOavy9AKCE1x
+         vSoLkZejfelwvWD2TmoD9XrXb/XRIEQScvnVCVmbkE5ltKCR+VCDsP8VJYbm7G8TDihA
+         757mxRNVI+X9WqJt0N3wR3nT4ul/IdWtml7FY93O+kp+BhApeytoQAp+uUVfRwuZNkW4
+         xQmhSd7l4hTco7QBsvlEJSEPx+LX+aMAtiXsxq64smn0BhIvqeKUdrRQFVgQrGoTVW80
+         gBtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797895283; x=1798500083;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0vzuHQsJESL614eZKJ67cW+2ZRWl10ntrwSGGl5fS5U=;
+        b=k2tisIirT2W7wg55aAzXrIvz2ImLu2yM4+F55ftK7grHNTEfCffYQp2D3Nj3nV4gHS
+         dux0Pqo33KiGvKihV7q3343+eoun9afeFSwxNHq+K+qRMyuAnEGMRWMK2kxMDGUOY0eD
+         YyWlnpYc+6XaxzdBP75uFbEn5q5w9AVcJpOtuNyiCH7Qq8eGX18gDtvf19qptoE1TCW8
+         vUZgdT2lIrYjuGQqklxmeDzbkq7LJ3k+twolIOLq4DDHesHuxzsSX69HXtNFL0p7WCAY
+         HGiHqkF4M6L0o4eMSBjTW6i3z+hZ68mSdRwf682bVyFvkw1+XcpQZ1FaTNasx2+s8vkB
+         9iuA==
+X-Forwarded-Encrypted: i=1; AL+hErEurKwQO4UkeGjjpRbpl+yEOa16/7NXVVM5G1b65kCOkNTfq3G3vtjEZoRjElOg2dROaR3APriDHBTTTrE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxHPDL0bBQ/ys2oi8lcLO7FDXtL6IB7TgHyubcMbWmprodDhhj
+	FR9UZefxcPOHFY2i9Z/KnZRmrGw1xvjuuvfvxUSRukUXsXpVWKhkU2BtRdYaT9nrHPs=
+X-Gm-Gg: AZFdTZeCsj3A2KOFKGCsyWYASpSkqrpu/3rTxM64QPdSUxTJbzVqORallRnLI0P8s66
+	2t3WUaz/YzNtZAqvAHW3sqLuTFcaWIT0YAnUpvZUOQHzXJSfTHdrtAycp8HC/vFFxRTDr5FPUWI
+	5bCMycGEyZ5+Am4J6vMvjUkl2ftZlBtuw7fxUl2RMp2FjI0t/DYoIivFRxmwtNYQWIoQqhoui1S
+	eUx4a1U5CfMdVvVhxBFsFEhR9Blhgp6bf0TxQxlPII46cbiyjQpnNidokR3ACplBxvD1r5E6OJk
+	thOMwPLaZrnc0geTKIIrdXVVZ12S/3s+bnSipl7hTOdtOpup2/X0n0llaOP1Kg1NW0+XCwHbyQt
+	K72H1/0aZOQO5bovWYNso9wHpukub4hGcVjhna70H6q59UymG64Ktpidp53SiOAkIiYLEOmmDs/
+	mOX9hwriywfETSpoRN0Edx60XKx8RnfKtmpFvahIiB37giI9iUPZ8djSHI4/HyPbDzN332wBG5V
+	QhaCG006f4o7jEjx0A544pyus0lC8oeS5BCOuaTXdw/8n34SAIzS9QzYRcxEgrFT3kSq1u2xmo9
+	T9R0viiGYQ/dlfl+mShrOyrK9nas/Hv7/S4fabsWFSh85/axnlbvn1Qa7qxJd9GdbqpV8kTjjkb
+	n2Sx2voQuPa5ttjDzcydpyMfJ7gpojWBsOA/+BQBKG8Zolj2zmaOVpBpwhx2yGKCxOV3MsBMncY
+	vzHAldZ+NGhnsQqf/c9efCPyUgvQZor07rYs12
+X-Received: by 2002:a17:903:230f:b0:2f7:2f2e:4288 with SMTP id d9443c01a7336-2f7722ca1femr798855ad.33.1797895282993;
+        Mon, 21 Dec 2026 15:21:22 -0800 (PST)
 Received: from MacBookPro.lan (2403-4800-34cf-9200-e096-8d40-4dd5-751d.sta.dodo.net.au. [2403:4800:34cf:9200:e096:8d40:4dd5:751d])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm54448395ad.32.2026.12.21.15.21.11
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm54448395ad.32.2026.12.21.15.21.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 15:21:16 -0800 (PST)
+        Mon, 21 Dec 2026 15:21:22 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Michael Ellerman <mpe@ellerman.id.au>,
@@ -96,10 +97,12 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	Sean Anderson <sean.anderson@linux.dev>,
 	Andrew Donnellan <andrew+kernel@donnellan.id.au>,
 	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 0/2] powerpc/io: Speed up the I/O block operations
-Date: Tue, 22 Dec 2026 10:21:03 +1100
-Message-ID: <20261221232105.3275-1-8@tle.id.au>
+Subject: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O block operations
+Date: Tue, 22 Dec 2026 10:21:04 +1100
+Message-ID: <20261221232105.3275-2-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221232105.3275-1-8@tle.id.au>
+References: <20261221232105.3275-1-8@tle.id.au>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,41 +115,152 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_memcpy_fromio() reads the device four bytes at a time and executes an
-eieio after every read. On a POWER9 with a Radeon RX 6600 that makes one
-memcpy_fromio() of 32 MiB, which amdgpu does while probing the card,
-take 12 seconds of the boot. The same copy takes 58 seconds once the
-desktop is running.
+_memcpy_fromio(), _memcpy_toio() and _memset_io() access the device four
+bytes at a time, also on 64-bit, and fall back to single bytes for the
+whole block when the device pointer and the memory pointer are not both
+aligned to four bytes.
 
-Patch 1 makes the three block operations use machine word accesses.
-This alone halves the time during probe (12.22 s -> 6.11 s).
+Access the device one machine word at a time, as lib/iomem_copy.c does,
+and only require the device side to be aligned; the memory side goes
+through get_unaligned()/put_unaligned(). Nothing changes on 32-bit apart
+from the alignment handling.
 
-Patch 2 removes the eieio after each read in _memcpy_fromio(). It makes
-no difference during probe, but once the system is up it takes the copy
-from 58 s to 10 s on its own, and to 5 s together with patch 1. I have
-not found out why the barrier is so much more expensive at that point;
-the numbers and what I ruled out are in the commit message.
+The cost of these functions is the number of device accesses, so this
+halves it on 64-bit. amdgpu saves 32 MiB of VRAM with memcpy_fromio()
+while probing a card that needs long memory training
+(psp_v11_0_memory_training()). On a POWER9 (Blackbird, Radeon RX 6600)
+that single call, measured with the function graph tracer during boot,
+takes
 
-Removing the eieio was proposed by Julian Vetter last year [1] and not
-merged; the discussion asked what the benefit is. The patches are
-independent, so patch 1 can be taken alone if patch 2 is still not
-wanted. _insb() and friends are not touched.
+  before   12.22 s
+  after     6.11 s
 
-With patch 1, callers that use these functions on registers get 8-byte
-accesses on 64-bit: fsl_lbc, fman and the ocxl global MMIO sysfs file.
-I have no hardware to test those, hence the Cc.
+and the display comes up that much earlier.
 
-Tested on a Raptor Blackbird (POWER9, PowerNV, little endian) only.
+On 64-bit, callers that use these functions on a block of registers
+rather than on memory now see 8-byte accesses. That is what such callers
+already get on the architectures that use lib/iomem_copy.c. The ones I
+found are fsl_lbc (save and restore of the local bus registers), fman
+and the ocxl global MMIO sysfs file; I could not test those.
 
-[1] https://lore.kernel.org/linuxppc-dev/20250128135711.1625747-1-julian@outer-limits.org/
+Moving powerpc to lib/iomem_copy.c instead would be a larger change:
+these functions are called through the EEH wrappers and order the block
+against the surrounding accesses with an mb() at each end. This keeps
+that structure and changes the access width only.
 
-Trung Lê (2):
-  powerpc/io: Use machine word accesses in the I/O block operations
-  powerpc/io: Do not order every read in _memcpy_fromio()
+While here, _memset_io() now builds its fill pattern from the low byte
+of the value, like the byte stores at the unaligned ends already do. The
+pattern was wrong for a value above 0xff.
 
- arch/powerpc/kernel/io.c | 53 +++++++++++++++++++++++-----------------
- 1 file changed, 30 insertions(+), 23 deletions(-)
+Signed-off-by: Trung Lê <8@tle.id.au>
+---
+ arch/powerpc/kernel/io.c | 50 ++++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
+diff --git a/arch/powerpc/kernel/io.c b/arch/powerpc/kernel/io.c
+index bcc201c01514..03b194e6421f 100644
+--- a/arch/powerpc/kernel/io.c
++++ b/arch/powerpc/kernel/io.c
+@@ -16,6 +16,7 @@
+ #include <linux/types.h>
+ #include <linux/compiler.h>
+ #include <linux/export.h>
++#include <linux/unaligned.h>
+ 
+ #include <asm/io.h>
+ #include <asm/firmware.h>
+@@ -125,24 +126,31 @@ EXPORT_SYMBOL(_outsl);
+ 
+ #define IO_CHECK_ALIGN(v,a) ((((unsigned long)(v)) & ((a) - 1)) == 0)
+ 
++/*
++ * The block operations below access the device one machine word at a time,
++ * once the device side of the copy is aligned to it. The memory side may be
++ * unaligned.
++ */
++#define IO_WORD	sizeof(unsigned long)
++
+ notrace void
+ _memset_io(volatile void __iomem *addr, int c, unsigned long n)
+ {
+ 	void *p = (void __force *)addr;
+-	u32 lc = c;
+-	lc |= lc << 8;
+-	lc |= lc << 16;
++	unsigned long lc = (u8)c;
++
++	lc *= ~0UL / 0xff;
+ 
+ 	mb();
+-	while(n && !IO_CHECK_ALIGN(p, 4)) {
++	while (n && !IO_CHECK_ALIGN(p, IO_WORD)) {
+ 		*((volatile u8 *)p) = c;
+ 		p++;
+ 		n--;
+ 	}
+-	while(n >= 4) {
+-		*((volatile u32 *)p) = lc;
+-		p += 4;
+-		n -= 4;
++	while (n >= IO_WORD) {
++		*((volatile unsigned long *)p) = lc;
++		p += IO_WORD;
++		n -= IO_WORD;
+ 	}
+ 	while(n) {
+ 		*((volatile u8 *)p) = c;
+@@ -159,19 +167,20 @@ void _memcpy_fromio(void *dest, const volatile void __iomem *src,
+ 	void *vsrc = (void __force *) src;
+ 
+ 	mb();
+-	while(n && (!IO_CHECK_ALIGN(vsrc, 4) || !IO_CHECK_ALIGN(dest, 4))) {
++	while (n && !IO_CHECK_ALIGN(vsrc, IO_WORD)) {
+ 		*((u8 *)dest) = *((volatile u8 *)vsrc);
+ 		eieio();
+ 		vsrc++;
+ 		dest++;
+ 		n--;
+ 	}
+-	while(n >= 4) {
+-		*((u32 *)dest) = *((volatile u32 *)vsrc);
++	while (n >= IO_WORD) {
++		put_unaligned(*((volatile unsigned long *)vsrc),
++			      (unsigned long *)dest);
+ 		eieio();
+-		vsrc += 4;
+-		dest += 4;
+-		n -= 4;
++		vsrc += IO_WORD;
++		dest += IO_WORD;
++		n -= IO_WORD;
+ 	}
+ 	while(n) {
+ 		*((u8 *)dest) = *((volatile u8 *)vsrc);
+@@ -189,17 +198,18 @@ void _memcpy_toio(volatile void __iomem *dest, const void *src, unsigned long n)
+ 	void *vdest = (void __force *) dest;
+ 
+ 	mb();
+-	while(n && (!IO_CHECK_ALIGN(vdest, 4) || !IO_CHECK_ALIGN(src, 4))) {
++	while (n && !IO_CHECK_ALIGN(vdest, IO_WORD)) {
+ 		*((volatile u8 *)vdest) = *((u8 *)src);
+ 		src++;
+ 		vdest++;
+ 		n--;
+ 	}
+-	while(n >= 4) {
+-		*((volatile u32 *)vdest) = *((volatile u32 *)src);
+-		src += 4;
+-		vdest += 4;
+-		n-=4;
++	while (n >= IO_WORD) {
++		*((volatile unsigned long *)vdest) =
++			get_unaligned((unsigned long *)src);
++		src += IO_WORD;
++		vdest += IO_WORD;
++		n -= IO_WORD;
+ 	}
+ 	while(n) {
+ 		*((volatile u8 *)vdest) = *((u8 *)src);
 -- 
 2.56.1
 
