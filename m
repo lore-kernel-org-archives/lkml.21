@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797834301;
-	b=lHvXPh1MNAHfgPRQwhyHCsBbb4KB8sl7J9MP8vRSY0hYe9h+j+ZIGE0nbZGXTOX7Q4m7
-	 VaFnKgsHd1iRBakkcJuanPcNaFe2wjmQjbuwHHTxdSlIYTF/ncrIclfi7NyIyn9un9Svd
-	 UJP++ZW/n6S3kPzl5RnzP+v0lD+N5t0zGC4q86bUlTdd5uDfLl7uvL0xfhOdcCQfv1+g9
-	 RRF5+TYaVlILVCBKvmehte2hiGsJkEVkyaviC9U1XAIbUKifAXmTwaAQsCp4pY6cjWwU/
-	 E6MXZNH8cTFSB0ktRo/LKe3L0O4GnBsNsRSpfd3hznP+QO6ZZ/U+dizjZoOHtWmuqxQ==
+	t=1797834363;
+	b=wsCCwgF0LXkYerSkBO+FIw2/XC/o2X3M+ZUugPDDkJyqlCISM8bGz1OkAtUhGD/Bqv+w
+	 cRcKvlQdtPTKB3rYcGpqiuPfg/iv5E8/vjpaDJ2q0S+Z8fvHC6B36hDUr9gX3iurRgD4T
+	 PBRLsAw5GPc36Xtz0XzGEpGnMch+0C6JnshKDmp01g9dPwxmBoVyU2F6w919dVxA4muGz
+	 /qb/pf96y9puwDu3YHHesGogRfwkFz6FFN/s5XgNM6+dnD1y2ac07VffBQeOMyp/DW0p2
+	 EfyUaKKxRp+witbwAENLT5fMj+z6U5c44Lra3RkuQJhlf3UbiQi1BsGPF6oBuHQ6e0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797834301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797834363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=taiuT4X8hY7dXVWN0oHHMGK/WoUJjl2S6cLGvz8yDa4=;
-	b=n4E3f61o/YvopXF6AIq2iVjzVoToxEOTsNfXJCaXGYeQajcQxoMwraU/BxDXVwVgBVvp
-	 Iysf/Bpb0u4HtsMGl/L2JC2RdtchwbrghSwxlqfGx1oeRdgdi/68MLcQosXfxRDWrJulD
-	 OPXuVXrmoXQ2rZhGKQ5QUK2MA0uPZxZklwtp/WsVPz/4f8MHh98pAUoz8IathXu8gthyj
-	 iXCSVgb47jOP+uvo3U0jTtY9yu3bZCfTcuMR16DbW8Fz+dVU0uGIyT4J8lw/BH90izXi/
-	 Bk433RtA8rvJVZh3vmz2GyrBhZzHB7VDYb+id154Fk1si7Mvs33ERn1rUelHMGo/MqA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QsgdTWL3jMtSmQcw4EORrOWaifVO+OcoE9RZ6GGtvWA=;
+	b=JE3qdjb1NrqmSw/a4CBc0YGkKa4Rii+qvkQtgOAxzpsOl4fSjQ3SzHXC2juxyqbnlSGV
+	 xlue8Zw+4AvQSyl5nQcLNsihRODj6HLAKr+df8ahZ7P0iW6iJG+7ckv4BVwRyPmcW6ElC
+	 RfNpDIfX9xEIsdzs4uqnRUouzuSh+ZyisMVNDFnAhv7fj/UWyo/dcTNMX97YVPDU+kmDo
+	 Not9DUTnAg4jCOYhiqYYSDz9/kK/o7EXHgH5BVxirCSmwH/FW6HXcXYgyT9UZR7ssW+nT
+	 fPMGwm8/T9TzLstttt+qsoYUR8DQI6bFp4IoU+owRzDmzc2r2iFRReHD/g7AONyYH1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1UbAevY;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmS99qJQ;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D803D606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:25:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D803D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE7B606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:26:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE7B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1UbAevY
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b7839816d1so6042557c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:25:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmS99qJQ
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-1c4e1dfc432so191005c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:26:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797834300; x=1798439100; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=taiuT4X8hY7dXVWN0oHHMGK/WoUJjl2S6cLGvz8yDa4=;
-        b=Z1UbAevYjqdytohNTNG4tR5X/uyK+9X7IeVwMcXrKDMuIHm9Gy8PPN6hluSc7RD8bO
-         xdtRNJxWFfNR34H6/mVYUP5+EaUtCDfXVCo2KeCBTiFfDGsVmDtYYGWj6FavaIdbVaDI
-         WYAfVk1RHS1abNW40KbvMQx9BVHOh5a3iiqfp4eRg3gc/Q/EmeV2ACcPIV64kGvwTG2z
-         oLHubaXvkDC2zsl5EC5EiHSw/PMSW9V0hH/ecwiTMkU3S3pGMQl9uEH/+gFf5q3CiGWd
-         ePVVT/fayu7IsTOUfYadI0sHTUEAoMVVvP2r2D32OAlZs9ECkp2HmP03m9QFly7By9Kz
-         zltg==
+        d=gmail.com; s=20260707; t=1797834362; x=1798439162; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QsgdTWL3jMtSmQcw4EORrOWaifVO+OcoE9RZ6GGtvWA=;
+        b=hmS99qJQ/+qczt3DBOMA4sDz6zpa2xWx4Vo5cn8ZD5XW8Sg8VoVFtVThcTuQrQDblB
+         Uln0Uh+yLFZd+qeesHcjTiLmaUPD8/wAN+PE2TeTfG8+11QIrQPbHd5M8NGFieZqnILz
+         O6x09WIp6Ge7GDM+7GDdZCMQITNHI0wIx6u6+CIAaW+EUnPMa1nnRvgkJZOrpyuTJCEm
+         4qUoCIubdU4+ScbXYxYn8DONs9Ftm7XAm2DbfjZhvXN/gBmHaENai9bBUD5Yz0WtszHs
+         tGtvIVwrRKroLOPKZg50OxMa+Y7cKr+VryIX1b48FUg4hwErnWT/kcXLf1fPRhsAp9or
+         svhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797834300; x=1798439100;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=taiuT4X8hY7dXVWN0oHHMGK/WoUJjl2S6cLGvz8yDa4=;
-        b=Ip77htXEobiSQ266m/dTcRQbL1hdOB4QXZLubSnZoHyID3qTbeEt9krwJxmyV98pbb
-         KIdL0HZQSWml7H2/TESKIjbhN0MJ2al34NrU0lZuEKMJJRF4ykGv1kf+p+Uaqi4dmUfo
-         T8JcRMhrNKf1nf9RLmEX4pi8uYqjo/lRdny53SEmpK+5+U6Hkan9kenjc+Zm01qcy/Hc
-         dOl4LlvP3Y/CufQqev3zZ0mcozXWHztPL0isVXNClIc+yoPLA6G+9FYEqB3IBB7vRkW0
-         bBSK3kfyDRQ7rtnTKXu8fQN+oInzi/jyJSqKnJ+h7WNdENVC5VkS81RkxwhnAhIp9LjA
-         /GEw==
-X-Forwarded-Encrypted: i=1; AL+hErGuoFG8e8s/5OrnSa/GbhK5BojwzQ1GzHL3IF5jn8u4jZ35ldcVFyY0R34WIKlf+WFvZH03y16eOJHJmec=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGza2jsD/r5TOKrpZPU2YRkAErjSZ1KmvZBHs5NO54fntFe/bGf
-	ekIGvVx8hDbWPf6CHMcf9f+3UtwA5ccseKgCVZ6l8YwaMoQ5P1LTdHH+
-X-Gm-Gg: AZFdTZfjkM30z/wbrkSXBTv499fq7qTk1phqIHYyDI7bTbXTs6hFPRXziAA1afvMeHe
-	ImfN3N72HifZkbysM3nEikui2JqGRVM6YhksZgpuRnJJghK52uasPA7O208/gU2vd74Bhc/VbJF
-	fK85HBUL+4vbWjzs6GLrHUu7LAvDgofEz6Tst6XtVStK75wxLKb379uvhSsMV7oxaKIcb1PCCrZ
-	RGDDFUqt12L1FFftQydRPpywc6ge8tWOsRoVfbGQxfog2K1SVoZgxPAeRdCq73FBiC5XglCyOk3
-	Zmr9kQd/+VXj/sSHdsLCX8kd5TaIAZnNk1Djht2Q/ETREA6RFi4JkGMSf42Ltj2H7hxWmXCHY+z
-	dLnfpEy3xiJ9IdAhqWBXTxNdgNw7wMfpvHpLBCuRm/PCvixYKb7oN3+vldRYuEl1LLmNx+5nYxu
-	1HJIf+uygWwO6w/Bz432W4QGMCqIpGLZqnL/2LDvF0NVvkKHlX1UpwSGOXDd6wEtE/GrBwNF960
-	RVztrhJ5ZDReCbrbisNLjciJP65d4b/x+WYkFq7ISwa5gw8DzR3z20b8rImMqUHzVQXTGf/ToGw
-	UzpdIBAWsLZyFkUGpBg4IGRM9gXZ0wBPR0a5OwIgMaCgVEW1arpDFEDq7Bm+Fuyvm5q3E3HGi/8
-	Bz/x46f1DTI2gIlHn
-X-Received: by 2002:a05:7022:1405:b0:1b6:b42:34eb with SMTP id a92af1059eb24-1c14f186b3fmr6911903c88.20.1797834299985;
-        Sun, 20 Dec 2026 22:24:59 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm22316860c88.0.2026.12.20.22.24.59
+        d=1e100.net; s=20260707; t=1797834362; x=1798439162;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QsgdTWL3jMtSmQcw4EORrOWaifVO+OcoE9RZ6GGtvWA=;
+        b=lUcFrLzr3iDJqln/3rZwRFbQsX5pZVih8P+3Mhs8BpnfnGvJXl23PCTgieLbCyVSk9
+         k/3eDKv9B+pQqceU6mlEy8s8ZeI/jj+mRucI05prmf1io05qAgm9tHLbW6S4vQ0A8f4H
+         qm7QDIrX0CSYp6+T/MogwUaM+8I/1OAt+HTwl3oUsEPnlsxuZyNIlKEh/UAgCTh1iKim
+         9EYPWulpZCBpmP4g2DPXvgrugkshojtyrGTW2188Q+atxcX5QrS1J09nY845IibfFJn2
+         K4K3Y9Ojjqcw8nWvg6cOnTNeQvh116gL0OXm1/WEkX2TuZbBZcyDi+55a+nStLWV35m0
+         ryVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGOZ1vQ8M6T98FeFyql8U6Sd0MHNesLW5a30m3xc8qkb9t1oNV5v3UMl66JDAdyzzIkXN4XgahQOkeKSz8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWR9OzB6rG/+DDaK4CqA/3hngH18lMAe8re/A9JYIyjQ5aPEp5
+	4EbRCvyNsM9JITjIeusm35L7SlHtSnoh73YY5GWxu39KZvIPT9K6kugd
+X-Gm-Gg: AZFdTZfsWnhhrr0/OIZrd+Y9wIz1pO93D3QClVG0Jx8ZYOXoO11oTiwawJrxHD0mUHY
+	aIkBdLCsjY35HP7yDnlETS0p5eEqMdmQkXr6n6UbXIgKZLE+DkhFDIDSUjqs93KI6NheYgTXzuC
+	BXaXDoRdS4VqAPMzVRklzGdZSE7uKGgNbj1Jr9Xu6h0bC1XgqtgsTo93LWRxYd5sXs5NtDMEGct
+	Udgw+ZwDD4WDuRrAp686ACeLa4r6p7A0nUKhGLjnNKrkPHx95VOepKu6Bhn5ozdvWWa/uH5tpjM
+	JJGofTQsqW9w4ZD645Nadnd6E7+RSbzgRincXn5JfFQEA45jndJ1LU8fqvjV5ngF9aA/BsLv3Al
+	wyXiUsG0z26NfvWxUialRGNUETCusy55YtP64zmdRKaHBB8JV7RZDL01tdM3/Rh8GdsLyX6yDut
+	gjfGY0jw/AU9M9lw8itG3k6u7EcuqRWkwuLt5sbHBiRanHa2scCd5zhqG0ITd9Wr1liaKly16vl
+	wwEmBGu+AR7leQAsPbJtbmDV0zExLB96gi3JalGQKFLLOIdP4BzHKtu85cGlBt9jVshUgr01e5m
+	nn7yXE8HBfaFO2ydjKVvfxuVK+bfNe4UyveUHFqfvpF/zGXGgHDa5dyVX6sscz2KXgdSqHNc3BK
+	9rg==
+X-Received: by 2002:a05:701a:814c:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c1c1a16d30mr5743289c88.9.1797834361677;
+        Sun, 20 Dec 2026 22:26:01 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm20819715c88.13.2026.12.20.22.25.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:24:59 -0800 (PST)
-Date: Sun, 20 Dec 2026 22:24:59 -0800
-Message-ID: <92ad2e1432ed562377e51ea76abefda3@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Pufan Jin <cyan2254650260@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Doug Berger <opendmb@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Yixun Lan <dlan@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	linux-gpio@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/9] gpiolib / reset: resolve GPIO references via gpiolib
-In-Reply-To: <20261220101410.70485-1-cyan2254650260@gmail.com>
-References: <20261220101410.70485-1-cyan2254650260@gmail.com>
+        Sun, 20 Dec 2026 22:26:01 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] RDMA/mad: Wait for the CQ work before destroying the MAD QPs
+Date: Mon, 21 Dec 2026 06:25:47 +0000
+Message-ID: <20261221062547.894540-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217123922.GU32164@unreal>
+References: <20261214170657.977974-1-zhangjiayi1014@gmail.com> <20261217123922.GU32164@unreal>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,34 +102,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Pufan,
+On Thu, Dec 17, 2026 at 02:39:22PM +0200, Leon Romanovsky wrote:
+> On Mon, Dec 14, 2026 at 05:06:57PM +0000, Jiayi Zhang wrote:
+> > When an RDMA device is removed, ib_mad_port_close() destroys the MAD
+> > QPs before it frees the CQ. The CQ work is only stopped in ib_free_cq(),
+> > so a receive completion can still be handled in ib_mad_recv_done() at
+> > that point.
+[...]
+> Why is this a MAD-layer fix rather than an RXE fix? RXE was expected to stop all
+> activity at that point.
 
-On Sun, Dec 20, 2026 at 06:14:01PM +0800, Pufan Jin wrote:
-> This series moves fwnode GPIO reference parsing and translation for
-> reset-gpios into gpiolib and adds explicit bank ID support for
-> multi-bank controllers sharing a single firmware node:
-...
-> Changes since v3:
-> - Rebased onto gpio/for-next (7744d7b5ca3e).
-> - Replaced v3 Patch 2 with explicit bank ID support on gpio_chip and
->   gpio_device plus 3-cell software-node references as suggested by
->   Dmitry Torokhov (Patches 1 to 4).
+rxe does stop new work: rxe_flush_qps() moves the QPs to the error
+state when the netdev goes away. The problem is a receive completion
+that was polled before that. ib_mad_recv_done() handles it in the
+core's CQ work, and at the end it reposts the receive buffer with
+ib_post_recv() on the same QP. ib_mad_port_close() can destroy that QP
+at the same time:
 
-Thanks for picking up the bank ID approach. I left some comments on the
-individual patches.
+  CQ work                         ib_mad_port_close()
+  ib_mad_recv_done()
+    (successful completion)
+                                  destroy_mad_qp()   /* frees the QP */
+    ib_mad_post_receive_mads()
+      ib_post_recv()              /* uses the freed QP */
+                                  ib_free_cq()       /* stops the CQ work */
 
-FWIW, I also worked through the bank ID, software-node, and multi-bank
-gpiolib-shared pieces locally while checking the corner cases. If you
-and Bartosz would like to split that part out into a prep series so this
-series can stay focused on gpio_device_find_by_reference() and
-reset-gpio, or if you just want to see it for reference, I am happy to
-post it.
+The flushed completions are not a problem, because ib_mad_recv_done()
+returns early for them.
 
-Thanks.
+This is not specific to rxe. ib_destroy_qp_user() frees the ib_qp in
+the core, so the same handler uses freed memory with any driver. On
+rxe, WARN_ON_ONCE(!qp->valid) in rxe_post_recv() only makes it
+visible. Commit 770b7d96cfff ("IB/mad: Fix use-after-free in ib mad
+completion handling") fixed the same ordering problem for the PD in
+2019. Its KASAN report, on mlx4, was also in
+ib_mad_post_receive_mads(): CQ work was still running when the PD was
+freed.
 
--- 
-Dmitry
+ib_free_cq() cannot simply be moved before destroy_mad_qp(), because it
+warns and returns while QPs still use the CQ. So the patch cancels the
+CQ work before the QPs are destroyed. If a helper in cq.c is preferred
+over using cq->work in mad.c, a v2 can add one.
+
+thanks,
+Jiayi
