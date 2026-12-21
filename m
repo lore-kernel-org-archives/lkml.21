@@ -1,129 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880772;
-	b=v4MwrI71k6NQZ26oSG9/CZWE1HqCbLaxTIUDvops7sfT02ECbt1q2HCfVzMU7+PDQjnX
-	 k+g31HUSdecXrYBwavBnCBiCHVu0soFRoZVsiMM4/OWmaTTVNO6bzZlPZuQU/qrrTJ3HB
-	 lcAYkhTpg2jESiQpvDpxCAZrd307BnpwZPA1ytFQD2tVP2ktkEMNnwXJr46es7/EHNv1L
-	 Q35M9rKgU9lEXni93kwEAFByfPmQn1kt4K4JVLyJ55Ub9iPuRZbnag6vJhYivlSZEMrOZ
-	 GXnrL3M9trLLwrLdBY2mUmN4jT8lVKWo/Q17WPRB8gz/O/ROPIC0bhFuVwanjTX4caw==
+	t=1797880785;
+	b=1482JT1ylT51olC05f03PjX0T4yrsTgAP/Sx/gXsyQeBlubRrcEKAPG85bhiyott1BbL
+	 lUseK2FalAXy4FhXgc+f3hbLmljo32lAR2MXyy470rDHZw+tnH+6CpKgQLJbZX9EJuYff
+	 apE92gN/nkG+FEXtEW8eto/ZM+zlczHm1CZ3PBJiuMIh/fX7mgr0z50zBWERJ1rQQXTKk
+	 wnnrHASBVG16TWr4kbL2W84cUNmolUqWUk356Z35NDbDdlHRr4IrbrN5z/VhlcaXxbYH2
+	 aQRof0rMK+l0yZFP0u6fkAakYwR4XUDkwkv+H9QNTxRmSVVJv1lx3epfbDcOAtOjKFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880772;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-	b=4p1FEE2P7CnqnPHnE8KXd2029WTPnW0ZHkgVXmnfDkTnupWiFaiCgHoAVTIOvQ76rBOo
-	 XLgmvkkdIcXCqKLkskmAjYMANjh5WuOTvFny47JaKZYBCP95W1BFUenewJhUjtNq5Uzds
-	 +bXA+IyCAUNiaG8PPBR8yGL3ux1GNkK+HsCnF4R5X2zuV2WWvnkezIZwqLGUZWfYIIhe1
-	 2XqFIgw+lZPpkSTFWue0dy2sdmhNe9uRv8aaXvKybYTjy1A02ZZSqF62sbn0Hf2O4YRhQ
-	 1tH9XAw2OF7bJDV75quJ+UIr5jTuKMEbewABTXUkP8gXY0AMxsFvvZqbncyDHA0COHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880785;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jj4CGbu4hmuUZER5ih+M7JBFr6LIItjB8lb5fIiM4jA=;
+	b=Cfn1PpS0Z1WVesDblqqCQ0cidF9Q+yip5SbegljGW52Q/YVl/IpkjvPtK0K8k+PliAZr
+	 JiecrAyYU71duc9OaqOsR3UKPV5mQwrXZWs1H5of79Eygb8Cz4AlI7/c9Q2xB+iT3uK93
+	 4sRZ6g7TILH3m5PjtpdvxcFc/xtaQqO3QjNihi2m6BaoCkFYM9RvK4D5F2iwm23GKIHp3
+	 gOLxaAyBFA6GkzsXovdgyljaITVo1jzJNIkDU8zSURPYt2kqIYeiZAjbypgTA0IEHcNWG
+	 shhUTxhs6N/KMq14HCU9pTgQVS8BqwgnlexeG1bcNXbe8Scz2FA6cqAeb3g+R8jwUfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f333r1jT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WL5zOKUV;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="I3ngL8/G";
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A28606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96A28606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675FD606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f333r1jT;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WL5zOKUV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797880770;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-	b=f333r1jTLaZR3nspHrEI91mbB3RRljg2/UlTaPUVAU0doGUPT9mfxRk2vJIm8C6NKcdMfU
-	y1nUoivwJ+W2lIL+NIijVo7hhoJR0TvUTTLxeB2kTXSKfPJEN3fweAWDiP6QDAkzmeoANv
-	K08HT/SzlF3t6axlhVIR5AiKQOAa+tk=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-611-uu_8gbkQN6aK3AvzwMd-OA-1; Mon, 21 Dec 2026 19:19:28 +0000
-X-MC-Unique: uu_8gbkQN6aK3AvzwMd-OA-1
-X-Mimecast-MFC-AGG-ID: uu_8gbkQN6aK3AvzwMd-OA_1797880768
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94c91069873so956378785a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:19:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I3ngL8/G
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9545d18b1bdso121913285a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:19:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797880768; x=1798485568; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-        b=WL5zOKUVNEM/V3IsyqXR9YBlvm32oXrzICFe1YJxmCK091PTdUL0fnYTnEF+HJ/HCZ
-         cTwatlZOHV4x3dPadpvDFJQ1+qQ9jmyIWvlQvMAzG+rSLAVdsUOsIuGCDqO09ANXXaQi
-         vnPX/FKEk9DNlvedWY7UB9ODuHNEsbjoZdAYPgBiWLpAjbIvahh1z2Lqjrm08JREMPXF
-         LvZG6lQe6Fv/6DkCXjCm3lKsHPvFxyBibvcIkT5kwzHe1eXK1QdKJanjz3MOuJjjUda0
-         s8eFyY6BmoETCFcodF99sA2jqwuMaYflo6T/nm68ozB9tnYjodmUYoW6YKYVqOgKKVG2
-         Ldlw==
+        d=rowland.harvard.edu; s=google; t=1797880784; x=1798485584; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jj4CGbu4hmuUZER5ih+M7JBFr6LIItjB8lb5fIiM4jA=;
+        b=I3ngL8/GlOau0YH+WXsNLQ+JoMgJ9xuc5N7WMDgcQiiRyqv3yyjq6BtEVvpbLlgQ1x
+         pUOb6CUiivs8Hw5Alkv8XU1ySZi+orEfG40vq2lfbZR7REBbQ+D2n6xg/FIgLcQe/6tf
+         YyibDxzMHhzJxvi2if1qcL05WothR+Z81naVpMTLytgVDBuqhN847F8pqq9MZNv+1rGz
+         Sb0SaYWcBoH4/3ydLtTVNbV14uwnN7OOJ/K4z22g4LRR/nLPlf2TyZ0/+DU60aH/+h0F
+         dgwgMOxF+fTeWx1i4d2SYqYdi33X61vwEIisQLuzANfm9/2PrEbdT9NZLXkCXxUaHm7h
+         Z1gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797880768; x=1798485568;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
-        b=yV2gK/+VYkIgyk5eNTPI+NdbbWpf5pN16COfq41SjuLvzgNgge1TwBpq42xowHaFSl
-         3wszfLOJcTomWCd3vmmOE8W3q76AFBKYISYM2HoFAS3us3N08ZdNqjkYjG0RP/JZZrEk
-         ABK5RXKpbMvL8CY79rfqTM/cnTLKy1SNIEfVf3sQrJZaz2ETchcyxEzUO0D53Bg4T50z
-         8tavnRAncTUUJdbslMJ/T7VCYbl02do5mVtPkLUze8wsREGH9+u8ninuEqcXhdqycF2o
-         9mnbNHjb9eewTu8yNcM7jeOGEnqZtM+D1+1EMPXI27Zy4Cbr6LaqCqbCXjfhIcyElMU4
-         UQwA==
-X-Forwarded-Encrypted: i=1; AL+hErEdbu484CykQpsqhPLBVVsBuJemBjo1aXQzjOZBZX9ni4KhyaEhoO2XbN+kji9MTPw93bShhQ4G4cmCgYU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1sYa1zRVzLb3D/NRrV9RzbqtoWGH09rx9VkRiGBPOz9bACdML
-	S+pGFfYaZxiBh0Rw1QbEpN0NsPFmY8IqPm3GG9EOVgGHM0naNx2jbKMh9BNQ668LKT6f4i/ZMjA
-	Z9nBPaGSs0GiWxZtedMJDwdPmo8JEDAUZfuWi/BUPeNnz1C8wAVi4Ky3bEq7rrpv5rw==
-X-Gm-Gg: AZFdTZdYlQRM5c+Bj4xx0mDYwqq1695puKrOT+roWPEULmTNUN2GJ1YkZkv20Y3DvXU
-	yTFdSJnoZDAvzDoTyiGexCKoJO5etSCkhkw507AW/k1SPqJGZ5D4LVuvjZIP2kUtEZMIUWRoL0m
-	VwXSBEAryMYxHC6ttuLo924MmgnqITru6PqKVWyaMQ1o0eyk4kZXiCfop/BkKUZ39qvoYPWQFdW
-	RcvKT0G0l/mczb7pGnJ+e2bsoK2aa9x+GUvrIGzu82FS3Q17k2T/NbcK1MRJGQ/fP2NQIcYthmd
-	uPjGFS2Ou43SeS5pNumwEpyFogjsgntUzXzfot9g8mNRNQG2VO08CBvp9I/jc9wsxhzjXK84a4n
-	klm2zGpcY4l0HNb0OlXJ1TN1ouRi37U6g1XaW/PUUm0arWqzL41pPGSP/OWOlchpPFklzJw0G0o
-	kooheb5gjSGWQ1
-X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490566485a.11.1797880767733;
-        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
-X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490559485a.11.1797880767084;
-        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
-Received: from luyang-thinkpadp1gen7.redhat.corp ([2607:fea8:9625:7700:a169:39fb:dc89:866])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfbf101csm631090785a.32.2026.12.21.11.19.25
+        d=1e100.net; s=20260707; t=1797880784; x=1798485584;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jj4CGbu4hmuUZER5ih+M7JBFr6LIItjB8lb5fIiM4jA=;
+        b=SVYbLyjLySTbQprapTcG8QuSiY2PoSuCHPSZ2sKF3X67YfKglU0PdPDQWP7r+QN0sI
+         2FXHoOlcQRDK9zF+WWeuy3cuIoroJdefS32k3ZsDJrqF/rcqxYPAhlB75MIZ74FxXVLh
+         GUMJbQx7OUl+n09RNpHAcYG2kMk6V4dFbefGHHOsvmg6kClPvsZR5DZsdhTySs0R9jPj
+         QHhyrrCZSRj3ALn31CasEJDOyXAxz12QhJnwSZHz1BoM+ffWbLHSJ8RV0sp4XSKAZ8g4
+         JaBCtcg4FqljFM1ntfvrB+5LZQboWAJDodIjXnOaA0PGkPJpoRrIekOlFPbTIOzuDnxl
+         J/pg==
+X-Forwarded-Encrypted: i=1; AL+hErGWPHMEnA7z0ohnCFZcV0eMvTH5x47/SGFsDdR4uEM8IzhNM44gVfmA2rlaIFGTxhWKEzzLigsT/G8lLZs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHZ/1NupEmvZ2ufHeG6uLSLp437Z9+rVdBtOYMwmfMUlZQ2+lx
+	r+nAYkGH/+gnSAqZPWwwkqWLg2HU19H/c14LHeDrLvsLm+NrnDtTC0ZLTZIETQ/3mQ==
+X-Gm-Gg: AZFdTZelEhYAJn49Z3f3e7RWEGe3GAr/NezgMvI+hQBUQ5rWVBrTQxjlKdMfshZeht1
+	2Yxmn+p04Pdm3nrtMmaDZ5MH6EiOUKb+k5MxulG9Qr8qAz3okfBfZKLaIuXTcY4XwMYhL3LdaOb
+	ZRREujymNCE5MK9pUMfvfWGUha277pFzFuqnljKnIp6/hP0zgXvwUcPbpZfO8teSn4DnEzTcyKW
+	9G8tGrxRDipjLv5fZStGklXrtocajSQEsq6QSohxG5/haoslaIfQTUODpkTzb9g81MtfHrW1agD
+	nRnuNkD+1KKwCWLgsrNcL+aBiwrp2hBDopbnNdPdrcihUFeLVCkWLSSc8n+WeiVpNWPZo07Pyvl
+	F3zghG6KfmBjoT+C9rMj2eXj+n9z9waxxx2ZwIQ5TStXbRnDHLdFnttv+woPHcl3E+yGq7he/CG
+	pkF/V/w2ogZE9NLU0rXj1ok5C5TrfNauhPBB3QOU4or1wB0Q24G4IcP2diuMAXMYKYlx1Lxrwhb
+	OinUT4yY8B5FTmCmNUuNvVawpTlLbm74OifDl1xqKKCHTyoBoshPVKydWG/BDD+gj1qAGcoA1B2
+	RBV8OblMd0I5zva7kYZ7nMmiYwrT0jzGHDZzSkazni2crpJQ9sjOue0jhrRqR1MmIt6UKaOOLul
+	nqdpyxhqLoqRL4Stwaxs/48g8gUMOWRDJ49d051c=
+X-Received: by 2002:a05:620a:230a:20b0:93f:5ab9:fda7 with SMTP id af79cd13be357-951de08a300mr1133123985a.42.1797880784183;
+        Mon, 21 Dec 2026 11:19:44 -0800 (PST)
+Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm614293985a.24.2026.12.21.11.19.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:19:26 -0800 (PST)
-From: Luke Yang <luyang@redhat.com>
-To: Ryan Roberts <ryan.roberts@arm.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	David Hildenbrand <david@redhat.com>,
-	Dave Chinner <david@fromorbit.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Jirka Hladky <jhladky@redhat.com>,
-	Nico Pache <npache@redhat.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH v4 1/5] mm/readahead: Honour new_order in page_cache_ra_order()
-Date: Mon, 21 Dec 2026 14:19:24 -0500
-Message-ID: <20261221191924.2189682-1-luyang@redhat.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
-References: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
+        Mon, 21 Dec 2026 11:19:43 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:19:41 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v11 2/6] usb: gadget: gadgetfs: isolate ep0_write()
+ buffer and reduce setup race
+Message-ID: <2a014be7-e345-4eef-a15a-52f339589aa1@rowland.harvard.edu>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,39 +102,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
 
-On 05/05/2025 14:00, Ryan Roberts wrote:
-> On 05/05/2025 11:09, Anshuman Khandual wrote:
->> I guess performance wise this will be worse than earlier ?
->
-> Maybe, maybe not. If higer order always gave better performance then we
-> would always surely use the highest order? Order-0 is a bit easier to
-> allocate than order-2. So if the file actually isn't being accessed
-> sequentially, allocating order-0 for the cold cache case might actually
-> be better over all?
+On Sat, Dec 12, 2026 at 11:41:16PM +0900, Jing Lin via B4 Relay wrote:
+> From: Jing Lin <kayano050408@gmail.com>
+> 
+> For a delegated control-IN request, ep0_write() prepares dev->req and
+> copies the response from userspace with copy_from_user() after dropping
+> dev->lock.  A control request that arrives during that unlocked copy can
+> point req->buf at dev->dev or dev->config, letting copy_from_user()
+> overwrite a descriptor buffer, or supersede the transfer that userspace
+> is responding to.
+> 
+> Copy non-empty control-IN payloads from userspace into a private buffer
+> with memdup_user() before calling setup_req() or leaving STATE_DEV_SETUP,
+> and count setup callbacks in dev->setup_generation so ep0_write() can
+> discard a superseded response after retaking dev->lock.  This eliminates
+> the copy_from_user() race window, leaving only the unavoidable window
+> after dev->lock is dropped to call usb_ep_queue().
+> 
+> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> ---
 
-Testing the pread_t100k and unmap_rt128k libmicro benchmarks reveals a
-regression of 10-37% on x86_64, across five host types. Both tests
-re-access the same region (under 128KB) and never reach a readahead
-marker, so the page cache stays in order-0 folios.
+A few comments...
 
-pread_t100k, 1 thread, usecs/op (lower is better)
-unmap_rt128k, 1 thread, usecs/op (lower is better)
-good is the parent commit, bad is this commit
+>  drivers/usb/gadget/legacy/inode.c | 69 +++++++++++++++++++++++++++++----------
+>  1 file changed, 51 insertions(+), 18 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+> index f2047e9c0..024bae89f 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
+> @@ -143,6 +143,7 @@ struct dev_data {
+>  					ep0_req_queued : 1;
+>  	unsigned			setup_wLength;
+>  	void				*ep0_req_buf;
+> +	unsigned int			setup_generation;
+>  
+>  	/* the rest is basically write-once */
+>  	struct usb_config_descriptor	*config, *hs_config;
+> @@ -1299,27 +1300,55 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+>  
+>  		len = min_t(size_t, len, dev->setup_wLength);
+>  		if (dev->setup_in) {
+> -			retval = setup_req (dev->gadget->ep0, dev->req, len);
+> -			if (retval == 0) {
+> -				dev->state = STATE_DEV_CONNECTED;
+> -				++dev->udc_usage;
+> -				spin_unlock_irq (&dev->lock);
+> -				if (copy_from_user (dev->req->buf, buf, len))
+> -					retval = -EFAULT;
+> +			unsigned int	generation = dev->setup_generation;
+> +			void		*kbuf = NULL;
+> +
+> +			if (len > 0) {
+> +				spin_unlock_irq(&dev->lock);
+> +				kbuf = memdup_user(buf, len);
+>  				spin_lock_irq(&dev->lock);
+> -				--dev->udc_usage;
 
-Host                    Subtest       good    bad     delta
-----------------------  ------------  ------  ------  ------
-AMD EPYC3 Milan-X       pread_t100k   1338    1840    +37.5%
-AMD EPYC5 Turin         pread_t100k   1338    1840    +37.5%
-Intel Xeon 8351N        pread_t100k   4025    4765    +18.4%
-Intel Sapphire Rapids   pread_t100k   3587    4206    +17.3%
-AMD EPYC3 Milan-X       unmap_rt128k  5411    6618    +22.3%
-Intel 2S Xeon           unmap_rt128k  9632    10622   +10.3%
+You should keep the increment and decrement of dev->udc_usage around 
+this memdup_user() call, just like the code does for the copy_to_user() 
+call in ep0_read().
 
-Note that these are microbenchmarks of a very specific situation, so
-they amplify per-op overhead and likely overstate the impact on real
-workloads.
+Also, add a comment explaining that we need to allocate kbuf separately 
+in order to prevent interference from a new setup request arriving 
+during the memdup_user() call.
 
-Luke Yang
-Red Hat
+> -				if (retval < 0) {
+> -					clean_req(dev->req);
+> -				} else {
+> -					if (len < dev->setup_wLength)
+> -						dev->req->zero = 1;
+> -					retval = queue_ep0_req(dev, true);
+> -					if (retval == 0)
+> -						retval = len;
+> +				if (IS_ERR(kbuf))
+> +					return PTR_ERR(kbuf);
+> +
+> +				/*
+> +				 * Reject the write if a new control request
+> +				 * arrived while dev->lock was dropped.
+> +				 */
+> +				if (dev->setup_generation != generation) {
+> +					kfree(kbuf);
+> +					dev->setup_abort = 0;
+> +					/*
+> +					 * Do not overwrite STATE_DEV_UNCONNECTED
+> +					 * or STATE_DEV_UNBOUND.
+> +					 */
+> +					if (dev->state == STATE_DEV_SETUP)
+> +						dev->state = STATE_DEV_CONNECTED;
+> +					return -EIDRM;
+
+It's not entirely clear when dev->state should change to 
+STATE_DEV_CONNECTED, and the driver doesn't say much about this.
+
+My feeling is that if the memdup_user() or the queue_ep0_req() call 
+fails, the user program isn't going to retry the transfer.  It'll just 
+wait for the next ep0 event.  So dev->state should be changed before 
+either of those things happens, right at the start of this hunk, rather 
+than here.  That's approximately what the original code does.
+
+Also, I don't really see any benefit to clearing dev->setup_abort here.  
+That flag means a new setup packet has arrived since the user program 
+read the one it's responding to, and this fact remains true even after 
+the -EIDRM code is returned.  (Of course, the same reasoning applies to 
+the code at the start of this function, and the two places should behave 
+the same way.)  In the end, the only difference it makes is whether we 
+return -EIDRM or -ESRCH if the user tries writing to ep0 again before 
+reading the next setup packet, so it's not a big deal.
+
+The rest of the patch looks okay.
+
+As for Sashiko's complaint, I think we can agree that this driver is 
+meant to work properly only if the user program doesn't make multiple 
+concurrent accesses to the ep0 file.  If you want, you can add a comment 
+to that effect at an appropriate spot.
+
+Alan Stern
+
+>  				}
+> +				if (dev->state != STATE_DEV_SETUP) {
+> +					kfree(kbuf);
+> +					return -ECANCELED;
+> +				}
+> +			}
+>  
+> -				return retval;
+> +			/* Pass 0 so setup_req() does not allocate a buffer */
+> +			retval = setup_req(dev->gadget->ep0, dev->req, 0);
+> +			if (retval == 0) {
+> +				dev->state = STATE_DEV_CONNECTED;
+> +				if (kbuf) {
+> +					dev->ep0_req_buf = kbuf;
+> +					dev->req->buf = kbuf;
+> +					dev->req->length = len;
+> +				}
+> +				if (len < dev->setup_wLength)
+> +					dev->req->zero = 1;
+> +				retval = queue_ep0_req(dev, true);
+> +				if (retval == 0)
+> +					retval = len;
+> +			} else {
+> +				kfree(kbuf);
+>  			}
+> +			return retval;
+>  
+>  		/* can stall some OUT transfers */
+>  		} else if (dev->setup_can_stall) {
+> @@ -1500,6 +1529,10 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+>  	u16				w_value = le16_to_cpu(ctrl->wValue);
+>  	u16				w_length = le16_to_cpu(ctrl->wLength);
+>  
+> +	spin_lock(&dev->lock);
+> +	/* invalidate userspace copies started for an older control request */
+> +	dev->setup_generation++;
+> +
+>  	if (w_length > RBUF_SIZE) {
+>  		if (ctrl->bRequestType & USB_DIR_IN) {
+>  			/* Cast away the const, we are going to overwrite on purpose. */
+> @@ -1508,11 +1541,11 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+>  			*temp = cpu_to_le16(RBUF_SIZE);
+>  			w_length = RBUF_SIZE;
+>  		} else {
+> +			spin_unlock(&dev->lock);
+>  			return value;
+>  		}
+>  	}
+>  
+> -	spin_lock (&dev->lock);
+>  	if (dev->ep0_req_queued) {
+>  		/*
+>  		 * An earlier ep0 request is still being submitted or
+> 
+> -- 
+> Git-155)
