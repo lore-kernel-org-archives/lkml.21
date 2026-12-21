@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873395;
-	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
-	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
-	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
-	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
-	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
+	t=1797873391;
+	b=X99CXkG9gJiwksQj+Yy5eDKNTgVDBYXB/44qZ+swGFp1+sBVqUEr7o2u4161Thj4ynXI
+	 P2fDcMG+KEtqebTVbnFtOggSH1gxWx7ujaeeTCv7KnTdjFqzzu2qSB6qLEIExrV6CvJ57
+	 L5yGv2Vp9BJpXJmZZLkhnVV0/2DQAZJMzk7L+2xKaFJLSa1lgCbox2QStxG4O/6YWGJZ7
+	 K7ykGR40Ozg8tsoozGqhtQNIwTKm+ww/RQVzbHoR0uF0wEtybGNeD88jpK/swTnxAeteK
+	 f9+GN/g1GmFXWQRc9Mx+EyfwGJvWOqyUv4P86TBWAbYYjDZzPlL7GnAL8jttOzaT4PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
-	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
-	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
-	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
-	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
-	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=UjLHAbHUIj5vEMluWnpBXD9T2rOyuocBpAx5Iu+Dcfs=;
+	b=i3qDBX5N+2j0kK2KOq4SJGq05uzaTYXZOkdeulv32CBeRYJmzKo8kgWyVy7Ggm+IeMIW
+	 XR+nocPayMMDhnNvzPlNbhU8G0PjNOGWHsnOBRbcuOwKcfbjiq74t1rMZ3fP89QPRcUsT
+	 t3i8JnP2TO0FZbsxp9j406owQ7D3qV3yXIkXxwDevxnU4ttQENIqd8UaQ5XEYqExLd/+l
+	 16qTg9ukC+Hum2QfX3x58PATZBWnXYYubdYLRG5rLw26mI5grEuF7V76e4yq9EyrHNl+g
+	 wdkYhwQpImTsKE2yW/A70cmKrxTNqpSMdAEQUTQj6XLMOne5s9/fFz9pFyf+CVexXsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e0Rh/d3a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
-	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE45607961B;
+	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0Rh/d3a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAEFB1F000E7;
+	Mon, 21 Dec 2026 17:16:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873394;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	s=k20260515; t=1797873390;
+	bh=UjLHAbHUIj5vEMluWnpBXD9T2rOyuocBpAx5Iu+Dcfs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
-	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
-	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
-	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
-	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
-	 FA1Jg1OMM0HMA==
+	b=e0Rh/d3aJrGXgqJKEgUoHQLSSq74MdVSqgCNDBzER1qISg3jSBxe0kp3KuC6nPg1R
+	 cBfXCJKaFQTOq8vbJXB4lLNxLItOKOZAihOyYKmtGGkbu9kCYRrteaaw3i/DksP74c
+	 ldRDNNIlycl+U443wyWZJE0qdBVJi6tbyvDbumQ8Rso6ybE5/ksEKcrswBDJT/DHzO
+	 +epWDf5eTPzgCkzTlBOGFcmGw/ZEyLCZA9Ku3q1ad+6U+zG1bhpN56g/51UpeTJqwz
+	 3S+y5uPXk3ggWSgFB9CEiddSmg90RFbLKPNgfDHvIK4447wrl3LbQhabw89C31nv3W
+	 kNreMsfa8HwXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	andrii@kernel.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
-Date: Mon, 21 Dec 2026 11:50:22 -0500
-Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: honor the per-channel 320 MHz regulatory flag
+Date: Mon, 21 Dec 2026 11:50:20 -0500
+Message-ID: <20261221171316.1184659-105-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,248 +73,486 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
+[ Upstream commit 01d682fdd6e3e2427841498d601bacf0f486f7c7 ]
 
-A sleepable kfunc call can be rejected because the program itself is
-not sleepable or because a sleepable program is inside an active
-critical section.
+When support for the MCC update response version 8 was added, the API
+change was implemented only partially. That version introduced two new
+pieces of information about 320 MHz: the global capability
+REG_CAPA_V5_320MHZ_ALLOWED and a per-channel bit, BIT(12), in the
+channel flags carried by the response. Only the former was picked up.
+BIT(12) kept its previous meaning in the driver, NVM_CHANNEL_DC_HIGH,
+a leftover from old devices that nothing used, so the new bit was
+silently dropped.
 
-Exercise the two causes separately. Call a sleepable kfunc directly
-from a non-sleepable tracing program, then call it from a sleepable
-tracing program inside an RCU read-side critical section. Assert both
-the legacy verifier messages and the structured reasons.
+The two are not equivalent, the per-channel bit can be more restrictive
+than the global capability. When that happens, cfg80211 is told that
+320 MHz is allowed, mac80211 builds a 320 MHz channel context, and the
+firmware rejects the resulting PHY_CONTEXT_CMD and asserts with
+0x200014FC.
 
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
-Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
-Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
+Rename the bit to NVM_CHANNEL_320MHZ and set NL80211_RRF_NO_320MHZ for
+the channels that don't have it, so that we cap the bandwidth at
+160 MHz instead of asserting the firmware. The bit is checked in every
+band, so that a future band that supports 320 MHz is covered as well.
+
+Assisted-by: GitHub-Copilot:claude-opus-5
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221675
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260930122439.08094e4c344f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
-8295510622f3) be backported to 7.3.y?
+**Backport `01d682fdd6e3` to the checked-out Linux v7.3.6 tree.** Its
+iwlwifi driver can advertise 320 MHz on a channel where the firmware
+forbids it. On Intel BE200 hardware, that mismatch caused firmware
+assertion `0x200014FC` and loss of Wi-Fi connectivity. The patch applies
+cleanly. In a host-side test of the v7.3.6 parser, the restricted-
+channel case failed before the patch and passed afterward. [Local
+regulatory parser](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1630) · [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c2)
 
-**Recommendation: yes.** This commit fixes no bug on its own; it is a
-test. But it is the test for a verifier change that 7.3.6 already
-carries, it applies cleanly, and it touches no kernel code. The only way
-it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
-matches mainline, so it should pass here too. I did not build or run the
-BPF selftests.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
-  failure tests for calling a sleepable kfunc where sleeping isn't
-  allowed.
-- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
-  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
-  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
-  Cc: stable.
-- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
-  Either the program is not sleepable, or a sleepable program is inside
-  a critical section. The commit tests each reason on its own and checks
-  both the old verifier message and the new structured diagnostic text.
-- **1.4 Hidden fix?** No. It is purely a test.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: iwlwifi`. Action verb `honor`. The
+intent is to enforce the firmware’s per-channel 320 MHz permission when
+building regulatory rules. |
+| 1.2 Tags | `Assisted-by: GitHub-Copilot:claude-opus-5` · `Closes:
+https://bugzilla.kernel.org/show_bug.cgi?id=221675` · `Signed-off-by:
+Emmanuel Grumbach <emmanuel.grumbach@intel.com>` · `Link:` [original sub
+mission](https://patch.msgid.link/20260930122439.08094e4c344f.Ic0a4bf544
+fd6ebaf1fc62b40bf463bd289e58cf0@changeid) · `Signed-off-by: Miri
+Korenblit <miriam.rachel.korenblit@intel.com>`. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+stable `Cc` trailer. The original mailing-list submission does identify
+the introducing commit. |
+| 1.3 Body | MCC update response **version 8** added a domain-wide
+permission and a per-channel permission. The driver read the former and
+retained the obsolete `DC_HIGH` interpretation of channel bit 12. The
+author identifies a rejected `PHY_CONTEXT_CMD` and firmware assert
+`0x200014FC`. The body gives a firmware API version, without naming a
+kernel release. |
+| 1.4 Hidden fix | The subject describes regulatory behavior. The body
+and hardware report establish the operational consequence: a normal
+connection can leave the wireless interface unusable. [Bug
+report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
 
-## Phase 2: Diff
-- **2.1 Scope:** one file,
-  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
-  two `extern` kfunc declarations and two programs,
-  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
-- **2.2 What changes:** both programs are expected to fail loading.
-  - `non_sleepable_kfunc` (plain fentry) must log "program must be
-    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
-    "cannot be used in non-sleepable program".
-  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
-    rcu_read_lock region" and "cannot be used in RCU read lock region".
-- **2.3 Category:** test coverage. No bug mechanism.
-- **2.4 Quality and risk:** both programs are marked "?" (not auto-
-  loaded). Nothing outside the selftest changes, so there is no kernel
-  runtime risk.
+### Phase 2 — Diff analysis
 
-## Phase 3: Git history
-- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
-  "bpf: Report non-sleepable kfunc programs accurately". That is v3
-  patch 5/7 of the same series, and this test was 6/7.
-- **3.2 Fixes: tag:** none. The relevant link is the companion fix
-  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
-  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
-  hash map for_each callbacks").
-- **3.3 File history:** the test file in 7.3.6 already has the
-  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
-  contexts). The commit applies standalone.
-- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
-  and a long-time BPF verifier contributor.
-- **3.5 Dependencies:** the only dependency is the companion fix, which
-  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
-  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `iwl-nvm-parse.c` **+3/−3**, `iwl-nvm-parse.h`
+**+5/−2**, `tests/nvm_parse.c` **+20/−4**. Total **+28/−9**, confined to
+one driver. The changed functions are `iwl_nvm_print_channel_flags()`,
+`iwl_nvm_get_regdom_bw_flags()`, and `test_nvm_flags()`. |
+| 2.2 Hunk behavior | The C file moves two channel-count constants into
+the private header, changes the debug label from `DC_HIGH` to `320MHZ`,
+and adds the per-channel bandwidth check. The header updates the enum
+name and documentation while retaining `BIT(12)`. The test file updates
+its copyright, adds channel index and global capabilities to each case,
+adds two 6 GHz cases, and passes those inputs to the parser. |
+| 2.3 Mechanism | This fixes a permission-check omission on the normal
+regulatory path. An absent per-channel bit now sets
+`NL80211_RRF_NO_320MHZ`. The existing global check can independently set
+the same restriction. On 6 GHz, both permissions must therefore be
+present for this helper to leave 320 MHz available. [Per-channel
+checks](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
+nvm-parse.c:1630) · [Global check](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1687) |
+| 2.4 Quality and risk | The functional change is two lines and follows
+the adjacent 80 and 160 MHz checks. It can only add a restriction. Older
+MCC responses leave `allow_320mhz` false, and this checkout’s cfg80211
+already rejects 320 MHz outside 6 GHz. That bounds the effect of
+checking the channel bit in every band. [MCC capability
+decoder](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
+nvm-parse.c:1704) · [cfg80211 width validation](/home/sasha/linux-
+cve/net/wireless/chan.c:1555) |
 
-## Phase 4: Mailing list
-- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
-  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
-  applied.
-- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
-  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
-  not needed here) and the patchwork-bot "applied" reply.
-- **4.3 Bug report:** none, since this is a test.
-- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
-  present.
-- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
-  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
-- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
-  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
-- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
-  only by an unrelated new `bpf_diag_arg_type_plain()` and a
-  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
-  `diag_context_name()` and the line-wrapping code are the same. So the
-  structured text comes out the same as upstream, including "non-
-  sleepable program" and "RCU read lock region".
-- **5.4 Context description:** 7.3.6 has one extra fallback string,
-  "callback running under rcu_read_lock". Neither test reaches it: the
-  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
-  `in_sleepable()`, which returns "non-sleepable prog".
-- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
-  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
-  up automatically.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `e9b63341dc15` introduced MCC v8 decoding and read the
+global 320 MHz capability. `592fef3eb6a5` subsequently used that
+capability to prohibit 320 MHz. Both first appear in the **v6.5**
+release line and are ancestors of this checkout. `857fab1bbe89` later
+renamed the global constant from V4 to V5 while retaining bit 16. |
+| 3.2 Introducing commit | The posted patch names `Fixes: e9b63341dc15
+("wifi: iwlwifi: update response for mcc_update command")`. Inspection
+confirms that commit decoded global bit 16 without implementing the
+channel-bit check. The later global enforcement left the omission in
+place. [Original submission](https://lore.kernel.org/linux-wireless/2026
+0930122439.08094e4c344f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@change
+id/) |
+| 3.3 File history | Relevant changes include `7a7c52645ce6` for NVM
+KUnit tests, `ad13072308f8` for MCC puncturing capabilities, and
+`7786233bffdd` for additional channels. The test infrastructure and
+parser changes are present locally. The candidate was submitted as patch
+3/5 and is independently applicable. |
+| 3.4 Author | Emmanuel Grumbach is a recurring iwlwifi contributor. His
+local history includes `a94f50d95ba3`, a firmware-version-specific VHT
+fix. Miri Korenblit, the submitting maintainer and final signatory, is
+listed in the checkout’s [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:13558). |
+| 3.5 Prerequisites | The checkout has the MCC decoder, regulatory flag,
+tested helper, and KUnit suite. The other four patches modify different
+files. Applying and compiling this patch alone verified independence
+from those siblings. |
 
-## Phase 6: Local tree
-- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
-  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
-  present.
-- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Already here?** No other test checks these strings. Neither new
-  test function exists in the tree yet.
+### Phase 4 — Mailing list and bug report
 
-## Phase 7: Subsystem
-- **7.1** BPF selftests: only built and run by people who run BPF
-  selftests (peripheral).
-- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
-  so regression coverage is useful.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `-a` found
+one posted revision, v1, dated September 30. Thorsten Leemhuis raised
+the impact of leaving a user with an unusable device. Miri Korenblit
+discussed submission timing. The retrieved replies contain no technical
+objection, requested code change, or explicit stable nomination. [Patch
+thread](https://lore.kernel.org/linux-wireless/20260930122439.08094e4c34
+4f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@changeid/) · [Regression
+discussion](https://lore.kernel.org/linux-
+wireless/41b46ae9-09be-4930-85d7-778e0003a361@leemhuis.info/) |
+| 4.2 Recipients | `b4 dig -w` identified Miri Korenblit, Emmanuel
+Grumbach, and `linux-wireless@vger.kernel.org`. Maintainer sign-off is
+documented. A separate formal review endorsement was not recorded. |
+| 4.3 Reports and testing | Bug 221675 and its duplicate 221898
+establish **two reporters**. The first supplied a BE200 firmware dump
+identifying `0x200014FC`. The second confirmed stable 160 MHz
+connectivity with the fix, including roughly ten 60-second throughput
+tests without a firmware crash. The hardware-tested attachment limited
+the new check to 6 GHz. The submitted patch extends the check to every
+band. [Firmware dump
+report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c2) ·
+[Duplicate](https://bugzilla.kernel.org/show_bug.cgi?id=221898) ·
+[Tested patch](https://bugzilla.kernel.org/attachment.cgi?id=310720) ·
+[Hardware test
+result](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c49) |
+| 4.4 Series | The siblings address an RSS debugfs divisor, transport
+configuration lifetime, an old-firmware LARI command, and VHT NSS
+reporting. Their diffs do not supply code used by this fix. [Series
+thread](https://lore.kernel.org/linux-wireless/20260930122439.f8a1ea3af2
+42.I282fab02ab2f183633df0f070229fb5a2d5c9ec3@changeid/) |
+| 4.5 Stable discussion | Stable-archive searches by subject, Bugzilla
+number, and assert code returned no matching discussion for this fix. A
+control search found a sibling patch on the stable list. I found no
+documented stable-specific objection or nomination. |
 
-## Phase 8: Impact and risk
-- **8.1 Who benefits:** stable testers and CI running BPF selftests.
-- **8.2 Trigger:** only by running the selftests.
-- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
-  is a test failure, and that is unlikely since the exercised code
-  matches upstream.
-- **8.4 Risk vs benefit:**
+### Phase 5 — Code semantics and reachability
 
-| | Level | Why |
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The production functions are the channel-flag debug
+printer and regulatory bandwidth helper. `test_nvm_flags()` is the
+parameterized KUnit test. |
+| 5.2 Callers | `iwl_init_channel_map()` and `iwl_parse_nvm_mcc_info()`
+call the printer. The MCC parser calls the bandwidth helper for each
+valid channel. Both MVM and MLD call the MCC parser from their
+regulatory-domain paths. KUnit also calls the helper directly. [MCC
+parser](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
+nvm-parse.c:1828) · [MLD caller](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/mld/mcc.c:122) · [MVM
+caller](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c:150) |
+| 5.3 Callees and effects | The printer emits debug output. The
+bandwidth helper computes flags without allocation, locking, or firmware
+I/O. Its caller stores those flags in regulatory rules. cfg80211
+translates `NO_320MHZ` into a channel restriction and caps the
+regulatory bandwidth at 160 MHz or lower. [Rule
+construction](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1849) ·
+[Bandwidth cap](/home/sasha/linux-cve/net/wireless/reg.c:1212) · [Flag
+translation](/home/sasha/linux-cve/net/wireless/reg.c:1588) |
+| 5.4 Reachability | During association, mac80211 checks whether the
+operating channel definition is usable and reduces its width when
+required. On the reported MLD path, a channel-context change reaches
+`iwl_mld_update_phy_chandef()` and `iwl_mld_phy_fw_action()`, which
+encodes the width and sends `PHY_CONTEXT_CMD`. The reporter’s trace
+independently identifies this path. [Association
+logic](/home/sasha/linux-cve/net/mac80211/mlme.c:1337) · [Driver
+callback](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c:1041) · [Firmware
+command](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/mld/phy.c:136) · [Reported
+trace](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
+| 5.5 Similar patterns | The same helper already combines channel-
+specific and domain-wide restrictions for 80 and 160 MHz. A search for
+the old `DC_HIGH` name found only its declaration, documentation, and
+debug label in Intel wireless code. |
+
+### Phase 6 — Local-tree applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The Makefile agrees. At this HEAD, channel bit 12 is
+still `NVM_CHANNEL_DC_HIGH`, and the 6 GHz bandwidth calculation still
+uses only the global 320 MHz permission. [Makefile](/home/sasha/linux-
+cve/Makefile:2) · [Channel enum](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h:104) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index
+--verbose` accepted all three files. One C hunk shifted by one line. I
+applied the patch to temporary copies of the HEAD files and compiled
+both the parser and KUnit test objects against this checkout. No source
+adaptation was needed. |
+| 6.3 Equivalent fix | The local history search found no equivalent fix.
+The stronger check was behavioral: the unmodified local helper failed
+the exact case where the global permission is set and channel bit 12 is
+clear. The patched helper passed it. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** The affected
+subsystem is Intel iwlwifi regulatory handling. The verified impact is
+loss of connectivity on affected wireless hardware. |
+| 7.2 Activity | The latest 20 local iwlwifi commits include firmware
+compatibility, MCC notification, regulatory, and MLD fixes. The driver
+is actively maintained. The specific permission omission has persisted
+since the MCC v8 implementation. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of affected Intel wireless hardware with
+iwlwifi enabled and a 320 MHz-capable connection. The reports establish
+BE200 impact. The saved workspace `.config` disables iwlwifi, so a
+kernel built with that particular configuration would not exercise the
+path. |
+| 8.2 Trigger | A 6 GHz AP offers 320 MHz, the firmware allows that
+width globally, and the channel lacks bit 12. Ordinary association or
+link activation can then expose the mismatch. Direct nl80211 connect and
+associate requests require `CAP_NET_ADMIN` in the relevant namespace.
+Population-wide frequency is unknown. [nl80211
+permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20069) ·
+[Capability check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **HIGH.** The documented failure is a firmware crash
+followed by failed commands and an unusable Wi-Fi interface. That
+device-level failure is sufficient for the recommendation. [Bug
+report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
+| 8.4 Trade-off | **High benefit, low regression risk.** The patch
+prevents the reported outage while preserving 320 MHz where both
+permissions allow it. The observable cost on a restricted channel is a
+lower negotiated width. A reporter verified that this restored reliable
+connectivity. [Hardware
+confirmation](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c30) |
+
+### Phase 9 — Synthesis and stable criteria
+
+**9.1 Record:** The local defect, firmware dump, duplicate report,
+hardware-tested correction, clean application, and before/after parser
+results support backporting. The main limitation is that the hardware-
+tested attachment used a 6 GHz guard. The submitted all-band form
+compiled and passed the local parser tests. I did not boot it on BE200
+hardware or run the suite inside a KUnit kernel.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Benefit | low to medium | Regression coverage for a verifier change
-already shipped in 7.3.6, which the tree currently doesn't test. |
-| Risk | essentially zero | Selftest-only change. |
+| Obviously correct and tested | PASS | Independent permissions are
+enforced together. The restricted case failed before the change and
+passed after it. Hardware testing confirms the 6 GHz behavior. |
+| Fixes a real user bug | PASS | Two BE200 reports, a firmware dump, and
+documented recovery after applying the fix. |
+| Important issue | PASS | Firmware assertion and loss of wireless
+connectivity. |
+| Small and contained | PASS | Two functional lines in one driver
+helper. The full patch is +28/−9 including tests. |
+| No new feature or API | PASS | Uses an existing firmware bit and an
+existing nl80211 regulatory restriction. |
+| Applies to this tree | PASS | Indexed apply check and isolated
+compilation succeeded on v7.3.6. |
 
-## Phase 9: Synthesis
-- **9.1 For:** the companion verifier change is already in 7.3.6, from
-  the same series. The test applies cleanly, touches no kernel code, and
-  the exercised verifier and diagnostics code matches upstream, so it
-  should pass.
-- **9.1 Against:** it fixes no bug, and the verifier change it covers is
-  about diagnostic accuracy rather than a crash or security issue.
-- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
-  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
-  from reading the code only.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct: PASS (merged upstream; strings checked against
-     this tree).
-  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
-     backported here.
-  3. Important issue: FAIL (test only).
-  4. Small and contained: PASS (+26 lines, one test file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean).
-- **9.3 Exception category:** a selftest that goes with a fix already in
-  this tree, which stable usually accepts.
-- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
-  ships, at no runtime risk.
+**9.3 Record:** No exception is needed. This is a driver correctness fix
+for an existing firmware interface.
 
-## Verification
-- [Phase 1] Read the commit message and tags: author SoB, Daniel
-  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
-  kfunc externs.
-- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
-  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
-  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
-- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
-  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
-- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
-  gave a five-message thread with no stable mentions and no objections.
-- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
-  (lines 14119 and 14123).
-- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
-  "non-sleepable program".
-- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
-  upstream. The diagnostics.c differences are unrelated.
-  `non_sleepable_context_description()` has one extra fallback that
-  these tests don't reach.
-- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
-  KF_PERFMON, and `bpf_rcu_read_lock` is present.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  upstream patch is clean.
-- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
-  The expected pass is inferred from the code comparison only.
+**9.4 Record:** The technical evidence supports taking the complete
+patch, including its regression tests, for this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | A path-limited subject search located
+`01d682fdd6e3e2427841498d601bacf0f486f7c7`. `git show` verified the
+author, committer, body, and trailers. |
+| 2 | `git show --numstat` and the unified diff verified every changed
+file, line count, function, enum value, and test vector. Reading both
+permission checks established their combined effect. |
+| 3 | Targeted `git blame`, `git show`, path-limited file and author
+histories, and `MAINTAINERS` verified provenance and roles. Ancestry
+checks placed both historical commits after v6.4, in v6.5-rc1, and in
+local HEAD. The candidate is also an ancestor of the locally recorded
+mainline `origin/master`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+nine-message mailbox, all five patch subjects and paths, and the
+discussion replies. Direct web reads failed, but the mailbox and
+Bugzilla HTML, REST comments, duplicate record, and test attachment were
+retrieved through alternate access. Configured archive searches returned
+no candidate-specific stable match and did return the sibling control. |
+| 5 | Semcode was unavailable. `rg`, `git grep`, and source reads traced
+the parser callers, rule construction, cfg80211 validation, mac80211
+width downgrade, MLD callback, and firmware command. The bug report
+supplied the corresponding hardware trace. |
+| 6 | `git describe`, `git rev-parse`, the Makefile, and direct source
+inspection identified the tree and defect. The indexed apply check
+passed. Both patched kernel objects compiled in isolation. A host
+harness using the local helper and candidate’s test vectors passed **4/5
+before and 5/5 after**. Across **24 combinations** of MCC response
+versions 5–10 and both permission bits, mismatches fell from **3 to 0**.
+The three checkout files remained untouched. |
+| 7 | Read the iwlwifi Kconfig, maintainer entry, saved configuration,
+and latest 20 local driver changes to verify scope and activity. |
+| 8 | Cross-checked Bugzilla’s assert, interface failure, and post-fix
+throughput tests against the local command and association paths. Read
+nl80211 and generic netlink permission checks. Overall incidence and an
+on-hardware run of this exact patched checkout remain unverified. |
+| 9 | Compared these findings with the checkout’s [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). The recommendation rests on the verified driver failure
+and correction. |
 
 **YES**
 
- .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ .../wireless/intel/iwlwifi/iwl-nvm-parse.c    |  6 ++---
+ .../wireless/intel/iwlwifi/iwl-nvm-parse.h    |  7 ++++--
+ .../wireless/intel/iwlwifi/tests/nvm_parse.c  | 24 +++++++++++++++----
+ 3 files changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
-index 81c459435680d..955391da326ab 100644
---- a/tools/testing/selftests/bpf/progs/preempt_lock.c
-+++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
-@@ -6,6 +6,8 @@
- #include "bpf_experimental.h"
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
+index 863d5e358152d..f4df00514fb15 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
+@@ -106,8 +106,6 @@ static const u16 iwl_unii9_nvm_channels[] = {
+ #define IWL_NVM_NUM_CHANNELS_EXT	51
+ #define IWL_NVM_NUM_CHANNELS_UHB	110
+ #define IWL_NVM_NUM_CHANNELS_UNII9	ARRAY_SIZE(iwl_unii9_nvm_channels)
+-#define NUM_2GHZ_CHANNELS		14
+-#define NUM_5GHZ_CHANNELS		37
+ #define FIRST_2GHZ_HT_MINUS		5
+ #define LAST_2GHZ_HT_PLUS		9
+ #define N_HW_ADDR_MASK			0xF
+@@ -280,7 +278,7 @@ static inline void iwl_nvm_print_channel_flags(struct device *dev, u32 level,
+ 		      CHECK_AND_PRINT_I(40MHZ),
+ 		      CHECK_AND_PRINT_I(80MHZ),
+ 		      CHECK_AND_PRINT_I(160MHZ),
+-		      CHECK_AND_PRINT_I(DC_HIGH),
++		      CHECK_AND_PRINT_I(320MHZ),
+ 		      CHECK_AND_PRINT_I(VLP),
+ 		      CHECK_AND_PRINT_I(AFC));
+ #undef CHECK_AND_PRINT_I
+@@ -1631,6 +1629,8 @@ u32 iwl_nvm_get_regdom_bw_flags(const u16 *nvm_chan,
+ 		flags |= NL80211_RRF_NO_80MHZ;
+ 	if (!(nvm_flags & NVM_CHANNEL_160MHZ))
+ 		flags |= NL80211_RRF_NO_160MHZ;
++	if (!(nvm_flags & NVM_CHANNEL_320MHZ))
++		flags |= NL80211_RRF_NO_320MHZ;
  
- extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
-+extern void bpf_rcu_read_lock(void) __ksym;
-+extern void bpf_rcu_read_unlock(void) __ksym;
+ 	if (!(nvm_flags & NVM_CHANNEL_ACTIVE))
+ 		flags |= NL80211_RRF_NO_IR;
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
+index 9ebb72d3726a5..7b11682f5d45c 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
+@@ -10,6 +10,9 @@
+ #include "iwl-nvm-utils.h"
+ #include "mei/iwl-mei.h"
  
- SEC("?tc")
- __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
-@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
- 	return 0;
- }
++#define NUM_2GHZ_CHANNELS		14
++#define NUM_5GHZ_CHANNELS		37
++
+ /**
+  * enum iwl_nvm_sbands_flags - modification flags for the channel profiles
+  *
+@@ -82,7 +85,7 @@ struct iwl_reg_capa {
+  * @NVM_CHANNEL_40MHZ: 40 MHz channel okay
+  * @NVM_CHANNEL_80MHZ: 80 MHz channel okay
+  * @NVM_CHANNEL_160MHZ: 160 MHz channel okay
+- * @NVM_CHANNEL_DC_HIGH: DC HIGH required/allowed (?)
++ * @NVM_CHANNEL_320MHZ: 320 MHz channel okay
+  * @NVM_CHANNEL_VLP: client support connection to UHB VLP AP
+  * @NVM_CHANNEL_AFC: client support connection to UHB AFC AP
+  * @NVM_CHANNEL_VLP_AP_NOT_ALLOWED: UHB VLP AP not allowed,
+@@ -101,7 +104,7 @@ enum iwl_nvm_channel_flags {
+ 	NVM_CHANNEL_40MHZ			= BIT(9),
+ 	NVM_CHANNEL_80MHZ			= BIT(10),
+ 	NVM_CHANNEL_160MHZ			= BIT(11),
+-	NVM_CHANNEL_DC_HIGH			= BIT(12),
++	NVM_CHANNEL_320MHZ			= BIT(12),
+ 	NVM_CHANNEL_VLP				= BIT(13),
+ 	NVM_CHANNEL_AFC				= BIT(14),
+ 	NVM_CHANNEL_VLP_AP_NOT_ALLOWED		= BIT(15),
+diff --git a/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c b/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
+index 853911900bfd2..5a50807e31817 100644
+--- a/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
++++ b/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
+@@ -2,7 +2,7 @@
+ /*
+  * KUnit tests for NVM parse
+  *
+- * Copyright (C) 2025 Intel Corporation
++ * Copyright (C) 2025-2026 Intel Corporation
+  */
+ #include <kunit/static_stub.h>
+ #include <kunit/test.h>
+@@ -12,7 +12,9 @@ MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
  
-+SEC("?fentry/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
-+__msg("cannot be used in non-sleepable program")
-+int non_sleepable_kfunc(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
-+__msg("cannot be used in RCU read lock region")
-+int sleepable_kfunc_in_rcu(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_rcu_read_lock();
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
- int __noinline preempt_global_subprog(void)
+ static const struct nvm_flag_case {
+ 	const char *desc;
++	int ch_idx;
+ 	u16 nvm_flags;
++	struct iwl_reg_capa reg_capa;
+ 	u32 reg_rule_flags;
+ 	u32 set_reg_rule_flags;
+ 	u32 clear_reg_rule_flags;
+@@ -36,6 +38,20 @@ static const struct nvm_flag_case {
+ 		.clear_reg_rule_flags = NL80211_RRF_ALLOW_6GHZ_VLP_AP |
+ 					NL80211_RRF_NO_6GHZ_VLP_CLIENT,
+ 	},
++	{
++		.desc = "Allow 320 MHz on a 6 GHz channel that reports it",
++		.ch_idx = NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS,
++		.nvm_flags = NVM_CHANNEL_320MHZ,
++		.reg_capa = { .allow_320mhz = true, },
++		.clear_reg_rule_flags = NL80211_RRF_NO_320MHZ,
++	},
++	{
++		.desc = "Restrict 320 MHz on a 6 GHz channel without the bit",
++		.ch_idx = NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS,
++		.nvm_flags = 0,
++		.reg_capa = { .allow_320mhz = true, },
++		.set_reg_rule_flags = NL80211_RRF_NO_320MHZ,
++	},
+ };
+ 
+ KUNIT_ARRAY_PARAM_DESC(nvm_flag, nvm_flag_cases, desc)
+@@ -43,11 +59,11 @@ KUNIT_ARRAY_PARAM_DESC(nvm_flag, nvm_flag_cases, desc)
+ static void test_nvm_flags(struct kunit *test)
  {
- 	preempt_balance_subprog();
+ 	const struct nvm_flag_case *params = test->param_value;
+-	struct iwl_reg_capa reg_capa = {};
+ 	u32 flags = 0;
+ 
+-	flags = iwl_nvm_get_regdom_bw_flags(NULL, 0, params->nvm_flags,
+-					    reg_capa);
++	flags = iwl_nvm_get_regdom_bw_flags(NULL, params->ch_idx,
++					    params->nvm_flags,
++					    params->reg_capa);
+ 
+ 	if ((params->set_reg_rule_flags & flags) != params->set_reg_rule_flags)
+ 		KUNIT_FAIL(test, "Expected set bits:0x%08x flags:0x%08x\n",
 -- 
 2.53.0
 
