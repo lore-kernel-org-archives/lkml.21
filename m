@@ -1,125 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841406;
-	b=dOG3Xs78GIAzLFdSNd1RZ374JC7/V80/M3Cx/1bVXH8PzItXA0S7ei5wxSHlDcyvUGU0
-	 rTDSD/EUNemoRYJVsdkpKl3H/NU9IuvTocN2tuMLo6FQbKu9Kt+JZq7eRmr2bha5V2PIN
-	 Idf3fhyZFWRMhqWmF1fTMNsYbKu95n+uyQqcONMUmWZ+dCa1lBa+C35UtM+D5J8eNEpjZ
-	 7gs14jibtylRL49nsteSsfkg21no/gJ0JXHcukea+wTxEgK/+0ncmGGGxGk111oVXXXWX
-	 rK1KTS0zrq7mAM9A07P2SUWcVpsxkja17SX7KyYX0fEZUDIU3kIHQ8f5Z1EwGMVMi1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841406;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
-	b=C7PvcgciKGzJWR9fTV+wW3LnKrUc+N+tVRGWuZlt50FORJRHX32PKHwBAZOhK1lwl/Sb
-	 zUb0uMUBcYG2RFlE76qY87PZNQzZ04X+D3GfbNKCHwilrKUWuPpSpQfqKjCbhHeL43zjz
-	 uiVzGfXRSYpaTHqdFaMftNuH8U7t3kyoxYd45dqu+4lAQYehjXjodmlwe9q8atmoA7GxA
-	 afd1xc/tVixflUSok0Y4b6e2SvhOf/URWEQ/mI23zERNqHVZGPKoQGKfWqVuNHfBWhSxn
-	 ez8+d1doRm1PlhARqScRRfiFOeggrt8N7JwIYFGZTQPtsSQ8egdXZN5sQ/IwgHF3b1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfjmvZeg;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZXWDyCD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797841467;
+	b=R014TOiB9VL4pXswiD0uqb+IiUWWKWaNJ/bGu58ks35KuQPOeYqOfON4W8bCH3TGKZKN
+	 UAqHP3+sdK/VmZvFOw2vdFrYHAm0VVIoCtjmZQqvYwd2DalSaFL/96g4ou7PW1YFM94Z4
+	 P0tMzyGk8tZg+xADrFAsxcihxqGmdKWB0VKhge99T0qPYHCdIjwa7lYRVqXhc7yB8ZS80
+	 0NcmjTDQ1N35x4vKl3fwuMtuocL27Qkv0nTY1vYh33HL+zJ58//t4g/9PIsLREtBXLQnK
+	 oOE2XD7RiddiRFv5/VupSIw5SdtCxDkAOhNvaf+BP0WNoY2cezECkhbV9BsMfb0PKPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841467;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=Qfe2Z+SX1/1Iwa5bSuFrPW9fxYDFnKzH0POMOXx2qTk=;
+	b=unXt/dBrQ8XhuCdgkbY7WbcPR4Us0n6pX4CoLXuCERZKI3ZzGWfPdZQPlIsKwDZ37n0/
+	 9R2113EyYJ1+/CTmHQDPc8lRl7FrQwRTEUPRuEuPKqu+6nvROq84WuUmmrCHy8KlAARbA
+	 cHyV25QWcEDX2m3leIj/HCYV2R5oxIoGeWtqNYP5UxyXygcDFPYstUopQmYhNCt7Q3hXc
+	 n9F8Br5kl9YyEK8hikbS92oBPGuwNz2BTnjULOZnxIXLMupJflTundHQ27jZ50XOpD+lt
+	 E/nVmeKJp3da/wrBEiOGG7qsj/r+EPVn6dwwUmVT1JUX+rQB9RENEvjUFZvUXSzZ1Sg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlA2fZ64;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1262606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1262606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26BE606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A26BE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfjmvZeg;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZXWDyCD
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pE5l2421180
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=; b=WfjmvZegHulMFq7M
-	PfhbQzZjEI+qs9fvQtfuWwMwr76cbX6ZoJYV/XKmiWw1AhFSqU0aikV0BPURbZRI
-	cr1rCEshwM4BZPS5jVpcLhh3QJm8FUf5Rlo3g3uRuXM1kAnzbaAkDGLlENSP0gR4
-	Wvu6pqB8zIgzZbL49yiwUM7RJGbz1eyUtD/mPt2LU/6dQrqJpl8EbdPiDup5tb10
-	jY2cJrWaRBqfkQbi3i7zrGh1GnYxXFUJTID7/9Rc3fU2/ZbC4wV1Utx1W5/du9bV
-	9LvQNOSCxcwqWcIlsfAbhve0n1i9itAsToV3QJAW/NuHamfOZeEmwQFezjDPxtE+
-	gYqkUw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3jrb81-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:23:24 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b075c37d7so967254585a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:23:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797841404; cv=none;
-        d=google.com; s=arc-20260327;
-        b=URjqCt9azaHXLD/wg5UQgAUDNeOStQlW8mGL585z+YN46rOoE9yI5RL7sd3mRQUrlH
-         GhvXGtvW3HcOesHvPH+wj4i/TE/9rQKlYRhscaie+RZpmQI3pLMRC+GYt5BlGT6Gaq0S
-         PBMPIY0PITe45W8tm6V8BGh3uwNqjZIcKX14YqrjDHFyno+OqdwVUhO6MaLz50XNDIuw
-         p2O6OdKn/inpyyqAH5+TlazEjJKmZug6PW4BoIlKfH1nfZOLqz7Z0YFa0frW/EhnIkLK
-         dj2IOoJ8IMFbX8xT17z2UhBZckz5G7S/3r/7sXzrZK3pMi9ZsZIceBV3o9UWxhSTi0LU
-         Wk5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
-        fh=mKYyKYaSYvNIxT6zGSmAzVwewmGqRKsq/hVrNRHq0Io=;
-        b=eoaP6TvgsURghi1k96yl3jWZKZPhf33E8AIwxihLduwpWLvldeor78ip4bdc3LBmbS
-         T/Bu6vzhOrRknPPdzNKhExmS02H53O3LXFAruMHiRE9i3uhdRX1YIZm11ppKddr2HqKe
-         CMOx53fzhwOfM8WY4ZeBbxso3y+netMnwqugOT/tayLXGtD7UqxYRbRACg6jt94P4VS7
-         P9p8jRG2KHilQS10K1Lakp4EDHz+XwD55wZnArkPo2ZhfW4+qKqelG/E5zIdJ0wFEut2
-         SrFCfrMIqnPGpwk2LoL2EWB6oJF9WFTYpvFjnoaCJpRly2tnbaC5Jf1F8JVHmINhNv0n
-         TnOg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlA2fZ64
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1414801fa.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:24:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797841404; x=1798446204; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
-        b=jZXWDyCD+hcKiHNCJL3SBOvZrj1brQ2EWWUru3VZtxU1djL9tQNS8wtUTC4lDWCcdI
-         oUl5rMTBm+LshTuyuv9vwAVdtR69axJ8+CWe2m0PTjJTggcIEHqyxTwRi0970yxkCB69
-         7dKvhoslikUG0A5uUPJbED96KkrvcMsc/R/5POw2m+2uG0wCW2MeKnrMYgrEGb52DrVf
-         J/F45QHifzO36W8mMLHRuWF5qS+PZezHkPX8FZINUZyxqHhxbXfP6D2yuJ/lsYjNHyk0
-         jXTlr+CFnawhtbIuEB3iQFYf91e73a3zyWhYyL62rrBetk7x3IHXttNdVRg0bX+btBse
-         1v9Q==
+        d=gmail.com; s=20260707; t=1797841465; x=1798446265; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Qfe2Z+SX1/1Iwa5bSuFrPW9fxYDFnKzH0POMOXx2qTk=;
+        b=qlA2fZ64cS0YnM9FV1wohRVvUFwy5I/XXwDt/Tsd8e0LvlYbeSSlJtIN7nhXePF0L6
+         hS5Qlp4lBhXUMrep4PXVCyz2HDHsCvESOFvdvx2lP/lucU7Qr+aqB55aNjHLG4rs+VgZ
+         8m8FONDTuX0tniz2OT8qFY84w5y8ctB9QDo6h4Tg/Y0jMfvjgldmMPjh0sq8upKYXASY
+         XhVeEVdterClAHg6EvWcL2pPHJQilB7GpL4l2I6xOBtdyarj5aAE4ydvcdjCGhPKBhr+
+         wDfyqCIFw1odLzZquTGxmZEShTLvuX9VC4GcftXC3D1R7g2DM7Lup0d3PaxetemhBtwL
+         qkMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797841404; x=1798446204;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=03Oeiw0bhPHSevcfBK0ptqiDAz0bvgttNk5nZHDlPic=;
-        b=Noq02EOheWjDVUV2PCeV10MLMA0JB/ki3x823JbGKKw6fyPsUtRAt8hyrVV2DlN7dV
-         o2iig6H25C6kbosYE5Nm777R3xOlkxdC9VtbYZVkaqTN8aRp+++itdgJL4TF1Xe5S39T
-         RM0Fuq9UyToqnoKP2srbSfxKSHmK3gV1cKdzsLV+m9EEMH/M/IugODMx5EccV9juVY3f
-         O38F70dypTQo0dJPgQ2KfWWxVE+sLzFcSuLhWQhDXYlWYkd5/ZxyMxzb7enLkbW0xp5r
-         517mSCdgFfurU5w9MIAkVTsFFQRif69MBgtMIq8r005N7XeGTtq//lvdO7jnh+RTdeJ/
-         G5uA==
-X-Forwarded-Encrypted: i=1; AL+hErFt0qq8AXmpqgHPQlYdJ5gGhYiQtl+ixVKLKCIR4F0V7yuMy2AZsMi+M7oVOX9WFmuAn/Pm310nAnOLOos=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzgYgQuo5GrDFRU7pjJCewANBuJ/mfIJZIovyxkcnoyP/9fza3
-	+y7W/3T1vlwbAW0rqnXqtZTK24YjlmszRDcLo+YazUACBZW7QIlMelxTQY0ASOA8kcmgJxXxeDz
-	MjGu4hsu1EuwX7lkzsbog6vBZc0GxMXo8K60x1X54swuYuhm98i1ITMrKPjSITJoxl6Ila8nNau
-	ZTjFgaYpkGajLoBZ/EyYDftz0EBNTGopJqvVSOPPwt4w==
-X-Gm-Gg: AZFdTZehLldF+zhTRzkPFq01mjSkKhFEEBJg2EGWUC8zCw7jnZZUUEVsf483jFy710r
-	TBETKxS+KXbEhV013sVu2lb6kZBOxp6T49X0e2m5JXhxBhUMk1sIxbJPqja8EgvIa38HQtwpcQW
-	+9NVMHYP/zI4cvWwNpasnyoa8kfTvV3K0srHiKRWYpnTKbftF6i0t17cUY9fPujeqiEDcc5L10W
-	Y1uE7AqwcvffzpA/8hUXbdQkTLzg2Rzu3w/0ebZaWM3RM2zZZe5CTWhNJQ7fMmhJI/OSGsAlHsE
-	p2m2AXeGfxO2qGw8OEHHYcvUqt2bjlwo1bma++s=
-X-Received: by 2002:a05:620a:4711:b0:94a:70bf:23a4 with SMTP id af79cd13be357-951dd5b7034mr1234644185a.50.1797841404052;
-        Mon, 21 Dec 2026 00:23:24 -0800 (PST)
-X-Received: by 2002:a05:620a:4711:b0:94a:70bf:23a4 with SMTP id
- af79cd13be357-951dd5b7034mr1234641785a.50.1797841403659; Mon, 21 Dec 2026
- 00:23:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797841465; x=1798446265;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Qfe2Z+SX1/1Iwa5bSuFrPW9fxYDFnKzH0POMOXx2qTk=;
+        b=LBwPpGTcwMuAtZUyNau4X4OX9ypRpMd0/ogR/rdIOb1pLJZ5HK0YRISQio+zf/7KkR
+         3CfBWjNOf7YViOSIhHgOoiJ1bvuwilN1jNQTZTsoxbgTOvzJGYIvda4Yj2Q156uYoHGS
+         VcmfShw0pIhU6cuIQs8gumyqAn6yFigNOHidZHDKUzsC42qEgGJpf+0gj7+SKBbPa7tJ
+         W6bptxDwZOlmepgqbKv4CAJZGsLOa9BkRUEMGDbbg0qaHIkFl8Z+CoJ2+OAley/ivn8N
+         WnYIfGMxTviJfSbwtQFewR8/5haJCQH/hP42GwmmHGXOjgaVFnl/BKQmZYREpT+4T4cI
+         4PkQ==
+X-Forwarded-Encrypted: i=1; AL+hErH725207Ax9V+7riiO21wD6jrBW6BSZyaonSIxT+G2LimbsxTOElUWhfCuwdLTIQTg7WJkKNYCr7Y0Tk20=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZ1NL3soy7MV2ebydLBCZF7l1XqLuqGhcrXdffF0Xi+gKdcenP
+	NFENCFSLnlpXlIBZlYwoS5qsuScQVuw46qi1P0R1UniMaHOx7hvzUDBbtT2P2Vx4
+X-Gm-Gg: AZFdTZczs+W79+XLN+GwBQwrlZGjeY2iWmyQJvWhdIYm3zhs+dXsDrSeEkzpm/UBwE5
+	Tq1OhUYgR60cFCjg0MhmwuvTbondvmct7YDvbmVNobbYAb0LkLupqHQ6fk/Vw9/ORq8jkTCTl+y
+	Qj1HQcygLyIm87Bc3irb4KvDuxUJtvE92ijY1FDOVb1CtpkNLAUwj+V2PLW2S7AK+ontKrMw7FN
+	VUpw4iEGC84eKWb9G5CQl8qqWgnNLsUSxp1jpY3+lK9x2yx4amr0wanJibGFEwSneii4YaXZ4yb
+	naJmvxAyNQ2gcmXEYVvn0VUXW2UCqLLDkq0WhoT0s9u4wgWOGNlF6s0KvGU3708qxzSO28aBGsp
+	7zTagCGMJOzIwjzlXayLVOgO2CIPqmbMdXEgqeteA0yTHjLsD4mRDumpQqHFW5LWr21UNr7SIrb
+	XzOv4Rs1EfPF6zQA6XhzUKfgni9tO76cf6GUyQH+wafx2eTeGAFTdqCK0xyWRUnnFnOn/ox/gcE
+	xn96cSVXY2xcWGAeboL9RoW08V27STMTH7lkYxitXSRk74aYTPMJ+J+vTYL0/KSlFtsE+r2WzUg
+	F5WJFgL42gy+RiPj9Fmd78K8p6o8Z94Ti01TRsfRD61oD2Z1xQiML9vx27tASmc=
+X-Received: by 2002:a05:651c:a1ac:b0:3ac:4b79:5726 with SMTP id 38308e7fff4ca-3be727151f7mr13467271fa.17.1797841464521;
+        Mon, 21 Dec 2026 00:24:24 -0800 (PST)
+Received: from [192.168.110.140] ([31.41.93.217])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bffe67b54dsm8197341fa.35.2026.12.21.00.24.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 00:24:23 -0800 (PST)
+From: Artem Martus <artemmartus2012@gmail.com>
+Date: Mon, 21 Dec 2026 10:24:19 +0200
+Subject: [PATCH v3] mmc: sdhci-brcmstb: wait for forced card detect before
+ power-on on BCM2712
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,115 +92,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209133448.1144601-1-mick@yoxcu.de> <20261209133448.1144601-4-mick@yoxcu.de>
-In-Reply-To: <20261209133448.1144601-4-mick@yoxcu.de>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 09:23:12 +0100
-X-Gm-Features: Aa3M54rlH8pTU1h314XouOpKCbqbyy7lUcUmRYy9g8c5WvtNv579u0TQo0BNPyQ
-Message-ID: <CAFEp6-0AznE+TQDbeSikisqdx2WeKGjKqW8ZfcmNOoM5XWFL5A@mail.gmail.com>
-Subject: Re: [PATCH v3 3/3] wifi: ath10k: report WoW wakeups to the PM core
-To: Michael Auer <mick@yoxcu.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: iQ34LH_Rqlhm_QIy72x2qok9lrkD5vIO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX6O7QfIL0eWU9
- ALXgYI23ddpGkLk4RuiNFu/gnm7ZYKarM9bRtKv4eDkXMQlqxAt/dzE6QDZ5rQkK0uV0MmQMc6A
- 7xFfcUPcej7A7aZUAjbi1OnkTA7xpTs=
-X-Authority-Analysis: v=2.4 cv=PuoG/AM3 c=1 sm=1 tr=0 ts=6b28e1fd cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=VuIZg8p9lIojdXLxNgoA:9
- a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: iQ34LH_Rqlhm_QIy72x2qok9lrkD5vIO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfXx2Ulc5k6zY5M
- SHYpaqiTW1nM42Ps+Om8hwc92pSxQdxoIUQZJCnwxF4MUnW5QL8rDolLSbFt5NQdpniTmirYnqk
- I9xx/DcT/1SAxozP7ccStFnhVsd0Z5iLyCcEY2g5y+8WsbYsJK5gAylDwkCzhbO/sjEo5seG3CW
- w0cE7kdwtRk7FCGTKRRDLIOea3Y7HIpo4dq1Jgtqk6TDPu9Pqdgf6WSkP56MzQ5CjVHC4nzB55l
- 1Xgiub7mLZG6gqE8DHwtQKRF+jAx8ju31ttfJ8aaHy0E5UwYSYy4gFITnQuBK1ROjMjd7R21+Hf
- VAEnHJ13kCrcP80KftwAbRkFD1BYXsYgqwfOn9v4wJdE6gJQVawWxV+tAdJOJP3dyzvZfiWXL7z
- ypvWoXDljdXK0Oq4VLcuU1DowSW4VxbMLqHMP0j5ZUXacvnwZnhvDTvY1tGTEH/rJ6PzV4C6g2T
- 1WXyPVbUjd7gc643QhA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 impostorscore=0 phishscore=0 spamscore=0
- malwarescore=0 suspectscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210023
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-bcm2712-emmc-cd-power-v3-1-042eb1f10b98@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOyw6DIBBFf6VhXVrBB9pV/6PpAoZRSQoaMNbG+
+ O8FV26aZlY3uefcWUlAbzCQ22klHmcTzOBiyM8nAr10HVKjYyY84xXjWU0VWC4Yp2gtUNB0HN7
+ oaS5qpQQUqmk0iezosTXL7n08Y1YyIFVeOuiTLbJXh8uUqr0J0+A/+wczS8C/sZnReCWUVdtih
+ aK4d1aa1wUGS9LYzA8Wxn5ZeLToTGvWgGKlUEfLtm1fi2PDLBsBAAA=
+X-Change-ID: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, Al Cooper <alcooperx@gmail.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, 
+ Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Artem Martus <artemmartus2012@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841461; l=5782;
+ i=artemmartus2012@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=lVPesh4tlSdrsFUWKq1ZksCWKJuu1ycGJfNwwWyhlcA=;
+ b=4Uw7nJwDT4DweVb0EQ8VkAZtUOPiw0D8gMIa/HHzkE4Tv9n6jsl6sl7RDziqV9eICsZwVDJ+p
+ aTFSXBf+3NvCeb7oNxCwU7MQOeJypHYJ0t+hH+LBvWppibfhVW59dac
+X-Developer-Key: i=artemmartus2012@gmail.com; a=ed25519;
+ pk=/sSmEB5RJcv57mQk2ahLm6x/m5+7VFZOSR4MaZTa06M=
 
-On Wed, Dec 9, 2026 at 2:35=E2=80=AFPM Michael Auer <mick@yoxcu.de> wrote:
->
-> ath10k does not report a WoW wakeup to the PM core, so the wakeup
-> source of the device never counts it, and user space cannot tell a
-> network wakeup from other resumes. Plasma's powerdevil, for example,
-> checks the wakeup_count of each wakeup source after resume. It keeps
-> the display off after a network wakeup and turns it on otherwise.
->
-> Call pm_wakeup_event() when the firmware reports a wake reason other
-> than WOW_REASON_UNSPECIFIED, which it uses when the host resumed for
-> another reason. iwlwifi does the same since commit 06ae2ad413d2
-> ("iwlwifi: mvm: report wakeup for wowlan").
->
-> Report it before completing wow.wakeup_completed. Once the resume path
-> continues, the system resume can finish and stop counting wakeup
-> events before the report.
->
-> On a OnePlus 6 the wakeup source of the WLAN device now counts WoW
-> wakeups, and powerdevil keeps the display off for them.
->
-> Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
->
-> Signed-off-by: Michael Auer <mick@yoxcu.de>
+For non-removable and polled slots, sdhci_brcmstb_cfginit_2712() forces
+card presence through the SDCD test override. If the bootloader left
+the override disabled, as U-Boot releases before v2026.07 do for the
+Compute Module 5 eMMC, card detect still has to debounce after cfginit
+enables it. If SD Bus Power is switched on before card detect reports
+the card, the controller clears the power bit again, and
+sdhci_set_power_noreg(), which caches host->pwr, does not write it a
+second time. Every command then times out until the core power-cycles
+the card, which delays eMMC detection by more than two minutes.
 
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Before powering up a slot whose card presence is forced, wait for
+PRESENT_STATE to report the card present and stable, similar to
+SDHCI_ARASAN_QUIRK_ENSURE_CD_STABLE in sdhci-of-arasan. Check the
+override in SDIO_CFG_CTRL rather than the host caps: the core adds
+MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO without an
+interrupt, as on the Raspberry Pi 5 SD slot, where card presence is not
+forced.
 
-> ---
-> v3: unchanged
-> v2: report the wakeup before complete(), also on the parse error path
->
->  drivers/net/wireless/ath/ath10k/wmi.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless=
-/ath/ath10k/wmi.c
-> index eca6bb189577..e12fdd5aabc8 100644
-> --- a/drivers/net/wireless/ath/ath10k/wmi.c
-> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
-> @@ -4665,16 +4665,23 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath1=
-0k *ar, struct sk_buff *skb)
->         struct wmi_wow_ev_arg ev =3D {};
->         int ret;
->
-> -       complete(&ar->wow.wakeup_completed);
-> -
->         ret =3D ath10k_wmi_pull_wow_event(ar, skb, &ev);
->         if (ret) {
->                 ath10k_warn(ar, "failed to parse wow wakeup event: %d\n",=
- ret);
-> -               return;
-> +               goto out;
->         }
->
->         ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
->                    ev.wake_reason, wow_reason(ev.wake_reason));
-> +
-> +       /* UNSPECIFIED: the host resumed for another reason. Report befor=
-e
-> +        * the completion, so the system resume cannot finish first.
-> +        */
-> +       if (ev.wake_reason !=3D WOW_REASON_UNSPECIFIED)
-> +               pm_wakeup_event(ar->dev, 0);
-> +
-> +out:
-> +       complete(&ar->wow.wakeup_completed);
->  }
->
->  void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff=
- *skb)
-> --
-> 2.43.0
->
+Fixes: 78d08697e393 ("mmc: sdhci-brcmstb: Add BCM2712 support")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+Signed-off-by: Artem Martus <artemmartus2012@gmail.com>
+---
+Tested on a Compute Module 5 whose U-Boot leaves the override disabled,
+with the same check and wait on the Raspberry Pi rpi-6.18.y kernel:
+100 of 100 warm reboots found the eMMC in under a second, with no
+request timeouts and no warning from the wait; without the change, 10
+of 10 found it only after 134 s. The tested build differs from this
+patch only in the helper's name and in using dev_warn() rather than
+dev_warn_once().
+
+On mainline, v2 was boot-tested on a CM5 with eMMC in a Waveshare
+CM5-NANO-B carrier, with next-20261211, a draft CM5 device tree and a
+test-only logging patch. The eMMC came up in all 9 boots. Card detect
+is already stable at power-on on that setup, so the wait returns within
+a few microseconds; for the same reason the failure does not occur there
+without this patch either.
+
+Raspberry Pi kernel pull request: https://github.com/raspberrypi/linux/pull/7836
+---
+Changes in v3:
+- No code changes; rebased on mmc/next.
+- Replace the paragraph about the AI assistant with an Assisted-by tag
+  (Stefan Wahren, Adrian Hunter).
+- Add Adrian's Acked-by.
+- Add mainline boot test results to the notes.
+- Link to v2: https://lore.kernel.org/r/20261211-bcm2712-emmc-cd-power-v2-1-d0dd19cb157b@gmail.com
+
+Changes in v2:
+- Wait only while SDIO_CFG_CTRL shows card presence forced (TEST_EN set,
+  TEST_LEV clear) instead of on every NONREMOVABLE or NEEDS_POLL slot:
+  the core adds MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO
+  without an interrupt (Sashiko AI review).
+- Warn at most once (Stefan Wahren).
+- Shorter commit message, test results moved below the --- line
+  (Stefan Wahren).
+- Link to v1: https://lore.kernel.org/r/20261208-bcm2712-emmc-cd-power-v1-1-15c56ffe6e74@gmail.com
+---
+ drivers/mmc/host/sdhci-brcmstb.c | 42 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
+index 7a50ee4b35bc..5549e32b79a6 100644
+--- a/drivers/mmc/host/sdhci-brcmstb.c
++++ b/drivers/mmc/host/sdhci-brcmstb.c
+@@ -293,6 +293,46 @@ static void sdhci_brcmstb_cfginit_2712(struct sdhci_host *host)
+ 	}
+ }
+ 
++/*
++ * cfginit_2712 forces card presence through the SDCD test override, and card
++ * detect then takes a millisecond or two to report the card. If SD Bus Power
++ * is switched on before that, the controller clears the bit again, and
++ * sdhci_set_power_noreg(), which caches host->pwr, never writes it a second
++ * time: every command then times out until the core power-cycles the card.
++ */
++static void sdhci_brcmstb_wait_cd_2712(struct sdhci_host *host)
++{
++	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
++	struct sdhci_brcmstb_priv *priv = sdhci_pltfm_priv(pltfm_host);
++	u32 forced = SDIO_CFG_CTRL_SDCD_N_TEST_EN | SDIO_CFG_CTRL_SDCD_N_TEST_LEV;
++	u32 want = SDHCI_CARD_PRESENT | SDHCI_CD_STABLE;
++	u32 present;
++
++	/*
++	 * Check the override itself rather than the caps: the core sets
++	 * MMC_CAP_NEEDS_POLL after probe when a card-detect GPIO has no
++	 * interrupt, as on the Raspberry Pi 5 SD slot, which is not forced.
++	 */
++	if ((readl(priv->cfg_regs + SDIO_CFG_CTRL) & forced) !=
++	    SDIO_CFG_CTRL_SDCD_N_TEST_EN)
++		return;
++
++	if (read_poll_timeout(sdhci_readl, present, (present & want) == want,
++			      100, 50000, false, host, SDHCI_PRESENT_STATE))
++		dev_warn_once(mmc_dev(host->mmc),
++			      "forced card detect not settled before power-on (present %08x)\n",
++			      present);
++}
++
++static void sdhci_brcmstb_set_power_2712(struct sdhci_host *host,
++					 unsigned char mode, unsigned short vdd)
++{
++	if (mode != MMC_POWER_OFF && !host->pwr)
++		sdhci_brcmstb_wait_cd_2712(host);
++
++	sdhci_set_power_and_bus_voltage(host, mode, vdd);
++}
++
+ static void sdhci_brcmstb_set_72116_uhs_signaling(struct sdhci_host *host, unsigned int timing)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -342,7 +382,7 @@ static struct sdhci_ops sdhci_brcmstb_ops = {
+ 
+ static struct sdhci_ops sdhci_brcmstb_ops_2712 = {
+ 	.set_clock = sdhci_set_clock,
+-	.set_power = sdhci_set_power_and_bus_voltage,
++	.set_power = sdhci_brcmstb_set_power_2712,
+ 	.set_bus_width = sdhci_set_bus_width,
+ 	.reset = sdhci_reset,
+ 	.set_uhs_signaling = sdhci_set_uhs_signaling,
+
+---
+base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
+change-id: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
+
+Best regards,
+-- 
+Artem Martus <artemmartus2012@gmail.com>
+
