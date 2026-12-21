@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860665;
-	b=b+ULTXSO5ZOnlTzDZbFDcG9ILDgZCSyClAqPX+kx0dumr1nGMtBKrbuil4xCYpWgyzu2
-	 tW4DEi1ihTfNYiOGZvj79cvKhKxD6Eez28cSLZtsE2Z0ZgBWq6iH2+E8xTIl4TjufgWBc
-	 glDFivAyueauzoP2azfG0MWSpdaW/noKC3bBPU1f1RWZrmb/KTRNel/x1F4uBBpC/SYO+
-	 ABJkkKjtqZ+AAeW4/OQG41cMyXSIxxr+10Gx2aeC/mkDXMPH0lpO5H1Jsep7TEp+Zi/pB
-	 okRhNzEwYPJagIXluBtpP0M4nxgEtu6LvWjGLiniMFg1eeHB2FajKI0BWJ92/6ofgRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
-	b=jY1eLq1f+grs0EwPrZBKH5y0tVG90vkT4urb/B2sldEXyv+mFIUnVv0x30Tqfgy8IYG9
-	 dyWQv4HheRm7EpoIcgHZ348SKZvYC+DfXZNYIRKWseLJV8+Inbu1Z77RbiYd4lbh8MyWi
-	 jDpHQivE1X5oL+E01UFPIl4YVJBk1XOp2xDToDB5KrDayHtSBjtpuMXgqVHezBzheiizI
-	 DC8k/sr43OnY3gc1zRQJcJGKEtwpe8N7WtLLpVpVew3IMwf0slxjsCYATMvYViD2qbnLd
-	 jwhf80tCJye1nKfgX9J7GbTeWMsSmcXwFniLlEi+qAB6BqUFSeEyKDTjEKUrCCeYptA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gagEwNz5;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797860671;
+	b=vM4Q46NJ+pzqj+ZPt49yGgek8lEObYsHAdQIKWrqs5Zmk1WHvNRs8JizTq49FuT2ez3Y
+	 ELFg6aDJPw2bPpN3j/meqAZtnhEJm7FXh9RdwavO7xQTQO9x5KCeMhA854Nt5Dkeb6rp4
+	 //HNYlFWeiYRURFAZr0zEeoOq2WiGbjxCZExD8PrXMK3ghsxmRDDH41MKh8Q8iLTb4gZt
+	 Qxbt+axjxMbfuy0uPvHqV6miO5aKQ0OLCZsqkBurrUEmO7WXn+YNsOWMd/Fc8GApeVhPR
+	 d0xaP3Rs6cIzg5di9akQ5hA1JwDRJH7kgW64dyEWdFCd4rQ2c1AUV3+xAVV9fRbC1wQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860671;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
+	b=Kvy7Hjla7UvKaI/c6oHN1SrtkGXktPsZX6xJyywoM2sY8oP9IaqMJjZgXlybn6rcVGWI
+	 kVpExEzFagXstDDqfddJvq8a7LnLWSi136jSya2WuhVfP4OB8xHbqbUmRGXdh9UvA7hJT
+	 w8g43ml92MAudvGKRKOZ5MSLroviAIlOSmK/hmM6o5okafTr8vQD23OIsPdTy1qOywn7V
+	 2TePRVfq2BM0TdfiQAOd7ce9e71JPPNJ9eim118FNRQmSOib6aTCwXrm5wzHu6Pe1s5lG
+	 2n8jhqbEMPSpRXLKzS2XoezAD5ppM0qV/+LVjnE+K45ZYu1Lm/A953t1NZ+u6sxpshA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZiWcOLO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085A5606A339;
+	Mon, 21 Dec 2026 13:44:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZiWcOLO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797860670;
+	b=KYRO5OgHCpE26gwBgDc045bvM5UK5CtrFdl7Hlnt0i11GKyjoWy+EY70gAQj62KgpWve
+	 nYT+chccx5cpWDXpmoevwlAMKoOzvoW6R2u1tq+VDaKp1Zofiejx2Rn03iG3qKHk+MMnp
+	 C/7qbtyzLWYjFxF9EPyTBS19kylkyB4gzH3XCQ1yiluMLeMavsh+IfIeN5Z6GtY1L/vH1
+	 fmV/A78hEdfXa3fbn00I7Ts6AVXbcQwCEuW6Pz+tTZG/cxfEb/L/HRjL3y4hSX0nXjHq5
+	 Kqdh/ejhQsuzOiiGR/Pzj31rNLWC4oeN4GITP89yCMY6Xk5nCR/wFrO+A1EMlReVxHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797860670;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
+	b=gWk7p45rol1lMxW+SID8Zdfh6Shwf5x1LTIaP+w+P2GCcrsw0SgNZo98g10ZhmGNwFuN
+	 kjr/H8LgJLlXbsuq93jTkZncXyrmsWDyHxTXPGAMW13EOcXIqAMRN4XD8ttBGlo2lghjh
+	 bturJbwokP3K/p9JE3hLATkRFa8klz0/91td1NzHCQe2BjDm/PIm+eWB0GmwWOzTEXAGf
+	 urnDuFLTucLhOqtE+1aKrpSFWiUJk8eTdBzEqyN75mlVoAmVrRVbEK1jsfzFDSwTWllBh
+	 KeZ6o3i7QVMx1ylIUQzrh8velDYZbJTt4/iVKbP/E4tDxr8d3+BQS4jPoNba2xmr2VQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E08606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E08606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gagEwNz5
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ac0618b8fso1588413eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:44:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797860663; x=1798465463; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
-        b=gagEwNz5ul6VVV/VOmhB1eoti8SAIWnHPOYtMvJxgSpOF4512KtTUeSfZ+3zfKP9um
-         9KjDws/yWT/rYj1EZotnBoixIy4+F/H4WNujI9lplQxQacxg2cpghDwBdzfmSgkqztc9
-         2uwkPbPxL9XXFbgQ6GztKHgOdg2PQNA8q5PMCWLaG4ZLyi7qnRZGbPB8/hPPwCcG4vYG
-         bgYOuGY3WaXIe72tPdAHk23Abfm6d4ldm5s40edFO2vz328ebFOK65o+mMDcvwHMDCNN
-         bAWH4jcgg8WP+i5iMkLam1+n7IIofhLvkJ5l+1mnRfvos0THx3GWJDiS1f+jPPnbQUL4
-         0f7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860663; x=1798465463;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
-        b=YS52d01GTXiGiH84/qBvvqTkWaspMqskja2ozATNeFC1qVJxMSieqyRQzGP1AbMIH+
-         c+IMGfxOcGxNeb3HJquDjUaKzwKh26p4zxn34SF6KQhG7Qy1ZhsR6uqwHcs19SyaAYfw
-         aPZp/jlWXpgImrNXX61hnbJzTzsk+7dnpTX8kjIfGnZxveKs94CFWNNC8xMf2DGeCi+B
-         kSoCshqnz5pukYatOF4neqeRPQA4aK2hIohpp+EXrptgIXO5ZZliejCrjZni+yQbV6xC
-         hpwInipmGUfNlepbRNka0f/h2x7u3ej3zYBLxKUrcDQkDk++mwQnklCBBLzkmUj9XFhz
-         YTaw==
-X-Forwarded-Encrypted: i=1; AL+hErECtplilQ4BKF2DLoSom3oDom3Y+zVSIk7opQooukJuu4Ye1BOG5GF+qtqBV64OjND0Mh6sCVieg07cttk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAofhg26MWtykCmpfqgBhTjEpN6KjUX4iLTgRhU5bmDo9pLeHV
-	nhqHiUBQjmNNTCw494iCECec1gi04CRUwqyHPol81BMOSMRQImdZlcow
-X-Gm-Gg: AZFdTZepQfjIjOLL7ayXTBRQ4cPmvVQsKFU2c6Zk+34VoT2L3RssPCQDkuN3+X7Vux/
-	3qeC8Bh/V9EUiS2cqXR8Vnj49JHCmnh3QsriBKYv5yN2HlzMgizSyv1K3xZV98Bo+Ir1fY3xABo
-	GxF+DxJWS+PYzyGy+TcgsmYvQbSqWCWf0o65GpFyRajba2hEDJZQ+CaZVKoC9Tqa6Tc5EzadtH9
-	Moy8BfIdgq+Hg6x9k6kVH/f/SxEhPicRBOykd6lS0JZXCDx3q2Fa7mcCVVVhyrBBpX8xxEXiV3P
-	21kR0MsGXG3lJIwL5Gwi6YFCPtoq3mH4TJdsNcBkHdABM1MQdaaHKJzR3Ao1mJYNzvJ5Yjf46l7
-	0gkbsOm/BtLyDWNZWCDDwTDbNe90pLM7JDwb49lV++G5A1sWWIauRYLEs1gfJMZrOU99otCqOy0
-	TqxQJNZSmOpxdzXC0N3aR+chU1iAHgVO0fBq4c9bAWwaVhQzxdczkSEsj3MZnsd0KT9Q5E+fMIq
-	GzoM0tyv48qZvCVU5mfZb4/JOG+WIqbn5LkoP+5MkI5EiOg1xlvpD92mEsW0qanVNicsJ0LNJ+d
-	wtiMjKzhs9VVeytlDx50Sndj254EFaBFPvysa+XFNSWaqTAknQ703M6tT0eaBFw=
-X-Received: by 2002:a05:7300:372c:b0:389:f2a8:c1d0 with SMTP id 5a478bee46e88-38a9d048cedmr9108307eec.23.1797860663341;
-        Mon, 21 Dec 2026 05:44:23 -0800 (PST)
-Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:44:22 -0800 (PST)
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
-	Akari Tsuyukusa <akkun11.open@gmail.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Jianhui Zhao <zhaojh329@gmail.com>,
-	Ryder Lee <ryder.lee@kernel.org>,
-	Sam Shih <sam.shih@mediatek.com>,
-	Miles Chen <miles.chen@mediatek.com>,
-	linux-clk@vger.kernel.org (open list:MEDIATEK CLOCK DRIVERS),
-	linux-mediatek@lists.infradead.org (moderated list:MEDIATEK CLOCK DRIVERS),
-	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
-	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
-Subject: [PATCH v2 00/18] clk: mediatek: Fix regressions and pre-existing bugs
-Date: Mon, 21 Dec 2026 22:43:44 +0900
-Message-ID: <20261221134402.3672780-1-akkun11.open@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 034DB1F000DE;
+	Mon, 21 Dec 2026 13:44:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797860670;
+	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NZiWcOLOpFA7uRC6sjYqJPHwycaqN+qOs3RNm3MbPRob4zrrBP7cbj6I9qyBnlh2y
+	 nAH69k3H1MSAEagqBm2yW4uS3FujcIzMx4NV/+AIvCzvNkmYMlkFGJEK13kp5KT9ar
+	 p1gqj57FYC2iezMpCJSp8bgl01cvWInyyuxgwV455DWUKD215NuGvfNgBSppNxtUxq
+	 peUBkfOWNBGbvaqlgWbov/kYW/+iRGdn7WGe8BNc5P61o5HrazasR6uq+2qcebEEbg
+	 iFzr1NZ/LN9aIF79agPawo6rho5Hk0fdus+CTJwFzJRcDf6Ch7ZqI4Q53HTPlBIhEy
+	 1U/fVsrVksnKA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 54FFC5628D;
+	Mon, 21 Dec 2026 13:44:29 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Mon, 21 Dec 2026 14:44:19 +0100
+Subject: [PATCH v2] spmi: pmic-arb: Clear stale unmapped arbiter IRQs on
+ IRQ activation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,113 +83,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-spmi-pmic-arb-clear-stale-v2-1-0cc23cf43848@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0K6dkynkEJceQ/Doq2jjEEgbSUo6
+ d0teAEXf/GSn/dWEcgzBXEqVuFp5sDjkEEdCuE6M9wJ+JpZKKk0KqzBVhCmJ0OeA+MtuJ6MhxB
+ NT1CWqBtJRutaiqyYPN142fWX9sfhZR/k4ubcHh2HOPr33p9x+/2ZmhEQbGOUlUjSVvbMC8ej+
+ 4g2pfQFLPGyRtgAAAA=
+X-Change-ID: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
+To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5618; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=RJ725VlZqlz/7y0JQ9OJPJVsEziErFpyfHgARqyIYGU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrKS088Mjoy49q842MBnz/4FkPBQ8QRVwxtfoMP
+ +7bKO10RK2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCayktPAAKCRBgAj/E00kg
+ cs8VD/wLUJKfdIzlg8bXJxu+aMwOUJg5anN4JXRCmo58qSIJStz1nzl1dRd8xJecVasBUHqK0GV
+ pcSF9pzLtAck1xcOUQvBCRsOpT9B68dqnxKqGNTY/MMAgM555gyyrOTWeNuNizvdZaD7xD1lAOw
+ LKrwjqf1ZZR+xSZaHEEexGjknx2iRBDosPdY/RfUwRCDsKKE1IHGj4q2yWAW3ofc2F7xWWCILiJ
+ tiB+ZYkb9R0AlVHYaaKunfGCdTKb7mt+ZgZblC0MFFAPYJcg4z6d+p72DvC/mxYoca4ywQ96uZv
+ jJmT9NREAXkgiMTxgdK920kJQsYXaqXAoYBiidAIygwRdvn5PWLqA+cFEgCbnMMGz2Nez2maJ3P
+ yOf8mNP53BHqEPxJTFtkBdqS6VwYyia7nQsZUAl8Y1g+AHyO1cWSUSspm5nB6CZUVhv5vlrCBdx
+ u79ZFQgWmqq2N628tOM7s/msvsKDPoDGUfT7t9zKQSj4lczMEcacOGql51S6SUgeMNypyIFZC9N
+ ErctuzzROv4RhQDz4q1KxZlvmB0pvactvSmokQnZbsYfGOBM+aiEU/5wioLsZNt1vTyIJpPddN4
+ IIsvd0LLx+whLwbTYtklK4pwzkfhSY80Glp8rO5xkrTll9YGhIYmONRXrvNkoBQ4gJENhbc3vfX
+ TDTyzkj2je17gHA==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-When converting from _NR macros to ARRAY_SIZE() in previous series [1],
-my oversight caused clock ID mismatches (similar to [2]) and premature
-descriptor frees in several drivers. In addition, sashiko-bot reported
-pre-existing bugs in the common helpers and SoC drivers.
-This series fixes both.
+From: David Heidelberg <david@ixit.cz>
 
-This series splits the work into bug fixes (PATCH 1-17) and cleanup of
-now-unused _NR definitions (PATCH 18):
+The SPMI PMIC arbiter enables interrupt accumulation (ACC_ENABLE) per
+peripheral (APID) rather than per individual IRQ line, while IRQ_STATUS
+holds 8 latched interrupt bits independently of the PMIC peripheral's
+own LATCHED_STS register.
 
-PATCH 1,4: Fix my mistakes in common helpers
-PATCH 2,3,5: Fix pre-existing bugs in common helpers
-PATCH 6-11: Fix descriptor lifetime bugs in SoC drivers
-PATCH 12-17: Fix onecell ID bugs in SoC drivers
-PATCH 18: Drop unused _NR macros from dt-bindings
+Because qpnpint_irq_domain_activate() only clears the requested bit in
+the PMIC and never clears the arbiter's IRQ_STATUS, unmasking any IRQ on
+that APID sets ACC_ENABLE and immediately raises the parent chained IRQ
+for any stale unmapped bits, triggering cleanup_irq() and a
+bad_chained_irq dump at boot. For example, on PMI8998 with unused
+fuel-gauge BATT_SOC lines (msoc-low, msoc-high, msoc-full):
 
-PATCH 12 and PATCH 13 are separated to ease backporting:
-PATCH 12 fixes pre-existing missing MT2701 audsys clock IDs OOB,
-and PATCH 13 fixes the new regressions introduced by the migration.
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=4
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=6
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=7
+irq 84, desc: 00000000b5e0b9ef, depth: 0, count: 0, unhandled: 0
+ ->handle_irq():  0000000026ba2ac1, pmic_arb_chained_irq+0x0/0x2ec
+ ->irq_data.chip(): 000000006692380f, qcom_pdc_gic_chip+0x0/0x118
+ ->action(): 00000000f3da14a0
+ ->action->handler(): 0000000049e7e57f, bad_chained_irq+0x0/0x4c
+     IRQ_LEVEL set
+    IRQ_NOPROBE set
+  IRQ_NOREQUEST set
+ IRQ_NOTHREAD set
 
-Some patches add dummy gates to the pll-only apmixedsys drivers,
-generating extra regmaps, but I don't have a good way to avoid this.
+In qpnpint_irq_domain_activate(), clear the arbiter's IRQ_STATUS bit for
+the IRQ being activated (dropping any edge latched before request_irq())
+together with any stale unmapped IRQ_STATUS bits for the same APID in a
+single IRQ_CLEAR write. Other mapped IRQs on the APID are left untouched,
+preserving the cleanup_irq() behavior introduced by commit b6c176172119
+("spmi: pmic-arb: do not ack and clear peripheral interrupts in cleanup_irq").
 
-Based on linux-next 20261215.
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+Question: I'm using the SID GENMASK(12, 8), which is more or less V8
+PPID_MASK, but since it's only for reading, I assume I don't have to do
+any acrobatics about (11, 8) x (12, 8) bits in v8?
 
-Part of this series was assisted by LLM.
-
+Thanks!
+---
 Changes in v2:
-- Gave up adding support for populate_children for pdev probe
-  There were more things to consider than I had imagined.
-  The struct being passed is different, OF_DYNAMIC, etc...
-- Added MT7981, MT7986, MT7988, MT8167 lifetime bug fixes
-- Completed the fix for MT8516 descriptor lifetime bugs [3]
-- Squashed dt-bindings patches
-- Picked up Tested-by tag from Ryan Brue [4]
-- Drop "linux-next" subject prefix
+- Drop qpnpint_irq_unmask() clearing and locking; clear in activate() only.
+  (Abel)
+- Rename helper to pmic_arb_clear_stale_irqs() next to cleanup_irq().
+  (Abel)
+- Drop redundant FIELD_MAX() mask (Abel); use for_each_set_bit().
+- Fold activating IRQ bit into a single IRQ_CLEAR write. (Abel)
+- Clarify commit message and include boot log. (Abel)
+- Lower case hex.
+- Link to v1: https://patch.msgid.link/20261217-b4-spmi-pmic-arb-clear-stale-v1-1-b8a2b01e0b4b@ixit.cz
 
-Link to v1:
-https://lore.kernel.org/all/20261129014745.3375923-1-akkun11.open@gmail.com/
+To: Abel Vesa <abelvesa@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+---
+ drivers/spmi/spmi-pmic-arb.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-[1] [PATCH v2 00/35] clk: mediatek: Migrate to common probe/remove helpers and fix memory leaks
-https://lore.kernel.org/all/20261013151734.3177690-1-akkun11.open@gmail.com/T/
-[2] [PATCH 0/6] clk: mediatek: Fix descriptor clock ID allocation
-https://lore.kernel.org/all/20260921102522.1640072-1-akkun11.open@gmail.com/T/
-[3] Re: [PATCH linux-next 08/33] clk: mediatek: mt8516: Keep clock descriptors alive (kernel test robot)
-https://lore.kernel.org/all/20261207051001.H1yP06Ol-lkp@intel.com/
-[4] Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs after common probe migration (Ryan Brue)
-https://lore.kernel.org/all/f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com/
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index 78b63fdae5b14..c0d38c01b5899 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -101,16 +101,19 @@ enum pmic_arb_channel {
+ #define PMIC_ARB_MAX_PERIPHS_V8		8192
+ #define PMIC_ARB_TIMEOUT_US		1000
+ #define PMIC_ARB_MAX_TRANS_BYTES	(8)
+ 
+ #define PMIC_ARB_APID_MASK		0xFF
+ #define PMIC_ARB_PPID_MASK		GENMASK(11, 0)
+ #define PMIC_ARB_V8_PPID_MASK		GENMASK(12, 0)
+ 
++#define PMIC_ARB_PPID_SID_MASK		GENMASK(12, 8)
++#define PMIC_ARB_PPID_PER_MASK		GENMASK(7, 0)
++
+ /* interrupt enable bit */
+ #define SPMI_PIC_ACC_ENABLE_BIT		BIT(0)
+ 
+ #define HWIRQ_SID_MASK	GENMASK(28, 24)
+ #define HWIRQ_PID_MASK	GENMASK(23, 16)
+ #define HWIRQ_IRQID_MASK	GENMASK(15, 13)
+ #define HWIRQ_APID_MASK	GENMASK(12, 0)
+ 
+@@ -721,16 +724,40 @@ static void cleanup_irq(struct spmi_pmic_arb_bus *bus, u16 apid, int id)
+ 	u8 per = ppid & 0xFF;
+ 	u8 irq_mask = BIT(id);
+ 
+ 	dev_err_ratelimited(&bus->spmic->dev, "%s apid=%d sid=0x%x per=0x%x irq=%d\n",
+ 			    __func__, apid, sid, per, id);
+ 	writel_relaxed(irq_mask, pmic_arb->ver_ops->irq_clear(bus, apid));
+ }
+ 
++static void pmic_arb_clear_stale_irqs(struct spmi_pmic_arb_bus *bus, u16 apid,
++				      u32 clear)
++{
++	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
++	const struct pmic_arb_ver_ops *ver_ops = pmic_arb->ver_ops;
++	u16 ppid = bus->apid_data[apid].ppid;
++	u8 sid = FIELD_GET(PMIC_ARB_PPID_SID_MASK, ppid);
++	u8 per = FIELD_GET(PMIC_ARB_PPID_PER_MASK, ppid);
++	unsigned long status;
++	unsigned long id;
++
++	status = readl_relaxed(ver_ops->irq_status(bus, apid))
++		   & PMIC_ARB_PPID_PER_MASK;
++	status &= ~clear;
++	for_each_set_bit(id, &status, BITS_PER_BYTE) {
++		if (!irq_find_mapping(bus->domain,
++				      spec_to_hwirq(sid, per, id, apid)))
++			clear |= BIT(id);
++	}
++
++	if (clear)
++		writel_relaxed(clear, ver_ops->irq_clear(bus, apid));
++}
++
+ static int periph_interrupt(struct spmi_pmic_arb_bus *bus, u16 apid)
+ {
+ 	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
+ 	unsigned int irq;
+ 	u32 status, id;
+ 	int handled = 0;
+ 	u8 sid = (bus->apid_data[apid].ppid >> 8) & 0x1F;
+ 	u8 per = bus->apid_data[apid].ppid & 0xFF;
+@@ -951,16 +978,17 @@ static int qpnpint_irq_domain_activate(struct irq_domain *domain,
+ 			sid, periph, irq, pmic_arb->ee,
+ 			bus->apid_data[apid].irq_ee);
+ 		return -ENODEV;
+ 	}
+ 
+ 	buf = BIT(irq);
+ 	qpnpint_spmi_write(d, QPNPINT_REG_EN_CLR, &buf, 1);
+ 	qpnpint_spmi_write(d, QPNPINT_REG_LATCHED_CLR, &buf, 1);
++	pmic_arb_clear_stale_irqs(bus, apid, buf);
+ 
+ 	return 0;
+ }
+ 
+ static struct irq_chip pmic_arb_irqchip = {
+ 	.name		= "pmic_arb",
+ 	.irq_ack	= qpnpint_irq_ack,
+ 	.irq_mask	= qpnpint_irq_mask,
 
-Akari Tsuyukusa (18):
-  clk: mediatek: Skip common MMIO mapping for PLL-only controllers
-  clk: mediatek: Fix NULL pointer dereference in pdev remove
-  clk: mediatek: Drop unused shared_io flag
-  clk: mediatek: Document populate_children limitation with pdev probe
-  clk: mediatek: Fix MFG mux notifier use-after-free
-  clk: mediatek: mt2701: Keep CPU mux descriptors alive
-  clk: mediatek: mt7981: Keep mux parent arrays alive
-  clk: mediatek: mt7986: Keep mux parent arrays alive
-  clk: mediatek: mt7988: Keep mux parent arrays alive
-  clk: mediatek: mt8167: Keep muxes descriptors alive
-  clk: mediatek: mt8516: Keep clock descriptors and mux parent arrays
-    alive
-  clk: mediatek: Reserve missing MT2701 audsys clock IDs
-  clk: mediatek: Fix MT2701 onecell IDs after common probe migration
-  clk: mediatek: Fix MT6779 onecell IDs after common probe migration
-  clk: mediatek: Fix MT6797 onecell IDs after common probe migration
-  clk: mediatek: Fix MT8135 onecell IDs after common probe migration
-  clk: mediatek: Fix MT8173 onecell IDs after common probe migration
-  dt-bindings: clock: Drop unused _NR macros from MediaTek headers
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
 
- drivers/clk/mediatek/clk-mt2701-aud.c         |   2 +
- drivers/clk/mediatek/clk-mt2701.c             |  11 +-
- drivers/clk/mediatek/clk-mt6779.c             |  10 ++
- drivers/clk/mediatek/clk-mt6797.c             |  14 ++
- drivers/clk/mediatek/clk-mt7981-infracfg.c    |  15 +--
- drivers/clk/mediatek/clk-mt7981-topckgen.c    |  58 ++++----
- drivers/clk/mediatek/clk-mt7986-infracfg.c    |  10 +-
- drivers/clk/mediatek/clk-mt7986-topckgen.c    | 124 ++++++++++--------
- drivers/clk/mediatek/clk-mt7988-infracfg.c    |  37 +++---
- drivers/clk/mediatek/clk-mt8135-apmixedsys.c  |   7 +
- drivers/clk/mediatek/clk-mt8167.c             |   2 +-
- drivers/clk/mediatek/clk-mt8173-infracfg.c    |   1 +
- drivers/clk/mediatek/clk-mt8516.c             |  70 +++++-----
- drivers/clk/mediatek/clk-mtk.c                |  73 +++++++----
- drivers/clk/mediatek/clk-mtk.h                |   3 +-
- .../dt-bindings/clock/mediatek,mt6795-clk.h   |   7 -
- .../dt-bindings/clock/mediatek,mt7988-clk.h   |   4 -
- .../dt-bindings/clock/mediatek,mt8188-clk.h   |  29 ----
- .../dt-bindings/clock/mediatek,mt8365-clk.h   |  18 ---
- include/dt-bindings/clock/mt2701-clk.h        |  13 --
- include/dt-bindings/clock/mt2712-clk.h        |  12 --
- include/dt-bindings/clock/mt6765-clk.h        |   6 -
- include/dt-bindings/clock/mt6779-clk.h        |  11 --
- include/dt-bindings/clock/mt6797-clk.h        |   7 -
- include/dt-bindings/clock/mt7622-clk.h        |   8 --
- include/dt-bindings/clock/mt7629-clk.h        |   2 -
- include/dt-bindings/clock/mt8135-clk.h        |   4 -
- include/dt-bindings/clock/mt8167-clk.h        |   6 -
- include/dt-bindings/clock/mt8173-clk.h        |   8 --
- include/dt-bindings/clock/mt8183-clk.h        |  16 ---
- include/dt-bindings/clock/mt8186-clk.h        |  16 ---
- include/dt-bindings/clock/mt8192-clk.h        |  26 ----
- include/dt-bindings/clock/mt8195-clk.h        |  30 -----
- include/dt-bindings/clock/mt8516-clk.h        |   2 -
- 34 files changed, 257 insertions(+), 405 deletions(-)
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
 
--- 
-2.56.1
 
