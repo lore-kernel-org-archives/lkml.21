@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875413;
-	b=kngwqX78pWNiDu2G4Z5134Z9udUfxtiGNgcujWRLVL7psir7aoBiGYtosWaBfY3UEJQ7
-	 MztyhSpCd/nibDMGGJ8fq12syyu8Cm/E92Zs3ocg5+IPkdXE6eTzJN5K4rCsQhbkn9Ei2
-	 wRYUm+Z8zusV1qvDw0hB077JoH6iPow3sObHwe/o/JhB2mrFmepGi9aK6N0UrgfPBx3xy
-	 y2U80GbcwSTYs9bPuedRpZC9CKXDAe1F1cqzzR2TBRxRiWwuIDxdHLYvngl4nCmE+SxFW
-	 z8s0nNv1fOes7rzd0a3dF6jrL//g2tmtjXzW3tomHYH4AiSnowueKI8krMoMzwWHk0w==
+	t=1797875423;
+	b=b7ZK1sDnZ+y7l2A7kBAsjklOGpN/3Su8gejITf9kd1vAHb61rRrRQO/3af/RA40poj+B
+	 jgJE61fAhIhc2O6KQdyyg/FvPi0iL4SLtCABTKRdphRS0FC+T3RmEIBrrCkxFnRLlhRuF
+	 u81y8zplWjmCdmzQt/kgdcjc3m7yTDL1BevRKAwlr4yBLlEvAfiOzzqWxX5w7je9D7wwp
+	 oukAUnrTQnpsHFauJm6ETtK2pGyOZ2VtACF7zWeKSCUhK5NEuJM9O7AgI1g5uA3de20Nc
+	 7qO8pI0StCduyrWvdWn5JtdeX1yz/cgf2zBjvmXm7aGW5lv3EJdHpbSGUahlrSadReA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875423;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
-	b=wGEWzBwymInNCRDnZORc00MRoM/mL2XN8bXe1o/O0AHL8pdDbtOTUADZVJl7nDivxd45
-	 lbyk4xAKtMo4if1ACO2U/IN/NQgLpd9mKZ4DfFo1Yd9egjATiXzsPFD5twewehrdAxrpH
-	 WZYKb7BUXY4snddfgI4qV2swYBT0S56TdaFLFR/2uYuRe61D/b08+ugErewFTClwwFpQe
-	 RoPhlPENQaO1Y9JwBvKn9u4RzHrqDEPR1Fd0U0BR1gkIJjRgAcVz7XpDgxH5aRARC73yg
-	 iukkeDddHmoKPbIjljN/ul4ZRZaQIiGK3QSo8neUgPz3CC0T1X/BtrEH9bQYmdxWM3Q==
+	bh=3opSYVCPWdDJJ9mr04Dr2mORc4sDlRunSgYtAdPDad0=;
+	b=Vfno5tB8K0TrPeoMb+5xpsNuVxOuhuZm38qpUHAdIi31ZPRmcI8m0pmrAzhV+DfjJtXw
+	 FzXMz77wZl5fgXqRC7Q1fyEXVTJLSkD0vJKM1oC3oUAYkp+KtYokQ6+LSQ13MQOSZQG9G
+	 aWdWnPTnOpyI7lGzSrFj/yDklJBjMXPlrFm4GkTMlLY67LVLcAw2G2fiJqKxJzDu/8zdg
+	 9t18yxiBCPPjJ5dcQSTdPI/ai+R8+2fB+3LHrPtqhX6sg95fnkXrEPhwKpqxkH+eKR2En
+	 /NkFBjgYGwA8rI44vKMjKIclGA5J5JEihTcunYO/ULiJ4OBuCCUfdAE+jVY2aRyKuCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmyGupoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A0D608EA96;
-	Mon, 21 Dec 2026 17:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE49D606BA72;
+	Mon, 21 Dec 2026 17:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3D41F000D9;
-	Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmyGupoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545A51F000D9;
+	Mon, 21 Dec 2026 17:50:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875412;
-	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
+	s=k20260515; t=1797875423;
+	bh=3opSYVCPWdDJJ9mr04Dr2mORc4sDlRunSgYtAdPDad0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hXD5MLMXoZiynWXObvBj/SA2zFrg0gZeCQpNud7r2aAwpfsauF36kA4x27Ps2a5RI
-	 xfnCDAKvEFDg14nWWRIx+S1sAIcTv69Z26tMj7dDX9uiFnYB0qwv5xbG0EN41DeCqL
-	 t3BoDmoy6yj4Azzk3+RrXOzwPLwVLahMrQQAVPldFdxVEqFW/BOua6amGUiqY0LjiD
-	 3YvzxLD4EvNaor616Kq+Xd1aZFZaWt3E5z1fJt0o2ixqTOzAfzllQRZfo6TtztmxHf
-	 +R62E/yasRK+lK2XiMY3wmHvJzUt7o92GNaDDDgnige+OBeazW1hcaY/r5RWEln89y
-	 hyT6TMw+eR8YQ==
+	b=HmyGupoahfgn5EO1E75je/mqRkdYjM6BdyZljXXvBa2VXy6g+XhVHOdVbJVio+Q0/
+	 z7b27iIxWjGs8hXH7Dqxp8rFoJxEipAcCPwbVmAkCrrz06v/LJnaHIZw5hCo+cCp0E
+	 Lw3XNQzVv8+iIuqaS6RqI/VaybFiKffsJKOmILZ7QZNWXOa52q7sjw4LSdoZzpjTy+
+	 plBSFC+HXfyUgkOWW8tWsTse0argTEAtFRDfHyY/xWTz+dlCY1+f1rsf+/evSJuFFM
+	 w4/P5OVv0Qy4iUfZfs5hT2mIA0hRjlIJ43xWAwJO5S1uIPXNMt0WwmIzFpuGzOseDW
+	 p1OqHlGNl1D3w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Dave Jiang <dave.jiang@intel.com>,
+Cc: Ashish Kalra <ashish.kalra@amd.com>,
+	Thomas Lendacky <thomas.lendacky@amd.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Sasha Levin <sashal@kernel.org>,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	ira.weiny@intel.com,
-	bwidawsk@kernel.org,
-	dan.j.williams@intel.com,
-	linux-cxl@vger.kernel.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] cxl/region: Fix the return value in devm_cxl_add_region() kernel-doc
-Date: Mon, 21 Dec 2026 12:08:41 -0500
-Message-ID: <20261221171316.1184659-1206-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] x86/sev: Disable CPU hotplug while SNP is active
+Date: Mon, 21 Dec 2026 12:08:47 -0500
+Message-ID: <20261221171316.1184659-1212-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,283 +73,466 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Ashish Kalra <ashish.kalra@amd.com>
 
-[ Upstream commit 2dfb4796d19b06c47f12dc358023bc00d30e500f ]
+[ Upstream commit 674bb17a32c7eab539a92c654c2971a8afaccbb4 ]
 
-devm_cxl_add_region() returns the new struct cxl_region, or an ERR_PTR()
-on failure, but its kernel-doc says "0 if the region was added to the
-@cxlrd, else returns negative error code", which was never true.
-Describe the pointer.
+While SNP is active, every memory write is checked against the RMP to
+protect SNP guest memory.  A core performs these RMP checks only once
+SNP has been initialized via SNP_INIT and the SNP-enable bit in SYSCFG is
+set on that core; the firmware requires the SNP-enable bit to be set on
+every present CPU before SNP initialization.
 
-[ dj: Dropped Fixes tag as it's a comment fix and not code fix. ]
+A core that is not SNP-enabled and not SNP-initialized performs no RMP
+checks at all, so there is no valid configuration with SNP active and any
+CPU exempt from RMP checks.
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260911221748.7212-1-kmehltretter@gmail.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+The firmware determines which CPUs are present from the processor and the
+BIOS/UEFI configuration (e.g. SMT disabled in the BIOS) and enumerates
+them at SNP init; it is not aware of the OS bringing CPUs online or
+offline afterwards.
+
+SNP_INIT fails unless SnpEn is set on all CPUs, so a CPU that is offline
+when SNP_INIT is issued, does not have SnpEn set, SNP_INIT fails, and
+there can be no SNP guest memory.  OS CPU hotplug can thus diverge from
+the firmware's expectations and break SNP.
+
+Tie CPU hotplug to the SNP-enable bit: disable it in snp_prepare() before
+SNP is enabled, and re-enable it in snp_shutdown() once the firmware has
+disabled SNP.
+
+If snp_prepare() fails before enabling SNP it re-enables hotplug itself;
+once SNP is enabled hotplug stays disabled, including across a failed
+SNP_INIT and across the legacy SNP_SHUTDOWN_EX path, both of which leave
+SNP enabled.
+
+A kexec target that boots with SNP already enabled, disables hotplug once
+in snp_rmptable_init(), since snp_prepare() bails when SNP is already
+enabled.
+
+With CPU hotplug now disabled while SNP is active, the online CPU mask is
+stable, so the cpus_read_lock() previously taken in snp_prepare() to
+iterate it is redundant.  Drop cpus_read_lock()/cpus_read_unlock() here.
+
+Suggested-by: Thomas Lendacky <thomas.lendacky@amd.com>
+Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
+Link: https://patch.msgid.link/cd6962a88d691a020c2bf40fe77a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2dfb4796d19b` to the checked-out Linux v7.3.6 tree.** Its
-kernel-doc tells readers that `devm_cxl_add_region()` returns zero on
-success. The helper actually returns the new `struct cxl_region *` on
-success and an error pointer on failure. The exact patch applies
-cleanly, and I verified that it corrects the generated documentation. It
-qualifies under the requested documentation-fix exception. [Local
-comment and implementation](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:2743)
+**Backport `674bb17a32c7` to the checked-out v7.3.6 tree.** This tree
+checks that every present CPU is online while preparing SEV-SNP, then
+releases the CPU lock **before** the CCP driver issues `SNP_INIT` or
+`SNP_INIT_EX`. Later host CPU hotplug can therefore change the CPU set
+behind firmware’s back. The patch closes that gap, applies without
+adjustment, and compiles with host SNP enabled. The main operational
+cost is that CPU hotplug can remain unavailable after a failed
+initialization or legacy shutdown while the hardware enable bit remains
+set. [Local preparation path](/home/sasha/linux-
+cve/arch/x86/virt/svm/sev.c:514) · [CCP firmware
+command](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:1614) ·
+[Upstream patch](https://lore.kernel.org/all/cd6962a88d691a020c2bf40fe77
+a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com/)
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `cxl/region`. Action `Fix`. The subject identifies the
-return-value description in `devm_cxl_add_region()` kernel-doc. |
-| 1.2 | The committed trailers are `Assisted-by: LLM`, `Signed-off-by:
-Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Jonathan
-Cameron <jonathan.cameron@oss.qualcomm.com>`, `Link:` to the original
-submission, and `Signed-off-by: Dave Jiang <dave.jiang@intel.com>`.
-There is no committed `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-or stable `Cc` trailer. [Original submission](https://patch.msgid.link/2
-0260911221748.7212-1-kmehltretter@gmail.com) |
-| 1.3 | The author describes an integer return convention mistakenly
-documented for a pointer-returning helper. The symptom is visible in the
-generated **Return** section. The message gives no affected version or
-runtime incident. |
-| 1.4 | The fix is explicit. The maintainer identified it as a comment
-correction, and the diff confirms that scope. [Maintainer reply](https:/
-/lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+- **1.1 Record:** `x86/sev` · `Disable` · Prevent host CPU
+  online/offline operations while the per-CPU SNP-enable bit, `SnpEn`,
+  is set.
+- **1.2 Record:** The complete trailers are below. The suggestion and
+  review came from the same AMD maintainer, at the same address. There
+  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc`
+  trailer.
 
-### Phase 2 — Diff
+  | Trailer | Value |
+  |---|---|
+  | `Suggested-by` | Thomas Lendacky `<thomas.lendacky@amd.com>` |
+  | `Signed-off-by` | Ashish Kalra `<ashish.kalra@amd.com>` |
+  | `Signed-off-by` | Borislav Petkov (AMD) `<bp@alien8.de>` |
+  | `Reviewed-by` | Tom Lendacky `<thomas.lendacky@amd.com>` |
+  | `Link` | [Original submission](https://patch.msgid.link/cd6962a88d69
+  1a020c2bf40fe77a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com) |
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/cxl/core/region.c`, **+1/−1**, one hunk. The edited
-line belongs to the kernel-doc for `devm_cxl_add_region()`.
-`kill_regions()` appears only as the preceding function in the hunk
-header. |
-| 2.2 | Before the edit, readers are told to expect zero or a negative
-integer. Afterward, they are told to expect the new region or
-`ERR_PTR()` carrying the error. The edit covers the descriptions of both
-success and failure. |
-| 2.3 | Documentation correctness. The success path returns `cxlr`. An
-allocation error propagates as an error pointer. Naming, device
-registration, and XArray insertion failures return `ERR_PTR(rc)`.
-[Helper and return paths](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:2756) |
-| 2.4 | The wording matches every return path. The patch edits one
-comment line, and the kernel-doc output comparison shows exactly one
-changed line. Runtime regression risk is negligible. |
+- **1.3 Record:** Firmware enumerates CPUs from the processor and BIOS
+  configuration. It requires `SnpEn` on every present CPU at
+  initialization and does not track subsequent Linux hotplug. A missing
+  required bit causes initialization to fail. The message explains why
+  all participating CPUs must enforce reverse-map table (RMP) checks. It
+  supplies no crash trace, observed corruption, reproducer, or affected
+  release number. [Firmware discussion](https://lore.kernel.org/all/0891
+  8aa1-13ba-43d3-a06c-b01135eeb24c@amd.com/)
+- **1.4 Record:** This is an explicit correctness fix. The author
+  confirmed during review that firmware’s CPU-set constraint applies
+  independently of the RMPOPT optimization developed in the surrounding
+  series. [Author’s explanation](https://lore.kernel.org/all/aaf08f03-
+  ada1-4e2a-88ae-2e900e1f5c89@amd.com/)
 
-### Phase 3 — Git history
+### Phase 2 · Diff
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both the incorrect comment and the pointer-
-returning declaration to `779dd20cfb56` (*cxl/region: Add region
-creation support*). Its original implementation already returned a
-region or an error pointer. Ancestry checks place its first mainline
-release at **v6.0**, present by v6.0-rc1. |
-| 3.2 | The committed message has no `Fixes` target. The original
-submission named `779dd20cfb56`, and Dave Jiang explained why he removed
-the tag. That commit is an ancestor of local `HEAD`. An intervening fix,
-`49ba7b515c4c`, addressed a memregion leak and left this documentation
-error in place. [Submission](https://patch.msgid.link/20260911221748.721
-2-1-kmehltretter@gmail.com) · [Maintainer reply](https://lore.kernel.org
-/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
-| 3.3 | The recent file history includes region-deletion synchronization
-(`4dd86ca99fff`, abbreviated in Git as `4dd86ca99ffcc`) and error-
-pointer logging (`4ee75140669c`). The documentation patch is standalone.
-|
-| 3.4 | Karl Mehltretter is the patch author. The path-limited author
-search found this candidate alone through the upstream commit and no
-authored CXL commits on local `HEAD`. Jonathan Cameron and Dave Jiang
-are listed CXL maintainers. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:6563) |
-| 3.5 | No prerequisite is needed. The local tree already has the
-documented signature and return behavior, and the upstream hunk applies
-directly. |
+- **2.1 Record:** One file, `arch/x86/virt/svm/sev.c`, with **26
+  additions and 10 deletions** across `snp_prepare()`, `snp_shutdown()`,
+  and `snp_rmptable_init()`.
+- **2.2 Record:** In `snp_prepare()`, the first hunk removes `ret`. The
+  second disables hotplug before comparing CPU masks and balances that
+  disable on mismatch before returning `-EOPNOTSUPP`. The third removes
+  the common unlock and leaves hotplug disabled after successful per-CPU
+  setup. The shutdown hunk re-enables hotplug after RMP and per-CPU
+  cleanup, provided `SnpEn` is clear. The two boot-init hunks add an MSR
+  read and acquire the hotplug disable once if a kexec kernel inherits
+  `SnpEn`.
+- **2.3 Record:** The bug is a synchronization lifetime error. The local
+  read lock covers the mask comparison and setup IPIs. The hardware
+  constraint continues through firmware initialization and subsequent
+  SNP operation. The existing hotplug-disable counter covers that longer
+  interval without holding a mutex throughout. [CPU hotplug
+  implementation](/home/sasha/linux-cve/kernel/cpu.c:561)
+- **2.4 Record:** The counter transitions match the hardware state on
+  the supported paths inspected. An already-set bit makes repeated
+  preparation return before taking another count. A full shutdown
+  releases the count after the last per-CPU operation. One minor
+  diagnostic detail is that a mask-mismatch warning now prints after
+  hotplug is re-enabled, so its masks can change between comparison and
+  printing. [Patch and review](https://lore.kernel.org/all/cd6962a88d691
+  a020c2bf40fe77a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com/)
 
-### Phase 4 — Mailing lists
+### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the original submission by patch ID. It found
-one revision, v1, with two replies. Cameron supplied his review. Jiang
-explained the trailer change. Neither reply raised a technical objection
-or requested a stable backport. [Submission](https://patch.msgid.link/20
-260911221748.7212-1-kmehltretter@gmail.com) · [Review](https://lore.kern
-el.org/r/20260912000612.04db0b2a@jic23-hlaptop) · [Maintainer reply](htt
-ps://lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
-| 4.2 | `b4 dig -w` confirmed that all six listed CXL maintainers were
-included, along with `linux-cxl` and `linux-kernel`. Cameron was the
-reviewer of record. |
-| 4.3 | The `Link` points to the patch submission. The thread contains
-no separate incident report, crash trace, or affected-user count. |
-| 4.4 | The archive search and `b4 dig -a` identified a single
-`[PATCH]`. There are no companion patches in the matched series. |
-| 4.5 | Stable-archive searches for the helper plus `kernel-doc`, and
-for the helper plus the patch-body wording, returned no matches. No
-stable-specific discussion was found in those searches. |
+- **3.1 Record:** `959d3f756535` removed the SNP CPU-online callback.
+  `ca2ca373ec85` introduced the short read lock in `snp_prepare()`. Both
+  entered mainline by v7.1-rc1. `39f1de2fffb3` added the online/present
+  mask check by v7.2-rc1. These are verified milestones for the current
+  code shape. The earliest release with any form of the underlying
+  firmware mismatch is unverified.
+- **3.2 Record:** There is no `Fixes` target. I checked the relevant
+  commits independently with `git show` and ancestry tests. All three
+  above are ancestors of this checkout.
+- **3.3 Record:** Local history also contains `b65546b14d27` creating
+  `snp_shutdown()`, `299933b118d1` moving initialization into CCP, and
+  `4c2509f3b797` restoring the cache flush. The candidate preserves that
+  flush and the existing missing-CPU rejection.
+- **3.4 Record:** Ashish Kalra and Tom Lendacky are listed maintainers
+  of CCP SEV support. Kalra’s local history includes `409f45387c93`,
+  fixing SNP initialization with built-in KVM, and `400fea4b9651`,
+  handling RMP fixups for kexec. Borislav Petkov is a listed x86
+  maintainer. [CCP SEV maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:1086) · [x86 maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:29553)
+- **3.5 Record:** The preceding series commit, `1ee97d0f7b20`, defines
+  the RMPOPT CPU feature. It is absent from local ancestry, but the
+  candidate references none of its definitions. The standalone local
+  build confirms it is unnecessary.
 
-### Phase 5 — Code semantics
+### Phase 4 · Mailing list
 
-| Step | Record: |
-|---|---|
-| 5.1 | `devm_cxl_add_region()` is the sole documented function
-affected. No function body is edited. |
-| 5.2 | Its sole direct caller, `__create_region()`, forwards the
-pointer. Its two callers, `create_region_store()` and
-`construct_region()`, both test `IS_ERR(cxlr)`. [Direct
-caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2829) · [Sysfs
-caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2847) ·
-[Construction caller](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:3779) |
-| 5.3 | The helper calls `cxl_region_alloc()`, `dev_set_name()`,
-`device_add()`, and `xa_insert()`. Its cleanup paths call `put_device()`
-or `unregister_region()`. Each failure returns an encoded error pointer.
-[Implementation](/home/sasha/linux-cve/drivers/cxl/core/region.c:2746) |
-| 5.4 | RAM and persistent-memory region creation reach the helper
-through sysfs. Endpoint probe also reaches it through
-`discover_region()`, `cxl_add_to_region()`, and `construct_region()`.
-Both paths use the actual pointer contract. [Sysfs
-attributes](/home/sasha/linux-cve/drivers/cxl/core/region.c:2854) ·
-[Endpoint discovery](/home/sasha/linux-cve/drivers/cxl/port.c:155) |
-| 5.5 | The nearby allocator returns `ERR_PTR(-ENOMEM)` on allocation
-failure, consistent with the corrected text. A search of `drivers/cxl`
-found the erroneous phrase only in this comment.
-[Allocator](/home/sasha/linux-cve/drivers/cxl/core/region.c:2596) |
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v16, patch
+  2/5**. The revision search found series v1, v2, v4–v7, and v10–v16.
+  The cover letter records that the hotplug patch appeared in v8, moved
+  the disable before setting `SnpEn` in v10, and moved re-enable after
+  shutdown cleanup in v12. V16 was the latest revision found. Thomas
+  Gleixner recommended the existing hotplug-disable API. [Series changel
+  og](https://lore.kernel.org/all/cover.1789594774.git.ashish.kalra@amd.
+  com/) · [Gleixner’s
+  review](https://lore.kernel.org/all/87fr2gmav6.ffs@fw13/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Lendacky,
+  Petkov, Gleixner, the x86 maintainers, KVM, linux-crypto, linux-coco,
+  and LKML. Lendacky reviewed the patch. An automated reviewer
+  questioned an early kexec setup failure. Petkov and Kalra pointed out
+  that the IOMMU caller clears host SNP capability on that path, which
+  the local code confirms. An earlier suspend/resume concern was
+  answered by Kalra, who identified S3/S4 as unsupported for SNP hosts.
+  [Kexec review](https://lore.kernel.org/all/20260917021937.GEaqtOOfbceT
+  zNy0um@fat_crate.local/) · [Suspend discussion](https://lore.kernel.or
+  g/all/760fed23-d799-49c4-af0b-3af688bfde3c@amd.com/) · [Local IOMMU
+  fallback](/home/sasha/linux-cve/drivers/iommu/amd/init.c:3487)
+- **4.3 Record:** The linked message is a patch submission. I found no
+  independent incident report, affected-user count, hardware test result
+  for this patch, or demonstrated guest-memory violation. The firmware
+  constraint is documented directly by the AMD developers. [Hardware dis
+  cussion](https://lore.kernel.org/all/8e4af4f3-da52-40a0-9916-
+  072952551295@amd.com/)
+- **4.4 Record:** Patch 1 adds feature detection. Patches 3–5 implement
+  RMPOPT configuration, asynchronous optimization, and guest-shutdown
+  handling. Those later changes benefit from a stable CPU set. Patch 2
+  independently fixes the existing host SNP lifecycle. [Series cover let
+  ter](https://lore.kernel.org/all/cover.1789594774.git.ashish.kalra@amd
+  .com/)
+- **4.5 Record:** The stable-list search returned unrelated release
+  announcements. I found no stable-specific nomination, objection, or
+  technical reason to exclude this change.
 
-### Phase 6 — Local applicability
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-incorrect comment is present at line 2743, directly above the pointer-
-returning declaration. [Local source](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:2743) |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream patch
-with a 12-line offset. Applying it to a temporary copy also succeeded.
-No backport adjustment is required. |
-| 6.3 | The local history search for changes to this return sentence
-found only its introduction. Generating kernel-doc from the checkout
-reproduced the incorrect wording. |
+- **5.1 Record:** The three modified functions are host SNP preparation,
+  host SNP shutdown, and boot-time RMP initialization. Their signatures
+  and exports are unchanged. [Local definitions](/home/sasha/linux-
+  cve/arch/x86/virt/svm/sev.c:514)
+- **5.2 Record:** CCP’s `__sev_snp_init_locked()` calls `snp_prepare()`.
+  `__sev_snp_shutdown_locked()` calls `snp_shutdown()` after successful
+  full x86 firmware shutdown outside panic context. Legacy shutdown
+  skips that helper. AMD IOMMU’s boot-time `iommu_snp_enable()` calls
+  `snp_rmptable_init()`. [CCP init](/home/sasha/linux-
+  cve/drivers/crypto/ccp/sev-dev.c:1531) · [CCP
+  shutdown](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:2242) ·
+  [IOMMU init](/home/sasha/linux-cve/drivers/iommu/amd/init.c:3487)
+- **5.3 Record:** Preparation flushes caches and uses `on_each_cpu()`
+  for MFDM configuration, SNP enable, and HSAVE clearing. The shutdown
+  helper checks the MSR, clears the RMP, and resets MFDM. Boot
+  initialization sets up the RMP before checking for inherited SNP
+  state. [Per-CPU MSR helpers](/home/sasha/linux-
+  cve/arch/x86/virt/svm/sev.c:135) · [Patched functions](https://lore.ke
+  rnel.org/all/cd6962a88d691a020c2bf40fe77a6a3f3852fdfc.1789594774.git.a
+  shish.kalra@amd.com/)
+- **5.4 Record:** Both KVM hardware setup and guest initialization reach
+  `sev_platform_init()`. The latter is reachable through
+  `KVM_MEMORY_ENCRYPT_OP` and `KVM_SEV_INIT2`. Separately, the host CPU
+  `online` sysfs attribute reaches `cpu_device_up()` or
+  `cpu_device_down()`. These are concrete control paths on this
+  checkout. [KVM ioctl dispatch](/home/sasha/linux-
+  cve/arch/x86/kvm/svm/sev.c:2697) · [Platform init](/home/sasha/linux-
+  cve/drivers/crypto/ccp/sev-dev.c:1801) · [Host CPU
+  callbacks](/home/sasha/linux-cve/drivers/base/cpu.c:48)
+- **5.5 Record:** I found no equivalent lifetime guard in the local SNP
+  or CCP code. The CPU core already implements the needed exclusion
+  under `cpu_add_remove_lock` and checks its counter on ordinary up and
+  down requests. [CPU core](/home/sasha/linux-cve/kernel/cpu.c:466)
 
-### Phase 7 — Subsystem
+### Phase 6 · Local applicability
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, specific to CXL region management.
-`CONFIG_CXL_REGION` controls compilation of `region.o`. The
-documentation audience is developers and maintainers working with this
-helper. [Kconfig](/home/sasha/linux-cve/drivers/cxl/Kconfig:197) ·
-[Build rule](/home/sasha/linux-cve/drivers/cxl/core/Makefile:18) |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`drivers/cxl` commits include region, port, PCI, and core changes. The
-line-level history independently establishes the age of this particular
-error. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The affected file contains the short read lock, the
+  already-enabled early return, and the shutdown and boot paths
+  described above. [Local source](/home/sasha/linux-
+  cve/arch/x86/virt/svm/sev.c:514)
+- **6.2 Record:** **Clean apply.** The local file and upstream parent
+  have the identical Git blob `cff285d8ad8e3`. `git apply --check`
+  passed. Applying the patch in an isolated build produced the exact
+  upstream result blob `558f7924a3f85` and a compiled `sev.o` with
+  `CONFIG_KVM_AMD_SEV=y` and `CONFIG_HOTPLUG_CPU=y`.
+- **6.3 Record:** The existing missing-CPU check catches an incomplete
+  CPU set **at preparation time**. The CCP command runs after
+  preparation returns, and there is no continuing hotplug guard. Local
+  file history and the live code show no equivalent fix. [Mask check and
+  unlock](/home/sasha/linux-cve/arch/x86/virt/svm/sev.c:529) · [Firmware
+  call](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:1614)
 
-### Phase 8 — Impact and risk
+### Phase 7 · Subsystem
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is readers of the CXL helper
-documentation. The inspected callers already handle error pointers
-correctly. |
-| 8.2 | Reading the source or generating the helper’s kernel-doc exposes
-the error. No hardware, timing condition, or privileged operation is
-required to observe it. There is no runtime failure to trigger through
-sysfs. |
-| 8.3 | **LOW severity.** The documentation gives the wrong success
-value and error representation. The commit and review thread identify no
-operational failure. |
-| 8.4 | **Modest benefit, negligible runtime risk.** Stable-tree readers
-get an accurate contract for both success and failure. The one-line
-correction applies cleanly and produces the intended output. |
+- **7.1 Record:** **IMPORTANT** — x86 virtualization and AMD
+  confidential-computing host support. The patch changes the SNP host
+  implementation in one file. [Build selection](/home/sasha/linux-
+  cve/arch/x86/virt/svm/Makefile:3)
+- **7.2 Record:** The path is actively maintained. Its recent local
+  history includes the CCP init move, missing-CPU check, HSAVE setup
+  move, and cache-flush correction. Those changes are present in the
+  exact file used for the apply and build checks.
 
-### Phase 9 — Stable decision
+### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a reproducible error in local documentation, verified
-return paths, maintainer review, a clean apply, and a tested
-documentation change. **Against:** low severity and no demonstrated
-runtime incident. **Unresolved:** the number of readers affected is
-unknown and carries no weight in the decision. |
-| 9.2 | **1. Correct and tested — PASS.** Checked every return and
-generated kernel-doc before and after. **2. Real bug — PASS.** The local
-documentation gives readers a demonstrably false contract. **3.
-Important operational issue — FAIL.** Severity is low. **4. Small and
-contained — PASS.** One comment line. **5. No new feature or API —
-PASS.** The declaration and implementation are identical. **6. Applies
-locally — PASS.** The exact hunk applied cleanly. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 | **Documentation-fix exception.** The correction changes the
-technical meaning of the return contract, which gives it a concrete
-benefit beyond editorial cleanup. |
-| 9.4 | The documentation exception, verified local mismatch, and clean
-rendering support backporting the commit to **v7.3.6**. |
+- **8.1 Record:** Affected users run AMD x86-64 SNP hosts with the
+  relevant KVM, PSP, and IOMMU support. The operational impact falls on
+  hosts that also need runtime CPU online/offline operations.
+  [Kconfig](/home/sasha/linux-cve/arch/x86/kvm/Kconfig:156) · [IOMMU
+  capability check](/home/sasha/linux-cve/drivers/iommu/amd/init.c:3449)
+- **8.2 Record:** The relevant trigger is a host CPU topology change
+  after SNP preparation or during its enabled lifetime. It need not
+  coincide with a narrow initialization race. The normal sysfs control
+  is owner-writable, mode `0644`. I found no default unprivileged
+  hotplug trigger or evidence establishing how frequently operators
+  encounter this. [Sysfs handler](/home/sasha/linux-
+  cve/drivers/base/core.c:2871) · [Attribute mode](/home/sasha/linux-
+  cve/include/linux/device.h:210)
+- **8.3 Record:** **HIGH for affected hosts.** Firmware can reject
+  initialization when a required CPU lacks `SnpEn`. The local CCP path
+  returns the error, and KVM hardware setup disables guest support on
+  platform-init failure. System-wide RMP enforcement makes the CPU-set
+  constraint security-relevant. The rating rests on the supported
+  configuration and availability failure; an actual isolation breach or
+  panic remains unverified. [CCP error path](/home/sasha/linux-
+  cve/drivers/crypto/ccp/sev-dev.c:1617) · [KVM setup
+  failure](/home/sasha/linux-cve/arch/x86/kvm/svm/sev.c:3217)
+- **8.4 Record:** **High benefit, low implementation risk, meaningful
+  operational cost.** A host hotplug request can now return `-EBUSY` for
+  the entire time `SnpEn` remains set, including after firmware init
+  failure or legacy shutdown. That restriction enforces the firmware
+  constraint. The patch uses the established counter, preserves
+  unrelated disable counts in the control-flow tests, and introduces no
+  RMPOPT dependency. [CPU-down gate](/home/sasha/linux-
+  cve/kernel/cpu.c:1473) · [CPU-up gate](/home/sasha/linux-
+  cve/kernel/cpu.c:1697)
+
+### Phase 9 · Synthesis
+
+- **9.1 Record:** Evidence for backporting includes the live local gap,
+  the documented firmware requirement, maintainer review, exact source
+  match, successful build, and passing counter-accounting checks. The
+  trade-off is prolonged loss of host CPU hotplug. Physical firmware
+  behavior on this build, field incidence, and any guest-memory
+  violation remain unverified.
+- **9.2 Record:** I applied the six requested criteria to this checkout.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Maintainer-reviewed
+  lifecycle, local object build, and seven groups of mocked control-flow
+  checks. Hardware validation remains open. |
+  | Fixes a real user-facing bug | **PASS** | Linux permits runtime
+  hotplug beyond the interval for which firmware can track the CPU set.
+  |
+  | Important issue | **PASS** | SNP host availability and the all-CPU
+  RMP enforcement requirement. |
+  | Small and contained | **PASS** | One file, +26/−10, 87 lines in the
+  standard Git patch including headers and context. |
+  | No new feature or API | **PASS** | Uses existing hotplug APIs and
+  changes no UAPI or exported signature. |
+  | Applies to the local tree | **PASS** | Identical input blob, clean
+  apply, exact output blob, successful build. |
+
+- **9.3 Record:** The change enforces a hardware/firmware limitation. It
+  qualifies on ordinary correctness grounds without relying on an
+  exception for device enablement.
+- **9.4 Record:** The local tree has the affected implementation and all
+  required APIs. The firmware constraint and the verified local control
+  paths justify taking this patch independently of the RMPOPT series.
 
 ### Verification
 
-- **Phase 1.** Located the candidate by exact subject in path-limited
-  history. `git show` confirmed upstream SHA `2dfb4796d19b`, the body,
-  author, and all trailers.
-- **Phase 2.** `git show --numstat -p` confirmed one replacement in one
-  file. Read the local allocator, success return, and all failure exits.
-  `git show --check` reported no whitespace issue.
-- **Phase 3.** Ran line-limited `git blame`, inspected `779dd20cfb56`,
-  and checked ancestry against v5.19, v6.0-rc1, v6.0, and local `HEAD`.
-  Reviewed path-limited file, helper, and author histories, the
-  intervening leak fix, and the CXL maintainer entry.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
-  read all three messages from the retrieved thread. Direct web opens
-  failed and the Atom searches returned HTTP 403. Lore’s mbox search
-  endpoint worked, finding the CXL submission and returning explicit no-
-  match responses for the stable queries.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source inspection to trace both caller paths, the helper’s
-  callees, and sibling error-pointer handling. Checked the sysfs ABI and
-  endpoint discovery source.
-- **Phase 6.** Checked the Git description, Makefile version, local file
-  status, and history of the return sentence. Ran the applicability
-  check against the checkout, applied the patch to a temporary copy, and
-  rendered both versions with `scripts/kernel-doc`. Both runs exited
-  successfully without diagnostics. Their output differed only in the
-  corrected return line.
-- **Phase 7.** Checked `MAINTAINERS`, CXL Kconfig and Makefile entries,
-  and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Compared observed documentation output with the actual
-  caller behavior and the three-message review thread. No runtime or
-  hardware test was performed. The verified effect is the change in
-  documentation.
-- **Phase 9.** Read the checkout’s stable rules, verified mainline
-  ancestry, and applied the requested documentation exception separately
-  from the operational-severity criterion.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, `git describe
+HEAD`, and commit identity. Read the candidate’s full Git message and
+all trailers. The matching project directory had no memory index. |
+| 2 | Read `git show --patch`, `--numstat`, and the local function
+bodies. Confirmed all six standard diff hunks, the three functions, the
+mask-error rollback, shutdown ordering, and kexec guard. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+history, targeted `git show`, and `merge-base --is-ancestor` checks
+against `HEAD` and release tags. Read the CCP SEV and x86 maintainer
+entries. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The first revision search
+timed out; the retry completed. Direct web archive requests failed, and
+some b4 lookups returned 503. The matched mailbox, cover letter, and
+earlier reviewer replies were recovered through b4/liblore. Stable-list
+and bug-report searches yielded no relevant independent incident or
+stable-specific discussion. |
+| 5 | Semcode was unavailable. Traced source call sites through KVM,
+CCP, AMD IOMMU, sysfs, and the CPU core. Checked the normal, error,
+legacy, full-shutdown, and panic branches. |
+| 6 | Compared Git blobs, ran `git apply --check`, built the patched x86
+object in isolation, and confirmed references to both hotplug helpers
+with `nm`. Verified the checked-out source was unchanged. |
+| 7 | Read the build rules, Kconfig, MAINTAINERS, and path-limited
+subsystem history. Confirmed host-specific scope and recent work on the
+same lifecycle. |
+| 8 | Checked sysfs permissions, CPU up/down gates, firmware error
+propagation, and KVM’s failure handling. Ran the exact three patched
+function bodies with mocked MSR, firmware-state, and hotplug operations.
+All seven groups passed: ordinary init/shutdown, nested holds, mask
+mismatch/retry, retained-bit init retry, retained-bit shutdown, kexec,
+and early boot failures. An initial naming collision in the test stub
+was corrected before running the checks. |
+| 9 | Compared the findings with the local stable rules. **Unverified:**
+physical SNP execution, kexec on legacy firmware, field frequency, and
+an actual breach or crash. Neither `/dev/sev` nor `/dev/kvm` was
+available for a hardware run. |
 
 **YES**
 
- drivers/cxl/core/region.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/virt/svm/sev.c | 36 ++++++++++++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index 66d240c4265d3..468cfe707ced3 100644
---- a/drivers/cxl/core/region.c
-+++ b/drivers/cxl/core/region.c
-@@ -2745,7 +2745,7 @@ void kill_regions(struct cxl_root_decoder *cxlrd)
-  * This is the second step of region initialization. Regions exist within an
-  * address space which is mapped by a @cxlrd.
-  *
-- * Return: 0 if the region was added to the @cxlrd, else returns negative error
-+ * Return: the new region if it was added to the @cxlrd, else an ERR_PTR() with the error
-  * code. The region will be named "regionZ" where Z is the unique region number.
+diff --git a/arch/x86/virt/svm/sev.c b/arch/x86/virt/svm/sev.c
+index cff285d8ad8e3..558f7924a3f85 100644
+--- a/arch/x86/virt/svm/sev.c
++++ b/arch/x86/virt/svm/sev.c
+@@ -513,7 +513,6 @@ static void clear_hsave_pa(void *arg)
+ 
+ int snp_prepare(void)
+ {
+-	int ret;
+ 	u64 val;
+ 
+ 	/*
+@@ -526,14 +525,18 @@ int snp_prepare(void)
+ 
+ 	clear_rmp();
+ 
+-	cpus_read_lock();
++	/*
++	 * No CPU may come online without SnpEn while SNP is active; disable
++	 * hotplug here and re-enable it in snp_shutdown().
++	 */
++	cpu_hotplug_disable();
+ 
+ 	if (!cpumask_equal(cpu_online_mask, cpu_present_mask)) {
+-		ret = -EOPNOTSUPP;
++		cpu_hotplug_enable();
+ 		pr_warn("SNP init failed: not all CPUs online. (%*pbl online <-> %*pbl present masks).\n",
+ 			cpumask_pr_args(cpu_online_mask),
+ 			cpumask_pr_args(cpu_present_mask));
+-		goto unlock;
++		return -EOPNOTSUPP;
+ 	}
+ 
+ 	wbinvd_on_all_cpus();
+@@ -548,12 +551,7 @@ int snp_prepare(void)
+ 	/* SNP_INIT requires MSR_VM_HSAVE_PA to be cleared on all CPUs. */
+ 	on_each_cpu(clear_hsave_pa, NULL, 1);
+ 
+-	ret = 0;
+-
+-unlock:
+-	cpus_read_unlock();
+-
+-	return ret;
++	return 0;
+ }
+ EXPORT_SYMBOL_FOR_MODULES(snp_prepare, "ccp");
+ 
+@@ -567,6 +565,13 @@ void snp_shutdown(void)
+ 
+ 	clear_rmp();
+ 	on_each_cpu(mfd_reconfigure, NULL, 1);
++
++	/*
++	 * The firmware has disabled SNP (SnpEn is clear), so re-enable CPU
++	 * hotplug.  A legacy SNP shutdown returns above with SnpEn still set and
++	 * leaves hotplug disabled.
++	 */
++	cpu_hotplug_enable();
+ }
+ EXPORT_SYMBOL_FOR_MODULES(snp_shutdown, "ccp");
+ 
+@@ -577,6 +582,8 @@ EXPORT_SYMBOL_FOR_MODULES(snp_shutdown, "ccp");
   */
- static struct cxl_region *devm_cxl_add_region(struct cxl_root_decoder *cxlrd,
+ int __init snp_rmptable_init(void)
+ {
++	u64 val;
++
+ 	if (WARN_ON_ONCE(!cc_platform_has(CC_ATTR_HOST_SEV_SNP)))
+ 		return -ENOSYS;
+ 
+@@ -586,6 +593,15 @@ int __init snp_rmptable_init(void)
+ 	if (!setup_rmptable())
+ 		return -ENOSYS;
+ 
++	/*
++	 * On a kexec boot SNP may already be enabled (legacy firmware leaves
++	 * SnpEn set across shutdown), in which case snp_prepare() bails without
++	 * disabling CPU hotplug, so disable it here.
++	 */
++	rdmsrq(MSR_AMD64_SYSCFG, val);
++	if (val & MSR_AMD64_SYSCFG_SNP_EN)
++		cpu_hotplug_disable();
++
+ 	/*
+ 	 * Setting crash_kexec_post_notifiers to 'true' to ensure that SNP panic
+ 	 * notifier is invoked to do SNP IOMMU shutdown before kdump.
 -- 
 2.53.0
 
