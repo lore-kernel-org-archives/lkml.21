@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874685;
-	b=OyGFl4VBIIN8Ll6uqnjNiMfBYSDVA1fgmg9W0CH+K8HCrP15Qox0psgsuh4quWVyhPMf
-	 0djX+s4D+qsO3c2ObGoaLvfb/GYcJD70qmkwt8rYgNjJb4iIGV2z49HLjl+DNvqtlcuM9
-	 DHmJGtU6J6iooz1cfmO7raD1bZ2jKh0PrO+DnI6Pyp/UZlnRJDBXIRzz+WgGmcTnFVIja
-	 Psu2hKkglcPaPEQLaB91yKmTv5LGCkCRu/eHtkUgyF8xKQ7koo7yKTtm5/H7i7zQ2FNbg
-	 LKO9WQ0pCqMlHLlXORZQL5+0qM2jKKBwz9evqFrXOSUaOobT/067qQht4yE7ws/BFMw==
+	t=1797874689;
+	b=D1gfqxZJOkXruwytHcKPQXv5DJtMHm1UCXNxQDr/fhvbTZx3JW/LqvSVTFSr13FTLZRl
+	 Yma37RloKl4Adnb4D0sd5tE1HXwrbkTUnNDtUS/d6/2oSRvZ97LjCvK2yf2Yz1WltR9MA
+	 2XvbayajqgBHqevlpa41QdvClSl8CvCgbw+BPXTQGmKfC0x3S5m50y2RZUkiguKi/2TNZ
+	 HYDqLhZBUhbieGozu4oj2IOERxIFETTSsBTVfPnYdtAuQu+bQ3iRk0AM/K1u6K10YXpL6
+	 RyfGz1OqwTVYL+ynLkdqNj+ygJ8MSt2lWezp9oQzfiV4pcaRD4bWM4ejAdsG7yANbNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EI+CmSt1I1sqyHOJ1i8XP0Hj7ZtTW3xu6bfrmN6mYag=;
-	b=lVSh6ZmRyeI4ovAjOpZc+HoNkYPq4ueOlxXl6DA0rj0qkoj9oMnAzt/BeFjL9zsyHk/R
-	 y7o8EpfS8HYonBiG2LcHkKTQwrT69Yfsmy9KvqOfmVKPXXKWROsMiRUyAAowbdW2wIg3M
-	 YAIFviKVigedIFpVAiAM0Ie6O9cHGqBsTKxWBA47tpR0ms6+lpMUfoGPqp4uf0LqTd6at
-	 7osVYP6jScCEvkttGYDifJDGWlCJ36b4+VkqI20J0HlSMYvBUi1h5VTeJPwQ/WFbQSE4Z
-	 24uNJJZ7l7+w3KRZv4EyrbIHIM4usBYzUFsoUC5uBCC7F3bcUQGIxa1Lo2vtX88Y+ww==
+	bh=i3II9hkhg/AbkjzjMTWyCk3GE33jSpsRT17m0lTexDU=;
+	b=lNsnUtFZVcuLFuRI2/tunEOAWyXCcV/t2tBbdBAEurQSWvxOXFH+wfb0yi/YrgF+uHWh
+	 Nyc7zgK+hC0N42UU4MCJS0q/9Iw+dLNfsXanjfd2AjNE8cyEZ7JRxIryrHTteHBCf7hIz
+	 +jjssVowI4v9T48zavoN9w45kQcHtCKoycYb4mWzs1iHSMLKRdU+Ae0TrlNvf9iu9op6K
+	 To5GlN22wPKMHaYYCXqs01ygiFcKMazsEdz/YLHsYfq3FqfcZRYQk3V+307k8ime/0hWC
+	 dFJumt9ejgPtqn48MmsMp4CPyimHe6vfaMB3c/8jniRqy3l/dVUwHPV4oTihnf3ab/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pjjib/SB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goLI0yP9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21639606B871;
-	Mon, 21 Dec 2026 17:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE86606B877;
+	Mon, 21 Dec 2026 17:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pjjib/SB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31301F000D9;
-	Mon, 21 Dec 2026 17:38:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goLI0yP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091B91F008B4;
+	Mon, 21 Dec 2026 17:38:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874684;
-	bh=EI+CmSt1I1sqyHOJ1i8XP0Hj7ZtTW3xu6bfrmN6mYag=;
+	s=k20260515; t=1797874689;
+	bh=i3II9hkhg/AbkjzjMTWyCk3GE33jSpsRT17m0lTexDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pjjib/SBKP6aArfVEuKWQhF3XfuXQtY5NDmBiM1XVSTBUQietxNPOfY8S2TgSb0cs
-	 rcCLssnJZo4ifmYdAv4T/uz0xD2bYteVQRFHPHxUAr8K2vNDtLnYneennK1nnOI2EN
-	 o9Nt6OtFBkMWp1ItRfQBDZyfH/SOX6O1LqA2qans2U8Y/d2+NFQo687dqWAGvmzoGB
-	 udojfGDaV7OgOe+rNXUzQPZKCI6EWeyhYMMTkhrvtKaP1hiYw7/IgXpn96wC/ifFMo
-	 4+g6PlmDMn0gYil/m8ZigZTFS0pX7H8B7evWBuArOCJB4aL9ib/AhXRQEtl7sUSUKk
-	 +9wXhtpm0m3ZQ==
+	b=goLI0yP90SuFMTXIv/tb+8sLT1+COy8Z9hA9gqhjRZHZ8rTSXxxLmwSds75Kan1t7
+	 Dogu2RwgI3SCo/CzXzJXRyc72GtF++38jygnRbibP2jHwezxtOStEjzMTyP5TwQWCM
+	 YMrTZrfjpZWfugq6feb3DSw4v4npRe/a2Sc9bs3yLq/EYUA5yDQZMddckKhkxn4p36
+	 NQ0MZ59Rn+i+0+MK0W1JoYl3sYvSlz02k3TxrrPo/JsV8jaMBotZGCC844mw0d8TFh
+	 vwKxOA4ppNh0xOxq3xFYrK8ycvLkAUtjAiSS7QQtuCUuxW/ugdXccr0BZDtlL3AEvi
+	 StY/YQ3uuqyBQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Devajith Jijush <devajuice@zohomail.in>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jaewon Jung <jaewon8868@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	rostedt@goodmis.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/conexant: Add quirk for Acer TravelLite TL05-41M
-Date: Mon, 21 Dec 2026 12:02:00 -0500
-Message-ID: <20261221171316.1184659-805-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/ftrace: Add nice dependency
+Date: Mon, 21 Dec 2026 12:02:02 -0500
+Message-ID: <20261221171316.1184659-807-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,340 +72,217 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Devajith Jijush <devajuice@zohomail.in>
+From: Jaewon Jung <jaewon8868@gmail.com>
 
-[ Upstream commit b84bc6835a6b9cfc21b364610734f47b6b4cb36d ]
+[ Upstream commit cec2b4f55cf66e77019308442b4fbb555f551c30 ]
 
-The Acer TravelLite TL05-41M (subsystem 0x1558a600) uses a Conexant
-CX11880 codec whose analog output amplifier is enabled by codec GPIO
-bit 1.  The driver has no quirk for this machine, so the line is never
-raised and both the internal speakers and the 3.5 mm combo jack stay
-silent, while the microphone on the same jack, USB and Bluetooth audio
-work normally.
+The tests use nice but do not list it as a requirement.
+Add nice to the requirements so the tests are unresolved, not failed,
+when it is not available.
 
-Add a CXT_FIXUP_GPIO2 fixup that raises GPIO bit 1 for this subsystem
-ID.  The verbs are registered as init verbs, so they are replayed after
-every codec resume, which matters because the codec loses the GPIO
-state on a power transition.
-
-Note that the existing CXT_FIXUP_GPIO1 fixup raises GPIO bit 0, which
-has no effect on this board.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222238
-Signed-off-by: Devajith Jijush <devajuice@zohomail.in>
-Link: https://patch.msgid.link/179397772915.270716.9671410898445846938@zohomail.in
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://lore.kernel.org/r/20261015022416.43534-1-jaewon8868@gmail.com`
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b84bc6835a6b` to the checked-out tree,
-`v7.3-rc7-157-g6c59290d62e7d`.** This tree supports the CX11880 codec
-but omits the amplifier setup for the Acer TravelLite TL05-41M. The
-reporter restored both speakers and headphones by raising GPIO bit 1.
-The 12-line patch applies cleanly, and I compiled the patched driver
-object against this checkout. Playback and resume on a laptop running
-the patched kernel remain unverified. [Hardware
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222238)
+I recommend YES for backporting this to the 7.3.6 tree. It is a two-line
+change to the ftrace selftests, does not touch the kernel itself, and
+applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record |
-|---|---|
-| 1.1 | Record: `ALSA: hda/conexant`, action `Add`. The stated intent is
-to enable the analog output amplifier on one laptop. |
-| 1.2 | Record: Four trailers, in order. `Link` to [Bugzilla
-222238](https://bugzilla.kernel.org/show_bug.cgi?id=222238), `Signed-
-off-by` Devajith Jijush `<devajuice@zohomail.in>`, `Link` to the [v2 sub
-mission](https://patch.msgid.link/179397772915.270716.967141089844584693
-8@zohomail.in), and `Signed-off-by` Takashi Iwai `<tiwai@suse.de>`.
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-
-by`, or stable `Cc` trailers. |
-| 1.3 | Record: The amplifier stays off at initialization and loses its
-GPIO state when the codec powers down. The internal speakers and 3.5 mm
-output are silent. The jack microphone, USB audio, and Bluetooth audio
-work. The commit names no affected kernel version. |
-| 1.4 | Record: The subject describes an addition, but the body
-identifies a concrete playback failure on hardware the driver already
-recognizes. |
+- **1.1 Subject:** Subsystem `selftests/ftrace`, verb "Add". It adds
+  `nice:program` to the `requires:` lines of two inter-event histogram
+  trigger tests.
+- **1.2 Tags:** Link to lore
+  (20261015022416.43534-1-jaewon8868@gmail.com). Signed-off-by the
+  author, Jaewon Jung. Acked-by Masami Hiramatsu, the tracing/probes
+  maintainer. Signed-off-by Shuah Khan, the kselftest maintainer. There
+  are no Reported-by, Tested-by, Fixes: or Cc: stable tags.
+- **1.3 Body:** Both tests run `nice -n 1 ping ...` but don't declare
+  `nice` as a requirement. On a system without `nice` they report FAIL
+  when they should report UNRESOLVED.
+- **1.4 Hidden fix?** It is an open fix to a test: wrong test result,
+  nothing in the kernel.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-| Step | Record |
-|---|---|
-| 2.1 | Record: `sound/hda/codecs/conexant.c`, **+12/−0** across three
-hunks. All changes are driver-local declarations or table entries. No
-function body changes. |
-| 2.2 | Record: Hunk 1 adds the private `CXT_FIXUP_GPIO2` identifier.
-Hunk 2 adds a terminated verb table that writes `0x02` to the GPIO mask,
-direction, and data registers on node `0x01`. Hunk 3 maps subsystem
-`1558:a600` to that table. The affected paths are normal codec
-initialization and resume. |
-| 2.3 | Record: This is a missing board-specific hardware quirk. `0x02`
-enables bit 1, configures it as an output, and drives it high. The
-existing `CXT_FIXUP_GPIO1` uses `0x01` and drives bit 0. |
-| 2.4 | Record: The exact subsystem match and reuse of the existing verb
-mechanism keep regression risk low. The relevant qualification is that
-the three writes supply whole-register values. The report says `0x02`
-alone worked, while the attached working dump records `0x03`, with both
-bits high. The dump corroborates bit 1 being high but does not
-independently isolate it.
-[Report](https://bugzilla.kernel.org/show_bug.cgi?id=222238) · [Hardware
-dump](https://bugzilla.kernel.org/attachment.cgi?id=311384) |
+- **2.1** Two files, +2/-2 lines, only the `# requires:` header line of
+  each `.tc` file.
+- **2.2** Before the change, a missing `nice` makes the test fail at
+  line 17 or 19. After it, `check_requires()`
+  (`test.d/functions:145-151`) runs `which nice` and calls
+  `exit_unresolved` when it is missing.
+- **2.3** Logic fix in test metadata: an undeclared external dependency.
+  It uses the `:program` mechanism that `ping` already uses on the same
+  line.
+- **2.4** Obviously correct. When `nice` is present nothing changes;
+  when it is absent the result goes from FAIL to UNRESOLVED.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record |
-|---|---|
-| 3.1 | Record: Blame dates the neighboring GPIO1 implementation to
-`4a4370442c996` in 2013. Commit `3f8809499bf02` added codec ID
-`0x14f11f86` under its earlier CX8070 name, first present in `v5.3-rc2`.
-Commit `7f4c540e0859e` renamed it CX11880. These establish driver
-history. No commit introducing a TravelLite regression was identified,
-and the reporter says analog output had never worked on this machine
-under Linux. |
-| 3.2 | Record: No `Fixes` target to follow. An ancestry check
-independently confirmed that the codec-ID addition is in local `HEAD`. |
-| 3.3 | Record: Recent file history includes SN6140 resume handling
-(`7b9b202f15448`) and an HP mute-LED quirk (`191fe151eb85f`). The
-candidate uses neither change as a new interface. The submitted patch
-stands alone. |
-| 3.4 | Record: The path-limited author search through the candidate
-found this submission as Devajith Jijush’s only commit under
-`sound/hda/`. Jijush also filed the hardware report. The local
-`MAINTAINERS` file lists signatory Takashi Iwai as a SOUND maintainer. |
-| 3.5 | Record: All required elements exist locally, including the codec
-ID, fixup tables, `HDA_FIXUP_VERBS`, subsystem matcher, and resume
-replay. No prerequisite cherry-pick or source adjustment is needed. |
+- **3.1** The `nice -n 1 ping` lines come from 6f6eaa1ebac69 and
+  146459fe671e9 (Tom Zanussi, v5.1 cycle), so the bug has been present
+  for a long time.
+- **3.2** There is no Fixes: tag. The closest prerequisite is
+  4aa4d4def2993, which added `:program` support to `requires` and the
+  `ping:program` entries. It landed in v6.2 and is in this tree.
+- **3.3** The recent history of both files (e35896f236f29,
+  a58cc70af2d5e, 4aa4d4def2993) contains no conflicting change. This is
+  a standalone single patch, not part of a series.
+- **3.4** The author has one other selftests commit upstream
+  (36990c8fda77d, also ftrace). They are not a maintainer, but the
+  tracing maintainer acked the patch.
+- **3.5** The only dependency is `:program` support, which is present.
 
-### Phase 4 — Mailing lists and hardware report
+## Phase 4: Mailing list
 
-| Step | Record |
-|---|---|
-| 4.1 | Record: `b4 dig` matched the committed patch by patch ID. It
-found v1 and v2. Iwai asked the author to use the existing verb-table
-pattern and drop the new model string. V2 implements both requests, and
-Iwai accepted it. The retrieved thread contains no outstanding objection
-or stable nomination. [Review of v1](https://lore.kernel.org/linux-
-sound/87h5huowpv.wl-tiwai@suse.de/) · [V2
-reply](https://lore.kernel.org/linux-sound/87ik29yq07.wl-tiwai@suse.de/)
-|
-| 4.2 | Record: The submission went to `linux-sound@vger.kernel.org`,
-copying SOUND maintainers Jaroslav Kysela and Takashi Iwai. The thread
-documents technical feedback from Iwai. |
-| 4.3 | Record: One affected user reported the issue on
-`7.2.15-1-omarchy`. Jack detection and the DAC stream were active during
-silent playback. The reporter says the three `0x02` writes restored both
-outputs immediately and bit 0 alone had no effect. The attachment
-confirms the laptop, codec ID, and PCI subsystem ID. Bugzilla classifies
-the report as P3/normal. [Report and
-comments](https://bugzilla.kernel.org/show_bug.cgi?id=222238) ·
-[Attachment](https://bugzilla.kernel.org/attachment.cgi?id=311384) |
-| 4.4 | Record: V1 and v2 are revisions of one patch. No companion patch
-is required. V1’s author note explicitly distinguishes testing the
-hardware verbs from running a patched kernel. [V1
-submission](https://lore.kernel.org/linux-
-sound/179396062556.127350.15308705935335598574@zohomail.in/) |
-| 4.5 | Record: Stable-archive searches for the model in the subject and
-for the bug number with `conexant` returned no matches. I found no
-stable-specific nomination or objection in those searches. |
+- **4.1** `b4 dig -a` finds only v1
+  (patch.msgid.link/20261015022416.43534-1-jaewon8868@gmail.com), and
+  the applied version is that v1. b4 couldn't fetch the thread (404), so
+  I pulled it with `lei q --no-save`, which returned 3 messages. Masami
+  wrote "Looks good to me", gave his Acked-by and asked Shuah to take
+  it. Shuah replied "Applied to kselftest next for Linux 7.4-rc1".
+- **4.2** Both relevant maintainers (Masami for tracing, Shuah for
+  kselftest) handled the patch.
+- **4.3** There is no bug report; the motivation comes from the commit
+  message.
+- **4.4** The thread contains no related series.
+- **4.5** Nobody mentioned stable or raised objections. As a precedent,
+  "selftests/ftrace: Add required dependency for kprobe tests" went into
+  stable 6.6.54, 6.10.13 and 6.11.2. "Fix dynamic_events dependency
+  check" went into 6.0.7.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-| Step | Record |
-|---|---|
-| 5.1 | Record: No function is added or modified. The relevant consumers
-are `cx_probe()`, the HDA fixup parser, and `cx_init()`. |
-| 5.2 | Record: `hda_codec_driver_probe()` invokes the Conexant
-`cx_probe()` callback. For the CX11880, its default branch passes
-`cxt5066_fixups` to `snd_hda_pick_fixup()`. The hardware dump confirms
-that the controller’s PCI subsystem matches the new entry exactly.
-[Local probe](</home/sasha/linux-cve/sound/hda/codecs/conexant.c:1279>)
-|
-| 5.3 | Record: At `HDA_FIXUP_ACT_PROBE`, `__snd_hda_apply_fixup()`
-registers the list with `snd_hda_add_verbs()`. During initialization,
-`cx_init()` calls `snd_hda_gen_init()`, which calls
-`snd_hda_apply_verbs()`. `snd_hda_sequence_write()` sends the verbs in
-order. [Registration](</home/sasha/linux-
-cve/sound/hda/common/auto_parser.c:804>) · [Replay](</home/sasha/linux-
-cve/sound/hda/codecs/generic.c:6013>) |
-| 5.4 | Record: Initial control construction invokes codec
-initialization. On runtime resume, `hda_call_codec_resume()` invokes it
-again because the Conexant driver has no custom resume callback. An
-ordinary PCM open can power up the codec. Users with playback access
-therefore encounter the issue without performing any privileged GPIO
-operation. [Resume](</home/sasha/linux-
-cve/sound/hda/common/codec.c:2888>) · [PCM open](</home/sasha/linux-
-cve/sound/hda/common/controller.c:630>) |
-| 5.5 | Record: `CXT_FIXUP_GPIO1` is the direct local precedent for the
-same three writes. A separate Realtek driver also uses `1558:a600` for a
-Clevo machine. It has its own quirk table and does not consume this
-Conexant entry. [GPIO1 precedent](</home/sasha/linux-
-cve/sound/hda/codecs/conexant.c:925>) · [Realtek
-entry](</home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8250>) |
+- **5.1–5.3** No kernel functions are touched. The `requires` line is
+  read by `check_requires()` in `test.d/functions`, which is called from
+  the ftracetest harness.
+- **5.4** It affects only people running `ftracetest` on a rootfs that
+  lacks `nice`, such as a minimal busybox or toybox image without that
+  applet.
+- **5.5** In this tree, these two tests are the only users of `nice`
+  under `tools/testing/selftests/ftrace/`, so the change is complete.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree (v7.3.6)
 
-| Step | Record |
-|---|---|
-| 6.1 | Record: `git describe HEAD` returned
-`v7.3-rc7-157-g6c59290d62e7d`. This checkout contains the CX11880 ID and
-the operative quirk table. That table has no TravelLite, `1558:a600`, or
-GPIO2 entry. |
-| 6.2 | Record: `git apply --check --verbose` passed. Two hunks moved by
-line offset only. I applied the upstream diff to an isolated copy of the
-local `HEAD` file and compiled `conexant.o` with Kbuild. The checkout’s
-saved `.config` has this optional codec disabled, so I enabled the
-relevant codec definitions for the isolated object build. |
-| 6.3 | Record: Inspection of the local table and path-limited history
-found no equivalent Conexant fix. The separate Realtek match cannot
-initialize this codec. |
+- **6.1** Both test files exist here and use `nice` (lines 17 and 19)
+  without declaring it. Only `ping:program` is listed.
+- **6.2** `git apply --check` of cec2b4f55cf66 passes cleanly.
+- **6.3** No equivalent fix is already present.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-| Step | Record |
-|---|---|
-| 7.1 | Record: **PERIPHERAL** by impact scope. This is an ALSA HDA
-codec-driver change gated by a specific subsystem ID. |
-| 7.2 | Record: The latest 20 local `sound/hda/` commits show active
-maintenance, including speaker, microphone, and mute-LED quirks
-alongside HDA core fixes. |
+- **7.1** Kernel selftests (ftrace). For the running kernel this is
+  peripheral; it matters to people running CI on stable kernels.
+- **7.2** The ftrace selftests are actively maintained. Several fixes
+  landed in the 7.4 merge window.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 | Record: The demonstrated affected population is TravelLite
-TL05-41M users with the CX11880 and `CONFIG_SND_HDA_CODEC_CONEXANT`
-enabled or loaded. |
-| 8.2 | Record: The failure occurs during ordinary analog playback. The
-reporter also observed that codec power saving discarded a manually
-applied GPIO setting. There is no race or unusual workload prerequisite.
-|
-| 8.3 | Record: **HIGH functional impact on the affected laptop.** Both
-built-in analog playback paths are silent. Microphone capture and
-external USB/Bluetooth audio still work. |
-| 8.4 | Record: **High benefit on the matching hardware, low backport
-risk.** The patch restores a basic device function through an existing
-initialization mechanism. The remaining uncertainty concerns other GPIO
-state on the matching board and end-to-end resume testing. |
+- **8.1** Affects only selftest users with minimal userspace.
+- **8.2** Triggers whenever `nice` is absent from PATH.
+- **8.3** The failure mode is a false FAIL in kselftest results (LOW
+  severity, but noise for stable CI and test farms).
+- **8.4** Risk is close to zero: two lines of test metadata, no kernel
+  code. The benefit is small but real: correct test results on stable
+  kernels.
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-**9.1 Record:** The case for backporting rests on the reported before-
-and-after hardware test, verified PCI and codec IDs, the local
-initialization and resume paths, clean application, and a successful
-object build. The limitations are one reporting machine, the `0x02`
-versus `0x03` distinction in its evidence, and no verified patched-
-kernel boot or resume test.
+**For backporting:**
+- It fixes a wrong test result.
+- The change is trivial and the maintainer acked it.
+- It applies cleanly, and the prerequisite `:program` support is in the
+  tree.
+- Stable has taken the same kind of ftrace selftest dependency fix
+  before.
+- There is no runtime risk.
 
-**9.2 Record:** The local stable rules explicitly recognize hardware
-quirks as fixes for real bugs. [Stable kernel rules](</home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:18>)
+**Against:**
+- The impact is limited to selftest output in uncommon environments
+  without `nice`.
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The reporter tested the
-hardware operation, the local code confirms registration and replay, and
-the patched object compiles. End-to-end hardware testing remains
-unverified. |
-| Fixes a real user bug | **PASS.** One owner demonstrated loss and
-restoration of both analog outputs. |
-| Important issue | **PASS.** Complete loss of onboard analog playback
-qualifies under the hardware-quirk rule. |
-| Small and contained | **PASS.** Twelve additions in one codec driver.
-|
-| No new feature or API | **PASS.** Private fixup data and a subsystem
-match. V2 removed the proposed model string. |
-| Applies to this tree | **PASS.** The original diff applies and
-compiles without edits. |
+**Unresolved:** Nothing material.
 
-**9.3 Record:** The applicable exception is a **hardware workaround in
-an existing driver**.
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS (a false test failure).
+3. Important issue: FAIL strictly speaking, though stable routinely
+   accepts selftest fixes.
+4. Small and contained: PASS (2 lines).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-**9.4 Record:** The loss of both analog outputs and the verified local
-replay path justify carrying this exact patch in the checked-out tree.
+**Exception category:** Close to the build/test fix category. It is a
+test-infrastructure correctness fix with no runtime risk.
 
-### Verification
+**Decision:** The fix is trivial, correct, and in line with ftrace
+selftest dependency fixes that went to stable before. It keeps stable CI
+from reporting false failures.
 
-- **Phase 1.** Located the exact subject with path-limited Git history
-  and read the commit body, author, committer, and all four trailers.
-- **Phase 2.** Checked the patch, `--numstat`, each hunk, and the
-  existing GPIO1 table. Compared the submitted values with both the
-  report and its raw attachment.
-- **Phase 3.** Blamed the enum, verb table, quirk-table neighbors, and
-  codec ID. Traced the ID across the old and new driver paths with `git
-  log -S`, inspected the addition and rename, and checked release and
-  `HEAD` ancestry. Reviewed file history, author history, and related
-  subjects.
-- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mailbox
-  modes. Direct archive fetches and an initial mailbox request failed
-  with HTTP 403/503. A retry retrieved all four submission and review
-  emails. Read the Bugzilla report, comments, and hardware attachment
-  directly. Corrected an initial archive-client configuration error and
-  verified the stable search with a positive control.
-- **Phase 5.** Traced driver binding, subsystem matching, verb
-  registration, initial control construction, generic initialization,
-  sequence writes, PCM power-up, and the PM callback in local source.
-  Checked neighboring GPIO uses and the separate Realtek match.
-- **Phase 6.** Verified `HEAD` and the Makefile version, inspected the
-  checked-out table, searched both driver paths for an equivalent fix,
-  dry-ran the exact patch, compiled the patched source in isolation, and
-  confirmed the resulting ELF object contains the Conexant probe and
-  fixup tables.
-- **Phase 7.** Checked SOUND ownership in `MAINTAINERS`, codec selection
-  in Kconfig and Kbuild, and the latest 20 local HDA commits.
-- **Phase 8.** Cross-checked the reported playback, capture, and power-
-  saving behavior against the attached IDs and local call paths.
-  **Unverified:** physical playback and suspend/resume with the patched
-  local kernel, independent confirmation of `0x02` alone, and behavior
-  on additional machines.
-- **Phase 9.** Compared the verified scope, hardware evidence, and local
-  applicability with `Documentation/process/stable-kernel-rules.rst`.
+## Verification
+
+- [Phase 1] `git show cec2b4f55cf66` (origin/master): confirmed the
+  tags; the commit first appears in next-20261016.
+- [Phase 2] Diff: two `# requires:` lines get `nice:program` appended.
+  `check_requires()` at
+  `tools/testing/selftests/ftrace/test.d/functions:145-151` handles
+  `:program` with `which` and `exit_unresolved`.
+- [Phase 3] `git blame`: the `nice` lines come from 6f6eaa1ebac69 and
+  146459fe671e9 (v5.1 cycle). 4aa4d4def2993 (`:program` support) is in
+  this tree via v6.2.
+- [Phase 3] `git log` on both files: no conflicting or intermediate
+  changes.
+- [Phase 4] `b4 dig -a`: only v1 exists. `lei q` thread: Masami acked
+  it, Shuah applied it for 7.4-rc1, and there were no objections or
+  stable mentions.
+- [Phase 4] `~/stable-queue/releases`: found the precedent "selftests-
+  ftrace-add-required-dependency-for-kprobe-" in 6.6.54, 6.10.13 and
+  6.11.2.
+- [Phase 5] `grep nice` across the ftrace selftests: only these two
+  tests use it.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch passes.
+- Not verified: how many real stable CI setups lack `nice`. This doesn't
+  drive the decision.
 
 **YES**
 
- sound/hda/codecs/conexant.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../test.d/trigger/inter-event/trigger-onchange-action-hist.tc  | 2 +-
+ .../test.d/trigger/inter-event/trigger-snapshot-action-hist.tc  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-index 88651a36dd337..5f2b0b55ab6ea 100644
---- a/sound/hda/codecs/conexant.c
-+++ b/sound/hda/codecs/conexant.c
-@@ -289,6 +289,7 @@ enum {
- 	CXT_FIXUP_HEADPHONE_MIC_PIN,
- 	CXT_FIXUP_HEADPHONE_MIC,
- 	CXT_FIXUP_GPIO1,
-+	CXT_FIXUP_GPIO2,
- 	CXT_FIXUP_ASPIRE_DMIC,
- 	CXT_FIXUP_THINKPAD_ACPI,
- 	CXT_FIXUP_LENOVO_XPAD_ACPI,
-@@ -1001,6 +1002,15 @@ static const struct hda_fixup cxt_fixups[] = {
- 			{ }
- 		},
- 	},
-+	[CXT_FIXUP_GPIO2] = {
-+		.type = HDA_FIXUP_VERBS,
-+		.v.verbs = (const struct hda_verb[]) {
-+			{ 0x01, AC_VERB_SET_GPIO_MASK, 0x02 },
-+			{ 0x01, AC_VERB_SET_GPIO_DIRECTION, 0x02 },
-+			{ 0x01, AC_VERB_SET_GPIO_DATA, 0x02 },
-+			{ }
-+		},
-+	},
- 	[CXT_FIXUP_ASPIRE_DMIC] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cxt_fixup_stereo_dmic,
-@@ -1223,6 +1233,8 @@ static const struct hda_quirk cxt5066_fixups[] = {
- 	SND_PCI_QUIRK(0x14f1, 0x0252, "MBX-Z60MR100", CXT_FIXUP_HP_A_U),
- 	SND_PCI_QUIRK(0x14f1, 0x0265, "SWS JS201D", CXT_PINCFG_SWS_JS201D),
- 	SND_PCI_QUIRK(0x152d, 0x0833, "OLPC XO-1.5", CXT_FIXUP_OLPC_XO),
-+	SND_PCI_QUIRK(0x1558, 0xa600, "Acer TravelLite TL05-41M",
-+		      CXT_FIXUP_GPIO2),
- 	SND_PCI_QUIRK(0x17aa, 0x20f2, "Lenovo T400", CXT_PINCFG_LENOVO_TP410),
- 	SND_PCI_QUIRK(0x17aa, 0x215e, "Lenovo T410", CXT_PINCFG_LENOVO_TP410),
- 	SND_PCI_QUIRK(0x17aa, 0x215f, "Lenovo T510", CXT_PINCFG_LENOVO_TP410),
+diff --git a/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-onchange-action-hist.tc b/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-onchange-action-hist.tc
+index 55ab0270e5f7e..04e6db2a734d9 100644
+--- a/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-onchange-action-hist.tc
++++ b/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-onchange-action-hist.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: event trigger - test inter-event histogram trigger onchange action
+-# requires: set_event "onchange(var)":README ping:program
++# requires: set_event "onchange(var)":README ping:program nice:program
+ # flags: instance
+ 
+ fail() { #msg
+diff --git a/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-snapshot-action-hist.tc b/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-snapshot-action-hist.tc
+index 9eb37c2fa4174..64bb0dca7e3b3 100644
+--- a/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-snapshot-action-hist.tc
++++ b/tools/testing/selftests/ftrace/test.d/trigger/inter-event/trigger-snapshot-action-hist.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: event trigger - test inter-event histogram trigger snapshot action
+-# requires: set_event snapshot events/sched/sched_process_fork/hist "onchange(var)":README "snapshot()":README ping:program
++# requires: set_event snapshot events/sched/sched_process_fork/hist "onchange(var)":README "snapshot()":README ping:program nice:program
+ # flags: instance
+ 
+ fail() { #msg
 -- 
 2.53.0
 
