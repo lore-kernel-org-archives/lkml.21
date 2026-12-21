@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873544;
-	b=qSj4uK8EYpinT739GHt23Oxb/gJcg536gfEdQmsuwrGnaCnUuta4jquxUS4CmzSLCyOH
-	 UmrCMxh5QxY6HftK/J5N4I7wG65sYj0a3O8boSM+cKYMlGIqB75jS6fvsU+U38rxdoGkI
-	 QNIbZ2yTgjXrAxJNPlfZ/US+SAUrBAbwZD231OsglSjrkarwA/zegeUUHCSD44Br81POe
-	 jbA0XCJekDIE6CN245YDWJP/LplRwEi3pDoJe2/jZfrriUkQMQBsVTAK4P5nIlJFbq8UY
-	 7VaXymZMtQPc729ze8X4Ohcb3xDfqW3C+MN32wJgCAizmQ0NmZaDbfpw2jsW0pqiHJw==
+	t=1797873550;
+	b=qkDV9JztPOdGmWFy4BmoBBaK6eNQhdAhwl7UQWwbHko05xbUSvDwK6/qtlwWYnKBk02G
+	 qWSYl7XIviGMCwPV+Kb+NosqXeOojqjrfaHqcCIB3Z4SGbFZhBX36jTpZO48q6SK2ZMCq
+	 sjQScFyaFnKQEryzBThBc71UCujXJsMrYqltnHIOb6zOSJzb1+HlQKG4njptY27791wCu
+	 lMuHqq/5bNxpxMMKGrbx0lyGaWzmmI7EWPptxyCGFtktcq2RjPBZOBfb/BNJuHQVU5Nrz
+	 zFvqw+AxUz2QT7UnjJJjmdq31ZP64Nrzb6GfZHHuclAAKOl0621Dg5AAfshH7s1Q21A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sY6MzaHnrV/5dJ92tTSTHnu3HrDuLpbpaBFYOUgVUeo=;
-	b=dcGHVNdocDVa2usmmrzH8Ovv4kCQAJCXCba7VmuPWxYW5qtX7Cy9zNG3xzmDs/hh16Me
-	 DY7sy/gXgL9cJ6IMk40yXimYHE2IlNsB9exwmeN1QaDPSQA4jJaitWrYKLecpUEr2ALIE
-	 TveAPegrDZuSL15Z4zODxgXxKvaWC1R1X/PJqyPQSiR/GbpIc6qZHpblRdrz1G347tc0u
-	 Ckc2uo1Q6Io47AaG1hrxPn8c+6pwVWsvA/+icCGeaXZ8T26ZmZt2CF6i7DnUwh2cAArou
-	 bGRbLIWeE2t9WoPvFyXNmhjmlz6NT1hb2AHDdwfceGhcOhCPED0eIxTOreXvPlAFXzw==
+	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
+	b=PXsbZvMPp83j8MVgDhRLzfIeeeflpb73J0NAhq8kwFKfEypteRiIVMoJbJHEJCuoGkn1
+	 rFhC7nJ06ONCqfevtflrXAdsuYqucBMlkMThdPpcJvJh6dZ0+VPHk7UERAAW0UhJM/aRW
+	 vJnfyeSWfrlqQ3uq02krE+QWmmnZHVtL/1cvP4R0SDB2LWnuPNI0a/N/XpOS1U8ck7wph
+	 Uvpm6AMhAKybV7cXK35v3M269WfEOw+YaEIsHw0KW3dfYW6HvshnST+3Hi9IUtrIB75Qv
+	 bNEyXCGPmU61/LUn1wTawC+7dwm4TUzkSl0HRpgQFbrAK1ite+gJ8Q38Ayt/LgpAArg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcVf4zZY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB0C606C88B;
-	Mon, 21 Dec 2026 17:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544BC606C8A8;
+	Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcVf4zZY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B9D1F000DA;
-	Mon, 21 Dec 2026 17:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3DF1F000D9;
+	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873544;
-	bh=sY6MzaHnrV/5dJ92tTSTHnu3HrDuLpbpaBFYOUgVUeo=;
+	s=k20260515; t=1797873549;
+	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PcVf4zZYQu4DZvXPKw53Jpuq0Aro35MNjEA/JaMgFx89/z6IGze3X9/jgBuw9pOUM
-	 KVgu2ydS9kOUifbr6D/mk6WDKSY5b3lAbLVqDBU4ZL0CfvW5odGT5cnsIceRjO8/Z8
-	 aHvxnTWGhbyTT0DzrTPAtxMOc3LDaT70IfJjnXP1QLAzP17+4p9wdmXK3TL4GWbaGH
-	 lmu8lOPNuaGX18F4Ob6WRP+GBVQNFrfms4Fq5heMWL9200sWrtPvEc6LkEYFC4UnCD
-	 Ma2z2WA2FqMk+49k9pNeypRRjD7dzQXZGc8QHiidf097YLeuCQRMlp9DFnqL7Tirum
-	 8eWJTRmzQi2+Q==
+	b=N7FiLqHZyb0DQvizB8ZapO6ULm6czwV3jNiQgXF+KCUdhUYVFUnuopL29mQ0uQovh
+	 XIDAbD7adTPPjupr1o337o911o/+Eud12R6eVywOGDyoyObn0Xym2v0TOM96RZg4tJ
+	 vgiPVdSJSjl/LEThWy/VWcWq5ZHWX6mdKGNKiml4iAnFjo3tgtvS2/bZaFJ5lheYS/
+	 eMBHFrBPs5nAiW9rLtaoB/7jAjUCzom8m5eccCAQ27vn759Z+rf7D0G6L9oygo9dRX
+	 9FZe9rkkh4t0aWn93QCUBvb/V2206+oacuSal6JLtzTMnVnh+Mml20UtSmxgiTjAR+
+	 cG5msKkNKXXJg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Longjun Tang <tanglongjun@kylinos.cn>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Sasha Levin <sashal@kernel.org>,
-	jasowang@redhat.com,
-	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux-foundation.org
-Subject: [PATCH AUTOSEL 7.3-6.1] tools/virtio: add missing device-id/virtio.h wrapper header
-Date: Mon, 21 Dec 2026 11:51:42 -0500
-Message-ID: <20261221171316.1184659-187-sashal@kernel.org>
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] x86/mtrr: Fix kernel-doc notation of amd_set_mtrr()
+Date: Mon, 21 Dec 2026 11:51:45 -0500
+Message-ID: <20261221171316.1184659-190-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,256 +72,282 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Longjun Tang <tanglongjun@kylinos.cn>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit c69023b5e16e5ffe9368603dca76d85bd544ee57 ]
+[ Upstream commit c8beda268a6b21910d1325584ce1d45bce4f22f0 ]
 
-Since commit ecca1d63c1ea ("Replace <linux/mod_devicetable.h> by more
-specific <linux/device-id/*.h> (headers)"), includes
-<linux/device-id/virtio.h> instead of the old <linux/mod_devicetable.h>.
-However, tools/virtio/ only had a wrapper for the old mod_devicetable.h,
-causing the build to fail with:
+Add ':' to arguments in kernel-doc comment to fix:
 
-    ./../../include/linux/virtio.h:10:10: fatal error: linux/device-id/virtio.h: No such file or directory
+  $ ./scripts/kernel-doc -none arch/x86/kernel/cpu/mtrr/amd.c
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'reg' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'base' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'size' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'type' not described in 'amd_set_mtrr'
 
-Add the missing wrapper header that redirects to
-../../include/linux/device-id/virtio.h
+  [ bp: Massage commit message. ]
 
-Signed-off-by: Longjun Tang <tanglongjun@kylinos.cn>
-Message-ID: <20260909092000.107827-1-lange_tang@163.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://patch.msgid.link/20260915103136.171924-3-manuelebnerli@mailbox.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c69023b5e16e` to the checked-out **v7.3.6** tree. I reproduced
-the reported compiler error on unmodified sources. With only the
-candidate applied, a forced rebuild compiled and linked `virtio_test`,
-`vringh_test`, and `vhost_net_test`.
+**Backport `c8beda268a6b` to the checked-out Linux v7.3.6 tree.** I
+reproduced the documentation defect on this checkout. With the original
+file, kernel-doc renders all four parameters as *undescribed* and exits
+with status 3 under `-Werror`. With the candidate’s file, it renders all
+four descriptions correctly and exits 0. The patch applies cleanly and
+changes one comment. [Local source](/home/sasha/linux-
+cve/arch/x86/kernel/cpu/mtrr/amd.c:52)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `tools/virtio`. Action `add`. The patch supplies a
-missing device-ID header for the virtio tools build. |
-| 1.2 | The complete trailers are `Signed-off-by: Longjun Tang
-<tanglongjun@kylinos.cn>`, `Message-ID:
-<20260909092000.107827-1-lange_tang@163.com>`, and `Signed-off-by:
-Michael S. Tsirkin <mst@redhat.com>`. |
-| 1.3 | The body identifies `ecca1d63c1ea` as the change that switched
-`include/linux/virtio.h` to `<linux/device-id/virtio.h>`. The tools
-include path lacked that header, so compilation stopped at line 10. The
-message names no affected release. |
-| 1.4 | The build fix is explicit. The subject says “add,” and the body
-gives the fatal compiler diagnostic that the addition resolves. |
+| 1.1 Subject | Subsystem `x86/mtrr`. Action `Fix`. The stated intent is
+to correct the kernel-doc notation for `amd_set_mtrr()`. |
+| 1.2 Tags | `Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>`
+and `Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>`. The sole
+`Link:` points to the [original submission](https://patch.msgid.link/202
+60915103136.171924-3-manuelebnerli@mailbox.org). No other trailers
+appear. |
+| 1.3 Body | The author gives the checker command and names the four
+parameters it flags at line 63: `reg`, `base`, `size`, and `type`. Their
+descriptions already exist, but each parameter name lacks the colon
+kernel-doc expects. The message identifies no affected release and
+reports no runtime failure. Petkov records an edit to the commit
+message. |
+| 1.4 Hidden fix | The subject accurately describes the fix. The
+additional verified consequence is that strict kernel-doc checking fails
+on this file. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One new file, `tools/virtio/linux/device-id/virtio.h`, with two
-additions and zero deletions. No functions change. |
-| 2.2 | The sole hunk adds an SPDX line and `#include
-<../../include/linux/device-id/virtio.h>`. Previously, preprocessing
-stopped at the missing include. With the wrapper, the compiler reaches
-the existing kernel header. |
-| 2.3 | This is a build-time header lookup regression. The old tools
-header supplied `struct virtio_device_id` under the former include name.
-The candidate forwards the new name to the canonical definition. |
-| 2.4 | The forwarding form matches the existing virtio wrapper. It
-avoids duplicating the device-ID definition, changes no build flags, and
-passed the before-and-after build check. [Existing
-wrapper](/home/sasha/linux-cve/tools/virtio/linux/virtio.h:1) |
+| 2.1 Inventory | One hunk in `arch/x86/kernel/cpu/mtrr/amd.c`,
+**+4/−5**. It edits the comment above `amd_set_mtrr()`. The
+`amd_get_mtrr()` name in the hunk header is preceding context. |
+| 2.2 Before and after | Before the edit, the generated parameter
+section shows four *undescribed* entries and puts the explanatory text
+in the general description. Adding the four colons and removing one
+blank comment line puts each explanation under its parameter. |
+| 2.3 Mechanism | This is a documentation parsing error. The proposed
+`@argument:` form matches the local [kernel-doc syntax
+guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-doc.rst:74).
+|
+| 2.4 Quality | The declaration, function body, and parameter
+descriptions are identical across the two blobs. The checker and
+rendered output both verify the correction. Runtime regression risk is
+negligible. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the failing include to `ecca1d63c1ea`. Ancestry
-checks place its first mainline release candidate at `v7.2-rc2`. It is
-an ancestor of the local HEAD. |
-| 3.2 | There is no formal `Fixes:` trailer. I followed the SHA in the
-body and verified the one-line change from `<linux/mod_devicetable.h>`
-to `<linux/device-id/virtio.h>`. The intervening local history supplies
-no replacement wrapper. |
-| 3.3 | `ad428f5811bd` split the device-ID headers. `74a21a2db6ae`
-supplied the tools compatibility definition under the old name. Both
-changes are present locally. |
-| 3.4 | The scoped upstream author search found this candidate as
-Longjun Tang’s only commit in `tools/virtio` and `drivers/virtio`. He
-also submitted earlier virtio tooling work on-list. Michael S. Tsirkin,
-the committer, is a listed virtio maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:28889) |
-| 3.5 | The destination header and existing tools include path are
-sufficient. Applying the candidate alone restored the build. |
+| 3.1 Blame | `42204455f160d` converted the old comment to kernel-doc
+and introduced all four malformed entries in 2009. Ancestry checks place
+it after v2.6.31 and by v2.6.32-rc1. The first final release containing
+it was v2.6.32. It is an ancestor of local `HEAD`. |
+| 3.2 Fixes tag | None to follow. The introducing diff independently
+confirms the origin established by blame. |
+| 3.3 File history | Later changes include MTRR operations
+initialization (`f8bd9f25c9815`), vendor selection (`0340906952097`),
+and MSR access (`a415e3520545e`). The malformed comment persists through
+all three. |
+| 3.4 Author | The path-limited x86 author search through the candidate
+returned this patch alone. `MAINTAINERS` identifies signatory Borislav
+Petkov as an x86 maintainer. It does not list Manuel Ebner in that
+entry. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29553) |
+| 3.5 Prerequisites | The candidate introduces no symbol or dependency.
+Its parent’s `amd.c` blob exactly matches the local `HEAD` blob,
+`a73715d6f05c1`. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the submitted patch by patch ID. It found one
-revision, v1. The archived thread contained the submission and a Sashiko
-automated review reporting no issues. Neither message raised an
-objection or requested stable inclusion. [Submission](https://lore.kerne
-l.org/all/20260909092000.107827-1-lange_tang@163.com/) · [Review](https:
-//lore.kernel.org/all/20260909092612.6184F1F00A3A@smtp.kernel.org/) |
-| 4.2 | `b4 dig -w` identified maintainers Michael S. Tsirkin, Eugenio
-Pérez, and Jason Wang, reviewer Xuan Zhuo, and
-`virtualization@lists.linux.dev` among the recipients. The commit
-records Tsirkin’s sign-off. |
-| 4.3 | Yufeng Wang independently reported the same fatal error while
-building `vhost_net_test`. That gives two named accounts of the build
-failure, including Tang’s submission. The wider affected population is
-unverified. [Wang’s report and patch](https://lore.kernel.org/all/202608
-04080125.79403-2-r4o5m6e8o@163.com/) |
-| 4.4 | Tang submitted a standalone patch. Wang’s earlier three-patch
-series used the same forwarding include as its first patch. The
-successful local build establishes that the other two patches are
-unnecessary for this fix. [Earlier series](https://lore.kernel.org/all/2
-0260804080125.79403-1-r4o5m6e8o@163.com/) |
-| 4.5 | I could not verify a separate stable-list discussion. The direct
-archive search returned HTTP 403, and the list-filtered query returned
-HTTP 404. This uncertainty does not affect the build evidence. |
+| 4.1 Submission and revisions | `b4 dig` matched Ebner’s September 15,
+2026 submission by patch ID. The recovered thread contains the patch and
+the tip-bot reply. `b4 dig -a` reported the bot message twice as v1. The
+author search found no later Ebner revision. The thread contains no
+objection or stable nomination. [Submission](https://patch.msgid.link/20
+260915103136.171924-3-manuelebnerli@mailbox.org) · [Reply](https://patch
+.msgid.link/178953287008.1720534.10988452891957515375.tip-bot2@tip-bot2)
+|
+| 4.2 Recipients and review | `b4 dig -w` confirmed Thomas Gleixner,
+Ingo Molnar, Borislav Petkov, Dave Hansen, H. Peter Anvin,
+`x86@kernel.org`, and the Linux kernel mailing list were included.
+Petkov signed off. The commit has no `Reviewed-by` or `Tested-by`
+trailer. |
+| 4.3 Bug reports | Ebner supplied the four diagnostics. Independently,
+Kael D’Alcamo reported the same four AMD warnings from `make W=1` in
+October 2025. This establishes impact on people building the kernel with
+extra checks. The number of affected users is unknown. [Earlier report](
+https://lore.kernel.org/all/20251005204200.191346-1-dev@kael-k.io/) |
+| 4.4 Related series | D’Alcamo’s earlier series also addressed a
+Centaur warning. Petkov requested a combined patch and a commit message.
+Ebner’s later AMD-only patch is standalone, as confirmed by the local
+parser test. [Earlier
+v2](https://lore.kernel.org/all/20251026195511.79300-1-dev@kael-k.io/) |
+| 4.5 Stable discussion | Targeted stable-list searches by subject and
+by `amd_set_mtrr` plus `kernel-doc` found no matching discussion. The
+verdict uses the local test results and patch scope. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | No functions are modified or added. The affected operation is C
-preprocessing. |
-| 5.2 | `virtio_test.c`, `vringh_test.c`, and the shared `virtio_ring.c`
-include `<linux/virtio.h>`. All three test executable targets depend on
-`virtio_ring.o`. [Tools Makefile](/home/sasha/linux-
-cve/tools/virtio/Makefile:3) |
-| 5.3 | The new wrapper includes the kernel header that defines `struct
-virtio_device_id` and `VIRTIO_DEV_ANY_ID`. It makes no function calls.
-[Device-ID header](/home/sasha/linux-cve/include/linux/device-
-id/virtio.h:9) |
-| 5.4 | The compiler trace from `virtio_test.c` passed through the vhost
-and virtio headers, reached the existing tools wrapper, then stopped at
-the device-ID include. An ordinary userspace build exercised the path.
-[Failing include](/home/sasha/linux-cve/include/linux/virtio.h:10) |
-| 5.5 | The closest sibling, `tools/virtio/linux/virtio.h`, already
-forwards to the kernel tree using the same `<../../include/...>` form. |
+| 5.1 Functions | `amd_set_mtrr()` is the sole documented function
+affected. The patch changes no executable statement. |
+| 5.2 Callers | `amd_mtrr_ops.set` points to `amd_set_mtrr()`. The MTRR
+rendezvous handler and legacy resume handler call the `.set` operation.
+[Operations table](/home/sasha/linux-
+cve/arch/x86/kernel/cpu/mtrr/amd.c:121) ·
+[Rendezvous](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/mtrr.c:118)
+· [Resume](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/legacy.c:59) |
+| 5.3 Callees | The setter reads `MSR_K6_UWCCR` with `rdmsrq()`,
+executes `wbinvd()`, and writes the register with `wrmsrq()`. All three
+calls are outside the diff. |
+| 5.4 Reachability | On the applicable AMD K6 path, an MTRR range update
+can reach the setter through `set_mtrr()` and
+`stop_machine_cpuslocked()`. The documentation defect has a separate,
+directly tested trigger: running kernel-doc on the source file. It
+requires neither K6 hardware nor access to `/proc/mtrr`. |
+| 5.5 Sibling pattern | `generic_set_mtrr()` already documents the same
+four parameters using the proposed colon syntax. [Sibling
+setter](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/generic.c:984) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-tree contains the requesting include and its canonical target. The tools
-wrapper is absent. |
-| 6.2 | `git apply --check` passed on the checkout. The exact upstream
-patch applied to the isolated build copy without adjustment. |
-| 6.3 | The path-limited history showed no equivalent local fix. The
-unmodified build confirmed the failure is still present. |
+| 6.1 Local defect | `git describe --exact-match HEAD` returned
+**v7.3.6**, at `1a0388846138`. Lines 55–58 contain the four malformed
+entries. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+exact candidate diff. No adjustment is required. |
+| 6.3 Equivalent fixes | The local file still reproduces the defect. A
+related local commit, `4e15b91c5b791`, corrected documentation in
+`generic.c` only. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** in impact. The changed file belongs to the virtio
-userspace test tools, within the maintained VIRTIO CORE entry. |
-| 7.2 | The last 20 local `tools/virtio` commits include build repairs,
-compatibility stubs, and test-program changes. The relevant recent work
-includes the old device-table compatibility header. |
+| 7.1 Criticality | **PERIPHERAL** for this change. The source
+implements the legacy 32-bit x86 AMD MTRR backend. The people directly
+affected by the defect are those checking or rendering its
+documentation. |
+| 7.2 Activity | The last 20 MTRR-directory commits show ongoing
+maintenance. The AMD file has eight entries in its local path history,
+with the latest changing MSR access. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users are developers and builders compiling the virtio
-test programs from this tree. |
-| 8.2 | A clean `make -C tools/virtio test` triggers the failure on the
-tested setup. The build ran as UID 1000 and required no device access. |
-| 8.3 | **MEDIUM** severity. Compilation stops, preventing the test
-executables from being built. The observed failure occurs before
-execution. |
-| 8.4 | The benefit is concrete for tool users. Regression risk is very
-low because the only functional line forwards to an existing header, and
-all three affected targets built with it. |
+| 8.1 Population | Source-documentation readers and builders running
+extra checks on configurations that compile `amd.c`. Kbuild includes
+this backend under `CONFIG_MTRR` and `CONFIG_X86_32`. |
+| 8.2 Trigger | An ordinary user can run the checker directly. Kbuild
+also invokes kernel-doc for in-tree C compilation with extra warnings
+enabled and passes `KDOCFLAGS` to it. [Build rule](/home/sasha/linux-
+cve/scripts/Makefile.build:170) · [KDOCFLAGS
+documentation](/home/sasha/linux-
+cve/Documentation/kbuild/kbuild.rst:180) |
+| 8.3 Severity | **LOW.** On the local file, `-none` exits 0 and prints
+four distinct diagnostics, each twice. With `-Werror`, the checker exits
+3. The patched file produces no diagnostics and exits 0 in both modes. |
+| 8.4 Trade-off | The benefit is narrow and reproducible: readable
+parameter documentation and a passing strict check. One comment hunk
+delivers it with negligible regression risk. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
 | Step | Record: |
 |---|---|
-| 9.1 | Evidence for inclusion is the reproduced regression, independent
-report, clean application, and successful rebuild. The limiting factor
-is the narrow user population. Wider prevalence and separate stable-list
-discussion remain unverified. |
-| 9.2 | All six requested criteria pass, as detailed below. |
-| 9.3 | **Build fix.** The local stable rules explicitly recognize build
-errors. The `test` target has no `CONFIG_BROKEN` condition. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 | The candidate restores the affected tools on this checkout
-without prerequisite patches or backport adjustments. |
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — the exact patch changed a
-reproducible compile failure into a successful forced rebuild. |
-| Fixes a real user-affecting bug | **PASS** — two reports and a local
-reproduction identify the same missing header. |
-| Important issue | **PASS** — a fatal build regression blocks the
-virtio test target. |
-| Small and contained | **PASS** — one tools header, two added lines. |
-| No new features or APIs | **PASS** — the wrapper exposes an existing
-definition to the tools compiler. |
-| Applies to the local tree | **PASS** — clean apply check and
-successful build on v7.3.6 sources. |
+| 9.1 Evidence balance | **For:** independently reported warnings,
+locally reproduced rendering and strict-check failures, verified
+corrected output, exact preimage, and clean application. **Against:**
+low severity and limited audience. A full kernel build and distribution-
+wide incidence are unverified. Neither is needed to establish the parser
+defect. |
+| 9.2 Stable criteria | **1. PASS** — verified with the local parser and
+renderer. **2. PASS** — two authors reported the warnings, and the
+generated parameter entries are defective. **3. FAIL** — low severity
+under the crash, security, corruption, or deadlock criterion. **4.
+PASS** — one comment, +4/−5. **5. PASS** — no feature or API change.
+**6. PASS** — exact patch applies to v7.3.6. |
+| 9.3 Exception | The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit. Here
+the corrected output and strict-check result demonstrate a concrete
+benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Backport the patch as written to this checkout. |
 
 ### Verification
 
-- **Phase 1.** Read the candidate Git object, full commit message,
-  authorship, and trailers. The subject, diagnostic, referenced commit,
-  and message ID matched the submission.
-- **Phase 2.** Inspected the complete diff and `--numstat`. Confirmed
-  one new header, `+2/−0`, and compared its include with the existing
-  wrapper.
-- **Phase 3.** Blamed the requesting include, old compatibility header,
-  and candidate file. Inspected the introducing diff, tested release-tag
-  and HEAD ancestry, and searched path-limited file and author
-  histories.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read both thread messages and retrieved Wang’s earlier patch
-  and cover letter by archive search. Direct web retrieval failed, and a
-  separate archive attempt timed out. The successful mbox and search
-  reads supplied the cited evidence. Separate stable-list commentary
-  remains unverified.
-- **Phase 5.** Used `git grep`, header reads, Makefile prerequisites,
-  and the compiler’s include trace to verify the consumers, forwarding
-  pattern, and failure path.
-- **Phase 6.** Checked `git describe HEAD`, the Makefile version,
-  relevant tracked files, path history, and `git apply --check`. Initial
-  sandbox setup failures were recovered before these checks completed.
-- **Phase 7.** Read the local `MAINTAINERS` entry and the last 20
-  commits under `tools/virtio`.
-- **Phase 8.** Ran the userspace `test` build before and after applying
-  the candidate in an isolated copy. Repeated with `-B -j1` and compiler
-  caching disabled. The baseline exited 2 at the reported include. The
-  patched build exited 0 and linked all three binaries. Verification
-  covered compilation and linking only.
-- **Phase 9.** Checked the local stable rules and confirmed candidate
-  ancestry in upstream mainline. The verdict rests on the reproduced
-  failure and repair in the local tree.
+- **Phase 1.** A path-limited subject search identified
+  `c8beda268a6b21910d1325584ce1d45bce4f22f0`. Its Git message confirmed
+  the subject, diagnostic text, editor’s note, and trailers.
+- **Phase 2.** `git show --numstat`, a preimage-to-postimage diff, and
+  numbered source inspection established the scope. Kernel-doc `-none`,
+  `-none -Werror`, and `-rst -function amd_set_mtrr` were run against
+  the checkout and candidate blob.
+- **Phase 3.** Line-limited blame, the introducing diff, tagged ancestry
+  checks, path-limited file and author histories, `MAINTAINERS`, and
+  blob IDs established origin, authorship context, and prerequisites.
+- **Phase 4.** Direct web retrieval failed. `b4 dig -c`, `-a`, `-w`, and
+  `-m` recovered the submission, revision information, recipients, and
+  thread. Public-inbox queries recovered the independent report and
+  earlier review. The stable subject query returned `404 No results
+  found`.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced the operations table, both indirect callers,
+  the setter’s hardware operations, and the sibling notation.
+- **Phase 6.** The Makefile version, exact tag, `HEAD` blob, path
+  history, parser reproduction, and `git apply --check` verified local
+  applicability. The checkout was left untouched.
+- **Phase 7.** The x86 and MTRR Makefiles, legacy backend selection,
+  maintainer entry, and last 20 subsystem commits established scope and
+  activity.
+- **Phase 8.** The Kbuild recipe, `KDOCFLAGS` documentation, checker
+  exit statuses, and rendered parameter sections established the trigger
+  and severity. No full kernel build was run.
+- **Phase 9.** The local stable rules and the requested documentation
+  exception were checked against the measured effect. Initial sandbox
+  commands failed because `/tmp` had exhausted its inodes. The
+  repository checks succeeded on retry, with the patched file tested in
+  memory.
 
 **YES**
 
- tools/virtio/linux/device-id/virtio.h | 2 ++
- 1 file changed, 2 insertions(+)
- create mode 100644 tools/virtio/linux/device-id/virtio.h
+ arch/x86/kernel/cpu/mtrr/amd.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/tools/virtio/linux/device-id/virtio.h b/tools/virtio/linux/device-id/virtio.h
-new file mode 100644
-index 0000000000000..3c3e8c514c8d4
---- /dev/null
-+++ b/tools/virtio/linux/device-id/virtio.h
-@@ -0,0 +1,2 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#include <../../include/linux/device-id/virtio.h>
+diff --git a/arch/x86/kernel/cpu/mtrr/amd.c b/arch/x86/kernel/cpu/mtrr/amd.c
+index a73715d6f05c1..9e440e30c1796 100644
+--- a/arch/x86/kernel/cpu/mtrr/amd.c
++++ b/arch/x86/kernel/cpu/mtrr/amd.c
+@@ -51,11 +51,10 @@ amd_get_mtrr(unsigned int reg, unsigned long *base,
+ 
+ /**
+  * amd_set_mtrr - Set variable MTRR register on the local CPU.
+- *
+- * @reg The register to set.
+- * @base The base address of the region.
+- * @size The size of the region. If this is 0 the region is disabled.
+- * @type The type of the region.
++ * @reg: The register to set.
++ * @base: The base address of the region.
++ * @size: The size of the region. If this is 0 the region is disabled.
++ * @type: The type of the region.
+  *
+  * Returns nothing.
+  */
 -- 
 2.53.0
 
