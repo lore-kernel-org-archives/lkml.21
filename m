@@ -1,22 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841998;
-	b=vdcrpkCMtFZmrHvwK+MCjily/UdA5xNxn6orlt4ZVwbksUFeybB6isl9SahnzllMFgCS
-	 B+urn2elbPquWJ9lr4hYn0onrvL53cp5riUudoqrne0iSqEbDFx/bVMYx8y2DRQ1MOb0f
-	 LWGWK/+ypy0/V3shEb43Nfy6debXD/Gw0K9pBQSzHjenD6Fd9x6vJYaZuwqNVSsjeHxL7
-	 JsJYH+kUHr2BSHsYye8K/tI0sz7r2uUJHjHoufpk6AOXFddQ/IcmxZaAPRbh2LdbmHPv6
-	 uR8Igg7N06TQfQxlGhGyliA90YKOjoMwvxGgui00cHpndwOQK1VLXICov91yFxFGW6g==
+	t=1797841997;
+	b=qNAjnUjCfmky6756wRbsUQfu6Mz/Pjs8X8LM3VlDvxhGwVx5JzgevUEXngh5JmbTft5k
+	 NZ9aE758sscjxJQGmpBYOgdhwdo4ueCDiW2o0iXanq+vUUGUGvIIB4SG1Ry0In5BcfvdL
+	 fjpGxTxgl51Sd71d6j0xdFUUYEMOjPDYQmqw8qX1QYd6fkI0NH18rP6kuupOT+1IG0WSH
+	 B7qGCSfl+uBYW4eiB87x8NqELwoS75Cqfv2nr6NIzoe786o+FlvxTmQUiNtVVxVPrHej/
+	 GGofXFr+G3sHXk8D8cXszGxWzXNC/mVqVgCX0dqaBKBYcBETaSMyDuCBo4iQq8pm0hg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841997;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -30,53 +31,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=LYdClvCeEfIqzZcORXc6NoOYiwecZh2rk9dPIYlTaDs=;
-	b=fbQPEa0v0diP8jtV1Me8V15HFE4if62iEhYjvMyXuCP18nw/kvdwYrh/JdSylniUZSUk
-	 EhQqTaWKLbWF/WAJIHpIwYIUHs1ycE4/3mg1WMR0EH+N8PoEA8mVi+rMBnowxgOSG6cTz
-	 s5cmqsogzI4khDOH1wx7BLmHrEP7H6DTaO9wttw5StED2c9wv5RAKRX14W20b100wZ/Oa
-	 AyopfaGZa4iTBkK7CQfB6CMvLZSKAomVdbt+Csh/Vxe9Md+k4JxeMyd9Ipzo9PlJzIeha
-	 ASqjSPSezHK/x4jHiMc2EhVXE7LgBei3KDPejmyYqSsiXO1VZb5DbTdnveAD0joIAeQ==
+	bh=oi/6pSBZG7iuicdYpM2kr43zF7wN2C0cWQ7pVgPstWk=;
+	b=mseYYlOieqaBPwh5jsuo4RpnEOWjLdJ/4xot7jE0iJKHFeIj2pJZ8TxZqqTLj3LX/I5E
+	 83TL4gUJwfoIlpxfIhcIduPH1aDih/F24ELwf1GMg4DYt95XAH2mP1ohmmCBibvHxmp1Z
+	 EfLA/v426CqR52OqwRDfOX2t3+YD9J6ObviKPjytBITCsKAJABs4Wh4XwNWGj95Xam+am
+	 EnfRp1OBv19FiS9YWWwntRjDTKKXikzsO/yHMkzjWbsEoPvJOwxoFXpmtKW+i2SNAiUkf
+	 dhEQa3XfEAoTYIl3woGiEyeQ+4kkVT35rLfHOHgpJK7xJQrvvxcK7pss3U/CNYxuSwA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=g+T3h+G1;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=YKOJvRfE;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=I0XL10vE;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=KtLm072J;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE8E606A336;
-	Mon, 21 Dec 2026 08:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE8E606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4770606A31A;
+	Mon, 21 Dec 2026 08:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4770606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=g+T3h+G1;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=YKOJvRfE
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=I0XL10vE;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=KtLm072J
 Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oiBU4047506;
-	Mon, 21 Dec 2026 02:32:45 -0600
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7ofHh4047238;
+	Mon, 21 Dec 2026 02:32:57 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=LYdClvCeEfIqz
-	ZcORXc6NoOYiwecZh2rk9dPIYlTaDs=; b=g+T3h+G1PgYl/jFFuxRE6bZcjuOkv
-	m2me/O6oxQ84U+UYXn5N4YhTDBwZoMJO4xy4rAARE9SymmoNugwnzmRmcy2fvx9U
-	GL/x79Vlv8siP+ltu0BKH03Us8wUL86Eh+wBw3ajsc7XGmcJlNaAhBBEh4VV/JAV
-	zolbIJTKLbBfn4+7vJilOZ0AHfSGbh1DXocVpCefyaocUXMR7SDGrszOdsr44YoL
-	SJswKXXwkSqwhk9rgUYLv38TBSGmHEhhY1o6BKS0BlGWwDHIGOJRgWCA0Pbxx5Pg
-	wU55q0fcNCjJGczwlRKEYhDHE+e8zBFOrMzRF1d2vWaoKnY26VQkFv6Ng==
-Received: from cy7pr03cu001.outbound.protection.outlook.com (mail-westcentralusazon11010003.outbound.protection.outlook.com [40.93.198.3])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jp9xqv9ud-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=oi/6pSBZG7iuicdYpM2kr43zF7wN2C0cWQ7pVgPst
+	Wk=; b=I0XL10vEZTpmnwrqBUkmFWPg8qeC2P07R9P9eGbVi+77vTLA+H1/PtKeI
+	oqCpEwmfcgyVUuiYZ+WMmXemm8xXLL1iVHcyJ+dCttW38sUtvYv0Uvfl53ePh8s0
+	Uknp+9UyNI9O4SPRHxPo3K46qDYpnkpEs6DEidhtccWIC9oliKhH2rCD06vGaNih
+	+HKwvAoBOksGIVqzECpLEPQMu5wMA4D9GQL00d4TVdbUHciok7uUOf+p5KCvSBzD
+	Igd6d4QNek5UTYRdOdrnT50SmgVVC6DZDtNflvTCfe+d8w94j+1B7VDjIxii6NGY
+	AGZS9rZ+aBKK8mO9zamO20zyKz1fw==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011005.outbound.protection.outlook.com [40.93.194.5])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jp9xqv9v8-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 02:32:45 -0600 (CST)
+	Mon, 21 Dec 2026 02:32:57 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KNijc8U4/9wylZxSxi38NQm1/X/b6cV/MsOJJXPb3ZkmGS+dHIzSPc89f/jFjBkh8witzmNRIYdCqvjmOzkXp28L9x8/ZD8YDQi+3gCCndotCBRlp0rslgWaDI3SBKT9SYzj2zfdHE9FRYkiBrMnnaQRvS6lrcdN7xfgiB49PxLNHIymsmP36lfPIWbWt/Ie6lTg3+1hTcU+7ndIAyk6LIiICf/3KmaOGCPaklfetzPKMIpsZPwbB13SZzqFwPnMj+0qyYnYK5VzaVC1Fr1W32KsBBDzZtiNAUJPP0nHSQqzt5krti99rq2+Or/bfbk6GgSuxyKlOPcNpwBFt9Ee2g==
+ b=AeIgqQvginnIrhRRtS633VEW0tV1OYx7d462InHi33woXbwyiWM8K2+hD9Q0NSf+F/yGYIm6fplco1RGevtssJmeRFkBTgHNs7M/D8E/tFfnn/zIn09dxj7VnHUestQpkpH8PXI2QrMAmaPEHMCNKvQ+2+uuThs0SSpmZa5x5VsnfGiRoxegzuTT6R09ecD3JAEmGTNBdIub4i4ZFEeH5E0TBzsOOOhll5l40V0DWEbB9ODR0qpCK0vNrtbauTriMEKx1iaQkjquAgf9pvIOOnL4tfOg20PQuRYoYAZxbAXIu6eoR4FzC+9q1MndLIyEgtQkKjz5YXc/w/uqr4L2aA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LYdClvCeEfIqzZcORXc6NoOYiwecZh2rk9dPIYlTaDs=;
- b=CErDYyoMt3mUbULhLbeJrCAdlWeAfhj0XFdMSayzsb3BU0YEmm5AIHvFaKMtVKyT82LYaA51+PvqmQk0Gc1SQSujVjn9jGHDfnIN0NeCzO/c5fSLfgS/qAs9VUkVUgEFHNAEk8FXSHIV5KFweOnT7UACZwhJmelZDmnKkvje4BUiPD+CB0IB+WQ2jv85R39k6mgcchLXMPFuqIizB0ZhnMdkkH8CM7gnYoLsKyE+GXx+Hx+N/3HY6MptsVjew6ZnTYLu6OCWGCVWWrSL9rF4rhgGDxipoQlYgeMTQmZP8JMaYT3uazXBSf52RZ1L+6YZwasisuoZUIKdlRp209XqPQ==
+ bh=oi/6pSBZG7iuicdYpM2kr43zF7wN2C0cWQ7pVgPstWk=;
+ b=Vpt90JVbyfXkKwbbIKoAK8tvUp3Zw+dQET6uOpgQ+tNCz698b6ynAxdgpip11yMt9rgmCDBr/wfjBx/BHBkj0UwlR0cqKLfrOyHG0Rvk5ebu2kPQCCC80X3mabX18Rew1AzXWn4GVPfSuSgqti5okFGuDKwnMzCm08XqjeYScTT1aXDdJF3TXHpuyh/75cZFqF42Hskdvg4vRi4dnNBO4vodUj3+y92QYPt303f+yc3xyGCDP4SJN32zMSW7fEziPugwr54Qcm4ucdgiB9wotXHYRrfEtSnyvsYMXD1IIXNVu5jm5cRtmFLR5PDR1O5rg+r6jKV3CDnz2wpVG8WLtg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.23.194) smtp.rcpttodomain=lunn.ch smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
@@ -84,18 +86,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LYdClvCeEfIqzZcORXc6NoOYiwecZh2rk9dPIYlTaDs=;
- b=YKOJvRfEq/I7EJiHBhREu4aHzGDZtDWBwfGER3uValV/xmGwGUyWAHtaP5fxgWRxUd3rZLBXE3JLJnN1f9u7qJPckOXv+fVnwbHNXfjg93giogg6jhnUbf0ECNLCpifLJ49YRj0ziZbOTperkjt0/6nBCkygJMqfA6iCe0gku5Y=
-Received: from PH7P221CA0074.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:328::16)
- by LV1PR10MB687211.namprd10.prod.outlook.com (2603:10b6:408:505::21) with
+ bh=oi/6pSBZG7iuicdYpM2kr43zF7wN2C0cWQ7pVgPstWk=;
+ b=KtLm072JWAqvTLt7M8yL8ULauSFrcxrt2ptCLqJzFyF/r+uGFLivHn+DbLD15/R0BMP4Jt406km6ZUwIya4L2/HOTQAwU8VZdVFmlLRxETOINwIwAYMycPUikook00+NIdnwqbEmgicVlrI7BmlosTIv78TEvZtK3HhDe8bwLDM=
+Received: from PH8P221CA0041.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:346::13)
+ by MW5PR10MB5668.namprd10.prod.outlook.com (2603:10b6:303:1a3::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 08:32:43 +0000
-Received: from PH3PEPF0005961C.namprd05.prod.outlook.com
- (2603:10b6:510:328:cafe::a3) by PH7P221CA0074.outlook.office365.com
- (2603:10b6:510:328::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
+ 2026 08:32:53 +0000
+Received: from PH3PEPF0005961A.namprd05.prod.outlook.com
+ (2603:10b6:510:346:cafe::9c) by PH8P221CA0041.outlook.office365.com
+ (2603:10b6:510:346::13) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 08:32:42 +0000
+ 21 Dec 2026 08:32:52 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -103,17 +105,17 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.23.194 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
 Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- PH3PEPF0005961C.mail.protection.outlook.com (10.167.243.26) with Microsoft
+ PH3PEPF0005961A.mail.protection.outlook.com (10.167.243.24) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 08:32:42 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 08:32:52 +0000
 Received: from DLEE201.ent.ti.com (157.170.170.76) by lewvzet200.ext.ti.com
  (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 21 Dec
- 2026 02:32:24 -0600
+ 2026 02:32:37 -0600
 Received: from abinash.dhcp.ti.com (172.24.231.189) by DLEE201.ent.ti.com
  (157.170.170.76) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 21 Dec
- 2026 02:32:19 -0600
+ 2026 02:32:33 -0600
 From: Abinash Ray <a-ray2@ti.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
         "David S. Miller"
@@ -128,10 +130,12 @@ CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         <u-kumar1@ti.com>, <srk@ti.com>, <danishanwar@ti.com>,
         Abinash Ray
 	<a-ray2@ti.com>
-Subject: [PATCH net-next 0/2] net: ethernet: ti: am65-cpsw: make ring sizes configurable
-Date: Mon, 21 Dec 2026 14:01:13 +0530
-Message-ID: <20261221083115.2203565-1-a-ray2@ti.com>
+Subject: [PATCH net-next 2/2] net: ethernet: ti: am65-cpsw: make ring sizes configurable via ethtool
+Date: Mon, 21 Dec 2026 14:01:15 +0530
+Message-ID: <20261221083115.2203565-3-a-ray2@ti.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221083115.2203565-1-a-ray2@ti.com>
+References: <20261221083115.2203565-1-a-ray2@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,50 +151,51 @@ X-ClientProxiedBy: DLEE214.ent.ti.com (157.170.170.117) To DLEE201.ent.ti.com
  (157.170.170.76)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PEPF0005961C:EE_|LV1PR10MB687211:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f9c4889-92ac-4c0d-b7c7-08df5f3cfaf2
+X-MS-TrafficTypeDiagnostic: PH3PEPF0005961A:EE_|MW5PR10MB5668:EE_
+X-MS-Office365-Filtering-Correlation-Id: c0d00af6-54f5-493b-f767-08df5f3d00fa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|376014|36860700016|56012099006|6133799003|18002099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|376014|36860700016|82310400026|1800799024|23010399003|56012099006|22082099003|18002099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	I7JhxbjJlF4SVToMLHcGNdXbVe4F8lsG9kbqaAcpsEclyIvrGTkjLFvUb3+zzKXHDkQNR3+FcOn+iOQE5bcOnEMYWODT22r4bbgnQOY2cEqyeeD1bMApE8dySYWxJp0lFkn2kJn674vUznnjIVn6/ZDZWUR+ZubS5/H4serLYbUvrqSLOHygY6RDuXSSH6vIrNqvNwMKD0/q/4NiValD5pS/dxLFJusiR0FVu2CuYe9UaYL22+K5MVXHjl7x7aBLLlXTjf8RUIigbte+9EG9uJVG9629sW5MUwBiPPvYxK71goesL29sojGVORcfbbzP3hGaRiCm0/P/ZeV4zTMu7T1ChohMJ/ZMs/W2nA0ubh7fV6vdhu6YoPEg7pN70cHuNTmhDyqnZjvtNwDoz6qbuJPifJZWxLVVmC9DjXyVWQpI7Pg5h12hraZiyjspup+PtS0lcmG1g3FZklJbOi04L2aCOr9n2DC7BuqHjmoqQfSz7m0mJJei2h/ID9Ne/wV/12rU/Ap1RtwtdVUSD/G5NMkquH6uK8Mmb/Mhk0ekpXheIbra9QmXPsi59h30HmQo2iLk2qKOqWsYZC5DBW5Dn5NxTCkkHpv0vKS4wUhtaXuebatSsfuQreyiBop3CfSYQS/6zsF46L6QneHqfJ3CYHBDgS5jB4k6wVpblqv9ZPM5/wfaoXSLo4Xbs3e6HikEmK+N/Xq9xKtjonUdHZgeNw==
+	RuNA7uFKO1NnkuOnvOzzcSmlzd1dxSqDjRiJp2xSWWUpVPdguSS85vl+fKxDsg7iGVOfJvA506I+wVghB3cBSU1guNt7FcpxkimXgmspouapDkcP3Qf1zNx+FQB39hrOWY5H2X2JpevzJBOvooC2eekGSRsl87Yx7BIvrhzBtBTyP0qIvQ+Fs58RrG1uWMYrBBJeUqzIt/GSwBCuTcD7nvzirHfOBg60am341AGl4nXMwDovOfXiKD9vdrpmUcNBqWIWsudFP5mC6PAa+x4NdHBnTowgxr/vgxhRL5o/uD0yTcpwMx5B/p4HRG3xy+g2fR+opKgz6GmFd89FFFj8rtVNOBTSNwS6rWynNyNVLt/mRFH+wIqrd3HmuZxxP7L95VyO+EDv3YWAXP8mmzYOT59/0cjDqG8Y7C6qeIRK2G83Dixk6wHR5WZ0eDvOZ80fFF9CwUSF7uXZaz6dwP4dlTZION82+6cOq5Hlgfd9UXUGsQ1izKEBfGjuIj2P3sItAXQ9MzWUhF+GOVdaYHJIenIEsQutnMSPBkLkcpOthpAcQFgocIr8sG9bB/iH3hGfDeUrHhYYlFhJySyz2r1FjF27rGjIX+lbUTuEbBnzu3tcNIidRloGB62Vy6CRsYO0bpzQKcr6Qbt1VoIYVUQhpv9Hdt7+Ga/Ars/26GHN7LJxtA5YuzLi8qXDaK5Ynxes8T28h1o1XkqUp+On2E9CsA==
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(376014)(36860700016)(56012099006)(6133799003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(56012099006)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	F9r/y8CwFcFC5HQrPiB0JuPtuy2hzxxjuPnpgV2hh+SrBfVWUTvpcIyQmi1OdBBaPLQUbNCMq5SzkidoXVjwk6R3FwoFlU/wEiVwDzqf1gZqSG/0tgksBfaAk2FpY3yZjUkKNaHTqYHWxKzVaqY5Dxr8NWOggvAHmcK+kMonhVn1tBAmWezLlmDCTLYbjlxBVzPHsXYNa8dKqZq/6FTS2j6EKtnD+Y1s7LLLMotzp2TQ2b0Z0o70FB5F52HCRCkxPbO6Wm3q8JLqUtkQqwueVO2L2bU4H/ygn9smAbjr3I7Qd7SwFGB9QNo+VeW5yQc1Ub+KL2pSL/xIgkyaUxtpm6mbh7FLdna4LKy5s1JzDCAeIYA/XReZbQSM2Bcpynbfu0WTubePJU7ny45UDc3ktq8NlkP0uq8IqMTy+J7kPaJJLAThEKreQA00liVroDyl
+	JyZ74j6ampeB43lpsiXZP6DSsAo9TLkX6soQUjxxOp3+APTZAJzAEpG7quNDMBXJ+Z5Mz/izsHhEOFSbErrVJjEzLHJPiVnLf8QZ0K2voG3PZqNCp5MqCx0L2frXftdwsdol+L+cVAE74Xof6a9qYzcqYNNkJ1fwko9ZbJCJyMfL8cKOku6G6YT5U2mH5x038yU5WUPGf6arCwTpcSE83T0/1Ox9dgHTXvzo4UPZiGb7auwCvuBKt/+HGWzPS1PPGvYDdb+GT2+LLB6iP2P+j1LTb5OO5CmXVQIlMo7iMGt0nhZ35MMmoc34p9Zv9M049JCkzT9WHSDMS1rwNjprBo0QddVoi5l0MJZAWIofUg/RMMN8ZZh1DMImp3p1167W9b6zdoIUE+cBtVOr50bMlyy/krU8iQeZFHQgeV4i+tjjwEDu73WPpohgMSGTjnxT
 X-Exchange-RoutingPolicyChecked:
-	SVt18PqLaFSq2EV/PxI/KMNW59JJ3jVAn2jGwp/VdCSAMtY0FLbwMtrMKJ/yhBuwc3Gslx2iOgLR6iNWYGK4xf1nuEGwXW2PhGBseqtW6MDCN4qF+0lkOKyGXUy6m1qRxyj6fwXgY65fK6GCEtN1o/stZNQnwc8QRC4UN85DZcf+irHu3fNpBim5EZz9WetJCvQVITxkIoFIb4ZVPdUX7fVI8j3pi7utlyMpmu0LFpKQA0dETVcGsqnQynfZxISQ9FC+7BzqciICb+YAp3mf9WtTrrvkpvBIB9yAEpGVzk9Ky5ZtHmc/263okJVrabC2FiE4+VAuzqywM75VZeZ65Q==
+	mUOXTCd8RZ7zAlPXacSTP2yvbF6V4IS3RfRdrMDjcn+lw8bdGQkPkCmQbu6+GUHfCOL9SCDLmNa/7G1tFJdi+hxJNdb5LaWhWleGk+aB2iUOiSgFVrH3sbWnzKvsuwdilqiK4mhZLS/Fob8bFGFGkJVsADcEA0cIMAXajfHZ2wJMhn1R2nQG+rzzE2sL6SsiDmbwjx+LLLcwvIerEES+NiwOtUnl53tyXecfmq4949qdAs1u2DbXyBoQaabw/UBWrzRQaQrM0ajdrY77sV5AvlPZ01LyaxWnsThr9p+kj0KbGvJtjWq0MWvPBbXmQsude8GNQ9WZQDW92ZDn0PwAtg==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 08:32:42.1739
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 08:32:52.2979
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f9c4889-92ac-4c0d-b7c7-08df5f3cfaf2
+X-MS-Exchange-CrossTenant-Network-Message-Id: c0d00af6-54f5-493b-f767-08df5f3d00fa
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	PH3PEPF0005961C.namprd05.prod.outlook.com
+	PH3PEPF0005961A.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR10MB687211
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX2fe7OBCM2IP5
- FdgVTIyUCchp4AWc/coM1+GMwl01A5SJUwFKx001Gqi1BpfNaqmn8vd86ASqP7/RawY4BrV825w
- 7MkQIuvHBMzRTRTKOW/Fca3fEgS77+E=
-X-Authority-Analysis: v=2.4 cv=dOwzC+Zb c=1 sm=1 tr=0 ts=6b28e42d cx=c_pps
- a=u8Zh/y5cvmLMdp3U04oolg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR10MB5668
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX46KWOahwvY6W
+ eN+T4ejtn63w6h5++f9O96o/bH8WbgEsn6sQlRofII+snzJCBj8Te4yDkCrBaNMCohV2MOnX88S
+ ei5qJfsIckgzURjt1HyBQkWJvsCv+Z4=
+X-Authority-Analysis: v=2.4 cv=dOwzC+Zb c=1 sm=1 tr=0 ts=6b28e439 cx=c_pps
+ a=C68BMzITeltispUgf6+s6g==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=fjz55Y-I6JgA:10 a=pUM-KoujPXoA:10
  a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=AvR9eEe6ZJtPFetnQ_MA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX3JkvrCphEbRu
- /QtARpeKjUW3HI7wb35KDnpppmVaSV79y13U0xYy6SGaV2ZTkqztriH1a9rEAlsiiJ7HNr9P+FB
- /8OYcIrhq0f18J9MpskJzyxipbWV4zv2P00sw11D84PVtIckkiUm/MlGAHo419KqT8ktuyja2U+
- xejHr/B6o8ORzQN/wOoczNU1ugwTqySeaBWtwu9aOd0QJNGRUIHKvsKJA/hyp1yl40gW+nxkiux
- UWnr/YFuDENNssc+Ba6+1lRKtXaK3iBuVFtbHymk58lhcKuzW9PXNIRmuJSxLQw9AbzHo6KmKKl
- Ki4817JHrQRqVbKQa7PvyvCL+zOcwb/U8u5ANaRETeTpNGTaPGQaMk5iKreDOifnSWrYhzt/xPC
- Uq1JBBbDmtHr3fTlMlwzUK68QpwKC5VP+U0CR6kijQSmu8UMcObALQxSISWZU5LBCPVUglNtvaM
- G2Bp5BdAlyzIvCajphw==
-X-Proofpoint-ORIG-GUID: m9ZnKcd_kUJ5EkWeBnilwmoGZEQCLwFi
-X-Proofpoint-GUID: m9ZnKcd_kUJ5EkWeBnilwmoGZEQCLwFi
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=sozttTNsAAAA:8
+ a=XSN_eES1mht4zyOqj9YA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfXwImlWe5Slkvb
+ /9ICtT5xMZ5HQu6FmBcCtVPYAWoTqj38aei5YBoPzycRNGCLIAmBTnvfjotDbfwPePIVO02pV5t
+ nHWB+UrSkA9XofEySxl3fLLnABtkfNFEQUXSLHLQU2ECTqsYaSNGbAtHc/9hpwr8MqSK4ugWrIK
+ VKqN69LF4VhPE5QuZ+ShcKp7UGH+oH52/bYClVTTePDZpkDeEskGmRpbGkfdEyFe6ZkQVMalx1F
+ TldCI1JVnUqBDzsooQU6D29dKeAwwX/uySRQ4GNpzehWTU8xw86hf2mgI0Hve5qPpyaLiVlsDSl
+ cf/Ycp3t3J/xZqoQQvtVbDnpDogt4v8mnvuXrEe7Wvs4hkbXJPPBAxSZxzuuU1s+YWdb3HfJdVN
+ i4PM2ZyvvRYcjL18B2KwIyMtwmE2a4g+w7gN33sHBImyJXRfHgtCbNp6KvaHrozYotS39Epe3yu
+ oj+2fiMQbpeGPUJUFsg==
+X-Proofpoint-ORIG-GUID: xbXhX1LbHJS8x3HKm68vvu-6VEpIWnpM
+X-Proofpoint-GUID: xbXhX1LbHJS8x3HKm68vvu-6VEpIWnpM
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
@@ -201,35 +206,253 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612210023
 
-The am65-cpsw driver uses a fixed number of descriptors for its TX and
-RX rings, and users have no way to change it. This series adds support
-for setting the ring sizes with "ethtool -G". The default sizes are
+The number of descriptors is fixed at 500 per TX channel and per RX
+flow. Implement .set_ringparam() so that users can tune the ring
+sizes for their workload with "ethtool -G <dev> rx <N> tx <N>". The
+RX ring size is set and reported per flow. The defaults are
 unchanged.
 
-Patch 1 moves the ring size masks from k3-ringacc.c to its header and
-adds K3_RING_SIZE_MAX, the largest ring size that all K3 SoCs support.
+The TX minimum is MAX_SKB_FRAGS + 1, as needed by a maximally
+fragmented skb. The RX minimum is NAPI_POLL_WEIGHT, as very small
+rings easily run empty.
 
-Patch 2 implements .set_ringparam() in the am65-cpsw driver, with
-maximum sizes that every K3 SoCs can support.
+The maximums are based on K3_RING_SIZE_MAX, which all K3 SoCs
+support. The TX maximum leaves room for rounding up the count. For
+RX, the limit is divided by the maximum number of flows, as the free
+descriptor ring is sized for all flows.
 
-The DMA channels are shared by all interfaces, so the ring sizes can
-be changed only when all interfaces are down. If the new rings cannot
-be allocated, the driver goes back to the old sizes.
+The DMA channels are shared by all interfaces, so the sizes can be
+changed only when all interfaces are down. If the new rings cannot be
+allocated, the driver goes back to the old sizes.
 
-Abinash Ray (2):
-  driver: soc: ti: k3-ringacc: expose maximum ring size common to all K3
-    SoCs
-  net: ethernet: ti: am65-cpsw: make ring sizes configurable via ethtool
-
+Signed-off-by: Abinash Ray <a-ray2@ti.com>
+---
  drivers/net/ethernet/ti/am65-cpsw-ethtool.c | 46 ++++++++++++++++--
  drivers/net/ethernet/ti/am65-cpsw-nuss.c    | 53 ++++++++++++++++++---
  drivers/net/ethernet/ti/am65-cpsw-nuss.h    | 12 +++++
- drivers/soc/ti/k3-ringacc.c                 |  3 --
- include/linux/soc/ti/k3-ringacc.h           |  8 ++++
- 5 files changed, 109 insertions(+), 13 deletions(-)
+ 3 files changed, 101 insertions(+), 10 deletions(-)
 
-
-base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
---
+diff --git a/drivers/net/ethernet/ti/am65-cpsw-ethtool.c b/drivers/net/ethernet/ti/am65-cpsw-ethtool.c
+index 98d60da7cc3b..e6b4f430400a 100644
+--- a/drivers/net/ethernet/ti/am65-cpsw-ethtool.c
++++ b/drivers/net/ethernet/ti/am65-cpsw-ethtool.c
+@@ -456,9 +456,48 @@ am65_cpsw_get_ringparam(struct net_device *ndev,
+ {
+ 	struct am65_cpsw_common *common = am65_ndev_to_common(ndev);
+ 
+-	/* not supported */
+-	ering->tx_pending = common->tx_chns[0].descs_num;
+-	ering->rx_pending = common->rx_chns.descs_num;
++	ering->tx_max_pending = AM65_CPSW_MAX_TX_DESC;
++	ering->tx_pending = common->tx_desc_num;
++	ering->rx_max_pending = AM65_CPSW_MAX_RX_DESC;
++	ering->rx_pending = common->rx_desc_num;
++}
++
++static int
++am65_cpsw_set_ringparam(struct net_device *ndev,
++			struct ethtool_ringparam *ering,
++			struct kernel_ethtool_ringparam *kernel_ering,
++			struct netlink_ext_ack *extack)
++{
++	struct am65_cpsw_common *common = am65_ndev_to_common(ndev);
++	int ret;
++
++	if (ering->tx_pending < MAX_SKB_FRAGS + 1) {
++		NL_SET_ERR_MSG_FMT_MOD(extack,
++				       "TX ring size must be at least %d",
++				       MAX_SKB_FRAGS + 1);
++		return -EINVAL;
++	}
++
++	if (ering->rx_pending < NAPI_POLL_WEIGHT) {
++		NL_SET_ERR_MSG_FMT_MOD(extack,
++				       "RX ring size must be at least %d",
++				       NAPI_POLL_WEIGHT);
++		return -EINVAL;
++	}
++
++	/* The DMA channels are shared across interfaces, so all interfaces
++	 * need to be down to change the number of descriptors.
++	 */
++	if (common->usage_count)
++		return -EBUSY;
++
++	ret = am65_cpsw_nuss_update_ring_size(common, ering->tx_pending,
++					      ering->rx_pending);
++	if (ret)
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Failed to allocate DMA descriptors");
++
++	return ret;
+ }
+ 
+ static void am65_cpsw_get_pauseparam(struct net_device *ndev,
+@@ -979,6 +1018,7 @@ const struct ethtool_ops am65_cpsw_ethtool_ops_slave = {
+ 	.get_channels		= am65_cpsw_get_channels,
+ 	.set_channels		= am65_cpsw_set_channels,
+ 	.get_ringparam		= am65_cpsw_get_ringparam,
++	.set_ringparam		= am65_cpsw_set_ringparam,
+ 	.get_regs_len		= am65_cpsw_get_regs_len,
+ 	.get_regs		= am65_cpsw_get_regs,
+ 	.get_sset_count		= am65_cpsw_get_sset_count,
+diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.c b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
+index f6e7f0d5ad27..760fbfde4fd1 100644
+--- a/drivers/net/ethernet/ti/am65-cpsw-nuss.c
++++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
+@@ -151,9 +151,6 @@
+ 	 AM65_CPSW_PN_TS_CTL_RX_ANX_F_EN)
+ 
+ #define AM65_CPSW_ALE_AGEOUT_DEFAULT	30
+-/* Number of TX/RX descriptors per channel/flow */
+-#define AM65_CPSW_MAX_TX_DESC	500
+-#define AM65_CPSW_MAX_RX_DESC	500
+ 
+ #define AM65_CPSW_NAV_PS_DATA_SIZE 16
+ #define AM65_CPSW_NAV_SW_DATA_SIZE 16
+@@ -564,7 +561,7 @@ static int am65_cpsw_create_rxq(struct am65_cpsw_common *common, int id)
+ 	struct page_pool_params pp_params = {
+ 		.flags = PP_FLAG_DMA_MAP,
+ 		.order = 0,
+-		.pool_size = AM65_CPSW_MAX_RX_DESC,
++		.pool_size = common->rx_desc_num,
+ 		.nid = dev_to_node(common->dev),
+ 		.dev = common->dev,
+ 		.dma_dir = DMA_BIDIRECTIONAL,
+@@ -607,7 +604,7 @@ static int am65_cpsw_create_rxq(struct am65_cpsw_common *common, int id)
+ 			goto err;
+ 	}
+ 
+-	for (i = 0; i < AM65_CPSW_MAX_RX_DESC; i++) {
++	for (i = 0; i < common->rx_desc_num; i++) {
+ 		page = page_pool_dev_alloc_pages(flow->page_pool);
+ 		if (!page) {
+ 			dev_err(common->dev, "cannot allocate page in flow %d\n",
+@@ -2312,7 +2309,7 @@ static int am65_cpsw_nuss_ndev_add_tx_napi(struct am65_cpsw_common *common)
+ 
+ static int am65_cpsw_nuss_init_tx_chns(struct am65_cpsw_common *common)
+ {
+-	u32  max_desc_num = ALIGN(AM65_CPSW_MAX_TX_DESC, MAX_SKB_FRAGS);
++	u32  max_desc_num = ALIGN(common->tx_desc_num, MAX_SKB_FRAGS);
+ 	struct k3_udma_glue_tx_channel_cfg tx_cfg = { 0 };
+ 	struct device *dev = common->dev;
+ 	struct k3_ring_cfg ring_cfg = {
+@@ -2323,6 +2320,8 @@ static int am65_cpsw_nuss_init_tx_chns(struct am65_cpsw_common *common)
+ 	u32 hdesc_size, hdesc_size_out;
+ 	int i, ret = 0;
+ 
++	common->tx_desc_num = max_desc_num;
++
+ 	hdesc_size = cppi5_hdesc_calc_size(true, AM65_CPSW_NAV_PS_DATA_SIZE,
+ 					   AM65_CPSW_NAV_SW_DATA_SIZE);
+ 
+@@ -2434,7 +2433,7 @@ static int am65_cpsw_nuss_init_rx_chns(struct am65_cpsw_common *common)
+ {
+ 	struct am65_cpsw_rx_chn *rx_chn = &common->rx_chns;
+ 	struct k3_udma_glue_rx_channel_cfg rx_cfg = { 0 };
+-	u32  max_desc_num = AM65_CPSW_MAX_RX_DESC;
++	u32  max_desc_num = common->rx_desc_num;
+ 	struct device *dev = common->dev;
+ 	struct am65_cpsw_rx_flow *flow;
+ 	u32 hdesc_size, hdesc_size_out;
+@@ -3505,6 +3504,44 @@ int am65_cpsw_nuss_update_tx_rx_chns(struct am65_cpsw_common *common,
+ 	return ret;
+ }
+ 
++int am65_cpsw_nuss_update_ring_size(struct am65_cpsw_common *common,
++				    u32 tx_desc_num, u32 rx_desc_num)
++{
++	u32 old_tx_desc_num = common->tx_desc_num;
++	u32 old_rx_desc_num = common->rx_desc_num;
++	int ret, err;
++
++	common->tx_desc_num = tx_desc_num;
++	common->rx_desc_num = rx_desc_num;
++
++	ret = am65_cpsw_nuss_update_tx_rx_chns(common, common->tx_ch_num,
++					       common->rx_ch_num_flows);
++	if (!ret)
++		return 0;
++
++	dev_err(common->dev,
++		"requested ring size allocation failed: %d, falling back to previous sizes\n",
++		ret);
++
++	/* All channels are released on failure, so set them up again with the
++	 * old ring sizes to keep the interfaces usable.
++	 */
++	common->tx_desc_num = old_tx_desc_num;
++	common->rx_desc_num = old_rx_desc_num;
++
++	err = am65_cpsw_nuss_init_tx_chns(common);
++	if (!err) {
++		err = am65_cpsw_nuss_init_rx_chns(common);
++		if (err)
++			am65_cpsw_nuss_remove_tx_chns(common);
++	}
++	if (err)
++		dev_err(common->dev,
++			"fallback to previous ring sizes failed: %d\n", err);
++
++	return ret;
++}
++
+ struct am65_cpsw_soc_pdata {
+ 	u32	quirks_dis;
+ };
+@@ -3644,6 +3681,8 @@ static int am65_cpsw_nuss_probe(struct platform_device *pdev)
+ 	init_completion(&common->tdown_complete);
+ 	common->tx_ch_num = AM65_CPSW_DEFAULT_TX_CHNS;
+ 	common->rx_ch_num_flows = AM65_CPSW_DEFAULT_RX_CHN_FLOWS;
++	common->tx_desc_num = AM65_CPSW_DEF_TX_DESC;
++	common->rx_desc_num = AM65_CPSW_DEF_RX_DESC;
+ 	common->pf_p0_rx_ptype_rrobin = true;
+ 	common->default_vlan = 1;
+ 
+diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.h b/drivers/net/ethernet/ti/am65-cpsw-nuss.h
+index df2a6ef866ee..fabc002cc268 100644
+--- a/drivers/net/ethernet/ti/am65-cpsw-nuss.h
++++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.h
+@@ -23,6 +23,14 @@ struct am65_cpts;
+ 
+ #define AM65_CPSW_MAX_QUEUES	8	/* both TX & RX */
+ 
++/* Default number of descriptors per TX channel and per RX flow */
++#define AM65_CPSW_DEF_TX_DESC	500
++#define AM65_CPSW_DEF_RX_DESC	500
++/* Maximum number of descriptors per TX channel (with room for ALIGN) */
++#define AM65_CPSW_MAX_TX_DESC	(K3_RING_SIZE_MAX - (MAX_SKB_FRAGS - 1))
++/* Maximum number of descriptors per RX flow (FDQ is sized for all flows) */
++#define AM65_CPSW_MAX_RX_DESC	(K3_RING_SIZE_MAX / AM65_CPSW_MAX_QUEUES)
++
+ #define AM65_CPSW_PORT_VLAN_REG_OFFSET	0x014
+ 
+ struct am65_cpsw_slave_data {
+@@ -165,6 +173,7 @@ struct am65_cpsw_common {
+ 	int			usage_count; /* number of opened ports */
+ 	struct cpsw_ale		*ale;
+ 	int			tx_ch_num;
++	u32			tx_desc_num; /* per TX channel */
+ 	u32			tx_ch_rate_msk;
+ 	u32			rx_flow_id_base;
+ 
+@@ -173,6 +182,7 @@ struct am65_cpsw_common {
+ 	atomic_t		tdown_cnt;
+ 
+ 	int			rx_ch_num_flows;
++	u32			rx_desc_num; /* per RX flow */
+ 	struct am65_cpsw_rx_chn	rx_chns;
+ 
+ 	u32			nuss_ver;
+@@ -227,6 +237,8 @@ extern const struct ethtool_ops am65_cpsw_ethtool_ops_slave;
+ void am65_cpsw_nuss_set_p0_ptype(struct am65_cpsw_common *common);
+ int am65_cpsw_nuss_update_tx_rx_chns(struct am65_cpsw_common *common,
+ 				     int num_tx, int num_rx);
++int am65_cpsw_nuss_update_ring_size(struct am65_cpsw_common *common,
++				    u32 tx_desc_num, u32 rx_desc_num);
+ 
+ bool am65_cpsw_port_dev_check(const struct net_device *dev);
+ 
+-- 
 2.56.1
 
