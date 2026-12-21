@@ -1,78 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841544;
-	b=O1UFOyMx7wT2KcWCIw2Sop8y3ppyQb4Pgth/ZabmCh0HKQfi/OJgrYGhXbsr8MoXNBRk
-	 QUdADy6pHwzv/6lwd6StbwLteeJszjvSnnsrh65NvcFelStt9nV2Xvw0Vz9CeXi9m7oJP
-	 vQxyrOZ6MsbUwMnMoJHtuwiU9jFE4+8gA49qs00wgiw8VJSnSJzLw4DJkNzY99GJtNnKG
-	 dzEyuYTgQlHOCxM/oghMSyuTQpP++6leE7hzu39TnBBXPuS9kZ7QF6gM1+poNOzwuhGUs
-	 OAVfkhjIabS6L1wVrxw0cLnGVVC21FXYou7RHfZZRTUgkD+gT3UpdmQq/BBOOmKsNQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841544;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:In-Reply-To:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:X-Mailer:Thread-Index:
-	 Content-Language:X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:
-	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=TJjdPMNlDBls7MG7PeJ18wjY3p/AtqTzboNacaK+JJs=;
-	b=e7DMWSTc7fvemSvcRBFrU6T1b6IbUQa2aaYJkeeEbzAgl3GyKf0ywxs7lUbQ5gc2U8Tl
-	 YNy5cTuOu4K4g19A2HbAjf1BEq/EzPYVFUU25CiAcJJxZiJUgCI/nVsrlGAhdrx/bqSsz
-	 6370EedhvITvOMgl4o+uca2SfScWXMNSmqe9yo2oB+CZU1lQvtHjtZTUmM3esmU2H4fga
-	 zQRLKiGywR03QagOE1/fpnhNsZkr8tXa1BvgYfUTYT4lp1JmJkfAPhm7UXBlsWFZAxmpz
-	 6SuCYJcSy5jsoqaaQCkPzenUDotI7ImoiL6V4gtJmHGcN/Pd/IYHpbz5XDhWZD/hj7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oCIvZEUZ;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.159.55
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797841625;
+	b=yHNJO0v8Gn6SAzeqQMNs70uOLYClFczM1JahxqFS1iroGkBbVQY3WCBcYMBSJFlcdZu6
+	 0+rUMWuLDTxMZH1/DPxMZvSoX2UQRSTQAh0Tm6cO5dEjs/9OpjeLCp/cZM8hhT3YDJaRy
+	 QVph0o08v7Al4lg8X/1n8On9/x+9E/edU0f0Oai9FhFr2tzz7a77ED4d9kmLctvs/HRTZ
+	 9u+XHAg0z40BO9u6mMnBFnf9EG4UxFJ22rgJrGLhYDM5JBwGihLhaQN3vLHryvXnSdDeX
+	 PlrloyfZ4hPzKrcOTT2cabuIE+D+X+NWhI4MAceQ9/ufN1V20HcBWgKURSImN5STrHw==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841625;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:
+	 Message-ID:Date:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pV6ial4xjUOlsV/Sj+Srp9rU13WmNoq7djq0R5aIDuo=;
+	b=g3raPNGHv6xsoYnX39P0h8ygoUWDZqUy8cF/B9YIpOx7CuwT0rqC3BAbMZ7ih4cR5eug
+	 jZSPvNoaEeOPtWEznJxxaaewWx0h7HStoMKe9lPSqgMXnpdufAWoZGX1CAOD61h0JRzwv
+	 bdiyoO2YbX9TYOa9P4rOSMfNQbBfgEgW333bAr95YdMYa1KQ6RL9lPZQJ2xNavTExFFLq
+	 C0HNjLqpcVdZ5zK+wjwHwuxSAp/f8Tasvgm8CAXJ/PzOWS7jqfvtxYUU7p1GrzjJPXNzB
+	 TmKqBkYHZbSm4ZYsEqGNj4QENA9Cr/2K5eHYhVtj7wbx1pnwklQmKQgJZVacSkdnzKg==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=goAbhIAr;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=goAbhIAr;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.159.55
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013055.outbound.protection.outlook.com [40.107.159.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2918A606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2918A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93059606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93059606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oCIvZEUZ
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261221082535epoutp04e425c58a076016790cc91e87d15fb07d~zN1nx2PpQ2065120651epoutp04I
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:25:35 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261221082535epoutp04e425c58a076016790cc91e87d15fb07d~zN1nx2PpQ2065120651epoutp04I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797841535;
-	bh=TJjdPMNlDBls7MG7PeJ18wjY3p/AtqTzboNacaK+JJs=;
-	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
-	b=oCIvZEUZIrUmUVylOwND2UQu2Qs9FInBiXc3B774ozNQ8cFV+tzfDcIrhHJccould
-	 UcoqHgrweD5zbco8eb2TCTJg6zkkMDd4MtleaxXzXJpEd/fS0pettaC9pk3CEo4aPJ
-	 z7WVg+PW7jUEeVdaWDTW6zU9506MF4DA0zMYu5co=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261221082535epcas5p25c05a62db7ad4bbba098f1e2a52b2b8b~zN1nVHex61845318453epcas5p2H;
-	Mon, 21 Dec 2026 08:25:35 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.94]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jtBCf3LpSz3hhT7; Mon, 21 Dec
-	2026 08:25:34 +0000 (GMT)
-Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261221082533epcas5p208abaa975d9efaa5c66908bd6219a81f~zN1mC6cEf1191011910epcas5p2y;
-	Mon, 21 Dec 2026 08:25:33 +0000 (GMT)
-Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip2.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261221082531epsmtip2e3fb0b5379f914b9a765c3d83bfe9a14~zN1jsV2Mx1331113311epsmtip2X;
-	Mon, 21 Dec 2026 08:25:31 +0000 (GMT)
-From: "Alim Akhtar" <alim.akhtar@samsung.com>
-To: "'Raghav Sharma'" <raghav.s@samsung.com>, <krzk@kernel.org>,
-	<s.nawrocki@samsung.com>, <cw00.choi@samsung.com>,
-	<peter.griffin@linaro.org>, <sboyd@kernel.org>, <bmasney+clk@redhat.com>,
-	<jbrunet+clk@baylibre.com>, <robh@kernel.org>, <conor+dt@kernel.org>
-Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <is.gandhi@samsung.com>,
-	<ts.amit@samsung.com>, <pokala.reddy@samsung.com>
-In-Reply-To: <20261210065023.3056582-1-raghav.s@samsung.com>
-Subject: RE: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
-Date: Mon, 21 Dec 2026 13:55:29 +0530
-Message-ID: <000501dd9124$d8e688a0$8ab399e0$@samsung.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=goAbhIAr;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=goAbhIAr
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=igKsSW59Vj4mMoeecoyqxTHAdEi3u7GtquSHfJiDjEpuXfoV7wwgBvdCIJpID6lAq85gSyVGjlqZX0UPoWRrpHqcdyft652G1mfnyQuVAsfSh+Hjz2OOlJefSCLknENKhFOegCty1emDK+DxpTeru9z6dGFLWZQSONTvX72vrdUhX+zQmIOqiyBkjINXqJDquH+EdSil+CmRSHSGCPz6s2nicyo0w5CuNUMdQSGYPuoSgIcnklmwQRUrvgSaGykHiW7YBwWF6cLVV6q0CEpDxyIQ9jnrGBChl1ILdZ9xIBNGjl5+SiGo5x1nr6K3C5rTo29Nh/OAwLYOpuqwmAFWmA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pV6ial4xjUOlsV/Sj+Srp9rU13WmNoq7djq0R5aIDuo=;
+ b=pN/e2zLwzKl+32ybdp3f+ynCUUh7USduZaeAFoBNccr+2suuZ4XKEaVaVs2/Qj77VKOUoQARdwKCW92vLDIYxaPIN+FsPr5oIQmGWejVxzSF3jkdgQ1qVcgJKLNLoQIIVOo7CS/rVax/mHoFcVNTbYIl2u1MBU3viONmhaarQZVNbohQq3Lw+HCkRz3BHJakU+UXFz89w1+5Q9bbq81u74BlmATYj/IAb6NtiglevjJj36JYgJjLhk2NUkQasGOT7NEwUzSoBt4K8YEY+2PEhxmUZkkQZfbqCqicBrEL9Krxg4jiSB0L+0LhEdZqPz3HCeZoJNvsfRSG4s5gfEqtwA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=linux.microsoft.com smtp.mailfrom=arm.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
+ dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pV6ial4xjUOlsV/Sj+Srp9rU13WmNoq7djq0R5aIDuo=;
+ b=goAbhIAr1g8h5ViGV0+tqYCV9ft2G7Y+QXM7rv8dvaV1kqkg67Dblc1drQfSXuRJ6wQgG4+bziKxbu81wh3sC9W8a6LNqfztNrrzgi+lumkaf6RPQLfD1rFMWJ3Xy2c33L+CdFgHaAurrXH8ep1rDZFsk8oV+cE3cnZmnDbzjAg=
+Received: from AS9PR05CA0135.eurprd05.prod.outlook.com (2603:10a6:20b:497::9)
+ by PAXPR08MB7441.eurprd08.prod.outlook.com (2603:10a6:102:2b9::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 08:26:58 +0000
+Received: from AMS0EPF0000056C.eurprd02.prod.outlook.com
+ (2603:10a6:20b:497:cafe::58) by AS9PR05CA0135.outlook.office365.com
+ (2603:10a6:20b:497::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 08:26:58 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ AMS0EPF0000056C.mail.protection.outlook.com (10.167.242.122) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Mon, 21 Dec 2026 08:26:57 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Vx51p+LHTaLBy/oIF6Js7AdiYhlRdcV6Yjk0OJfQWX3DaY2mmIThnYns1ulciJ09L1pJ6puXOx4uCBfjaup85u7iAPtUJN72beNBTRKgm/CGTnUhgxjgV8TpkBH9/ZstSfCNJVN+kOM8P6Xti9+9HuOuaq11YQ6JVeD34sxQvRsxdpDkV4UdlZAiVGCqCwNfZtA2KCAxSzH2w+4lDkfKCFEuHx/rk2v6HI1J4VPkZ2CS179Ds+uVcGiVq0IZff3JlmsAqP2ZM4LT8iWVFZ9hzwHfCW2VN9x7gcgTYS8NJo97p0llYqydq4yMpXjW8UMPVKdGBdtVihxL3tC0WlaiyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pV6ial4xjUOlsV/Sj+Srp9rU13WmNoq7djq0R5aIDuo=;
+ b=ga+NJpsI5dTljv+9NQ4ZBkjQC2olNNE/nob9cCrfMn3dRcX2aPWvnHhtlWRPrE5Mu6J5zizThDC5tclQq03z8ngTzcGV1uSI9V8bxurXT/Qw0WcfzckYCxxw63JSwUHvuZnBYt8rL2kXaHzVGdfPmzx+M9BC8zwAwRMMrHkl11ciBVBnfhfCuCAnwmO5pC0G0TQS+Eaz9vQsESreGGbkWUj1bHmtpmsLws5xZgE9gtqJlLu1Hc2mm/G5LlTD8IhJfECIKYoU0DIdqaGo73/f6XSxa/HdzCPgmyE0ZZh6WKOLCYx8j86Oy0e/1FTJxN/uMZShMdRDfQKytuFroBWj5Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pV6ial4xjUOlsV/Sj+Srp9rU13WmNoq7djq0R5aIDuo=;
+ b=goAbhIAr1g8h5ViGV0+tqYCV9ft2G7Y+QXM7rv8dvaV1kqkg67Dblc1drQfSXuRJ6wQgG4+bziKxbu81wh3sC9W8a6LNqfztNrrzgi+lumkaf6RPQLfD1rFMWJ3Xy2c33L+CdFgHaAurrXH8ep1rDZFsk8oV+cE3cnZmnDbzjAg=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from PAWPR08MB8959.eurprd08.prod.outlook.com (2603:10a6:102:33f::15)
+ by AS1PR08MB7404.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 08:26:24 +0000
+Received: from PAWPR08MB8959.eurprd08.prod.outlook.com
+ ([fe80::71d3:7b21:3594:e33f]) by PAWPR08MB8959.eurprd08.prod.outlook.com
+ ([fe80::71d3:7b21:3594:e33f%7]) with mapi id 15.21.0709.015; Mon, 21 Dec 2026
+ 08:26:22 +0000
+Message-ID: <2eb6a02c-b2a7-417f-93fd-992975952929@arm.com>
+Date: Mon, 21 Dec 2026 08:26:21 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+To: Jacob Pan <jacob.pan@linux.microsoft.com>
+Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Jason Gunthorpe <jgg@nvidia.com>, jroedel@suse.de,
+ mrathor@linux.microsoft.com, Zhang Yu <zhangyu1@linux.microsoft.com>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+ <8b743f47-180f-4d0d-8402-46a3cba2d586@arm.com>
+ <20261217212702.00001695@linux.microsoft.com>
+ <11c8a7d3-a9a2-4eb4-8ef9-dbfe25353b84@arm.com>
+ <20261218101445.00007ec6@linux.microsoft.com>
+Content-Language: en-US
+From: John Garry <john.garry@arm.com>
+In-Reply-To: <20261218101445.00007ec6@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: LN2PEPF00020248.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:608:1::52b) To PAWPR08MB8959.eurprd08.prod.outlook.com
+ (2603:10a6:102:33f::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,74 +151,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQKE52TNYXyw8X5JwYsW7/R6fUbq5gL+b42gtgCFvMA=
-Content-Language: en-us
-X-CMS-MailID: 20261221082533epcas5p208abaa975d9efaa5c66908bd6219a81f
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-543,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
-References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
-	<20261210065023.3056582-1-raghav.s@samsung.com>
+X-MS-TrafficTypeDiagnostic:
+	PAWPR08MB8959:EE_|AS1PR08MB7404:EE_|AMS0EPF0000056C:EE_|PAXPR08MB7441:EE_
+client-request-id: 1ffc0cfa-922b-4f0d-8b47-aef04837c20a
+request-id: 89cacd58-63f4-494a-40de-08df5f3c1817
+X-MS-Office365-Filtering-Correlation-Id: 6a3f8c42-f32f-42e9-adc7-08df5f3c2dc8
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|11063799006|56012099006|4143699003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ B4GW0vp4112oE1wrZRxPlj6qS53kRa+bAdZ+rySLubOtxY51ZDJ+EPq+Xb6z78dDU6zFE4p6jY5Q8V20fXJaK8n7Zj5bbf2Tfs6dem4CFy38mgk2tEBrgGzMj5rLBJmpjVDgyGEKhW6ww0Aosnyze5DORtr/lmgVz6joMFLYuxA0h4ygMsK2yWgnlMp/v7qz75RyVdTJiPW5bRhseyKjAfEMOS9RurZTMIxEXefdHnsgb785xc8IJ6pjGsCH/Q8h8KU4+IniuY/tpPnRZ+xZsICsDCAG4TnzzxZRmYZ011eXeBQXe6rXKbiv2U4kp1V8kY6qH7FuQC4vnys7Mu+47R281jzL6tBvUn37tmt5UOqqraseoxxTlNBda/1X1x6Qp3rg2lmqVU8ZL62xFOI9wZLlkhGfU8jxTZbwNC9XjOvDDiF83eBZpxes841qp1jZkrWpA5JPcmGz7so6IuhrQLX2rov99B8hoop015brb1NM8KghIie6FCkR/v8877oTxS6MxwtxYJyrprJ3L3c1S2/XdbRuOMyEOSW/x22OyPG1RyMNIGWK2VLq9gbdtLFxFMKBHbhY9gItd4Dxv0eBjfTi6t9uUE+nzAlo4nnGnYo/2pZXCSEwD8I87EBF/1Ja6sl56Hzv91IYOi1lyxeAGHiLG4PFQiDEaz7jRKSH+Yw=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ U0LjklZ866eDl8U1rE9x4npt2K+ksrSZJr8NtZ/XIzM5/CygENjgHLlYloqoFINOltLSmfm3PdrbNS9AYQclFRh2M6V82EWCyEUa6KQMGC8EDUPJgCBOsPcD9NEILY+rGdhOk7aY3fw8FykQ22gMHZcpqLBU+QBEFWDUVg4qIfzFDqCRRFjQPoXt07+xT5ZXlDbKBxlyc8dWjTvfa+4dsndb1he23YGMnBhmJ5zTKb/0HUG0cut01uJWVz9by9F4wvDcw9Uyav9nQ37w57NIGF3frjfqw0q7rlqdn31EnA4s84HJEfQ7AxB5baJXexs+eDFWZXUO5xy1aYa2R5Urcg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR08MB7404
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ AMS0EPF0000056C.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	89cacd58-63f4-494a-40de-08df5f3c1817
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|14060799003|376014|82310400026|35042699022|22082099003|18002099003|10067099003|261028144727099003|261026121527099003|261022105027099003|261026140227099003|56012099006|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	DANlHM3m93o24F/ksas63dmpWyCijKVpBW3Cy+3qIWkIBRWKsqFPqlztB2pLf/vMQ6mz8y7ix4vl19IqHVq8O/+5eUA+C5FODlNCjfqOZxq9MNzV9689w4/Nkwty2GnR6eToRKvAIzFO74UuP4B9p0b7/UUpxd5Ow0VZe6DVP4Sc0bXN8rt2JGyducQbogaMPHE4+FWT4zc9ki8CdJcSrGCSFnmwLC0kVScjhSyS3M09I12E88QI48AMe7565UXYZwsN34jWzZN3bx0Ye5dmVJslDEqV+5tHqE23Zj1g1vYoKXcdSt3POILKyBinx4r4N3tfxfsbWs7VtjZ8jUmPA8RsBcjXrSlJQgamPza5YmZR+ggmjVd5rI8d7zh6jEoFav31HScslevXguQ9/lS+LDMzO7sJ708LRVjBNU95ryZJ0J1ApxrWC7Sm2DcUFBlx4MgQkxGNZ25K+Yom4uhQU6mmk2U9X5TScLq9fa3pSqzuGza7ZDDpQ/tbKljWjImijaxqvRolINXg1ZoEi1cI9cwowbAFHrKzgkNPFWvPjkP9zPs0RHhuY0fvENlk/WF/D5jf3sqCneBIx5wdrMWmgDW5U0GhuHaRmf7SCu92sOxtXgNjTwlKsy+mmU29Sab+BxNfhQ2Jy46jcIsdNoJwRaNIftxvRNGlTEMaOthYsjzJFLhUVWUcKlwQzvph1La4
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(14060799003)(376014)(82310400026)(35042699022)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	tEP/RkqhvaJaWLn7v3SjaZCmrwkvvvdJ6ac2L4fYnlqZgLnZoUeCTR32FTJboLihU3TaXztBUOp2FjoysPq6wNdISKk3esPK48gDfue5WuqVBJMMkWBXhuY7CwmtgmE9oNLcQWrHAkVeKRxP2H9r9bjIQiaG8bopCPy6vZhyq7KguLxdLHmkg4hSYniaNHYhgMXfdiOefBud5+WfS3QcxVC3FiFaUElwGa1aD3WVNTgNP9BVExeW6ilw5SKTz3dRtT/Lo7tltcW1YgosX6Yg1eLVCBmR+kQlbh8Hg2o6PWHkzRg8grJ8t2UzXVSA/Apd/7mWn61oVCVTBGFkB5EIBFObbhAhtbUFN4eXfHI10x0H/BxWMo41YBKhdZGFuVaEhBU+YgHB/0C1t7UxnADBZhmClEAM4AqOlZ6ABumLi+X9V7UMU/cwyDbahP8q1Nut
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 08:26:57.9777
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a3f8c42-f32f-42e9-adc7-08df5f3c2dc8
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS0EPF0000056C.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR08MB7441
 
-Hi Krzysztof , Peter=20
+On 12/18/26 18:14, Jacob Pan wrote:
+>> -       if (WARN_ON(!group) || !group->default_domain)
+>> +       if (WARN_ON(!group))
+>>                   return -EINVAL;
+>>
+>>           if (sysfs_streq(buf, "identity"))
+>> @@ -3276,6 +3276,10 @@ static ssize_t iommu_group_store_type(struct
+>> iommu_group *group,
+>>           msleep(200000);
+>>
+>>           mutex_lock(&group->mutex);
+>> +       if (!group->default_domain) {
+>> +               ret = -EINVAL;
+>> +               goto out_unlock;
+>> +       }
+> looks good to me, moving the default_domain check inside the mutex will
+> fix the race with deinit.
+> 
+> This is a separate bug fix patch, right?
 
+Yes, I'll post this fix separately if you don't mind.
 
-> -----Original Message-----
-> From: Raghav Sharma <raghav.s=40samsung.com>
-> Sent: Thursday, December 10, 2026 12:20 PM
-> To: krzk=40kernel.org; s.nawrocki=40samsung.com; cw00.choi=40samsung.com;
-> peter.griffin=40linaro.org; alim.akhtar=40samsung.com; sboyd=40kernel.org=
-;
-> bmasney+clk=40redhat.com; jbrunet+clk=40baylibre.com; robh=40kernel.org;
-> conor+dt=40kernel.org; raghav.s=40samsung.com
-> Cc: linux-samsung-soc=40vger.kernel.org; linux-clk=40vger.kernel.org;
-> devicetree=40vger.kernel.org; linux-arm-kernel=40lists.infradead.org; lin=
-ux-
-> kernel=40vger.kernel.org; is.gandhi=40samsung.com; ts.amit=40samsung.com;
-> pokala.reddy=40samsung.com
-> Subject: =5BPATCH v5 00/14=5D Add clock support for Exynos8855 SoC
->=20
-> This patch series adds clock support for below blocks found in Exynos8855
-> SoC TOP & PERIC PERIS HSI USB There are many other blocks, for which the
-> support will be added in a forthcoming patch series.
-> Signed-off-by: Raghav Sharma <raghav.s=40samsung.com>
-> ---
-> Changes in v5:
-> - Addressed Peter comments about name mangling
-> - Addressed Sashiko review comments
-> - collected Rb tag on patch-5
-> Changes in V4:
-> - Addressed Peter Griffin comments about adding QCH clocks etc
-> - splited CMU_PERIC to a seperate patch
-> - collected Reviewed-by tags
-> - no change in dt-binding, only .h in include/dt-binding is
->   updated with new clock defination, so kept all earlier Rb tags Chanegs =
-in v3:
->  - Addressed Sashiko review comments
->  - Collected Reviewed-by tags
->  - In patch=232, added samsung,sysreg property to the binding,
->    somehow this was not cought by dt_binding_check
->    Have kept reviewed-by of Krzysztof on this patch Changes in v2:
-> - Removed name duplicates login, as pointed by Krzysztof Kozlowski -
-> Corrected the sequence of binding, driver and DT entries
-> - Removed <linux/mod_devicetable.h>, as pointed by Uwe
-> - Added all the TOP clocks in single patch
-> - Organised the patches in the order: dt-bindings =E2=86=92=20clk-driver=
-=20=E2=86=92=20dtsi=0D=0A>=20-=20Added=20Automatic=20Clock=20Gating,=20as=
-=20suggested=20by=20Peter=20Griffin=20-Since=20we=20are=0D=0A>=20adding=20A=
-CG,=20we=20need=20to=20add=20SYSREG,=20hence,=20added=20that=0D=0A>=20-=20F=
-ollowed=20the=20name=20mangling=20strategy=20as=20mentioned=20in=20clk-gs10=
-1=0D=0A>=20=0D=0A>=20link=20to=20v4:=20https://lore.kernel.org/all/20261203=
-151046.1562399-1-=0D=0A>=20raghav.s=40samsung.com/=0D=0A>=20Link=20to=20v3:=
-=20https://lore.kernel.org/all/20261113110612.3265841-1-=0D=0A>=20raghav.s=
-=40samsung.com/=0D=0A>=20Link=20to=20v2:=20https://lore.kernel.org/all/2026=
-1009120137.2801911-1-=0D=0A>=20raghav.s=40samsung.com/=0D=0A>=20Link=20to=
-=20v1:=20https://lore.kernel.org/all/20260728121111.2077860-1-=0D=0A>=20rag=
-hav.s=40samsung.com/=0D=0A>=20=0D=0ACan=20you=20please=20take=20a=20look=20=
-at=20v5?=0D=0A=0D=0ADo=20let=20us=20know=20if=20you=20have=20further=20revi=
-ew=20comments=20on=20this=20series.=0D=0A=0D=0A
+Thanks,
+John
