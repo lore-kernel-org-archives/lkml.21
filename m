@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839295;
-	b=G2Bk5iec6NT3WPgS8wtHE+n5vWnE7RuOyXacOSAuV9eWn2O20Em7bSj38L0wP/KjuGF+
-	 BnOYiaTht3LfGVVU6EX7aAnaZpo97yxtN2SUBwSL9ZuO9TodYKKeO10xlCWKnmzSvW6Ro
-	 RbwjfqXVUjsaLjks08sHX60+49+mYEpTcHG0qLhf2OSFrsJFlgGPrYDvFaBN/3MBeGLq7
-	 Yha8ZE9Bbz0WvZ7ysJBdwohqYF8Tf1/FxpPmec44DPV3ykT4KC5N8mLiSN9+x1/t8c2Eb
-	 GWl8pwHCtYr7eMDqq8nKUcGsbGb4h1rzUdUX9cak+gzaBAReXxOxuOMKYcLv/XZdR3Q==
+	t=1797839317;
+	b=S7eQ84fTM+Jd8lbXBIfyiUBAwT8Jedms0YiS07zkd3J+9N+d6g4mLVTjkijesft8n/G/
+	 hFe42jQv5Pb7G0eGqikv7SYnp4FCTZ3+zAwQH4JnA+FZnLVnAYhh1/ciEVSMXVb2IPctY
+	 az57NmfZ0UiMz3afX43eKznRnTsheuNskJGYkLy73s92+qlilpWfd+T8xTEIYZ7WYRJ66
+	 f/tOSzutzNG8ScbyBTVNxXdbycI/lsSiYEm4jY53mj5k287QwsN6sW5eIyG7uPf44vo/j
+	 1FPCaEPd/oQv26kaGtHK1u/yN08+M9TBg7Pibyek/NXsqXkXvMUf7SxQi7Y9CyU1/7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839317;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LKieMSL3+5+6eVUXfhCFQ16yZqfnRwSx9zbhCHmSybw=;
-	b=zfC/7934yHkm1jAeZ1HhPX5qiNTifpwgxeBAwASLElOyHKrSwLWg+iu43n0FZ/bP2Y9J
-	 3H+X03aN4xGBHe9fkPkGIl+9VQ0HUawKgcy2p5gk/4Y8x3iM/R62FTG0x9ymoHe2iAcpw
-	 /0pkIG2QZIZRwk/O8MHouutvB08hv5nqz2UHtzQwuYOnQ7A+M/aARNDbhYXAD/6jl1QF6
-	 jcjHuN5fMKhexkP6oooDSiqIrJ2mkyZD37/9oAY9W1M3qCDl03qPnDHZudx8AN+kVTDyV
-	 5QdAe143ss2+sR5mm28eebwgvF+LSgedC4EPi84DHnvDTO0J4p8MOtnlnGH0k79lT+Q==
+	bh=GBar9g9JdFzsgkQZjsyVLcCao07JR0H6pKeQMjsghV4=;
+	b=a8HJkDLZkRnu4g2YAnv72DpBS3ui8p2lw5L/xXSA2Tpj6W6eXFwhX+AbMmwZGZkUbrQz
+	 +3+yhV238KFx3Ipl9a8/ECOXAgPLIurWS+OLgomg/K2F5+uLrvIdrOGspidQX2r/FT6J5
+	 oCOLpbtAHBL0ejvYMaJTG3/qnpqYTb5jmmH5jYoFRIVMARVvxzAHTmkl/7su4tIbAAl73
+	 X4CXLi1/LXBXKjxT0u1B/Ga6KDRABp4+j/6bZxMSV0gsmf3Qs9eJtom4WB4wm/Qb41xLQ
+	 QfBe9yeToxsr7xjB3o4tIN4c0HLd+m5s+sErrCYNb+FCXRof+2rkbs+AyEE3RgKBtVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4Dm7weZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvUGRyMG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64100606A31A;
-	Mon, 21 Dec 2026 07:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C315606A68F;
+	Mon, 21 Dec 2026 07:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4Dm7weZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvUGRyMG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839295;
-	b=BRu5PvYZjMzbrzuQt5CojbtLPGWMwsT0Fs1rLDLSh1ygy6nBc/0FzsPxSZeRpzXawu/0
-	 vCPjifWWBSe1z8O8jxfQzl2OqAbiral5SNBkj7CEjP0zOS9Ws0/5bDAXIAF3467M/IVoG
-	 j33zlONPmSBC3WDO0ZACmC9GV5euFtmxyh0liBsdwob7R5DSEt+LQqdJCF9yhkrBt0GL0
-	 ZkC4dBLaILVgw8+szWpoGhkF9mCsEl+0JVNTKuKloKUaJy6zMLBMpYLONx5Q4kodTMTR3
-	 gBTC1oabP5U+ssgr/JzBvl9Fe4719WVAjSNZua/8+qWDVFED0mFRgajiNx8GCQETVeg==
+	t=1797839317;
+	b=aakozfpSCWcGMiBPKddDIGm3IFofY6NHKsPFSX0H97JJeaG9ZmU/hOb2GHtqAAzSX8dL
+	 lv6Jdi4JID+q6PWVfMaNQJ8+foU3Q3E8VKwid2LXDCzbFzH0Ci+xEGUkE6exucu3UiIHb
+	 PHelH+4Dl82V7QF8kYv9rjcd0tVxy4ZKDPJCHY8ha3xBxIGk3RcyvSz+6SKKwoLi27/Rb
+	 eYVbgTbYZwb5sA4nkhm+igbM/vPzKW1XUMltJEve08GOpBl4q0E9B6e+ABF/+//DCDxmk
+	 ye7d38LXfkbvqkdVakUSEa/ovjf7c5Myo2pG9HSR2y5uOpTu25tNEFj+w4CfJGDxiZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839295;
+	c=relaxed/relaxed; t=1797839317;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LKieMSL3+5+6eVUXfhCFQ16yZqfnRwSx9zbhCHmSybw=;
-	b=M0/9v77o0R7kgbEkVmZnxGdk/gxvC8g/1tjR/cvgG/gxlA9/SEmF6F1E1D22KAClV7ab
-	 Ue6AR8dK7ppg8YVhmKsjdl+In5zs1CZwnnt1B+sWvXPe2qFyl6SPLZVjjKAHfG0onBPFk
-	 lC0oaUFjlY5VODSaC6YnruV7nnu+UwCPNQA0+0+a3/HjWH2GrmNb22yEH1rLQ379Dmfjc
-	 Mg9PHRHMy+xCYGsrQbSJzfk7pEpdw8VR/msAz01UyJrr2DPZKOkRcTIEcdwsbTjw73i/H
-	 Wf1htiCKYx9n0vLg5pWTmnfNVjbDz/toGBl6iJVvpdL4cbLFv9/CBkDlwvVn0eRKFCQ==
+	bh=GBar9g9JdFzsgkQZjsyVLcCao07JR0H6pKeQMjsghV4=;
+	b=t+wzRPF+1+djR7TmqyV9Ve+GVAiXXG143vHNQnj3PoKorDBUcVhAiZqb+ov9gE3rIQbN
+	 QsHuc3e2z4gyh2gWQc/C8Ac+8CpQnO1g5WmnNxaJ/LjZL2w5+oTsVHFAePuVl5KEucIxU
+	 tJKiRgV0bEUw1S+uXigvNTwVC3oFIJpv2kjK7TJh8bOf7r58gtPIt/ipRYNRptjSyOB1D
+	 i8CIsRyl6CovxB5PfBNNBZwwvTYH5uUr+6O3baa7kl2eFnhG5sf2m/09H79/c2mtRmUaQ
+	 2jNk9BDyYsuqOHL6VEr9qotOuvpot232ktt5oNZpNs6Ahd8+U5rkqoROEYp46V6m2Hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C38D41F000D9;
-	Mon, 21 Dec 2026 07:48:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 915F61F000E8;
+	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839295;
-	bh=LKieMSL3+5+6eVUXfhCFQ16yZqfnRwSx9zbhCHmSybw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=K4Dm7weZLlr915NCCWXre/48rD4FaXOAfWWmJD7+9aFjI/TH7UXejsvKPeJHXRHh2
-	 KHxDoTlkbYOHW00sMUnbQL26oP6ZgKud5NjYZpL4Rl9R9OfDO5RVGlATZ8M7gjQoBG
-	 g6g+ZcIbn+0nRKrGyXnZzKa1tis1TkW3DNUmQxAAKTqWt75zB7ciKS8r7s1KlQ6CCQ
-	 5d+RTZX2EwCj+0jZqtmxw9ln0wBw1AynwXo0zBpA5hCXMJG+5Q4UThqwhwJVfQ8fb/
-	 g4mc0ZJQmM3M6FthxDVYgXxadC1hYldKmzzToZEB4wzrF1hQXC/BtiHJ7zvGWbukUy
-	 JEC1jl9qik50Q==
+	s=k20260515; t=1797839317;
+	bh=GBar9g9JdFzsgkQZjsyVLcCao07JR0H6pKeQMjsghV4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JvUGRyMG7/68YlwauSHIkDvuGDztTQpVtRUJGDw0ltaMhrE4yHsPMU5WYZfDq8KBb
+	 xDCG6mb4KaZe8j9lo6YEHMV2khF3uAJnydMJF3CbtIYJB5X9tPw7FTDCTI6shl5EUE
+	 lRtrYfbZs5MVNPANxyrcLtDeUD9mgITWNScCXV5ZgdZJ6/EoUtQW2NmTmSRXfUz8zX
+	 RINxUz0+5fS6eG9uoAPQ2oVNcLac4X37VFF0p5kR9Ny6W1NgNhiYjDbAX0/wbaS4go
+	 x0t1u5Ef6NhmkNiaHQX/W+b884Mbhu+2I5ifMxlyojRRvUO2QiXAT4DAte2zQ3ha+3
+	 WhFUB6u0tuv+Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 58AAF56017;
-	Mon, 21 Dec 2026 07:48:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 208E656042;
+	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:47:51 +0000
-Subject: [PATCH] arm64: dts: qcom: sm8250: Add the CDSP's interconnect path
+Date: Mon, 21 Dec 2026 07:48:28 +0000
+Subject: [PATCH 4/5] dt-bindings: power: supply: max17042: Add a
+ temperature io-channel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,24 +84,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-sm8250-cdsp-icc-v1-1-bbaa1006f0dc@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOTQrCMBCFr1KydrANsQavIl0k06kZwbRkolRK7
- m6juPwe729TQolJ1KXZVKIXC89xh+7QKAwu3gh43FnpVved7ix4A/Kw+tQCjrIAI4KmXptxMmd
- nJ7UHl0QTr9/S6/Bjefo7Ya5N1eGdEPjkIoYqVTxGWjP8Z6opsOQ5veu1UsoHUbrxr6oAAAA=
-X-Change-ID: 20261218-b4-sm8250-cdsp-icc-2e624df47a8f
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
+Message-Id: <20261221-b4-max17042-v1-4-90ae61a26cc5@enser.io>
+References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+In-Reply-To: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, 
+ Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839294; l=1754;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839314; l=1646;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=k4jYs6lPvLRKWt6C/aqweegm+vI8QG7q+5xlxTmwUzk=;
- b=oTs3ernQ0GtdD8bb90AEjVtj9a9bHA3Tj87i4HvkNyjDaRBQYWMurTNbcLKLLSbFFt3s+9jpI
- N08zJzKriiNB2v0uG5G0gldYj+lYh6CU6oKLDBVKnI61IeKg5ZA/EGO
+ bh=CUQTEq3jEqbOe6EH4dUVIkn3FPyE3UYzpht0FjUb3qY=;
+ b=Lv1PwQvnRgsUxuZ1PBdy37yPMKs3dttG85AC94Bz0rBooXq7McFFzAGjsBhRHLviSaHVTDMj6
+ ZS+UXFks1SKAvElQjPYFfAogyQJgKxQXNCG/OeE06QvSdEwQ4Y6CeBV
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -110,21 +111,14 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-The CDSP node has no interconnects property, so once the compute NoC has
-synced its state, nothing votes the CDSP's path to DDR while it boots.
-On a Samsung Galaxy Tab S7+ running a v7.2-based kernel, the secure
-world then refused to authenticate the CDSP firmware:
+Some boards wire the battery thermistor to an ADC elsewhere, not to the
+gauge, and set the gauge's CONFIG.TEX bit so that it does not measure
+temperature itself. The Samsung Galaxy Tab S7+ is one: the thermistor is
+on AMUX_THM1 of the PM8150L PMIC, and the MAX77705 gauge's Temp register
+holds only what the vendor firmware wrote to it.
 
-  qcom_q6v5_pas 8300000.remoteproc: failed to authenticate image and release reset
-
-The same image loads once the path is voted. The vendor kernel holds
-such a vote ("pil-cdsp", the compute DSP's master to EBI) next to its
-proxy clock and regulator votes.
-
-qcom_q6v5_prepare() already votes the remoteproc's interconnect path
-from start until handover. Describe the path, from the compute NoC's
-NPU master (qnm_npu, which carries the CDSP's traffic on SM8250) to EBI,
-as sm8350.dtsi does for its CDSP.
+Allow such a board to name the ADC channel, so the driver can report the
+battery temperature from it.
 
 The code and this changelog were prepared with the help of an AI coding
 assistant. The submitter has reviewed both and takes responsibility for
@@ -132,31 +126,31 @@ them.
 
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
----
- arch/arm64/boot/dts/qcom/sm8250.dtsi | 3 +++
- 1 file changed, 3 insertions(+)
+ .../devicetree/bindings/power/supply/maxim,max17042.yaml         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-index 992284e64d38..3b73edb164b1 100644
---- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-@@ -3812,6 +3812,9 @@ cdsp: remoteproc@8300000 {
+diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+index 2d9bad1c658c..19e509f52bc9 100644
+--- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
++++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+@@ -43,6 +43,15 @@ properties:
+       Resistance of rsns resistor in micro Ohms (datasheet-recommended value is 10000).
+       Defining this property enables current-sense functionality.
  
- 			power-domains = <&rpmhpd RPMHPD_CX>;
- 
-+			interconnects = <&compute_noc MASTER_NPU QCOM_ICC_TAG_ALWAYS
-+					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
++  io-channels:
++    maxItems: 1
++    description:
++      ADC channel that measures the battery's thermistor, on boards that
++      wire the thermistor to an ADC instead of the gauge.
 +
- 			memory-region = <&cdsp_mem>;
- 
- 			qcom,qmp = <&aoss_qmp>;
++  io-channel-names:
++    const: temp
++
+   maxim,cold-temp:
+     $ref: /schemas/types.yaml#/definitions/int32
+     description:
 
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261218-b4-sm8250-cdsp-icc-2e624df47a8f
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+-- 
+2.56.1
 
 
