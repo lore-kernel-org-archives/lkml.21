@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797832523;
-	b=wV2B/r7GcmSFbYYIpiurm+D5Jwx0CDFu9Lv9/uKfHwy7rlwOeppIf+pEMZRFpkugPnDF
-	 fswNDD/yp8LEaWDnUuqwhnG8CI6357rrt/jRIhDoXjl8SKm7nXQ25g8tmiFxZrnTXhtRm
-	 0Vn66ItubAmohEEKrZszoRuKYD/BBtIhpTJ74DFoSACyUWeFHM6RzM8+hHWfi5DG+xt9W
-	 FNJGXPL6uCTyTbWQKvqTSAjs740w8THUCg22pbMjYBN2BPI7HGvgwMRksD8u/NubePx8t
-	 zGARPm9Y59GXnfwuQg+CgxiXlb9swHbzjr63hlBXOIayC5mhagnuB6jxa40d6VvXWWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+I6ww3xE5xtnKRUiyzgfLC7fUJkhyWxY/AgExC1uyFQ=;
-	b=TdG5d/EuGbvfCPvoWk5NJHYWph/XdRrJgJybdser7Y0glXsp55cqxspc37WiGW+IIdiJ
-	 eJ1h0FDrUD/zlO0fStvqA6qrNl1GsioxPIgsSTgdmUM0oVHQsaQNbcmS3avEyk0QhcbRs
-	 nwSg9Z7Bw5etwZsM53eWHOsPiSw/0HKnpz/xE/2yWgH6/dirDGrz8+8sLyuSrGo43MSbu
-	 eOzH1h4rkXQ8XxhvangbwJ0N7YWKSTpODPcChhvpQl0YIIBZG6swheeAFSOSPiyrceUdh
-	 4D1zu0siJ3OWPvC1pS8z8Q2YTvXODhN/weVJYfdq6aKFjCa75csrY2snTMHgQOugaRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4s2XU3Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797832681;
+	b=Y5XsxKJLfyZqQOnVCGz66L9qiiTv9TG827hRJhQS9pMYX935S2+jt3de7PdYJEnPQBeh
+	 SVq6TFtb/27aypHDvbRDgWoiCQcBNHYCAa7Sqe7OBagysvmzibzamPh50g6fwPHuHhvJR
+	 VBf+hYIzeVZHH1kiVVeXQjPPcUgZSooYauXdhbPPUkILWmURnmg+EoBTpMygiPQehQ0Zt
+	 eqnXrGFhxYs8anVADyAH5TzsbmPWuiUyfJ2UsbN9Rj35VUZORO/kU2poIK8+AUuZYetOo
+	 /RuXxipKjFPVdgjtYZmmrgXIvjcigcKw6RqHEm83woeMm9fWkr+acuWi/xEdPIDHd7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832681;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=mPbhzeRWeio6jcZMh0EF/7EfjXp6dBaetIZBySqcQEQ=;
+	b=x84fo+QhxPvB2bYrSvERG5aT67rGTTKnKVEA7QaHM3k6KaWka1W3XDioOUwA4hCEXkXC
+	 nw2wMLZlaD3NTyAFWuZajq3rKBYLdv/CZldAsCAyuXGwDgBrqpgzUplu9Hhnoya0lVQOs
+	 YwcP4hrI05yJ9OtOCeCaZtLtpzG8gOeZFbO7P+TcnwzaILcNzZ5btNuj7CG7ixEJDTPAO
+	 T95Qi5gh5+S0IQNOHWSaWFYJKkWpb5+6WjPOtlDK82bN+w4Zjr1dT9LqBiixBc51A8fto
+	 7+iw/w8WjqC0IjBTKTBoLI3tdTc0jVjC8d0x0vBgeCK1RslEV6FH8/N5InC70pkFmfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUMJ2h4G;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B687606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B687606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4805606A31A;
+	Mon, 21 Dec 2026 05:58:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4805606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4s2XU3Y
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39d5028deso2531503e87.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 21:55:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797832521; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cBVV60VWGPK5xXK0COl/k/hAoRUcYpd/xU0NJdfLc5A04HR9m02hCItXurH98KvhUe
-         vZXG4i6aY0eTS2N4RWW+o7f4EwoK94XzoIi3whpOhi9OudDMa5wlDvZu3h3yR3fbaIoy
-         0FO/UF7WwsF55vqxeVu/9kd5sRKFo4ENCBImKGso8aDhlI9mH8MR7IjNOWdyE/LcShqC
-         2kf8OR4z4/u4SJDRfbsAMVRULd8b58lgQHHfhKj1Xy8/yM0hNRVvfJ1R9UjUflJrAUGJ
-         jru3dyqXvlySLclVhO0YU5qEsfdMpDJefnQZLvTPSaejGbgL2lHTo4wigsIh9yUdDOK2
-         BYhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+I6ww3xE5xtnKRUiyzgfLC7fUJkhyWxY/AgExC1uyFQ=;
-        fh=+XI0D7r3QUHn3PjbnDQc4A0BLfupbNks8KM5JdA56HM=;
-        b=CLex/ReSRuJL1kLd2KBeo4/XjJP7UMkJ1VjOBuPNcI5BdtL5lbvFewTkwzM+J4RDMl
-         f4MI5zhJUkENSb/BO68iM2GSegSVestetCv9P8FkEgyZfDgxJCIngahTGzC1tp6qYH1M
-         EUm8KW9Ljtrvhe1mne6f2yGUTJcqNKJH8/OaQZGCdIgs/wbxsUKT1TfKgT8fxzuIKNYA
-         TmLLjjoSKVrOcTYIvSgADR1yvpl4ECzl3xhDsUz73B8e6Yc5I/n8kpSMwaqxy8wkjr6A
-         uLR2vImqr6bhJeMU73fzeE0rSACe75B30arUSHkYlmTqwu00qkkfMBtYJT3nH4v//fJ5
-         K+tQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832521; x=1798437321; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+I6ww3xE5xtnKRUiyzgfLC7fUJkhyWxY/AgExC1uyFQ=;
-        b=n4s2XU3Y09HIOxqQfqw7s7LgzUCPEy2UheihqYCzTb0O+6OAxXgRsZK9A6rZFmqbyg
-         JC4RfoQ+m9kfCB4ByWmtXre44hgzgYJo40WjbDOVrZKo73YmLFsfdH6kfOMaVeB47UWv
-         tanJnTZz6HVGRH8Wr3T67NekYUenRLtAeM1JWCHiGPwce/QkJl/naJ2IMH2zYKKvFcGf
-         rWlaUQS2PbwbD2/vMtCtl94oK4fFISS4vgeKv8FXipRiKF9qFckVUnKU11DmEhMnROc0
-         sdN3UrZkDrilF3rDN8JgwsjdMiYp5JCeCopgOLfRa+ovhwJoYffEeLMQZ57FSd47ADTK
-         y0GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832521; x=1798437321;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+I6ww3xE5xtnKRUiyzgfLC7fUJkhyWxY/AgExC1uyFQ=;
-        b=FrzIvXVFk11G2L8Zs8jmLL1k49ogJ0DPfzbg5x/Tr3dUeXlP+vefxTPSt1yZEsvYmG
-         3X/Teq3ukBYbKt5SZ7GWCX855iYN3cQVKL+F0ulveWO2D+2IswbGBy0HHq8C0P4Yxjwm
-         hrm4tlma4rfbiYXldXPGynZEDjbA9LyBu2uca9Yjamculsh1q8MUPk8k9sQ5PDXpergh
-         yuiqdWZrYYujS7D3MTE7bqc6wxZA2dmVWTnOZxQ+1D95Z3PvMZgH4UR6LqtoLFkTGNEu
-         o1mu9n+5EWM+W3jJUVgqcSNhmIBlQRnT/iAp5739vRg3/htQ3GB8HkwNcubWX1aJGyz0
-         XRSw==
-X-Forwarded-Encrypted: i=1; AL+hErGLLZt1Ftr4TH62AIHBGQy23vyPLarmjs/us+huCPfoXIuvl1qlogXdYXy1GFYERVyNCnlbsRkTVvzuHmY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzWMkvvWCBLXRDcxep6hTaWnS+pZzi5Plk2vsr9MxMNkTQuKbB
-	RaYGjEVPr4HVFA/XqjIy2bo4lKVv4HhYd+PAXzmWBz1htDc7GzmQvWxGjc1JNX6qiA9pGvAA7iT
-	FkThBiTI2OXBCSVsuhbIRrKbPEG73IgA=
-X-Gm-Gg: AZFdTZfiyrMFrs6nkG/7jL819k/8+SYtenmDeMoM2HunjhA2wWkqXcoOKZmSELEqo4k
-	fwSrnWQhczuQpCxlgkrFeKgJlr1tOS4iGE9WyuTmprbpeLEV1FIGLj4kU9A5XbW3IkrBJfIZzWU
-	RoYUTn00UTR5uMIFpVRXqiqb8aL+z5wmb4zC4XEktiJgevIIW/Gjys6dyt7kzqZwIdgNs7cNl0N
-	TsgxPeFzVUhmYrt/xcDrEP39PH7h/4ZLeOBwlJnXw6mqFRsHm6bNFN0NFRy3uSxeiIC39J3UoOl
-	hrh+pvb7VSqTaawJyMIl9qe2yypytVd7Rx+bymJLuqeChZ1IcMZ0b2vJ6qyvF/ppWd0A/Uk+zwX
-	+FzrF3dX1nEpodvDXaHHXhr0c1YCMCCP4dElfi1ATE07cCy3rmKkSUE+kiiW6VFwiOJy3fD3eHY
-	0xdZbKo/nFTG6LczLCmWraYvp+Hu8KRB60OUx1mxoNPPjvDBrKrXg=
-X-Received: by 2002:a05:6512:3e06:b0:5c0:a67:e7d1 with SMTP id
- 2adb3069b0e04-5c580a2a242mr1220753e87.12.1797832520396; Sun, 20 Dec 2026
- 21:55:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUMJ2h4G
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=mPbhzeRWeio6jcZMh0EF/7EfjXp6dBaetIZBySqcQEQ=; b=aUMJ2h4GEdtQTtL4f+gGRwzJRK
+	G0keyqFeV0q/uvcf32SJrBpi5hdM+SGNa56XLRUUM4F1ktZh3XUbUXt3xFjPtJgCwJcBtni1jFkFD
+	dMmuiuciMCNnCAWjCXKgksimcUkZbCACZl4sukAtAYTal/JB1kUxNw9iGMIwh3JeE1FrVp0ArG2Wh
+	6RKfDDdE5A/DDXlJGjs9kYOmYVp7PLBHOEcJHniuNRhrfBtKeZ0omiRQHfaSO5LnoEsbnj/C298BC
+	n9uNHjJtmWZcw04udkSr9Gk/cg+hVanQiv9UqKsB1Mv2IyaIdNmLkZUuL+6FDAd6xQ5Xu8UTRP+cj
+	5n7TQatQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfWPH-00000007Ef5-1Otc;
+	Mon, 21 Dec 2026 05:57:59 +0000
+Date: Sun, 20 Dec 2026 21:57:59 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>,
+	target-devel@vger.kernel.org, linux-scsi@vger.kernel.org,
+	Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
+	linux-raid@vger.kernel.org
+Subject: Re: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't
+ support it
+Message-ID: <ayi_52iIFeCK4CkT@infradead.org>
+References: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,48 +72,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221012820.74133-1-evanfengff@gmail.com>
-In-Reply-To: <20261221012820.74133-1-evanfengff@gmail.com>
-From: Hyunchul Lee <hyc.lee@gmail.com>
-Date: Mon, 21 Dec 2026 14:54:42 +0900
-X-Gm-Features: Aa3M54q7_MhBcvm_PRPqY3vJsSSoDddLRQQhJULp31kieWsifFF_lMLs9ZO_pnk
-Message-ID: <CANFS6bbCFJjwh0mRHTOM5ePHyXTPa8pG8y2i+06OfnozSDeyMw@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: check the new name of a hard link against windows_names
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-2026=EB=85=84 12=EC=9B=94 21=EC=9D=BC (=EC=9B=94) =EC=98=A4=EC=A0=84 10:28,=
- Yifan Feng <evanfengff@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> With the mount option windows_names, creating or renaming a file with a
-> name that Windows cannot use fails with -EINVAL.  ntfs_link() does not
-> call ntfs_check_bad_windows_name(), so a hard link can still get such a
-> name.  ntfs_unlink() does call it, so the name cannot be removed again
-> on that mount:
->
->   # mount -t ntfs -o windows_names /dev/vda /mnt
->   # touch /mnt/PRN
->   touch: cannot touch '/mnt/PRN': Invalid argument
->   # touch /mnt/good
->   # ln /mnt/good /mnt/PRN
->   # ls /mnt
->   PRN
->   good
->   # rm /mnt/PRN
->   rm: cannot remove '/mnt/PRN': Invalid argument
->
-> Check the new name in ntfs_link() as well.
->
-> Fixes: af0db57d4293 ("ntfs: update inode operations")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+On Fri, Dec 18, 2026 at 03:44:57PM -0500, Josef Bacik wrote:
+> Hello,
+> 
+> If a dm device says that it supports FUA although one of its disks doesn't, the
+> block layer flushes the cache of that disk after every FUA write.  The file
+> system doesn't know about these flushes.  If one fails, the disk may have
+> dropped everything in its cache, but only that one write gets the error, and the
+> next flush from the file system succeeds.
 
-Looks good to me.
+That's exactly the same situation as a non-stacked device not supporting
+fua, right?
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+> I'm changing XFS so that it looks at the result of every flush before it writes
+> to its log [1].  That only works if it sends all of the flushes itself, so it
+> goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
+> downside is that an O_DSYNC direct write on such a device now flushes all of its
+> disks, and not only the ones that it wrote to.
 
---
-Thanks,
-Hyunchul
+I'm not sure that is a good idea.  If a FUA write fails your devices is
+almost certainly toast no matter if it is emulated or not.
+
+For the log buffers, which are the most common use for FUA writes in XFS
+we'll already shut down.  For direct I/O pure data overwrites we
+currently don't, but we probably should.  And if someone wants to argue
+against that, I think a BLK_FEAT_FUA_EMULATED might be a better way to
+expose this, and we'd have to set it at least for all stacked devices in
+addition to those not exposing a FUA feature because stacking devices
+might have to clear the fua bit when a new device is added, which would
+be racy for the file system.
+
