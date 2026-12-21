@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832281;
-	b=o2O5a6DDkXyGUZGgrK2d0oUOvnBnRjOCIpWYdijyJ0PXLg/NjQYqCW8Hq+T9tvQhS2v4
-	 d/dPjHHSUmfSf9o6oq+/ZHI41krFlxfWzrq3SAtOhVhFP0r3uiB5zeUxglrCqk+UNgX5c
-	 svHUW6AVtNEZCDxnsWNJdyJ6QyNHhB/9GggN0iKyqtdq7SAEU6tSV0x6AqE57gTY0lOU+
-	 DheTSm2T5QExbq98iimjeg1YNnfkv9ZvxrIFEdmKDj53EmAyEQ/Ybn5cd5Ekx1d2j4PcA
-	 Z1CYwWDDtuTe+Xf8RV+EsUPJhmRY26BWNQGr9spRsgUJfRVzb9ZzcSDyavcZwpUoHWg==
+	t=1797832313;
+	b=GNA8XNbJeZXB4ImHI6z2LRBGxZCl7ewTslsRIf8/rXU6mOPJmqnUH99xJTbqpHLxwi8u
+	 tx4CUdvVoz5kuYa5xWBJv/xDzGx3Qj3HHNt0pZ1poMgiwLOsMbcv+PAbXTn8e4qltLzSQ
+	 ulHkY5QsfNlJ+0VGx0qAkP5cN8t1a/faObWzslJEzfGz6fbb2zUdrNDbdl4/l4wuWpk10
+	 1Pbc/J+sNTrwcB/MZp+04+t6j0LKx5PE78+f6wOUIdX5ah9PHA/3fjR2i/S2px3mUHDSW
+	 nRIkZoJdm0/z2LkV/g6huAwzKv9Kq7DAX3o0VSZKUah1tm66petUSTx3UeUshHN1HCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
-	b=Ybubf8el+13yoSBgu+m8ssgaDOUh+cXLqZmzAHXqkkyLVbK4ZEdFAAcswmRgQtK20xyw
-	 lduKV6Kd8nM02I6bHAsVTbDj1QyaXaj128rykxTpEEk9gxy4RPXXvEEg25t4Jcmm9B0N2
-	 0eAzZvVnGH/pFFNi91IZU6h7LVVQ6DPwuyTWyeexgPLKgNFDkvomPnLaPLJznTzQKRnQ6
-	 sbVWq5HhRls6TkjgugJf+3YWjwA9qohjIXmV6/bH4xFRcpv74AY+NAbgg0Y1uJ3zKgJz9
-	 vGGJeUZKlasiNkUP+/8Q1XHPGh8nRPwFrhkOOcveoOw1HGHaZ9YF67pL/HIlO1pq2TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832313;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-SRS-Rewrite;
+	bh=Nj+wdV+rrdekolPfaR6MuAAUtOww0iutngKnDz8Wlp4=;
+	b=yZtotorxCkL/kM1+stErcOUY6NWLzkZu9oUBZZwaGVDljXqShJLISJ1C6Laa2CohmFVj
+	 aJfGtqDsIs5JOoi/YEQX2MVXYjzcz1OzV5WIMdeXiwFkSLpe3HdxOPFrBpN2ivae+H9iz
+	 3N/i48UYMzMmt9iKxynqg3IIfFDSLx15XJmxDaUHoaPHjivgiSgA10waW1EyQtlQrhkmj
+	 j2VT//7fgadKmYyX9CNyQfOCRm9FeRqrUSlnmYHKP7qJ7oRNJTVlRmOvK7xCTPl+JEKrx
+	 xQVrm/hDpFXmEDnc7j2CoEi4tiYfUqBec6rQwAYhRWfWm1EQul4UE6PjO2RpnxloZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bg0BRXYE;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z69T0iGm;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D8C606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D8C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46B0606A31A;
+	Mon, 21 Dec 2026 05:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bg0BRXYE
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso2095001b3a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 21:51:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832280; x=1798437080; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
-        b=Bg0BRXYE34xzp1LMWyBhAG0U/GXIPFhxsUASpP7ia/+LNBNKAa25BJCRfXEX7DXwVx
-         I7/0nthjJ0CFVb67LlEWFIaZqt7K8UwgKUJNVtIqck3oE+tr0miKxv3b1nP5TAV4kxWJ
-         KVXUTSda0Pn8x2XUOQdjveSja02eIwMfgtplGQsnSPXuY7ihY3AXn7WgYYI9MSUVDDJE
-         DZg4q0s8xjg/GSpcCYqfVIT9Ejl5JKx1r3kchNnPgPZ2iVr+4z6IOTWaKG5Efp4R8ljD
-         +LSI/8vEHKTPdS2l4P+OTl6rV5AgqrA8g1nml6pkwbmiz51eSa90p/iJJ+VZ+ynTMByg
-         iW7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832280; x=1798437080;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
-        b=pYwMJLZoZA59kOBgVhe0IpREKue3/yS/n+m7Ca6Z7W23B2sdbdMuJr2GH3Rgx7nyCR
-         pRhEmWFn/oDizbj3UDuX0yZoiC2BjFclxH2TCOmPVNeVlbw4asYUgGJ5/QFXncMJNxuF
-         Jr0+CqcoL2Fr2b5LmsN/txbVCjFSMpOlUzuq5UsrcA7MGdSLfVXAhbUKipoR7bRiGNmB
-         WYYFkwRCM+BDm1EKLX3qeLmj9VoUkHNPMkbH1D9sVQ4PS64EWfGB8Jm4ZNIa70lb3EuV
-         fq6SUhfuhucflClYza2cXeUIvQ5fBiBwKgdtW8voPrYCVWpwvGp/e0hmzdlO0TWsib9M
-         YVOg==
-X-Forwarded-Encrypted: i=1; AL+hErG5cWC16FFNUjXDXQLXk/iFgR0P5EyD0604xrFehPFEGRbSvh/16OElnZwwrOvmN+dVa/IJg47uEPumE2g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/HsjcjER2JiYPTONUdUC9LOeTaRh1VVp2THvxlvVrKdV9+T8O
-	gLBW9Zaj1WAGIgRYa9vllIHlCMKP6SlttkPnXgYzRouXCjvTmGxPIxU5
-X-Gm-Gg: AZFdTZfvr9q3+ie+MTzsUsgDaptoN77ryCw2okFfqfJc9HBRRBjp0Tgov7SkkZRwyZ/
-	g1AbiKQQMI96KSPUeeyzyZ/CK2arhllPhZzRtff7ww3Jx7ingsOZ+qJ9Df1fMJZv8AuvHy8VamN
-	rnhqp6CUihgBL60ffantxFtopDoZtlzfNgKjvbNz1mz25FhuKHdqf5BG1w1zTP8diuRJihn5ngW
-	HxQ66jif5kYWFeRrOim+svFCTyXL8hzivMyKsecFxPjGbBxvnRl62blAWCEMWgpCx3UqAwdcw3u
-	OO2GJX+QgHfPrcLFBOu/OjcueHCS/UH+92yMV0KwiLcF517+Unk7FTWEk88RKSaP8QYmNyBcr0/
-	PFz51tdQa3YCcappN4S9eIgUnSIFHCUdONXkwROiCc+uomEdPsjPuzCuLKN3cmQjHl/SpiCy68B
-	JGXDpedqqksyG/RFea69i3i2aNDs3Coy0R1PFsxQhrID9CJp/Z2zFLguEGqC9RRcXB6hh11942H
-	XWDNYrTwzw/OS54lGCne3y/Vp7d0dok463JdXiMAcdgGTu13wEV+9nAN+Yqo7vOxdSkvyBE+VWV
-	7ASZe90TmMBXzzqdNvEXpiDDtxoyZj4k2K1svFc6+cJz1L/ambaVuA7942M=
-X-Received: by 2002:a17:90a:d2c7:b0:3b9:497c:9dc7 with SMTP id 98e67ed59e1d1-3b9b5ef8c1cmr4046418a91.0.1797832279500;
-        Sun, 20 Dec 2026 21:51:19 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm3997877a91.1.2026.12.20.21.51.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:51:19 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: David Heidelberg <david@ixit.cz>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Ilan Elias <ilane@ti.com>,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH net] nfc: nci: avoid flushing rx_wq under device_lock() in nci_dev_down()
-Date: Mon, 21 Dec 2026 13:51:09 +0800
-Message-Id: <20261221055109.1866352-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z69T0iGm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Transfer-Encoding
+	:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=Nj+wdV+rrdekolPfaR6MuAAUtOww0iutngKnDz8Wlp4=; b=Z69T0iGmyco98nfxeqen+BdI7M
+	VbpDBoCNFj6t55/CiEAVkS+UONmTgYt4xTh+vzbZNYytnPulK2/acXMl2Oyh6p38YYzRYHSoGSJmC
+	hArbJCGOz4Q7UL6rvdTMLojazb73MWw/vRouEic7ylZI/hpVrxZedL0MPcHsTxJbek7Mvjx/tLBVN
+	VdznNlCpbbDcS78PIthh+FQNgBizpl57H0ZUaWD+lod8/k1/fd5s1IUMDkPDUGflqVdlSdzcypXhD
+	FbBAlItT6beTd0IjIKgG3oiKVF6grvzUW2GGeBuVXbrn1HQng1ZBqOPnTsSKv0QeSgsv9e5gHV5ms
+	+aOXg9HQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfWJM-00000007EEA-1c4K;
+	Mon, 21 Dec 2026 05:51:52 +0000
+Date: Sun, 20 Dec 2026 21:51:52 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <dgc@kernel.org>, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] xfs: flush device caches in syncfs to avoid data
+ loss
+Message-ID: <ayi-eESOrbMR0Hjz@infradead.org>
+References: <20261216-b4-xfs-syncfs-flush-v3-0-dbb6cec5c271@bacik.io>
+ <20261216-b4-xfs-syncfs-flush-v3-2-dbb6cec5c271@bacik.io>
+ <20261218080419.GB12238@lst.de>
+ <1797603829.7f0571a8d39a528b@bacik.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,102 +68,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <1797603829.7f0571a8d39a528b@bacik.io>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Commit 4527025d440c ("nfc: nci: fix circular locking dependency in
-nci_close_device") moved flush_workqueue(ndev->rx_wq) outside
-ndev->req_lock in nci_close_device(), but nfc_dev_down() ->
-nci_dev_down() still calls nci_close_device() while holding
-device_lock(&dev->dev). Meanwhile, nci_rx_work() processes notification
-frames via nci_ntf_packet() -> nfc_targets_found() / nfc_tm_activated(),
-which acquire device_lock(&dev->dev), deadlocking with
-flush_workqueue(ndev->rx_wq). Because device->mutex uses
-lockdep_set_novalidate_class(), lockdep does not report it and both
-tasks hang in state D:
+On Fri, Dec 18, 2026 at 09:31:59AM -0500, Josef Bacik wrote:
+> On Fri, Dec 18, 2026 at 09:04:19AM +0100, Christoph Hellwig wrote:
+> > I'd much rather take the previous version of this to fix the missing cache
+> > flush, and then do this policy change (which looks somewhat reasonable) as a
+> > separate patch that includes fsync as well and stands out.
+> 
+> Yeah that's fair.  Carlos, can you take v2 then?  It has Christoph's reviews
+> and still applies to for-next:
+> 
+> https://lore.kernel.org/all/20261214-b4-xfs-syncfs-flush-v2-0-d7d5dbbddaae@bacik.io/
+> 
+> We haven't hit the case that I added the shutdown for, so I'm leaving that out.
 
-  sysrq: Show Blocked State
-  task:kworker/u8:3    state:D
-  Workqueue: nfc0_nci_rx_wq nci_rx_work [nci]
-   __mutex_lock+0x77b/0x1090
-   nfc_targets_found+0x4d/0xe0 [nfc]
-   nci_ntf_packet+0x763/0x11b0 [nci]
-   nci_rx_work+0xf1/0x140 [nci]
+I'd still like to address that, but it's a bit of a deeper issues that
+probably has rather limited real life exposіure.
 
-  task:repro           state:D
-   __flush_workqueue+0x167/0x4d0
-   nci_close_device+0x19e/0x210 [nci]
-   nfc_dev_down+0x57/0x90 [nfc]
-   nfc_genl_dev_down+0x2b/0x50 [nfc]
-
-Move flush_workqueue(ndev->rx_wq) from nci_close_device() to
-nci_unregister_device() (outside device_lock() and before destroying
-cmd_wq). In nci_close_device(), purge ndev->rx_q after clearing NCI_INIT
-so frames received during the reset phase are dropped instead of being
-processed after nci_close_device() returns, and guard nfc_tm_activated()
-with dev->dev_up and dev->shutting_down so any already-dequeued
-notification completing after nfc_dev_down() releases device_lock() is
-ignored.
-
-Found by static analysis and reproduced on Linux 7.4-rc7 in QEMU with
-virtual_ncidev (not tested on physical NFC hardware).
-
-Fixes: 6a2968aaf50c ("NFC: basic NCI protocol implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- net/nfc/core.c     | 5 +++++
- net/nfc/nci/core.c | 7 ++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/net/nfc/core.c b/net/nfc/core.c
-index f521669..cbc1b80 100644
---- a/net/nfc/core.c
-+++ b/net/nfc/core.c
-@@ -670,6 +670,11 @@ int nfc_tm_activated(struct nfc_dev *dev, u32 protocol, u8 comm_mode,
- 
- 	device_lock(&dev->dev);
- 
-+	if (!dev->dev_up || dev->shutting_down) {
-+		rc = -ENODEV;
-+		goto out;
-+	}
-+
- 	dev->polling = false;
- 
- 	if (gb != NULL) {
-diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-index 73e3a96..08eed90 100644
---- a/net/nfc/nci/core.c
-+++ b/net/nfc/nci/core.c
-@@ -596,6 +596,7 @@ static int nci_close_device(struct nci_dev *ndev)
- 	ndev->ops->close(ndev);
- 
- 	clear_bit(NCI_INIT, &ndev->flags);
-+	skb_queue_purge(&ndev->rx_q);
- 
- 	/* Flush cmd and tx wq */
- 	flush_workqueue(ndev->cmd_wq);
-@@ -612,9 +613,6 @@ static int nci_close_device(struct nci_dev *ndev)
- 
- 	mutex_unlock(&ndev->req_lock);
- 
--	/* rx_work may take req_lock via nci_deactivate_target */
--	flush_workqueue(ndev->rx_wq);
--
- 	return 0;
- }
- 
-@@ -1329,6 +1327,9 @@ void nci_unregister_device(struct nci_dev *ndev)
- 
- 	nci_close_device(ndev);
- 
-+	/* Flush rx_wq outside device_lock() and before destroying cmd_wq */
-+	flush_workqueue(ndev->rx_wq);
-+
- 	destroy_workqueue(ndev->cmd_wq);
- 	destroy_workqueue(ndev->rx_wq);
- 	destroy_workqueue(ndev->tx_wq);
--- 
-2.34.1
-
+So if you could get back to that separately, I'd appreciate it!
 
