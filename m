@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797848651;
-	b=aDvz35yQYXdfiXccTP5Wx4dsjhIj/2ovmdsN2rn0v3LSZyXRKlynktAeu6u3WMy81VKr
-	 3bk07WGBCzdX4fzQbQJP8vYrv6PDa0EOa3RX7PsYiDT48VU/ny4jsy9ZrMn9Whdq94Frk
-	 PTo4mkx7WdJtUkUb+nY8hBqcpqr9R738k7aAlZr/ws4E/uKrlDIEJhWsTtrBoIZDrR7Mk
-	 X471r2fPsRXqSTyx5mGomB0ftLHIyehKSAGDRgsV3xZlrPG1dwXxk2XLgd9o5Ov9jEHUZ
-	 JTq7YEpCysQ5ypF59CtxdofqfN/z3Zsjppt5wrphubD66noSIplOoZ8bIN8Wz6QFUAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dTIXa9EXDb0jX9fAzEEBpBuABSwE7V8ogZrg5J4fuqo=;
-	b=wDjROlPfpBEwrBoajBRoo77E8cGCN7DdxGfYVnRD/SjD7uIF8SlllIkCZbdCRsHa8CFt
-	 6MIqG3icZlPsx/U/ugmhtlmD5gMsFaXB0FRjip83YpZWwcr03dosSeGFHkBlP9wmb3w0O
-	 4dOLmk2CJJyU7JFhRl1t8XVvzB3o8bzXvO2oHdnox8YHUn7ab8h2AZaLN/33ePM3V9UuM
-	 SMGX7EjX9ZHLYXt7W18LlVdC2jSczhy6zxq9SA1SkXnFJbCua6qEtwELVuuI3EM5Zj/Rn
-	 eZPo4aMEpGu4DWCXHX31ij49q8NrpJJFvQslK3ojRNgjnF/os9mBwx05X/L8RmkXcXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbwS5Hof;
-	arc=fail smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797848667;
+	b=JlYNXoIhDbPesSc5U0v0G4CFbqhgco2fBVed5b7fcqNffitGhLKu+1/6S+Nn6Z8XPSTj
+	 YepTM+o/DQRwludAXbgbrL8BT0ovFuSn9OtqQNqQvW5/9oC7k2KCy8IU9TVkz3PTDJ0rY
+	 7btQSU0/3whNONaTTlA8kgZsxJZgdzShE+YYGd9pw9xwjVzmj8axs6EISQTOZTC8FIgrJ
+	 Kc1BYtgRitbpIdNtB2uGlDnDAq+qj7QUh3cq0vAk3ULU4K+rzXM1aZxFaC4R2ewR+472G
+	 /EuXL43lTkGhyx/8XrjjLUNtbiiiqW2O5hZd3G0IG1VefQeB84EGkb0+Fo5o3L7dWUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848667;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=28V57HuXJoUnzA3ftvJZBHjWHk8/F2rCGXPgT+68AjU=;
+	b=g0qEaz5Hc3Dm7nBDv2DsUz1ZQfq5TljoenVEPMwRkKftfjovY7PL8OlRrR2skLNWyDtZ
+	 ZGrlb9C+oeKl4QRIQj2zI/WQv0SSZFhYhveP+XU91W293X6IzU1LQuXJfPo1HCG8KIN9u
+	 FnWoiwwoLIlWv16kI6m5w2zfT96B5135PkIXfki2t/josKdkRv/AHdFk1gfPvzCMxls3y
+	 c5kzc9ZVoGn+WhzL3remIONEyqWdq1caHzVUmz17faTPvkBmDEyvWfY/ew8pghXIsqJrN
+	 GWBjnChTI+586BOIbgHRCnqfls6f4PgXoUK70WUr/qlbQuYMiZpoxfWQzoHF7mRiGww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=semi.ac.cn;
+	spf=pass smtp.mailfrom=semi.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51369606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51369606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbwS5Hof
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-680a8ef2164so4095949d50.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:24:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797848650; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hpR5n1QvzTQxMStS8jgCfW0GStNIAyscLwo1YBFa5vi4OvI2jhojt2nFG7PY6csNgl
-         OwwqpJlNm8qiO2MlYwIts3iDEa3r8Zj611Dw+3mmV9zIHNtWkl6QNT6vKLViKzAAxgMZ
-         4qaiH3P9dVmeI8h4VriJF9t7ljBF2b+EyU22V14d7gRGP/rjw3RupTYaSdAOrytRh3Z6
-         pmSxZ5PhEwp8Py4ihO23MtvokvcIQS8SRO+U957veO/bBW9mgU8af4qZzVv1pzRpR1x1
-         lrt2zGQ4fRuwYoy09+MdiW0xbD9jzI7Dd15nFSh0VsOwQyLr7woDYVeXJWmfDtDd0YIn
-         pDnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dTIXa9EXDb0jX9fAzEEBpBuABSwE7V8ogZrg5J4fuqo=;
-        fh=YXGsTeEHfuPUmFtTK7GUCe8pCWFkGj9Xm4AHJ+RpBRk=;
-        b=bevwemD2aEri9crPN90NgNr+MZSn9j4UKBDPWr/HptigZfTT00lpE7I6W+iOCofIQr
-         locqEpd9Ji2f7oFYCiGy9VPH/oqPZRanRkJGfxjkUG6bpQTt9PSWGvWap4/v2kkYhrwj
-         ssnSYzbxEbHs8+NIfSwFfPxWHyKgZ8W34LXN6VkkIaeUmAgFb+k7x8aqX3f7YNLI4Urn
-         MxdN7Y5XNwThSK+e2cCHykG1MheYgZEFfxmXQDLry1I6mYFlBvuFbEEjeazF/HPE37fn
-         4PbbsgFrAxYT1FdcrJ229ZybqNycuBbSkRvTsoe8vka8Cl/uo5L0Hpu18SFtLLJeh1X3
-         UrYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848650; x=1798453450; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dTIXa9EXDb0jX9fAzEEBpBuABSwE7V8ogZrg5J4fuqo=;
-        b=IbwS5HofRl8piob9Zg6HoEDcg9tGiS9jTue0zenv96t0JdZfkuBiSTjUEJZbaZDeuz
-         aZxvrYnkJfB3Av4m0GU5LsLOUxJPElTy2/Nm5Be50Pq02REb1y9sT31Qm/KdBSD6aQd6
-         VNyyv4A040nGdu2XtO9jLHg/L/S5jEMdfH7Ne10ZqfgeGPACwPIuGZw7Q9m+qb4eCkCr
-         spOLncHLMxl2Bq49Pe2v98CcnMeeuxp5tYAbmJGYgBoMV40MFAMbhl2sFePRdxkS2zFH
-         nr2q5Q+zhCjtl6y9KMnwkHY+Tz2DlJU925QEqgz1ZiF0+Q5f9bQgQ1p4SrgyODu5b1sy
-         56iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848650; x=1798453450;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dTIXa9EXDb0jX9fAzEEBpBuABSwE7V8ogZrg5J4fuqo=;
-        b=vULUbf8C7GiPS8IK5y+0o1ZBw/nhpe2WISMbYAxwlNjzt0u6chsRUS9pm8rfqqECAH
-         Lzmh59RCXP5gjmShUpQA5r3RGhYfx8SLRDgjckW6hUpbbMc06G8jtAsRLJllqP4CswCa
-         mKbZCxH2ekpQuIjLiaQOOI063jI2Llv0rL4A7/95iXYShD3GJyU36KGduQjEWauipieA
-         L6AxD/sknK75YRhJydmakNDzP7zA48741ppns9OhNpI/Z6n5mJEDPckxYnQZ4AEO6ccv
-         l4QYUzj/O1zXUFqZI7Ccv+WEoSN8eeSvPJF7UulY3buev7sjPRKYz9x+wBV+V4aSRk66
-         1x+w==
-X-Forwarded-Encrypted: i=1; AL+hErEkt5c2T6UGUyNXlPITXRTeunJr/V5kMsa3vgjAijRbWfB8+ARgp2fEuZBmOO8QkIkVrQkRJRuipBNZyj4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpWLkV+5B3QMxtmekEx4NvH04crYMYnDYXWn/Y+NTUOLWgWLgr
-	XkuqmSbAN4EvhrAj/01b17v+kBl0sOwPVAeHKmyX57/3sputXVqD3FFrIY6hvzx+O4oEn2XNzeH
-	WES21/Ud9GKXo80+PV/09OfXdhxziQps=
-X-Gm-Gg: AZFdTZdkcmpFMkopT5FHO8BKe9y0PK52BtK37lIM8A7rFvCa3hi+zeZnCT6qgQFKo4Z
-	iOkFwuCPZxp/TIdhm9KJP0xIkPJWbHuiR0l9KQ6Con26Abwu17bfNIPXDGR89IRjy9F2B5bSd8J
-	q1OQ4/GpXcd6kqX5fO2YZEE2l0/1r7YDMuZMcTINoWrHiKdK6bMpUDo1n6T1A5/143LIIovDgqc
-	ls7ccahBvRG0ABjb/xYzgU2MHAwmHUZFyPSz4hQpFoDhQrg6DZD3HOcm4Jro+xWgQ8lFnx+68e8
-	36G8gr06BUMVCiOqiBTXXVpVzhTnbzm4EaD5groDBTDcfB3xOHVVYiIfMOnAJ2ssdyS9NEHaMXU
-	sflg7JiI69QqcSCNLUoIWy54wAenvH9jSakqHmdqbU0JiwTt4NUCIGEKcWK6euDJGhbmrDifc/O
-	cJwp14QviiGbwktdWfJdDshuWxHRxJ9o2XiqLB9r0Q8KNjU8W9N0FVdr/Z9kD9A3WOaeCmTkhVI
-	wjdYb2e+MgFw+Qbv6zE6ccJZjj7kaZnHmWRXn2Mg/gatgkJGRh0uJppOi2TxEkB75FJtmvMMG/9
-	YLQcbnc=
-X-Received: by 2002:a05:690e:1090:10b0:680:c3a1:37c4 with SMTP id
- 956f58d0204a3-681da787c20mr1549498d50.30.1797848650452; Mon, 21 Dec 2026
- 02:24:10 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757B2606A31A;
+	Mon, 21 Dec 2026 10:24:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
+Received: from localhost.localdomain (unknown [159.226.228.94])
+	by APP-01 (Coremail) with SMTP id qwCowABHDe1I_ihrgZB9AA--.53770S2;
+	Mon, 21 Dec 2026 18:24:14 +0800 (CST)
+From: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: linux-cxl@vger.kernel.org
+Cc: djbw@kernel.org,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal@kernel.org,
+	iweiny@kernel.org,
+	ming.li@zohomail.com,
+	icheng@nvidia.com,
+	benjamin.cheatham@amd.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] cxl/pci: Prevent re-arming sanitize poll_dwork during teardown
+Date: Mon, 21 Dec 2026 18:24:05 +0800
+Message-Id: <20261221102405.89867-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,55 +60,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-kernel-fix-atomisp-u-digit-fitting-v1-1-1d015f77614e@gmail.com>
- <2026121713-congenial-lustily-ee3f@gregkh> <CACm3iL2WLwagvr8upgBZbe0FphyQB-y6306ANiD8zg8tN2HNkw@mail.gmail.com>
- <CACm3iL0Vp5ZYvJ-NGi70dYHPJFu9EOu8Q0hq5obBwFmqD8dJOA@mail.gmail.com>
-In-Reply-To: <CACm3iL0Vp5ZYvJ-NGi70dYHPJFu9EOu8Q0hq5obBwFmqD8dJOA@mail.gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Mon, 21 Dec 2026 12:23:34 +0200
-X-Gm-Features: Aa3M54oOjP_-E9o7mFaR5rt7VhfN9shTKALvzd78v5uiRHm5ja5p1-kiH5jMaYs
-Message-ID: <CAHp75VduJDpiC=Z91gJGpypoE0dpCwxOg2h+3a-1Sm--7PLyZA@mail.gmail.com>
-Subject: Re: [PATCH] staging: media: atomisp: rename uDIGIT_FITTING() to u_digit_fitting()
-To: "Jessica H." <thedirtypanda001@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans de Goede <hansg@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-staging@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qwCowABHDe1I_ihrgZB9AA--.53770S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxKFWrXryUWr4rJw45WFWxJFb_yoW7ZF1rpF
+	WfuFWagr47JF9Fqr1jvFyxuF95Gas5Wayqyw1kX3W8Cw4kCr1UKry8Ga4rCFyagrWUGF1I
+	y3W8Zr909r1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4DMx
+	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5VKuUUUUUU==
+X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiBwoIDGso9RUbTAAAs9
 
-On Mon, Dec 21, 2026 at 11:36=E2=80=AFAM Jessica H. <thedirtypanda001@gmail=
-.com> wrote:
->
-> Sorry, I checked sh_css_frac.h again after replying:
-> there is a signed counterpart sDIGIT_FITTING() right above it, so the
-> "u_" prefix actually distinguishes the unsigned version.
->
-> For better readability, I'd actually prefer to rename them to
-> unsigned_digit_fitting() and signed_digit_fitting() (or just keep
-> u_digit_fitting() if you prefer a shorter name)
-> .
-> What do you think?
+Commit 5f2da1971446 ("cxl/pci: Fix sanitize notifier setup") moved
+cancel_delayed_work_sync(&mds->security.poll_dwork) into
+sanitize_teardown_notifier(), which is registered via
+devm_cxl_sanitize_setup_notifier() after devm_cxl_add_classdev() in
+cxl_pci_probe() (and after devm_cxl_add_memdev() in cxl_test).
 
-I think that even if you go for this, do it consistently. There are
-other macros named in this style nearby. But note, this is not what
-the driver really needs right now. See what others sent recently (last
-half a year) against this driver and what was accepted or at least
-reviewed and hence confirmed the wish to have that contribution in the
-tree. This one is quite a low priority, I wouldn't spend my time on it
-at all.
+Because devres actions run in LIFO order on driver unbind or PCI removal,
+sanitize_teardown_notifier() clears mds->security.sanitize_node and
+cancels poll_dwork *before* cxl_memdev_unregister() removes the
+security/sanitize sysfs attribute:
 
-> On Mon, 21 Dec 2026 at 10:14, Jessica H. <thedirtypanda001@gmail.com> wro=
-te:
-> > On Thu, 17 Dec 2026 at 15:30, Greg Kroah-Hartman
-> > <gregkh@linuxfoundation.org> wrote:
-> > >
-> > > Why is "u_" still needed?
-> >
-> > Good point! I'll rename it to digit_fitting() in v2. Thanks!
+  CPU0 (cxl_pci unbind)           CPU1 (security/sanitize write)
+  ---------------------           ------------------------------
+  sanitize_teardown_notifier()
+    mutex_lock(&cxl_mbox->mbox_mutex)
+    mds->security.sanitize_node = NULL
+    mutex_unlock(&cxl_mbox->mbox_mutex)
+    cancel_delayed_work_sync(&poll_dwork)
+                                  security_sanitize_store()
+                                    cxl_mem_sanitize()
+                                      __cxl_pci_mbox_send_cmd()
+                                        [mbox_mutex held]
+                                        schedule_delayed_work(&poll_dwork)
+  cxl_memdev_unregister()
+  devres frees mds and unmaps MMIO
+  ... 1*HZ later ...
+  __run_timers() -> delayed_work_timer_fn() -> cxl_mbox_sanitize_work()
+  *** KASAN slab-use-after-free + unmapped MMIO page fault Oops ***
 
+While cxl_pci_mbox_irq() already checks mds->security.sanitize_node under
+mbox_mutex before queueing poll_dwork, __cxl_pci_mbox_send_cmd() (and
+mock_sanitize() in cxl_test) does not, allowing a concurrent sanitize
+command to re-arm poll_dwork after teardown has already cancelled it, or
+before devm_cxl_sanitize_setup_notifier() completes during probe.
 
+Fix this by:
 
---=20
-With Best Regards,
-Andy Shevchenko
+- Rejecting CXL_MBOX_OP_SANITIZE with -ENXIO in __cxl_pci_mbox_send_cmd()
+  (under mbox_mutex, before ringing the doorbell) and in cxl_test's
+  mock_sanitize() when mds->security.sanitize_node is NULL.
+- Guarding poll_dwork self-rearming in cxl_mbox_sanitize_work() on
+  mds->security.sanitize_node.
+- Publishing mds->security.sanitize_node under mbox_mutex in
+  devm_cxl_sanitize_setup_notifier(), matching
+  sanitize_teardown_notifier().
+
+Fixes: 5f2da1971446 ("cxl/pci: Fix sanitize notifier setup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+---
+Tooling note:
+Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+assistant helped draft the initial analysis, patch, and changelog;
+I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+in KVM.
+
+ drivers/cxl/core/memdev.c    | 11 ++++++++---
+ drivers/cxl/pci.c            |  6 +++++-
+ tools/testing/cxl/test/mem.c |  9 ++++++---
+ 3 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+index 2b103ef..3a0d096 100644
+--- a/drivers/cxl/core/memdev.c
++++ b/drivers/cxl/core/memdev.c
+@@ -1316,7 +1316,8 @@ int devm_cxl_sanitize_setup_notifier(struct device *host,
+ {
+ 	struct cxl_dev_state *cxlds = cxlmd->cxlds;
+ 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
+-	struct kernfs_node *sec;
++	struct cxl_mailbox *cxl_mbox = &cxlds->cxl_mbox;
++	struct kernfs_node *sec, *state;
+ 
+ 	if (!test_bit(CXL_SEC_ENABLED_SANITIZE, mds->security.enabled_cmds))
+ 		return 0;
+@@ -1328,11 +1329,15 @@ int devm_cxl_sanitize_setup_notifier(struct device *host,
+ 	sec = sysfs_get_dirent(cxlmd->dev.kobj.sd, "security");
+ 	if (!sec)
+ 		return -ENOENT;
+-	mds->security.sanitize_node = sysfs_get_dirent(sec, "state");
++	state = sysfs_get_dirent(sec, "state");
+ 	sysfs_put(sec);
+-	if (!mds->security.sanitize_node)
++	if (!state)
+ 		return -ENOENT;
+ 
++	mutex_lock(&cxl_mbox->mbox_mutex);
++	mds->security.sanitize_node = state;
++	mutex_unlock(&cxl_mbox->mbox_mutex);
++
+ 	return devm_add_action_or_reset(host, sanitize_teardown_notifier, mds);
+ }
+ EXPORT_SYMBOL_NS_GPL(devm_cxl_sanitize_setup_notifier, "CXL");
+diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
+index f974bd6..a37ed34 100644
+--- a/drivers/cxl/pci.c
++++ b/drivers/cxl/pci.c
+@@ -165,7 +165,7 @@ static void cxl_mbox_sanitize_work(struct work_struct *work)
+ 		mds->security.sanitize_active = false;
+ 
+ 		dev_dbg(cxlds->dev, "Sanitization operation ended\n");
+-	} else {
++	} else if (mds->security.sanitize_node) {
+ 		int timeout = mds->security.poll_tmo_secs + 10;
+ 
+ 		mds->security.poll_tmo_secs = min(15 * 60, timeout);
+@@ -246,6 +246,10 @@ static int __cxl_pci_mbox_send_cmd(struct cxl_mailbox *cxl_mbox,
+ 			return -EBUSY;
+ 	}
+ 
++	if (mbox_cmd->opcode == CXL_MBOX_OP_SANITIZE &&
++	    !mds->security.sanitize_node)
++		return -ENXIO;
++
+ 	cmd_reg = FIELD_PREP(CXLDEV_MBOX_CMD_COMMAND_OPCODE_MASK,
+ 			     mbox_cmd->opcode);
+ 	if (mbox_cmd->size_in) {
+diff --git a/tools/testing/cxl/test/mem.c b/tools/testing/cxl/test/mem.c
+index c740372..829f31d 100644
+--- a/tools/testing/cxl/test/mem.c
++++ b/tools/testing/cxl/test/mem.c
+@@ -700,12 +700,15 @@ static int mock_sanitize(struct cxl_mockmem_data *mdata,
+ 	}
+ 
+ 	mutex_lock(&cxl_mbox->mbox_mutex);
+-	if (schedule_delayed_work(&mds->security.poll_dwork,
+-				  msecs_to_jiffies(mdata->sanitize_timeout))) {
++	if (!mds->security.sanitize_node) {
++		rc = -ENXIO;
++	} else if (schedule_delayed_work(&mds->security.poll_dwork,
++					 msecs_to_jiffies(mdata->sanitize_timeout))) {
+ 		mds->security.sanitize_active = true;
+ 		dev_dbg(mds->cxlds.dev, "sanitize issued\n");
+-	} else
++	} else {
+ 		rc = -EBUSY;
++	}
+ 	mutex_unlock(&cxl_mbox->mbox_mutex);
+ 
+ 	return rc;
+
