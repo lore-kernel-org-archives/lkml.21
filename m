@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873433;
-	b=uZPsn+9eSeouteinTa6IovGebgB14iu4W7mchiIRR4t1fvXKd/R9d9LGRG24qt3M4N+C
-	 f865MV2DumDfkkdHTH+vBjiwifWEHOCYVFHXYrWwZ01cDUdxA6p0WfZnTqeaj0gA36ERV
-	 xadZDjbqdo/n7DW3dkYzcFYrCQFr2kGf4Uq2SsyoTKIUmMs8EdI/VfENgg20lo+FD5np+
-	 ltkLw+2TvxYEv7rAtd5DCTe5b9YV9bNcyqnHHKL4ixhrKBv/ZeT794wqPHAQqIsAWsW63
-	 trk5ntoJPnqPSip6Cre6YNjUdo3Rr/LnzlGaunhW0q+3wW/Z91DnRCY0L9DllGdKovg==
+	t=1797873429;
+	b=EojSlVVTB7j0TV5vQI4zx2Bg+oW1wIHpESkPjf9RYsB71P7bBDYdJjPxeiFR+mPQ1LmN
+	 tAkkniU8lhu7DoWJMZOSBB/sVpud90sEov7wG/mDUQkwrI001RPGgzm3J60zRNkH8N7Sj
+	 m42S9/a34/Kbjgt2reb/Ec8+CCADOLWrAQ0meiRg9ce2t+SGO1ySuIISBTP7r6NPSK3BM
+	 eEQcMRoTtjXZB4Dc8pOE4+1vPTEY4oKsInjzSmEaWOEQ/48LjfqzjcIvXzacGgkBWqcxF
+	 uAQPZwvVY5a51dmMXbjeFv991Siw6yA6U+6nwquL68XgmvBLBcYfsxia3Tdd3mWtlVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
-	b=ROHpT5YQOw0FonLd8nRDrTaI5fBw+Uxpfie5xmX7/nhUqIMObo+bda3A0S6hnGmDGacM
-	 ey3+9v0kBcl1rIiblfp9f7I5uNBWsGpH96xutnwtTOsf3RgFCgHek/ZJPYl9Oxn+dz+Ng
-	 7Z9qA1RNJjYx+i1bT3ivv7AIM4r8H3N5CH8oNvKYcVC7kGJiPb+um16rY8MA6WaF5UHfN
-	 LbubzBrl0KxCh49zMbl0lJUtoLEmt0tkPzXI+VnlAvsAHZH0KVtxHpEj1V5sq2RgZ/XHr
-	 DTmO9Un4F/ZVtrEPxRiyGuAs/uYekcg0nsMdYD0SWrO+tnhm4JbINGEqMM9xlwD8H3Q==
+	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
+	b=31yQ/LT1lICWMpq1f3h2PxRZcYQPKjogarLtKqDxMSHSmYP0KV5LTHa3D3nCEMo1ilxq
+	 SfEdaTfUX+zODuBGAKfY8u46KZ7vYm1+U46o9NFdptqE8RYwwNjAQ8GDVySgIDC00bO/M
+	 Rw6zhBXtWyQUK4PyKB1e2jaIWdzqvXnybHnghy2hWNFkr64dbX3GLxi/Me5uQu49zGb+x
+	 7LYcIDxuMeE+PHCl7kGOVWCmXsTdSC3cq2Ayokp2rdptOucNDT1Lgvv1boPtJXGEelXct
+	 6LRTFtYVKHbuw35SIDr9C1rCJOGozUJRhA4Lir1erfv7pocj6icreXQLZdJlc4m9MPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22512607EB0B;
-	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D24606EB0A;
+	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013971F000DE;
-	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D468D1F000D9;
+	Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873433;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
+	s=k20260515; t=1797873429;
+	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OJt3KwfduoG0QzsOzlbmatxPgLyN0KLEgoAUXFFuYbHAVeXBQ/N8ZTYvdWVo0mw4L
-	 qZ+bhkdxSt2vnTAbClIXfpnmwJNs/nOctvFkxUM6Ldd3ZxgKmXD37z3sjiMTyPz6sN
-	 KbQ7jYJQOB3yQ7xDxvX7aC3k6cZ5v/egS7voKeWuW/MQ9fyu6BlAZ4I8VFsVA5kEPp
-	 AqL5709Bvcd0ADyIgsXS3zVz/YGA7EtVFcgb45GiTnvYtsugMPyugXBQGiikztMF6D
-	 5aHYhiZgMbvnzvDzGkWig0MxW2oB3sv7hBjCFyGy+r/7+eetu5z/LZI0Apy6GKZC2B
-	 EZ+JlNO9scMWQ==
+	b=T8PZPVmPMGZMG99MRouvPHuoJvvxux4yKm+52EE24woNdjzA8hlSVPiecFxsBx6qh
+	 lLYcAyFPrnjn0K0QL090AuAgxBpiHh9/7rt/WAoxNAU03rgg6Yy8mDuDmF0bYMjhHH
+	 Mb0QRMgbCV1e+L8Scv12zlfFZOF46FescIxS35aRAi7m6zbntiLTit4ShQabjf0w4C
+	 npm20ZQyrdwdlgdSQvyCDReXDeDNke6pUAEXHJwuWBD6dh9l8iMFkzbigZP4pfjILV
+	 zkmp13jtzsBPdNvabiL4odnxR3IkxIzFtkkx+sK860IsJ2ov7m8xCzNTVSSSH6WcXl
+	 Rn+nzXRQ1X7aQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Lyude Paul <lyude@redhat.com>,
+	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+	bskeggs@redhat.com,
+	kherbst@redhat.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: fix 'num_active_eps' accounting on allocation failure
-Date: Mon, 21 Dec 2026 11:50:40 -0500
-Message-ID: <20261221171316.1184659-125-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/nouveau: Fix cleanup bug in nouveau_drm_device_new()
+Date: Mon, 21 Dec 2026 11:50:38 -0500
+Message-ID: <20261221171316.1184659-123-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,356 +74,415 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Neronin <niklas.neronin@linux.intel.com>
+From: Lyude Paul <lyude@redhat.com>
 
-[ Upstream commit 3149e8b3237f58d4dd440fc64c45c93404c4b064 ]
+[ Upstream commit db684a65df75ebd5c592b331e5b1beac10950523 ]
 
-For controllers affected by XHCI_EP_LIMIT_QUIRK, endpoint resources for
-the default control endpoint are accounted before the virtual device is
-allocated.
+Sashiko caught this while reviewing the patches for enabling atomic by
+default - if we fail to allocate the DRM device pointer, we'll attempt to
+free the error pointer that it returns rather than the actual struct.
+Let's fix this while we're at it.
 
-If xhci_alloc_virt_device() fails, the slot is disabled and cleanup is
-handled through the Disable Slot completion path. However, because no
-virtual device is installed in 'xhci->devs', the endpoint accounting
-is never released and 'num_active_eps' remains incremented.
-
-As a result, each allocation failure leaks one endpoint from the
-driver's accounting.
-
-Fix this by undoing the endpoint reservation when virtual device
-allocation fails.
-
-Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-6-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Lyude Paul <lyude@redhat.com>
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3149e8b3237f` to the checked-out **v7.3.6**
-tree. A failed virtual-device allocation leaves one endpoint charged
-against the controller’s limit of 64. That can make the driver reject a
-later USB device even when hardware capacity is available. The five-line
-fix applies cleanly, the patched driver object builds, and all 260
-isolated accounting checks passed. [Reservation and failure
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4204) · [Controller
-limit](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:351)
+The buggy `goto done` path is in this tree (v7.3.6) and turns a failed
+`drm_dev_alloc()` during nouveau probe into an invalid-pointer
+dereference. The fix is a two-line error-path correction and applies on
+its own.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `usb: xhci`. Action `fix`. The stated intent
-is to balance `num_active_eps` when virtual-device allocation fails. |
-| 1.2 Tags | `Signed-off-by: Niklas Neronin
-<niklas.neronin@linux.intel.com>` · `Signed-off-by: Mathias Nyman
-<mathias.nyman@linux.intel.com>` · `Link:` to the November 5 submission
-· `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`.
-These are all four trailers. [Linked submission](https://patch.msgid.lin
-k/20261105175106.241182-6-mathias.nyman@linux.intel.com) |
-| 1.3 Body | The driver reserves the default control endpoint, EP0,
-before allocating its virtual device. If allocation fails, there is no
-new virtual device for Disable Slot completion to use when releasing
-that reservation. The message identifies one leaked accounting unit per
-failure. It gives no version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject and body explicitly describe a resource-
-accounting bug. The consequence for users is that the incorrect count
-feeds a real admission check. |
+**Step 1.1**
+Record: [drm/nouveau] [Fix] cleanup bug in `nouveau_drm_device_new()`
+when DRM device allocation fails.
 
-## Phase 2 — Diff
+**Step 1.2**
+Record: Tags present in the commit:
+- Signed-off-by: Lyude Paul \<lyude@redhat.com\>
+- Reviewed-by: Dave Airlie \<airlied@redhat.com\>
+- Link:
+  https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk, one function, one file.
-`drivers/usb/host/xhci.c` gains five lines and loses zero, all in
-`xhci_alloc_dev()`. |
-| 2.2 Before and after | On `xhci_alloc_virt_device()` failure, the old
-code warns and jumps to `disable_slot`. The patch first subtracts one
-under `xhci->lock` when `XHCI_EP_LIMIT_QUIRK` is set, then takes that
-same exit. |
-| 2.3 Mechanism | `xhci_reserve_host_control_ep_resources()` increments
-by exactly one on success. A rejected reservation jumps directly to
-`disable_slot` and bypasses the new decrement. A successful device
-allocation retains its charge. [Reservation and
-branches](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4263) |
-| 2.4 Quality | The guard, amount and lock match the reservation. The
-allocator publishes `xhci->devs[slot_id]` only after its allocations
-succeed. For an empty slot, Disable Slot completion returns before
-releasing endpoints, so it cannot release this reservation a second
-time. Regression risk is low. [Allocator](/home/sasha/linux-
-cve/drivers/usb/host/xhci-mem.c:969) · [Completion
-handler](/home/sasha/linux-cve/drivers/usb/host/xhci-ring.c:1607) |
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
+Absence of Fixes: and Cc: stable is expected for this review. The
+message-id suffix `-2-` matches patch 1/5 of the series (cover letter is
+`-1-`).
 
-## Phase 3 — Git history
+**Step 1.3**
+Record: If `drm_dev_alloc()` fails, the error path frees the `ERR_PTR`
+it returned instead of the `struct nouveau_drm` that was allocated.
+Found by Sashiko during review of the “enable atomic by default” series,
+not from a crash report. No kernel version range is named. Root cause as
+stated by the author: the shared cleanup runs on the error pointer.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Sarah Sharp’s `2cf95c18d506`, *Intel xhci: Limit number of
-active endpoints to 64*, introduced both the reservation and the failure
-jump in 2011. Its first mainline release was v3.0. It is an ancestor of
-local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
-Inspection of `2cf95c18d506` independently confirms the origin. Anfernee
-Cao’s separate submission identified the same commit. [Independent submi
-ssion](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 3.3 Related changes | Two nearby upstream changes matter.
-`2f2fe3201029` corrects the slot ID passed on allocation failure.
-`d1ec1859f3b8` clears stale accounting after hibernation. Neither
-supplies the per-allocation rollback. |
-| 3.4 Author | Local history shows Niklas Neronin is a regular xHCI
-contributor, including changes to device-context allocation and endpoint
-structures. The local maintainers file names Mathias Nyman for xHCI and
-Greg Kroah-Hartman for USB. Both signed the candidate. [xHCI
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28480) · [USB
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28390) |
-| 3.5 Prerequisites | The accounting fix stands alone. In v7.3.6, the
-error label still passes `udev->slot_id`, which is assigned only after
-successful allocation. The candidate returns this invocation’s EP0
-charge **before** reaching that label. The sibling fix independently
-corrects which hardware slot is disabled. [Local error
-label](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4302) · [Slot-ID
-patch](https://lore.kernel.org/linux-
-usb/20261105175106.241182-3-mathias.nyman@linux.intel.com/) |
+**Step 1.4**
+Record: This is an explicit bug fix, not a hidden one. The subject says
+“Fix”. The series it rode in with is a behavior change; this patch is
+the drive-by correctness fix.
 
-## Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` found the October 6 original,
-November 2 v2, and November 5 maintainer submission. All three produce
-the same patch ID. Michal Pecio initially questioned the leak, then
-confirmed it was reproducible. He suggested allocating the virtual
-device first and identified the separate slot-ID bug. Neronin discussed
-deferring the change, then resubmitted the five-line fix with a clearer
-explanation. The November 5 submission was the latest matching version
-found. [Pecio’s follow-up](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Author’s
-reply](https://lore.kernel.org/linux-usb/36ec399c-46ad-46db-
-aeaa-c12354261dc1@linux.intel.com/) ·
-[v2](https://lore.kernel.org/linux-
-usb/20261102134228.584032-3-niklas.neronin@linux.intel.com/) |
-| 4.2 Recipients and review | `b4 dig -w` identified Nyman, Kroah-
-Hartman, Neronin and `linux-usb`. The final thread contains an automated
-Sashiko review reporting no issues. The commit carries no formal
-`Reviewed-by:` or `Tested-by:`. [Final
-thread](https://lore.kernel.org/linux-
-usb/20261105175106.241182-6-mathias.nyman@linux.intel.com/) |
-| 4.3 Bug report | Pecio’s confirmation is independent evidence that the
-bug is reproducible. Cao also independently described the leak and the
-resulting enumeration failure. Neither discussion establishes field
-frequency or an affected-user count. [Reproduction
-confirmation](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Independent anal
-ysis](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 4.4 Series | The candidate was patch 5/5 in Nyman’s final series.
-Patch 2/5 corrects the slot ID. The other patches address port-state
-flags, PCI ownership and hibernation accounting. The local source and
-standalone apply check establish that none is required for this counter
-change. [Series cover](https://lore.kernel.org/linux-
-usb/20261105175106.241182-1-mathias.nyman@linux.intel.com/) |
-| 4.5 Stable discussion | Cao explicitly copied `stable@vger.kernel.org`
-on his equivalent proposal. He withdrew it after learning that Neronin
-had submitted the same fix. The discussion identifies duplication as the
-reason for withdrawal. [Stable-list proposal](https://lore.kernel.org/st
-able/20261017111114.1135-1-anferneemelokc5@gmail.com/) ·
-[Withdrawal](https://lore.kernel.org/linux-
-usb/179251153301.11928.2472677014573396901@gmail.com/) |
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/nouveau/nouveau_drm.c`. The
+functional change is +2/−1 in `nouveau_drm_device_new()`. Single-
+function, single-file surgical fix.
 
-## Phase 5 — Code semantics
+**Step 2.2**
+Record: On `IS_ERR(drm->dev)` after `drm_dev_alloc()`:
+- Before: `ret = PTR_ERR(drm->dev); goto done;`, and `done` calls
+  `nouveau_drm_device_del(drm)` whenever `ret` is nonzero.
+- After: `kfree(drm); return ERR_PTR(ret);` and the shared cleanup is
+  skipped.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `xhci_alloc_dev()` is the sole modified function. |
-| 5.2 Callers | It implements the xHCI `.alloc_dev` callback used by
-`usb_alloc_dev()` for non-root devices. Direct callers are
-`xhci_discover_or_reset_device()` during reallocation and
-`xhci_setup_device()` during transaction-error recovery. The ordinary
-enumeration path runs in hub workqueue context. [USB core
-callback](/home/sasha/linux-cve/drivers/usb/core/usb.c:659) · [Reset
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:3944) · [Setup
-recovery](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4440) |
-| 5.3 Callees | `xhci_alloc_dev()` enables a slot, reserves EP0, then
-calls `xhci_alloc_virt_device()`. Allocation of the virtual device, its
-contexts, or its EP0 ring can fail before publication. Normal endpoint
-release counts rings belonging to an installed virtual device.
-[Allocation sequence](/home/sasha/linux-cve/drivers/usb/host/xhci-
-mem.c:979) · [Release helper](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:3881) |
-| 5.4 Reachability | A port connection goes through `hub_port_connect()`
-→ `usb_alloc_dev()` → the xHCI callback. If the callback rejects the
-device, USB core returns `NULL` and the hub reports `couldn't allocate
-usb_device`. A permitted userspace USB reset can also enter reset
-handling. An unprivileged user’s ability to force the allocation failure
-is unverified. [Hub failure path](/home/sasha/linux-
-cve/drivers/usb/core/hub.c:5488) · [USB reset access
-checks](/home/sasha/linux-cve/drivers/usb/core/devio.c:1502) |
-| 5.5 Sibling pattern | The Configure Endpoint path already returns
-reserved endpoints under the same lock when bandwidth reservation,
-command queuing, or command completion fails. That provides a local
-precedent for the proposed rollback. [Configure Endpoint
-rollback](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2997) |
+`nouveau_drm_device_del()` does this first:
 
-## Phase 6 — Local applicability
+```715:728:drivers/gpu/drm/nouveau/nouveau_drm.c
+static void
+nouveau_drm_device_del(struct nouveau_drm *drm)
+{
+        if (drm->dev)
+                drm_dev_put(drm->dev);
+        // ... nvif dtors, mutex_destroy, kfree(drm)
+}
+```
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The
-allocation-failure branch goes directly from the warning to `goto
-disable_slot`. [Local branch](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:4279) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a two-line offset. The unchanged upstream diff also applied to a
-temporary copy of the local source, and Kbuild compiled the resulting
-`xhci.o`. No edit to the backport was needed. |
-| 6.3 Equivalent fixes | Local history and inspection of the counter’s
-writes found no equivalent per-failure rollback. `xhci_mem_cleanup()`
-resets the counter during controller teardown, which does not restore
-capacity while that controller continues serving devices. [Controller
-cleanup](/home/sasha/linux-cve/drivers/usb/host/xhci-mem.c:1995) |
+`drm_dev_put()` only skips a NULL device:
 
-## Phase 7 — Subsystem
+```955:959:drivers/gpu/drm/drm_drv.c
+void drm_dev_put(struct drm_device *dev)
+{
+        if (dev)
+                kref_put(&dev->ref, drm_dev_release);
+}
+```
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — the USB xHCI host-controller driver
-controls device enumeration. The affected accounting branch is hardware-
-specific. |
-| 7.2 Activity | The latest 20 local USB host commits include November
-fixes for xHCI registration, sideband cleanup and bounce buffers. The
-driver is actively maintained. Blame separately establishes the age of
-this particular defect. |
+An `ERR_PTR` is non-NULL, so `kref_put()` dereferences it (`struct
+drm_device`’s `ref` sits after `if_version`). That is an invalid kernel
+access. `__drm_dev_alloc()` has already freed its own allocation and
+returned the error pointer, so there is no `drm_device` to put.
 
-## Phase 8 — Impact and risk
+At the point of failure, `kzalloc_obj()` has zeroed `drm` and only
+`drm->nvkm` has been stored. `dev_set_drvdata`, `nvif_parent_ctor`,
+`mutex_init`, and the nvif constructors all run after this check.
+`kfree(drm)` is the whole cleanup this path needs. Both callers free the
+`nvkm` device themselves when `nouveau_drm_device_new()` returns an
+error pointer (`nouveau_drm_probe` → `fail_nvkm`,
+`nouveau_platform_device_create` → `err_free`).
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of controllers with `XHCI_EP_LIMIT_QUIRK`.
-The local PCI driver explicitly sets it for Intel Panther Point
-`8086:1e31`, with a 64-endpoint limit. The local configuration enables
-both xHCI and its PCI driver. [Quirk assignment](/home/sasha/linux-
-cve/drivers/usb/host/xhci-pci.c:351) · [Device ID](/home/sasha/linux-
-cve/include/linux/pci_ids.h:2784) |
-| 8.2 Trigger | Slot enable and EP0 reservation must succeed, then
-virtual-device allocation must fail. Each such failure costs one unit of
-usable capacity. Timing between concurrent operations is unnecessary for
-the imbalance. Its frequency in production is unknown. |
-| 8.3 Severity | **MEDIUM** — a functional loss on the affected
-controller. Once the inflated count reaches the cap, a later device can
-fail enumeration. Endpoint configuration checks the same counter and can
-also reject otherwise valid requests. [EP0 admission
-check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4206) · [Endpoint
-configuration check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2271)
-|
-| 8.4 Risk versus benefit | The benefit is concrete for affected users
-because a transient allocation failure can impair later devices.
-Regression risk is low because the patch reverses exactly one successful
-charge, under its existing lock, on one failure branch. |
+**Step 2.3**
+Record: Memory-safety / error-path bug. `IS_ERR` pointer passed to
+`drm_dev_put()` → `kref_put()`. The fix returns before that cleanup. The
+nvif destructors are safe on a zeroed object
+(`nvif_object_constructed()` is false when `client` is NULL;
+`nvif_user_dtor()` checks `user.func`), and they are not required here
+because those objects were never constructed. `mutex_destroy()` of the
+not-yet-initialized mutex is also skipped; with `CONFIG_DEBUG_MUTEXES`
+that call is real, and without it, it is a no-op. The oops is in
+`drm_dev_put()`, which runs first.
 
-## Phase 9 — Synthesis
+**Step 2.4**
+Record: Obviously correct and minimal. The success path and the later
+`goto done` paths (real `drm_device`, mutex initialized, nvif objects
+constructed) are unchanged. Regression risk is limited to this
+allocation-failure path. No API or structure change.
 
-**9.1 Record:** The evidence for backporting is the independently
-confirmed defect, the verified enumeration impact, the longstanding
-local code, the clean application, and the build and accounting-test
-results. The limiting factors are the hardware-specific trigger, unknown
-field incidence, and lack of a physical-controller test of the patched
-kernel. The separate slot-ID bug does not prevent this rollback from
-working.
+## Phase 3: Git history
 
-**9.2 Record:** Applying the requested criteria to the local tree gives
-the following results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.1**
+Record: The `goto done` on `IS_ERR(drm->dev)` comes from
+`961ae5f9807bb1` (“drm/nouveau: handle pci/tegra drm_dev_{alloc,
+register} from common code”, Ben Skeggs, 2024-07-26). `git merge-base
+--is-ancestor 961ae5f9807bb1 HEAD` is true. That commit is an ancestor
+of v6.12 as well. The bug has been in this driver since that refactor.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Exact inverse of the
-reservation. The patched object built and an isolated test of the actual
-patched accounting code passed all 260 cases. |
-| Fixes a real user-affecting bug | **PASS** | Independent reproduction
-confirmation and a verified path from a false limit check to failed
-enumeration. |
-| Important issue | **PASS** | Loss of usable controller capacity can
-prevent later devices from functioning. |
-| Small and contained | **PASS** | Five added lines in one existing
-error branch. |
-| No new feature or API | **PASS** | Only an internal counter update
-under the existing controller lock. |
-| Applies to the local tree | **PASS** | Clean application and
-successful compilation against v7.3.6. |
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit was identified by blame,
+not by a tag. It is in this tree.
 
-**9.3 Record:** No exception is needed. This fixes accounting in an
-existing hardware-quirk path.
+**Step 3.3**
+Record: Recent history of `nouveau_drm.c` in this tree includes other
+real fixes (autosuspend teardown, nvif double-free, nvkm leak on
+aperture removal). `git log --grep="cleanup bug in
+nouveau_drm_device_new" -- drivers/gpu/drm/nouveau/nouveau_drm.c` is
+empty, so this fix is not already applied. The patch is 1/5 of “Enable
+atomic modesetting by default”. Patches 2–5 change the default modeset
+behavior and the driver-selection shape of this function. This patch
+does not need them: its pre-image matches the function still in this
+tree, which still takes a `const struct drm_driver *`.
 
-**9.4 Record:** Backport the five-line change to v7.3.6 as supplied.
+**Step 3.4**
+Record: Lyude Paul is a regular nouveau author (GSP, display, KMS
+commits in this tree). Dave Airlie (DRM maintainer) is the recorded
+reviewer. Danilo Krummrich (nouveau maintainer) was on the Cc list of
+the submission.
 
-## Verification
+**Step 3.5**
+Record: No prerequisite commit. `drm_dev_alloc`,
+`nouveau_drm_device_del`, and both callers are already in this tree. The
+series base `9b388fc3d0e63a4f5b022d326151e176e8d82e25` exists as a git
+object and is not an ancestor of HEAD. The hunk context still matches
+lines 748–756 of the local file, so the patch stands alone here.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` and trailer extraction verified the author, message, link and
-three sign-offs. |
-| 2 | Compared the supplied blob IDs and inspected the upstream hunk and
-`--numstat`. Confirmed `+5/−0`, the quirk guard, lock pair, decrement
-and placement before the error jump. |
-| 3 | Blamed the reservation, increment and failure jump in `HEAD` and
-the candidate parent. Inspected `2cf95c18d506` and checked ancestry
-against the release boundary and `HEAD`. Read the latest 20 file
-commits, the author’s subsystem history, `MAINTAINERS`, and the slot-ID
-and hibernation commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Matched the three mailed
-diffs with `git patch-id --stable`. Direct web opens failed, and some
-auxiliary `b4` lookups returned HTTP 503. The saved final thread,
-downloaded original and v2 mailboxes, and `lei` searches provided the
-cited messages. A stable-list body search found Cao’s differently titled
-proposal. |
-| 5 | Traced callers using `git grep` and direct source reads across USB
-core, xHCI allocation, slot completion and resource release. Checked the
-virtual-device publication point, the empty-slot return, USB reset
-access checks and sibling rollback paths. |
-| 6 | Verified the tag, commit and Makefile version. Compared the local
-file with the candidate parent, searched local related-fix history,
-checked ancestry, and ran the clean-apply check. Compiled a patched
-temporary copy and confirmed the resulting object contains
-`xhci_alloc_dev`. The tracked checkout remained clean. |
-| 7 | Read the USB and xHCI maintainer entries, driver Kconfig and the
-latest 20 path-limited USB host commits. |
-| 8 | Checked the PCI quirk, numeric ID, local configuration, both
-admission checks, hub failure handling and teardown reset. These
-establish the hardware scope and user-visible consequence. |
-| 9 | Read the local stable rules. Ran the extracted patched reservation
-helper and allocation branch over initial counts 0–64, with the quirk on
-and off and allocation set to succeed or fail. All 260 cases passed
-checks on the final count, allocation attempt, return value and balanced
-mock lock. **Unverified:** patched-kernel behavior on physical Panther
-Point hardware, field incidence, and deliberate triggering by an
-unprivileged process. |
+## Phase 4: Mailing list
+
+`b4 dig -c` could not be used: this commit is not in the local history,
+so there is no hash to look up. The Link message-id was used instead.
+
+**Step 4.1**
+Record: Submission is https://lore.freedesktop.org/nouveau/2026081320480
+3.2097176-2-lyude@redhat.com/ — `[PATCH RESEND v7 1/5]`. Cover letter: h
+ttps://lore.freedesktop.org/nouveau/20260813204803.2097176-1-
+lyude@redhat.com/ (“Enable atomic modesetting by default”). Revisions
+visible in the changelog and on lore: the same two-line fix is in v5,
+v6, v7, and RESEND v7. Earlier review notes in the patch:
+- v3: do not use devm; it breaks unbind (Sashiko)
+- v5: rebasing error fixed; error handling returned to the direct
+  `kfree` because a second `drm_driver` allocation was dropped
+
+The fetched v7/RESEND pages show the patch and no public NAK. The
+applied commit adds Reviewed-by: Dave Airlie. No reviewer asked for Cc:
+stable in the text that was retrieved.
+
+**Step 4.2**
+Record: To: dri-devel, linux-kernel, nouveau. Cc: Maarten Lankhorst,
+Simona Vetter, Maxime Ripard, Danilo Krummrich. Openwall’s copy of the
+resend also lists David Airlie and Thomas Zimmermann. The DRM and
+nouveau maintainers were on the submission.
+
+**Step 4.3**
+Record: No bugzilla, syzbot, or user crash report. The bug was found by
+code review. Severity is from the code path, not from a reporter.
+
+**Step 4.4**
+Record: Series of 5, all in `nouveau_drm.c` (cover letter: +71/−45
+overall). Only patch 1 is this fix. Patches 2–5 print `nouveau.atomic`,
+rework `drm_driver` selection, restrict atomic to NV50+, and turn atomic
+on by default. Those are a behavior change and are not required for this
+fix.
+
+**Step 4.5**
+Record: A stable-list search for this subject did not turn up a stable
+discussion or a reason it was rejected. kernel.org lore itself returned
+an anti-bot page to a direct fetch; the thread was read from
+lore.freedesktop.org.
+
+## Phase 5: Code semantics
+
+No semcode tools are available in this session. Call sites were found
+with search and direct reads.
+
+**Step 5.1**
+Record: Function modified: `nouveau_drm_device_new()`.
+
+**Step 5.2**
+Record: Two callers, both probe paths:
+- `nouveau_drm_probe()` (PCI driver `.probe`) at line 886
+- `nouveau_platform_device_create()` (Tegra platform device) at line
+  1470
+
+Not an interrupt or syscall hot path. Reachable when nouveau binds a
+device.
+
+**Step 5.3**
+Record: On the fixed path the function calls `kzalloc_obj()`,
+`drm_dev_alloc()`, then `kfree()`. `drm_dev_alloc()` →
+`__drm_dev_alloc()` → `drm_dev_init()`, which can fail with `-ENOMEM`
+(device, inode, minor, GEM, unique name, managed action), `-ENODEV` (DRM
+core not initialized), or `-EINVAL` (missing parent or illegal driver-
+feature mix). Both callers pass a real `struct device`, so the missing-
+parent case is not hit from these call sites.
+
+**Step 5.4**
+Record: PCI/Tegra probe → `nouveau_drm_device_new()` → `drm_dev_alloc()`
+failure → `nouveau_drm_device_del()` → `drm_dev_put(ERR_PTR)` →
+`kref_put()`. Userspace does not call this directly. It runs when the
+driver probes, including module load and device bind. An unprivileged
+user does not have a normal way to force this except by causing the
+allocation failure during a probe that is already happening.
+
+**Step 5.5**
+Record: The later failure labels in the same function still use `goto
+done` after `drm->dev` is a real pointer. Those paths are the ones
+`nouveau_drm_device_del()` was written for. No sibling copy of this
+`IS_ERR` + `goto done` pattern showed up in the two callers.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). The buggy `goto done` is at
+`drivers/gpu/drm/nouveau/nouveau_drm.c:751-753`. Introduced by
+`961ae5f9807bb1` in 2024, which is an ancestor of this checkout.
+
+**Step 6.2**
+Record: Clean apply. Local lines 748–756 match the patch context
+(`drm->nvkm = device`, `drm_dev_alloc`, `IS_ERR`, `goto done`, then
+`drm->dev->dev_private = drm`). No rework needed.
+
+**Step 6.3**
+Record: No earlier fix for this cleanup bug in this file’s history.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: DRM nouveau (NVIDIA GPU driver). Criticality: IMPORTANT for
+machines using nouveau, not core kernel.
+
+**Step 7.2**
+Record: The file is still actively changed in this tree (GSP, PM, leak
+fixes). The buggy cleanup itself has been stable since the 2024
+refactor.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. PCI NVIDIA GPUs probed by nouveau, and Tegra
+platform devices behind `CONFIG_NOUVEAU_PLATFORM_DRIVER`.
+
+**Step 8.2**
+Record: Trigger is `drm_dev_alloc()` failing during probe. The realistic
+cause is allocation failure inside DRM device setup. It is not the
+success path and not a typical boot. When it happens, it is
+deterministic, not a race. An unprivileged user is not the usual
+trigger.
+
+**Step 8.3**
+Record: Failure mode is an oops: `drm_dev_put()` dereferences the error
+pointer in `kref_put()`. Probe is process context, so the oops hits the
+probe task; with `panic_on_oops` it panics the machine. That replaces a
+clean `-ENOMEM`/`-ENODEV` probe failure. Severity: HIGH (oops on a real
+error path; trigger is uncommon).
+
+**Step 8.4**
+Record: Benefit is stopping a probe oops on every nouveau bind that
+fails DRM device allocation. Risk is very low (two lines, failure path
+only, callers already expect `ERR_PTR`). Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+
+For backporting:
+- Deterministic invalid-pointer dereference in `drm_dev_put()` when
+  nouveau probe cannot allocate a DRM device.
+- Bug is in this tree and has been since `961ae5f9807bb1`.
+- Fix is two lines, matches the local function, and leaves the success
+  path alone.
+- `kfree(drm)` matches ownership: the wrapper is the only object this
+  function owns at that point; callers free `nvkm`.
+- Reviewed by Dave Airlie; nouveau maintainer was Cc’d; earlier review
+  dropped a devm approach that would have broken unbind.
+- Does not depend on the atomic-by-default patches.
+
+Against backporting:
+- No user or syzbot report; found in review.
+- Trigger is allocation failure during probe, so it is uncommon.
+- It shipped inside a five-patch feature series. Only this patch belongs
+  in stable. The other four change the atomic default.
+
+Unresolved: no public reply text on the RESEND v7 page beyond the patch
+itself; the Reviewed-by is in the commit that was submitted for review,
+and that commit object is not in this checkout. kernel.org lore blocked
+a direct fetch. Neither gap changes the code-level result.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The error-pointer path is visible
+   in the local function and in `drm_dev_put()`. The patch went through
+   v3–v7 with review comments incorporated. Dave Airlie reviewed the
+   committed form. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Nouveau probe oopses
+   instead of failing when `drm_dev_alloc()` fails.
+3. Important issue? PASS. Kernel oops on device probe. Severity HIGH,
+   not a routine warning.
+4. Small and contained? PASS. +2/−1 in one function.
+5. No new features or APIs? PASS. The atomic-default work is other
+   patches in the series.
+6. Can apply to this tree? PASS. Context matches v7.3.6.
+
+**Step 9.3**
+Record: Not a device-ID, quirk, DT, build, or documentation exception.
+It qualifies as a normal bug fix.
+
+**Step 9.4**
+
+Backport this patch to v7.3.6. It stops `nouveau_drm_device_new()` from
+handing `drm_dev_alloc()`’s error pointer to `drm_dev_put()` during PCI
+and Tegra probe. The change is small, matches this tree, and does not
+need the rest of the atomic-modesetting series.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the given commit: Reviewed-by
+  Dave Airlie, Link message-id
+  `20260813204803.2097176-2-lyude@redhat.com`. No Fixes:, Reported-by:,
+  or Cc: stable.
+- [Phase 2] Read `nouveau_drm_device_new()` and
+  `nouveau_drm_device_del()` in `drivers/gpu/drm/nouveau/nouveau_drm.c`
+  (lines 715–799). Failure path is `goto done` →
+  `drm_dev_put(drm->dev)`.
+- [Phase 2] Read `drm_dev_put()` / `__drm_dev_alloc()` in
+  `drivers/gpu/drm/drm_drv.c`. `drm_dev_put()` dereferences any non-NULL
+  pointer; alloc failure frees the container and returns `ERR_PTR`.
+- [Phase 2] Read `kref_put()` in `include/linux/kref.h` and `struct
+  drm_device.ref` in `include/drm/drm_device.h`.
+- [Phase 2] Read both callers (`nouveau_drm_probe`,
+  `nouveau_platform_device_create`): on `IS_ERR` they only
+  `nvkm_device_del()`.
+- [Phase 2] Read `nvif_mmu_dtor`, `nvif_device_dtor`,
+  `nvif_client_dtor`, `nvif_object_dtor`, `nvif_user_dtor`,
+  `nvif_parent_dtor`, and `mutex_destroy`. Zeroed nvif objects are not
+  constructed; the oops is the `drm_dev_put()` call, which happens
+  first.
+- [Phase 3] `git blame -L 748,756` → `961ae5f9807bb1`. `git merge-base
+  --is-ancestor 961ae5f9807bb1 HEAD` succeeded. Same check against v6.12
+  succeeded.
+- [Phase 3] `git log --oneline -20 --
+  drivers/gpu/drm/nouveau/nouveau_drm.c` and `--grep` for the subject:
+  fix not present. Lyude Paul has other nouveau commits in this tree.
+- [Phase 3] `git cat-file -t 9b388fc3d0e63a4f5b022d326151e176e8d82e25`
+  is a commit; `git merge-base --is-ancestor` of that base vs HEAD
+  failed. Local hunk text still matches the patch.
+- [Phase 4] `b4 dig` not run: commit is not in this git history. Fetched
+  the RESEND v7 patch and the 0/5 cover letter from
+  lore.freedesktop.org. v5–v7 carry the same diff. v3/v5 changelog
+  records Sashiko’s devm objection. Stable-list web search found no
+  discussion of this patch. Direct kernel.org lore fetch hit an anti-bot
+  page.
+- [Phase 5] `nouveau_drm_device_new` references: definition plus the two
+  probe callers only.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy lines are present; grep
+  shows the fix is not.
+- [Phase 8] Failure mode is from the code path above (invalid
+  `kref_put`), not from an executed oops.
+- UNVERIFIED: No runtime repro of the oops. No separate mail reply from
+  Dave Airlie was fetched; Reviewed-by is taken from the commit message
+  under review.
 
 **YES**
 
- drivers/usb/host/xhci.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/nouveau/nouveau_drm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index e1d13f800c3c0..e2d173eba5e4b 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -4245,6 +4245,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 	 */
- 	if (!xhci_alloc_virt_device(xhci, slot_id, udev, GFP_NOIO)) {
- 		xhci_warn(xhci, "Could not allocate xHCI USB device data structures\n");
-+		if (xhci->quirks & XHCI_EP_LIMIT_QUIRK) {
-+			spin_lock_irqsave(&xhci->lock, flags);
-+			xhci->num_active_eps -= 1;
-+			spin_unlock_irqrestore(&xhci->lock, flags);
-+		}
- 		goto disable_slot;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 6424d0fa1f39b..8a1269ea336b3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -755,7 +755,8 @@ nouveau_drm_device_new(const struct drm_driver *drm_driver, struct device *paren
+ 	drm->dev = drm_dev_alloc(drm_driver, parent);
+ 	if (IS_ERR(drm->dev)) {
+ 		ret = PTR_ERR(drm->dev);
+-		goto done;
++		kfree(drm);
++		return ERR_PTR(ret);
  	}
- 	vdev = xhci->devs[slot_id];
+ 
+ 	drm->dev->dev_private = drm;
 -- 
 2.53.0
 
