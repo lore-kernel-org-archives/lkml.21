@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817611;
-	b=XCh/A8O/dH0KGciYt9Phj01XI77n5uWAQ5c7uUBKg8ofJpLJ8xpAqeel3i/h+PXcFd3j
-	 FNIEyJfegTjMuSh39rw1YdItQHcFmPZlK7Ivo9RCPGSl4706sPDwWNlMPsgOUVjxxzKfI
-	 p85q1jfkEnWbV5m4TdnZYZuh2fIZdK2lnaraDhs6NMDTfX5RwVRygoI39U0EKvItvs26o
-	 SZczYbc7XxvG9YD1w9rEA3wOAAqdhsqSzLdS4D3Ei5UIugFuyVravwWvOUpldnOp2abFL
-	 BME2ECUI6NPvq3vHE+c37STO8qIGV0PLCa/Zt9HzZcnq5Jm/bdEKog7VfZCWv08T4KA==
+	t=1797817637;
+	b=eVBkSg385gikyT1RhIN3ASyTAC4AJSvGFyON9UviABLTRFYbtpHKXXtsdoxwfgYIH4dD
+	 OthZqqn92tbq1SCo27RPAbKc479xddD8WNjn2vkcGnvacROTTmR9oBv8YilahSKIbtSjz
+	 Ozfq7JoJM1F7qClGGmoF3Ghh+5PsdU9+jqMYeSDa/spxkMIOhs2Wtz2qkP80KcZDCp0oy
+	 0tGSUvYFfF6p/0gcW3zslons77ZhY3EYuyCf8CrJp4Nrc0zLLHyi8zPNP+fkbv1fStzLU
+	 Exror/LKfBn/3UWePfzrVFTpQw1qhKqUKo/3nfDzHmt2WFEn004mJK2TR3Y/NB3YiVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817611;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=qBEGzYD5HVQstHjfrtNC1r4qeUPOGMnC6/lpPpTMFwU=;
-	b=mgm+a76xDre+WvgiZz5XpnjALGEmk4hZou/ESuUijqI6jDQ2t+ukh6YjIimO73U8ke0x
-	 WG16y87L0O9KfDhDJl63FtL64B3JEpzWSN3vqw39VLtmBcEwSWwoQ7PS06l+9NOI9Fl7i
-	 E7hwBQMBcy8CFPdXmsZVy7a1bQr/r52YBTs0kD3xZJgMlLH3dOB7HhoAMTvx1a+TlPghB
-	 YZKTDenBn7bTQHr+WxKHfuh1enqcQbUUCgc6hZz0LZb/fbWxLAxUcDx3MwdKdY/bP7W8R
-	 lXNg8sYCaUl5t3tMT46aH5q9rG2BuExwzATZ17Dg1cwe0fY4MBxS5U19U8nNilPGnUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817637;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UTjw+VajbGOMBcUCpknC2DPfNF86bhwygxQ+eryLvSE=;
+	b=L/6du39XOdd2YsihpRxNga6SZqQUr+M9gLIuik6bH1BnJ8pgNAoPfCpUmk/XKp8/dNK9
+	 vRlXWmH/enihNqF5e8mbrFyakcnp6zTZoNPP62oCgGALySu1AAktZkbnAyZTYaSCf1dry
+	 EktMXaZrv7fR+tY3Uus+CALtoqZA41eq7rEtmDIwtdX7+eYZF5Rj8hkRv6dKUI2EmHY/G
+	 wkd8+/FQ2b/T+9I14L9B3vH2/f5ql4/vCqcPXD1N2zMx/Yga2xdtUrMuFA34E1fjPCgzq
+	 dAoGvP0SEZSpMmOf2nPrTQE2MWnszen1ixQz6+WBU2rpn25wPeQ6E/SSiPCGBIxP7lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BomzwHlo;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfh1OMES;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4C4606A31A;
-	Mon, 21 Dec 2026 01:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773E9606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BomzwHlo
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=qBEGzYD5HVQstHjfrtNC1r4qeUPOGMnC6/lpPpTMFwU=;
-	b=BomzwHloxLRwVwRTXLoHeEUDZeNlw3WPCbkOlGhi9od0eWQbsC4bSMOzgmzN9YjVb/Fdi1QJp
-	XGrgLwogq1MM5uzQkIqV0obxj7H1vaMsMi+kjMlIoMpByGbtcYvW1ITSnZqYB6lCv/JizYv9afs
-	peIxTC/qZEbElqtEsTsFuxs=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jt1KQ5mBYz1cyS7;
-	Mon, 21 Dec 2026 09:44:58 +0800 (CST)
-Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
-	by mail.maildlp.com (Postfix) with ESMTPS id 7511640578;
-	Mon, 21 Dec 2026 09:46:40 +0800 (CST)
-Received: from [10.67.121.110] (10.67.121.110) by
- whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 21 Dec 2026 09:46:39 +0800
-Subject: Re: [BUG] vfio/hisilicon: two bugs in the migration restore path
- (with fixes)
-To: James Widner <jameswidner2@gmail.com>, Alex Williamson <alex@shazbot.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>, Shameer
- Kolothum <skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
-	<kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Giovanni Cabiddu
-	<giovanni.cabiddu@intel.com>
-References: <CANY+HFdQd4r1NAkvw60mM=d755_xEWmN65drt7n76e0J3WvHUQ@mail.gmail.com>
-From: liulongfang <liulongfang@huawei.com>
-Message-ID: <c4a94d5c-a0cd-979f-27ba-613e670a37b2@huawei.com>
-Date: Mon, 21 Dec 2026 09:46:38 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
- Thunderbird/60.8.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfh1OMES
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178E71F000DA
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:47:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797817637;
+	bh=UTjw+VajbGOMBcUCpknC2DPfNF86bhwygxQ+eryLvSE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Vfh1OMES0KyIf+TpuW1rYOViHPO+0FkhyDSsz0mGWK+rlEZuTRbBp/zOV8YvepmOj
+	 2G7iGzImDtUYj8hT/V6GiaoDnz8hjPcfgu8I/ByRVfh8JH4E0rFmZmBZD/ZhRTPm0y
+	 ZRsKmYn9zgyUAmMK9juJGZZ3IfM63RO5n5kJefRnZu/bmyK9DzCqzxa2thA9TYnLJn
+	 3WNxN0FuB5ldt81+beYtHIRU0RMyCV2VIJPIVlT6fptPxhIMZdAIFsAnMgrYqT2V13
+	 eWOsJtMOuL5uXe8YTmLWsE+C/bAMsnn/SZZOBLbtefGN0xDHNETW4TEzb7zGk+A0Sv
+	 IARGa8XeAJNeA==
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4410065a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:47:17 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEU8khFnq7JQbivS3WVkMNat2mxl20UHcHlwz7SCVrn2LzFjVxOwP8e5fj3ypodvWxRSoh0mE/S3F4uoKk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEr4qyeGrloC4FBhqDeaWvPMQ5WWnkc6Mk5XLebyZnKokiFLjyW
+	cBvhR+dCXsjjK7KehHfuNfAiRRGnyppv0D2b6zxBsc6txCo9zuJg1/S7fKuL++Da7rTBD+vBQi5
+	iMrshEgAsMd6tt79YtXVAlxWHTdan9rI=
+X-Received: by 2002:a05:6402:1d48:b0:6d1:4fda:be9e with SMTP id
+ 4fb4d7f45d1cf-6d14fdac095mr202848a12.37.1797817635761; Sun, 20 Dec 2026
+ 17:47:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,54 +59,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CANY+HFdQd4r1NAkvw60mM=d755_xEWmN65drt7n76e0J3WvHUQ@mail.gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemk100014.china.huawei.com (7.152.184.20)
+References: <20261220092856.917494-1-andrey.misyrov@gmail.com>
+In-Reply-To: <20261220092856.917494-1-andrey.misyrov@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 21 Dec 2026 10:47:02 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-_y-=ut0Mt56Gvfd6GjSqZJ76wU+NGQ-rnmntTW2JXYQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r0MPrmtFi5EnNgd2TmWtE_ON2txL3T7y61pvhMBwo9RAyZmDj3CNmlvHg
+Message-ID: <CAKYAXd-_y-=ut0Mt56Gvfd6GjSqZJ76wU+NGQ-rnmntTW2JXYQ@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: do not overwrite a delivered ipc response
+To: Andrey Misiurov <andrey.misyrov@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Steve French <smfrench@gmail.com>, 
+	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/21 7:24, James Widner wrote:
-> Hello,
-> 
-> I found two bugs in the hisi_acc VFIO migration path, fixed by one series
-> of two patches.
-> 
->   - Patch 1: on restore, a write is added to the stream before it is
->     checked; a failed compatibility check only makes that write fail, and
->     the data is restored anyway.
->   - Patch 2: two writes to one resume file both pass the size check before
->     migf->lock, and the second copies up to 176 bytes past vf_data.
+On Sun, Dec 20, 2026 at 6:29=E2=80=AFPM Andrey Misiurov
+<andrey.misyrov@gmail.com> wrote:
 >
-
-Hello,
-
-Could you please post the code changes as proper patches, in the format the
-community expects — plain-text patches inline, one per email, each with a
-commit message and a Signed-off-by line?
-
-We are unable to do any analysis without the actual patch.
-
-Thanks.
-Longfang!
-
-> The attached report explains each one, the affected paths and versions, and
-> what was tested: a KASAN guest running the real function, unfixed and with
-> the fixes, with controls. The attached diff is the proposed fix for review;
-> it is not a DCO-signed formal patch.
-> 
-> I would appreciate your assessment. Please retain reporter attribution to
-> me in any resulting commit.
-> 
-> This finding was researched and validated with substantial assistance from
-> LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic, Claude
-> Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission and take
-> responsibility for it.
-> 
-> Thanks,
-> -JWW
-> 
-> Attachments:
->   VFIO-HISILICON-RESTORE-REPORT.pdf
->   VFIO-HISILICON-RESUME-WRITE-RACE-REPORT.pdf
->   PROPOSED-FIX.diff
-> 
+> handle_response() sets entry->response to NULL before it checks the
+> response type, and it allocates the new buffer without freeing the old
+> one.
+>
+> The messages of one netlink sendmsg() are handled back to back. If the
+> waiter in ipc_msg_send_request() has not taken ipc_msg_table_lock yet,
+> a second message with the same handle still finds the entry:
+>
+> - a reply of the expected type replaces the first reply, which leaks;
+> - a reply of another type sets the response to NULL and is ignored.
+>   The first reply leaks, and the request fails: the waiter gets NULL,
+>   and may sleep until IPC_WAIT_TIMEOUT first.
+>
+> ksmbd.mountd sends one reply per request, so this needs a buggy or
+> misbehaving daemon with CAP_NET_ADMIN. kmemleak reports the lost reply
+> when a duplicate login reply arrives in this window:
+>
+>   unreferenced object 0xffff888042ed1e00 (size 192):
+>     comm "python3", pid 20399, jiffies 4299988025
+>     backtrace (crc 5dc9dc02):
+>       kmemleak_alloc+0x61/0xd0
+>       __kmalloc_node_noprof+0x4e5/0x750
+>       __kvmalloc_node_noprof+0x15a/0x210
+>       handle_generic_event+0x32c/0x640 [ksmbd]
+>       genl_family_rcv_msg_doit+0x216/0x340
+>       genl_rcv_msg+0x4bc/0x850
+>       netlink_rcv_skb+0x150/0x420
+>       genl_rcv+0x38/0x60
+>       netlink_unicast+0x5b2/0xa80
+>       netlink_sendmsg+0x8b2/0xea0
+>       __sock_sendmsg+0x1ab/0x200
+>       __sys_sendto+0x1eb/0x300
+>
+> Check the type first, and ignore a reply for an entry that already has
+> one.
+>
+> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
+d tranport layers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Applied it to #ksmbd-for-next.
+Thanks!
