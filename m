@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813682;
-	b=XXqzqwKpoMixOvFupWTLU2mSl5x87rtzHQ0TjOycFeIXERMheA3a+d2ChoFTZnDk0vFX
-	 d0fOCO+sFaS+vxSabUMk3ChKYDvh8CzQ10wmCiw18QByIQGaJO3ljc/h3AQ+krLvPIDo6
-	 0dH+5U6HgEfweWuPJmQlJi+bAOEUlPfJSZ3/0JgEGG2lpHq1T4H1iU25pP1T4Zc7GX7lR
-	 1ea0p71iF4QBlqC3hJH14JsWYlDqQe0aFomsw7SOvW4j90nELtYEz4FOAx4z8hiCrQC6J
-	 t+aW8rivo7fNCKOEIqz8RUa2T0py9Dlv0qreWAC39l2DsqabsSOU/vzw7VfCP3xheiw==
+	t=1797813841;
+	b=y2ju9r13LHQ8lplOR6caa7pZfFQBUFUUDnxRom0UpbWi1z24fs/4SwX7LWNfP9uc72LY
+	 YQZM9HSTqsBiAhxzjc4pWe9OnJOxPr3AOn2EiIpwRhVJNBJUhJ8E/wMcCFnjSMYcbLepv
+	 KkTYW0iwhpEJg/cts9IS3Zhd3Khcgmx/6+V3tdXd21/tV9qxommwS9j7/xR/tEgz/NfBf
+	 VXYnKAYFAI0GTKmpQemTRBma3uNjj6XuNGMk6qXjMiKho06qKKbF3tOSzk5QfnMohvP9A
+	 6dm1kHWj3HePJrKxLAmYymr/hcbx2wzTqPJU7cz7c4choteak/ek/2Pspm8/16roCwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813682;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=zkqXHvY28LYooX9GGG92orwp/I4h832YSw3bR53BCbc=;
-	b=ZoqIqXSWwbpZN63pQ94nDtqI/K/ySLcapx8iKBz98eRJthTOJqz/VM75NYK/5yjTK5qz
-	 WU0wHc5IGCJSch6BKqHjx1i/n6nHgTqkn7GI14PLT3f0rLu4/UgL1p8i+MH/fwtJIIKEQ
-	 PQmTl2DLiuEJJ9hLYM/HTZWZKqXZaPpVSNhN2FClI1a3lbklTTcopai6O64IDH90nV7lt
-	 CDxDRU85PLqgjqetOQZrAFSSVNSAoIT11pWIpfddZ2So5+JnWY3KouSS1/A/3fN0AJ17v
-	 qQFkFjo0IdFCaQymrPHp8KiTV41rOeJq96qZStZjKU6ovfQF/IqA+dTR2uPRlWwtP0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813841;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=FpJXpZTKrKAFjsoiAYzWRZqh/4cevb3N7vYFJVi9CSU=;
+	b=ekNUF7Sl/BSmWY7uav89yQ5/0ZG3NRI2XqRBM0YgukujHNiv//xXLX9KCfre4WEcjATB
+	 5aQDqMhdZDk+BoPr1kl+lH4R+WNDWy8RZSYfAM+P4v1KNIJsCgHQ/u4eqdKzoDuJl14rh
+	 uI6IIYpwsCHbL6MoSer13QaMHEbeUDP0qQXLvOH8cKpmpJrBoLB8oA5p1tgurTjcSo3NO
+	 BdAb1QWFtjFKP5qIoWMSmydBFxPFku7kFBo88dTNkiofMGLk/NbmiJApjcFI85mBh57eW
+	 jb+dPCwPflLWQ/bBjV05qXeaebAiaD2MQkQBtkV+JbjwgwmsrwAXq4xWCmC1wpgol/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ElDytkNL;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8340606A32F;
-	Mon, 21 Dec 2026 00:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8340606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ElDytkNL
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 8C01140105;
-	Mon, 21 Dec 2026 11:41:15 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797813675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=zkqXHvY28LYooX9GGG92orwp/I4h832YSw3bR53BCbc=;
-	b=ElDytkNLsCAueZVW6CUs0F1TF0Ttu5XwOVBlYhd6QBw0DQYrtcmTAlAfgnM76dRnqzL6q2
-	zz1ULkLL3S2oQFxlNBc+ZRb7URgaK5lMQ7i4+EAGEUt990eAMaZ/Jt36gEN9KtxysInwc0
-	PX/9LZSCDmVY3/3m7b8U6UNBGmFQ896dApWGallkrtKrYdtCxxuP3R3o6Z00ucgdwPM0Mm
-	dR8L5FLmTf84QnGR24/8dbMrBtY+Z1wo2bhdNb4ehjr1zGjp8GH+3h7Vj2dv7Ua6Hp7g50
-	+iTi3UP6puHYdd7OIs+uJvdk+Ergx8zy16IDklnACvynod86Qr4Pyvf6/PMq4g==
-Message-ID: <86bc7221653b19ef4d6e9050cc0ba6b07ea81302.camel@d-silva.org>
-Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
- OHCI
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>,  Samuel Holland <samuel@sholland.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern	
- <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
- =?ISO-8859-1?Q?Jos=E9?= Rolim Braga Filho	 <paulojjj@gmail.com>, Arnd
- Bergmann <arnd@arndb.de>, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 11:41:15 +1100
-In-Reply-To: <20261221012958.49b9dcef@ryzen.lan>
-References: <20261220223254.3478569-1-alastair@d-silva.org>
-		<20261220223254.3478569-2-alastair@d-silva.org>
-	 <20261221012958.49b9dcef@ryzen.lan>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326DD606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326DD606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-86520115f81so1631275a34.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:44:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797813840; x=1798418640;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FpJXpZTKrKAFjsoiAYzWRZqh/4cevb3N7vYFJVi9CSU=;
+        b=v9W83sbrBqftDAVnVNVPM73zaCnJuaY/Mte5neywbEQaC59HONRorKCBsj7q9wl6+Z
+         PhSly6QyxQGwz62z1SAkElxvTCAbotLAuBL9BdPMu8kb4Asw9J8SGBvRehM8yw+cxl4E
+         6pWdPbVUO/twLu1ZgrlLDmqZw4iC6dX3ZG2byZadCW6hKIyQNWKaOcmhF5ybqutUXgcU
+         uKR1MlB3y7znBkwq6txqW8CU+EvcctgLQxIKfIy4xuWbzXxuFmj0eRj+rfP2TSIFrxps
+         3HjshAQk1iUFTFEHfbv1nA1d07lTpP9CXB0KOL1uRJBkTuhGlfsA8kuJVeNAuDA95B7T
+         j+3g==
+X-Forwarded-Encrypted: i=1; AL+hErF9qlNncJBOFmlfv/TuVwui/hy2akh7ImNHaff+qfDQzz2LiP2IOLXbo/MOA0rYCwz2dcqi+beuzgaqZVU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+0LsqfoC/d802fGfPRqGgNGZiXTO51E+sAetNaVZhf81t9JYG
+	9tk96lnYun2VlspxrBdy96/n53PtACucYUFlseETfL9penUgLJNfOPNlauk2YU+eWkrOzsTuW6F
+	eivDHP0PQVmdCR3pssY5Nxv3h8dbjWs56uTVRvKFho44n8PxT3LEYZawoEts=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,97 +58,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:2391:b0:582:4a0d:8cd3 with SMTP id
+ 5614622812f47-58542f1d96cmr4923014b6e.44.1797813840135; Sun, 20 Dec 2026
+ 16:44:00 -0800 (PST)
+Date: Sun, 20 Dec 2026 16:44:00 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b287650.17e21be8.380889.01f6.GAE@google.com>
+Subject: [syzbot] [perf?] WARNING in hrtimer_forward (5)
+From: syzbot <syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com>
+To: acme@kernel.org, anna-maria@linutronix.de, frederic@kernel.org, 
+	irogers@google.com, kan.liang@linux.intel.com, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
+	netdev@vger.kernel.org, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
+	tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 2026-12-21 at 01:29 +0100, Andre Przywara wrote:
-> On Mon, 21 Dec 2026 09:32:47 +1100
-> Alastair D'Silva <alastair@d-silva.org> wrote:
->=20
-> Hi,
->=20
-> > Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
-> > controllers.
-> >=20
-> > Each controller uses its peripheral clocks, resets, PHY, and the
-> > MSI-Lite2 power domain for MBUS DMA access.
-> >=20
-> > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> > ---
-> > =C2=A0.../usb/allwinner,sun60i-a733-ehci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 | 78 +++++++++++++++++++
-> > =C2=A0.../usb/allwinner,sun60i-a733-ohci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 | 73 +++++++++++++++++
-> > =C2=A02 files changed, 151 insertions(+)
-> > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwinne=
-r,sun60i-a733-ehci.yaml
-> > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwinne=
-r,sun60i-a733-ohci.yaml
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a73=
-3-ehci.yaml
-> > b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-> > new file mode 100644
-> > index 000000000000..51d46b576b2c
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.=
-yaml
-> > @@ -0,0 +1,78 @@
-> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml=
-#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: Allwinner A733 USB EHCI Controller
-> > +
-> > +maintainers:
-> > +=C2=A0 - Alastair D'Silva <alastair@d-silva.org>
-> > +=C2=A0 - Chen-Yu Tsai <wens@kernel.org>
-> > +=C2=A0 - Jernej Skrabec <jernej.skrabec@gmail.com>
-> > +=C2=A0 - Samuel Holland <samuel@sholland.org>
-> > +
-> > +allOf:
-> > +=C2=A0 - $ref: usb-hcd.yaml#
-> > +
-> > +properties:
-> > +=C2=A0 compatible:
-> > +=C2=A0=C2=A0=C2=A0 const: allwinner,sun60i-a733-ehci
-> > +
-> > +=C2=A0 reg:
-> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
-> > +
-> > +=C2=A0 clocks:
-> > +=C2=A0=C2=A0=C2=A0 items:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Companion OHCI AHB bus c=
-lock
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: EHCI AHB bus clock
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Companion OHCI 12 MHz mo=
-dule clock
->=20
-> But having just three clocks would be supported by the existing generic
-> binding? So in this case Rob's comment on v2 to use a separate binding
-> wouldn't apply, since he was apparently aiming at not wanting to
-> support more than 4 clocks?
->=20
-> The fact that patches 2 and 3 do not add anything to the driver code
-> except the compatible seems to support that.
->=20
-> So can't we use the existing generic binding, add the platform
-> specific compatible, but keep the generic fallback? This would also
-> mean no driver changes at all - as we always did in the past with new
-> Allwinner SoCs, at least for the host controller part.
->=20
-> Cheers,
-> Andre
->=20
+Hello,
 
-Yup, your right.
+syzbot found the following issue on:
 
-I will wait for any other review comments on v4, then switch back to the
-generic bindings with the generic-ehci/generic-ohci fallbacks and drop the
-driver patches in v5.
+HEAD commit:    db76e4b3b62c Merge tag 'bpf-fixes' of git://git.kernel.org..
+git tree:       bpf
+console output: https://syzkaller.appspot.com/x/log.txt?x=10bec9e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=ef889e7199356cfa917c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Cheers,
+Unfortunately, I don't have any reproducer for this issue yet.
 
---=20
-Alastair D'Silva
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/376daf5ef9ad/disk-db76e4b3.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/a518ed4c047a/vmlinux-db76e4b3.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/169c13118afe/bzImage-db76e4b3.xz
+
+The issue was bisected by AI to:
+
+commit bc4394e5e79cdda1b0997e0be1d65e242f523f02
+Author: Kan Liang <kan.liang@linux.intel.com>
+Date:   Fri Jun 6 19:25:46 2025 +0000
+
+    perf: Fix the throttle error of some clock events
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=f195c061-ecd6-49f6-9f61-ee2226d8917b
+
+AI-generated root cause summary:
+In `kernel/events/core.c`, `perf_swevent_cancel_hrtimer()` skips calling
+`hrtimer_try_to_cancel(&hwc->hrtimer)` whenever `hwc->interrupts ==
+MAX_INTERRUPTS`. If a sampling `task_clock` or per-task `cpu_clock` perf event
+is throttled (for example via `perf_event_throttle_group()`), its hrtimer
+remains queued on the old CPU even after the task schedules out and migrates to
+another CPU. On the new CPU, `event_sched_in()` unthrottles the event, clears
+`PERF_HES_STOPPED`, and calls `perf_swevent_start_hrtimer()` ->
+`hrtimer_start()` concurrently with the stale hrtimer firing
+`perf_swevent_hrtimer()` on the old CPU, causing `hrtimer_start()` to re-enqueue
+the timer (`timer->is_queued = HRTIMER_STATE_ENQUEUED`) before
+`perf_swevent_hrtimer()` calls `hrtimer_forward_now()` and hits
+`WARN_ON(timer->is_queued)`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef889e7199356cfa917c
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
+
+------------[ cut here ]------------
+timer->is_queued
+WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099, CPU#0: syz.8.5908/31049
+Modules linked in:
+CPU: 0 UID: 0 PID: 31049 Comm: syz.8.5908 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099
+Code: 4c 89 33 48 8b 04 24 eb 07 e8 0a 17 14 00 31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 ef 16 14 00 90 <0f> 0b 90 eb df 48 89 e8 4c 09 f8 48 c1 e8 20 74 0a 48 89 e8 31 d2
+RSP: 0018:ffffc90000007b40 EFLAGS: 00010002
+RAX: ffffffff81b53e81 RBX: ffff8880505eadf8 RCX: ffff88807e118000
+RDX: 8000000001000001 RSI: 0000000001000001 RDI: 0000000000000000
+RBP: 00000000000013d8 R08: 0000000001000001 R09: 0000000000000000
+R10: ffffc900000078e0 R11: ffffffffa0406688 R12: 0000000000002710
+R13: 0000010e5e9c2dac R14: 1ffff1100a0bd5c4 R15: ffff8880505eae30
+FS:  00007fc9d07b76c0(0000) GS:ffff8881233eb000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000000000000000 CR3: 000000004e122000 CR4: 00000000003526f0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff0ff0 DR7: 0000000000000600
+Call Trace:
+ <IRQ>
+ hrtimer_forward_now include/linux/hrtimer.h:331 [inline]
+ perf_swevent_hrtimer+0x4dc/0x650 kernel/events/core.c:12501
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x371/0xa10 kernel/time/hrtimer.c:2136
+ hrtimer_interrupt+0x4cd/0xaa0 kernel/time/hrtimer.c:2255
+ local_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1051 [inline]
+ __sysvec_apic_timer_interrupt+0x102/0x430 arch/x86/kernel/apic/apic.c:1068
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0xa1/0xc0 arch/x86/kernel/apic/apic.c:1062
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0010:lock_is_held_type+0x106/0x150 kernel/locking/lockdep.c:6021
+Code: 1c 00 00 b8 ff ff ff ff 65 0f c1 05 ac 2e d7 08 83 f8 01 75 25 9c 58 a9 00 02 00 00 75 39 41 f7 c4 00 02 00 00 74 01 fb 89 d8 <5b> 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc 90 0f 0b 90 48 c7
+RSP: 0018:ffffc9000d277068 EFLAGS: 00000206
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000046
+RDX: 0000000000000000 RSI: ffffffff8e93d2fa RDI: ffffffff8c8eba80
+RBP: 00000000ffffffff R08: ffffc9000d276def R09: 0000000000000000
+R10: ffffc9000d276de0 R11: ffffffffa0406688 R12: 0000000000000246
+R13: ffff88807e118000 R14: ffffffff909bd928 R15: ffff88807e118000
+ lock_is_held include/linux/lockdep.h:249 [inline]
+ depot_fetch_stack+0x31/0xa0 lib/stackdepot.c:503
+ inc_stack_record_count mm/page_owner.c:227 [inline]
+ __set_page_owner+0x140/0x4c0 mm/page_owner.c:363
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
+ alloc_pages_mpol+0x21e/0x390 mm/mempolicy.c:2520
+ alloc_frozen_pages_noprof mm/mempolicy.c:2591 [inline]
+ alloc_pages_noprof+0xb1/0x2b0 mm/mempolicy.c:2611
+ get_free_pages_noprof+0xf/0x80 mm/page_alloc.c:5581
+ __kasan_populate_vmalloc_do mm/kasan/shadow.c:364 [inline]
+ __kasan_populate_vmalloc+0x38/0x1c0 mm/kasan/shadow.c:424
+ kasan_populate_vmalloc include/linux/kasan.h:587 [inline]
+ alloc_vmap_area+0xd10/0x1410 mm/vmalloc.c:2154
+ __get_vm_area_node+0x200/0x2f0 mm/vmalloc.c:3289
+ __vmalloc_node_range_noprof+0x36e/0x16f0 mm/vmalloc.c:4120
+ __vmalloc_node_noprof mm/vmalloc.c:4221 [inline]
+ __vmalloc_noprof+0xd2/0x120 mm/vmalloc.c:4237
+ bpf_prog_alloc_no_stats+0x47/0x550 kernel/bpf/core.c:112
+ bpf_prog_alloc+0x3c/0x1a0 kernel/bpf/core.c:158
+ bpf_prog_load+0x81e/0x1e20 kernel/bpf/syscall.c:3078
+ __sys_bpf+0xd86/0xe00 kernel/bpf/syscall.c:6483
+ __do_sys_bpf kernel/bpf/syscall.c:6605 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6602 [inline]
+ __x64_sys_bpf+0xba/0xd0 kernel/bpf/syscall.c:6602
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fc9cf9a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fc9d07b7028 EFLAGS: 00000246 ORIG_RAX: 0000000000000141
+RAX: ffffffffffffffda RBX: 00007fc9cfc36478 RCX: 00007fc9cf9a9c99
+RDX: 0000000000000094 RSI: 0000200000000300 RDI: 0000000000000005
+RBP: 00007fc9cfa3c203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fc9cfc36510 R14: 00007fc9cfc36478 R15: 00007ffee78fcdb8
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	1c 00                	sbb    $0x0,%al
+   2:	00 b8 ff ff ff ff    	add    %bh,-0x1(%rax)
+   8:	65 0f c1 05 ac 2e d7 	xadd   %eax,%gs:0x8d72eac(%rip)        # 0x8d72ebc
+   f:	08
+  10:	83 f8 01             	cmp    $0x1,%eax
+  13:	75 25                	jne    0x3a
+  15:	9c                   	pushf
+  16:	58                   	pop    %rax
+  17:	a9 00 02 00 00       	test   $0x200,%eax
+  1c:	75 39                	jne    0x57
+  1e:	41 f7 c4 00 02 00 00 	test   $0x200,%r12d
+  25:	74 01                	je     0x28
+  27:	fb                   	sti
+  28:	89 d8                	mov    %ebx,%eax
+* 2a:	5b                   	pop    %rbx <-- trapping instruction
+  2b:	41 5c                	pop    %r12
+  2d:	41 5d                	pop    %r13
+  2f:	41 5e                	pop    %r14
+  31:	41 5f                	pop    %r15
+  33:	5d                   	pop    %rbp
+  34:	c3                   	ret
+  35:	cc                   	int3
+  36:	cc                   	int3
+  37:	cc                   	int3
+  38:	cc                   	int3
+  39:	cc                   	int3
+  3a:	90                   	nop
+  3b:	0f 0b                	ud2
+  3d:	90                   	nop
+  3e:	48                   	rex.W
+  3f:	c7                   	.byte 0xc7
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
