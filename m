@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873448;
-	b=XkQdLhYjL3hnu4a077oYsx6yjxHqIaneyyYw4sXLHiEIM3qIu/WEuUp6fhFMOAxk+tQU
-	 1Cf1e5Wau6OuoCf6VbWIS1j0cx7qLuFOLdC3Gllg2tGi9Gvz74u7K++e79NYiVYrlv9Y0
-	 aFP7npUIoCbVql5hZlK8b1s/0gOnab+pVgrebxJfXMioXgXYX+B8J5c9sI8OKdEl61Vo/
-	 1YNoBNUfWFXMWhCA8vubGYxPt27DG+mhC8NlFs/IZX4H/VpO6MDKWed2DPXrTxak+astK
-	 Dd69YOscorUkUNBYBwg+Y9YmRWckJePl4HaNsp2CY0H5RB4UKYgSFHErMvY3ktPJruQ==
+	t=1797873452;
+	b=3RNPyDxB5HIhgfbguZiPUlOICg6IUI/J27Ms4IU5jnQYzW22dv2P3CQHdTByYNVV/9gB
+	 1iWFRC5rRxHDg0gJIluzXc5Uwp7wDE8FwAb0mXxQnecu9zZf9FR4s9TYcezc3tgfHZV+C
+	 /AL5B37KHKplnkWrF1mEs8j9PbUuYoR8IQNx4xqlic5OxMyezoJlz3nyoY1K6sLDTk82K
+	 q7/7YRn0kZw+CWd46iwYDswUGYn9OSckmMTv8FWdaQ+AAu1m/pO0IBALA+j0Gb2I/fJLA
+	 AjHI4W5Mbp956ySzf8Q889QBRWYZ4e3Sbz7Po4Ble4xUMMsKRZS7KK5kVdULDBxkauA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jAVXRSRjYU68u0rDnAvw3ON0UKfE2cLGL0MiQSII4FE=;
-	b=RQzIcDlj6vxsKLaVh+qqfblSy3xXlI5vsc7z1rMl2egd0WSBRqz+oZl3NLHP6LCVtDcW
-	 Rw5fT+LWKZfqog3pby+klupmDUdvMVKjVvktepZlK3FRquxmTJeiR92Diq/P9V904UVf+
-	 WfDiOMyPnus6acCQLHH71SsD0n3GlMj9wu5+uENuyAlQCZ2l+ODL/CxHFIhGdFLKwail0
-	 MBbZ5+aqtz52cv31uuphrc8tHcsG1XmeVa59VY70OUx0+5NkVhBY193dfM7Fo17j//z5D
-	 LeL6cfhyO0CLI27PDW6fg0zr006W2v8eFNCmmDXqKiGZqVL/KK+GwlLEEsNgC2Q91qQ==
+	bh=HhRqV0XmVcvdx9lgUD7T0HjBKQS87Bh6IOjKUusFrbQ=;
+	b=xW2q7+MUxqVlVhKU2geU3m12PHMIpNGwc3tR0r9BYbO8Ri2i1gvmrM7Gqogsirq2RTCF
+	 Ly6+Zs4G+pP/JH6meksVoMHYaIHWEy876jjJzBSvJi0VxXMw9t9/VDWKy1FjIloOuD1EP
+	 AssoZiGwLaV/DY8swk5oJCult8PeI+2nm5hDAGmLoe9mDDHX6YN1QPLldYiSBaSPNiAjW
+	 d3D0uHNBbKifuvMiyUEM1SDyZleWVvW2nBrzk+NDw/U5uBIk83C1cgZtNr2oj0oUe5xUv
+	 45tdcgvcgYR2gm+eIpQNFys6xSmM1g2V/kjZtfevu6aGDfEFRG2H5MXdFpUzoKTuPFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpnNAwIe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7hmLEG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EC7606B848;
-	Mon, 21 Dec 2026 17:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA0606B873;
+	Mon, 21 Dec 2026 17:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpnNAwIe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543301F000D9;
-	Mon, 21 Dec 2026 17:17:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7hmLEG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A4B1F00AE9;
+	Mon, 21 Dec 2026 17:17:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873448;
-	bh=jAVXRSRjYU68u0rDnAvw3ON0UKfE2cLGL0MiQSII4FE=;
+	s=k20260515; t=1797873452;
+	bh=HhRqV0XmVcvdx9lgUD7T0HjBKQS87Bh6IOjKUusFrbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XpnNAwIeu0X9KlpKv7dkKvpZzOorhovLdYz3ldYCDXuNnU+XoUF1oiucRpkCzkXWJ
-	 2BOgD1Aj6IKlUR//6sCLZEgzmUnPNjeqBk1/RUdxLeRWoSxFH8JaMOcEBwtcih/NnM
-	 3UfxyIB/hwaaCiro4f3iK7HaEggAmQ5K+FUjfiF1G8jyxseUQICJWRax/wD4UdrkoI
-	 Lm+Uy3FJNjTyFJzAoAXiOqpzzGeP2jt93OsO/wdXkRqc5TQJk6OUqSk9HSkV57Af6i
-	 Xd1r3D7BsKcX2/EbBGb5Urh//xKYLlasY4PtxDRC74ihQa1HF7rmdFAhmUeOFVYPHo
-	 6v1z8l/qcBKUw==
+	b=QM7hmLEGovBs3vReYg8hGHNzMelXBY1WtKjMpWfMtqe+KBbw2ppdMiPaGKadhmbe1
+	 VFCIrdXjg+yquOOfURda9SZMXGddXFIb0+3rTSopsjvIUE2843lfixKJZuU4vtfDMZ
+	 9FPIW5WPwSK+DXetv+puv+kmTaF9JhQX3yA8YsCiL1A+/KclRi16u1BHjCq9XAUmmo
+	 uj1ypBoqTTsmM8q7LrXCSKa/MLkU2BKHyrV15OZLt4SIfXrzGTJszegvo2MYJM3MFp
+	 aA0gWpPokq5ftTMlDYVurgD8WE/B+DeVFyh1O5GzuEnvRWJI59Gpsz2p6H0HB0vQyn
+	 k41rHUDYpCQKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Yunke Cao <yunkec@google.com>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: mediatek: mt8173: Fix clock error handling
-Date: Mon, 21 Dec 2026 11:50:49 -0500
-Message-ID: <20261221171316.1184659-134-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] media: uvcvideo: Add quirk for invalid dev_sof in Logitech C925e
+Date: Mon, 21 Dec 2026 11:50:51 -0500
+Message-ID: <20261221171316.1184659-136-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,360 +73,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Yunke Cao <yunkec@google.com>
 
-[ Upstream commit 7635a23cd6e7417a981c398cc5196dfac4afec6c ]
+[ Upstream commit 40446ee73a65cca1caca012f23518a8078f6ec23 ]
 
-The error handling paths in mt8173_afe_runtime_resume() use incorrect
-labels, specifically err_i2s1_m and err_i2s2_m.
-When clk_prepare_enable() fails, the code jumps to a label that calls
-clk_disable_unprepare() on the clock that failed to enable. Instead,
-it should call clk_disable_unprepare() on the clock that was successfully
-enabled before the failure.
+Logitech C925e SOF does not increases at a stable rate of 1kHz.
+Add a quirk for this camera to make hwtimestamp usable.
 
-Fix the labels and clk_disable_unprepare() calls to ensure the error
-cleanup is handled correctly.
+Before applying the quirk:
+```
+seq:     31 ts: 1075.543294 delta: 29.423 ms fps: 34.94
+seq:     32 ts: 1075.573022 delta: 29.728 ms fps: 34.90
+seq:     33 ts: 1075.602353 delta: 29.331 ms fps: 34.87
+seq:     34 ts: 1075.632031 delta: 29.678 ms fps: 34.84
+seq:     35 ts: 1076.177759 delta: 545.728 ms fps: 23.00
+seq:     36 ts: 1076.213255 delta: 35.496 ms fps: 23.12
+seq:     37 ts: 1076.209371 delta: -3.884 ms fps: 23.82
+seq:     38 ts: 1076.232233 delta: 22.862 ms fps: 24.11
+seq:     39 ts: 1076.264682 delta: 32.449 ms fps: 24.24
+seq:     40 ts: 1076.287318 delta: 22.636 ms fps: 24.52
+seq:     41 ts: 1076.285949 delta: -1.369 ms fps: 25.16
+seq:     42 ts: 1076.317714 delta: 31.765 ms fps: 25.28
+seq:     43 ts: 1076.317085 delta: -0.629 ms fps: 25.89
+seq:     44 ts: 1076.339919 delta: 22.834 ms fps: 26.13
+seq:     45 ts: 1076.212836 delta: -127.083 ms fps: 28.91
+seq:     46 ts: 1076.242494 delta: 29.658 ms fps: 29.00
+seq:     47 ts: 1076.271852 delta: 29.358 ms fps: 29.09
+seq:     48 ts: 1076.301739 delta: 29.887 ms fps: 29.17
+seq:     49 ts: 1076.330887 delta: 29.148 ms fps: 29.26
+seq:     50 ts: 1076.360639 delta: 29.752 ms fps: 29.33
+seq:     51 ts: 1076.390095 delta: 29.456 ms fps: 29.41
+```
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Link: https://patch.msgid.link/20260818104344.37824-1-phucduc.bui@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+After applying the quirk:
+```
+seq:     31 ts: 203.782342 delta: 33.460 ms fps: 30.94
+seq:     32 ts: 203.815492 delta: 33.150 ms fps: 30.91
+seq:     33 ts: 203.849017 delta: 33.525 ms fps: 30.88
+seq:     34 ts: 203.882190 delta: 33.173 ms fps: 30.86
+seq:     35 ts: 203.915672 delta: 33.482 ms fps: 30.83
+seq:     36 ts: 203.948902 delta: 33.230 ms fps: 30.81
+seq:     37 ts: 203.982335 delta: 33.433 ms fps: 30.78
+seq:     38 ts: 204.015475 delta: 33.140 ms fps: 30.76
+seq:     39 ts: 204.048992 delta: 33.517 ms fps: 30.74
+seq:     40 ts: 204.082208 delta: 33.216 ms fps: 30.72
+seq:     41 ts: 204.115675 delta: 33.467 ms fps: 30.70
+seq:     42 ts: 204.148995 delta: 33.320 ms fps: 30.69
+seq:     43 ts: 204.182354 delta: 33.359 ms fps: 30.67
+seq:     44 ts: 204.215605 delta: 33.251 ms fps: 30.66
+seq:     45 ts: 204.249004 delta: 33.399 ms fps: 30.64
+seq:     46 ts: 204.282259 delta: 33.255 ms fps: 30.63
+seq:     47 ts: 204.315686 delta: 33.427 ms fps: 30.61
+seq:     48 ts: 204.348945 delta: 33.259 ms fps: 30.60
+seq:     49 ts: 204.382337 delta: 33.392 ms fps: 30.59
+seq:     50 ts: 204.415570 delta: 33.233 ms fps: 30.58
+seq:     51 ts: 204.449069 delta: 33.499 ms fps: 30.56
+seq:     52 ts: 204.482218 delta: 33.149 ms fps: 30.55
+seq:     53 ts: 204.515706 delta: 33.488 ms fps: 30.54
+seq:     54 ts: 204.548940 delta: 33.234 ms fps: 30.53
+seq:     55 ts: 204.582403 delta: 33.463 ms fps: 30.52
+seq:     56 ts: 204.615563 delta: 33.160 ms fps: 30.51
+seq:     57 ts: 204.649057 delta: 33.494 ms fps: 30.50
+seq:     58 ts: 204.682301 delta: 33.244 ms fps: 30.49
+seq:     59 ts: 204.715735 delta: 33.434 ms fps: 30.48
+seq:     60 ts: 204.748890 delta: 33.155 ms fps: 30.48
+```
+
+lsusb -v
+
+Bus 003 Device 005: ID 046d:085b
+Device Descriptor:
+  bLength                18
+  bDescriptorType          1
+  bcdUSB               2.00
+  bDeviceClass            239
+  bDeviceSubClass         2
+  bDeviceProtocol         1
+  bMaxPacketSize0        64
+  idVendor           0x046d
+  idProduct          0x085b
+  bcdDevice            0.16
+  iManufacturer           0
+  iProduct                2 Logitech Webcam C925e
+  iSerial                 1 2F2036AF
+  bNumConfigurations      1
+
+Signed-off-by: Yunke Cao <yunkec@google.com>
+Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
+Link: https://patch.msgid.link/20260803065811.3490286-1-yunkec@google.com
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The clock-cleanup change belongs in this tree. Linux 7.3.6 still has the
-bad `mt8173_afe_runtime_resume()` labels, and the patch corrects them
-without depending on the rest of its series.
+I checked this against the local v7.3.6 tree. It is a one-entry hardware
+quirk for a device whose quirk support is already here, it applies
+cleanly, and the identical quirks for the sibling C920 and C922 cameras
+were already backported to stable. Verdict: YES.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1.** Record: [ASoC: mediatek: mt8173] [Fix] [runtime-resume
-clock error labels unwind the wrong clocks]. The lore copy is `[PATCH
-1/3]`; patches 2/3 and 3/3 are separate logging edits.
+- **1.1 Subject:** `media: uvcvideo:`, verb "Add quirk". It turns on the
+  existing `UVC_QUIRK_INVALID_DEVICE_SOF` for the Logitech C925e
+  (046d:085b).
+- **1.2 Tags:**
+  - Signed-off-by: Yunke Cao (Google).
+  - Reviewed-by: Ricardo Ribalda, Hans de Goede and Laurent Pinchart
+    (uvcvideo maintainers).
+  - Link: the patch.msgid.link URL for the submission.
+  - Signed-off-by from Hans de Goede, Laurent Pinchart and Hans Verkuil
+    (the maintainer chain).
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** The C925e's device SOF (USB start-of-frame counter) does
+  not run at a steady 1 kHz. With hardware timestamps enabled, frame
+  timestamps come out wrong:
+  - frame deltas of 545 ms, -3.9 ms, -1.4 ms and -127 ms (timestamps
+    going backwards)
+  - a reported frame rate that falls to about 23 fps on a 30 fps stream
 
-**Step 1.2.** Record: Tags present are `Signed-off-by: bui duc phuc
-<phucduc.bui@gmail.com>`, `Link:
-https://patch.msgid.link/20260818104344.37824-1-phucduc.bui@gmail.com`,
-and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There is no
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
-`Cc: stable`. That absence is expected for this review and is not a
-reason to reject the patch.
+  With the quirk, the deltas stay at a steady ~33.3 ms. The commit
+includes before/after logs and lsusb output for the device.
+- **1.4 Hidden fix:** No. It is openly a hardware quirk that fixes
+  broken timestamps.
 
-**Step 1.3.** Record: On `clk_prepare_enable()` failure for
-`MT8173_CLK_I2S1_M` or `MT8173_CLK_I2S2_M`, resume jumps to a label that
-disables the clock that just failed, and it never disables
-`MT8173_CLK_BCK1`, which did enable. No stack trace, reproducer, or
-version range is given. The author describes the label mismatch; the
-failure mode is wrong cleanup after a failed enable.
+## Phase 2: Diff
 
-**Step 1.4.** Record: This is an explicit bug fix, not a disguised
-cleanup. The other two patches in the series (`dev_err_probe()`,
-dropping probe `dev_err()`s) are logging-only and are not part of this
-commit.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: One file, `sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c`, about 4 lines changed inside `mt8173_afe_runtime_resume()`.
-Single-function, surgical.
-
-**Step 2.2.** Record: Enable order is infra, top bus, top aud, BCK0,
-BCK1, I2S1_M, I2S2_M.
-
-- Before: I2S1_M failure goes to `err_i2s1_m`, which disables I2S1_M
-  (not enabled) and then falls through and disables I2S2_M (never
-  attempted). BCK1 stays enabled. I2S2_M failure goes to `err_i2s2_m`,
-  which disables I2S2_M (not enabled) and skips both I2S1_M and BCK1.
-  Earlier failures (through BCK1) already unwind correctly and are
-  unchanged.
-- After: I2S1_M failure goes to `err_bck1` and disables BCK1, then BCK0
-  and the clocks enabled before it. I2S2_M failure goes to `err_i2s1_m`
-  and disables I2S1_M, then BCK1, then the rest. The success path is
-  untouched.
-
-**Step 2.3.** Record: Error-path resource bug. `clk_disable_unprepare()`
-runs on clocks whose `clk_prepare_enable()` failed, and clocks that did
-enable (always BCK1; also I2S1_M if I2S2_M fails) are left enabled. In
-`drivers/clk/clk.c`, `clk_core_disable()` and `clk_core_unprepare()`
-`WARN` and return when the count is already 0, so the bad disable does
-not drive the count negative. It does emit `already disabled` / `already
-unprepared`. The leaked enables are not repaired by runtime PM:
-`snd_soc_pcm_component_pm_runtime_get()` uses `pm_runtime_put_noidle()`
-on failure, so `runtime_suspend` is not called to drop those counts. A
-later successful resume/suspend pair only drops each count by one, so
-BCK1 (and I2S1_M in the I2S2 failure case) can stay on.
-
-**Step 2.4.** Record: The fix matches the enable order and is obviously
-correct. It does not change the success path, add locking, or change an
-API. Regression risk is low. Suspend still disables BCK0 before BCK1;
-that order predates this patch and is outside the hunk.
+- **2.1:** One file, +9 lines, all data. It adds one `uvc_ids[]` entry
+  between the C920 (0x082d) and C922 (0x085c) entries. No code is
+  changed.
+- **2.2:** Before, the C925e matched the generic UVC class entry with no
+  quirks, and its own SOF values were fed into clock recovery. After,
+  the quirk makes `uvc_video_clock_decode()` (uvc_video.c:645) replace
+  `dev_sof` with `host_sof`.
+- **2.3:** Category (h), a hardware quirk table entry.
+- **2.4:** Obviously correct. It copies the C922 entry exactly, with
+  only the PID and comment changed. Risk is close to zero and limited to
+  this one device.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` attributes the bad gotos to
-`33d919bd51ad12` ("ASoC: mediatek: Change the order of MCLK clock
-configuration", PC Liao, 2016-05-26). That commit is an ancestor of
-`HEAD`. The file later moved in `6b1e19d91d0bf3` (2016-06-17). The bug
-has been in this lineage since the 4.8 era.
-
-**Step 3.2.** Record: No `Fixes:` tag. The introducing commit was read
-directly. Its resume hunk added `err_i2s1_m` / `err_i2s2_m` in the wrong
-order and never added a BCK1 unwind label.
-
-**Step 3.3.** Record: Recent history of this file is unrelated (debugfs
-prefix, local `dev` pointer, buffer preallocation, `RUNTIME_PM_OPS`).
-`git log --grep` on this path found no earlier fix for these labels. Not
-a multi-patch dependency. Lore shows a 3-patch series, but patches 2 and
-3 only change probe logging and are not required for this hunk.
-
-**Step 3.4.** Record: Author is bui duc phuc, not the MediaTek ASoC
-maintainer. The same author has a run of mt8195/mt8196 clock error-
-handling fixes already applied in this tree. Mark Brown, the ASoC
-maintainer, committed this patch upstream.
-
-**Step 3.5.** Record: No prerequisite commit. The local blob of
-`mt8173-afe-pcm.c` is `69cadc91c97f`, the same index as the submitted
-patch, so it applies as written. `mt8173_afe_runtime_resume()`, the
-clock enums, and `clk_prepare_enable()` / `clk_disable_unprepare()` are
-all present.
+- **3.1 Blame:** The neighbouring entries come from 85fbe91a7c921 (C920
+  quirk, 2024) and 9183c6f1a21e0 (C922 quirk, which introduced the flag,
+  2024). Both are in v6.11-rc1.
+- **3.2 Fixes: tag:** None. The C920 precedent carried `Fixes:
+  5d0fd3c806b9`, which is in this tree.
+- **3.3 File history:** Recent `uvc_driver.c` changes are unrelated
+  (privacy override, RealSense metadata). This is a standalone patch,
+  not part of a series.
+- **3.4 Author:** Yunke Cao has several earlier uvcvideo commits in this
+  tree (ROI, compound controls). Not a maintainer, but a regular
+  contributor.
+- **3.5 Dependencies:** Only `UVC_QUIRK_INVALID_DEVICE_SOF`, which is
+  present here (uvcvideo.h:81).
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: Thread is https://lore.kernel.org/linux-
-sound/20260818104344.37824-1-phucduc.bui@gmail.com/ (msgid
-`20260818104344.37824-1-phucduc.bui@gmail.com`). One revision only. No
-NAK and no review discussion. Mark Brown applied the series on 30 Aug
-2026 to `broonie/sound.git for-7.4` (`7635a23cd6e7` for this patch). No
-`Cc: stable` in the thread.
+- **4.1:** Fetched the 6-message thread with `lei` (message-id
+  20260803065811.3490286-1-yunkec@google.com). There is only a v1, and
+  no objections or NAKs:
+  - Ricardo asked for the full lsusb output and gave his R-b; the author
+    supplied it.
+  - Hans merged it into uvc for-next.
+  - Laurent said the entry was not sorted by VID:PID and he would fix
+    it, then gave his R-b. The committed version is correctly sorted, so
+    his fix is in.
+- **4.2 Reviewers:** All three uvcvideo maintainers reviewed it.
+- **4.3 Bug report:** None beyond the commit's own before/after logs.
+- **4.4 Related patches:** None; standalone.
+- **4.5 Stable discussion:** A lore search for "C925e" on the stable
+  list only returned old, unrelated release mails. No explicit stable
+  request or rejection for this patch.
 
-**Step 4.2.** Record: To Mark Brown and Matthias Brugger. Cc Liam
-Girdwood, AngeloGioacchino Del Regno, Jaroslav Kysela, Takashi Iwai,
-`linux-sound`, `linux-arm-kernel`, `linux-mediatek`, `linux-kernel`. The
-ASoC maintainer applied it. No separate `Reviewed-by` from the MediaTek
-maintainer appears in the thread.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: No bug-report `Link:` or `Reported-by:`. This was
-found by inspection, not by a user report or syzbot.
-
-**Step 4.4.** Record: Patch 2/3 replaces `dev_err()` with
-`dev_err_probe()` on `devm_clk_get()` failure. Patch 3/3 drops redundant
-probe `dev_err()`s. Neither is needed for the resume fix, and neither is
-stable material on its own.
-
-**Step 4.5.** Record: The patch thread has no stable discussion. A
-stable-list subject search did not turn up this patch.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: Only `mt8173_afe_runtime_resume()` is modified.
-
-**Step 5.2.** Record: Callers in this tree:
-
-- `RUNTIME_PM_OPS` on the `mt8173-afe-pcm` platform driver, so runtime
-  resume of that device.
-- Direct call from `mt8173_afe_pcm_dev_probe()` only when runtime PM is
-  not enabled.
-- `afe->runtime_resume`, invoked from `mtk_afe_resume()` during
-  component system resume. Both the PCM and HDMI components set `.resume
-  = mtk_afe_resume`. `mtk_afe_resume()` calls it only when the device is
-  not runtime-suspended and `afe->suspended` is set, and it ignores the
-  return value. That ignored return is a separate issue and is not what
-  this patch changes.
-
-**Step 5.3.** Record: The function calls `clk_prepare_enable()`,
-`clk_disable_unprepare()`, and `regmap_update_bits()`. The regmap writes
-sit after the last clock enable and are not touched.
-
-**Step 5.4.** Record: Reachable from userspace. Opening a PCM calls
-`__soc_pcm_open()` → `snd_soc_pcm_component_pm_runtime_get()` →
-`pm_runtime_get_sync()` on the component device, which runs this resume
-callback. The bad cleanup runs only if `clk_prepare_enable()` fails for
-I2S1_M or I2S2_M. Those clocks are topckgen muxes (`i2s1_m_ck_sel`,
-`i2s2_m_ck_sel`); BCK1 is `apll2_div0`. Enable failure there is uncommon
-(parent enable or clock-controller runtime PM failure), not the normal
-playback path. Anyone who can open the sound device can reach the resume
-call; hitting the bug still requires that enable to fail.
-
-**Step 5.5.** Record: The same wrong-label pattern is local to this
-function. I2S3 clocks are enabled on the HDMI DAI path via
-`mt8173_afe_dais_enable_clks()`, not in this resume sequence. No second
-copy of this bug in the file.
+- **5.1:** No function is changed; only table data.
+- **5.2–5.4:** The quirk is read in `uvc_video_clock_decode()` on every
+  streaming payload header. The resulting timestamps are used when the
+  `hwtimestamps` module parameter is set (uvc_video.c:829). Any user
+  with this camera and hardware timestamps enabled hits the bug, with
+  ChromeOS-style setups the likely case.
+- **5.5 Similar fixes:** The same quirk was already added for the C920
+  and C922, so this is a known firmware problem in this Logitech family.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, tagged 2026-11-23). The buggy function
-is at `sound/soc/mediatek/mt8173/mt8173-afe-pcm.c` lines 998–1022, still
-using `goto err_i2s1_m` / `goto err_i2s2_m` and still missing a BCK1
-disable on those paths. The bug dates from 2016 and is in this tree. The
-fix was applied upstream to the 7.4 branch and is not in 7.3.6.
-
-**Step 6.2.** Record: Clean apply. The file blob prefix is
-`69cadc91c97f`, matching the patch index. The surrounding resume code
-matches the pre-image line for line.
-
-**Step 6.3.** Record: No other commit in this file fixes these labels.
-`git log --grep='clock error' -- sound/soc/mediatek/mt8173/` is empty.
+- **6.1:** The tree is v7.3.6. The quirk flag, the code that uses it,
+  and the C920/C922 entries are all present. The C925e entry is absent
+  (`grep 085b` finds nothing).
+- **6.2:** `git apply --check` succeeds with a -2 line offset, so it is
+  a clean apply.
+- **6.3:** No earlier C925e fix in this tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: ASoC platform driver for MediaTek MT8173 audio,
-`CONFIG_SND_SOC_MT8173`, which depends on `ARCH_MEDIATEK`. Criticality
-is peripheral: one SoC’s audio frontend, used on MT8173 boards (the DT
-node is `mediatek,mt8173-afe-pcm`).
-
-**Step 7.2.** Record: The driver is old and lightly touched. The last
-substantive clock change in this function was 2016. Recent commits are
-small mechanical updates. The bug is long-standing, not a regression
-from a recent refactor.
+- **7.1:** USB video class (uvcvideo) driver: important and widely used
+  (webcams). This change only affects one camera model.
+- **7.2:** The driver is actively maintained.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific and config-specific. Only MT8173
-systems with this AFE driver built in or loaded.
-
-**Step 8.2.** Record: Trigger is `clk_prepare_enable()` failing for
-`i2s1_m` or `i2s2_m` during runtime resume (PCM open) or during the
-system-resume path that calls `mtk_afe_resume()`. That failure is rare.
-An unprivileged user who can open the PCM can invoke resume; they cannot
-force the clock enable to fail by themselves.
-
-**Step 8.3.** Record: On that failure, the clock core emits `WARN`
-(`already disabled` / `already unprepared`), and BCK1 (and I2S1_M if
-I2S2_M failed) stays prepared and enabled. Runtime PM does not run the
-suspend callback to balance it, so a later successful cycle leaves the
-extra enable in place. That is a persistent audio-clock leak and a
-kernel warning, not an oops, hang, data corruption, or privilege
-escalation. Severity is medium.
-
-**Step 8.4.** Record: Benefit is real but limited to a rare error path
-on one old audio driver: it stops the warning and the stuck clock. Risk
-is very low: four lines, success path unchanged, no new API, patch
-applies cleanly. Benefit outweighs risk.
+- **8.1 Who is affected:** C925e owners using hardware timestamps.
+- **8.2 Trigger:** Every streaming session on that device. Not security
+  relevant.
+- **8.3 Severity:** Medium. Timestamps that jump and go backwards are
+  wrong data delivered to userspace (it matters for A/V sync and video
+  conferencing). There is no crash.
+- **8.4 Risk vs benefit:** Minimal risk (a data entry for one VID:PID, a
+  quirk proven on two sibling devices) against a real benefit for that
+  hardware's users. Favourable.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: the labels are wrong and have been wrong since 2016;
-the local file still has them; failure produces a clock-core `WARN` plus
-an enable leak that PM will not undo; the fix is tiny and correct; the
-ASoC maintainer applied it; it does not need patches 2/3.
+**For:**
+- It is a hardware quirk, an explicitly allowed stable category.
+- It has before/after evidence and review from all three uvcvideo
+  maintainers.
+- It applies cleanly here.
+- The C920 and C922 versions of this exact quirk shipped in 6.6.44 and
+  6.10.3.
 
-Against: no user or syzbot report in the thread; the trigger is an
-uncommon `clk_prepare_enable()` failure; impact is a warning and a stuck
-clock, not a crash or corruption; the driver is MT8173-only.
+**Against:** The bug only shows with hardware timestamps enabled, and
+the failure is wrong timestamps, not a crash.
 
-Unresolved: no separate test report beyond the maintainer applying the
-patch. No evidence in the thread that this failure has been seen on
-hardware.
+**Stable rules checklist:**
 
-**Step 9.2.** Stable-rules checklist from `Documentation/process/stable-
-kernel-rules.rst`:
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (before/after logs in the
+commit; copies an existing entry) |
+| 2. Fixes a real bug | PASS (firmware SOF bug on real hardware) |
+| 3. Important issue | PASS (medium; the hardware-quirk exception
+applies) |
+| 4. Small and contained | PASS (+9 lines of table data) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (clean, offset -2) |
 
-1. Obviously correct and tested? **PASS** on correctness by inspection.
-   **FAIL** on an independent `Tested-by`; Mark Brown applied the v1
-   patch as written.
-2. Fixes a real bug that affects users? **PASS**. The cleanup is wrong
-   whenever those enables fail, and that path is reachable from PCM open
-   and from system resume.
-3. Important issue? **PASS** as an "oh, that's not good" issue: `WARN`
-   plus a clock enable that stays on. Not an oops, hang, or corruption.
-4. Small and contained? **PASS**. One function, four lines.
-5. No new features or APIs? **PASS**.
-6. Applies to this tree? **PASS**. Blob `69cadc91c97f` matches, and the
-   pre-image is present.
+**Exception category:** hardware quirk for an existing driver.
 
-**Step 9.3.** Record: Not a device ID, quirk, DT update, build fix, or
-documentation fix. It qualifies as a normal bug fix.
+## Verification
 
-**Step 9.4.** Backport this commit to 7.3.6. Do not pull patches 2/3
-with it; they only change probe log text.
-
-`mt8173_afe_runtime_resume()` enables BCK1 and then the two I2S master
-clocks, but its error labels were written backwards in 2016. If `i2s1_m`
-or `i2s2_m` fails to enable, the driver disables a clock that never
-turned on (`WARN` in `clk_core_disable()` / `clk_core_unprepare()`) and
-leaves BCK1 running. Runtime PM then drops the usage count with
-`pm_runtime_put_noidle()`, so nothing disables that clock later. The
-replacement labels unwind only the clocks that actually enabled. The
-change is confined to that error path, matches the file in this checkout
-exactly, and does not depend on the logging patches that followed it.
-
-Verification:
-- [Phase 1] Parsed the supplied message and the lore copy: subject is a
-  fix; only SOB and Link tags; no Fixes/Reported-by/stable tag.
-- [Phase 2] Read `mt8173_afe_runtime_resume()` at lines 973–1032 and
-  compared it to the diff. Confirmed wrong gotos and the missing BCK1
-  disable.
-- [Phase 2] Read `clk_core_disable()` (`drivers/clk/clk.c` around line
-  1258) and `clk_core_unprepare()` (around line 1116): count of 0 warns
-  and returns.
-- [Phase 2] Read `snd_soc_pcm_component_pm_runtime_get()`: failure uses
-  `pm_runtime_put_noidle()`, so suspend is not invoked.
-- [Phase 3] `git blame -L 960,1060` and `git show 33d919bd51ad12`: bad
-  labels added 2016-05-26. `git merge-base --is-ancestor 33d919bd51ad12
-  HEAD` succeeded.
-- [Phase 3] `git log --oneline -30 --
-  sound/soc/mediatek/mt8173/mt8173-afe-pcm.c` and a path-limited grep:
-  no prior fix for these labels.
-- [Phase 4] Fetched the lore mbox for
-  `20260818104344.37824-1-phucduc.bui@gmail.com`. Single revision; Mark
-  Brown applied 1/3–3/3 to `for-7.4`; patches 2 and 3 are logging only;
-  no NAK and no stable nomination.
-- [Phase 4] Stable-list subject search did not contain this patch. No
-  user bug report was linked.
-- [Phase 5] Callers: `RUNTIME_PM_OPS` and probe in `mt8173-afe-pcm.c`;
-  `mtk_afe_resume()` in `mtk-afe-fe-dai.c`; component `.resume` hooks at
-  lines 677 and 686. PCM open path confirmed in `sound/soc/soc-pcm.c`
-  `__soc_pcm_open()`.
-- [Phase 5] DT and clk driver: `i2s1_m` / `i2s2_m` / `bck1` in
-  `mt8173.dtsi`; mux/div in `clk-mt8173-topckgen.c`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Blob prefix of the file is
-  `69cadc91c97f`, matching the patch. Buggy gotos still present. Fix is
-  not in this tree.
-- [Phase 7] `SND_SOC_MT8173` depends on `ARCH_MEDIATEK`
-  (`sound/soc/mediatek/Kconfig`).
-- [Phase 8] Failure mode verified as clock-core `WARN` plus a leaked
-  enable, not a crash. Trigger is a failed `clk_prepare_enable()` on an
-  uncommon error path.
-- UNVERIFIED: No hardware test report and no user report that this
-  enable has actually failed in the field. That did not decide the
-  verdict; the wrong cleanup is visible in the code and the warning
-  behavior is in `clk.c`.
+- [Phase 1] Parsed tags: 3 Reviewed-by (all uvc maintainers), Link: to
+  the submission; no Reported-by or Fixes:.
+- [Phase 2] Diff: +9 lines in `uvc_ids[]`, identical in shape to the
+  C922 entry.
+- [Phase 3] `git log -S UVC_QUIRK_INVALID_DEVICE_SOF`: flag introduced
+  by 9183c6f1a21e0, C920 added by 85fbe91a7c921, both in v6.11-rc1 and
+  in this tree.
+- [Phase 3] `git log --author`: Yunke Cao has earlier uvcvideo commits
+  here.
+- [Phase 4] `lei q -t` on the message-id: 6 messages, v1 only, R-b from
+  Ricardo, Hans and Laurent; no NAK. Laurent's sorting fix is reflected
+  in the committed hunk.
+- [Phase 4] Stable-list search: only unrelated old release mails.
+- [Phase 4] ~/stable-queue `releases/`: both the C920 and C922 dev_sof
+  quirks shipped in 6.6.44 and 6.10.3.
+- [Phase 5] uvc_video.c:645 uses the quirk to replace `dev_sof` with
+  `host_sof`; uvc_video.c:829 gates the timestamps on
+  `uvc_hw_timestamps_param`.
+- [Phase 6] `git describe`: v7.3.6. `grep 085b`: no existing entry. `git
+  apply --check`: succeeds at offset -2.
+- UNVERIFIED: the upstream commit SHA, because the commit is not in the
+  local master. This does not affect the verdict.
 
 **YES**
 
- sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/media/usb/uvc/uvc_driver.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-index 69cadc91c97fe..b4c6ef6f0845a 100644
---- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-@@ -997,10 +997,10 @@ static int mt8173_afe_runtime_resume(struct device *dev)
- 		goto err_bck0;
- 	ret = clk_prepare_enable(afe_priv->clocks[MT8173_CLK_I2S1_M]);
- 	if (ret)
--		goto err_i2s1_m;
-+		goto err_bck1;
- 	ret = clk_prepare_enable(afe_priv->clocks[MT8173_CLK_I2S2_M]);
- 	if (ret)
--		goto err_i2s2_m;
-+		goto err_i2s1_m;
- 
- 	/* enable AFE clk */
- 	regmap_update_bits(afe->regmap, AUDIO_TOP_CON0, AUD_TCON0_PDN_AFE, 0);
-@@ -1018,8 +1018,8 @@ static int mt8173_afe_runtime_resume(struct device *dev)
- 
- err_i2s1_m:
- 	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_I2S1_M]);
--err_i2s2_m:
--	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_I2S2_M]);
-+err_bck1:
-+	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_BCK1]);
- err_bck0:
- 	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_BCK0]);
- err_top_aud:
+diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+index 73b97ec578ec3..15821337ba641 100644
+--- a/drivers/media/usb/uvc/uvc_driver.c
++++ b/drivers/media/usb/uvc/uvc_driver.c
+@@ -2697,6 +2697,15 @@ static const struct usb_device_id uvc_ids[] = {
+ 	  .bInterfaceProtocol	= 0,
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+ 					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
++	/* Logitech HD Pro Webcam C925e */
++	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
++				| USB_DEVICE_ID_MATCH_INT_INFO,
++	  .idVendor		= 0x046d,
++	  .idProduct		= 0x085b,
++	  .bInterfaceClass	= USB_CLASS_VIDEO,
++	  .bInterfaceSubClass	= 1,
++	  .bInterfaceProtocol	= 0,
++	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+ 	/* Logitech HD Pro Webcam C922 */
+ 	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+ 				| USB_DEVICE_ID_MATCH_INT_INFO,
 -- 
 2.53.0
 
