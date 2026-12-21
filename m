@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873200;
-	b=SM00/JqlnuxUbpQyzze/XDf7giU3HQTvocrroUrbZOnk3hSWjEX9OpDUdjxE6DdfFiqy
-	 7qHtRjNibGpDW17mpwH2KebiKfj4LXehngbuim0qUZEjSCYJx4IUO5+HpgmkEHTataFA/
-	 5hSDKjnayfuVcVGoYnMBYd9vKHYCyqf3KlK240oDQ33yTIhVrnxgX7GqIgkdcUi2ogkmc
-	 q46JcB846tLF1HzoGlQN+VMxXbZcARlfOEgiuRyXNwnKyvjCxZpPa2g7nws9OsSz382/4
-	 g8hg2aDnp3+NQwBTRe2YEuo/EoDoeig52tbPT4BXoWr//yQnpEHrESVz0ew87Mu3/tA==
+	t=1797873207;
+	b=1FNPScKfXCzKd/Udp8aYSfAmmVIV7MnX6mhXvbxZxoRQeuuPXrQQLCbYeO2zJ77GVeAT
+	 WiUUeMhIXrcf65iAdGu5oOUAWsCRZLGX7i+pkAyaC/LFRzkvMEbLzCKVuNsSlv662pemx
+	 2Ifs9y24J+mZ7zK0EGB62d3rwJ9Z2h+CQCZ03b5XpUD6QCIAH88Sk/Xrw2efEtAA5/GVY
+	 AssS1glaRGO1AKNc8dakVOV1rUG9fxzbpf9WcxvMRo64cdWOoFcHnmlYBhreV0OZVqGoI
+	 mXvnQxV+6nSGjwr4I9dBbkDNCtKUEDFA6foO7Feqg9t48z4b2nfCNpz4bGkHrR0HdXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873207;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XzF8Z8wgI1Xhrkfyt76xSRZsz0BVhne838ZF4x3cLuI=;
-	b=SSHM1CYBTo1x7riw3zq7HZ72Qn1JXo0hZ0eERrOn7E91ZlxqNvq7JkDH/993NQC+H7NI
-	 g5mMRUP/i91jnqAblRDBccz+ytYpDNYDRwPrgsyCNGeDi4yAKhiTtJ9i6w9BHIWyDlElP
-	 sqyITJr065mdWG98Svhw+SafFxbE1Py8BflNGn5qXHD7bHy3kGAwxNF1KVywpsHDkekY/
-	 wMjjfc5WkILU7KzPnZjEV+FZyrXJ+gvL2N5xJExmI+9wDZHcYWzvdYHiANYL1pfjd4lNH
-	 cYsNIwoxnPM9Z9SVO0B8o9Neu8wtjvAQljoGtapzvb/i/tC1kNYqjO5LY20kjfHLVFQ==
+	bh=V4yvUpcC6R5bp/FPftQhekhfkHdhvnu3SL1Q6HVGC/A=;
+	b=aDYWX77grb3VgXj55+1EfCqA+7UfrROTadWnTXv05UfV7Q42D5LsdaPHIwk7lOcZM4cw
+	 WmojCESZGY4O0gTNSq95BEAxJ0q9OVM1BsIyo8nPNBy5X0HlbDTcA9UkTlLD9kShv72Wz
+	 Oi8Q6J13EwbODkEMiK72hcPw8CTWVUCq+TNt00IVpHdnQuordMkFzz9KM1oraDPbp6XHa
+	 Rar8fgIb6fqMmvNx7BAbucfWkCSwPS5mR3XLDtVgB0vQy9dU74RONEv8TXG1w/FT1mcbB
+	 UKQ4R5hrakruQKOLRWi/Vb0fUpz6ydHZ4c+m/H/hlDiyIjEGvJ1mF/chU2LQlLwsbeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAq8rCJg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXkqdNIK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D885A606A334;
-	Mon, 21 Dec 2026 17:13:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6672D606A684;
+	Mon, 21 Dec 2026 17:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAq8rCJg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F6A1F000D9;
-	Mon, 21 Dec 2026 17:13:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXkqdNIK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E781F008B4;
+	Mon, 21 Dec 2026 17:13:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873200;
-	bh=XzF8Z8wgI1Xhrkfyt76xSRZsz0BVhne838ZF4x3cLuI=;
+	s=k20260515; t=1797873207;
+	bh=V4yvUpcC6R5bp/FPftQhekhfkHdhvnu3SL1Q6HVGC/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FAq8rCJg4AUMjdBABpJFUPFGSNGOMsWNBiV/CZX6e+ciZX/1nUCMQ1RcyTXQEWwnJ
-	 dp+3HIxW1vBfkvRfzzXxcvVQ+x+6owzieKaInOxQvyj6uFbtxnF+z0Jueoc+Ck3tgL
-	 o+WjxE25OrFiDP/Fr4g0etJ2OPi4d/Sz50kHNp6JHHqVZvFugivza+CJcLISqKiBHo
-	 Dvrms+i+ziFH5eQM9zGuYcYecKSwoPar1I2IYhJn5W4Pj2LYt08i1LhAidVFI2w/fG
-	 Mde5QKysYp2iUy3F5NbdZRLIw4k5ZqhQ3qMD+Lap1nKSHfc3EqtORUPSa2CGkfqYEg
-	 hqqj5X+SUY6Yw==
+	b=SXkqdNIK5Tn+dcfgwOwsBTS+aTOSrfYJ1xwDCDvt5unMvLCtsXn8hj64SSnawqWqk
+	 VLQGdzxTyOk7myYoCxar6TefA/zCP+uoDhPx0fL/1wPu8mxP+axW3rVftknJ3iHZBz
+	 HsLqyU3LxnYNRXiOMK5mpcp7ZInBrcoZAhlMFrTB2B4AHEEvqFUSpKzMIBhaVKnRiV
+	 UOkCkdHnOeAMNjbo3mrJ+1fEgg2Hbld80RR+DIFPNh2QhHWXzDMwiVVBC6M8jDrhd0
+	 GhPLwX3h+SfwSnAcFxfjBy5bBBcyuToRzJ6s4yQUdxf19/rZQmvyI/rouLp4+hqxoh
+	 iClioKRoduP8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Punit Salian <psalian@google.com>,
-	Pankaj Gupta <pankaj.gupta@amd.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
-	linux-fsdevel@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] fuse: mark DAX VMA page protections as decrypted
-Date: Mon, 21 Dec 2026 11:48:37 -0500
-Message-ID: <20261221171316.1184659-2-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add quirk for THUNDEROBOT Gravity16G2Pro
+Date: Mon, 21 Dec 2026 11:48:41 -0500
+Message-ID: <20261221171316.1184659-6-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,362 +71,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Punit Salian <psalian@google.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit c1f6e67c4fe74af5e89282222c5b95dc322a7d58 ]
+[ Upstream commit 66ffe55a5d3b7d47f372b3c31fa3d9c3f080c6fb ]
 
-In confidential computing guest environments (such as AMD SEV-SNP or
-Intel TDX), direct memory access (DAX) mappings between the guest kernel
-and host-backed FUSE/virtiofs shared memory regions must be accessed
-using shared (decrypted) page protections.
+After S3 resume the ALC256 on this model has COEF 0x10 bit 9 set
+(0x0220 instead of 0x0020) and the internal speaker stays silent.
+Reuse ALC256_FIXUP_XIAOMI_PRO15_RESUME, which clears that bit on
+every init, including resume.
 
-Modify fuse_dax_mmap() to apply pgprot_decrypted() to vma->vm_page_prot
-when establishing FUSE DAX memory mappings. This ensures guest page
-table entries for shared DAX buffers are explicitly marked as decrypted,
-preventing memory encryption faults when accessing host-shared DAX memory.
-
-Signed-off-by: Punit Salian <psalian@google.com>
-Acked-by: Pankaj Gupta <pankaj.gupta@amd.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222028
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261118015552.201306-2-zhangheng@kylinos.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. `fuse_dax_mmap()` is present and still
-installs user PTEs with the default page protection, so confidential-
-computing guests fault when they touch a virtiofs DAX mapping. The one-
-line fix belongs in this tree.
+**Backport `66ffe55a5d3b` to the checked-out v7.3.6 tree.** The
+THUNDEROBOT owner reproduced silent internal speakers after S3 resume.
+The hardware dumps show coefficient `0x10` at `0x0220` while silent and
+`0x0020` after the owner restored sound. The proposed line selects an
+existing fixup that clears exactly the differing bit. The patch applies
+cleanly, and the patched driver object compiles. [Bug
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222028) · [Silent-
+state dump](https://bugzilla.kernel.org/attachment.cgi?id=310861) ·
+[Recovered-state
+dump](https://bugzilla.kernel.org/attachment.cgi?id=310863)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [fuse] [mark] one-line change so FUSE DAX VMAs use
-decrypted page protections.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`, verb `Add`. The intent is
+to restore internal-speaker output after suspend on the THUNDEROBOT
+Gravity16G2Pro. |
+| 1.2 Tags | `Closes:` [kernel Bugzilla
+222028](https://bugzilla.kernel.org/show_bug.cgi?id=222028). `Signed-
+off-by:` Zhang Heng `<zhangheng@kylinos.cn>`. `Signed-off-by:` Takashi
+Iwai `<tiwai@suse.de>`. `Link:` [original submission](https://patch.msgi
+d.link/20261118015552.201306-2-zhangheng@kylinos.cn). These are the
+complete trailers. |
+| 1.3 Body | The author identifies bit 9 of ALC256 coefficient `0x10` as
+set after S3. The internal speaker stays silent. The proposed remedy is
+to clear that bit during codec initialization, including resume. The
+message gives no affected kernel version. |
+| 1.4 Hidden fix | The body explicitly describes a functional failure.
+“Add” refers to the missing machine identifier in the quirk table. |
 
-**Step 1.2.** Record: Signed-off-by: Punit Salian <psalian@google.com>;
-Acked-by: Pankaj Gupta <pankaj.gupta@amd.com>; Signed-off-by: Miklos
-Szeredi <mszeredi@redhat.com>. No Fixes:, Reported-by:, Tested-by:, Cc:
-stable, or Link: tags. Sasha Levin’s sign-off is pipeline metadata and
-is ignored. The AMD confidential-computing reviewer ack and the FUSE
-maintainer’s sign-off are the notable tags.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: In SEV-SNP and TDX guests, virtiofs/FUSE DAX maps
-host-shared memory. Guest PTEs for that memory must be shared
-(decrypted). `fuse_dax_mmap()` never calls `pgprot_decrypted()`, so
-those PTEs stay private and the access raises a memory-encryption fault
-(RMP fault on SNP). No kernel version range is named. Root cause is the
-missing protection bit on the user mapping, not the kernel mapping of
-the DAX window.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one insertion, zero deletions. The sole hunk
+adds a row to `alc269_fixup_tbl[]`. No function changes. [Local quirk
+table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8173) |
+| 2.2 Before and after | Previously the table had no entry for
+`152d:1577`. With the row present, normal probe selects
+`ALC256_FIXUP_XIAOMI_PRO15_RESUME` for that subsystem ID. The selected
+callback then runs during codec initialization. |
+| 2.3 Mechanism | Hardware workaround. On a successful coefficient read,
+the helper writes `value & ~0x0200` to coefficient `0x10` on node
+`0x20`. That converts the observed silent value to the observed working
+value while preserving every other bit. [Fixup](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:3586) · [Masked
+update](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:43) |
+| 2.4 Quality | The match uses the full subsystem device ID. The
+selected fixup has no chained quirk or pin change. Its callback ignores
+the action argument, so it can clear the bit at probe and control-build
+time as well as on resume. The bit operation is idempotent. [Fixup
+definition](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:6718) · [Match
+macro](/home/sasha/linux-cve/include/sound/core.h:435) |
 
-**Step 1.4.** Record: This is an explicit bug fix, not a cleanup
-disguised as one. The subject verb is “mark”, and the body names the
-fault it prevents.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame attributes the surrounding rows to driver split
+`aeeb85f26c3b` and the Xiaomi helper to `92a8b5e2eff6`, first present in
+mainline v7.1-rc3. Neither establishes when the THUNDEROBOT first needed
+the workaround. The earliest affected build verified here is the
+reporter’s `7.2.4-3-cachyos-bore-lto`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The bug report
+identifies no bisected kernel regression. |
+| 3.3 File history | Recent changes include separate speaker quirks for
+Acer and ASUS. The candidate was submitted in a series of machine-
+specific fixes. Its one-line hunk stands independently. |
+| 3.4 Author | Zhang Heng is a recurring HDA contributor. The path-
+limited history includes `81c4b0e35458` for ASUS audio and
+`994cd0af4dcd` for Lenovo DAC binding. Takashi Iwai, the committing
+maintainer, is listed under SOUND. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25610) |
+| 3.5 Prerequisite | `git merge-base --is-ancestor` confirmed that
+`92a8b5e2eff6` is in local `HEAD`. The fixup identifier, callback, and
+an existing Xiaomi table entry are all present. No prerequisite backport
+is needed. |
 
-**Step 2.1.** Record: `fs/fuse/dax.c`, +1 line, only `fuse_dax_mmap()`.
-Single-file surgical fix.
+### Phase 4 — Mailing list and hardware report
 
-**Step 2.2.** Record: Before, mmap of a FUSE DAX file sets
-`fuse_dax_vm_ops` and `VM_MIXEDMAP | VM_HUGEPAGE` and returns. After, it
-also does `vma->vm_page_prot = pgprot_decrypted(vma->vm_page_prot)`.
-This is the mmap setup path, which later faults use.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found v1 patch 2/4 on November 11
+and v2 patch 1/4 on November 18. Both diffs have the same patch ID as
+the commit. V2 was the latest revision found. Takashi Iwai confirmed
+upstream acceptance. The revision addressed feedback on a different
+laptop patch. The retrieved discussion contains no objection or stable
+nomination for this row. [V1](https://lore.kernel.org/linux-
+sound/20261111125637.1046581-2-zhangheng@kylinos.cn/) · [V2 cover
+letter](https://lore.kernel.org/linux-
+sound/20261118015552.201306-1-zhangheng@kylinos.cn/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87tslewb78.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` identified Zhang Heng, both listed sound
+maintainers Takashi Iwai and Jaroslav Kysela, `linux-sound`, and `linux-
+kernel`. Iwai’s reply establishes his disposition. Recipient status
+alone supplies no review endorsement from Kysela. |
+| 4.3 Bug report | One owner, `sbelov020`, reported working speakers
+before S3 and silent direct ALSA playback afterward, even though
+playback completed successfully. Writing `0x0020` restored sound
+immediately. The attachments confirm ALC256, subsystem `152d:1577`, and
+the broken and recovered coefficient values. Zhang suggested testing the
+Xiaomi model override. The report contains no follow-up result for that
+override or for a patched kernel. [Report and
+comments](https://bugzilla.kernel.org/show_bug.cgi?id=222028) |
+| 4.4 Series | The other v2 patches address an HP Pavilion’s speakers, a
+Lenovo Yoga’s bass speaker, and an HP laptop’s mute LEDs. None supplies
+code used by the THUNDEROBOT row. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20261118015552.201306-1-zhangheng@kylinos.cn/) |
+| 4.5 Stable discussion | The stable-list mirror returned zero matches
+for the model and subsystem ID. Direct stable-lore searches returned
+access or server errors, so the complete stable-list history is
+unverified. [Stable-list mirror search](https://www.mail-
+archive.com/search?l=stable%40vger.kernel.org&q=Gravity16G2Pro) |
 
-**Step 2.3.** Record: Hardware/platform correctness fix for confidential
-computing. User PTEs for host-shared DAX memory were installed with the
-default (encrypted/private) protection. The fault path consumes
-`vma->vm_page_prot`:
+### Phase 5 — Code semantics
 
-- `vmf_insert_page_mkwrite()` copies `vmf->vma->vm_page_prot`
-  (`mm/memory.c`).
-- `vmf_insert_folio_pmd()` passes `vma->vm_page_prot` into
-  `insert_pmd()` (`mm/huge_memory.c`).
-- `dax_fault_iter()` in `fs/dax.c` calls both for FUSE DAX faults.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch changes table data only. The relevant
+existing functions are `alc269_probe()`, `alc269_resume()`,
+`alc_init()`, and `alc256_fixup_xiaomi_pro15_resume()`. |
+| 5.2 Callers | `alc269_probe()` passes the table to
+`snd_hda_pick_fixup()`. The dispatcher invokes the selected
+`HDA_FIXUP_FUNC` callback. The driver registers `alc269_resume` as
+`.resume` and `alc_init` as `.init`. [Probe](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9456) · [Codec
+operations](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9508) |
+| 5.3 Callees | The callback calls only `alc_update_coef_idx()`. That
+resolves to a mutex-protected coefficient read-modify-write and skips
+the write on a failed read. [Helper implementation](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:43) |
+| 5.4 Reachability | On codec resume, the HDA PM path dispatches to
+`alc269_resume()` → `snd_hda_codec_init()` → `alc_init()` →
+`snd_hda_apply_fixup(HDA_FIXUP_ACT_INIT)` → the selected callback. The
+owner reached the failure through ordinary system suspend and wake. [HDA
+PM dispatch](/home/sasha/linux-cve/sound/hda/common/codec.c:2893) ·
+[Realtek resume](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:990) · [INIT
+action](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:782) |
+| 5.5 Similar patterns | Xiaomi `1d72:1905` already uses this exact
+fixup. The Clevo ALC256 workaround clears the same bit but also changes
+microphone pin configuration. Reusing the Xiaomi callback avoids that
+extra hardware change. [Xiaomi row](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:8533) · [Clevo
+callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3569)
+|
 
-On x86, `pgprot_decrypted()` is `cc_mkdec()`. With `CC_VENDOR_NONE` it
-returns the value unchanged (`arch/x86/coco/core.c`). The generic
-fallback in `include/linux/pgtable.h` is the identity. On arm64,
-`PROT_NS_SHARED` is 0 unless `is_realm_world()`. Outside a confidential
-guest the line is a no-op.
+### Phase 6 — Local applicability
 
-`_PAGE_CC` is part of `_PAGE_CHG_MASK`
-(`arch/x86/include/asm/pgtable_types.h`), and x86 `pgprot_modify()`
-keeps those bits. `vma_set_page_prot()`, which mmap runs after
-`f_op->mmap`, therefore does not wipe the decrypted bit.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The local driver supports ALC256 and lacks the
+`152d:1577` entry. The generic path clears this bit during pre-
+initialization at probe. `alc_init()` repeats pre-initialization for S4
+restore, which explains why the generic operation does not cover
+ordinary S3 resume. [Pre-initialization](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.h:209) · [Resume
+condition](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:765)
+|
+| 6.2 Application | `git apply --check --verbose` succeeded at line 8171
+with a 190-line offset. Applying the same diff to an isolated copy
+required zero fuzz. The patched `alc269.o` compiled against the
+checkout’s v7.3.6 build headers. The checkout’s `.config` disables
+Realtek codecs, so the object was compiled explicitly. |
+| 6.3 Equivalent fixes | Local table inspection and path-limited history
+searches for the model, vendor name, and subsystem ID found no
+equivalent THUNDEROBOT fix. The existing Xiaomi row matches a different
+ID. |
 
-**Step 2.4.** Record: Obviously correct and minimal. `fs/fuse/fuse_i.h`
-already includes `linux/mm.h`, so `pgprot_decrypted()` is in scope.
-Regression risk for non-CC kernels is none. One residual edge:
-`set_pte_range()` also uses `vma->vm_page_prot` for MAP_PRIVATE copy-on-
-write anonymous pages (`mm/memory.c`). A private write fault in a CC
-guest could then mark a private anonymous page shared. MAP_SHARED of the
-host window is the virtiofs DAX path this fixes, and mainline took the
-same one-liner. That edge is not a reason to keep the shared mapping
-broken.
+### Phase 7 — Subsystem
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — ALSA Realtek HDA codec support. The
+affected function is the laptop’s internal audio output. |
+| 7.2 Activity | The latest 20 local Realtek-subdirectory commits
+include multiple model-specific audio fixes in November 2026, including
+speaker, microphone, and post-reboot audio repairs. |
 
-**Step 3.1.** Record: `git blame -L 825,831 fs/fuse/dax.c` shows
-`fuse_dax_mmap()` from Stefan Hajnoczi, `2a9a609a0c4a3b` (2020-08-19).
-`vm_flags_set()` came later in `1c71222e5f239` (2023-01-26). The missing
-decrypted protection has been there since FUSE DAX mmap existed.
+### Phase 8 — Impact and risk
 
-**Step 3.2.** Record: No Fixes: tag. Not applicable. The related kernel-
-side fix is already here: `867400af90f1` (“mm/memremap.c: map FS_DAX
-device memory as decrypted”, 2022-11-08). `git merge-base --is-ancestor`
-confirms it is in HEAD. `memremap_pages()` sets `pgprot_decrypted()` for
-`MEMORY_DEVICE_FS_DAX`. virtiofs uses that type in
-`virtio_fs_setup_dax()`, so the kernel mapping of the DAX window is
-already decrypted. Only the user VMA was missed. Pankaj Gupta cited that
-commit in review as the virtio-pmem precedent.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the reported ALC256 laptop with subsystem
+`152d:1577` and the Realtek ALC269-family driver enabled. The hardware
+report identifies both the PCI and codec subsystem IDs as `152d:1577`. |
+| 8.2 Trigger | A deep S3 suspend/resume cycle reproduced the failure on
+the reported machine. Failure frequency across other units is unknown.
+The kernel’s direct suspend-control attribute is mode `0644`. The report
+does not establish the user’s suspend authorization policy. [Suspend
+control](/home/sasha/linux-cve/kernel/power/main.c:799) · [Attribute
+mode](/home/sasha/linux-cve/kernel/power/power.h:89) |
+| 8.3 Severity | **MEDIUM** — complete loss of internal-speaker output
+after wake on the affected machine. The reporter verified silence even
+with direct hardware playback. |
+| 8.4 Trade-off | **High benefit on the affected model, very low
+regression risk.** The workaround restores a commonly used hardware
+function. Exposure is limited by an exact subsystem match, and the
+helper preserves all other coefficient bits. |
 
-**Step 3.3.** Record: Recent `fs/fuse/dax.c` history (`2fe3d401066ae`,
-`a9489fbda747c`, `21aa65bf82a78`, `7851bf649d423`, and others) does not
-touch `vm_page_prot` and does not add `pgprot_decrypted`. `git log -S
-pgprot_decrypted -- fs/fuse/dax.c` is empty. Standalone; not part of a
-series.
+### Phase 9 — Stable criteria and decision
 
-**Step 3.4.** Record: No commits by Punit Salian under `fs/fuse/` in
-this tree. Miklos Szeredi is the FUSE maintainer and has recent fixes in
-`fs/fuse/`. He applied this patch on the list.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** matching hardware IDs, reproducible failure,
+measured register difference, immediate recovery, existing helper,
+upstream maintainer acceptance, clean application, and successful object
+compilation. **Limitations:** one documented machine, no confirmed run
+of the exact patched kernel on it, unknown introduction release, and
+incomplete stable-list visibility. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** for the on-device
+corrective operation, verified ID match and resume dispatch, and
+compiled table change. **2. Real user bug — PASS**, demonstrated through
+direct ALSA playback. **3. Important issue — PASS**, loss of speaker
+output qualifies under the hardware-quirk rule. **4. Small and contained
+— PASS**, one table row. **5. No new feature or API — PASS**, existing
+driver behavior is selected by ID. **6. Applies locally — PASS**,
+verified on v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exception | Model-specific hardware workaround in an existing
+driver, explicitly covered by the stable rules. |
+| 9.4 Decision | Include the one-line change in the local v7.3.6 tree.
+It needs no adaptation or companion patch. |
 
-**Step 3.5.** Record: No prerequisite commit. `pgprot_decrypted()`,
-`fuse_dax_mmap()`, and the DAX insert helpers that read `vm_page_prot`
-are all in this tree. The patch applies on its own.
+### Verification
 
-The hash `ccacfe56d7ec` that a web search attached to this subject is an
-unrelated 2022 scheduler merge by Ingo Molnar (`git show` confirms). It
-is an ancestor of HEAD and is not this change.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c`
-cannot match it. `b4 mbox` on
-`20260825175433.2588528-1-psalian@google.com` saved the thread (13
-messages).
-
-- v1: 27 Jul 2026, `20260727210718.125872-1-psalian@google.com`
-- v2: 25 Aug 2026, same diff plus the Acked-by. Applied version is v2.
-  No v3.
-- Miklos (18 Aug) asked for review from someone who knows confidential
-  computing and added Tom Lendacky.
-- Tom redirected to Pankaj Gupta.
-- Pankaj acked on 18 Aug: VMA-level `pgprot_decrypted()` is the right
-  place because, unlike virtio-pmem, virtiofs DAX has no single kernel
-  mapping site beyond what `memremap` already does. He noted the host is
-  untrusted and that this matches existing virtiofs sharing practice
-  until encrypted access exists.
-- Miklos applied v2 on 26 Aug 2026: “Applied, thanks.”
-- No NAK. No Cc: stable suggestion in the thread.
-- Author reported testing on live SEV-SNP and TDX with a custom VMM plus
-  virtiofsd, and named cloud-hypervisor and crosvm as other VMMs that
-  expose the DAX window. Posted guest log: “virtiofs virtio0: DAX
-  enabled” and “zero RMP faults”. Pankaj could not test the DAX window
-  on upstream QEMU (DAX window not upstream there; `vhost-user-fs-pci`
-  rejects `ACCESS_PLATFORM` under SNP). He did not give Tested-by.
-
-**Step 4.2.** Record: Recipients included Miklos Szeredi (maintainer,
-applied it), Pankaj Gupta (AMD, Acked-by), Tom Lendacky and Michael Roth
-(AMD SEV), Stefan Hajnoczi and Vivek Goyal (virtiofs), plus linux-
-fsdevel, linux-coco, and x86.
-
-**Step 4.3.** Record: No bugzilla or syzbot report. The report is the
-author’s hardware failure mode: RMP/encryption faults on shared DAX
-access. Severity is “mmap of virtiofs DAX does not work in a
-confidential guest.”
-
-**Step 4.4.** Record: Single patch. v1 and v2 are the same code change.
-No companion patch is required.
-
-**Step 4.5.** Record:
-`https://lore.kernel.org/stable/?q=fuse+DAX+decrypted` returned HTTP
-403. No stable-list discussion was retrieved. Absence of a stable tag is
-expected for this review and is not evidence against the fix.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: Only `fuse_dax_mmap()` is modified.
-
-**Step 5.2.** Record: Sole caller is `fuse_file_mmap()`
-(`fs/fuse/file.c`), when `FUSE_IS_DAX(inode)`. That is `.mmap` of
-`fuse_file_operations`, reached from the `mmap()` syscall. Faults then
-run `fuse_dax_fault`, `fuse_dax_huge_fault`, `fuse_dax_page_mkwrite`,
-and `fuse_dax_pfn_mkwrite`, all through `__fuse_dax_fault()` into
-`dax_iomap_fault()`.
-
-**Step 5.3.** Record: The new callee is `pgprot_decrypted()`. Existing
-callees are `file_accessed()` and `vm_flags_set()`. Later faults call
-`vmf_insert_page_mkwrite()` and `vmf_insert_folio_pmd()`, both of which
-use `vma->vm_page_prot`.
-
-**Step 5.4.** Record: Userspace `mmap()` of a file on a virtiofs mount
-with DAX (`CONFIG_FUSE_DAX`, default y, depends on `VIRTIO_FS` and
-`FS_DAX`). Any task that can open the file can trigger it. The window
-itself is set up in `virtio_fs_setup_dax()` via `devm_memremap_pages()`
-with `MEMORY_DEVICE_FS_DAX`.
-
-**Step 5.5.** Record: The same `vma->vm_page_prot =
-pgprot_decrypted(...)` pattern is already used for shared/device
-mappings (vfio, several DRM drivers, fbdev). No other FUSE or `fs/` DAX
-mmap sets it. `drivers/dax/device.c` also inserts with `vm_page_prot`
-and does not call `pgprot_decrypted()`; that is a different device, not
-this bug.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `fuse_dax_mmap()` at
-`fs/fuse/dax.c:825` matches the pre-patch body exactly and does not call
-`pgprot_decrypted()`. The bug is in this tree. It dates from the 2020
-introduction of FUSE DAX mmap, which is long before 7.3.
-
-**Step 6.2.** Record: Clean apply. Context lines (`file_accessed`,
-`vm_ops`, `vm_flags_set`, `return 0`) match. Only the line number
-differs from the submitted patch (825 here, 826 in the mail). No
-conflicting local change.
-
-**Step 6.3.** Record: No other fix for this bug in `fs/fuse/dax.c` or
-`fs/fuse/virtio_fs.c`. The kernel mapping half (`867400af90f1`) is
-already present and is why the user mapping is the remaining hole.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: Filesystem, virtiofs DAX. Criticality IMPORTANT
-for guests that mount virtiofs with DAX, PERIPHERAL for everyone else.
-Confidential guests are the ones that actually fault.
-
-**Step 7.2.** Record: `fs/fuse/` is actively maintained (recent
-maintainer fixes in `file.c` and friends). `fs/fuse/dax.c` still
-changes, but `fuse_dax_mmap()` itself has been stable since the
-`vm_flags_set()` conversion.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Config- and platform-specific. Needs
-`CONFIG_FUSE_DAX` (default y when virtiofs and FS_DAX are on), a
-virtiofs DAX window, and a confidential guest (SEV-SNP, TDX, or an arm64
-realm). Ordinary hosts never observe a behavior change.
-
-**Step 8.2.** Record: Trigger is mmap plus access of a DAX file. That is
-the normal way to use virtiofs DAX (“mapping host page cache directly in
-guest address space”, `fs/fuse/Kconfig`). An unprivileged user who can
-open the file can trigger it. It is not a race.
-
-**Step 8.3.** Record: Failure mode is a guest memory-encryption fault
-(SNP RMP violation or the TDX equivalent) on the user access. The
-process cannot use the mapping; the author’s hardware run treated RMP
-faults as the bug. Severity HIGH for those guests. Not a universal
-kernel panic.
-
-**Step 8.4.** Record: Benefit is high for CC guests using virtiofs DAX,
-and zero for everyone else. Risk is very low: one line, existing helper,
-no-op when memory encryption is off, encryption bit preserved across
-`mprotect`/`vma_set_page_prot`. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real encryption faults on a userspace-reachable path;
-kernel side of the same window is already decrypted in this tree; one
-line; no-op off CC; maintainer applied it; AMD CC reviewer acked the
-approach; author tested SNP and TDX hardware; patch context matches
-7.3.6.
-
-Against: narrow configuration; upstream QEMU does not expose the
-virtiofs DAX window, so Pankaj never added Tested-by; MAP_PRIVATE COW in
-a CC guest would inherit the decrypted protection. No unresolved
-dependency. Stable-list archive could not be fetched (HTTP 403).
-
-**Step 9.2.** Stable rules:
-
-1. Obviously correct and tested? PASS. The insert path uses
-   `vm_page_prot`, the helper is the standard one, and the author tested
-   SNP and TDX. Independent Tested-by is missing because upstream QEMU
-   cannot drive the DAX window.
-2. Fixes a real bug that affects users? PASS. mmap of host-shared
-   virtiofs DAX faults in confidential guests.
-3. Important? PASS. Memory-encryption faults make the mapping unusable.
-   Not a general crash, but the same class of fault stable already
-   addressed for the kernel mapping in `867400af90f1`.
-4. Small and contained? PASS. One line, one function.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Function body matches; helpers and
-   `pgprot_decrypted()` exist.
-
-**Step 9.3.** Record: Not a device ID, quirk table, DT, build, or
-documentation exception. It is a straight correctness fix and qualifies
-under the normal rules.
-
-**Step 9.4.** Backport it to 7.3.6. The buggy mmap path is in this tree,
-the fix does not depend on later work, and it does not change behavior
-except in confidential guests that map virtiofs DAX memory.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: no
-  Fixes/Reported-by/Cc stable; Acked-by Pankaj Gupta; Signed-off-by
-  Miklos Szeredi.
-- [Phase 2] Diff is one added line in `fuse_dax_mmap()`. Local function
-  at `fs/fuse/dax.c:825-831` matches the pre-patch text.
-- [Phase 2] `vmf_insert_page_mkwrite()` uses `vmf->vma->vm_page_prot`
-  (`mm/memory.c:3005`). `vmf_insert_folio_pmd()` passes
-  `vma->vm_page_prot` (`mm/huge_memory.c:1747`). `dax_fault_iter()`
-  calls both (`fs/dax.c:1894-1896`).
-- [Phase 2] `cc_mkdec()` returns `val` when `cc_vendor` is neither AMD
-  nor Intel (`arch/x86/coco/core.c:153-166`). Generic `pgprot_decrypted`
-  is the identity (`include/linux/pgtable.h:1810-1811`). arm64
-  `PROT_NS_SHARED` is 0 unless `is_realm_world()`
-  (`arch/arm64/include/asm/pgtable-prot.h:76`).
-- [Phase 2] `_PAGE_CC` is in `_COMMON_PAGE_CHG_MASK`
-  (`arch/x86/include/asm/pgtable_types.h:151-155`); x86
-  `pgprot_modify()` preserves `_PAGE_CHG_MASK` bits
-  (`arch/x86/include/asm/pgtable.h:855-859`).
-- [Phase 2] `set_pte_range()` builds the PTE with `vma->vm_page_prot`
-  (`mm/memory.c:5750`), including the MAP_PRIVATE COW path. Residual
-  edge, same as the mainline patch.
-- [Phase 3] `git blame -L 825,831 fs/fuse/dax.c`: body from
-  `2a9a609a0c4a3b` (2020-08-19). `git log -S pgprot_decrypted --
-  fs/fuse/dax.c` is empty.
-- [Phase 3] `867400af90f1` is an ancestor of HEAD.
-  `mm/memremap.c:311-312` decrypts `MEMORY_DEVICE_FS_DAX`.
-  `virtio_fs_setup_dax()` uses that type
-  (`fs/fuse/virtio_fs.c:1140-1153`).
-- [Phase 3] `git show ccacfe56d7ec` is Ingo Molnar’s 2022 scheduler
-  merge, not this patch. `git log --author="Punit Salian" -- fs/fuse` is
-  empty.
-- [Phase 4] `b4 mbox 20260825175433.2588528-1-psalian@google.com`: 13
-  messages. v2 diff identical to v1 plus Acked-by. Miklos applied it 26
-  Aug 2026. Pankaj acked the VMA approach and did not Tested-by. Author
-  described SNP/TDX testing and zero RMP faults. No NAK.
-- [Phase 4] lore.kernel.org stable search returned HTTP 403. UNVERIFIED:
-  whether stable@ discussed this patch.
-- [Phase 5] Caller is `fuse_file_mmap()` (`fs/fuse/file.c:2422-2424`),
-  `.mmap` of `fuse_file_operations` (`file.c:3108`).
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy function present; patch
-  context matches.
-- [Phase 7] `CONFIG_FUSE_DAX` default y, depends on `VIRTIO_FS`,
-  `FS_DAX`, and `DAX` (`fs/fuse/Kconfig:43-55`).
-- [Phase 8] Failure mode taken from the commit message and the author’s
-  SNP dmesg in the thread: encryption/RMP faults on shared DAX access.
-  Non-CC behavior verified from `cc_mkdec` / `PROT_NS_SHARED`, not
-  assumed.
+- **Phase 1.** Located the upstream commit by a path-limited subject
+  search. `git show` confirmed the author, commit body, and four
+  trailers. The project-specific memory directory had no `memory/`
+  index.
+- **Phase 2.** `git show --numstat` and the full diff confirmed `+1/−0`
+  in one array. Read the match macro, fixup definition, callback, and
+  masked-write implementation.
+- **Phase 3.** Ran range-limited blame, inspected both attributed
+  commits, checked release-tag ancestry of the helper, and searched
+  recent file and author history. Confirmed the helper is an ancestor of
+  local `HEAD` and the candidate is in mainline.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  thread and compared patch IDs from both submissions with the commit.
+  Retrieved Bugzilla’s report, comments, and six attachments. The silent
+  and recovered ALSA dumps contain the two coefficient values quoted
+  above. Direct web and lore fetches had access errors, and some `b4`
+  requests returned 503. The saved thread and Bugzilla were recovered.
+  Stable-list mirror searches returned zero matches, while direct
+  stable-lore coverage remains unverified.
+- **Phase 5.** Used source search and direct reads to verify match
+  selection, callback dispatch, PM operations, coefficient access, and
+  sibling quirks. Resolved the codec-init wrapper in
+  `sound/hda/common/hda_local.h`.
+- **Phase 6.** Checked `git describe HEAD`, `HEAD` SHA, Makefile
+  version, source agreement with `HEAD`, and local file history. Ran the
+  applicability check and compiled the patched source in `/tmp`.
+  Hardware execution of that object remains unverified.
+- **Phase 7.** Read the SOUND maintainer entry, driver Kconfig and
+  Makefile, and the latest 20 Realtek-subdirectory commits.
+- **Phase 8.** Checked the reporter’s playback and S3 observations
+  against the hardware IDs and dumps. Inspected the suspend-control
+  permissions and the exact-ID match to bound reachability and
+  regression risk.
+- **Phase 9.** Compared the evidence with the checked-out stable rules.
+  The decision relies on the verified hardware behavior, local code
+  path, and clean application.
 
 **YES**
 
- fs/fuse/dax.c | 1 +
+ sound/hda/codecs/realtek/alc269.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
-index b7912362b4355..8e8812048254e 100644
---- a/fs/fuse/dax.c
-+++ b/fs/fuse/dax.c
-@@ -840,6 +840,7 @@ int fuse_dax_mmap(struct file *file, struct vm_area_struct *vma)
- 	file_accessed(file);
- 	vma->vm_ops = &fuse_dax_vm_ops;
- 	vm_flags_set(vma, VM_MIXEDMAP | VM_HUGEPAGE);
-+	vma->vm_page_prot = pgprot_decrypted(vma->vm_page_prot);
- 	return 0;
- }
- 
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 6c86ff5441cc4..514f798ca51a9 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8354,6 +8354,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1462, 0xb171, "Cubi N 8GL (MS-B171)", ALC283_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x152d, 0x1082, "Quanta NL3", ALC269_FIXUP_LIFEBOOK),
+ 	SND_PCI_QUIRK(0x152d, 0x1262, "Huawei NBLB-WAX9N", ALC2XX_FIXUP_HEADSET_MIC),
++	SND_PCI_QUIRK(0x152d, 0x1577, "THUNDEROBOT Gravity16G2Pro", ALC256_FIXUP_XIAOMI_PRO15_RESUME),
+ 	SND_PCI_QUIRK(0x1558, 0x0353, "Clevo V35[05]SN[CDE]Q", ALC256_FIXUP_SYSTEM76_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1558, 0x1323, "Clevo N130ZU", ALC293_FIXUP_SYSTEM76_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1558, 0x1325, "Clevo N15[01][CW]U", ALC293_FIXUP_SYSTEM76_MIC_NO_PRESENCE),
 -- 
 2.53.0
 
