@@ -1,68 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813049;
-	b=yOyqYjYODaJhQoGBXW/FGzOf5t1S5HT7nBbtQp+X3HA0dWDgBMzm5u2qHAzjqsatzhUi
-	 fWIj6+t28cqpXaQAIqHtssxihgOIv1uMxTcvhs6cHvYwymiIGmeR7xL9qP8xNqnElu4+Q
-	 /uF52wswoJW5aycU/m8MTAeV2atvA3oUd6vG4yC3loFDw2k4BqQsqMuO8I0QA20ClsLN1
-	 XCfTk7J1ZT/34teERqI6/QT1R4+QTBCXqYBhzj2VzgtPbl5Yj7JxQ7IICRHBG/QC0pnFf
-	 mx9fKswk0WjDJBMbwC9DUDRU0AA6UXie6kMTkYCHqAuXyS1ucg2cSNQQ17/QyD99FGQ==
+	t=1797813152;
+	b=5R40ZO53jPiJ9PCvGkHpc3l0TTvqSb7Ap360F9GOYtsuBR8jGG7gi83WHX8Nznd/ad0p
+	 fqefo/sx+mOdrxmxuI1FR+cYSFZofZXnJ2rTIUloTRuwGiaLUL3pLbSm52KxqaOD05HgD
+	 7WsnEekJkp60ckXhdQM+RY+J4m0J34hDC8Qj4W5vH/QmkK0DYrK0vpzLPWykVvn5dqWVW
+	 ncGHZeTHpLtYbPe3JbQymwJOf8WvFglGBySN0tfqq/ehcyxmKlDUoKvCrdxhDN7FbcJ/a
+	 B7Wy/ve/w+TYy4ydrtKC2YTcXisNGIJ96VPFjrKh585aU33uiEgqTfdMGTXUZW2CBCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813049;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cz6ABRpcVxBeOsEySJims+2iWUz4aiFzb515WQm9ZaI=;
-	b=46Wfcl94iYTfzze0KNf90E/s1hb5vciityIgS+FBZAEUVQbBjEqCr718g3whNFoYr3yo
-	 JOWoGWHL1k17l7Zm5ks+tP8CV52kD3+Mtvtm2I7co5dw9Uqy/6xQtlnehYesMdX8y7jsn
-	 DVZAaBa6JANoIGexD4c36lB9L2uK9q06LkF6tkNJh4VxeNoIUgCviNk3jCJbMI8D5R2E1
-	 5yJ5VhL/8HRxK3fknRvdeOzKJu8iVEDxB8BAyDkywq7O31gTW71SbbucGfrlguGedqF1B
-	 I36nz8sMW8F5FpR9hqmUAqLgso5/YSFVxYCdhVsAdT95GCDh2KW1U0HmYS7iiM/6A6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813152;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QYwlPrmHfcngV2RCursxEu3Ewyz5Tx1xwnqmAay9WMI=;
+	b=E41nrdY0Tyo/d6Sa/8lN1EQhFW2kXpmKQZGiIk5SSEkc/bWzTPxxOO8i0ioIBBbO/wma
+	 pLegNUZYPebZC+VBQv6SFDaxtOyb5Es4Tbu8VhRERsfhVibZBjDyi9u5VI9mbRDFBZBjc
+	 BAfIhxqDYpQBqa/P/NR5tfKpgjTIPXhPl+Nm0ZjC+uut026p+NW38YfrZtpqR0sY2Fc9x
+	 aQtoDTkIp6cJiiCKRjVXn1PSUA36jSZ+1x14Jmi4sl/zlphbIjjda6XeGhsXbFMHfKAkx
+	 rWyuWotk24TTiImqOg00d6BCToRCjHdPDzbwQBnwgVPA+fAdr5aXwo8iaZBGkkS90xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="BKx/yJkk";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80E7F606A31A;
-	Mon, 21 Dec 2026 00:30:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GReT6Bph;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9B9D1606A332;
+	Mon, 21 Dec 2026 00:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BKx/yJkk
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD3151477;
-	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 59B0A3F85F;
-	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797813041; bh=I0xk92/clyh4SBGApjV0gj0bD0BQAEekJR1o8HtRXb0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=BKx/yJkkmTAw9B99yCZ/EimWfsIgOxwiegFBCgpaUJRXmLrztzCSg0oy9XDsSUfYy
-	 RzHuCLsG1aQNrr4XvZUVBl8+batyAd0gCrb6/kS9LCVFbuDOlKKBK8OSgKrgf/Ea1z
-	 Ey1LKfW5GUvSSieqCJIPHgCDSQV9NeuF1HQjbABI=
-Date: Mon, 21 Dec 2026 01:29:58 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
- <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
- =?UTF-8?B?Sm9zw6k=?= Rolim Braga Filho <paulojjj@gmail.com>, Arnd Bergmann
- <arnd@arndb.de>, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
- OHCI
-Message-ID: <20261221012958.49b9dcef@ryzen.lan>
-In-Reply-To: <20261220223254.3478569-2-alastair@d-silva.org>
-References: <20261220223254.3478569-1-alastair@d-silva.org>
-	<20261220223254.3478569-2-alastair@d-silva.org>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GReT6Bph
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6764C1F000D9;
+	Mon, 21 Dec 2026 00:32:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797813152;
+	bh=QYwlPrmHfcngV2RCursxEu3Ewyz5Tx1xwnqmAay9WMI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GReT6Bphja0V8Y8faAO8+M+FU03mF0owv31ZsVqqsKV2/ZGk76nAt7h1q0miOx0Bq
+	 UuVVjIVQapVyncfeO1DObIX0oRm6f6WV/63cGA95Yeh0ECcrkDNT2jw+Tj/qAqcL9B
+	 goC6LvCicgA/UgKi5aMtPCySfNP3yNTyOcJ1YI7/cQxfLNnwIX5Vjgu6gy/JVeqGjU
+	 9czNVjjR5iMH6+T13tC25eaRUvUR00CHeRJkrjP0rF+A7YWT9vs4n1FoVL69G16I9q
+	 gHYQmpjMStDo+XhyZS2hSGhVzbScrmX2n67yLK5BjECM2luIijLCcRQ4ZrX3Z+/3ll
+	 KBxlU/qSJJKVw==
+Date: Mon, 21 Dec 2026 02:32:28 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v10 00/15] KEYS: Drop key_type_dead
+Message-ID: <ayhznOESc00XmUlS@kernel.org>
+References: <20261221000657.335245-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,206 +87,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221000657.335245-1-jarkko@kernel.org>
 
-On Mon, 21 Dec 2026 09:32:47 +1100
-Alastair D'Silva <alastair@d-silva.org> wrote:
-
-Hi,
-
-> Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
-> controllers.
+On Mon, Dec 21, 2026 at 02:06:42AM +0200, Jarkko Sakkinen wrote:
+> When a module unregisters a key type, the garbage collector makes several
+> passes over the serial tree to find live keys of that type, change their
+> type to key_type_dead and destroy their payloads.
 > 
-> Each controller uses its peripheral clocks, resets, PHY, and the
-> MSI-Lite2 power domain for MBUS DMA access.
+> Let keys and keyring restrictions pin the module that provides their key
+> type. This prevents module unload while the type is in use and removes
+> the need for key_type_dead.
 > 
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../usb/allwinner,sun60i-a733-ehci.yaml       | 78 +++++++++++++++++++
->  .../usb/allwinner,sun60i-a733-ohci.yaml       | 73 +++++++++++++++++
->  2 files changed, 151 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
->  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-> new file mode 100644
-> index 000000000000..51d46b576b2c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-> @@ -0,0 +1,78 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 USB EHCI Controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +  - Chen-Yu Tsai <wens@kernel.org>
-> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
-> +  - Samuel Holland <samuel@sholland.org>
-> +
-> +allOf:
-> +  - $ref: usb-hcd.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-ehci
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: Companion OHCI AHB bus clock
-> +      - description: EHCI AHB bus clock
-> +      - description: Companion OHCI 12 MHz module clock
+> Release cached keys before module unload. Where keys can outlive their
+> users, move the key type into a separate module so that the keys do not
+> pin the client module.
 
-But having just three clocks would be supported by the existing generic
-binding? So in this case Rob's comment on v2 to use a separate binding
-wouldn't apply, since he was apparently aiming at not wanting to
-support more than 4 clocks?
+OK, it's at least better than week ago. Good enough to continue next
+year so spamming stops here for the time being. 
 
-The fact that patches 2 and 3 do not add anything to the driver code
-except the compatible seems to support that.
-
-So can't we use the existing generic binding, add the platform
-specific compatible, but keep the generic fallback? This would also
-mean no driver changes at all - as we always did in the past with new
-Allwinner SoCs, at least for the host controller part.
-
-Cheers,
-Andre
-
-> +
-> +  resets:
-> +    items:
-> +      - description: Companion OHCI AHB bus reset
-> +      - description: EHCI AHB bus reset
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  phys:
-> +    maxItems: 1
-> +
-> +  phy-names:
-> +    const: usb
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - resets
-> +  - interrupts
-> +  - phys
-> +  - phy-names
-> +  - power-domains
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    usb@4200000 {
-> +        compatible = "allwinner,sun60i-a733-ehci";
-> +        reg = <0x04200000 0x100>;
-> +        clocks = <&ccu CLK_BUS_OHCI1>,
-> +                 <&ccu CLK_BUS_EHCI1>,
-> +                 <&ccu CLK_USB_OHCI1>;
-> +        resets = <&ccu RST_BUS_OHCI1>,
-> +                 <&ccu RST_BUS_EHCI1>;
-> +        interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        phys = <&usbphy 1>;
-> +        phy-names = "usb";
-> +        power-domains = <&msi_lite2>;
-> +    };
-> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> new file mode 100644
-> index 000000000000..b8f23e8e532c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> @@ -0,0 +1,73 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ohci.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 USB OHCI Controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +  - Chen-Yu Tsai <wens@kernel.org>
-> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
-> +  - Samuel Holland <samuel@sholland.org>
-> +
-> +allOf:
-> +  - $ref: usb-hcd.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-ohci
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: OHCI AHB bus clock
-> +      - description: OHCI 12 MHz module clock
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  phys:
-> +    maxItems: 1
-> +
-> +  phy-names:
-> +    const: usb
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - resets
-> +  - interrupts
-> +  - phys
-> +  - phy-names
-> +  - power-domains
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    usb@4200400 {
-> +        compatible = "allwinner,sun60i-a733-ohci";
-> +        reg = <0x04200400 0x100>;
-> +        clocks = <&ccu CLK_BUS_OHCI1>,
-> +                 <&ccu CLK_USB_OHCI1>;
-> +        resets = <&ccu RST_BUS_OHCI1>;
-> +        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        phys = <&usbphy 1>;
-> +        phy-names = "usb";
-> +        power-domains = <&msi_lite2>;
-> +    };
-
+Br, Jarkko
