@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874200;
-	b=sDn15/cLJGYSfpd9FFWwl0brOu3he1vnHy56n1YvFnsN9zL9yx3D5PTgA9XAuqCUn4Xl
-	 p6vBhxAzHjQWzFunLBGJ+iN5e15Gafg54TVLq4l/kllw7jokJfa5taRqTPo3iZ4fXH+4H
-	 KKAlJyqJbYCB3W/xDqYdqvyYtmJdG8HS+tFKDiRGP5a2WbS+kvrwf8HZyE0bHR6z5ec0/
-	 Z0CnkSJ9pUxMMsSh4ltsGdh5wH19lkavM0J33GS6Q9EMZS4t9iTHO6YnP6Q8rGDjEQteC
-	 EeDpNxruM0Of/CUQvQqBDXCzGzwvqfVXRTsDITZM/nr8ZgHlLwY9wFmREAFPsrKJwTw==
+	t=1797874205;
+	b=n643/+8kXKjyZTY7LnLlQcx4AeozNaxUb+JWsTvObo/9i0aimr/JLQsbAtZElt3/bSHx
+	 3H0pJIkHI3qEKym+lG97ld9MeHeDKWvwaTez34OJUSSjIvOR3t66torNxZ56hRmmZm5AI
+	 QI/i6LgqeMdEpMfzzzBHjYGnyBlL0UXEhEtG1QD4Dm4SkqgcRGfSvFXf/1rjdYvQoCpNU
+	 Q+ZV9ydr6ZBSNJKYv1mnC5xFosSmYp86Um8iTZvtR6LiDZ62g2GNx/JzvEr0SuVtFdmms
+	 P5/p0x4X8VkMYTrXZNpJfu2RQjNRcoZjf69GCFsmFeH4StzgOtpAusbjEXXMmYfOomg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874205;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
-	b=tjHGU4pq9dU1W5WMrCAvLNCzAVKFJ0I5kRKsHSZT6RQZLY2lRyXp3FOvYzW3recf1aB9
-	 gh1oqiiNpuME7L1f9Ay3p9gjCDQ94sMy9aVoqOTU6unaBgkVXYvdw1ABkGMYayiYO5rJO
-	 OM9pYNEGip6+QE89qBU/IJeKQP+ylvyPLk0+wTUpZ0friIvO5f1PlLN9Pg6dnNcCFwS6q
-	 asvzIPqq1mpi4q3EWEKm6uz1KiZSBBVZUV9qAroltk/aQdnGlhBeMz67EmPDdxiIcyLvS
-	 4AFFCXQaiYA9QRWBs8LntMgKY8nbpW9FMDX1vBT/tJeObcjrUwAQb7NIvI+SjUQT1aA==
+	bh=XO3HEIjJtuZ7twgQAYURcs2JeKjdiALEtL4GTahOs2Y=;
+	b=UNyPCxDmeG5KfhdpKZJFidDlhvwwwSycA680k/cbPXNI2foW4NHIDkCwbfhGENrGnE7+
+	 UJcpCkEZT4nD7UVNMuZbnmXR2bnZpJa3N8K2kPWsOsWla+8Po6tXt5nX13RhBp2pSuqsI
+	 e8SRPKwDl2hQAHF8tjK7LloeqwftDe7149VG21B9KbjoBmVqR4CWs2NjsqDPGrRupLOQA
+	 TTtFJKuDfT2XcFnxqMKTId5gVXjEJM+gaxw9Z2YAU1Io9QbuzT1OOdNmD9/+6vnFslC6J
+	 4PvShRb7muPHiajVEoGnmW0QD18vl2HipEMUzzrIu6w6vB4bHnM4osdv8C1Q8jhAbdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDx664Ij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF91760F4438;
-	Mon, 21 Dec 2026 17:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059C360F566F;
+	Mon, 21 Dec 2026 17:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077531F000DA;
-	Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDx664Ij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BDA1F000D9;
+	Mon, 21 Dec 2026 17:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874199;
-	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
+	s=k20260515; t=1797874204;
+	bh=XO3HEIjJtuZ7twgQAYURcs2JeKjdiALEtL4GTahOs2Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P6h+t7FzTmDeMInvi6lwTyUkjHjVFi4UOEBRiIQ8x2jWbe4dVUNDlZQ67WfIAoKF1
-	 I32bD1ClAgcjlJ9fuuMbc3Q+9g2D6Xg6dO6au40JQ5g6sy7tUy77kAsAjpWQHBkj1h
-	 1/WDoC2L0OncUKM/GAIeVBFBEodymGHHCXcVowugCq2+gtE5T0yVYLqZyNaD/m/gR6
-	 rpLnTqVq9lrj+ujAamKTzjQJwj8UlQtc61lMvjXjzN9/CMrck/IyuNq2RlzdTGkIwj
-	 juJ7l0NBjFDKiZggEZMdCXEiIW8EXcQ2KDyv6aCax/rOWUMbXjH6hV+hA38aJSyli7
-	 szNGAX97DKZ1A==
+	b=RDx664Ij2K4A0ZPVkjgGnOIbqKqvMHkptfo0Sqwfj6hvhBmOiB6TCbWVoeG+qGL83
+	 Jeno7e+I1eo1GEMmQQ+qs+OBhb7wAu4RA+Gi39qn3jzgftVXGa8tTWgBYLUZE4ERNd
+	 Pw2O5jsCvWGorhdVHFFWP8/GyMjKkV3+8KUf+dc6pC/Arnh9SxaiuzW4qdP9kGMBPx
+	 YKnis+N8N0I07AtlkNmpAQc9nhKh1ztX0nX3gxF4k0auFp+Ih2+jH7tr9+rUhjeMsA
+	 Ghjj4lLacgg+WOlJKQoDR1FJIlYJiDBK+nAhOKjxJtYSD1acx8LC7q+xOqIfZx5HOh
+	 u7Uhs2SXvFU0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	rostedt@goodmis.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: add the CN66XX L2 geometry
-Date: Mon, 21 Dec 2026 11:57:28 -0500
-Message-ID: <20261221171316.1184659-533-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ftrace/selftests: Change non-unique test symbol to init_once
+Date: Mon, 21 Dec 2026 11:57:31 -0500
+Message-ID: <20261221171316.1184659-536-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,338 +71,178 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Alexander Gordeev <agordeev@linux.ibm.com>
 
-[ Upstream commit 2d1d4f443975acc64d81f0ededd44864542dbd08 ]
+[ Upstream commit d4d028a7ae6401ce70825a3eb663f0a2dfc49db6 ]
 
-cvmx_l2c_get_set_bits() and cvmx_l2c_get_num_assoc() know the CN63XX as
-the only OCTEON II part, so on a CN6635 both fell through to their
-"Unsupported OCTEON Model" defaults: 2048 sets, and 8 ways which the
-CN3XXX/CN5XXX fuse path - a read of L2D_FUS3, which is not a register
-on OCTEON II - then shifted down to 2.
+The name_show symbol is not the best choise, because it often
+appears only three times on s390 in kallsyms, with two of them
+having module annotations [mdev] and [i2c_core].
 
-The CN66XX L2 has the CN63XX geometry, 16 ways and 1024 sets, and
-reports its fused-off ways in MIO_FUS_DAT3[l2c_crip] like the rest of
-OCTEON II, so name it in those three branches. With this the board
-reports assoc 16, sets 1024, and cvmx_l2c_lock_line() computes the tag
-alias from the right associativity.
+Switch to init_once which has many more duplicate instances
+all in vmlinux, making it a more reliable non-unique symbol
+for testing kprobe registration failure.
 
-The CN68XX and CN61XX are deliberately left alone: their L2 geometry
-differs from the CN63XX, and the CN68XX also uses bit <2> of
-MIO_FUS_DAT3[l2c_crip], which the decoding here does not handle. I have
-no such board to test on.
+Link: https://lore.kernel.org/all/67ac21cd214ec9371276df9ba790e9832cf328d4.1787670777.git.agordeev@linux.ibm.com/
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2d1d4f443975` to the checked-out **Linux v7.3.6** tree. On the
-author’s CN6635, the existing helpers returned **2,048 sets and 2
-ways**. The patch selects the correct fuse register and returns **1,024
-sets and 16 ways** on that board. It applies cleanly, and the patched
-source cross-compiles for MIPS64. The separate register-selection fix
-`9a486d67423e` is needed for CN66XX to use the OCTEON II cache-locking
-path. The geometry correction has value independently. [Original
-submission](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/)
+## Verdict: YES for 7.3.6, which is the tree checked out here
 
-### Phase 1 — Commit message
+This is a one-line change to a selftest's chosen symbol. It carries no
+kernel runtime risk and it brings back coverage that the 7.3 tree lost.
+The case is borderline because no crash or test failure is being fixed.
+The test was being skipped on s390, and this makes it run again.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. The verb is **add**. The
-stated intent is to describe the L2 geometry of an existing processor
-family. |
-| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
-`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
-Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. The commit has no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
-or `Cc` trailers. |
-| 1.3 | The author reports before-and-after results on a CN6635. Both
-helpers missed the model. One defaulted to 2,048 sets. The other
-defaulted to 8 ways and then read `L2D_FUS3`, a register for earlier
-OCTEON families. The value read on this board reduced 8 to 2. The
-message gives no affected kernel version or crash report. |
-| 1.4 | This is a hardware correctness fix under an additive subject.
-The tree already recognizes CN66XX. The omission is in the cache
-helpers. |
+### Phase 1: Commit message
+- **1.1 Subject:** `ftrace/selftests`. The verb is "Change", and the
+  stated intent is to use a symbol that is reliably non-unique in
+  vmlinux.
+- **1.2 Tags:** the author's SoB (Alexander Gordeev, IBM s390), the
+  maintainer's SoB (Masami Hiramatsu, tracing/probes maintainer) and a
+  lore `Link:`. There is no Reported-by, Tested-by, Fixes or Cc: stable.
+- **1.3 Body:** on s390, `name_show` shows up 3 times in kallsyms, and 2
+  of those are module symbols (`[mdev]`, `[i2c_core]`). `init_once` has
+  many copies, all in vmlinux.
+- **1.4 Hidden fix?** Partly. The cover letter (0/2) says commit
+  1870ddcd94b0 "broke registering kprobe on non-unique symbol test - fix
+  and improve it". Patch 1/2 is the fix. This commit, 2/2, is the
+  "improve" half. Without it the test is skipped on s390.
 
-### Phase 2 — Diff
+### Phase 2: Diff
+- **2.1** One file, +1/-1: `SYMBOL='name_show'` becomes
+  `SYMBOL='init_once'`.
+- **2.2/2.3** The test's anchored regex (`... t ${SYMBOL}$`) only counts
+  vmlinux symbols. Kernel commit 1870ddcd94b0 made unqualified kprobes
+  resolve to vmlinux whenever the name exists there
+  (`number_of_same_symbols()`, `kernel/trace/trace_kprobe.c:770-787`).
+  So whenever `name_show` is unique in vmlinux the test skips itself.
+  With `init_once`, which is a slab constructor passed by pointer and so
+  never inlined away, vmlinux holds several copies. The test then really
+  checks that registration fails with -EADDRNOTAVAIL.
+- **2.4** The fix is obviously correct. It changes only test code, so
+  kernel regression risk is zero.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `arch/mips/cavium-octeon/executive/cvmx-l2c.c`,
-**+6/−3**. Three hunks modify two existing functions. |
-| 2.2 | Hunk 1 gives CN66XX 10 set bits instead of the fallback 11. Hunk
-2 gives it 16 ways before fuse adjustment instead of 8. Hunk 3 reads
-`MIO_FUS_DAT3.l2c_crip` instead of `L2D_FUS3`. All three affect normal
-geometry queries. |
-| 2.3 | The defect is model selection. The corrected decoder returns 16,
-12, 8, or 4 ways for fuse values 0, 1, 2, or 3. Cavium’s SDK
-independently confirms the 1,024-set geometry, OCTEON II base
-associativity, and fuse-register choice. [Cavium SDK cache
-implementation](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L1218) |
-| 2.4 | Regression risk is low. Each edit adds the same CN66XX predicate
-to an existing branch. The patch changes no interface or register write.
-CN61XX and CN68XX retain their existing behavior. |
+### Phase 3: Git history
+- **3.1 Blame:** the `SYMBOL='name_show'` line comes from 03b80ff8023ad
+  (v6.6-rc7).
+- **3.2 Fixes:** no tag. The behaviour change that caused this is
+  1870ddcd94b06 (merged around v7.1), which **is an ancestor of HEAD**.
+- **3.3 Related:** d22c3e0088e85 ("Fix unique symbol check", Sven
+  Schnelle, v7.3-rc5) is in this tree. It is the same change as the
+  series' patch 1/2, and it is what turns the s390 failure into a skip.
+- **3.4 Author:** an s390 maintainer. The patch went in through the
+  probes maintainer.
+- **3.5 Dependencies:** none beyond d22c3e0, which is already in the
+  tree. The file's blob in this tree, `07b1177c16344`, matches the
+  diff's preimage exactly, so it applies cleanly.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- `b4 dig` couldn't match the commit SHA. I got the thread with `lei q`
+  (5 messages instead).
+- Series 0/2 to 2/2 was posted 2026-08-25, followed by a ping on
+  2026-09-08.
+- Masami replied on 2026-10-13: "Looks good to me. Let me pick this to
+  probes/for-next."
+- I found no NAKs, objections or stable discussion.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the fallbacks to `58f07778ce9d` and the CN63XX
-geometry and fuse branches to `b8db85b5b5c2`, first released in v2.6.37.
-`751c9f684963` added the CN66XX model definition, first released in
-v3.3, without adding it to these branches. Both relevant changes are
-ancestors of local `HEAD`. This dates the identifiable omission, rather
-than the first successful boot on this board. |
-| 3.2 | No `Fixes:` target to follow. The introducing changes above were
-identified from blame, model-header history, and release ancestry. |
-| 3.3 | Local file history includes bitfield, type, and comment changes.
-The upstream file history places `9a486d67423e` immediately before the
-candidate. That companion broadens register-model checks across the L2
-implementation. |
-| 3.4 | Orgad Shaneh is a recurring OCTEON contributor. Local history
-includes his USB and swiotlb fixes. `MAINTAINERS` names Thomas
-Bogendoerfer, the committer and second signatory, as MIPS maintainer. |
-| 3.5 | The geometry helpers have no missing prerequisite. The claimed
-locking benefit has one. In v7.3.6, `cvmx_l2c_lock_line()` enters the
-OCTEON II way-search branch only for CN63XX. `9a486d67423e` extends that
-branch to CN66XX and is absent from `HEAD`. [Local locking
-branch](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-l2c.c:314) |
+### Phase 5: Code semantics
+- Only a test script changes. The kernel path it exercises is
+  `validate_module_probe_symbol()` → `number_of_same_symbols()`, reached
+  through writes to `kprobe_events`.
+- This tree has 30+ `static void init_once()` definitions across 32
+  files. Several are always or usually built in: `fs/inode.c`,
+  `fs/proc/inode.c`, `fs/aio.c`, `fs/debugfs`, `fs/hugetlbfs`.
 
-### Phase 4 — Mailing list
+### Phase 6: This tree (v7.3.6)
+- The test file, the 1870ddcd behaviour and the d22c3e0 regex are all
+  present. The patch applies cleanly.
+- No equivalent change is already in the tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch by exact patch ID. It found one
-revision, v1, submitted September 15, 2026 as patch 2/5. Bogendoerfer
-replied on September 26 that he had applied it to `mips-next`. The
-retrieved thread contains no objection, requested revision, or stable
-nomination. [Patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-mips/areRvL0ywRZ76NWZ@alpha.franken.de/) |
-| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-mips`, and
-`linux-kernel`. The maintainer’s reply confirms acceptance. There is no
-independent review or testing trailer. |
-| 4.3 | The submission documents one CN6635 board. Cavium’s product
-brief lists a 2 MB L2 for that model, consistent with 1,024 sets × 16
-ways × 128 bytes. I found no independent board report or affected-user
-count. [Cavium CN66XX product brief, p.
-2](https://datasheet.octopart.com/CN6640-210SV-G-Cavium-Networks-
-datasheet-25352748.pdf) |
-| 4.4 | Patch 1 changes the register model used by locking and other L2
-operations. Patch 3 fixes a separate fuse read in `prom_init()`. Patches
-4 and 5 address packet-I/O arbitration and a prefetch workaround. The
-severe boot-memory loss described in patch 1 cannot be credited to patch
-2 alone. [Patch 1](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/) · [Patch
-3](https://lore.kernel.org/linux-
-mips/20260915071306.15006-3-orgads@gmail.com/) |
-| 4.5 | No stable-specific discussion was verified. Direct archive
-access and stable-list searches returned access or server errors. The
-original MIPS thread was retrievable through `b4`. |
+### Phase 7: Subsystem
+- The ftrace/kprobe selftests are actively maintained, and CI farms run
+  them, including IBM's s390 CI.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **Who is affected:** anyone running ftracetest, mainly on s390 or on
+  configs where `name_show` is unique in vmlinux.
+- **Failure mode:** test coverage is silently lost. The case reports
+  UNSUPPORTED instead of exercising the kernel. Severity is LOW.
+- **Risk:** none for the kernel. On x86 the outcome stays PASS.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The modified functions are `cvmx_l2c_get_set_bits()` and
-`cvmx_l2c_get_num_assoc()`. [Local geometry helpers](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:770) |
-| 5.2 | Set bits feed `cvmx_l2c_get_num_sets()` and the index and tag-
-address macros. Associativity feeds the core and hardware way-partition
-setters, cache-size calculation, flush, tag validation, lock, and unlock
-code. In `lock_line()`, **set bits determine the tag shift**, while
-**associativity bounds the way search**. [Macro
-definitions](/home/sasha/linux-
-cve/arch/mips/include/asm/octeon/cvmx-l2c.h:38) |
-| 5.3 | The helpers use `OCTEON_IS_MODEL()`. The associativity helper
-reads one CSR and decodes its fuse bits. Neither helper allocates memory
-or takes a lock. |
-| 5.4 | The verified external path is `setup_arch()` → `prom_init()` →
-`cvmx_l2c_lock_mem_region()` → `cvmx_l2c_lock_line()`, conditional on
-the L2-lock configuration and boot fuse test. The local CN66XX legacy
-branch can use set bits for aliasing. The OCTEON II way search requires
-patch 1. No direct userspace trigger was found. [Boot call
-sites](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) |
-| 5.5 | Local `octeon-model.c` already restricts its `L2D_FUS3` read to
-CN3XXX/CN5XXX. Also, `cvmx_l2c_flush()` already selects its indexed
-flush loop for CN6XXX and uses both geometry helpers. Correct geometry
-therefore fixes that loop’s bounds independently, although the tree-wide
-search found no external caller of this flush routine. [Model
-detection](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/octeon-model.c:74) · [Flush loop](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:431) |
+### Phase 9: Synthesis
+**For backporting:**
+- The 7.3 kernel behaves as 1870ddcd made it, and the test needs this
+  symbol change to keep testing that behaviour.
+- The companion regex fix is already here.
+- The maintainer reviewed and took it.
+- One line, applies cleanly.
 
-### Phase 6 — Local applicability
+**Against:**
+- No crash or failing test is fixed. Without it the test is skipped, not
+  failed.
+- It is the "improve" half of the series.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local file contains all three faulty decisions, and the local
-headers define the model and register used by the fix. |
-| 6.2 | `git apply --check --verbose` passed against the checkout. The
-exact patch also applied to an isolated copy of the local source, and
-the patched object cross-compiled for big-endian MIPS64. No backport
-edit was required. |
-| 6.3 | Path-limited history and direct inspection found no equivalent
-geometry correction. The companion register-model commit is also absent.
-|
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Real bug: PASS. The test no longer tests anything on s390.
+3. Important issue: FAIL. It is a selftest fix, which stable routinely
+   accepts.
+4. Small: PASS (1 line)
+5. No new features: PASS
+6. Applies: PASS (preimage blob matches)
 
-### Phase 7 — Subsystem
+**Exception category:** test fix, with zero runtime risk.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by population. This is architecture-specific L2
-cache code for Cavium OCTEON. It handles cache operations important to
-the affected platform. |
-| 7.2 | The latest 20 changes under `arch/mips/cavium-octeon/` show
-ongoing platform maintenance. The narrower L2 file history shows the
-CN63XX-only geometry decisions surviving across that work. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The change affects CN66XX systems using the OCTEON executive
-cache helpers. The hardware observation is specifically from a CN6635. |
-| 8.2 | A geometry query on this model takes the wrong branches
-deterministically. The observed two-way result depends on the value read
-from the unsupported register. Boot locking has additional configuration
-and fuse gates. No race or unprivileged trigger was established. |
-| 8.3 | **MEDIUM** verified severity. The kernel reads an unsupported
-register and computes wrong hardware geometry. With the author’s
-reported values, the cache-size helper computes 512 KiB for a 2 MiB
-cache. A crash, corruption event, or boot-memory loss caused by this
-geometry error alone is unverified. |
-| 8.4 | **Meaningful platform benefit, low regression risk.** Three
-model checks correct the register read, set count, and way count. The
-benefit is established on hardware, and the scope is narrow enough for
-this tree. |
-
-### Phase 9 — Synthesis
-
-**9.1 — Record:** Evidence for backporting includes the board
-observation, the SDK implementation, the incorrect local CSR path, clean
-application, cross-compilation, and fuse-decoder tests. The limiting
-evidence is one reported board, no independent hardware retest, and the
-separate dependency for boot locking.
-
-**9.2 — Record:** The six requested stable criteria evaluate as follows.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Author’s CN6635 result, SDK
-corroboration, MIPS64 object build, and four tested fuse values. |
-| Fixes a real user-affecting bug | PASS | The board returned the wrong
-number of sets and ways. |
-| Important issue | PASS | Confirmed unsupported hardware register
-access and incorrect cache-operation parameters. Severity is medium. |
-| Small and contained | PASS | One file, two helpers, +6/−3. |
-| No new feature or API | PASS | Only existing model predicates change.
-|
-| Applies to this tree | PASS | Exact diff applied and compiled without
-adjustment. |
-
-**9.3 — Record:** This fits the hardware-specific correction exception
-for an already supported processor.
-**9.4 — Record:** The standalone geometry defect warrants the backport
-to v7.3.6. The boot-locking dependency limits which symptoms this commit
-resolves.
+Weighing it up, there is no risk and a real benefit: the 7.3.y selftest
+keeps checking the non-unique-symbol rejection that 7.3 implements.
 
 ### Verification
-
-- **Phase 1.** Checked the repository root, Makefile and `HEAD`. Located
-  the exact upstream subject with path-limited `git log` and read the
-  complete commit with `git show`.
-- **Phase 2.** Checked `--numstat`, all three hunks, the local helper
-  bodies, model definitions, CSR layout, and Cavium SDK source. The SDK
-  register definition restricts `L2D_FUS3` to the older families. [SDK
-  register definition](https://github.com/HighW4y2H3ll/OCTEON-
-  im8724-SDK/blob/master/executive/cvmx-l2d-defs.h)
-- **Phase 3.** Ran line-range blame on the helpers and model header,
-  inspected the introducing commits, checked release boundaries and
-  local ancestry with `git merge-base --is-ancestor`, and searched file
-  and author history. Inspected the full companion diff to identify the
-  locking dependency.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
-  ten-message thread. The recipient and mbox options required separate
-  invocations. Direct web retrieval failed, but the mbox supplied the
-  submission and replies. Stable-specific archive results remain
-  **unverified**.
-- **Phase 5.** Semcode was unavailable. Used `rg`, tree-wide `git grep`
-  at `HEAD`, macro expansion, and function-body inspection to verify
-  callers, CSR reads, the boot chain, configuration gates, tag shift,
-  way-search bound, and flush bounds.
-- **Phase 6.** Checked the local file against its history and upstream
-  parent, ran the clean-application check, then applied the patch in a
-  temporary source tree. The first build setup encountered generated
-  files from the checkout. After isolating them, Clang rejected the
-  default CN63XX pass-1 assembler option. With `CONFIG_CAVIUM_CN63XXP1`
-  disabled, the patched object built successfully. `file` and `llvm-nm`
-  confirmed big-endian MIPS64 output containing both helpers.
-- **Phase 7.** Checked `MAINTAINERS`, the OCTEON build rules, and the
-  latest 20 path-limited subsystem commits.
-- **Phase 8.** Compiled the actual local helper bodies before and after
-  patching with mocked model and CSR inputs. A legacy-register value
-  with bit 35 set reproduced 2,048 sets and 2 ways. The patched code
-  selected `MIO_FUS_DAT3` and returned 1,024 sets with 16/12/8/4 ways.
-  All 40 comparisons across ten other model inputs were unchanged. This
-  test verifies software behavior. Physical fuse variants and a local
-  hardware boot remain **unverified**.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  The verdict relies on the verified hardware-description defect. It
-  takes no credit for the separate boot-memory failure.
+- [Phase 1] Read the commit message and tags. The cover letter (via `lei
+  q`) says the series fixes the breakage from 1870ddcd94b0.
+- [Phase 2] Diff is a single-line SYMBOL change. Checked
+  `number_of_same_symbols()` in `kernel/trace/trace_kprobe.c:770-787`:
+  when vmlinux has the symbol, only vmlinux copies are counted.
+- [Phase 3] `git blame` traced the line to 03b80ff8023ad. `git describe
+  --contains` puts that commit at v6.6-rc7 and d22c3e0088e85 at
+  v7.3-rc5.
+- [Phase 3] `git merge-base --is-ancestor 1870ddcd94b06 HEAD` confirmed
+  it is in the tree. The tree's blob `07b1177c16344` matches the diff's
+  index line.
+- [Phase 4] `b4 dig` found no match. `lei q --no-save` returned the
+  5-message thread, including the cover letter, Sven's suggestion of
+  patch 1/2, the ping and Masami's acceptance.
+- [Phase 5] `git grep` found `static void init_once(` in 32 files,
+  including `fs/inode.c`, `fs/proc/inode.c`, `fs/aio.c`, `fs/debugfs`
+  and `fs/hugetlbfs`.
+- [Phase 6] Tree is v7.3.6 (`git describe`, Makefile).
+- UNVERIFIED: I did not boot a v7.3.6 kernel to count `init_once` in a
+  real `/proc/kallsyms`, or to run the test on s390. The claim that
+  init_once has many vmlinux copies rests on the source count above.
 
 **YES**
 
- arch/mips/cavium-octeon/executive/cvmx-l2c.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-index 33b303691bc2c..d7ce276e6fbc9 100644
---- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-+++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-@@ -773,7 +773,9 @@ int cvmx_l2c_get_set_bits(void)
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
+index 5b95c7f312f4c..f8e18ea8c268f 100644
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
+@@ -3,7 +3,7 @@
+ # description: Test failure of registering kprobe on non unique symbol
+ # requires: kprobe_events
  
- 	if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN58XX))
- 		l2_set_bits = 11;	/* 2048 sets */
--	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		l2_set_bits = 10;	/* 1024 sets */
- 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) || OCTEON_IS_MODEL(OCTEON_CN52XX))
- 		l2_set_bits = 9;	/* 512 sets */
-@@ -805,7 +807,8 @@ int cvmx_l2c_get_num_assoc(void)
- 	    OCTEON_IS_MODEL(OCTEON_CN50XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN38XX))
- 		l2_assoc = 8;
--	else if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	else if (OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		l2_assoc = 16;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN30XX))
-@@ -816,7 +819,7 @@ int cvmx_l2c_get_num_assoc(void)
- 	}
+-SYMBOL='name_show'
++SYMBOL='init_once'
  
- 	/* Check to see if part of the cache is disabled */
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN63XX) || OCTEON_IS_MODEL(OCTEON_CN66XX)) {
- 		union cvmx_mio_fus_dat3 mio_fus_dat3;
- 
- 		mio_fus_dat3.u64 = cvmx_read_csr(CVMX_MIO_FUS_DAT3);
+ # We skip this test on kernel where SYMBOL is unique or does not exist.
+ if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}\$" /proc/kallsyms)" -le '1' ]; then
 -- 
 2.53.0
 
