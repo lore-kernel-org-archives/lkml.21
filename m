@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873791;
-	b=rvZn0vDaZeJyiNpM3vkmLVJp+EChTNScCI1F44qkN5/TyWAmPQnRwVhLjcN2c1rAQEXK
-	 Tde3vZXwlYrEKk9IZX8V3yEfed9eRZLz9l2UDx5oEJzvp4yWyz0c/aZkbUMRu2QljMFZb
-	 13HT7M9am7HCLdiWiJb5cmVc5ak3+QqmQtZGDy4OPJTxmjQTo+i5KONYpP5FxOdqbzrgh
-	 qg1pULFIbmhcXPcHaKv7A1GtvzEP5tLMRtO4vF8ogJb+bR1X+dZ5EUgR0EWmeb/4klizm
-	 LnoU4DaJWzie5stNNlVJDM4DnTpSRa73exyZdu8DFi9ziE2vEnnYmVcTEIG7cpnAOXQ==
+	t=1797873806;
+	b=m6Xk9oDMybJUq+CFITYoSJRyS5ITZ09DHTuKoI82/d+JdQoZ24/CYk0YLGc8LwdHNh0s
+	 pHmpi86K5qq582PFK8DuMX1GW3PDP7wBz3OKVi+9jtE+hLd+OqKOCGpLnkuBScbB/REk4
+	 cHMwOgmuV5k/LsYy950jhZRXrnwGv8jDNN66YGHGv7d2JzYz+b0lhadnYULMAw6wvU6p9
+	 cJLByfRIUjAdTScXHb4FYn0sYk6m9vxf9Ji3zpyvvscwFGo3Siw2QlTtCZJTk6sd3wnTl
+	 PE/pJWdSjWQapH7AcUQpR4DkpKo+TTiB5W2JM5d4n/beElQBFXTy0GdMoRUhjmEI9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873806;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
-	b=D3Oxk1ltS/HgWuVK0z7lpvYpAeCwWgdB4EWaJzPmodbaxRtElBHuGAUXM+q8Wuy8NUk9
-	 eZtPZqmK7wW0PrzelpP/jZocOwW8zu3pCEaIY7YexnbxHqZlkaEuao/Tdpf5/OOZAdwgm
-	 cxzxkztdBFI4LMpmYSpdjbbwCS7H1ICBozYUMJ6CcR51O5Fo+KcUMySkWbOwHhk8hN3Sv
-	 44CT4tzakDN4/4tvKIqobNN7k6nGZs9A955KFEUjmnm05fzfpdj2ThAqghYOptLnle5e/
-	 7f/piIl/cdyxuaIvPmIhF8EajKrlz4QQFmt0agHB6l4dAJiemFO9HxcSv6/DkaHQ1Xw==
+	bh=tshCVNU0LotWqCIHvNG21kfY2XIwd/UWOaIbeR04gW0=;
+	b=wrthWLL1scPB1A/7AdwWYLgsbT5KvhInQDSF2UQEOGkHw/4D88kJYGHrig/uUOgMYTLN
+	 WV2Vq+maO0WldddqQD7XezOC5wH4bLRwaktULZ+VXqREG47hll/qhHwmdBFc7c9hIKSwg
+	 bf/wnpIkAqjzSyGZpQvulwq8gqVKH9Ksqh5lLiRPj7WpQmmp0Gh2WislutQq51RO7RRBF
+	 st8lk3lWPCqgh0DaBoUhylGGpgSdd8illiMrg/Km42qU5xGTybDT7me3Frs0C83/ydBjo
+	 hPI4wtm8a+65kvve7fnWSLQVkCKNnAtKi4vLk61tNTj49okSOBi08ZdlcREpa5csYLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VL/LlNbu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPD7UnVq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF799607204C;
-	Mon, 21 Dec 2026 17:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4271606CB69;
+	Mon, 21 Dec 2026 17:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL/LlNbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9F11F000DA;
-	Mon, 21 Dec 2026 17:23:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPD7UnVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC58D1F000DD;
+	Mon, 21 Dec 2026 17:23:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873791;
-	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
+	s=k20260515; t=1797873805;
+	bh=tshCVNU0LotWqCIHvNG21kfY2XIwd/UWOaIbeR04gW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VL/LlNbuey/KDMPI+7nxGHoVASDTR+x+Fes1xTYlsqL19nAHj+H5VWEakhbbKRX4K
-	 OZ4cNgaU/3l7fF5GLbAQ1F4YctJQqKcSi6/tAILTyjWbV9cN3Pjf+ORiKVS8pAekDb
-	 XSKy71vPkGtPz1n93FHF730t1LfH2fjMKoUVDO+6yvbM6gQGH/Gvl9ftmRCjzNHLGP
-	 rWQydue0qFIWuxclZPMEGsb6OIQLE0D+N/dpxQflr0oVtEkITKxanXKW4Dn0aifeXF
-	 7gQjP7C8pLknRP8lF4nPm9oRn7kbihGidmUITRmEipsQhjFbHEAFmRTp06a82DMeuU
-	 KXvUD3G99FjqA==
+	b=BPD7UnVqfVSlCG9iP2PE5THXz5qX0LBzgXJ+l2S8tzhh3mtSGFyK60UCf0idr6Jsq
+	 D8EwuNOHbnV+AIGzR5vaWir3tjZb0PmWlhpCjFNSvZOTMVkDGtScxtwy+d4lf8SgOl
+	 qWtJnFbmJEzkCxjcm3nyJtaWW9N4f5ec5qgcHSsuomkcMqlpBt6iW0x6M+XncK4A1t
+	 RtaSSNw0yDCKi4c0SfaaEJm2tyA5qLbI274v3lBqi2fd6Vj5vfLZ/DgDAh/h1VzACR
+	 ilUTWBZAekOBZZrqdEv86n4SFG4hAhXQo/SMWKulwpHU/vxsXa7RMWe1V7RADeEzQw
+	 kXhz5M+n+tWZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Nikodem Sanecki <nikodemsanecki@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound histogram debugfs output
-Date: Mon, 21 Dec 2026 11:53:59 -0500
-Message-ID: <20261221171316.1184659-324-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Ignore GPIO 11 interrupt on ThinkPad L13 Gen 2a
+Date: Mon, 21 Dec 2026 11:54:06 -0500
+Message-ID: <20261221171316.1184659-331-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,379 +74,273 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-[ Upstream commit 5033daff1534a586536ee6e7f70f6886122464c5 ]
+[ Upstream commit ac46dac1613a7c971e28e16d3a7a6ad4b1ae6c5a ]
 
-nxpwifi_histogram_read() writes histogram entries to a PAGE_SIZE buffer.
-Each entry is formatted with sprintf(), so enough populated buckets can
-write past the allocation.
+The ThinkPad L13 Gen 2a firmware declares GPIO 11 as an edge-triggered
+interrupt in _AEI, but the EC uses the same GPIO as an output to drive the
+Caps Lock LED.
 
-Use scnprintf() with the remaining buffer space when formatting the
-histogram.
+When gpiolib registers the ACPI event, the pin is configured as an input and
+firmware writes can no longer control the LED.
 
-Assisted-by: LLM
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Add a DMI quirk to ignore the erroneous interrupt declaration automatically.
+
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
+Reported-by: Nikodem Sanecki <nikodemsanecki@gmail.com>
+Closes: https://lore.kernel.org/linux-gpio/CAAUQFRPW-rbcZV-=qV1NMjF_358sdJTiGvQuRxRqAsehY+J9Qg@mail.gmail.com/
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261015193924.4081906-1-mario.limonciello@amd.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5033daff1534a` to the checked-out Linux v7.3.6 tree.** Its
-histogram reader contains the exact nine unbounded writes the patch
-replaces. A sufficiently large report can overwrite kernel memory before
-the read returns. The patch applies cleanly, and I compiled the patched
-object against this checkout. The functional trade-off is that an
-oversized report ends at `PAGE_SIZE - 1` bytes and can stop partway
-through a line.
+# Should "gpiolib: acpi: Ignore GPIO 11 interrupt on ThinkPad L13 Gen
+2a" go to 7.3.y?
 
-### Phase 1 · Commit message
+**Tree:** v7.3.6 (`git describe HEAD` = `v7.3.6`; Makefile 7.3.6).
+**Upstream commit:** ac46dac1613a7, first in v7.4-rc1
+(`v7.4-rc1~97^2~12`).
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: nxpwifi`. The verb is **bound**. The
-stated intent is to keep histogram output inside its allocated page. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` · `Reviewed-by: Jeff Chen
-<jeff.chen_1@nxp.com>` · `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. These are all the trailers. |
-| 1.3 Body | The author identifies a one-page allocation followed by
-repeated `sprintf()` calls. Enough populated buckets produce an out-of-
-bounds write. The message gives no affected version, crash trace, or
-observed failure. |
-| 1.4 Hidden fix | The message explicitly describes a memory-safety bug.
-“Bound” refers to enforcing the allocation limit on every append. |
+## Phase 1: commit message
 
-### Phase 2 · Diff
+- **1.1 Subject.** Record: [gpiolib: acpi] [Ignore] [DMI quirk so
+  gpiolib skips GPIO 11 in `_AEI` on the ThinkPad L13 Gen 2a]
+- **1.2 Tags.** Record:
+  - Reported-by: Nikodem Sanecki (one real user)
+  - Closes: a linux-gpio lore report
+  - Cc: Mark Pearson (Lenovo)
+  - Reviewed-by: Andy Shevchenko (gpiolib-acpi reviewer)
+  - Signed-off-by: Mario Limonciello (AMD) and Bartosz Golaszewski (GPIO
+    maintainer)
+  - Link:
+    patch.msgid.link/20261015193924.4081906-1-mario.limonciello@amd.com
+  - No Fixes:, no Cc: stable, no syzbot.
+- **1.3 Body.** Record: The firmware lists GPIO 11 as an edge-triggered
+  `_AEI` interrupt, but the EC drives that pin as an output for the Caps
+  Lock LED. When gpiolib registers the ACPI event, it requests the pin
+  as an input. After that the firmware can no longer drive the LED. The
+  in-code comment names BIOS R1QET54W (1.40).
+- **1.4 Hidden fix?** Record: This is an open hardware-quirk fix, not a
+  hidden one. It belongs to the "QUIRKS and WORKAROUNDS" exception.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/nxp/nxpwifi/debugfs.c`, with 17 insertions and 12
-deletions in `nxpwifi_histogram_read()`. |
-| 2.2 Before and after | The single hunk converts nine append sites.
-Four print the sample count, rate legend, and either the 11ac legend or
-a newline. Five print the base rates, 11ac rates, SNR, noise floor, and
-signal strength. Each now supplies the remaining page capacity to
-`scnprintf()`. All are on the normal read path. |
-| 2.3 Mechanism | The reader formats the report **before**
-`simple_read_from_buffer()` applies the caller’s byte count. A short
-read therefore offers no protection. A static calculation from the local
-format string and array size gives 6,556 bytes for the signal-strength
-table alone if all its counters are one. The checkout’s configured page
-size is 4,096 bytes. This is a capacity calculation, not a hardware
-observation. |
-| 2.4 Quality | With `r` bytes remaining, the kernel’s `scnprintf()`
-advances the cursor by at most `r - 1`. Once only the terminator fits,
-subsequent calls advance by zero. This bounds both the writes and the
-length passed to the copy helper. Reports that fit retain their
-formatting. [Local reader](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193) · [Formatter
-implementation](/home/sasha/linux-cve/lib/vsprintf.c:3011) |
+## Phase 2: diff
 
-### Phase 3 · Git history
+- **2.1 Inventory.** Record: one file, `drivers/gpio/gpiolib-acpi-
+  quirks.c`, +17/-0. It adds one entry to the `__initconst` table
+  `gpiolib_acpi_quirks[]`. No functions change. It is a single-file,
+  data-only change.
+- **2.2 Flow.** Record:
+  - Before: on a LENOVO system with "21AB" in the product name,
+    `acpi_gpiochip_alloc_event()` requests pin 11 of AMDI0030:00 as an
+    ACPI event input.
+  - After: `acpi_gpio_setup_params()` matches the entry and sets
+    `ignore_interrupt = "AMDI0030:00@11"`. `acpi_gpiochip_alloc_event()`
+    (core.c:399) then logs "Ignoring interrupt on pin 11" and skips the
+    request.
+- **2.3 Category.** Record: (h) hardware workaround, a DMI quirk-table
+  entry.
+- **2.4 Quality.** Record: The entry has exactly the shape of the
+  existing Acer Nitro V 14/15 entries next to it, which also use
+  `AMDI0030:00@11` and `@8`.
+  - If the command-line `gpiolib_acpi.ignore_interrupt=` is set, it
+    still takes precedence, because the quirk only applies when that is
+    NULL.
+  - Regression risk is limited to machines matching LENOVO plus "21AB".
+    Such a machine loses only an event that the firmware wrongly
+    declares on an output pin.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Every original append and the page allocation trace to
-Jeff Chen’s `73b01e57ed3e3`, “wifi: nxp: add nxpwifi driver for IW61x.”
-Ancestry checks place its first mainline release in v7.3. It is present
-in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit confirms it added the driver
-and reader together. No later commit on the path to local `HEAD` changed
-this file. |
-| 3.3 File history | The local file history contains only the driver
-introduction. On the candidate’s upstream history, the histogram change
-is the next commit touching this file. It was submitted as patch 1 of 2.
-|
-| 3.4 Author | The NXP wireless path search found this candidate as
-Heyang Tan’s only commit through the candidate revision and no commits
-by Tan on local `HEAD`. `MAINTAINERS` lists reviewer Jeff Chen as the
-driver maintainer and Francesco Dolcini as a reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The patch needs only the existing reader and
-`scnprintf()`, which the same file already uses. It applies
-independently of patch 2. |
+## Phase 3: git history
 
-### Phase 4 · Mailing-list evidence
+- **3.1 Blame.** Record: The quirk infrastructure is present. It came
+  via 92dc572852ddc ("Move quirks to a separate file"), and
+  `ignore_interrupt` handling exists at quirks.c:30 and :136. The table
+  neighbours (Acer Nitro V 14/15, ASUS ProArt PX13) are all in this
+  tree. The underlying behaviour (requesting `_AEI` pins as inputs) is
+  long-standing.
+- **3.2 Fixes: target.** Record: none; not applicable to a quirk
+  addition.
+- **3.3 File history.** Record: In v7.3..origin/master, the other
+  changes to these files are:
+  - 6da1f3437435c (Acer Nitro V 16S AI)
+  - 5a088d1b72662 (Acer Nitro 16S AI)
+  - 8d37f20173a27 (IdeaPad Slim 3 15ABR8)
+  - 1900b5a41493e (ZenBook UX425UA)
+  - 3fd4bf93d586c (relative-path lookup fix)
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
-patch ID to v3 1/2. It found v2 and v3, and the newer-revision check
-found no later submission. On v2, Dolcini requested separate fixes and
-clearer commit messages, and questioned the lack of runtime testing. On
-v3, Chen reviewed the bounded formatter and suggested `seq_file` as a
-longer-term option. I found no v3 objection or stable nomination in the
-thread. [v2 discussion](https://lore.kernel.org/linux-
-wireless/20260918131537.904-1-thy15333007817@163.com/) · [v3
-review](https://lore.kernel.org/linux-
-wireless/arDmCFfgOGThdGxX@nxpwireless-Inspiron-14-Plus-7440/) |
-| 4.2 Recipients | `b4 dig -w` identified Heyang Tan, Jeff Chen,
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`.
-Chen supplied the `Reviewed-by`. [Original
-patch](https://lore.kernel.org/linux-
-wireless/20260919040253.590-2-thy15333007817@163.com/) |
-| 4.3 Bug report and testing | There is no linked incident or named
-reporter. The author reported an x86-64 build with `CONFIG_NXPWIFI=m`,
-`CONFIG_CFG80211=m`, and `CONFIG_DEBUG_FS=y`. In v2 the author
-explicitly said they lacked hardware and had no KASAN reproduction. The
-number of affected users is unknown. [Testing
-record](https://lore.kernel.org/linux-
-wireless/20260919040253.590-1-thy15333007817@163.com/) · [Author’s
-runtime-test disclosure](https://lore.kernel.org/linux-
-wireless/20260918131537.904-1-thy15333007817@163.com/) |
-| 4.4 Series | Patch 2 bounds a separate debug-info formatter also used
-for firmware dumps. The histogram reader does not call that helper.
-[Companion patch](https://lore.kernel.org/linux-
-wireless/20260919044439.1042-1-thy15333007817@163.com/) |
-| 4.5 Stable discussion | Searches by subject and reader name yielded no
-matching stable-list discussion. Direct archive access failed, and the
-b4 archive searches returned 404. A separate stable discussion or
-objection remains unverified. |
+  All are independent. None is a prerequisite.
+- **3.4 Author.** Record: Mario Limonciello (AMD) wrote most of the AMD-
+  platform `gpiolib_acpi` quirks in this file.
+- **3.5 Dependencies.** Record: none. `git apply --check` of the
+  upstream diff on v7.3.6 succeeds cleanly.
 
-### Phase 5 · Code semantics
+## Phase 4: mailing list
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `nxpwifi_histogram_read()` is the sole
-function changed. |
-| 5.2 Callers | `NXPWIFI_DFS_FILE_OPS(histogram)` installs it as the
-file’s `.read` callback. `nxpwifi_add_virtual_intf()` calls
-`nxpwifi_dev_debugfs_init()` after network-device registration to create
-the per-interface file. [File operations and
-registration](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Interface
-setup](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:2516) |
-| 5.3 Callees | The reader calls `get_zeroed_page()`, reads atomic
-counters, formats them, calls `simple_read_from_buffer()`, and frees the
-page. The copy helper trusts the available length supplied by the
-reader. [Copy helper](/home/sasha/linux-cve/fs/libfs.c:1143) |
-| 5.4 Reachability | Receive processing feeds the counters through
-`nxpwifi_hist_data_add()` and `nxpwifi_hist_data_set()`. A userspace
-read of the accessible histogram file invokes the formatter through VFS
-and debugfs, in the reader’s process context. [Receive
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:149) · [Counter
-updates](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1080) |
-| 5.5 Similar patterns | The same file already uses remaining-capacity
-`scnprintf()` in `nxpwifi_rdeeprom_read()`. The neighboring
-`nxpwifi_debug_read()` uses the separate helper discussed in patch 2.
-[Existing bounded append](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:624) |
+- **4.1 Submission.** Record: `b4 dig` found v1 only, which is the
+  version applied. Andy Shevchenko replied with Reviewed-by and asked
+  Bartosz to "add this to your fixes branch". Bartosz said he had
+  already sent his final fixes PR and would queue it with upcoming
+  fixes. Both maintainers treated it as a fix. There were no NAKs or
+  concerns.
+- **4.2 Recipients.** Record: Mika Westerberg, Andy Shevchenko, Linus
+  Walleij, Bartosz Golaszewski, linux-gpio, linux-acpi, plus Mark
+  Pearson (Lenovo) and the reporter.
+- **4.3 Bug report.** Record: UNVERIFIED. The Closes: thread returned
+  404 from lore through both curl and lei. Its details rest on the
+  commit text and the in-code comment.
+- **4.4 Series.** Record: standalone single patch.
+- **4.5 Stable discussion.** Record: none found. Nobody nominated it for
+  stable in the thread.
 
-### Phase 6 · Local applicability
+## Phase 5: code semantics
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The local `debugfs.c` blob is `ccaf0eae37e3d`,
-identical to the upstream patch’s preimage. All nine unbounded sites are
-present. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` succeeded. I also compiled the patched `debugfs.o` against
-this checkout’s configured x86-64 headers in a temporary directory. No
-source adjustment was needed. |
-| 6.3 Equivalent fixes | The unchanged preimage, the local file history,
-and inspection of the reader confirm that this checkout has no
-equivalent bound. |
+- **5.1 Functions.** Record: no function is modified. The new table
+  entry is consumed by `acpi_gpio_setup_params()` (postcore_initcall).
+- **5.2 Callers.** Record: the result is used through
+  `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_INTERRUPT, …)` in
+  `acpi_gpiochip_alloc_event()`. That runs once at GPIO chip
+  registration and boot.
+- **5.3 Callees.** Record: `dmi_first_match()`, which is substring
+  matching via `DMI_MATCH`.
+- **5.4 Reachability.** Record: every boot on the affected laptop. A
+  user cannot trigger it; it is boot-time hardware behaviour.
+- **5.5 Similar patterns.** Record: same pin, same controller and same
+  failure class as the Acer Nitro entries already in this file.
 
-### Phase 7 · Subsystem
+## Phase 6: this tree
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code is a diagnostic read in the NXP IW61x wireless driver. |
-| 7.2 Activity | The last 20 local NXP wireless path commits include
-fixes to SDIO timeouts, beacon parsing, and error handling. The driver
-is actively maintained, while the histogram reader dates unchanged to
-its introduction. |
+- **6.1 Bug present?** Record: Yes. v7.3.6 has the `_AEI` request path
+  and no entry for 21AB, so the Caps Lock LED is broken on this machine
+  with this kernel.
+- **6.2 Backport difficulty.** Record: applies cleanly.
+- **6.3 Related fixes?** Record: none already here. The sibling quirks
+  from v7.4-rc1 are also absent, but they are independent candidates.
 
-### Phase 8 · Impact and risk
+## Phase 7: subsystem
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the supported NXP hardware with
-`CONFIG_NXPWIFI` and `CONFIG_DEBUG_FS` can expose the file. The
-checkout’s `.config` enables debugfs and leaves NXPWIFI disabled. The
-verdict covers users who enable this supported driver in the same source
-tree. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:2) · [Build
-rule](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Makefile:33) |
-| 8.2 Trigger and access | An authorized reader opens the histogram
-after enough counters have accumulated to produce an oversized report.
-The file is `0644`, but the debugfs root defaults to `0700`.
-Unprivileged reachability depends on mount and directory permissions.
-Trigger frequency on hardware is unknown. [Debugfs access
-rules](/home/sasha/linux-cve/Documentation/filesystems/debugfs.rst:25) |
-| 8.3 Severity | **CRITICAL consequence** under the supplied rubric.
-Exceeding the allocation writes into adjacent kernel memory. The
-evidence establishes the write mechanism. No observed panic or privilege
-escalation was verified. |
-| 8.4 Trade-off | **High benefit for affected systems, low backport
-risk.** The fix removes a kernel memory overwrite from a supported
-diagnostic operation. Its cost is truncation of oversized diagnostics,
-potentially mid-line. The diff introduces no locking, allocation, or
-interface change. |
+- **7.1** Record: gpiolib ACPI quirks, PERIPHERAL (one laptop model).
+- **7.2** Record: the quirk table is active and gets steady device
+  additions.
 
-### Phase 9 · Synthesis
+## Phase 8: impact
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | The decisive evidence is the exact local
-preimage, a verifiable capacity mismatch, complete coverage of the
-append sites, maintainer review, and successful application and
-compilation. The limitations are restricted default access, loss of
-trailing diagnostic text, and absence of hardware runtime testing. |
-| 9.2 Stable rules | All six criteria pass as detailed below. [Local
-stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a kernel memory-
-corruption fix. |
-| 9.4 Decision | Backport the histogram patch independently to this
-checkout. |
+- **8.1 Who is affected.** Record: ThinkPad L13 Gen 2a (machine type
+  21AB) owners only.
+- **8.2 Trigger.** Record: every boot on that hardware. No user action
+  is needed.
+- **8.3 Severity.** Record: the Caps Lock LED does not work, a
+  functional hardware defect. Severity LOW to MEDIUM, with no crash or
+  corruption.
+- **8.4 Risk/benefit.** Record: small but real benefit for owners of the
+  machine. Near-zero risk: data-only and confined by DMI. The worst case
+  is that some other LENOVO product whose name contains "21AB" loses one
+  GPIO 11 `_AEI` event. That is unlikely given Lenovo's machine-type
+  naming, and the 82XM entry uses the same pattern.
 
-| Stable criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS.** The formatter’s return
-contract proves the cursor bound. The author reported a build, and the
-patched object compiled locally. Hardware runtime coverage remains
-unverified. |
-| Fixes a real user-facing bug | **PASS.** The registered read callback
-can format more text than its allocation holds. |
-| Fixes an important issue | **PASS.** The failure is an out-of-bounds
-kernel write. |
-| Small and contained | **PASS.** One function, one file, 17 insertions
-and 12 deletions. |
-| No new feature or API | **PASS.** The change bounds existing output. |
-| Applies to the local tree | **PASS.** Exact preimage match, clean
-apply check, successful object build. |
+## Phase 9: synthesis
 
-### Verification
+- **For:**
+  - It is a hardware quirk for a real user-reported defect on shipping
+    hardware.
+  - It is a 17-line data entry identical in shape to its neighbours.
+  - It was reviewed by Andy Shevchenko and routed toward the GPIO fixes
+    branch.
+  - It applies cleanly and needs nothing else.
+- **Against:** the impact is cosmetic-ish (an LED) and limited to one
+  model.
+- **Unresolved:** I could not read the original report thread (lore
+  404). I did not compile it; it is a pure table entry using existing
+  struct fields.
 
-- **Phase 1.** Located the exact subject in the path-limited upstream
-  history and read the full commit and trailers. Confirmed
-  `5033daff1534a` is an ancestor of `origin/master`.
-- **Phase 2.** Compared the pre- and post-change blobs, counted nine
-  formatter substitutions, and checked `get_zeroed_page()`,
-  `vscnprintf()`, and `simple_read_from_buffer()`. Calculated the
-  illustrative 6,556-byte output from the local format and array size.
-  Verified `CONFIG_PAGE_SHIFT=12`.
-- **Phase 3.** Ran line-range blame, inspected `73b01e57ed3e3`, and
-  checked release and `HEAD` ancestry. Read the file, function-name,
-  subsystem, and author histories with path limits. Compared the
-  maintainer entry with the review trailer.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the v2 and v3
-  mailboxes and checked for newer revisions. Direct web retrieval failed
-  and direct HTTP queries returned 403. The b4 retrieval succeeded for
-  the review threads. An initial archive API query failed to initialize;
-  the corrected stable-list queries returned 404.
-- **Phase 5.** Semcode was unavailable. Source searches and manual
-  inspection confirmed the file-operation macro expansion, interface
-  registration, VFS/debugfs read dispatch, RX counter updates, and
-  nearby formatting patterns.
-- **Phase 6.** Confirmed `v7.3.6` with `git describe HEAD`, `make
-  kernelversion`, and the Makefile. Compared blob IDs, checked the local
-  file history, and ran the apply and whitespace checks. Kbuild produced
-  an x86-64 `debugfs.o`; `nm` confirmed the histogram reader and
-  `scnprintf` reference. The driver source had no working-tree changes
-  afterward.
-- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
-  last 20 local NXP wireless commits to establish scope and activity.
-- **Phase 8.** Checked the local configuration, debugfs file and root
-  modes, histogram dimensions, and order of formatting and copying.
-  **Unverified** items are field incidence, hardware runtime behavior,
-  and any crash or exploit outcome.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  The decision rests on local code, verified formatter semantics, and
-  clean applicability.
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Fixes a real bug: PASS (reported by a user)
+3. Important issue: FAIL on strict severity, but quirks are an explicit
+   exception
+4. Small and contained: PASS (+17 lines, one table)
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS (clean)
+
+**Exception category:** hardware quirk/workaround (DMI quirk table).
+
+The commit makes the Caps Lock LED work on ThinkPad L13 Gen 2a machines
+under 7.3.6. The firmware wrongly lists the LED's output pin as an
+interrupt, and gpiolib grabs it as an input. The fix is the same kind of
+DMI quirk entry this table already carries for Acer machines with the
+same AMD GPIO 11 problem. It is data-only, confined to matching
+hardware, reviewed, and applies cleanly to this tree. That puts it
+squarely in the hardware-quirk exception.
+
+## Verification
+
+- [Phase 1] Read the full upstream commit message (`git show
+  ac46dac1613a7`). Tags are as listed above, with no syzbot, Fixes: or
+  stable tag.
+- [Phase 2] Diff: +17/-0 in `gpiolib-acpi-quirks.c`, one `dmi_system_id`
+  entry with `.ignore_interrupt = "AMDI0030:00@11"`.
+- [Phase 2] Read `acpi_gpio_setup_params()` (quirks.c:400-421) and
+  `acpi_gpio_in_ignore_list()`. The quirk applies only when the module
+  parameter is unset.
+- [Phase 2] Read `acpi_gpiochip_alloc_event()`. The ignore check at
+  core.c:399 skips `acpi_request_own_gpiod()` for the pin.
+- [Phase 3] `git log` on the quirk file: infrastructure from
+  92dc572852ddc and neighbouring quirks are present in v7.3.6.
+- [Phase 3] `git log v7.3..origin/master` on gpiolib-acpi files: the
+  sibling quirks are all absent locally and none is a prerequisite.
+- [Phase 3] `git describe --contains ac46dac1613a7` gives
+  v7.4-rc1~97^2~12. `git merge-base --is-ancestor` shows it is not in
+  HEAD.
+- [Phase 4] `b4 dig -a`: v1 only. In the saved thread, Andy gave
+  Reviewed-by and asked for the fixes branch, and Bartosz said he would
+  queue it with upcoming fixes.
+- [Phase 4] UNVERIFIED: the Closes: report thread returned 404 from lore
+  through curl and lei.
+- [Phase 5] `git grep` for "21AB" and "L13 Gen 2" in drivers/ and sound/
+  found no other quirk referencing this machine.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream diff gives APPLY-OK.
+- UNVERIFIED: I did not compile it. It is a table entry using existing
+  fields of `struct acpi_gpiolib_dmi_quirk` (quirks.c:133-137).
+- UNVERIFIED: that "21AB" maps only to the L13 Gen 2a. This relies on
+  the commit and on Lenovo being Cc'd.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/debugfs.c | 29 +++++++++++++---------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ drivers/gpio/gpiolib-acpi-quirks.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-index 1ec4ab17b914c..cd6e73a215f0c 100644
---- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-@@ -211,25 +211,26 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
- 
- 	phist_data = priv->hist_data;
- 
--	p += sprintf(p, "\n"
-+	p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n"
- 		     "total samples = %d\n",
- 		     atomic_read(&phist_data->num_samples));
- 
--	p += sprintf(p,
-+	p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
- 		     "rx rates (in Mbps): 0=1M   1=2M 2=5.5M  3=11M   4=6M   5=9M  6=12M\n"
- 		     "7=18M  8=24M  9=36M  10=48M  11=54M 12-27=MCS0-15(BW20) 28-43=MCS0-15(BW40)\n");
- 
- 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
--		p += sprintf(p,
-+		p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
- 			     "44-53=MCS0-9(VHT:BW20) 54-63=MCS0-9(VHT:BW40) 64-73=MCS0-9(VHT:BW80)\n\n");
- 	} else {
--		p += sprintf(p, "\n");
-+		p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n");
- 	}
- 
- 	for (i = 0; i < NXPWIFI_MAX_RX_RATES; i++) {
- 		value = atomic_read(&phist_data->rx_rate[i]);
- 		if (value)
--			p += sprintf(p, "rx_rate[%02d] = %d\n", i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "rx_rate[%02d] = %d\n", i, value);
- 	}
- 
- 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
-@@ -237,27 +238,31 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
- 		     i++) {
- 			value = atomic_read(&phist_data->rx_rate[i]);
- 			if (value)
--				p += sprintf(p, "rx_rate[%02d] = %d\n",
--					   i, value);
-+				p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+					       "rx_rate[%02d] = %d\n",
-+					       i, value);
- 		}
- 	}
- 
- 	for (i = 0; i < NXPWIFI_MAX_SNR; i++) {
- 		value =  atomic_read(&phist_data->snr[i]);
- 		if (value)
--			p += sprintf(p, "snr[%02ddB] = %d\n", i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "snr[%02ddB] = %d\n", i, value);
- 	}
- 	for (i = 0; i < NXPWIFI_MAX_NOISE_FLR; i++) {
- 		value = atomic_read(&phist_data->noise_flr[i]);
- 		if (value)
--			p += sprintf(p, "noise_flr[%02ddBm] = %d\n",
--				     (int)(i - 128), value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "noise_flr[%02ddBm] = %d\n",
-+				       (int)(i - 128), value);
- 	}
- 	for (i = 0; i < NXPWIFI_MAX_SIG_STRENGTH; i++) {
- 		value = atomic_read(&phist_data->sig_str[i]);
- 		if (value)
--			p += sprintf(p, "sig_strength[-%02ddBm] = %d\n",
--				i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "sig_strength[-%02ddBm] = %d\n",
-+				       i, value);
- 	}
- 
- 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index 3fe05221ba53c..c91d7a07e3977 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -372,6 +372,23 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@8",
+ 		},
+ 	},
++	{
++		/*
++		 * ACPI incorrectly declares GPIO 11 as an interrupt in _AEI,
++		 * although the EC uses the pin to control the Caps Lock LED.
++		 * Requesting the interrupt configures the pin as an input and
++		 * prevents the LED from working.
++		 * Found in BIOS R1QET54W (1.40).
++		 * https://lore.kernel.org/linux-gpio/CAAUQFRPW-rbcZV-=qV1NMjF_358sdJTiGvQuRxRqAsehY+J9Qg@mail.gmail.com/
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "21AB"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@11",
++		},
++	},
+ 	{
+ 		/*
+ 		 * Spurious wakeups from TP_ATTN# pin
 -- 
 2.53.0
 
