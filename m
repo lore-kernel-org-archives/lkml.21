@@ -1,81 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873409;
-	b=pRPFAX52CaquQovrA3IBuY6UgJ79VvZDtC+z3Lus5bXcX59x1KlimlAL9qbIaxL6tHST
-	 NB+fcTvm4xq3i4MLNmuqyItcP2D4cxWpZjqVMFoeH+vSnadb8qhca5Y7BNh7RhdN4JQok
-	 Pd+cfKpnQkLsKw2pfJ9fytnjMYP7rQiYYg7mLC3P4b68nQSpBcg409GEit0kxImoFXx4r
-	 TFk4+R6vRjV3iuz0W1F1CJ9b4P8ZEhrlntcvjkac0NRwZPKKaZROHHhRwpo7TFVe11gva
-	 GqC9wkiM7mpORvxYmRzoLnHNEsCZajMf7HgfKLxVSYuUqL6LTB6b2fOvbM9pKorz5Wg==
+	t=1797873411;
+	b=Q0n2j3bLrEeIy7flTrZKRsQ7LsHp+GaDyqZ4dxGIVGFuW78u4/wn0toGWiO1/V6oyTNk
+	 TAXb74mOzRW/kOG66HfoFpk+PiNreSFeo6WUS4lcC2wQhm+aq8/fLEdy63PfLRdsX3W1U
+	 TNiXlExRP74bVU025bq+y8f3oelcGiosJPP6dLMUKCHdWhV23nyTmgdtV2cVURn1I3wMx
+	 hX7vW6C6MfOGsW+Y/YINBCRsv4xT061nylMrT9nmxsaI/c7sk40FLv+j3nW2MTvHA11D2
+	 sgIrlC9ELeB+OD10NeJqe/U3+4nLgjYJlpxo/ffVRAEMVEu08+ivXuV3iKUIAd+AlsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873409;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=o2CFIi1+6pWUnqcmYGeN+fq+FXLn88otafJPErX22FU=;
-	b=KAs/WVJz/9YUVdKTjOec/iF2a77u48wgaL1lQBfO6cidX8ADLBIbraMxFqZWHXJguDnQ
-	 yg3bWTUJMpKM3GC7+09139KRXaS8NJ+OW88/I0+8vQ6MWxERmnDoGRTRjW6peaBHgPEI1
-	 6Amr+39WVQ0fFxKEi/hO8virN3FfOA6GE6It3RrFzPyqc1VD2xrK0NmLyonFxM7a15gbm
-	 tL5X8Wri25rwKhKHY1KidlLX01/uabSAaNRqmnPrEk+bYPcEa06vP4vx5TsVsKIPG+tJX
-	 OAVCuJowJG563vbEtdOnhPv7yhPaHllX7UTYiF2SLwZQD80mGkviRLiw8Jy+GhNoi3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873411;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=LbhaXQL1laIYfJDos1L8R31bdWtqH4pSP5YDAuewRhU=;
+	b=vPySDTWWb+nMJ+5PXVA6Tqck+c9ADh4X5X7tRmgVFra+95Z3g1VQPy2ropvco5d8Ci2A
+	 36G1MAYq4ArYzIoBtYDKoXPCF8xR5HBtoqTHeTxA57VzQXAFQFdE+DCyfmj6E4ASo5tPg
+	 rZ8C+SfvDOFivSTX1q1tn0syK4Eqn+utf0oj1RuqfUssvQbwaV19dfQ+Y8Q3STRfEdN8G
+	 6WPFq+TorrIiQsuK8bEaoI7lAPWA32qEVBvHlQFZzVRSA5CTlqTWVf2xJLLePbvQf7k2v
+	 ore7sKLIVSjvWzxK481AfXgpQcr9lE6NcyYokz3wf2a8/ea/Kzd9oZuY2XmmqHouerQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXtHswWi;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+h+3gbl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4554607B8EF;
-	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4554607B8EF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4F660A5BD1;
+	Mon, 21 Dec 2026 17:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXtHswWi
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUKs21952753;
-	Mon, 21 Dec 2026 17:16:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=o2CFIi
-	1+6pWUnqcmYGeN+fq+FXLn88otafJPErX22FU=; b=lXtHswWihfxXr/y6ybzDtH
-	qgmnPa4tCcN+I2CpNq2mFGXiE8dkfkRSmtqJYSyNkVaMdhf948hz708SUyXvIpHf
-	rUqMPyKRwucFSgWU8ezHzymv/Im10ZMOa8OOfNilnyioPCk6avsi61v3Q34FTIFB
-	OjVY69kLNN6lTNGGB+H+aLu6RssX//xlD3pVCkcoTqex83+QQYoMEF/MxVrqgrI9
-	TLmmrhSj0NRiYC2etw34nP/LgCaH0wSInrtg8ZI2BR3VpJl3fsRguql4omLo9UL9
-	3Y3vPlzddTyCA5EI9rpDowJyML2u3zYOTPvIXEtJQz7m1Z2+MBhsRAEaLAsUsY6g
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkussvhg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:16:47 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYK87912261;
-	Mon, 21 Dec 2026 17:16:46 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jwqsk-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:16:46 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHGjs030016148
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 17:16:45 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 26BBC58059;
-	Mon, 21 Dec 2026 17:16:45 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 28FAC5805D;
-	Mon, 21 Dec 2026 17:16:44 +0000 (GMT)
-Received: from [9.61.7.166] (unknown [9.61.7.166])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 17:16:44 +0000 (GMT)
-Message-ID: <b720a558-222a-4b10-9c3e-697825f8a614@linux.ibm.com>
-Date: Mon, 21 Dec 2026 12:16:43 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+h+3gbl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C141F000D9;
+	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873410;
+	bh=LbhaXQL1laIYfJDos1L8R31bdWtqH4pSP5YDAuewRhU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=F+h+3gblnt7Xggz6Z8mItoaI4RbUWj7sIzX2C8TsakNhoShezefqCH4sSlD4+eOFa
+	 1TgOMYFJkP2AXUoONsXDmhVSEb4GQgJoD9ZK0rnMo5lMYlxZhWz7T/1Pd+23pk8wH7
+	 GrxOTWlcunigShsG4l4irkSPIFiU1wfbf6stBHrDWf7Im163jh7MjgUfsSWKOaGFvl
+	 DIcmU67nRTKEgaZRMDAc6MXRMv+veZcybwpctC8LiyYRL7PoiFBD5sbM6/L1FxOhyD
+	 2vvaZQGN068PfStUTyO6mtXsVGCtWFQr3asEI3YpuzhwNuujzzfvJWPE59oY4AoJUy
+	 8ptwevtkNIIIg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"Sashiko (gemini)" <sashiko-bot@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	cake@lists.bufferbloat.net,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] net/sched/sch_cake: reduce parent backlog when clearing a tin
+Date: Mon, 21 Dec 2026 11:50:29 -0500
+Message-ID: <20261221171316.1184659-114-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,232 +72,344 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/7] s390/vfio-ap: bound the wait for queue reset
- verification
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261221141358.48320-1-jjherne@linux.ibm.com>
- <20261221141358.48320-4-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261221141358.48320-4-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX1Gryw62dCcy3
- rxZt0o2rHNr8eUPibRxFvAkuOODAcB74MqrpEEUxwsgQhy3cUamDo7tGrxaDELn9YEz8lT5UDa9
- Bfy1CGzNTLRJiqUyKNWpOK+gWRaRQA+Jod/XuoZC0zVfGHSGRr3XCHxq+/ls7nbUslnIhyN/W1/
- q10YeUavIT/PWGt22Vn89c0ImtjXw7dO7oMFr3NnVMaNwqj5s1LjrmmdxJkuJCDv6wTp4ToaN2Y
- UESOdrDnjOBtIUfe1oeZCyEpE5rlvv8ogToMIkfZcxlX8nXtgjr+W7UyFmk/E3sQSAEzEsJ8JRF
- tSd3J361qHz268Ude5YXr7nvCrOKiMNxzBLJHDfp0YfAyknPru16HBMHCEavgKFREGkerf0gt4B
- qByXSv2j/zksKpl7VP4UKOMj9OWCDr+Dylil95F8dvpPxlHdecYftex/MER5/owEsV87ydoOJ+i
- mrqpGabfVFFqxzohUeg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX8/4pXvsCL7di
- +U4ZWva+UvE6+7B57VzGKEisvY5nw3LMMpSqMaNsiEJhWmcj/Ji8Yf43uvV9OEulKvrUG4+/g4g
- gC2Dgw5abpNpG8rhEcG7/TXUH5EUN9E=
-X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b295eff cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=jvpX7fTEboATWXrxduAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: adaszEpzaA97JmkKzAJtx6SRs9lijqza
-X-Proofpoint-GUID: adaszEpzaA97JmkKzAJtx6SRs9lijqza
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
- malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
+[ Upstream commit d7010be1ba2337372ea32142951858f936c26e0d ]
 
-On 12/21/26 9:13 AM, Jason J. Herne wrote:
-> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
-> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
-> reset to complete") removed the time limit, because the architecture
-> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
-> AQIC resources could let a still-active queue write to a reused NIB page.
-> 
-> That left the loop with no exit if the reset never completes. This can
-> happen when TAPQ keeps returning a busy/reset-in-progress response, or
-> when the ZAPQ is repeatedly rejected with reset-in-progress or
-> state-change-in-progress (or the queue keeps reporting an asynchronous
-> association failure) and is reissued on every pass. The work item then
-> spins forever, and anything that flushes it, such as
-> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
-> forever with it.
-> 
-> Give up after 2 seconds. A timeout does not confirm the queue was
-> reset, so do not free the AQIC resources, which leaks the pinned NIB page
-> rather than risk a write to memory that has been reused.
-> Record the last TAPQ status in q->reset_status, substituting
-> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
-> considered passable and the reset callers report -EIO.
-> 
-> This keeps the original safety property (never free resources for a queue
-> whose reset is unconfirmed) while removing the hang.
-> 
-> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+The issue:
+CAKE has purged unused tins on DiffServ reconfiguration since commit
+83f8fd69af4f ("sch_cake: Add DiffServ handling") without propagating the
+resulting backlog reduction to classful parents. The issue was noticed
+while reviewing 7cbfb180945c, but predates that change.
 
+cake_clear_tin() drops every packet from a tin with
+kfree_skb_reason() but never calls qdisc_tree_reduce_backlog(), so a
+CAKE qdisc under a classful parent (e.g. HTB) leaves the dropped packets
+in the parent qdisc's and class's qlen/backlog accounting forever. The
+normal dequeue path does reduce the parent; only the live reconfigure
+purge misses it.
 
-I noted a very minor nit below, but you can keep this r-b.
+The fix:
+Tins are cleared from cake_reset() and, on reconfigure, from
+cake_configure_rates(). The qdisc core already owns the parent delta for
+the reset path: qdisc_purge_queue() snapshots qlen/backlog, runs
+qdisc_reset(), then reduces the tree, so propagating the reduction from
+cake_clear_tin() itself would subtract the same backlog twice. Snapshot
+CAKE's qlen/backlog around only the reconfiguration purge in
+cake_configure_rates() and reduce the parent once afterwards, matching
+the delta pattern already used by cake_enqueue().
 
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c | 101 ++++++++++++++++++++----------
->   1 file changed, 68 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index dfb3928d4dc2..f4cd58be0368 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -31,6 +31,7 @@
->   #define AP_QUEUE_IN_USE "in use"
->   
->   #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
-> +#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
->   
->   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
->   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
-> @@ -1971,6 +1972,38 @@ static int apq_status_check(int apqn, struct ap_queue_status *status)
->   	}
->   }
->   
-> +/*
-> + * Record the status of a ZAPQ and act on it.
-> + *
-> + * Returns true if the ZAPQ was accepted (or is still pending) and the caller
-> + * must verify completion with TAPQ. Returns false if the outcome is final and
-> + * the AQIC resources have already been dealt with; q->reset_status holds the
-> + * ZAPQ status so the queue is not passable.
-> + */
-> +static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
-> +				      struct ap_queue_status status)
-> +{
-> +	memcpy(&q->reset_status, &status, sizeof(status));
-> +	switch (status.response_code) {
-> +	case AP_RESPONSE_NORMAL:
-> +	case AP_RESPONSE_RESET_IN_PROGRESS:
-> +	case AP_RESPONSE_BUSY:
-> +	case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
-> +		return true;
-> +	case AP_RESPONSE_DECONFIGURED:
-> +	case AP_RESPONSE_CHECKSTOPPED:
-> +	case AP_RESPONSE_Q_NOT_AVAIL:
-> +		vfio_ap_free_aqic_resources(q);
-> +		return false;
-> +	default:
-> +		WARN(true,
-> +		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
-> +		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
-> +		     status.response_code);
-> +		return false;
-> +	}
-> +}
-> +
->   #define WAIT_MSG "Waited %dms for reset of queue %02x.%04x (%u, %u, %u)"
->   
->   static void apq_reset_check(struct work_struct *reset_work)
-> @@ -2002,6 +2035,28 @@ static void apq_reset_check(struct work_struct *reset_work)
->   			vfio_ap_free_aqic_resources(q);
->   			return;
->   		}
-> +		if (ret == 0 &&
-> +		    q->reset_status.response_code == AP_RESPONSE_NORMAL) {
-> +			/* Tapq rc is 0, and the last zapq was accepted. */
-> +			memcpy(&q->reset_status, &status, sizeof(status));
-> +			if (q->saved_isc != VFIO_AP_ISC_INVALID)
-> +				vfio_ap_free_aqic_resources(q);
-> +			return;
-> +		}
-> +		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
-> +			/*
-> +			 * Reset timed out. The queue could still be active so
-> +			 * leak AQIC resources rather than risk wild DMA write.
-> +			 */
-> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
-> +					    AP_QID_CARD(q->apqn),
-> +					    AP_QID_QUEUE(q->apqn));
-> +			memcpy(&q->reset_status, &status, sizeof(status));
-> +			if (!q->reset_status.response_code)
-> +				/* Record BUSY status so queue is not passable. */
-> +				q->reset_status.response_code = AP_RESPONSE_BUSY;
-> +			return;
-> +		}
->   		if (ret == -EBUSY) {
->   			pr_notice_ratelimited(WAIT_MSG, elapsed,
->   					      AP_QID_CARD(q->apqn),
-> @@ -2009,19 +2064,18 @@ static void apq_reset_check(struct work_struct *reset_work)
->   					      status.response_code,
->   					      status.queue_empty,
->   					      status.irq_enabled);
-> -		} else {
-> -			if (q->reset_status.response_code == AP_RESPONSE_RESET_IN_PROGRESS ||
-> -			    q->reset_status.response_code == AP_RESPONSE_BUSY ||
-> -			    q->reset_status.response_code == AP_RESPONSE_STATE_CHANGE_IN_PROGRESS ||
-> -			    ret == -EAGAIN) {
-> -				status = ap_zapq(q->apqn, 0);
-> -				memcpy(&q->reset_status, &status, sizeof(status));
-> -				continue;
-> -			}
-> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
-> -				vfio_ap_free_aqic_resources(q);
-> -			break;
-> +			continue;
->   		}
-> +
-> +		/*
-> +		 * ret == -EAGAIN, or ret == 0 and our previous ZAPQ was rejected.
+Conditions to recreate the bug:
+put CAKE (diffserv8) under an HTB class, flood DSCP-classified traffic
+into a high tin so it backlogs, then change CAKE to diffserv3. The HTB
+parent keeps the purged packets in its qlen and backlog; a kernel with
+the fix shows the parent at the leaf's backlog (426b/5p) instead of
+retaining the purged packets.
 
-Nit, but the period ('.') should be a comma.
+Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260816012109.2865223-1-ooonea@gmail.com
+Link: https://lore.kernel.org/netdev/20260816012109.2865223-1-ooonea@gmail.com/
+Link: https://lore.kernel.org/netdev/8733ugtry8.fsf@toke.dk/
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/QDISC-5RTM.v3.r0.20261020053711-2@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-> +		 * because the queue was busy and is now available. That means
-> +		 * whatever condition was blocking our last zapq has cleared, and
-> +		 * we're free to try again.
-> +		 */
-> +		status = ap_zapq(q->apqn, 0);
-> +		if (!vfio_ap_zapq_status_check(q, status))
-> +			return;
->   	}
->   }
->   
-> @@ -2032,28 +2086,9 @@ static void vfio_ap_mdev_reset_queue(struct vfio_ap_queue *q)
->   	if (!q)
->   		return;
->   	status = ap_zapq(q->apqn, 0);
-> -	memcpy(&q->reset_status, &status, sizeof(status));
-> -	switch (status.response_code) {
-> -	case AP_RESPONSE_NORMAL:
-> -	case AP_RESPONSE_RESET_IN_PROGRESS:
-> -	case AP_RESPONSE_BUSY:
-> -	case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
-> -		/*
-> -		 * Let's verify whether the ZAPQ completed successfully on a work queue.
-> -		 */
-> +	if (vfio_ap_zapq_status_check(q, status))
-> +		/* Verify whether the ZAPQ completed successfully on a work queue. */
->   		queue_work(system_long_wq, &q->reset_work);
-> -		break;
-> -	case AP_RESPONSE_DECONFIGURED:
-> -	case AP_RESPONSE_CHECKSTOPPED:
-> -	case AP_RESPONSE_Q_NOT_AVAIL:
-> -		vfio_ap_free_aqic_resources(q);
-> -		break;
-> -	default:
-> -		WARN(true,
-> -		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
-> -		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
-> -		     status.response_code);
-> -	}
->   }
->   
->   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev)
+LLM Generated explanations, may be completely bogus:
+
+I recommend backporting this to 7.3.6. It's a 7-line fix for a real bug:
+a classful parent's packet counts stay wrong after CAKE drops packets
+during a reconfigure. Benefit is moderate, risk very low, and it applies
+cleanly with no prerequisites. The one point against: the author's cover
+letter calls the series "hardening for net-next (no Fixes:, no Cc:
+stable)".
+
+## Phase 1: Commit message
+
+**1.1 Subject.** Record: [net/sched/sch_cake] ["reduce"] When CAKE
+clears a tin (one of its priority queues) during a reconfigure, also
+lower the parent qdisc's qlen and backlog counts.
+
+**1.2 Tags.** Record:
+- Reported-by: Sashiko (gemini), an AI review bot.
+- Reviewed-by: Victor Nogueira (Mojatatu).
+- Acked-by: Toke Høiland-Jørgensen, the CAKE maintainer.
+- SoBs: Jamal Hadi Salim (tc maintainer, author) and Jakub Kicinski.
+- Three Link: tags: sashiko, the original autorate patch thread, and
+  Toke's ack.
+- No Fixes: tag. The body names 83f8fd69af4f ("sch_cake: Add DiffServ
+  handling") as where the bug came from.
+- No Cc: stable.
+
+**1.3 Body.** Record: `cake_clear_tin()` frees every packet in the
+removed tins but never calls `qdisc_tree_reduce_backlog()`. A classful
+parent such as HTB therefore keeps counting those packets in its qlen
+and backlog forever. The commit gives a reproducer: CAKE in diffserv8
+mode under HTB, traffic backlogged in a high tin, then switch to
+diffserv3.
+
+**1.4 Hidden fix?** Record: No disguise. This is an explicit fix for a
+missing parent update, a bug pattern that has shown up in many qdiscs.
+
+## Phase 2: Diff analysis
+
+**2.1** Record: One file, `net/sched/sch_cake.c`, +7/-0, all in
+`cake_configure_rates()`. A surgical single-function change.
+
+**2.2** Record: Before the change, the loop that clears the unused tins
+lowered CAKE's own qlen and backlog (through `cake_dequeue_one()`) but
+never told the parent. After the change, the code records qlen and
+backlog before the loop, computes how much was dropped, and calls
+`qdisc_tree_reduce_backlog(sch, dqlen, dbacklog)` once if anything was
+dropped. Only the `!rate_adjust` (reconfigure) path is affected.
+
+**2.3** Record: A logic/accounting bug: a missing parent qlen/backlog
+update and a missing `qlen_notify` call.
+
+**2.4** Record: The fix uses the same snapshot-and-subtract pattern as
+the drop loop in `cake_enqueue()`, which I checked at lines 1946-1968.
+It is deliberately not placed inside `cake_clear_tin()`, because
+`cake_reset()` is reached through `qdisc_purge_queue()`, which already
+updates the parent (`include/net/sch_generic.h:1093`). Putting it there
+would subtract the same packets twice. The new call only runs when
+packets were actually dropped. Regression risk is very low.
+
+## Phase 3: Git history
+
+**3.1** Record: The tin-clearing logic dates from 83f8fd69af4f in v4.19,
+so it is present in this tree.
+
+**3.2** Record: There is no Fixes: tag to follow. The named origin,
+83f8fd69af4f, is in this tree.
+
+**3.3** Record: The candidate is upstream d7010be1ba233, patch 2/4 of
+the v3 series "sch_cake: fixes for accounting and reconfiguration".
+- Patch 1/4 (d23a16d907dc9, "serialize reconfiguration with the
+  datapath") is **not** in 7.3.6. It is not a prerequisite: the two
+  patches touch different hunks, and the candidate's context in
+  `cake_configure_rates()` is identical here.
+- Related commits already in this tree: 7cbfb180945ce and a3729e0df005a.
+
+**3.4** Record: The author is Jamal Hadi Salim, the tc subsystem
+maintainer.
+
+**3.5** Record: There are no dependencies. `git apply --check` succeeds
+on v7.3.6 with only a one-line offset.
+
+## Phase 4: Mailing list
+
+**4.1** Record: `b4 dig -a` shows the series went v1 (2026-10-08), v2
+(10-15), v3 (10-20). The applied version is v3, merged to net-next on
+2026-10-22.
+- The cover letter says: "All four are hardening for net-next (no
+  Fixes:, no Cc: stable): the counter wrap, the missing parent-backlog
+  propagation and the reconfiguration race all predate any contract we
+  could anchor a regression on."
+- This is the author's own judgment against stable. It reads as "old
+  bug, not a recent regression" rather than "harmless".
+- There were no NAKs.
+
+**4.2** Record: Toke (CAKE maintainer) acked it, Victor reviewed it, and
+Jakub applied it.
+
+**4.3** Record: The report came from an AI review of the earlier
+autorate patch, not from a user hitting the bug in the field. The commit
+includes a reproducer.
+
+**4.4** Record: The other patches in the series (1, 3, 4) are
+independent of this one.
+
+**4.5** Record: I found no stable-specific discussion.
+
+## Phase 5: Code semantics
+
+**5.1** Record: The only modified function is `cake_configure_rates()`.
+
+**5.2** Record: The `rate_adjust=false` path is reached through
+`cake_reconfigure()`, which has these callers:
+
+| Caller | Context | Effect of the fix |
+|---|---|---|
+| `cake_change()` | under `sch_tree_lock()` | the real trigger |
+| `cake_enqueue()` autorate | under the root qdisc lock | `cake_enqueue`
+already calls `qdisc_tree_reduce_backlog` here |
+| `cake_init()` | queue is empty | no-op |
+| `cake_config_replace()` / `cake_mq_change()` | cake_mq children |
+children carry `TCQ_F_NOPARENT` (`sch_mq.c:99`), so the parent walk
+stops at once; no-op |
+
+When CAKE is the root qdisc, the walk stops at `TC_H_ROOT`, so the
+change is also a no-op there.
+
+**5.3** Record: The function calls `cake_clear_tin()`, which uses
+`cake_dequeue_one()`. That helper lowers CAKE's own qlen and backlog
+(lines 1985-1987) but never touches the parent.
+
+**5.4** Record: The path is `tc qdisc change ... cake diffserv3` →
+`cake_change` → `cake_reconfigure` → `cake_configure_rates`. It needs
+CAP_NET_ADMIN, which is also available inside a user namespace.
+
+What happens without the fix:
+- The parent's qlen and backlog stay too high indefinitely.
+- If the purge empties CAKE completely, the parent never gets
+  `qlen_notify`. Its class stays on the active list with an empty child.
+- With a DRR parent, `drr_dequeue()` peeks that class, gets NULL, warns
+  via `qdisc_warn_nonwc`, and returns NULL. Traffic through the whole
+  DRR qdisc stalls until packets arrive for that class again. I
+  confirmed this at `sch_drr.c:382-386`. HFSC (`sch_hfsc.c:1642-1645`)
+  stalls the same way when it picks that class.
+- HTB deactivates the class lazily (`sch_htb.c:900`), so the visible
+  effect there is the wrong qlen and backlog.
+- Deleting the class is safe in this tree: the DRR and HFSC delete paths
+  call `qdisc_purge_queue()`, which notifies the parent. So no use-
+  after-free.
+
+**5.5** Record: The `cake_enqueue` overflow path already uses the same
+delta pattern. I checked that its snapshot is taken after the autorate
+reconfigure, so nothing is counted twice.
+
+## Phase 6: This tree
+
+**6.1** Record: This is v7.3.6. The buggy code exists here, identical to
+mainline before the fix.
+
+**6.2** Record: It applies cleanly.
+
+**6.3** Record: No other fix for this bug is in the tree. No follow-up
+fixes reference d7010be1ba233 up to next-20261127.
+
+## Phase 7: Subsystem
+
+**7.1** Record: net/sched, a widely used qdisc (CAKE). Importance:
+IMPORTANT.
+
+**7.2** Record: The file is actively maintained, with many recent
+annotation and hardening fixes.
+
+## Phase 8: Impact and risk
+
+**8.1** Record: Affects users of CAKE under a classful parent (HTB, DRR,
+HFSC, ETS and similar).
+
+**8.2** Record: Triggered by a live change of CAKE's diffserv mode to
+fewer tins while packets sit in the removed tins. This is uncommon but
+realistic, and needs net-admin rights, possibly inside a user namespace.
+
+**8.3** Record: Severity MEDIUM. The parent's qlen and backlog stay
+wrong permanently. A DRR or HFSC parent can stall traffic, with a
+`qdisc_warn_nonwc` warning, until the class gets traffic again. I found
+no crash or use-after-free path in this tree.
+
+**8.4** Record: Benefit medium, risk very low (7 lines, guarded, follows
+an existing pattern). The trade-off is favorable.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For: a real, reproducible accounting bug since v4.19, with a possible
+  scheduling stall. A tiny, obviously correct fix. Acked by the CAKE
+  maintainer and written by the tc maintainer. Applies cleanly with no
+  dependencies.
+- Against: the author explicitly labelled it net-next hardening, not
+  stable. Found by AI review rather than reported by users. Rare
+  trigger.
+- Unresolved: I did not compile it.
+
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS (reviewed, acked, reproducer
+   given).
+2. Fixes a real bug: PASS.
+3. Important: PASS at moderate severity (persistent stats corruption and
+   a possible stall).
+4. Small and contained: PASS (+7 lines).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
+
+**9.3 Exception category.** Record: none applies.
+
+**9.4 Decision.** Record: This is the same kind of missing-parent-update
+fix that stable has taken for other qdiscs. The risk is negligible, so
+the author's "net-next only" label does not outweigh a real, user-
+visible fix.
+
+## Verification
+- [Phase 1] Read the full commit message of upstream d7010be1ba233 and
+  its tags.
+- [Phase 2] `git show d7010be1ba233`: +7 lines in
+  `cake_configure_rates()` only.
+- [Phase 3] `git merge-base --is-ancestor`: 83f8fd69af4f is in HEAD;
+  7cbfb180945ce is in HEAD; d23a16d907dc9 is not. The candidate is in
+  v7.4-rc1.
+- [Phase 3] `git apply --check` of the format-patch on v7.3.6: succeeds
+  (hunk offset -1).
+- [Phase 3] Searched for `Fixes: d7010be1ba23` up to next-20261127:
+  none. Later cake commits there are unrelated.
+- [Phase 4] `b4 dig -a`: v1 → v2 → v3, applied version is v3. Read the
+  v3 thread mbox: cover letter says "hardening for net-next (no Fixes:,
+  no Cc: stable)"; no NAKs; Toke acked.
+- [Phase 4] lei fetch of Toke's 8733ugtry8.fsf@toke.dk: a plain Acked-
+  by, no comments.
+- [Phase 5] `cake_dequeue_one()` lowers only CAKE's own qlen and
+  backlog; `cake_reset()` is reached through `qdisc_purge_queue()`,
+  which already updates the parent.
+- [Phase 5] `cake_reconfigure` callers checked: `cake_change` and
+  `cake_mq_change` use `sch_tree_lock`; enqueue runs under the root
+  lock; mq children have `TCQ_F_NOPARENT` (`sch_mq.c:99`).
+- [Phase 5] `qdisc_tree_reduce_backlog()` (`sch_api.c:793`): stops at
+  `TC_H_ROOT` and `NOPARENT`, notifies the parent only when the child is
+  empty.
+- [Phase 5] DRR dequeue stalls on an empty active class
+  (`sch_drr.c:382-386`); HFSC returns NULL (`sch_hfsc.c:1642`); HTB
+  deactivates lazily (`sch_htb.c:900`); DRR and HFSC delete paths call
+  `qdisc_purge_queue` (no use-after-free).
+- [Phase 5] `cake_enqueue` takes its drop snapshot after the autorate
+  `cake_reconfigure`, so nothing is counted twice.
+- [Phase 6] `git describe`: v7.3.6; the code is identical to mainline
+  before the fix.
+- UNVERIFIED: did not build the patched `sch_cake.o` (I only checked
+  that the types and helper exist), and did not run the reproducer.
+- UNVERIFIED: whether anyone has actually hit the DRR/HFSC stall in
+  practice; there are no user reports.
+
+I left two scratch files behind: `/tmp/cake-d7010.patch` and `/tmp/cake-
+dig/`.
+
+**YES**
+
+ net/sched/sch_cake.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index 05d4b2e8fefa2..c382d108ed262 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -2619,10 +2619,17 @@ static void cake_configure_rates(struct Qdisc *sch, u64 rate, bool rate_adjust)
+ 	}
+ 
+ 	if (!rate_adjust) {
++		u32 backlog = sch->qstats.backlog, qlen = sch->q.qlen;
++
+ 		for (c = qd->tin_cnt; c < CAKE_MAX_TINS; c++) {
+ 			cake_clear_tin(sch, c);
+ 			qd->tins[c].cparams.mtu_time = qd->tins[ft].cparams.mtu_time;
+ 		}
++
++		backlog -= sch->qstats.backlog;
++		qlen -= sch->q.qlen;
++		if (qlen)
++			qdisc_tree_reduce_backlog(sch, qlen, backlog);
+ 	}
+ 
+ 	qd->rate_ns   = qd->tins[ft].tin_rate_ns;
+-- 
+2.53.0
 
