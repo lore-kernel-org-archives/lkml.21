@@ -1,104 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897364;
-	b=UepRvw/tgLvTmdPFUls/rP5obi5yqALtD2fXfqcNeyRAO5x57qg85azslvl0m3vu3D8s
-	 fqxHGPueZzgRXH0DGnSNkBJGCzk+LIoU1iKrBMs3fqQPzG0R/Fwrb1cQLjIfaNok2aqPL
-	 K/pjkCS+sYcHbkNs8kSc4wTQIPXSjxl5Uv+tH+ILwoRlFw3BOiPggj2MvB9TsrxS651gc
-	 eNTUABOMUcvFrQBECDEHFsYswkZB0NivrL6ZjNJUiLzTV1aulBWFLJdhTu/Kg6f3ovT6B
-	 vESY1kLLfJFXoTM8rJD1G8Jxc8oXm8/LRT/Sy/xz39qayrUMb91GWkAnt7cnvkyRiWA==
+	t=1797897375;
+	b=2MZdpbz0svIcn8juZKaA1KvwreDtSKlhY3DLAVzf+ZNYnhixCMAMkXTxyHp1MfvsMhCj
+	 DWesFz7dEnEd4KjZDj1gNo0rq4TIyTG4Yf9SxPehDnpLcjQQrlc1LYVwqOJPht/KxUVP+
+	 g1lTZb0HcNl88F1YwR3CoEADF7Rs8uD8SrQiikraJJzbRBs+3yC4AQ6oem7zGWWCfkre/
+	 F84wNu41tF5DGPQtJg6RlXFkbNv7ZtiWm+ALWZUyuyu1Cmvjj/87urNZ350e7mLmTdOZX
+	 sKGcdJaaj2FXUGPun1e3Y7BmmVga2mbu4w1moCnyHyG2XDlGqq4t1TR1UiSfEqhSFcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=64wsMltmlbLjdfP0d1tmrd7hwqEJxK8BIrNQjKMuXN4=;
-	b=wUex9VaULi3jX1zwY9NjQKEfTow+JKpm13zfnfWXAsQv0z5KopQTKvIOJJExuL3hPX78
-	 BtmqVZeURQnQO28gjqHxOcyGktGGh+xDJg5fbn4mXT0t4fo/QIq1zo2pqPncIG0sAAL0B
-	 pD0d1sgk233rhxpD0THiwvxyxPtrBqzE7DpRiYStTJoXt8OlHWIuPGPRz7OFoKctaSuc7
-	 K07FA850R06l637HipmU52GRR/iHAnGRZmomr6eDRwTQgm1lhx0Yc06UAiNL3hpIhUwSD
-	 20dIyKeGpdOFCpkzOEGut4orQrGnv4lCrgGJUst9phki6vXMsngolRZ+mZnsIhj9k2A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L9FrXWsCW02HA92XoR8FVt4CDoxlKLHKQxRUrrcfdbk=;
+	b=fJBgBrn5GaaqPezs5lkMvFnIiuGGAzmdq+jXd+fDH15df88KaO6BJbzgISHCe5A2oR03
+	 HdcyV+ZN5x+Hf+LHX5f3wfmk3vZzyPnZ5ciCoXABOvXlAUiIaqabVbl20sF8LkmjhxJBL
+	 NGC1hG5jPtK1V9dgfvma6Pml7GGtI4lQ3GTVQiZQN+URzmjag8BKRsmTtm4aOI0lv+OY9
+	 XJ0XNkmnHgvl4tlTCp1MXmb9HLTVF/KgPHqWwxL4v4bl3hOkiUFNJ5o6um+T1ixwYDnY3
+	 lHFrmA2UE1v4NOapjFWLUA6wDJnUL7AT2a5lJ9/EyEd3LgB5xhfXJdhviDw3c3yqYRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GoWoZD2b;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=F+9z9hhQ;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3AB606A68A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D3AB606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88B4606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88B4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GoWoZD2b
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55e785b41fso47364366b.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=F+9z9hhQ
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3282db206d3so519840eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897361; x=1798502161; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=64wsMltmlbLjdfP0d1tmrd7hwqEJxK8BIrNQjKMuXN4=;
-        b=GoWoZD2bDCDrN6b8Og8ie0tfqvt83g8fCAr4vi8QrVH58Y5U0l8HalIwPrkwsL/Zgu
-         oan9tABzMBSVuNjQsYDPPSyhOL7DE8GA3ByGn1Dap1xajzpBFIlUhOoCJ4coqACMzA2S
-         e+4GMV8BHrP5vFrEVT/W/sWfg0b0dULh//WabVWbXRjONNhMkQlOKwYFcCxUfHNCPlAt
-         EnCv1BmzSzDQrrgR/wC54hJTlQR1+Q4rw6WoSYplXQy8AcIOmntLbzVxA2oOu5SgqY0u
-         GCzxmArtMilYl/40bUyXgEbxT5ofEIG9j+2EMH/ygXO0Op7jeomnae0zoftUdkAzkX0U
-         MPlA==
+        d=asu.edu; s=google; t=1797897373; x=1798502173; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L9FrXWsCW02HA92XoR8FVt4CDoxlKLHKQxRUrrcfdbk=;
+        b=F+9z9hhQqtj4dEm4qpXiVXYqr8RxBbAcbbYXs66KlUi/9qqWREYnuLzIJy2CtkJ0pP
+         naEUGhUBSLCV1eZn8D5PCsgCN9KdScepLbHtHol2kkj7s4cJUfRDjIBecDY2+RBfIDG4
+         9pBL/bH2eJwnz7T5mtT2lm8fmLGu07jd8E1XWdhjKkqtQJxjW8GztioRUUKmE8PCHmj1
+         NVgDmmqy5yVXs6uHQtkozDXlF+z1hmYNE2Pb3K161mdfZmkTsnkiOEJMTO9917Kv/Nzt
+         922eB4U9d8cSLBOCEhg/bdrbcow0Rz6jIzZi0d0wcMfNd6MC0RXnz9Lh+so5lFetx7sz
+         dBDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897361; x=1798502161;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=64wsMltmlbLjdfP0d1tmrd7hwqEJxK8BIrNQjKMuXN4=;
-        b=RxZFDDjzU414h4tm0JFXSj0hXWuuLxOi2PAZk+/w20gDB4yyIGCzFooxVj71VuZLhm
-         6X3TI835Y7nmTRTWnjsN9K0a0fAlp2fvEpYi5K7tq/Aw2gNoH4AMpB1TfhI9d3Y1oUfV
-         li7PzTNjoXdPfOxAGCuuqLObhgYw0xf2VPxDQPv7aRTH/s8ZSXgeCldH96ZQPAJWX14D
-         aUctuNMcgq9jA7GqEQAtXdMWY7iZQ2qb3jTPJJ8TnetQhCSTuaLhixqPXxz0jnKeFypm
-         1WEWan1zjh2my46S/bHEsVv6z51lR7pVh+utT0ta8g659Nv3m8+QmwkW7RJhGpd6S9NU
-         htdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNp26kevA7e6Vv2VAJnVS4hRenI8+donbshYajsw70Hbqe2lFo4GXSh1SX2hmWkSUT/KdXKRsviWwEwE8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtIAanicqpbedJfKn0zNGsXvJ8iNHQoeQOsHEUxOMbV9d5/NzZ
-	+U16EMDNHjIy0Kub+e10YPhyAeFs7ikRgibfWQ6nuMz8mZC8KX5qYM28
-X-Gm-Gg: AZFdTZfUXCkWxbY47WViPUBOjrUZXLalIkbM8AzguUU2rpxwZLrWYZMYplUqwrkmhtI
-	T7TXR8/9FNF+EM1Ogm4pcjnMsNqW3OfrsjTlpAT5BVnl3ub9uqSX1lh/I/ckdhvl7yp4FlIqYPV
-	NqBqq10RjbJ5HHSCD4aCwvMM5MVb46h6lhM5Vtkln5BupcmTXgwkYJhQFWcFdrESTf/9p//q6mH
-	iYskBYeeccizhKtIWsV83az7on2ckfx+SiDwJBnGGk/MQLO954O5acSXm2boXm4PDnVlXv7u420
-	aby9WwDZ1lfeKZm+utFbYM/v8t04rwuWXE2ijHWh6SR/am8Pz+ry6RWeTtDqG0EKu4MLyOChxdc
-	SxRrAkwHgel/dVZnAMy5N9OwYAInSXZDu+KqvcyK5aJN5yA8ikxUFTyvtclH1M+bNYWEE5tjIUG
-	XcjtM0wsUim/hZ557E42+jIN8GAvtwyMQxuaT/3QJh4LTp3pIMjFDgjreWDuvD4k1B3EnzrZOZK
-	Vc69fqjZnC9glr3u2Z6fSjCFk6y296gWMxegzdCehyPje3OpRIYuWScLeCNMvEeOFgE1jitVGCE
-	aJinywgHcLNcvHjMLB3iqqCvsXF4XiM5pM0oPXZ8iuY5CZGn1zsYdiFk9b6bJ7+UTMTfn69NEjl
-	TQmwu
-X-Received: by 2002:a17:906:4fca:b0:c55:8b99:e60b with SMTP id a640c23a62f3a-c59ea92bb2bmr5483466b.48.1797897361382;
-        Mon, 21 Dec 2026 15:56:01 -0800 (PST)
-Received: from fedora (apn-37-248-216-199.dynamic.gprs.plus.pl. [37.248.216.199])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de1bsm198800066b.81.2026.12.21.15.55.59
+        d=1e100.net; s=20260707; t=1797897373; x=1798502173;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L9FrXWsCW02HA92XoR8FVt4CDoxlKLHKQxRUrrcfdbk=;
+        b=FsQvQpnJmJzOuDRhai+AnwDD5Bns7RxPfy2CumVpT6fQVALOQIhr4whO3Ul3TdtLiz
+         cngzeD/J/Td7n1usYMWP2duUFbiJINC+lSfh+a/NmXttqZx5Uk7f6dj54TD1eIEjG8EI
+         dqokJzVeGnrMBbpbCAYaqHeyNHptXcnjdHmuo4L1USV0Se7hRVSkj4Udc0Bl0TmMGtQd
+         SD2GEsAli4hzTQndlZDvYRU4/PkEiKEi+UTyhQDqDJ9MHe8SEETvCr5abt8dvA9irjWp
+         81zWjaZCcONA4jgpqTl/Mm4TVPETI5QCvm45s0oMsblTNESMhAs/ZEiJbIPVpKF4GMAw
+         3uiw==
+X-Forwarded-Encrypted: i=1; AL+hErH4BVwEvtudaEgGyPcnpHj8N5aPNkO+9GPFkxr9W30CkZM29vqQ75Tm9I5xlcB56h+USu7zEDmeY5m3+3k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaHx9omOfUSGL6X5dL3OB2+LD6QFjSHYjIu4xpmq/P/kvCRJeo
+	i538odJDrVmnBl74F5AN1eXL4glRO5nhLd51olGKxgVkAHe4CiCNE+A+SBwiEysFFQ==
+X-Gm-Gg: AZFdTZeP9fxckK0cRdlVTpt7i2MajWQT+iDV+H+uI3uVR+f9zkv7olykBxF0g9ZJ7LN
+	hR46wrj81UCucg26aK6G9DzvV0GmhGqzoqZSzCqNwtx04u7Q5dGV4sB5J3GFjNiE/nYeFmlLL1A
+	LWnFBWKFzFn0wYYHPhTWCov86f+FRGW4EfotiWsTjCRlLKD6YyfGzyzyHpWIwdkKhh9i4+uYVr5
+	3FWvV3gzWe32hT2jmNvQRZ9vb7Ek37CbOQJsG8Ov6pQ4aE1W/ayhKiaMepaxk4N4Pf3/l/PHf44
+	RHUEAaen7FopFVoYA10hCjrkMeLdFjQ/RldTIJmiloLjW7gn1PNP/yKSE1IaIQuoWA4amqQ9sod
+	681bVpTynjQrktmQYM/MaKMaYZ9hIJCKcxvfrPDDKNUFfYBHatdc4Nz+JYELeu4TTZFvFMiqE0e
+	yZgH4P1tjdEh3rqndsdxle3/1M1TMFbnq6FzurgCKr8N3gLpUdBExRHVwuvq46yPw1fYhhUEECz
+	R3v/McdHNSA6VTeH0ZXpEr0fDj9yYQOb+11ZWVyCyWuQe5XCwsn5muyjr5bc2VeuzTWew7/uj8j
+	sGjgEXA8ZjEVShLZPLP+pHzIj+35pbHtmUHE9HOukv+3ZDaJG2JjNsmt1cMbqIevax0FdizWJvm
+	kNvJY5gFiZvI=
+X-Received: by 2002:a05:7300:2302:b0:38a:c804:4572 with SMTP id 5a478bee46e88-38b278d06ddmr204875eec.10.1797897372439;
+        Mon, 21 Dec 2026 15:56:12 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm27757927eec.16.2026.12.21.15.56.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:56:00 -0800 (PST)
-From: =?UTF-8?q?Piotr=20Be=C5=9Bka?= <piotr.beska.dev@gmail.com>
-To: andi.shyti@kernel.org,
-	jdelvare@suse.com,
-	linux-i2c@vger.kernel.org
-Cc: linux@roeck-us.net,
-	W_Armin@gmx.de,
-	matthew.bettencourt@gmail.com,
-	rafael@kernel.org,
-	Shyam-sundar.S-k@amd.com,
-	linux-hwmon@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
+        Mon, 21 Dec 2026 15:56:12 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+	Christian Gromm <christian.gromm@microchip.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Piotr=20Be=C5=9Bka?= <piotr.beska.dev@gmail.com>
-Subject: [PATCH 1/1] i2c: piix4: Serialize with the AMD CPM SMBus code in ACPI
-Date: Tue, 22 Dec 2026 00:55:45 +0100
-Message-ID: <20261221235545.25251-2-piotr.beska.dev@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
-References: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
+	co+d22c55f897d9ba35@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH] staging: most: net: drop MEP frames shorter than an Ethernet header
+Date: Mon, 21 Dec 2026 16:56:07 -0700
+Message-ID: <20261221235607.2065251-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,225 +100,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On AMD systems the firmware can access the SMBus controller from AML
-behind the driver's back. AMD's CPM firmware library does this, for
-example from _PS0 of the root port of a discrete USB4 controller, which
-reads a GPIO expander on the same SMBus as the DIMMs. That AML claims
-the same semaphore bit in SMBSLVCNT as piix4_access_sb800(), so the
-semaphore does not keep the two apart, and acpi_check_region() does not
-see it either, because the OperationRegion is created inside the method.
+The MEP arm of comp_rx_data() (aim_rx_data() when the driver was added)
+assumes the received frame already carries an Ethernet header, but its only
+guard, PMS_IS_MEP(), merely requires len > MEP_HDR_LEN. A peripheral
+delivering a 9..21 byte frame makes the driver put 1..13 bytes into the skb
+and then call eth_type_trans(), which reads a whole struct ethhdr
+regardless of skb->len.
 
-When such an access overlaps a transaction from the driver, the AML
-overwrites the address and command registers in the middle of it, and
-the driver reads back 0xff without any error. On an ASRock X870 Steel
-Legend WiFi this happens during suspend, when usb_suspend() runtime
-resumes the USB4 controller while spd5118_suspend() updates MR11 of the
-DDR5 SPD hub. The page select is a read-modify-write of the page bits
-only, so 0xff becomes 0xf8. The reserved bits 7:4 do not stick, but
-bit 3 does, which leaves MR11 at 0x08 (2-byte addressing). That
-survives a warm reboot, and the BIOS then misreads the SPD and reports
-only part of the installed memory.
+The reads stay inside the skbuff_small_head allocation, so KASAN does not
+flag them, but they reach userspace: eth_header_parse() copies
+eth->h_source into sockaddr_ll.sll_addr. Observed with an AF_PACKET
+SOCK_DGRAM reader on an emulated MOST USB bridge - with a spray of fdtable
+struct file * arrays, those bytes are a live kernel pointer in 232 of 640
+triggers, against 1 of 240 with no spray:
 
-The CPM code serializes its own SMBus accesses with the root-scope
-mutex \M408, which its byte read and write methods \M409 and \M410
-acquire. Take the same mutex around each transaction of the driver.
-The object names are generated, so only use the mutex if both methods
-exist with the expected argument counts. If the firmware holds the mutex
-for longer than a second, fail the transaction with -EBUSY.
+  [poc] *** KERNEL POINTER BYTES  ff ff cc 31 f1 8b   sll_protocol=0xffff
+  [poc]     obj+72..75  : low 32 bits of the kernel VA = 0x8bf131cc
+  [poc]     =>  0xffffffff8bf131cc  [kernel image (.text/.data)]
 
-With bpftrace on both sides, the accesses overlapped in 8 of 12
-suspend/resume cycles without this change, and MR11 was corrupted after
-the 12th. With it there were no overlaps in 15 of 15 cycles; the driver
-had to wait for the firmware 10 times, for about 0.6 ms each.
+With the check in place the same reproducer observes none, in all 940
+triggers of a boot.
 
-Link: https://lore.kernel.org/linux-hwmon/77e8caab-18b4-4953-8b66-887d5a7b31b1@roeck-us.net/
-Signed-off-by: Piotr Beśka <piotr.beska.dev@gmail.com>
+Require ETH_HLEN of payload, the minimum the MAMAC arm already guarantees
+by construction and the transmit side enforces in skb_to_mamac().
+
+Cc: stable@vger.kernel.org
+Fixes: d4a8ce7f57fc ("Staging: most: add MOST driver's aim-network module")
+Reported-by: co+d22c55f897d9ba35@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
+ drivers/staging/most/net/net.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Notes:
-    Tested on an ASRock X870 Steel Legend WiFi (BIOS 4.70, Ryzen 7 9800X3D)
-    with 7.3.10, built as a module. Applies to 7.4 as is.
-
- drivers/i2c/busses/i2c-piix4.c | 121 ++++++++++++++++++++++++++++++++-
- 1 file changed, 119 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix4.c
-index 7b6a4e201..092b38016 100644
---- a/drivers/i2c/busses/i2c-piix4.c
-+++ b/drivers/i2c/busses/i2c-piix4.c
-@@ -147,6 +147,21 @@ static const char *piix4_main_port_names_sb800[PIIX4_MAX_ADAPTERS] = {
- };
- static const char *piix4_aux_port_name_sb800 = " port 1";
+diff --git a/drivers/staging/most/net/net.c b/drivers/staging/most/net/net.c
+index e6e4498d33ab..057eac97bde0 100644
+--- a/drivers/staging/most/net/net.c
++++ b/drivers/staging/most/net/net.c
+@@ -449,6 +449,12 @@ static int comp_rx_data(struct mbo *mbo)
+ 			goto put_nd;
+ 		}
  
-+/*
-+ * AMD's CPM firmware library accesses the SMBus controller from AML, for
-+ * example from the _PS0 method of a USB4 root port. It claims the same
-+ * semaphore bit in SMBSLVCNT as this driver does, so the semaphore does not
-+ * keep the two apart. The AML side serializes itself with the mutex \M408,
-+ * so take it around each transaction as well.
-+ */
-+#define PIIX4_CPM_MUTEX_PATH		"\\M408"
-+#define PIIX4_CPM_READ_BYTE_PATH	"\\M409"
-+#define PIIX4_CPM_WRITE_BYTE_PATH	"\\M410"
-+#define PIIX4_CPM_MUTEX_TIMEOUT_MS	1000
++		if (len - MEP_HDR_LEN < ETH_HLEN) {
++			dev->stats.rx_length_errors++;
++			ret = -EIO;
++			goto put_nd;
++		}
 +
-+/* NULL if the firmware does not contain the CPM SMBus code */
-+static acpi_handle piix4_cpm_mutex;
-+
- struct i2c_piix4_adapdata {
- 	unsigned short smba;
- 
-@@ -769,6 +784,93 @@ int piix4_sb800_port_sel(u8 port, struct sb800_mmio_cfg *mmio_cfg)
- }
- EXPORT_SYMBOL_NS_GPL(piix4_sb800_port_sel, "PIIX4_SMBUS");
- 
-+static bool piix4_is_acpi_method(const char *path, u8 param_count)
-+{
-+	struct acpi_device_info *info;
-+	acpi_handle handle;
-+	bool match;
-+
-+	if (ACPI_FAILURE(acpi_get_handle(NULL, path, &handle)))
-+		return false;
-+
-+	if (ACPI_FAILURE(acpi_get_object_info(handle, &info)))
-+		return false;
-+
-+	match = info->type == ACPI_TYPE_METHOD &&
-+		info->param_count == param_count;
-+	kfree(info);
-+
-+	return match;
-+}
-+
-+/*
-+ * The object names are generated, so check that the mutex comes together with
-+ * the SMBus byte read and write methods it protects before relying on it.
-+ */
-+static acpi_handle piix4_find_cpm_mutex(void)
-+{
-+	acpi_object_type type;
-+	acpi_handle handle;
-+
-+	if (ACPI_FAILURE(acpi_get_handle(NULL, PIIX4_CPM_MUTEX_PATH, &handle)))
-+		return NULL;
-+
-+	if (ACPI_FAILURE(acpi_get_type(handle, &type)) ||
-+	    type != ACPI_TYPE_MUTEX)
-+		return NULL;
-+
-+	if (!piix4_is_acpi_method(PIIX4_CPM_READ_BYTE_PATH, 3) ||
-+	    !piix4_is_acpi_method(PIIX4_CPM_WRITE_BYTE_PATH, 4))
-+		return NULL;
-+
-+	return handle;
-+}
-+
-+static int piix4_cpm_lock(struct i2c_adapter *adap)
-+{
-+	acpi_status status;
-+
-+	if (!piix4_cpm_mutex)
-+		return 0;
-+
-+	status = acpi_acquire_mutex(piix4_cpm_mutex, NULL,
-+				    PIIX4_CPM_MUTEX_TIMEOUT_MS);
-+	if (ACPI_FAILURE(status)) {
-+		dev_warn_ratelimited(&adap->dev,
-+				     "SMBus is in use by the firmware\n");
-+		return -EBUSY;
-+	}
-+
-+	return 0;
-+}
-+
-+static void piix4_cpm_unlock(void)
-+{
-+	if (piix4_cpm_mutex)
-+		acpi_release_mutex(piix4_cpm_mutex, NULL);
-+}
-+
-+/*
-+ * The CPM code takes the same mutex for the auxiliary SMBus, so lock around
-+ * plain piix4_access() as well. Without the mutex this is a no-op.
-+ */
-+static s32 piix4_access_locked(struct i2c_adapter *adap, u16 addr,
-+			       unsigned short flags, char read_write,
-+			       u8 command, int size, union i2c_smbus_data *data)
-+{
-+	int retval;
-+
-+	retval = piix4_cpm_lock(adap);
-+	if (retval)
-+		return retval;
-+
-+	retval = piix4_access(adap, addr, flags, read_write, command, size,
-+			      data);
-+	piix4_cpm_unlock();
-+
-+	return retval;
-+}
-+
- /*
-  * Handles access to multiple SMBus ports on the SB800.
-  * The port is selected by bits 2:1 of the smb_en register (0x2c).
-@@ -792,6 +894,11 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
- 	if (retval)
- 		return retval;
- 
-+	/* Keep the firmware's AML code off the SMBus */
-+	retval = piix4_cpm_lock(adap);
-+	if (retval)
-+		goto release;
-+
- 	/* Request the SMBUS semaphore, avoid conflicts with the IMC */
- 	smbslvcnt  = inb_p(SMBSLVCNT);
- 	do {
-@@ -807,7 +914,7 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
- 	/* SMBus is still owned by the IMC, we give up */
- 	if (!retries) {
- 		retval = -EBUSY;
--		goto release;
-+		goto unlock;
+ 		skb = dev_alloc_skb(len - MEP_HDR_LEN);
  	}
  
- 	/*
-@@ -858,6 +965,8 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
- 	if ((size == I2C_SMBUS_BLOCK_DATA) && adapdata->notify_imc)
- 		piix4_imc_wakeup();
- 
-+unlock:
-+	piix4_cpm_unlock();
- release:
- 	piix4_sb800_region_release(&adap->dev, &adapdata->mmio_cfg);
- 	return retval;
-@@ -871,7 +980,7 @@ static u32 piix4_func(struct i2c_adapter *adapter)
- }
- 
- static const struct i2c_algorithm smbus_algorithm = {
--	.smbus_xfer	= piix4_access,
-+	.smbus_xfer	= piix4_access_locked,
- 	.functionality	= piix4_func,
- };
- 
-@@ -1037,6 +1146,14 @@ static int piix4_probe(struct pci_dev *dev, const struct pci_device_id *id)
- 		bool notify_imc = false;
- 		is_sb800 = true;
- 
-+		/* Must be set before the adapters are used */
-+		if (dev->vendor == PCI_VENDOR_ID_AMD)
-+			piix4_cpm_mutex = piix4_find_cpm_mutex();
-+		if (piix4_cpm_mutex)
-+			dev_info(&dev->dev,
-+				 "Sharing the SMBus with the firmware using ACPI mutex %s\n",
-+				 PIIX4_CPM_MUTEX_PATH);
-+
- 		if ((dev->vendor == PCI_VENDOR_ID_AMD ||
- 		     dev->vendor == PCI_VENDOR_ID_HYGON) &&
- 		    dev->device == PCI_DEVICE_ID_AMD_KERNCZ_SMBUS) {
 -- 
 2.43.0
 
