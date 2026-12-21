@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874936;
-	b=3274YdHKjAm9wsPTUuAMI77ypLZqXjGdBNag8OXNoKq/Y+/SbSQxsDNkfyTvQymJ+FkM
-	 w6bk6+QGy4wRMSzptUFGVUi+2yCxWHRZW1Eovyq24OZMGZyXx7OBCOpyshYCj5lnAhUmX
-	 Jic5KBQyhYYXDTxWAAvgJh45qE9MUJgmXuTSkDOnigweVlg3XrPrYcJkUewrk+5vzJeHE
-	 7J+i0PBoTpb7uXcyvNGZbDLzKm45rolvNKE/KVQtNBqnLNMXe3tu4LhVuKlI310GVTsZk
-	 06+thgMTnC1ksg1Yyi3CBMTfdkzce+bjHjeRDGJv8bkvC59TL8mcxyPRbcAkMtXHlfw==
+	t=1797874932;
+	b=OjiSvI6RTRbfB1IsUOqIj9f3mDQOHJdWZz0QqQD0me8nkVTgJvwPTFrnnBDyKjrtKQ5l
+	 PeIEp9AobvSkz18kuUntBvSU6yA3wl1hRff4E4IMQIM/i7ULKbSlcuulq+W2RgFeM+9XG
+	 bE4nrO0HywsIzvseoYEbMtuoenSaCRd/ruR97jkA9VF5G9+p9FVIWlPkGs/mR7pjrGWXt
+	 WSzbpU6O6Q31QO8y0Jx09xVzHN6Vjm5qPAfdlBTatR+NrycYJTWHzdmG8AyxgzB4yYLs6
+	 as7ASJwn6w2leNhBat4J4VFUeTFld2i2vGmjfh/PrLEiozmlcqqzQEToVj8pQkZo4JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Bdn09ax0gx6K5RZF0sWtBpPflz8rqLKTsqI53s55SXs=;
-	b=DTRrYfNwVtnbfqEdyfG3LImTY7jy4e/UQC1WA0e1QJd7eT6GJRyAKYMl6W2oiq379/C1
-	 40yoyAuoEGBnypK5r46fm4jWMleO53/qbwTNStuOhJjtmfn4TZryHCks3I9uLx33MWyEB
-	 p1x3jJAsonRdt1qtVQ/Gw4fvHrAU2WSu/n9L8ZIAsko4uxGM3qVMQU9NeigCxhLxXAWyc
-	 h7cddP6mdZMY05sNUmk3N1FHC9/5FDAkNsttxSYOYH9IJFS8I1rCf+PzVUMnJK0QAKsx3
-	 1SpTcC/DZ4nWIQ102iISCCRrwZkdOQfs7telccAI0MM84vDhRKSzyAKMtzd8WWvNnwQ==
+	bh=V4qHduf1qUBD6bVgbRhlFciQUN+927IZuNlCMVMkpLE=;
+	b=iCMxNqdOwP4sn6xS0FXdyl6Fc0zyUEoM7m+47juNa95tBOOA9VawEK3EfMIwA+KnmK+S
+	 hlVhJsBq8mcpJED2c0Msg0cwNpxSfAC9IUQfU9nrfm8YTzG1DrSoNd/+GyZOBJqW47I28
+	 p+VPvVOXX/U0itxaVEsFxWxXMYT5ddayYnAiic1nR0Axq0o+hF102+ASJq2ZNveodAywb
+	 rZOA25uFd9A1vxQfbVmR9lBDcD/eEOSZYwUsmARLb+e061ex8JcgbPftR5U+00sKmdBIA
+	 kdyEQjkWSCL93nPRO1bq6DcXkfLiCUJMTknFMf1w9lJu4UGrRYU9up1EWekN8oT0z/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IIi3TuE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=finoR4Rm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0266085E10;
-	Mon, 21 Dec 2026 17:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDCF60730CB;
+	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIi3TuE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9FC1F000D9;
-	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=finoR4Rm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB22A1F000DA;
+	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874936;
-	bh=Bdn09ax0gx6K5RZF0sWtBpPflz8rqLKTsqI53s55SXs=;
+	s=k20260515; t=1797874932;
+	bh=V4qHduf1qUBD6bVgbRhlFciQUN+927IZuNlCMVMkpLE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IIi3TuE/jteDSmSns6r5E8FQT6YWiIWAP6IMs/ohtO0JHBrpEW45GfGBYwaBnR0VC
-	 vOHSpx6NpK5xVD+ZlRMRgo6/yPt3DD9OhGEnq+5yVVYIhsoSmvppMMjdLMlan5T4Y5
-	 pCQnHV8Rt4ltjtip0DGtFahJsyEvDoAjx9xYiOiNSDMSSw9gYhJrbj/LOmw71qQ/hS
-	 0oJHKVXJL0JoBU9cR81l1IiNJgfSe+81D7wsolesgI8EsfAKUKBTEjfdpvOIndvWsv
-	 B9QRZTRbhNQVMw+HuFyXIPhZxkQuDYfqeZFauo+T/GZ9Z0fRn4pOXK1o+MWNF2dxYw
-	 /Go/wUjIszYtw==
+	b=finoR4RmqR0seONhOV8QzSW0eGVZrh13wdhvVvlvE6CdnZJxqW8Edj4iyaXWl25qO
+	 0h4r4RBnzFGR6p8linKWTxzp5JkaLzlFBe9NjgxMgrVpNhsLd3Iy7Qsz3ZToARwFbd
+	 a3dz66B0fygsOfpdp1KdLRyC2qZ7lx5ANseZmZElD9d4g9v75uoTGsmXRZ3Vg+80tN
+	 PiK0ZvtPFbPuCpYDq7EQkGzWljapJXpyi4OyW4XCu22B7gpKA7BI9OhqPiCVVOlFZT
+	 hBYgG6Qq6ghH8DLMySuo5IiTwJdMPYBFm0gEguCa2ZUDSiHiilzBuo00ZWaVF61/GB
+	 yasCfwAHSQtKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthew Stewart <Matthew.Stewart2@amd.com>,
-	Gabe Teeger <gabe.teeger@amd.com>,
-	George Zhang <george.zhang@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Steve Kaznak <skaznak@protonmail.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix DCN42B plane alpha
-Date: Mon, 21 Dec 2026 12:04:22 -0500
-Message-ID: <20261221171316.1184659-947-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] media: ipu-bridge: Add OV01A1B sensor config
+Date: Mon, 21 Dec 2026 12:04:20 -0500
+Message-ID: <20261221171316.1184659-945-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,295 +72,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Matthew Stewart <Matthew.Stewart2@amd.com>
+From: Steve Kaznak <skaznak@protonmail.com>
 
-[ Upstream commit 972dc9b7c107648ce5087aea2963e5fce4c39547 ]
+[ Upstream commit df36316fdd9753799304395b69fc70ddbb45e1a9 ]
 
-Like DCN42, the alpha field is 12 bits compared to the 16 bit value in
-plane_state; must convert it.
+Add the Omnivision OV01A1B (ACPI HID OVTI01AB) to the
+ipu_supported_sensors[] table, with the same single 400 MHz link
+frequency as the OV01A10 and OV01A1S entries it shares a comment with.
 
-Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>
-Signed-off-by: Matthew Stewart <Matthew.Stewart2@amd.com>
-Signed-off-by: George Zhang <george.zhang@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+The sensor is the IR camera in the Dell XPS 13 Plus 9320, behind an
+Intel Vision Sensing Controller (IVSC). Commit 36eab90d3f4f ("media:
+i2c: ov01a10: Add ov01a1b support") added driver support for it, but
+without a bridge entry no fwnode graph endpoint is created, so the
+driver never binds and the camera is not enumerated.
+
+Tested on an XPS 13 Plus 9320: the sensor binds and streams 1296x816
+Y10 at 30 fps.
+
+Signed-off-by: Steve Kaznak <skaznak@protonmail.com>
+Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `972dc9b7c1076` to the checked-out v7.3.6 tree.** On DCN42B,
-a request for 50% overlay opacity produces `0x080` in a 12-bit field,
-about 3.1% of full scale. The patch produces `0x800`, the correct
-midpoint. The one-line change applies cleanly, and I verified the
-corrected conversion across all 65,536 possible DRM alpha values. [Local
-conversion](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:121) ·
-[DCN42B register mask](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_4_2_1_sh_mask.h:19785)
+**Backport `df36316fdd97` to the checked-out v7.3.6 tree.** Its
+`ov01a10` driver already recognizes `OVTI01AB` and supports the required
+400 MHz link frequency. The IPU bridge omits that ID, so the Dell XPS 13
+Plus 9320 IR sensor waits for an endpoint the bridge never creates. The
+upstream patch applies unchanged and the patched bridge object compiles
+against this checkout. The author also verified capture on the affected
+laptop. [Local bridge table](/home/sasha/linux-
+cve/drivers/media/pci/intel/ipu-bridge.c:78) · [Local sensor probe
+check](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:943) ·
+[Hardware test](https://lore.kernel.org/linux-
+media/20260815022320.728925-1-skaznak@protonmail.com/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`. Action `Fix`. The stated
-intent is to correct plane alpha on DCN42B. |
-| 1.2 Tags | `Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>` · `Signed-
-off-by: Matthew Stewart <Matthew.Stewart2@amd.com>` · `Signed-off-by:
-George Zhang <george.zhang@amd.com>` · `Tested-by: Dan Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all five trailers. |
-| 1.3 Body | The author identifies the width mismatch between the 16-bit
-DRM value and the 12-bit hardware field. The message gives no kernel
-version, user report, reproducer, or observed screen output. The opacity
-error above follows from the local code and register definition. |
-| 1.4 Hidden fix | The subject explicitly identifies a fix, and the diff
-corrects the value passed to the display hardware. |
+| 1.1 | Subsystem `media: ipu-bridge`. Action `Add`. The change supplies
+the bridge configuration for the OV01A1B IR sensor. |
+| 1.2 | `Signed-off-by: Steve Kaznak <skaznak@protonmail.com>` ·
+`Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>` · `Reviewed-by:
+Hans de Goede <johannes.goede@oss.qualcomm.com>` · `Signed-off-by:
+Sakari Ailus <sakari.ailus@linux.intel.com>`. These are the four
+trailers. The hardware test is in the body. |
+| 1.3 | The author identifies the missing firmware-node graph endpoint
+as the reason the sensor fails to bind. He names driver-support commit
+`36eab90d3f4f` and reports **1296×816 Y10 at 30 fps** after the change.
+The message gives no affected kernel version.
+[Submission](https://lore.kernel.org/linux-
+media/20260815022320.728925-1-skaznak@protonmail.com/) |
+| 1.4 | “Add” describes a functional fix. The sensor already has a
+matching driver, but users lose the entire IR camera on the reported
+system. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c`, with one
-insertion and zero deletions. The only function changed is
-`amdgpu_dm_plane_fill_blending_from_plane_state()`. |
-| 2.2 Before and after | In the normal `alpha < 0xffff` path, display IP
-`4.2.1` currently reaches `alpha >> 8`. Adding its IP version to the
-existing condition selects `alpha >> 4`. Fully opaque input bypasses
-this conversion. |
-| 2.3 Mechanism | Hardware field-width mismatch. The old conversion can
-supply at most `0x0ff` to `MPCC_GLOBAL_ALPHA`, whose DCN42B mask is
-`0xfff`. This makes partially transparent overlays more transparent than
-requested. |
-| 2.4 Quality | The patch reuses the existing 12-bit conversion and adds
-one exact IP-version comparison. It introduces no allocation, locking,
-lifetime change, or API change. |
+| 2.1 | One file, `drivers/media/pci/intel/ipu-bridge.c`, **+2/−1**, one
+hunk in `ipu_supported_sensors[]`. No function changes. |
+| 2.2 | The hunk updates the family comment and inserts
+`IPU_SENSOR_CONFIG("OVTI01AB", 1, 400000000)` between `OVTI01A0` and
+`OVTI01AS`. During initialization, the bridge can now match this HID and
+publish its single link frequency. |
+| 2.3 | Hardware enumeration omission. On a system relying on the
+bridge, skipping the HID leaves the sensor without an endpoint.
+`ov01a10_check_hwcfg()` then returns `-EPROBE_DEFER` before V4L2 sensor
+registration. [Probe check](/home/sasha/linux-
+cve/drivers/media/i2c/ov01a10.c:943) · [Registration](/home/sasha/linux-
+cve/drivers/media/i2c/ov01a10.c:1061) |
+| 2.4 | The ID matches the local driver’s OV01A1B configuration, and 400
+MHz is the sole entry in its frequency menu. The patch uses the existing
+initializer and preserves HID ordering. Regression risk is low and
+concentrated on systems exposing the added ID. [ACPI
+match](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:1105) ·
+[Frequency menu](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:213)
+|
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Origin | `0a5e0416e1915` wired DCN42B into Display Core.
-`c2630fdd65d8` enabled its display-manager IP block. Both first appear
-in the v7.2 release, where the plane helper still used `>> 8`
-unconditionally. The mismatch therefore dates to hardware enablement. |
-| 3.2 `Fixes` target | The commit has no `Fixes` trailer. The origin
-above was established through blame, commit inspection, and release
-ancestry. |
-| 3.3 File history | `829769f1cfe88` introduced 12-bit conversion for IP
-`4.2.0`. `992694ad28584` extended it to `6.0.0`. Both are ancestors of
-local `HEAD`. The later `7744262f5d63f` changed per-pixel format
-detection, a separate part of the helper. |
-| 3.4 Author | Matthew Stewart authored the DCN42B enablement and other
-DCN42B register fixes, including `77c9d06187f18` and `b7d69145907cd`.
-The checkout lists Harry Wentland and Leo Li as AMD Display Core
-maintainers and signatory Alex Deucher as an AMDGPU maintainer. |
-| 3.5 Prerequisites | The hardware support, IP lookup, 12-bit
-conversion, and register writer are all present in v7.3.6. The change
-stands alone. |
+| 3.1 | Blame attributes the adjacent bridge rows to `6fca71fac4c8` and
+`440de616e76e`. The omission became consequential when `36eab90d3f4f`
+added the `OVTI01AB` driver match. Ancestry and tagged source establish
+that the mismatch was present by **v7.0-rc1**, first released in
+**v7.0**. |
+| 3.2 | There is no `Fixes:` trailer. I followed the body reference
+instead. `36eab90d3f4f` added the ACPI match and
+`MEDIA_BUS_FMT_Y10_1X10` configuration. It is an ancestor of local
+`HEAD`. |
+| 3.3 | Local bridge history includes other sensor entries, such as
+OV5675 in `d6576b85d3fe`, and separate IVSC lookup and error-path fixes.
+The candidate is a standalone table change. |
+| 3.4 | Path-limited author history found this submission in Steve
+Kaznak’s upstream media history and no earlier media commit by him in
+local `HEAD`. Hans de Goede authored the prerequisite. Sakari Ailus is
+listed as a maintainer of both the sensor driver and IPU6. [Sensor
+maintainers](/home/sasha/linux-cve/MAINTAINERS:20136) · [IPU6
+maintainer](/home/sasha/linux-cve/MAINTAINERS:13238) |
+| 3.5 | The required sensor support, bridge macro, and graph-building
+code are present. Upstream changes to other sensors’ clock handling are
+unnecessary for this entry. The unchanged patch passed both an
+applicability check and object compilation. |
 
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` returned server errors,
-including on retry. The archived September 16, 2026 submission contains
-the same one-line change. The thread shows zero direct replies to patch
-42. I found no patch-specific objection, change request, or later
-revision. Complete revision history remains unverified. [Original
-patch](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151529.html) · [Archived
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) |
-| 4.2 Review and testing | George Zhang sent the patch to `amd-gfx`,
-copying both Display Core maintainers, reviewer Gabe Teeger, and tester
-Dan Wheeler. Wheeler reported testing the series on two APU and two
-discrete-GPU systems. His report does not identify a DCN42B-specific
-alpha test. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Wheeler’s
-test report](https://mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151754.html) |
-| 4.3 Bug report | There is no `Reported-by` or `Link` trailer. I found
-no separate user report or affected-user count. |
-| 4.4 Series | This was patch 42 of 64 in an AMD display batch. Patch 12
-reorganized blending tests. Patch 42 uses only implementation already in
-the checkout and applies independently. [Series cover
-letter](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151503.html) |
-| 4.5 Stable discussion | The accessible archives and indexed searches
-yielded no stable-specific nomination or objection. Direct stable-list
-search was unavailable, so its full history is unverified. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function |
-`amdgpu_dm_plane_fill_blending_from_plane_state()` translates DRM
-blending state into AMD display-plane settings. |
-| 5.2 Callers | `fill_dc_plane_info_and_addr()` is the sole direct
-production caller. It runs during plane-state construction and from
-`amdgpu_dm_commit_planes()` on plane flips. Five direct KUnit call sites
-also exercise the helper. [Production call](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:3053) |
-| 5.3 Callees and consumers | The helper obtains the AMD device with
-`drm_to_adev()` and reads its display IP with `amdgpu_ip_version()`.
-DCN42B uses `dcn42_update_mpcc()`, which passes the value into the blend
-configuration. `mpc42_update_blending()` writes it to `MPCC_CONTROL2`.
-[Blend configuration](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:323) ·
-[Register write](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/mpc/dcn42/dcn42_mpc.c:55) |
-| 5.4 Userspace reachability | AMDGPU exposes the global `alpha`
-property on eligible overlay planes. A KMS client can set it through
-`DRM_IOCTL_MODE_ATOMIC`. DRM copies it to `state->alpha`, and the AMD
-atomic check or commit path reaches the helper. The ioctl requires DRM
-modesetting authority. [Overlay property](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:2217) ·
-[Property setter](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_atomic_uapi.c:588) |
-| 5.5 Similar cases | IP `4.2.0` and `6.0.0` already use `>> 4` in the
-same helper. The local DCN4.2 KUnit case expects `0x800` for `0x8000` on
-`4.2.0`. It does not exercise `4.2.1`. [Existing
-test](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/
-amdgpu_dm_plane_test.c:1158) |
+| 4.1 | `b4 dig` matched the committed diff to v2 by exact patch ID. It
+found v1 on August 5 and v2 on August 15, 2026. Mehdi requested HID sort
+order in v1. Steve corrected it in v2, and Hans reviewed v2. Neither
+retrieved thread contained a NAK or a stable nomination. [v1
+discussion](https://lore.kernel.org/linux-
+media/20260805021154.51404-1-skaznak@protonmail.com/) · [v2
+review](https://lore.kernel.org/linux-media/6d0b08b4-c786-46be-
+bf03-ed957d52bc72@oss.qualcomm.com/) |
+| 4.2 | `b4 dig -w` confirmed the recipients included Sakari Ailus, Hans
+de Goede, Mehdi Djait, Mauro Carvalho Chehab, Hans Verkuil, `linux-
+media`, and `linux-kernel`. Mehdi and Hans supplied the recorded
+reviews. |
+| 4.3 | An independent XPS 9320 report records `i2c-OVTI01AB:00` pending
+deferred probe while waiting for the graph endpoint. It also describes a
+separate camera-ownership timeout. The deferred-probe observation
+corroborates this fix. The author’s successful stream and this second
+user’s observation provide two firsthand accounts. [Independent hardware
+report](https://lore.kernel.org/all/bf3226bd-
+cf95-40c1-8440-47c8d622df16@gmail.com/) |
+| 4.4 | Both revisions were single-patch submissions. The archive search
+by author and bridge returned those two revisions. |
+| 4.5 | The stable-list archive returned “No results found” for `OV01A1B
+OR OVTI01AB`. That establishes the result of this search only. |
 
-### Phase 6 — Local applicability
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The checkout maps display IP `4.2.1` to
-`DMUB_ASIC_DCN42B`, defines its 12-bit field, and still selects the
-eight-bit fallback. [IP mapping](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c:563) |
-| 6.2 Application | `git apply --check --verbose` succeeded at line 127
-with a −20-line offset. The earlier per-pixel format change accounts for
-nearby source differences. No backport edit is needed. |
-| 6.3 Equivalent fix | The path-limited history search found the DCN4.2
-global-alpha fix and the per-pixel format fix. Direct inspection and
-execution of the local helper confirm the DCN42B error persists. |
+| 5.1 | The only changed symbol is the static data table
+`ipu_supported_sensors[]`. |
+| 5.2 | Its two direct readers are `ipu_bridge_ivsc_is_ready()` and
+`ipu_bridge_connect_sensors()`, both called by `ipu_bridge_init()`. The
+affected platform reaches initialization from IPU6 PCI probe through
+`ipu6_isys_init()`, and the IVSC `mei_csi_probe()` also calls it.
+[Bridge initialization](/home/sasha/linux-
+cve/drivers/media/pci/intel/ipu-bridge.c:947) · [IPU6
+caller](/home/sasha/linux-cve/drivers/media/pci/intel/ipu6/ipu6.c:378) ·
+[IVSC caller](/home/sasha/linux-
+cve/drivers/media/pci/intel/ivsc/mei_csi.c:657) |
+| 5.3 | `ipu_bridge_connect_sensor()` matches enabled ACPI devices by
+HID, creates the firmware-node properties and connection nodes,
+registers the node group, and attaches the secondary firmware node. The
+table supplies the values for the endpoint’s `link-frequencies`
+property. [Connection path](/home/sasha/linux-
+cve/drivers/media/pci/intel/ipu-bridge.c:813) · [Property
+construction](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
+bridge.c:543) |
+| 5.4 | On the sensor side, `ov01a10_probe()` calls
+`ov01a10_check_hwcfg()` and propagates its error. A missing endpoint
+therefore stops probe before registration. This happens during device
+enumeration without a userspace capture request. [Probe error
+propagation](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:1019) |
+| 5.5 | The two neighboring bridge entries use precisely the same one-
+frequency initializer. The OV5675 addition is another instance of
+supplying a missing bridge configuration for an existing sensor driver.
+|
 
-### Phase 7 — Subsystem context
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** This is the AMD display driver’s
-hardware-composition path. The affected operation is specific to DCN42B
-overlays. |
-| 7.2 Activity | The latest 20 local commits under AMD display include
-fixes to bandwidth programming, writeback, display clocks, and connector
-detection. The subsystem is actively maintained. |
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
+The bridge table skips `OVTI01AB`, while the local sensor driver
+explicitly matches it. |
+| 6.2 | `git apply --check --index --verbose` accepted the upstream hunk
+at line 75 with a 13-line offset. No edits were required. An isolated
+build of the patched `ipu-bridge.o` succeeded against the checkout’s
+generated 7.3.6 headers. |
+| 6.3 | Searching local driver, architecture, and include sources found
+`OVTI01AB` only in the sensor driver. Path-limited history and the
+current bridge table showed no equivalent bridge fix. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL.** This is Intel camera bridge code with a
+hardware-specific impact. |
+| 7.2 | The recent Intel media and bridge histories show active
+maintenance, including sensor additions, IVSC corrections, and IPU6
+fixes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Users of DCN42B with AMD Display Core and DCN
-support enabled, using hardware overlays with plane-wide opacity. DCN42B
-advertises the required universal-plane and alpha capabilities. [Plane
-capabilities](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resou
-rce/dcn42b/dcn42b_resource.c:767) |
-| 8.2 Trigger | An authorized KMS client sets a non-opaque overlay alpha
-for which the two conversions differ. The result is deterministic. A
-render-only client cannot issue this modesetting ioctl. Frequency in
-deployed systems is unknown. |
-| 8.3 Severity | **MEDIUM**, visible display correctness. With global
-alpha alone, half opacity yields 128 out of 4,095 before the fix and
-2,048 out of 4,095 afterward. |
-| 8.4 Trade-off | **High benefit for affected users, very low regression
-risk.** In an isolated test of the actual helper, the patch corrected
-65,519 input values on `4.2.1`. All 65,536 outputs were identical before
-and after on each of the three comparison IPs tested. |
+| 8.1 | The affected population is systems with an enabled `OVTI01AB`
+sensor that rely on the IPU bridge to construct the graph. The verified
+example is the Dell XPS 13 Plus 9320. Relevant configuration includes
+`CONFIG_IPU_BRIDGE` and `CONFIG_VIDEO_OV01A10`. [Bridge
+configuration](/home/sasha/linux-cve/drivers/media/pci/intel/Kconfig:7)
+· [Sensor configuration](/home/sasha/linux-
+cve/drivers/media/i2c/Kconfig:409) |
+| 8.2 | The trigger is ordinary device probe on that configuration. The
+missing table entry is deterministic and requires neither special timing
+nor an unprivileged user action. |
+| 8.3 | **MEDIUM system severity, complete loss of the affected
+camera.** The sensor cannot finish probing, so users cannot capture IR
+frames from it. The observed failure is sufficient to justify a
+hardware-specific stable fix. |
+| 8.4 | **High benefit on affected hardware, low regression risk.** The
+author demonstrated working capture. The only executable effect of the
+diff comes from the added HID being considered by the existing bridge
+logic. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence balance | **For** — supported hardware, reachable user-
-visible error, matching register definition, independent review, series
-testing, exhaustive conversion check, and clean application. **Against
-or unresolved** — the affected population is hardware-specific, field
-incidence is unknown, and DCN42B-specific physical display testing is
-unverified. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** The register
-mask, helper test, and series test report support the change. **2. Real
-user-facing bug — PASS.** The driver programs the wrong overlay opacity.
-**3. Important issue — PASS.** The magnitude of the visible blending
-error qualifies under the local rules for hardware correctness fixes.
-**4. Small and contained — PASS.** One line, one function, one file.
-**5. No feature or API addition — PASS.** It corrects an existing
-property. **6. Applies locally — PASS.** The upstream diff passed the
-dry run. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exception category | Hardware-specific programming correction for
-an already-supported display engine. It also qualifies under the
-ordinary real-bug criterion. |
-| 9.4 Decision | Backport the upstream one-line change to this checkout.
-|
+| 9.1 | **For:** confirmed local omission, prerequisite present,
+independently observed probe failure, successful hardware test, two
+reviews, clean application, and successful object compilation.
+**Limits:** the benefit is hardware-specific. I did not independently
+boot the patched checkout on an XPS 9320. |
+| 9.2 | **1. PASS** — ID and frequency verified, hardware test reported.
+**2. PASS** — independent deferred-probe report and matching local code.
+**3. PASS** — the omission disables the IR camera. **4. PASS** — one
+file, +2/−1. **5. PASS** — existing driver and API. **6. PASS** — exact
+upstream patch applies and compiles. |
+| 9.3 | **Device-ID exception.** The local stable rules explicitly admit
+a device-ID addition. The accompanying frequency is required by this
+bridge table’s format and matches the existing driver. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) · [Initializer](/home/sasha/linux-cve/include/media/ipu-
+bridge.h:20) |
+| 9.4 | Backport the upstream commit unchanged to this checkout. |
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
-  and project-memory location. The matching project directory had no
-  memory index. The path-limited subject search found the candidate on
-  `origin/master`; `git show` confirmed the subject, body, author, and
-  trailers.
-- **Phase 2.** Inspected the complete commit inventory, unified diff,
-  and local function. Confirmed `+1/−0`, the `alpha < 0xffff` guard, and
-  both shifts.
-- **Phase 3.** Used line-limited blame on the conversion and hardware
-  dispatch, path-limited file and author histories, `git show`, and
-  release ancestry checks. Confirmed DCN42B enablement and the original
-  eight-bit conversion in v7.2. The historical DMUB mapping was in
-  `amdgpu_dm.c` before extraction to its current filename.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. All returned archive
-  errors. Direct lore queries also failed. Checked the matching patch,
-  recipients, reply count, cover letter, and tester’s reply through
-  archive mirrors, then searched for later revisions and stable
-  discussion. [Patch thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Test
-  report](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151754.html)
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to trace the overlay property, atomic ioctl
-  permission check, production and test callers, IP lookup, DCN42B
-  hardware-sequencer inheritance, MPC construction, register write, and
-  all four MPCC alpha masks.
-- **Phase 6.** Checked the target file against `HEAD`, inspected related
-  alpha commits, and ran `git apply --check --verbose`. Confirmed the
-  working file matched `HEAD` and the candidate applied cleanly.
-- **Phase 7.** Read the AMD Display Core and AMDGPU `MAINTAINERS`
-  entries, the display Kconfig and resource Makefile, and the latest 20
-  path-limited subsystem commits.
-- **Phase 8.** Applied the patch to a temporary copy and compiled the
-  original and patched local helpers with stub device objects. Tested
-  every 16-bit input on IPs `4.2.1`, `4.2.0`, `6.0.0`, and `3.1.4`. All
-  comparisons passed. This was a helper-level test. I did not run a
-  kernel build, KUnit suite, or physical display test.
-- **Phase 9.** Checked the local stable rules and mainline ancestry. A
-  final batch of read-only checks initially hit a sandbox temporary-
-  space error and completed on retry. The verdict relies on the local
-  code, register semantics, and verified clean application.
+- **Phase 1.** Matched the supplied subject and body to
+  `df36316fdd9753799304395b69fc70ddbb45e1a9` by path-limited history and
+  inspected its author, committer, message, and trailers with `git
+  show`.
+- **Phase 2.** Inspected the complete patch and `--numstat`. Compared
+  the initializer with the local ACPI ID, Y10 configuration, and
+  frequency menu.
+- **Phase 3.** Blamed the bridge rows and sensor match, inspected
+  `36eab90d3f4f`, and checked ancestry against `HEAD` and release tags.
+  Reviewed path-limited file, author, and prerequisite histories plus
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`; read both revision
+  threads and the independent hardware report. Direct web access to lore
+  failed, but `b4` and public-inbox mailbox queries supplied the
+  messages. A separate September report was available only through a
+  maintainer reply; its parent returned HTTP 404 and was excluded from
+  the firsthand evidence.
+- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
+  identified both table readers, bridge callers, graph construction,
+  frequency propagation, and the sensor’s early probe return.
+- **Phase 6.** Checked the tag, Makefile version, target-file status,
+  local HID occurrences, related history, and indexed patch
+  applicability. Applied the patch to a temporary copy and compiled
+  `ipu-bridge.o` with bridge support enabled for that object. The
+  resulting ELF object contains `OVTI01AB`. This was an object build;
+  the streaming result is the author’s hardware test.
+- **Phase 7.** Reviewed the latest 20 path-limited commits in the Intel
+  media directory and the bridge file.
+- **Phase 8.** Checked Kconfig, the enabled-ACPI-device filter, probe
+  error propagation, and both firsthand hardware accounts. Deployment-
+  wide prevalence remains unverified.
+- **Phase 9.** Compared the diff, hardware evidence, and local
+  applicability results with this checkout’s
+  `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/media/pci/intel/ipu-bridge.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-index a2b8f70336160..1d80b3a78690f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-@@ -127,6 +127,7 @@ void amdgpu_dm_plane_fill_blending_from_plane_state(const struct drm_plane_state
- 		 * 16-bit, so scale it down to the width the hardware expects.
- 		 */
- 		if (amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 0)
-+		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 1)
- 		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(6, 0, 0))
- 			*global_alpha_value = plane_state->alpha >> 4;
- 		else
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index a88c05edbddcd..90aa67c5b9ab0 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -75,8 +75,9 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
+ 	IPU_SENSOR_CONFIG("INT3537", 1, 437000000),
+ 	/* Lontium lt6911uxe */
+ 	IPU_SENSOR_CONFIG("INTC10C5", 0),
+-	/* Omnivision OV01A10 / OV01A1S */
++	/* Omnivision OV01A10 / OV01A1B / OV01A1S */
+ 	IPU_SENSOR_CONFIG("OVTI01A0", 1, 400000000),
++	IPU_SENSOR_CONFIG("OVTI01AB", 1, 400000000),
+ 	IPU_SENSOR_CONFIG("OVTI01AS", 1, 400000000),
+ 	/* Omnivision OV02C10 */
+ 	IPU_SENSOR_CONFIG("OVTI02C1", 1, 400000000),
 -- 
 2.53.0
 
