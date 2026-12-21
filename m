@@ -1,79 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839412;
-	b=XfqPYJOLkin5PocEnPgDKiPbzdtxUF42CLWxGhJ7QKOPqZU9ujMPuTa/xnkdN2xio/IS
-	 Tnv80t+Iu3peRo8fF0spTjzW2o6F9xx1Z9HjxqHxYpGTrkdpZntSol4I75a1mj5JUct21
-	 oM1K07DyMP6w5o6AE9iSMPa0PPB0wbeNNL3EjbjC/sNFsaRPFt7UTaDZg9VIOThXfxDiG
-	 VH1qWssHEHHnhHBR/i2H+gG2F7nejTx6Myb8JATjIJAhsh+NHbGfgOWNMs3xnaDaL8aSO
-	 gkk74QJmtfUjBPMNmPMe2ui+by6wYksL8Gas9hHGsebcMsrhETx2AMGyJmul6bWKv0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839412;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0PomlYCYSIsbY8FjkH8gzaOAu1v8Jo3gxzMDG8YKJt0=;
-	b=3DTsn7IdlGuzytwufMXHvyeH1QdNJ5yeOsR4vA2WbPfDz+IAGYIshe5UCeEDbAbix8F9
-	 YYnrmn0YG6rIeaxIqP9tsAO8NgXi2LNai4RbMtT3eosJUcCbNqnhuabKxFMXsQm1+v88h
-	 BULrA/AUUtR1LPpIlmGF7YEU+LveHTmOpsEak+9jSp9wY8rcEQPUTRrrXFFiPw6MMU4p+
-	 huucjog0419dHGWJ+fUHDILbF6HW8ryVtZ7KXvXf/4vQBYms4KFn1Huxm0gjZNu36EoM6
-	 4VjQJAVnesFE1htn8gKp10F97rEBiGF+RbY4drj0G+PjAo5s7jGb4A/7eXyBHMdueiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVP2PklW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CF5606A336;
-	Mon, 21 Dec 2026 07:50:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVP2PklW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839411;
-	b=vOWn8x8lYM5V46HWzZbI9/yaRrfa9elzDfxJ/M+iQC8r+9g8SIWV3ceNbBgWctDRur4d
-	 Uh5ryG7G9UYpmXVYGj/Pav4ngd5jsaUvTCctIY3MFl2Ago7y3MqjbQ7Y4LWdbS68sEcHH
-	 r20oyXY22M4p8o45Y0FqwirDueo15JFm20NZlbMP993cpBHcq4K/6u8EZDDinPlaIk5q4
-	 Yk2q9cjD4J8De8NE3Y7q2lOZfGhg6O2ra5HFBgMaNXTYx3LqZ4+qJEwzx5GAHCBG85nel
-	 6kQ0lkLO4ukEOXOcYbbK2dan72k478loI2jiPEhigFfu1qEFJ+tlKRMiylQOn4S+64Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839411;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0PomlYCYSIsbY8FjkH8gzaOAu1v8Jo3gxzMDG8YKJt0=;
-	b=iFZt7BdeEBeOvIAKJKvrtE7ZHZpWm3fcuLC6Q8n96wN7uYotbEfh/+HIc5FFZv0ff9PY
-	 bmu8f4ASb5vWS2hCZU3teDVQ5ls70VZii6AajHNcXoJDQn+3NNg0NerzleiqEz/oDEHjX
-	 NiRq7inbCz/kaXkFWBsWAw18ID/uBWn96Bb8AJKfr/I6zpQU1WSIW2dn4nYOSfvSORYx1
-	 lIssoD+WZH6wVgiFE7ywzsdZHWOweIgJYdzYFtydJZrcOynFNPVc5IGxRtOivDZ3PLTbF
-	 pmGbNauUSPMM7b3jqa6lgxJPACFtMoIFubjb3pKVQxo0mL4dHGW0q0jPnNeMjl+pptA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797839414;
+	b=u/nQx9nF+4IjA1VR9XxEoIyY1QovfCx7SE5JkNeMgHglh3S5jGqlH9Um9T+XBv/aBKsy
+	 pVo94Q1FalJaxmv2IWACJPHAe0St5X2s9LZUe3tck1Z2wKUYueelV34XE4bV9hjKjLDfp
+	 DR/YOOlKLVSHBj8h03/Xbo8KmPs6JAqenegNkZ6UTmYhtIzU0W1rBJc/jjqr9Ylb5l7lj
+	 M2YiYF0ZLrrf07CJaZwNA1/yzL8UDIcONKQ8z4lnm9pQ/zxfF30V7v0iL0auHXPdBgzb7
+	 4j8UlsNWBEwrKyB2a+/2Hfi5nKweYtVerKq912+vuPYX+VqaAJqVTr3dIU+jpt6Hr6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=9zokuMWq+vIpbQQcv3ezXRxE0VL0vZJbdShQ7vmsL3g=;
+	b=D2ilPMDCgBD9qdU5OYcAJS2uVDVdb2v+WaCIwTejF7rEPk6MBGlMo7PM0ipl3YB0mfmB
+	 su3XYsLFrBARHg2fe9WWGKFET8Sl9BkuRkhNIbqtJAYA7EWSEdEAcqLb5Qd9/sKrF7sLR
+	 OhkjBMP/JjSr9ity1EOZV4UYJlkOxYcx3MjvXJ0lCEs74w5lRUusdEyJCmbOBoIQL2jj9
+	 v+io9AKGhNy2JrCUFi2u534hjhF9sT9Lgrm5s3hpFuZtUvZDHJebjgD8wHJX56I7LkW2c
+	 jSZuB2C8vGW3bGaAlj9hMPNnpa4CQJsUddeAMFdo3QsDacza7b+44woJB5ChAvgJh6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcaLTJ+3;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FEEF1F000D9;
-	Mon, 21 Dec 2026 07:50:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839411;
-	bh=0PomlYCYSIsbY8FjkH8gzaOAu1v8Jo3gxzMDG8YKJt0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oVP2PklWoQEtjIabt+/RwiwDySc7P+WisAEAr8R1LvB9Z0hdl56HnXD0JthrRxfe6
-	 yT13vYGZ6HabawbQc1uvha2WvaEhpNjpG2SsFPYr3dTMVu+9HkGsLN0CfAtklgc9GV
-	 xnVrkHatst7lYSzg97hSPynwX0FkdV6vGYQRsw0/edOp5IF4NHDwO79Lshbglu6u68
-	 Py9FjQ+OUMnK4/j7RSZlF/dOwyNzKkjhduCfZl2wOBkDCA9c2LSFK9+QdyXECLQF2j
-	 5DaVS43CUHUmoCuXzz0U1qGmNetcjuyF5DWJgZKPktBOum+z5SFZILU0rdBkU6OwUt
-	 Cc5Q5NnJHERnA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D96825602C;
-	Mon, 21 Dec 2026 07:50:10 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:50:04 +0000
-Subject: [PATCH v2] nfc: nxp-nci: i2c: Don't treat an interrupt in cold
- mode as a fault
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE334606A681
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:50:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE334606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcaLTJ+3
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f242854902so1471018b3a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:50:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797839413; x=1798444213; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9zokuMWq+vIpbQQcv3ezXRxE0VL0vZJbdShQ7vmsL3g=;
+        b=UcaLTJ+3gUpdtpxiF7yy5XqHmlA4YBV0ZGN3oqx5WDHbxWYUC0jDcuRR9JBFy2fiW5
+         rJgzlnz2F0XzVL5Rqq7Qs58sfDRoovu9keOA641sO3gsPjNTWR9C1gWfBAhbBaBElcCV
+         PTikbm8MWdO/mG+zicdForcBE/DpeelYDT2BWen9CydQw4CNqDc6RxYFdxOSxMEp0+Hf
+         JSiiRCZspn8Kmom/Z9Pnbzal9O7L6RWJU72T9hE+L7o9sLbwa0TZHuFpoPhRstTIende
+         Ayi0r0ICzIrBn24O72mxWgMvpYTPUJBURdScu+EHDLOgSl4IdT0++vB2o2XGAAkbJKve
+         pvFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797839413; x=1798444213;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9zokuMWq+vIpbQQcv3ezXRxE0VL0vZJbdShQ7vmsL3g=;
+        b=WqRevdufp1ClrGRUPm5PLRcf/dRAQqszHu+8ObFwpSA669NzBy0lNryzg/CJlt2WRS
+         x8nV8bk84Wnk1wOXXgHDaIPS1kaA6vK2KGV2W+vcCfNzBLGsxtmT85sb0tcMbWqfTkQt
+         c2wtyTTrdHKg/cEQIs3vQmyQyfkb5xGLwCfxNlGUwZkWBf3i18rMKjy/hvBz8dA4x9N9
+         tDNoksA2B1D335zxiWmOER2QBA6kKMzmpP7URSqxl86WY1CwS9xcXj1De3UgLJOYvAE8
+         1NXKlcRIQRVqP/8But59VfxEYTLnL8iruwE970T8xojqX5c2bsM/LfONqgNgzPdeB5kV
+         LGaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmaJdeqX+hJgcT1Xc33Bsnm+7rI58rto9YliheL+xAsUViIxy2cYOmYHIOEy52zYn9qIeoQpOVICuHLS8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF97WT1Y5+dflPSqqWlCE0tgR/oMXgGOQkXZZ/HLsjXN0NZx4dQ
+	/JtV0BcPkSrZLTZAxdBRp71rTjamdojpaVMXgh/kqBOBPW007dQWx2AN
+X-Gm-Gg: AZFdTZdNKPYrvDXOpgTGau+pAl0n+AnFfY+C4M0vwczTCkIgLfLLslY/Z3B8ZMLf6M5
+	6/HlnISpzIecNrqMvLuq46muRNycQRlnn+gsqT7QWFEgQjPVew8El3Se7hXXVgdBb9q2Kqt7gJB
+	pXDepbgOsLIBiQvjOdaca3vgysGyU8/K9NnU08d+po8hJevZNsSUULP/NNh75zChEE43Zkwdt23
+	joFlCdEizyN7h3AwFqvUEfagiTLkr1gySVnUjNGiuYGdFVrIsGLybcl9p0g49gnq/Z6k/iGIHvv
+	w5QiG1oUke2ppGh/ZyaeNtHpr2OFQc+OVQFWJG/7shRQv9WKrfUdMaE7TgWgd5hVCwrPDDMpL3L
+	6ZshJBtTaj5dxKiR2+w9NMMl4pW1O+dzpXXSwvGkP6+8ebbvdGIqwuaQ0/QNlfySUO39oaRrX5U
+	CqI4exMIFxLQLwP2UZj8csJEM1qs3n3XVmJowoH9n2FrRGOhHvF7R/5m+6K1kPJ3+AQs1jpUQ8S
+	A+fb4dIP7uw6xUZif4fnTGWZ6hM6jWxWLzTGNmsRZdHMgc8XXjWrACn9BGo0wOlTnVeLtdgO1/x
+	welwXjHg/YvMLJutc/9hsRDiuehN/LYHn9rNjFCBscTHGWheAktvOwdEl9z6JjGXHzpRbC++tmd
+	BMZ2jmryH5ceIZ8NLpBoWcTj0WlieCkcsMKS2ylFOW7Uc1ws=
+X-Received: by 2002:a05:6a00:2e09:b0:8f2:448e:22d5 with SMTP id d2e1a72fcca58-8f2468b2e60mr4327209b3a.0.1797839413156;
+        Sun, 20 Dec 2026 23:50:13 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm4834615b3a.44.2026.12.20.23.49.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 23:50:12 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Asahi Lina <lina+kernel@asahilina.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Carlos Llamas <cmllamas@google.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 2/2] rnull: reject device size overflow
+Date: Mon, 21 Dec 2026 15:47:57 +0800
+Message-ID: <20261219-rnull-overflow-v4-v4-2-da6a7fdf7897@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
+References: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,102 +122,155 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-nxp-nci-cold-fault-v2-1-017a4c58a2f1@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WPwQ6CMBBEf4X07KqthKIn/8NwaMtW1pCWtEAwh
- H+3Re/e9m1mZ2dWFjEQRnYrVhZwpkjeJRCHgplOuScCtYmZOIuKcyFAl+CWAZwhML5vwaqpH0H
- W1uJVSqlVxdLtENDSsvs+mi/HSb/QjNksK7SKCDooZ7q8ynhyuIzw+3TOoo7i6MN7TzfzbPYvy
- MyBp7GVdWnkxVi8o0sVj+RZs23bBzZzTGrwAAAA
-X-Change-ID: 20261122-b4-nxp-nci-cold-fault-78ffe9777ba6
-To: David Heidelberg <david@ixit.cz>
-Cc: oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Cl=C3=A9ment_Perrochaud?= <clement.perrochaud@nxp.com>, 
- Samuel Ortiz <sameo@linux.intel.com>, Lefteris Iliadis <me@lefteros.com>, 
- Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839410; l=2865;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=9s6eV7K9mUBGYy3P00XyIvZ9ZB1C8ecIVKS/t6TPo3k=;
- b=kGQ1YJjwRAgBqt1zqcz/WqN/a9+OpfUkDsV75bqnLJMeH168bEKssUtcFxvAZw2Nx4LqbiLt+
- 6hAQziQtavQD0Mx23Y1BGbjJhhERGCr3ZWgo6p0rAf+8jn5gPd133mZ
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-From: Erik Peterson <emcp@enser.io>
+The configfs size attribute accepts any u64 value in MiB.
+NullBlkDevice::new() converts it to a count of sectors with
+capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
+silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
+becomes 2048 sectors. Smaller values can also exceed
+BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
 
-On a OnePlus 6T (PN553) the NFC controller powers up once after boot
-and never again. Each power-down logs a read error, and every later
-power-up times out:
+Expose BLK_DEV_MAX_SECTORS as block::DEV_MAX_SECTORS through the Rust
+bindings. Name it after the device-capacity limit to distinguish it from
+per-request queue limits. Also define the sectors-per-MiB conversion in
+the block abstraction.
 
-  nxp-nci_i2c 3-0028: NFC: Read failed with error -121
-  nci: __nci_request: wait_for_completion_interruptible_timeout failed 0
+Reject sizes above DEV_MAX_SECTORS / SECTORS_PER_MIB in the configfs
+store before updating the saved size. Keep a checked conversion and
+capacity check in NullBlkDevice::new() as a defensive boundary for
+future callers that may bypass configfs validation. Validate before
+allocating the tag set or queue data.
 
-nxp_nci_close() holds info_lock while it drops EN and sets the mode to
-COLD, and the IRQ thread takes the same lock, so an interrupt raised as
-the controller goes into reset is handled after close() returns, in
-COLD mode. There the IRQ thread sets r = -EREMOTEIO and records it in
-hard_fault. set_mode() clears hard_fault only on the way into COLD,
-which has already happened, so the next power-up starts with the fault
-set: nxp_nci_i2c_write() returns it for CORE_RESET without touching the
-bus, and the request times out.
+Apply the same overflow and device-capacity bounds proposed for C
+null_blk in the linked patch by Yingjie Wang.
 
-The controller has nothing to send while it is held in reset, so ignore
-an interrupt taken in COLD mode instead of recording a fault.
-
-Tested on the OnePlus 6T on v7.4-rc3: five NFC_CMD_DEV_UP and
-DEV_DOWN cycles over netlink all succeed, with no read errors. Without
-the patch, every power-up after the first times out.
-
-The code and this changelog were prepared with the help of an AI coding
-assistant. The submitter has reviewed both and takes responsibility for
-them.
-
-Fixes: 6be88670fc59 ("NFC: nxp-nci_i2c: Add I2C support to NXP NCI driver")
-Signed-off-by: Erik Peterson <emcp@enser.io>
+Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
+Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@outlook.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Changes in v2:
-- Drop the set_mode() hunk: entering COLD already clears hard_fault and every path into
-  NCI or FW mode starts from COLD, so it changed nothing
-- New subject
-- Sent under my real name; v1 went out as EMCP333 (David)
-- Link to v1: https://lore.kernel.org/r/20261122-b4-nxp-nci-cold-fault-v1-1-fad784c73cfe@enser.io
+Backporting requires patch 1 to expose BLK_DEV_MAX_SECTORS to the Rust
+bindings.
 
-Lefteris Iliadis posted the same change on 2026-12-13, after v1 of this
-patch: https://lore.kernel.org/r/20261213071714.2125638-1-me@lefteros.com
-Either version fixes the latched fault; I am happy with whichever the
-maintainers prefer.
----
- drivers/nfc/nxp-nci/i2c.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/block/rnull/configfs.rs | 21 ++++++++++++++++++---
+ drivers/block/rnull/rnull.rs    | 10 +++++++++-
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/block.rs            |  8 ++++++++
+ 4 files changed, 36 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nfc/nxp-nci/i2c.c b/drivers/nfc/nxp-nci/i2c.c
-index 9eec67c10934..2e6516004501 100644
---- a/drivers/nfc/nxp-nci/i2c.c
-+++ b/drivers/nfc/nxp-nci/i2c.c
-@@ -222,8 +222,11 @@ static irqreturn_t nxp_nci_i2c_irq_thread_fn(int irq, void *phy_id)
- 		r = nxp_nci_i2c_fw_read(phy, &skb);
- 		break;
- 	case NXP_NCI_MODE_COLD:
--		r = -EREMOTEIO;
--		break;
-+		/*
-+		 * The controller is held in reset and has nothing to send.
-+		 * Do not record the interrupt seen as EN drops as a fault.
-+		 */
-+		goto exit_irq_handled;
- 	}
+diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs.rs
+index 34ef96fa125f..e8ae16085333 100644
+--- a/drivers/block/rnull/configfs.rs
++++ b/drivers/block/rnull/configfs.rs
+@@ -2,9 +2,12 @@
  
- 	if (r == -EREMOTEIO) {
+ use super::NullBlkDevice;
+ use kernel::{
+-    block::mq::gen_disk::{
+-        GenDisk,
+-        GenDiskBuilder, //
++    block::{
++        self,
++        mq::gen_disk::{
++            GenDisk,
++            GenDiskBuilder, //
++        }, //
+     },
+     configfs::{
+         self,
+@@ -25,6 +28,9 @@
+     sync::Mutex, //
+ };
+ 
++/// Maximum capacity in MiB that does not exceed [`block::DEV_MAX_SECTORS`].
++const MAX_CAPACITY_MIB: u64 = block::DEV_MAX_SECTORS / block::SECTORS_PER_MIB;
++
+ pub(crate) fn subsystem() -> impl PinInit<kernel::configfs::Subsystem<Config>, Error> {
+     let item_type = configfs_attrs! {
+         container: configfs::Subsystem<Config>,
+@@ -247,6 +253,15 @@ fn store(this: &DeviceConfig, page: &[u8]) -> Result {
+         let text = core::str::from_utf8(page)?.trim();
+         let value = text.parse::<u64>().map_err(|_| EINVAL)?;
+ 
++        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
++        // multiplying by `SECTORS_PER_MIB`. Reject values that would overflow
++        // that conversion, or that exceed the maximum block device capacity,
++        // instead of letting the device be created with a silently truncated
++        // or clamped capacity.
++        if value > MAX_CAPACITY_MIB {
++            return Err(EINVAL);
++        }
++
+         guard.capacity_mib = value;
+         Ok(())
+     }
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 13048cea8bb0..b4d2265402b3 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -59,12 +59,20 @@ fn new(
+         capacity_mib: u64,
+         irq_mode: IRQMode,
+     ) -> Result<GenDisk<Self>> {
++        // The configfs store already enforces the device-capacity limit.
++        // Keep this checked conversion for future callers that bypass the store,
++        // before allocating resources for the device.
++        let capacity_sectors = capacity_mib
++            .checked_mul(block::SECTORS_PER_MIB)
++            .filter(|sectors| *sectors <= block::DEV_MAX_SECTORS)
++            .ok_or(EINVAL)?;
++
+         let tagset = Arc::pin_init(TagSet::new(1, 256, 1), GFP_KERNEL)?;
+ 
+         let queue_data = Box::new(QueueData { irq_mode }, GFP_KERNEL)?;
+ 
+         gen_disk::GenDiskBuilder::new()
+-            .capacity_sectors(capacity_mib << (20 - block::SECTOR_SHIFT))
++            .capacity_sectors(capacity_sectors)
+             .logical_block_size(block_size)?
+             .physical_block_size(block_size)?
+             .rotational(rotational)
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..d9ff2be53e17 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -123,6 +123,7 @@ const gfp_t RUST_CONST_HELPER_GFP_NOWAIT = GFP_NOWAIT;
+ const gfp_t RUST_CONST_HELPER___GFP_ZERO = __GFP_ZERO;
+ const gfp_t RUST_CONST_HELPER___GFP_HIGHMEM = ___GFP_HIGHMEM;
+ const gfp_t RUST_CONST_HELPER___GFP_NOWARN = ___GFP_NOWARN;
++const u64 RUST_CONST_HELPER_BLK_DEV_MAX_SECTORS = BLK_DEV_MAX_SECTORS;
+ const blk_features_t RUST_CONST_HELPER_BLK_FEAT_ROTATIONAL = BLK_FEAT_ROTATIONAL;
+ const fop_flags_t RUST_CONST_HELPER_FOP_UNSIGNED_OFFSET = FOP_UNSIGNED_OFFSET;
+ 
+diff --git a/rust/kernel/block.rs b/rust/kernel/block.rs
+index 32c8d865afb6..c7519b81efa9 100644
+--- a/rust/kernel/block.rs
++++ b/rust/kernel/block.rs
+@@ -4,6 +4,11 @@
+ 
+ pub mod mq;
+ 
++/// Maximum capacity of a block device, in sectors.
++///
++/// `set_capacity()` clamps larger values to this limit.
++pub const DEV_MAX_SECTORS: u64 = bindings::BLK_DEV_MAX_SECTORS;
++
+ /// Bit mask for masking out [`SECTOR_SIZE`].
+ pub const SECTOR_MASK: u32 = bindings::SECTOR_MASK;
+ 
+@@ -13,6 +18,9 @@
+ /// Size of a sector.
+ pub const SECTOR_SIZE: u32 = bindings::SECTOR_SIZE;
+ 
++/// Number of sectors of size [`SECTOR_SIZE`] in one MiB.
++pub const SECTORS_PER_MIB: u64 = 1 << (20 - SECTOR_SHIFT);
++
+ /// The difference between the size of a page and the size of a sector,
+ /// expressed as a power of two.
+ pub const PAGE_SECTORS_SHIFT: u32 = bindings::PAGE_SECTORS_SHIFT;
 
----
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-change-id: 20261122-b4-nxp-nci-cold-fault-78ffe9777ba6
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
-
+-- 
+2.43.0
 
