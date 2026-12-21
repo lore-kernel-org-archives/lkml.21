@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874109;
-	b=R2xHeWcEEGE0UiupvGQpPSKLzn6IVjIV+VV+y8opXH/MjzRc3dy3ltCAR6FvMI5/0TgJ
-	 DGxktlBmMy5kB4Uatj4RTRsLURggxySv/+T25IEeZ43OEYSkQNO7LjIMSqzouGF89aXxS
-	 hQO/Piy8WtUi3XJNXui8VWgLkGXLtsjjWgcArydqSlciiVVT4Mkw9J+v1lVQj8RAKzbL5
-	 3zzGo/Xrxn4I6W91s2VfJYxAqN5Az2uEN5gClxcEerbWXHJNtNBBRAba4ZvSxqpeoc/2W
-	 KqjGYagHRrEzsZlUb5VgSX9EwFeRhR9FPjBJ6v1x6WLogzjngSUeZIRxbrY0Qo11Ldg==
+	t=1797874095;
+	b=PH+RJb62BXptOAFNMEuSQE15FOy3728YiNu08hjGyzwci05pl9x/riG3Y8HdsTD4LBu1
+	 4znzYACU4wXwqfj6AFjFcrsNrwIgz2mEhIDcG0x/N3N9LCU34o0BkGKEBbREJeqWcHcqy
+	 suo9xxillyBKNh5CXZMdvHR9n2/xN58lf3k8sLZgjGbz8urlU/T3E6ZbOT8dZfFzGu+Dh
+	 +smpgHwhfnJInNBbaRt2OKJAx7fg4uWjn9F5tzNoXWnud2Lo89A09+LhI+154CAhJ2fyO
+	 B0iVVMWCmjqWOCE4zVC1ObcGwCngoKeQTMsdC0qIG2C8FOq7xtaFoGwv4jofhDC7mzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874095;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GYVO4o3WrxZSsdV0xvse2KwpuYyNNCSPBXquTR9ETSA=;
-	b=ClPbWgLIvn2NtzBl860YNfjoJSPFCXQMuXYCrc1B9YzV9ExUtD5oGbHTfgzqeM7T1IfD
-	 VQe/t7uVxfHSOE/KJmjPy/vcK/yiLEXgwsWFROLQ3MAHSNSnfibkmjNm06USsOmBSKGzL
-	 qlFFcE0YzQeNo4oTJWU6Hm0G2YQSTNnMJ5MZn1jQLbSgUj/CgSvLVj1dkUrZg46iL9upx
-	 RizELR29jLQn4a4Lt30N1LZdUAfdSuBsftfjZW7hQTs2dLpvEcFhFR2XDt7nXerZgQ729
-	 6GshJ45AZ2CAQ6p0wg9ycvYzA+w2vUOzYeGubISxIzAxOZsVKrfon4ZHA0e++AkT5Jw==
+	bh=t0DCChrCMEXfAQDeYS3+2MP9P/vkp2RQGKUkm1MEPp0=;
+	b=BepiOWrhB3MKzg6hLlk7lIL326vY30o50qzb82ecAU0nNQcSAo+Y1vMr0sLaDBs4m7Dm
+	 ThpPGyqNX59xu/LaKC8W4RMvL6s5RPBULUkroU2CQmGhdIdbzU9CRB77Xk4hWdRRzW61g
+	 aemv9QjQSK8J9nanjXSpBvRPixi7/lMXqT18huOVG3rZ0wVGlzxmJa4zUuCMZeVedFpB7
+	 IghwwUFTGS/wt2CMQDdg/lqsUWbw19dWZPk0mlig7rzFUBu+2RuolazVOVKuNecK/umVk
+	 ApcV3O3K3FEOiQg48siDg2uV5aOpR5hiR2dnivgZ71ZqT4Yceb/1aNU2Njr+figy8Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjAdnMrU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbhI2lAb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BB8606A691;
-	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C5160A2614;
+	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjAdnMrU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147B81F000DB;
-	Mon, 21 Dec 2026 17:28:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbhI2lAb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB78C1F000DB;
+	Mon, 21 Dec 2026 17:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874109;
-	bh=GYVO4o3WrxZSsdV0xvse2KwpuYyNNCSPBXquTR9ETSA=;
+	s=k20260515; t=1797874095;
+	bh=t0DCChrCMEXfAQDeYS3+2MP9P/vkp2RQGKUkm1MEPp0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FjAdnMrUz0Ifq0rGyjEBoDJd1q53ce6ddHS8wihEiiGwiE9Z9frftEAX68mj0Szpp
-	 iPh62Q99z+68Pc6hKFbSMvciAHUFAvMF56Jmpl1fTRgu7Wnpx+QljonfAZ3KojLgCJ
-	 GK1J6otb0iv8zeNHbgoCLAVowYvTMOPhm6NikXZu+aTioTNzqCcVBs292/+bIN7/yp
-	 LqYGNMgvjFszGXBpepag47MI3RV/4WfL9IS/H0XuWQGf49kic6/RkuQ7L/8idIeOvX
-	 zo2voQ1CQ7NLj1oqi83Ezd6omXPwP6854T2Cq80yf8SNi13QwKSAo6pJ4eCdddMdb+
-	 g8EiLcbxkz3IQ==
+	b=XbhI2lAbM9uVvxbQGHDdrHQj6HrSXHe7NuYv+9T6ft8QSpEJi4FQ4WZYgsL4nx0ib
+	 KWONBAMxWkLnHR1A2Cu+/00D2wyA8Cx17MN2H5GUIhlJBAFyD5IEle0f6auVjLhLFI
+	 EmwL27BJKQmlvnEpkEYrwfO3+1wgNymrxK46uCfb6IcVT6iXqT+ZksSdpInrJJXlUj
+	 VCr49v9IePW+59Xw5gme9h8I0qU7Ug1OP001UKeBywcjM61izDxOjKTGVLSaKf5y9F
+	 XL1aAy2PbIQONt5no2rxegHAlwgUVa0sMZSrjpe4PntlC4xs659frJbZzCqoEOo+PO
+	 OpCgjs76Oc7tQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ankit Thakur <codeankit.thakur@gmail.com>,
-	Dominique Martinet <asmadeus@codewreck.org>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ericvh@gmail.com,
-	lucho@ionkov.net,
-	v9fs-developer@lists.sourceforge.net,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] 9p: fix typos and wrong parameter docs in vfs_inode.c
-Date: Mon, 21 Dec 2026 11:56:40 -0500
-Message-ID: <20261221171316.1184659-485-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: ps: send H2C command related to MLO info when FWIPS
+Date: Mon, 21 Dec 2026 11:56:32 -0500
+Message-ID: <20261221171316.1184659-477-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,303 +75,375 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ankit Thakur <codeankit.thakur@gmail.com>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit 6b18056882abf93ae3a78f67901695998efd8cee ]
+[ Upstream commit 64331a0ce58e3e4c9e604fe11c890275f6c3424a ]
 
-Fix spelling mistakes in comments (functon -> function, Hadlink ->
-Hardlink).
+When entering FWIPS, also send the H2C command related to MLO info, the
+same as in LPS. Otherwise, the firmware cannot get enough information.
 
-Also fix the kernel-doc of v9fs_vfs_mkdir(), which described @dir and
-@dentry as being unlinked instead of being the parent directory and the
-directory being created.
-
-Signed-off-by: Ankit Thakur <codeankit.thakur@gmail.com>
-Message-ID: <20261024092154.1844-2-codeankit.thakur@gmail.com>
-Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `6b18056882ab` to the checked-out **Linux v7.3.6** tree under
-the documentation exception in your criteria. Its `v9fs_vfs_mkdir()`
-kernel-doc tells readers that both arguments are being unlinked. The
-local VFS passes the parent directory inode and the dentry of the
-directory being created. I applied the patch to a temporary copy of the
-local file, verified the corrected kernel-doc output, and confirmed that
-the comment-stripped C was identical.
+I recommend backporting `64331a0ce58e` to the checked-out **v7.3.6**
+tree. Its disconnected Wake-on-WLAN path enables firmware idle power
+save (FWIPS) but omits the channel or multi-link information that
+Realtek says the firmware needs to configure the hardware. The patch
+supplies that information using the command format this tree already
+selects for leisure power save (LPS). It applies cleanly, the relevant
+objects compile, and all 12 host-side routing checks passed. A missed
+wakeup or other end-to-end failure was not verified on hardware. [Local
+FWIPS path](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/wow.c:753) · [Patch
+discussion](https://lore-kernel.gnuweeb.org/linux-
+wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `9p`, action `fix`. The stated intent is to
-correct two misspellings and two parameter descriptions in
-`fs/9p/vfs_inode.c`. |
-| 1.2 Tags | `Signed-off-by: Ankit Thakur <codeankit.thakur@gmail.com>`
-· `Message-ID: <20261024092154.1844-2-codeankit.thakur@gmail.com>` ·
-`Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>`. These are
-the complete trailers. |
-| 1.3 Body | The author identifies the error precisely. The `mkdir`
-documentation describes an unlink operation. The other corrections are
-`functon` → `function` and `Hadlink` → `Hardlink`. The message reports
-no runtime symptom, reproducer, or affected version. |
-| 1.4 Hidden fix | Inspection of all three hunks found only comment
-edits. The incorrect description of the operation is the substantive
-defect. |
+- **1.1 Record:** Subsystem `wifi: rtw89: ps`. Action verb `send`. The
+  stated intent is to provide firmware with multi-link operation (MLO)
+  information on entry to FWIPS.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chih-Kang
+  Chang <gary.chang@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and `Link:
+  https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com`.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  30064524.39403-2-pkshih@realtek.com)
+- **1.3 Record:** The author identifies a missing firmware input. The
+  cover letter explains that firmware uses it to configure the hardware
+  during WoWLAN entry. Neither gives an affected firmware version,
+  observed wake failure, crash trace, or reproducer. [Cover letter and
+  patch](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
+- **1.4 Record:** This is a correctness fix despite the neutral subject.
+  Moving the LPS selector into a helper preserves its existing behavior.
+  Calling that helper on FWIPS entry corrects the omission.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `fs/9p/vfs_inode.c`, with four lines added
-and four removed across three hunks. All four replacements are inside
-comments. |
-| 2.2 Before and after | `v9fs_dec_count()` corrects the spelling of
-“function.” `v9fs_vfs_mkdir()` identifies `dir` as the parent inode and
-`dentry` as the directory being created. `v9fs_stat2inode()` corrects
-the spelling of “Hardlink” above the existing `HARDLINKCOUNT` parser. |
-| 2.3 Mechanism | The defect affects source and generated documentation.
-Running kernel-doc on v7.3.6 reproduced both incorrect parameter
-descriptions. |
-| 2.4 Quality | The new descriptions agree with the caller and
-implementation. Kernel-doc emitted the corrected text after application,
-and GCC produced byte-identical comment-stripped output for the file.
-Runtime regression risk is negligible. |
+- **2.1 Record:** `fw.h` adds 11 lines, `ps.c` adds 1 and removes 6, and
+  `wow.c` adds 4 and removes 2. Total **16 additions and 8 deletions**,
+  confined to one driver. The patch adds
+  `rtw89_fw_h2c_lps_ch_ml_info_routing()` and changes
+  `rtw89_enter_lps()` and `rtw89_wow_enter_ps()`.
+- **2.2 Record:** The `fw.h` hunk moves the existing selection order
+  into the helper. `LPS_CH_INFO` takes precedence, followed by
+  `LPS_ML_INFO_V1`, then the original multi-link common-info format. The
+  `ps.c` hunk calls the helper at the same point as before. The `wow.c`
+  hunk adds one operation on the normal no-link suspend path,
+  immediately after `rtw89_fw_h2c_fwips(..., true)`. [Three-hunk
+  diff](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
+- **2.3 Record:** The bug is incomplete firmware configuration. The
+  FWIPS command encodes the MAC ID and enable bit. The separate commands
+  carry channel, bandwidth, and MLO mode information, with additional
+  fields depending on format. Sending FWIPS alone does not transmit that
+  payload. [FWIPS encoder](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:11206) · [Channel and
+  multi-link encoders](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:3244)
+- **2.4 Record:** The change is surgical and reuses the existing chip
+  guards and encoders. Its concrete regression exposure is one extra
+  allocation, firmware transaction, and completion poll on affected
+  chips during suspend. The poll has a nominal 5 ms timeout. The helper
+  does not propagate send errors to the suspend caller, consistent with
+  the existing LPS path. [Firmware transaction and
+  poll](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:3295)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Both misleading descriptions date to
-`2bad8471511c` (v2.6.14). Blame attributes the present `@dir` line to
-`ee443996a35c` (v2.6.26), which renamed the documented parameter and
-retained the wording. `5717144a01d7` introduced `Hadlink` in v2.6.34,
-and `9652c73246b9` retained it when reflowing the comment in v5.12.
-`ac89b2ef9b55` introduced `functon` in v4.17. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. Inspection of the
-original diffs and release-tag ancestry established the origins above. |
-| 3.3 File history | Recent local changes include `314b58c01a90` for
-`mkdir` error handling and `8d247ae04b11` for zero link counts. Both
-address executable code. Neither corrects these descriptions. |
-| 3.4 Author | Ankit Thakur submitted four related 9p cleanup patches.
-The local `MAINTAINERS` entry lists Dominique Martinet, who signed this
-commit, as a 9p maintainer. |
-| 3.5 Prerequisites | The candidate is patch 2 of 4. Its three hunks
-apply independently to v7.3.6. None requires a sibling patch or a new
-interface. |
+- **3.1 Record:** `0f683c2cf673` introduced the no-link FWIPS branch
+  with only the enable command. `1de40069417e` enabled net-detect on
+  RTL8922AE. Both first reached the v6.12 release cycle. LPS already had
+  a channel-info command from `e58e3117019c`. Later, `5b4ca804792a`
+  added format selection and `20380a039ddd` added the v1 choice. The
+  precise firmware revision that first needed the missing FWIPS
+  information is unverified.
+- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
+  the introducing diff confirms that the omission existed in the
+  original FWIPS branch. The subsequent `2f7dae17c48c` changed the
+  interface argument during an MLO rename.
+- **3.3 Record:** Relevant local history includes `f6409a8a0aab`, which
+  added the wait for FWIPS acknowledgment, and `c1eabaaa088d`, which
+  corrected the link ID in the LPS payload. Neither sends that payload
+  on FWIPS entry. The candidate is patch 1 of 6 and stands alone.
+- **3.4 Record:** Chih-Kang Chang is a recurring `rtw89` contributor.
+  Related work includes `dbff9040587e`, a WoWLAN RF initialization fix.
+  Ping-Ke Shih, the second signatory and submitter, is the listed
+  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044)
+- **3.5 Record:** All three encoders and both feature checks exist
+  locally. A nearby upstream change, `95f4fee98572a`, extends the v1
+  payload for newer firmware behind a separate feature bit. The
+  candidate uses none of its added interfaces and builds against the
+  local encoders without it.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` recovered the October 24 v1
-submission by patch ID. Sashiko reported no issues with patch 2.
-Martinet confirmed taking all four patches. The recovered thread
-contains no objection, requested revision, or stable nomination. `b4`
-identified v1 only. [Original submission](https://patch.msgid.link/20261
-024092154.1844-2-codeankit.thakur@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/r/auLiN_HvzFiEOUDh@codewreck.org) |
-| 4.2 Recipients | `b4 dig -w` identified Eric Van Hensbergen, Latchesar
-Ionkov, Dominique Martinet, Christian Schoenebeck,
-`v9fs@lists.linux.dev`, and `linux-kernel@vger.kernel.org`, along with
-the author. The first three are listed maintainers and Schoenebeck is
-the listed reviewer. The commit carries no individual `Reviewed-by:` or
-`Tested-by:` trailer. |
-| 4.3 Bug report | There is no `Reported-by:` or bug-report `Link:`. The
-submission documents the wording error directly. The number of affected
-readers is unknown. |
-| 4.4 Series | Patch 1 corrects an include-guard comment, patch 3
-removes a duplicated assignment in `v9fs_fill_super()`, and patch 4
-corrects file-header spelling. The maintainer’s pull request also lists
-all four separately. [Maintainer pull
-request](https://lists.openwall.net/linux-kernel/2026/11/03/2184) |
-| 4.5 Stable discussion | Stable-archive mailbox searches found no match
-for the exact subject or for the function combined with the erroneous
-wording. A control query for the local release returned messages.
-Discussion under unrelated wording remains unverified. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found v1 only. The sole reply to patch 1 was Ping-Ke Shih’s
+  upstream application notice. The thread contains no objections,
+  requested changes, test results, or stable nomination. [Full
+  thread](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
+- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
+  wireless@vger.kernel.org`, and the Realtek addresses for `gary.chang`,
+  `echuang`, `wenjie.tsai`, and `kevin_yang`. Maintainer participation
+  is verified. Independent review is undocumented. [Submission headers](
+  https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com)
+- **4.3 Record:** The commit link leads to the patch posting. The thread
+  and targeted wireless-list search yielded no separate incident report,
+  affected-user count, or measured impact.
+- **4.4 Record:** The five siblings concern a PCI typo, RX naming, 6 GHz
+  probe cancellation, gain-table metadata, and RF initialization I/O.
+  None supplies a prerequisite for patch 1. [Series cover
+  letter](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
+- **4.5 Record:** Targeted stable-list searches for the subject and
+  `rtw89` with `FWIPS` returned no matches. I found no stable-specific
+  rationale in either direction.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The comments concern `v9fs_dec_count()`,
-`v9fs_vfs_mkdir()`, and `v9fs_stat2inode()`. No declaration or
-executable statement changes. |
-| 5.2 Callers | `v9fs_remove()` and `v9fs_vfs_rename()` call
-`v9fs_dec_count()`. The base 9p and 9P2000.u directory operation tables
-register `v9fs_vfs_mkdir()`. `v9fs_qid_iget()`, `v9fs_vfs_getattr()`,
-and `v9fs_refresh_inode()` call `v9fs_stat2inode()`. |
-| 5.3 Callees | `v9fs_dec_count()` conditionally calls `drop_nlink()`.
-`v9fs_vfs_mkdir()` passes `dir` and `dentry` to `v9fs_create()`, which
-obtains the parent fid and uses the child dentry’s name for
-`p9_client_fcreate()`. `v9fs_stat2inode()` parses `HARDLINKCOUNT` and
-calls `set_nlink()` on a successful match. |
-| 5.4 Reachability | `mkdir()` and `mkdirat()` reach
-`filename_mkdirat()`, which passes `path.dentry->d_inode` and the new
-dentry to `vfs_mkdir()`. The VFS forwards them to `dir->i_op->mkdir()`.
-This directly verifies the corrected parameter roles. [VFS call
-site](/home/sasha/linux-cve/fs/namei.c:5448) · [9p mkdir
-implementation](/home/sasha/linux-cve/fs/9p/vfs_inode.c:690) |
-| 5.5 Similar pattern | The separate `v9fs_vfs_mkdir_dotl()` comment
-also describes both arguments as being unlinked. The candidate fixes the
-base and `.u` handler only. The `.L` documentation error remains in this
-tree. [Sibling handler](/home/sasha/linux-
-cve/fs/9p/vfs_inode_dotl.c:339) |
+- **5.1 Record:** The two affected entry points are `rtw89_enter_lps()`
+  and `rtw89_wow_enter_ps()`. Both call the new routing helper in the
+  patched source.
+- **5.2 Record:** `rtw89_enter_lps()` has two driver callers, periodic
+  power-save tracking and the linked WoWLAN branch.
+  `rtw89_wow_enter_ps()` has one caller, `rtw89_wow_enable()`, during
+  suspend after WoW firmware startup. [Tracking
+  caller](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:5310) · [Suspend
+  caller](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/wow.c:1736)
+- **5.3 Record:** The helper selects `rtw89_fw_h2c_lps_ch_info()`,
+  `rtw89_fw_h2c_lps_ml_cmn_info_v1()`, or
+  `rtw89_fw_h2c_lps_ml_cmn_info()`. Each returns immediately for chips
+  outside `RTW89_CHIP_BE`. On BE hardware, the selected function builds
+  and transmits the corresponding command. [Channel
+  format](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:3244) · [Common
+  format](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:3314) · [Common v1
+  format](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:3486)
+- **5.4 Record:** The reachable path is configured WoWLAN → system
+  suspend → mac80211 `drv_suspend()` → `rtw89_ops_suspend()` →
+  `rtw89_wow_suspend()` → `rtw89_wow_enable()` → `rtw89_wow_enter_ps()`.
+  The driver selects a disconnected station only when preferred-network
+  offload is initialized with match sets and channels. [mac80211
+  dispatch](/home/sasha/linux-cve/net/mac80211/pm.c:117) · [Station
+  selection](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/wow.c:857) · [Net-detect
+  initialization](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/wow.c:1115)
+- **5.5 Record:** A driver-wide call-site search found one FWIPS enable
+  site and the corresponding disable site. Ordinary LPS provides the
+  existing example of the required sequence. I found no second FWIPS
+  entry site needing the same change.
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. All four original lines are present in the checked-out
-file at lines 484, 684–685, and 1141. |
-| 6.2 Application | `git apply --check --verbose` succeeded. Hunks 2 and
-3 applied with eight-line offsets. Applying the unmodified patch to a
-temporary copy of the `HEAD` file also succeeded. |
-| 6.3 Equivalent fix | The current source and its generated kernel-doc
-still contain the errors. A path-limited local history search found no
-equivalent correction. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and `make -s
+  kernelversion` returned `7.3.6`. At `HEAD` (`1a0388846138`), the no-
+  link branch ends immediately after the FWIPS enable call. [Local
+  branch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/wow.c:759)
+- **6.2 Record:** `git apply --check --verbose` succeeded on all three
+  files with only line offsets. In a temporary copy of the driver from
+  `HEAD`, the patched `ps.o`, `wow.o`, and `fw.o` compiled against this
+  checkout. No backport edits were needed.
+- **6.3 Record:** Inspection of the current callers and file history
+  found no equivalent fix. The local link-ID correction changes what an
+  encoder writes when called. The FWIPS branch still omits the call.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. `CONFIG_9P_FS`
-builds the affected inode implementation. The documentation is relevant
-to readers of the 9p filesystem code. |
-| 7.2 Activity | The latest 20 local `fs/9p` history entries include
-changes to link counts, caching, inode size, and mount options. The
-subsystem is maintained, and blame independently establishes the age of
-these particular comments. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  affected code is Realtek `rtw89` wireless power management. RTL8922A
+  and RTL8922D both advertise WoWLAN net-detect in this tree. [RTL8922A
+  capabilities](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:3118) · [RTL8922D
+  capabilities](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3599)
+- **7.2 Record:** The driver is actively maintained. The last 20 local
+  subsystem changes include WoWLAN, scan offload, firmware parsing,
+  coexistence, and USB fixes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers of the 9p source or extracted kernel-doc
-encounter the incorrect description. |
-| 8.2 Trigger | Reading or extracting the documentation exposes the
-error deterministically. Ordinary users can reach the documented handler
-through directory creation where permissions allow. There is no runtime
-failure to trigger. |
-| 8.3 Severity | **LOW**. The documentation reverses the meaning of an
-operation. The local before-and-after test found identical parser
-diagnostics and identical comment-stripped C. |
-| 8.4 Trade-off | The benefit is modest and concrete. A stable-tree
-reader gets accurate descriptions of both arguments. The patch applies
-cleanly, adds no dependency, and carries negligible regression risk. |
+- **8.1 Record:** Exposure is hardware- and configuration-specific. It
+  requires the `rtw89` driver, power-management support, a BE chip using
+  WoWLAN net-detect, and a selected no-link station. An active multi-
+  link association is not required. [WoWLAN
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:7551) · [No-link
+  predicate](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/wow.h:105)
+- **8.2 Record:** The omission occurs on every successful entry into
+  this branch. It is independent of timing. Configuring the WoWLAN
+  trigger through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in
+  the applicable namespace. How frequently users suspend with net-detect
+  enabled is unknown. [nl80211 permission](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20284) · [Capability
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
+- **8.3 Record:** **MEDIUM** for the verified failure mode. Firmware
+  enters this power-save path without driver-supplied hardware
+  configuration data that the vendor identifies as needed. The evidence
+  does not establish a missed network, failed resume, crash, or security
+  impact.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  corrects a repeatable omission in an advertised suspend feature using
+  the driver’s existing firmware-version selection. The extra
+  transaction and bounded poll are the material costs. The residual
+  uncertainty is firmware behavior on physical devices.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the demonstrably
-incorrect `mkdir` documentation, the accurate replacement, and the
-successful local application and rendering tests. The evidence against
-is the low severity and absence of operational impact. The local rules
-exclude spelling cleanups without user benefit. The reason to take this
-patch under your documentation exception is the correction to the
-meaning of both arguments. The sibling `.L` comment limits coverage.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:15)
+- **9.1 Record:** Evidence for inclusion is the confirmed omission, the
+  vendor’s explanation of the data’s purpose, a reachable path on
+  supported hardware, and a clean, build-tested backport. Evidence
+  limiting the benefit is the narrow trigger and lack of a documented
+  end-user symptom. On-device behavior, failure frequency, and exact
+  affected firmware revisions remain unverified.
+- **9.2 Record:**
 
-**9.2 Record:**
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing selection order
+  preserved, three objects compiled, and 12 host-side cases passed.
+  Testing covered routing and call order only. |
+  | Fixes a real bug affecting users | PASS | The advertised net-detect
+  path omits firmware configuration identified as necessary by the
+  driver vendor. |
+  | Important issue | PASS | Functional correctness of an existing
+  hardware suspend feature, assessed as medium severity. |
+  | Small and contained | PASS | 16 additions and 8 deletions within
+  `rtw89`. |
+  | No new feature or public API | PASS | Reuses existing firmware
+  commands, feature checks, and WoWLAN support. |
+  | Applies to this tree | PASS | Clean application and successful
+  object builds on v7.3.6. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Traced both arguments through
-VFS and 9p, then tested the rendered descriptions. |
-| Fixes a real bug affecting users | PASS | Readers of the extracted
-kernel-doc receive incorrect descriptions for both arguments. |
-| Fixes an important operational issue | FAIL | Severity is low. The
-patch corrects documentation and has no demonstrated runtime impact. |
-| Small and contained | PASS | Four comment lines replaced in one file.
-|
-| No new features or APIs | PASS | Comment-stripped C is identical. |
-| Applies to the local tree | PASS | Dry-run and actual application to a
-temporary v7.3.6 source copy both succeeded. |
-
-**9.3 Record:** The documentation and comment-fix exception applies. The
-local rendering test distinguishes an actual documentation correction
-from the two incidental spelling edits.
-
-**9.4 Record:** The candidate meets that exception on v7.3.6 and can be
-taken as written.
+- **9.3 Record:** No special exception is needed. This is a
+  driver–firmware protocol correction for an existing feature.
+- **9.4 Record:** The verified defect is sufficient for inclusion. The
+  decision does not depend on inferring a crash or a missed wakeup.
 
 ### Verification
 
-- **Phase 1.** Identified the local tree with `git describe HEAD`, `git
-  rev-parse`, and the Makefile. Located the candidate by a path-limited
-  upstream subject search and read its full message and trailers. The
-  project-specific memory directory had no `memory/` index.
-- **Phase 2.** Inspected `git show --numstat -p` and `git show --check`.
-  Confirmed three comment-only hunks, four replacements, and no
-  whitespace errors.
-- **Phase 3.** Used line-limited blame, a file-limited `-S` search,
-  original commit diffs, and `git merge-base --is-ancestor` against
-  adjacent release tags and `HEAD`. Checked file, function, and author
-  histories and the sibling commit messages.
-- **Phase 4.** Initial `b4 dig` requests and a retry returned HTTP 503.
-  Subsequent `-a`, `-w`, and `-m` lookups recovered the revision,
-  recipients, and nine-message series thread. Read the saved messages
-  and cross-checked the series against the maintainer pull request.
-  Direct archive-page fetches failed. Stable mailbox queries returned no
-  match, and the control query succeeded. Archive-wide absence of
-  discussion or later revisions is unverified.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source inspection to check callers, callees, operation tables,
-  syscall dispatch, and the sibling `.L` comment.
-- **Phase 6.** Checked the four original lines against `HEAD`, searched
-  local file history for an equivalent correction, ran `git apply
-  --check`, and applied the patch to an isolated copy. The working file
-  had no diff.
-- **Phase 7.** Read the local `MAINTAINERS`, 9p Kconfig and Makefile,
-  and the latest 20 `fs/9p` history entries.
-- **Phase 8.** Ran the checkout’s `scripts/kernel-doc` before and after
-  application. Both runs emitted no diagnostics. Checked the corrected
-  output and compared GCC’s comment-stripped output byte for byte. No
-  kernel build or runtime test was performed.
-- **Phase 9.** Compared the verified effect with the checked-out stable
-  rules and the documentation exception specified for this review.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact commit with a subject- and path-limited Git
+search. Read its full message and trailers. Checked the project-memory
+location. This checkout has no matching `memory/` directory. |
+| 2 | Read `git show --numstat --patch` and all three hunks. Compared
+the selector order and inspected the local FWIPS and LPS payloads, chip
+guards, error handling, and polling. |
+| 3 | Ran line-limited blame on `wow.c`, `ps.c`, and the `fw.h`
+insertion context. Read the introducing and related commits, checked
+release ancestry, and searched path-limited file, function, and author
+history. Verified the maintainer in `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+the eight-message thread and checked its archive mirror. Direct web and
+Atom fetches failed, and initial archive-library calls needed
+configuration initialization. The working list-qualified searches
+returned the wireless series and pull requests, and no stable match. A
+control query for a known `rtw89` stable subject succeeded. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source reads
+to trace callers, suspend dispatch, station selection, feature routing,
+firmware encoders, and FWIPS enable/disable sites. |
+| 6 | Verified the tag, Makefile version, ancestry, and local driver
+contents. Dry-applied the exact diff, then applied it to a temporary
+copy. Built the three relevant objects with power management enabled and
+`CONFIG_RTW89_CORE=m` for the external build. Confirmed the expected H2C
+symbol references in `wow.o`. The checkout’s driver files remained
+clean. |
+| 7 | Inspected the last 20 local driver commits and both RTL8922 chip
+capability tables. |
+| 8 | Checked nl80211 permissions, net-detect prerequisites, and
+completion timeouts. Exercised the patched routing code with stubbed
+command senders across three link states and four firmware feature-bit
+combinations. All 12 cases passed, including FWIPS-first ordering and
+format precedence. The host’s wireless device uses `mt7925e`, so Realtek
+suspend/wake behavior remains unverified. |
+| 9 | Compared the findings against the checked-out stable rules. The
+recommendation rests on the missing firmware input and verified local
+applicability. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6) |
 
 **YES**
 
- fs/9p/vfs_inode.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtw89/fw.h  | 11 +++++++++++
+ drivers/net/wireless/realtek/rtw89/ps.c  |  7 +------
+ drivers/net/wireless/realtek/rtw89/wow.c |  6 ++++--
+ 3 files changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
-index 347739b81513f..25037cd3b21c0 100644
---- a/fs/9p/vfs_inode.c
-+++ b/fs/9p/vfs_inode.c
-@@ -481,7 +481,7 @@ static int v9fs_at_to_dotl_flags(int flags)
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.h b/drivers/net/wireless/realtek/rtw89/fw.h
+index d99cd5563b6f5..6c65527bb7bd2 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.h
++++ b/drivers/net/wireless/realtek/rtw89/fw.h
+@@ -5824,6 +5824,17 @@ int rtw89_chip_h2c_wow_cam_update(struct rtw89_dev *rtwdev,
+ 	return chip->ops->h2c_wow_cam_update(rtwdev, cam_info);
  }
  
- /**
-- * v9fs_dec_count - helper functon to drop i_nlink.
-+ * v9fs_dec_count - helper function to drop i_nlink.
-  *
-  * If a directory had nlink <= 2 (including . and ..), then we should not drop
-  * the link count, which indicates the underlying exported fs doesn't maintain
-@@ -681,8 +681,8 @@ v9fs_vfs_create(struct mnt_idmap *idmap, struct inode *dir,
- /**
-  * v9fs_vfs_mkdir - VFS mkdir hook to create a directory
-  * @idmap: idmap of the mount
-- * @dir:  inode that is being unlinked
-- * @dentry: dentry that is being unlinked
-+ * @dir: inode of the parent directory
-+ * @dentry: dentry representing the directory being created
-  * @mode: mode for new directory
-  *
++static inline void rtw89_fw_h2c_lps_ch_ml_info_routing(struct rtw89_dev *rtwdev,
++						       struct rtw89_vif *rtwvif)
++{
++	if (RTW89_CHK_FW_FEATURE(LPS_CH_INFO, &rtwdev->fw))
++		rtw89_fw_h2c_lps_ch_info(rtwdev, rtwvif);
++	else if (RTW89_CHK_FW_FEATURE(LPS_ML_INFO_V1, &rtwdev->fw))
++		rtw89_fw_h2c_lps_ml_cmn_info_v1(rtwdev, rtwvif);
++	else
++		rtw89_fw_h2c_lps_ml_cmn_info(rtwdev, rtwvif);
++}
++
+ /* Must consider compatibility; don't insert new in the mid.
+  * Fill each field's default value in rtw89_regd_entcpy().
   */
-@@ -1148,7 +1148,7 @@ v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
- 		if (v9fs_proto_dotu(v9ses)) {
- 			unsigned int i_nlink;
- 			/*
--			 * Hadlink support got added later to the .u extension.
-+			 * Hardlink support got added later to the .u extension.
- 			 * So there can be a server out there that doesn't
- 			 * support this even with .u extension. That would
- 			 * just leave us with stat->extension being an empty
+diff --git a/drivers/net/wireless/realtek/rtw89/ps.c b/drivers/net/wireless/realtek/rtw89/ps.c
+index 31bb5dcd284ae..2a35bf2e54dba 100644
+--- a/drivers/net/wireless/realtek/rtw89/ps.c
++++ b/drivers/net/wireless/realtek/rtw89/ps.c
+@@ -187,12 +187,7 @@ void rtw89_enter_lps(struct rtw89_dev *rtwdev, struct rtw89_vif *rtwvif,
+ 
+ 	rtw89_fw_h2c_rf_ps_info(rtwdev, rtwvif);
+ 
+-	if (RTW89_CHK_FW_FEATURE(LPS_CH_INFO, &rtwdev->fw))
+-		rtw89_fw_h2c_lps_ch_info(rtwdev, rtwvif);
+-	else if (RTW89_CHK_FW_FEATURE(LPS_ML_INFO_V1, &rtwdev->fw))
+-		rtw89_fw_h2c_lps_ml_cmn_info_v1(rtwdev, rtwvif);
+-	else
+-		rtw89_fw_h2c_lps_ml_cmn_info(rtwdev, rtwvif);
++	rtw89_fw_h2c_lps_ch_ml_info_routing(rtwdev, rtwvif);
+ 
+ 	if (ps_mode && can_ps_mode)
+ 		__rtw89_enter_ps_mode(rtwdev);
+diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireless/realtek/rtw89/wow.c
+index c3ac4c313fd05..b74fdbb035771 100644
+--- a/drivers/net/wireless/realtek/rtw89/wow.c
++++ b/drivers/net/wireless/realtek/rtw89/wow.c
+@@ -757,10 +757,12 @@ static void rtw89_wow_enter_ps(struct rtw89_dev *rtwdev)
+ {
+ 	struct rtw89_vif_link *rtwvif_link = rtwdev->wow.rtwvif_link;
+ 
+-	if (rtw89_wow_mgd_linked(rtwdev))
++	if (rtw89_wow_mgd_linked(rtwdev)) {
+ 		rtw89_enter_lps(rtwdev, rtwvif_link->rtwvif, false);
+-	else if (rtw89_wow_no_link(rtwdev))
++	} else if (rtw89_wow_no_link(rtwdev)) {
+ 		rtw89_fw_h2c_fwips(rtwdev, rtwvif_link, true);
++		rtw89_fw_h2c_lps_ch_ml_info_routing(rtwdev, rtwvif_link->rtwvif);
++	}
+ }
+ 
+ static void rtw89_wow_leave_ps(struct rtw89_dev *rtwdev, bool enable_wow)
 -- 
 2.53.0
 
