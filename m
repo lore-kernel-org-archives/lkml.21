@@ -1,54 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863673;
-	b=ICA437qSwwSqmI+PL522HuNllNFrOXgUodBcv9dJssn8NDSQLg9bfUYncQ6vS9aq08MC
-	 4UJB6L49FalMTeuPQYJd1mxRFx9/QJWieWfGZfk7Z33d47OVkfjffOmksIe5jdcJb6D2h
-	 49BEbJvwY9WK29Y9RAbE2gAjvbdkB20PS7D+cTjnRE1HCyr6exkYxzEkUeGdMpqfXwNGe
-	 RuI21qEu85ZGSuD0SY/1NjUnMMKuH8HHkt1Ppl86oVwL6xxVkpbaqfkzWFN1xnyng84Jx
-	 1ngHf8gxSFDsZJUXGCSrn/RZsuW2g68Dnvs3ktMM0oStSoXTDvYHYfiQuAAWSZa9mOQ==
+	t=1797863981;
+	b=x5VbBiP98WB/XdaLhaohO7armrSDmRxYo3NdGsyxstq05R8XPRDrBTrsXbDlAX5axwrI
+	 2XLH23/hM0VHRBS4wRLqPyE9IWfXZbmxzgAak0SQ09SD9HT2Kamd6pkNgWl6r6eQpj7ck
+	 phS7HhWfC2vZNu86fMuN3aw2Cn8biJq607wU6ilfM592pqKpAhNOgZqSvu1ScqhDZZ5rH
+	 AMR1KYQK3Np/eMdpraYEwqPehldNDDwylQxftnxE4bEocHxjWxHOGJMOUqOY4TkUiSy8W
+	 xMC9//0iI1M5IVtEV9H5ZucRDCSxILKjbLnuGlIKu4/WFbpfYr1Yl+fdUhQe6b2wvTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863673;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ngTu3qzaMkfxNktd0lVDGN5NWTlbM7PJDnyaPInN9GU=;
-	b=JkAbmXrE1nog7mumiVT70b4541LUij7J/V7Zr7pWE5Pa+ERDDN40zLBloBNwqkhz1Kif
-	 O1PUnPO8yQDD8Fot9g06C3J64G1oFmmUEdQO7wssMlqYYAS+piIaWCJpGW4Vylapva6Qg
-	 rSaoLrxsEBQ29kTCNaCtb1cUXBj1Ol1j8UbtF5s3HhoeEjq3J7VUV4Va2q8NySopjlUdD
-	 QP83XXaxtjz9ToEy/LAgDWylxVrtZeL3rj13oOQaEFcbWXPxN0Fa7FoNwzosAtlapjr0+
-	 d5IuEfMajRvmijvmnSxmUjsUd0Lpgo9KFE/qIQcXlBvCkwHNrKA+IldLRJGa04QwYdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863981;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=W9Zug0tX+qQi2pIwHwyVvMq3FxVK1NWR85d1KqPTWHk=;
+	b=GGa5rESRCH1PMr6Knq+i/anzVni+bgrozvwJMwa1bFgcFqZ9M3EkX64o9j2hjd851cRx
+	 rokH4i0SP0+76AYX2BnZV5eSDox2WW08geYVrjCsa5IJl21e8Ky0p0L8loSW4jYdPUgYf
+	 ufM2m0XJtoUuEQCo21sMMyKqS/JfrlCpJTF66XYLannjdHLYNSG5L5ep0qfJq2ELDPFxn
+	 1fd8AaWX39t4YLnLZbSuZECLOkoGAnA/ktfADMaUto5gBnTZdb7tb/q1zYLE8BuMu5+SQ
+	 Kl0MnokSQZdRuUe0uiZ9Wkk7XXe/84GHWz5Ro0RasZTY3mc8TcIQsP9DSLlTvoQCQLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz;
-	arc=none smtp.remote-ip=91.218.175.252
-Received: from mta0.migadu.com (out-252.mta0.migadu.com [91.218.175.252])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VrHBOAZI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="AH1kkW/J";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C96606A33D
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C96606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D630C606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D630C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aZjfpx0HYX0Tsy0HOoZ9ZtGeVFxs66BBZ76MvkumiyU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797863670; v=1; x=1798468470;
- b=bMd8FUbzkdjwfyfELXU+ONKl/eaC0tjvxWMJnPkKdLWK71zaa6fp7Yu+jsH0009kJ74m5aAn
- uvc+4iea2nl6BE3OvSpkPPfl9dfYQzSImO4IsCAfn2wLzXbBM9rV0CS2J9EDpw/GVBcJL68Z5+1
- GBvSKbi8TtAMKQCXOn1LJ6DI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b0df192249c8a99a;
-	Mon, 21 Dec 2026 14:34:29 +0000
-X-Mizu-Trace-ID: b0df192249c8a99a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
-Date: Mon, 21 Dec 2026 22:34:18 +0800
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VrHBOAZI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AH1kkW/J
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVDO31036874
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:39:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=W9Zug0tX+qQi2pIwHwyVvMq3
+	FxVK1NWR85d1KqPTWHk=; b=VrHBOAZIOGIxYm36CheAw+IKTAr1SnDKF+2f4+OU
+	7L5fKuaaJjxaiFVSgv7SuA9b+87qk/0ZA7rW9XrY5K0g4NgLe9B8OwD6OhxsYjSh
+	MOTm1pltKIoFys9wFY2Iwj/PYrZ4Wc9hg4Hnt7Qdr7icYxzQB2VdHHOrKRfCsqZJ
+	uBvzF/U6FF3zh3ssq8Rclq36DdzjeEXDD01L4SV3VTUppcqy0KklaK13lVUWpy9A
+	1Ua82PWYS8LzeuH+kU/s+pG5wSHhVaN9IbxkVmv9GzqNyokHCYzwC4EpiZ5KTCAC
+	mjj7XSZ/jFT39LFb2DsqiaG2A4K7ZY0Z4yd7r9ke7ffwbg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rhj05-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:39:39 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95446817e16so191918185a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:39:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797863979; x=1798468779; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W9Zug0tX+qQi2pIwHwyVvMq3FxVK1NWR85d1KqPTWHk=;
+        b=AH1kkW/JzGuLWjSIGX37WeyMzZpzF7K4nKGl+zemH2sUFdxqRZQh5jHq4RsT5Jcze/
+         5WSwTFSjolwyjsvFm0RzrLx7G2iYGTkLK5j9n/HfNo8MqU2AOSYZ/aeUSEYf4NM3+Me2
+         Ml6Vu/43C+0hTC8/p4oHMQctijq98k6RVvPcFXfq8ikrXQ7Botq+60US517EvCHttX/l
+         n+3tieHQykcOjFH49uvgHbVNy6cjp4TeTwFWCL5+1qWt0xisCbHU7rOi9JfoTBlyuhtX
+         YzueQMxsw3gz0Z+SzlxYoLdJQtT6bQ+2ZgFUGJfQ/R72k8Yy8lqO0GAQVDooutVRCLPf
+         MD2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797863979; x=1798468779;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W9Zug0tX+qQi2pIwHwyVvMq3FxVK1NWR85d1KqPTWHk=;
+        b=vZBeVlG9mkE+X/m7v7G+B8uHz4A7mf9GCY5tsIgXRiQBLjZdnJ5XaSYdGOkTxaNzTz
+         2tlyKfSBg08Ebzs5XpwptXPgd4IhxJ849iU8c9Ur/9AJgfNNgNna0AHk/JzvIxBopmyM
+         9RPz8LIUG+NejZiZxs16pV2RvEK6Y6dQNMXyDmD0B5jWcB2L3F0kNhk86cpT8dIDH7cD
+         qsQvMWXNo1o2Y7/EbeMn5eIPpcLPUPG1lTld1zBe1YmiCWFl+rfG8T+UDnU/8iO5ox97
+         u37Eku7tPBKdrc6E3HhvWPEijFkGI9ShHdkuHu7ZPX1gHa8LXRXrf41ZSEclYGqlf6KE
+         QxEg==
+X-Forwarded-Encrypted: i=1; AL+hErEcbvxTy8fH2yw15E8cPzmCJszGZzynraaQTUPtWEcVcz8Di2BmuCESiSDV30av5X5MVZgXesjHIffocJQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6+yYYiY+luxCjX1CAf/imqD85qjHjFq779l+eT2dLLjGL90Hj
+	/ZsulRB480kJw0IrHzOkqAL0iABaVXtjDYlBXaUellbHevsxwtI1Swah4MJfYb8HZeVOpAPXTsl
+	Hu8xhX0tu4GcYrqqFmfQ1YtZPmm9TsLP8bvaGymbQ/vTewMCrtJT6j9IzXn2YBunn9zo=
+X-Gm-Gg: AZFdTZeQMxJVXrm5YjZKqL7kgMRNxBvbvsah7Ipf3DUWvvny/14FjnS7xN/04iJ/JMQ
+	ZNlQLrM43hs4p86yjnH7zucZWE2kXz60n0JUQWYVSPCnulj7P763VCpjGDWvfGBEd2hEgZq1UcL
+	mRGZ/tHH8I3P+Lm0sK6imt6oAds/5aejeL3u1rIlxAcrGENCk7Jmr6dzrWmmiFXv8R2/lI7JsMt
+	CgPyRN/kbxNqv0kAo+2Bo4FLClhNBrnRN/P/y9KDIZCxIvf0/lKv1xOylFAHW/QolmtcnWxTEoJ
+	LfCvBS6KJmeLfpOGMw5YZXUBt5+GqaGyKGHrYX/8a/GckP52HZKnq2Y/yHpsA3t6Ti+788qurAK
+	ynKTO3l9Umvqi40ebwMPSdv2g8bgO2xfISyzR1n3ZTqKc1wqjhycaIJKO8Im0jZVWjHid2BaDKI
+	2SSQFaNmugIeZG+4yVFbVa1nMaiWsf+4/9I7zZa1IwRYZ8gmdVSE2olp6IYOdsWeo96sl1xbTZ
+X-Received: by 2002:a05:620a:3712:b0:94c:8fef:6d5b with SMTP id af79cd13be357-951dde97fb0mr1444825985a.36.1797863978845;
+        Mon, 21 Dec 2026 06:39:38 -0800 (PST)
+X-Received: by 2002:a05:620a:3712:b0:94c:8fef:6d5b with SMTP id af79cd13be357-951dde97fb0mr1444819685a.36.1797863978227;
+        Mon, 21 Dec 2026 06:39:38 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b8b34sm1432664e87.15.2026.12.21.06.39.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:39:36 -0800 (PST)
+Date: Mon, 21 Dec 2026 16:39:34 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Robert Marko <robimarko@gmail.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, robh@kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, andersson@kernel.org,
+        konradybcio@kernel.org, abelvesa@kernel.org, ilia.lin@kernel.org,
+        rafael@kernel.org, viresh.kumar@linaro.org, ulfh@kernel.org,
+        lgirdwood@gmail.com, broonie@kernel.org,
+        angelogioacchino.delregno@somainline.org, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org, Konrad Dybcio <konrad.dybcio@linaro.org>
+Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
+Message-ID: <yq3loa5seu5d7bmuykjhwwbgmm4msqyynz5vhtizeejvuefvsi@wursfkklnmst>
+References: <20261201213534.343361-1-robimarko@gmail.com>
+ <20261201213534.343361-3-robimarko@gmail.com>
+ <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
+ <CAOX2RU7FViZPh-W1-_+jWKCE7x9Xk_6ii9800JSWPSrOseRL0w@mail.gmail.com>
+ <p4jxhr5ezmxi3lqtiof5txfzj2rt7xu5pmqlyeo7gjc5nrdkin@iionzgtkyeq6>
+ <CAOX2RU7aPxV8zPUE3y4AVu6F5Bre0=m+ci=NtwcDbcvZJcY9YA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,180 +130,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
- Erratum E#030003
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
- Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
-Content-Language: en-US
-From: Zenghui Yu <zenghui.yu@linux.dev>
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAOX2RU7aPxV8zPUE3y4AVu6F5Bre0=m+ci=NtwcDbcvZJcY9YA@mail.gmail.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX9UhucJvOLwFY
+ ARXwdJmDLoquK/v0lQC79j6xZmmGRZmv/hJ73BCnJ55hpNYHIfB0iJI156ccXqW67p37Zme4iNR
+ 3huUIrYowRBRRUMbzepPqSeBzGgsbxCwDtx713PrOudYYYApTJ7PimNldwNBLe94/yiXhmn7z8s
+ I3ItE1lWf+BfiYqWesy4WSmwFqUfdqLR2mJ4QfjUBqhpPUMDvkTZr/Z8nA1Zgr0JdF71XeXqCV+
+ SKAlFddLv1aXc6oR94yquHZ66Ix/V9ktpmtyhWuY2c2mJEXQlx772fJk688UlSMvgIYN3Z2NVX6
+ Am59L6TRCssxo6j/mBWYc04FhMMqVUi3yu7mr6BK5ABs+Tr2BV3Z40VKo2aWvlaKvR8AyUbAryh
+ jztBjDotTNBOOGsiaca1lFeF4Nv4vj+ulIJJ8pp0c1/n/9pbjTzRR0RbQgD01g5M/0m43uXk1pw
+ pNN/mhgtXvUeg7BWQkQ==
+X-Proofpoint-GUID: tviwb9xRtW5CkFCvgWcEEx21WpeymW1M
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX+LKwbQyFbOTa
+ IqQ1A38FaW+bJwe3uzhYGzr1F+lOG4XASZ69FMIRp1qQiV8M3PTbva15x+ADvidDQnheOEweHSo
+ +3ZuS9+hCE3rKGQiZN94RI6+psyGa6g=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b293a2c cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=KKAkSRfTAAAA:8 a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=tVI0ZWmoAAAA:8
+ a=pGLkceISAAAA:8 a=jTa8OTvO7E4vf_QxASsA:9 a=CjuIK1q_8ugA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22 a=cvBusfyB2V15izCimMoJ:22 a=-BPWgnxRz2uhmvdm1NTO:22
+X-Proofpoint-ORIG-GUID: tviwb9xRtW5CkFCvgWcEEx21WpeymW1M
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
 
-On 11/27/26 1:36 PM, Tomohiro Misono wrote:
-> From: Kohei Enju <enju.kohei@fujitsu.com>
+On Mon, Dec 21, 2026 at 02:52:16PM +0100, Robert Marko wrote:
+> On Mon, 21 Dec 2026 at 14:47, Dmitry Baryshkov
+> <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> >
+> > On Mon, Dec 21, 2026 at 01:12:10PM +0100, Robert Marko wrote:
+> > > On Mon, 21 Dec 2026 at 13:09, Konrad Dybcio
+> > > <konrad.dybcio@oss.qualcomm.com> wrote:
+> > > >
+> > > > On 12/1/26 10:34 PM, Robert Marko wrote:
+> > > > > From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+> > > > >
+> > > > > Add a power domain driver for Qualcomm CPRv4 controllers. Read
+> > > > > calibration fuses, map OPPs to voltage corners, and handle CPR
+> > > > > interrupts to adjust the supply voltage. Expose the corners as power
+> > > > > domain performance states for CPU frequency scaling.
+> > > > >
+> > > > > Keep controller and SoC parameters in descriptors, including callbacks
+> > > > > for SoC-specific OPP selection and array power mux control.
+> > > > >
+> > > > > Based on the CPR3+ driver by AngeloGioacchino Del Regno and Konrad
+> > > > > Dybcio.
+> > > > >
+> > > > > [Konrad: rebase, a whole lot of cleanup/fixes]
+> > > > > [Robert: retain CPRv4, remove CPRh support, and adapt for IPQ APSS.]
+> > > > >
+> > > > > Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@linaro.org
+> > > > > Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+> > > > > Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+> > > > > Signed-off-by: Robert Marko <robimarko@gmail.com>
+> > > > > ---
+> > > >
+> > > > Dmitry picked this up in parallel - can you rebase IPQ support atop
+> > > > that?
+> > >
+> > > Hi, I saw the series, it should be possible to use that as a base
+> > > instead, but it's going to need to wait until after Christmas.
+> > > I am worried that it's going to stall again as it's quite a huge patch series.
+> >
+> > I need to take a look at your patches too. Maybe it would be easier to
+> > land yours first.
 > 
-> On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
-> generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
-> if the operation races with CPU interface processing triggered by the
-> arrival of a higher-priority interrupt, an update to a pending
-> interrupt, or a transition of the PE to the Sleep state. When the
-> erratum occurs, the SGI is lost and the system register write does not
-> complete, causing the issuing core to hang.
+> Julius found a decent number of missing things that he fixed, I
+> planned to send it as v2, but then your series was sent, so I paused
+> that.
+> The tree that includes these latest patches is here if you are interested:
+> https://github.com/robimarko/linux/tree/qualcommax-next-20261211
 > 
-> Guest accesses to these registers are not affected by this erratum, as
-> they are trapped to EL2 and handled without issuing the affected system
-> register write.
-> 
-> Work around the erratum by writing 1 to the bit corresponding to the
-> target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
-> instead of writing to the affected system registers.
-> 
-> Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
-> have been discovered. Affected platforms conform to SBBR, which requires
-> PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
-> protocol, which sends an IPI before the secondary CPU has initialized
-> its Redistributor. With PSCI, a secondary CPU discovers its
-> Redistributor before becoming an IPI target.
-> 
-> Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
-> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> ---
-> Changes in v4:
-> - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
-> 
-> Changes in v3:
-> - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
-> - Fix build issue when CONFIG_ARM=y.
-> - Add an SoB of Tomohiro.
-> 
-> Changes in v2:
-> - Clarify the erratum description and document that virtual accesses are
->   unaffected.
-> - Remove the gic_send_sgi_via_rdist() helper.
-> - Remove the write-count rationale.
-> - Use the CPU MIDR instead of the SoC ID for filtering.
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  2 ++
->  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
->  2 files changed, 37 insertions(+)
-> 
-> diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-> index 01db1b906ba4..e6bbc54208b1 100644
-> --- a/Documentation/arch/arm64/silicon-errata.rst
-> +++ b/Documentation/arch/arm64/silicon-errata.rst
-> @@ -403,6 +403,8 @@ stable kernels.
->  +----------------+-----------------+-----------------+-----------------------------+
->  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
->  +----------------+-----------------+-----------------+-----------------------------+
-> +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
-> ++----------------+-----------------+-----------------+-----------------------------+
->  +----------------+-----------------+-----------------+-----------------------------+
->  | ASR            | ASR8601         | #8601001        | N/A                         |
->  +----------------+-----------------+-----------------+-----------------------------+
-> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-> index 94873646d46f..c28447966158 100644
-> --- a/drivers/irqchip/irq-gic-v3.c
-> +++ b/drivers/irqchip/irq-gic-v3.c
-> @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
->  
->  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
->  
-> +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
-> +
->  static struct gic_chip_data gic_data __read_mostly;
->  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
->  
-> @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
->  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
->  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
->  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-> +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
-> +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
-> +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
+> It also contains IPQ6018, which was planned to be sent after IPQ8074
+> CPR laid the foundation.
 
-Nitpick: these macros can be better aligned if you write them as:
+I'd say, please at least proceed with v2 (at least). Mention cpr34h in
+the cover letter and let maintainers decide whether they prefer pulling
+a smaller series or a 70-patch beast (making it to work on several
+generations of the hardware and also for both GPU and CPU has its own
+price). I have a few comments regarding your patches (posting after this
+email).
 
-#define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
-#define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
-#define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-
-#define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
-#define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
-#define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
-
->  
->  /* Our default, arbitrary priority value. Linux only uses one anyway. */
->  #define DEFAULT_PMR_VALUE	0xf0
-> @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
->  	 */
->  	dsb(ishst);
->  
-> +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
-> +		for_each_cpu(cpu, mask) {
-> +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
-> +
-> +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
-> +		}
-> +
-> +		return;
-> +	}
-> +
->  	for_each_cpu(cpu, mask) {
->  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
->  		u16 tlist;
-> @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
->  	return false;
->  }
->  
-> +#ifdef CONFIG_ARM64
-> +static bool gic_enable_quirk_fujitsu_030003(void *data)
-> +{
-> +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
-> +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
-> +		return false;
-> +
-> +	static_branch_enable(&gic_fujitsu_030003_erratum);
-> +	return true;
-> +}
-> +#endif
-> +
->  static bool rd_set_non_coherent(void *data)
->  {
->  	struct gic_chip_data *d = data;
-> @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
->  		.mask	= 0xff000fff,
->  		.init	= gic_enable_quirk_rk3399,
->  	},
-> +#ifdef CONFIG_ARM64
-> +	{
-> +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
-> +		.iidr	= 0x0403043b,
-> +		.mask	= 0xffffffff,
-> +		.init	= gic_enable_quirk_fujitsu_030003,
-> +	},
-> +#endif
->  	{
->  	}
->  };
-
-Otherwise this looks good,
-
-Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
-
-Thanks,
-Zenghui
+-- 
+With best wishes
+Dmitry
