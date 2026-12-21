@@ -1,83 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857975;
-	b=Eef4JQsiqd0HE4t77KVhrRr+vv2x96jZ077dzs0DeLnnm1LQW1nhbGE++G7kqdTrWXjJ
-	 melXR2U1CF3gsnP09s3DRFAni+LiZlw3Qt7MbA6Rlh9GuHN7sCKrDTOnRRQC2y7R+ziw6
-	 sXMwl/ClkPzANlxhalJqu/Ir/e9ldTYX3jwApssaLZeNMNWKpEa7aMkgpNJx7EDRWVZcj
-	 YCsGcwrVpOEj13xwhD4wVUFvSftfyzhgrA2TpY8tLSoOynhDZZxVxsDpcc3hUym1Aii4Y
-	 GReTdITMmJG7uNB/BD/Xtqurr3GNDkMvLZx/M1IXsEucUsZD17TNiQfmjoAheBwAmjA==
+	t=1797857983;
+	b=0aCyHGWnhkPWgeF9z6ubkmMbHS15fl9MwbEoVtkkJmWEMp11ZcIz++svb0yHU5GO8Nj9
+	 L1XchkDMYQvPRlaZv1+cj2+kwMBFSuDPuQrTGXKap2Re8O3HvhO1ec+vpMuIxfEA7VXFB
+	 uVOnOmvEYIqvq7oUIFQxYnarxmqS3DLJfuD/3Y90hYK4/kOtJVkmMCUQ36bmNF7jz5GVM
+	 8uX89VUhmIsIdyGcp5fDl9xTiGwfFWzEGGIws5vbO49Pfcoq71nVsfKq4+7ScugMazAgI
+	 50NMXWSHskjCIxmzm7RkI4YQ4/vKbr0NqNKJkeqkwZRpNeqfoWjz3faTNDZsPjbuWaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857975;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=xIXUwiNmBLguTj9RREtJz3Dl2AlORVysRjTuhnXXjQs=;
-	b=WJ0qv+n8D8pjGRAxPYsETan++bQFwV6SFxrlRmiN4qFNEYzm+u2weKpZVYe8SWJNtwig
-	 E9LlGswO8TtRQyg4bB1WH06Gq4dBIVTB9uZKrdF261vDp7CWA5V3358JeX3240mNu4QIX
-	 nFeWFYqYIbmEIdPV9PNZxohSHz9vy8sigMupcEtRlpctFBaSv4a0cEJF9xxgUjxcdX+eI
-	 6RHnFJo9J/L/iJSwJh7D4fmsqf2ui5JfgnXjLqKUqRFbTKCjkOJZtQezQnYozjusNLV9Z
-	 DN7u9yV4SiybHmiQ/FAGPVYKxr2KlyU1xVn6KGpFGxQQ/tCImXw9HnFVIgpRp2h78Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857983;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=GuDMHtfKOwe0Bje2LY6lhTDOiRDbZdOGraN+FYQ1ppE=;
+	b=TffPDPSD07CWMWC4J7/uk3DWzsz9Z53DsbYPH6iBMmNxd5LnuOPRyzggd3TIORFul+70
+	 EYoOQ6LL+T9S1KWD6OIMytD8q6jN9Fa/8vhJOEEQKh+Ry0sZ6K5w+Z199FF8XFBPTd+Tq
+	 Y+3t5u9lkAKNo0K+QMHTBfTRy7SSWxBVIZRgGfbRQ1ihG529ThtGlqWEyUe6qb+do4UF8
+	 mk+P6FS11gKthB4EGrgMuE1grY6ttbgGk7S8GyHKmSVLLJdkoKW56NQ2pcBpIgcxKxHK+
+	 BEMcRb2qYSIH4Ds2S1nGSQFveJxpjQDYKFGiUKD1gGEu37f2J/myK+rIG2iKwGdpuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=sRK6Ifea;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=fnoEH00O;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SvI2BQTv;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFE5606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:59:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFE5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD040606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD040606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=sRK6Ifea;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=fnoEH00O
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1797857968;
- bh=xIXUwiNmBLguTj9RREtJz3Dl2AlORVysRjTuhnXXjQs=;
- b=sRK6IfeaUGjaSDxnm/SvnhGJgilg3KvjUzdZyzJZ9lQLJsDwG6feYThpE2vnJ38ZVN+LYsINN
- p0mmsgecaOMDIvenmF+BliVsEn8HbApDWIJjgFMtRoe2Ch9pvzt8gvist8NyMVoliyeQZOchKGv
- Bk3Cu/YAEHUXtHl7QOH+JnE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1797857968; bh=xIXUwiNmBLguTj9RREtJz3Dl2AlORVysRjTuhnXXjQs=;
- b=fnoEH00OKUTCEcgUnmqUeLbv9MaECLKQ8w1PL1vrnk05ZUOc3tuB8FGmPzxeuQ0utKbJP055L
- jL6gyK8Ski1VLKmFw4h51ur9zlSCINF5IB1CV2a4s74jFcYpMAi79Rz3uUIFDloSBZiTFhQq7Ba
- nsBu4FlmTqlBchiCiC2AAi8=
-CFBL-Feedback-ID: 6b2922af80c6291acfca08bd:e3d7ea8e29d8d1c330e0a41a8d856f54
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b2922af80c6291acfca08bd
-X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Aaron Conole <aconole@ovn.org>
-To: "l1za0.sec--- via dev" <ovs-dev@openvswitch.org>
-Cc: aconole@redhat.com,  l1za0.sec@gmail.com,  echaudro@redhat.com,
-  i.maximets@ovn.org,  davem@davemloft.net,  edumazet@kernel.org,
-  kuba@kernel.org,  pabeni@redhat.com,  horms@kernel.org,
-  netdev@vger.kernel.org,  dev@openvswitch.org,
-  linux-kernel@vger.kernel.org,  Yihe Zhang <l1zao@zju.edu.cn>,
-  stable@vger.kernel.org
-Subject: Re: [ovs-dev] [PATCH v2] net: openvswitch: only export ND data for
- zero ICMPv6 code
-In-Reply-To: <20261221112817.585657-1-l1za0.sec@gmail.com> (l1za0.sec's
-	message of "Mon, 21 Dec 2026 19:28:17 +0800")
-References: <20261221112817.585657-1-l1za0.sec@gmail.com>
-Date: Mon, 21 Dec 2026 07:59:26 -0500
-Message-ID: <87a4lyiyc1.fsf@bytheb.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SvI2BQTv
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jtJHn3nvrzMlhw;
+	Mon, 21 Dec 2026 13:59:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797857973; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GuDMHtfKOwe0Bje2LY6lhTDOiRDbZdOGraN+FYQ1ppE=;
+	b=SvI2BQTvw8+Q6bEGpGwCQsGKpo1FUxhyHnn0xc3l/Kgg5HKihb0PXkuxqAne6QirAFeKpW
+	AfZ4VmsWO6l0qhyxdj6IJ1s8L7/9ixIZDTASYnuxgz6NqO4Tqs57UvXJhB0K+it9is7D9H
+	Sj54n+mJI1tLUXxfAZyiDfkeJXS7Y80K3X81yTwtDhgIUwult6+MtCFs/vK3ql01JJIYd7
+	Yq5epqNC353xVXiAp0Sp0x3DCwLOL8tzVkH0ZD1luqU7mS6pnCnWelhsHUE3QGx3DOUqfo
+	jM0yuP/3j/tCFjovna07lJ3YEhJ5xeXFwG+z5/ayZJEFn06A5gEFRbxMHkgZ0g==
+Message-ID: <09c0975be88d4d5d228357a462ea4a88642bb629.camel@mailbox.org>
+Subject: Re: [PATCH v2] drm/sched: Use READ_ONCE() in spsc_queue_peek()
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Yi Lu <cod2643377464@163.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich
+	 <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
+Cc: Christian =?ISO-8859-1?Q?K=F6nig?= <ckoenig.leichtzumerken@gmail.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Tvrtko
+ Ursulin <tvrtko.ursulin@igalia.com>, 	dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Yi Lu	 <amatri@whu.edu.cn>, Jing Chen
+ <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,  Ruichao Liang
+ <ruichao.liang@ntu.edu.sg>
+Date: Mon, 21 Dec 2026 13:59:28 +0100
+In-Reply-To: <20261216101125.408-1-cod2643377464@163.com>
+References: <20261216101125.408-1-cod2643377464@163.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,44 +80,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MBO-RS-META: m3kob83siqiqi6jbqrd83zfyqfi44cc8
+X-MBO-RS-ID: 718a7f1ad89f613993f
 
-"l1za0.sec--- via dev" <ovs-dev@openvswitch.org> writes:
+Hi,
 
-> From: Haocheng Yu <l1za0.sec@gmail.com>
->
-> The packet parser initializes the neighbor discovery fields only for
-> solicitation and advertisement messages with code zero. The netlink
-> serializer currently emits those fields based on the type alone, so an
-> upcall for a nonzero code can expose uninitialized key data.
->
-> Use the same neighbor discovery predicate as the parser when deciding
-> whether to emit the ND attribute.
->
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
+On Wed, 2026-12-16 at 18:11 +0800, Yi Lu wrote:
+> From: Yi Lu <amatri@whu.edu.cn>
 
-This is only partially right.  It is what was explicitly zeroing the
-data fields, but the actual issue where we aren't checking ICMP6 code
-value is much older, all the way to
-ccb1352e76cf ("net: Add Open vSwitch kernel components.") in
-`ovs_flow_to_nlattrs()`.  I think it is probably worth flagging (I don't
-think you need to make any changes) since it isn't strictly-speaking
-correct behavior.
+[=E2=80=A6]
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> ---
+>=20
+> Reported-by: Jing Chen <chenjing@whu.edu.cn>
+> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
 
-Thanks.  I think we similarly have a point in the netlink parser where we
-don't care about having the code == 0 as well, but I'm not as concerned
-about that since it is just checking predicates, and it won't
-meaningfully change anything.
+This fires warnings because the rule is that Reported-by should be
+followed by a Link: or Closes: tag.
 
-In future, if no code is being changed, and there isn't a need to
-rebase, it probably doesn't make sense to post a new version.  Just
-posting a new version to include a reproducer that won't be used in tree
-is excess load on the CI infrastructure.  You can just post a follow up
-email with the reproducer.
+If you want to acknowledge your colleagues, you could do that with
+Suggested-by:
 
-Reviewed-by: Aaron Conole <aconole@ovn.org>
+Or just a Cc: tag.
+
+
+and btw, please wait >24h with submitting new revisions, so that a
+discussion has some time to unravel, also with people in different time
+zones; and to reduce noise on the mailing lists a bit.
+
+
+Regards,
+Philipp
