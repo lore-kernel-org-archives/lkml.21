@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875057;
-	b=5KNigNdsG3wVDz6heW5ELt0zsj6DG5JRzb6NMD+/jH6Lx+F1vkh8oLFvwiv3YhLXu/IJ
-	 dWlpv3ISxXz+pIqI4fcU70XjCGrKCzWfqYGrD8xVkT12IYT3Sah8sM8bMbbYpx97ndwfn
-	 H6ZhF8nZvOnEk8YPPnDEL+XRsNp5hEgbcJ6eNv6JV8kpvVdg92L3TYLHILWGlw8eIgK/8
-	 kehvlrCTLbgcXhFxcTS3ZFQ9+hzE3EwbYIdQUerT06epk04nQnE7Qo8XLqR+02IFsJbe9
-	 VU1DpyNnMbGqeS5w5q/WogGRNdkieDrnftGLbuu6lIbeBk/3sCJ4df9ecfsKE34DOCw==
+	t=1797875053;
+	b=LQbDPc6X78LlxKp+CECGqJKgoZuszi1MJmS2Cb6ylHk8KALzA3dPopSQ62UAH0x1iCos
+	 +hfTFMgK6FL81YVT+ag6/KQbwQP3AtP59ubrzgX5qcx0DqVdLGG4CUWaCFaRWplf+Z33d
+	 7WDHLZOZpqH5ilUe4v11JV1avDlGQ/tr7dEG87mRDhpftmNjn6o/P0sOJ5mIBlvsWUjMt
+	 LVMlB6ytaiyflDNryni+T53bzOqusOdTin4gIRjmjKRihnvc5C8pMGZ7EOUC9ANtCYIFD
+	 bPfSrNAmIFkoI3082KfO8tknXz7hyZjyCW9CVx0rcmw/EQPKtt5KDSKdC+lKAqS5bNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=z/oQ4+P1bTC/THiNMQ3/+7rjOxs08TFVsmOACcmxJjc=;
-	b=HZgSkYVNBSe8n2qtL+iSYmCRXf7vtWobSRd6HSqdMBLJcXfcm8zTE7lAZMuCAVa8PTK1
-	 KrTja4QOOJN/T05P92IAnp8JQqWkxqaK2wmCGTu1ImHFr4peACCG3JO+C7k56DLIQ8mZy
-	 phNW51OIGidh55wL1tjqOvPdJasXr+dzMUsBmE+hxQjcCPYQEKxhMkLD1nmD1BfhTwVTx
-	 Bxy0f8+Rih/0Bhq6g7Ko8J9rZxXtjOw/y2CEa/etaXJes3A/TbVwKhq/+h2a9usKI6kAm
-	 UbjPBdfFmQXWk/BcEQG3f/Lc1vO7tWk1bsvKgOVGoo3IkrIzsB9baa77ycWFhMTUIRA==
+	bh=9Pvs7bdVdX13jMzDXjs4x/noxpMPOyDP4WtjPaagkQ4=;
+	b=gW6yhdbH+ycsagj58PZzHROlTmIbQKQbDhZxAUDv9Wnv5WfLOSJAOXYN7HF0BdbaQonK
+	 QA+gjZx1+avB/YC1SFIzLhUxlSAPRGZp14pUoY8xwkdaUB8qL/VsKhmzFCdDaKQi1B8VD
+	 rB3q403jbSTgGOL2uU58MH6HfGhbB72aB+YOJ4zm7VjM6y2PuPMT46r8WiWud5Bh1HdqM
+	 4ZiuhMeK212KlwrItgB1O02SVA3yqTlGkN0keGmGelXgecZAWj5Z1e5YoyUjSTkQwTnxE
+	 sKHG/gSSmiUvgnljI1SfKf+V3nMKgQBDqhCsiWkhxkDXd5paVS8lNN8cyZcDcyD0eSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9FhbcJn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKNe71Pe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB32860C9819;
-	Mon, 21 Dec 2026 17:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6EA60C9C7C;
+	Mon, 21 Dec 2026 17:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9FhbcJn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FA11F000DE;
-	Mon, 21 Dec 2026 17:44:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKNe71Pe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4611F000DB;
+	Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875056;
-	bh=z/oQ4+P1bTC/THiNMQ3/+7rjOxs08TFVsmOACcmxJjc=;
+	s=k20260515; t=1797875052;
+	bh=9Pvs7bdVdX13jMzDXjs4x/noxpMPOyDP4WtjPaagkQ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i9FhbcJn+5fpanbZV/Est/1pRYPBah9MRjEOh8u4bb/6QZkJIUeKYaIh2UEI3K8f1
-	 MKuVsiuSZMctUOWwNf3tanBwXaCwAeKJHdPBsMiZA4R1forZyVQ0tNVK14EBKRXN7F
-	 H/tY7MAy+WJDaw6YuTlCg4QLsk0ZmtgU+Gbe2eKxFY7W5KhOj17OK+UFDhksIv17Bg
-	 qXpPdcpoj23NYKpfr73szEB0kgp0QpPqwJKdiA1nOPD4RtnWdy1b3jb/XGrh9YiW0u
-	 t3OAYVvZ/AABho0GtCQQcp4dHNoEbM84jVeaf8e2o76oxExn2v6ok0wfs4G/88uuri
-	 ZDIObhrtxIUdw==
+	b=HKNe71PeefUycJ2pxEEimzpi/5kliqEnmgqZxD3S3JHTG+o/hSt1IA3oxeNMOcaum
+	 RqobSowU1XAj+ackmZTJcCbOAInM90OVst3Ri77QKv325GklYW85C5tyv+8d7FiucN
+	 CRf2YCSGAC9/b5YgjgR8fbjotFMG3jtn7+7OFH0Je0W6PAg3XLumOCmemd7p2efIUY
+	 5mYn8JM9RnvI8Q11YnPDDC0RYiffIGdUaQuiwcAskN5QzANEofDbLHuUN7XUvFoIpY
+	 OOpsns+SZ3aMNf7XNleEh2yCy3HgRfUC9wNsg2x67xvV4A7I+ffwTgmIEwoxIMaGBr
+	 luMdFujLsdilA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andy Chiu <tchiu@tenstorrent.com>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	paul.walmsley@sifive.com,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	linux-riscv@lists.infradead.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] riscv: do not read csr in vector context switch
-Date: Mon, 21 Dec 2026 12:05:31 -0500
-Message-ID: <20261221171316.1184659-1016-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] usb: typec: mux: ps883x: add a delay after writing config regs
+Date: Mon, 21 Dec 2026 12:05:29 -0500
+Message-ID: <20261221171316.1184659-1014-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,361 +70,261 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andy Chiu <tchiu@tenstorrent.com>
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-[ Upstream commit abf33d62127fc11b8df04ea5922801aaf19af0b9 ]
+[ Upstream commit d9eadbba6663a5361699310959422a85e128e416 ]
 
-CSR operation can be costly as it may introduces serialization. Instead
-of reading from sstatus.vs to the detect voluntary context switch in
-kernel-mode vector, we can read the context depth from riscv_v_flags, as
-it is always non-zero on a trap-introduced context switch.
+The connection-status registers need time to propagate through the
+analog front-end (PLLs, lane training) after they are written. A 30 ms
+delay after ps883x_configure() brings DisplayPort Alt Mode hotplug on
+the Lenovo 40B0 to a reliable success rate.
 
-Signed-off-by: Andy Chiu <tchiu@tenstorrent.com>
-Link: https://patch.msgid.link/20260918215154.2481482-2-tchiu@tenstorrent.com
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Tested with T14s G6 and IdeaCentre Mini with the 40B0 dock on the HDMI
+port with a Type-C host cable. Qualcomm firmware that programs this
+retimer from an MCU uses a similar post-config delay.
+
+Assisted-by: Grok(xAI):4.6
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-2-02c0414978e6@oldschoolsolutions.biz
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `abf33d62127f` to the checked-out `v7.3.6` tree.** The commit
-describes a performance optimization, but it also corrects a hardware-
-specific error. On T-Head vector hardware, `riscv_v_is_on()` reads the
-wrong status bits. A task that voluntarily schedules while using
-preemptible kernel vector can therefore miss the flag that tells the
-scheduler to re-enable vector on its return. A C906 hardware report
-confirms the false status reading. The candidate fixes the scheduling
-decision using trap depth, which this tree already tracks. [Local switch
-code](/home/sasha/linux-cve/arch/riscv/include/asm/vector.h:374) · [C906
-hardware report](https://lore.kernel.org/linux-riscv/20261006-riscv-
-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com/)
+# ps883x: 30 ms delay after the config register writes (d9eadbba6663a):
+backport to 7.3.6?
 
-### Phase 1 — Commit message
+**Verdict: YES.** The patch is a 10-line hardware timing workaround. It
+applies cleanly to this tree. Without it, DisplayPort over USB-C on
+Snapdragon X laptops sometimes fails when a dock is plugged in.
 
-- **1.1 Record:** Subsystem `riscv`. Action “do not read.” The stated
-  intent is to avoid reading `sstatus.VS` when distinguishing a
-  voluntary switch from one caused by a trap.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Andy Chiu
-  <tchiu@tenstorrent.com>`, `Link: https://patch.msgid.link/202609182151
-  54.2481482-2-tchiu@tenstorrent.com`, and `Signed-off-by: Paul Walmsley
-  <pjw@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original submission](htt
-  ps://patch.msgid.link/20260918215154.2481482-2-tchiu@tenstorrent.com)
-- **1.3 Record:** The author identifies possible CSR serialization and
-  explains that a trap increments the active vector context’s nesting
-  depth. The message gives no affected release, crash, reproducer, or
-  measurement specific to this patch.
-- **1.4 Record:** There is a correctness fix beyond the stated intent.
-  The local enable and disable helpers select `SR_VS_THEAD` on T-Head
-  hardware. The old switch predicate always checks `SR_VS`. These masks
-  are disjoint. [Status helpers](/home/sasha/linux-
-  cve/arch/riscv/include/asm/vector.h:113) · [Mask
-  definitions](/home/sasha/linux-cve/arch/riscv/include/asm/csr.h:36)
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Subsystem is `usb: typec: mux: ps883x`. The verb is
+  "add a delay", so this is a hardware settle-time workaround.
+- **1.2 Tags.**
+  - Present: `Assisted-by: Grok(xAI):4.6`, Acked-by Heikki Krogerus
+    (Type-C maintainer), the author's SoB (Jens Glathe), `Link:` to the
+    v5 2/3 posting, Greg KH's SoB.
+  - Absent: no Reported-by, Tested-by or Fixes:.
+  - The v5 cover letter Cc'd stable@vger.kernel.org, but no patch
+    carries a `Cc: stable` tag.
+- **1.3 What the body says.**
+  - The connection-status registers need time to propagate through the
+    analog front end (PLLs, lane training).
+  - Without the delay, DP Alt Mode hotplug on the Lenovo 40B0 dock is
+    unreliable.
+  - Tested on a ThinkPad T14s G6 and an IdeaCentre Mini.
+  - Qualcomm's MCU firmware, which programs this chip on other
+    platforms, uses a similar delay.
+- **1.4 Hidden fix?** No. It is openly a workaround for unreliable
+  hardware timing that shows up to the user.
 
-- **2.1 Record:** `arch/riscv/include/asm/vector.h` changes by `+1/−2`
-  in `__switch_to_vector()`. `arch/riscv/kernel/kernel_mode_vector.c`
-  changes by `+0/−8` in `riscv_v_start_kernel_context()`. Total
-  `+1/−10`, with one executable hunk and one comment deletion.
-- **2.2 Record:** Previously, switch-out disabled vector and set
-  `RISCV_PREEMPT_V_IN_SCHEDULE` only when the CSR check succeeded. The
-  candidate does this when the outgoing task owns an active preemptible
-  vector context at depth zero. It removes the `WARN_ON` inside the old
-  branch. The second hunk deletes a comment about stale state. The
-  initialization order remains `put_cpu_vector_context()` followed by
-  `riscv_v_start(RISCV_PREEMPT_V)`. [Initialization
-  order](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:181)
-- **2.3 Record:** The bug is a wrong hardware-status predicate. When it
-  returns false during a voluntary switch, switch-out skips both the
-  disable and the marker. On switch-in, the missing marker selects
-  deferred restoration and skips the immediate `riscv_v_enable()` that
-  the resumed kernel context expects. The architecture documents that
-  vector enablement must survive a voluntary schedule, while vector
-  register contents are caller-saved. [Switch-in
-  logic](/home/sasha/linux-cve/arch/riscv/include/asm/vector.h:395) ·
-  [Scheduling contract](/home/sasha/linux-
-  cve/arch/riscv/include/asm/processor.h:83)
-- **2.4 Record:** The replacement tests the state the scheduler needs
-  directly. Trap entry and exit maintain the depth, and `current` still
-  identifies `prev` at this point. The principal regression risk is
-  reliance on that accounting after removing the warning. The patch
-  introduces no locking, allocation, ABI, or register-save format
-  change. [Trap accounting](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:198) · [Architecture switch
-  order](/home/sasha/linux-cve/arch/riscv/include/asm/switch_to.h:114)
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **2.1 Size.** One file, +10 lines: `#include <linux/delay.h>` and
+  `fsleep(30000)` with a comment, at the end of `ps883x_configure()`.
+- **2.2 Behaviour change.**
+  - Before: the function writes CONN_STATUS_0/1/2 and returns straight
+    away.
+  - After: it writes them, sleeps 30 ms, then returns.
+  - The reset path (`reset == true`) returns earlier and is not
+    affected.
+- **2.3 Category.** Hardware workaround (timing adjustment).
+- **2.4 Quality.** The change is trivially correct as code. The only
+  cost is 30 ms of extra latency on each retimer mode change.
 
-- **3.1 Record:** Blame identifies `d1049fc0de81`, “riscv: vector:
-  Support calling schedule() for preemptible Vector,” as the commit that
-  introduced the CSR predicate. Release-tag ancestry places its first
-  mainline release at `v6.16`. The depth tracking dates to
-  `2080ff949307`, first released in `v6.8`. Both are ancestors of this
-  checkout.
-- **3.2 Record:** The candidate has no `Fixes` target. I inspected the
-  introducing commit identified by blame. Its message explicitly
-  accounts for scheduling through ftrace while kernel vector is active.
-- **3.3 Record:** `b5060a4aa33d` introduced the initialization ordering
-  and comment seen in the second hunk. It fixes separate KVM guest-
-  context corruption and is present locally. More recent changes
-  `572b25f3a645` and `55b1276ef9c1` fix save-assembly operands. None
-  corrects the outgoing status predicate.
-- **3.4 Record:** Andy Chiu authored the preemptible vector
-  implementation, voluntary-schedule support, and the KVM context fix.
-  `MAINTAINERS` lists signatory Paul Walmsley as a RISC-V architecture
-  maintainer. [RISC-V maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:23495)
-- **3.5 Record:** All flags, trap hooks, and switch-in handling used by
-  the candidate exist locally. The next series commit, `333485f3e021`,
-  changes dirty-state handling and builds on this patch. The candidate
-  works independently of that follow-up.
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists
+- **3.1 Blame.** `ps883x_configure()` dates from 257a087c8b520 (driver
+  added in v6.15). Later reworks: 21b1aea451b27, f83cb615cb7a6, and
+  b38fa168a848b (v7.1, power-off when unused).
+- **3.2 Fixes: tag.** None. No delay has ever followed the config
+  writes, so the timing problem has existed since the driver was added
+  in v6.15.
+- **3.3 Series.** This is patch 2 of a 3-patch v5 series:
+  - 1/3: 42411ff1a7bbd, handle `TYPEC_DP_STATE_F`.
+  - 3/3: 647f31f34d401, reject USB4 on X1E/X1P.
 
-- **4.1 Record:** `b4 dig` matched v6 patch 1/8 by exact patch ID. The
-  series changelog introduces this change in v5, and the v5 and v6
-  submissions have identical patch IDs. The later v7 cover resubmits the
-  remaining work and does not replace this patch. Walmsley accepted
-  patch 1 for mainline. I found no objection to patch 1 in the retrieved
-  thread. [Patch reply](https://lore.kernel.org/linux-
-  riscv/af9c0f66-d742-0b02-91db-8e542fb3a468@kernel.org/) · [v7
-  cover](https://lore.kernel.org/linux-
-  riscv/20261111184359.1239821-1-tchiu@tenstorrent.com/)
-- **4.2 Record:** `b4 dig -w` lists Paul Walmsley, Palmer Dabbelt,
-  Albert Ou, Alexandre Ghiti, and `linux-riscv` among the recipients.
-  Walmsley replied directly. No independent testing endorsement for this
-  exact patch appears in that reply.
-- **4.3 Record:** In a separate report, Gleb Pesin measured
-  `riscv_v_is_on()` returning false inside `kernel_vector_begin()` on a
-  T-Head C906 while the vendor status field was dirty. A module test
-  that slept inside the vector section reportedly hung before his
-  alternative fix. He used a downstream kernel and questioned the sleep
-  test’s semantics. The false CSR reading is hardware-confirmed.
-  Resolution of that hang by this exact candidate remains unverified.
-  [Hardware observations](https://lore.kernel.org/linux-
-  riscv/20261006-riscv-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com/)
-- **4.4 Record:** The eight-patch series targets mode-switch latency.
-  Its nginx measurements cover the whole series. The cover names the KVM
-  prerequisite, and Andy identifies it as `b5060a4aa33d`. The later
-  vectorized-usercopy selftest and dirty-state refactor are separate
-  patches. [Series cover and
-  measurements](https://lore.kernel.org/linux-
-  riscv/20260918215154.2481482-1-tchiu@tenstorrent.com/)
-- **4.5 Record:** The stable archive returned Pesin’s alternative fix
-  for the same predicate. His cover explicitly identifies this candidate
-  as removing the affected caller. Searches for the candidate’s exact
-  subject and abbreviated SHA found no separate stable-list discussion.
-  [Stable-list
-  alternative](https://lore.kernel.org/stable/20261006-riscv-
-  xtheadvector-vs-v1-1-b00e5abc9f7a@gmail.com/)
+  Neither sibling is in this tree. Patch 2 does not depend on either: it
+only touches `ps883x_configure()`, they touch `ps883x_set()` and probe.
+- **3.4 Author.** Jens Glathe is a regular X1E platform contributor, not
+  the maintainer.
+- **3.5 Prerequisites.** None. `fsleep()` and `linux/delay.h` already
+  exist in this tree.
 
-### Phase 5 — Code semantics and reachability
+## Phase 4: Mailing list
 
-- **5.1 Record:** `__switch_to_vector()` is the only function whose
-  executable behavior changes. `riscv_v_start_kernel_context()` loses
-  only a comment.
-- **5.2 Record:** The architecture `switch_to` macro calls
-  `__switch_to_vector(prev, next)` when either standard vector or
-  XTheadVector is available. It runs before `__switch_to()` changes the
-  `tp` register that supplies `current`. `kernel_vector_begin()` calls
-  `riscv_v_start_kernel_context()`. [Switch caller](/home/sasha/linux-
-  cve/arch/riscv/include/asm/switch_to.h:121) · [Task-pointer
-  change](/home/sasha/linux-cve/arch/riscv/kernel/entry.S:472) · [Vector
-  entry point](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:250)
-- **5.3 Record:** The switch helper handles vector enablement, dirty
-  kernel-state saves, and immediate or deferred restoration. The start
-  helper checks for allocated kernel vector state, handles nesting,
-  flushes the previous owner, and marks the preemptible section active.
-  Trap entry increments depth while that section is active. Trap exit
-  decrements it and processes deferred restoration at depth zero.
-- **5.4 Record:** The scheduling chain is `__schedule()` →
-  `context_switch()` → `switch_to()` → `__switch_to_vector()`. Standard-
-  vector usercopy can enter an active section from userspace. On
-  XTheadVector-only hardware, the in-tree usercopy path requires the
-  standard `ZVE32X` extension, and I found no in-tree vector consumer
-  exercising the T-Head case. The local kernel nevertheless explicitly
-  supports XTheadVector in its exported `kernel_vector_begin()`
-  interface. The hardware reporter exercised that interface from a
-  module. An unprivileged T-Head trigger was not established.
-  [Scheduler](/home/sasha/linux-cve/kernel/sched/core.c:7298) ·
-  [Usercopy gate](/home/sasha/linux-cve/arch/riscv/lib/uaccess.S:15) ·
-  [Exported interface](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:264)
-- **5.5 Record:** The nearby vector-state query and enable/disable
-  helpers already account for the vendor field. Other context-management
-  code already uses nesting depth to determine ownership. Pesin’s report
-  also identifies a separate trap-entry mask issue. This candidate
-  changes only the scheduler predicate. [Status
-  handling](/home/sasha/linux-cve/arch/riscv/include/asm/vector.h:33) ·
-  [Depth handling](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:147)
+- **4.1 Revisions.** b4 dig shows v1 (2026-07-18, 5 patches including a
+  DT property) through v5 (2026-09-22, 3 patches). The applied version
+  is v5.
+- **4.2 Reviewers.**
+  - On v1, Heikki objected that "20ms - 30ms is a bit more than a few
+    ms" and asked for `fsleep()` plus a comment explaining the delay.
+    Both were done in v2.
+  - Konrad Dybcio (Qualcomm) gave R-b on v1 and noted: "I learned our
+    firmware (which drives the retimer on Glymur, instead of the OS)
+    does that as well". That is independent confirmation that the
+    hardware needs it.
+  - Abel Vesa (original driver author) gave R-b on v1.
+  - Heikki Acked v3 and v4.
+  - No NAKs or objections to the delay.
+- **4.3 Bug report.** There is no separate report. The cover letter and
+  the v1 thread describe the 40B0 dock on X1E giving "working USB but no
+  DisplayPort output". On v1 the author said the delay brought the
+  hotplug success rate "to 100%".
+- **4.4 Series context.** The series as a whole fixes the 40B0 dock.
+  Patch 2 is the generic piece: it affects every DP alt-mode
+  configuration through this retimer, not just that dock.
+- **4.5 Stable list.** No stable discussion of this series. An earlier
+  fix to this driver (b229b22b0a945, "Fix DP+USB3 configuration") went
+  to 7.1 stable ("[PATCH 7.1 329/518]").
 
-### Phase 6 — Applicability to this checkout
+## Phase 5: Code reach
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local helper reads `CSR_SSTATUS & SR_VS`, and the
-  outgoing switch still calls it.
-- **6.2 Record:** Both affected files are byte-identical to the
-  candidate’s parent. `git apply --check` passed for both hunks. No
-  backport adjustment is needed.
-- **6.3 Record:** Local file history contains the separate T-Head
-  register-save fix `4262bd0d9cc7`, which corrects preservation of
-  `v8`–`v31`. Inspection of the current predicate confirms that issue
-  was addressed independently of the status-bit error reviewed here.
+- **5.1 Function changed.** `ps883x_configure()`.
+- **5.2 Callers.**
+  - Its only caller is `ps883x_set()`, called from
+    `ps883x_retimer_set()` with `retimer->lock` (a mutex) held.
+  - That is reached through `typec_retimer_set()`, called from the
+    `pmic_glink_altmode` worker (a workqueue, so sleeping is allowed).
+  - The same path already sleeps 60 ms after taking the chip out of
+    reset.
+- **5.3 Callees.** `regmap_write` over I2C; it already sleeps.
+- **5.4 Trigger.** Plugging in any USB-C device that changes mode (DP,
+  USB3, TBT, USB4) on an X1E/X1P laptop.
+- **5.5 Similar delays.** The probe and power-on paths already have
+  `msleep(60)` and `usleep_range`, so delays are an established pattern
+  in this driver.
 
-### Phase 7 — Subsystem
+## Phase 6: This tree (v7.3.6)
 
-- **7.1 Record:** **IMPORTANT, architecture-specific.** The modified
-  code is the RISC-V vector portion of the scheduler switch. The changed
-  branch requires an active preemptible kernel-vector section.
-- **7.2 Record:** The last 20 local `arch/riscv/` commits show ongoing
-  work across architecture, KVM, and platform code. The history of the
-  two affected files includes recent vector save/restore fixes.
+- **6.1** The code being changed is present. This tree has every ps883x
+  commit up to b229b22b0a945.
+- **6.2** `git apply --check` of the upstream patch: clean, rc=0.
+- **6.3** No other or earlier delay fix is present.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** The demonstrated correctness benefit is confined to
-  XTheadVector hardware using `CONFIG_RISCV_ISA_V_PREEMPTIVE` with a
-  kernel vector consumer. Standard-vector platforms can benefit from
-  avoiding the CSR read. [Configuration](/home/sasha/linux-
-  cve/arch/riscv/Kconfig:673)
-- **8.2 Record:** The relevant event is a voluntary switch while the
-  outgoing task owns the active vector context at depth zero. The
-  hardware report used a module. Production frequency and direct
-  unprivileged reachability on T-Head remain unknown.
-- **8.3 Record:** **High, narrowly scoped.** The old branch violates the
-  documented switch contract and can resume a kernel vector consumer
-  without re-enabling the unit. The hardware report observed a hang in
-  its test. The verdict rests on the confirmed false reading and
-  incorrect switch state, without assuming every occurrence hangs.
-- **8.4 Record:** The benefit is narrow but concrete. Regression risk is
-  low given the existing depth accounting, identical preimage, targeted
-  build, and switch-state tests. The removed warning and lack of a
-  direct run of this candidate on C906 hardware are the principal
-  limitations.
+- **7.1** USB Type-C retimer driver; peripheral, but used by every
+  Snapdragon X Elite/Plus laptop.
+- **7.2** In this tree, 15 DT files instantiate the chip: T14s, XPS 13
+  9345, Yoga Slim 7x, Zenbook A14, Vivobook S15, Omnibook X14, Surface
+  devices, CRD, devkit, IdeaCentre Mini and others.
+- The driver is actively developed, with roughly 12 commits since v6.15.
 
-### Phase 9 — Synthesis and stable rules
+## Phase 8: Impact and risk
 
-- **9.1 Record:** Evidence for backporting includes the disjoint status
-  masks, a hardware observation of the false reading, the documented
-  voluntary-switch contract, and a clean standalone patch. Evidence
-  against includes the absence of a known in-tree T-Head consumer and
-  the loss of a diagnostic. The candidate’s standalone performance gain
-  and its effect on the reported hardware hang remain unverified.
-- **9.2 Record:** The six requested checks are below. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+- **8.1 Who is affected.** Users of X1E/X1P laptops.
+- **8.2 Trigger.** Hotplugging a DP alt-mode dock or monitor. This is
+  common, but whether it fails depends on timing.
+- **8.3 Severity.** MEDIUM. External display output fails, with no crash
+  and no data loss.
+- **8.4 Benefit vs. risk.**
+  - Benefit: moderate. External displays on a popular laptop platform
+    work reliably.
+  - Risk: very low. One sleep in a context that can already sleep, plus
+    30 ms of latency on mode changes.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Trap accounting supports the
-predicate. The patched RISC-V objects built, and a focused test
-exercised the exact old and new switch logic with modeled CSRs. |
-| Fixes a real bug affecting users | PASS | A hardware reporter observed
-the false status reading through an interface this checkout exports and
-explicitly enables for T-Head. |
-| Important issue | PASS | The error breaks the kernel’s vector-enable
-contract across a voluntary task switch. |
-| Small and contained | PASS | Two files, `+1/−10`, one executable hunk.
-|
-| No new feature or API | PASS | Uses existing task flags, trap
-accounting, and switch-in behavior. |
-| Applies to the local tree | PASS | Identical preimage, clean
-application check, successful targeted cross-build. |
+## Phase 9: Decision
 
-- **9.3 Record:** No device-ID, quirk-table, DT, build, or documentation
-  exception is needed. This qualifies as a hardware-specific correctness
-  fix.
-- **9.4 Record:** Backport the candidate alone to `v7.3.6`. Its
-  correction to the outgoing task’s vector state justifies inclusion
-  independently of the wider optimization series.
+**Stable rules checklist:**
 
-### Verification
+| # | Rule | Result | Basis |
+|---|------|--------|-------|
+| 1 | Obviously correct and tested | PASS | Trivial code; tested on two
+machines; R-b from Konrad and Abel on v1, Ack from Heikki |
+| 2 | Fixes a real bug | PASS | DP output unreliable on hotplug |
+| 3 | Important issue | Borderline PASS | Functional hardware failure;
+covered by the hardware quirk/workaround exception |
+| 4 | Small and contained | PASS | +10 lines, one function |
+| 5 | No new features or APIs | PASS | |
+| 6 | Applies to this tree | PASS | Clean apply |
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe HEAD`, `git rev-parse HEAD`, and the
-Makefile version. Located the upstream commit by a path-limited subject
-search and read its complete message and trailers. |
-| 2 | Read `git show --numstat --patch` and both functions in context.
-Confirmed the line counts, the single executable change, and the
-preserved initialization order. |
-| 3 | Blamed both affected ranges, read the introducing and related
-commits, checked ancestry against `HEAD` and bounding release tags, and
-inspected path-limited file and author histories. Checked maintainer
-roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, and `b4
-dig -m` encountered HTTP 503. Recovered the 17-message v6 thread with
-`b4 mbox` and used `lei` to check linux-riscv and stable archives. Read
-the v7 cover, the C906 report, and the alternative fix. Independently
-computed identical v5/v6 patch IDs. |
-| 5 | Semcode was unavailable. Traced callers, callees, flag setters,
-CSR masks, `current`, trap entry/exit, and vector-consumer capability
-gates using source searches. Repeated the consumer search across the
-tree after an initial search included nonexistent paths. |
-| 6 | Compared both local files with the upstream preimage, checked
-local history for equivalent fixes, and ran `git apply --check`. Cross-
-built patched `kernel/sched/core.o` and
-`arch/riscv/kernel/kernel_mode_vector.o` with LLVM and both preemptible
-vector and XTheadVector enabled. Verified both RISC-V ELF objects and
-their patched-header dependencies. A temporary filesystem inode limit
-interrupted scratch setup; the build completed in a fresh directory. |
-| 7 | Read RISC-V Kconfig and the 20 most recent path-limited
-architecture commits to establish scope and activity. |
-| 8 | Compiled and ran the actual old and new switch functions in a host
-harness with modeled hardware operations. Across eight cases covering
-both revisions, both status layouts, and depths zero and one, only the
-T-Head voluntary case changed outcome. The candidate disabled vector and
-set the marker on switch-out, then re-enabled vector on switch-in. The
-old code missed all three. This was a control-flow test, not a hardware
-boot. |
-| 9 | Checked the local stable rules, removed the temporary build and
-test files, and verified that tracked files were unchanged. No kernel
-hardware run, production incidence estimate, or patch-specific
-performance measurement was obtained. |
+**Exception category:** hardware timing workaround.
+
+**For backporting:**
+- It is a simple workaround for real hardware, and Qualcomm's own
+  firmware does the same thing.
+- The Type-C maintainer and two Qualcomm engineers reviewed it.
+- It applies cleanly, has no prerequisites, and carries almost no risk.
+- Stable already takes functional fixes for this driver.
+
+**Against:**
+- Only one dock model is cited.
+- The 30 ms figure was found empirically.
+- Greg did not add `Cc: stable` even though the cover letter Cc'd
+  stable.
+- The full 40B0 fix needs patches 1/3 and 3/3 as well, but this delay
+  helps on its own because it applies to every mode change.
+
+**Open questions:**
+- I could not quantify how often the failure happens without the patch.
+  The 100% figure is the author's claim on v1, and the v5 changelog says
+  only "reliable".
+
+## Verification
+
+- [Phase 1] Read the full upstream commit d9eadbba6663a; all tags listed
+  as above.
+- [Phase 2] Diff: +10 lines in `ps883x_configure()`, sleep after the
+  three `regmap_write`s; the reset path returns before it.
+- [Phase 3] `git blame`: the function comes from 257a087c8b520 (v6.15)
+  plus later reworks, all in this tree. `git merge-base --is-ancestor`
+  shows 42411ff1a7bbd (patch 1/3) is not in the tree, and the patch does
+  not need it. The commit is in v7.4-rc1.
+- [Phase 4] `b4 dig -a` found v1–v3. `lei q` pulled the v5 thread (8
+  messages, no replies) and all 83 ps883x mails since July. I read
+  Heikki's, Konrad's and Abel's replies on the delay patch, and the
+  cover-letter discussion with Sebastian Reichel, Dmitry Baryshkov and
+  David Gilbert. No NAKs.
+- [Phase 4] Stable history: the only stable hit is the 7.1 review of
+  b229b22b0a945. ~/stable-queue has no ps883x patch queued for 7.3.
+- [Phase 5] `git grep`: `typec_retimer_set` is called from the
+  `pmic_glink_altmode` worker functions (lines 204, 262, 300) and from
+  cros_ec. `ps883x_retimer_set` holds a mutex around `ps883x_set`, so
+  the context can sleep.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
+  format-patch: rc=0.
+- [Phase 7] `git grep 'parade,ps88'` in the arm64 dts: 15 board files.
+- UNVERIFIED: how often DP fails without the delay on docks other than
+  the 40B0.
 
 **YES**
 
- arch/riscv/include/asm/vector.h        | 3 +--
- arch/riscv/kernel/kernel_mode_vector.c | 8 --------
- 2 files changed, 1 insertion(+), 10 deletions(-)
+ drivers/usb/typec/mux/ps883x.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index 7065d1bbd5a6b..9a08abb439e58 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -379,8 +379,7 @@ static inline void __switch_to_vector(struct task_struct *prev,
- 	struct pt_regs *regs;
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index a5696aef054ee..15aee1d613b1a 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -7,6 +7,7 @@
  
- 	if (riscv_preempt_v_started(prev)) {
--		if (riscv_v_is_on()) {
--			WARN_ON(prev->thread.riscv_v_flags & RISCV_V_CTX_DEPTH_MASK);
-+		if (!(current->thread.riscv_v_flags & RISCV_V_CTX_DEPTH_MASK)) {
- 			riscv_v_disable();
- 			prev->thread.riscv_v_flags |= RISCV_PREEMPT_V_IN_SCHEDULE;
- 		}
-diff --git a/arch/riscv/kernel/kernel_mode_vector.c b/arch/riscv/kernel/kernel_mode_vector.c
-index 77e98b504485e..5ad93ddf6a105 100644
---- a/arch/riscv/kernel/kernel_mode_vector.c
-+++ b/arch/riscv/kernel/kernel_mode_vector.c
-@@ -182,14 +182,6 @@ static int riscv_v_start_kernel_context(void)
- 	get_cpu_vector_context();
- 	__riscv_flush_vector_context();
- 	put_cpu_vector_context();
--	/*
--	 *  A voluntary context switch caused by put_cpu_vector_context() can
--	 *  raise the NEED_RESTORE flag if preempt_v starts too early due to a
--	 *  failed risv_v_is_on() check.
--	 *
--	 *  This causes the next context_nesting_end pollute the v-reg from
--	 *  the stale context memory in kernel-mode vector.
--	 */
- 	riscv_v_start(RISCV_PREEMPT_V);
+ #include <drm/bridge/aux-bridge.h>
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/kernel.h>
+@@ -184,6 +185,15 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+ 		return ret;
+ 	}
+ 
++	/*
++	 * The retimer needs time after the connection-status registers are
++	 * written for the analog front-end (PLLs, lane training) to settle.
++	 * Without this, DisplayPort Alt Mode hotplug is unreliable on some
++	 * docks (e.g. Lenovo 40B0). Qualcomm firmware on platforms that
++	 * program this chip from an MCU uses a similar post-config delay.
++	 */
++	fsleep(30000);
++
  	return 0;
  }
+ 
 -- 
 2.53.0
 
