@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849887;
-	b=Rk5EACRYsd2zwVH88pBMZlJdJykcoYDDbvhByKxQrpscoXy4TJoudR1R/x8xZz50Qqik
-	 w6Zha+ZYUf/yr0YBG8i0fU2u3xEB+Ad/VLDemABNcNNlvH/V4njrulVvjVvXPM60yuVRC
-	 tz1l2EWKEnbwX8ZNuL/HGqDoPTwj9LoU6QRCCDnv5sQ5EasJFnqLRSsJB2E8NezAf8WEC
-	 uzLCEhK03hsKoBwyXR4cl5QtcTNWjjYq0t18hmpT2hvFta5bzZSF59o/QlbPCSfcylKqN
-	 La+iaXKAp92Ev7tkMq4o6c9rRzgqvEL0C1ejaN69SHo3KiIG3LacH5H0a7DHgpEkWOw==
+	t=1797849994;
+	b=cD9b2tcZqm7FoBx8Rd/OGZM9c91vV8r6aJUvOl/sZ4UYfSKHOZWnIPEXiJhK4uv7mHtO
+	 my+EIJCxnhSrKoHLhKj3GV+WzbC/N6UnGXhWI/MxZeb95rBlYhJgLVGP8Xi8TyTkKrMO8
+	 uNOYutXh4uClQcjOUorIb2SLX0t0kQ9GWTmCuBWl83RmiYx3XE5IIanwwqNMUEYcIJwYq
+	 PALq66smTz18j7F7HakfMzhwW8GCuGX7rceWh7twDCpqPpQQEPNnha8+6pWIP0WI+2YSQ
+	 1gOZI3tXGlF8lDWzGnnTPiYnULkQYuQtMK5LPCOvV/1tG4UIcGJqxeC7JURZPtZ2GvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849887;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NQfoRRT9tFHECBrIATztWxZ1bBREUZ2UN/yfArQX4rU=;
-	b=YhNyUCSWDdX1GBUoL3Zt/+bzRzosRUUniES8hlGiD4brVsuiIkbUPvjp3KlAsR6Uih7x
-	 vbFUNeoCLd6JpUS2fnWdSUca9RYMFbg4TzSENLflwaWsaqtyp1r+l36vKi2b2UdqrmYqL
-	 GwasKfQTGCeyK22aiDSaerRlehDhJNNR7bstA0cKH9gzzrGjZk/vMakrHoJ9BwnMJ5lxg
-	 Bg5WpKLCJgsICcjrrEd/G3PTxThq1aXBwnxhYALwppS/j2PdBunHDkRXtLdbV2eLlUMRl
-	 pibz213NRF5ieO/IZ2cF/FSn5jYwAQ2X9tU2gKK5G4zU4sDdYm6a2lw/tLGlkb0IF/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849994;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=YvVwUTlxRG0rcnfew8b87XZ7ckIc6lOYuyJ/VzHlUk0=;
+	b=JKmlLL7ll9CqZr4J8mEV5xrSBT8nWDWrp3jCxeXLqySyY0dqHKOH7gJdx5TKRkJU9q65
+	 uepoQ//yBHOeSPZzMMijDn73fSu2bglkt5OvwNwitXfG+D3UF+j8ZbzCRtMhsVRH+DJGD
+	 4XD/VFdexF+vP8UqEjQcD0NhFjm6p8IoQ6rlu7JSkkDyBm62MNJGGkjJqniDIPDe5OHXn
+	 cbvjek17hxvCAhIGtJOLCME+LZvCF0zaKlW7k0sjKddpZ5SyeLm4+X8vxEWok1bOD8NB7
+	 u6RFt0aLXto/Qps/Nr263y+Ekt1r9t2/bvjxSPLhPbWcshCHDZk3qvGzSrDZTYmX7GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASqA2ySv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=TFNMlJcj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1dATpy1O;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1629C606A31A;
-	Mon, 21 Dec 2026 10:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20EB8606A332;
+	Mon, 21 Dec 2026 10:46:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20EB8606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASqA2ySv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75DD1F000D9;
-	Mon, 21 Dec 2026 10:44:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849886;
-	bh=NQfoRRT9tFHECBrIATztWxZ1bBREUZ2UN/yfArQX4rU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ASqA2ySvvBkL0n4/dYT+rmWhJo0K9Hx38xpPm3g5+gluqv2W+kv0FJUJzDCKW7G3G
-	 Y6FQAo3XYiXlyIMTQ1e0WS3USbZnx5fjJTgAvjoTSFxRW04cM21KMenkZDRjEqWVWS
-	 6j6Fpajl2m50unXJJSBHqGhkw7pXM4ZeaxXEZdzty+Xj3wxzTrAJ9ArUZIrPS/lVBs
-	 Ehv8zk8z5jQv03TM1yPreAKLoPSw+jSH4fVLygACSqtlm868Xs/3pj7s9WFNTIXXd9
-	 y7a0lt9yord3QXhlyjRx0D3Ob0zuhAL807VAtwUZjJ+N8Md7pX16rrddv4HWVaY9A0
-	 FhvCK9JfPnrPw==
-Date: Mon, 21 Dec 2026 11:44:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: display: panel: Add Renesas
- R63350-based panels
-Message-ID: <20261221-light-tactful-tarsier-4a1691@quoll>
-References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
- <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=TFNMlJcj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1dATpy1O
+Date: Mon, 21 Dec 2026 11:46:31 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797849992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YvVwUTlxRG0rcnfew8b87XZ7ckIc6lOYuyJ/VzHlUk0=;
+	b=TFNMlJcj/+Hnn21R5lxRNNwsUA68e2u+7IHjBbSl3dTGTGiNOf9MEmIC0dBJkMt1yU/g5E
+	JJWKL2rKJ+pSi/+c3cl8aEA/y3MuHMAaGv+j/Tv3Xmiv+QlFY0fGa9qJTWfgfVn90dcwHB
+	hG1SCSN6PSj3LUC/HBeQR+VFI2qy/0vu0fbFu5FM2S8kuyfmqUMi6Bc3Yy9Ovt39WYPtk3
+	aE9LQMNo3wdUcOLAQWnUQD5M7MHTsJe7mTUzBK/1LSvTvxejiZw2rchbD2LQkIy6WlEXNU
+	kcgiSZRlKWrg2Q7O50x9FRQtqUTufsUxhHp8D12DyJ3rYMK890oTWOTeB/WRCQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797849992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YvVwUTlxRG0rcnfew8b87XZ7ckIc6lOYuyJ/VzHlUk0=;
+	b=1dATpy1OD05UfJs9U+Uev6muV7OdgqaqWV4xgYb6dniDf34k9MdsnAQMmJ89F8aqXxV4uM
+	Thpfw7O3K/LU5tDQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <20261221104631.lrzLtjYk@linutronix.de>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261220115059.b3ca24f37e62f09c@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,33 +83,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261220115059.b3ca24f37e62f09c@analog.com>
 
-On Wed, Dec 09, 2026 at 04:54:40PM +0100, Devon Openheim wrote:
-> +title: Renesas R63350 based MIPI-DSI panels
-> +
-> +maintainers:
-> +  - Devon Openheim <devopenm@proton.me>
-> +
-> +description:
-> +  The Renesas R63350 is a MIPI-DSI LCD DDIC used in 1080p video-mode
-> +  panels, including the 5.2-inch Tianma panel in the Motorola Moto G5S
-> +  (whose exact Tianma module model number is undocumented).
-> +
-> +allOf:
-> +  - $ref: panel-common.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - motorola,montana-r63350-tianma
+On 2026-12-20 11:50:59 [+0000], Nuno S=C3=A1 wrote:
+> IIRC, we should have ways to see if we're already in IRQ (or user) contex=
+t so we
+> could, in theory, decide what API to use based on that. But likely not
+> worth the trouble. So...
 
-Usually this is followed by IC compatible.
+All the functions like in_irq() are usually not meant for drivers. We
+had plenty of cases where this led to bugs or other headaches.
+If this just an optimisation regarding spin_lock_irqsave() vs
+spin_lock() then it is not worth it.
 
-> +
-> +  reg:
-> +    maxItems: 1
-
-Best regards,
-Krzysztof
-
+Sebastian
