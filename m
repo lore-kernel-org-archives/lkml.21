@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874770;
-	b=WyKZHGdAHDPgy/ecTe1e2KQWzP1BllXEZ4bbVQGOkot7lRiUEav85KvFEcpHyZCeWOby
-	 MHlbI45YVyyHOppwOabKqfE4/tzd1sBWwc1qdPG9RuLdtYC/cyCSH2uCmmHGxPk13RzVe
-	 7JXDDkHbDZDmnO095D9ixmBU3wEYzb1nGZDVyrYmI3Y1mPFBCUVii+wPwPlb09XwkebN4
-	 vUybfGjRYZOXiYrJ4WyUDnuNw69o3TUgCDLfh6ooRrGtI411EF4sRYMlkVinaQXpR0lLw
-	 1Ub9JsYxlqbRLWhN7Nemox27TA5MDXrsvvu8k5Ix0/2TPWCtB8fM5/Y/DBW3lxo9LQQ==
+	t=1797874762;
+	b=M39xL+XudLkypM6PnY/ADdrHemrbvzkw0EAH0P44zO9Vnnx8dLDeWk1hfioLxaaTHTYG
+	 yQAbLA9b2x6BL+XMZwRFrzoOSe7ESEtaZ09qUWhNqHv+5ny21ekCRxT5z6JDKzGlASEJt
+	 pnVcZwu5IIWC5hfwqZcn35qwjGNnZh5NephsXOoboU+CfyvYVdQ+uz+/bckpb81do7+3V
+	 NCByNP07K5Hxz/uIMWdp+bP2eSy9hsV9TO7c0xR2caclm/XFhxmQB2u2GVywjU7oV5gXM
+	 S7/esSEJoixcteUufbMQbs5qpEl8v8X5+lLg84mik14yHJRNab105GnL9kSPqMURtGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874762;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=4qv+49eFBbarLT7GaVGwjLJsWbJGax7x4admoo0B10I=;
-	b=EgKjszr1QqVLzUeL6Yaq1mcGiA0y4SyGhGJIqhstuAS4F4RygP61NUCapkd/Jl4iVQrn
-	 nY1t7BX5YdmShzSzLG09E5E/vAEPrhAzuoSm5LeGlynJ36JlBYV4ZdwDXP91q4sHHJCkX
-	 6cfxNu+RaSDqZiQuenkY/78VFPrA9Y4XdbYER3+ObzzZvndYxnpOe6nOEr1As2Ppo1tU2
-	 8JvlPP4RflvqAkNDjIgwhWVSzBVv83WiVoWfgDrQimNn0ifhdSZjQFB+xs/9Xc5nKN0Yf
-	 dwv1C0ProBOvuJiiwcKkUQ6+rsVd8ddCM/UcU+bodhukoJn89hNy7ug9MIbMlq8UM4A==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=iUUQuzub2hXbDrgNEHOAaCgXMVCdvkSAHzpb9BzhhnM=;
+	b=OiHo7JvHE1fAQljExWlLv2Er2n0o5uh0ASI2AxfK34mdAZTpYjua5Kz7B6U9uFY4KbgC
+	 MMDu9JYrsqoKKS8EZZ+31jsH7882nS/2bWpqzGie2OkuffFcBgHw/zF3WEb+fU1pNudDz
+	 BGIfC2A32TmdxNJgAHSp2Cne2fVh6EoYr7vBFv73Pi1vCV+53vkWchhLGm3j7Iur07Ejp
+	 WRPH+Qtiu4p0v4sUJV4yrBJEIhD/CHfBuQyslRjyUEUtvVAhWgJC792YtErofyFCiiBgO
+	 5jLGiwbFnjeA2Xra9kaH0qqNleX2/1IHaDYImU4n2C+pL1EyIuxHEnnAeOoMc5XqMgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxDDEdqm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfNTA6ai;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D9260BA203;
-	Mon, 21 Dec 2026 17:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55BB606CB4F;
+	Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxDDEdqm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3981F000DB;
-	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfNTA6ai
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD591F000DC;
+	Mon, 21 Dec 2026 17:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874770;
-	bh=4qv+49eFBbarLT7GaVGwjLJsWbJGax7x4admoo0B10I=;
+	s=k20260515; t=1797874761;
+	bh=iUUQuzub2hXbDrgNEHOAaCgXMVCdvkSAHzpb9BzhhnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bxDDEdqm6rX6BhpvEoeKxaIRsFFTi3qz14oN992RCfWLOpkaif40/3chg5AGMIewk
-	 exKdVPhwWK8XNADDkhjxpnG/NmZZvRkX+5mg+CFdjynjeawatmFpT0tZT+xbXJRMdf
-	 sPuP8UYX66UkI/00Oy9i3Pqicpgcuay0OPpN9GiOLxzO5XS+NCOKkptjHAAhhxW/hw
-	 siwlWkIIF+dQ9ButP7tFBG+GNK8hh4aWb8d78iYu5+A2ZxM/xchqxweDJigxe+pw2a
-	 ngfAKkTmr5uLmur+Y5WuPjt65wA0j6ZyjwD479fDEhx8Ume/lZwKhgt5jK/RXjaL9H
-	 Q5N9Mf1OIx3Zg==
+	b=NfNTA6aimZdBKuukPY5i8Qr0HJkJo3J6Pvv5MlwyIuWd/95pZ3QN2t8SgIqgKnTS3
+	 Bhxbelod+icWqUSNBiiGVDE99EwQuh/vMfDMRLcQtnCdXAnIclFtvqvpK6Y9HcPsPc
+	 06IRhcSB9XjVGO5yKmWiiALWNvtUWXu3xfpvpkkvUtUDXLRsjy21OTO6roeoR+0Fh9
+	 VY227Rkrlr7mJRz4iFXcXFK6ApBcTTdA9h2ORdzbgMjZ/92bXG4vif2oM/Jwc0Inl4
+	 WA2EpgBxFOoHSp8IuleskHvgUmFAPGuF/WSl0sUxJmZLBpEjKk0TopXLfm+aM7vl7P
+	 Hbvhk+IquoUpg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Stephenson <git@davidstephenson.net>,
-	Sebastian Reichel <sre@kernel.org>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>,
+	trond.myklebust@hammerspace.com,
+	anna@kernel.org,
+	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform: arm64: thinkpad-t14s-ec: don't send KEY_KBDILLUMTOGGLE on Fn+Space
-Date: Mon, 21 Dec 2026 12:02:47 -0500
-Message-ID: <20261221171316.1184659-852-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] nfs/flexfile: fix doc of nfs4_ff_layout_prepare_ds function
+Date: Mon, 21 Dec 2026 12:02:41 -0500
+Message-ID: <20261221171316.1184659-846-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,263 +65,288 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: David Stephenson <git@davidstephenson.net>
+From: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>
 
-[ Upstream commit 7de070313d444e37d2e0e2c3d026b887e69f1558 ]
+[ Upstream commit 4fa21ed1511a9ad3c348ac9ed32dc22a803ed1b7 ]
 
-On the T14s, the EC already steps the keyboard backlight when you press
-Fn+Space: off, then low, then high.
+fix mismatch between function doc description and actual code
+introduced in commit f06bedfa62d5 ("pNFS/flexfiles: don't attempt
+pnfs on fatal DS errors")
 
-We report that change with t14s_kbd_bl_update() (brightness_hw_changed).
-We then also send KEY_KBDILLUMTOGGLE.
-
-The extra key is the problem. Desktops treat it as "please toggle the
-light." GNOME calls Keyboard.Toggle() and changes the LED itself. That
-fights the EC's three steps. The on-screen bar also stays empty,
-because Toggle() always returns 0%.
-
-thinkpad_acpi on x86 already skips the key when the firmware changed
-the light. It only uses brightness_hw_changed. Do the same here: keep
-the LED update, do not send KEY_KBDILLUMTOGGLE.
-
-Tested on a Lenovo ThinkPad T14s Gen 6 (21N1, Snapdragon X Elite) with
-GNOME. After this change the OSD bar tracks off / 50% / 100%.
-
-Signed-off-by: David Stephenson <git@davidstephenson.net>
-Reviewed-by: Sebastian Reichel <sre@kernel.org>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260825193556.133277-1-git@davidstephenson.net
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: thinkpad-t14s-ec, stop sending KEY_KBDILLUMTOGGLE on
-Fn+Space (upstream 7de070313d444, v7.4-rc1)
+The checked-out tree is **Linux v7.3.6**, HEAD `1a0388846138`. Its
+documentation says `nfs4_ff_layout_prepare_ds()` returns `NULL` on
+failure. The implementation returns `ERR_PTR(status)`, and all five
+direct callers check `IS_ERR(ds)`. The original mailing-list patch
+applies cleanly and produces the exact upstream correction. This
+qualifies under the requested documentation-fix exception. [Local
+comment](/home/sasha/linux-
+cve/fs/nfs/flexfilelayout/flexfilelayoutdev.c:361) · [Local error
+return](/home/sasha/linux-
+cve/fs/nfs/flexfilelayout/flexfilelayoutdev.c:418)
 
-**Local tree:** v7.3.6 (`git describe HEAD`; Makefile says 7.3.6).
+### Phase 1 — Commit message
 
-**Recommendation: backport.** When Fn+Space is pressed, the driver
-reports a key event that GNOME answers by toggling the keyboard
-backlight itself, which conflicts with the EC's own off/low/high cycle.
-Fn+Space has misbehaved this way since the driver was added in v6.18.
-The fix changes one line and adds a comment, applies cleanly to v7.3.6,
-was reviewed by the driver author, Hans de Goede and the subsystem
-maintainer, and was tested on the hardware. The risk is low and limited
-to one laptop model.
-
-## Phase 1: Commit message forensics
-- **1.1 Subject.** `platform: arm64: thinkpad-t14s-ec:`, verb "don't
-  send". It stops a key event that is wrong for this hardware.
-- **1.2 Tags.**
-  - Signed-off-by: David Stephenson (author) and Ilpo Järvinen (pdx86
-    maintainer).
-  - Reviewed-by: Sebastian Reichel (wrote the driver), Hans de Goede
-    (former pdx86 maintainer), Ilpo Järvinen.
-  - Link:
-    patch.msgid.link/20260825193556.133277-1-git@davidstephenson.net
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable tags. The body
-    says it was tested on a T14s Gen 6 (21N1, Snapdragon X Elite) with
-    GNOME.
-- **1.3 Body.** On Fn+Space the EC already steps the backlight off → low
-  → high. The driver reports that through `brightness_hw_changed`, then
-  also sends KEY_KBDILLUMTOGGLE. GNOME treats the key as "toggle", so it
-  calls `Keyboard.Toggle()` and sets the LED itself, overriding the EC.
-  The on-screen display bar also stays empty.
-- **1.4 Hidden fix?** It is an open bug fix for wrong hotkey behaviour,
-  though it is not described with "fix" wording.
-
-## Phase 2: Diff analysis
-- **2.1 Scope.** One file, +7/−1, in `t14s_ec_irq_handler()`. Six of the
-  added lines are a comment; the only code change is `fallthrough;` →
-  `break;`.
-- **2.2 Before and after.** Before, the `T14S_EC_EVT_KEY_FN_SPACE` case
-  called `t14s_kbd_bl_update()` and then fell through to
-  `sparse_keymap_report_event()`, which emitted KEY_KBDILLUMTOGGLE.
-  After, it calls `t14s_kbd_bl_update()` and stops. Every other key case
-  is unchanged.
-- **2.3 Bug type.** Logic and hardware interaction: the driver tells
-  userspace to do something the firmware has already done.
-- **2.4 Quality.** Trivially correct. `t14s_kbd_bl_update()` calls
-  `led_classdev_notify_brightness_hw_changed()` (line 348), and the LED
-  is registered with `LED_BRIGHT_HW_CHANGED` (line 354). The only
-  regression risk is that userspace no longer sees KEY_KBDILLUMTOGGLE
-  from this device.
-
-## Phase 3: Git history
-- **3.1 Blame.** Lines 488–494 come from 60b7ab6ce0309, "new driver"
-  (Sebastian Reichel, v6.18, `platform-drivers-x86-v6.18-1~25`). The bug
-  has existed since the driver was first added.
-- **3.2 Fixes: tag.** None. In effect the buggy code is 60b7ab6ce0309,
-  which is in this tree.
-- **3.3 File history.** The tree has the driver plus 29be646f75c4 (IRQ
-  race), 752630cb8c62, fc62cb6a3e11, 3c79c2e28a24 and fbab18baaf9a3.
-  Upstream, the commits around this one are e70b4921c51d7 (dev_err_probe
-  cleanup) and 4dd10fbbeb9c3 (treewide devm_kmalloc_obj); neither
-  touches this hunk.
-- **3.4 Author.** This is David Stephenson's only upstream commit in
-  drivers/platform, so it carries weight through the reviewers: the
-  driver author and two pdx86 maintainers.
-- **3.5 Dependencies.** None. It is a single-line change in the switch
-  statement.
-
-## Phase 4: Mailing list
-- **4.1** `b4 dig` found one version (v1, 2026-08-25) with no respins.
-  The thread has four messages: Hans de Goede gave a plain R-b,
-  Sebastian Reichel gave a plain R-b, and Ilpo applied it to review-
-  ilpo-next on 2026-09-18. The thank-you mail includes the boilerplate
-  note that fixes are mostly routed through for-next. There were no
-  NAKs, no concerns and no stable nomination.
-- **4.2 Recipients.** The author, Sebastian Reichel (driver author),
-  Hans de Goede, and platform-driver-x86@vger.
-- **4.3 Bug report.** No separate report; the author found it on their
-  own hardware.
-- **4.4 Series.** Standalone. `lei` on "thinkpad-t14s-ec" since August
-  shows only this patch and an unrelated dt-bindings series.
-- **4.5 Stable discussion.** None found.
-
-## Phase 5: Semantic analysis
-- **5.1** The only function touched is `t14s_ec_irq_handler()`.
-- **5.2** It is a threaded IRQ handler registered with
-  `devm_request_threaded_irq()` (line 593), and it runs on every EC
-  event.
-- **5.3** It calls `t14s_ec_read_evt()`, `t14s_kbd_bl_update()` →
-  `led_classdev_notify_brightness_hw_changed()`, and
-  `sparse_keymap_report_event()`.
-- **5.4 Reachability.** Any user pressing Fn+Space on the laptop
-  triggers it. Physical keypress only; there is no security angle.
-- **5.5 Precedent.** In `thinkpad_acpi.c` the TP_HKEY_EV_KBD_LIGHT case
-  (lines 11537–11557) only calls
-  `led_classdev_notify_brightness_hw_changed()` and returns false, "Key
-  events are suppressed by default hotkey_user_mask". When kbdlight is
-  supported, `kbdlight_init` adds `TP_ACPI_HKEY_KBD_LIGHT_MASK` to the
-  driver mask (line 5170). That confirms the commit's claim that the x86
-  ThinkPad driver handles this the same way. No other arm64 EC driver
-  sends KBDILLUM keys.
-
-## Phase 6: Local tree
-- **6.1** The buggy code is present here (lines 490–492,
-  `fallthrough;`).
-- **6.2** `git apply --check` of the upstream diff succeeds cleanly on
-  v7.3.6.
-- **6.3** No earlier fix for this is in the tree; 7de070313d444 is not
-  an ancestor of HEAD.
-
-## Phase 7: Subsystem
-- **7.1** drivers/platform/arm64: the EC driver for one laptop family.
-  Peripheral, but it is the stock Snapdragon X Elite ThinkPad.
-- **7.2** The arm64 EC drivers are under active development.
-
-## Phase 8: Impact and risk
-- **8.1 Who is affected.** Owners of the T14s Gen 6 Snapdragon (and
-  other boards using this EC driver) running GNOME or a similar desktop.
-- **8.2 Trigger.** Every Fn+Space press.
-- **8.3 Severity.** Low to medium. A hardware hotkey misbehaves (the
-  desktop fights the firmware's backlight cycle, and the OSD is wrong).
-  Nothing crashes and no data is lost.
-- **8.4 Benefit vs risk.** Clear user-visible benefit at very low risk.
-  Two caveats:
-  - Userspace that bound KEY_KBDILLUMTOGGLE from this device loses that
-    event.
-  - If `CONFIG_LEDS_BRIGHTNESS_HW_CHANGED` is off, nothing is sent to
-    userspace at all. The driver does not select it and it is not in the
-    arm64 defconfig. The EC still cycles the backlight in that case.
-
-## Phase 9: Synthesis
-**For:**
-- Real, reproducible, user-visible hotkey malfunction on supported
-  hardware.
-- One-line code change, tested on hardware, reviewed by the driver
-  author and two pdx86 maintainers.
-- Matches the long-standing thinkpad_acpi behaviour.
-- Applies cleanly with no dependencies and no follow-up fixes upstream.
-
-**Against:**
-- Not a crash or corruption fix.
-- Changes which input events userspace sees.
-- The maintainer routed it through for-next, but per the boilerplate
-  that is the default path for fixes now, so it says little.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| Obviously correct and tested | PASS (hardware-tested, three R-bs) |
-| Real bug | PASS (backlight hotkey conflicts with the firmware under
-GNOME) |
-| Important issue | PASS (functional hardware breakage that bothers
-users, though not a crash) |
-| Small and contained | PASS (+7/−1, one switch case) |
-| No new features or APIs | PASS (removes a spurious event) |
-| Applies to this tree | PASS (clean apply) |
+| 1.1 Subject | Subsystem `nfs/flexfile`, verb `fix`. Commit
+`4fa21ed1511a` corrects the documented failure return of the flexfiles
+data-server connection helper. |
+| 1.2 Tags | `Signed-off-by: Tigran Mkrtchyan
+<tigran.mkrtchyan@desy.de>` and `Signed-off-by: Anna Schumaker
+<anna.schumaker@hammerspace.com>`. These are the only trailers. The body
+names the originating commit directly. |
+| 1.3 Body | The author attributes the mismatch to `f06bedfa62d5`, which
+changed the failure return. The candidate reports no crash, reproduction
+steps, affected version, or user incident. |
+| 1.4 Hidden fix | The subject describes the full change. The diff edits
+one sentence of kernel-doc. |
 
-**Exception category:** close to a hardware-behaviour workaround or
-quirk for a specific laptop.
+### Phase 2 — Diff analysis
 
-## Verification
-- [Phase 1] `git show 7de070313d444` confirms the message and tags; it
-  sits at v7.4-rc1~47^2~189.
-- [Phase 2] Diff shows one `fallthrough;` → `break;` plus a comment. The
-  local file confirms `t14s_kbd_bl_update()` notifies hw_changed (line
-  348) and the LED is registered with `LED_BRIGHT_HW_CHANGED` (line
-  354).
-- [Phase 3] `git blame -L 488,494` gives 60b7ab6ce0309, the "new driver"
-  commit, contained in platform-drivers-x86-v6.18-1.
-- [Phase 3] `git log origin/master --grep=7de070313d44 --
-  drivers/platform/` finds no follow-up fixes. The author has no other
-  commits in drivers/platform.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread holds
-  R-bs from Hans de Goede and Sebastian Reichel and Ilpo's applied
-  notice for review-ilpo-next. No NAKs and no stable discussion.
-- [Phase 4] `lei` on "thinkpad-t14s-ec" since 2026-08 found no related
-  fixes or stable requests.
-- [Phase 5] `thinkpad_acpi.c` lines 11537–11557 and 5169–5170 confirm
-  the x86 driver suppresses the key and uses only
-  `brightness_hw_changed`.
-- [Phase 5] `git grep` finds no other arm64 EC driver emitting KBDILLUM
-  keys.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor`
-  shows the commit is not in the tree. `git apply --check` applies
-  cleanly.
-- [Phase 8] Kconfig shows the driver selects LEDS_CLASS but not
-  LEDS_BRIGHTNESS_HW_CHANGED.
-- UNVERIFIED: how KDE or other desktops handle the old double signal;
-  whether distro arm64 configs enable LEDS_BRIGHTNESS_HW_CHANGED;
-  whether any userspace depends on KEY_KBDILLUMTOGGLE from this device.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `fs/nfs/flexfilelayout/flexfilelayoutdev.c`,
+with one insertion and one deletion. The hunk edits the comment
+immediately above `nfs4_ff_layout_prepare_ds()`. |
+| 2.2 Before and after | The success description remains a connected
+data-server pointer. The failure description changes from `NULL` to an
+`ERR_PTR` value. The hunk contains no changed C statements. |
+| 2.3 Mechanism | This is a return-contract documentation error. Local
+mirror initialization failure uses the initial `-EAGAIN`. A failed
+connection supplies its status. Both reach `ds = ERR_PTR(status)` and
+then `return ds`. |
+| 2.4 Quality | The replacement describes both failure paths accurately.
+I rendered the documentation before and after the edit with `kernel-doc
+-Werror`. Both runs passed, and the corrected output describes the error
+pointer. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `95e2b7e95d43` introduced the `NULL` wording in 2016.
+`f06bedfa62d5` changed the failure assignment from `NULL` to
+`ERR_PTR(status)` in 2025. The mismatch first appeared in the v6.17
+mainline cycle. Ancestry checks place the change after v6.16 and in
+v6.17-rc1. |
+| 3.2 Originating commit | There is no `Fixes:` trailer. I followed the
+SHA in the body. `f06bedfa62d5` propagated connection errors so callers
+could recognize fatal failures and avoid a retry loop. It is an ancestor
+of local HEAD. |
+| 3.3 Related history | `5a46d2339a5a`, also in local HEAD, corrected
+remaining pointer checks in read-selection helpers. Later stripe and
+device-node changes altered the surrounding source. The documentation
+correction stands alone. |
+| 3.4 Author | Tigran Mkrtchyan authored both the error-propagation
+change and the read-selection follow-up. Local `MAINTAINERS` lists Anna
+Schumaker and Trond Myklebust for the NFS client. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:19335) |
+| 3.5 Dependencies | The semantic prerequisite is the error-pointer
+return already present here. The newer `mirror_ds` and `opnum` arguments
+visible in the upstream context are unnecessary for this edit. |
+
+### Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` recovered the October 2, 2026
+submission by author and subject after its patch-ID query returned a
+server error. `-a` found only v1. The downloaded thread contained one
+message, with no reviewer reply, objection, or stable nomination.
+[Original submission](https://lore.kernel.org/linux-
+nfs/20261002083748.2615982-1-tigran.mkrtchyan@desy.de/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify both NFS
+client maintainers as recipients and `linux-nfs` on Cc. Anna Schumaker
+committed and signed the patch. The record contains no separate
+`Reviewed-by` or `Tested-by` endorsement. |
+| 4.3 Bug report | The candidate has no `Link:` or `Reported-by:`
+trailer. The submission describes the stale sentence. An affected end-
+user count is unverified. |
+| 4.4 Series | The submission is a single, unnumbered `[PATCH]`. It
+contains the same one-line replacement as the commit, with context
+matching the local `fail_return` version of the helper. |
+| 4.5 Stable discussion | Targeted stable-archive searches found no
+discussion of this documentation patch. An earlier thread records an
+error-path concern about the original **executable** change. The related
+read-selection fix is present locally. [Earlier stable
+discussion](https://lore.kernel.org/stable/2025082830-repulsive-written-
+dc45@gregkh/) |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `nfs4_ff_layout_prepare_ds()` is the sole documented
+function. |
+| 5.2 Callers | The five direct callers are
+`ff_layout_choose_ds_for_read()`, `ff_layout_pg_init_write()`,
+`ff_layout_read_pagelist()`, `ff_layout_write_pagelist()`, and
+`ff_layout_initiate_commit()`. Each checks `IS_ERR(ds)`. The read and
+write pagelist paths also extract `PTR_ERR(ds)` to classify fatal
+errors. [Read selection](/home/sasha/linux-
+cve/fs/nfs/flexfilelayout/flexfilelayout.c:899) · [Read
+I/O](/home/sasha/linux-cve/fs/nfs/flexfilelayout/flexfilelayout.c:2258)
+· [Write I/O](/home/sasha/linux-
+cve/fs/nfs/flexfilelayout/flexfilelayout.c:2349) |
+| 5.3 Callees | The helper uses `ff_layout_init_mirror_ds()` and
+`nfs4_pnfs_ds_connect()` to prepare the connection. On failure it
+records a data-server error, sends a layout error, conditionally marks
+the layout for return, and encodes the status in the returned pointer. |
+| 5.4 Reachability | An NFS direct read can reach page I/O, pNFS read
+dispatch, `ff_layout_read_pagelist()`, and this helper. The
+documentation defect is visible separately by reading the source or its
+rendered kernel-doc. [pNFS read dispatch](/home/sasha/linux-
+cve/fs/nfs/pnfs.c:3210) |
+| 5.5 Similar patterns | The sibling file-layout helper
+`nfs4_fl_prepare_ds()` genuinely returns `NULL` on failure. Its comment
+matches its implementation. The proposed correction is specific to
+flexfiles. [Sibling helper](/home/sasha/linux-
+cve/fs/nfs/filelayout/filelayoutdev.c:247) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Defect present | `git describe HEAD` returned `v7.3.6`, consistent
+with the Makefile. The stale sentence is at line 361 and the error-
+pointer assignment at line 418 of the same local file. |
+| 6.2 Backport difficulty | Plain `git apply --check` on the committed
+diff fails because its surrounding `opnum` prose differs. The original
+posted patch passes `git apply --check` and applies cleanly to a copy of
+the local file. A three-way file merge of the upstream commit also
+succeeds. Both produce byte-identical output. |
+| 6.3 Related fixes | The local tree contains the return-value
+conversion and the read-selection follow-up. Inspection of HEAD and its
+rendered kernel-doc confirms the obsolete sentence persists. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, scoped to the NFS client’s pNFS
+flexfiles layout driver. Its build is controlled by
+`CONFIG_PNFS_FLEXFILE_LAYOUT`, which depends on `NFS_V4`.
+[Kconfig](/home/sasha/linux-cve/fs/nfs/Kconfig:129) |
+| 7.2 Activity | The latest 20 local `fs/nfs` commits include flexfiles
+retry, fallback, and striping fixes. The return convention is
+established in the local implementation and callers. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | The direct beneficiaries are developers
+reading or maintaining the stable flexfiles client. The documentation
+currently gives them the wrong failure test. |
+| 8.2 Trigger | Reading the source or rendering the function
+documentation exposes the defect. Ordinary file I/O can reach the
+helper. No runtime failure attributable to the stale sentence was
+identified. |
+| 8.3 Severity | **LOW**. The verified failure is inaccurate developer-
+facing documentation. All five current callers already recognize error
+pointers. |
+| 8.4 Risk and benefit | The benefit is modest and concrete: a reader
+can choose the correct failure test. Runtime regression risk is
+negligible because the verified backport changes only comment text. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The case for backporting is the demonstrably false
+return contract, a one-line correction, and a tested application to this
+checkout. The limitations are low severity, no demonstrated runtime
+impact, and the context mismatch in the committed diff. Independent
+runtime testing and the number of readers affected are unverified.
+Neither drives the decision.
+
+**9.2 Record:**
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both failure paths agree with
+the edit. The corrected kernel-doc rendered successfully. |
+| Fixes a real defect affecting users | PASS | The source and rendered
+documentation give readers an incorrect failure value. |
+| Fixes an important runtime issue | FAIL | Documentation severity is
+low. The executable retry and pointer-check fixes are separate commits.
+|
+| Small and contained | PASS | One comment line in one file. |
+| No new feature or API | PASS | The diff changes neither declaration
+nor implementation. |
+| Applies to the local tree | PASS | The posted equivalent applies
+cleanly. A three-way merge independently produced the same result. |
+
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial changes without user benefit.
+Here the changed word determines how a caller must test the result.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
+
+**9.4 Record:** Backport the one-line correction to v7.3.6. The original
+submission supplies the matching local context.
+
+### Verification
+
+- **Phase 1.** Path-limited subject lookup and `git show
+  --format=fuller` identified `4fa21ed1511a`, its body, author,
+  committer, and two trailers.
+- **Phase 2.** `git show --numstat --patch` confirmed `+1/−1`.
+  Inspection of both function bodies verified the return paths. Before-
+  and-after `tools/docs/kernel-doc -Werror` runs verified the rendered
+  text.
+- **Phase 3.** Line-limited `git blame`, `git show` on both functional
+  commits, release and HEAD ancestry checks, path-limited file and
+  author histories, and `MAINTAINERS` established provenance, release
+  timing, related fixes, and maintainer roles.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes.
+  Direct web opens failed, but the downloaded mbox supplied the message,
+  recipients, and posted diff. Lore archive queries checked revisions,
+  the candidate subject, and the earlier stable discussion.
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
+  inspection located the five callers, their error tests, pNFS dispatch,
+  connection handling, and the sibling helper.
+- **Phase 6.** Checked HEAD, the Makefile, local file history, and the
+  source itself. Tested plain patch application and a three-way file
+  merge. A byte comparison verified that the temporary backport differed
+  from HEAD by exactly the upstream sentence replacement.
+- **Phase 7.** Inspected the NFS Kconfig, Makefiles, maintainer entry,
+  and latest 20 local NFS commits.
+- **Phase 8.** Compared the complete candidate diff with the five caller
+  checks and the generated documentation. No kernel runtime test was
+  performed.
+- **Phase 9.** Compared those results with the local stable rules and
+  the documentation exception specified for this review.
 
 **YES**
 
- drivers/platform/arm64/lenovo-thinkpad-t14s.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ fs/nfs/flexfilelayout/flexfilelayoutdev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/arm64/lenovo-thinkpad-t14s.c b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-index e7acb66b77f22..1ff9b1fe7a582 100644
---- a/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-+++ b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-@@ -488,8 +488,14 @@ static irqreturn_t t14s_ec_irq_handler(int irq, void *data)
- 	case T14S_EC_EVT_NONE:
- 		break;
- 	case T14S_EC_EVT_KEY_FN_SPACE:
-+		/*
-+		 * Firmware already cycles the keyboard backlight
-+		 * (off / low / high). Notify userspace through the LED
-+		 * class only. Emitting KEY_KBDILLUMTOGGLE as well makes
-+		 * desktop environments toggle the LED a second time.
-+		 */
- 		t14s_kbd_bl_update(ec);
--		fallthrough;
-+		break;
- 	case T14S_EC_EVT_KEY_FN_F4:
- 	case T14S_EC_EVT_KEY_FN_F7:
- 	case T14S_EC_EVT_KEY_FN_4:
+diff --git a/fs/nfs/flexfilelayout/flexfilelayoutdev.c b/fs/nfs/flexfilelayout/flexfilelayoutdev.c
+index b10c6de2f6d59..f24f5873e51c2 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayoutdev.c
++++ b/fs/nfs/flexfilelayout/flexfilelayoutdev.c
+@@ -391,7 +391,7 @@ ff_layout_get_mirror_ds(struct pnfs_layout_hdr *lo,
+  * device error so that the server can tell which class of I/O the client
+  * was unable to send to the mirror.
+  *
+- * Returns a pointer to a connected DS object on success or NULL on failure.
++ * Returns a pointer to a connected DS object on success or an ERR_PTR value on failure.
+  */
+ struct nfs4_pnfs_ds *
+ nfs4_ff_layout_prepare_ds(struct pnfs_layout_segment *lseg,
 -- 
 2.53.0
 
