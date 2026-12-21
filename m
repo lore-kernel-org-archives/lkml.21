@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873401;
-	b=LDBqPzrtAUitYIshRdYWUUeY2e6OL0HIGUfqiMoHYH/0x66NvXX47sbAog842HBmDNV8
-	 kck6PSuICvzYdjqtLGL7hH3TXn8g2o4PvB9+4WQH/L0q3qo8KN1kukxpXMMlG/u67Dno1
-	 s+lXr+cd4MVbY5lU8H1Mo5gfhUtGvRfSTlF8FD3fkKbUiV+HgfwvpAcpsOZNo47+DBjjZ
-	 8UuhLP+5rP3mwdJvZUCTOQKJ9uNA3feIDGxddFOlAyrTmjsnREn1lPiBqLaN63MH49ESD
-	 EiXAZ7sDHLMxaQwgG9bMG7HKRpP6cp8WmfmPpv5HB/8LyRnwYKZ7mRWKn9FJnabfmbg==
+	t=1797873408;
+	b=FMLpWIeeOpeGLI/hyrmPs2NLXtYYYs1jc5rLIBtiakSkHHxrDQG2ngR+Ftl2+nGn4fuM
+	 uTO+Co1bzeNI07aYcAi1LHpiMS64FPlZ0wfBNqBwlWDyzj98Ayr15yteKeLK90dsIFyMv
+	 zy94C8WSa8284ct+vjD/e7Oltvtq/dNS+mm3C6i13txX3RMngy8WVYV4sOUxFHKI0UGp2
+	 MsQClkwnhLH7NKXYo0ssItJS0pHr7WFbK4zEOsAS/VcpKdPWwo9L4boTMsoPAKLsmzQbZ
+	 ew9hrqqDtnFUCmmlnevWNVy6uFzetLnQbRxSILUP4LHK+nG/mz8y3AqXAcTwtXm8LhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lIzskb97XTIM+RStIlA576CBX/RG1tUNbhgyqNvm8s8=;
-	b=oGo6zJf5nlxa7iLA0zPjdQK7lQcXrnIcIqbqRO8oSZWF7y9VJdmTLiqgBA4gIhGUwXHS
-	 pYVzAhhclw1ngeVU6yezp54K551dEP3BanV3taqKARuWxwAMDL4qXNPMCOE5gAAHDKMSi
-	 8dBrTD+i4P1T5HfFySimN7MSEqksG+FuKEjgwXO2Ld8WgDxZMLcjWSzWcla8kPon/T981
-	 2iPJQkZykaKXrsvpMBsajdHUtM/wybgur48+4xBuIEqA63hzXhLk22Z8t9Zp8ly7d/wXN
-	 3W3NX0wnbzfws5wTqKRDTQTxXW9mV+mAF7ieU6MIVtO4pfDpGkjM/HRebw5UNu7f0Qg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
+	b=QxoalnbsPie3GNeTPOOTtZRVoKAOZRu9OIOEB9f/godGsMkAkMrECtq3WSzQEdkJYtui
+	 3R2izJ5c/CI5AiPodmt60ShDXAJqEdZK/e5Qoxn6OQRqp7UKoX5Tl9YHX8+x/v3JVSGKv
+	 EaZL+r9B8i6uFsnFn/Kz+W5E5H/W01M8axh64g5s9GWdSAUxgeVHSGdTXbekuHY3amYNE
+	 KZ4cZZev5chf2TiScDwDOWY7+KOKDsLJMaZDO+HySEVajeTqrUrybNK+ezsbqIcJFuCn4
+	 /hpxi1x52peCLcipu/aWsUI8ARRMCu9/hFREj3Kwl0jSiRI9gpjWYG5N9lPLiprhBtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjo0ml9z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DD6606E11A;
-	Mon, 21 Dec 2026 17:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F9C607B8DA;
+	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjo0ml9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261A31F000E8;
-	Mon, 21 Dec 2026 17:16:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF53B1F000DE;
+	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873401;
-	bh=lIzskb97XTIM+RStIlA576CBX/RG1tUNbhgyqNvm8s8=;
+	s=k20260515; t=1797873407;
+	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bjo0ml9zrCpZkkGAo+KgGgMIyiC/IEDlO2chgyasiCLSCfMTAp+Y14X25z8d4hmPg
-	 XMdZSx4RwWNLVNIwr3PLESFCb68kBj+ePK2Oc8riCrjRMZV+gE8AsEzigIBf/DJCc/
-	 PAvB/89MgfEBKA9Mk+DzkoOj6dp9uUJoHdX/oMH1FszkAcGGZlWDnwRx5klswmPMbK
-	 U3ESOcDxkR3udEbR66q7/yxVm4+DwRyYlwh+S0x+b0Y7YdmdvPqplmbWMpDSlcUxAZ
-	 XMrvIpr8INRjd2Z3XHpP3N+arNPj1md3Egwe+TjmKaHq0eEdjS77S40QErGFqxn0aI
-	 v/Rm1QRdU/JDQ==
+	b=fCQngtxnbYW5vfPi9PP8qINdAdYo556Hh3ARljP7mED7imS/K18rOuHKm+qv9mgjp
+	 McIGGe1tPz6Xika5L03ljyS3Mhox7jr0K68XjXR9WXHEl3w73k4OuDRgdFUWXAY2uE
+	 /3VlCQ7z/ChkV4u+0MOjRhMi7LxEyYMp/pzDHXlh7Evc5ONG37ONBr64WiETMhk/Mw
+	 A+nLv0JonlJWoQT3yzKydPwc27N1Vc5lU1RzU6muP+rfSHe+lFYYiitpg4JEE9T569
+	 FMB54Va5sa4bXlt1wfZTjd8T8jkKxfoyOrgzBlKvXkzvordMz9fpmthuwmeKUP4/q7
+	 lBnUIBWNjSUcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	jlee@suse.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: mdio: realtek-rtl9300: suppress sysfs bind/unbind attributes
-Date: Mon, 21 Dec 2026 11:50:25 -0500
-Message-ID: <20261221171316.1184659-110-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: acer-wmi: Cycle platform profile on mode key 0x4
+Date: Mon, 21 Dec 2026 11:50:28 -0500
+Message-ID: <20261221171316.1184659-113-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,394 +66,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Markus Stockhausen <markus.stockhausen@gmx.de>
+From: Dennis Nilsson <kontakt@dennisnilsson.se>
 
-[ Upstream commit fe7a07ff5194e3b0168ca65c5e0ebde689eb73a9 ]
+[ Upstream commit d92df6048d22799d04c98616cc42f0601c0edcab ]
 
-The Realtek MDIO driver relies on devm managed resources for lifetime
-management and allocates its internal central controller structure
-otto_emdio_priv via devm_kzalloc(). This can lead to a use-after-free
-in the following sitauation:
+On some Nitro models using the Predator Sense v4 interface, such as the
+Nitro AN16-41, the mode key raises WMID_GAMING_TURBO_KEY_EVENT with
+key_num 0x4 instead of 0x5. The driver routes key_num 0x4 to
+acer_toggle_turbo(), which returns immediately on machines without
+ACER_CAP_TURBO_LED because WMID_gaming_get_u64() rejects the missing
+capability, so the key press is silently dropped.
 
-- If the driver is removed or unbound via sysfs the controller devm
-  cleanup is triggered immediately. A corrupt devicetree might produce
-  a load failure and a cleanup too.
-- However the MDIO buses are allocated with devm_mdiobus_alloc_size()
-  and are reference counted. So if a MAC driver still holds a reference
-  to a PHY device on the bus, the mii_bus will remain alive.
-- Any action that is run for the buses afterwards still relies on the
-  availability of the central priv structure. This will access already
-  freed memory.
+Only toggle turbo for key_num 0x4 when the turbo LED capability is
+present, and cycle the platform profile otherwise. Machines with the
+turbo quirk keep their current behaviour, and on every other machine
+key_num 0x4 was previously a no-op.
 
-There are multiple mitigations to choose from
+Tested on an Acer Nitro AN16-41 (BIOS V1.03), where the mode key sends
+the event payload 07 04 01 00 and now cycles the platform profile.
 
-- Clone all controller->priv data into the bus->priv structure.
-- disable sysfs bind/unbind attributes
-- Check for "bus->state != MDIOBUS_REGISTERED" in all callbacks
-
-This SoC-integrated MDIO controller cannot be physically hot-plugged
-and manual unbinding gives no benefit. The driver is usually
-integrated into the kernel and not loaded as a module. Avoid a
-complex driver rewrite (data duplication) for now and set
-suppress_bind_attrs to true to prevent unbinding via sysfs. This
-mitigates issues for the known use cases.
-
-Signed-off-by: Markus Stockhausen <markus.stockhausen@gmx.de>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20260831143439.2404484-7-markus.stockhausen@gmx.de
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
+Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-1-c2e7a0ee7303@dennisnilsson.se
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The one-line `suppress_bind_attrs` change should be applied to this
-7.3.6 tree. It closes a real use-after-free on sysfs unbind of the
-RTL9300 MDIO driver, and the buggy lifetime pattern is already in this
-checkout.
+The mode key on Nitro laptops like the AN16-41 does nothing in 7.3.6.
+This 7-line change fixes that and doesn't change any machine with the
+turbo button. It's a hardware workaround that stable takes regularly, so
+it should go in, along with its sibling DMI patch.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1**
-Record: [net: mdio: realtek-rtl9300] [suppress] [turn off sysfs
-bind/unbind for the Otto MDIO platform driver]. The verb is not "fix",
-but the body describes a use-after-free.
+- **1.1 Subject:** `platform/x86: acer-wmi`, verb "Cycle". It makes the
+  mode key work when it reports key_num 0x4. **Record:** a hardware key-
+  handling fix.
+- **1.2 Tags:**
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+  - Reviewed-by and Signed-off-by from Ilpo Järvinen, the platform/x86
+    maintainer.
+  - Link: patch.msgid.link `…-v1-1-…` (patch 1/2).
+  - "Assisted-by: LLM".
+  - **Record:** reviewed and merged by the maintainer; the author tested
+    it on the hardware.
+- **1.3 Body:** On the Nitro AN16-41 the mode key sends
+  `WMID_GAMING_TURBO_KEY_EVENT` with key_num 0x4. The driver sends 0x4
+  to `acer_toggle_turbo()`. That function returns at once without
+  `ACER_CAP_TURBO_LED`, so the key press is dropped. Tested on BIOS
+  V1.03 with payload `07 04 01 00`. **Record:** a hotkey that doesn't
+  work. No crash or corruption.
+- **1.4 Hidden fix?** **Record:** it's an open functional fix: the key
+  press is lost.
 
-**Step 1.2**
-Record: Tags in the applied commit: `Reviewed-by: Andrew Lunn
-<andrew@lunn.ch>`, `Link: https://patch.msgid.link/20260831143439.240448
-4-7-markus.stockhausen@gmx.de`, `Signed-off-by: Markus Stockhausen`,
-`Signed-off-by: Jakub Kicinski`. No `Reported-by`, no syzbot, no
-`Tested-by`, no `Cc: stable`. The original mailing-list copy of this
-same text also carries `Fixes: 24e31e4747698 ("net: mdio: Add RTL9300
-MDIO driver")`. That tag is absent from the candidate text presented
-here.
+## Phase 2: The diff
 
-**Step 1.3**
-Record: `otto_emdio_priv` is allocated with `devm_kzalloc()`. Sysfs
-unbind (and a failed probe) runs devm cleanup immediately. MDIO buses
-come from `devm_mdiobus_alloc_size()` and stay alive if a MAC still
-holds a PHY. Later bus operations dereference the freed controller
-private data. Symptom is a use-after-free, not a logged oops in the
-message. No affected-version range is stated. The author treats
-`suppress_bind_attrs` as a mitigation, and lists stronger alternatives
-(copy priv into each bus, or reject callbacks when `bus->state !=
-MDIOBUS_REGISTERED`).
-
-**Step 1.4**
-Record: This is a bug fix written as a mitigation. "suppress" plus the
-use-after-free description is the whole point of the change.
-
-## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: One file, `drivers/net/mdio/mdio-realtek-rtl9300.c`, one line
-added in `otto_emdio_driver.driver`. Scope is a single-file surgical
-change.
-
-**Step 2.2**
-Record: Before, the platform driver exposes sysfs `bind` and `unbind`.
-After, `suppress_bind_attrs = true` skips those attributes
-(`drivers/base/bus.c` only calls `add_bind_files()` when the flag is
-clear). Normal probe, MDIO read/write, and module unload are unchanged.
-`really_probe()` also skips `CONFIG_DEBUG_TEST_DRIVER_REMOVE` when the
-flag is set.
-
-**Step 2.3**
-Record: [use-after-free / lifetime] [MDIO bus objects are refcounted and
-can outlive the devm-managed `otto_emdio_priv` they point at. The patch
-does not free that pointer safely. It removes the sysfs unbind trigger.]
-
-In this tree the lifetime bug is present:
-
-- `otto_emdio_probe()` allocates `priv` with `devm_kzalloc()` and has no
-  `remove` callback.
-- `otto_emdio_probe_one()` stores `chan->priv = priv` in memory owned by
-  the `mii_bus`.
-- `otto_emdio_read_c22()` / `write_c22()` / `read_c45()` / `write_c45()`
-  call `otto_emdio_bus_to_priv()` and take `priv->lock` with no
-  `bus->state` check.
-- `__mdiobus_read()` calls `bus->read` with no state check.
-- `mdiobus_free()` only `put_device()`s the bus. A PHY that is still
-  referenced keeps the bus, because `device_add()` holds the parent and
-  that reference is dropped only in device release.
-- `phy_attach_direct()` does `get_device()` on the PHY and sets
-  `dev->phydev`. `phy_remove()` cancels the state machine and does not
-  call `phy_detach()`, so the netdev keeps the PHY.
-- Devres runs in reverse order, so bus unregister/free happens before
-  `priv` is freed. A later `phy_mii_ioctl()` `SIOCGMIIREG` path calls
-  `mdiobus_read()` on that bus and touches freed memory.
-
-**Step 2.4**
-Record: The line is obviously correct and is the usual driver-core way
-to mark a non-removable SoC device. Regression risk is limited to losing
-manual bind/unbind. It does not fix module removal or a probe that fails
-after a bus has already been registered and an external PHY reference
-has been taken. The author says those are outside the known cases: the
-controller is not hot-pluggable, and the driver is usually built-in.
-`phy_attach_direct()` also `try_module_get()`s a different bus owner,
-which blocks `rmmod` while a PHY from another module is attached.
+- **2.1 Scope:** One file, +7/−2, one function (`acer_wmi_notify()`).
+  **Record:** a small fix in one file.
+- **2.2 Before → after:**
+  - Before: key 0x4 always called `acer_toggle_turbo()`, which does
+    nothing when there's no turbo LED capability.
+  - After: key 0x4 still calls `acer_toggle_turbo()` when
+    `ACER_CAP_TURBO_LED` is set. Otherwise it calls
+    `acer_thermal_profile_change()` if `ACER_CAP_PLATFORM_PROFILE` is
+    set.
+  - Key 0x5 is unchanged.
+- **2.3 Category:** **Record:** (h) hardware workaround, routing a
+  firmware key event correctly.
+- **2.4 Quality:** **Record:**
+  - Obviously correct. Machines with `TURBO_LED` take exactly the same
+    path as before.
+  - On every other machine the 0x4 path did nothing before. It now
+    reaches an existing function that is already guarded by the
+    capability check.
+  - The new call is the same one the 0x5 branch already makes.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `priv = devm_kzalloc()` and the platform driver skeleton come
-from `24e31e4747698` ("net: mdio: Add RTL9300 MDIO driver", 2025-04-10,
-Chris Packham). That commit is an ancestor of HEAD. Later commits in
-this file refactor register access and add RTL931x; they do not add a
-remove path or `suppress_bind_attrs`.
-
-**Step 3.2**
-Record: The mailing-list patch has `Fixes: 24e31e4747698`. `git merge-
-base --is-ancestor 24e31e4747698 HEAD` succeeds. That commit introduced
-this driver and the devm lifetime pattern. No intermediate fix for
-unbind is in this file's history.
-
-**Step 3.3**
-Record: Recent history on this file is Markus Stockhausen's RTL9300/931x
-refactor (May–June 2026) plus `89a8a1eef2d44` (RTL931x C22 page
-selection). None of those commits is a prerequisite for this one line.
-The change is standalone, even though it was sent as part of a larger
-series.
-
-**Step 3.4**
-Record: Markus Stockhausen is the main recent author of this driver (15
-commits on `drivers/net/mdio/` in this tree). Andrew Lunn, the MDIO
-maintainer, reviewed the applied commit. Jakub Kicinski applied it.
-
-**Step 3.5**
-Record: No new helper or structure is required. `suppress_bind_attrs`
-exists in `include/linux/device/driver.h` in this tree. The patch can be
-applied on its own.
+- **3.1 Blame:** **Record:**
+  - Key 0x4 → turbo came from ca42c119fc6746 (v5.15 merge window).
+  - Key 0x5 → profile came from 6bb5153dfbaf8 (v6.8, PHN16-71).
+  - Both are in this tree.
+- **3.2 Fixes:** **Record:** none; ca42c119fc6746 effectively assumed
+  0x4 always means turbo.
+- **3.3 Related commits:** **Record:** this is patch 1/2. Patch 2/2 is
+  164de1f81266b, "Add support for Acer Nitro AN16-41", a DMI quirk that
+  reuses `quirk_acer_nitro_an515_58`. Patch 1 doesn't need patch 2 to
+  build or run.
+- **3.4 Author:** **Record:** an outside contributor; the maintainer
+  reviewed it.
+- **3.5 Dependencies:** **Record:** none.
+  - `acer_thermal_profile_change()` (line 2208), `has_cap()`,
+    `ACER_CAP_TURBO_LED` and `ACER_CAP_PLATFORM_PROFILE` all exist in
+    7.3.6.
+  - `acer_thermal_profile_change()` is defined before
+    `acer_wmi_notify()`.
 
 ## Phase 4: Mailing list
 
-`b4 dig` needs a commit that is in the local repository, and
-lore.kernel.org returned an Anubis challenge. The thread was read from
-MARC.
+- **4.1 Thread:** b4 dig found the v1 series, the only revision. The
+  cover letter says both patches were tested together on the AN16-41
+  running 7.0. Ilpo's b4-ty applied both to for-next on 2026-10-21.
+  **Record:** no objections, no NAKs, no stable nomination.
+- **4.2 Review:** **Record:** sent to the maintainers (Lee Chun-Yi, Hans
+  de Goede, Ilpo) and platform-driver-x86; reviewed by Ilpo.
+- **4.3 Bug report:** **Record:** none beyond the author's own hardware.
+- **4.4 Series:** **Record:** see 3.3; 2/2 is the matching DMI-quirk
+  patch.
+- **4.5 Stable history:** **Record:** nothing in queue-7.3. Stable has
+  taken similar acer-wmi patches before, e.g. support for Nitro
+  AN515-58, PH16-71 and PH18-71, "ignore backlight event", "ignore AC
+  events" and "support for P key on TM8372".
 
-**Step 4.1**
-Record: Cover letter and patch are on linux-netdev. Cover:
-https://marc.info/?l=linux-netdev&m=178820553233342 (2026-08-31, `[PATCH
-net-next v15 00/13]`). This change is "net: mdio: realtek-rtl9300:
-suppress sysfs bind/unbind attributes" in that series. The series went
-through v1–v15 while adding RTL838x/RTL839x support. The unbind problem
-showed up in review: v8 tried to keep `priv` alive until the last bus
-was released; v11 dropped that as too complex and switched to
-`suppress_bind_attrs`; v13 reworded the text to say the mitigation is
-enough for now; v14 added the `Fixes:` tag. The submitted v15 diff
-matches the candidate. No NAK is visible in the cover-letter changelog.
+## Phase 5: Code analysis
 
-**Step 4.2**
-Record: The series was sent to netdev and reviewed by Andrew Lunn across
-revisions (his comments are in the cover-letter changelog). The applied
-commit carries his `Reviewed-by`. The individual v15 mail body retrieved
-from MARC does not yet contain that trailer; it was recorded on the
-applied commit. Jakub Kicinski's `Signed-off-by` is the maintainer
-apply.
+- **5.1 Function:** **Record:** `acer_wmi_notify()`.
+- **5.2 Caller:** **Record:** the WMI event notify handler, which runs
+  on every firmware hotkey event.
+- **5.3 Callee:** **Record:** `acer_thermal_profile_change()` either
+  calls `platform_profile_cycle()` (`cycle_gaming_thermal_profile`
+  defaults to true) or toggles turbo through the WMI misc setting.
+- **5.4 Reachability:** **Record:** a physical key press on an affected
+  machine.
+- **5.5 Others affected:** **Record:** machines that have the platform
+  profile but no turbo LED.
+  - Through DMI: AN515-58, PHN16-71, PH16-71 and PH18-71.
+  - Anyone loading the driver with `predator_v4=1`.
+  - On these, a 0x4 event used to do nothing and now cycles the profile.
+    Whether their firmware ever sends 0x4 is not verified.
 
-**Step 4.3**
-Record: There is no bugzilla, syzbot, or user crash report. The use-
-after-free was found during review of the net-next series (changelog
-credits Sashiko). Severity in the writeup is a use-after-free if the
-driver is unbound while a MAC still holds a PHY.
+## Phase 6: This tree (v7.3.6)
 
-**Step 4.4**
-Record: The other 12 patches add RTL83xx support, polling, page
-tracking, and PHY attach/detach hooks. They are feature work and are not
-needed for this line. This patch's `Fixes:` target is the original
-driver, which is already in 7.3.6.
-
-**Step 4.5**
-Record: No stable-list discussion was retrieved. Lore search was
-blocked. Nothing in the netdev cover letter says the patch should be
-kept out of stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: The only modified function-level object is the
-`otto_emdio_driver` initializer. No function body changes.
-
-**Step 5.2**
-Record: `module_platform_driver()` registers it. Unbind is reached from
-sysfs `unbind` (`drivers/base/bus.c`) and from
-`CONFIG_DEBUG_TEST_DRIVER_REMOVE` in `really_probe()`
-(`drivers/base/dd.c`). Callers of the vulnerable bus ops are phylib:
-`mdiobus_read()` / `mdiobus_c45_read()`, including `phy_read()` and
-`phy_mii_ioctl()`.
-
-**Step 5.3**
-Record: After the flag is set, driver core simply omits the bind/unbind
-sysfs files. No new callees.
-
-**Step 5.4**
-Record: Reachable from userspace. Root can write the platform device
-name to `/sys/bus/platform/drivers/mdio-rtl9300/unbind` while a switch
-port netdev still has `phydev` set. A later `SIOCGMIIREG` ioctl reads
-the bus. Unprivileged users cannot unbind the driver.
-
-**Step 5.5**
-Record: No other MDIO driver under `drivers/net/mdio/` sets
-`suppress_bind_attrs` in this tree. The same devm-priv-versus-
-refcounted-bus pattern is specific to this driver's `chan->priv`
-pointer.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`, tagged 2026-11-23). `drivers/net/mdio/mdio-realtek-
-rtl9300.c` exists. `suppress_bind_attrs` is not set. The use-after-free
-pattern has been here since the driver was added in 2025, well before
-v7.3 (2026-10-18).
-
-**Step 6.2**
-Record: Clean apply with a line offset. The upstream hunk is around line
-827; this file has the same `otto_emdio_9310_info` / `otto_emdio_ids` /
-`otto_emdio_driver` block at lines 727–765. No conflicting local change.
-
-**Step 6.3**
-Record: `git log --grep='suppress_bind' -- drivers/net/mdio/
-drivers/net/phy/` found nothing. This bug is not already fixed here.
+- **6.1 Code present:** **Record:** yes, the same 0x4/0x5 code at lines
+  2532–2537.
+- **6.2 Applies:** **Record:** `git apply --check` succeeds (offset
+  −34). Patch 2/2 also applies cleanly.
+- **6.3 Already fixed:** **Record:** no other fix for this is in the
+  tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: [networking / MDIO, `drivers/net/mdio`] [PERIPHERAL].
-`MDIO_REALTEK_RTL9300` depends on `MACH_REALTEK_RTL || COMPILE_TEST`.
-Users are RTL9300/9310 switch SoCs.
-
-**Step 7.2**
-Record: The file is actively reworked (about 30 commits since the driver
-was added, mostly 2026). The lifetime bug is original, not an accident
-of last month's refactor.
+- **7.1 Criticality:** **Record:** platform/x86 laptop driver,
+  PERIPHERAL.
+- **7.2 Activity:** **Record:** active; 7 acer-wmi commits went into
+  mainline after v7.3.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. Only systems that bind `realtek,rtl9301-mdio`
-or `realtek,rtl9311-mdio`.
+- **8.1 Who is affected:** **Record:** Acer Nitro/Predator v4 laptops
+  with no turbo LED whose mode key sends 0x4. In 7.3.6 the AN16-41 needs
+  `predator_v4=1` unless 164de1f81266b is also taken.
+- **8.2 Trigger:** **Record:** every press of the mode key.
+- **8.3 Severity:** **Record:** LOW-MEDIUM. A dead hardware key, no
+  crash.
+- **8.4 Risk vs benefit:** **Record:** low benefit and very low risk.
+  - Benefit: the key works on real hardware.
+  - Risk: turbo machines are untouched, and elsewhere only a do-nothing
+    path changes, using an existing function that is already guarded by
+    a capability check.
 
-**Step 8.2**
-Record: Trigger is root unbinding `mdio-rtl9300` through sysfs while a
-MAC holds a PHY, or a debug kernel with
-`CONFIG_DEBUG_TEST_DRIVER_REMOVE`. Ordinary traffic does not hit it.
-Unprivileged users cannot trigger it.
+## Phase 9: Decision
 
-**Step 8.3**
-Record: [use-after-free in MDIO read/write, mutex and regmap on freed
-`otto_emdio_priv`] [HIGH]. That is an oops if the path is taken. It is
-not a default-boot crash.
-
-**Step 8.4**
-Record: Benefit is closing a real oops on a supported unbind interface
-for hardware that cannot be hot-unplugged. Risk is one boolean in the
-driver initializer. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: use-after-free on a concrete sysfs operation; one line; `Fixes:`
-target is in this tree; context matches; MDIO maintainer reviewed it;
-netdev maintainer applied it; failure mode is an oops.
-
-Against: no user or syzbot report; the author calls it a mitigation and
-left probe-failure and a full lifetime rewrite unfixed; the patch rode
-along in a net-next feature series; only root can hit the path this
-change closes.
-
-Unresolved: lore itself could not be fetched (Anubis). Andrew Lunn's
-review mail was not retrieved separately; his `Reviewed-by` is taken
-from the applied commit message. No stable-list thread was found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. One boolean, standard driver-core
-   flag, maintainer review. No runtime test report is in the message.
-2. Fixes a real bug that affects users? PASS. Sysfs unbind of a bound
-   MDIO controller frees `priv` while phylib can still call `bus->read`.
-3. Important issue? PASS. Use-after-free, severity high, root-triggered,
-   narrow hardware.
-4. Small and contained? PASS. One line, one driver.
-5. No new features or APIs? PASS. It removes a userspace unbind
-   interface that the driver cannot implement safely.
-6. Can apply to this tree? PASS. Same driver struct, bug present, no
-   missing dependency.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as a normal bug fix.
-
-**Step 9.4**
-This tree still has the broken lifetime. The patch is the small,
-contained way to stop the unbind path that actually reaches it. The rest
-of the v15 series should not come with it.
+- **9.1 Evidence:**
+  - For: tiny, reviewed by the maintainer, tested on hardware, in the
+    workaround category stable takes for this driver, applies cleanly.
+  - Against: not a crash or security fix. On its own it only helps
+    `predator_v4=1` users until the DMI quirk is also taken.
+  - Unresolved: whether other non-turbo v4 models ever send 0x4.
+- **9.2 Stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (dead mode key).
+  3. Important issue: borderline; it's hardware enablement for a
+     specific machine.
+  4. Small and contained: PASS (+7/−2).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category:** hardware workaround for a specific
+  laptop's firmware key reporting.
+- **9.4 Verdict:** backport it, ideally together with 164de1f81266b so
+  the AN16-41 works without a module parameter.
 
 ## Verification
 
-- [Phase 1] Parsed the candidate subject and body. Tags present:
-  Reviewed-by Andrew Lunn, Link to `20260831143439.2404484-7`, SOB
-  Markus Stockhausen and Jakub Kicinski. No Reported-by, syzbot, Tested-
-  by, or Cc: stable.
-- [Phase 1] MARC copy of that patch (`m=178821427442201`) matches the
-  body and the one-line diff, and includes `Fixes: 24e31e4747698`.
-- [Phase 2] Local driver: `devm_kzalloc` of `priv` at line 667,
-  `chan->priv = priv` at line 547, bus ops at lines 381–428, no
-  `.remove`, no `suppress_bind_attrs`.
-- [Phase 2] `mdiobus_free()` is `put_device()` (`mdio_bus_provider.c`);
-  `devm_mdiobus_*` release order is unregister then free
-  (`mdio_devres.c`).
-- [Phase 2] `phy_remove()` does not call `phy_detach()`;
-  `phy_attach_direct()` does `get_device()` and sets `dev->phydev`.
-  `phy_mii_ioctl()` `SIOCGMIIREG` calls `mdiobus_read()` with no bus-
-  state check.
-- [Phase 2] `bus.c` skips bind/unbind files when `suppress_bind_attrs`
-  is set. `really_probe()` skips test-remove when the flag is set.
-- [Phase 3] `git blame` on the probe allocation and driver struct:
-  introduced by `24e31e4747698` (2025-04-10). `git merge-base --is-
-  ancestor 24e31e4747698 HEAD` is true.
-- [Phase 3] `git log --oneline -30 -- drivers/net/mdio/mdio-realtek-
-  rtl9300.c` shows no prior unbind fix. Author log shows Markus
-  Stockhausen as the recent driver author.
-- [Phase 4] MARC cover letter `m=178820553233342`: net-next v15 of 13,
-  changelog v8 lifetime fix, v11 switch to `suppress_bind_attrs`, v14
-  `Fixes:` tag. Lore and patchwork fetches returned 403 (Anubis). `b4
-  dig` was not usable: the commit is not in this repository.
-- [Phase 5] Call path checked in `mdio_bus.c`, `phy.c`, and
-  `include/linux/phy.h` (`phy_read` -> `mdiobus_read`).
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6. Driver
-  struct at lines 759–765 matches the hunk context. `git log
-  --grep=suppress_bind` on the MDIO/PHY directories is empty.
-- [Phase 7] `MDIO_REALTEK_RTL9300` is `tristate`, depends on
-  `MACH_REALTEK_RTL || COMPILE_TEST`.
-- [Phase 8] Failure mode is a use-after-free on root sysfs unbind, not a
-  default boot path.
-- UNVERIFIED: The separate mail where Andrew Lunn added `Reviewed-by`
-  was not fetched. No stable@vger archive hit was retrieved.
+- [Phase 1] Read the commit message of d92df6048d227 in `origin/master`.
+  It is in tag `platform-drivers-x86-v7.4-1`.
+- [Phase 2] Read the diff against the local code.
+  `WMID_gaming_get_u64()` returns `AE_BAD_PARAMETER` without the
+  capability, so `acer_toggle_turbo()` returns −1 and does nothing.
+- [Phase 3] `git blame` lines 2532–2537: ca42c119fc6746 (v5.15) and
+  6bb5153dfbaf8 (v6.8). Listed v7.3..origin/master: the sibling patch is
+  164de1f81266b.
+- [Phase 4] `b4 dig -a`: only v1. Saved the thread mbox: cover letter
+  says tested on 7.0; Ilpo applied it; no NAKs and no stable mention.
+- [Phase 5] Read `acer_thermal_profile_change()`, `set_quirks()`,
+  `find_quirks()` and the DMI table to get the list of affected models.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` passes for
+  both patches. Grepped `~/stable-queue` and found nothing for this
+  commit.
+- [Phase 7/8] Looked at acer-wmi patches already in stable releases to
+  compare with past decisions.
+- UNVERIFIED: no compile test. Correctness was checked by reading: every
+  symbol used is in scope. Also unverified whether AN515-58, PHN16-71,
+  PH16-71 or PH18-71 firmware ever sends key_num 0x4.
 
 **YES**
 
- drivers/net/mdio/mdio-realtek-rtl9300.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/platform/x86/acer-wmi.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/mdio/mdio-realtek-rtl9300.c b/drivers/net/mdio/mdio-realtek-rtl9300.c
-index 9ce2b78075320..7ff82cfacfe09 100644
---- a/drivers/net/mdio/mdio-realtek-rtl9300.c
-+++ b/drivers/net/mdio/mdio-realtek-rtl9300.c
-@@ -761,6 +761,7 @@ static struct platform_driver otto_emdio_driver = {
- 	.driver = {
- 		.name = "mdio-rtl9300",
- 		.of_match_table = otto_emdio_ids,
-+		.suppress_bind_attrs = true,
- 	},
- };
- 
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 5b5fdc939d9cc..3b81675effdad 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -2539,8 +2539,13 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
+ 		acer_kbd_dock_event(&return_value);
+ 		break;
+ 	case WMID_GAMING_TURBO_KEY_EVENT:
+-		if (return_value.key_num == 0x4)
+-			acer_toggle_turbo();
++		if (return_value.key_num == 0x4) {
++			/* Models without a turbo button report their mode key as 0x4 */
++			if (has_cap(ACER_CAP_TURBO_LED))
++				acer_toggle_turbo();
++			else if (has_cap(ACER_CAP_PLATFORM_PROFILE))
++				acer_thermal_profile_change();
++		}
+ 		if (return_value.key_num == 0x5 && has_cap(ACER_CAP_PLATFORM_PROFILE))
+ 			acer_thermal_profile_change();
+ 		break;
 -- 
 2.53.0
 
