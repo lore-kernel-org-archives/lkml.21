@@ -1,75 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819528;
-	b=pDdiHMa4GIiyI2vZvosPh64r0BArm4Aj/5dGq2/fpyXX4T/YRyjmRgD4vfaF3wHabALm
-	 igVhmeQfLSB/xEPwn3weaxXMj7tDqRJmBWNA4zpvHPEIavkEJQE03ny7OPBFQenrjf8bR
-	 C8JeLCDvxXogFCQ4s8AXCkRvVNPRy8WYk3X+B75YV1Zf+50QY47GBjDe41njGWJsPtZzq
-	 kZOpy4PgYogVry0CsNrpJhubPPiRwYJkBAPitQ5rKiEU3+JRpEvbj+QMeXfj4W+UL2vVN
-	 7CzC7uBD3Wbe++/5VevlMWEpDDUQ9bAKOI1W6SlzGLf/z3XDRAsaPel3pV2vruSanbQ==
+	t=1797819537;
+	b=UanBGURlgaFiktpBd7flO50mwqAA0K72OsxpSFL9brnIhCJOd149rE4PMf2Zn6rlxJg3
+	 aXcP0vvZH3JoH/1Ou+6SLhR332RJ8QuFsr4fBPiay+SC440Qd+Txr9O7Q2ES4zrLaL5TE
+	 vRzM/POkAbXJCGex1+0qe+YZFWNFXR12dKFMGuvcbfjXBkyHLiqTX7liVKOovZmpSrB3A
+	 AIniKcBRh/rwMJf+TkIWI5w8V+fcpfJJTeHxb4Yz2ahGbyJW1AKd6G/viyMBghN7BT4Si
+	 B8pkal/ihZCmkoBLQDmPy2pgHnLQvq8ovbbxUsnVUWdptEgbUQI8QEJMltGOmfDuCZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819528;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EaNrhXLKo6lpYtA7f5ITiv9t5/dcRNDiPj4Ipj8AvzE=;
-	b=NuOqXvjd/k98LJmjbWXDJhxYl3CrhNSUyAcNdhe2k+DQwNhuv2RWO8HfsYRmc2/qBT5S
-	 FqSpK9cGDUxhqDWmDT418+ewyLI9HJ96137nJoZaGd+AZxhdwM0IbtJfKA5YxHgpZYROD
-	 oCK0u2lkXF8HMrH6aDl4UlQhlCIAKZh10FFV1O30/U/L19aCDyjfgRk4jBqVUf3Daq5mz
-	 Ae71OrXMoFgyGUEAzcWt1Bu91V5ZnLcrwKNvWg2BCwLm7q9QywrJRhc9LMQPiXyK2rBia
-	 NBwiM8oIjC/yGtzC4FQSJPGZiC0N9HqsqxccCwM3qLDTiA9wbR0wisYN62htGzEsnUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819537;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
+	b=1BuQXs3KZdGGVeNZyXFBj+aT3IHCqHhqarcUWTJyPtt6mMkec0MKNy4k+KveI3EIhyIQ
+	 Z8v6nmhWhL0qpTV683Eti4bAM3w+lJyITk4yt2XDy/A9naG1ggqEMRXXa0ShaHWbYj4lT
+	 FGt8fFOYqlS+eivFYO9z9T7dAA9N4dgzfi+PHWKukFJjVyIJ8TW6vZhZQ2ffVcqa2M+iL
+	 e740sjCvGOxcCt3zk/fCQbF7qWB1j8HF3bpy9ROQQeZqpGaXzIq/SFmtRwz+c8TqIq1Be
+	 ZclyFfFiwz6lobO6CVAlq5/y0eXe+YfGBTumjVGfPTAEMF0/wdc3fMJc9rhh//6sgrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=52.229.205.26
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91E41606A31A;
-	Mon, 21 Dec 2026 02:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R1nLt5cW;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D372606A31A;
+	Mon, 21 Dec 2026 02:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D372606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R1nLt5cW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=EaNrhXLKo6lpYtA7f5ITiv9t5/dcRNDiPj4Ipj8AvzE=;
-	b=q1D1P6XbXAu+YW8D/fnNk+2DbxYrus0p8r/yTrLRJAM+wX6I6/Vrr18WRWNU3O
-	1cwzyqG6eIWLAZVhNFm8Hzy1vZ74mn8IB8Otbc/QNFmwJLBiowEOApbxHp5yM1/9
-	8wr44BK9wg76NOBATLlCHVa5Kcme1xoT3TC1oXl6yw8t8=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2XutwjChrfG8OAA--.48061S2;
-	Mon, 21 Dec 2026 10:18:25 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Elad Nachman <eladv6@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>,
-    netdev@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH net v2] net: marvell: prestera: Fix double destruction of FIB
- hash tables
-Message-ID: <179781948576.20564.667073585469090929@stu.xidian.edu.cn>
-Date: Mon, 21 Dec 2026 10:18:05 +0800
-X-CM-TRANSID:BbQMCkC2XutwjChrfG8OAA--.48061S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGw48ZF17tr1kCw4rCryrXrb_yoW5Kr48pa
-	y0kFWayr17t3y8Z397J3yxZFyrXan8X3yjgw4kCw4Sva18Gr9rAryUua4xWFnxJr48Zry2
-	qr4Y93WDursxXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
-	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v
-	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
-	4UMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
-	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
-	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUb9NVDUUUUU=
-	=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUOCWsn6oIwGwAAsM
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797819536; x=1829355536;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
+  b=R1nLt5cWLdpA53GmhrPfzOze3vLZ0RWCeu5w1ccVWI5ulG2xkBsVeLa+
+   6TY99pfYAvMSWpGdVL0NXtwGml5OujiX2Jwvb+U2HzqjvjsnxQVKiokxc
+   tgTTFB5L5c92nT1Uo/M1H5SZ4BTgOtE+rLb2GyNITRa+ahiIOHxid7CVg
+   zPno7ZnwodJrYUX9UDRlimvyffW6hgcy6z7VkcN15/ocdAfJIRD8wX/z8
+   9RE8v9L2u2EVuhu2k5zI6UKkwqfCblKFVby2VZ+gkK7ydeoQrwLirwqlr
+   P0AmlLvKfXz7rF9xPrBGzKHWnWPNBLyb999nEe8aZKjsQ9PYT1HQc0WBI
+   g==;
+X-CSE-ConnectionGUID: r4kR03OdSO+CNg73c8De6Q==
+X-CSE-MsgGUID: gQxAc84tQimoZWSLelztIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6859799"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6859799"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:18:56 -0800
+X-CSE-ConnectionGUID: 4M9m3OIUSBKwSBTKb8ub7A==
+X-CSE-MsgGUID: UEIAPZ+4RNGMO9vIXguREQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18649221"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 20 Dec 2026 18:18:53 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfSzD-000000000IR-0BbL;
+	Mon, 21 Dec 2026 02:18:51 +0000
+Date: Mon, 21 Dec 2026 03:18:10 +0100
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
+	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Atish Patra <atish.patra@linux.dev>,
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
+Message-ID: <20261221030859.YsiqIVo5-lkp@intel.com>
+References: <20261220140727.1258131-8-clement.leger@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,71 +88,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
 
-KASAN reported a use-after-free in prestera_router_fini() during
-QEMU fuzzing. The free stack points to prestera_k_arb_abort(), which
-already destroys kern_fib_cache_ht. Code review showed the same
-problem with fib_ht in prestera_router_hw_fini().
+Hi Clément,
 
-Both paths call rhashtable_free_and_destroy() with a callback and
-then call rhashtable_destroy() on the same table. The first call
-frees both the entries and the bucket table. The second call reads
-the freed bucket table and can free it again.
+kernel test robot noticed the following build errors:
 
-Remove both redundant calls to rhashtable_destroy(). Keep the separate
-cleanup of kern_fib_cache_ht on the prestera_router_init() error path
-because it does not call prestera_k_arb_abort().
+[auto build test ERROR on kvm/next]
+[also build test ERROR on linus/master v7.4 next-20261218]
+[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kvm/linux-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-AI assisted with code review and drafting. Compile-tested on x86_64
-with allmodconfig and allyesconfig. No hardware, reproducer or kernel
-selftests were run on the patched kernel.
+url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
+base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
+patch link:    https://lore.kernel.org/r/20261220140727.1258131-8-clement.leger%40linux.dev
+patch subject: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
+config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261221/20261221030859.YsiqIVo5-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221030859.YsiqIVo5-lkp@intel.com/reproduce)
 
-Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@kernel.org
-Fixes: 333fe4d033fa ("net: marvell: prestera: Add strict cleanup of fib arbiter")
-Fixes: 1e7313e83ef7 ("net: marvell: prestera: Add cleanup of allocated fib_nodes")
-Cc: stable@vger.kernel.org
-Reviewed-by: Elad Nachman <eladv6@gmail.com>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
-v2:
-  - Combine the two fixes as requested by Jakub Kicinski.
-  - Explain how the second destroy can also double-free the bucket
-    table. The code changes are identical to the two v1 patches.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221030859.YsiqIVo5-lkp@intel.com/
 
-v1:
-  https://lore.kernel.org/netdev/20261216062550.2959-1-23159100078@stu.xidian.edu.cn/
-  https://lore.kernel.org/netdev/20261216062550.2959-2-23159100078@stu.xidian.edu.cn/
+All errors (new ones prefixed by >>):
 
- drivers/net/ethernet/marvell/prestera/prestera_router.c    | 1 -
- drivers/net/ethernet/marvell/prestera/prestera_router_hw.c | 1 -
- 2 files changed, 2 deletions(-)
+>> arch/riscv/kvm/vcpu_pmu.c:333:46: error: use of undeclared identifier 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
+     333 |         if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
+         |                                                     ^
+   arch/riscv/kvm/vcpu_pmu.c:954:31: error: use of undeclared identifier 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
+     954 |         return kvm_sbi_sse_add_event(SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW,
+         |                                      ^
+   2 errors generated.
 
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router.c b/drivers/net/ethernet/marvell/prestera/prestera_router.c
-index 0c4f462baa6ef44deea97236b8c8066a0becc4f0..5d958e0737c7390a99c6d84e97cc1eaeac4cd3e8 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_router.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_router.c
-@@ -1636,7 +1636,6 @@ void prestera_router_fini(struct prestera_switch *sw)
- 	prestera_k_arb_abort(sw);
- 
- 	kfree(sw->router->nhgrp_hw_state_cache);
--	rhashtable_destroy(&sw->router->kern_fib_cache_ht);
- 	prestera_router_hw_fini(sw);
- 	kfree(sw->router);
- 	sw->router = NULL;
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
-index ccf6cf98920f2f5fbe93aae3b28e0c81610be37d..63d34468abe49760f7b587acc466523f088c5ce9 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
-@@ -102,7 +102,6 @@ void prestera_router_hw_fini(struct prestera_switch *sw)
- 				    prestera_fib_node_destroy_ht_cb, sw);
- 	WARN_ON(!list_empty(&sw->router->vr_list));
- 	WARN_ON(!list_empty(&sw->router->rif_entry_list));
--	rhashtable_destroy(&sw->router->fib_ht);
- 	rhashtable_destroy(&sw->router->nexthop_group_ht);
- 	rhashtable_destroy(&sw->router->nh_neigh_ht);
- }
+
+vim +/SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW +333 arch/riscv/kvm/vcpu_pmu.c
+
+   296	
+   297	static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
+   298					   struct perf_sample_data *data,
+   299					   struct pt_regs *regs)
+   300	{
+   301		struct kvm_pmc *pmc = perf_event->overflow_handler_context;
+   302		struct kvm_vcpu *vcpu = pmc->vcpu;
+   303		struct kvm_pmu *kvpmu = vcpu_to_pmu(vcpu);
+   304		struct riscv_pmu *rpmu = to_riscv_pmu(perf_event->pmu);
+   305		u64 period;
+   306	
+   307		/*
+   308		 * Stop the event counting by directly accessing the perf_event.
+   309		 * Otherwise, this needs to deferred via a workqueue.
+   310		 * That will introduce skew in the counter value because the actual
+   311		 * physical counter would start after returning from this function.
+   312		 * It will be stopped again once the workqueue is scheduled
+   313		 */
+   314		rpmu->pmu.stop(perf_event, PERF_EF_UPDATE);
+   315	
+   316		/*
+   317		 * The hw counter would start automatically when this function returns.
+   318		 * Thus, the host may continue to interrupt and inject it to the guest
+   319		 * even without the guest configuring the next event. Depending on the hardware
+   320		 * the host may have some sluggishness only if privilege mode filtering is not
+   321		 * available. In an ideal world, where qemu is not the only capable hardware,
+   322		 * this can be removed.
+   323		 * FYI: ARM64 does this way while x86 doesn't do anything as such.
+   324		 * TODO: Should we keep it for RISC-V ?
+   325		 */
+   326		period = -(local64_read(&perf_event->count));
+   327	
+   328		local64_set(&perf_event->hw.period_left, 0);
+   329		perf_event->attr.sample_period = period;
+   330		perf_event->hw.sample_period = period;
+   331	
+   332		set_bit(pmc->idx, kvpmu->pmc_overflown);
+ > 333		if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
+   334			kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
+   335	
+   336		rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
+   337	}
+   338	
+
 -- 
-2.34.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
