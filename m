@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822493;
-	b=LwjGhteNXyvuFySGMjCP0TS3TgkMq1uSJbiVlGT+DX+ZD2BexHsCPQ+jyOlaWYwHnC20
-	 Pv5VT18EVDU4DdYpIlljZudVt5aBE45yD+Wf681UybYPyq2EFezZ6TKV6IaX0zgkqPLwf
-	 at3PtoIiBw8WyLVd9n997HKVQlRxkzf5I8q+XNxVJ2YXCvB/d2ch9Sk2PsAizOaM7IVq/
-	 PtOcwo8Jx0EoXjZNIXSBHxEpekw3bKkEgSNe2u0nuQ+OKJ7nJTDIe+Rc+8Ruk31AMDZRu
-	 VjD0k3bXIsl/GDv4oRLedASlA4aTCTR6YLA4rlAbEL9bEpC56aw99HqzPu0ygVCBSjA==
+	t=1797822495;
+	b=E0petHIn842uIn16niKzPoBbiCB4nQCtgA90aD/jKWd1pZmj0+LKpeNffoCg6qrhpKIa
+	 v3sr+JIOrd696TJk25aI8gAp55bXSqI+2b6hmcVIM9tKJHgbzKozt72lzh4oKO1NmvYj5
+	 FJ2/PxKK0e6WnjL7PDldJyv4fnccTCMr1H+qtOiFGaV/LzULP+PTsMKFYJORNcVXAqQOe
+	 8LbX60hqydumcrFT24n13eYk24ubhuqfBPdwC/LUif/y55u0ylVtbjJ924DwP+a6La7X0
+	 lqtI4phIUCdagKE6Q0eRnbQ0e75Fz5pd5Pe+jZyH0ha9rwZdPZdrPGrEsw3cNdhCb0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822495;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BCZmVutcvGQVfSDwJumwyClre4wTaQ8CnNio1HDbxsQ=;
-	b=nkOTADdiAeBRvHAudMeIIUXwUTcokzt8wwG+qw1wMYlY11YiX9FZN7KtuFENoKVSOBRV
-	 OQhHi9+d0GjoSmXv1X+tb9YfZXd/TiJUQvZ7wzKklSaPhYlbF9fyjdXSnXygdILCBllQX
-	 RTx3WOjTjoEqyPefSuW/C1akRHPWoQeIBMWGcbcQyleEWQ5j5Fz/hf+N6F7FrlL3M3OoG
-	 +sHhAnJfc1wRrLjT4HaPUgRymlhzYCYFu/+C7fajZGdrHgHaADcpkMC3Ex7PpQtxD6pbM
-	 uRe9CKevlr1LYiMdrb+JwUWilrFEMfEGJnlJFrI/qPa1viuQ/2Oz6tRI00EvaPsXckw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2D+Bx8H2Tw8b6kz0b1TNNvwnDfe5dEhG0fYtO2zEqhY=;
+	b=cyiIbqdIJn6ULSCcBjUCrQmfeUd2IThYKdz9EXuXPMbvWk0y2YxyrCKglYiZ1aRrqN8k
+	 FG0FYrY6NeCV4eAW5HNU6IhySnUGgwnNFxQcApPWYhx716xJmLdNeF+VG5X95Q+mUa9/e
+	 wx5X4wkKXq/mn+9UqxqBaZ6SCFXOW5AjO7YnUQy3ITkTvfXj58ybux6nSZr1BVE/uehFV
+	 jT5wHYWHDlJRvX5ZJS5lNP+KhPBydth5jp4sbMA4lFdzjD3r20IoG9i9J6m1w4r8opkju
+	 QpO1vXllBtHqlXK/j3oGWm8LRyOLpznUl86oqwW2PP9Vb+zFgtXeMluCJvNcwwDXFOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YaSThUWl;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2YUDrE5;
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA33606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA33606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BA7606A68F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10BA7606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YaSThUWl
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d543b6b6so23836397b3.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2YUDrE5
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b8fc7740fcso4691977b3.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822492; x=1798427292; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BCZmVutcvGQVfSDwJumwyClre4wTaQ8CnNio1HDbxsQ=;
-        b=YaSThUWlanhR0K9ceEzbeQmeC2hv/7IKOnpIrUk1uivNt607oy/kpKuEsT8pAVngxE
-         pXkN8bt4ZhP6fJaCTLBHWZU/fuHdzOlp+BoxjauJv3L+2uTZ5HFJChI9E+FOte209UBV
-         IF7RAVdyB7aTwCUp7Xtitod/wy41KfaZOtbxFQe/ncDXiB1cbv+NUrAIIawlvDGJwWK/
-         Vkli2w2H9aJT0X1bIlYPqPeRI9s5Y8pPP91J7yObbWep4czS5VnnWk5W3a6X8cgOs4gq
-         OdOtl7lnUjaekSkZ2Lipdd3Mb2vzHgvo0NbBSdTAG4XNphMg/fOpcmq/xdpWNSq016Hz
-         WS1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822492; x=1798427292;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797822494; x=1798427294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BCZmVutcvGQVfSDwJumwyClre4wTaQ8CnNio1HDbxsQ=;
-        b=sXiNzwhGhcfqRlg9DwSzHQ++ja43Uun3o7io5W/jLmPI8spKY1uFUxlWaUrKyH7ovj
-         lUThYGClEeSygF0z4GiD5dYADnXNX6zB+bJ3bz2bOUaCDZxCqKmTmQv/sxjq49bcRLH4
-         vvt32NBHPbYZhw1kTu5VAI8ZqRTQQx7NUVSKtjHHsHWDghkZpjD+Q0fKlNtam6IthjW8
-         BcvKV1tFV2IGDcarjO3A8141tFxHYaH34czxRtaH00I+AV9BvepXWKHdyFtA+mPKleuo
-         9dTKe1LnEqP8I3V4VzPmIDuqq80cDVMzU/5+O7JA6G4ax6ISvk0tvlsJRGUIIhMW9rre
-         Z75A==
-X-Forwarded-Encrypted: i=1; AL+hErFNOc9wLACUeKVnRbVV1fbpo0TvLK7SPyk+fx3vExRQrC3lcJxQtJ9HeHlRalEYlOUqk8+FlSzX6iUTINY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHH+xadf8F+W2OfV3Hu54gNKlxmcLCudRGfd+m4ZXMrzvquwHlb
-	I//uhZ0cap6yDLrw0cB66EqppXOCulOTksqUAOQKjKEozI8BQ/CL6IXc
-X-Gm-Gg: AZFdTZfz74QTDwRpxQq/POhDNQnzrNL/e7jp0V9869dHGCF7/3ZHE7luybdqYoWjIhu
-	ModryYVsoRmcYPG/8Pj33NrD5aen2OuD99si8tj4JMyVgBiqReuarANW4bFr/fVJQ7453hMsc/s
-	5Ae/z2qrS/SZhqtrNVED9kCgyT+ksfotJlLwRLMMkqJfxeONhMSXUbQFHrcfH3KPK6nEB+HneOv
-	4+d1iNeE2X78N2F5DQDd5gUa9f4sKmO54d78GTWKMkXyNuKJMxVnVvVLxhf7fHHLX84zODN3T2M
-	uwPAyWczfXihwVMhUHIJr+EHWCNnIvHpp/mUY1IXDvrTCAVdUIJTA+72ze01FHfWkxDGv89Ptpa
-	gYCDIRXYOl+nb6WVrFdN+sm0ijSE7zTSNOC03g7gfr17xDELYl0wdWpk8ewdGF5wWOhn6OMGq22
-	NI2/eEZX9yZRU50dP2JTaQHdhb3gJYMeuj0GBxoBtBDZVvh2du0NiL88G1b2LAAjn3ki4HCaDhx
-	Bl/ZJshQwm7CTX3D4d5Ef2A6HDjcs4Y0i87lkbHV92smo6I15FtscN+Js4R82D8yQv1hES0Op45
-	WQqjbkUFSL4rCFUI8WCIv6Y1DzCh/h4mMwr1bFjfaqK0p5eR9UvXlAWsKKLxlNOMDrqIkVqoq+H
-	zqixrlQ==
-X-Received: by 2002:a05:690c:f92:b0:8b9:4ad:634f with SMTP id 00721157ae682-8b904ad6aabmr3016987b3.105.1797822491786;
-        Sun, 20 Dec 2026 19:08:11 -0800 (PST)
+        bh=2D+Bx8H2Tw8b6kz0b1TNNvwnDfe5dEhG0fYtO2zEqhY=;
+        b=a2YUDrE5dOwblOoP41ZqN7OpdlCYDdMFfs0yOGIv1fXlj4UG3JBKJrgG+y8xMsiXin
+         +MsAJiLQ3fcMokYq9kga4m4zVEsRslMwBw8ve6Wn1VApNNh7dyZcq7nzguIOgrXGGLYN
+         m/n3xYxDgbTz/dkEJ+RTwS5ItDs2VmjIKppQPuj1+WKxHqDBAXerlKVN6NzQyikl1FAT
+         wau8y4zeG7DHVkeZM+vEePqFC7l6CkZHHvwbAnFECjV/7qJK2M7cR3ZiKTf/mNOM4B9s
+         zbqeMPuPGytw/zztP4d2t7L/936GBsNnRH+mmfMVb1yInLxkJ2m+IJkOhVdf2/T7Slfg
+         neaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797822494; x=1798427294;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2D+Bx8H2Tw8b6kz0b1TNNvwnDfe5dEhG0fYtO2zEqhY=;
+        b=Ni12M2zof9Z8qVMXRDjEmonGZq2+dBotMIkJjmKV3XOUszqK0SF9KAZ3zfUBaoIwGF
+         c13328QRTqjyBE4CowRwAUeTMjw7pE6YpZpHCO0ucWaS2Fh3U7odOC5+U5EjOAYOKFRp
+         fVyz7PqfAbgaVBn3FeIsrwto7qhsbHPezq/w1HLtVtDMzJJquhhzkAfsL2zYLNyxIvLF
+         YZVyYh4CVuryERbOr7lYsTn/n4wTNThPQIXeZZXQ+dcuPF+9a3UqF1yPuGRadhaKgDEZ
+         yPsfwNCGjoLjMIqRHo6AX8YTd9+LKC/0gtOBaX25/hl02xIm9PTzaTjE3cLlSAOBJvMZ
+         awgw==
+X-Forwarded-Encrypted: i=1; AL+hErENN+2/jvRoeY4sw5P2Ra1BlQcT8WWgSnq08Cefr6felQHc7KZa/3j2jQUYPx4LqelK9TWsOXk6yEgvucU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFn4VgffN4hNpG+5iXv6HNs5rfOrfS080sRDWdWcAIVPKKTrG5T
+	fymfohIv6ekGhTKBKZtUojcuKtYI3EaB13JmTPNQGwH5LdBKQ0PVGhvX
+X-Gm-Gg: AZFdTZfnDl2tVlrtNrHDKHOTYDVIDUTrLv6rWe9A04ze4bg8QEtJLOopgHcp4kZqecG
+	SbSilfbYwAH5AcR/IKAG9oOH/448NUL+AkdBl8fBRf5GR8N/1Ive3yfxP1WZYwlZzPnKdAaFDYl
+	uvgFI59X2uTRSisheMpiFAIt10C3YK5SdzloiwVaiqyLLvWx0lfJQoTVsu+fIN+ns4Q00dVnaZ1
+	Ydik4RE2+IkrxlYLOIMVoHPJyXZ9zqt0GFWZeO1jZCurqI9cqOLHDdTCgkTa5edyh+tyV5rKXtA
+	o8PCoy8KKlsaNqWp2nLjhSV96Hm41KBMUD1icHXqF56DVX7KyDrmcJ1RCZORb7+fy9qp+sx+Wqt
+	9byIf1fQR0XXqC/z9P+CLzYMd3ZJowLqAByXfnzOphrJIx+jJewaN36zKCHYJQda4LaYuZOQaDP
+	njXAT3wHjvfDl0SR8uBnWromO/e3HpzFnW76il6ajPnCoLMEkMy5FmpSaRu/mWqW3URy1AihMNk
+	ock9VAVQ5RP8gid3FVtmGw1YdmP/db0s2dgZ2zoxDTcd4MSq7qYYbCy5XN2+TGPvKG3MbNZxqcl
+	xUyu5usvdtZ2OLRPHRa7oiBf8rk7eTJxHmZeYFo37bLZnJ+uhC+m4SgcNKm80DS9CejWw4wJC6m
+	kS5NU71/5heLuOcsGi3SvnMIchig=
+X-Received: by 2002:a05:690c:7108:b0:8b7:e433:180 with SMTP id 00721157ae682-8b8e4e3a5bbmr16701407b3.48.1797822494071;
+        Sun, 20 Dec 2026 19:08:14 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8ffb5841bsm8437147b3.17.2026.12.20.19.08.10
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8ffb5841bsm8437147b3.17.2026.12.20.19.08.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:10 -0800 (PST)
+        Sun, 20 Dec 2026 19:08:13 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
@@ -91,10 +92,12 @@ Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
 	virtualization@lists.linux.dev,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] virtio: Do not trust the admin command result length
-Date: Mon, 21 Dec 2026 03:08:07 +0000
-Message-ID: <20261221030809.2623255-1-jameswidner2@gmail.com>
+Subject: [PATCH 2/2] vfio/virtio: Clear the device state buffer before each DEV_PARTS_GET
+Date: Mon, 21 Dec 2026 03:08:09 +0000
+Message-ID: <20261221030809.2623255-3-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221030809.2623255-1-jameswidner2@gmail.com>
+References: <20261221030809.2623255-1-jameswidner2@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,60 +109,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vp_modern_avq_done() turns the used length reported by the device into
-the result length of an admin command without comparing it with the
-submitted buffers. The virtio VFIO migration driver then returns that
-many bytes of its buffer to userspace as saved device state. A device
-that reports more than it wrote, here the PF of the VF being migrated,
-makes the driver return bytes the device never wrote: old page
-contents on the first use of a buffer, or the previous device state
-when a buffer is reused during PRE_COPY.
+virtiovf_read_device_context_chunk() reads the device state with
+DEV_PARTS_GET into a buffer that is not cleared and takes the state's
+length from the used length the device reports. The pages come from
+alloc_pages_bulk() without __GFP_ZERO, and in PRE_COPY a buffer read to
+its end goes back to migf->avail_list and is reused as it is. A device
+that writes only the start of its result but reports a longer length,
+which the specification forbids, therefore makes the driver return to
+the reader of the migration data fd the previous contents of newly
+allocated pages, or the previous device state when the buffer is
+reused. The length is chosen by the PF of the VF being migrated.
 
-Patch 1 fails a command whose used length exceeds the status plus the
-submitted result buffers. Patch 2 clears the migration buffer before
-every DEV_PARTS_GET and rejects a result longer than the size the
-driver asked for. Patch 2 is enough on its own for the code in the tree
-today and is the only one with Cc: stable; patch 1 is hardening for
-later users of the length. There is no build dependency between them;
-the series is based on vfio next and applies unchanged to mainline
-f9a8dc781b30.
+Before every DEV_PARTS_GET, clear the first ctx_size bytes, the state
+size the device gave, and fail the read with -EIO if the device reports
+more. Clearing only at allocation misses the reuse. This is enough on
+its own: the previous patch bounds the result only by the submitted
+buffers, which can be larger than ctx_size.
 
-A general used-length check in virtio_ring, commit 939779f5152d
-("virtio_ring: validate used buffer length"), was reverted in commit
-f124034faa91 ("Revert "virtio_ring: validate used buffer length"")
-because legacy and other broken devices report wrong lengths. The
-check here is only on the admin queue of a modern device, in the code
-that goes on to use the length.
+The stale page contents were pointed out by the Sashiko automated
+review bot (link below).
 
-Both problems were pointed out in public on 2 September 2026 by the
-Sashiko automated review bot (links in the patches).
+This finding was researched and validated with substantial assistance
+from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
+Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
+and take responsibility for it.
 
-Testing performed, QEMU guests of the base with a test device model;
-unpatched / patch 1 alone / both patches:
+Link: https://lore.kernel.org/all/178835473723.3394541.8002424749068111766@kernel.org/
+Fixes: 0bbc82e4ec79 ("vfio/virtio: Add support for the basic live migration functionality")
+Cc: stable@vger.kernel.org # 6.13+
+Signed-off-by: James Widner <jameswidner2@gmail.com>
+---
+Not tested: the cost of clearing ctx_size bytes before every
+DEV_PARTS_GET. The runs check that old contents are absent, not that
+the unwritten bytes are zero. No physical device.
 
-  - 8193 bytes reported for 8192 submitted: accepted / EIO / EIO;
-  - 6000 bytes for a 5000-byte state: accepted / accepted / EIO;
-  - first use, old pages placed by a test helper: returned / returned /
-    not returned;
-  - reuse in PRE_COPY, previous result: returned / returned / not;
-  - 16 bytes written and reported: accepted on all three; no hardware.
+A device that reports more than the size it gave in the metadata now
+fails the read with -EIO even if it wrote those bytes. I do not know
+whether a correct device can grow its state between
+DEV_PARTS_METADATA_GET and DEV_PARTS_GET during PRE_COPY. If it can, I
+can clear the whole submitted buffer instead and drop this check.
 
-These findings were researched and validated with substantial
-assistance from LLM-based tools, including Codex Daybreak, DeepSeek 4.1
-Heretic, Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the
-series and take responsibility for it.
+Stable: this patch does not need the previous one. It applies to 7.3.y
+as it is and to 6.18.y with offsets.
 
-James Widner (2):
-  virtio-pci: Reject admin results longer than the submitted buffers
-  vfio/virtio: Clear the device state buffer before each DEV_PARTS_GET
+The test code and the logs are available on request.
 
- drivers/vfio/pci/virtio/migrate.c  | 16 ++++++++++++++++
- drivers/virtio/virtio_pci_modern.c | 22 ++++++++++++++++++++--
- include/linux/virtio.h             |  1 +
- 3 files changed, 37 insertions(+), 2 deletions(-)
+ drivers/vfio/pci/virtio/migrate.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-
-base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
+diff --git a/drivers/vfio/pci/virtio/migrate.c b/drivers/vfio/pci/virtio/migrate.c
+index 5e47f3495..9a359c8f7 100644
+--- a/drivers/vfio/pci/virtio/migrate.c
++++ b/drivers/vfio/pci/virtio/migrate.c
+@@ -574,16 +574,32 @@ virtiovf_read_device_context_chunk(struct virtiovf_migration_file *migf,
+ 		sg_mark_end(sg);
+ 	}
+ 
++	/*
++	 * A device may write only a prefix while reporting a longer used length.
++	 * Clear every result range before submitting it, including recycled
++	 * buffers, so the unwritten suffix cannot expose prior contents.
++	 */
++	if (sg_zero_buffer(buf->table.sgt.sgl, nent, ctx_size, 0) != ctx_size) {
++		ret = -EIO;
++		goto restore_end;
++	}
++
+ 	ret = virtio_pci_admin_dev_parts_get(migf->virtvdev->core_device.pdev,
+ 					     VIRTIO_RESOURCE_OBJ_DEV_PARTS,
+ 					     migf->obj_id,
+ 					     VIRTIO_ADMIN_CMD_DEV_PARTS_GET_TYPE_ALL,
+ 					     buf->table.sgt.sgl, &res_size);
++
++restore_end:
+ 	/* Restore the original SG mark end */
+ 	if (unmark_end)
+ 		sg_unmark_end(sg);
+ 	if (ret)
+ 		goto out;
++	if (res_size > ctx_size) {
++		ret = -EIO;
++		goto out;
++	}
+ 
+ 	buf->length = res_size;
+ 	header_buf = virtiovf_get_data_buffer(migf,
 -- 
 2.43.0
 
