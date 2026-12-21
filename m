@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873237;
-	b=2/GAHthJcm8c6ddxKVdbSg05g6/IJbGEA/9HHV6iZf8QN2eCIicVsqz3BRgmjHivhlXe
-	 fgEjbo3H8xrQqy+bbc0zN4RuFyCcfutDqh79xlrMiLYAzER66i4cEtYUynmRvN//sFSp8
-	 TnmP1WFsXZQczc+WbJYUj47VyWfo0196BKr1tlEGzeNDKV5P8Egn/qxJg66+E/0GX9bwH
-	 Tc1Ah1cTsovRifNsUw9cLUvFU263LjkxB/Q2YYByTT744fpExj8mmyZlj3P1+EaLf4wSt
-	 bmhKmo8PHpl7j+9xR337hqXSkuRz19oN4who5c43dzi6zygP6NuOwLLpbpF0e7dGpKw==
+	t=1797873242;
+	b=HnEJ9nKvIbi91dP43YnIHvaUHcryZnGsf6+6tMnH9FTddpUj0ImrJA67qk1eeH3Wsvcq
+	 wh50NVNwQb9hvzeq8mTiELqg1WhJatTHx7sznJh4npQNqLspzQSzvAksjsu/Wr8GiZJ62
+	 KVsaCh3s0GBwyr/PyHI2HIrOepk97E4vBwJqOtK3OW4a87ejhnQKjOYw5y87YVH7rydqD
+	 egDw3xpKDyNjhPGyTKzkWZqxvnWbl4yANPyO8Xv+Ai9jAs8SpLV7b2uBZNCjyr6rEUO/W
+	 j8wsnKnYFwlmPg1t+0i+lyYkXEslugHzX1gtVYdiReq+f67xVgl/+OtoNw+6p0P4GxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=;
-	b=Z99G53Ti8vo9C3/+vuxPz6CnlsAfCIsPQojm89ApJy1mtcI1VGsb1IXOXFlwZcl/wN4G
-	 A9V2XjOp8FMweq0K4yhaSuBnYz1lBgjFRiYmtNqR1kBF5jsEZl2EUiTS4DvfzRtFCyUMm
-	 hUlVeTFPV56x1H1PhijSPI708joz483VLqhqQlSO5uTH93MmWsvvqb62Ooej6q3uRgkfm
-	 +33fLQXahjik85At67UDE/poKuzfqafMJ9QOty7SMJO8b6EqYKtzQJUgWPPFyiTplR01y
-	 suPc7RMz4CuglBFGyRajcGGqjGo9hwUQgDjkFWaaYLbimUg2lOmBtFfDQhmNvna4ckw==
+	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
+	b=2lq/HQNAZAu0fy0XUdexrl48eI0+ljiZmw2n4FtTMEgaM7UgGeV8EQr2AipdG8qqkOTg
+	 gTJ5YnBeBgvuPy+bWiKI2/rFo0tiTA7w2DE95q3ZhQ4/xepFL2mOMJi4jYbvw5QNxcttx
+	 MG2u8Z7lg6ytzYGnXGinMmE27f2APybr0w1iW+WnX0UsreLFOl+yy+uuKBhzkogxQFmOq
+	 IFnZbezVeRoDESx2h/k0G5iWk6LeWDO/mKejcyB1Ti87/uiiCTcAFQwjE9FtJqc+tz6P3
+	 icPtLqtvpWA1mYG6iKWbi4mnpZUqAJaF/51nLqs1ZGPcJAqE/3CPOAeRx+BHmS2SzAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lczgNs1W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495E160A2602;
-	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41439606A680;
+	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lczgNs1W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EAE1F000D9;
-	Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06D91F000D9;
+	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873236;
-	bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=;
+	s=k20260515; t=1797873242;
+	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lczgNs1WZuCpD1TGTbHfksE4wEd/qcKTNO/qLGsShkoDrODSje3Tu3LC347AzL2y1
-	 xLsdaH3fiW/mxxCoAbVgV0nIME61+PwWnt+j8C8OIQ7BTASQv17yTxrq75ffh5DYS+
-	 5XLYBissxZny3g52xcOh06P4T8GOYNocZNqrofdkjdjMYJTdAgpa2oMeG3qUsEQQwW
-	 NYVC3ah0ba3FhZSrjMhYVFPey35Zlcc8whTBf0X1m19FgrOYYfhaB0AIl5qIi7KIRP
-	 dm/2fJF7TnCJTPwENYT6wfwnC74wiWEMeWlNSbEa3HdzEqSvmQx/qAidb+ql/gnBof
-	 BoIHzx5YMcJHA==
+	b=I59Qccco23T5jlqgpUxIHSWnQFGA9SoOMAB9IlBQIeyI4GtXlAesbJftZOntFfBK/
+	 pXOAHwNa6xcBqXnkD85Go6VTUdT0pquImxoraF6zBt3vSUgsPpNyLcC7C2wqcCoZPt
+	 OEIBGVK6pVY4GFIMB9ZlWsffmzoieMCfaEIzgEYZ3wVZrjd6KjN6FaR0MTZA4ghW3i
+	 H2xxSczFAhS6hVxxBXo+BZU8f5hNarJvBHqdPFNDPtnFvOo4ZcZHLGR5b3IZrJOenv
+	 NIzI0zDdSXm0TL0Nqt5+RLpPKe5wQX02u8qN8W360L2IysTsgaoFqYyamSBF65JSrZ
+	 Lmu0LIG9iINew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Suyuan Wang <stevewong@hust.edu.cn>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	patches@opensource.cirrus.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: Don't clean up NAPI that was never set up
-Date: Mon, 21 Dec 2026 11:48:57 -0500
-Message-ID: <20261221171316.1184659-22-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8955: Move regulator acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:49:00 -0500
+Message-ID: <20261221171316.1184659-25-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,362 +74,352 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 1d7d3e3129ac959233b7832f9374140752afa551 ]
+[ Upstream commit 07bcfafa4719046cca821917aa01e74ed7afef4b ]
 
-vector_net_open() calls vector_net_close() on any failure once
-vp->fds is set, and vector_net_close() then runs napi_disable() and
-netif_napi_del() unconditionally. But the NAPI context is only added
-and enabled after build_transport_data() and the header buffer
-allocations, so a failure in any of those disables a NAPI context that
-was never added. napi_disable() locks n->dev, which is still NULL:
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind.  Getting
+the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
+in the component probe therefore leaks the regulator references on every
+card bind/unbind cycle.
 
-  ip link set vec0 up   (vec0:transport=gre,...,rx_key=1, no tx_key)
-  Kernel panic - not syncing: Kernel mode fault at addr 0x910
-   napi_disable+0x4e/0x9e
-   vector_net_close+0x2b9/0x87d
-   vector_net_open+0x105d/0x106f
-   __dev_open+0x244/0x334
+Move the devm_regulator_bulk_get() to the i2c probe so the supplies are
+tied to the physical device lifetime.
 
-Record in vp->napi_enabled whether vector_net_open() got as far as
-enabling NAPI, and only disable and delete it in vector_net_close()
-when it did. NAPI is still enabled only after the queues and buffers
-that vector_poll() uses are set up.
-
-Found with a static analysis tool and checked by hand.
-
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
-Link: https://patch.msgid.link/20261119-uml-vector-napi-v1-1-b3751cf4fa60@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3.6 tree still panics if a UML vector device is brought up and
-`vector_net_open()` fails before NAPI is registered. The fix is a small,
-tested guard around that cleanup and should be backported here.
+**Backport `07bcfafa4719` to the checked-out v7.3.6 tree.** Each
+successful WM8955 card rebind overwrites four regulator consumer handles
+while the I²C driver still owns their cleanup records. The old handles
+can no longer be released through those records. Acquiring the supplies
+once in I²C probe fixes that mismatch. The patch applies cleanly,
+compiles against this checkout, and passed a mocked probe test. WM8955
+hardware testing remains unverified.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [um: vector] [Don't] [clean up NAPI that was never
-set up]. The subject is a bug fix: `vector_net_close()` tears down a
-NAPI context `vector_net_open()` never registered.
+- **1.1 Record:** Subsystem `ASoC: codecs: wm8955`. Action `Move`. The
+  stated intent is to acquire regulators once per I²C driver bind.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Charles Keepax
+  <ckeepax@opensource.cirrus.com>`, `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, the submission `Link`, and `Signed-off-by:
+  Mark Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission](https://
+  patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes regulator references accumulating
+  when the card unbinds and rebinds while its I²C codec stays bound. The
+  message identifies the lifetime mismatch and gives no affected
+  version, crash trace, or count of affected users.
+- **1.4 Record:** The subject describes code movement. The body
+  explicitly identifies a resource leak, and the local regulator
+  implementation confirms it.
 
-**Step 1.2:** The committed message carries Co-developed-by and Signed-
-off-by Kaixuan Li, Signed-off-by Suyuan Wang, Acked-by Anton Ivanov,
-Link to the lore thread, and Signed-off-by Johannes Berg. The pipeline
-Signed-off-by was ignored.
+### Phase 2 — Diff and fix quality
 
-The original submission, recovered with `b4`, also had `Fixes:
-b35507a4cfb2 ("um: Migrate vector drivers to NAPI")` and `Cc:
-stable@vger.kernel.org`. Those lines are not in the committed message.
-Below the patch delimiter the author reported a UML test.
+- **2.1 Record:** One file, `sound/soc/codecs/wm8955.c`, with 12
+  insertions and 12 deletions. Two existing functions change. [WM8955
+  driver](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
+- **2.2 Record:** The first upstream hunk removes supply-name
+  initialization, bulk acquisition, and acquisition-error handling from
+  `wm8955_probe()`. The second adds the loop variable to
+  `wm8955_i2c_probe()`. The third initializes and acquires the supplies
+  before component registration and propagates any acquisition error.
+  The component probe still enables the supplies before resetting the
+  codec.
+- **2.3 Record:** The managed bulk-get records a pointer to
+  `wm8955->supplies`. On the next get, `_regulator_bulk_get()` clears
+  and repopulates the same array. Old and new cleanup records therefore
+  point at the same four slots. At I²C detach, `regulator_bulk_free()`
+  puts the current handles and clears the slots. Subsequent cleanup
+  records cannot recover earlier handles. [Managed regulator
+  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:241) ·
+  [Bulk get](/home/sasha/linux-cve/drivers/regulator/core.c:5330) ·
+  [Bulk free](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
+- **2.4 Record:** The ordering is sound in both directions. The supplies
+  exist before ASoC can probe the component. On I²C detach, reverse
+  devres order unregisters the component before releasing the supplies.
+  The material behavior change is that a supplier error, including probe
+  deferral, now surfaces at I²C probe. [Component
+  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
 
-**Step 1.3:** Record: Once `vp->fds` is set, any later failure in
-`vector_net_open()` calls `vector_net_close()`. Close always runs
-`napi_disable()` and `netif_napi_del()`, but NAPI is added only after
-`build_transport_data()` and the header-buffer allocations.
-`napi_disable()` then locks `n->dev`, which is still NULL. Symptom: `ip
-link set vec0 up` on a GRE vector device with `rx_key` and no `tx_key`
-panics: `Kernel mode fault at addr 0x910` in `napi_disable`, called from
-`vector_net_close` from `vector_net_open` from `__dev_open`. Root cause
-is cleanup of a NAPI context that was never added.
+### Phase 3 — Git history
 
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. The new flag exists only so close can skip teardown that never
-happened.
+- **3.1 Record:** Blame attributes the current call spelling to
+  `69b626e68207c`, the 2018 codec-to-component conversion. The lifetime
+  bug originated in `e90c7b456b58a`, which adopted managed acquisition
+  and removed explicit bulk frees from error and removal paths. The
+  first mainline release containing that change was v3.16.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `e90c7b456b58a` and its ancestry independently establishes that the
+  introducing change is in local `HEAD`.
+- **3.3 Record:** Recent local file history includes the Treble Cutoff
+  control fix, I²C ID initializer changes, and DAPM changes. None
+  supplies a prerequisite for this move.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `de27e0cadcce0`, which moved FSL card setup to
+  `late_probe`, and `d091132889c13`, a resume fix. `MAINTAINERS` lists
+  Mark Brown and Liam Girdwood for ASoC. [ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate introduces no helper, field, or external
+  symbol. Its neighboring series commits change WM8985 and ES8389
+  independently. The WM8955 patch builds on its own.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list investigation
 
-**Step 2.1:** Record: `arch/um/drivers/vector_kern.c` and
-`arch/um/drivers/vector_kern.h`, +8/−2 in the submitted patch.
-Functions: `vector_net_close()`, `vector_net_open()`, and `struct
-vector_private`. Single-driver surgical fix.
+- **4.1 Record:** `b4 dig` matched patch 16/21 by patch ID. It found v1
+  on September 21 and v2 on September 23, 2026. Both WM8955 diffs have
+  patch ID `d7e2522eb5bdcf4178ef7a2ce244bb8ebfb58692`. Charles Keepax
+  reviewed v1 and v2 carries his review. I found no WM8955 objection,
+  later revision, or reviewer request for stable in the retrieved
+  discussion. [Keepax review](https://lore.kernel.org/linux-
+  sound/arEN3gmxqxc3G0oA@opensource.cirrus.com/) · [v2
+  submission](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-17-chancel.liu@oss.nxp.com/)
+- **4.2 Record:** `b4 dig -w` identified Mark Brown, Liam Girdwood,
+  Charles Keepax, Jaroslav Kysela, Takashi Iwai, the Linux sound list,
+  and the Cirrus patches list among the recipients. Keepax provided the
+  explicit review. Brown signed the commit.
+- **4.3 Record:** The author says the WM8955 finding came from code
+  inspection and that these individual fixes lacked hardware testing.
+  The earlier WM8962 hardware exercise demonstrated the broader card-
+  rebind lifetime problem with different resources. No WM8955 field
+  report or affected-user count was found. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  hardware report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The 21-patch series fixes resource lifetimes in
+  individual codecs. The v2 cover letter attributes the common subject-
+  prefix change to review. The identical WM8955 patch IDs and standalone
+  build confirm that the other patches are unnecessary here.
+- **4.5 Record:** A stable-list search for `s:wm8955 AND regulator`
+  returned no matches. A broader search found release and review
+  traffic. I found no separate stable-specific technical objection or
+  nomination for this change.
 
-**Step 2.2:** Record:
-- Close used to call `napi_disable()` and `netif_napi_del()` whenever
-  `vp->fds` was non-NULL. It now does that only when `vp->napi_enabled`
-  is set, then clears the flag.
-- Open sets `vp->napi_enabled = true` immediately after `napi_enable()`.
-- The header gains a `bool napi_enabled` next to `opened`.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.3:** Record: Logic / memory-safety fix. `napi_disable()` does
-`netdev_lock(n->dev)`, which is `mutex_lock(&dev->lock)`.
-`netif_napi_del()` does the same through `__netif_napi_del()`.
-`napi->dev` is assigned only in `netif_napi_add_weight_locked()`. A NAPI
-struct that was never added still has a NULL `dev`, so both calls fault.
-The flag records that `napi_enable()` ran.
+- **5.1 Record:** The modified functions are `wm8955_probe()` and
+  `wm8955_i2c_probe()`.
+- **5.2 Record:** Each has one callback registration in this driver.
+  ASoC invokes `wm8955_probe()` through
+  `soc_component_dev_wm8955.probe`. The I²C core invokes
+  `wm8955_i2c_probe()` through `wm8955_i2c_driver.probe`. These are card
+  and device initialization paths. [Callback
+  registrations](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:944) ·
+  [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593)
+- **5.3 Record:** I²C probe allocates driver state, sets up regmap, and
+  registers the component. The patch places bulk-get immediately before
+  registration. Component probe enables supplies, resets and configures
+  the codec, sets standby bias, and disables the extra enable. Its
+  reset-error path also disables the supplies. [Component
+  probe](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
+- **5.4 Record:** `snd_soc_bind_card()` → `soc_probe_link_components()`
+  → `soc_probe_component()` → `snd_soc_component_probe()` →
+  `wm8955_probe()`. Card cleanup removes the component from the card and
+  clears `component->card`, allowing the next bind to probe it again.
+  The I²C device remains the devres owner throughout. [Card
+  bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2006) · [Component
+  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Component
+  device assignment](/home/sasha/linux-cve/sound/soc/soc-component.c:32)
+- **5.5 Record:** Local WM8904, WM8962, and WM8993 drivers already
+  acquire supplies in I²C probe. Local WM8985 has the analogous
+  component-probe pattern and received its own series patch.
+  [WM8904](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2510) ·
+  [WM8985](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
 
-**Step 2.4:** Record: The change is obviously correct and minimal.
-`alloc_netdev_mqs()` uses `kvzalloc_flex()`, and `kvzalloc()` sets
-`__GFP_ZERO`, so the new bool starts false. There is one `napi_enable()`
-site, and it is immediately followed by the flag set, before the IRQ
-requests that can still `goto out_close`. A later successful close
-clears the flag, so a repeated open starts clean. No new API, no locking
-change, no public struct.
+### Phase 6 — Applicability to this checkout
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The affected managed get is present in the component
+  probe at line 878. [Local acquisition](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8955.c:878)
+- **6.2 Record:** `git apply --check --index --verbose` accepted all
+  three upstream hunks at an offset of −18 lines. No edits or
+  prerequisite cherry-picks were needed. The differences from the
+  upstream parent concern DAI formats and the Treble Cutoff control,
+  outside the changed probes.
+- **6.3 Record:** The local component still reacquires the supplies, its
+  driver has no component removal callback to free them, and the card
+  core does not release the I²C device’s devres on card unbind. The
+  local code and path-limited history establish that no equivalent fix
+  covers this case.
 
-**Step 3.1:** Record: In v7.3.6, `napi_disable(&vp->napi)` /
-`netif_napi_del(&vp->napi)` come from `b35507a4cfb26` (`um: Migrate
-vector drivers to NAPI`, 2022-03-11, `v5.17-rc6-7`). That commit is an
-ancestor of v7.3.6. The NULL-pointer fault specifically needs
-`413f0271f3966` (`net: protect NAPI enablement with netdev_lock()`,
-2025-01-15, `v6.13-rc6-1128`), which is also an ancestor of v7.3.6.
-v7.3.6's `napi_disable()` is `netdev_lock(n->dev)`.
+### Phase 7 — Subsystem context
 
-**Step 3.2:** Record: The committed message has no `Fixes:` tag. The
-mailing-list copy fixes `b35507a4cfb26`, which is in this tree. The
-early `goto out_close` after `vp->fds` is assigned is also in v7.3.6.
+- **7.1 Record:** **PERIPHERAL**, an individual Wolfson ASoC codec
+  driver. The patch changes one driver and leaves the shared ASoC and
+  regulator implementations untouched.
+- **7.2 Record:** The last 20 local codec commits show active
+  maintenance, including power-down, runtime-PM, clocking, and control
+  fixes. The WM8955 acquisition lifetime itself dates to 2014.
 
-**Step 3.3:** Record: Standalone. Recent vector commits after the v7.3.6
-tag touch the same file, including `6d5e2ea6f6384`, which rewrote the
-`netif_napi_add_weight()` call. That rewrite is context only. This fix
-does not depend on it.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Suyuan Wang has this one vector change. Anton
-Ivanov, author of the NAPI migration, Acked it. Johannes Berg committed
-it upstream as `1d7d3e3129ac` on 2026-12-02. That upstream commit is not
-an ancestor of v7.3.6 (tag date 2026-11-23).
+- **8.1 Record:** Exposure is limited to systems using this I²C codec
+  with `CONFIG_SND_SOC_WM8955` and regulator support. When
+  `CONFIG_REGULATOR` is disabled, the bulk-get stub returns success
+  without allocating consumer handles. [Codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2667) ·
+  [Regulator stub](/home/sasha/linux-
+  cve/include/linux/regulator/consumer.h:446)
+- **8.2 Record:** The trigger is a card rebind while the codec’s I²C
+  driver stays bound. Each successful reacquisition replaces the
+  previous handles. The administrative driver bind/unbind attributes
+  have mode `0200`. No direct unprivileged playback trigger was
+  verified, and real-world rebind frequency is unknown. [Driver
+  attributes](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **MEDIUM severity.** Each successful rebind strands
+  four consumer objects and their provider references. This is a
+  cumulative resource leak on a device-lifecycle path. A WM8955 crash,
+  system hang, or security impact was not established. [Consumer
+  allocation](/home/sasha/linux-cve/drivers/regulator/core.c:2024) ·
+  [Provider reference accounting](/home/sasha/linux-
+  cve/drivers/regulator/core.c:2509)
+- **8.4 Record:** **Moderate benefit, low regression risk.** Affected
+  systems avoid a deterministic leak. The principal trade-off is earlier
+  supply lookup, which can defer I²C registration even before a card
+  requests the codec. The patched probe returned the supplier error
+  before registration in the mocked test.
 
-**Step 3.5:** Record: No functional prerequisite.
-`napi_enable(&vp->napi)` already exists in v7.3.6, and the bool is
-private to this driver.
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes the demonstrated
+  local ownership bug, cumulative loss of four handles per successful
+  rebind, independent review, clean application, successful object
+  build, and passing callback tests. The limits are narrow hardware
+  exposure, earlier supplier lookup, and the absence of WM8955 hardware
+  validation or field-frequency data.
+- **9.2 Record:** The six requested criteria are assessed against the
+  local stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**Step 4.1:** Record: `b4 dig` found a single v1:
-https://patch.msgid.link/20261119-uml-vector-
-napi-v1-1-b3751cf4fa60@gmail.com (Suyuan Wang, 2026-11-19). Lore HTML
-returned 403; the full thread was read from the `b4` mbox. No NAK and no
-later revision. Anton Ivanov replied the next day with `Acked-By`. The
-author tested UML with `seccomp=on`: a GRE device missing `tx_key`
-panics without the patch and returns `-EINVAL` with it, including a
-repeated attempt. A raw vector device on the host's `lo` still goes up
-and down twice.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Ownership and teardown order
+  verified in source. Patched object compiled, and mocked success and
+  error paths passed. |
+  | Fixes a real user-affecting bug | PASS | Card rebind overwrites live
+  regulator handles on affected configurations. |
+  | Important issue | PASS | Repeated, permanent consumer-reference
+  loss, assessed as medium severity. |
+  | Small and contained | PASS | One driver, two probes, 12 lines added
+  and 12 removed. |
+  | No new feature or API | PASS | Reuses the existing regulator call,
+  supply names, and private array. |
+  | Applies to this tree | PASS | Exact upstream diff applies and the
+  patched local source compiles. |
 
-**Step 4.2:** Record: To Anton Ivanov, Johannes Berg, and Richard
-Weinberger; Cc `linux-um` and `linux-kernel`. The vector author Acked,
-and the UML maintainer applied it.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary resource-leak fix.
+- **9.4 Record:** The demonstrated leak and low-risk correction justify
+  backporting to v7.3.6.
 
-**Step 4.3:** Record: The bug report is the patch itself, with a
-concrete `ip link set` command and a panic trace. One reporter,
-reproduced by the author. Trigger is an administrator configuration
-error, not an unprivileged syscall.
+### Verification
 
-**Step 4.4:** Record: Single patch, not a series.
-
-**Step 4.5:** Record: A stable-list search returned 403, so a separate
-stable-list thread was not verified. The submission itself is a stable
-nomination via `Cc: stable@vger.kernel.org`.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: `vector_net_close`, `vector_net_open`, and `struct
-vector_private`.
-
-**Step 5.2:** Record: `vector_netdev_ops.ndo_open` is `vector_net_open`;
-`ndo_stop` is `vector_net_close`. `__dev_open()` calls `ndo_open`. The
-IFF_UP change path calls `__dev_open()`, which is `ip link set up`. The
-only other caller of close is the `out_close` label in open.
-
-**Step 5.3:** Record: Close calls `napi_disable()` and
-`netif_napi_del()`, both of which take `netdev_lock()` on `napi->dev`.
-Open calls `build_transport_data()`, then queue or header allocation,
-then `netif_napi_add_weight()` and `napi_enable()`.
-
-**Step 5.4:** Record: Reachable from `ip link set vec0 up` as
-root/CAP_NET_ADMIN inside a UML guest built with
-`CONFIG_UML_NET_VECTOR`. `build_gre_transport_data()` returns `-EINVAL`
-when `rx_key` is set and `tx_key` is not, after `vp->fds` is already set
-and before NAPI setup. Header `kmalloc` failure takes the same
-`out_close` path. If `vp->fds` itself is NULL, close returns before the
-NAPI calls, so that particular failure does not panic.
-
-**Step 5.5:** Record: One `napi_enable()` site and one teardown site. No
-sibling copy of this bug in the driver.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: This checkout is Linux 7.3.6 (`git describe HEAD`
-is `v7.3.6-9106-gd1461b6bd0c5b`; Makefile `VERSION/PATCHLEVEL/SUBLEVEL`
-is 7.3.6). v7.3.6's `vector_net_close()` still calls `napi_disable()`
-and `netif_napi_del()` unconditionally after the `vp->fds` check.
-v7.3.6's `vector_net_open()` still `goto out_close` on
-`build_transport_data()` failure and on header-buffer allocation failure
-before `napi_enable()`. The bug is in this tree. Upstream `1d7d3e3129ac`
-is not an ancestor of v7.3.6.
-
-**Step 6.2:** Record: Minor context adjustment. Against the v7.3.6
-files, the close hunk applies at an offset and the header hunk applies.
-The open hunk does not apply as a blob because its context includes the
-`NAPI_POLL_WEIGHT` branch added by `6d5e2ea6f6384`, which is not in
-v7.3.6. The resolution is to set `vp->napi_enabled = true` on the
-existing line after `napi_enable(&vp->napi)`. No other edit is required.
-
-**Step 6.3:** Record: v7.3.6 has no `napi_enabled` field and no other
-guard on this teardown.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `arch/um` vector network driver,
-`CONFIG_UML_NET_VECTOR`. Criticality: PERIPHERAL. It affects UML guests
-that use the vector tap/raw/GRE/L2TPv3 transports, not every Linux
-system.
-
-**Step 7.2:** Record: The driver has been in tree since 2017 and is
-still receiving fixes. The faulty teardown has been there since the 2022
-NAPI conversion; the NULL-lock panic has been there since
-`netdev_lock()` was added in the 6.14 cycle. Both are in 7.3.6.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Platform-specific and config-specific. UML guests
-with `CONFIG_UML_NET_VECTOR`.
-
-**Step 8.2:** Record: Trigger is bringing the device up when open fails
-after the file descriptors exist and before NAPI is enabled. The
-practical case is GRE with `rx_key` and no `tx_key`. Header allocation
-failure is the same path under memory pressure. An administrator runs
-the command. It is not an unprivileged userspace trigger.
-
-**Step 8.3:** Record: Kernel panic of the UML guest. Severity: CRITICAL
-for that guest. Without the fix, the error path never reaches the later
-`kfree`s; the fault happens first.
-
-**Step 8.4:** Record: Benefit is high for the users who hit it: a one-
-command panic becomes `-EINVAL`, and a normal raw device still opens and
-closes. Risk is very low: two files, a zeroed private bool, and no
-behavior change on the successful open/stop path. The author tested both
-the failing GRE case (including a repeat) and a working raw device
-up/down twice.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For backporting: reproduced UML panic, code path confirmed
-in 7.3.6, `napi_disable()` and `netif_napi_del()` both lock `napi->dev`,
-that pointer is NULL until `netif_napi_add_weight_locked()`, the private
-struct is zeroed, the fix is eight lines, the vector author Acked it,
-the UML maintainer applied it, and the author nominated it for stable
-against a commit that is in this tree.
-
-Against: UML-only, and the usual trigger is an administrator
-configuration error rather than an unprivileged attack. The open hunk
-needs a one-line context adjustment because of an unrelated NAPI-weight
-change that is not in v7.3.6.
-
-Unresolved: the stable-list archive search returned 403, and the exact
-fault address `0x910` was not recomputed as an offset of `struct
-net_device`. The NULL `mutex_lock` is verified.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Author UML test plus Ack from the
-   driver author. The flag is set only after `napi_enable()` and cleared
-   on teardown.
-2. Fixes a real bug that affects users? PASS. `ip link set vec0 up`
-   panics a UML guest.
-3. Important issue? PASS. Kernel panic. CRITICAL for
-   `CONFIG_UML_NET_VECTOR` guests.
-4. Small and contained? PASS. Two files, one driver, about eight lines.
-5. No new features or APIs? PASS. Internal bool only.
-6. Can apply to this tree? PASS. Close and header hunks apply to v7.3.6.
-   The open hunk is the same one-line assignment after the existing
-   `napi_enable()`.
-
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as an ordinary crash fix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The guest panics on a
-normal device-up error path, the repair is local and already tested, and
-it does not need any other commit that is absent here.
-
-Verification:
-- [Phase 1] Commit message and diff match upstream `1d7d3e3129ac`;
-  pipeline tags ignored.
-- [Phase 1] `b4` mbox shows `Fixes: b35507a4cfb2`, `Cc:
-  stable@vger.kernel.org`, and the UML test note.
-- [Phase 2] v7.3.6 close calls `napi_disable`/`netif_napi_del`
-  unconditionally; open `goto out_close` happens before `napi_enable` on
-  transport and header-buffer failure.
-- [Phase 2] `napi_disable()` and `__netif_napi_del()` in v7.3.6 both
-  call `netdev_lock(n->dev)`; `napi->dev` is set in
-  `netif_napi_add_weight_locked()`.
-- [Phase 2] `alloc_netdev_mqs()` uses `kvzalloc_flex()` → `kvzalloc()`
-  with `__GFP_ZERO`.
-- [Phase 3] `git blame v7.3.6`: NAPI teardown from `b35507a4cfb26`
-  (v5.17); `netdev_lock` in `napi_disable` from `413f0271f3966` (v6.14).
-  Both `merge-base --is-ancestor` of v7.3.6.
-- [Phase 3] `git log -S napi_disable -- arch/um/drivers/vector_kern.c`
-  shows only the NAPI migration.
-- [Phase 3] Upstream `1d7d3e3129ac` is not an ancestor of v7.3.6 or of
-  this branch; local cherry-pick is `20d921ac13a8f`.
-- [Phase 4] `b4 dig -c 1d7d3e3129ac` and `-a`/`-w`: v1 only; To Anton
-  Ivanov, Johannes Berg, Richard Weinberger; Cc linux-um. Anton Acked.
-  Lore WebFetch and stable-list curl returned 403.
-- [Phase 5] `ndo_open`/`ndo_stop` wired to these functions; `__dev_open`
-  called from the IFF_UP path. GRE `rx_key` without `tx_key` returns
-  `-EINVAL` from `build_gre_transport_data()`.
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  7.3.6. `git apply --check` of the commit onto v7.3.6 files: close and
-  header hunks apply; open hunk fails on `NAPI_POLL_WEIGHT` context from
-  `6d5e2ea6f6384`, which `git log v7.3.6..HEAD` shows is not in v7.3.6.
-- [Phase 7] `CONFIG_UML_NET_VECTOR` in `arch/um/drivers/Kconfig`, built
-  from `vector_kern.o`.
-- [Phase 8] Failure mode is a UML kernel fault in `napi_disable` during
-  device open. Exact address `0x910` is the author's report; the NULL
-  lock is verified in this tree.
-- UNVERIFIED: separate stable-list discussion (HTTP 403). UNVERIFIED:
-  numeric fault address `0x910` as `offsetof(struct net_device, lock)`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. `git
+show --format=fuller` confirmed the commit identity, author, committer,
+message, trailers, and blob IDs. |
+| 2 | Compared the supplied blobs and inspected the complete upstream
+patch, both local probes, regulator get/free, component registration,
+and reverse devres teardown. Confirmed the line counts, shared-array
+overwrite, and cleanup ordering. |
+| 3 | Ran bounded `git blame`, file-limited `git log -S`, subject
+searches, recent file history, and author history. Inspected
+`e90c7b456b58a` and `69b626e68207c`. Ancestry checks and tagged source
+confirmed explicit frees in v3.15, managed acquisition in v3.16, and the
+introducing commit in local `HEAD`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
+Direct web fetches failed, and `b4 -m` encountered HTTP 503. Recovered
+the 61-message archive discussion with `lei`, read the cover letters and
+Keepax reply, and calculated identical patch IDs from both submissions.
+Searched the stable archive separately. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace both callback registrations, card bind/unbind, I²C dispatch,
+and sibling drivers. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and upstream-parent diff. Checked the patch against the local index and
+applied it only to a temporary source copy. The tracked checkout
+remained clean. |
+| 7 | Read `MAINTAINERS`, codec Kconfig and Makefile entries, and the
+last 20 path-limited codec commits. |
+| 8 | Checked regulator stubs, consumer allocation, provider reference
+accounting, and sysfs permissions. Built the patched `wm8955.o` against
+this checkout with regulator support enabled for the compile. `nm`
+confirmed references to the real regulator APIs. A host harness using
+both patched probe bodies and mocked kernel calls passed supplier
+deferral, registration ordering, three component probes sharing one
+acquisition, enable failure, and reset-error unwind. |
+| 9 | Compared the results with the checked-out stable rules.
+**Unverified:** physical WM8955 operation after the change, deployment
+frequency of card rebinds, and affected-user count. The decision rests
+on the verified local leak. |
 
 **YES**
 
- arch/um/drivers/vector_kern.c | 9 +++++++--
- arch/um/drivers/vector_kern.h | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ sound/soc/codecs/wm8955.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index c36858dac417a..b0f452bcfeaa5 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -1137,8 +1137,12 @@ static int vector_net_close(struct net_device *dev)
- 		um_free_irq(vp->tx_irq, dev);
- 		vp->tx_irq = 0;
- 	}
--	napi_disable(&vp->napi);
--	netif_napi_del(&vp->napi);
-+	/* vector_net_open() may fail before setting up NAPI */
-+	if (vp->napi_enabled) {
-+		napi_disable(&vp->napi);
-+		netif_napi_del(&vp->napi);
-+		vp->napi_enabled = false;
+diff --git a/sound/soc/codecs/wm8955.c b/sound/soc/codecs/wm8955.c
+index d872d4e00529e..e973c79ae1475 100644
+--- a/sound/soc/codecs/wm8955.c
++++ b/sound/soc/codecs/wm8955.c
+@@ -870,17 +870,7 @@ static int wm8955_probe(struct snd_soc_component *component)
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+ 	struct wm8955_priv *wm8955 = snd_soc_component_get_drvdata(component);
+ 	struct wm8955_pdata *pdata = dev_get_platdata(component->dev);
+-	int ret, i;
+-
+-	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
+-		wm8955->supplies[i].supply = wm8955_supply_names[i];
+-
+-	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8955->supplies),
+-				 wm8955->supplies);
+-	if (ret != 0) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
+-		return ret;
+-	}
++	int ret;
+ 
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8955->supplies),
+ 				    wm8955->supplies);
+@@ -972,7 +962,7 @@ static const struct regmap_config wm8955_regmap = {
+ static int wm8955_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct wm8955_priv *wm8955;
+-	int ret;
++	int i, ret;
+ 
+ 	wm8955 = devm_kzalloc(&i2c->dev, sizeof(struct wm8955_priv),
+ 			      GFP_KERNEL);
+@@ -989,6 +979,16 @@ static int wm8955_i2c_probe(struct i2c_client *i2c)
+ 
+ 	i2c_set_clientdata(i2c, wm8955);
+ 
++	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
++		wm8955->supplies[i].supply = wm8955_supply_names[i];
++
++	ret = devm_regulator_bulk_get(&i2c->dev, ARRAY_SIZE(wm8955->supplies),
++				      wm8955->supplies);
++	if (ret != 0) {
++		dev_err(&i2c->dev, "Failed to request supplies: %d\n", ret);
++		return ret;
 +	}
- 	if (vp->fds->rx_fd > 0) {
- 		if (vp->bpf)
- 			uml_vector_detach_bpf(vp->fds->rx_fd, vp->bpf);
-@@ -1256,6 +1260,7 @@ static int vector_net_open(struct net_device *dev)
- 	netif_napi_add_weight(vp->dev, &vp->napi, vector_poll,
- 			      get_depth(vp->parsed));
- 	napi_enable(&vp->napi);
-+	vp->napi_enabled = true;
- 
- 	/* READ IRQ */
- 	err = um_request_irq(
-diff --git a/arch/um/drivers/vector_kern.h b/arch/um/drivers/vector_kern.h
-index 417834793658f..bdbaeb86817db 100644
---- a/arch/um/drivers/vector_kern.h
-+++ b/arch/um/drivers/vector_kern.h
-@@ -120,6 +120,7 @@ struct vector_private {
- 
- 	bool rexmit_scheduled;
- 	bool opened;
-+	bool napi_enabled;
- 	bool in_write_poll;
- 	bool in_error;
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 			&soc_component_dev_wm8955, &wm8955_dai, 1);
  
 -- 
 2.53.0
