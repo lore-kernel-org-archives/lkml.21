@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874392;
-	b=jghAHfm6UpE2jqrpFmyMUCIev1v++dd4GlKTcsQHVCFHifLw77T1EYq8eHc4z7L9qqSO
-	 hILSbIaAfOwYw1XNVbZM0WB20x8r8Or/MPxoBBXIWqxwLd0al3ULkHRumujoS/pt/8qdE
-	 hwxk0SlBG+YIINR9KsDzNZxm4i8WALJU5+/8/i1YD9gUJ6r57lwb4lJwhuNLoHXG2wplw
-	 w9Ih4e9uAb5QSWduYCoTkEpF4txAJ1cdk9bRPszVL7ze5N6OPk8ZaJhFg7Bud+hOyOf8K
-	 xniNQPx+zZU8zr9SjUPoTuyRkerXcJ5sYPl3gcr2WGfET9PohNsbq939cQAttGjwBbw==
+	t=1797874389;
+	b=1T9YLEHARpT0I9jE9XyinNJ6OQnhkR5Y8qxmYR1/GLdCyNXXldjJpIqwi36XAblkG+gs
+	 Si2Lzwfd60pI+/UfvKWryN2isA/mviaTvg9FnRERL7BliKJ4r4zhpIJ23eaEpf6ovetvg
+	 RGk2PIvCKEvRgvvO+dxi7POavuWHJp2wGuY3HyNv8tmvmlLbeO7LX+TocTiBtEBibQ/S0
+	 lnnmEaTaIv8KAiEVD0EAcA+a8ZeBuUxQJYjv/K1wqMsP8BMH8O9roYNRKWvxhhSANAFBc
+	 zFfUr6RZjSfZHN8kybZV1CgEY6J8lTgB3UKl90KESHYn/nr6tRz/AFErb9puXaPQnXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874389;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
-	b=nIX2zTurSEZIadNSsW0J2p/TJFyxmke/cCU4VYSzNOvEdT414/haf0W7kpsoK3cbLWcd
-	 rvDyocord0lFtg0QD8LZhgR4A07LMV+P+uget8h7eQgPbFsSY1c79YfzkkJFI63TYcQbN
-	 CHFwa/QeRMpnf4rSlOgGEm4etNA/PDC7MXAsIDf8r7LV+P/i7AQbWQQL9stc92hoprjL0
-	 XVhFXUpS2tFizo8/ZKfe/xZuI4Fk+Tf53updIYkpqSODCz/d01nYFGqJjLgboxVps/V+e
-	 tf+o26RHO8OdoxDmudTKzZ/E5HQecOqZbt7adQsmLsq6hEScdcE1rHhTrhcH6qpAaFw==
+	bh=LOVB75rM+SI2EYCUW/Vt/5sQfTFYY+lHj6gg7+Vqfcw=;
+	b=VDPsSQBjI/bL06ezxRA939k/hJivcwSo9JnXg/pQkcoDOXTJu39Epe0dWRBZAVEwS9kk
+	 gyBWFyOncQx071L+u2Tb7viYpcwPMvRM4fa6Akxtq7VcRUBUK9kiCrCWnYInKFkinvSMK
+	 bcWKTF2J0dOKqUU2z+9kPsLJ+uAOQqYL4xQNl9N3I4I8ucgv0k5oUhH8Cf6dv+89/8w41
+	 db+4QC6TpIRO3m/MQtsjv0/Tfk7j7/becJqRYrNmkKYJeeqR1ElaLMbulo2rEPWOb1rTW
+	 SZVVIQodBmpZbO8rghMn2HJij2q6CER/bBksGW/wnAnHq+ZfqvSoo8hGUUZfPss9Zpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUPTSrWi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB86112167;
-	Mon, 21 Dec 2026 17:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DA1607B8F7;
+	Mon, 21 Dec 2026 17:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C531F000DA;
-	Mon, 21 Dec 2026 17:33:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUPTSrWi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C43F1F000DB;
+	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874392;
-	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
+	s=k20260515; t=1797874388;
+	bh=LOVB75rM+SI2EYCUW/Vt/5sQfTFYY+lHj6gg7+Vqfcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aWesxDtwNUDA3/DonJN9pL8XdUAUEDx9PZNFxjciOedjlKQ/YZh6AUAKCJpDyk0mf
-	 XxiufAT7bsjm46L8CU50Eb6fvDutu1aU9pbf574PulSvYrOHz6hzi+H8corBgH5pak
-	 UXVCqrkejMzn4/UVRviGsoWjy2+GkkqndjpdaPVVbXiFu5ZHPQOqW5LcuUCVIlNvpO
-	 +ngYkn541BWs7scbIKz6srBH8BNqQgT+86Biy6BqsXcWDOabemoXMZ0HyMPTTQzDnp
-	 8ZE3xnQNIMAdHMljl2IUxlZvOkYePoIhMKfO48X0AlzF99975XHRDHsL+hoROrU7nI
-	 pf9p9igpUZB5w==
+	b=oUPTSrWinxpyp6SpPmpw20E8alsUgy/2OHkLzKQ1xkQaU1P7dCP9ws47hxI0RhCZZ
+	 I5k91vZN0NpJqkvzOueUx1V6FjqdaxrPE4W6fu2HdXfhJfiElFb5M05WandlQqyhHN
+	 U6tWtEQNDpR8pl184Ag6pfY5n105jTtocroLDxHkM4JND6Pu3tMSmv/HHiCx5S4TZ8
+	 3zfHW/yIRq6NLLXZPXfQaFaklWIy+6trUyNk5Do7sai6NxTwKd67wpcGiWRjOj66Qc
+	 PYXrOmTgxXP1P7WF72DQkrNvnPHUSawQRVS4CDvqXhcWFHOED1kB5Ebt1ANHuOi+OC
+	 Xm8Txw0G/j7hg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukul Joshi <mukul.joshi@amd.com>,
-	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	Felix.Kuehling@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: Skip pairwise CU mask check for GFX12.1
-Date: Mon, 21 Dec 2026 11:59:12 -0500
-Message-ID: <20261221171316.1184659-637-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] eventpoll: don't claim real exclusivity for EPOLLEXCLUSIVE
+Date: Mon, 21 Dec 2026 11:59:10 -0500
+Message-ID: <20261221171316.1184659-635-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,346 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukul Joshi <mukul.joshi@amd.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 155d09cc41dc13c9318cde90309d2e5daa9c1feb ]
+[ Upstream commit ad692c9e3ea3a72659ae8e695bfb52cc104c5631 ]
 
-GFX12.1 doesn't follow the pair-wise CU mask requirement as
-is the case for GFX 10,GFX 11 and GFX 12.
-Currently, the ioctl call is returning error because of this
-incorrect condition of checking for a pair of CUs to be enabled
-in the CU mask.
-Fix the issue by removing this check for GFX 12.1.
+An EPOLLEXCLUSIVE entry that wakes an epoll_wait()er returns 1, and
+because it was queued as an exclusive waiter that stops the wakeup walk.
 
-Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+But nothing makes the epoll user consume the event: it may be killed,
+time out, pick another ready fd, or just not read.  Anything queued
+behind the entry - a blocked pipe reader, an accept()er, a recv()er -
+then sleeps with the event pending.
+
+Queue it with WQ_FLAG_POLL_EXCLUSIVE instead: still only one epoll
+instance is woken per wakeup, but real waiters are not skipped.
+
+Reported-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. GFX 12.1 KFD support and its CU-mask
-mapper are already here, but `AMDKFD_IOC_SET_CU_MASK` still rejects
-valid masks. This one-line version check should be backported.
+This is a lost-wakeup fix for `EPOLLEXCLUSIVE` on the 7.3.6 tree. It
+belongs in this tree: the bug is present in v7.3.6, and the wait-queue
+flag it uses is already in this checkout.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [drm/amdkfd] [Skip] [pairwise CU-mask check for
-GFX 12.1]. The verb is “skip”: drop a validation that does not apply to
-this ASIC.
+**Step 1.1:** Record: [fs/eventpoll] [don't claim] EPOLLEXCLUSIVE must
+not take a real exclusive wakeup slot.
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
-- Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
+**Step 1.2:** Record: Reported-by: Mani Tofigh <mt4022@columbia.edu>.
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>. Cc: Christian Brauner,
+Ingo Molnar, Peter Zijlstra, Juri Lelli, Vincent Guittot. Signed-off-by:
+Linus Torvalds. No Fixes: tag (expected for this review). The original
+posting also Cc'd stable@vger.kernel.org and was sent as patch 3/7.
 
-No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-Fixes: and Cc: stable is expected for this review and is not a negative
-signal. No syzbot report.
+**Step 1.3:** Record: An `EPOLLEXCLUSIVE` wait entry returns 1 from its
+wake function and, queued with `WQ_FLAG_EXCLUSIVE`, stops the exclusive
+wakeup walk. Userspace is not required to consume the event (kill,
+timeout, another ready fd, or no read). A later exclusive waiter — pipe
+reader, `accept()`, `recv()` — then sleeps with the event still pending.
+The fix queues the epoll entry with `WQ_FLAG_POLL_EXCLUSIVE` so only one
+epoll instance is woken, without skipping real waiters. No kernel
+version range is stated.
 
-**Step 1.3:** Record: GFX 12.1 does not require user CU masks to enable
-CUs in adjacent pairs, unlike GFX 10, 11, and 12. `pqm_update_mqd()`
-still applies that check, so the set-CU-mask ioctl returns an error.
-Root cause is an incorrect version condition, not a hardware failure. No
-stack trace and no version range in the message.
-
-**Step 1.4:** Record: This is an explicit bug fix, not a cleanup in
-disguise. It removes a check that rejects valid userspace input on
-hardware this driver already supports.
+**Step 1.4:** Record: Not a disguised cleanup. The subject and body
+describe a lost wakeup.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c`. Function
-`pqm_update_mqd()`. About +2/−1. Single-file surgical change.
+**Step 2.1:** Record: `fs/eventpoll.c`, +2/−3, function
+`ep_ptable_queue_proc` only. Single-file surgical change.
 
-**Step 2.2:** Record: Before, any GC version `>= 10.0.0` with a user CU
-mask walks the mask two bits at a time and returns `-EINVAL` unless each
-pair is `0x0` or `0x3`. After, that walk runs only for `10.0.0 <=
-version < 12.1.0`. GFX 10, 11, and 12.0 are unchanged. GFX 12.1 and
-anything newer skip the walk and continue into `update_queue()`. This is
-the normal ioctl path, not an error-path cleanup.
+**Step 2.2:** Record: Before, `EPOLLEXCLUSIVE` called
+`add_wait_queue_exclusive()` (sets `WQ_FLAG_EXCLUSIVE`, tail insert);
+otherwise `add_wait_queue()`. After, the exclusive case only sets
+`WQ_FLAG_POLL_EXCLUSIVE`, and both cases call `add_wait_queue()`.
+`add_wait_queue()` clears `WQ_FLAG_EXCLUSIVE` and does not clear
+`WQ_FLAG_POLL_EXCLUSIVE`. This is the `EPOLL_CTL_ADD` registration path,
+not an error path.
 
-**Step 2.3:** Record: Logic/correctness fix, hardware-specific. The user
-bitmask on GFX 12.1 is one bit per logical CU. Adjacent bits are
-different XCCs, not a WGP pair. The 2022 WGP check treats them as pairs
-and rejects a legal mask before `mqd_symmetrically_map_cu_mask_v12_1()`
-can program it. That mapper still expands each accepted user bit to a
-hardware pair (`en_mask = 0x3`); this patch only stops rejecting the
-user format that mapper expects.
+**Step 2.3:** Record: Logic / lost-wakeup fix. `ep_poll_callback()`
+returns 1 for a matching `EPOLLEXCLUSIVE` event while `ep->wq` is
+active. `__wake_up_common()` treats a positive return from a
+`WQ_FLAG_EXCLUSIVE` entry as “this waiter consumed the event” and stops
+after `nr_exclusive` such successes. Normal `wake_up()` /
+`__wake_up_sync_key()` use `nr_exclusive == 1`. The epoll entry was
+consuming that slot without consuming the data. `WQ_FLAG_POLL_EXCLUSIVE`
+still wakes only the first accepting poll waiter (`poll_woken`) but does
+not decrement `nr_exclusive` and does not stop the walk, so one real
+exclusive waiter still runs. `nr_exclusive == 0` (wake-all, including
+`POLLFREE`) still calls every entry.
 
-**Step 2.4:** Record: Obviously correct for this tree. GFX 10/11/12.0
-behavior is unchanged. The comment above the check still says every WGP
-ASIC must be pairwise; that comment is now slightly broad, and it does
-not change behavior. Regression risk is limited to GC versions `>=
-12.1.0`. In this tree the only such KFD device is GC 12.1.0
-(`kfd_device.c` default probe returns NULL for any other GC version).
+**Step 2.4:** Record: The change matches the wake-walk added for this
+flag. It keeps one-epoll wakeup and stops epoll from eating the real
+slot. Regression risk is low: extra wakeups are the blocked consumer
+that was previously skipped. No API, lock, or data-structure change.
+Author said he did not runtime-test the epoll path; Oleg reviewed this
+exact diff.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` attributes the pairwise test to
-`cff35798fad565` (“drm/amdkfd: fix cu mask for asics with wgps”,
-Jonathan Kim, 2022-06-30). That commit is an ancestor of HEAD. It
-correctly forced pairwise masks for GFX 10+ because KFD cannot tell CU
-mode from WGP mode. The condition has no upper bound, so it started
-applying to GFX 12.1 when that IP was added.
+**Step 3.1:** Record: Buggy `add_wait_queue_exclusive()` path is in
+v7.3.6 at `fs/eventpoll.c`. `EPOLLEXCLUSIVE` was added by
+`df0108c5da561` (2016-01-20), which is an ancestor of v7.3.6.
+`ep_poll_callback()` in v7.3.6 already returns `ewake = 1` for a
+matching exclusive event.
 
-**Step 3.2:** Record: No Fixes: tag. The behavior this patch corrects is
-the interaction of `cff35798fad565` with GFX 12.1 CU masking added later
-by `a0806e7fe7aa6` (2026-01-05, “drm/amdkfd: Implement CU Masking for
-GFX 12.1”), also an ancestor of HEAD. That commit installed a GFX 12.1
-mapper that consumes user bits one at a time, and left the ioctl gate
-unchanged.
+**Step 3.2:** Record: No Fixes: tag. Not applicable.
 
-**Step 3.3:** Record: Recent history of this file is unrelated
-queue/CRIU work. `git log --grep=pairwise --
-drivers/gpu/drm/amd/amdkfd/` shows only `cff35798fad565`. No earlier fix
-for the GFX 12.1 case. The submitted mail was marked 01/13 inside a
-larger amd-gfx bundle, but this diff does not depend on the other
-subjects in that bundle (UALink, NPA, and similar 7.4 features).
+**Step 3.3:** Record: This is patch 3/7. The required predecessor is
+`367ca6b6606c5` (“sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space
+waiters”, upstream `0694c8f58a54`), which is the parent of this change
+in this checkout. It defines `WQ_FLAG_POLL_EXCLUSIVE` (0x20) and teaches
+`__wake_up_common()`. Later series patches (io_uring conversion, always-
+queue-at-tail, helper removal) are not in this checkout and are not
+required for this hunk. No follow-up commit after this one touches
+`fs/eventpoll.c` or `kernel/sched/wait.c` on this branch.
 
-**Step 3.4:** Record: Mukul Joshi is the author of the GFX 12.1 KFD
-enablement in this tree, including `1fca2832e02e7` (KFD support),
-`01bbc4a4b9478` (MQD manager), and `a0806e7fe7aa6` (CU masking). Alex
-Deucher signed the patch off.
+**Step 3.4:** Record: Author is Linus Torvalds. Reviewer Oleg Nesterov
+is the wait-queue reviewer on the thread. Same reporter and reviewer on
+the flag commit.
 
-**Step 3.5:** Record: No prerequisite commit beyond code already in this
-tree (`KFD_GC_VERSION`, `IP_VERSION`, `pqm_update_mqd`, and the v12.1
-mapper). Standalone.
+**Step 3.5:** Record: Standalone against vanilla v7.3.6 it does not
+build: v7.3.6 `include/linux/wait.h` has no `WQ_FLAG_POLL_EXCLUSIVE`. In
+this checkout the flag and the wake-walk are present via the parent
+commit, and `add_wait_queue()` preserves that flag. The eventpoll
+context in v7.3.6 matches the diff, so the hunk itself applies once the
+flag exists.
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` cannot be run. lore.kernel.org returned an Anubis challenge
-(403). The submission text was recovered from the amd-gfx archive
-mirror: Alex Deucher sent Mukul Joshi’s patch on 2026-08-21, already
-carrying Harish Kasiviswanathan’s Reviewed-by. The body and diff match
-the candidate. It was later listed in the September 2026 `drm-next-7.4`
-pull. No NAK or revision request appeared in the retrieved submission.
-No Cc: stable in that text.
+**Step 4.1:** Record: https://lore.kernel.org/all/CAHk-=wgFnKO_O0fR_-
+O+i5yUGaDcz8_HwpM5QiLM4jPFYZb41Q@mail.gmail.com/ — `[PATCH 3/7]`,
+2026-11-24, in Linus’s wait-queue series. Cover note: https://lore.kerne
+l.org/all/CAHk-
+=wgYc9vFEmyV0Ch_e49j6GOhUCMQMnMV4f1FLLvumZOmRw@mail.gmail.com/. Linus
+called the epoll and io_uring changes real bugfixes and said he would
+rather backport the series than leave the lost wakeups. He wrote that he
+had not tested the epoll or io_uring sides. Oleg’s reply
+(https://lore.kernel.org/all/awbMwBDP9TsJBmzV@redhat.com/) noted gmail
+line-wrap made `git am` fail, and gave `Reviewed-by:` on this diff. No
+NAK. The committed diff matches the reviewed one. stable@vger.kernel.org
+was on the Cc list.
 
-**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
-local SHA, lore blocked). The patch reached mainline through Alex
-Deucher, the amdgpu maintainer, with an AMD reviewer already on it.
+**Step 4.2:** Record: To Oleg Nesterov. Cc included Jens Axboe, Peter
+Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-kernel,
+and stable@vger.kernel.org.
 
-**Step 4.3:** Record: No bugzilla, syzbot, or Link: tag. The only
-failure description is the author’s: the ioctl returns an error.
-Severity from a public tracker is unverified.
+**Step 4.3:** Record: Reported by Mani Tofigh. The failure mode in the
+message is a blocked pipe reader, `accept()`, or `recv()` left asleep.
+Those are exclusive waiters in this tree:
+`wait_event_interruptible_exclusive()` in `fs/pipe.c`,
+`prepare_to_wait_exclusive()` in `inet_csk_wait_for_connect()`, and
+`prepare_to_wait_exclusive()` in `__skb_wait_for_more_packets()`.
 
-**Step 4.4:** Record: The 01/13 label is a bundle of separate amd-gfx
-patches. This hunk does not need them. The 7.4 pull also contains large
-new features from the same author; those are not part of this commit.
+**Step 4.4:** Record: Series order is sctp write-space wakeup, add
+`WQ_FLAG_POLL_EXCLUSIVE`, this eventpoll patch, the same change for
+io_uring, then tail-queue cleanups. Only the flag commit is a
+prerequisite. io_uring in this tree still calls
+`add_wait_queue_exclusive()`; that sibling bug is unchanged by this
+patch.
 
-**Step 4.5:** Record: Stable-list search could not be completed (lore
-blocked). No stable discussion was visible in the retrieved amd-gfx
-text. Unverified whether anyone later asked for or rejected a stable
-backport.
+**Step 4.5:** Record: Linus’s cover letter argues for backporting the
+series. No later stable rejection was found.
 
-## Phase 5: Code semantic analysis
+## Phase 5: Code paths
 
-**Step 5.1:** Record: Only `pqm_update_mqd()` is modified.
+**Step 5.1:** Record: `ep_ptable_queue_proc` modified. Behavior depends
+on `ep_poll_callback` and `__wake_up_common`.
 
-**Step 5.2:** Callers, from `git grep`:
-- `kfd_ioctl_set_cu_mask()` in `kfd_chardev.c`, the
-  `AMDKFD_IOC_SET_CU_MASK` handler (`kfd_ioctl.h`). This is the path
-  that passes `minfo.cu_mask.ptr`.
-- `set_perfcount()` in `kfd_device_queue_manager.c`. It passes a zeroed
-  `minfo` with only a perfcount flag, so `cu_mask.ptr` is NULL and the
-  pairwise check is not taken.
+**Step 5.2:** Record: `ep_ptable_queue_proc` is installed from
+`ep_insert()` via `init_poll_funcptr()` and reached from
+`epoll_ctl(EPOLL_CTL_ADD)` when `EPOLLEXCLUSIVE` is set. `EPOLL_CTL_MOD`
+of that flag is rejected. Wakeups come from the target file (`wake_up` /
+`wake_up_interruptible_sync_poll`, both `nr_exclusive == 1`).
 
-**Step 5.3:** Record: On success, `pqm_update_mqd()` calls
-`dqm->ops.update_queue()`, which reaches the v12.1 MQD update and
-`mqd_symmetrically_map_cu_mask_v12_1()`. That function tests one user
-bit (`1U << (i % 32)`) and, if set, writes a hardware pair into the SE
-mask.
+**Step 5.3:** Record: Allocates a poll-wait entry, sets
+`ep_poll_callback`, and queues it. The callback returns 1 only when the
+epoll wait queue is active and the event matches, which is what used to
+stop the exclusive walk.
 
-**Step 5.4:** Record: Userspace `ioctl(AMDKFD_IOC_SET_CU_MASK)` →
-`kfd_ioctl` → `kfd_ioctl_set_cu_mask` → `pqm_update_mqd`. `kfd_open()`
-allows any 64-bit process that can open `/dev/kfd`; it does not require
-`CAP_SYS_ADMIN`. A mask with only bit 0 set yields `cu_pair == 0x1`,
-which is neither 0 nor `0x3`, so the ioctl returns `-EINVAL` and never
-programs the queue. A full mask of all ones still passes, so queues that
-do not use partial CU masks keep working.
+**Step 5.4:** Record: Reachable from userspace `epoll_ctl` plus any
+exclusive blocking reader on the same file (pipes, accept, datagram
+recv). Not a theoretical helper.
 
-**Step 5.5:** Record: The pairwise test exists only in
-`pqm_update_mqd()`. The generic mapper in `kfd_mqd_manager.c` still uses
-`en_mask = 0x3` for GC `>= 10.0.0`. GFX 12.1 does not use that mapper;
-it has its own. No sibling copy of the ioctl check needs the same edit.
+**Step 5.5:** Record: `io_uring/poll.c` still uses
+`add_wait_queue_exclusive()` for `EPOLLEXCLUSIVE`. Same class of bug,
+separate patch, not introduced or fixed here.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy condition is
-present at `kfd_process_queue_manager.c` lines 666–678:
-`KFD_GC_VERSION(...) >= IP_VERSION(10, 0, 0)` with no upper bound. KFD
-initializes GC 12.1.0 (`kfd_device.c`, `gfx_target_version = 120500`,
-`gfx_v12_1_kfd2kgd`). The v12.1 CU-mask implementation from
-`a0806e7fe7aa6` is in this tree. The string “Skip pairwise CU mask
-check” is not in the tree; the fix is not applied.
+**Step 6.1:** Record: Tree is v7.3.6 (`Makefile` 7.3.6; `git describe`
+is `v7.3.6-9106-gd1461b6bd0c5b`). v7.3.6 still has
+`add_wait_queue_exclusive()` for `EPOLLEXCLUSIVE` and the `ewake = 1`
+return. The bug dates from the 2016 `EPOLLEXCLUSIVE` addition and is in
+this series.
 
-**Step 6.2:** Record: The three-line context matches this file. The lore
-hunk was against line 663; here the same statement is at line 668.
-Expected to apply cleanly with a small line offset. No conflicting local
-change to this condition.
+**Step 6.2:** Record: Eventpoll hunk matches v7.3.6. It builds in this
+checkout because `367ca6b6606c5` is the parent and adds the flag and the
+wake-walk. It does not build on v7.3.6 alone.
 
-**Step 6.3:** Record: `git log --grep=pairwise` and `--grep="CU mask"`
-on `drivers/gpu/drm/amd/amdkfd/` show no other fix for this ioctl
-failure. GFX 9.4.3 CU-mask commits are a different bug.
+**Step 6.3:** Record: No other fix for this epoll lost wakeup is in the
+v7.3.6 history. Nothing after this commit on this branch reverts or
+replaces it.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM amdgpu/amdkfd, the compute userspace interface
-for AMD GPUs. Criticality: IMPORTANT for users of that GPU, peripheral
-relative to the whole kernel. Only GFX 12.1 is affected.
+**Step 7.1:** Record: `fs/eventpoll.c`, epoll. Important: widely used
+userspace API, not core mm/scheduler, not peripheral.
 
-**Step 7.2:** Record: The file and the GFX 12.1 KFD paths are actively
-developed (CU masking landed 2026-01-05; later 7.3 commits touch the
-same MQD manager). The bug is in code this stable series already ships,
-not in a subsystem added after the branch.
+**Step 7.2:** Record: The file is long-lived. The exclusive-queue
+behavior has been stable since 2016; this is not a fix for code that
+appeared after 7.3 branched.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and ASIC-specific. Users of a GFX
-12.1 GPU who issue `AMDKFD_IOC_SET_CU_MASK` with a non-pairwise mask.
-Other ASICs and workloads that never set a partial CU mask are
-unaffected.
+**Step 8.1:** Record: Users of `EPOLLEXCLUSIVE` who also have an
+exclusive blocker on the same file (pipe read, `accept`, `recv`).
+Config-independent.
 
-**Step 8.2:** Record: Trigger is a normal ROCm/KFD ioctl, not a race and
-not an error path. Any process that can open `/dev/kfd` can issue it. On
-this ASIC, adjacent user bits are different XCCs, so the masks the v12.1
-mapper was written for fail the old check. How often ROCm sends a
-partial mask is not quantified beyond the author’s statement that the
-ioctl is returning an error.
+**Step 8.2:** Record: Trigger is a normal exclusive wakeup
+(`nr_exclusive == 1`) while an `EPOLLEXCLUSIVE` epoll waiter is queued
+ahead of the real consumer and `ep_poll_callback()` returns 1. An
+unprivileged process can arrange that on its own pipes or sockets. Not
+every epoll user hits it; the hang is permanent until another wakeup if
+the event is not consumed.
 
-**Step 8.3:** Record: Failure mode is `-EINVAL` from an existing ioctl,
-so CU masking does not work. Not an oops, hang, memory corruption, or
-privilege boundary change. Severity: MEDIUM as a functional break of a
-supported userspace API on hardware this tree already enables. The
-hardware WGP pairing itself stays inside
-`mqd_symmetrically_map_cu_mask_v12_1()`.
+**Step 8.3:** Record: Lost wakeup. The reader/accept/recv sleeps with
+data or a connection pending. Severity HIGH (indefinite sleep of the
+consumer). Not a memory-safety bug.
 
-**Step 8.4:** Record: Benefit is high for GFX 12.1 compute users: the
-CU-mask feature added in this series actually accepts the masks its own
-mapper implements. Risk is very low: one extra comparison, no new API,
-no change for GC `< 12.1.0`, and no other KFD GC version in this tree
-sits above that line. Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is high for that hang. Risk is low: five
+lines, reviewed, flag semantics already implemented in this tree.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:**
-
-For backporting:
-- Real, userspace-visible bug: `AMDKFD_IOC_SET_CU_MASK` returns
-  `-EINVAL` for masks GFX 12.1 is designed to accept.
-- The matching implementation (`mqd_symmetrically_map_cu_mask_v12_1`) is
-  already in 7.3.6 and consumes one user bit at a time.
-- Two-line condition, behavior of GFX 10/11/12.0 preserved.
-- Reviewed by an AMD KFD developer and applied by the amdgpu maintainer
-  in the 7.4 cycle.
-- Applies to this file with only a line-number offset.
-
-Against:
-- Not a crash, leak, UAF, deadlock, or data corruption.
-- Only GFX 12.1 users who set a non-pairwise CU mask hit it.
-- The upper bound also skips any future GC `>= 12.1.0`. This tree has no
-  such KFD device.
-- The comment above the check is not updated.
-- No public bug tracker or stable nomination was verified.
-
-Unresolved: full lore reply thread and any later stable-list discussion
-(lore blocked; commit SHA not in this tree). Neither is needed to see
-that the check and the v12.1 mapper disagree.
+**Step 9.1:** For: real lost wakeup of pipe readers, `accept()`, and
+`recv()`; bug present since 2016 and in v7.3.6; fix is five lines; Oleg
+reviewed it; Linus asked for the series to be backported; stable was
+Cc’d; prerequisite flag support is in this checkout; one-epoll behavior
+is preserved. Against: author did not runtime-test epoll; patch 3/7 does
+not compile without the flag commit; io_uring still has the old pattern.
+The missing io_uring patch does not make this hunk wrong. Unresolved: no
+public runtime reproducer beyond the reported mechanism and the code
+path traced above.
 
 **Step 9.2:**
-1. Obviously correct and tested? PASS. The condition matches the v12.1
-   mapper already in this tree. Maintainer sign-off. No separate Tested-
-   by tag.
-2. Fixes a real bug that affects users? PASS. The ioctl fails on
-   supported hardware.
-3. Important issue? PASS at MEDIUM. It breaks a shipped userspace API on
-   an ASIC this stable tree supports. It is not a panic, but leaving the
-   GFX 12.1 CU-mask path gated by the wrong rule makes that feature fail
-   for its normal masks.
-4. Small and contained? PASS. One comparison in one function.
-5. No new features or APIs? PASS. Same ioctl, same structure. It stops
-   rejecting input the in-tree mapper already handles.
-6. Can apply to the local tree? PASS. The exact predicate is in
-   `pqm_update_mqd()`; prerequisites `cff35798fad565` and
-   `a0806e7fe7aa6` are ancestors of HEAD.
+1. Obviously correct and tested? PASS — wake-walk and callback return
+   match the commit; Oleg reviewed the diff. Epoll-specific runtime
+   testing was not claimed.
+2. Fixes a real bug that affects users? PASS — exclusive consumers sleep
+   with the event pending.
+3. Important issue? PASS — lost wakeup / hung reader, accept, or recv.
+   Severity HIGH.
+4. Small and contained? PASS — one function, net −1 line.
+5. No new features or APIs? PASS — no new syscall or userspace flag.
+6. Can apply to the local tree? PASS — with `367ca6b6606c5`, which is
+   already in this checkout. FAIL if applied to v7.3.6 with that commit
+   absent.
 
-**Step 9.3:** Record: Not a device-ID, DT, build, or documentation
-patch. It is a hardware-specific correctness fix of the same kind as a
-quirk: the generic GFX 10+ rule is wrong for GFX 12.1, which this tree
-already supports.
+**Step 9.3:** Record: No device-id, quirk, DT, build, or documentation
+exception. It is a straight bugfix.
 
-**Step 9.4:** Backport it to this 7.3.6 tree. The CU-mask ioctl is wrong
-for the only GFX 12.1 device KFD supports here, the fix is tiny, and it
-does not change older ASICs.
+**Step 9.4:** The hang is user-visible, the patch is small, and this
+tree already has the flag it depends on. It should be backported here.
 
-## Verification
-
-- [Phase 1] Parsed the supplied message: author Mukul Joshi, Reviewed-by
-  Harish Kasiviswanathan, SOB Alex Deucher. No Fixes:, Reported-by:,
-  Link:, or Cc: stable.
-- [Phase 2] Diff is the `pqm_update_mqd()` predicate: add
-  `KFD_GC_VERSION(...) < IP_VERSION(12, 1, 0)`.
-- [Phase 2] Read `mqd_symmetrically_map_cu_mask_v12_1()`: user bit test
-  is `1U << (i % 32)`; hardware write is still `en_mask = 0x3`.
-- [Phase 2] Read generic `mqd_symmetrically_map_cu_mask()`:
-  `wgp_mode_req` and `en_mask = 0x3` for GC `>= 10.0.0`.
-- [Phase 3] `git blame -L 650,690`: pairwise loop from `cff35798fad565`
-  (2022-06-30). `git merge-base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git show a0806e7fe7aa6`: GFX 12.1 CU masking, 2026-01-05,
-  ancestor of HEAD. `git log --grep=pairwise` on amdkfd shows no other
-  fix.
-- [Phase 3] `git log --author='Mukul Joshi' --
-  drivers/gpu/drm/amd/amdkfd/` lists the GFX 12.1 enablement commits,
-  including CU masking.
-- [Phase 4] `b4` is installed. `b4 dig -c` was not run: the commit is
-  not in this tree and no SHA was provided.
-- [Phase 4] Web search found the 2026-08-21 amd-gfx submission and the
-  September 2026 `drm-next-7.4` pull listing this subject. Diff text
-  matches. No NAK in that excerpt.
-- [Phase 4] lore.kernel.org and lore stable search failed the Anubis
-  challenge. Stable-list history is UNVERIFIED.
-- [Phase 5] `git grep pqm_update_mqd`: callers are
-  `kfd_ioctl_set_cu_mask` and `set_perfcount`. Perfcount passes a zeroed
-  `minfo` with no CU mask.
-- [Phase 5] `AMDKFD_IOC_SET_CU_MASK` is in
-  `include/uapi/linux/kfd_ioctl.h` and the ioctl table. `kfd_open()`
-  rejects only 32-bit processes, not unprivileged 64-bit openers.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Lines
-  666–678 still have the unbounded `>= IP_VERSION(10, 0, 0)` check.
-- [Phase 6] `kfd_device.c` KFD GC versions top out at `IP_VERSION(12, 1,
-  0)`. Unknown GC versions are not registered.
-- [Phase 6] No commit in this file’s history replaces this check.
-- [Phase 8] Failure mode verified in code: `cu_pair && cu_pair != 0x3`
-  returns `-EINVAL`. Not a crash path.
-- UNVERIFIED: full review replies on lore, any later stable nomination,
-  and how often production ROCm sends a partial mask. The code
-  disagreement does not depend on those.
+Verification:
+- [Phase 1] Commit message tags recorded from the supplied message and
+  from `git log -1` of `4de5e460889931` / upstream `ad692c9e3ea3`.
+- [Phase 2] Diff is the five-line `ep_ptable_queue_proc` change.
+  `add_wait_queue()` only clears `WQ_FLAG_EXCLUSIVE`.
+  `__wake_up_common()` skips further `WQ_FLAG_POLL_EXCLUSIVE` entries
+  after one accepts, and does not stop the walk for that flag.
+- [Phase 2] v7.3.6 and current `ep_poll_callback()` return 1 for a
+  matching exclusive event when `ep->wq` is active.
+- [Phase 3] `git blame` attributes the new lines to `4de5e460889931`.
+  `df0108c5da561` (2016) is an ancestor of v7.3.6. v7.3.6 still calls
+  `add_wait_queue_exclusive()`.
+- [Phase 3] `git merge-base --is-ancestor 367ca6b6606c5 HEAD` succeeds.
+  That commit adds the flag. `git grep WQ_FLAG_POLL_EXCLUSIVE v7.3.6`
+  finds nothing.
+- [Phase 3] `git log 4de5e460889931..HEAD -- fs/eventpoll.c
+  kernel/sched/wait.c` is empty.
+- [Phase 4] `b4 dig -c ad692c9e3ea3 -a` placed the patch in Linus’s
+  7-patch series. Lore: patch 3/7 and Oleg’s Reviewed-by at the URLs
+  above. Oleg’s only objection in that reply was mail line-wrap.
+- [Phase 4] Cover letter: Linus preferred backporting the series and
+  said the epoll path was not separately tested.
+- [Phase 5] `ep_insert()` calls `init_poll_funcptr(...,
+  ep_ptable_queue_proc)` then `ep_item_poll()`. `wake_up()` and
+  `__wake_up_sync_key()` pass `nr_exclusive == 1`.
+- [Phase 5] Pipe readers use `wait_event_interruptible_exclusive()`.
+  `inet_csk_wait_for_connect()` and `__skb_wait_for_more_packets()` use
+  `prepare_to_wait_exclusive()`.
+- [Phase 5] `io_uring/poll.c` still calls `add_wait_queue_exclusive()`
+  for `EPOLLEXCLUSIVE`. No matching io_uring commit on this branch.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. Upstream `ad692c9e3ea3` is not an
+  ancestor of HEAD; the backport commit `4de5e460889931` is.
+- [Phase 8] Failure mode verified as an exclusive walk stop on return
+  value 1, not inferred from the subject line alone.
+- UNVERIFIED: No independent runtime reproducer was executed here. Linus
+  stated the epoll side was not tested by him.
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/eventpoll.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-index 9316a5fceefd7..e4cc31826b008 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -665,7 +665,8 @@ int pqm_update_mqd(struct process_queue_manager *pqm,
- 
- 	/* ASICs that have WGPs must enforce pairwise enabled mask checks. */
- 	if (minfo && minfo->cu_mask.ptr &&
--			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0)) {
-+			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0) &&
-+			KFD_GC_VERSION(pqn->q->device) < IP_VERSION(12, 1, 0)) {
- 		int i;
- 
- 		for (i = 0; i < minfo->cu_mask.count; i += 2) {
+diff --git a/fs/eventpoll.c b/fs/eventpoll.c
+index c6e1d683e247f..ac0a280431719 100644
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -1626,9 +1626,8 @@ static void ep_ptable_queue_proc(struct file *file, wait_queue_head_t *whead,
+ 	pwq->whead = whead;
+ 	pwq->base = epi;
+ 	if (epi->event.events & EPOLLEXCLUSIVE)
+-		add_wait_queue_exclusive(whead, &pwq->wait);
+-	else
+-		add_wait_queue(whead, &pwq->wait);
++		pwq->wait.flags |= WQ_FLAG_POLL_EXCLUSIVE;
++	add_wait_queue(whead, &pwq->wait);
+ 	pwq->next = epi->pwqlist;
+ 	epi->pwqlist = pwq;
+ }
 -- 
 2.53.0
 
