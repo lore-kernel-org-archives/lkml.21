@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874355;
-	b=TPqL0D+S1yJRnSFgA5V1lVW+9Hm15bpxRDmjLBht97QfA971aRGYUGgU1B9uMxr1wlzK
-	 EEhlrh47VoY2KeD3iN1f41fsdmucbuO58cSOWilaKZajY0xX30gcWziOA3T/BRIwR/1w7
-	 PcLl1Uu52TSrfKnRMCh7p9XeZhOO3LoLedI80zAjbPLPws4tj/qNX0vLxOksFFc4iFeKM
-	 GofrZlxiZsObnEFMRhiUBZ+bliJpVoAG9u3WwSDm0jJc6hpCMRBiTZ1/4Y8YDT7NGu8c6
-	 612PK2wrCk5wQP/b+xEWn2trWGiN1qYJcIeuhgYGWwpLRoEvKIksPERJ2do9P1zK1WA==
+	t=1797874350;
+	b=Iq8uKjY4I0zuhBf59EBSc7PYDOd6xEs66xYZDz4Ei5FxThRVo+l0ckaPtLW+26dtQKCX
+	 8XHvCW6oDa/klHQVU1+1QgI98nXWjjE8Y1rJrJiGeQQUTsePp23e782Ilzuwv7Tl97xFU
+	 pdb6+84WtGaFUdJ79d/3CU2mi207rJKkRxx1sKFWRgnBmaJIVH5+ZYUdf3ix1hXoJAbMa
+	 Q0xNFMvaGbeA8TPAB9sCoLoF89p7Ea0FUL1DPu9AV+46cAs/RxShuRoi6Wzzc937N9vKr
+	 41b2NVgMK7RoXqlnejrM5IWJcwVNsaEDSXO3QAnUlz2V+pFJNyrHNUuNLSum1eS8EEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874350;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tNdi9cgbmp1B+CgQRiAJ6fxMMA9bZy8+1aIbU/UM3/s=;
-	b=TES9FWGaIxz8hOCy3gI4P7tdLit9zgop2rHsO+dbfxmTiV4Rglvz7LiYPVXjT5Anvknb
-	 VM4LhcgxzorynW0YLAnNKi43BEmA/LkcOKh+mK/MaLOqB/1vE5FJWYR3ZAbT9JsUiEKjN
-	 W9d/01/skm/dKylg+Wl2jfTN3BwPbqKfYG92t4d8oZsnLkRIhCouzN/szhTGQjKfsVKdv
-	 ojwcQLjKnp/cYJnzgyHh6o7Ed0zdkOa9OchyEvnudQF9lUgj0A4ST211Y1l5UjMQd+nWB
-	 BVNyZEZ38qbu7hhdjG+KlmjrmlKMmIwVz+dV9eamB3R7guM3LvCls1S86ikUP+ud3Pg==
+	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
+	b=QwAP2fLy7ZKE3iSCW46G1FtJfLmYhoVAro3uSBwjEAx7ePrj7N1ocYOwfr4RfjPbxF6E
+	 rWsN1Z08rscPUkaUtiKsXjBWgogmXJ0AGewIAskr7WVq7+CTx2xA6FK9/MS6qxSjkxz+U
+	 eu5M1GZ/HP9GCo4Ai/hDsKgDI1J9OnqMpbKFNUC8Aug7A7iLydvy3UKzyt5cKsdQncmWp
+	 RDa0TFVrmFkDy/3NqYi0+cGqYq/v9WIuCmZ5WV6hg00l7eSNw2NH7iy8HMApM+2gwUcaP
+	 49bo4ClLK99+uGfkRIWAr77wL6wyf5NGDQSs2kZY+9HZap6JDf7AhYDifO/Nipz0+wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gACtI2ip;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07959610BD6F;
-	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6F3609BFDB;
+	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gACtI2ip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F000D9;
-	Mon, 21 Dec 2026 17:32:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC981F000DA;
+	Mon, 21 Dec 2026 17:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874354;
-	bh=tNdi9cgbmp1B+CgQRiAJ6fxMMA9bZy8+1aIbU/UM3/s=;
+	s=k20260515; t=1797874350;
+	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gACtI2ipZIwY4/MHS40cDlfY0z4RPRgsQ6imUTjT86aQ1nTzJC+tgNGuTK1enBb7z
-	 1bm0aLDx8Af1ZGIA1/N/7ZS3/bjR79pDIZ/El8HOdmjlvmcYh6jcsBerqcEbAY9W6v
-	 7fS2qkZhyd0QlSTcnkjF67ssWjWu09KodmJvbcGgP2R0k/hUwlqPKft8TiVrWjABLz
-	 sxXrQzH25KCFcnFWuBAXo5M686EgFUFCYPk4YsLiDTVHeoeF/rZriolOxoBeoU5lsg
-	 9YliGLOgZycrIOQV7vkoXTQ7ZH5xRJdGuec5No0LYaR2YdHvCF4AzmF3wNEueOnbGx
-	 bDZJ5Ce4IyD7g==
+	b=L+SeJbGELXCcQ2heTrkOiXQxQis+Dna2timyLRbSiNXbuppWbCl4TIOV3kRty6+v1
+	 1ConfK/1j/HFvYnrnb8/4DrIsr8j0foRfCPqS20FKmzBIw5ke8xTd/WP9bAxSchkmE
+	 /W0uisRxtfDHqhptZtRWngST4sfjJ4VcCrgc12vZ5mBMG7KQ4THiiksyyKPKTclFf3
+	 flRl/mjFa5z7SQUiLAzHbspWcZcczCCD7eTc020OSXqhg/cJU+Sf4PguUfcETpDiv5
+	 xqqfdhIIcQoo3WspVRrJrNcd1iS7ebMhdUTTXn8RT9HJ8C0SYNN0gV7yQLehLHNcVJ
+	 fb/bK8rRPaKGg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Muhammad Haris Awan <m.harisawan@icloud.com>,
-	syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Javen Xu <javen_xu@realsil.com.cn>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] media: cx25840: return -EOPNOTSUPP instead of WARN_ON in cx25840_init
-Date: Mon, 21 Dec 2026 11:58:51 -0500
-Message-ID: <20261221171316.1184659-616-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: phy: realtek: add support for RTL8261CE_CG
+Date: Mon, 21 Dec 2026 11:58:48 -0500
+Message-ID: <20261221171316.1184659-613-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,349 +75,315 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Muhammad Haris Awan <m.harisawan@icloud.com>
+From: Javen Xu <javen_xu@realsil.com.cn>
 
-[ Upstream commit 75352cab0e264560da82420aaefdb818140f9cfe ]
+[ Upstream commit ca44c21fc117215fdd65c087a19c048ccd52a26e ]
 
-cx25840_init() implements generic mode video output configuration only
-for cx2584x chips. For other chips, it triggers a WARN_ON(1) and returns
-0, falsely indicating successful initialization while leaving the chip
-unconfigured and marking generic_mode as true.
+Add support for RTL8261CE_CG, its phy id is 0x001cc899. RTL8261CE_CG
+share the same sub_phy_id and firmware with RTL8261C_CG.
 
-Using WARN_ON() for unsupported hardware variants is discouraged as it
-triggers kernel warnings and syzbot alerts on faulty or unsupported
-devices.
-
-Return -EOPNOTSUPP early if the chip is not a cx2584x variant so callers
-(such as cxusb_medion_register_analog_subdevs()) can handle the error
-cleanly.
-
-Reported-by: syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706
-Tested-by: syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com
-Signed-off-by: Muhammad Haris Awan <m.harisawan@icloud.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-[hverkuil: fixed the mangled patch]
+Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Link: https://patch.msgid.link/20260916081444.497-2-javen_xu@realsil.com.cn
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `75352cab0e26` to the checked-out **Linux v7.3.6** tree. During
-Medion USB probe, the decoder can warn, mark generic mode active, and
-report success even though it did not configure the requested video
-output. The bridge already handles an error from this call. The patch
-makes that error path work, applies cleanly, and compiled against
-v7.3.6.
+**Backport `ca44c21fc117` to the checked-out Linux `v7.3.6` tree.** The
+tree already has the RTL8261x driver and the firmware loader that the
+RTL8261CE needs. Its existing entry matches `0x001cc898` exactly, so it
+misses the CE’s `0x001cc899`. The candidate adds that one ID, applies
+cleanly, and builds against the local kernel. This is the device-ID
+addition expressly allowed by the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:16).
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `media: cx25840`. Action `return`. The patch
-  makes `cx25840_init()` return `-EOPNOTSUPP` when the detected chip
-  cannot provide generic-mode video output.
-- **1.2 Record:** `Reported-by` and `Tested-by` both name
-  `syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com`. `Closes`
-  identifies the syzbot report. The two `Signed-off-by` entries are
-  Muhammad Haris Awan `<m.harisawan@icloud.com>` and Hans Verkuil
-  `<hverkuil+cisco@kernel.org>`. Verkuil also recorded that he repaired
-  the mangled submission. The commit has no `Fixes`, `Reviewed-by`,
-  `Acked-by`, `Link`, or `Cc` trailer. [Syzbot
-  report](https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706)
-- **1.3 Record:** The author describes an unconditional state change
-  followed by a chip-specific configuration branch. On an unsupported
-  chip, the function warns and falls through to `return 0`. The message
-  gives neither an affected release nor a stack trace. The linked report
-  supplies the trace.
-- **1.4 Record:** The subject explicitly identifies the warning. The
-  additional correctness fix is preventing the caller from continuing
-  initialization on a false success.
+- **1.1 Record:** Subsystem `net: phy: realtek`. Action `add`. The
+  stated intent is to bind the RTL8261CE_CG to the Realtek 10 Gb/s PHY
+  driver.
+- **1.2 Record:** `Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>`,
+  `Reviewed-by: Andrew Lunn <andrew@lunn.ch>`, `Reviewed-by: Nicolai
+  Buchwitz <nb@tipi-net.de>`, `Link: https://patch.msgid.link/2026091608
+  1444.497-2-javen_xu@realsil.com.cn`, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or `Cc` trailers.
+- **1.3 Record:** The author identifies the distinct PHY ID and states
+  that the CE shares the RTL8261C_CG sub-ID and firmware. The message
+  identifies no affected release, crash, or reproducer. [Original
+  submission](https://lists.openwall.net/netdev/2026/09/16/238)
+- **1.4 Record:** The subject describes the change accurately. Its
+  stable value comes from a missing hardware match. The diff contains no
+  hidden error-handling or memory-safety fix.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/media/i2c/cx25840/cx25840-core.c`,
-  one hunk, one function, **19 additions and 21 deletions**. Most
-  changed lines unindent the supported-chip configuration.
-- **2.2 Record:** Previously, every call set `generic_mode`. Only
-  CX2584x chips received the defaults and caller overrides. Other chips
-  took `WARN_ON(1)` and returned zero. The new guard rejects those chips
-  before either state write. CX2584x chips still receive the same
-  defaults, the same overrides, and a zero return. [Local initialization
-  function](./drivers/media/i2c/cx25840/cx25840-core.c#L2288)
-- **2.3 Record:** This is an initialization-state and error-propagation
-  bug. The flag has consequences beyond this function. Video-standard
-  setup consults `generic_mode` when choosing timing values. [Local
-  timing code](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:1132)
-- **2.4 Record:** The guard uses the same chip predicate that already
-  controlled configuration. The diff adds no allocation, locking,
-  register I/O, or API. The material behavior change is that unsupported
-  hardware can now fail probe through the caller’s existing error path.
+- **2.1 Record:** One file, `drivers/net/phy/realtek/realtek_main.c`,
+  with **14 additions and zero deletions**. The two hunks change an ID
+  definition and the `realtek_drvs[]` initializer. No function body
+  changes.
+- **2.2 Record:** Hunk 1 defines `RTL_8261CE_CG` as `0x001cc899`. Hunk 2
+  adds an exact-match entry and assigns the same ten callbacks as the
+  adjacent RTL8261C_CG entry. This affects normal PHY discovery and
+  attachment. [Driver table](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:3404)
+- **2.3 Record:** The existing RTL8261C_CG match compares all 32 bits.
+  The vendor-wide MDIO module alias already covers the CE, but loading
+  the module still leaves phylib needing a matching driver entry. The
+  patch supplies that entry. [Match masks](/home/sasha/linux-
+  cve/include/linux/phy.h:1583) · [MDIO module table](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:3421)
+- **2.4 Record:** Regression risk is low. The exact match selects only
+  the new ID. The material behavior change for CE hardware is that
+  attachment now uses the Realtek initialization path, which returns an
+  error if its existing firmware file cannot be loaded. [Firmware
+  loader](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:581)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the flag assignment, `WARN_ON(1)`,
-  and `return 0` to `e81a9076b4d6`, which introduced generic-mode output
-  configuration. Its first mainline release was **v5.3**, verified
-  against the v5.2 and v5.3 tags. It is an ancestor of the local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the blame-identified introducing commit independently confirms the
-  origin.
-- **3.3 Record:** `10a34367ce09` restyled the branch and preserved its
-  behavior. Later file changes include video-standard corrections
-  (`36200241f5a3`) and entity cleanup (`634be628b5cc`). Neither repairs
-  this initialization path.
-- **3.4 Record:** The author-filtered `drivers/media` history through
-  the candidate returned this commit alone. The local maintainer lookup
-  names Mauro Carvalho Chehab for this file. Hans Verkuil is credited in
-  the driver and signed off the fix.
-- **3.5 Record:** The chip predicate, configuration helper, and bridge
-  error handling are all present locally. The patch has no missing
-  prerequisite. The older search hit `35378ce14307` concerns firmware
-  workqueue allocation in other functions.
+- **3.1 Record:** Blame attributes the `0x001cc898` definition and
+  exact-match entry to Javen Xu’s `b772b5ae4537`. It entered mainline in
+  the `v7.3` cycle and is an ancestor of local `HEAD`. That commit
+  introduced C support with a narrower match, establishing when this
+  coverage gap arose.
+- **3.2 Record:** There is no `Fixes` target to follow. Blame and
+  ancestry independently establish the relevant driver history.
+- **3.3 Record:** `a04171a1cf32` added C firmware loading, and
+  `f0667918d5fc` added D recognition. Both are in this tree. The
+  candidate is patch 1 of 3, and the two later patches concern D
+  variants.
+- **3.4 Record:** Xu authored the original C driver support, its
+  firmware loader, and the D support. Andrew Lunn, one of the
+  candidate’s two reviewers, is a listed Ethernet PHY Library
+  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9760)
+- **3.5 Record:** All ten callback implementations are available
+  locally. The preceding upstream commit `3d989d1f40a0` optimizes
+  firmware writes. The candidate applies and compiles without it or
+  either later series patch.
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` recovered the September 4, 2026 standalone
-  submission. Its revision search found **v1**. The recovered patch
-  thread contained the submission alone. The committed note records
-  Verkuil’s formatting repair. I found no technical objection or
-  reviewer stable nomination in the material retrieved. [Original
-  submission on lore](https://lore.kernel.org/linux-media/CACaF87XKQbdLE
-  HTCLFZh=TAt__dZzWf_d1vneKU9Lnx8kAHEiA@mail.gmail.com/) · [Archived
-  copy](https://lists.openwall.net/linux-kernel/2026/09/04/1256)
-- **4.2 Record:** `b4 dig -w` confirmed that Awan addressed Mauro
-  Carvalho Chehab and copied `linux-media`, `linux-kernel`, and syzbot.
-  The maintainer was included. The available record establishes no
-  formal `Reviewed-by`.
-- **4.3 Record:** Syzbot recorded the warning at `cx25840-core.c:2313`
-  on upstream commit `940de590b839`, in the USB hub worker during Medion
-  probe. The dashboard lists reproductions and an **OK** patch test. I
-  compared the tested hunk with the local and committed function bodies.
-  Both sides match after ignoring whitespace. The number of affected
-  physical-device users is unknown. [Syzbot report and patch-test
-  result](https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706)
-- **4.4 Record:** Both `b4` and the author/subject archive lookup found
-  one unnumbered patch. No companion patch was identified.
-- **4.5 Record:** Stable-list searches by function name and syzbot
-  identifier returned no matching discussion. Archive access was
-  intermittent, so this is a bounded search result.
+- **4.1 Record:** `b4 dig` matched `[PATCH net-next v1 1/3]` by patch
+  ID. `-a` returned v1 as the only matching revision. Lunn and Buchwitz
+  each replied with a review endorsement. The retrieved replies to patch
+  1 contain no objection, requested change, or stable nomination.
+  [Original thread](https://lore.kernel.org/netdev/20260916081444.497-2-
+  javen_xu@realsil.com.cn/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included PHY
+  maintainers Andrew Lunn and Heiner Kallweit, PHY reviewer Russell
+  King, networking maintainer Jakub Kicinski, Nicolai Buchwitz,
+  `netdev`, and `linux-kernel`. [Archived recipient
+  list](https://lists.openwall.net/netdev/2026/09/16/238)
+- **4.3 Record:** The commit links to the submission. Independent
+  hardware evidence comes from Simon Polack, who reported that the
+  RTL8261CE bound on a Gemtek W1700K and identified its PHY ID as
+  `0x001cc899`, sub-model `0x00`. That board also needed separate SerDes
+  polarity handling for traffic. This verifies the identity and binding
+  on one board. A wider affected-user count is unknown. [Hardware
+  report](https://lists.openwall.net/linux-kernel/2026/09/21/2332) · [ID
+  and sub-model confirmation](https://lists.openwall.net/linux-
+  kernel/2026/09/28/1074)
+- **4.4 Record:** Patch 2 adds RTL8261D firmware and patch 3 adds the
+  RTL8261D_VM ID. Neither supplies anything used by the CE entry. The
+  automated firmware-dependency concern in the thread was addressed to
+  patch 2. [Series cover
+  letter](https://lists.openwall.net/netdev/2026/09/16/237)
+- **4.5 Record:** A separate stable-list discussion is **unverified**.
+  Direct archive searches returned HTTP 403, and the indexed search did
+  not identify a stable-specific discussion. This carries no weight in
+  the verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `cx25840_init()` is the only modified function. The
-  driver installs it as the V4L2 subdevice `core.init` operation.
-  [Operations table](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:3682)
-- **5.2 Record:** The verified caller is
-  `cxusb_medion_register_analog_subdevs()`. It calls `core.init` on the
-  `cx25840` subdevice, checks every nonzero return, logs the error, and
-  returns it before attaching the tuner. [Bridge call and error
-  check](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/cxusb-
-  analog.c:1730)
-- **5.3 Record:** `to_state()` retrieves the driver state.
-  `is_cx2584x()` accepts CX25840, CX25841, CX25842, and CX25843.
-  `cx25840_vconfig_add()` merges caller-supplied fields into the stored
-  defaults. The new rejection occurs before that work. [Chip
-  predicate](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.h:118) · [Configuration
-  helper](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:2252)
-- **5.4 Record:** USB interface probe → `cxusb_probe()` →
-  `cxusb_medion_register_analog()` →
-  `cxusb_medion_register_analog_subdevs()` → `cx25840_init()`. On error,
-  analog registration releases the V4L2 device before video or radio
-  registration, and `cxusb_probe()` calls `dvb_usb_device_exit()` and
-  returns the error. The syzbot stack independently confirms the
-  incoming path. [Analog registration](/home/sasha/linux-
-  cve/drivers/media/usb/dvb-usb/cxusb-analog.c:1793) · [USB
-  probe](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/cxusb.c:1615)
-- **5.5 Record:** The sibling `cx25840_s_video_routing()` also gates
-  output configuration on `is_cx2584x(state)` and `generic_mode`. A
-  driver-directory search found only the initialization site assigning
-  `generic_mode` and only this literal `WARN_ON(1)`. [Routing
-  code](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:2533)
+- **5.1 Record:** The only changed runtime object is `realtek_drvs[]`.
+  No functions are added or modified.
+- **5.2 Record:** `module_phy_driver()` registers the array. Phylib
+  dispatches probe and feature discovery during device binding,
+  initialization during attach, and the remaining callbacks during link
+  management, threaded interrupt handling, reset, suspend, and resume.
+  [Driver registration](/home/sasha/linux-
+  cve/drivers/net/phy/phy_device.c:3864) · [PHY
+  probe](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:3685)
+- **5.3 Record:** `rtl8261x_probe()` reads the hardware sub-ID. For
+  `0x00` it selects `rtl_nic/rtl8261c.bin`. `rtl8261x_config_init()`
+  invokes the existing firmware loader when needed. The reported CE sub-
+  ID therefore reaches the intended firmware path without another
+  change. [Probe](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:388) ·
+  [Initialization](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:697)
+- **5.4 Record:** PHY registration leads to `phy_bus_match()` and
+  `genphy_match_phy_device()`. For Clause 45, phylib compares the
+  reported device IDs with the driver’s mask. A match enables the
+  Realtek probe. If no driver has bound, `phy_attach_direct()` has a
+  generic fallback. The verified pre-patch symptom is the missing
+  Realtek binding. Reachability is through hardware discovery, with no
+  unprivileged syscall trigger identified. [Bus
+  match](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:526) ·
+  [Generic fallback](/home/sasha/linux-
+  cve/drivers/net/phy/phy_device.c:1775)
+- **5.5 Record:** Nearby RTL8226 variants also have individual exact-ID
+  entries. I checked the Realtek table and its custom matchers for
+  another path covering `0x001cc899` and found none. [Sibling
+  entries](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:3234)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The checkout contains the original flag assignment,
-  warning, and success return. Its saved `.config` disables media
-  support, so that particular configuration does not exercise the
-  driver.
-- **6.2 Record:** The local driver file and the candidate’s parent have
-  the identical blob `8b7dd43ed208`. `git apply --check --verbose`
-  passed. Applying the patch to a temporary copy produced the upstream
-  result `159231b80daf`. No backport adjustment is needed.
-- **6.3 Record:** The local source and path-limited history show no
-  equivalent fix. With Medion analog support enabled in a temporary
-  v7.3.6 configuration, the baseline decoder and bridge objects
-  compiled, and the patched decoder object compiled.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The local table contains the RTL8261C_CG callbacks and
+  lacks the CE entry. [Local driver](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:3404)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The hunks
+  moved by 1 and 50 lines and required no edits. I applied the candidate
+  to a temporary copy of the `HEAD` sources and compiled
+  `realtek_main.o` against the configured checkout. The object contains
+  the new CE driver name and the existing C firmware filename.
+- **6.3 Record:** Local code and path-limited history showed no
+  equivalent CE match. The candidate itself is not an ancestor of
+  `HEAD`.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL.** The change is in a Conexant I²C
-  audio/video decoder. The verified affected deployment uses the Medion
-  MD95700 USB bridge’s analog support. [Local
-  Kconfig](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/Kconfig:96)
-- **7.2 Record:** The driver sees occasional maintenance. Its last 20
-  local directory changes span 2019–2026. Blame shows that the faulty
-  control flow survived those changes.
+- **7.1 Record:** **PERIPHERAL** for this change. It affects one Realtek
+  Ethernet PHY ID. The shared networking and phylib code is untouched.
+- **7.2 Record:** The PHY subsystem is active. The 20 most recent local
+  commits under `drivers/net/phy/` include fixes across multiple
+  vendors. Recent changes to this Realtek file include an RTL8211F
+  resume fix and an internal-PHY EEE fix. Neither supplies the missing
+  CE match.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is driver- and configuration-specific.
-  `CONFIG_DVB_USB_CXUSB_ANALOG` selects `CONFIG_VIDEO_CX25840` on the
-  verified path.
-- **8.2 Record:** The failure occurs when Medion analog probe requests
-  generic output and the decoder identifies as a variant outside the
-  supported set. Syzbot demonstrated it during enumeration. Physical-
-  device frequency and direct unprivileged userspace reachability are
-  unverified.
-- **8.3 Record:** **MEDIUM** for the observed warning, incorrect driver
-  state, and false success. On systems configured with
-  `panic_on_warn=1`, the same warning can cause a **CRITICAL** system
-  panic. The report establishes the warning. The conditional panic
-  follows directly from the local warning handler. [Kernel warning
-  policy](/home/sasha/linux-cve/Documentation/admin-
-  guide/sysctl/kernel.rst:893) · [Panic check](/home/sasha/linux-
-  cve/kernel/panic.c:528)
-- **8.4 Record:** Benefit is concrete for affected configurations and
-  regression risk is low. The main compatibility consideration is that
-  the entire Medion probe can now fail when its decoder cannot supply
-  the requested mode. The bridge already implements that unwind, and the
-  supported-chip path retains its previous behavior.
+- **8.1 Record:** The affected population is systems with this PHY and
+  `CONFIG_REALTEK_PHY` enabled. The local build configuration enables
+  it.
+- **8.2 Record:** The trigger is routine MDIO discovery of the CE ID.
+  The mismatch is deterministic and requires neither a race nor an error
+  condition.
+- **8.3 Record:** **MEDIUM** for affected hardware. The missing match
+  deprives the device of its vendor-specific initialization, including
+  firmware loading. The evidence establishes a binding gap. It does not
+  establish a crash, data loss, or universal loss of connectivity.
+- **8.4 Record:** The benefit is concrete for CE owners and the
+  regression risk is low. The new entry reuses ten existing callbacks
+  and matches a single ID. Availability of `rtl_nic/rtl8261c.bin`
+  matters on affected installations, and the W1700K report limits what
+  can be claimed about link bring-up from this patch alone.
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the reproduced
-  warning, incorrect success return, existing caller cleanup, successful
-  syzbot test, exact preimage match, and local compilation. The trade-
-  off is probe rejection on unsupported hardware. No physical-device
-  runtime test or field incidence count was verified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes the missing exact
+  match in `v7.3.6`, hardware confirmation of the ID and sub-ID, two
+  reviews, existing prerequisites, clean application, and a successful
+  object build. The limitations are the firmware requirement and the
+  separate board-specific polarity issue. I did not run a physical PHY
+  test on the patched `v7.3.6` checkout.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Existing chip predicate,
-matching syzbot-tested function, successful object build |
-| Fixes a real bug | PASS | Recorded warning and a verified caller that
-accepts the old false success |
-| Important issue | PASS | Hardware probe proceeds with an unconfigured
-decoder, with a conditional panic on warning |
-| Small and contained | PASS | One hunk in one function, +19/−21
-including indentation |
-| No new feature or API | PASS | Existing callback, signature,
-capability test, and caller error path |
-| Applies to this tree | PASS | Exact preimage, clean apply, matching
-result blob, successful compilation |
+  | Criterion | Result | Basis |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Exact match and callback
+  equivalence verified, patched object compiled, CE binding
+  independently observed on hardware. |
+  | Real user-facing issue or permitted device ID | PASS | A documented
+  hardware ID lacks its vendor-driver entry. |
+  | Serious crash, security, corruption, or deadlock | FAIL | The
+  demonstrated issue is hardware recognition. The stable rules expressly
+  allow device IDs independently. |
+  | Small and contained | PASS | 14 additions in one driver file. |
+  | No new feature or API beyond the device ID | PASS | All operations
+  and the firmware path already exist. |
+  | Applies to the local tree | PASS | Both hunks apply without edits
+  and the resulting driver object builds. |
 
-- **9.3 Record:** No exception is needed. This qualifies as a driver
-  correctness fix.
-- **9.4 Record:** The tested change addresses a reachable v7.3.6 defect
-  with a clean, standalone backport.
+- **9.3 Record:** The applicable exception is **a new device ID for an
+  existing driver**.
+- **9.4 Record:** Backport the candidate on its own to `v7.3.6`. No
+  prerequisite commit or backport adjustment is needed.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Actions performed and results |
 |---|---|
-| 1 | Matched the subject in path-limited mainline history. `git show`
-verified the message, author, trailers, and maintainer note for
-`75352cab0e26`. |
-| 2 | Inspected the full diff, whitespace-insensitive diff, `--numstat`,
-and local uses of `generic_mode`. Confirmed scope, both return paths,
-and the identical supported-chip settings. |
-| 3 | Ran line-limited blame, inspected the introducing and style
-commits, checked release-tag contents and ancestry, and searched file
-and author history. Confirmed the v5.3 origin and the absence of a
-missing dependency. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Initial HTTP 503s and direct
-web-fetch failures were recovered through retries, the archived
-submission, and `lei`. Corrected an unsupported `lei` text-output
-invocation and repeated the stable searches in JSON. Read the syzbot
-dashboard and test patch. Its advertised preimage hash did not resolve
-locally, so I compared both hunk bodies directly and verified both
-matches. |
-| 5 | Searched callback registrations and `core.init` calls, then
-inspected the chip predicate, V4L2 dispatch, configuration helper,
-sibling routing operation, and bridge cleanup. Compared the call chain
-with syzbot’s stack. |
-| 6 | Checked `git describe`, Makefile version fields, ancestry, file
-hashes, application, and path history. An initial forced object build
-against the media-disabled configuration failed in existing media-entity
-code. A temporary media-enabled configuration built the baseline
-decoder, both bridge objects, and the patched decoder. A scratch
-`.gitattributes` warning did not affect the verified output hash. |
-| 7 | Checked `MAINTAINERS`, `get_maintainer.pl`, bridge Kconfig, and
-the last 20 driver-directory commits for ownership, hardware scope, and
-maintenance activity. |
-| 8 | Checked the probe conditions, error returns, syzbot trace, and
-`__warn()` panic handling. Physical-hardware behavior after patching and
-unprivileged reachability remain unverified. |
-| 9 | Compared the verified results with the checkout’s stable rules.
-The recommendation rests on the driver behavior, test evidence, and
-local applicability. |
+| 1 | Checked repository root, `HEAD`, release tag, and Makefile
+version. Located the exact subject with a path-limited Git search and
+read the commit body and trailers. The matching project directory had no
+memory index. |
+| 2 | Read `git show --numstat --patch`, both hunks, and the adjacent
+driver entry. `git diff --check` passed. Compared the ten callback
+fields programmatically and evaluated the exact and vendor masks for IDs
+ending in `898`, `899`, and `89a`. Only `899` matched the new entry. |
+| 3 | Blamed the ID and table lines, read the originating commits, and
+checked their ancestry with `git merge-base --is-ancestor`. Checked the
+first release cycle, recent file history, Xu’s path-limited contribution
+history, the preceding optimization, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Initial requests
+encountered HTTP 503. Retries recovered the patch-ID match, recipients,
+and ten-message thread. Read the replies, series cover, and independent
+hardware reports. Direct stable-list queries still returned HTTP 403 on
+retry. |
+| 5 | Semcode was unavailable. Traced registration, matching, probe,
+generic fallback, initialization, firmware loading, and callback
+dispatch in the local source. Inspected sibling entries and custom
+matchers. |
+| 6 | Searched local PHY source and file history for the CE name and
+numeric ID, checked candidate ancestry, and ran the clean-apply check.
+Built the patched object in a temporary directory and verified its
+strings. The reviewed driver source in the checkout remained clean. |
+| 7 | Read the PHY maintainer entry, driver Kconfig and Makefile, and
+the 20 most recent path-limited subsystem commits. |
+| 8 | Checked the configured driver, exact-match behavior, firmware-
+error return, generic fallback, and the reported W1700K result. Physical
+operation on this exact local build and the total installed population
+remain unverified. |
+| 9 | Compared the evidence with the checked-out stable rules, including
+their explicit device-ID exception. |
 
 **YES**
 
- drivers/media/i2c/cx25840/cx25840-core.c | 40 +++++++++++-------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ drivers/net/phy/realtek/realtek_main.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
-index 8b7dd43ed208f..159231b80dafb 100644
---- a/drivers/media/i2c/cx25840/cx25840-core.c
-+++ b/drivers/media/i2c/cx25840/cx25840-core.c
-@@ -2289,29 +2289,27 @@ static int cx25840_init(struct v4l2_subdev *sd, u32 val)
- {
- 	struct cx25840_state *state = to_state(sd);
+diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+index 07d38451a397e..b30847226c07d 100644
+--- a/drivers/net/phy/realtek/realtek_main.c
++++ b/drivers/net/phy/realtek/realtek_main.c
+@@ -258,6 +258,7 @@
+ #define RTL_8251B				0x001cc862
+ #define RTL_8261C				0x001cc890
+ #define RTL_8261C_CG				0x001cc898
++#define RTL_8261CE_CG				0x001cc899
  
-+	if (!is_cx2584x(state))
-+		return -EOPNOTSUPP;
-+
- 	state->generic_mode = true;
+ #define RTL8261C_CE_MODEL		0x00
+ #define RTL8261D_MODEL			0x81
+@@ -3413,6 +3414,19 @@ static struct phy_driver realtek_drvs[] = {
+ 		.soft_reset		= genphy_c45_pma_soft_reset,
+ 		.suspend		= genphy_c45_pma_suspend,
+ 		.resume			= genphy_c45_pma_resume,
++	}, {
++		PHY_ID_MATCH_EXACT(RTL_8261CE_CG),
++		.name			= "Realtek RTL8261CE 10Gbps PHY",
++		.probe			= rtl8261x_probe,
++		.config_init		= rtl8261x_config_init,
++		.get_features		= rtl8261x_get_features,
++		.config_aneg		= rtl8261x_config_aneg,
++		.read_status		= rtl8261x_read_status,
++		.config_intr		= rtl8261x_config_intr,
++		.handle_interrupt	= rtl8261x_handle_interrupt,
++		.soft_reset		= genphy_c45_pma_soft_reset,
++		.suspend		= genphy_c45_pma_suspend,
++		.resume			= genphy_c45_pma_resume,
+ 	},
+ };
  
--	if (is_cx2584x(state)) {
--		/* set datasheet video output defaults */
--		state->vid_config = CX25840_VCONFIG_FMT_BT656 |
--				    CX25840_VCONFIG_RES_8BIT |
--				    CX25840_VCONFIG_VBIRAW_DISABLED |
--				    CX25840_VCONFIG_ANCDATA_ENABLED |
--				    CX25840_VCONFIG_TASKBIT_ONE |
--				    CX25840_VCONFIG_ACTIVE_HORIZONTAL |
--				    CX25840_VCONFIG_VALID_NORMAL |
--				    CX25840_VCONFIG_HRESETW_NORMAL |
--				    CX25840_VCONFIG_CLKGATE_NONE |
--				    CX25840_VCONFIG_DCMODE_DWORDS |
--				    CX25840_VCONFIG_IDID0S_NORMAL |
--				    CX25840_VCONFIG_VIPCLAMP_DISABLED;
--
--		/* add additional settings */
--		cx25840_vconfig_add(state, val);
--	} else {
--		/* TODO: generic mode needs to be developed for other chips */
--		WARN_ON(1);
--	}
-+	/* set datasheet video output defaults */
-+	state->vid_config = CX25840_VCONFIG_FMT_BT656 |
-+		CX25840_VCONFIG_RES_8BIT |
-+		CX25840_VCONFIG_VBIRAW_DISABLED |
-+		CX25840_VCONFIG_ANCDATA_ENABLED |
-+		CX25840_VCONFIG_TASKBIT_ONE |
-+		CX25840_VCONFIG_ACTIVE_HORIZONTAL |
-+		CX25840_VCONFIG_VALID_NORMAL |
-+		CX25840_VCONFIG_HRESETW_NORMAL |
-+		CX25840_VCONFIG_CLKGATE_NONE |
-+		CX25840_VCONFIG_DCMODE_DWORDS |
-+		CX25840_VCONFIG_IDID0S_NORMAL |
-+		CX25840_VCONFIG_VIPCLAMP_DISABLED;
-+
-+	/* add additional settings */
-+	cx25840_vconfig_add(state, val);
- 
- 	return 0;
- }
 -- 
 2.53.0
 
