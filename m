@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877658;
-	b=LXzAFD7g3CEINYMsB2eWvvWz1IlXy2caXrqFBqhwP9OWiBb422lMGLO87r3NF9AA6/VH
-	 KWPBngfZ6/bAgh0nnx0ik0Hfv6IA77xYxkjAfrzCA4cjBze+pYpbdJ5eXYJvKilUcXu1i
-	 uRzJAkcRmIWT/kEZUGpsj000TYWm9attWPaooE4MovwieKguCGsGWceibg04SU+FT9Izf
-	 mEZTVnDQy9f14BG/+px2J7oOuUE/GItcdm+9oxZb3TCgNaU6+2aE6e2OSuUIV+Zpv3rAt
-	 oeWlWuO+jEYio9MGiUQgVg0UcoFra/HyVwZ2oByvdqOfavDi6/+YVfT+C46tZuguSqQ==
+	t=1797877747;
+	b=oFeTprCmZSIE/ZBSQdGDHeDFLzspw4ZN8QLYlQ6WWtdhRicyu9F5M/bpf/3rjo+TbuoT
+	 z9cZw3zvkFsH1RQZJkbw34zOz5ox3ryPvz7GbTfK2sYlyRAguN6NUOVHDwP9h427MhIz2
+	 /DRshW2NzQM2OMFCnA1i5ZQsg2qHshyLmWuPUJzmkVDTflk4tQ+iXdC/F8ZVQ/knbkamu
+	 Ms3veZwjACyY9rKBvHzM9E5u5Shs304frkLCpJeoZKeq+TfR3AyggR6LlLCwjE+folTCH
+	 4vlJFQPjbwOsI5xZKAJ10Zj6LCPk7ATCM/NVOCQyLugOEDFlRYHyZ8BohYhTuD9C/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877747;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=U4M60LBXmvC5wbeIiDjQNyjI9U2ID3RCK0sjuKdrxr8=;
-	b=c1zv4JJp0R0pa+J378OCjIUpnVvEnjsqKDO9opTocc6Ti6yyRKs/x8QDVZqxiHl1kkUe
-	 JLZViG+K0IatLomqEw9ic3+Le/YuCqP96UuJbPjaYrlvwvmZ1EBBTPSzUOrUoE8xs3BfR
-	 yLR16WlHMmPTrhD+4Y5M0r2LfcRrKqpMvf5WSNv507XdbmJOVQYasXof1hOXh3HT1JZFI
-	 rzXuYhbLwhtrlGkDcFwKUf2HzlTS1Y617TwUNS5XCP8bCzCKQLTruKdyBNq29nZHrb5Yl
-	 cIj+c4htNTAHrhCtX/fxeT23OrzdoGsyBSg+xbLS9Uo39cg6uztZ0v1C+b20MDdU0Ng==
+	bh=Qul11lrZUnYIyikpnTb92f+dmRZs0b6MSi4p7TF+u0g=;
+	b=HymumrCYhiDPKpcWgY/3gai5uBYG5LyEQw+44sD4pgmTHc8vCTOucwVsWMIFjooYu7Fs
+	 hnPaFKkyn9v0PcnFeuMAMc0vj6BRDGJXz545nIH5pu1XRvIjYFzqWpqNoLjH/PkpcAIDB
+	 B/GShY/olNodMRYNOanliGCWwMXpBnr4GS51XgsCdEYzl6SWucWdiIcDSV4td9FOQIhsr
+	 IREWX9Vdde62rFPHliHKNfwrMh9FIQLxZFnNqSmg12ZRAaLXFjLBUhcTUQ4Hh7ZGnAo+X
+	 WsD3Wsw/3g9qCcDI+w5D0Gm9WrKCW9m+KUlBiRKdV9uN4KX04pYd4hWtIC+hcV3nhAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR25V4XZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKCXCFPI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC9D606A69D
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59040606A69A;
+	Mon, 21 Dec 2026 18:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR25V4XZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480B91F000D9;
-	Mon, 21 Dec 2026 18:27:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKCXCFPI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903F61F000D9;
+	Mon, 21 Dec 2026 18:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877657;
-	bh=U4M60LBXmvC5wbeIiDjQNyjI9U2ID3RCK0sjuKdrxr8=;
+	s=k20260515; t=1797877746;
+	bh=Qul11lrZUnYIyikpnTb92f+dmRZs0b6MSi4p7TF+u0g=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZR25V4XZY1Xhdc8oDyy041PxVwx9PRB5nFdUpDj8Dl5jer23fo14J/OW7vlga/D2t
-	 tFbnceuwGNfCWvbThyl5PGjgM++/qoDCZ+tSj2SHgixeRYIO/wOmVLtfV/HXpQHGHz
-	 89QD4bmD9NPlhllnaLET3Zq+owx/Eyzkq5LylrQXXFrStKsJLPgdZHqJ7opyGIaEpS
-	 hqQ3z/kTtLgctbCzhzqZ4vnlXFrDIn7TdcQyvEJrFy0AsgvshnZ372FuPb6etcc2vt
-	 5rj9mXfNLUVdX7r8pek9cI5Z97pjrogyY58s4L0pdm3WM7O28tj5BMa//H6ZYPfZfw
-	 VLFcsCHwSfvbA==
-Message-ID: <e4539b3c-bd18-4b8b-ad3a-0df5783aee58@kernel.org>
-Date: Mon, 21 Dec 2026 19:27:30 +0100
+	b=NKCXCFPIahGnBg8hhVHeBj/f5wti203ZPtWvrd8DDQmWQ9kcgEitvq1qrfGlfVsUs
+	 K5GEf6tIfyh9UZZgklwDCLfoY/UUGGqkggwkYH00negXEkGi1K9yQXAJUpIQCN99I3
+	 Wqx+rF8PMfIoyl2UkMPLmsjlC7d2wOjVTLoB/7E2pzmEbhvZ8sroklRVY7VyK5ZC5C
+	 euOCeR0ZlJZgs6iwrn1Rqp+hKtj9oMXwxYMhtJwMgiLPMMeUWUzEOAwKZabofX0tiD
+	 XUMKAsAAUnjAP88vco107AV8MU+VACVDWNURmLHvQzGFAFky5QkJT+8EGEMxnWjnty
+	 pUDR2AvMmIH2A==
+Message-ID: <9b340baf-4b07-4ab0-aff8-ba48c2b84fb6@kernel.org>
+Date: Mon, 21 Dec 2026 19:29:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,18 +52,19 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: migrate: avoid blocking on folio_lock() for writeback
- in MIGRATE_SYNC_LIGHT
-To: Julian Sun <sunjunchao@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>,
- Douglas Anderson <dianders@chromium.org>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
- Matthew Brost <matthew.brost@intel.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261220131526.3409794-1-sunjunchao@bytedance.com>
+Subject: Re: linux-next: build failure after merge of the char-misc tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Shivank Garg <shivankg@amd.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ Ankur Arora <ankur.a.arora@oracle.com>, Greg KH <greg@kroah.com>,
+ Arnd Bergmann <arnd@arndb.de>, Mike Rapoport <rppt@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>
+References: <aylRLzGVXHE_k7th@sirena.org.uk>
+ <c23ece04-ba9f-4937-9342-91056c189bb8@kernel.org>
+ <b9fa8b25-862a-4ce2-b91c-30c7b762b966@sirena.org.uk>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -110,28 +111,40 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261220131526.3409794-1-sunjunchao@bytedance.com>
+In-Reply-To: <b9fa8b25-862a-4ce2-b91c-30c7b762b966@sirena.org.uk>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/20/26 14:15, Julian Sun wrote:
-> Commit 4bb6dc79d987 ("migrate_pages: avoid blocking for IO in
-> MIGRATE_SYNC_LIGHT") stopped MIGRATE_SYNC_LIGHT from blocking in
-> folio_lock(src) on !uptodate folios during read I/O, but it does not
-> check folio_test_writeback(src).
+On 12/21/26 19:26, Mark Brown wrote:
+> On Mon, Dec 21, 2026 at 07:00:01PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/21/26 17:17, Mark Brown wrote:
 > 
-> In migrate_folio_unmap(), when folio_trylock(src) fails in
-> MIGRATE_SYNC_LIGHT mode, the caller can still block in folio_lock(src)
-> on a folio undergoing writeback, only to immediately return -EBUSY a few
-> lines later once the lock is acquired because MIGRATE_SYNC_LIGHT does
-> not wait for writeback.
+>>> After merging the char-misc tree, today's linux-next build (x86_64
+>>> allmodconfig) failed like this:
 > 
-> Check folio_test_writeback(src) before calling folio_lock(src) in
-> MIGRATE_SYNC_LIGHT mode and return -EBUSY right away.
+>>> /tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: use of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
+>>>  4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
+>>>       |                      ^
+> 
+>>> Caused by commit
+> 
+>>>   2dba97359cd78 (nitro_enclaves: Add NE_ALLOC_MEMORY ioctl)
+> 
+>>> interacting with commit
+> 
+>>>   ba9ec212f5839 (mm/memory: drop PROCESS_PAGES_NON_PREEMPT_BATCH)
+> 
+>> The merge window just opened. Why are we getting new material into -next that
+>> causes trouble?
+> 
+> Probably worth pointing out that this includes everything people added
+> between whenever I fetched the trees on Friday and when the merge window
+> opened on Sunday.  For -next stats I tend to count the start of the
+> merge window from the run after the merge window opens.  It is a bit
+> late, but not unreasonable for leaf stuff.
 
-This is clearly something for after the holiday season [1].
-
-[1] https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
+Well, it's *certainly* too late for me to indicate the conflict in my PR that
+was sent yesterday. Like Linus asked us to.
 
 -- 
 Cheers,
