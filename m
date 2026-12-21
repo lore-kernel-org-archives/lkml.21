@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876283;
-	b=BNQqqB1GX/8Mwpl6/3mxJD0KE9w3M4LAalGFqXGFWunD9hvsRJvKWfh4ZEXvDNGCpGL9
-	 fV0GHatiGyTsPyXAtD77XaAtI5V8knh4wGDKXn9uInae7tUPea0zVCR37n8CDiDE3af9j
-	 s3FbH7y+PH4NVai53cS8HEMglpsUbCwZCGq9mmshB5mLZRKqH4K73dLEwv47hvv5N/gT/
-	 j8ffcIPSIqXwZCiskIfpdMaUYzuAW9vnKyH9B9ouXeWBoGhuoQ5YvjVaGRa8llzZeFPns
-	 zQBTNCtkW0n188lAbMgQFs/Aad2tvTAzTA998GmrWI1HOQhIUAuO1RiPb5lq70fvO5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876283;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ndu60VZxuhVOUqqN6t5R+yYJeaZz1tzibq5RA4MiLWs=;
-	b=G+NsDvKXmD/KDJ79AsfqKT2L7FTbq32A9PUAtL2/YzKwVpO2StQ9NE+xPZUDNjR/hG6f
-	 uQHI19rr8O4Star/bU93gwmtb569Dw0HF1qVSuBnSj8u0MKOQKsRdon5I56g+HNilfr52
-	 Wv7nSBo9PI7DRrr6/dnPBJU4AExhK4vfu/AUzCAbURhXgJfkRF3GRsYYwHy3ULkyIwFaZ
-	 +Qcb4whe3oQQzQ6ZIMWaT9kBPcYCWcoFnp9lgyRulz8/2u0NJKXpNEGdIJGnrkaXJ9IjY
-	 8osOJQiOWebUlxfW01lWOkFNTwapzcjcOnfClkeFmvR6kuZdfz0ZMQIgTDt5d4jO92g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eKOVMFLs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=atjT40AV;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797876452;
+	b=Sq2qr+aHUzJOLGJQynpQXPTSvfrw61KbbSFWWy/FmLaajrxCiycbGcUGaSd4d9pKcIld
+	 P+wI7NMh9uYD9NuX0DPwbIla2C6+nXArXRKX0OQjE+NpQl3ImudOADqeA/42TOuLluN18
+	 AJ3gu4c6th4rW6C7lPyQVRrKe0xfClCFmodXN4inwcLMeuWDLTfgVQvP8ygRZ7kIuUd1y
+	 qoOWB0UCVHYZtYDRGkNhfXDDIvT3jmly+72XvUy1v+O9Y18Zy2wAfF7XVzfI3gZzsRPC+
+	 UycCxQ0lPCfHsO8+9ectDWMP2gS19u2bi7ryjDaXQhWUCZhBzXVR351477JNZqfWibQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876452;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+	b=AR+jWcCFQXKMj+XcNWciHlMwLM/UvaBsupFT9TEpAXcl/eHdCuIReaeqM9WvrTxp86uY
+	 GD9uC6r/NC5xZ7cLQUp6gqecRz17YJ5zvgmNovKnRsGg70vRe6X1VEBCcYyKtdATmVz8p
+	 wST4vHD910aEjTTzMPAW+p3d5lDOBKI0bnkYcH9Wfpknp7H6yfoldIbX6757ag+5D1/I0
+	 a6JAExD1HEHlTzjqdO18HtIwfSpT7Hzj6En2tka8JRkkrDtBZMdwJ1DfseJLaff32sHal
+	 vkvkmKUV3LZy2a2UtGLA7+dxVIG5z/Gm8qC8iRqJGRUhCKRRYCT5B6jcoKDlRoUWmnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Lah3CNTj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988F7607963A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 988F7607963A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7327E606A672
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7327E606A672
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eKOVMFLs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=atjT40AV
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQq2l3996891
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:04:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Ndu60VZxuhVOUqqN6t5R+yYJeaZz1tzibq5RA4MiLWs=; b=eKOVMFLs70QD/hnu
-	90KTd39rkQbwpQp7wi1mxOmL3xflHAx9wNx2N0o4SmF9MfWQS+C1XPpTKbQDuGks
-	jo8u+jV0FCUdXZkLjLRpwn3fqW/b6+B6OOFnSUdp8f3n0FCh2DGjaVVBaEM6UVMz
-	NrZSDl2Wxhmigez/TKlb6IbxNt4SxyoLNZakVoPu8TFgIkS1OI//MlELlhRsd7Ae
-	Z83OM+zcXl9AII4L9hEK7dwVWe5Ng66Fiz0gQEW78yHAQSMqq4EPk+hOoG5Sa4Lz
-	r42ZLZl4HEMV9G/H9pG/ZkZfDEN0q4glzTVsznClWY0QzWnc3w/RtuHrKJA21kx2
-	r5FEsw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2wyhevd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:04:41 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0578f1d51so616515ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:04:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Lah3CNTj
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f402a5e13bso341185ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:07:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797876451; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b40vugbtoGdBXVD+VkliZ+EUOLSF8Gvjd3Udyuz9zu3VUQXdUMqmnJ0Rk1U3COOntW
+         TDrRsqIuWni4kIg42niP5B8w2sMqd9lgO9aDpvnpERKlA8GUs2kkmbg6Iq/v191rLzzH
+         glmlTNi/IHwziJsjzpjfF2ejJ0MhjzUZmv7BM0dUFeAxkF9KtTk7fSL65aPakEWixuCK
+         yiecHC1aRkkSLdp8+YNVRc+qEbTh0rn4Xt5n2RVs/sKM3LJiLeR7+6pW6wLy9sGKaqt+
+         aTAWgFRGDlX8lzGfrZRUGp7fRcojm8PmOBOptJ09R4sfsbANOP+QqaNtGwdqrYS2zdRG
+         o22Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        fh=B0kgvCo/WpIeqUkWTuG80SQbzGu119ptWwX8L4LG4Ns=;
+        b=hl/2bqGf1EI0Cf1bzfAX8jPBG1A0Hmm8JlxdMLkIxcjIs3uUPBKqVLr8dpomRFOUdn
+         Vys9QoWYIr1j2hNELIDMq96dbLvcGAqNcj4M6BV2wteyOx+t26tdfTEp4uY2WvDmBbSA
+         YtBI8PkiGtdtCVIb7cRQrDOylqFtPChz5kLkece9eaga9+csvB2N9fg1+p5PmawaMqH5
+         jwnhxTBoKP3KXJQLLFKaM0heEaEijxv1pry8fNAEw8uN1gc1KfRVZQzwVk9MGru0q9BK
+         Ru3x7d0Nzu9wIDaTWBFlrj/PT/1lgQY28mb5t9M4RHpXAz1kcNOKTY8C+yx9YGaE6JC4
+         anCg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797876280; x=1798481080; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ndu60VZxuhVOUqqN6t5R+yYJeaZz1tzibq5RA4MiLWs=;
-        b=atjT40AV8/8aWSJymr5o4+1+ICVov4zq5S930jXPnk1X2HlvOjhWdIrZO7cFmkSH7q
-         gjplOseFlaztTbz64/CQvvr5+N9ycKXdwyK1/u7y1W+IhsUGrMOIDVfdhWOAKviZZ900
-         EYYcT63kMmRalKBhNoozpyoWPam73SFAartMnBaNL99Mb4tciij+4CQvLfWq0Riz+hqu
-         9qMWUuJoLEtcdaqLN2SRbVA/mOkV65QcMRCwMdWz/XZyU5grnUAWuP5Adqf04vgLvR6X
-         cXB51XZoVjQ7cCiMXkJwp/0PJ/wWpxcAfiB2N28PVxkRqDMrbn538kgZXS9VMsHK6teN
-         ZFcg==
+        d=paul-moore.com; s=google; t=1797876451; x=1798481251; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        b=Lah3CNTju1njVk5Otkz2Z7EEukBG0UBip9W4c/8DycwmaEXlNAbHBNmvql9On4iKHo
+         rXA01VZ4mRSguMmYEQOxIHkvkjlnxU4au2uM26NjW+8Hbyx4yDTeFDXfGjfjffkOnIsd
+         AxTdCPYR6YVky8QwmcYBR06oNbZwZ6VY0fxw1RmCW700ObIid44HpJnE0f23636MkP7+
+         Duek/qkr1adAjFM4PD7mNuHJjXH4LvncR9R9GKfYELglUSGNpkvzcoDDO9/rzYK5+27G
+         kUEclB7libs0UKGVv8M4j/J8ilr5YSGArR0YKqGBbnLB0/CNQbVqBi++4IpiuxLMWTwB
+         l/yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876280; x=1798481080;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797876451; x=1798481251;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ndu60VZxuhVOUqqN6t5R+yYJeaZz1tzibq5RA4MiLWs=;
-        b=FskbjGfJ0174DDu4jFdmdNjVZzmnNl59vQrhtxnmqlZx+mJjmn+RBQJticmwszwV1x
-         eXqLC+I+CEsoOJiZ54ZUzrYwuH+O+hKok2O2sGKeHiwNS8hV1f+9iI3gN9/v5bzTpS4i
-         KCAvJ3i5PckqlAyBKBNxqXk9qBl0USbubGfk65gMBzEpnu2NRyxrY8Eb8W2GXMYbwagv
-         D/KH10+GJSLzQzBSq3IGsWpHLBaf7jZyiKVuHhfOrYI6j4tuKQcPxOM8keG9RunW+jxO
-         25ZUUVzY3ayy8qp/VuEQalSvL73xqtJqJEiOVSoAwcJmMw42LEpKdMxbXqVz2zixt54l
-         kxWA==
-X-Forwarded-Encrypted: i=1; AL+hErGiIegvHaO+ygq/UCQmYrrkxxnAvTku64opPRG75/nwu5SAOCs+rW6DcR9ZbTbKb4njqOxqMs7+Igt9EVo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHl+O/Ll3XJClzT9836pNA3ugWTCR4FpxYcrXubUkcFpo8usAtj
-	DhnrzOOapKLLFeb2pKgvcp41SVxQlQ+9Bywp+u2/7uUy8QDvT5Yvn0Wb/hW8s59rh5SsX7ErsUV
-	J3gPtlmmY5kxJiA5zd3NxhxrnYDmOK3Lft+35luYOZ/5a5aCstmOW1edLb7qD4ee+j2Q=
-X-Gm-Gg: AZFdTZfBPmptnA1xgrnA6wGtNdwWeJawnEsk4Wz+ibiXVFgfGv+FkDpk1uAQ1QiA4xg
-	016BaynT54ttH9DWZ5Hv+j8ya8u6/9kRkRvZIpLhD8ZIh/M93VnXVUoKEuoJZpBdcG2/PmIxlCB
-	oxTi+GR6K4bUcy26165/QRuUFESerlUef/2I1mSMBLX1lLpRVrd+S4B040h6GjwpLZV5sajBd4X
-	Uj2b0HZxfUCHSluypli5lLYPyKjScuhItxA2SKuFmFDHJdqF2yY4N70NCan4NTkcAGkcGM9Pwrg
-	CG7KTIZT8/e+K1Bt8nwfrkRaTGZ2rivzTrjCecT9hYT9I/uweAmdSq3psSK85z7aeMj6AHtSm9p
-	GAzqPFH/p6Z6RorRUBvK+pu2WjZ4kul80KSQ5jTnpZUkM20ESN0DHS41c/RZFSIop3gMm6Q6h74
-	gP1pzlmh3d
-X-Received: by 2002:a17:902:cec8:b0:2f0:3d60:9165 with SMTP id d9443c01a7336-2f590b3326bmr69101385ad.11.1797876280439;
-        Mon, 21 Dec 2026 10:04:40 -0800 (PST)
-X-Received: by 2002:a17:902:cec8:b0:2f0:3d60:9165 with SMTP id d9443c01a7336-2f590b3326bmr69101135ad.11.1797876279976;
-        Mon, 21 Dec 2026 10:04:39 -0800 (PST)
-Received: from hu-tdas-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm50245655ad.21.2026.12.21.10.04.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:04:39 -0800 (PST)
-From: Taniya Das <taniya.das@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 23:34:14 +0530
-Subject: [PATCH v2 4/4] arm64: defconfig: Enable the Qualcomm PWM driver
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        b=Er0qYZBTpsEI7J6kmsSru3YbsgsfV+ft0Kv/fPO7C8YT4h4ciq8xon/4FUGY0dApnQ
+         VbhDbnIAXQG9R6N7H5pVxkfAgaBYR/oleZMxfQENRxqWdc44T31h/FSK8H0Ci+JghNvG
+         UK0V3u1RdUc5+q1v/8WVEVQ9Zd0DS8iQF3cV7AdDVmcOUSV5Uy7UZCEkmoFEsGWtvMGh
+         Wm+ClQgquRdENoDDaTkdEkHV+hPWWhAuin7Hg0RGcFVtilVObz2JgmF8JQ10Ot/jX5U9
+         5W2+YKneWwqsey7sRaH54muv1+elT4ZY2QmJZWTSQvkWH0lVrV7t2dtYzykI66r8nDbU
+         eQOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnFLOkgkDe+q2V9uw/ska1D46g2XJVoBfpGHd0Tzv5LKVQCH+1hNiWpbUSEccdhIwYXTg+jrBt8Xr+gbA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3j8Mcwh27bdBv67A49paZIvMjtO+/lfcXoCTkwmTI+urhEvPA
+	n+3Uj6/R9E2Q7o/kmm4/E9p1YNM80G6wEUz3Ayk1Qi/TXaxwq/ewvkWD+PfUA/d3qFhGLLJ5a/s
+	WiYDaW9czZsZ3O7glmRsN1tVPVHnhzHmlH/CCfCPs
+X-Gm-Gg: AZFdTZeRFgZmHlPjnrMuUjZ77TJURPbAnI5slP8FiDBz5uIEadiaLD8ufJlyU9Gqtam
+	qcCmx4UyEpwFozJATOvJHu8rYFU26eJXW7pDpKKosWk1JMhU/zt877cuSxG0fqm5T42VeMIHuA0
+	TItUlcq8YmZtczKB/e7TsY53gNpRpZsWCprqY1x7ExRmon46rEIgqpcOm5HzyqLZ53BfDjGYZ5X
+	Q0bvd/t6v2qfV8Sc3ZV5u2lGQnw3ZtgoLZ19HxGqrnyGooT607HrfzgmDBMmigvhFD9bs6/p1vT
+	glEKpMECYMzCTygG9CFB25Idcepp5/sRHVvKgqBlIu847HRpjqh6oQJgXB+SMcxmbuV0fu/AmZ+
+	VU5RhtcXoW4bEb1ORlgGGP+IG9ff/Noraa2LzbCjq/hmxYP95lzTb+pYA3nEtyfmvnj93uLTU/L
+	bdVapQOYlpn4xQrQJAJ8sJTee09sZnVMvyr5y75Voxqt9I8rj+V05eeH6cTbPAZ9HHi1NiXGA=
+X-Received: by 2002:a17:90b:3d84:b0:3b5:29e:11a8 with SMTP id
+ 98e67ed59e1d1-3b9b654291fmr5516636a91.8.1797876450607; Mon, 21 Dec 2026
+ 10:07:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,74 +105,228 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-pwm_qcom_shikra-v2-4-128cf98b2ad6@oss.qualcomm.com>
-References: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
-In-Reply-To: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15-dev-aa3f6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXy1N4TWlH1tJv
- gLbBqtlK5uDQ3MeckYsUUAUOMfw6M0fJ+AC0ErJICj+Gj+Et+/j1BzIKo3PzMjH3ComfKHAdFKp
- IeYQWOH18a1Vu6IbVNaler6bwOjJ6jY=
-X-Proofpoint-GUID: OVv8BnNlLS39WLbrJLO7BZczYQuK1jxH
-X-Authority-Analysis: v=2.4 cv=Wre+otfv c=1 sm=1 tr=0 ts=6b296a39 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=sEiqxstMgsWj4NH4F_YA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX9JC+0eKWXUUt
- EL7a3mq/Xttrl+Wqg4AZiFjd7lmuhvALXW1EggGlDu2sozFknGHNs/L2HejdqugMClTBCVR19ph
- xzUKmxfHY+7N7hHGgDuHNBlKgNZSN/lGigo+hQohM3VdQkmdHoVcv7FQPVeRdFFAKyU9HazelDN
- /hI4m9N863GSA8DMjrExafvn0hbHZt4VrDVYiDxCeVYg8IqXtNZSTj4V5g1RKlEiAcmJG6Kjwsp
- Eia/zSGdJMjYDX6PoPc0m0nnq727+Rl6JL6CuG+SvM3U0Qqa1BBLWN4+XsRXQeW/IoSkxXxJh+L
- kTb290B/kFl8JSvf4PMgZoLC3K6YnMLE/6Z5O1OD5eRkTEkMffLQPy8h4jazDDzFIRjoSaBOgWz
- XUQWs53BvoFoX1adtt7d4lY9dpAl30If4iAE3bxlMSqkUoV1Oz8pantW4mgansxPNY4cKrZ9DQa
- YHCGICpRAqm+w9fHhTw==
-X-Proofpoint-ORIG-GUID: OVv8BnNlLS39WLbrJLO7BZczYQuK1jxH
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 spamscore=0
- priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
+References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com> <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+ <20261219.phepheiYa2ih@digikod.net> <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+ <20261221.Gie0aere7fiz@digikod.net>
+In-Reply-To: <20261221.Gie0aere7fiz@digikod.net>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 21 Dec 2026 13:07:17 -0500
+X-Gm-Features: Aa3M54rPldlTaDnYm_g3YtjDtZM35pkPeKwEb-YAdJvsmyWHN5cPdhLlqh_FcLg
+Message-ID: <CAHC9VhTQ9kW=x0aW21nBO-ARHD28Lq+bQdUk_q7AA=w=aMzzYw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Georgia Garcia <georgia.garcia@canonical.com>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
+	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Enable the Qualcomm PWM driver as a module so Shikra boards can use
-the PWM controller when enabled in their device trees.
+On Mon, Dec 21, 2026 at 9:34=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic@digik=
+od.net> wrote:
+> On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
+> > On Sat, Dec 19, 2026 at 5:34=E2=80=AFPM Micka=C3=ABl Sala=C3=BCn <mic@d=
+igikod.net> wrote:
+> > > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> > > > On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge@hal=
+lyn.com> wrote:
+> > > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > > > > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-=
+moore.com> wrote:
+> > > > > > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=
+=BCn <mic@digikod.net> wrote:
+> > > > > > > >
+> > > > > > > > AppArmor, Smack and SELinux check the capabilities that gua=
+rd their own
+> > > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PT=
+RACE for
+> > > > > > > > Smack's ptrace rule) with cap_capable(), usually followed b=
+y their own
+> > > > > > > > internal check.  They use cap_capable() instead of capable(=
+) on purpose:
+> > > > > > > > other stacked LSMs should not have to authorize these capab=
+ilities,
+> > > > > > > > which may mean something else for their security model.  Th=
+is also hides
+> > > > > > > > these capability uses from LSMs that restrict capability us=
+e in general:
+> > > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not preven=
+t a process
+> > > > > > > > from managing AppArmor policy.
+> > > > > > > >
+> > > > > > > > Add security_capable_lsm() for these checks, and a capable_=
+lsm hook that
+> > > > > > > > it calls after cap_capable().  Only LSMs that implement thi=
+s new hook
+> > > > > > > > see these checks, so LSMs that only implement the capable h=
+ook are still
+> > > > > > > > not asked about another LSM's policy, and the calling LSM's=
+ own capable
+> > > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM =
+whose policy
+> > > > > > > > the capability guards, so that BPF LSM programs can tell th=
+ese checks
+> > > > > > > > apart, and so that an LSM calling the helper can recognize =
+its own
+> > > > > > > > checks.  Landlock implements this hook in the next commit.
+> > > > > > > >
+> > > > > > > > The new hook changes nothing for current users of the capab=
+le hook, and
+> > > > > > > > only adds a new BPF LSM attach point.  Calling every capabl=
+e hook except
+> > > > > > > > the caller's would not keep this property: BPF LSM programs=
+ attached to
+> > > > > > > > the capable hook would start seeing, and could deny, these =
+checks after
+> > > > > > > > a kernel update, and the other MAC LSMs would be asked abou=
+t another
+> > > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks =
+would have
+> > > > > > > > the same effect on BPF LSM programs, and would require ever=
+y MAC LSM to
+> > > > > > > > explicitly ignore the flagged checks.
+> > > > > > > >
+> > > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
+> > > > > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+> > > > > > > > ---
+> > > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > > > > >  include/linux/security.h      |  9 +++++++
+> > > > > > > >  security/security.c           | 47 +++++++++++++++++++++++=
+++++++++++++
+> > > > > > > >  3 files changed, 58 insertions(+)
+> > > > > > >
+> > > > > > > My apologies, you had a couple of patchsets in flight with si=
+milar
+> > > > > > > names and when I was clearing out my review queue I mistakenl=
+y thought
+> > > > > > > this was superseeded by the patchset below (based solely on t=
+he name).
+> > > > > > > I'll try to get to this today, this weekend, or early next we=
+ek.
+> > > > > > >
+> > > > > > > https://lore.kernel.org/linux-security-module/20261118145217.=
+2551053-1-mic@digikod.net
+> > > > > >
+> > > > > > I'm quickly skimming the code and descriptions and I thought I =
+would
+> > > > > > put this out for a quick sanity check: this patchset allows any=
+ LSM
+> > > > > > that registers a security_capable_lsm() to enforce policy on ot=
+her
+> > > > > > LSMs when those LSMs call security_capable_lsm()?  Is that corr=
+ect?
+> > > > >
+> > > > > Yes.
+> > > > >
+> > > > > I was wondering whether there would be objections on those ground=
+s.  But
+> > > > > it's what landmark needs (well, wants).
+> > > >
+> > > > Yeah, to be honest I'm kinda surprised this was even proposed, but =
+I
+> > > > guess it doesn't hurt to toss an idea out to see if there is any
+> > > > interest.  However, in this particular case I'm not convinced the n=
+ew
+> > > > security_capable_lsm() hook has much value as it is currently
+> > > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADM=
+IN
+> > > > behavior in SELinux at this moment (patch 5/6).
+> > > >
+> > > > Looking at patch 1/6 and patch 2/6, we see that security_capable_ls=
+m()
+> > > > is being introduced as a way of enforcing a capability check on a
+> > > > specific LSM.  Unfortunately, the only LSM to register a callback i=
+n
+> > > > this patchset is Landlock, and it ignores the LSM parameter, removi=
+ng
+> > > > the only thing that makes this hook unique, effectively turning thi=
+s
+> > > > into another security_capable() hook.  This is not a very convincin=
+g
+> > > > argument for the new hook.
+> > >
+> > > The reason for the separate hook is to preserve what the existing
+> > > capable hook sees. These call sites deliberately use cap_capable() so
+> > > that existing capable consumers aren't asked to authorize capability
+> > > checks that guard another LSM's policy. Changing the call sites to
+> > > security_capable() would expose these checks to those consumers,
+> > > including existing BPF LSM programs. The separate hook keeps the
+> > > commoncap check and lets interested consumers opt in.
+> > >
+> > > Landlock applies the same restriction in both hooks, but the distinct=
+ion
+> > > is which consumers are called, not how Landlock decides. Landlock
+> > > doesn't need the LSM ID, and I'd leave it out unless there's a concre=
+te
+> > > use for it.
+> >
+> > There is no practical distinction in this patchset, and the argument
+> > that this new hook is different from the existing security_capable()
+> > hook simply because no other LSMs (currently) provide a callback
+> > implementation is tenuous at best.
+>
+> Does that mean that you're ok to just use the security_capable() hook?
 
-Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
----
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+Please re-read my response from December 13th where I said the following:
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 40202afc5e837e7be16212b8193dc84a025ce297..427934902067411e218decde97fc5467ce7780fe 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1627,6 +1627,7 @@ CONFIG_PWM_IMX27=m
- CONFIG_PWM_MEDIATEK=m
- CONFIG_PWM_MESON=m
- CONFIG_PWM_MTK_DISP=m
-+CONFIG_PWM_QCOM=m
- CONFIG_PWM_RENESAS_RCAR=m
- CONFIG_PWM_RENESAS_RZG2L_GPT=m
- CONFIG_PWM_RENESAS_RZ_MTU3=m
+"If Landlock wants to enforce [spello fixed] capability restrictions
+on other LSMs, LSMs that have explicitly avoided this in the past, I
+think Landlock first needs to convince those other LSMs to use
+security_capable()."
 
--- 
-2.34.1
+> How would current LSMs handle their own capability checks?
 
+That is up to the individual LSMs.
+
+> > > > Even if Landlock incorporated the specified LSM into the capability
+> > > > check, I'm not convinced this is a good idea, or even in keeping wi=
+th
+> > > > the basic concept of capabilities.  If Landlock wants to enfoce
+> > > > capability restrictions on other LSMs, LSMs that have explicitly
+> > > > avoided this in the past, I think Landlock first needs to convince
+> > > > those other LSMs to use security_capable().
+> > >
+> > > Wherever the kernel checks a task's capability to authorize an
+> > > operation, that check should be subject to LSM mediation. That includ=
+es
+> > > checks made by SELinux. A direct call to cap_capable() checks the
+> > > capability without invoking the LSM capability hooks, so other stacke=
+d
+> > > LSMs cannot deny that capability use at this call site.
+> > >
+> > > In the SELinux case, Landlock would enforce the task's restriction on
+> > > using CAP_MAC_ADMIN, not decide what a security context means or
+> > > whether SELinux policy allows the operation. SELinux would still make
+> > > its own policy decision. I'd keep SELinux in scope for the design
+> > > discussion: the goal is to mediate the task's use of the capability
+> > > without changing what existing capable consumers see or how SELinux
+> > > makes its own policy decision.
+> >
+> > As I mentioned in my last response, I see no reason to change the
+> > existing SELinux behavior.
+>
+> Do you think SELinux is special wrt capability checks?
+
+I think every LSM is allowed its own security model.
+
+> Why do you think SELinux behavior would be changed with this series?
+
+I read the patchset.
+
+--=20
+paul-moore.com
