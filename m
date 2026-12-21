@@ -1,101 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797844465;
-	b=5j4YytQGyezteqrEIOoSqNBdi1NB5NIC6qi4xTq2fEsW2B4dssZ67Ne5bm9wEvBUh2gf
-	 gCU/mZUQwdHhCrCXCmkxNQdegdlWJWja+1a7BNeBJDKmbOl3w9dZpP2jYuNNAjflSbDQM
-	 zXXCv+Y4g5UAC+rEIzjkQ/OGugymj2TgCQZ5seaDrrUJ3JRYZZjib/7jj0d7LehyH4bwt
-	 Lm4LZryZerwS5TSNaHYrNd0HKx9fDZms4IjDfgAW78VMwknjLkop9aezOU+u5xhjwP29i
-	 DDblNYmLxDOc2BOqF4OmtZSB62AdjnNsQfWWe4QMT7uOOzPXkon3jwjjidX7tOA70gg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844465;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iGtkbRagATPw1shFLQL1BFBXr+GHKRssXCg9Kl+o3Ps=;
-	b=sQRvOC6k7J4P9+qbXAd6sg/Yl90dzUPvN62o0Zsh3a7dx0HYesv/KnZqyBJmbciQpM84
-	 H3I0boFFe4S34CBq7LxBKCaRZrLMhPZzoGYkmWMJlPHtNb3LjnobgmLJbEoILyTJHXB2t
-	 L33RAQ4HvRqpyLZzeUlYqk6FD6Yew0ZR8iUcX/vWGsTkI4LQBbrqUj4sYGlbI+6TJTIvb
-	 MCpN5BZDA3MECNcCtQ7D99UlYooQK+4pVii8GJLe6Um73tbJyHaanJ4e/RdoO8pL7EYff
-	 qLtleeLONBwM5mqeoaGAvKPQyLWPeyN4qr2EMAN9PkyvGPxD18LDoAoFxwBN9rap8mg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WHeQ/bjq";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797844478;
+	b=wa6Kqad3Nib6eJgaoubXzLzzFQVOBTrCpoKNL3GoLKWc13FKltO49M7eat/4LgRjN61C
+	 MNETtoShk5BZE1pAiYcevmCdAPxzqDMP7O6e7D8KQdNjdglBba+nHCQm1Ta1AB4RCSzFr
+	 5o2ekVNl6mvgzhsfk/nzD/d1wlOzg4YDM6cQ4R2RoAEFVkGlOzNiYnTHF4N/+PHIQk+RO
+	 d2Qnx23LLfwpDyBLPH+uZHWs9BGLlkDK0om5ljMX6YMKH1nuwSv4n+wyiHmmZAG0e3Noe
+	 ZLa1Vw/CNm/kULmq9Dyi21OG6bOEGLBcXT+WbLKwo2vQUCESryu5ZgwJ0C0VX9QSvEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844478;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TQGYeVOaB87WcZYmpgH7e3clSzMfqf+VKnjJBMZ50mw=;
+	b=kdooC/KcoBNRoIYNhgGPMlXBulVPajW7u8wkftHotVRpaarKOv3amVMWWgl8QQeqHYag
+	 9vqZF7C6AHfwrp1uN6+DlvHokUcUa2dtMjnlHoFGV1OY199kY5B0FukcXlYf76yDwc14o
+	 F4b/rMSN7GEHpfPPsjL4GsOO1gOMtFeAjLnWhW1wb11CoI0lj/+E2o0fhU5U5ynQ2R2FM
+	 D+RAzYK0Zy5WsOPCTCUdRMHSpYLGdoLJPKDbLNfAx71CYFeYgzJoX4gzf66PfkZc55KiX
+	 VomQutl/UqztwH3EYtD+YaI2/b1CgWtsE2h5EaNbenCzfslpwd9AAXBdzsX6YCNC1ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=osdev.it;
+	spf=pass smtp.mailfrom=osdev.it;
+	dkim=pass header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693C6606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D037F606A680
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:14:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D037F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=osdev.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=osdev.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHeQ/bjq
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71e022635e7so2114353eaf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:14:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797844464; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Hw1TbP57ubp39yzE2fOX9PhrJPJizVQDVOR2E8PYkFCVYeGIjf96Xx1PjdSaZ9Kfm/
-         iUh9VH+Jdklp54JmdJF4HL/cEiCoWjWFzWlQuOcG78S4VZL3/be0ucjwSUnVOHvzcalk
-         s2Vw+w4X1q/TEf2QrC0igbGVKLzZXNAZ5gW3DBDlYWWAlvnt7T03bBTey4bFQhjiT4Ds
-         x7+fWB2EQLTO6Ud2Lj04nZqZVidEbhSymFDCj5KTwc7IkZ6GxdPlsMOXvcEXPB9tyyti
-         LyR4dv61GTxvWXK6YjwYgPwbxX0r5O+LA5DjHeNUHiEweyYt9F/Ba4wHx8asOzh0fsnE
-         Y61w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iGtkbRagATPw1shFLQL1BFBXr+GHKRssXCg9Kl+o3Ps=;
-        fh=q9OdRMfdMPqgpiD4RhBKwLkUDBtPvjdBwSA9dSZXm3E=;
-        b=K1oGPEFEuto7rb/MyKom1LjUWxABytMQxKf3pWSoTyZSAdqLyMAzWzOmZgpE2SlHuU
-         lWf4iKretdDFEvtGMFlHG5TZITHiF2iDBbodCG66/9iJbQotxw0RDhIVGM7/qMFAQzB/
-         1S89kAApOhM4USjIoqUXbi6hUPeA6Cd5cY1URBfzWOocmzrdKbDz6s9cgA4wUlN+hZ3u
-         Tu1hMfNhIyMsiK6Tq8/3yX4RBo4fTGnSyzp4yMCD06AF5AWWlS9l9TDtOeKcDHKRLWz9
-         07Fgr2jN5LKGVRXXyVLRpY5wDyaC/cvVvlD28eIYOWvO8J8OA3iYd/5YUrc/KLDBzvcm
-         C4hA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797844464; x=1798449264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iGtkbRagATPw1shFLQL1BFBXr+GHKRssXCg9Kl+o3Ps=;
-        b=WHeQ/bjqkl2yrJbikykEp1Mzd++SAjEMS9djAGhXW9g/ugRPglF1hIhIiqElCmylhT
-         fG5kIIijDGcHHgQToRjDIxn4fJ8ovFWXG0NRFI31LSTPUFlx8udhIEi/9QHzYON1JJul
-         iHjLIFURk8BjYwIjZIpatVSU3MYFt7QRsp/avtTeh63lA0qsPqPiYxa/XKrmkLlbzUcu
-         GFREV2JWewz2RlemkQaoUhgtP6TA2OFSZpBxRnlydnipRiNis0fJexrekVGIeShZog7M
-         jEWCOkhJj5sKAk0m0RNKFAi/UPeESE1WBMYO0xJzmUcD+lfPjFCDMdV3fIKitr7PnZyF
-         +3LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797844464; x=1798449264;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iGtkbRagATPw1shFLQL1BFBXr+GHKRssXCg9Kl+o3Ps=;
-        b=gJ7EPEf+jhDRA/TDxHTQvVzN2URI6/z2NksAuP98CVM7R9HU2F6KWEvuNQkMyycSuS
-         ZXPQu8uSAenpSUkz1PEd5KThtpISx2VjQC3vQ2P0yN+ea8yuYm3x/2XIxvIKz+fDZmpG
-         Fvikzi8e3m8X4eXhlU/dhRYGV9le9VyUg/nyraSjnlzic0sj9DilL6HJkcC8CsUjDbV4
-         S5Y1bMBfBxagIzfh1CmDFDXKAeQo8YfrFyhlOggTOtq5eEKi7qiY4loCsQt3RSKqsYuk
-         Pwad92kHjSoOFnOWQLOC7Te7PM4CTiVVoSoc2OQm4Vv5Ej+CNUN8stY/pB0ghjP7GpJH
-         176w==
-X-Forwarded-Encrypted: i=1; AL+hErH9nGoQwfAlR1zRwLWUWn29Oqgx9AsRBgtUEEmijkJMZHiBCGg4shL2h0lAbS9jX4DKOCp5tLJUQS9CAYQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRGm619BXf5uSVBRlzNOTD5Jyw0tPDa31aH5o05e/4isvfFqiX
-	87i66N0gbehJUy6ULU89HSiFBtDVvG4u2GtWqZZg3B6f46LM55qkHFJ/0VmfwPD+ebJ6jq0dI50
-	c8Q5prSF5CG9tyXwKS5XWjaHItRVKf9s=
-X-Gm-Gg: AZFdTZdgFGUKMwbyFC7HkozdRfctfH6+UGV2ZvNy4R6Hvyb8y5D/z4kO784a02C8hR1
-	xP4WqxqrCEOTxGeCR/FeAX0pX1GlMrYUFc6tDWQc4SlJZV/IglY+fUoBBlrXrND5tCy9QUxDLLm
-	DU8caTTVAaPWIfiuCVYc9jEnhxF4k9Xwe7bcS3gBeYEqlhEdmQ+7gdmDrKrK+5YPHDfXj6nnKsh
-	artH7AmUFlLVJnpG8igCWbYxazzBg/7yznV0QwlVh6dsCsPq8mOpnavQa2OPLRM3kvL9GoUTTvw
-	SssRm/FxmEhjyqIgvsSBVym8JZRHSCUAU6VKLCQ4qmnPJPaAuBD/hBJB9Dh/TVjqw/80uLYoKAF
-	Dxexbv404SkSQpLwIuG5PzBdj7iRoVAnI82tCX6NKWy18YcMk7VGQM3ixbv6p72hYhpCAnOg2yI
-	6P7BCnF1jZg+ApwJsR45LceJuN4U1SuBdUyrs=
-X-Received: by 2002:a05:6820:2019:b0:72b:2fc8:134e with SMTP id
- 006d021491bc7-72eca935201mr4598460eaf.37.1797844464011; Mon, 21 Dec 2026
- 01:14:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ
+DKIM-Signature: a=rsa-sha256; b=JggwrDzhtvFGfdngGFmPUnnw/cJtEFbItIDuQtK57jkvu7g7FWhwHZAG3zFHmGQtt3EnPPffsc4rmLIqu4onk3K5MSwc9MwR1phXVwX7zrH5HQURtcLt9xq9lrw/b7/Q9Mf7whoFlDxtjNmG1TJvpPsr0e0Zozof51Re10c8eHRkZP7L9jbcCRJVmRKRfuo/RBxfUb2jdnrSzrTcfjV8mmKwzZUfIurPIl4ob57HMG0YsgmdQ+OPlt/VPR/GQbMvCz2VIx1Y3xN0GNTswdhi8c7RUN/VecCCVNDzjBsaegGTz7hrBZ0KzLqikJfpm/ITIh9CBmU78m0DUy8EXXkgjg==; s=purelymail3; d=osdev.it; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=f0UyNLiQPaEPALVYoeC13vXYk9mga2ccXL31LDCLbbxtCApW8QCiU2xLJnWM045UE8cL+NLLf79nxjrNQtqE9drJ/wyeaEAI1zfU0dVHHseGnJPnnIaVNOvz7iksJJ8M7k6U9ZU4PMsOhDE/9FgDbVRWMPZpF6GiR/rX+m1ax+8va2rQ8I0eqK3bzW+ITHJAYKyJbqym6cCuB1VA5lhlRPzBUPlLFuHpB91Dgh6w1tCFmTH2W+AkwyT4M4R2E4YTsmgzlUQSRhTrxT6PG7y5lfwWtLdmYT8bxI/9RrV3ZyhMK3gb3f8M+l2g7BUnaK8qNN5u8gIlPhAl2dCvoR3VMg==; s=purelymail3; d=purelymail.com; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1915243:72369:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1364916417;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 21 Dec 2026 09:13:52 +0000 (UTC)
+Date: Mon, 21 Dec 2026 10:13:47 +0100
+From: Stefano Garzarella <sgarzare@osdev.it>
+To: Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
+	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
+	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
+	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com
+Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <ayjsifAxj3psIYX8@sgarzare-osdev>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+ <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,142 +74,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220105010.1509884-1-wirsbf@gmail.com>
-In-Reply-To: <20261220105010.1509884-1-wirsbf@gmail.com>
-From: Qiang Yu <yuq825@gmail.com>
-Date: Mon, 21 Dec 2026 17:14:12 +0800
-X-Gm-Features: Aa3M54oqG-FWcrAdFDo0AOAmd4FeLPkX7nG_RMtp89sYeNKa7WZH6ckZBlO0WpA
-Message-ID: <CAKGbVbstg7tuMYO=84Ep6b8skpua0_nEpcz6yDGAembqiEhUvA@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/lima: serialize heap buffer expansion with bo->lock
-To: Li Sheng <wirsbf@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 
-On Sun, Dec 20, 2026 at 6:50=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
->
-> lima_heap_alloc() replaces bo->base.sgt and updates bo->heap_size
-> without holding bo->lock, while lima_vm_bo_add() and lima_vm_bo_del()
-> on another VM sharing the heap BO (e.g. via PRIME import) use them
-> under bo->lock. This can result in a scatterlist use-after-free, a NULL
-> pointer dereference, or stale GPU MMU mappings.
->
-heap buffer is not supposed to be shared across different process and VM.
-It's only used by a single task stream.
+On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
+>On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
+>> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
+>> > vsock network namespaces let a host put each VM in a namespace of its
+>> > own. A guest has no equivalent yet. It has a single G2H device that
+>> > cannot be assigned to a network namespace.
+>> >
+>> > This series lets a guest move that device into a network namespace. A
+>> > new generic netlink family, "vsock", supports the command
+>> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+>> > by fd or PID, or else to the namespace the request was sent from. The
+>> > namespace's existing ns_mode then decides who may use it: a "global"
+>> > namespace shares the device with every other global namespace, and a
+>> > "local" namespace keeps the host connection to itself. The device starts
+>> > out in the initial namespace, so until the command is issued global
+>> > namespaces see no change, and local namespaces still cannot use it.
+>> > There is no explicit unassign as assigning the device back to the
+>> > initial namespace is equivalent.
+>> >
+>> > The command requires CAP_NET_ADMIN in the initial user namespace, so
+>> > that an unprivileged user namespace cannot claim the device.
+>> >
+>> > Connections that can no longer reach the device after a move are reset,
+>> > so that a namespace which has lost access cannot keep using a socket it
+>> > opened while it still had access. They are reset the same way as when
+>> > the device is removed, so to the old namespace a move looks like an
+>> > unplug. The assignment holds a reference on the namespace, so deleting
+>> > that namespace does not move the device; only another assignment does.
+>> >
+>> > Because a move looks like an unplug, swept sockets share two known
+>> > issues with unplug and replug: connect() can fail with ECONNRESET and
+>> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+>> > still be sent once the device is reachable again. These will be
+>> > addressed in a separate series.
+>> >
+>> > A socket swept while connect() sleeps hits the same connect() vs reset
+>> > race as on unplug, which is fixed separately in net. This series builds
+>> > and applies without it:
+>> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+>> >
+>> > Transports opt in through a new netns_assign_allow flag. Only
+>> > virtio-vsock sets it here, because it is the only guest transport
+>> > that I am able to test against.
+>> >
+>> > Based off of Stefano's original series:
+>> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+>> >
+>> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+>> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+>> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+>> > ---
+>>
+>> [...]
+>>
+>> @Stefano, @Michal: do you want to give this version a look or do you
+>> want me to send out v10 with the Sashiko changes?
 
-> Hold bo->lock across the sgt replacement, the GPU VM mapping and the
-> heap_size update, and make lima_vm_map_bo() expect it to be held. Also
-> make lima_vm_bo_add() fail if a previous expansion left bo->base.sgt
-> NULL.
+Really up to you. I'm off this week, but I'll try to provide some 
+feedbacks if I can. That said, it's top priority for me next week to 
+review this or v10.
+
+>>
+>> The only kernel change in v10 will be the tap device net (pick
+>> sock_net() for tx, the device's net for rx).
+>>
+>> The rest is other odds and ends in vmtest.sh.
+>>
+>> Best,
+>> Bobby
 >
-> Fixes: 6aebc51d7aef ("drm/lima: support heap buffer creation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
-> ---
-> v2:
-> - Resend after v1 was not received by the maintainer.
-> - Keep lima_vm_map_bo() name instead of renaming to lima_vm_map_bo_locked=
-(),
->   since it has a single caller and asserts bo->lock via lockdep.
->
-> Note: separately, if a shared heap BO grows across a block-table
-> boundary in one VM, lima_vm_bo_del() on another VM can dereference a
-> NULL vm->bts[pbe].cpu. I'll send a follow-up once you indicate a
-> preferred approach (guard bts[pbe].cpu, track per-VM mapped size, or
-> disallow sharing heap BOs).
->
->  drivers/gpu/drm/lima/lima_gem.c |  3 +++
->  drivers/gpu/drm/lima/lima_vm.c  | 17 ++++++++---------
->  2 files changed, 11 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/gpu/drm/lima/lima_gem.c b/drivers/gpu/drm/lima/lima_=
-gem.c
-> index 97e1dc541..7c075a773 100644
-> --- a/drivers/gpu/drm/lima/lima_gem.c
-> +++ b/drivers/gpu/drm/lima/lima_gem.c
-> @@ -69,6 +69,7 @@ int lima_heap_alloc(struct lima_bo *bo, struct lima_vm =
-*vm)
->         if (ret)
->                 return ret;
->
-> +       mutex_lock(&bo->lock);
->         if (bo->base.sgt) {
->                 dma_unmap_sgtable(dev, bo->base.sgt, DMA_BIDIRECTIONAL, 0=
-);
->                 sg_free_table(bo->base.sgt);
-> @@ -93,6 +94,7 @@ int lima_heap_alloc(struct lima_bo *bo, struct lima_vm =
-*vm)
->         }
->
->         bo->heap_size =3D new_size;
-> +       mutex_unlock(&bo->lock);
->         return 0;
->
->  err_out2:
-> @@ -101,6 +103,7 @@ int lima_heap_alloc(struct lima_bo *bo, struct lima_v=
-m *vm)
->         kfree(bo->base.sgt);
->         bo->base.sgt =3D NULL;
->  err_out0:
-> +       mutex_unlock(&bo->lock);
->         sg_free_table(&sgt);
->         return ret;
->  }
-> diff --git a/drivers/gpu/drm/lima/lima_vm.c b/drivers/gpu/drm/lima/lima_v=
-m.c
-> index c1b75b15c..fe904f9fd 100644
-> --- a/drivers/gpu/drm/lima/lima_vm.c
-> +++ b/drivers/gpu/drm/lima/lima_vm.c
-> @@ -109,6 +109,11 @@ int lima_vm_bo_add(struct lima_vm *vm, struct lima_b=
-o *bo, bool create)
->                 return -ENOENT;
->         }
->
-> +       if (!bo->base.sgt) {
-> +               err =3D -ENOMEM;
-> +               goto err_out0;
-> +       }
-> +
->         bo_va =3D kzalloc_obj(*bo_va);
->         if (!bo_va) {
->                 err =3D -ENOMEM;
-> @@ -287,13 +292,11 @@ int lima_vm_map_bo(struct lima_vm *vm, struct lima_=
-bo *bo, int pageoff)
->         int offset =3D 0, err;
->         u32 base;
->
-> -       mutex_lock(&bo->lock);
-> +       lockdep_assert_held(&bo->lock);
->
->         bo_va =3D lima_vm_bo_find(vm, bo);
-> -       if (!bo_va) {
-> -               err =3D -ENOENT;
-> -               goto err_out0;
-> -       }
-> +       if (!bo_va)
-> +               return -ENOENT;
->
->         mutex_lock(&vm->lock);
->
-> @@ -308,15 +311,11 @@ int lima_vm_map_bo(struct lima_vm *vm, struct lima_=
-bo *bo, int pageoff)
->         }
->
->         mutex_unlock(&vm->lock);
-> -
-> -       mutex_unlock(&bo->lock);
->         return 0;
->
->  err_out1:
->         if (offset)
->                 lima_vm_unmap_range(vm, base, base + offset - 1);
->         mutex_unlock(&vm->lock);
-> -err_out0:
-> -       mutex_unlock(&bo->lock);
->         return err;
->  }
-> --
-> 2.56.1
+>CC'ing Stefano's new email.
+
+Thanks for that :-) I still have access to the other for now, but this 
+new one is better.
+
+Thanks,
+Stefano
+
