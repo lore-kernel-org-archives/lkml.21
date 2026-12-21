@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867446;
-	b=32Zgm34HXeO8tK97M+4V8iDbQsZizs9X7fjMHKr+y3pXgpmKkl7IEO/ab/FsCKk/r760
-	 q3KIsvsqArHVh5hmGtYGw3kT7DpB7vrvro5X6NveL/tJBwPPZ7mHp+TRECb3TKzrWx9qt
-	 xa/Sd/sRAM0Z8wQms0oYHMAEIUuMfEcFOa1ACamjMez3G4aACcLxB8QjNVQpaziyn1LXW
-	 5n1uko2QXPeh3bWTVUsznBbOxDoZwro6S98E/j5IAhZEIXMRJW/sVRcYe0uWe1zaqqHeR
-	 aujXevEBGrERmBYAkX2A52YXhJaa7922fV3ZRux5GULPmIooJsBLnx2crR+2i4oNSLQ==
+	t=1797867576;
+	b=WWVVYxI37Fnm+wqsfe7mMRMggt1kgCjuvKLMla16iwoEnZQfD4ts7mpvau7/XqApIGAZ
+	 7KuBGCRz7aI6XsAWIqMpk8FXFGUsqqQMXXNhd5mwnPUt9JX5K9Jz8eDGQ7D1fK93S0wl8
+	 7Jy3FDFUm1gmX5zeebS6pSlH/Ear7bXabPm6YweOFXHzrTJNlxBBE6z74lUXDLdbVXWp/
+	 qYZ+WLh8Rpdo02IdlfCdh0g9xekeqLeXyzOUiOkCryOz6t/iV/dSvIO6DbvGpbQKrzUXp
+	 t4lS0hq53IwXs17aocbqyfRkpADf+6JxctwlkPPNGTTH99Sc+iWbQoSXA2GH0IyL6vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867446;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=UYp3iCb3rFblqLSX6YnMI9RYA1PwzHir/MxRHRrnnsQ=;
-	b=qXPTo95FS4LoOcOY0CBwVxAUoS3NCF2V9TXC1ixh5ODq9cFgyhFOjVmNLnogtxJjGHKs
-	 s4i9sT331SHZQqVz/uanXpL1KXqjFFWNMbHDZWNz0xx9gDQD+n8RansF2br7BzkIUpprT
-	 Pe3tYqb/sBJ57/dhIiOvAp0Rb3wd4Yg32bMPUnoNRJrvPs3jMrUWkuumRa/cuDYgP8A0I
-	 nhruvhFO/WG5CTtgaz7KvSKGQx9aqBrReYQzu3rbYg8KlI55IU2FbwPi1ui8YBMJUem/m
-	 SyezJ6fmld90pu0b5WMVqN+XnNXm8MB3CVX4NTVYtzPV7g7NMw5ApJi7lVoUP7LHxoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867576;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=UWldoZ8IREPZ1uUEvechNo2HtZ7emaSdJggniOhzJkI=;
+	b=hwQVudEU6yAfe4USzuIz/yIU2uCpo320vTBXzXKjHl2jN8Jk0EyfKPIWa48TN9/ug0my
+	 /ItMLrjpZlwJLcMw46ILy5IYUii4xwNRbKcITqZT8kjX9Wvp982skk9rC5PciMbWpJ4mX
+	 MvywUZOuRxRHJtkfeBNw7aoPLM+Uj2ICpCiSluzP9/LIbq38yPcKfwyEhr+6GNZmGE1WE
+	 7d/PdRoDMR+v38jioaqCttUvYlpKneuMEVc4mOYT6Z93AzX/nK3seWvM3O/TFwwoCntNz
+	 /RKxxjNr1yqHpuwh04h4YvemG9U34B4PcvkEup3vGmTYYbKOBSPUphFK2d1rfpqOLOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=grRwXEZh;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8HluIf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE4A606A31A;
-	Mon, 21 Dec 2026 15:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73487606A333;
+	Mon, 21 Dec 2026 15:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=grRwXEZh
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 6AE0653409DB;
-	Mon, 21 Dec 2026 16:37:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797867435;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=UYp3iCb3rFblqLSX6YnMI9RYA1PwzHir/MxRHRrnnsQ=;
-	b=grRwXEZhv6LazgJNHnDJHfMVjkJqkEAwd9Iw+CmPznX+OpvE41Hw6DdouT0FxDy7gibIso
-	x8uDThgQo6dr1lgR1P/94h0fq77biD+RfOKzE2IcqSRoBYnhzuNvKYfpe/rQRe/+RWDsnA
-	VZMMvZ6iIeS41tMqlcarRW2zQYMlUmU=
-Message-ID: <59212132-b777-41ef-afb4-eb9c3571086f@ixit.cz>
-Date: Mon, 21 Dec 2026 16:37:14 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8HluIf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59791F000DA;
+	Mon, 21 Dec 2026 15:39:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797867576;
+	bh=UWldoZ8IREPZ1uUEvechNo2HtZ7emaSdJggniOhzJkI=;
+	h=Date:From:To:Cc:Subject;
+	b=jf8HluIf4wLNJJHDKC1qSEEMr/gQzIkfVRCfJj1Suy6oIHVnxizlkWDi+i9X42mzO
+	 CRQuAPpoxfGThP/RwlqvtQPrsTfM9HEYCIpGZm8kkZmWOC0zgq/RgwDsQkWdWthNoQ
+	 Vv7+UHVmGALWV1MQWCoHw0ZiLZ8AJwKxr6okN6y78KA5D5LT+H0ivKvWkNjJh2aDI8
+	 15KRdlek+LPFbA9hn3z6HJIVvd/G/voPgLyJhrRnstgZpV/hxJSnxRxiyL/8ypw/8j
+	 j0uNSSO0Fq5BgrWiMplpl6dEwaEdaqHG7YlhtKcEOypd3G0pB5/jVq6PdQGkHkaZ6M
+	 ene5SO7Ixagqg==
+Date: Mon, 21 Dec 2026 15:39:31 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Greg KH <greg@kroah.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Chen-Yu Tsai <wens@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Long Zhao <longzhao@ambarella.com>, soc@lists.linux.dev,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Subject: linux-next: manual merge of the tty tree with the arm-soc tree
+Message-ID: <aylIMzplztMBRAQx@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,119 +60,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] usb: typec: qcom: gen1: Report a partner attached
- before toggling
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Andrey Derkach <gabin278@gmail.com>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org, mfd@lists.linux.dev
-References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
- <20261221093520.3310571-1-gabin278@gmail.com>
- <aylDaN-fT7JreoI8@black.igk.intel.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <aylDaN-fT7JreoI8@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MPilBcLbjrb22ajf"
+Content-Disposition: inline
 
-On 21/12/2026 16:19, Heikki Krogerus wrote:
-> On Mon, Dec 21, 2026 at 11:35:18AM +0200, Andrey Derkach wrote:
->> gen1_typec_start_toggling() disables the Type-C block and enables it
->> again, but a PM660 that sees a partner across that keeps CC_ATTACHED and
->> raises no interrupt. If TCPM already saw that CC while it was not
->> toggling, it then waits in TOGGLING for an event that never comes: no
->> partner and no PD contract until the cable is replugged.
->>
->> This happens when the port is registered with a cable plugged in and
->> the CC comes back during the port reset, for example because the
->> charger driver, which probes right after the port, rewrites the power
->> role command bits. On a Mi 9 SE it happened on both reloads of the
->> driver with a USB cable attached.
->>
->> Read TYPEC_STATUS_4 after enabling the block and call tcpm_cc_change()
->> when a partner is already attached.
->>
->> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
->> ---
->> The change from my 19 Dec reply to 06/12, as a patch.
-> 
-> What are you referring to here? You should give a link to the patch in
-> lore.kernel.org.
-> 
->>   .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 +++++++++++++++
-> 
-> This look like the kind of crap that some of the LLMs generate. I sure
-> hope you have actually compiled and tested this. This patch does not
-> apply to any tree.
 
-I think it's against this patchset. I would consider it more like a comment, as 
-I rather read patches from LLM than the human-hardly-readable form of expression. :)
+--MPilBcLbjrb22ajf
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-If QCOM guys will check this change make sense, I'll just incorporate it into 
-the patchset.
+Hi all,
 
-David
+Today's linux-next merge of the tty tree got a conflict in:
 
-> 
-> Please start again. Use git tools to format and send your patches.
-> Don't forget to include a proper changelog. I would also like to see a
-> cover-letter since this series has multiple patches in the series.
-> 
-> Thanks,
-> 
+  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
 
+between commit:
+
+  beb5c3add70d8 ("dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733=
+")
+
+=66rom the arm-soc tree and commits:
+
+  1a0defaa83220 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1")
+  d72abb5ff6a51 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523=
+")
+  4d2d95432f1e2 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616=
+")
+  4ad25aeb5b21e ("dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75=
+-uart")
+
+=66rom the tty tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+index 532392dd54cf1,1e41fb8d359ef..0000000000000
+--- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
++++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+@@@ -60,7 -59,10 +59,11 @@@ properties
+            - const: renesas,rzn1-uart
+        - items:
+            - enum:
++               - allwinner,sun20i-d1-uart
++               - allwinner,sun50i-h616-uart
++               - allwinner,sun55i-a523-uart
+ +              - allwinner,sun60i-a733-uart
++               - ambarella,cv75-uart
+                - anlogic,dr1v90-uart
+                - brcm,bcm11351-dw-apb-uart
+                - brcm,bcm21664-dw-apb-uart
+
+--MPilBcLbjrb22ajf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspSDIACgkQJNaLcl1U
+h9AF7Qf/U+WnRP3StoSb9AcHCNIa/+hAf4IyrF0d8C3eL/5xBjZWXEZ6QaYPamAr
+aqcvQ9l/1Y5xtFPEDsaud0MlpzBZfLOrThPVwe+pE8mcJ75dAtv0ka+w6PU3fLl2
+ffx6LJdLM/ppxJOcHXlKrk/7crKf3W47LTZYDVY+0iqfTRQAGVC78fYBDT/Ig2I4
+s7TB6q6h3VQ0v4CBnCk4mUVqkSVOpwXjWjHU0NP8+kUAh7EGpxB0vQKgTiZUgQ22
+8Tk9ejJusOFH8HzYriQcDUQLR0bpsjb8IRmaITV8jzj0pxA6LbfdqAli+9rQTuRd
+AvqZ5m5UIElQ/LmvqJp8PuIWn9H4wA==
+=mW/5
+-----END PGP SIGNATURE-----
+
+--MPilBcLbjrb22ajf--
