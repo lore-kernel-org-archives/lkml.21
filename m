@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873849;
-	b=oU2y5cK8W6X94sLWXasKETXdw3XmCqnOdHtzKqbr55RCugZ8aOMK1i5BWus2ihhZoiay
-	 9PjnzT/U22DUJaDHp8aW9SZbuzRMoLHP0R4V8sTG4NYrEtYJJc/8/hnBj/21ZFw7KoNr+
-	 W7z3Xuomz748Q2WcCBTldglRKq+FcI6C7P9qWpXMbna9ejCqd28Dej4eH+ZFKAjDFNJ35
-	 s4o5Td2biTgQmCzZ4reK53jR1UO5E7x/KH45Pe8XHbayzh6mrTQu9kk7QbtWuqSr4P/xv
-	 FOWBjyDfbtAeRQGCejG0Aixcwcg6iBrKSBC5mMRkHlyMOoJB5TZg5R0i1jUBZDyJKxA==
+	t=1797873854;
+	b=Z9Cp4feIhMd+DvXufI0ZWIMdqXUMRpgmTwypAtOdFpZukhOBDPBcIQ9Qo4wgwluWfcWC
+	 NDLE6XQz4j0kVw6/h1VdsZSJnFNW67QZB2aHdnCJAYl7WC0yLq5y9fTm3g9Ed7Lt9CN+g
+	 LeXirOYU8R47s9kvbDST/4qJVaFbrtZfXqU1nEALVG/NNUjZynAP9cwR43vmz7ZKBHuru
+	 F2rS1bONc7IXSmiwzpzuh/CcdD9ppDSVWEqh/LpwXmltd9XG1UID0TIMB7UfipW6IvrBu
+	 mgCEJCOXXNhtwOkjB4vVw4hnNOl1Bbr+ZZPvhndFvozo2ruMoGjcZbm+RwzDPB69U/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873854;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
-	b=I1/+qM+DG0Cb3n0fSdoMZ+q4LpEWt8yhrW74CCN3BM9R/sRoyJXTxNhiP39tT+Z/2Ban
-	 QMJUoQZp/9j8G2MR/UO1Mduqqg8MkEhRbIR4/vqufPFpOH6lXKtmYT5AUJJvPfuP7Ge9q
-	 1ZwwP8iZqo2m32WMFVGAysDiQwaVYnnflOKysgZH7IGbiIamdj1RueEH3inymP8o6DCVP
-	 vRIlzlDyXrZXUBNjyNjHxvFYhvpTpwrHXSkChghv7d2/uEPK/T1/XNo2u0HRjBDpOkX6R
-	 O5cbPjphPO02j7MeXDOn1Mv6KfZRiWvl+Juxj6a3mMuizCEqcFJZMR5jGYdOrVhjByw==
+	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
+	b=UsAPvDzjMSN5RGGvtv/NAMlvMqu+7DPiuK6WjItQf1Yq3FqeDFs8tNV2hTqQmKiLT4Mj
+	 qp1P8+wLAahhWmQ/7kiCuD6KdQH3YdCPYYTdXsGorVqXGPLhykO2VRM+j/hIZslJftrkv
+	 lys4ITBjqomHHQFDrENEJRXE8EmNzG+senSkbwiSNVblAELs+Rhm4jqYj4xRde73Kumqp
+	 CbGBBWJE1Zscp9+ThpFfB+QEaBjtyQ9B5NUHABYH4I/FN8oH/xASwYNI4AK3nBNi57TBQ
+	 zGPvwqo4jAMMgVRXvbsP7oMkcv2FiTjWcuYd4WmZXORKFEK0aMOYXyeyrr3snGDM7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6F66085561;
-	Mon, 21 Dec 2026 17:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1B760730C5;
+	Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8902E1F000DB;
-	Mon, 21 Dec 2026 17:24:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BEA1F000DA;
+	Mon, 21 Dec 2026 17:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873848;
-	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
+	s=k20260515; t=1797873854;
+	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LPDhIqFdZm6J90iTi9kwovG3tgJJ4+9J450L+NFTYtT1Sp0YqWrPjTIfeIjVvgyJP
-	 thuDNHW5v2u3YA+0VO4vfSmMg1JEkSnmbtdadQ57QmeGxLTTB3aORFFkhKd071s8b3
-	 pANuh11rzdc+h+EnLcD7oMiakybKkCPaFydqtZZ5C0UCEjteEoQQ6NQhOMRYCnye4l
-	 0pkFCmlpaMzolIW1FqKSWMalM+RG3ON8yQSyxZcFLHA2Q+9LmqbCFEyeDjm8yRGqxx
-	 Tk9pMo+rjH+biTwfHtWsHxwdcgzLbctqUaLLF2fHGaWdYi3yCqBEg823FmBXxnBIdp
-	 hcKW5qMHoPSOA==
+	b=LlmuFFyCaJt4RlMuM2Gyy69NNfDQw2eW/vF3jJEfewCAeA091JFD5N7sgrMwujWQh
+	 aBpPVD2tUM5q8vXT2n9FqpoBNWvOq5Wf2SkMh6TDNo1rPThELnBsfHXwMFXO9EyLzL
+	 KgdFj7tAjcYEqc0l3WnvtdB+epuirmtrkfjUfWjflQo1o0nTOyQcGwcM1Xq3RdbE4E
+	 zbo7GVgj7dYHbZaXxCq7eXrc1XjmbT3l6uZXgGal5/Xe2ftxgkKe6n91PCpsy8RoFm
+	 1A/O3IvrZz8D1CWuGZPVrqyYK0k0Ahhkyw6hGZEBB8vtndjDPJ0VggWAUuIvmd/g4o
+	 BIxpJ12qkMSNw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	x86@kernel.org,
+	dmitry.torokhov@gmail.com,
+	usbb2k-api-dev@nongnu.org,
+	linux-input@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] x86/mm: Fix void/int conditional in pgd_clear()
-Date: Mon, 21 Dec 2026 11:54:31 -0500
-Message-ID: <20261221171316.1184659-356-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording, quotation and typo
+Date: Mon, 21 Dec 2026 11:54:34 -0500
+Message-ID: <20261221171316.1184659-359-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,300 +73,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit 4f8c177caac8ecdedeb95caa673214fc3f6a75cb ]
+[ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
 
-sparse building mm/ reports an error for every pgd_clear() caller:
+Improve readability.
 
-  mm/pgtable-generic.c:30:9: error: incompatible types in conditional expression (different base types):
-  mm/pgtable-generic.c:30:9:    void
-  mm/pgtable-generic.c:30:9:    int
-
-pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0 mixes a void function
-call with an int constant. C11 6.5.15 requires the second and third
-operands of a conditional expression to both have arithmetic type, both
-have the same structure or union type, both have void type, or to be
-compatible pointer types. void and int are none of those, so this is a
-type error, not just a style issue. GCC accepts it as an extension, and
-the result type is void, so there is no runtime effect today.
-
-The macro only exists when the p4d level is not folded, that is, when
-CONFIG_PGTABLE_LEVELS > 4; with a folded p4d, asm-generic/pgtable-nop4d.h
-defines pgd_clear() as a no-op.
-
-All callers use pgd_clear() as a statement (mm/memory.c and friends), so
-use the do { } while (0) form, matching the paravirt definition in
-asm/paravirt.h.
-
-Found by running sparse 0.6.5-rc1 over mm/. No functional change.
-
-Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Link: https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4f8c177caac8e` to the checked-out Linux 7.3.6 tree.** I
-reproduced a build failure on the actual `mm/pgtable-generic.o` target
-when sparse errors are fatal. The patch fixes that failure, applies
-cleanly, and produces a byte-identical GCC object.
-
-| Local test on Linux 7.3.6 | Before patch | After patch |
-|---|---|---|
-| GCC build of `mm/pgtable-generic.o` | Passed | Passed, identical
-object |
-| `make C=2 mm/pgtable-generic.o` | Printed the `void`/`int` error,
-exited 0 | Clean, exited 0 |
-| `make C=2 CF=-Wsparse-error mm/pgtable-generic.o` | Failed, `make`
-exited 2 | Passed, exited 0 |
+I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
+v7.3.6** tree. Its rendered Yealink manual shows `‘t’and ‘n’` where it
+should identify the tab (`\t`) and newline (`\n`) characters. I
+reproduced the error in an HTML build and verified that the patch
+corrects it. The distinction matters because the driver preserves an LCD
+position for tab or newline, while ordinary `t` and `n` take the
+character-update path. The patch applies cleanly and changes one
+documentation file. [Yealink manual](/home/sasha/linux-
+cve/Documentation/input/devices/yealink.rst:125) · [Driver
+implementation](/home/sasha/linux-cve/drivers/input/misc/yealink.c:129)
+· [Reviewer’s HTML finding](https://lore.kernel.org/all/06cc9fc4-28ba-
+4076-917e-5ac30336806a@infradead.org/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `x86/mm`, action **Fix**. The patch corrects
-  the operand types in the native `pgd_clear()` macro.
-- **1.2 Record:** `Signed-off-by: Jose A. Perez de Azpillaga
-  <azpijr@gmail.com>`, `Signed-off-by: Dave Hansen
-  <dave.hansen@linux.intel.com>`, and `Link:` to the [original submissio
-  n](https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com).
-  These are the complete trailers.
-- **1.3 Record:** The author reported sparse 0.6.5-rc1 diagnosing
-  `mm/pgtable-generic.c:30:9`. One arm of `?:` calls a function
-  returning `void`; the other is the integer `0`. The message identifies
-  the unfolded-P4D configuration and gives no affected release number or
-  runtime failure.
-- **1.4 Record:** This is an explicit type-correctness fix. The reported
-  symptom and the locally reproduced symptom match.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `Input`, document `yealink.rst`, verb `Fix`.
+The stated intent is to improve wording, quotation, and a typo. |
+| 1.2 Tags | `Signed-off-by` Manuel Ebner `<manuelebnerli@mailbox.org>`
+and Jonathan Corbet `<corbet@lwn.net>`. `Reviewed-by` and `Tested-by`
+Randy Dunlap `<rdunlap@infradead.org>`. `Message-ID`
+`<20260908115551.1345764-2-manuelebnerli@mailbox.org>`. These are all
+the trailers. |
+| 1.3 Body | The entire description is “Improve readability.” It
+provides no affected version, failure mechanism, or crash report. |
+| 1.4 Hidden fix | The quotation change fixes a reader-visible error.
+Ordinary reStructuredText consumes the backslashes. Inline literals
+preserve them. Both the reviewer and the local HTML build confirmed the
+difference. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one hunk, five lines added and one removed.
-  The only changed definition is `pgd_clear()` in [the x86 page-table
-  header](/home/sasha/linux-cve/arch/x86/include/asm/pgtable.h:69).
-- **2.2 Record:** Previously the conditional called `native_pgd_clear()`
-  when five-level paging was active and evaluated `0` otherwise. The
-  replacement uses `do { if (...) native_pgd_clear(pgdp); } while (0)`.
-  Both forms evaluate the pointer argument only on the active branch.
-- **2.3 Record:** This is a C conditional-expression type error. A
-  statement-form `if` expresses the operation without combining
-  incompatible operands.
-- **2.4 Record:** Regression risk is very low. The predicate and clear
-  operation are preserved, every relevant caller uses statement syntax,
-  and GCC generated identical objects for the tested caller.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/input/devices/yealink.rst`, **4
+insertions, 3 deletions**, two hunks. No functions changed. |
+| 2.2 Before and after | The `lineX` hunk changes “less” to “fewer,”
+names newline explicitly, and renders both character escapes literally.
+The troubleshooting hunk closes the bracket after the HID device name. |
+| 2.3 Mechanism | The first hunk corrects how the manual represents
+sysfs input. The second makes the example agree with the HID log format
+`[%s]`. [HID log statement](/home/sasha/linux-cve/drivers/hid/hid-
+core.c:2395) |
+| 2.4 Quality | Both versions built successfully in an isolated Sphinx
+HTML build. Inspection of the output confirmed the correction. The
+grammar edit is incidental, and the patch has no kernel runtime
+regression surface. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the current line to `ed7588d5dc6f5`,
-  which changed the spelling of `pgtable_l5_enabled()`. Following blame
-  through its parent found the actual introduction in `98219dda2ab56`,
-  *x86/mm: Fold p4d page table layer at runtime*. Its diff first adds `:
-  0`. Release ancestry places it after v4.16 and in v4.17-rc1. It is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. The
-  introducing commit was independently verified from the diff and
-  ancestry.
-- **3.3 Record:** The last 20 local header changes include THP, PTE-
-  accessor, and `ptdesc` work. The only difference between the candidate
-  parent’s header and the local header is in `pmd_modify()`, outside the
-  candidate hunk.
-- **3.4 Record:** The bounded x86 author-history search found this
-  candidate as Jose A. Perez de Azpillaga’s only matching change since
-  January 2025 through the upstream reference searched. Dave Hansen
-  committed it and is listed as an x86 and x86 MM maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:29613)
-- **3.5 Record:** The patch is standalone. Both the predicate and native
-  helper exist locally, and the change introduces no dependency.
+| Step | Record: |
+|---|---|
+| 3.1 Origins | `git blame` traced the LCD wording to `aca951a22a1d9`,
+first released in v2.6.14. The later ReST conversion, `1ad1473f65da8`,
+first appeared in v4.12. Blame attributed the current troubleshooting
+line to the 2017 documentation move, but its predecessor shows that
+`af64a5ebb8175` introduced the missing bracket, first released in
+v2.6.15. |
+| 3.2 `Fixes` target | No `Fixes` trailer. The origins above were
+verified from the historical files, diffs, and release-tag ancestry. |
+| 3.3 File history | Rename-following history shows the text-to-ReST
+conversion and subsequent documentation move. Local history at the
+current path contains only the move, `b08c118cde9df`. |
+| 3.4 Author | Upstream history shows other documentation corrections by
+Manuel Ebner, including `2bed2f6564752` in
+`Documentation/input/notifier.rst`. The local `MAINTAINERS` names Henk
+Vergonet for Yealink, Jonathan Corbet for documentation, and Randy
+Dunlap as a documentation reviewer. [Yealink entry](/home/sasha/linux-
+cve/MAINTAINERS:30087) · [Documentation entry](/home/sasha/linux-
+cve/MAINTAINERS:7793) |
+| 3.5 Prerequisites | The final patch needs no companion change. Its
+parent’s Yealink file and the local file are byte-identical, and the
+patch passes an application check. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
-  dig -a` printed a duplicate v1 result. Reading the thread and
-  searching the subject resolved that duplication to one `[PATCH]`
-  submission and one tip-bot application notice. I found no later
-  revision, objection, or reviewer nomination in that record. [Original
-  thread](https://lore.kernel.org/all/20260923212731.19599-1-
-  azpijr@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Dave Hansen,
-  Thomas Gleixner, Ingo Molnar, Borislav Petkov, `x86@kernel.org`,
-  Andrew Morton, and LKML. Hansen’s sign-off and committer identity are
-  verified. The thread contains no separate `Reviewed-by` or `Tested-by`
-  reply. [Application notice](https://lore.kernel.org/all/179027786597.2
-  819794.11702575723414712469.tip-bot2@tip-bot2/)
-- **4.3 Record:** The submission is the author’s first-hand sparse
-  report. Searching the diagnostic found the submission and bot notice.
-  The number of other affected users is unverified.
-- **4.4 Record:** The original was a single, unnumbered patch. The
-  author and subject searches found no companion patch needed for the
-  fix.
-- **4.5 Record:** Stable-list searches for the subject and diagnostic
-  found no matching discussion. The verdict rests on the local build
-  results.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched v4 by patch ID. Its `-a` output
+listed v4 alone, but the posting linked v1–v3 and all three threads were
+retrieved. Dunlap checked the HID bracket against source, questioned
+unrelated whitespace, then reported the missing backslashes in HTML and
+recommended inline literals. V4 incorporated that feedback. Corbet
+acknowledged applying it. The reviewed threads contained no outstanding
+objection or stable nomination. [V1 bracket review](https://lore.kernel.
+org/all/1969e90f-1286-4ad7-9bbc-8f3800a44353@infradead.org/) · [V3
+literal-markup review](https://lore.kernel.org/all/a488363b-d60e-4570-
+a4cd-e6df82252909@infradead.org/) · [V4 thread](https://lore.kernel.org/
+all/20260908115551.1345764-2-manuelebnerli@mailbox.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Ebner, Vergonet, Dmitry
+Torokhov, Corbet, Shuah Khan, Dunlap, and the `linux-input`, `linux-
+doc`, and `linux-kernel` lists. Dunlap supplied the review and testing
+trailers. |
+| 4.3 Bug report | Dunlap directly observed the rendering error during
+review. The number of affected readers and any incident involving a
+physical phone are unverified. [Rendering report](https://lore.kernel.or
+g/all/06cc9fc4-28ba-4076-917e-5ac30336806a@infradead.org/) |
+| 4.4 Series | V1 was patch 20/32. V4 was posted individually. Its two
+hunks apply independently of the original series. [V1 posting](https://l
+ore.kernel.org/all/20260904121026.759218-3-manuelebnerli@mailbox.org/) |
+| 4.5 Stable history | I found no stable-specific discussion in the
+retrieved results. The narrow archive queries returned HTTP 404. A
+broader stable-list Yealink search succeeded, and screening its 1,195
+returned messages found no matching discussion. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `pgd_clear()` is the only modified macro. No function
-  body changes.
-- **5.2 Record:** The x86 and generic MM sources contain statement uses
-  in `pgd_clear_bad()`, `free_p4d_range()`, `pgd_clear_tests()`,
-  `pgd_populate_tests()`, `destroy_args()`, `kasan_free_p4d()`,
-  `kasan_remove_zero_shadow()`, `clear_pgds()`, and `mop_up_one_pmd()`.
-  The last is used by preallocated-PMD cleanup, whose loop counts are
-  zero on the affected non-PAE configuration. [Reported
-  caller](/home/sasha/linux-cve/mm/pgtable-generic.c:30) · [Teardown
-  caller](/home/sasha/linux-cve/mm/memory.c:282)
-- **5.3 Record:** `native_pgd_clear()` returns `void` and calls
-  `native_set_pgd(pgd, native_make_pgd(0))`. The setter performs the
-  page-table write. [Native implementation](/home/sasha/linux-
-  cve/arch/x86/include/asm/pgtable_64.h:158)
-- **5.4 Record:** Ordinary process exit can reach the macro. On the last
-  `mm` reference, `mmput()` leads through `__mmput()`, `exit_mmap()`,
-  `free_pgtables()`, `free_pgd_range()`, and `free_p4d_range()`. The
-  verified failure occurs during source checking, before any process
-  executes that path. [Last-reference handling](/home/sasha/linux-
-  cve/kernel/fork.c:1212) · [Page-table teardown](/home/sasha/linux-
-  cve/mm/mmap.c:1327)
-- **5.5 Record:** The paravirtual `pgd_clear()` already uses a guarded
-  `do/while` statement. The compile-time folded implementation is an
-  empty `void` function. Nearby native `p4d_clear()`, `pud_clear()`, and
-  `pmd_clear()` definitions directly invoke their helpers. [Paravirtual
-  definition](/home/sasha/linux-cve/arch/x86/include/asm/paravirt.h:447)
-  · [Folded definition](/home/sasha/linux-cve/include/asm-
-  generic/pgtable-nop4d.h:24)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is added or modified. `store_line()` and
+`setChar()` establish what the documentation should say. |
+| 5.2 Callers | The `line1`, `line2`, and `line3` sysfs attributes use
+`store_line1()`, `store_line2()`, and `store_line3()`. Each wrapper
+calls `store_line()`. [Attribute definitions](/home/sasha/linux-
+cve/drivers/input/misc/yealink.c:728) |
+| 5.3 Callees | `store_line()` limits the loop to the smaller of the
+write count and line length, then calls `setChar()` for each supplied
+position. `setChar()` returns before updating the LCD map for `'\t'` and
+`'\n'`. This verifies both statements in the revised `lineX` paragraph.
+[Write loop](/home/sasha/linux-cve/drivers/input/misc/yealink.c:615) ·
+[Character handling](/home/sasha/linux-
+cve/drivers/input/misc/yealink.c:122) |
+| 5.4 Reachability | A userspace write to one of those attributes
+reaches the documented behavior. Reading the rendered manual is
+sufficient to encounter the defect. |
+| 5.5 Similar patterns | A search of nearby input documentation found
+the malformed quotation on this page. The driver’s own `store_line()`
+comment also identifies tab and newline as placeholders. [Driver
+comment](/home/sasha/linux-cve/drivers/input/misc/yealink.c:608) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138e`.
-  The offending expression is present at line 69. The tested x86-64
-  configuration has `CONFIG_PGTABLE_LEVELS=5` with `CONFIG_PARAVIRT_XXL`
-  disabled.
-- **6.2 Record:** `git apply --check` passed. The original patch also
-  applied to an isolated copy of the local header and passed the
-  targeted build without adjustment.
-- **6.3 Record:** The local header retains the original expression, the
-  path-limited history search found no equivalent fix, and the unpatched
-  target reproduced the diagnostic.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `HEAD` is `1a0388846138`, tagged `v7.3.6`, consistent
+with the Makefile. Both affected passages are present at lines 123–125
+and 208. [LCD instructions](/home/sasha/linux-
+cve/Documentation/input/devices/yealink.rst:123) · [Troubleshooting
+example](/home/sasha/linux-
+cve/Documentation/input/devices/yealink.rst:208) |
+| 6.2 Application | Local `HEAD` and the candidate parent both use blob
+`bb5a1aafeca2a` for the page. `git apply --check --verbose` succeeded.
+No backport adjustment is needed. |
+| 6.3 Equivalent fix | The local HTML build still exhibits the error.
+Path-limited history shows no intervening correction. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **CORE**, within x86 memory management. The macro
-  participates in address-space teardown. The diagnostic affects builds
-  selecting the native, unfolded definition.
-- **7.2 Record:** The latest 20 local `arch/x86/mm` commits show active
-  maintenance, including ASID allocation, page attributes, and page-
-  table freeing. Blame dates this particular expression to 2018.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** — the user manual for the Yealink
+USB-P1K input driver. Its Kconfig help directs users to this page for
+the keyboard and LCD features. [Kconfig](/home/sasha/linux-
+cve/drivers/input/misc/Kconfig:472) |
+| 7.2 Activity | The latest 20 local `Documentation/input` commits
+include interface and documentation work. The Yealink page itself has
+had no local commit at its current path since the documentation move. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is developers and build
-  systems checking the relevant x86 configuration with sparse.
-- **8.2 Record:** Checking a translation unit containing the expanded
-  macro triggers the diagnostic regardless of the build host’s runtime
-  paging mode. With `CF=-Wsparse-error`, that diagnostic stops the
-  tested Kbuild target. An unprivileged process can reach ordinary page-
-  table teardown, but the build diagnostic has no userspace runtime
-  trigger.
-- **8.3 Record:** **MEDIUM for strict sparse builds.** The target fails
-  deterministically. Default sparse checking reports the error and exits
-  successfully. No kernel crash, corruption, or security impact was
-  established.
-- **8.4 Record:** The benefit is narrow and demonstrated. The change
-  restores the strict checker build at very low regression risk. The
-  full 11,416-byte GCC object for `mm/pgtable-generic.c` matched before
-  and after.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers using the Yealink USB-P1K manual,
+particularly those writing to the LCD through sysfs. |
+| 8.2 Trigger | Rendering the local page reproduced the error
+deterministically. Any reader can encounter it without device access or
+privileges. |
+| 8.3 Severity | **LOW.** The manual misidentifies the characters that
+preserve an LCD position. The evidence establishes a documentation
+defect only. |
+| 8.4 Trade-off | The benefit is narrow and verified. Regression risk is
+very low because both hunks affect prose, the corrected description
+matches the implementation, and the page builds cleanly. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the reproduced strict-
-  build failure, clean application, independent before-and-after test,
-  statement-only callers, and identical generated object. The limiting
-  factor is that ordinary GCC compilation already succeeds. Broader
-  deployment impact is unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules explicitly include build errors. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+**9.1 Record:** The strongest evidence for backporting is the reproduced
+HTML error, confirmed independently in review and checked against the
+driver. Clean application and the absence of executable changes keep the
+cost low. The case against is limited severity and readership. How often
+readers acted on the erroneous text is unknown.
+
+**9.2 Record:** The six requested criteria give the following results.
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Before-and-after Kbuild and
-sparse tests |
-| Fixes a real bug affecting users | PASS | Reproduced error in a
-documented kernel checking workflow |
-| Important issue | PASS | Strict sparse checking stops the build target
-|
-| Small and contained | PASS | One macro, +5/−1 |
-| No new feature or API | PASS | Existing statement callers and clear
-semantics preserved |
-| Applies to the local tree | PASS | Dry-run, actual application, and
-targeted build succeeded |
+| Obviously correct and tested | PASS | Reviewer testing, independent
+before-and-after HTML builds, and agreement with driver source. |
+| Fixes a real user-facing bug | PASS | The published form loses both
+backslashes and displays the wrong character notation. |
+| Important crash, security, corruption, or comparable issue | FAIL |
+Severity is low and confined to documentation. |
+| Small and contained | PASS | One `.rst` file, +4/−3. |
+| No new feature or API | PASS | The edit describes existing behavior. |
+| Applies to the local tree | PASS | Exact preimage and successful `git
+apply --check`. |
 
-- **9.3 Record:** The **build-fix exception** applies. Kbuild documents
-  both `C=2` and `CF` for running and configuring sparse. [Kernel sparse
-  documentation](/home/sasha/linux-cve/Documentation/dev-
-  tools/sparse.rst:74)
-- **9.4 Record:** The demonstrated build benefit and low regression risk
-  justify backporting this commit to Linux 7.3.6.
+**9.3 Record:** The supplied **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit.
+Restoring the characters that identify sysfs input gives this change a
+demonstrable benefit beyond the grammar correction. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
+
+**9.4 Record:** The verified correction and clean application justify
+the backport to v7.3.6 under that exception.
 
 ### Verification
 
-| Phase | Verification performed and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Located the non-merge commit by path and subject. `git show`
-confirmed the message, authorship, diagnostic, and complete trailers. |
-| 2 | Inspected `git show --numstat --patch`, the macro guards, and the
-native helper. Confirmed one hunk and the same conditional clear
-operation. |
-| 3 | Used line-limited blame, parent diffs, path-limited history and
-author searches, release-boundary ancestry checks, and `MAINTAINERS`.
-Distinguished the introducing commit from the later spelling change. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct browser fetches failed, so
-I retrieved the lore thread mbox and archive search responses directly.
-The stable subject search returned “No results found.” |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
-inspection verified the callers, callees, folded alternatives, and last-
-reference teardown chain. |
-| 6 | Checked the exact Git tag, Makefile version, configuration, local
-source, candidate-parent diff, and clean application. The reviewed files
-matched `HEAD` after testing. |
-| 7 | Read the local x86 maintainer entries and the last 20 path-limited
-`arch/x86/mm` commits. |
-| 8 | Ran GCC, default sparse, and strict sparse directly and through
-the actual Kbuild target. Used Debian’s checksum-verified `0.6.5~rc1-2`
-sparse package. A separate minimal GCC/Clang test also diagnosed the
-mixed operands under `-Wpedantic -Werror`. |
-| 9 | Checked the results against the local stable rules. Testing
-covered the affected translation unit. A full kernel build, boot test,
-and distribution adoption of strict sparse checking were unverified. |
-
-The sandbox and the first scratch patch attempt encountered exhausted
-`/tmp` inodes. The comparison was rerun successfully using workspace
-temporary storage. All commands finished and the temporary build
-directories were removed.
+| 1 | The initial sandbox failed before execution because `/tmp` had
+exhausted its inodes. Read-only checks were rerun successfully. Checked
+project-memory guidance, identified the checkout, located the candidate
+by a path-limited subject search on `origin/master`, and read its full
+message and trailers. |
+| 2 | `git show --numstat`, the full diff, and `git show --check`
+confirmed one file, two hunks, +4/−3, and no whitespace warning.
+Docutils parsed both pages without diagnostics. Isolated Sphinx HTML
+builds with warnings treated as errors succeeded and displayed the
+before-and-after text reported above. |
+| 3 | Ran line-limited blame, path-limited file and author history,
+rename-following history, historical blob and diff inspection, and `git
+merge-base --is-ancestor` checks against release tags. These
+distinguished the original text, the added troubleshooting example, and
+the ReST conversion. Checked maintainer roles against local
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, raw HTTP
+returned 403, and `lei` could not create temporary files. An initial b4
+library call lacked configuration. After initialization, b4 retrieved
+the four revision threads. Archive title searches, a broader stable-list
+search, and screening of its results produced the findings above. |
+| 5 | Semcode was unavailable. Source searches and direct reads verified
+the sysfs registrations, all three write wrappers, the bounded loop, the
+early return for tab and newline, and the bracketed HID log format. |
+| 6 | Checked the exact HEAD tag and Makefile version, compared the
+local and parent blob IDs, inspected file history, and ran the patch
+application check. The documentation file’s working-copy status was
+clean. |
+| 7 | Read the Yealink Kconfig entry, Makefile entry, documentation
+index, maintainer entries, and the latest 20 commits under
+`Documentation/input`. |
+| 8 | Compared the actual rendered text with the driver’s handling of
+control characters. This verifies exposure and bounds severity. Reader
+counts and physical-device incidents remain unverified and carry no
+weight in the verdict. |
+| 9 | Compared the verified effect and patch scope with the checkout’s
+stable rules and the requested documentation exception. |
 
 **YES**
 
- arch/x86/include/asm/pgtable.h | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ Documentation/input/devices/yealink.rst | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index d551120a7c889..c79554dac5f75 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -66,7 +66,11 @@ extern pmdval_t early_pmd_flags;
+diff --git a/Documentation/input/devices/yealink.rst b/Documentation/input/devices/yealink.rst
+index bb5a1aafeca2a..53191a3c83caf 100644
+--- a/Documentation/input/devices/yealink.rst
++++ b/Documentation/input/devices/yealink.rst
+@@ -120,9 +120,10 @@ Reading /sys/../lineX will return the format string with its current value.
+ Writing to /sys/../lineX will set the corresponding LCD line.
  
- #ifndef __PAGETABLE_P4D_FOLDED
- #define set_pgd(pgdp, pgd)		native_set_pgd(pgdp, pgd)
--#define pgd_clear(pgd)			(pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0)
-+#define pgd_clear(pgdp)			\
-+do {					\
-+	if (pgtable_l5_enabled())	\
-+		native_pgd_clear(pgdp);	\
-+} while (0)
- #endif
+  - Excess characters are ignored.
+- - If less characters are written than allowed, the remaining digits are
++ - If fewer characters than allowed are written, the remaining digits are
+    unchanged.
+- - The tab '\t'and '\n' char does not overwrite the original content.
++ - The tab ``\t`` and newline ``\n`` characters do not overwrite the original
++   content.
+  - Writing a space to an icon will always hide its content.
  
- #ifndef set_p4d
+   Example::
+@@ -205,7 +206,7 @@ Troubleshooting
+ :Q: Module yealink compiled and installed without any problem but phone
+     is not initialized and does not react to any actions.
+ :A: If you see something like:
+-    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone
++    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone]
+     in dmesg, it means that the hid driver has grabbed the device first. Try to
+     load module yealink before any other usb hid driver. Please see the
+     instructions provided by your distribution on module configuration.
 -- 
 2.53.0
 
