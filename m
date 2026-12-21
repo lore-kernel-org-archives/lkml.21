@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850585;
-	b=BVsQnSsAzex1IJY+qH8LrLn+JKAJ/UVhXXdYwJlghDWmpJvOV59sHf0qZFuriPi+bJ9z
-	 lMqaK/P1WsEeGULLB0FRwhek1L8nDrB4e+4bx5EE72zZrpxh9mF2dxMwafXLH7Af5oG0n
-	 IFtZikAUvSYJAM5z6XpOjgFR2VrvUF5mBUMzc8x0RHLV8pI8A/HXI2QYPqNtRd9ttPnw9
-	 3/MmxuVgkJFMeLCmfJIIW1PaTfwUs7aZMGTkD4IwCXQlsc1gzE94Ssks380HR0LsdleVj
-	 yRJ4PwYPWb2rHthJ+Ds2OZACxSpKuLZM4nvKzKmqzWuMR6kD2/twjIBZj7MEK69RkLA==
+	t=1797850666;
+	b=ljCz4ePK/EFJRDNo5s1i4/KnHJgYj+BlGMR3uS+rwM69+AW9qq5rc07hLBjPa6PHTSGi
+	 PsZkCDfCpWQ2PZzwxpuQSF0syKaRKI6gmwDkb6OcH4AqowBOURQwc0Nm/U/NS1Kem5jQI
+	 0rFWl1szc+RGVMNg9ct7ITs1RdDumA7WHtG/SVrVLOuVs3wD3yLprqmWASE0mZjlt3YSO
+	 L6ACRiD+HUZygPMDGAJxiNC3KnTiGB6N/lqpXCVVXhS2mCn1HVfjTqoZsLnSJisRZsbkt
+	 +vqbW5ngSEqS96HB7OY35q2zWK1hzD6cMu3m1Cdgnf1U6NzCAWCL09Vc48+3XBrHGdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850585;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=S9Uf3yvfzfR4lRRANEhp9MXZA/DenhstPsC+Jqhy5M4=;
-	b=3Hm5GT07iz1b/s0s0PUsWATCJujdTrbk3+i9pPQwqNK0UfidY1Vy7mW98cUiAFfShMOz
-	 wQ92a1ZRwB2pS9DJyefVhtlPG/Cuo/QHjT0/TMJ7CLqt6zKHj4GAzj5ZNc78SkMsIlQHB
-	 XhhM8g8dvuV6qJpDGV5iFe+8rc+6AjEvKNTMh17JRff6wCQGqoi8INMYabHLlAv8AMdZA
-	 Dd4pQm6MXSVFVhEmu/EtV/jQ3t3q0gmL3Ut58ThvPPjRcpAez0OilSn4VwVjhFueJjwnG
-	 NDnTQxE7Ju2P+knzRd6k03I3VR2fNkIs7tOQPu/e1XomRRX6WLYCzJfXOLD+AHpZy2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850666;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WCKGJTTP6/1L6Ce4cvYH2lHdB/4B0DWRwpn7Eo6OS4U=;
+	b=TOwah8GQIJ31EzJQAnEtcwyUsgQZZ05956++UhUB7UQT6BlS8JEUz9s5FOqG0QixbAHP
+	 EQdDdZnx4WCjX3T5InKmb8DRljNk1pMFbhkQBc4wrb3ARCK36R21pMzJE9p564EuLOHlS
+	 JLMkBuyxhIb6PG3KnokofmbRyfBBGMneJAV+KnAbvh4qPMsMHE+twVUJUvIlprPXgeDon
+	 7SCBDfYYpT1mHSPd6z1cgHCKR02M1Zg/z7mSPx3zPEmqnhP8XQom50f/QPzeojuO9mwfQ
+	 oyxVsYoMRjQZ8BWpAB3hP7HV1gppFGIrx72xaWlo6V5kMBYmcRMKTb+/6d0kxOJjIbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlxu2Y+7;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQb1+JGj;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB55F606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:56:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB55F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315AC606A332;
+	Mon, 21 Dec 2026 10:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315AC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlxu2Y+7
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f47db694b9so18800725ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:56:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQb1+JGj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797850584; x=1798455384; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9Uf3yvfzfR4lRRANEhp9MXZA/DenhstPsC+Jqhy5M4=;
-        b=vlxu2Y+7tVx/wlwosOL365G+jEPpLnTW82JoqukINwBUUzNK3VHExdogCkC7diPDZ2
-         Lb7sMvcfIIz6Sq8yX4kdLrLAc1T6jHBCIHsSYp29XcXjBt5/ti4dIDSeO2D9XfOXc9aD
-         MCEBq9eCrI/Qt/dTHI9ytMQv4fWIW48rXY41obQ7jKxns0NvvnlBhXty0Si8/zCp3PLw
-         SlFiy0ObSty5qaE8zgM0TgnlQfNBjVRcnktLVWi5T4nRn6VxajS6tQxZElW6gaXMGN/m
-         eWKIdNv1M3KPxnBZtq0s4v2PATL4kIdkTjlYd2llk9maBPSr/1OrvN43BWEkNPH8eXK7
-         FE6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797850584; x=1798455384;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S9Uf3yvfzfR4lRRANEhp9MXZA/DenhstPsC+Jqhy5M4=;
-        b=0s/QUezGoX6dBDKKXN5U1BozVan5U6j5mod34zaMVl5u91hKNsRLIGTYWJ9Homd2z5
-         pS/+SN02yAALIa+vQ6yjVnHTiL99Tc5IajFe3posoPh/mdGn//Ae9H9t/KdJ/uLXEEN5
-         4DE73scbG52VL5zetbQj1+eHbjZ7LD/2nMiFdvxV9R+TSFgh3T4vhj68U6nFpDZMq/EO
-         7vX01CFnMKb4ShgAqEyJPcZgOKftWxcdbLXnCVmzhibth6IjCeRpbQNxIrUMRzMG0ucH
-         B84KBGwKCTZXVilZdFplCqoE+EyjvGKKe/iSKskBKiG1BBw6DrqpQkETl0OA5OPn1TXG
-         ZBZg==
-X-Forwarded-Encrypted: i=1; AL+hErEOuJQIxXNPI8KkKjrQUreJsnsXfEM0gKCG5IUdliBhHWEZqfm0ViQiYY3qUIcz8AN7fIMKUePiW7vm/yo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGOk9vDaDSZjo2hdAMmSRhUjtqG6EHK/46agj90THhUOwu9g7G
-	HjWWsRNRrI1pAAfTDwTOyNphCIC+KFOyZlkTbGUMwBWxBbmedWGOL6XS
-X-Gm-Gg: AZFdTZeucFIpfd3B0V38i2VhKLTTImaSg3x4jt6fUnpBAH+bukz8hYl9t13naT2No8o
-	tO/oqMZn5nQCx6OYC5HCReYnWyotmPpnqVOBzLfcxM3UKScARrktjkksR2KHn5pDkHj9QxO43Oy
-	8HMSuvPWxXQPqhLaW09nUrmo/RcoSxt7yqG9zXd1tM9ZRQRoY/X2m36SF6hNb+Dqnx9tURT7TIH
-	h8w1JGAsyRg5VsHwHO3mJlrBLtBnQJUtdzbV4nMXMMrk/L8P9n+mOrlQT+A67DwPsHy/BHbPyKN
-	pdWzwNzTXf7OT3WNpUStkb8UAKeGu9yhEKQaaga5KXLgGRfJlZwQEJklrLS3q5UcSF1u53wZXtc
-	2GsWsgBTRJKZ0CMCl0nIejeyaivPtIUJN6iP4nKyouKnnPAU5qgaasGzJHcE1n5q8RXT3cWEYYQ
-	EGoMNs/fWDakpU/7OEMpn32y3NiQ9OWG9kl0kCO0npzfcV2gbKwToOY6n0pn2tOjIq7nLCZM5Go
-	43JEy8krBYmhD50hYVLx6uCWc3uP7JqiFWj+TJYjGsYJz9F2YN6E8HuzW6zi29ifjw1MxlYo/yb
-	WS5y0ZBYKKNdZoHEWC+Ezj6L4uxr/ugo7Sos+znDJyB215g64zhHcGLdDi4ICg==
-X-Received: by 2002:a17:903:1b44:b0:2f0:313b:3f99 with SMTP id d9443c01a7336-2f58ccd6f18mr50388245ad.46.1797850584062;
-        Mon, 21 Dec 2026 02:56:24 -0800 (PST)
-Received: from [198.18.0.1] ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afd35cfsm5394135ad.51.2026.12.21.02.56.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 02:56:23 -0800 (PST)
-Message-ID: <eb0dd38d-b3b4-4131-bf40-7045c8b447c2@gmail.com>
-Date: Mon, 21 Dec 2026 18:56:12 +0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797850666; x=1829386666;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=WCKGJTTP6/1L6Ce4cvYH2lHdB/4B0DWRwpn7Eo6OS4U=;
+  b=XQb1+JGjve2ntffXkE+Mb9IWk5OT56DEFCR9DXG9ZEFEdEq19E0wB8ze
+   w+JNj+HEO56ZeVDiEUfKE7kpVtgD3CyeZkTTGM8zJg9BNZEJldXQmaAVa
+   FKHBZtcZCWL8Ym4a/SGDDwQwUURagR4/kZMI1suHBlLvTyHXwLJL3IGHk
+   oO2BjSgD7m1tvdZJsnJBd854YH6kEJKVvJZ/iQ72YhAyimRSlikr40UuC
+   GUULtGDGUh2CZNSIM7iqUzJ+gNw4whpmbDlPC+AKSYzg8RBM2eMtNb/Ta
+   M+iOYu2mqo6MUTgjk6Lj9bwEXQ1Wmf7X5Qn4wI2v9BUqkJaUJmAR8RQIG
+   w==;
+X-CSE-ConnectionGUID: Y6DImO7iRrWdEpDKUQJgBA==
+X-CSE-MsgGUID: +qYlsaXoRqSwSspMhekxvw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6815812"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6815812"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:57:44 -0800
+X-CSE-ConnectionGUID: MniqUVEnQ8eSUO42urwlIg==
+X-CSE-MsgGUID: PBU7AkMMTnCSXhhStujT6w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18931285"
+Received: from soc-5cg2134p5m.clients.intel.com (HELO [10.238.3.131]) ([10.238.3.131])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:57:40 -0800
+Message-ID: <ec5f9e09-47dd-48f1-9e89-f9953c723d4e@linux.intel.com>
+Date: Mon, 21 Dec 2026 18:57:38 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,63 +73,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] gpiolib / reset: resolve GPIO references via
- gpiolib
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Linus Walleij <linusw@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>, Doug Berger
- <opendmb@gmail.com>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Vladimir Zapolskiy <vz@mleia.com>, Yixun Lan <dlan@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>, linux-gpio@vger.kernel.org,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261220101410.70485-1-cyan2254650260@gmail.com>
- <92ad2e1432ed562377e51ea76abefda3@gmail.com>
+Subject: Re: [PATCH] KVM: x86: Don't accept ExtINT for protected APICs
+To: Ryan Afranji <afranji@google.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Isaku Yamahata <isaku.yamahata@intel.com>, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev
+References: <20261218235530.2249181-1-afranji@google.com>
 Content-Language: en-US
-From: Pufan Jin <cyan2254650260@gmail.com>
-In-Reply-To: <92ad2e1432ed562377e51ea76abefda3@gmail.com>
+From: Binbin Wu <binbin.wu@linux.intel.com>
+In-Reply-To: <20261218235530.2249181-1-afranji@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+On 12/19/2026 7:55 AM, Ryan Afranji wrote:
+> Never accept PIC interrupts, i.e. ExtINT, for a vCPU with a protected
+> APIC, regardless of how the guest has programmed LVT0.  KVM can't inject
+> an ExtINT into a TDX vCPU, currently the only user of protected APICs, as
+> KVM can't directly inject events into a TD, e.g. vt_inject_irq() is a nop
+> for TDX.
+> 
+> Because kvm_apic_accept_pic_intr() looks only at LVT0, KVM claims it can
+> deliver ExtINT to any TDX vCPU whose guest has configured LVT0 as unmasked
+> ExtINT, e.g. as is typical for the BSP.  For such a vCPU, KVM sets
+> ready_for_interrupt_injection, exits to userspace with
+> KVM_EXIT_IRQ_WINDOW_OPEN if userspace requested an IRQ window, and consumes
+> the vector provided via KVM_INTERRUPT.  kvm_check_and_inject_events() then
+> calls kvm_queue_interrupt(), which sets vcpu->arch.interrupt.injected, and
+> vt_inject_irq(), which silently does nothing.
+> 
+> Nothing in the TDX code ever clears interrupt.injected, e.g.
+> vt_cancel_injection() is a nop for TDX, and so
+> kvm_event_needs_reinjection() is true from then on.  As a result, every
+> subsequent NMI takes the -EBUSY path in kvm_check_and_inject_events(),
+> which requests an immediate exit and trips the WARN_ON_ONCE(run_flags) in
+> tdx_vcpu_run(), and the NMI is never injected into the guest.
+> 
+> Rejecting ExtINT in kvm_apic_accept_pic_intr() covers all of the above as
+> every ExtINT decision in KVM funnels through that helper:
+> kvm_cpu_has_extint() returns 0 for a PIC interrupt, so KVM never queues an
+> ExtINT, and kvm_cpu_accept_dm_intr() returns 0, so KVM never sets
+> ready_for_interrupt_injection and never exits with
+> KVM_EXIT_IRQ_WINDOW_OPEN.
+> 
+> Note, KVM_INTERRUPT still succeeds and stashes the vector in
+> pending_external_vector, 
 
-On 12/21/26 2:24 PM, Dmitry Torokhov wrote:
-> Hi Pufan,
->
-> On Sun, Dec 20, 2026 at 06:14:01PM +0800, Pufan Jin wrote:
->> This series moves fwnode GPIO reference parsing and translation for
->> reset-gpios into gpiolib and adds explicit bank ID support for
->> multi-bank controllers sharing a single firmware node:
-> ...
->> Changes since v3:
->> - Rebased onto gpio/for-next (7744d7b5ca3e).
->> - Replaced v3 Patch 2 with explicit bank ID support on gpio_chip and
->>    gpio_device plus 3-cell software-node references as suggested by
->>    Dmitry Torokhov (Patches 1 to 4).
-> Thanks for picking up the bank ID approach. I left some comments on the
-> individual patches.
->
-> FWIW, I also worked through the bank ID, software-node, and multi-bank
-> gpiolib-shared pieces locally while checking the corner cases. If you
-> and Bartosz would like to split that part out into a prep series so this
-> series can stay focused on gpio_device_find_by_reference() and
-> reset-gpio, or if you just want to see it for reference, I am happy to
-> post it.
->
-> Thanks.
+Nit:
+Should kvm_vcpu_ioctl_interrupt() return an error (e.g. -EINVAL or 
+-ENXIO) when guest_apic_protected is set, rather than succeeding once 
+and returning -EEXIST on subsequent calls?
+As a bug fix, this can be handled separately if needed.
 
-Hi Dmitry,
+> but the vector is only ever consumed via
+> kvm_cpu_get_extint(), which is guarded by kvm_cpu_has_extint(), i.e. the
+> vector is never queued for injection and so NMIs are injected normally.
+> 
+> There is no change in guest-visible behavior, as TDX guests have never
+> received ExtINT; vt_inject_irq() has always dropped them.
+> 
+> To reproduce the bug, have a TDX guest software-enable its local APIC and
+> program LVT0 as unmasked ExtINT, then have userspace issue KVM_INTERRUPT,
+> KVM_RUN, KVM_NMI, and KVM_RUN on that vCPU.  The second KVM_RUN hits the
+> WARN in tdx_vcpu_run(), and the NMI is never delivered to the guest.
+> 
+> Fixes: 24c12911160e ("KVM: TDX: Implement non-NMI interrupt injection")
+> Signed-off-by: Ryan Afranji <afranji@google.com>
 
-Yes, please go ahead and post the prep series.
-
-I'll rebase on top of it for v5 and drop the bank ID and multi-bank
-changes from this series.
-
-Thanks,
-Pufan
+Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
 
