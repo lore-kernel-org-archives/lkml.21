@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874160;
-	b=1H2Ps3qxb9o54tseEdZwDBHFM1InNYNIgrquzxz61L4Q3F7wThlWEoVisvVO3YBtVpms
-	 HfjNTULOknuB+E6WWSYeabdjX0VkE08z8aO1+OZSerbU13wH0ZRfJaa0caimDugKQhB6O
-	 cTuz6g1TIGjQcE8A1WhGlzDc6eOMyQ8dfl1uruLIZgZBdF2rkvM5TN1tpYqguGk6If2Mj
-	 vH6TscAhzExaN92235O0YU0ZpZSNwjLhJTezywx0/L3QnqUtzGeSSvRC2sZhsRxUX+6EJ
-	 4hiChzEPTu4+gOrkXpl1lQ8EQsYRLPjjKf27329wiU8F7Pg2Q8kOTKfoht/xd0IhPag==
+	t=1797874170;
+	b=I8bODj9J1BCk7AbK4c7Rutpo5r+5bRj7HiRAN034QnPKJGUfEWQmGVp4PdHlV+aEtlhr
+	 8FEPUHJY5Fsg9ra2G6ZrkNild0hddsn9HOvQjkoo/TpmZl1zR7UdW0L67hJsM0NSnLZrc
+	 v1FT3vEd10uCFz71tEB57BlYS33j9jgyiju03uTcuXZBPZ7TNqXfYBE82CRq/OmnihYfa
+	 ifA6a6f1k6cHuxHMzBrDuJb7a7r2mzU1MoqEvZyRGj3S+6Eemf9NDJzkcbdk4uQDKVdlG
+	 rCw64xs3qJHpwQyA6g1TqkIWvRaztgY/EyGqof8lGl1un4sMsGIbVtSj2iuWShjR1RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874170;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
-	b=lbN4POZ6MEtKD/DpQGCCvdci42PC9wsd04oGzq8YEiZXnTjvCRU2p7kd1urwlpDrkWxt
-	 lb/+5mMUEL691uvLgst93RuiP68v7u3Y2Sj1sFtg/gmjjYxhfLLuuA6EHTPTGglWObLVM
-	 ldqmbvYBfFXc8Zeu5Lylh0oTi8N4tGaFIssPBkm+FgAzFGwrpbxPsULdRFNvc34iDP+lA
-	 Ha1x4XxdfBaH0nz0RqnYitxDBydyBC42zpUFJkQqP/OXn0ENRDzUYEloRJr0qU2JS21PL
-	 eIxanLVFWp3hKKjCvtKkYXfbbJsAfuNI62zZgZP8AP3lUacMCcrIHuiI/PNpaUTS/3g==
+	bh=CvOnpk+Fr91PfSItug33w5KRb0ACboevUsEkU6cSGgo=;
+	b=cHppva441LWjgVbQ03ih0SFCCTDfoLVGk1gFDerAGL+GmBIdpA4edsPVyVW4rJBtdTbw
+	 w/cjxqSkRVPHLlT/cY8yTLsTX9Wh2remO1JimM//AnYBsoUBLCvNGHAU3677gezH3iDxc
+	 E4T7Y9m0U/j3mCcAC7LdLylDPOn+g+eDIK63iRmJyWpcO1AbxCBfqvvIVWDv68NEOz/cA
+	 Ny9BGlhdgtexk+qsPG3MMg7CMNqp9SEB3nz2r+yTnvtQbNzREW6Yzsw9gGr2D9LqaNAzs
+	 zPvQMQVikijOO1IsmGF7ousaIKHp2t7r4byI+L22M1krtEv7eWNXEDjuUdT7b5DNpFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsuUsOes;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CF160EE545;
-	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE2F6094B90;
+	Mon, 21 Dec 2026 17:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077581F000E4;
-	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsuUsOes
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6F121F000E7;
+	Mon, 21 Dec 2026 17:29:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874160;
-	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
+	s=k20260515; t=1797874170;
+	bh=CvOnpk+Fr91PfSItug33w5KRb0ACboevUsEkU6cSGgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oximvS2x3j/1DtQe7T0iGCuzQwph1BrxMq4N0Hya8rqsZ8+Qc1H2Ud0S29Poif/7v
-	 WHS2haH0JSKFeFpQ0h/RwURWtBD7+dsuN9rhcLJCYVoXXOQmp2RXzjSnSUsSijqvZp
-	 wkc9/a4yhYKV4gkv1xTz2jWFpFvUbvQ7KPNCxrz1Vc26JshWQsAY5J37VO8yjdAZBN
-	 KEU1BCfi8rL1SUqxzmt0bzTyP6kWb8krWlF1ICQ8jtOy8eOR3n8U5ZToCdtjpLtjdl
-	 CEIuRk+3lpRqJnjeZ/aZfgRFSXiRqfEtrXKGhMwyM/LmG+2FUmQsfdZYTKVfZavyJ3
-	 4VV0f45ZyvU/Q==
+	b=dsuUsOes6rzMlP4Y9ELua2akSiklADugYt4xTQrh1RjisGUt2ZQ5OJYUQy15uA2p8
+	 EAeoZaBlAm5aBi6V05WmNbypcuNfHm+QWCbDgCtBFo7lG9VVO+HXPXbmZc3c0/LsO3
+	 KL1XuVVs8rEEX48LKrOW9n/Tt5Jx2DcjJTwt2n8fY/LxEW384b2fdHFIeChYxqD/YY
+	 jrYcIdFWcRelgHi/a1oMWn1MODNVSMkmJa/Zo3I2AhJzVTRWXYbzNaHGEQelLA+gJ3
+	 NRVSg9PnISdPnsbN42CplE13lO1JU5YPf4+PT+YLxeJAVi1B+FLjn7NiSH6eQL9pXp
+	 gqJJsY78eKuIw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ZhaoJinming <zhaojinming@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Willian Oliveira <williandossantosdeoliveira287@gmail.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: virtio_bt: Fix use-after-free and memory leak in probe error paths
-Date: Mon, 21 Dec 2026 11:57:06 -0500
-Message-ID: <20261221171316.1184659-511-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu/gfx8: fix register_list_format leak in gfx_v8_0_init_microcode
+Date: Mon, 21 Dec 2026 11:57:12 -0500
+Message-ID: <20261221171316.1184659-517-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,266 +74,302 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: Willian Oliveira <williandossantosdeoliveira287@gmail.com>
 
-[ Upstream commit 9fb154391dcf2ddc869273091cd13a52104a7855 ]
+[ Upstream commit 0a64c644a3e499438502731ca20a1e63e675dd95 ]
 
-When virtbt_open_vdev() fails in virtbt_probe(), hci_free_dev(hdev) is
-called without first calling hci_unregister_dev(hdev). Since
-hci_register_dev() already succeeded, the HCI device remains registered
-while its memory is freed, leading to a use-after-free when accessed
-via sysfs or HCI sockets.
+gfx_v8_0_init_microcode() allocates rlc.register_list_format before
+loading the MEC firmware.
 
-Additionally, the probe function leaks the virtio_bluetooth structure
-(vbt) in several error paths:
-  - When virtio_find_vqs() fails, vbt is not freed.
-  - When hci_alloc_dev() or hci_register_dev() fails, vbt is not freed.
-  - When virtbt_open_vdev() fails, vbt is not freed.
+If loading one of the subsequent firmware files fails, the function
+returns through the error path without freeing register_list_format.
 
-Furthermore, when virtbt_open_vdev() fails after virtio_device_ready()
-has been called, the device is left live (DRIVER_OK set) while its
-virtqueues are torn down, and any scheduled work is not flushed,
-potentially allowing a use-after-free from device-initiated callbacks.
+Use gfx_v8_0_free_microcode() in the error path so all previously
+allocated firmware resources, including register_list_format, are
+released.
 
-Fix all of these by restructuring the error labels to properly unwind
-in reverse order of the allocation/registration sequence. The new
-labels err_del_vqs and err_free_vbt ensure that del_vqs and kfree(vbt)
-are called as appropriate for each failure point. For the
-virtbt_open_vdev() failure path, call virtio_reset_device() and
-virtbt_close_vdev() before unregistering the HCI device, matching the
-cleanup pattern in virtbt_remove().
-
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Willian Oliveira <williandossantosdeoliveira287@gmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It fixes a use-after-free
-and several leaks in `virtbt_probe()` error paths. The fix is small,
-applies cleanly here, and only changes code that runs when probe fails.
+I recommend backporting `0a64c644a3e4` to the checked-out **v7.3.6**
+tree. A primary MEC firmware failure leaves one kernel allocation behind
+on each affected GFX8 probe. The normal teardown skips the GFX block
+because its software initialization failed. The patch closes that gap
+with the existing cleanup helper, applies cleanly, and passed 24 mocked
+test cases using the patched functions from this checkout.
 
-## Phase 1: Commit message forensics
-- **1.1** Record: [Bluetooth: virtio_bt] [Fix] [use-after-free and
-  memory leak in the probe error paths]
-- **1.2** Record: tags are the author's SoB (ZhaoJinming, uniontech) and
-  the maintainer's SoB (Luiz Augusto von Dentz). There is no Fixes:,
-  Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc: stable.
-- **1.3** Record: the message describes three bugs:
-  1. When `virtbt_open_vdev()` fails, `hci_free_dev()` runs on an hdev
-     that is still registered, so later sysfs or HCI socket access hits
-     freed memory.
-  2. `vbt` leaks on every probe failure after its allocation.
-  3. When `virtbt_open_vdev()` fails, the device is left in DRIVER_OK
-     with its vqs deleted, and the rx work is never flushed.
-- **1.4** Record: this is an explicit fix, not a hidden one.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `drivers/bluetooth/virtio_bt.c`, +13/−8.
-  Only `virtbt_probe()` changes. Surgical, single function.
-- **2.2** Record, per hunk:
-  - `virtio_find_vqs` failure: was `return err` (leaks vbt), now `goto
-    err_free_vbt`.
-  - `hci_alloc_dev` failure: was `goto failed` (del_vqs only), now `goto
-    err_del_vqs`, which also frees vbt.
-  - `hci_register_dev` failure: was `hci_free_dev` + `goto failed`, now
-    `hci_free_dev` + `goto err_del_vqs`.
-  - `virtbt_open_vdev` failure: was `hci_free_dev` with no unregister.
-    Now it runs `hci_unregister_dev`, `virtio_reset_device`,
-    `virtbt_close_vdev`, `hci_free_dev`, then `goto err_del_vqs`.
-- **2.3** Record: two bug classes. The open-failure path is a missing-
-  unregister UAF. The rest are leaks on error paths.
-  `hci_register_dev()` adds hdev to `hci_dev_list` and sysfs and queues
-  `hdev->power_on` (`net/bluetooth/hci_core.c:2650`). Freeing it without
-  `hci_unregister_dev()` leaves a dangling list entry and a pending work
-  item.
-- **2.4** Record: the fix is obviously correct. The new open-failure
-  sequence matches `virtbt_remove()` line for line. The success path is
-  unchanged, so regression risk is very low. One nit: the message says
-  reset/close happen "before unregistering", but the code (correctly)
-  unregisters first, same as `virtbt_remove()`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `drm/amdgpu/gfx8`, action `fix`. The stated intent is to
+free the RLC register-list allocation when microcode initialization
+fails. |
+| 1.2 Tags | `Signed-off-by: Willian Oliveira
+<williandossantosdeoliveira287@gmail.com>` and `Signed-off-by: Alex
+Deucher <alexander.deucher@amd.com>`. These are the complete trailers. |
+| 1.3 Body | The author identifies the allocation, the subsequent
+firmware request, and the incomplete cleanup. The symptom is unreclaimed
+kernel memory after failed initialization. The message gives no affected
+version, crash trace, reproducer, or field report. |
+| 1.4 Hidden fix | The leak is explicit. Replacing duplicated cleanup
+matters because the existing helper also frees the register list. |
 
-## Phase 3: Git history
-- **3.1** Record: blame shows the vbt leaks and the `hci_register_dev`
-  path come from afd2daa26c7a (driver added, v5.13). The `open_failed`
-  path, which skips unregister, comes from dc65b4b0f90a ("Bluetooth:
-  virtio_bt: fix device removal", merged for v6.2). Both are in this
-  tree.
-- **3.2** Record: no Fixes: tag. The effective origins are afd2daa26c7a
-  and dc65b4b0f90a, both present here.
-- **3.3** Record: recent file history in this tree has rx hardening
-  fixes (21bd244b6de5, daf23014e5d9, 502adc06ba76), already in 7.3.6.
-  Unrelated to probe. The fix is standalone (b4 shows v1, single patch).
-- **3.4** Record: the author is not the subsystem maintainer. The BT
-  maintainer applied it.
-- **3.5** Record: no dependencies. It uses only `virtio_reset_device()`
-  and `virtbt_close_vdev()`, which `virtbt_remove()` already uses in
-  this file.
+### Phase 2 — Diff and ownership
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found one revision, v1 (20260811-virtio-bt-
-  fix-probe-errors-v1-1-2f1acfde8336@uniontech.com). The applied version
-  is the only one. The thread has 3 messages: the patch, the bluez CI
-  bot (all checks PASS: checkpatch, builds, sparse, TestRunnerSetup),
-  and the patchwork "applied to bluetooth-next" notice (444612a87229).
-- **4.2** Record: sent to Marcel Holtmann and Luiz von Dentz, Cc linux-
-  bluetooth and LKML. No human review replies, no NAKs.
-- **4.3** Record: no bug report. Found by code inspection.
-- **4.4** Record: standalone single patch.
-- **4.5** Record: a `lei` search returned nothing usable, and my local
-  review notes have no record of this commit.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c`, one
+hunk, **+1/−6**. Only `gfx_v8_0_init_microcode()` changes. |
+| 2.2 Before and after | At `out:`, the `if (err)` branch previously
+released six firmware pointers individually. It now calls
+`gfx_v8_0_free_microcode()`. The error log and return value are the
+same. |
+| 2.3 Mechanism | One `kmalloc()` holds both the register format and
+restore data. `register_restore` points inside `register_list_format`,
+so freeing the base pointer releases both. A failed primary MEC request
+or validation reaches `out:` after this allocation. A MEC2 failure alone
+does **not** take that exit because the initializer clears `err`. |
+| 2.4 Quality and risk | The helper releases the firmware references and
+frees the base pointer. It skips MEC2 on Stoney and Topaz, exactly where
+the initializer skips requesting MEC2. Earlier failures are safe because
+the device starts zeroed and `kfree(NULL)` is valid. |
 
-## Phase 5: Semantic analysis
-- **5.1** Record: only `virtbt_probe()` is modified.
-- **5.2** Record: `virtbt_probe()` is the `.probe` of `virtbt_driver`
-  (`module_virtio_driver`). It runs when a virtio-bt device binds in a
-  guest.
-- **5.3** Record: `virtbt_open_vdev()` fails only if
-  `alloc_skb(GFP_KERNEL)` or `virtqueue_add_inbuf()` fails.
-  `virtbt_close_vdev()` does `cancel_work_sync(&vbt->rx)` and drains
-  unused buffers. `hci_unregister_dev()` runs
-  `disable_work_sync(&hdev->power_on)`, plus the rx/cmd/tx work, and
-  removes hdev from `hci_dev_list`.
-- **5.4** Record: reached at device probe, which only fails under memory
-  pressure or with a broken or misbehaving virtio device. Once the open
-  path fails, the freed-but-registered hdev is reachable by userspace
-  through HCI sockets and sysfs, and by the queued `power_on` work.
-- **5.5** Record: no other instance; this is the only probe in this
-  driver.
+The ownership and error branches can be read together in the local
+source. [Cleanup helper](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:925) · [Allocation and
+interior pointer](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1084) · [Primary MEC error
+handling](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1119) · [MEC2 error
+handling](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1148)
 
-## Phase 6: Local tree
-- **6.1** Record: the tree is v7.3.6. The buggy code is present exactly
-  as in the pre-fix upstream. The upstream commit (9fb154391dcf) is not
-  an ancestor of HEAD.
-- **6.2** Record: `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3** Record: no other fix for these paths is in this tree. Mainline
-  and linux-next have no follow-up that references 9fb154391dcf.
+### Phase 3 — Git history
 
-## Phase 7: Subsystem
-- **7.1** Record: Bluetooth transport driver for virtio guests,
-  PERIPHERAL (VMs exposing virtio-bt).
-- **7.2** Record: the file gets occasional fixes, recently a hardening
-  series.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `2b6cd9779707` introduced the allocation before the MEC
+request in 2016. Its error exit already omitted the free. Ancestry
+checks place the introduction in the v4.7 development cycle and confirm
+it is in local `HEAD`. |
+| 3.2 Fixes trailer | There is no `Fixes:` trailer to follow. Inspection
+of the blame-identified introducing commit independently confirmed the
+original defect. |
+| 3.3 File history | `13331ac384e8` supplied the helper’s register-list
+free. `0aaafb7359d2` later changed the firmware-release calls. Neither
+repaired this error exit. Recent GFX8 reset and compute-queue changes do
+not overlap the affected functions. |
+| 3.4 Author | Willian Oliveira also contributed the GFX6 firmware
+teardown fix `cc172e177795`. `MAINTAINERS` lists Alex Deucher, the
+second signatory, and Christian König as the Radeon/AMDGPU maintainers.
+|
+| 3.5 Prerequisites | All required code is present. The local helper and
+initializer are byte-identical to the candidate’s upstream parent.
+Applying the patch to a copy also produced byte-identical functions to
+the upstream result. |
 
-## Phase 8: Impact and risk
-- **8.1** Record: affects guests with `CONFIG_BT_VIRTIO` and a virtio-bt
-  device.
-- **8.2** Record: triggered by probe failures: allocation failure,
-  `find_vqs` failure, `hci_register_dev` failure, or `add_inbuf` failure
-  (a hostile or broken device in untrusted-host setups). Rare. Users
-  can't trigger the failure themselves, but once it happens they can
-  reach the freed hdev.
-- **8.3** Record: UAF of a registered hci_dev, which means a crash or
-  memory corruption: HIGH. The vbt leaks are LOW.
-- **8.4** Record: benefit is moderate (a real UAF on a rare path). Risk
-  is very low (13/8 lines, error paths only, copies the existing remove
-  sequence). The ratio favours backporting.
+### Phase 4 — Mailing-list evidence
 
-## Phase 9: Synthesis
-- **9.1** For: a real UAF (registered hdev freed, `power_on` work still
-  queued) and real leaks; tiny; clean apply; same teardown as
-  `virtbt_remove()`; maintainer applied it; CI passed. Against: rare
-  trigger; no Tested-by or human review. Unresolved: the patched file
-  was not compiled locally.
-- **9.2**
-  1. Obviously correct and tested: PASS (matches the remove path;
-     upstream CI build passed).
-  2. Fixes a real bug: PASS (code-verified missing `hci_unregister_dev`
-     and missing `kfree(vbt)`).
-  3. Important issue: PASS (UAF), though only on rare paths.
-  4. Small and contained: PASS (+13/−8, one function).
-  5. No new features or APIs: PASS.
-  6. Applies to the local tree: PASS (clean).
-- **9.3** Record: no exception category; this is a normal bug fix.
-- **9.4** Decision: YES.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID. `-a`
+found one revision, v1, posted September 5, 2026. Deucher confirmed
+upstream application on September 8. An automated review raised a
+separate concern about pre-existing firmware-header validation. The
+thread contained no objection to this cleanup and no stable nomination.
+[Original discussion](https://lore.kernel.org/amd-
+gfx/20260905133405.3733-1-williandossantosdeoliveira287@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Deucher, König, `amd-gfx`, and
+`dri-devel`. Deucher replied. The retrieved discussion contains no
+independent test report or formal `Reviewed-by:`. |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+retrieved messages describe the leak but give no affected-user count or
+observed failure rate. |
+| 4.4 Series | The submission is a standalone `[PATCH]`. Revision and
+author searches found no companion patch needed for the fix. |
+| 4.5 Stable discussion | The stable-list lookup found no matching
+discussion. A control query returned messages from that list, and the
+cross-list exact-subject search returned only the original patch and its
+two replies. |
 
-## Verification
-- [Phase 1] Read the upstream commit
-  9fb154391dcf2ddc869273091cd13a52104a7855 message: only SoBs, no other
-  tags.
-- [Phase 2] Read the local `virtbt_probe()`: confirmed `open_failed`
-  calls `hci_free_dev` without `hci_unregister_dev`, and `vbt` is never
-  freed on any error path.
-- [Phase 3] `git blame`: error paths come from afd2daa26c7a (v5.13) and
-  dc65b4b0f90a (merged for v6.2). Both are in v7.3.6.
-- [Phase 3] `git describe --contains 9fb154391dcf` gives next-20261015,
-  and `merge-base --is-ancestor` confirms it is NOT in HEAD.
-- [Phase 3] Mainline and linux-next show no commits referencing
-  9fb154391dcf (no follow-up fixes).
-- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: 3-message
-  thread (patch, CI all PASS, applied notice). No reviewer comments.
-- [Phase 5] `hci_unregister_dev` (hci_core.c:2666) disables `power_on`
-  and the other work items. `hci_register_dev` queues `power_on`
-  (hci_core.c:2650).
-- [Phase 5] `virtbt_open_vdev` fails only on `alloc_skb` or
-  `virtqueue_add_inbuf` failure (virtio_bt.c:30-64).
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream patch: clean.
-- [Phase 4] `lei` lore search returned nothing usable; local review
-  notes have no record of this commit.
-- UNVERIFIED: no local compile of the patched file. It applies cleanly
-  and only uses identifiers already used in this file.
-- UNVERIFIED: no runtime reproduction of the UAF; the analysis rests on
-  reading the code.
+### Phase 5 — Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch modifies `gfx_v8_0_init_microcode()` and
+calls the existing `gfx_v8_0_free_microcode()`. |
+| 5.2 Callers | The initializer’s sole direct caller is
+`gfx_v8_0_sw_init()`, which returns the firmware error immediately. The
+existing cleanup caller is `gfx_v8_0_sw_fini()`. |
+| 5.3 Callees | `amdgpu_ucode_request()` loads and validates firmware.
+`amdgpu_ucode_release()` releases a firmware reference and clears its
+pointer. The GFX8 helper also calls `kfree()` on the separate register-
+list allocation. |
+| 5.4 Reachability and unwind | PCI probe → `amdgpu_driver_load_kms()` →
+`amdgpu_device_init()` → `amdgpu_device_ip_init()` → GFX8 `sw_init` →
+microcode initialization. The dispatcher sets `status.sw` only after
+`sw_init` succeeds. Teardown skips blocks with that flag clear. This
+explains both the old leak and why the new free runs only once on this
+failure path. |
+| 5.5 Similar pattern | The neighboring GFX7 initializer already calls
+its own microcode cleanup helper from its firmware-error exit. |
+
+[GFX8 caller](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1956) · [Initialization
+flag](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2377) · [Teardown
+guard](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2960) · [GFX7
+precedent](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c:975)
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile independently reports 7.3.6. The checkout
+contains both the allocation and the firmware-only error exit. |
+| 6.2 Application | `git apply --check --index --verbose` passed. The
+hunk landed four lines earlier with no edit required. |
+| 6.3 Equivalent fix | The local error branch still omits the free, and
+the teardown guard prevents a later free. A path-limited history search
+found no equivalent repair. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, hardware-specific. This is AMDGPU
+graphics initialization for devices using the GFX8 callbacks. |
+| 7.2 Activity | The last 20 local AMDGPU commits include active fixes
+to resource handling, VM handling, and power management. The age of this
+particular bug is established separately by blame and ancestry. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_DRM_AMDGPU` and a GFX8 device,
+including Tonga, Fiji, Carrizo, Stoney, Topaz, Polaris, and Vega M. |
+| 8.2 Trigger | Earlier firmware loads and the RLC allocation must
+succeed, then primary MEC loading or validation must fail. This occurs
+during device initialization. The inspected manual bind interface is
+owner-write-only. No direct unprivileged trigger or field frequency was
+established. |
+| 8.3 Severity | **LOW per failed probe.** One allocation, sized by the
+two RLC list lengths, is lost on each affected attempt. Repeated failed
+probes can accumulate the loss. The firmware error already accounts for
+the failed probe. No crash, corruption, or OOM was demonstrated. |
+| 8.4 Trade-off | **Modest benefit, very low regression risk.** The
+patch reclaims memory on a verified error path. It reuses the same
+owner-specific helper as normal teardown, changes no interface, and
+preserves successful initialization in the test cases. |
+
+### Phase 9 — Stable criteria and synthesis
+
+**9.1 Record:** The case for backporting is the verified ownership
+error, the absence of a later cleanup, the exact local code match, and
+passing focused tests. The limiting factor is impact: the leak requires
+a failed probe. Hardware testing, field frequency, and affected-user
+count remain unverified.
+
+**9.2 Record:** I applied the requested criteria against the checkout’s
+[stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership and teardown agree.
+All 24 mocked cases passed on the patched local functions. |
+| Fixes a real bug | PASS | The existing error path loses a successful
+`kmalloc()` allocation. |
+| Important enough for stable | PASS | Each affected probe permanently
+loses kernel memory. The concrete resource loss justifies this contained
+repair despite its low per-event severity. |
+| Small and contained | PASS | One error branch in one function, +1/−6.
+|
+| No new feature or API | PASS | One call to an existing private helper.
+|
+| Applies to the local tree | PASS | Index check and application to a
+temporary copy both succeeded. |
+
+**9.3 Record:** No exception category is needed. This is an ordinary
+resource-leak fix.
+
+**9.4 Record:** The verified leak and low-risk repair justify
+backporting to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the commit object and compared its subject, body, trailers,
+and before/after blob IDs with the supplied candidate. Both blobs
+matched. The initially searched local `master` did not yield the commit.
+A path-limited search on `linux-next/master` located it, and an ancestry
+check confirmed it reached mainline. |
+| 2 | Compared the blobs and `--numstat`. Read the allocation, pointer
+assignment, firmware requests, both MEC error branches, cleanup helper,
+zeroed device allocation, and NULL-safe release implementations. |
+| 3 | Ran line-limited blame, inspected the introducing commit, checked
+ancestry against `v4.6`, `v4.7-rc1`, and `HEAD`, searched path-limited
+file and author history, and checked `MAINTAINERS`. Compared the
+complete affected function bodies before and after application. |
+| 4 | Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`, then read all
+three archived messages. Direct web access failed and the direct stable
+feed returned HTTP 403. The `b4`/public-inbox queries recovered the
+thread and cross-list results. The stable subject query returned no
+match, and its control query succeeded. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to trace PCI probe, software initialization, status
+assignment, teardown, firmware release, and the GFX7 sibling. |
+| 6 | Checked the Git tag, commit ID, Makefile version, scoped history,
+and local error exit. Ran the index application check and applied the
+candidate to a temporary copy. The reviewed source file in the checkout
+remained clean. |
+| 7 | Read the DRM and AMDGPU build files, GFX8 IP registration and
+callbacks, maintainer entry, and the latest 20 path-limited AMDGPU
+commits. |
+| 8 | Checked the bind permission and firmware error handling. Compiled
+the exact patched initializer and cleanup helper in a userspace harness
+with mocked firmware and allocation calls. Six scenarios across Tonga,
+Polaris 10, Stoney, and Topaz covered success, early firmware failure,
+allocation failure, missing primary MEC, primary MEC validation failure,
+and missing MEC2. All 24 cases returned the expected status and balanced
+the tracked resources after cleanup. |
+| 9 | Read the local stable rules and checked each criterion against the
+preceding evidence. The tests exercised the extracted functions. A full
+driver build, physical-GPU run, and field incidence remain unverified. |
 
 **YES**
 
- drivers/bluetooth/virtio_bt.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/drivers/bluetooth/virtio_bt.c b/drivers/bluetooth/virtio_bt.c
-index c67f329b67529..638140406b06e 100644
---- a/drivers/bluetooth/virtio_bt.c
-+++ b/drivers/bluetooth/virtio_bt.c
-@@ -315,12 +315,12 @@ static int virtbt_probe(struct virtio_device *vdev)
- 
- 	err = virtio_find_vqs(vdev, VIRTBT_NUM_VQS, vbt->vqs, vqs_info, NULL);
- 	if (err)
--		return err;
-+		goto err_free_vbt;
- 
- 	hdev = hci_alloc_dev();
- 	if (!hdev) {
- 		err = -ENOMEM;
--		goto failed;
-+		goto err_del_vqs;
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c
+index 7f91186ef1d1e..b213870ecb96c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c
+@@ -1211,12 +1211,7 @@ static int gfx_v8_0_init_microcode(struct amdgpu_device *adev)
+ out:
+ 	if (err) {
+ 		dev_err(adev->dev, "gfx8: Failed to load firmware %s gfx firmware\n", chip_name);
+-		amdgpu_ucode_release(&adev->gfx.pfp_fw);
+-		amdgpu_ucode_release(&adev->gfx.me_fw);
+-		amdgpu_ucode_release(&adev->gfx.ce_fw);
+-		amdgpu_ucode_release(&adev->gfx.rlc_fw);
+-		amdgpu_ucode_release(&adev->gfx.mec_fw);
+-		amdgpu_ucode_release(&adev->gfx.mec2_fw);
++		gfx_v8_0_free_microcode(adev);
  	}
- 
- 	vbt->hdev = hdev;
-@@ -390,20 +390,25 @@ static int virtbt_probe(struct virtio_device *vdev)
- 	if (hci_register_dev(hdev) < 0) {
- 		hci_free_dev(hdev);
- 		err = -EBUSY;
--		goto failed;
-+		goto err_del_vqs;
- 	}
- 
- 	virtio_device_ready(vdev);
- 	err = virtbt_open_vdev(vbt);
--	if (err)
--		goto open_failed;
-+	if (err) {
-+		hci_unregister_dev(hdev);
-+		virtio_reset_device(vdev);
-+		virtbt_close_vdev(vbt);
-+		hci_free_dev(hdev);
-+		goto err_del_vqs;
-+	}
- 
- 	return 0;
- 
--open_failed:
--	hci_free_dev(hdev);
--failed:
-+err_del_vqs:
- 	vdev->config->del_vqs(vdev);
-+err_free_vbt:
-+	kfree(vbt);
  	return err;
  }
- 
 -- 
 2.53.0
 
