@@ -1,82 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797855728;
-	b=aTUieD+KiDPJR64jtwtktXskGhFKquy1bIg3c9PXuRVcrsViHhqorSclORyjYv8dnhut
-	 wIWOxq7HYI9DNbmIQs9U+tqALczbmvaFHBfQMUJuOr++I4MS+HhEM66zb8x0M6QqUiz7f
-	 fng5aNvHsFLEijkkvfVQrnahZOc6GQeTqxsrFjV4qzuFYYJC8Ly88vEovLeP9NZRs6ovM
-	 Fttte6wC3mqZ8xwn4mm5Sfx1yk1K18lpD+YjowybAgEbSLkoaglF/xTRmcb1+d45L7d2R
-	 xBYRLy8U8Hfg74g3CK9kzyfLNO/uuuzOkPi3fZe3rwYktKT7Bi9Pu9i5lF1EfL6Fnbg==
+	b=LfqGt7Yrr04NM4jH62DJIzxrlevrhLzYpdsIP0mjKHGyqUrNDyaIH96Sf7A9ENVKPtj6
+	 hvXOYilb+QE1d/XWzhzvY++t12QPKIgQ10e972nbAMXKZyEycTjWo80zvX4QBeN7cgXGU
+	 fQrcB1bpRYYkAauPHxaEsVX7HGk48BHJ3TLDWY3yZvrCNYmrcU3k3/ViYZh2Mrtv0maAw
+	 lEhMxpNpE1pvMn1XD0g3jy/rcMBo734NKRtZcrD3bW/6Mig8VhCJ3ku4PGsFO/JECnf/a
+	 yv8Lg6eClc/e2KfiFF934wq7TDmpVnRGKP8ru621Xw4DKTmM9tFiURtpDx00Dd4CbgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797855728;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=NHvCOg4RndY4bUzNn+G6fb+v9xhnTL7aCWajYnWqagY=;
-	b=UPgQmSyMVH2AeDSRvYLydRk3aBBL7QXTE9WoIXfawazaKW/94M5lKfPVTBt7AgBdXSs+
-	 c6RKpt/9RRldxw5YsGzYIJrMjKNj7d4R2U03Spk2MIVeeMpBo1fLdFXFBWJp8vWqroU1E
-	 CRhQIvO1BMAkZz47J39JcCaTF/uGSmiQA18Nhylw8D/DiZYpO1vPH7uwc+EdQcT27qJDv
-	 EKQeeCzZa0v9J3tY4GaGyEHs2inegllsFtuizS03OvYyKhxxqLBvywWLkzprHVXMAwsLq
-	 nhgjDCh9Hd5CjaKWltYyXfoh8WUYKpZ79fSh73NbHGb3y6HjwtvZTZuIij7PksVb4aA==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=G7KegpUMwqhSD3wpV7R8nmZfCGZN3t3RBRrQGWIg/vI=;
+	b=ZCixMlAv/EuAttCzw5zh03VbDdoccv2NWddU5/p2Xt0ZSjZXNx7Ayj+DKy1AdmaOqg78
+	 SxBzGdr6H0AIdtah9pMmyQZfNZ065+jJObbdPxXr1+RnYKsRU5W/OIKoSNV/Prgd+FjkJ
+	 HAa0O1m743tpnLiU2cBNvHpHxF8kBbHl6MpvoPS3mQgrn7weyS2zS0apquJGJfFcYbA69
+	 pJGVaS3diOdYUHVU/hRZ12o1BVDsMHpInPFpGcjqUX/WEbmjUP6umE0G1Q5PGnECtrMP2
+	 GU7zuvZCNrvK57lc2eafqWM9xqCbGsJiux6WvNVzZYO5RmId0Ru55V+73ZhvZzL9R8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FzLHHj9e;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uhxmr1Ym;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A1C606A333;
-	Mon, 21 Dec 2026 12:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A1C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB33606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB33606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FzLHHj9e
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jtHSQ2xg4z8vWl;
-	Mon, 21 Dec 2026 13:21:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797855718; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NHvCOg4RndY4bUzNn+G6fb+v9xhnTL7aCWajYnWqagY=;
-	b=FzLHHj9eaxNWiGmaBCi6AGbpa1KJ29ZPUB9AwGKscF609k+wd46PgWPRRCngUfcvPOA9pJ
-	yF9w242rywleRk/SZE1rJrdzIHTi7cRb6AXKlZddOm2BCv8uzLlzbs5Hls2ruTz7a/Fm5m
-	LODg+YGSR0msdY0Xwd6vWXwDzhCa/92JGNmuqxwIlh4esFWDHR+iya+6SeX1gflfso+ZFX
-	IocwVcu32UHvTNzyVilUl19jgCzHqfXfWe5gxlRgOtL95LsKCbnPHDVcMI+2+8lcezcEo/
-	WuKMWy2ekiH4IueJTQrbNaTgb2k/XWGIHdrdM2GTMCsW1ahRuEvthYhyJv/qWw==
-Message-ID: <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
-Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
- teardown
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
- <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
- Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Boris Brezillon
- <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
- <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uhxmr1Ym
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E04181A1B82;
+	Mon, 21 Dec 2026 12:22:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A6E4060360;
+	Mon, 21 Dec 2026 12:22:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 92A4E103C1725;
+	Mon, 21 Dec 2026 13:21:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797855723; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=G7KegpUMwqhSD3wpV7R8nmZfCGZN3t3RBRrQGWIg/vI=;
+	b=uhxmr1YmxtOgjwWlTftAcynIwybwdSr4YOCPw2kMBBNRg0u/5egN0ijRmmWmGjuc8bPKLV
+	d2EOwv6F1IQXm1I0RTqkOvkvvlCJH04tzKVu0/YKW38iVjx527M1GwXQCtzldcP2wAW3bS
+	hIR8+Q33Wf9XoZ22NU+auFWWMnao4TlLBB9Lxzs7PDUVkBVw6cRvsReYiA9kODG6qqc8K2
+	uaCY7PZZ+0wDSIr4o7D1ejx9fLsDe/g+B5mdAExY/kHaMCcjwii49bGlRkWBdMUABsRjmN
+	NdeD7PFgtO5Owk1UAUxPWYAR8nURgd2ftrF82FyZKGc5JyA6ZT7gZkXnVB0ZHA==
+Message-ID: <46c5d791-6273-4b92-ab16-c327caff7ef6@bootlin.com>
 Date: Mon, 21 Dec 2026 13:21:54 +0100
-In-Reply-To: <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
-References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-	 <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
-	 <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
-	 <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,121 +62,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 33908ff67c5add6a441
-X-MBO-RS-META: 9ai5eqgbr3f5gou9h65ct48ejtnjyxne
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: dwmac-motorcomm: reset the controller on
+ resume
+To: Cornelius Wichering <cornelius@wichering.eu>, netdev@vger.kernel.org
+Cc: me@ziyao.cc, g.nespolino@gmail.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261213175622.307949-1-cornelius@wichering.eu>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261213175622.307949-1-cornelius@wichering.eu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 2026-12-17 at 17:53 +0100, Nicolas Frattaroli wrote:
-> On Thursday, 17 December 2026 13:54:11 Central European Standard Time Phi=
-lipp Stanner wrote:
-> > On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
-> > > a single atomic register does not a mutual exclusion primitive
-> > > make.
-> >=20
-> > Hm, what does that mean?
->=20
-> That making pause_submit alone atomic would not fix the issue with the
-> approach taken in this patch, and the SRCU is needed to make sure any
-> concurrent starts that haven't seen the new atomic value are done.
+Hi Cornelius,
 
-What I was hinting at is that the sentence's grammar is broken /
-confusing ;)
+On 12/13/26 18:56, Cornelius Wichering wrote:
+> On a TUXEDO InfinityBook Pro AMD Gen10 with a YT6801, the controller
+> sometimes comes back from s2idle with a link (1Gbps/Full) but receives
+> nothing, so DHCP fails. About 95 to 115 seconds after such a resume, one
+> CPU gets stuck in stmmac_mac_interrupt() (NMI backtraces in
+> dwmac4_irq_status(), dwmac4_irq_mtl_status() and timestamp_interrupt()),
+> followed by RCU stalls and soft lockups until the machine is hard reset.
+> 
+> The dead RX path was reported before, and only a system reset of the
+> controller was found to recover it (see the report linked below).
+> motorcomm_probe() performs that reset, but motorcomm_resume() does not:
+> it only deasserts the PHY reset and calls motorcomm_init(). Unloading
+> the driver before suspend and loading it again after resume avoids the
+> problem, because that goes through probe.
+> 
+> Reset the controller in motorcomm_resume() as well. The stmmac core
+> reprograms the MAC and DMA afterwards. Move the delay needed by the
+> eFuse controller into motorcomm_reset() so both callers get it.
+> 
+> The failure reproduces with a loop of
+> 
+>   rtcwake -m no -s 60 && systemctl suspend
+> 
+> that checks whether the interface gets a DHCP lease after each resume.
+> On v7.3.6 this failed in 2 of 15 cycles without this change, and in
+> 0 of 30 cycles with it.
+> 
+> Why the dead RX path ends in an interrupt storm on the MAC vector is
+> not understood. It has not been seen with this change.
+> 
+> Fixes: 02ff155ea281 ("net: stmmac: Add glue driver for Motorcomm YT6801 ethernet controller")
+> Reported-by: Giuseppe Nespolino <g.nespolino@gmail.com>
+> Closes: https://lore.kernel.org/netdev/CAKx9m6PywVwkirvkAtz144c-yg71c2+OcNYOTM4Bjtd8dF2PaA@mail.gmail.com/
+> Assisted-by: Claude:claude-fable-5-2
+> Signed-off-by: Cornelius Wichering <cornelius@wichering.eu>
 
-> > The print tries allocate?? O=C3=B4
->=20
-> AFAIK generally yes, kprint may allocate. I've been told off before for
-> having them as part of -ENOMEM paths for this reason.
+Thanks for the fix :) Can you try on the most recent 7.3.y though ? There's
+a chance the fix was :
 
-Who said that? Code?
+https://lore.kernel.org/r/20261113103236.2184751-1-maxime.chevallier@bootlin.com
 
-A kprint prints into the statically allocated ringbuffer, always
-overriding the oldest entry. Prints are used all over the place, also
-in interrupt handlers and so on, so=E2=80=A6
+Maybe after a S2idle you end-up having a latched RBU/RPS that wasn't ack'd
+before, and caused interrupt storms on these motorcomm devices
 
->=20
-> > Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
-> > these in the past.
->=20
-> In my opinion, it would not make sense to change the wording of the print
-> in this patch to not assume ENOMEM, just to then get rid of it altogether
-> in a subsequent patch.
+If this doesn't address the problem, we'll try to better understand what's
+happening here :)
 
-My point is that your removal of the print is unrelated to the bug
-you're addressing.
+Maxime
 
-> > The semantic meaning of -1 did not get clear to me.
-> >=20
-> > What do you need the third state for? Shouldn't true and false be
-> > sufficient?
->=20
-> No. We need to ensure wqueue_start does not see running=3D=3D0 and decide
-> to restart it, we need to have a state other than 1 and 0 for the
-> cmpxchg to do its job and return early on starts where it's already
-> started as well as starts where teardown is indicated, but *not*
-> return early on stops where teardown is indicated (but return early
-> when it's already stopped).
->=20
-> So, for wqueue_stop:
-> - Entering with running=3D=3D0=C2=A0 -> exit early without touching queue=
-s
-> - Entering with running=3D=3D1=C2=A0 -> normal, disable the queues
-> - Entering with running=3D=3D-1 -> normal, disable the queues
->=20
-> and for wqueue_start:
-> - Entering with running=3D=3D0=C2=A0 -> normal, re-enable and queue
-> - Entering with running=3D=3D1=C2=A0 -> exit early without touching queue=
-s
-> - Entering with running=3D=3D-1 -> exit early without touching queues
-
-Let's take a step back here. The bug you're addressing, where does it
-occur?
-
-
->=20
-> >=20
-> > > +	/* Wait for all concurrent starts that haven't seen the teardown fl=
-ag */
-> > > +	synchronize_srcu(&sched->srcu);
-> >=20
-> > I think the comment would be unnecessary if 'srcu' had a better name.
-> > 'is_running_srcu_syncer' or sth, and running -> is_running?
-> >=20
->=20
-> It allows drm_sched_fini to synchronise_srcu() to ensure that no
-> drm_sched_wqueue_starts are occurring that still operate based on
-> running !=3D -1. It is *the* mutual exclusion primitive used to make
-> this entire thing sound.
-
-I don't like the sound of this. Are you saying that the driver is
-trying to kick a scheduler which itself has terminated?
-
-// Thread A
-drm_sched_wqueue_start(sched);
-
-// Thread B
-drm_sched_fini(sched);
-kfree(sched);
-
-
-Then the srcu would not only address a work item being restarted, but
-also work around the driver having broken lifetime handling.
-
-> > But in general we're going to the right direction here, thx for working=
- on it
->=20
-> Fwiw Boris disagrees with the direction, he pointed out that since wqueue=
-_start
-> can never make the queue disables less than 0, a reordering to disable wo=
-rk_tdr
-> before then disabling the other two work items such that we know we're on=
-e
-> disable above whatever the driver is doing with wqueue_start/stop is enou=
-gh.
-> This would rid us of the need for srcu entirely. That's an alternate appr=
-oach
-> that may ultimately be simpler.
-
-
-Is there a link or was this an off-list discussion?
-
-
-P.
