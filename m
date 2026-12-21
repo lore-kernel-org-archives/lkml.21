@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874825;
-	b=RI0MbNGDzt/Kjfnf6f4rgbi2f/lzmhiOL0YUi4fQkJYF/RYxalQyqCGp/GNyQn8tZIxb
-	 joBX9gjlpK2zbDsa8gKUAqm4kZyP00QYgIpInvatc+Qy3l5+nKEU136O+nSjgI7AOBDNl
-	 +DNpiiGBq/OZFdZtFl3+EsGEqlA9ovwwH4R9JLdxHAj8deik+fREPnpROY6qpzUW9bctu
-	 6PMupQqrMeeBsOo1i0bE8OYjmH5XeZgpIEZ/Ck8CC7z+Sae+vDxdRu/v81mqTJKejPmV4
-	 5wSu16xyfJrpK5tK9J7d04O2Zw7UxXRZRhZBWLXmPlz2kC+N0Hn6vjpLMDsoOgUGs8w==
+	t=1797874816;
+	b=Gein9ftXfqBaMPIj0Ax5zPsBer5HxX/jmbc611I5shFv6akRPFJbXgxHtPeN5UnPlo63
+	 1ze+3ab0rrMt0ht/c6pqf2QUvGnAI+Qh4VGrkPAVXJgRSTG1kjqw+eNciwTU9SUlzXLQq
+	 0b4ZYPq25egzUk8p12OnNgFi8+KWSycwqGWQJTcxv0FqiY62f6Dg4OjvrlJeCLC7DduUp
+	 CUJEWawiNU10GqSkxfDSSQb9wTsrsJfUW++L1MONvt8tCJiBViBWwVDH5B7V8MGSGxXco
+	 YfdMQrjCEWuN/5twp1ZJSr1t0SXE+8fZmm763Wx1YQ2PdSlO324UJ25IjcdtYzPUW9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874816;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KLPoxqrkeqK6VG9ecsoZv8u/jo2XRASO9wH2gTf/jXQ=;
-	b=HZYXkCLeJBgDHDtIOnjxhK2X7RHvZgkksBq0m47aKyAy3M/Kq5gqYykoLI/t1J6LBEC+
-	 m3EULViuSlrUCtKrq6NNURj2q4YKQWGqfVNggC7WKpCJ84ux4/g4FNWR4LW5obj9GMlJt
-	 vEa4FmeIROZ1PC2Ju9k5McA0WR7reejkJdG7DI+9oY5QivFR8xrf/PZ98s1lE+GBb0Uwa
-	 p3w9xVfMCQ1mGSExe6Cv/oycvJn7vpnKTRE7E71IgUbRYq7wcwLQu47JtR4aVAujNUp0P
-	 eV9kEtxpDWDckCiWWHm26YFrr76ILnCe4DYMQ6azrUupC5zprZ6aPQrs5l3dVpXZ4Yw==
+	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
+	b=ZduY2PeQx+m8mPsewfSJ4rl7hTw7ox01A0R4qZSZYIVPQ0PSMHsASOMXMzyPZzimtbPE
+	 4W49gIO80Ok2L3dvmvAkCbvvDn1sLx8DrE0tN6yqs36aZ3+YzC4TXyr4Euwa0+N0kCRLI
+	 30o6cqqrqyzHWeP3PaZbh0N6xEFXz54bEQT8Z5jZkd4vQmU2uS2vvrooDiUl6QtQi8sa5
+	 uqPX3E+ycg5kRqyToMKx8Bq2Be0ArJjbyjreKuiFPhiPqCBou4E+UXszFpCnNdsi88CBB
+	 9fAImrajKLfj23oYwudt8s2JrGGLRi1o0tdUS3RJDvKysR8NzBk6BpbCiPRy3uVp9Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsagWOK5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA62608426B;
-	Mon, 21 Dec 2026 17:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFE66084248;
+	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsagWOK5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACAC91F000DB;
-	Mon, 21 Dec 2026 17:40:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161CD1F000DA;
+	Mon, 21 Dec 2026 17:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874824;
-	bh=KLPoxqrkeqK6VG9ecsoZv8u/jo2XRASO9wH2gTf/jXQ=;
+	s=k20260515; t=1797874816;
+	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YsagWOK51kovC80cG+ywr5pYwVp2p6Ok36a4ZX/9ZJZyJpzk3E7KvlH5kXQ3KkoS4
-	 uapf7nd9yFoA9Xhsgcf4yQcY0SGP9L1CsVYBh4W+SKZkF+6ZEnWA0UkcptL9IiV4xv
-	 MS1UMehD2MtVYdpjOmk0lJgKVu6SlT5mrHxBxj0JRyB2FyYpxghcgVNMgLqOTPPPP8
-	 NTsxDmO029Uxf0bDIaxCtUNBTe+DUSQZgC/qfhR8FceoQzH4uWPiuqTDnbyRwKw3T9
-	 iR3O75nYF1q9cr++mZAh4//PF0hHqiGytvnhmpGUoOzZetdGzUeGYp22+prmDVyYIU
-	 Vm1AdXzrN3hww==
+	b=MSRnkfPfnEZooQv/yCVOFpktlu3JKqX1/uTOii/Bdd1D6q0V7AQTIWvpN59YzFm6d
+	 Uo3ZO8g0W32zYTZRIFao16+TtGZerlDG+uk+4gTDnArR9qSUWpu9uzk+T6jUI8adSZ
+	 aYYEomdP01DSmwyHycdWVxvwdURqm3Jj8lnDpl9fc3P7PDqvaphHAxjDiazHUryPWz
+	 PowlQYlxbj+ElZCzJzJx7d5HKM3d0k9i136scMkVv3v9jc6C1x1eilwz+CJBvTqZcg
+	 C2R/mYgyhGQoh+Zf8sKgQ2r/5wcYcupvg37Q/DgdQ4TDp9QgIZBxLHUFr8r0sWBBsv
+	 QqISpWt/yqP9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jozef Riha <jose1711@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: betop: add support for SPEEDLINK TORID
-Date: Mon, 21 Dec 2026 12:03:16 -0500
-Message-ID: <20261221171316.1184659-881-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: es8328: Move clk acquisition to the bus probe
+Date: Mon, 21 Dec 2026 12:03:11 -0500
+Message-ID: <20261221171316.1184659-876-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,293 +72,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jozef Riha <jose1711@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 98d30aedb99d8486e1457b823f55c112e1776af4 ]
+[ Upstream commit 10a45015665e8cb4f865106015246d472d7d7a3d ]
 
-The SPEEDLINK TORID wireless gamepad (11c0:9105) is a Betop based
-device. Its output report has the same 4 byte layout as the other
-devices handled by hid-betopff, with the motors in bytes 2 and 3.
+component->dev is the underlying i2c/spi device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get(component->dev, ...) in the component
+probe therefore leaks a clk reference on every card bind/unbind cycle.
 
-Without the device ID the gamepad is bound to hid-generic and has no
-force feedback. Add it to betop_devices[].
+Move the devm_clk_get() to es8328_probe() (the shared i2c/spi bus level
+probe) so the clk reference is tied to the physical device lifetime.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jozef Riha <jose1711@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-9-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `98d30aedb99d` to the checked-out v7.3.6 tree.** The
-SPEEDLINK TORID loses rumble because its USB ID is missing from an
-existing driver that already implements its motor protocol. The patch
-applies cleanly. I compiled the driver before and after the change and
-verified that the only difference in the device table is the new
-`11c0:9105` entry. The author reports testing the gamepad. I could
-verify the code and compiled table locally, but had no TORID attached
-for a playback test.
+**Backport `10a45015665e` to the checked-out v7.3.6 tree.** Each
+successful ES8328 card rebind acquires another clock consumer reference
+on the codec’s bus device. Card removal disables the clock, but the
+references and their managed-resource records accumulate until the bus
+driver detaches. The patch fixes that mismatch by acquiring the clock
+once per bus probe. It applies without edits, builds for both I²C and
+SPI, and passed an isolated callback test. ES8328 hardware testing
+remains unverified.
 
-## Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `HID: betop`. Action `add`. The stated intent
-is to match the SPEEDLINK TORID to the Betop force-feedback driver. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-5-5` · `Signed-off-by:
-Jozef Riha <jose1711@gmail.com>` · `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. These are all the trailers. The hardware-test
-statement appears in the diff. |
-| 1.3 Body | The author reports that `hid-generic` binds USB `11c0:9105`
-and the user gets no force feedback. The TORID uses the four-byte Betop
-output report, with the motors in bytes 2 and 3. The message gives no
-affected kernel version, crash trace, or separate bug report. |
-| 1.4 Hidden fix | The subject describes hardware support. The body
-identifies a specific functional loss that a missing device match
-explains. |
+- **1.1 Record:** Subsystem `ASoC: codecs: es8328`. Action `Move`. The
+  stated intent is to acquire the codec clock in the shared bus probe.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-9-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
+  [Original submission](https://patch.msgid.link/20260923061305.4041197-
+  9-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author identifies a resource lifetime mismatch.
+  The component probe runs again when the card rebinds, while
+  `component->dev` continues to own resources from the previous bind.
+  The message describes accumulating references and gives no crash,
+  affected version, or user incident.
+- **1.4 Record:** The neutral verb “Move” understates the change. Moving
+  this particular call changes how often a reference is acquired and
+  fixes a recurring leak.
 
-## Phase 2 — Diff
+### Phase 2 · Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/hid/hid-betopff.c`, `+4/−0`. Three
-comment lines and one `betop_devices[]` entry. No function body changes.
-|
-| 2.2 Hunks | The first hunk records the hardware test. The second adds
-`HID_USB_DEVICE(USB_VENDOR_ID_BETOP_2185PC, 0x9105)` to the normal
-device-matching path. `betop_probe()` appears only as diff context. |
-| 2.3 Mechanism | The vendor constant is `0x11c0`. The new entry lets
-this USB product use the existing driver, which already advertises
-`FF_RUMBLE` and writes the strong and weak motor magnitudes to output
-fields 2 and 3. |
-| 2.4 Quality | The match specifies bus, vendor, and product. Its
-`driver_data` is zero, so it requests no multi-input quirk. The material
-regression risk is whether the specialized driver handles the identified
-hardware correctly. The reported hardware test addresses that risk. |
+- **2.1 Record:** One file, `sound/soc/codecs/es8328.c`, with 5
+  insertions and 8 deletions across `es8328_component_probe()` and
+  `es8328_probe()`.
+- **2.2 Record:** The first hunk removes the clock lookup from component
+  probe. That callback still enables the regulators, prepares and
+  enables the saved clock, and disables the regulators if clock enable
+  fails. The second hunk acquires the clock in bus probe before
+  regulator acquisition and component registration. A lookup failure now
+  returns the clock provider’s error from bus probe.
+- **2.3 Record:** This is a clock-reference and devres leak.
+  `devm_clk_get()` allocates a managed record whose release callback
+  calls `clk_put()`. `es8328_remove()` calls `clk_disable_unprepare()`,
+  which performs no put. On the next bind, the driver overwrites
+  `es8328->clk` while the previous record remains on the bus device.
+  [ES8328 probe and remove](/home/sasha/linux-
+  cve/sound/soc/codecs/es8328.c:811) · [Managed clock acquisition and
+  release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12)
+- **2.4 Record:** The fix is surgical. It uses the same device and
+  unnamed clock. The material behavior change is earlier detection of a
+  missing or deferred clock provider. The binding requires `clocks`, and
+  `dev_err_probe()` preserves the provider’s errno, including
+  `-EPROBE_DEFER`. [ES8328 binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/everest,es8328.yaml:57) ·
+  [Probe error handling](/home/sasha/linux-cve/drivers/base/core.c:5151)
 
-## Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `52cd7785f3cdd` introduced the driver file, its four
-original IDs, and the motor writes. The file first shipped in v4.0. This
-dates the table, not the first use of a TORID with Linux. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. There is no
-identified regression commit to follow. |
-| 3.3 File history | The local tree contains `1e4ce418b1cb1` and
-`3782c0d6edf65`, which hardened report handling, and `5cdad13a40acc`,
-which moved force-feedback initialization to `.input_configured`. The
-candidate changes only the device list and comment. |
-| 3.4 Author | The path-limited history search found this candidate as
-Jozef Riha’s only `drivers/hid` commit through the candidate revision.
-Jiri Kosina, its committer and second signatory, is a listed HID
-maintainer. |
-| 3.5 Dependencies | No missing prerequisite found. The local driver is
-byte-for-byte identical to the candidate parent’s file. The vendor
-constant, callback, and device table are all present. |
+- **3.1 Record:** Blame identifies `da4ce5607149` as introducing the
+  current `component->dev` spelling in v4.17. The underlying acquisition
+  pattern dates to the original driver, `567e4f98922c`, first present in
+  v3.18. Its codec probe used `devm_clk_get(codec->dev, NULL)`, and
+  remove only disabled the clock. Both commits are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of the
+  original driver and its component conversion established the origin
+  independently.
+- **3.3 Record:** Recent local changes include resume error unwinding
+  (`8232e6079ae6`) and DAPM routing (`5f988d622318`). The upstream file
+  also gained DAI format declarations in `1427806905e4`. Those seven
+  added lines explain the application offset and are independent of
+  clock ownership.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `fsl-asoc-card` component setup and clock-management
+  work. Mark Brown, the committer and second signatory, is a listed ASoC
+  maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** No prerequisite was identified. The shared bus probe,
+  private clock field, managed clock API, and probe-error helper all
+  exist locally. The isolated build used the ES8328 patch alone.
 
-## Phase 4 — Mailing list
+### Phase 4 · Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched v2 by patch ID. The
-author says v1 went only to the maintainers. V2 corrected the
-author/sign-off name mismatch and copied the public lists. The newer-
-revision check found no later posting. Kosina replied that he had
-applied it. The public thread contains no objection or stable
-nomination. [Original submission](https://lore.kernel.org/linux-
-input/20261118143306.75858-1-jose1711@gmail.com/) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/11/19/3361) |
-| 4.2 Recipients | `b4 dig -w` and the message headers confirm that Riha
-addressed HID maintainers Jiri Kosina and Benjamin Tissoires and copied
-`linux-input` and `linux-kernel`. Kosina replied. The thread contains no
-independent `Tested-by` or `Reviewed-by`. |
-| 4.3 Bug report | The author’s submission documents the symptom and
-identifies the tested model. Archive searches found no separate user
-report. The number of affected users is unknown. [Archived submission
-and diff](https://lists.openwall.net/linux-kernel/2026/11/18/2085) |
-| 4.4 Series | V2 is a single patch. The retrieved thread contains the
-submission and Kosina’s reply. No companion patch was identified. |
-| 4.5 Stable discussion | Stable-archive searches for the product name
-and USB ID returned no matches. No stable-specific objection or
-nomination was found. |
+- **4.1 Record:** `b4 dig` matched the commit to v2 patch 08/21. It
+  found v1 on September 21 and v2 on September 23, 2026. The ES8328
+  diffs have identical patch IDs. The cover letter credits review
+  feedback for the subject-prefix change. The retrieved discussion
+  contained no ES8328-specific objection, NAK, or stable nomination. [v1
+  patch](https://patch.msgid.link/20260921104640.1941554-9-
+  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
+  3061305.4041197-9-chancel.liu@oss.nxp.com)
+- **4.2 Record:** `b4 dig -w` confirmed that both listed ASoC
+  maintainers, Mark Brown and Liam Girdwood, received the patch, along
+  with `linux-sound` and `linux-kernel`. Brown signed the commit. The
+  retrieved v2 thread contained reviews of sibling patches, with no
+  individual ES8328 review reply.
+- **4.3 Record:** The author explicitly says the ES8328 finding came
+  from code analysis. Repeated card binding had demonstrated the broader
+  lifetime problem on WM8962. No ES8328 hardware result, reporter count,
+  or field failure was verified. [Series cover letter](https://patch.msg
+  id.link/20260923061305.4041197-1-chancel.liu@oss.nxp.com) · [Earlier
+  WM8962 report](https://patch.msgid.link/20260913101531.2787654-1-
+  chancel.liu@oss.nxp.com)
+- **4.4 Record:** The 21-patch series fixes resource ownership in
+  several codecs. ES8328 uses its existing shared probe and consumes no
+  code from a sibling patch. [Series cover letter](https://patch.msgid.l
+  ink/20260923061305.4041197-1-chancel.liu@oss.nxp.com)
+- **4.5 Record:** No stable-specific technical discussion was verified.
+  Exact archive queries returned errors. A broader stable-list query
+  returned 996 messages, with no matching ES8328 clock or rebind
+  subject. Archive coverage is incomplete, so this carries no weight in
+  the verdict.
 
-## Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. `betop_devices[]` is the only changed
-runtime data. |
-| 5.2 Callers | `betop_driver.id_table` points to the table, and
-`MODULE_DEVICE_TABLE` exports it for module matching.
-`hid_match_device()` consults the table. Under normal matching,
-`hid_generic_match()` yields when a registered specialist matches. HID
-core can reprobe a generically bound device when the specialist
-registers. |
-| 5.3 Callees | `betop_probe()` calls `hid_parse()` and
-`hid_hw_start()`. During input setup, `betop_input_configured()` checks
-that an output report exists, has at least four fields, and has values
-in each field. It then registers `hid_betopff_play()` with
-`input_ff_create_memless()`. Playback sends `HID_REQ_SET_REPORT`. |
-| 5.4 Reachability | USB enumeration reaches `usbhid_probe()`, HID
-device registration, and the Betop probe. An application with writable
-evdev access can upload an effect with `EVIOCSFF` and play it with
-`EV_FF`. The input force-feedback layer then reaches the Betop motor
-callback. |
-| 5.5 Similar patterns | The four existing Betop entries use the same
-match form. Those older IDs also appear in `hid-quirks.c`. The generic
-driver’s registered-driver check and HID core’s reprobe path explain why
-the TORID does not need a second table edit here. [Generic
-matching](/home/sasha/linux-cve/drivers/hid/hid-generic.c:37) · [Reprobe
-path](/home/sasha/linux-cve/drivers/hid/hid-core.c:3154) |
+- **5.1 Record:** The two modified functions are
+  `es8328_component_probe()` and `es8328_probe()`. The corresponding
+  teardown callback is `es8328_remove()`.
+- **5.2 Record:** `es8328_i2c_probe()` and `es8328_spi_probe()` both
+  pass their physical device to `es8328_probe()`. ASoC stores that
+  device in `component->dev`. Separately, card bind reaches
+  `soc_probe_link_components()`, `soc_probe_component()`, and
+  `snd_soc_component_probe()`, which invokes the codec callback. [I²C
+  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-i2c.c:32) · [SPI
+  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-spi.c:22) ·
+  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32)
+- **5.3 Record:** Under the common clock framework, a successful lookup
+  creates a consumer and takes a clock-core reference. Bus-driver
+  cleanup releases managed resources in reverse order. Acquiring the
+  clock before registering the component therefore keeps the handle
+  valid through component teardown. [Clock consumer
+  creation](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
+  component registration](/home/sasha/linux-cve/sound/soc/soc-
+  devres.c:29) · [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
+- **5.4 Record:** The i.MX ES8328 machine driver registers the sound
+  card on its platform device. Unregistering that card reaches
+  `snd_soc_unbind_card()`, component removal, and `es8328_remove()`. The
+  separate I²C codec can remain bound throughout. The Novena device tree
+  describes this exact card/codec arrangement. [Machine
+  driver](/home/sasha/linux-cve/sound/soc/fsl/imx-es8328.c:221) · [Card
+  unbind](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [Novena
+  sound card](/home/sasha/linux-
+  cve/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts:190)
+- **5.5 Record:** The local ES8311, ES8316, and ES8323 drivers also
+  acquire managed clocks from `component->dev`. Their separate series
+  entries corroborate the pattern. None is an ES8328 dependency.
 
-## Phase 6 — Local applicability
+### Phase 6 · Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and omission | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. Its Betop table has four product IDs and omits
-`0x9105`. [Local device table](/home/sasha/linux-cve/drivers/hid/hid-
-betopff.c:137) |
-| 6.2 Backport difficulty | Clean application. The working file, `HEAD`
-blob, and upstream preimage all hash to `f802046a688a7`. `git apply
---check --index` passed without adjustment. |
-| 6.3 Equivalent fix | Searches of the local HID and joystick sources
-and relevant file histories found no TORID match or equivalent fix. The
-existing report-validation changes do not add the missing ID. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The checked-out file matches the `HEAD` blob and
+  contains the offending lookup at line 826. [Local
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/es8328.c:826)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a seven-line offset. A separate application to a temporary copy also
+  succeeded with fuzz disabled. No backport adjustment is needed.
+- **6.3 Record:** File history and the current probe/remove bodies show
+  no equivalent fix. The local remove path balances clock enablement,
+  while bus devres still owns every lookup.
 
-## Phase 7 — Subsystem
+### Phase 7 · Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral.** The change affects the Betop USB HID
-force-feedback driver. Its behavioral scope is one vendor/product pair.
-|
-| 7.2 Activity | The latest 20 local HID commits show active work across
-several drivers. The Betop file itself has only eight commits in local
-history, and blame attributes all four original table entries to the
-driver’s introduction. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is a hardware-specific ASoC codec driver. I²C and SPI front ends
+  share the affected implementation. [Codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1297)
+- **7.2 Record:** The codec subsystem is active. Its 20 most recent
+  local commits include runtime-PM unbind, clock-gating, and power-down
+  fixes. ES8328-specific blame establishes that this particular defect
+  is longstanding.
 
-## Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of a TORID enumerating as `11c0:9105`, on
-kernels with `CONFIG_HID_BETOP_FF` built in or available as a module.
-That option depends on `USB_HID` and selects `INPUT_FF_MEMLESS`. The
-workspace’s current `.config` disables Betop, so that particular
-configuration cannot provide the benefit. |
-| 8.2 Trigger | Ordinary device binding exposes the omission. A user
-notices it when an application tries to use rumble. An unprivileged
-application with appropriate device-node access can use the playback
-path. No race or error injection is involved. |
-| 8.3 Severity | **Low for system stability.** The documented failure is
-complete loss of rumble on the affected gamepad. The report describes no
-crash, corruption, or security impact. |
-| 8.4 Balance | The benefit is concrete for affected users and the
-regression risk is very low. The compiled table comparison confirmed
-that every prior entry and the terminating sentinel are preserved. |
+- **8.1 Record:** Exposure is driver- and configuration-specific. It
+  includes ES8328 and devices matched by the same driver, including the
+  I²C ES8388 ID, on systems using real clock acquisition. The checkout’s
+  current `.config` disables `SND_SOC`. The tree supports affected
+  builds, and the isolated build enabled both bus drivers and
+  `COMMON_CLK`.
+- **8.2 Record:** Accumulation requires repeated card binds while the
+  codec bus driver stays attached. Ordinary PCM playback does not
+  traverse the component probe. The verified userspace route is
+  administrative driver rebinding through owner-writable `0200` sysfs
+  attributes. No ordinary unprivileged trigger or field frequency was
+  verified. [Driver bind and unbind attributes](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **8.3 Record:** **MEDIUM** severity. Each successful acquisition
+  retains a clock consumer and a devres record. Rebinds grow the
+  retained state until bus-driver teardown. No ES8328 crash, OOM, data
+  loss, or security consequence was verified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  eliminates recurring allocations on a supported lifecycle path. The
+  main risk is the earlier clock dependency at probe. The clock is
+  already mandatory, its error is propagated, and its enable/disable
+  sequencing is preserved.
 
-## Phase 9 — Stable rules and decision
+### Phase 9 · Stable-rule assessment
 
-**9.1 Record:** The exact hardware match, reported device test, existing
-motor implementation, clean application, and compiled-table comparison
-support the backport. The benefit is limited to one device and
-configurations that enable its driver. Independent physical playback on
-v7.3.6 and the size of the affected population remain unverified.
+- **9.1 Record:** Evidence for backporting includes a verified local
+  leak, a concrete machine-driver path, clean application, successful
+  builds, and callback-level testing. The limitations are the narrower
+  trigger, earlier provider lookup, and lack of ES8328 hardware
+  validation. Field frequency and independent stable-list discussion
+  remain unverified.
+- **9.2 Record:**
 
-**9.2 Record:**
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Ownership matches the bus
+  lifetime. The patched objects compiled, and the isolated callback test
+  passed. |
+  | Fixes a real bug | PASS | Repeated card binding acquires references
+  that card unbind leaves on the bus device. |
+  | Important issue | PASS | A repeatable, cumulative kernel-resource
+  leak on supported hardware, assessed as medium severity. |
+  | Small and contained | PASS | One file, two functions, +5/−8 lines. |
+  | No new feature or API | PASS | Uses existing driver fields and
+  existing clock and driver-core APIs. |
+  | Applies to this tree | PASS | Both hunks apply without edits and
+  both bus variants compile. |
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The author reports testing
-the named device. Local compilation and table inspection independently
-confirm the intended match. |
-| Real user-visible issue | **PASS.** The author reports missing force
-feedback, and the missing match is present in this checkout. |
-| Serious crash, security, corruption, or deadlock | **FAIL** on this
-criterion. The impact is peripheral functionality. The local rules
-explicitly allow a device-ID addition as a separate basis for inclusion.
-|
-| Small and contained | **PASS.** Four added lines in one driver, one of
-them functional. |
-| No new feature implementation or API | **PASS.** The ID selects the
-existing rumble implementation and existing input API. |
-| Applies to this tree | **PASS.** Exact preimage, successful indexed
-apply check, and successful driver-object build. |
+- **9.3 Record:** No exception is needed. This qualifies as a resource-
+  leak fix under the ordinary stable rules. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** The verified leak and low-risk standalone fix justify
+  backporting to v7.3.6.
 
-**9.3 Record:** The applicable exception is **a new device ID in an
-existing driver**. The checked-out stable rules expressly permit it.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+### Verification
 
-**9.4 Record:** Backport the commit unchanged to v7.3.6.
-
-## Verification
-
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. Read `git show` and `git interpret-trailers --parse` to
-  verify authorship, the stated symptom, and all three trailers.
-- **Phase 2.** Checked the patch and `--numstat`, then read both hunks,
-  the vendor definition, and the complete local Betop driver to verify
-  the scope, initialization, and motor-field assignments.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, commit inspection, ancestry checks, and release-tree
-  lookups. The original driver is absent from v3.19 and present in
-  v4.0-rc1 and v4.0. Checked the HID entry in `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, `-m`, and the newer-revision
-  check. Read both archived messages and searched for related
-  submissions, bug reports, and stable discussion. Direct lore HTML
-  access failed, but `b4` recovered the thread and the public mirror
-  corroborated it. Stable-list queries returned the archive’s no-results
-  response.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source inspection to trace USB probe, HID matching and reprobe,
-  input configuration, evdev upload and playback, and the output report.
-  Compared sibling IDs and the special-driver table.
-- **Phase 6.** Verified the tag, `HEAD`, Makefile version, blob
-  identity, clean indexed apply check, and absence of an equivalent
-  local entry. Built the original and patched driver objects separately
-  against the checkout’s generated v7.3.6 headers. Compared their
-  compiled `betop_devices` tables with ELF inspection tools. The sole
-  addition was USB `11c0:9105` with zero `driver_data`.
-- **Phase 7.** Compared the latest 20 local `drivers/hid` commits with
-  the complete local Betop file history.
-- **Phase 8.** Checked Kconfig, the HID Makefile, the workspace
-  `.config`, evdev permission context, and USB enumeration. No TORID was
-  attached. Physical playback remains author-reported.
-- **Phase 9.** Read the checked-out stable rules and evaluated the
-  serious-failure criterion separately from the explicit device-ID
-  exception.
+- **Phase 1.** Checked the repository root, version tag, Makefile
+  version, and `HEAD`. Located the exact commit by a path-limited
+  subject search and read its full message and trailers.
+- **Phase 2.** Inspected `git show --numstat`, both diff hunks, the
+  surrounding clock and regulator paths, the DT binding, and
+  `dev_err_probe()`. `git diff --check` passed.
+- **Phase 3.** Ran line-limited blame, inspected the original driver and
+  component conversion, and checked ancestry at the adjacent release
+  tags and local `HEAD`. Reviewed path-limited file, subsystem, author,
+  and function history and the ASoC maintainer entry.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Compared v1/v2 patch
+  IDs, read the 28-message v2 mailbox, cover letter, and earlier report,
+  and searched the stable archive. Direct web access and several exact
+  archive queries failed. `b4` recovered the original submissions and
+  review thread. An initial standalone `b4` library query needed
+  configuration initialization and succeeded on retry.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace both bus callers, card registration
+  and teardown, callback dispatch, managed clock allocation and release,
+  and sibling codec patterns.
+- **Phase 6.** Compared the local file hash with `HEAD`, reviewed recent
+  file history, and ran the clean-application checks. The checkout’s
+  codec source remained unchanged.
+- **Phase 7.** Read codec Kconfig, Makefile entries, device match
+  tables, and the 20 most recent path-limited codec commits.
+- **Phase 8.** Checked the Novena board description, machine driver,
+  sysfs permissions, clock consumer allocation, and bus cleanup. Built
+  patched `es8328.o`, `es8328-i2c.o`, and `es8328-spi.o` against v7.3.6
+  with both bus variants and the common clock framework enabled.
+- **Phase 9.** Ran the actual patched probe/remove callback bodies with
+  mocked kernel services. Three card cycles made zero additional clock
+  lookups and balanced clock and regulator enables. The test also passed
+  deferred clock lookup, clock-enable failure, and regulator-enable
+  failure cases. This was an isolated test. ES8328 hardware behavior,
+  affected-user count, and field failure severity beyond the verified
+  leak remain unverified.
 
 **YES**
 
- drivers/hid/hid-betopff.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/soc/codecs/es8328.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/hid/hid-betopff.c b/drivers/hid/hid-betopff.c
-index f802046a688a7..28ab0acce6ad7 100644
---- a/drivers/hid/hid-betopff.c
-+++ b/drivers/hid/hid-betopff.c
-@@ -16,6 +16,9 @@
-  *
-  *  0x20bc:0x5500 "BTP2185 V2 BFM mode Joystick"
-  *   - tested with BTP2171s.
-+ *
-+ *  0x11c0:0x9105 "SPEEDLINK TORID"
-+ *   - tested with Speedlink TORID wireless gamepad.
-  *  Copyright (c) 2014 Huang Bo <huangbobupt@163.com>
-  */
+diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+index aaa6646ad4c5e..e4d073ccb98e4 100644
+--- a/sound/soc/codecs/es8328.c
++++ b/sound/soc/codecs/es8328.c
+@@ -822,14 +822,6 @@ static int es8328_component_probe(struct snd_soc_component *component)
+ 		return ret;
+ 	}
  
-@@ -137,6 +140,7 @@ static int betop_probe(struct hid_device *hdev, const struct hid_device_id *id)
- static const struct hid_device_id betop_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_BETOP_2185BFM, 0x2208) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_BETOP_2185PC, 0x5506) },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_BETOP_2185PC, 0x9105) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_BETOP_2185V2PC, 0x1850) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_BETOP_2185V2BFM, 0x5500) },
- 	{ }
+-	/* Setup clocks */
+-	es8328->clk = devm_clk_get(component->dev, NULL);
+-	if (IS_ERR(es8328->clk)) {
+-		dev_err(component->dev, "codec clock missing or invalid\n");
+-		ret = PTR_ERR(es8328->clk);
+-		goto clk_fail;
+-	}
+-
+ 	ret = clk_prepare_enable(es8328->clk);
+ 	if (ret) {
+ 		dev_err(component->dev, "unable to prepare codec clk\n");
+@@ -899,6 +891,11 @@ int es8328_probe(struct device *dev, struct regmap *regmap)
+ 
+ 	es8328->regmap = regmap;
+ 
++	es8328->clk = devm_clk_get(dev, NULL);
++	if (IS_ERR(es8328->clk))
++		return dev_err_probe(dev, PTR_ERR(es8328->clk),
++				     "codec clock missing or invalid\n");
++
+ 	for (i = 0; i < ARRAY_SIZE(es8328->supplies); i++)
+ 		es8328->supplies[i].supply = supply_names[i];
+ 
 -- 
 2.53.0
 
