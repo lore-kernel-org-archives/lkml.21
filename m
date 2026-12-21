@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874332;
-	b=Pz/4uOSCgb7ixHKTmZ/HCEgMBjfFlZfBSUrdbe/SAVh9ibbtK1T/6FL72STZA7nA7Mvv
-	 ClkBi01mPoeUu9rc61mghh/DO486ANRxOz36xhvgnlO70nUH/Es9XB0pM0cZOarVh+WJy
-	 v0BwkvnAq+iegrBSTpstPHPqnz6PBsuxYQRZqh+XIVPqwHCg+Cw3JJoKOLr4lVIBfvq4q
-	 akPxBxZG6hYtaGF4GsRpoCMznd3npguXWhvyYW4vF0vABmhvkVpfp/m1UVpK4ex66VwRK
-	 TtIQ/x/nNh6DddldEwDrBLRw4DIr/gKStWla2XHOFoE4PxbcIHoJDvpug4QgMjS7iCA==
+	t=1797874339;
+	b=fY1tTAX6C19Hda1pM7zh92fWn9VsuQm8OqmcPuFX5ituA1EjVarPL8QJRgOV92xlg+UE
+	 vmArh5KN5B/qdA7kqMoYElr+AyC2eDng61u6IEZlq+NfSR4z2rjUhUZvRDFOtjWECgvG0
+	 OlbI9qYHBW7kQVzlXQYYBpGzb9ajPNpQ8yEyqfSS2vVoVbh5u2z8+YbPgNriuSQ0F7OPj
+	 nd0CHcyc8vjFT+HsbdQhuM5rQJdkDCIy/yduusMkxu/smx5OHNwDChJTtkdTZQ6Q4hdDl
+	 c7OyYU1N0YURBTxb5ZDmjIcwhGeonTnpUuN+myrun28A1HamiyIDKkMEsq/BsDWL2jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
-	b=pDyc3ffewDHTiKRqo/ye83FnsNGsY4WffgHw5BaweouIuFO5j1tj8vm0uW36KHBWFOO4
-	 zLXAPqQgy9qN6oKcGoP+5TlysGs5946SGS5lHUK5ysuHEX/ZMC5XqOOh9dKi8S/Ocr+HJ
-	 mqnonP2rTDrpmSNarppk39unbElKQk/6YQR9oS9HX/cBkomSGMw0C+H1Hul/T+lVcfWm5
-	 uq9zhgyhjd8SSBuC9OPR0saNOlf7GRc1xKBBd9ZJqxjqiJYP4wZg4Yr9f5fsdbZYJ2zP5
-	 r+oQyVcm4lePHFBVqhXjCWRTNYiZn1HaWVOHi/bLtk2NeQGj7ofqQY7FLVDrEaLeIXg==
+	bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
+	b=yJ4eRzyZTYzdNWoqYk+Fp7Z2eQ0LLoCwvXLirKu5UONyBbfFLgsaiRJKgvHhmiwWqwos
+	 B+Yj1zrVO9zXiQ2LUoIGfciHfKVw3HInOmREQG8W1/V8JeA3vpwM7pg8PEB3pRdIB5PKI
+	 6KbaS2QEyZWdobIk+qkhzMtiXmELgOad6RmrA5Axm7M7Ulx/2q+2yD7dkL0/SKBmwFDZr
+	 B11v/8wiNp3H3qwPKW4dQbtQW9oph5xxIWG4m25t3Uc8rEs1LpfPIPvQYkKrhkrocd6WT
+	 zK3vpBw2cxYZ6LC4PLg0ki8DZlYWRXnROzqRPGuqDJvrU1Ngiru9wbXb8l9mGqSkeMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799C8609BFCB;
-	Mon, 21 Dec 2026 17:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F9B609BFE4;
+	Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01911F000DB;
-	Mon, 21 Dec 2026 17:32:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF91F000DE;
+	Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874332;
-	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
+	s=k20260515; t=1797874339;
+	bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BVEJLIYMuiuJtomdw3AizR7rF2b64p36u3tUsdDw0+sfmvR3ZAvVZ44Yc1yu17ueB
-	 oF/5A/SPhN73J7r9gj6HUUWKDH31YZ/HzJJYYvGeqC0eyW6Jqz6mSt+5Dqthr1KZpK
-	 iwcUsVlrwWZ+hJkf8yZMIJ/UDDNrJyd5nLe4kf325beMWpu5zNzaB2Z+e8GkZzb8oX
-	 Mg8d2emas/ub6dFdo282WSMSvVuaoxWNXBbPKYN+TFv4gBjiNrPTTJptGmYKMD8gcu
-	 odSCHIaRrLKKr6AQNd8DNEsNLzyoqiP09hLEgX84GHI0qrC3yyV4pB0HVN779hNCo7
-	 hsJEQtN+IMJLw==
+	b=ClHi2uAsWpRPomXgLHZAVo6z9tfIQDZT0wVz0NmKpcmoJOrtItwbNJ+XCqbUrQqe8
+	 9w5BrOMHXLSvYQXznoDGL+XaOUIYMuaonxcyBVAVaG/OL42hddi+mTRkVcXB1Ejjd1
+	 6sA8xrC6H+ZCr/rC3zRv0qHTif65n4Iu/kNcK1aLlioTwux8JFcxFMIdItFx7lzqXE
+	 qJfk8Bv8AEIVTEviBLBl9q6/HEoLO6Ld27k2q1/wPs8NdGuCaluFLLHQLj2MPFqxup
+	 JmeXgWj8utXDmnNb5ewJSMy1XFRL3nvboGR/E2xqSC2oqR6SN+Uy8utNmsxFYhFBFL
+	 4Fn5JRLKYiM0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: ath9k: uninline ar9003_paprd_create_curve() helpers
-Date: Mon, 21 Dec 2026 11:58:39 -0500
-Message-ID: <20261221171316.1184659-604-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: use GNU make rwildcard instead of find
+Date: Mon, 21 Dec 2026 11:58:42 -0500
+Message-ID: <20261221171316.1184659-607-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,340 +77,337 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Hawking Zhang <Hawking.Zhang@amd.com>
 
-[ Upstream commit 763b13f622e2758726e8e3ecaef819db8fa0430a ]
+[ Upstream commit 7b2007715830ff42717bbfe9e45fb70a499a646a ]
 
-ar9003_paprd_create_curve() calls the two helpers, but
-if they get inlined the stack can exceed 1k with clang,
-causing warnings/errors. Mark the two helpers to not be
-inlined due to stack ("noinline_for_stack") to fix that.
+Replace external find calls with GNU Make’s $(rwildcard …)
+to collect files. Depending on ‘find’ can fail if it’s
+unavailable or returns no matches, which left CFLAGS_*
+unset. In that case, floating-point code was built
+with -mno-sse, leading to build failures.
 
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261103164331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out **Linux v7.3.6** tree has a reproducible Clang build
-failure that commit `763b13f622e2` fixes. With ath9k enabled, generic
-KASAN enabled, KASAN stack instrumentation disabled, and a 1,024-byte
-frame limit treated as an error, Clang 21.1.8 rejected
-`ar9003_paprd_create_curve()` with a **1,032-byte frame**. After
-applying the patch, the caller used **112 bytes**, the larger helper
-used **984 bytes**, and the object compiled. [Compiler
-error](/tmp/ath9k-stack-uvQo5C/strict.before.log:1) · [Patched frame
-measurements](/tmp/ath9k-stack-uvQo5C/kasan_nostack.after.su)
+The checkout is Linux 7.3.6. This patch should be backported: it is a
+two-line build fix for AMD display, the buggy `find` logic is still in
+this tree, and a missing `find` leaves DML2 floating-point objects
+without FPU flags so `amdgpu` fails to build.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `wifi: ath9k`. The action is “uninline” two
-  power-amplifier predistortion (PAPRD) calibration helpers to keep
-  Clang’s caller frame within its configured limit.
-- **1.2 Record:** The complete trailers are `Acked-by: Toke Høiland-
-  Jørgensen <toke@toke.dk>`, `Link:` to the November 3 submission, and
-  `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There is no
-  `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or stable
-  `Cc:` trailer. [Commit and exact trailer values](https://kernel.google
-  source.com/pub/scm/linux/kernel/git/ath/ath/%2B/763b13f622e2758726e8e3
-  ecaef819db8fa0430a) · [Submission](https://patch.msgid.link/2026110316
-  4331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid)
-- **1.3 Record:** Berg attributes the diagnostic to Clang inlining the
-  two helpers. The message describes a compile warning or error above 1
-  KiB. It gives no affected release, exact configuration, stack trace,
-  or runtime failure.
-- **1.4 Record:** This is an explicit build fix. The local before-and-
-  after compilation confirms the failure behind the subject line.
+**Step 1.1:** Record: [drm/amd/display] [use / replace] [collect DML2
+sources with GNU make `rwildcard` instead of an external `find`].
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Record: Tags present are only `Signed-off-by: Hawking
+Zhang <Hawking.Zhang@amd.com>` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. There is no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable` on the committed
+text. That absence is expected for a candidate and is not treated as a
+negative signal. Alex Deucher is the amdgpu maintainer.
 
-- **2.1 Record:** One file,
-  `drivers/net/wireless/ath/ath9k/ar9003_paprd.c`, changes by **+6/−4**.
-  Both hunks change private function declarations. [Local
-  source](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419)
-- **2.2 Record:** Hunk 1 marks `create_pa_curve()` `noinline_for_stack`.
-  Its eight 24-element `int` arrays and its curve calculation stay in
-  the helper body. Hunk 2 applies the same annotation to
-  `ar9003_paprd_retrain_pa_in()`, which checks whether the hardware
-  needs retraining. The caller still invokes both helpers in the same
-  order and handles their results the same way.
-  [Caller](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948)
-- **2.3 Record:** This is a compiler stack-frame sizing issue. The
-  annotation expands to `noinline`, giving each helper a separate frame.
-  The compiler enforces `CONFIG_FRAME_WARN` per function. A smaller
-  caller frame alone does not establish a lower peak across the whole
-  call chain. [Annotation](/home/sasha/linux-
-  cve/include/linux/compiler_types.h:264) · [Build
-  flag](/home/sasha/linux-cve/scripts/Makefile.warn:24)
-- **2.4 Record:** The fix is surgical. It introduces out-of-line calls
-  on the calibration path while preserving function bodies, register
-  operations, allocation, and interfaces. The measured limitation is
-  that sufficiently heavy instrumentation can still push the curve
-  helper over 1 KiB.
+**Step 1.3:** Record: If `find` is missing or returns no names,
+`DML2_C_FILES` is empty, the `CFLAGS_*` / `CFLAGS_REMOVE_*` loop never
+runs, and DML2 objects keep the kernel’s no-FPU flags (`-mno-sse` on
+x86, soft-float / general-regs-only elsewhere). Floating-point display
+code then fails to build. No stack trace and no version range are given
+in the message.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a build fix stated as such, not a cleanup
+disguise. The failure mode is a hard build error of `amdgpu` when
+`CONFIG_DRM_AMD_DC_FP` is on.
 
-- **3.1 Record:** Blame traces the curve helper, its arrays, and its
-  call to Felix Fietkau’s `717f6bedcd2d3`, first released in v2.6.36.
-  The retraining helper and its call came from his `381c726c09bb4`,
-  first released in v3.6. Both are ancestors of this checkout. These
-  dates establish source provenance. The first compiler or kernel
-  release to emit the diagnostic is unverified.
-- **3.2 Record:** There is no `Fixes:` target to follow. Blame and
-  release-tag ancestry establish when the affected code arrived.
-- **3.3 Record:** The local file history includes earlier calibration
-  and retraining fixes. Its most recent change was `b3a663f0037d2`, a
-  register-macro change. Upstream also has `0af298e62e5cf`, an
-  allocation-helper conversion in the caller. Neither annotation depends
-  on that conversion.
-- **3.4 Record:** `MAINTAINERS` lists Berg for wireless networking
-  drivers and mac80211, and Høiland-Jørgensen for ath9k. Berg’s path-
-  limited history shows prior wireless driver work. The nearby author
-  history revealed no companion ath9k stack patch. [Wireless
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:18935) · [ath9k
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:22328)
-- **3.5 Record:** The annotation already exists locally. The function-
-  name history search found an older PAPRD change, `36d2943ba738a`,
-  which changed the caller’s allocation flags. The candidate applied and
-  compiled without a prerequisite.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists and external evidence
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/display/dc/dml2_0/Makefile`. Net change is one
+added helper and one replaced assignment (`+2/-1` in the submitted
+diff). No C sources, no API, no behavior change at runtime. Scope:
+single-file build-system fix.
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. Two November 3
-  postings had identical diffs. The earlier subject began `ath: ath9k:`
-  and the later one `wifi: ath9k:`. The later posting matches the commit
-  and received the maintainer’s acknowledgment on November 4. The
-  retrieved thread had one reply, with no objection, requested change,
-  or stable nomination. [Earlier posting](https://lore-
-  kernel.gnuweeb.org/linux-wireless/20261103162555.9462d171c397.I759358d
-  e0d74f858b9410a5db6918cd7e12dd877%40changeid/) · [Later posting and
-  reply](https://lore-kernel.gnuweeb.org/linux-
-  wireless/87pkwkpzup.fsf%40toke.dk/T/)
-- **4.2 Record:** Both postings went to `linux-wireless`. The later one
-  explicitly copied Høiland-Jørgensen. His reply supplies the `Acked-
-  by:` trailer. It makes no testing claim. [Maintainer
-  reply](https://lore-kernel.gnuweeb.org/linux-
-  wireless/87pkwkpzup.fsf%40toke.dk/)
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  archive search found no separate report of this frame warning with a
-  configuration, affected-user count, or runtime incident.
-- **4.4 Record:** Both submissions were standalone, unnumbered patches.
-  Their patch IDs match. The searched wireless archive yielded no later
-  technical revision or required sibling patch.
-- **4.5 Record:** A stable-archive search for
-  `ar9003_paprd_create_curve` returned older chain-mask calibration
-  discussions. I found no stable-specific nomination or objection
-  concerning this frame warning. [Stable archive search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22ar9003_paprd_create_curve%22)
+**Step 2.2:** Record: Before, `DML2_C_FILES` comes from `$(shell find
+$(DML2_ABS_PATH) -name '*.c')`. After, a recursive `rwildcard` built
+from GNU make `wildcard`/`foreach`/`filter` lists the same `*.c` files,
+and the existing `foreach` still assigns `CFLAGS_$(AMDDALPATH)/…` and
+`CFLAGS_REMOVE_$(AMDDALPATH)/…`. The path anchor (`abspath` of this
+makefile) is unchanged. Affected path: makefile parse time for every
+DML2 object, not a runtime error path.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Record: Build-correctness fix. Empty discovery skips FPU
+flags. On x86, `KBUILD_CFLAGS` includes `-mno-sse -mno-sse2`;
+`CC_FLAGS_FPU` is `-msse -msse2`. On arm64, `CC_FLAGS_NO_FPU` is
+`-mgeneral-regs-only`. Without the per-file override, DML2 float code is
+compiled as a non-FPU unit.
 
-- **5.1 Record:** The two modified functions are `create_pa_curve()` and
-  `ar9003_paprd_retrain_pa_in()`.
-- **5.2 Record:** Each has one call site, in
-  `ar9003_paprd_create_curve()`. Its in-tree caller is
-  `ath_paprd_calibrate()`, registered as the `paprd_work` workqueue
-  callback. [Call sites](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948) · [Work
-  registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/init.c:741)
-- **5.3 Record:** `create_pa_curve()` uses `find_expn()` and
-  `find_proper_scale()` during its fixed-point calculation and writes
-  the PA table and gain. The retraining helper reads and updates PHY
-  register fields for AR9485 and AR9330. The caller allocates the input
-  buffer and frees it after both calls. [Curve
-  calculation](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419) ·
-  [Retraining](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:820)
-- **5.4 Record:** `ath_ani_calibrate()` queues PAPRD work when
-  calibration is enabled, calibration data exists, and PAPRD is pending.
-  The worker calls curve creation after training completes for an active
-  transmit chain. The build failure requires neither hardware nor a
-  userspace operation. [Work scheduling](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/link.c:439) · [Worker
-  call](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/link.c:300)
-- **5.5 Record:** Nearby ath11k and ath12k code already uses
-  `noinline_for_stack`. The search found no pre-existing use in ath9k.
-  [ath11k example](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/dp_rx.c:4699)
+**Step 2.4:** Record: The helper is the usual GNU make recursive
+wildcard. On this tree it returns the same 56 `.c` files as `find`, with
+an empty diff. No symlinks under `dml2_0/`, so there is no symlink-loop
+risk. `rwildcard` is not used anywhere else in the tree. Regression risk
+is low: when `find` works, the file list is unchanged; when `find` is
+absent, flags are applied instead of silently skipped.
 
-### Phase 6 — Applicability to the local tree
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both unannotated declarations and their caller are
-  present. The checkout’s `.config` disables both ath9k drivers and sets
-  `CONFIG_FRAME_WARN=2048`. I used separate ath9k-enabled configurations
-  to test the supported build path. [Checkout
-  configuration](/home/sasha/linux-cve/.config:2532)
-- **6.2 Record:** `git apply --check` passed against the checkout. The
-  only difference in this file between the candidate’s parent and local
-  `HEAD` is the caller’s allocation-helper spelling. The patch applies
-  without adjustment.
-- **6.3 Record:** The file-scoped history search found no equivalent
-  stack-frame fix. The unmodified source produced the reported error
-  locally.
+**Step 3.1:** Record: `git blame` shows the `find` line came from
+`18bcc49d879c8` (Prike Liang, 2026-07-23), “Fix DML file discovery for
+out-of-tree builds”, which is an ancestor of `HEAD`. The discovery loop
+itself was added by `4bb2f0721ed8a2` (Rafal Ostrowski, 2026-02-18),
+“Move FPU Guards From DML To DC - Part 2”, also an ancestor of `HEAD`.
+Both are in 7.3.6.
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No `Fixes:` tag. The bug was introduced by
+switching FPU flags from an explicit object list to a generated file
+list in `4bb2f0721ed8a2`. Not applicable as a tag lookup.
 
-- **7.1 Record:** **PERIPHERAL, driver-specific.** The object belongs to
-  `ath9k_hw`. Both `ATH9K` and `ATH9K_HTC` select `ATH9K_HW`, so the
-  compile-time scope includes builds of the shared hardware code.
-  [Object selection](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/Makefile:52) · [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/Kconfig:21)
-- **7.2 Record:** ath9k remains actively maintained. The latest 20 local
-  subsystem commits include November 2026 timer and RCU fixes, while the
-  PAPRD source file itself last changed locally in December 2022.
+**Step 3.3:** Record: Recent history of this makefile is frame-size
+limit tweaks (`fbc988f236a60`, `15814c01ac576`, `0fd5e9ddf362b`,
+`d03d1ac2b0089`) plus `18bcc49d879c8`. None of them replace `find`. The
+candidate is not “patch X/Y”. It sits on top of the absolute-path anchor
+that is already in this tree, and the surrounding lines match, so it
+applies as written.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Hawking Zhang is a long-time AMD display author
+(`drm/amd/display` and `drm/amd/dc` commits in this tree). Alex Deucher
+both signed off and sent the rebased patch. Recent Hawking commits in
+`dml2_0/` specifically were not found; his display commits elsewhere in
+the subsystem are present.
 
-- **8.1 Record:** The affected population is builders compiling
-  `ath9k_hw` with a compiler and configuration that produce an oversized
-  frame. A running adapter is unnecessary to encounter the error.
-- **8.2 Record:** The trigger is deterministic in the reproduced
-  configuration. `CONFIG_FRAME_WARN=1024` requests the diagnostic, and
-  `CONFIG_WERROR=y` makes it fatal. How frequently deployed
-  configurations encounter it is unverified.
-- **8.3 Record:** **HIGH for an affected build** because the required
-  object fails to compile. The evidence establishes a build failure. No
-  runtime stack overflow, crash, or security impact was verified.
-- **8.4 Record:** **High benefit for affected builders, low regression
-  risk.** The patch restores the object build using two private
-  annotations. Hardware behavior and total runtime stack depth were not
-  measured.
+**Step 3.5:** Record: Depends on the `DML2_C_FILES` loop from
+`4bb2f0721ed8a2` and the `THIS_MAKEFILE_PATH` anchor from
+`18bcc49d879c8`. Both are in this checkout. No new helper, config
+symbol, or header is required. GNU make 4.0 is already the documented
+minimum.
 
-The following are individual frame sizes in bytes from Clang 21.1.8
-building the v7.3.6 object with warnings treated as errors.
+## Phase 4: Mailing list
 
-| Tested configuration | Frame limit | Caller before | Caller / curve
-helper / retraining helper after | Object before → after |
-|---|---:|---:|---:|---|
-| x86-64, generic KASAN, stack instrumentation off | 1,024 | 1,032 | 112
-/ 984 / 80 | Failed → passed |
-| x86-64, generic KASAN, stack instrumentation on | 1,024 | 1,336 | 112
-/ 1,272 / 80 | Failed → failed |
-| Same KASAN stack instrumentation | 1,280 | 1,336 | 112 / 1,272 / 80 |
-Failed → passed |
-| x86-64, unsanitized | 1,024 | 952 | 64 / 904 / 40 | Passed → passed |
-| i386, unsanitized | 1,024 | 920 | 36 / 896 / 28 | Passed → passed |
-| x86-64, UBSAN bounds, tested with and without KCOV | 1,024 | 984 | 64
-/ 952 / 40 | Passed → passed |
+**Step 4.1:** Record: `b4 dig` was not usable because the commit is not
+in this tree, so there is no local hash. Lore search found two
+submissions of the same subject:
 
-### Phase 9 — Stable rules and decision
+- v1, Hawking Zhang, 2026-04-16: https://lore.kernel.org/all/20260416125
+  412.29552-1-Hawking.Zhang@amd.com/ — replaces `find` while the path
+  was still `$(FULL_AMD_DISPLAY_PATH)`.
+- Rebase, Alex Deucher, 2026-08-21: https://lore.kernel.org/all/20260821
+  160207.751241-1-alexander.deucher@amd.com/ — same two-line change on
+  top of the absolute-path makefile. This matches the diff under review
+  (`index 5388bf094fbcd`).
 
-- **9.1 Record:** Evidence for backporting is the reproduced build
-  recovery, clean application, small diff, and ath9k maintainer
-  acknowledgment. The principal limitation is the verified 1,272-byte
-  helper frame with KASAN stack instrumentation enabled. The original
-  reporter configuration, prevalence, and runtime stack high-water mark
-  remain unknown.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+No NAK and no newer revision. The subject is in Dave Airlie’s drm pull
+for 7.4-rc1 (2026-10-22), which is after Linux 7.3 (2026-10-18). No
+follow-up reverting or fixing `rwildcard` showed up on lore.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after object builds
-and emitted helper symbols verify the intended compiler behavior. |
-| Fixes a real bug affecting users | PASS | An ath9k-enabled strict
-Clang build fails before and succeeds after. |
-| Important issue | PASS | A reproducible build error is explicitly
-eligible under the local rules. |
-| Small and contained | PASS | Two declarations, one file, +6/−4 lines.
-|
-| No new features or APIs | PASS | Both helpers remain private with the
-same parameters, return types, and bodies. |
-| Applies to this tree | PASS | Clean apply and successful compilation
-on v7.3.6. |
+**Step 4.2:** Record: v1 went to `amd-gfx`, Alex Deucher, and Harry
+Wentland. Carlos Llamas replied on 2026-05-19:
+https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/ with `Tested-
+by: Carlos Llamas <cmllamas@google.com>`. That tag is on the April
+patch, not copied onto the August rebase or the commit text you were
+given.
 
-- **9.3 Record:** The applicable exception is a **build fix**.
-- **9.4 Record:** Backport `763b13f622e2` to the checked-out v7.3.6
-  tree. The demonstrated build recovery justifies the change even though
-  a more heavily instrumented configuration can still exceed 1 KiB.
+**Step 4.3:** Record: Carlos wrote that after `4bb2f0721ed8` his build
+failed at modpost with unresolved soft-float helpers in `amdgpu.ko`
+(`__eqdf2`, `__adddf3`, `__mulsf3`, `__extendsfdf2`, and others; further
+warnings suppressed). He said this patch fixes that. His report is dated
+before `18bcc49d879c8`, so part of what he hit was the out-of-tree path
+bug that this tree already contains a fix for. The August rebase was
+still sent after that path fix, specifically to drop the `find`
+dependency.
 
-### Verification
+**Step 4.4:** Record: Standalone patch, not a series. The only related
+in-tree commit is the earlier path anchor, which this change keeps.
 
-- **Phase 1:** Identified the tree from `git describe HEAD`, `git rev-
-  parse HEAD`, and the Makefile version. Located the candidate by file-
-  scoped subject search and checked its complete message with `git show
-  -s --format=fuller`.
-- **Phase 2:** Checked `git show --numstat`, both diff hunks, the local
-  function bodies, the compiler attribute definition, and Kbuild’s
-  warning flags. `git diff --check` passed.
-- **Phase 3:** Blamed both declarations, the arrays, and both call
-  sites. Checked the introducing commits against local `HEAD` and
-  release tags with `git merge-base --is-ancestor`. Inspected the last
-  20 file changes, function-name searches, Berg’s path-limited history,
-  the allocation conversion, and both maintainer entries.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  thread and compared both raw postings with `git patch-id --stable`.
-  Direct Lore web fetches failed, but `b4` and the archive mirror
-  supplied the messages. Searched the mirror’s wireless and stable
-  indexes for related reports and revisions. [Saved
-  thread](/tmp/ath9k-stack-uvQo5C/thread.mbox)
-- **Phase 5:** Semcode was unavailable. Used `git grep` and source
-  inspection to trace callers, the workqueue registration, scheduling
-  conditions, helper operations, and neighboring uses of the annotation.
-- **Phase 6:** Compared the candidate parent’s file to local `HEAD`,
-  searched local file history for equivalent changes, and ran `git apply
-  --check`. Applied the patch in a temporary build tree and confirmed
-  the checkout’s driver file was unchanged.
-- **Phase 7:** Read ath9k Kconfig and Kbuild object selection. Compared
-  the last 20 subsystem commits with the last change to the affected
-  file.
-- **Phase 8:** Built the object before and after with `-fstack-usage` in
-  the configurations tabulated above. Repeated the decisive 1,024-byte
-  build without the measurement flag and confirmed the same failure
-  followed by success. `llvm-nm` confirmed both private helper symbols
-  in the patched object. [1,024-byte failure](/tmp/ath9k-stack-
-  uvQo5C/strict.before.log:1) · [Residual KASAN-stack
-  failure](/tmp/ath9k-stack-uvQo5C/kasan.after.log:1) · [1,280-byte
-  build result](/tmp/ath9k-stack-uvQo5C/kasan1280.after.log:1)
-- **Phase 9:** Read the checked-out stable rules and verified the
-  candidate is an ancestor of the Torvalds `origin/master` ref. Testing
-  covered the affected object. A full kernel build, hardware
-  calibration, and runtime stack-depth measurements were outside the
-  verified results.
+**Step 4.5:** Record: No stable-list thread for this subject. The lore
+stable query returned nothing useful.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: No C function changes. The makefile symbols
+touched are `rwildcard`, `DML2_C_FILES`, and the existing `CFLAGS_*` /
+`CFLAGS_REMOVE_*` assignments driven by `DML2_RELATIVE_O_FILES`.
+
+**Step 5.2:** Record: `drivers/gpu/drm/amd/display/dc/Makefile` adds
+`dml2_0` to `DC_LIBS` only under `CONFIG_DRM_AMD_DC_FP`, then `include`s
+`dc/dml2_0/Makefile`. `drivers/gpu/drm/amd/display/Makefile` is included
+from `drivers/gpu/drm/amd/amdgpu/Makefile` when `CONFIG_DRM_AMD_DC` is
+set. The result is per-object `CFLAGS` on the `amdgpu` link.
+
+**Step 5.3:** Record: Callees are GNU make builtins (`wildcard`,
+`foreach`, `filter`, `patsubst`, `eval`). The external `find` process
+goes away.
+
+**Step 5.4:** Record: Reachable for any build with
+`CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
+`DRM_AMD_DC_FP` when `ARCH_HAS_KERNEL_FPU_SUPPORT` is set (x86 selects
+that unconditionally). This is a normal distro amdgpu build, not an
+obscure option.
+
+**Step 5.5:** Record: `dc/dml/Makefile` still sets FPU flags with an
+explicit object list and does not call `find`. The only `$(shell find
+…)` in the display driver is this one line. Other in-tree `find` uses
+(`usr/include`, DT bindings, firmware) are not on the amdgpu compile
+path.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Line 65 is still
+`DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')`. The bug is
+present. It dates from February 2026 (`4bb2f0721ed8a2`), well before 7.3
+(2026-10-18).
+
+**Step 6.2:** Record: Clean apply. The August patch context
+(`THIS_MAKEFILE_PATH`, the `find` line, and the following `CFLAGS_`
+overrides) matches the current file. Later edits in this file only
+changed the frame-size limit block above that section (`fbc988f236a60`,
+2026-10-01).
+
+**Step 6.3:** Record: `18bcc49d879c8` is already here and fixes the out-
+of-tree case where `FULL_AMD_DISPLAY_PATH` made `find` look in the wrong
+directory. It does not remove the `find` dependency. Including this
+makefile from another directory with `find` on `PATH` still lists 56
+files. With `find` removed from `PATH`, make prints `find: No such file
+or directory` and `DML2_C_FILES` is empty (`FINDN=0`) even though
+`DML2_ABS_PATH` is correct. That empty list is the bug this patch still
+fixes in 7.3.6.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: DRM amdgpu display core
+(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT. `amdgpu` is the
+in-tree driver for current AMD GPUs, and DC is default-on. Not core
+mm/sched, and not a staging driver.
+
+**Step 7.2:** Record: The makefile is actively changing through 2026
+(DCN6 sources, FPU-flag rework, frame-limit fixes). The bug is in that
+new discovery logic, not in long-stable code from years ago, but the
+logic is already in this release.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Anyone building `CONFIG_DRM_AMD_DC_FP` (default
+when amdgpu DC is enabled and the arch has kernel FPU support). Runtime
+users are unaffected; the bug is compile-time.
+
+**Step 8.2:** Record: Trigger is “`find` is not on `PATH` during
+makefile parse”, or `find` returns no names. `findutils` is not listed
+in `Documentation/process/changes.rst`. A normal distro has `find`, so
+this is not every build. Hermetic or minimal `PATH` builds hit it every
+time. It is not a userspace-triggerable runtime bug.
+
+**Step 8.3:** Record: Build failure of `amdgpu.ko`. On soft-float arches
+the mailing list shows modpost undefined references (`__eqdf2` and the
+rest). On x86 the same missing flags leave objects under `-mno-sse`.
+Severity for affected builders: the driver does not build. Not a runtime
+oops.
+
+**Step 8.4:** Record: Benefit is high for those builds and zero at
+runtime. Risk is very low: two makefile lines, file list verified
+identical to `find` on this tree (56 files, empty `diff`), no lock or
+API change. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real build break of a default-on driver; mechanism
+reproduced on this makefile (`find` missing → 0 files → no `CFLAGS_*`);
+upstream maintainer sent it after the out-of-tree path fix and it landed
+in 7.4; Google `Tested-by` on the same approach with a concrete modpost
+failure; tiny and equivalent when `find` works; code and prerequisites
+are in 7.3.6; clean context match.
+
+Against: the May 2026 report predates `18bcc49d879c8`, so that
+particular out-of-tree miss is already fixed here; systems with `find`
+installed do not change behavior; no stable nomination and no second
+test of the August rebase. Those do not remove the remaining `find`-not-
+present failure.
+
+Unresolved: Carlos’s environment was not reproduced, so it is not proven
+that his May failure was “`find` missing” rather than the relative path.
+That does not weaken the failure mode reproduced here.
+
+**Step 9.2:**
+
+1. Obviously correct and tested? PASS. Same 56 files as `find` on this
+   tree. Carlos tested the April version; the August version is the same
+   discovery function on the path anchor this tree already has.
+2. Fixes a real bug that affects users? PASS. Empty discovery drops FPU
+   flags and the amdgpu build fails.
+3. Important issue? PASS as a build error (stable rules list build
+   errors explicitly). Not a runtime crash.
+4. Small and contained? PASS. One makefile, two lines of logic.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The pre-change lines are present.
+
+**Step 9.3:** Record: Build fix. Not a device ID, quirk, DT update, or
+documentation change.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The out-of-tree path fix
+already here does not cover a missing `find`, and that case still strips
+FPU flags from every DML2 file.
+
+Verification:
+
+- [Phase 1] Commit text parsed: only two `Signed-off-by` lines; bug
+  described as unset `CFLAGS_*` and `-mno-sse` build failure.
+- [Phase 2] Diff is the `find` line in
+  `drivers/gpu/drm/amd/display/dc/dml2_0/Makefile` replaced by
+  `rwildcard`.
+- [Phase 2] Local `make` comparison: `find` and `rwildcard` both list 56
+  `.c` files, `diff` empty. No symlinks under `dml2_0/`.
+- [Phase 3] `git blame`: discovery loop from `4bb2f0721ed8a2`; absolute
+  path and current `find` line from `18bcc49d879c8`.
+- [Phase 3] `git merge-base --is-ancestor` for both commits against
+  `HEAD`: both are ancestors.
+- [Phase 4] Lore v1: https://lore.kernel.org/all/20260416125412.29552-1-
+  Hawking.Zhang@amd.com/
+- [Phase 4] Lore rebase matching this diff: https://lore.kernel.org/all/
+  20260821160207.751241-1-alexander.deucher@amd.com/
+- [Phase 4] Carlos Llamas `Tested-by` and modpost symbols:
+  https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/
+- [Phase 4] Subject appears in the drm 7.4-rc1 pull (2026-10-22). No
+  later lore fix for `rwildcard`. No stable-list hit.
+- [Phase 5] `dc/Makefile` includes `dml2_0` only under
+  `CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
+  `DRM_AMD_DC_FP` when the arch has kernel FPU support
+  (`arch/x86/Kconfig` selects `ARCH_HAS_KERNEL_FPU_SUPPORT`).
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Current makefile line 65 is
+  still `$(shell find ...)`.
+- [Phase 6] Including that makefile from another directory with `find`
+  on `PATH` yields `NFILES=56`. With `find` not on `PATH`: `make: find:
+  No such file or directory` and `FINDN=0` while `DML2_ABS_PATH` is
+  still the real source directory.
+- [Phase 6] `Documentation/process/changes.rst` does not list `find` as
+  a required tool. x86 `KBUILD_CFLAGS` adds `-mno-sse`; `CC_FLAGS_FPU`
+  is `-msse -msse2`.
+- [Phase 8] Failure mode is a build break, confirmed by the makefile
+  experiment and by the mailing-list modpost errors. A full `amdgpu`
+  rebuild with `find` removed was not run.
+- UNVERIFIED: Whether Carlos’s May 2026 failure was specifically a
+  missing `find` or the relative-path bug fixed later by
+  `18bcc49d879c8`.
 
 **YES**
 
- drivers/net/wireless/ath/ath9k/ar9003_paprd.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/display/dc/dml2_0/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
-index 83d993fff695e..15945689c0899 100644
---- a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
-+++ b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
-@@ -416,7 +416,8 @@ static inline int find_proper_scale(int expn, int N)
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
+index 289bac08c82c1..edacc15dfc2ee 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
+@@ -62,7 +62,8 @@ subdir-ccflags-y += -I$(FULL_AMD_DISPLAY_PATH)/dc/dml2_0/dml21/src/dml2_cga/
+ THIS_MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
+ DML2_ABS_PATH := $(patsubst %/,%,$(dir $(THIS_MAKEFILE_PATH)))
  
- #define NUM_BIN 23
+-DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')
++rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$(2)) $(filter $(subst *,%,$(2)),$d))
++DML2_C_FILES := $(call rwildcard,$(DML2_ABS_PATH)/,*.c)
  
--static bool create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
-+static noinline_for_stack bool
-+create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
- {
- 	unsigned int thresh_accum_cnt;
- 	int x_est[NUM_BIN + 1], Y[NUM_BIN + 1], theta[NUM_BIN + 1];
-@@ -817,9 +818,10 @@ void ar9003_paprd_setup_gain_table(struct ath_hw *ah, int chain)
- }
- EXPORT_SYMBOL(ar9003_paprd_setup_gain_table);
- 
--static bool ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
--				       struct ath9k_hw_cal_data *caldata,
--				       int chain)
-+static noinline_for_stack bool
-+ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
-+			   struct ath9k_hw_cal_data *caldata,
-+			   int chain)
- {
- 	u32 *pa_in = caldata->pa_table[chain];
- 	int capdiv_offset, quick_drop_offset;
+ # FPU flags step 2: Convert to .o and make paths relative to $(AMDDALPATH)/dc/dml2_0/
+ DML2_RELATIVE_O_FILES := $(patsubst $(DML2_ABS_PATH)/%,dc/dml2_0/%,$(patsubst %.c,%.o,$(DML2_C_FILES)))
 -- 
 2.53.0
 
