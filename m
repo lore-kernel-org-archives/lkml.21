@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839118;
-	b=YugtamiqgtE5B8yCg5apEiXZuaxqh64h+9PLsfAxvn9KE7HI4e05A2sjLYcIpaa6t5m9
-	 UIeKWTOqyeh6bBw0WmmFLPfEq73uk0y38DTlgB7lTb2zMJ4QlzNzka7wL4g2EL2YDvRqX
-	 2DF0Z4j0QghxIn7n7zimt7cbhSPU/G5Z62qSiDc5uzyzLGH8iyvku3V3xm3ip1LBNCiyP
-	 l+J8K1KLHblxKJChtnrWdDE6zoRbmZBzSdiQYPRnI3HxtmDk3yS5faVjXfe98K4aMpd//
-	 CoZtK3BQ6tObvZr5o/dMzYGB8fP6G9gNxW5Iuhh2HoYPhlsY2w8KYda95hm/wErH5UQ==
+	t=1797839120;
+	b=ywKtMXi/h6VVOWVm8a9m6hWo4fM86F+EJsQi5hoH++kVPBvPuIxI03GBFfoT4089N+/K
+	 ok0ZrUdhbAu93aK18fkGPr08DZoAigDlzvWzeX3Q/tuyM7xUO0GBFDembYNRGP5Q+kg12
+	 nOXf7E+RnIR3Wv9Cw0BrDe0zfXeIbiKHJdO4qNeQj7Ov8JCz8hUh+CVBJH9u3qKNWOF6n
+	 JOmeurpg+bovvh1X0WSDH3UThAY/c3rxv3BdvNej9uj7wGhuJYbP5aPRRIVGM/kVzmZW5
+	 Cux7jvUjfn87xZWujkr2tNSNqNr7ciBVu/0egerSQNku7iPDWnV0veq74Rt5XW2BkGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839120;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VUeAwryLzoAe/HlLeVC2LPJfWuOnUV7XvOqQiI4GdEQ=;
-	b=PSmZ/yJEGOlfAYCD/dTclHzjhV+iMixg9sYPW2Lonzc7vaONVdRzmcqPYF2Eg7VNe3Zf
-	 9jUaWD032Rq2siyafiX1Apztso1y9rJo2QPeryj+4IkQvh5ao17st1rYbcMnd7haaO7Ob
-	 z0h7qXpIOIErbqLG4sXfMyivOqA0tqFAXUmofsc5RSuZ3u+BdzDws4la+vhtaAkzjcYtS
-	 ymMT7wVoDLEsHk9yMlOzoZdbngcJ5GiasOyoUqVs0qF6bcPSw2x1MhAN8zhxQPv9X/GZg
-	 Bb2jxH0zAA5TZI4EpDFxMZtjbDTMGrh7SMktiOAbKHBrv6wU47Bl+eNMlMeXf9QoARw==
+	bh=Bv4/zullcfqvye8IKSIoy2dhIJV5tHCDz4m3tMlSZbE=;
+	b=HHkllJALDY2XHPz6iCcw1zocWZKjoMIxay4NHjMMWnWOBLY94O+/zoJOIOyEiJKTLA7o
+	 EZXgNlcr3scSpn7TpKyTjsaFq/xW4nQSoBB73kpHhwyr61IqtSqGlpS75IZ7ZMn6cA+xl
+	 1jZdZHq6yqRJZG22KlHMX8MS7cleLru1RXEGLOe65enDcOk98OmgksLxCbR98jGpOcCql
+	 klLQDNe9ZhL2NahZpBsVPpDf0YtHm7rvwGMfroTQ5LW0q2tKXnkhRP4Q1P2FSV9Ws7vWb
+	 xlAzNo/7Q+t7TUCkaujZoSxXV4Jzm2QPr3S0kDF8oif9sGCjzfFZQeVeGxgzdb/HoHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YSHFcMTq;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2iUotNk;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843F6606A337
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 843F6606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0003606A698
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0003606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YSHFcMTq
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efa726c156so108164f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:45:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2iUotNk
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8323bf3fso3678635e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:45:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797839117; x=1798443917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797839118; x=1798443918; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VUeAwryLzoAe/HlLeVC2LPJfWuOnUV7XvOqQiI4GdEQ=;
-        b=YSHFcMTqFGTfdKy/oP3sGMU7c1oadBzUca1BrSiBwDMHMkzmpoAJt0m+kflW5yfYfV
-         IVHaAPT00jXJwzTCiq9s1Mb4h+1CgaKhnTIB04YvNYFTXfVUeHT6tr+Q/qXQ0WAvAA7J
-         C27j2FZWsf6/Y1SON9oA6NasYcdESEtZUQb/n8GsG/OtWlYe92bl/eWJI7UI7d+CF0Bu
-         S/TJ7zFYZt5cPIEbPdN0Xa13VGxA2l3ehQcXrb5IJS51LDL2yoH5WDPI/Bmf65QLxa8p
-         n8aAo7DvSjA2FrNifHgYTZizOaHZ0WtU3h41cjWZGQf2ijJAVBeIoExMbz18cnw+kqwu
-         hWSA==
+        bh=Bv4/zullcfqvye8IKSIoy2dhIJV5tHCDz4m3tMlSZbE=;
+        b=i2iUotNkbpsIxBCFDr7nUFZsClZhA6nfBLBKBT2b3wO9byrzzrl2ksJN5MqnewpVVY
+         0LZJXet4cR3C2dotTBAWhFVlVPu3ROP/ZiYvQGWP3Ohm8fOjTevVPjCg0E36qPsRY69e
+         uVWRtksNg6oFcNf+AZ/gO0Pe4FfOdLas6Eb77YBNHF5CM4cYLpuP1tR7rNjb/ClDM6bH
+         EB2GGM5+r5aUYjeq6qbSukJS4Q+/GGRCittIG2S1yraS5qIAUUtsmvQg1SFC/ILHKuGQ
+         qSykw/ElF9G+mU8s8m62fiRT7JQDPSTcZWeLcjO8h7F/sK5D+h8QGJ/p9Hzv39P0zB7F
+         aQpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839117; x=1798443917;
+        d=1e100.net; s=20260707; t=1797839118; x=1798443918;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VUeAwryLzoAe/HlLeVC2LPJfWuOnUV7XvOqQiI4GdEQ=;
-        b=qHbdp+TvSll30+DWUNOWsSlb+CJ1SJ76TUMgZ/iGqcziatzX8XwkJXitCquV9Za34C
-         HwgvfW53YsGoCH10eOdXcEPbsgQuXBDeZuQDM9JH5FLZejeg0OQZRzJmtscBxkOwt7Ia
-         UZZE+oMquRDRyWOtr3VnR7/HWMgE3HvhKQ1Vc75oZ9zphHCKCMFWeWSAPqr3VbEqd4nz
-         eI9emyeCcnIciBYYe3o5pSg7tHi9+svDAa9fE9nHemDv2Baf9TiYyoFQ/ohYeNkx8WyM
-         Om1hVN+twLQwUpYKsiVhTHi2dEf+a8pWfczOenuu0uD8tp3Ho0XMYLnJAU/51inLIdzY
-         85hA==
-X-Forwarded-Encrypted: i=1; AL+hErG/Kb2E+/YOLerDyyI/lre2ZGOqnOS+ZKpFY6pV06/HeTOueXsHA1T7vKFlbAB+ytadPRzf2AQU9HRfpVo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGmnBgQBXKRBfdUYzxBxLuvFsjo2Iubr2K6AGIVmsTrlDbxgNW
-	Kiq1GeizJub/Wl010yV/yvhVowFmm4MnMPc+klcRjhpmlRvJHK0etFx1HckSese6NBI=
-X-Gm-Gg: AZFdTZda3W2H8MfCzZotrt7Dw0adaRRBwLjtOrQRojqjRsQV6x1+tkah6gx7VJ5qvK1
-	MvyEbi2rlqnMB0ZCgMRcUZYtCvc7wpFuEC4UDzKTA0NHedIFCOPtd3QmOCQu1XBl3ABOvYVq90q
-	2cgWoGOHOqM1rBm4EIMwutBYxVjZbwvB3Eowh5U6sMXsukEi8O9vcLZ6jEaK+S2ayUA7bKKtjvN
-	D/78zSSdC9JSk/DN3H5umgK70rpK6rmV3KPx0anAaV5oIxsr+7V7Aqsk0E3NXlDj7NePEwg4iRI
-	38SvwMHG/q+JPxWl1jKCdgWwIFkyUEb3OTkLiOl4sY9V4OCRLQppIjCE3Z/4YXIivyIjQlJDjfn
-	lS4qJkrAUlDuU9dBrHz4x1GS4yGCy6dYfMrWT/JsrD70k+TsRK2K5L7pBRWsiddNzDpvvbo897d
-	zEu0vs0Cxkd6lAxFU9iBWmdB1aY10q+pnsyrKbAXfgXORieiyurrEbOw4JndIfbfQsGdmSVCwWH
-	xCCr41GS6oRUyJHHus66zt5vq0VmcG3F0rr0lgZ3t3ZzCxBaZADtk3ZD7xTcxXIONUrT8nVRxg1
-	f1PIdlR8Nx3oJuaiB1YyTQjjle+o/xP1v00p/JclmYoWBt5H3IPKZrknYPJRIeCGhxqavtNUeos
-	RuIwZIpCQ9l2g10mn81x9WehKYp/YbrkD2mYobGBfW5ChgZdVFdGqxx68XTqBTyj05rosWdBf+y
-	t/iQrbovYHQbBe7gVjnddzTQYoEkZKi4zMr61MH/ITqHvIFP1CvW4VSI47rbE7qLe/UAgnFQfge
-	vwhaF+MEfPQaMMKGrOa
-X-Received: by 2002:a05:600d:82c6:b0:4bd:bc2e:8baf with SMTP id 5b1f17b1804b1-4bdbc3dd068mr54666415e9.2.1797839116874;
-        Sun, 20 Dec 2026 23:45:16 -0800 (PST)
+        bh=Bv4/zullcfqvye8IKSIoy2dhIJV5tHCDz4m3tMlSZbE=;
+        b=CQHTR7ru15TlQ9fx4ameEduVgBNcuYNbFzxTuyO7cCSE4vBY1YUUHBkafs+IAXZcwq
+         4ZLvI7d4mU+4ImrsfJ9FGD3xBOAzuQJxeZwCtdrO6Sac1I/xmAj1JUtNwxFAsekhDj2S
+         gWPFe99cdjYfP9HUmVYVANkh6q3aakXK8cqIx+yOj9J4rcdthwfW5Rf6kmF41OJ4hrPz
+         ZBXlTv8pONJzHY1KTOcTbFAdf7CME3Y78pq6hFHghQVD/pDbseIIim28c8PhjgpvRnfP
+         iLydXhMiiz2V+ffihvUTOZlY4XWMq8CDTwtXN6lU6gmHgmh6sabh6230u8iNyGNvLrw2
+         QMLA==
+X-Forwarded-Encrypted: i=1; AL+hErH4H7WS5Q/VMHSbls+SbPesx2tFrMiyaC6s8PJBGH78yLc8n2cZnd+Mkx+QACKDgNNVY4+lx7H8b0R7muw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEebAOq6JO88WhLi4/1aOKzQOzD4je+Rhr7SW+0bHVsLkSlmz8d
+	J1gwTnBcnL5wJu4tDz2kcD1nu7LV+MBApCOGhN2XwyNEC3jIe/FWN4aO
+X-Gm-Gg: AZFdTZfcjAjSd4+EGzxp7/bAOWXjJsocWA+2JTENu0b38cYgd0UgZ/3PeGyeTFXwaMl
+	hvyllPFs+RmSMQGwcWgfh+MV8hEh71ZzUvGbuVHzIdMGkf6s2QQz8GTQCIr2udY3Q/dcG2RRyhm
+	fv83t5aap8d58gf/2QJCGcajr8DvbylIPvK8oE4r1szwuSjNZ+CsndHToYdXrR5X8cCziK78iGB
+	98L/0OXiO6oNmDYK8mGUC4LQ6voWlQzmSey8FdhdrjWxn7P4dlO6NPLtTE5iUMC5qCWRo0rL5Mz
+	hNpYrmKAWKOMTcctIq9E/n9HlVLNEDsxjMQd9fk/HSwsmFmkwD59oL0GyDY7iDXvswstXMWM030
+	aVg68ukFAzp67IAu2wh7Gfc041XANEljo1ebESHAX1FA+Dk7KrXacjaGYyv0SQfkgS4bUE6CDqh
+	A2eBCgGBAeJVV+sc+upOL0gfIPD89KVFwJbD7H12K1zTHwjk9zUGPcM9DBiHrEv93Bl/qCKmqIh
+	qfSkra4G5hjm5JoX0aZ2PoVN2b8d8ubjlowIXqbaaSiWp3Rsh3XphTCR3c9OuwUf36et+SedqxX
+	UX1AhGj7kAQbBI64vh4u/MhxNNBp6IizsLwW0bMx4A4WP17TrAGV+g4dPRsRmRfaqPI/rnSiQjo
+	R8NM9q3GlwZhxbU15yFvh3DjwX7dFyeH8dz0xfvwbOS4AOCPyEHri7EQaUj6KKRRD7L0vRt9hpT
+	7jK13J3qAxy4/XAicjxD8Haa/rDRt9JoCUAChtMZU4CSAQSwqPx1r8zanDBJ7ExCG9l7NhPTb5w
+	xVhItxltCeQmx2H5Z2L
+X-Received: by 2002:a05:600c:4e92:b0:4bd:9efd:c3a4 with SMTP id 5b1f17b1804b1-4bdb247b66dmr99105185e9.0.1797839118048;
+        Sun, 20 Dec 2026 23:45:18 -0800 (PST)
 Received: from esteban.home ([2a01:e0a:acb:e8a0:85ee:7fb6:d37:aa58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm146264315e9.12.2026.12.20.23.45.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm146264315e9.12.2026.12.20.23.45.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:45:15 -0800 (PST)
+        Sun, 20 Dec 2026 23:45:17 -0800 (PST)
 From: Antoine Pichot <antoine.pichot@gmail.com>
 To: Brian Norris <briannorris@chromium.org>,
 	Francesco Dolcini <francesco@dolcini.it>
@@ -90,9 +90,9 @@ Cc: Antoine Pichot <antoine.pichot@gmail.com>,
 	Sebastian LUCAS <sebastian.lucas@actia.fr>,
 	David Lin <yu-hao.lin@nxp.com>,
 	Sascha Hauer <s.hauer@pengutronix.de>
-Subject: [PATCH wireless-next 3/6] wifi: mwifiex: retry and time out an unanswered authentication
-Date: Mon, 21 Dec 2026 16:45:06 +0900
-Message-ID: <20261221074510.27297-4-antoine.pichot@gmail.com>
+Subject: [PATCH wireless-next 4/6] wifi: mwifiex: do not take a firmware error for an association
+Date: Mon, 21 Dec 2026 16:45:07 +0900
+Message-ID: <20261221074510.27297-5-antoine.pichot@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221074510.27297-1-antoine.pichot@gmail.com>
 References: <20261221074510.27297-1-antoine.pichot@gmail.com>
@@ -107,20 +107,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a laptop returns to an access point it has just left, reconnecting
-sometimes takes 5 seconds or more.
+When a laptop switches access point during a download, the driver
+sometimes reports a connection that the wifi chip failed to make, and
+the laptop waits for nothing before it tries again.
 
-With host MLME the firmware sends an authentication frame once. When the
-AP does not answer, the driver neither repeats it nor tells cfg80211, so
-wpa_supplicant waits for its own timeout. This patch sends the frame up
-to 3 times, 200 ms apart (1 s for SAE, all within the 2.4 s the firmware
-listens on the channel), and reports cfg80211_auth_timeout() when the
-firmware stops listening, as mac80211 does.
+When the firmware cannot associate because of an internal error, it
+answers with status_code 0 and a_id 0xffff. The driver only checks
+status_code, so it takes this for a success. This patch also checks
+a_id, and returns an error to cfg80211 whenever an association fails
+without a response frame to report, so wpa_supplicant tries again at
+once instead of waiting for its timeout. It also reads a frame header
+only from a response long enough to hold one. The comment above
+mwifiex_ret_802_11_associate() says status_code is 1 after an internal
+failure; this firmware sends 0.
 
-Tested on a PCIe 88W8897: returning to the AP just left after an upload
-on a WPA2 network, the login failed in 9 of 19 tries before, 2 of 50
-after. An unanswered SAE confirm is not answered on retry either, but
-the timeout report cut the time offline from 8.2 s to about 5.5 s.
+Seen on a PCIe 88W8897 in 8 of 195 associations during a download, on a
+WPA2 network. Without host MLME the firmware returns the same error (3
+times in 500 switches during a download), and the driver took it for an
+association too: wpa_supplicant waited 10 s and the laptop was offline
+about 14 s each time. With this patch, without host MLME, the one real
+case was over in 6.4 s, and 23 of 23 simulated ones were reported to
+wpa_supplicant within 22 ms.
 
 Found, written and tested with an AI coding assistant (Claude Code with
 Claude Opus 5.5 and Claude Fable 5.2) under my direction; I reviewed the
@@ -129,179 +136,81 @@ patch and the test results.
 Fixes: 36995892c271 ("wifi: mwifiex: add host mlme for client mode")
 Signed-off-by: Antoine Pichot <antoine.pichot@gmail.com>
 ---
- .../net/wireless/marvell/mwifiex/cfg80211.c   | 64 +++++++++++++++++++
- drivers/net/wireless/marvell/mwifiex/decl.h   |  7 ++
- drivers/net/wireless/marvell/mwifiex/main.h   |  5 ++
- .../net/wireless/marvell/mwifiex/sta_event.c  |  5 ++
- drivers/net/wireless/marvell/mwifiex/util.c   |  2 +
- 5 files changed, 83 insertions(+)
+ .../net/wireless/marvell/mwifiex/cfg80211.c   |  4 ++++
+ drivers/net/wireless/marvell/mwifiex/join.c   | 20 +++++++++++++++----
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index 61ef682a3fd0..de09876961fd 100644
+index de09876961fd..5cf7e96dacfb 100644
 --- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
 +++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -2181,6 +2181,53 @@ static int mwifiex_cfg80211_start_ap(struct wiphy *wiphy,
- 	return -1;
- }
+@@ -4624,6 +4624,10 @@ mwifiex_cfg80211_associate(struct wiphy *wiphy, struct net_device *dev,
  
-+/* The firmware sends an authentication frame only once */
-+static void mwifiex_auth_retry_work(struct wiphy *wiphy,
-+				    struct wiphy_work *work)
-+{
-+	struct mwifiex_private *priv =
-+		container_of(work, struct mwifiex_private,
-+			     auth_retry_work.work);
-+	struct sk_buff *skb;
-+
-+	if (!priv->auth_waiting ||
-+	    test_bit(MWIFIEX_SURPRISE_REMOVED, &priv->adapter->work_flags))
-+		return;
-+
-+	/* The firmware does not listen on the channel any more */
-+	if (!(priv->auth_flag & HOST_MLME_AUTH_PENDING)) {
-+		priv->auth_waiting = false;
-+		mwifiex_dbg(priv->adapter, MSG, "auth: timeout with %pM\n",
-+			    priv->auth_bssid);
-+		cfg80211_auth_timeout(priv->netdev, priv->auth_bssid);
-+		return;
-+	}
-+
-+	if (priv->auth_tries_left <= 0)
-+		return;
-+
-+	skb = skb_copy(priv->auth_retry_skb, GFP_KERNEL);
-+	if (!skb)
-+		return;
-+
-+	mwifiex_dbg(priv->adapter, MSG, "auth: no answer, sending it again\n");
-+	mwifiex_queue_tx_pkt(priv, skb);
-+
-+	if (--priv->auth_tries_left > 0)
-+		wiphy_delayed_work_queue(wiphy, &priv->auth_retry_work,
-+					 priv->auth_alg == WLAN_AUTH_SAE ?
-+					 MWIFIEX_AUTH_TIMEOUT_SAE :
-+					 MWIFIEX_AUTH_TIMEOUT);
-+}
-+
-+static void mwifiex_stop_auth_retry(struct mwifiex_private *priv)
-+{
-+	wiphy_delayed_work_cancel(priv->wdev.wiphy, &priv->auth_retry_work);
-+	priv->auth_waiting = false;
-+	kfree_skb(priv->auth_retry_skb);
-+	priv->auth_retry_skb = NULL;
-+}
-+
- /*
-  * CFG802.11 operation handler for disconnection request.
-  *
-@@ -2196,6 +2243,8 @@ mwifiex_cfg80211_disconnect(struct wiphy *wiphy, struct net_device *dev,
- 	if (!mwifiex_stop_bg_scan(priv))
- 		cfg80211_sched_scan_stopped_locked(priv->wdev.wiphy, 0);
+ 	cfg80211_put_bss(priv->adapter->wiphy, req->bss);
  
-+	mwifiex_stop_auth_retry(priv);
++	/* Without a response frame nothing will be reported later */
++	if (ret && !priv->assoc_rsp_size)
++		return -EIO;
 +
- 	if (mwifiex_deauthenticate(priv, NULL))
- 		return -EFAULT;
+ 	return 0;
  
-@@ -3168,6 +3217,8 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ ssid_err:
+diff --git a/drivers/net/wireless/marvell/mwifiex/join.c b/drivers/net/wireless/marvell/mwifiex/join.c
+index 259140395d35..fb844e24f45e 100644
+--- a/drivers/net/wireless/marvell/mwifiex/join.c
++++ b/drivers/net/wireless/marvell/mwifiex/join.c
+@@ -661,6 +661,7 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
+ 	struct ieee_types_assoc_rsp *assoc_rsp;
+ 	struct mwifiex_bssdescriptor *bss_desc;
+ 	bool enable_data = true;
++	bool fw_error;
+ 	u16 cap_info, status_code, aid;
+ 	const u8 *ie_ptr;
+ 
+@@ -674,7 +675,10 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
+ 		struct ieee80211_mgmt *hdr;
+ 
+ 		hdr = (struct ieee80211_mgmt *)&resp->params;
+-		if (!memcmp(hdr->bssid,
++		/* A short response is no frame, the rest of the buffer is old */
++		if (le16_to_cpu(resp->size) >= S_DS_GEN +
++		    offsetofend(struct ieee80211_mgmt, u.assoc_resp.aid) &&
++		    !memcmp(hdr->bssid,
+ 			    priv->attempted_bss_desc->mac_address,
+ 			    ETH_ALEN))
+ 			assoc_rsp = (struct ieee_types_assoc_rsp *)
+@@ -690,6 +694,13 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
+ 	status_code = le16_to_cpu(assoc_rsp->status_code);
+ 	aid = le16_to_cpu(assoc_rsp->a_id);
+ 
++	/* On an internal error the firmware returns no frame, but a_id 0xffff
++	 * and the reason in cap_info. status_code can be 0 then.
++	 */
++	fw_error = aid == 0xffff;
++	if (fw_error && !status_code)
++		status_code = WLAN_STATUS_UNSPECIFIED_FAILURE;
++
+ 	if ((aid & (BIT(15) | BIT(14))) != (BIT(15) | BIT(14)))
+ 		dev_err(priv->adapter->dev,
+ 			"invalid AID value 0x%x; bits 15:14 not set\n",
+@@ -723,13 +734,14 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
+ 				mwifiex_dbg(priv->adapter, ERROR,
+ 					    "ASSOC_RESP: UNSPECIFIED failure\n");
+ 			}
+-
+-			if (priv->adapter->host_mlme_enabled)
+-				priv->assoc_rsp_size = 0;
+ 		} else {
+ 			ret = status_code;
+ 		}
+ 
++		/* There is no frame to pass on */
++		if (priv->adapter->host_mlme_enabled && fw_error)
++			priv->assoc_rsp_size = 0;
++
+ 		goto done;
  	}
  
- 	INIT_DELAYED_WORK(&priv->dfs_cac_work, mwifiex_dfs_cac_work_queue);
-+	wiphy_delayed_work_init(&priv->auth_retry_work,
-+				mwifiex_auth_retry_work);
- 
- 	priv->dfs_chan_sw_workqueue = alloc_workqueue("MWIFIEX_DFS_CHSW-%s",
- 						      WQ_HIGHPRI | WQ_UNBOUND |
-@@ -3237,6 +3288,8 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
- 	if (priv->sched_scanning)
- 		priv->sched_scanning = false;
- 
-+	mwifiex_stop_auth_retry(priv);
-+
- 	mwifiex_stop_net_dev_queue(priv->netdev, adapter);
- 
- 	skb_queue_walk_safe(&priv->bypass_txq, skb, tmp) {
-@@ -4446,6 +4499,17 @@ mwifiex_cfg80211_authenticate(struct wiphy *wiphy,
- 	mwifiex_dbg(priv->adapter, MSG,
- 		    "auth: send authentication to %pM\n", req->bss->bssid);
- 
-+	mwifiex_stop_auth_retry(priv);
-+	priv->auth_retry_skb = skb_copy(skb, GFP_KERNEL);
-+	priv->auth_tries_left =
-+		priv->auth_retry_skb ? MWIFIEX_AUTH_MAX_TRIES - 1 : 0;
-+	ether_addr_copy(priv->auth_bssid, req->bss->bssid);
-+	priv->auth_waiting = true;
-+	wiphy_delayed_work_queue(wiphy, &priv->auth_retry_work,
-+				 auth_alg == WLAN_AUTH_SAE ?
-+				 MWIFIEX_AUTH_TIMEOUT_SAE :
-+				 MWIFIEX_AUTH_TIMEOUT);
-+
- 	mwifiex_queue_tx_pkt(priv, skb);
- 
- 	return 0;
-diff --git a/drivers/net/wireless/marvell/mwifiex/decl.h b/drivers/net/wireless/marvell/mwifiex/decl.h
-index 84603f1e7f6e..46e17b7f1e22 100644
---- a/drivers/net/wireless/marvell/mwifiex/decl.h
-+++ b/drivers/net/wireless/marvell/mwifiex/decl.h
-@@ -44,6 +44,13 @@
- #define MWIFIEX_AUTH_BODY_LEN     (AUTH_ALG_LEN + AUTH_TRANSACTION_LEN + \
- 				   AUTH_STATUS_LEN)
- 
-+/* Like mac80211: 3 tries, 200 ms apart. An AP may need longer to answer an SAE
-+ * frame, but all tries have to fit in AUTH_TX_DEFAULT_WAIT_TIME.
-+ */
-+#define MWIFIEX_AUTH_MAX_TRIES       3
-+#define MWIFIEX_AUTH_TIMEOUT         (HZ / 5)
-+#define MWIFIEX_AUTH_TIMEOUT_SAE     HZ
-+
- #define HOST_MLME_AUTH_PENDING    BIT(0)
- #define HOST_MLME_AUTH_DONE       BIT(1)
- 
-diff --git a/drivers/net/wireless/marvell/mwifiex/main.h b/drivers/net/wireless/marvell/mwifiex/main.h
-index a4255253402d..ce5eba776fe5 100644
---- a/drivers/net/wireless/marvell/mwifiex/main.h
-+++ b/drivers/net/wireless/marvell/mwifiex/main.h
-@@ -527,6 +527,11 @@ struct mwifiex_private {
- 	u8 bss_started;
- 	u8 auth_flag;
- 	u16 auth_alg;
-+	struct wiphy_delayed_work auth_retry_work;
-+	struct sk_buff *auth_retry_skb;
-+	int auth_tries_left;
-+	bool auth_waiting;
-+	u8 auth_bssid[ETH_ALEN];
- 	u8 frame_type;
- 	u8 curr_addr[ETH_ALEN];
- 	u8 media_connected;
-diff --git a/drivers/net/wireless/marvell/mwifiex/sta_event.c b/drivers/net/wireless/marvell/mwifiex/sta_event.c
-index ab9f5a97dfcb..022051fb4cfa 100644
---- a/drivers/net/wireless/marvell/mwifiex/sta_event.c
-+++ b/drivers/net/wireless/marvell/mwifiex/sta_event.c
-@@ -1006,6 +1006,11 @@ int mwifiex_process_sta_event(struct mwifiex_private *priv)
- 		    (priv->auth_flag & HOST_MLME_AUTH_PENDING)) {
- 			priv->auth_flag = 0;
- 			priv->auth_alg = WLAN_AUTH_NONE;
-+			/* No answer can arrive any more, report it */
-+			if (priv->auth_waiting)
-+				wiphy_delayed_work_queue(priv->wdev.wiphy,
-+							 &priv->auth_retry_work,
-+							 0);
- 		} else {
- 			cfg80211_remain_on_channel_expired(&priv->wdev,
- 							   priv->roc_cfg.cookie,
-diff --git a/drivers/net/wireless/marvell/mwifiex/util.c b/drivers/net/wireless/marvell/mwifiex/util.c
-index b3258c281c0c..266b2e9d4e3f 100644
---- a/drivers/net/wireless/marvell/mwifiex/util.c
-+++ b/drivers/net/wireless/marvell/mwifiex/util.c
-@@ -484,6 +484,8 @@ mwifiex_process_mgmt_packet(struct mwifiex_private *priv,
- 				return 0;
- 			}
- 
-+			priv->auth_waiting = false;
-+
- 			mwifiex_dbg(priv->adapter, MSG,
- 				    "auth: receive authentication from %pM\n",
- 				    ieee_hdr->addr3);
 -- 
 2.56.1
 
