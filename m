@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871975;
-	b=gRf2I1OWNaTC5xVcepJk6YwcZTtp0pw1XUDEcepUzfb8m/h/V6ZOPI8iA5WfeSZdt+tv
-	 yJMlX0c3nMNljKHOVmutLudE5X5se/DZ+yiUR9BxMBNjRk66/jtOtsRSZjUyN8HDqt7aX
-	 Yz6tY4NR6cqP50iZvqjhlHtKUb6ey4iO8tvZ1rvhZyDioxh55z0hWesUOR+EI6w75iQbG
-	 qAPWS9lY0qKtFsx7lvjASlTZgvx/wI03Zj9+SXZEXj+MQkTOO+cmZE6AbafRrHxMRhWvi
-	 lzqA/mXXhae6N+SSFpxMwWftDoRgfv+cRaFZKPmw9bl8exc5GtiwaUwGAy1Ax3ej5fA==
+	t=1797872090;
+	b=H9pPBD0a7kX+69fRhxUgZf2esSazB7qd84zx6kwXxpBR2+YO0l5zFcqnwwmUkJo3vNlR
+	 knl96dpNcLPYUpYpuDyGTY6iBILcsAWj3n+2odr6awj1ELQnWtQI44btLQxf0HNkxH7su
+	 mJscHzqezKP3+L/HO6Z5UGMmc7jvuK1A4VDFIhFCScWFD2GMcAjwl8NYYDuVyhxQwkmnQ
+	 +Puq66WdwgLVUvLCB2aV89QhborYp6/BbaClXQgXD6wKPXfIY0scZIejBLXjrhUnLCqiK
+	 Wh/cpCGcGtmNPqrFZQe6w05KoXKkxnOoH1qS7a8yh/Fq/Njbp4MqECBz4ooN5aihquQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871975;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=cT3wAQapnXNSFzQLL03Tsf2rJrK72lnSIzV5Z7EfiIY=;
-	b=iNu+/HIELJK8VNukP6JTVHYUtlTfoRZSLobIGVo7v6wlUoQS3jwNzXjyGQA98MnvEmQm
-	 hZAv6tyx0t/t6UoxjD8uVmXz+OwNjSnekVeDoRlTann0j4smE6wBtVrIjf++s3+/f76eM
-	 NY9HjpoNIED19Gcgnmn3nfZ+8/60yVUMqHIApDKkE3wmT9oRw9Y6DGMkI24jadYJTL/xJ
-	 1ZHJmX5DvNmDEPA41G753czEP83JttXNVB6UVPgdCUqrNsZv+0mF4+0nc3Mi+bZKcF9/L
-	 R/urI4QdBgJI3hwnzesKSivUYzSyC62FUUHMSgVbSPm79oyrrfzMLLdvvorcV8CSw7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872090;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vZ+oXCJgK+g3pt1Ykfk9ldfePMqNeol/7w/xtubljMg=;
+	b=PL7VcB0p20131vCa6P6YfE6kRO4dVvbqLUPo2B6NSu23AW+zmT0KT9YnDABoJdCpV6JK
+	 mvna8GvBIHuR8pfikpRGjhW3XN9+bV13fj3cL1xbpweBplTOzItcrJaHQaPmuoDmORqHA
+	 bnBbq31Xknndzk63i7gtHOPAhHsvRckqqAD4v6Vpwlcj0SpzPyavkotd50gkPXGfdHgxr
+	 00KpQkn0gK4rPAcU5VJhYpXC9r7+kE3R9IzGfRhPZEblamkT5jl5J+IpbWAMZsQvGejaB
+	 cyVe/0Vo3eHOHEC77Dr+Ik+EZVQFlcaz4A2wtQia/CYQSRUfXZ50WVFLXoS+xkNtbrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I21Kd51s;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682A5606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682A5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QH8S1XU2;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4FCD4606A31A;
+	Mon, 21 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FCD4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I21Kd51s
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so33262775e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:52:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QH8S1XU2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871974; x=1798476774; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cT3wAQapnXNSFzQLL03Tsf2rJrK72lnSIzV5Z7EfiIY=;
-        b=I21Kd51saEHJyac1AXKc9YG9EWtM6vpSLTIRSpn7Yyk9MLHu/vRmywGYN/SHBno7Ll
-         wS5bnN2zUGw+JzvtJAl858SrnZYpxunEntmmn5bm4P12VJPgfQBsogOhOLFixApagMl+
-         5FtFnInsIQ+Zd0AgDWuRbbFqGk9Hl29Lwnv7DgkBzpg4w2dPNHdvimpVp87aHCTCIDrs
-         ofuFFLVNsuGUCLM0geBtb3P5EXSlLlbQpFeviJ8PPvS2EGngppOzBN7ayV6u+d4oZ+7A
-         cZJ9KT2ouUQru/pi/gzPob9gWxPybdv1FYCn+49JY4VszIjE6ZB3WXfvsPPP4yWKtYVw
-         FcsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871974; x=1798476774;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cT3wAQapnXNSFzQLL03Tsf2rJrK72lnSIzV5Z7EfiIY=;
-        b=FwPEFPoAqaxOoEF3l6+FUyZ1gPs7qEh96OQa0WA5QFImsHlJcjDhzRI0FnMg3rkQW3
-         EIiXNJ/UnkeKNfgUO61l4xbOxOHGT0oP1gGRe8u21j4mkJ3Lpi75D/1xskCXQ/BgDdoL
-         R9nGfHos4y9QkfYFtsBeaT/xPHowYbXQ3AU5oQjcm9jTg1bQ2Fm3F6UJFHl20bwlU5C8
-         ubfjD1wWHOq90Eb8l4Q0NWWqAjCSf70/9HfkcHdXNxyBm1zW+mo35QY3hf3zC5Kjkvem
-         Gbo0/nW8Ujtp0JhbXh4L0njNh+9pApbk1sNGGgPMSAXIz5+ZMTeMVjgmldFpWn1fUPuK
-         NEog==
-X-Forwarded-Encrypted: i=1; AL+hErFBBZAQQ0oBEZh8OzdIWvGJnQXW32s3rZI5u8pEFMJo2Wy+GV9TPbDGdR/TPyTOqc2Btzg3UpYm0E4U14Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaOEqNBw1zPTjS+9agzVGV2StJh9ryU2MyobobsviU3zWTFrvq
-	BogGCxKi/NYdSFrJlyw4DlHbEEgGjMwT+ON6HQaxwOcHhxh1ZhwN08eM
-X-Gm-Gg: AZFdTZc+oU5g7XhosU2XhEOFfrx1aa7cr9MpkQjRNGcPMHxWbKAXROQjXgiW20CT1ol
-	MswFZ2sVu5oXYSFT3xOrCJ1pl2iXkdjnO8iMG531TtvTo1koEF2AYjpJWhc3i9LeAZH97nkAFQj
-	Pz8WCGE0itYK1SrNvM/jUIcOSF5698EbkMLGA9PK+x/rXI9xIF4SCbOP9MN8qhIBwcE+V5wheZz
-	d8tqGjLEPKVY4NF92nZPbmnkNrqnydNXVB5oDPiaYe54z9Pcbsbwvp5kvcl0B4YDIbf1a0gcbHS
-	zyP6KKt8AYT45H4GRu5HQ7hppUKORjOVCjaapDDVEHDiKCPL4NRv4Jrjlyk4JEToL7lqZUbpHib
-	wpYPNoTK/n3cXj981WDCLXyY65V7pCZGgOB2lXnSmEy7CUFgLCF7bCPOLwAamiq0umz3eG3NMFO
-	cdzXmwWM7HL7dK0J9GV0g3iMz9gJU09mYMKr3eMnYsNg6Qklu9q48hqjKW37CBCp/GllYLXNK7X
-	aWIFoeKhFlXu46ah68hI97fVLgjZpB5tXV8XnBz+BNpTVIPkiVoZW9DlfSHH26PN9wiyaGhriln
-	/G9j5vsD4e6ZsKLRm58m744Mem5WPnI3UlDgZlPYUkdY6FfYL2Okmy+l3A==
-X-Received: by 2002:a05:600c:6217:b0:4bd:bc0a:46a7 with SMTP id 5b1f17b1804b1-4bdbc0a4700mr88504905e9.20.1797871973496;
-        Mon, 21 Dec 2026 08:52:53 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:cdc2:dbc6:14fd:11e3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcd7c8fabsm4984495e9.2.2026.12.21.08.52.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:52:53 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Andrew Stellman <astellman@stellman-greene.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] vhost: limit indirect descriptors walked per chain
-Date: Mon, 21 Dec 2026 17:52:45 +0100
-Message-ID: <20261221165247.429163-1-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211142516.94046-1-bugs@stellman-greene.com>
-References: <20261211142516.94046-1-bugs@stellman-greene.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=vZ+oXCJgK+g3pt1Ykfk9ldfePMqNeol/7w/xtubljMg=;
+	b=QH8S1XU2Y8YT3/Ts58cI0SME8lykpkxwOwvTmujuU4eorQdk6WIwGGMMkgajSU
+	kpPAOXrqTLfIXLcCa8MJBIWRVG8ZpvzgO7NJDHmC/CGpJKF/Jr+jqxYhJ27cb1TA
+	nk2pODczkNSeRwUGDx130oVJVXrwfdMSZmyNPZ4D/qN1s=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgB3rxrUWSlrzYiLAA--.47259S2;
+	Tue, 22 Dec 2026 00:54:45 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.96.153])
+	by mtasvr (Coremail) with SMTP id _____wDX31vTWSlryEUyAQ--.47980S2;
+	Tue, 22 Dec 2026 00:54:44 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Yishai Hadas <yishaih@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [BUG] RDMA/mlx4: mcg_table_lock/group->lock deadlock in mgid0 relocation
+Date: Tue, 22 Dec 2026 00:54:43 +0800
+Message-ID: <179787208340.243262.13477837722830181987@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,70 +62,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:Bw4BCgB3rxrUWSlrzYiLAA--.47259S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxXryDAF1xAr4rGFyUKry3urg_yoWrCFyfpr
+	9IgFW7Jw4rXF10qr4qvayqvF48Xw1FqrW7Jr17tFs2yFnrZr1FqF1UKayxtFW5GF97AFsF
+	vF4Y9rW5Cw4j9r7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij
+	64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_
+	Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	jJSdkUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUCRQAAsz
 
-Hi Andrew,=0D
-=0D
-On Fri, Dec 11, 2026 at 09:25:16AM -0500, Andrew Stellman wrote:=0D
-> vhost_get_vq_desc_n() follows NEXT on a descriptor that also has=0D
-> VRING_DESC_F_INDIRECT set, and get_indirect() applies its 65536-entry=0D
-> limit to each table separately.=0D
-=0D
-I traced through this and can confirm the bypass Sashiko identified.=0D
-Basically, the fix was in the right direction, but it's not sufficient.=0D
-The problem is not in the sheer amount of indirect descriptors but in=0D
-the fact that main descriptor table can lie about the size of the=0D
-indirect descriptor table.=0D
-=0D
-So for example, we can agree that 32768 INDIRECT|NEXT descriptors in the=0D
-main descriptor table with a single entry in the indirect descriptor=0D
-table would pass your check. But the DoS problem is still hiding as=0D
-each of these can say that the len of the indirect descriptor table is=0D
-1MiB... So you can have:=0D
-=0D
-   main desc table                        indirect desc table=0D
-------------------------------------------------------------=0D
-len =3D 1024 * 1024 INDIRECT|NEXT ->        one entry (16 bytes, all zeros)=
-=0D
-len =3D 1024 * 1024 INDIRECT|NEXT ->        one entry (16 bytes, all zeros)=
-=0D
-...=0D
-len =3D 1024 * 1024 INDIRECT|NEXT ->        one entry (16 bytes, all zeros)=
-=0D
-=0D
-The translation overhead in translate_desc is what counts here: the=0D
-guest can allocate all of this, but the translation of 32768 * 1024^2=0D
-bytes (32 GiB total, ~33.5M interval-tree lookups at 1024 per table)=0D
-is what takes time.=0D
-=0D
-> VIRTIO 1.3 2.7.5.3.1 forbids setting INDIRECT and NEXT together,=0D
-> so a conforming chain has one table.=0D
-=0D
-If you follow the virtio spec, as Linux virtio drivers do, you cannot=0D
-have this kind of table at all, you cannot have INDIRECT|NEXT chained.=0D
-In other words, you can have something like:=0D
-=0D
-   main desc table                        indirect desc table=0D
-------------------------------------------------------------=0D
-len =3D 1024 * 1024 NEXT=0D
-len =3D 1024 * 1024 NEXT=0D
-...=0D
-len =3D 1024 * 1024 INDIRECT ->        one entry (16 bytes, all zeros)=0D
-=0D
-However, the entries with NEXT flag have one common budget for len=0D
-(you can see this in vhost_get_vq_desc_n() in drivers/vhost/vhost.c),=0D
-but the indirect one has a separate budget. In this case it would be=0D
-short-circuited and one indirect table even with false len doesn't add=0D
-much overhead.=0D
-=0D
-So, in my opinion, forbidding NEXT|INDIRECT should solve your problem.=0D
-=0D
-Another approach would be to do a similar thing as with len in main=0D
-descriptor table, have a common budget (not count individual entries,=0D
-but their cumulative len), but I think it's really not necessary if we=0D
-follow virtio spec.=0D
-=0D
-Regards,=0D
-Stjepan=0D
+Hi,
+
+During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+deadlock in drivers/infiniband/hw/mlx4/mcg.c involving
+ctx->mcg_table_lock, group->lock, and cancel_delayed_work_sync() on
+group->timeout_work (mlx4_ib_mcg_timeout_handler).
+
+I am sending this as a bug report rather than a patch because fixing it
+safely interacts with mcast_group lifetime, refcounting, and
+workqueue cleanup for mgid0 groups.
+
+1. Lock order and deadlock cycle
+--------------------------------
+Across drivers/infiniband/hw/mlx4/mcg.c, the established lock order is
+ctx->mcg_table_lock -> group->lock (for example in release_group() at
+mcg.c:442-443 and clean_vf_mcast() at mcg.c:1240,1243).
+
+However, in search_relocate_mgid0_group() (mcg.c:746), when a GET_RESP
+with an all-zero MGID (mgid0) matches a pending entry on
+ctx->mcg_mgid0_list, the error-cleanup else branch calls
+cancel_delayed_work_sync(&group->timeout_work) while holding both
+ctx->mcg_table_lock and group->lock:
+
+  mlx4_ib_sqp_comp_worker()
+  -> mlx4_ib_demux_mad()
+  -> mlx4_ib_demux_sa_handler()
+      (drivers/infiniband/hw/mlx4/mad.c:425)
+  -> mlx4_ib_mcg_demux_handler()
+      (drivers/infiniband/hw/mlx4/mcg.c:882, :900)
+  -> search_relocate_mgid0_group() (mcg.c:746)
+    -> mutex_lock(&ctx->mcg_table_lock) (mcg.c:753)
+    -> mutex_lock(&group->lock) (mcg.c:755)
+    -> [new_mgid == mgid0 branch]
+      -> cancel_delayed_work_sync(&group->timeout_work) (mcg.c:788)
+
+Meanwhile, group->timeout_work runs mlx4_ib_mcg_timeout_handler()
+(mcg.c:539) on ctx->mcg_wq:
+
+  mlx4_ib_mcg_timeout_handler() (mcg.c:539)
+  -> mutex_lock(&group->lock) (mcg.c:547)
+  -> [MCAST_JOIN_SENT / MCAST_LEAVE_SENT]
+     mutex_unlock(&group->lock) (mcg.c:554 or :570)
+  -> release_group(group, 1) (mcg.c:557 or :571)
+    -> mutex_lock(&ctx->mcg_table_lock) (mcg.c:442)
+    -> mutex_lock(&group->lock) (mcg.c:443)
+
+Two deadlocks arise if mlx4_ib_mcg_timeout_handler() is running when
+search_relocate_mgid0_group() reaches mcg.c:788:
+1) Self-deadlock on group->lock: mlx4_ib_mcg_timeout_handler() blocks on
+   mutex_lock(&group->lock) at mcg.c:547 while
+   search_relocate_mgid0_group() holds group->lock inside
+   cancel_delayed_work_sync(&group->timeout_work).
+2) Lock-inversion deadlock on ctx->mcg_table_lock and group->lock: if
+   mlx4_ib_mcg_timeout_handler() has already released group->lock and
+   entered release_group(group, 1) (mcg.c:557 or :571), it blocks on
+   mutex_lock(&ctx->mcg_table_lock) at mcg.c:442 while
+   search_relocate_mgid0_group() holds both locks inside
+   cancel_delayed_work_sync().
+
+2. Why a simple lock drop is unsafe (lifetime/race considerations)
+------------------------------------------------------------------
+Simply dropping group->lock and ctx->mcg_table_lock around
+cancel_delayed_work_sync(&group->timeout_work) at mcg.c:788 exposes
+additional object-lifetime races:
+- In mlx4_ib_mcg_timeout_handler(), the mgid0 branch at mcg.c:559-562
+  calls kfree(group) directly without removing group from
+  ctx->mcg_mgid0_list or checking group->refcount.
+- In search_relocate_mgid0_group(), after unlocking at mcg.c:794-795,
+  line 796 calls kfree(group) directly without cancelling group->work
+  (mlx4_ib_mcg_work_handler) or using release_group() / refcount
+  synchronization.
+
+3. Possible fix directions
+--------------------------
+1) Detach the group from ctx->mcg_mgid0_list under ctx->mcg_table_lock
+   and group->lock, mark it aborted/closing under group->lock, release
+   both locks, and then synchronize/cancel timeout_work (and group->work)
+   via unified refcount-based teardown so neither timeout_handler nor
+   search_relocate_mgid0_group() can kfree(group) while another context
+   holds a reference or lock.
+2) Ensure mlx4_ib_mcg_timeout_handler() handles mgid0 groups via the
+   same list removal and refcount teardown under ctx->mcg_table_lock ->
+   group->lock rather than calling kfree(group) directly at mcg.c:560.
+
+I have not reproduced this on hardware; it was found by code
+inspection against v7.4-rc4. Any guidance on the intended mgid0 group
+teardown model would be appreciated.
+
+Thanks.
+
