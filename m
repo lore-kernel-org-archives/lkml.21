@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824726;
-	b=PoD/RlJe3TsMrDL5NMyfcd/mtNuX1Vc0I5B3aeTfg0jLTEX4PTwRz//PLG5/SzjwjpTb
-	 mFpg5+PdvW0wI/yDmZU70rGrIeC6EK2J28xZw4vmg3K9jU8AKmQmM3cLrZ75RA8DXbssC
-	 SuhDWX4+y9AL3geD4+gTaGP2WWJCO2/8lO3n07tX/ri/msnAHU/SC/RwM3LEME3tlQxvi
-	 fxeQnfOTF3KtInxXS2imwqe6/s98C/zBkacImjZ2JpUbD4GjzWYg1qxfxTdn/TDa9ugFA
-	 W+MGHeZyDsyWLqKM5XYJn7ad266DSoVym28JJJy37w3WXVmeTyq0Co38iWI2kzgpuVg==
+	t=1797825395;
+	b=Z6he0i5jZk49coSTzG+swE3BgQsHAGJBExGRZB90EYluPUDo6SKITkxPFbGuZm5V2cU5
+	 0xXebT4Q5RvdAiAY2qbwxgV5JsdX7ACF23k9ZOke94WCCkohnpGe54xnRbLIi7ce0RfrA
+	 TP658PSRG09h2HL0CMTCuvXN92Q3wikZdHPNhldXm2OjLjXNWB8N9LK6PeychqZTq7gn3
+	 iCB0JxP1Lt/c8a5BmrX1KZYJIOQhdwLIt4n/9OYw9+k0QM1ciUGE0dMpLlsy1poZgNMFm
+	 hW8nTEpleh3J3bAxImyX15Rt8EH+sj2jThKancde/CRHwSokTVuUjIw+sBIkvQ1b5uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797825395;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=;
-	b=ar8VqF8906MTusmmLBkNFkoaIJdi8o5pIjkhIx6SgaJ0WDc7cWehmNi+zcQkxPzyjVpI
-	 C5gxAv3G70Wq0NFXHt7W+5beZfJEY1scogxWd4XQk1xNcqIooYiEfCywCDTrU4qNwwp2v
-	 LpZx0rcumK6KK+oHIK4hkKoieGVXroQ2jOpr0ax9QxR9C6X+ezOD0wEg5mcdFV9SHrqnH
-	 k15WbROQV3XU31IMwv8HOZyxPZld6BPzssuttMNveXGA/OLqN8EtL9nXf81wG0YnxRZ2Y
-	 cHg5p8udx4NqnRQcn9ehf5Xs4s+ex6rX7iM1Fw9/VNyXdnczGmsPpk46vow/Y1ET7GQ==
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=AaBVfe/4TGetekbxLStEuzVOsvPlQRrAoD/l+GrXUzw=;
+	b=KueQmvQuDpanM1RG4JS7hr+XxyrwS9DZ79vn/1wu//+OiRQYMNMiROcEUgayKdXm1fkE
+	 ti6zHGYLZnIfp9LAZEku65Hs+g3HqtmLzGWTr4zQQ57v01gxTxo80Dp+vtMDczdgntFuy
+	 nRdkUE4aIDDf9dDQ6/KtkwQDvfsj+GhfQ/G+Zl0drwsGFeaf6AqRJjska80i6y0VYPbLW
+	 D5UHFi6Sfv9JySnAUOd8Ln5Z92L6Hv99ThzlfW9LVdo+5GLjmuHDbSBRS9lFP+BVT4l/r
+	 UPnpzDfxAGrdTtfqlvHDQoB6cN7Itn9z1t7WGWKSJPudcrM+QHO5/S0w4eceK9xmJrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C11+I7Qt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDopOeKo;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cG44Q9Jj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bijt+02a;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210C9606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210C9606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF91606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF91606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C11+I7Qt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDopOeKo
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0vCEV2655450
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:45:24 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cG44Q9Jj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bijt+02a
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0v38O3810421
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:56:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=; b=C11+I7Qt8lrrHpQl
-	0E8YC27fGOVfUWS8dK1cXcFdVRJzgETcuX//xvyduAAIUaygwP8nfadml84ERafY
-	f0JKy6lrg3tTeHf3EUp1AV4lV8UrjN3ORg2zkJVT/LrBbzUxkFNRl+c4glQI4BNP
-	WtN/EIh3Hwkp7TGYIyHechlvYOMg0uouzqLDaH0r/2w4AXmKUKA8/qJtq1SYokNd
-	JK95d9f3vNrEnn0SxbhW9ryDYjkLwPGqj9cLaJyoZFqGOYqSs3/6GnPOdoZyjx2Q
-	1WdmghplFUtkLrYXN4RucsX07yyVo3TSI/PqS5+JN8Wh4cXNcLY+hKCvIYKLHkUl
-	6e3WTg==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnhgymjyb-1
+	AaBVfe/4TGetekbxLStEuzVOsvPlQRrAoD/l+GrXUzw=; b=cG44Q9JjxZXl/eHK
+	E0WQYiKYDWtdVFg6I0P7JKzttf5tVNnuUDJLHanXDy+tmsI+HX7Fi2vDnxFi90eX
+	+x30gIBGs1EOQdPglkOdp8aVjcHQGPD1HQS5B86ks2VBON3q6y9/pYDAJGj5D5Tu
+	I03i0bHcaoaZoVeSzuCAWDtHQX9W/TlLwfV1SK7v4utZgBLBDXumSIkeFVcMHji+
+	o5qquqBxXLzrRuVGR51zirEl3KmDrfyhj3ZX1eqiqPrwZiaFhMIND3dn6Z8LmSf3
+	yvq3UXH4DgnFy5Cp7pHKKb7wcdZaQ3xp3dOhvZ41pHBPoBP9Ms+ipvLoSq67EoSi
+	yo6yFA==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnjpfcfgn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:45:23 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8f229e13935so2549308b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:45:23 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:56:33 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f2560f4971so343723b3a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:56:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797824723; x=1798429523; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797825393; x=1798430193; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=;
-        b=FDopOeKocZkqLjlq619WUlnqKIUiSQy885Jnh9ZOPQntzqztNh3uOHfuh1Z8LWUfpQ
-         2UEePHk2JbHACa4Lg5J9QnGwNtyEkUkLKJx/yDlgQnUJPCsQvlsCHJGhl6JgUfALEGAH
-         +cMR8Y4p2LUzn9i11AM6w0hewrsjYhwyYEhxLRX1y2Od+q5U66HEp4kZN+QaK6EhcjbT
-         rwfcDgsxWiETxfo80Eg8l0P6TIDhR0a0Ye+h99LC8nUlbjo7v1Vd4B6A1ZII2amiamJK
-         EEy2SYFR9inR6P31XC6Vt988q+LTYoNGB1tVC5e7N49DyqDAk7DST86kTQyEwDJgvV05
-         YtaA==
+        bh=AaBVfe/4TGetekbxLStEuzVOsvPlQRrAoD/l+GrXUzw=;
+        b=bijt+02ayl+u7uQQc5X8CTyTiiAp4E7ftXOJY5R+ST5a1aqmDpmgQZlpsBzNcg+5Ug
+         pJEYCn0ux+k8yNjIE8TWXM2X7ORHzCBK9NcXQHCiQdAhxEqUMuna/KvoFetDHTAC2hn/
+         CmhL/Bf8Ek19LGgy6qugVO6F32HjApotxrL3sN0RprfajfnGdq3WVsVV6q/7Hls7s4+k
+         ndrYa0hnNahXvGAF8RLvs5t8+6B3YLXeyfO+24k05YRI/dNiwBF8X6dOheloSJSJHmbW
+         WMK4HeijlLpP6/zdW3Ol/jMYI2qZOhfj+8PsaiNw9Lb193ShLrP5Y9RztyP1gXFN+QCF
+         m89g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797824723; x=1798429523;
+        d=1e100.net; s=20260707; t=1797825393; x=1798430193;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=;
-        b=Jo6XD+ZAtErCGVKFXtJSRJDdNNF0ZDYrefnvL7HxY5QttCWEguT7of5tYqc4285YiX
-         Z68dTyd5MTBwS59EhmUGSlOQvKEBz0fVYMIVTZk5Jsm1GEKoVaqWshAOuWaw/QuQcXRe
-         POCVL4qa1yUhToYAKbAA8E+Rl8Ll6hVvHc6x32wSEwKbgytYIlk6ruJxtTw8cpanj6Ww
-         lQuZd7bUxPxX8grSAIiJl0zGeITLt/w+xRkIjfHbWAs3n/KrbWb41ylEu9lkWnxKp3ev
-         CzKnmkEj/66yxsnG6HhAJwcTFL+xlDwRGo98Q7B5gwt4D8OISIBTvwm+XDn1EXKhJzxy
-         xZKQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdicx4Ip9eVnePOg2C8knHScm7saKMve1B7d3auiOxBdEnRa5ZY8OcWOWqy3IQ0XQC7bgAdgxlZO6N7+U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1QlOHAb0VeglU0jI/dndfQzvUQ3CnhyBqBiEETngms6tWFKfj
-	rIhy83BMoF1OzEkub7H+KowmfugN0dEloX48syjqU5oaGXkn2r80hNvrikIm7trp6puk03sQ6F1
-	a3xXBk+mdUnEOwkox2Y5NDdNLFMtferfGzIIYN96J4ySZR7gX7wWq/x/Q8vO4bwOO4ZU=
-X-Gm-Gg: AZFdTZcvCiQBXfLBfbLA50ZMVG88knx62A8jFDzE4+MgE3vCEV7NIJtFziizwMdN7Lc
-	Nlr1Vry/wHdt1FHLEEAb9iG6Hvm9v5DbU0isi1Bxda+qPfpxOHspdS2R/FKCRkL5vuJZXC3DdwG
-	kU/BQ2qqYF2aNju7QPBt2iQW9Tn3z76YlvzaxVBUmLAEcy2B20Z+9qChIbIAHByUwHpNPyXBqqm
-	l5lt+oWhvSi4iWyIqe+etebNBnVFgUN6iwo63SQFwk/5n7RC5jutjITSdFUSjFAuyjXo9/ZCTbf
-	2eMrUuTSwEnX/NiPDJheCZqFd+crwpznVfw2JWzfdAOtJcdJjMYJv1Ap/Os6sXFv8CS0/krWpua
-	cRlgUNFBTmHr4IyiFb96cMUqx+25nWRy/2J6X2FIVpIGWAhTVXrSNcWQTh1GeN9S3aMdmgsCYgv
-	SPzk+fmwBbM/uvd32sDg==
-X-Received: by 2002:a17:90b:4a0f:b0:3b9:47e8:159a with SMTP id 98e67ed59e1d1-3b9b41e8a0amr3802204a91.20.1797824722602;
-        Sun, 20 Dec 2026 19:45:22 -0800 (PST)
-X-Received: by 2002:a17:90b:4a0f:b0:3b9:47e8:159a with SMTP id 98e67ed59e1d1-3b9b41e8a0amr3802177a91.20.1797824721987;
-        Sun, 20 Dec 2026 19:45:21 -0800 (PST)
+        bh=AaBVfe/4TGetekbxLStEuzVOsvPlQRrAoD/l+GrXUzw=;
+        b=MMnB1GVeMbopKOWPDdGdqaP75Ip8bgaDb2DvXDLcJBW5kIt1ikioZikEta8FTlfCCb
+         kkoUP5QrzhtSIMPsRov084zlDXV1a3JSYwqwKt+4OlAQ4hLmkYAvKUX/DO17D01fRXyQ
+         k+mzJpjiy2HjrvYWbImw0W32A/etybrj+axSG43S0IVx/lt+Eivl3dLSADquR9oeoKeH
+         6ZZBl+tRyxtxs2JxxMEeSakj3z4JToF8u8B3i/Pt2rwB+Z+EiqbM1b1yCu7nZxBvCH7Z
+         gbFWEye7D6JK9e9/Pzvionf4EVDBqtw/ckylccdEdkRY+/19jw5uX8IKiqf16CsurHUQ
+         hSGg==
+X-Forwarded-Encrypted: i=1; AL+hErHgdVByYeIqLCtA/qycKO0O9E0rWDjvcrPnAr/hBGtoypRdwQvcsBdsoXXz+VC8sCx8xAKPB7I2nj3DZvk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPfczzoaJuJsOthBu74iEU2xUaz1Dqq3uswtsKDIAH3GiybXW1
+	BxOb6OYcvIYIa058TCrdV+oSH4B14fC9V8zAK8VnLST4z48Kv3LKDwbrHFmqeuI/oITclLrjZET
+	9eyiHMGauAQ9vJRwvHLWRqV5BKG+gEbuKJALZy2IWAo0LVtNQzuPMe38PgK3Sg3+dcFI=
+X-Gm-Gg: AZFdTZdFZXj5nJ9ARGR+cFS5mh0eg+VUk2u8WyfV8fCb1J7seqmIipHMUPPfoD8xnHJ
+	nclK6i/+ECfG2SJQIeakf1a89IIZTMW2VqVx3zrIseqNg1XGdSFmCtgg7tmctDhTYAFy8RZL6EB
+	7RXSLtVSQYpZF+9R3m20H/bVD4X02L+aJk/je43lXEwer7S6q4CDhstOh6ucEBRmuF36g/13g7j
+	HEkJVpLkFAwHzaUC8kBY2aqdKmO2eEBMD5Tvpsvg90g+VneynwyOnlWKN0HGB0Un34gAOuQ7WTx
+	RcBpvDGOiFvR0ApEgTv1DPGARxxl3mb81w48F2EhRE7sIAlWaBv8rvy7AR+iZPN8fs7nIucD1qs
+	7+RW7+GsgE58bpGj9zcVPv1mp2Mv92I8hwVry/nQbBUev+OSwQUDJptlTyb9c7NNF0WrWcP5ak0
+	U83n9P0WfPV2Ej+vCg
+X-Received: by 2002:a05:6a00:44cc:b0:8f2:2b71:6da2 with SMTP id d2e1a72fcca58-8f246d5203dmr4282473b3a.10.1797825392970;
+        Sun, 20 Dec 2026 19:56:32 -0800 (PST)
+X-Received: by 2002:a05:6a00:44cc:b0:8f2:2b71:6da2 with SMTP id d2e1a72fcca58-8f246d5203dmr4282463b3a.10.1797825392472;
+        Sun, 20 Dec 2026 19:56:32 -0800 (PST)
 Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm8924183a91.7.2026.12.20.19.45.17
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm4133161b3a.20.2026.12.20.19.56.30
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 19:45:21 -0800 (PST)
-Message-ID: <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 09:15:15 +0530
+        Sun, 20 Dec 2026 19:56:32 -0800 (PST)
+Message-ID: <79bbf352-98d6-4856-b264-982cff8d9b6a@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 09:26:28 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,161 +117,126 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
-To: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org
-References: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
+Subject: Re: [PATCH] PCI/PM: Restore bridge bus numbers before platform
+ power-up
+To: Oliver Schinagl <oliver+list@schinagl.nl>,
+        Bjorn Helgaas <bhelgaas@google.com>
+Cc: Oliver Schinagl <oliver@schinagl.nl>, linux-pci@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261220141807.22462-1-oliver+list@schinagl.nl>
 Content-Language: en-US
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
+In-Reply-To: <20261220141807.22462-1-oliver+list@schinagl.nl>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMCBTYWx0ZWRfX8gGBKaouefLI
- pZwXyDskiyWaaG/AMTY0l9iDdE0tziHT4aZKBCUAE973B0MOrgoQPqMyWC5VeILxlLGJKTGECqD
- oUNuclDVFEdQP8QvEMxY3O82h1S0WzQ=
-X-Proofpoint-GUID: _FoYcGwaR4GH2b6u1_jlDw8s_JdEsSjX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMCBTYWx0ZWRfX/naRx5UXCvfF
- hI/KS8na0KtS2HfftC1R31t1tUrsSIVLdOJry/DiPnycOlCkgiQvFp6rKUd+Nii6SVueT58n94B
- uDcEYtiqSsDHAp8DvVVMbSqxsuuILOSKdW1iF/6wiawRHD+aLH6qzEgrqq6D8kOEggt2O3jmdS3
- ktbzjR/AHbZA5/AxV0N31fzYGdiS67sbPPJi0FA71+FE9Zpp279Y7GModSJa3tj4q5agdBTZ4tA
- dNsoBbNut5MRFbV3qOz66bHg1VNtPfmBojOFYbdTlV8hwglF5mgW5nrNaig68kMOhdv5mMC1cR8
- aEfPHZ5oHr0pFMRxk+SgBjv9q2ZBV/36twli7TOYbwkWHbcUTxDuood+JzAqpptDJN8OzrzsNLg
- rZA8hKCEYA5N+BuLnOFhDt2bNoGfT8fh43TWXdEy3zQO8FUF2el75iY0gCjNxZcdEPlekGkLOSU
- w9blQBSOLuxcf+hyGsA==
-X-Authority-Analysis: v=2.4 cv=RYAFmFtv c=1 sm=1 tr=0 ts=6b28a0d3 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: Yvk6KaGcA0lPZfcKcgSM6mu1ag6SofsI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMSBTYWx0ZWRfX3dofRpRwdw6U
+ dLN+xQEZxLEZyeqTPzbJmUzWT0yC7BV8CmYy5jhUagy/WOF8ZFLJxWltB+GKTCHIhxK1UUZqtl2
+ HbtqSuJhGxVhW4UlKtLhvyz66ANEJtA=
+X-Proofpoint-GUID: Yvk6KaGcA0lPZfcKcgSM6mu1ag6SofsI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMSBTYWx0ZWRfX5Fp1fChUtoCX
+ sTKTJCPryw4Pkrn/MYghVuuvz1fXvnnUEpjyPEnwdAv7HsSZ7oh/uGmPNDHthAfRGGizJmSEeDf
+ reF/3CqfLwhFmk/LCBC4q5a/hqwaBnQB9zUoa94LwF29R+jL74yhwMaWQjMayKYhpyVsu+68ORW
+ IrYncwFiksqTLl1Dqc5YDGKy7RaCsMMah97/FhvVEBULAbBbKUCGguYwIJ3a7myJc7Zx5Trq7Kn
+ TkVBIIjem/RtK6MuwGs7NsP/X0lfmyg/s4tpJZqkruL8IU+xud18Nz70suyTpbFreRQZzohJagf
+ 2GYT/+glRGyGUglvRrO4YDg6f5wXwZSSjQID3anQMUvZfw/BrS2XT3Kfi7S3j/Yu99fUL8p+pyM
+ 0nA+ZmkxDCt/J/SUEdKBE4mo6SRCHRmIi2IYB0fhwbM09vdaI/k68SVH5v3Ux72WTbYtN2SxNCM
+ bA31PVCuqlyaoypqOrQ==
+X-Authority-Analysis: v=2.4 cv=J/o/fwnS c=1 sm=1 tr=0 ts=6b28a371 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=YG64nluAAAAA:20 a=VwQbUJbxAAAA:8 a=_5xAYZxb5ROwfIj3SJkA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: _FoYcGwaR4GH2b6u1_jlDw8s_JdEsSjX
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=CvQ3IjafAAAA:8 a=aA51LeNszDUpXQjIxZQA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22 a=BG2cHyFXwb1O1LB579zk:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 suspectscore=0 malwarescore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210010
+ priorityscore=1501 clxscore=1015 spamscore=0 bulkscore=0 phishscore=0
+ suspectscore=0 lowpriorityscore=0 impostorscore=0 adultscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210011
 
 
 
-On 12/19/2026 11:59 AM, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
+On 12/20/2026 7:48 PM, Oliver Schinagl wrote:
+> From: Oliver Schinagl <oliver@schinagl.nl>
 >
-> The driver leaves N_FTS, the number of Fast Training Sequences the Root
-> Port needs to get out of L0s, at the hardware default of 44.  On
-> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-> SATA ports, loses the ASM1061 after 2 to 17 rounds, until it gets PERST#.
-> Since v6.18 the ASPM core turns both states on by default on devicetree
-> platforms if both ends of the link support them.
+> After S3 the bus number register of a PCI bridge is back at its reset
+> value of 0 until pci_restore_state() writes the saved copy. On resume,
+> pci_pm_default_resume_early() calls into the platform first, through
+> pci_power_up() and platform_pci_set_power_state(), and restores the
+> saved state only afterwards.
 >
-> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-> maximum, as pcie-dw-rockchip does.
->
-> 255 FTS take about 2 us at 5 GT/s, but the Root Port advertises an L0s
-> exit latency of 512 ns to 1 us.  Advertise 2 us to 4 us, which is what
-> the RK3568 Root Port reports, so that the ASPM core leaves L0s off for an
-> endpoint that accepts less.  The ASM1061 accepts at most 1 us, so
-> ODROID-HC4 now runs with L1 only.
->
-> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-> Cc: stable@vger.kernel.org # 6.18.x
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> This is the N_FTS change that the cover letter of the meson PCIe suspend
-> series v3 mentions; it does not depend on that series.
->
-> The 1700 rounds with 255 were run with L0s on and the old latency.  With
-> this patch L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
-> suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
-> no loss and no error in AER.
->
-> With L0s on, the Root Port logged a Replay Timer Timeout in every round I
-> checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
-> number rollover too; with L1 alone there was none.  I do not know which
-> end of the link is at fault.
->
-> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-> G12B or AXG board to try it on.  If you have one and see a device drop
-> off the link with ASPM on, please try this patch.
->
-> Yue, which N_FTS does Amlogic recommend for this controller?
-I would suggest to use devicetree[1] to pass this information for the platform
-you are using seeing the issue instead of hard cording in the driver.
+> Firmware may need those bus numbers in the power-up method. On
+> Broadwell-era MacBooks (tested on a MacBookPro12,1) the _PS0 method of
+> the root port that holds the AHCI SSD (RP06) polls the class code of
+> the SSD behind it, until the link is up and the class reads as mass
+> storage, for at most one second. AML locates the device below the
+> bridge through its secondary bus number, so with that still 0 the class
+> never matches, and every resume waits the full second:
+Like sashiko pointed with this logic on some platforms we may end up in
+accessing the config when the link is in D3cold.
 
-[1] dt-schema/dtschema/schemas/pci/pci-bus-common.yaml at main ·
-devicetree-org/dt-schema
-<https://github.com/devicetree-org/dt-schema/blob/main/dtschema/schemas/pci/pci-bus-common.yaml#L131>
+And it looks like the issue happening because you are trying to poll class
+code of the SSD after resume, do we need that poll logic in first place, why
+can't we have the logic to wait for link up only and rest let the PCIe
+framework take care.
 
 - Krishna Chaitanya.
-> ---
->  drivers/pci/controller/dwc/pci-meson.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
 >
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index fcfdd032d925..37d3a6780b93 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -287,6 +287,22 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
->  	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>   pcieport 0000:00:1c.5: PM: pci_pm_resume_noirq returned 0 after 1074549 usecs
+>
+> Write the saved bus number register back before powering up a bridge.
+> pci_restore_state() then finds it already in place. With this, the root
+> port above resumes in about 70 ms, the fixed delay in _PS0.
+>
+> Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
+> ---
+> I've been using this for a while and it's shaving a good second of my
+> suspend/resume time. I'm not sure how this affects others of course,
+> according to my AI Assistant, who helped me figure this out and solve
+> it, stated that this was a _PS0 bug that should be solved, and not a
+> macbook 'guard'.
+>
+> As I don't follow the list, please be so kind to include me in the CC.
+>
+>  drivers/pci/pci-driver.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+>
+> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+> index 7efe808..e589b1b 100644
+> --- a/drivers/pci/pci-driver.c
+> +++ b/drivers/pci/pci-driver.c
+> @@ -609,8 +609,26 @@ static void pci_pm_default_resume(struct pci_dev *pci_dev)
+>  	pci_enable_wake(pci_dev, PCI_D0, false);
 >  }
->  
-> +static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
+>
+> +/*
+> + * Firmware power-up methods may access devices below a bridge, which they
+> + * find through its bus numbers, so put those back before powering it up.
+> + */
+> +static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
 > +{
-> +	struct dw_pcie *pci = &mp->pci;
-> +	u8 offset = dw_pcie_get_pcie_cap(pci);
-> +	u32 val;
+> +	u32 saved, val;
 > +
-> +	dw_pcie_dbi_ro_wr_en(pci);
+> +	if (pci_dev->hdr_type != PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_saved)
+> +		return;
 > +
-> +	/* 2us to 4us: 255 FTS take 2us at 5 GT/s */
-> +	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-> +	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, 0x6);
-> +	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-> +
-> +	dw_pcie_dbi_ro_wr_dis(pci);
+> +	saved = pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
+> +	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
+> +	if (val != saved && !PCI_POSSIBLE_ERROR(val))
+> +		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
 > +}
 > +
->  static int meson_pcie_start_link(struct dw_pcie *pci)
+>  static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
 >  {
->  	struct meson_pcie *mp = to_meson_pcie(pci);
-> @@ -346,6 +362,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
->  	pp->bridge->ops = &meson_pci_ops;
->  
->  	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-> +	meson_set_l0s_exit_latency(mp);
->  
->  	return 0;
->  }
-> @@ -373,6 +390,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
->  	pci = &mp->pci;
->  	pci->dev = dev;
->  	pci->ops = &dw_pcie_ops;
-> +	/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-> +	pci->n_fts[0] = 255; /* Gen1 */
-> +	pci->n_fts[1] = 255; /* Gen2 */
->  	pci->pp.ops = &meson_pcie_host_ops;
->  	pci->num_lanes = 1;
->  
+> +	pci_pm_restore_busnrs(pci_dev);
+>  	pci_pm_power_up_and_verify_state(pci_dev);
+>  	pci_restore_state(pci_dev);
+>  	pci_pme_restore(pci_dev);
+> --
+> 2.56.1
 >
-> ---
-> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
-> change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
 >
-> Best regards,
 
