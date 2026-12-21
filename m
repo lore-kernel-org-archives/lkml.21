@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887484;
-	b=RvmNtKcePrZIkeJ8d2mGDwxE+HLfMIAn4Dn7fPvyak0NH2prscH15bOSUiKv7nzqwXv9
-	 mi0VVLJaTlOydwHlAhUN619zVRl3a+AiaNFeHGPxXrw5MYhBfMqQqvINeQifrb0V3JiPM
-	 /Cv3EkmLvyTjuNNBdPvQxSfAFwmREjmEqVfcMcvWwQe55AZTrEA/fDwQmvvmFGUc5YhgO
-	 npxdYqfHddQ+wYYieL6Xlwuva0KjvwqHDej9V9iB28Vo0gU5Q+hq6wtA2HUh59kHdu1sz
-	 VhbsuZbFhXvtiNtuwx4kB3HoiSuLV3rhyoR70/6hdt9D7QCbKEkNHA/HHIpN/qXqRmQ==
+	t=1797887485;
+	b=lXsLleDQOTdSKPFqivW0XD1TlGS2UNhoRoJCRfPZUY9irgq3uRDHrfCbGpPhXFiXRO16
+	 vZWh0IS/DEivEF+vXIt/CP0yhC/sPyCbtBQ2C+4HFqb7V2inbGuRKdjzxCRj75PkquxVO
+	 OpG4wvDtu+uoNMtjgCWXOAc/yka4h1lJo+BBuP1zMF6xbwLAp8L34dXGb+7JN7klheeWY
+	 nZcBmq0xiaJnrO+V4Ub1es2qn3m6TqM3HgiIo0acmePQiDiSB04daDicFKdypOxIyT6OB
+	 cLNQiiNvDiFo+McJN3dAK+cNRqb4kpfHSLZChx+bwVwFTm1nvkKllzIRIErjXYcQ5Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
-	b=s0/K4BBuv04TkRmPcWOmejXvv3cMWjgkclwluRIQWhvwvWzK5N9Q4ZcA6fUZt/qWN3RP
-	 UXpKS37wGZ2NNq4HU6Uy7qnVYVbwvUjL6mYLMPlKFJcsutcr3+Az7ry5gZcwZa6eUbTjR
-	 ALK92DW4UBn/UL/qhOo90lipKK//YyywesovojBR5h+KUAtRxo6n84zrZO/D3voI/WlhV
-	 /ghbpRsNOE/hgTdLhn19ReQv2zNUKhq1SYdEn/fnPL5MRKN+ek2xd2gWe0563+xp4cOLo
-	 gnqMFkkrf0SJtZYC6w/xhECRBHIoKyqpv5f+l8D6Q8hiRvi4ycDb7RRMIaZ/Hz8OiFA==
+	bh=Yk0k/riixTt9VsFW3C8ShCVPON7RoltJQoEcRxe/Kd0=;
+	b=swmtdlsk7FsEtKYyIG6uybLSdciC1uWmkVKVsQ4A86jn3Zpe4fDVlzIlHc/arDzw7OUU
+	 Tow3m6q2ZxW/nfM6feoqk6zsysHF9ND7uwFIonkGejawnnE1udsyz7pyLslMVsZV57o5y
+	 YSCTDUN3jmcq78VeTk+GsXgMEXLNX7vr2MB7UQOeNp5daxjow5zyaomqLn9BD75KAm8l5
+	 TbT0lHc1Gx61cy5tmwdo3eFj0w1mD5tp2qlhBifB2ojFI8r93Ktwp7hqma58P804txi9m
+	 5zjNK2wz5K/NAINjtyOrGkUbA7L9SHF6bJNbqNn8ceydu4CSbeti9ePNF/ya80HgQzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aH4Lomnz;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hKjRUzG3;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574AB606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:11:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574AB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76561606A684
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76561606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aH4Lomnz
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38abcd4209eso190522eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:11:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hKjRUzG3
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38ab915dc72so160537eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:11:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797887483; x=1798492283; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797887484; x=1798492284; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
-        b=aH4Lomnz7G0g3yIsJCcT+mlbSp5Cu0FC3Xnu3gkjYx+uQ75Pkee20p7A9oAag86i1X
-         vEvCs4HMLTiRJRo18FNUqQgjCBvD56SJmHToe9IES0pxR3mV4Lla8f3u1+XSqxGR9EP2
-         rY3zOELHsMChyH8HumynAm2Xxp8pDAxgHrWUB1Xld5pPj/xekYQ+OdmYaY0fxwRUuy7v
-         oq1GHcbzuE8oVO8+7w6vLAUryT03h3BsMzO5p7TBXUBV9+9QaH8O/KV1Q4durmXlOpr9
-         HJCqEDdiQTFWqqgvmPs4H6IJ/+A3F5qqOJG/kULOTheCKroTIjax+YHK+wCfywnGy3mw
-         3XWQ==
+        bh=Yk0k/riixTt9VsFW3C8ShCVPON7RoltJQoEcRxe/Kd0=;
+        b=hKjRUzG3jNJaRrwSUW5CSX55jli3gL8gFhw5K8zAmzTclGElWuK/E0YawK5w5qBZcU
+         jCNv4AyP4fAxZNmOW7RM5SY+AX472LZExf7wRLo6FC0fFmkdgHN2C6LAgPvD2PlDayBh
+         KhdrTm+yicttSd5QBnRY2Isx3f9DKa2mMly1oG5WnI6RgXphzAe1GL93F5Uj4iuKOpIO
+         JvM4yHgClE896RuimfVvobCOdr5NJTOzh3dak7/KKqDmihr6Oa007VhEaM6PWT9rhuB8
+         Uus+rKjTgcsLKfhG2uIHHr086EjjFRC97vIcfOTPzFqU0FS0dnqo/CAGWQUDPlOFEzIL
+         j3oQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797887483; x=1798492283;
+        d=1e100.net; s=20260707; t=1797887484; x=1798492284;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
-        b=hd+yjcesmo14fsjKnSLzsiGEoqgXS7ybM/fDb69MwiNKBo5bBsQ3WGMoUpEf3opvX6
-         S29WQlOLRyPQhOhK0OxonSW2Z0a0g49sY87I1JudFyTRzzGiNAaLQZH5YdWBJtcGO53t
-         l8LkubPNn1an8oedrRqxXtoKrz+K7Bkf1Z0abbJVDF/+4IO8M97LPgu2tInVAci+fvv1
-         oYsbD9z7Tx7JET9zlRoKIMXBMq9qzDgqBPojYY88t5Pyqb6/LA1CtoQBZLlL9IouBwzw
-         WOmMGmRUhaJxcoB/VP/Qy5iUq3WhbfQA2gLqF+dwLu2QgosmnCnr4TciQp82gr4PiQTD
-         7NbQ==
-X-Forwarded-Encrypted: i=1; AL+hErFh7AkohGJmyhK3thlxK74bNRofGIm6EjxPZ4oWdzUSJVFaNjlREYJ+hKv5hur+ksl2CJo2vJpwnidGrGQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtG7ZCPxE9ZLxjqMrqcVJR0IHp3htbtk/EXpTM+rhLdCjo4tUX
-	Senx3NlPD1yXKmwg5vG5NSnpr6ozYXEU1P0INoqUs9oMZF1z4KFj1rRL5yTViKPmqkyiYcBwRWU
-	LVucb++/+9pPvR+wdMR0gwAgPy0HcWw==
-X-Received: from dybtr3.prod.google.com ([2002:a05:7300:f543:b0:387:6d09:a4ae])
+        bh=Yk0k/riixTt9VsFW3C8ShCVPON7RoltJQoEcRxe/Kd0=;
+        b=wfMl0dj/EfA4RHQSI/MjsqEfkkoSIv5rD8bLYLxIwy0rCLxSuPMjizJwXoDOmSDCgF
+         0F+B0B7fyfbF1pgW5xXF6HY1dQyO0XRc6hh3hspXBa2SM9Q5zIBhaYy8F8G+pjpPrWvt
+         GSG34qLrQeUyxViRnLMt5XaA11abJHh8APah1CUuMtG3tOcMPYCrAoiXZ7ugavxu5HJ0
+         XDohFJmaHLDhLKJuUf6/GXi37KB0PnG6U0cxm70JTpvPd81QNOD54GbgOF7QWyshQLNd
+         Fb2OxxO76hYRTqNga3W7JY5t/G+M3jcSwcgRylD4ht2S8SnKSIpmk10HfBpUqVyc23W1
+         jlGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHQdXgni4+GPdTPr3+ECOiqwiQhqbPoaDVCseaolf0E+obapFswAxHGEiXZcEYLo/B20hLsglCoZCTWIM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIr/A+WCBH+j5SR/SapR1m+2/f7SRR0zo4HfOfU1pTRTI+8pz/
+	q0wa+qZ/mlYch/66OZFo9UgqDja0tSSUAXHjUT3SV2glh+VfrTCS06y84iRlb/fM3QC2cP8oECw
+	gXLRiigChzoJ3FDj3DUw3gp9c5vh6lw==
+X-Received: from dycnh22.prod.google.com ([2002:a05:7300:ce96:b0:38a:a6b3:8d38])
  (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:6145:b0:386:959c:11ac with SMTP id 5a478bee46e88-38a9cf5b122mr12404963eec.6.1797887483108;
- Mon, 21 Dec 2026 13:11:23 -0800 (PST)
-Date: Mon, 21 Dec 2026 21:11:17 +0000
+ 2002:a05:7300:7244:b0:386:c960:278 with SMTP id 5a478bee46e88-38a9a3621b1mr12293245eec.17.1797887484179;
+ Mon, 21 Dec 2026 13:11:24 -0800 (PST)
+Date: Mon, 21 Dec 2026 21:11:18 +0000
 In-Reply-To: <20261221211120.3778774-1-samagazaryan@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261221211120.3778774-1-samagazaryan@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221211120.3778774-2-samagazaryan@google.com>
-Subject: [PATCH v3 1/4] i3c: dw: Fix IBI slot leak on oversized payload
+Message-ID: <20261221211120.3778774-3-samagazaryan@google.com>
+Subject: [PATCH v3 2/4] i3c: master: Move generic IBI pool definitions
 From: Sam Agazaryan <samagazaryan@google.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
 Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
@@ -93,62 +93,71 @@ Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>,
 	Sam Agazaryan <samagazaryan@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-dw_i3c_master_handle_ibi_sir() takes a slot from the generic IBI pool
-before it checks the payload length. When the payload is longer than
-the device driver asked for, it drains the IBI and returns without
-giving the slot back. Each such IBI leaks a slot. Once the pool is
-empty, every later IBI from that device is dropped, and freeing the
-IBI makes i3c_generic_ibi_free_pool() warn about the missing slots.
+The next patch uses struct i3c_generic_ibi_slot and struct
+i3c_generic_ibi_pool in i3c_master_queue_ibi() and
+i3c_master_handle_ibi(). Move both definitions above those functions.
 
-Check the payload length before taking a slot, so this path never holds
-one. An oversized IBI is then also reported as such when the pool is
-empty, instead of as "No IBI slots available".
+No functional change.
 
-Fixes: e389b1d72a62 ("i3c: dw: Add support for in-band interrupts")
 Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
 
 Notes:
     Changes in v3:
-    - Check the payload length before taking the slot instead of returning
-      the slot afterwards, as suggested by Sashiko and Frank.
+    - No code changes; collected Frank's Reviewed-by.
     
-    New in v2. Patch 3 frees a pool only once all its slots are back, so
-    without this fix the leaked slot would keep the pool allocated.
+    New in v2, split out of the next patch per Frank's review.
 
- drivers/i3c/master/dw-i3c-master.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/i3c/master.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
-index 9e65268948af..835cd36422a2 100644
---- a/drivers/i3c/master/dw-i3c-master.c
-+++ b/drivers/i3c/master/dw-i3c-master.c
-@@ -1474,18 +1474,18 @@ static void dw_i3c_master_handle_ibi_sir(struct dw_i3c_master *master,
- 		goto err_drain;
- 	}
+diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+index 409545a6eda3..458063798acc 100644
+--- a/drivers/i3c/master.c
++++ b/drivers/i3c/master.c
+@@ -3691,6 +3691,20 @@ static void i3c_master_unregister_i3c_devs(struct i3c_master_controller *master)
+ /* Approximate time for IBI handler to run */
+ #define I3C_WAKEUP_PROCESSING_TIME_MS 100
  
--	data = i3c_dev_get_master_data(dev);
--	slot = i3c_generic_ibi_get_free_slot(data->ibi_pool);
--	if (!slot) {
-+	if (dev->ibi->max_payload_len < len) {
- 		dev_dbg_ratelimited(&master->base.dev,
--				    "No IBI slots available\n");
-+				    "IBI payload len %d greater than max %d\n",
-+				    len, dev->ibi->max_payload_len);
- 		goto err_drain;
- 	}
++struct i3c_generic_ibi_slot {
++	struct list_head node;
++	struct i3c_ibi_slot base;
++};
++
++struct i3c_generic_ibi_pool {
++	spinlock_t lock;
++	unsigned int num_slots;
++	void *payload_buf;
++	struct list_head free_slots;
++	struct list_head pending;
++	struct i3c_generic_ibi_slot slots[] __counted_by(num_slots);
++};
++
+ /**
+  * i3c_master_queue_ibi() - Queue an IBI
+  * @dev: the device this IBI is coming from
+@@ -3737,20 +3751,6 @@ static void i3c_master_init_ibi_slot(struct i3c_dev_desc *dev,
+ 	INIT_WORK(&slot->work, i3c_master_handle_ibi);
+ }
  
--	if (dev->ibi->max_payload_len < len) {
-+	data = i3c_dev_get_master_data(dev);
-+	slot = i3c_generic_ibi_get_free_slot(data->ibi_pool);
-+	if (!slot) {
- 		dev_dbg_ratelimited(&master->base.dev,
--				    "IBI payload len %d greater than max %d\n",
--				    len, dev->ibi->max_payload_len);
-+				    "No IBI slots available\n");
- 		goto err_drain;
- 	}
- 
+-struct i3c_generic_ibi_slot {
+-	struct list_head node;
+-	struct i3c_ibi_slot base;
+-};
+-
+-struct i3c_generic_ibi_pool {
+-	spinlock_t lock;
+-	unsigned int num_slots;
+-	void *payload_buf;
+-	struct list_head free_slots;
+-	struct list_head pending;
+-	struct i3c_generic_ibi_slot slots[] __counted_by(num_slots);
+-};
+-
+ /**
+  * i3c_generic_ibi_free_pool() - Free a generic IBI pool
+  * @pool: the IBI pool to free
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
