@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874376;
-	b=MWvajQz/Nz7rOV0/pBcR4HVmW6Vl1bNi+byqphucCgC5lVp0BQ7WtIyGNTCKu4T00/oq
-	 sEWhUG/DGuYKNIdcRvPrCaj8fY5LZOm3iRTCjvAAoh0PrTY7R9ZQP0hB6Z/iyjS8mdRhl
-	 Cee784KXiwF8frrX1xQmhzmMxPMBjMXQ/Wz7Rar5Hxx0nr4Fn8XslN97DS+5LB36aZa+k
-	 c1xzXR5QKBkYKuYiDuUpeDn/UKYVO860AoLyQPOtu+vFl/mix06hFkdOAmAtzjhEA8ZuX
-	 ZPMAojH3EudLU6LklGwz3OjVzqVTVLq+pw7EdrL9Kme+F79PcJ07U8/+lJpst1iGBNg==
+	t=1797874381;
+	b=aOwfqqhv43DcDU7MlYBKu880LyjvXJWT7Mt8gN5gR88l3Xy+FTBGePuLAdzPACFTUJaE
+	 Oy7IC9/42FID9+K+A72OxpqcX9cmnx2mYH0HgSEf/1gsAzKl+NjRxz853nZDFY2y4v3Ca
+	 jbStJ7YY7BBcIgDuuST31E2hbaEPeSSlqTuH6hIwHRR2GFoNEXC4RSoJrobVpDJf+owKf
+	 ZRP+sweqMIRJKzTlndrfMTu7I3i9c/GEC2d86AWLpF/Ohetw6JfFYpIcz47dpkWBLVSZw
+	 M3uCAPjtZXNQYwDxmZhuNubGIBYBSkBL0A5xuv+9pQC+EkgHXuldw8C6/7ZgbvfxQog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874381;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
-	b=yd5s7PmCvewokOLml2KdCyJjQdWrC8Ekya2458dRmQNtTyzsC18IQgYTO4CqF5/Uijtk
-	 aaNintGQMLrrTPHdNaCxU81MfcQoecExPrYvzmQijb34YBg1jG0EMoHB1QTGx4lqMhShl
-	 PSvgrXVYGOVi8hTS0NySo2uio2J/6NQDTO5rrYkMitt0B+UOE4gq340WPKFL8xvzDuOKK
-	 BVTCihnaHBu2HKOrwM09kFgl+6fm3lTPKwfWCu6yyMltIwdANyL7AD4GecPlzra0a1lcR
-	 czPBYPBxx7ZirupwE11NdXvSLKuT3Wz/FGR9tcBB+QPlqoljWOEfhVe2kK3qbAdfehQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=l+2SQgqEbx/qVIUQC8NBWIRORSjpVEKZehLPlv/Eykk=;
+	b=paxFxuMywP5dejx0KnSVbXjkXRsk33qKpFJQyCOKyWUW9GKHMcucUrTUerh1ihX6DU3D
+	 sGrc3SxRTuGXNem2Q/wglxkw5GzWW3nPI+n4uEv9pJTDHnS/ScusPQzY/MR1hOFAPV0dA
+	 JuesX7d1L49PFtVUm3qA4NixiaWvyI/NFreNXdsmfm/FIw9FIr/KCPRGJNeKAgrDqw1xz
+	 r2eV95z2aEmD9OIdzTlutTc0lJWD42VeIn7o2DqmATIQTU4tcUIHDmleupMdQxihaCaKL
+	 mJeVkXmigxTWbRp7jHKAiV4CHCn0+vVhzM2XEP+0cCFtvsZBxFLu5CCxt+DJXT+06qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jz+xq1Re;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2051E607C08E;
-	Mon, 21 Dec 2026 17:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59EB609DF99;
+	Mon, 21 Dec 2026 17:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5CD1F000DA;
-	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jz+xq1Re
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9BC1F000DA;
+	Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874375;
-	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
+	s=k20260515; t=1797874381;
+	bh=l+2SQgqEbx/qVIUQC8NBWIRORSjpVEKZehLPlv/Eykk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NKS3hOvSZLTqcR2AW4tdOQBs5xhxw4PJ9/k/udgnLS5AYDCkaqcYxyP1qkTnObCN7
-	 Siaw1tpqhZgFe1Mk+V+/TDt/HNlXVhUyDBHtJsW6YsIRbUNBOXyCXuhr0VXoHjh2vh
-	 LxhE7oyK4V33dA9j3kOYzBhTh4XkMVuU3xZCr0ocYiwvjDnnjv8Cy9GvAbdjG66w4H
-	 4eGWYX6C5pVKGDzArvcwX3UWJDJl7Dq0w1nTPLZdeaU5r86d5OWSi/YfSDEfG20cdO
-	 TnipLwEp2gCilQcxvRWTTbw3rcIaIXJcaNLUcI/+adK39sfbRKqERvKszp53P3VbXY
-	 0Z4g/NCJ44QxQ==
+	b=jz+xq1ReMQwlKgcIjMhlQ+7+wraA9fzJ3v4dkmJ298O7CzQuZY2E3p2PtzaL1al7L
+	 L6cgnuAeEOUVQzihTz2t4enovw+hPPw5j5gt/+HP/nJHuvAoWZreJRWXk8rW0UvJVW
+	 nkR2X7zpMaCpBtnnDv944+mC7zglURj6icxtVKYnznJgBQkCcykx8p4z0VDI6VuJkr
+	 jgCa7byzKT4GhdZBlczBtWe2JRyaXBC67RQgW3qG4MArqCS9Pc4VXlRqpdAixX55kQ
+	 /KCegGtndgdhzNiED8D+dCV5lPmc5eVXH48WN3WvLdT0CtjsxC0nPvGeNayxJmHWRq
+	 Tjeh7icWWfUOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Matthias Goergens <matthias.goergens@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ARM: tegra: tf701t: Add core-supply to PMC node
-Date: Mon, 21 Dec 2026 11:59:03 -0500
-Message-ID: <20261221171316.1184659-628-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] isofs: report the Joliet name length in statfs
+Date: Mon, 21 Dec 2026 11:59:06 -0500
+Message-ID: <20261221171316.1184659-631-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,185 +65,224 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Svyatoslav Ryhel <clamor95@gmail.com>
+From: Matthias Goergens <matthias.goergens@gmail.com>
 
-[ Upstream commit abe9ba7d3808d6d82bb1a823902d43f43d54de3a ]
+[ Upstream commit 1885d252b3a944997701db0a4df89761741ed43f ]
 
-Add required core supply to Tegra PMC node.
+isofs_statfs() reports NAME_MAX as the longest name, but a Joliet name
+can now be up to JOLIET_NAME_MAX bytes long.  glibc answers
+pathconf(_PC_NAME_MAX) from f_namelen, so a program sizing a buffer from
+it should get room for every name readdir returns.  vfat has reported
+255 times NLS_MAX_CHARSET_SIZE, 1530, since commit f68e542f3478 ("fat:
+Fix statfs->f_namelen"), which followed a report of readdir_r()
+overflowing a buffer sized that way, and exfat reports the same.
+Windows reports a maximum component length of 110 for CDFS.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Report JOLIET_NAME_MAX on Joliet mounts.  Rock Ridge and plain ISO 9660
+mounts keep NAME_MAX.
+
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+Link: https://patch.msgid.link/20260926042916.3277409-3-matthias.goergens@gmail.com
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ARM: tegra: tf701t: Add core-supply to PMC node"
-(abe9ba7d3808d) go into 7.3.y?
-
-Yes. Without this one line, PMC probe fails on the ASUS TF701T, and that
-breaks most devices on the board in 7.3.y.
-
-**The problem.** This tree (v7.3.6) has commit 4cc90d4c043e ("ARM:
-tegra: Configure Tegra114 power domains", in mainline since v7.2). It
-added a `core-domain` node to the Tegra114 PMC. The PMC driver then
-looks up a `core` regulator for that domain, and probe fails when the
-supply is missing. Mikko's follow-up fa9ac42208aa added `core-supply` to
-Dalmore, SHIELD and TN7, and is already in this tree as 5df65669c2b21.
-On the list, Mikko wrote: *"This skips TF701T since there is already a
-patch on the mailing list for it."* This candidate is that patch. In
-this tree, tf701t is the only Tegra114 board without `core-supply`.
+I recommend YES for this tree (v7.3.6). The commit is patch 2/4 of a
+series whose patch 1/4 is already here, and this patch matches statfs to
+what readdir now returns.
 
 ## Phase 1: Commit message
-- **1.1 Subject.** Record: [ARM: tegra: tf701t] [Add] the required core-
-  supply to the PMC node. It reads like a feature, but it completes a
-  regression fix.
-- **1.2 Tags.** Record: SoB from Svyatoslav Ryhel (the board
-  maintainer), Reviewed-by from Mikko Perttunen (NVIDIA), SoB from
-  Thierry Reding (Tegra maintainer). No Fixes:, Reported-by:, Link: or
-  Cc: stable.
-- **1.3 Body.** Record: one line, "Add required core supply to Tegra PMC
-  node". It doesn't describe a symptom.
-- **1.4 Hidden fix?** Record: yes. It is the tf701t half of
-  fa9ac42208aa, which carries `Fixes: 4cc90d4c043e`.
+
+- **1.1 Subject:** `isofs:`, verb "report". It makes statfs report the
+  right longest-name limit on Joliet mounts.
+- **1.2 Tags:**
+  - Author's SoB (Matthias Goergens) and the maintainer's SoB (Jan
+    Kara).
+  - Link to patch.msgid 20260926042916.3277409-3.
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3 Body:** `isofs_statfs()` hardcodes `NAME_MAX` (255). Joliet
+  names "can now be" up to `JOLIET_NAME_MAX` bytes. "Now" refers to
+  patch 1/4. glibc answers `pathconf(_PC_NAME_MAX)` from `f_namelen`, so
+  a program that sizes a buffer from it gets less room than the names
+  readdir returns. The precedent is vfat's f68e542f3478 ("fat: Fix
+  statfs->f_namelen", v3.0), written after a readdir_r() buffer overflow
+  report.
+- **1.4 Hidden fix?** Yes. It is a correctness fix for a limit userspace
+  can see. It matters because of a change already in this tree (see
+  Phase 3).
 
 ## Phase 2: Diff
-- **2.1 Scope.** Record: one line added to one file, in the
-  `pmc@7000e400` node.
-- **2.2 Behavior change.** Record: before,
-  `devm_pm_opp_set_regulators(pmc->dev, {"core"})` fails because the OPP
-  core uses `regulator_get_optional()` (`drivers/opp/core.c:2262`) and
-  there is no supply. That fails `tegra_pmc_core_pd_add()`
-  (`drivers/soc/tegra/pmc.c:1476`), then `tegra_powergate_init()`, then
-  PMC probe (`pmc.c:3144-3146`). After, the supply resolves to
-  `vdd_core` (palmas smps45, defined at line 1457 of the same file).
-- **2.3 Bug type.** Record: a DT hardware-description fix for a missing
-  required property, which causes probe failure.
-- **2.4 Quality.** Record: obviously correct. It is identical in form to
-  fa9ac42208aa, and the label already exists. Regression risk is close
-  to zero and limited to one board.
+
+- **2.1:** `fs/isofs/inode.c`, +2/−1, in `isofs_statfs()` only. A
+  surgical one-line change.
+- **2.2:** Before, `f_namelen` was always 255. After, it is
+  `JOLIET_NAME_MAX` when `s_joliet_level` is set, and 255 for Rock Ridge
+  or plain ISO 9660.
+- **2.3:** A logic fix: the reported limit no longer understates the
+  real maximum name length.
+- **2.4:** Obviously correct. `JOLIET_NAME_MAX` is `(255 - sizeof(struct
+  iso_directory_record)) / 2 * 3`. The struct is 33 bytes packed with a
+  flexible `name[]`, so that is 111 × 3 = 333. `s_joliet_level` is only
+  non-zero when Joliet names are actually in use, because `fill_super`
+  clears `joliet_level` when Rock Ridge wins. Regression risk is
+  negligible: one statfs field goes from 255 to 333 on Joliet mounts,
+  which is still below vfat/exfat's 1530.
 
 ## Phase 3: Git history
-- **3.1 Blame.** Record: the pmc node is old. The breakage comes from
-  4cc90d4c043e, which is in v7.2 and v7.3, so in this tree.
-- **3.2 Fixes target.** Record: the implied target 4cc90d4c043e is in
-  this tree. The sibling fix fa9ac42208aa is also here as 5df65669c2b21.
-- **3.3 Related changes.** Record: this is patch 2/10 of "ARM: tegra:
-  tf701t: Add new features" v3. Patch 1/10 (dbfca36538f00, DFLL) is not
-  in this tree, but the two patches are independent.
-- **3.4 Author.** Record: Svyatoslav Ryhel wrote both 4cc90d4c043e and
-  the tf701t DT.
-- **3.5 Dependencies.** Record: none. `git apply --check` of
-  abe9ba7d3808d on v7.3.6 passes cleanly.
+
+- **3.1 Blame:** `f_namelen = NAME_MAX` dates from 1da177e4c3f4
+  (v2.6.12).
+- **3.2 Fixes:** none on this patch. Patch 1/4, b8253bcf92d63, has
+  `Fixes: 1da177e4c3f4` and **is already in this tree as f4ec089b0508c**
+  ("isofs: return long Joliet names whole", `[ Upstream commit
+  b8253bcf92d6... ]`). That backport lets readdir/lookup in 7.3.6 return
+  Joliet names up to 333 bytes, but statfs still says 255. This tree is
+  in exactly the state this patch exists to fix.
+- **3.3 Series:** b8253bcf92d63 (1/4, in tree), 1885d252b3a94 (2/4, this
+  candidate), 9f3d3b4b53001 (3/4) and e646566b4ad53 (4/4). 3/4 and 4/4
+  are not in the tree. They are buffer-size plumbing and shrinking, and
+  this patch does not depend on them.
+- **3.4 Author:** Matthias Goergens has recent isofs fixes in this tree.
+  The patch was applied by Jan Kara, the isofs maintainer.
+- **3.5 Dependencies:** it needs only `JOLIET_NAME_MAX`, which patch 1
+  added (`fs/isofs/isofs.h:129`, not under any `#ifdef`). `git apply
+  --check` succeeds.
 
 ## Phase 4: Mailing list
-- **4.1 Thread.** Record: `b4 dig` found v1 (2026-06-04), v2
-  (2026-07-21) and v3 (2026-07-31). The applied patch is v3 02/10. No
-  NAKs; the author asked Thierry to pick the series.
-- **4.2 Reviewers.** Record: Mikko Perttunen reviewed it, and the DT
-  maintainers, the Tegra maintainers and the linux-tegra list were Cc'd.
-- **4.3 Bug report.** Record: the fa9ac42208aa thread confirms the
-  problem. Mikko says core-supply "is required" after 4cc90d4c043e and
-  that tf701t was skipped only because this patch was pending.
-  Svyatoslav tested it on TN7.
-- **4.4 Series.** Record: the other nine patches are new features (DFLL,
-  EMC, thermal and so on) and are not needed here.
-- **4.5 Stable list.** Record: my `lei` search for stable discussion
-  returned nothing relevant. The query was malformed, so this is
-  unverified.
+
+- **4.1:** `b4 dig` found `[PATCH v2 2/4]` in the series "isofs: bound
+  the name conversion and return long Joliet names whole". v2 is the
+  applied version, and v1 was reworked after the maintainer's review.
+  - The cover letter ties 2/4 directly to 1/4: "1/4 returns them whole …
+    and 2/4 reports the longer limit in statfs." It also says the
+    alternative design (cut names at `NAME_MAX`) would drop 2/4. So 2/4
+    belongs to 1/4's design.
+  - Testing (from the cover letter, not re-run here): KASAN/UBSAN qemu
+    runs on 19 images and several iocharsets, plus userspace checks (ls,
+    cp, tar, rsync, readdir_r, inotify).
+- **4.2:** Jan Kara replied: "The patches look good and I've added them
+  to my tree." No objections or NAKs.
+- **4.3:** No separate bug report. The motivation is long names written
+  by PowerISO and UltraISO.
+- **4.4:** 3/4 and 4/4 are independent cleanups that are not needed
+  here.
+- **4.5:** UNVERIFIED. Both `lei` searches of the stable list timed out.
 
 ## Phase 5: Code semantics
-- **5.1 Code involved.** Record: DT only. The consumer is
-  `tegra_pmc_core_pd_add()`.
-- **5.2 Callers.** Record: `tegra_powergate_init()` calls it from
-  `tegra_pmc_probe()`, so it runs on every boot.
-- **5.3 Callees.** Record: `devm_pm_opp_set_regulators()` calls
-  `regulator_get_optional()`.
-- **5.4 Reach.** Record: `tegra114.dtsi` has about 15 nodes with `power-
-  domains = <&pd_core>` (PWM, I2C, SPI and others), and the powergates
-  are registered after the core domain. If PMC probe fails, none of
-  those genpd providers exist.
-- **5.5 Similar cases.** Record: Dalmore, roth and tn7 were fixed the
-  same way. tf701t is the last one.
+
+- `isofs_statfs()` is the `->statfs` op, reached from
+  `statfs(2)`/`fstatfs(2)` and from glibc `pathconf`/`fpathconf`, by any
+  user on a mounted ISO.
+- A similar limit is reported by vfat (1530, f68e542f3478) and, per the
+  commit message, by exfat.
 
 ## Phase 6: This tree
-- **6.1 Bug present?** Record: yes. Tree is v7.3.6, 4cc90d4c043e is
-  present, `tegra114_pmc_soc.supports_core_domain = true`, and tf701t
-  has no `core-supply`.
-- **6.2 Backport difficulty.** Record: applies cleanly with an offset.
-- **6.3 Already fixed?** Record: only the sibling boards
-  (5df65669c2b21). tf701t is still broken.
+
+- **6.1:** v7.3.6. The old `f_namelen` line is at
+  `fs/isofs/inode.c:1015`. The long-name behaviour from patch 1 is
+  present.
+- **6.2:** Applies cleanly.
+- **6.3:** No other fix for this is in the tree.
 
 ## Phase 7: Subsystem
-- **7.1** Record: ARM Tegra board DT. Peripheral, affects one device.
-- **7.2** Record: actively developed by the board maintainer.
+
+The fs/isofs filesystem, IMPORTANT tier: optical media and ISO images.
+It is actively maintained, with many fixes in 7.2/7.3.
 
 ## Phase 8: Impact and risk
-- **8.1 Who.** Record: ASUS TF701T owners.
-- **8.2 Trigger.** Record: every boot.
-- **8.3 Severity.** Record: PMC probe failure, which loses the core and
-  powergate power domains, so dependent devices never probe. HIGH for
-  that board; it's a boot-level regression that started in v7.2. The
-  exact list of devices lost on real hardware is unverified.
-- **8.4 Risk vs benefit.** Record: one DT line that only affects tf701t,
-  so risk is minimal. Benefit is high for that board.
+
+- **8.1 Who:** users of Joliet-mounted ISOs (Windows-made images, often
+  with CJK, Thai or Indic names).
+- **8.2 Trigger:** a Joliet name over 255 bytes, which PowerISO and
+  UltraISO write by default, combined with a program that sizes a buffer
+  from `pathconf(_PC_NAME_MAX)` or `statfs`. An unprivileged user can do
+  this with an image they mount or are given.
+- **8.3 Severity:** MEDIUM. statfs understates the limit for names that
+  the backported patch 1 now returns, so a program that sizes buffers
+  from `pathconf` may truncate a name or overflow its own buffer. That
+  is the same class as the vfat readdir_r report.
+- **8.4 Benefit vs risk:** the benefit is moderate, because it makes the
+  7.3.y state consistent, matching mainline, where 1/4 and 2/4 arrived
+  together in v7.4-rc1. The risk is very low: two lines that only change
+  the reported number.
 
 ## Phase 9: Synthesis
-- **For:** it completes a fix whose sibling is already in this tree, it
-  fixes a regression present in this tree, it is one line, the
-  maintainer reviewed it, it applies cleanly, and the DT-fix exception
-  covers it.
-- **Against:** the commit message doesn't describe the failure, and it
-  came in through a feature series.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important: PASS (probe or boot failure on the board).
-  4. Small: PASS (1 line).
-  5. No new feature: PASS.
-  6. Applies: PASS.
-- **Exception category:** DT fix for existing hardware.
+
+**For:**
+- Patch 1/4 is already in this tree, so stable currently ships long
+  Joliet names without the matching statfs limit. Mainline never shipped
+  that combination.
+- One line, maintainer-applied, applies cleanly.
+- Follows the long-standing vfat/exfat practice.
+
+**Against:**
+- No crash or corruption in the kernel itself. The impact is on
+  userspace buffer sizing.
+- It changes a userspace-visible value. Here that is a correction tied
+  to behaviour already backported.
+
+**Unresolved:** stable-list history (lei timed out).
+
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS, given that patch 1 is in this tree.
+3. Important: PASS (moderate). It completes the patch 1 fix and closes a
+   userspace buffer-sizing gap.
+4. Small: PASS (+2/−1).
+5. No new feature/API: PASS. It corrects an existing value.
+6. Applies: PASS.
+
+**Exception category:** none. This is a companion fix to an already-
+backported commit.
 
 ## Verification
-- [Phase 1] Read the upstream commit abe9ba7d3808d (on origin/master):
-  tags as listed above.
-- [Phase 2] `pmc.c:1461-1497`: a missing supply makes
-  `tegra_pmc_core_pd_add` fail through `dev_err_probe`. `pmc.c:3144`
-  propagates that to probe failure. `opp/core.c:2262` uses
-  `regulator_get_optional`.
-- [Phase 3] `git describe` shows v7.3.6. `merge-base` shows 4cc90d4c043e
-  is in v7.2 and v7.3. 5df65669c2b21 is the backport of fa9ac42208aa and
-  covers only dalmore, roth and tn7. dbfca36538f00 is not in this tree.
-- [Phase 4] `b4 dig -a`: v1, v2 and v3, applied version is v3 02/10. In
-  the fa9ac42208aa thread, Mikko says he skipped TF701T because of this
-  patch.
-- [Phase 5] `grep` in `tegra114.dtsi`: the `pd_core` consumers and the
-  `core-domain` node are present.
-- [Phase 6] `grep core-supply` on the tegra114 boards: only tf701t has
-  0. `vdd_core` is defined at line 1457. `git apply --check` passes.
-- UNVERIFIED: I didn't do a dtb build, the stable-list `lei` search was
-  malformed, and I couldn't confirm on hardware which devices fail.
+
+- [Phase 1] Parsed tags: author and maintainer SoB plus Link. No
+  Reported-by, Fixes or Cc: stable.
+- [Phase 2] Read the diff: one statfs line in `isofs_statfs()`. Computed
+  `JOLIET_NAME_MAX` = (255−33)/2×3 = 333 from the struct in
+  `include/uapi/linux/iso_fs.h`.
+- [Phase 2] Read `isofs_fill_super()`: `joliet_level` is cleared when
+  Rock Ridge is used, so `s_joliet_level` reflects Joliet naming.
+- [Phase 3] `git blame`: `NAME_MAX` line from 1da177e4c3f4.
+- [Phase 3] `git show f4ec089b0508c`: confirmed patch 1/4 (upstream
+  b8253bcf92d6) is in v7.3.6 and defines `JOLIET_NAME_MAX`.
+- [Phase 3] `git log master -- fs/isofs`: confirmed the series order 1/4
+  to 4/4 in mainline. 3/4 and 4/4 are absent from this tree and not
+  needed.
+- [Phase 3] `git log -1 f68e542f3478`: vfat precedent exists (v3.0-rc1).
+- [Phase 4] `b4 dig -a`: only v2 matched. Saved the thread mbox: cover
+  letter links 2/4 to 1/4, Jan Kara applied all four with no objections.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: applies
+  cleanly.
+- UNVERIFIED: stable-list discussion (lei queries timed out).
+- UNVERIFIED: the glibc `_PC_NAME_MAX`/`f_namelen` mapping and the exfat
+  value. Both are taken from the commit message, not checked here.
 
 **YES**
 
- arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts | 1 +
- 1 file changed, 1 insertion(+)
+ fs/isofs/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-index e563beaa2bb1d..89f81642a0a79 100644
---- a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-+++ b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-@@ -1599,6 +1599,7 @@ pmc@7000e400 {
- 		nvidia,core-pwr-off-time = <2000>;
- 		nvidia,core-power-req-active-high;
- 		nvidia,sys-clock-req-active-high;
-+		core-supply = <&vdd_core>;
+diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
+index e884618c0c535..fa65d5dc348aa 100644
+--- a/fs/isofs/inode.c
++++ b/fs/isofs/inode.c
+@@ -1012,7 +1012,8 @@ static int isofs_statfs (struct dentry *dentry, struct kstatfs *buf)
+ 	buf->f_files = ISOFS_SB(sb)->s_ninodes;
+ 	buf->f_ffree = 0;
+ 	buf->f_fsid = u64_to_fsid(id);
+-	buf->f_namelen = NAME_MAX;
++	buf->f_namelen = ISOFS_SB(sb)->s_joliet_level ?
++			 JOLIET_NAME_MAX : NAME_MAX;
+ 	return 0;
+ }
  
- 		/* Clear DEV_ON bit in DEV_CTRL register of TPS65913 PMIC  */
- 		i2c-thermtrip {
 -- 
 2.53.0
 
