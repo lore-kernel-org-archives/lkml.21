@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847687;
-	b=wakx3Vgc7WuW/cFaF9DW0cXw7I2LH05eKDrCj27KYrJvzcfgmNFC1ki6fh39VoQB8g8U
-	 Ouq3DcL2S4XZ7aKByef2BgrsAL+gVZFnCNhRoplIZXl/TtXs/nFtrgHbwRcIzB8QNY7rt
-	 /rie38k3Zfaq8Z4VH3KI+N1KwDKG5b8Gr0tlVsfx5fq1lHDc9nfh3zixa7M1anD4WqKHT
-	 /1ZfyrT1sHgKmafKQP3hdhjl9nJJQJx13SMvvwqlY4wQeWxw9GyNpKILlwo/zftoFW82k
-	 X06rFnCElSwl0Dwlx0cJKGG+vu53V81V6xSuBI2VVGlrbUg4OswwIZ5Z8cGlD+ysv3w==
+	t=1797847830;
+	b=VQ8ztOPKk6xiMJX69l3UoT05wH43zKUg4PMCsRjs4fvuMXKboNTnYocZKmDN+S0JBvjS
+	 ygv2cl1Ce9FN7aMNFQxVwJ8KxojtH1oo6Id5zQdPoLCJWbcqPSr8rUZS/UW8dRG2VxBPP
+	 C5kok/Zs4BnRMZsYCCqweQxl0PkjH66hDokIlEXUwOTQ84jnnH5L+PAL4jI5XbFcaepUL
+	 aK1Yl8uND1cTlOpHJi/ylD6bAwO3sYLIiK6fzemnf9RQparLlZB2idThsPS5gm4C2HNVk
+	 TXaLuCeD5Z2vajNzbnIL1LZTFOAO6gJkiUEuZDDkIOrKMxlURZUNx/EGsF3Lp7Jl0nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847687;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Uq2DAKgu+cYa8jHE66GJuT8CK6DJrQ+su+8uAZ5uI2k=;
-	b=WjYukkbeZKANSKzJe6sE/KVgJt2FxoTDFr5sE2FmCcOJRyx8svntlMQfEvutHsXqu7aL
-	 jH2R7gHFv1ng+w4qiJrwu+30YP6CFPsIMUIH66eiJNB3STp7TFYvMjc8WllgkTGuJ4aQa
-	 01eX+cBVwHlaC7ZaD07BLU/wLgwzdf40bnCa8yyGJHeGNCoUD/BRmfqrqR/Zu4wY3JneG
-	 DEIlv9XLoQgmUB1rFy48o6f00pO1F0FTzAQrnIiPijIOfxYAz5//tTE0rO5gc0hRInWW5
-	 gzPwd2S3eFMDPUN1DHVuSfG+brTua5o2akooww8XSR6kw2q4F2gGr9B7Ch4qu3omwOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847830;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7SxrenVhd7rHHQ6B4Y3YEcL3oSPl/D7u2PmJcSYystA=;
+	b=umt2KoE0ou4iY/r/mTV8Xx+jewJhItF3gdvSMBQBbK33BwkK57rAzwXTEh2Dciohv5n6
+	 QiN9OhnWTqWSu7i8aij0PP25za4gXgLsHrUSvl30BJjfRgRhYMfckX9Sbldu1DHfAyVYh
+	 HwlgsddkSPbng+G8TL45RAghiyQLc1JnbcBSDRVDrwRCCHQ58qRsZXb4xeEfXMswBwtPi
+	 ptYr8n0lFO+1HwJ3Yz77SA+T7wEZ81r+FRFYTHXNWL311hBTxCGKgPhsuMADeKTFSj8YB
+	 MbPNQKFvIyRMcAJa+SOnFxXUxCMeBAGa/ot12If1MLAZ+wDoYpM6rUWtT1jf/j+PhCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMvo4rFG;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31015606A691;
-	Mon, 21 Dec 2026 10:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31015606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-01 (Coremail) with SMTP id qwCowABHDe1v+ihrwWN9AA--.53655S10;
-	Mon, 21 Dec 2026 18:08:04 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Alex Elder <elder@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] net: ipa: use atomic_set_release() for modem_state transitions
-Date: Mon, 21 Dec 2026 09:30:27 -0000
-Message-ID: <179784542789.438758.8435227566049237943@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D089606A33B;
+	Mon, 21 Dec 2026 10:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D089606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMvo4rFG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7S
+	xrenVhd7rHHQ6B4Y3YEcL3oSPl/D7u2PmJcSYystA=; b=hMvo4rFGA213coy1lV
+	Cc7zs1G728ECWQvM4J6nyPDq2BUgzlupMxNxsBIYf+6zAx5B5C7mblcBYBB7AEZH
+	/A4tXlDrFzhc5IdfHdwOf1mYmDmQ0BQjo/EDtCqsBGG1QM9ve1+KEX07v9hj9sv9
+	bpIsPuUms2EkZiSzhJpFQIBy4=
+Received: from atx2 (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAX9xLJ+ihrtmIKQQ--.29301S2;
+	Mon, 21 Dec 2026 18:09:24 +0800 (CST)
+From: Xionggui Chen <evers_chen@163.com>
+To: jason.wessel@windriver.com,
+	danielt@kernel.org,
+	corbet@lwn.net
+Cc: daniel@riscstar.com,
+	gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	dianders@chromium.org,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	kgdb-bugreport@lists.sourceforge.net,
+	linux-serial@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	workflows@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	evers_chen@163.com,
+	Xionggui Chen <chenxionggui@lanxincomputing.com>
+Subject: [PATCH v3] kgdb: Warn against sharing the console UART with nokgdbroundup
+Date: Mon, 21 Dec 2026 18:09:13 +0800
+Message-ID: <20261221100913.10712-1-evers_chen@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,84 +72,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowABHDe1v+ihrwWN9AA--.53655S10
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF43uF1rGw48tw1fJrykuFg_yoW8uFW5pw
-	45uFsrGw18WrW0gas3JrW8u34Fy34Yy343G343JF9ruF43Krs8KF18tFWjvryUAFW5WryF
-	ya1xZr97G3WrurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
-	87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
-	8IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4l
-	Yx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
-	xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
-	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXV
-	WUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY
-	1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
-	0_Gr1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZE
-	Xa7IU5aeHJUUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAX9xLJ+ihrtmIKQQ--.29301S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DKr13Ar15Kr1DXw1xAFb_yoW8Aw15p3
+	4DKr109FZ2qF98J34vy3W7WryUt34kKF47Kry8Z34fJan0gw1Fgw4Sq34YqF1UWrWxta4Y
+	qrs0yF4F9FyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pidWrAUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7BXY4mso+tVMlAAA33
 
-ipa_modem_start() and ipa_modem_stop() call smp_mb__after_atomic()
-immediately after atomic_set(&ipa->modem_state, ...). Because
-atomic_set() is not an RMW atomic operation, smp_mb__after_atomic() does
-not order it on weakly ordered architectures such as arm64. Moreover, the
-barrier sits after the state store rather than before it, so it does not
-publish the preceding ipa->modem_netdev / netdev teardown updates before
-transitioning modem_state, and ipa_modem_stop() reads ipa->modem_netdev
-before its atomic_cmpxchg() acquires the RUNNING -> STOPPING transition.
+From: Xionggui Chen <chenxionggui@lanxincomputing.com>
 
-Use atomic_set_release() on both exit transitions and read
-ipa->modem_netdev after the atomic_cmpxchg() check in ipa_modem_stop()
-(atomic_cmpxchg() already provides the pairing acquire ordering).
+With nokgdbroundup, other CPUs continue to run and may interfere
+with the debugger. In particular, sharing a serial port between
+kgdboc and the system console can make debugger communication
+unreliable.
 
-Not build- or runtime-tested on Qualcomm IPA hardware (verified patch
-context against current mainline).
+On a four-CPU RISC-V QEMU guest with roundup disabled, GDB failed
+to connect in seven of eight boots when the UART interrupt and KGDB
+ran on different CPUs. With roundup enabled, all eight attempts
+succeeded.
 
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Extend the existing warning to highlight this limitation.
+
+Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
+Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
 ---
-diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
---- a/drivers/net/ipa/ipa_modem.c
-+++ b/drivers/net/ipa/ipa_modem.c
-@@ -356,17 +356,16 @@
+Changes in v3:
+- Integrate the serial port warning into the existing paragraph
+  and omit the specific failure mechanism, as suggested by
+  Daniel Thompson.
+
+Changes in v2:
+- Move the warning from the kgdboc documentation to the existing
+  nokgdbroundup comment, as suggested by Doug Anderson.
+
+ kernel/debug/debug_core.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/debug/debug_core.c b/kernel/debug/debug_core.c
+--- a/kernel/debug/debug_core.c
++++ b/kernel/debug/debug_core.c
+@@ -131,8 +131,10 @@
+  * If you are debugging a problem where roundup (the collection of
+  * all other CPUs) is a problem [this should be extremely rare],
+  * then use the nokgdbroundup option to avoid roundup. In that case
+- * the other CPUs might interfere with your debugging context, so
+- * use this with care:
++ * the other CPUs might interfere with your debugging context.
++ * In particular, sharing a serial port between kgdboc and the
++ * system console will almost certainly be unreliable or broken.
++ * Use this with care:
+  */
+ static int kgdb_do_roundup = 1;
  
- out_set_state:
- 	if (ret)
--		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
-+		atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
- 	else
--		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
--	smp_mb__after_atomic();
-+		atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
- 
- 	return ret;
- }
- 
- int ipa_modem_stop(struct ipa *ipa)
- {
--	struct net_device *netdev = ipa->modem_netdev;
-+	struct net_device *netdev;
- 	enum ipa_modem_state state;
- 
- 	/* Only attempt to stop the modem if it's running */
-@@ -382,6 +381,7 @@
- 		return -EBUSY;
- 
- 	/* Clean up the netdev and endpoints if it was started */
-+	netdev = ipa->modem_netdev;
- 	if (netdev) {
- 		struct ipa_priv *priv = netdev_priv(netdev);
- 
-@@ -398,8 +398,7 @@
- 		free_netdev(netdev);
- 	}
- 
--	atomic_set(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
--	smp_mb__after_atomic();
-+	atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
- 
- 	return 0;
- }
 
