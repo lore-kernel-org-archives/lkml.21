@@ -1,67 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879712;
-	b=fLmZpRZKkL5TifxHjuiwUL5IeN4nIBbHhC5djmV3Ks90FmbIvYPESY0m7WEnnOX479Vq
-	 CoR8QeYWinuDpGyODJF+qFlV2bKfw7AsCzTo2nFT1gHiaBu44o5/TtfzkoDaiGd6ZBpkD
-	 mHvJY71UWGFPhDd9Sz2LfjhebZRZadPHgy6g1dZe4I0/c96eAHiEGO6xtE6fFKeTDjTRl
-	 8nJyAA67fCSluo0xibuO5Ut94S8Y1AFAQqlRlILBuLLOdyb4k7tpBFraDi6je61BVWNbM
-	 784DK56JA5xINihNvVfcxhqya7BvxkzcaNPtvpa0z+I9kru7hc/rYiKUr1v6R5pImwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879712;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=5MYjumM7hud6Hyp/LIgYK/0y2wNY8APJeCjyO5MhmaM=;
-	b=KvNaiQZGwoqM9/fYaMnAf7ukIWunChuunP5OuGGqtYQUpeT/W0wM/I4M0Ur8gnJx+wGF
-	 a+rZAG9tB6ST404Gd47nC141ALZxHCIanjFoTC+/fMRRJCEAySxYzAnW9FHtS9/Dr2rZY
-	 Y7RUPi1rBe91DEnCYMOcEqgZ0lJLOpocj5q82HjRg+C+QKtyvpPKUtq9gKxdxMB+PH4mz
-	 e0NJxau+iruFTdyB8srXK4OZoayT5Lzk2/3EitzmZd9/fjSx/o3nADJlGDZJVcn9sOe89
-	 iL4Z48gtV01Q4Qz2SiP1W4xsqFeuOoyLS5jUurCkzhuxiKVjnRGcH6WqVd5nDq0CthA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TeBrzHN5;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797879792;
+	b=N299bu0dFZj3y5OAcN90P5qk2XO5WLMd4S438yCgWTUep3cXceFQ8zxL1qdTfe1EvSq2
+	 /KrzXPwsKUI57KKYX8FT6B38IWTIP8YOajzz/qUGDjI9y83LLrQC8jeUSqxeUwEfb7YUK
+	 AKDi/KpSdDj+R9aqTe3VDteU3ecJopk4aMr9fAVp3LjEiZjX0T2OPMd35LeW4xgZj0R3D
+	 PzJoSmMHgoTGPo95qK4E9aZIO/V6cvE9kf08Cjw8R2vgTqBLyE5hvIKOecRr26T/G3cT3
+	 HILvIQTwGW5wJSotzHwi3pCW2xK992pks15OAWP5mN/sxzMee31pLG8c8e2wGzcu26A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
+	b=rYEFopiBlfeQgysP1WZ1k5xA2zT7t6hNoK74DnPneWHMW2EYmRJj38NqFE/Wbk8V1qw1
+	 pluckIdWQevfpT3ftscB1C7sdWZPQy8omsjhZQsvfrvyNE7v7zLDtKcX5x4vky4B9hf4J
+	 CWNpY7orkS5SX4G9JO3YrqN5zbaVHfit1wdEc30TwEL3r5unBVTmvJ88ITIEeVHZyVzGJ
+	 tHKRQ8l5AFcojyuUTs+olZYWYN6vXEQSBaLo/UNeE8RiSAPqgJ8F6OnZwyVpAzLqVvHde
+	 b8m8SrfSgowLPPNYK6WfcCJXNbRZdxn8pITVK7uCI4Y4ib9ycW/RoLjGuZegGj6oWJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWgzJawa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0C9606BA5B
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D0C9606BA5B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104D7607541E
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104D7607541E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TeBrzHN5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797879711;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=5MYjumM7hud6Hyp/LIgYK/0y2wNY8APJeCjyO5MhmaM=;
-	b=TeBrzHN5fasGgQyYW+QVXxm7fbXwEXxoLd+GnpezmUDdysEa/sxXActtaKHb0ebRRkhjIk
-	afDZE+4Q4lFh2IOm1IUwpLO4Ay2sOuMAZfbiAYhOH77tKMjg5Pn39kw3R8t5xtATwhEdHS
-	uDjyRM/p576S++aMfMmZNmGtJ5oBn8Q=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-176-ZziGhRoaMiOxr6csywawhA-1; Mon,
- 21 Dec 2026 19:01:47 +0000
-X-MC-Unique: ZziGhRoaMiOxr6csywawhA-1
-X-Mimecast-MFC-AGG-ID: ZziGhRoaMiOxr6csywawhA_1797879705
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8E22118004FE;
-	Mon, 21 Dec 2026 19:01:45 +0000 (UTC)
-Received: from [100.90.222.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 984D9420;
-	Mon, 21 Dec 2026 19:01:44 +0000 (UTC)
-Message-ID: <fe852e0c-2969-4f60-9f90-a49e46a62447@redhat.com>
-Date: Mon, 21 Dec 2026 20:01:43 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWgzJawa
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f53bb01f69so612485ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:03:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797879791; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T+Y3YUUtFMEjiDe6y+IkRJz51ONIPvs6yBpRa+KM/PMUzR+lwfmMGA77YUxmAolmDN
+         coKO4sz5YqJDgmM0CXpG9eP0KlOrTccJketnGcdBWr7ZE9VCUEnu8sqEOsMlxBPH2O3I
+         +n4D1ceIY6lHZ9MKXB1U+bgtQZCI2YrfqI68c/vv+ZoH1HmaZkytlY78RMIL9T0FIxsa
+         rJ2j6zoywDfeLuI4ALwaaJCkfDmUiWS27z/B2C1VexO8qrn3LklIBUK3qv5Y0ZGrcGht
+         1dMlR7SheyZqL59ek0ozNIQLyRorvJg8+hiRUAgeg/8yoeohD+/XS62FyvNAvtuwMeno
+         ZaVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
+        fh=Z7pZIvwGB1bTGm30j/BORyqOVqIkcYF34QAMIbvHpBQ=;
+        b=JuWW7YXkIQROyRIPvwkBbXkrrK2uj0eJRdbrNvBz8fAJvESHpKlGuXeAwxCbJmtv3t
+         yEZy1ulEaLxnm6NPMxZm7imONHWG78oylQqyOkefdT/kk/aQSfQ6TjltRlG8znVKzoxQ
+         31jWt9KrS+QRvwxujn8c+1hL6XYWh5o1x8Ajui3ybg4SYL83UalPUTpryZWBv9ASiVkT
+         FuIEuEVJv6hBmPlRm9eJknXpqdoXXkMHiiCBCHUM0zYMs2z/SqCMsWTpQgqamqrfwmC4
+         KtOL1D3L/J1Z6s7fYx2KxijyshPb5mxRHIt4NMWFGyrIfPqqc/rMAwecdku8puyQISIr
+         1nXw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797879791; x=1798484591; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
+        b=pWgzJawam1YVT5UophhbRRacVDffpGz5apHePGMmQIoI+7ieMJkNUKfCSHlf9fcvbF
+         utwwp9kIGWPf8op4cfzMnrU0Y0T2SsXxYaFvRuodN8kGysHA+3kF5n/WbRPgO48mepsQ
+         6pi9XEyD/43KZP5m5d8njWGk+ZrtAsdRjTrj1BIhPj09zPweiOoCqzBN+gwuKqeI/MZe
+         xMqyZcxWWNvIl7QpNykm3YdZOuA46z+HIyXY9Uvk3FSKgt6Bq8ei6QK3eED1ggOc5CNY
+         +QKyqeMp88IyTn/sY8vFBiaRRmmp/+6I4H4CpkuB6+NyWCgXB5gyn/blsHq2hpkxPh3v
+         kvUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797879791; x=1798484591;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
+        b=nfGU1EXwsGbHjChL8YJXKWVN2ZV8dUPG3RTycpCZ17Q0gw/4j7gJ2zu/xmti20cNb9
+         VErqT+kus3K/oUcc+OSjr0XfTimIhvCOIprzghWpcJHizD3XMvxSXGNdeTnjXB/sEuxe
+         szP7XXiZ1LqZzRG9fZVkS3S/4CoRibnVnJf3qG1MGStMqkupgkqarhK5ooQHjj83Dopc
+         h415LY5EDM/uqeXF9wgrSCVs8/Z6QYUAFdhNM3yfYU9+WToJBjHExixi1Tmu/KmMmJWi
+         PEB+ZaSksn32Q54YPf6YtBt92EKIugitN/yqPQllg9+BZ7gGnW8FREHT++naPTGDdx1q
+         B0+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGVnoUW7IYAS3ooLpdHVGyYpeSSchOWAVHxXlv3jqKrL7PQk0DWk2gu4D0KE7I1Cf+yOFdx6qqrXu8NH1U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkp5Wfh1n6aEkPemNtd1WrCJDOFtyIWlbaxcntG/LQEbEMHTcZ
+	3dcV9SWMfwgbKz+r4ne8Uknpd20FXuRJj+Zt4tjR93eyP4ACZEku3ks0pI/9A4YeCE9fL80ftC1
+	nisCI97bsclhVQdISBJu0QY5uN4PHZA8=
+X-Gm-Gg: AZFdTZe2ivDL3qVY93rh6HYLc1oSxviF7OSujx2rA06bTS91pqZuQWQQWrVciz5aaPe
+	0y2CnMsii4k8DBPkaGsv5FGsUmDQAmpPIQQtgikOosMnXoJYC84oGJwf9S6SlEXBdJe7NQZ5SGK
+	dCzulzhKdSlokdwDjCRCGDBLhNNve+m4QZAp8QPw4AO5JrHUK2nu862ldO/fek1xMpEBOpT2hOv
+	y46MngtGxzJc0limC52YCkC9n8YHEBqWfiaObyu40gJGgNkfgUSG5aYBTnMBSeMIwmec/Vgoun+
+	CxF/COn97ioVSfQjxyBjp9uzd+JiswQHPyniF0AzFqSsWhv9GzJ5i5qF6kCvAJnCcxlPot4K5ka
+	1bdTDSwWfdE+jGbQGUchXpcbEirjYaykr/QcAqf91Y9nY7XP49uJQRl2ToopM9bHUVswwwbBw53
+	DAWs5LAaCzU9RcMe4=
+X-Received: by 2002:a17:902:e812:b0:2df:35f1:8771 with SMTP id
+ d9443c01a7336-2f59104bdddmr75866075ad.54.1797879791121; Mon, 21 Dec 2026
+ 11:03:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,133 +105,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] KVM: Uaccess hardening for 7.5
-To: Sean Christopherson <seanjc@google.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216042525.65520-1-seanjc@google.com>
- <20261216042525.65520-7-seanjc@google.com>
- <CABgObfYcFxejfqmJ7WT457b5_iLgFNqKggrEBe9_fLmeCKZYYg@mail.gmail.com>
- <aylmoP_8pokydSvB@seanjc-mac.roam.internal>
-From: Paolo Bonzini <pbonzini@redhat.com>
-Content-Language: en-US
-Autocrypt: addr=pbonzini@redhat.com; keydata=
- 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
-In-Reply-To: <aylmoP_8pokydSvB@seanjc-mac.roam.internal>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
+ <ayW51e97LOUj2bL2@pavilion.home>
+In-Reply-To: <ayW51e97LOUj2bL2@pavilion.home>
+From: Yiyang Chen <cyyzero16@gmail.com>
+Date: Tue, 22 Dec 2026 03:03:01 +0800
+X-Gm-Features: Aa3M54ofHAgtQtTtxLGnG7c3_UXLLT4etn6tWZNZ0dt3cGJkpEmlmhWcHvND6Wg
+Message-ID: <CAD_b050L0MX-3P2OBOFo14nJLdptLLBVtDsk_E0A+90n1GiBHA@mail.gmail.com>
+Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on PREEMPT_RT
+To: Frederic Weisbecker <frederic@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/21/26 18:49, Sean Christopherson wrote:
-> On Fri, Dec 18, 2026, Paolo Bonzini wrote:
->> On Wed, Dec 16, 2026 at 5:25 AM Sean Christopherson <seanjc@google.com> wrote:
->>>
->>> Fix the underlying bugs/messes that contributed to the now-fixed bugs where KVM
->>> would perform uaccesses using the wrong address space, and add more hardening
->>> to try and prevent such bugs from being introduced in the future.
->>>
->>> This will conflict with Linus' tree (KVM fixes that already landed).  The
->>> resolution from linux-next is right (or both Mark and I got it wrong; hopefully
->>> it's the former).
->>>
->>> https://lore.kernel.org/all/axbN3eKahCVhnErQ@sirena.org.uk
->>>
->>> The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
->>>
->>>    Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
->>>
->>> are available in the Git repository at:
->>>
->>>    https://github.com/kvm-x86/linux.git tags/kvm-x86-uaccess-7.5
->>>
->>> for you to fetch changes up to 26efe7b31b60aca005a6bfef37b494820f675ea7:
->>>
->>>    KVM: x86: Rename __x86_set_memory_region() => x86_set_internal_memslot() (2026-12-03 08:39:15 -0800)
->>
->> Pulled, thanks.
-> 
-> The resolution in kvm/queue is wrong.  Looks like you clobbered the changes from:
-> 
->    fca5e4804655 ("KVM: Set mn_active_invalidate_count when the VM's mm is released")
->    fd00a80aa395 ("KVM: WARN if there are in-flight memslot updates when a VM's process exits")
+Hi Frederic, Sebastian,
 
-Yes, I did.  It is fixed now (generally I do check against linux-next 
-after finishing the pulls, but this time I just wanted to get a test 
-kernel and it was late on Friday...).
+On Sat, Dec 19, 2026 at 6:55=E2=80=AFAM Frederic Weisbecker <frederic@kerne=
+l.org> wrote:
+>
+> Le Wed, Dec 02, 2026 at 02:06:42AM +0800, Yiyang Chen a =C3=A9crit :
+> > IRQ time accounting uses a per-CPU timestamp and assumes that a task
+> > serving a softirq cannot be scheduled out. On PREEMPT_RT, softirq
+> > execution is preemptible, so another task can run on the CPU without
+> > an intervening irqtime update.
+> >
+> > If the softirq task resumes without an intervening hardirq or softirq,
+> > time spent in the other task is charged to CPUTIME_SOFTIRQ. Conversely,
+> > if a hardirq arrives while the other task runs, IRQ entry sees that the
+> > interrupted task is not serving a softirq and advances the timestamp
+> > without charging CPUTIME_SOFTIRQ, losing the prior softirq time.
+> >
+> > Account the elapsed softirq time on entry to __schedule(), before
+> > update_rq_clock() reads the IRQ time total. Advance the timestamp
+> > before local interrupts are re-enabled when resuming a task serving a
+> > softirq. Do this also when the scheduler picks the same task, so that
+> > time spent selecting it is excluded from softirq time.
+> >
+> > Fixes: 8b1c04acad08 ("softirq: Make softirq control and processing RT a=
+ware")
+> > Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
+> > ---
+> >  include/linux/vtime.h | 17 +++++++++++++++++
+> >  kernel/sched/core.c   |  3 +++
+> >  2 files changed, 20 insertions(+)
+> >
+> > diff --git a/include/linux/vtime.h b/include/linux/vtime.h
+> > index 82825e775499..d8fe56bc9af6 100644
+> > --- a/include/linux/vtime.h
+> > +++ b/include/linux/vtime.h
+> > @@ -176,4 +176,21 @@ static inline void account_hardirq_exit(struct tas=
+k_struct *tsk)
+> >       irqtime_account_irq(tsk, 0);
+> >  }
+> >
+> > +#ifdef CONFIG_PREEMPT_RT
+> > +static inline void account_softirq_sched_out(void)
+> > +{
+> > +     if (unlikely(in_serving_softirq()))
+> > +             account_softirq_exit(current);
+> > +}
+>
+> Right, but then irqtime_account_irq() discards that time
+> if current is ksoftirqd.
+>
+> Does that mean softirq time is never accounted on RT?
+>
 
-Paolo
+It is accounted on RT. In the tick-based accounting path with IRQ
+time accounting enabled, irqtime_account_process_tick() charges all
+the CPU time it attributes to ksoftirqd to both CPUTIME_SOFTIRQ
+and ksoftirqd's stime via account_system_index_time(), even if the
+tick hits outside handle_softirqs().
 
-> E.g. this is what's sitting in kvm/queue
-> 
-> 	/*
-> 	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
-> 	 * to detect a unpaired start() or end().  KVM increments the count in
-> 	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
-> 	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
-> 	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
-> 	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
-> 	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
-> 	 */
-> 	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
-> 	if (kvm->mn_active_invalidate_count)
-> 		kvm->mn_active_invalidate_count = 0;
-> 	else
-> 		WARN_ON_ONCE(kvm->mmu_invalidate_in_progress);
-> 	kvm_destroy_memslots(kvm);
-> 
-> Versus what's in linux-next (and what I expected):
-> 
->          /*
->           * Sanity check KVM's tracking and internal use of start()+end(), e.g.
->           * to detect a unpaired start() or end().  KVM increments the count in
->           * kvm_mmu_notifier_release(), so the count must be at least 1; and
->           * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
->           * its MMU notifier between kvm_mmu_invalidate_range_start() and
->           * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
->           * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
->           */
->          WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
-> 
->          /*
->           * Squash the invalidate count so that arch code can update memslots
->           * as part of VM destruction.
->           *
->           * TODO: Drop this once KVM x86 no longer relies on setting internal
->           *       memslots to munmap() the corresponding VMAs.
->           */
->          kvm->mn_active_invalidate_count = 0;
->          kvm_destroy_memslots(kvm);
+What seems odd to me is that the accuracy of CPUTIME_SOFTIRQ depends
+on which thread runs the softirq. If ksoftirqd wakes up, handles a
+batch of softirqs and goes back to sleep between two ticks, the tick
+path misses the whole batch, whereas in ktimerd or a forced IRQ
+thread we measure the elapsed time directly.
 
+> The comment states that:
+>
+>         /*
+>          * We do not account for softirq time from ksoftirqd here.
+>          * We want to continue accounting softirq time to ksoftirqd threa=
+d
+>          * in that case, so as not to confuse scheduler with a special ta=
+sk
+>          * that do not consume any time, but still wants to run.
+>          */
+>
+> Not sure that makes sense, but assuming it does, then what about softirqs
+> executing at the end of threaded hardirqs through
+> irq_forced_thread_fn() -> local_bh_enable() ?
+>
+> And what about timerds ?
+
+Both cases bypass the ksoftirqd exception in irqtime_account_irq()
+and are affected by the preemption issue addressed by this patch.
+
+That also raises an interesting question about whether ktimerd
+should get scheduler runtime for the softirqs it handles, just
+like ksoftirqd does.
+
+>
+> I think this patch fixes the problem outlined in the comment above and th=
+en
+> the current =3D=3D ksoftirqd condition should be removed from irqtime_acc=
+ount_irq()
+
+I was wondering if we could account for ksoftirqd's softirq time
+directly in irqtime_account_irq() as well, charging it to both
+CPUTIME_SOFTIRQ and the thread's stime, while avoiding double
+accounting in the tick path.
+
+I think the time ksoftirqd spends handling softirqs should continue
+to count towards its sum_exec_runtime. Simply dropping the check
+would exclude that time from its runtime even if ksoftirqd is never
+preempted. See commit 25e2d8c1b9e3 ("sched/cputime: Fix ksoftirqd
+cputime accounting regression").
+
+>
+> It's a bit of a semantic change to irqtime though, but probably for the b=
+est
+> given that it was broken?
+>
+> Sebastian, what do you think?
+>
+> Thanks.
+>
+> --
+> Frederic Weisbecker
+> SUSE Labs
+
+Thanks,
+Yiyang
