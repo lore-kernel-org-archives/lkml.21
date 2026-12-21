@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858652;
-	b=FfT6KxVpx2za0dVpvsAR9YPWQwr2mQkYipujvtSnHODL65sYzkngtzDGAfx1dJ56SLdX
-	 AwphAA+ZqqOlAbj3rJnEgwrEPFM3wgq6T0Aik54YeZcFG1YDvthJWnGNEa/md4Cgbecwz
-	 UpvJd0oPMvuFuSBZLJYCHFNBUctMqye/urLu0lKzo1WQwSq6GnBwI8cpsCvXzZP3P8VZq
-	 CEXF+JLvQ7H0BziGC60kICtfXClVcbFAzzjDc+LIAA2wi2u1QED4Jy6W8qSU7iuhWIXBk
-	 kf8SbWDQg+nPjB5gNADYgDlP3sG6MpFnwfKpHkgv6oIrruEvUBs59Vs3YuaPXqW0kEw==
+	t=1797858649;
+	b=n7Vbm0cou+ztMAPuhslH6SJmnzt4YETaHzOpekxr5vpqFJx/lW37tn3+U3SO9CMzQ4HO
+	 Gx2QhD5l2lhuiFEyNJqZUzsXWkV54klpjP6Oj4sxmDf6YMFcd609PFXhCO1sGUqXWOINk
+	 HdKqtJFdqtSuP1vqj7QQO/kvQRCwyhlzetaQGEXo7oMNfkrxSp+5PDUxvl263qgCZ8W2c
+	 XhVCMh64CqXQXB0XyUT5K0jlp5ePCK10sR4Sbl/EdMeAmouJ4HlrqGa+9TSk7MBsOBQs8
+	 MbydzvzgAZ/Dmf8zHtTDLNtDd2B4MOl1GJqQlaoHEgJKvMIafU1ooofR+TxoMqjFpCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858652;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
-	b=3E2qt7D0p/2x+/IifmTDOP/E9IVAXPBm48/3ZwE/j5psBC+rKjv6tbydBcRjWsDx1UT/
-	 woy/OMuH5x84iWA4OOl/5rleCMbzfM4ZxrP4mpj28Gv/tAV3NgUhZg/Ythf7mWVyyTlb8
-	 r014hBdY2ojSpxcB8ngoRwViZynnEd3yfOvWbnQ9ZvxBaVTsEgQATRa5adbQos8JOdmh1
-	 S2zbQuvH0Az9o4/SAG9/87F0PF4Aasq9omQWRWARpQ1Q08LXZqLnWwja2WZmpeD5MEYpW
-	 O0IrbpH+2Q+7iQsZ+sREpXdnzXVreuberA5Xo8t0Wa30HdzxsOmU96EQU08T7LT30ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858649;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EvBIUdojE4rg0DenpDuSZYUlifRcxgM0jdg0HJre8/g=;
+	b=f+pfcknrmqYH3zIuzYtDXelntUvJaK2hsT+VbxWbW7/kwvdKXWMj1Iahl83cII7+KwsQ
+	 IT5CoDXp7Ov4FxG8Sf2T/Ximkbj/9tEKxVBVrxzs7qs5f+mKijOBpkbPS7IFH8g4V4Day
+	 00+K0pZpaoidODQFvExN9wn0U1YiYvun+zgvq8r+Zh0pBEUjmbDYag5woY8gl1whAv1yZ
+	 UT9lTy073md8dvmRyWrMu3iwLCohsRmAM0yEh9pfYJQH6iM0OPaSgwzr5QM15y9DHd94D
+	 oTa+ENYEW0K5As4/yOC/3PuFpMoYfjCEU0oDfNPUOxMvpve/5QXnpICT5tzJ4XJXeWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T55Y6vto;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EDD606A333;
-	Mon, 21 Dec 2026 13:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27F9606A31A;
+	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261411F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T55Y6vto
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4418D1F000D9;
 	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858652;
-	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=giDBRCuD6mFYjcyEmcxSsWh4sJjfPTMxsEYb4O8YPz4f7+xiajO+jk0KqrqZSX44n
-	 X+fgggvN3O/Yw4lg135CL6DgIC+YzHfHt0NJdhY3HTx3xqeGtW3FiGUxRFIyVEdgX5
-	 jZcGnlY6UqUvn19cwqVlyPVoB4+9KrbMQGHr37VNpoNxn2b6jNvETgB8bJoQkSSzhN
-	 u5geFCFx4GXKZ+a4XZ26TvIzd6Zu39Q2TTNbyeG7ECw/ItquMlahsHBKxjs3FTbFNj
-	 Sfx+aSzxhcUVCMUXiWmtCXku9+HpmxOZHp6QymtEsHWTAPPZ2ui0cIwTGrFcycW9zY
-	 hTPtkPY2xoH4Q==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>,  Mike Rapoport <rppt@kernel.org>,
-  Pratyush Yadav <pratyush@kernel.org>,  Alexander Graf <graf@amazon.com>,
-  Baoquan He <baoquan.he@linux.dev>,  Jonathan Corbet <corbet@lwn.net>,
-  Shuah Khan <skhan@linuxfoundation.org>,  liveupdate@lists.linux.dev,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,
-  linux-doc@vger.kernel.org,  linux-kselftest@vger.kernel.org,
-  kernel-team@meta.com,  Breno Leitao <leitao@debian.org>,
-  sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
- after kexec
-In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
-	(Chris Down's message of "Sun, 20 Dec 2026 13:41:16 -0800")
-References: <cover.1797802756.git.chris@chrisdown.name>
-	<305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
-Date: Mon, 21 Dec 2026 13:10:47 +0000
-Message-ID: <2vxzbj6e6ap4.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1797858648;
+	bh=EvBIUdojE4rg0DenpDuSZYUlifRcxgM0jdg0HJre8/g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T55Y6vto0lL6kRrSKhXuWhag7X1lJVHKqAhHx1vbkN2TTBH47GJYx7XdwxFwVitQi
+	 Z+KaPXsJE36AT2tcoxD/twGyNM4slr2QyI3OTrxLlz36hju+EWoFaqxXJcCsHcBSCZ
+	 pgZ1OR/UR5MC8SrDIeAoyzomd9eNHKKmvnXnhA9KC5v9Ta1ClXsZfQk0qBsslHC7hq
+	 r4Jz1rEpvUNyBaoMH0kFiBOLH6p24KjR+K8K9xymhXYDTOjcGc1JzvgUz72QQge+tJ
+	 OAOmW5MFI1wh1D99zJzIUgAtINMT/ZzugnhYOWhtDzfU+oN/ib/v9fK8DvfV+LzSqq
+	 hNg5Bm0f6BcGA==
+Message-ID: <sashiko-outbox-281661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 06/21] MIPS: BCM63XX: make the interrupt controller
+ locks raw spinlocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-6-860f28dc63e9@bootlin.com>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-6-860f28dc63e9@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,25 +61,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Mon, 21 Dec 2026 13:10:47 +0000
 
-On Sun, Dec 20 2026, Chris Down wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] MIPS: BCM63XX: missing Fixes trailer for raw spinlock conversion
+--
 
-> After a KHO kexec, the new kernel keeps the page holding the previous
-> kernel's kexec metadata reserved for as long as it runs. It only needs
-> the page once, since kho_in_kexec_metadata() copies the previous release
-> and the kexec count out of it at boot, and nothing reads it again.
+commit 1cc7cd24662eefda6091dcac9ffb5342912d1f6a
+Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+
+> MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
 >
-> Free it with kho_restore_free() once copying is complete.
+> ipic_lock and epic_lock protect the internal and external interrupt
+> controller registers, shared between the low-level interrupt dispatch
+> code, in hard interrupt context, and the irq_chip callbacks, called
+> with irqs off.
 >
-> Tested-by: Breno Leitao <leitao@debian.org>
-> Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
+> switch to using raw spinlocks. Critical sections are tiny: they access
+> a few registers.
+>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Reviewed-by: Pratyush Yadav (Google) <pratyush@kernel.org>
+[Severity: Low]
+This fixes a wait-context locking bug where ipic_lock and epic_lock were
+defined as sleeping spinlocks despite being taken in hardirq dispatch and
+irq_chip callbacks.  Should this include:
 
-[...]
+  Fixes: 74b8ca3f3160 ("MIPS: BCM63xx: Protect irq register accesses")
 
--- 
-Regards,
-Pratyush Yadav
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rt-mips-pr=
+eempt-rt-v1-0-860f28dc63e9@bootlin.com?part=3D6
