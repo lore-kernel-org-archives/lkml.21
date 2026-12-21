@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874469;
-	b=sAPJBzX8x/UUQIKRnuTT9yBR+bmNBXYn0Ip8OjpNw+q2aUQTZ4K4clG+OW7aNwTuS7Ba
-	 cqKBb/7rB/WwHTmKgYLP3yykrgjL5PxzmyrKhnokbbmTDtvm5euZEv1rx/eZPFR9MJz3+
-	 p1Kcm6Fy37O0u/eW1uwjNXNpbUfblH5PhB4LJO09mApRuUv0embJU5KHICBkN5bkPmkok
-	 QTw1xE17+ZENByY82PC5QE0CcGrRx1ydLh6OwZU13LVif2yBgfmoq9MCLKmXT6xzqlgZh
-	 aPiSDdJyxFa9+4wyeGbjxaePITZdlO0MYUGuy86/Cq0V6UhvFlBFkrwIue/PO7KGWww==
+	t=1797874465;
+	b=VnQKqDs1VLyR7iKt1td6lFZ1YptPT/knqBlDhigg8zFDcKvbe5obXVVpEvFI09wVlwdh
+	 YVBG63J9scPYtR+TQLiNVESyaPvzuymgl0tzDK9YaqFMEoK9yuE4yR03iCzD76I1wQocG
+	 oGPfxXBZL2ln7YombloyE81a3axDwiMQXGFDqZMPelp4fXpbRMbCSJ7QOjpU9wTkucaNd
+	 lbNf+FUV9xASzGxWhBudltPjxD5h/htZBsLYb+zzTWPE/ogsLJczHg/aPN77QsypzromP
+	 e284sf6jwzOOe5ZsGR3wB5ONkzL7zyB63xBIsLaSwWKDKPu3vdUU+8oCbEW8xifXj3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
-	b=APXuW1EKHBYhG2WKPxnp0jMf4pwD/rDADTxhympT8mLEvtUOJ86opbg977ccacrcj59S
-	 h3HHZFIy3X08LiR/3xfPZSxqFNFj6diI7ms57XC7wse3TL8yBnEthbvuefcNfiGv5+ntT
-	 4B2Q/XNk5RLN/lMkNnLYe4Kh07I3l3o9Eb2sJdYvRUOJ4zugrQp7+/kYCjj5zWOZCXXB7
-	 5ZJmftZB1pXbKNOH2oVAsVI45Rd0ocXiU3i7dMF0l9GZLifUvrj1SWHU0FdNh+TCIQLo9
-	 OZS/uINX6ky6XInEnbFduFx+xxbr6tx4iNDlgX7tazkN3pBG88XdNJ3PVaxQ/oMlXfQ==
+	bh=ZJm5jwLSpl8m7qAxW893gtWBPJo9XhS4RdbOXAWMnHA=;
+	b=P6cocCHz/N79jMZYw6n2wGLRMYNkgf/tGZlR/JUpHgHRit7Hqouo7IRD+w18SKNYTHnO
+	 unWF8xUbVu728H3STczqGC0LoAps2n4dPU8pGb4oFe4PFnA6yxfozh6PdP52mlHmGpfRl
+	 sa1QfW45bMkAQMVxrWnARiRxB3/RJ90InskIdPqbkm5gcQA+6PfpM9EzMSLZCuiIIdwwv
+	 D0psv+F2T37HI0xnhcyE3eS31Oc+KaTJl3YpNqrikgjB8Zq6pVYgcY6vlPASEFOaGGbNY
+	 KUnEyLkR2dMo7Y/Uaxj7ENfDHlG/L8JCFutp8qigYpB/KzOAXDzoeXQC1xcmH+mVCyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mM/rzJuO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7BF60A8833;
-	Mon, 21 Dec 2026 17:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFB160A881F;
+	Mon, 21 Dec 2026 17:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBACB1F000DA;
-	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mM/rzJuO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E83A1F000E4;
+	Mon, 21 Dec 2026 17:34:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874469;
-	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
+	s=k20260515; t=1797874465;
+	bh=ZJm5jwLSpl8m7qAxW893gtWBPJo9XhS4RdbOXAWMnHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B4snuzxsccS1n0lX3h8lqZlB7pRumNZpJQqfe5wissrnwrbLPcWfWE5Ya3KKLLueq
-	 BGr/WfJwieSp3tQx9NCPabZtvNgoHsjdW3JkPLtpdj0fgXMwkTdtQ42VojbOTbuQ3n
-	 x4pa2Rwi3QkEvJ2Ta1Y7HQQOYTGzV310fsc4nTgw2fVhwdrKVFMCMs+Fs+BAAU9uQf
-	 STLRYvHBsZbqLDnDGy2IaivKcELog5+OqXrf8n8UtplvqQvlwMW5VLtWwZlJhOvFEW
-	 nBfgjz90X8FsAYSzIOmMSzrZZ4z9zCM/foNYLcykgwq9mJ0w4Q0sAgeGauu1/t2MEF
-	 U5wLuUBBzljjw==
+	b=mM/rzJuOMgv6pLK9kZNRS2ECZd3HJPjpWfSDrJ69vCZ4FEW7fAEqwaH1v9S5NLyDv
+	 2OEIeccJfG7t2PdbDzgEk95Tk4IFA5vqnHPb3mSVbBSTW07Jfz3wQOy71n8fsEgHV9
+	 aKNN4Rf0g5Rxv3WXtvWuiWbJJRDFf6KNGKr+vfhPLRKagXBsd+qiGstKSfYLdd2ZHg
+	 9O7uJJ8nD/Y+T5uTJSCQ1vSJZNJyT5T54rus3SibfIZytSXn89mwvAQF/7o/t8yCyf
+	 KDQ+hDRNiwbt7OCYANoUH1YSxNc2An8kfnXlWzUugReBL2GdRnaiPzbSzWptzBz7se
+	 M2si1t8IpRsrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shuming Fan <shumingf@realtek.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Qian Xiao <heyheyco@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>,
-	yung-chuan.liao@linux.intel.com,
-	alsa-devel@alsa-project.org,
+	jdelvare@suse.com,
+	corbet@lwn.net,
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add rt766/rt767 codec to wake_capable_list
-Date: Mon, 21 Dec 2026 11:59:58 -0500
-Message-ID: <20261221171316.1184659-683-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS upgrade advice
+Date: Mon, 21 Dec 2026 11:59:55 -0500
+Message-ID: <20261221171316.1184659-680-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,295 +72,244 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shuming Fan <shumingf@realtek.com>
+From: Qian Xiao <heyheyco@gmail.com>
 
-[ Upstream commit 2e9eff8847a46530ab937696f340b9d5bea2e4ef ]
+[ Upstream commit 58d7d43e48044642d22c4c7afc4c5b99103dd684 ]
 
-rt766/rt767 have wake capability. Add it to the wake_capable_list.
+The Known Issues section suggests that upgrading to a BIOS with WMI
+method version two or greater should rectify the problem. However, the
+driver refuses to bind when the BIOS reports a version below two, so
+every system using the driver already meets that condition and the
+advice does not help.
 
-Signed-off-by: Shuming Fan <shumingf@realtek.com>
-Link: https://patch.msgid.link/20260929-rt766-wake-v3-1-09c0b82c72a6@realtek.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Instead, suggest that upgrading to a more recent BIOS version might
+help. While at it, fix a typo in the preceding sentence.
+
+Link: https://lore.kernel.org/linux-hwmon/CAFGXJCm6ZWK0NsFhZ1_ycgYtTTT3nhqj9mose60t+Rrry1aPvw@mail.gmail.com/
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+Link: https://patch.msgid.link/20261016163509.249020-1-heyheyco@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2e9eff8847a4` to the checked-out v7.3.6 tree.** Its codec
-driver already recognizes RT766 and RT767, but its Intel SoundWire
-controller can enumerate either codec before the driver supplies its
-wake capability. In that order, the controller skips the device-number
-allocation and register programming needed to recognize the codec’s wake
-signal. I verified that a three-way apply produces exactly the two
-intended table entries, compiled the resulting driver object, and tested
-the affected callbacks. Physical wake from either codec remains
-unverified.
+I've finished the checks on the local tree (v7.3.6) and the lore thread.
+Here is the full analysis.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `soundwire: intel_auxdevice`, verb `add`.
-  The stated intent is to identify RT766 and RT767 as wake-capable
-  peripherals.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shuming Fan
-  <shumingf@realtek.com>`, the `Link:` to the v3 submission, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. [Original submission](https://patch.msgid.link/20260929-
-  rt766-wake-v3-1-09c0b82c72a6@realtek.com)
-- **1.3 Record:** The author states that both codecs support wake. The
-  message gives no affected version, user report, test result, or
-  observed failure. The enumeration-order explanation comes from the
-  code and the commit that introduced the table.
-- **1.4 Record:** This is a hardware-correctness fix expressed as an ID
-  addition. The table determines how the controller assigns numbers and
-  configures wake routing. [Upstream commit](https://code.googlesource.c
-  om/linux/torvalds/linux/%2B/2e9eff8847a46530ab937696f340b9d5bea2e4ef)
+**Step 1.1 (subject).** The subsystem is `hwmon: (asus_wmi_sensors)` and
+the verb is "Reword".
+- Record: [hwmon/asus_wmi_sensors docs] [reword] [replace BIOS-upgrade
+  advice that cannot help, and fix a typo]
 
-## Phase 2 — Diff
+**Step 1.2 (tags).**
+- Two Link: tags. One points to Guenter's earlier mail that prompted the
+  change; the other is patch.msgid.link
+  20261016163509.249020-1-heyheyco@gmail.com.
+- Suggested-by: Guenter Roeck, the hwmon maintainer.
+- Signed-off-by: Qian Xiao (author) and Guenter Roeck (maintainer).
+- No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- Record: the maintainer suggested and applied it. No bug reports and no
+  syzbot.
 
-- **2.1 Record:** One file, one hunk, two insertions, zero deletions.
-  Only the initializer for `wake_capable_list[]` in
-  `drivers/soundwire/intel_auxdevice.c` changes. No function body
-  changes.
-- **2.2 Record:** Before the patch, both Realtek IDs miss the lookup.
-  Afterward, manufacturer `0x025d` with part `0x766` or `0x767` matches.
-  When `slave->prop.wake_capable` is already true, the existing code
-  already takes the wake-capable path.
-- **2.3 Record:** The defect is hardware misclassification during
-  enumeration. Peripheral properties start zeroed, and `sdw_bus_probe()`
-  reads the codec properties after the driver’s probe succeeds. If
-  enumeration comes first, the table is what tells Intel to reserve a
-  system-unique number and program the controller. The core retains that
-  number for subsequent assignments. [Probe ordering](/home/sasha/linux-
-  cve/drivers/soundwire/bus_type.c:119) · [Device-number
-  assignment](/home/sasha/linux-cve/drivers/soundwire/bus.c:752)
-- **2.4 Record:** The two pairs agree with the existing codec driver’s
-  IDs. The lookup compares both fields, and allocation, programming, and
-  release use the same wake-capability test. The principal resource
-  constraint is the existing pool of six wake-capable numbers. [Codec
-  IDs](/home/sasha/linux-cve/sound/soc/codecs/rt766-sdca-sdw.c:234) ·
-  [Pool definition](/home/sasha/linux-
-  cve/include/linux/soundwire/sdw_intel.h:454)
+**Step 1.3 (body).** The Known Issues section tells users to upgrade to
+a BIOS whose WMI method version is ≥ 2. The driver already refuses to
+bind when the version is below 2, so every system running the driver
+already meets that condition and the advice is useless. The commit
+replaces it with "a more recent BIOS might help" and fixes "you
+computer" to "your computer".
+- Record: an inaccurate statement in the documentation. No code
+  behaviour is involved, and no kernel versions are named.
 
-## Phase 3 — Git history
+**Step 1.4 (hidden fix?).** No. The patch only touches an .rst file.
+- Record: this is not a hidden code fix. It is a pure documentation
+  correction.
 
-- **3.1 Record:** Blame identifies `e66f91a2d10b` as the origin of the
-  table and lookup, first present in the v6.6 development cycle. Its
-  message explicitly documents enumeration preceding codec probe and the
-  need for a system-unique HDaudio address. The relevant omission for
-  these two codecs dates to their driver support in `b50ecf5873df`,
-  present by v7.3-rc1.
-- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
-  independently confirmed that the allocator, codec driver, and
-  subsequent codec ID update `60e73c07b3fc` are present in this
-  checkout.
-- **3.3 Record:** Recent history includes equivalent table additions for
-  RT721 (`8168dba757c0`) and CS42L44 (`d08e4d919739`). Upstream RT718
-  and TI codec additions account for the differing patch context.
-- **3.4 Record:** Shuming Fan authored the local RT766/RT767 driver and
-  its additional device IDs. His SoundWire history also includes stream
-  and debugfs changes. `MAINTAINERS` lists Vinod Koul and Bard Liao as
-  the SoundWire maintainers. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25714)
-- **3.5 Record:** The candidate introduces no symbol or executable-code
-  dependency. The existing allocator, assignment callback, and release
-  callback are sufficient. The earlier series’ ASoC changes are
-  addressed below.
+## Phase 2: Diff analysis
 
-## Phase 4 — Mailing-list investigation
+- **Step 2.1:** One file, `Documentation/hwmon/asus_wmi_sensors.rst`,
+  with 2 lines added and 3 removed in the Known Issues paragraph.
+  - Record: a single-file documentation change.
+- **Step 2.2:**
+  - Record: before, the text gave advice that cannot apply. After, it
+    gives generic advice and the typo is fixed.
+- **Step 2.3:**
+  - Record: this is a documentation inaccuracy. The code has no bug
+    mechanism to classify.
+- **Step 2.4:**
+  - Record: obviously correct, and there is zero runtime risk.
 
-- **4.1 Record:** `b4 dig` identified v1 on September 23, v2 on
-  September 24, and standalone v3 on September 29. Mark Brown asked for
-  threading and a cover letter on v1. Vinod Koul confirmed application
-  of v3. The retrieved threads contain no technical objection, hardware
-  test report, or stable nomination. A newer-revision check found no
-  later submission. The v3 email contains a stray v4 changelog template,
-  whose alternate message ID returned 404. [v1
-  discussion](https://lore.kernel.org/r/arPHDk4C5U4xAonI@sirena.co.uk) ·
-  [v3 maintainer reply](https://lore.kernel.org/r/179101569832.158974.16
-  885332546336665063.b4-ty@kernel.org)
-- **4.2 Record:** `b4 dig -w` confirmed that v3 went to Vinod Koul and
-  copied the Linux sound and kernel lists, Oder Chiou, and other Realtek
-  recipients. Koul’s reply confirms upstream acceptance. It contains no
-  independent testing endorsement.
-- **4.3 Record:** The commit links to the submission. I found no
-  separate RT766/RT767 wake-failure report, reproduction, or affected-
-  user count.
-- **4.4 Record:** In v2 this was patch 1/3. Patch 2 added generic ASoC
-  machine-driver codec information and routes. Patch 3 changed codec
-  initialization. Brown took patches 2 and 3 separately. The local tree
-  lacks those upstream commits and the generic RT766/RT767 route
-  entries. Intel bus numbering operates independently of those routes,
-  so this candidate fixes enumeration on its own. Full generic sound-
-  card setup is a separate matter. [v2 cover letter and discussion](http
-  s://lore.kernel.org/r/20260924-rt766-v2-0-e0b63606a5e8@realtek.com)
-- **4.5 Record:** Direct stable-archive queries returned HTTP 403. Two
-  archive mirrors returned no matches for `rt766`. I could not establish
-  a stable-specific discussion or objection.
+## Phase 3: Git history
 
-## Phase 5 — Code semantics
+- **Step 3.1:** `git blame` shows that the doc lines 75-77 and the
+  driver gate at `drivers/hwmon/asus_wmi_sensors.c:630` (`if
+  (sensor_data->wmi.sensor_count <= 0 || version < 2)`) both come from
+  548820e21ce10 ("hwmon: (asus_wmi_sensors) Support X370 Asus WMI.",
+  2021-11-16). That commit landed in the v5.17 merge window.
+  - Record: the contradictory text has been present since the driver was
+    added, and it is in this tree.
+- **Step 3.2:**
+  - Record: there is no Fixes: tag. The text effectively originates in
+    548820e21ce10, which is in this tree.
+- **Step 3.3:** The only commit touching this doc file in this tree is
+  548820e21ce10.
+  - Record: no prerequisites, standalone v2 patch.
+- **Step 3.4:**
+  - Record: the author is a contributor, not the maintainer. The
+    maintainer suggested and applied the change.
+- **Step 3.5:** The context lines in this tree match the diff exactly.
+  - Record: no dependencies.
 
-- **5.1 Record:** The changed object is `wake_capable_list[]`. Its only
-  lookup function is `is_wake_capable()`.
-- **5.2 Record:** The lookup has three callers.
-  `intel_get_device_num_ida()` selects the allocator,
-  `generic_new_peripheral_assigned()` validates the assigned number and
-  conditionally programs the controller, and
-  `intel_put_device_num_ida()` releases the number during removal.
-  [Intel callbacks](/home/sasha/linux-
-  cve/drivers/soundwire/intel_auxdevice.c:127)
-- **5.3 Record:** On a wake match, `ida_alloc_range()` reserves a
-  system-unique number from 6 through 11. On ACE2.x,
-  `intel_program_sdi()` sets the corresponding bit in the link’s
-  `LSDIID` register. Lunar Lake’s low-power wake check examines exactly
-  bits 6 through 11 of HDaudio `STATESTS`. [SDI
-  programming](/home/sasha/linux-
-  cve/drivers/soundwire/intel_ace2x.c:1118) · [Wake-status
-  filter](/home/sasha/linux-cve/sound/soc/sof/intel/lnl.c:136)
-- **5.4 Record:** The verified path is Cadence status work →
-  `sdw_handle_slave_status()` → `sdw_program_device_num()` →
-  `sdw_assign_device_num()` → Intel allocation and assignment callbacks.
-  This is normal hardware enumeration. It requires no userspace syscall.
-  On ACE2.x, SOF starts the bus during DSP probe, before its machine
-  check. [Status handling](/home/sasha/linux-
-  cve/drivers/soundwire/bus.c:1916) · [Intel startup](/home/sasha/linux-
-  cve/sound/soc/sof/intel/hda.c:923) · [SOF probe
-  ordering](/home/sasha/linux-cve/sound/soc/sof/core.c:375)
-- **5.5 Record:** RT721 and multiple Cirrus codecs use the same table
-  mechanism. The RT766/RT767 codec match table already contains both
-  manufacturer/part pairs for SoundWire device versions 3 and 4.
+## Phase 4: Mailing list
 
-## Phase 6 — Local applicability
+- **Step 4.1:** I fetched the thread with `lei q -t
+  m:20261016163509.249020-1-heyheyco@gmail.com`. It holds three
+  messages: the [PATCH v2], a Sashiko bot review ("found no issues") and
+  Guenter's "Applied."
+  - Record: v2 was applied. There were no objections and no stable
+    nomination.
+- **Step 4.2:** Cc'd were Ed Brindley and Denis Pauk (the driver
+  authors), Corbet, Shuah, Randy Dunlap, linux-hwmon, linux-doc and
+  LKML.
+  - Record: the right people were Cc'd.
+- **Step 4.3:**
+  - Record: there is no bug report. The change came out of a maintainer
+    discussion.
+- **Step 4.4:**
+  - Record: standalone, not part of a series.
+- **Step 4.5:**
+  - Record: I did not search the stable list. The patch-id lookup only
+    covered the submission thread.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138e`. Both IDs are present in the codec driver and absent
-  from the local Intel wake table. [Local wake table](/home/sasha/linux-
-  cve/drivers/soundwire/intel_auxdevice.c:53)
-- **6.2 Record:** Plain `git apply --check` failed because neighboring
-  RT718 and TI entries differ. An isolated `git apply --3way --index`
-  succeeded without conflict. Its output was byte-for-byte identical to
-  the reviewed two-line backport and compiled successfully.
-- **6.3 Record:** A path-limited history search and direct inspection
-  found no equivalent local ID fix. The property-based path covers the
-  case where probing has already established wake capability. The early-
-  enumeration case remains exposed.
+## Phase 5: Code semantic analysis
 
-## Phase 7 — Subsystem context
+- **Steps 5.1-5.4:**
+  - Record: not applicable, since no code changes. I read
+    `asus_wmi_probe()` only to confirm the commit message's claim: it
+    returns -ENODEV when `version < 2`. The claim is correct.
+- **Step 5.5:**
+  - Record: not applicable.
 
-- **7.1 Record:** **IMPORTANT**, platform-specific. This is Intel
-  SoundWire peripheral enumeration and HDaudio wake routing.
-- **7.2 Record:** The last 20 local SoundWire changes show active
-  maintenance in enumeration, clock handling, bus validation, Intel
-  controller code, and hardware quirks. The wake table itself is an
-  established mechanism.
+## Phase 6: Local tree cross-reference
 
-## Phase 8 — Impact and risk
+- **Step 6.1:** `git describe HEAD` gives v7.3.6. The paragraph exists
+  verbatim at lines 68-78, including "leave you computer".
+  - Record: the outdated text is present.
+- **Step 6.2:**
+  - Record: the context matches exactly, so the patch should apply
+    cleanly.
+- **Step 6.3:** A `git log --grep` on master for the subject found
+  nothing.
+  - Record: no earlier fix for this text is in the tree.
 
-- **8.1 Record:** The affected population is systems that enumerate an
-  RT766 or RT767 through the Intel SoundWire driver. The verified
-  register-level wake example is Lunar Lake.
-- **8.2 Record:** The trigger is device-number assignment while
-  `slave->prop.wake_capable` is false. Probe ordering can produce that
-  state. I found no field data on its frequency or evidence of a direct
-  unprivileged software trigger.
-- **8.3 Record:** **MEDIUM**, functional loss. The controller can skip
-  the routing needed to recognize a low-power codec wake. The verified
-  failure is the omitted programming. A missed headset event on a
-  particular machine was not documented.
-- **8.4 Record:** **Favorable benefit-to-risk ratio.** The fix gives two
-  supported codecs the routing their hardware requires. Effects on
-  allocation are confined to the existing six-slot wake pool. A full
-  pool can return `-ENOSPC`, but I found no affected topology reporting
-  exhaustion. [Allocator behavior](/home/sasha/linux-cve/lib/idr.c:368)
+## Phase 7: Subsystem context
 
-## Phase 9 — Synthesis
+- **Step 7.1:**
+  - Record: Documentation for one hwmon driver (ASUS WMI sensors).
+    PERIPHERAL.
+- **Step 7.2:**
+  - Record: the file has had one commit since 2021, so it is a mature,
+    low-churn file.
 
-- **9.1 Record:** Evidence for backporting is the exact local ID match,
-  the documented probe-order problem, the verified wake-register path,
-  the successful three-way apply, and the passing object build and
-  callback tests. Limitations are the finite ID pool, absent generic
-  machine routes, and lack of a physical wake test or field report.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+## Phase 8: Impact and risk
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Exact codec IDs verified,
-  driver object compiled, lookup and callback tests passed. Test
-  coverage was software-only. |
-  | Real bug affecting users | PASS | Early enumeration skips wake
-  routing for hardware the codec driver recognizes. |
-  | Important issue | PASS | Loss of peripheral wake is a functional
-  hardware issue covered by the stable quirk rule. |
-  | Small and contained | PASS | Two initializer entries in one file. |
-  | No new feature or API | PASS | Both IDs select an existing
-  controller behavior. |
-  | Applies to this tree | PASS | Verified clean three-way application
-  with exactly two insertions. |
+- **Step 8.1:**
+  - Record: affects readers of this driver's documentation on ASUS
+    boards it supports.
+- **Step 8.2:**
+  - Record: nothing can trigger anything, because this is documentation.
+- **Step 8.3:** A user may hunt for a BIOS "method version ≥ 2" that
+  they already have.
+  - Record: the failure mode is misleading advice. Severity LOW.
+- **Step 8.4:**
+  - Record: small benefit (accurate docs), zero risk. The case rests on
+    the documentation-fix exception, not on bug severity.
 
-- **9.3 Record:** The applicable exception is a hardware-specific
-  device-ID addition to an existing driver’s quirk table.
-- **9.4 Record:** The existing codec support and independently reachable
-  bus-level fix justify the backport to v7.3.6.
+## Phase 9: Synthesis
+
+**For backporting:**
+- It corrects a factually wrong statement in the user-facing
+  documentation.
+- The wrong statement contradicts the driver's own probe check, which I
+  verified at line 630.
+- The maintainer suggested it.
+- It has zero runtime risk and applies cleanly to v7.3.6.
+- Documentation fixes are an explicit stable exception category.
+
+**Against backporting:**
+- No functional bug, crash or user report.
+- The impact is cosmetic or advisory.
+
+**Unresolved:**
+- No stable-list discussion was checked.
+- The upstream SHA is not in the local master yet, so I could not run
+  `b4 dig` on the commit itself and used the message-id instead.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS (a two-line text change, matching the code).
+2. Real issue: PASS, marginally. The documentation contradicts the code.
+3. Important: FAIL on severity, but the documentation exception covers
+   it.
+4. Small: PASS (+2/−3 lines).
+5. No new features: PASS.
+6. Applies to this tree: PASS (the context matches verbatim).
+
+**Exception category:** documentation fix (incorrect documentation plus
+a typo).
+
+**Decision.** The commit fixes documentation that gives advice the
+driver's own probe check makes pointless, plus a typo. It cannot cause a
+regression and applies cleanly to this tree. It is not an important
+functional fix, but the stable rules allow documentation corrections,
+and here the text is actually wrong rather than just stylistically weak.
+On balance it is acceptable for this tree.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited Git history. `git show`
-confirmed the author, message, trailers, and commit identity. |
-| 2 | Inspected the full diff, `--numstat`, local codec IDs, lookup,
-allocation, release, and assignment code. Confirmed one hunk and
-`+2/−0`. |
-| 3 | Ran line-limited blame, file and author histories,
-function/subject searches, `git show` on the introducing and related
-commits, and targeted ancestry checks. These established when the
-allocator and codec support appeared and which prerequisites are local.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 and v2
-mailboxes, and checked for newer revisions. Initial archive fetches
-returned 503. The retry recovered the matched thread. Read the replies
-and cover letter, followed the commit link, and searched for bug and
-stable discussion. The canonical stable search remained inaccessible. |
-| 5 | Traced callers and callees in the SoundWire core, codec probe,
-Intel controller, SOF startup, and Lunar Lake wake handler. Checked the
-register writer, status mask, pool constants, and analogous entries. |
-| 6 | Checked `HEAD`, Makefile version, relevant file contents and
-history, plain application, reduced-context application, and isolated
-three-way application. Compared the two successful outputs byte-for-
-byte. Kbuild produced an x86-64 `intel_auxdevice.o`. The checkout’s
-source file was untouched. |
-| 7 | Checked SoundWire and Realtek entries in `MAINTAINERS`, Intel
-driver Kconfig, and the last 20 path-limited SoundWire commits. |
-| 8 | Compiled the actual lookup before and after the change. Across all
-65,536 Realtek part IDs, only `0x766` and `0x767` changed. For those
-parts, every manufacturer ID was checked. All 12 before/after callback
-cases passed for the two codecs and an unlisted control, with the wake
-property both set and clear. ID allocation, release, and register
-programming used test doubles. |
-| 9 | Compared the evidence against the checkout’s stable rules.
-Physical wake behavior, field incidence, and the number of affected
-machines remain unverified. |
+- [Phase 1] Parsed the tags. Suggested-by and SoB are from Guenter Roeck
+  (the maintainer). There are two Link: tags and no Reported-by or
+  Fixes.
+- [Phase 2] The diff is one .rst file, +2/−3 lines, inside the Known
+  Issues paragraph.
+- [Phase 3] `git blame`: doc lines 75-77 and the driver line 630 version
+  gate both come from 548820e21ce10 (2021-11-16). `git describe
+  --contains` places it in the v5.17 merge window.
+- [Phase 3] `git log -- Documentation/hwmon/asus_wmi_sensors.rst` lists
+  only 548820e21ce10, so there are no prerequisites.
+- [Phase 4] `lei q` on the patch message-id found three messages: [PATCH
+  v2], a Sashiko "no issues" review, and Guenter's "Applied." There were
+  no NAKs and no Cc: stable suggestion.
+- [Phase 5] I read `asus_wmi_probe()` (lines 620-636). It returns
+  -ENODEV with "version: %u ... is unsupported" when `version < 2`,
+  which confirms the commit message.
+- [Phase 6] `git describe HEAD` gives v7.3.6. Lines 68-78 of the doc
+  match the diff's pre-image exactly, including the "you computer" typo.
+- [Phase 6] The upstream commit is not found on the local master by
+  subject grep, so I could not run `b4 dig -c`.
+- UNVERIFIED: any stable-list discussion of this patch (not searched).
 
 **YES**
 
- drivers/soundwire/intel_auxdevice.c | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/hwmon/asus_wmi_sensors.rst | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
-index ece5fba7c6b76..608c3d792be76 100644
---- a/drivers/soundwire/intel_auxdevice.c
-+++ b/drivers/soundwire/intel_auxdevice.c
-@@ -73,6 +73,8 @@ static struct wake_capable_part wake_capable_list[] = {
- 	{0x025d, 0x717},
- 	{0x025d, 0x721},
- 	{0x025d, 0x722},
-+	{0x025d, 0x766},
-+	{0x025d, 0x767},
- 	{0x04b3, 0x9356},
- 	{0x0102, 0x5572},
- 	{0x0102, 0x5682},
+diff --git a/Documentation/hwmon/asus_wmi_sensors.rst b/Documentation/hwmon/asus_wmi_sensors.rst
+index 8f2096cf51837..741111c9d86c7 100644
+--- a/Documentation/hwmon/asus_wmi_sensors.rst
++++ b/Documentation/hwmon/asus_wmi_sensors.rst
+@@ -72,7 +72,6 @@ Known Issues:
+    X470 Pro seems particularly bad for this. The more frequently the WMI
+    interface is polled the greater the potential for this to happen. Until you
+    have subjected your computer to an extended soak test while polling the
+-   sensors frequently, don't leave you computer unattended. Upgrading to new
+-   BIOS version with method version greater than or equal to two should
+-   rectify the issue.
++   sensors frequently, don't leave your computer unattended. Upgrading to a
++   more recent BIOS version might help.
+  * A few boards report 12v voltages to be ~10v.
 -- 
 2.53.0
 
