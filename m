@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877326;
-	b=Tixl2ZUcC+2HNlBd4nEFxPXcniCszcoRrGGT74m0X5qiCXcCgCOjburElGEIRMZFJTEy
-	 r2rpNrQkvyoNO2gk0k1D6T2aD9QeRi2HW2nl6pZ1F2E9mlTbq24uLg6AyH0abqWidn6Lx
-	 KR7QzJ6BbNH7U7xtjkyTV9oH2UMWF47GLn/fOe27ekh0RBdac7c+nNqeFm+45TDhfE03n
-	 cugf+e9HyZqIC85Dn+YOPDspOz7DpZYdq5W1DousBB1pXILsFVgBr9v/QoXdHiQRE7F4B
-	 yiyeCXu7IOpIAKj1dni7GRxQX9ieJaf7cIcdgcJ6ECXmM8Xp1Q0A+RETMTvMG/u+maQ==
+	t=1797877394;
+	b=amKE/pLfcoJh94oevL3Jj3BS7gV1PlHGghKKjchfWcx99hVaFys/DMixouIh8OMBzNTD
+	 1ETLIeWznCpeZMxzVdXcLsNv33DIbi1J+oSuJDnzqhWK09uvqFZ7qQrKy3Xb3iqdzrX3Q
+	 NWTQ5gYHabAXlSC5H/1kc/57Q7cjEjOt/ngINQXPcJLq4VzMZV9cOVg27mftzaNskyfnT
+	 nbazreMYfEhAdZ09R5bMd3VQH4DfgF3uY4M6uM7ZI4c8IVWVnjzG0gu3u13hx7boBR1JU
+	 /qiyGDDBynpc5/12RnPqJBbK1/K1zUgT5JbaU2PRb+NDGQWEwDUHmDFsAOvVTkImsig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877394;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
-	b=VbqfGhPVPLl9HEVrRO5h7BG90ZkgU+U3JTNdogHdrYPTrvDNwoq2YIWzjAMqUoMvmxAt
-	 TcnkTr9G/ZsSLj3p56dVxJwK8RRhN7I1hbROMAgnF5JYy/zFdrkIpvadJLq7P45GC6VCY
-	 dFtf6Nn81BxbnC3iHCtfYylg4fv21xVC7d8gILNDob4rZMKbw/UDTS9P5sO8EwHUSBANN
-	 3oZD7PwEKe+7oWBrVuh0GDjB9PXaTukgQDmYF/w7Tb+ZxLVLkNlazEj2dzIDurmsaE8gP
-	 fY/evNY7aGKRE0A3Tey1xgTc1rSVQBuZilB7l71jtd8vbSwcqp/iSuYETOW+DN+VNGw==
+	bh=wT8mIOiypH8NhUlC9DkuYgqtVYUU0Vf+vszm7LtrdXQ=;
+	b=Wlw2TrQ21iJn7p6ztuMWFnl6mcOtipQFpmXs+gNZ6t7Xcfr5OQBOgSNQUZOn70Am65v2
+	 FVe9XI5NB+SIaSojk1n8ahhYtgcJKR1WoqpDNmK7j7HMFg65Rh9PWgQvvGCuCSdvMHOiq
+	 wB9QPtEdAg0DkTry7K4rmSu7MXpY0eEiLS2HW6pm4noP0CXCcZTMN7ltwzERF+onXmb6i
+	 +FJc8hmT1fvxIGCSCP0/GAq0M0z59DcdNpJAY7gXHpDMpDSS9l/Uij5FFtQ+EXBiI2xFQ
+	 pcut50LqYsaP5Sj2k6KS9g2VJfncA6ABe2/X4yU7YWbSiAeGVdqGdHTBtyv0ScXMEOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEkl1DwW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7557606A604;
-	Mon, 21 Dec 2026 18:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99218606A338;
+	Mon, 21 Dec 2026 18:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC2A1F000D9;
-	Mon, 21 Dec 2026 18:21:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEkl1DwW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A2C1F000D9;
+	Mon, 21 Dec 2026 18:23:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877326;
-	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	s=k20260515; t=1797877394;
+	bh=wT8mIOiypH8NhUlC9DkuYgqtVYUU0Vf+vszm7LtrdXQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=czaf0B1DI/9Vb/IywXge8vaoK3UcWrWBksS5wuBKlpSaoAIldAGmj9uo02rdTQkLl
-	 gCzON3RcIQTeIP1fi/xgQaNpXIXl/pmFlREVBuTlWXBKPOGpPGjJvL9Hkmg3Li9x38
-	 uegaBBuNOhBeEvuQwTvepA9cOa2Te3FlVtaXxKYjiHAA66Ql2HJ+u6jmJPlTexq87Z
-	 DvthhYfLg2Y+Xi+b66Izj5dgeIyf/aOgLLzRRT4q5qbmcPLpJHOIua2Q4ynrdsOWZH
-	 hmCEQCjixgKnn5Dt55xUfEtler+TUUqDIdH4LIYIDG9Ee4PnCgddGW4h+TeOUEUlOb
-	 Q/Xdo6iEQ0UiA==
-Message-ID: <4496d7d2-465a-4a50-9851-067be7d6e233@kernel.org>
-Date: Mon, 21 Dec 2026 19:21:52 +0100
+	b=NEkl1DwWT4zZdbBlWfk+Egy86Mx/muuWnX3EBwbonYIk1L7l9r6uF0WsYBbG2hGDv
+	 BFhp0Rvs1xgKDoT1OIyJ53+RdsHiZQZLsgpHLA8SkCQpm+b1hyZdqYjbSCZuxcJiep
+	 ciqjX9nznxFqTI6irQHETsZpvghfb+2tZZIspS8wCw9Zh1qyPE1EJIufnCEwtmiEuB
+	 nF3/OpAnBSPX/e40wzmPFUdJB3WFbe6GuSVVT7CE/dY2q4Pu2wbjrXLMh3T5RpIKyd
+	 yp8ESqK+RUttNj9OBureUwzK/MHmGxNtQEuVYPJ3ZOWGRhfLWDdYBLUCOtZboFV6xW
+	 EoqixqVMN5MDQ==
+Message-ID: <c72a2803-6123-4a31-a46b-5476dd557073@kernel.org>
+Date: Mon, 21 Dec 2026 19:23:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,40 +52,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] mm/gup, x86, riscv: Fix PROT_NONE and userfaultfd-wp
- handling on huge PUDs
-To: pavee.zheng@gmail.com, Andrew Morton <akpm@linux-foundation.org>,
- Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
- <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, "Kiryl Shutsemau (Meta)"
- <kas@kernel.org>, Guillaume Morin <guillaume@morinfr.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-s390@vger.kernel.org, linux-arch@vger.kernel.org
-References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
+Subject: Re: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>, Barry Song
+ <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
+ damon@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
+ <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
+ Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>,
+ sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+ Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yu Zhao <yuzhao@google.com>
+References: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -132,22 +120,29 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
+In-Reply-To: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/21/26 11:43, Pavee Zheng via B4 Relay wrote:
-> This 5-patch series fixes missing PROT_NONE and userfaultfd-wp checks on
-> huge PUD lookup paths in GUP/HMM, fixes x86 and riscv pud_present() to
-> treat PROT_NONE PUD leaves as present per the generic pgtable contract,
-> and adds a boot-time debug_vm_pgtable check for huge PUD protnone
-> helpers.
+On 12/21/26 00:58, Aveline Noir wrote:
+> With MGLRU, folio_mark_accessed() returns right after updating the LRU
+> refs and never clears the idle flag. A buffered read of an unmapped
+> file folio leaves no young PTE either, so page idle tracking and DAMON
+> paddr monitoring miss the access.
+> 
+> The page table walker and look-around also clear the young bit in PTEs
+> without clearing the idle flag. Clear it in folio_inc_lru_refs() and
+> folio_inc_lru_refs_walk() to cover them all, and in
+> folio_mark_accessed() for unevictable folios, which skip the refs update.
+> 
+> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+> Fixes: 018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap")
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Suggested-by: Kairui Song <ryncsn@gmail.com>
+> Suggested-by: Lian Wang <lianux.mm@gmail.com>
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 
-Is any of that urgent?
-
-If not [1]
-
-applies and it shall be ignored.
+Is this urgent? If not, it shall be ignored [1].
 
 [1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
