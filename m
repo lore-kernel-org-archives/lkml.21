@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873789;
-	b=kxCELrlgZkG4w1PFYIrqF256hVEdCfVngG0eracVb6atPG5icDtPB91FhaXHheIApM3V
-	 qdnkicG6zFRPZk1rCfBW2f1BT/B20OGoOLPbmt1upzZMNa5vsLw8DJ8PUTumxpWh6J1i+
-	 jqnhF2Lhd/9J+u1YQ/IPf3Jv94FbGXVuIe/VmCVmPYdYZZs09GMMM7k/uMs9hOKhqpTqQ
-	 T5QfD64p4eUCDU8Qta0Rm7NETmN0bcXKoahff8zH3QWheCFWw0ORvWoVV6HXh4MGSXocG
-	 Tbr4t5rCUKpU+xUFR6rH49hv6iorQNAza2ZS0AMlOSvgCimmEbWK+8rrvWIdVX5ufaw==
+	t=1797873795;
+	b=0csEPmox/tvGR+Ro711eQeacrn/l6cQFaWMfkOiUqn/DYxQxU4JAtM5o+tvI2Eo5ruDb
+	 isd0lZU8lsA2gNaG/+1PWf7ttODmCmsr7aLZspPmog3TyXWDF4pilwNZfVn67XqLLjpA9
+	 WeI7Ei2M2M7nK2OnyBaLL7Vk28ybkL6iIOAQH1Pv8fPqTzZGfYS0sU8zBVXnCgDQyg69z
+	 wltk3uj/5+aDfQyj+yxAjm8hC3n1OqBWvZUAexK29qaXZKpa3FQAjjlbWoUS3UmXDZElb
+	 uLmYniBRIn9FxOSaB51mPo3NsQQcYOseah/rJz/pBd8IOlHyn/ltixF1kp8dmN3Rxdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873795;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
-	b=sII8QWlTAPE1cWYZbnuPuoExfI2z67lwtVWCf94Lm+5q5f8jHbUB0bLT4CoNDAIAJlkZ
-	 uJ/1oluz3Muvtz/7KcdPo1eUrRAAHLe1Uq3ogDdq+LA1M13GiacofmbGSnOdAKtX/TCYm
-	 9poB9LsH7v87GiktopClAMRfA1hVQTPCibq3bJtvkWPp9+dxzVgdjZSCm3rRGTfBEabE+
-	 khwK8B25U6Sb00uChr3MqcbFAPqSrmw6Z+1eogGVhPRorBNK9QvYUJEd224TrPh2kJ7YN
-	 kLt9z+nXUMledMiq7oenICzKn16YbFkSVO8ri4FJEjqFacybn2eMBlUMCsgoY/3aT+A==
+	bh=UD1AQVvfBUnKXgN5CBwIF0PrIgl3/Se7QcbSv27eHsw=;
+	b=WG/a493httgwdyyaMGUOaN4lckROqig3iiyGCXeFiMGX9QzGEvR0X9gWlJpEJmdPCRZR
+	 I6UX7zad/eU8RXQ6SPtzfCGgXAmWojrhLqFnJSW8QYgDqVELb5SKCXsO08WzfSq9pyaht
+	 2Hu7OonL3mzsB/Hq/P49vwXxZoQphw00J5b4i4yPtxMtBL4EP+AKUPYw4lFjvZkIDmFU6
+	 gt0RZe0Hj5/bCDB7P8PNTA4CGA2S6i/f5L7PtXovJ8wShWF9O+oXzsHcBu92U0nLyEHdb
+	 56CKnMpLCcrUo4oIy/Ha5IxsinCpHBWW4EWtlQd2iLWBGEeVDPYwGJlqUiDhhLGO4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezMrStWs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8013960B7165;
-	Mon, 21 Dec 2026 17:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C138560B8329;
+	Mon, 21 Dec 2026 17:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6116E1F00AE9;
-	Mon, 21 Dec 2026 17:23:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezMrStWs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9F41F000D9;
+	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873789;
-	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
+	s=k20260515; t=1797873795;
+	bh=UD1AQVvfBUnKXgN5CBwIF0PrIgl3/Se7QcbSv27eHsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZswoFxVrZofNO4GG4Bs/nBZ04rZVkPeK6I/0ZUj3rexSQEXG6sqagVaJbpsUagfgA
-	 hu3VwxhHwCKsU/+3bb5chQKKinjbOghP7182QS3u/B7FRSfFTqDm+6NngFOio9zkmA
-	 YIg/sRbKWbWsu/c5jJSMWpH5MkaGWTQV7kDXt2WetYGExnm3iSemRudRDCDhU0xnVZ
-	 c9ay+0TwVQbn3mu5DsDMTJcXQ8qQk2YrTxmsxZpJKqN6Z+vobcmucZmBb2KtH1GC/s
-	 xTFp7wnN6bHB8VOxcsHHpGdsBlvcNzN2Azj9kygzeXT84/IdmmMyBHkyEB1ABClR8h
-	 UZ5p+7s6kyFXQ==
+	b=ezMrStWsOc1m6PwpLwpaG+eW/LCtOmrr2mtUe0ptR2V8P7EOqepO9g/GGDeK9HsDx
+	 1UDkZVL7xIKDBkEi5wqxY1o0M79iCp1/3jR0nM9VnzOZ62NW4O1796pP8cmItMbY7u
+	 xtQvpZJfg/5EQ+5+gSFYJsMD7DBiXPXgWZAYqaR1G8qMZ8de5eeBDpumgahqv/jtiU
+	 V0DgpVEGqQ+mh/MEwK36cxNDleUwu0mKNFb21WdD+fd854gv5Ldc7Q+BPWDbRRxbUO
+	 XBRqnUY7Q0Wbr/iWAoyEGN7nIO2XHPMZ7IwKJJweiAretesy65/Irute+GK4VPXRy9
+	 9pT6RgP/IEqwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yuan Chen <chenyuan@kylinos.cn>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	patches@opensource.cirrus.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] bpf: Fix range_tree_clear inconsistency on kmalloc_nolock failure in arena
-Date: Mon, 21 Dec 2026 11:53:58 -0500
-Message-ID: <20261221171316.1184659-323-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8985: Move regulator acquisition to the bus probe
+Date: Mon, 21 Dec 2026 11:54:01 -0500
+Message-ID: <20261221171316.1184659-326-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,354 +74,378 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuan Chen <chenyuan@kylinos.cn>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 3941710a504a70502f3848145cee200807aae876 ]
+[ Upstream commit fe15e876d9ee7a205aeafa3dbadd358954ffc901 ]
 
-range_tree_clear() pre-allocates the right-half node before modifying
-the tree, so an allocation failure returns -ENOMEM without altering the
-range tree.
+component->dev is the underlying i2c/spi device whose devres is only
+released on physical device removal, not on ASoC card unbind.  Getting
+the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
+in the component probe therefore leaks the regulator references on every
+card bind/unbind cycle.
 
-Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com
+Move the devm_regulator_bulk_get() into a helper called from the i2c and
+spi probes so the supplies are tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260923061305.4041197-16-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3941710a504a7` to the checked-out v7.3.6 tree.** A failed
-BPF arena allocation can make the requested range **and every free slot
-to its right in the same interval** disappear from the allocator’s
-records. Later allocations can fail and later page faults can deliver
-`SIGBUS`, even after memory becomes available. The patch applies
-unchanged. An isolated test of the patched function verified that both
-tree indexes retain the full interval on failure and produce the correct
-split on a successful retry.
+**Backport `fe15e876d9ee` to the checked-out v7.3.6 tree.** Each
+successful card rebind can lose the previous four regulator consumer
+handles while the codec stays bound to I²C or SPI. The patch acquires
+those handles once per bus probe. It applies cleanly, builds with both
+transports enabled, and passed a focused test of the patched callbacks.
+WM8985/WM8758 hardware testing remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record |
-|---|---|
-| 1.1 Record: Subject | Subsystem `bpf`, action `Fix`. The stated intent
-is to preserve the arena range tree when `kmalloc_nolock()` fails during
-a split. |
-| 1.2 Record: Tags | `Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>`
-and `Signed-off-by: Alexei Starovoitov <ast@kernel.org>`. The only other
-trailer is `Link:
-https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com`.
-There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
-stable-copy trailers. |
-| 1.3 Record: Body | The author explains that allocating the right-half
-node first lets `range_tree_clear()` return `-ENOMEM` with the tree
-intact. The message gives no affected version, user report, stack trace,
-or reproduction. The local callers establish the user-visible
-consequences. |
-| 1.4 Record: Hidden fix | This is an explicit error-path fix. Its less
-obvious consequence is that a failed request can consume arena address
-space outside the requested range. |
+- **1.1 Record:** Subsystem `ASoC: codecs: wm8985`. Action verb `Move`.
+  The stated intent is to give regulator acquisition the same lifetime
+  as the codec bus device.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Reviewed-by: Charles Keepax
+  <ckeepax@opensource.cirrus.com>`, the linked submission, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+  [Submission recorded by the Link trailer](https://patch.msgid.link/202
+  60923061305.4041197-16-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes regulator references accumulating
+  across card bind/unbind cycles because `component->dev` is the bus
+  device. The message gives no affected version, crash trace, or WM8985
+  field report.
+- **1.4 Record:** The subject describes code movement, but the body
+  identifies a resource leak. The local regulator implementation
+  confirms that moving the lookup changes how many consumer handles the
+  driver acquires.
 
 ### Phase 2 — Diff
 
-| Step | Record |
-|---|---|
-| 2.1 Record: Inventory | One file, `kernel/bpf/range_tree.c`,
-**+11/−5**. One hunk changes one function, `range_tree_clear()`. |
-| 2.2 Record: Before and after | When a free interval strictly contains
-the requested range, the local code removes the node, shortens it to the
-left half, reinserts it, and then tries to allocate the right-half node.
-On `-ENOMEM`, only the left half remains. The patch allocates and checks
-the new node first. Success produces the same two intervals, with the
-same endpoints. |
-| 2.3 Record: Mechanism | Both the interval index and the size index
-record the shortened node. They agree with each other, but both
-understate the available space. Because the free intervals are disjoint,
-a node strictly containing the request is its only overlap. Returning
-before changing that node therefore preserves the entire tree, even
-though the function uses a loop. |
-| 2.4 Record: Quality and risk | The allocator, flags, NUMA argument,
-locking, return code, and number of allocations on success stay the
-same. Once allocation succeeds, the remaining split operations have no
-failure return. Regression risk is low. [Local split and index
-operations](/home/sasha/linux-cve/kernel/bpf/range_tree.c:114) |
+- **2.1 Record:** One file, `sound/soc/codecs/wm8985.c`, with 25
+  insertions and 10 deletions. The patch adds `wm8985_get_regulators()`
+  and changes `wm8985_probe()`, `wm8985_spi_probe()`, and
+  `wm8985_i2c_probe()`.
+- **2.2 Record:** The first hunk moves supply-name initialization and
+  the managed bulk lookup out of the component probe. That probe still
+  enables the supplies, resets the codec, and disables the supplies on
+  reset failure. The second and third hunks call the helper after SPI or
+  I²C regmap initialization and return any lookup error before
+  registering the component.
+- **2.3 Record:** This is a consumer-reference leak. Each successful
+  bulk get creates four consumers. The managed cleanup record stores a
+  pointer to the driver's supply array. A subsequent get overwrites that
+  same array, so even eventual bus teardown cannot recover the earlier
+  handles through those records. [Managed bulk
+  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:248) ·
+  [Array overwrite](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
+  · [Bulk release](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
+- **2.4 Record:** The fix is narrow. Supply names, consumer device,
+  power sequencing, and reset handling are preserved. The material
+  behavior change is probe ordering. A supply error, including
+  `-EPROBE_DEFER`, now reaches the bus driver before component
+  registration. On bus teardown, reverse devres order unregisters the
+  component before releasing its supplies. [Component
+  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
 
 ### Phase 3 — Git history
 
-| Step | Record |
-|---|---|
-| 3.1 Record: Origin | Blame and the original source identify
-`b795379757eb0`, which introduced the BPF range tree. Its original
-allocator was `bpf_mem_alloc()`, and it already ran after the node was
-shortened. Ancestry checks place the introduction in the v6.13
-development cycle and confirm it is in local `HEAD`. |
-| 3.2 Record: `Fixes` target | The commit has no `Fixes:` trailer. I
-checked the introducing commit directly. The review bot later suggested
-`f8c67d8550ee6`, but that commit changed the allocator after the faulty
-ordering already existed. |
-| 3.3 Record: Related history | The local file history contains
-migration-handling changes, `f8c67d8550ee6` switching to
-`kmalloc_nolock()`, and `e66fe1bc6d25d` restoring memcg accounting. All
-retain the faulty ordering. The candidate was patch 1 of 2. |
-| 3.4 Record: Author | Yuan Chen has other BPF fixes in local history,
-including queue/stack index overflow and recycled hash-table elements.
-`MAINTAINERS` lists signatory Alexei Starovoitov as a BPF maintainer.
-[BPF maintainer entry](/home/sasha/linux-cve/MAINTAINERS:4950) |
-| 3.5 Record: Dependencies | The allocator and both tree helpers already
-exist locally. The companion commit `b51b058999e0c` has this candidate
-as its parent and fixes a separate allocation failure in
-`range_tree_set()`. The clear-side fix works independently. |
+- **3.1 Record:** Blame points to `cbc23b7424643`, the codec-to-
+  component conversion, for the current spelling. Following the line
+  through that conversion identifies `a0b148b423247` as the origin. It
+  switched to `devm_regulator_bulk_get()` and removed the explicit
+  `regulator_bulk_free()` from codec removal and probe error cleanup.
+  The change first shipped in v3.16 and is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. I inspected the
+  introducing commit directly. The subsequent `7eced3ec080d7` removed an
+  unused pointer from the remove callback and did not restore the
+  release.
+- **3.3 Record:** The most recent local WM8985 change, `b4ef733e0886d`,
+  fixes an ADC control bit. Recent file history also includes DAI and
+  I²C changes. None supplies a prerequisite for moving regulator
+  acquisition.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `d091132889c13` in FSL SAI and `3158f585f4f25` in
+  CS42xx8. The neighboring upstream commits address analogous lifetime
+  issues in other codecs.
+- **3.5 Record:** The helper is private to WM8985 and calls an API the
+  local driver already uses. The individual patch applies and builds
+  without any other series member.
 
-### Phase 4 — Mailing list and testing evidence
+### Phase 4 — Mailing list
 
-| Step | Record |
-|---|---|
-| 4.1 Record: Submission and revisions | `b4 dig` matched the patch by
-exact patch ID. It found v1 through v7, with v7 matching the commit.
-Alexei asked the author to drop an earlier third patch about free-path
-handling and resubmit the two tree fixes. The v7 bot response to patch 1
-suggested a `Fixes:` tag. I found no outstanding objection to the split
-change in the retrieved thread. [Original patch](https://patch.msgid.lin
-k/20260923085817.365930-2-chenyuan_fl@163.com) · [Maintainer reply](http
-s://lore.kernel.org/bpf/DLMBR82RJV2B.3401V0ZRMT392@gmail.com/) |
-| 4.2 Record: Recipients | `b4 dig -w` confirmed delivery to the BPF and
-Linux kernel lists and to BPF maintainers Alexei Starovoitov, Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya
-Dwivedi. Alexei signed the commit. |
-| 4.3 Record: Reports and CI | The linked message is the submission. I
-found no independent incident report or affected-user count. Series CI
-built the kernel and selftests on x86-64, arm64, and s390x. `test_progs`
-passed on x86-64 and arm64. The s390x run reported one failure,
-`cgrp_local_storage/yes_rcu_lock`. The separate automated review
-workflow also reported failure and posted trailer feedback on this
-patch. [Series CI](https://github.com/kernel-
-patches/bpf/actions/runs/35841442704) · [s390x
-annotations](https://api.github.com/repos/kernel-patches/bpf/check-
-runs/107120454463/annotations) · [Automated
-review](https://github.com/kernel-patches/bpf/actions/runs/35841441642)
-|
-| 4.4 Record: Series | The v7 cover letter distinguishes patch 1, which
-preserves a containing interval on a failed clear, from patch 2, which
-preserves overlapping intervals on a failed set. Applying patch 1 alone
-fixes the direct arena callers below. [Series cover letter](https://lore
-.kernel.org/bpf/20260923085817.365930-1-chenyuan_fl@163.com/) |
-| 4.5 Record: Stable discussion | A stable-list search for both function
-names returned two v7.3.6 release messages containing related code.
-Neither discussed this candidate by subject. I found no candidate-
-specific stable nomination or objection in the records retrieved. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID to v2, patch 15 of
+  21. It found v1 on September 21 and v2 on September 23, 2026. Charles
+  Keepax asked that the duplicate bus-probe error message move into the
+  helper. V2 implements that request and received his `Reviewed-by`. No
+  later revision, WM8985 objection, or stable nomination appeared in the
+  retrieved discussion. [V1 feedback](https://lore.kernel.org/linux-
+  sound/arEalD61KwxqRt1g@opensource.cirrus.com/) · [V2
+  review](https://lore.kernel.org/linux-
+  sound/arOUInKl4Nax1IGm@opensource.cirrus.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that ASoC maintainers Mark Brown
+  and Liam Girdwood, reviewer Charles Keepax, `linux-sound`, `linux-
+  kernel`, and the Cirrus patches list received the submission. Brown
+  was the upstream committer. [Submission](https://patch.msgid.link/2026
+  0923061305.4041197-16-chancel.liu@oss.nxp.com)
+- **4.3 Record:** The author explicitly described this series as a code
+  audit. Hardware testing on WM8962 had established the broader card-
+  rebind lifetime problem with notifier and input-device resources. The
+  author had no hardware test for this WM8985 regulator fix. No
+  affected-user count was reported. [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  WM8962 report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The adjacent patches address MAX98095 clocks and
+  WM8955 regulators in their respective drivers. Patch 15 contains the
+  complete WM8985 change. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.5 Record:** Targeted stable-archive searches found no matching
+  discussion of this fix or a reason to withhold it. That finding is
+  limited to the accessible archive and carries no weight in the
+  verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record |
-|---|---|
-| 5.1 Record: Modified function | `range_tree_clear()` is the only
-function changed. |
-| 5.2 Record: Callers | The checkout has six call sites across five
-functions. `arena_vm_fault()` clears one slot. `arena_adjust_tree()` has
-explicit-address and best-fit allocation calls. `arena_free_range()`
-clears a span during synchronous or deferred free.
-`arena_reserve_pages()` clears an explicit reservation.
-`range_tree_set()` calls clear after an early containment check, which
-excludes this particular split. [Arena callers](/home/sasha/linux-
-cve/kernel/bpf/arena.c:736) · [Set-side containment
-check](/home/sasha/linux-cve/kernel/bpf/range_tree.c:200) |
-| 5.3 Record: Callees | `range_it_iter_first()` finds the overlap.
-`range_it_remove()` and `range_it_insert()` update both indexes.
-`kmalloc_nolock()` supplies the split node and documents `NULL` as
-allocation failure. `kfree_nolock()` is used in the separate whole-node
-removal branch. [Allocator contract](/home/sasha/linux-
-cve/include/linux/slab.h:1062) |
-| 5.4 Record: Reachability | An arena mapping installs
-`arena_vm_fault()` as its fault handler. A later fault on an unbacked
-slot lost from the free tree returns `VM_FAULT_SIGBUS`. Explicit-address
-allocation can return `NULL`, and reservation can reject the lost slot
-as busy. Automatic best-fit allocation starts at a free interval’s first
-slot, so it cannot initiate this interior split, but it can subsequently
-fail to find the lost capacity. The local free path also treats a failed
-split of an already-free span as a completed no-op. [Fault
-checks](/home/sasha/linux-cve/kernel/bpf/arena.c:546) · [Free
-path](/home/sasha/linux-cve/kernel/bpf/arena.c:936) ·
-[Reservation](/home/sasha/linux-cve/kernel/bpf/arena.c:1053) |
-| 5.5 Record: Similar pattern | The nearby `range_tree_set()` has its
-own clear-before-allocation case, addressed by the companion commit. The
-XFS `xbitmap32_clear()` code cited as the BPF implementation’s origin
-also shortens before allocating. The verdict here concerns the BPF
-function. [XFS comparison](/home/sasha/linux-
-cve/fs/xfs/scrub/bitmap.c:373) |
+- **5.1 Record:** The four functions under review are the new regulator
+  helper, the component probe, and the two bus probes.
+- **5.2 Record:** The I²C and SPI cores dispatch their respective driver
+  `.probe` callbacks. Those callbacks are the helper's only callers.
+  ASoC invokes `wm8985_probe()` through the component driver's `.probe`
+  callback during card binding. [I²C dispatch](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:592) · [SPI
+  dispatch](/home/sasha/linux-cve/drivers/spi/spi.c:621) · [WM8985
+  component driver](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1107)
+- **5.3 Record:** `devm_regulator_bulk_get()` obtains the consumers.
+  `regulator_bulk_enable()` controls power using those handles. The
+  component probe also calls `wm8985_reset()`, updates registers, and
+  adds widgets. Disabling supplies on power-down or reset failure does
+  not release consumer references. [Component probe](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1027) · [Bias-off
+  path](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1003)
+- **5.4 Record:** The bind path is `snd_soc_bind_card()` →
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()` → `wm8985_probe()`. Card cleanup removes
+  the component from the card and clears `component->card`, permitting
+  another probe while the bus device persists. The machine driver's
+  owner-writable sysfs bind/unbind controls provide an administrative
+  route. [Bind path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) ·
+  [Component removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
+  [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local WM8993 already acquires bulk supplies from its
+  I²C probe. Local WM8955 has the analogous component-probe lookup
+  addressed separately by series patch 16. [WM8993](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8993.c:1655) · [WM8955](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8955.c:878)
 
 ### Phase 6 — Local applicability
 
-| Step | Record |
-|---|---|
-| 6.1 Record: Target and presence | `git describe HEAD` returned
-**v7.3.6** at `1a0388846138`. The Makefile independently reports 7.3.6.
-The checked-out `range_tree.c` hash is `2f28886f3ff75`, identical to the
-candidate’s parent blob. [Local version](/home/sasha/linux-
-cve/Makefile:2) |
-| 6.2 Record: Application | `git apply --check --index --verbose` passed
-for the exact commit diff. No conflict resolution, caller change, or
-prerequisite backport is required. |
-| 6.3 Record: Equivalent fixes | Recent local arena commits
-`a9406fd559128` and `6557d00d3ec22` address free/allocate
-synchronization and faulted-page revalidation. The current source still
-shortens the interval before allocating, so those changes leave this
-failure path intact. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile independently reports 7.3.6. The managed
+  lookup remains inside the local component probe. [Local
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
+- **6.2 Record:** `git apply --check --verbose` passed. The two bus
+  hunks applied with an 18-line offset from unrelated DAI-format code.
+  No edits were required. I applied and built the patch in an isolated
+  checkout of the same commit.
+- **6.3 Record:** The path-limited history search and direct inspection
+  found no equivalent fix. The local component driver has no remove
+  callback that releases these consumers. [Component
+  callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1107)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record |
-|---|---|
-| 7.1 Record: Criticality | **Important, workload-specific.** The
-affected code manages virtual address space in BPF arena maps. The local
-Makefile builds it with `CONFIG_BPF_SYSCALL`, `CONFIG_MMU`, and
-`CONFIG_64BIT`; map creation also checks `bpf_jit_supports_arena()`.
-[Build conditions](/home/sasha/linux-cve/kernel/bpf/Makefile:19) ·
-[Arena creation](/home/sasha/linux-cve/kernel/bpf/arena.c:271) |
-| 7.2 Record: Activity | The most recent 20 local `kernel/bpf/` commits
-include active arena, verifier, map, and lifetime fixes. The narrower
-`range_tree.c` history contains five commits, and the split ordering
-dates to the first. |
+- **7.1 Record:** **PERIPHERAL** in the requested impact classification.
+  This change affects the Wolfson WM8985/WM8758 ASoC codec driver.
+  [Driver Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2699)
+- **7.2 Record:** The codec subsystem is active. Its latest 20 local
+  changes include power-down GPIO handling, runtime PM on unbind, clock
+  fixes, and control corrections. WM8985 file history independently
+  establishes the age of this particular defect.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 Record: Affected users | Workloads using BPF arena maps on
-supported kernels. This checkout’s current `.config` disables
-`CONFIG_BPF_SYSCALL`, so a kernel built with that configuration excludes
-the affected objects. The v7.3.6 source supports configurations that
-build them. |
-| 8.2 Record: Trigger | The clear must fall strictly inside one free
-interval, and allocation of the split node must fail. No concurrent
-modification is required. Arena creation checks
-`bpf_token_capable(token, CAP_BPF)`. Once a process has a permitted
-arena mapping, its ordinary page faults reach the code without a fresh
-capability check. Field frequency is unverified. [Map permission
-check](/home/sasha/linux-cve/kernel/bpf/syscall.c:1523) · [Mapping and
-fault operations](/home/sasha/linux-cve/kernel/bpf/arena.c:619) |
-| 8.3 Record: Severity | **High for an affected arena.** A transient
-metadata allocation failure can cause persistent loss of usable virtual
-address space, including slots outside the failed request. The verified
-downstream consequences are allocation failure and `SIGBUS` on an
-unbacked, formerly free slot. |
-| 8.4 Record: Trade-off | **High benefit for affected workloads, low
-backport risk.** The fix eliminates the persistent effect of a single
-failed allocation. It changes only the order of operations in the one
-branch that needs a second node. |
+- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_WM8985`, a
+  supported codec on I²C or SPI, and `CONFIG_REGULATOR`. The I²C table
+  covers WM8985 and WM8758. The SPI probe selects WM8985. With regulator
+  support disabled, the bulk-get stub returns success without allocating
+  consumers. [Bus support](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1134) · [Regulator
+  stub](/home/sasha/linux-cve/include/linux/regulator/consumer.h:446)
+- **8.2 Record:** The trigger is another card bind while the codec bus
+  driver remains bound. Ordinary audio playback does not invoke the
+  component probe. Field frequency and an unprivileged trigger are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Each additional successful lookup
+  loses the prior four handles and leaves regulator open counts
+  elevated. The regulator core allocates a consumer and increments
+  `open_count` on get, then frees it and decrements the count on put. A
+  crash, audio outage, or memory exhaustion on this codec was not
+  established. [Consumer allocation](/home/sasha/linux-
+  cve/drivers/regulator/core.c:2042) · [Open count
+  increment](/home/sasha/linux-cve/drivers/regulator/core.c:2520) ·
+  [Release](/home/sasha/linux-cve/drivers/regulator/core.c:2657)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  prevents cumulative loss on affected machines. Its principal
+  compatibility consideration is earlier supply lookup. Both transports
+  passed a test that checked successful handle reuse and propagation of
+  deferred probe before component registration.
 
-### Phase 9 — Synthesis
+### Phase 9 — Decision
 
-**9.1 Record: Evidence and limits.** The local tree contains the exact
-faulty source. The caller behavior makes the impact observable, the
-patch applies unchanged, and the focused test exercises the failure
-condition. The limits are the unknown field incidence, the absence of a
-full local boot test, and the reported s390x CI failure in a different
-named selftest. The recommendation rests on the local code and focused
-test.
-
-**9.2 Record: Stable criteria.** [Local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+- **9.1 Record:** Evidence for backporting includes the demonstrable
+  leak in this checkout, a private single-driver fix, review by a
+  Wolfson codec contributor, clean application, compilation, and focused
+  callback testing. The counterweights are the narrower rebind trigger,
+  earlier supply lookup, and lack of a physical codec test. Field
+  incidence remains unknown.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Allocation precedes the
-first mutation. The isolated test checked both indexes after `-ENOMEM`
-and after a successful retry. |
-| Fixes a real user-visible bug | **PASS** | Fault, allocation, and
-reservation paths consult the damaged free-space records. |
-| Important issue | **PASS** | Free arena capacity can become unusable
-beyond the failed request, causing later allocation failures or
-`SIGBUS`. |
-| Small and contained | **PASS** | One hunk, one function, one file,
-+11/−5. |
-| No new feature or API | **PASS** | Existing function signature, caller
-contract, and successful split result are preserved. |
-| Applies to the local tree | **PASS** | Exact parent blob match and
-successful indexed apply check. |
+| Obviously correct and tested | PASS | Ownership and teardown order
+verified in source. Patched object built and callback tests passed with
+mocked services. Hardware coverage remains unverified. |
+| Fixes a real bug | PASS | Rebinding overwrites four outstanding
+consumer handles. |
+| Important issue | PASS | Repeatable, cumulative kernel resource loss
+on a supported driver lifecycle path. |
+| Small and contained | PASS | One driver, +25/−10, 67 lines in the
+standard diff including context and headers. |
+| No new feature or API | PASS | One private helper using the existing
+regulator API. |
+| Applies to this tree | PASS | Exact upstream patch applied to v7.3.6
+and compiled. |
 
-**9.3 Record: Exceptions.** None needed. This qualifies as a user-
-visible allocator correctness fix.
-
-**9.4 Record: Decision.** Backport this commit independently to v7.3.6.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified lifetime defect and low-risk correction
+  justify backporting to this checkout.
 
 ### Verification
 
-- **Phase 1.** Located the original commit with a file-scoped subject
-  search and read its complete message with `git show`. Verified the
-  three trailers against the original submission.
-- **Phase 2.** Compared the parent and result blobs, checked
-  `--numstat`, read the whole function and both index helpers, and ran
-  `git diff --check`. Confirmed +11/−5 and no whitespace errors.
-- **Phase 3.** Ran line-limited blame, inspected the original function
-  in `b795379757eb0`, checked release and `HEAD` ancestry, and searched
-  file- and author-scoped history. Verified the later allocator changes,
-  the companion’s parent, and candidate ancestry in `origin/master`.
-- **Phase 4.** Ran `b4 dig` in patch-ID, revision, recipient, and mbox
-  modes. Read the cover letter, patch, replies, and companion. Direct
-  lore web access failed, so I used the retrieved mbox, b4 archive
-  search, and the local mail index. Checked Patchwork and GitHub job
-  results. The raw s390x log endpoint returned HTTP 403; the public job
-  annotations identified the failed subtest.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for direct
-  calls and read the callers, allocation and free paths, VMA
-  registration, interval helpers, allocator contract, and comparable XFS
-  branch. The local arena selftest source also confirms the ordinary
-  userspace fault-in path.
-- **Phase 6.** Verified `HEAD`, Makefile version, index and working-file
-  hashes, recent local arena fixes, and clean application against the
-  index. The sandbox initially could not start because `/tmp` had
-  exhausted its inodes. The checks completed through an approved shell.
-  Temporary review files were removed and the tracked source files were
-  unchanged.
-- **Phase 7.** Checked `MAINTAINERS`, the BPF Makefile, arena creation
-  checks, `.config`, and the last 20 path-limited subsystem commits.
-- **Phase 8.** Read the capability check, mmap and fault handlers,
-  caller error returns, and best-fit lookup. Compiled the exact patched
-  `range_tree.c` with the checkout’s userspace rbtree implementation and
-  a controllable allocator. A failed interior split preserved the full
-  range in both indexes. A successful retry left both expected free
-  intervals and excluded the cleared slots.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  Production frequency, affected-user count, and full-kernel execution
-  of this particular allocation failure remain unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit with a subject- and path-limited `git log`.
+Read the full message and trailers with `git show`. |
+| 2 | Read all three diff hunks, checked `--numstat`, counted the
+standard diff, and inspected regulator allocation, overwrite, release,
+and devres ordering. |
+| 3 | Blamed the component and bus probes, followed blame through the
+component conversion, used path-limited history and pickaxe searches,
+and inspected the introducing diff. `git merge-base --is-ancestor`
+confirmed the introduction is in local `HEAD` and v3.16-rc1, and absent
+from v3.15. Checked the author's subsystem history and the neighboring
+upstream commits. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` found the exact submission,
+revisions, recipients, and discussion. Read the v1 and v2 mailboxes and
+the earlier WM8962 report. Direct browser fetches failed and direct
+archive queries returned HTTP 403. The `b4` archive backend retrieved
+the threads and returned no match for the targeted stable queries. |
+| 5 | Semcode was unavailable. Used source searches to trace both bus
+dispatchers, component allocation and dispatch, card registration and
+teardown, regulator get/put, sysfs permissions, and sibling drivers. The
+inspected lifecycle and driver files matched `HEAD`. |
+| 6 | Checked `git describe`, the Makefile, the local file history, the
+diff from the upstream parent, and `git apply --check`. Applied the
+patch to a temporary checkout at the verified SHA. `git diff --check`
+passed. |
+| 7 | Read the local Kconfig and `MAINTAINERS` entries and inspected the
+20 most recent codec-subsystem commits. |
+| 8 | Built `wm8985.o` with WM8985 as a module and I²C, SPI master, and
+regulators enabled. An initial sparse build lacked a SELinux host-tool
+header. The build passed after including that source directory. `nm`
+confirmed both bus probes and the real regulator API references. A
+temporary harness using the patched callback bodies passed supply-name,
+single-acquisition, repeated component-probe, reset-error cleanup, and
+deferred-probe checks on both transports. |
+| 9 | Compared the evidence with the local stable rules. Physical
+WM8985/WM8758 behavior, field frequency, and an unprivileged trigger
+remain unverified and were excluded from the decision. |
 
 **YES**
 
- kernel/bpf/range_tree.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ sound/soc/codecs/wm8985.c | 35 +++++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/bpf/range_tree.c b/kernel/bpf/range_tree.c
-index 2f28886f3ff75..15b588377a769 100644
---- a/kernel/bpf/range_tree.c
-+++ b/kernel/bpf/range_tree.c
-@@ -143,16 +143,22 @@ int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
- 		if (rn->rn_start < start && rn->rn_last > last) {
- 			u32 old_last = rn->rn_last;
+diff --git a/sound/soc/codecs/wm8985.c b/sound/soc/codecs/wm8985.c
+index f400f528321db..4d628e03418aa 100644
+--- a/sound/soc/codecs/wm8985.c
++++ b/sound/soc/codecs/wm8985.c
+@@ -1024,23 +1024,30 @@ static int wm8985_set_bias_level(struct snd_soc_component *component,
+ 	return 0;
+ }
  
-+			/*
-+			 * Pre-allocate the right-half node before modifying
-+			 * the tree. If allocation fails we return -ENOMEM
-+			 * without altering the range tree.
-+			 */
-+			new_rn = kmalloc_nolock(sizeof(struct range_node),
-+						__GFP_ACCOUNT, NUMA_NO_NODE);
-+			if (!new_rn)
-+				return -ENOMEM;
+-static int wm8985_probe(struct snd_soc_component *component)
++static int wm8985_get_regulators(struct device *dev,
++				 struct wm8985_priv *wm8985)
+ {
+ 	size_t i;
+-	struct wm8985_priv *wm8985;
+ 	int ret;
+ 
+-	wm8985 = snd_soc_component_get_drvdata(component);
+-
+ 	for (i = 0; i < ARRAY_SIZE(wm8985->supplies); i++)
+ 		wm8985->supplies[i].supply = wm8985_supply_names[i];
+ 
+-	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8985->supplies),
+-				 wm8985->supplies);
+-	if (ret) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
+-		return ret;
+-	}
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8985->supplies),
++				      wm8985->supplies);
++	if (ret)
++		dev_err(dev, "Failed to request supplies: %d\n", ret);
 +
- 			/* Overlaps with the entire clearing range */
- 			range_it_remove(rn, rt);
- 			rn->rn_last = start - 1;
- 			range_it_insert(rn, rt);
++	return ret;
++}
++
++static int wm8985_probe(struct snd_soc_component *component)
++{
++	size_t i;
++	struct wm8985_priv *wm8985;
++	int ret;
++
++	wm8985 = snd_soc_component_get_drvdata(component);
  
--			/* Add a range */
--			new_rn = kmalloc_nolock(sizeof(struct range_node), __GFP_ACCOUNT,
--						NUMA_NO_NODE);
--			if (!new_rn)
--				return -ENOMEM;
-+			/* Add right-half range */
- 			new_rn->rn_start = last + 1;
- 			new_rn->rn_last = old_last;
- 			range_it_insert(new_rn, rt);
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8985->supplies),
+ 				    wm8985->supplies);
+@@ -1153,6 +1160,10 @@ static int wm8985_spi_probe(struct spi_device *spi)
+ 		return ret;
+ 	}
+ 
++	ret = wm8985_get_regulators(&spi->dev, wm8985);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&spi->dev,
+ 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
+ 	return ret;
+@@ -1189,6 +1200,10 @@ static int wm8985_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	ret = wm8985_get_regulators(&i2c->dev, wm8985);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
+ 	return ret;
 -- 
 2.53.0
 
