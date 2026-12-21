@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873456;
-	b=z5R0YBqv5X2MybGX1pwHon+DYVMuydZ+J4bD31Fd2mOsY88z/116/jG6cFlt81s8MY9/
-	 XMNbkOezsKLk9wmOmAT6FBYc8vGLt2uQXLYMDWLSB+KH6Wrjxb5Y44BGJOaMqPsyXck05
-	 LsrMKNpVAuibWXjzcuJWMzt7cQ/LWcnDDEHl/CKOkOYj5W917+D5RJoW0veC0+VA6jZ8d
-	 5JqeID7e2d3BNZNVQhaxoCD8/PUez6GZXL5exvpyIPDUhxseNsXYkZuP3DWoI+6w3j0og
-	 eJJZQ5xk/6mronIMlTKwAmfHXLJOjd+uMvL/XZ3zmiNESylWtlcs2lB2N2B4Ri99JGw==
+	t=1797873446;
+	b=Cb+zqS3Oz7mUXZIG7d/FctXWfECKqFXk8vFyQlb1uzk8xGH1pLtVhazAaxBjUA5bGY7U
+	 QosfP3RyuZiWiHUPh03+eI3HkbRSrdTMRxwaxreMA0AkOq8sfE9ICc0uZdtyydGCGZolW
+	 MpHIZLKRHYV2xKSmrRgg4F5QmUGzJ/hCWsUa3ZW8kixoWzzKFxO9ENwPsbvaI9PEeOODK
+	 8ruoJqGuHW8qU/xDNova3r8qGM7w/ba+krXIDmHr4uwT57fpjRRgxYqdGwwAkuFoPTrTZ
+	 J/Z6Qgi2b4yg4CpbU7/34rHesZzqwgeC+kKuXPd3kPgXhTbAcSrUxFdD/I34M1e5YPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873446;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
-	b=eEOba+iXM/Hqt0qNo5NZ3BiC98GZ+GCfUudvsDQT0DKyNLpZzYJ3q5IKIlzMFJpo/+6o
-	 s7BE+aLw6LpeFeloD5nX7nWpwnR77hoLPm6grMsg6p9W7u/OcF6CKL8/Upb8NJZAUk/E9
-	 BbXHy7DrlEtZUTosFpZpq6RIC/JVqbAGk4K7JYhED2JDYQMYNleiR15SbW9lpPNkJyoSd
-	 ylg3ZQKdqhxxfI0y9DDGqs0tQ/jax1tin6nRi/EjFSK/Zy8dG/Icw5+7SX7zTVjdJg0oU
-	 Ko5I6ryCxEVcTaI7qmPpSwCd+wIUG4GNa17RPqwWy/fqNjv9Axk9iliL36+aVYO2R6A==
+	bh=qiRwGeLjzA7v6aBu4eELU2boa9U1aEvAwri4dA6xZq4=;
+	b=14FH63/ypXjgcWocFMP3xadlK3Ycen+lRegqkGo5cIlQugCXI2ai00tOF/qAdywCIIt4
+	 u2dCtWv/KGyyXR2Fb1MOsNEN8dpILCHz5Gs4VL0tt5Qj/3WHUKZ17R/Ca4WMXrqJt0jxg
+	 G3V406pfQmC+RD+afLRnCAeY3tZ967y2jfcfJX7qJDRnChbd1h/o1EVivX5+r5KY3aek6
+	 b3WjC8wqIxumgSFlommD/F5T/rTeIqAdpx4vOySysSe8vxgrgN9ZqLsfq98VFuOT+Uvd0
+	 J0aGtstml9n/AMs0+OzoC5Kejpp0sDdLciskCIPHNtpfOqSVL3p2fWR44qcT6IEc6rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbdrdOY7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1391A606F9EF;
-	Mon, 21 Dec 2026 17:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01B6607EB2B;
+	Mon, 21 Dec 2026 17:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6EE1F00AC4;
-	Mon, 21 Dec 2026 17:17:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbdrdOY7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F161F000E8;
+	Mon, 21 Dec 2026 17:17:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873455;
-	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
+	s=k20260515; t=1797873446;
+	bh=qiRwGeLjzA7v6aBu4eELU2boa9U1aEvAwri4dA6xZq4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ahybCVPWwzHqITnFIVAE/lHds5ZaPEFDpNp805YPeSR3kxhBYXVYm6+GHynr1OElQ
-	 U7Hofwkw48xlfqhj0xkyf6OiJbVUBPIub0fUF27BWamSP21Grp6kbyQYzJucYgi3fo
-	 dSCJIcXynuJyvlYfAPFGCm21rBpYnPna/WENgG8QBFTVEq3GyZ3UD+CrgG3B7jNQ0m
-	 1esXk0PYXF3jRxJGjHcYRKqRr6GDTGg+/l/cH6mOugQ+r8MUllNNCzW2WBLBw1mj+4
-	 t0zeoEMUSTOPuAA4UZrfxgxU19hYbuLlbrL2RyxlTMOByle5+cQE1n6LNazc7ZNw8D
-	 uWVnRdQPv0utA==
+	b=AbdrdOY7vSKFEFT6EMQC7p76ScHI5NsW0ACoVDTUdYEaNiwWnPxTNVIKTZ/0gU8+V
+	 Vu/XLJCQj5j8srCOLvvkHp51eM5QpAif5/OC1NNx8MjCWqeSc5w6YaGEi3gtArUtas
+	 WD0u+GvWcT7j3AN1bjaEQEhMi5ixYd+qDPpjQk2lT4gRdoPJ11EdLekE2dw4CXBwpt
+	 AYQzS90AEcyiLe/IlQ221Zrvz9+zd+zAIdUZKSMCpC3RZzsuHxBsmrlBOrJG+KjtDs
+	 kxRH9HZLvKlJEgqO8CB3BQt7VGiUFAfVNhYA2esus4WN3ovaWRVwdVcHJ/sgOl633E
+	 YiiPBc1VnwgnQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Ellerman <mpe@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Baolin Liu <liubaolin@kylinos.cn>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	paul.walmsley@sifive.com,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] riscv: defconfig: Disable COMPAT_BRK
-Date: Mon, 21 Dec 2026 11:50:53 -0500
-Message-ID: <20261221171316.1184659-138-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ntfs: keep the EA presence flag after creating the first entry
+Date: Mon, 21 Dec 2026 11:50:48 -0500
+Message-ID: <20261221171316.1184659-133-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,340 +69,203 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Ellerman <mpe@kernel.org>
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-[ Upstream commit 0d0c6a49d80669176f721403916df0b1e32afeef ]
+[ Upstream commit b3dd259d838016b605418cbaace3af777499824a ]
 
-COMPAT_BRK defaults to y, which disables brk (heap) randomisation by
-default (ie. randomize_va_space=1 by default) for compatibility with
-"ancient" binaries, in particular libc5 based binaries.
+The successful EA update path tests ea_info_qsize when updating
+NInoHasEA, but this size excludes the appended entry. Creating the first
+EA, or replacing the only entry, can therefore clear the cached presence
+flag despite a successful update. Reads then return ENODATA until
+reload.
 
-libc5 predates RISC-V, so there can't be any libc5 binaries for RISC-V.
+Include the appended entry in the size used for the presence test.
 
-COMPAT_BRK was introduced in 2008, commit 32a932332c8b
-("brk randomization: introduce CONFIG_COMPAT_BRK"). But even then the
-only non-libc5 binaries mentioned as being broken were ~5 year old
-versions of emacs (see commit c1d171a00294 ("x86: randomize brk")).
-
-Distro kernels for riscv64 also disable it, including Debian, Fedora,
-openSUSE and Ubuntu. So even if there were riscv binaries out there
-that rely on it, no mainstream distro would support them.
-
-Most other architectures already disable COMPAT_BRK in their primary
-defconfigs, including arm64, x86_64, powerpc, s390, loongarch and
-sparc64, as do the riscv nommu defconfigs. It is also disabled in
-kernel/configs/hardening.config.
-
-So disable COMPAT_BRK in the riscv defconfig so that brk is randomised
-by default, matching distro and other arch configs.
-
-Signed-off-by: Michael Ellerman <mpe@kernel.org>
-Link: https://patch.msgid.link/20261029-compat-brk-v1-1-5b2cf86eb453@kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0d0c6a49d806` to the checked-out Linux v7.3.6 tree.** Its
-RISC-V defconfig builds a kernel that skips independent `brk` heap
-randomization during ordinary ELF execution. The patch corrects that
-default with one line. I generated the local RV64 and RV32
-configurations before and after applying it. In both, `COMPAT_BRK` was
-the only symbol that changed. An existing RV64 `.config` with
-`COMPAT_BRK=y` retained that choice under `olddefconfig`.
+**Verdict: YES for v7.3.6.** This is a one-line fix for a real bug that
+users can trigger from userspace. The patch applies cleanly here, and
+the buggy code has been in the driver since v7.1.
 
-### Phase 1 — Commit message
+**The bug.** Setting the first extended attribute on an NTFS file makes
+it unreadable until the inode is evicted from cache. So does replacing
+the value of a file's only attribute. For example, `setfattr -n user.foo
+-v bar f` succeeds, then `getfattr -n user.foo f` returns ENODATA and
+`listxattr` comes back empty. Nothing is lost on disk; the attributes
+reappear after an unmount/mount or inode eviction. Nothing crashes.
 
-- **1.1 Record:** Subsystem `riscv: defconfig`. Action `Disable`. The
-  stated intent is to enable heap randomization by default on RISC-V.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Michael
-  Ellerman <mpe@kernel.org>`, `Link:
-  https://patch.msgid.link/20261029-compat-
-  brk-v1-1-5b2cf86eb453@kernel.org`, and `Signed-off-by: Paul Walmsley
-  <pjw@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original
-  submission](https://patch.msgid.link/20261029-compat-
-  brk-v1-1-5b2cf86eb453@kernel.org)
-- **1.3 Record:** The author identifies an inherited compatibility
-  setting intended for old binaries that expect the heap immediately
-  after the executable’s data. The observable symptom is a boot default
-  of `randomize_va_space=1`, which skips the additional heap
-  randomization provided by level `2`. The message cites the 2008 origin
-  and historical Emacs behavior. It gives no affected stable release,
-  RISC-V crash, or incident report.
-- **1.4 Record:** The security purpose is explicit. The RISC-V
-  maintainer subsequently described the compatibility setting as
-  inappropriate for this architecture’s defconfig. [Maintainer’s pull
-  request](https://lore-kernel.gnuweeb.org/linux-
-  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
+## Phase 1: Commit message
+- **1.1 Record:** subsystem `ntfs:` (the newer ntfs driver in
+  `fs/ntfs/`); verb "keep", a fix for a wrongly cleared cached flag.
+- **1.2 Record:** Author Baolin Liu; Reviewed-by Hyunchul Lee (ntfs
+  reviewer); Signed-off-by Namjae Jeon (ntfs maintainer). No Fixes:,
+  Reported-by:, Link: or Cc: stable.
+- **1.3 Record:** The success path decides `NInoHasEA` from
+  `ea_info_qsize`, but that size does not include the entry that was
+  just appended. Creating the first EA, or replacing the only one,
+  therefore clears the flag. Reads then return ENODATA until the inode
+  is reloaded.
+- **1.4 Record:** This is an outright correctness fix, not a disguised
+  one.
 
-### Phase 2 — Diff
+## Phase 2: Diff
+- **2.1 Record:** `fs/ntfs/ea.c`, +1 line, in `ntfs_set_ea()`. Single-
+  file, surgical.
+- **2.2 Record:** Before: when `ntfs_set_ea()` reaches `out:` with `err
+  == 0`, it tests the old queried size. That size is 0 when there were
+  no EAs before, or when the only entry was removed for replacement, so
+  `NInoClearHasEA()` runs. After: the size includes the appended entry,
+  so `NInoSetHasEA()` runs. The new line sits only on the fully
+  successful append path, after all writes succeed.
+- **2.3 Record:** Logic error, specifically a stale size used to update
+  cached state. Readers gate on the flag: `ntfs_get_ea()` returns
+  -ENODATA when `!NInoHasEA` (ea.c:120), and `ntfs_listxattr()` returns
+  0 (ea.c:527).
+- **2.4 Record:** Obviously correct. `ea_info_qsize` is not used after
+  that point except in the `out:` test. Regression risk is negligible.
 
-- **2.1 Record:** `arch/riscv/configs/defconfig` is the only file
-  changed, with **1 insertion and 0 deletions**. No function is
-  modified. [Local defconfig at the insertion point](/home/sasha/linux-
-  cve/arch/riscv/configs/defconfig:54)
-- **2.2 Record:** Before the patch, omitting the symbol accepts
-  Kconfig’s `default y`. The new line, `# CONFIG_COMPAT_BRK is not set`,
-  explicitly selects `n`. That changes the compiled initial value of
-  `randomize_va_space` from `1` to `2`. [Kconfig
-  definition](/home/sasha/linux-cve/mm/Kconfig:342) · [Sysctl
-  initializer](/home/sasha/linux-cve/mm/memory.c:121)
-- **2.3 Record:** This is a security configuration defect. With process
-  randomization enabled, the ELF loader applies the independent heap
-  offset only when the sampled sysctl value exceeds `1`. Level `1` still
-  provides other address randomization. [ELF loader](/home/sasha/linux-
-  cve/fs/binfmt_elf.c:1332) · [Sysctl semantics](/home/sasha/linux-
-  cve/Documentation/admin-guide/sysctl/kernel.rst:1208)
-- **2.4 Record:** The edit is minimal, but the compatibility choice has
-  a second effect. Disabling the option also allows the loader to move
-  the heap of a static PIE without an interpreter to `ELF_ET_DYN_BASE`,
-  and `brk(2)` then uses `start_brk` as its lower bound. Lowering the
-  sysctl alone would therefore only partially reproduce the old
-  behavior. An explicit `CONFIG_COMPAT_BRK=y` build retains it. [Static
-  PIE handling](/home/sasha/linux-cve/fs/binfmt_elf.c:1314) · [`brk(2)`
-  lower bound](/home/sasha/linux-cve/mm/mmap.c:132)
+## Phase 3: Git history
+- **3.1 Record:** `git blame` puts the post-success flag logic in
+  fc053f05ca28 ("ntfs: add reparse and ea operations"), first released
+  in v7.1 (`git describe --contains` gives v7.1-rc1~95^2~34). The `if
+  (!err)` wrapper came from ac727d86fb84, which is in v7.3. The test was
+  already `ea_info_qsize > 0` in fc053f05, so the bug has existed since
+  v7.1.
+- **3.2 Record:** There is no Fixes: tag. The effective origin is
+  fc053f05, which is in this tree.
+- **3.3 Record:** Upstream b3dd259d8380 is patch 1/10 of the "persist
+  Linux file attributes in an EA" series. Patches 7–10 are features;
+  patch 1 does not depend on any of them. No upstream commit carries
+  `Fixes: b3dd259d`.
+- **3.4 Record:** The author has several ntfs EA fixes, including
+  ac727d86, which is already in this tree. The maintainer applied this
+  one.
+- **3.5 Record:** No prerequisites. It applies standalone.
 
-### Phase 3 — History
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` found the series as v2 (2026-09-20) and v4
+  01/10 (2026-09-23, `20260923060246.2499192-2-liubaolin12138@163.com`).
+  The committed patch is v4.
+- **4.2 Record:** The series went to Namjae Jeon, Hyunchul Lee,
+  ntfs@lists.linux.dev and LKML. It carries Hyunchul's Reviewed-by, and
+  Namjae replied on 2026-10-12: "I will appy them."
+- **4.3 Record:** There is no external bug report. The cover letter says
+  the author tested first-EA creation and removal and
+  XATTR_CREATE/REPLACE in QEMU.
+- **4.4 Record:** Only patch 1 is needed; the rest of the series is
+  hardening and features.
+- **4.5 Record:** The `lei` search of lore timed out, so I could not
+  check for stable-list discussion.
 
-- **3.1 Record:** The missing override has no line to blame. `git blame`
-  attributes its neighboring lines to unrelated commits `ba6cfef057e1`
-  and `82b461680651`. `32a932332c8b` introduced the generic default in
-  v2.6.25. The RISC-V defconfig dates to `fbe934d69eb7` in v4.15. The
-  architecture selected the generic top-down layout that supplies its
-  current heap randomizer in `54c95a11cc1b`, first present in v5.4. This
-  distinguishes the age of the config omission from the age of the
-  applicable mechanism.
-- **3.2 Record:** There is no `Fixes` target. I checked both historical
-  references in the body. `32a932332c8b` deliberately preserved old
-  binary compatibility. `c1d171a00294` documents the old Emacs
-  assumption on x86. Both are ancestors of local `HEAD`.
-- **3.3 Record:** Recent file history includes GPIO enablement
-  (`020e209272be`), UltraRISC enablement (`3fb29495b486`), and config
-  reordering (`125c62df09a3`). None supplies a prerequisite. The
-  submission was a standalone patch.
-- **3.4 Record:** The author-filtered `arch/riscv` history returned this
-  change at the candidate revision and no earlier matching commit at
-  local `HEAD`. Local `MAINTAINERS` lists Ellerman as a PowerPC reviewer
-  and Walmsley as a RISC-V maintainer. [PowerPC
-  entry](/home/sasha/linux-cve/MAINTAINERS:15018) · [RISC-V
-  entry](/home/sasha/linux-cve/MAINTAINERS:23495)
-- **3.5 Record:** The Kconfig symbol, sysctl, ELF handling, and RISC-V
-  randomization support are present locally. The candidate parent and
-  local `HEAD` have the identical defconfig blob, `04ae305d5511`. No
-  prerequisite or backport adjustment is needed.
+## Phase 5: Code semantics
+- **5.1 Record:** One function changed, `ntfs_set_ea()`.
+- **5.2 Record:** Callers are `ntfs_setxattr()` (the setxattr syscall,
+  through the `""`-prefix handler that covers every xattr name), the ACL
+  set path (ea.c:1105, 1131, 1136), and `ntfs_ea_set_wsl_inode()`
+  (`$LX*` on chmod/chown).
+- **5.3 Record:** It calls `ntfs_attr_add`, `ntfs_write_ea` and
+  `mark_mft_record_dirty`.
+- **5.4 Record:** An unprivileged user can trigger the bug on any file
+  they can set a user.* xattr on: setxattr followed by getxattr or
+  listxattr. Visible results:
+  - getxattr returns ENODATA.
+  - listxattr returns an empty list.
+  - The ACL get path (ea.c:1010) also misses the entry.
+- **5.5 Record:** The only other place that sets the flag is inode load
+  (inode.c:897), which is why a reload hides the bug.
 
-### Phase 4 — Mailing list and external evidence
+## Phase 6: Local tree
+- **6.1 Record:** Running `git describe HEAD` gives v7.3.6. The buggy
+  code is present (ea.c:402–412), with no `ea_info_qsize += new_ea_size`
+  line.
+- **6.2 Record:** `git apply --check` passes (one hunk, offset −1 line).
+- **6.3 Record:** No other fix for this bug is in the tree. ac727d86 is
+  in the tree, but it addresses the error path, not this one.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
-  revision search found only v1, posted October 29. The two-message
-  thread contains Walmsley’s November 4 acceptance for mainline. It
-  contains no objection, requested revision, or stable nomination.
-  [Submission](https://patch.msgid.link/20261029-compat-
-  brk-v1-1-5b2cf86eb453@kernel.org) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/11/04/1009)
-- **4.2 Record:** `b4 dig -w` identified Paul Walmsley, Palmer Dabbelt,
-  Albert Ou, Alexandre Ghiti, `linux-riscv`, and `linux-kernel` among
-  the recipients. Walmsley replied. Receipt alone establishes no review
-  by the others. [Thread](https://lists.openwall.net/linux-
-  kernel/2026/11/04/1009)
-- **4.3 Record:** The `Link` points to the patch. The thread and
-  targeted archive search yielded no separate RISC-V bug report,
-  reproducer, or affected-user count. Distribution evidence supports the
-  compatibility argument: Fedora and openSUSE’s RISC-V configs
-  explicitly disable the option, as does Ubuntu’s packaged RISC-V
-  `.config`. Debian’s common config disables it and its RISC-V fragment
-  has no override. [Fedora config](https://src.fedoraproject.org/rpms/ke
-  rnel/raw/rawhide/f/kernel-riscv64-fedora.config) · [openSUSE
-  config](https://raw.githubusercontent.com/openSUSE/kernel-
-  source/master/config/riscv64/default) · [Ubuntu package
-  inspected](https://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux-
-  riscv/linux-headers-7.3.0-11-generic_7.3.0-11.12.1_riscv64.deb) ·
-  [Debian common config](https://salsa.debian.org/kernel-
-  team/linux/-/raw/debian/latest/debian/config/config) · [Debian RISC-V
-  fragment](https://salsa.debian.org/kernel-
-  team/linux/-/raw/debian/latest/debian/config/riscv64/config)
-- **4.4 Record:** The mbox contains one patch and one reply. The later
-  maintainer pull request identifies the defconfig correction
-  independently and reports RISC-V defconfig build sizes for the
-  combined changes. [Pull request](https://lore-
-  kernel.gnuweeb.org/linux-
-  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
-- **4.5 Record:** Stable-list searches for the subject and for RISC-V
-  heap randomisation returned no matches. This finding is limited to
-  those queries.
+## Phase 7: Subsystem
+- **7.1 Record:** `fs/ntfs` is a filesystem, so importance is high for
+  anyone mounting NTFS volumes.
+- **7.2 Record:** Very active: 68 ntfs commits in v7.3..v7.3.6, and many
+  EA fixes upstream.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1 Record:** Affects ntfs users who use xattrs, ACLs or WSL
+  metadata.
+- **8.2 Record:** Triggers deterministically on the first xattr set on
+  any file, and when replacing a file's only xattr. Unprivileged users
+  can trigger it.
+- **8.3 Record:** Xattrs that were just written can't be read back until
+  the inode is reloaded. Data on disk is intact. Severity: MEDIUM. It is
+  a functional failure of a basic syscall pair, not a crash.
+- **8.4 Record:** Benefit is moderate. Risk is very low (one line,
+  success path only). The trade-off favours backporting.
 
-- **5.1 Record:** No function is added or edited. The relevant consumers
-  are `load_elf_binary()` and the `brk` syscall implementation.
-- **5.2 Record:** `execve()` and `execveat()` enter
-  `do_execveat_common()`. The path continues through `bprm_execve()`,
-  `exec_binprm()`, and `search_binary_handler()` to the ELF handler’s
-  `load_binary` callback. This is normal process execution. [Exec
-  dispatch](/home/sasha/linux-cve/fs/exec.c:1763) · [ELF
-  callback](/home/sasha/linux-cve/fs/binfmt_elf.c:98)
-- **5.3 Record:** `load_elf_binary()` samples `randomize_va_space`,
-  checks the process personality, and calls `arch_randomize_brk()` when
-  the randomization conditions hold. The RISC-V MMU configuration
-  selects the generic implementation, which calls `randomize_page()`.
-  [Loader policy](/home/sasha/linux-cve/fs/binfmt_elf.c:1020) · [RISC-V
-  selection](/home/sasha/linux-cve/arch/riscv/Kconfig:86) · [Heap
-  randomizer](/home/sasha/linux-cve/mm/util.c:390)
-- **5.4 Record:** An unprivileged user reaches this path by executing an
-  ordinary ELF program. The decision is made at exec time. An
-  administrator can already enable independent heap randomization on the
-  existing kernel by setting `kernel.randomize_va_space=2`. [ELF heap
-  setup](/home/sasha/linux-cve/fs/binfmt_elf.c:1330) · [Sysctl
-  registration](/home/sasha/linux-cve/mm/memory.c:128)
-- **5.5 Record:** I verified the explicit `n` setting in the local
-  arm64, x86-64, PowerPC, s390, LoongArch, and SPARC64 configs named by
-  the author, all three RISC-V NOMMU configs, and the generic hardening
-  fragment. The MMU-enabled RISC-V configs are the relevant runtime
-  comparison. [Hardening fragment](/home/sasha/linux-
-  cve/kernel/configs/hardening.config:103)
+## Phase 9: Synthesis
+- **9.1:**
+  - For: the bug is deterministic and basic setxattr/getxattr is broken;
+    the fix is one line and obviously correct; reviewed, applied by the
+    maintainer, tested by the author; applies cleanly; the bug exists in
+    this tree.
+  - Against: no crash or corruption; it's patch 1 of a mostly-feature
+    series (but it stands alone).
+  - Unresolved: stable-list history.
+- **9.2:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS.
+  3. Important issue: PASS, at moderate severity. Freshly written
+     xattrs/ACLs can't be read back, which is close to a data-loss
+     symptom even though disk data is intact.
+  4. Small and contained: PASS (+1 line).
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS.
+- **9.3:** No exception category applies.
+- **9.4:** YES.
 
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile independently identifies 7.3.6. Both
-  freshly generated local RISC-V configs had `CONFIG_COMPAT_BRK=y`
-  before the patch. [Version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` passed against the
-  checkout. I then applied the patch to an isolated copy of the local
-  sources and regenerated both configs. `scripts/diffconfig` reported
-  exactly `COMPAT_BRK y -> n` for each. The RV32 target inherits the
-  edited defconfig. [RV32 build rule](/home/sasha/linux-
-  cve/arch/riscv/Makefile:195)
-- **6.3 Record:** Path-limited history searches found no equivalent
-  override. The generated pre-patch configs independently establish that
-  the weaker default remains effective in this tree.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL** by the requested scope classification.
-  The edit is architecture-specific, although its effect reaches
-  ordinary ELF processes on kernels built from that configuration.
-- **7.2 Record:** The last 20 local `arch/riscv` changes show active
-  maintenance across BPF, device trees, KVM, MM, and architecture fixes.
-  The history in phase 3 establishes that this particular config default
-  is longstanding.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The beneficiaries are users of MMU-enabled RISC-V
-  kernels freshly configured from the affected defconfig or its RV32
-  derivative. Regenerating an existing RV64 configuration with
-  `olddefconfig` preserved its explicit `y`.
-- **8.2 Record:** The trigger is an ordinary ELF exec with address
-  randomization permitted and the boot default in effect. It requires
-  neither elevated privilege nor unusual timing. A sysctl override or
-  the `ADDR_NO_RANDOMIZE` personality can change the outcome.
-- **8.3 Record:** **MEDIUM severity** for a verified gap in exploit
-  mitigation. The local loader skips the independent heap offset on each
-  qualifying exec at level `1`. The evidence does not establish a
-  particular exploited vulnerability, crash, or data loss.
-- **8.4 Record:** **Meaningful benefit and low regression risk.** The
-  patch enables an existing protection for fresh default builds. The
-  specific compatibility risk is software that assumes the old heap
-  layout. Distribution configurations provide evidence that the stronger
-  setting is usable on RISC-V. The source checks and `olddefconfig` test
-  establish how to retain the old behavior where required.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** In favor are the demonstrated missing mitigation, the
-  maintainer’s identification of the default as erroneous, existing
-  RISC-V distribution practice, and a clean one-symbol change. Weighing
-  against it are the observable layout change and the narrower benefit
-  for systems that already set level `2` or carry their own config.
-  Compatibility with every private RISC-V binary and the number of
-  exposed deployments remain unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Both local config-generation
-  tests produced exactly the intended change. Runtime behavior was
-  traced in source. |
-  | Real issue affecting users | PASS | The stock defconfig selects a
-  level that skips independent heap randomization on normal exec. |
-  | Important issue | PASS | The omission weakens an existing userspace
-  security mitigation across qualifying processes. |
-  | Small and contained | PASS | One line in one architecture defconfig.
-  |
-  | No new feature or API | PASS | The loader mechanism, Kconfig option,
-  and sysctl already exist locally. |
-  | Applies to this tree | PASS | Identical preimage, clean apply check,
-  and successful configuration generation. |
-
-- **9.3 Record:** No device-ID, quirk, device-tree, build-failure, or
-  documentation exception applies. The justification is the security
-  configuration defect itself.
-- **9.4 Record:** The verified loss of independent heap randomization in
-  fresh default builds outweighs the limited compatibility risk on this
-  tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream object with a path-limited subject search.
-Read its full message and trailers with `git show`. Both matched the
-supplied candidate. |
-| 2 | Checked the numstat and full hunk. Read `mm/Kconfig`,
-`mm/memory.c`, `fs/binfmt_elf.c`, `mm/mmap.c`, and the sysctl
-documentation to verify both the advertised default and the additional
-compatibility effects. |
-| 3 | Blamed the insertion neighbors and Kconfig definition. Inspected
-the original defconfig, both cited 2008 commits, and the RISC-V top-
-down-layout commit. Used release ancestry checks, file history, symbol-
-history searches, author-filtered logs, and `MAINTAINERS` to establish
-provenance and prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
-the maintainer pull request. Direct lore HTML requests failed, but
-lore’s mbox interface returned the thread and completed the targeted
-searches. Checked distribution sources and extracted Ubuntu’s packaged
-`.config` after direct source lookups were inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace exec dispatch, the ELF callback, randomization helpers, `brk(2)`,
-and sibling config settings. |
-| 6 | Compared `git describe`, Makefile version, ancestry, and defconfig
-blob IDs. Ran `git apply --check`, isolated before-and-after config
-builds, `scripts/diffconfig`, and an RV64 `olddefconfig` test. An
-initial time-limited RV32 run expired. Both RV32 builds completed on
-retry. The checkout’s defconfig remained unchanged. |
-| 7 | Inspected the local RISC-V maintainer entry and the last 20 path-
-limited subsystem commits. |
-| 8 | Cross-checked the generated MMU and ELF settings with the loader’s
-sysctl and personality gates, the `brk` lower bound, distribution
-settings, and the saved-config result. |
-| 9 | Read the checked-out stable rules and applied them to those
-results. **Unverified:** I did not boot a patched RISC-V kernel, measure
-runtime heap placement, establish a specific security incident, or test
-private legacy binaries. The decision rests on the config tests and the
-local code paths. |
+## Verification
+- [Phase 1] Read the upstream commit b3dd259d8380 in origin/master: tags
+  as listed; no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read `ntfs_set_ea()` in the local tree. When there are no
+  prior EAs, `ea_info_qsize` stays 0 through the `alloc_new_ea` path, so
+  `NInoClearHasEA` runs on success. Confirmed `ntfs_get_ea()` and
+  `ntfs_listxattr()` return early when `!NInoHasEA`.
+- [Phase 3] `git blame`: the flag logic came from fc053f05 (v7.1-rc1)
+  and ac727d86 (in v7.3). `git show fc053f05:fs/ntfs/ea.c` shows the
+  same `ea_info_qsize > 0` test.
+- [Phase 3] No upstream commit references b3dd259d. Other
+  v7.3..origin/master changes to ea.c are not needed.
+- [Phase 4] `b4 dig -a` returned v2 and v4 of the series. Read the
+  thread mbox: cover letter, Hyunchul's reply, and Namjae's "I will appy
+  them". No NAKs.
+- [Phase 5] grep: callers of `ntfs_set_ea` and `ntfs_get_ea` are the
+  xattr handler, the ACL paths and WSL; all flag setters are
+  ea.c:409/411 and inode.c:897.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git show b3dd259d | git apply
+  --check`: hunk succeeds at offset −1.
+- UNVERIFIED: stable-list discussion (`lei` query timed out).
 
 **YES**
 
- arch/riscv/configs/defconfig | 1 +
+ fs/ntfs/ea.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-index 04ae305d5511b..933cbf2735eca 100644
---- a/arch/riscv/configs/defconfig
-+++ b/arch/riscv/configs/defconfig
-@@ -52,6 +52,7 @@ CONFIG_JUMP_LABEL=y
- CONFIG_MODULES=y
- CONFIG_MODULE_UNLOAD=y
- CONFIG_BLK_DEV_THROTTLING=y
-+# CONFIG_COMPAT_BRK is not set
- CONFIG_SPARSEMEM_MANUAL=y
- CONFIG_NET=y
- CONFIG_PACKET=y
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index 082db077a4ede..685d5bd516721 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -402,6 +402,7 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
+ 
+ 	if (packed_ea_size)
+ 		*packed_ea_size = p_ea_info->ea_length;
++	ea_info_qsize += new_ea_size;
+ 	mark_mft_record_dirty(ni);
+ out:
+ 	if (!err) {
 -- 
 2.53.0
 
