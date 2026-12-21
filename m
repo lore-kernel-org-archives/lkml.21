@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856705;
-	b=WVkdZQrg+FurVzPuRagPb9+bEqjAvfzADw9FBs3QR8GYSqW6Ib/Y6pAuguYQL84yeAJ0
-	 aPQiLynRdhsZ7eDjxp0wJ6lxeBqc0a/DD3VkEohHrvnTQR8GymRlox1vdiUrGJ46BhC3g
-	 I9KtiIxY5MceLn6ls/GY4Hkb4DqYmaTzYLFTl1an2nmYMsDGPvExhA9c+13qTW+O95lCH
-	 J5InywkWxl644mevTi4cu8yOVpPqaFY82N6gMj+ZulUprBgbbWY06Owun/qfxDvcMCqP5
-	 dgcHo6RKInVQJBjTiJ4mauezKxZUksixZV9TP1dbzcwjeGaFMY4HpIVNdDkSoYGXqsQ==
+	t=1797856708;
+	b=FDxpK2MIrc61DLfakNBs4lzvYJdHZ20jQOvZjsjAt6CiwtJ0xEisN4zFaObJIJQVNbdT
+	 7QiBw8OW+4HG17Z9nk2lLpafKadlkwwZRl6jWjmTCxozi3hNphAvLbUB1LYBzDVmHZd7H
+	 pb3oxJhxQePfLGDpB1+aAdwoj08eQm8qc3KltCXL0eLGr1JTC6cIOD3AdCgGSirk7OpZk
+	 oCrxyjlT3ZrIRRS7zCy5xOyzsvVabqoeZrN2UwLaSOrhIXgjnqtL+asUbLwUH/QE5RWoP
+	 AR58CqHzd75Mqwdc78h4lkr1q5Y6CMOxjqPCcM/B4VXGV53s8CW1TrwtuMqQJRlZULw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856708;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=qT/laVnKfczj5HviU08u9MGAN2wC5EHp3Nd0EOO5rCE=;
-	b=qlZBAmo8e17WvHzuBOd0lvcMfxMbdXW+beAAl0ut19Y6UjbxwhrVdPEaYgLHa81XpE/o
-	 nS+zGXIIGpDUztThTiaXP+Cwtp0uc9s7KWq8F/2BZkXNM2EXJxmN/oityvosecKCZ+DdQ
-	 H1dlAifichuYnLNOT1LJ3JTyCo/DJn3zpkHneVBz/AGrBwTrPHzBJ/Fdgm1dw+1NZqYTR
-	 XerT4NarH4FzTmdLdw/LiGQ8gchw8N//cdWJmkLpzqDpzH9tJmqRrYpcObIqANzsCHu2m
-	 ff1iWMsYd8KmULr0ZgoVXm+KzLLXUy+PRLo/qnQ0Yds8fjwEYPTgstJTsCfEWnCyO/g==
+	bh=8Y9tSs2T0lk1Wjwg7maoEaJQgYGTuzoUVrAZpyOqKAI=;
+	b=CpujKLB28QZF2oLuse5/F+ikzZSLBPUf+bUq27cGquumE1ijUgXtrG7Gys0TK6eao5Xe
+	 xgmnRLtjahrYazO4JdyW28EZEodhZR8x7wOLT7Ka4pnJAI8iwKwNpK7SOtdrD/FC2pPEI
+	 92jfCmQBzha12/XKkWss4Z7+NT4uGbeq4rgosnKCBSwmKw4uu/olbqxDfLMpMwnbREh31
+	 1IDyhlYjBcrRDN0VTV8Hk1bYVbAGu87q0kyCuSL495p6HaVxeVkSeHBp8l5rCR8tt1nR4
+	 KQvp/aQdImM5fiIqsc5P0cHpK/5BpstspmyMmJkLoFNMSGvDMGEwi5CGQ86cMIb/S/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,22 +25,21 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FD3606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FD3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC33606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC33606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowABXukO8HSlrch6HAA--.6070S2;
-	Mon, 21 Dec 2026 20:38:20 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowABXukO8HSlrch6HAA--.6070S3;
+	Mon, 21 Dec 2026 20:38:23 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject:
- [PATCH] LoongArch: add "memory" clobber to local_flush_icache_{all,range}()
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] gfs2: pair clear_and_wake_up_bit() with test_bit_acquire()
+ for HIF_WAIT
 Date: Mon, 21 Dec 2026 12:37:33 +0000
-Message-ID: <179785665394.729657.6241991645911330128@otcaix.iscas.ac.cn>
+Message-ID: <179785665395.729657.2275395529584538916@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -52,57 +51,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowABXukO8HSlrch6HAA--.6070S2
-X-Coremail-Antispam: 1UD129KBjvJXoWrKrW7Kw18tr43KFy3ZryftFb_yoW8JF13pF
-	Zrur4DtF4xWry3Cryxt3ZxWr4rX3s3Ga45ta1ayr9xZF1DXF1Uur9agF97uF1UA3s5AFW0
-	9ry5Gw1rXa17ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWxJVW8Jr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
-	MxkIecxEwVAFwVW5JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
-	14v26r4UJVWxJr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0x
-	ZFpf9x07bOR6cUUUUU=
+X-CM-TRANSID:zQCowABXukO8HSlrch6HAA--.6070S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw43KrWDGrW7KrWUJw48Crg_yoW8Xw45pa
+	yrAF1I9a4DGFyDXr4S93yFv34fKa95tas7GrWvkw1UWFW5tr10yrs5KanrGws8tan7Grs0
+	93W3t3y3GF9rtFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
+	x4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4
+	AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAw
+	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
+	67AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr
+	1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7I
+	U5yqcUUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-local_flush_icache_all() and local_flush_icache_range() in
-arch/loongarch/include/asm/cacheflush.h:40-48 emit
-`asm volatile ("ibar\t0\n"::);` without a "memory" clobber.
+gfs2_holder_wake() clears HIF_WAIT with clear_bit() +
+smp_mb__after_atomic() + wake_up_bit() (fs/gfs2/glock.c:327-332),
+while gfs2_glock_poll() checks HIF_WAIT with a plain relaxed
+test_bit() (fs/gfs2/glock.c:1542-1545).
 
-Because these are static inline helpers called directly after code
-stores (e.g. memcpy() in arch/loongarch/kernel/traps.c:1189-1190),
-omitting "memory" allows the compiler to reorder preceding stores
-past the instruction barrier.
+Callers such as gfs2_upgrade_iopen_glock() (fs/gfs2/super.c:1252,
+1257) poll gfs2_glock_poll(gh) and then inspect HIF_HOLDER
+(super.c:1267) and gfs2_glock_holder_ready(gh) (super.c:1273).
+On weakly ordered architectures (e.g. arm64/riscv/powerpc), the
+relaxed test_bit() in gfs2_glock_poll() does not provide an acquire
+barrier to order subsequent reads after observing HIF_WAIT cleared.
 
-Add "memory" to the clobber list of both inline helpers.
+Use clear_and_wake_up_bit() in gfs2_holder_wake() and pair it with
+test_bit_acquire() in gfs2_glock_poll().
 
-Not build- or runtime-tested on LoongArch hardware (patch context
+Not build- or runtime-tested on a live GFS2 cluster (patch context
 verified against current mainline).
 
 Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-diff --git a/arch/loongarch/include/asm/cacheflush.h b/arch/loongarch/include/asm/cacheflush.h
---- a/arch/loongarch/include/asm/cacheflush.h
-+++ b/arch/loongarch/include/asm/cacheflush.h
-@@ -39,12 +39,12 @@
-  */
- static inline void local_flush_icache_all(void)
+diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
+--- a/fs/gfs2/glock.c
++++ b/fs/gfs2/glock.c
+@@ -326,9 +326,7 @@
+ 
+ static void gfs2_holder_wake(struct gfs2_holder *gh)
  {
--	asm volatile ("ibar\t0\n"::);
-+	asm volatile ("ibar\t0\n" : : : "memory");
+-	clear_bit(HIF_WAIT, &gh->gh_iflags);
+-	smp_mb__after_atomic();
+-	wake_up_bit(&gh->gh_iflags, HIF_WAIT);
++	clear_and_wake_up_bit(HIF_WAIT, &gh->gh_iflags);
  }
  
- static inline void local_flush_icache_range(unsigned long start, unsigned long end)
+ /**
+@@ -1541,7 +1539,7 @@
+ 
+ int gfs2_glock_poll(struct gfs2_holder *gh)
  {
--	asm volatile ("ibar\t0\n"::);
-+	asm volatile ("ibar\t0\n" : : : "memory");
+-	return test_bit(HIF_WAIT, &gh->gh_iflags) ? 0 : 1;
++	return test_bit_acquire(HIF_WAIT, &gh->gh_iflags) ? 0 : 1;
  }
  
- #define flush_icache_all	local_flush_icache_all
+ static void __gfs2_glock_dq(struct gfs2_holder *gh)
 
