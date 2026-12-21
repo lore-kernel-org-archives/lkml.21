@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874314;
-	b=w0b9kJ4pVi4s1vkh7RSqMgQ+16Yvg3wrByte9NRxRZVaJVeY5IEuhq1ZU/Lt2g1r9A4l
-	 ErWGqZwnkYPE0hE5Frj6B1UCujgV/xQWbcwrbj/gAo/gZyWiw82F4t302i/aCfnLgiB9i
-	 dZM5WvbS8mjre3RgUGpYDrvD5V24yNQ6DTB+Q4Mu0TZvxEdiUh7g06XYmO/8yohxvJaM2
-	 rD47sZJ9NA9OsomI2t7WGM+OnI/SB9L0O5dfiwODiFxQUAtNm4NyfOlFlW9sW+3ImLi8M
-	 jRHb4yHpw+GyScj8Apcb6dn/xBMn/mXV6rM9q+SLXxSGUBHB9Ak8matMFvqIeAq8MmQ==
+	t=1797874319;
+	b=nHq7hbrBDYdnYPn3/t89a96VRoJqGrGhWZn/XlBknXpaHeLX7ix7XHYezGLumxRY/uQZ
+	 EBrc2hA1VOUZu6ycPqwQuQVSnjZ1DT88mI/j58xPf3CSNA7MAiCyh1Tj3W8Ua9sz1hur3
+	 OWWEFFaSKn2NXpa4nWeYjgkqZWnmaUtLnrXGn12VGelR9wQnfHpvYd0iGvpsxtiEIbOTI
+	 93EenKCaB3iv18jG355JNzvbkLs6ErmXqxfdSCj3dXC7as3+fX+zE1cuYGA6THrvjvnFH
+	 LCfU5O8WG89XXzH4Bp5TIG1WYVptEEqDOef/k0pjAoKUmkzYGHL+wFbHv7XIaOZqXZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
-	b=mkyEsTyQ/aSHhcAv0Nyl6g/DnMkJM/SrJpn1FRIupgDb5eVZdmcSphd0JOil+W0xxiKo
-	 758PRu8LCFXGMRbhYOfUoMCu863kQLPSre6BSenU+7KesOdmap7jAU6lCt9Cd1YctzzFf
-	 B7GhEcrc+zivXL2j+EDmfWdLqLHGRh+/g9RyQrWsKp5fV+HrJ7ephABzhvvKzuG3pTqmc
-	 8zn9l+jEq9fg9zVG3uf/13CtbkgyxHIo+LgXl+pmasFINcIq+J1MhGFOXaFxT6BaK3TtH
-	 LcY6X+gpAkmbXVbSJ9Iy0uCazuHS2HAGU1wn9SsJNCwFR2TZMWkMtKGZn83j871YdAQ==
+	bh=kyXN2gEngvGhTqOlrqXARpkArwzOs0SMgcy6Sv9wgOc=;
+	b=5nArWEPxNHy3318I/LWmMbnP196MMMGnN1MOMOHyiWTqEMq96Vc01lYxBCkRgsdB48Sw
+	 rRahXOCSdS6v6N1GFaCrpj1atEDLb2evES8kNqf8/pBv2gxLK2FmY4WOM7MZa0hYyx5YR
+	 SrgleLUcdZFr20eBeGKq3cSbTK6Bsi1LM2tZ5AG2TSjrd1/zRtQm+pGXaZ57dKTFyLddH
+	 FJXl3evtUP5ygE2H87cB3rkP1cJHhC2dC4BTIf+FVGvJSiDL3UUryMs2UfUoKRGXE0b4m
+	 md7HXs9gv7jB8pnIo6WY1yor1ad/EwyHzklr1cWuZ3W4XCqWbg06/F646TsUK2UlX0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2DZgBeT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B86106EE7;
-	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250EC606E125;
+	Mon, 21 Dec 2026 17:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
-	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2DZgBeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E451F000DA;
+	Mon, 21 Dec 2026 17:31:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874314;
-	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
+	s=k20260515; t=1797874318;
+	bh=kyXN2gEngvGhTqOlrqXARpkArwzOs0SMgcy6Sv9wgOc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
-	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
-	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
-	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
-	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
-	 U/lPD1A9C/QwA==
+	b=N2DZgBeT2C8I20ZzaMrUhhRa5RUCNSgyzX6LFq6095RLX3Lua7fAx1wpBBV1sWrRD
+	 AFU2YUL81YV14b+jLX0abaZKzaTiTRVDQrgcvOAXK8WtKwZ0zE+W0ZV41oQ4+BrdWH
+	 nOIFQ+xMImla0YJImZF1pfe4RZDpCdNOOfu6llb0ZL1ZVnQFhHthHCWdQnlIrJLSz3
+	 idsZTPVLBjJOY3VPtmJA0HbkKUsEMjrsOYmNV8M8wImEAlmbTWa7Uoor5hpS6hTAVV
+	 G1vbqy0vTO45bz+iIRA/7cdev+7BE+nHrAK6jLuNUO271vx3Aq7B3zLftmeKvYAouM
+	 To54OX2n/Y4dA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: "Justin M. Forbes" <jforbes@fedoraproject.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-parisc@vger.kernel.org,
-	alsa-devel@alsa-project.org,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card management
-Date: Mon, 21 Dec 2026 11:58:31 -0500
-Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] crypto: algif_hash - Allow hmac(sha512) for unpriviledged users
+Date: Mon, 21 Dec 2026 11:58:33 -0500
+Message-ID: <20261221171316.1184659-598-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,337 +70,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: "Justin M. Forbes" <jforbes@fedoraproject.org>
 
-[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
+[ Upstream commit 80fb9a85807177d3ca64746d59a68b1c6e8f20a6 ]
 
-The harmony driver's remove callback is nothing but a simple
-snd_card_free() call, so let's use the devres for managing the card,
-for simplifying the handling.
+By default users cannot run sha512hmac with the current set up. This
+is problematic because our kernel builds call this for FIPS compliance.
+Rather than have anyone turn off af_alg_restrict all together, let's
+allow a common use case.
 
-Now the card is created via snd_devm_card_new() that is auto-cleaned
-up at probe for errors.
-
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
+Signed-off-by: Justin M. Forbes <jforbes@fedoraproject.org>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
-already frees the card on every probe failure. The bug is on successful
-probe followed by detach. I cross-built the PA-RISC bus and verified
-that its remove callback compiles to `.remove = ((void *)0)`. The driver
-core therefore never reaches `snd_harmony_remove()`. The ALSA card and
-its IRQ handler stay registered, and module unload can leave the handler
-pointing into unloaded code. The candidate makes card cleanup run
-through the driver core’s devres release path. [PA-RISC
-bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
-core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
-resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
-
-## Verification
+**Backport `80fb9a858071` to the checked-out Linux 7.3.6 tree.** Its
+default AF_ALG policy makes an unprivileged `bind()` for `hmac(sha512)`
+fail with `ENOENT`. Fedora’s kernel RPM build uses `sha512hmac` to
+generate HMAC files for the kernel and unified kernel images. The one-
+line change restores that operation while allowing build hosts to keep
+`af_alg_restrict=1`. In 96 before-and-after policy test cases, that
+single permission decision was the only result that changed. [Local
+allowlist](/home/sasha/linux-cve/crypto/algif_hash.c:26) · [Fedora build
+report](https://lore.kernel.org/linux-
+crypto/asE128W4CxHDCFiB@fedora64.linuxtx.org/) · [RPM
+spec](https://gitlab.com/cki-project/kernel-ark/-/blob/os-
+build/redhat/kernel.spec.template#L2485)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
-  harmony`, the verb as “Use,” and the stated intent as simplifying card
-  lifetime management with devres.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>` and `Link:
-  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202610
-  03105719.1070427-5-tiwai@suse.de)
-- **1.3 Record:** The author describes replacing a one-call remove
-  callback and simplifying probe-error cleanup. The message gives no
-  symptom, crash trace, affected release, or bug report.
-- **1.4 Record:** This is a hidden removal fix. The author’s description
-  assumes the old callback runs. The local bus build and driver-core
-  dispatch show why that assumption fails for Harmony.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `crypto: algif_hash`. Verb `Allow`. The stated
+intent is to permit unprivileged use of the existing HMAC-SHA512
+algorithm. |
+| 1.2 Tags | `Signed-off-by: Justin M. Forbes
+<jforbes@fedoraproject.org>` and `Signed-off-by: Herbert Xu
+<herbert@gondor.apana.org.au>` are the complete trailer list. There is
+no formal test or review trailer. |
+| 1.3 Body | Forbes reports that `sha512hmac` fails for ordinary users
+under the default policy and that his kernel builds invoke it for FIPS-
+related packaging. The message gives no kernel version, stack trace, or
+errno. The local code establishes the errno, and the mailing-list
+discussion identifies the packaging step. |
+| 1.4 Hidden fix | The word “Allow” describes a compatibility fix. The
+original restriction commit added a capability requirement to an
+operation that userspace could previously request. The existing table
+comment even names `sha512hmac` as a consumer. |
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` reports one file,
-  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
-  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
-  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
-  appears only as diff context.
-- **2.2 Record:** Allocation changes from `snd_card_new()` to
-  `snd_devm_card_new()`. The four later failures—chip creation, PCM
-  setup, mixer setup, and card registration—formerly jumped to
-  `snd_card_free(card)`. Each now returns through the scoped
-  `__free(snd_card_free)` cleanup. Success stores the card in driver
-  data and clears the local pointer, leaving the card owned by the
-  parent device. [Original probe](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
-  definition](/home/sasha/linux-cve/include/sound/core.h:352)
-- **2.3 Record:** The bug category is **missing teardown on detach**.
-  The old card uses ordinary allocation. Its low-level ALSA destructor
-  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
-  the chip. Skipping card destruction skips that destructor. The managed
-  allocator attaches the card to the parent, and successful registration
-  adds a card-free action. [Harmony destructor](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:820) · [Managed
-  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
-  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
-- **2.4 Record:** The change is confined to card ownership. The existing
-  ALSA `card->releasing` check handles repeated cleanup calls on a
-  managed card. Registration can fail when adding the devres action, and
-  the new scoped error path covers that return. [ALSA free
-  guard](/home/sasha/linux-cve/sound/core/init.c:665)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `crypto/algif_hash.c`, with one insertion
+and one deletion in `hash_allowlist[]`. No function changes. |
+| 2.2 Before and after | Before, the entry’s zero flags require the
+caller to pass `af_alg_capable()` at restriction level 1. After,
+`AF_ALG_UNPRIVILEGED` satisfies the check for the exact name
+`hmac(sha512)`. `hash_bind()` can then proceed to normal algorithm
+allocation. |
+| 2.3 Mechanism | An access-policy mismatch causes a deterministic
+failure on the normal socket bind path. `af_alg_check_restriction()`
+deliberately returns `-ENOENT` for a disallowed algorithm. |
+| 2.4 Quality and risk | The patch uses the flag already used for `sha1`
+in the same table. The security trade-off is specific: an unprivileged
+process gains access to this keyed hash through AF_ALG at level 1. Level
+0 already permits it, and level 2 still rejects AF_ALG socket creation.
+|
 
-### Phase 3 — Git history and prerequisites
+[Restriction check](/home/sasha/linux-cve/crypto/af_alg.c:138) · [Hash
+bind callback](/home/sasha/linux-cve/crypto/algif_hash.c:401) · [Socket
+creation check](/home/sasha/linux-cve/crypto/af_alg.c:565)
 
-- **3.1 Record:** `git blame` and the original file show the shared
-  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
-  The decisive change for **module unload** was `b86db40e1ecc`, which
-  replaced the bus’s direct remove callback with
-  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
-  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected
-  `b86db40e1ecc` and its parent directly and verified the callback
-  assignment on both sides.
-- **3.3 Record:** The last 20 Harmony file changes include
-  `33abb7491e89`, which initializes locks before requesting the IRQ, and
-  `c8dbaa226119`, which changed Harmony’s own section annotations.
-  Neither supplies a working bus remove callback. The candidate is patch
-  4 of 9.
-- **3.4 Record:** The path-limited author history shows Takashi Iwai
-  previously changed Harmony’s allocation, buffer management, and
-  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
-  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
-  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
-  cve/MAINTAINERS:11522)
-- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
-  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
-  scoped card cleanup. Path-limited history, the local declarations, and
-  the cross-build confirm the Harmony change stands alone.
+### Phase 3 — Git history
 
-### Phase 4 — Mailing list and reports
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame attributes the current initializer
+to `185c67edbb7cb`, which converted a privilege boolean to flags. The
+behavior originated in `2f204fe718f5b`, which added the default
+restriction and marked `hmac(sha512)` privileged-only. Ancestry checks
+place both changes in v7.3-rc1 and the checked-out release. The first
+mainline release with the restriction was v7.3. |
+| 3.2 `Fixes` | No `Fixes:` trailer. I checked the introducing commit
+directly. Its diff adds both the privileged-only entry and the
+restriction check in `hash_bind()`. |
+| 3.3 File history | The restriction and flag conversion are the two
+most recent changes to `crypto/algif_hash.c` in this tree. A related
+core change, `68554337b4aa6`, stops scanning after an exact match. It
+retains the same privilege decision. |
+| 3.4 Author | The path-limited history also shows Forbes’s earlier
+`e56e189855966` crypto configuration change. `MAINTAINERS` lists Herbert
+Xu and David S. Miller for the Crypto API. Xu signed this commit as
+maintainer. |
+| 3.5 Prerequisites | Both the allowlist and `AF_ALG_UNPRIVILEGED` exist
+in 7.3.6. The candidate references no prerequisite patch, and its diff
+applies standalone. |
 
-- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
-  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
-  `b4 dig -m`. It contains the cover letter and nine patches. The cover
-  letter describes the series as cleanup. The retrieved thread contains
-  no reviewer objection, endorsement, or stable nomination. [Cover lette
-  r](https://lore.kernel.org/all/20261003105719.1070427-1-
-  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
-  719.1070427-5-tiwai@suse.de)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
-  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
-  independent review reply.
-- **4.3 Record:** The linked message is the patch submission. I found no
-  Harmony unload bug report, hardware test report, or affected-user
-  count. Direct archive fetches returned HTTP 403 and some `b4` requests
-  returned 503. The original thread was recovered through `b4`.
-- **4.4 Record:** The cover letter and upstream history show that the
-  other eight patches change other drivers. None provides code required
-  by Harmony.
-- **4.5 Record:** The stable archive’s Harmony subject search found
-  discussion of the separate IRQ lock-initialization fix. I found no
-  stable-specific discussion of this card-lifetime change. The initial
-  combined `b4` options were rejected as mutually exclusive and were
-  rerun separately.
+### Phase 4 — Mailing lists and external evidence
 
-### Phase 5 — Call paths
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the exact patch ID and
+found one revision, v1. Eric Biggers initially asked why the privileged
+dracut FIPS hook needed this change. After Forbes identified the
+unprivileged RPM build, Biggers accepted the code, requested a clearer
+commit message, and encouraged removing the packaging dependency on
+AF_ALG in the longer term. Xu applied the patch. [Original
+submission](https://lore.kernel.org/linux-
+crypto/20261003160302.3000325-1-jforbes@fedoraproject.org/) · [Biggers’s
+review](https://lore.kernel.org/linux-
+crypto/20261003173744.GA158720@quark/) |
+| 4.2 Recipients | `b4 dig -w` identified Forbes, Xu, Miller, `linux-
+crypto`, and `linux-kernel`. Both listed Crypto API maintainers were
+included. Biggers participated in the discussion. |
+| 4.3 Bug report | Forbes reported that ordinary users on Fedora 45
+could no longer build the kernel RPM from its spec with the restriction
+enabled. The spec independently confirms `sha512hmac` invocations for
+the kernel image and a UKI. The number of affected users is unknown.
+[Forbes’s report](https://lore.kernel.org/linux-
+crypto/asE128W4CxHDCFiB@fedora64.linuxtx.org/) · [Kernel image
+step](https://gitlab.com/cki-project/kernel-ark/-/blob/os-
+build/redhat/kernel.spec.template#L2487) · [UKI
+step](https://gitlab.com/cki-project/kernel-ark/-/blob/os-
+build/redhat/kernel.spec.template#L2878) |
+| 4.4 Series | `b4 dig -a`, the six-message original thread, and the
+author/subject archive search identify a standalone patch. No companion
+change or later revision surfaced. |
+| 4.5 Stable discussion | On October 29, Biggers explicitly requested
+this commit for 7.3.y because of the Fedora kernel RPM build regression.
+The retrieved stable thread contained that request and no objection.
+[Stable-list request](https://lore.kernel.org/stable/20261029230724.GB12
+54086@google.com/) |
 
-- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
-  the removed `snd_harmony_remove()`. The driver callback table is the
-  other changed object.
-- **5.2 Record:** `git grep` and source inspection traced probe through
-  `parisc_driver_probe()` to the Harmony callback. On detach, generic
-  `device_remove()` checks `dev->bus->remove`, then
-  `dev->driver->remove`. The built-in bus has a null callback, and
-  `register_parisc_driver()` leaves the embedded generic driver’s
-  callback unset. Harmony’s callback occupies a separate `struct
-  parisc_driver` field. [Bus dispatch and
-  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
-  · [Distinct callback fields](/home/sasha/linux-
-  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
-  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
-- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
-  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
-  ALSA. On the patched path, `device_unbind_cleanup()` calls
-  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
-  destructor calls `free_irq()`. [IRQ and destructor
-  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
-  [Devres release on unbind](/home/sasha/linux-
-  cve/drivers/base/dd.c:594) · [ALSA device
-  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
-- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
-  unregister reaches `driver_detach()` and generic device release.
-  Administrative sysfs unbind reaches the same release path. Ordinary
-  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
-  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
-  managed allocator, scoped error cleanup, and success-path pointer
-  clearing. [Existing ALSA use](/home/sasha/linux-
-  cve/sound/pci/ice1712/ice1712.c:2526)
+### Phase 5 — Code semantics
 
-### Phase 6 — Local applicability and testing
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The changed object is `hash_allowlist[]`. Its direct
+consumer is `hash_bind()`. |
+| 5.2 Callers | The registered `"hash"` AF_ALG type sets `.bind =
+hash_bind`. `alg_bind()` selects the type and calls `type->bind()` with
+the requested algorithm name. |
+| 5.3 Callees | `hash_bind()` first calls `af_alg_check_restriction()`.
+It propagates an error on denial and calls `crypto_alloc_ahash()` on
+permission. The restriction helper compares the full name using
+`strcmp()`. |
+| 5.4 Reachability | The userspace path is `bind()` → `__sys_bind()` →
+`__sys_bind_socket()` → `alg_bind()` → `hash_bind()` →
+`af_alg_check_restriction()`. The build user encounters the denial
+before the hash is allocated. |
+| 5.5 Similar patterns | The same hash table already grants unprivileged
+access to `sha1`. The skcipher table uses the same flag for specific
+algorithms used by `cryptsetup`. Plain `sha512` and the sibling HMAC
+entries retain their own separate permissions. |
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
-  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
-  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
-  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
-  verified the null remove callback in the compiler input.
-- **6.2 Record:** `git apply --check --index` passed without
-  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
-  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
-  host test using the patched probe body and actual cleanup macro, with
-  hardware and ALSA calls stubbed, passed the success case and all five
-  failure returns. It checked the returned error, cleanup count, and
-  ownership transfer. Hardware detach was not runtime-tested.
-- **6.3 Record:** Path-limited history searches and direct inspection
-  found no equivalent local fix. Local probe still uses
-  `snd_card_new()`, and the old detach path has neither a callable
-  remove hook nor a devres action for that card.
+[Generic socket dispatch](/home/sasha/linux-cve/net/socket.c:1937) ·
+[AF_ALG dispatch](/home/sasha/linux-cve/crypto/af_alg.c:240) · [Hash
+type registration](/home/sasha/linux-cve/crypto/algif_hash.c:468) ·
+[Sibling allowlist](/home/sasha/linux-cve/crypto/algif_skcipher.c:39)
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Line 26 contains the unflagged entry. The checkout’s
+`.config` disables `CONFIG_CRYPTO_USER_API_HASH`, so a kernel built with
+that particular config does not expose the path. The source regression
+affects supported builds of this tree that enable the hash interface. |
+| 6.2 Application | The local `crypto/algif_hash.c` blob and the
+candidate’s parent blob are identical (`6e8b5fb82a7f1`). `git apply
+--check --verbose` passed against the checkout. No backport adjustment
+is needed. |
+| 6.3 Equivalent fix | The current table, the restriction helper, and
+their path-limited history show that an unprivileged caller is still
+denied. The related lookup change did not grant this permission. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
-  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
-  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
-  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
-  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
-  cve/arch/parisc/configs/generic-32bit_defconfig:186)
-- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
-  maintenance, including allocation updates, locking changes, and the
-  separate IRQ fix. The bus history dates the missing module-removal
-  dispatch to 2018.
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | **IMPORTANT**, scoped to the optional AF_ALG userspace
+hash interface. The tree documents AF_ALG as deprecated and retained for
+backward compatibility. This fix serves that stated purpose. |
+| 7.2 Activity | The last 20 local `crypto/` commits include several
+November fixes. The narrower `algif_hash.c` history shows that the
+relevant policy dates to the v7.3 development cycle. |
+
+[AF_ALG documentation](/home/sasha/linux-
+cve/Documentation/crypto/userspace-if.rst:14) · [Hash interface
+configuration](/home/sasha/linux-cve/crypto/Kconfig:1248)
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to systems with a successfully
-  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
-  loadable-driver case directly.
-- **8.2 Record:** The trigger is administrative detach or unload of an
-  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
-  sysfs unbind attribute has mode `0200`. There is no timing race
-  required to skip the destructor. Field frequency is unverified.
-  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
-  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
-  module unload, the kernel runs the exit callback and then frees module
-  memory. An IRQ action retains its registered handler address, so a
-  later dispatch can call unloaded code. The retained registration
-  follows from the code. An actual interrupt or crash after unload was
-  not observed. [Module teardown](/home/sasha/linux-
-  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
-  cve/kernel/irq/handle.c:206)
-- **8.4 Record:** **High benefit for affected systems, low backport
-  risk.** The patch restores teardown through a path the local driver
-  core executes, preserves probe-error handling, applies without
-  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Unprivileged callers on build hosts that enable
+AF_ALG hashing and provide HMAC-SHA512. Fedora kernel RPM builders are a
+documented affected population. |
+| 8.2 Trigger | At the default `af_alg_restrict=1`, an exact-name HMAC-
+SHA512 bind by a caller lacking the relevant initial-user-namespace
+capability fails on each attempt. No timing condition is involved. |
+| 8.3 Severity | **MEDIUM** overall, with a blocking effect on the
+affected build. The kernel returns `ENOENT` and the reported RPM
+packaging operation cannot complete. |
+| 8.4 Balance | **High benefit for affected builders, low implementation
+risk.** The fix restores the build without requiring a host-wide
+relaxation to level 0. The residual risk is the deliberately enlarged
+unprivileged AF_ALG surface for one algorithm. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence for backporting includes the compiled null
-  bus callback, the unmanaged IRQ lifetime, the verified devres release
-  path, clean application, cross-build, and probe tests. Evidence
-  weighing against is the narrow hardware population and the author’s
-  cleanup-only characterization. **Unverified:** physical-hardware
-  detach, an observed crash, field incidence, and discussion outside the
-  retrieved archives.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6):
+**9.1 Record:** The case for backporting rests on a documented build
+failure, a verified denial in this tree, an exact one-line remedy, and a
+clean application. The consideration against it is the deliberate
+expansion of a deprecated interface’s unprivileged surface. Testing
+covered the policy decision. A booted patched 7.3.6 kernel and a
+complete Fedora RPM build remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified dispatch and release
-  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
-  open. |
-  | Fixes a real bug | PASS | Detach skips the only driver callback that
-  frees the unmanaged card. |
-  | Important issue | PASS | The registered IRQ handler can outlive its
-  module. |
-  | Small and contained | PASS | One driver file, +7/−17. |
-  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
-  |
-  | Applies to this tree | PASS | Exact preimage, clean apply check,
-  successful compilation. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** The decisive evidence is that normal driver detach in
-  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
-  callback. This commit puts the card on the release path that actually
-  runs.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | A compiled test of the actual
+restriction helper and both hash tables found exactly the intended
+permission change. |
+| Fixes a real user bug | PASS | Forbes reported the build failure, and
+the RPM spec confirms the affected invocations. |
+| Important issue | PASS | The regression blocks an established
+distribution build under the kernel’s default policy. |
+| Small and contained | PASS | One table entry, one insertion and one
+deletion. |
+| No new feature or API | PASS | Restores access to an existing named
+algorithm through an existing socket API. |
+| Applies to the local tree | PASS | Identical preimage and successful
+`git apply --check`. |
+
+**9.3 Record:** The relevant exception is a build fix for distribution
+kernel packaging. The failing step generates the image HMAC during RPM
+construction.
+
+**9.4 Record:** The narrow permission change is justified for this tree
+by the build regression and the ability to retain the rest of the
+default restriction policy.
+
+### Verification
+
+- **Phase 1.** Matched the subject in path-limited upstream history.
+  `git show` confirmed the author, committer, full message, and two
+  trailers.
+- **Phase 2.** `git show --numstat --patch` confirmed the one-entry
+  diff. Reading the flag definition, capability check, and socket
+  creation path established the behavior at restriction levels 0, 1, and
+  2.
+- **Phase 3.** Ran line-range `git blame`, inspected the introducing and
+  flag-conversion diffs, checked release ancestry with `git merge-base
+  --is-ancestor`, and searched file, function, and author history with
+  path limits. `MAINTAINERS` confirmed the maintainer roles.
+- **Phase 4.** Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read
+  all six original messages, the Fedora RPM spec, and the separate
+  stable-list request. The web viewer and some broad archive queries
+  failed. Direct archive retrieval and an exact-subject stable-list
+  search recovered the primary sources.
+- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
+  traced the bind syscall through both callback tables, checked the
+  error propagation and exact-name comparison, and identified sibling
+  flag users and the existing HMAC-SHA512 provider.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version,
+  `.config`, source blob IDs, recent file history, and clean patch
+  application. The affected source files had no working-tree changes.
+- **Phase 7.** Read the Crypto API maintainer entry, AF_ALG
+  documentation, Kconfig, and the last 20 local `crypto/` commits.
+- **Phase 8.** Compiled the checkout’s restriction helper with the local
+  and candidate tables, supplying controlled sysctl and capability
+  values. The first harness compile treated the kernel table’s
+  intentional omitted-field initializers as errors. After adjusting that
+  harness warning, all 96 cases per table passed: 14 listed names plus
+  two unlisted names, three levels, and two capability outcomes. Only
+  unprivileged `hmac(sha512)` at level 1 changed, from `-ENOENT` to `0`.
+- **Phase 9.** Checked the evidence against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7). The policy test covers authorization; end-to-end RPM
+  completion and the affected-user count remain unverified.
 
 **YES**
 
- sound/parisc/harmony.c | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ crypto/algif_hash.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
-index a9625aedf2a47..6cdd09f5855b3 100644
---- a/sound/parisc/harmony.c
-+++ b/sound/parisc/harmony.c
-@@ -897,24 +897,24 @@ static int __init
- snd_harmony_probe(struct parisc_device *padev)
- {
- 	int err;
--	struct snd_card *card;
-+	struct snd_card *card __free(snd_card_free) = NULL;
- 	struct snd_harmony *h;
- 
--	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
-+	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
- 	if (err < 0)
- 		return err;
- 
- 	err = snd_harmony_create(card, padev, &h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	err = snd_harmony_pcm_init(h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	err = snd_harmony_mixer_init(h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	strscpy(card->driver, "harmony");
- 	strscpy(card->shortname, "Harmony");
-@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
- 
- 	err = snd_card_register(card);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	parisc_set_drvdata(padev, card);
-+	card = NULL; /* probe succeeded, don't release as error */
- 	return 0;
--
--free_and_ret:
--	snd_card_free(card);
--	return err;
--}
--
--static void __exit
--snd_harmony_remove(struct parisc_device *padev)
--{
--	snd_card_free(parisc_get_drvdata(padev));
- }
- 
- static struct parisc_driver snd_harmony_driver __refdata = {
- 	.name = "harmony",
- 	.id_table = snd_harmony_devtable,
- 	.probe = snd_harmony_probe,
--	.remove = __exit_p(snd_harmony_remove),
- };
- 
- static int __init 
+diff --git a/crypto/algif_hash.c b/crypto/algif_hash.c
+index 6e8b5fb82a7f1..0d3ec5760de60 100644
+--- a/crypto/algif_hash.c
++++ b/crypto/algif_hash.c
+@@ -23,7 +23,7 @@ static const struct af_alg_allowlist_entry hash_allowlist[] = {
+ 	{ "hmac(sha224)" }, /* iwd */
+ 	{ "hmac(sha256)" }, /* iwd */
+ 	{ "hmac(sha384)" }, /* iwd */
+-	{ "hmac(sha512)" }, /* iwd, sha512hmac */
++	{ "hmac(sha512)", AF_ALG_UNPRIVILEGED }, /* iwd, sha512hmac */
+ 	{ "md4" }, /* iwd */
+ 	{ "md5" }, /* iwd */
+ 	{ "sha1", AF_ALG_UNPRIVILEGED }, /* iwd, iproute2 < 7.0 */
 -- 
 2.53.0
 
