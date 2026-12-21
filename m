@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839317;
-	b=B1RPns4hF5AjOvnaSa8FwW5kk6ec5B8ZLVS6oy9LMkKQaUBR0xVxWeFhcgqkPtOs4AYu
-	 nWiamwtW6faX49zVLQ8bLdDnJs6FqgzvRprsDJNxHwioAoTBcMbg0sZaiNvvkBISRzoNV
-	 tqOVLStutVcghsP7uG+DZNnzV44xhqUgKBqMgSttYfj0dsKpzS8BmRTKtXleOSy7mCs/9
-	 GJiYTmzM/wbKuSnWH+kUFPN22fvt35/46xWsIU9Gq8XCwmtB3NvmrD7Y4MhQvdubZphmh
-	 AP2pMAgmF8ZxYmhdW01OG/6J5bVRaAgGnFXNr5hVs/lOCwRgVqLp02mGaRkULNUbrvw==
+	t=1797839330;
+	b=lUFtJnFGpv8ZvOxZr4NJ5OBZYYXp0fz4i+d5wKdFJc3ViE+jmhKHKv03n6RlZEwzjUNY
+	 S1kq+kdCJ+rxbQhAJsYQkX52JoxpYFTPI7akgvX6pMFOxJ5E72ivEF28Z3AGJzlfWMcLK
+	 hBaW7ttqBnoez7HpeBNzyQqthCvtbBfXa8L0+ooZDHCJKh21PeGr5WuddxiBoQlfKaCeZ
+	 2P/LmIOsTh4b6LXWu52iJVsFxwyXDibH792jBgBqxY/hh2iS1KZe1epsGoBJwygaEXXqx
+	 EpfMkp0VPYSSCevgAB/KKFJChku4n7ev2cWDTDv9ObD2GWEAlwJoCKz2jytQYRT6lrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839330;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=G9gnOCVlvDy9+d1ogtF87aMlDicMxKZw3VhtpQ8eSAI=;
-	b=mR6+iKsN4ygNSDqjGAhPtjUrYZWwAtcLLMrrmKPKUxM784X2CiyTR28IcLImp34woBSC
-	 YP+ttmfrBop8ms7iH0NYMNEntC+/RDFBZFmP1REK9+yWQaW70IAdhODB85uGUVSbnwc85
-	 WqfCnXUdu4/58PcmWCVf5OU3pdhLAP4C1x39gH7L1vgQ5eUXDNPTiOSaJHWbzCNZjrKUr
-	 KpQd4DJWHkzlJVupK/qcnNVarOKAtsdiK39T3/qocauknzj3eIJBpbxqy/D3eYCxLuuMB
-	 bvXIze1JG9O833kZb1bfANG2j5LfJVcdJnAPhf5Ix1rcrZTH+fhQZQnKuoxzGxNUpvg==
+	bh=NKQNCrT9nbJKrDEWVnqlv0UGy54DXSpTaDGosvFyR2w=;
+	b=hjDNlXtIIhf1oo37UlgXqRSRUemka2UUzUIo9sV5wC9gwpUZaeaglKZWPxpopveAGMqs
+	 F/cGvvKi+HY2CPrEo5PDw/A5YZqxEofxf2Djc7ryalpMXBukTHyxT2o+/YmO6r+pMPegc
+	 rZNRlrxYI+YaIVwdaVJwbxbfY6KyRYnomGlPlKt6alvv/Ky61ls3RG4GDqqA+ov1qT20A
+	 itcJHYr7oha3iWIlzVSo0d9ZZce5drS1B9uPkUcWh0tpVgKdC8axXoZ8czxwvVEvK07Lk
+	 sp6mMfjlPFhib6RRXL5XJ4bPzARouOkISmIZ3g9Q5EMj06FhHsqI8CTRCSmiodN+1Ng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKiyKNv8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRGCMmy5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3A7606A68B;
-	Mon, 21 Dec 2026 07:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18793606A69F;
+	Mon, 21 Dec 2026 07:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKiyKNv8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRGCMmy5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839316;
-	b=1q5C147z2ieo8GnT64bCPA0njlZp8SJddQ89MkjFzldN2HJ760ZUzkQP8I+zLNynnxER
-	 YVFErt/mSbRHCE7ewHqdYgE8ZcQXf9OzfjExACPh18dH5qWxX++IRRzjs5IHXQRDnrV2C
-	 UZ6S7x7cyLdTLriDnFOUXPdTXtRr2uPPyP591/p3DHUUer7/T/2qLQWB3TnCdAf8x6bgz
-	 DAWN1gkxo7njBWJIbcnHcRAfu3WXEXu6SAKvfK2cKsesq37u/49sAZCgvK6m/OJqa9vOO
-	 ShG3EL9Fb8L6K6igPD9rPlq5qS9iR/FmSaieJysHmJ7IYsRIandShXHy/vzLN3/wZDw==
+	t=1797839329;
+	b=iF+3g3pNBqF+twgJKf35nMqjMY/vwB4YGtx6T7jWili56ZxR53SXpI+r/t7Xt3e6gebU
+	 H1Xo+n9/AyhqR2/6zXaMfM6zJkC1E8dbdG+ANf8jV/BdrH1CMWay/M5hdptLxylNBbP22
+	 tC/DhHCJKhyrS8TIbz0d5amHr9PMLCb2J4ZBopDgCAyV0f/uGhBGlCD6kfSHybuyXDE8R
+	 IODVkJMc4bnC1kz+rGJjhCn6ODy7l3oI91w8C6H8xy/hKHvRS21WmJhqsWhRvfvCREDCH
+	 e/fA1B1ftWiMuIjEXZeaVulBLZQzX0gypVA8tfFcqRoMA99Nk1PIXnV92mV67iKs5pQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839316;
+	c=relaxed/relaxed; t=1797839329;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=G9gnOCVlvDy9+d1ogtF87aMlDicMxKZw3VhtpQ8eSAI=;
-	b=E74ApI9XYQgrK3gWfJw7iYpfC8lbVAgYtNfjt0eF8peIHuvfGkCiYd1Sbh3Ldh1IZfbN
-	 TdbZGXPisImRYu+Q1bC0c/7p62o44ITJ5NNwhMpAQxeWzysPtQpxVLH4EyDLazWCZO76x
-	 8Goyp1kV5/I0Oj/YFCpJP5UbipBmMJhIva6DrAJeg0bWgkVc8Q8FyMRGtqWqo+rPmtXmy
-	 kqVMt+1bNZWzL3iiypXVpjvSe50YSAVJK7NxNIuzFlwlByqHlwND1QBdyhOzXN4/a9SeU
-	 v08Tx8D2VisIrWk6mNdyWp+N5lmQN96mhRcRHeVdnIFjM9uebKCQceylFY7PRRJrl7Q==
+	bh=NKQNCrT9nbJKrDEWVnqlv0UGy54DXSpTaDGosvFyR2w=;
+	b=mifQKUZ7H0ccH6zWUqk9X9TlTT6NYVGnUpC2z/HP7bQ7djLtAI6vQYs7295c+OCxXfbd
+	 1fH82n8Tp1DbCNvGQOuz+lGw0ADIBqX3kiF1b7zHH4ZUxWQ1FqbjiqQCbiArmZZn9Jiwj
+	 Vj/FNO/rRJbEsCs02BPsm4KBRLnurUd537+thBJ03D7mfDjPYFmf0okO7gEfWi84ple2r
+	 rZTCS30WAc/e9ifrsflvsugWO5w7BargdWfKuhwu3cppa5iTvKH32nBYOEUTzvpF4ZY/2
+	 pUIAbGrJBweCwOjUPgZIEhIEXP1XzyIHH3FtCTjndWSIpz3ROoenavwXl9t2UxYh19A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FF5A1F000D9;
-	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 66C161F000D9;
+	Mon, 21 Dec 2026 07:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839316;
-	bh=G9gnOCVlvDy9+d1ogtF87aMlDicMxKZw3VhtpQ8eSAI=;
+	s=k20260515; t=1797839329;
+	bh=NKQNCrT9nbJKrDEWVnqlv0UGy54DXSpTaDGosvFyR2w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oKiyKNv8UCqcviYjfLqr86iUQJ1LKTmjCkkHqaNjy1IZF2/6add43WL/I/y4ZejTs
-	 S83/sFEe7t14wtO/XoRFjpcIg5JnyeBQf5g3/Vn3s8/jNw5/SONTJ2Sa4wvROZPkYo
-	 I0cofLli9q1Ho/cvFwftkCeWBpKFrquvLwXfC2SVEQN8AVJiaK/O1zS5TXpZwM7OOv
-	 6PVO1xeStfKCfS0ynHrCsdnejO7x4meqk/qLzaOfDMfA9MfrnbZXVbKaRZaC5B1mga
-	 RNTDoSkHQiMV/xpguYyNBiXnkPoZUoEpWXvj9y2wnkLlS0CCKRNhoC3OuQFySLNnVf
-	 sGdD3M6nsEsRQ==
+	b=WRGCMmy5IRNqq93hNTRoDDltU0WL5PXWj+PXpHT2pUiRYLivzjwPUoXN4OOrzuv//
+	 5Grqd14x21t4xFbnV+PPONeCps5QTkmmhUZh+s8V1A0OLK2ssYxLinhZ6CbKcCGV8l
+	 /IlesBfSTXdK9dCG+9hUKH9A2L30RHin5v2wDzLvHgXhwMbbW4q0fNLilcuTDYMg8z
+	 hnXy6C245RC9dgaqc7LavXuV3SxWYdCnSDxXk7zAqHUly/kAF/dY8HlIYCqVowg6Io
+	 fLWakDnmvHrkWn9HuG1Lj3khso12wA7+lMg5Ba3cRK1ShWXMQ1X/f1rnRobu0stDUC
+	 wo9zwgdWOoGkQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D42895603E;
-	Mon, 21 Dec 2026 07:48:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F13D65604C;
+	Mon, 21 Dec 2026 07:48:48 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:48:27 +0000
-Subject: [PATCH 3/5] power: supply: max17042_battery: Report the Age
- register as state_of_health
+Date: Mon, 21 Dec 2026 07:48:45 +0000
+Subject: [PATCH 1/3] media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808
+ and supplies
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,24 +84,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-In-Reply-To: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, 
- Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+Message-Id: <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
+References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
+In-Reply-To: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839314; l=2083;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839327; l=2323;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=EIq5UQvzaPKsv3HgjEpOAqTWbkMO9YLFevva1Pct6Z4=;
- b=Y5/nvvI9KHqIEoXTeQFIeyQ1uCwlHfvBPgADBVH5k50/XEKk5XWAAR9hsPQAp05hGRzdmcUsy
- SJVnDjavUFnAldtDDnbfdo1xwbWAlPBUrwcqK5KeVH8oX03wakC4EDB
+ bh=Q+1E9CUh70dKVdGOfp4aQBTRljnWR41Iy6IBbukSW40=;
+ b=EGxqz0OrNjhuSj+naZ5ZDNuGKm1fY+BbqodVqH2tyP62FscKoiilw0iEugYeh0npPUfdDkcji
+ fBaZvycCnqIDph+9Q5QL9fH6vvk14y0eBheL/e8OcgBVFynfXCtAmgU
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -111,20 +109,13 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-The Age register (0x07) holds the gauge's estimate of cell health:
-FullCapNom as a percentage of DesignCap, 1/256 % per LSB. The driver
-does not expose it, and userspace cannot derive it: charge_full is
-FullCAP, which is compensated for temperature and load and can exceed
-the design capacity.
+The DW9808 is a lens driver with the DW9807 register interface plus a
+ring (SAC) drive mode. The driver has to know which part it is talking
+to, so give it its own compatible rather than a fallback.
 
-On a Samsung Galaxy Tab S7+ (MAX77705 gauge, handled as a MAX17047), Age
-read 0x5eba (94.73 %) and FullCapNom/DesignCap was 8892/9385 mAh
-(94.75 %). The vendor firmware reported 94 % health. charge_full /
-charge_full_design was 101.7 %.
-
-Report Age in whole percent as POWER_SUPPLY_PROP_STATE_OF_HEALTH. List
-it before the current properties, which must stay last in the array for
-gauges without current sensing.
+Also document the optional core and I/O supplies. On the Samsung Galaxy
+Tab S6 they are switched, and they are off whenever the camera sensor
+they are shared with is powered down.
 
 The code and this changelog were prepared with the help of an AI coding
 assistant. The submitter has reviewed both and takes responsibility for
@@ -132,36 +123,61 @@ them.
 
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/power/supply/max17042_battery.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supply/max17042_battery.c
-index 3acf09b3e298..fd67fcd2b6e2 100644
---- a/drivers/power/supply/max17042_battery.c
-+++ b/drivers/power/supply/max17042_battery.c
-@@ -111,6 +111,7 @@ static enum power_supply_property max17042_battery_props[] = {
- 	POWER_SUPPLY_PROP_CAPACITY,
- 	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
- 	POWER_SUPPLY_PROP_CHARGE_FULL,
-+	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
- 	POWER_SUPPLY_PROP_CHARGE_NOW,
- 	POWER_SUPPLY_PROP_CHARGE_COUNTER,
- 	POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT,
-@@ -392,6 +393,14 @@ static int max17042_get_property(struct power_supply *psy,
- 		do_div(data64, chip->r_sns);
- 		val->intval = data64;
- 		break;
-+	case POWER_SUPPLY_PROP_STATE_OF_HEALTH:
-+		/* Age is a percentage, 1/256 % per LSB. */
-+		ret = regmap_read(map, MAX17042_Age, &data);
-+		if (ret < 0)
-+			return ret;
+diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+index aae246ca3fcf..44665a70fa81 100644
+--- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
++++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+@@ -5,22 +5,31 @@
+ $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9807-vcm.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Dongwoon Anatech DW9807 voice coil lens driver
++title: Dongwoon Anatech DW9807 and DW9808 voice coil lens drivers
+ 
+ maintainers:
+   - Sakari Ailus <sakari.ailus@linux.intel.com>
+ 
+ description: |
+   DW9807 is a 10-bit DAC with current sink capability. It is intended for
+-  controlling voice coil lenses.
++  controlling voice coil lenses. DW9808 has the same register interface and
++  adds a ring (SAC) drive mode.
+ 
+ properties:
+   compatible:
+-    const: dongwoon,dw9807-vcm
++    enum:
++      - dongwoon,dw9807-vcm
++      - dongwoon,dw9808
+ 
+   reg:
+     maxItems: 1
+ 
++  vdd-supply:
++    description: Core supply.
 +
-+		val->intval = data >> 8;
-+		break;
- 	case POWER_SUPPLY_PROP_CHARGE_NOW:
- 		ret = regmap_read(map, MAX17042_RepCap, &data);
- 		if (ret < 0)
++  vio-supply:
++    description: I2C I/O supply.
++
+ required:
+   - compatible
+   - reg
+@@ -37,5 +46,12 @@ examples:
+             compatible = "dongwoon,dw9807-vcm";
+             reg = <0x0e>;
+         };
++
++        lens@c {
++            compatible = "dongwoon,dw9808";
++            reg = <0x0c>;
++            vdd-supply = <&vreg_cam_vana>;
++            vio-supply = <&vreg_cam_vio>;
++        };
+     };
+ ...
 
 -- 
 2.56.1
