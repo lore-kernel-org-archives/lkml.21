@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874408;
-	b=Atnyg34ASwtnyWGuoItqZkb3e0h16q0432uzmb9MeihoadtdXF6+HYyLuTO/mDqdlzg8
-	 qZwAFaw8xd5uncFT2dtaLKTAaw5buDnicNDIx4YSPwttWxh9A3hxJ+HMhO0WXDnZtTue/
-	 fgDVMN2o8TubddTyyqugqO782nJOIlaLhTUPQVG43qvug527VrLH9PAyzc3zpH75W4xpL
-	 XqE0CFIiSHqtSdj+IjTIPOQEaJJdcaGipWM1jDM2JsoEzNKWw4GfRTCf5/UzTqtDY+baA
-	 x3+WdR3edxcZioNZAUEx1b8a1C85IarPjp1nL3dqRoXgr/SPN0suG0WvNNoTWJZ6Y8w==
+	t=1797874416;
+	b=xGc2cvpX6e4a+B148rJhk6Hzwfp8sP0RlMrKpwck7MwvYVjPcrJbKl89hqNjz7oDGLBq
+	 kFBmNluVU3tXoc5Ee6CxiCXdOOW/zNp1bfPOKYUGwIXmqLzJ55A1hDMEp3/BkuGon4hoD
+	 POGRzsajqHkvesxc80/7TpJpdyr8Kke4RogRLBT9tsnlSLtXMkQuWtCwsFH316KqmzxP5
+	 nnTb1u4E7NVKPiFSUlUdijVbwRGq8AK2LMUA9hC8G4S3QTiqQ4aCfR/xtAqVHllM9uqsK
+	 d95HNb47pHBfXdLs33vZbnnpJ/xunQf3/tfkkjgYEPZRby7WNIKmHg8oX+5aNkdAvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
-	b=sZtgkd2i9hh1mbeO9y2Y9zCPrbqOXQfZ/begILAhjpB0tAL35o96POnevjj39nem1jpM
-	 V0ayH4yPkpm/iFFt7NHydRLswDXrEWKx/ZpmaD2b322YfPeY9Uf7nCewk8LDzJGKWEOKy
-	 A/WCGVA2n3M+r+3kul5UxVxOYejJjlEqcPMXhf/AbzXADsWdLlDF8UeGBSUpIUWhn4GBy
-	 XOF+puvVKbkqvKsF68fMe4G9voP6wfzRfcObHD0g5a/50FIUILAiNwTBR147Phj34lO26
-	 AM2s9iZoxVG1HuD15FUtGhGnoP7gkyVKvP3fS8xzHF3qZbgtSCExXr7Y+4RWWtwDfkQ==
+	bh=gh4Q8QHN8IHqcQTwtmjhgdwFSitQmqw4X69iW71Lbfc=;
+	b=vKSQIihU1jwwxppfHhehX1WduX0cuFbDoBM7tG/zqZXwKz+y+ovC9KfWtywIX40oyyXQ
+	 tRj61utAJ3caeD49OORkjXZ1IMq74y2mOAXz6wjWrZGPmZd0NDMIJu50Qp3cTZ+W8nMbL
+	 /CzNdFwdj87FYYarMlK7K0UjJAObliPyltu8yjc7Xh/pWHTQsFY1PU+fWk0Pj+WWlJkB6
+	 QRjccjy617ExyJEnluoEOuKaQEg4DOKJvEdzGSAs98Jk0+sBq/c3TqezqTGxJJm2BmzaD
+	 neC1tj/8cR3CBkerVLvxCai2pHmL5+4Eo6o4ljqgJYI0YDF/Mnp8+rPRwSoZ4260NOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/3RHuQU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms2U8qdL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEA260A5BE0;
-	Mon, 21 Dec 2026 17:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8D1607C896;
+	Mon, 21 Dec 2026 17:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/3RHuQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE0D1F000D9;
-	Mon, 21 Dec 2026 17:33:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms2U8qdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B1F1F000DA;
+	Mon, 21 Dec 2026 17:33:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874407;
-	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
+	s=k20260515; t=1797874415;
+	bh=gh4Q8QHN8IHqcQTwtmjhgdwFSitQmqw4X69iW71Lbfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L/3RHuQUj/MalAOUL3LdwqSlIAU+hoFgpadHeU6ygGuzw1g9yKjc2PLfyEg9ogE9f
-	 g3CB3OF6SbMB+Q79Ywqfnjaxsn7kYEMzfZun8yX7C6OLMcv13x61dhnClwSxwzkznk
-	 75Mc62PGZdS7SFPbzcFWtrz4pKut5Y+B+im9yoUh9AocWsi6QN2LTCu8bLrO9HSTuP
-	 ePX3WVf6K/oXLPm9MNY8QR1TWRDXYGndF2MI9EnbXZP/nHBzJb9p5sRuUhTih8m0xZ
-	 ZTbsyFJaW+Bz7JgyDTJsSR1WOeeET8kWvcHNAWJM0XbO+ntAGvXPd3y+8Z3wgyEs5x
-	 B1VP1R1cLOn8w==
+	b=ms2U8qdLChn94mhhkkpibAgo7o5oevrp3uv3o4c3lC62cOpqXWlY68prcw3pLA3+Q
+	 /IHxCXgRdVWpyebt8nabqe/KUKCXda9UMXXJtpiBbX69DU/y6KAEtxlc6djf95r489
+	 zqfcErfWlcwny1qu93u7iacn6xq0KlNJyrKgWzd3QKCIW1va8QXrZR3dZn6oqWHTX8
+	 kTDYC6oTtMhDyEhGCnlMW93F6oDh/bj6azCOzZ2zDcgkW1IuqmPc2yQSJry51rur0Y
+	 z+ohZV2jE2rsIpZXMFS00SAMz0nWzbPLpZ1XJ2etpJbieP8aJUw2IpTEET/ccM63gM
+	 Q/WKFlKk4DuNQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li Youhong <liyouhong@kylinos.cn>,
-	Frank Li <Frank.Li@nxp.com>,
-	Martin Kaiser <martin@kaiser.cx>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	olivia@selenic.com,
-	shawnguo@kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] hwrng: imx-rngc - check clk_prepare_enable() return value
-Date: Mon, 21 Dec 2026 11:59:19 -0500
-Message-ID: <20261221171316.1184659-644-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: fw: cmd_ofld_flush always reset counter
+Date: Mon, 21 Dec 2026 11:59:24 -0500
+Message-ID: <20261221171316.1184659-649-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,314 +75,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li Youhong <liyouhong@kylinos.cn>
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
 
-[ Upstream commit 8ba2b068e1b3607289ba5778e4c27c167fdbfee6 ]
+[ Upstream commit a6e919d1473f4bdab0da5f67c7169e8f05871adb ]
 
-The driver ignored clk_prepare_enable() failures during probe and
-resume.  If enabling the RNG clock fails, subsequent register accesses
-or resume after system sleep may not work while the driver still reports
-success.
+Callers expect cmd offload counter is reset after flushing, and then
+use counter++ with array index. Previously, it might cause OOB since
+cmd_ofld_flush gets an error, e.g out of memory, and does not reset
+the cmd offload counter. Fix cmd_ofld_flush to always reset it.
 
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Martin Kaiser <martin@kaiser.cx>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Resolve OVERRUN (Out-of-bounds write) reported by Coverity.
+Pass info to cmd_ofld_flush to make Coverity aware the changes on
+cmd offload counter.
+
+Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260909070004.35353-8-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8ba2b068e1b36` to the checked-out v7.3.6 tree.** Its probe
-and resume paths both discard clock errors. With an injected clock
-failure, I verified that the local probe reached its first register read
-and resume returned success. With the patch, probe stopped before that
-read and both callbacks returned the original error. The patch applies
-cleanly and the patched driver builds for ARM i.MX.
+Backport `a6e919d1473f` to the checked-out **Linux v7.3.6** tree. Its
+rtw89 driver can write past a 125-entry command array when flushing a
+full batch fails. The patch fixes both error exits, applies without
+edits, and passed 12 isolated tests of the patched helper. The tests
+used mocked firmware operations. Hardware behavior remains unverified.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **Subsystem** `hwrng: imx-rngc`. **Action** `check`. The stated
-intent is to handle the result of `clk_prepare_enable()` during probe
-and resume. |
-| 1.2 | `Signed-off-by: Li Youhong <liyouhong@kylinos.cn>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Martin Kaiser
-<martin@kaiser.cx>` · `Signed-off-by: Herbert Xu
-<herbert@gondor.apana.org.au>`. These are all four trailers. |
-| 1.3 | The author describes register access after a failed clock enable
-and a resume callback that can report success despite that failure. The
-message gives no affected version, hardware incident, reproducer, or
-crash trace. |
-| 1.4 | This is an explicit error-handling fix. The unchecked return
-determines whether the driver may proceed to hardware access. |
+| 1.1 Subject | Subsystem `wifi: rtw89: fw`. The action is “reset.” The
+stated intent is to reset the command-offload counter on every flush
+exit. |
+| 1.2 Tags | `Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
+points to the [original patch](https://patch.msgid.link/20260909070004.3
+5353-8-pkshih@realtek.com). There are no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. |
+| 1.3 Body | The author attributes an `OVERRUN` finding to Coverity. A
+flush error leaves the counter at capacity, and the caller uses it as
+its next array index. The message gives allocation failure as an
+example. It provides no affected version, crash trace, or hardware
+incident. |
+| 1.4 Hidden fix | The body explicitly identifies the out-of-bounds
+write. Passing `info` helps static analysis follow the state change.
+Routing the error exits through the reset is what fixes the bug. |
 
 ### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `drivers/char/hw_random/imx-rngc.c`, with **4
-insertions and 4 deletions** across `imx_rngc_probe()` and
-`imx_rngc_resume()`. |
-| 2.2 | **Probe:** the local driver calls `readl(RNGC_VER_ID)`
-immediately after attempting clock enable. The patch first checks `ret`
-and returns it through `dev_err_probe()` on failure. **Resume:** the
-local callback discards the result and returns zero. The patch returns
-the clock helper’s result directly. |
-| 2.3 | The bug is lost error propagation. At probe it permits MMIO
-after a prerequisite failed. At runtime resume, returning zero tells the
-PM core to mark the device active. A callback error instead takes the
-`RPM_SUSPENDED` branch. |
-| 2.4 | The early return has the correct cleanup semantics.
-`clk_prepare_enable()` returns immediately on prepare failure and calls
-`clk_unprepare()` if enable fails after preparation. An additional
-driver-side disable on this branch would be incorrect. The successful
-path retains its original operations. [Clock helper](/home/sasha/linux-
-cve/include/linux/clk.h:1188) · [Runtime PM status
-handling](/home/sasha/linux-cve/drivers/base/power/runtime.c:940) |
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
+with **7 additions and 6 deletions**. The three changed functions are
+`rtw89_fw_cmd_ofld_flush()`, `rtw89_fw_cmd_ofld_unpack()`, and
+`rtw89_fw_cmd_ofld_enqueue()`. |
+| 2.2 Five hunks | **1.** Flush takes the caller’s `info` pointer.
+**2.** Failed skb allocation jumps to the reset. **3.** Failed
+transmission still frees the skb, then jumps to the reset. Successful
+transmission still honors the accumulated delay before resetting. **4.**
+Unpack passes `info` when closing the outermost nonempty batch. **5.**
+Enqueue passes `info` when flushing a full batch. |
+| 2.3 Mechanism | The valid indices are 0–124. In v7.3.6, either error
+returns with `cnt == 125` on a full batch. Enqueue then takes
+`&info->cmds[info->cnt++]` and writes the command there. The array is
+the last member of the allocated structure. Resetting `cnt` makes the
+next write use index zero. [Enqueue](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12685) · [Array
+definition](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.h:3239) |
+| 2.4 Quality | Both failure paths clear `cnt` and `accu_delay`
+together. The behavioral trade-off is that a failed batch is discarded.
+The existing flush interface returns `void`, and neither caller
+implements error recovery. The change adds no lock, allocation, or
+public interface. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame and release-tag ancestry give two origins. The original
-driver, `1d5449445bd0af`, first released in **v4.14**, checked probe but
-ignored resume errors. `7a96a64e8689f`, first released in **v6.15**,
-introduced the current unchecked probe call when it replaced managed
-clock enablement to support runtime PM. Both commits are ancestors of
-local `HEAD`. |
-| 3.2 | There is no `Fixes:` trailer to follow. The origins above were
-established from the actual driver revisions. |
-| 3.3 | `6a2bc448423ce` previously used `devm_clk_get_enabled()` with an
-error check. The later `188bb9ad86c3b` fixes clock cleanup when hwrng
-registration fails, downstream of the first register read. It leaves
-both candidate sites exposed. |
-| 3.4 | The path-limited author search found this candidate as Li
-Youhong’s only matching hwrng commit on `origin/master`, and none on
-local `HEAD`. Herbert Xu is a listed hwrng maintainer. Reviewer Martin
-Kaiser authored both the original driver and its runtime-PM conversion.
+| 3.1 Blame | `ae3d327515f2`, “wifi: rtw89: add IO offload support via
+firmware,” introduced both early returns, the capacity check, and the
+indexed write. Release ancestry places its first mainline release at
+v7.2. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
+blame-identified commit independently confirmed that it introduced
+firmware batching and the faulty flush contract together. |
+| 3.3 Related history | Local commit `730dbda6dc70` changes the firmware
+source field for delay commands. Its diff touches neither flush cleanup
+nor array indexing. The candidate was posted in a series and works
+independently of its neighbors. |
+| 3.4 Author | Path-limited history shows Zong-Zhe Yang repeatedly
+contributed to rtw89, including firmware and bounds fixes. The local
+`MAINTAINERS` entry names co-signatory Ping-Ke Shih as the rtw89
+maintainer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
 |
-| 3.5 | The candidate references no prerequisite. The existing driver
-already has the `ret` variable, clock helper, `dev_err_probe()`, and
-both PM callbacks. It applies standalone. |
+| 3.5 Prerequisites | The batching implementation, state fields, and
+both callers exist locally. No preparatory patch is needed. |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. `-a` found
-one revision, **v1**, dated August 28, 2026. The four-message thread
-contains the submission, reviews from Frank Li and Martin Kaiser, and
-Herbert Xu’s application reply. It contains no objection, requested
-revision, hardware test result, or stable nomination. [Original review t
-hread](https://lore.kernel.org/all/20260828025423.2149304-1-
-dayou5941@163.com/) |
-| 4.2 | `b4 dig -w` and the original headers confirm that both listed
-hwrng maintainers, Olivia Mackall and Herbert Xu, were addressed. The
-`linux-crypto` and `imx` lists were copied. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:11496) |
-| 4.3 | There is no `Reported-by:` or `Link:` trailer. A lore search for
-the clock-failure wording returned the patch thread. An independent
-hardware report and affected-user count remain unverified. |
-| 4.4 | The author/subject search also returned only that thread. The
-submission is a single patch, with no companion patch identified. |
-| 4.5 | The exact stable-list subject search returned no match. A
-broader driver-and-clock search found postings of the separate
-registration-failure fix. I found no stable-specific objection or
-nomination for this change. [Related registration-failure posting](https
-://lore.kernel.org/stable/20260912065647.631256770@linuxfoundation.org/)
-|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+**07/15**, posted September 9, 2026. `b4 dig -a` found v1 only. The
+retrieved thread contains a series-application reply and no patch-
+specific objection, requested revision, test report, or stable
+nomination. [Submission thread](https://lore.kernel.org/linux-
+wireless/20260909070004.35353-8-pkshih@realtek.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Ping-Ke Shih, `linux-
+wireless@vger.kernel.org`, and the Realtek addresses `dian_syuan0116`,
+`echuang`, `phhuang`, and `kevin_yang`. Maintainer sign-off is
+documented. Independent review is unverified. |
+| 4.3 Bug report | The linked submission identifies Coverity as the
+source. It contains no separate Coverity report, reproducer, or
+affected-user count. |
+| 4.4 Series | The cover letter groups patches 05–08 as Coverity fixes.
+The adjacent patches address `ctrl_sco_cck` bounds and TX queue flag
+storage. Neither supplies code used by this fix. [Series cover
+letter](https://lore.kernel.org/linux-
+wireless/20260909070004.35353-1-pkshih@realtek.com/) |
+| 4.5 Stable discussion | Broader stable-list discussion is
+**unverified**. Direct lore searches returned HTTP 403, a mirror timed
+out, and indexed searches returned no results. The original wireless
+thread was retrievable in mailbox format. |
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 | The two modified functions are `imx_rngc_probe()` and
-`imx_rngc_resume()`. |
-| 5.2 | `module_platform_driver_probe()` supplies the probe callback to
-the platform bus for synchronous binding. Resume is registered as the
-runtime-PM callback. System sleep uses `pm_runtime_force_resume()`,
-which invokes the runtime callback when the device requires resumption.
-Neither modified function is the IRQ handler. [Driver
-registration](/home/sasha/linux-cve/drivers/char/hw_random/imx-
-rngc.c:346) · [System resume](/home/sasha/linux-
-cve/drivers/base/power/runtime.c:2076) |
-| 5.3 | Probe obtains the mapping, clock handle and IRQ before enabling
-the clock. The next hardware operation is the version-register read.
-Resume retrieves driver data and enables the clock. `dev_err_probe()`
-returns the errno supplied by the caller. [Probe](/home/sasha/linux-
-cve/drivers/char/hw_random/imx-rngc.c:245) · [Error
-helper](/home/sasha/linux-cve/drivers/base/core.c:5151) |
-| 5.4 | A permitted `/dev/hwrng` read can reach `rng_dev_read()` →
-`rng_get_data()` → `imx_rngc_read()` when this RNG is selected and more
-data is needed. The driver calls `pm_runtime_resume_and_get()` before
-reading status or FIFO registers and exits on error. The hwrng fill
-thread also uses `rng_get_data()`. Propagating the resume error makes
-the driver’s existing guard effective. [Character-device
-read](/home/sasha/linux-cve/drivers/char/hw_random/core.c:238) · [Driver
-read](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:124) |
-| 5.5 | The local StarFive hwrng driver checks clock errors in both
-probe and resume. Commit `c88fe2dd8c288` provides a direct sibling
-example of the same correction. |
+| 5.1 Functions | Flush, unpack, and enqueue change. The neighboring
+pack function is diff context. |
+| 5.2 Callers | Flush has two direct callers, enqueue at capacity and
+unpack at the end of a batch. Nine helpers call enqueue: three MAC write
+widths, three PHY write widths, RF write, microsecond delay, and
+millisecond delay. Unpack is an I/O callback. Both direct flush callers
+assert the wiphy lock. [Driver I/O operations](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12912) |
+| 5.3 Callees | Flush allocates an skb, copies the commands, sets the
+firmware header, and calls `rtw89_h2c_tx()`. Allocation can return
+`NULL`. Transmission can return an error. Flush frees the skb on
+transmission failure and sleeps for the accumulated delay after success.
+[Allocator](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:78) · [Transmit
+helper](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:1373) |
+| 5.4 Reachability | Ordinary interface bring-up can invoke the mac80211
+start callback, `rtw89_core_start()`, and packed baseband register
+initialization. The PHY write callback then reaches enqueue. This
+establishes a device-operation path. Independent unprivileged control
+over the failure is unverified. [Interface open](/home/sasha/linux-
+cve/net/mac80211/iface.c:1472) · [Driver start](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:6691) · [Packed
+initialization](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/phy.c:1894) |
+| 5.5 Similar patterns | A driver-wide search found this single
+`cmds[info->cnt++]` site. All nine enqueue callers share the corrected
+helper. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
-unchecked calls are present. [Probe call](/home/sasha/linux-
-cve/drivers/char/hw_random/imx-rngc.c:269) · [Resume
-call](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:341) |
-| 6.2 | The entire local driver blob, `7693328f10564`, matches the
-candidate’s preimage. `git apply --check --index` passed. **No backport
-adjustment is needed.** |
-| 6.3 | File history and a clock-specific history search found the
-registration-failure cleanup. Direct inspection confirms that it handles
-a different failure and leaves both unchecked returns in place. |
+| 6.1 Presence | `HEAD` is `1a0388846138`, tagged **v7.3.6**. Its `fw.c`
+contains both early returns before the reset and the unchecked write
+after flush. [Local flush](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12608) |
+| 6.2 Application | `git apply --check --verbose` accepted all five
+hunks. Each had a 38-line offset. No source adjustment was required. |
+| 6.3 Equivalent fix | The current source still exhibits the defect. The
+scoped history search found no counter-reset fix, and inspection of the
+related delay-command commit confirmed it addresses a different field. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **Peripheral, platform-specific.** The change is confined to the
-Freescale i.MX RNGB/RNGC driver under `CONFIG_HW_RANDOM_IMX_RNGC`.
-[Kconfig](/home/sasha/linux-cve/drivers/char/hw_random/Kconfig:270) |
-| 7.2 | The latest 20 local hwrng commits show ongoing maintenance,
-including clock-error, resume, and runtime-PM fixes. The i.MX file
-history identifies the specific changes responsible here. |
+| 7.1 Criticality | **PERIPHERAL** by reach. The code belongs to
+Realtek’s rtw89 wireless driver, and firmware command offload has an
+additional USB and chip-capability gate. |
+| 7.2 Activity | The latest 20 local rtw89 commits include USB,
+firmware, coexistence, scan, and hardware fixes. Line blame shows the
+affected control flow survived that activity unchanged. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Exposure is limited to systems using this driver. The i.MX25
-device tree supplies the `rngb_ipg` gate. The matching i.MX6SL, i.MX6SLL
-and i.MX6ULL nodes specify dummy clocks, which limits the practical
-exposure suggested by counting compatible devices alone. [i.MX25 clock
-provider](/home/sasha/linux-cve/drivers/clk/imx/clk-imx25.c:190) ·
-[Example i.MX6ULL node](/home/sasha/linux-
-cve/arch/arm/boot/dts/nxp/imx/imx6ull.dtsi:73) |
-| 8.2 | The trigger is a clock-prepare or clock-enable error during
-binding or a required resume. A user with read access can exercise the
-runtime path. I found no evidence that an unprivileged reader can cause
-the underlying clock failure. Its field frequency is unknown. |
-| 8.3 | **Medium severity, device-level correctness.** The verified
-failures are an attempted register read after a clock error and a false
-successful resume that permits further RNG accesses. A board-level hang,
-data corruption, or security impact was not demonstrated. |
-| 8.4 | **Moderate benefit, low regression risk.** Affected systems gain
-accurate PM status and avoid MMIO on a known clock failure. The change
-is confined to two error paths, preserves success behavior in the
-control-flow test, and requires no new interface or locking. |
+| 8.1 Affected users | In this checkout, only the 8852C chip definition
+sets `support_fw_cmd_ofld` to true. USB adapters bound through
+`CONFIG_RTW89_8852CU` use that definition. Successful allocation of
+offload state selects the affected operations. [Selection
+logic](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12927) · [Chip
+capability](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8852c.c:3207) |
+| 8.2 Trigger | Firmware must be ready, packing must be active, and
+flushing a full batch must encounter an allocation or transmit error.
+The driver batches register-table writes during initialization. Field
+frequency is unknown. No race is required. |
+| 8.3 Severity | **CRITICAL consequence** under the requested rubric:
+the driver writes beyond a kernel allocation. The exact outcome on
+hardware, including whether it crashes, is unverified. |
+| 8.4 Benefit and risk | **High benefit for affected devices, low
+regression risk.** The fix prevents a concrete memory-corruption path.
+Its cost on failure is loss of the unsent batch. The isolated tests
+confirmed the reset, skb cleanup, and delay behavior across both
+failures and success. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** Evidence for backporting includes both defects in the
-exact local source, the PM core’s reliance on the callback result,
-direct failure-path tests, a successful ARM object build, two reviews,
-and a clean apply. The limiting evidence is the narrow hardware scope
-and lack of a verified field incident. Actual board behavior and failure
-frequency remain unresolved.
-
-**9.2 Record:** I applied the requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Clock unwind verified in source.
-Injected prepare and enable errors behaved correctly. Patched ARM object
-compiled. |
-| Fixes a real user-relevant bug | PASS | The local callbacks
-demonstrably lose errors on paths used to initialize and read the RNG. |
-| Important issue | PASS | Accessing peripheral registers after a
-required clock operation failed, and marking the device active after
-failed resume, are functional hardware errors. Severity is medium. |
-| Small and contained | PASS | One driver, two functions, +4/−4. |
-| No new features or APIs | PASS | Uses existing error and clock
-interfaces. |
-| Applies to the local tree | PASS | Exact preimage match and successful
-indexed apply check. |
-
-**9.3 Record:** No exception category is needed. This is an ordinary
-driver error-handling fix.
-
-**9.4 Record:** The verified control-flow defect and low-risk correction
-justify backporting to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 Balance | Direct source evidence, a reachable driver path, a clean
+application, and passing helper tests favor backporting. The hardware
+scope is narrow, failed commands are discarded, and hardware testing and
+field incidence remain unverified. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** All 12
+isolated patched-helper cases passed. **2. Real bug — PASS.** A failed
+full-batch flush leaves an invalid index in local code. **3. Important —
+PASS.** The consequence is kernel memory corruption. **4. Contained —
+PASS.** One file, +7/−6. **5. No new feature or API — PASS.** Only a
+private helper signature and its error handling change. **6. Applies
+locally — PASS.** All five hunks apply. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | No exception is needed. This qualifies as a memory-
+safety fix. |
+| 9.4 Decision | Backport the upstream patch as written to v7.3.6. |
 
 ### Verification
 
-- **Phase 1:** Located `8ba2b068e1b36` by a path-limited subject search
-  on `origin/master`. `git show` confirmed the author, message and four
-  trailers. The local `master` search had no match.
-- **Phase 2:** Checked candidate numstat and both hunks against the
-  driver, clock helper and `dev_err_probe()` implementation. The diff
-  has 26 lines including headers and context.
-- **Phase 3:** Ran line-limited blame, inspected the original driver and
-  the managed-clock, runtime-PM and registration-cleanup changes, and
-  ran path-limited file, function and author histories. `git merge-base
-  --is-ancestor` verified local ancestry and the release boundaries for
-  both origins.
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
-  modes. Read all four messages and searched lore by author, failure
-  wording and stable-list subject. The web viewer could not open lore,
-  and direct HTTP GET returned 403 even on retry. The b4/liblore archive
-  interface supplied the thread and search results.
-- **Phase 5:** No semcode tool was available. Traced the platform bus,
-  PM core, driver callbacks, hwrng character device and fill thread in
-  local source. Checked neighboring hwrng drivers and the StarFive fix.
-- **Phase 6:** Compared the Makefile version, `git describe`, the `HEAD`
-  blob and the candidate preimage. Checked application against the index
-  and confirmed the tracked driver remained unchanged.
-- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and the
-  20-entry subsystem history.
-- **Phase 8:** Checked the DT nodes and clock providers under
-  `arch/arm/boot/dts/nxp/imx`. A host harness exercised the source
-  through probe’s first MMIO and the complete resume callback, using the
-  actual `clk_prepare_enable()` helper with mocked clock operations.
-  With `-EIO` at prepare or `-ETIMEDOUT` at enable, local probe reached
-  MMIO and resume returned zero. Patched probe skipped MMIO and both
-  callbacks returned the injected errno. The success case reached the
-  register read and resumed successfully in both versions.
-- **Phase 9:** Built the patched driver object with the local x86
-  compile-test configuration and with ARM `imx_v6_v7_defconfig` in a
-  temporary build directory. The ARM configuration enabled this driver,
-  common clocks and system PM. `file` and `llvm-nm` confirmed an ARM
-  object containing both callbacks and references to the clock
-  operations. **Physical i.MX execution remains unverified.**
+- **Phase 1.** Matched the supplied subject and blob IDs to
+  `a6e919d1473f` in local Git. Read its complete message and trailers.
+- **Phase 2.** Inspected `git show --numstat`, all five diff hunks, the
+  local state structure, and the post-flush writes. `git diff --check`
+  passed.
+- **Phase 3.** Ran line-limited blame, inspected `ae3d327515f2`, and
+  checked ancestry against v7.1, v7.2-rc1, v7.2, and `HEAD`. Read file-
+  and author-limited histories, the delay-command diff, and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Read the original
+  17-message mailbox, including the cover letter and maintainer reply.
+  The web viewer and broader archive searches had the limitations
+  recorded in 4.5.
+- **Phase 5.** Semcode was unavailable. Local source searches and
+  function-body inspection verified both flush callers, all nine enqueue
+  callers, the I/O dispatch, the skb error paths, and the mac80211
+  startup chain.
+- **Phase 6.** Verified the release tag, Makefile version, and that
+  working-tree `fw.c` matched `HEAD`. Ran the forward apply check and
+  searched local file history for an equivalent fix.
+- **Phase 7.** Inspected the last 20 local rtw89 commits and checked the
+  USB and chip-selection logic.
+- **Phase 8.** Applied the patch to a temporary copy of local `fw.c` and
+  confirmed its flush helper matched upstream. Compiled and ran that
+  helper with the local command structures and mocked I/O. All
+  combinations of success, allocation failure, and send failure passed
+  for partial and full batches, with zero and nonzero delay. The
+  checkout’s `.config` disables rtw89. A full driver build, hardware
+  run, and independent field failure rate remain unverified.
+- **Phase 9.** Checked the local stable rules and confirmed the
+  candidate’s mainline ancestry. The initial sandbox launcher exhausted
+  temporary-file inodes. The verification commands subsequently
+  completed outside that launcher, and the final `fw.c` comparison
+  matched `HEAD`.
 
 **YES**
 
- drivers/char/hw_random/imx-rngc.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtw89/fw.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/char/hw_random/imx-rngc.c b/drivers/char/hw_random/imx-rngc.c
-index 7693328f10564..0545a18701467 100644
---- a/drivers/char/hw_random/imx-rngc.c
-+++ b/drivers/char/hw_random/imx-rngc.c
-@@ -266,7 +266,9 @@ static int __init imx_rngc_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
--	clk_prepare_enable(rngc->clk);
-+	ret = clk_prepare_enable(rngc->clk);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Cannot enable rng_clk\n");
- 
- 	ver_id = readl(rngc->base + RNGC_VER_ID);
- 	rng_type = FIELD_GET(RNG_TYPE, ver_id);
-@@ -338,9 +340,7 @@ static int imx_rngc_resume(struct device *dev)
- {
- 	struct imx_rngc *rngc = dev_get_drvdata(dev);
- 
--	clk_prepare_enable(rngc->clk);
--
--	return 0;
-+	return clk_prepare_enable(rngc->clk);
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 2525ddba86af8..57b5e741e4797 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -12602,9 +12602,9 @@ static int rtw89_fw_cmd_ofld_pack(struct rtw89_dev *rtwdev)
+ 	return 0;
  }
  
- static const struct dev_pm_ops imx_rngc_pm_ops = {
+-static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
++static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev,
++				    struct rtw89_fw_cmd_ofld_info *info)
+ {
+-	struct rtw89_fw_cmd_ofld_info *info = rtwdev->fw_cmd_ofld_info;
+ 	struct sk_buff *skb;
+ 	int ret;
+ 	u32 len;
+@@ -12613,7 +12613,7 @@ static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
+ 	skb = rtw89_fw_h2c_alloc_skb_with_hdr(rtwdev, len);
+ 	if (!skb) {
+ 		rtw89_err(rtwdev, "alloc skb fail\n");
+-		return;
++		goto out;
+ 	}
+ 
+ 	skb_put_data(skb, info->cmds, len);
+@@ -12628,12 +12628,13 @@ static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
+ 	if (ret) {
+ 		rtw89_err(rtwdev, "failed to send cmd ofld\n");
+ 		dev_kfree_skb_any(skb);
+-		return;
++		goto out;
+ 	}
+ 
+ 	if (info->accu_delay)
+ 		fsleep(info->accu_delay);
+ 
++out:
+ 	info->cnt = 0;
+ 	info->accu_delay = 0;
+ }
+@@ -12653,7 +12654,7 @@ static int rtw89_fw_cmd_ofld_unpack(struct rtw89_dev *rtwdev)
+ 	if (info->cnt == 0)
+ 		return 0;
+ 
+-	rtw89_fw_cmd_ofld_flush(rtwdev);
++	rtw89_fw_cmd_ofld_flush(rtwdev, info);
+ 
+ 	return 0;
+ }
+@@ -12680,7 +12681,7 @@ static int rtw89_fw_cmd_ofld_enqueue(struct rtw89_dev *rtwdev,
+ 		return -EFAULT;
+ 
+ 	if (info->cnt >= ARRAY_SIZE(info->cmds))
+-		rtw89_fw_cmd_ofld_flush(rtwdev);
++		rtw89_fw_cmd_ofld_flush(rtwdev, info);
+ 
+ 	h2c = &info->cmds[info->cnt++];
+ 
 -- 
 2.53.0
 
