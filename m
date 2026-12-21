@@ -1,127 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797826990;
-	b=KyRe7glGZ2rya8ZlVSWXSkvBI/tDECIKFpQwweDvy3LspcE6Wiz3nPQPITmWNtrtEVpk
-	 LuM5RjTohpEoNxV/6zOa/7reXnbvsojkP4qu3QfIAMCiFommMzkMUmdS/vQCGLcZhbrSF
-	 MSPGaH3aLq5/calestfRA8WlOqsgWLiYm9Rnw99TJS8OMJs200S6EJRn6aInHFAxaIjMC
-	 WcJyLGYEsK1SB4IquTZ7t++VuSSS/mngBCeqKkF/6TouinRyzi1o9zLzjeUpeJZ018e9v
-	 +RxPapH8IvzX8UtorZJNn9qhfqFqui3nTH7Tw04xzOBzF3yu6SnEFhx9s2EI5JYZ56g==
+	t=1797827313;
+	b=OckYdPPKrLVOCXtrA/2xcpmDD9CGJ62mNq9GbLj4dzg01qSm0eCU25xhb+Rk8fXyFEiQ
+	 orMXB/cTX2Sl1dpN1HOqWopO4b+VPCnBrangOOztC0NwfrFjzrEH9pVxbAiwaoaGAWHAn
+	 Q3sdGO0Ez1LrNNrTm0cjBENk/4V4PyIrw0SjbnpnQlBd+RgC1I793mQNrYsnAZiVBE86l
+	 QPYyjOJS7AXtr9oXAMDUBxPD8Fn5guotP1kmWigxeBwGcU1x7EcgEhHIQv4uD7LNT/Nnf
+	 ZsECEiACwqU6Bdm0i0XAPTznOdjdL+q0b2BO1Sd+3lNOAwVnSHML0Nr1r/5ELk/6yPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797826990;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
-	b=qEhtUktyGLcED+bVC2+fCQyzr9LldOMk0VukJuZfroROEKr0hAZge/LL5544NxycjO+7
-	 Z1N6Bq2dLOAE3LkRUXepqlNo4vjIJdugS4/UKXRJUwj7c9IGfLfH/PmF+58KexbO4t6Xe
-	 uQw5jNHD/a97I96Mq3Jvd0zrcJBENxxlQvR+AGaYfEvBD5w8x+ajkKIFPYyAVWFCfh6Ul
-	 JDVkdK0dHcMghjCBUvhS8Lt1h0IX0hdkcdOIZb15WCDWoZskRd31CxTjOo0fWSc3adrCr
-	 LYLF+6AoqXzpH4JJXhIGWIkpxhRoOFt5gjdU9ExLcOHsq0rt+qbvw7Nx6ZN3kL0BHWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797827313;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ODwqFi2Icnmqzl53NwNqMfeqIQ0KAZ/9PO/W4RMu4ZU=;
+	b=ma1U0w6vJzQgag/aWooDTZRL0gZQY6WQndn5u7QIU8zJGiMoQS1eUbt9jGjF0DTRTNXi
+	 amEzLky3EkSyxm/gEFzKMJBPfbM8Xck1jB1z5fCQYkyl5LbXvJHypPEsQedR+S3UnJaqb
+	 /exMoMWUo8PdBLGLtNBPyjC5Y8cRVaPF9iDj8jNXgUraTCWUfBSleCbh1wN6dcfoYLZ0y
+	 wXam58u19eE/WcgJnIuTSkVBU4Zxy2J+Y4fKtceKw6ikBwkcA2CM/BL/EBA6niP3Ul2XD
+	 TMQeKA9QPukNfidGQAiF3gPlIfqTszUARf1qpJtweBRLFeFFkb/TptpGDktUktjynsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="swQE/qrw";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EuO6mpjy;
+	arc=none smtp.remote-ip=91.218.175.182
+Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E6A606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E6A606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8100606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:28:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8100606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=swQE/qrw
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3282db206d3so9763550eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:23:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797826989; x=1798431789; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
-        b=swQE/qrw0EOXUStq30ePXzwrGVl+ylcF6qkUXXuMtEZUf69mjGlxpE5/DwGyAcTFMG
-         qrXu1HjOtrmuSOSwoSQvPnDU34RjcD3jq8HBunJ2lG3+nlPiEteRfCeeQUj8nrynsWqv
-         4eOwyHDK3+2KgKtlWcStwb8JfWFudym41obuaW9lEBV0FilmoNxoVz3UG3c/KRGG6et+
-         pxhu1HHuJFnLW5t6eTo+q/CWZxurAM1oJ62lohmH6ajniC2cnq8/narFNnW3VRwhKIhm
-         CNjcxp+xZIn4Y/O3C2nZNK991NaPIA4q/wnm2ixkbcae6THZWkXkRUO3fR7uW+4wkATA
-         eTuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797826989; x=1798431789;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
-        b=hCTkNzOyfj3Es8hM7zbn09mR6N3MkK+t5HYbWTTjfE8ctpdcNrObiVdrJkhsrZLwNr
-         4K/HugJVP7Lqj8IlpBOy4F7XGB0Qj687SPn5UVHbQIR2Aa0pa28a60AQRKuv8DQTklmE
-         YRRr4R98mCB9GEltRLppy5gySDk1MBBjYI7f3pCoB+OiDD75SQCANtXzwJFNdxZC+coN
-         cTseDz9Owln1fEBXQGan7Fu5MCSvuSY3krwfdmh5NlnX3tSaxc+ONdF3canPt7Ohjt2X
-         d9jUKYePLC2NH7kTIEBzUM5amsqp8y1cC4T9MPX7zaTstH5Lpljv+BEazy67Qly2BiH9
-         +iAg==
-X-Forwarded-Encrypted: i=1; AL+hErEl8j3vDAY+49Ju94ntYG3LyWn6+Qbh0tmE04aaSRxi/HutF4FtT3IilAcjaiVVp+ssD3ml5igllc4kQ8w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3JI4bQnTeiaFR+ImOTHZgFCUsyASCwPMcx4+FT8SuJX9t6zGw
-	d/10f3PImjkLvXbi2yXj1ZYECtTfdH9kIVqPsH57SlQ2WA1+pHm6gXSNalbSRq3Z29o=
-X-Gm-Gg: AZFdTZeBKObfBEpqFFRsz/NUb7kgCs0A71chlKv2rG1S4Y0tHmalQN7Pnw6mo+yBc4M
-	aTm2OZExmHoFU+nJJMZYZRfpcBHqEVzPKlErrkiHaxfBMhaVwYTzC+qlWwkvCmjnFbnlW0dLKym
-	S6F8tUcWlWuKwzV2HQzTlECJedOa0EbsgucoDPRP0Qcxz5k9lnatzBpDNbFqx1gpy05uhxg74T4
-	nj6JsM1q5vWK5RgJecFvnPCjWakXT7Kwuy+zIIGeoD1FMvJzN7afIjBRpDYIrKXi5YSmhqOXPXU
-	sD/ULHYRtlXjNTlXo3ORIee2161AOiYLZqaIMTCdpvqOAAVO2A8Inejr+ox/sy/9/ggwg0KjWjM
-	PwYVnOOHnYnHgYjASvUYX5lwzzJXPrOV9xa0JG5505RtqFGDUvaywMNwku87oiaFtK+nKPkEQnF
-	DtYgGzS8GFfK2MlfqR1REqQCD5loZ/vuRWPuafLYQuQAOgCwDkyPS6kbt59waJzGeDnxJ17SJ3e
-	ou/3a5eQaC1jcyc4OxaUUW3u3oWzen0rEnCI04BcwoEacImn2x3+M3BIDoqL7q3hVvOcQBO2Xh+
-	f00oUL/TIsL1fgu2SiZfsv46e9Knag9wMhMoMjd8foxG6xuI0L4=
-X-Received: by 2002:a05:7300:6da6:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38ab1936342mr5068018eec.9.1797826988431;
-        Sun, 20 Dec 2026 20:23:08 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20587670eec.17.2026.12.20.20.23.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:23:07 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:53:05 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 14/23] dt-bindings: cpufreq: qcom-hw: document Camano
- CPUFREQ Hardware
-Message-ID: <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EuO6mpjy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uAYjCmADtZL6ScG3SxmlsA47sOqIVAdxaW4X3TpdoxI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797827310; v=1; x=1798432110;
+ b=EuO6mpjyAwlBBuUg0a03sTaWeni6XmAPiLNdIveVsxX3USXothkxGv7OfCG3j8aK71RyfkX0
+ dE64vRLyDicFE3p5ubugDY3wFETDhzu3OVYLAg3rSiy5Bajg+YP+0VSmUJNdty9EA5rPG8RUoW+
+ a6AM350rZt4uxxCOGLag1rG8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d6aa9811a5228d91;
+	Mon, 21 Dec 2026 04:28:30 +0000
+X-Mizu-Trace-ID: d6aa9811a5228d91
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 21 Dec 2026 04:28:24 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1797475662.git.akhilesh.patil@linux.dev>
+ <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+ <ayQMoO_tAeqsy_HG@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,18 +73,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
+In-Reply-To: <ayQMoO_tAeqsy_HG@ashevche-desk.local>
 
-On 18-12-26, 12:25, Aditya Choudhury wrote:
-> Document the CPUFREQ Hardware on the Camano SoC.
+On Thu, Dec 17, 2026 at 06:24:00PM +0200, Andy Shevchenko wrote:
+> On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
+> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> > Use serdev interface to communicate with sensor over UART.
+> > Implement read co2, get software revision, get instrument number
+> > commands.
+> > 
+> > Tested on TI am62x sk board on UART5 with 1200 baud rate.
 > 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+> ...
+> 
+> > +CONTEXT_ANALYSIS_acd10.o := y
+> 
+> Why?
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Well, this comes from Jonathan's review comment on v1:
+https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/
+Where he had suggested to add __must_hold() markings.
 
--- 
-viresh
+Wihout this LLVM does not do context analysis on the driver at compile 
+time.
+
+When I compile kernel with LLVM compiler, without this line, warnings 
+are not generated. Hence this needs to be enabled in Makefile so locking 
+is checked by LLVM at compile time.
+
+Pasting comment from v1 below for reference:
+===
+> > +/*
+> > + * Do transfer based on command and fill drv_state->buf with 
+> > received data.
+> > + * Caller of this function should use mutex drv_state->lock.
+> 
+> __must_hold() markings can change that documentation to something 
+> enforced
+> but the static analysis tools.
+
+Okay. I use GCC, but I got to know with LLVM it can help fix locking at 
+compile time. So, added __must_hold() and did quick compile check with 
+LLVM, this will also need taking lock in get sw rev and instrument num 
+functions. Locks are not needed there as they are only called during 
+probe, but no harm adding it, hence added lock there as well. Added 
+entry in Makefile also.
+
+drivers/iio/chemical/acd10.c:184:8: warning: calling function 
+'acd10_serdev_transfer' requires holding mutex
+      'iio_priv(indio_dev).lock' exclusively [-Wthread-safety-analysis]
+              184 |         ret = acd10_serdev_transfer(indio_dev, 
+              drv_state, ACD10_CMD_READ_SWREV);
+                            |               ^
+===
+
+> 
+> ...
+> 
+> > +#include <linux/array_size.h>
+> > +#include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> > +#include <linux/completion.h>
+> > +#include <linux/dev_printk.h>
+> > +#include <linux/errno.h>
+> 
+> > +#include <linux/iio/iio.h>
+> > +#include <linux/iio/sysfs.h>
+> 
+> Move it to a group...
+
+Sure.
+
+> 
+> > +#include <linux/jiffies.h>
+> > +#include <linux/module.h>
+> > +#include <linux/mutex.h>
+> > +#include <linux/regulator/consumer.h>
+> > +#include <linux/serdev.h>
+> > +#include <linux/string.h>
+> > +#include <linux/sysfs.h>
+> > +#include <linux/types.h>
+> > +#include <linux/unaligned.h>
+> > +
+> 
+> ...somewhere here.
+
+Moved all iio includes here as a group.
+
+> 
+> > +#define ACD10_SERIAL_BAUDRATE		1200
+> > +#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
+> 
+> ...
+> 
+> > +struct acd10_state {
+> > +	struct serdev_device *serdev;
+> > +
+> > +	/* Lock to acquire during CMD/RESP sequence */
+> > +	struct mutex lock;
+> > +	struct completion buf_ready;
+> > +
+> > +	/* Single buffer to hold tx and rx data */
+> > +	u8 buf[16];
+> > +	u8 buf_idx;
+> > +	u8 rx_expected_len;
+> > +
+> > +	u8 inst_num[10];
+> 
+> __nonstring
+
+Used __nonstring to make GCC aware that do not expect null terminator.
+u8 inst_num[10] __nonstring;
+
+> 
+> > +};
+> 
+> ...
+> 
+> > +static const struct acd10_cmd_info cmd_info[] = {
+> > +	[ACD10_CMD_READ_CO2] = {
+> > +		.cmd_code = 0x01,
+> > +		.tx_frame_len = 5,
+> > +		.tx_data_len = 0,
+> > +		.rx_frame_len = 9,
+> > +	},
+> > +
+> > +	[ACD10_CMD_CAL] = {
+> > +		.cmd_code = 0x03,
+> > +		.tx_frame_len = 7,
+> > +		.tx_data_len = 2,
+> > +		.rx_frame_len = 5,
+> > +	},
+> > +
+> > +	[ACD10_CMD_READ_SWREV] = {
+> > +		.cmd_code = 0x1E,
+> > +		.tx_frame_len = 5,
+> > +		.tx_data_len = 0,
+> > +		/*
+> > +		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
+> 
+> SW rev
+> 
+> or even
+> 
+> SWREV
+> 
+> (assuming this is the acronym used in the datasheet for this register).
+> 
+
+Sure. "sw rev" --> "SW rev"
+
+> > +		 * However, sensor actually sends only D1-D10 (10 bytes).
+> > +		 * Hence, rx_frame_len is 15 and not 16.
+> > +		 */
+> > +		.rx_frame_len = 15,
+> > +	},
+> > +
+> > +	[ACD10_CMD_READ_INS_NUM] = {
+> > +		.cmd_code = 0x1F,
+> > +		.tx_frame_len = 5,
+> > +		.tx_data_len = 0,
+> > +		.rx_frame_len = 15,
+> > +	}
+> > +};
+> 
+> ...
+> 
+> > +	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
+> 
+> Be consistent and do *not* rush. I already commented on previous version which
+> is not addressed here. Wait at minimum 24h for the simple changes and a few
+> days like for this. I would *not* expect to see any new version before Monday.
+
+OK.
+Changed drv_state --> acd10 everywhere in the driver code.
+
+> 
+> ...
+> 
+> > +static size_t acd10_receive_buf(struct serdev_device *serdev,
+> > +				const u8 *data, size_t len)
+> > +{
+> > +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
+> > +	struct acd10_state *acd10 = iio_priv(indio_dev);
+> > +	size_t consume;
+> > +
+> > +	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
+> 
+> This requires minmax.h.
+
+Added <linux/minmax.h> in includes to follow IWYU.
+
+> 
+> > +	for (unsigned int i = 0; i < consume; i++)
+> > +		acd10->buf[acd10->buf_idx++] = data[i];
+> > +
+> > +	acd10->rx_expected_len -= consume;
+> > +
+> > +	if (acd10->rx_expected_len == 0) {
+> > +		acd10->buf_idx = 0;
+> > +		complete(&acd10->buf_ready);
+> > +	}
+> > +
+> > +	return len;
+> > +}
+> 
+> ...
+> 
+> > +	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
+> 
+> > +	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
+> 
+> Do we really need this? The below check and error message already enough to
+> tell the same information (just needs to be deducted from: driver probed
+> successfully, driver didn't spill the below error message).
+> 
+
+Removed. Agree.
+Not needed. This was just for debug. It can be removed. 
+
+> > +	if (baudrate != ACD10_SERIAL_BAUDRATE)
+> > +		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
+> > +				     ACD10_SERIAL_BAUDRATE, baudrate);
+> 
+> -- 
+> With Best Regards,
+> Andy Shevchenko
+
+Thanks for the review.
+I have posted v5 with these comments addressed.
+
+Regards,
+Akhilesh
+
