@@ -1,59 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865485;
-	b=2GoD1VYJVYWgnxlffZEI8LdK0Ml5dTQFYCEaO5/CQqFpbZDTfOeoafXN54UsxlxkSJ38
-	 8aRXV4PSy60jqEXIyOfYcCVHzSlo6+vnFy2rpvCWwVtlOlmygrBcRK07LmVe+oJR7MEYN
-	 oiR8qvEf2iUDRjSEmJih9Lg2EiZIG4mdznQgNriCaElCm1sX8EkemrajQ6Ab5AqFh5yLb
-	 NtdBr4xpkVNZwesOZngaEI+AYxLoZZ0J9brVK/tA2tsSlWMUuRd0aM9St3ceSi2FV2hqy
-	 llv0ZbzcmvflNPUc/08Pk43ZSiHHFDCbdfzxWjN5GfUrAOuLm6mthcaU2dNy4H+MoOw==
+	t=1797865604;
+	b=XxPdPM4VgE3+uk8va3KHyuU9jNFAiYEdm6ux8RuErPiTfF+YtlWpYAok8TWZdOAhSlun
+	 4Mh9zIhAgTgbaKYqODlCPyg6hPUfcoHNXuJdg7azK40CJy4+gizuEF0djRkdGuOeTWi/Q
+	 TPcVqP2j5EqvKHtKUqcxeGR7ElRHm1Vw7tcTYwIYdd3JXPqmKcJzte9n32IH1ISvBVbcD
+	 zuwmrR7KV1QLbhv/1psEFyb6DhSpdxMYA+iniIgq/KJ6O/ZuC6z7D0EpChC/y78BUAX3/
+	 u8TZQQdJICRjrWbjcPMbZk2AajzhBKCIq4HHVRzVeWb+ni2Z6Bd2UnFyjufxhXRM3hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865485;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=zaLUKBiVi9A4Hc8nPw5w4+3Sx9lxFVfHAyuVsOIxVBo=;
-	b=5VoIxGEWaRu8UGRYYXx8r6KZOFc7jH9kK1yfMRZI8030X3c7X9as+FVuTlWO47AGejxg
-	 IYawIoS50/YifqMc/CJj8auXruwH9geWW0nCd27Kwe6wu9QxcoQrw2HinDUJWM7ZwDH2+
-	 RHXBN43VnN+gZXwN1nkuSZ0HDeoUMEgz6x8au8/j4yMgqRFRiMTjI/k24mlXHOD+b+YfG
-	 T0fHNeYuqhDT21ZI5HrTXU8yxP/wkDVxjxG7hAODLH1oASKrMb8VFET1TWF1xHPn2x0Cg
-	 Y4X1X1MtcAjzyulbiZkWOX/Bu5YD8jIsDFytF5piw81KNtRQWcdFTiCRO4C9YRXaF9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865604;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=;
+	b=2Nl840Qx0hLw0dlOPhLEeGZbzmLrg6RNfpb6TwWajO5UY+9O3704W8rWsYGiCtGVtIB0
+	 /VGwTh5K40UlNG3/Qp3Ic5YvmcBPiJR9cBOW/GL8RJCXBFI5x9bhDQwV7ACTobyVIiMIm
+	 rRwTFHSeGHRI1rKXIX4GlGctBiF5SGOsZuwvT5o0+kUETP5tnKeDzL8PolwAe3wsEh4Fw
+	 LPMjmCv+Oa7shYA5lFHDf30PJoZ+mqujuthDtrE5b1JZQ8OlnGljbQfSq3hy2n7i3v/KA
+	 UNrBXre+zZfsfeBTV9DgsOGmb+ST/OYFmMzcK2PDCSMoDJI/UZdSqn9ECwfmobDHXWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=osPhhUy1;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4C11606A31A;
-	Mon, 21 Dec 2026 15:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C11606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC9A606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC9A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=osPhhUy1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=zaLUKBiVi9A4Hc8nPw5w4+3Sx9lxFVfHAyuVsOIxVBo=;
-	b=osPhhUy1jn1Z4geeu6RIpg5Z71d5i4YmO8ShXKDWu42aKsBqQ0kJWNsWcFomxb
-	7LRsKVDSQPEwjohYK7/q2VpBxjnNxr9lG08ADS8n8v3jCcC3gkZfrgymz+jHUWsQ
-	Xv6eTMRbCUjHiQgLWYIHYXCqa92vuXCY4a21CXrfvwo/g=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDn2CAGQClrW9G+AA--.63332S2;
-	Mon, 21 Dec 2026 23:04:38 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wB359gDQClrQOkxAQ--.16966S2;
-	Mon, 21 Dec 2026 23:04:36 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [BUG] net: dsa: mv88e6xxx: ppu_mutex/reg_lock inversion in PPU teardown
-Date: Mon, 21 Dec 2026 23:04:36 +0800
-Message-ID: <179786547600.243262.2625670567802625851@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id F10FD7A00FF
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:06:42 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 10:06:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797865599;
+	 x=1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=
+	ZcAKupAGSWa3hy8R4kwAPnsO82FwQyfZuOWfKnjZN9g8OE6Mv2rGaMOLPyUOUCWY
+	2qzQ04WWIg4hDEaJ7TKCQCwziy+MhJXvqcBlU4ZlkyVoVr6yPxo/BUZv83x9/N+Z
+	gxJ22YKqK4z84SrO2/ftyh0Gu49vGLGDvleZ8i196vyys9K8EjPjAvsBGu4CPPMY
+	pzpJiBUgpG8Br/oEHyj9SM4qfHQA+/IZVFvt1yeQmD629v4r7B+pC14XybmxfBLl
+	1Gd1vly1p0I8dJO7EM1u5/wk16Zda8Abzn26q86Q8igaEjsqEUUkKce2/TNSw+zO
+	6NVu4QWok4UwUIjmVLKQ+A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797865599; x=
+	1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=k
+	v2mcnJ466MRA9ag/+wRTDfENfpFrz2Ci7WSkWfVF/uGazf7TeSw0A80Ia7syyTMD
+	hsRu1QdvTFtZvqH54Ih7zSe/HAfRvEo0JijNebCHZk9oyNtbDf3VFM8P/yadVhUh
+	TPEfmTipb97AR8vlpjzOtvXTCemr40kWFZJ/YoEj43ektlMvKVMPKE8EgtO44MLP
+	G8ZPVmC7DR5ueFPiOznXQUT1IcJX1gXhi99WQET4CFtNSNxY3GP9bE50J0Ux7B7w
+	J8jOObza4I0W6xSj5FMFrPSvxL0xOe3sih/VUXlgt999WQbKPBBijq0saSXgXfuM
+	hI64u1ch7SPFBgzhrextg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797865599; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:d5BBv5jKwFc7oqh3t52YBIvIyaqf2DJCfF2t0ce+Th1vyhX
+	qbweV2X+YvFraO4yFcTnpsNhgLAAJ4676ggrKn9A0RZTISuw6t/vcG0OpmeQgTCu
+	iFxVEsO4xdBSGTemm+6Euxd6d0+X+muec1gfS550BQkawfNaR/ULMjL6C+WFfY+E
+	d42dMeTi5zDL2lkAH9ra6VO4ysdLcFHdTVz39rST+YAeG+qqk10EOy2PfgpzbfnO
+	HHO+BWexQH1u5cRaD2Yu3DNNUumc+bu5oCyzalzkuAkgaVkUUZqnaDOUsvwk0SuS
+	yyUGjT70eNOWPzlUqEkaB46izJXWgp2hlvkYiZw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:eQ7/GGKHgkQq91TDqsIHCP7OHEbtnD1v2x2Pl3FHWtA=:hMYIWMJ8my2/zxP+Ii4XbQ/kMWWkZr4aq4Ds6ni9uBg=;
+X-ME-Sender: <xms:f0ApayNhK-9R8p8DlMYvta6TtIMMZf53Ab98cSW7WHOsWQauUoyCAg>
+    <xme:f0Apa-YT3Ad_rzWd5-7l8dixlKG0JduiuK8W4OHj4cF5lIDWDinL42e8TgGI1F6a3
+    9jMKEYMld0G0WiAGxjr8ljKZECvI0-AycH17Q2pyTpnqQvqf3K4YGY>
+X-ME-Received: <xmr:f0Apa5PY7fwHZq_yxFmu0b7M7aITxT2AvDLmOryH9aTVUMh3OACNldpRwVfEaQ>
+X-ME-Proxy-Cause: dmFkZTEqobTcF90xhcuEE6INedGZHXl8aeyYTVOtVY4HWExLUdRvuk6K8M2rfLcJzEicdn
+    q0wjjTIjUr7WvUpbvGFt1ORdgvRTYgDz7Ae9McUKxAlCpkopoQ6nTIFo0i50HvCtXwc3Qr
+    6XibA47XzBhesI3tAlyKMQ4/J30dQrwsxvtQxutoIgvEUEmCxk+YXnPJbnFrZm926n31we
+    twxZIRNWfBkG4VkKmzt6StsUdYHsVGO6KquJb88X2KYNjRhEfPUN8HSohLzBgWmvbxyn3z
+    Sdp+powZ+/qFdYDPyM6Fr5jYvKg8vfYVJF6JF6tvUghYdIcxu77sVbvg9riApJWGl/aUK0
+    FxV9lBCKarDkPvjsQW5apPTPuVd8KPbavHjRviestQt5VIwbo3KrqLeaC8cqDRn9aDxUPL
+    bdsKHn1oypdXE1HbTX0aFe93S20bKi+PGRZfkrFDxV04LafDkSPPQkSnV6G+vq/NJ9ZS39
+    EQ7oOQgj9JX0HDQvPKnHlfVSF3dsTJGENisWr3aM6D1quxyVa77NkIpmc9V8y6nEV9KVy2
+    uO+dQJTfVMreR4YVyiHe8nFxRsNN+HCQ2eInEcIoVZDY7vPvJ8Lk9c8QsPyX7iTC4735kb
+    4x3qkdK5R8KP/1cgc1TqzSX0sSZm040/CcobE9akHGDbR+3UEpmvW/yICPtg
+X-ME-Proxy: <xmx:f0Apa0Xhoe3uiHt7S2sNZfILgrlgbUZqYL6JDfbWfJkBXb-2cwmykQ>
+    <xmx:f0Apa6dAsUrOPDW68ZWL1UV5y18qjI3BWv-rrjinulUetYOR_z2log>
+    <xmx:f0Apa9jC4GoJOOb0DzsZHhtluunNHMgM6u143qiaRgQPCbcHnGf7IQ>
+    <xmx:f0ApazhvsqmXWm80GMnSgu15UyXq2Ym18mLVv0ogDe1K8q0xRm_yeg>
+    <xmx:f0Apa1XTLsG3gquz6ujzsxwdvrkbO7JwbaqpDmMxmxAQraEvrEqqujTa>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 10:06:37 -0500 (EST)
+Date: Mon, 21 Dec 2026 08:06:35 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>
+Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick
+ Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>,
+ Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad
+ G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org
+Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE
+ v2 IOMMU support
+Message-ID: <20261221080635.07eba344@shazbot.org>
+In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,120 +136,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDn2CAGQClrW9G+AA--.63332S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrykuF4DAryDWFW7Jw1fZwb_yoW7Gr4kp3
-	sIg3s2grnrtF1kArsrJw18XF15ur4jgF4DAryfJFs5Ja4UAr9rZa1UJrWF9FW5Ja4kAr12
-	vF4UXa43JayYqr7anT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJxhJUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGsn9bQ-pwAAsQ
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Mon, 21 Dec 2026 20:00:54 +0530
+Narayana Murty N <nnmlinux@linux.ibm.com> wrote:
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-lock-ordering inversion in drivers/net/dsa/mv88e6xxx/ involving
-chip->ppu_mutex, chip->reg_lock, and cancel_work_sync(&chip->ppu_work).
+> The VFIO selftests currently build only for arm64 and x86, and use
+> iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
+> IOMMU require the legacy VFIO group interface and memory registration
+> before DMA mapping, and the VFIO device cdev interface is not available
+> with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
+> plus optional dynamic DMA windows (DDW) that userspace creates and
+> removes.
+> 
+> This series makes the selftests build and run on 64-bit PowerPC, adds
+> the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
+> tests its window and mapping handling. The existing Type1 and iommufd
+> modes remain supported, and variants that a host cannot use are skipped.
 
-I am sending this as a bug report rather than a patch because whether the
-cycle can trigger at runtime depends on teardown quiescing guarantees
-between mv88e6xxx_unregister_switch() and mv88e6xxx_phy_destroy(), and
-on the intended locking protocol for PPU state destruction.
+TBH, I don't see why we should bother with this.  SPAPR needs to move to
+IOMMUFD, legacy support will eventually be phased out, we can't even
+get SPAPR support for patches proposed on list[1][2].  I can't see any
+reason to add 2500 more lines of code for something we're already
+failing to maintain or advance.  Thanks,
 
-1. Lock order A: chip->ppu_mutex -> cancel_work_sync -> chip->reg_lock
-----------------------------------------------------------------------
-On teardown (and on probe error paths), mv88e6xxx_phy_ppu_state_destroy()
-holds chip->ppu_mutex across timer_delete_sync() and cancel_work_sync():
+Alex
 
-  mv88e6xxx_remove() (drivers/net/dsa/mv88e6xxx/chip.c:7534, :7557)
-      (or probe error path at chip.c:7526)
-  -> mv88e6xxx_phy_destroy() (drivers/net/dsa/mv88e6xxx/phy.c:272)
-    -> mv88e6xxx_phy_ppu_state_destroy() (phy.c:230, :275)
-      -> mutex_lock(&chip->ppu_mutex) (phy.c:232)
-      -> timer_delete_sync(&chip->ppu_timer) (phy.c:233)
-      -> cancel_work_sync(&chip->ppu_work) (phy.c:234)
-
-Meanwhile, chip->ppu_work runs mv88e6xxx_phy_ppu_reenable_work(), which
-acquires chip->reg_lock before attempting mutex_trylock(&chip->ppu_mutex):
-
-  mv88e6xxx_phy_ppu_reenable_work() (phy.c:166)
-  -> mv88e6xxx_reg_lock(chip) (phy.c:172;
-      drivers/net/dsa/mv88e6xxx/chip.h:879)
-  -> mutex_trylock(&chip->ppu_mutex) (phy.c:174)
-
-2. Lock order B: chip->reg_lock -> chip->ppu_mutex
---------------------------------------------------
-In normal switch and PHY operations, callers acquire chip->reg_lock
-first and then chip->ppu_mutex inside mv88e6xxx_phy_ppu_access_get():
-
-  Example 1 (ethtool register dump on families with 6352 serdes):
-  mv88e6xxx_get_regs() (chip.c:1487)
-  -> mv88e6xxx_reg_lock(chip) (chip.c:1500)
-  -> mv88e6352_serdes_get_regs() (chip.c:1510;
-      drivers/net/dsa/mv88e6xxx/serdes.c:225)
-    -> mv88e6352_serdes_read() (serdes.c:20, :238)
-      -> mv88e6xxx_phy_page_read() (phy.c:111; serdes.c:23)
-        -> mv88e6xxx_phy_read() (phy.c:28, :120/:122/:123)
-          -> mv88e6185_phy_ppu_read() (phy.c:238, :40)
-            -> mv88e6xxx_phy_ppu_access_get() (phy.c:190, :243)
-              -> mutex_lock(&chip->ppu_mutex) (phy.c:194)
-
-  Example 2 (internal MDIO bus read/write):
-  mv88e6xxx_mdio_read() / mv88e6xxx_mdio_write() (chip.c:3766, :3810)
-  -> mv88e6xxx_reg_lock(chip) (chip.c:3777, :3819)
-  -> mv88e6185_phy_ppu_read() / mv88e6185_phy_ppu_write()
-    -> mv88e6xxx_phy_ppu_access_get() -> mutex_lock(&chip->ppu_mutex)
-
-3. Why mutex_trylock() does not prevent the cycle
--------------------------------------------------
-Even though mv88e6xxx_phy_ppu_reenable_work() uses
-mutex_trylock(&chip->ppu_mutex) at phy.c:174, it must still acquire
-chip->reg_lock at phy.c:172 before reaching the trylock:
-
-- Thread 1 (mv88e6xxx_phy_ppu_state_destroy) holds chip->ppu_mutex and
-  blocks in cancel_work_sync(&chip->ppu_work) waiting for Thread 2.
-- Thread 2 (mv88e6xxx_phy_ppu_reenable_work) waits for chip->reg_lock
-  at phy.c:172.
-- Thread 3 (any concurrent caller holding chip->reg_lock and calling
-  mv88e6xxx_phy_ppu_access_get) waits for chip->ppu_mutex at phy.c:194.
-
-In mv88e6xxx_remove() (chip.c:7544-7557), mv88e6xxx_unregister_switch()
-unregisters DSA and internal MDIO buses and IRQs are freed before
-mv88e6xxx_phy_destroy(). However, lockdep will still report the static
-lock-ordering inversion between ppu_mutex -> ppu_work -> reg_lock and
-reg_lock -> ppu_mutex, and any path that can still reach reg_lock ->
-ppu_mutex concurrently with mv88e6xxx_phy_destroy() (including probe error
-cleanup paths after partial setup) would deadlock.
-
-4. Possible fix directions
---------------------------
-1) Do not hold chip->ppu_mutex across timer_delete_sync() and
-   cancel_work_sync() in mv88e6xxx_phy_ppu_state_destroy(): if all PPU
-   callers have already been quiesced before mv88e6xxx_phy_destroy(),
-   drop ppu_mutex in destroy (or set a destroyed flag under ppu_mutex so
-   mv88e6xxx_phy_ppu_access_put() will not re-arm ppu_timer, unlock
-   ppu_mutex, and then call timer_delete_sync() + cancel_work_sync()).
-2) Alternatively, if locking in mv88e6xxx_phy_ppu_state_destroy() is
-   needed against late callers, acquire chip->reg_lock outside
-   chip->ppu_mutex (or release ppu_mutex before cancel_work_sync()) so
-   the established reg_lock -> ppu_mutex hierarchy is never inverted.
-
-I have not reproduced this on hardware; it was found by code
-inspection against v7.4-rc4. Any feedback on whether
-mv88e6xxx_phy_ppu_state_destroy() can safely drop ppu_mutex before
-cancelling the timer and work item would be appreciated.
-
-Thanks.
-
+[1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
+[2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
