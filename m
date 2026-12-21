@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874374;
-	b=pLzvPGWRAH5MBzQGRuxLzbSEUxxwrVNTn5TKdbrDVrsaIdsRhthS1dgo761YpCPL1n9U
-	 2uNKdPCpUktGo4nUJMbDeGdYiDNqG6FPptqbjYLd4NQRBdHyKOGyyBiVjdOuP7e7PUOVd
-	 kuN4BP4jI/banbsRfO+Gpt+PE+JSF3KzoPN1x7rbN1YaPBAFynTma2gv3XfXRnx71lb9g
-	 9pRL0S2vaHFplUYXDyO/fwyMDjBTm4/s+K2TuiwfqbU6aIvprKa/U4oSt4f/PKAdEGpVv
-	 gpKpX41INrkQfGV0sTF/mKEEFdiyTb9tuXKCqnFXLp070LKa1QZ9zYgnJdP7cztB4Iw==
+	t=1797874380;
+	b=0BWATRlWbZq5ai0MoAjbOxf/vFBhgXZMCGQVWkJ6hOZ64pCFC48BlpTHA376swPc5nmy
+	 +M+CQIKyePIVLeEjPWoQF9uo+3whws62frq81MIDujpuCGeEawBbdEwA0bnwjXw2Iyt4W
+	 zkREzoYaHI/+j8JiY9aOTEdQ1VmmnUfk0KDb6FHntkCv3VOKgFp581EX7nDkEfZZm+GO+
+	 A8Bbus6ziEqz6q7+E+Oo86jwdewUCoLpMrqPThWOQio158hXQBhZfOx5pu0XOBiNb8vuM
+	 8h3F7Ac1MBqP9BX2aKZJIgeHZNHpTvGaUZkTTdtGX1GPUi5WzRTuyU0sOngDISobobQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
-	b=AVs6PKJbo82S7KzYI2eSZK3htrCKKzDubquFYrVZZjtbXG3EqVT5kX+JhWQ4h4dAMFKg
-	 FubFahksrlWiih+rvhpTc7h9guqQFD/S5mwGVn+6u9REZzqTSCbkk+/LrJjyusxuaXVgf
-	 Y5ZNo2kpzWRasT9Y6ejebdxyaxxMInlr83Waf6M+4LXdOJXXFJGp8JRQPnh2DPDdtGWw4
-	 mMZ093sUIzpJMJAK93WPqqXR9JL/K5MUkR8V0CSmi0Lxo9EkxO5Uei+koUTXtrzP4BH+p
-	 6QM1XrUXe/4PhU5kc5BGcI403StkAkFL14iC0xHlpP0ascc1jlCA15V4KszR7E095gg==
+	bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
+	b=SpqQ9oenvOqYkdaZu+cDJ2A/0rszU5mkaQmiIQbFYTO5JM9lWZA8ATPEjLI6QIQYTIVU
+	 L1LrVlWiWYvrviAKJuxLVEfl4BCYMzxi8bisFGfWjNNa9PG/ZzrVRXSvjY7RoSBvvWHhp
+	 1CI4a4LZxjArYuwPq7YjEVu3+aqtesWPYtRdcf1k833tA61gqC/phX7KXSL1FY7+evLio
+	 XhYtHyaxfpxXUPAT+fqr4uHr3SHDT9rRCvOLklRG373k3D1PFLdvsUsfTZBECfSubXtFZ
+	 368cyK0gLbsYByJuGokkKfHrqnvD9MnpuZRsuB1omdCdk5gE10zuNbBADtncTauf6dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40288610EF7F;
-	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98F9607C0B7;
+	Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95D31F000DA;
-	Mon, 21 Dec 2026 17:32:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856191F000DA;
+	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874373;
-	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
+	s=k20260515; t=1797874380;
+	bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oZlvuOvi6kvUA/dWoR+EwNmvoQKPa4OZOH1PPWuKUayYa3I/OL9PmPACnW+6s9fpd
-	 rO4PRof46bGGpvhGjt/h4TlzSUF2xR0owWMBTwytcNcMc0ceupSOdIgZhaY/v4FzIV
-	 GyZxH1SdN11UymjL5DdkkoQb5bWa9DqrHbGUdtt3qBeScAu/OZBFyyVt+PHuKCDK+J
-	 JRWUOLqm7VpTKnTPQsULP2432xeoJ1XNco3dC17NZcsTVRCUveMEbPsrJJrf6vHelk
-	 0VagwIkIxcMNFAGHcMHB0PJ1H2mkeGQ0cSmiQPcJTmGVFSMgvcsuypC2lTWQUhklBv
-	 Oe8s+Zs3Trvwg==
+	b=lgGg3AfQAIezWa9zfIgZgobTEoCQQm7+IoBIP5nnlnBJOUU4QF4rEtvRxFO1TMTWp
+	 IJraW7Wutf8kzjwkkR+VdvB/kRGQn73Yd/kJR1fY21u3mURVUzptJtGoRZNGZLKs1w
+	 cwmElRhY4WmPR7oupAkJezHm5e0D/pdXz+HaJZqFJDUVsxRGHTD/wjb+9WINNwCTVd
+	 NUY5NP2LPhwDLKI8NoK9wAb6SJd0duY5YOev8Qtb+rmsoAdwJ2UTikceXn5jrw1GWp
+	 axqL4vmyfGBg0We4fafv6MGgW4hyDQxBFBgiOXpRO0zDCDF+6Rs8sS+03I8dF1e3VJ
+	 umL74qWGZGEfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Alex Hung <alex.hung@amd.com>,
+	Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
+	George Zhang <george.zhang@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ip6_gre: Initialise ign->tunnels_wc[0] before register_netdev().
-Date: Mon, 21 Dec 2026 11:59:02 -0500
-Message-ID: <20261221171316.1184659-627-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Select KUnit helpers
+Date: Mon, 21 Dec 2026 11:59:05 -0500
+Message-ID: <20261221171316.1184659-630-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,307 +80,325 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Alex Hung <alex.hung@amd.com>
 
-[ Upstream commit 3e6af2e485e4cb8bcef0690bdc9a60902b77f905 ]
+[ Upstream commit 7c23fe74a152ea0fa0791e134d27c4a13cd8636c ]
 
-ip6gre_init_net() links the fallback device ip6gre0 to
-ign->tunnels_wc[0] after publishing it by register_netdev().
+[WHAT]
+DRM_KUNIT_TEST_HELPERS has no prompt, so it can only be turned on by a
+select.  DRM_AMD_DC_KUNIT_TEST merely depended on it, which forced the
+amdgpu_dm KUnit config to enable CONFIG_DRM_KUNIT_TEST as well and drag
+in the entire core DRM test suite.
 
-While ip6_gre module is being loaded, there is a small race window.
+[HOW]
+Select DRM_KUNIT_TEST_HELPERS from DRM_AMD_DC_KUNIT_TEST, matching what
+DRM_KUNIT_TEST and DRM_TTM_KUNIT_TEST already do, and drop
+CONFIG_DRM_KUNIT_TEST from the amdgpu_dm kunitconfig.  The amdgpu_dm
+tests now build standalone and a run executes only the amdgpu_dm suites.
 
-If ioctl(SIOCADDTUNNEL) is called before ip6gre0 is linked to
-the hash table, a new device could be linked to ign->tunnels_wc[0].
-
-Then, the fallback device overwrites ign->tunnels_wc[0], and the new
-device will be no longer found by ip6gre_tunnel_lookup(), resulting
-in no RX.
-
-Let's link the fallback device before register_netdev().
-
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: Copilot:Claude-Opus-5
+Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3e6af2e485e4c` to the checked-out Linux v7.3.6 tree.** The
-local driver can successfully register a GRE tunnel and then overwrite
-the hash-table entry that receive lookup needs to find it. The candidate
-closes that window by moving one existing pointer assignment. It applies
-cleanly, builds on v7.3.6, and passes a focused initialization-order
-test.
+I recommend backporting `7c23fe74a152` to the checked-out **v7.3.6**
+tree. I reproduced a configuration regression: when the core DRM tests
+are disabled, KUnit rejects the requested AMD display test
+configuration. With the patch, the same configuration passes, and both
+the DRM helper and an AMD test that uses it compile. The benefit is
+specific to developers and CI building these tests.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ip6_gre`, verb “Initialise”. Set up the
-fallback tunnel’s wildcard bucket before registering `ip6gre0`. |
-| 1.2 Tags | `Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>` ·
-`Link:
-https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are the
-complete trailers. |
-| 1.3 Body | The author describes a module-load race. A tunnel created
-after `ip6gre0` becomes visible can enter wildcard bucket zero before
-the initializer overwrites its head. The stated symptom is loss of RX on
-the newly created tunnel. The message gives no affected version, crash
-trace, or field report. |
-| 1.4 Hidden fix | The subject describes initialization order, and the
-body explicitly identifies the resulting receive failure. The change has
-standalone bug-fix value. |
+| 1.1 Subject | `drm/amd/display`, verb `Select`. The AMD display tests
+should enable their required DRM KUnit helpers directly. |
+| 1.2 Tags | `Assisted-by: Copilot:Claude-Opus-5` · `Reviewed-by:
+Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>` · `Signed-off-by: Alex
+Hung <alex.hung@amd.com>` · `Signed-off-by: George Zhang
+<george.zhang@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes`, `Reported-by`, `Acked-by`,
+`Link`, or stable `Cc` trailer. |
+| 1.3 Body | The helper has no Kconfig prompt. The AMD tests depend on
+it, so the shipped fragment enables the core DRM tests to select it. The
+author reports that the change permits an AMD-only test run. The message
+names no affected release and describes no crash or compiler diagnostic.
+|
+| 1.4 Hidden fix | This corrects a build-configuration bug. Removing
+just the core-test setting on v7.3.6 makes KUnit report that the
+requested AMD tests and helpers are missing. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `net/ipv6/ip6_gre.c`, confined to
-`ip6gre_init_net()`. Three insertions and two deletions move a two-line
-statement and add a blank line. |
-| 2.2 Before and after | The local initializer sets up the fallback
-device, calls `register_netdev()`, then assigns `ign->tunnels_wc[0]`.
-The patch moves that assignment immediately before registration. |
-| 2.3 Mechanism | `register_netdev()` releases the namespace RTNL lock
-before returning. A tunnel insertion under RTNL can therefore publish a
-new head before the initializer’s unconditional store. RCU makes the
-pointer publication safe for readers, but it does not preserve an
-intervening writer’s value. With the new order, an insertion links the
-new tunnel ahead of the fallback. |
-| 2.4 Quality and risk | The patch adds no lock or receive-path
-operation. I checked the main error-path concern from linking earlier.
-During module load, the GRE protocol handler is installed only after
-per-network initialization succeeds. During namespace creation,
-initialization precedes namespace publication. If initialization fails,
-`ops_init()` discards the failed per-network state. [Registration
-helper](/home/sasha/linux-cve/net/core/dev.c:11699) · [Module
-initialization](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:2331) · [Per-
-network error handling](/home/sasha/linux-
-cve/net/core/net_namespace.c:120) |
+| 2.1 Inventory | AMD display `Kconfig` changes by +2/−1 and
+`amdgpu_dm/tests/.kunitconfig` by +0/−1. Total +2/−2. No C function
+changes. |
+| 2.2 Hunk behavior | The first hunk moves `DRM_KUNIT_TEST_HELPERS` from
+`depends on` to `select`. The AMD test still requires DC, KUnit and
+debugfs. The second hunk removes `CONFIG_DRM_KUNIT_TEST=y` from the
+fragment and retains the helper request. |
+| 2.3 Mechanism | A fragment cannot turn on this promptless helper
+merely by assigning it `y`. The new `select` supplies the missing
+relationship. The helper's own dependencies are satisfied: the enclosing
+menu requires DRM, and the AMD test requires KUnit. |
+| 2.4 Quality and risk | The change is confined to test configuration,
+follows the existing core DRM and TTM pattern, and changes no driver
+function or userspace API. Regression risk is low. [AMD test
+option](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/Kconfig:68) ·
+[DRM helper and test options](/home/sasha/linux-
+cve/drivers/gpu/drm/Kconfig.debug:53) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both the registration and the subsequent bucket assignment
-trace to `c12b395a46646`, “gre: Support GRE over IPv6”. Its original
-source has that ordering. Release-tag ancestry places its first mainline
-release at v3.7 and confirms it is an ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Blame, direct inspection of `c12b395a46646`, and ancestry checks
-independently establish the origin. |
-| 3.3 File history | The candidate starts a series. The subsequent
-`3b2813cc6b1f8` converts the buckets to hlists. The local tree still
-uses the singly linked representation on which patch 1 operates. |
-| 3.4 Author | Kuniyuki Iwashima is a recurring IPv6 contributor. Local
-history includes the tunnel teardown conversion `f76758f18fb86` and the
-ERSPAN correction `dd47bcf279f10`. `MAINTAINERS` lists David Ahern and
-Ido Schimmel for IPv4/IPv6. |
-| 3.5 Prerequisites | The candidate uses the bucket, RCU assignment,
-device-private storage, and registration helper already present here. It
-applies and compiles independently of the later series patches. |
+| 3.1 Blame | `d28859a47058e` introduced the AMD test option.
+`2da6b0b28f87c` later added the colorop tests, the helper dependency,
+and the core-test workaround. The latter commit first appears in the
+v7.2 release cycle and is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no `Fixes` trailer. Inspecting the
+blame result independently confirmed that the colorop test needed a mock
+DRM device and introduced both lines involved in the regression. |
+| 3.3 File history | Subsequent changes to these files enabled warnings
+as errors, adjusted the stack-frame warning limit, and added DCE
+configuration. The helper dependency and workaround persisted through
+HEAD. |
+| 3.4 Author | Alex Hung authored the introducing change and multiple
+AMD display KUnit changes, including colorop and connector tests. The
+local `MAINTAINERS` entry names Harry Wentland and Leo Li as AMD Display
+Core maintainers. |
+| 3.5 Prerequisites | The suite, helper, and Kbuild rules all exist
+locally. Although submitted in a series, this patch applies and resolves
+the configuration independently. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. Its
-revision search found v1, patch 1 of 6. The retrieved thread contained
-the cover letter, six patches, and a Patchwork bot reply. It contained
-no human review objection, change request, test report, or stable
-nomination. [Original submission](https://patch.msgid.link/2026091623035
-3.367014-2-kuniyu@google.com) |
-| 4.2 Recipients | `b4 dig -w` identified David Miller, Eric Dumazet,
-Jakub Kicinski, Paolo Abeni, David Ahern, Ido Schimmel, Simon Horman,
-the author, and `netdev@vger.kernel.org`. Kicinski signed the commit.
-The recipient list establishes who received it, while the trailers
-contain no `Reviewed-by:`. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-archive search for the bucket and RX symptom returned the series. An
-independent reporter, affected-user count, and field incidence remain
-unverified. |
-| 4.4 Series | The cover letter describes per-network-namespace device
-unregistration. Patches 2–6 change the list representation, teardown,
-and locking. Patch 1 fixes the existing list’s publication order on its
-own. [Series cover letter](https://patch.msgid.link/20260916230353.36701
-4-1-kuniyu@google.com) |
-| 4.5 Stable discussion | A stable-list-filtered archive query returned
-no match. Direct stable archive access failed, so this establishes only
-what the search found. The verdict rests on the local code. |
+| 4.1 Submission and revisions | George Zhang posted the matching diff
+on September 16 as patch 11/64. The AMD archive subject search found one
+posting. The thread shows zero direct replies to patch 11 and no patch-
+specific objection or stable nomination. [Original
+submission](https://lore.kernel.org/amd-
+gfx/20260916175301.368306-12-george.zhang@amd.com/) · [Archived
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang@amd.com/T/) |
+| 4.2 Review and testing | The post went to `amd-gfx` and copied both
+listed DC maintainers, reviewer Bhawanpreet Lakha, and tester Dan
+Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. That report documents series-level display
+testing. [Series test report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151754.html) |
+| 4.3 Bug report | The commit provides no separate report or reporter.
+The posting describes the configuration problem. The number of affected
+users is unknown. |
+| 4.4 Series context | The batch included display fixes and test
+changes. Patch 10 changes `dmub_replay`, and patch 12 consolidates
+blending tests. Neither is required for the configuration fix tested
+here. [Series cover letter](https://mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151503.html) |
+| 4.5 Stable discussion | A stable-archive subject search from September
+1 through November 27 returned zero matches. Discussion under another
+subject remains unverified and does not affect the verdict. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `ip6gre_init_net()` is the only modified
-function. |
-| 5.2 Callers | `ip6gre_net_ops.init` points to it. `ip6gre_init()`
-registers those operations for existing namespaces. `setup_net()`
-invokes registered initializers for a new namespace. [Callback
-registration](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1617) ·
-[Namespace setup](/home/sasha/linux-cve/net/core/net_namespace.c:433) |
-| 5.3 Callees | The initializer checks `net_has_fallback_tunnels()`,
-allocates `ip6gre0`, assigns its namespace, initializes its private
-tunnel, and registers the device. Registration failure reaches
-`free_netdev()`. [Local initializer](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1579) |
-| 5.4 Reachability | The socket ioctl path dispatches `SIOCADDTUNNEL` to
-`ip6gre_tunnel_siocdevprivate()`. With `CAP_NET_ADMIN` in the user
-namespace governing the tunnel’s network namespace, the handler can call
-`ip6gre_tunnel_locate()`, register a device, link it, and return
-success. Inbound GRE goes through `gre_rcv()`, `ip6gre_rcv()`, and
-`ip6gre_tunnel_lookup()`. Once displaced from its bucket, the new tunnel
-cannot be selected by that lookup. A fallback can receive the packet
-instead, or lookup can fail. [Ioctl dispatch](/home/sasha/linux-
-cve/net/core/dev_ioctl.c:832) · [Driver handler](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1279) · [Tunnel creation](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:315) · [Receive lookup](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:140) |
-| 5.5 Sibling pattern | The local IPv6 tunnel driver already assigns its
-wildcard fallback pointer in `ip6_fb_tnl_dev_init()` before calling
-`register_netdev()`. [Sibling initializer](/home/sasha/linux-
-cve/net/ipv6/ip6_tunnel.c:1999) · [Registration call](/home/sasha/linux-
-cve/net/ipv6/ip6_tunnel.c:2359) |
+| 5.1 Functions | No functions are added or modified. The affected entry
+points are the Kconfig option and the KUnit fragment. |
+| 5.2 Consumers | The AMD display Makefiles use
+`CONFIG_DRM_AMD_DC_KUNIT_TEST` to include the tests. The DRM tests
+Makefile gates `drm_kunit_helpers.o` and the core DRM test objects
+separately. [AMD test objects](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/Makefile:14) · [DRM test
+objects](/home/sasha/linux-cve/drivers/gpu/drm/tests/Makefile:3) |
+| 5.3 Helper use | The AMD colorop test calls
+`drm_kunit_helper_alloc_device()`,
+`__drm_kunit_helper_alloc_drm_device()`, and
+`drm_kunit_helper_create_primary_plane()`. This verifies why the AMD
+tests need the helper object. [Colorop test](/home/sasha/linux-cve/drive
+rs/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_colorop_test.c:186) |
+| 5.4 Reachability | A developer or CI job supplies the fragment to
+`kunit.py`, which runs `olddefconfig` and checks that the generated
+configuration satisfies the request. The failure occurs during that
+check, before kernel compilation, device probe, or a userspace graphics
+operation. [KUnit configuration validation](/home/sasha/linux-
+cve/tools/testing/kunit/kunit_kernel.py:281) |
+| 5.5 Similar patterns | Core DRM and TTM KUnit already select this same
+helper. VC4 and Xe also have helper selectors, so the core DRM suite is
+specifically the shipped AMD fragment’s workaround. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The Makefile agrees. Local line 1603 registers the
-fallback and line 1607 assigns the bucket. [Affected
-code](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1603) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a seven-line offset. I applied the unmodified patch to a temporary copy
-and built `net/ipv6/ip6_gre.o` for x86-64 with `CONFIG_IPV6_GRE=m`. |
-| 6.3 Other fixes | Direct source inspection confirms the overwrite
-remains possible. The related local `dd47bcf279f10` corrects an ERSPAN
-metadata unlink in `ip6erspan_changelink()`. It does not touch fallback
-registration. |
+| 6.1 Bug present | `git describe HEAD` identifies `v7.3.6` at
+`1a0388846138`. Both the dependency and its workaround are present. |
+| 6.2 Backport difficulty | Clean apply. Both local file blobs match the
+candidate’s parent exactly, and `git apply --check` passes for both
+hunks. |
+| 6.3 Equivalent fix | The local source still uses `depends on`. Path-
+limited history showed no replacement fix, and local KUnit configuration
+reproduced the failure. |
 
-### Phase 7 — Subsystem
+The three UML configuration runs gave these results. `n` means the
+option was disabled in the generated configuration.
+
+| v7.3.6 configuration | AMD DC tests | DRM test helpers | Core DRM
+tests | `kunit.py config` |
+|---|---:|---:|---:|---|
+| Shipped fragment | `y` | `y` | `y` | Pass |
+| Focused fragment, original Kconfig | `n` | `n` | `n` | Fail |
+| Same focused fragment, patched Kconfig | `y` | `y` | `n` | Pass |
+
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** for users of GRE over IPv6.
-`CONFIG_IPV6_GRE` selects this driver, and the affected initializer
-additionally requires fallback tunnels to be enabled for the namespace.
-[Kconfig](/home/sasha/linux-cve/net/ipv6/Kconfig:210) · [Fallback
-policy](/home/sasha/linux-cve/include/linux/netdevice.h:743) |
-| 7.2 Activity | The last 20 local `net/ipv6` commits show active
-maintenance across routing, tunnels, and sockets. File-specific history
-also shows recent GRE and ERSPAN fixes. Blame distinguishes this
-longstanding ordering bug from that recent activity. |
+| 7.1 Criticality | **IMPORTANT** subsystem, AMD DRM Display Core. The
+affected operation is narrower than the driver: configuring its KUnit
+tests. |
+| 7.2 Activity | The latest 20 local display commits include tracing,
+display timing, writeback, and link-encoder changes. The subsystem is
+active. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users configuring a GRE-over-IPv6 tunnel that shares
-wildcard bucket zero with `ip6gre0`. Other hash buckets are unaffected
-by this store. |
-| 8.2 Trigger | A privileged tunnel creation must overlap fallback-
-device publication during module initialization in an existing
-namespace. The window is narrow. Its frequency in deployed systems is
-unverified. |
-| 8.3 Severity | **HIGH for the affected tunnel.** Configuration can
-report success, yet inbound traffic cannot reach that interface through
-GRE lookup. The damage persists beyond the initialization window because
-the entry has been disconnected from the list. |
-| 8.4 Trade-off | The benefit is preventing complete receive loss on an
-affected interface. Regression risk is low given the single
-initialization-order change, the checked failure paths, and successful
-local validation. |
+| 8.1 Affected population | Developers and CI jobs building AMD display
+KUnit tests independently. |
+| 8.2 Trigger | Request the AMD tests with their normal prerequisites
+enabled and no other selector enabling the helper. This is
+deterministic. An unprivileged developer can encounter it while
+configuring a build. |
+| 8.3 Severity | **LOW** overall. The focused configuration fails
+validation, while the shipped workaround configures successfully and
+includes the core DRM suite. The investigation found no runtime display
+failure. |
+| 8.4 Risk versus benefit | The benefit is restoring an independently
+selectable test suite. Risk is low given the satisfied helper
+dependencies, two-file scope, successful configuration check, and
+targeted compilation. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified lost update, user-visible receive
-failure, longstanding local code, clean application, successful build,
-and focused testing. **Against:** narrow timing and limited affected
-population. **Unresolved:** field frequency and live-kernel traffic
-validation. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** The patched
-driver object built, and a harness executing the patched initializer
-verified the bucket at registration entry. **2. Real user-visible bug —
-PASS.** Successful creation can leave RX lookup unable to find the
-device. **3. Important issue — PASS.** The affected tunnel loses receive
-service. **4. Small and contained — PASS.** One function, `+3/−2`. **5.
-No new feature or API — PASS.** One existing assignment moves. **6.
-Applies to this tree — PASS.** The upstream diff applied directly.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exception | No exception is needed. This qualifies as a networking
-correctness fix. |
-| 9.4 Decision | Backport this commit alone to the checked-out v7.3.6
-tree. |
+**9.1 Record:** The case for backporting is a reproduced configuration
+regression, an identified introducing commit in local history, an exact-
+context patch, and successful compilation of a helper and its consumer.
+The case against is the limited audience and a working, broader test
+configuration. A complete local kernel link and KUnit suite run remain
+unverified.
+
+**9.2 Record:** The stable criteria applied to this checkout are below.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Helper prerequisites hold. The
+same focused fragment fails before and passes after. Two representative
+objects compile. |
+| Real bug affecting users | PASS | KUnit rejects the requested AMD-only
+configuration on v7.3.6. |
+| Important issue or qualifying exception | PASS | Reproducible build-
+configuration failure under the stated Kconfig dependency exception.
+Runtime severity is low. |
+| Small and contained | PASS | Two insertions and two deletions across
+two test-configuration files. |
+| No new features or APIs | PASS | The change connects an existing suite
+to its existing helper. |
+| Applies to this checkout | PASS | Both preimages match, and the apply
+check passes. |
+
+**9.3 Record:** Build fix, specifically a Kconfig dependency correction.
+
+**9.4 Record:** Backport the candidate to v7.3.6. It restores the
+focused configuration with no prerequisite patches or backport
+adjustments.
 
 ### Verification
 
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read `git show`. The local commit object matches the supplied subject,
-  body, and three trailers.
-- **Phase 2.** Compared the preimage and postimage blobs, checked the
-  commit diff and numstat, and inspected `register_netdev()`, driver
-  teardown, and per-network failure handling.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
-  and checked ancestry against release tags and `HEAD`. Examined file-
-  and author-limited histories, related commit diffs, function-name
-  searches, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`, then
-  read all eight saved messages. Direct web fetches failed, and some
-  archive endpoints returned HTTP 403 or 503. The recovered mbox
-  verified the original discussion. The alternate archive search
-  returned the series for the RX symptom and no match for the stable-
-  list-filtered query.
-- **Phase 5.** Used source searches and direct reads to trace per-
-  network registration, socket ioctl dispatch, capability checking, hash
-  insertion, RCU traversal, receive fallback, and the sibling IPv6
-  tunnel initializer.
-- **Phase 6.** Verified `HEAD`, version fields, clean tracked source,
-  and exact patch application. Confirmed the resulting object is an
-  x86-64 ELF containing `ip6gre_init_net`.
-- **Phase 7.** Checked the driver’s Kconfig and Makefile entries,
-  namespace fallback policy, and the last 20 local subsystem commits.
-- **Phase 8.** Checked lock release against ioctl lock acquisition and
-  traced a successful creation through insertion to the receive lookup.
-  **Unverified:** production frequency and independent affected-user
-  reports.
-- **Phase 9.** Read the checkout’s stable rules. A userspace harness ran
-  the patched initializer with mocked kernel helpers and passed four
-  cases: fallback disabled, allocation failure, registration failure,
-  and registration success. It checked bucket initialization at
-  registration entry. Live-kernel concurrency and packet delivery were
-  not tested.
+- **Phase 1:** Matched the supplied subject and diff to upstream commit
+  `7c23fe74a152`. Read the complete commit body and trailers with `git
+  show`.
+- **Phase 2:** Checked both hunks and `--numstat`. Located the helper
+  definitions and sibling selectors in `drivers/gpu/drm/Kconfig.debug`
+  after an initial lookup at `ttm/Kconfig` found no such file.
+- **Phase 3:** Ran line-limited blame on both files, inspected
+  `2da6b0b28f87c`, and checked ancestry at the v7.1 and v7.2-rc1
+  boundary and at HEAD. Reviewed path-limited file, subject, and author
+  history and the AMD Display Core maintainer entry.
+- **Phase 4:** `b4 dig`, including `-a` and `-w`, returned server
+  errors. Direct web access to lore also failed. Recovered the posting,
+  recipients, thread, and test report from the archived mail. After
+  temporary-storage, cache-access, and quoting issues, the corrected
+  `lei` queries completed with one matching AMD posting and zero stable-
+  list subjects in the stated interval.
+- **Phase 5:** Semcode was unavailable. Traced the configuration through
+  KUnit validation, AMD and DRM Makefiles, and the colorop test’s helper
+  calls using local source searches.
+- **Phase 6:** Checked the kernel version, HEAD, both preimage blobs,
+  clean application, and target-file status. Initial sandbox reads hit
+  temporary-storage exhaustion and were retried. The configured source
+  tree also blocked the first out-of-tree Kconfig run. All three
+  comparison runs completed in a clean temporary source view.
+- **Phase 7:** Read the subsystem entry in `MAINTAINERS` and the latest
+  20 path-limited display commits.
+- **Phase 8:** Compared generated `.config` files and KUnit exit
+  statuses. The failing run named exactly the AMD test and helper
+  options as missing. An initial direct AMD object target missed its
+  include path. The retry through the driver’s `amdgpu/../display`
+  Kbuild path compiled both `amdgpu_dm_colorop_test.o` and
+  `drm_kunit_helpers.o` with core DRM tests disabled.
+- **Phase 9:** Checked the local stable rules against the reproduced
+  failure, patch size, test results, and applicability. A full suite
+  run, affected-user count, and differently titled stable discussions
+  were not used as evidence.
 
 **YES**
 
- net/ipv6/ip6_gre.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/display/Kconfig                      | 3 ++-
+ drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig | 1 -
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index d0adc4acf686f..6747b43a2e697 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1602,12 +1602,13 @@ static int __net_init ip6gre_init_net(struct net *net)
- 	ip6gre_fb_tunnel_init(ign->fb_tunnel_dev);
- 	ign->fb_tunnel_dev->rtnl_link_ops = &ip6gre_link_ops;
+diff --git a/drivers/gpu/drm/amd/display/Kconfig b/drivers/gpu/drm/amd/display/Kconfig
+index 617bc1932524a..a319680c329b1 100644
+--- a/drivers/gpu/drm/amd/display/Kconfig
++++ b/drivers/gpu/drm/amd/display/Kconfig
+@@ -67,7 +67,8 @@ config DRM_AMD_SECURE_DISPLAY
  
-+	rcu_assign_pointer(ign->tunnels_wc[0],
-+			   netdev_priv(ign->fb_tunnel_dev));
-+
- 	err = register_netdev(ign->fb_tunnel_dev);
- 	if (err)
- 		goto err_reg_dev;
- 
--	rcu_assign_pointer(ign->tunnels_wc[0],
--			   netdev_priv(ign->fb_tunnel_dev));
- 	return 0;
- 
- err_reg_dev:
+ config DRM_AMD_DC_KUNIT_TEST
+ 	tristate "KUnit tests for the AMD DC display driver" if !KUNIT_ALL_TESTS
+-	depends on DRM_AMD_DC && KUNIT && DEBUG_FS && DRM_KUNIT_TEST_HELPERS
++	depends on DRM_AMD_DC && KUNIT && DEBUG_FS
++	select DRM_KUNIT_TEST_HELPERS
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  This option enables KUnit tests for the AMD Display Core driver.
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
+index c7c8527dbb106..0c26c510f7a52 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
+@@ -6,7 +6,6 @@ CONFIG_DRM_AMD_DC=y
+ CONFIG_DEBUG_FS=y
+ CONFIG_DRM_AMD_DC_KUNIT_TEST=y
+ CONFIG_FW_LOADER=y
+-CONFIG_DRM_KUNIT_TEST=y
+ CONFIG_DRM_KUNIT_TEST_HELPERS=y
+ CONFIG_DRM_KMS_HELPER=y
+ CONFIG_DRM_TTM=y
 -- 
 2.53.0
 
