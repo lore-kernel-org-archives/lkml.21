@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865390;
-	b=anTLvvwJj46RGWemL+ujHV7Ujk756RMP+VaXEQq1xLgVuvZeujOZFZjDLQnKmPZ9PT5I
-	 LMuQ7bgF4FYprQx/px0LHfxoMmFKrLX/tQkY8SgFOH5IJl3wz+Z51+stQ/u/ihoaT+4/Z
-	 zTROIaYeN4IbTla0hJhJFJP+/m++d9yrmrNnZ+wVE3Svk3Wec0gCLBGlcoskffKhYOAYn
-	 bEjmP9VoGYAB/cAnG4KTsx+0P6cOUo3aFLHuiokFY+HhxHgyE8ZACpAdJN75gpbGOFEqO
-	 rnBgZoQ9hi+2SvQt7s4fNON1AcqxyzDOeqhuQhoZz67rFv/NdW3+S50C3PvhC+Vb79w==
+	t=1797865404;
+	b=1d/zG2MK+mTxPYJQ1lKikNA/3/cgFOfRaLQ+kkncGLxlelCRtL1ZosgFALU9JsOE9W50
+	 NTAD4xkXxqPeFIow0SD+E9+Mve2K10ESljkq6wgVY9Clc1bnaSUx131wDzMb65SkNFEGs
+	 3KJ5fZoYtOje35l8dicnK/Ix1a3rKH6xHSc8d8qQK7v0oiQKMX8ndZuiAecwBqHVhxj3i
+	 BoZEoyWmcrhHvGZGu3j7HL1m0MpYgnqhuVPmZRQmb5lAI5MN3d078BcpaY3U7Y+zqSa4E
+	 ctUsxWec1TBpzEbmrkvxnseoUbmXADqv/WyTwBHzGTFDFYaG0OqFuL5IH2qVutDLAQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865404;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=u5bQi0LTdDQkLVYijabl1/1SUsJttIhnL8G7qfGDWd0=;
-	b=QOHavfQyJs+3jlcZRCs8NAfYYrcB0DP8G9YFCyOgYcmzesHwOHh8LI1TQzXlLVoS3LuR
-	 xCPwkhsTjrZ9lFC1EWAXIGjPge0Fs5i+sZRq803WHsxnzIEMpqe6wWKKYj86wPMjBetia
-	 sgWMX1gbE/kNg1J0qZd4glAdbN8SpSMJsFOi2HGKOaEMfu/ysRvJUrcYiiUbRcqx4x8K2
-	 KC95l00aCSoc4HhQvduKxWhQIcNzf8lStDW4ENihAU+EjdnIuDJkvynwUbJewTALJSbtb
-	 YcMvN9k1BY219TQr0pyztkkV98DFeqMENUf4SK6ADcM6YZpMl75kxJiJ/5L6n3lgAZw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=958HmutWpf4bNZgwy/w3nuSW1miWrAGq3wpnIQJaw8M=;
+	b=Sb/Tzbrd6s8eKlSDERVOz4AYGQTROK68teBwQh00DqAHkwTgsb35/Fe0brjRzGgBPQpW
+	 gLQpUnou22G+I40bTKvdpftjjhzxiGbX6PsjsPy/AOZsPQoSFQDlDuLidaZDuKj4k2Zoi
+	 J2bChAsun1Tap2/+uTDkPVVIWb7cWXUv0kyFAGv5XNhIJji5HLqPlYxQBATis7giIEt2W
+	 k99a0GkCfoQcWu3auKA0xlVCXUA9m+Vgxrhn+E9WUtYq7oKXNR7RH8ZktMS8E92VDzUdc
+	 lYia3bdsiOC5/Y76/fB/70ATScZn6N2QhLC+hoNZxY52RB/KQdeIOgTC8VNgUVEcBNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruHH+cQY;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dYEfc2uP;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BF6606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BF6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDD9606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDD9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruHH+cQY
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb812cb6deso538594a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:03:10 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dYEfc2uP
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so6277375e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:03:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797865390; x=1798470190; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u5bQi0LTdDQkLVYijabl1/1SUsJttIhnL8G7qfGDWd0=;
-        b=ruHH+cQY8MQoUHf5CSqyHzA3XPknxHBu/DqzJCxfRHkz7hTKv9deJgRjpLxHHtyy9E
-         MMUO7Xhh02+k6IL4w9GW1ifI2SoCSY+ofPvgxo6n8V3Zygm7ub89fz9y/rogjhagkvCN
-         /wI1AjxYC2o35Bngmow+cVLt9OJQlg6HGN+n5d0gSy2wUcZhtXFTybMMTfGKEgacqorV
-         VKrPpWMoqXTxuoc6+3bDVrlvzhP+fqXez4FiQTaRsB86CSWxI6lksEsJAKJPbbnQ1Vt9
-         03ActB4GSWuJSyEjIse3L739/gGHCdek4Mcj4KTyGw428FYVU8N4aaPp65rfx06vHtp5
-         qplg==
+        d=chrisdown.name; s=google; t=1797865402; x=1798470202; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=958HmutWpf4bNZgwy/w3nuSW1miWrAGq3wpnIQJaw8M=;
+        b=dYEfc2uPhAPs+4egsbvHfFJITpVE5DC8ZUDDEjE8HC/83JG4RY1IiA3jcuPfd1xouN
+         Puj6mTD25Z71wEfVDPxUUyagV4z+2rMKgmtmzzymAa2WN3QxqD37flJWTYwO6lumMdx8
+         lxuOKruJq9N9BTlDZIvAI9pftCksfjOidPllA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865390; x=1798470190;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u5bQi0LTdDQkLVYijabl1/1SUsJttIhnL8G7qfGDWd0=;
-        b=XY7MGREAlMDbUGLQLc3XJpn9KTs1rfeqxhg/GoNy0evdVYQoXEkmhmLxkGLm3bIwMi
-         zw/45zyTZisi3het89XhFICXnXBO+NrY3CxHoCy5bzgW45PsJmOYf03t7CkfTaIvrIO5
-         39v6ckEZYzQzlInYe4HuD7O64tidgxNzjWyCy8O6wD+AwrB1VrP2BIcYeKpShe7Wc+nC
-         dTelPrLmCFxoYwIrYD/7K4Wg6K2ZgndtpaT9+8Br4LURh/RMb8UjVWxQJR8D7E9qS8s4
-         F8yjnedVslsCxuS9HqM1jknFqcBqjj2sxt8dnM6NZS3lOxXeaFeotnSyOHqoxwqkdjRN
-         p2Ow==
-X-Forwarded-Encrypted: i=1; AL+hErHRht7ae3ENMJpWPyup9JWo+u87OiES+aMy8iyZPTZ2FozTmCfymyVQBPO/A5sYiqAN+HQhIBi3p6LGWQ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/TEyZNGhu//uvrS2qCeyGdTXh2y+b3eRxoMusFxJUljaPLq+k
-	XF1Q59YPw+YM6w8uR/OxNaTIucRtexqMJzfCxydwSdesOkbfBb6EgVk/HjZx/w==
-X-Gm-Gg: AZFdTZevv17NiodB/W/zA4cRl2PFdGvuMUJSw7dVg1Q5jrD5IaU5AzTeORvfYrzy/Do
-	SHbM0iYHdHvPqerjFg9u4DNieqIl4k9ne7pk5WQoKFOXnRWfHEEUJ/RY7Yrb0jfsmx6uXx9g6SQ
-	fHruO14TIvx/tArueU5Q8LuBZKmlB+6IlRDApX/fYRBGRKzyU44uplrOFtLyYeoMHuUMsOe0EOd
-	tnewKy2umdjZnsjy1bQDUwQ46YL2cc9kx7YP/ZtPsP72Q8YLoE0VYwd21fmNFmeJ4kwQcb8hqY0
-	nEjFd6ryK02lo0gD0HCe6zjNeOD9FgD5x/8sNCRtbJUeZ6sSssewWxGcEM/vAye3IvUVoBzPhRg
-	ruF6Bpw6Q8Wg5++d8hs8x72ulqJc0dStQG42G0hmI3L2avgWp99XpruIPIqSN5/IEo44M3U5kTL
-	AEF9pZbFGXLOwZ/khsZYbn8bRok5pmKKc4HTheeQgEpYZpH/dpN9RVRUSeqJPifiHitevNHJmpY
-	wn3VOolzVMoAbxLUjGY4GEZHpCJknEqjE4BHoX2YCz2HAJ05b1zkweZT7owrcL+P/tJOxaPMv1S
-	I576CLUqPeQOI2zI1nxz91s+VJ3x5gQAsjjpjyx/fDaH7EHa2xzZ+HYU31cEnFXlc5CG7zOh/8y
-	7Msw=
-X-Received: by 2002:a17:90b:4ac1:b0:3bb:97a6:1574 with SMTP id 98e67ed59e1d1-3bb97a61699mr1661791a91.55.1797865389625;
-        Mon, 21 Dec 2026 07:03:09 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b22abesm14602554a91.8.2026.12.21.07.03.08
+        d=1e100.net; s=20260707; t=1797865402; x=1798470202;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=958HmutWpf4bNZgwy/w3nuSW1miWrAGq3wpnIQJaw8M=;
+        b=xi/GT6oA792POp15nDwUYkng2w7iSroGUAHqGDhVUScHb7VKXXQGztvvOYniN4R+un
+         lpzQOnN+e4O2q52KRzlQZdRqcYxeZ/1fBCQuLwybDNwpUq1Xuzll4kdMQPOyNU7clwhZ
+         mHX090DgSRjMGFxawDWaTnIPh/b88XeqhwmOEmnPHOJQMXlLZT0iESLYs89hXqI/qmUH
+         CoX8Rl/aMxbUJTgF6Q3meMujNbGq4IXw3aat8dJrGkhdOEg6zOupRoOGuMF/vqJhTGU3
+         yfgJzEW5WPeNePW/Q/C0/tLpxdWcd/xi+6zLInTZ5iO+aZJFuIbhO+hmywLEptnr0+8X
+         Vfdw==
+X-Forwarded-Encrypted: i=1; AL+hErHlLkqFm9v/foaK1mpGwo96S4kzojXLOyg8MolsGBasKZKqC0VedmKwk+He2AwdWEWZAObaCqUfNoEMxt8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWDyDo1LbniGLBq+F+3qDfCaEK3izE4jQg+xqvlPvll+VcjuiH
+	1JIR9peEqSrHJGsRhv8lKsDt6qdNa48f9VX/EVTlFYm8zdNqJja4ehI1R185wc8FiWVP/iMd02Q
+	+8xu0L8M=
+X-Gm-Gg: AZFdTZe45ZC7KpE59E2ilmsdFQDceokhLupS8/uyLcyTeQS+tp8SUnS1VtCpdwkbteR
+	bI+F8BujdnkPGAOzuRxf1h1+4/lfq4Mg0nJDujfYub38T+ukbBA3yBwHQVG038VTwpO5yj/SZBl
+	kkXkzjln6j6b0BgvQLm2dLNhja+SPLTTvd9dEbbJj6vDXFS7nGS7wQRqG0YFksa1mx1VKUHXbiT
+	JhEv608od2K/w254SUl9vafHwAvVIKvmrhUSCUP3lTQKAQU5AK+JMAQYau+WjauUH8SxWrQZkdw
+	DdsaSPhxf7jbpnjK0ouAeYGMtrMfzqkkLB77GWG1yNNnKsHnE1Pl8M4vcod27lRQQZNwq2W+USC
+	rpZ7W3HwqH88BpjhBV8FOOf573SdI16QhDJr55WZ9zHLmSu22mdl/ZO7ZvT0ClPSmniieLaa/jZ
+	E7GUH/CwszGyWCiq3TBRDzBEMYkCKLnrKPfhN0VWjsP7UGKJ2o7AREKJO67Dv2UtiZ7SPWSwHDl
+	yqtCd5FsoT/EPw1wwH3yiPyYSxH3M4YW2vkM/iXoDhHQlsGRKd8iWkzjDp7R9e3a1pBUv/CJaOT
+	DHgRj6L4vLuyCSvIlFYSMJfHjExLOUHkVJM8zaqA6sJLEPxm2tvDCRW8FUAHRzTLwOvqXfV5LO+
+	tlM3QYj6Px272ONlN7iieZT8finxC/CFWacal7ITpEd8+GU1+R6M6QySVypUbUMpaghVnBCJ5Cy
+	CzfnCMfEMmRloV8BvGynElLp4Ce7Map7NaqzVtL0P3kJ5I1TF+fM6ZxQo2exGMzobT/nyJ8L/4T
+	lcT2tdvYA==
+X-Received: by 2002:a05:600c:3acb:b0:4bd:c1f8:d00 with SMTP id 5b1f17b1804b1-4bdc1f80e5dmr58386755e9.26.1797865402518;
+        Mon, 21 Dec 2026 07:03:22 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm63618125e9.13.2026.12.21.07.03.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:03:09 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Mateusz <matjss3346@gmail.com>,
-	"GUO Ren (XuanTie)" <guoren@kernel.org>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	qingfang.deng@linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the C908
-Date: Mon, 21 Dec 2026 23:03:01 +0800
-Message-ID: <20261221150303.1428296-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAHuHQG3qqjXc5UXfNTsSnQtqYFM+0jFdq52ecdodj8613cXmsg@mail.gmail.com>
-References: 
+        Mon, 21 Dec 2026 07:03:21 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:03:19 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Suseendran Bhaskaran <suseendranb@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Mukesh Pilaniya <mpilaniy@redhat.com>, kexec@lists.infradead.org,
+	kernel-team@meta.com
+Subject: Re: [PATCH] memblock: keep KHO preserved memory out of free range
+ walks
+Message-ID: <ayk_t3nJwXeXdOU1@chrisdown.name>
+References: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
+ <ayPp0TtJqktNFyEa@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,59 +105,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayPp0TtJqktNFyEa@kernel.org>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-On Mon, 21 Dec 2026 15:26:25 +0100 Mateusz <matjss3346@gmail.com> wrote:
+Hi Mike,
 
-> Hi Han,
-> 
-> Thanks for testing this. How did you test it, and was that with or
-> without the patch?
-> 
-> It is easy to miss here. Only about one of 140,000 packets is bad, and
-> nothing reports an error, because the Ethernet checksum is computed over
-> the wrong data too. It needs data written by the CPU right before the
-> DMA starts, so forwarded packets do not show it. I found it with
-> software IPsec, where the receiver counts the packets that fail the
-> integrity check. I had 23 bad ones of 3.4 million.
+Thanks for the review!
 
-It would be best to prepare a minimal test case so that I can re-test it.
+Mike Rapoport writes:
+>I don't like this.
+>I really hope we can hide these details inside memblock.c.
 
-> 
-> Could you also send me the marchid and mimpid lines of /proc/cpuinfo
-> from both boards? Mine has:
-> 
-> marchid : 0x8000000009140d00
-> mimpid  : 0x8a000
+Fair enough :-) I'll keep all of it inside memblock.c for v2.
 
-K230: c908v*1
-marchid : 0x8000000009140d00
-mimpid  : 0x50000
+>As I said in another thread, I'm not sure calc_nr_kernel_pages() should
+>rely on for_each_free_mem_range() at all.
 
-A210: c920v2*4+c908v*4
-0-3 (c908v)
-marchid : 0x8000000009140d00
-mimpid  : 0x100d000
-4-7 (c920v2)
-marchid : 0x80000000090c0d00
-mimpid  : 0x20c4000
+Makes sense. That hunk is only there so that the hash tables don't come
+out smaller on a KHO boot, so if your cleanup gets rid of the memblock
+scan then it can just be dropped.
 
-Also, Guo Ren, could you please confirm this?
+I'll send v2 after the merge window.
 
-Thanks,
-Han
+Thanks!
 
-> 
-> If your cores have another mimpid and really do not need this, I can
-> limit the patch to the one of the SF21H8898.
-> 
-> Thanks,
-> Mateusz
-> 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> 
-
-Sent using hkml (https://github.com/sjp38/hackermail)
+Chris
