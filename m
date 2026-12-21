@@ -1,70 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880075;
-	b=gw9QWNUTf1Y2mGkXpJAFa8XqF4Djny7FJ/tcf96yhwIAJ/6QiRhb16zvPcmdV6lYzjRt
-	 UWAC1uaiDOQ+kJxo9gKTREG/GVakqd7viK6SLA0rH6nIdR7RRfTUJlJVrBNkPwO0+hZb9
-	 /bDHsvgKY9OsGVCXCT8bx/6wn6cOtQSqRBybKvFCS3uPvDDbckkBJHcCvWGawlePyyvHt
-	 Ike4nzC7dEQLUkfqBZ4fz8ZVmaQ9jvvhVUT2AbIISS/8WC0OExzAe4rOKxVry+ozA7cW5
-	 zTLpJ+ZvJjSJcFJGRVcqq8MGrL+s7Kw2pvPUHiFc/QVMha4+ZZ+FMD3IxJDiRt7XlWw==
+	t=1797880177;
+	b=HB0BElTRk/H46aSghGSXtX/8fNRn9Vu9RqKWcnH06LU+gMOsf5OzAkTbE9Eiq1Levzb7
+	 g9ioQkICRZJSB10tqblHUHwc+fYmK98vtY9SdUyVnrYcxGzixld2YZg1QjJXqQXSAFxuQ
+	 u2xM6SGXD7e7P1yk904XFyhMHNsf1o1R9CRl8BnYpa3Rnpn92ht79JYcOga6mR529Bku1
+	 diMv9dLompBqcQAlBErvkHLLbVN7JdDYn7T836cO6I+tj8VaiuhxokCalcqLbbV1uPPSf
+	 atIZ6ACEYJhx70tKRtket2W9Cx7XTngXJx3KMing9Do5SCQhax4eNzyRnFp+Bas2ugw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880075;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
-	b=2IZ0pn41PDGML57/D3WkBqgBknfDHVs2W7qPRq2fmb4rQIFoh3rdGA+oa8VbTGB/hsEP
-	 6L59Ocpk75vHRBF+abOpIOYZG+Q/lV5UWxPKoucpmWr6meLiZVn8ene2ZYmbZaUrLY2nn
-	 IuOFwHps2JoMXjUhoqByj5u9gOANulK5omlZ8CX2+uy7RYI9Zvr+kHUD+7tHiO30x6x4m
-	 VOGM3kDsZt3ZF0CuJ4cpvptVNmeEb9VYpSV/rkrxt/amCpfcxKEMAgMvd2tY+7gG0TdML
-	 aIuS5oRGnVhOoFHdhpcxVpZ9PTxQux7ZEdcZdyaAX5wf+RE5xXKw5yD5hRZSBsRLE3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880177;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:From:
+	 Subject:Cc:X-Mailer:References:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=N9AinOj6tRze7uif1tiyxbxuWbohBvqPe5HPxCiyzLc=;
+	b=hgQN27AVDxAFnCekyxLKEob8tgZc1AeXiI+JVzEh9xx4bTkKoJBqSEUa4nPNK36KwrVN
+	 Hbyt+ORnilIf77zxxg5gxM/1Cji6dbHllMBhJ7iYis9QcZSk6LZgPUoDP+QlwHycEKMPj
+	 znl3TWj3YsmlLaDP7Ql8SNeHyx4LMpsvOx+0min2/VY+EjP9S0iWhqf+x5C2QT3YtYn4b
+	 1uM4SBXbGh5z/yZmJiIZG8IhuOKWcGlt/44Qe1ZZ78KPJ+hPlF3kwu5WeRhaP2czPP+VB
+	 P9VzBYwpeH2VlAt17UK2dLin4WDvGfS5q4PcLNJKoFVSFIFE9B+/C6HIvf2XWj6qk6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mAsEB6nq;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB6606A685;
-	Mon, 21 Dec 2026 19:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF228606A644
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF228606A644
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0741F000DD;
-	Mon, 21 Dec 2026 19:07:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880075;
-	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OzZuXXhPwfEXctLpxe5Di6VJ6fQPIhKqFxWSAmsr4jprizkbx9obS29RmUfLd94mW
-	 3CUdZ6Rt5JWLJS3hUYcSMqUyPKMexEAN399VrbyQRpR32wSjRTDo4D1qJM6K7qXsQm
-	 8fE8x8Rjb2IlUU/kkGT3ETfo/BHCCpVYuGp4OkqNpCQW7qf2gEf+R4RXSB5BpUoYZD
-	 faDz9+uZ7pIMZMBWBjzZOXb/z6fSIcv/E8plL/eKaLYX5pecYL6UXdPgwGqn+G4NWQ
-	 6qOIwn14zd0X16zyTh4gVdi46fjvAnC32FTl7cKTMdXBBpkc1958F3z5uR5ZUwiRF8
-	 zGkjJi5DCpD6Q==
-Date: Mon, 21 Dec 2026 19:07:49 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siratul Islam <siratul.islam@linux.dev>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-Message-ID: <20261221-umbilical-oboe-77f809496043@spud>
-References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
- <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
- <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
- <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
- <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mAsEB6nq
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 39187C10B78
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:09:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9D8F660360;
+	Mon, 21 Dec 2026 19:09:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5F74E103C1B78;
+	Mon, 21 Dec 2026 20:09:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797880169; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=N9AinOj6tRze7uif1tiyxbxuWbohBvqPe5HPxCiyzLc=;
+	b=mAsEB6nqAalyBmODXUVzOu+XkxMuJQ414La52yfFsZydvnYPAeo2swtjybh6VB/InJeTzX
+	c6etX6XacgCJWde0L6CUFMQ9cX3AwVNWI3DpY1zLBcQcP2aNr18DPNe9rtn09+7BoXmp4s
+	M3bHlzvHpoAWrQQCJ8+qPkIyDZxWml/nL7Yfy6NxK49JtzNq7HxBvHj3o8MJtXgBJ/Am/r
+	y+c7o6bLkc5jmY5zgRsIc7QCTDBPzOFPoJFRirWg7Z3zqJxy1LabRPbLZgT4Rc3sPHZ+UX
+	eeKcHaPTxBGxlbmb3nGNB2UOcdShlMqg3b9Px+hfccWX7GR1xse64sNkwmByMg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,65 +59,181 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="decdVyqgn6uWmvG9"
-Content-Disposition: inline
-In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
-
---decdVyqgn6uWmvG9
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 20:09:26 +0100
+Message-Id: <DNQNBUCBOJ1Q.36SXRGNSKIQQC@bootlin.com>
+To: <sashiko-reviews@lists.linux.dev>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH 21/21] MIPS: Allow to enable PREEMPT_RT
+Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Paul Cercueil"
+ <paul.cercueil@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
+ <sashiko-outbox-281700@kernel.org>
+In-Reply-To: <sashiko-outbox-281700@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 21, 2026 at 05:50:07PM +0100, Joshua Crofts wrote:
-> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
-> > On 21/12/2026 13:00, NanamiKite wrote:
-> >> On Mon, 21 Dec 2026 12:38:44 +0100
-> >> Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> >>=20
-> >>> It is a completely standard requirement, mentioned on the lists many
-> >>> times already, one of the easier ways to fulfill the known identity.
-> >>=20
-> >> As an alternative to a keyring signature, my public record under this
-> >> handle and email is on GitHub (https://github.com/NanamiKite), with
-> >> public projects and upstream contributions to Hamlib, libwacom, and
-> >> the kernel.
-> >=20
-> > This does not solve any "known" aspect of identity (or rather
-> > "unknown"), at least to me.
-> >=20
-> >>=20
-> >> Does this suffice, or what non-PGP alternative would you accept?
-> >=20
-> > Whatever makes the identity known to someone from the community. PGP is
-> > the easiest thus I proposed that one, but people also meet and verify
-> > others identity that way.
-> AFAIK this is probably the first time I'm seeing someone request a PGP key
-> from someone with a "known identity" instead of a legal name in the SOB (=
-then again
-> I haven't been around a long time). There were a few patches in IIO that =
-were
-> applied only after a Google search of the user's name and their name popp=
-ed up
-> in other projects, github repos etc.
+Hello sashiko-bot,
 
-> If NanamiKite already has commits merged/queued for mainline, I think thi=
-s point
-> is moot?
+On Mon Dec 21, 2026 at 2:33 PM CET,  wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [High] mips: early-boot request_irq() without IRQF_NO_THREAD crashes
+>   under PREEMPT_RT
+> - [High] mips: sgi-ip22: ip22_be_interrupt() calls force_sig() in
+>   hardirq under RT
+> - [High] mips: kvm: krealloc() with IRQs disabled in
+>   kvm_vz_vcpu_save_wired() under RT
+> - [High] mips: ingenic: sleeping syscon regmap lock in TCU irqchip and
+>   timer under RT
+> - [High] irqchip: irq-ingenic: missing IRQF_NO_THREAD on INTC cascade
+>   under PREEMPT_RT
+> - [Medium] mips: alchemy: sleeping bcsr_regs lock in db1x_reset() and
+>   db1x_pm_enter()
+> --
+>
+> commit 9f3f4c9d8b5a13b77576144afed546a2763baabb
+> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+>
+> MIPS: Allow to enable PREEMPT_RT
+>
+> This commit selects ARCH_SUPPORTS_RT for MIPS configurations except
+> MACH_DECSTATION and PCI_LANTIQ, allowing CONFIG_PREEMPT_RT to be enabled.
+>
+>> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+>> index 789ecf1521bf1..b2c3c0ad23fd8 100644
+>> --- a/arch/mips/Kconfig
+>> +++ b/arch/mips/Kconfig
+>> @@ -26,6 +26,7 @@ config MIPS
+>>  	select ARCH_USE_QUEUED_RWLOCKS
+>>  	select ARCH_USE_QUEUED_SPINLOCKS
+>>  	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
+>> +	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ
+>>  	select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT if MMU
+>>  	select ARCH_WANT_IPC_PARSE_VERSION
+>>  	select ARCH_WANT_LD_ORPHAN_WARN
+>
+> [Severity: High]
+> Does enabling ARCH_SUPPORTS_RT crash early boot on SNI_RM, SGI_IP32,
+> CPU_LOONGSON2E, and ATH25 due to request_irq() calls in arch_init_irq()?
+>
+> Under PREEMPT_RT, force_irqthreads() is always true, so request_irq()
+> without IRQF_NO_THREAD during init_IRQ() calls setup_irq_thread() ->
+> kthread_create() -> wake_up_process(kthreadd_task) before kthreadd
+> exists, causing a NULL pointer dereference.
+>
+> This hits sni_a20r_irq_init(), SGI IP32's arch_init_irq(),
+> bonito_irq_init(), and ar2315_arch_init_irq() / ar5312_arch_init_irq().
+> These need IRQF_NO_THREAD, deferral past kthreadd startup (for SNI A20R),
+> or exclusion from ARCH_SUPPORTS_RT.
 
-I'm not willing to ack patches submitted under online handles unless
-someone I think is credible has vouched for them.
+Agreed.
 
---decdVyqgn6uWmvG9
-Content-Type: application/pgp-signature; name=signature.asc
+ - SNI A20R is going to be fixed by removing the only threaded IRQ
+   handler. See my Sashiko reply on [PATCH 14/21]:
+   https://lore.kernel.org/all/DNQMKTCBB9AW.3C7QM2F5XJZ3D@bootlin.com/
 
------BEGIN PGP SIGNATURE-----
+ - The rest (SGI IP32, Loongson 2E, ATH25) will need IRQF_NO_THREAD,
+   deferral or Kconfig exclusion. I like the first option the best, as
+   it keeps the code in the context it was expecting.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl5AwAKCRB4tDGHoIJi
-0j2RAP9YYY/V48hW7BaF7z64g00jgRdeialC1jH6sppwyCtxPAD/adtDmYGwrjYY
-An3cZR2SIJUlmC0Cra4Uvo0PtEr5JQc=
-=tZlJ
------END PGP SIGNATURE-----
+> [Severity: High]
+> Can a userspace bus error on SGI_IP22 or SGI_IP28 sleep in hardirq
+> context under PREEMPT_RT?
+>
+> plat_irq_dispatch() handles CAUSEF_IP6 via indy_buserror_irq() ->
+> ip22_be_interrupt() inside irq_enter()/irq_exit(), where both
+> ip22-berr.c and ip28-berr.c call force_sig(SIGBUS).
+>
+> Under PREEMPT_RT, force_sig() acquires the sleeping sighand->siglock,
+> triggering a sleeping-in-atomic bug or deadlocking if the interrupted
+> task already holds siglock.
 
---decdVyqgn6uWmvG9--
+This report looks correct. As the fix is non trivial, I prefer avoiding
+guesswork and instead refuse ARCH_SUPPORTS_RT for those.
+
+Discussed with Sebastian in [PATCH 10/21]:
+https://lore.kernel.org/all/DNQJC5565364.301J7IBQB0O4I@bootlin.com/
+
+> [Severity: High]
+> Is CONFIG_KVM safe under PREEMPT_RT when kvm_vz_vcpu_save_wired() calls
+> krealloc() with interrupts disabled?
+>
+> When a VZ guest sets Guest.Wired above vcpu->arch.wired_tlb_limit,
+> kvm_arch_vcpu_ioctl_run() -> kvm_mips_vcpu_enter_exit() ->
+> kvm_vz_vcpu_run() -> kvm_vz_vcpu_save_wired() calls krealloc(...,
+> GFP_ATOMIC) with local IRQs disabled and inside guest_state_enter_irqoff(=
+).
+>
+> Under PREEMPT_RT, the slab allocator acquires sleeping locks even for
+> GFP_ATOMIC, causing a sleeping-in-atomic bug or deadlock.  The wired_tlb
+> buffer would need to be preallocated or resized with interrupts enabled,
+> or KVM excluded from PREEMPT_RT.
+
+Prealloc is doable because the worst case size is pretty small (~35KiB
+per vCPU). I'll look into that direction for V2.
+
+> [Severity: High]
+> Does the Ingenic TCU syscon regmap nest a sleeping lock inside raw
+> spinlocks and hardirq context on MACH_INGENIC under PREEMPT_RT?
+>
+> Both drivers/irqchip/irq-ingenic-tcu.c and
+> drivers/clocksource/ingenic-timer.c obtain the TCU regmap via
+> device_node_to_regmap(), which uses syscon_regmap_config without
+> use_raw_spinlock and therefore protects accesses with a sleeping spinlock=
+_t.
+>
+> ingenic_tcu_gc_unmask_enable_reg() calls regmap_write() under raw_spinloc=
+k
+> gc->lock, and ingenic_tcu_timer_read() and ingenic_tcu_cevt_cb() use the
+> same regmap with IRQs disabled.  If a process-context caller such as
+> drivers/clk/ingenic/tcu.c is preempted holding it, this can deadlock.
+
+This looks correct and with no easy fix. The Ingenic platform maintainer
+is a colleague, so we'll have a chat. :-)
+
+Either we fix it together, or refuse PREEMPT_RT to Ingenic.
+
+> [Severity: Medium]
+> Should bcsr_regs[].lock in arch/mips/alchemy/devboards/bcsr.c be a
+> raw_spinlock_t before enabling PREEMPT_RT on MIPS_ALCHEMY?
+>
+> bcsr_read() and bcsr_write() acquire the sleeping spinlock_t
+> bcsr_regs[].lock, which db1x_pm_enter() calls during suspend with IRQs
+> disabled and db1x_reset() calls from emergency_restart() in hardirq
+> context.
+>
+> On PREEMPT_RT this triggers sleeping-in-atomic splats during suspend or
+> emergency restart, and can deadlock instead of rebooting if a preempted
+> task holds bcsr_regs[BCSR_RESETS].lock.
+
+Yes. Easy fix: make spinlock raw.
+
+> [Severity: High]
+> Does ingenic_intc_of_init() in drivers/irqchip/irq-ingenic.c crash at
+> early boot and break INTC cascading on MACH_INGENIC under PREEMPT_RT?
+>
+> During init_IRQ() -> irqchip_init(), ingenic_intc_of_init() calls
+> request_irq(parent_irq, intc_cascade, IRQF_NO_SUSPEND, ...) without
+> IRQF_NO_THREAD on a parent IRQ from mips_cpu_intc_map() that lacks
+> IRQ_NOTHREAD.
+>
+> Under PREEMPT_RT, forced threading calls kthread_create() while
+> kthreadd_task is still NULL, crashing at boot.  Force-threading
+> intc_cascade() would also cause a level-triggered interrupt storm and
+> call generic_handle_domain_irq() outside hardirq context.
+
+IDK why Sashiko didn't group that with the first finding. Looks like the
+fix is a IRQF_NO_THREAD.
+
+Thanks,
+
+--
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
