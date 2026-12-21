@@ -1,84 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830642;
-	b=AbCehbFTzsQJpym8/8aliw8Gz/JGZSm4/FVLcy18X0/XKdjk1i6SV6dkLJzEUQsI6FLN
-	 kfG3UxS98B7Zq+ykRJG3TFYF8qGlOSxuGZHmBvm8F8uZ7VPNsCIeMOYRdu6FYEjovjoVu
-	 qYMW7Blc1LySmHQonC4TE97amcxczymtGHNPHHDUtmyS+1M9YdIobFdN1iUSQNv8GpGZh
-	 begqfKJ/VbD/htuL+KBzBVbpUkz71AzRWpZkncIarsoXv5qVAi39ZgGWRELgArm5FoA9H
-	 /RGMIYzXzqbhAykV9awmTd+7Gs5F+82OBJRTL7+C8i1v0HS41hp4q78ZNCk90Ttgr4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830642;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aWsNOOljmssJPRiKQmk8vVW+T82cbAR7MC4M6cpxS3I=;
-	b=p860mgjLJwibR5pIuald881PLFPBMszSsrqhGc2zHAmI/NhpTtaNwNEjPizDph7jnEJg
-	 vPf9Icg9+IZVTMwAgiuVu1q3e8VSAuTHavkDWfZj/3hh1pYo+vOGh0VQT6VrujEJbO72V
-	 bUnedH54DSi+LL2n+vXwwEAQS889sfeXu6gyWk9GTLQV0EaJySYKywTAJU49pVyjtDCpA
-	 6OA6Pnrr48YSejTzQp9WgkzvX1Kgub4+0TnhQXgilzRI562mA4lAxv7LG7oO12GgPt2p6
-	 BQNzMFl1uXYL+Yrd1rrl1eV73d4WMl1M1S2D9kB06BIakfEiJbToBeqp6G19Bn86P/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SebymCbt;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.123
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797830649;
+	b=BfeL0QPponBG+fNgEzKwRtd8nbWJycYs8/mJREU9PsWPeJlr9dzdjwGdM6L9aES2rdVy
+	 dmoX5oQDCJAvtkr+EGpnY+jG89hyGEE8ALNsLxDBnFxD+lkEV3713OTA6ANc5o76tqICx
+	 J2YKSzh0ggMlf2bwfiIRZp4fiulpzBL6g/sSkVG8NWItfTHjPiKYabSUMU+j0/KHDgKHV
+	 ZTup835L+LzbTAjoMFVqc6Vt91qDrkHze0/zhXMx87KhRLURe/JeR3CoXvXP6ZkdceGQU
+	 tWIWe/oks8uZU88KINk8YHc7ldrruEkQCoAtQOOzg04ZxgW+NYs0j+pLWhU7Wrbc44g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830649;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FIMxR/Ccu+YixxaVlndK/Myw3ijO5Bggsl60yAIGdV0=;
+	b=eGD+oTPa35xIWODwc0ivZr2rXBH+NPTLxlChFBueNh7iR/OED3gn0D2K72pBcDcUcuJD
+	 1sq8kJOunXUhdhRF+xc/MpAD2p3TymHw1ujKdV0ik/LQZh6nvkGREeN80KHOMJKSde5IF
+	 62FpWTfs8cw8Pl4d+rbiAtYWgtWxRERit5KpsAUAYYv3VYCLPX6npm3/kb7efnCMZgKMo
+	 0uwOmBk8SF+BI3+dyOG9pFmOn4Amtm+C4mV2+UqjGiSIks5o3pkoXGgq3ZeODQK0R7/lt
+	 okrxMIPxipDOZX0qwk3LiTVeMf/qKmHNWfKoCjK7ezSqx3Mlz6ZliNnHcPb5ZLgOa1g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	dkim=pass header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=OCKqVSxZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.123
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023123.outbound.protection.outlook.com [52.101.127.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB90606A333;
-	Mon, 21 Dec 2026 05:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB90606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878C4606A31A;
+	Mon, 21 Dec 2026 05:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SebymCbt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797830641; x=1829366641;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=aWsNOOljmssJPRiKQmk8vVW+T82cbAR7MC4M6cpxS3I=;
-  b=SebymCbtDgn+n/gf8bV18K3nDyGJ04gxcsTu0jcyzpfZQrb53gbJC67j
-   iLN1pDLolc/G+0BXc3TsXSN2vpMpO5osjdJxiG1qyXf9q0SNPkT7MbuJc
-   3AvxYiN4PLNSJAuJn2Ws7iYU12nNzOs9YChFZ6xZmwjxzc/7xzno7GuyZ
-   sPbYGljyn7Z7YDzW4bsFxe1nG0pRiTg9KXFkqDlFNg2MQ4ji07SEzyx8Y
-   +KpxB4r5yGZsxYiIcbrMOKXqrKA3rjDr//2l0IoyTBrSkFGqxQxdBJ8Zz
-   7ayp/C1GXNRwWQyU48l3XhRRCjl6y2hHaj0v1S8POz/JmQXZoepOGufMO
-   Q==;
-X-CSE-ConnectionGUID: 1lz9JnMkRhu/6prYxaUeCA==
-X-CSE-MsgGUID: mAawJYdMS12VG7wezu/+Sg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6882313"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6882313"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:24:01 -0800
-X-CSE-ConnectionGUID: /Oik1wgXRzaxu+rhOj5jfQ==
-X-CSE-MsgGUID: VuEzFBKcRjqH+Teg+wxTZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18511554"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 21:23:57 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfVsI-000000000KN-42wD;
-	Mon, 21 Dec 2026 05:23:54 +0000
-Date: Mon, 21 Dec 2026 06:23:13 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yu-Chun Lin <eleanor.lin@realtek.com>, lee@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, tglx@kernel.org,
-	radu@rendec.net
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, james.tai@realtek.com,
-	cy.huang@realtek.com, stanley_chang@realtek.com,
-	eleanor.lin@realtek.com
-Subject: Re: [PATCH v6 3/6] irqchip/realtek-rtd1319: Add driver for Realtek
- DHC RTD1319 SoC
-Message-ID: <20261221061728.CIEACVAN-lkp@intel.com>
-References: <20261220154408.2351892-4-eleanor.lin@realtek.com>
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=OCKqVSxZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=soYTtVs1N9LmJXNT/Rld8VXGQWTdzaVROUPxX54ETe30CjUIK648ePMMpl1a60B1q/lT9Gd604NUSfvebRqeF4aOCvB4GV9Zklva+8lIhxdPca3MWIboLD1vQdFSpqS2jt1PciGXh4G/YVbaeDbf0kl4PZAxUp+W89ZIKYJ5wZvS674pgJ96PwLtJQiBoKReJt/uxqTy5yBSt0B7d7FZIzGxqq+v9oEvPkZbp6z5xrJiknislCoVRFpweJ6vC7LOrz99urrq6yBctsmFbVN5QGHMqe2RjXwVMe8cL4x+W6ghRraYdtrrWw9D7gt8iukQzue1Yt9Lqi/oCJjLPc511w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FIMxR/Ccu+YixxaVlndK/Myw3ijO5Bggsl60yAIGdV0=;
+ b=Gc1kjFvBuZrmXtp8NIfK2cwnVztu0CeT8g803+wIJLQcyOV3+ZeHRwKOVTwMF81ho8TuDfThiCSrdnKxjpPFyzb8iFG/lejBl7FoLlJserNXlcj8pvSqaktQcVB0olaaGRMq5CiMyZP6FB98MoQqQJCbmeFBuYIAZGDKjfUKgAvcq9MLtOYAabkF9TjR0TGtMLyY7v1fde8RDYBbeE8a16G3M/2Cn/e0XK3wrHNXZwSPfuo6a9uWT0EGYsoTmA1g9nijcpkhFWtG0/jkRr59lS5UoDeqTA7aA9c/j9XKlOmgBadNNjEBbifSCOAH0vnkwMjD5vQBqmA/nsRHoAQ35A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FIMxR/Ccu+YixxaVlndK/Myw3ijO5Bggsl60yAIGdV0=;
+ b=OCKqVSxZs9VnKnjUqKr5phaRVk/SA7+frEzMP4+T8NmXNkLcFgLCwy+Uy+x94/fKkolC6ZYI+aCc+E3luglQUctWBx2MSfQV+nXVoN/pnQmRiN9qVKzQsQxK+bvH798QpsEzsbPkSMeOFhujwbrTFakogRbzTCuaNW5P3stDl03zvsLhRKv/jamAr1xORFQEhR/FwK2+vpR1KIYTPvyOHL149bP1FDGd9NkZ77s3XVJOfE568vglznBSeh+R8LZhb/26m1yaY+uVM4b6RV2XeImzNqB3RvYBkxdGO0+Ic4Oalu/gVTAvRP7dKhSh33Cymo8BT2I7LkCxs6anuTH8Gg==
+Received: from SEYPR06MB5134.apcprd06.prod.outlook.com (2603:1096:101:5a::12)
+ by SEZPR06MB7077.apcprd06.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 05:24:04 +0000
+Received: from SEYPR06MB5134.apcprd06.prod.outlook.com
+ ([fe80::f53d:547a:8c11:fc6c]) by SEYPR06MB5134.apcprd06.prod.outlook.com
+ ([fe80::f53d:547a:8c11:fc6c%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 05:24:04 +0000
+From: Jacky Chou <jacky_chou@aspeedtech.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, "ratbert@faraday-tech.com" <ratbert@faraday-tech.com>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"conor.dooley@microchip.com" <conor.dooley@microchip.com>
+Subject:
+ =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggUkVTRU5EIG5ldC1uZXh0IHY3IDEvN10gZHQtYmlu?=
+ =?utf-8?B?ZGluZ3M6IG5ldDogZnRnbWFjMTAwOiBNYWtlIEFzcGVlZCBjb21wYXRpYmxl?=
+ =?utf-8?Q?s_standalone?=
+Thread-Topic: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
+ Aspeed compatibles standalone
+Thread-Index: AQHdhreGSW6zhtFOq0GlfLhAAFWNIrdY1wiAgA4x46A=
+Date: Mon, 21 Dec 2026 05:24:04 +0000
+Message-ID:
+ <SEYPR06MB5134F4467F30240B80488B7F9D592@SEYPR06MB5134.apcprd06.prod.outlook.com>
+References: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+ <179705013755.3148.16914750160507673059@kernel.org>
+In-Reply-To: <179705013755.3148.16914750160507673059@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: SEYPR06MB5134:EE_|SEZPR06MB7077:EE_
+x-ms-publictraffictype: Email
+client-request-id: 0fcccfe4-5e88-45cc-bc8f-cdb0c8e3840e
+request-id: 678d5501-dc04-46a8-134d-08df5f22a11f
+x-ms-office365-filtering-correlation-id: 678d5501-dc04-46a8-134d-08df5f22a11f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|18002099003|22082099003|38070700021|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261009223027099003|4143699003|5023799004|3023799007;
+x-microsoft-antispam-message-info:
+ 2j2tMNlmVZgEiJMEJLudrNX4NjAEu3Q48yuWDTGM5Y30auQ3wBheq1CcRV9cW7rEhHZkdNzwIBmL32EFIad4zmW7wB7VR1o5JUkU5BODbR7Ix+ygfEN3XbNHPb6HFpig2mUv8DJNswlIF9Gab9hXnQY/MIpbLReZSHJmGaX/k4gjyvM8f+qyn96GNsrU9MTxxcWjlHM7tq9+fddmZEN4OkyfxN3H8qxf1isB+QQTF5ArGyz+KIeSQKkBshe7L5VRMAKzHVYc7D0gDBVcBmX3U4fRoshuzLCRgEIKvR7rry8KWitHA0qxX1Okm1/fGkHBhDnJ4A74MALR5Z2CHrnE3oGlObI40QK7bxXXdMsNEsM9ASL1iiE5yyy4HLWXyNW9nY5WMS31miPRnbJB6Wo4d6Xf4iwZ0vlVCAwHsmEwq3onOjH8yE4YrWbxXSG6lUmvSuYyehBHsuct7ji/rpK1sGT9a7mfkl+5eHXq4XSxrLr/2ccYy+PV7tcrBUGyr19EDqC3WP/7WjcmgZLRi7ug+XZ9I/O0YhslwNatXrxRSaVQtDB/KOz87pO3rD/KNsaQ8oyZb2jxEOncR38czBvTlwwQW3Zffik247PDI0m2fcOA59/+sjpV5R6pC9aLEOE83hR+IqrnlPV7jJUnhY2PBKvpBoyQSBAHRH05Z71ZstY=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261009223027099003)(4143699003)(5023799004)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?VVhTaExPZHlXVEtCUmZQRjdDRjExTUY0NU9FMENxWnNhUWNCb3pSa25vV0tV?=
+ =?utf-8?B?Mjd5YWY3N2tTUkdadUVxYmh3RjBRZ29SaC80WGZNTmxqcm50dDNBMWhwd0VZ?=
+ =?utf-8?B?TVUxTGx5bHB3T1cyYmsxeHRaMEpXU0dBbndKWEJnbmxpTEFrVTRiRjZ2cHVD?=
+ =?utf-8?B?ZnFIWG1CYmhDNU0vRFBRb2dFelVyZ1dmVm5QK20yc2ZyWk80ZHpJemZXQS9w?=
+ =?utf-8?B?N0Jsd0tMSnJqZ3pnUHM3L2RzNjhOcHFoNXJBVGFsbERyeld0TnV0c3VJZmtx?=
+ =?utf-8?B?OEduNWQyc0Vhd1R0UWE0bmQzcUs1QzJWd0JoQSttcC92emRvMnlCd0twRXk2?=
+ =?utf-8?B?RE9vcXhNT21VVU1mMjZORmJ4SmZDNDhiLzBqTXJ4QlozdWdXY3NPdFROZTRz?=
+ =?utf-8?B?ajB6QnkxVElQaGR2WStyWTZRZncveE52R3ZTYi9SVmlHTnpvQ1dUVmw1QTN6?=
+ =?utf-8?B?MUx3UDl5d0RISGtlZko4a2R0UnYrOGF2U1R3eCtpdkRlMHY1TUhxVmlsYWJM?=
+ =?utf-8?B?djBGdWh5NEFKSG9ZbWZFZnpYZm1IVHZEOHBHWE4zSzI4eHJ4TEpqTzAwclBG?=
+ =?utf-8?B?ZmJuMm0vTHg4ZjI1aTJ4blVxR1A1UlYyaGxYWHZja04vVWZtUGdLRk4wcVBu?=
+ =?utf-8?B?b210UGZwSWFxU3UwMXo3UitoN1JTTUQwMkxpaVcyV3lpeXhZK2JBeUJSbm4v?=
+ =?utf-8?B?NmlTTUlPeXpIY2VPZnR4ekJMV25udGdjcWNaU0FVTHlyR0FEaTJRWWsxNG5a?=
+ =?utf-8?B?S0tXM05vMGxUS3FVd2YwMEYrQXNjS3BuZDAyWGxnRmQ4Vms4akRLQUo4L05w?=
+ =?utf-8?B?UGRMeEFVbStMUmk0NTI2R05PQkd1ejJTSG9KRnBrRW9qcjJUNW5BMW9WL0hH?=
+ =?utf-8?B?Mmc2VjU2NlpVUGFiVmhtSVBGNVAza25xZGo3ZUUxNklDSHVERVhSYzVaVlRU?=
+ =?utf-8?B?eHVVTzlmZmhrZ3c3SGcya2FmNkNzOTBnTnNRZHU0cTNXc2ZtYS9OUE01emFP?=
+ =?utf-8?B?OXBEMFdMb09FTTQrRzBFTFFzSFFrNHpxNThzMlFpVzJnR2lLZGRMaURsNDJt?=
+ =?utf-8?B?MFlpOFNqa2h1dGplZ1pUenpSZXh0cHBZTm5NOXRjV0IyOEhFQmpXNUlyQkdT?=
+ =?utf-8?B?dWVCcjI2M1BqV1FZM0w3SXVoSlpleEd1S1UxcUJ2Qzc4RVdQTzNVVHRlZEFy?=
+ =?utf-8?B?RFNxTzdIZzlaZlVPK2pINzlYLzM1SlVQMDUrTlN3STQ4WDIzZ256SWczbzAy?=
+ =?utf-8?B?a1F6WDBBejB1UU1qSVRjNlhseGpGS0NIRlEyd25QRTV3N1FSdUNiaFlZR1NB?=
+ =?utf-8?B?SjZ6b3pzOFgrZUNPalJ0d0NlandVY2s5OTMwblFtcjdKWEs5OFNHUHUyakFB?=
+ =?utf-8?B?WUo1aEUxQkNPUG1GSFExQ3BrdzVIMkNnNEFNQnNkdG1LUDk2TlVwV0paMGZX?=
+ =?utf-8?B?OGFJS1AvYk9MVFpWclAraUdFY3ZmaS96bFJGUm1lME4yOUJ3b3Axek9tSHhi?=
+ =?utf-8?B?WGhFMms4U2p3emQ4UG1CMURPaWNzR01kZzBjSUVYbXNDc0tDbW9WeDByZUtx?=
+ =?utf-8?B?Kys0anFiampLOW9uc0ZFanBZZEM0ZGdlTHUvSnlYK054Uk1nVllwTDdLL3JH?=
+ =?utf-8?B?N0ZyOEhYNUlsbE1TMzRWRE9uUUs2SVJZcDBtQmJmQVVCeTJQZWpvdDZKMjNn?=
+ =?utf-8?B?bnMvRHMwVG52aWxONmpVdnZSbWJRa29tVmNleWFYN00rdnJEVnRrNUp3SVBS?=
+ =?utf-8?B?K2pJcWNDaW1zbzcwVG0rcUZ4b2JMOU1ySGlSeklzb2FBSnFuT0dLN1dkT0ln?=
+ =?utf-8?B?QVBNYUttY2dmK2JDOWUrbFVSV2pJVjVPVnVsNk9CNjRxRWx1YlBWWlhpVmhX?=
+ =?utf-8?B?clVSWndCZGt4Y01zYUx2V2xzWm9kYU0vNlA2Rmwzb0VraEFJK3Q3THJZVFIy?=
+ =?utf-8?B?UDc2emh1eUJaZDZVT3hoeTB2K2tnRThNVDd3MVlaLzlEK3FDM1JrVTJ0Qzdz?=
+ =?utf-8?B?ZXRISFlsR3hNUEtWb0dDSWZSQ3NNUlJFbjdJSnZlK2tDSmZEKzZhK01YclY0?=
+ =?utf-8?B?VTlJQkJ1ditpd0s1d1hENStGUml1YkpLd1dQK2pBaUsvUXNGYk5MSHpuOTg3?=
+ =?utf-8?B?OE5tb1FqY1lTd3RoVVlWRFhDMzZtTlJsbXVoMC9CdTdycTNEQ2FoMEFQYmNl?=
+ =?utf-8?B?N2labFhWZlBwMEphNXlLSHZvYjJaN3hXanhQcHluRzB1RFkwRkV6N0ZCeHAw?=
+ =?utf-8?B?QWx3L2d6MkRNTFZuRUVIMzEyUUV2ZWVNMmxpQ0c2aFdlNXF0VVpSSzJra2wr?=
+ =?utf-8?B?YktNbjlxc0dNRmhORExYcjQzUWFCNUw0Slc4a2hURTJzcExRUFR2QT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,151 +168,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220154408.2351892-4-eleanor.lin@realtek.com>
+X-Exchange-RoutingPolicyChecked:
+	V3Yqd11ZDpgHQvmvNV2PI1sQ9TgPpxJnk+jJvBS4z6BGC3U8rE+bJkOW3sYqZObBgAnNua63NQzSnZ0wG3qpprPOxsKgjvG4rwdSVFjCcZe4nqRHVYIT/WTS6iTTexmgZL7BzptV5NTjgMZDzmzD3ibyf7gLaEF0yld96wTXOnFGleV7EPP3HT3TXl2S02DhGn03nfqKiwV3vUd2KWBSmYMqrs6eHPcbtLR9ZzF14mBNZNxnlYawvTWz6G1SC9Eli4jSkEy7Tv0yIy2ErlgYbvFSu0GfwjXdeQ0so+UtoRsaNubkFNrd7EgmG0DyDPPVHnYRRQE7wWEUydP6qtslow==
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SEYPR06MB5134.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 678d5501-dc04-46a8-134d-08df5f22a11f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 05:24:04.6328
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: NDWxySezx6oMJsyZUywTfGbxbMWnuO6aS1s2qNW+ZhXPM4lAkG38g7Ejm5gG1fLXh9UE8/AgQlot2GXsRI20ELeRr82GA9JbP3LvUaRtGb0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB7077
 
-Hi Yu-Chun,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on tip/irq/core]
-[also build test WARNING on lee-leds/for-leds-next robh/for-next linus/master v7.4 next-20261218]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Chun-Lin/dt-bindings-mfd-Add-RTD1319-and-later-system-controllers/20261220-234403
-base:   tip/irq/core
-patch link:    https://lore.kernel.org/r/20261220154408.2351892-4-eleanor.lin%40realtek.com
-patch subject: [PATCH v6 3/6] irqchip/realtek-rtd1319: Add driver for Realtek DHC RTD1319 SoC
-config: um-randconfig-2000-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221061728.CIEACVAN-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221061728.CIEACVAN-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221061728.CIEACVAN-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   In file included from drivers/irqchip/irq-realtek-intc-common.c:9:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from arch/um/include/asm/hardirq.h:24:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/um/include/asm/io.h:24:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
-         |                                                   ~~~~~~~~~~ ^
-   drivers/irqchip/irq-realtek-intc-common.c:105:2: error: call to undeclared function 'guard_chained_irq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     105 |         guard_chained_irq(chip, desc);
-         |         ^
-   drivers/irqchip/irq-realtek-intc-common.c:382:17: error: call to undeclared function 'devm_irq_domain_create_linear'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     382 |         data->domain = devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-         |                        ^
-   drivers/irqchip/irq-realtek-intc-common.c:382:17: note: did you mean 'irq_domain_create_linear'?
-   include/linux/irqdomain.h:443:34: note: 'irq_domain_create_linear' declared here
-     443 | static inline struct irq_domain *irq_domain_create_linear(struct fwnode_handle *fwnode,
-         |                                  ^
-   drivers/irqchip/irq-realtek-intc-common.c:382:15: error: incompatible integer to pointer conversion assigning to 'struct irq_domain *' from 'int' [-Wint-conversion]
-     382 |         data->domain = devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-         |                      ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     383 |                                                      32 * desc->bank_num,
-         |                                                      ~~~~~~~~~~~~~~~~~~~~
-     384 |                                                      &realtek_intc_domain_ops, data);
-         |                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/irqchip/irq-realtek-intc-common.c:339:22: warning: unused variable 'node' [-Wunused-variable]
-     339 |         struct device_node *node = dev->of_node;
-         |                             ^~~~
-   2 warnings and 3 errors generated.
-
-
-vim +/node +339 drivers/irqchip/irq-realtek-intc-common.c
-
-c7de2a8082672c James Tai 2026-12-20  334  
-c7de2a8082672c James Tai 2026-12-20  335  int realtek_intc_probe(struct platform_device *pdev, const struct realtek_intc_desc *desc)
-c7de2a8082672c James Tai 2026-12-20  336  {
-c7de2a8082672c James Tai 2026-12-20  337  	struct realtek_intc_data *data;
-c7de2a8082672c James Tai 2026-12-20  338  	struct device *dev = &pdev->dev;
-c7de2a8082672c James Tai 2026-12-20 @339  	struct device_node *node = dev->of_node;
-c7de2a8082672c James Tai 2026-12-20  340  	void __iomem *regs;
-c7de2a8082672c James Tai 2026-12-20  341  	struct resource *res;
-c7de2a8082672c James Tai 2026-12-20  342  	unsigned int total_subset_num = 0;
-c7de2a8082672c James Tai 2026-12-20  343  	int ret, parent_irq = 0;
-c7de2a8082672c James Tai 2026-12-20  344  
-c7de2a8082672c James Tai 2026-12-20  345  	for (unsigned int i = 0; i < desc->bank_num; i++)
-c7de2a8082672c James Tai 2026-12-20  346  		total_subset_num += desc->banks[i].subset_num;
-c7de2a8082672c James Tai 2026-12-20  347  
-c7de2a8082672c James Tai 2026-12-20  348  	data = devm_kzalloc(dev, struct_size(data, subset_data, total_subset_num),
-c7de2a8082672c James Tai 2026-12-20  349  			    GFP_KERNEL);
-c7de2a8082672c James Tai 2026-12-20  350  	if (!data)
-c7de2a8082672c James Tai 2026-12-20  351  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  352  
-c7de2a8082672c James Tai 2026-12-20  353  	data->saved_en = devm_kcalloc(dev, desc->bank_num, sizeof(*data->saved_en), GFP_KERNEL);
-c7de2a8082672c James Tai 2026-12-20  354  	if (!data->saved_en)
-c7de2a8082672c James Tai 2026-12-20  355  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  356  
-c7de2a8082672c James Tai 2026-12-20  357  	data->wake_active = devm_kcalloc(dev, desc->bank_num, sizeof(*data->wake_active),
-c7de2a8082672c James Tai 2026-12-20  358  					 GFP_KERNEL);
-c7de2a8082672c James Tai 2026-12-20  359  	if (!data->wake_active)
-c7de2a8082672c James Tai 2026-12-20  360  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  361  
-c7de2a8082672c James Tai 2026-12-20  362  	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-c7de2a8082672c James Tai 2026-12-20  363  	if (!res) {
-c7de2a8082672c James Tai 2026-12-20  364  		dev_err(dev, "Failed to get memory resource\n");
-c7de2a8082672c James Tai 2026-12-20  365  		return -EINVAL;
-c7de2a8082672c James Tai 2026-12-20  366  	}
-c7de2a8082672c James Tai 2026-12-20  367  
-c7de2a8082672c James Tai 2026-12-20  368  	regs = devm_ioremap(dev, res->start, resource_size(res));
-c7de2a8082672c James Tai 2026-12-20  369  	if (!regs) {
-c7de2a8082672c James Tai 2026-12-20  370  		dev_err(dev, "Failed to ioremap shared memory\n");
-c7de2a8082672c James Tai 2026-12-20  371  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  372  	}
-c7de2a8082672c James Tai 2026-12-20  373  
-c7de2a8082672c James Tai 2026-12-20  374  	data->base = devm_regmap_init_mmio(dev, regs, &realtek_intc_regmap_config);
-c7de2a8082672c James Tai 2026-12-20  375  	if (IS_ERR(data->base)) {
-c7de2a8082672c James Tai 2026-12-20  376  		dev_err(dev, "Failed to init regmap\n");
-c7de2a8082672c James Tai 2026-12-20  377  		return PTR_ERR(data->base);
-c7de2a8082672c James Tai 2026-12-20  378  	}
-c7de2a8082672c James Tai 2026-12-20  379  
-c7de2a8082672c James Tai 2026-12-20  380  	data->desc = desc;
-c7de2a8082672c James Tai 2026-12-20  381  
-c7de2a8082672c James Tai 2026-12-20 @382  	data->domain = devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-c7de2a8082672c James Tai 2026-12-20  383  						     32 * desc->bank_num,
-c7de2a8082672c James Tai 2026-12-20  384  						     &realtek_intc_domain_ops, data);
-c7de2a8082672c James Tai 2026-12-20  385  	if (!data->domain)
-c7de2a8082672c James Tai 2026-12-20  386  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  387  
-c7de2a8082672c James Tai 2026-12-20  388  	for (unsigned int i = 0; i < desc->bank_num; i++) {
-c7de2a8082672c James Tai 2026-12-20  389  		const struct realtek_intc_info *info = &desc->banks[i];
-c7de2a8082672c James Tai 2026-12-20  390  
-c7de2a8082672c James Tai 2026-12-20  391  		for (unsigned int j = 0; j < info->subset_num; j++) {
-c7de2a8082672c James Tai 2026-12-20  392  			ret = realtek_intc_subset(pdev, data, i, j, parent_irq);
-c7de2a8082672c James Tai 2026-12-20  393  			if (ret < 0) {
-c7de2a8082672c James Tai 2026-12-20  394  				dev_err(dev, "failed to init bank %u subset %u: %d\n",
-c7de2a8082672c James Tai 2026-12-20  395  					i, j, ret);
-c7de2a8082672c James Tai 2026-12-20  396  				goto irq_domain_cleanup;
-c7de2a8082672c James Tai 2026-12-20  397  			}
-c7de2a8082672c James Tai 2026-12-20  398  
-c7de2a8082672c James Tai 2026-12-20  399  			parent_irq++;
-c7de2a8082672c James Tai 2026-12-20  400  		}
-c7de2a8082672c James Tai 2026-12-20  401  	}
-c7de2a8082672c James Tai 2026-12-20  402  
-c7de2a8082672c James Tai 2026-12-20  403  	platform_set_drvdata(pdev, data);
-c7de2a8082672c James Tai 2026-12-20  404  
-c7de2a8082672c James Tai 2026-12-20  405  	return 0;
-c7de2a8082672c James Tai 2026-12-20  406  
-c7de2a8082672c James Tai 2026-12-20  407  irq_domain_cleanup:
-c7de2a8082672c James Tai 2026-12-20  408  	realtek_intc_teardown_irqs(data, dev, parent_irq);
-c7de2a8082672c James Tai 2026-12-20  409  
-c7de2a8082672c James Tai 2026-12-20  410  	return ret;
-c7de2a8082672c James Tai 2026-12-20  411  }
-c7de2a8082672c James Tai 2026-12-20  412  EXPORT_SYMBOL_GPL(realtek_intc_probe);
-c7de2a8082672c James Tai 2026-12-20  413  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+PiBbU2V2ZXJpdHk6IExvd10NCj4gV2l0aCB0aGUgZmxhdCBlbnVtLCB0aGUgdHdvLXN0cmluZyAi
+YXNwZWVkLGFzdFhYWFgtbWFjIiwgImZhcmFkYXksZnRnbWFjMTAwIg0KPiBmb3JtIG5vIGxvbmdl
+ciB2YWxpZGF0ZXMuIEV2ZXJ5IGluLXRyZWUgQXNwZWVkIE1BQyBub2RlIHN0aWxsIHVzZXMgdGhh
+dCBmb3JtLg0KPiANCj4gYXJjaC9hcm0vYm9vdC9kdHMvYXNwZWVkL2FzcGVlZC1nNC5kdHNpICht
+YWMwLCBtYWMxKToNCj4gICAgIGNvbXBhdGlibGUgPSAiYXNwZWVkLGFzdDI0MDAtbWFjIiwgImZh
+cmFkYXksZnRnbWFjMTAwIjsNCj4gDQo+IGFyY2gvYXJtL2Jvb3QvZHRzL2FzcGVlZC9hc3BlZWQt
+ZzUuZHRzaSAobWFjMCwgbWFjMSk6DQo+ICAgICBjb21wYXRpYmxlID0gImFzcGVlZCxhc3QyNTAw
+LW1hYyIsICJmYXJhZGF5LGZ0Z21hYzEwMCI7DQo+IA0KPiBhcmNoL2FybS9ib290L2R0cy9hc3Bl
+ZWQvYXNwZWVkLWc2LmR0c2kgKG1hYzAgdG8gbWFjMyk6DQo+ICAgICBjb21wYXRpYmxlID0gImFz
+cGVlZCxhc3QyNjAwLW1hYyIsICJmYXJhZGF5LGZ0Z21hYzEwMCI7DQo+IA0KPiBXb24ndCBkdGJz
+X2NoZWNrIG5vdyBmYWlsIGZvciBldmVyeSBBU1QyNDAwLzI1MDAvMjYwMCBib2FyZCB1bnRpbA0K
+PiB0aGVzZSAuZHRzaSBmaWxlcyBhcmUgdXBkYXRlZD8NCj4gDQo+IFJ1bnRpbWUgYmluZGluZyBp
+cyBub3QgYWZmZWN0ZWQsIGJlY2F1c2UgZnRnbWFjMTAwX29mX21hdGNoIHN0aWxsIGhhcw0KPiBw
+ZXItU29DIGVudHJpZXMuIFRoZSBwbGFuIHRvIGZpeCB0aGUgLmR0c2kgZmlsZXMgdGhyb3VnaCB0
+aGUgQXNwZWVkIHRyZWUgb25seQ0KPiBhcHBlYXJzIGluIHRoZSBub3RlIGJlbG93IHRoZSAtLS0s
+IHNvIHRoZSBjb21taXQgbWVzc2FnZSBkb2VzIG5vdCByZWNvcmQgdGhpcy4NCj4gDQo+IENvdWxk
+IHRoZSBjb21taXQgbWVzc2FnZSBtZW50aW9uIGl0Pw0KPiANCg0KQ29ycmVjdCwgYW5kIHRoaXMg
+d2FzIGFscmVhZHkgZGlzY3Vzc2VkIHdpdGggUm9iIEhlcnJpbmcgaW4gdGhpcw0KdGhyZWFkIFsx
+XTogdGhlIGJpbmRpbmcgYW5kIHRoZSAuZHRzaSBjaGFuZ2VzIGRvbid0IHNoYXJlIGEgdHJlZSwg
+YnV0DQpzaG91bGQgbGFuZCBpbiB0aGUgc2FtZSBjeWNsZS4gVGhhdCBjb21wYW5pb24gc2VyaWVz
+IGhhcyBub3cgYmVlbg0Kc2VudCB0byB0aGUgQXNwZWVkL2FybS1zb2MgdHJlZSBbMl0sIGRyb3Bw
+aW5nIHRoZSByZWR1bmRhbnQNCiJmYXJhZGF5LGZ0Z21hYzEwMCIgZmFsbGJhY2sgZnJvbSBhc3Bl
+ZWQtZzQvZzUvZzYuZHRzaS4gVmVyaWZpZWQgd2l0aA0KZHQtdmFsaWRhdGUgYWdhaW5zdCB0aGUg
+dXBkYXRlZCBiaW5kaW5nIHRoYXQgYWxsIDggYWZmZWN0ZWQgTUFDIG5vZGVzDQooMnggQVNUMjQw
+MCwgMnggQVNUMjUwMCwgNHggQVNUMjYwMCkgcGFzcyBjbGVhbmx5IG9uY2UgdGhhdCBzZXJpZXMN
+CmFwcGxpZXMuIFdpbGwgYWxzbyB1cGRhdGUgdGhlIGNvbW1pdCBtZXNzYWdlIHRvIHJlY29yZCB0
+aGlzIHBsYW4sIHBlcg0KeW91ciBzdWdnZXN0aW9uLg0KDQpbMV0gaHR0cHM6Ly9sb3JlLmtlcm5l
+bC5vcmcvci8yMDI2MTIwODEzNTQ1NS5HQTM3NTEyNzEtcm9iaEBrZXJuZWwub3JnLw0KWzJdIGh0
+dHBzOi8vbG9yZS5rZXJuZWwub3JnL3IvMjAyNjEyMjEtYjQtZml4LWZ0Z21hYzEwMC1jb21wYXQt
+djEtMC1hMjkyODdmOWY3NjRAYXNwZWVkdGVjaC5jb20vDQoNCj4gDQo+IFtTZXZlcml0eTogTWVk
+aXVtXQ0KPiBEb2VzIHRoaXMgbGFzdCBpZiBhbHNvIG1hdGNoIG5vZGVzIHRoYXQgaGF2ZSBubyBj
+bG9ja3MgcHJvcGVydHk/IFRoZSBpZiBoYXMgbm8NCj4gcmVxdWlyZWQ6IFtjbG9ja3NdLCBhbmQg
+aW4gSlNPTiBTY2hlbWEgYSBwcm9wZXJ0aWVzIGNvbmRpdGlvbiBwYXNzZXMgd2hlbiB0aGUNCj4g
+cHJvcGVydHkgaXMgYWJzZW50Lg0KPiANCj4gRm9yIGEgcGxhaW4gY29tcGF0aWJsZSA9ICJmYXJh
+ZGF5LGZ0Z21hYzEwMCIgbm9kZSwgdGhlIGJsb2NrIGFib3ZlIGZvcmJpZHMNCj4gY2xvY2tzIGFu
+ZCBjbG9jay1uYW1lcy4gQ2xvY2tzIGlzIHRoZXJlZm9yZSBhbHdheXMgYWJzZW50LCBzbyB0aGlz
+IGlmIGFsd2F5cw0KPiBtYXRjaGVzIGFuZCBtYWtlcyBjbG9jay1uYW1lcyByZXF1aXJlZC4gVGhl
+IGJsb2NrIGFib3ZlIGZvcmJpZHMNCj4gY2xvY2stbmFtZXMsIHNvIHRoZSB0d28gcnVsZXMgY29u
+dHJhZGljdCBlYWNoIG90aGVyLg0KPiANCj4gVGhhdCBzZWVtcyB0byBtZWFuIG5vIGZhcmFkYXks
+ZnRnbWFjMTAwIG5vZGUgY2FuIHBhc3MgZHRic19jaGVjay4gVGhpcw0KPiBpbmNsdWRlcyBhIG5v
+ZGUgdGhhdCBmb2xsb3dzIHRoZSBjb21taXQgbWVzc2FnZSdzICJ0aGUgcGxhaW4NCj4gZmFyYWRh
+eSxmdGdtYWMxMDAgY29tcGF0aWJsZSB0YWtlcyBub25lIi4NCj4gDQo+IFRoZSBkcml2ZXIgc3Rp
+bGwgYmluZHMgdGhhdCBjb21wYXRpYmxlIG9uIGl0cyBvd24gdGhyb3VnaCBmdGdtYWMxMDBfb2Zf
+bWF0Y2guDQo+IGZ0Z21hYzEwMF9wcm9iZSgpIG9ubHkgY2FsbHMgZnRnbWFjMTAwX3NldHVwX2Ns
+aygpIHdoZW4gcHJpdi0+aXNfYXNwZWVkIGlzDQo+IHNldCwgc28gYSBub2RlIHdpdGhvdXQgY2xv
+Y2tzIGlzIHZhbGlkLg0KPiANCj4gVGhlIGV4YW1wbGVzIG9ubHkgY292ZXIgYXNwZWVkLGFzdDI1
+MDAtbWFjLCBzbyBkdF9iaW5kaW5nX2NoZWNrIGRvZXNuJ3QNCj4gY2F0Y2ggdGhpcy4gVGhlIGJs
+b2NrIGlzIHVuY2hhbmdlZCBhdCB0aGUgZW5kIG9mIHRoZSBzZXJpZXMsIHdoZXJlIG9ubHkNCj4g
+YXNwZWVkLGFzdDI3MDAtbWFjIGlzIGFkZGVkIHRvIHRoZSBuZWlnaGJvdXJpbmcgbGlzdHMuDQo+
+IA0KPiBXb3VsZCBhZGRpbmcgcmVxdWlyZWQ6IFtjbG9ja3NdIHRvIHRoZSBpZiBmaXggdGhpcz8g
+cWNhLHFjYTcwMDAueWFtbCBhbmQNCj4gcWNvbSxpcGEueWFtbCBhbHJlYWR5IGRvIHRoYXQuDQo+
+IA0KDQpDb25maXJtZWQsIHRoaXMgaXMgYSByZWFsIGJ1Zywgbm90IGEgZmFsc2UgcG9zaXRpdmUu
+IFZlcmlmaWVkIHdpdGgNCmR0LXZhbGlkYXRlOiBhIHBsYWluICJmYXJhZGF5LGZ0Z21hYzEwMCIg
+bm9kZSAobm8gY2xvY2tzIHByb3BlcnR5KQ0KZmFpbHMgd2l0aCAiJ2Nsb2NrLW5hbWVzJyBpcyBh
+IHJlcXVpcmVkIHByb3BlcnR5IiB1bmRlciB0aGUgY3VycmVudA0Kc2NoZW1hLCB3aGljaCBkaXJl
+Y3RseSBjb250cmFkaWN0cyB0aGUgZWFybGllciBydWxlIHRoYXQgZm9yYmlkcw0KY2xvY2tzL2Ns
+b2NrLW5hbWVzIGZvciB0aGF0IHNhbWUgY29tcGF0aWJsZS4NCg0KRml4ZWQgYnkgYWRkaW5nIGBy
+ZXF1aXJlZDogW2Nsb2Nrc11gIHRvIHRoYXQgaWYsIGV4YWN0bHkgYXMgc3VnZ2VzdGVkLg0KUmUt
+dmVyaWZpZWQgd2l0aCBkdC12YWxpZGF0ZTogdGhlIHBsYWluIGZhcmFkYXksZnRnbWFjMTAwIG5v
+ZGUgbm93DQp2YWxpZGF0ZXMgY2xlYW5seSwgYW5kIHRoZSB0d28tY2xvY2sgYXNwZWVkLGFzdDI2
+MDAtbWFjIGNhc2Ugc3RpbGwNCmNvcnJlY3RseSByZXF1aXJlcyBjbG9jay1uYW1lcy4gV2lsbCBj
+YXJyeSB0aGlzIGZpeCBpbnRvIHRoZSBuZXh0DQpyZXZpc2lvbiBvZiB0aGUgc2VyaWVzLg0KDQpw
+dy1ib3Q6IGNyDQo=
