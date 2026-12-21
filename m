@@ -1,87 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857686;
-	b=rDORGa7zKqNEiE5TXNd8ZSo82xS0Pt7k7QBODz6CcbGVCuKyCKROUCOEpdg3dUiM72o5
-	 Squsxouj8kH/R/or1gNvzwM4q2LfhP24UQXuwgj0NlgsWmp4sWu7I7GPnYve4cLURWO6K
-	 iuP16P4M82J1vuUl+9249QLvVZLeHU3INq/gIpwawp2UMsyo1ahS2tBBBk4HpxZUXXYn0
-	 zNySIM6TuGc1fXkRD7nRcdVxp58Fg7LbE5ji+ZKpjRKWCowu3/8nhIsKs3oJjS1w7uF9E
-	 l/eSnBxjXJIy2dU/Xujmh0QyCG4309vGC5TtTTd02F2cr38G+c/03zNA2QAuIRKi9xw==
+	t=1797857789;
+	b=ybfqdcobX/zhPTK+eaMbVCPFO/IqumP4r179fYEB1mpZ+6cZbm1N/3lnpkUnTsqQGwZJ
+	 upNKzo9UvipDb0BH7WwV69SLykobMS1ldyro9pTLVIc6E7zLoPI1up+qHDmKRmTNJhmfI
+	 K2fHoh1oH4+3UpcCltJu5yVQXxUT9MKGTPlt56jwi4kgCwAiTXefsGJARjfLgpa+NMSat
+	 2K8xJDngkg63jUfBS2JBN2PQv/7VEumIh34MkaAGU9poujvezoeS5MsdplpRH6Ua0O47D
+	 zSK9T0Qi/vnVwpQzaBMeVyffURBvehe5VLgChczIkAe+LltC9YnMHIoGzJeB9Ajt/3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857686;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EAIw1OGjznXYin/bYmNwHbdxcvKApNZlSJz/GpDss/Q=;
-	b=u/4mXXS++f6HpmmBYeV5WoRgy80sHNtzsAaphsZkSBog71zrsWsg1Trqhac9ObYyUA9F
-	 aUUa02txPaWx8dJWW/w1kMz+DmDB8ZaNE2qxZIGNsB36Wy89Opr01tNZOeEGGO5MKePh8
-	 yTxt3FA9VNA2GKMUIWnxfyPdEfacGZ0SfYrUre9lS8FEYwujvBMDn6/WKGvBtqTS+b43T
-	 /Rmod3sgvNh0EXgERwzAhJetxjVOSLSGlFQxb7+LM6vHDfdWRYe/eA2Ns0u3I6Y2MVUrX
-	 DnBvNSQdZ9v8BH1wEl1NE8Y/eCmga13pA9qjKyBczcaU3HSQ2BerDu0MeoVD1ZizQsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857789;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MmlYTtHnY9wlI52kdZauSCEd0k871bgpw9gdu+LGyyo=;
+	b=nlE44DCBsTvuZztm1XTTMdxiWYC1AUV6dndLaakl8Aicv/qb1WlUmqCUh9AoRnHiiDQP
+	 ZMzePvdUz2MJcDf6D5kU6QGBkXiK81rRtbk45lW7SPiz4004aRYPgzIveB0KUzWNLMuhU
+	 kB1vMnd+Kxj/QCCerGThdcAObQvhAs5ngVZK10WYzG1AKxqw1v+Ekntee6JzdwnrNSrhq
+	 GRQFOe8o55+OqEW3+OtwkoJJrCisJjkI8ePMdynKimldC07a+TiWPm2AMFjkZidbvRPpJ
+	 pzFpmux/CcfhdG/9oMZ8NrKx/LVJBfbeGeLpHL5E6gvvs82xjwdsYryqGGa3vnPu74Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJ5BN3e0;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA18606A31A;
-	Mon, 21 Dec 2026 12:54:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA18606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jX+xpUEw;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB81D606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB81D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJ5BN3e0
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jX+xpUEw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797857685; x=1829393685;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=EAIw1OGjznXYin/bYmNwHbdxcvKApNZlSJz/GpDss/Q=;
-  b=PJ5BN3e0kAyozsjMeAG8wwiC10SpJ1PkyxoLwnNfWVhpASVDNbtWm/sN
-   h7Ry5Ph1YMx1CC3J0DKVHx+Gy3bvhoHOFF0lgkPUjHs6e6cUnvyv8QeKa
-   eq6JYz5VtFnps0smn1PFAQxzOepsZ4RGKDwRJ0jUz0H+F5tli4ScVeqrZ
-   9e450WJ5WeDoda6YBodols0U/DzKLrjEQSKo6uuPSAjmYWMzwg0PXMKWZ
-   hPfJlrok/fcI0Ve4/Gt3jKlhxv6e2bxwEN8XHE3LjdexUK5gEx/MkNbpO
-   s00qwnksj9FPirPfDSDYFyQoGZZAB4ErNa6Bmrbr4XpKNftUV+JdTmHYF
-   g==;
-X-CSE-ConnectionGUID: JF+qvczOSLaGNoYuy57NvQ==
-X-CSE-MsgGUID: DCyvpNKtSACogEV3ciw25g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6831621"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6831621"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:54:45 -0800
-X-CSE-ConnectionGUID: zrsSeCY8ROGNgxNMe8JvVQ==
-X-CSE-MsgGUID: Gg3TrgHqT+Ou7OlHNzXTSg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18891509"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 21 Dec 2026 04:54:42 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfcuV-000000000P9-0WAF;
-	Mon, 21 Dec 2026 12:54:39 +0000
-Date: Mon, 21 Dec 2026 13:53:47 +0100
-From: kernel test robot <lkp@intel.com>
-To: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Hans de Goede <hansg@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-	Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-Subject: Re: [PATCH 5/5] power: supply: max17042_battery: Read the
- temperature from an io-channel
-Message-ID: <20261221134828.im6phNma-lkp@intel.com>
-References: <20261221-b4-max17042-v1-5-90ae61a26cc5@enser.io>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=MmlYTtHnY9wlI52kdZauS
+	CEd0k871bgpw9gdu+LGyyo=; b=jX+xpUEwSLEqGqJBkaIsXBT2PHk7I8OQ9oOWQ
+	4DxCwTuN90w6ZJJIpizZm5k/0MOyXtLRjqAwyjDSVIDqitXiog7ecqRlsXccj1Wd
+	VIZLJubelV6rxLjE6N7i1/Aw+IwboHa0c1tW/SRGMy+TNxmGZbRK4dT3RDSb4AeJ
+	oHUqZ4=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgAnHBf3ISlrPDyLAA--.51963S2;
+	Mon, 21 Dec 2026 20:56:23 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAHtFnxISlrhXMxAQ--.46896S2;
+	Mon, 21 Dec 2026 20:56:18 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>
+Cc: Ira Weiny <iweiny@kernel.org>, nvdimm@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] nvdimm/bus: never run nd_async_device_unregister() inline
+Date: Mon, 21 Dec 2026 20:56:11 +0800
+Message-ID: <179785777145.243232.2582849879419517359@whu.edu.cn>
+In-Reply-To: <179782980660.186134.17638367655845171366@whu.edu.cn>
+References: <179782980660.186134.17638367655845171366@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,35 +67,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221-b4-max17042-v1-5-90ae61a26cc5@enser.io>
+X-CM-TRANSID:Bw4BCgAnHBf3ISlrPDyLAA--.51963S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3XFy5GF1rCFyUAF43tr43ZFb_yoW7Wr17pF
+	45Ja45KrW8Xr4DWa1rua1DZFyfKw18GF13Z34Ig3s093s8JFyvq3yvvFy2yFZ5u3y7CF40
+	vrW5Jrs3CFWUAr7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGsn9OU23wAAsw
 
-Hi Erik,
+nd_device_unregister(dev, ND_ASYNC) is called from sysfs store paths
+(such as size_store() and nd_namespace_store()) while holding both
+device_lock(dev) and nvdimm_bus->reconfig_mutex via nvdimm_bus_lock().
+It currently queues nd_async_device_unregister() via
+async_schedule_domain(), which allocates an async_entry with GFP_ATOMIC
+and falls back to running the callback synchronously inline when
+allocation fails or pending async work exceeds MAX_WORK.
 
-kernel test robot noticed the following build errors:
+If async_schedule_domain() falls back to synchronous execution,
+nd_async_device_unregister() calls nvdimm_bus_lock(dev) while
+reconfig_mutex is already held, triggering an immediate recursive
+self-deadlock (reproduced in QEMU with GFP_ATOMIC slab failure injection
+and lockdep enabled).
 
-[auto build test ERROR on 1c7085b7b1c1af7a491a7c8275f02acb853e4045]
+Queue ND_ASYNC unregistration onto a dedicated WQ_UNBOUND workqueue
+using GFP_KERNEL | __GFP_NOFAIL so unregistration never falls back to
+inline execution, flush that workqueue in nd_synchronize(), and destroy
+it in nvdimm_bus_exit() after driver_unregister() and before
+class_unregister() and bus_unregister().
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Erik-Peterson-via-B4-Relay/power-supply-max17042_battery-Treat-a-missing-platform-IRQ-as-no-IRQ/20261221-074825
-base:   1c7085b7b1c1af7a491a7c8275f02acb853e4045
-patch link:    https://lore.kernel.org/r/20261221-b4-max17042-v1-5-90ae61a26cc5%40enser.io
-patch subject: [PATCH 5/5] power: supply: max17042_battery: Read the temperature from an io-channel
-config: microblaze-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221134828.im6phNma-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221134828.im6phNma-lkp@intel.com/reproduce)
+Fixes: 4d88a97aa9e8 ("libnvdimm, nvdimm: dimm driver and base libnvdimm device-driver infrastructure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221134828.im6phNma-lkp@intel.com/
+Thank you for the feedback on v1.  Here is v2 addressing the review
+comments.  Please let me know if you have any further suggestions.
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+Thank you very much for your time and review.
 
->> ERROR: modpost: drivers/power/supply/max17042_battery.ko: symbol 'iio_read_channel_processed' undefined!
->> ERROR: modpost: drivers/power/supply/max17042_battery.ko: symbol 'devm_iio_channel_get' undefined!
+Best regards,
+Keqin Zhang
 
+Changes in v2:
+- Destroy nd_async_wq in nvdimm_bus_exit() after
+  driver_unregister(&nd_bus_driver.drv) and before class_unregister() and
+  bus_unregister(), preventing work items queued by a racing sysfs store
+  from running after the bus and class are torn down.
+- Drop WQ_MEM_RECLAIM from alloc_workqueue("nd_async", WQ_UNBOUND, 0),
+  since GFP_KERNEL | __GFP_NOFAIL allocation does not provide memory
+  reclaim forward-progress guarantees.
+ drivers/nvdimm/bus.c | 35 +++++++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
+index 45b7d756e39a..fca359bea10d 100644
+--- a/drivers/nvdimm/bus.c
++++ b/drivers/nvdimm/bus.c
+@@ -11,6 +11,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/fcntl.h>
+ #include <linux/async.h>
++#include <linux/workqueue.h>
+ #include <linux/ndctl.h>
+ #include <linux/sched.h>
+ #include <linux/cpu.h>
+@@ -476,10 +477,17 @@ static int nvdimm_bus_match(struct device *dev, const struct device_driver *drv)
+ }
+ 
+ static ASYNC_DOMAIN_EXCLUSIVE(nd_async_domain);
++static struct workqueue_struct *nd_async_wq;
++
++struct nd_async_work {
++	struct work_struct work;
++	struct device *dev;
++};
+ 
+ void nd_synchronize(void)
+ {
+ 	async_synchronize_full_domain(&nd_async_domain);
++	flush_workqueue(nd_async_wq);
+ }
+ EXPORT_SYMBOL_GPL(nd_synchronize);
+ 
+@@ -497,9 +505,12 @@ static void nd_async_device_register(void *d, async_cookie_t cookie)
+ 		put_device(parent);
+ }
+ 
+-static void nd_async_device_unregister(void *d, async_cookie_t cookie)
++static void nd_async_device_unregister(struct work_struct *work)
+ {
+-	struct device *dev = d;
++	struct nd_async_work *aw = container_of(work, struct nd_async_work, work);
++	struct device *dev = aw->dev;
++
++	kfree(aw);
+ 
+ 	/* flush bus operations before delete */
+ 	nvdimm_bus_lock(dev);
+@@ -555,7 +566,9 @@ void nd_device_unregister(struct device *dev, enum nd_async_mode mode)
+ 	bool killed;
+ 
+ 	switch (mode) {
+-	case ND_ASYNC:
++	case ND_ASYNC: {
++		struct nd_async_work *aw;
++
+ 		/*
+ 		 * In the async case this is being triggered with the
+ 		 * device lock held and the unregistration work needs to
+@@ -565,10 +578,13 @@ void nd_device_unregister(struct device *dev, enum nd_async_mode mode)
+ 		if (!kill_device(dev))
+ 			return;
+ 
++		aw = kmalloc_obj(*aw, GFP_KERNEL | __GFP_NOFAIL);
++		aw->dev = dev;
++		INIT_WORK(&aw->work, nd_async_device_unregister);
+ 		get_device(dev);
+-		async_schedule_domain(nd_async_device_unregister, dev,
+-				&nd_async_domain);
++		queue_work(nd_async_wq, &aw->work);
+ 		break;
++	}
+ 	case ND_SYNC:
+ 		/*
+ 		 * In the sync case the device is being unregistered due
+@@ -1286,9 +1302,13 @@ int __init nvdimm_bus_init(void)
+ {
+ 	int rc;
+ 
++	nd_async_wq = alloc_workqueue("nd_async", WQ_UNBOUND, 0);
++	if (!nd_async_wq)
++		return -ENOMEM;
++
+ 	rc = bus_register(&nvdimm_bus_type);
+ 	if (rc)
+-		return rc;
++		goto err_bus;
+ 
+ 	rc = register_chrdev(0, "ndctl", &nvdimm_bus_fops);
+ 	if (rc < 0)
+@@ -1318,6 +1338,8 @@ int __init nvdimm_bus_init(void)
+ 	unregister_chrdev(nvdimm_bus_major, "ndctl");
+  err_bus_chrdev:
+ 	bus_unregister(&nvdimm_bus_type);
++ err_bus:
++	destroy_workqueue(nd_async_wq);
+ 
+ 	return rc;
+ }
+@@ -1325,6 +1347,7 @@ int __init nvdimm_bus_init(void)
+ void nvdimm_bus_exit(void)
+ {
+ 	driver_unregister(&nd_bus_driver.drv);
++	destroy_workqueue(nd_async_wq);
+ 	class_unregister(&nd_class);
+ 	unregister_chrdev(nvdimm_bus_major, "ndctl");
+ 	unregister_chrdev(nvdimm_major, "dimmctl");
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
