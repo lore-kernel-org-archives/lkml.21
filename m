@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865105;
-	b=E50z5T6O0ptoQPpTDyAoHkWXEvDDFPOpHCL9VFW6KT5hoOI1hhwAse0Ww2CEvoB4qrIz
-	 k0Wg/r06sKOTDvFCZkfPaqom0nG4jZXjisrF0QVBLd8G3EgbuYV2K5oLIV34Sq0e4MxH8
-	 y8xLwzQlYicsqd8O2JPPqhSVMG6gp3zPESa0BFfmQQEEOtA+o/MAoHunSxhha8ZkI8cUC
-	 8e9CVqlMHdHLAbisfELFfmWgeqjUaIfYAyMMIG3SruWYkoyzC2VRqiQ86uLHEFmAGSJ7H
-	 oDVrMoXHYXQ8S4bwUXPlS/N9UWKOjwx0cArA2wUoMQvKe4gevRidf1an+B4yjwPtHQw==
+	t=1797865110;
+	b=RsSCzyCipGDTuA8cHiumOMbM4pIKLHJwwQ3BPHsqZ9GMLiaw6S//nCvIozbjT4OQeaZU
+	 s7CfJOvPvvUSTJfaUs7latPHd6QUlg9vLn5K195LzvMRT9EzhDdVl5jWbLxvP61m8+bA/
+	 e+dc9WLvVlzs5lHdGmmjJFG+bhnVheNVHj7GepQyh58XyKtsialxT5DK9Rg/dxjVelvsh
+	 vUR0ixNfP4wIpcxVD1Dc58xF4bO//X8BUihORlccOnTf5nJU9wdkQeFBV8u8EqXU9k8M/
+	 1v6+q7ZLSgxL3LEbis5B9WgEguo8bBjzGcJpG06mc83lIiaOkdt1kXA7tcGYbX6bLlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=WGjSUx47ovoeqW9PvKj98uB43GXsc6ZICLNrGxw4D70=;
-	b=rB8nvJj0G62Irfj3NGbl1PmSlOvUOopASFqyVhB+Ec0jmeOhJgHt6p5pPrbkyTOfioj7
-	 pHwLnSwfw3bgbZJGi4fPz8h+ve65HRhbdQrtJB+vJvdxggEpytuF1CNRiiFlSIDdghz0F
-	 56vGOeq8WKJPhvtrLGIWhwnlhV7q71I/dnwNx5uj37xrDn/B5WDAllXwnqZqElxmAfw5O
-	 uzn8i2rd7Tvpqo+C1LViv3BN8v5zSiYTOCKy3LvyAglr93p9PtAWmpF9ExZ2oXQrbnWB/
-	 ds+XAKgtP14Rhl4NuAOp8PfY4bQ7YfiFLCJ0Iotpg6lJtcg2Dqs1QIR1jSM6xGsYzpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865110;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c67Xby7hN2vSDKFx50OpzhOWtuQDPhGEtTPfV/OLKlM=;
+	b=5jql1JTrN3ByI/sNXxPX2vEUIQY63Mfx7ajbEj7BzE8SmC6BZfO+/xoHVEAZwNVnGnnv
+	 tvfCr1Tf9r49eYusanosUo8vPLg9NNfExbMw/oA7/x2CcmJDrt0Y/nokANH+ex76JWsET
+	 YD1ze2XtfqHDZkx0U4Cjmeea87gL4mHCMEW6GhxFlzwBFomQo+vbMMwVkalH9+pZOU5ha
+	 mXe8GMmcWernhf1K4jjrnBUxNxDOv0FRnLI9K80IA64yKm+TmePohIrDM9VNzV9RiiL8y
+	 qdC7hyc4K5Ug5HYwpaeDSB2dgIjoH/6AogXw+NT9IzjhAUOmT98DG+c7qR2VW8Wp9BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fI8YpKV2;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8cmL2Kk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303AB606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 303AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB30B606A31A;
+	Mon, 21 Dec 2026 14:58:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fI8YpKV2
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so10412435e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:58:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797865103; x=1798469903; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WGjSUx47ovoeqW9PvKj98uB43GXsc6ZICLNrGxw4D70=;
-        b=fI8YpKV21uBRnJB6DjSY+E1toTAIRKP3pPOGmJtwAW+YmhJDsJBPBJCzjcG0L8jO3b
-         oiXuSC7tS7aVz9f+zT9IxnzFf8j+sn7BqdCxBgr+G8MnrkVQ7g8hq/0YeOpi27m1TEOI
-         or43Jfe9Ykf8d2TQlDtGGqUQSfahWrcK5NAgWqzV9DJaHo+YRzie+0Y7jAdxwz5+QsZY
-         /xS24y1RGE6APtKsQ9k/dJXf986JAIY41QUAfGpRdspSb+QmY8QeqO+R6C0gnmqA/IeT
-         MRdVQ5Y0N8rx9JBs+SyckjViwuAwnLul5HhdCabrFsJQg1Qg/Q9JI+BhBy5IJlA40y+h
-         SItQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865103; x=1798469903;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WGjSUx47ovoeqW9PvKj98uB43GXsc6ZICLNrGxw4D70=;
-        b=vySU50TpQ+2caQ9b/2L9fMoADTuz70t4Y4ZC+/raycO/7qZAHVYn44Ho7ESvBtRg+F
-         yimB17UUPVQ5h/oOyLc/IJHUpz2rnCJQ7a31qSrqg7fwSm7YSGfjLHDpT7k/oVP4kclJ
-         0OkZndIdlZte4NmgIT8S5YmrSYbgHOYWnHPh6MyY5btDH9FMiZnwOWJBZ09cwB9JH4H2
-         krtwUlv+hGzfZfywGHtCzUQ5Nkyo2eP0B3Qx6BwUqTlPDZn9QYBFsR5DLk2tDpBd7ibn
-         r9vv4EBAex9VExtXMshvZ3OakyiEnhmHO3hqG3W/+1u47lSwPdYqy483MfIYnu37vMYm
-         vr2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHiTpToOHuBqfdTuTvpHK83A0H+fQSNXrFDj7eNber6AUhRO2d98tNy5tLv9Fxv4x5SS+P8sfsPVJdVqXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZkXU+KmNZR+gjhWErS11UHSrMlwvmtJZ76ye6rXY2XKINUdgQ
-	jgsCYF0sDQ1gOCh7mwC0x8P9OfpaK67CQWD8AGQ43w/ETtGtgJDVMo3pN4Cd9ImROmY=
-X-Gm-Gg: AZFdTZeR+M/vJbwSEjXdNoAqfp+kutmX4aRDf4T3vBO8zHXKnDlLYZGUPRUMxBXIsOc
-	nhYpf06H9iKXlt7Xw5Fm4MCfBKKPrCGzMxO0vRRd/fjLI7prP7PKV3iWa0sc0pdr9FrN39oWfXc
-	T4pNFnVhsOw4KbIb0feM+ZxMO6jO1phN+n1/haDJDEt0DB0bnFatqW/2FspTKowo66feOxZqHvJ
-	9mDT2YMpjpb6WeDkltWGxLRL/wTbxPcv3NmjGfNpxmOJR1+DWdHuhp/JpJ45Q0ELzTTuzn/GvV5
-	qUD1k2pqNqErCCB8Qz5zJ5/MZjRxJFm/X/xJ22ODCM23MORz6n8eNelk/kSlzITWGuqwkl0C5qh
-	/5s9bRJ5JT9Y/8YvOeYjVZrt4qakNvlQdhJJV0omQzHrcZPzg8zlH0iPTM88ID+Szec4zzGMOek
-	CRkmsM/heXJulzhAduMWJbqEWr+rd4Ma9gF0HK0dP7V7fhYm8ertw6fIsrgHzEbqqoPmIL/7bGw
-	aImWXdGJYTbZn2dZcUnboLVzjoUw0OSOhC8sGEvSxUvGxOs47CMARcDMUlUIsZyBNIHpsvfcMCj
-	WrLQHKxPDZBVzJxHQWcm0eK1TfNjHd8p6wPWcja93BCJHX1D01Bd4nf23WiwiDFPaf2D6b2/IB2
-	zq1GqbRwBJbM=
-X-Received: by 2002:a05:600d:82e8:b0:4bc:9068:fc4f with SMTP id 5b1f17b1804b1-4bdb2552e1emr120921055e9.17.1797865103472;
-        Mon, 21 Dec 2026 06:58:23 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm227180695e9.5.2026.12.21.06.58.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 06:58:23 -0800 (PST)
-Message-ID: <96b57d36-67d9-464c-af2a-e3cbd191b11a@suse.com>
-Date: Mon, 21 Dec 2026 15:58:22 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8cmL2Kk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629C21F000D9;
+	Mon, 21 Dec 2026 14:58:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797865110;
+	bh=c67Xby7hN2vSDKFx50OpzhOWtuQDPhGEtTPfV/OLKlM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e8cmL2KkZYm8HZl3M8HZAHfcdVz3SdBtv0oB2UJOFIohxsGBQA8TIDR/RbTLG+G3G
+	 x73DW3hnD5pnb3xMrxgDQzc0sBBOkDXWSUt6ZCtmuF4+Ck17ycVt+yIWjva0ZRxmiO
+	 KJZCcX7UU4TPM1ysmWoXI00UGFizmGjHaYeCyeZc1sL6fAasSu6IOWSvE1M0NuIOMf
+	 twq1+tr9qOTwvC90yhsSDlSPUu1Dc26QJTADNvq2PgZ0BVKpbaluA3NT8gsQcrlFI3
+	 GOaeqyBJU19qaTb3GnVvk+ad144z2wNFU1Z5/KauKf0GzGYiQIUFpiwvUlsgfE0tRg
+	 EuW71EW+myeyw==
+Date: Mon, 21 Dec 2026 15:58:28 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <ayk8_HSykGRE4dbd@monoceros>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261221104157.h6xlZXrT@linutronix.de>
+ <aykVh8J11xxxQ1zX@analog.com>
+ <20261221132144.SvCD0Gyu@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,89 +62,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
- Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, Alejandro Colomar <alx@kernel.org>,
- Markus Rankl <markus.rankl@mesutronic.de>,
- Paul Menzel <pmenzel@molgen.mpg.de>,
- Tian Xuechen <202300460064@mail.sdu.edu.cn>
-From: Petr Pavlu <petr.pavlu@suse.com>
-Subject: [GIT PULL] Modules changes for v7.5-rc1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="w4rosfa64gacujsj"
+Content-Disposition: inline
+In-Reply-To: <20261221132144.SvCD0Gyu@linutronix.de>
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+--w4rosfa64gacujsj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+MIME-Version: 1.0
 
-are available in the Git repository at:
+On Mon, Dec 21, 2026 at 02:21:44PM +0100, Sebastian Andrzej Siewior wrote:
+> On 2026-12-21 13:16:17 [+0100], Alvin =C5=A0ipraga wrote:
+> > On Mon, Dec 21, 2026 at 11:41:57AM +0100, Sebastian Andrzej Siewior wro=
+te:
+> > > On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
+> > > > With a synthetic reproducer in QEMU, lockdep rightly complains with:
+> > > >=20
+> > > >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+> > > >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+> > > >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_=
+atomic+0x35/0xb0
+> > > >   ...
+> > > >   locks held by pwm-dl/0/64: 1, on CPU#0:
+> > > >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_a=
+pply_might_sleep+0x46/0xb0
+> > >=20
+> > > So the intention is to have an atomic user without any sleeping locks.
+> > > Why is there non_block_start()? It has been clearly demonstrated that
+> > > lockdep would catch any of those.
+> >=20
+> > Ah, indeed there is, but it's only toggled with CONFIG_PWM_DEBUG:
+> >=20
+> > int pwm_apply_might_sleep(struct pwm_device *pwm, const struct pwm_stat=
+e *state)
+> > {
+> > 	...
+> >=20
+> > 	if (IS_ENABLED(CONFIG_PWM_DEBUG) && chip->atomic) {
+> > 		/*
+> > 		 * Catch any drivers that have been marked as atomic but
+> > 		 * that will sleep anyway.
+> > 		 */
+> > 		non_block_start();
+> > 		err =3D __pwm_apply(pwm, state);
+> > 		non_block_end();
+> > 	} else {
+> > 		err =3D __pwm_apply(pwm, state);
+> > 	}
+> >=20
+> > 	return err;
+> > }
+> >=20
+> > And this patch is about the _might_sleep() path not disabling IRQs at
+> > the PWM core level, and getting preempted by the _atomic() path. The
+> > non_block start/end section is for the PWM drivers' ops, which AFAICT
+> > are well behaved and don't block. Or have I misunderstood your comment?
+>=20
+> Yes. This patch looks fine.
+> I question the purpose of non_block_start().
+>=20
+> non_block_start()/end() is probably to catch drivers which use a
+> mutex_lock() (or something similar) while having chip->atomic set. This
+> will only work if that lock is contended forcing a schedule.  lockdep on
+> the other needs only to observe the lock chain in hardirq and will yell.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/modules/linux.git/ tags/modules-7.5-rc1
+lockdep only catches sleeping in atomic sections. The purpose of this
+code is to catch a driver claiming to be atomic that actually isn't even
+if the current context allows sleeping. I didn't test however if that
+code (reliably) fulfills that.
 
-for you to fetch changes up to d23daa5be1191f38eb780cb88e7119164817828e:
+I'm open for better alternatives.
 
-  test_kmod: Stop worker threads outside thread_mutex (2026-12-14 13:46:21 +0100)
+Best regards
+Uwe
 
-----------------------------------------------------------------
-Modules changes for v7.4-rc1
+--w4rosfa64gacujsj
+Content-Type: application/pgp-signature; name="signature.asc"
 
-- Fix two issues in module decompression: correct the address passed to
-  kunmap_local() in the gzip path to avoid unmapping the wrong highmem
-  page, and use the proper type for the zstd decompressed size to prevent
-  narrowing issues when the size is 2 GiB or larger.
+-----BEGIN PGP SIGNATURE-----
 
-- Fix a use-after-free in the module_put() tracepoint that can occur when
-  it races with free_module().
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmspPpEACgkQj4D7WH0S
+/k6Xdwf+MrfMWvA2Nm6CL6MudRy1dQJlYDPGiFZG2yDJ72vgxOyjb70l36v/K1qa
+hkC10mLbUOHBh/SoEhTx0biX6pN5rC6CVVHy2vyaxa/Z9w1/VMUV7uA9Pb5fO6yG
+52JHaBN5kWqC08jO1mqvwuEfcNE2tf2RrLPBXdB+tlmf5zoo0kXkrEc67QjhyZ1D
+q4UtzjAb46mdDtk1tHuNImNLc/eDaT2WonJCRJHSQlp1xHAa/pPx1c7KWjgycFZ7
+jV7jYQAZK9b8EPA/7O9AK4HblIkojpbKusenOEqTau2SdRva7jknfPtqry5aNF1A
+Vo8SbK25ZOTrswfIrL9JTsnQysaT2Q==
+=oPU2
+-----END PGP SIGNATURE-----
 
-- Fix two issues in tracking unloaded tainted modules: correct duplicate
-  entry detection so all taint flags are recorded, and address a race on
-  the counter that could cause torn reads on 32-bit systems.
-
-- Fix a deadlock when stopping test_kmod worker threads.
-
-- Add kernel/module/stubs.c for CONFIG_MODULES=n to hold more complex stubs
-  that don't fit in module.h.
-
-- The remaining changes are other small fixes and cleanups.
-
-----------------------------------------------------------------
-Aaron Tomlin (1):
-      module: Fix use-after-free in module_put() tracepoint
-
-Alejandro Colomar (1):
-      module/kallsyms: Add missing const
-
-Markus Rankl (1):
-      module/decompress: fix kunmap_local() address in gzip path
-
-Paul Menzel (1):
-      module/decompress: Use ssize_t for the zstd decompressed size
-
-Petr Pavlu (6):
-      module: Remove obsolete __MODULE_STRING()
-      module: Fix missing taint flags for unloaded modules
-      module: Fix data race on mod_unload_taint::count
-      module: Move mod_unload_taint to tracking.c
-      module: Add stubs.c for CONFIG_MODULES=n module_put_and_kthread_exit()
-      module: Clarify purpose and description of elf_validity_cache_copy()
-
-Tian Xuechen (1):
-      test_kmod: Stop worker threads outside thread_mutex
-
- include/linux/module.h     | 13 ++------
- kernel/Makefile            |  2 +-
- kernel/bpf/verifier.c      |  2 --
- kernel/module/Makefile     |  4 +++
- kernel/module/decompress.c | 10 +++---
- kernel/module/internal.h   |  7 ----
- kernel/module/kallsyms.c   |  2 +-
- kernel/module/main.c       | 40 ++++++++++++++---------
- kernel/module/stubs.c      | 16 +++++++++
- kernel/module/tracking.c   | 28 ++++++++++++----
- lib/test_kmod.c            | 81 ++++++++++++++--------------------------------
- 11 files changed, 103 insertions(+), 102 deletions(-)
- create mode 100644 kernel/module/stubs.c
+--w4rosfa64gacujsj--
