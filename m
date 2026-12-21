@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874584;
-	b=hggsF1cOZTcmunLU9ZSfYDKqi+2IbBrRo9rPHH6kb1hYlO4m0k4IkgYDKSRXgBeDy9Cu
-	 h4Ile7klaxA28e3CVLfwdPrYuPix6MswCscRxoiNxd+nc1hrID+iGHFYnQHXEGiymyNnE
-	 qUFRSZccquVAUF3jzOv6jmiA8fn6OtNtM6K26+QFsSR+yHjq8Lu6/TXis6DqGzrZ8zDzv
-	 uKUBZ8y8kf/mEge8JI261MrwfvJ9rdsZdYnF18IH5Q/D/HehmLeIv0M57RIJwn37rJhLP
-	 j4OD7+SkrigBuOSeyaJw9GRxrpKCuGN+fIZFnELFtu+xxwJXkPiXfKmGteC7yB2kd4w==
+	t=1797874590;
+	b=QSOeHNC2KUtWMDzIun6DOUfYG27bsEWzAdaLwWtv6We+NX2lFrAAX8wTXyNxfDADsWGH
+	 O0oCbkVjrXJetH0ymJpkiAKeTMkFIIGxBifW7UTexpnFG7VdSI/wO/eI/gq95M0ZzmWVM
+	 iURtPGu5zd6YFx2lriEF5kl7hoSCf0iKQacKGYVs377mr+b/g36GBnwPbVg0UmIsON7kf
+	 BN4m8AtSwGVbeZ5zmEH//uE32thgmKSX1a2DJ9GhLCM5/GoRFXKCU2s3eT8z01c95Zshz
+	 sT2eu/ZiWSvB5VUj0NlAWEY5Q8osSVacgGE+kzEmucGEVjuRhhi6+H1PwQHtiEMCbiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874590;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cmEP1/AH4cRuofSpzJo2AlfqrjkE2aje5mIggyyMBDI=;
-	b=Db4Nogo2xjm28FsQ8v1TkzDz1kHy8M8TER3CR9LbmE/lJ2lxTqm+gnHyBVx46ky3KD6K
-	 t/8frmXpCNwz7f3oXpQNW/LpeyjeqMojH4GFH9jYHdnlYUsqQpK0v78FioOQ9rPzgUjGu
-	 vItVa6OyOAoWPcniK1zSKn5vqtdnoCp8mJ6iVB9mJAtuuFzvNKe4BNvYYxyOBluChWRlA
-	 Fi2gvdWs7+FyLP4QzlBJ4CDNNtnW3aUbF9FuYetYvka/AgxIQ24eOXrKD8q5qX2FB7c+y
-	 jjfpxpMJEbAkZ3wQtOYbpsn5WQkGXTMsZgR2gFRkKaea9RtGCaD/DYVoAYLgWtco8og==
+	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
+	b=c7U/wGjdBh4lodhZGTdKJnC8IgWDmjbfP/j8rub0gSI1JYzs1nT/5MTaBSeh0eJs/l7A
+	 2GhGGZPl4r3olpF712zNBI+agwsrCwdVcRG96ezmm+S+Jhhzu2kcJ66CJR/jRjy2AZ/KE
+	 n+5K30iwz+LgQPGVo1mQ7fOUE9ZJ2Z9rFB/ZiWNz+ug5kdAlRf+3x1v6qXa0JhOqfOoQf
+	 Jc8ODTgfWZjd/btNTTKyIZarK/AVax5Q5kUn/hauqbvHKHNSjeHjsolVZo0NPifhUtlUN
+	 h/KBM/NIdXW3whTl8VZgC5zlJA4joHqXiruI278fjaf6n5/89TYYu9dXGxfuXVMQ/Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THTQonES;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50204608060B;
-	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E434612EB3A;
+	Mon, 21 Dec 2026 17:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THTQonES
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCC51F000DA;
-	Mon, 21 Dec 2026 17:36:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35AD51F000DB;
+	Mon, 21 Dec 2026 17:36:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874584;
-	bh=cmEP1/AH4cRuofSpzJo2AlfqrjkE2aje5mIggyyMBDI=;
+	s=k20260515; t=1797874590;
+	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=THTQonESqZGg3BSPzcVDpkbQyTE73KjgDmkJlg8D+aVe2oDF/r/Wi3/+0B95slTF1
-	 0pHMi8G1VQNrY1X5CnioWTyh4MZ0Ce2tiwhuIrD/+3C+yB0hsWl5HAsv9cmtWoWz2G
-	 lAve2XiWPwzHi9bGSckotlVUVgK98iYYdJKgXRePUKkj37sbY4d2Bn6WRL+p6fwkkV
-	 ZYfMxR7GvD8s0Jrj2WVKWwcoy8Lw3x57pXGnCmeTGGVgCYRWACmmK4uMZRUPyPzvQ9
-	 ifA19EYHYG8gcFTufe6P9d+8lvvTc2+pYllWQfbeOUzCO94ppA/1PS08QOZ9WwAdKV
-	 x8WqjaK5Wjiag==
+	b=RoKyhOnJairaoVAMT8d1fTP2aNozut4wdiJOs5EA90FzRbelv6o6jxWIo17MyqNX9
+	 GOuV6w5/SelXMpnrTfoR/OjuAvP4OGxs2wmX7OlXpSDOzFyKtszyhd3v9KFBxT6oEf
+	 4ewl3QUtm7YGG9YejPhM2hHBoKfJvI29OqgNJ3HX53yCnNc2IORGJsHEB1YuHV1JXp
+	 aZZpN/DO+fNC/6Dq9McX7Xa+OoRIVX8xogY/SwwoDY1EMWkk52PCHwr7PkQxt4KrDj
+	 egwpPrVCvB1kHjPyqMz3xP/o1MgVAN1GkHM5aHruU40SuObqXVsPmOsFZgiWbg1cBM
+	 IP4oQerpJYQ3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Yi <zhangyi@everest-semi.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: ES8326: Adjust the delay during calibration
-Date: Mon, 21 Dec 2026 12:01:04 -0500
-Message-ID: <20261221171316.1184659-749-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ksmbd: correct POSIX file metadata in responses
+Date: Mon, 21 Dec 2026 12:01:07 -0500
+Message-ID: <20261221171316.1184659-752-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,290 +69,347 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Yi <zhangyi@everest-semi.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit fd1cdd8a069919eeff44773b8d88c808b170a26c ]
+[ Upstream commit f44f9f5e9e5a6536f63a6d19e92ffb8030c37930 ]
 
-During calibration, it is necessary to wait until the CSM reaches 'normal'
-before continuing with the calibration; otherwise, pop noise will occur.
-However, 50 ms is not enough for the CSM to reach 'normal'.
-testing has shown that 200 ms is required.
+POSIX responses omit special permission bits, and the create response
+reports a file identifier as its reparse tag without encoding the file
+type. Directory and file queries also report rdev as the filesystem
+device identifier.
 
-Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
-Link: https://patch.msgid.link/20261119112647.6728-5-zhangyi@everest-semi.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Report the POSIX mode and file type in create responses, include
+special permission bits in all three response paths, and use the
+special-file reparse tag consistently. Set the corresponding DOS
+attribute in directory and file queries, report the filesystem device
+identifier and initialize reserved fields.
+
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd1cdd8a0699` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). Its ES8326 driver still waits only 50 ms when the
-codec reports that it has not reached the normal state. The author
-traced an audible headphone pop to that interval and reports testing 200
-ms. The upstream patch applies cleanly. Its cost is 150 ms of additional
-requested sleep only when calibration takes that branch. [Local
-calibration code](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1021)
-· [Original submission](https://lore.kernel.org/all/20261119112647.6728-
-5-zhangyi@everest-semi.com/)
+# ksmbd: correct POSIX file metadata in responses (upstream
+f44f9f5e9e5a6), checked against v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport (YES).** The fix is small, applies cleanly to
+this tree, and corrects wrong file metadata that ksmbd has sent to
+POSIX-extension clients for years. The bug is not a crash or security
+issue, and only clients that opt into POSIX extensions see it.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: codecs: ES8326`. The verb is “Adjust.” The stated
-intent is to give the codec enough time to settle during calibration. |
-| 1.2 Tags | `Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>`,
-`Link:` to the [patch submission](https://patch.msgid.link/2026111911264
-7.6728-5-zhangyi@everest-semi.com), and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. Testing is
-described in the body. |
-| 1.3 Body | The author says that continuing calibration before the CSM
-reaches normal causes a pop and that testing showed 50 ms was
-insufficient and 200 ms was required. The message gives no affected
-kernel version, board model, failure rate, or independent test result. |
-| 1.4 Hidden fix | The neutral subject understates a functional fix. The
-author identifies both an audible symptom and the hardware timing
-condition that causes it. |
+## What the bug is
+When a client uses the SMB3.1.1 POSIX extensions, ksmbd describes each
+file to it in three places: the POSIX create-context response, POSIX
+directory listings, and POSIX file queries. In this tree all three are
+wrong:
 
-### Phase 2 — Diff
+- **Special permission bits are dropped.** The mode is masked with
+  `0777`, so setuid, setgid and sticky are never sent:
+  - `fs/smb/server/oplock.c:2398`
+  - `fs/smb/server/smb2pdu.c` (readdir path, ~line 6029)
+  - `fs/smb/server/smb2pdu.c:7488`
+- **The reparse tag in the create response is a file handle number.**
+  `oplock.c:2397` writes `fp->volatile_id` into `reparse_tag`, and the
+  mode in that response carries no file type.
+- **DeviceId carries the wrong value.** Directory and file queries send
+  `rdev` where the server's filesystem device id belongs.
+- **Directory listings leave ReparseTag and the reparse-point attribute
+  unset** for symlinks, device nodes, FIFOs and sockets.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/es8326.c`. One hunk in
-`es8326_calibrate()`, with one insertion and one deletion. |
-| 2.2 Before and after | The driver reads `ES8326_CSM_MUTE_STA`. If
-`(reg & 0xf0) != 0x40`, it requests a 200 ms sleep in place of 50 ms
-before writing `0xd4` to `ES8326_HP_CAL`. A status nibble of `0x40`
-skips this sleep entirely. |
-| 2.3 Mechanism | Hardware settling time during headphone offset
-calibration. The two existing 200 ms delays occur *after* calibration
-register writes. They cannot supply the missing wait before the first
-write. |
-| 2.4 Quality and risk | The patch changes one timing constant in an
-existing sleepable path. The trade-off is extra probe or
-reinitialization latency when the status check takes the delay. The
-driver samples status once, so the case for 200 ms rests on the author’s
-hardware test. |
+The Linux SMB client decodes all twelve permission bits, including
+setuid/setgid/sticky (`wire_perms_to_posix()` in
+`fs/smb/client/inode.c`). So on a ksmbd share mounted with `-o posix`,
+users see:
+- `stat` and `ls -l` without setuid, setgid or sticky;
+- setuid programs that don't run setuid;
+- `cp -a`, `rsync -a` and `tar` copies from the share that silently lose
+  those bits.
 
-### Phase 3 — Git history
+The garbage reparse tag affects only clients that read the create
+context. The Linux client just logs it.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0663286e58e6` introduced the status check and
-`msleep(50)` together when adding version-B headset offset calibration.
-Ancestry checks place it in v6.6-rc1 and v6.6, after v6.5, and confirm
-it is an ancestor of the local checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspection of
-the blame-identified commit independently confirms the origin of the
-exact lines. |
-| 3.3 File history | Recent local changes include `4cb4aead9838` for
-capture pop and `1969ee5fe262` for resume error handling. Their diffs
-affect other paths. The 50 ms calibration wait survived both. |
-| 3.4 Author | Path-limited history shows Zhang Yi regularly contributes
-Everest codec changes, including the local capture-pop fix. Mark Brown,
-the second signatory, is listed as an ASoC maintainer. |
-| 3.5 Prerequisites | The candidate was submitted as patch 4/4. Its
-three siblings modify clock coefficients, capture mute timing, and ADC
-high-pass-filter configuration. None supplies code needed by this hunk.
-The entire local `es8326_calibrate()` body matches the upstream parent.
-|
+## Phase 1: commit message
+- **1.1** Subsystem `ksmbd` (fs/smb/server). Verb "correct": a protocol-
+  correctness fix to reported metadata.
+- **1.2** Tags: only `Signed-off-by: Namjae Jeon`, the ksmbd maintainer.
+  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
+  stable.
+- **1.3** The body lists four defects: missing special bits, file id
+  used as reparse tag, no file type in the create mode, rdev reported as
+  device id. No crash or user report is described.
+- **1.4** This is an explicit bug fix, not a disguised one.
 
-### Phase 4 — Mailing list
+## Phase 2: the diff
+- **2.1** 3 files, +37/−7:
+  - `oplock.c`, `create_posix_rsp_buf()`: +21/−2
+  - `smb2pdu.c`, `smb2_populate_readdir_entry()` POSIX case,
+    `find_file_posix_info()`, and `smb2_get_reparse_tag_special_file()`
+    (static → global)
+  - `smb2pdu.h`: one prototype added
+- **2.2** Per hunk:
+  - **create context:** reparse tag goes from volatile_id to the real
+    tag for the file type; mode goes from `&0777` to `&07777` plus file-
+    type bits, using the same switch the other two paths already have.
+  - **readdir:** `Zero=0`; DeviceId from rdev to dev; ReparseTag set;
+    mode includes `07777`; the reparse-point attribute is set when there
+    is a tag.
+  - **file query:** mode includes `07777`; DeviceId from rdev to dev;
+    `Zero=0`; ReparseTag set, with the reparse-point attribute when
+    there is a tag.
+- **2.3** Category: logic/correctness bug in wire-format field values.
+- **2.4** Each change can be checked by reading it. It reuses existing
+  helpers and the existing file-type encoding. It adds no locking,
+  allocation or error paths. Risk is small but real: on-the-wire values
+  change, and the Linux client now gets the reparse-point attribute in
+  POSIX readdir entries for special files. I traced that path in
+  `cifs_prime_dcache()` / `reparse_inode_match()`: at worst it causes an
+  extra revalidation, not wrong data.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the November 19 patch
-by patch ID. The same one-line edit appeared standalone on October 16,
-was resent October 28, and became patch 4/4 on November 19. The
-retrieved threads contain Mark Brown’s upstream acceptance and no
-technical objection, requested revision, or stable nomination. November
-19 was the latest matching submission found. [October original](https://
-lore.kernel.org/all/20261016110339.17028-1-zhangyi@everest-semi.com/) ·
-[Resend](https://lore.kernel.org/all/20261028031203.24245-1-
-zhangyi@everest-semi.com/) · [Maintainer reply](https://lore.kernel.org/
-all/179511021913.116416.5542166973790534976.b4-ty@b4/) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify `linux-
-sound` and Mark Brown as direct recipients, with Takashi Iwai and Zhang
-Yi copied. Brown confirmed upstream application. The thread contains no
-independent `Reviewed-by` or `Tested-by`. |
-| 4.3 Bug report | The commit link resolves to the patch itself. The
-October and November posts describe the same author-tested symptom. The
-number of affected users and boards is unknown. |
-| 4.4 Series | The original standalone posting and the November sibling
-diffs independently support taking patch 4 by itself. [Series cover lett
-er](https://lore.kernel.org/all/20261119112647.6728-1-zhangyi@everest-
-semi.com/) |
-| 4.5 Stable archive | Targeted searches found older calibration-support
-and other pop-noise patches. I found no stable-specific request,
-objection, or deferral concerning this 50-to-200 ms change. |
+## Phase 3: history
+- **3.1** `git blame` in this tree:
+  - reparse tag = volatile_id: `e2f34481b24db2`, the original 2021 cifsd
+    import
+  - create-response `&0777`: `f6c2b201da7588` (2022)
+  - `find_file_posix_info` `&0777` and `rdev`: `5614c8c487f6af` (2024)
 
-### Phase 5 — Code semantics
+  All of this code is in v7.3.6.
+- **3.2** No Fixes: tag to follow.
+- **3.3** The commit is patch 18 of a 22-patch series ("validate POSIX
+  negotiate contexts", "use requested mode in POSIX creates", "support
+  SMB2 quota query…", and others). None of the other POSIX patches from
+  the series that I checked by subject is in v7.3.6. The patch does not
+  depend on them: it applies alone.
+- **3.4** The author is the ksmbd maintainer.
+- **3.5** It needs nothing beyond what is in the tree. `POSIX_TYPE_*`,
+  `POSIX_FILETYPE_SHIFT` (`smb2pdu.h:457/464`) and
+  `FILE_ATTRIBUTE_REPARSE_POINT_LE` already exist here.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `es8326_calibrate()` is the only modified function. |
-| 5.2 Callers | Its only direct caller is `es8326_init()`. Component
-probe calls initialization. Component resume also calls it when a
-successful read of `ES8326_CLK_RESAMPLE` returns a value other than
-`0x05`. [Probe](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1215) ·
-[Resume decision](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1137)
-|
-| 5.3 Callees and state | The function reads the chip version, programs
-codec registers, waits, reads the left and right headphone offsets,
-writes them back, and marks the codec calibrated. The changed block
-requires `version >= ES8326_VERSION_B` and `calibrated == false`.
-[Function and guards](/home/sasha/linux-
-cve/sound/soc/codecs/es8326.c:993) |
-| 5.4 Reachability | The verified paths are ASoC card probe → component
-probe → codec initialization → calibration, and deferred system resume →
-component resume → conditional initialization → calibration. Suspend
-clears `calibrated`. I found no direct PCM or unprivileged userspace
-entry point to this helper. [ASoC probe dispatch](/home/sasha/linux-
-cve/sound/soc/soc-component.c:328) · [Resume
-dispatch](/home/sasha/linux-cve/sound/soc/soc-core.c:778) · [Suspend
-reset](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1167) |
-| 5.5 Similar code | A search of the nearby Everest codec drivers found
-this CSM test only in `es8326_calibrate()`. The ES8326 unmute callback
-has a separate 30 ms forced-calibration sequence with no such status
-test. [Unmute path](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:641)
-|
+## Phase 4: mailing list
+- **4.1** `b4 dig` failed ("Server returned an error"). `lei` found the
+  submission: `[PATCH 18/22] ksmbd: correct POSIX file metadata in
+  responses`, posted 2026-10-17 to linux-cifs, Message-Id
+  `<20261017010344.11478-18-linkinjeon@kernel.org>`. There was only one
+  revision.
+- **4.2** Cc included Sergey Senozhatsky, Tom Talpey and others.
+- **4.3** There is no bug report.
+- **4.4** The thread has 22 messages, exactly the patches. No review
+  replies, no NAKs, no stable nomination.
+- **4.5** I couldn't search the stable list: the query timed out
+  (UNVERIFIED).
 
-### Phase 6 — Local applicability
+## Phase 5: code impact
+- **5.1** Functions touched: `create_posix_rsp_buf()`,
+  `smb2_populate_readdir_entry()` (POSIX case),
+  `find_file_posix_info()`, `smb2_get_reparse_tag_special_file()`.
+- **5.2 / 5.4** The paths are SMB2 CREATE with a POSIX context,
+  QUERY_DIRECTORY with POSIX info, and QUERY_INFO for POSIX file info.
+  All are reachable by any authenticated client that negotiates POSIX
+  extensions. ksmbd accepts POSIX extensions whenever the client asks
+  (`smb2pdu.c:1931`). The Linux client asks only with `-o posix`/`unix`;
+  `linux_ext` defaults to 0.
+- **5.3** Linux client side:
+  - readdir and query-info decode the full mode;
+  - `cifs_posix_to_fattr()` reads ReparseTag only when the reparse-point
+    attribute is set;
+  - DeviceId is ignored ("overridden on network mount");
+  - the create-context mode and reparse tag are only logged.
+- **5.5** The other two paths already encoded the file type; this brings
+  the create response in line.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe --exact-match HEAD` identified `v7.3.6`,
-consistent with the Makefile. The committed driver contains `msleep(50)`
-at line 1023. |
-| 6.2 Application | `git apply --check --verbose` succeeded against the
-exact driver blob from `1a0388846138`. The hunk moved by 135 lines
-relative to upstream and required no edit. |
-| 6.3 Equivalent fix | The local history contains other pop-noise fixes.
-Direct comparison shows that the affected function is byte-for-byte
-identical to the upstream pre-fix function, including its status check,
-wait, and next register write. |
+## Phase 6: this tree (v7.3.6)
+- **6.1** All the buggy code is present.
+- **6.2** `git format-patch -1 f44f9f5e9e5a6 | git apply --check`
+  passes: every hunk applies, only with line offsets.
+- **6.3** No related fix is already here. Mainline has no follow-up
+  carrying `Fixes: f44f9f5e9e5a` up to v7.4-rc5.
 
-### Phase 7 — Subsystem
+## Phase 7: subsystem
+- **7.1** ksmbd, the in-kernel SMB server. Importance: IMPORTANT, but
+  this path matters only to POSIX-extension users.
+- **7.2** Very active subsystem; ksmbd fixes routinely go to stable.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral** by impact scope. This is the Everest
-ES8326 ASoC codec driver. Kconfig ties it to `CONFIG_SND_SOC_ES8326` and
-I²C. [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1293) |
-| 7.2 Activity | The last 20 commits under `sound/soc/codecs/` show
-active codec maintenance. Blame dates this particular calibration delay
-to July 2023. |
+## Phase 8: impact and risk
+- **8.1** Affected: ksmbd servers with clients that use SMB3.1.1 POSIX
+  extensions, which is the main Linux-to-Linux sharing setup.
+- **8.2** Triggers on every stat or listing of a file with
+  setuid/setgid/sticky, and on every special file. It is deterministic,
+  not a race.
+- **8.3** Failure mode: wrong POSIX metadata. Special bits are invisible
+  and lost by copy tools, and setuid doesn't take effect on exec.
+  Severity MEDIUM: no crash, no corruption of on-disk data.
+- **8.4** Benefit: medium. Risk: low; 37 lines that set values only.
 
-### Phase 8 — Impact and risk
+## Phase 9: decision
+- **9.1** For: a long-standing, reproducible-by-reading metadata bug;
+  small; written by the maintainer; applies cleanly; no follow-up fixes.
+  Against: no crash or security impact; POSIX extensions are opt-in;
+  part of a large series with no review replies and no stable tag.
+- **9.2** Stable rules:
+  1. Obviously correct: PASS. It is in mainline since v7.4-rc1; I didn't
+     build it here.
+  2. Real bug: PASS, verified against the client decoder.
+  3. Important: PASS, borderline. It is metadata fidelity, not a crash.
+  4. Small: PASS, +37/−7.
+  5. No new features: PASS. Exporting the helper is internal only.
+  6. Applies: PASS.
+- **9.3** It doesn't fall into an automatic exception category.
+- **9.4** It meets the stable rules, and I don't see a net-negative way
+  it could regress users. I'd take it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of ES8326 hardware that enters the version-B-
-or-later calibration branch. |
-| 8.2 Trigger | On probe or a resume requiring full reinitialization,
-calibration must be pending and the CSM status must still differ from
-normal. The author reports a pop when calibration proceeds too early.
-Its frequency in deployed systems is unknown. |
-| 8.3 Severity | **Medium** for affected hardware. The documented
-failure is an audible headphone pop during calibration. The report
-describes no crash, data loss, or security impact. |
-| 8.4 Trade-off | **Moderate benefit, low risk.** The patch addresses a
-directly observable audio defect. The nominal 150 ms increase is
-confined to the hardware state that needs settling, outside the PCM
-streaming path. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is the reported hardware
-test, the exact pre-fix function in v7.3.6, and clean standalone
-application. The cost is conditional initialization latency. Independent
-hardware confirmation, the tested board model, and the field failure
-rate remain unverified.
-
-**9.2 Record:** The checkout’s stable rules explicitly include hardware
-quirks among qualifying real bugs. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The wait precedes the
-calibration write identified by the author, who reports testing the
-required interval. |
-| Fixes a real user-visible bug | PASS | The author reports audible pop
-noise during calibration. |
-| Important enough for stable | PASS | A concrete audio defect qualifies
-under the hardware-quirk criterion. |
-| Small and contained | PASS | One constant in one codec function,
-`+1/−1`. |
-| No new feature or API | PASS | The diff changes only the argument to
-an existing `msleep()`. |
-| Applies to this tree | PASS | Dry-run application succeeded against
-the exact v7.3.6 source. |
-
-**9.3 Record:** Hardware-specific timing workaround in an existing
-driver.
-
-**9.4 Record:** Backport the single commit to v7.3.6. The other three
-patches in the submission are unnecessary for this fix.
-
-### Verification
-
-- **Phase 1.** A path-limited subject search and `git show` identified
-  `fd1cdd8a0699`, its author, the full message, and all three trailers.
-  An ancestry check confirmed the commit is in the locally available
-  Torvalds `origin/master`.
-- **Phase 2.** `git show --numstat` and the full hunk confirmed the one-
-  line replacement. Reading the enclosing function verified the status
-  test and the order of all three waits.
-- **Phase 3.** Line-limited blame, `git show 0663286e58e6`, and `git
-  merge-base --is-ancestor` established origin and release ancestry.
-  File-, function-name-, and author-limited history, sibling diffs, and
-  `MAINTAINERS` established the related changes and maintainer role.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` recovered the patch
-  match, submissions, recipients, and thread. The combined options were
-  rejected, so I ran them separately. Direct web opens and some archive
-  queries failed. Lore mbox downloads and narrower `lei` searches
-  succeeded, including the stable-list search. I read the October posts,
-  November series, and maintainer reply.
-- **Phase 5.** Semcode was unavailable. Source searches and callback-
-  body inspection verified the callers, register operations, calibration
-  guards, suspend reset, and separate unmute sequence.
-- **Phase 6.** The exact tag, Makefile, and committed driver established
-  the target. I compared the function with the upstream parent and
-  repeated the apply check on an isolated copy of the target commit’s
-  driver blob.
-- **Phase 7.** The codec Kconfig, Makefile, `MAINTAINERS`, and path-
-  limited 20-commit history verified build scope, ownership, and
-  subsystem activity.
-- **Phase 8.** The callback paths and register guard establish when the
-  extra delay can run. The author’s posts establish the reported symptom
-  and test result. I did not independently measure audio output or wall-
-  clock latency.
-- **Phase 9.** I checked the local stable rules against the verified
-  diff, mainline ancestry, reported hardware test, and successful
-  application check. No local kernel build or hardware test was
-  performed.
+## Verification
+- [Phase 1] Read the full commit (`git show f44f9f5e9e5a6`). Only an
+  Author SoB; no other tags.
+- [Phase 2] Read the local `create_posix_rsp_buf()`
+  (`oplock.c:2360-2410`), the readdir POSIX case and
+  `find_file_posix_info()` (`smb2pdu.c:7446-7524`). Confirmed `&0777`,
+  `volatile_id` and `rdev` are all present.
+- [Phase 2] Response buffers are allocated zeroed (`ksmbd_work.c:210`,
+  `smb2pdu.c:1012`). So the unset `Zero`/`ReparseTag` fields were not a
+  kernel memory leak; initializing them is defensive.
+- [Phase 3] `git blame`: `e2f34481b24db2` (2021), `f6c2b201da7588`
+  (2022), `5614c8c487f6af` (2024).
+- [Phase 3] The commit first appears in v7.4-rc1. Five of its POSIX
+  series siblings, checked by subject, are not in v7.3.6.
+- [Phase 3] No mainline commit carries `Fixes: f44f9f5e9e5a` up to
+  origin/master (v7.4-rc5).
+- [Phase 4] `b4 dig -c`: lore server error, no match. `lei` found the
+  22-patch series; it has no replies.
+- [Phase 5] Linux client: `wire_perms_to_posix()` decodes
+  `POSIX_STICKY`, `SET_GID` and `SET_UID`. `cifs_posix_to_fattr()` reads
+  ReparseTag only with the reparse-point attribute set.
+  `smb311_posix_info_to_fattr()` ignores DeviceId. `parse_posix_ctxt()`
+  only logs `reparse_tag` and `mode`.
+- [Phase 5] ksmbd sets `posix_ext_supported` whenever the client sends
+  the POSIX negotiate context. The Linux client's `linux_ext` is set
+  only by the posix/unix mount options.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: all hunks
+  apply.
+- UNVERIFIED: stable-list discussion (lei query timed out).
+- UNVERIFIED: how non-Linux POSIX clients (such as Samba's client
+  library) handle the old garbage create-context reparse tag.
+- UNVERIFIED: I didn't compile it in this tree.
 
 **YES**
 
- sound/soc/codecs/es8326.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/server/oplock.c  | 23 +++++++++++++++++++++--
+ fs/smb/server/smb2pdu.c | 19 ++++++++++++++-----
+ fs/smb/server/smb2pdu.h |  2 ++
+ 3 files changed, 37 insertions(+), 7 deletions(-)
 
-diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
-index 61396671cf9f3..78330b6799981 100644
---- a/sound/soc/codecs/es8326.c
-+++ b/sound/soc/codecs/es8326.c
-@@ -1020,7 +1020,7 @@ static int es8326_calibrate(struct snd_soc_component *component)
- 		regmap_write(es8326->regmap, ES8326_HP_OFFSET_CAL, ES8326_HP_OFF);
- 		regmap_read(es8326->regmap, ES8326_CSM_MUTE_STA, &reg);
- 		if ((reg & 0xf0) != 0x40)
--			msleep(50);
-+			msleep(200);
+diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
+index 96b36b8329a66..26ce77de7aff8 100644
+--- a/fs/smb/server/oplock.c
++++ b/fs/smb/server/oplock.c
+@@ -2394,8 +2394,27 @@ void create_posix_rsp_buf(char *cc, struct ksmbd_file *fp)
+ 	buf->Name[15] = 0x7C;
  
- 		regmap_write(es8326->regmap, ES8326_HP_CAL, 0xd4);
- 		msleep(200);
+ 	buf->nlink = cpu_to_le32(inode->i_nlink);
+-	buf->reparse_tag = cpu_to_le32(fp->volatile_id);
+-	buf->mode = cpu_to_le32(inode->i_mode & 0777);
++	buf->reparse_tag = smb2_get_reparse_tag_special_file(inode->i_mode);
++	buf->mode = cpu_to_le32(inode->i_mode & 07777);
++	switch (inode->i_mode & S_IFMT) {
++	case S_IFDIR:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFLNK:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_SYMLINK << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFCHR:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_CHARDEV << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFBLK:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_BLKDEV << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFIFO:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_FIFO << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFSOCK:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
++	}
+ 	/*
+ 	 * SidBuffer(44) contain two sids(Domain sid(28), UNIX group sid(16)).
+ 	 * Domain sid(28) = revision(1) + num_subauth(1) + authority(6) +
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 5c71093971fda..0d433c5c25fcb 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -1379,7 +1379,7 @@ void smb2_send_interim_resp(struct ksmbd_work *work, __le32 status)
+ 	ksmbd_free_work_struct(in_work);
+ }
+ 
+-static __le32 smb2_get_reparse_tag_special_file(umode_t mode)
++__le32 smb2_get_reparse_tag_special_file(umode_t mode)
+ {
+ 	if (S_ISDIR(mode) || S_ISREG(mode))
+ 		return 0;
+@@ -6068,6 +6068,7 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 
+ 		posix_info = (struct smb2_posix_info *)kstat;
+ 		posix_info->Ignored = 0;
++		posix_info->Zero = 0;
+ 		posix_info->CreationTime = cpu_to_le64(ksmbd_kstat->create_time);
+ 		time = ksmbd_UnixTimeToNT(ksmbd_kstat->kstat->ctime);
+ 		posix_info->ChangeTime = cpu_to_le64(time);
+@@ -6077,9 +6078,11 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 		posix_info->LastWriteTime = cpu_to_le64(time);
+ 		posix_info->EndOfFile = cpu_to_le64(ksmbd_kstat->kstat->size);
+ 		posix_info->AllocationSize = cpu_to_le64(ksmbd_kstat->kstat->blocks << 9);
+-		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->rdev);
++		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->dev);
+ 		posix_info->HardLinks = cpu_to_le32(ksmbd_kstat->kstat->nlink);
+-		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 0777);
++		posix_info->ReparseTag =
++			smb2_get_reparse_tag_special_file(ksmbd_kstat->kstat->mode);
++		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 07777);
+ 		switch (ksmbd_kstat->kstat->mode & S_IFMT) {
+ 		case S_IFDIR:
+ 			posix_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
+@@ -6104,6 +6107,8 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 		posix_info->DosAttributes =
+ 			S_ISDIR(ksmbd_kstat->kstat->mode) ?
+ 				FILE_ATTRIBUTE_DIRECTORY_LE : FILE_ATTRIBUTE_ARCHIVE_LE;
++		if (posix_info->ReparseTag)
++			posix_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
+ 		if (d_info->hide_dot_file && d_info->name[0] == '.')
+ 			posix_info->DosAttributes |= FILE_ATTRIBUTE_HIDDEN_LE;
+ 		/*
+@@ -7536,7 +7541,7 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
+ 		file_info->AllocationSize = cpu_to_le64((u64)seof);
+ 	}
+ 	file_info->HardLinks = cpu_to_le32(stat.nlink);
+-	file_info->Mode = cpu_to_le32(stat.mode & 0777);
++	file_info->Mode = cpu_to_le32(stat.mode & 07777);
+ 	switch (stat.mode & S_IFMT) {
+ 	case S_IFDIR:
+ 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
+@@ -7557,7 +7562,11 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
+ 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
+ 	}
+ 
+-	file_info->DeviceId = cpu_to_le32(stat.rdev);
++	file_info->DeviceId = cpu_to_le32(stat.dev);
++	file_info->Zero = 0;
++	file_info->ReparseTag = smb2_get_reparse_tag_special_file(stat.mode);
++	if (file_info->ReparseTag)
++		file_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
+ 
+ 	/*
+ 	 * Sids(32) contain two sids(Domain sid(16), UNIX group sid(16)).
+diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
+index 38270130d1444..6102c01f3eb6b 100644
+--- a/fs/smb/server/smb2pdu.h
++++ b/fs/smb/server/smb2pdu.h
+@@ -169,6 +169,8 @@ struct create_posix_rsp {
+ 	u8 SidBuffer[44];
+ } __packed;
+ 
++__le32 smb2_get_reparse_tag_special_file(umode_t mode);
++
+ #define SMB2_0_IOCTL_IS_FSCTL 0x00000001
+ 
+ struct sockaddr_storage_rsp {
 -- 
 2.53.0
 
