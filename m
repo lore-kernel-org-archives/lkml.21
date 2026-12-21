@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.118
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797821286;
-	b=yI94VOWZUOS34SB3dkgnHQRorW3TPR0JMAanLSBhcyAuR2yMxuPgcYzyYzTcChmGFJG1
-	 0qtKYevNIL1kT4i/39Jx54YDpDylMV6HxpKIwSXtcBdsq2V9kJqeJPGz0ShNSX732ePCh
-	 YexPPd+x0qCSdwct+z8IyI0d3jZb1lDYdXOs6UyLnuP4YIF3l14v45WBeePg1oza90fNN
-	 aXyHEhyCC6bM834fFQduNc63N9ncrpYRMrxK6xAZej7DHD8jRBG3Hz+9MpDhQDzfAQQ08
-	 Rq/+He39jPZ5ntNejV4i4zuYkXCEWORanaSeTdcO9KA5bLJVNmWQS5RJKAo5CqBl71A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821286;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lQyUCxN0eM2z0zgQ7yzVg+rSAsydF8EQpactgSdA+4k=;
-	b=OeHR5VaeOsASIqaY5b9/YNvJK/cAspElfcmGAxY6OQwaJ2wsBjlxCPJ17jY84rji36Ct
-	 FmHE1VA+K2XHYo4/iWRZURy7UuHTuRPUAPDTfHqWwENhUaH67iao6DC0h8+h4nR0ZrxXi
-	 qLsdA8TyWL4HMRidJtCLWA634iQTIHDhAdfe9Qo/IGvZPrdPSUbUP6Kkm+wxdQ9sybnLO
-	 2OfP4kdKjByaugZhgZnvJB7Ur3rMso55YNIUT7ZkcPjQsIUMimbFRsDQ5i3iAzcLV/MRS
-	 e55KEwAAEaQAszI2utnosUxXz+pGJw3FRQhKkDTq1Q0c9+HnvxFqjnCZ64NCUONr1/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=mzXxYv0W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.118
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023118.outbound.protection.outlook.com [52.101.127.118])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797821453;
+	b=lXIgRIV14AyDWG7qrUm6AmzL7Er1Xjabcj0HmucN2z7j3mTX4zra4jIIFDSGHRj5FzZx
+	 mJF6E88xhFnEk1PkbyAeV8BBFehPnlKdCJp9HABxeWoFXbpn0GRDPwzPbeA+UGoFV0e/H
+	 C6g5IGFo8ipEvnIeaynqfVbdoejP1Bds84AHvZlAY16BLoNYPewbtHwBxErau2vQ+8TfZ
+	 w6RKOYa1szf17UihxwsxQnmA7CbP0N4gHVoJsxLFsKMYjveXBIqrWhx/0Ph7k8LAEFpBP
+	 S3Fk833RyWoCOstXx/xclxVcU1FLEu/B67y4ezC7RbsoGLLtvzAKzET7uD7JDmk3CWA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821453;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=R8J/MRo75C81RT+2KKL9pMvJ4mLBj++gHS/Qi3hyC/c=;
+	b=iL3E6DEKV5H1wzm+HGTSZ/BJ80F9kDhKYq8RBNXF9B+43ekCR0gtTxTKMQqsDQRYLS83
+	 dbcNHpjlQjSP0v92hmN1Brq7/SQUvDP7PTZW/j9ZliNhOpB+SPomNH3FFBSCdHHHCWmhH
+	 4GKz6Qel/xg4mVhn4rwxPMPMdUGsdHXYHZ09X2/8YjHQWT6BM3NxRbhsTq43MEPTcZ3nW
+	 UOPXJF9gMMaGQlQDnJQKR2sYhpKjK253zBWBuTMtKfMt5Lc12LS2dXOfGsdhCl9bTHa+z
+	 bBpoN6X7buGWoBso8b17j8AJO2gr3HMmqzSyHUeZTE+u3P2RSb8S8spA1G4nTHVeuOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocWj3RJs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60342606A31A;
-	Mon, 21 Dec 2026 02:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60342606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFF5606A31A;
+	Mon, 21 Dec 2026 02:50:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=mzXxYv0W
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KSLRjKOO9VzNYRnVgHnfhyvXvUIVMgAFaW6SmLIPAVHRY/nmjXVLLtpj5oFPDlO1edX8jQNMLiofT9ZE/rdNcleMNyi77S+m36R95ZHWfRnj7StK5hOmjn6dGgRTsdVEyEIoV1at0QKbncsNeU57f9q7HjdXIgVjoX+CBnt3ZAHqIPydvfwa1861JzbST6ONSg1FPxsT8OuX2OkcxwTqienryGfFke5O2VL+5oRJdOw7aGrcU/JQUOlquI0TEjpcO0UUbwIMSJ2HG3acfuVS1Ye1EAPi3mrbcJxqZ+Vo/gbrYET/gGhAiPv1ro0J41NgCaknaBhpF+bEQrTMFKWV1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lQyUCxN0eM2z0zgQ7yzVg+rSAsydF8EQpactgSdA+4k=;
- b=UGqn7uus6vKuHi7zSfjBWIjVUHrJ4ND5JmGqWKUuCiUZWi5L0Kv9FVjniPWswFECXVMxyPGbhOBOYsbAszdbOt7ZNRd7/JsFxGUOSk3k8ja0b/N1Q8lMDP2nY/CkMliqhaPQhHutqfAE4sYqtKuqJiMKlAcM514rdolCs3cE4KxZ8I44e/SP1d4fHW/Oa/ztKmI5DstgOyjqTSydBOghM6th6tuLZlaTh0Va/4qdq/2ve/eaRy1Rv7NyLtfAlj7jQp5rsniWIW828FKZjwK0ZR9rvMLn2OXmxGZhE9/5u3A0Tk1g6F6j6BM/nXysZ2QCIgVEnTJq+BGsqXMRcfqWnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lQyUCxN0eM2z0zgQ7yzVg+rSAsydF8EQpactgSdA+4k=;
- b=mzXxYv0W0QW8PETYyIhXMDaVgu6HY02M9vaMptPrv/e3dUZJK1a+pandEq30XP6Cp+FzVzi9eGB9OquLdt+PHjl+d5siD9dZDqhbn32hu9+g+D3ruWtt2iswfsvq1P3F0CYMmGvOIlG3e1vTED5k10nellmWv7UHBopcWYvdXOjcnXkCO1tNozCI0Nn7HFD2hglq5fODKPxlxDfYsMpqy3/XCIh5/wR7YF5+46DyqYfWiWuUHWivFFignX20YJVnIJscnuoZCGFex8YCx6HFqhfkNFAP6xEjj4aCF4pWtP0OSdvuSg02S1A/KzNyJevMM/CZqJ6nKGzUeBsP8SqaQg==
-Received: from TYSPR03MB8627.apcprd03.prod.outlook.com (2603:1096:405:8a::9)
- by KU2PPFC7FF6638E.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 02:48:02 +0000
-Received: from TYSPR03MB8627.apcprd03.prod.outlook.com
- ([fe80::bc0e:21e7:ef9e:e77b]) by TYSPR03MB8627.apcprd03.prod.outlook.com
- ([fe80::bc0e:21e7:ef9e:e77b%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 02:48:02 +0000
-Message-ID: <6dc920ee-c2cb-4fca-a418-ced044213c34@amlogic.com>
-Date: Mon, 21 Dec 2026 10:47:58 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] media: amlogic: c3-isp-core: clear src_pad and
- disable on error
-To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, irogers@google.com
-References: <20261216173820.59433-1-elkin@google.com>
- <20261216173820.59433-4-elkin@google.com>
-Content-Language: en-US
-From: Keke Li <keke.li@amlogic.com>
-In-Reply-To: <20261216173820.59433-4-elkin@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: JH0PR03CA0006.apcprd03.prod.outlook.com
- (2603:1096:990:6::20) To TYSPR03MB8627.apcprd03.prod.outlook.com
- (2603:1096:405:8a::9)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocWj3RJs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9781F000D9;
+	Mon, 21 Dec 2026 02:50:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797821453;
+	bh=R8J/MRo75C81RT+2KKL9pMvJ4mLBj++gHS/Qi3hyC/c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ocWj3RJsBYySOmdPvis5LMr37JzFzye5TfOH7D1TFHmMdYihBu8SpzOdMox9KMrN8
+	 XOmtRUWegKdt/yDl+EA10mHMcVCn6rY+SHvsSw4tBfu6jp3KMqnEZonlcNP6E/3TYG
+	 bqmcH3GnpAyn9AAK/W/1ZFFB+xoG7rtqarvCfohko1hf5lpaWH1acRc2b9lDgy91vw
+	 avQ91fTzFZPoQsZsqAPrSW6KsyLMRxFAsdvkPzYlcgzvdsYKcQ+Bg6i87I+VgN+f0E
+	 2eSMcHzhRZpeHNz1yVuQxKkjyNYsOOEe/qadH3ACQ8oE9MF/lcg26USIyRml9IH1YE
+	 DahnU/qU6aslQ==
+Subject: Re: [PATCH net] cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
+From: netdev-bot+sashiko@kernel.org
+To: justiceupholdyqm@gmail.com
+Cc: netdev@vger.kernel.org, bharat@chelsio.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Mon, 21 Dec 2026 02:50:52 +0000
+Message-ID: <179782145232.3147.10034497678588632532@kernel.org>
+In-Reply-To: <CA+TLk-7Ep8k1zeOocsPA_Xn3i+qmx62-nBj5wYQY6TxRMF0-ww@mail.gmail.com>
+References: <CA+TLk-7Ep8k1zeOocsPA_Xn3i+qmx62-nBj5wYQY6TxRMF0-ww@mail.gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,116 +61,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYSPR03MB8627:EE_|KU2PPFC7FF6638E:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6eae70be-d005-4a2d-9f3d-4b7ce49403a2
-request-id: 3945d184-d992-46a7-3abf-08df5f0cd462
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|22082099003|18002099003|10067099003|261009223027099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261026121527099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	TNqHWfWEDhL7TbkHUs/DD58KQf0HQKaKSt19hXZA/UTg5XqU2w7/2Ddl1FZooVJGiCUoTAM4DhvSJEPl5tndl4TFjVQpJu6i+Knu/QMSu2nZteinwRw5Q9AuHmMCxYLAU2LBZEtXcAhtEtE/lwEAINu0i0rK3qsmqDdJ8NPpkPai16ZtqZSXD0S4BGfsQADpf3VlYwtH2xMLkaJMWZ/YuZsC1xnAzKojzkvj1Xe2QA/AROD6gyydxF1oiLWQfX2+HtlmUY5H4v2F2tveGvpbl3YP887C7F6CmjcvXiwQzZASSs7QwFO01epc7gcD3D4i4rWxnBObbtP789CkPbjqhBFGkg1IZmExrhHfU5RM3QeKuMB6QDxlS3556k45FGIGQw6cab/pTuQGDJfnjhT6ublfOeb3WL/Bnn5pLrzDFfrLlW5mNxf0IIPiLhYY8Uioak/I4EZzq0AhNuuhkD9DzC1Vi13UDrREphgJBIr+G2VHvSSTCTOChgE8zuqXTiR7W24gIHaLlRBDFuX6Dj4+XdGelXKzjZXAH2udZyBBQD22QdP4t3Ok49BJ7wtvmaOVPx2rwsxQw6VocHytuCpJtpiQm0CZeN8/eAYzQ7aq+ts0Lk+Gb5txy63caLEc4TotRKm0LNgfi7RBC46lsh0aUB93yy9fTwCeeOOIXoPf+jA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026121527099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RGoxQWZsem16S1A4NEFTNFV5TS9JL28vTUxwbjNEUDBuWHNnS2J0blFxbUIw?=
- =?utf-8?B?aGlwbHBRRVQ0Sm00QzVwRlgybVhMVnZTaldPTE9USVpaUDN0R21kRnlIWG5K?=
- =?utf-8?B?ejAzWHZYN05raUxrS1ZvYm9MbXdzMENuZHRFWFUrWHBPM21oL0VVUVRxSE5m?=
- =?utf-8?B?MS9CT2h5dWlzWmFlejJkbmFYOE5EanRxei9QNXg1RHBDc2lFT1ZrY1pnRU92?=
- =?utf-8?B?bnhvQWdQR3Z6NEtjMFVDTEladzZGeUtHTUlCdTZTbWl2MUQybi9PanFnN0hq?=
- =?utf-8?B?ZWN2RlptUm9BK2dzL0Z0aVBUTENsVHNZdE9LcWJFY2tZSnFSbUx0YXlYblF3?=
- =?utf-8?B?am9FTlZzL1ZzQTNKVVhSajFFaGp6TlhLcTVvRUR0UWV4Z1JNc0kydzc2dlpv?=
- =?utf-8?B?czVvNzJsVGVXUmlHdXFsVHd6WjJzWUtaREk4RG5md1lVTjhGWWFOcDYzZnhF?=
- =?utf-8?B?RytueU5wd2s5T0RiaTE4RkxkTW9yUEV6ZlYzWFZRVTgwQmlCQVVKenBYS2FM?=
- =?utf-8?B?NFhxWFdhTG1FUXN6dmxxU1dCZ3NFMmJYOERMSnJFWXRZNUlGK1pwMUNuUXZP?=
- =?utf-8?B?THcxRWxCMGNlMDc1SEZLRWdJajVlQzFlQS9lMStrTml5eTVGRFQyQUo1UnJN?=
- =?utf-8?B?VU5SYmZ3MCttWlE4Q2ZHaG1ZaHppRnQ2U2cxM0wxUWd3OC9DWW0wVC9CNTQz?=
- =?utf-8?B?MWJGYVlSN3AxTUo3aGpES2JyS2IrUjdRa2ZnQXExeHU5MFB2cWFIK3Z1RkhZ?=
- =?utf-8?B?WXdGWXptTEVUZS9SQ2hFa0hPQzRLN1hURUtBdS9tL2Y3MXNoYzllSHRSV29s?=
- =?utf-8?B?ejdoMVRKTVV6Nit0ZjRTWm9tTFpZMlI5cHo1QzBycGM3NVdEV01iSk9ORWgz?=
- =?utf-8?B?VzFoZWEwWmI3T3N6QVhaV1lXREhFVlFab3p1Y0x6blh0cm52N21kM3VBSXlT?=
- =?utf-8?B?N3dQWnRQVkRzMnZPZ3lVNFg2b0NwTTkrbk5BT2RDaDZubXppeGNLTjI0NTV2?=
- =?utf-8?B?NjUvZEVqOGxkcFRPS0VhY1RWQnkraHpRclNWWmtkSmJycUZXWndPdkdVeVNB?=
- =?utf-8?B?bEFFVXNBaVc1cVRYT1RiY2dpZGljVHZYUHNnejhXQzR1MDFnalNBS3FiUWE3?=
- =?utf-8?B?S1RzQ1NicHZxL1U5MEd0Uk9UQktRdFJFUWxjc05FaFJXejQza2ZETWtNcFZw?=
- =?utf-8?B?bTFUc3U0QnZsRm9XdWVZNkpidVNVaE9RYzNjZFVsUkd6a2NuTC9icXNGUXUw?=
- =?utf-8?B?UlJtQjlDbCs4eStabWYxdys3MkI5NXpicmJWSzRWRmI5QzlkdWpsSHRlVWVi?=
- =?utf-8?B?enNVSlhlakk1RklzKzFrMElvaTZFR2x4UHhNSmJDS0UrTkdQVjk2K1phU0gv?=
- =?utf-8?B?ZnIwWnJLVW03SWZXSENHK0JXTHV0eDYvSVh2YXYya1B1VzRMOFViVXVsYkFU?=
- =?utf-8?B?SDBXaTBLUHJXRkVGMmlwaFVmQkNHQWt6bGxTQ2o5dW54akVycnhNN3ROQUV1?=
- =?utf-8?B?dGh0K21lekZvSjNCZWJXUHFnU0ZTM0xyUmVEcDZpREF0NmVHcTRYK0JIZmRM?=
- =?utf-8?B?TXRMdGM4NUVQTm56Nzk0ck9KS3B2MUJzY0ViQk1IbHh4ZFFBUjZyQ1czK1kz?=
- =?utf-8?B?VFduaFN2NXZ4UW1tZzhhVG1odktoOFFDVWJMdFV5cWc0RTBabkJtTVdveVl5?=
- =?utf-8?B?SzRzSTRLODQvTHVmM21mZ0I4SktZbDd0TGx4eTZ3d2FScFlUY09GTFNpY2E0?=
- =?utf-8?B?blpnaEszZnFEOVZ4K0tsa0ZGWHNpS2FYY0hBRStEOEJJRGg3NGVRT2xIRy9D?=
- =?utf-8?B?bldsaElldy9xYU5pV0tBYUlvVmduN1Via3VxR3pwWVBIOFlEMm1hbmpmUnda?=
- =?utf-8?B?YnIwajdGenByVStJUTZTTHhZaU1TSm0zWmNoZkNRbW1pU2MwMzJZNnFWeXRB?=
- =?utf-8?B?QVNiOGd2RDF1eGhvVi9uWm9zSDlnQndlODNsOTZpNGV4WUlLK2JxbGkxZWFM?=
- =?utf-8?B?Rlc0eFNJNkh1Zk1wU2RtakVjVjRpL3l0Y29wOE0rZitUS2xnV0NCcVhmMVo4?=
- =?utf-8?B?TEgxQXE5aHVEemlzRWZmS3dEVVJvWm9ieDBuTlBRRnVQZlRuK1FCVzc5WjB0?=
- =?utf-8?B?SkozL1E3WUpmaEtWcjhXeDJBaXM4ZFlqYXhpVDM0WnFyM04zSHJZSzFia2hO?=
- =?utf-8?B?NWMwOFB2MlhLK2loS2t3NGh1dGVxckp3c25Uc1loSVQweFdxK3BNWVZwanZh?=
- =?utf-8?B?TzRkcnlFOHBycG5aQmJMQVQzQW8vRXhTd3Y4ZlI3aUhhbThYN3d2dE1xRVV4?=
- =?utf-8?B?dGV0djZPajJFcUgzb0k4L2ZNWTVIdlg5V3pyenZ3SGZFNHl0VjVKdz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3945d184-d992-46a7-3abf-08df5f0cd462
-X-MS-Exchange-CrossTenant-AuthSource: TYSPR03MB8627.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 02:48:01.9766
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xPsLePcGyrvL+iqvWNxchEUXV912EGl6saJkjZO2UrchOYGOXpYye3nsUL56BreDZQgA/WNqHOcuHd3RsA2xqQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU2PPFC7FF6638E
 
-Hi Elkin,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Thanks.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3 (1)
 
-On 12/17/26 01:38, Elkin Cruz wrote:
-> [You don't often get email from elkin@google.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> In c3_isp_core_enable_streams(), c3_isp_core_enable(core->isp) is called
-> before media_pad_remote_pad_unique(). If media_pad_remote_pad_unique()
-> fails, core->src_pad is left holding an ERR_PTR() value and the ISP core
-> remains enabled.
->
-> Because c3-isp-core drives multiple video source pads gated by
-> pipe.start_count, starting a first capture node can succeed early while
-> starting the last enabled node fails in media_pad_remote_pad_unique().
-> When the first node later stops streaming, c3_isp_core_disable_streams()
-> sees `if (core->src_pad)` evaluate true and dereferences the ERR_PTR().
->
-> Reset core->src_pad to NULL and call c3_isp_core_disable(core->isp)
-> before returning -EPIPE.
->
-> Fixes: fb2e135208f3 ("media: platform: Add C3 ISP driver")
-> Signed-off-by: Elkin Cruz <elkin@google.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] The new bounded GRXCLSRLALL loop in get_rxnfc() swallows every
+  non-zero return from cxgb4_ntuple_get_filter(), including the global…
+- [Low] The authorship and the DCO sign-off do not match.
+- [Low] The stated testing does not cover the code that was submitted.
+- [Low] The commit message understates part of what the patch fixes.
 
-Reviewed-by: Keke Li<keke.li@amlogic.com>
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the filter-
+  table walk that the patch rewrites reaches an unguarded and…
+- [Low] This problem wasn't introduced by this patch, but
+  ETHTOOL_GRXCLSRLALL in get_rxnfc() still reports a truncated list as…
 
+--
 
-> ---
->   drivers/media/platform/amlogic/c3/isp/c3-isp-core.c | 2 ++
->   1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c
-> index 553c808f8f3b..e38525958b29 100644
-> --- a/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c
-> +++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c
-> @@ -320,6 +320,8 @@ static int c3_isp_core_enable_streams(struct v4l2_subdev *sd,
->          if (IS_ERR(core->src_pad)) {
->                  dev_dbg(core->isp->dev,
->                          "Failed to get source pad for ISP core\n");
-> +               core->src_pad = NULL;
-> +               c3_isp_core_disable(core->isp);
->                  return -EPIPE;
->          }
->
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
+
+This patch bounds the ETHTOOL_GRXCLSRLALL loop in get_rxnfc() by the
+filter table size (nentries), so the loop can no longer spin with RTNL
+held. It also returns the number of locations found in rule_cnt. It adds
+NULL checks for adap->ethtool_filters in the GRXCLSRLCNT and GRXCLSRLALL
+paths.
+
+> Walk the filter table once, bounded by nentries, and stop when the
+> caller's buffer is full.  Return the number of locations found, and
+> do not dereference a filter table that failed to initialize.
+
+[Severity: Low]
+The new adap->ethtool_filters NULL checks fix a different bug from the
+unbounded walk. adap->ethtool_filters stays NULL in three cases:
+
+  - init_one() takes the goto fw_attach_fail path
+  - tid_init() fails
+  - cxgb4_init_ethtool_filters() fails
+
+In all three cases the port netdevs are still registered with
+cxgb_ethtool_ops.
+
+__dev_ethtool() lets any user issue ETHTOOL_GRXCLSRLCNT and
+ETHTOOL_GRXCLSRLALL. Before this patch, a plain "ethtool -n ethX" from
+an unprivileged user could therefore oops the kernel.
+
+Could the commit message describe this unprivileged NULL pointer
+dereference explicitly, or could the fix go in its own patch? As written,
+the subject only mentions the loop bound.
+
+> Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
+
+[Severity: Low]
+The Author: line is "Uphold Justice <justiceupholdyqm@gmail.com>". The
+only sign-off is from "Hanyang Zhou <JusticeUphold@gmail.com>", and there
+is no From: line in the body.
+
+Could the author identity and the Signed-off-by be made to match?
+checkpatch will report a missing sign-off from the patch author.
+
+> Compile-tested cxgb4_ethtool.o with GCC 11.4 on a v5.15 source tree.
+
+[Severity: Low]
+Is this the diff that was actually built? In get_rxnfc(), the hunk
+context has switch (info->cmd) { followed directly by
+case ETHTOOL_GRXCLSRLCNT:. That layout only exists after the ETHTOOL_GRXFH
+case moved to cxgb4_get_rxfh_fields() (8d90593fd539) and the
+ETHTOOL_GRXRINGS case moved to get_rx_ring_count() (ceec168d03db).
+
+In v5.15 and in 27ee29936443, this comes right before GRXCLSRLCNT:
+
+	case ETHTOOL_GRXRINGS:
+		info->data = pi->nqsets;
+		return 0;
+	case ETHTOOL_GRXCLSRLCNT:
+
+So the patch as posted can't apply to v5.15, and older stable trees will
+need a separate backport. Could the testing note describe what was
+actually built?
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> index c72c0bcd45c80..def63d0d117c5 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+> @@ -1801,19 +1801,24 @@ static int get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *info,
+>  
+>  	switch (info->cmd) {
+>  	case ETHTOOL_GRXCLSRLCNT:
+> +		if (!adap->ethtool_filters)
+> +			return -EOPNOTSUPP;
+>  		info->rule_cnt =
+>  		       adap->ethtool_filters->port[pi->port_id].in_use;
+>  		return 0;
+>  	case ETHTOOL_GRXCLSRULE:
+>  		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+>  	case ETHTOOL_GRXCLSRLALL:
+> +		if (!adap->ethtool_filters)
+> +			return -EOPNOTSUPP;
+>  		info->data = adap->ethtool_filters->nentries;
+> -		while (count < info->rule_cnt) {
+> +		for (index = 0; index < adap->ethtool_filters->nentries &&
+> +		     count < info->rule_cnt; index++) {
+>  			ret = cxgb4_ntuple_get_filter(dev, info, index);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+walk being rewritten here calls into an unguarded, unsynchronized
+dereference in cxgb4_ntuple_get_filter():
+
+	ftid = adap->ethtool_filters->port[pi->port_id].loc_array[loc];
+
+	/* Fetch filter_entry */
+	f = cxgb4_get_filter_entry(adap, ftid);
+
+	cxgb4_fill_filter_rule(&cmd->fs, &f->fs);
+
+For hash filters, cxgb4_get_filter_entry() returns lookup_tid(), which
+is t->tid_tab[tid]. f is never checked for NULL.
+
+remove_one() calls clear_all_filters() without RTNL. It does this before
+it sets CXGB4_SHUTTING_DOWN, and before cxgb_down() and
+unregister_netdev():
+
+remove_one()
+  clear_all_filters()
+    cxgb4_del_filter()
+      ... firmware reply, softirq ...
+      hash_del_filter_rpl()
+        cxgb4_remove_tid()   /* tid_tab[tid] = NULL */
+        kfree(f)
+
+Nothing clears ethtool_filters->port[].bmap, loc_array or in_use, and
+CXGB4_FULL_INIT_DONE is still set at this point.
+
+Can a concurrent unprivileged GRXCLSRULE or GRXCLSRLALL, which holds only
+RTNL, pass every check in cxgb4_ntuple_get_filter()? If so, it would
+either oops on a NULL f inside cxgb4_fill_filter_rule(), or copy a
+kfree()d filter_entry back to userspace.
+
+TCAM and hpftid entries live in arrays and are not freed, so this looks
+limited to hash filters on is_hashfilter() adapters. remove_one() is the
+only caller of clear_all_filters(), so plain ifdown/ifup does not leave
+stale bits behind.
+
+>  			if (!ret)
+>  				rules[count++] = index;
+> -			index++;
+>  		}
+> +		info->rule_cnt = count;
+>  		return 0;
+
+[Severity: Medium]
+While CXGB4_FULL_INIT_DONE is clear, cxgb4_ntuple_get_filter() returns
+-EAGAIN for every location before it looks at the bitmap:
+
+	if (!(adap->flags & CXGB4_FULL_INIT_DONE))
+		return -EAGAIN;
+
+Is that error lost in the new loop? Every lookup fails, count stays 0,
+and GRXCLSRLALL returns success with rule_cnt = 0.
+
+cxgb_down() clears CXGB4_FULL_INIT_DONE but leaves the ethtool bmap,
+loc_array and in_use in place. It is called from eeh_err_detected(),
+eeh_reset_prepare() and remove_one(). cxgb_close() doesn't call it.
+
+In that state:
+
+  - GRXCLSRLCNT still reports in_use > 0
+  - GRXCLSRULE returns -EAGAIN
+  - GRXCLSRLALL now reports success with zero locations
+
+Some callers loop over the count from GRXCLSRLCNT rather than the
+rule_cnt returned here: ethtool_get_max_rxnfc_channel() and
+ethtool_check_rss_ctx_busy() in net/ethtool/common.c, and the userspace
+rxclass_rule_getall(). They end up reading zero-filled rule_locs[]
+slots.
+
+Before this patch, this state made the loop spin with RTNL held. The
+patch turns that into a misleading success instead of an error.
+
+Would it make sense to check CXGB4_FULL_INIT_DONE up front and return
+-EAGAIN, as GRXCLSRULE, SRXCLSRLINS and SRXCLSRLDEL already do?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but a truncated list is still
+reported as complete. If the caller's buffer is smaller than the number
+of installed filters, the loop stops on count < info->rule_cnt and
+returns 0 with rule_cnt equal to the buffer capacity.
+
+The uapi kernel-doc for struct ethtool_rxnfc says:
+
+ * On return, @data is the size
+ * of the rule table, @rule_cnt is the number of defined rules, and
+ * @rule_locs contains the locations of the defined rules.
+
+Other drivers return -EMSGSIZE in this case, for example
+ixgbe_get_ethtool_fdir_all():
+
+		if (cnt == cmd->rule_cnt)
+			return -EMSGSIZE;
+
+Should cxgb4 do the same? A caller that races with a rule insert between
+GRXCLSRLCNT and GRXCLSRLALL would then get an error it can retry on,
+instead of a silently incomplete list.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CA%2BTLk-7Ep8k1zeOocsPA_Xn3i%2Bqmx62-nBj5wYQY6TxRMF0-ww%40mail.gmail.com
