@@ -1,68 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850352;
-	b=qXn11nN/PFJ0mqdvja7/KsD8F2scoYdfp3NQvr70SveaUYXhB3nyyL8OhI4GTEWD9REW
-	 lDokeIyzSswdn5hdgIAiUidTq7eM0SgecIpbCzicBFjSlex1gzPDIvIxVrd0ad1XmiM5F
-	 aIHDjdZSgRFSEwTgxZYEsYFlqZsxGRxp8jG5iW+0IfyEnsHJPjruVVbYqTikP8nojs6me
-	 miuLH2UnTVA6wQsBqsgGBk2CZ0yOiVy/cprcHL7Zo/5l0yGL/spTgt1J39AXafAzJ/+Px
-	 0KheHSjD5ZmF1ZbmAGUbeNzgw8KY1HedW1rb/qTxH/39mi2dvLQ7oJmWDPPwlna0+xA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850352;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=s3Ly2jFOnvMulzIYwxXHAeW1Ajko88Te99zb/jpow0Y=;
-	b=qDi63FasoEZbOIvacB7ETGhEudhadX7JTWi8lI3jubClFiRyB6cbBSGnhSPpXu7s6VLZ
-	 DfBnFORqpw3+jAOEkqdizLExZDQz47n6SCZ/7HD3h6yjtBujPSI/8zCOsBcKMOm/1qHZu
-	 uo9fUWwz1uImTbmq8hQTeokBW+oZYggH7iCeOFivffSYtj5TqY422p+AziEvSmxgpLLGs
-	 lJvMrip47KVg18HgDxjXC84KBHk+J8ATMRZZK8PVJhP/NdoRLCmIjuUulIQWoTg4sJ0cW
-	 Fm4RkkkabvU0zgWU4T2+H2hVpp82DO/jOiaSUOfKomAM7/wU8vXIA2UuP7DstS0v0mQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L0tyxhyN;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.83
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797850351;
+	b=1MhG4rgA8CkbuH4r3RyauXCbyvVsFn190gGanDGFCD8d0FhaKogfF5UR6I5J+MkW/nc+
+	 ADUPbidATZR7fKwKkTn+Qo6UoY5OAusov6EZzNTLfzyeWKT8tqAirM5zDjZj9XbGi+96v
+	 vF0PJlCZJV6dk3PWRmeYGIasCr4RwSbNrwe8HAIUfL7uKFqOVtMGoMjbcVRMYVoBvk3+B
+	 AA5VTW/lEOB+8kWnuZaes/JZAiKJrSG8W4PjOxUtdABvKHyjBQIEQAYGMiX2j+0DVDSdT
+	 BgtUPhiaESpoLXTRfe+dzT67qt1txiRbdJi3d3rU5oAzr90HF9JONVsJYdaZJf/6dXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850351;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cNF/hXMcubovcv17qGiWoWXnk1OTniH13MmqqTd+Y9o=;
+	b=QXEyiq+AMXPSm18T7Jofi8D0ORZVaHSQiRAwnTMRicFpRyuh4S6pXLftl78FylZdAtst
+	 Z2VoaEvL/CbsQr2CIRz/GC5yXIWWDBEYKVvj9XPpagSnI9n7Yk0EziSlxiPjlCNLG9Rn6
+	 Hpylnctm46woaQx3bYB7nPB8xhlbj7MgjD1718rWrBjTUrrU3akZ7RqK45ZvFNPbMgK0k
+	 XTpX0i2iy+8+j6nJCufN6KrRHekeo1WDvCpWHyWgog5T5XrYjc/fjMl9Qhmf2ydEqFvaS
+	 8G3wTs9TbVAJxdoUmTbPfYVyFcABdg5NymvfC19MCNNt5lb6xKnOBvw9gXrjNVgZVdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=KFhRuGpR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.83
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023083.outbound.protection.outlook.com [52.101.127.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0E2606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3062E606A332;
+	Mon, 21 Dec 2026 10:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3062E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L0tyxhyN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850352; x=1829386352;
-  h=message-id:date:mime-version:from:subject:to:cc:
-   references:in-reply-to:content-transfer-encoding;
-  bh=s3Ly2jFOnvMulzIYwxXHAeW1Ajko88Te99zb/jpow0Y=;
-  b=L0tyxhyN/j07813q97nWG6l/VSuAwuJ3l/JQfPn8dd2NtmEf9GMJ/CIx
-   v1xyE1mBDjDdc4LXTcqqMkkhbmQOS4Ie/m17oMMVVoK3GcU888xVAtzxc
-   7IZJUDMwjYMAnB0PhaQcjjdSrfcK/SprlxTK3hJGa9lACbOG4g+cfgYNi
-   ZL2I1HaAne6MfK/KzjTfXQHQ7FWo9mb9nh5EjXIfdXBg90IrwBxzWqMUD
-   lmk9ilngDOC1yLvFGac/GEfqRXw9ngkChJgxcRNIKSeeEloi16/MLXKSS
-   95f3uN1VAwask6vDq2+7LhgDn5kB00FH/lOjTEN7o1Nfot46kT0QofM62
-   g==;
-X-CSE-ConnectionGUID: Egq4gRmtQs66PmLVmDPksg==
-X-CSE-MsgGUID: 3x7WBcBrQ1SiTlnNcLHoiQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6794370"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6794370"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:52:30 -0800
-X-CSE-ConnectionGUID: qOKTgzY5QyerWU2mBzTNLA==
-X-CSE-MsgGUID: qrBJOG3TRuOtEuvbJBL/nQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19428458"
-Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.152]) ([10.245.245.152])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:52:28 -0800
-Message-ID: <3edf7b4f-2882-4778-ba1e-3fb35e9970dd@intel.com>
-Date: Mon, 21 Dec 2026 10:52:26 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=KFhRuGpR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=s7tdnFSdtIx8qf65JUUba2w5SI6s90wAxBRuZ4ORJU88EXIQxkiUEciPSUJwFrpzv5nX/79Xp3mBqP2WYcPF+y79gj4bBesbrpfR5rKAflFx0eNgLpRRUlhagMXtfyc2ymdMkt6J4cCGHkMi/E+oLQiRUBbvLg3D01OS4EPKu9OmKbWGM3Y6uZX9VpoUMOaPoBV3Fxt/vOYJUwvhxhXzD4l7ID4m2oURA8oxhZTqtiX7zybW5ylhtJg395LR/6JA0LieHFuLX4q8hXK0T2JHTuLC9hGnoPeLsWfHrZ1VdNKl0VwePVQ3GABgwo6INUbjfTV5gYBJ0FuAMFO4y2IZ8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cNF/hXMcubovcv17qGiWoWXnk1OTniH13MmqqTd+Y9o=;
+ b=mQ0YxI+NS+hUuE1EVhGW9/LOlTNDyyHovt8qLFz7fVixHE5E08la3Rk85NCwzJBhmcR1tQYuWS+Dm+BuhnJTMUGKWgsqse0OgqxE13ZGImmyy2lYYkBlXf296OP2ewHXBSi0rk/Mw2DNybL0mbnLIoZqrPig9QDN/n7KUGFGvy36iBa+9EYOymQqyIbkUasVxEPiVKmH2PBWQGy/t4QlK8XrBblsqq2MVo5d1XsZOWlkRK3mq+F3qfMYafvLOZWjDTxXqwppUH0n940fvLpvyYtzvsl8lKKO0b2nIrVjnUJdtXTsu5/LGuNFKB580TztSBs4qIbjoZytyvaS7plsaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cNF/hXMcubovcv17qGiWoWXnk1OTniH13MmqqTd+Y9o=;
+ b=KFhRuGpRvq0N0HUDRY98KirCCyokzo+mAzcIlSKE50t/yFVEyjfvhMXgO7vDrwIt4WtEbU5736+ge/J2omP0ijiLR/uRQtYGqkEjlo4zw1dDEiE+vWowyqG/+pSvXN1akGvSUT75xa22vbDzUm51wuDLf9rhx8/Y2mvm4jGsbzjmo3R4ZOBH3PGyG+tbcZbcN2HnycCxfp9iW7pbgOWjon53ghhFpCQ3otm2y5VK45EYGHks30wk403R9xWqkkBPOdpyHhIJ/URFiy5mpaMCYkZU6oNNjEviwqd7z+jGJGt6dWHC9IfM2hqNaDufVJg1sr7wzYXKE+f44clz2l06DA==
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
+ by SEYPR03MB7965.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 10:52:26 +0000
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 10:52:26 +0000
+Message-ID: <dd9e9e7b-d35c-49b2-baac-ad01b1b4402a@amlogic.com>
+Date: Mon, 21 Dec 2026 18:52:22 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/3] pwm: meson: add the PWM count driver data
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, Alexandre Mergnat <amergnat@baylibre.com>
+References: <20261201-s6-s7-pwm-v6-0-703cc13d4da5@amlogic.com>
+ <20261201-s6-s7-pwm-v6-2-703cc13d4da5@amlogic.com>
+ <ayj2TFHDlpApnY5N@monoceros>
+Content-Language: en-US
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+In-Reply-To: <ayj2TFHDlpApnY5N@monoceros>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SEWP216CA0012.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2b4::18) To TYZPR03MB6896.apcprd03.prod.outlook.com
+ (2603:1096:400:289::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,911 +101,241 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Matthew Auld <matthew.auld@intel.com>
-Subject: Re: [PATCH v7 1/2] gpu/buddy: find range-biased blocks in the free
- trees
-To: William Palacek <William.Palacek@amd.com>, dri-devel@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org,
- Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
- Sanjay Yadav <sanjay.kumar.yadav@intel.com>,
- Joel Fernandes <joelagnelf@nvidia.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- linux-kernel@vger.kernel.org
-References: <cover.1797446027.git.William.Palacek@amd.com>
- <e9ce65ed1dd3b367419d7bd62d57d3b6c3fbda74.1797446027.git.William.Palacek@amd.com>
-Content-Language: en-GB
-In-Reply-To: <e9ce65ed1dd3b367419d7bd62d57d3b6c3fbda74.1797446027.git.William.Palacek@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|SEYPR03MB7965:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 676d29ac-ae42-446d-992e-c246a5e11398
+request-id: b8ad40cf-8c96-48c2-939b-08df5f508018
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|56012099006|4143699003|11063799006|5023799004|6133799003|3023799007|22082099003|18002099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	T0I/0cXv6L8X91Vf847Ds3qeI/eFGclit2GBuOle8WUAsL4mu6uH7CZFr+IIRTIN0GHWEStll3K/X/tHia5JZeOsb97v9VwzzcvDylA5d7YiKn5uWFxi5SY0i9b666aOwuqI4t2V8RzStzHBJQbvnd6Z0W8kMDJaCRXwOTN55OxwPD6C7nyInbEgrOXYZSOGiEtWIVuDjQBdpeBkvtLd8AIydGblr7TTriFvDe1EIQfwOxoATLTzXiUpVAWwq1XtOhWDkq6n9cBWXqAEmCs6v3sR9vWV9Km6OQv31jtnQpIk+l/e9lQXYAAV5QRkAwCuIGZAsah7ezrINtI349cFb7BrJA23Sfiz4+sFcqo0MZisLJls/uTLGrxmjLBKvvNjEps/S4r/tB+UcRou05j6e41SUcrQDhvvQLxNGKBKIoBJ0lFEuuRn9dLn/ta3uaA7oxRMzDjzlt3dF0MS2n0Ax8p+Dr8haub5eMlpu0KqK9YwHHWgla7TdPdHNWIA++EN7eDCmmnM8A1ms/3pmQwB7HWb+CXmXdvudmMD+s88LODyZvzXQ+6kQ0Pwac+OqO7+K0oeYGgfwJE4GNJTIerCzSkGJ4Rtj37zmZrCKqIU7lGLJC/4kYXtI7GDcWJjsVXS8qjCOIbZinxPR3AcTP3EwyjDG3pC0MN6dWIxTQjlGx8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VEhCOVF0ZUxJdUVHMHZpWnJua1JKbnFuNVBKeWZIT3NzaE4xNHJJejhlT0F3?=
+ =?utf-8?B?bFM2OG50WlRyczl5Vm53MGlPbVZSK1RsTjhVcEtZU2dBRk5nS0ZmNDM3QVVX?=
+ =?utf-8?B?WUdhcmhzbzVIUjJqTnEwK0xnRjgwNm9hQm1VUDg3L3NBMkVLWVczaWlRRmVj?=
+ =?utf-8?B?aU8valgrVXhpN1UvOFB5NmpsaHcxNGEwbS9GeXlzYWhlWVdrTElnUjhZdFYw?=
+ =?utf-8?B?eW9kVWJHS1ZEZmMyWUFqc09YNS9BYnZSaW1CWEkxUkJpZkF3SkJJSW9HbkJw?=
+ =?utf-8?B?UEk1cHRQUDR4QW9mS29NcG43RE5rWkt6SzMrazJpY0pTT25sVkxvMldpdW80?=
+ =?utf-8?B?VDBwMG5PbzZuWVVkWkJHTGczSmFEeTZkV3RIRXdnRjhhVU1SUDZqSGZMaVFQ?=
+ =?utf-8?B?c3pjSy94NmljMDVaR0NOYXRjUTY4T1pDUUN5Nm5oT2FYUkJzV2pxTXc1MVkr?=
+ =?utf-8?B?aUF5MEtRTzhob0xmMHlybCt0azgrRnRzUEdoQVNKcDV6VExEeUtxemxGSVRO?=
+ =?utf-8?B?cjhWUGRQcm9td1l2Z05qdzRPV3NwZ3dTY1NaNlFKRHhUVkVRM1d3bVFHVmVZ?=
+ =?utf-8?B?R1QzQkJUcUlQcnRadGJ2V2Q0TVlmeU95K2xBa1JJL2RoYUVDK2xYZ2p4dkZX?=
+ =?utf-8?B?V0tCSSt1MGMvOUZuVks0WEg1REQxSnFGU0l5NXR1TG5oRTFoZncwWldTQWx4?=
+ =?utf-8?B?UWNSY1BUdGFCaWRsaXU0YmlZNS80T2dCQ2tHUEoxMUtwMU9rVlhHWDhHcExR?=
+ =?utf-8?B?enFxR25tOVhreUp4MHVzSzNvUUljL0xJMFQ0dlh6amFTR1FvZEdlMWpNQk9D?=
+ =?utf-8?B?bjY2Y3M4a3VCbGE4OFNUVnNJNWp4WG1JQnd3ZDFwVmJwOXByMzQ3dUd0RUMz?=
+ =?utf-8?B?cmtPSmFsRE1mcis2TUpKM3BLMXBFT3NselhZejMwR0VrbXR2SkFwRkdBRmc3?=
+ =?utf-8?B?THU5QUpkUzkxaklFRWJCamZja3Rjd25zY1VRSUx5TDdQNG12c0VEMDNnbloz?=
+ =?utf-8?B?NzZhM2lNcGRpamZsRjdJTkF5U1E0bHVKRUJBbEVwSmUzd2tnUDFYbGFSY2Jl?=
+ =?utf-8?B?WmtzenhzeExPeVJQdWorcFhpR3NtQWJDVXd6ai93bEoxQnQvUTBvVDdWK3dm?=
+ =?utf-8?B?QTdieGdsVnlkbVNxRUtlTnhvNGk1alZJdFRIcVhHVENuZTBNM2hOT2ZoUUxX?=
+ =?utf-8?B?MGxMOG5TL08rZzhqOFR1d0lvd0hDa2R4NGJ3RElXdHhuZ2NEWVRNM3QvVG1R?=
+ =?utf-8?B?YmRIZFl1Y1NpN3FZUGhESlpKU3lXQm5obkY0UXo5dWhBN3hwcGR2TFhmbnYy?=
+ =?utf-8?B?allmM20zVzVtKzU1TExKRUg3MGZzRjRRUVNkc2g0NlhNcnBSUVVJUlp6aStR?=
+ =?utf-8?B?MjRTMHJEWWV4Y0Z4SE1yVUsxdVczd29xbGNYOVNMWUlmTmxmNGZ5TFZSYTQ0?=
+ =?utf-8?B?ZU1TbXczRlNVbmgzSkZWRUppWGRqM04vOTJpRXdHUlFoVG9TOVVOTjQvcHRp?=
+ =?utf-8?B?Qm1FcmRKQUVITkx1OWFLdm41RmR3bjlCVTAvdXhKL3Zwa2lnS2dEdnM3cDlM?=
+ =?utf-8?B?dHRjcG1kb1FzeWt3Nkx5SmZ1WDJXSWpXOTRtNUUzajhCZmtXbmZQdUZZTDFM?=
+ =?utf-8?B?aWVRSUo4WVA5aEZIakw0ZDBUbmZ0UjAvUHNxUUcvUVdpNzhvVUowVDRDLytL?=
+ =?utf-8?B?bytXSFUzZmRIS2MvOGFBc2gzbmlGc0VQZDZBWW44emJwSDBYM3paZ1NpY3Qr?=
+ =?utf-8?B?b2dORk1jeFlyNzlJaTA0RXplemdSdWpaZWdmS25ySWlhaWRzUlRPTUJ2SHBF?=
+ =?utf-8?B?ckhFK3Z3Mys3eFhZQ3VMYjA2ZWJlUWQvNVh3UFpRQlQvMFNsVTRSclZieDlz?=
+ =?utf-8?B?QUN0U004d0JkOTRLSEZ0L3ZJQ0ZpMzVmMkFWVlVySVJZRnVVSlNoc2RUbjBl?=
+ =?utf-8?B?bGFKOEZzOGpvM084d1haUjd3eWdOQS9Zem5nNWpwczdXWGhDY29Ja3pONHFU?=
+ =?utf-8?B?VTNCVXAzZ1NZMWFVbkY2SldiR2trS3BlQlJ4L1FwU01IUFIzT3o5SFhhc0dT?=
+ =?utf-8?B?a3U3RDdZdzN0eWxhaHplK1l2bzJ0L3JaeUpNZDhBK25FeDVqRll3eEFYcE1t?=
+ =?utf-8?B?TEpEOVV5WGJmUnhmeXlSN25ZckVReEptS3BFTGtiMDVqbzZSb0pJT1NQaUVy?=
+ =?utf-8?B?UWpmMDAzQm8zTmd1YXpBcGc0ZVYreUlTWjFwdnd4L0RYS1daVnZ2aFc4d3po?=
+ =?utf-8?B?S0t4U3ZxcjBybGRJWUh4Wmprc1NuMTJvdDNvNFdCalV1NmZRRUE1NnhCamZM?=
+ =?utf-8?B?c3hQUFQ5M1I4MFY4b1F0ZlpBREgyRGZ6djRNSVcxbVMveERhc2wxUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b8ad40cf-8c96-48c2-939b-08df5f508018
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 10:52:26.3530
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OhjeO+Wkv6tfpVykOsTJfphZxvrkyH+7tt9dtsfvCjlYDIXod/JhgxDK84PXv+rTg62nMGlVnqC2aXWVOGH+ZYPKTdi7Trmo/NMRWKWayqg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB7965
 
-On 16/12/2026 19:54, William Palacek wrote:
-> When memory is partitioned (NPS2/NPS4), amdgpu restricts every KFD VRAM
-> buffer, and every buffer allocated through a partition's render node, to
-> its partition's range. These allocations slow down as more of the
-> partition is freed as cleared memory.
+Hi Uwe,
+   Thanks for your review.
+
+On 2026/12/21 17:53, Uwe Kleine-König wrote:
+> Subject:
+> Re: [PATCH v6 2/3] pwm: meson: add the PWM count driver data
+> From:
+> Uwe Kleine-König <ukleinek@kernel.org>
+> Date:
+> 2026/12/21 17:53
 > 
-> The strict pass of __alloc_range_bias() walks the block tree and visits
-> every free block of the other class in the range, and their split
-> ancestors, before it finds space of the requested class.
+> To:
+> xianwei.zhao@amlogic.com
+> CC:
+> Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+> Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit 
+> <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+> Kevin Hilman <khilman@baylibre.com>, Jerome Brunet 
+> <jbrunet@baylibre.com>, Martin Blumenstingl 
+> <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, 
+> devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+> linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+> Alexandre Mergnat <amergnat@baylibre.com>
 > 
-> Look the block up in the offset-sorted free trees instead. For each
-> order from the requested one up, find the highest free block below the
-> range end that can hold the request. As in alloc_from_freetree(), a
-> top-down request takes the highest such slot across all orders and any
-> other request the lowest order with a fit.
 > 
-> The clear/dirty guard changes as follows:
 > 
-> - A request that is not top-down first takes only blocks wholly inside
->    the range whose class suits it, then any block that fits, which may
->    straddle the range edge. subtree_block_state becomes a bitmask of the
->    states in each subtree, so the first pass skips subtrees holding no
->    block of the requested class or mixed.
+> On Tue, Dec 01, 2026 at 03:34:13AM +0000, Xianwei Zhao via B4 Relay wrote:
+>> From: Xianwei Zhao<xianwei.zhao@amlogic.com>
+>>
+>> To prepare adding support for S6, S7 and S7D SoCs which don't have 2
+>> but 1 PWM outputs, make the various loops iterate using chip->npwm
+>> instead of the constant MESON_NUM_PWMS. Add npwm to struct
+>> meson_pwm_data, and set .npwm = 2 for existing variants.
+>>
+>> Reviewed-by: Alexandre Mergnat<amergnat@baylibre.com>
+>> Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
+>> ---
+>>   drivers/pwm/pwm-meson.c | 20 +++++++++++++++++---
+>>   1 file changed, 17 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
+>> index 3a28c853089f..a4b5f3877607 100644
+>> --- a/drivers/pwm/pwm-meson.c
+>> +++ b/drivers/pwm/pwm-meson.c
+>> @@ -108,6 +108,7 @@ struct meson_pwm_data {
+>>   	int (*channels_init)(struct pwm_chip *chip);
+>>   	bool has_constant;
+>>   	bool has_polarity;
+>> +	u8 npwm;
+>>   };
+>>   
+>>   struct meson_pwm {
+>> @@ -440,7 +441,7 @@ static int meson_pwm_init_clocks_meson8b(struct pwm_chip *chip,
+>>   	char name[255];
+>>   	int err;
+>>   
+>> -	for (i = 0; i < MESON_NUM_PWMS; i++) {
+>> +	for (i = 0; i < chip->npwm; i++) {
+>>   		struct meson_pwm_channel *channel = &meson->channels[i];
+>>   		struct clk_parent_data div_parent = {}, gate_parent = {};
+>>   		struct clk_init_data init = {};
+>> @@ -580,6 +581,7 @@ static int meson_pwm_init_channels_per_channel_clk(struct pwm_chip *chip)
+>>   static const struct meson_pwm_data pwm_meson8b_data = {
+>>   	.parent_names = { "xtal", NULL, "fclk_div4", "fclk_div3" },
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   /*
+>> @@ -589,6 +591,7 @@ static const struct meson_pwm_data pwm_meson8b_data = {
+>>   static const struct meson_pwm_data pwm_gxbb_ao_data = {
+>>   	.parent_names = { "xtal", "clk81", NULL, NULL },
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_axg_ee_data = {
+>> @@ -596,6 +599,7 @@ static const struct meson_pwm_data pwm_axg_ee_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_axg_ao_data = {
+>> @@ -603,6 +607,7 @@ static const struct meson_pwm_data pwm_axg_ao_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_g12a_ee_data = {
+>> @@ -610,6 +615,7 @@ static const struct meson_pwm_data pwm_g12a_ee_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
+>> @@ -617,6 +623,7 @@ static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
+>> @@ -624,22 +631,26 @@ static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_meson8_v2_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_v2,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_meson_axg_v2_data = {
+>>   	.channels_init = meson_pwm_init_channels_meson8b_v2,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct meson_pwm_data pwm_s4_data = {
+>>   	.channels_init = meson_pwm_init_channels_per_channel_clk,
+>>   	.has_constant = true,
+>>   	.has_polarity = true,
+>> +	.npwm = 2,
+>>   };
+>>   
+>>   static const struct of_device_id meson_pwm_matches[] = {
+>> @@ -699,9 +710,12 @@ static int meson_pwm_probe(struct platform_device *pdev)
+>>   {
+>>   	struct pwm_chip *chip;
+>>   	struct meson_pwm *meson;
+>> +	const struct meson_pwm_data *pdata = of_device_get_match_data(&pdev->dev);
+> I'm aware this is just moving things so using of_device_get_match_data()
+> is fine. If you want add converting to device_get_match_data() on your
+> todo list.
 > 
-> - A top-down request, or any request while only one class is free, takes
->    either class at once. A top-down clear request can therefore get dirty
->    memory while cleared memory is free; amdgpu allocates VRAM top-down
->    unless the CPU needs access, and clears such memory for a cleared
->    buffer.
+
+OK, once this patch is merged, I'll submit a separate patch for the 
+corresponding changes.
+
+>>   	int err;
+>>   
+>> -	chip = devm_pwmchip_alloc(&pdev->dev, MESON_NUM_PWMS, sizeof(*meson));
+>> +	if (pdata->npwm > 2)
+> s/2/MESON_NUM_PWMS/ ?
 > 
-> - Before splitting a free block of mixed class, the first pass takes
->    its highest slot of the request size holding any byte of the
->    requested class, found with a single dirty tracker lookup.
+>> +		return -EINVAL;
+>> +	chip = devm_pwmchip_alloc(&pdev->dev, pdata->npwm, sizeof(*meson));
+>>   	if (IS_ERR(chip))
+>>   		return PTR_ERR(chip);
+>>   	meson = to_meson_pwm(chip);
+>> @@ -713,7 +727,7 @@ static int meson_pwm_probe(struct platform_device *pdev)
+>>   	spin_lock_init(&meson->lock);
+>>   	chip->ops = &meson_pwm_ops;
+>>   
+>> -	meson->data = of_device_get_match_data(&pdev->dev);
+>> +	meson->data = pdata;
+>>   
+>>   	err = meson->data->channels_init(chip);
+>>   	if (err < 0)
+> Otherwise looks fine.
 > 
-> - While cleared memory is free, a clear request that is not top-down
->    first takes the highest clear block in the lowest order that has one
->    (at the requested order a mixed one also counts), using
->    subtree_block_state to skip subtrees without one.
-> 
-> - When the first pass finds nothing, the block now comes from the lowest
->    order with a fit, not the highest free slot in the range. Neither
->    version checks class there; in a random allocation test this gave a
->    block wholly of the other class in about 0.8% more of those
->    allocations (two runs of about 170,000).
-> 
-> Nothing reads subtree_max_free_order afterwards, so stop maintaining it,
-> and restore the original order in gpu_buddy_block_trim(), where the
-> block was detached early only to keep that field consistent.
-> 
-> Performance, KUnit on UML, mean of three runs: 4096 range allocations of
-> 64 KiB in a 1 GiB range of a 4 GiB manager holding 8192 free 64 KiB
-> blocks interleaved with allocated ones. The free blocks are cleared
-> except in the "no clear memory" lines; "top-down" sets
-> GPU_BUDDY_TOPDOWN_ALLOCATION and "normal" does not.
-> 
-> Time for the 4096 allocations, drm-misc-next -> v7:
-> 
->    dirty, normal: 405,121 us -> 219 us (-100%)
-> 
->    dirty, top-down: 406,113 us -> 152 us (-100%)
-> 
->    clear request, normal: 504 us -> 118 us (-77%)
-> 
->    clear request, top-down: 502 us -> 154 us (-69%)
-> 
->    no clear memory, dirty request: 597 us -> 178 us (-70%)
-> 
->    no clear memory, dirty request, top-down: 602 us -> 235 us (-61%)
-> 
->    no clear memory, clear request: 597 us -> 182 us (-70%)
-> 
->    no clear memory, clear request, top-down: 605 us -> 234 us (-61%)
-
-Nit: Perhaps format this as a table:
-
-   Free pool  Request  Placement  Before (us)  After (us)  Delta
-   ---------  -------  ---------  -----------  ----------  -----
-   clear      dirty    normal         405,121         219  -100%
-   clear      dirty    top-down       406,113         152  -100%
-   clear      clear    normal             504         118   -77%
-   clear      clear    top-down           502         154   -69%
-   dirty      dirty    normal             597         178   -70%
-   dirty      dirty    top-down           602         235   -61%
-   dirty      clear    normal             597         182   -70%
-   dirty      clear    top-down           605         234   -61%
-
-> 
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
-> Co-developed-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-> Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-> Signed-off-by: William Palacek <William.Palacek@amd.com>
-> ---
-> 
-> Notes:
->      v7:
->      - make subtree_block_state a bitmask, so dirty range searches skip
->        subtrees without dirty or mixed blocks; fixes the case v6 made slower
->        (Arun)
->      - find the slot in a mixed block with one dirty tracker lookup (Arun)
->      - performance numbers in the commit message measured on v7
->      
->      v6:
->      - before splitting a free block of mixed class in the first pass, halve
->        it down to the request size with the dirty tracker, keeping the upper
->        half whenever it is of the requested class or mixed; v5 split toward
->        the highest offset and could hand a dirty request cleared memory and a
->        clear request dirty memory (Arun)
->      - top-down requests, and any request while only one class is free, go
->        straight to the second pass; the clear-first search runs only while
->        cleared memory is free (Arun)
->      - choose between orders as alloc_from_freetree() does: the highest slot
->        across all orders only for top-down requests, otherwise the lowest
->        order with a fit (Arun)
->      - rename rbtree_range_best_block() to rbtree_last_clear_free_block_in()
->        and lo/hi to low/high (Arun)
->      - before/after performance table in the commit message (Arun)
->      
->      v5:
->      - squash the subtree_max_free_order removal (v4 patch 2) into this
->        patch, so the lookup replaces the walk in one step (Arun)
->      
->      v4:
->      - rebased onto Sanjay's "gpu/buddy: Prune exhausted subtrees in
->        range-biased allocation" (5880b69a0b76); patch 2 drops
->        subtree_max_free_order, which nothing reads after this patch
->      - based on Arun's range guard code: a clear request without
->        GPU_BUDDY_TOPDOWN_ALLOCATION first takes the highest clear block in
->        the range (Arun)
->      - that search stops at the first match instead of scoring every clear
->        block, so rbtree_pick_best_class() goes away (Arun)
->      - drop the subtree_has_dirty augment; dirty requests step down past
->        free clear blocks instead (Arun)
->      - return -ENOSPC for start >= end instead of looking up outside the
->        range (sashiko)
->      - the strict pass always runs, as in Arun's guard code; the one-class
->        shortcut from cb0a63f0c96e is dropped (Arun)
->      
->      v3:
->      - rebased onto the merged clear/dirty guard (cb0a63f0c96e) (Arun)
->      - take Arun's free-tree lookup and drop the walk instead of narrowing it
->        (Arun)
->      - strict pass O(log n) for both classes: subtree_block_state for clear
->        requests, new subtree_has_dirty augment for dirty ones
->      - placement now matches the walk exactly, including the guard
->      
->      v2:
->      - rebased onto drm-misc-next (single free tree) (Arun)
->      - take the highest contained block, keeping top-down placement (Arun)
-> 
->   drivers/gpu/buddy.c       | 429 ++++++++++++++++++++++++++------------
->   include/linux/gpu_buddy.h |  29 +--
->   2 files changed, 308 insertions(+), 150 deletions(-)
-> 
-> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
-> index a1e9f5ebe05a..d3f67f180a04 100644
-> --- a/drivers/gpu/buddy.c
-> +++ b/drivers/gpu/buddy.c
-> @@ -58,10 +58,9 @@ static struct kmem_cache *slab_extents;
->    *   - subtree_max_alignment: largest natural alignment in the subtree,
->    *     used by aligned/range allocations to skip unsuitable subtrees in
->    *     O(log N).
-> - *   - subtree_block_state: the highest clear class (DIRTY < MIXED < CLEAR)
-> - *     of any block in the subtree, maintained as a max augment. A value of
-> - *     >= MIXED means a clear-or-mixed block exists; == CLEAR means a
-> - *     fully-clear block exists.
-> + *   - subtree_block_state: bitwise OR of each block's state (DIRTY, MIXED,
-> + *     CLEAR) across the subtree, allowing both clear and dirty searches to
-> + *     prune subtrees with no matching blocks in O(log N).
->    *
->    * Block classes
->    * -------------
-> @@ -506,9 +505,9 @@ gpu_block_cached_state(struct gpu_buddy_block *block)
->   
->   static inline void gpu_buddy_augment_compute(struct gpu_buddy_block *block)
->   {
-> -	enum gpu_block_state block_state;
->   	struct gpu_buddy_block *right;
->   	struct gpu_buddy_block *left;
-> +	unsigned int block_state;
->   	unsigned int max_align;
->   
->   	max_align = gpu_buddy_block_offset_alignment(block);
-> @@ -519,7 +518,7 @@ static inline void gpu_buddy_augment_compute(struct gpu_buddy_block *block)
->   		if (left->subtree_max_alignment > max_align)
->   			max_align = left->subtree_max_alignment;
->   
-> -		block_state = max(block_state, left->subtree_block_state);
-> +		block_state |= left->subtree_block_state;
->   	}
->   
->   	right = rb_entry_safe(block->rb.rb_right, struct gpu_buddy_block, rb);
-> @@ -527,7 +526,7 @@ static inline void gpu_buddy_augment_compute(struct gpu_buddy_block *block)
->   		if (right->subtree_max_alignment > max_align)
->   			max_align = right->subtree_max_alignment;
->   
-> -		block_state = max(block_state, right->subtree_block_state);
-> +		block_state |= right->subtree_block_state;
->   	}
->   
->   	block->subtree_max_alignment = max_align;
-> @@ -538,8 +537,8 @@ static void gpu_buddy_augment_propagate(struct rb_node *rb, struct rb_node *stop
->   {
->   	while (rb != stop) {
->   		struct gpu_buddy_block *block;
-> +		unsigned int old_block_state;
->   		unsigned int old_align;
-> -		enum gpu_block_state old_block_state;
->   
->   		block = rb_entry(rb, struct gpu_buddy_block, rb);
->   		old_align = block->subtree_max_alignment;
-> @@ -602,7 +601,6 @@ static struct gpu_buddy_block *gpu_block_alloc(struct gpu_buddy *mm,
->   	block->header = offset;
->   	block->header |= order;
->   	block->parent = parent;
-> -	block->subtree_max_free_order = GPU_BUDDY_NO_FREE_ORDER;
->   
->   	RB_CLEAR_NODE(&block->rb);
->   
-> @@ -628,20 +626,47 @@ rbtree_last_free_block(struct rb_root *root)
->   	return rbtree_get_free_block(rb_last(root));
->   }
->   
-> +/* Return the highest free block with low <= offset <= high. */
-> +static struct gpu_buddy_block *
-> +rbtree_last_free_block_in(struct rb_root *root, u64 low, u64 high)
-> +{
-> +	struct gpu_buddy_block *block, *last = NULL;
-> +	struct rb_node *node = root->rb_node;
-> +
-> +	while (node) {
-> +		block = rbtree_get_free_block(node);
-> +		if (gpu_buddy_block_offset(block) > high) {
-> +			node = node->rb_left;
-> +		} else {
-> +			last = block;
-> +			node = node->rb_right;
-> +		}
-> +	}
-> +
-> +	return last && gpu_buddy_block_offset(last) >= low ? last : NULL;
-> +}
-> +
->   static struct gpu_buddy_block *
->   rbtree_last_clear_free_block(struct rb_root *root,
-> -			     enum gpu_block_state min_block_state)
-> +			     unsigned int state_mask)
->   {
->   	struct rb_node *node = root->rb_node;
->   	struct gpu_buddy_block *block = NULL;
->   	struct gpu_buddy_block *root_block;
->   	enum gpu_block_state target_state;
-> +	unsigned int avail;
->   
->   	root_block = rbtree_get_free_block(node);
-> -	if (!root_block || root_block->subtree_block_state < min_block_state)
-> +	if (!root_block)
-> +		return NULL;
-> +
-> +	avail = root_block->subtree_block_state & state_mask;
-
-How about just matched_states? avail made me first think of avail VRAM, 
-like mm->avail.
-
-> +	if (!avail)
->   		return NULL;
->   
-> -	target_state = root_block->subtree_block_state;
-> +	target_state = (avail & GPU_BLOCK_CLEAR) ? GPU_BLOCK_CLEAR :
-> +		       (avail & GPU_BLOCK_MIXED) ? GPU_BLOCK_MIXED :
-> +						   GPU_BLOCK_DIRTY;
-
-Nit: Maybe just split this into if/else? Seems way more readable IMO:
-
-         if (avail & GPU_BLOCK_CLEAR)
-	   target_state = GPU_BLOCK_CLEAR;
-	else if (avail & GPU_BLOCK_MIXED)
-	   target_state = GPU_BLOCK_MIXED;
-	else
-	   target_state = GPU_BLOCK_DIRTY;
-
-diff:
-https://gitlab.freedesktop.org/mwa/kernel/-/commit/22766bb0cabbd2efd7b38ba2d27322d588e331b6
-
->   
->   	while (node) {
->   		struct gpu_buddy_block *right_block;
-> @@ -650,7 +675,7 @@ rbtree_last_clear_free_block(struct rb_root *root,
->   		node_block = rbtree_get_free_block(node);
->   		right_block = rbtree_get_free_block(node->rb_right);
->   
-> -		if (right_block && right_block->subtree_block_state >= target_state) {
-> +		if (right_block && (right_block->subtree_block_state & target_state)) {
->   			node = node->rb_right;
->   			continue;
->   		}
-> @@ -666,6 +691,56 @@ rbtree_last_clear_free_block(struct rb_root *root,
->   	return block;
->   }
->   
-> +static struct gpu_buddy_block *
-> +rbtree_last_state_free_block_in(struct rb_root *root, u64 low, u64 high,
-> +				unsigned int state_mask,
-> +				unsigned int preferred)
-> +{
-> +	struct gpu_buddy_block *fallback = NULL;
-> +	struct rb_node *node = root->rb_node;
-> +	struct rb_node *prev = NULL;
-> +
-> +	while (node) {
-> +		struct gpu_buddy_block *block;
-> +		bool desc_right, desc_left;
-> +		struct rb_node *next;
-> +		bool pruned;
-> +		u64 offset;
-> +
-> +		block = rbtree_get_free_block(node);
-> +		pruned = !(block->subtree_block_state & state_mask);
-> +		offset = gpu_buddy_block_offset(block);
-> +		desc_right = !pruned && offset <= high;
-> +		desc_left = !pruned && offset >= low;
-
-Nit: I think just combine with the declarations.
-
-> +
-> +		if (prev == rb_parent(node) && desc_right && node->rb_right) {
-> +			/* Visit higher offsets first. */
-> +			next = node->rb_right;
-> +		} else if (prev && prev == node->rb_left) {
-> +			next = rb_parent(node);
-> +		} else {
-> +			if (!pruned && offset >= low && offset <= high &&
-> +			    (gpu_block_cached_state(block) & state_mask)) {
-> +				if (gpu_block_cached_state(block) & preferred)
-> +					return block;
-> +				/* Use fallback only if no preferred block is found. */
-> +				fallback = block;
-> +				state_mask = preferred;
-> +			}
-> +
-> +			if (desc_left && node->rb_left)
-> +				next = node->rb_left;
-> +			else
-> +				next = rb_parent(node);
-> +		}
-> +
-> +		prev = node;
-> +		node = next;
-> +	}
-
-Playing around with this locally, I think this could be made slightly 
-more readable (take with pinch of salt):
-
-diff: 
-https://gitlab.freedesktop.org/mwa/kernel/-/commit/e2a29e27f48cd7da1f0ff430ef3a2a984c1f9c74
-
-> +
-> +	return fallback;
-> +}
-> +
->   static void rbtree_insert(struct gpu_buddy *mm,
->   			  struct gpu_buddy_block *block)
->   {
-> @@ -694,8 +769,7 @@ static void rbtree_insert(struct gpu_buddy *mm,
->   		 */
->   		if (node->subtree_max_alignment < block_alignment)
->   			node->subtree_max_alignment = block_alignment;
-> -		if (node->subtree_block_state < block_state)
-> -			node->subtree_block_state = block_state;
-> +		node->subtree_block_state |= block_state;
->   
->   		if (gpu_buddy_block_offset(block) < gpu_buddy_block_offset(node))
->   			link = &parent->rb_left;
-> @@ -718,27 +792,6 @@ static void rbtree_remove(struct gpu_buddy *mm,
->   	RB_CLEAR_NODE(&block->rb);
->   }
->   
-> -static void update_subtree_max_free_order(struct gpu_buddy_block *block)
-> -{
-> -	while (block) {
-> -		s8 max_free;
-> -
-> -		if (gpu_buddy_block_is_free(block))
-> -			max_free = gpu_buddy_block_order(block);
-> -		else if (gpu_buddy_block_is_split(block))
-> -			max_free = max(block->left->subtree_max_free_order,
-> -				       block->right->subtree_max_free_order);
-> -		else
-> -			max_free = GPU_BUDDY_NO_FREE_ORDER;
-> -
-> -		if (block->subtree_max_free_order == max_free)
-> -			break;
-> -
-> -		block->subtree_max_free_order = max_free;
-> -		block = block->parent;
-> -	}
-> -}
-> -
->   static void mark_allocated(struct gpu_buddy *mm,
->   			   struct gpu_buddy_block *block)
->   {
-> @@ -751,7 +804,6 @@ static void mark_allocated(struct gpu_buddy *mm,
->   	mm->used_scoreboard[gpu_buddy_block_order(block)]++;
->   
->   	rbtree_remove(mm, block);
-> -	update_subtree_max_free_order(block);
->   }
->   
->   static void __mark_free(struct gpu_buddy *mm,
-> @@ -773,7 +825,6 @@ static void __mark_free(struct gpu_buddy *mm,
->   	mm->free_scoreboard[gpu_buddy_block_order(block)]++;
->   
->   	rbtree_insert(mm, block);
-> -	update_subtree_max_free_order(block);
->   }
->   
->   static void mark_free(struct gpu_buddy *mm,
-> @@ -893,8 +944,6 @@ int gpu_buddy_init(struct gpu_buddy *mm, u64 size, u64 chunk_size)
->   
->   	size = round_down(size, chunk_size);
->   
-> -	BUILD_BUG_ON(GPU_BUDDY_MAX_ORDER > S8_MAX);
-> -
->   	mm->size = size;
->   	mm->avail = size;
->   	mm->chunk_size = chunk_size;
-> @@ -1262,106 +1311,237 @@ static void __gpu_buddy_undo_splits(struct gpu_buddy *mm,
->   	}
->   }
->   
-> -static bool block_incompatible(struct gpu_buddy_block *block, unsigned int flags)
-> +static struct gpu_buddy_block *
-> +__alloc_range_clear_block(struct gpu_buddy *mm,
-> +			  u64 start, u64 end,
-> +			  unsigned int order,
-> +			  unsigned long flags)
-> +{
-> +	struct gpu_buddy_block *block;
-> +	unsigned int tmp;
-> +	int err;
-> +
-> +	/* Only clear, non-top-down requests benefit from class navigation. */
-> +	if (!(flags & GPU_BUDDY_CLEAR_ALLOCATION) ||
-> +	    (flags & GPU_BUDDY_TOPDOWN_ALLOCATION) ||
-> +	    !gpu_buddy_clear_avail(mm))
-> +		return NULL;
-> +
-> +	for (tmp = order; tmp <= mm->max_order; ++tmp) {
-> +		unsigned int state_mask;
-> +		u64 size;
-> +
-> +		size = mm->chunk_size << tmp;
-> +		if (size > end - start)
-> +			break;
-> +
-> +		state_mask = (tmp == order) ? (GPU_BLOCK_CLEAR | GPU_BLOCK_MIXED) :
-> +					      GPU_BLOCK_CLEAR;
-> +		block = rbtree_last_state_free_block_in(&mm->free_tree[tmp],
-> +							start, end - size,
-> +							state_mask,
-> +							GPU_BLOCK_CLEAR);
-> +		if (block)
-> +			goto split_down;
-> +	}
-> +
-> +	return NULL;
-> +
-> +split_down:
-> +	while (gpu_buddy_block_order(block) != order) {
-> +		err = split_block(mm, block);
-> +		if (unlikely(err))
-> +			goto err_undo;
-> +
-> +		block = block->right;
-> +	}
-> +
-> +	return block;
-> +
-> +err_undo:
-> +	__gpu_buddy_undo_splits(mm, block);
-> +	return ERR_PTR(err);
-> +}
-> +
-> +/*
-> + * Find the highest req_size slot in @block that holds at least one byte of
-
-"At least one byte" is maybe a touch confusing since everything is 
-really chunk granularity (4K+).
-
-> + * the requested state (clear or dirty). Dirty extents are maximal (adjacent
-> + * ones are merged), so the byte just below a dirty extent is clear, and one
-> + * tracker lookup is enough.
-> + */
-> +static bool
-> +block_last_state_offset(struct gpu_buddy *mm, struct gpu_buddy_block *block,
-> +			u64 req_size, unsigned long flags, u64 *out_offset)
->   {
-> -	bool needs_clear = flags & GPU_BUDDY_CLEAR_ALLOCATION;
-> +	struct gpu_dirty_extent *dirty_extent;
-> +	u64 start, end, high;
-> +
-> +	start = gpu_buddy_block_offset(block);
-> +	end = start + gpu_buddy_block_size(mm, block);
-
-I think we can short-circuit somewhere here?
-
-diff:
-https://gitlab.freedesktop.org/mwa/kernel/-/commit/d2a9741d2b7b8769e372773285901bb39f62a149
-
->   
-> -	if (!gpu_buddy_block_is_free(block))
-> +	/* Last dirty extent starting below the end of the block. */
-> +	dirty_extent = prev_extent(&mm->dirty, end);
-> +
-> +	if (flags & GPU_BUDDY_CLEAR_ALLOCATION)
-> +		high = (!dirty_extent || dirty_extent->end < end) ?
-> +		       end : dirty_extent->start;
-> +	else
-> +		high = dirty_extent ? min(dirty_extent->end, end) : 0;
-
-Nit: I think could be made more readable IMO. I don't think we need to 
-use ternary everywhere :)
-
-diff:
-https://gitlab.freedesktop.org/mwa/kernel/-/commit/c3e1e5db43aaa6ca94e221157270d6e6f2d7d5f7
-
-> +
-> +	if (high <= start)
->   		return false;
->   
-> -	return needs_clear ? !block->has_clear :
-> -			     gpu_buddy_block_is_clear(block);
-> +	*out_offset = round_down(high - 1, req_size);
-> +	return true;
->   }
->   
->   static struct gpu_buddy_block *
-> -__alloc_range_bias(struct gpu_buddy *mm,
-> -		   u64 start, u64 end,
-> -		   unsigned int order,
-> -		   unsigned long flags,
-> -		   bool fallback)
-> +__alloc_range_block(struct gpu_buddy *mm, unsigned int order,
-> +		    u64 start, u64 end, u64 req_size,
-> +		    bool fallback, unsigned long flags,
-> +		    u64 *out_offset)
->   {
-> -	u64 req_size = mm->chunk_size << order;
-> -	struct gpu_buddy_block *block;
-> -	LIST_HEAD(dfs);
-> -	int err;
-> -	int i;
-> +	struct rb_root *root = &mm->free_tree[order];
-> +	struct gpu_buddy_block *last;
-> +	struct rb_node *node;
->   
-> -	end = end - 1;
-> +	if (!fallback) {
-> +		unsigned int mask;
-> +		u64 size;
->   
-> -	/*
-> -	 * This range-constrained search hands back the highest/right-most
-> -	 * address that satisfies the request: the roots are seeded high-to-low
-> -	 * and the right (higher-address) child is descended first, making
-> -	 * top-down the default placement here.
-> -	 */
-> -	for (i = mm->n_roots - 1; i >= 0; --i)
-> -		list_add_tail(&mm->roots[i]->tmp_link, &dfs);
-> +		mask = (flags & GPU_BUDDY_CLEAR_ALLOCATION) ?
-> +		       (GPU_BLOCK_CLEAR | GPU_BLOCK_MIXED) :
-> +		       (GPU_BLOCK_DIRTY | GPU_BLOCK_MIXED);
-> +		size = mm->chunk_size << order;
->   
-> -	do {
-> -		u64 block_start;
-> -		u64 block_end;
-> +		while (end - start >= size) {
-> +			struct gpu_buddy_block *block;
->   
-> -		block = list_first_entry_or_null(&dfs,
-> -						 struct gpu_buddy_block,
-> -						 tmp_link);
-> -		if (!block)
-> +			block = rbtree_last_state_free_block_in(root, start,
-> +								end - size,
-> +								mask, mask);
-> +			if (!block)
-> +				break;
-> +			if (block_last_state_offset(mm, block, req_size,
-> +						    flags, out_offset))
-> +				return block;
-> +			end = gpu_buddy_block_offset(block);
-> +		}
-> +
-> +		return NULL;
-> +	}
-> +
-> +	last = rbtree_last_free_block_in(root, 0, end - 1);
-> +	if (!last)
-> +		return NULL;
-> +
-> +	for (node = &last->rb; node; node = rb_prev(node)) {
-> +		u64 block_offset, block_size, block_end, low, high, offset;
-> +		struct gpu_buddy_block *block;
-> +
-> +		block = rbtree_get_free_block(node);
-> +		block_offset = gpu_buddy_block_offset(block);
-> +		block_size = gpu_buddy_block_size(mm, block);
-> +		block_end = block_offset + block_size;
-
-nit: I think just combine with the declarations.
-
-> +
-> +		if (block_end <= start)
->   			break;
->   
-> -		list_del(&block->tmp_link);
-> +		/* Fallback: ignore class, take the highest aligned slot in the range. */
-> +		low = max(block_offset, start);
-> +		high = min(block_end, end);
-> +		if (high < req_size)
-> +			continue;
->   
-> -		if (block->subtree_max_free_order < (int)order)
-> +		offset = round_down(high - req_size, req_size);
-> +		if (offset < low)
->   			continue;
->   
-> -		block_start = gpu_buddy_block_offset(block);
-> -		block_end = block_start + gpu_buddy_block_size(mm, block) - 1;
-> +		*out_offset = offset;
-> +		return block;
-> +	}
->   
-> -		if (!overlaps(start, end, block_start, block_end))
-> -			continue;
-> +	return NULL;
-> +}
->   
-> -		if (block_start < start || block_end > end) {
-> -			u64 adjusted_start = max(block_start, start);
-> -			u64 adjusted_end = min(block_end, end);
-> +static struct gpu_buddy_block *
-> +__alloc_range_freetree(struct gpu_buddy *mm,
-> +		       u64 start, u64 end,
-> +		       unsigned int order,
-> +		       unsigned long flags)
-> +{
-> +	u64 req_size = mm->chunk_size << order;
-> +	struct gpu_buddy_block *preferred_block;
-> +	u64 max_offset = 0;
-> +	bool fallback;
-> +	int err;
->   
-> -			if (round_down(adjusted_end + 1, req_size) <=
-> -			    round_up(adjusted_start, req_size))
-> -				continue;
-> +	if (start >= end)
-> +		return ERR_PTR(-ENOSPC);
->   
-> -			/*
-> -			 * Strict pass: don't split a partially-overlapping free
-> -			 * block; rejecting its child would strand the split. Let
-> -			 * the fallback pass consume it (either class accepted).
-> -			 */
-> -			if (!fallback && gpu_buddy_block_is_free(block))
-> -				continue;
-> +	/*
-> +	 * A clear request avoids splitting if an exact-size block can serve
-> +	 * it; when it must split, it splits the cleanest block.
-> +	 */
-> +	preferred_block = __alloc_range_clear_block(mm, start, end,
-> +						    order, flags);
-> +	if (preferred_block)
-> +		return preferred_block;
-> +
-> +	/*
-> +	 * First take only blocks that fit inside the range and match the
-> +	 * requested class, then (fallback) any block that fits. Top-down takes
-> +	 * the highest offset over all orders.
-> +	 */
-> +	fallback = (flags & GPU_BUDDY_TOPDOWN_ALLOCATION) ||
-> +		   !(gpu_buddy_clear_avail(mm) && mm->dirty.total_dirty);
-> +	for (;;) {
-
-Nit:
-
-do {
-} while (1);
-
-Is the pattern everywhere else in this file AFIACT.
-
-> +		unsigned int tmp;
-> +
-> +		for (tmp = order; tmp <= mm->max_order; ++tmp) {
-> +			struct gpu_buddy_block *block;
-> +			u64 offset;
-> +
-> +			block = __alloc_range_block(mm, tmp, start, end,
-> +						    req_size, fallback,
-> +						    flags, &offset);
-> +			if (block &&
-> +			    (!preferred_block || offset > max_offset)) {
-> +				preferred_block = block;
-> +				max_offset = offset;
-> +				if (!(flags & GPU_BUDDY_TOPDOWN_ALLOCATION))
-> +					break;
-> +			}
->   		}
->   
-> -		if (!fallback && block_incompatible(block, flags))
-> -			continue;
-> +		if (preferred_block || fallback)
-> +			break;
->   
-> -		/* Not pruned at @order, so this block itself is FREE */
-> -		if (contains(start, end, block_start, block_end) &&
-> -		    order == gpu_buddy_block_order(block))
-> -			return block;
-> +		fallback = true;
-> +	}
->   
-> -		if (!gpu_buddy_block_is_split(block)) {
-> -			err = split_block(mm, block);
-> -			if (unlikely(err))
-> -				goto err_undo;
-> -		}
-> +	if (!preferred_block)
-> +		return ERR_PTR(-ENOSPC);
->   
-> -		list_add(&block->left->tmp_link, &dfs);
-> -		list_add(&block->right->tmp_link, &dfs);
-> -	} while (1);
-> +	while (gpu_buddy_block_order(preferred_block) != order) {
-> +		u64 mid_offset;
-> +
-> +		err = split_block(mm, preferred_block);
-> +		if (unlikely(err))
-> +			goto err_undo;
-> +
-> +		mid_offset = gpu_buddy_block_offset(preferred_block) +
-> +			     (gpu_buddy_block_size(mm, preferred_block) >> 1);
-> +		if (max_offset >= mid_offset)
-> +			preferred_block = preferred_block->right;
-> +		else
-> +			preferred_block = preferred_block->left;
-> +	}
->   
-> -	return ERR_PTR(-ENOSPC);
-> +	return preferred_block;
->   
->   err_undo:
-> -	/*
-> -	 * We really don't want to leave around a bunch of split blocks, since
-> -	 * bigger is better, so make sure we merge everything back before we
-> -	 * free the allocated blocks.
-> -	 */
-> -	__gpu_buddy_undo_splits(mm, block);
-> +	__gpu_buddy_undo_splits(mm, preferred_block);
->   	return ERR_PTR(err);
->   }
->   
-> @@ -1371,18 +1551,7 @@ __gpu_buddy_alloc_range_bias(struct gpu_buddy *mm,
->   			     unsigned int order,
->   			     unsigned long flags)
->   {
-> -	struct gpu_buddy_block *block;
-> -	bool fallback;
-> -
-> -	fallback = !(gpu_buddy_clear_avail(mm) && mm->dirty.total_dirty);
-> -
-> -	block = __alloc_range_bias(mm, start, end, order,
-> -				   flags, fallback);
-> -	if (IS_ERR(block) && !fallback)
-> -		return __alloc_range_bias(mm, start, end, order,
-> -					  flags, true);
-> -
-> -	return block;
-> +	return __alloc_range_freetree(mm, start, end, order, flags);
->   }
->   
->   /* Return the highest-address free block of at least @order. */
-> @@ -1433,6 +1602,7 @@ alloc_from_freetree(struct gpu_buddy *mm,
->   		if (flags & GPU_BUDDY_CLEAR_ALLOCATION) {
->   			for (tmp = order; tmp <= mm->max_order; ++tmp) {
->   				block = rbtree_last_clear_free_block(&mm->free_tree[tmp],
-> +								     GPU_BLOCK_CLEAR |
->   								     GPU_BLOCK_MIXED);
->   				if (block)
->   					break;
-> @@ -1880,17 +2050,13 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
->   					     gpu_buddy_block_offset(block),
->   					     gpu_buddy_block_size(mm, block));
->   
-> -	/*
-> -	 * Detach the block to prevent recursively freeing this node, and to
-> -	 * keep free-order updates from propagating above it until the trim
-> -	 * is done.
-> -	 */
-> -	parent = block->parent;
-> -	block->parent = NULL;
-> -
->   	__mark_free(mm, block, was_clear ? GPU_BLOCK_CLEAR : GPU_BLOCK_DIRTY);
->   	mm->avail += gpu_buddy_block_size(mm, block);
->   
-> +	/* Prevent recursively freeing this node */
-> +	parent = block->parent;
-> +	block->parent = NULL;
-> +
->   	list_add(&block->tmp_link, &dfs);
->   	err =  __alloc_range(mm, &dfs, new_start, new_size,
->   			     was_clear ? GPU_BUDDY_CLEAR_ALLOCATION : 0,
-> @@ -1909,7 +2075,6 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
->   	}
->   
->   	block->parent = parent;
-> -	update_subtree_max_free_order(parent);
->   	return err;
->   }
->   EXPORT_SYMBOL(gpu_buddy_block_trim);
-> diff --git a/include/linux/gpu_buddy.h b/include/linux/gpu_buddy.h
-> index 8037f5a0feb1..0b9f2ecf2d14 100644
-> --- a/include/linux/gpu_buddy.h
-> +++ b/include/linux/gpu_buddy.h
-> @@ -68,14 +68,14 @@
->   #define GPU_BUDDY_TRIM_DISABLE			BIT(5)
->   
->   /*
-> - * Clear/dirty state of a free block. Ordered so a numerically larger value
-> - * is "more clear" (DIRTY < MIXED < CLEAR) which lets subtree_block_state be
-> - * maintained as a simple max-augment over the per-order free tree.
-> + * Clear/dirty state of a free block. Encoded as bit flags so
-> + * subtree_block_state can be maintained as a bitwise-OR mask over
-> + * the per-order free tree.
->    */
->   enum gpu_block_state {
-> -	GPU_BLOCK_DIRTY = 0,
-> -	GPU_BLOCK_MIXED = 1,
-> -	GPU_BLOCK_CLEAR = 2,
-> +	GPU_BLOCK_DIRTY = BIT(0),
-> +	GPU_BLOCK_MIXED = BIT(1),
-> +	GPU_BLOCK_CLEAR = BIT(2),
->   };
->   
->   /**
-> @@ -137,19 +137,12 @@ struct gpu_buddy_block {
->   		struct list_head link;
->   	};
->   /* private: */
-> -	enum gpu_block_state subtree_block_state;
-> +	unsigned int subtree_block_state;
-
-s/subtree_block_state/subtree_block_states/
-
-Since this now records multiple states IIUC.
-
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-
->   	unsigned int subtree_max_alignment;
->   	struct list_head tmp_link;
->   	bool has_clear;
-> -	/*
-> -	 * Largest order of any FREE block in this block's buddy subtree, or
-> -	 * GPU_BUDDY_NO_FREE_ORDER if none. Protected by the driver lock.
-> -	 */
-> -	s8 subtree_max_free_order;
->   };
->   
-> -#define GPU_BUDDY_NO_FREE_ORDER (-1)
-> -
->   /* Order-zero must be at least SZ_4K */
->   #define GPU_BUDDY_MAX_ORDER (63 - 12)
->   
-> @@ -207,10 +200,10 @@ struct gpu_buddy {
->   	struct gpu_dirty_tracker dirty;
->   	/*
->   	 * One RB-tree per order containing all free blocks (clear and
-> -	 * dirty alike).  The augment field subtree_block_state (a max over
-> -	 * the subtree of each block's state) lets clear allocations
-> -	 * find the right-most fully-clear or mixed block in O(log N).
-> -	 * Dirty free blocks coexist here but are also indexed by the
-> +	 * dirty alike).  The augment field subtree_block_state (a bitwise OR
-> +	 * of each block's state over the subtree) lets clear and dirty
-> +	 * allocations prune unsuitable subtrees in O(log N).
-> +	 * Dirty free blocks coexist here and are also indexed by the
->   	 * @dirty tracker for fast dirty allocation lookups.
->   	 */
->   	struct rb_root *free_tree;
-
+> Best regards
+> Uwe
