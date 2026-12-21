@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875253;
-	b=FyIZbhq9zdFxFSZNwVzSbRd4B+1aKGRdLQ7c3b17uPHsN4zvTrOYd72RnhxIXf/4FJy6
-	 54wjp32giNDYM7ILSWs+ud1ZQvu5RqfeoQrCEVQU0J8IqTHUXEeZpGB1UVMnOIWNw4FOY
-	 gcrDZ/yK1HhTTyzHqsF8TXFdUxO35DSOJ/5rDaU/7CftB8IHYYXwWUhKpPXpBwc45Qd1s
-	 q65iPHTwdvtWZaHMa/6JpVp3o/qgsqR5tfoNy2VdghNHzYqsbzufM2ZJBxZSspd6mqmxR
-	 7neSM2b+Acz3DIUIDc70ezAZY7hUxksMOiwlsweB1gUpQ5ztDxyCQzgYcs80IcG2Png==
+	t=1797875260;
+	b=mFGqyWuatFrKpKowei0ExLW/EvoIyYsjNzoDIjmRHVne/p2MtAwjtLYQPah1rBFYSAWk
+	 qgR9k3i+KFMr9ddZULaJcZ0j1jnvvUSs/vGqCkAHZitWEXqx6/xI+1z4Slw4cXZEqF/+7
+	 kt0chltXkKN+5U1tE4mU1hPqeTElhCrvw1VVcDyipuy0gZvFi3Xs85GWgIz2NEV//ClsY
+	 bhoPyy7hLTw72sxGNVMb1mS9Vc8RjZhta3FvJsIya+WcJ3yfhC35P9ddxdMTqXpue86KC
+	 GKZjIRRDBHjn/n4p7+xJ3jd+2wQLwlTxsu5acmjChcfuYLOlsqGKUj0f4c2aKN6Ir1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875260;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
-	b=xgyY+ZvJXLutzAEOexFRJn48wda0++x84kllvq9rVFOspck5OtP7hSSAcYl8VxanRLeS
-	 hWHW6ymD8loAwJqPbU2ejlTK5mfaXpnS0IfCkZV5PsLuyixBcMzujmF65KE7XFm9wswyP
-	 /qc/aGVN+wh0g2qHT+AAbs7B9qQk4YkpR3HuPpJ0eGil5VibdMbAK8jJBXrN+gp8+IxLG
-	 DOxhL9OfjKf4CJQERjgE0mbmoRYXmPGm1mw+YZ4ahDnq4LBFauZSjcnlKe+fxULjuxs8c
-	 N5Aevixpt4k0iZA28tqHH5iIjc1DVLU4xlRiR9gAY0ld5/BMjzHE17WyPJBGJWasWqQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=uYLMBpiNiF3yDZuNxJYdqB9c8NngZpzjl8Na6/5YidU=;
+	b=Cddv9i4KV080ph0pM3KKtDd++v9Y7ABzk9o/hiSHMUYiyqO2IgVqlR13qmYxyno90RsI
+	 fEfXySFQjcE6FkMwQ2npKfWniM04f1VW5el1/uDADQt4YIuzu4HTCalyzUtL5Nx7awH+p
+	 VpmLcfh81pL6AiwbXAESquZCrIJDz+uEwbXCg9MijT3xUTLddBPzoRCgI1OaKUQwKnB6R
+	 PNj6GmoC4te3FivmWxOnRjpdfJnYy0hBH1zw/d5+yXm9VerNGd6jZMxkzLDFAuXrJuyBw
+	 0yvMfd+Q12eHAdy4l0QhAst/ZEBIigGWJq5FQR/gxNxeG+VSSeZP8wLbypLbGzpUaLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE+HVm07;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B3B60D31C8;
-	Mon, 21 Dec 2026 17:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4146F6195CC9;
+	Mon, 21 Dec 2026 17:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC8D1F000E4;
-	Mon, 21 Dec 2026 17:47:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE+HVm07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036791F000E4;
+	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875253;
-	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
+	s=k20260515; t=1797875260;
+	bh=uYLMBpiNiF3yDZuNxJYdqB9c8NngZpzjl8Na6/5YidU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mP+ywTPvBi60LymtK6hAP9BjEHyF9kFnfqSlNVKF4pvKx338fICtqDtIVzN3CsFx/
-	 j7pL7llCXmgXn44bcd/j7G8aDlmABveTtq4U4Hf0OOnvivwFKiRhMyp3jmAGO/wBKe
-	 WUbhbxxrJAAdqIs4PHQfRg+nbgrmn3mtiGuzwqi89/Btxahgn3Fdo6c7YmewDzYpRW
-	 MJrxyEMVECVkvP2GdPMsl5K86BLUJXeqHZqHCcyzbi3sbLJFCQ30zaZyTAhmuuX+B+
-	 PzfgNEP4KztTrEfDpDqNEvgIVBMwuxdoeq4+OwUl1EwPmBbyzJkyoOBdch37V+lxpc
-	 m7p4R4KUbz3yw==
+	b=iE+HVm07fOeRXF3KcWtVxnbH+QgOtHtpG+6syX819nIfJ4oQbO7UoHmM/XUmPvf+O
+	 Ao0o5WmBx+KLVmZJzeYkA0jqYPZVLPX3qWS5e/6xY2v4GoWCbLkSTQHrTgaxHqy0J9
+	 3lmo9JFYw+EoTeb97Dy31Iqvgm1ANwAHoCjfWvNCfN/N1Oqf1s5IYRQb2WKnscu//i
+	 NuXteB+sHE7pPROfCpPM6Re+5wFo4Q00Vr9AypeI0IjU4Wcs9c3Wx1Frd18PZEj1k5
+	 5ZTahq5Vo2vdC5YCvzYhsQ5AWc+SBvoh/kVSQ2Op7ctQW2Iq9VRC87Aid5H6q2AdIH
+	 V83j6x7G3q4wA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Patryk Pilichowski <pat.pilichowski@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: msi-ec: Add MSI Katana 15 B13VFK EC firmware
-Date: Mon, 21 Dec 2026 12:07:16 -0500
-Message-ID: <20261221171316.1184659-1121-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test stack arguments across may_goto
+Date: Mon, 21 Dec 2026 12:07:19 -0500
+Message-ID: <20261221171316.1184659-1124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,188 +66,323 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Patryk Pilichowski <pat.pilichowski@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit c61adb22fef8a6ba16fa2c040ca45479877ff124 ]
+[ Upstream commit b433cdb1cc4f599d840ab33d97f8498625bef629 ]
 
-Add the EC firmware string '1585EMS1.115' to ALLOWED_FW_10. This
-enables battery charge thresholds on the MSI Katana 15 B13VFK
-(MS-1585).
+Each test passes arguments 6-8 on the stack. Thus it uses all the registers
+in which the JITs of x86-64, arm64 and riscv64 pass stack arguments.
 
-The out-of-tree msi-ec driver groups this firmware with 1582EMS1.107
-and 1583EMS1.109, which are already in ALLOWED_FW_10. An independent
-report for the same model and firmware confirms the same charge
-control encoding.
+  may_goto                                     then
+  -------------------------------------------  ---------------------------
+  70000 iterations in the callee               the callee reads the args
+  the time is up in the callee                 the callee reads the args
+  70000 iterations in the caller, after the    the caller calls the callee
+  writes of the args
 
-Tested on MSI Katana 15 B13VFK with EC firmware 1585EMS1.115:
-writing charge_control_end_threshold updates EC register 0xd7 as
-expected (80 -> 0xd0, 100 -> 0xe4). With AC connected and the
-battery at 87%, the battery was charging with the threshold at 100;
-writing 80 stopped charging ("Not charging"). Charging resumes 10%
-below the end threshold, which matches charge_control_start_threshold.
-Keyboard backlight (0xd3) and cooler boost (0x98) also match this
-configuration.
+70000 iterations have one look at the clock. Without the fix on x86-64 the
+second test fails, and the first test fails with the hpet clocksource. The
+third test passes there. The result depends on the registers that the C
+code uses.
 
-Link: https://github.com/BeardOverflow/msi-ec/issues/185
-Signed-off-by: Patryk Pilichowski <pat.pilichowski@gmail.com>
-Link: https://patch.msgid.link/20260925125628.69826-1-pat.pilichowski@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261027190314.1440199-20-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Should c61adb22fef8a ("platform/x86: msi-ec: Add MSI Katana 15 B13VFK
-EC firmware") go into 7.3.6?
+I recommend YES for 7.3.6. The commit is only a selftest, but the bug it
+checks is real and its fix is already in this tree, and the test applies
+cleanly.
 
-Yes. It adds one firmware string to an existing match list, which works
-like a new device ID. It applies cleanly here, and two earlier msi-ec
-firmware additions of the same kind already went to stable.
+## Phase 1: Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: msi-ec`, verb "Add". It adds an EC
-  firmware ID so the Katana 15 B13VFK is supported.
-- **1.2** Tags: `Link:` to the out-of-tree msi-ec GitHub issue #185,
-  author SoB (Patryk Pilichowski), `Link:` to the patch.msgid,
-  `Reviewed-by:` and SoB from Ilpo Järvinen (pdx86 maintainer). There is
-  no Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3** The driver refuses to load for unknown EC firmware. This
-  laptop's string `1585EMS1.115` is missing, so it gets no battery
-  charge thresholds, keyboard backlight or cooler boost. The author
-  tested it on the hardware: register 0xd7 encoding (80 -> 0xd0, 100 ->
-  0xe4), charging stops at the threshold, and keyboard backlight (0xd3)
-  and cooler boost (0x98) match CONF10.
-- **1.4** This is not a hidden fix. It is the "new device ID for an
-  existing driver" exception.
+- **1.1 Subject.** Subsystem `selftests/bpf`, verb "Test". It adds
+  regression tests for passing stack arguments across `may_goto`.
+- **1.2 Tags.** Signed-off-by Alexei Starovoitov (BPF maintainer) and a
+  Link to patch 19/19 of "[PATCH v2 bpf 00/19]". It has no Fixes:,
+  Reported-by: or Cc: stable tags.
+- **1.3 Body.** Three tests pass arguments 6–8 on the stack, which
+  covers every register the x86-64, arm64 and riscv64 JITs use for stack
+  arguments.
+  - Without the fix on x86-64, test 2 fails, and test 1 fails when the
+    clocksource is hpet. Test 3 passes either way.
+  - The fix it checks is patch 18/19, 4d0f560f4926 ("bpf: Keep stack
+    arguments in arch_bpf_timed_may_goto()").
+  - That fix's message describes a program that writes through a kernel
+    address taken from a corrupted stack argument and crashes the
+    kernel. Reaching it needs hand-written asm and CAP_BPF.
+- **1.4 Hidden fix?** No. This changes only test code, no kernel code.
 
-### Phase 2: Diff
-- **2.1** One line added to `ALLOWED_FW_10[]` in
-  `drivers/platform/x86/msi-ec.c`. No function changes.
-- **2.2** Before: `load_configuration()` finds no match, prints
-  "Firmware version is not supported", and `msi_ec_init()` returns
-  -EOPNOTSUPP. After: CONF10 is used and the battery hook is registered.
-- **2.3** Category: hardware enablement (ID/allowlist entry).
-- **2.4** The change is obviously correct. The string appears in no
-  other list in this tree, so it cannot steal a match from another
-  config. Only machines that report exactly this firmware string see any
-  change.
+## Phase 2: Diff
 
-### Phase 3: Git history
-- **3.1** The match logic (`match_string()` over
-  `CONFIGS[i]->allowed_fw`) dates from the driver's introduction,
-  392cacf2aa10d. CONF10 is in the `CONFIGS[]` array at line 1225 here.
-- **3.2** No Fixes: tag to follow.
-- **3.3** Since v7.3, mainline has three sibling firmware additions
-  (81eb2b361ebf8 GL65, c61adb22fef8a, 68f1b80d34d3a Creator Z16) and
-  a102207eaf4a1. That last one is already here as df9025ae12811. This
-  commit stands alone.
-- **3.4** The author is a one-off contributor. The pdx86 maintainer
-  reviewed and applied it.
-- **3.5** No prerequisites.
+- **2.1 Scope.** One file,
+  `tools/testing/selftests/bpf/progs/verifier_stack_arg.c`, with 119
+  lines added and none removed. It adds three naked 8-argument subprogs
+  and three `SEC("tc")` tests, each expecting `__retval(876)`.
+- **2.2 Flow.** These are new tests placed inside the existing `#if
+  x86||arm64 && __BPF_FEATURE_STACK_ARGUMENT` block. The `#else` dummy
+  test is unchanged.
+- **2.3 Category.** Test coverage for a register-clobber bug: the stack-
+  argument registers r9 / x5–x7 / a5–a7 were overwritten when
+  `arch_bpf_timed_may_goto()` called into C code.
+- **2.4 Quality.** The tests are self-contained and touch nothing at
+  runtime, so kernel risk is zero.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds only v1, which is the version applied. The
-  thread has the patch plus Ilpo's b4-ty "applied" reply. There were no
-  objections and no stable discussion.
-- **4.2** Sent to teackot (msi-ec author), Hans de Goede and Ilpo, with
-  platform-driver-x86 and LKML on Cc.
-- **4.3** I did not fetch the GitHub issue.
-- **4.4** Single patch, not part of a series.
-- **4.5** Stable history: ~/stable-queue `releases/` shows earlier msi-
-  ec firmware additions shipped in stable:
-  - "Add support for MSI Pulse GL66" went into 6.12.111 and 6.18.53.
-  - "Add MSI Katana GF76 11UEK EC firmware" went into 6.12.117 and
-    6.18.61.
+## Phase 3: Git history
 
-### Phase 5: Semantics
-- **5.1–5.4** The only affected code is the `__init` path
-  `msi_ec_init()` -> `load_configuration()` -> `match_string()`. It runs
-  at module load, and only on machines whose EC reports this exact
-  string.
-- **5.5** The pattern is the same as every other `ALLOWED_FW_*` entry.
+- **3.1 Origin of the tested code.** The test file comes from
+  00c3ac4292a6b and is in this tree. The x86 and arm64 stack-argument
+  JITs (324c3ca6eed6, 235b2fe772f5) are in HEAD. The riscv JIT
+  (ba754185f902) is not, and this tree's test gate is x86/arm64 only.
+- **3.2 The fix being tested.** Upstream 4d0f560f4926 is already in
+  7.3.y as 009c5c6acd08f (v7.3.6~148). I checked that x86 saves and
+  restores r9 and arm64 saves and restores x5–x7 in this tree.
+- **3.3 Related changes.** Patch 19/19 of a bpf.git fixes series; its
+  only real dependency is 18/19, which is present. Two upstream commits
+  are missing here, 8928f5ffdb65f (`__skip` placeholder) and
+  8342d47ad791d, but they only shift context.
+- **3.4 Author.** The BPF maintainer.
+- **3.5 Dependencies.**
+  - Stack arguments 6–8 are within this tree's limit:
+    `MAX_BPF_FUNC_ARGS` is 12 and up to 7 stack arguments are allowed.
+  - The verifier here does not reject `may_goto` in subprogs that take
+    stack arguments.
+  - 90aedf8854c05 is absent, but the tests write every argument before
+    the call, so they don't need it.
 
-### Phase 6: This tree
-- **6.1** The tree is v7.3.6. `ALLOWED_FW_10` has `1582EMS1.107` and
-  `1583EMS1.109` but not `1585EMS1.115`.
-- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
-- **6.3** No other fix for this model is present.
+## Phase 4: Mailing list
 
-### Phase 7: Subsystem
-- PERIPHERAL: one x86 laptop platform driver. It is actively maintained
-  and regularly gets firmware ID additions.
+- **4.1 Thread.** `b4 dig` found [PATCH v2 bpf 19/19] at https://patch.m
+  sgid.link/20261027190314.1440199-20-alexei.starovoitov@gmail.com.
+  Patchwork-bot says the series was applied to bpf/bpf.git.
+- **4.2 Review.** The 25-message thread has no NAKs on 19/19.
+- **4.3 Bug report.** None. The author found it himself.
+- **4.4 Discussion on the fix.** A bpf-ci bot reply to 18/19 raised a
+  similar LD_ABS issue. Alexei called that a separate, low-priority bug,
+  so it doesn't affect this test.
+- **4.5 Stable discussion.** None found.
 
-### Phase 8: Impact and risk
-- **8.1–8.2** Affects owners of the MSI Katana 15 B13VFK (MS-1585) with
-  this EC firmware, every time the module loads.
-- **8.3** Today the driver refuses to load on this laptop, so there is
-  no charge-threshold control (battery longevity), keyboard backlight
-  control or cooler boost. That is a hardware-enablement gap, not a
-  crash.
-- **8.4** Benefit is moderate for affected users. Risk is close to zero:
-  one string, inert on all other machines, and the register layout was
-  confirmed on hardware.
+## Phase 5: Code semantics
 
-### Phase 9: Synthesis
-- **For:** device-ID-style exception, a one-line addition to an existing
-  driver, tested on real hardware, maintainer-reviewed, clean apply, and
-  stable has taken the same kind of change before.
-- **Against:** it fixes no crash or corruption.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS
-  2. Real user issue: PASS (the driver does nothing on this model)
-  3. Important issue: PASS under the ID/quirk exception
-  4. Small and contained: PASS (+1 line)
-  5. No new features or APIs: PASS (no new interfaces, only a new
-     matched firmware)
-  6. Applies to this tree: PASS
-- **Exception category:** device ID / hardware allowlist entry for an
-  existing driver.
+- **5.1 / 5.2 / 5.3 / 5.4** Only the test_loader runs these programs.
+  The kernel path they exercise is the JIT's timed `may_goto` →
+  `arch_bpf_timed_may_goto()` → `bpf_check_timed_may_goto()`.
+- **5.5** No similar tests exist; nothing else in this file uses 8
+  arguments or `may_goto`.
 
-### Verification
-- [Phase 1] Parsed tags: Reviewed-by and SoB from Ilpo Järvinen, two
-  Link: tags, no Fixes or Reported-by.
-- [Phase 2] Diff is +1 line in `ALLOWED_FW_10[]`. `grep` shows
-  `1585EMS1.115` appears nowhere else in msi-ec.c here.
-- [Phase 3] Read `load_configuration()` and `msi_ec_init()` (lines
-  1399–1442): an unmatched firmware returns -EOPNOTSUPP and the battery
-  hook is not registered. `&CONF10` is in `CONFIGS[]`.
-- [Phase 3] `git log origin/master` gives upstream c61adb22fef8a, first
-  in next-20261016. The siblings are independent.
-- [Phase 4] `b4 dig -a`: only v1, at patch.msgid
-  20260925125628.69826-1-pat.pilichowski@gmail.com. Read the mbox: the
-  only reply is the maintainer's "applied". Recipients include the msi-
-  ec author and the pdx86 maintainers.
-- [Phase 4] ~/stable-queue releases contain the earlier msi-ec firmware
-  additions in 6.12.111/117 and 6.18.53/61.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds cleanly.
-- UNVERIFIED: the contents of GitHub issue #185 (not fetched). The
-  decision does not depend on it.
+## Phase 6: This tree (v7.3.6)
+
+- **6.1** The file, both JITs and the fix are all present.
+- **6.2** `git apply --check` succeeds with an offset of -1 line.
+- **6.3** No equivalent test exists yet.
+
+## Phase 7: Subsystem
+
+- **7.1** BPF selftests, part of the kernel's own test coverage. They
+  matter to anyone running kselftests on stable.
+- **7.2** The area is very active upstream.
+
+## Phase 8: Impact and risk
+
+- **8.1** Only selftest users are affected.
+- **8.2** Not applicable.
+- **8.3** The test guards against a kernel crash or arbitrary write
+  (CAP_BPF, hand-written asm), whose fix is already shipped in 7.3.6.
+- **8.4** Benefit: a regression test for a fix in this tree on x86 and
+  arm64. Risk: none to the kernel; at worst a test failure if this
+  tree's verifier rejects something, which I couldn't run to confirm.
+
+## Phase 9: Synthesis
+
+**For:**
+- The fix it validates is already in 7.3.6.
+- It applies cleanly and only adds tests.
+- It comes from a bpf (fixes) series and covers a memory-safety bug.
+
+**Against:**
+- It is not a kernel fix in itself, so it doesn't meet stable rule 2 on
+  its own terms.
+
+**Stable rules:**
+
+| Rule | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct | PASS | Simple asm tests |
+| 2. Fixes a real bug | FAIL | Test only; it covers a real bug whose fix
+is present |
+| 3. Important issue | Not applicable | — |
+| 4. Small and contained | PASS | 119 lines, one file |
+| 5. No new features or APIs | PASS | — |
+| 6. Applies to this tree | PASS | Offset -1 |
+
+Selftests that come with an already-backported fix are routinely taken
+into stable.
+
+## Verification
+
+- [Phase 1] Read the upstream commit b433cdb1cc4f5 and its companion fix
+  4d0f560f4926 on linus-next.
+- [Phase 3] `merge-base --is-ancestor`: 324c3ca6eed6 and 235b2fe772f5
+  are in HEAD; ba754185f902, 7687f1cbbaf8f and 90aedf8854c05 are absent.
+  The fix is in as 009c5c6acd08f (`[ Upstream commit 4d0f560f4926… ]`,
+  v7.3.6~148).
+- [Phase 3] Confirmed `pushq/popq %r9` in
+  arch/x86/net/bpf_timed_may_goto.S and the x5–x7 save/restore in the
+  arm64 .S file.
+- [Phase 4] `b4 dig` and `lei q --threads` fetched 25 messages,
+  including the patchwork-bot "applied to bpf/bpf.git" notice and the
+  bot+bpf-ci exchange about LD_ABS.
+- [Phase 5] Checked the verifier: `MAX_BPF_FUNC_ARGS` is 12 with 5
+  register arguments, and the only x86 stack-argument restriction is
+  turning off the private stack.
+- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
+  succeeds (hunk at 432, offset -1).
+- UNVERIFIED: I did not run the tests on 7.3.6. That needs a clang with
+  `__BPF_FEATURE_STACK_ARGUMENT`.
 
 **YES**
 
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../selftests/bpf/progs/verifier_stack_arg.c  | 119 ++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index 268b24c781c9d..86d4880474ad6 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -826,6 +826,7 @@ static struct msi_ec_conf CONF9 __initdata = {
- static const char * const ALLOWED_FW_10[] __initconst = {
- 	"1582EMS1.107", // GF66 11UC
- 	"1583EMS1.109", // Pulse GL66 12UEK
-+	"1585EMS1.115", // Katana 15 B13VFK
- 	NULL
- };
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+index 14152dae2a8f0..b89eb1de93c91 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+@@ -432,6 +432,125 @@ __naked void stack_arg_sequential_calls(void)
+ 	);
+ }
  
++/*
++ * A JIT passes the first stack arguments in registers. may_goto is not a call: they must be
++ * the same after it, also when it looks at the clock. That is once in 65535 iterations.
++ */
++__naked __noinline __used
++static long loops_then_reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++		"r1 = 0;"
++	"1:"
++		"may_goto 2f;"
++		"r1 += 1;"
++		"if r1 < 70000 goto 1b;"
++	"2:"
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: may_goto looks at the clock, then the callee reads its args")
++__success __retval(876)
++__naked void stack_arg_may_goto_in_callee(void)
++{
++	asm volatile (
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"call loops_then_reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
++__naked __noinline __used
++static long spins_then_reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++	"1:"
++		"may_goto 2f;"
++		"goto 1b;"
++	"2:"
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: the time of may_goto is up, then the callee reads its args")
++__success __retval(876)
++__naked void stack_arg_may_goto_timeout_in_callee(void)
++{
++	asm volatile (
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"call spins_then_reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
++__naked __noinline __used
++static long reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: may_goto looks at the clock between the stores of the args and the call")
++__success __retval(876)
++__naked void stack_arg_may_goto_in_caller(void)
++{
++	asm volatile (
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"r6 = 0;"
++	"1:"
++		"may_goto 2f;"
++		"r6 += 1;"
++		"if r6 < 70000 goto 1b;"
++	"2:"
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"call reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
+ #else
+ 
+ SEC("socket")
 -- 
 2.53.0
 
