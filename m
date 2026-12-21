@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875238;
-	b=ytz6rKtpKdx4V5doXa9bzQouTWXckfYoW9fSqvy/it+bT8lo8AaIodbjOH+vCDJvFLRI
-	 6/pU0oE08oGSq+V5uxpcncBSidXPIoLTzK+E0iHHt6VCtqT14aKJ9NmCNw38rg3zgS9hO
-	 qRZXigQQ8hEn2LvQ/rkwIkucxPGQ9pPhQgyjBgiE4B9N0TGMxNpKA1qX1iQPrxPcVOHLr
-	 qjljN/UstbzwJHYsvGpKW5+KAghbxrREN/98rMNtcBFafqnd2KoEdrK14Y6BgKFcFXHT1
-	 e6R+IrZkQqC/x+HIQPA4DBAcM8hRmISdzqIetOyL7JgccjSfK2dMFW9f22N3gCfflAQ==
+	t=1797875234;
+	b=IDfTA+q/vGZoc53iHA5Zoide4zqUA1WvT+z+4WUBHYLtbBkXOQRI75movKGaFgAeHTgn
+	 /884kBRt6jgOTcdoxngVonC73n0MqpRSNFDI9MPt4NN7pJGbVMVvd8apUKUp+nCLn4GRo
+	 bZSE5/Gj14iFNMQ2TMek05CeGidLAV7M8WIYmI6xSXyD5NHOJvstWDWzcv4P+vtiUa0Ng
+	 qRIEPMlS0c+FAAIW4rk4O0oeFyQtWknYPDOeD+Fgh8yXm7eVpSrqvnAF17UqszXzfZeBM
+	 il1u3GP8nIyAFO0FDEvR4Rg0CrjyFRk79rjDZ28Qx0yVCStq5Z0WeQHhC5Y6KcgIhQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=iyJr/6+1WrJMRken+Xmjq9uXxBqqxggg1PUPx8FIOEU=;
-	b=13tTOwCxWHAFMV9m6PNlpkEij2z6IBnHp5HReiTC8Sr7tPO+pwszzFa2fChvOOB+nwxf
-	 2MwD/nPYMk94ceDC50cSXkqr1lnxI4lMfWjvpDhGxT+Z1/PrPOs8B3XRRSNAB8MCS5ECY
-	 voE1Fj9liQmV3Ublkd7/IwbDea0fUSS9MxIMbgyzEEAp1hxAjCWWqLpCvMzahL1CzsobW
-	 4ka1sZNiDpj3tlEM6EcwBjXQ72gb/lM0TvBQyArLYmwirh1NUEYPoi6OBntLsg9/GmvZR
-	 QjThCtkrM47EVT+VlQOF2/UpPHFwiyL+vfOvHW/z8J9F6Iz6MLrZtSPg4pB0hNge2Ww==
+	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
+	b=x2UqQtP9RZVsDWdu3xRRSHA/smkqXuu4cGUXfQCiOqRwm9X/8U7oMXjoUjSEhJQimzDG
+	 s6qGrJkk3ERDBRYqKfwkUlyjJJN9w1mxasikTgbeIB3Jcr3+TAgDi8vlvbiZkZZnTXmZG
+	 SM3ddxLq63G/4Jvk7IIc8ytYH4rFqbgjjYYRjrZ7mQ9RMzkPuNZTDnqjCH5OQBr1Ohxxn
+	 Yu5M4gqJXiNpgyhuaKeWT3dkccijy+Y4QCBx3qyHLch5Qheqbes6E4KfXforaNcDsWMkd
+	 kDDRJIMumzikJVVLcY6R6oUVE4EzdFs8y63Er9drmiMSPTC+osbyIyb9LBs1PfO956w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ki3U7kX2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF1B60D26DF;
-	Mon, 21 Dec 2026 17:47:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B025160D2371;
+	Mon, 21 Dec 2026 17:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ki3U7kX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACFE31F000DB;
-	Mon, 21 Dec 2026 17:47:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22691F000D9;
+	Mon, 21 Dec 2026 17:47:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875238;
-	bh=iyJr/6+1WrJMRken+Xmjq9uXxBqqxggg1PUPx8FIOEU=;
+	s=k20260515; t=1797875234;
+	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ki3U7kX2o6QmqwQq+InicDC7ckqW8jae0AczE/HrclpKAt+2kJUsShZR1XBFmce3B
-	 3wP1Y3kp+l8yZNwsl51AT1t3k/flL9EN+RNIiMnr7u+1zJCdjmmugluYunkjZxicf1
-	 Q+pb/6zDsrm7DBBlg6vXLl1VIgROsuTFU0ysxkZ5nhlHsH5En8FNErByUwt5gn+ayB
-	 gwALhHrwMVEXwnhAYjAdF1mUXDl8xY3oD2gylu9v8jBvvOA5VoHZSueH1rrKWQ5P/j
-	 8Mc7RsrU5OByrr0Emp9OBN2i7Naq2DS4D3h9I/ZhB9NBYryRPTHWSpZu688HPPQSdF
-	 r10pdPYRYEbhw==
+	b=giCPqT+qa2J/S54yhaGAbbyzJrUQho8vobQr+2TwuDdVInTh9UZSHwZbsEKoPWdfG
+	 t2SJkP8hmbbLVRLLErPvoZlTrLBT/GYpK6hSLxMWxh6Ifzk4meU7rE0HzeFM0EuUcd
+	 LP7DTQ/LoeeA0rXpQg7iJz5wUpf6QC/5tM1PG7zwQb6ThhicITnB0BX6W9BsYJBLhV
+	 kElZMACXJ0WhxsNYYKzhFCfrwgG1pUgjfjJtIfR5dXilRuf+wfsCCpiz0J5sxrklBJ
+	 o0VbTxBd4LcFbir2d0W9F8XOWMq2MOXbmUVodPHHbNyWOI7O1P4mmhu6kf44GUgAzq
+	 /hZ1M7URjNnYg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Arshdeep Singh <chahalarsh342@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Brad Fitzpatrick <bradfitz@tailscale.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for HP Pavilion 15-cs3xxx
-Date: Mon, 21 Dec 2026 12:07:09 -0500
-Message-ID: <20261221171316.1184659-1114-sashal@kernel.org>
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests: net: add a test for GRO of GRE over FOU and GUE
+Date: Mon, 21 Dec 2026 12:07:07 -0500
+Message-ID: <20261221171316.1184659-1112-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,318 +74,383 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Arshdeep Singh <chahalarsh342@gmail.com>
+From: Brad Fitzpatrick <bradfitz@tailscale.com>
 
-[ Upstream commit c3c132d63840093a3ca4bd09e7434614c1bd07e3 ]
+[ Upstream commit d0eb9632fd987bf3029fc0c845b65ba6b661a41f ]
 
-The HP Pavilion 15-cs3006tx (ALC295, subsystem 103c:86e2) has no
-working mute LED by default. Booting with model=hp-mute-led-mic3
-makes the LED work on this machine, so add a quirk entry for this
-SSID that applies the same fixup,
-ALC269_FIXUP_HP_MUTE_LED_MIC3.
+Send bulk TCP through GRE tunnels carried over UDP by FOU and by GUE,
+each over IPv4 and IPv6, with GRO on at the receiving veth and
+segmentation off at the sender so the receiver gets wire-sized packets
+to merge. Check that the receiver counts no UDP errors.
 
-Testing: verified on the hardware with model=hp-mute-led-mic3, which
-selects the same fixup as this entry. alc269.o builds and
-checkpatch.pl --strict is clean. I have not booted a kernel built
-with this patch.
+Verified under virtme-ng: without the previous patch, all four cases
+fail, with the encapsulation socket counting every merged packet in
+UdpInErrors or Udp6InErrors. With it, they pass in a few seconds.
 
-Tooling: the working model option was found by manual testing,
-guided by an AI chat assistant (Claude). The table entry and this
-changelog were prepared with a coding agent (OpenAI Codex); I
-reviewed both.
-
-Signed-off-by: Arshdeep Singh <chahalarsh342@gmail.com>
-Link: https://patch.msgid.link/20261124132056.57345-1-chahalarsh342@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Brad Fitzpatrick <bradfitz@tailscale.com>
+Link: https://patch.msgid.link/20261011-bradfitz-gre-fou-gro-b4-v1-2-df713aad1531@tailscale.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c3c132d638400` to the checked-out Linux v7.3.6 tree.** It
-restores automatic speaker-mute LED configuration for the HP Pavilion
-`103c:86e2` by adding one exact subsystem-ID match. The author verified
-the selected fixup on a Pavilion 15-cs3006tx. I verified that the patch
-applies cleanly and that the patched v7.3.6 lookup selects the same
-fixup as the working model override. A second owner confirmed the LED
-pin on the same SSID, although their experience with the override
-differed.
+My recommendation is YES for this tree (v7.3.6). The commit adds only a
+test, but the kernel fix it checks is already in 7.3.6, the test applies
+cleanly, and 7.3.y already carries other tests added alongside their
+fixes.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** `ALSA: hda/realtek` · `Add` · select the existing MIC3
-  mute LED fixup automatically on the HP Pavilion 15-cs3xxx with SSID
-  `103c:86e2`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Arshdeep
-  Singh <chahalarsh342@gmail.com>`, `Link: https://patch.msgid.link/2026
-  1124132056.57345-1-chahalarsh342@gmail.com`, and `Signed-off-by:
-  Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. `Testing`
-  and `Tooling` are paragraphs in the body.
-- **1.3 Record:** Singh reports that the mute LED failed with the
-  default configuration and worked after booting with `model=hp-mute-
-  led-mic3`. He reports building `alc269.o`, running strict checkpatch,
-  and reviewing the AI-assisted change. He did not boot a kernel
-  containing the patch or identify the kernel version used for his
-  hardware test. [Original submission](https://patch.msgid.link/20261124
-  132056.57345-1-chahalarsh342@gmail.com)
-- **1.4 Record:** The subject says “Add,” but the body describes a
-  hardware defect with an observable symptom and a tested workaround.
-  The addition makes that workaround automatic.
+- **1.1 Subject.** Record: subsystem is `selftests: net:`; the verb is
+  "add"; it adds a test for GRO of GRE over FOU and GUE.
+- **1.2 Tags.** Record: author SoB is Brad Fitzpatrick. Committer SoB is
+  Jakub Kicinski, the netdev maintainer. The Link: points to
+  `20261011-bradfitz-gre-fou-gro-b4-v1-2-…`, which is patch 2/2 of a
+  `net` series. There are no Reported-by:, Tested-by:, Fixes: or Cc:
+  stable tags.
+- **1.3 Body.** Record: the test sends bulk TCP over GRE carried by FOU
+  or GUE, over IPv4 and IPv6. GRO is on at the receiver and segmentation
+  is off at the sender. It passes if the receiver counts zero
+  UdpInErrors/Udp6InErrors. Without "the previous patch" all four cases
+  fail; with it they pass.
+- **1.4 Hidden fix?** Record: no. Only test code is touched. It is the
+  regression test for patch 1/2.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
 
-- **2.1 Record:** One file, `sound/hda/codecs/realtek/alc269.c`,
-  **+1/−0**. The sole hunk adds an initializer to `alc269_fixup_tbl[]`.
-  It changes no function.
-- **2.2 Record:** Before the patch, the subsystem table has no
-  `103c:86e2` entry, so probe continues to the pin and vendor fallbacks.
-  After the patch, the exact SSID selects
-  `ALC269_FIXUP_HP_MUTE_LED_MIC3` during normal codec probe. An explicit
-  model override still takes precedence. [Local probe
-  path](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
-- **2.3 Record:** This is a hardware quirk for incorrect LED pin
-  selection. On the independently reported machine, the generic HP
-  fallback interprets the firmware string `HP_Mute_LED_0_A` as pin
-  `0x18`. The codec dump shows no VREF capability on `0x18`. The
-  selected fixup uses pin `0x1b` with polarity zero, matching the
-  reporter’s direct hardware test. [Same-SSID report and codec dump](htt
-  ps://lore.kernel.org/r/CAPMz=5ft9NTgP=Rb8PSB+SaQzaTxHwOOZy3b_8cE8NDmhH
-  9Z2A@mail.gmail.com)
-- **2.4 Record:** The macro matches the full subsystem device ID. One
-  detail matters for regression risk: MIC3 also chains to
-  `ALC295_FIXUP_HP_AUTO_MUTE`, which enables amplifier-based auto-mute.
-  The author’s model override selected that same chain. Separate speaker
-  and headphone regression tests were not documented. [Fixup
-  chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:4803) ·
-  [Auto-mute implementation](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2251)
+- **2.1 Inventory.** Record: one line in
+  `tools/testing/selftests/net/Makefile` (TEST_PROGS) and a new 164-line
+  `fou_gre_gro.sh`. No kernel code changes.
+- **2.2 Flow.** Record: the script builds two namespaces joined by a
+  veth, adds FOU/GUE ports and a gre/ip6gre tunnel, and moves 4 MiB with
+  socat. It checks the nstat UDP error counters and the transfer's
+  return code. If GRO did not merge packets, the case is reported as a
+  skip rather than a pass.
+- **2.3 Bug category.** Record: none; this is test coverage for the
+  `gre_gro_complete()` gso_type fix.
+- **2.4 Quality.** Record: no kernel runtime risk. Missing tools or
+  kernel support lead to a skip: `require_command` covers socat, ethtool
+  and nstat, and setup failures return `$ksft_skip`.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the adjacent entries to
-  `bf4fc9f33ec21`, a quirk for a different HP laptop, and
-  `aeeb85f26c3bb`, the Realtek driver split. Neither establishes when
-  this laptop first exhibited the defect. The MIC3 fixup itself dates to
-  `7f783bd5e215a`, first present in v4.18. The named model override
-  followed in `a26d96c7802e0`, first present in v4.19.
-- **3.2 Record:** No `Fixes` target to follow. This is a missing device
-  match, and the first affected release is unknown.
-- **3.3 Record:** Recent local file history contains comparable HP mute
-  LED quirks, including `13dffca904350` for another Pavilion. The
-  adjacent upstream changes address other machines. The candidate has
-  standalone value.
-- **3.4 Record:** An author-filtered `sound/hda` history search found
-  this submission at the candidate revision and no earlier commit by
-  Singh under the submitted email. Local `MAINTAINERS` lists Takashi
-  Iwai and Jaroslav Kysela for sound. Iwai is the candidate’s committer.
-- **3.5 Record:** The local tree contains the quirk macro, MIC3
-  callback, model mapping, fixup chain, and probe lookup. No
-  prerequisite commit is needed.
+- **3.1 Blame.** Record: not applicable to a new file. The code it tests
+  is `gre_gro_complete()`, buggy since FOU gained GRO (afe93325bc02).
+  That commit is in this tree.
+- **3.2 Fixes: tag.** Record: none on this commit. The companion fix is
+  upstream 718f364a20ec. In this tree it is 0553db6c101bf, "gre: keep
+  the UDP tunnel GSO type when completing GRO", which changes `gso_type
+  =` to `|= SKB_GSO_GRE`. 3d010c8031e3, the commit that turned the
+  forwarding bug into a local-receive bug too, is also in this tree.
+- **3.3 Related commits.** Record: this is 2/2 of a two-patch series;
+  1/2 is already in 7.3.6.
+- **3.4 Author.** Record: Brad Fitzpatrick (Tailscale) wrote both
+  patches.
+- **3.5 Dependencies.** Record: the test needs these `lib.sh` helpers:
+  `setup_ns`, `cleanup_all_ns`, `log_test`, `log_test_skip`,
+  `check_err`, `ret_set_ksft_status`, `wait_local_port_listen` (ns,
+  port, proto) and `require_command`. All of them exist in this tree
+  with matching signatures.
 
-### Phase 4 — Mailing lists and hardware reports
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
-  found one revision, v1. Iwai replied that he had applied it upstream.
-  The two-message patch thread contains no objection, requested change,
-  or stable nomination. [Patch](https://patch.msgid.link/20261124132056.
-  57345-1-chahalarsh342@gmail.com) · [Maintainer
-  reply](https://lore.kernel.org/r/87ld6i9vta.wl-tiwai@suse.de)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm the patch
-  went to Iwai, with Kysela, `linux-sound`, and `linux-kernel` copied.
-  Iwai’s reply confirms maintainer involvement. There is no formal
-  independent review or test trailer.
-- **4.3 Record:** Two people reported the default failure on
-  `103c:86e2`. Singh reports success with MIC3. Gabriele Boddi, on
-  distribution kernel `7.0.0-44-generic`, reports that the override did
-  not work, but directly switching pin `0x1b` between VREF 80% and high
-  impedance turned the LED on and off. His attached ALSA dump confirms
-  the PCI and codec SSIDs and shows the generic fallback with no model
-  override active in that capture. It verifies the default failure,
-  while leaving the unsuccessful override attempt unexplained.
-  [Independent hardware report and attachments](https://lore.kernel.org/
-  r/CAPMz=5ft9NTgP=Rb8PSB+SaQzaTxHwOOZy3b_8cE8NDmhH9Z2A@mail.gmail.com)
-- **4.4 Record:** The submission is a single patch. Boddi suggested the
-  sibling Pavilion fixup, which also selects pin `0x1b` but uses the DMI
-  helper and lacks the MIC3 auto-mute chain. A separate report for
-  `103c:86e3` concerns a different SSID and does not establish a result
-  for this patch. [Sibling implementation](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:1753) · [Different-SSID report](
-  https://lore.kernel.org/r/CAGftbbU3kzBMFFG5zM3_PZEeh0mmmacMab5ec1yVSaR
-  h-EsYCw@mail.gmail.com)
-- **4.5 Record:** Targeted stable-list archive searches found no
-  relevant nomination, objection, or technical discussion for this SSID.
+- **4.1 Submission.** Record: `b4 dig -c d0eb9632fd987 -a` matched by
+  patch-id to v1 `[PATCH net 0/2] gre: merged GRE-over-FOU/GUE packets
+  are dropped`. There was only one revision.
+- **4.2 Reviewers.** Record: davem, kuba, pabeni, horms, Shuah Khan,
+  Willem de Bruijn, Antoine Tenart, netdev and linux-kselftest were on
+  Cc. Eric Dumazet gave Reviewed-by on 1/2 ("Nice catch, thanks").
+  Patchwork-bot shows the series applied to net on 2026-10-17.
+- **4.3 Bug report.** Record: none linked. The fix's changelog has the
+  author's own measurements: about 26 s with ~9.7k UDP errors before,
+  and 0.2–0.4 s after.
+- **4.4 Series.** Record: two patches; the fix is already backported
+  here.
+- **4.5 Stable discussion.** Record: grepping the saved thread for
+  "stable" found nothing, and no objections were raised.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-- **5.1 Record:** No function is added or modified. The affected data is
-  `alc269_fixup_tbl[]`.
-- **5.2 Record:** `alc269_probe()` passes the table to
-  `snd_hda_pick_fixup()`. The codec driver registers `alc269_probe` for
-  the family that includes ALC295 (`0x10ec0295`). The lookup runs when
-  the driver binds. [Driver binding](/home/sasha/linux-
-  cve/sound/hda/common/bind.c:119) · [ALC295 device
-  entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9557)
-- **5.3 Record:** At pre-probe, `alc269_fixup_hp_mute_led_mic3()` passes
-  `0x1b` to the common helper. It sets polarity zero, registers
-  `vref_mute_led_set`, and installs the LED power filter. The registered
-  speaker-mute LED uses the `audio-mute` trigger. Its callback switches
-  the selected pin between VREF 80% and high impedance. [Realtek LED
-  code](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:1256) ·
-  [LED registration](/home/sasha/linux-
-  cve/sound/hda/codecs/generic.c:3899)
-- **5.4 Record:** Probe selects and applies the fixup. During use, a
-  process with access to a writable ALSA mixer control can change mute
-  state, which feeds the ALSA LED trigger. The user observes the defect
-  during an ordinary mute operation. [Mixer write
-  path](/home/sasha/linux-cve/sound/core/control.c:1394) · [LED
-  notification](/home/sasha/linux-cve/sound/core/control_led.c:216)
-- **5.5 Record:** The same local table already assigns MIC3 to other HP
-  devices, including Pavilion SSIDs `103c:841c` and `103c:84e7`. The
-  similarly named 15-cs1xxx has its own entry at `103c:856a`. [Local
-  quirk table](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:7550)
+- **5.1–5.4 Functions and reachability.** Record: not applicable; no
+  kernel functions change. The fix it covers is reachable by anyone
+  using FOU/GUE GRE tunnels (for example Tailscale-style setups) with
+  GRO on the receiving device.
+- **5.5 Similar tests.** Record: `gre_gso.sh` and `fou_mcast_encap.sh`
+  already exist, but neither covers GRO of GRE inside FOU/GUE.
 
-### Phase 6 — Applicability to the checkout
+## Phase 6: Local tree
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`, consistent with the Makefile. The driver and fixup
-  exist, and the target subsystem ID is absent. The author’s first
-  affected kernel version is unknown.
-- **6.2 Record:** `git apply --check --verbose` succeeded on the
-  unmodified target file at line 7578, with a line-number offset of
-  −211. No edit or prerequisite is required. I also compiled and ran an
-  isolated lookup test using the actual v7.3.6 selector and tables
-  before and after applying the patch to a temporary copy. The patched
-  table picked MIC3 for `86e2`. Neighboring entries retained their
-  values, `86e3` remained unmatched in that table, and `nofixup`
-  retained precedence.
-- **6.3 Record:** Searches of the local HDA source and path-limited
-  history found no equivalent SSID fix. The generic HP fallback and the
-  `856a` sibling entry are both present.
+- **6.1 Tree and code.** Record: `git describe` gives v7.3.6. The code
+  under test, and its fix, are present.
+- **6.2 Apply.** Record: `git apply --check` of the upstream commit
+  d0eb9632fd987 exits 0, so it applies cleanly, including the Makefile
+  hunk between `fin_ack_lat.sh` and `fou_mcast_encap.sh`.
+- **6.3 Already present?** Record: `fou_gre_gro.sh` is not in this tree.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** ALSA HDA Realtek codec support. **PERIPHERAL** in
-  impact for this change: the new match targets one hardware SSID. The
-  driver is built under `CONFIG_SND_HDA_CODEC_ALC269`. [Driver
-  Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45)
-- **7.2 Record:** The subsystem is active. The latest 20 local Realtek
-  changes include multiple laptop-specific speaker, microphone, and LED
-  fixes, with entries as recent as November 23.
+- **7.1 Subsystem.** Record: networking selftests. The code under test
+  is in net/ipv4 and net/ipv6 GRO (IMPORTANT).
+- **7.2 Activity.** Record: the `selftests/net` area is active, and
+  several selftest commits have already landed in 7.3.y.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is users of matching hardware
-  with the Realtek ALC269-family driver enabled. The specific model
-  tested successfully was the Pavilion 15-cs3006tx.
-- **8.2 Record:** Default probing on the affected laptop leaves ordinary
-  speaker-mute changes without a working indicator. The symptom requires
-  neither a race nor an error path. A desktop user with normal mixer
-  access can observe it.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is loss of
-  the physical speaker-mute indication. Neither same-SSID report
-  describes a crash, corruption, or loss of mute functionality.
-- **8.4 Record:** **Modest, concrete benefit and low regression risk.**
-  The exact match removes a manual boot workaround on the author’s
-  machine. The residual uncertainties are the conflicting override
-  result and the lack of separate testing of the chained auto-mute
-  behavior. Neither report identifies a regression caused by the
-  candidate.
+- **8.1 Who is affected.** Record: only people running kselftests. The
+  kernel is unchanged.
+- **8.2 Triggers.** Record: it runs when the kselftest net suite runs
+  (LKFT, KernelCI and similar).
+- **8.3 Severity.** Record: none for the kernel. The value is a
+  regression guard for a fix that is already backported. That fix stops
+  merged packets from being dropped, which slowed TCP over FOU/GUE GRE
+  tunnels to about one segment per round trip.
+- **8.4 Risk vs. benefit.** Record: low but real benefit (stable CI can
+  confirm 0553db6c101bf works and catch it regressing). Risk is
+  essentially zero (test only, skips when tools are missing).
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes two same-SSID
-  reports of the default failure, one successful model-override test,
-  independent confirmation of the electrical pin and polarity,
-  successful local selector tests, and clean application. Evidence
-  weighing against is the unsuccessful override report and limited end-
-  to-end testing. A boot of patched v7.3.6 on either machine and the
-  reason for the differing override results remain unverified.
-- **9.2 Record:** The six requested stable checks are below. The local
-  rules explicitly include hardware quirks as qualifying fixes. [Stable
-  kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**9.1 Evidence for:**
+- It is the companion test, patch 2/2, for a fix already in 7.3.6.
+- It applies cleanly and every helper it needs is present.
+- There is no kernel code change.
+- 7.3.y already took tests added alongside fixes: 3acb86bdf4d70 (bpftool
+  btf dump tests) and 5bcdf3c18c347 (ftrace event-filter-incomplete.tc).
 
-| Criterion | Result | Evidence |
+**Evidence against:** by itself it fixes no bug.
+
+**9.2 Stable rules:**
+
+| # | Criterion | Result |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | The fixup worked on the
-author’s hardware. The local selector test verified the new entry
-reaches it. A patched-kernel boot remains unverified. |
-| 2. Real user-visible bug | PASS | Two owners report the failed default
-LED on the exact SSID. |
-| 3. Qualifying issue | PASS | A documented hardware quirk with a
-reproducible, low-severity functional impact. |
-| 4. Small and contained | PASS | One initializer added in one file. |
-| 5. No new feature or API | PASS | Reuses an existing fixup and driver
-interface. |
-| 6. Applies to this tree | PASS | Clean dry-run on v7.3.6 and
-successful lookup test with the patched table. |
+| 1 | Correct and tested | PASS (author ran it under virtme-ng) |
+| 2 | Fixes a bug | FAIL on its own; it is test coverage for a
+backported fix |
+| 3 | Important issue | Not applicable (the fix it tests addresses
+dropped packets) |
+| 4 | Small and contained | PASS (165 lines, test only) |
+| 5 | No new feature or API | PASS |
+| 6 | Applies to this tree | PASS |
 
-- **9.3 Record:** Exact subsystem-ID hardware quirk in an existing
-  driver.
-- **9.4 Record:** The verified benefit on the reported Pavilion and the
-  narrow match justify inclusion in this tree. The evidence supports
-  limited hardware coverage and does not establish success on every
-  machine sharing the SSID.
+**9.3 Exception category.** Record: none formally. It belongs to the
+regular practice of taking a fix's selftest along with the fix.
 
-### Verification
+**9.4 Decision.** Record: YES. The fix is already in 7.3.6, so this test
+is how stable CI checks that it works and stays fixed. It applies
+cleanly, every helper exists, it cannot affect the running kernel, and
+this tree already took similar tests.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse`,
-and the Makefile. Located the candidate by path-limited subject search.
-Read its full message, author, committer, and trailers with `git show`.
-|
-| 2 | Inspected the complete patch and `--numstat`, the quirk macro’s
-`0xffff` mask, the fixup entry, and its chain. Independently ran
-`checkpatch.pl --strict`: 0 errors, 0 warnings, 0 checks. |
-| 3 | Ran line-limited blame, inspected the driver-split and MIC3
-introduction commits, and checked release ancestry with `git merge-base
---is-ancestor`. An initial historical pathname was stale; the split’s
-rename record identified its correct predecessor. Checked path-limited
-file, author, and fixup history, plus `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read both
-messages in the matched thread. Browser and direct archive GET requests
-failed; public-inbox mailbox searches succeeded. Read the independent
-report, its codec and ALSA attachments, the separate `86e3` report, and
-the stable-list search results. |
-| 5 | Traced codec binding, device ID, probe, model and SSID lookup,
-pre-probe dispatch, chained auto-mute, LED registration, mixer
-notification, and pin writes. Located the generic LED implementation
-under `sound/hda/codecs/generic.c` after checking the old path. Compared
-sibling entries and callbacks. |
-| 6 | Confirmed the target file matched `HEAD`, searched the HDA tree
-and relevant historical paths for the ID, ran the patch dry-run, and
-exercised both versions of the selector against synthetic PCI/codec IDs.
-The tracked target file remained clean. |
-| 7 | Checked the Realtek Kconfig and Makefile, sound maintainers, and
-the latest 20 path-limited Realtek commits. |
-| 8 | Cross-checked the reported failure and workaround against the
-control path, the second owner’s PCI/codec IDs, pin capabilities, and
-fallback log. The lookup test exercised selection only. I did not
-independently build the full codec object or test physical hardware. |
-| 9 | Read the checkout’s stable rules and applied them to the verified
-one-line diff, test evidence, local applicability, and outstanding
-hardware uncertainty. |
+## Verification
+- [Phase 1] Read the upstream commit d0eb9632fd987: SoBs from Brad
+  Fitzpatrick and Jakub Kicinski, a Link: tag, no Fixes:.
+- [Phase 2] Diffstat: Makefile +1, new `fou_gre_gro.sh` +164, no kernel
+  code.
+- [Phase 3] `git show 0553db6c101bf`: the companion fix (upstream
+  718f364a20ec) is in 7.3.6.
+- [Phase 3] `git merge-base --is-ancestor`: afe93325bc02 and
+  3d010c8031e3 are both in HEAD.
+- [Phase 3] `lib.sh`: all eight helpers the script uses exist, and
+  `wait_local_port_listen` takes (ns, port, proto).
+- [Phase 4] `b4 dig -a`: only v1, a two-patch net series. The saved
+  thread has Eric Dumazet's Reviewed-by on 1/2, the patchwork-bot notice
+  that it was applied, and no stable discussion or objections.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` exits
+  0. The test file is absent in this tree.
+- [Phase 7] `git log --diff-filter=A v7.3..HEAD --
+  tools/testing/selftests/` lists new test files from 3acb86bdf4d70 and
+  5bcdf3c18c347.
+- UNVERIFIED: I did not run the test on a 7.3.6 kernel.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ tools/testing/selftests/net/Makefile       |   1 +
+ tools/testing/selftests/net/fou_gre_gro.sh | 164 +++++++++++++++++++++
+ 2 files changed, 165 insertions(+)
+ create mode 100755 tools/testing/selftests/net/fou_gre_gro.sh
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 1da725f245dd6..1765e05ad5a77 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7780,6 +7780,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x86c1, "HP Laptop 15-da3001TU", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x86c7, "HP Envy AiO 32", ALC274_FIXUP_HP_ENVY_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x86c8, "HP Laptop 14s-dr1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
-+	SND_PCI_QUIRK(0x103c, 0x86e2, "HP Pavilion 15-cs3xxx", ALC269_FIXUP_HP_MUTE_LED_MIC3),
- 	SND_PCI_QUIRK(0x103c, 0x86e7, "HP Spectre x360 15-eb0xxx", ALC285_FIXUP_HP_SPECTRE_X360_EB1),
- 	SND_PCI_QUIRK(0x103c, 0x863e, "HP Spectre x360 15-df1xxx", ALC285_FIXUP_HP_SPECTRE_X360_DF1),
- 	SND_PCI_QUIRK(0x103c, 0x86e8, "HP Spectre x360 15-eb0xxx", ALC285_FIXUP_HP_SPECTRE_X360_EB1),
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 590b33e16d9fb..55101ed41c524 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -42,6 +42,7 @@ TEST_PROGS := \
+ 	fib_rule_tests.sh \
+ 	fib_tests.sh \
+ 	fin_ack_lat.sh \
++	fou_gre_gro.sh \
+ 	fou_mcast_encap.sh \
+ 	fq_band_pktlimit.sh \
+ 	gre_gso.sh \
+diff --git a/tools/testing/selftests/net/fou_gre_gro.sh b/tools/testing/selftests/net/fou_gre_gro.sh
+new file mode 100755
+index 0000000000000..21ed50f647ae5
+--- /dev/null
++++ b/tools/testing/selftests/net/fou_gre_gro.sh
+@@ -0,0 +1,164 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Test that GRE packets carried over UDP (FOU or GUE) get through when the
++# receiver merges them with GRO.
++#
++# Send bulk TCP through such tunnels with GRO on at the receiver, and
++# segmentation off at the sender so the receiver gets wire-sized packets
++# to merge, and check that the receiver counts no UDP errors (UdpInErrors
++# or Udp6InErrors). Also check that GRO really merged packets, by comparing
++# the UDP datagrams the receiver delivered with the packets its veth
++# received, so that a setup where GRO doesn't engage skips rather than
++# passes.
++
++source lib.sh
++
++NSEND=""
++NRECV=""
++
++FOU_PORT=5555
++TCP_PORT=9000
++SIZE_MB=4
++
++TUN_S=192.168.99.1
++TUN_R=192.168.99.2
++
++cleanup() {
++	cleanup_all_ns
++}
++
++trap cleanup EXIT
++
++# setup_tunnel creates the namespaces, the veth between them and a GRE
++# tunnel over UDP encapsulation $1 (fou or gue) over IPv$2. It returns
++# $ksft_skip if the kernel or iproute2 can't set it up.
++setup_tunnel() {
++	local encap=$1
++	local family=$2
++	local type=gre
++	local addr_s=10.0.0.1
++	local addr_r=10.0.0.2
++	local fou_args="ipproto 47"
++
++	if [ "$encap" = gue ]; then
++		fou_args=gue
++	fi
++	if [ "$family" = 6 ]; then
++		type=ip6gre
++		addr_s=2001:db8::1
++		addr_r=2001:db8::2
++		fou_args="$fou_args -6"
++	fi
++
++	setup_ns NSEND NRECV || return "$ksft_skip"
++
++	ip link add veth_s netns "$NSEND" type veth \
++		peer name veth_r netns "$NRECV" || return "$ksft_skip"
++	ip -n "$NSEND" addr add 10.0.0.1/24 dev veth_s
++	ip -n "$NRECV" addr add 10.0.0.2/24 dev veth_r
++	ip -n "$NSEND" addr add 2001:db8::1/64 dev veth_s nodad
++	ip -n "$NRECV" addr add 2001:db8::2/64 dev veth_r nodad
++	ip -n "$NSEND" link set veth_s up
++	ip -n "$NRECV" link set veth_r up
++
++	ip netns exec "$NRECV" ethtool -K veth_r gro on || return "$ksft_skip"
++	ip netns exec "$NSEND" ethtool -K veth_s tso off gso off \
++		tx-gre-segmentation off tx-gre-csum-segmentation off \
++		tx-udp_tnl-segmentation off tx-udp_tnl-csum-segmentation off ||
++		return "$ksft_skip"
++
++	# shellcheck disable=SC2086 # $fou_args is several arguments
++	ip netns exec "$NSEND" ip fou add port "$FOU_PORT" $fou_args ||
++		return "$ksft_skip"
++	# shellcheck disable=SC2086
++	ip netns exec "$NRECV" ip fou add port "$FOU_PORT" $fou_args ||
++		return "$ksft_skip"
++	ip -n "$NSEND" link add gre_t type "$type" \
++		local "$addr_s" remote "$addr_r" \
++		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
++		return "$ksft_skip"
++	ip -n "$NRECV" link add gre_t type "$type" \
++		local "$addr_r" remote "$addr_s" \
++		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
++		return "$ksft_skip"
++
++	ip -n "$NSEND" addr add "$TUN_S/30" dev gre_t
++	ip -n "$NRECV" addr add "$TUN_R/30" dev gre_t
++	ip -n "$NSEND" link set gre_t up
++	ip -n "$NRECV" link set gre_t up
++}
++
++# recv_counter prints the sum of the receiver's nstat counters "$@".
++recv_counter() {
++	ip netns exec "$NRECV" nstat -az "$@" |
++		awk '!/^#/ { n += $2 } END { print n + 0 }'
++}
++
++run_test() {
++	local encap=$1
++	local family=$2
++	local name="GRO of GRE in ${encap^^} over IPv$family"
++	local datagrams
++	local packets
++	local errors
++	local pid
++	local rc
++
++	RET=0
++
++	if ! setup_tunnel "$encap" "$family"; then
++		log_test_skip "$name"
++		cleanup_all_ns
++		return
++	fi
++
++	ip netns exec "$NRECV" socat -u \
++		TCP4-LISTEN:"$TCP_PORT",bind="$TUN_R",reuseaddr OPEN:/dev/null &
++	pid=$!
++	wait_local_port_listen "$NRECV" "$TCP_PORT" tcp
++
++	# The timeout only bounds failing runs; passing ones take under a second.
++	dd if=/dev/zero bs=1M count="$SIZE_MB" 2>/dev/null |
++		ip netns exec "$NSEND" timeout 20 \
++			socat -u STDIN TCP4:"$TUN_R":"$TCP_PORT"
++	rc=$?
++
++	# Check the UDP error count rather than the duration, which depends
++	# on the machine.
++	errors=$(recv_counter UdpInErrors Udp6InErrors)
++	check_err "$errors" "$errors UDP errors at the receiver"
++	check_err "$rc" "transfer failed"
++
++	# Without errors, a pass only means something if GRO merged packets:
++	# then the encapsulation socket sees far fewer datagrams than the
++	# veth received packets.
++	datagrams=$(recv_counter UdpInDatagrams Udp6InDatagrams)
++	packets=$(ip netns exec "$NRECV" \
++		cat /sys/class/net/veth_r/statistics/rx_packets)
++	if [ "$RET" -eq 0 ] && [ $((datagrams * 2)) -gt "$packets" ]; then
++		ret_set_ksft_status "$ksft_skip" \
++			"GRO didn't merge: $datagrams UDP datagrams from $packets packets"
++	fi
++
++	log_test "$name"
++	kill "$pid" 2>/dev/null
++	wait "$pid" 2>/dev/null
++	cleanup_all_ns
++}
++
++require_command socat
++require_command ethtool
++require_command nstat
++
++modprobe -q fou
++modprobe -q ip_gre
++modprobe -q fou6
++modprobe -q ip6_gre
++
++run_test fou 4
++run_test gue 4
++run_test fou 6
++run_test gue 6
++
++exit "$EXIT_STATUS"
 -- 
 2.53.0
 
