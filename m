@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875423;
-	b=b7ZK1sDnZ+y7l2A7kBAsjklOGpN/3Su8gejITf9kd1vAHb61rRrRQO/3af/RA40poj+B
-	 jgJE61fAhIhc2O6KQdyyg/FvPi0iL4SLtCABTKRdphRS0FC+T3RmEIBrrCkxFnRLlhRuF
-	 u81y8zplWjmCdmzQt/kgdcjc3m7yTDL1BevRKAwlr4yBLlEvAfiOzzqWxX5w7je9D7wwp
-	 oukAUnrTQnpsHFauJm6ETtK2pGyOZ2VtACF7zWeKSCUhK5NEuJM9O7AgI1g5uA3de20Nc
-	 7qO8pI0StCduyrWvdWn5JtdeX1yz/cgf2zBjvmXm7aGW5lv3EJdHpbSGUahlrSadReA==
+	t=1797875414;
+	b=psBV9xuxyzt9QwySWVODM4VeKlDgx7RlgYpzfYLVc/LTd/T9gtznpwQpK2OrfY6aOXwk
+	 wuoYUljqsXNThLI6GetIJVPGGgkTO17GwHf0Yu17Y2kjSCUgOGzrEQFR3BjkdkKJBqWg6
+	 yiqcI6HFQmCCuiYqO7CsbbzRs03eURcniFlA6lpMzf9hODia9gK7DS8mfukTnlQmB/2EE
+	 IAKY71eDDeE9kTKE2Ekjz0y7pa7i5QS+xs8VKilUjFgHfmtV5Fy4YZmSmSC+F+PqQrmeq
+	 EgZ/m1nqXk/ORDfj3aI9rpocYIhcHyK1ZBubJ8+pNJ9Xoxbmf7wfrHJPDoN57p6RXag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875414;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3opSYVCPWdDJJ9mr04Dr2mORc4sDlRunSgYtAdPDad0=;
-	b=Vfno5tB8K0TrPeoMb+5xpsNuVxOuhuZm38qpUHAdIi31ZPRmcI8m0pmrAzhV+DfjJtXw
-	 FzXMz77wZl5fgXqRC7Q1fyEXVTJLSkD0vJKM1oC3oUAYkp+KtYokQ6+LSQ13MQOSZQG9G
-	 aWdWnPTnOpyI7lGzSrFj/yDklJBjMXPlrFm4GkTMlLY67LVLcAw2G2fiJqKxJzDu/8zdg
-	 9t18yxiBCPPjJ5dcQSTdPI/ai+R8+2fB+3LHrPtqhX6sg95fnkXrEPhwKpqxkH+eKR2En
-	 /NkFBjgYGwA8rI44vKMjKIclGA5J5JEihTcunYO/ULiJ4OBuCCUfdAE+jVY2aRyKuCw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=bg6g47ROy6f0LDKvfoeavt8mFLiFq67GjCYIdjfK77Q=;
+	b=HTYKHz0BECorvZ2aY3ccUXdLo6O9bOBKf4k6teBWEEyiZTQfN+qqawN73ulxh8FZJy+h
+	 c1a66N0e8KMbg564mahlu3Dd/3VI0CiXblqYYjJGA/ekpq9dFbMxlZEJuVVnkygrPQRtY
+	 hZyV6QYgyz5j0b/beFnUQIk9kUN7iJkTQcf7OkpJYLs/CqMlf6zUZhIkwQR0nmD4cWAzI
+	 38rMbkWFHiNz/tUZJVyBKZYH41fxThgqdvMRTtgNaoCxye1j4IY3MIrdGrTCVq36ykckH
+	 rw4zORhjZKOaMGfRAJJXWDV7p7rvLMDHXXR3xW7vuynT0i3ZKfwCsUSerFGcs7V8z/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmyGupoa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPgBqQOb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE49D606BA72;
-	Mon, 21 Dec 2026 17:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901CE608EC90;
+	Mon, 21 Dec 2026 17:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmyGupoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545A51F000D9;
-	Mon, 21 Dec 2026 17:50:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPgBqQOb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5FA1F008B3;
+	Mon, 21 Dec 2026 17:50:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875423;
-	bh=3opSYVCPWdDJJ9mr04Dr2mORc4sDlRunSgYtAdPDad0=;
+	s=k20260515; t=1797875414;
+	bh=bg6g47ROy6f0LDKvfoeavt8mFLiFq67GjCYIdjfK77Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HmyGupoahfgn5EO1E75je/mqRkdYjM6BdyZljXXvBa2VXy6g+XhVHOdVbJVio+Q0/
-	 z7b27iIxWjGs8hXH7Dqxp8rFoJxEipAcCPwbVmAkCrrz06v/LJnaHIZw5hCo+cCp0E
-	 Lw3XNQzVv8+iIuqaS6RqI/VaybFiKffsJKOmILZ7QZNWXOa52q7sjw4LSdoZzpjTy+
-	 plBSFC+HXfyUgkOWW8tWsTse0argTEAtFRDfHyY/xWTz+dlCY1+f1rsf+/evSJuFFM
-	 w4/P5OVv0Qy4iUfZfs5hT2mIA0hRjlIJ43xWAwJO5S1uIPXNMt0WwmIzFpuGzOseDW
-	 p1OqHlGNl1D3w==
+	b=NPgBqQObOuQv5B03JzRX1KactqGMO6/y7qXyjitVfShQ3zE3GN0Z1qE7onaUm+BZp
+	 eqT2E5x8Ii/A8mcubTcjwIYDXlA+uWcxFHLEFYzqcargyQep++eYlS7NMVlRtmXtKo
+	 hBpYZDNftwqSNwWOvF6ROzu9Ug6Q/K5wJgVdCmZH7Jwwz4S0vxWQ4lOGBb2PyRGRiL
+	 ZT0y5nNPnj5yxxzBgW5+c8uPqptN0R+cEbCfSJ11sxVnsuceVEeCI6nMzZl0VvDcap
+	 540InFN5karF+B/N3NphnKMYvqGuO4MhhbrIqPRaLo6bvKSQ9Ky5stcic0csOtj7Gx
+	 lTYPJo4jpsU3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ashish Kalra <ashish.kalra@amd.com>,
-	Thomas Lendacky <thomas.lendacky@amd.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
+Cc: Mattias Andersson <86.mattias@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
+	alexhung@gmail.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] x86/sev: Disable CPU hotplug while SNP is active
-Date: Mon, 21 Dec 2026 12:08:47 -0500
-Message-ID: <20261221171316.1184659-1212-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86/intel/hid: Enable 5 button array on HP EliteBook x360 1030 G2
+Date: Mon, 21 Dec 2026 12:08:42 -0500
+Message-ID: <20261221171316.1184659-1207-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,472 +66,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ashish Kalra <ashish.kalra@amd.com>
+From: Mattias Andersson <86.mattias@gmail.com>
 
-[ Upstream commit 674bb17a32c7eab539a92c654c2971a8afaccbb4 ]
+[ Upstream commit ea40f1e9f07aab937b9a217633be7a1f66260394 ]
 
-While SNP is active, every memory write is checked against the RMP to
-protect SNP guest memory.  A core performs these RMP checks only once
-SNP has been initialized via SNP_INIT and the SNP-enable bit in SYSCFG is
-set on that core; the firmware requires the SNP-enable bit to be set on
-every present CPU before SNP initialization.
+The HP EliteBook x360 1030 G2 is a 2-in-1 convertible with volume up and
+volume down buttons on the side of the chassis. These buttons are reported
+through the intel-hid 5 button array, but the array is not enabled by
+default on this model, so pressing them produces no input events at all.
 
-A core that is not SNP-enabled and not SNP-initialized performs no RMP
-checks at all, so there is no valid configuration with SNP active and any
-CPU exempt from RMP checks.
+Loading the driver with enable_5_button_array=1 makes both buttons work as
+KEY_VOLUMEUP and KEY_VOLUMEDOWN. Add the model to button_array_table so the
+array is enabled automatically.
 
-The firmware determines which CPUs are present from the processor and the
-BIOS/UEFI configuration (e.g. SMT disabled in the BIOS) and enumerates
-them at SNP init; it is not aware of the OS bringing CPUs online or
-offline afterwards.
-
-SNP_INIT fails unless SnpEn is set on all CPUs, so a CPU that is offline
-when SNP_INIT is issued, does not have SnpEn set, SNP_INIT fails, and
-there can be no SNP guest memory.  OS CPU hotplug can thus diverge from
-the firmware's expectations and break SNP.
-
-Tie CPU hotplug to the SNP-enable bit: disable it in snp_prepare() before
-SNP is enabled, and re-enable it in snp_shutdown() once the firmware has
-disabled SNP.
-
-If snp_prepare() fails before enabling SNP it re-enables hotplug itself;
-once SNP is enabled hotplug stays disabled, including across a failed
-SNP_INIT and across the legacy SNP_SHUTDOWN_EX path, both of which leave
-SNP enabled.
-
-A kexec target that boots with SNP already enabled, disables hotplug once
-in snp_rmptable_init(), since snp_prepare() bails when SNP is already
-enabled.
-
-With CPU hotplug now disabled while SNP is active, the online CPU mask is
-stable, so the cpus_read_lock() previously taken in snp_prepare() to
-iterate it is redundant.  Drop cpus_read_lock()/cpus_read_unlock() here.
-
-Suggested-by: Thomas Lendacky <thomas.lendacky@amd.com>
-Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
-Link: https://patch.msgid.link/cd6962a88d691a020c2bf40fe77a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com
+Signed-off-by: Mattias Andersson <86.mattias@gmail.com>
+Link: https://patch.msgid.link/20261005192915.25392-1-86.mattias@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `674bb17a32c7` to the checked-out v7.3.6 tree.** This tree
-checks that every present CPU is online while preparing SEV-SNP, then
-releases the CPU lock **before** the CCP driver issues `SNP_INIT` or
-`SNP_INIT_EX`. Later host CPU hotplug can therefore change the CPU set
-behind firmware’s back. The patch closes that gap, applies without
-adjustment, and compiles with host SNP enabled. The main operational
-cost is that CPU hotplug can remain unavailable after a failed
-initialization or legacy shutdown while the hardware enable bit remains
-set. [Local preparation path](/home/sasha/linux-
-cve/arch/x86/virt/svm/sev.c:514) · [CCP firmware
-command](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:1614) ·
-[Upstream patch](https://lore.kernel.org/all/cd6962a88d691a020c2bf40fe77
-a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com/)
+I recommend backporting this to 7.3.y (YES). It adds a DMI quirk entry
+to an existing driver, so it falls under the hardware-quirk exception.
+The patch applies cleanly here, and an entry of exactly the same shape
+for another HP model has already been taken into several stable trees.
 
-### Phase 1 · Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** `x86/sev` · `Disable` · Prevent host CPU
-  online/offline operations while the per-CPU SNP-enable bit, `SnpEn`,
-  is set.
-- **1.2 Record:** The complete trailers are below. The suggestion and
-  review came from the same AMD maintainer, at the same address. There
-  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc`
-  trailer.
+- **1.1 Subject.** Record: subsystem `platform/x86/intel/hid`; verb
+  "Enable"; adds a DMI entry so the 5-button array is used on the HP
+  EliteBook x360 1030 G2.
+- **1.2 Tags.** Record: Signed-off-by from Mattias Andersson (author)
+  and Ilpo Järvinen (maintainer); Reviewed-by from Ilpo Järvinen; Link
+  to `20261005192915.25392-1-86.mattias@gmail.com`. There is no
+  Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** Record: on this convertible the side volume up and
+  volume down buttons produce no input events at all. Booting with
+  `enable_5_button_array=1` makes them work as KEY_VOLUMEUP and
+  KEY_VOLUMEDOWN, which means the author tested it on the real machine.
+- **1.4 Hidden bug fix?** Record: not hidden. This is a plain hardware
+  quirk: the firmware does not advertise the button array, so the
+  buttons are dead.
 
-  | Trailer | Value |
-  |---|---|
-  | `Suggested-by` | Thomas Lendacky `<thomas.lendacky@amd.com>` |
-  | `Signed-off-by` | Ashish Kalra `<ashish.kalra@amd.com>` |
-  | `Signed-off-by` | Borislav Petkov (AMD) `<bp@alien8.de>` |
-  | `Reviewed-by` | Tom Lendacky `<thomas.lendacky@amd.com>` |
-  | `Link` | [Original submission](https://patch.msgid.link/cd6962a88d69
-  1a020c2bf40fe77a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com) |
+## Phase 2: Diff analysis
 
-- **1.3 Record:** Firmware enumerates CPUs from the processor and BIOS
-  configuration. It requires `SnpEn` on every present CPU at
-  initialization and does not track subsequent Linux hotplug. A missing
-  required bit causes initialization to fail. The message explains why
-  all participating CPUs must enforce reverse-map table (RMP) checks. It
-  supplies no crash trace, observed corruption, reproducer, or affected
-  release number. [Firmware discussion](https://lore.kernel.org/all/0891
-  8aa1-13ba-43d3-a06c-b01135eeb24c@amd.com/)
-- **1.4 Record:** This is an explicit correctness fix. The author
-  confirmed during review that firmware’s CPU-set constraint applies
-  independently of the RMPOPT optimization developed in the surrounding
-  series. [Author’s explanation](https://lore.kernel.org/all/aaf08f03-
-  ada1-4e2a-88ae-2e900e1f5c89@amd.com/)
+- **2.1 Scope.** Record: one file, +7/-0, one new entry in the static
+  `button_array_table[]` DMI table. Single-file, data-only change.
+- **2.2 Code flow.** Record: `button_array_present()` (hid.c:680-700)
+  returns true if HEBC v2 or v1 advertises the array, if the module
+  parameter is set, or if `dmi_check_system(button_array_table)`
+  matches.
+  - Before: on this model it returns false, `priv->array` stays NULL,
+    and `notify_handler()` drops events like 0xc4–0xc7 as "unknown
+    event".
+  - After: the array input device is created and those events go through
+    `intel_array_keymap`.
+- **2.3 Bug class.** Record: (h) hardware workaround, a DMI quirk table
+  entry.
+- **2.4 Quality.** Record: obviously correct. It is the same pattern as
+  the existing "HP ProBook x360 440 G1" entry and uses the same
+  DMI_SYS_VENDOR "HP" plus exact DMI_PRODUCT_NAME match. No logic
+  changes, so the only effect is on machines whose DMI strings match.
 
-### Phase 2 · Diff
+## Phase 3: Git history
 
-- **2.1 Record:** One file, `arch/x86/virt/svm/sev.c`, with **26
-  additions and 10 deletions** across `snp_prepare()`, `snp_shutdown()`,
-  and `snp_rmptable_init()`.
-- **2.2 Record:** In `snp_prepare()`, the first hunk removes `ret`. The
-  second disables hotplug before comparing CPU masks and balances that
-  disable on mismatch before returning `-EOPNOTSUPP`. The third removes
-  the common unlock and leaves hotplug disabled after successful per-CPU
-  setup. The shutdown hunk re-enables hotplug after RMP and per-CPU
-  cleanup, provided `SnpEn` is clear. The two boot-init hunks add an MSR
-  read and acquire the hotplug disable once if a kexec kernel inherits
-  `SnpEn`.
-- **2.3 Record:** The bug is a synchronization lifetime error. The local
-  read lock covers the mask comparison and setup IPIs. The hardware
-  constraint continues through firmware initialization and subsequent
-  SNP operation. The existing hotplug-disable counter covers that longer
-  interval without holding a mutex throughout. [CPU hotplug
-  implementation](/home/sasha/linux-cve/kernel/cpu.c:561)
-- **2.4 Record:** The counter transitions match the hardware state on
-  the supported paths inspected. An already-set bit makes repeated
-  preparation return before taking another count. A full shutdown
-  releases the count after the last per-CPU operation. One minor
-  diagnostic detail is that a mask-mismatch warning now prints after
-  hotplug is re-enabled, so its masks can change between comparison and
-  printing. [Patch and review](https://lore.kernel.org/all/cd6962a88d691
-  a020c2bf40fe77a6a3f3852fdfc.1789594774.git.ashish.kalra@amd.com/)
+- **3.1 Blame.** Record: the quirk table and the `dmi_check_system()`
+  hook have been in the driver for years. The neighbouring ProBook entry
+  is c39023ca9a447, which first landed in `platform-drivers-x86-v7.2-1`.
+- **3.2 Fixes: tag.** Record: none present, so nothing to follow.
+- **3.3 File history.** Record: recent changes are other quirk entries
+  (ProBook, X1 Fold 16, Surface Go 4) plus the recursion fix
+  c085d82613d56. The patch stands alone and is not part of a series.
+- **3.4 Author.** Record: the author is an outside contributor. It was
+  applied and reviewed by Ilpo Järvinen, the pdx86 maintainer.
+- **3.5 Dependencies.** Record: none. The only context is the ProBook
+  entry, which is already in this tree.
 
-### Phase 3 · Git history
+## Phase 4: Mailing list
 
-- **3.1 Record:** `959d3f756535` removed the SNP CPU-online callback.
-  `ca2ca373ec85` introduced the short read lock in `snp_prepare()`. Both
-  entered mainline by v7.1-rc1. `39f1de2fffb3` added the online/present
-  mask check by v7.2-rc1. These are verified milestones for the current
-  code shape. The earliest release with any form of the underlying
-  firmware mismatch is unverified.
-- **3.2 Record:** There is no `Fixes` target. I checked the relevant
-  commits independently with `git show` and ancestry tests. All three
-  above are ancestors of this checkout.
-- **3.3 Record:** Local history also contains `b65546b14d27` creating
-  `snp_shutdown()`, `299933b118d1` moving initialization into CCP, and
-  `4c2509f3b797` restoring the cache flush. The candidate preserves that
-  flush and the existing missing-CPU rejection.
-- **3.4 Record:** Ashish Kalra and Tom Lendacky are listed maintainers
-  of CCP SEV support. Kalra’s local history includes `409f45387c93`,
-  fixing SNP initialization with built-in KVM, and `400fea4b9651`,
-  handling RMP fixups for kexec. Borislav Petkov is a listed x86
-  maintainer. [CCP SEV maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:1086) · [x86 maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:29553)
-- **3.5 Record:** The preceding series commit, `1ee97d0f7b20`, defines
-  the RMPOPT CPU feature. It is absent from local ancestry, but the
-  candidate references none of its definitions. The standalone local
-  build confirms it is unnecessary.
+- **4.1 Discussion.** Record: `b4 dig -a` finds only v1 (2026-10-05).
+  The thread has the patch plus Ilpo's "applied" reply. No NAKs or
+  concerns.
+- **4.2 Reviewers.** Record: the maintainer (Ilpo) reviewed and applied
+  it.
+- **4.3 Bug report.** Record: the report is the commit itself: the
+  author's own hardware, confirmed with the module parameter.
+- **4.4 Related patches.** Record: none; single patch.
+- **4.5 Stable history.** Record: the earlier entries of the same kind
+  were taken into stable. The ProBook x360 440 G1 entry is in 5.10.271,
+  5.15.222, 6.1.189 and 6.12.111; the X1 Fold and Surface Go 4 entries
+  also went to several trees.
 
-### Phase 4 · Mailing list
+## Phase 5: Semantic analysis
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v16, patch
-  2/5**. The revision search found series v1, v2, v4–v7, and v10–v16.
-  The cover letter records that the hotplug patch appeared in v8, moved
-  the disable before setting `SnpEn` in v10, and moved re-enable after
-  shutdown cleanup in v12. V16 was the latest revision found. Thomas
-  Gleixner recommended the existing hotplug-disable API. [Series changel
-  og](https://lore.kernel.org/all/cover.1789594774.git.ashish.kalra@amd.
-  com/) · [Gleixner’s
-  review](https://lore.kernel.org/all/87fr2gmav6.ffs@fw13/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Lendacky,
-  Petkov, Gleixner, the x86 maintainers, KVM, linux-crypto, linux-coco,
-  and LKML. Lendacky reviewed the patch. An automated reviewer
-  questioned an early kexec setup failure. Petkov and Kalra pointed out
-  that the IOMMU caller clears host SNP capability on that path, which
-  the local code confirms. An earlier suspend/resume concern was
-  answered by Kalra, who identified S3/S4 as unsupported for SNP hosts.
-  [Kexec review](https://lore.kernel.org/all/20260917021937.GEaqtOOfbceT
-  zNy0um@fat_crate.local/) · [Suspend discussion](https://lore.kernel.or
-  g/all/760fed23-d799-49c4-af0b-3af688bfde3c@amd.com/) · [Local IOMMU
-  fallback](/home/sasha/linux-cve/drivers/iommu/amd/init.c:3487)
-- **4.3 Record:** The linked message is a patch submission. I found no
-  independent incident report, affected-user count, hardware test result
-  for this patch, or demonstrated guest-memory violation. The firmware
-  constraint is documented directly by the AMD developers. [Hardware dis
-  cussion](https://lore.kernel.org/all/8e4af4f3-da52-40a0-9916-
-  072952551295@amd.com/)
-- **4.4 Record:** Patch 1 adds feature detection. Patches 3–5 implement
-  RMPOPT configuration, asynchronous optimization, and guest-shutdown
-  handling. Those later changes benefit from a stable CPU set. Patch 2
-  independently fixes the existing host SNP lifecycle. [Series cover let
-  ter](https://lore.kernel.org/all/cover.1789594774.git.ashish.kalra@amd
-  .com/)
-- **4.5 Record:** The stable-list search returned unrelated release
-  announcements. I found no stable-specific nomination, objection, or
-  technical reason to exclude this change.
+- **5.1 Functions touched.** Record: none. Only the `button_array_table`
+  data changes.
+- **5.2 Callers.** Record: the table is read only in
+  `button_array_present()`, which is called from `intel_hid_probe()` at
+  boot or module load.
+- **5.3 Callees.** Record: the table's only consumer is
+  `dmi_check_system()`; the rest of the path is the existing array
+  registration.
+- **5.4 Reachability.** Record: the entry takes effect only on this
+  exact laptop model.
+- **5.5 Similar patterns.** Record: the table already has 10 entries of
+  the same kind.
 
-### Phase 5 · Code semantics
+## Phase 6: This tree
 
-- **5.1 Record:** The three modified functions are host SNP preparation,
-  host SNP shutdown, and boot-time RMP initialization. Their signatures
-  and exports are unchanged. [Local definitions](/home/sasha/linux-
-  cve/arch/x86/virt/svm/sev.c:514)
-- **5.2 Record:** CCP’s `__sev_snp_init_locked()` calls `snp_prepare()`.
-  `__sev_snp_shutdown_locked()` calls `snp_shutdown()` after successful
-  full x86 firmware shutdown outside panic context. Legacy shutdown
-  skips that helper. AMD IOMMU’s boot-time `iommu_snp_enable()` calls
-  `snp_rmptable_init()`. [CCP init](/home/sasha/linux-
-  cve/drivers/crypto/ccp/sev-dev.c:1531) · [CCP
-  shutdown](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:2242) ·
-  [IOMMU init](/home/sasha/linux-cve/drivers/iommu/amd/init.c:3487)
-- **5.3 Record:** Preparation flushes caches and uses `on_each_cpu()`
-  for MFDM configuration, SNP enable, and HSAVE clearing. The shutdown
-  helper checks the MSR, clears the RMP, and resets MFDM. Boot
-  initialization sets up the RMP before checking for inherited SNP
-  state. [Per-CPU MSR helpers](/home/sasha/linux-
-  cve/arch/x86/virt/svm/sev.c:135) · [Patched functions](https://lore.ke
-  rnel.org/all/cd6962a88d691a020c2bf40fe77a6a3f3852fdfc.1789594774.git.a
-  shish.kalra@amd.com/)
-- **5.4 Record:** Both KVM hardware setup and guest initialization reach
-  `sev_platform_init()`. The latter is reachable through
-  `KVM_MEMORY_ENCRYPT_OP` and `KVM_SEV_INIT2`. Separately, the host CPU
-  `online` sysfs attribute reaches `cpu_device_up()` or
-  `cpu_device_down()`. These are concrete control paths on this
-  checkout. [KVM ioctl dispatch](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/sev.c:2697) · [Platform init](/home/sasha/linux-
-  cve/drivers/crypto/ccp/sev-dev.c:1801) · [Host CPU
-  callbacks](/home/sasha/linux-cve/drivers/base/cpu.c:48)
-- **5.5 Record:** I found no equivalent lifetime guard in the local SNP
-  or CCP code. The CPU core already implements the needed exclusion
-  under `cpu_add_remove_lock` and checks its counter on ordinary up and
-  down requests. [CPU core](/home/sasha/linux-cve/kernel/cpu.c:466)
+- **6.1 Buggy code present?** Record: the tree is v7.3.6. The table, the
+  module parameter and the HEBC fallback all exist (hid.c:29, 104-170,
+  695). The upstream commit ea40f1e9f07aa is not in this tree.
+- **6.2 Backport difficulty.** Record: `git apply --check` of the
+  upstream patch succeeds, so it applies cleanly.
+- **6.3 Already fixed here?** Record: no EliteBook entry exists in this
+  tree.
 
-### Phase 6 · Local applicability
+## Phase 7: Subsystem
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The affected file contains the short read lock, the
-  already-enabled early return, and the shutdown and boot paths
-  described above. [Local source](/home/sasha/linux-
-  cve/arch/x86/virt/svm/sev.c:514)
-- **6.2 Record:** **Clean apply.** The local file and upstream parent
-  have the identical Git blob `cff285d8ad8e3`. `git apply --check`
-  passed. Applying the patch in an isolated build produced the exact
-  upstream result blob `558f7924a3f85` and a compiled `sev.o` with
-  `CONFIG_KVM_AMD_SEV=y` and `CONFIG_HOTPLUG_CPU=y`.
-- **6.3 Record:** The existing missing-CPU check catches an incomplete
-  CPU set **at preparation time**. The CCP command runs after
-  preparation returns, and there is no continuing hotplug guard. Local
-  file history and the live code show no equivalent fix. [Mask check and
-  unlock](/home/sasha/linux-cve/arch/x86/virt/svm/sev.c:529) · [Firmware
-  call](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:1614)
+- **7.1 Criticality.** Record: x86 platform driver, PERIPHERAL. It
+  affects owners of one laptop model.
+- **7.2 Activity.** Record: moderately active, mostly quirk additions.
 
-### Phase 7 · Subsystem
+## Phase 8: Impact and risk
 
-- **7.1 Record:** **IMPORTANT** — x86 virtualization and AMD
-  confidential-computing host support. The patch changes the SNP host
-  implementation in one file. [Build selection](/home/sasha/linux-
-  cve/arch/x86/virt/svm/Makefile:3)
-- **7.2 Record:** The path is actively maintained. Its recent local
-  history includes the CCP init move, missing-CPU check, HSAVE setup
-  move, and cache-flush correction. Those changes are present in the
-  exact file used for the apply and build checks.
+- **8.1 Who is affected.** Record: owners of the HP EliteBook x360 1030
+  G2.
+- **8.2 Trigger.** Record: every press of the side volume buttons.
+- **8.3 Severity.** Record: a hardware control that does nothing. Not a
+  crash; MEDIUM functional impact for those users.
+- **8.4 Risk/benefit.** Record: risk is close to zero (a data entry with
+  an exact DMI match). The benefit is working volume buttons for these
+  users, so the ratio clearly favours backporting.
 
-### Phase 8 · Impact and risk
+## Phase 9: Synthesis
 
-- **8.1 Record:** Affected users run AMD x86-64 SNP hosts with the
-  relevant KVM, PSP, and IOMMU support. The operational impact falls on
-  hosts that also need runtime CPU online/offline operations.
-  [Kconfig](/home/sasha/linux-cve/arch/x86/kvm/Kconfig:156) · [IOMMU
-  capability check](/home/sasha/linux-cve/drivers/iommu/amd/init.c:3449)
-- **8.2 Record:** The relevant trigger is a host CPU topology change
-  after SNP preparation or during its enabled lifetime. It need not
-  coincide with a narrow initialization race. The normal sysfs control
-  is owner-writable, mode `0644`. I found no default unprivileged
-  hotplug trigger or evidence establishing how frequently operators
-  encounter this. [Sysfs handler](/home/sasha/linux-
-  cve/drivers/base/core.c:2871) · [Attribute mode](/home/sasha/linux-
-  cve/include/linux/device.h:210)
-- **8.3 Record:** **HIGH for affected hosts.** Firmware can reject
-  initialization when a required CPU lacks `SnpEn`. The local CCP path
-  returns the error, and KVM hardware setup disables guest support on
-  platform-init failure. System-wide RMP enforcement makes the CPU-set
-  constraint security-relevant. The rating rests on the supported
-  configuration and availability failure; an actual isolation breach or
-  panic remains unverified. [CCP error path](/home/sasha/linux-
-  cve/drivers/crypto/ccp/sev-dev.c:1617) · [KVM setup
-  failure](/home/sasha/linux-cve/arch/x86/kvm/svm/sev.c:3217)
-- **8.4 Record:** **High benefit, low implementation risk, meaningful
-  operational cost.** A host hotplug request can now return `-EBUSY` for
-  the entire time `SnpEn` remains set, including after firmware init
-  failure or legacy shutdown. That restriction enforces the firmware
-  constraint. The patch uses the established counter, preserves
-  unrelated disable counts in the control-flow tests, and introduces no
-  RMPOPT dependency. [CPU-down gate](/home/sasha/linux-
-  cve/kernel/cpu.c:1473) · [CPU-up gate](/home/sasha/linux-
-  cve/kernel/cpu.c:1697)
+- **For:** a classic quirk entry, tested on the real hardware, reviewed
+  and applied by the maintainer, applies cleanly, and identical in shape
+  to quirks already taken in stable.
+- **Against:** none.
+- **Unresolved:** none that affect the decision.
 
-### Phase 9 · Synthesis
+Stable rules checklist:
+1. Obviously correct and tested: PASS. The author verified it with the
+   equivalent module parameter.
+2. Fixes a real bug: PASS. The buttons produce no events.
+3. Important issue: PASS under the hardware-quirk exception. Without it,
+   a hardware control is non-functional.
+4. Small and contained: PASS. +7 lines in one table.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
 
-- **9.1 Record:** Evidence for backporting includes the live local gap,
-  the documented firmware requirement, maintainer review, exact source
-  match, successful build, and passing counter-accounting checks. The
-  trade-off is prolonged loss of host CPU hotplug. Physical firmware
-  behavior on this build, field incidence, and any guest-memory
-  violation remain unverified.
-- **9.2 Record:** I applied the six requested criteria to this checkout.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+Exception category: hardware quirk / DMI match table entry for an
+existing driver.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** | Maintainer-reviewed
-  lifecycle, local object build, and seven groups of mocked control-flow
-  checks. Hardware validation remains open. |
-  | Fixes a real user-facing bug | **PASS** | Linux permits runtime
-  hotplug beyond the interval for which firmware can track the CPU set.
-  |
-  | Important issue | **PASS** | SNP host availability and the all-CPU
-  RMP enforcement requirement. |
-  | Small and contained | **PASS** | One file, +26/−10, 87 lines in the
-  standard Git patch including headers and context. |
-  | No new feature or API | **PASS** | Uses existing hotplug APIs and
-  changes no UAPI or exported signature. |
-  | Applies to the local tree | **PASS** | Identical input blob, clean
-  apply, exact output blob, successful build. |
-
-- **9.3 Record:** The change enforces a hardware/firmware limitation. It
-  qualifies on ordinary correctness grounds without relying on an
-  exception for device enablement.
-- **9.4 Record:** The local tree has the affected implementation and all
-  required APIs. The firmware constraint and the verified local control
-  paths justify taking this patch independently of the RMPOPT series.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, `git describe
-HEAD`, and commit identity. Read the candidate’s full Git message and
-all trailers. The matching project directory had no memory index. |
-| 2 | Read `git show --patch`, `--numstat`, and the local function
-bodies. Confirmed all six standard diff hunks, the three functions, the
-mask-error rollback, shutdown ordering, and kexec guard. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-history, targeted `git show`, and `merge-base --is-ancestor` checks
-against `HEAD` and release tags. Read the CCP SEV and x86 maintainer
-entries. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The first revision search
-timed out; the retry completed. Direct web archive requests failed, and
-some b4 lookups returned 503. The matched mailbox, cover letter, and
-earlier reviewer replies were recovered through b4/liblore. Stable-list
-and bug-report searches yielded no relevant independent incident or
-stable-specific discussion. |
-| 5 | Semcode was unavailable. Traced source call sites through KVM,
-CCP, AMD IOMMU, sysfs, and the CPU core. Checked the normal, error,
-legacy, full-shutdown, and panic branches. |
-| 6 | Compared Git blobs, ran `git apply --check`, built the patched x86
-object in isolation, and confirmed references to both hotplug helpers
-with `nm`. Verified the checked-out source was unchanged. |
-| 7 | Read the build rules, Kconfig, MAINTAINERS, and path-limited
-subsystem history. Confirmed host-specific scope and recent work on the
-same lifecycle. |
-| 8 | Checked sysfs permissions, CPU up/down gates, firmware error
-propagation, and KVM’s failure handling. Ran the exact three patched
-function bodies with mocked MSR, firmware-state, and hotplug operations.
-All seven groups passed: ordinary init/shutdown, nested holds, mask
-mismatch/retry, retained-bit init retry, retained-bit shutdown, kexec,
-and early boot failures. An initial naming collision in the test stub
-was corrected before running the checks. |
-| 9 | Compared the findings with the local stable rules. **Unverified:**
-physical SNP execution, kexec on legacy firmware, field frequency, and
-an actual breach or crash. Neither `/dev/sev` nor `/dev/kvm` was
-available for a hardware run. |
+## Verification
+- [Phase 1] Read the commit message and tags: maintainer Reviewed-by and
+  Signed-off-by, Link present, no Reported-by or Fixes:.
+- [Phase 2] Read `button_array_present()` and `notify_handler()` in this
+  tree: with `priv->array` NULL, events other than 0xc0 are dropped with
+  "unknown event".
+- [Phase 3] `git log -- drivers/platform/x86/intel/hid.c`: the ProBook
+  entry c39023ca9a447 is in HEAD, which supplies the patch's context.
+- [Phase 3] `git show c39023ca9a447`: same mechanism, also confirmed by
+  the author with `enable_5_button_array=1`.
+- [Phase 4] `b4 dig -a`: single v1. The thread mbox has only the patch
+  and Ilpo's "applied" reply, with no objections.
+- [Phase 4] `grep` in `~/stable-queue/releases`: the ProBook, X1 Fold
+  and Surface Go 4 entries were released in several stable trees.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor ea40f1e9f07aa HEAD` shows it is not in the tree. `git apply
+  --check` succeeds.
+- UNVERIFIED: the exact DMI_PRODUCT_NAME string on real hardware. I rely
+  on the author's testing for this.
 
 **YES**
 
- arch/x86/virt/svm/sev.c | 36 ++++++++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 10 deletions(-)
+ drivers/platform/x86/intel/hid.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/x86/virt/svm/sev.c b/arch/x86/virt/svm/sev.c
-index cff285d8ad8e3..558f7924a3f85 100644
---- a/arch/x86/virt/svm/sev.c
-+++ b/arch/x86/virt/svm/sev.c
-@@ -513,7 +513,6 @@ static void clear_hsave_pa(void *arg)
+diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
+index acd42e639fa49..6024bf29c4dfd 100644
+--- a/drivers/platform/x86/intel/hid.c
++++ b/drivers/platform/x86/intel/hid.c
+@@ -165,6 +165,13 @@ static const struct dmi_system_id button_array_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook x360 440 G1"),
+ 		},
+ 	},
++	{
++		.ident = "HP EliteBook x360 1030 G2",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP EliteBook x360 1030 G2"),
++		},
++	},
+ 	{ }
+ };
  
- int snp_prepare(void)
- {
--	int ret;
- 	u64 val;
- 
- 	/*
-@@ -526,14 +525,18 @@ int snp_prepare(void)
- 
- 	clear_rmp();
- 
--	cpus_read_lock();
-+	/*
-+	 * No CPU may come online without SnpEn while SNP is active; disable
-+	 * hotplug here and re-enable it in snp_shutdown().
-+	 */
-+	cpu_hotplug_disable();
- 
- 	if (!cpumask_equal(cpu_online_mask, cpu_present_mask)) {
--		ret = -EOPNOTSUPP;
-+		cpu_hotplug_enable();
- 		pr_warn("SNP init failed: not all CPUs online. (%*pbl online <-> %*pbl present masks).\n",
- 			cpumask_pr_args(cpu_online_mask),
- 			cpumask_pr_args(cpu_present_mask));
--		goto unlock;
-+		return -EOPNOTSUPP;
- 	}
- 
- 	wbinvd_on_all_cpus();
-@@ -548,12 +551,7 @@ int snp_prepare(void)
- 	/* SNP_INIT requires MSR_VM_HSAVE_PA to be cleared on all CPUs. */
- 	on_each_cpu(clear_hsave_pa, NULL, 1);
- 
--	ret = 0;
--
--unlock:
--	cpus_read_unlock();
--
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_FOR_MODULES(snp_prepare, "ccp");
- 
-@@ -567,6 +565,13 @@ void snp_shutdown(void)
- 
- 	clear_rmp();
- 	on_each_cpu(mfd_reconfigure, NULL, 1);
-+
-+	/*
-+	 * The firmware has disabled SNP (SnpEn is clear), so re-enable CPU
-+	 * hotplug.  A legacy SNP shutdown returns above with SnpEn still set and
-+	 * leaves hotplug disabled.
-+	 */
-+	cpu_hotplug_enable();
- }
- EXPORT_SYMBOL_FOR_MODULES(snp_shutdown, "ccp");
- 
-@@ -577,6 +582,8 @@ EXPORT_SYMBOL_FOR_MODULES(snp_shutdown, "ccp");
-  */
- int __init snp_rmptable_init(void)
- {
-+	u64 val;
-+
- 	if (WARN_ON_ONCE(!cc_platform_has(CC_ATTR_HOST_SEV_SNP)))
- 		return -ENOSYS;
- 
-@@ -586,6 +593,15 @@ int __init snp_rmptable_init(void)
- 	if (!setup_rmptable())
- 		return -ENOSYS;
- 
-+	/*
-+	 * On a kexec boot SNP may already be enabled (legacy firmware leaves
-+	 * SnpEn set across shutdown), in which case snp_prepare() bails without
-+	 * disabling CPU hotplug, so disable it here.
-+	 */
-+	rdmsrq(MSR_AMD64_SYSCFG, val);
-+	if (val & MSR_AMD64_SYSCFG_SNP_EN)
-+		cpu_hotplug_disable();
-+
- 	/*
- 	 * Setting crash_kexec_post_notifiers to 'true' to ensure that SNP panic
- 	 * notifier is invoked to do SNP IOMMU shutdown before kdump.
 -- 
 2.53.0
 
