@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874622;
-	b=HZR0FVg+wSXPeBoP0FPzAsuEtiAvXNINMVN9K4IPXztP3HsnAwLTo/ct0Op2x8IEmoF2
-	 et5nqRv+GXMWk2g45gSG9ocnEP+VVpj/NJQwJeZeMRTsR60PATytsuFg2+DgMB28dSRpm
-	 vsPglZpsIAmf6L8cCkwxk3RG6V4a0yzjizbtp9ZQ2QoQLgENHMeebnBpSuiHllboMf8b8
-	 b3sDgOfJjp1+fhqRiCweLUma3d+YoapGu9QiiILEPqpSe84hlQp3MpJuB/jYNvQFnPiYE
-	 36NTMALt/TNQ1FcyhYmh0x6XZWRElTbZS9nAMfrpQnB1zJS5wi98ICRf3dFh5l1HbWg==
+	t=1797874630;
+	b=IMQ1x+jL1s9nROUQR0qqvepC0WkvWR26yvYztLVAVMMbIrk3SinWf5tzNiXOgWnStaXI
+	 8kPl9jtrz0OIzIQf5zGU2qKDm8pZOqzqNMfQxDHApnu3lFD6UnZEWXsTrsIp+NoZshN2G
+	 cvietc0cVZy2TJiZVqDaejS3WLePlGgWXMeB5iDmBpC2vnqYbVCYxVFy4rfKTjIeNYfZS
+	 Emgt9al6v3RUGbMfQ62d9eX+hYL3K3qXGPLq1OBoE1jwO7ms8JfDHzmsFe3OQLhHcTlK9
+	 +MnjLVEVLEtuAtwb7Gcz3W324WSz33GZ26EIcgd7sDuZjOHIIqbEZcym+mzCupdvtLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=oukFXCqifVujJv/cRPRxhjI/a08yHt/5jWXzQ0XWlnU=;
-	b=ZNL014iYBSOksRjaBzrMsib8gKEjNDnMtBpj2g8XTMUNkGb5SgIh1AuhNWrflSUcU4b0
-	 2nlnKJ948qRb8WiGWvGjgC8NkgkY3s7nhkhfQVHi3dO8dk3QA5Pi8qmX/FpthNAFxsQIc
-	 aUyPGo4atR9ALZuYKZ2Vgdv163WvzlrKUaPle8f5D+wY2/EJKABOafL35jDvlcAgK6vio
-	 jnVqsysCFbotJ4bPGmIl+lI64JOtWkZWa7B8um6W7Z85cDZDhUjSOmX7uCo5zBJkoV4wu
-	 kYY3xvBHhY36wwjqHLZf7TLrDTpd7Z/X55+Q21hQcYEDI1U3+4kZlo49l0UTfR2QRWQ==
+	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
+	b=wGpRhCY26F4w/ZKiwfYxAiZfVC6qOhxg5MTX0Z5sLmc74CpQFC2RcqrFoD0Jvy4XXwXV
+	 m35Bn2Bqs6UjHAIm4CioLcHX1n+BzC13rDPFsZAiDHzYJyovjrU7NcjPw5Dhr0C2W8Y8p
+	 OBIYcKmrLSCDK9YdgC7LpJ6mfBcNuZoJUqNW18cGD4YF3Wi3IFjrqIuF/mpU2qkJRfRm5
+	 XP2o61eaqOhs4ATetqH4f3/Vbqa7QFONumE8XF3zM/9UcwZYwsxw4srlVW4Efhviyxm3Q
+	 tHsUJsQSY5AIvHQakIbwiqImU7K5gqumsukuL7olIg5JWKlWK5gSbyFPSF06lPp7yUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UloMW6cn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF6D607FD75;
-	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063756133DDD;
+	Mon, 21 Dec 2026 17:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UloMW6cn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4B061F008B3;
-	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C9A1F000D9;
+	Mon, 21 Dec 2026 17:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874622;
-	bh=oukFXCqifVujJv/cRPRxhjI/a08yHt/5jWXzQ0XWlnU=;
+	s=k20260515; t=1797874629;
+	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UloMW6cncWGkypNFGZSsGWWEG6s43iTi+9iDbhLsblob3I4XFXcfkOuCwB3/sq6GV
-	 WmU+PUp62PLGtxMPtCRBkuJJIu8QiHmACIl/zcP4Kz2c9zUUaLxQJhPm3tsn+rzo3r
-	 WvCBZRmmOo7ulC1vYaR1zTGebaDzeDD020hG0ga+dK1C3AmGIsEPIE71IK8N4u+ZYp
-	 jzBWxlkF/uxK8Vy6nq55E3B6n5Dnkj1QYkR59sAT/7f4ZBKhl5yb1mxGFQ6VnLU7Nk
-	 DWiZKGmPMyM23c16Lq1IQ4eJSZx5fMNhupaMiIDuySdNCAXpCNpiuO7f7QdmKtR8EI
-	 JjK1NOCvabM+g==
+	b=Tyxg9rW9zxkeDvqgUwHBUwgZsQKMeW4bxHeJz6hDEo5Ubz16d6apOaRSrmaOwChln
+	 CuPCXW3so26VY2N8VbqYAEU7gCaFj3rcHYS1IKv0R9zyWGZT2kI95oBIMPdYrAbkEe
+	 +cm3o/GWPckoD6IZaAr409BUo6fboJbg/6WK8/by1UojiyN4DH7b7Dy8ryrVumwo9o
+	 irU6zH8g6H4lCoBiS8KtsfYsgl5hKGL6yQp8vuhg6Pwu7jat4Zz4YShJx4VkCbqmFU
+	 gmddohZQMfbEtXad8ocsj71+QkkeFKKk7T9i/hiF9hulw2tXhadESdeeYEBc9GwTX4
+	 Jf2Ac0LScLmdw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vishal Gupta <vishal.gupta_1@philips.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -54,9 +55,9 @@ Cc: Vishal Gupta <vishal.gupta_1@philips.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: synchronize scan cancellation state
-Date: Mon, 21 Dec 2026 12:01:24 -0500
-Message-ID: <20261221171316.1184659-769-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mld: avoid leaking error recovery buffer
+Date: Mon, 21 Dec 2026 12:01:28 -0500
+Message-ID: <20261221171316.1184659-773-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,349 +76,239 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vishal Gupta <vishal.gupta_1@philips.com>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit d9dca24659face4c97e466bfe11a44dedc2169e9 ]
+[ Upstream commit d9504926b43d721659db69c81eae534b09c63d32 ]
 
-Before the change, nxpwifi_cancel_scan() checked scan_processing outside
-the lock, then acquired nxpwifi_cmd_lock only to clear it. That left a
-gap where another path could change the scan state between the check and
-the clear. Read and update scan_processing variable under nxpwifi_cmd_lock
-so cancellation cannot race with scan state changes and skip scan completion
-when no scan was active.
+If we allocated a recovery buffer, but didn't eventually send the
+recovery command (for example because we failed to load the FW),
+We won't free the buffer until the module is unloaded.
+If in between another FW error occured, we will override the pointer
+with a new allocated buffer without freeing the previous one.
 
-Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
-Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Fix this by freeing a previous buffer before allocating a new one.
+
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260922144819.36e637b8162a.Ida6e834d7f5d1e69d46c47e2e46db1e87a57ac71@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d9dca24659fa` to the checked-out Linux v7.3.6 tree.** Its
-`nxpwifi_cancel_scan()` can decide to abort a scan using a flag that
-firmware completion has since cleared. The patch makes the test and
-clear one locked operation. The local file matches the upstream preimage
-byte for byte, the patched object compiles, and focused tests passed.
-The benefit is correct scan completion reporting on NXP IW61x devices. A
-field failure or kernel crash was not verified.
+# iwlwifi mld: free the old error recovery buffer before allocating a
+new one (v7.3.6): backport YES
 
-### Phase 1 — Commit message
+This is a 7-line, clearly correct fix for a memory leak on the firmware
+error-recovery path. The leak happens when a recovery fails and a later
+firmware error starts another one. The buggy code is in this tree and
+the upstream commit applies cleanly here.
 
-- **1.1 Record:** `wifi: nxpwifi:` is the subsystem prefix. The verb is
-  “synchronize.” The stated intent is to make cancellation act on the
-  scan state observed under `nxpwifi_cmd_lock`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Vishal Gupta
-  <vishal.gupta_1@philips.com>`, `Reviewed-by: Jeff Chen
-  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
-  <jeff.chen_1@nxp.com>`.
-- **1.3 Record:** The author describes a gap between checking
-  `scan_processing` and acquiring the lock to clear it. The message
-  supplies no affected version, observed user symptom, crash trace, or
-  reproduction report.
-- **1.4 Record:** This is an explicit race fix. The important behavior
-  is who proceeds to report an aborted scan after the flag changes.
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Subsystem is `wifi: iwlwifi: mld`. The verb is "avoid
+  leaking", and the claimed intent is to stop the error recovery buffer
+  from leaking.
+- **1.2 Tags.**
+  - Reviewed-by: Johannes Berg (iwlwifi/wireless maintainer).
+  - Link: patch.msgid.link/20260922144819.36e637b8162a…@changeid.
+  - SoB: Miri Korenblit (iwlwifi maintainer, who wrote the driver).
+  - No Reported-by, Tested-by or Fixes: tag. No syzbot.
+- **1.3 Body.** The recovery buffer is allocated when a firmware error
+  triggers a SW reset. If the recovery command is never sent (for
+  example, firmware load fails), the buffer stays allocated. The next
+  firmware error overwrites `mld->error_recovery_buf` with a new
+  allocation and loses the old one. The symptom is a kernel memory leak.
+  No affected versions are named.
+- **1.4 Hidden fix?** No. It is plainly a leak fix.
 
-- **2.1 Record:** One file and one function change,
-  `drivers/net/wireless/nxp/nxpwifi/scan.c`, `nxpwifi_cancel_scan()`.
-  The diff is **+20/−14**. Much of it is the existing notification loop
-  moving out one indentation level. [Local function](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1872)
-- **2.2 Record:** The single hunk retains the initial cleanup of pending
-  scan commands. Previously, cancellation read the flag unlocked, then
-  took the lock to clear it. With the patch, it takes the lock, tests
-  the flag, clears it if set, and records that decision in `cancel`.
-  After unlocking, it returns if the flag was clear. Otherwise it
-  reports outstanding requests as aborted.
-- **2.3 Record:** This is a check-then-act race. The firmware completion
-  path clears the same flag under `nxpwifi_cmd_lock` **before**
-  notifying cfg80211. A cancellation that read the old value can
-  therefore enter its abort loop after completion has cleared the flag,
-  while the request pointer is still populated. The patch closes that
-  ordering. [Firmware completion](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1807)
-- **2.4 Record:** The change uses the existing lock and keeps
-  `cfg80211_scan_done()` outside it. The idle path gains one short lock
-  acquisition. The guarantee is specific to the cancellation decision.
-  The normal completion path still handles `priv->scan_request` after
-  unlocking, so this patch alone does not establish exclusive ownership
-  of the request in every ordering.
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Scope.** One file (`mld/mld.c`), +7/-0, in one function:
+  `iwl_mld_read_error_recovery_buffer()`.
+- **2.2 Before and after.**
+  - Before: it allocates with `kzalloc(src_size, GFP_ATOMIC)` and
+    assigns `mld->error_recovery_buf` unconditionally on success, so any
+    earlier buffer is lost.
+  - After: it calls `kfree(mld->error_recovery_buf)` and sets the
+    pointer to NULL before allocating.
+- **2.3 Mechanism.** A resource leak: a pointer is overwritten without
+  being freed. The buffer is normally freed in only two places:
+  - `iwl_mld_send_recovery_cmd()` (fw.c:411). This runs from
+    `iwl_mld_start_fw` only when `in_hw_restart` is set, and after the
+    firmware load and several config commands have succeeded. Any
+    earlier `return ret` skips it.
+  - `iwl_op_mode_mld_stop()` (mld.c:530) on module unload.
+- **2.4 Quality.** `kfree(NULL)` is safe, and the pointer is cleared
+  right after the free. I checked whether the new kfree could free a
+  buffer while it is being sent:
+  - `sw_reset` runs from `iwl_trans_restart_wk`. That worker first calls
+    `iwl_op_mode_dump_error` with `IWL_ERR_CONTEXT_WORKER` (iwl-
+    trans.h:1012), which takes `wiphy_lock` in `iwl_mld_dump_error`. So
+    it waits for any in-flight `start_fw`, which holds the wiphy lock
+    and frees the buffer itself.
+  - The restart path is single-threaded: one delayed work, and
+    `ieee80211_restart_hw` is only called from `restart_nic`.
+  - I found no new risk.
 
-- **3.1 Record:** Blame attributes the entire local function to
-  `73b01e57ed3e`, *wifi: nxp: add nxpwifi driver for IW61x*. Release-tag
-  ancestry places its first mainline release in **v7.3**. It was present
-  by v7.3-rc1 and is an ancestor of this checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. Inspection of
-  the introducing commit, blame, and ancestry independently identifies
-  the origin.
-- **3.3 Record:** The three subsequent changes to local `scan.c` concern
-  beacon information-element validation and a treewide allocation-helper
-  conversion. None changes cancellation. The candidate was submitted as
-  one patch.
-- **3.4 Record:** The author-filtered nxpwifi history through the
-  candidate returned this commit alone for Vishal Gupta. The local
-  `MAINTAINERS` entry names reviewer Jeff Chen as driver maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19769)
-- **3.5 Record:** The patch references no prerequisite commit. The flag,
-  initialized lock, queue helper, and notification API are present
-  locally. The exact preimage match and successful compile confirm it
-  can stand alone.
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list review
+- **3.1 Blame.** All of `iwl_mld_read_error_recovery_buffer` comes from
+  d1e879ec600f9b (Miri Korenblit, 2025-02-16), the initial mld driver
+  import, merged for v6.15. It is unchanged since then.
+- **3.2 Fixes: tag.** Not applicable (none present). The effective
+  origin is d1e879ec600f9b, which is in this tree.
+- **3.3 File history.** The recent mld.c commits in v7.3.6 are unrelated
+  (NAN, BIOS, hcmd names, recovery state reset). The same 15-patch
+  series has patch 11/15, c5dda1236138b "log error when missing a
+  recovery buffer" (fw.c, logging only). It is not a prerequisite.
+- **3.4 Author.** Miri Korenblit is the iwlwifi maintainer and wrote
+  this code.
+- **3.5 Dependencies.** None. `git show d9504926b43d7 | git apply
+  --check` passes on v7.3.6.
 
-- **4.1 Record:** The retrieved thread contains v1 on October 15, 2026
-  and v2 on October 19. Jeff Chen requested a clearer explanation of the
-  race and a `nxpwifi_dbg()` alignment correction. He reviewed v2 on
-  October 20. Applying the mailed v2 to local `scan.c` produced the
-  committed result byte for byte. The four-message thread contains no
-  NAK or stable nomination. [Original submission and review
-  thread](https://lore.kernel.org/linux-
-  wireless/20261015113433.2312077-1-vishal.gupta_1@philips.com/T/)
-- **4.2 Record:** Original recipients included Jeff Chen, Johannes Berg,
-  Francesco Dolcini, and `linux-wireless@vger.kernel.org`. Jeff is the
-  reviewer who supplied the endorsement. [V2 and maintainer
-  reply](https://lore.kernel.org/linux-
-  wireless/20261019161357.84150-1-vishal.gupta_1@philips.com/T/)
-- **4.3 Record:** Neither the commit nor the retrieved thread identifies
-  a separate bug report, sanitizer finding, affected-user count, or
-  hardware test.
-- **4.4 Record:** V1 and v2 are revisions of the same standalone patch.
-  The maintainer’s later pull request groups it with separate fixes for
-  scan-response parsing, monitor RX, and 11ax processing. [Maintainer
-  pull request](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20261110125004.85365-1-jeff.chen_1%40oss.nxp.com/)
-- **4.5 Record:** A stable-list subject search found no match. A broader
-  search returned an AP channel-switch series containing another use of
-  `scan_processing`. I found no stable-specific technical objection or
-  nomination for this change.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics and reachability
+- **4.1 Thread.** I fetched it with `b4 mbox` on the msgid. It is patch
+  12/15 of "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates -
+  2026-09-22". The thread has 16 messages (cover letter plus 15 patches)
+  and no replies: no NAKs, no stable nomination, no review comments.
+- **4.2 Reviewers.** Johannes Berg's Reviewed-by is in the commit. It
+  went through iwlwifi-next.
+- **4.3 Bug report.** None. The bug was found internally.
+- **4.4 Series.** It is self-contained. The other patches in the series
+  are independent.
+- **4.5 Stable list.** A `lei` search for the subject returned nothing.
+  I found no stable discussion.
 
-- **5.1 Record:** `nxpwifi_cancel_scan()` is the only modified function.
-- **5.2 Record:** It has five direct call sites.
-  `nxpwifi_cfg80211_change_beacon()` and
-  `nxpwifi_cfg80211_authenticate()` invoke it from cfg80211 operations.
-  `nxpwifi_process_cmdresp_error()` invokes it for failed firmware scan
-  commands. `nxpwifi_cancel_all_pending_cmd()` invokes it during broader
-  cancellation, including suspend. `nxpwifi_cancel_pending_ioctl()`
-  invokes it from command-timeout handling. [cfg80211
-  callbacks](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:1492) · [Command
-  handling](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:678)
-- **5.3 Record:** `nxpwifi_cancel_pending_scan_cmd()` drains pending
-  scan commands under the queue lock and releases it before returning.
-  `nxpwifi_cancel_scan()` then makes the state decision and calls
-  `cfg80211_scan_done()` for each outstanding request it aborts. The
-  cfg80211 contract gives the driver the request until it calls that
-  completion function. [Queue cleanup](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:929) · [Request
-  ownership](/home/sasha/linux-cve/include/net/cfg80211.h:4988)
-- **5.4 Record:** A userspace authentication request reaches the driver
-  through `nl80211_authenticate()`, `cfg80211_mlme_auth()`, and the
-  driver’s `.auth` callback. Independently, the driver’s main worker
-  processes firmware scan reports and reaches
-  `nxpwifi_check_next_scan_command()`. Those are distinct execution
-  contexts accessing the same adapter flag. [Authentication
-  dispatch](/home/sasha/linux-cve/net/wireless/mlme.c:305) · [Driver
-  worker](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/main.c:445) · [Extended-scan
-  completion](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:2537)
-- **5.5 Record:** Scan start, scan-start error cleanup, and firmware
-  completion all write `scan_processing` under the same command lock.
-  Other unlocked reads remain, including the scan-start busy check. The
-  local sibling `mwifiex_cancel_scan()` also has the old check-before-
-  lock pattern. [Scan start](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1339) · [Sibling
-  implementation](/home/sasha/linux-
-  cve/drivers/net/wireless/marvell/mwifiex/scan.c:2058)
+## Phase 5: Code semantics
 
-### Phase 6 — Applicability to this checkout
+- **5.1 Function.** `iwl_mld_read_error_recovery_buffer()`.
+- **5.2 Callers.** Only `iwl_mld_restart_nic()` (mld.c:642), which is
+  called from `iwl_mld_sw_reset()` (mld.c:729). That is called from
+  `iwl_trans_opmode_sw_reset()` in the trans restart worker (iwl-
+  trans.c:254) on every firmware error recovery while
+  `fw_status.running` is set and `restart_required` is set.
+- **5.3 Callees.** `kzalloc(GFP_ATOMIC)`, `iwl_trans_read_mem_bytes`,
+  `kfree`.
+- **5.4 Reachability.** The path runs when the device firmware asserts.
+  Users cannot trigger it directly; it depends on firmware or hardware
+  faults. The leak needs the recovery to fail before `send_recovery_cmd`
+  runs (firmware load failure, or an early config command failing),
+  followed by another firmware error.
+- **5.5 Similar code.** mvm has the same pattern unfixed (mvm/ops.c:2046
+  assigns without freeing first). That doesn't affect this decision.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The unlocked read is present at line 1879. [Local
-  code](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1879)
-- **6.2 Record:** Local `HEAD:scan.c` and the candidate parent both
-  resolve to blob `f3becafb9c23c`. `git apply --check --index` passed.
-  No backport adjustment is needed.
-- **6.3 Record:** Local path history, cancellation-related history
-  searches, and inspection of the current function found no equivalent
-  fix.
+## Phase 6: This tree
 
-### Phase 7 — Subsystem context
+- **6.1 Code present?** Yes. v7.3.6 has the identical function at
+  mld.c:613-638.
+- **6.2 Backport difficulty.** It applies cleanly as-is.
+- **6.3 Related fixes already here?** None.
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  change is confined to NXP’s wireless driver. Its SDIO device table
-  identifies IW61x hardware. [Device table](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:459)
-- **7.2 Record:** The driver is actively maintained. Its latest 20 local
-  changes include timeout handling, authentication error handling, and
-  queue and lifetime fixes. Blame still traces this particular
-  cancellation logic to the driver’s introduction.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** iwlwifi mld is the driver for Intel Wi-Fi 7 parts (BE200/BE201
+  and later), common in current laptops. Criticality: IMPORTANT, driver-
+  specific.
+- **7.2** The driver is under very active development.
 
-- **8.1 Record:** The affected population is users of an IW61x SDIO
-  adapter running nxpwifi. `CONFIG_NXPWIFI_SDIO` depends on MMC and
-  cfg80211 and selects the core driver. [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:13)
-- **8.2 Record:** The trigger is timing-dependent overlap between
-  cancellation and another scan-state transition. The traced userspace
-  scan and authentication commands require `CAP_NET_ADMIN` in the
-  applicable network namespace. Trigger frequency and an unprivileged
-  trigger were not established. [nl80211 operations](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20028) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM** for the demonstrated correctness issue. A
-  stale cancellation can report an abort after firmware completion has
-  cleared the active flag. That status matters to userspace because
-  cfg80211 uses it to choose between `NL80211_CMD_SCAN_ABORTED` and
-  `NL80211_CMD_NEW_SCAN_RESULTS`. This is a consequence derived from the
-  code. No observed crash, hang, or security impact is needed for the
-  recommendation. [Completion status](/home/sasha/linux-
-  cve/net/wireless/scan.c:1179) · [Userspace event
-  selection](/home/sasha/linux-cve/net/wireless/nl80211.c:20916)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  removes a reachable stale decision affecting a user-visible operation.
-  It uses an established lock, keeps callbacks outside the critical
-  section, and needs no prerequisite or adaptation.
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable rules and decision
+- **8.1 Who is affected.** Users of Intel mld-driven Wi-Fi hardware.
+- **8.2 Trigger.** Repeated firmware errors where a recovery fails
+  partway. This is realistic on flaky firmware or hardware, where
+  firmware assert loops are a known field pattern. It cannot be
+  triggered by unprivileged users.
+- **8.3 Severity.** Each failed recovery cycle leaks one buffer of
+  `error_log_size` bytes, a size taken from the firmware TLV (iwl-
+  drv.c:1295). Leaks accumulate until the module is unloaded. Severity
+  is MEDIUM: a leak on an error path, not a crash.
+- **8.4 Risk vs benefit.** Benefit is modest. Risk is very low: two
+  statements, `kfree(NULL)` is safe, and the access is serialized as
+  described in 2.4.
 
-- **9.1 Record:** Evidence for backporting includes the reachable
-  competing paths, user-visible completion status, maintainer review,
-  exact local applicability, successful compile, and focused behavior
-  tests. The limits are the absence of hardware reproduction, unknown
-  incidence, and the narrower guarantee around the flag than around the
-  request pointer.
-- **9.2 Record:** The six requested criteria are assessed against the
-  local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+## Phase 9: Synthesis
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The lock covers the decision and
-transition. The patched object compiled and four focused cases passed
-with mocked helpers. |
-| Real bug affecting users | PASS | Independent cancellation and
-firmware paths act on state that determines cfg80211 scan status. |
-| Important issue | PASS | A stale abort can misreport a completed
-wireless scan. Assessed severity is medium. |
-| Small and contained | PASS | One function, one file, +20/−14. |
-| No new feature or API | PASS | Only the internal cancellation decision
-changes. |
-| Applies to this tree | PASS | Identical preimage, clean indexed apply
-check, successful object build. |
+- **For:**
+  - It is a real leak in code that is in this tree.
+  - The fix is trivially correct, written by the maintainer and reviewed
+    by Johannes Berg.
+  - It applies cleanly and has no dependencies.
+- **Against:**
+  - The trigger is limited to error recovery.
+  - There is no user report.
+  - The leak per event is bounded.
+- **Unresolved:**
+  - The typical `error_log_size` value. It is set by the firmware and I
+    couldn't check it without firmware images.
+  - How often failed recoveries happen in the field.
 
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** Backport the commit as written to v7.3.6.
+**Stable rules checklist:**
+1. Obviously correct: PASS (two lines, `kfree` plus NULL).
+2. Fixes a real bug: PASS (the leak is verified by reading both free
+   sites).
+3. Important issue: PASS, marginal (a leak that repeats with every
+   failed recovery cycle).
+4. Small and contained: PASS (+7 lines, one function).
+5. No new features: PASS.
+6. Applies to this tree: PASS (`git apply --check` passes).
 
-### Verification
+No exception category applies.
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the exact subject with a path-limited upstream history
-search. `git show` confirmed the SHA, message, author, and three
-trailers. |
-| 2 | Compared the before and after blobs, `--numstat`, and the
-whitespace-insensitive diff. Confirmed one changed function, the lock
-boundaries, and the unchanged callback logic. |
-| 3 | Ran line-limited blame, release and `HEAD` ancestry checks, and
-path-limited file, author, and function-name history searches. Confirmed
-the introducing commit, first release, intervening changes, and
-maintainer identity. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and fetched
-the v2 mailbox. `-a` listed only v1, but the four-message mailbox
-contained both revisions and both replies. Verified the v2 result byte
-for byte. Direct lore web requests failed, and an initial archive-
-library query lacked b4 configuration. The configured archive client
-recovered the thread and completed the wireless- and stable-list
-searches. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads
-identified the five callers, queue helper, worker and timer contexts,
-state writers, cfg80211 ownership contract, and sibling implementation.
-|
-| 6 | Checked `git describe HEAD`, the Makefile, blob IDs, local
-history, and `git apply --check --index`. Built the candidate’s `scan.o`
-against the prepared v7.3.6 tree in a temporary directory. The object
-build passed. |
-| 7 | Read `MAINTAINERS`, Kconfig, the SDIO device table, and the latest
-20 driver commits. Confirmed the hardware scope and recent maintenance
-activity. |
-| 8 | Traced nl80211 permissions and scan-event selection. A temporary
-harness using the actual patched function passed four cases: inactive
-scan, completion before lock acquisition, active cancellation, and
-repeated cancellation. It also checked that notification ran with the
-command lock released. |
-| 9 | Read the checkout’s stable rules and checked upstream ancestry.
-**Unverified:** execution on IW61x hardware, real-world incidence, and
-any crash or security consequence. The verdict rests on the verified
-flag race and its scan-status effect. |
+## Verification
+- [Phase 1] Read the upstream commit with `git show d9504926b43d7` (on
+  origin/master, `describe --contains` gives next-20261014). Tags are
+  Reviewed-by Johannes Berg and a Link; there is no Reported-by or
+  Fixes.
+- [Phase 2] Read mld.c:613-646 and fw.c:379-425. The only frees are
+  fw.c:411 (inside `send_recovery_cmd`) and mld.c:530 (`op_mode_stop`).
+  The `send_recovery_cmd` call at fw.c:497 sits after several early
+  `return ret` paths.
+- [Phase 2] Concurrency: the restart worker calls
+  `iwl_op_mode_dump_error` before `sw_reset` (iwl-trans.c:220 and 254).
+  The context is `WORKER` (iwl-trans.h:1012), so `iwl_mld_dump_error`
+  takes `wiphy_lock` (mld.c:701-704).
+- [Phase 3] `git blame` traces lines 613-646 to d1e879ec600f9b
+  (2025-02-16, merged for v6.15).
+- [Phase 3] `git log` on mld.c in v7.3.6 shows no related fix. `git
+  apply --check` on v7.3.6 is clean.
+- [Phase 4] `b4 mbox` on the msgid gives 16 messages and no replies. The
+  patch is 12/15 of an iwlwifi-next batch; patch 11/15 only touches
+  logging in fw.c.
+- [Phase 4] The `lei` lore search for the subject returned no other
+  postings.
+- [Phase 5] grep: the only caller chain is `sw_reset` → `restart_nic` →
+  `read_error_recovery_buffer`. `sw_reset` returns early unless
+  `fw_status.running` and `restart_required` are set.
+- [Phase 6] `git describe HEAD` is v7.3.6, and the identical buggy
+  function is present.
+- UNVERIFIED: the typical `error_log_size` value, and how often
+  recoveries fail in the field.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/scan.c | 34 +++++++++++++++----------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/mld.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
-index 9de1121aac7a0..877cb0c64beb2 100644
---- a/drivers/net/wireless/nxp/nxpwifi/scan.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
-@@ -1890,26 +1890,32 @@ void nxpwifi_cancel_scan(struct nxpwifi_adapter *adapter)
- {
- 	struct nxpwifi_private *priv;
- 	int i;
-+	bool cancel = false;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mld.c b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
+index 6e991fb99ff39..b7b1e3686336c 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/mld.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
+@@ -621,6 +621,13 @@ static void iwl_mld_read_error_recovery_buffer(struct iwl_mld *mld)
+ 	if (!src_size)
+ 		return;
  
- 	nxpwifi_cancel_pending_scan_cmd(adapter);
- 
-+	spin_lock_bh(&adapter->nxpwifi_cmd_lock);
- 	if (adapter->scan_processing) {
--		spin_lock_bh(&adapter->nxpwifi_cmd_lock);
- 		adapter->scan_processing = false;
--		spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
--		for (i = 0; i < adapter->priv_num; i++) {
--			priv = adapter->priv[i];
--			if (priv->scan_request) {
--				struct cfg80211_scan_info info = {
--					.aborted = true,
--				};
-+		cancel = true;
-+	}
-+	spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
- 
--				nxpwifi_dbg(adapter, INFO,
--					    "info: aborting scan\n");
--				cfg80211_scan_done(priv->scan_request, &info);
--				priv->scan_request = NULL;
--				priv->scan_aborting = false;
--			}
-+	if (!cancel)
-+		return;
++	/*
++	 * If we have a the recovery buffer from a previous (failing) recovery -
++	 * free it here
++	 */
++	kfree(mld->error_recovery_buf);
++	mld->error_recovery_buf = NULL;
 +
-+	for (i = 0; i < adapter->priv_num; i++) {
-+		priv = adapter->priv[i];
-+		if (priv->scan_request) {
-+			struct cfg80211_scan_info info = {
-+				.aborted = true,
-+			};
-+
-+			nxpwifi_dbg(adapter, INFO,
-+				    "info: aborting scan\n");
-+			cfg80211_scan_done(priv->scan_request, &info);
-+			priv->scan_request = NULL;
-+			priv->scan_aborting = false;
- 		}
- 	}
- }
+ 	recovery_buf = kzalloc(src_size, GFP_ATOMIC);
+ 	if (!recovery_buf)
+ 		return;
 -- 
 2.53.0
 
