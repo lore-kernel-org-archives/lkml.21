@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877754;
-	b=rkPQH7cBsuIsOiZPsJ4vC/WAuYxGKPlG6MnKJ55Vz3b2w+196ruy3Oan8uD+4ykYEAt+
-	 WOaMhgshoxQXlaom6K3e3Jj3exmvFtO7F+5mCn4sEJO7Mg/DdemRop4r1mMN+fqT6fUAn
-	 KLoMF/f7qHN8JKbaUlztG2SeMaagpFaO6ObD/+F09nmLXX6wTxnbo0huet01a69Dwr3Y/
-	 63eHnx3C9Us7NKG4sGob55qtWRhm9EoO9ZEb4ghxp3QRPj7DwRBA7dhi4YcUfwddRAQFN
-	 M9Nt3znsWjfZdn+S69wl2u0O+UiPsooFMKqeLDBzTeilTV0BGaEjComjxywgIHmLo5w==
+	t=1797877797;
+	b=n8ccbvd6J6lHhE5eu32MtFT+wvoqcevfFWReKzHk17OTR9pvyrfYyhpDVgbnfty0y7qy
+	 T3anXpcA4ptP+USGKUFRKTbPV1fECLfH83cHQspGi37/vbP3N1KK7UYmaHo5cv+08EVtL
+	 Ks/b3xoH26fshjsPLEjKLREdS9l7KIjHuKKq7pEWQZk4KJwkA+kStEHet1BJhm9ZfJf5r
+	 dUiJzFlyu11VK7ZZ/v2JBCcN+aGgHQt/Ed4dnI6dWqsDK0K4pFJJ2mNnyARo/I4BiE+iG
+	 yKDVAnJmUsvHJBKBEwxYI9u9+EFHoUslsVB2XGINy5VFlIRkeofouuF2UvCGeu/wY+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877754;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nTP83NUqVxUbiM+OhtGf/FzCCtS+I8ekRr0oU3AuJrs=;
-	b=OqqSp2smgxcprbDS8/SZogyUgrbh6GGjDIcyYyaqimPdqpSYKpLMRZK27cK+iyrPf6Lp
-	 FPhtPX2bSavKi+duaHl+z1c7oqK4axAHWpHaGyJwaLddNLMj+RRvrTFGijYhZCB5rbE6r
-	 2xsYN1QqLTaiG12gIxYzmEFY6pyaxIBv/k8E7toRP/tJ031qIVODMVTBapHi5unjvNNx1
-	 FV/wsqU2Ibh4XeA0Vt6P8zlZvtVO0Pf5VSijhZ/mr7rBbH2eS+QNVutq01m40+ca+fOoJ
-	 qhQyD7B0cdX7qaX4ss8oichV/06afaY4+2LDFExbek0MeMQPmqaVZ0VLGKDVnKOhmlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877797;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VL62tjtkbK0AtgbnGg5TrdLT3BYG/jAQYWLq6NnqUbM=;
+	b=MiovLAo2b0y8xIMqFYEjPVl9G8TuRPQ6miC6LspiY+rjCHWkgGw9koFEEvEswGybtEIQ
+	 I1SJznIo8petQhK2NoYi8etgolc7C85HEbA0x3kZnLgZw7rLjaQyXYIDKayKw+dAcGUdg
+	 Q4ZlVtALDlGqENWY1EChw9LMXBuoagIDDdq5AO1naP4rvkPHqO6ZBA+SHsSzgeZbhy0Rt
+	 QCqL1VQgs2wIT3BbXOgPTdYs+cNxumZHK/z6GdLSWhkOIEOeTJ9eKlsKcn30LPUwAJ3n3
+	 gJpxwmUDBlShKmqlZYnhEMp0R8QPdgDzL8/FNloUx16ONAlW9qb+51rj0VdzTzDP4ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b="O4/QjAkg";
-	arc=none smtp.remote-ip=185.128.210.58
-Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFoVCAwe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6757606A69A;
-	Mon, 21 Dec 2026 18:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6757606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC60606B9B3;
+	Mon, 21 Dec 2026 18:29:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=O4/QjAkg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=nTP83NUqVxUbiM+OhtGf/FzCCtS+I8ekRr0oU3AuJrs=; t=1797877753; x=1798741753; 
-	b=O4/QjAkgFto8M4MHPwdHzOIkh9eCAaUr8NWnkcwAwCEYZbvxPj/ZEpNGI+HUxxngE/UbuN7UGvU
-	rWL68WhNsHPtD/+mMpQZGBulnKqrR4DLbm5F6t8iDVWjpA5VnPKe73U9SJnyUGMxAOxBv9LFGqck1
-	aoI1qLEcEpxhc4NdIQ6CBVyh3ipSTRZKoYYJct4qyBlzAULdvzYE1qIHlYSQMVr4IKOJ+P+wcvkPw
-	Q9Y5GqOL5j2H/Z0bfg0epKFUO0bWfHm2S9PSHBej80glr3GJpAD4GWevRRM/nVe3nL30SI10vP4oz
-	isk+wFQn5/2a/zsXfECgdwen3qFUweSFkq7A==;
-From: Brett A C Sheffield <bacs@librecast.net>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com,
-	Brett A C Sheffield <bacs@librecast.net>
-Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
-Date: Mon, 21 Dec 2026 18:20:15 +0000
-Message-ID: <20261221182018.38425-1-bacs@librecast.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFoVCAwe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B431F000D9;
+	Mon, 21 Dec 2026 18:29:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797877797;
+	bh=VL62tjtkbK0AtgbnGg5TrdLT3BYG/jAQYWLq6NnqUbM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XFoVCAwe8zXiK9vT26X1dprpoT7RMvjHwpSKkOfpMOFff4XRHVRu7GKd7dN83jE04
+	 /Vi4qG0kmHKLjhK9OboZiJhlVgvTi074L5f14F+5epc1FOUTdLTINnj+uo73GFmWW2
+	 yhvtBLteaaTJOZei2Mpmn4qkXaHxvCaSrW7BjYDyRjh97mqkYU2Sr0YyntC3Sjftb9
+	 lovpCbmn5mUwioxB5X7to1OWVVOATA5etxQvB2SRIItzdT6cN0CWA6VOfOOfHKDPG/
+	 veX3z9ShPg3+jiYGRiZBLfxyFxTnjQBGG8x3KcVt/7m7vLtpj7+U5aDV6Grs5QlGP4
+	 gjuuLEYcKFf+g==
+Date: Mon, 21 Dec 2026 11:29:49 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nicolas Schier <nsc@kernel.org>, Marco Elver <elver@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kasan-dev@googlegroups.com, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
+Message-ID: <20261221182949.GA2836682@ax162>
+References: <20261219013417.3965790-1-kees@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,14 +70,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
 
-# Librecast Test Results
+On Fri, Dec 18, 2026 at 08:56:34PM -0800, Kees Cook wrote:
+> Enabling sanitizers for a given workload tends to be a progressive
+> effort across each kind of misbehavior, and have different coverage
+> properties. In particular, I'd like to have bounds checks trap without
+> losing the warnings about shifts, but the only choices are to trap on
+> shifts too, or not to enforce neither.
 
-044/044 [ OK ] liblcrq
-010/010 [ OK ] libmld
-124/124 [ OK ] liblibrecast
+Thanks, this is a much more succinct summary of the problem.
 
-CPU/kernel: Linux auntie 7.3.11-rc1-gf81e55b84457 #1 SMP PREEMPT_DYNAMIC Mon Dec 21 18:01:24 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
+> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
+> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
+> while the others keep warning:
+> 
+> 	# CONFIG_UBSAN_TRAP is not set
+> 	CONFIG_UBSAN_BOUNDS=y
+> 	CONFIG_UBSAN_BOUNDS_TRAP=y
+> 	CONFIG_UBSAN_SHIFT=y
+> 
+> UBSAN_TRAP=y still means that everything traps, and hides the new
+> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
+> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
+> need -fsanitize-trap=, which means Clang, or GCC 13 or later.
+> 
+> The other sanitizers get no such option: UBSAN_UNREACHABLE already
+> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
+> UBSAN_INTEGER_WRAP is still marked BROKEN.
+> 
+> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
 
-Tested-by: Brett A C Sheffield <bacs@librecast.net>
+This is definitely bike shedding but the ANY in the hidden symbol name
+reads a little weird to me. Maybe UBSAN_CAN_TRAP or UBSAN_MAY_TRAP would
+be a little clearer on first glance?
+
+> which enables the decoding of Clang's traps on x86 and arm64. Enable the
+> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
+> about that option, and keep debug.config from trapping.
+> 
+> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
+> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
+> a module that trips one sanitizer at a time. Each option makes only its
+> own sanitizer trap. (Only Clang emitted an enum check, and
+> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
+> from LKDTM.
+> 
+> Written with an LLM's help.
+> 
+> Suggested-by: Nathan Chancellor <nathan@kernel.org>
+> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
+> Signed-off-by: Kees Cook <kees@kernel.org>
+
+Thanks, this feels much more idiomatic to me. From a high level
+and Kbuild perspective:
+
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+
+I assume with timing that this will be 7.6 material?
+
+-- 
+heers,
+Nathan
