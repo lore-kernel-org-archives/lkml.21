@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864618;
-	b=S6oqE2Va2xBNQl6VJTDL+QSShF8/8RmykWU3VtKbFKrkE0XPGYTttBTdgs2f/LJ+jeur
-	 pey8ThphAeCkErMysUiL63sCP6Q6VBrYCOIhm2zp5VUZ0FleSm0KEuvSp0tcNKWcKEZuE
-	 Yj3b3aNvgBrS8l5hUIjRN1UE6bZTrtAxBZnhIasYUGp/onOtW0qG7SRjttM/gDNN6b2bd
-	 qMRBpSOs3INkh7FXbfmvsRm28u0C1IA7cNrE/OTTcnpPMWJDhKUbuMi2kJvixaQW4YsHs
-	 itpV17mUlPAj4IKwHcXlEET2aFopaoIiagnbQjkU6KEL3TqRC5Q/vgCoVCxsMDrbivQ==
+	t=1797864634;
+	b=gB0SZxKlyMwHq2D/vqoWTZPCATvPaUr54Rt5zLeA6PDBjx5Wh7J34BoHj7nMGt45ceZf
+	 UwkL9DtIa6c7LRw8flYZy3n2qdWeGtoxw8XbPRlp22VpMtloDK5tWhixTiqF4UYx3CEvG
+	 tC6JrfeTizbQZefgXrD/inNWKy48IwKXYceZPULpWJ1TM4PAJ91lZCQMz6+T8xrihKxpy
+	 +QBT0ilzbED7lX+eO+jKUNv0O+PHDzx50JqMLjArkhXY7lGxQRU07YfYpM+KgBTDnJSzW
+	 DnYnTOdRLIO73Tz20tg7307HDBbbThotzQh3LsYaVrS91V35bwy3o9BMUJkIlJJ1pLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864618;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=4pVS02R9jrxL/uDq38EL0pSrVdW7nnG4v9P4zyCwGVk=;
-	b=Mx8nXLqz5C2N7Fb/rJHmwSlsc+bgJekC/cK/YTODKaNzFREJICJTAcoFwHTK2TgnhkZ7
-	 KcE33VJeD/WzQTGiWzkG2VHsyomw+DlEAsIFyXlZ0BWWVcQ2EcuRdM0Kp5UUbYJiP2+Rt
-	 YUSwuXoKQuUEMGZk23bVm7ZsabZxB+4vFDj+AHHvkAT+ZM0ZYN+ObBPm3AeGgoAECJAea
-	 WVz3tYoksKDRnEcsRL91gKo8fUt7aYXsNuMJ2obHnJ0EIr/rHqe/0vlYIEwIKQC7xA3Ic
-	 Gip+IT7cxOQ2etztnR0mVx/145Dt9TW1eiNTQWUJM7HhVzQxIzc+xOQtsMHlbBzHZLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864634;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=Cj7EjbpRTmzxyS0vzXNrw6bvZwTQSxrEYmP+odJlCl4=;
+	b=FH9cj+t8+VfVRgI2zRiqzjNbjSl4E29y1Jw5WQJtot1wn0NgDBpW6CFBP9pA9wO2Y2UJ
+	 5aw+4oPQeEFHqEBitL11RLc2j3Fe//bvZMK71IR2//bNY1UyIitoYVpvQ5O7fbuOnp7+6
+	 Eej8loE48PVVHZ+hV5Wg146/3O2fGPCfdGaJ90XSPcD454u9kghjsin0GJfLbd7/W3JmA
+	 f8Wm/P2FobL2O6YxRS61baQtGReez9qXaamc53qzn7f9k7upbTazKHux2neoyjVStSrSD
+	 1sQtrsQf7maCnegwczPRIVlHr+WRhEWBnoo+7DRYJQKjcFAQtquHhsIiMMk9mDLr9KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Mq280QwD;
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jxtclxMO;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC2D1606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC2D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C417A606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C417A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Mq280QwD
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id DC1EAA14D5;
-	Mon, 21 Dec 2026 14:50:09 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id A9DF41E;
-	Mon, 21 Dec 2026 14:50:07 +0000 (UTC)
-Date: Mon, 21 Dec 2026 09:50:06 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Gabriele Monaco
- <gmonaco@redhat.com>, Nam Cao <namcao@linutronix.de>, Thomas
- =?UTF-8?B?V2Vpw59zY2h1aA==?= <thomas.weissschuh@linutronix.de>, Avi Weiss
- <thnkslprpt@gmail.com>, Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Heath
- Sanchez <heath@mathgraph.org>, Karl Mehltretter <kmehltretter@gmail.com>,
- Tobias Schaffner <tobias.schaffner@siemens.com>
-Subject: [GIT PULL] rv: Updates for v7.5
-Message-ID: <20261221095006.08214d72@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jxtclxMO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B93DA4E41A71;
+	Mon, 21 Dec 2026 14:50:30 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 75B6C60360;
+	Mon, 21 Dec 2026 14:50:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C6BC0103C10F8;
+	Mon, 21 Dec 2026 15:50:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797864628; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Cj7EjbpRTmzxyS0vzXNrw6bvZwTQSxrEYmP+odJlCl4=;
+	b=jxtclxMOnSf1gDvO6ivTxboQKGedL6wVKEuiZZGe49y3V8DZGp5jCTuiNj/1RFav1SIGpa
+	OzmJZ2oq5O+cAuvtZrXKW6BjR+TZ8jnpGU72AScCvv6YEtLDYTDwwxP6kvwCMQQOaOOZDg
+	OGkiH0OMqTgQ/Q6OiCLdTvbwMzQDtSYyp8owSTjChVI4zVnGu7qHwuPMAxg11VdwxHy8yS
+	xn1FNz+MvPQlgFntiXt0tmzPEDFc5HuuGNSfGOyUgL4WwXJgZeXQ0Diwpjl5haN9INQCAL
+	niBi/GmDHEv4BooDCFXg2zXOsTXtOMB1/GlocOASI4W3N0KaPIFT8pChV6jyHA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,116 +58,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: A9DF41E
-X-Stat-Signature: oku5d1bjyb9igpufq54tgqnbz8m7ex6g
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18nJGIxBQ7zY2pAShuzlCaDUb/3ZkIrxY0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=4pVS02R9jrxL/uDq38EL0pSrVdW7nnG4v9P4zyCwGVk=; b=Mq280QwDvQUtIbvJHFNIW5nZBW25nUA/fx6Mhbr9vJTGNkwF7RbxHhYE0yk2bnSdqzHs3DYCrE4E33Gn1P2XGt/xe5Se7ZBU7UwLnmRePDUL+63sakqd5qVOCdhaffLicamjzZrK1JSfIKMFmgTnayEqlhsrYK2FfgckFHm3ak0=
-X-HE-Tag: 1797864607-43629
-X-HE-Meta: U2FsdGVkX1+AFeg123CLiTFiAYT0Ur4ofzK2j0bjtRfYNMSUNTwK5wW4I6+V6iBqmSSadD/rW3jO5Gl36Me8KGXla3kabiljmyGghPQP0AhVdQYQ8AQjRhUVNm6ceDCjUkiTkz20hMsJFPwxkO6F/MypwGcCU1o4Te4ibZguNcoiRjlhMmno+JzKOcollVvoZ8oBu9zBYMNUqs8Udihsx+6HUTWlhaKXUAXjSU3bk2fLWkVNP73gNG7Pg3dJiUH86gGiprYKFFWn+apsblkwWwZ9wTfNod4voKykZfliJEOP5ai4fEgydwmmRoOL2dQmLEdaHsQ33FH6HWE9o6qNJogdvTGL1zx9
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 15:50:09 +0100
+Message-Id: <DNQHTBI2CM4Q.TG96OG05NV6Z@bootlin.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+Cc: "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-rt-devel@lists.linux.dev>,
+ <linux-perf-users@vger.kernel.org>, <kvm@vger.kernel.org>, "Vladimir
+ Kondratiev" <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ <stable+noautosel@kernel.org>
+To: "Jiaxun Yang" <jiaxun.yang@flygoat.com>, "Thomas Bogendoerfer"
+ <tsbogend@alpha.franken.de>, "Sebastian Andrzej Siewior"
+ <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "paulburton@kernel.org"
+ <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
+ <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
+ Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
+ <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
+ "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
+ <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
+ "Broadcom internal kernel review list"
+ <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
+ <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
+ Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Wu
+ Zhangjin" <wuzhangjin@gmail.com>, "David Daney"
+ <ddaney@caviumnetworks.com>, "Atsushi Nemoto" <anemo@mba.ocn.ne.jp>,
+ "Huacai Chen" <chenhuacai@kernel.org>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin Brodsky"
+ <kevin.brodsky@arm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Qi Zheng"
+ <qi.zheng@linux.dev>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
+In-Reply-To: <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
+Hello Jiaxun,
 
-Linus,
+On Mon Dec 21, 2026 at 3:00 PM CET, Jiaxun Yang wrote:
+> On Fri, 18 Dec 2026, at 8:42 PM, Th=C3=A9o Lebrun wrote:
+>> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+>> They have clocked a few hours~days each, running part time with runtime
+>> checks (to detect bugs) and part time without (to measure latency).
+>>
+>> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+>> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workloa=
+d
+>> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>>
+>>    # cyclictest -m -S -p90 -i200 -h400 -q -D600
+>>
+>> Please note that a good chunk of this series is not strictly required
+>> for *my usecase*. The goal was to make a read-through arch/mips/ and
+>> fix glaring issues. Hopefully others can test and report back; I can
+>> give pointers to anyone unfamiliar if needed.
+>>
+>> Below is a list of patches. A star means it is code I can run on my
+>> targets. The rest is all theoretical (because platform-specific code).
+>
+> For the whole series:
+>
+> Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 
-runtime verifier updates for v7.5:
+Thanks for the review!
 
-- Add per-edge dwell-time statistics
+> I took a close look on generic part and KVM, as well as Loongson/Octeon,
+> while loosely looked at other targets.
+>
+> Will test on Loongson64/2EF, Octeon. I assume you tested on I-6500? I'll
+> also try boston if I got a chance.
 
-  Gather per-cpu monitor statistics of how long instances spent in each
-  state and group them by event (i.e. each edge in the state machine).
-  When enabled, this functionality is available in all active per-cpu
-  DA/HA monitors via a special stats file. Since this is cpu-local, it
-  requires no locking or IPIs, it requires however a native 64-bit
-  cmpxchg.
-  Fix some headers inclusion issues to prepare for these changes.
+Indeed, I tested only on I6500-F cores, which are used by both EyeQ5
+and 6H. That isn't a great amount of variety.
 
-- Various fixes for monitor logic, build and nested monitors
+Thanks,
 
-  Treat IRQ state in opid as a boolean to avoid failures where a true
-  value is different from 1.
-  Fix NULL pointer dereference if the kernel is built with an empty
-  container monitor last in the list.
-  Fix build in some configuration (UP with X86_LOCAL_APIC and only
-  wakeup as enabled LTL monitor).
+--
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-- Improve model and arguments validation in rvgen
-
-  Reject automata that are not deterministic, that is where the same
-  event can lead to different next states from the same current state.
-  Also reject invalid monitor type in the command line. Add selftests
-  for both cases.
-
-- Reporting improvement in rv tool selftests
-
-  The rv tool selftests may require the process pid and emit an error if
-  that cannot be found. In case the process exits prematurely it may
-  finish before saving the pid, so the missing pid is reported instead
-  of the error that terminated the process.
-  Report the appropriate error if the exit code doesn't match.
-
-
-Please pull the latest trace-rv-v7.5 tree, which can be found at:
-
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
-trace-rv-v7.5
-
-Tag SHA1: 7b46b288419239771acd40207d86359719a7833d
-Head SHA1: 11d406533d439a176c38ac64714b06e3d8c8939f
-
-
-Avi Weiss (1):
-      rv: Fix empty tail container detection
-
-Chaosheng Qu (2):
-      verification/rvgen: Validate the monitor type
-      verification/rvgen: Cover an invalid monitor type
-
-Gabriele Monaco (2):
-      rv: Fix BTF confusion in rv.h
-      tools/rv: Skip empty pid error in selftest if command failed
-
-Heath Sanchez (1):
-      verification/rvgen: Reject ambiguous state/event transitions
-
-Karl Mehltretter (3):
-      rv: Normalize opid IRQ state to a boolean
-      rv: Select RV_LTL_MONITOR for all LTL monitors
-      rv: Fix UP build with CONFIG_X86_LOCAL_APIC in sts and nrp
-
-Tobias Schaffner (4):
-      rv: Guard rv.h against double inclusion
-      rv: Add per-edge dwell-time statistics
-      rv: Collect per-edge dwell time for per-cpu DA/HA monitors
-      selftests/verification: Test per-edge dwell-time statistics
-
-----
- Documentation/trace/rv/runtime-verification.rst    |  30 +++
- include/linux/rv.h                                 |   9 +-
- include/rv/da_monitor.h                            |  40 +++-
- include/rv/edge_stat.h                             | 214 +++++++++++++++++++++
- include/rv/ha_monitor.h                            |   2 +-
- kernel/trace/rv/Kconfig                            |  13 ++
- kernel/trace/rv/monitors/nrp/nrp.c                 |  30 +--
- kernel/trace/rv/monitors/opid/opid.c               |   2 +-
- kernel/trace/rv/monitors/opid/opid_kunit.c         |   6 +
- kernel/trace/rv/monitors/sts/sts.c                 |  30 +--
- kernel/trace/rv/monitors/sts/sts_kunit.c           |   1 +
- kernel/trace/rv/rv.c                               |   3 +-
- kernel/trace/rv/rv.h                               |  11 +-
- tools/testing/selftests/verification/config        |   3 +
- .../selftests/verification/test.d/rv_edge_stats.tc |  37 ++++
- tools/verification/rvgen/__main__.py               |   1 +
- tools/verification/rvgen/rvgen/automata.py         |   7 +
- tools/verification/rvgen/tests/rvgen_monitor.t     |   8 +
- .../rvgen/tests/specs/test_nondeterministic_da.dot |  16 ++
- tools/verification/tests/engine.sh                 |   5 +-
- 20 files changed, 424 insertions(+), 44 deletions(-)
- create mode 100644 include/rv/edge_stat.h
- create mode 100644 tools/testing/selftests/verification/test.d/rv_edge_stats.tc
- create mode 100644 tools/verification/rvgen/tests/specs/test_nondeterministic_da.dot
----------------------------
