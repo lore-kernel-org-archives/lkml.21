@@ -1,78 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797839331;
-	b=fSPQokOO+/MymbgfODoxtxpSXyC1ujyfVbHrwjS+VNPTdGbm42FlrKZIZvii3gal5RYq
-	 +BASpTSySR2jmLmImEtf8VZpADtKk3eSC+MisIuCTSi5KD8j9g++453eJ6GY5O5T5cnM8
-	 j7I6rcFgUvq+GUq+aHTuTMuyB18sK3iVODimzprtoujfPmjnqOKxrTvlejzdIyf0nzRUG
-	 RxqxTpgMs9NAbclnPae1zrSeeCtSBHsayyUnxsuIgAMNL6J3dpyUpDNHLLTcY5ogXPJwp
-	 //YY9QnhSZ57QNnXm3+8v6ESzpT79BT6DVfoqwjUcvXztkxJYjY1lx4WWg3cjpC/eRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=ZRVmhaX0Jg5rKZbEEkPsskXhih2XBFBfhMM8OC8WX3js7ee1nrsZOdQCKJTt0GSa41RB
+	 V4tMYEqarq9o3K5ZtO+SUv5kgAV9GxOcmSOCL8h2V5CjZgztAZRJHgneFcrvvfr2EOQ/M
+	 7GglMzc8E+img+Kd/FIzZSpd4V+xnZIO9mPBJMFfJuIfGEtuorq6I11F4Kb5MS9MSJIWU
+	 ZS5lAsrZAxmWNsHF+O9RDXn666P8SFmLVq7LpznBCCiKFN6uvE914155aHnFOotdqGuic
+	 5i0KLk0AJHDOCWo/+9iGHLZF4rxSv7aXTB1rB7jGISbw2yaAvsnXrwflfJsaYDIK0Ew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797839331;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6cnug0Vw1M7FL+SAtfXHuj2UhdGOP6ZcPDjdfOJynDA=;
-	b=adntC+fvh6Xe0ozQU4GH6Rkzsa3cIckmrzDB2fsiyJuZ4qtstqYSetdLt9rqAqQ6nKK1
-	 NSLdTwa79DIrVDVJlH27yNXOCH2fEA2MfZLlXBC42OHKRDGyanDtfZzhOEznorqH70U/L
-	 CKW71EDVv0F4a6636j9VJBrSctmBqi37yMJGpBNxrzcKfrqVbFL/rnkTK1/BuA5DPMnWg
-	 Zq4EGngiX6D7N0zsIr4O5/uidbYoUYQ7j65Heyyws1YblpIB9U3mm7704aK/jfSA5Ssa+
-	 dTYrD+R/w51MrG6rBU/xH0rTGdW/Lo4KAp+ImHo0Irsl8R9eBtdZi3EhEKcrzxqA6yw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gx784vMJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8046C606A6BC;
-	Mon, 21 Dec 2026 07:48:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gx784vMJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839331;
-	b=PNz6mZ4FVgbaV6gKGkAHmm6rOYeadbl12PtnSKLIIsJbhjQ87lBK51cT1y/oWt+c1Yoz
-	 8vhe8Hi6gMG15n9z5KUZe8BVWC35trXVXPhX3Lg4F1RYSaGF/HYACfQt6a821GoG5q97m
-	 TBOr/1G8S8UXH2fC+ec9AidVUEH0Z0Zgi4hA86FFxkSx0jpT+iG8CcP8KWsnsYDOGmBcC
-	 2RJSTpuNIiwv9D/4KPkZ72aPVpWFyKW4o982kCGiCmqRgG5fGBd5GvpS0sOi3xWL4mPWX
-	 8/5gwHSoscHSBXTb8pNgkQI3yWo64kIVLdghlDOjgaastE5Em9sq2fXi4g3wZh9E88A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839331;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6cnug0Vw1M7FL+SAtfXHuj2UhdGOP6ZcPDjdfOJynDA=;
-	b=0d6T/Y0pTX90Zq7HlCFVROalsa4pLHb4T/QrKKdEf/uha08Y3mVDdLbEoAhmsvWc6kEk
-	 S2YdD3wP2QO048XCrsliBKKoW7Rbqs7PaMBrTnNz1coHK7DwdtAwl9Gcu9wE1hXn4z1x+
-	 KiaT2rqruBVQ1g3VyWKY6GFl58DY1IZxpSLCFlU1eACAvYc19c8XQW6NfWjMsVWD2LIFa
-	 7fPXs1YxaBWxzptsL4QflhSXqEFBPFmTLkkBmSy5tyvdHcZPmfQCwlc7F3bjAwIyGuUuR
-	 kyiylCcjgrgMU8txJVgriy6l8k9bfZWQdyCa+c5gXyXXO6RI2gLGALqcrlzW1PdRmWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+	b=zmRcZHoTAnLrA5a8Qn9JDgc+jEIGsbYJxKc7o89Mpc6yM64MpoXISoNZk5wyhPbVM4TU
+	 5bytT9MnhWmnGANK97YxnHDwfespxI75JSckZKcZLH9Jxx43QkvqNO2F2wXYqEjrY51Jh
+	 APu60L7o8UwXLmzfFGqY/52ev/0HlgNJszga7d0FIdSdlo290uttqvlwlF4trfT5/V4XK
+	 POENM01p3HA+y0e345kOJgg582fjf5ScGy30tVf8r3v7ZcTl9Q8ybEmZeKAmnhSO1YSyS
+	 iv84cy2x61QaVPi3L7LymMq5qWzBadY9AP7z3j2yH4XwLMQ6oLfGIYaEzbHMjt3FF8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwJKArVM;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB4191F000DA;
-	Mon, 21 Dec 2026 07:48:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839331;
-	bh=6cnug0Vw1M7FL+SAtfXHuj2UhdGOP6ZcPDjdfOJynDA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gx784vMJF4LLFM5EzvlfbdHMU98nK2//XXEuA5cm1cXq+6VrHn72MQH3wYCfBSnb/
-	 QCtokVRsTRcUb1vYSFTBNdYiIOfiUsCKv/lmTp9SibKcCrIXSfkT1xYSXga3ia2enJ
-	 bmdJbOWlCNfvj+kgpSFIlZNZCFClfqKNp/vMTq2jH9ZOQ06zs6OAml7rctFlxqcseq
-	 gOH36XQK3OygzUNEMAEJ/0ItTnO5fCDsgRC1sBK3IHSAK2i44RgKGNBjghODNK7iFQ
-	 A9QZvXElj3Bg1m415kxCGcWQwywoWOywapQZpQ7wV0G4ZkOcuyB9jQl4FwPhZCd4iM
-	 TnKeni8kzMA5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7095C56050;
-	Mon, 21 Dec 2026 07:48:49 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:48:47 +0000
-Subject: [PATCH 3/3] media: i2c: dw9807-vcm: Add DW9808 support
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC481606A6AD
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC481606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwJKArVM
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2686778b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:48:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797839330; x=1798444130; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+        b=dwJKArVMEAyPc9+ExKcHOVBllPKaenInYxlkCgShF5GXoCvXS8IGNr5VuBrqViLTfP
+         nj2z9i4AlWFt1mONWz68vaJCuDMxPxc7mQsQ5eIHRgGAKdtnVEMsGLhnL/R+WdCW264e
+         ShXt5023g/uiRh8bhn4Zejvrq4qUoQPBvsQiBG1NPRaBQMF9cp4y10VNVJzuqBCTK7Kp
+         zs7cNIKlGPaNvRaw4kVL//BypkcZk1c2OjkDC8XPB1kUrFgMhpmct8S6P2Igr1ZzI4wy
+         gmrOJOr0hJH46ouFenOVBZTHqGNO4VqIJnKjh4gFpxNr2Y7hwfkU9QReFX4GSDIFiSkw
+         ictw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797839330; x=1798444130;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+        b=GJEWtZj7mRWfFUIKIjaXGqJBGg1layi2UkMTOhU99XWR3t9rFO6AyI++KSnEQS2E4m
+         TTUIR/SjP/mFKXez13KHvOa8LITnFxHX4nJgfFF7w/9+N0EyHd1uMiezrQRprAoeTxbQ
+         3M1QdImaMvSLESWyv6yic51nYT+gsbW+fhT4Yo7a02GLpilWVdZA2W2nU3HAxxC24VHk
+         uFg6/1FIl2VraNwS0XRyJe2O7b+xjn7UJ+4tQNA9wYrwi32Krmx8u6iU7htrg7mwOVOc
+         oOXzDHcJvkWrE2sCWIpao2CUcWDzaxybOsCsp2qRsbHpCCqR9vFdlDZqlOKaCRQy4/P/
+         mpww==
+X-Forwarded-Encrypted: i=1; AL+hErGNkeswnjCTMv67lO+B7RZ/lvvMKWlLJ0V6Rbt/ZsW4LkrSKmWheoFl59tVU18RGaB6DrIXPPeUIrHzQZw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWiAr+NuktgBLwwHDpj6043fJ71swikO3omSDbFA6YFPJqyOpD
+	fh0vp9uhK3xkEu9dw9NoQCAUiQyFQrUQGYF3Iu1SAux0vxmofxIeETd+
+X-Gm-Gg: AZFdTZfvv/Dmto9RsnvlGChUBIs5ib/uqAcqgn1Cx2PkU0y4BJCME543+ZS73fZCFGH
+	VmWVMNoesnK8iACzbNkfARaMm2Yo8vlIcRa9/UXa7oBVzPOaHhmmG3AeDs9Op0wKM35rhansTY7
+	IA5KYyRl+18WCG4Dhwu18nZTxgRu1xXw+S+PC1RUpZvvsZoInfUXcymbslKuLKMb+smuVFUdffB
+	z4wx/sLhgkr2BpO9MJCkUyoFQ8O8pCgoVsBiMdEj9Kvl72RjXhgU7YXl6G5xh0lCmwvmvx6KgQg
+	PybPIgoXI49eu6idnq+DaePnZN65H5QlcW1Aa/7uHiAhgPsA/O0+t3tAR3p37EZz+rIp15+dIRK
+	/uDs4MVRVMKjNovAapkSzBrbxzWhpwI3yObaQxU1XM0xQ8mIDoQgg4ZB/zd9Acqpc6iIoGAQM46
+	UH0t2giajHygn5wcNF6LjWnOz30uu9IiRfh6wjBggqluIirS07uhaPZubRlMUJ82OAA6oUeEafu
+	CqJNxOwkZ4OnoUF+o5ZxoYpoaNJUOFM606Tkfh5EkOUHxQLlXnuoK4ShgZzEM7swRKCNPA5o7TT
+	bp8aOSFgqREWwnvzT9WkUoxmHSxEGXJdQka0sVi2CTFao52gYhij0RJvT50m7774FdQMsL3RNK5
+	kxlN2HLWyP6sXrn4MeLXceYr9O4XFvMb4J+z4SKF7U6Vlk5noZdcUi6mkDyxv4DzQTigL
+X-Received: by 2002:a05:6a00:b96:b0:8d8:35fe:f54 with SMTP id d2e1a72fcca58-8f246da6abcmr4795225b3a.32.1797839329790;
+        Sun, 20 Dec 2026 23:48:49 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm4834615b3a.44.2026.12.20.23.48.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 23:48:49 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Asahi Lina <lina+kernel@asahilina.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Carlos Llamas <cmllamas@google.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/2] rnull: reject device size overflow
+Date: Mon, 21 Dec 2026 15:47:55 +0800
+Message-ID: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,183 +119,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-dw9808-v1-3-515c0f1545ce@enser.io>
-References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
-In-Reply-To: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839328; l=4874;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=zuH6+PLu/2DvGI8dX7Q0UabexyHTjeKOLkcNCp3KNyI=;
- b=efaVb3Smn7bU0sGUrHMAe/GysQLHdGQQFXzypslOWIBvGRfWcMR7R1Bor+b9P6a9t2XswFf4y
- rP6VNIa6lKoCoAvZHvpDVtyZnH3JJT/nyg6OH2RM439m2cNEveA3E1W
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+X-Change-ID: 20261219-rnull-overflow-v4-554849d418bc
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-From: Erik Peterson <emcp@enser.io>
+Expose the existing block-device capacity limit and use it to reject
+rnull configfs sizes that would wrap during MiB conversion or be clamped
+by set_capacity().
 
-The DW9808 shares the DW9807 register map (CTL 0x02, MSB/LSB 0x03/0x04,
-STATUS 0x05) but needs its ring (SAC) mode set up after every power-up.
-This sequence is taken from Samsung's actuator driver for the Galaxy
-Tab S6:
+Patch 1 moves BLK_DEV_MAX_SECTORS from the private block header to
+include/linux/blkdev.h. This makes the existing macro public without
+changing its value or C users. Patch 2 uses it in the Rust block
+abstraction and validates rnull sizes.
 
-  CTL = 0x01 (power down), CTL = 0x00, wait 5 ms,
-  MODE (0x06) = 0x61, RESONANCE (0x07) = 0x1f, wait 1 ms,
-  CTL = 0x02 (RING_EN), wait 1 ms
+The series applies to v7.4-rc5. Both intermediate commits were built on
+x86_64 with LLVM=1 and CLIPPY=1 for rust/kernel.o,
+drivers/block/rnull/rnull.o and block/genhd.o. Source-derived host tests
+exercise the store and constructor conversion boundaries, including
+rejected inputs leaving the saved configfs size unchanged. The final
+exported patch emails pass git am --whitespace=error on a clean base.
 
-Add a "dongwoon,dw9808" compatible whose match data selects ring mode,
-and run the sequence on resume for that part only. The DW9807 path does
-not change.
+Changes in v4:
+- Split the public-header macro move into a separate prerequisite patch
+  and explain the API visibility change (Andreas).
+- Rename the Rust capacity constant to DEV_MAX_SECTORS and document its
+  device-capacity units and set_capacity() clamping (Andreas).
+- Describe the constructor check as defensive validation for future
+  callers that bypass the configfs store (Andreas).
+- Refer to SECTOR_SIZE in the sectors-per-MiB documentation (Andreas).
+- Add a stable backport request to the rnull fix and identify its
+  prerequisite below the cut.
 
-Tested on a Samsung Galaxy Tab S6 (SM8150), on a downstream tree with
-the same driver changes: opening the lens subdev powers the actuator,
-and sweeping the focus control moves the lens, with a repeatable
-contrast peak (2x) near code 337 on a close target. On a Galaxy Tab S7+
-(SM8250), whose rear camera has the same actuator, contrast-search
-autofocus through focus_absolute brings near and far objects into focus.
+v3: https://lore.kernel.org/all/20261204145156.2564382-1-poilandgginchi@gmail.com/
 
-The code and this changelog were prepared with the help of an AI coding
-assistant. The submitter has reviewed both and takes responsibility for
-them.
+Changes in v3:
+- Move MAX_CAPACITY_MIB to configfs.rs and make it private (Andreas).
+- Include the maintainers listed in the v2 review in the recipients.
 
-Signed-off-by: Erik Peterson <emcp@enser.io>
+v2: https://lore.kernel.org/all/20261204094213.2149164-1-poilandgginchi@gmail.com/
+
+Changes in v2:
+- Move shared capacity and conversion constants to the block abstraction.
+- Reuse the C capacity macro through a public header and bindings.
+
+v1: https://lore.kernel.org/all/20261203115742.384873-1-poilandgginchi@gmail.com/
+
+Link: https://lore.kernel.org/all/179758821666.3884985.13618926476705991402.b4-review@b4/
+
 ---
- drivers/media/i2c/dw9807-vcm.c | 62 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
+Shengqiang Zeng (2):
+      block: move BLK_DEV_MAX_SECTORS to blkdev.h
+      rnull: reject device size overflow
 
-diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vcm.c
-index e39561d68bc3..86ba4eb804f9 100644
---- a/drivers/media/i2c/dw9807-vcm.c
-+++ b/drivers/media/i2c/dw9807-vcm.c
-@@ -39,12 +39,29 @@
- #define DW9807_MODE_ADDR	0x06
- #define DW9807_RESONANCE_ADDR	0x07
- 
-+/*
-+ * DW9808 ring (SAC) mode, programmed after every power-up: MODE and
-+ * RESONANCE, then CTL with PD clear and RING_EN set.
-+ */
-+#define DW9808_MODE_VAL		0x61
-+#define DW9808_RESONANCE_VAL	0x1f
-+#define DW9808_CTL_RING_EN	0x02
-+
- #define MAX_RETRY		10
- 
-+struct dw9807_chip_info {
-+	bool ring_mode;
-+};
-+
-+static const struct dw9807_chip_info dw9808_info = {
-+	.ring_mode = true,
-+};
-+
- struct dw9807_device {
- 	struct v4l2_ctrl_handler ctrls_vcm;
- 	struct v4l2_subdev sd;
- 	u16 current_val;
-+	bool ring_mode;
- 	struct regulator *vdd;
- 	struct regulator *vio;
- };
-@@ -124,6 +141,21 @@ static int dw9807_i2c_check(struct i2c_client *client)
- 	return status_result;
- }
- 
-+static int dw9807_write_reg(struct i2c_client *client, u8 reg, u8 val)
-+{
-+	const char tx_data[2] = { reg, val };
-+	int ret;
-+
-+	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
-+	if (ret < 0) {
-+		dev_err(&client->dev, "I2C write 0x%02x fail ret = %d\n",
-+			reg, ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int dw9807_set_dac(struct i2c_client *client, u16 data)
- {
- 	const char tx_data[3] = {
-@@ -228,6 +260,7 @@ static int dw9807_init_controls(struct dw9807_device *dev_vcm)
- 
- static int dw9807_probe(struct i2c_client *client)
- {
-+	const struct dw9807_chip_info *info;
- 	struct dw9807_device *dw9807_dev;
- 	int rval;
- 
-@@ -235,6 +268,9 @@ static int dw9807_probe(struct i2c_client *client)
- 	if (dw9807_dev == NULL)
- 		return -ENOMEM;
- 
-+	info = i2c_get_match_data(client);
-+	dw9807_dev->ring_mode = info && info->ring_mode;
-+
- 	dw9807_dev->vdd = devm_regulator_get_optional(&client->dev, "vdd");
- 	if (IS_ERR(dw9807_dev->vdd)) {
- 		if (PTR_ERR(dw9807_dev->vdd) != -ENODEV)
-@@ -366,6 +402,13 @@ static int  __maybe_unused dw9807_vcm_resume(struct device *dev)
- 	if (ret)
- 		return ret;
- 
-+	/* DW9808: pulse power-down first, as the vendor sequence does */
-+	if (dw9807_dev->ring_mode) {
-+		ret = dw9807_write_reg(client, DW9807_CTL_ADDR, 0x01);
-+		if (ret)
-+			goto err_power_off;
-+	}
-+
- 	/* Power on */
- 	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
- 	if (ret < 0) {
-@@ -373,6 +416,24 @@ static int  __maybe_unused dw9807_vcm_resume(struct device *dev)
- 		goto err_power_off;
- 	}
- 
-+	if (dw9807_dev->ring_mode) {
-+		usleep_range(5000, 5500);
-+		ret = dw9807_write_reg(client, DW9807_MODE_ADDR,
-+				       DW9808_MODE_VAL);
-+		if (!ret)
-+			ret = dw9807_write_reg(client, DW9807_RESONANCE_ADDR,
-+					       DW9808_RESONANCE_VAL);
-+		if (ret)
-+			goto err_power_off;
-+		usleep_range(1000, 1100);
-+
-+		ret = dw9807_write_reg(client, DW9807_CTL_ADDR,
-+				       DW9808_CTL_RING_EN);
-+		if (ret)
-+			goto err_power_off;
-+		usleep_range(1000, 1100);
-+	}
-+
- 	for (val = dw9807_dev->current_val % DW9807_CTRL_STEPS;
- 	     val < dw9807_dev->current_val + DW9807_CTRL_STEPS - 1;
- 	     val += DW9807_CTRL_STEPS) {
-@@ -420,6 +481,7 @@ static const struct of_device_id dw9807_of_table[] = {
- 	{ .compatible = "dongwoon,dw9807-vcm" },
- 	/* Compatibility for older firmware, NEVER USE THIS IN FIRMWARE! */
- 	{ .compatible = "dongwoon,dw9807" },
-+	{ .compatible = "dongwoon,dw9808", .data = &dw9808_info },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, dw9807_of_table);
+ block/blk.h                     |  1 -
+ drivers/block/rnull/configfs.rs | 21 ++++++++++++++++++---
+ drivers/block/rnull/rnull.rs    | 10 +++++++++-
+ include/linux/blkdev.h          |  2 ++
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/block.rs            |  8 ++++++++
+ 6 files changed, 38 insertions(+), 5 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261219-rnull-overflow-v4-554849d418bc
 
--- 
-2.56.1
-
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
