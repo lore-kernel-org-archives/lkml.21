@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874250;
-	b=CdXb9Fgwdli31aecokxhRUCcRxjARSI8nxMP5LnTbHrHMr0iR3C5WuzETj3qV6BDYRrs
-	 niA8xTvlm+Pxwb97VxKwaFlmt4n79i2O+nH8mVKsfkAR2wX9xYttLQ8cAGfdyGiWwroO2
-	 STAqDzDUhAafCd+dZrdWhOGmT0zsxyhmr9Gfmd+8WF7o4QS3pkBr9av9qAvi9ffuZXky3
-	 F8dyaK8SnOFXJ+iOFsNgee/hgy1qmHv989PrIeI88o6nUxkvTJyHibG7oUiPBWIUlk1P+
-	 FcNdf+ovNYf4ggPW2/3oO/4BR5AFBxOAcLOMaRLm31gdDSoIOHd8wjI6oMYlV5qOC1g==
+	t=1797874257;
+	b=KcnU/vtkIL/1ofh8Yx12H8I80URsGa81zbw89MxeUfMnAKMbBgNG3cX2CG1QvtvJk2GE
+	 qponMM8Kc0NnoGJt8opJNTKJhqZwUKPF2onoqiwFT4DKKPxOg+aBxH4aCl59zIbJyxYTa
+	 uLx5dFiPWFmyyvAFSNhWBf1HH5EWIZqzoEKUE7k5N4Na/Sk2TDUzup7+UGgcuegtkNJpO
+	 r25qccqYR7aVGnTyyCv6CDw9wwQHeUI+LZllCJj6iZ9IeTkKr/2tQlIomxFYB3cMCjSkp
+	 M9windUuVv+sgvHgI0dpjBxBJv9UX/VuV+p9ak6tTLgpVFPft14R36XbZDDWB2sNniQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874257;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
-	b=qCw96lsZRrV8YXZGLuycZ+UU1T1OPwPw8AbT2BL/pJdC1Oew6IbPG1S0gEKVIHVL0Lo4
-	 omRtCBQbNMgrs2BWDHQ6Efjwq9HLQDVuhq9QUPrtXZ3cLE7bOkqTyUmS6BA+eUZRd2ma4
-	 5wS08fHgy5gPw01KHhhFmDlDu+1TlJOyCfzMQavjmrLlkC/oUiyfDOAiIUSZtKPLRPe8F
-	 9Pu8QfPtf5JY8gWZ4fgkymziF5QkJe3N9B7QkL+s0PgefoDp5ELlmnfLUnCfQFY4oB0RP
-	 KHck27ClQd/fPByUYcyTTLfE8txtDp4xlYp9GSmVzOXeswnzqSkmQWLyiYlVqV9udcQ==
+	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
+	b=Tm1y51nOktQ4sIGLiBtY4cDQ0Va+vGbOj25W+Y4H8aHJu8GQDOCGJQECuPqv9Wpcy0yY
+	 +cZX51svSndxaKf+tGvcVCKAvLiXTIODdlRlWZl2eOgz52edvYeurQtA/0GU3osutXImc
+	 6jjeWT/RwzP57VtV49/lgREiw7dcDU74HW6muN5OP1Ebab4t9XDVtyapgm04kRuAfjHCJ
+	 Mc2eDZsUJf6mdgwv/LWYH42urAf25zPCVl64IuusaR0BEJ/eBQ5uq0LHwB0SeZxaBxgQX
+	 52YtnTR0MFZGPCpOVYAJHhMSOZyhiYzz6Kk3U8SpRrlzlkMxj0KRD+LLnUA1OmnWcOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m849p/Kf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F4560FD2EE;
-	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485756098AED;
+	Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF641F000D9;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m849p/Kf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02091F000E7;
+	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874250;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
+	s=k20260515; t=1797874256;
+	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYUA1QGezC5Lx5dgN72anO7sRW11FtpgN4XiO7ENh2ziP3ruQIacNzxDfMO6Du+Y4
-	 ak/rAQPLfADByU4s1w1NKd4LQztlQQwdde/8Lduql6vpcSwAG+InvpHcudMf7EpkQs
-	 S40gTh4c87M6eBJWGcEheMbwbdCxiGcjWr9EWOQIOzLMmSb5PYFVAJ8w+cUR1KXBHB
-	 vGvs+lDms4ycwO7+YK5LSO5WWSbbFriTzKxswuWUxvAlJBhsvEW7cm7OPtPw4X/08o
-	 9zllOtbOEIWDxsStCdK/o7i+bA+WqdMyDeQAOvpyhhqlxoMTw+BmW2afwpMFrRQfWS
-	 3/pHyyeU3ozkw==
+	b=m849p/Kf/9SdK65/W6qnGzADxy4Nj8vtKFdf66d3B5ZccGcm9tmYgh50+mJeSe+3J
+	 G+1gq0gAwvGIZDQkOXL3W00mrsRP0BzbtBrU+lwwiOcpXyN9IL/+1XDNfaYOjjJdjF
+	 WazIjEghwYkygOUe5UziDKLnd2+b5PTYOa9Y02SMH2jvtZXX7Cvrff5eFS9mAkcqWp
+	 e+jgl/mEU84Lowy1v4i5f9+FWgNu8YQ7e3ihNP88rpOjzfDAr2mbO/cfy5HOzvypn6
+	 SZp6YoJvc5zT3n5U+mCTKM/JiR/0jjT4oNhoSCGcbp3dfe4GMTeJUppFYAJb4tE1fM
+	 Eagw2zcsRBojA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: validate monitor RX extra-header length
-Date: Mon, 21 Dec 2026 11:57:57 -0500
-Message-ID: <20261221171316.1184659-562-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: mixer: oss: Serialize initial slot construction
+Date: Mon, 21 Dec 2026 11:58:01 -0500
+Message-ID: <20261221171316.1184659-566-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,323 +71,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit e7c7c4ca5c41c38bcd6bb08ab57f6ce53f4ed0df ]
+[ Upstream commit 7f21312381fee99f58b383fa07374da3c614aec4 ]
 
-nxpwifi_recv_packet_to_monif() assumes that rxpd_extra_info fits
-between the rxpd header and the start of the 802.11 frame.  It ensures
-that rx_pkt_offset is at least sizeof(*rxpd), but the following check
-only proves that sizeof(struct ieee80211_hdr) bytes starting at
-rx_pkt_offset are present.
+OSS mixer slot callbacks require an initialized private_data payload.
+However, snd_mixer_oss_notify_handler() publishes card->mixer_oss before
+snd_mixer_oss_build() constructs the default bindings, and
+snd_mixer_oss_build_input() stores get_volume before private_data.
 
-If a malformed descriptor sets RXPD_FLAG_EXTRA_HEADER with a
-rx_pkt_offset below sizeof(*rxpd) + sizeof(ext), the 32-byte copy from
-rxpd + 1 can extend past the descriptor-reported end of the frame.  For
-example, when rx_pkt_offset is sizeof(*rxpd), skb->len can be only
-sizeof(*rxpd) + sizeof(struct ieee80211_hdr), while the extra-header
-copy reads through offset sizeof(*rxpd) + sizeof(ext) - 1.
+With OSS mixer emulation enabled and a native control matching a default
+mapping, a volume read can arrive during initial binding construction.
+For example, the dummy card provides the Master Volume control before
+registration. The following ordering lets the read use the callback
+before its payload is attached:
 
-Reject such descriptors before copying rxpd_extra_info.  A single check
-next to the existing flag extraction also covers the HE copy site.
+    Card registration                    OSS volume read
+    -----------------                    ---------------
+    register the OSS mixer device
+    publish card->mixer_oss
+    store slot->get_volume
+                                         open the mixer device
+                                         lock reg_mutex
+                                         invoke slot->get_volume
+                                         load NULL private_data
+                                         read slot->present
+    store slot->private_data
 
-The normal skb allocation has enough slack that the over-read stays
-within the allocation, so this is a defensive bounds fix.
+The read holds reg_mutex, but the initial builder does not acquire it.
+The controls_rwsem read lock protects native controls and does not
+serialize the builder with another reader. As a result,
+snd_mixer_oss_get_volume1() can dereference a NULL payload and Oops.
 
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Hold the existing reg_mutex throughout snd_mixer_oss_build(), as proc
+remapping already does for snd_mixer_oss_build_input(). A request can no
+longer invoke a callback between its installation and the payload store.
+This keeps the existing reg_mutex-before-controls_rwsem lock order.
+
+KASAN report as below:
+
+    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+    CPU: 1 UID: 0 PID: 431 Comm: alsa-oss-trigge Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
+    Tainted: [O]=OOT_MODULE
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
+    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
+    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
+    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
+    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
+    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
+    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
+    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Call Trace:
+     <TASK>
+     snd_mixer_oss_ioctl1+0x25d/0x16f0 [snd_mixer_oss]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_snd_mixer_oss_get_volume1+0x10/0x10 [snd_mixer_oss]
+     ? __pfx_snd_mixer_oss_ioctl1+0x10/0x10 [snd_mixer_oss]
+     ? lock_release+0xc8/0x280
+     ? pmbd_site_is_armed+0xa1/0xd0
+     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
+     ? trace_hardirqs_on+0x18/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? _raw_spin_unlock_irqrestore+0x44/0x60
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_gate_site_armed+0x31/0x1c0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0xee/0x1c0
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? selinux_file_ioctl+0xaa/0x280
+     snd_mixer_oss_ioctl+0x4a/0x80 [snd_mixer_oss]
+     ? __pfx_snd_mixer_oss_ioctl+0x10/0x10 [snd_mixer_oss]
+     __x64_sys_ioctl+0x163/0x1d0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7f7904e3891b
+    Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+    RSP: 002b:00007ffc72071e20 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+    RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f7904e3891b
+    RDX: 00007ffc72071e84 RSI: 0000000080044d00 RDI: 0000000000000003
+    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+    R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc72072e12
+    R13: 00007ffc72072060 R14: 00007f7904f67000 R15: 000055cd1e601d50
+     </TASK>
+    Modules linked in: snd_dummy(O) snd_mixer_oss(O)
+    ---[ end trace 0000000000000000 ]---
+    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
+    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
+    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
+    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
+    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
+    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
+    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
+    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Kernel panic - not syncing: Fatal exception
+    Kernel Offset: disabled
+    Rebooting in 1 seconds..
+
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-99c1214968ae9fa4d744-v2-df0befb9a699eb50dcec@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e7c7c4ca5c41c` to the checked-out Linux v7.3.6 tree.** Its
-nxpwifi driver accepts a monitor RX descriptor whose claimed metadata
-overlaps the 802.11 frame. That can produce incorrect radiotap
-timestamps or channel flags. In the shortest packet the existing checks
-accept, the 32-byte metadata copy can also read two bytes past
-`skb->len`. The four-line fix applies cleanly, compiles, and uses an
-error path that already frees the packet. [Local
-parser](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:590) · [Caller and error
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:194)
+I recommend YES for v7.3.6. The commit is a one-line lock addition that
+closes a NULL-pointer oops reachable from `/dev/mixer` while a card is
+being registered.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: nxpwifi` is the subsystem. The verb is
-`validate`. The stated intent is to check that the optional RX metadata
-fits before the frame starts. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` and `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. There are no other trailers. |
-| 1.3 Body | The author identifies a missing lower bound on
-`rx_pkt_offset`, describes the conditional over-read, and says the
-normal skb allocation has sufficient slack. The message gives no
-affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject describes the fix directly. The
-underlying bug is accepting an inconsistent descriptor and interpreting
-frame bytes as receive metadata. |
+- **1.1 Subject:** `ALSA: mixer: oss:`, verb "Serialize". It describes a
+  race fix, though the subject never says "fix".
+- **1.2 Tags:**
+  - Author's SoB: Cen Zhang.
+  - Maintainer's SoB: Takashi Iwai.
+  - `Link:` to the patch.msgid.link URL.
+  - `Assisted-by: LLM`.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+  - A KASAN null-ptr-deref oops trace is included.
+- **1.3 Body:**
+  - `snd_mixer_oss_notify_handler()` registers the OSS mixer device and
+    publishes `card->mixer_oss` before `snd_mixer_oss_build()` fills the
+    slots.
+  - `snd_mixer_oss_build_input()` stores `rslot->get_volume` before
+    `rslot->private_data`.
+  - A concurrent `SOUND_MIXER_READ_*` ioctl takes `reg_mutex`, but the
+    builder does not. So `snd_mixer_oss_get_volume1()` can dereference a
+    NULL `private_data`, which gives a GPF/Oops and, in the posted
+    trace, a panic.
+- **1.4 Hidden fix?** No. This is an explicit race fix with a crash
+  trace.
 
-### Phase 2 — Diff and correctness
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/net/wireless/nxp/nxpwifi/util.c`,
-one function, four lines added including a blank line, zero removed. |
-| 2.2 Before and after | Previously, the parser checked that the base
-descriptor fit before the frame and that an 802.11 header fit after the
-offset. It then copied the extension whenever its flag was set. The new
-guard returns `-EINVAL` if the flagged extension does not fit before the
-frame. It executes before both the initial copy and the later High
-Efficiency (HE) copy. |
-| 2.3 Mechanism | The local types measure 48 bytes for `struct rxpd`, 32
-for `struct rxpd_extra_info`, and 30 for `struct ieee80211_hdr`. The
-existing frame-length check therefore leaves a possible two-byte logical
-over-read. Even with ample skb data, overlapping the frame makes the
-metadata interpretation wrong. |
-| 2.4 Quality | Combined with the existing `rx_pkt_offset <= skb->len`
-check, the new lower bound proves that the complete extension lies
-inside the skb and ends by the frame start. Equality is accepted, the
-guard is inactive for unflagged descriptors, and the caller frees a
-rejected skb. Regression risk is very low. |
+- **2.1 Scope:** one file, +1 line: `guard(mutex)(&mixer->reg_mutex);`
+  in `snd_mixer_oss_build()`.
+- **2.2 Before/after:**
+  - Before: the slot table is built with no `reg_mutex`.
+  - After: the whole initial build runs under `reg_mutex`. Every reader
+    that calls the slot callbacks already takes that mutex: get/set
+    volume, devmask, stereodevs, recmask, get/set recsrc, and proc read.
+- **2.3 Category:** race leading to a NULL dereference. `get_volume1`
+  reads `slot->present` from `pslot->private_data` (mixer_oss.c:588-591)
+  without a NULL check.
+- **2.4 Quality:** obviously correct and minimal.
+  - Lock order stays `reg_mutex` → `controls_rwsem`. Both
+    `snd_mixer_oss_proc_write()` (mixer_oss.c:1177) and the ioctl volume
+    paths already use that order.
+  - The new outer edge is `mixer_oss_notify_mutex` → `reg_mutex`.
+    `reg_mutex` is never held where `mixer_oss_notify_mutex` is taken:
+    that mutex is only taken in sound/core/init.c at register,
+    disconnect, free and set_notify.
+  - Deadlock risk is negligible.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both copy sites and the original checks trace to
-`73b01e57ed3e3`, Jeff Chen’s addition of the IW61x driver. Ancestry
-checks place its first mainline release at v7.3 and confirm it is in
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introducing commit identified by blame and its subsequent
-local file history. |
-| 3.3 File history | The two later local `util.c` commits are
-`00c786a7581e6` (static-analysis fixes) and `ff9b465ddb95d` (station-
-list locking). Neither changed the blamed checks or copies. |
-| 3.4 Author | Heyang Tan also authored `93a443bb4e911` and
-`5033daff1534a`, two nxpwifi debug-output bounds fixes. `MAINTAINERS`
-lists Jeff Chen, the candidate’s committer and second signatory, as
-driver maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The flag, types, variables, and error handling all
-exist locally. Comparing local `util.c` to the candidate’s parent showed
-differences only in the unrelated debug-output function. The fix stands
-alone. |
+- **3.1 Blame:** the publish-then-build ordering (mixer_oss.c:1353-1354)
+  and the build loop date to `1da177e4c3f41` (2.6.12). The `reg_mutex`
+  reader locking came from 411cef6adfb38 ("Fix racy access to slots",
+  v5.16 cycle), which left the initial build unlocked.
+- **3.2 Fixes: target:** none. The race is effectively present since
+  411cef6adfb38 and the original code. Both are in this tree.
+- **3.3 Upstream history:** origin/master has `7f21312381fee` (this
+  commit), directly followed by `f0780cfa6acf7` ("Keep emulation modules
+  loaded until object teardown", same author). That sibling is already
+  in 7.3.6 as `5980084343643`.
+- **3.4 Author:** Cen Zhang has several recent ALSA OSS race fixes.
+  Takashi Iwai, the subsystem maintainer, applied it.
+- **3.5 Dependencies:** none. `guard()` is already used throughout this
+  file (2dc49651fca1e).
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 29 and v2 on November 1, 2026. Jeff Chen questioned when
-the copy could exceed `skb->len` and suggested using the sizes of the
-actual objects. V2 addressed both points. The retrieved thread contained
-no NAK or stable nomination. [Maintainer
-review](https://lore.kernel.org/linux-
-wireless/20261030113042.3895883-1-jeff.chen_1@oss.nxp.com/) · [V2 and
-author response](https://lore.kernel.org/linux-
-wireless/20261101073039.589-1-thy15333007817@163.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Jeff Chen, designated reviewer
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`,
-as well as the author. The retrieved review reply was from Chen. |
-| 4.3 Bug report | V1 says static analysis found the issue and the
-author confirmed it with a KASAN reproducer. The retrieved thread
-contains no KASAN trace, independent test result, affected-user count,
-or production failure report. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20261029032957.1422-1-thy15333007817@163.com/) |
-| 4.4 Series | Both revisions were single patches. Searches by author,
-function, and extra-header terminology returned v1, Chen’s reply, and
-v2. No companion patch or later revision appeared. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by driver plus extra-header terminology returned no matches. |
+- **4.1** `b4 dig -a` found a single revision, v1 on 2026-10-16. Takashi
+  replied "Applied to for-next branch now. Thanks." There were no
+  objections and no NAK.
+- **4.2** The patch was sent to linux-sound with 11 recipients,
+  maintainer included.
+- **4.3** No external bug report. The reproducer is the author's own,
+  run on a kernel tainted with out-of-tree instrumentation modules (the
+  `pmbd_*` frames in the trace).
+- **4.4** Standalone patch.
+- **4.5** A direct lore web search returned 403. I relied on b4 dig's
+  mbox instead.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | Only `nxpwifi_recv_packet_to_monif()` changes. |
-| 5.2 Callers | Its sole local call site is
-`nxpwifi_process_sta_rx_packet()`, gated by `enable_net_mon` and packet
-type `PKT_TYPE_802DOT11`. The caller’s earlier length checks do not
-validate the optional metadata region. [Station RX
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:166) |
-| 5.3 Callees and output | The parser uses extension fields for radiotap
-data including timestamp and channel flags, removes the RX descriptor
-with `skb_pull()`, makes room with `skb_cow_head()`, prepends radiotap,
-and hands the skb to `netif_rx()`. The new rejection occurs before those
-operations. [Radiotap construction](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:633) |
-| 5.4 Reachability | SDIO receive or deaggregation, directly or through
-the RX workqueue, reaches `nxpwifi_handle_rx_packet()`, then station RX,
-then the monitor parser. Userspace can configure monitor operation. The
-descriptor comes from the device RX path. I found no evidence that an
-unprivileged user can directly choose its offset or flags. [SDIO
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:983) · [RX
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/txrx.c:18) |
-| 5.5 Similar patterns | The second copy is under `format ==
-NXPWIFI_RATE_FORMAT_HE && has_ext`, so the same guard covers it.
-Searching nxpwifi and the neighboring mwifiex driver found no additional
-parser using this extension type or flag. [HE copy](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:831) |
+- **5.1** Modified function: `snd_mixer_oss_build()`.
+- **5.2** Caller: only `snd_mixer_oss_notify_handler(REGISTER)`. That is
+  reached from `snd_card_register()` (init.c:951) and from
+  `alsa_mixer_oss_init()` iterating existing cards.
+- **5.3** Callees: `snd_mixer_oss_build_input()` →
+  `snd_mixer_oss_build_test_all()`/`_test()`, both of which take
+  `controls_rwsem` read. That is the same chain proc_write already runs
+  under `reg_mutex`.
+- **5.4 Reachability:** `open("/dev/mixerN")` succeeds once
+  `card->mixer_oss` is set, then `ioctl(SOUND_MIXER_READ_VOLUME)` →
+  `snd_mixer_oss_get_volume()` → `pslot->get_volume()`. Any user with
+  access to the mixer device node can trigger it during card
+  registration, for example on USB audio hotplug or snd-mixer-oss module
+  load.
+- **5.5** Other paths that mutate slots (proc_write) already hold
+  `reg_mutex`. This was the last unlocked writer.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. Direct inspection confirmed both
-unchecked copies in this checkout. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-seven-line offset and no conflict. I applied the exact diff to a
-temporary copy of the local driver and compiled the patched `util.o`
-against this checkout. No backport adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of the parser and caller, local file
-history, and a path-limited history search found no equivalent guard in
-this tree. |
+- **6.1** The tree is v7.3.6. The buggy code is present unchanged:
+  mixer_oss.c:1231-1282 and 1353-1354.
+- **6.2** `git apply --check` succeeds with a −2 line offset only.
+- **6.3** No equivalent fix is present. The sibling f0780cfa6acf7 is
+  already applied and does not cover this race.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code belongs to the NXP IW61x wireless driver’s monitor receive
-path. Its SDIO configuration depends on CFG80211 and MMC. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:12) |
-| 7.2 Activity | The latest 20 local driver commits show active
-maintenance, including beacon-length validation, RX reorder fixes, and
-SDIO error handling. Blame independently establishes the age of this
-particular bug. |
+- **7.1** ALSA core OSS emulation. This is PERIPHERAL to IMPORTANT:
+  Debian builds it (`CONFIG_SND_MIXER_OSS=m` on this host), and legacy
+  apps and the module alias load it.
+- **7.2** The file is mature but has had active race hardening lately.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users capturing monitor traffic with the affected
-driver. The current checkout’s saved `.config` disables NXPWIFI and MMC,
-so a kernel built with that configuration would not exercise the path. |
-| 8.2 Trigger | Monitor reception must be enabled, and the device must
-supply an 802.11 RX descriptor claiming an extension with insufficient
-space before the frame. Field frequency and unprivileged control of the
-descriptor are unverified. |
-| 8.3 Severity | **LOW for demonstrated operational impact.** Code
-inspection establishes incorrect capture metadata and a source-level
-copy extending up to two bytes beyond logical packet data. The SDIO path
-allocates aligned buffers and trims packets to their logical length,
-consistent with the author’s account of normal allocation slack. I found
-no demonstrated crash, disclosure, or corruption of kernel memory. [RX
-allocation](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1122) |
-| 8.4 Trade-off | The benefit is specific: malformed input is discarded
-before it can produce a misleading capture record. The cost is one
-guarded comparison, with existing ownership and cleanup rules. That
-favors backporting even with limited field-impact evidence. |
+- **8.1 Who is affected:** systems with `CONFIG_SND_MIXER_OSS` that have
+  any card with a default-mapped control such as "Master" or "PCM",
+  which is nearly all of them.
+- **8.2 Trigger:** a narrow window during card registration. The
+  reproducer needed instrumentation to widen it. A local user with mixer
+  device access can attempt it, for example by racing a USB audio
+  hotplug.
+- **8.3 Severity:** NULL-dereference Oops, panic with panic_on_oops.
+  HIGH.
+- **8.4 Risk/benefit:** very low risk (one line, existing lock, existing
+  lock order) against a kernel crash prevented.
 
-### Phase 9 — Stable rules and decision
+## Phase 9: Synthesis
 
-**9.1 Record:** The evidence for inclusion is the demonstrably incorrect
-parser bound, its presence in v7.3.6, maintainer review, and clean
-application and compilation. The limiting evidence is the narrow
-monitor-only path, normal allocation slack, and lack of a field report.
-The outstanding questions concern frequency and runtime consequences.
-Neither is needed to establish the parsing error.
+- **For:** a real NULL-dereference Oops with a KASAN trace; a one-line
+  fix using an existing lock and existing lock order; maintainer-
+  applied; applies cleanly; the companion fix is already in this tree.
+- **Against:** the race window is narrow and was hit only with
+  instrumentation. No field report.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (reproduced oops).
+  3. Important: PASS (kernel crash).
+  4. Small: PASS (+1 line).
+  5. No new features: PASS.
+  6. Applies to the local tree: PASS.
+- **Exception category:** none needed.
 
-**9.2 Record:** I applied the six requested criteria using the
-checkout’s stable rules, which also allow concrete correctness problems
-below crash severity. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+## Verification
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | The bounds follow from
-the local types. The patched object built, and five compile-time
-boundary checks passed. Hardware runtime testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS** | The monitor output
-path consumes frame bytes as radiotap metadata when the regions overlap.
-|
-| 3. Important enough for stable | **PASS** | A concrete packet-boundary
-violation affects capture correctness. This judgment does not depend on
-a security or crash claim. |
-| 4. Small and contained | **PASS** | Four added lines in one driver
-function. |
-| 5. No new feature or API | **PASS** | The sole change rejects an
-inconsistent descriptor through an existing error return. |
-| 6. Applies to this tree | **PASS** | The exact upstream diff applied
-and the changed translation unit compiled against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This is a receive-
-parser bounds fix.
-
-**9.4 Record:** The technical merits support inclusion in this checkout.
-The guard enforces the layout the parser already assumes, covers both
-copies, and has a verified cleanup path.
-
-### Verification
-
-- **Phase 1** — Matched the subject in path-limited git history. `git
-  show` confirmed the full message, author, committer, and both
-  trailers.
-- **Phase 2** — Read the full function, diff, and type definitions. `git
-  show --numstat` confirmed `+4/−0`. Kernel compile-time assertions
-  verified the 48-, 32-, and 30-byte sizes. Five assertions using the
-  patch’s predicate checked the flag-clear case and the lower, exact,
-  and above-boundary cases.
-- **Phase 3** — Blamed both copy sites, inspected the introducing
-  commit, ran release-tag and `HEAD` ancestry checks, and searched path-
-  limited file and author histories. Checked roles in `MAINTAINERS`.
-- **Phase 4** — Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three archived messages. Direct web opens and GET
-  searches failed, but the thread mbox and lore’s POST search interface
-  succeeded. The stable archive explicitly returned “No results found”
-  for both queries.
-- **Phase 5** — With no semcode tool available, used `git grep` and
-  direct reads of SDIO, RX workqueue, dispatch, station RX, monitor
-  configuration, and radiotap code. These established the caller, gates,
-  packet ownership, and both copy sites.
-- **Phase 6** — Checked `git describe`, the Makefile, local source,
-  candidate ancestry, parent diff, and local history. Dry-ran and
-  applied the diff, built `util.o` in a temporary directory, and
-  confirmed the resulting object contains the changed function. The
-  tracked driver files remained clean.
-- **Phase 7** — Read the driver Kconfig, maintainer entry, and the
-  latest 20 path-limited driver commits.
-- **Phase 8** — Checked the saved configuration, RX buffer allocation
-  and trimming, descriptor fields consumed, and monitor delivery.
-  **Unverified:** hardware runtime behavior, field frequency, direct
-  unprivileged control, and production crash or disclosure. The KASAN
-  result is the author’s report.
-- **Phase 9** — Compared the verified scope, failure mode, test
-  coverage, and apply result with the local stable rules. The decision
-  rests on capture correctness and the bounded change.
+- [Phase 1] Read the full message and tags. No Fixes or Reported-by.
+  KASAN trace present. Maintainer SoB from Takashi Iwai.
+- [Phase 2] Read `snd_mixer_oss_get_volume1()` (mixer_oss.c:584-608): it
+  dereferences `private_data` with no NULL check. Read
+  `snd_mixer_oss_build_input()`: `get_volume` is assigned before
+  `private_data`.
+- [Phase 2] Confirmed every slot reader takes `reg_mutex`
+  (mixer_oss.c:131-286). Confirmed proc_write calls `build_input` under
+  `reg_mutex` (mixer_oss.c:1177).
+- [Phase 3] `git blame`: the build ordering is from 1da177e4c3f41.
+  411cef6adfb38 added reader locking in the v5.16 cycle.
+- [Phase 3] `git log origin/master`: upstream commit is 7f21312381fee.
+  Its sibling f0780cfa6acf7 is in 7.3.6 as 5980084343643.
+- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Takashi "Applied
+  to for-next", with no objections.
+- [Phase 5] `grep` in init.c: `mixer_oss_notify_mutex` is only taken in
+  notify and set_notify. `snd_card_register()` calls notify without
+  holding `controls_rwsem` or any `reg_mutex`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean, offset
+  −2.
+- [Phase 8] `/boot/config`: `CONFIG_SND_MIXER_OSS=m` on this Debian
+  host.
+- UNVERIFIED: whether the race can be hit on real hardware without
+  instrumentation. The lore web search returned 403, so I could not look
+  for other reports or stable discussion.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/util.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/core/oss/mixer_oss.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
-index cf94fba22f791..7dd122f3c7f58 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.c
-@@ -623,6 +623,10 @@ int nxpwifi_recv_packet_to_monif(struct nxpwifi_private *priv,
- 
- 	has_ext = rxpd->flags & RXPD_FLAG_EXTRA_HEADER;
- 
-+	if (has_ext &&
-+	    rx_pkt_offset < sizeof(*rxpd) + sizeof(ext))
-+		return -EINVAL;
-+
- 	if (has_ext)
- 		memcpy((void *)&ext, (void *)(rxpd + 1), sizeof(ext));
- 
+diff --git a/sound/core/oss/mixer_oss.c b/sound/core/oss/mixer_oss.c
+index c3f53eb64f92d..a51bc68473e63 100644
+--- a/sound/core/oss/mixer_oss.c
++++ b/sound/core/oss/mixer_oss.c
+@@ -1272,6 +1272,7 @@ static void snd_mixer_oss_build(struct snd_mixer_oss *mixer)
+ 	};
+ 	unsigned int idx;
+ 	
++	guard(mutex)(&mixer->reg_mutex);
+ 	for (idx = 0; idx < ARRAY_SIZE(table); idx++)
+ 		snd_mixer_oss_build_input(mixer, &table[idx], 0, 0);
+ 	if (mixer->mask_recsrc) {
 -- 
 2.53.0
 
