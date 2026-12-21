@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875416;
-	b=dE8VXY9xGqpd5R/KQGOjWINf1UtNgz9PKFyj9/4f2iu0+fAc5rDdfUTAUZtQmi2WNdsW
-	 oj9NaJ+q6FKJINqOtczMQ5ivvGTV5+vvUC4JqeIzmv5SSKcUk/cD/ig3yfv6EA7zODJGj
-	 6ingbGYKRBlLAdZesML16XbZI3+1QgdHo2LJYAHIQzRHUUNkfj795wu2FIvEB8mBZPF36
-	 H2qkbImYrggrqxczR+Xj451w234qKyYqlay/pRbvvq1tsGVgHWcLdR/40aGlmAR+MD/Wb
-	 JjTXWPurcf7ZgcQbIf7A/lqKXpJq3mTIkh1mqTbKmo7nOsAl9oE7u8JKN5h5OmWFaSw==
+	t=1797875413;
+	b=kngwqX78pWNiDu2G4Z5134Z9udUfxtiGNgcujWRLVL7psir7aoBiGYtosWaBfY3UEJQ7
+	 MztyhSpCd/nibDMGGJ8fq12syyu8Cm/E92Zs3ocg5+IPkdXE6eTzJN5K4rCsQhbkn9Ei2
+	 wRYUm+Z8zusV1qvDw0hB077JoH6iPow3sObHwe/o/JhB2mrFmepGi9aK6N0UrgfPBx3xy
+	 y2U80GbcwSTYs9bPuedRpZC9CKXDAe1F1cqzzR2TBRxRiWwuIDxdHLYvngl4nCmE+SxFW
+	 z8s0nNv1fOes7rzd0a3dF6jrL//g2tmtjXzW3tomHYH4AiSnowueKI8krMoMzwWHk0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=p8X8lgWgYG+TSeXjfeIN2fDLMwTMK8b3DT499NLYzJk=;
-	b=Z7OGPRjdffGe/wQvODaMBVSh3cOLdPpYDHPb3hIHNaRVfa6JP9Wxb22/B4oKuVpul7RJ
-	 W3YQJ8A2WSrJxVBzaLYmIaF+j9o8m8ETwoPUkx+73ZlK7kIo3M+W1hGcnBGeuJFTwFCzb
-	 Heys6pOV8oRC7Di9DPBmFngoDga02qOKjBAp52DobQexu5UTXef9sfcus6mqPm0itTvaD
-	 6Z06ChAEhMf9MYYml8AHyn93POKD1uONzrG8h09XHKEk6qRFHLw32JcU8kowuWxGJd8Ka
-	 mTF6+eyJizX1cBjS/bkXmmmIL/71K8aYfwGiJICOiiTuDXK3S8o6gXRnF4QszAhEglw==
+	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
+	b=wGEWzBwymInNCRDnZORc00MRoM/mL2XN8bXe1o/O0AHL8pdDbtOTUADZVJl7nDivxd45
+	 lbyk4xAKtMo4if1ACO2U/IN/NQgLpd9mKZ4DfFo1Yd9egjATiXzsPFD5twewehrdAxrpH
+	 WZYKb7BUXY4snddfgI4qV2swYBT0S56TdaFLFR/2uYuRe61D/b08+ugErewFTClwwFpQe
+	 RoPhlPENQaO1Y9JwBvKn9u4RzHrqDEPR1Fd0U0BR1gkIJjRgAcVz7XpDgxH5aRARC73yg
+	 iukkeDddHmoKPbIjljN/ul4ZRZaQIiGK3QSo8neUgPz3CC0T1X/BtrEH9bQYmdxWM3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAv88paO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC81608ECA0;
-	Mon, 21 Dec 2026 17:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A0D608EA96;
+	Mon, 21 Dec 2026 17:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAv88paO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40731F000D9;
-	Mon, 21 Dec 2026 17:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3D41F000D9;
+	Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875415;
-	bh=p8X8lgWgYG+TSeXjfeIN2fDLMwTMK8b3DT499NLYzJk=;
+	s=k20260515; t=1797875412;
+	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eAv88paOrvdTQtFbt+d11NqIhmY4+Jng9K1fhNVmqeEYZpSoLc64Hg1LU5zyIeLjY
-	 ZIJ/mTLhlG5DR2DVo4fwoxH6rohvhAMMSUw44EJ7G/WfUBSajDXzDGNRcK3wLLJk9M
-	 LmVxtOKujW5vqucLr+mk6uEaJ/T39Q5RLtVd58BbudIBIYVZf2RTzsARiSFtHPhgui
-	 3LAG9imJIc6wGuwr3yMsfJn4LFQV/gNW7GBjCl25dilyg/mreNxvPHZX9r9tihM8GO
-	 M8bJ1hs6ai8/AtJVHDXMxVKifc/42e3bqccBB+Be6r6djB6trBt5muR3jIE0/JxXqs
-	 uzoYZmPZuvPgQ==
+	b=hXD5MLMXoZiynWXObvBj/SA2zFrg0gZeCQpNud7r2aAwpfsauF36kA4x27Ps2a5RI
+	 xfnCDAKvEFDg14nWWRIx+S1sAIcTv69Z26tMj7dDX9uiFnYB0qwv5xbG0EN41DeCqL
+	 t3BoDmoy6yj4Azzk3+RrXOzwPLwVLahMrQQAVPldFdxVEqFW/BOua6amGUiqY0LjiD
+	 3YvzxLD4EvNaor616Kq+Xd1aZFZaWt3E5z1fJt0o2ixqTOzAfzllQRZfo6TtztmxHf
+	 +R62E/yasRK+lK2XiMY3wmHvJzUt7o92GNaDDDgnige+OBeazW1hcaY/r5RWEln89y
+	 hyT6TMw+eR8YQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	ira.weiny@intel.com,
+	bwidawsk@kernel.org,
+	dan.j.williams@intel.com,
+	linux-cxl@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: describe CTA_HELP_INFO
-Date: Mon, 21 Dec 2026 12:08:43 -0500
-Message-ID: <20261221171316.1184659-1208-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] cxl/region: Fix the return value in devm_cxl_add_region() kernel-doc
+Date: Mon, 21 Dec 2026 12:08:41 -0500
+Message-ID: <20261221171316.1184659-1206-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,290 +75,283 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 6c98fd455ed507f82047816e07d5856db987cacd ]
+[ Upstream commit 2dfb4796d19b06c47f12dc358023bc00d30e500f ]
 
-nfnl_cthelper_to_nlattr() seems to output CTA_HELP_INFO but the spec
-doesn't have a definition for it, add one.
+devm_cxl_add_region() returns the new struct cxl_region, or an ERR_PTR()
+on failure, but its kernel-doc says "0 if the region was added to the
+@cxlrd, else returns negative error code", which was never true.
+Describe the pointer.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-6-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ dj: Dropped Fixes tag as it's a comment fix and not code fix. ]
+
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260911221748.7212-1-kmehltretter@gmail.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c98fd455ed5` to the checked-out v7.3.6 tree.** Its
-conntrack code emits `CTA_HELP_INFO`, but its Netlink specification
-defines only `CTA_HELP_NAME`. I tested the practical consequence with
-this checkout’s YNL decoder. In strict mode, it rejected a valid helper
-attribute. With the six-line patch applied to a copy of the local spec,
-it decoded the same payload as `help-info` and preserved every byte. The
-patch applies cleanly on its own.
+**Backport `2dfb4796d19b` to the checked-out Linux v7.3.6 tree.** Its
+kernel-doc tells readers that `devm_cxl_add_region()` returns zero on
+success. The helper actually returns the new `struct cxl_region *` on
+success and an error pointer on failure. The exact patch applies
+cleanly, and I verified that it corrects the generated documentation. It
+qualifies under the requested documentation-fix exception. [Local
+comment and implementation](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2743)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `netlink: specs: conntrack`. The verb is
-  *describe*. The intent is to document an existing conntrack helper
-  attribute.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
-  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and `Link:` pointing to the [original submission](
-  https://patch.msgid.link/20260910003852.2184031-6-kuba@kernel.org).
-- **1.3 Record:** The author identifies a mismatch between
-  `nfnl_cthelper_to_nlattr()` and the spec. The message gives no
-  affected version, user report, test result, or crash trace.
-- **1.4 Record:** The omission is explicit. The less obvious consequence
-  is that the spec drives userspace decoding, so an omitted field can
-  cause an operation to fail.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `cxl/region`. Action `Fix`. The subject identifies the
+return-value description in `devm_cxl_add_region()` kernel-doc. |
+| 1.2 | The committed trailers are `Assisted-by: LLM`, `Signed-off-by:
+Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Jonathan
+Cameron <jonathan.cameron@oss.qualcomm.com>`, `Link:` to the original
+submission, and `Signed-off-by: Dave Jiang <dave.jiang@intel.com>`.
+There is no committed `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+or stable `Cc` trailer. [Original submission](https://patch.msgid.link/2
+0260911221748.7212-1-kmehltretter@gmail.com) |
+| 1.3 | The author describes an integer return convention mistakenly
+documented for a pointer-returning helper. The symptom is visible in the
+generated **Return** section. The message gives no affected version or
+runtime incident. |
+| 1.4 | The fix is explicit. The maintainer identified it as a comment
+correction, and the diff confirms that scope. [Maintainer reply](https:/
+/lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one hunk, six insertions, zero deletions,
-  zero functions modified. The hunk appends one entry to `help-attrs`.
-  [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:289)
-- **2.2 Record:** Before the change, the set describes only `help-name`,
-  attribute 1. Appending `help-info` gives it attribute 2 and type
-  `binary`. That matches the UAPI enum and the producer’s use of
-  `nla_put()` with an explicit byte length. [UAPI
-  enum](/home/sasha/linux-
-  cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:231) ·
-  [Producer](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:119)
-- **2.3 Record:** This fixes a schema correctness bug on the normal
-  reply path. Strict YNL raises `Space 'help-attrs' has no attribute
-  with value '2'`. Permissive YNL returns the bytes under
-  `UnknownAttr(2)`. [Decoder](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
-- **2.4 Record:** The field’s position, type, and nonzero-length
-  condition match the code. The name-only control decoded identically
-  before and after. The one observed compatibility consideration is that
-  permissive consumers now see the documented key `help-info` in place
-  of `UnknownAttr(2)`.
+| Step | Record: |
+|---|---|
+| 2.1 | `drivers/cxl/core/region.c`, **+1/−1**, one hunk. The edited
+line belongs to the kernel-doc for `devm_cxl_add_region()`.
+`kill_regions()` appears only as the preceding function in the hunk
+header. |
+| 2.2 | Before the edit, readers are told to expect zero or a negative
+integer. Afterward, they are told to expect the new region or
+`ERR_PTR()` carrying the error. The edit covers the descriptions of both
+success and failure. |
+| 2.3 | Documentation correctness. The success path returns `cxlr`. An
+allocation error propagates as an error pointer. Naming, device
+registration, and XArray insertion failures return `ERR_PTR(rc)`.
+[Helper and return paths](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2756) |
+| 2.4 | The wording matches every return path. The patch edits one
+comment line, and the kernel-doc output comparison shows exactly one
+changed line. Runtime regression risk is negligible. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces `help-attrs` to `23fc9311a526`, which
-  introduced the conntrack spec with only `help-name`. Ancestry checks
-  place its first release in v6.15. The emitter predates the spec:
-  `12f7a505331e` already emitted `CTA_HELP_INFO` for nonzero private-
-  data length in 2012.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the original spec and its ancestry independently establishes that
-  v7.3.6 inherited the omission.
-- **3.3 Record:** Recent local conntrack-spec fixes cover filter type
-  (`2a004bfb62bd`) and dump masks (`8b348496cbec`). The candidate was
-  submitted in a series, but its helper-attribute change stands alone.
-- **3.4 Record:** Jakub Kicinski is listed as a YNL and general
-  networking maintainer. His scoped history includes comparable devlink
-  attribute descriptions, and he authored the adjacent conntrack-spec
-  corrections. [YNL maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:30079)
-- **3.5 Record:** No prerequisite was identified. The four preceding
-  series patches modify other parts of the spec. Applying and testing
-  patch 5 alone on the local file verified its independence.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both the incorrect comment and the pointer-
+returning declaration to `779dd20cfb56` (*cxl/region: Add region
+creation support*). Its original implementation already returned a
+region or an error pointer. Ancestry checks place its first mainline
+release at **v6.0**, present by v6.0-rc1. |
+| 3.2 | The committed message has no `Fixes` target. The original
+submission named `779dd20cfb56`, and Dave Jiang explained why he removed
+the tag. That commit is an ancestor of local `HEAD`. An intervening fix,
+`49ba7b515c4c`, addressed a memregion leak and left this documentation
+error in place. [Submission](https://patch.msgid.link/20260911221748.721
+2-1-kmehltretter@gmail.com) · [Maintainer reply](https://lore.kernel.org
+/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+| 3.3 | The recent file history includes region-deletion synchronization
+(`4dd86ca99fff`, abbreviated in Git as `4dd86ca99ffcc`) and error-
+pointer logging (`4ee75140669c`). The documentation patch is standalone.
+|
+| 3.4 | Karl Mehltretter is the patch author. The path-limited author
+search found this candidate alone through the upstream commit and no
+authored CXL commits on local `HEAD`. Jonathan Cameron and Dave Jiang
+are listed CXL maintainers. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:6563) |
+| 3.5 | No prerequisite is needed. The local tree already has the
+documented signature and return behavior, and the upstream hunk applies
+directly. |
 
 ### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search returned v1 only. Hangbin Liu reviewed the series and confirmed
-  that the changes matched the conntrack code. The retrieved thread
-  contained no objection to patch 5 or request to send it to stable.
-  [Series
-  review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
-- **4.2 Record:** Original recipients included YNL maintainer Donald
-  Hunter, Netfilter maintainers Pablo Neira Ayuso and Florian Westphal,
-  and the `netdev` and `netfilter-devel` lists. Hangbin supplied the
-  review recorded on the commit. [Original submission](https://patch.msg
-  id.link/20260910003852.2184031-6-kuba@kernel.org)
-- **4.3 Record:** The `Link:` leads to the patch. The cover letter
-  attributes the series to findings during review. I found no separate
-  field report for this omission, so production incidence is unverified.
-  [Cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-
-  1-kuba@kernel.org/)
-- **4.4 Record:** This was patch 5/7. Its siblings address timestamps,
-  reply attribute lists, SCTP names, NAT IDs, per-CPU statistics, and
-  obsolete attributes. None supplies a definition used by patch 5.
-  [Series contents](https://lore.kernel.org/netdev/20260910003852.218403
-  1-1-kuba@kernel.org/)
-- **4.5 Record:** A stable-list subject search from submission through
-  November 27 found no match. A broader `CTA_HELP_INFO` search found
-  unrelated NULL-check patches that quoted the emitter as context. I
-  found no stable-specific technical objection.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the original submission by patch ID. It found
+one revision, v1, with two replies. Cameron supplied his review. Jiang
+explained the trailer change. Neither reply raised a technical objection
+or requested a stable backport. [Submission](https://patch.msgid.link/20
+260911221748.7212-1-kmehltretter@gmail.com) · [Review](https://lore.kern
+el.org/r/20260912000612.04db0b2a@jic23-hlaptop) · [Maintainer reply](htt
+ps://lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+| 4.2 | `b4 dig -w` confirmed that all six listed CXL maintainers were
+included, along with `linux-cxl` and `linux-kernel`. Cameron was the
+reviewer of record. |
+| 4.3 | The `Link` points to the patch submission. The thread contains
+no separate incident report, crash trace, or affected-user count. |
+| 4.4 | The archive search and `b4 dig -a` identified a single
+`[PATCH]`. There are no companion patches in the matched series. |
+| 4.5 | Stable-archive searches for the helper plus `kernel-doc`, and
+for the helper plus the patch-body wording, returned no matches. No
+stable-specific discussion was found in those searches. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is added or modified. The relevant
-  existing functions are the kernel producer `nfnl_cthelper_to_nlattr()`
-  and the userspace consumer `YnlFamily._decode()`.
-- **5.2 Record:** `nfnl_cthelper_create()` installs the producer as
-  `helper->to_nlattr`. `ctnetlink_dump_helpinfo()` invokes it inside the
-  `CTA_HELP` nest. That dump helper is used by extended conntrack
-  replies, the event path, and the Netfilter Netlink glue path.
-  [Callback registration](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:251) · [Callback
-  invocation](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:222)
-- **5.3 Record:** The producer obtains the connection’s helper, checks
-  `helper->data_len`, and passes exactly that many bytes from
-  `help->data` to `nla_put()`. YNL’s plain `binary` decoder returns the
-  raw payload. [Kernel producer](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:119) · [Binary
-  decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:942)
-- **5.4 Record:** A userspace conntrack GET reaches
-  `ctnetlink_get_conntrack()`. Both single GET and table dump call
-  `ctnetlink_fill_info()` with extended information enabled, which
-  reaches `ctnetlink_dump_helpinfo()`. YNL decodes the nested attribute
-  before appending the reply. [GET and dump dispatch](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:1668) · [YNL reply
-  handling](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
-- **5.5 Record:** A scoped search found one kernel emitter of
-  `CTA_HELP_INFO` and an existing input-side parser. The same spec
-  already uses plain `binary` for opaque fields such as `labels`. [Input
-  parser](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:1554) · [Comparable
-  declaration](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:468)
+| Step | Record: |
+|---|---|
+| 5.1 | `devm_cxl_add_region()` is the sole documented function
+affected. No function body is edited. |
+| 5.2 | Its sole direct caller, `__create_region()`, forwards the
+pointer. Its two callers, `create_region_store()` and
+`construct_region()`, both test `IS_ERR(cxlr)`. [Direct
+caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2829) · [Sysfs
+caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2847) ·
+[Construction caller](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:3779) |
+| 5.3 | The helper calls `cxl_region_alloc()`, `dev_set_name()`,
+`device_add()`, and `xa_insert()`. Its cleanup paths call `put_device()`
+or `unregister_region()`. Each failure returns an encoded error pointer.
+[Implementation](/home/sasha/linux-cve/drivers/cxl/core/region.c:2746) |
+| 5.4 | RAM and persistent-memory region creation reach the helper
+through sysfs. Endpoint probe also reaches it through
+`discover_region()`, `cxl_add_to_region()`, and `construct_region()`.
+Both paths use the actual pointer contract. [Sysfs
+attributes](/home/sasha/linux-cve/drivers/cxl/core/region.c:2854) ·
+[Endpoint discovery](/home/sasha/linux-cve/drivers/cxl/port.c:155) |
+| 5.5 | The nearby allocator returns `ERR_PTR(-ENOMEM)` on allocation
+failure, consistent with the corrected text. A search of `drivers/cxl`
+found the erroneous phrase only in this comment.
+[Allocator](/home/sasha/linux-cve/drivers/cxl/core/region.c:2596) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the emitting code and the incomplete spec are
-  present.
-- **6.2 Record:** `git apply --check --verbose` succeeded. The upstream
-  hunk also applied to a temporary copy with zero fuzz and passed local
-  schema validation.
-- **6.3 Record:** Local file history and direct inspection found no
-  equivalent correction. The unpatched decoder test independently
-  confirmed the omission.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+incorrect comment is present at line 2743, directly above the pointer-
+returning declaration. [Local source](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2743) |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream patch
+with a 12-line offset. Applying it to a temporary copy also succeeded.
+No backport adjustment is required. |
+| 6.3 | The local history search for changes to this return sentence
+found only its introduction. Generating kernel-doc from the checkout
+reproduced the incorrect wording. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, scoped to the Netlink specification and
-  tooling for Netfilter connection tracking. The change touches no
-  kernel C code.
-- **7.2 Record:** The subsystem is active. The last 20 local commits
-  touching Netlink specs include both conntrack corrections and
-  comparable devlink attribute descriptions.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, specific to CXL region management.
+`CONFIG_CXL_REGION` controls compilation of `region.o`. The
+documentation audience is developers and maintainers working with this
+helper. [Kconfig](/home/sasha/linux-cve/drivers/cxl/Kconfig:197) ·
+[Build rule](/home/sasha/linux-cve/drivers/cxl/core/Makefile:18) |
+| 7.2 | The subsystem is actively maintained. The latest 20 local
+`drivers/cxl` commits include region, port, PCI, and core changes. The
+line-level history independently establishes the age of this particular
+error. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of spec-driven
-  conntrack tools inspecting connections with a userspace helper. Kernel
-  support for that helper is controlled by
-  `CONFIG_NF_CT_NETLINK_HELPER`, which depends on
-  `CONFIG_NF_CT_NETLINK`. [Kconfig](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:385)
-- **8.2 Record:** The helper must be attached and have a nonzero
-  registered private-data length. A direct GET or dump request requires
-  `CAP_NET_ADMIN` in the relevant network namespace. The decoder failure
-  is deterministic for the tested input. Its frequency in deployments is
-  unknown. [Registration](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:251) · [Permission
-  check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659)
-- **8.3 Record:** **MEDIUM** for affected tools. A valid attribute
-  causes strict decoding to raise an exception during reply processing.
-  The demonstrated failure is in userspace.
-- **8.4 Record:** The benefit is a working decoder for affected replies
-  and an accurate field name for permissive consumers. Regression risk
-  is very low. The test preserved the existing name field, its ID, and
-  the helper payload bytes.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is readers of the CXL helper
+documentation. The inspected callers already handle error pointers
+correctly. |
+| 8.2 | Reading the source or generating the helper’s kernel-doc exposes
+the error. No hardware, timing condition, or privileged operation is
+required to observe it. There is no runtime failure to trigger through
+sysfs. |
+| 8.3 | **LOW severity.** The documentation gives the wrong success
+value and error representation. The commit and review thread identify no
+operational failure. |
+| 8.4 | **Modest benefit, negligible runtime risk.** Stable-tree readers
+get an accurate contract for both success and failure. The one-line
+correction applies cleanly and produces the intended output. |
 
-### Phase 9 — Decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the verified local
-  ABI mismatch, demonstrated decoder failure and correction, maintainer
-  authorship, independent review, and clean standalone application.
-  Weighing against it are narrow exposure and the observable key change
-  for permissive clients. Production prevalence and end-to-end behavior
-  with a live registered helper were not measured.
-- **9.2 Record:** The stable criteria were assessed against the local
-  rules, which require a concrete user benefit and exclude trivial edits
-  without one. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | UAPI and producer agree. Both
-  schemas validated, and the before/after decoder test passed. |
-  | Fixes a real user-visible bug | PASS | Strict YNL rejected the valid
-  field before the patch and decoded it afterward. |
-  | Important issue | PASS | The omission can abort a supported
-  userspace GET or dump. Its impact is a functional failure of medium
-  severity. |
-  | Small and contained | PASS | Six added lines in one YAML attribute
-  set. |
-  | No new feature or API | PASS | The UAPI value and kernel producer
-  already exist in v7.3.6. |
-  | Applies to this checkout | PASS | Clean apply, zero fuzz, tested
-  without sibling patches. |
-
-- **9.3 Record:** The documentation-fix exception applies. The corrected
-  document is also the machine-readable specification used by the tested
-  decoder.
-- **9.4 Record:** Include this commit as a standalone backport to
-  v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a reproducible error in local documentation, verified
+return paths, maintainer review, a clean apply, and a tested
+documentation change. **Against:** low severity and no demonstrated
+runtime incident. **Unresolved:** the number of readers affected is
+unknown and carries no weight in the decision. |
+| 9.2 | **1. Correct and tested — PASS.** Checked every return and
+generated kernel-doc before and after. **2. Real bug — PASS.** The local
+documentation gives readers a demonstrably false contract. **3.
+Important operational issue — FAIL.** Severity is low. **4. Small and
+contained — PASS.** One comment line. **5. No new feature or API —
+PASS.** The declaration and implementation are identical. **6. Applies
+locally — PASS.** The exact hunk applied cleanly. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 | **Documentation-fix exception.** The correction changes the
+technical meaning of the return contract, which gives it a concrete
+benefit beyond editorial cleanup. |
+| 9.4 | The documentation exception, verified local mismatch, and clean
+rendering support backporting the commit to **v7.3.6**. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout from `git describe HEAD`, the HEAD
-subject, and the Makefile. Matched the supplied subject in path-limited
-upstream history and read the complete commit message and trailers. |
-| 2 | Inspected `git show --numstat` and the full hunk. Compared the
-attribute order and type with the local UAPI enum and `nla_put()` call.
-|
-| 3 | Blamed the local spec and producer, inspected both introducing
-commits, and checked release and HEAD ancestry with `git merge-base
---is-ancestor`. Read path-limited local, upstream, and author histories
-and compared the preceding series hunks. |
-| 4 | Used `b4 dig -c`, `-a`, `-w`, and `-m` and read the 11-message
-thread. The installed `b4` required separate `-w` and `-m` calls. Direct
-web access failed and direct HTTP returned 403. `b4` retrieved the
-discussion, and `lei` completed the subject and stable-list searches. |
-| 5 | Semcode was unavailable. Scoped source searches and function-body
-inspection traced registration, callers, output, input parsing, request
-dispatch, and YNL decoding. |
-| 6 | Dry-ran the upstream patch against the checkout, applied it to a
-temporary copy with zero fuzz, and validated both files against
-`netlink-raw.yaml`. The tracked spec was unchanged after testing. |
-| 7 | Checked `MAINTAINERS`, reviewer and author history, and the last
-20 local commits under `Documentation/netlink/specs/`. |
-| 8 | Checked Kconfig, object selection, helper registration, and the
-capability gate. With the socket mocked, fed identical nested attribute
-bytes to the local YNL decoder in strict and permissive modes. Both
-patched modes returned `help-info` with bytes `00 81 ff`. The name-only
-control passed before and after. |
-| 9 | Compared the results with the checked-out stable rules. The
-decision rests on local source, a clean apply, and the offline decoder
-test. Live-helper testing and production frequency remain unverified. |
+- **Phase 1.** Located the candidate by exact subject in path-limited
+  history. `git show` confirmed upstream SHA `2dfb4796d19b`, the body,
+  author, and all trailers.
+- **Phase 2.** `git show --numstat -p` confirmed one replacement in one
+  file. Read the local allocator, success return, and all failure exits.
+  `git show --check` reported no whitespace issue.
+- **Phase 3.** Ran line-limited `git blame`, inspected `779dd20cfb56`,
+  and checked ancestry against v5.19, v6.0-rc1, v6.0, and local `HEAD`.
+  Reviewed path-limited file, helper, and author histories, the
+  intervening leak fix, and the CXL maintainer entry.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read all three messages from the retrieved thread. Direct web opens
+  failed and the Atom searches returned HTTP 403. Lore’s mbox search
+  endpoint worked, finding the CXL submission and returning explicit no-
+  match responses for the stable queries.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source inspection to trace both caller paths, the helper’s
+  callees, and sibling error-pointer handling. Checked the sysfs ABI and
+  endpoint discovery source.
+- **Phase 6.** Checked the Git description, Makefile version, local file
+  status, and history of the return sentence. Ran the applicability
+  check against the checkout, applied the patch to a temporary copy, and
+  rendered both versions with `scripts/kernel-doc`. Both runs exited
+  successfully without diagnostics. Their output differed only in the
+  corrected return line.
+- **Phase 7.** Checked `MAINTAINERS`, CXL Kconfig and Makefile entries,
+  and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Compared observed documentation output with the actual
+  caller behavior and the three-message review thread. No runtime or
+  hardware test was performed. The verified effect is the change in
+  documentation.
+- **Phase 9.** Read the checkout’s stable rules, verified mainline
+  ancestry, and applied the requested documentation exception separately
+  from the operational-severity criterion.
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/cxl/core/region.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index 2b7f16cc4133b..df19026243852 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -292,6 +292,12 @@ attribute-sets:
-         name: help-name
-         type: string
-         doc: helper name
-+      -
-+        name: help-info
-+        type: binary
-+        doc: >-
-+          Private data of a user space helper, only present for helpers
-+          registered via nfnetlink_cthelper with a non-zero data length.
-   -
-     name: nat-proto-attrs
-     attributes:
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 66d240c4265d3..468cfe707ced3 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -2745,7 +2745,7 @@ void kill_regions(struct cxl_root_decoder *cxlrd)
+  * This is the second step of region initialization. Regions exist within an
+  * address space which is mapped by a @cxlrd.
+  *
+- * Return: 0 if the region was added to the @cxlrd, else returns negative error
++ * Return: the new region if it was added to the @cxlrd, else an ERR_PTR() with the error
+  * code. The region will be named "regionZ" where Z is the unique region number.
+  */
+ static struct cxl_region *devm_cxl_add_region(struct cxl_root_decoder *cxlrd,
 -- 
 2.53.0
 
