@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857809;
-	b=GUUeztlhFUq8yzYK9OJcFpB3eSTS1pmdctvOzyMrwCkohUmwiEnSpX0qPSm3t0XIaOvf
-	 pnkXuTwIIkDCgwcrqa2OXpvNyv8CNlIeyCXF1KDgeBDU+X8Va3TNpFpyTn64eyOIF6mmt
-	 E1BMwsqT6k4o6TfryDF3ZC95xAstqSDa1iZBJdDfyoYFpcJxhtuqtS6SIWiLpjkraf2xH
-	 t0VD2rZstu9TRlLkZFnLjzBRp4yMkmPMrxpu2nOGHdin3lHDAp95Bmm7bG9Lz1OBijNRU
-	 pTxdLOiGAkbRoJqT7HfticK++LSnsL2wsPU5TAXdzajgB1p+J1KLTl2EEo//6prYLsA==
+	t=1797857864;
+	b=oAZyXGuGJ33KE8cqcDFAH6Rax8iQ125o6j5X/BxsZXO4vk27gd8jAv/QDR3kHqToFMmH
+	 2WoWF4nZJDgALETncFbgz+dr3mS6csRMvhno4jd7QIh1sRlXmLqmsHY8bKRV1jkyVuT8U
+	 MTFWm9S4E8Nj9m3hJQOoGACJNC11FIFKK7ffEVLLWMpzwZnbIRGz1uIbl50rWmWBOrdJc
+	 tSWc11pA62fokCzPXtTSbP2i5vVVq8/8nRzY5fX2pQ7hpJj5Da5PNCjlV0wLdWyuSFM6Q
+	 fZi2d/FKrVq+Ms0+ZPxQgAlWay3KVJmVm8VTqLotBXC9n7QM53kVaNla5pMKtaiukMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857809;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VJd8JNrEGHU0Rx1SdHJDe9y4hq8Q9nBrgH3ujQgr/xs=;
-	b=Cx3Zi0WvNJ1zlKHGvBepiKCozUSgJ4a7ukC3+HPIx4JMSOL+T4oZWtfg+MFKyDgki5Q7
-	 f7lyVhxglGpfbUk4/w+VvuMVZYeZa+FLMOLcVXP2tutL6UanOZgbznQ4F6/PUiitKnO/m
-	 qbe6/jsRTSPX4GROnlh3bbWWQ+Cih5Tl17itqfRx/6tfWNhNz5MGChHCj1uMVJZHDW9Bg
-	 nA39cfS7rIf4PqPvXwXZozIs58ex6MgnXXk2jhf/Kc9Qz2RFNh1TUO4XlAgNnP6oYj0s7
-	 BMRBEilDiGQ3I+DwrL5hc8UKC0TTPXF130rIiTku0KowZN7G9Z6riHpBu522tLqRseA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0g7V7WUFDwHrdpIdA3KoLCMls3aKEl90eR7QitLMBdE=;
+	b=zHVkir/5/NvCkS/wxKsjeyBuYJmkZ3wGqPfBHWwgNT4SHp23nXj9BM5/JT+LmaAtGX/W
+	 AiwSLl+HhK5b5ojurbLzXDgZwJ/GhBQyTgE0N8nM37z5MujOGqdleUu0ddaTJdcVSDasS
+	 Qdkmd0h9V5jIJDs9ah7Z/ebYOUosYKNTr5AX9hGDl6wOQNfkc7Kwbqvf/xuAW+wgswvpG
+	 CoVS6bzNDJxudsqJRwltwXJDSVy/CDhICqVQ5WjBZT5vW8MhXdhrvtMf6cCKPV3dsg786
+	 0IVo3s/1y6yXwAIOJBCaUoiMHcIC28wuQv8ai3bAVgWst3oIpOkhGLRz1YPjkg24xoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=fnUlH13s;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88A54606A31A;
-	Mon, 21 Dec 2026 12:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=FgDiC49F;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA524606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:57:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA524606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=fnUlH13s
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=FgDiC49F
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so902630f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:57:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=VJd8JNrEGHU0Rx1SdHJDe9y4hq8Q9nBrgH3ujQgr/xs=;
-	b=fnUlH13sMCRyrBwnirQborrjkjYUjDJqK9ZpiwBzGrDR5Q/3DrGiRac7IQ6Vbz
-	m7RxIYI50aDFj15BxJz5p406HDGmJ8FE2MAj/lGA9pcgr64M9drvk42R1vcaAtfc
-	aItx1WHi+PonhkqUZI++4fsnLuvlbTejLcb2JDMftfzsk=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBcOIilrZzyLAA--.29041S2;
-	Mon, 21 Dec 2026 20:56:46 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wD34OgMIilr4HMxAQ--.48157S2;
-	Mon, 21 Dec 2026 20:56:44 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To:
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject:
- [PATCH] tracing: avoid cancelling autoremove_work synchronously under locks
-Date: Mon, 21 Dec 2026 20:56:44 +0800
-Message-ID: <179785780420.243262.3671591471270705077@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=ionos.com; s=google; t=1797857861; x=1798462661; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0g7V7WUFDwHrdpIdA3KoLCMls3aKEl90eR7QitLMBdE=;
+        b=FgDiC49FdT1jucojb7eEhRW5BJQvXLjpnBzKv/bcNaipwlSC0jY+HfJ7ZvhWIZxFZ3
+         djCq0WHkeb7iT7247hBvQILV1FydATgE333blbZvJdpNQq7OSlob9uFr9e82CFevSmEi
+         yj5/eRXgk57nU4h5QMr94K+DCtPFZEL3THkUWe6lOougHUeX/pPSPwtJPfIawiVKRVqV
+         6wpSvEHsmP5aXabp501Tw6eZ9PmrSDl+wLkPpjxWfPjTyGQcyBLjJ9hDgRNpNUdztlhw
+         UozMYrh9/9D18/C4/jdkDhy+nLf42CIPl9a4DZFh4PGLYG0oeWywAOWTe53iPrEu198W
+         jW9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797857861; x=1798462661;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0g7V7WUFDwHrdpIdA3KoLCMls3aKEl90eR7QitLMBdE=;
+        b=ptGxrVMu+5+8iqn3oCwyPNWGxKSC6Z5o/k20PyKGdGnTtZYOJuQKJ97qAVLwZfq6ta
+         4amihWVxqhSnb5WhUyXjULJdqlT+/3Py3szytE8xH1sY9eumB+36zjfA+KWS19zPMTEd
+         9tj276o04VdoCyAEB6T3DKmm5ZulF7Ho0napBcxCKuONyDL+TFgeu5C6FvUMsCgS2Mc0
+         G87LwVCQDGZbRczpsnZ/Qa8XzfKCPCq7ggGdr5V6oJ+obovsglK0/QiME9KusSV0Hlbe
+         gbn/J9W9p04CJiSaa8mL6rE/b/S0dOSbhzzI0/oqNjMj3vddVaoMFilSM0a0s3ZUuuXc
+         ZioA==
+X-Forwarded-Encrypted: i=1; AL+hErG9PLbZOltwXt9FOyoidRXJXBogKA/rxL61o4apwPtoDCoSLBc1JM70XZ3M90mrnreLSuFZudqMIwgGaFM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvkepAfK90A4MOhP3qwgHdvFLwKOs4GvioINI+ppobOPOd6lPO
+	caVADDiFDA3n0vybSFSxAT2W9Z9TiXGS1OKdECRNU/5l8Qb6aGrxnep/c/vuAbiiqLw=
+X-Gm-Gg: AZFdTZdoxwauviijmVN0Ip/1HVYLd4peGWZBpV/I9so5jvSAvdVXFvtvocJ9haB4g40
+	MehFbOcL3Xyn2dI0Irkcdn423VHyZN6X8biVSztZWdZNV7xDUs2UQpiawEhtmJnF32TTMYsuYt2
+	peWnJ7JmUGCkiOxMA3ajzSN8fpBLH0U5z1BZ8GqJHBLFxQApj3TIYpU2eXhOHhoo6t5pi5C8exG
+	JU7rGYCpeLiKdkCYq5hpMPKRNCc4zd3aExsI6Gdqfab/5qL51euxNDWHsZgXHmwASwznlqiRMQ+
+	HvFgFVySo4SykVfacr4AQX2FRfGrUhKxzFRX6Z/I8Ovp/ZkrQVvWuDMgaeE/SPWtEHwuMRHjuQb
+	2AKwuLAHR2jQQYL1mDoBGIApkSQo0VegMSdIZWOnTXxQSstjG2YrR1+E6HVaaXA8wEssfhWKPU1
+	WkWlFozdan0TRX2OvdTGcBm4v6OZ0vgm9KNwp+p+98tSBK5iDI5PIbS6wQzOw1yrO3wmhQ1k8dh
+	M8C3CfaMNSheAvnXe0DyUWMv+Muj2y6ZYBQs4QilIxq5QgxJdytTIplW+Ah3fZyhNmsXAu3Ne8q
+	SRtoxonSxOXtZWlIMXk50uVyF/j3+WIhds0C1qP+X+PdRJR+WE77myhdyBEpbJW8JNBIJXpk0Lt
+	6j5zy5nWbiEbVKJlxU3A0O+JwnnXf+x2/jCqujxLADzjXkf8qsuw=
+X-Received: by 2002:a5d:5f81:0:b0:4ef:deb3:1045 with SMTP id ffacd0b85a97d-4efdeb3134cmr3989199f8f.16.1797857861336;
+        Mon, 21 Dec 2026 04:57:41 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm407464f8f.48.2026.12.21.04.57.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 04:57:41 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>
+Subject: [PATCH v2] ceph: skip alias lookup when trimming non-directory caps
+Date: Mon, 21 Dec 2026 13:57:36 +0100
+Message-ID: <20261221125736.768025-1-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,167 +98,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgDXzBcOIilrZzyLAA--.29041S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJw48tw48ZF1xtr15XFWxtFb_yoWrZF1fpr
-	43J3ZxKw4UJF4SqFySga1kKF45GrWxGa9rGw13u34SvFn8Zr12qFW7CF9a9a4YvryDJFWa
-	yr4Fvr4rC3yUZF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGsn9bQ3YAAAse
+Content-Transfer-Encoding: 8bit
 
-__remove_instance() is called by trace_array_destroy() and
-instance_rmdir() while holding both event_mutex and trace_types_lock,
-and calls trace_array_cancel_autoremove() before freeing the trace_array.
-trace_array_autoremove() calls trace_array_destroy(tr), which attempts to
-acquire event_mutex and trace_types_lock.  If autoremove_work is
-re-queued while trace_array_autoremove() is running or waiting on those
-locks, work_pending(&tr->autoremove_work) is true and
-cancel_work_sync(&tr->autoremove_work) deadlocks against
-trace_array_autoremove().  Conversely, if autoremove_work is running and
-not pending, skipping cancel_work_sync() lets __remove_instance() free
-tr while trace_array_autoremove() is still active.
+drop_negative_children() only does anything for directories; for
+other inodes it returns true unconditionally.  The d_find_any_alias()
+and dput() pair around it is therefore pure overhead for regular
+files: an extra `i_lock`, a dget()/dput(), and a ceph_d_delete()
+check for zero-refcount dentries.
 
-Move trace_array_cancel_autoremove() and kfree() out of
-__remove_instance() to after event_mutex and trace_types_lock are
-released in trace_array_destroy() and instance_rmdir(), and use
-cancel_work() when called from inside autoremove_work itself instead of
-relying on work_pending().
+Only look up aliases for directories and prune other inodes
+directly.  d_prune_aliases() kills the same dentries either way.
 
-Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
-Hi maintainers,
+Link to v1: https://lore.kernel.org/ceph-devel/20260907212325.508739-1-max.kellermann@ionos.com/
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+v2:
+- rebased onto 6ce5143eea05 ("ceph: keep the inode, not the name, when
+  a dentry lease expires"), keeping its pruned flag and the
+  CEPH_I_EVICT_ON_FINAL_IPUT_BIT handling
+- a directory without an alias counts as pruned now, as everywhere
+  since that commit
+- dropped the "side effect" paragraph: since that commit, an inode
+  without an alias counts as trimmed anyway
+---
+ fs/ceph/mds_client.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- kernel/trace/trace.c | 51 +++++++++++++++++++++++++++++---------------
- 1 file changed, 34 insertions(+), 17 deletions(-)
-
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index fa65ef8d7fbe..d3479eb75318 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -593,9 +593,11 @@ static void trace_array_cancel_autoremove(struct trace_array *tr)
- {
- 	/*
- 	 * Since this can be called inside trace_array_autoremove(),
--	 * it has to avoid deadlock of the workqueue.
-+	 * avoid self-deadlock while still cancelling any pending re-queue.
- 	 */
--	if (work_pending(&tr->autoremove_work))
-+	if (current_work() == &tr->autoremove_work)
-+		cancel_work(&tr->autoremove_work);
-+	else
- 		cancel_work_sync(&tr->autoremove_work);
- }
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..86a031c6bd53 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -2372,26 +2372,26 @@ static int trim_caps_cb(struct inode *inode, int mds, void *arg)
+ 		ceph_remove_cap(mdsc, cap, ci, true);
+ 		(*remaining)--;
+ 	} else {
+-		struct dentry *dentry;
+-		bool pruned = false;
++		bool pruned = true;
  
-@@ -8924,7 +8926,6 @@ static int __remove_instance(struct trace_array *tr)
- 			set_tracer_flag(tr, 1ULL << i, 0);
- 	}
- 
--	trace_array_cancel_autoremove(tr);
- 	tracing_set_nop(tr);
- 	clear_ftrace_function_probes(tr);
- 	event_trace_del_tracer(tr);
-@@ -8949,7 +8950,6 @@ static int __remove_instance(struct trace_array *tr)
- 	free_cpumask_var(tr->tracing_cpumask);
- 	kfree_const(tr->system_names);
- 	kfree(tr->name);
--	kfree(tr);
- 
- 	return 0;
- }
-@@ -8957,36 +8957,53 @@ static int __remove_instance(struct trace_array *tr)
- int trace_array_destroy(struct trace_array *this_tr)
- {
- 	struct trace_array *tr;
-+	int ret = -ENODEV;
- 
- 	if (!this_tr)
- 		return -EINVAL;
- 
--	guard(mutex)(&event_mutex);
--	guard(mutex)(&trace_types_lock);
-+	scoped_guard(mutex, &event_mutex) {
-+		guard(mutex)(&trace_types_lock);
- 
-+		/* Making sure trace array exists before destroying it. */
-+		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-+			if (tr == this_tr) {
-+				ret = __remove_instance(tr);
-+				break;
+ 		/* try dropping referring dentries */
+ 		spin_unlock(&ci->i_ceph_lock);
+-		dentry = d_find_any_alias(inode);
+-		if (!dentry) {
+-			/* nothing refers to it in the first place */
+-			pruned = true;
+-		} else if (drop_negative_children(dentry)) {
+-			dput(dentry);
+-			d_prune_aliases(inode);
+-			pruned = true;
+-		} else {
+-			dput(dentry);
++		if (S_ISDIR(inode->i_mode)) {
++			struct dentry *dentry = d_find_any_alias(inode);
++
++			/* without an alias, nothing refers to it */
++			if (dentry) {
++				pruned = drop_negative_children(dentry);
++				dput(dentry);
 +			}
-+		}
-+	}
+ 		}
  
--	/* Making sure trace array exists before destroying it. */
--	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
--		if (tr == this_tr)
--			return __remove_instance(tr);
-+	if (!ret) {
-+		trace_array_cancel_autoremove(this_tr);
-+		kfree(this_tr);
- 	}
+ 		if (pruned) {
+ 			int count;
  
--	return -ENODEV;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(trace_array_destroy);
- 
- static int instance_rmdir(const char *name)
- {
- 	struct trace_array *tr;
-+	int ret;
- 
--	guard(mutex)(&event_mutex);
--	guard(mutex)(&trace_types_lock);
-+	scoped_guard(mutex, &event_mutex) {
-+		guard(mutex)(&trace_types_lock);
- 
--	tr = trace_array_find(name);
--	if (!tr)
--		return -ENODEV;
-+		tr = trace_array_find(name);
-+		if (!tr)
-+			return -ENODEV;
- 
--	return __remove_instance(tr);
-+		ret = __remove_instance(tr);
-+	}
++			/* the iterator's reference is enough to prune aliases */
++			d_prune_aliases(inode);
 +
-+	if (!ret) {
-+		trace_array_cancel_autoremove(tr);
-+		kfree(tr);
-+	}
-+
-+	return ret;
- }
- 
- static __init void create_trace_instances(struct dentry *d_tracer)
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+ 			/*
+ 			 * ceph_drop_inode() keeps a regular file's inode
+ 			 * alive while it still has cached pages, so pruning
 -- 
-2.43.0
+2.53.0
 
