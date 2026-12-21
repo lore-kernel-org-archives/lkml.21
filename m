@@ -1,68 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829492;
-	b=hs5ibeXG8z8rwQs1+wjoYTgfpaQNkLKTXGPQj7o4Nv4WIHbFCbXraOZx2gWytYnxkPuf
-	 VdmptTTjhzpEwLArbFKl8dp1pFGSo7Ru6qS1ehOCPTqjag2F+k4KdViA/Lseefwk0JuND
-	 /A1L7tH9Zq8lFIVfesrjYKno0koFeAg+izV95CSNO4qhga2gtGXdDQZ2BuQ24TnZA4JUE
-	 d6WjEMOGea4b+HdcH5MfY68gpL/yhgTCv2u1fbFgKE/9TWG8TzlNgIZzFZLZv1QAY1XeP
-	 gBilOh9HHXuH81FLMS+TUDJhKSgICVFQ0k2IdRyU1J6RQJFy0eEA1pnz4N0QDy7SXGw==
+	t=1797829506;
+	b=0oW/TLwXZVHiir59NeFLUOcC2M0VLtb7BLFX5/7ydVb1FV7KtWq388ZC79EWBeJnuUDo
+	 Y5Mqp+S2+VePGaQUJZhjKzScXhXx2a1RLg4EzlgZJvX47JN0fZ0Pv+xXxY1oDgzMKYXtt
+	 AGKtc97q56g/0afTwqRfBLc9rt8/bOr1kIDR/dn7REgi2gdJVgf6UgQqBxHIgZX8JFZRr
+	 bk3s9cR0RlfmjTLqgWD9kWHoeKtL0v/PGoymtpeuF6r6alTeudoSFfnoAZgtTUgbLdJn9
+	 7KGyRxAa1FnDbdsIGT7q/Ru92l1ZsE/2HsveinRpK8b4b+iqyzjoxUPedigBPTONcRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829492;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HyBIJV9sMmD7GLAxBvIJpi12H2zoE4H97q/ukAguTlI=;
-	b=AZeknU++jzO/JrZvhV8TqdGlgaKGOKs9NQns5iwQQgj8lNhxBpLkS4+oS5FrF5ep7x9E
-	 pJE2gFkSOBF+8cPUpp41YAwDqB3naoWi52Vq0DrRWxg03f5R5TkLx4Ms1tZZiLh1d3Pxo
-	 P35MBi8Tq5opqj0jxd0hBJEmNEb2kZUzWO5PccVbCpem2LJbxt/BtSqRy6XEZFqskebIF
-	 UssWUhMq49b0PrLI1XiN12CYfKmeSQmvQOMMs/VN4v5tB3vzonlr1jHz7tgo7HKtrTofh
-	 hBYCg3KJzqMXS95fTiuh6Hwqj+dIPnjOmYRIKNG62tnyIJ4k+b/ZYrorddMHLCtyGUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0xaNXw1d65h6HWoOU1XKm1zs5qu90TlCi++iVIaizLM=;
+	b=rBXBPLstCKd1ef0CEjVavnvrRtMW/ayXNlxHVbnoCxsgJ73PrV0DYFbGMDv/PsBDOq5L
+	 z16qeUNEMPEYrO1v9el7H7GR3/P71FRtg+FjnMRgfamHSEpvP40XD8UOlndRVRYhTDePU
+	 Op9ZgbVsltxVH9K74gvjbhxXCx0GTkoHqqv3qmkdsPuf/xl0p6ZY7d4s+mHdErwqqXFM8
+	 4XQhBodfIZFOR9bLUyJ+N/EU5UhznM54UW3MrsZLkKwvdDyvRnyNOLATRL2h1K+0Ko6C5
+	 h8DvZ1wN5g4aWOX1ButvjENWmbxL9aIl+WXWKvu6mrDzpUC9o7Msyb9Rg5rwmU/bEfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loIW0kQr;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZjTslGlL;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05937606A335;
-	Mon, 21 Dec 2026 05:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05937606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0296606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0296606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loIW0kQr
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZjTslGlL
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa699ce1cso2301501eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 21:05:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797829492; x=1829365492;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=HyBIJV9sMmD7GLAxBvIJpi12H2zoE4H97q/ukAguTlI=;
-  b=loIW0kQrVeRRMlKe/GB/Ptn2WS5Ahd5LPp+LkVmuXDWucxriKtXJmsQX
-   E2k+AQoPtD2hlb0FqC3E9bZPzOTg0jC6hesGP7MZpxvxY3rViH8Tm0I7S
-   1GroZrbVd5BHetK0UecBOn5I71qSiT+Uei86fyxsImAeOWypjeGmSdMqq
-   CpqNqyUFBwCyONRqyOMJ/Z5Aukif15ncli+ZsXp0BbrWpmHZLockfHPQ3
-   CNiWDxreHeaGE2EXF4W9kce3+OS6V9FTjPGVioJAZXBhFGHiE37M+2WW9
-   Isywe9V+reeTQkqWpkowQMvM+XHwosn+vyYT/MSiljgy9MYxplopUiyif
-   g==;
-X-CSE-ConnectionGUID: MmhpgyBMQbqrNl8AGv9wdA==
-X-CSE-MsgGUID: D+aT/ApAQ1qB2s0SW/S4cA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6767308"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6767308"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:04:51 -0800
-X-CSE-ConnectionGUID: w0+xvB8VTgq8YbNJ4qxkOw==
-X-CSE-MsgGUID: t1K/yuvRQ7evtsQ8ffjamw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="20276917"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:04:46 -0800
-Message-ID: <c4f98710-c9be-4837-b187-80ceccb69688@linux.intel.com>
-Date: Mon, 21 Dec 2026 13:04:44 +0800
+        d=linaro.org; s=google; t=1797829505; x=1798434305; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0xaNXw1d65h6HWoOU1XKm1zs5qu90TlCi++iVIaizLM=;
+        b=ZjTslGlL87pUrjMmRC32ww54kMqZSv1O6BwoTax542ZPtoI/JhsnTuZth/hkhgER2n
+         Y99jPESdPecKv7cJdjbrBU7UWOC7hYRiHw3HVu4i8ZlNRR7Zo0aMNYLTrYhalJSDhlHy
+         cEn1M2wFCtDfidia1vjsJUmwt3J3BzGD3IgudkM0DGsywKL+19z7AB7izyLMUD5StQYG
+         PgK8/7LkV3j4lGpzjQdiGiTPBFnRFrivhUZUV7hEk7dtnLqOBdt3C/rs542f/f3LgBHh
+         5+hQi6BPfxrEWQzdcQDpluYtCFN2CjcaErOHu6lrFoNJ/xKbdgB41P0WaoVhtjrv4P3k
+         rJgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797829505; x=1798434305;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0xaNXw1d65h6HWoOU1XKm1zs5qu90TlCi++iVIaizLM=;
+        b=e7ujzKM4crLSxwPdP5hqZVO7z90lslTS8EQ+AoIhZO1FwmE4oAxsKW7OZ9G9nCH4y6
+         vc6g/GhCiCIPGs/wCXlubCK+bTSEm7blizr6nxWe5TnbSmzlhFXWx/bBKimDrddNIMqC
+         K8LHJdAYGN3pI2zyb33BBJhIp5Al12lpfQVvgCkIV1t6f4YldH0mD030yq46k+kPPnnu
+         AvEgL90SP1btoiuAToj/mcP5OI8NXK43FPsErTIPjf09AzbOczqk2zIkHyo1wxnnLvp/
+         T2fA70G/kKHirFKQwNFLYA7I4D1kTjb4+X7MV0/2TUwRrBN/2Df1r0hNGQe4ftRG+qgf
+         0J3A==
+X-Forwarded-Encrypted: i=1; AL+hErHEaln+FljqdQP8PWkuIDOMVqUTOx/ZvkkyzR6wL2OiQjdX8y2OpodSUw778I4+rGLXnXGsFhWm9GegEXM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgUndnROmsPYeV4flhGqBo+gwYLcD8xUp1xMEPKr/ULe4USFFk
+	8zp9WRFeOEMnzklmlpgPO8uIZZSH3F4ByOrWFnGvJv7al2I4vW7QZnvDkcezvLYejgo=
+X-Gm-Gg: AZFdTZd7G8FBiyNDzuGWX+iznmGWweViPMhj1/FCTIXCBl66A2ExxiuvTEpL5yAj6hX
+	PyChLqRwRqYxEMIBbH+0YOXsVV5e5z7vmQ1Nn9LHSCexztXFH31nwxNS3oUl65re10cYkJlW/zd
+	yuew76si8tQoVQeuDXK1JIjQGz5kpcYlQU7MH4DH+shO2vTjPK/vy3a8swy/eAFvLhNBdyxIqM4
+	FDf5eI/BI+nR6ScN9y/NWcDyGwo4NxSIW6rgyfYY/PO2TvtZaB7Ixy6zAytyA77MIooBhL51JS9
+	qsFreUZ/0uwEFbzUH9GxBVrILXFJWRRc6qa1Ax1lYt3ACcC8vo9VkdXl4Ti6fA3prclToBC1mDK
+	JMSvXyf2FjA5JABwphqk2oEhwiwBf4I94s3J+Y/gRT/8rfDdkFTkLoC5OkKL2YJGGmlVYaO57f0
+	HmPAy25BG6XDpsQZ0MZzK0JE+36MVU/0aYO/+DjtOJ9YEQiTQKA6/3bafag+lpSbTCMBbVh4lYj
+	hXfoe37ZtInbpziLZ7pfa1KDraKwOKnu6SJGDei2TyWRMRnqpEBvjhaC9HrubBuZIpT8m5YoNHx
+	Fkz943u6EBottm7G54oj+QQLiGCnnn04ewTg2yFEBO7QZSJ20rfZ
+X-Received: by 2002:a05:7300:6146:b0:389:9662:df38 with SMTP id 5a478bee46e88-38a9a0d3c49mr9173202eec.5.1797829504805;
+        Sun, 20 Dec 2026 21:05:04 -0800 (PST)
+Received: from localhost ([122.172.87.76])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20903801eec.17.2026.12.20.21.05.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 21:05:04 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:35:01 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: chuan.liu@amlogic.com
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Subject: Re: [PATCH v3 2/4] cpufreq: dt: Support multi-clock OPP tables
+Message-ID: <ayizfY-Mv3vCUgQg@vireshk-B250M-D3H>
+References: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
+ <20261218-opp_core-v3-2-5ec89ca51b4a@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,124 +100,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
- acquired for TDX mode
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-3-baolu.lu@linux.intel.com>
- <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-opp_core-v3-2-5ec89ca51b4a@amlogic.com>
 
-On 12/18/2026 3:42 PM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->> Subject: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
->> acquired for TDX mode
+On 18-12-26, 17:12, Chuan Liu via B4 Relay wrote:
+> From: Chuan Liu <chuan.liu@amlogic.com>
 > 
-> "Block certain host-side operations in TDX mode"
-
-Taken as is.
-
+> The cpufreq-dt driver currently changes frequency through
+> dev_pm_opp_set_rate(), which is intended for single-clock OPP tables.
 > 
->>
->> Once an IOMMU is in TDX mode, hardware ignores host writes to GCMD and
->> ECMD, so waiting for command completion would hang. Block GCMD and
->> ECMD
->> writes while an IOMMU is acquired for TDX mode.
+> For multi-clock OPP tables, use the first clock as the primary
+> frequency key to find the target OPP, and pass the complete OPP to
+> dev_pm_opp_set_opp(). This lets the OPP core configure all clocks
+> through the OPP table's config_clks callback.
 > 
-> let's list all locked registers then explain why some need special treatment
-> while others don't.
-
-Sure. I will explain it in this way:
-
-TDH.IOMMU.SETUP requires the following IOMMU register configuration and
-locks it while the IOMMU is in TDX mode:
-
-- GCMD: Translation and queued invalidation must be enabled, and can't
-   be disabled.
-- RTADDR: The root table must be in scalable mode with no TDX KeyID in
-   its address, and can't be changed.
-- PMEN, PLMBASE/PLMLIMIT, PHMBASE/PHMLIMIT: Protected memory regions
-   must be disabled, and can't be enabled.
-- ECMD: No command may be in progress. All ECMD writes, including
-   performance monitoring commands, are ignored afterwards.
-
-intel_iommu_tdx_acquire() already checks that translation, queued
-invalidation and scalable mode are enabled. The root table is only set
-up during boot and never changes afterwards. Protected memory regions
-are disabled when the intel-iommu driver takes over the IOMMU and are
-never used afterwards, so they always stay disabled in TDX mode. So
-RTADDR, PMEN and the PMR base/limit registers need no handling.
-
-GCMD and ECMD need special handling. The driver waits for hardware to
-complete each GCMD and ECMD write, which never happens when the write is
-ignored.
-
-...
-
+> Keep the existing dev_pm_opp_set_rate() path for single-clock OPP
+> tables. Use dev_pm_opp_get_clk_count() to select between the two
+> paths.
 > 
->>
->> Use register_lock to serialize GCMD/ECMD writes with tdx_acquired state
->> changes, blocking GCMD writes whenever tdx_acquired is set:
->>
->> - Write-buffer flushing is the only GCMD write on the runtime DMA map
->>    path, and only old hardware needs it. Reject acquisition in
->>    dmar_tdx_acquire() when write-buffer flushing is needed instead of
->>    checking on the runtime map path.
->>
->> - intel_iommu_shutdown() is an exception: normal shutdown and kexec exit
->>    TDX mode earlier via syscore_shutdown() and TDX shutdown, so clear
->>    tdx_acquired there to let translation shut down.
->>
->> - TDX disables S3 after syscore suspend runs, so iommu_suspend() can
->>    still be reached; return -EBUSY early if any IOMMU is acquired so
->>    syscore_suspend() aborts before touching hardware.
->>
->> - Other GCMD writes only occur during init or hotplug, neither of which
->>    can run while an IOMMU is acquired. Guard those paths with
->>    WARN_ON_ONCE().
->>
->> The IOMMU PMU is the only ECMD user and issues enhanced commands
->> from
->> perf callbacks that cannot fail. Simply rejecting ECMD calls once TDX
->> mode is active could leave active events stuck or unstoppable. Instead,
->> dmar_tdx_acquire() unregisters and frees the PMU before
->> TDH.IOMMU.SETUP (detaching any live events), and ecmd_submit_sync()
->> guards against unexpected calls with WARN_ON_ONCE() and -EBUSY.
+> Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+> ---
+>  drivers/cpufreq/cpufreq-dt.c | 27 +++++++++++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
 > 
-> this should really be split into multiple patches with each fixing a
-> single path, with a clear explanation for each.
-> 
-> after all violating paths are fixed then come with the rest of this patch
-> to warn on undesired operations.
+> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+> index 7d5079fd1688..10189b66c310 100644
+> --- a/drivers/cpufreq/cpufreq-dt.c
+> +++ b/drivers/cpufreq/cpufreq-dt.c
+> @@ -31,6 +31,7 @@ struct private_data {
+>  	struct device *cpu_dev;
+>  	struct cpufreq_frequency_table *freq_table;
+>  	bool have_static_opps;
+> +	bool have_multi_clks;
+>  	int opp_token;
+>  };
+>  
+> @@ -51,9 +52,23 @@ static struct private_data *cpufreq_dt_find_data(int cpu)
+>  static int set_target(struct cpufreq_policy *policy, unsigned int index)
+>  {
+>  	struct private_data *priv = policy->driver_data;
+> -	unsigned long freq = policy->freq_table[index].frequency;
+> +	struct dev_pm_opp *opp __free(put_opp) = NULL;
+> +	unsigned long freq = policy->freq_table[index].frequency * 1000UL;
+>  
+> -	return dev_pm_opp_set_rate(priv->cpu_dev, freq * 1000);
+> +	if (!priv->have_multi_clks)
+> +		return dev_pm_opp_set_rate(priv->cpu_dev, freq);
+> +
+> +	/*
+> +	 * The cpufreq freq table is built from the OPP key, which is the
+> +	 * rate of the first clock. Look up the target OPP using the first
+> +	 * clock's rate, then let dev_pm_opp_set_opp() program all clocks
+> +	 * of the OPP via the OPP table's config_clks callback.
+> +	 */
+> +	opp = dev_pm_opp_find_freq_ceil_indexed(priv->cpu_dev, &freq, 0);
+> +	if (IS_ERR(opp))
+> +		return PTR_ERR(opp);
+> +
+> +	return dev_pm_opp_set_opp(priv->cpu_dev, opp);
 
-Sure. I will split it into the following patches:
+Why can't we have the same path for both single/multi clk case here ?
+What about using find_freq_ceil followed by set opp for all cases ?
 
-- Reject TDX mode if write-buffer flushing is required
-- Remove the IOMMU PMU while in TDX mode
-- Fail suspend while an IOMMU is in TDX mode
-- Clear TDX acquired state on shutdown
-- Block certain register writes in TDX mode
-
-Thanks,
-baolu
+-- 
+viresh
