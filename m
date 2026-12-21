@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874579;
-	b=aGfWem6K4N3TxX6qm6x1KJc4jUp6vaXyTRiBUW7Q+Y4986tlVYK7m0r3NQVyy3rnBLSH
-	 UEOMplRTM3rxdJLVaQBpUNSFMj2r5GZrJBMcA9y/DZq/B28/mi+iGOSfUk9lywbcOXDqu
-	 jEXgdEheNXDvdjE3qFxdp+AOv/4QWlnzuxbJsMmFYWubGBgUTnok60dJWt96Soy9aoVNA
-	 hX26+r9pDhAAGEMcmzMIVJ2PCgkK4W08P6AIAvbc32/9oB77h+34NWYjW+/fmb/bVvx3N
-	 KRruJefSvfEwRIJezVkJ2GAFoF1x16zVb38ClU4zV63VT68oxoPaE5ZYY1DRTlCPa+w==
+	t=1797874586;
+	b=c+d2UfJDiblmS9qTsuF/CXkFMA6UdJRsiDq4omdTAPLuSGXRCLBrd/SBELHq6a28mGbF
+	 sJGxH4rBdcagvbCq7M69cHi6D0nN7nLfDzZ19a3J0ivcWvlMWrGluq/CyJSLNdYpr2Tll
+	 mmunKyG4ivmbGNwyt73YrbB0028lKyti6pLKWJy3TFIGtEHNuztQ8VDbps6YFeG2y3tjY
+	 oYTZdqPWT9DIEJyRVo1fwuLaLHB/wY0rnthdXEZ1bOJQ4wz/jEfU05Kq7XN4prBdhdc9r
+	 B4FTVy/dYGLPkjXQE76Gqs8orXKd9/1GDJmoA0tBwk6zFaGTxniA7IpjD1gQjSwSABQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KAU+CLXDnkpjruRS/4+XsYqC+JC5jXdG5j5Op295GVk=;
-	b=s/tGNhsirrtrYYvKaCD1+uosp08/GNuVU2gOHNUDyWl5/fJXHPu3rBMAFxz5bdcrorAX
-	 1PztBOxppWz6b/yQ5hprbkdNz46vQpJu94sxT1PCMPmO0qSR9TpjcLZuf1cTZTXA6xEXe
-	 eqZ78ody1VGj67leEUsl8yUgwGB3N0RayYgVoBGOTYKbuM1Tb1bI5QST4X9XwKuy6tDQo
-	 WCVb8yVeJVrXQ6dskbJ+MRJLQzX9S1oZDl04bwNVsQzzBnXibVi+g5lgjXd8cdc9M+VRA
-	 1HTUZFHdcD4vJGw15DmsOOUS3+vZjaVu70PJu7I1JheAI7vYlTGNZoTwHqrjVRtFemQ==
+	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
+	b=t20TiHV+rn3DxyvtWx/cgZBlCTkgxYgMw2uzsMeypaSNNSS3oXuYTi5GHsW28HfUviLG
+	 sTEKlm0YOTUCWPAN6feSvw8p+OqQ6kPkxozHoCjmhlgfF6PbwJIVo3lXrcGp0L6KldhLV
+	 hCaWzQPgtMzl7e+JPKGVQXJ7ZlVmgUY4K86cK06WMBXrh6uf1Nl4SbXxuH6e2m3y6ucbr
+	 C50wPz5pE+JguhZr1XhKXZDXDNf6WiKEeloiqlwrSDYpljPVDDDVz96nUKFYT7vfKEh2F
+	 9eo4rtWzvBJJH71yV7f3Ji+ctRKoX4YtLlFji27P5C1EsVB/JlWwRHdt8kQl8js/upw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4Ennr68;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E4960AE6F1;
-	Mon, 21 Dec 2026 17:36:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B008B612EB0E;
+	Mon, 21 Dec 2026 17:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4Ennr68
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487851F000E7;
-	Mon, 21 Dec 2026 17:36:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0BF1F000DC;
+	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874578;
-	bh=KAU+CLXDnkpjruRS/4+XsYqC+JC5jXdG5j5Op295GVk=;
+	s=k20260515; t=1797874586;
+	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O4Ennr68BnK9SdgC8uYXwJsp3L432zA71/Fml8Q7VG8vRxY+6vBnEn5v5pIA7APmp
-	 h7Lt8UIl55sIEyA/Rp4/feVaGBScxVRrpIldOYylLuITdzdoLaegja3uF69vCbu8/P
-	 tMOVS2WRWSxEcM2DEoCgivhZ6hwfpenOujl2HbHFxB+vVCaYttXMhZaJIQDRieSCME
-	 I8tP5am0YspSDpKU8Liy961oGhmu1+JYbDbV9vr91xfZdnaYPTf01YbH6DfdzJyqkM
-	 ubP8tP7TW6Xe1BzjqsFqENzJgGFS8gcRZPYViXn3/SUWzjxxNmZEICrQCCjmdYDCJO
-	 qtH6vmu8qJy8g==
+	b=dgbcJcnel9fuLT+ghXNAR/KlzRv7p7SPhWzmosDhdaCxsHPXG4/Lne3zDEiO00wpF
+	 dNsARrqnyoy5VMBF0EAR0xIZNyqDcjcujBbYfVUqPHJiPSfqyJnqa6Hd/wzsipRRG4
+	 Vvm/nToAoO5fFX+2Sg6TsdygWkXzSNbPRFsyqBLvy0A1QxIr3ij9WNDF6ymXGyhBrL
+	 wX9L8vbrNoDO+kItUiTqIRRN2cCEMrsW+8ukzrIsGkKmf4Koctbr9A5LH9/RLVIHFI
+	 l4emMQj2QkKKsw7d+CzzQJKOWmsdQK9FGRidzChi+iS6iPE25rm3tHTjHv1yX9x1X8
+	 i6hr9AIe7kAfA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pauli Virtanen <pav@iki.fi>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-bluetooth@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] Bluetooth: L2CAP: take lock for l2cap_chan_del in l2cap_ecred_rsp_defer
-Date: Mon, 21 Dec 2026 12:01:01 -0500
-Message-ID: <20261221171316.1184659-746-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: fix integer overflow in INI dump size calc
+Date: Mon, 21 Dec 2026 12:01:05 -0500
+Message-ID: <20261221171316.1184659-750-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,397 +76,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pauli Virtanen <pav@iki.fi>
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-[ Upstream commit dc1ddc65f06df44dfcfe51955c82a132acb3ab8d ]
+[ Upstream commit 56fe437aef2dc9bd37ad2b0abd9404a65d69e102 ]
 
-l2cap_ecred_rsp_defer() calls l2cap_chan_del without holding chan->lock,
-which ends up calling ops->teardown() with wrong lock context.
+The INI debug dump get_size handlers compute the region size as
+hdr_size + ranges * (size + sizeof(range)) using u32 arithmetic.
+Both the per-range size and the number of ranges originate from
+debug TLVs with no upper bound, so the multiplication and additions
+can overflow u32. A small value passes the
+size < sizeof(*header) check in iwl_dump_ini_mem_prep().
 
-Fix by taking chan->lock in l2cap_ecred_rsp_defer().  AB-BA deadlocks
-between sibling l2cap_chan are avoided here via requiring l2cap_conn::lock
-to serialize all nested l2cap_chan locking on same nesting level.
+Add the size computation in each handler using
+check_add_overflow()/check_mul_overflow() and return 0 when the
+result would overflow. For the block handler the variable per-pair
+sizes are summed with check_add_overflow() before computing size,
+since that accumulation can overflow on its own.
 
-In current code, there is no nested l2cap_chan locking on same nesting
-level, so we can add this new requirement.
-
-Also return early from  __l2cap_ecred_conn_rsp_defer() if chan did not
-have FLAG_DEFER_SETUP, as then no RSP shall be sent for it, to make sure
-SMP channels are excluded.
-
-Also hold chan reference over l2cap_chan_del(), in case chan_l reference
-was the last.
-
-Signed-off-by: Pauli Virtanen <pav@iki.fi>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-4-8
+Link: https://patch.msgid.link/20260921233730.0644f76cd8af.Id0d26b11fcdb33a5eff7824343caa6dc23385fd5@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "Bluetooth: L2CAP: take lock for l2cap_chan_del in
-l2cap_ecred_rsp_defer" go to 7.3.y?
+**Phase 1: Commit message forensics**
 
-The local tree is **v7.3.6**. The commit is mainline dc1ddc65f06df,
-first in v7.4-rc1. It is patch 1/4 of Pauli Virtanen's "part 2 of
-l2cap_conn::chan_l locking fixes".
-
-The verdict is yes. 7.3.6 already carries the earlier fixes from this
-locking work. Two of them say in their changelogs that this function was
-left for a separate fix, and this commit is that fix. It applies cleanly
-and builds without warnings.
-
-## Phase 1: Commit message
-
-- **1.1 Subject.** Subsystem `Bluetooth: L2CAP:`; verb "take lock". It
-  adds missing locking around `l2cap_chan_del()` on sibling ECRED
-  channels.
+- **1.1 Subject.** Subsystem `wifi: iwlwifi: fw:`, verb "fix". It claims
+  to fix u32 overflow in the INI debug-dump `get_size` handlers.
 - **1.2 Tags.**
-  - Signed-off-by: Pauli Virtanen (author) and Luiz von Dentz (Bluetooth
-    maintainer).
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3 Body.** `l2cap_ecred_rsp_defer()` calls `l2cap_chan_del()` on
-  each sibling channel without that channel's `chan->lock`. So
-  `ops->teardown()` runs in the wrong lock context. The commit:
-  - locks each sibling under `conn->lock`, which rules out AB-BA
-    deadlocks between siblings;
-  - returns early when the channel has no `FLAG_DEFER_SETUP`, so no
-    response is sent for it and SMP channels are never locked as
-    siblings;
-  - holds a reference across `l2cap_chan_del()`, in case the `chan_l`
-    reference was the last one.
-- **1.4 Hidden fix?** No. It openly fixes a race and lifetime problem.
+  - Signed-off-by: Shahar Tzarfati (Intel, the author) and Miri
+    Korenblit (the iwlwifi maintainer who applied it).
+  - Assisted-by: GitHub-Copilot.
+  - Link: patch.msgid.link/20260921233730.0644f76cd8af…
+  - There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+    stable tag.
+- **1.3 Body.** The region size is computed as `hdr + ranges * (size +
+  sizeof(range))` in u32 arithmetic. Both `size` and `ranges` come from
+  debug TLVs, and `size` has no upper bound. An overflow can produce a
+  small value that still passes the `size < sizeof(*header)` check in
+  `iwl_dump_ini_mem_prep()`. The fix computes the size with
+  `check_add_overflow()`/`check_mul_overflow()` and returns 0 on
+  overflow.
+- **1.4 Hidden fix?** No. It is an explicit memory-safety fix, and the
+  consequence (an undersized buffer followed by a large write) is only
+  implied in the message. I verified that consequence in Phase 2.
 
-## Phase 2: The diff
+**Phase 2: Diff analysis**
 
-- **2.1 Scope.** +64 lines across `l2cap.h` (a comment only) and
-  `l2cap_core.c`. Functions touched: `__l2cap_chan_close`,
-  `l2cap_ecred_rsp_defer`, `__l2cap_ecred_conn_rsp_defer`, plus a new
-  static helper `l2cap_chan_try_sibling_lock()`. Single-subsystem,
-  surgical.
-- **2.2 Before → after.**
-  - Before: siblings found through `__l2cap_chan_list_id()` had
-    `chan->ident` changed and `l2cap_chan_del()` called with no lock
-    held.
-  - After: each sibling is taken with `mutex_lock_nest_lock(&chan->lock,
-    &conn->lock)` and held by reference around the delete.
-  - `__l2cap_chan_close` gains `lockdep_assert_held`.
-- **2.3 Bug class.** Race (missing lock) plus a reference-lifetime
-  problem. `l2cap_chan_del()` drops the `chan_l` reference and then
-  still reads `chan->conn`, `conf_state`, `mode` and `tx_q`.
-- **2.4 Fix quality.**
-  - The new nesting rule is guarded by two `WARN_ON_ONCE` checks: same
-    `conn`, and the sibling's nesting level is no higher.
-  - The lock order stays conn → chan → sk.
-  - The risk is low, provided every caller already holds `conn->lock`
-    and `chan->lock`. That is verified in Phase 5.
+- **2.1 Scope.** One file, `fw/dbg.c`, +31/−6. Three functions change:
+  `iwl_dump_ini_mem_get_size()`, `iwl_dump_ini_mem_block_get_size()` and
+  `iwl_dump_ini_mon_dbgi_get_size()`. This is a surgical, single-file
+  change.
+- **2.2 Before and after.** Each handler used to return a possibly
+  wrapped u32. Now each one returns 0 if any add or multiply overflows.
+  If nothing overflows, the result is exactly the same as before,
+  because the operations happen in the same order.
+- **2.3 Mechanism.** This is an integer overflow that leads to a heap
+  buffer overflow. I confirmed the path in this tree:
+  1. `iwl_dump_ini_mem_prep()` calls
+     `vzalloc(sizeof(*entry)+sizeof(*tlv)+size)` with the wrapped size.
+  2. `iwl_dump_ini_mem()` then calls `ops->fill_range()`.
+  3. For the device-memory regions, `iwl_dump_ini_dev_mem_iter()` calls
+     `iwl_trans_read_mem_bytes_no_grab(..., range->data,
+     le32_to_cpu(reg->dev_addr.size))`. That writes the full, unwrapped
+     size into the small buffer.
+  4. The `WARN(range_size > free_size)` check runs only after
+     `fill_range()` has written, so it does not prevent the overflow.
 
-## Phase 3: Git history
+  Example: `dev_addr.size = 0xFFFFFFF4`. Then `size + 12` wraps, the
+computed region size becomes just the header size, and the check passes.
+- **2.4 Quality.** The fix is obviously correct. Returning 0 is the
+  existing "skip this region" path that `mem_prep` already handles.
+  Regression risk is minimal, because the results for non-overflowing
+  values are unchanged.
 
-- **3.1 Blame.** The unlocked `l2cap_chan_del()` comes from
-  9aa9d9473f155 (v6.3-rc4) and the ECRED code built on top of it. It is
-  present in 7.3.6.
-- **3.2 Fixes: tag.** None. The relevant context is the companions
-  already in 7.3.6:
-  - 8d17ace61a306 ("take chan->lock for l2cap_chan_add/ready/del",
-    upstream 385c0829e09e) says: "except in l2cap_ecred_rsp_defer()
-    which needs separate fix as it needs lock nesting".
-  - 878dd63b28288 ("hold conn->lock for __l2cap_ecred_conn_rsp_defer",
-    upstream 32d86e048d8e) says: "The code should also take
-    l2cap_chan_lock() for sibling channels, but that needs separate fix
-    due to lock nesting."
-- **3.3 Related commits.** The following are in 7.3.6 (`v7.3..HEAD`):
-  - 0683a0908174a, 1989a5a1ccb94, 5d038717af81b, 6dbe2ac00eb33,
-    060e9a01535da, 6b5ec0f50f5fa
-  - d3afd7803f9bc, which is patch 4/4 of this same series
-  - 6lowpan b47753eebca84 and 64a6dc07805ed
+**Phase 3: Git history**
 
-  Patches 2/4 and 3/4 add annotations only. They are not needed.
-- **3.4 Author.** Pauli Virtanen is a regular Bluetooth contributor and
-  wrote this whole locking series. It was applied by the maintainer.
-- **3.5 Dependencies.** The patch needs `context_unsafe`,
-  `__cond_acquires(true, …)`, `__must_hold`, the atomic `chan->nesting`
-  field and `mutex_lock_nest_lock`. All exist in 7.3.6. The absent
-  mainline commits 889dfdde79e27 (list-lock annotations), 6098ed784e2ca
-  (restructure for static analysis) and 5ccdbf71f1e5e (removes the
-  unused `l2cap_chan_close`) make no runtime difference. The patch
-  applies standalone.
+- **3.1 Blame.** The code comes from 8d534e96b5000a and c9fe75e9f34704
+  (Shahar S Matityahu, 2018–2019), 66125c42fd59b4 (2023), and
+  34bc27783a31a0 for the dbgi handler (2022). So the bug is old and is
+  present in this tree.
+- **3.2 Fixes: tag.** None to follow.
+- **3.3 Related commits.** Upstream this is 56fe437aef2dc (first in
+  next-20261014, v7.4 merge window). It is patch 6/15 of the "iwlwifi
+  updates 2026-09-21" series. That series has related hardening patches:
+  - ef292778d590e "validate TLV length before reading fields"
+  - 90f99edd71697 "validate txq_id in txq_disable"
+  - 5450e8b28cb4b "validate dram_alloc_id from debug TLV"
+  - 1f602dd4678ab "Don't allocate a DRAM buffer with an invalid ID"
 
-## Phase 4: Mailing list
+  None of these is in this tree and none has a stable tag. This patch
+does not depend on any of them.
+- **3.4 Author.** Intel iwlwifi developer; applied by the iwlwifi
+  maintainer.
+- **3.5 Prerequisites.** None. `git apply --check` on v7.3.6 succeeds
+  cleanly. `check_add_overflow` and `check_mul_overflow` exist in
+  `include/linux/overflow.h` in this tree.
 
-- **4.1 Thread.** `b4 dig` found the series at
-  `24ff07854c80…pav@iki.fi`: v1 of "part 2", a rebase of the earlier
-  16-patch series. There were no NAKs.
-  - The author's only reply rebuts an automated review comment about
-    annotations on `l2cap_ops` callbacks.
-  - The patchwork bot confirms it was applied.
-- **4.2 Recipients.** linux-bluetooth plus Marcel Holtmann and Luiz von
-  Dentz (maintainers).
-- **4.3 Bug report.** No reporter on this patch. Companion 8d17ace61a306
-  carries Reported-by: Eulgyu Kim and Jaeyoung Chung.
-- **4.4 Series.** Patch 1/4. 4/4 is already in 7.3.6; 2/4 and 3/4 are
-  annotations only.
-- **4.5 Stable.** A lei search found no stable-list discussion.
+**Phase 4: Mailing list**
 
-## Phase 5: Callers and reachability
+- **4.1 Original thread.** `b4 dig` found the submission as [PATCH
+  iwlwifi-next 06/15]. There was only one revision (v1). The thread mbox
+  has 16 messages: the cover letter plus the 15 patches, with no review
+  replies, NAKs or stable nominations.
+- **4.2 Reviewers.** The patch was posted to linux-wireless by the
+  maintainer. There is no separate review.
+- **4.3 Bug report.** There is no Reported-by. The bug was found by code
+  audit, AI-assisted.
+- **4.4 Series.** Covered in 3.3. This patch is standalone.
+- **4.5 Stable list.** A lei search found only the original posting and
+  no stable discussion.
 
-- **5.1 Functions.** `l2cap_ecred_rsp_defer` and
-  `__l2cap_ecred_conn_rsp_defer`; `__l2cap_chan_close` gets an
-  assertion.
-- **5.2 Callers of `__l2cap_ecred_conn_rsp_defer`.**
-  - `l2cap_sock_defer()`, reached from recvmsg. It takes conn and chan
-    locks through `l2cap_chan_lock_conn()` and only calls the function
-    when `have_conn` is set.
-  - `l2cap_chan_ecred_connect_reject()`, from `__l2cap_chan_close`.
-- **Callers of `__l2cap_chan_close`.** All hold `conn->lock` plus
-  `chan->lock`:
-  - `l2cap_chan_timeout`
-  - `l2cap_chan_close_unlocked`
-  - `l2cap_conn_start`, reached from `l2cap_info_timeout` (explicit
-    lock) or from signalling receive under `conn->lock` (`l2cap_core.c`
-    lines 7317 and 8023)
-  - `l2cap_check_encryption`, from `l2cap_security_cfm`, which takes
-    `conn->lock` and the chan lock
+**Phase 5: Semantic analysis**
 
-  The exported `l2cap_chan_close()` takes no lock but has no in-tree
-callers.
-- **5.3 Callees.** `l2cap_chan_del` → `ops->teardown`
-  (`l2cap_sock_teardown_cb` changes `chan`/`sk` state and calls
-  `bt_accept_unlink`), then `l2cap_chan_put`, `hci_conn_drop`,
-  `skb_queue_purge`.
-- **5.4 Reachability.** A remote peer sends an ECRED connection request
-  for several channels to a listener using DEFER_SETUP. Locally, recvmsg
-  triggers the deferred response or a channel gets refused. The siblings
-  are then deleted unlocked, while other paths may hold only that
-  sibling's `chan->lock`.
-- **5.5 Similar code.** The rest of the series fixed the other unlocked
-  call sites; this was the last one.
+- **5.1 Functions.** The three `get_size` ops changed.
+  `iwl_dump_ini_mem_get_size` is used by 6 region types and
+  `mem_block_get_size` by 2 (dbg.c ~1565–1640).
+- **5.2–5.4 Callers and reachability.** The call chain is
+  `iwl_dump_ini_mem_prep()`, reached from the INI dump on a firmware
+  error or a debug time point, or from the root-only debugfs dump. The
+  region TLVs come from the `.ucode` firmware file, parsed when
+  `enable_ini` is on, which is the default (`ENABLE_INI`). They can also
+  come from `iwl-debug-yoyo.bin`. `iwl_dbg_tlv_alloc_region()` validates
+  the id and type but does not bound `dev_addr.size`. An attacker would
+  have to control the firmware files, which needs root, so unprivileged
+  users cannot trigger this.
+- **5.5 Similar patterns.** The paging, txf and mon_dram `get_size`
+  handlers also do unchecked adds, but this patch leaves them alone.
 
-## Phase 6: This tree
+**Phase 6: Local tree**
 
-- **6.1 Buggy code present?** Yes; the code is identical to the patch
-  context.
-- **6.2 Apply.** `git apply --check` is clean, with line offsets only.
-- **6.3 Already fixed?** No. presence.sh reports it ABSENT for 7.3.
+- **6.1** The tree is v7.3.6. All three buggy expressions are present
+  exactly as in the patch's preimage.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this bug is present.
 
-## Phase 7: Subsystem
+**Phase 7: Subsystem**
 
-- **7.1** Bluetooth L2CAP: an important, remotely reachable protocol
-  stack.
-- **7.2** Very active; this locking series is landing in 7.3.y right
-  now.
+- **7.1** iwlwifi, the Intel Wi-Fi driver. It is IMPORTANT and widely
+  deployed on laptops.
+- **7.2** The driver is very active. This dump code has been stable
+  since 2018–2022.
 
-## Phase 8: Impact and risk
+**Phase 8: Impact and risk**
 
-- **8.1 Who is affected.** Users of Bluetooth LE with ECRED (enhanced
-  credit-based) channels and deferred setup.
-- **8.2 Trigger.** Multi-channel ECRED requests that are refused or
-  deferred. Initiated by a remote peer; the race window is real.
-- **8.3 Failure mode.** Unsynchronized teardown and state changes on a
-  channel, and a possible use-after-free after the last reference is
-  dropped inside `l2cap_chan_del()`. Severity HIGH; no concrete crash
-  report exists.
-- **8.4 Risk/benefit.** Benefit: medium-high, as it completes a series
-  7.3.y already carries. Risk: low, about 60 lines, locking guarded by
-  WARN checks, callers verified.
+- **8.1 Who is affected.** All iwlwifi users.
+- **8.2 Trigger.** It needs a malformed or corrupted firmware or debug
+  TLV with huge size fields, plus a dump being taken. That is rare in
+  practice and requires root to set up.
+- **8.3 Severity.** If triggered, it is a heap buffer overflow in a
+  vmalloc'd buffer: HIGH.
+- **8.4 Benefit vs risk.** The benefit is moderate: hardening against
+  out-of-bounds writes driven by the firmware file. The risk is very
+  low: 31 lines, results unchanged for valid input, and the existing
+  skip path is reused.
 
-## Phase 9: Synthesis
+**Phase 9: Synthesis**
 
-**For backporting:**
-- It is the explicitly promised follow-up to two fixes already in 7.3.6.
-- It fixes a remotely reachable race and lifetime bug.
-- Applies cleanly and builds cleanly.
-- The maintainer applied it, with no objections on the list.
+- **For backporting:**
+  - It closes a real kernel heap overflow, verified through
+    `dev_mem_iter`.
+  - The code has existed since 2018 and is in this tree.
+  - The fix is small, self-contained, obviously correct and applies
+    cleanly.
+  - It changes nothing for valid input.
+- **Against backporting:**
+  - Only a malformed or malicious firmware file (root-controlled) can
+    trigger it.
+  - There are no user reports and no stable nomination.
+- **Unresolved:** I did not compile-test it here; it only uses helpers
+  that exist in this tree.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (overflow leading to an out-of-bounds write).
+  3. Important: PASS (memory corruption), with the trigger limited by
+     privilege.
+  4. Small: PASS (+31/−6).
+  5. No new features: PASS.
+  6. Applies to this tree: PASS.
+- **Exception categories:** None apply.
+- **Decision:** This is a low-risk memory-safety hardening patch for a
+  widely used driver. Stable routinely takes this kind of fix for
+  firmware-TLV-driven out-of-bounds writes. The benefit outweighs the
+  near-zero regression risk.
 
-**Against:**
-- No reproducer or crash report.
-- It introduces a new lock-nesting rule, though guarded.
-
-**Unresolved:** no runtime or lockdep test was run.
-
-| Stable rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (mainline since v7.4-rc1, no
-follow-up Fixes: as of next-20261109) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS (race / UAF potential) |
-| 4. Small and contained | PASS (+64 lines) |
-| 5. No new features or APIs | PASS (only a new static helper) |
-| 6. Applies to this tree | PASS |
-
-No exception category applies.
-
-## Verification
-
-- [Phase 1] Read the full commit dc1ddc65f06df in linux-next/master. It
-  is an ancestor of v7.4-rc1.
-- [Phase 3] `git describe` gives v7.3.6. `git log v7.3..HEAD` shows
-  companion commits 8d17ace61a306 and 878dd63b28288, and their messages
-  defer this exact case to a separate fix.
-- [Phase 3] presence.sh: candidate, 889dfdde79e27, 6098ed784e2ca and
-  5ccdbf71f1e5e ABSENT; 385c0829e09e, 32d86e048d8e, b508a2a2d846,
-  115e6a21c88a and df5175dfcf48 PRESENT.
-- [Phase 3] git blame on `l2cap_ecred_rsp_defer`: origin 9aa9d9473f155
-  (v6.3-rc4), with later lines from b25120e1d5f2, 1c08108f3014 and
-  4ef05db5b08b.
-- [Phase 3] No commit in linux-next after the candidate references it.
-- [Phase 3] `git show 6098ed784e2ca`: a static-analysis restructure
-  only, no runtime change.
-- [Phase 4] `b4 dig -a` and the mbox: series 0/4, author reply, bluez
-  test bot, patchwork "applied". No NAKs.
-- [Phase 4] lei search: no stable-list thread.
-- [Phase 5] Read `l2cap_sock_defer`, `l2cap_chan_timeout`,
-  `l2cap_chan_close_unlocked`, `l2cap_info_timeout`,
-  `l2cap_security_cfm` and `l2cap_recv_acldata` / `process_pending_rx`.
-  All hold `conn->lock` and the chan lock when reaching the patched
-  code.
-- [Phase 5] `git grep`: `l2cap_chan_close()` has no in-tree callers.
-- [Phase 6] `context_unsafe`, two-argument `__cond_acquires` and
-  `atomic_t nesting` exist in 7.3.6. `git apply --check` is clean.
-- [Phase 6] Built `net/bluetooth/l2cap_core.o` with the patch in a
-  scratch worktree: gcc, W=1, BT/BT_LE/PROVE_LOCKING enabled, no
-  warnings or errors. Context analysis needs clang 23 or newer and was
-  not exercised. The worktree was removed afterwards.
-- UNVERIFIED: no runtime or lockdep test of the ECRED defer path was
-  run.
+**Verification**
+- [Phase 1] `git show 56fe437aef2dc`: tags are as listed above, with no
+  Fixes/Reported-by/stable.
+- [Phase 2] I read `iwl_dump_ini_mem_prep()`, `iwl_dump_ini_mem()` and
+  `iwl_dump_ini_dev_mem_iter()` in this tree. The `vzalloc` uses the
+  computed size, the `read_mem_bytes` uses the raw TLV size, and the
+  WARN check comes after the write.
+- [Phase 3] `git blame`: the lines come from
+  8d534e96b5000a/c9fe75e9f34704 (2018–19), 66125c42fd59b4 (2023) and
+  34bc27783a31a0 (2022).
+- [Phase 3] `git describe --contains`: next-20261014. The sibling series
+  patches are not in HEAD and have no stable tags.
+- [Phase 3] `git apply --check` on v7.3.6: clean.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: series 06/15, v1 only, 16
+  messages, no replies.
+- [Phase 4] lei lore search: only the original posting, nothing on
+  stable.
+- [Phase 5] `iwl-dbg-tlv.c`: `iwl_dbg_tlv_alloc_region()` does not bound
+  the size. The `enable_ini` default is ENABLE_INI, and region TLVs are
+  parsed from the firmware file and `iwl-debug-yoyo.bin`.
+- [Phase 6] `git describe HEAD` = v7.3.6, and the preimage code is
+  identical.
+- UNVERIFIED: no local compile test was done; the risk is low because
+  only existing overflow helpers are used.
 
 **YES**
 
- include/net/bluetooth/l2cap.h |  4 +++
- net/bluetooth/l2cap_core.c    | 60 +++++++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 37 +++++++++++++++++----
+ 1 file changed, 31 insertions(+), 6 deletions(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index 84d024900385d..ad2b0533c410e 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -764,6 +764,10 @@ enum {
-  * otherwise considers all channels equal and will e.g. complain about a
-  * connection oriented channel triggering SMP procedures or a listening
-  * channel creating and locking a child channel.
-+ *
-+ * Lock nesting of channels at the same nesting level is allowed if the channels
-+ * have the same l2cap_chan::conn and l2cap_chan::conn.lock is taken before the
-+ * nested locks. l2cap_chan_try_sibling_lock() must be used.
-  */
- enum {
- 	L2CAP_NESTING_SMP,
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 94bf24f103bc9..30f05fe8e5433 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -855,6 +855,8 @@ static void __l2cap_chan_close(struct l2cap_chan *chan, int reason)
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+index 6621ef9358bce..a314fabbf06dc 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+@@ -1016,8 +1016,16 @@ static u32 iwl_dump_ini_mem_get_size(struct iwl_fw_runtime *fwrt,
+ 	if (!size || !ranges)
+ 		return 0;
  
- 	BT_DBG("chan %p state %s", chan, state_to_string(chan->state));
- 
-+	lockdep_assert_held(&chan->lock);
+-	return sizeof(struct iwl_fw_ini_error_dump) + ranges *
+-		(size + sizeof(struct iwl_fw_ini_error_dump_range));
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size) ||
++	    check_mul_overflow(ranges, size, &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump),
++			       &size))
++		return 0;
 +
- 	switch (chan->state) {
- 	case BT_LISTEN:
- 		chan->ops->teardown(chan, 0);
-@@ -3977,6 +3979,7 @@ static void l2cap_ecred_list_defer(struct l2cap_chan *chan, void *data)
++	return size;
  }
  
- struct l2cap_ecred_rsp_data {
-+	struct l2cap_chan *locked_chan;
- 	struct {
- 		struct l2cap_ecred_conn_rsp_hdr rsp;
- 		__le16 scid[L2CAP_ECRED_MAX_CID];
-@@ -3984,11 +3987,42 @@ struct l2cap_ecred_rsp_data {
- 	int count;
- };
+ static u32
+@@ -1028,15 +1036,24 @@ iwl_dump_ini_mem_block_get_size(struct iwl_fw_runtime *fwrt,
+ 	struct iwl_fw_ini_addr_size *pairs = (void *)reg->addrs;
+ 	u32 ranges = iwl_dump_ini_mem_block_ranges(fwrt, reg_data);
+ 	u32 size = sizeof(struct iwl_fw_ini_error_dump);
++	u32 range_hdrs;
+ 	int range;
  
-+/* Lock @chan if it is not @locked_chan, and has same or lower nesting level.
-+ *
-+ * They must have the same chan->conn, and conn->lock must be held.
-+ *
-+ * Caller must ensure @chan has lock nesting level <= that of @locked_chan, as
-+ * nested locking of l2cap_chan of different levels is allowed also without
-+ * holding conn->lock.
-+ *
-+ * See l2cap.h for the global l2cap_chan locking rules.
-+ */
-+static bool l2cap_chan_try_sibling_lock(struct l2cap_chan *chan,
-+					struct l2cap_chan *locked_chan)
-+	__must_hold(&locked_chan->lock)
-+	__must_hold(&locked_chan->conn->lock)
-+	__cond_acquires(true, &chan->lock)
-+{
-+	if (chan == locked_chan)
-+		return false;
-+
-+	if (WARN_ON_ONCE(locked_chan->conn != chan->conn))
-+		return false;
-+
-+	if (WARN_ON_ONCE(atomic_read(&locked_chan->nesting)
-+			 < atomic_read(&chan->nesting)))
-+		return false;
-+
-+	mutex_lock_nest_lock(&chan->lock, &locked_chan->conn->lock);
-+	return true;
-+}
-+
- static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- {
- 	struct l2cap_ecred_rsp_data *rsp = data;
- 	struct l2cap_ecred_conn_rsp *rsp_flex =
- 		container_of(&rsp->pdu.rsp, struct l2cap_ecred_conn_rsp, hdr);
-+	bool locked;
+ 	if (!ranges)
+ 		return 0;
  
- 	if (chan->mode != L2CAP_MODE_EXT_FLOWCTL)
- 		return;
-@@ -4000,6 +4034,22 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 	    !test_and_clear_bit(FLAG_DEFER_SETUP, &chan->flags))
- 		return;
+ 	for (range = 0; range < ranges; range++)
+-		size += le32_to_cpu(pairs[range].size);
++		if (check_add_overflow(size, le32_to_cpu(pairs[range].size),
++				       &size))
++			return 0;
++
++	if (check_mul_overflow(ranges,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &range_hdrs) ||
++	    check_add_overflow(size, range_hdrs, &size))
++		return 0;
  
-+	lockdep_assert_held(&rsp->locked_chan->lock);
-+	lockdep_assert_held(&rsp->locked_chan->conn->lock);
-+
-+	l2cap_chan_hold(chan);
-+
-+	locked = l2cap_chan_try_sibling_lock(chan, rsp->locked_chan);
-+
-+	/* Cannot occur: PARENT channels do not appear in chan_l, and SMP
-+	 * channels never have FLAG_DEFER_SETUP.
-+	 */
-+	if (context_unsafe(!locked && chan != rsp->locked_chan))
-+		goto done;
-+
-+	lockdep_assert_held(&chan->lock);
-+	lockdep_assert_held(&chan->conn->lock);
-+
- 	/* Reset ident so only one response is sent */
- 	chan->ident = 0;
- 
-@@ -4012,6 +4062,12 @@ static void l2cap_ecred_rsp_defer(struct l2cap_chan *chan, void *data)
- 		rsp_flex->dcid[rsp->count++] = cpu_to_le16(chan->scid);
- 	else
- 		l2cap_chan_del(chan, ECONNRESET);
-+
-+done:
-+	if (locked)
-+		l2cap_chan_unlock(chan);
-+
-+	l2cap_chan_put(chan);
+-	return size + ranges * sizeof(struct iwl_fw_ini_error_dump_range);
++	return size;
  }
  
- void __l2cap_ecred_conn_rsp_defer(struct l2cap_chan *chan)
-@@ -4023,11 +4079,15 @@ void __l2cap_ecred_conn_rsp_defer(struct l2cap_chan *chan)
+ static u32
+@@ -1112,8 +1129,16 @@ static u32 iwl_dump_ini_mon_dbgi_get_size(struct iwl_fw_runtime *fwrt,
+ 	if (!size || !ranges)
+ 		return 0;
  
- 	if (!id)
- 		return;
-+	if (!test_bit(FLAG_DEFER_SETUP, &chan->flags))
-+		return;
- 
- 	BT_DBG("chan %p id %d", chan, id);
- 
- 	memset(&data, 0, sizeof(data));
- 
-+	data.locked_chan = chan;
+-	return sizeof(struct iwl_fw_ini_monitor_dump) + ranges *
+-		(size + sizeof(struct iwl_fw_ini_error_dump_range));
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size) ||
++	    check_mul_overflow(ranges, size, &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_monitor_dump),
++			       &size))
++		return 0;
 +
- 	data.pdu.rsp.mtu     = cpu_to_le16(chan->imtu);
- 	data.pdu.rsp.mps     = cpu_to_le16(chan->mps);
- 	data.pdu.rsp.credits = cpu_to_le16(chan->rx_credits);
++	return size;
+ }
+ 
+ static u32 iwl_dump_ini_txf_get_size(struct iwl_fw_runtime *fwrt,
 -- 
 2.53.0
 
