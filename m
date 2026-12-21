@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873213;
-	b=wjNV0ZVnT5Kgpx3LbRPgwLWSdLMH9fZ4QyabyD8qp7ll9QoObiGEFrjSDLSrgAGy+mki
-	 wKTTIgFmym9gjW1sEdq91sPZ+WPAK6OH0q8Jm0UFXT1UzzggT8Ou46MWdmGDZp8QO87qd
-	 70qI63y0u46haCc2uY0GcFgiJL9RmtGsbrN2FjzNgM1z588348QFWHEvbVymcrJyQh85m
-	 8GwlbLHKsZ86zudaKSBbBx3K2rhUoNX1dtmDpeLXsEXbNcdjMfKuYppjh6I3VzWiLKrL3
-	 ZyvdFOVkcsiX42hsUNG+C2WvRGI3bh59ZmPZr/7dVcflyiiI9/tIlgbza9EikrX99Cg==
+	t=1797873218;
+	b=zF5oi7/WBIy85C1TtHTmb3HkkPegnkRBTRWNW8KwtJFrUa8ntcaftVZ73JeMFB/VzfvQ
+	 HqKDwxQdvFEGONEhLf3h2r12t9Zv7QB0RWs5oPArUObvlW+FB74cVjPA8gmm2xlCCQuDv
+	 iur458Yn36wVQYgUr/P8RLh9J3wUpqu2WU2N4Zygq2IGM1gFa0AaafaDyMH5RvkPDE3zo
+	 +myxcBGp7MBZozheHTr57jsWbwIo8nktncNK110AMLd6w7y/ZWKHc0tPXwoGstWPU4t/E
+	 SbsvHhw+nnYlXcqUJzyF7uGJPaHyv5hBvY0oMlNjWSU7n8IVljEWp5tE8qYE3E/9cQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
-	b=A0hq6V+5lJkyX4PYzldUxiOZWpm2vmgrNHC4UhekYUSSzc3x9APwmLnpOmqnprzkSbfM
-	 KfjjVP4OvYTyfqYYKjd78Xovr4SRlu5z/XuAL3bAHHPnyyyco/d45b5JaCuyieEtOw1GR
-	 mM1iLki6wuoWJc7/xAZhIY8IPblE4AxzNbVmY2yNgdhN3wHXmUKJ+9YypPqsFVBglNHwb
-	 1C+TBg59iPcklZ3laLn8pqbKgQ5tWfXJll7N6g7gv7M26M9sszdfuLzzBrm8ZxfV8EfWu
-	 qcn0WOXUCF/BP5yiYIj7IbtpQvn2WVapFYp+olZLeUwXIi3rOWBTt6Tg1rJI6E8Hm4Q==
+	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
+	b=4S8fRFPNFXAC1IxtpnOqWz+LlDpt74T1ezEZkI0/DY8Y0McWGvsEeE4tq0b1VR8UeRr5
+	 bye6jhhoScJqQKxJdTrBQwAvrYCy10tj24kquI4Nku9nsVtsf0LcFSwIgf2RnJONgfYS0
+	 TgnIWGOXS1rr8fK7hTvfpzY88xBEujAUWnoLUr7bvji0+IHSEebUbEJcmRAVr1IBNBvhD
+	 RlnPvNrzC4LQCVEdgAX4r3UKtrVEZa7RjoqMjfrpgVEnpOtcPsXtliG3yHrsltHu3mC8l
+	 mjl+XnUPeSN6Z4l0IPqIGcki8XA2Gb9++2x4w1QIyV/9Qh4FqPzVtCmF+6PlszoU0pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GctI/CGs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1C1606A339;
-	Mon, 21 Dec 2026 17:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9639F606A31A;
+	Mon, 21 Dec 2026 17:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF361F00AE7;
-	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GctI/CGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E2C1F000E7;
+	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873212;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
+	s=k20260515; t=1797873218;
+	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+IR27RpWGfxiL/v15j9Nu2IBCeIqzXhGVIpNJdY3h4PjxIVFPq4rCHk4yskiIPoG
-	 nGlNG2sAN7Ueo4WxUp+vUsOpDLdNrmH8WzrsxVLOaR9eTPaf0k4z42uJrZUsXdbdI9
-	 VwDlngh/Yy/qZMXi2eYMI9ltmtdN1VVUwXVDy3uw65/VQQUbOJ4JrZOgLmgNxQr529
-	 HrYCl7dwmJpYmjMQEZSM8v5rrq3YCEIa7ICDCcBmvPiIMz9lREsLutA+YlacDKVMYW
-	 j+90qcLD3xfuuxXhVG51ePj5mwH08cw2C9JzqknIcwhh0LELDfDxwWJHDcUnOrJeGI
-	 DkbINLORpJhqg==
+	b=GctI/CGsjKgRor4BEw87d2P5TC46xNteDZ7wzG9MFGveTBRiBIRe+5h9tuI/K42U0
+	 nX3lcGKMWZu5SFBE+hA43M3nR6GFe58+me+UpIbMbEMPXSzJNqpphzp0qCwkqx3fbU
+	 WNKCW0RETgCgVSZsmy+mBA7ZeSM/dZHolwy/NcNbaU2yFsZes+/HZ4a2g2Kz53RAA9
+	 hwemfOzhTwlEm2pkSMOYyhZJFcWHgRlQRfFbvLY+DjHwyU5gia2R99WDPMOG/JWBo8
+	 mhUTooUT9KjolarK3LawH+Ai5VZQwwvb02ukNWMDznoCHuSJtEEdilQiReOocxnoIE
+	 nnnA5e7FdpCfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Michal Luczaj <mhal@rbox.co>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-doc@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	martin.lau@linux.dev,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-doc: inform that '@' applies to other fields
-Date: Mon, 21 Dec 2026 11:48:45 -0500
-Message-ID: <20261221171316.1184659-10-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf: Fix "unresolved symbol tcp_request_sock" build error
+Date: Mon, 21 Dec 2026 11:48:48 -0500
+Message-ID: <20261221171316.1184659-13-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,265 +77,275 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Michal Luczaj <mhal@rbox.co>
 
-[ Upstream commit 5fccf2b932d6bfbf5340d9087b533f6821d6d9bc ]
+[ Upstream commit 22bc1ef8ac8244eb260529215d82217fd757830d ]
 
-The '@' sign applies to struct members, union members, and enum
-values as well as function parameters. Document that.
+CONFIG_WERROR=y CONFIG_NET=y CONFIG_INET=n build fails:
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260911184213.4143776-1-rdunlap@infradead.org>
+    WARN: resolve_btfids: unresolved symbol tcp_request_sock
+    Failed to generate BTF for vmlinux
+    Try to disable CONFIG_DEBUG_INFO_BTF
+    make[2]: *** [scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
+    make[1]: *** [.../Makefile:1379: vmlinux] Error 2
+    make: *** [Makefile:248: __sub-make] Error 2
+
+Handle it in the style of commit d82a532a6115 ("bpf: Fix "unresolved
+symbol" build error with resolve_btfids"): force BTF generation.
+
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-8-7c0bad1ad036@rbox.co
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The documentation correction in `5fccf2b932d6` should be backported to
-the checked-out **Linux v7.3.6** tree. Its guide says `@name` denotes a
-function parameter. I ran this tree’s kernel-doc on four examples and
-verified that it also formats struct members, union members, and enum
-values exactly as the patch describes. The patch applies cleanly and
-changes one sentence.
+Backport `22bc1ef8ac824` to the checked-out **Linux v7.3.6** tree. I
+reproduced the failure on that exact source. The unpatched build stopped
+because `resolve_btfids` could not resolve either `tcp_request_sock` or
+`inet_request_sock`. With only the candidate applied and the same
+`.config`, `vmlinux` linked successfully, both BTF IDs resolved, and the
+`.text` section of `net/core/filter.o` was byte-for-byte identical.
+[Unpatched build log](/tmp/tcp-req-btf.7PVCamCE/before.log) · [Patched
+build log](/tmp/tcp-req-btf.7PVCamCE/after.log)
 
-### Phase 1 · Commit message
+## Verification
 
-- **1.1 Record:** Subsystem `docs: kernel-doc`. The action verb is
-  “inform.” The stated intent is to document the other meanings of `@`
-  in kernel-doc descriptive text.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Randy
-  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
-  <corbet@lwn.net>`, and `Message-ID:
-  <20260911184213.4143776-1-rdunlap@infradead.org>`. There are no other
-  trailers.
-- **1.3 Record:** The author identifies an omission in the guide and
-  names the three missing cases. The message reports no crash, build
-  failure, affected release, or user incident.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden implementation fix.
+### Phase 1 — Commit message
 
-### Phase 2 · Diff
+- **1.1 Record:** `bpf` is the subsystem and `Fix` is the action. A
+  path-limited `git log` and `git show` identified `22bc1ef8ac824` as
+  the commit matching the supplied subject and diff.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Michal
+  Luczaj <mhal@rbox.co>`, `Signed-off-by: Alexei Starovoitov
+  <ast@kernel.org>`, and `Link:` to the original submission. There are
+  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20261107-sockmap-update-limit-
+  iter-v3-8-7c0bad1ad036@rbox.co)
+- **1.3 Record:** The author supplied the build diagnostic, the
+  `WERROR=y`, `NET=y`, `INET=n` configuration, and the failing `vmlinux`
+  target. The message names no affected release. It cites `d82a532a6115`
+  as a precedent for forcing type emission.
+- **1.4 Record:** This is an explicit build fix. The reported failure
+  and the changed statements concern the same missing BTF type.
 
-- **2.1 Record:** One file, `Documentation/doc-guide/kernel-doc.rst`,
-  with two lines added and one removed. One prose hunk changes. No
-  function is modified.
-- **2.2 Record:** The `@parameter` entry formerly named only function
-  parameters. The replacement also names struct members, union members,
-  and enum values. It preserves the explanation that `@` provides
-  formatting without creating a cross-reference. [Local
-  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:424)
-- **2.3 Record:** The defect is incomplete reference documentation. A
-  reader looking up inline markup receives an incomplete list of
-  supported uses.
-- **2.4 Record:** The change is minimal and matches the tested formatter
-  output. It edits no parser, build rule, API, or running-kernel path.
+### Phase 2 — Diff
 
-### Phase 3 · Git history
+- **2.1 Record:** `git show --numstat` reports **4 additions, 0
+  deletions**, all in one hunk in `bpf_skc_to_tcp_request_sock()`. The
+  additions are one comment, two `BTF_TYPE_EMIT()` statements, and a
+  blank line. [Local helper](/home/sasha/linux-
+  cve/net/core/filter.c:12295)
+- **2.2 Record:** Before the change, the helper examined a generic
+  `struct sock` under the IPv4 and IPv6 configuration guards. With both
+  paths compiled out, it returned `NULL`. The patch references both
+  concrete request-socket types before those guards, so their
+  definitions can be emitted even in that configuration.
+- **2.3 Record:** The defect is a build-time metadata mismatch. With
+  networking and BTF enabled, the socket ID list requests both struct
+  IDs independently of `CONFIG_INET`. A build can therefore require
+  types that its compiled networking code no longer causes to be
+  emitted. [Socket ID list](/home/sasha/linux-
+  cve/include/linux/btf_ids.h:242) · [ID list
+  expansion](/home/sasha/linux-cve/net/core/filter.c:12224)
+- **2.4 Record:** `BTF_TYPE_EMIT(type)` expands to `((void)(type *)0)`.
+  The fix changes no helper condition, return value, or prototype. I
+  extracted and compared `filter.o`’s `.text` before and after the
+  patch. `cmp` found identical bytes. [Macro
+  definition](/home/sasha/linux-cve/include/linux/btf.h:14)
 
-- **3.1 Record:** Blame attributes the sentence to Jani Nikula’s
-  `17defc282fe6`, “Documentation: add meta-documentation for Sphinx and
-  kernel-doc.” Ancestry checks place it after v4.7 and in v4.8-rc1,
-  v4.8, and local `HEAD`. The wording dates to v4.8.
-- **3.2 Record:** There is no `Fixes:` target to follow. The origin
-  above was established independently through blame.
-- **3.3 Record:** File history includes `dd3e817e879c8`, which added
-  nearby `%CONST` examples, and `213a1765719d4`, which documented
-  `define` elsewhere in the guide. Neither is a prerequisite. The latter
-  accounts for the **only** file difference between local `HEAD` and the
-  candidate’s parent.
-- **3.4 Record:** Randy Dunlap is a listed documentation reviewer and
-  authored earlier guide corrections, including the `%CONST` examples.
-  Jonathan Corbet, who signed off and committed the change, is the
-  listed documentation maintainer. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:7793)
-- **3.5 Record:** The commit cites no prerequisite. It uses existing
-  markup, and its diff applies independently to the local file.
+### Phase 3 — Git history
 
-### Phase 4 · Mailing lists
+- **3.1 Record:** `git blame`, `git show`, and release-tag ancestry
+  checks distinguish the age of the helper from the age of the
+  regression. `478cfbdf5f13` introduced the helper and `bc4f0548f683`
+  moved socket ID resolution to build time for v5.9. The relevant
+  regression was the later `a90765c6f603`, first present in
+  **v7.0-rc1**. It moved `reqsk_fastopen_remove()`, including its
+  `tcp_rsk(req)->tfo_listener` access, from an unconditional networking
+  object into `net/ipv4/`, which requires `CONFIG_INET`. `git merge-base
+  --is-ancestor` confirmed that move is in the local tree. [Current type
+  access](/home/sasha/linux-cve/net/ipv4/tcp_fastopen.c:62) · [IPv4
+  build guard](/home/sasha/linux-cve/net/Makefile:17)
+- **3.2 Record:** The candidate has no `Fixes:` trailer. I separately
+  checked the commit identified during review, `a90765c6f603`, against
+  its parent’s Makefile, its diff, local ancestry, and subsequent file
+  history. The typed access is still in the IPv4-only object.
+- **3.3 Record:** The last 20 local changes to `net/core/filter.c`
+  include skb, redirect, and verifier fixes. The directly relevant
+  precedent is `d82a532a6115`, which already emits both time-wait socket
+  types in the neighboring helper.
+- **3.4 Record:** Author-filtered history under `net/core/` shows Michal
+  Luczaj previously contributed request-socket and sockmap changes,
+  including `3c3d2c09ec4e` and `66efd3368ae1`. `MAINTAINERS` lists co-
+  signer Alexei Starovoitov as a BPF maintainer. [BPF
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
+- **3.5 Record:** The referenced precedent, emission macro, struct
+  definitions, and ID table all exist locally. The standalone
+  application and successful rebuild verified that the other patches in
+  the submission are unnecessary here.
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after its patch-ID query returned a server error. `b4 dig -a` found
-  one revision, v1. The retrieved thread contains the patch and Corbet’s
-  reply, “Applied, thanks.” Neither message raises an objection,
-  requests changes, or nominates it for stable.
-  [Submission](https://lore.kernel.org/linux-
-  doc/20260911184213.4143776-1-rdunlap@infradead.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  doc/87a4pi9w30.fsf@trenco.lwn.net/)
-- **4.2 Record:** `b4 dig -w` identified Randy Dunlap, Jonathan Corbet,
-  Shuah Khan, Mauro Carvalho Chehab, `linux-doc`, and `linux-kernel`.
-  Corbet’s reply confirms his involvement. The thread contains no
-  independent test report.
-- **4.3 Record:** There is no `Reported-by:` or bug-report link, and the
-  retrieved thread identifies no affected-user count.
-- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. `b4`
-  found no companion patch or later revision.
-- **4.5 Record:** A web search restricted to the stable archive returned
-  no results. Direct archive queries were inaccessible, so separate
-  stable-list discussion remains **unverified** and carries no weight in
-  the decision.
+### Phase 4 — Mailing-list research
 
-### Phase 5 · Code semantics
+- **4.1 Record:** `b4 dig -c 22bc1ef8ac824` matched the exact patch ID.
+  `-a` found v1, v2, and v3. The v3 cover letter identifies this build
+  fix as new in v3, the latest revision found. In the patch-specific
+  replies, Sashiko suggested `a90765c6f603` as the regression origin,
+  and Luczaj agreed. I found no technical objection or stable nomination
+  in those replies. [Cover
+  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
+  iter-v3-0-7c0bad1ad036@rbox.co/) · [Author’s
+  reply](https://lore.kernel.org/bpf/9c411cda-
+  cac9-4287-868f-79ac7dcf3b27@rbox.co/)
+- **4.2 Record:** `b4 dig -w` confirmed that recipients included BPF
+  maintainers Alexei Starovoitov, Daniel Borkmann, and Andrii Nakryiko,
+  plus the BPF and netdev lists. Starovoitov signed the commit. The
+  recipient list alone establishes no individual review.
+- **4.3 Record:** `b4 dig -m` recovered the discussion despite direct
+  web access failures and intermittent HTTP 503 responses. The author’s
+  submission contains the build report. The archive search found no
+  separate reporter or affected-user count. [Recovered thread](/tmp/tcp-
+  req-btf.7PVCamCE/series.mbox)
+- **4.4 Record:** This was **v3 patch 8/8**. The cover letter and series
+  diffs identify patches 1–7 as iterator restrictions, tests,
+  documentation, and verifier metadata changes. Patch 8 builds
+  independently on `v7.3.6`. [Series cover
+  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
+  iter-v3-0-7c0bad1ad036@rbox.co/)
+- **4.5 Record:** Stable-archive queries for the diagnostic and the
+  implicated function returned no matches through `liblore` (HTTP 404).
+  I could not verify a separate stable discussion or disposition.
+  Neither enters the verdict.
 
-- **5.1 Record:** No function changes. The relevant existing
-  implementation is `RestFormat`, whose `type_param_ref` rule converts
-  `@name` to reStructuredText strong emphasis. [Formatter
-  rule](/home/sasha/linux-cve/tools/lib/python/kdoc/kdoc_output.py:291)
-- **5.2 Record:** The kernel-doc command selects `RestFormat` for
-  reStructuredText output. The Sphinx `kernel-doc` directive also
-  invokes the documentation libraries to parse and render source
-  comments. [Command](/home/sasha/linux-cve/tools/docs/kernel-doc:325) ·
-  [Sphinx directive](/home/sasha/linux-
-  cve/Documentation/sphinx/kerneldoc.py:223)
-- **5.3 Record:** `output_highlight()` passes descriptive text to
-  `highlight_block()`, which applies the substitutions. The `@name` rule
-  emits `**name**` without a cross-reference target. [Highlighting
-  implementation](/home/sasha/linux-
-  cve/tools/lib/python/kdoc/kdoc_output.py:117)
-- **5.4 Record:** I exercised the userspace command on a function,
-  struct, union, and enum, each with an inline `@name` in its
-  description. All four produced the expected emphasis. The command
-  exited successfully with empty stderr.
-- **5.5 Record:** The same guide already documents `@member:`
-  declaration entries for structs, unions, and enums. It also shows
-  inline member references such as `@bar2` and `@foo.bar2`. The
-  correction makes the highlighting reference consistent with those
-  examples. [Declaration syntax](/home/sasha/linux-
-  cve/Documentation/doc-guide/kernel-doc.rst:178) · [Inline
-  examples](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:318)
+### Phase 5 — Code semantics
 
-### Phase 6 · Local applicability
+- **5.1 Record:** Hunk inspection identified one modified function,
+  `bpf_skc_to_tcp_request_sock()`.
+- **5.2 Record:** Source search traced the helper through
+  `bpf_skc_to_tcp_request_sock_proto` to `bpf_sk_base_func_proto()` and
+  `tracing_prog_func_proto()`. The tree also has a TC ingress selftest
+  that calls the helper. [Networking dispatch](/home/sasha/linux-
+  cve/net/core/filter.c:12406) · [Tracing dispatch](/home/sasha/linux-
+  cve/kernel/trace/bpf_trace.c:1742) · [Selftest
+  call](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/progs/test_btf_skc_cls_ingress.c:133)
+- **5.3 Record:** The helper’s original body checks socket fields and
+  returns the pointer or `NULL`. The added macro expressions allocate
+  nothing and call no runtime function. In the tested configuration,
+  disassembly shows the helper returns zero.
+- **5.4 Record:** The failure occurs during `vmlinux` linking. `gen-
+  btf.sh` runs `pahole` and then `resolve_btfids`. `CONFIG_WERROR`
+  supplies `--fatal_warnings`, so an unresolved ID makes the tool fail
+  and the link script exit. No userspace BPF program or network traffic
+  is required. [BTF generation](/home/sasha/linux-cve/scripts/gen-
+  btf.sh:69) · [Fatal-warning flag](/home/sasha/linux-
+  cve/scripts/Makefile.btf:28) · [Link failure path](/home/sasha/linux-
+  cve/scripts/link-vmlinux.sh:224)
+- **5.5 Record:** The neighboring time-wait helper uses the same paired
+  emission pattern. Other helpers in the file explicitly emit
+  `tcp6_sock`, `udp6_sock`, `unix_sock`, and `mptcp_sock`. [Time-wait
+  precedent](/home/sasha/linux-cve/net/core/filter.c:12266)
+
+### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  incomplete sentence is present at line 425. [Local
-  passage](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:425)
-- **6.2 Record:** `git apply --check` passed on the exact commit diff.
-  No backport adjustment is needed.
-- **6.3 Record:** The local file still contains the original wording,
-  and the path-limited local history search found no equivalent subject.
-  The other examples in the guide leave this specific reference entry
-  incomplete.
+  `1a0388846138`. The Makefile and isolated build’s `kernel.release`
+  both confirmed `7.3.6`. On an export of that source, the unpatched
+  x86-64 build exited **2**, naming both unresolved types. [Build
+  configuration](/tmp/tcp-req-btf.7PVCamCE/out/.config) · [Failure
+  log](/tmp/tcp-req-btf.7PVCamCE/before.log)
+- **6.2 Record:** `git apply --check --verbose` succeeded with an
+  86-line offset. I applied the exact diff in the isolated source copy
+  and repeated the build. The `.config` checksum matched, the build
+  exited **0**, and `pahole -F btf` read both complete struct
+  definitions from the resulting kernel. [Successful build](/tmp/tcp-
+  req-btf.7PVCamCE/after.log)
+- **6.3 Record:** Path-limited history found the time-wait fix. The
+  unpatched build established that this checkout still lacked an
+  effective request-socket fix. After patching, inspection of the linked
+  `.BTF_ids` section found nonzero IDs for both types: `25575` for
+  `inet_request_sock` and `32934` for `tcp_request_sock` in this build.
 
-### Phase 7 · Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL for runtime criticality.** The affected
-  file is the documentation authoring guide. Its audience is people
-  writing or reviewing kernel-doc comments.
-- **7.2 Record:** The latest 20 local commits under `Documentation/doc-
-  guide/` show ongoing maintenance, including updates to markup, tooling
-  locations, and build guidance. Blame establishes the age of this
-  particular sentence independently of that activity.
+- **7.1 Record:** **CORE**, by the requested `net/core` classification.
+  The affected population is narrower than the subsystem: kernel
+  builders using the affected BPF/BTF configuration.
+- **7.2 Record:** `git log -20 -- net/core` showed active work on
+  networking and BPF, including skb handling, socket storage, and
+  another configuration-specific BPF build fix. The regression
+  attribution comes from the code movement and build evidence.
 
-### Phase 8 · Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of the v7.3.6
-  kernel-doc guide, independent of hardware or kernel configuration.
-- **8.2 Record:** The issue arises when a reader consults the inline
-  highlighting entry for a member or enum value. The formatter test ran
-  as UID 1000. No timing, privilege, or kernel runtime condition is
-  involved. How frequently readers encounter the omission is unverified.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is
-  inaccurate guidance. The existing formatter produces the correct
-  output in all four cases.
-- **8.4 Record:** The benefit is modest and concrete. Readers get an
-  accurate reference for the tool shipped with this tree. Regression
-  risk is very low because the tested change is confined to prose and
-  applies without modification.
+- **8.1 Record:** The verified population is builders with
+  `CONFIG_NET=y`, `CONFIG_INET=n`, `CONFIG_BPF_SYSCALL=y`,
+  `CONFIG_DEBUG_INFO_BTF=y`, and `CONFIG_WERROR=y`. The local test used
+  x86-64, Clang 21.1.8, and pahole 1.32.
+- **8.2 Record:** Building `vmlinux` with that configuration triggered
+  the defect. It requires neither a timing window nor a runtime syscall.
+  Its prevalence among deployed configurations is unverified.
+- **8.3 Record:** **HIGH for affected builders.** The build stops before
+  it produces `vmlinux`. The evidence establishes a build failure, with
+  no reported runtime crash or data loss.
+- **8.4 Record:** **High benefit for the affected configuration, very
+  low regression risk.** The patch restores the complete build, both
+  metadata references resolve, and the compiled networking object’s
+  `.text` compares equal.
 
-### Phase 9 · Stable decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the verified local
-  omission, four passing formatter examples, maintainer acceptance, and
-  a clean standalone patch. The limiting consideration is low severity.
-  Separate stable-list discussion and the number of affected readers
-  remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules exclude trivial edits without user benefit. This
-  correction supplies missing technical information. [Local stable
+- **9.1 Record:** Evidence for backporting includes a reproduced local
+  failure, verified regression ancestry, clean standalone application,
+  successful same-config rebuild, and identical `.text`. The limiting
+  factors are configuration-specific exposure and testing on one
+  compiler/architecture combination. The affected-user count and
+  separate stable-list history remain unverified.
+- **9.2 Record:** The six requested criteria follow the local stable
+  rules, which explicitly accept build-error fixes. [Stable kernel
   rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
   rules.rst:10)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | All four documented cases
-  produced the claimed markup locally. |
-  | Fixes a real user-facing bug | PASS | The local reference omits
-  three supported uses. |
-  | Important crash, security, corruption, or comparable issue | FAIL |
-  The impact is limited to documentation accuracy. |
-  | Small and contained | PASS | One guide, one hunk, +2/−1. |
-  | No new feature or API | PASS | The formatter already implements the
-  behavior. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check`. |
+  | Obviously correct and tested | PASS | Before/after build and linked
+  BTF ID inspection |
+  | Fixes a real user-affecting bug | PASS | Unpatched `v7.3.6` failed
+  to produce `vmlinux` |
+  | Important issue | PASS | Complete build failure for a valid
+  configuration |
+  | Small and contained | PASS | Four added lines in one helper |
+  | No new feature or API | PASS | Two type-emission annotations for
+  existing IDs |
+  | Applies to the local tree | PASS | Exact diff applied and built
+  without adjustment |
 
-- **9.3 Record:** The **documentation-fix exception** specified in the
-  review criteria applies.
-- **9.4 Record:** The verified documentation benefit and very low
-  backport risk justify inclusion in v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | `git rev-parse`, `git describe HEAD`, and the Makefile established
-the target. The matching project directory had no memory index. The
-local `master` predates submission, so a path-limited search through
-`v7.4-rc4` located the exact commit. `git show` verified its author,
-body, and trailers. Initial sandbox commands failed at startup because
-`/tmp` was full. The read-only checks succeeded outside it. |
-| 2 | `git show --numstat --patch` verified the sole file, +2/−1 count,
-and complete hunk. `rg` located the original wording in the checkout. |
-| 3 | `git blame -L 424,426`, `git show`, and `git merge-base --is-
-ancestor` established provenance and release boundaries. Path-limited
-file, author, and `@parameter` history searches checked related work.
-`MAINTAINERS` verified the reviewer and maintainer roles. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` recovered the submission,
-revision, recipients, and two-message thread. Direct web retrieval
-failed, direct HTTP and Atom requests returned 403, and the stable-
-specific web search returned no results. `b4 --help` confirmed the mbox
-option after an unsupported configuration-display option failed. |
-| 5 | Inspected the local CLI, Sphinx directive, formatter, and guide
-examples. Ran `tools/docs/kernel-doc -rst` against four in-memory
-declarations and checked each descriptive output line. All assertions
-passed. |
-| 6 | Compared the relevant working files with `HEAD`, compared the
-guide with the candidate’s parent, searched local file history, and ran
-`git diff --check` and `git apply --check`. The sole parent-file
-divergence is unrelated, and the patch passed both checks. |
-| 7 | Read the `DOCUMENTATION` entry in `MAINTAINERS` and the latest 20
-path-limited `Documentation/doc-guide/` commits. |
-| 8 | Checked the test UID, actual output, and patch scope. These
-establish unprivileged tool use, correct existing rendering, and
-documentation-only impact. Reader frequency remains unverified. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-requested documentation exception. The focused formatter test passed. A
-full Sphinx build was not run. |
+- **9.3 Record:** The stable **build-fix exception** applies.
+- **9.4 Record:** The standalone candidate fixes the demonstrated
+  `v7.3.6` failure with no prerequisite backport.
 
 **YES**
 
- Documentation/doc-guide/kernel-doc.rst | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/core/filter.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
-index 8f4042be23104..48f62e59c455f 100644
---- a/Documentation/doc-guide/kernel-doc.rst
-+++ b/Documentation/doc-guide/kernel-doc.rst
-@@ -422,7 +422,8 @@ Domain`_ references.
-   Function reference.
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 759f9793f6a0e..d0fe86e1bf9c2 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -12384,6 +12384,10 @@ const struct bpf_func_proto bpf_skc_to_tcp_timewait_sock_proto = {
  
- ``@parameter``
--  Name of a function parameter. (No cross-referencing, just formatting.)
-+  Name of a function parameter, struct member, union member, or
-+  enum value. (No cross-referencing, just formatting.)
- 
- ``%CONST``
-   Name of a constant. (No cross-referencing, just formatting.)
+ BPF_CALL_1(bpf_skc_to_tcp_request_sock, struct sock *, sk)
+ {
++	/* Ensure BTF for the structs exists even with CONFIG_INET=n. */
++	BTF_TYPE_EMIT(struct inet_request_sock);
++	BTF_TYPE_EMIT(struct tcp_request_sock);
++
+ #ifdef CONFIG_INET
+ 	if (sk && sk->sk_prot == &tcp_prot && sk->sk_state == TCP_NEW_SYN_RECV)
+ 		return (unsigned long)sk;
 -- 
 2.53.0
 
