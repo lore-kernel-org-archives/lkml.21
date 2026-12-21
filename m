@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850178;
-	b=eOfSOL4VXoyYH32ke8p3nzzWzEoUjjUmcUE/zRLh4E3PIKJebz9FvasE3O3NAjLywru8
-	 pjH6lmaPSsneJhkwvH+p+DMy+qqMB9EbYHWuBb+NQD8aX7At74V2n2M0Tl9GjjNWr1awd
-	 lwtNUKapDv+2bNIMB2fmONsnJ6xmzBVpw4aG/DuNfmAtfafIqtIruMDMxHajEwsO7Ekbv
-	 P9+H+owBu59ANA/HzZU1yR5F+X9UktZi8EPCGPDBo+XS9NZH7lE7yElL8J4aluQ4nY6pT
-	 AEUASIvYEqQxTAl5SEiJ7YbUtSi9ZE2VY2AsEYGqO3p9+ZPEP5suKkQhm2ljw3tAw7A==
+	t=1797850214;
+	b=KJ6is+GnxTL4DNJXhcSsrdMeOMTWY2fzzPApAUVEZp5WTdbVdaCoN4C4Yf3MLqr2IIsS
+	 nGMlTHSQb4Z5h/q8NKh8qgyrkcz/Z6rM0Xai3GX2koTIlDH94pBX6/6tHy/T2F7rCX5N5
+	 LJoLHlP4vLedE8ASs0kxn/Lno6A2x3riqca/httpUVlL+MiJ26gz1gSoUNWdLFsJwgJqZ
+	 W8QT11oaQ4nKBpvUCDHgLU93l1nt+HBBxjC8uIlfYduBPiWi/Z6P9Csfzf6RvYRzhW+wr
+	 T8ApGxVb1ipdhtMN0pjwLSvBYeYhTPhg79hqZkKI9gIoZg568XnghvECyR7+o/At94A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850178;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=WVAS4vjjtnTrCzWGmIQBdlbruHlW2iiaGaenAFGR41U=;
-	b=CulBrjY2v76N/I22JZQuTjz8IWRNHXyRXu1O9L37cSLodvAWYok1/LhMgYeQGjqkh1nd
-	 Ky/uwhAvrb+2GWWpZIExpSG9nTi+NWYqyHJ6/RSnMBydCIYRVHNnlfExrzenSop225rQA
-	 MRkDbS32/MjI5hNGXipRTXCYpeC+yZX13b93GhKkDajx1EqyaOUL3idQhzDAYb6XBQrq0
-	 ZToT5LITCf7EGNc44TZgy6LxIA/n5Ej2gx62P5F4GU9DfdHeGEHAlH5TtaXcn7rMMJCwi
-	 zbJbmNvxF2+GRtQMtEIlJTJSbd+y/gQ79mbKAW0HddOI2z68bsE0L+ndjzmit+clbug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850214;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iytn5gKIxY4TX1G/Feg/ZHMumI4WFF8u3PDD0v/Z+dc=;
+	b=qcd/48b2d+IgVW+lEJyCKjgVUYPqFoYcLpeXhAGLqM7l4jnj4DaysAKH2ltX2Q2UQRSi
+	 1mCW9a2GYLXze5fwxIsYZCglz2DN2fkPwhF1extMIusNzFZSnJp9y5fEAjDeO1v0KA/r5
+	 hORKSVkf/HlHQSiDKAsAg6xIFSqxLjAEvaliJWV/2W38KyauvLz893Ngy8Xh+TIx3MHu+
+	 kffizdf2BT3hfjGvqKBirFR+TRFj7lOYKFT30L+hXORLlJPhVYDO7vhGE0XGwvVhGRNld
+	 L2XfC4M+hG0oSBVDyW1Mq4dnWAvtcCVKNOpR8NiXse1qkvJaaiX+RAVsgA5hQBT4v/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nK0xecmw;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DCCEjH9U;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68EE606A332;
-	Mon, 21 Dec 2026 10:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68EE606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26130606A31A;
+	Mon, 21 Dec 2026 10:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26130606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nK0xecmw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850178; x=1829386178;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=WVAS4vjjtnTrCzWGmIQBdlbruHlW2iiaGaenAFGR41U=;
-  b=nK0xecmwLchh2m/hDpWIaLHJheW5qba9HF85RrXpcAQAjD3to2N2yIyp
-   xAX71DQnP1+gclDMq4j1r0eDhoHVVfphP3vWR4u3P5DYk+HJNQUvl1V++
-   yMDpPIMSsuotdz33iKTTdgEQIeo2NSbjOgD4Fj3R9cavJm5MkWLg2htQj
-   DwP+fZ9NGf04RpGMvOzYWMVJwzvQT0ua9F7foDUqENxRWseGP/wW19iT8
-   Fn+8gDtNRdac9fk1F3ue03uWmwTjZfvmdzU/KJeWhWRrQjruD8/Z9wmkw
-   KT2VSP1o2mIgxFrtWehPBlpWn+6eOgPy7QTaubgyCjX46lZm/VwXDyvJE
-   w==;
-X-CSE-ConnectionGUID: +Caq0un9R3K2uFX59hgtaA==
-X-CSE-MsgGUID: LP8HWwaWQ5K+77OQBkKOSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6793828"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6793828"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:49:36 -0800
-X-CSE-ConnectionGUID: EiEcePlYRzasNRHb4VO0QQ==
-X-CSE-MsgGUID: AtN2FyE6Rsip//Lb6pNJrg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18996226"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:49:33 -0800
-Date: Mon, 21 Dec 2026 12:49:30 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Aniket Limaye <a-limaye@ti.com>, Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	gehariprasath@ti.com, u-kumar1@ti.com, s-jain1@ti.com,
-	lianfeng.ouyang@starfivetech.com
-Subject: Re: [PATCH v6 4/5] i2c: dwc-adv: Read ACPI bus speed limits
-Message-ID: <aykEOjp55fi7Nwj4@ashevche-desk.local>
-References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
- <20261218-tda54-upstream-i2c-v6-4-3d9453e0ba9c@ti.com>
- <ayWspHTtAqlc4a9n@ashevche-desk.local>
- <324daf88-9941-4349-9344-472a45fe2082@sirena.org.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DCCEjH9U
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797850210; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=iytn5gKIxY4TX1G/Feg/ZHMumI4WFF8u3PDD0v/Z+dc=;
+	b=DCCEjH9UbqMKqp83Prh0SNPSyeXTKtyH33L1VTuohEyJD6H2QH81j0edbJLxMSYaLjOfZ3IxI+a/IcB5eYY2P1PQCHQVhvYilMYxYt3DPMPlku6BbmvGhgA1ayalyf4DypO/Rsq3mMq6Ix8hickg/Mc7JvHz6ZRmNVB5y9PmKtY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R401e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XHrqWpu_1797850209;
+Received: from 30.221.112.185(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XHrqWpu_1797850209 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 18:50:09 +0800
+Message-ID: <1e3ae817-1904-4094-a661-2ba1f4fcea02@linux.alibaba.com>
+Date: Mon, 21 Dec 2026 18:50:09 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,42 +53,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] RDMA/erdma: fix PCI region leak on BAR mask mismatch
+ in erdma_probe_dev()
+To: Leon Romanovsky <leonro@nvidia.com>
+Cc: David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
+ kaishen@linux.alibaba.com, jgg@nvidia.com, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261220122132.4030-1-davemadmaxxx@gmail.com>
+ <20261220195507.GL21659@unreal>
+ <0f950fcb-8b1c-416e-8e63-d50b3c066e39@linux.alibaba.com>
+ <20261221074926.GC15982@unreal>
+From: Cheng Xu <chengyou@linux.alibaba.com>
+In-Reply-To: <20261221074926.GC15982@unreal>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <324daf88-9941-4349-9344-472a45fe2082@sirena.org.uk>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 20, 2026 at 12:57:51PM +0000, Mark Brown wrote:
-> On Fri, Dec 18, 2026 at 11:59:00PM +0200, Andy Shevchenko wrote:
-> > On Fri, Dec 18, 2026 at 06:22:47PM +0530, Aniket Limaye wrote:
 
-...
 
-> > > +	if (acpi_speed && t->bus_freq_hz)
-> > > +		t->bus_freq_hz = min(t->bus_freq_hz, acpi_speed);
-> > > +	else if (acpi_speed || t->bus_freq_hz)
-> > > +		t->bus_freq_hz = max(t->bus_freq_hz, acpi_speed);
-> > > +	else
-> > > +		t->bus_freq_hz = I2C_MAX_FAST_MODE_FREQ;
+在 12/21/26 3:49 PM, Leon Romanovsky 写道:
+> On Mon, Dec 21, 2026 at 10:37:16AM +0800, Cheng Xu wrote:
+>>
+>>
+>> 在 12/21/26 3:55 AM, Leon Romanovsky 写道:
+>>> On Sun, Dec 20, 2026 at 12:21:32PM +0000, David Maximiliano Hermitte wrote:
+>>>> In erdma_probe_dev(), pci_request_selected_regions() is called before
+>>>> validating that bars == ERDMA_BAR_MASK. If pci_request_selected_regions()
+>>>> succeeds (err == 0) while bars != ERDMA_BAR_MASK, the function jumps to
+>>>> err_ib_device_release, bypassing pci_release_selected_regions() and
+>>>> leaking the requested PCI memory regions.
+>>>>
+>>>> Check bars != ERDMA_BAR_MASK before calling pci_request_selected_regions().
+>>>>
+>>>> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
+>>>> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+>>>> ---
+>>>> Changes in v2:
+>>>> - Add Fixes tag (suggested by Sashiko AI review).
+>>>>
+>>>> Found by static analysis; compile-tested only.
+>>>>
+>>>>  drivers/infiniband/hw/erdma/erdma_main.c | 9 ++++++---
+>>>>  1 file changed, 6 insertions(+), 3 deletions(-)
+>>>>
+>>>> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
+>>>> --- a/drivers/infiniband/hw/erdma/erdma_main.c
+>>>> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
+>>>> @@ -263,11 +263,14 @@
+>>>>  	dev->pdev = pdev;
+>>>>  
+>>>>  	bars = pci_select_bars(pdev, IORESOURCE_MEM);
+>>>> +	if (bars != ERDMA_BAR_MASK) {
+>>>
+>>> I'm curious: what are we checking here? Is it possible to get a BAR that
+>>> doesn't exist in the hardware? How can these BARs differ from
+>>> ERDMA_BAR_MASK?
+>>>
+>>
+>> Hi Leon,
+>>
+>> The erdma PCI function is implemented by software in our backend.
+>> The check is defensive: it verifies that the exposed memory BAR layout
+>> matches what the driver expects, in case the backend gets it wrong.
 > 
-> > This reminds me 1:1 copy from the other driver. I don't think it actually
-> > depends on the I�C host controller IP and can be factored out into
-> > i2c-core-acpi.c.
+> The Linux kernel does not follow a defensive programming model. If a condition
+> should never occur, add a WARN_ON() check or delete it.
 > 
-> I thought about that when I was writing the code, it probably should be
-> factored out but I looked at all the existing implementations and there
-> was rather more variation between how they handle things that I'd have
-> hoped.  It seemed like something that was worth going back for a second
-> pass just doing the consolodation, I'd be nervous about breaking some
-> systems due to differences being workarounds.
 
-Okay, maybe put a TODO comment on top of this to explain that this most likely
-needs to be deduplicated in the future?
+Hi Leon,
 
--- 
-With Best Regards,
-Andy Shevchenko
+Thanks for laying out the options. We have not seen a BAR layout
+mismatch in production. I think we can remove the check without adding
+a WARN_ON.
 
+Thanks,
+Cheng Xu
+
+> Thanks
+> 
+>>
+>> Thanks,
+>> Cheng Xu
+>>
+>>> Thanks
+>>
+>>
 
