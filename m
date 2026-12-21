@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873391;
-	b=X99CXkG9gJiwksQj+Yy5eDKNTgVDBYXB/44qZ+swGFp1+sBVqUEr7o2u4161Thj4ynXI
-	 P2fDcMG+KEtqebTVbnFtOggSH1gxWx7ujaeeTCv7KnTdjFqzzu2qSB6qLEIExrV6CvJ57
-	 L5yGv2Vp9BJpXJmZZLkhnVV0/2DQAZJMzk7L+2xKaFJLSa1lgCbox2QStxG4O/6YWGJZ7
-	 K7ykGR40Ozg8tsoozGqhtQNIwTKm+ww/RQVzbHoR0uF0wEtybGNeD88jpK/swTnxAeteK
-	 f9+GN/g1GmFXWQRc9Mx+EyfwGJvWOqyUv4P86TBWAbYYjDZzPlL7GnAL8jttOzaT4PQ==
+	t=1797873404;
+	b=AVecoYTV4V0UMZ57TvztymmgoW08uuosz3cSzX5rTymMEwYZsHLPRNy37gzSJsCrUcwP
+	 vTejEgnrJ+9D+V1sTWGD3mltAtSdID8Jcc9u3rwa7qsWzyZp/zfuhpUjzFV9o2woPwOT4
+	 NCtxsgQFa/NqyX+UJaDnO+HJTF9vnBmtJ8Bs2NbyTgBFhpFWavORvWK6EctGT3du4k7pA
+	 9/DgvKZh2cxy0oKpRysDPAeNDCJ4UydrQILSfeqRWIMJg95P4/QXUFBIFL3M0W01uChDn
+	 Sp2XSr5Ov0+TuW9ywWL/82km0w4Zm3MLzgg6KY1c8wMOVsNazpoKVt1RNuNkJafJ9VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UjLHAbHUIj5vEMluWnpBXD9T2rOyuocBpAx5Iu+Dcfs=;
-	b=i3qDBX5N+2j0kK2KOq4SJGq05uzaTYXZOkdeulv32CBeRYJmzKo8kgWyVy7Ggm+IeMIW
-	 XR+nocPayMMDhnNvzPlNbhU8G0PjNOGWHsnOBRbcuOwKcfbjiq74t1rMZ3fP89QPRcUsT
-	 t3i8JnP2TO0FZbsxp9j406owQ7D3qV3yXIkXxwDevxnU4ttQENIqd8UaQ5XEYqExLd/+l
-	 16qTg9ukC+Hum2QfX3x58PATZBWnXYYubdYLRG5rLw26mI5grEuF7V76e4yq9EyrHNl+g
-	 wdkYhwQpImTsKE2yW/A70cmKrxTNqpSMdAEQUTQj6XLMOne5s9/fFz9pFyf+CVexXsQ==
+	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
+	b=ty65bn3dguJYyiu0t8l8xpDgTzYz+pAUj+/K/8PRI/zz0l/hCE4sp57xABlV5U0973qP
+	 iwP1z/B5Oqfq+7DyixXYniDe4KD6+FLzhIW3bbQ6EIbaip3BkrVmbjxg0g/rEs4R3aaSG
+	 oA95jzoTCiJv9ldzj1UX3c/zemDiAVzo1mzZF47m2b7QRkZswgnQl4NO+4q3akF/ecr47
+	 f1EV3Gpf4wPs7uCiIRKvfNv8t4sSValEaCMI59Pq0SahnVf8ossf0hMFhxx0VTFMpoXBZ
+	 rFAanqfSUrT9Zmh+xNsJ2pQME3TZhxojhu++fBGlCyfzConT5/ZeOCZC6SS/6WJ080A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e0Rh/d3a";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NzL/s+Kq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE45607961B;
-	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98DB606E13C;
+	Mon, 21 Dec 2026 17:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0Rh/d3a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAEFB1F000E7;
-	Mon, 21 Dec 2026 17:16:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzL/s+Kq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411A91F008B5;
+	Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873390;
-	bh=UjLHAbHUIj5vEMluWnpBXD9T2rOyuocBpAx5Iu+Dcfs=;
+	s=k20260515; t=1797873403;
+	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e0Rh/d3aJrGXgqJKEgUoHQLSSq74MdVSqgCNDBzER1qISg3jSBxe0kp3KuC6nPg1R
-	 cBfXCJKaFQTOq8vbJXB4lLNxLItOKOZAihOyYKmtGGkbu9kCYRrteaaw3i/DksP74c
-	 ldRDNNIlycl+U443wyWZJE0qdBVJi6tbyvDbumQ8Rso6ybE5/ksEKcrswBDJT/DHzO
-	 +epWDf5eTPzgCkzTlBOGFcmGw/ZEyLCZA9Ku3q1ad+6U+zG1bhpN56g/51UpeTJqwz
-	 3S+y5uPXk3ggWSgFB9CEiddSmg90RFbLKPNgfDHvIK4447wrl3LbQhabw89C31nv3W
-	 kNreMsfa8HwXQ==
+	b=NzL/s+KqNaEE0e5t/KAlYQFq6u41kTg6YyadBAnFYvj3kAMF/ABTSSzXw9EPcs2rs
+	 p/MtyiSSLZbGQZbYv/wk0cqzQIXNQHaC3g3q5oFjemy7M+9aN8gxPxB2vc5A5Nc3M+
+	 v0SqDXmhdB3zJD/nxgFyWOUxcmLSqww0O6kzih679t2jdLG3FIPPW6wmeT5MxP+WV4
+	 8kMfeaOPRZ0mTpv6jPX52FVTJEQRkVC5uwHogSzCAkytEHrRM3bobdKizfH7CVmjUb
+	 SzPcQbuJcjRKdMmuSthXvSJ0sVYXtfWZ7sFs3nFaFVPxSoMwSjoiv2r+++ba+4nQbI
+	 KFbHaTczjPmFA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: honor the per-channel 320 MHz regulatory flag
-Date: Mon, 21 Dec 2026 11:50:20 -0500
-Message-ID: <20261221171316.1184659-105-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:50:26 -0500
+Message-ID: <20261221171316.1184659-111-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,483 +76,316 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 01d682fdd6e3e2427841498d601bacf0f486f7c7 ]
+[ Upstream commit 4169b6a5cdd350a6ad47525ec117eb887234b5f5 ]
 
-When support for the MCC update response version 8 was added, the API
-change was implemented only partially. That version introduced two new
-pieces of information about 320 MHz: the global capability
-REG_CAPA_V5_320MHZ_ALLOWED and a per-channel bit, BIT(12), in the
-channel flags carried by the response. Only the former was picked up.
-BIT(12) kept its previous meaning in the driver, NVM_CHANNEL_DC_HIGH,
-a leftover from old devices that nothing used, so the new bit was
-silently dropped.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-The two are not equivalent, the per-channel bit can be more restrictive
-than the global capability. When that happens, cfg80211 is told that
-320 MHz is allowed, mac80211 builds a 320 MHz channel context, and the
-firmware rejects the resulting PHY_CONTEXT_CMD and asserts with
-0x200014FC.
-
-Rename the bit to NVM_CHANNEL_320MHZ and set NL80211_RRF_NO_320MHZ for
-the channels that don't have it, so that we cap the bandwidth at
-160 MHz instead of asserting the firmware. The bit is checked in every
-band, so that a future band that supports 320 MHz is covered as well.
-
-Assisted-by: GitHub-Copilot:claude-opus-5
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221675
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260930122439.08094e4c344f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `01d682fdd6e3` to the checked-out Linux v7.3.6 tree.** Its
-iwlwifi driver can advertise 320 MHz on a channel where the firmware
-forbids it. On Intel BE200 hardware, that mismatch caused firmware
-assertion `0x200014FC` and loss of Wi-Fi connectivity. The patch applies
-cleanly. In a host-side test of the v7.3.6 parser, the restricted-
-channel case failed before the patch and passed afterward. [Local
-regulatory parser](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1630) · [Hardware
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c2)
+**Backport commit `4169b6a5cdd3` to the checked-out Linux v7.3.6 tree.**
+On MT8195 Cherry boards, unbinding the audio front end, or failing probe
+after its DMA pool has been assigned, leaves `dev->dma_mem` set. The
+next probe of the same device returns `-EBUSY` before the driver can
+register the audio component. The one-line fix applies cleanly, and its
+managed helper is already present in v7.3.6. [MT8195
+probe](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+pcm.c:3066) · [Cherry board configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:282) · [DMA
+assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: iwlwifi`. Action verb `honor`. The
-intent is to enforce the firmware’s per-channel 320 MHz permission when
-building regulatory rules. |
-| 1.2 Tags | `Assisted-by: GitHub-Copilot:claude-opus-5` · `Closes:
-https://bugzilla.kernel.org/show_bug.cgi?id=221675` · `Signed-off-by:
-Emmanuel Grumbach <emmanuel.grumbach@intel.com>` · `Link:` [original sub
-mission](https://patch.msgid.link/20260930122439.08094e4c344f.Ic0a4bf544
-fd6ebaf1fc62b40bf463bd289e58cf0@changeid) · `Signed-off-by: Miri
-Korenblit <miriam.rachel.korenblit@intel.com>`. The commit has no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-stable `Cc` trailer. The original mailing-list submission does identify
-the introducing commit. |
-| 1.3 Body | MCC update response **version 8** added a domain-wide
-permission and a per-channel permission. The driver read the former and
-retained the obsolete `DC_HIGH` interpretation of channel bit 12. The
-author identifies a rejected `PHY_CONTEXT_CMD` and firmware assert
-`0x200014FC`. The body gives a firmware API version, without naming a
-kernel release. |
-| 1.4 Hidden fix | The subject describes regulatory behavior. The body
-and hardware report establish the operational consequence: a normal
-connection can leave the wireless interface unusable. [Bug
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8195`. The action verb is
+  *Use*. The claimed intent is to release the device’s reserved-memory
+  assignment on removal by using managed initialization.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of the
+  review is addressed in phase 4. [Commit’s Link trailer](https://patch.
+  msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The author identifies a missing release on removal.
+  The message gives no affected version, user report, stack trace, or
+  observed symptom. The failed-reprobe consequence comes from the local
+  code.
+- **1.4 Record:** This is a resource-lifetime fix under a helper-
+  conversion subject. The original probe acquires an assignment that
+  neither its error exits nor its remove callback release.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `iwl-nvm-parse.c` **+3/−3**, `iwl-nvm-parse.h`
-**+5/−2**, `tests/nvm_parse.c` **+20/−4**. Total **+28/−9**, confined to
-one driver. The changed functions are `iwl_nvm_print_channel_flags()`,
-`iwl_nvm_get_regdom_bw_flags()`, and `test_nvm_flags()`. |
-| 2.2 Hunk behavior | The C file moves two channel-count constants into
-the private header, changes the debug label from `DC_HIGH` to `320MHZ`,
-and adds the per-channel bandwidth check. The header updates the enum
-name and documentation while retaining `BIT(12)`. The test file updates
-its copyright, adds channel index and global capabilities to each case,
-adds two 6 GHz cases, and passes those inputs to the parser. |
-| 2.3 Mechanism | This fixes a permission-check omission on the normal
-regulatory path. An absent per-channel bit now sets
-`NL80211_RRF_NO_320MHZ`. The existing global check can independently set
-the same restriction. On 6 GHz, both permissions must therefore be
-present for this helper to leave 320 MHz available. [Per-channel
-checks](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-nvm-parse.c:1630) · [Global check](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1687) |
-| 2.4 Quality and risk | The functional change is two lines and follows
-the adjacent 80 and 160 MHz checks. It can only add a restriction. Older
-MCC responses leave `allow_320mhz` false, and this checkout’s cfg80211
-already rejects 320 MHz outside 6 GHz. That bounds the effect of
-checking the channel bit in every band. [MCC capability
-decoder](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-nvm-parse.c:1704) · [cfg80211 width validation](/home/sasha/linux-
-cve/net/wireless/chan.c:1555) |
+- **2.1 Record:** One file, `sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c`, changes by `+1/−1`. The only modified function is
+  `mt8195_afe_pcm_dev_probe()`.
+- **2.2 Record:** The single hunk changes
+  `of_reserved_mem_device_init(dev)` to
+  `devm_of_reserved_mem_device_init(dev)`. Both use `memory-region`
+  index zero. The managed helper allocates a cleanup record, performs
+  the assignment, and registers the record on success. The probe keeps
+  its existing error check. [Managed helper](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful attachment to an active region allocates an
+  `rmem_assigned_device` and puts it on the OF assignment list. Release
+  removes the entry, invokes the backend’s release callback, and frees
+  the entry. For the coherent pool used on Cherry, the callback clears
+  `dev->dma_mem`. The physical carveout remains reserved for reuse. [OF
+  assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
+  [OF release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778) ·
+  [Coherent-pool release](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:358)
+- **2.4 Record:** The cleanup covers both unbind and later probe
+  failure. Devres releases resources in reverse registration order, so
+  the pool stays attached while subsequently registered audio resources
+  unwind. The additional allocation can return `-ENOMEM` before
+  assignment. With `CONFIG_OF_RESERVED_MEM` disabled, the stub’s error
+  changes from `-ENOSYS` to `-EOPNOTSUPP`. Both errors terminate probe.
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [Configuration
+  stubs](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:58)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `e9b63341dc15` introduced MCC v8 decoding and read the
-global 320 MHz capability. `592fef3eb6a5` subsequently used that
-capability to prohibit 320 MHz. Both first appear in the **v6.5**
-release line and are ancestors of this checkout. `857fab1bbe89` later
-renamed the global constant from V4 to V5 while retaining bit 16. |
-| 3.2 Introducing commit | The posted patch names `Fixes: e9b63341dc15
-("wifi: iwlwifi: update response for mcc_update command")`. Inspection
-confirms that commit decoded global bit 16 without implementing the
-channel-bit check. The later global enforcement left the omission in
-place. [Original submission](https://lore.kernel.org/linux-wireless/2026
-0930122439.08094e4c344f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@change
-id/) |
-| 3.3 File history | Relevant changes include `7a7c52645ce6` for NVM
-KUnit tests, `ad13072308f8` for MCC puncturing capabilities, and
-`7786233bffdd` for additional channels. The test infrastructure and
-parser changes are present locally. The candidate was submitted as patch
-3/5 and is independently applicable. |
-| 3.4 Author | Emmanuel Grumbach is a recurring iwlwifi contributor. His
-local history includes `a94f50d95ba3`, a firmware-version-specific VHT
-fix. Miri Korenblit, the submitting maintainer and final signatory, is
-listed in the checkout’s [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:13558). |
-| 3.5 Prerequisites | The checkout has the MCC decoder, regulatory flag,
-tested helper, and KUnit suite. The other four patches modify different
-files. Applying and compiling this patch alone verified independence
-from those siblings. |
+- **3.1 Record:** Blame identifies Trevor Wu’s `4d408ea0282c`, *ASoC:
+  mediatek: mt8195: support reserved memory assignment*. Its diff added
+  initialization without teardown. Ancestry checks place it after v5.16,
+  in v5.17-rc1 and v5.17, and in the checked-out HEAD.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified commit and the subsequent history of this file.
+  `863da1c17616` changed probe error reporting. Later remove-path fixes
+  addressed clock or runtime-PM cleanup.
+- **3.3 Record:** Recent local changes include IRQ lookup error
+  propagation (`ab550348af9d`) and runtime-resume error handling
+  (`7f031d2077ff`). Neither supplies the missing release. The candidate
+  was posted in a series and works independently of the sibling driver
+  conversions.
+- **3.4 Record:** Mukesh Ojha authored the corresponding MT8186 and
+  MT8188 conversions, among others. The path-limited author search
+  establishes that contribution. `MAINTAINERS` identifies Liam Girdwood
+  and Mark Brown for ASoC. [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The prerequisite is `b71ace1a003e`, which introduced
+  the managed OF helper. It is an ancestor of HEAD. The local header
+  declares it, the core exports it, and the patched driver object
+  references that symbol.
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `-a` found
-one posted revision, v1, dated September 30. Thorsten Leemhuis raised
-the impact of leaving a user with an unusable device. Miri Korenblit
-discussed submission timing. The retrieved replies contain no technical
-objection, requested code change, or explicit stable nomination. [Patch
-thread](https://lore.kernel.org/linux-wireless/20260930122439.08094e4c34
-4f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@changeid/) · [Regression
-discussion](https://lore.kernel.org/linux-
-wireless/41b46ae9-09be-4930-85d7-778e0003a361@leemhuis.info/) |
-| 4.2 Recipients | `b4 dig -w` identified Miri Korenblit, Emmanuel
-Grumbach, and `linux-wireless@vger.kernel.org`. Maintainer sign-off is
-documented. A separate formal review endorsement was not recorded. |
-| 4.3 Reports and testing | Bug 221675 and its duplicate 221898
-establish **two reporters**. The first supplied a BE200 firmware dump
-identifying `0x200014FC`. The second confirmed stable 160 MHz
-connectivity with the fix, including roughly ten 60-second throughput
-tests without a firmware crash. The hardware-tested attachment limited
-the new check to 6 GHz. The submitted patch extends the check to every
-band. [Firmware dump
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c2) ·
-[Duplicate](https://bugzilla.kernel.org/show_bug.cgi?id=221898) ·
-[Tested patch](https://bugzilla.kernel.org/attachment.cgi?id=310720) ·
-[Hardware test
-result](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c49) |
-| 4.4 Series | The siblings address an RSS debugfs divisor, transport
-configuration lifetime, an old-firmware LARI command, and VHT NSS
-reporting. Their diffs do not supply code used by this fix. [Series
-thread](https://lore.kernel.org/linux-wireless/20260930122439.f8a1ea3af2
-42.I282fab02ab2f183633df0f070229fb5a2d5c9ec3@changeid/) |
-| 4.5 Stable discussion | Stable-archive searches by subject, Bugzilla
-number, and assert code returned no matching discussion for this fix. A
-control search found a sibling patch on the stable list. I found no
-documented stable-specific objection or nomination. |
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1
+  patch **37/42** and v2 patch **9/12**. The v2 cover letter records a
+  rebase and carried review credit. Mark Brown’s v1 feedback concerned
+  splitting the cross-subsystem submission. The saved 16-message v2
+  thread contains no objection or stable nomination specific to patch 9.
+  V2 was the latest matching revision found. [V1 patch](https://patch.ms
+  gid.link/20260705194019.2565498-5-mukesh.ojha@oss.qualcomm.com) · [V2
+  patch](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/112572.html) · [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, MediaTek
+  maintainers Matthias Brugger and AngeloGioacchino Del Regno, and the
+  sound and MediaTek lists were included. Brown committed the patch. **I
+  did not count Dudau’s trailer as independent MT8195 review evidence.**
+  His archived review explicitly covers the HDLCD, Komeda, and Mali-DP
+  display drivers. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html)
+- **4.3 Record:** The commit links to the patch submission. I found no
+  MT8195 hardware failure report, affected-user count, or hardware test
+  result. Two targeted lore bug-report queries returned HTTP 404.
+- **4.4 Record:** V2 contains 12 conversions. The MT8195 AFE patch uses
+  the existing core helper and changes one driver. The separately posted
+  MT8195 SOF patch is for a different driver. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.5 Record:** I found no stable-specific nomination, objection, or
+  rationale for this fix. Direct archive access was incomplete. A
+  broader stable-inbox query returned 379 messages, with no matching
+  MT8195 audio fix in the filtered results. This search result carries
+  no weight in the verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Call paths and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The production functions are the channel-flag debug
-printer and regulatory bandwidth helper. `test_nvm_flags()` is the
-parameterized KUnit test. |
-| 5.2 Callers | `iwl_init_channel_map()` and `iwl_parse_nvm_mcc_info()`
-call the printer. The MCC parser calls the bandwidth helper for each
-valid channel. Both MVM and MLD call the MCC parser from their
-regulatory-domain paths. KUnit also calls the helper directly. [MCC
-parser](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-nvm-parse.c:1828) · [MLD caller](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mld/mcc.c:122) · [MVM
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c:150) |
-| 5.3 Callees and effects | The printer emits debug output. The
-bandwidth helper computes flags without allocation, locking, or firmware
-I/O. Its caller stores those flags in regulatory rules. cfg80211
-translates `NO_320MHZ` into a channel restriction and caps the
-regulatory bandwidth at 160 MHz or lower. [Rule
-construction](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1849) ·
-[Bandwidth cap](/home/sasha/linux-cve/net/wireless/reg.c:1212) · [Flag
-translation](/home/sasha/linux-cve/net/wireless/reg.c:1588) |
-| 5.4 Reachability | During association, mac80211 checks whether the
-operating channel definition is usable and reduces its width when
-required. On the reported MLD path, a channel-context change reaches
-`iwl_mld_update_phy_chandef()` and `iwl_mld_phy_fw_action()`, which
-encodes the width and sends `PHY_CONTEXT_CMD`. The reporter’s trace
-independently identifies this path. [Association
-logic](/home/sasha/linux-cve/net/mac80211/mlme.c:1337) · [Driver
-callback](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c:1041) · [Firmware
-command](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mld/phy.c:136) · [Reported
-trace](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
-| 5.5 Similar patterns | The same helper already combines channel-
-specific and domain-wide restrictions for 80 and 160 MHz. A search for
-the old `DC_HIGH` name found only its declaration, documentation, and
-debug label in Intel wireless code. |
+- **5.1 Record:** The sole modified function is
+  `mt8195_afe_pcm_dev_probe()`. The corresponding local remove callback
+  conditionally suspends the AFE and returns. [Remove
+  callback](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c:3225)
+- **5.2 Record:** The driver registers the function as its platform
+  `.probe` callback for `mediatek,mt8195-audio`. The driver core reaches
+  it through `really_probe()` → `call_driver_probe()` →
+  `platform_probe()`. This is a binding operation, outside the PCM
+  streaming and IRQ paths. [Driver registration](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3242) · [Platform
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** DMA-mask setup, allocations, clock acquisition, IRQ
+  setup, and component registration follow reserved-memory assignment.
+  Errors at these stages can unwind probe. Both failed probe and unbind
+  reach `device_unbind_cleanup()`, which runs `devres_release_all()`.
+  [Probe body](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3066) · [Core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** On Cherry, the enabled AFE references `afe_mem`, a
+  non-reusable `shared-dma-pool` with `no-map`. Its coherent backend
+  rejects a second assignment to the same device while `dev->dma_mem` is
+  set. Administrative sysfs unbind and bind can reach that path. [Pool
+  description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:182) · [DMA
+  backend](/home/sasha/linux-cve/kernel/dma/coherent.c:338) · [Sysfs
+  handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local MT8192 driver pairs its unmanaged
+  initialization with `devm_add_action_or_reset()` and a reserved-memory
+  release callback. This provides an in-tree example of the same
+  lifetime requirement. [MT8192 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The Makefile agrees. At this HEAD, channel bit 12 is
-still `NVM_CHANNEL_DC_HIGH`, and the 6 GHz bandwidth calculation still
-uses only the global 320 MHz permission. [Makefile](/home/sasha/linux-
-cve/Makefile:2) · [Channel enum](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h:104) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index
---verbose` accepted all three files. One C hunk shifted by one line. I
-applied the patch to temporary copies of the HEAD files and compiled
-both the parser and KUnit test objects against this checkout. No source
-adaptation was needed. |
-| 6.3 Equivalent fix | The local history search found no equivalent fix.
-The stronger check was behavioral: the unmodified local helper failed
-the exact case where the global permission is set and channel bit 12 is
-clear. The patched helper passed it. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The unmanaged call is present at line 3066, and the
+  driver file matches HEAD.
+- **6.2 Record:** `git apply --check --verbose` succeeded with a 50-line
+  offset and no edits. In a temporary export of HEAD, I applied the
+  exact upstream diff and cross-built the ARM64 AFE composite object,
+  the OF reserved-memory object, and the coherent DMA object.
+- **6.3 Record:** Driver inspection, platform cleanup inspection, and
+  path-limited history found no equivalent release in this tree. The
+  prerequisite helper is present, but the local MT8195 driver still
+  calls the unmanaged initializer.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** The affected
-subsystem is Intel iwlwifi regulatory handling. The verified impact is
-loss of connectivity on affected wireless hardware. |
-| 7.2 Activity | The latest 20 local iwlwifi commits include firmware
-compatibility, MCC notification, regulatory, and MLD fixes. The driver
-is actively maintained. The specific permission omission has persisted
-since the MCC v8 implementation. |
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
+  MediaTek MT8195 ASoC audio front end, selected by
+  `CONFIG_SND_SOC_MT8195`. [Driver Kconfig](/home/sasha/linux-
+  cve/sound/soc/mediatek/Kconfig:316)
+- **7.2 Record:** The last 20 local commits under `sound/soc/mediatek`
+  show active maintenance, including MT8195 clock, IRQ, startup, and
+  probe-error fixes. Blame separately establishes the age of this
+  particular omission.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of affected Intel wireless hardware with
-iwlwifi enabled and a 320 MHz-capable connection. The reports establish
-BE200 impact. The saved workspace `.config` disables iwlwifi, so a
-kernel built with that particular configuration would not exercise the
-path. |
-| 8.2 Trigger | A 6 GHz AP offers 320 MHz, the firmware allows that
-width globally, and the channel lacks bit 12. Ordinary association or
-link activation can then expose the mismatch. Direct nl80211 connect and
-associate requests require `CAP_NET_ADMIN` in the relevant namespace.
-Population-wide frequency is unknown. [nl80211
-permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20069) ·
-[Capability check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 Severity | **HIGH.** The documented failure is a firmware crash
-followed by failed commands and an unusable Wi-Fi interface. That
-device-level failure is sufficient for the recommendation. [Bug
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
-| 8.4 Trade-off | **High benefit, low regression risk.** The patch
-prevents the reported outage while preserving 320 MHz where both
-permissions allow it. The observable cost on a restricted channel is a
-lower negotiated width. A reporter verified that this restored reliable
-connectivity. [Hardware
-confirmation](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c30) |
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  in-tree Acer Tomato and HP Dojo descriptions include the affected
+  Cherry configuration.
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure, then another probe of the same
+  device. The sysfs bind controls are mode `0200`. I verified an
+  administrative path. Field frequency and an unprivileged trigger
+  remain unverified.
+- **8.3 Record:** **HIGH functional impact on an affected device:** the
+  second assignment returns `-EBUSY`, the AFE probe exits, and audio
+  component registration cannot complete. The OF assignment entry also
+  remains allocated. I found no evidence of a kernel crash, data
+  corruption, or security impact.
+- **8.4 Record:** The benefit is restoring audio-driver recovery after a
+  failed probe or rebind. Regression risk is low. The patch changes one
+  initialization call, uses an existing helper, and leaves the streaming
+  path untouched. The additional allocation and disabled-config errno
+  difference are the identified costs.
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Decision
 
-**9.1 Record:** The local defect, firmware dump, duplicate report,
-hardware-tested correction, clean application, and before/after parser
-results support backporting. The main limitation is that the hardware-
-tested attachment used a 6 GHz guard. The submitted all-band form
-compiled and passed the local parser tests. I did not boot it on BE200
-hardware or run the suite inside a KUnit kernel.
+- **9.1 Record:** The evidence for backporting is the verified stale
+  assignment, the resulting `-EBUSY` on a board configuration present in
+  this tree, the available prerequisite, clean application, and
+  successful targeted tests. The limits are lack of an on-board run,
+  unknown field incidence, and unverified driver-specific independent
+  review.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Independent permissions are
-enforced together. The restricted case failed before the change and
-passed after it. Hardware testing confirms the 6 GHz behavior. |
-| Fixes a real user bug | PASS | Two BE200 reports, a firmware dump, and
-documented recovery after applying the fix. |
-| Important issue | PASS | Firmware assertion and loss of wireless
-connectivity. |
-| Small and contained | PASS | Two functional lines in one driver
-helper. The full patch is +28/−9 including tests. |
-| No new feature or API | PASS | Uses an existing firmware bit and an
-existing nl80211 regulatory restriction. |
-| Applies to this tree | PASS | Indexed apply check and isolated
-compilation succeeded on v7.3.6. |
+| Obviously correct and tested | PASS | Release ordering checked,
+patched ARM64 objects built, isolated assignment and managed-release
+test passed. Hardware testing remains unverified. |
+| Fixes a real bug affecting users | PASS | A stale pool attachment
+prevents the AFE from rebinding on the identified board configuration. |
+| Important issue | PASS | The affected device loses audio-driver
+availability on reprobe. |
+| Small and contained | PASS | One function, one file, `+1/−1`. |
+| No new feature or API | PASS | Calls a helper already declared and
+exported by v7.3.6. |
+| Applies to this tree | PASS | Exact diff applied and compiled without
+adjustment. |
 
-**9.3 Record:** No exception is needed. This is a driver correctness fix
-for an existing firmware interface.
-
-**9.4 Record:** The technical evidence supports taking the complete
-patch, including its regression tests, for this checkout.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-cleanup and recovery fix.
+- **9.4 Record:** Backport the upstream change as written to v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification actions and results |
 |---|---|
-| 1 | A path-limited subject search located
-`01d682fdd6e3e2427841498d601bacf0f486f7c7`. `git show` verified the
-author, committer, body, and trailers. |
-| 2 | `git show --numstat` and the unified diff verified every changed
-file, line count, function, enum value, and test vector. Reading both
-permission checks established their combined effect. |
-| 3 | Targeted `git blame`, `git show`, path-limited file and author
-histories, and `MAINTAINERS` verified provenance and roles. Ancestry
-checks placed both historical commits after v6.4, in v6.5-rc1, and in
-local HEAD. The candidate is also an ancestor of the locally recorded
-mainline `origin/master`. |
+| 1 | Located the exact commit by a file-limited subject search. `git
+show` confirmed the author, committer, body, four trailers, and blob
+IDs. |
+| 2 | Read the full patch, local probe and remove functions, both header
+configurations, OF bookkeeping, and devres implementation. Confirmed the
+one-line scope, allocation failure behavior, and cleanup order. |
+| 3 | Ran line-limited blame, inspected the introducing and helper
+commits, checked release and HEAD ancestry, and searched path-limited
+file, author, and helper history. Confirmed introduction in v5.17 and
+helper availability in HEAD. |
 | 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-nine-message mailbox, all five patch subjects and paths, and the
-discussion replies. Direct web reads failed, but the mailbox and
-Bugzilla HTML, REST comments, duplicate record, and test attachment were
-retrieved through alternate access. Configured archive searches returned
-no candidate-specific stable match and did return the sibling control. |
-| 5 | Semcode was unavailable. `rg`, `git grep`, and source reads traced
-the parser callers, rule construction, cfg80211 validation, mac80211
-width downgrade, MLD callback, and firmware command. The bug report
-supplied the corresponding hardware trace. |
-| 6 | `git describe`, `git rev-parse`, the Makefile, and direct source
-inspection identified the tree and defect. The indexed apply check
-passed. Both patched kernel objects compiled in isolation. A host
-harness using the local helper and candidate’s test vectors passed **4/5
-before and 5/5 after**. Across **24 combinations** of MCC response
-versions 5–10 and both permission bits, mismatches fell from **3 to 0**.
-The three checkout files remained untouched. |
-| 7 | Read the iwlwifi Kconfig, maintainer entry, saved configuration,
-and latest 20 local driver changes to verify scope and activity. |
-| 8 | Cross-checked Bugzilla’s assert, interface failure, and post-fix
-throughput tests against the local command and association paths. Read
-nl80211 and generic netlink permission checks. Overall incidence and an
-on-hardware run of this exact patched checkout remain unverified. |
-| 9 | Compared these findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). The recommendation rests on the verified driver failure
-and correction. |
+saved thread, cover letters, and review replies. Direct web and mailbox
+requests encountered 403/503 responses. `b4` recovered the submission
+and thread. The narrow stable query returned 404, and the broader
+archive search yielded no relevant discussion. |
+| 5 | Traced platform dispatch, driver-core unwind, sysfs permissions,
+OF attachment and release, coherent and CMA backend selection, Cherry
+board references, and sibling-driver cleanup. Confirmed the `-EBUSY`
+return and its propagation before audio registration. |
+| 6 | Checked the release tag, Makefile, worktree-to-HEAD match, patch
+application, ARM64 configuration, object architecture, and helper
+reference/definition with `nm`. The first scratch build lacked an
+internal scheduler include dependency. After exporting the missing HEAD
+headers, all targeted objects built successfully. The checkout’s driver
+file remained unchanged. |
+| 7 | Read the driver Kconfig and Makefile, ASoC and MediaTek
+`MAINTAINERS` entries, and the last 20 path-limited subsystem commits. |
+| 8 | Ran an isolated AArch64 userspace test under QEMU using the tree’s
+coherent assignment/release functions and managed-wrapper code, with
+mocked OF lookup and devres plumbing. It confirmed `-EBUSY` on duplicate
+assignment and successful reuse across two managed release cycles. An
+actual MT8195 bind/unbind run and real-world incidence remain
+**unverified**. |
+| 9 | Compared the verified failure, prerequisite, patch scope, build,
+and test results with the local stable rules. The decision rests on the
+local code and verified recovery behavior. |
 
 **YES**
 
- .../wireless/intel/iwlwifi/iwl-nvm-parse.c    |  6 ++---
- .../wireless/intel/iwlwifi/iwl-nvm-parse.h    |  7 ++++--
- .../wireless/intel/iwlwifi/tests/nvm_parse.c  | 24 +++++++++++++++----
- 3 files changed, 28 insertions(+), 9 deletions(-)
+ sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
-index 863d5e358152d..f4df00514fb15 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
-@@ -106,8 +106,6 @@ static const u16 iwl_unii9_nvm_channels[] = {
- #define IWL_NVM_NUM_CHANNELS_EXT	51
- #define IWL_NVM_NUM_CHANNELS_UHB	110
- #define IWL_NVM_NUM_CHANNELS_UNII9	ARRAY_SIZE(iwl_unii9_nvm_channels)
--#define NUM_2GHZ_CHANNELS		14
--#define NUM_5GHZ_CHANNELS		37
- #define FIRST_2GHZ_HT_MINUS		5
- #define LAST_2GHZ_HT_PLUS		9
- #define N_HW_ADDR_MASK			0xF
-@@ -280,7 +278,7 @@ static inline void iwl_nvm_print_channel_flags(struct device *dev, u32 level,
- 		      CHECK_AND_PRINT_I(40MHZ),
- 		      CHECK_AND_PRINT_I(80MHZ),
- 		      CHECK_AND_PRINT_I(160MHZ),
--		      CHECK_AND_PRINT_I(DC_HIGH),
-+		      CHECK_AND_PRINT_I(320MHZ),
- 		      CHECK_AND_PRINT_I(VLP),
- 		      CHECK_AND_PRINT_I(AFC));
- #undef CHECK_AND_PRINT_I
-@@ -1631,6 +1629,8 @@ u32 iwl_nvm_get_regdom_bw_flags(const u16 *nvm_chan,
- 		flags |= NL80211_RRF_NO_80MHZ;
- 	if (!(nvm_flags & NVM_CHANNEL_160MHZ))
- 		flags |= NL80211_RRF_NO_160MHZ;
-+	if (!(nvm_flags & NVM_CHANNEL_320MHZ))
-+		flags |= NL80211_RRF_NO_320MHZ;
+diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+index 8e38c50a8bd44..5bbac0e6ccf87 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
++++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+@@ -3063,7 +3063,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct reset_control *rstc;
+ 	int i, irq_id, ret;
  
- 	if (!(nvm_flags & NVM_CHANNEL_ACTIVE))
- 		flags |= NL80211_RRF_NO_IR;
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
-index 9ebb72d3726a5..7b11682f5d45c 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
-@@ -10,6 +10,9 @@
- #include "iwl-nvm-utils.h"
- #include "mei/iwl-mei.h"
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to assign memory region\n");
  
-+#define NUM_2GHZ_CHANNELS		14
-+#define NUM_5GHZ_CHANNELS		37
-+
- /**
-  * enum iwl_nvm_sbands_flags - modification flags for the channel profiles
-  *
-@@ -82,7 +85,7 @@ struct iwl_reg_capa {
-  * @NVM_CHANNEL_40MHZ: 40 MHz channel okay
-  * @NVM_CHANNEL_80MHZ: 80 MHz channel okay
-  * @NVM_CHANNEL_160MHZ: 160 MHz channel okay
-- * @NVM_CHANNEL_DC_HIGH: DC HIGH required/allowed (?)
-+ * @NVM_CHANNEL_320MHZ: 320 MHz channel okay
-  * @NVM_CHANNEL_VLP: client support connection to UHB VLP AP
-  * @NVM_CHANNEL_AFC: client support connection to UHB AFC AP
-  * @NVM_CHANNEL_VLP_AP_NOT_ALLOWED: UHB VLP AP not allowed,
-@@ -101,7 +104,7 @@ enum iwl_nvm_channel_flags {
- 	NVM_CHANNEL_40MHZ			= BIT(9),
- 	NVM_CHANNEL_80MHZ			= BIT(10),
- 	NVM_CHANNEL_160MHZ			= BIT(11),
--	NVM_CHANNEL_DC_HIGH			= BIT(12),
-+	NVM_CHANNEL_320MHZ			= BIT(12),
- 	NVM_CHANNEL_VLP				= BIT(13),
- 	NVM_CHANNEL_AFC				= BIT(14),
- 	NVM_CHANNEL_VLP_AP_NOT_ALLOWED		= BIT(15),
-diff --git a/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c b/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
-index 853911900bfd2..5a50807e31817 100644
---- a/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
-+++ b/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
-@@ -2,7 +2,7 @@
- /*
-  * KUnit tests for NVM parse
-  *
-- * Copyright (C) 2025 Intel Corporation
-+ * Copyright (C) 2025-2026 Intel Corporation
-  */
- #include <kunit/static_stub.h>
- #include <kunit/test.h>
-@@ -12,7 +12,9 @@ MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
- 
- static const struct nvm_flag_case {
- 	const char *desc;
-+	int ch_idx;
- 	u16 nvm_flags;
-+	struct iwl_reg_capa reg_capa;
- 	u32 reg_rule_flags;
- 	u32 set_reg_rule_flags;
- 	u32 clear_reg_rule_flags;
-@@ -36,6 +38,20 @@ static const struct nvm_flag_case {
- 		.clear_reg_rule_flags = NL80211_RRF_ALLOW_6GHZ_VLP_AP |
- 					NL80211_RRF_NO_6GHZ_VLP_CLIENT,
- 	},
-+	{
-+		.desc = "Allow 320 MHz on a 6 GHz channel that reports it",
-+		.ch_idx = NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS,
-+		.nvm_flags = NVM_CHANNEL_320MHZ,
-+		.reg_capa = { .allow_320mhz = true, },
-+		.clear_reg_rule_flags = NL80211_RRF_NO_320MHZ,
-+	},
-+	{
-+		.desc = "Restrict 320 MHz on a 6 GHz channel without the bit",
-+		.ch_idx = NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS,
-+		.nvm_flags = 0,
-+		.reg_capa = { .allow_320mhz = true, },
-+		.set_reg_rule_flags = NL80211_RRF_NO_320MHZ,
-+	},
- };
- 
- KUNIT_ARRAY_PARAM_DESC(nvm_flag, nvm_flag_cases, desc)
-@@ -43,11 +59,11 @@ KUNIT_ARRAY_PARAM_DESC(nvm_flag, nvm_flag_cases, desc)
- static void test_nvm_flags(struct kunit *test)
- {
- 	const struct nvm_flag_case *params = test->param_value;
--	struct iwl_reg_capa reg_capa = {};
- 	u32 flags = 0;
- 
--	flags = iwl_nvm_get_regdom_bw_flags(NULL, 0, params->nvm_flags,
--					    reg_capa);
-+	flags = iwl_nvm_get_regdom_bw_flags(NULL, params->ch_idx,
-+					    params->nvm_flags,
-+					    params->reg_capa);
- 
- 	if ((params->set_reg_rule_flags & flags) != params->set_reg_rule_flags)
- 		KUNIT_FAIL(test, "Expected set bits:0x%08x flags:0x%08x\n",
 -- 
 2.53.0
 
