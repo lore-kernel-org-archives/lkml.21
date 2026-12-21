@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797854331;
-	b=4cJ80P1h2ZN7NhgpR5e+3g0OEPeHnGmE8/tycwRAi1bveeEvDSuvHpolnwg8azeY1PsU
-	 GSttckDnuut1sPAxzkdXrwZLjh6H0ySoigrir0MS20lnyLJogZeocUqHnsn8Ouo0havbz
-	 04tPduMuEXAPwjPetR3lqkLwky102wYM3x7vnlK5UkCi3Rv8riThE/1xN5jhFymBhCZW0
-	 l9R/DKJpW0D1Nopa0IZctMFtOBzGzq/GuXyeNO8oPALCmnhhsrFic9/MlbKBMJzmWPGWF
-	 acj/43uGFaGJVSEncm0XZeEbdqT8uGfSsqBJrGcPOw/injc/GFYe8ZUSXksfVms671w==
+	b=g4Ai3ruq6mkS0QN4bysJSf4e6rvsLSlBFRe7OeglHFJTV2LlOZBBMP9uPTEuDX0omaXK
+	 +r0YdvXGeXZXW/kzJIKFlCnXFjbL5BHHz2+iuWpgfSlMCELvGlwOI5gJmDy9TuQSAFqMu
+	 wjmjWt1e7Wbr9fwSjz/ZAodm0/UQtx9lGypVzkFXcMawA/BjSNf+9asGB04Sxe/aREu3j
+	 NN5omRKiqstEps+CYg4YL86dpKRtBps3Qm+u+ZCJYjOmS0lvU+Z+GP9/RsLZ5K6d+FdxO
+	 Ucg7baEmc6lQrbHwEzH0SL0YXWf5/i/PBGgc9uu7oH37o+Gj+c9WtOsW6Dl11uPSLWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797854331;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7Mxy1K5TqMTZdDRdN5OUZQyRpAEtu8vQ/Ct8y3ZQ2fE=;
-	b=PZ/eghntzlGggEhOpUcBQ59pDviravp3b7SVmCs+niXipdRwbQlnKQuq3wAsXJTniOhy
-	 2FHw1SGVyosGpYhD63tjguPDdTAXdfxOik6ViMmGjdOORD2/DBwD8v3IQ1z/jREgkZFFB
-	 7GUdKJg7yM5w+kBULFYyurrKJ84gjU1LLz0kvJ1MiO4KmZcTj2cIMD/Y83+4wIdC8ejfa
-	 6ePl7VdrOTGzwTa9IfmkN2pmKHrmexQ4H0o5CHLaRxWxdBozqufRKZMAmFnpHVAiJWdzP
-	 ZpKWQqub6rz2Tle6124Hd+O/mtntJ3EsmzTOz5Y7oatExETgf1Palfo5AJG9rsxAJQA==
+	bh=qJg8cq5BrzOCyvXYOhBLhIFZd0I/648TDsT+9RjXxj0=;
+	b=1fqjumpH/AqwgmQ1Fjtp3jevYmRQ7pbkQ1qkpc2PqwSeXeNhTYEDIekVkVYBrpwcOcOX
+	 sUOENxUqnkTKX/tCcDCdxL+4mpCMH+QeaI7rBkxnM+aype+Lk++uPRlM08I4xeZWGTpIO
+	 MRQvsD6R1w0tvK82TiT1fBpFGPAn65MEa2m3JmLaFk6eaP5Og6oQkMsucinGqwATbPMGL
+	 fI6OlTpkJ01plY6wgrzET3QJWMOyhZULPK8uW+XFPfNDNGK811A9OYhLMfOzssiRhykjZ
+	 h56APgp6zuBZgNF1+ATiOOkcipXFW9ArqxJzmV/gan7pOCwA4T/QuukvEKi576YcTsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dojp1OQH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jN31Y3S1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8FD606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C987606A333;
 	Mon, 21 Dec 2026 11:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dojp1OQH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766401F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jN31Y3S1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 783BE1F000DC;
 	Mon, 21 Dec 2026 11:58:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797854331;
-	bh=7Mxy1K5TqMTZdDRdN5OUZQyRpAEtu8vQ/Ct8y3ZQ2fE=;
+	bh=qJg8cq5BrzOCyvXYOhBLhIFZd0I/648TDsT+9RjXxj0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dojp1OQHu6eEW1gwQXWL7jr0NvFYQ1+WFAA3d0N3fum3xu6hsMztHd4FUrtLmBAt3
-	 xgzh7EIuonXdFwE03ZT2sUvytlrdS7lOzWOyQxASW3q8BslTjSsjsagBKF0TsPUdwQ
-	 2YoOJEBVZOk7cJaVXuUHtYWbnVVeFTPAxRCdO4lhN7IUmXEs8OncqgihdY0sAwTJbm
-	 W3R9AYXhLuPfmZoIQ8/wLpZZtJrSc69xe8H7VImOXeoqAV0Bkz1rGptAQbp1a0dq0h
-	 bnloJEhsnkrLAxqlk0DCSkVBcaZhSwPAUmXuMvKc/ottWNSfNknzpln02TKQvMZ81d
-	 jR55KHBPnVN9w==
+	b=jN31Y3S1pA+JzGWUDXll6RbVUDKJuY++2z2ryDzKquD60/VWAFJ0nKsZwcX/B9lh1
+	 G0vnECXEbHnes7sTRGcd3/mqU3EzoapTTkcwWfXsqzA+gGLp6wBOlWEaBXqmd3eicp
+	 UpTPsB8EygnRC56GUsILNX6yt1JEY5bg69QC4llqtFM1xuXc4RgE0KYNUdpCJJazj9
+	 gE/+nxbbes/3cjWHB9/1R4klZEa1gbpK3h2m/7coGW6V60EChuEngH41v4krvF3tZ1
+	 g0gi1QDGH9IwSYg547kpd8A4v6aaTbX/W9CQPPdIaHVrK28vePzPcRglmGZc/+XhBn
+	 C62NfGXY0yuGA==
 Date: Mon, 21 Dec 2026 12:58:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Robert Marko <robimarko@gmail.com>
-Cc: angelogioacchino.delregno@somainline.org, devicetree@vger.kernel.org, 
-	ulfh@kernel.org, linux-kernel@vger.kernel.org, konradybcio@kernel.org, 
-	rafael@kernel.org, conor+dt@kernel.org, linux-pm@vger.kernel.org, 
-	lgirdwood@gmail.com, viresh.kumar@linaro.org, abelvesa@kernel.org, 
-	linux-arm-msm@vger.kernel.org, krzk+dt@kernel.org, ilia.lin@kernel.org, broonie@kernel.org, 
-	robh@kernel.org, andersson@kernel.org
-Subject: Re: [PATCH 1/7] dt-bindings: power: document Qualcomm CPRv4
-Message-ID: <20261221-wine-dolphin-of-jest-b0ef33@quoll>
-References: <20261201213534.343361-1-robimarko@gmail.com>
- <20261201213534.343361-2-robimarko@gmail.com>
+To: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
+Cc: lorenzo.bianconi@oss.qualcomm.com, linux-kernel@vger.kernel.org, 
+	sagar.cheluvegowda@oss.qualcomm.com, Bartosz Golaszewski <brgl@kernel.org>, 
+	hongmei.xu@oss.qualcomm.com, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Vinod Koul <vkoul@kernel.org>, bartosz.golaszewski@oss.qualcomm.com, 
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: phy: qcom,sa8255p-dwmac-sgmii-phy:
+ add SA8797P
+Message-ID: <20261221-groovy-pygmy-frog-1c3edf@quoll>
+References: <20261221-qcom-sgmii-scmi-sa8797p-v2-0-f018169fd1ae@oss.qualcomm.com>
+ <20261221-qcom-sgmii-scmi-sa8797p-v2-1-f018169fd1ae@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,19 +65,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261201213534.343361-2-robimarko@gmail.com>
+In-Reply-To: <20261221-qcom-sgmii-scmi-sa8797p-v2-1-f018169fd1ae@oss.qualcomm.com>
 
 
-On Tue, 01 Dec 2026 22:34:14 +0100, Robert Marko wrote:
-> Document the Qualcomm CPRv4 voltage controller and APSS power domain.
-> Describe the fuse cells and APCS array power mux control used on IPQ8074.
-> The binding can be extended for other SoCs using CPRv4.
+On Mon, 21 Dec 2026 15:53:14 +0800, Jichao Zhu wrote:
+> SA8797P has a firmware-managed SerDes PHY like SA8255P, but it supports
+> different interface modes and its firmware exposes two performance
+> domains: one used only by 5GBASE-R and one used by the other modes. It
+> is not compatible with SA8255P, so add a separate compatible.
 > 
-> Signed-off-by: Robert Marko <robimarko@gmail.com>
+> Add the SA8797P compatible to the existing binding. Require both
+> domains and their names on SA8797P, and keep a single unnamed domain
+> on SA8255P.
+> 
+> Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
 > ---
->  .../bindings/power/avs/qcom,cpr4.yaml         | 127 ++++++++++++++++++
->  1 file changed, 127 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+>  .../bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml | 45 ++++++++++++++++++++--
+>  1 file changed, 42 insertions(+), 3 deletions(-)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
