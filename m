@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873632;
-	b=UQNjdrEmnr/KJJPKMjww8O3JeeNzVpI5XyJGRYBNrByCO0CJm6nvbuWvbJWqIQu0Ryva
-	 Y60XX0Wm7szkeD4pJYI8rp7Papl5iDSFelyczo9WmRIlBX7lkkP9Q0wfWB4ecwrWOH+IV
-	 BywtaduJd+agyGFN8Y6BHDWHHuF9UT3W1eaId82ijeS0/3En7o/8JFN4jH15vukwYh3EM
-	 IFSTgF1rUXlcEjs1jXUaTfn7pXNtUkdlBVJpixQUn25bJjMj3u7QNY4U2brS6dyrjUUXW
-	 IP5QIBJG7JEdkBrL2npRw7Q2grWYb8r4ALbxss7WIiq1L+CI1ovqlLc8SyNqUJnOefQ==
+	t=1797873642;
+	b=k3HKHFhYPcwx15R+WkV39DcrYNFAFDktQoUBbotTNHXshfZyW4A93S/2TJSYxRChZ2bd
+	 mJ+sJTuBHljPeLQ4Xg8mw7n88GXDhuRE4XUBF2cwpSVGbup9uHj3mrvZ+I9DZTj1O7Vpu
+	 Hw4cQBkrQ/MO8iqRlSjEeXXN2yO3VhG5wArJ7TAuGHNskrSk0UIMsOyxUkFO3PI9rrEHr
+	 c1UzmtfwygAgXiHxsjrxvxclPliKLlemvMXGrPHXzWhxrvq9fPRi+PFrOV1ikPjAc0bYd
+	 95JGPQklV6UnHtbzn36aOPwTM3loEf2skKLM+dzRvvBUvzQheEqrFoI1PgiEYIhzZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Cj4OoNWluWwPrjUtgeUu7jjPTG1BCnk8bdJsiAWi3TI=;
-	b=xWJWdaaYdd4PF25LfPORFmIORsFGrbad4TjL+lJge4EVIEpLidfyboFx8LIpS6ckxATq
-	 JxcK0CoLyiUQCidp8HBaQsF2pT5OMViQvkkgxLsQguOFfgNfWpbeINGczoRySL6UKfWhB
-	 gpChSx5oYNbqfMmPuRHks/2Sai/Qrm7b8pOwUBv02gXsYl4LhUB8p+gyZotjecNwQwwLs
-	 bvqHBCA2hQVFjYVD0lSTsJu07zU2cK7RmMzRl2coSjSEpkcLY7jQ9nyIiKZoOajCTgftc
-	 L0WyU90JoBZg68xKDtAtmhMw81bndc3nvdToEI80ECgpNA5l4kfQSPnal4dpaXkGd0Q==
+	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
+	b=fVPKOMB2bQlvmm/8sJuRz2MIfoJac50iiZ+r+I4h+F0m2kVLtYtVt3qq7J05mSHQvF5l
+	 R/+m7/Ljj2S1WeXLoMbcwlKIETJ+54fHXuATpNBsjPdvFL9pM/Py/nivkeg2QOh7mVz84
+	 1id6fKYOVz5Dtbv5LAvBGSNElaZivFLyZ7agFLZ8IumiZYfvoTFsGjXA4HDgCtxMGNU7T
+	 pUT0chLNWYBiYpzBll9McPGxrDStQ+thOqCVqG1TusDBgHC2W6hl06OcNJlLjF4//6ArK
+	 Xkq7MNE/fXemVDaqcPCVLMbMHJ5/jc6n0hcEM7/c/M2vmFuqeJ2cpGpub+fUTGKrKXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkMVdkf+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4250F606E122;
-	Mon, 21 Dec 2026 17:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C478C607B8C1;
+	Mon, 21 Dec 2026 17:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkMVdkf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D6F1F000E8;
-	Mon, 21 Dec 2026 17:20:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA301F00AEA;
+	Mon, 21 Dec 2026 17:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873632;
-	bh=Cj4OoNWluWwPrjUtgeUu7jjPTG1BCnk8bdJsiAWi3TI=;
+	s=k20260515; t=1797873642;
+	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FkMVdkf+VC/er++gZSexXDLSK421XbQl31l4GfOnbqlJikn1TU+ufz3N05K59U6PW
-	 FKGKRyLj7QT2TC2wBJvbrCsOsxiKW79o+6ZCvvxWnzQK9BjbOLLewxBKBH9W0cVpAT
-	 q8kk94idviHwDCk9My9YmQGFIC2+EWn+OFaLwMPRIcW29Sr8hjEIbZpfNeggkuK+6B
-	 0fE9NDrHhWlwrMLmr9bsrDPPcWZeIiTsaaBGM1sZ8gNsTwr3D2PbG/kxbi+foBxBG3
-	 Vaiiqo5I5mI90kpJqrf/TkJrFTAHKilmna1R7KaCsy5vbpVLcn+XKFXs6gCryg2Kfn
-	 axGTigt1fJPwg==
+	b=EcivAp05yZyp6XTRuy7zjMlx4Ig44mGuwJ9eP4QtFy+ogO+vThNisD1on58Khnclm
+	 4o+Gbf4kQD/RnGvrGjqDNm2f/q6ZAwHpHe0vf5Gz30Mu61vV5rlvoTar5x5bEt0G/n
+	 HuI3krbNH2AiPDCxLQsiVyemQN5aNVd/QiYJqa2WPTYk8S7OlqvXAn5/V8gU3ZUyxA
+	 OhuXmQpbkRH3piWa+L5cp8ALiYsDRYcfahpr6XNaPadleBOtDNZ3579hgoas2DUJoU
+	 UIPCZEzTR3aNnu5PT3YuBO38VyijB7MUBJ/YciA9rsO7E74+FMB+mobloao4uDcHNY
+	 7JUwrz34dQSvQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vibhor Goel <vibhor1102@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Eric Dumazet <edumazet@google.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	quic_subashab@quicinc.com,
+	quic_stranche@quicinc.com,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: dock: Retry probing battery docks after hotplug
-Date: Mon, 21 Dec 2026 11:52:31 -0500
-Message-ID: <20261221171316.1184659-236-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: rmnet: annotate data-races around mux_id
+Date: Mon, 21 Dec 2026 11:52:37 -0500
+Message-ID: <20261221171316.1184659-242-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,249 +75,400 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vibhor Goel <vibhor1102@gmail.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit 029d11df81278d99d8a0441ff45a5dfdfce0168b ]
+[ Upstream commit 0067187dbe15ca963f671fc009801a80939d6c41 ]
 
-On a ThinkPad T480 booted with the removable battery absent, reinserting
-that battery can leave BAT1 missing from /sys/class/power_supply even
-after firmware sends an ACPI add notification.
+priv->mux_id is written under RTNL from rmnet_vnd_newlink() and
+rmnet_changelink(), but rmnet_egress_handler() reads it from the
+transmit path without any lock.
 
-The battery dock platform device already exists, but its driver did not
-bind while the battery was absent. During hotplug, acpi_bus_scan()
-updates the ACPI device and attempts to attach it on the ACPI bus.
-acpi_create_platform_device() does not create another platform device
-because the existing physical node is still associated with the ACPI
-device. Consequently, the existing platform device remains unbound.
+Likewise ep->mux_id is written under RTNL from rmnet_changelink(),
+while rmnet_get_endpoint() reads it from the receive path under
+RCU only.
 
-Retry probing the battery dock platform device after hotplug_dock_devices()
-has refreshed the ACPI state. Restrict this to battery docks. If the
-platform device is already bound, device_initial_probe() leaves that
-binding in place.
+Add the missing READ_ONCE()/WRITE_ONCE() annotations.
 
-Signed-off-by: Vibhor Goel <vibhor1102@gmail.com>
-[ rjw: Add empty code line after a conditional ]
-Link: https://patch.msgid.link/20261003164019.11195-1-vibhor1102@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+While at it, publish ep->mux_id before inserting the endpoint in
+its new bucket in rmnet_changelink(). Otherwise a concurrent
+rmnet_get_endpoint() walking the new bucket could find the
+endpoint still carrying its old mux_id, and drop the packet.
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Cc: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260916132231.1780091-3-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ACPI: dock: Retry probing battery docks after hotplug (upstream
-029d11df81278), checked against v7.3.6
+**Backport `0067187dbe15c` to the checked-out Linux v7.3.6 tree.**
+During a live mux-ID change, RMNET can put an endpoint in its new
+receive bucket while it still carries its old ID. A packet for the new
+ID can then reach the right bucket, fail the ID comparison, and be
+freed. The patch corrects that ordering. It applies cleanly, builds
+against v7.3.6, and passed a focused check that looked up the endpoint
+at the moment of publication. [Local bucket update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:333) · [Local
+receive failure path](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79)
 
-## What the commit fixes
+### Phase 1 — Commit message
 
-Since v7.0 the ACPI battery driver binds to a platform device instead of
-the ACPI device. For a battery bay with `_EJ0`, the platform device the
-driver binds to is the `dock.N` device that `acpi_dock_add()` creates.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: rmnet`. The verb is “annotate.” The
+stated intent is to mark concurrent accesses to the transmit and receive
+mux IDs. |
+| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>` · `Cc:
+Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>` · `Reviewed-by:
+Subash Abhinov Kasiviswanathan
+<subash.a.kasiviswanathan@oss.qualcomm.com>` · `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. The sole `Link:` points to the [original su
+bmission](https://patch.msgid.link/20260916132231.1780091-3-
+edumazet@google.com). There are no `Fixes:`, `Reported-by:`, `Tested-
+by:`, `Acked-by:`, or stable Cc trailers. |
+| 1.3 Body | RTNL serializes the configuration writers. Transmit reads
+`priv->mux_id` without RTNL, and receive reads `ep->mux_id` under RCU.
+The author identifies a dropped receive packet as the consequence of
+publishing the endpoint before updating its ID. The message gives no
+affected version, crash trace, reproducer, or measured loss rate. |
+| 1.4 Hidden fix | The last paragraph describes the functional fix. Even
+if every byte access happened exactly once, a reader could still run
+between bucket insertion and the following ID store. Moving the store
+closes that window. |
 
-If the laptop boots with the removable battery out, `_STA` reports it
-absent. The driver core then skips the match (`__acpi_match_device()`
-returns false when `!device->status.present`), so the battery driver
-never binds. When the battery goes back in, the rescan refreshes the
-ACPI status but probes nothing. `acpi_create_platform_device()` returns
-early because `physical_node_count` is already set, and nothing retries
-probing the existing `dock.N`. The result: BAT1 stays missing from
-`/sys/class/power_supply` until reboot.
+### Phase 2 — Diff
 
-Before v7.0 this worked. The hotplug rescan called `device_attach()` on
-the ACPI device, and the battery's ACPI driver bound then. So this is a
-regression on ThinkPads with hot-swappable rear batteries (the T480 is
-the reported case). The fix adds one call after
-`hotplug_dock_devices()`, `device_initial_probe(&ds->dock_device->dev)`,
-and only for `DOCK_IS_BAT` docks.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `rmnet_config.c` +3/−3, `rmnet_handlers.c` +1/−1,
+`rmnet_vnd.c` +1/−1. Four functions, four hunks, five lines added and
+five removed, all within one driver. |
+| 2.2 Hunk behavior | **`rmnet_changelink()`** moves the endpoint ID
+store ahead of insertion into the new bucket and marks both ID writes
+with `WRITE_ONCE()`. **`rmnet_get_endpoint()`** uses `READ_ONCE()` for
+the endpoint comparison. **`rmnet_egress_handler()`** uses `READ_ONCE()`
+for the private ID used to build the outgoing MAP header.
+**`rmnet_vnd_newlink()`** uses `WRITE_ONCE()` for the initial private ID
+after successful device registration. These affect live configuration,
+lookup, transmit, and creation respectively. |
+| 2.3 Mechanism | This is a synchronization and publication-order bug.
+`hlist_add_head_rcu()` publishes the node through
+`rcu_assign_pointer()`. Putting the ID store before that release
+publication makes it visible to an RCU reader that obtains the node from
+the new bucket during this move. The access annotations cover the
+concurrently read and written fields. [RCU insertion](/home/sasha/linux-
+cve/include/linux/rculist.h:672) · [RCU traversal](/home/sasha/linux-
+cve/include/linux/rculist.h:792) · [Release store](/home/sasha/linux-
+cve/include/linux/rcupdate.h:567) |
+| 2.4 Quality | The change uses the driver's existing RCU mechanism. It
+adds no lock, allocation, error path, structure change, or API. Its
+guarantee is narrow: it removes the stale-ID rejection **after
+publication**. A lookup before insertion can still miss. |
 
-## Phase 1: Commit message
-- **1.1 Subject:** Record: subsystem `ACPI: dock:`; verb "Retry";
-  intent: re-probe the battery bay platform device after a hotplug add.
-- **1.2 Tags:** Record: one author SoB (Vibhor Goel); Rafael J.
-  Wysocki's SoB (ACPI maintainer); `[ rjw: Add empty code line ]`;
-  `Link:` to the patch. There is no `Reported-by`, `Tested-by`, `Fixes`
-  or `Cc: stable`.
-- **1.3 Body:** Record: on a T480 booted without the removable battery,
-  reinserting it never brings BAT1 back, even after firmware sends the
-  ACPI add notification. The author pins this on the existing `dock`
-  platform device never being re-probed. The notes below the `---` say
-  it was tested on a dual-battery T480 running a patched v7.2.8 kernel.
-  Firmware add → automatic bind → BAT1 registered and seen by UPower;
-  removing and reinserting after that also worked.
-- **1.4 Hidden fix:** Record: this is a plain functional bug fix, a
-  regression from the v7.0 driver conversion.
+### Phase 3 — Git history
 
-## Phase 2: Diff
-- **2.1:** Record: `drivers/acpi/dock.c`, +9 lines (one comment, one
-  guarded call) in `dock_notify()`, BUS_CHECK/DEVICE_CHECK dock path.
-  Single-file surgical fix.
-- **2.2:** Record: before, after `hotplug_dock_devices()` nothing re-
-  probed the existing `dock.N` platform device. After, battery docks get
-  `device_initial_probe()`, which is a no-op if a driver is already
-  bound.
-- **2.3:** Record: logic fix (missing probe trigger) in a hotplug path;
-  category is a device-binding regression.
-- **2.4:** Record: obviously correct and minimal.
-  - `device_initial_probe()` is the standard driver-core retry and
-    leaves an existing binding alone.
-  - It runs under `lock_device_hotplug()` and `acpi_scan_lock`, the same
-    context in which `acpi_bus_scan()` already registers and probes
-    platform devices.
-  - The battery driver is `PROBE_PREFER_ASYNCHRONOUS`, and
-    `acpi_battery_probe()` takes no scan lock, so there is no deadlock
-    risk.
-  - Non-battery docks are untouched.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Current blame attributes the update block to
+`2abb5792387e` from 2020. Its parent already has the same insertion-
+before-store order. Blaming that parent and reading `23790ef12082` shows
+that the original `rmnet_changelink()` introduced the order. That commit
+is an ancestor of `v4.16-rc1` and local `HEAD`, and is absent from
+`v4.15`. The lookup comparison itself traces to `3352e6c45760`, the TX
+read to `56470c927f1b`, and the initial private-ID write to
+`032ee46828e7`. |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
+introducing commit above was verified independently from its diff and
+ancestry. |
+| 3.3 File history | Local `4fa0619d039f` added a lockdep condition to
+express that endpoint lookup can run under RTNL. It retained the plain
+ID comparison and the publication order. Other recent changes include
+ingress frame-length validation and endpoint lifetime handling during
+deletion. |
+| 3.4 Author | `MAINTAINERS` lists Eric Dumazet and Jakub Kicinski as
+general networking maintainers. Subash Abhinov Kasiviswanathan and Sean
+Tranchetti maintain RMNET. Dumazet also authored the adjacent
+`data_format` and `rmnet_fill_info()` patches. [Networking
+maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [RMNET
+maintainers](/home/sasha/linux-cve/MAINTAINERS:22618) |
+| 3.5 Dependencies | The upstream parent, `c863bf6a7d7d`, changes
+`port->data_format`. The following commit, `d7c9ba103b06`, converts
+`rmnet_fill_info()` to RCU and uses the annotations. Applying and
+compiling the mux-ID patch alone on v7.3.6 verified that neither
+companion is required here. |
 
-## Phase 3: History
-- **3.1:** Record: the surrounding `dock_notify()` lines date from
-  2006–2013 (Len Brown, Shaohua Li, Jiang Liu). The trigger is
-  0a869409a9811 "ACPI: battery: Convert the driver to a platform one"
-  (acpi-6.20-rc1, i.e. v7.0), which is in this tree.
-- **3.2:** Record: no `Fixes:` tag. The effective culprit,
-  0a869409a9811, is an ancestor of HEAD.
-- **3.3:** Record: upstream `dock.c` changes after the fix are only
-  treewide conversions. No follow-up fixes or reverts reference
-  029d11df81278 in v7.4-rc5. It is a standalone single patch.
-- **3.4:** Record: the author is not a regular ACPI contributor. The
-  ACPI maintainer reviewed and applied it.
-- **3.5:** Record: it only needs `device_initial_probe()` (present,
-  `drivers/base/dd.c:1181`) and `DOCK_IS_BAT` / `ds->dock_device`
-  (present). No prerequisites.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
-- **4.1:** Record: `b4 dig -a` finds a single revision (v1, 2026-10-03).
-  Rafael replied 2026-10-12 "Applied as 7.4 material, thanks!". There
-  were no objections and no stable nomination.
-- **4.2:** Record: sent to rafael@kernel.org with Cc lenb and linux-
-  acpi.
-- **4.3:** Record: there is no separate bug report. The author's own
-  T480 reproduction is in the patch notes, against Fedora 7.2.8 (so 7.x
-  stable kernels are affected).
-- **4.4:** Record: not part of a series.
-- **4.5:** Record: my `lei` searches for stable discussion returned
-  nothing useful. The query may not have parsed, so this is
-  inconclusive.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+net-next patch 2/3, submitted September 16, 2026. `b4 dig -a` found v1
+only. Subash reviewed the series and raised no concern. An automated
+reviewer identified the packet drop and suggested a `Fixes:` trailer for
+stable discovery. Its suggested 2020 commit is where current blame
+stops; the parent diff establishes the earlier origin. No human NAK or
+explicit human stable nomination appeared in the retrieved thread. [Subm
+ission](https://patch.msgid.link/20260916132231.1780091-3-
+edumazet@google.com) · [Automated review](https://lore.kernel.org/netdev
+/178965135397.22033.7805558701631671967@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that both RMNET maintainers,
+the networking maintainers, and `netdev@vger.kernel.org` received the
+patch. Subash supplied the series-wide `Reviewed-by`. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+archive search returned the eight-message series thread. I found no
+independent user report, sanitizer result, affected-user count, or
+traffic measurement. |
+| 4.4 Series | The cover letter explains the division: patch 1 makes
+packet-format reads consistent, patch 2 fixes mux-ID access and
+publication, and patch 3 removes the RTNL dependency from
+`rmnet_fill_info()`. Patch 2 has an independently verifiable receive-
+path benefit. [Series cover letter](https://lore.kernel.org/netdev/20260
+916132231.1780091-1-edumazet@google.com/) |
+| 4.5 Stable discussion | Stable-archive queries for the exact subject
+and for the bucket issue returned no matches. A control query found the
+v7.3.6 release correspondence. The stable-related suggestion I could
+verify was the automated reply on netdev. |
 
-## Phase 5: Code semantics
-- **5.1:** Record: modified function is `dock_notify()`.
-- **5.2:** Record: called only from `acpi_device_hotplug()`
-  (`scan.c:454`) for devices with `is_dock_station`, in the ACPI hotplug
-  workqueue under both locks.
-- **5.3:** Record: the new callee is `device_initial_probe()`, which
-  leads to the battery platform driver's probe (async).
-- **5.4:** Record: the path is firmware notify → `acpi_device_hotplug` →
-  `dock_notify` → `hotplug_dock_devices` → new probe. It is reached by a
-  physical event (battery insertion), not from userspace.
-- **5.5:** Record: only battery bays reach this path.
-  `acpi_scan_init_hotplug()` → `is_ejectable_bay()` → `acpi_dock_add()`
-  applies when the battery has `_EJ0`.
+### Phase 5 — Code semantics and reachability
 
-## Phase 6: This tree (v7.3.6)
-- **6.1:** Record: the bug is present. The battery driver is a platform
-  driver here (`battery.c:1453`), and the dock code is identical to
-  upstream's pre-patch state.
-- **6.2:** Record: `git apply --check` succeeds; the patch applies
-  cleanly.
-- **6.3:** Record: no alternative fix is in the tree.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The four changed functions are `rmnet_changelink()`,
+`rmnet_get_endpoint()`, `rmnet_egress_handler()`, and
+`rmnet_vnd_newlink()`. |
+| 5.2 Callers | Rtnetlink dispatches `rmnet_changelink()` through
+`.changelink`. `rmnet_newlink()` calls `rmnet_vnd_newlink()`. The
+driver's `.ndo_start_xmit` callback calls `rmnet_egress_handler()`.
+Endpoint lookup is used by receive data processing, receive flow-control
+processing, link creation, link deletion, and twice during a mux-ID
+change. |
+| 5.3 Callees | The configuration writer checks the current and
+requested IDs, unlinks the endpoint, and inserts it into the new bucket.
+The lookup walks that bucket and compares IDs. The transmit handler
+passes its sampled ID to `rmnet_map_egress_handler()`, which puts it in
+the MAP header. The creation helper checks for a duplicate and registers
+the virtual device. |
+| 5.4 Reachability | An existing-device `RTM_NEWLINK` request reaches
+`.changelink` under RTNL. The receive core independently invokes the
+registered `rmnet_rx_handler()` under RCU. In virtual-device mode it
+calls `rmnet_map_ingress_handler()` and then
+`__rmnet_map_ingress_handler()`. A failed lookup there reaches
+`kfree_skb()`. The MAP flow-control handler also frees its packet on a
+lookup miss. [RTNL dispatch](/home/sasha/linux-
+cve/net/core/rtnetlink.c:4223) · [RX dispatch](/home/sasha/linux-
+cve/net/core/dev.c:6200) · [Data lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79) · [Flow-
+control lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:28) |
+| 5.5 Similar patterns | Link creation already initializes `ep->mux_id`
+before `rmnet_newlink()` publishes the endpoint. The patch brings live
+moves into line with that ordering. The driver also already pairs
+`READ_ONCE()` and `WRITE_ONCE()` for the TX aggregation count.
+[Creation-time initialization](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:330) · [Initial
+publication](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:168) |
 
-## Phase 7: Subsystem
-- **7.1:** Record: ACPI dock/battery hotplug. IMPORTANT for laptops with
-  swappable batteries (many ThinkPad generations with a "Power Bridge"
-  rear battery).
-- **7.2:** Record: the dock code is mature; the battery driver changed
-  actively through 7.x.
+### Phase 6 — Local applicability
 
-## Phase 8: Impact and risk
-- **8.1:** Record: platform-specific. Laptops with an ejectable ACPI
-  battery bay that boot without the battery.
-- **8.2:** Record: trigger is booting with the bay battery absent and
-  inserting it later, which is a normal use pattern for these machines.
-  Not reachable by unprivileged users.
-- **8.3:** Record: the hot-inserted battery is invisible to the OS (no
-  charge level, no power management of that pack) until reboot. A real
-  user-visible regression since v7.0; severity MEDIUM.
-- **8.4:** Record: benefit is moderate (restores pre-7.0 behaviour);
-  risk is very low (one guarded, idempotent driver-core call).
-  Favourable.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The Makefile agrees. Local `rmnet_changelink()`
+inserts at line 334 and updates `ep->mux_id` at line 337. The receive
+comparison and both private-ID accesses are present. [Local
+update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:334) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+four hunks with line offsets only. I applied the upstream diff to a
+temporary copy of the driver from `HEAD` and built the combined x86-64
+`rmnet.o` against the checkout with `CONFIG_RMNET=m`. All four changed
+functions were present in the object. |
+| 6.3 Equivalent fixes | Local history and source inspection found no
+equivalent fix. In particular, the earlier lockdep annotation documents
+the lookup's valid locking contexts and leaves the stale-ID window
+intact. |
 
-## Phase 9: Synthesis
-- **9.1 For:**
-  - Real regression introduced in v7.0 and present in 7.3.y.
-  - Reproduced and tested on hardware, on a 7.2.x base.
-  - Maintainer applied it.
-  - 9 lines, clean apply, no dependencies, no follow-up fixes upstream.
+### Phase 7 — Subsystem context
 
-  **Against:** no crash or corruption; it is a hardware-functionality
-regression. No explicit stable request.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** Qualcomm RMNET uses
+the MAP mux ID to deliver incoming packets to the logical device for the
+corresponding data network. [RMNET documentation](/home/sasha/linux-cve/
+Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst:9) |
+| 7.2 Activity | The path-limited local history shows active maintenance
+in 2026, including fixes for endpoint lifetime, frame validation,
+lockdep coverage, and deaggregated receive frames. The live-move
+publication order predates these changes. |
 
-  **Unresolved:** I could not confirm whether anyone asked for it on the
-stable list.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct and tested: PASS (hardware test in the patch
-     notes).
-  2. Fixes a real bug: PASS (BAT1 missing after hot insertion).
-  3. Important issue: PASS, borderline. It is a regression breaking
-     hardware functionality, not a crash.
-  4. Small and contained: PASS (+9 lines).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category:** Record: none, though it is close to a
-  hardware-functionality regression fix.
-- **9.4 Decision:** It fixes a v7.0 regression that exists in this tree,
-  with negligible risk.
+### Phase 8 — Impact and risk
 
-## Verification
-- [Phase 1] Read the commit message and the original email's notes: T480
-  test on v7.2.8, UPower detection, re-insertion after binding works.
-- [Phase 2] Read `dock_notify()`, `hotplug_dock_devices()` and
-  `acpi_dock_add()` in v7.3.6. The added call sits only in the
-  successful-dock path and is guarded by `DOCK_IS_BAT`.
-- [Phase 3] `git describe --contains 0a869409a9811` gives acpi-6.20-rc1
-  (v7.0). `git merge-base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git log 029d11df81278..origin/master -- dock.c battery.c
-  acpi_platform.c` shows no follow-up fix. `git describe --contains
-  029d11df81278` gives acpi-7.4-rc1.
-- [Phase 4] `b4 dig -a` finds a single v1. `b4 dig -m` thread shows
-  Rafael "Applied as 7.4 material", with no objections.
-- [Phase 5] `scan.c:454`: `dock_notify()` is called from
-  `acpi_device_hotplug()` under `lock_device_hotplug()` +
-  `acpi_scan_lock`.
-- [Phase 5] `bus.c:1011`: match is refused when `!status.present`.
-  `acpi_platform.c:156`: no new platform device when
-  `physical_node_count` is set. Together these confirm the mechanism.
-- [Phase 5] `battery.c`: `PROBE_PREFER_ASYNCHRONOUS`, and the probe
-  takes no scan lock.
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
-  succeeds. `device_initial_probe()` exists at `drivers/base/dd.c:1181`.
-- UNVERIFIED: whether stable@ discussion exists (the lei query was
-  inconclusive). I could not remove the scratch directory `/tmp/b4dig-
-  dock`: the safety check blocked it because it is the current working
-  directory, so it needs manual removal.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Systems using `CONFIG_RMNET` and an active
+RMNET virtual data link. The checkout's saved build configuration
+disables RMNET, so the validation build explicitly enabled the driver as
+a module target. |
+| 8.2 Trigger | A change to an unused mux ID overlaps receive traffic
+for that new ID. The writer requires `CAP_NET_ADMIN` over the netlink
+socket's network namespace. An unprivileged application can experience
+the loss during an authorized reconfiguration. Deployment frequency is
+unverified. [Capability check](/home/sasha/linux-
+cve/net/core/rtnetlink.c:7068) |
+| 8.3 Severity | **MEDIUM.** The code establishes loss of an otherwise
+deliverable packet during reconfiguration. The evidence supports that
+specific networking failure; there is no demonstrated crash, persistent
+outage, or security impact. |
+| 8.4 Risk versus benefit | **Moderate benefit, low regression risk.**
+The patch closes a specific packet-loss window with five replacement
+lines. The control path keeps its duplicate-ID rejection, and the data
+path acquires no new lock. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** the bug exists locally, the drop path
+is explicit, publication ordering addresses it, the RMNET maintainer
+reviewed it, and the standalone patch applies, builds, and passes a
+focused check. **Against:** the window requires live reconfiguration,
+and there is no independent field report or measured incidence.
+**Unresolved:** behavior on live modem hardware under concurrent traffic
+was not tested. |
+| 9.2 Stable rules | The six criterion results are below. Packet loss
+during normal, authorized link reconfiguration qualifies under the local
+rules' user-visible problem criterion. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This is a runtime networking
+correctness fix. |
+| 9.4 Decision | Backport the mux-ID commit on its own to this checkout.
+|
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | The ID store precedes RCU
+publication. The driver compiled, and a focused test checked lookup at
+publication across all 255 valid destination IDs. |
+| 2. Fixes a real user-visible bug | **PASS** | A new-bucket lookup can
+reject the endpoint and cause a valid inbound packet to be freed. |
+| 3. Important issue | **PASS** | Preventable receive packet loss on an
+active link, assessed as medium severity. |
+| 4. Small and contained | **PASS** | +5/−5 across four functions in one
+driver. |
+| 5. No new features or APIs | **PASS** | Only internal access
+annotations and store placement change. |
+| 6. Applies to the local tree | **PASS** | All four hunks apply
+directly to v7.3.6 and the resulting driver object builds. |
+
+### Verification
+
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the Git commit message, author, and trailers. The
+  candidate matches `0067187dbe15c`.
+- **Phase 2.** Read the commit diff and `--numstat`, both `u8` field
+  declarations, the access macros, and the RCU insertion and traversal
+  definitions. These establish the change counts and the ordering
+  argument.
+- **Phase 3.** Ran targeted blame on all changed areas, inspected the
+  2020 commit and its parent, followed the assignment history to the
+  original `rmnet_changelink()`, and checked release and `HEAD` ancestry
+  with `git merge-base --is-ancestor`. Inspected recent file, author,
+  and function history, adjacent series commits, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c 0067187dbe15c`, `-a`, `-w`, and `-m`. Read
+  the eight-message mbox, including the maintainer and automated
+  replies. Direct HTML fetches failed with access errors, but `b4`
+  retrieved the thread. Public-inbox searches checked for a separate
+  report and stable discussion, with a successful stable-list control
+  query.
+- **Phase 5.** Semcode was unavailable. Searched local call sites and
+  read the driver callbacks, netlink dispatch and capability check,
+  networking-core receive and transmit paths, RX failure branches, MAP
+  header write, and sibling initialization and aggregation code.
+- **Phase 6.** Verified the tag, commit, Makefile version, exact local
+  source, and clean patch application. Built the patched combined driver
+  object in `/tmp` and checked its symbols. A final path-limited Git
+  diff confirmed the checkout's driver sources were untouched.
+- **Phase 7.** Read the RMNET Kconfig, driver documentation, maintainer
+  entry, and last 20 path-limited driver commits to establish scope and
+  activity.
+- **Phase 8.** Checked the RTNL lock, namespace capability gate, RCU
+  reader, and packet-free branch. The focused userspace test exercised
+  the patched mux-change branch and lookup with an instrumented
+  publication hook. All 255 publication-time lookups passed, as did the
+  same-ID and occupied-ID cases. This was a deterministic ordering
+  check; live hardware behavior and field frequency remain
+  **unverified**.
+- **Phase 9.** Compared the verified failure, test scope, patch size,
+  and local applicability against the checkout's stable rules. The
+  decision rests on the local packet-drop path and the effect of the
+  patch.
 
 **YES**
 
- drivers/acpi/dock.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c   | 6 +++---
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 2 +-
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c      | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/acpi/dock.c b/drivers/acpi/dock.c
-index d7f3a8912e6a1..24c5813ca2913 100644
---- a/drivers/acpi/dock.c
-+++ b/drivers/acpi/dock.c
-@@ -445,6 +445,15 @@ int dock_notify(struct acpi_device *adev, u32 event)
- 				break;
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+index 0316888d964fb..e7b3e4f927317 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+@@ -337,11 +337,11 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
  			}
- 			hotplug_dock_devices(ds, event);
-+			/*
-+			 * The dock platform device already exists when an empty battery
-+			 * bay becomes occupied, but its driver may not have bound while
-+			 * the battery was absent.  Retry after the ACPI scan updates its
-+			 * status, since the scan only attaches the ACPI device.
-+			 */
-+			if (ds->flags & DOCK_IS_BAT)
-+				device_initial_probe(&ds->dock_device->dev);
-+
- 			complete_dock(ds);
- 			dock_event(ds, event, DOCK_EVENT);
- 			acpi_evaluate_lck(ds->handle, 1);
+ 
+ 			hlist_del_init_rcu(&ep->hlnode);
++			WRITE_ONCE(ep->mux_id, mux_id);
+ 			hlist_add_head_rcu(&ep->hlnode,
+ 					   &port->muxed_ep[mux_id]);
+ 
+-			ep->mux_id = mux_id;
+-			priv->mux_id = mux_id;
++			WRITE_ONCE(priv->mux_id, mux_id);
+ 		}
+ 	}
+ 
+@@ -433,7 +433,7 @@ struct rmnet_endpoint *rmnet_get_endpoint(struct rmnet_port *port, u8 mux_id)
+ 
+ 	hlist_for_each_entry_rcu(ep, &port->muxed_ep[mux_id], hlnode,
+ 				 lockdep_rtnl_is_held()) {
+-		if (ep->mux_id == mux_id)
++		if (READ_ONCE(ep->mux_id) == mux_id)
+ 			return ep;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+index d4fec2fff227c..aa5523f4618eb 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+@@ -261,7 +261,7 @@ void rmnet_egress_handler(struct sk_buff *skb)
+ 	orig_dev = skb->dev;
+ 	priv = netdev_priv(orig_dev);
+ 	skb->dev = priv->real_dev;
+-	mux_id = priv->mux_id;
++	mux_id = READ_ONCE(priv->mux_id);
+ 
+ 	port = rmnet_get_port_rcu(skb->dev);
+ 	if (!port)
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+index 53802b485a813..5f921cddf82b4 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+@@ -341,7 +341,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
+ 
+ 		rmnet_dev->rtnl_link_ops = &rmnet_link_ops;
+ 
+-		priv->mux_id = id;
++		WRITE_ONCE(priv->mux_id, id);
+ 
+ 		netdev_dbg(rmnet_dev, "rmnet dev created\n");
+ 	}
 -- 
 2.53.0
 
