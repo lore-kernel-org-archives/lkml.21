@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797849822;
-	b=bbSD7sjtRYG3edbDW75tRW/T10A/yK89ubFb4u1TaJ3c7DAetOU7sxtyAaZXg/m9iBY0
-	 zPwrgiemOK3/szwW2yVxV5rS+bZM/FnWgH06oTr3IzexP+Yx0araPIc0H6UUKNo/azXzx
-	 67OVN2cQgwemlOzKEYppuVnoHedKQTscd7RYi0XFnX8xpgE7T9O74T03c12OR4DbrTBW/
-	 TSE3uAWYsbip7OeP7nlmexl6Z31/oWbXImjTYLasRjCDGDXHg8m0eAfSp+fQ4hS9cZkEW
-	 NfEIuqIkhyUa4TJBjF1kFlNNFjpyfhX9iA3ia+eLS8opooXMWufCVRfOtVVLuysYKEQ==
+	t=1797849828;
+	b=0tgG+RZ5c0tbUeJyhquiYGfkc+1hh9DjQ3xrjM8w0dthPPLmqaZl7nUonoZic39Kkw7e
+	 XSdizGBmcWF/bh3GvhPpyEmSVF9VFfL1o1mNtsF+w4qG3vZnfetiBIkCkydCp5wi1FWyK
+	 DcgxnCFb3ez1mztuADV9se7iyQCV6g+YcAIsUzrPSQG3ZjIg3lV2+rjHUtriGMvhbdk8F
+	 d0TiPYRfzvUhxxyr6ywNGjs1xy026oNN3QfkhVsTYoOsTX/1rxvwAhATNlUD96dAuOkT7
+	 XX5L2qQ9qcniPI9LGvxXebHO8oqPnFCnVA8s6nz7ahl4qu6JzO60dBSXPM43rRfhfrw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849822;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9gjLiUtOwTewDK72yRRM2VTfdts5fnWlskZ5dkFIxos=;
-	b=icvOB7KKVExz72IEdaIUlalBeLxztTTJVOhEogW5ZENqf/OQTXgkuAbKk3UcnXXyAHM+
-	 SLsaCEBoCbdVc03NWb8jGQDtTCznaEfkAK6ENwqrk9BpVz7GmVUVJ5FxGzS2yt7NLAFVt
-	 ILijuf+bPRqkGYjg1JwlgH8u7IQGPpzSbkvggkY/b9YKa9GUZSixmiAjVXhh0/6aL6fFW
-	 c1U7lcNSaJ6gpwGUct8uhc0xwBxbX7OhwSoq36bBhOon2mzCX0R37GvQv8ST6LH2DI/c+
-	 TafFz6wu1Nk30KGr3FldVuS9lVtroHLBypDvtR7E6PJfUKgkm/QL+hyDoXSq4Kie++w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849828;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=w/7LubqCq293cKnYto+IFsIpF4aGPKXp8V+Op49zg4r7fjNziR3YZLfkNbI5BNcLstZu
+	 R4r5TCJKqjlQGwkoM2x5nX0hOZ5+iy/EylR8b/U5CemSiVM19rfW4ezvTTC3ZzFzVd1fS
+	 BvOD2AA1BvUleUpIKU9qd/GZSWIIP78+P22EE4rLBeuH3yIYUEPhSliwOmuKSoCrX/V/C
+	 zQ4dvxuFSHb2k+EN/y9zycACJCCgQNqU7V+fsKFIEEVFTER6rcOZDxMHAkqKygpxBjKQ4
+	 nRVhljH3jUPp+c3EE/Zk4Y3LEKqZG1EdmOWPFHbQi0f2vBdw9yTJwjxn15OYR1Ua0rg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH9rnr5X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5BD606A338;
-	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH9rnr5X
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849822;
-	b=foBNdb9DZUmbmUQEjH7ZEO/lC+4pGyMJ6hTaIhi74lkLP61XjEaBt0r7nzK+yIqGFzU+
-	 sbhqO1xFztjlTg3W4VKJ4U2wwko7so7gqoeLjPb4N3TlqccDbWgAEFhXbmI4G7DxN2yro
-	 fx47grEjigSIg2/x4PnVQ6aEuq8h9kld5PAyc5u8P6JBzLRh5FFWM8m+6jWCi+ZvHprRh
-	 k3m5wdLG5o0kwYTDIHJfwwuqSE3MCLc/KyBF3k4/vCHVVHt+dJUcz/Y5Lr2p3az0iq+5d
-	 nsEDuKqM4hwWyqzZTwe0wdMTl5SdB/lsK1sjJxAqhyg5rItp32+OZo7oHdZz7UXqXhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849822;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9gjLiUtOwTewDK72yRRM2VTfdts5fnWlskZ5dkFIxos=;
-	b=FYi6Vn6VRH8B0VHMndPXVfW7kTdO5rd3zHd29FOzhW6Iz0uDgcgrJ1H8a1MwSA71xzKy
-	 7r6t1MtUcw29QGBoimTpVmltZM+jhxa6FjQk0Cbs1L17P+pEptu52UjkH0LAZnfQ7AggQ
-	 6iHk6A226b08uu2InA3k3bLXNnT6T1O39dfesKHXE6kuAxyNBle9NOudL9hQ5hmdVodjB
-	 bANDPy0qR/FNlGkbGsQqdxBwforrcXUe1CSN8KIwUc8l6mK/tl0DLQW32I6sY0iE/Bqqa
-	 1D/ChuRmj8M4KiqolP0P5/GwJUhkAgxCnzjI4wXTf3jGxSAhPqNebSqxMdr+sfRE2pA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dHiFfTYp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B90B91F000DB;
-	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849822;
-	bh=9gjLiUtOwTewDK72yRRM2VTfdts5fnWlskZ5dkFIxos=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NH9rnr5XN00JT8PHPCYsyCBtUfYW6/R9ntBGpj6OqBlpUVPc9P2I80td7K/gD3fbX
-	 Q30X1GVdjY1Z75xFoAT47O8ZevDL4k5yZqb3TorFxig6pSjf7JoKnvtPUWIBDjf+8Z
-	 pXsCiyzCTBvY0Tjx4TX9p0AulEnT3RdB7R1AL9ljHNOKZfayummaSWSzAm+4dvH6Ji
-	 iU3chT1UuXIxnV+VGlzhXlV3dm6Bd6U+SRJpaNxaSrvIVhaMCC7oO/YcmBbJvnba14
-	 MZpnTj0WP+Q1cIcwGiqRIU8k2ZOC2qG6fvtAEglnYcBr+UY1CdpT/tzIHqYyidmI+0
-	 6gHcfJc1EoSrQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3F487561AA;
-	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:43:36 +0800
-Subject: [PATCH 1/5] mm/gup, hmm: honor pud_protnone() on huge PUDs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF84606A68D;
+	Mon, 21 Dec 2026 10:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF84606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dHiFfTYp
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A7CF2016D9;
+	Mon, 21 Dec 2026 11:43:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797849825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=dHiFfTYp7iFHkmQ/ewHJE2/O041MJMbON8fb3lkO6FIScEQvKAL5EEDpP2TPyCZFeBSQT4
+	Gzt6WCj0O9d/kcR9BfuoUNE1PhkuaM22vrLsh34b5z4c4IUkVarBCBSP+Q2a42jPAEuXPd
+	duFDcf81ubxd87Qq4sToGktX5X6siE7xrUSuDEG6eFIQDIXSGyfkW+ybkLTcPStvE6iWFe
+	KMql+rLahMBkW/e8NfeLN6WDKTEnG+VBItAyRV9NV8e6DZ1kmu/HC/lg5xM+43WW0mBeeq
+	o4XiRZqy8nu02RSULCJhPbmT4H4bMSlz0J8OBMI9fG0Lg7eWt7V6s21FOZzwGA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797849825; a=rsa-sha256;
+	cv=none;
+	b=YIWxPOigX/KCcnC7hzQm9OIbzPLvCUt9nO96VV/ilBCBdMgOXpvxJslHFPl2Vs2goN4kr7
+	7Lx3drEDjCPl4jElgk2/SLi+PcijnbOnkvHzVcyWfkDrXHpnqqbGDv+PCVYK+nMtAHepJB
+	z6ihE2eA0lMbQ+CB3HOCSBklSI5aKxfTzHkjVRRZZPacuV5/nbfFgK48OHkA5M+AJXSZuv
+	vVamGLlHrUS14Vqa+aG26BLWH/9RxoNrngGBam8J+ducpADzYGHWuw+gWef0ZpQBqM8Th2
+	UCDQ6u3rk/kWzUZVrn/1BaAzShvJf3+RS3/UPAjK3qeX5F4Ladcmx6ShV/oeRQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797849825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=Gb1YRUyb/8YV7bGpf4/gRntuEo0aDHbEJBOPOUxrleMRciHAHf37+3lrP2b5OfMmuoqQ+Z
+	leADoD2YQg3MAuR+zKyYFTrklNAGjvKDk8Y0ZvF6eC9FQW8WIzcmX7MgO2Z9m3XCOSbxCd
+	gqaLTB/Q6L3jOiJybskeYVXEmWxSVXegmO7PiTE3kROnu2aDgun16gsYt6V/mpQZIWi+NT
+	vGP+i3JIBjkl0Sklj8UkWzErgwZqlg5ixwDjN5Jqmbwpm48s9ATc5KXCKBQWK/rEOWfWB5
+	d1mnYYED1+p2DNttJ/uPv0DKXs3POKSJUU+M7dcpLMqLo922lKbsBlih2tThwA==
+Date: Mon, 21 Dec 2026 11:43:44 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: zelong dong <zelong.dong@amlogic.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Vincent Mailhol <mailhol@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
+ support
+Message-ID: <20261221-massive-brass-tuatara-ab378d-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-2-zelong.dong@amlogic.com>
+ <20261221-lurking-sticky-tortoise-aeaa7e@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,282 +93,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-1-ad2d165c88a4@gmail.com>
-References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
-In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, 
- Guillaume Morin <guillaume@morinfr.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>, 
- Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=8443;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=eId6aOrzazt9kBjSkRvkQ1EwMBy920JMa7lJ5tgykro=;
- b=CGUAUD9Sqp0ylHgD+ajHT+raE3X6eZFGvuUivUgevbotFT8bE+KjopbxJTlCstph5s4CdxW/2
- 6I4L+AjPQ6QDFbi4auIgyMWR6Sh+X6NfN+l9b8DZVrGx9K46FkT+/LU
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: Pavee Zheng <pavee.zheng@gmail.com>
-
-Huge PUD lookup paths in GUP and HMM lack the PROT_NONE checks that PTE
-and PMD paths perform:
-
-- gup_fast_pud_leaf() does not reject PROT_NONE PUDs before calling
-  pud_access_permitted(). Architectures that inherit the generic
-  pud_access_permitted() fallback (pud_present(pud) && (!write ||
-  pud_write(pud))) therefore allow non-FOLL_FORCE read GUP-fast to
-  return PROT_NONE huge PUD pages. On s390, 2 GiB (PUD_SIZE) HugeTLB
-  PROT_NONE entries set _REGION3_ENTRY_PRESENT | _REGION3_ENTRY_LARGE
-  with _REGION3_ENTRY_READ clear, so read GUP-fast already bypasses
-  PROT_NONE; riscv is likewise exposed once its pud_present() treats
-  PROT_NONE PUDs as present.
-- follow_pud_mask() and follow_huge_pud() do not check pud_protnone()
-  against gup_can_follow_protnone(), allowing slow GUP to bypass
-  userfaultfd RWP protection on present PROT_NONE PUD leaves (such as
-  1 GiB HugeTLB pages on arm64, and on x86/riscv once pud_present()
-  treats PROT_NONE PUDs as present).
-- pud_to_hmm_pfn_flags() does not exclude PROT_NONE entries; exclude
-  them for defensive consistency with pte_to_hmm_pfn_flags() and
-  pmd_to_hmm_pfn_flags() (HugeTLB VMAs walk via
-  hmm_vma_walk_hugetlb_entry() and change_huge_pud() does not currently
-  install PROT_NONE entries on accessible VMAs).
-
-Define pud_protnone() for all architectures implementing
-CONFIG_ARCH_HAS_PTE_PROTNONE (arm64, loongarch, powerpc, riscv, s390,
-and x86) together with a generic fallback in include/linux/pgtable.h
-that does not depend on CONFIG_TRANSPARENT_HUGEPAGE. Wire pud_protnone()
-into follow_pud_mask(), follow_huge_pud() (before
-can_follow_write_pud(), matching follow_page_pte()),
-gup_fast_pud_leaf(), and pud_to_hmm_pfn_flags(). In follow_pud_mask(),
-return NULL rather than no_page_table() so FOLL_DUMP does not skip
-populated private 1 GiB HugeTLB pages under VM_UFFD_RWP, matching
-follow_page_pte().
-
-Backports prior to commit c6f11553c067 ("mm: decouple protnone helpers
-from CONFIG_NUMA_BALANCING") must define pud_protnone() unconditionally
-(not gated on CONFIG_NUMA_BALANCING) on architectures that inherit the
-generic pud_access_permitted() fallback (in particular s390 and riscv,
-where riscv defconfig disables CONFIG_NUMA_BALANCING), so that
-gup_fast_pud_leaf() cannot bypass PROT_NONE when CONFIG_NUMA_BALANCING
-is disabled.
-
-Fixes: 1a42010cdc26 ("s390/mm: convert to the generic get_user_pages_fast code")
-Fixes: 7974c238531b ("mm: handle VM_UFFD_RWP in khugepaged, rmap, and GUP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
- arch/arm64/include/asm/pgtable.h             |  5 +++++
- arch/loongarch/include/asm/pgtable.h         |  5 +++++
- arch/powerpc/include/asm/book3s/64/pgtable.h |  5 +++++
- arch/riscv/include/asm/pgtable.h             |  5 +++++
- arch/s390/include/asm/pgtable.h              |  6 ++++++
- arch/x86/include/asm/pgtable.h               |  6 ++++++
- include/linux/pgtable.h                      |  5 +++++
- mm/gup.c                                     | 10 ++++++++++
- mm/hmm.c                                     |  2 +-
- 9 files changed, 48 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 4ed6c2cd91b3..635199b5180a 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -534,6 +534,11 @@ static inline int pmd_protnone(pmd_t pmd)
- {
- 	return pte_protnone(pmd_pte(pmd));
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return pte_protnone(pud_pte(pud));
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- #define pmd_present(pmd)	pte_present(pmd_pte(pmd))
-diff --git a/arch/loongarch/include/asm/pgtable.h b/arch/loongarch/include/asm/pgtable.h
-index 9a62b87c246d..5edf8683a94e 100644
---- a/arch/loongarch/include/asm/pgtable.h
-+++ b/arch/loongarch/include/asm/pgtable.h
-@@ -628,6 +628,11 @@ static inline long pmd_protnone(pmd_t pmd)
- {
- 	return (pmd_val(pmd) & _PAGE_PROTNONE);
- }
-+
-+static inline long pud_protnone(pud_t pud)
-+{
-+	return (pud_val(pud) & _PAGE_PROTNONE);
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- #define pmd_leaf(pmd)		((pmd_val(pmd) & _PAGE_HUGE) != 0)
-diff --git a/arch/powerpc/include/asm/book3s/64/pgtable.h b/arch/powerpc/include/asm/book3s/64/pgtable.h
-index dff8790a047d..2a427d8d0b47 100644
---- a/arch/powerpc/include/asm/book3s/64/pgtable.h
-+++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
-@@ -1065,6 +1065,11 @@ static inline int pmd_protnone(pmd_t pmd)
- {
- 	return pte_protnone(pmd_pte(pmd));
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return pte_protnone(pud_pte(pud));
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- #define pmd_write(pmd)		pte_write(pmd_pte(pmd))
-diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
-index 07ccacd51ab5..8c5baf3e695c 100644
---- a/arch/riscv/include/asm/pgtable.h
-+++ b/arch/riscv/include/asm/pgtable.h
-@@ -545,6 +545,11 @@ static inline int pmd_protnone(pmd_t pmd)
- {
- 	return pte_protnone(pmd_pte(pmd));
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return pte_protnone(pud_pte(pud));
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- /* Modify page protection bits */
-diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-index 2d5c2ab06de9..175549b37f57 100644
---- a/arch/s390/include/asm/pgtable.h
-+++ b/arch/s390/include/asm/pgtable.h
-@@ -842,6 +842,12 @@ static inline int pmd_protnone(pmd_t pmd)
- 	/* pmd_leaf(pmd) implies pmd_present(pmd) */
- 	return pmd_leaf(pmd) && !(pmd_val(pmd) & _SEGMENT_ENTRY_READ);
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	/* pud_leaf(pud) implies pud_present(pud) */
-+	return pud_leaf(pud) && !(pud_val(pud) & _REGION3_ENTRY_READ);
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- static inline bool pte_swp_exclusive(pte_t pte)
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index a27708212187..e239ef3e5b79 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -1001,6 +1001,12 @@ static inline int pmd_protnone(pmd_t pmd)
- 	return (pmd_flags(pmd) & (_PAGE_PROTNONE | _PAGE_PRESENT))
- 		== _PAGE_PROTNONE;
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return (pud_flags(pud) & (_PAGE_PROTNONE | _PAGE_PRESENT))
-+		== _PAGE_PROTNONE;
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- static inline int pmd_none(pmd_t pmd)
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index b920984c4c4b..c4aa33f55326 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -2181,6 +2181,11 @@ static inline int pmd_protnone(pmd_t pmd)
- 	return 0;
- }
- 
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return 0;
-+}
-+
- #ifndef PAGE_NONE
- #define PAGE_NONE ({ BUILD_BUG(); (pgprot_t){0}; })
- #endif
-diff --git a/mm/gup.c b/mm/gup.c
-index 00e61a5aebcf..8d081a47f102 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -746,6 +746,9 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
- 
- 	assert_spin_locked(pud_lockptr(mm, pudp));
- 
-+	if (pud_protnone(pud) && !gup_can_follow_protnone(vma, flags))
-+		return NULL;
-+
- 	if ((flags & FOLL_WRITE) &&
- 	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
- 		return NULL;
-@@ -1047,6 +1050,9 @@ static struct page *follow_pud_mask(struct vm_area_struct *vma,
- 	if (!pud_leaf(pud))
- 		return follow_pmd_mask(vma, address, pudp, pud, flags, page_mask);
- 
-+	if (pud_protnone(pud) && !gup_can_follow_protnone(vma, flags))
-+		return NULL;
-+
- 	ptl = pud_lock(mm, pudp);
- 	pud = *pudp;
- 	if (unlikely(!pud_present(pud))) {
-@@ -3128,6 +3134,10 @@ static unsigned long gup_fast_pud_leaf(pud_t orig, pud_t *pudp,
- 	struct folio *folio;
- 	unsigned long nr_pages, i;
- 
-+	/* See gup_fast_pte_range() */
-+	if (pud_protnone(orig))
-+		return 0;
-+
- 	if (!pud_access_permitted(orig, flags & FOLL_WRITE))
- 		return 0;
- 
-diff --git a/mm/hmm.c b/mm/hmm.c
-index 9871d3c3cd07..2f09a54151cc 100644
---- a/mm/hmm.c
-+++ b/mm/hmm.c
-@@ -481,7 +481,7 @@ static int hmm_vma_walk_pmd(pmd_t *pmdp,
- static inline unsigned long pud_to_hmm_pfn_flags(struct hmm_range *range,
- 						 pud_t pud)
- {
--	if (!pud_present(pud))
-+	if (!pud_present(pud) || pud_protnone(pud))
- 		return 0;
- 	return (pud_write(pud) ? (HMM_PFN_VALID | HMM_PFN_WRITE) :
- 				 HMM_PFN_VALID) |
-
--- 
-Git-157)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="o3qmsyiq6yci7hgm"
+Content-Disposition: inline
+In-Reply-To: <20261221-lurking-sticky-tortoise-aeaa7e@quoll>
 
 
+--o3qmsyiq6yci7hgm
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
+ support
+MIME-Version: 1.0
+
+On 21.12.2026 11:27:11, Krzysztof Kozlowski wrote:
+> On Tue, Dec 08, 2026 at 02:45:11PM +0800, zelong dong wrote:
+> > From: Zelong Dong <zelong.dong@amlogic.com>
+> >
+> > Document the amlogic,a9-flexcan compatible. Besides the regular
+>
+> Why in FSL file? Your have entire commit msg to explain an oddities...
+
+Yes :) - FTR:
+
+The flexcan IP core [1] is used in the amlogic SoC.
+
+[1] https://www.nxp.com/products/nxp-product-information/ip-block-licensing=
+/flexcan-controller:FLEXCAN-CONTROLLER
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--o3qmsyiq6yci7hgm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykC3gAKCRDMOmT6rpmt
+0mu8AP9D7lBC+BFxvHc9du7CBo3yPd8R5Pfbvi/B4wISGwcixQD/WH8zY+byc0YL
+qZ4Ny03XUYCLKAMHRQCmR7jikMXZwQg=
+=1WXy
+-----END PGP SIGNATURE-----
+
+--o3qmsyiq6yci7hgm--
