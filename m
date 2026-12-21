@@ -1,94 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822500;
-	b=pAj7kVxZG7u5plz87s14giJOHbFKU/kSJ4WjVNL+YTt6g/wrI5PsyTJYaY6ezHfu5iAK
-	 I0vl+JnwLoTP0V8c8FCsFBpf8TXfC/xYGVEaz0l60vG8bUSSBJcF6+yYyYe9UUcNXWJI8
-	 8FWeLbVhezSliCR1cqQcE8SWiQm5CAIdKYSWAWtB2fzF/anLZf+6Zg/CNeXJXQ+t3hV3y
-	 C8qs0orl2lx2bEy+CUOo54Y8c4gfRQRVG70BnWPEKFgITEg4bBVWab07aHl1KmxzQxFmh
-	 8gGyMEJyYBsrw7sZi9W7YUky2rew92kq11IgDWrQSOksC5vfFwy4ItwUGg0E5Wt8RcA==
+	t=1797822503;
+	b=m9ib2k3UtQezQc1ieioYkiEj52JJJ4z7XiwrXKzh+dmnfRnBfwnOpN5qQgpEJ2NAGdwj
+	 M5IrZ+wm3HNvqZlu9gLdxyAQf3LKvS4YVeny9uN0mBScXB2tEUF6KQ2x8UhWrlzA+pbz9
+	 2sXX4AeRX3FP4hTfPY2vWY7rd6EoejYXw1c/gBxYthnLEICtPAjoCLga7heQY8SeLfL6W
+	 zsfkVuPAfBQrsNqGjRhtO6EkX19lcXojlqYe+SNDG0OYpOfdMrfr1FUxB5CN3Wwnig+Ck
+	 7NqEw2UnUFF6H39frENRc7H4BJk0p2LNoKtXB6VhOZKWpWrlcqsztxwqUAT76aaYbeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822503;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=X9BY1RHQ8/JdMVZxrWs799c0iqkq0sxIsQ1yI8STmEU=;
-	b=J3sOR2XUrt+XkztKqib1kQTIH3QB+SqYuYHdQa8XwzIPDs6egPNagQxdbfks0opfqKLT
-	 AwvNGGJs1NKm4vj8X+YbcA/HcZYnNPa4YedpW7FSEYnznDphjAJdIFWDocardWufsi6Z8
-	 dXUHsswwOkcBydcladKm0niZOYbDPMnMFqfkettDJVUoufyzXBZEkSRTU+EXyxH4I+MfO
-	 g+jvo4aRZoO4FuBm6r4N2EqfCMclGxn2pum4vR1cm0W+48GRDsU+mWKc4HmQVh1GyQfIB
-	 /ZgB2bI1VEBlY3MXfLmTcr2ltsClJJwrqSTvbDbTGqYjbbULLjdABNiRY7ola1/mA9A==
+	bh=vFz67jvGhJLMh49BC1tIWU/dO0WbOpDqjnugsbKK8mE=;
+	b=vzOTCqpbqAr0Fk4u6n7KXS+1sY5j2h1S2zfoQl/579CQc0wTHCuAy1VwqcWR6MOrLmMu
+	 xaVc7ttJsuNYV9aodesZ92r3bMZ4oFY2TTXPmaCVap4yB2lFXKKVbzkjWxN5jyKcE/wqW
+	 GM0rD/qnb5WcHQ11BG4WChG3uxLQosWqmfE1QA3Ii0yHzanX+tV5e0Aza/duTvdk7srcX
+	 MdqWU0JlteDUveCBPej8xr8Axdszc2SHrS3Dgctr2TjAfBExrGoHwJJQ2RLJhXZmuDDGc
+	 m6c5CylhLghafjdVAocqeiwogI6pWQ4KBTokD8zvKtlpeirRKxHjXLRRIYt/c/Aa88w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RCMdk/A+";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s++uiGhR;
 	arc=none smtp.remote-ip=209.85.128.179
 Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D33C606A33F
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D33C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BB5606A6A6
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BB5606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCMdk/A+
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b51871c5c4so18071647b3.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s++uiGhR
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b7ec222ea4so33240797b3.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822499; x=1798427299; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797822502; x=1798427302; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X9BY1RHQ8/JdMVZxrWs799c0iqkq0sxIsQ1yI8STmEU=;
-        b=RCMdk/A+Ny9VEvMJ3Igo7nZYJ2dOTEgfzKd36lomp2udbcNXgVuW0DeILIgoPvuGo7
-         897rHhnq1tuszK73NYopP5wtMgXBjhsOeZMuSLUK9UlP0tPuNp9DDVzsTod8XP3VL0yz
-         49ZYukFcv5LOGc3cJgfmR41Tna0GR24Lrt7gpToPWhRdZhw/mFMx9w0V8USX6cSPmIi4
-         +CjoBZpDNEgjOypz2+jkyQ/Z59S+d1qKsH9fWnTh7kzdJObISvORrOjILqj0xe+lITuB
-         ZV9gmLVc7YJijo7uMQXrkf3cLEWTUSPvsgrgCwsCXlZSLVGKJp0e17sIoJ9LwgrJ8vy2
-         N50A==
+        bh=vFz67jvGhJLMh49BC1tIWU/dO0WbOpDqjnugsbKK8mE=;
+        b=s++uiGhRhUHOXVY/+IffNA6N9DMj83ywpO0n4x/AEIdtYpKgDEdi9G13Ifzlq0nzVk
+         SRkQNEd3S4QojdV9uzgBjyJBl75tYrwJGPnWy+tBfKFaQM83s8U3e9dt9Eju1wg0PInP
+         za4eApTcBTa1Xtq47F+F+9ftSc5EXMhQj3Am93P4vQnUhSpsCj9Fe/BFx70QCCTWxoLr
+         gcYaXKxtRVuo2QxTzubdGPDyMnGsr62Rzkn8XrtWDZR091LHtVlS/m900nHXBQ7SKMhY
+         0BaZSjB+aKCw+whkMLcDUVd3YKnmL3BlzL7KFgsmMieq8b7ArwQ1Am4WTM9f7UHeZItr
+         K3KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822499; x=1798427299;
+        d=1e100.net; s=20260707; t=1797822502; x=1798427302;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X9BY1RHQ8/JdMVZxrWs799c0iqkq0sxIsQ1yI8STmEU=;
-        b=1NynMzcU6dQCqQAaXvn/5HO7gLhlYw5Yb1sLRdxBNiqbfstJO3bFzf86pNL/91y00W
-         dhtwghMKaOjnxCVk1vG4F96HEyVVf40YCeezgyZgI+GPUslYNspBW+7HJR3O5vgQ5ZAr
-         9MdQkAWTuceP4nFHTcyAu5qqLmkRXCzfAF1mXVjihdxUuSEWCRvvTPwD+7e4doejhSSb
-         B1yI7P0+72v3Ft0ATkPeqpXbTab8gfFRveSdEqirTgGNUC7gS4Ef1dtBzRTrf9r8Rmwq
-         hD7CVlGYZnTrge9cSOj8QM1IoS6I2UjU/Smmpm0/s+7XR2/uwZHSmu7c1czKcrkFDFbt
-         k6yQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXrP0kXx7k5l9Q+OGp/iaAJrVEK4bE8Lbl2go7Jb+WJ33WK0Sby29bNlV/FzQYZK1qU6YUPzJiSqlc1UQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCVt9mmDRj+3fBxVDTlNN7sbQH3qqJzFJ+D45o3MI5UA2jj4RN
-	H5VAbiDO+0STEtY4ri+HDL/yePujaBFuwkk1vVYZEEr1QrUPwqTB8Qex
-X-Gm-Gg: AZFdTZeLWlNAEqCsH2cAH9/xPzXqG6AfO2CvhNi1sfIKyVSFeBofxOWehRp65+j4XdJ
-	efLvAdKusYXjBl/GVr881XYMrkfVtakpU/HHfFU/+aD2n0yubwzx74g8PalQ9BAlPBhcrs+fK00
-	0nKaBxFIDXJ9Nrl3FPVvq8UA2xjIqTj46jYgo3YR3m7TbQRkvT+vxi4V5gtO1a4tfusMdxB7OZh
-	m0slNLcRw+Rq+OZrCT6C4LI8XuebCEgZGbc1jQJWZEY03ihinUr524NBulefGZMuZ37HREFcQi+
-	Q2p/wz/Gj5HZceaEtP/vwGXpJcVjVPtdMBE8haAwHTgJFJg2Q8MvLDt33CNuJgoAAxogTLlslYX
-	AnrQdtOHA8kLG6U44tyQWwnhaBjeAvkpjuD2X8bPpIMsepTJY0Kkn5kLhKzI1yCgFc6XZXzGDwn
-	h/+/dHgS0hiGZpFcz2+uGQ7iah2KdkL8GqX+rxr8c1M5VYWBCuMo4YUqtICdXokMr3ekdGZOUSL
-	ZWVNJjt3I+18Gv6eMq7NaGJu4nxemJ4f/q4RGYXgtcZFV/Rp7YevmwioHJs+hRpRXgMMYfwfIu+
-	1Mf8nlky0LQsvTm+Jv1s6SIuQU2pgrTwdOQq0UUwSxkj7f7P5SewD+hnpF9/vz1QlNXU40I/sNR
-	hF81JWQ==
-X-Received: by 2002:a05:690c:c3c1:b0:8b8:f9a5:5987 with SMTP id 00721157ae682-8b8f9a568admr5629707b3.20.1797822499457;
-        Sun, 20 Dec 2026 19:08:19 -0800 (PST)
+        bh=vFz67jvGhJLMh49BC1tIWU/dO0WbOpDqjnugsbKK8mE=;
+        b=2TyluvlPuVGNYRVlPNO9ZZTbG0nh7AgDUu/R45DG6hhEeIV7YWE52Ng28lEYX6dgbC
+         Rkf0+Gb11CyyJkaHhnBVkC4HdF78mAmRA45LirIlHFB/0KktBumv84b1/UF/pRNuSFne
+         5dZl2lmi+UJUhAi1G4uHUcC4AHdgiZ9BpmqWyIwIOoR81w0i4kYqIuNZ+uhtAaD3d56f
+         jHnrwPGI1C1QcnbYmevxEuZn99K3J0qb9jzfVgyRN554/B++SYQjz/kzhzVe7BdlhhcM
+         s0EHhVTH0VNKEQvUvc1XpKbeSXbXJzG8k8FdwxVYnpYyZu5aKU0Na/vpcJrHmsqXEczI
+         o6WA==
+X-Forwarded-Encrypted: i=1; AL+hErFkaLu/VglLhmfpu4BlOW774fPVFLjkKzck47/YU048NycIyoXSHLyzlJNj+dblR30MvzTbwZBg8s6PAp0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv0W+Mr996bJrjBFvnuaXU28Sp5kGdE319H1Tznn+VTnomrxem
+	RRsp5IcLXSdoFgzIII+sbJ8O/GG7F+RhAQtbGMK692jSywvWpLVqzYjM
+X-Gm-Gg: AZFdTZeDRioF/wWssdPv4pXPYhAo29sTpnUosgpTXBOFo330h3wZZXLAVh2Vj2c2Rlc
+	uG7PZ791jSN9UTNR/HrD9eN1mjN3RQqNQc35la5D3vEjP7qeIOFC5p104FUgGX3KTtp/9qSHHDr
+	F/Nhd56K7gDPOKD1YT7SsSjVrYhsZvF9WwJEG7DT7kIRsS1F2a0Hl4fTorUK0lzybVtTTjPrdHq
+	mXtOeWUz1fFnZEjgFKK0nB8ej6mY2/yPT4nk9noDWD62Gc4zvr8h5yUzRUdCO1E1s6d5g4lK6BW
+	+fkSC+S1tKg+B3bsWqD3xJD36+A/yvpNodvQ5mc56IMIz/XfynBRKitSuKFZh/ErGKMsCZtJKnk
+	TyoVWV4Lj0OCN8wNXSIR/Ftj1UFufvjQsS4SdZO2uqreYAW5S38hyEYughggPjDSCIX1Jnhk1v1
+	rlFgnKBKmd1UGm1Ic569b2q0aOXQVgSZRBRjbFUSCaMchIcrvvgLji/mooFdNAqwizGqA6rA+cs
+	5nlLg3h6TYjWhB8GKbRoI0eb7Y0bUTJn5b+HTKOHUZ5Io9LNXinv5MG+fR4etffWucE2zzKGXWS
+	X/mhvSf2HrekkbCZhm3OPOgHUyR8t6ceunhTug9b2RUluiqoawg6RuHKyFRHi9nKbYrgqm08wLN
+	8iBm0zI8gPYSNllFKmFbXJCANeO0=
+X-Received: by 2002:a05:690c:398:b0:8b9:4ad:6359 with SMTP id 00721157ae682-8b904ad6bcfmr2219557b3.63.1797822501729;
+        Sun, 20 Dec 2026 19:08:21 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8eca28c3fsm21710217b3.39.2026.12.20.19.08.18
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e86f19sm28530817b3.19.2026.12.20.19.08.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:19 -0800 (PST)
+        Sun, 20 Dec 2026 19:08:21 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
-To: Dragos Tatulea <dtatulea@nvidia.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] vdpa/mlx5: Fix the map length for a direct MR that ends at 2^64
-Date: Mon, 21 Dec 2026 03:08:17 +0000
-Message-ID: <20261221030817.2624136-1-jameswidner2@gmail.com>
+To: Longfang Liu <liulongfang@huawei.com>,
+	Alex Williamson <alex@shazbot.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>
+Subject: [PATCH 0/2] hisi_acc_vfio_pci: Two fixes in the resume write path
+Date: Mon, 21 Dec 2026 03:08:18 +0000
+Message-ID: <20261221030820.2624632-1-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,85 +103,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-add_direct_chain() sets mr->end, the exclusive end of a direct MR, to
-st + sz. For the last direct MR of a region that ends at IOVA 2^64 this
-wraps to 0. map_end() then returns 0 for every map in that MR, so
-maplen() measures from map_start() to 2^64. For every map but the last
-one that is longer than the map's part of the MR.
+hisi_acc_vf_resume_write() in the HiSilicon accelerator VFIO driver has
+two separate problems.
 
-The fill loop of map_direct_mr() therefore takes the first map to run
-to the end of the MR. It fills every remaining scatterlist entry from
-the memory that physically follows the first overlap and never reaches
-the later maps. Where those maps are not backed by physically
-consecutive pages, their entries name pages that vhost-vdpa need not
-have pinned for those IOVAs. The driver DMA-maps them and, if the KLM
-count fits the limit, writes them into the MTT of the CREATE_MKEY
-command. Whether the device then accesses memory through them is not
-known. The maps come from the process that owns the vhost-vdpa file
-descriptor, normally the VMM.
+Patch 1 makes the compatibility check gate the restore. Today a rejected
+write stays in the stream and is loaded when the device leaves RESUMING,
+and after one successful check every later resuming session of the same
+open device skips the check.
 
-Compute the overlap with an inclusive last address,
-min(map->last, mr->end - 1), and add one only when the length is
-computed. This also corrects the length of a map that itself ends at
-2^64 in the earlier direct MRs of its chain.
+Patch 2 takes migf->lock before the write position is checked, as was
+done for the QAT driver. Today two writes to the same migration file at
+the same time can both pass the bounds check, and the second then
+writes past the end of vf_data. samples/vfio-mdev/mtty.c has the same
+order of check and lock and is not changed here.
 
-The change passed a before/after KUnit run of the driver's own
-add_direct_chain(), map_direct_mr() and fill_create_direct_mr() in a
-QEMU guest on the vhost linux-next head, with a fake DMA device and no
-firmware command sent. With two maps that end at 2^64 on pages that are
-not consecutive, in an 8 KiB and in a 1 GiB region, 1 of 2 and 262143
-of 262144 entries were wrong before and none after. The same maps
-ending 1 GiB lower were right in both. Not run on mlx5 hardware.
+The two patches do not depend on each other and apply in either order.
+Both are based on vfio next f920bde87fe6.
 
-This finding was researched and validated with substantial assistance
-from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
-Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
-and take responsibility for it.
+Testing performed:
 
-Fixes: 94abbccdf291 ("vdpa/mlx5: Add shared memory registration code")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Widner <jameswidner2@gmail.com>
----
-This is for the vhost tree.
+  - kernels built from vfio next without the series, with patch 1 and
+    with both, in x86_64 QEMU/KVM guests with KASAN and lockdep;
+  - the driver file of each tree in a test module with a mock VF;
+  - patch 1: a rejected stream is loaded without it, -EINVAL with it;
+  - patch 2: two writers forced to overlap; a KASAN out-of-bounds write
+    without it, -ENOMEM for the second write with it;
+  - x86_64 and arm64 W=1 builds, strict checkpatch.
 
-This patch does not by itself make a map that ends at 2^64 work. For
-such a map create_indirect_key() asks for a KLM mkey with start_addr +
-len == 2^64, for a single 4 KiB map at the top start_addr
-0xfffffffffffff000 and len 0x1000. Dragos, does firmware create such a
-key, and does a virtqueue translate addresses up to 2^64 - 1 through
-it? If not, mlx5_vdpa could report a smaller range through
-.get_iova_range, which it does not have today; I can send that as a
-separate patch.
+Not run on HiSilicon hardware, a real VF or arm64. The test code and
+the logs are available on request.
 
-The test code and the logs are available on request.
+These findings were researched and validated with substantial
+assistance from LLM-based tools, including Codex Daybreak, DeepSeek 4.1
+Heretic, Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the
+series and take responsibility for it.
 
- drivers/vdpa/mlx5/core/mr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+James Widner (2):
+  hisi_acc_vfio_pci: Only restore migration data that passed the match
+    check
+  hisi_acc_vfio_pci: Fix f_pos race in hisi_acc_vf_resume_write()
 
-diff --git a/drivers/vdpa/mlx5/core/mr.c b/drivers/vdpa/mlx5/core/mr.c
-index d902f7ee9..437198faf 100644
---- a/drivers/vdpa/mlx5/core/mr.c
-+++ b/drivers/vdpa/mlx5/core/mr.c
-@@ -120,14 +120,14 @@ static u64 map_start(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr
- 	return max_t(u64, map->start, mr->start);
- }
- 
--static u64 map_end(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr)
-+static u64 map_last(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr)
- {
--	return min_t(u64, map->last + 1, mr->end);
-+	return min_t(u64, map->last, mr->end - 1);
- }
- 
- static u64 maplen(struct vhost_iotlb_map *map, struct mlx5_vdpa_direct_mr *mr)
- {
--	return map_end(map, mr) - map_start(map, mr);
-+	return map_last(map, mr) - map_start(map, mr) + 1;
- }
- 
- #define MLX5_VDPA_INVALID_START_ADDR ((u64)-1)
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 53 ++++++++++++-------
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.h    |  3 +-
+ 2 files changed, 37 insertions(+), 19 deletions(-)
 
-base-commit: c0f021db1b769f90eab75dfee49010a09b4c5fcc
+
+base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
 -- 
 2.43.0
 
