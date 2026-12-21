@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797838302;
-	b=A0UQ6VDn+yF3BZYX+GYM3tPdSMzjTMB+sl1Q5yFrLu5vetasdRDLMt5viVbdRWk9HbcL
-	 HsgFKtn62ViplkJjWfgeqVBSFbNfR6nKDrRavO+jZ375WG+OMA4XcUzW5grEF7ty45i5q
-	 dP811k96/qp/lH2nZ0oH1LTG/TmesFdzLHKG+22/gF2ueieVxeUfPydFmX189dEEpY7cw
-	 mPCXUSauaar6K95HdRXziVx0TGpPT28duvoTBO1bq6vj30E47Wf6KGnnX3374g4QhOAWx
-	 QYUfZMD16MWBKrJFTYW5+I2jmKJ6M1lqukViliGOxpvHod7OdwjUtgFn9xJxoqt8cUw==
+	t=1797838301;
+	b=Hf/hLmK/P4aoCbcdbeuc4AcrnUr7+LP/kTVwKD8OlqgFeLTUA6J7YIuLt7Gy+TzOO3WP
+	 pDGysL9tr2ceNYwngOMXDp4eYxSFlkVtojJ1SvJjMH1/UjYxlKFf2YlVzgtz9PhZy7VnL
+	 QpI+peDa7lwLhdMQrmiwfgV2cqVdGMm9U6hW3tf283tClY9x99USGPP74zTpxGeVc2rZ0
+	 P8h4rISNaiStZSHC5AcW1rwoyiZTWKKLoPBe+zrLIQ5xrMU18mZkWcI+/NhchIkS/6+AY
+	 /VwWVbL7XelPy6nIp5nWrdSr/2MJL4AI/BYK1I+/I1+FU8+s+ZvLjvGZkWAP+BRfEcA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838301;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x3Xye1aB60CApXvlqHXWfF0gNaVZZSmJihMauPhqOWA=;
-	b=PBFIlecPHi0ZSpQG5K56SadedV0IjpJGxDE/T5L+wOwV5RSFcJDMOX/f+ynvppfK/ju7
-	 dbzryEM42mY0k4nK1JnUmq0XMueD1Sg7fjASqKyzTbIFKeuAZGNFfZ3lUtnZ+L7EsZ8hz
-	 pxqI5dRycANaIIWdCKLlffNyD7y1pDuBudQsC6OJsHVEKXNVyUGEdxD76vp83G4v7Az4x
-	 YO52pd++8UDk5VqomGO7w/sYVahuZhVMZTt03DlT7BYu/G9cErzCxhR83bnBTRr4GR6L5
-	 /c+OLDxlR3bRl8WYLMBlfyXEs90D6bYvRfKkRpYMUjRTwPmJXjjSrKHl4s92w3Ev6Ww==
+	bh=4g2tG534tyQ/bJgrfxrmXuNH7mjhbP7p5jG3c5+QQl0=;
+	b=g87MsXLGqFTne60gIEslLNv5EPbw73Z/ccW2mrzb97s1fPgg+kyFthdWx8IcbebSUCt0
+	 +Ukau+rcW/sADW/d1M4GsJwynxguHSpjmR/GCUu1cz0ewI9I4RYsuFV3XLYM8IsIsg3O0
+	 SAwMIHGKvCY0XXQ/MiOyepxO038OGz20CAKHNd+d7gPpJH3+MGoXxgF14oGwOlphG0KYI
+	 BPRFz4zeAuOTUk09zyxBjfK4aG5RiZwZDF6utgbT+pJmRMU03ZG8Hr4GiWbKwwuSSM2q1
+	 RV21qeoWAzcnJFT8nIRrBNYFcbS1lesJeRY4+ofP3uLtLZyuwg0Lt4DTjEmzzUZv5vQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0jTc8RN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TabKTFQT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53FB60A2617;
-	Mon, 21 Dec 2026 07:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CD9606A337;
+	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0jTc8RN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TabKTFQT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797838302;
-	b=uuCeOfL4K1sMtPou8tZ/RzOVAm7VkipEzbr878mqSjR5KYvddstZ41LNkvkHXoMVx9c2
-	 L3Cg1xkA5TxppI6tdpIbj3fcanMywsQTxBwLOocfSLYe/rBN4j1/DGY6qK832oRCtk4JM
-	 fLBu0IN8M13f5Md55ycisJTA9sQM5fwlGy+rvBQpNqi9focyNbRIVU+m4ULTBmHEdrSvs
-	 VPY9Sqv3oVaDF+5aSzWE7ASPUfMDgzjCItHR5Jhz6qGuozRLRIe0hDyzj+LObBv8+8Bfx
-	 /tM8ak30dr0C9qyFAfPgA5ehj3OWEAZmrrK5k+RHfizHYIFxXcQl0FEODRyCUs+6TFQ==
+	t=1797838300;
+	b=3klnZiTTpetZGOcmotwGwXdWwVVj5+Q/GWYqWgtvVYNwmCAb+sUzrgAixaqjqwgg1+Gp
+	 BDUCZ71XXDwJbyOyDCHPOfOjtixSmiwgVAkc/R5hoEBGbi31FPTM9s3zVGqfIbJVkMQ1Z
+	 +hlIdFdgh6Ur17IYmYxaYAZ0gW2UTzkxwjlOAl3S2Tv+PiFQ75rs4RglogJyzKnKWPPrL
+	 hMcTx3IciROCQNHByi1yjAZVSIzAg8BgXy6h8c10C6AAzDacNPlj0qlKmBuj5puLysm0j
+	 J4RCGAttV3QHBKFFcBs+1Pg3vnMU0sxL/gJ+v6s4JKuD/05Hvp+CU+XdW5tSBY8CbJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797838302;
+	c=relaxed/relaxed; t=1797838300;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x3Xye1aB60CApXvlqHXWfF0gNaVZZSmJihMauPhqOWA=;
-	b=mA+ltK9gmLz/179Wn5hq5MlMCevg+m+s3cRDUafw7S7PEQk3aAIsLOGkh2nTXauIDnFg
-	 1a4PWv7oubcdtiiwbgUhj2ZIp3kzfvAr+NiwME+1OGesOgS4hxECpvYoC6ODeqSZ22Qcz
-	 RHkHFCfUave2qDvekyYs/5fz3PSk4ey6yFqLJ1cz1V5HFZSrdvrJNgOHnb2cN9kn5eF2K
-	 nTzoHE2lbiFY2/8M3ms6bTf1Rd7GNlUa7JJRdL2e/JqMVuPAOIfMy1jBBKV9mMgREaHBr
-	 yklMk4AbiZx2lshU++GhwEZz0f6av1eV+y/qKiA9nw9yQ6bbJz4Pmqm9hIDNO5zvmiA==
+	bh=4g2tG534tyQ/bJgrfxrmXuNH7mjhbP7p5jG3c5+QQl0=;
+	b=mQEHHlRp1YN/20FO+HMylck15CYrW3qd4EdGLrDTtXPLHwr3bD9VndgXwN3FsEc1DHO0
+	 gUZXYJvGYrlqZJkG8s+YaX/8Rm6g7E/8P3kESDhx3zc8C49tzHTU3+7vhQ4Tc2TJ6r0LM
+	 QcRtvPBDehdDiVHNjwv2eQ9bEzxHy9zvBaExMosYXA2yU1/jbItYlzk4/bhc5DcjBeOQh
+	 Dlw/OG6eR5Drv2FFOEABOM6QHo2/kgEo/E2U4D8GqbiDfX8dugdPs7OYCRoML/kweh/ON
+	 4z55t17PJKdusaygYxf8xtaOKwEEKzaXRRnedETgdJAHiZvtHvBFkIFRlIz6R5JOqEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 53ABF1F008B5;
-	Mon, 21 Dec 2026 07:31:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF2211F000E7;
+	Mon, 21 Dec 2026 07:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838302;
-	bh=x3Xye1aB60CApXvlqHXWfF0gNaVZZSmJihMauPhqOWA=;
+	s=k20260515; t=1797838300;
+	bh=4g2tG534tyQ/bJgrfxrmXuNH7mjhbP7p5jG3c5+QQl0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=D0jTc8RN8le3EMqWE+C8UFUIYj57OnuMa3REo/icChqRHH6MHUwFw/nNExHkP3WEI
-	 ob+bmz0UqX2gj0ewNXfflDjt5zJAfo9CxUb/0i6mMEwG/ShpkWZJsMj8uQsY2nTKmF
-	 hS1Xnp2SvkazaA/6poqUOoHhCmJY29AGhPbj4trx0Dl+mECFaU2VpVj+Jzz+B7KfX7
-	 hbXatzUtf9WUmpdVtP7OuMOubw0K5u5DXrF9At+IxbsS9vzkYb0r19aVsMiPpX1RaX
-	 eDvFh+vg8cnoXh5GduxGgvtWFVs8KU4fGX5yZzyHMScSJDvukgLg7YOY/4FsC6g/DS
-	 kET1AceJm/z3g==
+	b=TabKTFQT+qSIuDxYTZiu1QB5w46/9ow0XSL5u6QwTuMrYLsxNjm6owzr6vaEeTwSO
+	 H39AD/9hG8peD5vC0v0jhDIwIJNRkhMgGpk2Oe9AvOAbgWweXAHwClr9RNbfQnSFuj
+	 CRbcuSOEnPNEEi00gRujebZRimthTpJRsMVdMl4fVlf3JysK/emu+GRWkUbxtvn2x8
+	 xJqLQpVYDaAY8Pxmns9cRNHjteuHNHERxw4V1sdxX1LlgAA/Wx3wWzPS/ul18TW8Dr
+	 8E/nr3YCMOa/JmQqTSyqhn2QrIOpYkoNevEUdbFnN5qrXZWvqsvXGnBD3P0u1cQjr2
+	 43WRSKOOS9h1w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D79265601E;
-	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6E5DF56009;
+	Mon, 21 Dec 2026 07:31:39 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 21 Dec 2026 08:31:21 +0100
-Subject: [PATCH v4 9/9] ceph: retry a reconnect after a peer reset that
- can't be built
+Date: Mon, 21 Dec 2026 08:31:15 +0100
+Subject: [PATCH v4 3/9] ceph: don't bounce an async request back once it
+ was submitted
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-9-6c17ad3aa2de@clyso.com>
+Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-3-6c17ad3aa2de@clyso.com>
 References: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 In-Reply-To: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=6645;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=7625;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=kWiN+FedF8Eob4s9w+65acP8U+E/MYLV+1FjK21lKvk=;
- b=MuhrnhSokRCzJ6h6LjOtWFvHJMdiBzxspgH2R6bT4Kl4p2rx91ND/mRcDe2A/WnZ8yuK1FRiJ
- EJq0XQMpAxOAnmB9UYe7pb6lfwM8LurOcufoC1rsECNogHKV0QgC+qW
+ bh=qHDxKRH1OzqCNuVbXo0coOJuwLaeqHDw1fNRZ1Vp1Sk=;
+ b=XOUok60VHWzKYNRqanQU+NpgbM1eIPZa5541/HECTd/KTR6EuZG3G077fw9JB8Q3pRhtmCD3h
+ 20PCsXyQkPUDcFxVT55hCfuGub4VLdmNHVLE7L/1hNHzGfIC6jzDDRN
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,144 +107,188 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-mds_peer_reset() sends a reconnect when the MDS resets the session's
-connection.  If send_mds_reconnect() fails to build it (-ENOMEM, or
--ENOSPC with too many caps and realms), the session goes back to its
-old state on a connection nothing was sent on, and nothing retries it:
-requests for the rank wait until the rank restarts.
+__do_request() fails an async request with -EJUKEBOX when its MDS is
+not active or has no open session, so that the caller redoes it as a
+sync request.  That only works on the first try: a forwarded request,
+or one kicked after a reconnect, has already returned to user space,
+and ceph_async_create_cb() and ceph_async_unlink_cb() take -EJUKEBOX
+as "the caller resubmits": the create or unlink is lost without an
+error.
 
-Treat it as owed, as after a move: set NEED_RECONNECT, mark the session
-RESTARTING and count the failure, so that delayed_work() retries one
-short of memory, and one that can't be built past up:reconnect closes
-the session.  Not when the reconnect would have been skipped: the
-connection was closed since (whoever closed it reconnects), or the rank
-is below up:reconnect.
+Mark a request CEPH_MDS_R_SUBMITTED once ceph_mdsc_submit_request()
+has queued it, and bounce it only before that; later it waits for the
+session like a sync request.  wait_requests() fails one still parked
+at umount with -EIO, so that its callback marks the error.
 
-Tested by evicting the client from an active MDS without blocklisting
-and failing the reconnect with a test-only hook; a mkdir with a 60 s
-timeout follows 15 s later, twice:
+An async create whose session goes away (cleanup_session_requests())
+names an inode number delegated to that session, which the MDS may have
+handed out again since.  Sent from another session, a tentacle MDS
+asserts on it in InoTable::project_alloc_id(); main since df466e8568d
+("mds: allocate a new ino for a replayed create whose ino is not free")
+creates the inode under another number.  Mark such a create
+CEPH_MDS_R_DELEG_LOST and fail it with -EIO when it is kicked.
 
-  +-------------+--------+----------------------------+---------+--------+
-  | build fails | kernel | session                    | mkdir   | umount |
-  +-------------+--------+----------------------------+---------+--------+
-  | -ENOSPC,    | before | stays OPEN, 1 attempt      | timeout | hangs  |
-  | always      | after  | closed at once, reopened   | ok      | ok     |
-  | -ENOMEM,    | before | stays OPEN, 1 attempt      | timeout | hangs  |
-  | once        | after  | retried 2 s later (tick),  | ok      | ok     |
-  |             |        | denied, reopened           |         |        |
-  +-------------+--------+----------------------------+---------+--------+
+Tested with a tentacle MDS and test-only hooks: an async create is held
+back in the client, the client is evicted without blocklisting, and the
+kicked create goes on after another client has created a file:
 
-"before" is the same with and without the earlier patches of this
-series.
+  +----------------+----------------------------------+----------------+
+  | kernel         | the held create                  | MDS            |
+  +----------------+----------------------------------+----------------+
+  | before         | lost, without an error           | fine           |
+  | resent on a    | the other client got its inode   | asserts; so    |
+  | new session    | number; sent again with it       | does the one   |
+  |                |                                  | taking over    |
+  | after          | fails with -EIO                  | fine           |
+  +----------------+----------------------------------+----------------+
 
-When the connection was closed meanwhile (a test-only delay holds the
-peer reset while rank 0 moves to a new daemon, whose reconnect goes
-out; the peer reset's reconnect then fails to allocate), the new
-daemon's OPEN is taken and one reconnect is sent.
+The middle row is this patch without CEPH_MDS_R_DELEG_LOST.  Without
+the other client's create, the resent one succeeds: the number is free
+again by then.
 
+Fixes: 3bb48b4142bb ("ceph: add flag to designate that a request is asynchronous")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/mds_client.c | 35 ++++++++++++++++++++++++++++++-----
- fs/ceph/mds_client.h |  5 +++--
- 2 files changed, 33 insertions(+), 7 deletions(-)
+ fs/ceph/file.c       |  4 +++-
+ fs/ceph/mds_client.c | 54 +++++++++++++++++++++++++++++++++++++++++++++++++---
+ fs/ceph/mds_client.h |  2 ++
+ 3 files changed, 56 insertions(+), 4 deletions(-)
 
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index b3e6da844762..c6620906b1d0 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -608,7 +608,9 @@ static void wake_async_create_waiters(struct inode *inode,
+ 				      &ci->i_ceph_flags))
+ 			check_cap = true;
+ 	}
+-	ceph_kick_flushing_inode_caps(session, ci);
++	/* no session when the create failed before it was sent */
++	if (session)
++		ceph_kick_flushing_inode_caps(session, ci);
+ 	spin_unlock(&ci->i_ceph_lock);
+ 
+ 	if (check_cap)
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 44ad954d25de..0036316c4a54 100644
+index 6124b8e543a1..2e708adba2af 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
-@@ -5520,7 +5520,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 			      struct ceph_mds_session *session, int why)
- {
- 	struct ceph_entity_addr addr;
--	bool was_needed = false, unregistered = false, stale;
-+	bool was_needed = false, owed, unregistered = false, stale;
- 	struct dentry *root;
- 	u32 epoch = 0;
- 	int mds_state;
-@@ -5802,7 +5802,13 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	/* unregistered meanwhile: whoever did it set the final state */
- 	if (mds >= mdsc->max_sessions || mdsc->sessions[mds] != session)
- 		unregistered = true;
--	if (was_needed && !unregistered)
+@@ -1949,8 +1949,15 @@ static void cleanup_session_requests(struct ceph_mds_client *mdsc,
+ 		req = rb_entry(p, struct ceph_mds_request, r_node);
+ 		p = rb_next(p);
+ 		if (req->r_session &&
+-		    req->r_session->s_mds == session->s_mds)
++		    req->r_session->s_mds == session->s_mds) {
+ 			req->r_attempts = 0;
++			/* its inode number goes with it, see __do_request() */
++			if (test_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags) &&
++			    test_bit(CEPH_MDS_R_SUBMITTED, &req->r_req_flags) &&
++			    req->r_deleg_ino)
++				set_bit(CEPH_MDS_R_DELEG_LOST,
++					&req->r_req_flags);
++		}
+ 	}
+ 	mutex_unlock(&mdsc->mutex);
+ }
+@@ -3708,6 +3715,23 @@ static int __send_request(struct ceph_mds_session *session,
+ 	return err;
+ }
+ 
++/*
++ * An async request can't wait for a session: its caps and delegated inode
++ * are bound to the one it was meant for.  On the first try, return
++ * -EJUKEBOX and the caller redoes it as a sync request.  Once submitted
++ * (forwarded, or kicked after a reconnect or a stopped rank), the caller
++ * has gone on as if it had been sent, and nothing would redo it or wake
++ * the waiters on the async create: wait for the session like a sync
++ * request does.  Except an async create whose session went away
++ * (CEPH_MDS_R_DELEG_LOST): it names an inode number that session was
++ * delegated, which no other session can use.
++ */
++static bool async_may_bounce(struct ceph_mds_request *req)
++{
++	return test_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags) &&
++	       !test_bit(CEPH_MDS_R_SUBMITTED, &req->r_req_flags);
++}
++
+ /*
+  * send request, or put it on the appropriate wait list.
+  */
+@@ -3762,13 +3786,22 @@ static void __do_request(struct ceph_mds_client *mdsc,
+ 			goto finish;
+ 		}
+ 	}
 +	/*
-+	 * mds_peer_reset() asked for this one: it is owed from now on, as
-+	 * after a move.  Nothing else would retry it, and the session
-+	 * would stay as it was.
++	 * The MDS takes an inode number it did not delegate to the session
++	 * from its free ones, and that of a closed session is not free.
 +	 */
-+	owed = was_needed || why < 0;
-+	if (owed && !unregistered)
- 		set_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
- 			&session->s_recover_flags);
- 	/*
-@@ -5811,7 +5817,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	 * only when the rank moves on, as before, not on every map or
- 	 * tick.  A move during the build (-EAGAIN) is no failure.
- 	 */
--	if ((was_needed || why == CEPH_MDS_SESSION_RECOVER_TARGET) &&
-+	if ((owed || why == CEPH_MDS_SESSION_RECOVER_TARGET) &&
- 	    !unregistered && err != -EAGAIN) {
- 		if (err == -ENOMEM)
- 			session->s_reconnect_nomem++;
-@@ -5842,7 +5848,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	 * CLOSE does, rather than leave the session RESTARTING, with every
- 	 * request for the rank waiting on it until the rank restarts.
- 	 */
--	if (was_needed && !unregistered &&
-+	if (owed && !unregistered &&
- 	    test_bit(CEPH_MDS_SESSION_RECONNECT_FAILED,
- 		     &session->s_recover_flags) &&
- 	    ceph_mdsmap_get_state(mdsc->mdsmap, mds) >
-@@ -5877,7 +5883,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	 * After a failure that stays, only if the rank moved on meanwhile;
- 	 * a move to a new address has queued it already.
- 	 */
--	if (was_needed && !unregistered && mdsc->mdsmap->m_epoch != epoch &&
-+	if (owed && !unregistered && mdsc->mdsmap->m_epoch != epoch &&
- 	    ceph_mdsmap_get_state(mdsc->mdsmap, mds) >=
- 	    CEPH_MDS_STATE_RECONNECT &&
- 	    (ceph_mdsmap_get_state(mdsc->mdsmap, mds) != mds_state ||
-@@ -5900,6 +5906,25 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	 * way, an export target's too (its session stays OPENING).
- 	 */
- 	mutex_lock(&mdsc->mutex);
-+	/*
-+	 * A peer reset's is owed from now on, as in fail_restore, unless
-+	 * the main path would have skipped it: the connection was closed
-+	 * since (whoever closed it reconnects), or the rank is not in
-+	 * up:reconnect or later.
-+	 */
-+	if (why < 0 && mds < mdsc->max_sessions &&
-+	    mdsc->sessions[mds] == session &&
-+	    session->s_state != CEPH_MDS_SESSION_CLOSED &&
-+	    session->s_state != CEPH_MDS_SESSION_REJECTED &&
-+	    !test_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
-+		      &session->s_recover_flags) &&
-+	    !ceph_con_dispatch_stale(&session->s_con) &&
-+	    ceph_mdsmap_get_state(mdsc->mdsmap, mds) >=
-+	    CEPH_MDS_STATE_RECONNECT) {
-+		set_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
-+			&session->s_recover_flags);
-+		session->s_state = CEPH_MDS_SESSION_RESTARTING;
++	if (test_bit(CEPH_MDS_R_DELEG_LOST, &req->r_req_flags)) {
++		doutc(cl, "async create lost its session\n");
++		err = -EIO;
++		goto finish;
 +	}
- 	if (mds < mdsc->max_sessions && mdsc->sessions[mds] == session &&
- 	    (why == CEPH_MDS_SESSION_RECOVER_TARGET ||
- 	     test_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
+ 
+ 	put_request_session(req);
+ 
+ 	mds = __choose_mds(mdsc, req, &random);
+ 	if (mds < 0 ||
+ 	    ceph_mdsmap_get_state(mdsc->mdsmap, mds) < CEPH_MDS_STATE_ACTIVE) {
+-		if (test_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags)) {
++		if (async_may_bounce(req)) {
+ 			err = -EJUKEBOX;
+ 			goto finish;
+ 		}
+@@ -3809,7 +3842,7 @@ static void __do_request(struct ceph_mds_client *mdsc,
+ 		 * inodes are bound to the session. Just return -EJUKEBOX and
+ 		 * let the caller retry a sync request in that case.
+ 		 */
+-		if (test_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags)) {
++		if (async_may_bounce(req)) {
+ 			err = -EJUKEBOX;
+ 			goto out_session;
+ 		}
+@@ -4034,6 +4067,9 @@ int ceph_mdsc_submit_request(struct ceph_mds_client *mdsc, struct inode *dir,
+ 	trace_ceph_mdsc_submit_request(mdsc, req);
+ 	__do_request(mdsc, req);
+ 	err = req->r_err;
++	/* from now on the caller relies on it, see async_may_bounce() */
++	if (!err)
++		set_bit(CEPH_MDS_R_SUBMITTED, &req->r_req_flags);
+ 	mutex_unlock(&mdsc->mutex);
+ 	return err;
+ }
+@@ -6591,6 +6627,18 @@ static void wait_requests(struct ceph_mds_client *mdsc)
+ 		while ((req = __get_oldest_req(mdsc))) {
+ 			doutc(cl, "timed out on tid %llu\n", req->r_tid);
+ 			list_del_init(&req->r_wait);
++			/*
++			 * Nobody waits for an async one: fail it, so that
++			 * its callback marks the inode and wakes its waiters.
++			 */
++			if (test_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags) &&
++			    !test_bit(CEPH_MDS_R_GOT_UNSAFE,
++				      &req->r_req_flags) &&
++			    !test_bit(CEPH_MDS_R_GOT_RESULT,
++				      &req->r_req_flags)) {
++				req->r_err = -EIO;
++				complete_request(mdsc, req);
++			}
+ 			__unregister_request(mdsc, req);
+ 		}
+ 	}
 diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index 0087a904113f..5c85d0ae0e53 100644
+index ff9ba09f3b59..8ad7ac4af78b 100644
 --- a/fs/ceph/mds_client.h
 +++ b/fs/ceph/mds_client.h
-@@ -315,8 +315,9 @@ struct ceph_mds_session {
- #define CEPH_MDS_SESSION_RECOVER_ACTIVE		2 /* the rank went active */
- #define CEPH_MDS_SESSION_RECOVER_STOPPED	3 /* the rank was stopped */
- /*
-- * Not a step but a state: the rank's address changed and no reconnect
-- * to the new address has been started yet.  Changed under mdsc->mutex.
-+ * Not a step but a state: a reconnect is owed to the rank's daemon (its
-+ * address changed, or one after a peer reset failed) and none is under
-+ * way.  Changed under mdsc->mutex.
-  * Unlike s_state, which a message still in flight on the old connection
-  * can change, only check_new_map(), send_mds_reconnect() and a forced
-  * close touch it.
+@@ -361,6 +361,8 @@ struct ceph_mds_request {
+ #define CEPH_MDS_R_ASYNC		(8) /* async request */
+ #define CEPH_MDS_R_FSCRYPT_FILE		(9) /* must marshal fscrypt_file field */
+ #define CEPH_MDS_R_LOOKUP_HANDOFF	(10) /* r_dentry in-lookup, owned by the reply */
++#define CEPH_MDS_R_SUBMITTED		(11) /* submit returned it as queued */
++#define CEPH_MDS_R_DELEG_LOST		(12) /* its delegating session went away */
+ 	unsigned long	r_req_flags;
+ 
+ 	struct mutex r_fill_mutex;
 
 -- 
 2.53.0
