@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875160;
-	b=hVK6AvqoDN40Gu9O7eonSoYJ/Ox9HOGvr7y+OK+uWZBTkV/G2RcSgGOWwIb7v9SAU9hm
-	 fIt3gSTVz23rvYsizEcj1vtMhmWtbWdqd3/J9gWp2PzK0KbQR3E2jCak4dHC16At4P13l
-	 YnYG85VreUHNfKOx1UGwO0CQseuEEwc+QdZnkWkruKB6T4XJ0g6ymHbwiJqhtM33d/nrm
-	 kMWUGPqyWSGxfcG9sITwpJzWMSO7y67aKtmfffggV1vgp8OBGaNz4RLQ+6xWSQcTpMyPR
-	 HqUtg+rwvkFiL5J7dGXzcQjVUdoacGcyC20gGWA1TBccFOE7MnkcKPNN82JYMCfb+BQ==
+	t=1797875167;
+	b=Hh7CQsuBzOSh3M7Zytds1vLlZ6IpPeu+4pLadqNE6kYNhaJiJjIrN+LqGcngpO3h+MzL
+	 6Xs7iHoWmgsLpPvrAk5CsNVnDUYn8Bbm5UipnBNZ0Xv9WV26poECbBFGyyl/MfNBhfibI
+	 kxPOADG7O6PZCs1Nv+Zi/73P5fb1ZWePqtscs86kwWP89nPWUiIer9UcIcf0/wGX3yqXm
+	 ra8EHwy0kkV8uKpZ+587netNFzT8gFKdOhSmVu7LLf/0SfgiqFdFrqXwSS8KNUCo9NV1/
+	 M+Zo7M0z4HmAdKw6Y0NKQQSVoaButjgrvaFj/4yKgZjndDHHo38hRhfL+HM08jBsveQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
-	b=kEvKkXXVCSaAoSR0O6FaeuECioaAIpJsqpHk/IQcBFG9RCZq2HoHM277K2p5qP56wCrH
-	 D2CGyLpd/MjGDKJuc6QNOFVgHr6Niv9JUP4ISOt5+a5w9sWBp5Nug4EhUqNxFjUvfuPgs
-	 QYSPIx1GCgwlnalq7ykwboDvehoH+LhsgXrmBz3oF6ZpAHea4HQW575XQJNT9YfYb9RF/
-	 +GUUSDJ1GTlCJDiL2qhDRBTiobRwA5vG6RJmQ6Z+0poeZvDHlTYBHzAVxukBP8RTkUr1y
-	 OSZXKo1sTAMwtK8oiNenpXwrZiSaHeUbSW3H2oKkrDM66KTMZYIq8mj3lER/2s/Lecw==
+	bh=dgUL5vFJarkF3CYg4r5ypZKHvmw/i1iBNVfUT4DgjsE=;
+	b=IcpAYR1KWDwh7Xx8f5OTD2HXqRUav3xdne9urs8P7AXhrJQ6rjEHUFlZgUzH9FwxfJ47
+	 IaEFOgYc2yfQcZvlzle1YZukmbvbbYZ8WHIGoZtxqZWxrQTTkwZKUUAS9u/W0+SiGrN0H
+	 ZDzooiCN9bXwcU+/c2u617bAdi/PKPdamzyDnS3OPas6qYUEZz1ZjGAyZIWE7ruzMMWIF
+	 TbRRyzUs2LflNDWyWJe08d9I4y0osL2bWtikGaGzYhYXnEvZuQCCykA2mFA8/jO/FTTu8
+	 LHil4VBmCim7Vxc6FFcucx1gPEC+sqy2yLFRKLDlEboeHTTLaJOj6Zl8wjH1X2fZ4Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+4hVdVb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5372B6186080;
-	Mon, 21 Dec 2026 17:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ED9608A8C6;
+	Mon, 21 Dec 2026 17:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33EB1F000E4;
-	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+4hVdVb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031DC1F008B5;
+	Mon, 21 Dec 2026 17:46:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875160;
-	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
+	s=k20260515; t=1797875167;
+	bh=dgUL5vFJarkF3CYg4r5ypZKHvmw/i1iBNVfUT4DgjsE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=etdKGuGedhnNgqeL1nJJDuOkUqnHdKftClYHvao348ZFuwGPD9vxXOYbs3Q5XRCy9
-	 Z7h7jbUrMQmBbZn98lsg/Ue9PIo7RVUqpNf0NSmsRNAbt8VYDnz1hWNYoks9jNTeG2
-	 q44mCLdmsDS/vGISgjuJIxGWJV8/plSrsH3He0+vlVbDCnkR9f4bk4sSjK0g+Yudxe
-	 YWpB+/kyan3Ikv4Wt6d6NRJ5jWAi86HG0N0T7kXcemjnAPBZ8IY72AroRubDAjwprO
-	 cjBlU1BrwMocpouOkqoe3izXSOrvikWO75Mef5DTClvXMy4pslstlskRxRxOL3sMPs
-	 5V8dyYCYS5mTQ==
+	b=G+4hVdVbDVvS1CWTQtl08FIwanAHArtGcBvIUtRk+VKFPMIngUHcHfVIsnOaH8zJj
+	 E6NBP9XJdMm7q9oquXG5fDdT6/vRoJigONyqIyI2X9E0cQOM3xMDB+lrHxntqn644X
+	 XjfRb8oMPGETsQAj3qCFugzo3LkUkyROX+fHTzSuc4M53lsujAIyjlhZ33YZ4xXVDl
+	 hlCes0G34La6SkILna9uByiAZ56jH/o3LHkfkqgGZzMmWpBTnifMLs448cM0+pWFEF
+	 mZJbAt588aP9XYaZJeKfCxjuAqKopizn0k7O7DsSsfBW0RovKPtIq+8tNsoYSudACc
+	 MwrSIMFx4ym0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ian Lin <ian.lin@jetone.com.tw>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	bjorn@mork.no,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: usb: qmi_wwan: add Compal EXC-T1 support
-Date: Mon, 21 Dec 2026 12:06:29 -0500
-Message-ID: <20261221171316.1184659-1074-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/radeon: restore eDP panel power sequencer on Apple DCE3.2 iMacs
+Date: Mon, 21 Dec 2026 12:06:33 -0500
+Message-ID: <20261221171316.1184659-1078-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,288 +74,408 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ian Lin <ian.lin@jetone.com.tw>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-[ Upstream commit 3bfa48d011fbf41b50480a12efa0e26990c43b36 ]
+[ Upstream commit 1b7f848c1d9ddf639e7f2c7163fae594909fc04f ]
 
-The Compal EXC-T1 is a Qualcomm MDM9207-based LTE modem which reports
-"EXC-x1" as its USB product string. It exposes its QMI function on
-interface 5.
+The Apple iMac10,1 and iMac11,2 (RV730/DCE3.2) drive their internal eDP
+panel through an LVTMA power sequencer whose enable bit (PWRSEQ_EN in
+LVTMA_PWRSEQ_CNTL) is programmed exactly once, by EFI at cold boot.
+Apple's minimal ATOM tables never touch it afterwards, so any GPU
+re-initialisation - S3 resume or a GPU-lockup reset - clears PWRSEQ_EN
+and the panel comes back dark while the rest of the GPU resumes fine.
 
-Add a fixed-interface match for the QMI function.
+The driver never programs this register itself; on every other radeon
+board the platform firmware maintains it across a re-POST, which is why
+this only bites the Apple machines. Re-assert PWRSEQ_EN in the eDP
+DPMS-on path when it is found cleared; the hardware then runs the
+DIGON->DE->VARY_BL->BLON power-on sequence on its own. Both failure
+paths pass through here, as radeon_gpu_reset() restores the modeset
+state via radeon_resume_kms(), so a single site covers resume and reset.
 
-Tested on a Compal EXC-T1 modem using an Ubuntu kernel build. Interface
-5 bound to qmi_wwan and exposed cdc-wdm2 and wwan1.
+The write is gated to Apple parts and to exactly DCE3.2 (ASIC_IS_DCE32
+is >= RV730, so DCE4+ must be excluded - Apple also shipped DCE5, e.g.
+the 2011 MacBook Pro, where the register lives at a different offset).
+It is skipped when the sequencer is already enabled, so lit panels,
+DCE4+ boards and non-Apple boards are untouched. DCE3.2 places the
+register 0x18 above the documented R600 offset.
 
-Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>
-Link: https://patch.msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Only iMac11,2 is verified on hardware; iMac10,1 shares the same RV730
+design and Apple EFI behaviour.
+
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5719
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Link: https://patch.msgid.link/20260914022002.2005150-1-mario.limonciello@amd.com
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3bfa48d011fb` to the checked-out Linux 7.3.6 tree.** I
-tested the local `qmi_wwan` ID table against all six USB interfaces
-reported for the Compal EXC-T1. Before the patch, none matched. After
-applying the upstream patch unchanged, only interface 5 matched. The
-author tested that interface on the modem and observed both `cdc-wdm2`
-and `wwan1`. This meets the local stable rules’ explicit device-ID
-exception. [Hardware test and submission](https://patch.msgid.link/20260
-904075741.55778-1-ian.lin@jetone.com.tw) · [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+**Backport `1b7f848c1d9d` to the checked-out v7.3.6 tree.** An iMac11,2
+owner isolated the dark display after resume to one register. A second
+owner confirmed that the exact patch worked on another RV730-equipped
+iMac. The affected source file in v7.3.6 is byte-for-byte identical to
+the patch’s preimage, and the patched file compiles against this
+checkout. [Hardware
+report](https://gitlab.freedesktop.org/drm/amd/-/issues/5719) ·
+[Independent patch test](https://gitlab.freedesktop.org/drm/amd/-
+/work_items/5719#note_3659697)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `net: usb: qmi_wwan`. Action `add`. The
-  intent is to bind the existing QMI driver to the EXC-T1’s QMI
-  interface.
-- **1.2 Record:** The commit has exactly three trailers, in order:
-  `Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>`, `Link: https://patch
-  .msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw`, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The hardware test
-  is in the body. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Upstream commit](https:/
-  /kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
-  next.git/+/3bfa48d011fbf41b50480a12efa0e26990c43b36)
-- **1.3 Record:** The author identifies an MDM9207-based modem with
-  product string `EXC-x1` and QMI on interface 5. The stated remedy is a
-  fixed-interface match. The Ubuntu test gives the resulting device
-  names, but no kernel version, pre-patch trace, or data-session result.
-  [Original submission](https://patch.msgid.link/20260904075741.55778-1-
-  ian.lin@jetone.com.tw)
-- **1.4 Record:** The subject accurately describes device recognition.
-  The practical problem is that the local static table cannot bind
-  `qmi_wwan` to this modem automatically.
+- **1.1 Record:** Subsystem `drm/radeon`, action `restore`. The intent
+  is to power the built-in display back on after GPU reinitialization
+  clears the Apple-programmed panel sequencer.
+- **1.2 Record:** The complete trailers are `Closes:
+  https://gitlab.freedesktop.org/drm/amd/-/issues/5719`, `Acked-by: Alex
+  Deucher <alexander.deucher@amd.com>`, `Link: https://patch.msgid.link/
+  20260914022002.2005150-1-mario.limonciello@amd.com`, `Signed-off-by:
+  Mario Limonciello <mario.limonciello@amd.com>`, and `Signed-off-by:
+  Alex Deucher <alexander.deucher@amd.com>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. The
+  hardware test is documented in the issue.
+- **1.3 Record:** The author attributes the failure to Apple EFI
+  initializing the sequencer at cold boot and the ATOM firmware leaving
+  it disabled after S3 resume or GPU reset. The user sees a dark
+  internal panel even though the machine resumes. The message names
+  iMac10,1 and iMac11,2, identifies only iMac11,2 as hardware-verified,
+  and gives no first affected kernel release. It contains no crash
+  trace. [Original submission](https://patch.msgid.link/20260914022002.2
+  005150-1-mario.limonciello@amd.com)
+- **1.4 Record:** This is an explicit hardware bug fix. It restores a
+  display users could use before suspend.
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-- **2.1 Record:** `drivers/net/usb/qmi_wwan.c`, **+1/−0**, one hunk in
-  `products[]`. No function changes.
-- **2.2 Record:** The added row is `QMI_FIXED_INTF(0x04b7, 0x4d22, 5)`.
-  During normal USB probing, it selects the existing `qmi_wwan_info` for
-  that vendor, product, and interface number. The product string plays
-  no part in matching. [QMI macro](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:951) · [USB match
-  fields](/home/sasha/linux-cve/include/linux/usb.h:1077)
-- **2.3 Record:** This is a missing USB device ID. The existing Compal
-  entry has product `8217`. The existing MeiG entry has product `4d22`
-  and interface 5, but vendor `2dee`. Neither matches the EXC-T1. [Local
-  ID table](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:1451)
-- **2.4 Record:** Regression risk is very low. The new row matches only
-  one interface of one VID/PID pair. The existing probe also requires a
-  vendor-specific class for fixed-number matches and rejects two-
-  endpoint interfaces. The reported interface 5 is vendor-specific and
-  has three endpoints. [Probe checks](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1537) · [Reported USB
-  descriptors](https://lkml.iu.edu/2609.0/09638.html)
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/radeon/atombios_encoders.c`, changes by **+36/−0**
+  across two hunks. The patch adds
+  `radeon_atom_apple_edp_pwrseq_restore()` and calls it from
+  `radeon_atom_encoder_dpms_dig()`. The first hunk’s context names
+  `radeon_atom_encoder_dpms_avivo()` because the new helper follows it.
+  The AVIVO function body is unchanged. [Patch](https://www.mail-
+  archive.com/amd-gfx@lists.freedesktop.org/msg151228.html)
+- **2.2 Record:** Hunk 1 adds the Apple subsystem-vendor and display-
+  generation checks, reads `0x7b0c`, and writes `0x00010201` if
+  `PWRSEQ_EN` is clear. Hunk 2 places that operation in digital-encoder
+  DPMS-on, after any DP link training and immediately before the
+  existing LCD backlight operation. Previously the driver went straight
+  to the backlight operation. [Local power-on path](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1698)
+- **2.3 Record:** The bug is missing hardware-state restoration. The
+  existing eDP power helper exits before programming hardware on pre-
+  DCE4 chips. The new value combines `PWRSEQ_EN`, `SYNCEN_OVRD`, and
+  `DIGON`, matching the value measured on the lit iMac11,2. [Existing
+  eDP helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1383) · [Register
+  definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/r500_reg.h:708)
+- **2.4 Record:** Two details bound the regression risk. First, the read
+  tests the enable bit, but the write supplies a **complete register
+  value**. Other writable settings could be cleared on a board with
+  different firmware defaults. Second, the call tests the encoder’s LCD
+  capability. It has no current-connector eDP check or iMac model check.
+  The Apple and ASIC guards execute before any register access, and an
+  enabled sequencer receives no write. [ASIC
+  predicates](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/radeon.h:2628) · [LCD capability
+  mask](/home/sasha/linux-cve/drivers/gpu/drm/radeon/atombios.h:3109)
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the fixed-interface macro to
-  `03304bcb5ec4` in 2012 and the neighboring Compal EXM-G1x row to
-  `08710f033e3e`. Neither introduced a regression in EXC-T1 support.
-  There is no identified first-bad release for this missing ID.
-- **3.2 Record:** No `Fixes` target exists to trace.
-- **3.3 Record:** The local file history includes the EXM-G1x addition
-  and the analogous MeiG SRM825L entry, `1ca645a2f74a`. The candidate is
-  a standalone table addition.
-- **3.4 Record:** Ian Lin also authored the EXM-G1x entry. The checkout
-  lists Bjørn Mork as QMI WWAN maintainer and Jakub Kicinski as a
-  networking-drivers maintainer. [QMI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:28343) · [Networking
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:18896)
-- **3.5 Record:** The candidate uses an existing macro, driver-info
-  object, and probe path. It requires no prerequisite code change.
+- **3.1 Record:** Blame attributes the existing eDP block to
+  `3f03ced88087`, a file move present by v3.2. The current LCD/backlight
+  branch comes from `ae93580ee59c`, first present in v4.3. Those commits
+  date the code around the omission. Neither establishes the first
+  release affected by the firmware behavior.
+- **3.2 Record:** There is no `Fixes:` target to investigate.
+- **3.3 Record:** `564d8a2cf3ab` and `05eacc198c68` address encoder
+  routing for single-display iMac10,1 and iMac11,2 systems.
+  `275c3332585b` handles the neighboring DCE3.1 iMac11,1 case. Those
+  changes explain nearby Apple-specific code and address different
+  hardware operations. [Local encoder-routing quirk](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/atombios_encoders.c:2126)
+- **3.4 Record:** Mario Limonciello has prior Radeon fixes in local
+  history, including VFCT handling and a Radeon HD 5430 fix. Alex
+  Deucher, who acknowledged this patch, is listed as a Radeon DRM
+  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The function-name history search also found
+  `4281f46ef839`, an earlier backlight-level restore. The candidate uses
+  existing register definitions, MMIO accessors, and ASIC predicates. I
+  found no prerequisite patch or follow-up correction to this file
+  through the upstream revision inspected.
 
-### Phase 4 — Mailing lists
+## Phase 4 — Mailing list and hardware evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1. The retrieved thread contains the patch and a
-  Patchwork bot reply confirming upstream application. It contains no
-  reviewer objection, change request, or stable nomination. [Original
-  thread](https://lore-
-  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
-  patchwork-notify%40kernel.org/T/)
-- **4.2 Record:** The patch went to Bjørn Mork and copied Andrew Lunn,
-  David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, `netdev`,
-  `linux-usb`, and `linux-kernel`. Kicinski signed the commit. The
-  thread contains no independent review or test reply. [Original
-  thread](https://lore-
-  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
-  patchwork-notify%40kernel.org/T/)
-- **4.3 Record:** The linked message is the submission and first-hand
-  hardware test. I found one tester. The same author supplied the six-
-  interface `usb-devices` output in the companion serial submission.
-  [Hardware test](https://patch.msgid.link/20260904075741.55778-1-
-  ian.lin@jetone.com.tw) · [USB
-  descriptors](https://lkml.iu.edu/2609.0/09638.html)
-- **4.4 Record:** The serial patch is a separate submission. Local
-  commit `b51faf3f2e307` matches the EXC-T1’s serial protocols `01`
-  through `04` in `option`. The reported QMI interface uses protocol
-  `05`, so the two drivers’ entries do not compete for it. [Local serial
-  table](/home/sasha/linux-cve/drivers/usb/serial/option.c:2439)
-- **4.5 Record:** The stable archive mirror returned seven EXC-T1
-  subject matches, all for the serial driver. I found no stable-specific
-  nomination or objection for the QMI change in those results. [Stable
-  archive search](https://lore-
-  kernel.gnuweeb.org/stable/?q=s%3A%22EXC-T1%22)
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found one standalone v1. The saved thread contains the
+  submission and Alex Deucher’s acknowledgment. It contains no
+  objection, change request, or stable nomination. [Submission](https://
+  patch.msgid.link/20260914022002.2005150-1-mario.limonciello@amd.com) ·
+  [Maintainer reply](https://lore.kernel.org/amd-
+  gfx/CADnq5_MTPUWZ9n0iEnUT_07bfO2wpNHskvMLRY-
+  cQDZWboP8og@mail.gmail.com/)
+- **4.2 Record:** `b4 dig -w` and the mail headers identify `amd-
+  gfx@lists.freedesktop.org` as the original recipient and Mario as
+  copied. Alex’s reply establishes his participation directly.
+- **4.3 Record:** Kevin Pierce reported the failure on iMac11,2 with
+  Ubuntu kernel `7.0.0-30-generic`. His attached dumps show `0x7b0c =
+  0x00010201` at cold boot, before suspend, and even during ordinary
+  DPMS-off. After failed S3 resume it reads `0x00100200`. He isolated
+  that register experimentally and reported recovery after restoring the
+  cold-boot value. The reset log independently records successful GPU
+  reset followed by DP link-training errors. Graham Allott then tested
+  the proposed patch successfully on a 2011 27-inch iMac fitted with an
+  RV730, running Gentoo 7.2.3. The tested attachment and candidate have
+  identical patch IDs. [Issue and register
+  dumps](https://gitlab.freedesktop.org/drm/amd/-/issues/5719) · [Patch
+  test](https://gitlab.freedesktop.org/drm/amd/-
+  /work_items/5719#note_3659697)
+- **4.4 Record:** The author/subject archive search returned the
+  standalone patch. A 2017 iMac10,1 report documents a similar black
+  screen after suspend on kernel 4.8. It establishes the symptom on that
+  model. The register cause and this patch’s effectiveness there remain
+  unverified. [2017 amd-gfx discussion](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg08927.html)
+- **4.5 Record:** The stable archive returned no match for the patch
+  subject. A broader model/register search returned release replies and
+  yielded no relevant technical objection or nomination.
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `products[]` is the only modified object.
-  `qmi_wwan_driver` references it as `.id_table` and registers
-  `qmi_wwan_probe` as `.probe`. [Driver registration](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1611)
-- **5.2 Record:** USB core consults the table in `usb_device_match()`
-  and `usb_probe_interface()`. On a successful static match, the latter
-  invokes the driver’s probe callback. [USB matching](/home/sasha/linux-
-  cve/drivers/usb/core/driver.c:906) · [Probe
-  dispatch](/home/sasha/linux-cve/drivers/usb/core/driver.c:399)
-- **5.3 Record:** `qmi_wwan_probe()` calls `usbnet_probe()`, which
-  invokes `qmi_wwan_bind()`. The bind path registers the QMI control
-  interface through `usb_cdc_wdm_register()`. On success,
-  `usbnet_probe()` registers the net device. [QMI control
-  registration](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:711) ·
-  [Network registration](/home/sasha/linux-
-  cve/drivers/net/usb/usbnet.c:1906)
-- **5.4 Record:** The path runs when USB core configures the device and
-  adds its interfaces. A user encounters the issue by connecting the
-  modem with the driver available. No userspace command or timing race
-  is required for automatic matching. [USB interface
-  registration](/home/sasha/linux-cve/drivers/usb/core/message.c:2275)
-- **5.5 Record:** The MeiG SRM825L uses the same fixed-interface
-  pattern. Testing the complete local table against the reported
-  interface descriptors confirmed that the new row selects interface 5
-  alone. [Comparable entry](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1459)
+- **5.1 Record:** The two relevant functions are the new register-
+  restore helper and the existing digital-encoder DPMS function.
+- **5.2 Record:** The new helper has one caller.
+  `radeon_atom_encoder_dpms()` dispatches to the digital function for
+  the UNIPHY and KLDSCP LVTMA encoders, and conditionally for KLDSCP
+  DVO1. The encoder commit callback explicitly requests DPMS-on. These
+  are display modeset and power-management paths. [Encoder
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1791) · [Encoder
+  commit](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/atombios_encoders.c:2477)
+- **5.3 Record:** The helper adds one `RREG32` and at most one `WREG32`,
+  with no allocation, lock, or delay. The surrounding code performs
+  transmitter setup, DP link training where applicable, and backlight
+  programming. [MMIO accessors](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/radeon.h:2505)
+- **5.4 Record:** The commit message misstates one call edge. System
+  resume calls `radeon_resume_kms()`, while `radeon_gpu_reset()` calls
+  `drm_helper_resume_force_mode()` **directly**. Both routes converge at
+  that DRM helper. For an enabled CRTC, a successful modeset invokes the
+  encoder commit callback and reaches the new DPMS-on call. Userspace
+  can also reach the modeset path through `DRM_IOCTL_MODE_SETCRTC`,
+  which requires DRM master. [System resume](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/radeon_device.c:1727) · [GPU
+  reset](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/radeon_device.c:1839) · [DRM mode
+  restoration](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_crtc_helper.c:992) · [Ioctl
+  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:687)
+- **5.5 Record:** A Radeon source search found the LVTMA register
+  definitions and the neighboring Apple encoder-routing quirks. It found
+  no existing write restoring this DCE3.2 register.
 
-### Phase 6 — Local applicability
+## Phase 6 — Applicability to the local tree
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned
-  **`v7.3.6`**, commit `1a0388846138`. The driver and macro exist. The
-  unmodified local table matched none of the six EXC-T1 interfaces.
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream patch with a two-line offset. It also applied cleanly to a
-  temporary copy of the local file. No backport edits are needed.
-- **6.3 Record:** Local file history and the complete-table match test
-  show no equivalent QMI entry. The local `option` entries provide the
-  modem’s serial functions only.
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The checkout contains the
+  affected digital LCD power-on path and lacks the sequencer restore.
+  [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local insertion
+  site](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1713)
+- **6.2 Record:** **Clean apply.** The local encoder file and the
+  candidate’s parent both have blob ID
+  `8b3f8303a967e86f8e44cc2c2f687870977cc3f5`. `git apply --check`
+  passed. The patched translation unit also compiled as an x86-64 object
+  against this checkout’s prepared headers. The local `.config` disables
+  Radeon, so this was a focused object build. I did not run a complete
+  Radeon-enabled kernel on hardware.
+- **6.3 Record:** The file history and register search found no
+  equivalent local fix. The existing iMac quirks select encoder routing,
+  issue a video-on command on iMac11,1, or handle backlight behavior.
+  None restores `0x7b0c` on this path.
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** for this change. The affected path is
-  USB WWAN device recognition for a specific modem. The build option is
-  `CONFIG_USB_NET_QMI_WWAN`, which depends on `USB_USBNET` and selects
-  `USB_WDM`. [Kconfig](/home/sasha/linux-
-  cve/drivers/net/usb/Kconfig:530)
-- **7.2 Record:** The local USB networking history is active. Its latest
-  20 commits include November `usbnet` fixes. The QMI driver’s recent
-  history includes Rolling Wireless and Quectel device additions.
+- **7.1 Record:** **PERIPHERAL** in kernel-wide reach. This is the
+  Radeon KMS display driver, with the new register access gated to Apple
+  subsystem hardware in the DCE3.2 family range. The local enum and
+  predicates include RV730, RV710, and RV740. [Family
+  ordering](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/radeon_family.h:75)
+- **7.2 Record:** The last 20 local Radeon changes show ongoing
+  maintenance, including 2026 display, autosuspend, fence, and VBIOS
+  fixes. The particular LCD power-on branch is longstanding.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is EXC-T1 users running the
-  QMI WWAN driver.
-- **8.2 Record:** The trigger is normal enumeration of the reported USB
-  configuration. The static match result is deterministic. There is no
-  privilege-sensitive syscall trigger to evaluate.
-- **8.3 Record:** **MEDIUM severity**, with loss of automatic QMI
-  control and network-device availability for the affected modem. The
-  evidence establishes interface binding and registration. It does not
-  establish a crash, data loss, or an end-to-end LTE session.
-- **8.4 Record:** **High benefit for affected owners, very low
-  regression risk.** The author observed both expected interfaces on
-  hardware. The local before-and-after check confirms that the other
-  five interfaces acquire no QMI match.
+- **8.1 Record:** The verified affected population is users of the
+  matching Apple/RV730 hardware running Radeon KMS. `CONFIG_DRM_RADEON`
+  controls whether that driver is built. The independent test also shows
+  why the PCI/ASIC match can help an iMac fitted with a replacement
+  graphics card. [Driver configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/radeon/Kconfig:3) · [Replacement-card test](https:
+  //gitlab.freedesktop.org/drm/amd/-/work_items/5719#note_3659697)
+- **8.2 Record:** S3 resume and GPU reset are both documented triggers.
+  The reporter distinguished them from ordinary display blanking, which
+  preserved the register value. A desktop user can experience the
+  failure during normal suspend/resume. Arbitrary unprivileged control
+  of GPU reset was not established.
+- **8.3 Record:** **HIGH functional impact.** The built-in display stays
+  dark on an otherwise responsive computer. The reporter found that
+  ordinary display and brightness operations failed to recover it. The
+  demonstrated harm is loss of the local display. [Hardware
+  report](https://gitlab.freedesktop.org/drm/amd/-/issues/5719)
+- **8.4 Record:** **High benefit for affected users, low overall
+  regression risk.** The cold-boot value is measured, the same diff has
+  an independent hardware success, and the guard skips writes when the
+  sequencer is already enabled. Residual uncertainty concerns other
+  matching LCD encoders with different control-register settings and
+  reset recovery when link training has already failed. The independent
+  tester did not specify which recovery paths were exercised.
 
-### Phase 9 — Synthesis
+## Phase 9 — Stable decision
 
-- **9.1 Record:** The hardware report, local descriptor-match test,
-  clean application, and existing driver support favor inclusion. The
-  benefit is confined to one model. Independent hardware testing and
-  end-to-end traffic remain unverified.
-- **9.2 Record:** The six requested stable checks are below.
+- **9.1 Record:** Evidence for backporting includes measured register
+  loss, a repeatable display failure, an independent test of the exact
+  patch, maintainer acknowledgment, identical local source context, and
+  successful compilation. The main reservations are the full-register
+  write, the broader capability-based match, and limited hardware
+  coverage. The first affected release and a patched iMac10,1 test
+  remain unknown.
+- **9.2 Record:** The six requested criteria are assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Author’s hardware test and
-local before-and-after match test agree on interface 5. |
-| Real user-visible issue | **PASS** | The local driver has no static
-match for the modem’s QMI function. |
-| Important issue | **PASS under the device-ID exception** | The modem
-gains automatic access to its QMI function. The local rule explicitly
-admits a device ID on its own. |
-| Small and contained | **PASS** | One line added to one existing table.
-|
-| No new feature or API | **PASS** | The entry selects the existing QMI
-driver behavior and interfaces. |
-| Applies to this tree | **PASS** | The exact upstream hunk applies
-unchanged to `v7.3.6`. |
+| Obviously correct and tested | PASS | Restores the measured working
+value. An independent owner tested the same diff. |
+| Fixes a real user bug | PASS | Register dumps and a user report
+document the dark panel after resume. |
+| Important issue | PASS | The machine loses its built-in display during
+normal use. |
+| Small and contained | PASS | Two hunks, one driver file, 36 added
+lines. |
+| No new features or APIs | PASS | Adds a private hardware-state restore
+to an existing power-on path. |
+| Applies to this tree | PASS | Identical preimage, clean apply check,
+successful object compilation. |
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. [Local stable rule](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** Include the commit in this tree. The missing match and
-  the scope of the fix are both verified locally.
+- **9.3 Record:** The applicable stable category is a **hardware quirk**
+  for a verified firmware-dependent display failure.
+- **9.4 Record:** The evidence supports taking the candidate as written
+  for v7.3.6. The verdict does not depend on assuming it fixes iMac10,1
+  or every GPU-reset case.
 
-### Verification
+## Verification
 
-| Phase | Verification action and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Located the commit by path-limited subject search. Read `git show
---format=fuller` and checked its subject, body, author, committer, and
-three trailers against the supplied candidate. |
-| 2 | Read the upstream patch and `--numstat`, local table, match
-macros, and probe guards. Confirmed one insertion, exact
-vendor/product/interface matching, and default QMI driver info. |
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile. Located the upstream commit by a path-limited
+subject search and read its full message and trailers. The matching
+project-memory directory had no memory index. |
+| 2 | Inspected `git show --numstat --patch`, both hunks, local LCD and
+ASIC definitions, family ordering, and MMIO definitions. Confirmed the
+counts, address, bit values, guard scope, and full-register write. |
 | 3 | Ran line-limited `git blame`, path-limited file and author
-histories, macro-name history search, and ancestry checks. Confirmed the
-named historical commits and maintainer roles. The upstream commit is
-reachable from `origin/master`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
-the saved thread. Direct lore web requests returned HTTP 403 and a
-narrowly filtered mirror query timed out. The mirror’s device-subject
-search succeeded, as did retrieval of the original discussion through
-`b4`. Wider stable correspondence is unverified. |
-| 5 | Semcode was unavailable. Traced the callbacks with `git grep`,
-`rg`, and source reads through USB core, `qmi_wwan`, `usbnet`, and CDC
-WDM. Compared the local serial entries with the descriptor dump in
-`b51faf3f2e307`. |
-| 6 | Checked the exact tag, Makefile version, file history, index, and
-working file. Dry-ran the upstream diff against the index and applied it
-to a temporary copy. Compiled the local USB match functions and both
-versions of the table in a host test. The first compile encountered
-unexported-header errors. The retry with exported USB descriptor headers
-passed: **before `0x00`, after `0x20`**, with bit 5 representing
-interface 5. |
-| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
-20 path-limited USB networking commits to verify ownership,
-configuration, and activity. |
-| 8 | Compared the author’s test, the six reported descriptors, probe
-checks, and host-test results. I did not run a full kernel build, a
-physical-modem test, or an LTE traffic test. |
-| 9 | Read the checked-out `stable-kernel-rules.rst` and applied its
-device-ID provision to the verified one-line change. |
+history, function-name searches, `git show` on related commits, and
+targeted ancestry checks against release tags and `HEAD`. Read
+`MAINTAINERS`. These checks date the surrounding code and distinguish
+the prior display fixes. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after b4
+rejected combining the options. Read both saved messages. Direct archive
+HTML access failed, so I used the archive’s mailbox search and the
+mailing-list mirror. GitLab’s REST issue and public GraphQL notes
+supplied the report and test after the HTML page and REST notes endpoint
+failed. Retrieved the patch, four register dumps, PCI identification,
+and resume/reset logs from the project attachment URLs. `git patch-id
+--stable` returned `89e2d9a579c19f5b690ac2ec610a9aad471fd0a8` for both
+the tested attachment and the candidate. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
+inspection to trace PM resume, GPU reset, DRM mode restoration, encoder
+callbacks, userspace modesetting, and neighboring quirks. Verified the
+direct reset-to-DRM call. |
+| 6 | Compared Git blob IDs, checked relevant working-tree diffs,
+searched local history for equivalent fixes, and ran `git apply --check`
+and `git diff --check`. Compiled the patched file in a temporary
+directory. `file` and `nm` confirmed an x86-64 object containing the
+digital DPMS function. |
+| 7 | Read the Radeon Kconfig and Makefiles, inspected `.config`, and
+reviewed the last 20 path-limited Radeon commits. |
+| 8 | Cross-checked the reported hardware against `lspci`, the register
+values against the raw dumps, and reset/link-training behavior against
+the attached kernel log. Checked DRM master enforcement in the local
+ioctl implementation. |
+| 9 | Compared the verified impact, test evidence, patch scope, and
+applicability with `Documentation/process/stable-kernel-rules.rst`.
+**Unverified:** first affected release, patched iMac10,1 behavior,
+recovery from each trigger on the independent tester’s machine, and
+hardware runtime behavior on this exact v7.3.6 build. |
 
 **YES**
 
- drivers/net/usb/qmi_wwan.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/radeon/atombios_encoders.c | 36 ++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index a44d1b9756a1d..e9873dc1d531e 100644
---- a/drivers/net/usb/qmi_wwan.c
-+++ b/drivers/net/usb/qmi_wwan.c
-@@ -1448,6 +1448,7 @@ static const struct usb_device_id products[] = {
- 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0316, 3)},	/* Quectel RG255C */
- 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0104, 4)},	/* Fibocom NL678 series */
- 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0112, 0)},	/* Fibocom FG132 */
-+	{QMI_FIXED_INTF(0x04b7, 0x4d22, 5)},	/* Compal EXC-T1 */
- 	{QMI_QUIRK_SET_DTR(0x04b7, 0x8217, 8)},	/* Compal EXM-G1x */
- 	{QMI_FIXED_INTF(0x0489, 0xe0b4, 0)},	/* Foxconn T77W968 LTE */
- 	{QMI_FIXED_INTF(0x0489, 0xe0b5, 0)},	/* Foxconn T77W968 LTE with eSIM support*/
+diff --git a/drivers/gpu/drm/radeon/atombios_encoders.c b/drivers/gpu/drm/radeon/atombios_encoders.c
+index 8b3f8303a967e..5b9c72bf40994 100644
+--- a/drivers/gpu/drm/radeon/atombios_encoders.c
++++ b/drivers/gpu/drm/radeon/atombios_encoders.c
+@@ -1646,6 +1646,38 @@ radeon_atom_encoder_dpms_avivo(struct drm_encoder *encoder, int mode)
+ 	}
+ }
+ 
++/*
++ * Apple's EFI enables the internal eDP panel power sequencer
++ * (LVTMA_PWRSEQ_CNTL) exactly once, at cold boot, and its minimal ATOM tables
++ * never touch it afterwards.  Any GPU re-initialisation - S3 resume or a GPU
++ * reset - clears PWRSEQ_EN, so the panel comes back dark on the DCE3.2 iMacs
++ * (iMac10,1 / iMac11,2, RV730).  Re-assert PWRSEQ_EN when we find it cleared;
++ * the hardware then runs the DIGON->DE->VARY_BL->BLON power-on sequence itself.
++ * DCE3.2 places the register 0x18 above the R600 offset.
++ *
++ * This is restricted to Apple DCE3.2 parts: the register lives at a different
++ * offset on DCE4+ (which Apple also shipped, e.g. the 2011 MacBook Pro), and
++ * non-Apple boards program the sequencer from their own firmware.  The
++ * read-modify-write only fires when the sequencer is actually disabled, so a
++ * lit panel is never disturbed.
++ *
++ * https://gitlab.freedesktop.org/drm/amd/-/issues/5719
++ */
++static void radeon_atom_apple_edp_pwrseq_restore(struct radeon_device *rdev)
++{
++	u32 pwrseq_cntl = R600_LVTMA_PWRSEQ_CNTL + 0x18;
++
++	if (rdev->pdev->subsystem_vendor != PCI_VENDOR_ID_APPLE)
++		return;
++	if (!ASIC_IS_DCE32(rdev) || ASIC_IS_DCE4(rdev))
++		return;
++
++	if (!(RREG32(pwrseq_cntl) & AVIVO_LVTMA_PWRSEQ_EN))
++		WREG32(pwrseq_cntl, AVIVO_LVTMA_PWRSEQ_EN |
++				    AVIVO_LVTMA_SYNCEN_OVRD |
++				    AVIVO_LVTMA_DIGON);
++}
++
+ static void
+ radeon_atom_encoder_dpms_dig(struct drm_encoder *encoder, int mode)
+ {
+@@ -1711,6 +1743,10 @@ radeon_atom_encoder_dpms_dig(struct drm_encoder *encoder, int mode)
+ 				atombios_dig_encoder_setup(encoder, ATOM_ENCODER_CMD_DP_VIDEO_ON, 0);
+ 		}
+ 		if (radeon_encoder->devices & (ATOM_DEVICE_LCD_SUPPORT)) {
++			/* restore the panel power sequencer on Apple eDP iMacs
++			 * that lose it across resume/reset (see helper above)
++			 */
++			radeon_atom_apple_edp_pwrseq_restore(rdev);
+ 			if (rdev->mode_info.bl_encoder)
+ 				atombios_set_backlight_level(radeon_encoder, dig->backlight_level);
+ 			else
 -- 
 2.53.0
 
