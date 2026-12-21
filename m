@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838599;
-	b=zn+CW08ODjdyE+nC20yFH7HUfOBMqQDrunEa6AwkZZZlGOC/zO9w/NVqmaM3RcQO7064
-	 bAMsuYp6b28POU0udT8lW4kbt1U28hAJw0Rveb5JeoSwJgKddQDaSijqnWZ8uRdm7dWzW
-	 uXgORSygaZc4/KeOmEWlyq3faxpWnPFCTArwChd6mqETQOEuhKNwluOlCQ945jsRwYZzE
-	 KGpfQIaLhEbXhA1ULXp1hlIshjmaDpa3VOMyEEyasddB1JPaDMZUvJk8ukpWLTI4S8LV9
-	 2sgQjK/XvZicSDT01uGsrh3YGJS2G8ZjTrK4gZbNjKGGEcQebDFq1dvfsJbOn7HZV4Q==
+	t=1797838605;
+	b=l+3a+2ygrbliSDyLuVVXwmL25fBOf+f0L2Amod2HkiA5BTeKgcHttCZjT+UDG2nvSkKP
+	 AZNlRWFu9b+N62P3sSn2KAI0ZSG4j8EtjvaclK0ni3i0ZgeVeXe4ZnktEAk10cRcpSf8S
+	 GW3D1JejkwYAuHj5H5+R5ccL3wVTASgZR798RAWYr9ZvxsemNDaTUjLox92dWH3GSiXor
+	 9EMeq8pz8bjsD0K48Agr7jPXbFLSq1anIscokNu12GuJ3gsuntLyj8a811VqbQHcc6sK/
+	 zfnfZgbKFHydY0Oye6wfJr0xzbgzCzqUYbjE69shrq8JrL+IsTKzhii8d6LaQr0qrmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838605;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aJp2ZXFZoCtkD8QIOqExinTc9oE9vyh8TV3LWGoa5Sg=;
-	b=uoyU+4DfoIprypkAWFViV/xGAHA1tLAFHX8XXYHDJyPJp7f29L0EazXVpaM/wcChiQ2O
-	 ZvzXhZVCrsJU/WyPgPPKEdIuA/uc6mVizFhLDa+7EhhtG+VwYbrLmNMH0k4qfrBtFh4Mu
-	 PX+L6PoeZA2SUAZqMbEBtYOYNCUbqCXSmOcDmLVem08jrRfehX9jJ4xw1LWUpeDrW4Hi2
-	 IpMZSD565yMX23EvykNJc241FALntBJhUPGg2WEPGi0YbnGJOXa/HHwOkTxShCdwkJNIs
-	 eYPmA1SaWW8lKtg9ndMN6hpycYLhzBknwuIaPTTXQ+DY6dwXyaMSvZE77vPbGCXfPtw==
+	bh=w68qBdm0zQJHjlAAbY/pJi0pp1MobtRj1q+CwQwV2f8=;
+	b=1LOR2KGaUCa0amc2zeTumfN4vLXCnksOPcLq6Yoxbej8R+Ez5siCOKaewCWqI8hSdqed
+	 mO7knIrNvMqIZzwpyRGVCIibBUS2KOjRuiDLIUq52d/4DzB82ypeE6IVbAqr2SXU9m+OT
+	 5lsqLRtCX1yBNrmcN5K6weUP/MdP2CPDviGZEgcIyKBTJjUJjhiw2UqtHHAdVrb2309+y
+	 CQ4Fhk0/r5+lkIW8uVdmRq9XbclKtZeupDBbGyi6u3cIGUOQWjBy508CniWI8FBYBV/ct
+	 DDt9q/cw0nvyPq3eawvbBzEN/QaBt1fZViMs6tC8k0bVBzhaNXQWqLnOAhn7rYW/1MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oRs5o/AQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/aBv8or";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7382B606A31A;
-	Mon, 21 Dec 2026 07:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D5C606A33B;
+	Mon, 21 Dec 2026 07:36:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRs5o/AQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 871241F000D9;
-	Mon, 21 Dec 2026 07:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/aBv8or
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781421F000E4;
+	Mon, 21 Dec 2026 07:36:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838599;
-	bh=aJp2ZXFZoCtkD8QIOqExinTc9oE9vyh8TV3LWGoa5Sg=;
+	s=k20260515; t=1797838605;
+	bh=w68qBdm0zQJHjlAAbY/pJi0pp1MobtRj1q+CwQwV2f8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oRs5o/AQoQT/ojCVjmkZI0y4YsikeMszQ35vhBTd3ABPyBkrPtMPV+KJ+h2s3QCS6
-	 9K7abBObro1N3DxneDo3ouUYV9UTdBFGZfPLyOqLast5/orBuY+PX7GC9vIXfh8K8L
-	 i2lblwmd7Mc8mKeEW9aQHeI/up+qJvye1L59vEcEsFx7umbjPfRjCrJ5BlLqYmtlFE
-	 DRj8mhrIacO1WMBBM6kuDU3wjGDsgP8VA1RSvpwaKnpsF1J/gkhLnidqMqMc4Mr9pE
-	 2ck0AKE7BSnH3/UQXeFl5xK3jieAQJKMxIS/7R/JBharPeI818lQcAMlpnJOivyQJa
-	 3HNe9gbsnJ6Dg==
-Date: Mon, 21 Dec 2026 08:36:35 +0100
+	b=Z/aBv8orY6Rj3XCFe2/w5+gimtDveNgA4II0ClfHmBAIvGu/pP3MPhtG3sXZHYzqu
+	 j8GsjPP0IQ4dUWz5686dKHERxOv+UZx4C2k2B4NZVQAbjj9rpx0mPk5bFcW2zRC0+0
+	 dBHqNN7B6RKbsnPo6MxAiEiya2iszBWyxYoAQNZ8rRMpxRLMkWbmaiKTQL3yvvdglX
+	 hLAHPToNke9V7QpqKVd3/hZ4+vSlEBwrpsPtZ80GgloNcWgQmyAQ6Hgxwcgr1PxSce
+	 vDD3JS2QumCcud6kSBerPPzwhJS4chYw8LIO/pgthlo5FIxy5elDAyClyFlpH0nfyX
+	 70j0st1tIyFJg==
+Date: Mon, 21 Dec 2026 08:36:42 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-wireless@vger.kernel.org, 
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Arend van Spriel <arend.vanspriel@broadcom.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v2 01/10] dt-bindings: bus: Convert
- brcm,bus-axi to DT schema
-Message-ID: <20261221-vivacious-coyote-of-romance-54c1cd@quoll>
-References: <20261215223908.177979-1-wafgo01@gmail.com>
- <20261215223908.177979-2-wafgo01@gmail.com>
+To: Eric Chan <ericchancf@google.com>
+Cc: linux-arm-kernel@lists.infradead.org, Rob Herring <robh@kernel.org>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	coresight@lists.linaro.org, Mike Leach <mike.leach@arm.com>, devicetree@vger.kernel.org, 
+	Leo Yan <leo.yan@arm.com>, linux-kernel@vger.kernel.org, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, James Clark <james.clark@linaro.org>
+Subject: Re: [PATCH v2 1/3] dt-bindings: arm: coresight-tmc: Document ETS
+ configuration
+Message-ID: <20261221-complex-serpent-of-cubism-fccd88@quoll>
+References: <20261215132233.3017967-1-ericchancf@google.com>
+ <20261215132233.3017967-2-ericchancf@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,50 +64,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215223908.177979-2-wafgo01@gmail.com>
+In-Reply-To: <20261215132233.3017967-2-ericchancf@google.com>
 
-On Tue, Dec 15, 2026 at 11:38:58PM +0100, Wadim Mueller wrote:
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-> +
-> +  "#interrupt-cells":
-> +    const: 1
-> +
-> +  interrupt-map: true
-> +
-> +  interrupt-map-mask: true
-> +
-> +patternProperties:
-> +  "@[0-9a-f]+$":
-> +    type: object
 
-On this level: additionalProperties: true
+On Tue, 15 Dec 2026 13:22:31 +0000, Eric Chan wrote:
+> Document the Embedded Trace Streamer (ETS) configuration alongside ETB,
+> ETF, and ETR in the Arm CoreSight TMC binding description. Like the
+> other TMC configurations, ETS uses the existing arm,coresight-tmc
+> compatible and is discovered from DEVID at probe time.
+> 
+> Signed-off-by: Eric Chan <ericchancf@google.com>
+> ---
+>  Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
 
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    gic: interrupt-controller {
-> +        #interrupt-cells = <3>;
-> +        #address-cells = <0>;
-> +        interrupt-controller;
-> +    };
-
-Drop node
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
