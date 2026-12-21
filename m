@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874259;
-	b=CAo4x4jnW+dkxVFKj3Mel404C7vIYHNVAmRf0Pi5KDCTEdNMQ2kjLjVzpls0fkv55SBB
-	 JHrRSHPfqdinlYHP0htdJ5wQQ8qUut/tT6Z1LOmUwnp7x2fqvYwRWBufKLo4iLaJDTEGG
-	 Snlhra7QvA2ugxhVZ8yeC9/leIN91qFeW+MZQgQyBQgWz0RRewSYLDeu7I1JdY5etvhka
-	 LCW+nOIyWcV5XwItBTJfYbwHJORe8QJxZe2okS9GLlWLAH3JXyYzrYcCjkszkJWuq8wtv
-	 mkc/Oe2OFbEkwjC8XnTz4oS9SWxqBfQE49/PAWOsdQP8/ekfo08XdIo9lGEvfIYty2g==
+	t=1797874267;
+	b=MQeDSASaQwEZkGNtFEHSy83xAmXUGg/a1fK5OcU/dEHHY/QYRYlvPnSNm1H3sX+dUkta
+	 lF1emN0imhWzJHkgyvTxdm1n3ca/7pVf2YXB/H+rSH+D8VrmpFPF+WzdrqKZ7iW/Zbwvx
+	 oRX69T9lLl3eSLBSXdcezcW2kPu4Qbq7CA/vwxjRMzb2p4XPu3P0SI4jiIOIRG74icAo/
+	 Qx5C+mslQgzaXf3umUtsTDCxtkthJLohTfV23EcdeWD0nt2iJo4kw2dGLFSBYppKV9SxA
+	 yocoKCU2g5gp5gHqyQSfa6KZE3jZzVxAYXkmiQhgq/6wdnhF5f3YT/eWbyZBAzKdMzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
-	b=JxRAqmuRBYj/OBs0cLCUP5A6pV1u3JWDao1upcSHwbYEcsgQBVO1JGiMNM+y7GEKCk6j
-	 wzO7nOih/+DELPSvzDkgVvp6LQFsz4PHzkqCeNMOkXz9jq4IJfrnHaaFrWaBqAuSdvPtP
-	 kdKa/BQWAlCVrPbIF2c6w8LhKY0rfBrZRJbvtkPwQvjTKAWNO2Pi3laCSbwlgOMJkmX7+
-	 sAaNGVQ9z/RqhMUYc36Hl5HTkXPdWopUn8UfbHT/ZmGUt5EL2HbfNRqXO09laJV0VoHey
-	 STm2YJu6/BaRJuWXlcZz4iZ83qc0KT/gRf9E+1p2ENB4vKHP3GgZEQAR+q9/VPpHDSg==
+	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
+	b=RziuIGkb4NC2PtaySuSobtJQRqw2+OFoqjQShZzls7YKi7dToInN5IdAw99Y91gSoQrq
+	 ykyuQ7XG1+kEXN5nkNBXdWG2TNyi+fXOpkipKZEDTLlm5fE8iRPbFYPWYeTk1kwkiTpCi
+	 IPa+nMRGF6M9vdqRoxlZgezoNOPjNvpwL9mmmZdSKdo+EM9FtuOjtxJdZT0h+lk2QRGCW
+	 MPl5CcmDu4z9TBpwEuV4EIooZTKEJIBxZAJpLN212nUSzzaC2lQgDPalZgMzmRj08fT+t
+	 I/nFuL5sEXGbsz+3dGQhbji1cYXQKBAMrXtSqZBDXDMPfmCmdCx1DjsT7+aSpuu93uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QHC/5CMy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620396098AFE;
-	Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF94606A64D;
+	Mon, 21 Dec 2026 17:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1121F000DD;
-	Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHC/5CMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F231F00AC4;
+	Mon, 21 Dec 2026 17:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874258;
-	bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
+	s=k20260515; t=1797874267;
+	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZJpoQWmt7K+DEL1aQ2G3JnCVKRS7zmqYefSFFwkBO1q1OmC6XUWeJ+6SddJcjxw78
-	 48YCqVarRZt2/nGUbNJ4w8NMdK+206tnpmrIw9EYKdZ3DIyWRljkoqDxO+IA18CuzT
-	 UZEWgTHqbARJcpMrSlS3BLNzW4/MA4oPsOnuCJdxzglk4Pw8qM+rmiJBeSSc423dYy
-	 cr4YHCDh7uY+VC3XpJTqJK7TH3D2EQERWl1uTEuIoDjdlXgB7EHuv3kT4ftWWSs6y/
-	 +1zaaX6VRu+Tw9diQ4ifp9/Qu9DFw6O483JgdP5nTB6SryS5AnHr9tHEYDWGRNlXzt
-	 kYJwZrhZV34lA==
+	b=QHC/5CMyw7IHHobPuV6dNgxn6lOEmdNOs0hNrPoIf8roq/6uHTgHuPfcGdSSRqztI
+	 /I7d8x6cwUDIcH/fb5NsygBHGcJtr7CtTAi//VHytubwOFeBkHe+xAzgykgLJH80hX
+	 7xTa/VJJp8oQCsqRCaJNCBfkZhL8U1Qk6NRBkOQ1o0Xk/cW8DR/ZUQEIzx7urIECg1
+	 xQz/TgvDyQhp3ykMtgzJ0veOGM8N/UlXo70G92EmJmixl0auqgAqROdi6wuNrCT/Zg
+	 27Toe6WwNCePo9tBYQlk+9B9XyOwAGTcIZB9elTsfPgymWY+xETACfJxx6MYcMG6y9
+	 AH0+YL3B+Vqmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukul Joshi <mukul.joshi@amd.com>,
-	Michael Chen <michael.chen@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Unmap KIQ during driver unload on GFX 12.1
-Date: Mon, 21 Dec 2026 11:58:02 -0500
-Message-ID: <20261221171316.1184659-567-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: defrag: fix missed extent when the lookup lands on the next inode
+Date: Mon, 21 Dec 2026 11:58:06 -0500
+Message-ID: <20261221171316.1184659-571-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,397 +72,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukul Joshi <mukul.joshi@amd.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 61c1787f2291666c1addc4e3991e25d29699eaea ]
+[ Upstream commit 4ceb4d457f3e3516b8c5ecf959543419d6f9942e ]
 
-Unmap the KIQ pipe during driver unload so stale pointers do
-not carry over to the next driver load.
+In defrag_get_extent(), if @start is inside the last extent of an inode
+and the next inode's items are in the same leaf, btrfs_search_slot()
+points to the next inode's item.
 
-Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Michael Chen <michael.chen@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+The code then checks the item at the current slot to decide whether to
+go one slot back, which is never an EXTENT_DATA of our inode in this
+case. So the extent covering @start is skipped and we return NULL.
+
+Fix it by checking the previous item instead, which is the one that can
+cover @start.
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GFX 12.1 MES teardown in this 7.3.6 tree leaves the KIQ hardware
-queue mapped across unbind. The patch dequeues that queue on a real
-unload so the next bind does not inherit stale ring pointers. It is a
-small, self-contained fix and should be backported here.
+The buggy slot check is in this 7.3.6 tree, and the upstream fix is not.
+Defrag silently drops the last extent of a file when the lookup offset
+falls inside that extent and the next inode shares the leaf.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Subject is `drm/amdgpu:` / action "Unmap" / one-line
-intent: unmap the KIQ pipe on GFX 12.1 driver unload.
-Record: [drm/amdgpu] [Unmap] [clear the GFX 12.1 KIQ hardware queue
-during unload so the next load does not see stale pointers]
+**Step 1.1:** Record: [btrfs defrag] [fix] [do not skip the extent that
+covers the lookup offset when `btrfs_search_slot()` lands on the next
+inode in the same leaf]
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
-- Reviewed-by: Michael Chen <michael.chen@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review and is not a negative signal. No
-  Sasha Levin sign-off on the patch itself.
-Record: Author plus AMD reviewer plus maintainer sign-off. No syzbot, no
-user bug report, no stable tag.
+**Step 1.2:** Tags on the upstream commit
+`4ceb4d457f3e3516b8c5ecf959543419d6f9942e`:
+- Reviewed-by: Filipe Manana `<fdmanana@suse.com>`
+- Signed-off-by: Qu Wenruo `<wqu@suse.com>`
+- Signed-off-by: David Sterba `<dsterba@suse.com>`
+- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: on the
+  committed patch
+- Sasha Levin’s Signed-off-by on the local cherry-pick is pipeline
+  metadata and is ignored
 
-**Step 1.3.** Body: on unload the KIQ pipe stays mapped, so its ring
-read/write pointers survive into the next driver load.
-Record: [KIQ HQD left live across unbind] [next load inherits stale
-rptr/wptr] [no version range named] [root cause is missing KIQ dequeue
-in `mes_v12_1_kiq_hw_fini`]
+**Step 1.3:** Record: `defrag_get_extent()` misses the extent that
+covers `@start` when that extent is the inode’s last `EXTENT_DATA` item
+and the next inode’s items sit in the same leaf. `btrfs_search_slot()`
+then points at the next inode. The code decides whether to step back by
+reading that slot, which is never this inode’s extent data, so it stays
+put and returns NULL. The user-visible result is that defrag skips a
+real target. No version range or stack trace is given. The root cause is
+checking the current slot instead of the previous one.
 
-**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
-new comment says "dequeue KIQ HQD on unbind to clear stale rptr/wptr on
-rebind".
-Record: Not a hidden fix. The bug and the path are stated directly.
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
+cover letter calls it a corner case, but the mechanism is a wrong index
+on a normal lookup path.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. About
-+32 lines. New static helper `mes_v12_1_kiq_dequeue()`, called from
-`mes_v12_1_kiq_hw_fini()`. Single-file surgical change.
-Record: [mes_v12_1.c, ~+32/−0] [`mes_v12_1_kiq_dequeue` added,
-`mes_v12_1_kiq_hw_fini` modified] [single-file surgical fix]
+**Step 2.1:** Record: `fs/btrfs/defrag.c`, one function,
+`defrag_get_extent()`. Upstream stat is 8 insertions and 2 deletions.
+Single-file surgical change.
 
-**Step 2.2.** Before, `mes_v12_1_kiq_hw_fini()` dequeues only the
-scheduler pipe (`AMDGPU_MES_SCHED_PIPE`, pipe 0) when that ring is
-ready, then disables MES. The KIQ pipe (pipe 1) is never touched. After,
-on a path that is neither GPU reset nor suspend, the fini function
-selects the KIQ pipe through GRBM, requests dequeue if `CP_HQD_ACTIVE`
-is set, waits up to `adev->usec_timeout`, then zeroes doorbell, wptr,
-and rptr and restores GRBM. Suspend and reset skip that step. The
-scheduler-pipe teardown above it is unchanged.
-Record: [fini cleared only the scheduler HQD → fini also clears the KIQ
-HQD on unbind]
+**Step 2.2:** Record: Before, a non-exact hit re-read `path.slots[0]`
+and stepped back only if that item was this inode’s `EXTENT_DATA`.
+After, it reads `path.slots[0] - 1` and steps back only if that previous
+item is this inode’s `EXTENT_DATA`. The perfect-match path and the later
+scan loop are unchanged. This is the normal defrag lookup path, taken
+for both `btrfs_search_slot()` and `btrfs_search_forward()`.
 
-**Step 2.3.** Hardware-queue teardown bug. `mes_v12_1_queue_init()` maps
-the KIQ by `mes_v12_1_queue_init_register()`, which programs the packet-
-queue base and then sets `CP_HQD_ACTIVE`. That register writer does not
-write `CP_HQD_PQ_RPTR`, `CP_HQD_PQ_WPTR_LO`, or `CP_HQD_PQ_WPTR_HI`.
-`mes_v12_1_mqd_init()` stores zeroes in the MQD struct, but those fields
-are not copied into the live HQD registers. Without a dequeue, the queue
-can stay active and the live pointers stay at the old ring. `sw_fini`
-later frees that ring.
-Record: [missing teardown / stale hardware pointers] [KIQ HQD stays
-active with old rptr/wptr across unbind; next bind reprograms the base
-and sets ACTIVE without clearing those pointers]
+**Step 2.3:** Record: Logic bug. `btrfs_bin_search()` returns 1 and sets
+the slot to the first key greater than the search key
+(`fs/btrfs/ctree.c`, slot set to `low`). If `@start` is strictly inside
+the last extent, that next key belongs to the next inode whenever the
+inodes share a leaf. `BTRFS_INODE_ITEM_KEY` is 1 and
+`BTRFS_EXTENT_DATA_KEY` is 108, so the current slot fails the old test.
+The extent that actually covers `@start` is the previous item. Callers
+treat NULL as “stop”: `defrag_collect_targets()` breaks out of its scan.
 
-**Step 2.4.** The helper is the same sequence already used by
-`mes_v12_1_kiq_dequeue_sched()` in this file, aimed at
-`AMDGPU_MES_KIQ_PIPE` instead of the scheduler pipe. It takes
-`adev->srbm_mutex`, which that function already uses. It does not run
-when `amdgpu_in_reset()` or `adev->in_suspend` is set, so suspend and
-reset keep today's behavior. If dequeue does not finish, the wait is
-bounded by `AMDGPU_MAX_USEC_TIMEOUT` (100 ms, or 1 s in SR-IOV) and the
-function still clears the pointers. No new API, no change to the normal
-submit path.
-Record: [obvious and contained] [regression risk is low: extra MMIO on
-unbind only, same lock and timeout as the existing scheduler dequeue]
+**Step 2.4:** Record: The fix matches the comment that was already there
+(“go one slot back”). The old second `btrfs_item_key_to_cpu()` re-read
+the slot loaded a few lines above, so it could not see the previous
+item. Stepping back one slot is safe: if that extent ends at or before
+`@start`, the existing loop advances with `btrfs_next_item()` and still
+builds a hole or returns not-found. No locks, no API, no on-disk format
+change. Regression risk is low.
 
 ## Phase 3: Git history
 
-**Step 3.1.** `git blame` on `mes_v12_1_kiq_hw_fini()` is entirely
-`e220edf2d6fd6d` ("drm/amdgpu/mes_v12_1: initial support for mes_v12_1",
-Jack Xiao, committed 2025-12-08). `git merge-base --is-ancestor
-e220edf2d6fd6d HEAD` succeeds, so that introduction is in this tree. The
-KIQ-fini gap has been there since GFX 12.1 MES support landed.
-Record: [buggy fini introduced by e220edf2d6fd6d, Dec 2025] [present in
-this tree from the first mes_v12_1 support]
+**Step 3.1:** Record: `git blame -L 640,680 v7.3.6 -- fs/btrfs/defrag.c`
+attributes the buggy lines to `a6a01ca61f4949` (“btrfs: move the file
+defrag code into defrag.c”, 2022-12-05), which only moved them out of
+`fs/btrfs/ioctl.c`. The same wrong slot read was introduced by
+`d5633b0dee02d` (“btrfs: defrag: bring back the old file extent search
+behavior”, 2022-02-23), named `tags/v5.17-rc6~10^2~3`. Both commits are
+ancestors of `v7.3.6`.
 
-**Step 3.2.** No Fixes: tag. Not applicable. The introducing commit is
-the initial driver, not a later regression.
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`d5633b0dee02d`, and it is in this tree (`git merge-base --is-ancestor`
+exit 0).
 
-**Step 3.3.** Recent history of `mes_v12_1.c` is other GFX 12.1 MES work
-(self-test removal, doorbell offset, legacy-queue pipe selection). None
-of it adds a KIQ dequeue. `git log --grep='stale rptr' --
-drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` is empty. An older tree commit,
-`9eb28ac1a25a2` ("drm/amdgpu: Add MES KIQ dequeue in MES hw fini",
-2023), did the same class of fix for MES 11 under SR-IOV. The "14/15"
-numbering on the mailing list is a batch of unrelated GFX 12.1 patches
-(hub cleanup, firmware, clockgating, harvest), not a dependent series.
-Record: [standalone] [no prerequisite in this file] [same idea already
-used for MES 11]
+**Step 3.3:** Record: Recent `defrag.c` history on `v7.3.6` includes
+another missed-target fix, `5aafa33294ae8` (“btrfs: defrag: fix check to
+see if next extent can be defragged too”). Nothing in that history
+replaces this slot check. The submitted series was two patches; patch
+1/2 (“break the loop early in defrag_get_extent()”) only reorders the
+“past this inode” tests and was not merged. This commit does not depend
+on it. `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c` is empty,
+so no follow-up reverted or amended the fix before v7.4-rc6.
 
-**Step 3.4.** Mukul Joshi already has GFX 12.1 MES commits in this tree
-(`aa0f09f93dfb3`, `3235a5b72317b`) and Reviewed-by on the original
-mes_v12_1 import. Alex Deucher is the maintainer who sent the patch.
-Record: [AMD MES/KFD developer, maintainer-submitted] [related GFX 12.1
-work already in tree; this fix is not]
+**Step 3.4:** Record: Qu Wenruo is a long-standing btrfs developer with
+many `defrag.c` commits. Filipe Manana reviewed it. David Sterba, the
+btrfs maintainer, committed it.
 
-**Step 3.5.** The new function uses only symbols that already exist
-here: `soc_v1_0_grbm_select`, `RREG32_SOC15`/`WREG32_SOC15`,
-`regCP_HQD_ACTIVE`, `regCP_HQD_DEQUEUE_REQUEST`,
-`regCP_HQD_PQ_DOORBELL_CONTROL`, `regCP_HQD_PQ_WPTR_LO`/`HI`,
-`regCP_HQD_PQ_RPTR` (`gc_12_1_0_offset.h`), `AMDGPU_MES_KIQ_PIPE`,
-`amdgpu_in_reset()`, `adev->in_suspend`, `adev->usec_timeout`,
-`adev->srbm_mutex`. A later mainline patch ("retire the legacy MES
-design for GFX 12.1", Sept 2026) keeps `mes_v12_1_kiq_dequeue` and is
-not in this tree. This fix does not need it.
-Record: [no dependencies] [applies on top of the code in this checkout]
+**Step 3.5:** Record: No prerequisite commit. The patch only changes an
+existing index in `defrag_get_extent()`. It applies to the `v7.3.6`
+function as written.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** The commit is not in this checkout, so `b4 dig -c <sha>`
-cannot be run, and the upstream SHA was not retrieved (GitLab API
-returned 401). The original posting is on amd-gfx, 21 Aug 2026, as
-`[PATCH 14/15]`, sent by Alex Deucher from Mukul Joshi:
-https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg149461.html. The diff matches the
-candidate. It was included in the amd-drm-next-7.4-2026-09-10 pull. No
-replies, no NAK, no v2 of this patch. Sibling subjects in the 15-patch
-batch do not touch this function.
-Record: [amd-gfx msg149461, 2026-08-21] [single revision, part of an
-unrelated batch] [no review discussion beyond the pre-applied Reviewed-
-by] [no stable nomination] [no NAKs]
+**Step 4.1:** Record: `b4 dig -c 4ceb4d457f3e` found one revision,
+submitted as patch 2/2 on 2026-11-17: https://lore.kernel.org/linux-btrf
+s/099289b46c357f0b67d86ff222d828acab46c92e.1794864101.git.wqu@suse.com/.
+Cover letter: https://lore.kernel.org/linux-
+btrfs/cover.1794864101.git.wqu@suse.com/. The author describes it as
+skipping a valid target when the defrag range starts inside the last
+extent. Filipe Manana replied “Reviewed-by” / “Looks good, thanks”
+(https://lore.kernel.org/linux-btrfs/CAL3q7H4dDTjzuHkccHi0_Kqyxs31A69fPR
+4Qx9-DzFoxTEKM1w@mail.gmail.com/). No NAK, no request for a v2, no
+stable nomination in the thread.
 
-**Step 4.2.** Recipients were the amd-gfx list via Alex Deucher's
-submission. Reviewed-by is Michael Chen; maintainer Signed-off-by is
-Alex Deucher. `b4 dig -w` was not run because there is no local SHA.
-Record: [maintainer sent it; AMD reviewer already on the patch]
+**Step 4.2:** Record: `b4 dig -w` shows the patch went to `linux-
+btrfs@vger.kernel.org`. Filipe Manana reviewed the series. David Sterba
+merged it.
 
-**Step 4.3.** No Reported-by and no bug-tracker link. Severity comes
-from the code and the author's description, not from a public report.
-Record: [no external bug report] [impact is driver unload/rebind on GFX
-12.1]
+**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked to
+this patch. Patch 1/2 was a Sashiko performance report and is a
+different change. This bug was found by code inspection.
 
-**Step 4.4.** The 14/15 index is a batch, not a functional series. A
-later refactor assumes `mes_v12_1_kiq_dequeue` already exists and is not
-required to apply this patch.
-Record: [standalone relative to the other 14 patches]
+**Step 4.4:** Record: Patch 1/2 is an independent performance fix (keep
+walking the next inode when its item type is below `EXTENT_DATA`). It is
+not in this tree and is not required for patch 2/2. The committed hunk
+does not touch that check, and `v7.3.6` still has the combined `WARN_ON`
+test.
 
-**Step 4.5.** `https://lore.kernel.org/stable/?q=mes_v12_1_kiq_dequeue`
-returned HTTP 404. No stable-list discussion was found.
-Record: [no stable-list thread retrieved]
+**Step 4.5:** Record: A lore stable search for the subject did not find
+a discussion of this patch. No recorded rejection.
 
-## Phase 5: Code semantic analysis
+## Phase 5: Code paths
 
-**Step 5.1.** Functions: new `mes_v12_1_kiq_dequeue()`, modified
-`mes_v12_1_kiq_hw_fini()`.
-Record: [those two]
+**Step 5.1:** Record: Only `defrag_get_extent()` is modified.
 
-**Step 5.2.** `adev->mes.kiq_hw_fini` is set to `mes_v12_1_kiq_hw_fini`
-during MES init. The only caller of the function pointer for this
-hardware is `gfx_v12_1_xcc_fini()` via `amdgpu_mes_kiq_hw_fini()`, and
-only when `!adev->no_hw_access`. That runs from `gfx_v12_1_hw_fini()`.
-Unload reaches it through `amdgpu_device_ip_fini_early()` →
-`amdgpu_ip_block_hw_fini()`. Suspend reaches it through
-`amdgpu_device_suspend()` → `amdgpu_device_ip_suspend_phase2()` →
-`gfx_v12_1_suspend()` → `gfx_v12_1_hw_fini()`, but `adev->in_suspend` is
-set first, so the new call is skipped. Reset reaches suspend only after
-`amdgpu_device_lock_reset_domain()` sets `in_gpu_reset`, so
-`amdgpu_in_reset()` is true and the new call is skipped.
-Record: [unload runs the new dequeue; suspend and reset do not]
+**Step 5.2:** Record: Call chain in this tree:
+- `defrag_get_extent()` is called only from `defrag_lookup_extent()`
+- `defrag_lookup_extent()` is called from `defrag_collect_targets()` and
+  `defrag_check_next_extent()`
+- `defrag_collect_targets()` is called from `defrag_one_cluster()` and
+  `defrag_one_range()`
+- `defrag_one_cluster()` is called from `btrfs_defrag_file()`
+- `btrfs_defrag_file()` is called from the defrag ioctl
+  (`fs/btrfs/ioctl.c`) and from autodefrag (`btrfs_run_defrag_inode()`)
 
-**Step 5.3.** Callees are GRBM select, HQD register read/write,
-`udelay`, and `srbm_mutex`. No allocation, no userspace ABI.
-Record: [MMIO teardown under the existing SRBM lock]
+The ioctl allows the file’s writer or `CAP_SYS_ADMIN`. Autodefrag runs
+from the kernel when the filesystem is mounted with autodefrag. Not an
+interrupt handler and not a privilege-escalation path.
 
-**Step 5.4.** Reachable from module remove, PCI unbind, and the driver
-fini path. Not from a normal ioctl or a page fault. An unprivileged user
-cannot trigger it unless they can unbind the device.
-Record: [driver-unbind path, not a syscall hot path]
+**Step 5.3:** Record: The changed block calls `btrfs_item_key_to_cpu()`
+and may decrement the slot. The surrounding function searches with
+`btrfs_search_slot()` or `btrfs_search_forward()`, then walks items with
+`btrfs_next_item()` and builds an extent map with
+`btrfs_extent_item_to_extent_map()`.
 
-**Step 5.5.** `mes_v11_0_kiq_hw_fini()` already dequeues the KIQ on SR-
-IOV unload. `mes_v12_0_kiq_hw_fini()` still does not. This patch only
-covers GFX 12.1. The same omission remains on GFX 12.0 and is out of
-scope for this commit.
-Record: [established MES 11 pattern; GFX 12.0 still lacks it; not part
-of this patch]
+**Step 5.4:** Record: Reachable from the defrag ioctl and from
+autodefrag. A full-file defrag walks 256K clusters
+(`btrfs_defrag_file()`). The next cluster starts in the middle of an
+extent whenever the last extent crosses a 256K boundary, which is
+exactly “`@start` inside the last extent,” not on its key offset. A
+missed lookup makes `defrag_collect_targets()` stop, so that tail is
+never queued.
+
+**Step 5.5:** Record: The wrong-slot read exists only at this site. No
+sibling copy in `fs/btrfs`.
 
 ## Phase 6: This tree
 
-**Step 6.1.** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION =
-7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `mes_v12_1.c` is present.
-`mes_v12_1_kiq_hw_fini()` matches the pre-patch body exactly: scheduler
-dequeue, then `mes_v12_1_enable(adev, false, xcc_id)`, with no KIQ
-dequeue. `IP_VERSION(12, 1, 0)` selects `mes_v12_1_ip_block` and sets
-`enable_mes_kiq`. The bug is in this tree. The fix is not
-(`mes_v12_1_kiq_dequeue` does not exist).
-Record: [bug present in v7.3.6 since mes_v12_1 was added] [fix absent]
+**Step 6.1:** Record: `Makefile` is 7.3.6. `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:fs/btrfs/defrag.c` still has
+`btrfs_item_key_to_cpu(..., path.slots[0])` in the step-back check.
+Upstream `4ceb4d457f3e` is `tags/v7.4-rc6~17^2~2` and is not an ancestor
+of `v7.3.6` or of `HEAD`. The bug has been in the tree since v5.17.
 
-**Step 6.2.** The hunk context (`mes_v12_1_kiq_dequeue_sched` ending,
-`mes_v12_1_kiq_setting` following, and the fini body) matches this file.
-No conflicting local edit.
-Record: [expected to apply cleanly]
+**Step 6.2:** Record: The `v7.3.6` text matches the pre-change side of
+the diff, including `BTRFS_PATH_AUTO_RELEASE` and the combined `WARN_ON`
+check. Expected to apply cleanly.
 
-**Step 6.3.** No other commit in this file clears KIQ rptr/wptr on fini.
-Record: [no existing fix for this bug]
+**Step 6.3:** Record: `git log v7.3.6 -- fs/btrfs/defrag.c` has no other
+change that checks `path.slots[0] - 1` here. The bug is still present on
+the 7.3.6 base.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** DRM amdgpu, GFX 12.1 MES. Important for users of that GPU,
-peripheral relative to the whole kernel.
-Record: [amdgpu driver] [IMPORTANT for GFX 12.1 systems, not core
-kernel]
+**Step 7.1:** Record: btrfs file defrag, filesystem path. Criticality
+IMPORTANT: every btrfs filesystem that uses the defrag ioctl or
+autodefrag, not the whole kernel.
 
-**Step 7.2.** `mes_v12_1.c` is actively changing in this tree (many
-commits after the initial import). The missing dequeue is original code,
-not a brand-new regression from last week.
-Record: [active driver, bug present since the IP block was added]
+**Step 7.2:** Record: `defrag.c` is still actively fixed on this tree
+(several defrag fixes on `v7.3.6`). The lookup helper itself has been
+stable since the v5.17 rewrite.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Only GPUs whose GC IP is 12.1.0. Other AMD GPUs use
-`mes_v11_0` or `mes_v12_0` and are unchanged.
-Record: [driver-specific, GFX 12.1 only]
+**Step 8.1:** Record: btrfs users who defrag a file, or who mount with
+autodefrag. Not universal across all filesystems.
 
-**Step 8.2.** Trigger is driver unload or PCI unbind while not in
-suspend and not in GPU reset: `rmmod`, rebind, driver reload. Ordinary
-drawing, suspend, and reset do not take the new path. Not triggerable by
-an unprivileged process that cannot unbind the device.
-Record: [unbind/reload] [uncommon compared with normal use, but a real
-operational path] [not an unprivileged syscall trigger]
+**Step 8.2:** Record: Trigger is deterministic, not a race. It requires
+an offset strictly inside the inode’s last extent while the next inode’s
+items share the leaf. Shared leaves are normal. Mid-extent lookups are
+normal for a range defrag and for the 256K cluster walk. A writer of the
+file can trigger it through the ioctl. Autodefrag triggers it without a
+direct syscall.
 
-**Step 8.3.** The KIQ stays `CP_HQD_ACTIVE` with pointers into a ring
-that `sw_fini` then frees. The next load programs a new queue base and
-sets ACTIVE again without writing rptr/wptr. That is a GPU-side stale
-pointer across rebind: failed reload, GPU hang, or the command processor
-touching freed ring memory. Not a host oops on the steady-state desktop
-path.
-Record: [stale GPU queue / possible hang or bad DMA on reload] [HIGH for
-the reload path, none for steady state]
+**Step 8.3:** Record: Defrag returns success but skips that extent, so
+the file stays fragmented. File data is not corrupted, and there is no
+oops, deadlock, or information leak. Severity MEDIUM: wrong result from
+a supported maintenance operation.
 
-**Step 8.4.** Benefit is real for anyone who reloads amdgpu on GFX 12.1,
-which 7.3.y already supports. Risk is a bounded MMIO sequence copied
-from the function next to it, skipped for suspend and reset. Benefit
-outweighs risk.
-Record: [benefit: high on the broken path, none otherwise] [risk: low]
-[favorable]
+**Step 8.4:** Record: Benefit is moderate (defrag actually covers the
+last extent). Risk is low (one index, reviewed, loop still checks
+coverage). Favorable ratio for a stable fix of this size.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: the bug is visible in this tree; init never clears
-the live KIQ pointers; fini never deactivates that queue; the ring is
-freed afterward; the fix matches existing MES dequeue code; maintainer
-submitted it; it applies as-is; suspend and reset are explicitly
-excluded. Against: no public reproducer or Tested-by; only one GPU
-generation; only the unbind path; GFX 12.0 has the same hole and this
-patch does not fix it. Unresolved: upstream SHA not retrieved; no
-stable-list thread; no independent test report.
+**Step 9.1:** For: real deterministic bug, present since v5.17 and still
+in this 7.3.6 tree, user-visible missed defrag, tiny and obviously the
+change the comment already described, reviewed by Filipe Manana and
+merged by David Sterba, no follow-up fix, no dependency on the unmerged
+companion patch, clean context match.
 
-**Step 9.2.** Stable-rules checklist:
-1. Obviously correct and tested? PASS. Same register sequence as the in-
-   file scheduler dequeue, maintainer sign-off. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Reload on GFX 12.1 leaves
-   the KIQ mapped. That hardware is supported in 7.3.6.
-3. Important issue? PASS. Stale active queue and ring pointers across
-   unbind, with the ring freed afterward. Hang or bad GPU DMA on reload,
-   not a cosmetic warning.
-4. Small and contained? PASS. One function, one call site, one file.
+Against: no crash, corruption, or CVE; the author called it a corner
+case; no user report or syzbot report for this specific bug; no Cc:
+stable (absence is not a reason to reject).
+
+Unresolved: no in-tree test was added by this commit. I did not find an
+fstests change in this repository.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. The slot math matches
+   `btrfs_bin_search()`, and the maintainer-level reviewer accepted it.
+   No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Defrag and autodefrag skip
+   a real extent.
+3. Important? PASS, as an “oh, that’s not good” functional failure of
+   defrag. Not a crash or data corruption.
+4. Small and contained? PASS. One function, about 10 lines.
 5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Context matches; required symbols
-   exist.
+6. Applies to this tree? PASS. The buggy lines are in `v7.3.6` and match
+   the diff.
 
-**Step 9.3.** Not a device-ID, quirk, DT, build, or documentation
-exception. It qualifies as a normal bug fix.
+**Step 9.3:** Record: Not a device ID, quirk, device-tree, build, or
+documentation exception. It qualifies as a normal bug fix.
 
-**Step 9.4.** Backport it to this tree. The 7.3.6 MES 12.1 fini path
-never unmaps the KIQ, and this patch adds only that missing teardown.
+**Step 9.4:** Backport it to this 7.3 tree. The last extent of a file is
+a normal defrag target, the miss is deterministic, and the repair does
+not change behavior for lookups that already found the right item.
 
 Verification:
-- [Phase 1] Parsed subject and body. Tags are Mukul Joshi SOB, Michael
-  Chen Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Tested-by,
-  Link, or Cc: stable.
-- [Phase 2] Read `mes_v12_1_kiq_hw_fini()` at lines 1825–1843 and
-  `mes_v12_1_kiq_dequeue_sched()` at 1702–1738. Confirmed no KIQ
-  dequeue. Read `mes_v12_1_queue_init_register()` at 1371–1431: writes
-  PQ base and `CP_HQD_ACTIVE`, does not write `CP_HQD_PQ_RPTR` or WPTR.
-  MQD zeroes those fields at lines 1289–1291 but they are not programmed
-  into the live registers.
-- [Phase 3] `git blame -L 1825,1843` is `e220edf2d6fd6d`. `git merge-
-  base --is-ancestor` of that commit against HEAD succeeded. `git show
-  -s e220edf2d6fd6d` is the initial mes_v12_1 import (2025-12-08). `git
-  log --grep='stale rptr' -- mes_v12_1.c` empty. `9eb28ac1a25a2` is the
-  MES 11 SR-IOV KIQ dequeue precedent and is in this tree.
-- [Phase 3] Registers `regCP_HQD_DEQUEUE_REQUEST` and friends exist in
-  `gc_12_1_0_offset.h`. `AMDGPU_MES_KIQ_PIPE` is pipe 1 in
-  `amdgpu_mes.h`. `amdgpu_in_reset()` and `adev->in_suspend` exist.
-  `soc_v1_0_grbm_select()` exists.
-- [Phase 4] Commit is not in this tree, so `b4 dig` was not run.
-  Upstream SHA not retrieved (GitLab search returned 401). Original
-  email fetched from mail-archive msg149461 (2026-08-21); diff matches
-  the candidate. Listed in the drm-next-7.4 pull of 2026-09-10.
-  lore.kernel.org/stable query returned 404.
-- [Phase 5] Call chain: `gfx_v12_1_xcc_fini()` line 3170 calls
-  `amdgpu_mes_kiq_hw_fini` only if `!adev->no_hw_access`.
-  `amdgpu_device_suspend()` sets `in_suspend` at line 4547 before
-  `ip_suspend_phase2`. `amdgpu_device_lock_reset_domain()` sets
-  `in_gpu_reset` before `amdgpu_device_pre_asic_reset()` calls
-  `amdgpu_device_ip_suspend()`. Unload calls `amdgpu_ip_block_hw_fini()`
-  from `amdgpu_device_ip_fini_early()` with neither flag set.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6. Grep shows
-  `mes_v12_1_kiq_dequeue` does not exist; only
-  `mes_v12_1_kiq_dequeue_sched`. Discovery selects this IP block for
-  `IP_VERSION(12, 1, 0)`.
-- [Phase 8] `AMDGPU_MAX_USEC_TIMEOUT` is 100 ms (`amdgpu.h`). Failure
-  mode is stale active KIQ across unbind, inferred from the fini/init
-  code and the commit text. No public crash report was found.
-- UNVERIFIED: exact upstream commit SHA; whether anyone on the stable
-  list discussed it; a named product string for GC 12.1.0; an
-  independent runtime test of the patch. None of those change the code-
-  level conclusion.
+- [Phase 1] Upstream commit `4ceb4d457f3e` message: missed last extent
+  when the slot lands on the next inode; Reviewed-by Filipe Manana; no
+  Fixes/Reported-by/Cc stable
+- [Phase 2] Diff is one hunk in `defrag_get_extent()`: read
+  `path.slots[0] - 1` instead of `path.slots[0]` before stepping back
+- [Phase 2] `btrfs_bin_search()` (`fs/btrfs/ctree.c`) returns 1 and sets
+  `*slot = low`, the first greater key
+- [Phase 2] `BTRFS_INODE_ITEM_KEY` is 1, `BTRFS_EXTENT_DATA_KEY` is 108
+  (`include/uapi/linux/btrfs_tree.h`)
+- [Phase 2] `defrag_collect_targets()` breaks when
+  `defrag_lookup_extent()` returns NULL
+- [Phase 3] `git blame` on `v7.3.6`: lines from the move commit
+  `a6a01ca61f4949`; original logic in `d5633b0dee02d` (v5.17-rc6),
+  ancestor of `v7.3.6`
+- [Phase 3] `git show d5633b0dee02d`: the same current-slot re-read was
+  introduced there
+- [Phase 3] `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c`: no
+  follow-up
+- [Phase 3] `git log --grep='break the loop early in defrag_get_extent'
+  -- fs/btrfs/defrag.c`: companion patch not in this tree
+- [Phase 4] `b4 dig -c 4ceb4d457f3e`: lore thread above; only v1; Filipe
+  Manana Reviewed-by; no NAK
+- [Phase 4] `b4 dig -w`: To `linux-btrfs@vger.kernel.org`
+- [Phase 4] stable lore search: no discussion of this patch
+- [Phase 5] Grep: ioctl and `btrfs_run_defrag_inode()` call
+  `btrfs_defrag_file()`; clusters are 256K
+- [Phase 6] `Makefile` VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `git
+  describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`
+- [Phase 6] `v7.3.6` still checks `path.slots[0]`; `4ceb4d457f3e` is not
+  an ancestor of `v7.3.6` (merge-base exit 1)
+- [Phase 8] Failure mode verified from callers: skipped defrag target,
+  not an oops or checksum failure
+- UNVERIFIED: No fstests or other runtime test for this case was found
+  in this repository
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 32 ++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ fs/btrfs/defrag.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-index 86faa64a7c6a1..fc1ca084e4f93 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-@@ -1732,6 +1732,34 @@ static void mes_v12_1_kiq_dequeue_sched(struct amdgpu_device *adev,
- 	adev->mes.ring[MES_PIPE_INST(xcc_id, 0)].sched.ready = false;
- }
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 228e3456bdb81..aed05771519fa 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -661,9 +661,15 @@ static struct extent_map *defrag_get_extent(struct btrfs_inode *inode,
+ 	    key.offset == start)
+ 		goto iterate;
  
-+static void mes_v12_1_kiq_dequeue(struct amdgpu_device *adev, int xcc_id)
-+{
-+	int i;
-+
-+	mutex_lock(&adev->srbm_mutex);
-+	soc_v1_0_grbm_select(adev, 3, AMDGPU_MES_KIQ_PIPE, 0, 0,
-+			     GET_INST(GC, xcc_id));
-+
-+	/* disable the queue if it's active */
-+	if (RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1) {
-+		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 1);
-+		for (i = 0; i < adev->usec_timeout; i++) {
-+			if (!(RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1))
-+				break;
-+			udelay(1);
-+		}
-+		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 0);
-+	}
-+
-+	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_DOORBELL_CONTROL, 0);
-+	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_LO, 0);
-+	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_HI, 0);
-+	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_RPTR, 0);
-+
-+	soc_v1_0_grbm_select(adev, 0, 0, 0, 0, GET_INST(GC, xcc_id));
-+	mutex_unlock(&adev->srbm_mutex);
-+}
-+
- static void mes_v12_1_kiq_setting(struct amdgpu_ring *ring, int xcc_id)
- {
- 	uint32_t tmp;
-@@ -1832,6 +1860,10 @@ static int mes_v12_1_kiq_hw_fini(struct amdgpu_device *adev, uint32_t xcc_id)
- 		adev->mes.ring[inst].sched.ready = false;
+-	/* We didn't find a perfect match, needs to go one slot back */
++	/*
++	 * We didn't find a perfect match, go one slot back if the previous item
++	 * is an EXTENT_DATA of our inode, as it may cover @start.
++	 *
++	 * Note the item at the current slot can belong to the next inode, in
++	 * which case we still need to check the previous one.
++	 */
+ 	if (path.slots[0] > 0) {
+-		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0]);
++		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0] - 1);
+ 		if (key.objectid == ino && key.type == BTRFS_EXTENT_DATA_KEY)
+ 			path.slots[0]--;
  	}
- 
-+	/* dequeue KIQ HQD on unbind to clear stale rptr/wptr on rebind */
-+	if (!amdgpu_in_reset(adev) && !adev->in_suspend)
-+		mes_v12_1_kiq_dequeue(adev, xcc_id);
-+
- 	mes_v12_1_enable(adev, false, xcc_id);
- 
- 	return 0;
 -- 
 2.53.0
 
