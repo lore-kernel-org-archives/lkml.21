@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875028;
-	b=SVxjvg9KG/caW5zceobcsCJ3fZSVDQsrFcNhTK9HYXFr9oEqTkeY4k/NId4attaeGycO
-	 Lo1/gweO+y/Ky+n4FADkwwlCn9Hf7p2dcL+y8M6G/yKDYfaRC/LJH/SThd/xXb7gtdOwp
-	 /264IruGu5325rPvsVGmjqAWGjkfIABX+T8KkRXaH8Y5E8aEKy/UJDb7kg39Cq3tUIhkG
-	 4sImMFpcp7aw6m93/AC/qAt17rClIGKOwA9I2D/5JlwRK9oS2i9ro62Tx2YdsBoF+9AD+
-	 uyKey8L0oSTj/IER2uNUN+WpN8pQi2odYk1bHtWrSac/lKN3kcaXwGJ8WbiD3AGIGlA==
+	t=1797875039;
+	b=fZ8/WH2CCKWb+K+9QhroUWEiKmfGkxKbQ9YWBjA2PkPejXGHfBAXyoJCy6Gf+JTewk0p
+	 YNELZqyIHEJDxcdQambGRQKu1zLyPHwuvqxnwui+mkzQjZB1HrmsgxwkvJwqIHQFrq9Ff
+	 Zhq6d86QdWfsHg/2i2XZ8diorpvXaDf+CBWJfliR6fZ98e0ctadzmKRTh3HaeLxC2l0mi
+	 cOr+1sYDoWPNeUOuxFwLDn6tha5S3gywALEBzpreLnsk2N2RiHNTpsqOzKtLaOtfyZQK5
+	 te3jvP4XEU1DGkeH3Wya8PhbxYu9ly1zeIFxXG3S4vzHpsTeo2lTnonKxbCBuk8U6wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=eS20fybK0PDbnn7HOuSmiDfzTiGOBLjoi5vxIBiJUzU=;
-	b=3O3lJKTSr1r8duPhXXJCNNeMiKz0aZCbZCNnx223hVcSQV7VkXaiEkuq0Ph3nEWOni94
-	 W01OW95mdsBnInfGma4WvMhTH3sLlxairnYrtBESlJqLodFnyHvExB+cX9L2aKxqryN+F
-	 sxBbKb/3I5Sf1ERntRsTcwVc1244BCFGc6Xb6GiR0jNdbwYqT/Wux8hPUlxuFRG+X4Asl
-	 1CPCV1Z9jehqUgjOwJdALzQ0WLjBwfFihorFJR/T0lI5hE8j3LVG0uRyXi51iniOgud7r
-	 xfuwiA1tUrJkVAmai0Qfa8B/2/JUr5FCpTbM0jtsz5/EUpP/h9zz4yqxduyjNW2Xn3Q==
+	bh=i//h8LkvAgpsZAvgLp2hsaZUeZ31NatEO+2drmCxmv8=;
+	b=D1aV9uDUiyV9HPiqOyG1msAPAkqrTj+s8HQA3J/yOvDPROsMq2ZPLASLnvIbOD0CLSs8
+	 B7DEHL4WSNpI7wmvg2swBWQgh24yCi87+8dEt/EEBi+wGV8o5D9ELtQVNXAXnEnSCSXpd
+	 nGtRfoGl1lPefQn8TE25hhjRLrASVX9NhejyKhAdKPCnd/ne3kIywivzY2T3gHNmCEmad
+	 8QdgJJbfup66OeLXJDOJB74xO4yhk/v5Xb9JJ9RCnbW3EEMTti6Fy0YFeOEaQsudfz7Hu
+	 L5/syAGQRJMcSv2fibRGtlJaJ+6k2G8K2HxZ+qkC86S0JQaLRn5vNjsUD9lkgeSRLdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVs0N+gd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T1ury//Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92EE607350C;
-	Mon, 21 Dec 2026 17:43:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6803B6087939;
+	Mon, 21 Dec 2026 17:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVs0N+gd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1431F000DA;
-	Mon, 21 Dec 2026 17:43:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1ury//Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940891F00AEA;
+	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875028;
-	bh=eS20fybK0PDbnn7HOuSmiDfzTiGOBLjoi5vxIBiJUzU=;
+	s=k20260515; t=1797875039;
+	bh=i//h8LkvAgpsZAvgLp2hsaZUeZ31NatEO+2drmCxmv8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVs0N+gdKJkYniJgDgdVlH+/xSwCDcTocP8z7t1/5rSkUuyZRuBNR5z9v1EGRXXta
-	 xBeaY3rQl/GqfCqIPmt1Y/OAhLiXNdCoZa300XQzM5lkTLXmLL1yofz/ubpn/4DktC
-	 9xvc/VnspcUvKA5/54lEV2l8/clV11dUWJ5K1V1bUjFm7drEbm6X/cGBAHUf9jhxTj
-	 ZBW/mxxeVmEqNJbb7lGJn8QjWxq2rxx2R/FW2RA9HQeXvhLLen3P822e68r8y0EzMY
-	 ejor8guNdchk58PHsyJLFzBT1IOWSNEBCiAQ+59gxkgDNJi3JWJ6+0uGHlYfUs2ztB
-	 Adfk2nWLUeyEw==
+	b=T1ury//Q0Xpc6Kxoa0DHDRiYkP1OFHd0Z6XRMYGzcfnC2F21u3tqvTrdF/kP4FmC/
+	 GuHxheq9muwwwxQYRRlxQNmQ9K4ReLzVIJZbZhMj9FN0QlLEsOLtmcltI6UCCBhhgE
+	 S8PPmqapUhgmSNwY6/V6q78MM834Xu1x7N2b1yVWqgMWWBodxvIdt0I2DGaOZHqXMu
+	 ilHF8PUNeKw1s/ynnMRLjLLn0Drb9MwgMbYMcvVRkm3thT5dksgLZClzYTYxbGUS6t
+	 BrujEmpCVeTmHN4pEZ01eilCE8Gd+MCHq54yAgzMzSLSYM6wef9k7Y8e49MPehRuK9
+	 MEcug0hjebXbQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Linus Walleij <linusw@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	ulli.kroll@googlemail.com,
+	linus.walleij@linaro.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: route BT sub-reports by bt_id for dual-BT support
-Date: Mon, 21 Dec 2026 12:05:15 -0500
-Message-ID: <20261221171316.1184659-1000-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: ethernet: cortina: Bound RX descriptor processing
+Date: Mon, 21 Dec 2026 12:05:21 -0500
+Message-ID: <20261221171316.1184659-1006-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,350 +75,466 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit d5a10f34689c3d1439d02b70f7254249b126850c ]
+[ Upstream commit c5faf1d4df8f5be608267dfa87cc819dde0bef97 ]
 
-RTL8922D supports dual BT (BT0 + BT1). The C2H report structs for
-fcxbtscan_v8 and fcxbtdevinfo carry a bt_id field that indicates which
-BT device sent the report; without routing the data always landed in
-bt0, silently dropping BT1 information.
+NAPI budgets received packets, so gmac_rx() only consumes budget when an
+EOF descriptor completes a frame. A malformed descriptor stream without
+EOF can consequently make one poll consume the entire snapshotted RX ring,
+which may contain up to 32768 descriptors. The error paths can also flood
+the kernel log while doing so.
 
-fcxbtscan_v8: the existing code used a local 'tbt' for the scan array
-copy but then wrote scan_info_update to the outer 'bt' (always bt0).
-Reassign 'bt' from bt_id so the update flag reaches the correct device.
+Keep the packet budget EOF-based, but impose a separate descriptor limit
+which allows MAX_SKB_FRAGS descriptors for every packet in the budget. If
+the limit is reached with descriptors still pending, return the full NAPI
+budget to retain ownership and continue in another poll. Ratelimit errors
+reported from malformed descriptor paths.
 
-fcxbtdevinfo_v8: no bt_id routing existed at all. In v8 the rsvd byte
-carries bt_id; add a version check and redirect 'a2dp' to the selected
-device's a2dp descriptor.
-
-btver_v8 and btafh_v8 already route correctly and are untouched.
-
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-8-pkshih@realtek.com
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260914-b4-gemini-ethernet-fixes-2-v2-2-5ab39a047b90@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d5a10f34689c` to the checked-out v7.3.6 tree.** A valid
-report from BT1 can overwrite BT0’s A2DP device information and give the
-wrong Bluetooth controller a higher coexistence link weight. I
-reproduced both routing errors with the local driver functions. The
-patch applied cleanly, the patched driver object compiled, and all seven
-focused test cases passed.
+**Backport `c5faf1d4df8f` to the checked-out v7.3.6 tree.** Its Gemini
+RX loop can process every pending descriptor in a large ring without
+charging any NAPI packet budget when end-of-frame markers are missing.
+The patch gives the networking core a chance to service other work
+between polls and limits four repetitive diagnostics. It applies without
+modification, and the patched driver builds for ARM with
+`gemini_defconfig`. The evidence establishes excessive poll work and
+logging. A hardware lockup or an unprivileged trigger remains
+unverified.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: rtw89: coex`. The verb is `route`.
-  The stated intent is to use the firmware report’s Bluetooth device ID
-  when updating per-controller state.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
-  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and `Link:
-  https://patch.msgid.link/20260916072238.62574-8-pkshih@realtek.com`.
-  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202609
-  16072238.62574-8-pkshih@realtek.com)
-- **1.3 Record:** The body identifies two distinct errors. The scan
-  handler already copies BT1’s scan parameters into BT1, then sets BT0’s
-  update flag. The device-info handler writes BT1’s device name, vendor
-  ID, and flush time into BT0. The author identifies RTL8922D and report
-  format v8, gives no affected kernel release, and reports no crash or
-  measured audio failure.
-- **1.4 Record:** Despite “for dual-BT support” in the subject, this is
-  a correctness fix. The driver already has two controller records,
-  requests these reports, and receives a controller ID. The defect is
-  the destination of the writes.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `net: ethernet: cortina:` is the subsystem prefix.
+“Bound” is the action. The stated intent is to limit RX descriptor work
+per NAPI poll. |
+| 1.2 Tags | The commit has three trailers, in order. `Signed-off-by:
+Linus Walleij <linusw@kernel.org>`, `Link:` to the v2 submission, and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+trailer. The posted v2 additionally carried `Fixes: 4d5ae32f5e1e` and
+`Assisted-by: LLM`. [Commit’s Link
+trailer](https://patch.msgid.link/20260914-b4-gemini-ethernet-
+fixes-2-v2-2-5ab39a047b90@kernel.org) · [Posted
+v2](https://lists.openwall.net/netdev/2026/09/14/430) |
+| 1.3 Body | The author describes a mismatch between the unit of work
+performed, one descriptor, and the unit charged, one frame ending at
+EOF. A missing EOF lets the poll drain its snapshot, with repeated
+logging on malformed descriptors. The message gives a maximum ring size
+of 32,768 slots. It supplies no affected release, crash trace,
+reproducer, or timing measurement. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The packet
+budget remains meaningful for valid traffic, while a second limit covers
+work that can otherwise go uncharged. |
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
-  changes by **6 additions and 3 deletions**. Both hunks are in
-  `_update_bt_report()`.
-- **2.2 Record:** In the v8 scan case, the patch selects `bt` before
-  copying the array. The existing `if (scan_update)` then sets the flag
-  on the same controller. In the device-info case, the patch selects
-  `a2dp_desc` from `pdev->rsvd` only when `fcxbtdevinfo == 8`. Both
-  changes affect normal firmware report processing. [Scan
-  handler](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:1584) · [Device-info
-  handler](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:1647)
-- **2.3 Record:** This is a wrong-destination logic bug. Both
-  destinations are valid, embedded structures, so the symptom is
-  silently incorrect controller state. The scan validity check and the
-  device-field byte-order conversions are preserved.
-- **2.4 Record:** The fix is surgical. The v8 device branch confines the
-  new interpretation of the reserved byte to the format identified by
-  the author. I specifically tested a v7 device report with a nonzero
-  reserved byte. It continued to update BT0.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/ethernet/cortina/gemini.c`,
+with **21 additions and 11 deletions**. The changes touch an include and
+three private functions: `gmac_get_queue_page()`, `gmac_rx()`, and
+`gmac_napi_poll()`. |
+| 2.2 Hunk behavior | The include supplies `net_ratelimit()`. The page
+lookup helper rate-limits its missing-page-list error. `gmac_rx()` gains
+a reschedule output, computes the descriptor allowance once from the
+incoming packet budget, and checks `consumed` on each iteration. It
+rate-limits the zero-DMA-address, missing-mapping, and zero-length
+messages. At exit it records whether both packet budget and pending
+descriptors remain. `gmac_napi_poll()` uses that result to skip the exit
+statistic and NAPI completion, keep the RX interrupt masked, and return
+the original budget when another poll is needed. |
+| 2.3 Mechanism | Every descriptor increments `consumed`. Only EOF
+decrements `budget`, including on the drop path. The old `MAX_SKB_FRAGS`
+check limits fragments attached to one skb, but dropping that skb still
+advances to the next descriptor. The new loop condition bounds the
+entire poll. [Local RX loop]( /home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1478) |
+| 2.4 Quality | The driver saves the partial skb, fragment index, drop
+state, and read pointer before returning. Free-queue refill uses the
+actual descriptor count. A drained snapshot completes normally when
+packet budget remains. A zero budget consumes no RX descriptor and skips
+completion. The principal regression-sensitive point is the transition
+between NAPI ownership and IRQ re-enable. [Local NAPI
+contract](/home/sasha/linux-cve/Documentation/networking/napi.rst:83) |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame on both the candidate’s parent and local `HEAD`
-  attributes the v8 scan branch to `068daf7086fcc`. The shared flag
-  assignment predates it in `262cc19ea902`. The device-info writes date
-  to `e3ec7017f6a2`, but `5c071a06bbba` introduced the RTL8922D profile
-  selecting device-info v8. Both v8 commits entered mainline in the v7.3
-  cycle and are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target. I followed the
-  introducing commits identified by blame and firmware-table history.
-  The original single-controller writes alone do not date the dual-
-  controller bug.
-- **3.3 Record:** Local history includes `ffb7d6a1c62fa`, which
-  unblocked v8 report parsing, and `cf7f33eb04618`, which fixed other
-  dual-Bluetooth parsing. Inspection of the current handler confirms
-  both candidate defects survive those changes. The candidate was
-  submitted as patch 7 of 15.
-- **3.4 Record:** Ching-Te Ku is a regular contributor to this code and
-  authored the original v8 sub-report handler. Ping-Ke Shih is the
-  listed rtw89 maintainer and signed the candidate. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:23044)
-- **3.5 Record:** The required v8 scan structure, device-info byte,
-  `bt0`, `bt1`, firmware profiles, and RTL8922DE driver support all
-  exist locally. The preceding six series patches do not modify
-  `_update_bt_report()`. This patch applies, compiles, and corrects the
-  tested behavior independently.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `4d5ae32f5e1e` introduced the snapshot walk and EOF-
+dependent budget consumption in the original Gemini driver. The file is
+absent at v4.15 and present with that loop at v4.16-rc1, making
+**v4.16** the first mainline release affected. |
+| 3.2 Introducing commit | The `Fixes` target from the posted patch is
+an ancestor of local `HEAD`. Its original loop charged successfully
+delivered EOFs. Later, `b856c552f556` made dropped frames count at EOF
+too. That fixed accounting for bad *completed* frames while leaving the
+missing-EOF case reachable. |
+| 3.3 Related history | `a0de06d0da78` corrected the work count,
+`baa26841cb9a` moved RX updates before NAPI completion, `6520198c430c`
+counted drops once per frame, and `e89e88ad41d9` counted descriptors for
+refill. All are local ancestors. |
+| 3.4 Author | Linus Walleij is a listed Gemini co-maintainer and
+authored the related RX fixes. Jakub Kicinski is a listed networking-
+driver maintainer and signed the commit. [Gemini
+maintainers](/home/sasha/linux-cve/MAINTAINERS:2876) · [Networking
+maintainers](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Dependencies | The candidate uses the existing descriptor counter
+and the per-port state needed to resume a partial frame. Both exist
+locally. Its series companion, `1dd85662fee6`, changes an interrupt-
+status acknowledgement in `gmac_irq()`. It is independent of the
+descriptor limit and is also present locally. |
 
-## Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
-  16, 2026 submission. `b4 dig -a` found v1 only. The archived thread
-  has no direct reply to patch 7, no objection, and no request to change
-  its routing logic. [Patch and thread](https://lore.kernel.org/linux-
-  wireless/20260916072238.62574-8-pkshih@realtek.com/)
-- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
-  wireless@vger.kernel.org`, and Ching-Te Ku. The mail headers show Shih
-  sent the patch to linux-wireless with Ku copied. The maintainer’s
-  series reply records upstream acceptance. It supplies no independent
-  hardware-test result. [Maintainer
-  reply](https://lore.kernel.org/linux-wireless/4170fedf-
-  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
-- **4.3 Record:** The commit link leads to the patch submission. A
-  wireless-archive search for `scan_info_update` and `BT1` found the
-  candidate and related development patches. I found no separate user
-  report, affected-user count, or measured audio symptom. [Wireless
-  archive search](https://lore-kernel.gnuweeb.org/linux-
-  wireless/?q=%22scan_info_update%22+%22BT1%22)
-- **4.4 Record:** The series covers several RTL8922DE coexistence
-  changes. Patch 6 adds cycle-statistics report support. Patch 8
-  separates Bluetooth profile fields in a host-to-firmware command.
-  Neither supplies a field or function this fix needs. [Series cover
-  letter](https://lore.kernel.org/linux-
-  wireless/20260916072238.62574-1-pkshih@realtek.com/)
-- **4.5 Record:** Stable-archive searches for the subject phrase and for
-  `scan_info_update` with `BT1` returned no matches on the archive
-  mirror. I found no stable-specific nomination or objection in the
-  material reviewed. [Subject search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22route+BT+sub-reports%22) · [Bug-term
-  search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22scan_info_update%22+%22BT1%22)
+| Step | Record: |
+|---|---|
+| 4.1 Revisions and review | The archive contains v1 on September 9 and
+v2 on September 14, 2026. Simon Horman reported that v1 failed to apply
+in CI and asked for a repost. Walleij’s v2 cover letter identifies the
+missing merge-base prerequisites. Patchwork records the same patch hash
+for both revisions and maps v2 to `c5faf1d4df8f`. The retrieved
+discussion contains no technical NAK of the descriptor limit. [v1 review
+exchange](https://patchwork.kernel.org/api/1.3/covers/14148772/comments/
+) · [v2 cover letter](https://lists.openwall.net/netdev/2026/09/14/428)
+· [v2 commit
+match](https://patchwork.kernel.org/api/1.3/patches/14815481/) |
+| 4.2 Recipients and tests | The submission went to Hans Ulli Kroll,
+Andrew Lunn, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
+and Michał Mirosław, with `netdev` copied. There was no formal review or
+hardware-test trailer. Patchwork recorded successful 32-bit, Clang, and
+allmodconfig build checks. It also recorded a missing ARM-list Cc
+warning and warnings on aggregate CI runs. [Submission
+headers](https://lists.openwall.net/netdev/2026/09/14/430) · [CI
+checks](https://patchwork.kernel.org/api/1.3/patches/14815481/checks/) |
+| 4.3 Bug report | The commit links to the patch submission. I found no
+separate user report, syzbot report, measured poll delay, or affected-
+user count for this condition. |
+| 4.4 Series | This was patch 2/2. Patch 1 acknowledges an RX FIFO
+overrun using the correct status bit. The local source and apply check
+establish that the descriptor fix can be taken independently. [Series
+cover](https://lists.openwall.net/netdev/2026/09/14/428) |
+| 4.5 Stable discussion | The stable-list subject search returned no
+matches for this candidate. A broader Cortina/EOF/descriptor query found
+the earlier drop-accounting patch. I found no stable-specific
+nomination, objection, or reason to exclude this fix. |
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `_update_bt_report()` is the only modified function.
-- **5.2 Record:** Its sole direct caller is `_chk_btc_report()`. After
-  checking the expected payload length and copying the payload, it
-  dispatches the Bluetooth report types to this handler. [Dispatch
-  site](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:2643)
-- **5.3 Record:** The affected branches copy scan entries, test their
-  window and interval, or convert the three little-endian A2DP fields to
-  CPU order. The fix adds only controller and descriptor selection. It
-  introduces no allocation, lock, or hardware I/O.
-- **5.4 Record:** The receive path is firmware C2H receive →
-  `rtw89_fw_c2h_irqsafe()` → wiphy work → `rtw89_fw_c2h_cmd_handle()` →
-  `rtw89_btc_c2h_handle()` → `btc_fw_event()` → `_parse_btc_report()` →
-  `_chk_btc_report()` → `_update_bt_report()`. This is a normal device
-  event. I found no direct unprivileged userspace entry point for
-  submitting this report. [Firmware dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:9119) · [Coexistence event
-  handler](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:9798)
-- **5.5 Record:** The local v8 version and adaptive-frequency-hopping
-  handlers already select BT0 or BT1 from `bt_id`. I found no reader of
-  `scan_info_update` in rtw89. The A2DP vendor ID has a functional
-  consumer, however. `_update_bt_link_cnt()` adds 10 to the link weight
-  for vendor `0x4c` in its A2DP branch. The bound link weight is an
-  input to Bluetooth slot requests. The per-controller diagnostic output
-  also displays the affected A2DP fields. [Weight
-  calculation](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7946) · [Slot
-  request](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:6505) · [Diagnostic
-  output](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:10053)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `gmac_get_queue_page()` looks up a DMA buffer page.
+`gmac_rx()` consumes descriptors and assembles frames.
+`gmac_napi_poll()` controls completion, refill, and the work count
+reported to NAPI. |
+| 5.2 Callers | `gmac_napi_poll()` is the sole caller of `gmac_rx()` and
+is registered by `gemini_ethernet_port_probe()`. Both `gmac_rx()` and
+`gmac_cleanup_rxq()` call the page lookup helper. The latter runs during
+interface shutdown and open-error cleanup. [Callback
+registration](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:2562) · [Cleanup
+caller](/home/sasha/linux-cve/drivers/net/ethernet/cortina/gemini.c:790)
+|
+| 5.3 Callees | The lookup scans `freeq_pages`. RX reads the hardware
+queue pointers, handles skb fragments, calls `napi_gro_frags()` on
+delivery, releases pages on drops, and writes back the read pointer. The
+poll callback calls `geth_fill_freeq()`, `napi_complete_done()`, and
+`gmac_enable_rx_irq()` as appropriate. |
+| 5.4 Reachability | Opening the port registers `gmac_irq()` and enables
+NAPI and DMA. An RX queue interrupt masks RX interrupts and schedules
+NAPI directly or through the coalescing timer. The networking core then
+calls the registered poll function. Ordinary reception reaches this
+code. I found no evidence that ordinary packets or an unprivileged
+application can force the hardware to omit EOF. [RX interrupt
+path](/home/sasha/linux-cve/drivers/net/ethernet/cortina/gemini.c:1779)
+· [Port open](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1844) |
+| 5.5 Similar patterns | The Cortina directory contains one RX NAPI poll
+loop. The nearby cleanup loop also walks a ring snapshot, but its
+purpose is to release the queue during teardown. Its separate missing-
+page diagnostic is outside the poll path. |
 
-## Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. Both erroneous assignments are present. The RTL8922D
-  firmware profiles starting at `0.35.94.0` and `0.35.111.0` select v8
-  for both report types. The driver also explicitly requests scan and
-  A2DP device reports based on the state of either controller. [Firmware
-  profiles](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:134) · [Report
-  enablement](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:6619)
-- **6.2 Record:** `git apply --check --verbose` succeeded on both hunks
-  with a seven-line offset. I applied the exact diff to a temporary copy
-  of the local file and built the full patched `coex.o` against this
-  checkout. No backport edits were necessary.
-- **6.3 Record:** Path-limited history found the original v8 support.
-  Direct inspection and the two failing pre-patch cases confirm there is
-  no equivalent correction in the local handler.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The local loop still tests `budget && w != r` and
+decrements budget only under `EOF_BIT`. [Loop
+condition](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1478) · [Budget
+charge](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1571) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
+passed. The only `gemini.c` difference between the candidate’s parent
+and local `HEAD` is the unrelated overrun-acknowledgement line. I
+applied the patch to a temporary copy of local `HEAD` and compiled
+`gemini.o` with `ARCH=arm LLVM=1` and `gemini_defconfig`. |
+| 6.3 Equivalent fixes | The related local fixes count completed frames
+and consumed buffers. Neither places `consumed` in the loop condition or
+requests another poll on descriptor exhaustion. The candidate itself is
+not an ancestor of `HEAD`. |
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by scope. The change is confined to the
-  Realtek rtw89 Wi-Fi/Bluetooth coexistence driver. The tree exposes
-  RTL8922DE support through `CONFIG_RTW89_8922DE`. [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
-- **7.2 Record:** The last 20 path-limited rtw89 commits show active
-  work on RTL8922DE enablement, coexistence policy, firmware parsing,
-  and driver fixes. The relevant hardware enablement commit,
-  `86c3125c75d79`, is an ancestor of `HEAD`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in system-wide scope. This is the
+Ethernet datapath for Cortina/StorLink Gemini hardware, gated by
+`CONFIG_GEMINI_ETHERNET`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/Kconfig:14) |
+| 7.2 Activity | The path-limited 20-commit history shows active RX
+maintenance in May and September 2026, including fragment carry-over,
+budget accounting, refill, and interrupt handling. The underlying loop
+predates that work. |
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of supported dual-
-  Bluetooth hardware running rtw89 with v8 reports. RTL8922D is the
-  verified target. Its local chip definition enables `BTC_FEAT_DUAL_BT`.
-  [RTL8922D capabilities](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [Feature
-  definition](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.h:269)
-- **8.2 Record:** A valid BT1 scan report exposes the misplaced flag. A
-  BT1 device-info report exposes the A2DP overwrite. The result follows
-  deterministically from the report ID. Hardware report frequency and
-  the number of users encountering it are unverified.
-- **8.3 Record:** **MEDIUM** severity. In a two-controller A2DP test, a
-  BT1 report carrying vendor `0x4c` produced weights **BT0 50, BT1 40**
-  before the patch and **BT0 40, BT1 50** afterward. This demonstrates
-  incorrect coexistence policy input as well as incorrect device
-  attribution. Audio degradation or a throughput change on hardware was
-  not verified.
-- **8.4 Record:** The benefit is concrete for affected devices, and
-  regression risk is low. Tests covered both v8 controller IDs, a scan
-  that should leave the update flag clear, and legacy scan and device
-  reports. The remaining uncertainty is hardware behavior under radio
-  traffic.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the Gemini Ethernet driver on an active
+port. |
+| 8.2 Trigger | The descriptor cap matters when a ring snapshot contains
+more descriptor work than the allowance and too few EOFs to exhaust the
+packet budget first. The default ring has **512 slots**. With the
+registered NAPI weight of 64 and `gemini_defconfig` fragment limit of
+17, the cap is **1,088 descriptors**. At those defaults, rate-limiting
+is the immediate benefit. The cap matters for larger configured rings,
+advertised up to **32,768 slots**, or smaller poll budgets. Trigger
+frequency on hardware is unknown. [Ring defaults](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:69) · [Ring
+maximum](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:2205) · [NAPI
+weight](/home/sasha/linux-cve/include/linux/netdevice.h:2899) |
+| 8.3 Severity | **MEDIUM.** A poll can perform a long sequence of
+descriptor operations and repeated error prints before the networking
+core gets to check its softirq time limit. This can delay other receive
+work on that CPU. The snapshot bounds the old walk for valid ring
+indices. I found no measured stall, panic, corruption, or security
+impact. [Core time-budget check](/home/sasha/linux-
+cve/net/core/dev.c:8091) |
+| 8.4 Balance | **Moderate benefit, low regression risk.** The patch
+bounds a specific source of receive latency and log flooding. It
+preserves actual frame and descriptor accounting. The trade-offs are an
+additional poll when the cap is reached and suppression of repeated
+diagnostics. |
 
-## Phase 9 — Synthesis
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the locally enabled
-  hardware support, two reproduced routing failures, a demonstrated
-  link-weight consequence, a clean apply, and a successful build. The
-  limitations are the narrow hardware population, lack of a demonstrated
-  consumer for the scan flag, and lack of an on-device test. The A2DP
-  result independently establishes functional impact.
-- **9.2 Record:** Applying the requested checklist and the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8) gives the following results.
+**9.1 Record:** The evidence for backporting is the local EOF-only loop,
+the size of the configurable ring, the core’s between-poll time check,
+the clean application, and successful ARM compilation and callback
+tests. The limits on the benefit are the smaller default ring, hardware-
+specific scope, and lack of a measured field incident. Hardware
+frequency and worst-case latency remain unresolved.
+
+**9.2 Record:** I applied the requested criteria against the checkout’s
+[stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The selected controller owns
-both writes. All seven focused cases passed after the fix. |
-| Fixes a real bug affecting users | PASS | A BT1 device report
-overwrites BT0 metadata used by driver policy and diagnostics. |
-| Important issue | PASS | Medium-severity hardware correctness defect
-with a demonstrated wrong-controller link weight. |
-| Small and contained | PASS | Six additions and three deletions in one
-function. |
-| No new feature or API | PASS | Corrects the destination for existing
-reports on supported hardware. |
-| Applies to the local tree | PASS | Both hunks applied without edits
-and the patched driver object compiled. |
+| Obviously correct and tested | **PASS** | The loop and completion
+conditions agree with the NAPI contract. The ARM driver built, and seven
+isolated callback cases passed. Hardware behavior was not tested. |
+| Fixes a real bug | **PASS** | A pending descriptor advances the ring
+even when it consumes no packet budget. Several error paths can print
+once per descriptor. |
+| Important issue | **PASS** | Bounding receive work and repeated
+logging addresses a concrete availability and latency issue of medium
+severity. |
+| Small and contained | **PASS** | One driver, three private functions,
+32 changed lines. The standard three-line-context rendering has 104
+hunk-body lines. The identical change with two context lines is 97 lines
+including headers and also passes the apply check. |
+| No new features or APIs | **PASS** | The interface change is private
+to `gmac_rx()` and its sole caller. |
+| Applies to the local tree | **PASS** | Verified against the index and
+by compiling the patched local source without adjustment. |
 
-- **9.3 Record:** No exception category is needed. This is an ordinary
-  correctness fix in an existing driver.
-- **9.4 Record:** Backport the candidate on its own to this checkout.
-  The local A2DP behavior justifies the change independently of any
-  assumed effect on audio quality.
+**9.3 Record:** No exception category is needed. This is a receive-path
+correctness fix.
 
-## Verification
+**9.4 Record:** Recommend inclusion in v7.3.6 on the demonstrated work
+bound and clean local fit. The decision does not depend on an assumed
+crash, exploit, or stable nomination.
 
-| Phase | Verification performed and result |
+### Verification
+
+| Phase | Checks performed and results |
 |---|---|
-| 1 | Checked the Makefile, `git describe HEAD`, and `git rev-parse
-HEAD`. Located the candidate by path-limited subject search on
-`origin/master` and read its full message and trailers with Git. |
-| 2 | Used `git show --numstat --patch` and read the complete parent
-function. Verified the two hunks, exact line count, initial BT0 pointer,
-scan validity guard, and device-field conversions. |
-| 3 | Blamed both changed regions at local `HEAD` and the candidate
-parent. Inspected the introducing commits, file history, author history,
-maintainer entry, and six preceding series diffs. `git merge-base --is-
-ancestor` placed the v8 prerequisites after v7.2 and in v7.3-rc1, v7.3,
-and local `HEAD`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
-installed b4 rejected combining those modes. Read the 17-message mbox,
-including the cover letter and maintainer reply. Direct lore HTTP access
-and some search interfaces failed. The retrieved mbox and working
-archive-mirror searches supplied the thread and search results reported
-above. |
-| 5 | Semcode was unavailable. Searched local driver sources for
-callers, C2H dispatch, atomic versus deferred handling, report
-validation, sibling handlers, and every use of the affected fields.
-Traced vendor ID through link weighting and bound weight into slot-
-request calculation. |
-| 6 | Compared the working driver source to `HEAD`, checked both
-firmware profiles and report layouts, searched local history for
-alternate fixes, and ran `git apply --check --verbose`. Built the
-patched `coex.o` in a temporary directory. The working driver source was
-not modified. |
-| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, chip
-capabilities, and the last 20 rtw89 commits. Confirmed the RTL8922DE
-enablement commit is local. |
-| 8 | Compiled the actual local `_update_bt_report()` and
-`_update_bt_link_cnt()` functions with the local driver headers before
-and after applying the patch. Of seven synthetic-report cases, only
-valid v8 BT1 scan and v8 BT1 device-info failed before patching. All
-seven passed afterward, including v8 BT0 and v7 controls. |
-| 9 | Read `Documentation/process/stable-kernel-rules.rst` and checked
-the six criteria against the diff, history, build, and behavioral
-results. **Unverified:** on-device firmware behavior, audible symptoms,
-throughput impact, and field incidence. The host had no matching
-RTL8922DE PCI device. |
+| 1 | Checked the repository root, `HEAD`, `git describe`, and Makefile
+version. Path-limited subject searches located the upstream commit. Read
+its full message and compared its trailers with the posted v2. |
+| 2 | Compared the supplied preimage and postimage with `git diff-tree`,
+`git diff`, and `--numstat`. Read the local RX loop, error branches,
+state writeback, and callback. Verified the rate-limiter declarations
+and implementations. |
+| 3 | Ran line-limited `git blame`, inspected the introducing driver and
+later EOF-accounting diff, and checked release-tag file contents. Ran
+path-limited file, function, and author histories. Used `git merge-base
+--is-ancestor` to verify the named prerequisites and checked maintainer
+roles. |
+| 4 | `b4 dig -c` and `-w` encountered HTTP 503, including on retry.
+`-a` recovered partial revision information. Direct archive fetches also
+failed. `lei` retrieved both complete threads, and Patchwork supplied
+the revision hashes, comments, commit match, and CI results. Initial
+quoted stable searches timed out. The successful subject and mechanism
+searches gave the results in 4.5. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+traced registration, IRQ and timer scheduling, the poll callback, page
+lookup, cleanup, and the NAPI core’s repoll path. Searched the Cortina
+directory for sibling poll loops. |
+| 6 | Compared the candidate parent’s file with `HEAD`, searched related
+local fixes, and ran both apply checks. Two preliminary scratch builds
+lacked unrelated kernel build inputs. After including them, the target
+produced a 32-bit ARM EABI5 `gemini.o` with `CONFIG_GEMINI_ETHERNET=y`.
+The checkout’s driver file remained unchanged. |
+| 7 | Read the driver Kconfig, Makefile, `MAINTAINERS`, and last 20
+directory commits to verify hardware scope and maintenance activity. |
+| 8 | Checked the ring allocation, default order, ethtool maximum, NAPI
+registration weight, fragment configuration, and core time-limit check.
+These establish the work bounds. Field frequency, elapsed latency, and
+unprivileged control of EOF are **unverified**. |
+| 9 | Read the local stable rules and counted both diff renderings.
+Tested the actual patched `gmac_napi_poll()` body with mocked RX results
+and core helpers. All seven cases passed, covering zero budget, empty
+ring, under-budget completion, declined completion, full packet budget,
+and descriptor exhaustion with zero or some completed frames. These are
+callback tests. On-device DMA and IRQ behavior remain **unverified**. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/cortina/gemini.c | 32 ++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index d17c10d759ec5..b1834e7109e8b 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -1591,11 +1591,10 @@ static void _update_bt_report(struct rtw89_dev *rtwdev, u8 rpt_type, u8 *pfinfo)
- 		} else if (ver->fcxbtscan == 8) {
- 			struct rtw89_btc_fbtc_btscan_v8 *pscan_v8 =
- 				(struct rtw89_btc_fbtc_btscan_v8 *)pfinfo;
--			struct rtw89_btc_bt_info *tbt =
--				pscan_v8->bt_id ? &btc->cx.bt1 : &btc->cx.bt0;
+diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+index 2dd2fa801829c..2fe7fd0202d26 100644
+--- a/drivers/net/ethernet/cortina/gemini.c
++++ b/drivers/net/ethernet/cortina/gemini.c
+@@ -16,6 +16,7 @@
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+ #include <linux/module.h>
++#include <linux/net.h>
+ #include <linux/platform_device.h>
+ #include <linux/spinlock.h>
+ #include <linux/slab.h>
+@@ -736,7 +737,8 @@ gmac_get_queue_page(struct gemini_ethernet *geth,
+ 	mapping = addr & PAGE_MASK;
  
-+			bt = pscan_v8->bt_id ? &btc->cx.bt1 : &btc->cx.bt0;
- 			for (i = 0; i < CXSCAN_MAX; i++) {
--				tbt->scan_info_v2[i] = pscan_v8->para[i];
-+				bt->scan_info_v2[i] = pscan_v8->para[i];
- 				if ((pscan_v8->type & BIT(i)) &&
- 				    pscan_v8->para[i].win == 0 &&
- 				    pscan_v8->para[i].intvl == 0)
-@@ -1653,6 +1652,10 @@ static void _update_bt_report(struct rtw89_dev *rtwdev, u8 rpt_type, u8 *pfinfo)
- 		break;
- 	case BTC_RPT_TYPE_BT_DEVICE:
- 		pdev = (struct rtw89_btc_fbtc_btdevinfo *)pfinfo;
-+		if (ver->fcxbtdevinfo == 8) {
-+			bt = pdev->rsvd ? &btc->cx.bt1 : &btc->cx.bt0;
-+			a2dp = &bt->link_info.a2dp_desc;
-+		}
- 		a2dp->device_name = le32_to_cpu(pdev->dev_name);
- 		a2dp->vendor_id = le16_to_cpu(pdev->vendor_id);
- 		a2dp->flush_time = le32_to_cpu(pdev->flush_time);
+ 	if (!geth->freeq_pages) {
+-		dev_err(geth->dev, "try to get page with no page list\n");
++		dev_err_ratelimited(geth->dev,
++				    "try to get page with no page list\n");
+ 		return NULL;
+ 	}
+ 
+@@ -1441,7 +1443,7 @@ static struct sk_buff *gmac_skb_if_good_frame(struct gemini_ethernet_port *port,
+ }
+ 
+ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+-			    unsigned int *freeq_consumed)
++			    unsigned int *freeq_consumed, bool *reschedule)
+ {
+ 	struct gemini_ethernet_port *port = netdev_priv(netdev);
+ 	unsigned short m = (1 << port->rxq_order) - 1;
+@@ -1449,6 +1451,8 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	void __iomem *ptr_reg = port->rxq_rwptr;
+ 	unsigned int frag_nr = port->rx_frag_nr;
+ 	struct sk_buff *skb = port->rx_skb;
++	/* Bound malformed chains while allowing maximum fragments per frame. */
++	unsigned int desc_limit = budget * MAX_SKB_FRAGS;
+ 	unsigned int consumed = 0;
+ 	unsigned int frame_len, frag_len;
+ 	struct gmac_rxdesc *rx = NULL;
+@@ -1475,7 +1479,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	r = rw.bits.rptr;
+ 	w = rw.bits.wptr;
+ 
+-	while (budget && w != r) {
++	while (budget && consumed < desc_limit && w != r) {
+ 		page = NULL;
+ 		rx = port->rxq_ring + r;
+ 		word0 = rx->word0;
+@@ -1502,15 +1506,18 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 		}
+ 
+ 		if (!mapping) {
+-			netdev_err(netdev,
+-				   "rxq[%u]: HW BUG: zero DMA desc\n", r);
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "rxq[%u]: HW BUG: zero DMA desc\n",
++					   r);
+ 			goto err_drop;
+ 		}
+ 
+ 		/* Freeq pointers are one page off */
+ 		gpage = gmac_get_queue_page(geth, port, mapping + PAGE_SIZE);
+ 		if (!gpage) {
+-			dev_err(geth->dev, "could not find mapping\n");
++			dev_err_ratelimited(geth->dev,
++					    "could not find mapping\n");
+ 			goto err_drop;
+ 		}
+ 		page = gpage->page;
+@@ -1535,7 +1542,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 		if (frag_nr == MAX_SKB_FRAGS)
+ 			goto err_drop;
+ 
+-		if (frag_len == 0)
++		if (frag_len == 0 && net_ratelimit())
+ 			netdev_err(netdev, "Received fragment with len = 0\n");
+ 
+ 		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
+@@ -1579,6 +1586,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	port->rx_frag_nr = frag_nr;
+ 	port->rx_dropping = dropping;
+ 	*freeq_consumed = consumed;
++	*reschedule = budget && w != r;
+ 	writew(r, ptr_reg);
+ 	return received;
+ }
+@@ -1590,12 +1598,13 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
+ 	unsigned int freeq_threshold;
+ 	unsigned int freeq_consumed;
+ 	unsigned int received;
++	bool reschedule;
+ 
+ 	freeq_threshold = 1 << (geth->freeq_order - 1);
+ 	u64_stats_update_begin(&port->rx_stats_syncp);
+ 
+-	received = gmac_rx(napi->dev, budget, &freeq_consumed);
+-	if (received < budget)
++	received = gmac_rx(napi->dev, budget, &freeq_consumed, &reschedule);
++	if (!reschedule && received < budget)
+ 		++port->rx_napi_exits;
+ 
+ 	u64_stats_update_end(&port->rx_stats_syncp);
+@@ -1606,10 +1615,11 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
+ 		geth_fill_freeq(geth, true);
+ 	}
+ 
+-	if (received < budget && napi_complete_done(napi, received))
++	if (!reschedule && received < budget &&
++	    napi_complete_done(napi, received))
+ 		gmac_enable_rx_irq(napi->dev, 1);
+ 
+-	return received;
++	return reschedule ? budget : received;
+ }
+ 
+ static void gmac_dump_dma_state(struct net_device *netdev)
 -- 
 2.53.0
 
