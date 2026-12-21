@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856042;
-	b=QNhYozPa0pgiXZFa/M3Z5MDHjaixhwz0L8CjkvAqECrVYfa8RSNO0zDCf3wrcIqeYrzX
-	 ts4FYsPgP7UPGOUZSGZltbMdMi2KKcJt6VzHZblIzSv7vNxjPb250AOId8dmGSf+h93lG
-	 9nIThKN4xXphnmaBhG7681nggykQHlw4bJovfKsPs7ot6BDSfHGMQmlQYHH9sbcYY0tWI
-	 uqQj0wgpnz3QPg2Sus4MCHdfRi+XhzXNWy9pG/bZkwX3KNpBkpb+Rxnpm770bnZq1qja0
-	 mVEdXFskuaM5rnd4WYQWBqmaxtl+aIhFlU8d//ZxFMOln1ES7phXU4UUyPMbJ6OxRBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856042;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0fFpujH2m7iEDSi5JD2d5uIS/sXCHqoZTXVAsEAQpqU=;
-	b=1lqvmsQY4ScNDHIr0tesFosfW88EYtUuDW+UOtyIAgj+yWO9tebbNB7P9ha+Vtal0ysY
-	 jcc74gPSN3etzvHM5YX6z+p+Eaqf8OyVAxj5x3Ca9HWCVKg/749FPCWrtT7qsaHdYIzm1
-	 EBnUxgAwxUe41s0P+S/wIfmuRDZAE7kFz9tHBQ2nutXQ8JGOcLsTbiZriM1gPfW/k+EJY
-	 VT+cbhp1VNOBF0svd+/WWIvo+U4oOTUpDEQ8M/ECt+cYOP5Iapn3QzaPZ/nu9JYbv4/zu
-	 x7smywkwxnktqrKoH0cKoA37RkyChEh0xeT1H4G63MKLikvYr9qbgSxk//fRKemMXJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=DdkwTR5N;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797856095;
+	b=OtVrGaRIkIjmL8GFKg2XXNlzAzoAOEQhhhLB5/nyXgG2ZJTYj1eKZe2UVsbUJpHiCmuq
+	 1i10TA4Rmq8XhxoCz2R8392TVF78O0K/+NwZ5JjPwpJkLsvWqo+1FgiE1QAScYCiGn1VN
+	 KP3RvG5RSBZeL7NfxaCkOGNFjW//QDEAlL20dCWB345HmF20BjcHUrQ7+gcyz6ODWCdEd
+	 UdpzVgyc/s/LDgibFyPUlv+7bTcsG8F4VAAQgjQqmuGRgeTfLwT/ghEu6QFV79YuJpkJq
+	 mCoSIcTo4y3Mt5mnyuVaFMy+w9/7P8kwWE3VnBFuiX4heKa5Ws5jEZ/yTLWeRnmf47A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856095;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Sg1EhFP6JEwPiCLRrsgH+skl1/F/PEGgs7VCfZ1SB74=;
+	b=Dcoh7x2Zqqz/P+vOeg1OEGKJT8htlfcM5j0Mb6pYcMNxvQRyyTqbmgpc17p83XDDfJus
+	 RUZCqJKogwxRYotyM87a67VZeuf2PlsXUYtmFRkgum2RDwYKyCMkVELpAH1No9TlGCyqR
+	 mTpLNTF2IMcAOnrLwe+KmlmW1X1Ou9Bl5THHcwyjQGlXzeS1AeoJqe96U58JrFXy/L7TK
+	 RdFujPEaFUY7mUwxtZtf2PK0GXyNIAKBl5n5ibiQdXh2UeekErbrYfv8cofj7G2e0/h8r
+	 Rd0ziBw1OfNP7m3GMTGP4UluORdVpeh3650NbUt1Yx51vK176WBHayNXhpPjgi6r2Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B04olphg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.53
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010053.outbound.protection.outlook.com [52.101.201.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA73A606A332;
-	Mon, 21 Dec 2026 12:27:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA73A606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F30606A31A;
+	Mon, 21 Dec 2026 12:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F30606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=DdkwTR5N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797856039; x=1798115239;
-	bh=0fFpujH2m7iEDSi5JD2d5uIS/sXCHqoZTXVAsEAQpqU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=DdkwTR5NuArEvFjPevQxQ1lbc4Erz9h8n6SXeluAlAWwSdcGtxjZMA38QVsgICUpr
-	 oLesiArBSJiCHDPaq9CgrUPIy7Ce+vFjKC5/5VgiZa38VdLovHThp7XsqihM8MUow+
-	 SlIAplMxpkQlkAMvotggsW1NwIsKfwo9EQ0Hn3f5zZd0T303pG1DC9uGBIK48MoPHr
-	 SW80qn+n7nqQvvjsOS3zneEqdqTnrlb/99qWDLDCnSAgnwDij2rD90YQFkh9oOe+MT
-	 zZCyE0XFW1DsWKjmxoLc9sxW1d6sVRKeaPloWjlFQhNlzk7ysdIyFQJUMA9TflI0Ix
-	 tIS21mvooPCzg==
-Date: Mon, 21 Dec 2026 12:27:13 +0000
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 6/8] watchdog: mediatek: add mt6768
-Message-ID: <NMotS2Ysd0W5xktPFfXfoy-qWZpyv562Xr3y8NJ4K_nSolPFA_Z8t_pXi7_SeYKjo1O-B1m1VIVoORVeXePG4la6nD_Y-zYRXjJMYwuIzmg=@protonmail.com>
-In-Reply-To: <c7fb410c-06b7-434f-8823-ff429f0d080d@collabora.com>
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com> <20261126-6768-init-v1-6-abc364a2447e@protonmail.com> <c7fb410c-06b7-434f-8823-ff429f0d080d@collabora.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 19f7f7586368c592fa2161edf73957bc675f3a3b
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B04olphg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oTurmTs8xPKR1uvoNKX1ryEZ6zhAzk49BzgLcU+2+0ujz8etToFnaVPyiI4E5B8DBu0BVZugO0JFQzsdskV0gFgqfTBE9nYCLBly4yPH5kgM68mc0TRth97N4q26qt4TOR83AXBLjCfML9MewA2o6JgKK3RTx0A9VgzT+Jvtzc6Ru+QF+PM9rOegj28x6rIXMbohuAYghnvKqxNekWQBc8ZLicr6nFQ4DXiRAXdMJT6LtLTHfgU/Zlg3DBJ+wHYHd4/cXfDbeOrtwHyp/OWfBUi5QdfkBqdsZWE1QSpqjWOY/Jw6nmed+NFGrLO/POKZ7Y6nlCGd3e/sbIh1M9Lmyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Sg1EhFP6JEwPiCLRrsgH+skl1/F/PEGgs7VCfZ1SB74=;
+ b=CpbQ/UQvTUgq2sJCxtRRNSnBRzFWUJzU98GvQG1EbyYZVZ+802o0wPF40PI6qKjBivIxor/IQyvnHtFWNX8Kqz6NSA2ePRK2NQhLmFxGipEPUb4wwIi/9QtPARMIguDJ5gmu11xMTXHhHDC/tHY3fdGWX0STUa0Hgks6TamCAYDTnTofbJPmnM5BhCZwzvhZASGipCU7AGzkP/esA4v7hjZXNYx3H+OW0H1IVvzI12pNisdjrHcW2wF6lp42h9jFEitqUCYm6a+nemhFPu6Y2Vir/+gROJhwztjuRgY9QLK2TBtwkgFro0lAMUjFm3lbjMkZlFLI3vb9S/QAeUoEog==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Sg1EhFP6JEwPiCLRrsgH+skl1/F/PEGgs7VCfZ1SB74=;
+ b=B04olphgUxXG5FnKYsV/fRaSAO/2FtlBLwvnyn9KkBXilLruy6Y4zbgP+uE7epEdrE81+GfmvTUFFFWyt3pmJtc+L6b4p72keWDeQxpdpBaTr9avyJ6mrXJPxu8jOSN0ez+4DA3oIQ7xXj/X/H5mBSgwO02X3yeRL3XeZAAAo4c=
+Received: from DSSP221CA0008.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:3d5::14) by
+ IA1PR12MB7616.namprd12.prod.outlook.com (2603:10b6:208:427::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 12:28:05 +0000
+Received: from DS1PEPF00053453.namprd04.prod.outlook.com
+ (2603:10b6:8:3d5:cafe::30) by DSSP221CA0008.outlook.office365.com
+ (2603:10b6:8:3d5::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 12:28:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ DS1PEPF00053453.mail.protection.outlook.com (10.167.23.235) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 12:28:05 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 06:28:04 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Mon, 21 Dec
+ 2026 04:28:04 -0800
+Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 06:28:02 -0600
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+To: <jgg@ziepe.ca>, <leon@kernel.org>
+CC: <allen.hubbe@amd.com>, <nikhil.agarwal@amd.com>,
+	<linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Abhijit
+ Gangurde" <abhijit.gangurde@amd.com>
+Subject: [for-next v7 0/5] RDMA/ionic: Accept CQ, SQ, and RQ rings as umem attributes
+Date: Mon, 21 Dec 2026 17:57:45 +0530
+Message-ID: <20261221122750.2050493-1-abhijit.gangurde@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,24 +112,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS1PEPF00053453:EE_|IA1PR12MB7616:EE_
+X-MS-Office365-Filtering-Correlation-Id: b9071dc1-43f2-4405-506c-08df5f5ddce8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|56012099006|11063799006|13003099007|18002099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261102123227099003|261021135927099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	hZaFhzxzvibT1GAlrGRHVZ6soaEBvZKSmUfXYspwfrqK3kz7hQAOdBbdxBVsUbmRj4n3XuosUFPtYXr77uT3QbxeSGIFu3KyExgteo+RGkH9eRY0tSuEFostJFvAT8UmTEgXMD9IHSIAT4uzXV2WhQ1ZYhSC2je2tN5FzDs77kV1i+F4tCy9GiCNmtpTF/9dtX3mWwttynMfyQ+JZFCVb4iprCb7TlxMJiT7TK0gRDILqSIcDkBiuoYg8+hF4+BgO8JHlm7qNgUWYdARELs0ef9sNb1EKzhq5Hu/nLfD2G2P84suFdylPAkyeFkipi9AeDchMID2dosJs3fdVrlKjHuM1e8oUQXhxrmUWkOT8bWtO6kUqTDz+EGaa92RwpeZbq/ysPNgAm9cYITrWailk/AaxEljoyCdRRLOAjizywRtP5iuRwKkIAonSTLv7/H3EY2KbaYRYdQTgYyvVSQeX8zp1cGmHZE8IZ98i3FRbrMZUHe4ze9tZPpSOGgocjrSqNACtGSvnHSh2kqA+iIqf1n4qyVER3/3b7r7OSH1aLTYqlO0Q6VY/nm1F1JfyJiPwNDWvRRndMPpIzwMc/V+tA9FoSj8W8xR1BnZ+x5SziIGotJZBiUs+s25CtvDgu660MoXvAmZhbj6Z9YfJFAXow==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(56012099006)(11063799006)(13003099007)(18002099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261102123227099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	hRi13ck2H1OT0YegIITeWJNehAcL+oKXN/SHQiIE8rFmSGX7Tnbn4G9fSfufezM301I5B4W/duws/CkGaaERSvgDbPRLK+JbS199Dn4X0D/Se2vvRw36DyBRPXft9J7tWZBdFOk9iCXL5H/B8UUbF0a2R9MB2EfgmaeDiSfXsrbX8s4XMWruoC3C0wOhGpiV8W2k/x1A9pN2gRSqWYlWjt9i7M84YFJLh/CnhaX3uMHingMQZPfnr0hvZI3cnLRkHTcnDD3AKQh8nvc15VWLxJ1MogsyWtkTeDUqF0UchZdlPekc/eR8q0/6yuXLxP907TBzlWsETT8OEzj6XSe4Ebg6VZ3GHVt2dL696MAutiWvbmClDRp5ek53nJkAwCto+PnXvQb7id5e1gS1yWzY4DhiK0COlxdKk0CuXeGT0JrjwNPiyapMRCpW0uHTPZCR
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:28:05.1968
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b9071dc1-43f2-4405-506c-08df5f5ddce8
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS1PEPF00053453.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7616
 
-On Monday, December 21st, 2026 at 2:11 PM, AngeloGioacchino Del Regno <ange=
-logioacchino.delregno@collabora.com> wrote:
+Let userspace hand ionic queue rings to create_cq and create_qp as
+struct ib_uverbs_buffer_desc, instead of only as a raw address in the
+driver request. A ring may be a virtual address or a page-aligned
+slice of a dma-buf, so several rings can share one dma-buf.
 
-> On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
-> > From: Roman Vivchar <rva333@protonmail.com>
-> >
-> > Add support for mt6768 watchdog, which provides 12 software resets.
-> >
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->=20
-> This commit and the watchdog bindings should go in a separate series.
-> Please split.
+The get_context bit IONIC_CTX_CMASK_CQ_QP_BUF_UMEM tells userspace it
+may send the descriptors. ionic_cq_req and ionic_qp_req are unchanged,
+so a provider that does not send them still uses the existing write
+path and ib_umem_get_va.
 
-This commit depends on watchdog bindings. It already got applied in
-Guenter's tree, so if v2 is needed I will drop it.
+Userspace: https://github.com/linux-rdma/rdma-core/pull/1862
 
-Best regards,
-Roman
+v7:
+  - Use one helper, ionic_get_user_q_umem(), for CQ, SQ and RQ rings,
+    with a single ib_umem_get_attr_or_va() call
+  - CQ rings pinned from the request address are now mapped
+    DMA_BIDIRECTIONAL instead of DMA_FROM_DEVICE
+  - Patch 3 renamed to "Add a helper to validate and pin user rings"
+  - pinned_vm accounting issue reported on patch 2 is fixed in the umem
+    core, sent separately: https://lore.kernel.org/linux-rdma/20261216082453.1212095-1-abhijit.gangurde@amd.com/
+  - https://lore.kernel.org/linux-rdma/20261211092234.1169845-1-abhijit.gangurde@amd.com/
+v6:
+  - New patch 2: pick ring page size with ib_umem_find_best_pgoff()
+  - Drop ib_umem_offset() checks from ring helpers
+v5:
+  - Reject rings not mappable as PAGE_SIZE blocks
+  - Advertise the capability bit in the QP patch
+  - Reserve comp_mask bits 1-2, drop unused names
+  - Reject RQ attribute on SRQ QPs
+  - https://lore.kernel.org/linux-rdma/20261204114943.3530599-1-abhijit.gangurde@amd.com/
+v4:
+  - New patch 2 moves the alignment check for all user rings
+  - Discarded lookup inside the buffer descriptor
+  - https://lore.kernel.org/linux-rdma/20261203110805.2577721-2-abhijit.gangurde@amd.com/
+v3:
+  - Move IONIC_CTX_CMASK_CQ_QP_BUF_UMEM from bit 1 to bit 3.
+  - Rebased on for-next.
+  - https://lore.kernel.org/linux-rdma/20261127040832.16908-1-abhijit.gangurde@amd.com/
+v2:
+  - Fix sashiko reported comments
+    - New patch 1: bound depth/stride shift counts
+    - Reject non-zero qdesc addr for dma-buf
+    - QP: pin validated descriptor copy
+  - https://lore.kernel.org/linux-rdma/20261126044811.3458258-1-abhijit.gangurde@amd.com/
+v1:
+  - https://lore.kernel.org/linux-rdma/20261118152313.113714-1-abhijit.gangurde@amd.com/
+
+Abhijit Gangurde (5):
+  RDMA/ionic: Bound user queue depth and stride before shifting
+  RDMA/ionic: Use ib_umem_find_best_pgoff() for user ring page tables
+  RDMA/ionic: Add a helper to validate and pin user rings
+  RDMA/ionic: Accept CQ ring buffers as ioctl umem attributes
+  RDMA/ionic: Accept QP SQ and RQ rings as ioctl umem attributes
+
+ MAINTAINERS                                   |   1 +
+ drivers/infiniband/hw/ionic/ionic_admin.c     |   2 +-
+ .../infiniband/hw/ionic/ionic_controlpath.c   | 155 +++++++++++++-----
+ drivers/infiniband/hw/ionic/ionic_ibdev.c     |  17 ++
+ drivers/infiniband/hw/ionic/ionic_ibdev.h     |   2 +
+ include/uapi/rdma/ionic-abi.h                 |   2 +
+ include/uapi/rdma/ionic_user_ioctl_cmds.h     |  15 ++
+ 7 files changed, 153 insertions(+), 41 deletions(-)
+ create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
+
+-- 
+2.43.0
+
