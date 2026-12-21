@@ -1,93 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877270;
-	b=vb8TrW7H9SltRoTzl3OA4ruAn7O18ol7U3jfb+QGlQGS+jmtW07qFF2P7/K0trBYZ8MX
-	 ElpU0R3pLtm8Dsx6Bwm5d8rO1M8LN1d4prtQsfSNnxxGDQT0zDWpIhm3K/kXKIIdfXaaI
-	 eopQLQetMpa9qRFiuwXhqRhE6dk76JDUSWeMKk4Nn7XKd+BQWhe2KFaVKQRSUJNbroPJ0
-	 uvS2PycebI4mV/qvVRz+EZyE4v4CiRXR2MHGYtKSwpef+3iYDj/QRyS//E4g+6FS/Ifsn
-	 A67JHINrRaBNfm16mJrHQO8tNYyxzj+aaf1kWFog+nwwTwqGKx2NjcOK3fEFYVf65BQ==
+	t=1797877326;
+	b=Tixl2ZUcC+2HNlBd4nEFxPXcniCszcoRrGGT74m0X5qiCXcCgCOjburElGEIRMZFJTEy
+	 r2rpNrQkvyoNO2gk0k1D6T2aD9QeRi2HW2nl6pZ1F2E9mlTbq24uLg6AyH0abqWidn6Lx
+	 KR7QzJ6BbNH7U7xtjkyTV9oH2UMWF47GLn/fOe27ekh0RBdac7c+nNqeFm+45TDhfE03n
+	 cugf+e9HyZqIC85Dn+YOPDspOz7DpZYdq5W1DousBB1pXILsFVgBr9v/QoXdHiQRE7F4B
+	 yiyeCXu7IOpIAKj1dni7GRxQX9ieJaf7cIcdgcJ6ECXmM8Xp1Q0A+RETMTvMG/u+maQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877270;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877326;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=NTzFXya0Cn8uhJ8+tEYsb7+r3cy5gH0b+SEXgw7Ql0s=;
-	b=IHhrrMgguuzET65rmlVtBtFfSyeemJvmwL+wtwmo9+zRAsvdaqIUzfVr5xnQtrhbFZ8P
-	 MDlUWvYKP9XZzfvgUeKZhojQPasplyrsJr/IFaknMFcMXdqcZXNiargHONhxZLZceBNBA
-	 iwh+qbNYl0EwhgDCjpawOtnHoRPuNlBWAqtVLtdOKePue2bOiRv4DWOJIJEw8pGL0iBcj
-	 ib1MJth9XxIXng6OsEds3/4uyVzrnkQNKKIb3Qp/1qf2JnoTON6aFBM0M60m02IoovnEJ
-	 WLBKmsxO5gHndl7R549sm++Vzo5RdCzHdA/7LtTKzssFLTstXrpvKSBYLqYjCNyqo/A==
+	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	b=VbqfGhPVPLl9HEVrRO5h7BG90ZkgU+U3JTNdogHdrYPTrvDNwoq2YIWzjAMqUoMvmxAt
+	 TcnkTr9G/ZsSLj3p56dVxJwK8RRhN7I1hbROMAgnF5JYy/zFdrkIpvadJLq7P45GC6VCY
+	 dFtf6Nn81BxbnC3iHCtfYylg4fv21xVC7d8gILNDob4rZMKbw/UDTS9P5sO8EwHUSBANN
+	 3oZD7PwEKe+7oWBrVuh0GDjB9PXaTukgQDmYF/w7Tb+ZxLVLkNlazEj2dzIDurmsaE8gP
+	 fY/evNY7aGKRE0A3Tey1xgTc1rSVQBuZilB7l71jtd8vbSwcqp/iSuYETOW+DN+VNGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EFF606A604
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7EFF606A604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso362775e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:21:09 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877268; x=1798482068;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NTzFXya0Cn8uhJ8+tEYsb7+r3cy5gH0b+SEXgw7Ql0s=;
-        b=uGWIyxx7/fxfpgxBIpCsHxF5d/MoCON6l4uBX+MHjMWI8u0BCqpgR4+hY1gtij7DsT
-         C0jf4kR6ikH9BYj+iz8AvbkT0WVNp4c9PrbVEFy0jcGEyH+T2qpoObGWFmbSM0Va8Oqj
-         jxK0FjSY8LraV0s/Gg3cIAWulmaLFky4tB3hxNbWNhsMRyD2AJ+W5chztWkrmhKX/T17
-         8hSbjMbOmEfiC4Sxbly7kGhYlGe3ne6+aUxd8mS4//stR6ZTOUvDhSo7tXTKs1thoVcr
-         +EWC5x3xRrWDVs8VQv6tYMVkRyMTH6X63qUiSuz7U16arIIyUwjdjrzQiLDjUgLL0yqQ
-         RiaA==
-X-Forwarded-Encrypted: i=1; AL+hErErcBfyq4A34TuCbT0wsyPltihAnMwc6Gne/93tfx44blf2WmTBwBM3oU7jG3E8ODSu9odTJn4gTgDaJNQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwfldjtkMZzmJjcKclQMlnajwR1lNkQa4e7/wLsQwWjMs0PKx0
-	Nep/8uYb0ZcKJaeLRFbOsi4oZVfAS0ItqY3jK5lgWWp6dGybaVV2D8Ae
-X-Gm-Gg: AZFdTZc9MPY0ndYL82IoDDPRYruw0n1Z22B5Q3gZAxJKUmd7z8iaAIPxul6mkk72Pvh
-	ez4Ado85FMbFfpLJPEI7E5at25o2/DZY/LvLk5wCfEHyLxkVs8QPphFxHMjnaURRdid/QzaTVkK
-	k3HNFnvVrTbyduErHXuVuE6ZwvS28DnW5TNJQhDIwryCQ4uozcJW4yGh1IJwHwaEt+U1BEMPs/O
-	kzpONg2l44gq7CV78h654cMLSEgYntgNL1JKbAeleLduz7Qnq6pKGvXT+veiRIcfprF6kb4VnWv
-	fMiH8LGWJOeePQ35yn+CyRdpMnYkq8HwOnM00S++RIN0nabKi7tUAqy7+SlF3zfaoNTNH9D3Hih
-	SL110z4muOGKsCfvbvZ15464BdS5jmT8EuSbZDf44IU8TzFnui+5mqlWIELCUhuy8+UjfM+D1gu
-	kpHsBaU+q8PMLL3ovDpsfFmPy3Cl7Q9Ko/iCf6AS/QGCDR7TitNiVg3CBUjsSyV99A0tnseyy//
-	MrygsjNojDdbR4QFRDwtdCpg5sWekFcZ6ZuBiTh4NyNMw1kt0H7O0LADLciMp4TkMCj6RwM4aIL
-	1o6ZwvW5NKZjobZ4UXUFscgVjAsSfuRRrTBdwi0ws8dGp6BwdOSjDjbr8XU0jKfdUsOX9VI382u
-	b00lCVTTLzkjBNVK5m3pYRzDmJKFTtAbDLZvI/1KCOyEhjg==
-X-Received: by 2002:a05:600c:314a:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bdb258b276mr150919075e9.25.1797877268107;
-        Mon, 21 Dec 2026 10:21:08 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm211400695e9.10.2026.12.21.10.21.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:21:07 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Igor Velkov <iav@iav.lv>
-Cc: Yue Wang <yue.wang@Amlogic.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] PCI: meson: Add system suspend/resume support
-Date: Mon, 21 Dec 2026 18:21:05 +0000
-Message-ID: <20261221182105.634263-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv>
-References: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7557606A604;
+	Mon, 21 Dec 2026 18:22:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC2A1F000D9;
+	Mon, 21 Dec 2026 18:21:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797877326;
+	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=czaf0B1DI/9Vb/IywXge8vaoK3UcWrWBksS5wuBKlpSaoAIldAGmj9uo02rdTQkLl
+	 gCzON3RcIQTeIP1fi/xgQaNpXIXl/pmFlREVBuTlWXBKPOGpPGjJvL9Hkmg3Li9x38
+	 uegaBBuNOhBeEvuQwTvepA9cOa2Te3FlVtaXxKYjiHAA66Ql2HJ+u6jmJPlTexq87Z
+	 DvthhYfLg2Y+Xi+b66Izj5dgeIyf/aOgLLzRRT4q5qbmcPLpJHOIua2Q4ynrdsOWZH
+	 hmCEQCjixgKnn5Dt55xUfEtler+TUUqDIdH4LIYIDG9Ee4PnCgddGW4h+TeOUEUlOb
+	 Q/Xdo6iEQ0UiA==
+Message-ID: <4496d7d2-465a-4a50-9851-067be7d6e233@kernel.org>
+Date: Mon, 21 Dec 2026 19:21:52 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,54 +51,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] mm/gup, x86, riscv: Fix PROT_NONE and userfaultfd-wp
+ handling on huge PUDs
+To: pavee.zheng@gmail.com, Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, "Kiryl Shutsemau (Meta)"
+ <kas@kernel.org>, Guillaume Morin <guillaume@morinfr.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-arch@vger.kernel.org
+References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Igor,
+On 12/21/26 11:43, Pavee Zheng via B4 Relay wrote:
+> This 5-patch series fixes missing PROT_NONE and userfaultfd-wp checks on
+> huge PUD lookup paths in GUP/HMM, fixes x86 and riscv pud_present() to
+> treat PROT_NONE PUD leaves as present per the generic pgtable contract,
+> and adds a boot-time debug_vm_pgtable check for huge PUD protnone
+> helpers.
 
-On 19/12/26 01:17, Igor Velkov wrote:
-> Lucas, patch 2 changed, so I have not carried your Tested-by.  Could you
-> run v3 on the T7?
+Is any of that urgent?
 
-v3 works on the Khadas VIM4 (T7) with a Samsung NVMe in the M.2 slot. The
-kernel was next-20261215 with pci-meson.c from next-20261218, your v3, and
-my unmerged T7 support on top.
+If not [1]
 
-With pm_test=platform, 4 deep suspends and 1 s2idle all passed, one of
-them during a 1.5 GiB read. genpd switched the T7 PCIE domain off each
-time. After each resume the link was at Gen2 x1, the first 64 MiB of the
-disk had the same SHA-1, and there were no AER errors. I did not test a
-real firmware suspend or hibernation.
+applies and it shall be ignored.
 
-One T7 difference touches patch 1: on T7 the APB reset puts the PHY
-register back to its default value. So my T7 patch will run
-meson_pcie_reset() before the PHY power-on, for T7 only.
+[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
-About the L2 timeout, you asked if the T7 glue or the NVMe is different.
-Bit 12 does work on the T7, but when the link starts in L1 the bit is
-cleared too early. I held it for different times before clearing it, with
-the link in L1 (0x14) at the start:
 
-  hold time       reached L2 (0x15)
-  none, as in v3  0 of 5
-  10 us           0 of 1
-  100 us          0 of 1
-  300 us          0 of 1
-  500 us          0 of 1
-  1 ms            2 of 5
-  2 ms            4 of 4
-  5 ms            3 of 3
+-- 
+Cheers,
 
-In the runs that failed, the link was still in recovery (0xd or 0xf) when
-the bit was cleared, and then it went back to L1. In one run the link
-started in L0, and there the short pulse was enough. Reading the vendor ID
-of the NVMe just before the short pulse did not help (1 try).
-
-Could v4 keep the bit set until the LTSSM reads L2 idle, with a timeout?
-These numbers are from one board and one drive, so I would not use a fixed
-2 ms. I can test v4 here.
-
-Tested-by: Lucas Tanure <tanure@linux.com> # T7, Khadas VIM4
-
-Thanks,
-Lucas
+David
