@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874385;
-	b=Klkr1F5DmTaVftLWn5GoM5MuLGaQfXKDIGZltMixh1y9hxk5PUCAT77vDto0s2T2ln+y
-	 Etw+5A11OwQz4+WgHqSxREmwB/EPDSY/tu7rEfcB5jvj2WivtkHVni6HDhAMXgQPqHAQI
-	 RYu34er/oyZ9SdUNP+GdDRSIgzn1QwzqtlXlNCbmCyssr8bmoQ+jxiT9O4g+nHi7eBPYe
-	 iZSMGW9/7DPKZy+iDDInZycAvbHlCdYcIdwv+0oSVq9F0y7sv8oZDvrHw0DrBcanHXnAI
-	 TvBhAMC/6KOxnsLpe9Mh99Wm2TMyTqqnprv+ZGYsqGUl3fAsHwQOsQFfrEhh5DEPiSw==
+	t=1797874391;
+	b=M9u3a4ihZ95El6Tfx9Y+6nyHux2dQ4fuG2mHYsdoNqxrG/2l+vjf1ucyNmV+uKQ/uEhu
+	 z6dHUlQh7jH6uMHIp7esJyMb0RUrCECeYLk6IchE2wK/EWn03tZ6TrLs7aIgS9u7XNPdf
+	 BtmYMoPS+dM3yKfaU3kmcnSlL1BopUUXuz3QCgUtEiC3/qwuw84gzSk5PEsE8aX9Jxmu/
+	 lwEpipp9jda1nhYuRHqiRwueIu8IjNhV33ltwtr4/ddsvd9F5eh2hOkrX46nsw4Y2Tx+4
+	 LBV2WEuseDFwhESFtrLYswr25f35q7r16IeWrJtbmK01CLjXBlEJxNmDe+OUHNyKzwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Fv/FR0Cf4tOTlkVBEaDYDfwruH0TKvTePzr5NJ9POgg=;
-	b=nU9STE06COXtwFcldmEL2Ff/kmU3qVVTN0gX8aMPinxXoegRiOrVQaSVIvyYLEqMMyoO
-	 kyeMl5UUINb6zjtWrfKFE4Upm61HyKwR1KclgyzOuRoyY7dIr/aTs50iblKAHFb+ChBSE
-	 SwlrDlLFxKCF3xqvdCwNKDx5e9fQ6NPYxAqhKyK3AE1xdRKu4Cvchi2i8fymeN7RD1bcj
-	 YTqX+1DVFsz3L4sRKX8Huv0Q4JGF62bX/EZY3YLrHxSq7SttciVFtm46BlW5fVlJbCBfr
-	 +0FcZZ9TsDylKXN5Cl2hoQJ9v0xZFwe8s1Pt4TsqpWyKdAuFY9jxfvIPnfSg6d3BZrw==
+	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
+	b=BUGlTH80CKLi0YyWBxQ19Z693TIKkEAraK7rHUoxgjXAGIHmJDexAAImEbx5nEOXS116
+	 zi+dougF8cHV2X3XQvILAnCTuUo6SMv4Vs8mCFLQHnKQh/9OaGc6Sarq2kClZVTpNjxmp
+	 DqtLXZzEslCdY9zuAA5C20vjhFMW/Twz7tii4D7+jdwVVCgLVJ/4dBlMK01zrVE/WDJVO
+	 pcVL7b9yX2sxnzW7Y74u0slXmw91e8PeS0NoZcYtv2g3Y3OZnROaHthgNmVwpQcf/RQhK
+	 0EQPAOI71YL9CZZMF0Bz13jsRv+q4l0wCtLF7R7Mbu6BNLShiTjf5VL1J2BqqyehBsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPVUNYU9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CF46111172;
-	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A0A609DFB2;
+	Mon, 21 Dec 2026 17:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPVUNYU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9F51F000DA;
-	Mon, 21 Dec 2026 17:33:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734A31F000DA;
+	Mon, 21 Dec 2026 17:33:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874385;
-	bh=Fv/FR0Cf4tOTlkVBEaDYDfwruH0TKvTePzr5NJ9POgg=;
+	s=k20260515; t=1797874390;
+	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SPVUNYU9IWEJjxbesG3SiROtPnthRDSRIxbDv6u1e2nTCV7KdTiiij6l+xgA+atZj
-	 Q8MciFT3kRbWqEJqBvdmlXCa9SL5T+TDAWEIbGRGPQ9nkL8yoLf7Tdl4a4mXWDv7iL
-	 R22AQX2qPXtL/Gk0LwmCGzxxhyEi7nqaRUWON3DVYyxLzbefm5IGddjn/GTEzToTSP
-	 yQHZ1b1ttliSwyzB3/mfwi79AsudnqUcW5a+KGbwcnVfME+02HxEoDHga3nutSqQD5
-	 RY9SW3YS7CH4ATGqQB1IldcT79jbWBQWSXgteAQhPHS2zPSvylJcHiYmHpy3GOzl6M
-	 TQ16tHlUVJ8kA==
+	b=PsvtdZ+UwS7raaeZ3aaX8P1KnCwKmvgbOH+2PejV71GDsNeJbZWs2C2ZoLIGMRaxv
+	 vrR9HBgnvXilXKZDafsia+2dgMznR9day1csAKTJZ8utClpV/xPDbBX6h84iliZX9r
+	 h/IuvHsW7i0DDIsKzZ9i3dAu9am12lF2ZCsQiaZhrC6mQqCDa5M87yYBf+MEXst/Ss
+	 PKIMqGPtl9sFoxFKQXs1roC6p6gZ/yyCSfTa1TMhRHkPr2fjON+NEGyuMvMtx68vTe
+	 3L+IOFsVQfse3g3CSKMf2+cs62oCyJFMnazKfMi8R1xRvI7AbliaqmwnVWtTi1Ajv8
+	 JZcD6LN2TUzEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Shaoyun Liu <shaoyun.liu@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-pm@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] powercap: intel_rapl: Add rugged Panther Lake support
-Date: Mon, 21 Dec 2026 11:59:08 -0500
-Message-ID: <20261221171316.1184659-633-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: move tlb invalidation to mes sched pipe
+Date: Mon, 21 Dec 2026 11:59:11 -0500
+Message-ID: <20261221171316.1184659-636-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,325 +75,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Shaoyun Liu <shaoyun.liu@amd.com>
 
-[ Upstream commit 18f64d8ca6dfd93c05bfeeda6171a8493746de23 ]
+[ Upstream commit 485a873e7a971b516c78fcdea17a6b0990fdcd7e ]
 
-Add RAPL support for rugged Panther Lake.
+The heavy weight shootdown need special handling in MES sched pipe
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Link: https://patch.msgid.link/20260819174020.1184329-1-sathyanarayanan.kuppuswamy@linux.intel.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Shaoyun Liu <shaoyun.liu@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6 (`stable/linux-7.3.y`). Commit
-`18f64d8ca6dfd` adds one CPU match so the existing MSR RAPL driver binds
-on rugged Panther Lake. That CPU model is already defined here, and the
-patch applies cleanly.
+The buggy pipe selection is still in this 7.3.6 tree, and the change is
+a small routing fix for GFX 12.1 TLB shootdown. It should be backported
+here.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Subject is `powercap: intel_rapl: Add rugged Panther Lake
-support`.
-Record: [powercap/intel_rapl] [Add] [RAPL support for rugged Panther
-Lake, CPU model `INTEL_PANTHERLAKE_R`].
+**Step 1.1.** Record: [drm/amdgpu] [move] TLB invalidation from the MES
+KIQ pipe to the MES scheduler pipe on GFX 12.1.
 
-**Step 1.2:** Tags from `git show -s --format=fuller 18f64d8ca6dfd`:
-- Author: Srinivas Pandruvada `<srinivas.pandruvada@linux.intel.com>`
-  (2026-08-19)
-- Committer: Rafael J. Wysocki `<rafael.j.wysocki@intel.com>`
-  (2026-09-04)
-- `Signed-off-by: Srinivas Pandruvada`
-- `Link: https://patch.msgid.link/20260819174020.1184329-1-
-  sathyanarayanan.kuppuswamy@linux.intel.com`
-- `Signed-off-by: Rafael J. Wysocki`
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
-  by:`, or `Cc: stable`
+**Step 1.2.** Tags present:
+- Signed-off-by: Shaoyun Liu (author)
+- Reviewed-by: Hawking Zhang
+- Signed-off-by: Alex Deucher (amdgpu maintainer)
 
-Record: Vendor RAPL author, applied by the PM maintainer. No bug-report
-or stable tags (absence is expected for this review).
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That absence
+is expected for this review and is not a negative signal. Sasha Levin’s
+sign-off is ignored.
 
-**Step 1.3:** Body is one sentence: “Add RAPL support for rugged Panther
-Lake.” No stack trace, reproducer, or version range. The failure mode is
-implicit: that CPU is missing from `rapl_ids[]`, so the MSR RAPL driver
-does not register.
-Record: [Missing MSR RAPL on rugged Panther Lake] [No powercap control
-and no MSR RAPL PMU on that CPU] [Landed for 7.4; authored before
-7.3-rc1, committed after it] [Root cause is an omitted `x86_cpu_id`
-row].
+**Step 1.3.** Record: Heavyweight GPU TLB shootdown on GFX 12.1 must be
+handled by the MES scheduler pipe. The message does not include a stack
+trace, oops, or version range. The inline comment says
+`MES_MISC_OP_WRM_REG_WR_WAIT` is the TLB-invalidation op and must use
+the scheduler pipe on gfx_12_1.
 
-**Step 1.4:** This is hardware ID enablement, not a cleanup disguised as
-a fix.
-Record: [Not a hidden bug fix. It is a one-line CPU ID for an existing
-driver, which stable rules accept as a device ID.]
+**Step 1.4.** Record: This is a hidden correctness fix. “Need special
+handling” means the current pipe is the wrong firmware queue for that
+operation.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** `drivers/powercap/intel_rapl_msr.c`, +1/−0.
-Function/table: `rapl_ids[]`.
-Record: [1 file, +1] [`rapl_ids[]`] [single-file surgical ID addition].
+**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` only.
+About +3/−2. Functions: `mes_v12_1_misc_op`, `mes_v12_1_inv_tlbs_pasid`.
+Single-file surgical change.
 
-**Step 2.2:** Before, `x86_match_cpu(rapl_ids)` matches
-`INTEL_PANTHERLAKE_L` to `&rapl_defaults_core_pl4_pmu` and has no
-`INTEL_PANTHERLAKE_R` row. After, family 6 model `0xE5` uses that same
-defaults object (`msr_pl4_support` and `msr_pmu_support`). Boot path in
-`intel_rapl_msr_init()`; other CPUs are unchanged.
-Record: [Unmatched rugged Panther Lake skips platform-device
-registration → same defaults as Panther Lake L, so PL4 and the MSR PMU
-are enabled].
+**Step 2.2.**
+- `mes_v12_1_misc_op`: with unified MES, every misc op was sent to
+  `AMDGPU_MES_KIQ_PIPE`. After the change, `MES_MISC_OP_WRM_REG_WR_WAIT`
+  stays on `AMDGPU_MES_SCHED_PIPE`. Other ops still use KIQ.
+  `MES_MISC_OP_SET_SHADER_DEBUGGER` already forces the scheduler pipe
+  later in the switch.
+- `mes_v12_1_inv_tlbs_pasid`: the `MES_SCH_API_INV_TLBS` packet was
+  submitted on `AMDGPU_MES_KIQ_PIPE`. It is now submitted on
+  `AMDGPU_MES_SCHED_PIPE`. The coop-mode master-XCC lookup already
+  indexed `MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE)`, so the submit
+  pipe now matches that index.
 
-**Step 2.3:** Hardware ID / CPU match entry.
-`MODULE_DEVICE_TABLE(x86cpu, rapl_ids)` makes it a module device table.
-Record: [Device ID] [New `X86_MATCH_VFM` row; driver and defaults
-already exist].
+**Step 2.3.** Record: Logic/hardware-routing fix. GFX 12.1 TLB
+invalidation (register write-wait shootdown and the PASID `INV_TLBS`
+API) was queued to the KIQ pipe. Firmware requires the scheduler pipe
+for heavyweight shootdown (`flush_type` 2 in `struct INV_TLBS`).
 
-**Step 2.4:** The new row copies the Panther Lake L entry. Both models
-are Cougar Cove / Darkmont (`intel-family.h`). No API, lock, or behavior
-change for any other CPU. A wrong default would affect only the newly
-matched CPU, which today gets no MSR RAPL at all.
-Record: [Obviously correct, minimal] [Regression risk confined to the
-new CPU; existing systems unchanged].
+**Step 2.4.** Record: The change is minimal and matches an existing
+exception in the same function. It does not change the packet contents,
+only the destination ring. Regression risk is low: the scheduler pipe
+already executes these ops when unified MES is off, and this file is
+only installed for GC 12.1.0. Side effect: `amdgpu_mes_hdp_flush()` also
+uses `WRM_REG_WR_WAIT`, so HDP flush moves to the scheduler pipe as
+well. That matches the readiness check in `amdgpu_kiq_hdp_flush()`,
+which already tests `mes.ring[0]` (scheduler pipe).
 
 ## Phase 3: Git history
 
-**Step 3.1:** `git blame` on `rapl_ids[]`: `INTEL_PANTHERLAKE_L` comes
-from `c3bb8d4f5d802` (2026-03-31), which is in this tree.
-`INTEL_PANTHERLAKE_R` was added in `dedcf8e104414` (committed
-2026-05-21): “Derivative of Panther Lake with P-cores and low power
-E-cores intended for use in harsh environments.” `git merge-base --is-
-ancestor dedcf8e104414 HEAD` succeeds.
-Record: [CPU ID introduced by `dedcf8e104414`, May 2026, present in
-7.3.6] [RAPL table for Panther Lake L has been here since the March 2026
-defaults consolidation].
+**Step 3.1.** Record: `git blame` shows the misc-op KIQ choice comes
+from `e220edf2d6fd6d` (“drm/amdgpu/mes_v12_1: initial support”,
+committed 2025-12-08). The `INV_TLBS` KIQ submit comes from
+`d0c989a0aad3f` (“Use the MES INV_TLBS API for tlb invalidation on
+gfx12_1”, committed 2026-01-05). Both are ancestors of HEAD.
 
-**Step 3.2:** No `Fixes:` tag.
-Record: [Not applicable].
+**Step 3.2.** No Fixes: tag. The introducing commits are in this tree
+(`git merge-base --is-ancestor` succeeded for both).
 
-**Step 3.3:** Recent history of `intel_rapl_msr.c` is structural
-(defaults consolidation, MSR move), plus earlier ID lines for Wildcat
-Lake, Nova Lake, Arrow Lake, and Panther Lake PL4. This commit is one
-revision, not “patch X/Y”.
-Record: [Standalone. No prerequisite series beyond the CPU macro, which
-is already in this tree.]
+**Step 3.3.** Recent history on this file includes `6a42895ac1b71`,
+which intentionally used KIQ (pipe 1) to distribute invalidations across
+XCCs. This commit moves the heavyweight path back to the scheduler pipe.
+It does not depend on that distribution change; it only replaces the
+pipe argument. Standalone, not “patch X/Y” in the subject. A same-day
+mail batch also contained an unrelated writeback-slot fix and a KFD
+teardown fix; neither is a prerequisite.
 
-**Step 3.4:** Srinivas Pandruvada wrote the earlier Wildcat Lake and
-Arrow Lake-H RAPL ID commits in this file. Rafael J. Wysocki applied
-them.
-Record: [Author is the long-time RAPL contributor; maintainer applied
-the patch.]
+**Step 3.4.** Shaoyun Liu wrote the GFX 12.1 `INV_TLBS` support and the
+XCC distribution change. Hawking Zhang reviewed the original MES 12.1
+bring-up and this patch. Alex Deucher committed it.
 
-**Step 3.5:** The diff uses `INTEL_PANTHERLAKE_R` and
-`rapl_defaults_core_pl4_pmu`. Both exist at HEAD. `git apply --check` of
-`18f64d8ca6dfd` succeeds. Sibling 7.4 commits (`aa36a3f35df84` uncore-
-freq, `62df6f88a7672` PMC, `efa25d2a661e1` TCC cooling) add the same CPU
-elsewhere and are not required for this line.
-Record: [No code dependency. Applies standalone on 7.3.6.]
+**Step 3.5.** No referenced prerequisite. `MES_MISC_OP_WRM_REG_WR_WAIT`,
+`AMDGPU_MES_SCHED_PIPE`, and
+`mes_v12_1_submit_pkt_and_poll_completion()` all exist here. The patch
+is standalone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** `b4 dig -c 18f64d8ca6dfd` found a single v1:
-https://patch.msgid.link/20260819174020.1184329-1-
-sathyanarayanan.kuppuswamy@linux.intel.com
-Sent by Kuppuswamy Sathyanarayanan, `From: Srinivas Pandruvada`. Rafael
-replied on 2026-09-04: “Applied as 7.4 material, thanks!” No NAK and no
-review changes. `v7.3-rc1` is 2026-08-30, so “7.4 material” means the
-7.3 merge window had already closed. The commit is an ancestor of
-`v7.4-rc1` and is not an ancestor of HEAD.
-Record: [lore thread above] [v1 only, applied unchanged] [Maintainer
-applied it for the next release] [No stable nomination in-thread] [No
-NAKs].
+**Step 4.1.** `b4 dig` against the related in-tree commit failed (lore
+returned an error). Lore search via fetch returned 403. A web mirror of
+the 2026-08-21 submission by Alex Deucher shows the same diff, the same
+Reviewed-by, and no replies, NAKs, or later revisions. The committed
+text is the submitted text.
 
-**Step 4.2:** `b4 dig -w` recipients: Kuppuswamy Sathyanarayanan, Rafael
-J. Wysocki, Srinivas Pandruvada, `linux-kernel`, `linux-pm`.
-Record: [PM maintainer and RAPL author were on the patch; `linux-pm` was
-copied.]
+**Step 4.2.** Recipients could not be retrieved (`b4 dig -w` needs the
+commit object; this commit is not in the tree). The sign-off chain is
+author, Hawking Zhang, Alex Deucher.
 
-**Step 4.3:** No bug report, syzbot, or Bugzilla link.
-Record: [No external bug report. Impact is missing powercap on that
-CPU.]
+**Step 4.3.** No bug-report Link or Reported-by. No syzbot report.
 
-**Step 4.4:** Not a multi-patch series. Other rugged Panther Lake driver
-IDs landed separately in 7.4 and do not have to accompany this change.
-Record: [Standalone device-ID patch].
+**Step 4.4.** The mirror grouped this with two unrelated patches sent
+the same day. This change does not depend on them.
 
-**Step 4.5:** The saved thread has no stable discussion. A direct
-lore/stable search returned HTTP 403.
-Record: [No stable discussion inside the review thread.] [UNVERIFIED: a
-later stable-list request outside that thread.]
+**Step 4.5.** No stable-list discussion found. Lore stable search was
+not possible (lore fetch failed).
 
-## Phase 5: Code semantic analysis
+## Phase 5: Call paths
 
-**Step 5.1:** Modified object is `rapl_ids[]`. Consumer is
-`intel_rapl_msr_init()`.
-Record: [`rapl_ids`, `intel_rapl_msr_init`].
+**Step 5.1.** Functions changed: `mes_v12_1_misc_op`,
+`mes_v12_1_inv_tlbs_pasid`.
 
-**Step 5.2:** `intel_rapl_msr_init()` is `module_init` for
-`CONFIG_INTEL_RAPL` (`intel_rapl_msr.o`). It calls
-`x86_match_cpu(rapl_ids)`. No match returns 0 and skips
-`platform_device_register_data()`. `MODULE_DEVICE_TABLE(x86cpu,
-rapl_ids)` is the autoload alias table.
-Record: [Called at module init / boot when MSR RAPL is built. Not an
-interrupt or per-syscall path.]
+**Step 5.2.** `misc_op` is `mes_v12_1_funcs.misc_op`.
+`MES_MISC_OP_WRM_REG_WR_WAIT` is issued by
+`amdgpu_mes_reg_write_reg_wait()`, used by:
+- `amdgpu_gmc_fw_reg_write_reg_wait()` → `gmc_v12_1_flush_gpu_tlb()`
+  (VMID TLB flush, invalidate engine 17)
+- `amdgpu_mes_hdp_flush()` → `amdgpu_kiq_hdp_flush()`
 
-**Step 5.3:** On match, probe copies defaults, and if `msr_pl4_support`
-/ `msr_pmu_support` are set it exposes PL4 (`MSR_VR_CURRENT_CONFIG`) and
-the MSR RAPL PMU, then registers the `intel-rapl` powercap control type.
-Record: [powercap registration, CPU hotplug state, PL4 and PMU
-enablement].
+`invalidate_tlbs_pasid` is called from `gmc_v12_1_flush_gpu_tlb_pasid()`
+when unified MES is on, `mes.ring[0]` is ready, and scheduler firmware
+is at least 0x6f. That GMC hook is `amdgpu_gmc_flush_gpu_tlb_pasid()`,
+used by `amdgpu_vm_flush_compute_tlb()` and `amdgpu_tlb_fence_work()`.
 
-**Step 5.4:** Reachable on rugged Panther Lake (family 6, model `0xE5`)
-when `CONFIG_INTEL_RAPL` is set. Unprivileged users do not trigger a
-crash; the platform simply has no MSR RAPL. TPMI RAPL
-(`intel_rapl_tpmi.c`) probes via an auxiliary device and does not use
-this table.
-Record: [Boot-time CPU match. Userspace powercap/PMU users on that CPU
-are the ones affected.]
+**Step 5.3.** Both paths end in
+`mes_v12_1_submit_pkt_and_poll_completion()`, which waits up to 2100 ms
+and logs `MES(%d, %d) failed to respond` on timeout.
+`gmc_v12_1_flush_gpu_tlb_pasid()` ignores the return value.
 
-**Step 5.5:** `INTEL_PANTHERLAKE_L` and `INTEL_WILDCATLAKE_L` already
-use `rapl_defaults_core_pl4_pmu` in this file. On `origin/master`, the
-same CPU ID was added independently to PMC, uncore-frequency, and TCC
-cooling.
-Record: [Same pattern as the existing Panther Lake L row.]
+**Step 5.4.** Reachable from GPU VM use. `amdgpu_tlb_fence_work()`
+passes `flush_type` 2. `struct INV_TLBS` documents that as heavyweight.
+`amdgpu_uni_mes` defaults to 1, and GC 12.1.0 sets `enable_uni_mes` from
+that, so the KIQ route is the default. Any process that can submit GPU
+work can hit a TLB flush. Not an unprivileged host-kernel privilege
+escalation; it is the normal GPU map/unmap path.
+
+**Step 5.5.** `mes_v12_0_inv_tlbs_pasid()` still submits to KIQ. The
+comment limits the requirement to gfx_12_1, and this file is only bound
+for `IP_VERSION(12, 1, 0)`. No sibling change is required for this tree.
 
 ## Phase 6: This tree
 
-**Step 6.1:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`. `INTEL_PANTHERLAKE_R` exists only in
-`arch/x86/include/asm/intel-family.h` (`IFM(6, 0xE5)`). `rapl_ids[]` has
-Panther Lake L and not R. `18f64d8ca6dfd` is not an ancestor of HEAD.
-Record: [Bug/omission is present: CPU macro since May 2026, RAPL row
-absent in 7.3.6].
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile 7.3.6,
+tagged 2026-11-23). `mes_v12_1.c` is present. Lines 577–580 still send
+every unified-MES misc op to KIQ. Line 969 still submits `INV_TLBS` to
+KIQ. The bug is in this tree. It arrived with MES 12.1 (December 2025)
+and the `INV_TLBS` API (January 2026), both before 7.3.
 
-**Step 6.2:** Context lines around `INTEL_PANTHERLAKE_L` /
-`INTEL_WILDCATLAKE_L` match the commit. `git apply --check` succeeded.
-`git log v7.3..HEAD -- drivers/powercap/` is empty.
-Record: [Clean apply].
+**Step 6.2.** The pre-change lines match the patch. Expected to apply
+cleanly, possibly with a small line-number offset. No conflicting local
+edit.
 
-**Step 6.3:** No other rugged Panther Lake RAPL change in this tree.
-Record: [No earlier or alternate fix present.]
+**Step 6.3.** `git log --grep` on this file found no earlier “move tlb
+invalidation to mes sched pipe”. The bug is still unfixed here.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** `drivers/powercap/` is Intel RAPL power limiting. It
-matters on systems that enforce package power and energy telemetry, and
-only when that CPU is present.
-Record: [powercap / Intel RAPL] [IMPORTANT for users of this CPU; not a
-universal core path].
+**Step 7.1.** Record: DRM amdgpu, GFX 12.1 MES / GPU VM. Important for
+users of that GPU, peripheral relative to the whole kernel.
 
-**Step 7.2:** The file is actively maintained (defaults consolidation in
-2026, several new CPU rows through 2025–2026). The omitted row is for a
-CPU model that landed in this tree in May 2026 and missed the 7.3 window
-by a few days.
-Record: [Active subsystem; ID enablement that missed 7.3-rc1].
+**Step 7.2.** The file is actively changing (MES 12.1 is new and still
+being corrected). The bug is in code that already shipped in 7.3, not in
+a subsystem this tree lacks.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Only rugged Panther Lake with `CONFIG_INTEL_RAPL`. Other
-CPUs do not match the new row.
-Record: [Platform-specific / config-specific].
+**Step 8.1.** Record: Driver-specific. GC 12.1.0 with unified MES, which
+is the default (`amdgpu_uni_mes = 1`).
 
-**Step 8.2:** Every boot on that CPU. Not a race. Not triggerable as a
-crash by an unprivileged user.
-Record: [Deterministic at init] [Common on that hardware, impossible
-elsewhere] [No unprivileged crash trigger].
+**Step 8.2.** Trigger: GPU VM TLB flush, including heavyweight
+`flush_type` 2 from the TLB fence worker, and the register shootdown in
+`gmc_v12_1_flush_gpu_tlb()`. Common for GFX 12.1 clients. A local user
+with access to the render node can hit it.
 
-**Step 8.3:** MSR RAPL powercap and the MSR energy PMU stay absent, so
-OS power limits and RAPL energy events from this driver are unavailable.
-TPMI RAPL, if the platform exposes it, is a separate driver. No oops,
-hang, or corruption on current code.
-Record: [Missing power-limit and energy-monitoring support] [Severity is
-functional hardware enablement, covered by the device-ID exception].
+**Step 8.3.** Record: If the KIQ pipe does not complete the shootdown,
+the submit helper times out after 2.1 s and the PASID caller drops the
+error, so the flush does not happen. A skipped heavyweight TLB
+invalidation leaves stale GPU translations (GPU faults or wrong GPU
+memory access). The commit text does not include a captured oops; the
+severity follows from the path, not from a filed crash. Severity: HIGH.
 
-**Step 8.4:** Benefit is real for rugged Panther Lake systems already
-recognized by this tree’s CPU header. Risk is one line using an existing
-defaults object.
-Record: [Benefit: high for that hardware, none elsewhere] [Risk: very
-low] [Favorable].
+**Step 8.4.** Benefit is high for GFX 12.1 users on this tree: default
+configuration, VM flush path, wrong firmware queue. Risk is low: two
+call sites, no new API, no lock or data-structure change, scheduler pipe
+already implements these packets. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: one-line ID in an existing driver; CPU macro and
-defaults already in 7.3.6; clean apply; same defaults as Panther Lake L;
-author and PM maintainer; in mainline since 7.4-rc1; no behavior change
-for other CPUs. Against: not a crash or corruption fix; no `Tested-by`;
-Rafael’s mail says it was applied as 7.4 material because rc1 had
-passed; other driver IDs for this CPU are also absent here (they are
-independent). Unresolved: whether anyone asked stable@ later
-(lore/stable returned 403). That does not change the technical result.
+For backporting: the wrong pipe is on the default GFX 12.1 TLB flush
+path; heavyweight flush type 2 is a real caller; failure is a timed-out
+or skipped shootdown; the fix is three lines, maintainer-reviewed, and
+matches code already in 7.3.6.
 
-**Step 9.2:** Stable rules in `Documentation/process/stable-kernel-
-rules.rst`:
-1. Obviously correct and tested? PASS — identical to the existing
-   Panther Lake L row; maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug or adds a device ID? PASS — CPU device-table entry
-   (`x86_cpu_id` / `MODULE_DEVICE_TABLE`).
-3. Important issue? PASS via the device-ID rule. The user-visible gap is
-   missing RAPL on that CPU, not a panic.
-4. Small and contained? PASS — 1 line, 1 file.
-5. No new features or APIs? PASS — no new ABI; the driver and defaults
-   stay as they are.
-6. Applies to this tree? PASS — `git apply --check` succeeded;
-   `INTEL_PANTHERLAKE_R` is in this tree.
+Against: no public crash report; the exact firmware failure string is
+not in the message; HDP flush moves with the same opcode; scheduler-pipe
+latency can increase versus the old KIQ shortcut. None of that makes the
+current routing correct.
 
-**Step 9.3:** Exception: device ID added to an existing driver. The
-driver is already in 7.3.6; only the CPU match is new.
-Record: [Device ID addition].
+Stable checklist:
+1. Obviously correct and tested: PASS. Pipe-only change, reviewed by
+   Hawking Zhang, applied by Alex Deucher. The firmware constraint
+   itself is the vendor statement, not something re-derived here.
+2. Fixes a real bug that affects users: PASS. Default unified MES on GC
+   12.1.0 queues heavyweight shootdown to KIQ.
+3. Important: PASS. Failed TLB invalidation on a GPU VM path (HIGH).
+4. Small and contained: PASS. One file, two sites.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Pre-image matches.
 
-**Step 9.4:** 7.3.6 already knows rugged Panther Lake and already runs
-MSR RAPL, including PL4 and the PMU, for Panther Lake L. This commit
-only lets that same path bind on model `0xE5`. It should be backported
-to this tree.
+Exception category: hardware/firmware routing workaround in an existing
+driver, not a new device ID or DT change. It still qualifies as a bugfix
+under the normal rules.
 
-Verification:
-- [Phase 1] `git show -s --format=fuller 18f64d8ca6dfd`: subject,
-  author, Rafael SOB, msgid link; no Fixes/Reported-by/Cc stable
-- [Phase 2] Diff is one `X86_MATCH_VFM(INTEL_PANTHERLAKE_R,
-  &rapl_defaults_core_pl4_pmu)` line; defaults struct at lines 404–411
-  sets PL4 and PMU
-- [Phase 2] `intel_rapl_msr_init()` returns 0 without registering a
-  device when `x86_match_cpu()` fails (lines 576–578)
-- [Phase 3] `git blame`: Panther Lake L row from `c3bb8d4f5d802`;
-  `INTEL_PANTHERLAKE_R` from `dedcf8e104414` (2026-05-21), ancestor of
-  HEAD
-- [Phase 3] `git log --oneline -30 --
-  drivers/powercap/intel_rapl_msr.c`: no series dependency
-- [Phase 3] `git apply --check` of `18f64d8ca6dfd`: APPLY_OK
-- [Phase 4] `b4 dig -c 18f64d8ca6dfd -a/-w` and mbox: v1 only;
-  recipients include Rafael and linux-pm; reply “Applied as 7.4
-  material, thanks!”
-- [Phase 4] `v7.3-rc1` is 2026-08-30; commit date is 2026-09-04;
-  ancestor of `v7.4-rc1`, not of HEAD
-- [Phase 5] `CONFIG_INTEL_RAPL` builds `intel_rapl_msr.o`; TPMI driver
-  has no `x86_cpu_id` table
-- [Phase 6] `git describe HEAD` = `v7.3.6`; `git grep
-  INTEL_PANTHERLAKE_R HEAD` finds only `intel-family.h`; powercap log
-  `v7.3..HEAD` is empty
-- [Phase 6] `git grep` on `origin/master` shows later independent
-  matches in PMC, uncore-frequency, TCC, and turbostat
-- [Phase 8] Kconfig help: MSR RAPL enforces and monitors power limits
-- UNVERIFIED: later mail to stable@ outside the original thread
-  (lore/stable HTTP 403)
+## Verification
+
+- [Phase 1] Subject and body parsed from the candidate. Tags: Liu,
+  Hawking Zhang, Alex Deucher. No Fixes, Reported-by, or stable Cc.
+- [Phase 2] Diff is the `enable_uni_mes` condition in
+  `mes_v12_1_misc_op` plus `AMDGPU_MES_KIQ_PIPE` →
+  `AMDGPU_MES_SCHED_PIPE` in `mes_v12_1_inv_tlbs_pasid`. Current file
+  still has the old lines at 577–580 and 969.
+- [Phase 2] `MES_MISC_OP_SET_SHADER_DEBUGGER` already overrides `pipe`
+  to the scheduler pipe at line 631.
+- [Phase 3] Blame: misc-op pipe from `e220edf2d6fd6d`; `INV_TLBS` KIQ
+  submit from `d0c989a0aad3f`. Both are ancestors of HEAD.
+- [Phase 3] `git log --oneline` on `mes_v12_1.c` shows no prior copy of
+  this fix. `6a42895ac1b71` is the earlier “use KIQ to distribute
+  inv_tlbs” change and is already in the tree.
+- [Phase 4] `b4 dig -c d0c989a0aad3f` failed: lore server error. Lore
+  URL fetch returned 403. Web mirror of the 2026-08-21 posting shows
+  this diff, Reviewed-by Hawking Zhang, and no discussion. UNVERIFIED:
+  full lore recipient list and any stable-list thread.
+- [Phase 5] `amdgpu_uni_mes` defaults to 1 (`amdgpu_drv.c`). GC 12.1.0
+  sets `enable_uni_mes` in `amdgpu_discovery_set_mes_ip_blocks()`.
+- [Phase 5] `amdgpu_tlb_fence_work()` calls
+  `amdgpu_gmc_flush_gpu_tlb_pasid(..., flush_type=2, ...)`.
+  `mes_v12_api_def.h` defines flush type 2 as heavyweight.
+- [Phase 5] `gmc_v12_1_flush_gpu_tlb_pasid()` calls
+  `invalidate_tlbs_pasid` only when unified MES is on and `mes.ring[0]`
+  is ready, but the implementation submits to KIQ (`AMDGPU_MES_PIPE_1`).
+  `AMDGPU_MES_SCHED_PIPE` is pipe 0.
+- [Phase 5] Timeout path in `mes_v12_1_submit_pkt_and_poll_completion()`
+  is 2100 ms, then `-ETIMEDOUT`. The PASID caller ignores the return.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob of `mes_v12_1.c` is
+  `f1098118d5c05d…`, not the patch’s pre-image, but the changed
+  statements match. Bug present; fix absent.
+- [Phase 8] Affected population is GC 12.1.0 with unified MES. Exact
+  oops text from a user report: UNVERIFIED. That did not decide the
+  verdict; the mis-routed heavyweight shootdown on the default path did.
+
+The patch corrects GFX 12.1 TLB shootdown routing on the default
+unified-MES path, is limited to code this tree already has, and is small
+enough to take.
 
 **YES**
 
- drivers/powercap/intel_rapl_msr.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/powercap/intel_rapl_msr.c b/drivers/powercap/intel_rapl_msr.c
-index a34543e664460..2c1b799d3c54d 100644
---- a/drivers/powercap/intel_rapl_msr.c
-+++ b/drivers/powercap/intel_rapl_msr.c
-@@ -456,6 +456,7 @@ static const struct x86_cpu_id rapl_ids[]  = {
- 	X86_MATCH_VFM(INTEL_EMERALDRAPIDS_X,		&rapl_defaults_spr_server),
- 	X86_MATCH_VFM(INTEL_LUNARLAKE_M,		&rapl_defaults_core),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,		&rapl_defaults_core_pl4_pmu),
-+	X86_MATCH_VFM(INTEL_PANTHERLAKE_R,		&rapl_defaults_core_pl4_pmu),
- 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,		&rapl_defaults_core_pl4_pmu),
- 	X86_MATCH_VFM(INTEL_NOVALAKE,			&rapl_defaults_core_pl4),
- 	X86_MATCH_VFM(INTEL_NOVALAKE_L,			&rapl_defaults_core_pl4),
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index 6e8a1c8587921..86faa64a7c6a1 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -566,7 +566,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes *mes,
+ 	union MESAPI__MISC misc_pkt;
+ 	int pipe;
+ 
+-	if (mes->adev->enable_uni_mes)
++	/*OP_WRM_REG_WR_WAIT is used to do tlb invalidation which need to be handled in sched pipe for gfx_12_1.*/
++	if (mes->adev->enable_uni_mes && input->op != MES_MISC_OP_WRM_REG_WR_WAIT)
+ 		pipe = AMDGPU_MES_KIQ_PIPE;
+ 	else
+ 		pipe = AMDGPU_MES_SCHED_PIPE;
+@@ -960,7 +961,7 @@ static int mes_v12_1_inv_tlbs_pasid(struct amdgpu_mes *mes,
+ 	if (ret < 0)
+ 		return -EINVAL;
+ 	mes_inv_tlbs.invalidate_tlbs.hub_id = ret;
+-	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_KIQ_PIPE,
++	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_SCHED_PIPE,
+ 			&mes_inv_tlbs, sizeof(mes_inv_tlbs),
+ 			offsetof(union MESAPI__INV_TLBS, api_status));
+ 
 -- 
 2.53.0
 
