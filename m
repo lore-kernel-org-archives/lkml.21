@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797894136;
-	b=bmAWmbwYxp8XkpiPuumCgbGdRZ74cd5Qlf1lVW1kE6FGw2tAIwm7NPnTSJ3Amf1bYtjz
-	 ipIRudQF3V6vKijveU1bJJqqThxZcMBeLiEm1Ld2GPSnjHdsvFczPShXZfV9otMmqs79g
-	 USGdnjzraPp0SV3RE8u/JbXtU7wx55ANIhNDMHQA3ypiO/RpYk8S72GrpNcJuwyFp4P8R
-	 eHunwYqW8acGcQJGpod+2sRGvh12Qk5Z+nAOFTSqONshCbchgirw1NytnQlCZzuFM78WP
-	 yboPqt5UXsItf03qlPbYAJphVdXhXAUXDJXYMgqVg1iEAl3hG9xGz9O8DoSJFemulNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797894136;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797894288;
+	b=yaVAeVf3ZB7sdwjhrFErpiL+ahg93yZkgbcqgoVivOxchS9gRQEo1gi5VTnBBkyueO1U
+	 XuV0MtDYtHhKM7PPJyN8Lbt43BjeBIxYQZZdlaFhfzaBP2tEIZVFrVIKWBHp39iuyKmrV
+	 kU3vjVGl5RW0HyCA7kKgxJadT5rBL0f74THQB6QCL2N7IMsxjgjQBgbf7oOmEmr5xRSCi
+	 f7UZmUWK+R7fuCUz2u61fXBYpqK4JFmr/3I6jsHpcQkZpynQBdcS1VBQ7rP4QPfkhugJc
+	 YBku/gnWitvt9Fw2ild6M2iwLaT+4o3S2DTxgt3ckrd/fYkBGwbDThDor8R09Ey+cxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MHTYXFWHd9M4TchBfQMDeR4c6X56+fqv9eB1zhgasco=;
-	b=pAffB650UZ17F90VmZBo+S9bhrs71/seWRRWam0YVOXsuKUu8okQREq9WnvpE89Ix+TK
-	 ZwdxzPuhcbETOD9VRNFtNYqzbDR1+GTXPfZq6A5WQ13N3nlt0gJQiP7XgOJL4cnJD1Sca
-	 PXibUzV0SdNDAnOi3ZxYJTr9oqL6Nd/UmZvmtFyU5Vp259H9oDdLWS64WrxU1DaaZonhv
-	 ZkK9Rca2KL5HHBjDUERWnXpxRo991D3bxsZHp3c+67GB3aNZzVBOW4+JCL8SzbHwfG3g2
-	 TehYLXCCJ2LCVmyEA4b3DDeafvRnIejMCcIko1opc4oeEUa9Pu/zEeFQcH/5FfMmN1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tdStqaNp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=HWwuVSx3omoV1350UJpKxpI3ieY6YpbEavRSswDjPjk=;
+	b=BOCTDUjRlHOTGFUIs6p9eLrxOaZsaUCIAAorDN/UeM2GhBYfaFAqFUTKI+ngTW5KcV9I
+	 mN7l6AoG3bwbRK/fSXT+nQjeX+bvJDmmEMXca5Qc3D19yUUe8beLE74ldKQ+EyyBlcOBd
+	 kN7NT+UJI6oBfn1bgOatEK34lQRE9bjkMAWdvTqcJWxdodQ4hMsO43MmbWVbwQCSGCiob
+	 a5KMQvAixZ02M8+N1EVDJ2YEIzucqSfTg81petef7ZAVEQXxLrFhDcBWm3HMBVEtntCIc
+	 jJyiBPC8myMX/mMAOsTYijk3zX2VRwueAsrLOYVGxb9cvBIxRnvbnXwbc0xykU0RNJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=odSQzYpz;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7FA606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7FA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA80606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA80606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tdStqaNp
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f9938cso110865c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:02:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797894135; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CxGXuBXHbRqd0nvUKifFSfXUEigdguJIwegiZKdoPagpuSOvMonlPrTMIsW0CgjEn7
-         +1BU8sqnDYSt+bbFpYfLAant0r1Vk1PWXlHD9NBxIAuB0L68TzqQqtmzYLWY7GiKG0uM
-         FpSPvMYeQeayxjo7st5U7fY//QurvrO1Rt2IBmqDmfqLvVPEPiwq0OHzwf1ZYm6K9Kng
-         QfF+ZEn6E0s+oPoE5zkuvJk9AYN9enOhTagZ5O6LsIVNikG5QES0l1YizcHDC/Q0BZ3O
-         CQWrrDt979tLiSgumrXadMxDCG4dZC1oYsj+icFohnOKKtpGHz0Mi2h2/rdTVHP0DlWu
-         dmcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=MHTYXFWHd9M4TchBfQMDeR4c6X56+fqv9eB1zhgasco=;
-        fh=mxmDNQwX1leSKKubw7NnAwXNqhfBQpxd14cksC3ILGQ=;
-        b=Pyv58o2DzXxEDr5kCECmuqHpTln17Uel1svX1OgbrOp7oy039K/Wfa38EkOeKO2ACU
-         7R04nRualLNPsDbwkvKSCJqa23JBK03CfLp72JiikKf8nrX1C3BGKhdKgDBEAOlB/0gG
-         JYRWpLa5i7RI++MQmXy7QeVJXijMWmE2klpvE8z1mIvWTdxdd5XXDNeQPS8yrFteuKQb
-         ol6Aqxu9YeADptK/dekzj1SXNclhDi0R6LYD3GmBCro3UdhNvvbuw/s8SjLxcbHZmYVt
-         vLuWmzlos2fdNABz0mdc3L82Qhxr6LBJogfjy58MP0ed5AyB7ezOKkKniCpNfVAfHOmB
-         HNmQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=odSQzYpz
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4d28f75d62so41081366b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:04:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797894135; x=1798498935; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797894286; x=1798499086; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MHTYXFWHd9M4TchBfQMDeR4c6X56+fqv9eB1zhgasco=;
-        b=tdStqaNpZnAemaFVw2bibOGmpvxKMU+yMhg8Py4pJsXWi38HcYEUdzwMTVxiQAxvuE
-         y1KUcKgPERID6KeO1mPlpD6znT/uVbmNWqeKQBEkTAq9LJHqECssBkE1NLTlYeKW2pvi
-         Hr8FGCspAmOIFQtmZzIfTNRr9Vwei20O/Q/aC91n/7fLk4tgTQZx+piTxUsYsPMuEAx9
-         1ERCiaxpYzAZnkgBhE5DKedwyyrbZkdyZbESt/i5KnFXiGNC7RJRJM8oLMvySy5cYp/9
-         Oer58k8X8nb3HUaNaQpld0P7YxxpW5KPa+zkvAdR+WVyfyFenBA2FzYeDDTMqJG3Dppe
-         MEWA==
+        bh=HWwuVSx3omoV1350UJpKxpI3ieY6YpbEavRSswDjPjk=;
+        b=odSQzYpz+wDaqXlzFKaiXH75k6FmJMYPfci98LM2iHWYNMdk7QTO+oDdXbNZ5n2sBk
+         HopwbuzfPwNe+Zzd1/qJb81oN14wvGNKp1VYvgSaEmo2rAliAzCl9eVL8UPAUnum8pUQ
+         F0PWQgSLQeY7EdxJXn9ROncL0VLh0+kAkCu3OWruFvM+Sp0uKcyy+M1TI7lwfx8uOXmd
+         w0v4YJhfouJPHZZ8lEyO37GTV+BRc27uYNfpv65DzTn3/mPVYUsatd/RbdT/Fd8RY8Ql
+         tOZxi++5yhS/HhymlNwGjZLSAQjXm7Xh+9DlGuwGjjX38HL2l4koYd0gcxdnFs/ltqv/
+         UdCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797894135; x=1798498935;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1797894286; x=1798499086;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=MHTYXFWHd9M4TchBfQMDeR4c6X56+fqv9eB1zhgasco=;
-        b=jOlRsqrLrrD2lhQSgz3zIUNcSlc1TGwCJQb+Zi7mUlJNBagpAvzbtWD5WPVgmdZr0H
-         HUTclPkNtcWd7/8zvqLZ4uL3wcKpg+gWSXRficiqRTSc9teN1btHs4Rfrm6//dbaDoXZ
-         Xl8ez2TFHGm2/tpco1ZJ1ssVwieOBunQ/rDWz7UdpI78m8DiteyPkMohEXr1i+aUCk01
-         d0sdbBhe7jk5oNH0hCq3qn9+dgV2zMBCKMtRoX3nq8o1SRis+ytXZiYHGrATJlba0wTz
-         dpt8tJIvUAy2/MDT3+I9bkVldNHa//Cp57jBnABG1eclmjAf3viiVmVy3/Iv829lt2vD
-         MnTA==
-X-Forwarded-Encrypted: i=1; AL+hErFuX4YhiBN9ctqvYL6NXdt1XMWAX+E0GwYksqf+nMDq1BUdT5cFhfZUKNauBmWYaRWhMLaSV/j0mmvGPWc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4IhLrJj39b3xyTl4nEc0BvmkEnTwQl74y/7ZiRTrnt9arYzet
-	Cc8MsyWinlRsnO6JZVKK3UrElYnmoj7ipTjGnZsJndqmOQzWRiqk9UShMYBNEyHDIslI5cUEjtS
-	OyaL7qTnqFMFk1Aj1kM83/DTNvsh6UuM=
-X-Gm-Gg: AZFdTZfS5Mv8FbEPjRKMdtkzSiTz8aLupyt/VmMTM/04iPZY7lsaV8r27aR7wmOm9Eg
-	XeBAdRnormgIAILlLnaqfZrtdFcGm5Xu2dUp9bQyN4DjQMogsc7oeyU50eOuYd0IsXVRHqm90ma
-	+eyAwmBUQYK1dzOJvwFN89ZBRS61DgAa12fL9em3Ef+FzTmIgRp3YYWWZgHWvHWxF0fIsw+qCvQ
-	ySAQgqduAVKoYuSgC2CLpuv7ldaXgojIJaVHw7a7d6xAQJja6EFS521friUXiivAU620shT7J3Q
-	ztWVT0kiDTvfGhkRvN1b9RhrUsp6ICtrb/M28tIsmTv4zxjDbISFYmC7Nn+dzYWZPKTzu4Mjfig
-	Npq9Bh5ZKBU4CmoEiGlLEf5B0daZcjigfniyuNi8gXwNUzIJsGO5bwXktQ3hYThBtnIE8tRIxy+
-	7KWgU857tBOkLPX6w=
-X-Received: by 2002:a05:701a:cbd6:10b0:1b8:fd6c:9cf1 with SMTP id
- a92af1059eb24-1c9b5bfb285mr87862c88.6.1797894135234; Mon, 21 Dec 2026
- 15:02:15 -0800 (PST)
+        bh=HWwuVSx3omoV1350UJpKxpI3ieY6YpbEavRSswDjPjk=;
+        b=Mc6JuIooxqyQUNYJKbwv1YeVvzXJGCNrCmG/BoKEyotCR35+bHJn/OEQpdU936XzVw
+         ZFBCSxrPmgVFxZXw1rc7KUghZBOaYtVIU+FNfSvx6MKXCFwMm/5sryUkyDYf967nQvsJ
+         CSI4Ek3gwB74WBUe5PtH0yfM1OJTyKbfZq7u4ifSq1nOtJd4nBaUUht1tdz3P20MRQry
+         +UdJcPWD4En04LtmV5IgdKKBmr3apQng9pHYy9c/79YApHAQuDH9KJCV7Kv0S0XAGw8O
+         3bwrRsD8irD+h1SWpK3pO8t/kSvYwHpA6pBiRNUAoJh96rcZq9A/7V0NFBD4LRJRcwdb
+         uodw==
+X-Forwarded-Encrypted: i=1; AL+hErHgZ2chPKHX2hfw3OluLnKulz3IvaJ8cW1i0VIfON3sVtaacP1Y9Q95vnBfAvefgci//QrTFhhWGbPDUio=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqdpKS+axwJTPrxFhGY8j7YHsKkeG4sqcR418jSyzpkuLc/cNs
+	dAi//J8oLf6L6UWrouOR7DZVcmo38KPXo3q4aDWIY7mxzV4zBHlmGDfxZUcObRww0A==
+X-Gm-Gg: AZFdTZeRtzjXsTR6eRisnEZJq3TBXlynQSg4HtBlvzJI4QKzCqNAkxmS53MxxR18cIX
+	OxM89zL8J5oBXgGUJByqHNmg8iW2mEXz5dMGjt6oruqPLJ6ZFGhFBgjr4I/qJB5nKAUkStRkNtf
+	J3n5wW5ThgAYLaljt1MgOg/6VLXOvGl6ak9e3onEwE4Hcp+f73jXklgYixtGWKWIcmDuZNYhYuP
+	w5EJQpsNshWth692zWxNRiPO2gfXndk/NADia7FrKHNYA+bS+0oDchySkCqxunBD8WvysgW/Lmk
+	Nl0mZXVeDjuylifP3zBTPjtkJprKLdHMAmeo6Ut3nu32pjGhMawOT9kSmLBG9Byx61ItyNHEzjL
+	kMd8LIu5dvmeU8F51XtSXvhAfP8+YJeu4yRLlq+v54dLt32CwD/SvZG4JfqTv21t+xjri4UzWXU
+	A0VEiZuykk/K8J7fpDUllmEBsPdwnsTWM200imCBosY8GApbc8bbMos4XyTe4uB+VzTQKaael3G
+	XFDBmL9vkpLDI8xqHUJqNgeKVSBmM5WgZvXHceFXwzLltSpzcdQp4HaItc/PNjrBWiR2OQ7P7LB
+	nV2hfHlyrGeHCtR99R98NVqrC7B/ASeSZvNpEVndFCowl2J/BU6oRAkXS724+6wmChPcvgfc852
+	TDUnc17KFM7oSDNQ9SuYQ
+X-Received: by 2002:a17:907:940f:b0:c29:5d41:dfe8 with SMTP id a640c23a62f3a-c59ea82f1b7mr30366b.43.1797894285733;
+        Mon, 21 Dec 2026 15:04:45 -0800 (PST)
+Received: from elver.google.com (124.100.205.35.bc.googleusercontent.com. [35.205.100.124])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f33absm193399966b.37.2026.12.21.15.04.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:04:43 -0800 (PST)
+Date: Mon, 21 Dec 2026 23:04:39 +0000
+From: Marco Elver <elver@google.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+	Alexander Potapenko <glider@google.com>,
+	Dmitry Vyukov <dvyukov@google.com>, Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>,
+	kasan-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] KCSAN updates for v7.5
+Message-ID: <aymwhz_v_qd5ztHg@elver.google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,95 +98,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "jroose@gmail.com" <jroose@gmail.com>
-Date: Mon, 21 Dec 2026 18:02:04 -0500
-X-Gm-Features: Aa3M54qo_6AkioUKqK6ueBZiN4OEgdKi_1Ciu1yVbjApfyfS2kjF3T3x9Es0DzE
-Message-ID: <CAAZKT5A4RDdvm20xsKiorQ5dZybf-WbnisHuDY0T9_8V4SaiBA@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btusb: Don't use LE Coded PHY on Barrot 33fa:0010
-To: gocoelho@gmail.com
-Cc: ernesto.salvetti@tambosi.tn.it, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, marcel@holtmann.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.1 (2026-07-04)
 
-[Disclaimer: This comment =E2=80=94 as well as the troubleshooting, runtime
-workaround, and summary below =E2=80=94 was completely driven and written b=
-y AI
-(Gemini). I am not a kernel developer and have no idea what I'm doing
-under the hood; I'm just some guy who bought four of the same Barrot Blueto=
-oth
-adapter from Amazon, threw Gemini at the problem until my Xbox
-controllers worked,
-and wanted to pass along the resulting notes in case they help.  Let me kno=
-w if
-there's some way I can help.]
+Linus,
 
-Hi Ernesto, Guilherme, and linux-bluetooth maintainers,
+Please pull the below KCSAN updates for v7.5-rc1.
 
-I independently ran into and debugged these exact failures on two separate
-Barrot 33fa:0010 ("USB2.0-BT", bcdDevice 88.91) Bluetooth 5.4 USB dongles:
+Many thanks,
+-- Marco
 
-  - Host 1: Ubuntu kernel 7.0.0-42-generic (x86_64), Barrot HCI 5.4 rev 0x2=
-02
-  - Host 2: Ubuntu kernel 7.0.0-44-generic (x86_64), Barrot HCI 5.4 rev 0x2=
-04
-  - BLE peer: Xbox Wireless Controller (045e:0b13, firmware v5.09)
+------ >8 ------
 
-I'm glad to see commit e11fc52c7a72 ("Bluetooth: btusb: Don't use LE Coded
-PHY on Barrot 33fa:0010", PW_SID:1247207) was recently merged into
-bluetooth-next to resolve the 4-second 0x2041 timeout and USB disconnect
-loop.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-However, I wanted to flag that patch [2/3] of Ernesto's earlier series
-(PW_SID:1197748 =E2=80=94 "Bluetooth: hci_event: Don't drop LE link on busy=
- remote
-features read") addresses a second, distinct failure that we also reproduce=
-d
-on 33fa:0010 and that does not appear to be merged yet:
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-1. Extended Scan / Extended Advertising interaction (0x2041 -> 0x203b/0x200=
-b):
-   - Like Ernesto reported in [1/3], when we initially worked around the
-     0x2041 hang by setting HCI_QUIRK_BROKEN_EXT_SCAN, le_init2() still
-     issued HCI_OP_LE_READ_NUM_SUPPORTED_ADV_SETS (0x203b), which caused
-     subsequent Legacy LE Scan (0x200b) commands to fail with 0x0c
-     (Command Disallowed / -16) per Core Spec Vol 4 Part E =C2=A73.1.1.
-   - Commit e11fc52c7a72 avoids this for 33fa:0010 by keeping extended
-     scanning active on LE 1M only (HCI_QUIRK_BROKEN_LE_CODED), though
-     [1/3] still looks like a genuine spec-compliance fix for any adapter
-     using HCI_QUIRK_BROKEN_EXT_SCAN.
+are available in the Git repository at:
 
-2. LE Read Remote Used Features (0x2016) returning 0x3a (Controller Busy):
-   - Immediately after LE Connection Complete, 33fa:0010 initiates an
-     autonomous Link Layer exchange (e.g., LE Data Length Change) and
-     rejects the host's immediate HCI_OP_LE_READ_REMOTE_FEATURES (0x2016)
-     with Status: Controller Busy (0x3a).
-   - Because hci_cs_le_read_remote_features() aborts the connection on
-     0x3a, BLE pairing with the Xbox controller failed immediately with
-     Status: Busy (0x0a).
-   - Bypassing the immediate 0x2016 failure via a runtime kprobe workaround
-     resolved the BLE pairing failure cleanly on both rev 0x202 and rev
-     0x204 adapters.
+  git://git.kernel.org/pub/scm/linux/kernel/git/melver/linux.git tags/kcsan-20261218-v7.5-rc1
 
-(As a separate userspace/SMP note for anyone testing Xbox 045e:0b13 BLE
-controllers specifically: with BlueZ's default Privacy=3Doff, the controlle=
-r
-also stays in rapid-blink pairing mode and drops the bond after ~60s unless
-the host distributes IdKey/IRK in SMP Phase 3.)
+for you to fetch changes up to 88e55a4470381dc32f28fb0a116d7de079a8f748:
 
-Would it make sense to revive/rebase patch [2/3] (and [1/3] for general
-HCI_QUIRK_BROKEN_EXT_SCAN spec compliance) on top of e11fc52c7a72? I bought
-4 of these adapters from Amazon (at least two firmware revisions, 0x202 and
-0x204), and I'm very willing to test patches or collect btmon traces on
-them if it would be helpful.
+  coccinelle: locks: Add must_hold.cocci (2026-12-07 12:50:27 +0000)
 
-Reference links:
-  - Merged LE Coded PHY fix (PW_SID:1247207 / PR #1410):
-    https://github.com/bluez/bluetooth-next/commit/e11fc52c7a728fabf130adcb=
-8f87d002b5273477
-  - Earlier 3-patch Barrot LE series (PW_SID:1197748 / PR #1035):
-    https://patchwork.kernel.org/series/1197748/
-  - Patch [2/3] (0x2016 Controller Busy):
-    https://patchwork.kernel.org/project/bluetooth/patch/20261031-barrot-le=
--fixes-v1-v1-2-30e2089882bf@tambosi.tn.it/
+----------------------------------------------------------------
+Kernel Concurrency Sanitizer (KCSAN) updates for v7.5
+
+- Enable KCSAN instrumentation for Rust code on x86_64. This allows
+  detecting data races in kernel Rust code as well as between C and Rust
+  code. One of Rust's goals is to avoid data races, but verifying this
+  holds true where many primitive abstractions interface with the C side
+  requires tooling support.
+
+- Reset per-task KCSAN state on fork to avoid leaking stale weak-memory
+  reordering state into child tasks.
+
+Related, but not strictly KCSAN material:
+
+- Add a must_hold.cocci Coccinelle script to find functions asserting a
+  lock is held without a Context Analysis __must_hold*() annotation.
+
+----------------------------------------------------------------
+Marco Elver (4):
+      kcsan: Reset per-task KCSAN state on fork
+      kbuild: rust: enable KCSAN support
+      rust: kcsan: add KUnit test for data race detection
+      coccinelle: locks: Add must_hold.cocci
+
+ Documentation/dev-tools/kcsan.rst        |   7 ++
+ MAINTAINERS                              |   1 +
+ include/linux/kcsan.h                    |  10 +++
+ kernel/fork.c                            |   2 +
+ kernel/kcsan/core.c                      |  13 +++
+ lib/Kconfig.kcsan                        |   7 ++
+ rust/bindings/bindings_helper.h          |   1 +
+ rust/kernel/Kconfig.test                 |  11 +++
+ rust/kernel/kcsan_test.rs                | 137 ++++++++++++++++++++++++++++
+ rust/kernel/lib.rs                       |   2 +
+ scripts/Makefile.kcsan                   |  13 +++
+ scripts/Makefile.lib                     |   3 +
+ scripts/coccinelle/locks/must_hold.cocci | 149 +++++++++++++++++++++++++++++++
+ scripts/generate_rust_target.rs          |   2 +-
+ 14 files changed, 357 insertions(+), 1 deletion(-)
+ create mode 100644 rust/kernel/kcsan_test.rs
+ create mode 100644 scripts/coccinelle/locks/must_hold.cocci
