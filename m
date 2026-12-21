@@ -1,68 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847830;
-	b=VQ8ztOPKk6xiMJX69l3UoT05wH43zKUg4PMCsRjs4fvuMXKboNTnYocZKmDN+S0JBvjS
-	 ygv2cl1Ce9FN7aMNFQxVwJ8KxojtH1oo6Id5zQdPoLCJWbcqPSr8rUZS/UW8dRG2VxBPP
-	 C5kok/Zs4BnRMZsYCCqweQxl0PkjH66hDokIlEXUwOTQ84jnnH5L+PAL4jI5XbFcaepUL
-	 aK1Yl8uND1cTlOpHJi/ylD6bAwO3sYLIiK6fzemnf9RQparLlZB2idThsPS5gm4C2HNVk
-	 TXaLuCeD5Z2vajNzbnIL1LZTFOAO6gJkiUEuZDDkIOrKMxlURZUNx/EGsF3Lp7Jl0nA==
+	t=1797847833;
+	b=WQXAo+OWLRuuh6Bqpg6+qgNvM+zQgFVLLhWkB/VtKqEgTIeYWnP9U9hmjmEB06y9xBXR
+	 JIAYZ8mnAUTXYD0uDN9VPns/8TPxiTz9kJnsDY5QYrIkB6FhBNlCLwlYBs9tV4JYs1W/7
+	 ZM6fxR1zEo7AYZ01OHZLwIfbVHrjVkVvm97PxeMt2Puu3LL1k0YTko3ZeT8B9/rFlyb14
+	 vBPrUqIKnUVXgfQbB3ScZOZ+ZSuJgi76pQfXpDs0xkN2VXgtKJyo4+N6PYvjG8gfhi/9Y
+	 Wnojmq2/5hjnCq7cMfkGEfPZPRck+YYbvZxMz7UE7xQw1rnf5vQUr8bDp7H8ODySbcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847830;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7SxrenVhd7rHHQ6B4Y3YEcL3oSPl/D7u2PmJcSYystA=;
-	b=umt2KoE0ou4iY/r/mTV8Xx+jewJhItF3gdvSMBQBbK33BwkK57rAzwXTEh2Dciohv5n6
-	 QiN9OhnWTqWSu7i8aij0PP25za4gXgLsHrUSvl30BJjfRgRhYMfckX9Sbldu1DHfAyVYh
-	 HwlgsddkSPbng+G8TL45RAghiyQLc1JnbcBSDRVDrwRCCHQ58qRsZXb4xeEfXMswBwtPi
-	 ptYr8n0lFO+1HwJ3Yz77SA+T7wEZ81r+FRFYTHXNWL311hBTxCGKgPhsuMADeKTFSj8YB
-	 MbPNQKFvIyRMcAJa+SOnFxXUxCMeBAGa/ot12If1MLAZ+wDoYpM6rUWtT1jf/j+PhCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847833;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vLu9m4OBCqg7fppfZN6RGvQ8vJa5KTnxF5a3x40k7LY=;
+	b=Y0SmhS93eHRUldDt0+dSUBTpvkVOVIvuaSYSjrfMk4rPgsXWs+m5uWe8mJhee6aR4fEC
+	 rsXqlzs0JuiKkhZwYQ8TF0k3SlOOTcLdbPJrpwgmkkMCJJ0Tz3KLhV30q0du5waukWN0t
+	 0F2br4TP2OemQn5i8lCyRu9pJYPXzGGSEmKmmEc6G9JNRumhcA9V+54dOZztYpoNGL8ID
+	 qpoJKHlHI5nbKxPoeydaIKrmsvpDZ/yOUumAfTxXemqq4JUCxbN39v6pPn6M16mtO4aU0
+	 O5EX9d5Oi49FH4yZo6iShR1mYUtn9WAY6FLiLJ/rrQTHiIBzbU0DPz0n18Bkfv7ECZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMvo4rFG;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D089606A33B;
-	Mon, 21 Dec 2026 10:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D089606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMvo4rFG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7S
-	xrenVhd7rHHQ6B4Y3YEcL3oSPl/D7u2PmJcSYystA=; b=hMvo4rFGA213coy1lV
-	Cc7zs1G728ECWQvM4J6nyPDq2BUgzlupMxNxsBIYf+6zAx5B5C7mblcBYBB7AEZH
-	/A4tXlDrFzhc5IdfHdwOf1mYmDmQ0BQjo/EDtCqsBGG1QM9ve1+KEX07v9hj9sv9
-	bpIsPuUms2EkZiSzhJpFQIBy4=
-Received: from atx2 (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAX9xLJ+ihrtmIKQQ--.29301S2;
-	Mon, 21 Dec 2026 18:09:24 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: jason.wessel@windriver.com,
-	danielt@kernel.org,
-	corbet@lwn.net
-Cc: daniel@riscstar.com,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	dianders@chromium.org,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	workflows@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	evers_chen@163.com,
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: [PATCH v3] kgdb: Warn against sharing the console UART with nokgdbroundup
-Date: Mon, 21 Dec 2026 18:09:13 +0800
-Message-ID: <20261221100913.10712-1-evers_chen@163.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3D4606A336;
+	Mon, 21 Dec 2026 10:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB3D4606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: be163502fd2611f19a56ed5b684f684d-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:4bf453a7-2905-4f53-be9f-6a106d62dd40,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:b6b209c0fb7739dfddc557a8738860ca,BulkI
+	D:nil,BulkQuantity:0,SF:80|83|102|817|865|898,TC:nil,Content:-10|-8|-5|14|
+	50|99,EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
+	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: be163502fd2611f19a56ed5b684f684d-20261221
+X-User: aichao@kylinos.cn
+Received: from thinksys.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <aichao@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 110168178; Mon, 21 Dec 2026 18:10:26 +0800
+From: Ai Chao <aichao@kylinos.cn>
+To: perex@perex.cz,
+	tiwai@suse.com,
+	zhangheng@kylinos.cn,
+	dnaim@cachyos.org,
+	damien.dagorn29@gmail.com,
+	kailang@realtek.com,
+	habilerenturker@hotmail.com,
+	sean@starlabs.systems,
+	songxiebing@kylinos.cn
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH] ALSA: hda/realtek: Use pin quirk match for Haier Boyue G42
+Date: Mon, 21 Dec 2026 18:10:23 +0800
+Message-Id: <20261221101023.2609389-1-aichao@kylinos.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,56 +76,57 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAX9xLJ+ihrtmIKQQ--.29301S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DKr13Ar15Kr1DXw1xAFb_yoW8Aw15p3
-	4DKr109FZ2qF98J34vy3W7WryUt34kKF47Kry8Z34fJan0gw1Fgw4Sq34YqF1UWrWxta4Y
-	qrs0yF4F9FyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pidWrAUUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7BXY4mso+tVMlAAA33
 
-From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+> [Severity: Medium]
+> Was switching the fixup from ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS to
+> ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE intentional?
+> ...
+> wired there; otherwise, the commit message should explain the change.
 
-With nokgdbroundup, other CPUs continue to run and may interfere
-with the debugger. In particular, sharing a serial port between
-kgdboc and the system console can make debugger communication
-unreliable.
+Intentional, not a regression.  The codec dump confirms NID 0x1a reads
+0x411111f0 (unconnected) on the G42 -- both init_pin_configs and the
+live Pin Default show it.  The previous fixup,
+ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS, borrowed from the Acer vCopperbox,
+was over-applying: it forced a line-out onto an unconnected 0x1a (a
+phantom node) and redundantly overrode 0x14 (the BIOS default
+0x90170120 is already a valid internal speaker).
+ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE touches only 0x18, which is all this
+machine needs, and the 0x18 headset-mic-without-jack-detect behaviour is
+preserved (AC_DEFCFG_MISC_NO_PRESENCE is bit 0 of the misc field;
+0x01a11130 has misc=0x1, so is_jack_detectable() returns false as before).
 
-On a four-CPU RISC-V QEMU guest with roundup disabled, GDB failed
-to connect in seven of eight boots when the UART interrupt and KGDB
-ran on different CPUs. With roundup enabled, all eight attempts
-succeeded.
+> [Severity: Medium]
+> Can matching subvendor 0x10ec in alc269_pin_fixup_tbl false-match unrelated
+> ALC269 laptops?
+> ...
+> Because alc269_pin_fixup_tbl runs before alc269_fixup_vendor_tbl in
+> alc269_probe(), a false match also preempts vendor-level fixups.
 
-Extend the existing warning to highlight this limitation.
+The concern is valid in principle, but on this hardware 0x10ec is
+unavoidable and the PCI SSID alternative is strictly worse.  From the
+alsa-info: the codec SSID is 0x10ec0000 (Realtek's default -- Haier did
+not program a custom codec SSID), so a pin quirk can only match on
+subvendor 0x10ec.  The PCI subsystem is 0x1d17:0x3288, the Zhaoxin
+KX-6000 HDA controller's default subsystem, which is not G42-specific
+either and is already false-matching in the field: another Zhaoxin
+machine (0x1d17:0x3288 + a non-G42 ALC269 codec) picks up the existing
+SND_PCI_QUIRK(0x1d17, 0x3288, ...) today.  Reverting to the PCI SSID
+quirk would preserve an observed false match, not remove one.
 
-Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
-Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
----
-Changes in v3:
-- Integrate the serial port warning into the existing paragraph
-  and omit the specific failure mechanism, as suggested by
-  Daniel Thompson.
+With both SSIDs generic, the pin configuration is the only G42-specific
+discriminator.  The pin quirk is registered with match_all_pins=true, so
+it requires all four connected pins (0x12/0x14/0x15/0x18) to match
+exactly (association and sequence ignored) and every other pin
+(0x17/0x19/0x1a/0x1b/0x1d/0x1e) to be unconnected (0x4xxxxxxx).  That is
+a much narrower signature than the Zhaoxin PCI SSID, and it does not
+match the non-G42 Zhaoxin machine noted above, whose codec/pin layout is
+not the G42 one.  The 0x10ec subvendor is the real codec SSID and cannot
+be narrowed further; the discrimination comes entirely from
+pin_config_match().
 
-Changes in v2:
-- Move the warning from the kgdboc documentation to the existing
-  nokgdbroundup comment, as suggested by Doug Anderson.
+Net: keeping the pin quirk with ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE is
+the right fix -- it both corrects the G42 fixup and retires the PCI SSID
+quirk that is the actual in-field false-match source.
 
- kernel/debug/debug_core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/debug/debug_core.c b/kernel/debug/debug_core.c
---- a/kernel/debug/debug_core.c
-+++ b/kernel/debug/debug_core.c
-@@ -131,8 +131,10 @@
-  * If you are debugging a problem where roundup (the collection of
-  * all other CPUs) is a problem [this should be extremely rare],
-  * then use the nokgdbroundup option to avoid roundup. In that case
-- * the other CPUs might interfere with your debugging context, so
-- * use this with care:
-+ * the other CPUs might interfere with your debugging context.
-+ * In particular, sharing a serial port between kgdboc and the
-+ * system console will almost certainly be unreliable or broken.
-+ * Use this with care:
-  */
- static int kgdb_do_roundup = 1;
- 
-
+Thanks,
+Ai Chao
