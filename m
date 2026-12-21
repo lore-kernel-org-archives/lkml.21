@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873685;
-	b=o7Z8u78VAP1G/fxO67etHbmjCAgPOSlShGwJZu/S2WaBbQ/DWBx6upRDK6nuXMxUdyuE
-	 qDOxy8N7Tm04MIqaIE7otNvaZaD+l1e3H3tNq5YP7UFlijwXrQyQ3ngiOh/7cno1e1yXS
-	 p7YWGSYRRdI2KXGes88aRTOSf/uMJjQvMI1Sg4prpUOk1s9JR4f3e1lBCKsJCHy+Pg4s5
-	 4SLRyXDEjOWOLNR7CPJbMU+DHvdv6bjuLl8UoCRoYgcABtUHW0z22NP0c8U3N757lU5+G
-	 rr6+6jdgo0hhUwnDsRTznPkaWW01D6PZ4dz38m/9tXzeI1iYvSpws7sX+oMZvGCGAqA==
+	t=1797873686;
+	b=Z1erqOObAPDTCUo9ULu9n/DGOXsTnxCu3D4x80TtBvswgo+dNdYCZPoxkLmQPBL7zrW2
+	 jkOq/BkZh1vHDU14axFOCkJGbdKsJkf6MoHOl+8XqTRgNjb1j023Rhj+DmnIkN8bHRzQs
+	 h/vRjt6G5qjjMYcGy5CMIsTok235YSnp7LRRJIHxyreZNzUNvMI3XpBfvNaWhoLvC41bU
+	 KH34/Z5jzd/WcPTL4ZQa8X8mUVLYI6DFeuvqcaL9FJYlLBL6zLwdmiJM/bHC5ZuKp/50z
+	 LJiXEOtzEPPY83yvxJrDI/oIn2cdO8bwnSad/wMXIA02tIlem4R57nv6s8sRRzyokzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873685;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MG4JUuvZ0xY+HP/fWViaOtaqnlP4huTaFq9M4pamklk=;
-	b=JnP2ADsd7e9St01bFehn9heX9oTZTkIRmsdiidMrvaoD1e2c6+p0Xwu0cDWSwcWq0aoQ
-	 RTVyS4+KiPgyaeFoGOY0vyydxTQhAnJx40j8+aRJDrdbXqg0AKWLTrFzsaaqlVRWgCXiM
-	 TPKTJMoyIIdccps67K+TMsdaRUaLhtWrP9gHXCgORxYPEdQQULeVUpQpjUHBisFkoZ4kP
-	 mAArBm+UyoEabZ02eh6yIbbAdxi697/XUfhh4YCmmPsir7SJZDjqy1sA+QZMdDKMZdym6
-	 ndbz7bG6dyQwr+O8kTaW7rVKw1JDZrwStfArEoR4Z4OH+HEkvq76mCAhPhEk8iTM29Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873686;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=UeCROs7lUD0c2ZYKlYb6GC+Br31bToPxgN2A3JgO5cw=;
+	b=nKA12elzI/D2/z4DsTfyYKfvFOtg+VPOCqzzw1p/RHg7tqkgZHWfYNeryMGtmh6Iv/8l
+	 cDF7KTEV3Wb0VXYjfR6xFbuuSPqPfimwwYtqKlYYndfdw+bjNgU8Eos834QEUBoWkMmKD
+	 X7pMSguEhQvG5RF4Ow00X1VXk7RX2SlvnlwWOnCDCG6AT1W5RpJJFXER3YaavGspjxzWT
+	 VYgh7Y2uf5uwtTl/xSWKQStyYwOTQeXS0eoPJ9PO6bgWIqgVAn6prS24ioUf2MdbNF9Jo
+	 O9B2Y0SfsdqQhJEmp8KV7dAM60j5rcW1/s5ehsGJjwjDwwH9KAJ9bGzLPk7A6fIKdNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Yi6Esg/+";
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0fhsoZY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAEB60A6F6E
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAEB60A6F6E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B2A606F14E;
+	Mon, 21 Dec 2026 17:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yi6Esg/+
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f5675d6bc8so37845ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:21:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873684; x=1798478484; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MG4JUuvZ0xY+HP/fWViaOtaqnlP4huTaFq9M4pamklk=;
-        b=Yi6Esg/+zJy13fKsmB+nubBCqJnUbKt0odgda5AcyQD+8rESKhojLUZBzfqgJAITrb
-         43JjLKTKSQDR0+ySLAJCzjnQ2Sy20CIOhkd2L7YiWvV1BbP14446QzHqw7aV94EdvA/Z
-         YqWxMEtoikl1dJZlmkcFd5NWKDfjrHNjF/F34FwVCSnKYkreN/GRjV0y1JkZb7dFP5ek
-         nyRfpwJ2rvrW1SI8DvoA/74RS5J8PHtgULLCHJl2syN+LmULRBUZKhdQZc+ql1dCtbzn
-         8eQ2YXUdWwDrMSbKIEUkeZIUlZ6gVqGwOWFNd6VOb02Tgw9pI2FKr+kOC1FwE1IbKb+Z
-         wPBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873684; x=1798478484;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MG4JUuvZ0xY+HP/fWViaOtaqnlP4huTaFq9M4pamklk=;
-        b=vTxrD3KU20j/msekep4z2zWqMcUo+eieQOGtR1poXGzs8rF+1qVvN3mSYQK+WpN73U
-         oEKDxiXygKJcTTe5ujOsAvtAyHTOYQHuczUXe65OJjoBAp7+hPpvjde9UdmgoeMTaIrS
-         aJRPROoEaxuMD8kG/HIvTeAbEER1a8E32gZfYPbWTDJLaz7Gtz3z0QktnM2HJgZnqPzV
-         0zNf2CIc+U/kqzpdsPOEohxUE42kalUuq0tCPpYTH27u0P5RqJ7n6j2/0TYp0Og1w7wT
-         SvOKK3NSjbNkvz6heTwv7dJ4JuDbytiGESRs64xB8wMeoaoO+rwVu7z0WxFBSdX55uqq
-         OfYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGq0eU6GZCtjOOdU7c31PCoDzDP1LlUu4dQPhytBOPkx1Dys3zgsy8ozmkFfc3WSEyiizvtEeR4SbR2GL8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVWqK3cju+s5sJrzXHdda44bMmfTRJS/eLR7ROj6yn0YLKzvqd
-	3JUcsd+gd4tDE/OvzjhCP9EAmw+0TBFmoKxm1+onAkGLzGCWOfEV99ww
-X-Gm-Gg: AZFdTZdtI1K7dHKN6RGo1n61rCrkIzS+oFSyXBp/KbRGQkTolo6FY94sJZxmaWF/XAk
-	z1+dJonGaD6BN0Z9NAMmaruwRx5edVXLC1SiaPoSE9pyxJ62aJAhnCltLAWXRkVepi0RZRoha9h
-	+DW++YUfstMcnPK6A4ZF5BNuAPz2N69cH5iKRVIbAfsj8ezEtfjeu5wxm4aqd2mQFDnuhsyCCzN
-	3iZHLB1auYGFmyPwJ4dKV5RvKnMdrcxAWz9GuF/dn77hLek7s/bRMv18i+vBl6wED3uxIxdAPl5
-	r6jFVJ4hvouR/tdDJkEZPNZuCwQR8V12IT+h4XWfkb5WDLgNcTxCMAGSxEmXxjAerfziGXhoVmY
-	HX/e+8uqoMygM8N86ommT32F7FjI3LgPerxJAA76qZsoFg6pRWeShms8WQfEZNWHUEqflK0o0gg
-	EcGgX3QMenWF0PJGpz8POQfoFTxvldQqJ3O4Uapm9TSFbq5WCcJgF2hLgFB/1JTOxvHLiSgrbG3
-	OJ9LvxN/5WIlUYoy2YIVbTgXzN88yQZB7tj+dZ1XF5usxjqRSLD16Lw8qPBcF5xz7J405ZnGxrC
-	Nao2BajQg0Vmskj9z9Rfg+H9meEs+ibgoWjG+WUXh5qmej9lbMqXL068jzNqSzjv3OT86zscRYc
-	RSYNr
-X-Received: by 2002:a17:903:41c1:b0:2f7:41d6:7994 with SMTP id d9443c01a7336-2f741d67a87mr25213775ad.6.1797873683627;
-        Mon, 21 Dec 2026 09:21:23 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7323c9782sm23867595ad.57.2026.12.21.09.21.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:21:23 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	guoren@kernel.org,
-	qingfang.deng@linux.dev,
-	linux-riscv@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0fhsoZY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C321F00AE8;
+	Mon, 21 Dec 2026 17:21:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873686;
+	bh=UeCROs7lUD0c2ZYKlYb6GC+Br31bToPxgN2A3JgO5cw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=g0fhsoZY2P0Ch7zOXrcB6II3OXIZBnjCvmfivmoGZxpEvYi9GTblS3HRjfUNaoGC8
+	 aRJAtHOaT1MsAbeueuKFjc5PpH7nIvJ9ezBcXxoy3MmIDpl0OzXjeUDhwQr4BZNEto
+	 do5o7S/BwG3hajvjPdzYpGxDrb1leZPk5tQqx1Q5jmV/WSZofg/ZzBWA5Wn12Bwi9X
+	 BvygIUKETUXYSkrqM5axnunTvy8lQIz7yA8ClLJpQCFsqwxDA7G9SYAF9fGhKkYgGx
+	 84EbjYje6OXXDpejs8ubhVo876J+9a5H5Qjxry8UFg2YyfWRCV4ZfvTZTla6/mPljO
+	 XvpmX9n43CNOg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Baolin Liu <liubaolin@kylinos.cn>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Sasha Levin <sashal@kernel.org>,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the C908
-Date: Tue, 22 Dec 2026 01:21:16 +0800
-Message-ID: <20261221172118.2870898-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261221160058.4581-1-matjss3346@gmail.com>
-References: 
+Subject: [PATCH AUTOSEL 7.3-6.1] fs/ntfs3: return -ERANGE for short xattr buffers
+Date: Mon, 21 Dec 2026 11:53:00 -0500
+Message-ID: <20261221171316.1184659-265-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,223 +63,237 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 17:00:58 +0100 Mateusz Trzesiński <matjss3346@gmail.com> wrote:
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-> On Mon, 21 Dec 2026 23:03:01 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
-> > It would be best to prepare a minimal test case so that I can re-test it.
-> 
-> Here is one, without IPsec. The board sends UDP packets in which every
-> word is the number of the packet, and another machine looks for packets
-> with two different numbers in them. An AI assistant (Claude) wrote it.
-> 
-> On the SF21H8898 (4 cores), 200-byte packets, 6.18.68:
-> 
->   processes  kernel               bad packets
->   4          without the patch    57 of 6.9 million
->   2          without the patch     5 of 6.9 million
->   1          without the patch     0 of 4.2 million
->   4          only th.sync.s added  0 of 7.0 million
->   4          with the patch        0 of 9.2 million
-> 
-> It looks like this. The words of the older packet are the stale ones,
-> and the border between old and new is always at a multiple of 16 bytes:
-> 
->   bad: words 0-36 of 50 are from packet 536945447, word 37 is from packet 536945480
->   bad: words 0-12 of 50 are from packet 25711, word 13 is from packet 25710
-> 
-> So it needs several cores that send at once. On the A210 please keep it
-> on the C908 cores:
-> 
->   other machine:  ./cmotest -r
->   A210:           taskset -c 0-3 ./cmotest <IPv4 of the other machine> 60 200 4
-> 
-> The K230 has only one such core, so no bad packets there may not mean
-> much. And if the network card snoops the caches (dma-coherent), the test
-> can not show anything.
-> 
-> > K230: mimpid 0x50000
-> > A210: mimpid 0x100d000 (c908v)
-> 
+[ Upstream commit f3b8ee6c05bed24a06192ea8e4cafcc06946c1bd ]
 
-Thanks. I ran it on two boards. The kernels had no fix, so they used
-the plain Zicbom cache operations. Both SoCs are dma-noncoherent.
+ntfs3 currently returns -ENODATA when the xattr exists
+but the user buffer is too small.
+Return -ERANGE instead.
 
-A210 (C908 mimpid 0x100d000), 7.4-rc7, Ethernet (GMAC0, 1 Gbps):
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-  CPUs     processes  size  time      received       bad
-  0 to 3   4          200   2 x 300s  179.5 million  0
-  0 to 3   1          200   120s       16.9 million  0
-  0 to 3   4           64   120s       40.8 million  0
-  0 to 3   4          1472  120s        9.6 million  0
-  4 to 7   4          200   120s       34.3 million  0  (C920v2)
-  0 to 7   8          200   120s       32.7 million  0
+LLM Generated explanations, may be completely bogus:
 
-At your rate (57 of 6.9 million), the two 300s runs would show about
-1500 bad packets.
+Recommendation: **YES** for 7.3.y. Commit f3b8ee6c05bed changes three
+return values and applies cleanly to this tree. It fixes a wrong error
+code that userspace can see, it carries almost no risk, and the same
+author's matching fix for the `fs/ntfs` driver (with a Fixes: tag) is
+already in 7.3.
 
-With v3, the A210 boots and the network works. I got 0 bad of
-16.4 million.
+## Phase 1: Commit message
+- **1.1 Subject:** `fs/ntfs3:`, verb "return". It asks for the
+  documented getxattr error code (`-ERANGE`) instead of `-ENODATA`.
+- **1.2 Tags:** Only the author's SoB (Baolin Liu, kylinos) and the
+  maintainer's SoB (Konstantin Komarov). No Reported-by, Tested-by,
+  Reviewed-by, Link, Fixes or Cc: stable.
+- **1.3 Body:** When the xattr exists but the user's buffer is too
+  small, ntfs3 returns `-ENODATA`, which tells the caller the xattr does
+  not exist. The fix returns `-ERANGE`, which is what getxattr(2)
+  documents.
+- **1.4 Hidden fix?** This is openly a bug fix: an error code that
+  breaks the xattr API contract.
 
-K230 (C908 mimpid 0x50000): the board has no Ethernet. I used a USB NCM
-gadget (DWC2 with descriptor DMA). I got 0 bad of about 82 million
-packets with 200, 64 and 1472 bytes. Linux runs on only one core there.
-This result covers only the single-core case.
+## Phase 2: The diff
+- **2.1 Scope:** One file, `fs/ntfs3/xattr.c`, 3 lines changed, all in
+  `ntfs_getxattr()`.
+- **2.2 Hunks:** The same one-line change in three places:
+  - `system.dos_attrib`, when `size < 1`
+  - `system.ntfs_attrib` / `system.ntfs_attrib_be`, when `size < 4`
+  - `system.ntfs_security`, when `size < sd_size`
 
-Guo Ren, can you check this?
+  In each case `-ENODATA` becomes `-ERANGE`.
+- **2.3 Bug type:** Logic and API correctness (wrong error code). In the
+  same file, `ntfs_get_ea()` already returns `-ERANGE` when a normal EA
+  is too big for the buffer. Only these three built-in names got it
+  wrong.
+- **2.4 Quality:** Obviously correct. It only changes the error code on
+  an error path, with no change to locking, memory or control flow.
 
-Thanks,
-Han
+## Phase 3: Git history
+- **3.1 Blame:** All three lines come from be71b5cba2e648 (Konstantin
+  Komarov, 2021-08), the commit that added ntfs3 in v5.15. They have
+  been unchanged since and are present in this tree.
+- **3.2 Fixes target:** No Fixes: tag. In effect it fixes
+  be71b5cba2e648, which is in this tree.
+- **3.3 File history:** In mainline this is f3b8ee6c05bed
+  (`v7.4-rc1~36^2~30`, ntfs3_for_7.4 pull). It is a single standalone
+  patch, not part of a series.
+- **3.4 Author:** Baolin Liu sent the matching fix for the separate
+  `fs/ntfs` driver: ada728801999e "ntfs: return -ERANGE for undersized
+  xattr buffer". That one has `Fixes: fc053f05ca28`, was Reviewed-by
+  Hyunchul Lee, and is already in this tree (`v7.3-rc2~32^2~20`). Its
+  commit message spells out the problem: `-ENODATA` "tells userspace the
+  attribute does not exist".
+- **3.5 Dependencies:** None. `git apply --check` passes on v7.3.6; the
+  only difference is a 3-line offset.
 
-> Thanks. So all three differ, and the patch could be limited to 0x8a000
-> if Guo Ren can confirm that the other two do not need it.
-> 
-> Thanks,
-> Mateusz
-> 
-> --- cmotest.c ---
-> // SPDX-License-Identifier: GPL-2.0
-> /*
->  * Does a network card send stale memory, because a cache clean was not
->  * finished when the DMA started?
->  *
->  * Every 32-bit word of a packet holds the number of the packet. A packet with
->  * different numbers in it was partly read from memory before the data of the
->  * CPU got there, the older number is the stale one. There is no UDP checksum,
->  * so that such packets are not lost on the way.
->  *
->  *   gcc -O2 -o cmotest cmotest.c
->  *   other machine:      ./cmotest -r
->  *   board under test:   ./cmotest <IPv4 of it> [seconds] [size] [processes]
->  */
-> #define _GNU_SOURCE
-> #include <arpa/inet.h>
-> #include <stdio.h>
-> #include <stdint.h>
-> #include <stdlib.h>
-> #include <string.h>
-> #include <sys/socket.h>
-> #include <sys/wait.h>
-> #include <time.h>
-> #include <unistd.h>
-> 
-> #define PORT	5555
-> #define BATCH	64
-> #define MAXLEN	1472
-> 
-> static uint32_t buf[BATCH][MAXLEN / 4];
-> static struct iovec iov[BATCH];
-> static struct mmsghdr msg[BATCH];
-> 
-> static void die(const char *s)
-> {
-> 	perror(s);
-> 	exit(1);
-> }
-> 
-> static void receive(int s)
-> {
-> 	struct sockaddr_in a = { .sin_family = AF_INET, .sin_port = htons(PORT) };
-> 	unsigned long long good = 0, bad = 0;
-> 	int size = 64 << 20;
-> 	time_t last = time(NULL);
-> 
-> 	if (setsockopt(s, SOL_SOCKET, SO_RCVBUFFORCE, &size, sizeof(size)))
-> 		setsockopt(s, SOL_SOCKET, SO_RCVBUF, &size, sizeof(size));
-> 	if (bind(s, (void *)&a, sizeof(a)))
-> 		die("bind");
-> 	for (;;) {
-> 		int n = recvmmsg(s, msg, BATCH, MSG_WAITFORONE, NULL);
-> 
-> 		if (n < 0)
-> 			die("recvmmsg");
-> 		for (int i = 0; i < n; i++) {
-> 			int words = msg[i].msg_len / 4, first = 0;
-> 
-> 			for (int w = 1; w < words; w++)
-> 				if (buf[i][w] != buf[i][0]) {
-> 					first = w;
-> 					break;
-> 				}
-> 			if (!first) {
-> 				good++;
-> 				continue;
-> 			}
-> 			if (++bad <= 20)
-> 				printf("bad: words 0-%d of %d are from packet %u, word %d is from packet %u\n",
-> 				       first - 1, words, ntohl(buf[i][0]), first, ntohl(buf[i][first]));
-> 		}
-> 		if (time(NULL) >= last + 5) {
-> 			last = time(NULL);
-> 			printf("%llu packets, %llu bad\n", good + bad, bad);
-> 			fflush(stdout);
-> 		}
-> 	}
-> }
-> 
-> int main(int argc, char **argv)
-> {
-> 	int secs = argc > 2 ? atoi(argv[2]) : 60, len = argc > 3 ? atoi(argv[3]) : 200;
-> 	int procs = argc > 4 ? atoi(argv[4]) : sysconf(_SC_NPROCESSORS_ONLN);
-> 	int s, on = 1, id = 0;
-> 	struct sockaddr_in to = { .sin_family = AF_INET, .sin_port = htons(PORT) };
-> 	unsigned long long sent = 0;
-> 	uint32_t seq;
-> 	time_t end;
-> 
-> 	if (argc < 2 || len < 8 || len > MAXLEN) {
-> 		fprintf(stderr, "usage: %s -r | <IPv4> [seconds] [size] [processes]\n", argv[0]);
-> 		return 1;
-> 	}
-> 	for (int i = 0; i < BATCH; i++) {
-> 		iov[i].iov_base = buf[i];
-> 		iov[i].iov_len = MAXLEN;
-> 		msg[i].msg_hdr.msg_iov = &iov[i];
-> 		msg[i].msg_hdr.msg_iovlen = 1;
-> 	}
-> 	if (!strcmp(argv[1], "-r")) {
-> 		s = socket(AF_INET, SOCK_DGRAM, 0);
-> 		if (s < 0)
-> 			die("socket");
-> 		receive(s);
-> 	}
-> 
-> 	while (id < procs - 1 && fork())
-> 		id++;
-> 	seq = (uint32_t)id << 28;
-> 	s = socket(AF_INET, SOCK_DGRAM, 0);
-> 	if (s < 0)
-> 		die("socket");
-> 	if (inet_pton(AF_INET, argv[1], &to.sin_addr) != 1 ||
-> 	    connect(s, (void *)&to, sizeof(to)))
-> 		die(argv[1]);
-> 	if (setsockopt(s, SOL_SOCKET, SO_NO_CHECK, &on, sizeof(on)))
-> 		die("SO_NO_CHECK");
-> 	for (end = time(NULL) + secs; time(NULL) < end;) {
-> 		int n;
-> 
-> 		for (int i = 0; i < BATCH; i++, seq++) {
-> 			iov[i].iov_len = len;
-> 			for (int w = 0; w < len / 4; w++)
-> 				buf[i][w] = htonl(seq);
-> 		}
-> 		n = sendmmsg(s, msg, BATCH, 0);
-> 		if (n > 0)
-> 			sent += n;
-> 	}
-> 	printf("%llu packets sent\n", sent);
-> 	fflush(stdout);
-> 	while (wait(NULL) > 0)
-> 		;
-> 	return 0;
-> }
-> 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> 
+## Phase 4: Mailing list
+- **4.1** `b4 dig`: there is one version, v1 [PATCH], at https://patch.m
+  sgid.link/20260709071849.2558133-1-liubaolin12138@163.com. The author
+  followed up with a reproducer: a loop-mounted mkntfs image and a small
+  C program that reads `system.ntfs_attrib` with a short buffer and gets
+  `ENODATA`. Komarov replied on 2026-09-28 that the patch was applied.
+  There were no objections and no stable discussion.
+- **4.2** `b4 dig -w`: sent to the maintainer, ntfs3@lists.linux.dev and
+  LKML.
+- **4.3** No external bug report. The author's own reproducer is the
+  only report.
+- **4.4** Not part of a series. The related patch is the `fs/ntfs` fix
+  in 3.4.
+- **4.5** Stable-list search: not done, so no stable-specific discussion
+  was checked.
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+## Phase 5: Code reach
+- **5.1** Changed function: `ntfs_getxattr()`, the `.get` hook of the
+  ntfs3 xattr handler.
+- **5.2 Callers:** Reached from getxattr(2), lgetxattr(2) and
+  fgetxattr(2) through `do_getxattr()` → `vfs_getxattr()`. In
+  `fs/xattr.c:797`, `size == 0` gives a NULL kernel buffer (the size-
+  probe path), and any `size > 0` gives a non-NULL buffer. So the buggy
+  branch runs whenever userspace passes `0 < size < needed`:
+  - It is effectively unreachable from a syscall for `dos_attrib`, which
+    needs only 1 byte.
+  - It is reachable for `ntfs_attrib` with 1–3 bytes.
+  - It is easily reachable for `ntfs_security`, whose size varies. A
+    caller with a fixed-size buffer that is too small sees "does not
+    exist" instead of "buffer too small", so it may skip the security
+    descriptor rather than retry with a larger buffer.
+- **5.3/5.4:** Any unprivileged user who can read a file on an ntfs3
+  mount can trigger it. The result is a wrong error code, not a crash.
+- **5.5:** `ntfs_listxattr()` lists only on-disk EAs, not these
+  `system.*` names. So tools that copy whatever listxattr returns
+  (overlayfs copy-up, glib) never hit this path; only callers that ask
+  for these names directly do.
+
+## Phase 6: This tree
+- **6.1** This tree is v7.3.6. The buggy code is present at lines 791,
+  805 and 845 of `fs/ntfs3/xattr.c`.
+- **6.2** The patch applies cleanly (offset 3).
+- **6.3** No earlier version of this fix exists in this tree. The only
+  `-ERANGE` change to `fs/ntfs3` since v7.3 is f63c866dba9ca, which is a
+  different fix.
+
+## Phase 7: Subsystem
+- ntfs3 is an important filesystem for reading and writing Windows
+  volumes. It gets a lot of fixes; 24 ntfs3 commits landed in 7.3.y
+  after v7.3.
+
+## Phase 8: Impact and risk
+- **8.1** Affects ntfs3 users.
+- **8.2** Triggered by getxattr on `system.ntfs_attrib*` or
+  `system.ntfs_security` with a buffer that is too small. Unprivileged
+  users can trigger it, and it is deterministic.
+- **8.3** Severity is LOW–MEDIUM. Userspace is wrongly told an existing
+  attribute is missing, which can make backup or copy tools that use a
+  fixed buffer silently drop the NTFS security descriptor or attributes.
+  ntfs-3g also exposes these same xattr names.
+- **8.4** Benefit is low–moderate. Risk is very low: 3 lines, error code
+  only. I could not find a plausible user that depends on `-ENODATA`
+  here, since `-ERANGE` is the documented value.
+
+## Phase 9: Synthesis
+**For backporting:**
+- Fixes a real bug that userspace can see, with a reproducer.
+- Code has been there since v5.15 and is in this tree.
+- Trivial, obviously correct, and applies cleanly.
+- The matching `fs/ntfs` fix (with a Fixes: tag) is already in 7.3, so
+  7.3 currently handles this one way in `fs/ntfs` and the other way in
+  `fs/ntfs3`.
+
+**Against:**
+- No crash or corruption.
+- No independent user report.
+- No Fixes: tag or Cc: stable.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Real bug: PASS (reproducer posted)
+3. Important: weak PASS (wrong API behaviour that can lose metadata in
+   copy tools; not a crash)
+4. Small: PASS (3 lines)
+5. No new feature: PASS
+6. Applies here: PASS
+
+**Exception category:** None.
+
+**Decision:** Very low risk, a real API correctness fix, and consistent
+with the `fs/ntfs` fix already in this tree.
+
+## Verification
+- [Phase 1] Parsed tags from `git show f3b8ee6c05bed`: only the two
+  SoBs.
+- [Phase 2] Read `ntfs_getxattr()` in this tree (lines 770–860): three
+  `-ENODATA` sites, all in short-buffer branches. `ntfs_get_ea()`
+  returns `-ERANGE` for its own short-buffer case.
+- [Phase 3] `git blame`: lines 791/805/845 come from be71b5cba2e648
+  (2021, v5.15 merge window).
+- [Phase 3] `git describe --contains`: f3b8ee6c05bed → v7.4-rc1;
+  ada728801999e → v7.3-rc2 (in this tree).
+- [Phase 3] `git apply --check` on v7.3.6: all 3 hunks apply (offset 3).
+- [Phase 4] `b4 dig -a`: v1 only. Saved the thread with `b4 dig -m`:
+  patch, author's reproducer mail, maintainer's "applied" reply; no
+  NAKs.
+- [Phase 4] `b4 dig -w`: recipients were the maintainer,
+  ntfs3@lists.linux.dev and LKML.
+- [Phase 5] `fs/xattr.c` `do_getxattr()`: `size == 0` gives a NULL
+  buffer, `size > 0` a non-NULL one. The error code is passed to
+  userspace unchanged (it becomes E2BIG only when the requested size is
+  ≥ XATTR_SIZE_MAX).
+- [Phase 5] `ntfs_listxattr()` lists only on-disk EAs.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git log --grep=ERANGE
+  v7.3..HEAD -- fs/ntfs3/`: no existing copy of this fix.
+- UNVERIFIED: whether any widely used userspace tool reads
+  `system.ntfs_security` with a fixed buffer without probing the size
+  first. This is why I rate the severity LOW–MEDIUM rather than higher.
+- UNVERIFIED: lore stable-list search. The `lei` query matched far too
+  broadly, so I discarded its results.
+
+**YES**
+
+ fs/ntfs3/xattr.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
+index 7b02da27f5db5..67a4e2c357495 100644
+--- a/fs/ntfs3/xattr.c
++++ b/fs/ntfs3/xattr.c
+@@ -788,7 +788,7 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
+ 		if (!buffer) {
+ 			err = sizeof(u8);
+ 		} else if (size < sizeof(u8)) {
+-			err = -ENODATA;
++			err = -ERANGE;
+ 		} else {
+ 			err = sizeof(u8);
+ 			*(u8 *)buffer = le32_to_cpu(ni->std_fa);
+@@ -802,7 +802,7 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
+ 		if (!buffer) {
+ 			err = sizeof(u32);
+ 		} else if (size < sizeof(u32)) {
+-			err = -ENODATA;
++			err = -ERANGE;
+ 		} else {
+ 			err = sizeof(u32);
+ 			*(u32 *)buffer = le32_to_cpu(ni->std_fa);
+@@ -842,7 +842,7 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
+ 		if (!buffer) {
+ 			err = sd_size;
+ 		} else if (size < sd_size) {
+-			err = -ENODATA;
++			err = -ERANGE;
+ 		} else {
+ 			err = sd_size;
+ 			memcpy(buffer, sd, sd_size);
+-- 
+2.53.0
+
