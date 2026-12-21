@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874962;
-	b=XZelIIqT/giPrv9V3bNglA0KsDeCtp4rHcsCepNyaImHXLuYFGVPCWzZToY2Dm5Z1Go1
-	 Yf4VVnUJS5sdRlAZSKNHuVgSeRBwqB3Yp8Xt8pYj6J/3dAgp0m62ln+5bhjNS+xv12JQ9
-	 Snqd5feuqOZEQG85YAf0w0DWKiBEP4hiyq3E7Gw18Bh8WRuKY2ERK6tshXpxFgGy0yXwn
-	 9DVN2rLnBfDzNP/C9pbAaJD17vz4jmk2ZGlHnjEBDRZO0LyPPVHC8pdTdW68A3zopQz4D
-	 W22kOuNVVqrp+9Tev9rnd3q2D+1IHISaPwnl3En8G+9ZRLrFM9y74FAvsROBSfDNl0g==
+	t=1797874958;
+	b=c9zju4rGjpIscY6OqMRhnCbldACAPzdxFDGLYcSJ3M3xcMC+cDSeqX07wEAQQGac/O5d
+	 PAbOshBG+HzF/1ZBkqvzTYO9BKEdVDVONRwWPVxVcIITg2gXZsaBSD+KhaAWgPdwg1Gjh
+	 RhgZCkZCAgRI7C3kbxPUiZJ3SjLrjuFNmaMca8Q8wwnfPmkjFBqz1EDbIepOuXUQTJozr
+	 SafxZ5IDkZiy502HKhrUEMMxvFkvpfXqWTqhsdyrJ4tnmnkeHAdfD/ulpRjiBECPRbNap
+	 xnPx46wTIK4i77SVwwfBhIyybM+NveSZR/s6NCisnL8REPRYBgoqG4SzrooWF1MmDYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ML3j6+iBrBKRuY+T+/m3AoB7zvw0VgH4wF0LkK6zhHQ=;
-	b=XVbKoYHbAKyAeAyan2gFy/aQiKPJcrbZpiq8Vju6VJnqYNyp5f5BPeHnGnJr3ajSuWXm
-	 0tdvuxQtbY/0MS5SO/xysOnjLj60u6QxY2KtEobxKroosxyPsZwy7e36ff7d6NObnCMP9
-	 7bLM70dDq9cNR18vG76J4gLmx8ZvywZNUZGk6skuISEDJuR75XH3j9KKeP6ndFxGyIhY1
-	 kum6u6OVts6FoiOeK2Hrw19jRD24TPfWHqjdnTgAiJSPZtlDn9pjm3dShswPPDlVyqQNG
-	 nT/sRc+UiLno0uj1EtyKxdYimb5oi5GE3HY0h4l2S9txYUjnLnebEQwZPEBkjMF7MUw==
+	bh=wFoQfSTGwNmDIueX36ItvZhCz06PzThYlprkmqP3Yws=;
+	b=GGWGyZO4Q+3fb+XiiiPEwMZwCkFOTW/9WxCEtQrM+RMoPPGAq3/8q/lx8GvZr71h/rrz
+	 /k/deNvulOvSju2j2Ut9ugt9ZOGOj3sOjh4rSLCnHVQZaaXEwjWyugzcuroaO8VPyK9cL
+	 0tlDcSXeg+Ty7eCSbjCjcbLzuS4/jmDRrfQdInanW0Di5zclaBWr6OpPl0xvUzVG5YPnq
+	 kDWtZrtsXCXSI+EzKFkyvQk9f4KR/5RksVBUzIUrrsd1KsvC7Vp91sC9ThEF/dgnhW1Ay
+	 QyLp1n3S2gTjpkwZC69fagxNDEoI5yWJuU6d1XBnaY1zP0POpr/EIafPV/HBER5SSuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPQaLyz0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7mr4q4E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AF760C4A61;
-	Mon, 21 Dec 2026 17:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A9260730DB;
+	Mon, 21 Dec 2026 17:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPQaLyz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335531F000DE;
-	Mon, 21 Dec 2026 17:42:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7mr4q4E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E121F000DD;
+	Mon, 21 Dec 2026 17:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874962;
-	bh=ML3j6+iBrBKRuY+T+/m3AoB7zvw0VgH4wF0LkK6zhHQ=;
+	s=k20260515; t=1797874958;
+	bh=wFoQfSTGwNmDIueX36ItvZhCz06PzThYlprkmqP3Yws=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lPQaLyz0uxSFojzZpeD8Qjq22Rdp90YqwSbn/Pj7OFG8LbQT9ocVKRDDMQeQQ8t2n
-	 dn1VK3i262U3ceUfFYTWkz+WCnsONVJo4q88hGvmyILiKZwBNtojpIloszakcJslgH
-	 Ah2N6KhiGZCNQ02gYSfIKJG+osCUFi+r3J+0YOydLvbQLOMo2q9/KGeH/gXGPV37+/
-	 /hENtvNav6x28QYQPaqO8IQCNd0mTH3XcmqBrfk1A+D2wl+qAWxdie2OFG5Y+LXKY3
-	 4UOD68cVmC1n530xTKFQ0hI7BdVQqYRwRyVesbspBP1ytvgbmHHL4a+tFCWHY/ionS
-	 076AhYIXLJnjw==
+	b=h7mr4q4E7GJNuWvPoVqBtMGeuOypg/1ZGt/OhPZBHk76KCShp1c9RRD3oGnXqVLvX
+	 zBRiROo2RM0438snO+oUSUH0xyoo8AE7yVb8cvO3i+Fnut8YL4AQ6eqXr1uQuprAYa
+	 GIU+9Z8kpRcawR+obU3mCaG7s3KBoV3XUwHL3Y+PPbffuLvrcJBVFHZIMs4K10lLB5
+	 0KbqDld08rUwQigM5tH2do4DZPlciw96rky0LDgLblCcxJeVYE4VimZjZ9avp7yZrf
+	 1RxHV/KhhDCJTV56VDBBQkRFohgpzvEvNID84eXwm552inrgIhnJog9L0g2yfgQEtr
+	 7ewasZ3qn0YdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Liu Eason <liudongxjtu@outlook.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Kate Hsuan <hpa@redhat.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/conexant: Fix silent speaker on Huawei MateBook 14 (SN6140)
-Date: Mon, 21 Dec 2026 12:04:37 -0500
-Message-ID: <20261221171316.1184659-962-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] media: i2c: imx471: Set max analog gain to 960
+Date: Mon, 21 Dec 2026 12:04:35 -0500
+Message-ID: <20261221171316.1184659-960-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,350 +70,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Liu Eason <liudongxjtu@outlook.com>
+From: Kate Hsuan <hpa@redhat.com>
 
-[ Upstream commit b57f5571a3e88febd38d60f9a9cefd8937a383ba ]
+[ Upstream commit 3942272da7f6896a76ba071d5b7d490067b53c06 ]
 
-On the Huawei MateBook 14 (PCI SSID 19e5:329e), the SN6140 codec
-silently routes the speaker output through the headphone pin's
-connection select: whatever DAC the headphone pin 0x16 is connected to,
-the speaker pin 0x17 follows.  The generic parser attaches the playback
-stream to DAC 0x10 (shared by the headphone path) and mutes that DAC
-when no headphone is plugged, silencing the internal speaker while the
-headphone jack keeps working.
+The maximum analog gain was previously restricted to resolve image
+flickering and overexposure issues. With recent developments in
+libcamera, this limit can now be restored to its original value of
+960 to ensure image brightness is properly evaluated and adjusted.
 
-Add a quirk for this machine that suppresses the auto-mute, binds the
-speaker pin to the shared DAC 0x10, removes the mute switch on that DAC
-so userspace cannot mute it, and re-applies the routing after every
-output update; at init it routes both pins to DAC 0x10, enables the
-speaker EAPD (which the driver otherwise leaves off) and unmutes the
-DAC.
-
-Note that this is a different problem than the existing Huawei
-Matebook quirk for SSID 19e5:3289 (commit d152afd1cd7a), which fixes a
-missing headphone jack; that machine has working speakers.
-
-Tested on Ubuntu 26.04 (kernels 7.0.0-30 and 7.0.0-31): the speaker
-plays at boot without any userspace helper, and keeps working across
-suspend/resume.
-
-Signed-off-by: Liu Eason <liudongxjtu@outlook.com>
-Link: https://lore.kernel.org/ME3PR01MB75042406F30EE48AB6DA3595BD862@ME3PR01MB7504.ausprd01.prod.outlook.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://raw.githubusercontent.com/intel/ipu6-drivers/refs/heads/master/drivers/media/i2c/imx471.c
+Signed-off-by: Kate Hsuan <hpa@redhat.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "ALSA: hda/conexant: Fix silent speaker on Huawei
-MateBook 14 (SN6140)" for v7.3.6
+I recommend backporting `3942272da7f6` to the checked-out **Linux
+7.3.6** tree. It still caps the Sony IMX471 at about **4.57× analog
+gain**. A ThinkPad user tested the exact one-line change to **16×** and
+reported that it corrected dim camera output. The main risk is
+compatibility with older camera software that previously overexposed the
+image at high gain. The upstream commit merges cleanly into this
+checkout. [Hardware
+report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) ·
+[Maintainer’s
+account](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9)
 
-The upstream commit is b57f5571a3e88. It landed in v7.4-rc1 and applies
-cleanly to this tree. It is a hardware quirk: on one Huawei laptop the
-internal speaker plays nothing, and the quirk fixes that. The new code
-only runs on that one machine.
+### Phase 1 · Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `media: i2c: imx471`, verb **Set**. Restore the sensor’s
+maximum analog gain code to 960. |
+| 1.2 Tags | `Link:` [Intel’s IMX471 driver](https://raw.githubuserconte
+nt.com/intel/ipu6-drivers/refs/heads/master/drivers/media/i2c/imx471.c).
+`Signed-off-by:` Kate Hsuan `<hpa@redhat.com>` and Sakari Ailus
+`<sakari.ailus@linux.intel.com>`. These are the complete trailers. |
+| 1.3 Body | The author says the 800 limit addressed flicker and
+overexposure, and that libcamera improvements allow 960 to be restored
+for correct brightness adjustment. The message names no kernel version,
+libcamera version, or specific userspace commit. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/09/02/555) |
+| 1.4 Hidden fix | The neutral subject understates a functional fix. A
+user observed insufficient brightness with the lower cap and tested the
+correction on hardware. [Before-and-after
+report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
 
-- **1.1 Subject.** Subsystem is `ALSA: hda/conexant`. The verb is "Fix".
-  It claims to fix a silent internal speaker on the Huawei MateBook 14
-  (PCI SSID 19e5:329e, SN6140 codec).
-- **1.2 Tags.**
-  - Signed-off-by: Liu Eason (author).
-  - Link: to the lore thread.
-  - Signed-off-by: Takashi Iwai (ALSA maintainer).
-  - There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
-    The author tested it on their own machine.
-- **1.3 Body.**
-  - On this laptop the speaker pin 0x17 always follows the headphone pin
-    0x16's connection select.
-  - The generic parser puts playback on DAC 0x10. That DAC is shared
-    with the headphone path, and the parser mutes it when no headphone
-    is plugged in. So the speaker is silent and only the headphone jack
-    works.
-  - Tested on Ubuntu 26.04 kernels 7.0.0-30 and 7.0.0-31, across boot
-    and suspend/resume.
-- **1.4 Hidden fix?** No. It is an openly stated hardware workaround for
-  a non-working speaker.
+### Phase 2 · Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/media/i2c/imx471.c`, one insertion
+and one deletion. The single hunk changes a macro. It edits no function
+body. |
+| 2.2 Before and after | `imx471_init_controls()` advertises a maximum
+of 800 before the change and 960 afterward. Minimum 0, step 1, and
+default 0 are identical. Raising the ceiling does not program maximum
+gain at startup. [Control registration](/home/sasha/linux-
+cve/drivers/media/i2c/imx471.c:722) |
+| 2.3 Mechanism | The V4L2 integer control limits the value delivered to
+`imx471_set_ctrl()`. That callback writes the value directly to sensor
+register `0x0204`. The lower ceiling therefore makes codes 801–960
+unavailable through the control. [V4L2 range
+handling](/home/sasha/linux-cve/drivers/media/v4l2-core/v4l2-ctrls-
+core.c:478) · [Sensor write](/home/sasha/linux-
+cve/drivers/media/i2c/imx471.c:327) |
+| 2.4 Quality | The edit targets the limit responsible for the observed
+symptom. Intel’s driver specifies 960, and a hardware tester
+independently changed the same line. The regression concern is how
+existing auto-exposure software uses the wider range. [Intel driver](htt
+ps://raw.githubusercontent.com/intel/ipu6-
+drivers/refs/heads/master/drivers/media/i2c/imx471.c) · [Tested
+change](https://github.com/BenBJD/imx471-dkms/pull/14) |
 
-- **2.1 Inventory.** One file, `sound/hda/codecs/conexant.c`, +67/-0. It
-  adds:
-  - one enum value and one fixup table entry;
-  - one `SND_PCI_QUIRK` line;
-  - three new static functions: `cxt_mb14_route_unmute()`,
-    `cxt_mb14_automute()` and `cxt_fixup_matebook14_sn6140()`.
+### Phase 3 · Git history
 
-  Scope: single file, quirk-only.
-- **2.2 What each stage does.**
-  - PRE_PROBE: sets `suppress_auto_mute`, installs an `automute_hook`,
-    and overrides the connection list of pin 0x17 to DAC 0x10.
-  - PROBE: removes the mute capability from DAC 0x10 via
-    `snd_hda_override_amp_caps()`.
-  - INIT and every output update: routes 0x16 and 0x17 to connection 0,
-    enables EAPD on 0x17, and unmutes DAC 0x10 at gain 0x40.
-- **2.3 Category.** Hardware workaround (an SSID-matched quirk).
-- **2.4 Quality.**
-  - Every helper it uses already exists here and is used elsewhere:
-    `suppress_auto_mute`, `automute_hook`, `snd_hda_gen_update_outputs`,
-    `snd_hda_override_conn_list`, `query_amp_caps`,
-    `snd_hda_override_amp_caps`, `snd_hda_codec_amp_stereo`.
-  - The risk is confined to SSID 19e5:329e.
-  - One quirk in the behaviour: the hook resets DAC 0x10 to gain 0x40 on
-    every output update, so a jack event can override the user's volume.
-    That only affects this laptop, and it's still far better than no
-    speaker.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both local `HEAD` and the candidate’s parent attribute the
+800 definition to `be1589e567ae`, which introduced the driver. Ancestry
+checks place its first mainline release in v7.3. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
+inspected the introduction identified by blame. The driver entered
+mainline with 800. Its v4 submission explicitly records lowering the
+limit to mitigate flicker. [Original driver cover
+letter](https://lore.kernel.org/linux-
+media/20260609124926.1038981-1-hpa@redhat.com/) |
+| 3.3 File history | Local history contains two subsequent fixes.
+`b272a1780e85` corrected error handling for exposure and vertical
+blanking. `3df0e313f8c6` corrected the width of the **digital** gain
+enable register. Neither corrects the analog limit. |
+| 3.4 Author | Kate Hsuan introduced the driver, authored the digital-
+gain fix, and is its listed maintainer. Sakari Ailus, the second
+signatory, maintains V4L2 camera sensor drivers. [IMX471
+maintainership](/home/sasha/linux-cve/MAINTAINERS:25568) · [V4L2 sensor
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28599) |
+| 3.5 Dependencies | No additional kernel commit is required. The
+candidate only changes an existing constant and merges into the local
+driver. Userspace compatibility is a separate consideration assessed
+below. |
 
-## Phase 3: Git history
+### Phase 4 · Mailing lists and hardware evidence
 
-- **3.1 Blame.** The neighbouring Huawei quirk (19e5:3289) is
-  d152afd1cd7a6, which `git blame` shows at line 1166 of this tree. The
-  SN6140 support this quirk builds on is in the tree.
-- **3.2 Fixes: tag.** None.
-- **3.3 Related commits.**
-  - Recent file history here includes 7b9b202f15448 (SN6140 S3 delay)
-    and d152afd1cd7a6.
-  - In mainline, the only later commits to this file are three unrelated
-    quirk additions (b84bc6835a6b9, 84f01b7c17d32, dbfd3fb74ce4a).
-  - No later mainline commit mentions b57f5571a3e8, so there are no
-    follow-up fixes.
-  - It is a standalone patch, not part of a series.
-- **3.4 Author.** First-time contributor. The patch was applied by
-  maintainer Takashi Iwai.
-- **3.5 Prerequisites.** None. `git apply --check` of the upstream patch
-  on v7.3.6 succeeds.
+| Step | Record: |
+|---|---|
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, v1, posted September 2, 2026. The retrieved thread contained
+only the submission, with no reviewer objections, requested changes, or
+stable nomination. [Patch thread](https://lore.kernel.org/linux-
+media/20260902070653.29186-1-hpa@redhat.com/) |
+| 4.2 Recipients | Mauro Carvalho Chehab, Hans de Goede, and Sakari
+Ailus were addressed. `linux-media` and `linux-kernel` were copied.
+Sakari signed the committed patch. There is no independent `Reviewed-
+by:` or `Tested-by:` trailer on this commit. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/09/02/555) |
+| 4.3 Bug report | One reporter on a ThinkPad X9 15p explicitly tested
+both caps. They reported dim output with libcamera at 800 and corrected
+brightness at 960. Some low-light green tint persisted with icamera.
+Kate separately reported that an earlier setup produced a white image at
+gain 960 and maximum exposure 1280. [Reporter’s
+comparison](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) ·
+[Kate’s
+observations](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9) |
+| 4.4 Related work | This was a standalone kernel patch. Libcamera’s
+IMX471 helper implements `1024 / (1024 − code)`, measured on hardware
+through code 800. That gives 4.57× at 800 and 16× at 960. The separate
+hardware report supplies the evidence for improved brightness at 960.
+[Libcamera helper and measurements](https://github.com/libcamera-
+org/libcamera/commit/e64b507de18774352cbe0bdfd51b637b00a56873) |
+| 4.5 Stable discussion | The stable archive mirror returned no match
+for `imx471 "analog gain"`. A broader search found discussion of other
+IMX471 changes. I found no stable-specific technical objection or
+endorsement for this change. [Stable archive search](https://lore-
+kernel.gnuweeb.org/stable/?q=imx471+%22analog+gain%22) |
 
-## Phase 4: Mailing list
+### Phase 5 · Code semantics and reachability
 
-- **4.1 Thread.** `b4 dig` found the messages but couldn't fetch the
-  thread, so I downloaded `t.mbox.gz` from lore directly.
-  - v1 (2026-09-12): Takashi asked for a resubmit because the mailer had
-    mangled whitespace, and asked the author to drop the "Sir/Madam"
-    greeting and fix the name spelling. No technical objections.
-  - v2 (2026-09-19) changelog:
-    - moved the amp-caps override to PROBE, since at PRE_PROBE it was a
-      silent no-op;
-    - re-applies the routing via the automute hook;
-    - unmutes at -30dB instead of 0dB;
-    - added suspend/resume testing.
-  - Takashi on 2026-09-28: "Applied to for-next branch now." The applied
-    version is v2, the latest.
-- **4.2 Reviewers.** Takashi Iwai (maintainer), linux-sound list, and
-  perex.
-- **4.3 Bug report.** None separate. The reporter is the author, who
-  owns the hardware.
-- **4.4 Series.** Standalone patch.
-- **4.5 Stable discussion.** None found in the thread.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is modified. `imx471_init_controls()`
+consumes the constant, and `imx471_set_ctrl()` programs the selected
+gain. |
+| 5.2 Callers | The I²C driver invokes `imx471_probe()`, which calls
+`imx471_init_controls()`. V4L2 invokes `imx471_set_ctrl()` through
+`.s_ctrl`. Stream startup also applies the configured controls.
+[Probe](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:860) ·
+[Callback](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:366) ·
+[Stream startup](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:601) |
+| 5.3 Callees | `v4l2_ctrl_new_std()` registers the range. The callback
+checks `pm_runtime_get_if_in_use()` before calling `cci_write()` with
+`ctrl->val` and the 16-bit analog gain register. [Driver
+callback](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:300) |
+| 5.4 Reachability | A camera process with device-node access can query
+the maximum and set gain through ordinary V4L2 subdevice ioctls.
+`VIDIOC_S_CTRL` reaches V4L2 validation, then the driver’s `.s_ctrl`
+operation. The control path has no capability check of its own.
+[Subdevice ioctls](/home/sasha/linux-
+cve/drivers/media/v4l2-core/v4l2-subdev.c:677) · [Control
+dispatch](/home/sasha/linux-cve/drivers/media/v4l2-core/v4l2-ctrls-
+core.c:2711) |
+| 5.5 Similar patterns | Sibling drivers also supply sensor-specific
+limits to this control. IMX319 uses 960 and IMX258 uses 480. The
+evidence for choosing 960 here comes from the IMX471 vendor driver and
+hardware test. [IMX319](/home/sasha/linux-
+cve/drivers/media/i2c/imx319.c:51) · [IMX258](/home/sasha/linux-
+cve/drivers/media/i2c/imx258.c:48) |
 
-## Phase 5: Code semantics
+### Phase 6 · Local applicability
 
-- **5.1–5.3 Functions.** The new fixup function is reached only through
-  `snd_hda_pick_fixup()` → `snd_hda_apply_fixup()` in `cx_probe`. That
-  path uses the `cxt5066_fixups` table, the default branch that also
-  covers SN6140 (0x14f11f87).
-  - The hook is called from `call_update_outputs()` (generic.c), which
-    runs on jack events.
-  - With `suppress_auto_mute` set, `check_auto_mute_availability()`
-    returns early (generic.c:4703).
-- **5.4 Reachability.** Normal audio use on this laptop: boot, playback,
-  jack events, resume.
-- **5.5 Similar patterns.** `automute_hook` overrides already exist in
-  this file (the headset-mode fixup at line 403). `suppress_auto_mute`
-  is also used by sigmatel.c.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
+Line 44 still defines `IMX471_ANA_GAIN_MAX` as 800. [Local
+definition](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:44) |
+| 6.2 Backport difficulty | The upstream commit’s normal three-line-
+context diff passes `git apply --check`. The supplied 20-line-context
+rendering fails because it includes the independently corrected digital-
+gain register width. I verified a three-way merge against `HEAD`
+produces **only** the intended 800-to-960 change and preserves that
+local correction. |
+| 6.3 Equivalent fix | The local file history, definition, and control-
+registration path confirm that no equivalent fix has raised the
+effective analog gain ceiling. |
 
-## Phase 6: This tree
+### Phase 7 · Subsystem
 
-- **6.1** `sound/hda/codecs/conexant.c` exists in v7.3.6, and the enum,
-  fixup table and quirk-table context match the patch exactly. Without
-  the quirk, this laptop's speaker is broken here too.
-- **6.2** Clean apply (`git apply --check` returned 0).
-- **6.3** No other fix for 19e5:329e is in the tree.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** under the requested classification.
+The change affects the Sony IMX471 media I²C sensor driver, built with
+`CONFIG_VIDEO_IMX471`. [Kconfig](/home/sasha/linux-
+cve/drivers/media/i2c/Kconfig:292) |
+| 7.2 Activity | The latest 20 local `drivers/media/i2c` history entries
+include ongoing sensor fixes. The IMX471 file itself has three local
+commits, its introduction and the two corrections identified in Phase 3.
+|
 
-## Phase 7: Subsystem
+### Phase 8 · Impact and risk
 
-- **7.1** HDA codec driver, PERIPHERAL/IMPORTANT: laptop audio.
-- **7.2** Actively maintained, with frequent quirk additions that
-  routinely go to stable.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users capturing images through this sensor driver.
+The direct brightness comparison came from a ThinkPad X9 15p with an
+IMX471. [Hardware
+report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
+| 8.2 Trigger | During capture, the scene requires more analog gain than
+code 800 permits. Ordinary camera use reached this condition in the
+report. It is independent of timing or a race. Frequency across
+installations is unknown. |
+| 8.3 Severity | **MEDIUM.** The verified failure is visibly
+underexposed camera output under ordinary lighting conditions reported
+by the tester. That materially impairs the camera’s function. [Observed
+symptom](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
+| 8.4 Trade-off | The benefit is substantial for affected users. Kernel
+integration risk is low. The meaningful compatibility risk is earlier
+auto-exposure software selecting excessive gain. The direct brightness
+comparison, vendor limit, and retention of the existing default favor
+backporting. [Hardware
+comparison](https://github.com/BenBJD/imx471-dkms/pull/14) · [Earlier
+overexposure](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9) |
 
-## Phase 8: Impact and risk
+### Phase 9 · Stable criteria and decision
 
-- **8.1 Who is affected:** owners of the Huawei MateBook 14 with SSID
-  19e5:329e.
-- **8.2 Trigger:** every boot. The internal speaker is always silent
-  unless a userspace workaround is used.
-- **8.3 Severity:** MEDIUM-HIGH for those users. A core hardware
-  function (the built-in speaker) doesn't work. It is not a crash.
-- **8.4 Benefit vs risk:** high benefit for affected users. Risk to
-  everyone else is near zero, because all new code runs only when that
-  SSID matches.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a local, reachable limit causes a reported
+hardware problem, the exact edit was tested, Intel uses 960, and the
+change merges cleanly. **Against:** 800 was a deliberate workaround, and
+the maintainer observed overexposure on an earlier setup.
+**Unresolved:** the minimum compatible libcamera version, behavior
+across all older camera stacks, and the number of affected
+installations. I did not run a local camera test. |
+| 9.2 Stable rules | The six criteria are assessed below against the
+[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7). |
+| 9.3 Exception | Hardware-specific functional correction to an existing
+driver. The demonstrated brightness defect supplies the normal real-bug
+justification without relying on an automatic exception. |
+| 9.4 Decision | Backport the upstream commit to this checkout. The
+exact change has demonstrated user benefit, and the merge preserves the
+local digital-gain fix. |
 
-## Phase 9: Synthesis
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Vendor value agrees, and a
+hardware user tested the identical one-line change. |
+| Fixes a real user bug | PASS | The user compared brightness with both
+gain ceilings. |
+| Important issue | PASS | Medium-severity impairment of the camera’s
+primary function in reported lighting conditions. |
+| Small and contained | PASS | One macro in one driver, `+1/−1`. |
+| No new feature or API | PASS | Corrects the advertised range of an
+existing V4L2 control. |
+| Applies to this tree | PASS | Normal-context patch check and three-way
+merge both succeeded. |
 
-**For backporting:**
-- It is a hardware quirk, which is an explicit stable exception.
-- It fixes a completely silent internal speaker.
-- The maintainer applied it after a review round.
-- It was tested on real hardware, including suspend/resume.
-- It applies cleanly, needs no prerequisites, and has no follow-up
-  fixes.
+### Verification
 
-**Against:**
-- At 67 lines it is larger than a pin-table quirk.
-- It went to for-next, not for-linus.
-- There's a minor volume-reset behaviour on jack events, limited to this
-  machine.
-
-**Unresolved:** none that matter for the decision.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS. Tested by the author; uses
-   existing helpers.
-2. Fixes a real bug: PASS. Silent speaker.
-3. Important issue: PASS, as a hardware-enablement quirk (not a crash).
-4. Small and contained: PASS. 67 lines, all behind one SSID.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
-
-**Exception category:** hardware quirk/workaround (`SND_PCI_QUIRK` plus
-fixup).
-
-## Verification
-
-- [Phase 1] Read the upstream commit b57f5571a3e88 message: tags are
-  author SoB, Link and maintainer SoB only.
-- [Phase 2] Diff: +67 lines in `conexant.c`, all reachable only through
-  the new fixup ID for SSID 19e5:329e.
-- [Phase 2] Confirmed each helper exists in this tree:
-  `suppress_auto_mute`/`automute_hook` (generic.h:213/277),
-  `snd_hda_gen_update_outputs` (generic.c:4425, exported),
-  `snd_hda_override_conn_list` (hda_codec.h:372),
-  `query_amp_caps`/`snd_hda_override_amp_caps` (hda_local.h:516-517).
-- [Phase 3] `git describe` on HEAD gives v7.3.6. `git describe
-  --contains b57f5571a3e88` gives v7.4-rc1~….
-- [Phase 3] `git blame` line 1166: d152afd1cd7a6 (the Huawei 19e5:3289
-  quirk) is present.
-- [Phase 3] `git log b57f5571a3e88..origin/master -- conexant.c`: three
-  unrelated quirk additions, no follow-ups to this commit.
-- [Phase 4] `b4 dig -a` matched the patch-id but couldn't fetch the
-  thread. Fetched the lore mbox: v1 got a whitespace/format NAK, v2 was
-  "Applied to for-next".
-- [Phase 4] Decoded the v2 attachment changelog: amp-caps override moved
-  to PROBE, routing re-applied via the hook, -30dB unmute.
-- [Phase 5] `check_auto_mute_availability()` returns early on
-  `suppress_auto_mute` (generic.c:4703). `call_update_outputs()` uses
-  `automute_hook`.
-- [Phase 5] `cx_probe`: SN6140 (0x14f11f87) goes through the default
-  branch to the `cxt5066_fixups` table, where the quirk is added.
-- [Phase 6] The upstream patch applied with `git apply --check` succeeds
-  on v7.3.6.
-- UNVERIFIED: how many units with SSID 19e5:329e exist; there is only
-  the author's single report.
+- **Phase 1.** Located the exact subject in path-limited `origin/master`
+  history. `git show` verified the author, commit body, trailers, and
+  upstream SHA. The retrieved submission corroborated the stated intent.
+- **Phase 2.** `git show --numstat`, the single diff hunk, and searches
+  for the macro and gain register verified the scope, default, control
+  range, and register write.
+- **Phase 3.** `git blame` on `HEAD` and the candidate’s parent
+  identified `be1589e567ae`. `git merge-base --is-ancestor` placed it in
+  `HEAD` and v7.3-rc1, after v7.2. Path-limited file, author, and
+  subject histories, individual commit bodies, and `MAINTAINERS`
+  verified the related fixes and maintainership.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch-ID
+  match, single revision, recipients, and one-message thread. Direct
+  lore web access was blocked. The saved thread, mailing-list copy, and
+  archive mirror supplied the records. The vendor source, Bugzilla
+  comments 8–9, downstream PR diff, and libcamera helper verified the
+  hardware limit, test results, historical concern, and gain
+  calculation. The stable mirror’s HTML query supplied the search result
+  after its exact-subject feed failed.
+- **Phase 5.** Semcode was unavailable. Source searches and function
+  reads traced probe, registration, query, integer validation, control
+  dispatch, runtime power handling, stream startup, and the sensor
+  write. The sibling-driver definitions verified the comparison.
+- **Phase 6.** `git describe --exact-match HEAD`, the Makefile, the
+  local macro, file history, and the diff from the candidate’s parent
+  verified the target and its sole contextual difference. Both patch-
+  context checks completed. A temporary three-way file merge verified
+  the result byte-for-byte against local `HEAD` with only `800` replaced
+  by `960`.
+- **Phase 7.** The local Kconfig, driver Makefile, and last 20 path-
+  limited media I²C commits verified the configuration scope and
+  subsystem activity.
+- **Phase 8.** The hardware report, maintainer’s reply, and traced
+  device-node control path support the population, trigger, severity,
+  and compatibility assessment. A minimum safe userspace version and
+  deployment-wide incidence remain **unverified**.
+- **Phase 9.** Compared those findings with the checkout’s stable-kernel
+  rules. The testing evidence is the published hardware comparison. No
+  local build or hardware run was performed.
 
 **YES**
 
- sound/hda/codecs/conexant.c | 67 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ drivers/media/i2c/imx471.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-index 9bfdbf5c90325..91cbd728372f1 100644
---- a/sound/hda/codecs/conexant.c
-+++ b/sound/hda/codecs/conexant.c
-@@ -312,6 +312,7 @@ enum {
- 	CXT_FIXUP_HP_A_U,
- 	CXT_FIXUP_ACER_SWIFT_HP,
- 	CXT_FIXUP_HUAWEI_MATEBOOK_HP,
-+	CXT_FIXUP_MATEBOOK14_SN6140,
- };
+diff --git a/drivers/media/i2c/imx471.c b/drivers/media/i2c/imx471.c
+index b442b083286d5..180a2449851f9 100644
+--- a/drivers/media/i2c/imx471.c
++++ b/drivers/media/i2c/imx471.c
+@@ -41,7 +41,7 @@
+ /* Analog gain control */
+ #define IMX471_REG_ANALOG_GAIN			CCI_REG16(0x0204)
+ #define IMX471_ANA_GAIN_MIN			0
+-#define IMX471_ANA_GAIN_MAX			800
++#define IMX471_ANA_GAIN_MAX			960
+ #define IMX471_ANA_GAIN_STEP			1
+ #define IMX471_ANA_GAIN_DEFAULT			0
  
- /* for hda_fixup_thinkpad_acpi() */
-@@ -817,6 +818,67 @@ static void cxt_fixup_hp_a_u(struct hda_codec *codec,
- 		cxt_setup_gpio_unmute(codec, 0x2);
- }
- 
-+/* Huawei MateBook 14 (SN6140): the speaker output follows the headphone
-+ * pin's connection select in hardware.  Both pins must be routed to the
-+ * shared DAC 0x10, which carries the playback stream; the generic
-+ * parser mutes that DAC when no headphone is plugged, silencing the
-+ * speaker.  Suppress the auto-mute, bind the speaker pin to the shared
-+ * DAC, remove its mute switch and keep it unmuted; the auto-mute hook
-+ * re-applies the routing after every output update.
-+ */
-+static void cxt_mb14_route_unmute(struct hda_codec *codec)
-+{
-+	/* route both pins to the shared DAC 0x10, enable the speaker
-+	 * EAPD and unmute the DAC at a moderate gain; the vmaster
-+	 * volume takes over once userspace starts
-+	 */
-+	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL, 0);
-+	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_CONNECT_SEL, 0);
-+	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
-+	snd_hda_codec_amp_stereo(codec, 0x10, HDA_OUTPUT, 0,
-+				 HDA_AMP_VOLMASK | HDA_AMP_MUTE, 0x40);
-+}
-+
-+static void cxt_mb14_automute(struct hda_codec *codec)
-+{
-+	snd_hda_gen_update_outputs(codec);
-+	cxt_mb14_route_unmute(codec);
-+}
-+
-+static void cxt_fixup_matebook14_sn6140(struct hda_codec *codec,
-+					const struct hda_fixup *fix, int action)
-+{
-+	struct conexant_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
-+		static const hda_nid_t dac_0x10[] = { 0x10 };
-+
-+		spec->gen.suppress_auto_mute = 1;
-+		spec->gen.automute_hook = cxt_mb14_automute;
-+		/* Bind the speaker pin to the shared DAC 0x10.
-+		 */
-+		snd_hda_override_conn_list(codec, 0x17, 1, dac_0x10);
-+		return;
-+	}
-+	if (action == HDA_FIXUP_ACT_PROBE) {
-+		unsigned int caps;
-+
-+		/* Remove the mute switch on the shared DAC so that
-+		 * userspace (WirePlumber) cannot mute it when the
-+		 * headphone route becomes unavailable (e.g. after
-+		 * resume).  Must be done here: the codec regmap is not
-+		 * available at pre-probe time.
-+		 */
-+		caps = query_amp_caps(codec, 0x10, HDA_OUTPUT);
-+		snd_hda_override_amp_caps(codec, 0x10, HDA_OUTPUT,
-+					  caps & ~AC_AMPCAP_MUTE);
-+		return;
-+	}
-+	if (action != HDA_FIXUP_ACT_INIT)
-+		return;
-+	cxt_mb14_route_unmute(codec);
-+}
-+
- /* ThinkPad X200 & co with cxt5051 */
- static const struct hda_pintbl cxt_pincfg_lenovo_x200[] = {
- 	{ 0x16, 0x042140ff }, /* HP (seq# overridden) */
-@@ -1062,6 +1124,10 @@ static const struct hda_fixup cxt_fixups[] = {
- 			{ }
- 		},
- 	},
-+	[CXT_FIXUP_MATEBOOK14_SN6140] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = cxt_fixup_matebook14_sn6140,
-+	},
- };
- 
- static const struct hda_quirk cxt5045_fixups[] = {
-@@ -1164,6 +1230,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x397b, "Lenovo S205", CXT_FIXUP_STEREO_DMIC),
- 	SND_PCI_QUIRK_VENDOR(0x17aa, "Thinkpad/Ideapad", CXT_FIXUP_LENOVO_XPAD_ACPI),
- 	SND_PCI_QUIRK(0x19e5, 0x3289, "Huawei Matebook", CXT_FIXUP_HUAWEI_MATEBOOK_HP),
-+	SND_PCI_QUIRK(0x19e5, 0x329e, "Huawei MateBook 14", CXT_FIXUP_MATEBOOK14_SN6140),
- 	SND_PCI_QUIRK(0x1c06, 0x2011, "Lemote A1004", CXT_PINCFG_LEMOTE_A1004),
- 	SND_PCI_QUIRK(0x1c06, 0x2012, "Lemote A1205", CXT_PINCFG_LEMOTE_A1205),
- 	SND_PCI_QUIRK(0x1d05, 0x3012, "MECHREVO Wujie 15X Pro", CXT_FIXUP_HEADSET_MIC),
 -- 
 2.53.0
 
