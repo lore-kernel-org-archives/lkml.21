@@ -1,90 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862450;
-	b=CoJ9EjEpCwXpKnNZ4WpLmKLCtGjH9IEkOplCTIea3nwn2+0Y8hpKRoMIHE9IUsv0iQB/
-	 pGA5Uq8qQEzEM0p0iddyOcWoz+HvbWTqXBRfGMSYku8uUzous+TbJVRmMPcb+VP81zIs8
-	 OjLDRyw5zzTWb9317V1TD+l+9mOlxdDmkVG+uOL59zTLOqAEoWThKRA5rArZ8luryj7Xd
-	 XJOTPC9D8rt6tdPlzD09TylL6zYHKVLJsU+9m66Tn5/186TxW68MzQQAv9888vwpdC4VJ
-	 pCUWUFQL+4P0lc0tDu/t/q4R/VJg5p0Lpnn5MwLmQxW+RI5xlHusTojLLSQx8mbVCOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862450;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2qeNqQOj3LaPGjbaFtUThkFnduAPm58NAEBIGsNmnJY=;
-	b=al9ZKMnyXWt91fwRGYHDWLxeCEh2ZX/mwkY7ILKL/0eKlvWZ7LpxrKy34sEFGSQSpBZJ
-	 UY20tmAzcqlua6e6VYs6rvtS/Xecm/UCFL3wPzyG+WHofzdhjnDwdFHt9oXESDAuhTtFB
-	 WkkfDSz/+P22e/2RPS3lCBw8rg0APiOgEfMqKFRqPG6sO8iHaAwp87TQKdfZUk/ZnySAZ
-	 ZMRtS4geXx7MHSUIoPpWVYl+exeApqZX5bsCUDOWOxX2wQG7hD/8rJa4IdWz/HDJprTbQ
-	 pC+j5toVGI53rnASCVmdAwkDD42wyb2GrBpbqyHGqF0JYXAYvkoyeHMZM0G+yJfwSUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OwEjfY1w;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797862448;
+	b=DVmM+1WnAvs1E25BMHg+j3qz/RhlwpgBzysmVK8fX7bGedKHkyHoXGTCnDNXhcQdyWgV
+	 +OQKM/ortezEWrr48qnvDHy91EBDTOwF/2E1edIRtk8/bUyvRPsVI1o1LxuLuqfqzkY6i
+	 amKbVLUnYv9SvNhqco1MbTCVwgVOtpCm5MRX3nEz4ub3pba57bI16HXtFvQNOurfmhUct
+	 g5vwCUxGV/L3NqWyUxZCifJrTNCt8SMRdTGkcAa3zKI1GKurSZkjWS2LMs0l0Ttlom+X5
+	 rTjbkqTQM7EZi384DgqsvLHhsjT4IrZbQ5AiPkxN9CeZk9UYqyH2yWREvTMjh2bcBKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862448;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=T7UcfLBSWur1/o9mXaF0tHmJuQJFRNlDJYkfmQrFkME=;
+	b=Diy6CKjLPY8rn+WfaXLBOKlTWZ4aZvQkqGz36q6jvLNSfp6TZLg7nbL2LQIJ+UpxcTla
+	 M1UI0ICnaLTlFpwqgKr7Mz877x1dv824MOBlSsWrnr3DiuY/w93mjcuQZMY7ia+0ShHec
+	 fLD+td5R5dAnRNw5l2Jig84Eq9tubj/bgyy4llN8HMdM/rg+BhGzzQyNid4DylEwDDT/+
+	 J4V65UnQygsZ7YFj2hTaIIxO4/rtFrTdRiNILWaj6UnpAjAxqMF2qXBjCUR+tbkIByjjI
+	 Ae+UrnUSQiRdU8KAdwn3dRab8qrnHpAWla4tLJmUG1JBp+9H5/TfZ7JH+/fT0uCK8ZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b="Iu/0I4uj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.28
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011028.outbound.protection.outlook.com [52.101.125.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52E260A2624;
-	Mon, 21 Dec 2026 14:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E52E260A2624
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC98760A2605;
+	Mon, 21 Dec 2026 14:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC98760A2605
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OwEjfY1w
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUJ2G174228;
-	Mon, 21 Dec 2026 14:14:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=2qeNqQOj3LaPGjbaF
-	tUThkFnduAPm58NAEBIGsNmnJY=; b=OwEjfY1wDQL4n6nSC3eGVVXvnKTA36Won
-	/kAO8PmXaP3pYwQEZPSLenNPCpccD9Waf5cUpUck1NDtwvfSAkGqgWAmhaEX1DHR
-	hQ6DCqmt/ZkjoAolOeMICX266iE/GnPsH3xOvpx3dBZvszTpPub+4eceTlYKd29N
-	/5cvgGHDjVgYVZp61UGQ5thTCwnyc7H8CgAE9KPm+7ojEt9g/62HrgZlrOGxZENl
-	59g10cckAxRhKPbBxyt+hkEiO7OSNZ5XjDMWYYj0kZx6zwGUtXS1MUoS/LUjUg3t
-	C4HLkVwMzy0OFlDyUbb5dpgIZp6nhjsoiul7yiOtblQii+3S/juhQ==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfp893-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:14:08 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYNIp3214373;
-	Mon, 21 Dec 2026 14:14:08 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pw899-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:14:08 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEE60F63111588
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:14:06 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D7F9D58068;
-	Mon, 21 Dec 2026 14:14:05 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 156BB58052;
-	Mon, 21 Dec 2026 14:14:05 +0000 (GMT)
-Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com (unknown [9.61.137.152])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:14:04 +0000 (GMT)
-From: "Jason J. Herne" <jjherne@linux.ibm.com>
-To: linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
-        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
-        hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com, jrossi@linux.ibm.com, stable@vger.kernel.org
-Subject: [PATCH v4 7/7] s390/vfio-ap: Fix resource handling for rejected AQIC enable requests
-Date: Mon, 21 Dec 2026 09:13:58 -0500
-Message-ID: <20261221141358.48320-8-jjherne@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221141358.48320-1-jjherne@linux.ibm.com>
-References: <20261221141358.48320-1-jjherne@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Iu/0I4uj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=P4L5vLsw3mnudYSUmTXg0JctF5UMhC1G0IPRIgT49PYNXBW1Z3xfhj4XvB3qgH1ENOPfVbEsqoEo5vBE1kimOQdBpQ/SEf14Umb0qMPUrv0hc10fRJxCEcJkCITlkSaO7e7Q/vx/QlSWqyaYSt2BwKSr3dmcd+57DqpItXkjz+eqGe+VarQ6iOrqitH/aCMYDbDfawjprQVg595fSnQl2jXKtG+P5NvGkLQkZPIFUmDXXjf09SRytmV7nJPamRGUEXd/a/HVnjpMga0Rdwp2MbcTHr0EBsaV87EmMCMjwvSQnL/4yG+UmMqKtJmg37ceteUZclnWaGzsK5ke/LdR4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=T7UcfLBSWur1/o9mXaF0tHmJuQJFRNlDJYkfmQrFkME=;
+ b=K35OP1ym9aQtB/VcLlom2/fGHIOgDbI6V3xSKURJQIQ0+JUDTGmYRZlREwRDo3ZVQ0t059denHmG9yOs3aIHlG9skO2NvrHbtL/ocyZei8aSQW2AnFFCUNlQTvT6KObmrFfLsoaaSmH9NDrFB8NHi1WwFUX29m+6yHfWmiOlgmsEF41YPNU1LpmDEgjfqgVRl48wPV3TD5NrqcXVIf05r7fg71q5KX/mhcBrpzF3TT8Fxynq3BQEhs0S1gpLSNwjFRZkT9DPFd33S3rrOKBPToIdmgXsihk+EkSP1G74I4PTuhVc0g1K0h78Ch2lXCWRfX8WnuQC4d9r4Mfazm32xg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=T7UcfLBSWur1/o9mXaF0tHmJuQJFRNlDJYkfmQrFkME=;
+ b=Iu/0I4ujjdvDtOrcI5Q9xqB88eBMrNPlKVIO73oTLAIrBBgpVqOHfxmcQ6XqkId5Tu6aTjgfrWq1ndU6ZkzLO8rbP1GUqrnTI6+o9PtC/+uZvW0z1Add0bhHWchMrLcCWiQSy0InvLfbs5sy+NClKhBQ98GOLSe+qywiHCZYhx4=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYCPR01MB10383.jpnprd01.prod.outlook.com (2603:1096:400:226::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 14:14:05 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 14:14:05 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
+	<tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
+	<magnus.damm@gmail.com>, Laurent Pinchart
+	<laurent.pinchart+renesas@ideasonboard.com>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU
+ instances in one DRM device
+Thread-Topic: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU
+ instances in one DRM device
+Thread-Index: AQHdjuN+YyWkzYgoBUCvXPJqvL8IbLdnjKGw
+Date: Mon, 21 Dec 2026 14:14:05 +0000
+Message-ID:
+ <TYYPR01MB6603F1AFB955E605BA1985FD86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To:
+ <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYCPR01MB10383:EE_
+x-ms-office365-filtering-correlation-id: b688159f-ff2c-47d6-c342-08df5f6caba9
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261028144727099003|38070700021|11063799006|4143699003|56012099006|10067099003|18002099003|22082099003|261009223027099003;
+x-microsoft-antispam-message-info:
+ QBtZHJ300yQ+UyhUxAljZrT9OnJmcHuQljHtqPUpVDApfqhlyNDAfOWbN3NewCuEZ686yw6WbebO9xSsA/czJzKHQ9v7SPwNIijy+D0lTTEqkc6WeZt/rx//Rxx5mJXktMSjNrZ8oMjY9My2Jxgn2qWw6TDbKAC7NfuOx1Ep+GYYMPiRs58BkDEP0Zk8gj+QGamzSo6aWkHrtE0Vi1TKtLoofz2JzBmyxxsUj09dXjpjsn+PRH1KF64T/mI6i+iUqRmLLG/xOEphT6viDoR2u3DVrw+TFWr1Z0XAWB51RVeO+GUasPAYapnc2xPDc8+TNxqjiNcqF7sFjxi5ZrmNJeEmFrw4ndXBjlwoJlm3PRQt0XnIVL3FXohwrbLaxUfImWBz+F6KJtXBgiGvk+SnJNc0Ya6kU+MPI7kGEsEybJIzC2HO5J7hJHDRWwbeP3lhyxbRJT0hTRVzoFrZZCGWd3pByY4n1GuepBKP/eOrpVe3oFpmhGOfvJDF6e394NPPoSxutIT/QvSrLVAczSgD97w4Vt3/lTl+XkGD320IrAg+uxFh9xVv1NOuLHp96FT+mvzGKX8jhhk+0PmHW6v+PDigkp8l9FK9iKbSSC5da7fVdryITLv8Pl/AOMvN1T1pEEfImVRP6Gc6QT0E8fWy6Lz/RuI7/VvuUfY4YzvI8kk=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261028144727099003)(38070700021)(11063799006)(4143699003)(56012099006)(10067099003)(18002099003)(22082099003)(261009223027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?mD29lF9tKo2OF7oRVIfmwm25OjG3tVbLZlWB3B5ltPbFmxXJ4Alz1DUCpJgw?=
+ =?us-ascii?Q?OpeLNX6i898a1vEM68c9E3qpShQ5bcZSqEvHPisar2/Q4q/OmKV5hf/KS5rv?=
+ =?us-ascii?Q?AguFTXemFwZnOvs5YvNpmOa9jCbBDUW/NkO/uwFOgha8pXTGCs5pC7IhyRB+?=
+ =?us-ascii?Q?jDEFX9vTtj4ZL2XaxOhezk6ykdZptynILGa2Lbmo8urejgwMym1u4H7b0hAD?=
+ =?us-ascii?Q?Twwb3ZrAfpM+77avkxAeVLfDFMXnvfXjDiNfQPZL2Fu9L5fH9uz1DqE300GD?=
+ =?us-ascii?Q?zCaC4oo72EPIJg/gqOX0B2nbGpJaJQeuVG05zUDAIZCntS1+2W34+OskUQVk?=
+ =?us-ascii?Q?ztlJZk5Xk83FXMQS/zVcnOc53QnivuhfH3EoMu57NtF7ZnDdVDgNTHOGRgj7?=
+ =?us-ascii?Q?9hgnDw1BC9k2syf2WFeTKiZWuOd2UEVtg85dR3RWcvJ3RMrvReaYa8ONWxbl?=
+ =?us-ascii?Q?JfP2b5um9CV2qotRu27PAUYMpOYi+djkHXqNPsCD6rGSIT5opXOpkNiZ9iCe?=
+ =?us-ascii?Q?Rpt7JVs5RwBGku9s8be1mj9tNKUgo3D1Q1rNZoD0ah0tWxphNgUaNqoqb90O?=
+ =?us-ascii?Q?+eMGiM24syCz2sdk9D9tDo23LrwQbuKoJYxXRWhF9T86Sh4NFgnymycfgJlu?=
+ =?us-ascii?Q?Seq2iOuW7yLrG4YcvvVQN+g4cjwwcH1XKOlyzCCXrNJhcEGPqvfVvRfDhv5v?=
+ =?us-ascii?Q?y/fYdXY4yA9bOqCFRCp9XmzhCBXB2OnNjvW6z3cwDkBUP1dVfnv0Kt4GynAP?=
+ =?us-ascii?Q?A58cGLlxHMJJutmMni8WOssmp4YHLHyTz0jRF5Z2idD3Mp0uJeFz8OVY+esq?=
+ =?us-ascii?Q?hXd65t8fe/EDI4IO2g4Em82Xed+9J3BTK9NAotZjAsPMRk5k9Q3RXhFgtP5e?=
+ =?us-ascii?Q?G6j8sJSLWfD3e3Yso3/56rQl1m7fSQecgarWDYrnPejBH3E5CnsfyzlTuwO+?=
+ =?us-ascii?Q?H90TaflIBJciTV2KBFcCL01lBWw54v38b5dJJO9tJzOCeBD8JWHhTdUkjg6R?=
+ =?us-ascii?Q?nExHHHjjvdRQUp0qLvNRxX0yRnAW+2jv2PyvLRR2ErSIe7Ci+4q16hcelHD2?=
+ =?us-ascii?Q?BKBvD68JSsNu+nu2jWU9F6X4gIWFh5whGQI85GvOSM96Wr5bRmUavuPZDSOf?=
+ =?us-ascii?Q?skUD4FbuZJGMHSrsL6pMSrgsJl9V8atHuSu6x7TuzDvPD4wUMzN8tDZnLLXk?=
+ =?us-ascii?Q?JzdY7DQja0EO8kVzqBzXSrIpfGCeGKDKN5AuORLtDw/FiwKOh7OQUn235Ux4?=
+ =?us-ascii?Q?8Jbc3fvbaQnkNidvH9DBv+zxnETfYu3nREjbPuSjCjduNSJrdv5f7GdRtKt0?=
+ =?us-ascii?Q?m6cdI9ernjlanMuy4ZgOwM/B0NEB1KZ49F3acMH6cJxNeDmjTByWoUKT2TvI?=
+ =?us-ascii?Q?dj609inXK5My00BJUGwmGGHv+Kr0bYa6kDh0hBCIpPxRX+LNBqDZXp5Z3GsL?=
+ =?us-ascii?Q?xxNLANk5umBg0NgmI1DGzioR4qXS/PN+LnIbLaf8mq0oTJfTOgjmcCVk0ydZ?=
+ =?us-ascii?Q?NUBx8DNFj7BG1yay18K3N3InspbpdDz8iyso+lo3VtVLsSeIt3+dxbi3V8Na?=
+ =?us-ascii?Q?nBuIMWVcoLTNxibnne/bdxRCxTaKVi1f4qae7UEDw6ScdEKKVPXqD1LZN0KV?=
+ =?us-ascii?Q?qoFzGwWGlgPNqe6sP/FHLsqBFtItE3WOSn5k+yhXzh35QDvBZIi7wE7XgiDJ?=
+ =?us-ascii?Q?lA8nY+zRVg0vCvy3mE/gik/g4yHZxnYUag4nBBsWCN3OfMpopcPM7MTokSdg?=
+ =?us-ascii?Q?x1ctV96CXQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,116 +160,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: sHSJGJs-6dZWGT-oWIgaESYyF6SPxGNE
-X-Proofpoint-GUID: sHSJGJs-6dZWGT-oWIgaESYyF6SPxGNE
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b293430 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=jAt5QifjKkGrLqHLoXQA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX7cKSW8O/hefS
- CLt8/WLvJznNyZWU0/Bmap9qkqNOR7gdjbJK41FmgyQDeGF4nTSxxrooRyweNH5UFL1sanU0cV5
- RpcRj5TXMsVHdm/WvxWO/DI5oakYPDU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX+W9hG1Jmjiz/
- OdKXxCAfEYXb/7EqmidfaPVNRjpxi+zPrSJimqPUqLzT5yKU/OIPYRejvBnnbgbdDi18HZKvDh6
- NqytXV/mVNS8k7HvHNjKdkitBXkhgrBz1jnY8WdLSOgy+1XbMdTwbPjHGYb3J9IrWVnINQqdIxu
- +QArSFrc2w/SZQaXpEpA/qaR4AJatw9ZDOWpZJqJSv77XsQ6WVwjRZZ6U3+YPxrlBEQ4vmw9GKd
- 6diQhrgQnO74Czcdh3/YVKRoPH9JvBhElrKQM6tLgPkGjRPxBOSFSOOIdsfYmQCY5lsNCYl62Y1
- QUxg0i4BtSKiPkCrtyKHZuyStdewRfoDEo7IZ5vI2vXHNbCErXXyXHE1BJb8eEInZomqOCVeIDI
- 8hXXAZ6Yqoay/PJ4c5jSh97v39eqddMrAK2ue5SG3nDU6ryFRfxiL2aTzAXahDsnytpCHwLO8A4
- USDPbeF1rgdb+a5eUIg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210033
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b688159f-ff2c-47d6-c342-08df5f6caba9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 14:14:05.0686
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: GjUjLuKVX+Jb5fE+2sQyRFA7TDF4GSKyZ37kVPExcuu/m/mJXDlnSoOPaaM7zPgpGZPPpTc55sfKActzdFRkavcZcOqR/ThXt3f6B+4vLhs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB10383
 
-When the guest enables interrupts, vfio_ap_irq_enable() pins the new NIB
-page and registers the guest ISC, then issues PQAP(AQIC). The resources
-are kept only if the hardware accepts the new NIB. Two cases are
-handled wrongly:
+Hi Tommaso,
 
-* For any response other than NORMAL or OTHERWISE_CHANGED, the code
-  warned and called vfio_ap_irq_disable(). That issued PQAP(AQIC) with
-  ir=0 to the hardware, switching off the guest's working interrupts
-  even though only the new enable request had failed, and then freed
-  the previously saved NIB page and ISC. It also never released the
-  newly pinned page and registered ISC, so they leak.
+> -----Original Message-----
+> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> Sent: 18 December 2026 11:30
+> Subject: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU instan=
+ces in one DRM device
+>=20
+> RZ/G3E has two DU instances that share a single DRM device.
+>=20
+> Add an RZG2L_DU_FEATURE_COMPONENT flag and use the component framework fo=
+r it. The first
+> available DU instance is the master and creates the DRM device, the other=
+ one binds to it as a
+> component.
+>=20
+> If only one DU instance is available, it creates the DRM device directly =
+at probe time, as on
+> SoCs without the flag.
+>=20
+> Set the index of each instance to the number of CRTCs already created.
+>=20
+> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-* OTHERWISE_CHANGED (interrupts already enabled, or a prior
-  asynchronous request still completing) is not a failure, but was
-  logged as one.
+As you mentioned please send v12 fixing sashiko review comment[1].
 
-Handle every response other than NORMAL the same way: release the newly
-pinned NIB page and the newly registered ISC, and leave the previously
-saved resources untouched. Do not disable interrupts in the hardware.
-Log a failure only for responses other than NORMAL and
-OTHERWISE_CHANGED. The status from PQAP(AQIC) is still returned to the
-guest as is.
 
-Also update the function and case comments to describe this.
+[1] https://lore.kernel.org/all/ayV72A5RisPGVxFF@tom-desktop/
 
-Fixes: ec89b55e3bce ("s390: ap: implement PAPQ AQIC interception in kernel")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
----
- drivers/s390/crypto/vfio_ap_ops.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+> [Severity: High]
+> Can system suspend, resume, and shutdown run out of order for component D=
+U
+> pipelines because no device link makes master a consumer of dev?
 
-diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-index 3dd6f5ef245d..8b30593d5801 100644
---- a/drivers/s390/crypto/vfio_ap_ops.c
-+++ b/drivers/s390/crypto/vfio_ap_ops.c
-@@ -467,6 +467,10 @@ static int ensure_nib_shared(unsigned long addr)
-  * Register the guest ISC to GIB interface and retrieve the
-  * host ISC to issue the host side PQAP/AQIC
-  *
-+ * The newly pinned NIB and registered ISC are saved in *q only if ap_aqic()
-+ * returns AP_RESPONSE_NORMAL. Otherwise they are released and the previously
-+ * saved NIB and ISC are left untouched.
-+ *
-  * status.response_code may be set to AP_RESPONSE_INVALID_ADDRESS in case the
-  * vfio_pin_pages or kvm_s390_gisc_register failed.
-  *
-@@ -551,21 +555,24 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
- 		q->saved_isc = isc;
- 		break;
- 	case AP_RESPONSE_OTHERWISE_CHANGED:
--		/* We could not modify IRQ settings: clear new configuration */
-+	default:
-+		/*
-+		 * We could not modify IRQ settings: release the new configuration.
-+		 * Keep the previously saved configuration: for most responses the
-+		 * queue is still operational and the hardware may still be using it.
-+		 * If the queue is not operational the saved resources are released
-+		 * by the reset/unassign/remove paths.
-+		 */
- 		ret = kvm_s390_gisc_unregister(kvm, isc);
- 		if (ret)
- 			VFIO_AP_DBF_WARN("%s: kvm_s390_gisc_unregister: rc=%d isc=%d, apqn=%#04x\n",
- 					 __func__, ret, isc, q->apqn);
- 		vfio_unpin_pages(&q->matrix_mdev->vdev, nib, 1);
- 		break;
--	default:
--		pr_warn("%s: apqn %04x: response: %02x\n", __func__, q->apqn,
--			status.response_code);
--		vfio_ap_irq_disable(q, true);
--		break;
- 	}
- 
--	if (status.response_code != AP_RESPONSE_NORMAL) {
-+	if (status.response_code != AP_RESPONSE_NORMAL &&
-+	    status.response_code != AP_RESPONSE_OTHERWISE_CHANGED) {
- 		VFIO_AP_DBF_WARN("%s: PQAP(AQIC) failed with status=%#02x: "
- 				 "zone=%#x, ir=%#x, gisc=%#x, f=%#x,"
- 				 "gisa=%#x, isc=%#x, apqn=%#04x\n",
--- 
-2.56.1
+Cheers,
+Biju
+
 
