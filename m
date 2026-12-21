@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874085;
-	b=LZRjFKty0Ignyr7IoCUvhlqMdQ5JBxONDJGiP0hLteKvL1K0o3Mw4ZvPGoBMUwM3PaK+
-	 f7QesD+G7knTMRSbUkndFCe8AvhrUwqfKPW/H868IVeKLnjnM3gVaNhatMGWXA0oC7quR
-	 +0s2nHvMUJhB8xIqgp0u7KWoezXPbSe1atq6myvx1dciTJeKYSOlnhpul38p1Kvv307RO
-	 SA3CbXPrLQb7J+m4kcgOS5xLVq6RmpAkddFWDRw9W8XnNM8HmZd5JENy5SgJnN08X9jeW
-	 cWVNlcufVtICpagylHzJt9wYuPgsA2uR93A1dCoRmOfsJ3gZvHKuSF1VaP8/XpDqm5A==
+	t=1797874097;
+	b=jTWSqN3xJ67zICnj8jQUsLy8iIet2DL7/vReBc3QlylOLfg2qbix5zWux3TF6iHRTATh
+	 orUjNccpdcQx1QKb+uAtIAUF/Va+veayYdO7w/DlbwrUyIXlalbVdajT2KWgxKQWMWOCA
+	 iFMdFZCCFRNnIqpdNKuUua31IpYSVmbSXuCrxewT+FwIX6jfeWoehHze/OiazF3o2oB0A
+	 aPVsB6HEe7oTcmx0AQ9l2iuaQrY/vzATjQnUnlvKKu0hEfRQLqfOVy4Zu0aX2ZXpw0xL2
+	 HsCFVh5ZqVz70ZPD+pxJlJhgkxREpP95zLQZ5oXaGwlTPXY7vJPGGmCKWw0nc9yFUXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ic+f08utkK+InWJD09uQndPQakzMGibku9UXMt1jP5Y=;
-	b=J7lYC6t17JGolGDN+y0zSHKonwTCpZ6OCCbEd2aNEslQ3q1pieXovH21i4pgHUX8+lse
-	 R7FCGUdLu9rbk34D4Ne+eYY3/SRi353Rg7H/Dc0HyVTxdlYERCswON/RqkgpAeDXHIEaW
-	 TyWLp2415Hb4h67O/crTez02Cs7+O1C/ovmuqo1ydJ6O4qR7dKtSaYPvxeyPTS9b88Nc/
-	 0TypRRWqvqRIAMsEYz/pxQC43vCe9kQ16RH7IXt3I4ggx5xOHRXi/kezG7TU8KmuYpkW8
-	 MD7f/ZyqJK1/pm45cwdYx5NpYcZ00r9Sd6aTUjQpoiyDWcYiAG5DBWMphyJLw6uihgQ==
+	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
+	b=MpfFBAOWbjGGUzkoVqFWZtJo/iR1zNpd+OsFgJPdA86o0H5WAEvT6FSQGytC+YTwG02z
+	 yUa0D7wFZ2EYyVqX6BA/qAssCEn04BU0a2tM5d2AvGq/oRdfOdMc/rrjClFtPCSrQFcPD
+	 RdixEcaIjeJRxaSQH3LRS70h5kSMyWyL1tmNtg3yCeWRDdXMQKgyWCYne0sUUMu5jyuGF
+	 q/0pJUgSp5oNS7ZoC4pa10MnrLf2SS70XMW822A068oWyqm6Lg9V5X5lj/iTObb6tMsgu
+	 MRZpryWSCmAjHB4zKIAPnyqD7rjxwAwD1cFR53tkD+U3tEVtLbzMWskNi/q/1d4o7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR7sOx62;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0540A60E0E7E;
-	Mon, 21 Dec 2026 17:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01744606C89E;
+	Mon, 21 Dec 2026 17:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR7sOx62
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65B51F000DA;
-	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E89E1F000DD;
+	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874084;
-	bh=ic+f08utkK+InWJD09uQndPQakzMGibku9UXMt1jP5Y=;
+	s=k20260515; t=1797874096;
+	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RR7sOx62mPSJHWr3AOFqHAZ9pkgP6TA+dDDsJpQQJl1VnEenOWTWGUaNaAIkUe/nz
-	 Lz4n79Y+S5lXg895Mu0sLYNkV2Q3ykE3bqPSu0CuD/XciEwozDQpB6r5F2/6FQbEZv
-	 oTLdTK1CHMHCOXjmDy5zhn/rxwrsucJYs1KTHHGQkw5kvHNK3dcWezJXYm5A9lAuxX
-	 zPPToMyByjtyR5qtQBPIh4KorrzhSim+TxdfM+WR49HwvMivp7XQauFm37q/PcWs4x
-	 OsxEQmf/jjWN+4P09hLriTzysFOLtExmUzsI8iwbbg6EjcyT0i/TO9oywyAPun9OLh
-	 KBba+qP7t9Hcg==
+	b=a2F26iyGYnWU+aARU6+y98NFtHgvhVUdLC5y4tHRlrLQ/Gi5xMTQWGKSog1lwEunC
+	 J3feez2Lk/rssAQasZMZqhR6bxHDgnD9PsHQEjXcOeFuweEeE4PaIRDH1XYKF3DOcV
+	 VSNQrmBRqXTKLHvZqOu1wPljBOKeja+ElM8HRMax5No/N+Ih6KMDxGbUBiLV3lqMKZ
+	 /xrWBQCZTNFFfxhCw3x7jSl/L5jCc5Df4Ocdg/0hJsVIAdcjSYdnhggFonPri/evXl
+	 8+JGFYn3cLNqamoFH+jgufq6chxYCbhh1LHMYtaF6rSVZVuSOp+1vsGY7yCvSMMvrD
+	 Dwv01Sp3g32dQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mike Marshall <hubcap@omnibond.com>,
-	kernel test robot <lkp@intel.com>,
+Cc: sandrees2007-ctrl <sandrees2007@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	devel@lists.orangefs.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] orangefs: use ssize_t instead of size_t for error codes...
-Date: Mon, 21 Dec 2026 11:56:26 -0500
-Message-ID: <20261221171316.1184659-471-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add quirk for Infinix BL51A7H
+Date: Mon, 21 Dec 2026 11:56:33 -0500
+Message-ID: <20261221171316.1184659-478-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,340 +71,264 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mike Marshall <hubcap@omnibond.com>
+From: sandrees2007-ctrl <sandrees2007@gmail.com>
 
-[ Upstream commit 57caacb0c123549fd87643753db1d932f675bf45 ]
+[ Upstream commit 4e3cca6e4c445a4a3fac73100386754a58e67543 ]
 
-strscpy can return size or errno.
+The Infinix BL51A7H (Realtek ALC233, SSID 2782:a24a) has its internal
+speakers wired to pin 0x1b, but the BIOS pin configuration reports the
+speaker on 0x14 and leaves 0x1b disabled.  As a result the analog
+output is silent.
 
-Signed-off-by: Mike Marshall <hubcap@omnibond.com>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202604071606.asPgJ8Fk-lkp@intel.com/
+Apply the existing ALC233_FIXUP_MEDION_MTL_SPK quirk, which maps pin
+0x1b as an internal speaker.  The same quirk is already used for the
+related Colorful L1 Plus (2782:a248) and Medion E15443 (2782:4900).
+
+Tested on the Infinix BL51A7H: the internal speakers work after the
+quirk.
+
+Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>
+Link: https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `0129ac825a377` to the checked-out v7.3.6 tree.** Both
-OrangeFS debug initializers store a signed `strscpy()` result in
-`size_t` and then use a positive result as an array index. A truncation
-error therefore takes the branch that writes the newline and terminator.
-The patch corrects both sites, applies cleanly, and passed focused
-tests. The normal string builders leave enough room, so the evidence
-supports a memory-safety fix without establishing that a running system
-has suffered corruption.
+Backport `4e3cca6e4c44` to the checked-out **Linux v7.3.6** tree. The
+author verified that the quirk restores the Infinix BL51A7H’s internal
+speakers. This tree already has the required pin fixup. The only
+backport adjustment is to insert the upstream line after the Lunnen
+Ground 14 entry, because the neighboring Colorful entry is absent. I
+verified that the adjusted patch applies cleanly. [Patch for
+v7.3.6](/tmp/infinix-bl51a7h.l2MMKe1C/infinix-bl51a7h-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `orangefs`, action `use`. The stated intent
-  is to use `ssize_t` for a result that can carry an error.
-- **1.2 Record:** The upstream object has five trailers, including two
-  omitted from the supplied message. In order, they are `Signed-off-by:
-  Mike Marshall <hubcap@omnibond.com>`, `Link:
-  https://patch.msgid.link/20260915163027.500798-1-hubcap@kernel.org`,
-  `Reported-by: kernel test robot <lkp@intel.com>`, `Closes:
-  https://lore.kernel.org/oe-kbuild-all/202604071606.asPgJ8Fk-
-  lkp@intel.com/`, and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no `Fixes`, `Tested-by`, `Reviewed-
-  by`, `Acked-by`, or stable `Cc` trailers.
-  [Submission](https://lore.kernel.org/linux-
-  fsdevel/20260915163027.500798-1-hubcap@kernel.org/) · [Robot
-  report](https://lore.kernel.org/oe-kbuild-all/202604071606.asPgJ8Fk-
-  lkp@intel.com/)
-- **1.3 Record:** The body says `strscpy()` can return a size or an
-  errno. It gives no affected version, runtime symptom, crash trace, or
-  reproducer. The linked report identifies a static-analysis finding.
-- **1.4 Record:** The type correction is explicit. Its memory-safety
-  significance becomes clear in the diff, where the return value
-  controls two indexed writes.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Add`. Select an
+existing speaker-pin quirk for the Infinix BL51A7H. |
+| 1.2 Tags | `Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>`
+· `Link:
+https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com`
+· `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
+trailers. The hardware test is recorded in the body. |
+| 1.3 Failure | The author reports that the BIOS identifies `0x14` as
+the speaker and disables `0x1b`, where the speakers are wired. The
+speakers were silent before the change and worked afterward. The report
+gives no affected kernel version or crash trace. |
+| 1.4 Fix behind the wording | “Add quirk” fixes a demonstrated loss of
+playback on hardware the driver already recognizes. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `fs/orangefs/orangefs-debugfs.c`, with six
-  insertions and four deletions. Only `orangefs_kernel_debug_init()` and
-  `orangefs_client_debug_init()` change. [Kernel
-  initializer](/home/sasha/linux-cve/fs/orangefs/orangefs-debugfs.c:238)
-  · [Client initializer](/home/sasha/linux-cve/fs/orangefs/orangefs-
-  debugfs.c:337)
-- **2.2 Record:** The two edits in each initializer are parallel.
-  Changing `len` to `ssize_t` sends a negative result to the existing
-  `none\n` fallback. Guarding `pr_info()` with `len < 0` lets an empty
-  successful copy use the same fallback silently. Positive lengths still
-  get a newline and NUL.
-- **2.3 Record:** This is a signedness error with a conditional out-of-
-  bounds write. `strscpy()` returns `-E2BIG` on truncation. Conversion
-  to `size_t` makes that value positive, so the old `len > 0` check
-  accepts it for both `buffer[len]` and `buffer[len + 1]`. [API
-  contract](/home/sasha/linux-cve/include/linux/string.h:89) ·
-  [Implementation](/home/sasha/linux-cve/lib/string.c:98)
-- **2.4 Record:** With a 2,048-byte array and a copy count of 2,047, the
-  largest successful length is 2,046. Both stores then fit. The signed
-  local preserves this behavior and handles the documented error.
-  Regression risk is low. The only diagnostic change suppresses an
-  incorrect overflow message on a zero return.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. One
+initializer in `alc269_fixup_tbl[]`. No function changes. |
+| 2.2 Before and after | During normal codec probe, the table previously
+had no entry for `2782:a24a`. The new entry selects
+`ALC233_FIXUP_MEDION_MTL_SPK` for that subsystem ID. |
+| 2.3 Mechanism | Hardware workaround. The existing `HDA_FIXUP_PINS`
+entry supplies exactly one override, `{ 0x1b, 0x90170110 }`, identifying
+a fixed internal speaker. It makes no change to `0x14`. |
+| 2.4 Quality | The override agrees with the reported wiring and
+hardware test. The match checks the vendor and all 16 subsystem-device
+bits. The one-line change introduces no new control flow. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both unsigned assignments and both
-  `len > 0` checks to `30f5059dba163`, “debugfs: take better advantage
-  of strscpy.” It replaced `strlen()` and an explicit fit check. Release
-  ancestry places its first mainline release in v7.1. It is an ancestor
-  of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  the blame-identified commit independently establishes the
-  introduction. The only subsequent file change through local `HEAD` was
-  `d410cd5303ec5`, which adjusted leading-space parsing in a different
-  function.
-- **3.3 Record:** Earlier file history includes `9e835108a9ae1`, which
-  introduced the newline and terminator assignments, and
-  `31720a2b109b3`, which supplied the static buffers. Both structures
-  are present locally. The candidate stands alone.
-- **3.4 Record:** `MAINTAINERS` lists author Mike Marshall as OrangeFS
-  maintainer. His scoped history includes the introducing change and
-  `dbd6a823057a7`, an earlier fix to kernel debug-keyword parsing.
-  [OrangeFS maintainer entry](/home/sasha/linux-cve/MAINTAINERS:20579)
-- **3.5 Record:** The patch calls no new helper and references no
-  prerequisite commit. The local file is byte-identical to its upstream
-  parent’s file, and the patch passes `git apply --check`.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame leads through the Realtek driver split
+`aeeb85f26c3b`. The original Medion fixup was introduced by
+`31917b7bd892`, first present in mainline v6.13. That dates the reusable
+fixup. The evidence does not establish a kernel commit or release that
+introduced the Infinix firmware mismatch. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The relevant history check
+was whether the existing fixup reached this tree. `31917b7bd892` is an
+ancestor of local `HEAD`. |
+| 3.3 Related changes | Upstream `ecefaa2dc097` reused the same fixup
+for the Colorful L1 Plus. Local history also contains `4d7046b68b9c`, a
+separate Acer speaker quirk. Neither supplies code needed by the Infinix
+entry. |
+| 3.4 Author | The scoped Realtek author search found this submission
+only. The SOUND maintainers listed in this checkout are Jaroslav Kysela
+and Takashi Iwai. Iwai signed and committed the change. |
+| 3.5 Prerequisites | The fixup enum, implementation, lookup table, and
+probe path all exist locally. The Colorful entry is adjacent upstream
+diff context only. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the patch by exact patch ID. It found
-  one revision, v1, posted September 15. The thread has two messages.
-  Christian Brauner’s September 25 reply records upstream acceptance.
-  Neither message contains a NAK, requested revision, stable nomination,
-  or test result. [Patch thread](https://lore.kernel.org/linux-
-  fsdevel/20260915163027.500798-1-hubcap@kernel.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-fsdevel/20260925-duldung-
-  klarzukommen-lunte-8eaf4302024f@brauner/)
-- **4.2 Record:** `b4 dig -w` and the original headers identify `linux-
-  fsdevel` as the destination, with Marshall and the kernel test robot
-  copied. The OrangeFS maintainer authored it and a listed VFS
-  maintainer accepted it. [VFS maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:10061)
-- **4.3 Record:** The linked LoongArch report and a second m68k report
-  flag both initializers. Both concern development commit
-  `30b7c30781f0`, whose unsigned `len >= 0` comparison was always true.
-  The local version uses `len > 0`. That changes the zero case, but a
-  converted negative errno still passes. Both reports came from the same
-  robot. Neither documents a runtime failure or an affected end user.
-  [LoongArch report](https://lore.kernel.org/oe-kbuild-
-  all/202604071606.asPgJ8Fk-lkp@intel.com/) · [m68k
-  report](https://lore.kernel.org/oe-kbuild-all/202604071457.uNO3HzCt-
-  lkp@intel.com/)
-- **4.4 Record:** Revision and subject searches found a single-patch
-  submission and its acceptance reply. The `1/6` in the robot report
-  identifies the earlier development change it analyzed.
-- **4.5 Record:** Targeted stable-archive searches by subject,
-  identifiers, and function names found no relevant stable nomination,
-  objection, or deferral.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the patch by patch ID and
+found one revision, v1, submitted November 24, 2026. Iwai replied the
+next day confirming application. The two-message thread contains no
+objection, change request, or stable nomination. [Submission](https://pa
+tch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com) ·
+[Maintainer reply](https://lore.kernel.org/linux-sound/87wlq16n6i.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | The author sent the patch to Iwai and copied Kysela
+and `linux-sound@vger.kernel.org`. Iwai replied. There is no independent
+`Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The submission itself documents the before-and-after
+test on the named laptop. The model search found no separate user
+report. One hardware test is documented. |
+| 4.4 Series | A standalone, unnumbered patch. The revision search and
+author/subject archive search found no companion patch. |
+| 4.5 Stable discussion | A stable-archive search for `BL51A7H` or
+`2782:a24a` returned zero messages. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The kernel and client debug initializers are the only
-  modified functions. Both prepare the initial contents of a debugfs
-  file.
-- **5.2 Record:** Each has one direct caller. `orangefs_debugfs_init()`
-  calls the kernel initializer during `orangefs_init()`.
-  `orangefs_debugfs_new_client_string()` calls the client initializer
-  when processing the client’s debug-keyword information. [Module
-  initialization](/home/sasha/linux-cve/fs/orangefs/orangefs-mod.c:133)
-  · [Client initialization](/home/sasha/linux-cve/fs/orangefs/orangefs-
-  debugfs.c:994)
-- **5.3 Record:** Both functions call `strscpy()`, conditionally call
-  `pr_info()`, and pass the prepared buffer to
-  `debugfs_create_file_aux_num()`. The patch changes which copy results
-  reach the writes and diagnostic.
-- **5.4 Record:** Userspace reaches the client initializer through the
-  OrangeFS device ioctl and `ORANGEFS_DEV_CLIENT_STRING`. The handler
-  copies into a separate keyword-table buffer and renders
-  `client_debug_string` from the mask before initializing the file. Thus
-  ioctl reachability is verified, while direct userspace control of the
-  initializer’s copy length is unverified. [Ioctl
-  dispatch](/home/sasha/linux-cve/fs/orangefs/devorangefs-req.c:688) ·
-  [Client string handler](/home/sasha/linux-cve/fs/orangefs/orangefs-
-  debugfs.c:952)
-- **5.5 Record:** The two initializers are the matching unsigned-index
-  pattern in `fs/orangefs`. A nearby symlink-copy path already checks
-  the signed result for `-E2BIG`. [Symlink error
-  handling](/home/sasha/linux-cve/fs/orangefs/orangefs-utils.c:338)
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static
+`alc269_fixup_tbl[]` array. |
+| 5.2 Caller | `hda_codec_driver_probe()` invokes the registered codec
+probe. This driver registers `alc269_probe()`, covers ALC233, and passes
+the table to `snd_hda_pick_fixup()`. [HDA binding](/home/sasha/linux-
+cve/sound/hda/common/bind.c:124) · [Realtek probe](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458) |
+| 5.3 Callees | `snd_hda_apply_fixup()` processes `HDA_FIXUP_PINS` at
+`HDA_FIXUP_ACT_PRE_PROBE`. `snd_hda_apply_pincfgs()` calls
+`snd_hda_codec_set_pincfg()` to store the driver override. [Fixup
+dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:797) ·
+[Pin override](/home/sasha/linux-cve/sound/hda/common/codec.c:516) |
+| 5.4 Reachability | Probe applies the override before
+`alc269_parse_auto_config()`. The pin parser reads the effective
+configuration, skips disconnected pins, and records speaker pins. Users
+experience the result during ordinary playback. [Probe
+ordering](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9481)
+· [Pin parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:207)
+|
+| 5.5 Similar cases | Local Medion E15443 `2782:4900` and Medion NM14LNL
+`1e39:ca14` select this exact fixup. The Colorful `2782:a248` example is
+verified in upstream history. [Local quirk table](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:8536) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` gives **v7.3.6**, commit
-  `1a0388846138`. The Makefile agrees. The unsigned assignments are
-  present at lines 241 and 340. The local build configuration has
-  OrangeFS disabled, so exposure requires a kernel built with
-  `CONFIG_ORANGEFS_FS`. [Version](/home/sasha/linux-cve/Makefile:2) ·
-  [OrangeFS configuration](/home/sasha/linux-cve/fs/orangefs/Kconfig:2)
-- **6.2 Record:** The local file and candidate preimage have the same
-  Git blob ID, `9f94919a6bc62`. The working copy matches `HEAD`. The
-  patch applies cleanly without adjustments.
-- **6.3 Record:** Scoped history and direct inspection found no
-  equivalent correction. The intervening parser fix leaves both unsigned
-  assignments intact.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The ALC233 driver and pin override are present. A search
+of `sound/` found no BL51A7H or matching subsystem-ID entry. [Existing
+fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7099) |
+| 6.2 Application | `git apply --check` rejected the original hunk. I
+retained its added line byte-for-byte and placed it after `2782:a212`,
+before `7017:2014`. The resulting patch passed `git apply --check
+--whitespace=error` and `checkpatch.pl`. [Local insertion
+point](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8563) |
+| 6.3 Equivalent fix | The local table, sound-tree ID search, and path-
+limited model-history search found no equivalent Infinix fix. The
+existing Medion entry matches a different subsystem device. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, with filesystem-specific exposure. The
-  affected code belongs to OrangeFS debug support. Ordinary VFS reads
-  and writes do not call these initializers. [OrangeFS build
-  rules](/home/sasha/linux-cve/fs/orangefs/Makefile:6)
-- **7.2 Record:** The latest 20 scoped commits show active maintenance,
-  including debug-keyword parsing, directory error recovery, xattr
-  validation, and readahead bounds. Blame identifies the specific
-  regression independently of that activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It concerns a board-
+specific mapping in the ALSA Realtek HDA codec driver. |
+| 7.2 Activity | The last 20 local Realtek commits include recent
+speaker, microphone, and LED fixes. Examples include the ASUS ExpertBook
+speaker fix `99ccb7bc18e8` and Acer Aspire speaker fix `4d7046b68b9c`. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems that build and
-  initialize OrangeFS. The client path additionally requires access to
-  its request device.
-- **8.2 Record:** The initializers run at filesystem-module
-  initialization and client debug setup. In ordinary sequential
-  formatting, the keyword builders keep the intermediate string below
-  2,048 bytes, then remove its trailing comma. The resulting string fits
-  the copy. Short fallback and aggregate names also fit. I did not
-  verify a live truncation or an unprivileged trigger. The device open
-  path checks the initial user namespace and enforces a single open.
-  [String builders](/home/sasha/linux-cve/fs/orangefs/orangefs-
-  debugfs.c:710) · [Device open](/home/sasha/linux-
-  cve/fs/orangefs/devorangefs-req.c:121)
-- **8.3 Record:** **HIGH conditional severity** for the invalid writes
-  if `strscpy()` returns `-E2BIG`. **LOW** for the false overflow
-  diagnostic on an empty successful copy. The archive establishes static
-  warnings. Runtime corruption, a crash, and exploitability remain
-  unverified.
-- **8.4 Record:** The benefit is correcting a definite error-handling
-  defect at two memory-write sites. The normal producer bounds limit the
-  expected frequency. The risk is low because the successful path,
-  buffer sizes, registration, and interfaces are identical. That balance
-  favors the backport.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of the matching BL51A7H audio hardware with
+the ALC269-family driver enabled through `CONFIG_SND_HDA_CODEC_ALC269`.
+|
+| 8.2 Trigger | Normal codec probe on the affected firmware establishes
+the routing. An unprivileged user with PCM playback access can encounter
+the silence during ordinary use. The quirk lookup runs at probe time. |
+| 8.3 Severity | **MEDIUM** overall. The documented failure is complete
+loss of built-in speaker playback on the affected laptop. |
+| 8.4 Trade-off | **High benefit on the affected hardware, very low
+regression risk.** The author observed restored sound, the subsystem
+match is exact, and the selected fixup changes one pin. |
 
-### Phase 9 — Decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the documented
-  signed return, the invalid index on error, exact local applicability,
-  maintainer authorship, and passing boundary tests. The strongest
-  counterweight is that normal completed strings fit. End-to-end
-  truncation and field impact remain unresolved.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Signedness matches the API.
-  Eight focused cases passed across the two patched functions. |
-  | Fixes a real bug | PASS | Both local initializers mishandle a
-  documented error and label an empty successful copy as overflow. |
-  | Important issue | PASS | The error-handling mistake admits an
-  invalid index at two kernel-buffer writes. Runtime incidence is
-  unverified. |
-  | Small and contained | PASS | One file, two functions, six insertions
-  and four deletions. |
-  | No new feature or API | PASS | Only local types and diagnostic
-  guards change. |
-  | Applies to this tree | PASS | Exact preimage and successful dry run.
-  |
-
-- **9.3 Record:** No exception category is needed. This is a type and
-  memory-safety correction. The robot reported static-analysis warnings,
-  and neither report establishes a build failure.
-- **9.4 Record:** The verified error-path behavior and low regression
-  risk justify taking the patch for v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | Hardware test, maintainer acceptance, exact ID
+match, existing implementation, and verified local application favor
+inclusion. The only integration issue was the missing context line. The
+first affected kernel, wider user count, and an independent v7.3.6
+hardware retest remain unverified. |
+| 9.2 Stable criteria | **1 PASS** — code matches the wiring correction
+and the author tested the hardware. **2 PASS** — silent speakers are a
+demonstrated user-visible bug. **3 PASS** — loss of a hardware function
+qualifies under the explicit hardware-quirk rule. **4 PASS** — one line
+in one table. **5 PASS** — no feature or API addition. **6 PASS** — the
+context-adjusted patch applies to this checkout. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | Hardware-specific quirk in an existing driver,
+implemented by adding one subsystem ID. |
+| 9.4 Decision basis | Restoring a tested hardware function justifies
+the narrow change. The local backport needs only the Infinix entry. |
 
 ### Verification
 
-- **Phase 1.** Read the supplied message and `git show -s
-  --format=fuller 0129ac825a377`. Compared the upstream trailers with
-  the original archived submission.
-- **Phase 2.** Compared the preimage and postimage blobs, checked `git
-  show --numstat`, and read the local `strscpy()` contract and
-  `sized_strscpy()` implementation. Confirmed the copy bound, return
-  values, branch conditions, and two stores.
-- **Phase 3.** Blamed both changed ranges, inspected `30f5059dba163` and
-  `d410cd5303ec5`, checked release and `HEAD` ancestry, and searched the
-  file, author, and function histories. The initial lookup on local
-  `master` missed the candidate. A file-scoped lookup on a named
-  upstream tag found the exact object.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`, retrieved the submission
-  thread and both robot reports with `b4 mbox`, and searched the stable
-  and general archives through public-inbox. The web viewer failed and
-  direct HTTP requests returned 403. The b4 retrievals succeeded. Exact
-  stable searches returned no matches, and a broader search returned
-  unrelated older release announcements.
-- **Phase 5.** No semcode tool was available. Scoped `rg`, `git grep`,
-  and source reads established the callers, ioctl dispatch, callees,
-  shared string producers, and sibling error check.
-- **Phase 6.** Verified `HEAD`, the version, `.config`, both file blob
-  IDs, the working-copy comparison, file history, and `git apply
-  --check`. Initial sandbox startup failed because `/tmp` had exhausted
-  its inodes. The checkout checks succeeded on retry. The project-
-  specific memory directory had no `memory/` index.
-- **Phase 7.** Read `MAINTAINERS`, OrangeFS Kconfig and Makefiles, and
-  the latest 20 `fs/orangefs` history entries.
-- **Phase 8.** Traced the 2,048-byte limit, append checks, delimiter
-  removal, fallback strings, and device-open conditions. These establish
-  the sequential bound and the conditional failure mode. No runtime
-  crash or unprivileged trigger was verified.
-- **Phase 9.** Read the checkout’s stable rules and syntax-checked the
-  complete patched translation unit against its kernel headers. The
-  initial compile omitted the anonymous-structure compiler flag. The
-  corrected check passed. An isolated test then exercised the actual
-  patched initializer bodies and local `sized_strscpy()`, with logging
-  and debugfs registration stubbed. An initial link pulled in unrelated
-  `_ctype` references. Isolating the string routine resolved it. Both
-  functions passed empty, ordinary, maximum-fitting, and truncating
-  inputs, including output and log-count checks. No kernel was booted
-  for this review. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **Phase 1.** Located the exact subject on `origin/master`. `git show
+  -s --format=fuller` verified the commit, author, committer, message,
+  test statement, and trailers.
+- **Phase 2.** `git show --numstat --patch` confirmed one insertion and
+  identified the table. Read the full local fixup, the quirk macro, the
+  ID matcher, and the HDA pin definitions to verify the pin value and
+  match scope.
+- **Phase 3.** Blamed the local fixup and both versions of the insertion
+  area. Inspected the Medion, driver-split, and Colorful commits. Used
+  `git merge-base --is-ancestor` for local membership and release
+  boundaries. Reviewed path-limited file, author, and related-subject
+  histories and the SOUND entry in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read both messages from the retrieved mbox. Direct web retrieval
+  failed, but `b4` recovered the discussion and live `lei q --no-save`
+  queries verified the model, author, and stable-list search results.
+- **Phase 5.** Semcode was unavailable. Source searches and reads
+  verified codec registration, the probe callback, SSID selection, fixup
+  dispatch, pin-cache precedence, parser behavior, and sibling quirk
+  entries.
+- **Phase 6.** Checked the Makefile version, `git describe HEAD`,
+  relevant source against `HEAD`, sound-tree identifiers, and file
+  history. Dry-ran both patch forms and compared their added lines. The
+  raw diff alone drew a missing-description warning from
+  `checkpatch.pl`; the complete adjusted patch passed.
+- **Phase 7.** Read the driver Kconfig and Makefile and the latest 20
+  local commits under `sound/hda/codecs/realtek/` to verify
+  configuration, subsystem scope, and activity.
+- **Phase 8.** Checked ALSA PCM playback registration and the codec
+  probe path. The severity and risk ratings are judgments based on those
+  paths, the exact-match macro, and the author’s hardware result.
+- **Phase 9.** Checked the decision against the local stable rules.
+  Local verification covered source semantics and patch application. I
+  did not build the kernel or rerun the hardware test.
 
 **YES**
 
- fs/orangefs/orangefs-debugfs.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/orangefs/orangefs-debugfs.c b/fs/orangefs/orangefs-debugfs.c
-index 9f94919a6bc62..fec7c1e864d2c 100644
---- a/fs/orangefs/orangefs-debugfs.c
-+++ b/fs/orangefs/orangefs-debugfs.c
-@@ -238,7 +238,7 @@ void orangefs_debugfs_init(int debug_mask)
- static void orangefs_kernel_debug_init(void)
- {
- 	static char k_buffer[ORANGEFS_MAX_DEBUG_STRING_LEN] = { };
--	size_t len =
-+	ssize_t len =
- 		strscpy(k_buffer, kernel_debug_string, sizeof(k_buffer) - 1);
- 
- 	if (len > 0) {
-@@ -246,7 +246,8 @@ static void orangefs_kernel_debug_init(void)
- 		k_buffer[len + 1] = '\0';
- 	} else {
- 		strscpy(k_buffer, "none\n");
--		pr_info("%s: overflow 1!\n", __func__);
-+		if (len <0)
-+			pr_info("%s: overflow 1!\n", __func__);
- 	}
- 
- 	debugfs_create_file_aux_num(ORANGEFS_KMOD_DEBUG_FILE, 0444, debug_dir, k_buffer,
-@@ -337,7 +338,7 @@ static int help_show(struct seq_file *m, void *v)
- static void orangefs_client_debug_init(void)
- {
- 	static char c_buffer[ORANGEFS_MAX_DEBUG_STRING_LEN] = { };
--	size_t len =
-+	ssize_t len =
- 		strscpy(c_buffer, client_debug_string, sizeof(c_buffer) - 1);
- 
- 	if (len > 0) {
-@@ -345,7 +346,8 @@ static void orangefs_client_debug_init(void)
- 		c_buffer[len + 1] = '\0';
- 	} else {
- 		strscpy(c_buffer, "none\n");
--		pr_info("%s: overflow! 2\n", __func__);
-+		if (len <0)
-+			pr_info("%s: overflow! 2\n", __func__);
- 	}
- 
- 	client_debug_dentry = debugfs_create_file_aux_num(
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 1765e05ad5a77..fd728ff58075d 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8808,6 +8808,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
+ 	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
++	SND_PCI_QUIRK(0x2782, 0xa24a, "Infinix BL51A7H", ALC233_FIXUP_MEDION_MTL_SPK),
+ 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
+ 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
+ 		      ALC700_FIXUP_INTEL_HADES_CANYON),
 -- 
 2.53.0
 
