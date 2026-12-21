@@ -1,63 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873710;
-	b=IuFpNzRO2c+/35X6SCRrJ59rMQ/k2rR3g/Gj9WfvwzAf3XTVJe+c3W+0H8PyQs3PdfSD
-	 rE7diE5ltvtfEHRlPDaWkq6bO0LKcwDDQO5hV3dtGJ0Fdeiv8RLYNkbkiWabYeVqIJpLX
-	 1l2D6er3GAfw8rAyEIoNDm3fzkztYt92aD0G+GnbDOrTHMWrXYxYyVo/FlW98ooY0GnwT
-	 oI5uWXy671fhb4f6Yuz/HUv1IIBvVuYVi0TrAPefDKhc1LDKZZsELR4JR/43IFrsqOtzd
-	 gpz2jrl2ru8z1c0m1BJurPp6T/6XLW4Po7eI4UNCOy6E8hN5xVG5h812xP/wQhYmAYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873710;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
-	b=lPhf/QBSKDIVtsPA6+NdDsb/2T5omxT54qsa7NPj/yPVWK6vG2zr9GZIR5DV2nQrf7JQ
-	 EoFx3m6jPPu9aJ5ZnxSGJ+Ewprj3pyPtIdM4YjHiuMLD34X6v0VijTOJwCn9RRnIU4lLr
-	 SiixyrmALHjqVCKl1EkinaMGwSYq2OwVmLlioAIYBnODSFQnkp11fmshzBiQ0ptIkdyKN
-	 75DU2CjisONDg1uuDkbS8ErJ59bttm4ddp92/Dz0m+6fRd+JACBqA8MKqSCeP6HEby2uN
-	 KExWR9LrvHdO5TM1LpueE5Yg63ykdGaEOgcXhdM1Mcd6GwJwcaomdF1XiLr1uBWWn9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797873718;
+	b=4EynD9n2TZnF/4R1bvpCPLOPEJkCICSVvpr0rHOKN3hjtrflPzvy8H+i5e63ckzDH+4g
+	 lKAr+y6kf6HXtet/DOkI0JqJdepqeU9eqUuQmkZJmMjSj7u6zePYPx9JX2oXUafd+Jrr8
+	 iO+DLTkRnpttabSnFJNb8OGUH3PRBAbmw5etlIhFuXX5cg8Ihh4rEPfKs7L5PumJBsvlX
+	 dpbQBLGXsr1W9Yz3k5XWU2WZBHHNAa7JpQhm2UpqVUOWc5i0Paj40jtiZes8uWzZJm051
+	 htMR6fR+dhiBlqUR3b0sXHxglKDLvcRkIhDJ5C/VpkKHbgzm1CLibDmN189kKV+ZPog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+	b=ojRIl2SFvWWeh5e2oi3DURCpEPOoAjobmP7yOLB9TTtnI2X3gX+ze/pWVzV9ICyBFltP
+	 UbOBtorpyYP1F2IPn9w4Aa5HUbuDsOvI70HWiZjP6x4uKpNXc509d0Rsa6PV7L3VeHIWJ
+	 s039lgBynLY9YxBqX9s534e37thp/idWzacuGWh+hNnp2ObxxYzueHAwJ/9bmwoQO1xx3
+	 L2qYRWfCZ65AgfvTAmkXrJSJ74OdP47aUdoDb0U0fV1ZLBNXLs1GZC2l+bK6roypVcTBU
+	 BBJzsP2Z2+cWQ0oXfCuj1JbALZo1GdDR9DNbeD8dufjCYCNuBOuHPvgFtF6KjxatBbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sYhLiFN8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2977C607EABC;
-	Mon, 21 Dec 2026 17:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7AD60AB5FE
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7AD60AB5FE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5491F000DA;
-	Mon, 21 Dec 2026 17:21:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873709;
-	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OylU4XirJmkiz7FyFhDfyUsVSbHCb2UClIFstPjMZic+YZPqJ5VCAlxZTmG1WDOzh
-	 /wIVAgLxGCtlkmHRkP3L7n+ep4uVcwyveNdKAL1U50udVQN/JlH/uoy16pj8JiH5Sk
-	 bmULwPw84VxA7wCCLPIWif1gVvYCaP7NkFNWGP9HsAtjjRCQL2NpyOALK0t8cVgEsl
-	 9yXS7OgKxeC/YXOhBFUHOwmNT21TD7O7ecf0ETfI/SvUzWioqE4HuFiUKAaGiMx+0u
-	 YUZwTZK85ZjVFtxcYwC635FUuRCXyMFIV/mjXipt5Md4una0mg5xLLM6n3d9DUOCGj
-	 t9RKDmvT6drNw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Julian Braha <julianbraha@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] tee: remove TZMEM_MODE_GENERIC
-Date: Mon, 21 Dec 2026 11:53:13 -0500
-Message-ID: <20261221171316.1184659-278-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sYhLiFN8
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d20e63de73so632304a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:21:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797873715; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iVBbtqUu5zFQU7BAgqbY4R60+zbYn1IfO4h2qCVmgyV7Wonv7KLLAr4KravEydwTRp
+         0/50/TtdBJ8caYxFJs4D5rx47CmtAZ+hiZLGOSh6/VuVBRCf9U8jJmzPZhu2Tj7Q1GQo
+         kBI9huZZmKiOpzp60Cm2dMMt2kWhaq/wm2OiPxUMQgK87/ZB93K9YlFgWIH4rYvyWxQR
+         Z/QjZw15O7ueU52dm22LytR8Ash3S56LGyZEbZ+Y5Cc0UxDr9WsGjMt1zl8flktaU061
+         y1E+nc8+xyGvk11X8iag+rpfIaTIBCzQyosugrhghe4nOVtEw4hqZFpEsJ1EYqxnaCGo
+         JO2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+        fh=TGATTQ7R0B5gvC5Po85QL23uRiVFJ8c6wC2BKMtN/90=;
+        b=X61noq0AEVwGR8W1m8p1LN2kJXAbqcuNLPD/ddbJCBjw9LoOUBdqMr7OKhGx+r5Rrb
+         jZ2qJk8qJHtU7ygh96/jALxMybrvpPhaULWjmI6ZUdfXdBQJJ5QKkSOa2w060EeHsBGb
+         WMUgnQ6r+Z3yKSMN+sBoSyOpqRGB+GaM/zq/zTcpvMxWmRBa8oa9CneAjwz0Cy23MUYv
+         qcX1H98pxQ7zCghCj9drh9ToYjRhPqC1FfQdTH/WIs5RGPhZrKFbKlxR3tBLXdBeP0ya
+         3RrAte5O3tzTo3IJvS2f6BndqvgNpgXnvx5LddkgomcKY5SXz67R0cFdS+K6cHMty3dW
+         mHEg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797873715; x=1798478515; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+        b=sYhLiFN8OEGlGySovF60JWqdWuU6oCfl6eYywUEUnB7Xt2SFFxA3XRfpXs2BySz84G
+         FRHaRMPpZ5vRfk8nYEv0SqGYvY3ZKF5KmWBI+2rdZ2Qi6PtuKS9iyFMjllJBnkfddOSj
+         Oj3hb/Akh4iQ0NLGYLkWIihX5UB7fxPoBSJZBUuJoCjU0zzTAeeaD+YfLLU0G1QjDvMx
+         x9Xn6XMluE0olQK+wTg8RKZWsA2Sy93/G94ib03FQQpSoZ1WCLX+ZHrt3iLKmcSA3rNe
+         dKdeBeo1GUoAQdb4RwXNCekaWGHSeScQFuEyXw4EmnAKEctRqlpaEFf+2FWLI9X9H/fn
+         IrZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873715; x=1798478515;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+        b=Op8w38U/n0ciQa6W4fsap5hkkFFgkrHuPNbxohFK3MURbonrpIcgEzhtb6gjUCtMcy
+         K8aFlkw/nehnEiZDi/5AZRz74m5NEk3eZWF3j+s+3qeOaPrzhzpnurN88kccZuekFPsG
+         o+OHvZDU/3U+ACwxfPbRBAi9bd5jgz+Wx7CV4Gp+c/0klkC6B2mIccqdrtiPt4X4Pe0b
+         ZSrcqvhnwSRUehKFiCs/Ouw5BIpdEtITFUO8MFWFuhqWCyi2Fl3Cuf9SxHsbuKBIY1CR
+         ZOTopVbOHvTo3bEzp9qdP96tX4UQq0qzRvIvE/SK66q80vqRRo9sk9AFLOrahlK1KP0T
+         4AEg==
+X-Forwarded-Encrypted: i=1; AL+hErG6agoTKEds0IVzbrwqEvx4Y4s95iIUYGNSxlrff1frFyPB+9AbfJ+xly7Y//mnvZm0hKGWVl94ZO8RdNw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+ROoxQvB9P70Vr8c/IvKdnHdfSb95zYy31cZKKup1q9ZJwFOL
+	st+sKybj986HpZiSP36NQPjyS/7tG17FdEWktMjSRupg6bpit/u21uSINDOJ/Qe1ofdFs7kfo6m
+	EqnCXNMITlfwum15aCDuIAEO67I/xHG+Vepp64OTRXA==
+X-Gm-Gg: AZFdTZcqBS0bpP3j2Bbm02w3MvyB/ztlQ39LE1HezKB2GWd09VQvMGABmwVge2k78//
+	a7DtZdJeF+sAn7tv60HyjDa4NdMMR+YigE4z06wdjoccBvN00KWOqZrDcybTRQKMyLQ8o9mUES1
+	vxk9QPkO1IuoMmx6tS9fmay2YBip90mlp2i5MqCkwPc9VCA294xwVbOFrzXrrsEWU1jDwZBKGrZ
+	yfBQczxp9IIwHMIFzx4n4jNpYHO3txQyvYIdV5xeMThtWdy4WhwQssDbC2ELXNGAVNKhPx7zJzG
+	IgsaqdL5Fe8OO8iZoSslBxkQTNCpvDfU4xI9RZl1WAJ2hQXTZO9eMuMzs5YQ36AvJ0eGqkLBldd
+	0b4tI6m09bkRqNHoevdCdKBit9/1j8vNzqDMCNblKjpZsHompARJOpuLH2KMv6zVCTPehDCmxdS
+	PBhggYaPkXp/rI/g==
+X-Received: by 2002:a05:6402:11ce:b0:6d2:398c:34e7 with SMTP id
+ 4fb4d7f45d1cf-6d2398c5dd0mr776867a12.15.1797873715347; Mon, 21 Dec 2026
+ 09:21:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,387 +104,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+In-Reply-To: <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Mon, 21 Dec 2026 18:21:42 +0100
+X-Gm-Features: Aa3M54oX2emUNJZJXN-Q4SmGI8cD2U4Egf394gkhtuSOezgMQsN-SxFFgClwvEQ
+Message-ID: <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+To: Lukasz Luba <lukasz.luba@arm.com>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev, 
+	changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de, 
+	bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com, 
+	juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com, 
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
+	elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com, 
+	rafael@kernel.org, void@manifault.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Julian Braha <julianbraha@gmail.com>
+Hi Lukasz,
 
-[ Upstream commit 35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055 ]
+On Fri, 18 Dec 2026 at 19:14, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>
+> Hi Vincent,
+>
+> On 12/11/26 14:10, Vincent Guittot wrote:
+> > This is another round of scheduling latency improvements which fix
+> > some remaining corner cases and start to fix somes cases when multi
+> > short slice tasks are running simultaneously on the system.
+> >
+>
+>
+> I'm back with some test results (power, wakeup latency, from
+> the 1st platform and I hope 2nd dev will be ready for v5).
+>
+> The patch set looks promising.
+>
+> Short summary
+> -------------
+>
+> You remember we've been using the LISA camera workload [1] back ~2016,
+> in the early days of EAS. We used rt-app to simulate an Android camera
+> application. The threads wake each other up as work moves through the
+> simulated camera pipeline.
+>
+> I revisited that workload on a ROCK 5B+ (RK3588) to see how mainline
+> (tip/sched/core) EEVDF handles short slice requests and what the
+> placement series adds.
+> For all 90 runs I used an adapted version of camera-short.json, the
+> six-second profile. I changed the slice for 4 of the 57 threads
+> and left the other 53 at the 2800 us default.
+>
+>    * Mainline EEVDF already gave a large reduction in wakeup latency.
+>      For the 4 threads, p95 fell from 2585 us at the default to
+>      748 us at 500 us (-71%) and 380 us at 100 us (-85%).
 
-'select' does not work on config options in a 'choice', so currently it is
-possible to enable QCOMTEE without QCOM_TZMEM_MODE_SHMBRIDGE, even though
-this is needed at runtime.
+Yeah, setting the slice already helps improving latency
 
-There are no users of the generic allocator option,
-QCOM_TZMEM_MODE_GENERIC, so let's remove it. Then, we can remove the
-containing choice..endchoice, which allows the 'select' to work as
-intended.
+>
+>    * With the series, p95 for those threads fell a further 31% at
+>      500 us (517 us) and 23% at 100 us (292 us) compared with
+>      mainline at the same slice.
 
-Suggested-by: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260807175041.3299349-1-julianbraha@gmail.com
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+Good to see further improvements with this patchset which should cover
+more use cases
 
-LLM Generated explanations, may be completely bogus:
+>
+>    * The series had little effect on mean board power above idle
+>      at matched slices. The difference from mainline was +0.2 mW
+>      at 500 us and +1.7 mW at 100 us. On both kernels, shorter
 
-Backport `35abc3cd8ab6` to the checked-out **v7.3.6** tree. I reproduced
-a configuration in which QCOMTEE builds successfully but its shared-
-memory registration callback compiles to an immediate return of zero.
-With the patch, the same configuration builds a callback that calls
-`qcom_tzmem_shm_bridge_create()`. That distinction matters on firmware
-that requires buffers to be registered before QTEE will use them.
-[QCOMTEE maintainer’s explanation](https://lore.kernel.org/all/4da5a8eb-
-3d22-4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
+Thanks for testing the power
 
-### Phase 1 · Commit message
 
-- **1.1 Record:** Subsystem `tee`, action `remove`. The subject names
-  the deleted configuration symbol. The intent is to make QCOMTEE’s
-  existing SHM Bridge dependency effective.
-- **1.2 Record:** `Suggested-by` Arnd Bergmann `<arnd@arndb.de>`.
-  `Signed-off-by` Julian Braha `<julianbraha@gmail.com>`. `Reviewed-by`
-  Arnd Bergmann `<arnd@arndb.de>`, Nathan Chancellor
-  `<nathan@kernel.org>`, and Bartosz Golaszewski
-  `<bartosz.golaszewski@oss.qualcomm.com>`. Final `Signed-off-by` Nathan
-  Chancellor `<nathan@kernel.org>`. The commit has one `Link` trailer
-  and no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. [Link trailer](https://patch.msgid.link/20260807175041.329934
-  9-1-julianbraha@gmail.com)
-- **1.3 Record:** The author identifies a Kconfig `select` targeting a
-  member of a `choice`. Kconfig can retain the generic default while
-  enabling QCOMTEE. The message describes a runtime dependency and gives
-  no affected release, crash trace, or hardware test result.
-- **1.4 Record:** This is a functional fix behind a removal subject. It
-  changes which implementation a valid QCOMTEE configuration compiles.
-  Generic allocation remains available when SHM Bridge is disabled.
+>      slices drew slightly more power on average than the default.
+>
+>    * Across all 57 threads, shorter slices helped on both kernels.
+>      Mainline still had lower overall p95 at 100 us (1339 us vs
+>      1528 us). The series also showed more migrations at every
+>      matched setting, including the default.
+>
+> Test setup
+> ----------
+>
+>    mainline   225ee624ae3a (7.4.0-rc6+) (tip/sched/core)
+>    series     a7ef530b4f0c (20 commits on top of tip/sched/core)
+>               sched/fair: Take slice into account in EAS
+>
+> Both kernels used EAS and schedutil with the same local DT overlay.
+> The four Cortex-A55 CPUs had capacity 298 and the four Cortex-A76
+> CPUs had capacity 1024. The dynamic-power-coefficient values were
+> 150 and 576 respectively. I left base_slice_ns at 2800000.
+>
+> I ran rt-app with SCHED_OTHER and no CPU pinning. In my copy of
+> camera-short.json I fixed the calibration at 137 ns, gave DisplaySync
+> its own timer and renamed the second p3 phase in ev2 to p4 so the
+> JSON parser would keep both phases.
+> (If someone would like to reproduce this on Rock5b+, I have some
+> patches sent to LKML to better calibrate CPUs capacity and EM.)
+>
+> About 150 ms after starting rt-app, I read each thread's attributes
+> with sched_getattr() and changed only sched_runtime, in ns, with
+> sched_setattr() for SensorService, CameraData, ispout_2 and
+> DisplaySync. I checked the resulting slices and nice values on all
+> 57 threads. The default runs made no sched_setattr() calls.
+>
+> I ran ten experiments per kernel, with one 6-second run per setting in
+> each experiment. I randomized the order and reversed it in the next
+> block.
+> I swept 6 settings with the series first, then retested the default,
+> 500 us and 100 us on sched/core. Each kernel had one boot, so the
+> cross-kernel comparisons also include any boot or time effects.
+>
+> Wakeup latency
+> --------------
+>
+> I measured the interval from sched_wakeup to the next sched_switch
+> that scheduled the thread in. This includes workload startup. For
+> each group I pooled wakeups within a run, took the nearest-rank p95
+> and averaged the ten run p95s. The groups are the four tuned threads,
+> the remaining 53 and all 57. All times are in us, arithmetic mean
+> of 10 independent runs.
+>
+>    Kernel     Slice     Four   Other 53   All 57   Neg/run   dP (mW)
+>    --------   -----   ------   --------   ------   -------   -------
+>    sched/core  2800   2584.9     1558.9   1669.1      71.3     506.2
+>                 500    747.9     1463.6   1401.4      13.9     518.6
+>                 100    380.0     1434.4   1339.1      19.9     514.8
+>
+>    series      2800   2699.0     1826.7   1924.5      80.9     503.6
+>                2000    868.3     1766.6   1691.5      13.2     521.4
+>                1000    880.2     1725.7   1648.5      12.7     520.9
+>                 500    517.2     1674.4   1574.6      11.7     518.8
+>                 250    366.0     1655.5   1545.2      15.3     523.4
+>                 100    291.9     1643.6   1527.7      19.2     516.4
+>
+> Neg/run counts timed rt-app jobs reporting negative slack per run.
+> All of these were in SensorService. This is a synthetic workload and
+> the count cannot be interpreted as dropped camera frames.
+>
+> The dP is board input power above idle, measured with an power meter
+> at about 100 Hz. With the series, the paired change at 100 us versus
+> default was +12.8 mW (95% t interval across ten blocks, -2.3 to +28.0 mW).
+>
+> On both kernels, 500 us and 100 us reduced p95 for the four threads
+> and for the whole workload in all ten blocks relative to default.
+> With the series, 100 us gave the lowest group p95, while 500 us gave
+> the fewest negative-slack jobs.
+>
+> The pooled p95 hides a fair amount of variation. Here are the per-task
+> p95s with the series, in us, arithmetic mean of 10 independent runs.
+>
+>    Task              2800 us     500 us     100 us
+>    ---------------   -------    -------    -------
+>    SensorService      2223.5       19.4       19.2
+>    CameraData         4143.2       71.7       51.2
+>    ispout_2           3761.9     1771.2     1345.4
+>    DisplaySync        1616.1      888.5      533.7
+>
+> Placement and migrations
+> ------------------------
+>
+> With the series, most waits over 1 ms for the four threads occurred
+> when the target was a busy A55. I inferred busy/idle from the last
+> sched_switch on the target CPU at wakeup. I counted wakeups followed
+> by migration before switch-in separately.
+>
+>    Target at wakeup       Waits > 1 ms across ten runs
+>                           2800 us     500 us     100 us
+>    ------------------     -------    -------    -------
+>    A55 idle                   199          6          5
+>    A55 busy                  3581        855        639
+>    A76 idle                    15          2          0
+>    A76 busy                   390        102         47
+>    Moved before run             1        118         39
+>    Total                     4186       1083        730
+>    All wakeups              32814      35524      35466
+>
+> Looking at all 57 threads, the difference in migration counts between
+> kernels was already visible at the default slice. These are mean
+> sched_migrate_task counts per run and the A55 share of task runtime.
+>
+>                    Migrations/run          A55 runtime (%)
+>    Slice (us)    mainline    series      mainline    series
+>    ----------    --------   -------      --------    ------
+>          2800      6721.1   11642.5          71.5      78.0
+>           500      6817.5   11974.9          71.8      77.8
+>           100      6686.9   11892.5          72.2      78.4
 
-### Phase 2 · Diff
+The increase in migration can be explained (at least partly) by the
+handling of several short tasks waking up on the same idle CPU. With
+the patchset, a short slice task that doesn't run at wakeup because
+another one wakes up on the same CPU will be migrated to a better CPU.
 
-- **2.1 Record:** `drivers/firmware/qcom/Kconfig` changes by +5/−21 and
-  `drivers/firmware/qcom/qcom_tzmem.c` by +2/−2. Total +7/−23 across two
-  files. No function body changes.
-- **2.2 Record:** The Kconfig hunk replaces the generic-default choice
-  with a standalone SHM Bridge boolean depending on `QCOM_TZMEM`. The
-  first C hunk compiles the generic stubs whenever that boolean is off.
-  The second makes the existing bridge implementation the other branch.
-- **2.3 Record:** This is a configuration correctness bug. The old
-  choice can override the driver’s intended selection. The standalone
-  boolean honors it for both built-in and modular QCOMTEE.
-- **2.4 Record:** The patch is narrow and preserves the allocator’s
-  existing runtime checks for unsupported firmware and listed platforms.
-  Its material regression risk is on configurations that previously
-  compiled generic mode and will now attempt bridge initialization at
-  SCM probe. The SM7125 case is detailed in phase 8.
+Thanks
+Vincent
 
-### Phase 3 · History
-
-- **3.1 Record:** Blame dates the allocator choice to `84f5a7b67b61` and
-  its bridge member to `f86c61498a57`, both first present in v6.11. The
-  invalid selection began with `d6e290837e50` (“tee: add Qualcomm TEE
-  driver”), first present in v6.18. All three are ancestors of this
-  checkout.
-- **3.2 Record:** There is no `Fixes` trailer. I independently traced
-  the selecting line to `d6e290837e50` and verified the original driver
-  commit.
-- **3.3 Record:** Relevant local history includes `8aa1e3a6f0ff`, which
-  exported bridge create/delete, `9941fe8a04f3`, which fixed probe
-  retry, and `efa67bcf1a14`, which changed one-time initialization. The
-  current source still contains the original choice and selector.
-- **3.4 Record:** `MAINTAINERS` lists Julian Braha as a Kconfig
-  reviewer, Nathan Chancellor as a Kconfig maintainer, and Bartosz
-  Golaszewski as the Qualcomm TrustZone allocator maintainer. The path-
-  limited author search found this candidate as Braha’s only matching
-  commit in the searched Qualcomm firmware and TEE directories.
-- **3.5 Record:** The candidate uses the driver, allocator, and bridge
-  helpers already present locally. It applies and builds independently.
-  The later Kconfig diagnostic discussed during review is a consumer of
-  this cleanup, not a prerequisite. [Review discussion](https://lore.ker
-  nel.org/all/20260831235305.GA2963642@ax162/)
-
-### Phase 4 · Mailing lists
-
-- **4.1 Record:** `b4 dig` matched v3 by patch ID. `b4 dig -a` returned
-  v2 and v3, and v3 linked the differently titled v1. V1 removed the
-  ineffective `select`. V2 removed the choice but lost the intended
-  compile-time fallback. At Arnd’s request, v3 restored that fallback.
-  Nathan’s remaining comment concerned readability of the negative
-  preprocessor condition. I found no v4 or unresolved objection in the
-  retrieved threads. [V1](https://lore.kernel.org/all/20260715092539.183
-  84-1-julianbraha@gmail.com/) · [V2 review](https://lore.kernel.org/all
-  /a2c4c420-d7df-4fad-a952-e77192e1822b@app.fastmail.com/) · [V3
-  review](https://lists.trustedfirmware.org/archives/list/op-tee%40lists
-  .trustedfirmware.org/thread/K2WCS752MNDS4PU3JA5EXH2J25H5TI27/)
-- **4.2 Record:** `b4 dig -w` showed QCOMTEE maintainer Amirreza
-  Zarrabi, TEE maintainer Jens Wiklander, Bartosz, Arnd, Nathan, and the
-  OP-TEE and Linux kernel lists among the recipients. Arnd, Nathan, and
-  Bartosz supplied the final reviews. [V3 thread](https://lore.kernel.or
-  g/all/20260807175041.3299349-1-julianbraha@gmail.com/)
-- **4.3 Record:** The author found the issue with the Kconfig analyzer
-  `kconfirm`. Harshal Dev confirmed that TrustZone can refuse the
-  unregistered memory. Amirreza identified the precise failing
-  combination: firmware has SHM Bridge enabled while Linux has compiled
-  it out. The thread establishes the failure mechanism but gives no
-  affected-user count. [Harshal’s confirmation](https://lore.kernel.org/
-  all/6600d003-709e-4186-98c4-a9ac263d7d6b@oss.qualcomm.com/) ·
-  [Amirreza’s clarification](https://lore.kernel.org/all/4da5a8eb-3d22-
-  4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
-- **4.4 Record:** V3 was a single patch. The Kbuild discussion concerned
-  a subsequent diagnostic for selecting choice members. [Kbuild follow-
-  up](https://lore.kernel.org/all/20260917234456.GA1570097@ax162/)
-- **4.5 Record:** The retrieved threads contain no explicit stable-
-  backport request or objection. Direct stable-archive searches returned
-  HTTP 403/503, so separate stable-list discussion remains unverified.
-
-### Phase 5 · Code semantics
-
-- **5.1 Record:** The changed guards select implementations of
-  `qcom_tzmem_init()`, `qcom_tzmem_init_area()`, and
-  `qcom_tzmem_cleanup_area()`. They also enclose the exported bridge
-  create/delete implementations. [Allocator source](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_tzmem.c:53)
-- **5.2 Record:** SCM probe reaches allocator initialization through
-  `qcom_tzmem_enable()` and `qcom_tzmem_do_init()`. Pool allocation or
-  growth calls the area initializer. Pool destruction calls area
-  cleanup. QCOMTEE’s shared-memory registration and unregistration
-  callbacks use the exported bridge helpers. [SCM
-  probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) ·
-  [QCOMTEE callbacks](/home/sasha/linux-
-  cve/drivers/tee/qcomtee/shm.c:102)
-- **5.3 Record:** Bridge initialization checks the platform list and
-  calls `qcom_scm_shm_bridge_enable()`. When the bridge is active,
-  create/delete issue SCM operations. With bridge support compiled out,
-  the public header supplies a create stub returning zero and an empty
-  delete stub. [Allocator implementation](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [Header
-  stubs](/home/sasha/linux-
-  cve/include/linux/firmware/qcom/qcom_tzmem.h:65)
-- **5.4 Record:** A userspace QTEE object invocation reaches
-  `qcomtee_object_do_invoke_internal()`, which allocates message buffers
-  from the TEE pool. The pool calls `qcomtee_shm_register()` before the
-  invocation passes buffer addresses to SCM. The defect therefore
-  affects ordinary service calls from a process with access to the
-  device. [Invocation](/home/sasha/linux-
-  cve/drivers/tee/qcomtee/core.c:743) · [Buffer
-  registration](/home/sasha/linux-cve/drivers/tee/qcomtee/shm.c:102)
-- **5.5 Record:** A repository-wide symbol search found QCOMTEE as the
-  only selector of this bridge symbol. The generic symbol occurs only in
-  the choice and allocator guard. The arm64 defconfig explicitly sets
-  `QCOMTEE=m` and SHM Bridge `y`, so it already avoids the mismatch.
-  [arm64 defconfig](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:275)
-
-### Phase 6 · Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the ineffective selector and the generic-default
-  choice are present. [Selector](/home/sasha/linux-
-  cve/drivers/tee/qcomtee/Kconfig:8) · [Choice](/home/sasha/linux-
-  cve/drivers/firmware/qcom/Kconfig:37)
-- **6.2 Record:** `git apply --check` passed against this checkout. The
-  exact diff also applied to an isolated copy of the target files
-  without adjustment. Local allocator changes do not conflict with
-  either C hunk.
-- **6.3 Record:** There is no equivalent local fix. Six paired arm64
-  `olddefconfig` runs produced the following results.
-
-| Configuration input | SHM Bridge on v7.3.6 | SHM Bridge after patch |
-|---|---:|---:|
-| QCOMTEE built in, allocator mode unspecified | `n` | `y` |
-| QCOMTEE built in, existing generic selection | `n` | `y` |
-| QCOMTEE modular, existing generic selection | `n` | `y` |
-| QCOMTEE, SCM, and TZMEM all modular | `n` | `y` |
-| QCOMTEE disabled, generic selected | `n` | `n` |
-| QCOMTEE disabled, bridge explicitly selected | `y` | `y` |
-
-### Phase 7 · Subsystem context
-
-- **7.1 Record:** **IMPORTANT**, platform-specific. The affected paths
-  implement Qualcomm trusted-firmware communication and shared memory
-  for QTEE clients.
-- **7.2 Record:** The last 20 local subsystem commits show active
-  maintenance, including SCM probe handling, TZMEM initialization, PAS
-  services, and QCOMTEE fixes. File history distinguishes those changes
-  from this configuration defect.
-
-### Phase 8 · Impact and risk
-
-- **8.1 Record:** The affected population is users of a kernel
-  configured with QCOMTEE and generic TZMEM on a platform whose secure
-  firmware requires bridge registration.
-- **8.2 Record:** The configuration mismatch is deterministic. An
-  ordinary QTEE request can encounter it once such a kernel is deployed.
-  Access depends on device permissions. Field prevalence and
-  unrestricted unprivileged access are unverified.
-- **8.3 Record:** **High functional severity for affected users.** QTEE
-  services that need registered message buffers can fail even though
-  Linux reports registration success. The evidence establishes loss of
-  driver functionality. It supplies no observed security breach,
-  corruption, or kernel panic from this defect.
-- **8.4 Record:** The benefit is restoring a required driver operation.
-  The implementation risk is generally low, with one concrete platform
-  caveat. Upstream `e2467151dcab0` documents boot-time RCU stalls with
-  SHM Bridge on SM7125. This checkout supports SM7125 and lacks that
-  platform exclusion. A custom kernel switching from generic mode could
-  newly encounter that issue. The one-line SM7125 workaround also
-  applies cleanly alongside the candidate and merits consideration for
-  those deployments. [SM7125 fix](https://git.kernel.org/linus/e2467151d
-  cab02a7b134eac32b74fb8267bc2a24)
-
-### Phase 9 · Synthesis
-
-- **9.1 Record:** The case for backporting rests on a reproduced invalid
-  configuration, compiled-object proof of skipped registration,
-  maintainer confirmation of the firmware consequence, and a clean two-
-  file fix. The main counterweight is SM7125 exposure when changing
-  allocator mode. The stock arm64 defconfig already enables the bridge.
-  Hardware execution, affected-user count, and separate stable-list
-  discussion remain unverified.
-- **9.2 Record:** The stable criteria apply as follows.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Six before/after Kconfig pairs,
-targeted arm64 builds, and object-code inspection |
-| Fixes a real user-affecting bug | PASS | The old callback returns
-success without registering memory that firmware requires |
-| Important issue | PASS | Affected configurations lose QTEE service
-functionality |
-| Small and contained | PASS | +7/−23 across two files, with two C guard
-edits |
-| No new feature or API | PASS | Uses existing allocator implementations
-and driver interfaces |
-| Applies to this tree | PASS | Exact patch passes the apply check and
-builds against v7.3.6 |
-
-- **9.3 Record:** No exception is needed. This is a runtime dependency
-  fix. The affected configuration can compile successfully before the
-  change.
-- **9.4 Record:** The verified loss of QTEE functionality warrants
-  backporting the candidate to this checkout.
-
-### Verification
-
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the full Git message and trailers for
-  `35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055`.
-- **Phase 2.** Checked `git show --numstat --patch`, `git diff --check`,
-  the local Kconfig choice evaluator, both allocator branches, and the
-  public header. The counts, selection logic, and stub behavior match
-  the analysis.
-- **Phase 3.** Ran line-limited blame on both changed files and the
-  QCOMTEE selector. Checked the introduction commits against release
-  tags and `HEAD` with `git merge-base --is-ancestor`. Reviewed path-
-  limited file, author, and related-commit histories and the relevant
-  `MAINTAINERS` entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
-  messages in each of the v1 and v2 threads and all six in v3. The
-  revision search had intermittent HTTP 503 responses. Direct web access
-  to lore also failed, but the retrieved mailboxes and OP-TEE archive
-  supplied the original discussion. The separate stable-list search
-  remained inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to trace SCM probe, pool allocation and cleanup, TEE
-  ioctl dispatch, QTEE message allocation, bridge registration, and the
-  firmware call. Searched tracked sources and defconfigs for both mode
-  symbols.
-- **Phase 6.** Verified the release using `git describe HEAD` and the
-  Makefile. Compared the target blobs, checked and applied the exact
-  patch in isolation, and ran all twelve `olddefconfig` evaluations.
-  Built the arm64 allocator and QCOMTEE objects before and after the
-  fix, plus the patched generic allocator.
-- **Phase 7.** Read the subsystem documentation, maintainer entries, and
-  20 most recent local commits under Qualcomm firmware and QCOMTEE.
-- **Phase 8.** `llvm-objdump` showed the original
-  `qcomtee_shm_register()` returning zero immediately and the patched
-  callback calling `qcom_tzmem_shm_bridge_create()`. `llvm-nm` confirmed
-  the patched allocator exports the corresponding helpers. Checked the
-  SM7125 commit, local device trees and exclusion list, and verified
-  that its quirk applies alongside the candidate.
-- **Phase 9.** Compared the findings with the checkout’s stable rules
-  and verified upstream ancestry. Testing covered configuration and
-  targeted compilation. No physical Qualcomm hardware test or full-
-  kernel boot was performed. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-**YES**
-
- drivers/firmware/qcom/Kconfig      | 26 +++++---------------------
- drivers/firmware/qcom/qcom_tzmem.c |  4 ++--
- 2 files changed, 7 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
-index c7f8413ab996c..95b968d88dc39 100644
---- a/drivers/firmware/qcom/Kconfig
-+++ b/drivers/firmware/qcom/Kconfig
-@@ -34,33 +34,17 @@ config QCOM_TZMEM
- 	tristate
- 	select GENERIC_ALLOCATOR
- 
--choice
--	prompt "TrustZone interface memory allocator mode"
--	depends on QCOM_TZMEM
--	default QCOM_TZMEM_MODE_GENERIC
--	help
--	  Selects the mode of the memory allocator providing memory buffers of
--	  suitable format for sharing with the TrustZone. If in doubt, select
--	  'Generic'.
--
--config QCOM_TZMEM_MODE_GENERIC
--	bool "Generic"
--	help
--	  Use the generic allocator mode. The memory is page-aligned, non-cachable
--	  and physically contiguous.
--
- config QCOM_TZMEM_MODE_SHMBRIDGE
--	bool "SHM Bridge"
-+	bool "TrustZone interface memory allocator: SHM Bridge"
-+	depends on QCOM_TZMEM
- 	help
--	  Use Qualcomm Shared Memory Bridge. The memory has the same alignment as
--	  in the 'Generic' allocator but is also explicitly marked as an SHM Bridge
--	  buffer.
-+	  Use Qualcomm Shared Memory Bridge as memory allocator. The memory has the
-+	  same alignment as in the 'Generic' allocator, which is used when this option
-+	  is disabled, but is also explicitly marked as an SHM Bridge buffer.
- 
- 	  With this selected, all buffers passed to the TrustZone must be allocated
- 	  using the TZMem allocator or else the TrustZone will refuse to use them.
- 
--endchoice
--
- config QCOM_QSEECOM
- 	bool "Qualcomm QSEECOM interface driver"
- 	depends on QCOM_SCM=y
-diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
-index 9fca7d3029433..4ba798fe01af1 100644
---- a/drivers/firmware/qcom/qcom_tzmem.c
-+++ b/drivers/firmware/qcom/qcom_tzmem.c
-@@ -50,7 +50,7 @@ static struct device *qcom_tzmem_dev;
- static RADIX_TREE(qcom_tzmem_chunks, GFP_ATOMIC);
- static DEFINE_SPINLOCK(qcom_tzmem_chunks_lock);
- 
--#if IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_GENERIC)
-+#ifndef CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE
- 
- static int qcom_tzmem_init(void)
- {
-@@ -67,7 +67,7 @@ static void qcom_tzmem_cleanup_area(struct qcom_tzmem_area *area)
- 
- }
- 
--#elif IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE)
-+#else
- 
- #include <linux/firmware/qcom/qcom_scm.h>
- #include <linux/of.h>
--- 
-2.53.0
-
+>
+> My next test would be to repeat these three settings on the same
+> kernel with PUSH_FAIR enabled and disabled, and separate migrations
+> while runnable from those associated with wakeup placement.
+>
+> Would you expect the push path to account for much of the difference
+> at the default slice? Is there a particular placement decision in
+> the series that would be useful to trace alongside sched_migrate_task?
+>
+> Regards,
+> Lukasz
+>
+> [1]
+> https://github.com/ARM-software/lisa/tree/bb5ff50d0ff5f5e3620634dc3342103dcfa1d6d2/external/workload-automation/wa/workloads/rt_app/use_cases
