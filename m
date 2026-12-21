@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871328;
-	b=jUnUXDXD4FPkrL6h6MzSmpg+0ZE0l7Xnz/j+xfvZ4fY265sCd53MuRyynjsNH/yLdVJE
-	 HnclTd+OsF4Vk+Jn8dRzvjHd529OZgWGOAS9ZqrSNJMaCeCnbl8/gvF7iUG8Dx5mmlm0d
-	 P/v47v83Y5XCFrcO6XMtmv0iTUKHOqFX54rU2CDnHqqk02w9dG8+smUx2iAWb5/qqeEkf
-	 ij/xvTuEdez07iEF082dL3BgGY3PFKCtdXNMdE+8NZFUzNz85DTVGEHD8/AVjaAY1MeyL
-	 vM+WKkEZQnk3MaZl4Ln4Q2VLE1drFau2mSLFUEUWCezMIb5iNe1d/ap7fYCu/YkpHDw==
+	t=1797871430;
+	b=38yAHErxKEPLNCd5SwSD7XvpE7iaRfXP+wTYklgobRBJP1Bfczgg+o8Q4TGk5ksdOYZz
+	 ODUf1UO7WL6Ay5Rbq0S+Bgzzjg//DIoN2yoR4xBSYgGTlb2dX009xjbkylp+31oSwiLcK
+	 2HnoMAVP7YQXOeT3cM6BPMtM8MugUkZzFRil6X1OXTGqryT5EZC1bGu0K1IXPbDkGWbtX
+	 0eiFmiWLQy7P6aw1zRtLqqlQ5FnHm8JV4vb7cB0y6OaBXa/SWYW4Exv1ilkYO0LE14+NV
+	 kAYnPoRwe1Uw/s9gPFL7YKJPvVxwvWPtVocoOlODlDuYCh8qFM/e8lxhzN5VXpcUweQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871328;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=vB52N2JxtRWGODoEi4uet5O/R8li1NL+svlGtvkasnY=;
-	b=V3x4/KdzOrX5uG3E3+66DAt+u9++emtrA8v5oRfi76QuDj/0kOKkBKSxKEBL+ie47J/F
-	 /4Qnkr9v8ZT6ofWy6VbCn2I4XE13hlNhTMHCXVcURaOEEzuEXtRxquYucXZlYyq6R+P7y
-	 CJcICsxuzgTXrW5OXcolTtK52WgsCW6X8jPogYRiFp6CNWQ2ngNVFv+wL1djpFffLrBju
-	 +gO6a6lpBm/SLrKxqWsWEzI9ppo1kf4X5bzcwdzJCz7+RV9D3KdExz7jcdETfAzAcz+f8
-	 marF8+1tM0cajcMK9F7Ss+jpl7t2/LseGGHLnM40KwCv4xYCUCO+/OyLjmXABjXFX2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871430;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=GANpaWHUG5kQTgbybSpbwFPdY23m+vML2fT8Ro8opSI=;
+	b=WssaW3qQPcTWwLWGmlf6hkmFOq8vff09jQTEfbn3yZ2QN8M3yRTXVFqWj2X5k6WDUmEJ
+	 26/6NrX6HVmpFRsVpyM1fxq+72IDV+qSPt8Igo437aKrUcU2uO5SnQxI7mnwIb9iWBQqr
+	 smrvGp1i6byweelgZWTQ6q/4gPyKTbhB01oQr05XNCvTZ9DflJ1yrZmWplYVytphl6NeM
+	 1YRmwMHr8NO0PSh9XCvh1NnQfHaFXxZ75p8/dXs2noBCwyQWRdVOInFN1u9yBhJ3axthF
+	 Bafex26gOXk3pgCd0Y97NRZx/rqdTRenPhkiV+fcZzwbURSi1T/WkEzbdzCabEgc2dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ftJtuWAL;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=kFfGC3sR;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6B3606A330;
-	Mon, 21 Dec 2026 16:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A6B3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AD6606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18AD6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ftJtuWAL
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A16224E41A76;
-	Mon, 21 Dec 2026 16:42:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 55B2B60360;
-	Mon, 21 Dec 2026 16:42:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C9FB3103C1D12;
-	Mon, 21 Dec 2026 17:41:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797871318; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=vB52N2JxtRWGODoEi4uet5O/R8li1NL+svlGtvkasnY=;
-	b=ftJtuWALCHP35zgRSHQFdWK9XfBd26Teo0c5uuksM8g2sXqNwLaQA2wji1v0ZWxemCRurK
-	BP3eyznHqeegOFtH92URyMBWTHP0YN8yzePHMnglGmP8qp9YLMINuA/nfVrArjkkP1ACoM
-	O4jU43cV0BSHjP7o08EbNY1Q4XOIoxMgqOrcV0i+2XH9p7DJ5HOhk/zu1o/xOmz4vttcVQ
-	qLfjNlo6DO8r+G8vUwEAXphc2lMszS4vI97vtDEOo7rMFFKNMIieneK4AvAsuaZO//DV4y
-	OiFs/pTdy7vnNUdE8MjV4NLVaDZSnyImtYvOhi+NVCi8++jRYts08o1i/4XFkQ==
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=kFfGC3sR
+Received: from francesco-nb (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 8A4CA287D1;
+	Mon, 21 Dec 2026 17:43:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797871420;
+	bh=GANpaWHUG5kQTgbybSpbwFPdY23m+vML2fT8Ro8opSI=; h=From:To:Subject;
+	b=kFfGC3sRJZ3PUwnznW31fCJnieGRRx8PrOnHCVWlceWlsOsARornGVrGgkveQgQiB
+	 hwaWpwLuPi6DO6fQiWHNVwjitn1abUtmUfacrJHRaGTn5KVjoyON+LXADa1yIoK7+9
+	 L5F2twKQe2R6dee9G6hgmY6ScaXE81pgoiAEKES1cKaX8muLkP5x9KSitvf13wEBv0
+	 cuB61ohvr8yHgjREph87E5QAj0Iy0gZoHMEiyO2VvSMVTXGav3fDOYR6oWGdfBW7uq
+	 epoJTvpVPFp5a8nrxBCLkkMBnp2hpTK+6+GMy/yaNjsuT16s17xhYAson+TTxQshSx
+	 /t5Jmqwt2CAvQ==
+Date: Mon, 21 Dec 2026 17:43:35 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: Max <max.oss.09@gmail.com>, Francesco Dolcini <francesco@dolcini.it>,
+	Adrien Grassein <adrien.grassein@gmail.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
+Message-ID: <20261221164335.GA262087@francesco-nb>
+References: <20250728150059.2642055-1-max.oss.09@gmail.com>
+ <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
+ <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
+ <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,92 +75,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 17:41:39 +0100
-Message-Id: <DNQK6P0PRZ4E.4SXL3K90YULS@bootlin.com>
-Subject: Re: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing
- interrupts IRQF_NO_THREAD
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "Clark Williams"
- <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Paul
- Burton" <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
- <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
- Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
- <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
- <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
- "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
- <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
- "Broadcom internal kernel review list"
- <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
- <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
- Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
- Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
- "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
- <anemo@mba.ocn.ne.jp>, "Huacai Chen" <chenhuacai@kernel.org>, "Paolo
- Bonzini" <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin
- Brodsky" <kevin.brodsky@arm.com>, "Alexander Gordeev"
- <agordeev@linux.ibm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Qi
- Zheng" <qi.zheng@linux.dev>, <linux-mips@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-rt-devel@lists.linux.dev>,
- <linux-perf-users@vger.kernel.org>, <kvm@vger.kernel.org>, "Vladimir
- Kondratiev" <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
- <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
- "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- <stable+noautosel@kernel.org>, "Thomas Richard"
- <thomas.richard@bootlin.com>, "Paul Cercueil" <paul.cercueil@bootlin.com>,
- "Maxime Chevallier" <maxime.chevallier@bootlin.com>
-To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
- <20261221150220.TautEY8o@linutronix.de>
-In-Reply-To: <20261221150220.TautEY8o@linutronix.de>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
 
-Hello Sebastian,
+Hello Tomi (hello Max!),
 
-On Mon Dec 21, 2026 at 4:02 PM CET, Sebastian Andrzej Siewior wrote:
-> On 2026-12-21 14:03:38 [+0100], Th=C3=A9o Lebrun wrote:
->> octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
->> interrupts: they read the pending MSIs, acknowledge the highest one and
->> call do_IRQ() on it. That type of irq demultiplexing was designed to be
->> done in hard irq context, which needs to be explicitly requested using
->> IRQF_NO_THREAD for PREEMPT_RT systems.
->>=20
->> While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
->
-> If it works. irqdomain and such might be the proper way to go. If you
-> don't see any issues with threaded-interrupts.
+On Thu, Dec 17, 2026 at 02:42:33PM +0200, Tomi Valkeinen wrote:
+> On 17/12/2026 14:26, Max wrote:
+> > Am Donnerstag, dem 17.12.2026 um 12:43 +0200 schrieb Tomi Valkeinen:
+> > > Hi,
+> > > 
+> > > On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
+> > > > From: Max Krummenacher <max.krummenacher@toradex.com>
+> > > > 
+> > > > The datasheet of lontium-lt8912b doesn't require blanking during
+> > > > the HFP period. Thus use LP during HFP.
+> > > > 
+> > > > Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
+> > > > as the DSI host.
+> > > 
+> > > I'm a bit curious about this change. I started looking at this, as it
+> > > broke output with Renesas' DSI (rcar-dsi).
+> > > 
+> > > Studying the issue with a DSI analyzer showed me one issue with
+> > > rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent
+> > > EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it
+> > > when the EoTps are only in the vertical blanking. But when HFP was
+> > > changed to LP blanking, we get EoTps after every line, and that wasn't
+> > > ok with lt8912b.
+> > > 
+> > > Adding EoTp support to rcar-dsi helped there. However, I still see blank
+> > > screens with certain modes, and I can't see what's wrong with the DSI
+> > > transmission. So a few questions:
+> > > 
+> > > Where does the lt8912b datasheet say it supports LP-11 for horizontal
+> > > blanking?
 
-What got sent is the simplest patch that has a chance of working.
-No, I see no issues with threaded irqs.
+The datasheet says nothing specific on this regard, neither that is
+supported, nor that is not supported. We know as a matter of facts it
+supports it and the datasheet does not contradict this fact.
 
-> I would assume that __octeon_msi_do_interrupt() could report multiple
-> interrupts in a while loop. This looks that if two are active it will
-> return and fire again.
+> > > And last, why was this change made? I feel using LP-11 blanking in
+> > > horizontal blanking is a bit tricky with DSI. It requires quite exact
+> > > timing calculations, involving analog HS-LP-HS times that are not at all
+> > > obvious on most platforms. Does it really help with saving power? How much?
+> > 
+> > In the samsung-dsim case at least some modes didn't produce a
+> > useful picture. IIRC the monitor showed output like it wasn't
+> > able to sync.
+> 
+> Do you mean that without this change, some modes didn't work, but with the
+> change all modes (from your monitor) worked?
+> 
+> > It for sure wasn't about saving power. I didn't do any measurements.
+> 
+> Alright.
+> 
+> Based on that, I'd almost lean towards reverting this change. lt8912b works
+> fine with horizontal blanking packets. LP-11 blanking brings additional
+> restrictions, not handled by rcar-dsi and, afaics (I haven't tested),
+> samsung-dsim.
+> 
+> The behavior you saw suggests to me that there's an issue with samsung-dsim,
+> and, somehow, using LP-11 for HFP helped with this particular encoder. This
+> is just a guess, of course.
+> 
+> That said, the change is not wrong as such: lt8912b does support LP-11
+> horizontal blanking, and possibly all the modes would work fine on rcar-dsi
+> if the driver fell back to blanking packets when HFP gets small enough (but,
+> I think, samsung-dsim would break if not improved similarly).
+> 
+> But my feeling is that LP-11 blanking in general is just more risky (wrt.
+> drivers supporting it correctly) than blanking packets, and its only point
+> is to save power.
 
-Agreed.
+I have not a hard reason to push back on reverting this change, but I
+think we should not trade a regression for another one, no matter when
+this is coming from. I'd like to do some test to verify if the issue is
+still there or not. I should be able to find a little time this week
+before leaving for vacations.
+
+If we revert it I would not backport it to stable.
 
 
-Just to make it clear: I won't act on this review. Maybe someone more
-invested in the platform (and with HW access) could send patches to go
-the irqdomain route. Anyone? :-)
+> And that said, if rcar-dsi doesn't support the LP-11 blanking limits
+> correctly, maybe it should just ignore MIPI_DSI_MODE_VIDEO_NO_HFP (and the
 
-That will probably be a long term goal if it ever happens, I hope we
-don't need to make it a dependency for merging MIPS PREEMPT_RT support.
+In general, this to me looks like a reasonable approach. The tc358768
+does just the opposite, because of similar HW constraints, and always
+goes to LP.
 
-(CCed some colleagues who work on Octeon platforms, with one who's done
-PCI kernel work on it.)
+Does this proposal works for you, Tomi?
 
-Thanks,
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Francesco
 
