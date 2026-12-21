@@ -1,99 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868828;
-	b=H54bUUVsn8YM/VTIIRLNAoUbpGBEZ9iXa6JHyfjlt3sW558NuzX+nRx8oekPDyEph/2o
-	 n9lUam+OanzU/V+qDWqskBRGQWYOQxL2VXwkBXV/Qgh1n1/5PuS/1DkfD+L6QjeWaJiQF
-	 gN2mKe1cIKYmw9O0tEnaCLAvgzYp/2vMSg9ULY31zw2cgEy85zWlb8ovxORAChjfln3B2
-	 oF+3ifYrmpSRr67t4yu8cn/UjiLABhgGl2i8sq82QupL+Yl3hx+Ocaftf0Tp6ru3Gj5IM
-	 2PWjNmpQkzTotTGh8qRR7XjwjaLiTFZE+pF0VNs7z10oFh2bkxtwH7CH8Dgc70AS3ZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868828;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=/6fQ+ibrHnTmXbkqR8++KvBMsNkMnCztmrNW6msHah8=;
-	b=3v38k/QirJuF6ZrsK3lOxyiq9ukT41QBf1Zs2PeBfhKcdOZzggATbTjwI4L7X9sW6oLr
-	 h27GBxT200NMVHCFh/DKk7BHk6+kwhROovWeucOokI7Boy/+k3zVbmvFdiiiF7lOiHLFA
-	 iCcymk/7+Wt7xaus8uvLQkAMq6KZNvqFwUusxqpNK99VAec9XcAizgcCXZVJZtV+W8hB9
-	 p9vwuCCmmDIhC7kN+uPzHaqGi5XM3TKngw/gnT5MklUcTc4V80rmHorLQ2t8thNfA3TBb
-	 FlWRrhS/zeALffK5iFrjjVMWIu0o3QGH5N1HjSTWxBdDNRXOegx/r9HkpbFxkaLQsYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bx2HzUC6;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797868859;
+	b=Ovb1gVuRHxngoRHYT+GnSs/+zkBbbDeN9pWsrTSwjNQOA4zL6K8bfg4tc//f542PVoQw
+	 jV22v6Mho2Gt9aK3/g7njqww878e9k0N2Ab/cJRPoIqHEa0cLxsXvbUEow1/pT0RgrDti
+	 BNhAA18Ow2enRlfdBX5ZPCXwH5zQcEXvTgKH0u9ubAVIm279v2Puvvo2f1bgndueduS0i
+	 A7yjRqe2KJ1E0YZNkUh5T1FaNm5ngBzIN6OdaiwYKaqiFeoiBnT6j2Z9SktO2aR6vx1d9
+	 unO5hV46lDxmxYg5eF50rOrfFAeYm+yuSwfCIWLPNTP2hiT0dzO9KpdUZdnKqP4zGRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868859;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding;
+	bh=76Zhzu8pPsnSAiVvVUVmwGC4RG1SeiFzuSrIQZvY9hE=;
+	b=tySR2dMRClXRt8QeF1Ju/M5lJpch9F0GKR4+RvzH4qfWmY2fTZWwlLWkOw31kQLjk9We
+	 5srM5KWwcvOpx0R/wDgjdM1L4xXZPJ+hxllk9zjzM/HmIIoV1Jtp67V+7sv/AiBWh13S0
+	 tcOBBwzECDR1WpGtGRD1XHkBKKuGjHtc49l5KcXIbGYsKwn3aKK0gMIL2Z7OhwWZCzfGR
+	 CSssZX6Zaq9zfKQfcR7CKt7RLFwHKf8qIxoj7Ss94xKdCclL/W70npPJg9QMpJzQ/pkdF
+	 BLYZM0O479YEaOHCFonTs+dk8IMq5bz5sBWpDmH6VnisY/9khbdLYwVpG/WXKJff5qg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HVAMLLkx;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R1GcFQuq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0EF606A33C
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B0EF606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D84606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bx2HzUC6
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 627934E41A74;
-	Mon, 21 Dec 2026 16:00:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 27BD560360;
-	Mon, 21 Dec 2026 16:00:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E7FBB103C10FE;
-	Mon, 21 Dec 2026 16:59:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797868817; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/6fQ+ibrHnTmXbkqR8++KvBMsNkMnCztmrNW6msHah8=;
-	b=Bx2HzUC6P6cB0iW/YTueqKTqI9ELf1nDVC0Ftjq2tlCSveJylH7AesSw1zXgf5DYLPHSW8
-	5OulSigpVxv0PhDJtj0pNZJcqDTScjMenpMnlh8QF6D+tkGLrpcGUJO97eL8r/WygDA3bp
-	jmZhNivupM9pvW43wGfGw8inWVob7mSJ9Wib1dhJcKrlhCRAlgeuegMW5sYPxonuuDWIs0
-	Q7dywYI5a8zAaLTCJeFYYNVOhY3IRT58GkLFmD3uRYiQ2fudbivjW6FKAqP+t9R+GdqDnq
-	pEAD7H3xiHHVd4IeJxyCTLQrn2Rss9rDzbWOp89cI8LpaA2j4dou9EMwQZYEsA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk> (Mark
-	Brown's message of "Thu, 17 Dec 2026 18:22:50 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-	<878q1nddxf.fsf@bootlin.com>
-	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Mon, 21 Dec 2026 16:59:56 +0100
-Message-ID: <878q1iaakj.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HVAMLLkx;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R1GcFQuq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797868858;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=76Zhzu8pPsnSAiVvVUVmwGC4RG1SeiFzuSrIQZvY9hE=;
+	b=HVAMLLkxkH/h7dvB7wwmPfG6D4bAUNq8y3cBnuus63jqu85GiYsxAiQg7Oz6aDHKIIXY/A
+	wZVFXZ0iG7LQ3oVO7oFQJtYNd78k21u9UEaU1KIeA976hN2vbzqf8UPd5KGdaWAJYkz9m9
+	SxoMddI8yzKQbNQjKRQ/CGiD7fJZcPQ=
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com
+ [74.125.224.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-547-FjkyDkX1ONmArq58kFQKlQ-1; Mon, 21 Dec 2026 16:00:54 +0000
+X-MC-Unique: FjkyDkX1ONmArq58kFQKlQ-1
+X-Mimecast-MFC-AGG-ID: FjkyDkX1ONmArq58kFQKlQ_1797868854
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-681e2b79a91so451602d50.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:00:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797868854; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jd3bBb17MnTiastPRgH5wIHZY+eJipmtrJFUi3+cP3wz/DuhRK2gxc8BtWlyMTSkqt
+         RdYYdecqUZomjO2Id5/Sofl1uYG/n2K7QuK/vFvotCsN3Nngw3pibzufpDUm45kiB6CQ
+         +AruOKLLfWwaIkAkqfRTXpYKBfegFYnygZ74XxfTACU51DsIG4jNjZDhrGTFGja9TS4j
+         pNJ4W67e0DZcl4ETH5dUppfn1KoEKFdVpXK/qixU9Y85LPQK3dRbAFZPn8F/QOdpXJx8
+         k46AZnYo7uzrD0fs0Rl4jHvttr/gcqwHsR4XSH3s/ZtdAcbJ4J10eu7Ya3oqtZtIzgHT
+         xepA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=76Zhzu8pPsnSAiVvVUVmwGC4RG1SeiFzuSrIQZvY9hE=;
+        fh=LSt5Yj1mPUMPVF3iWjNTa0yaOAxMOvhcrWOQvJGgrls=;
+        b=FsBILzPrC9GY52KRbORJEfMqcGnf4AoMuYR4xFZXZhO9w8jkD7SjXVUgqHBCDT995x
+         dfweBal1Vt2inEhHHQHvVmdMWjeJOukkKmHw7BqCYy9sAYirEeGu44RF5GxKq2YqmKpI
+         HAjTdcL7JMyQBx60vrP2mhVmyuQUfPawBwOTJsytXNT8/OGUzXk5RLb5/1shH78s1u9M
+         7x0euwjUuEvmvsm0x+aAet0OmMf55jc1hMjlmjdnYQp/amcx268IdLpuJHY18TLmeSAD
+         3V+Bfvf3yUzL3MBrIE74OHWhUlFn7pmtpIxA7Osm++1pZ6ZaVDRc3oDVsDUOUIJ6IB+r
+         cr3w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797868854; x=1798473654; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=76Zhzu8pPsnSAiVvVUVmwGC4RG1SeiFzuSrIQZvY9hE=;
+        b=R1GcFQuq6OHMzo+rc72+mrLYtMwdIRA2ZSdiGOlITQN5PSs3Qbvgma4jkAeNNql4WK
+         WJDZgBG7bBOjbNHIr7axst6AQB0FDi93/97gwgooVvkcOvJcML67tMww/l7Dzke/npoU
+         wsx4cPl5hhrbAjyXd5jJg0DTmt6BY30NU92YWEjW1shRy5nWN7zsd7nxhcvYb/2boyM6
+         p8DB8qY0NhcqH9/GWWaV3INdNEILTXv+tUbXbdr13NuAAGAcN/IVepw9fINcc/H3ZyKP
+         b+KPgEVYJLj7mQlwlZD6xduKztlYbm38ilUklwU8SVRftzbP+55lhlUBQZAc7yJfp9BC
+         bIbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868854; x=1798473654;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=76Zhzu8pPsnSAiVvVUVmwGC4RG1SeiFzuSrIQZvY9hE=;
+        b=dI1bWfnBa5DdaAdrAbPRDATJlQSHPWj0Zx3bsaUXngJwDAo6kAjQrEyJf9m+Nbss96
+         lmmrj79dmLBAFmsUbpMvFDUEkIoIv4BlVEZLjjfKmSiMcFin7BhPmZGeTUOErt1KQY//
+         cslXecw0dK/5jsneiLav40EZVb4TqmJ5pEhHUa8tiDf1X3CfMhl312mGzM62SYeCL1m5
+         sMqi/I+piyWVw3/+kzLAplmbZfUqPLB2ZOz1ooTIZ4nFyBXo6pXPCLIzI7t5TbjrqMVp
+         QLxSSMctu8Ujp3c6b5boCkRloVHNKx6V9qupldzEKbUCGKcPUfss9qrAChHWigA1xL8y
+         kcmg==
+X-Gm-Message-State: AB4q+uG+l3oO4/URVfcZW5a3XBVOUCllCJ/A1XpaRbg7mX4FY8pOhXpX
+	Sgyi8aZZUuV6NVCbz3IuTRyyLsdKkC0PV8lo2MIBS00ai+HWcCh8vAvfLW3FM/W+RspyvlcJXbM
+	JwLSuNUTNdyEqa5XWyBXXLX4eQWsb4ubjPLEvOZsWCxeFivhZdCKir9ZT2hFvuL15dyaW7PG+/u
+	Q+Eq19U6PXH+6N29zHVoGCY1GtEjUcJdMbQ2U8gFT4
+X-Gm-Gg: AZFdTZepdr0D7C9mSu1HFTnEaDseRYGAPmbZEX7P/6tMWJ6UG2CuMw/Z+Bi4E6Ote3j
+	5bdX31OF//nEall5gDC/lr4F/x8eXOIWTPL868+yXkTYnJ8A1BT5DmJfVr8veAc+em5lxwo3ZDU
+	Icc7strDshUA1v8izA37o5+g8T6cbKXtkXsuCr+hN6USyDZRrqt9pAUT0C6z77oOlts1I=
+X-Received: by 2002:a05:690e:11ca:b0:682:552:d5c4 with SMTP id 956f58d0204a3-6820552ef06mr427367d50.98.1797868853632;
+        Mon, 21 Dec 2026 08:00:53 -0800 (PST)
+X-Received: by 2002:a05:690e:11ca:b0:682:552:d5c4 with SMTP id
+ 956f58d0204a3-6820552ef06mr427332d50.98.1797868851558; Mon, 21 Dec 2026
+ 08:00:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,36 +122,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261221155752.2331589-1-javierm@redhat.com>
+In-Reply-To: <20261221155752.2331589-1-javierm@redhat.com>
+From: Albert Esteve <aesteve@redhat.com>
+Date: Mon, 21 Dec 2026 17:00:40 +0100
+X-Gm-Features: Aa3M54r3NLABdxCAh4f5O6zHJbkL-uIhd-09-E_79Cfwvqu8_Pk_lRiurhcNmsI
+Message-ID: <CADSE00+H9qmJHfGbDmY1ijmNvqj4n+TBjRQs=5Og8kfixcYsgg@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/ssd130x: Use DRM_SIMPLE_MODE() macro to set the drm_display_mode
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: linux-kernel@vger.kernel.org, David Airlie <airlied@gmail.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 17/12/2026 at 18:22:50 GMT, Mark Brown <broonie@kernel.org> wrote:
-
-> On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
+On Mon, Dec 21, 2026 at 4:58=E2=80=AFPM Javier Martinez Canillas
+<javierm@redhat.com> wrote:
 >
->> > Please do not stack serieses on top of of each other like this,
->> > especially not enormous ones like this.  It makes it far too difficult
->> > to track what is going on.
+> The driver is basically open coding exactly what the macro already does,
+> so just use that instead. No functional changes.
 >
->> These were marked RFC, I didn't thought you would try to apply them, I
->> instead wanted to show off what was going on since it is a pretty
->> impacting series.
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+
+Reviewed-by: Albert Esteve <aesteve@redhat.com>
+
+Thanks!
+
+> ---
 >
-> I track everything with b4 review which works with things in git, and
-> frankly so many people are sending things in various states which can't
-> be applied that I'm just getting incredibly frustrated with the whole
-> idea anyway independently of any given series.
-
-I haven't transitioned to b4-review yet, looks like a great tool
-though. Maybe it would be worth asking Konstantin for some magic feature
-that sends a message to the author of a series you cannot apply and
-therefore breaks your workflow? LWN shows you've been very **very** busy
-during the 7.4 cycle by the way, congratulations!
-
-So I guess I'll anyway try sending this massive 70-patch conversion
-series (still working on it), you'll tell me if you want it to be
-handled differently.
-
-Happy end of year celebrations,
-Miqu=C3=A8l
+> Changes in v2:
+> - Drop helper function and just use a compound literal assignment (Albert=
+).
+>
+>  drivers/gpu/drm/solomon/ssd130x.c | 15 +++------------
+>  1 file changed, 3 insertions(+), 12 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/solomon/ssd130x.c b/drivers/gpu/drm/solomon/=
+ssd130x.c
+> index a6dbefb37b2c..25f5bf795bca 100644
+> --- a/drivers/gpu/drm/solomon/ssd130x.c
+> +++ b/drivers/gpu/drm/solomon/ssd130x.c
+> @@ -2135,18 +2135,9 @@ static int ssd130x_init_modeset(struct ssd130x_dev=
+ice *ssd130x)
+>                 return ret;
+>         }
+>
+> -       mode->type =3D DRM_MODE_TYPE_DRIVER;
+> -       mode->clock =3D 1;
+> -       mode->hdisplay =3D ssd130x->width;
+> -       mode->htotal =3D ssd130x->width;
+> -       mode->hsync_start =3D ssd130x->width;
+> -       mode->hsync_end =3D ssd130x->width;
+> -       mode->vdisplay =3D ssd130x->height;
+> -       mode->vtotal =3D ssd130x->height;
+> -       mode->vsync_start =3D ssd130x->height;
+> -       mode->vsync_end =3D ssd130x->height;
+> -       mode->width_mm =3D 27;
+> -       mode->height_mm =3D 27;
+> +       ssd130x->mode =3D (struct drm_display_mode) {
+> +               DRM_SIMPLE_MODE(ssd130x->width, ssd130x->height, 27, 27),
+> +       };
+>
+>         max_width =3D max_t(unsigned long, mode->hdisplay, DRM_SHADOW_PLA=
+NE_MAX_WIDTH);
+>         max_height =3D max_t(unsigned long, mode->vdisplay, DRM_SHADOW_PL=
+ANE_MAX_HEIGHT);
+> --
+> 2.56.1
+>
+> base-commit: a6ac56fcde885c92659d3d5061b3eecb5d284af8
+> branch: ssd130x-improvements
+>
