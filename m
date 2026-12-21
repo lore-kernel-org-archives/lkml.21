@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813955;
-	b=P0Ue0bVwqe/qomIgFuRxD3adj3D5ORozhtmYyzbtEAUEtFdYszRTdWxtfaVomHFYNIdc
-	 ZK27kIJzTte2a7cK4DhnYrRLAkMvAjr5jIKi5CxwkNTP2q6aOKsCUc044iktLrRXbCeHa
-	 QdhdmZUIkTUX5g6XlYXIT5HEJzfdMqgV+cQ2wr3eZo5/lGFItpJ9piljSmT7Rmtb5eRvO
-	 9Vyw9uNlVWR6hRyUtEZCGzjci40HtbzCVmvTbzFiT1H9O6gB+DNrUB7x+LBYrXnYmiEem
-	 dZxJg/al02KIEXdr6LS0Bdw/gl+v1czF8hfxocDasJmtJZqxcXQEpjCCxAOsI7nPGOQ==
+	t=1797813965;
+	b=enT5+DCdoRIxojIckc8RVNWJYU4EBypLUNxi+r5o9PCgEWuUbnVkfvQF7plMi8F6n5zI
+	 6WcMwOK50Xqec9p9w9gSs2rjeh93dgq9wZo2Qq5wrE+5q7anCKMgSkojFr1JYd6I5/TuS
+	 sbGyon3jJSrm1bewbfZEq1DOflfLcQOBjUW1WDhzn+fMt/rYMl9DSuWFxHZwD0NvX5ZXw
+	 aHdcNYq/TUF/aGyEccuVkVYN8fhQvQopgmBJUOMeMkmpqJigbeIURE04ieLPkHLtOWCat
+	 gdj7XoZPEJu+83IGLmuxRUtnKDTqSFcUfxsaqAz76PX8T7sPeXorzNDW2EgFgnUnCWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n+d5HCL5JAhiFCaJ1UFcKP76GmLUb/jl6jLW/IwRbIQ=;
-	b=BsqIjx+iXfYD8gI/sHt2XEVpTRhuSDjoagWVlDYbDt2tUD9BpxTvr7nYkWjuBAt9opR5
-	 XJ/1oogVUM+MHUCNkYG+TM6nyrvIiAbn3kOJ4EOwoq766oGA5UtiHxaX4O0EmsK7eLENs
-	 mfHdxQDdEnawNbuAtGzuoMoFFOdY2qWj0v5Bar7cC49qQlXd699dlIgR4m+bJYI/z3Pzl
-	 EhEPhhU1RqmWSKOzwgWwq3sGs/5ZJx1aqc+gW/VJYICYhAbjL5uWQQHSY9V7KDw2H/vle
-	 keAu9EnUGzvVWoHzS/By2s3/ToBVe7AaU4NR5chhFmXPBBXbeOWYfDszZuH15tQG48A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OFx4TEQ1lfAHbAJqd23XjANFT7byCo1Khk3wVKjNedw=;
+	b=q8OCGgGENjkufnfDWKyjYmuljizQLFpFKrTxOON9BB50MQq9KFiW9GTTgUjzLNSROlxO
+	 2mSzYsDhdkHDNUrnsLGHEgkdDvMUMlyMzZ9gdjApsCzakBd6uRfKypIe93M7y07zvwLMk
+	 AhWGXZXQWKZa4i8scS5Mghgl2Opk6nEziNJ/wYOP+koR606Qk8O4GThV+M+/iI58hdzQA
+	 tIsdJvEEAZz8uZ5h8rJdgZLuBVUBjiuQEJuo+ZCAxb6SH2/s2eC4F5auE4CWTuFfw3FD0
+	 Cv9PRGyL9sucG8h7/tFx7v0b3R9HIzwuCws8Q3Vb16OwHWdB4GjCncCnJl8JAeh0ZhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=brXYrZMO;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BxXog2j9;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BEE606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BEE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F46606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F46606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=brXYrZMO
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso2558052b3a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:45:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BxXog2j9
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2488472b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:46:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797813953; x=1798418753; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n+d5HCL5JAhiFCaJ1UFcKP76GmLUb/jl6jLW/IwRbIQ=;
-        b=brXYrZMOGjbgySiqvkiYRLYqKnc1ojeI8wxRi3fBtNPgO3EviC76DzQ/fgxw8CFZHq
-         0IMV4MYIt7Z3qLqZgLAVtf/BBUTqZ65ow01DMVBvSssif+KQTt8RtvEl1C3nO3XKccn9
-         JRmH+1rKle5uDwMO7Uu9p0xHYqNnWrJZNwC7k5riAlczH0QwZ6aJMm9dofGChOR9/s2K
-         lDyDSl5QSRafG9UNMIIBXCMjGS5jLUni9yLEmSIP6wX7pRqUw025R2T2po1bUAgIQHte
-         qBcBPw4SmOFqSKFQRFymQS9SYXCKeHX0qFCr+il45Xyqc3Xk3/Fxdp91VQv04lr0a1xg
-         gvWQ==
+        d=gmail.com; s=20260707; t=1797813964; x=1798418764; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OFx4TEQ1lfAHbAJqd23XjANFT7byCo1Khk3wVKjNedw=;
+        b=BxXog2j9fMTCUfM+ESsAMhF1jrDDT4C+qqWcn84cu8CUM8hOwOCXVGcuKY+IKQCchG
+         +LCF1rQHR1naDUn/e3e2n0PgCZUz5BOzMyC8SbSQK2LZ4t2RbUyXObIoJsvxll368Kus
+         gM8am02f484wIgtk4GMqekIvBhyJ/eD4OyJxqRNUO22slL5GErJLDjgB1itiZBcqO9GM
+         vVQHGM4K5AK/Txp+4eRY5klNtSj3KjCeeanGdhybFLtuE7zZH2gjqANVo5Wsxp7CobLT
+         ZcSmxTINoPORena5dKsNJ9nJagvPTsanI2oMR7MYI6U9PmgWARXFBW3GRvZj1Nil60Sg
+         IFJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797813953; x=1798418753;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n+d5HCL5JAhiFCaJ1UFcKP76GmLUb/jl6jLW/IwRbIQ=;
-        b=kzrDqxDc0uz8CGTfqWqx9kzXYCEKSbgy0yrfqwQQpog5xzUOJiWvct+tdSB3/CCYRJ
-         +gcZMpa3k1yn2Dvl/IUJ/KUNSKMkikKw70uIjYBJdzcIW5kI+C4YzCCjGspg7xE7ieXx
-         ZmdPfv3pHf3KQ6E9kdgCnHw7CQ9yG91JvmZIBT8q/JPKblqsdUwziFP8Gl7nm1zTEsW6
-         pZ3cu8dMn53WwKg+zfrg9xIW0ROduiUtwaV7ErnoHpJiRiB33Nths8P0mxaJ9XfFpi78
-         lVhIIDCq6LdcXVdTpikRYscTn8tYkL0nSKKbygwsCK4gnYplnZq7yzXq/AT6VOTcFQY6
-         phyw==
-X-Forwarded-Encrypted: i=1; AL+hErFHv1gfSG6n0KROPhpXfMLk/oK9/lsw3ZOXRMQQdKmMdWJI7WIeSYjx4zl1V9LcHJp8rF0YVCs854q4I2w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6YJIUzDJPg8/waz4qTo/t4P7olvEgNF1JG9CUZQHDWJTxgVmc
-	g+cEmQMkUiPUoXTtEi1Ki5FnZuK9yjuZPhXdfD3hEKpr380X4I6E1EM5
-X-Gm-Gg: AZFdTZe4+6Y5+UptIeneinn8OCpZE8uuHv+KvSZ6nvD7apGNqDt6nDfUoOkgR0V0/na
-	aDI8S0GYQR2osZPMrrAPmZKuQ1asRwbmnPbHt+ffin+cjOthOZgDA5BdR0tdnClfo4EglxhfzCC
-	A1GczPXyBFwVHPXyCuC3pWdSylqfdlJo0fN87+b5gZMy9EulM6aE4GVZBspuyw+h0tq6gM5PT/i
-	63uf1jOQiBQ+qE4MF/H1XRvxn7mdS041hjZD70Zfd7GQusxUoW12M4Csbqiz94tNZCYwVZaI/qF
-	0wSJGTH7vLdW25pJFWWi+o10Tn7NmqeqDmK7Wr1NqfMD4dvfvOCbhB4bco29z/XCse0XG1ilDbH
-	dW//G+bYMtCts0ALZH/AwbGUX3MVsuMvo9GlPE4leXMC8lL/NZDc1AkyKUfG+7V+0hZAwsHahOe
-	ttm8L8RLGSBTWyN8lUzwjkPj5NgW0FQomcp3fElbqyxu0/XPdikgeqmkholzH6QAKzxMbiFsovN
-	/zrD07L5oHS/66ZWE61teajTQazUz9r74qBwsqb4jPyvJfiZy8y1xpF3eTkVMTRp3lsGkThvidO
-	rYGvHpdu05kwALxWJrsF65F3KQ0EwbhyfeOWS1VEg22V3FnqYDqKehTyjdz5HBU=
-X-Received: by 2002:a05:6a00:4286:b0:8e0:8606:43d0 with SMTP id d2e1a72fcca58-8f2460db97dmr4018010b3a.47.1797813953492;
-        Sun, 20 Dec 2026 16:45:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797813964; x=1798418764;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OFx4TEQ1lfAHbAJqd23XjANFT7byCo1Khk3wVKjNedw=;
+        b=0N27wojkgqLZrDtuzCNz/EEhmXdZUWE7tvGz6QENm/eBXWBa4YwLZqAL4bUfX9IV97
+         6XSLY19zh9wnHxY10TbIHx1gbs8ZlKjpuYQpltuIpm0ddc3pMJMXz3fiTULewechlAwn
+         d72i4V2KF02KKFWf5CaNFhhKlsIhJyV0KdloGiChjojF53+CBde8T/pdvRV+21AKscvz
+         AAgGV0xsdSPECiivfuGhnlGOBz5m6mMUZIAAL6eukFEQK/2hV3Y4bU0K77X69SBNYeY5
+         7K1Hg2Pij2dVSaZRTxCOxcRzvc3usXlOcyBzAZQBhKGWj0SJOnYRgL05kEy6NUfLGNc+
+         P1cQ==
+X-Forwarded-Encrypted: i=1; AL+hErG26bCyksD+CdsvMlwuoT3/JGyNBWyV46leUNf+WzxaM4MhszwdfUhBYo0JTWpVaxuaIj5LqpTvb1X+h70=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeiuyCgvmL3j0d7qfA5BnpwYBOSmGiKGwmHRmZ4byha/8za0qW
+	qNqE5i8WBiccVlBFxkeLGFIdZQovcj+wewRY5SwKDr84BkLzvy6nkml016a+mi12
+X-Gm-Gg: AZFdTZc9MC7MBpokiRe5FwZA8CboyOJ6rbUu3sWFxzGoB2j8mBnSfJuxK+kfq0Rr9Wq
+	bgrGcff8TMZUc3EPlqeFr+8Yw5unNSJ6Kym5sdF21P4ZBlBe2w60tw+X9qG97EHX4W49V9X2013
+	B19e/cZmzmviBj+c3ucVs6axU9Pw1313GHhVJ5DtH0i3hXpGl4xC+3nBf5CvCAbtNccLDIw4LQu
+	zWZpM1BVqkAde+a8aoEAWRmuuyJg3vGzmAj/AmbU/uaLCrwk95X0GB026awdCOJOuS1qQIEvWgG
+	GwgIRXYvNUCv92nJuIpTVzQjawcnass6ukm8/cFBQHRU//hKk0+P+SvYEV7NInNpICyhoFTRrhg
+	YJ7fu2o2dfIpMmOgwq7a/G0/xkqP6eYKdt7XZWj8TMJG0AsP/IVEd31sB0CumapRfnH2q0QFtZM
+	DFncd+Bg4nxRYfOEwIeTfGkEd8KUkJmyh/yNrO+ez3i4V95AB4s0YI2xyVE4L1QVkhmGEQ0WlzQ
+	y17gj+2VqybDLIKDhol+2p0To7aKO5pe1HtAPltXI6M2OdJFjPtRGDfvcPLIoGrjXdn4m+MzYZC
+	43WCdXdpy/Hb5sUCBEUhfLQ3CjjPhR+64UUA74nxuA==
+X-Received: by 2002:a05:6a00:1701:b0:8e3:a9c5:4877 with SMTP id d2e1a72fcca58-8f246de0a20mr3956632b3a.51.1797813963761;
+        Sun, 20 Dec 2026 16:46:03 -0800 (PST)
 Received: from archlinux ([212.192.12.80])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm4023698b3a.37.2026.12.20.16.45.43
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm4023698b3a.37.2026.12.20.16.45.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:45:53 -0800 (PST)
+        Sun, 20 Dec 2026 16:46:03 -0800 (PST)
 From: Mikhail Kalashnikov <iuncuim@gmail.com>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -90,10 +92,12 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] arm64: dts: allwinner: add WalnutPi 2B (T527) support
-Date: Mon, 21 Dec 2026 08:45:30 +0800
-Message-ID: <cover.1797812116.git.iuncuim@gmail.com>
+Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add vendor prefix for WalnutPi
+Date: Mon, 21 Dec 2026 08:45:31 +0800
+Message-ID: <3cc7f62fbe7a2e19d7d9a777da87e1e8018834a4.1797812116.git.iuncuim@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797812116.git.iuncuim@gmail.com>
+References: <cover.1797812116.git.iuncuim@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,48 +107,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series adds initial support for the WalnutPi 2B, a single-board
-computer based on the Allwinner T527 (sun55i) SoC.
+WalnutPi is a single-board computer brand of Shenzhen Lingyi Electronic
+Technology Co., Ltd. Another English name is Shenzhen Zero One
+Electronic Technology Co., Ltd. Add its vendor prefix so that board
+compatible strings can use it.
 
-The first two patches add the WalnutPi vendor prefix and the board
-compatible; the third adds the board DTS and its Makefile entry.
+Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-This initial submission enables only what mainline supports today:
-UART0 console, four-wire UART1, IR receiver, microSD, eMMC, 8 MiB SPI
-NOR flash, GMAC1 with RTL8211F PHY, the USB 2.0 ports behind the onboard
-WCH CH334 hub, USB-C peripheral mode, SDIO WiFi, Mali GPU, RTC and the
-AXP717/AXP323 regulators.
-
-The board has an onboard WCH CH334 USB 2.0 hub on EHCI1/OHCI1 with three
-downstream ports wired; its fourth port is unconnected. EHCI0/OHCI0 are
-the host side of the USB-C OTG port and remain unused in peripheral
-mode.
-
-SDIO WiFi requires an out-of-tree AIC8800 driver.
-
-Display (DE/TCON/DSI), MIPI CSI/VIN/ISP, PCIe 2.1, USB 3.0, the PWM fan,
-the A523 audio codec and other blocks not supported in mainline yet are
-deliberately left out for now and will be sent separately.
-
-U-Boot support will be prepared and sent later.
-
-Ready-to-use images can be found on the Manjaro forum.
-
-Based on 7.4-rc7.
-
-Mikhail Kalashnikov (3):
-  dt-bindings: vendor-prefixes: Add vendor prefix for WalnutPi
-  dt-bindings: arm: sunxi: Add WalnutPi 2B board
-  arm64: dts: allwinner: add WalnutPi 2B board
-
- .../devicetree/bindings/arm/sunxi.yaml        |   5 +
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 ++
- arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../dts/allwinner/sun55i-t527-walnutpi-2b.dts | 422 +++++++++++++++++++++
- 4 files changed, 430 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
-
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93..f1d53eaf9f 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1887,6 +1887,8 @@ patternProperties:
+     description: VXT Ltd
+   "^wacom,.*":
+     description: Wacom
++  "^walnutpi,.*":
++    description: Shenzhen Lingyi Electronic Technology Co., Ltd.
+   "^wanchanglong,.*":
+     description: Wanchanglong Electronics Technology（SHENZHEN）Co.，Ltd.
+   "^wand,.*":
 -- 
 2.56.1
+
