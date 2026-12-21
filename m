@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850764;
-	b=fgvMop6hfCyWVjP/6tY+Wqf1a5KsD0RQ7Bd5qZpASrHk6T1ud6MQPrQyz0FYj8nkbgAN
-	 6ywv3lvEHky6ZZ3J/Jb0T0airSvbwsOMOWQ2KSDdKQ9HXBvwitNb6N6hL2KYuV4AGej0b
-	 o0ee1K5UfZV66odrwYzsLzmaBphdj8eghkfOlHv53huemXF5KBuJRnaQ5Ys9IHotQXVhe
-	 wDXpQ49d8ARFKyErOIgWpvQeAzsMmRKCUWjhOxQFeK/CLCP5vDFHbKW+SXTGdw4nFrMeT
-	 j3Pd5cSLDZqc6JNXfIvORcFqR1uM/SZr038Vs1GZz8XaY2Xx6eCrxLlFv3JmPiqtSmg==
+	t=1797850766;
+	b=43J7lfmn+jqR8i+pQAJ/moy+OFGwoqvKVTos4g5/7U6AQwhmEdnID0bvOj9sCEAoga6Y
+	 Jb4g+2F+TwMYgkX/sTmT0d3OnyB4TqPgbUiN3c4gBi/95n5PTt/+5vzKvwU4ndoTBTWwl
+	 eXNK/srdolc6Iwc9lvi+efkl35CnwPfGbdN7rmEG1uCjOiwUXDb1saPrcxn6Y4L0wOraq
+	 qzrlNc4KRURM8tgXwDpv3oYh+zhmFe3vaLMpRVwelr3ibhMQUo8RnB4Tj8pK3GtdJvT5g
+	 4X7AYpNKgzqYFGGcr4tcwWo2hJskfe5Tqgl4M02ulcMOipsw+4Ja+erx18rFzxRFnxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
-	b=44GpNYMKls66FPqO9H0QwAWh4V4Q1b2W+xDGY01Rvp6KPICLIwB+lEczsswOHhBFbvVX
-	 LF3zhOIe6BzsC68a1YUx01OQoWUJg6Tu7t1iNolaAxU2rhFTm3XnNxDMUYWuWHyUzHDPc
-	 0femC0qxEbYzSbqhNtZZpTDVFtInH2Glhp4GDXCzgL3tmcVKOSmjiv24HxE0lst3o6EAS
-	 DGVtjkxj6Y7SxUMrfEzyE0zpm6nliO0VYqBZDpVVDRTK3QVKHYhwcvdqN3OH25HWNFuSC
-	 PjsYqt35HPer3/9WBDQI/LSGjsdWe6mvGoEphrmKaUSFrhrns6vEQb9KgM8QAwAfnbw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=X0oQQC02MOzglA8Vuk+NlFT9apvLFnCHZxZEEPlgLsM=;
+	b=mlBUF9stfGESLgs8xQaPh2ihvSMnuKaY3qOBObhQkLk6LOxgR4DjhkzKOvw/+0zfLpJi
+	 1rbKO+qxtEfCV6BD1D2pK1VmrNgvZH39fKjOjHqADP9jEHR+vc4TCgpXB+Aq1yHGFFw+C
+	 pAB52k05U3nX9fK/z1Bkj0oQea2nRc+I9nGIM2OIQoWSdHxnl/TkQHW8OCfAyFtcSltTQ
+	 sSQ2kC192GlU+jhuFjsB0G5hB45g7KHLSQlAPRQ7I0bivAEwfUvIFaN9rsIgajdR2BNcc
+	 C97FPIOsdQBDuGIMwfdh5O8t97LSRwhsZKYvdrbL3B2g2vpJnKVrD/RQiOO7bsoesuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--glider.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZuOFktDW;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ii3YAWxE;
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C356F606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C356F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F0C606A33F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F0C606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--glider.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZuOFktDW
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5991f6bd78so179550966b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:59:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ii3YAWxE
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4ba01393800so26232325e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:59:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797850762; x=1798455562; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
-        b=ZuOFktDW9eoRnTPSk7CwJ70QzQbDbD1pKEuFq4Xdou4THXU3o8Ai3+ZgQXpQhEcxwt
-         1xJI9wDNdtaYwXs1cgbkiccoiq2DDRcPG/E+0Aw02943yZmUTnKvE2vZLbBPej4p3blf
-         iPD6DaHJ2eOpcWZPY7mPIF0DotUzTDS8lGyphe55Rj1KvhmFB2aNIrBgRMm6DwOTlVw+
-         vvYro4VeKwkwuBrD3eg2qmKaEmFKGDXK8o19Fm+6KztT1HUSdqL9NIEQOLk/uEB9KNWy
-         /KP+2YSzx0gJcE1Jik/NGfdS3usX7dyKV7Cz9213DuI2gpU/GeEFwLNajKWcL8F9QX4+
-         yh9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797850762; x=1798455562;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797850764; x=1798455564; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
-        b=Tvct3Ec9py3mYAhOSX/m/+DcEkL1gGzUbrf7bgg5A1bWyp5fdoA1MQgK1lhw3WcE5w
-         hjYAr56I6swt98L1q6w6F5ElGcUBlFetXX/Pr/4RBgZDyaX63KJiv0cjLsCUv5scsDS0
-         MuAUqA7lSUoBUNbpIKDN1EmI4Roa9ebe8ZdHh8UWH2fPwCWfAf59DjxvBokSdtUXiwCN
-         pUBTRok+uH/GVkIKdtJkyJ+6cG6UcIzeAWX5U+uYxjJBj8bYaScdbcRPkfgx1hwbgqQg
-         T3BLqd96EBBhR6zRQM++PFlmlnDcO/2JSyUGZlU+OGqHvtwopQLNPJPRCWHbqrj3A+lw
-         UOwg==
-X-Forwarded-Encrypted: i=1; AL+hErE5yOu5UiZOh64y+q9h/NgmhMaWaQPGpI7hQv1vt1SlDe34l7YROeIY2lv3oOW2cJFkiS4NB0VxNnxl5V4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFikMZelfHwKSD+wyv55bhAiD42zreQBu0rEehmC/LFuaGj5iNu
-	2f4L8xme0He6mUBhaeMQd5Gpx7X0rOOgVJDKZn+pguHZXKfQzsTwELqIhssc4jfde8Egj7JErFc
-	PRLctNg==
-X-Received: from ejbuo24.prod.google.com ([2002:a17:906:c3f8:b0:c59:894b:ba8d])
- (user=glider job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:2083:b0:c59:b28a:6240
- with SMTP id a640c23a62f3a-c59b28ae422mr182591466b.24.1797850762086; Mon, 21
- Dec 2026 02:59:22 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:59:17 +0000
+        bh=X0oQQC02MOzglA8Vuk+NlFT9apvLFnCHZxZEEPlgLsM=;
+        b=ii3YAWxEPrAWUSRCbTUQkkqOrxWNmXgH/qPq1EorQBymYP4OSITOXZNBh956sYJM9o
+         7JUbQU5yufQVZt6Tuf0olS/yg7MxMLRlZ1oUrffekflIB7U0li1hm2X0euSP1UjDEM9a
+         /1cuk1M+sC49qhRZFvM2XRPSxb+QKZIxXHfFgDVlLPMoBWVSzhmIrwybtsM6sT6STQlH
+         E8Prsz0YzTsG3ROSzqELIXFgh0bO8MWGouxtjdcdmGNEiJptnsyD+LCGGVibmLk7SwWx
+         qrNGI6r0uyaE7mGkui42LiQivAM3MldVGEfEKs4sunHb4wAf+2V2bx90i1t8FXZAW1qw
+         XpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797850764; x=1798455564;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X0oQQC02MOzglA8Vuk+NlFT9apvLFnCHZxZEEPlgLsM=;
+        b=G7sFiKLSHHCN1ll9fuGJ6vIZGYJfNnke84N1qW6edlJskvV7L32nu0g6bprEtJuat1
+         S1cyWRAgc9UlW+aC5p3z6sDmRJzf5GkbXovRjrbhlJBSVio+h42JyAye8t3R202A5r8D
+         aALmdYfsAmQm01U/3cSpDIyKvIzICnM6q3m0pAD2abtuV5TP3ESRGlNAbZFvBnodbAul
+         HnRvEe0GOLWPHg/SdgqSigG7YGBHMfx88iGmZGSNcHEz66RgTk2Vjgu2XrIajM01iSj7
+         9MqbReeV4LbBRtLGJeVSJIjXg0ByCs3HxaroOuDHCPvNf7uyXcanbTOzZX0Yh3nJGOnY
+         rKKA==
+X-Forwarded-Encrypted: i=1; AL+hErEv7f5gWfTFSULfrvsnlyshXj5GTPv8Yj8ifKEST1n3Kks24mLJnbtTX/L/t6JMGNApRtQ9KXVMxoAhLbY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcaraWB3TD/2qZ/qeJf7bFIxeua7EH9P4KYHc9wlkdagIQfU08
+	vg8yyL+7PcRjAhK9vyh/GmO1HE1y1WZ8HcW4S1LR+Q68TYftIXOJPGm2n7L1YsblCalQT9uzjkA
+	qE6a47w==
+X-Received: from wmbgx1.prod.google.com ([2002:a05:600c:8581:b0:4bd:bb04:8236])
+ (user=glider job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:6303:b0:4bd:b99b:cdc4
+ with SMTP id 5b1f17b1804b1-4bdb99bd135mr75249655e9.2.1797850763873; Mon, 21
+ Dec 2026 02:59:23 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:59:18 +0000
+In-Reply-To: <20261221105919.2322182-1-glider@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261221105919.2322182-1-glider@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221105919.2322182-1-glider@google.com>
-Subject: [PATCH 0/2] entry: Fix KMSAN false positives on interrupt exit
+Message-ID: <20261221105919.2322182-2-glider@google.com>
+Subject: [PATCH 1/2] entry: Do not force-inline exit_to_user_mode_loop()
 From: Alexander Potapenko <glider@google.com>
 To: Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
 	Andy Lutomirski <luto@kernel.org>
@@ -88,52 +92,49 @@ Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, Sven Schnelle <svens@linu
 	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
 	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, linux-kernel@vger.kernel.org, 
 	llvm@lists.linux.dev, kasan-dev@googlegroups.com, 
-	Alexander Potapenko <glider@google.com>
+	Alexander Potapenko <glider@google.com>, syzbot+6c23bcc14437c2fecd4f@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="UTF-8"
 
-Upstream syzbot KMSAN fuzzing has been broken for over 3 months due to
-false positives on the interrupt exit path (KMSAN: kernel-infoleak in
-irqentry_exit and KMSAN: uninit-value in
-irqentry_exit_to_kernel_mode_preempt), caused by code crossing the
-noinstr / instrumented boundary.
+Commit d68019471995 ("entry: Move exit to usermode functions to header
+file") left a stray __always_inline on exit_to_user_mode_loop() in
+kernel/entry/common.c, even though it is declared extern in
+include/linux/irq-entry-common.h and called out of line everywhere else.
 
-An LLVM RFC for re-enabling sanitizer instrumentation inside
-instrumentation_begin()/instrumentation_end() regions is currently
-stalled:
-https://discourse.llvm.org/t/rfc-sanitizer-instrumentation-regions-re-enabling-instrumentation-inside-noinstr-functions/92623
+Because noinstr irqentry_exit() lives in the same translation unit, the
+compiler inlines exit_to_user_mode_loop() (including rseq's
+unsafe_put_user() -> kmsan_copy_to_user()) into .noinstr.text.
+Inside a noinstr caller, KMSAN does not track stack shadow for
+__put_user_size()'s temporary __x, causing boot-blocking
+"KMSAN: kernel-infoleak in irqentry_exit" false positives.
 
-Rather than keeping KMSAN down indefinitely, this series fixes the two
-immediate entry-path bugs so KMSAN can boot and fuzz again:
+Mark exit_to_user_mode_loop() noinline so irqentry_exit() calls it out
+of line like every other caller.
 
-1. Mark exit_to_user_mode_loop() noinline instead of __always_inline,
-   so irqentry_exit() calls it out of line like every other translation
-   unit instead of inlining the rseq unsafe_put_user() path into
-   .noinstr.text.
-2. Mark irqentry_exit_to_kernel_mode_preempt() static __always_inline
-   to match its siblings in include/linux/irq-entry-common.h, so Clang
-   does not emit an out-of-line instrumented copy that reads stale
-   param_tls shadow for the by-value irqentry_state_t argument.
+Fixes: d68019471995 ("entry: Move exit to usermode functions to header file")
+Reported-by: syzbot+6c23bcc14437c2fecd4f@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6a57ede8.c96faac9.59e0.0009.GAE@google.com/T/
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Signed-off-by: Alexander Potapenko <glider@google.com>
+---
+ kernel/entry/common.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Both changes are small annotation cleanups independent of KMSAN.
-Tested with Clang 21.1.8 on x86_64 under both PREEMPT(lazy) and
-preempt=full (0 KMSAN reports on boot, down from 96 on baseline).
-
-Longer term, rather than relying on compiler support for re-enabling
-instrumentation inside noinstr functions, we'll be looking into
-addressing this class of false positives on the kernel side: isolating
-KMSAN contexts across nested interrupts and exceptions, keeping
-instrumented slow paths out of .noinstr.text where practical, and
-clearing stale caller metadata at the noinstr boundary
-(instrumentation_begin()).
-Any follow-ups will be sent separately once KMSAN fuzzing is back up.
-
-Alexander Potapenko (2):
-  entry: Do not force-inline exit_to_user_mode_loop()
-  entry: Always inline irqentry_exit_to_kernel_mode_preempt()
-
- include/linux/irq-entry-common.h | 4 ++--
- kernel/entry/common.c            | 6 ++++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+diff --git a/kernel/entry/common.c b/kernel/entry/common.c
+index e234b04373fe..c0dae41a5cf4 100644
+--- a/kernel/entry/common.c
++++ b/kernel/entry/common.c
+@@ -93,9 +93,11 @@ static __always_inline unsigned long __exit_to_user_mode_loop(struct pt_regs *re
+  * exit_to_user_mode_loop - do any pending work before leaving to user space
+  * @regs:	Pointer to pt_regs on entry stack
+  * @ti_work:	TIF work flags as read by the caller
++ *
++ * Must not be inlined into noinstr callers such as irqentry_exit().
+  */
+-__always_inline unsigned long exit_to_user_mode_loop(struct pt_regs *regs,
+-						     unsigned long ti_work)
++noinline unsigned long exit_to_user_mode_loop(struct pt_regs *regs,
++					      unsigned long ti_work)
+ {
+ 	for (;;) {
+ 		ti_work = __exit_to_user_mode_loop(regs, ti_work);
