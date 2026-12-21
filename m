@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874953;
-	b=ZwrazlgznZxc1v+Z9i3D4rYwniNXsdMRFcTuIBiolRMVqTTwcSPBYvMj7TxDThn0IAdU
-	 Tj24cX920ne2WA9PPYvq++68nuc2CVZgiksMjOoK8FNSpq3DoA7Lbh9svgtApXkoqC4xK
-	 orUeJovcu+kEryW/+7IeREaiuUs1a22QoJ6RJASOwri0v+MPhiP+qJlIrVOGaUJ7gVUUp
-	 ab5ZMms8wpSLxo9frRKL5Q26YxFf7stgKtyHAqU5XjOpdsVK9Cj0lRDqTsr3eJOcGc5hR
-	 tFafjB01/scu2KtiJBDTJ6NCtMs4FoD4xcARweXwWshT+gkJSoOLXYJsFkKZ5sJwcYQ==
+	t=1797874960;
+	b=N9GrtXFuirqyxCmwhCOlAeHpMV9Rel2GE+4/t15vDSgh20TXOLtYzUINMyQX3+BW2U1e
+	 NmYg1lsi2I40VISgq+YvXqW+qMe8mGwmYEEQ3TlZnYlQPW/4TERB7gwVqipqP/oJRKjRo
+	 +XlKx5fPWZXrQhd+lO4E/9BiGmp7WVRgbjXej/rYgvxh66fEpe6qcMKOPg61yo8ZF2h62
+	 KOIS9nhAzozl3ZkzMYdC6/qpjafEqcGCmXcSD0HEGFxEHuwp7m/S390/6+j7tyW/cRjpv
+	 9M8MDkLlet7BB18U7j6eZneqe/Fi8p3WNTwAMG+IDaxiEhHQNsyh/nRoE1SFSHbtIjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874960;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
-	b=rijmFgb9dlZCY66lZ1iGcXdmVhLyLwLdo4OS9SsPuhU21nzeaw4ISdEhuOnhh3sA8e4D
-	 yXCHzJDR9zWk0GsgWfG3sSNPYEJD/FahfJedRjhFh1IdTPoFGgTxq2slKTwHppfqaMrJR
-	 GtR+NP6DOy5eIcT+l/8DTphopnuGVhst2cURVNFeJQaY5SIwNSeCY4z1aZVMQ/uGr/EB+
-	 vbCYEtM84T6/IbYnVWri0cBBBNwUZanpyNp92xw+U0e9fv7W99H4OvwDMk9ZmgoKqMeWW
-	 WiqoleO1dx1SxI/mod7ECAB4VV3njPePimqKIdEiMovLzh9SsHjVUENwC0iXYQ5N2Hw==
+	bh=U4py85O3oFIFDV6gIlokst4cT9pDgFNzLSYhwLovwSA=;
+	b=VTLzjlbbVlPYt6lb25kur0ebQojNBwoKMSBtHHtYRbZ85xXm2pgA+c0mr6NJwM6GsCD6
+	 vHf16pAZeBHnsXMnWvJ17uRd8b9HwwROAHDghI37r7aVbU2kFd9yHVmo/ijsb7PVj2sMw
+	 wt5znFx/ADiFWdNZkCKkvdw/hU3gNpfZOLtdhFxjhBG+3D9MVJQGjg/5R/BjRbcnL2npN
+	 EpZd2b1myNil3rTepr/ubkScRxRp7BPgQ8LlXkynYthy3AFwDS4FpsdGUcVngnSYqR7Of
+	 X5MIXkULeVpvh6ZQ1JUXgZPbrx2nmLosqW96w++UDC8pvejD/jCWP+NnvFPaZH/loEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kI3wVE11;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0134261664AD;
-	Mon, 21 Dec 2026 17:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B856560C4A45;
+	Mon, 21 Dec 2026 17:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68D371F000DA;
-	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kI3wVE11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED82C1F000D9;
+	Mon, 21 Dec 2026 17:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874952;
-	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
+	s=k20260515; t=1797874960;
+	bh=U4py85O3oFIFDV6gIlokst4cT9pDgFNzLSYhwLovwSA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TsHT2p5fzgupJG9VkcYAxuXuvlRXl4OgrRxdux+cQInPV9KdnKVqbzuLyaNyr7qhj
-	 OSWhmn8Z54D6ViEkAWBkVgPZd5nh7wHBa1x15eCrId1nQLI9FqOqpIOstCapfLFvmc
-	 Bi0XJC8LuZZB78BUzdS/hGxM5hjpfw3UPioRCTzPtXcl/du7Z+V3JsSuL3NtjakwcJ
-	 Kf7qJCu74tmeruGY3HyZCpD7/R7DpCxjTUsUFFqIyb2iI2GMSDFSjbpzd3gvXl8oV2
-	 tWYzd2ysa5iTbz4TxmW7AHLG6JqWpqGkKzsKZObQ251RzDuTxhjfUACAgf6or6qmpL
-	 z1E+tEFcCWAdA==
+	b=kI3wVE11VLttH34Md5EoMGFnPlEpHybCT46DBI3v0x2mIKDLLD+mnnFgUPp/ZBdhU
+	 kd/uIGiGaE3cXgXstP9G+gQHPoY43lpPT+LeF79Oboj8jcIn8M2Hv2OozFkKBbABjf
+	 KcsxXf17YmN2MeC3d7cKofrAnLFgx1qd4MqB5hL7OKzQSi/a4D9lx5lMOpH+mk8ybm
+	 yLYX5CrUVM4023dRQjKmaqmz1EkeYxsBhKPculQrxr5tj+fe9IsgbCRJOkYM5KDzhs
+	 ius7jhVyfah3idfBTm/GDNWsCMtLy//yvAiK3v1LIHDeYQFQvnomvTIaKEiLVbBb/P
+	 G9IRccaehPyrw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chih-Kang Chang <gary.chang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Eduard Zateev <hackerowskiy@gmail.com>,
+	syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +55,9 @@ Cc: Chih-Kang Chang <gary.chang@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: wow: check AOAC report C2H event length
-Date: Mon, 21 Dec 2026 12:04:32 -0500
-Message-ID: <20261221171316.1184659-957-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: validate WEXT station BSSID
+Date: Mon, 21 Dec 2026 12:04:36 -0500
+Message-ID: <20261221171316.1184659-961-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,218 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chih-Kang Chang <gary.chang@realtek.com>
+From: Eduard Zateev <hackerowskiy@gmail.com>
 
-[ Upstream commit 39884f761fe68b58f1f2b35d2abef855f006a986 ]
+[ Upstream commit 2531f6539d2f844f24fdfad6eea1361af68b3359 ]
 
-The AOAC report C2H event contains fixed-size fields including GTK
-and IGTK. The received C2H skb may contain less data than the expected
-AOAC report size.
+WEXT IBSS and managed mode store the BSSID in the same
+wdev->wext.bssid buffer. cfg80211_ibss_wext_siwap() keeps a pointer to
+that buffer in wext.ibss.bssid. After changing to station mode,
+cfg80211_mgd_wext_siwap() accepts a multicast AP address and copies it
+to the buffer. Switching back to IBSS then follows that pointer and
+uses the multicast address as a fixed BSSID.
 
-Check the skb length before processing the AOAC report to ensure the
-complete report is available.
+mac80211 can create a beacon with that address, but cfg80211_get_bss()
+rejects it, causing WARN_ON(!bss) in cfg80211_ibss_joined() after the
+join has been reported.
 
-Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com
+Reject invalid station BSSIDs before copying them. A mac80211_hwsim WEXT
+ioctl test reproduces the reported BSSID and warning; the original
+syzbot report has no reproducer.
+
+Reported-by: syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065
+Signed-off-by: Eduard Zateev <hackerowskiy@gmail.com>
+Link: https://patch.msgid.link/20261007142855.1472524-1-hackerowskiy@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: rtw89: wow: check AOAC report C2H event length (upstream
-39884f761fe68) for v7.3.6
+**Backport `2531f6539d2f` to the checked-out v7.3.6 tree.** The local
+code accepts an invalid station BSSID into storage shared with ad-hoc
+mode. mac80211 can then mark an ad-hoc network joined and turn carrier
+on, while cfg80211 warns and drops the join notification. The three-line
+guard prevents the invalid write, preserves automatic address selection,
+and applies cleanly. [Station setter](/home/sasha/linux-
+cve/net/wireless/wext-sme.c:228) · [mac80211 join](/home/sasha/linux-
+cve/net/mac80211/ibss.c:365) · [cfg80211 warning](/home/sasha/linux-
+cve/net/wireless/ibss.c:70)
 
-**Verdict: YES.** It is a small, standalone bounds check for code that
-has been in this tree since v6.10, it applies cleanly, and it closes an
-out-of-bounds read.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject:** `wifi: rtw89: wow:`, verb "check". It adds a missing
-  length check before parsing the AOAC report the firmware sends back.
-- **1.2 Tags:** author Chih-Kang Chang (Realtek). Signed-off-by Ping-Ke
-  Shih, the rtw89 maintainer. Link is
-  `20260923072741.54118-3-pkshih@realtek.com`. There is no Reported-by,
-  Tested-by, Fixes: or Cc: stable.
-- **1.3 Body:** the report struct has fixed-size fields (GTK, IGTK and
-  others), but the received skb may be shorter. The cover letter says
-  this is "out-of-bound checking reported by LLM tool". No crash or user
-  report is cited.
-- **1.4 Hidden fix?** It is an explicit out-of-bounds read fix (category
-  6).
+- **1.1 Record:** The subsystem is `wifi: cfg80211`. The action is
+  “validate.” The patch checks a fixed BSSID supplied through the WEXT
+  station interface.
+- **1.2 Record:** The complete recorded trailers are below. The commit
+  has one reporter and no `Fixes`, `Tested-by`, `Reviewed-by`, `Acked-
+  by`, or stable `Cc` trailer.
 
-## Phase 2: Diff
-- **2.1 Scope:** one file (`mac.c`), +8 lines, one function,
-  `rtw89_mac_c2h_wow_aoac_rpt()`. Surgical.
-- **2.2 Before:** the handler casts `skb->data` to `struct
-  rtw89_c2h_wow_aoac_report` and copies every field without checking the
-  length.
-  - **After:** if `skb->len < sizeof(*c2h)`, it warns, sets `data.err =
-    true`, and jumps straight to `rtw89_complete_cond()`.
-- **2.3 Mechanism:** the struct is 156 bytes (8-byte `c2h_hdr` + 148
-  bytes of payload). Both the PCI path (`pci.c:369`) and the USB path
-  (`usb.c:474`) allocate the C2H skb with exactly `desc_info->pkt_size`.
-  A short report therefore makes the memcpy/le64 reads run past the skb
-  data. The garbage lands in `rtw_wow->aoac_rpt`, which on WoWLAN resume
-  is pushed to mac80211 as PTK/GTK/IGTK sequence counters and GTK/IGTK
-  key material (`wow.c:395-441`).
-  - The dispatcher (`rtw89_mac_c2h_handle`, `mac.c:6235`) calls this
-    handler for any WOW/AOAC C2H, not only when the driver asked for
-    one.
-- **2.4 Quality and risk:** obviously correct. On failure, `data.err`
-  turns into `-EFAULT` in `rtw89_wait_for_cond_eval()` (`core.c:6583`).
-  `rtw89_wow_get_aoac_rpt()` then logs an error and skips the key
-  update, and resume continues. The success path is unchanged. The
-  struct layout has not changed since it was created (`git log -L` on
-  the struct shows only ff53fce5c78ba), so a correct full-length report
-  always passes the check.
+  | Trailer | Value |
+  |---|---|
+  | `Reported-by` |
+  `syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com` |
+  | `Link` | [syzbot
+  report](https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065)
+  |
+  | `Signed-off-by` | `Eduard Zateev <hackerowskiy@gmail.com>` |
+  | `Link` | [Original patch submission](https://patch.msgid.link/202610
+  07142855.1472524-1-hackerowskiy@gmail.com) |
+  | `Signed-off-by` | `Johannes Berg <johannes.berg@intel.com>` |
 
-## Phase 3: History
-- **3.1 Blame:** the handler comes from ff53fce5c78ba (22 lines),
-  940cd99625de8 (IGTK) and d9dd3ac77cf7c (wait condition). All three are
-  v6.10 / v6.12 era and all are in this tree.
-- **3.2 Fixes:** no Fixes: tag. The effective origin is ff53fce5c78ba,
-  which is present here.
-- **3.3 Series:** this is patch 2/3 of "add out-of-bound checking and
-  reset map for hw_reconfig flow".
-  - 1/3 (533c404af22c5, SER link map) is unrelated.
-  - 3/3 (cab0aec92072f, key-index check in `wow.c`) is a separate,
-    independent sibling.
-  - This patch is standalone.
-- **3.4 Author:** a regular Realtek rtw89 contributor, mostly WoW work;
-  it was applied by the maintainer.
-- **3.5 Dependencies:** none. `rtw89_warn` and
-  `rtw89_completion_data.err` already exist here (`mac.c` mlo handler).
+- **1.3 Record:** The author identifies a shared buffer as the root
+  cause. The station setter can overwrite an address previously
+  validated by the IBSS setter. The body reports a `mac80211_hwsim` test
+  that reproduced the BSSID and warning. It names no affected release.
+  [Author’s submission](https://lists.openwall.net/linux-
+  kernel/2026/10/07/1264)
+- **1.4 Record:** This is an explicit correctness fix. The message
+  identifies both the invalid state and the resulting `WARN_ON(!bss)`.
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig` matches `[PATCH rtw-next 2/3]` at
-  https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com.
-  There was a single revision (v1). The only reply is the maintainer's
-  "3 patch(es) applied to rtw-next" (2026-09-30). There were no
-  objections and no stable nomination.
-- **4.2** Sent to linux-wireless by the maintainer.
-- **4.3** There is no bug report; per the cover letter it was found by
-  an LLM tool.
-- **4.4** The siblings are covered in 3.3.
-- **4.5** A lei search on lore for the subject found no stable
-  discussion.
+### Phase 2 — Diff analysis
 
-## Phase 5: Semantics
-- **Call chain:** RX (PCI NAPI or USB) → `rtw89_core_rx_process_report`
-  → `rtw89_fw_c2h_irqsafe` → `c2h_work` → `rtw89_fw_c2h_cmd_handle` →
-  `rtw89_mac_c2h_handle` → this handler.
-- **Who controls the input:** the firmware or device does; userspace
-  does not, directly. On USB, a malicious or broken device could send a
-  short report.
-- **Similar patterns:** upstream fixed several sibling rtw89 out-of-
-  bounds reads in the same cycle (0a53612e780cd, 4b639de3bd853,
-  cfa33d16a4187). A similar rtw89 PHY-status length check was assigned
-  CVE-2026-97500.
+- **2.1 Record:** One file, `net/wireless/wext-sme.c`, one function,
+  `cfg80211_mgd_wext_siwap()`, and one hunk. The diff adds three lines,
+  including a blank line, and removes zero.
+- **2.2 Record:** Before the patch, a non-broadcast multicast address
+  could pass the automatic-mode check, reach disconnect handling, and be
+  copied. The new guard returns `-EINVAL` before those side effects.
+  All-zero and broadcast requests have already become `NULL` at that
+  point. Valid unicast addresses continue through the existing path.
+  [Setter](/home/sasha/linux-cve/net/wireless/wext-sme.c:244) · [Address
+  predicate](/home/sasha/linux-cve/include/linux/etherdevice.h:233)
+- **2.3 Record:** The bug is missing input validation on one writer of
+  shared state. `wext.ibss.bssid` can still point to `wext.bssid` when
+  the station setter changes its contents. [IBSS
+  assignment](/home/sasha/linux-cve/net/wireless/ibss.c:469) · [Shared
+  storage](/home/sasha/linux-cve/include/net/cfg80211.h:7296)
+- **2.4 Record:** Regression risk is low. The guard uses the same
+  predicate, sentinel handling, and error code as the existing IBSS
+  setter. An isolated test of the patched station setter passed all
+  1,536 address and connection-state combinations. [Existing IBSS
+  guard](/home/sasha/linux-cve/net/wireless/ibss.c:446)
 
-## Phase 6: This tree
-- `git describe` gives v7.3.6. The buggy code is present
-  (`mac.c:5890-5916`).
-- `git apply --check` applies cleanly, with hunks at offset -1.
-- No equivalent fix is present. 7.3.y already carries comparable rtw89
-  hardening: 05900047061ff ("cap firmware section_num before parsing")
-  and 1d8cd3c8de8ca (the WoW AKM IE length fix).
+### Phase 3 — Git history
 
-## Phase 7: Subsystem
-This is a Wi-Fi driver for common Realtek 802.11ax/be laptop chips and
-USB dongles: important but peripheral. The driver is under active
-development.
+- **3.1 Record:** Blame attributes the unchecked station write to
+  `f21293549f60` (“cfg80211: managed mode wext compatibility”). The
+  earlier `cbe8fa9c5e88` established the IBSS pointer to the shared
+  buffer. Ancestry checks place the station write’s first mainline
+  release at v2.6.32 and confirm it is in local `HEAD`. That dates the
+  write. The current warning location comes from the later
+  `708f9d43d6a2`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `f21293549f60` independently confirmed that it added both sentinel
+  handling and the unchecked copy.
+- **3.3 Record:** Local file history includes `a2f5286ca4f3`, which
+  validates information elements in another WEXT setter, and
+  `f42d22d3f796`, which changes locking syntax. The candidate changes
+  neither mechanism. The matching submission is a standalone patch.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Eduard Zateev’s only `net/wireless` result through the upstream
+  commit, and found none in local `HEAD`. `MAINTAINERS` lists Johannes
+  Berg, the committer and second signatory, as cfg80211 maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112)
+- **3.5 Record:** No prerequisite was identified. The local file already
+  includes the Ethernet helper header, uses the required data
+  structures, and is byte-identical to the candidate’s parent version.
 
-## Phase 8: Impact and risk
-- **Who is affected:** rtw89 users, through the WoWLAN resume path (the
-  handler itself runs on any AOAC C2H).
-- **Trigger:** truncated or malformed firmware output, or a malicious
-  USB device. Not common.
-- **Severity:** MEDIUM. It is an out-of-bounds read past the skb that
-  feeds garbage key counters and key material into mac80211 after
-  resume.
-- **Benefit vs risk:** moderate benefit, very low risk. Eight lines, the
-  error path is already handled, and there have been no upstream follow-
-  ups or Fixes: since v7.4-rc1.
+### Phase 4 — Mailing list and bug report
 
-## Phase 9: Synthesis
-**For:**
-- A real memory-safety gap (out-of-bounds read) in code that has shipped
-  since v6.10.
-- Tiny, obviously correct, written by the vendor and applied by the
-  maintainer.
-- Applies cleanly and has no dependencies.
-- Matches sibling hardening already accepted in this tree.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
+  -a` found one revision, v1, dated October 7, 2026. The archived thread
+  contained only the submission, with no reviewer objection, revision
+  request, or stable nomination. [Patch thread](https://lore.kernel.org/
+  all/20261007142855.1472524-1-hackerowskiy@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed Johannes Berg, linux-wireless,
+  linux-kernel, the author, and syzbot were included. Berg signed and
+  committed the patch. The record establishes maintainer involvement
+  without a separate review or test attestation.
+- **4.3 Record:** Syzbot recorded one occurrence on commit
+  `7b12c538697f`. The trace shows IBSS creation with a multicast BSSID
+  followed by the warning at `net/wireless/ibss.c:72`. The original
+  report explicitly says it had no reproducer. The author separately
+  reports reproducing the symptom with hwsim. The number of affected
+  production users is unknown. [Syzbot report and
+  trace](https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065) ·
+  [Author’s test account](https://lists.openwall.net/linux-
+  kernel/2026/10/07/1264)
+- **4.4 Record:** The revision lookup and author/subject archive search
+  found one unnumbered patch. Neither the posting nor the diff
+  identifies a companion patch.
+- **4.5 Record:** Stable-list searches by subject, syzbot ID, and
+  warning title found no specific discussion. A broader search returned
+  12 release announcements or replies without a match for the candidate
+  subject, reporter ID, or station setter. No stable-specific objection
+  or nomination was found in those results.
 
-**Against:**
-- No observed crash; the issue was found by a tool.
-- Needs misbehaving firmware or a malicious device to trigger.
+### Phase 5 — Code semantics
 
-**Stable rules:**
-1. Obviously correct: PASS
-2. Fixes a real bug: PASS (out-of-bounds read on short input)
-3. Important issue: PASS, borderline (memory safety, medium severity)
-4. Small and contained: PASS (+8 lines)
-5. No new features or APIs: PASS
-6. Applies to this tree: PASS
+- **5.1 Record:** `cfg80211_mgd_wext_siwap()` is the sole modified
+  function.
+- **5.2 Record:** Its direct caller is the station branch of
+  `cfg80211_wext_siwap()`, registered for `SIOCSIWAP`. It runs in the
+  userspace ioctl path under RTNL and the wiphy lock.
+  [Dispatch](/home/sasha/linux-cve/net/wireless/wext-core.c:999) ·
+  [Caller](/home/sasha/linux-cve/net/wireless/wext-compat.c:1360)
+- **5.3 Record:** The setter checks the address, can call
+  `cfg80211_disconnect()`, updates the cached BSSID, and calls
+  `cfg80211_mgd_wext_connect()`. The added return precedes all three
+  side effects. [Setter body](/home/sasha/linux-cve/net/wireless/wext-
+  sme.c:248)
+- **5.4 Record:** The mode-change path preserves the separate WEXT BSSID
+  storage. WEXT IBSS join passes its saved parameters to the driver.
+  mac80211 uses the fixed address, builds its beacon, marks the
+  interface joined, and calls `cfg80211_ibss_joined()`. The BSS lookup
+  skips entries with an invalid address. The resulting early return
+  precedes allocation and queuing of `EVENT_IBSS_JOINED`, which explains
+  the lost notification. [Mode change](/home/sasha/linux-
+  cve/net/wireless/util.c:1275) · [IBSS join
+  parameters](/home/sasha/linux-cve/net/wireless/ibss.c:283) · [Lookup
+  filter](/home/sasha/linux-cve/net/wireless/scan.c:1667) · [Event
+  handling](/home/sasha/linux-cve/net/wireless/ibss.c:70)
+- **5.5 Record:** Both the sibling WEXT IBSS setter and the nl80211 IBSS
+  join path validate fixed BSSIDs with `is_valid_ether_addr()`. They
+  provide local precedent for the station check.
+  [WEXT](/home/sasha/linux-cve/net/wireless/ibss.c:450) ·
+  [nl80211](/home/sasha/linux-cve/net/wireless/nl80211.c:13594)
 
-**Exception category:** none applies.
+### Phase 6 — Local applicability
 
-## Verification
-- [Phase 1] Read the upstream commit 39884f761fe68 on origin/master.
-  Tags as listed above; no Fixes:, Reported-by or Cc: stable.
-- [Phase 2] Read `mac.c:5890-5916`, the struct at `fw.h:4276` (156
-  bytes), the dispatcher at `mac.c:6204-6254`, and the error propagation
-  at `core.c:6545-6586` (`data.err` → `-EFAULT`). Checked the consumers
-  in `wow.c` (622-647, 1435-1442, 395-441).
-- [Phase 2] Confirmed RX skbs are sized to `pkt_size` (`pci.c:369`,
-  `usb.c:474`, `rtw89_alloc_skb_for_rx` in `core.h`).
-- [Phase 3] Ran `git blame` and `git describe --contains`: the origin
-  commits are from the v6.10 / v6.12 cycles and are in HEAD. The struct
-  has not changed since ff53fce5c78ba. Found no follow-up commits
-  referencing 39884f761fe6.
-- [Phase 3] Identified the series siblings 533c404af22c5 and
-  cab0aec92072f and confirmed this patch does not depend on them.
-- [Phase 4] `b4 dig -c`, `-a` and `-m`: single v1 submission; the cover
-  letter says "reported by LLM tool"; only reply is the maintainer
-  applying it. lei search found no stable thread.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check -v`
-  succeeded with offset -1. The sibling hardening commits 05900047061ff
-  and 1d8cd3c8de8ca are present in v7.3..HEAD.
-- UNVERIFIED: whether any shipped Realtek firmware actually emits a
-  short AOAC report. I am relying on the vendor's authorship and the
-  unchanged struct for the claim that valid reports are never rejected.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms 7.3.6. The unchecked station
+  write, shared IBSS pointer, lookup filter, and warning are all
+  present.
+- **6.2 Record:** The target file and upstream parent both have blob ID
+  `b5914f3658db46c9f96875ed798e281a7b74f043`. `git apply --check
+  --verbose` succeeded against the checkout. No backport adjustment is
+  needed.
+- **6.3 Record:** `74f8274103b7` added the sibling IBSS setter’s guard.
+  `708f9d43d6a2` moved the BSS lookup and warning into the join-
+  reporting function. Both are local ancestors, and inspection confirms
+  the station setter still permits the invalid write.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, with config-specific exposure. This is
+  cfg80211’s compatibility interface for Wireless Extensions.
+  `CONFIG_CFG80211_WEXT` controls compilation of `wext-sme.o`.
+  [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:187) ·
+  [Makefile](/home/sasha/linux-cve/net/wireless/Makefile:14)
+- **7.2 Record:** The last 20 local `net/wireless` commits show active
+  maintenance, including BSS ownership and input-validation fixes. File
+  history and blame establish that this particular station write is
+  longstanding.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is users of cfg80211 WEXT on
+  interfaces supporting station and ad-hoc operation. The WEXT
+  dispatcher also excludes wiphys advertising MLO support. [Handler
+  selection](/home/sasha/linux-cve/net/wireless/wext-core.c:696)
+- **8.2 Record:** The failure requires an invalid fixed address and
+  reuse of cached state across modes. The WEXT set operation requires
+  `CAP_NET_ADMIN` in the initial user namespace. The evidence
+  establishes privileged local reachability. Field frequency is unknown.
+  [Permission check](/home/sasha/linux-cve/net/wireless/wext-core.c:988)
+  · [Capability implementation](/home/sasha/linux-
+  cve/kernel/capability.c:413)
+- **8.3 Record:** **MEDIUM.** The observed failure is a kernel warning.
+  The verified functional consequence is that cfg80211 drops join
+  completion after mac80211 has marked the interface joined. The report
+  establishes neither memory corruption nor a system-wide hang.
+- **8.4 Record:** **Moderate benefit, low risk.** The patch fixes a
+  demonstrable failure in a limited path. Its only new rejection is a
+  non-broadcast multicast address supplied as a fixed station BSSID. It
+  also rejects that input before disturbing an existing connection.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** The case for backporting rests on the observed
+  warning, lost join event, matching validation in sibling code, passing
+  setter tests, and exact local source match. The limiting factors are
+  the privileged legacy interface and unknown field incidence. A full
+  patched-kernel hwsim run and independent end-to-end test attestation
+  remain unverified.
+- **9.2 Record:** Assessment against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing IBSS validation
+  matches. The isolated patched setter passed all 1,536 cases. |
+  | Fixes a real bug | PASS | Syzbot captured the warning and the author
+  reproduced the symptom. |
+  | Important issue | PASS | The warning accompanies a lost join event
+  and inconsistent join state. |
+  | Small and contained | PASS | Three added lines in one function. |
+  | No new feature or API | PASS | The existing setter returns its
+  existing invalid-input error for an invalid fixed address. |
+  | Applies to this tree | PASS | Identical parent blob and successful
+  `git apply --check`. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary bug fix.
+- **9.4 Record:** The verified functional benefit and low regression
+  risk support taking the patch unchanged on v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` confirmed the author, committer, body, and all five trailers. |
+| 2 | `git show --numstat`, the unified diff, and `git show --check`
+confirmed the single three-line hunk. Read the Ethernet predicate and
+sibling setter. Compiled the patched setter with the checkout’s address
+helpers and stubbed connection calls. All 1,536 combinations passed
+checks of return value, buffer contents, pointer state, and connection-
+call counts. |
+| 3 | Ran line-limited blame on both writers, inspected the originating
+and related commits, checked release and `HEAD` ancestry, and searched
+path-limited file, function, and author history. Checked the author and
+committer against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the patch and reporter
+threads from lore’s compressed mailboxes and checked the syzbot
+dashboard. Direct lore HTML requests returned HTTP 403, so I used the
+mailbox and public-inbox search interfaces for the thread and stable-
+list checks. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+inspection to trace ioctl dispatch, mode cleanup, both BSSID writers,
+the driver join, lookup, and event delivery. Compared the sibling WEXT
+and nl80211 guards. |
+| 6 | Checked the tag, Makefile, `HEAD`, worktree file, blob IDs,
+ancestry, related-fix history, and patch applicability. The initial
+sandbox launcher failed because `/tmp` had exhausted its inodes. The
+checkout checks completed on retry. |
+| 7 | Read the cfg80211 maintainer entry, Kconfig, object selection, and
+last 20 subsystem commits. |
+| 8 | Checked WEXT device eligibility, set-command permissions, the
+namespace used by `capable()`, and the order of driver state changes and
+cfg80211 event queuing against the reported stack. |
+| 9 | Read the local stable rules and checked each criterion against the
+preceding evidence. Full-system post-fix testing and production
+incidence remain unverified. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/mac.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/wireless/wext-sme.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/mac.c b/drivers/net/wireless/realtek/rtw89/mac.c
-index 093291e8854dd..ad849e4b4a50f 100644
---- a/drivers/net/wireless/realtek/rtw89/mac.c
-+++ b/drivers/net/wireless/realtek/rtw89/mac.c
-@@ -5897,6 +5897,13 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
- 		(const struct rtw89_c2h_wow_aoac_report *)skb->data;
- 	struct rtw89_completion_data data = {};
+diff --git a/net/wireless/wext-sme.c b/net/wireless/wext-sme.c
+index b5914f3658db4..3db73a0765c9b 100644
+--- a/net/wireless/wext-sme.c
++++ b/net/wireless/wext-sme.c
+@@ -245,6 +245,9 @@ int cfg80211_mgd_wext_siwap(struct net_device *dev,
+ 	if (is_zero_ether_addr(bssid) || is_broadcast_ether_addr(bssid))
+ 		bssid = NULL;
  
-+	if (skb->len < sizeof(*c2h)) {
-+		rtw89_warn(rtwdev, "wow: aoac rpt skb len %u is too short\n",
-+			   skb->len);
-+		data.err = true;
-+		goto out;
-+	}
++	if (bssid && !is_valid_ether_addr(bssid))
++		return -EINVAL;
 +
- 	aoac_rpt->rpt_ver = c2h->rpt_ver;
- 	aoac_rpt->sec_type = c2h->sec_type;
- 	aoac_rpt->key_idx = c2h->key_idx;
-@@ -5913,6 +5920,7 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
- 	aoac_rpt->igtk_ipn = le64_to_cpu(c2h->igtk_ipn);
- 	memcpy(aoac_rpt->igtk, c2h->igtk, sizeof(aoac_rpt->igtk));
- 
-+out:
- 	rtw89_complete_cond(wait, RTW89_WOW_WAIT_COND_AOAC, &data);
- }
- 
+ 	if (wdev->conn) {
+ 		/* both automatic */
+ 		if (!bssid && !wdev->wext.connect.bssid)
 -- 
 2.53.0
 
