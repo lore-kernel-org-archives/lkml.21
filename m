@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873211;
-	b=VEUqBE1PD4Pv+1sG7XFT0w6qcu6HdCt5GVLqLEmyBDBEaJAOcRBFWvmKI5cuRP8ME87Y
-	 4LspJxkOWpqShLbj9EtYHM/+PqRtFJx/V45RgUrHFTQUlFtlksgpxzBdf4vWM5t90UFDW
-	 UNt7WbK0aQbzV+LBXkwuG7EaxSYCVUeWNskrO3Z7aOl7V1mTbuGAM598cAQqXrM956iYt
-	 diKgDvE39iYy9nmr9/SmM4m65NWXwABuWAKL2mpwImcLOVGcTrV/7oPW5Lcqn2UtoMvj5
-	 aELoD46lorSYey3XorEjxZJpxbrnDYT4uCByjtDZOvKDMaNnDOhBCKVWu7qMVqqZZVA==
+	t=1797873216;
+	b=hlXUzkafBPa2O430mt2wZiATafdGIeLPQT0vhDNbmXGNBMTZDbIDMQG8yEHUIjt6RYM5
+	 dT2kkA6BzZ/+/UqGt8lEkk2NnDO/wnI7GJ3XYBykUlQj439q6qB9hM18rMHLq/5A7Bie+
+	 qS0HFwJfrz18N4SUONuKa3Vic3cd4asNy8+FeawEIu0jW9fQF8aMBkIQ2stUtTPLh73/A
+	 i3XdcuGe9TwzSjkFptCBnkgedCJC2mSy1cH4UnITd2gxMt68i0vv2D1PQ5g5lI8eAHYhO
+	 G5IYZHOea+WOHioMMBiJi1oeJhE+Vrf0XJ9r/pLHeq66ivH1sNh3iMBDOPfHLi8trwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=AEAO7zoCHcmxGlZmrHdTJJJwgGu/SQ08pJa9E/ndTa0=;
-	b=vADW4nWg4BJHqj8wmnNIYgOGse6t6sx7SWfiNs2B/nTULuPJ1L/suwogha0mcPXcfTB2
-	 fmOozEieK4ucNIafLXahCvM4qkhweCuJErrpMi7CZYfURAvx2AlnoYzMJHT0ItHY1W3rd
-	 NJ9v+tNYWUQRLf4/tiwLOTQMUM7CSmq1tZ46vSOonS5O2RB6FVfRInVwQbm/3GF7l92RZ
-	 7EORoD9TSoD228NkEIOWY3flQc2VMk4tRu4JErj4RRYOWt+MiAJBj0DneLNXA0B5lxFT7
-	 OuIwfICTh2X7JsJziGohmPHcGR98//p1TaPMVv1hTfuEHeiXzffPHik5na3DCAxe70w==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
+	b=1tYh3IGEXD+FbfMpdUXgNsMhldYduux25HMMpFLyDabmxhIh8HfdmNT7dXfIKQSpSXKk
+	 nQaI2EFp5Rht6b9fIjvOWvrHAbuImnJh2zpUAvMtk6p5MTYDT9wbQyV3py5tXJ3aRIXpM
+	 WIl2Rbvy+XjJQ0shvqmJxseEOuEe2SjZw2GbCOg2dirdKjoXg/iL6orqHD1cBwB8HkJX9
+	 yJT973qJ2vR9Jnb811By0w5lDtB5Xx4twr74ajicQBseO078dbmUptDuGEtPXCer7jVvO
+	 2VWh8k5VMrOPOCUtfKWznVvnT1wMBl+HQQ8GwmmPbukBtEspU+W5qXzfrR/REDVPjiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwD6URYP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99E4606A69F;
-	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339EB606A685;
+	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwD6URYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A97A1F00AE9;
-	Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C41D1F000DD;
+	Mon, 21 Dec 2026 17:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873211;
-	bh=AEAO7zoCHcmxGlZmrHdTJJJwgGu/SQ08pJa9E/ndTa0=;
+	s=k20260515; t=1797873216;
+	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PwD6URYP/l5UE/X2HscouMlO+UN7Mln2QVhUnrjwIoweuhHa1d1c808I9NLdj7HsN
-	 843isbfec3jVcsbEYCMvHEzXlPF/OY793COS4jFvchwC2Wrs0EqWpPl82A/TwsZW6U
-	 huzEZMk+K84nnRnMb0uHwYskCAr1BDAbRo+erBLb9YGiHels2WMSVkVLLHMRuco06D
-	 TTzSoYNPzB0w2YqXqUS8qovUUqsfPwXLH3lIg+5Ah8r0d9YSP5cups/emMjoBWv9po
-	 /d7iB+540rd0nethJdpcgHQgsh3nBCSapacUCGfF66CHdLt/8+VQAEPWDt3D9GalZO
-	 PvXPCMjgTExyQ==
+	b=oaWA5IvXjuVCxbuRTOQGUkTHA4PGzTLEt9TppSjaeNQWC4cmlhbEPhZnYrG22791W
+	 EQlN3EiIsMufaSqbcHoTT3W+phmGYYSrIfcJgV8rJ83MpdaTu1TAo7PE9LipjuZHbP
+	 R2KGimXXYHsKLSdHA5F2zWWdgTjF9VFFgh1ftYkOMnnOwYrwWVATDqR5jyix1CDuk4
+	 JC7F0WDlTgup2uJvHjf2xy8gA2ILmOMYYPjV4E+80Z21iYRrV8oefsEi8CbIsqTzpa
+	 /dicl+hDFMiwXCcj1XP/o0ahNqYNiIF/1cGgOQqB3lFg+wp0ExP2jwBb3kQ6Y8Evc5
+	 zA+9YvGTeOZOQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthew Brost <matthew.brost@intel.com>,
-	Maarten Lankhorst <dev@lankhorst.se>,
-	Francois Dugast <francois.dugast@intel.com>,
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	a.zummo@towertech.it,
+	linux-rtc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/xe: reference VM from PT BOs
-Date: Mon, 21 Dec 2026 11:48:44 -0500
-Message-ID: <20261221171316.1184659-9-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rtc: pcf85063: use devm_of_clk_add_hw_provider() for clkout
+Date: Mon, 21 Dec 2026 11:48:47 -0500
+Message-ID: <20261221171316.1184659-12-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,328 +64,364 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Matthew Brost <matthew.brost@intel.com>
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-[ Upstream commit b7368cd1cf22a38b67273acc77ec41ccb521ef09 ]
+[ Upstream commit a451b6bb922ede877b141beb09c3d2eb3cc9edfe ]
 
-PT BOs share the VM's dma-resv and therefore must keep the VM alive
-until all PT BOs are destroyed.
- 
-Take a VM reference from PT BOs to ensure the shared dma-resv remains
-valid for the lifetime of the BOs. Scope the change to PT BOs rather
-than all kernel BOs to minimize risk and avoid extending VM lifetimes
-unnecessarily.
+pcf85063_clkout_register_clk() registered the OF clock provider with the
+deprecated of_clk_add_provider() and never removed it, so the provider
+kept pointing at freed data after unbind, leading to a use-after-free the
+next time the device-tree clock was resolved.
 
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Maarten Lankhorst <dev@lankhorst.se>
-Reviewed-by: Francois Dugast <francois.dugast@intel.com>
-Link: https://patch.msgid.link/20260925201526.1355279-2-matthew.brost@intel.com
+Switch to devm_clk_hw_register() and devm_of_clk_add_hw_provider(): both
+the clock and its OF provider are managed resources now, and the provider
+is torn down before the clock on unbind.
+
+Register the clock on the parent i2c device instead of the rtc device.
+devm_of_clk_add_hw_provider() must use the parent, which owns the
+of_node, and the clkout_hw it points at lives in the driver data
+allocated on the parent. Tying both to the parent releases them together
+on unbind, before the driver data is freed, and keeps their teardown
+ordering guaranteed by a single devres list. Registering the clock on the
+rtc device instead could defer its unregistration past unbind (e.g. while
+a /dev/rtcN fd is open), after clkout_hw has already been freed.
+
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `b7368cd1cf22` to the checked-out **Linux
-v7.3.6** tree. Xe page-table buffer objects borrow their VM’s
-`dma_resv`, but this tree takes a VM reference only for user buffer
-objects. TTM can still need the borrowed reservation during buffer
-destruction. The patch closes that lifetime gap with two matching
-condition changes. It applies cleanly, and the patched `xe_bo.o`
-compiled with Xe enabled.
+**Backport `a451b6bb922ed` to the checked-out v7.3.6 tree.** After the
+PCF85063 driver unbinds, its device-tree clock provider can remain
+registered with a pointer to a freed `struct clk`. The patch removes the
+provider before unregistering the clock and freeing its backing storage.
+It applies cleanly, the affected driver code compiles, and the fix
+stands on its own as patch 1 of 4. [Local driver](/home/sasha/linux-
+cve/drivers/rtc/rtc-pcf85063.c:498) · [Upstream patch](https://patch.msg
+id.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/xe`, verb `reference`. A page-table
-buffer object (PT BO) should hold its VM alive. |
-| 1.2 Tags | `Signed-off-by: Matthew Brost <matthew.brost@intel.com>`.
-`Reviewed-by: Maarten Lankhorst <dev@lankhorst.se>`. `Reviewed-by:
-Francois Dugast <francois.dugast@intel.com>`. The fourth and final
-trailer is the `Link` to the [original submission](https://patch.msgid.l
-ink/20260925201526.1355279-2-matthew.brost@intel.com). |
-| 1.3 Body | The author identifies a shared reservation whose owner can
-be released before its borrowers. The message gives no observed crash,
-stack trace, or affected release. |
-| 1.4 Hidden fix | The subject describes an ownership change. Its
-concrete purpose is to prevent a use-after-free of the shared
-reservation. |
+- **1.1 Record:** Subsystem `rtc: pcf85063`. Action verb `use`. The
+  subject describes switching CLKOUT to managed OF clock-provider
+  registration.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Alexander Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://p
+  atch.msgid.link/20260828164445.3907839-2-
+  alexander.sverdlin@siemens.com`, and `Signed-off-by: Alexandre Belloni
+  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
+- **1.3 Record:** The author describes an OF provider surviving driver
+  unbind and a later clock lookup using freed data. The message also
+  describes a possible lifetime mismatch between the RTC child and its
+  parent-owned `clkout_hw`. It gives no affected version, crash trace,
+  or runtime test result. The open-file example has a local-tree
+  qualification in Phase 5.
+- **1.4 Record:** The API-conversion subject understates the change. The
+  body explicitly identifies a use-after-free, and the diff adds the
+  missing provider teardown. [Original
+  submission](https://lkml.iu.edu/2608.3/10332.html)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/xe/xe_bo.c`, with two
-insertions and two deletions across two functions. |
-| 2.2 Before and after | `__xe_bo_create_locked()` extends `xe_vm_get()`
-to a VM-associated BO carrying `XE_BO_FLAG_PAGETABLE`.
-`xe_ttm_bo_destroy()` extends `xe_vm_put()` to exactly the same class.
-These are the normal creation and final destruction paths. |
-| 2.3 Mechanism | `xe_bo_is_user()` tests `XE_BO_FLAG_USER`. Xe creates
-its page tables as kernel BOs with the separate `XE_BO_FLAG_PAGETABLE`
-bit, so they missed the existing reference despite receiving
-`xe_vm_resv(vm)`. |
-| 2.4 Quality | The get and put are balanced. VM close releases its root
-and scratch page tables before dropping its own reference, which breaks
-the ownership cycle during normal teardown. The change adds no lock,
-allocation, or interface. A migration-initialization error path has a
-residual risk described in Phase 8. |
+- **2.1 Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with **10
+  additions and 9 deletions**. Only `pcf85063_clkout_register_clk()`
+  changes.
+- **2.2 Record:** Hunk 1 takes the parent device once and changes the
+  helper’s return type to `int`. Hunk 2 returns `0` after dropping the
+  fixed-clock child reference, preserving that bypass. Hunk 3 registers
+  `clkout_hw` on the parent, stops if registration fails, then adds the
+  managed provider on the same parent. The sole caller continues to
+  ignore the helper’s result, so an optional CLKOUT failure still allows
+  RTC probe to proceed. [Probe call site](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:622)
+- **2.3 Record:** The bug is an object-lifetime error. The old provider
+  stores the clock pointer without taking ownership of it. Clock
+  unregistration frees that pointer, while the provider entry and its OF
+  node reference survive. The fix puts the provider, hardware clock, and
+  containing allocation on one device’s reverse-order cleanup list.
+  [Provider registration](/home/sasha/linux-cve/drivers/clk/clk.c:5105)
+  · [Clock unregistration](/home/sasha/linux-cve/drivers/clk/clk.c:4659)
+  · [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
+- **2.4 Record:** The fix is small and preserves the clock operations,
+  rates, name override, and fixed-clock bypass. One compatibility detail
+  merits attention. If the RTC node lacks `#clock-cells`, the managed
+  helper can select its parent’s OF node when that node has `#clock-
+  cells`. None of 29 sampled in-tree board DTs had that property on the
+  RTC’s direct DT parent. [Provider-node selection](/home/sasha/linux-
+  cve/drivers/clk/clk.c:5194)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both user-only guards trace to `dd08ebf6c3525`, the
-initial Xe driver. Its original source already passed the VM reservation
-to kernel page-table BOs. Ancestry checks place it in v6.8-rc1, after
-v6.7, and in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes` trailer. Blame and
-inspection of `dd08ebf6c3525` establish the origin independently.
-`b06d47be7c831` subsequently documented the VM-reference ownership rule
-during the GPUVA conversion. |
-| 3.3 File history | Recent local changes include `448e76cbdc665` for
-eviction and `3516f3fae6be3` for an imported DMA-buffer reference.
-Neither changes the PT ownership guards. |
-| 3.4 Author | Local `MAINTAINERS` lists Matthew Brost as an Intel Xe
-maintainer. His path-limited history also includes Xe VM and eviction
-fixes. |
-| 3.5 Prerequisites | The flag, VM helpers, constructor, and destructor
-all exist locally. This was the first patch in its series and builds
-independently of the subsequent CPU-bind changes. |
+- **3.1 Record:** Blame and release-tag ancestry separate two dates.
+  `8c229ab6048b7` introduced CLKOUT registration with the unmanaged
+  provider in **v5.7**. `03531606ef4cd` switched registration from the
+  RTC child’s normally null OF node to the bus device’s node in
+  **v5.13**, enabling the stale-provider lookup on the node used today.
+  Both commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
+  both originating diffs identified by blame.
+- **3.3 Record:** Intervening changes added the fixed-clock bypass
+  (`4c8a7b80d5f3c`), converted rate determination (`ad853657d7913`), and
+  initialized `clk_init_data` (`5ef3d51a3aaae`). The local driver still
+  has the original teardown defect.
+- **3.4 Record:** Alexander Sverdlin authored this four-patch RTC
+  series. Alexandre Belloni is the listed RTC maintainer and committed
+  the patch. The later patches address alarm interrupt handling, alarm-
+  flag preservation, and 1 Hz update interrupts. [RTC maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:22957)
+- **3.5 Record:** All three required interfaces exist locally:
+  `devm_clk_hw_register()`, `devm_of_clk_add_hw_provider()`, and
+  `of_clk_hw_simple_get()`. Patch 1 uses none of the changes in patches
+  2–4. [Clock provider interfaces](/home/sasha/linux-
+  cve/include/linux/clk-provider.h:1709)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the committed diff to
-**v8 01/24**. In v7, Dugast asked whether the author had observed a
-failure. Brost said he had not. Sashiko had flagged the lifetime issue,
-and he identified allocation failure during TTM reservation
-individualization as the UAF path. I found no patch-specific NAK or
-stable nomination in the retrieved review. [Reviewer’s
-question](https://lore.kernel.org/intel-xe/arZiVjq3XJHWFpyM@fdugast-
-desk/) · [Author’s reply](https://lore.kernel.org/intel-
-xe/aradAY+S0rWaAsen@gsse-cloud1.jf.intel.com/) |
-| 4.2 Participants | `b4 dig -w` returned Brost, the `intel-xe` list,
-Lankhorst, and Dugast. Dugast reviewed this patch individually.
-Lankhorst reviewed the series and reported running an earlier revision.
-[Series review](https://lore.kernel.org/intel-
-xe/f8917e0b-35e7-4462-8742-b0face89a7e6@lankhorst.se/) |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-author’s reply documents a static finding. No affected-user count, crash
-report, or runtime reproduction was verified. |
-| 4.4 Series and tests | The cover letter says v7 replaced an earlier
-asynchronous VM-put design with PT-held references. Patchwork’s latest
-listed revision, 10, contains the submitted v8 patch. Series KUnit and
-Xe BAT passed. Full Xe CI failed, including `xe_vm@bind-array-enobufs`
-on three platforms and a cursor-suspend abort. The reports do not
-attribute those failures to patch 1. [Cover
-letter](https://lore.kernel.org/intel-
-xe/20260925201526.1355279-1-matthew.brost@intel.com/) · [Patchwork
-revisions and CI](https://patchwork.freedesktop.org/series/149888/) |
-| 4.5 Stable discussion | **Unverified.** The stable archive returned
-HTTP 403 for subject and bug-description searches. Mirror attempts
-returned an access challenge or errors. Public search yielded no stable-
-specific discussion I could verify. |
+- **4.1 Record:** `b4 dig` identified **v3 1/4**, and a subsequent
+  lookup matched its patch ID. The broader update-interrupt work had v1
+  and v2 submissions. V3 split out the lifetime fix. Sashiko’s reply to
+  patch 1 reported no issues, and Belloni’s reply identifies the exact
+  upstream commit. I found no objection, newer revision of patch 1, or
+  stable nomination in the retrieved thread. [V1](https://lkml.rescloud.
+  iu.edu/hypermail/linux/kernel/2608.0/13415.html) ·
+  [V2](https://lists.openwall.net/linux-kernel/2026/08/20/895) · [V3
+  cover letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+  · [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/10/29/1156)
+- **4.2 Record:** `b4 dig -w` listed Alexander Sverdlin, `linux-rtc`,
+  Alexandre Belloni, and `linux-kernel`. Belloni’s sign-off establishes
+  maintainer handling. The patch carries no independent testing or
+  formal human review trailer.
+- **4.3 Record:** The cover letter credits Sashiko with finding the pre-
+  existing bug during review. The earlier discussion specifically
+  identifies the missing provider removal. I found no field crash,
+  sanitizer report, or affected-user count. [Original review
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  rtc/202608260642.ydlr9qYE-lkp%40intel.com/T/)
+- **4.4 Record:** The cover letter distinguishes this pre-existing use-
+  after-free from the alarm fixes and new interrupt feature. Only the
+  first patch is needed for this backport. [Series
+  description](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+- **4.5 Record:** Indexed searches found no separate stable-specific
+  rationale or objection. Direct stable-archive queries returned HTTP
+  403, including on retry, so the stable-list history is **unverified**.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two changed functions are
-`__xe_bo_create_locked()` and `xe_ttm_bo_destroy()`. |
-| 5.2 Callers | The constructor has five direct local callers:
-`xe_bo_create_locked()`, `xe_bo_create_novm()`, `xe_bo_create_user()`,
-`xe_bo_create_pin_range_novm()`, and
-`xe_bo_create_pin_map_at_aligned()`. Page-table creation uses the last
-of these through `xe_bo_create_pin_map()`. `xe_bo_init_locked()`
-registers the destructor with TTM and also calls it directly on a
-placement error. |
-| 5.3 Callees and ownership | `ttm_bo_init_reserved()` stores the
-supplied reservation pointer. On final release,
-`ttm_bo_individualize_resv()` copies fences before switching the BO to
-its private reservation. If the copy returns `-ENOMEM`, the BO retains
-the external pointer. TTM’s delayed-delete worker uses `bo->base.resv`.
-Meanwhile, final `drm_gpuvm_put()` releases the GEM object that owns the
-VM reservation. [TTM release and delayed deletion](/home/sasha/linux-
-cve/drivers/gpu/drm/ttm/ttm_bo.c:193) · [Fence-copy
-failure](/home/sasha/linux-cve/drivers/dma-buf/dma-resv.c:521) · [GPUVM
-reservation release](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_gpuvm.c:1158) |
-| 5.4 Reachability | The render-node VM-create ioctl allocates a root PT
-through `xe_vm_create()` and `xe_pt_create()`. VM destruction releases
-the tree through `xe_vm_close_and_put()`. Local DRM `fdinfo` accounting
-can independently hold a GEM reference to a client PT BO while accessing
-its reservation. Thus dropping the VM’s reference to a PT need not
-finish the BO’s lifetime. [PT allocation and accounting
-registration](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_pt.c:122) ·
-[Accounting reference](/home/sasha/linux-
-cve/drivers/gpu/drm/xe/xe_drm_client.c:238) · [VM
-teardown](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_vm.c:1990) |
-| 5.5 Similar patterns | User BOs already use paired VM references. The
-migration PT BO also carries the page-table flag and a VM. Display page
-tables use a no-VM constructor, so the non-null guard excludes them. |
+- **5.1 Record:** `pcf85063_clkout_register_clk()` is the only modified
+  function.
+- **5.2 Record:** Its sole caller is `pcf85063_probe()` under
+  `CONFIG_COMMON_CLK`. Both `pcf85063_i2c_probe()` and the RV8063 SPI
+  probe call that common function with their bus device. The parent
+  ownership chosen by the patch therefore fits both transports. [I²C
+  call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:702) ·
+  [SPI call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:772)
+- **5.3 Record:** The parent owns the `devm_kzalloc()` allocation
+  containing `clkout_hw`. The managed provider’s release callback calls
+  `of_clk_del_provider()`, which removes the entry and drops its node
+  reference. The subsequently released clock resource calls
+  `clk_hw_unregister()`. Both operations run while the containing
+  allocation is valid. [Driver allocation](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:552) · [Managed
+  clock](/home/sasha/linux-cve/drivers/clk/clk.c:4778) · [Provider
+  release](/home/sasha/linux-cve/drivers/clk/clk.c:5183)
+- **5.4 Record:** A device-tree consumer’s `clk_get()` reaches
+  `of_clk_get_hw()`. In the old provider path, `of_clk_src_simple_get()`
+  returns the saved pointer and `__clk_get_hw()` reads `clk->core->hw`.
+  That establishes the stale access after clock teardown. On this
+  checkout, normal RTC removal also calls `cdev_device_del()`, and
+  `device_del()` releases the child’s devres even if an open descriptor
+  retains a reference. **The use-after-free requires no open RTC
+  descriptor.** [Consumer lookup](/home/sasha/linux-
+  cve/drivers/clk/clkdev.c:100) · [Legacy provider
+  lookup](/home/sasha/linux-cve/drivers/clk/clk.c:5349) · [RTC
+  removal](/home/sasha/linux-cve/drivers/rtc/class.c:339) · [Device
+  deletion](/home/sasha/linux-cve/drivers/base/core.c:3982)
+- **5.5 Record:** The local MAX31335 RTC driver uses the same managed
+  clock-then-provider sequence. The local AC100 history also includes
+  `fcf0b58e976e8`, a fix for a clock provider outliving its backing
+  storage in a different RTC driver. [MAX31335
+  registration](/home/sasha/linux-cve/drivers/rtc/rtc-max31335.c:655)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both original guards are present. [Destruction
-guard](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_bo.c:1979) ·
-[Creation guard](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_bo.c:2666)
-|
-| 6.2 Application | `git apply --check --verbose` accepted both hunks
-with line offsets only. I applied the patch to an isolated source copy,
-verified that the build input differed from `HEAD` only at the two
-guards, and compiled `drivers/gpu/drm/xe/xe_bo.o` with
-`CONFIG_DRM_XE=y`. |
-| 6.3 Related fixes | Local `24a22fb3c7314` orders contested VMA removal
-before page-table destruction. It addresses a separate teardown hazard
-and leaves BO-to-VM reference ownership unchanged. I found no equivalent
-fix in the local code. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The old child-owned clock and unmanaged provider are
+  present at lines 527–530. [Local registration](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:527)
+- **6.2 Record:** The complete local driver blob matches the candidate’s
+  parent blob, `8cb9ffc73f6d9`. `git apply --check --index` succeeded.
+  No adjustment is needed.
+- **6.3 Record:** The path-limited history and current source show no
+  equivalent provider cleanup. The nearby CLKOUT fixes concern rate
+  handling and output control.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is Intel Xe GPU memory
-management. Exposure is specific to systems using the driver. |
-| 7.2 Activity | The latest 20 path-limited local Xe commits include
-page-fault, eviction, VM teardown, and runtime-PM fixes. The subsystem
-is active, while blame establishes that these particular guards are
-longstanding. |
+- **7.1 Record:** **PERIPHERAL** — a device-specific RTC driver exposing
+  a clock through the common clock framework.
+- **7.2 Record:** The last 20 commits under `drivers/rtc/` include fixes
+  for power-off handling, alarms, locking, and clock-resource lifetime.
+  The subsystem is active, and the affected registration code has
+  persisted across releases.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems running `CONFIG_DRM_XE` on supported
-hardware. The additional `fdinfo` path requires `CONFIG_PROC_FS`. The
-workspace’s existing `.config` disables Xe, so I enabled it in the
-isolated build. |
-| 8.2 Trigger | The author’s TTM path requires a failed fence-copy
-allocation and BO cleanup that outlives the reservation owner. VM
-creation and destruction are available to users with render-node access.
-Trigger frequency and deliberate unprivileged reproduction are
-unverified. |
-| 8.3 Severity | **HIGH.** A stale `dma_resv` can be accessed by kernel
-BO cleanup. The pointer lifetime and failure branch are verified in
-source. No resulting panic or privilege escalation was demonstrated. |
-| 8.4 Trade-off | **High benefit, low overall backport risk.** Two
-balanced checks protect an existing memory-safety boundary. One concrete
-caveat is `xe_migrate_init()`. If migration queue creation fails after
-`m->pt_bo` allocation, its error exit closes the VM before the normal BO
-cleanup action has been registered. That already-retained BO can retain
-a VM reference as well after this patch. Normal migration teardown drops
-the BO before closing the VM. [Migration initialization and
-unwind](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_migrate.c:477) ·
-[Normal migration cleanup](/home/sasha/linux-
-cve/drivers/gpu/drm/xe/xe_migrate.c:104) |
+- **8.1 Record:** Exposure is hardware- and configuration-specific. It
+  requires this driver, common-clock support, and successful OF provider
+  registration. The fixed-clock child path skips registration. The
+  checkout’s current `.config` disables the driver, OF, and common
+  clocks, but v7.3.6 supports affected configurations. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/rtc/Kconfig:1017) · [Fixed-
+  clock bypass](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:505)
+- **8.2 Record:** Unbind leaves the stale entry. A later lookup for that
+  provider reaches the freed clock. Without a later lookup, the provider
+  entry and its node reference still leak. The standard manual unbind
+  attribute is owner-write-only. Trigger frequency and an independent
+  unprivileged route are unverified. [Unbind
+  attribute](/home/sasha/linux-cve/drivers/base/bus.c:251)
+- **8.3 Record:** **HIGH** — verified kernel use-after-free by source
+  inspection. A runtime crash or privilege escalation was not
+  demonstrated.
+- **8.4 Record:** **High benefit for affected configurations, low
+  backport risk.** The change removes a dangling kernel pointer with a
+  single-function fix. Residual uncertainty concerns hardware testing
+  and downstream DT layouts that could exercise the parent-node
+  fallback.
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on a verified ownership
-gap, a TTM error path that preserves the borrowed pointer, and a
-matching get/put pair that applies and builds independently. The
-counterweights are VM retention on the migration-init error path and
-mixed series-wide CI. An isolated hardware test, observed crash
-frequency, CI failure attribution, and stable-list discussion remain
-unverified.
+- **9.1 Record:** The decisive evidence is the surviving provider, the
+  verified lookup of its freed clock, and the cleanly applicable
+  ownership fix. The limitations are narrow hardware exposure,
+  incomplete stable-archive visibility, and the absence of an on-device
+  teardown test.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Reverse release order verified
+  in source. The patched driver object compiled, and five focused tests
+  of the patched helper passed with mocked registration calls. |
+  | Fixes a real bug | PASS | A registered provider retains a clock
+  pointer after `clk_unregister()` frees it. |
+  | Important issue | PASS | A subsequent lookup can read freed kernel
+  memory. |
+  | Small and contained | PASS | One helper, one file, +10/−9. |
+  | No new feature or API | PASS | Uses existing internal clock
+  interfaces and preserves the optional CLKOUT probe behavior. |
+  | Applies to this tree | PASS | Identical preimage and successful
+  indexed apply check. |
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The paired lifetime change
-follows the existing user-BO rule, compiles locally, and received two
-reviews and series-level testing. Targeted runtime coverage remains
-unverified. |
-| Fixes a real bug affecting users | **PASS.** Render-client page tables
-share the reservation, and the local tree permits their BO lifetime to
-extend beyond VM close. |
-| Important issue | **PASS.** Kernel use-after-free risk in reservation
-handling. |
-| Small and contained | **PASS.** Two changed predicates in one driver
-file. |
-| No new features or APIs | **PASS.** Only internal reference ownership
-changes. |
-| Applies to the local tree | **PASS.** Both hunks apply cleanly and the
-affected object builds. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-memory-safety fix.
-
-**9.4 Record:** Backport `b7368cd1cf22` by itself to this tree. The
-later CPU-bind and migration-queue features are unnecessary for the fix.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  memory-safety fix.
+- **9.4 Record:** Recommend taking `a451b6bb922ed` alone for this
+  checkout.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject and blob IDs to the upstream
-  Git object. Read the complete message and all four trailers.
-- **Phase 2.** Checked `git show --numstat`, both diff hunks, the flag
-  definitions, the creation error exits, and the final destructor.
-- **Phase 3.** Ran range-limited blame, inspected the original Xe and
-  GPUVA commits, tested release ancestry with `git merge-base --is-
-  ancestor`, and searched file and author history with paths restricted
-  to Xe.
-- **Phase 4.** Ran `b4 dig -c` and `-w`. The `-a` searches timed out.
-  Recovered the v7 review from b4’s archive cache and the v8 thread from
-  lore’s mbox. Cross-checked the latest listed revision using
-  Patchwork’s series page and v1.0 API after its v1.2 endpoint returned
-  404. Read the KUnit, BAT, and full-CI reports. Stable-archive access
-  failures are recorded in step 4.5.
-- **Phase 5.** Semcode was unavailable. Traced the constructors,
-  callback registration, render ioctls, client accounting, TTM fence
-  copy and delayed deletion, and GPUVM GEM-object release directly in
-  the checkout.
-- **Phase 6.** Checked the tag, Makefile version, local source against
-  `HEAD`, candidate ancestry, nearby fixes, and clean patch application.
-  Verified the isolated build input and confirmed both affected
-  functions in the compiled object.
-- **Phase 7.** Checked Xe’s Kconfig, `MAINTAINERS`, and the latest 20
-  local subsystem commits.
-- **Phase 8.** Inspected render permissions, accounting configuration,
-  VM-close ordering, and migration allocation, cleanup registration, and
-  error exits. `/dev/dri` was absent, so there was no local hardware
-  run.
-- **Phase 9.** Compared these findings with the [checked-out stable
-  kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7). The recommendation relies on the local code and
-  verified patch behavior.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream commit with a file-limited subject search.
+`git show` verified the author, committer, message, and complete
+trailers. |
+| 2 | Inspected the three diff hunks, `--numstat`, helper, and caller.
+`git diff --check` and `checkpatch.pl` reported no issues. |
+| 3 | Ran line-range blame, inspected both originating commits, and
+checked ancestry against `HEAD` and the release boundaries. File-limited
+and author-limited logs verified the intervening changes and series
+order. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread
+and checked earlier submissions, the original report, and Belloni’s
+reply. Some lore requests returned 503 or 403. The retrieved thread
+verified patch review, while separate stable-list discussion remains
+unverified. |
+| 5 | With no semcode tool available, used `git grep` and direct source
+reads across RTC, CCF, devres, device core, and character-device code.
+Verified both bus callers, the legacy lookup, release order, RTC child
+deletion, and sibling-driver precedent. |
+| 6 | Matched `git describe HEAD`, the Makefile version, and the driver
+blob. Checked recent file history and ran `git apply --check --index`
+successfully. The driver worktree was left unchanged. |
+| 7 | Read `MAINTAINERS`, driver Kconfig and Makefile entries, and the
+last 20 path-limited RTC commits. |
+| 8 | Checked the binding, config guards, unbind permissions, and
+provider-node selection. Compiled 29 sample board DTs covering the 29
+RTC-compatible source declarations found. None of those RTC nodes or
+their direct DT parents declared `#clock-cells`. Downstream DTs and
+deployment frequency remain unverified. |
+| 9 | Built the patched object against local v7.3.6 headers with the
+clock, OF, and bus paths enabled for the compile. `nm` confirmed
+references to the managed helpers. Five host-side tests covered
+registration ownership and order, name override, clock failure, provider
+failure, and the fixed-child bypass. These tests used mocks. Hardware
+teardown was not exercised. |
 
 **YES**
 
- drivers/gpu/drm/xe/xe_bo.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-pcf85063.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 2d3c9a1080256..f1cf758bce272 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1976,7 +1976,7 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
- 		xe_drm_client_remove_bo(bo);
+diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
+index 8cb9ffc73f6d9..ac9ab1c376c0b 100644
+--- a/drivers/rtc/rtc-pcf85063.c
++++ b/drivers/rtc/rtc-pcf85063.c
+@@ -495,12 +495,13 @@ static const struct clk_ops pcf85063_clkout_ops = {
+ 	.set_rate = pcf85063_clkout_set_rate,
+ };
+ 
+-static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
++static int pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ {
+-	struct clk *clk;
++	struct device *dev = pcf85063->rtc->dev.parent;
+ 	struct clk_init_data init = {};
+-	struct device_node *node = pcf85063->rtc->dev.parent->of_node;
++	struct device_node *node = dev->of_node;
+ 	struct device_node *fixed_clock;
++	int ret;
+ 
+ 	fixed_clock = of_get_child_by_name(node, "clock");
+ 	if (fixed_clock) {
+@@ -510,7 +511,7 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ 		 * registered automatically when being referenced.
+ 		 */
+ 		of_node_put(fixed_clock);
+-		return NULL;
++		return 0;
+ 	}
+ 
+ 	init.name = "pcf85063-clkout";
+@@ -524,12 +525,12 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ 	of_property_read_string(node, "clock-output-names", &init.name);
+ 
+ 	/* register the clock */
+-	clk = devm_clk_register(&pcf85063->rtc->dev, &pcf85063->clkout_hw);
+-
+-	if (!IS_ERR(clk))
+-		of_clk_add_provider(node, of_clk_src_simple_get, clk);
++	ret = devm_clk_hw_register(dev, &pcf85063->clkout_hw);
++	if (ret)
++		return ret;
+ 
+-	return clk;
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
++					   &pcf85063->clkout_hw);
+ }
  #endif
- 
--	if (bo->vm && xe_bo_is_user(bo))
-+	if (bo->vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
- 		xe_vm_put(bo->vm);
- 
- 	if (bo->parent_obj)
-@@ -2674,7 +2674,7 @@ __xe_bo_create_locked(struct xe_device *xe,
- 	 * by having all the vm's bo refereferences released at vm close
- 	 * time.
- 	 */
--	if (vm && xe_bo_is_user(bo))
-+	if (vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
- 		xe_vm_get(vm);
- 	bo->vm = vm;
  
 -- 
 2.53.0
