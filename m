@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873824;
-	b=CRo1r4JoMwgVp3bBrLz7KDW5dKK1FdNQ8COZUB4T7/1KmzK4ff7GYDue0rxhqZEHkbcp
-	 lPA/vbaG8m4XhTOWrYzvsdXwXssIg4GTRSqq1+RZMTOsv/kckG8sCcZ3/CSEChusjbNVm
-	 8FFcSAC6vdyjIpdK5bPKwB4nRO7ZwbE02kSlxS2ntdq/KqRB82GE2kmezHhogDr8DBM8C
-	 hphqn2Wdk74b7CjJ6JQyqgUfNiPcNeo1H3h+SvSBydByTHfszyL2tVat7znUmkdkyQlHs
-	 X8NhBV4tiDafdB/y/N1c7xXDzcfvaMrRYXT6cDYWgy9/7abdhyMO+Nj2/AePqh55oKw==
+	t=1797873836;
+	b=SJWg0qA6NTjSbDCNHaw1cr8nMxx52sPfwAnQSSoaH6ZHNDA80NKbQur2ynmd6aRl8gbg
+	 YTN4KHGnzQ0MFabYb21o9eQDGHeMmXyWFLqEvVvb+bgh3qcj08KRjaeUoIsjFaNfjuKYM
+	 djL97wAoIrwHoAE6PYLZ3yyUtYJUD1sADTjw6kbx4OVLOG4Bbpy0yKRzePLn6dpSNrOQ3
+	 Qa63fyT1rzuHcge1S29GUhtXN6KERBgiyUpYyfppnXB8pkXLwCvWqvexv9z+QLedZQHTp
+	 G5geO+ZJj6gz2HMktImYyN13OYO9oqXuDvXAspn0L2vD2NrgnRN1Bo5xZhVhWG/shZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
-	b=fQjxIy91O31nYcpucigHB/zmg8Y8h4CMP03f1eH7R4Njir9fUdWQ87EdUiCv7prwF5M0
-	 KfvBxSzLBPzfdC+xM1UTwnONMmBgRGqyFsmfs9+xh+CGki909/P8JwiRL9a/XSl8nfn0u
-	 LVTVWkjUSgv/fw6oOUoZ8RONAXchFTZqCjRICFaOrrL4x2O6wEEtes4IDnEmqIlNTawyM
-	 lA/4IipOxEIoYmTjsi6amDaBhSdfD9f8OsUY3ImnX8DWspSMfUaju0B3uQlKwdFikiBa1
-	 L//ahVOiuiIR2lQyfpaplhI/oFg4BjsUtUT0pfmvcxtMsPXh2JDTdb4Ic1mCHJZeCOA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=OadgpF6rH6350Dssw8fwWowm2KpLPzTVsPHrSV6Ain4=;
+	b=SPfS6k9JXJbAnRADbyf9QHCeH9gDOTbGzDwg8T3XrL0AVIPVIdFIgouuFWgG8MYb+4hk
+	 2AWIynMAlmauCLtd81eMkCfEFvaefBPMJuJjNbM0S1kiRFa4hBM9J9vIy4d0EV2L0GhAb
+	 hEJvRToTX3nqgW3mWlrZz61qwzG+r1GuoHaYhdJqnjtshl5Id3pFlxKXpiNS4UrR1g4O4
+	 ZPo9vXMAmmVBLxq8ZGLi+vk8nmSF43WArIj5AG6TQk5JVOfjK8eLtalziWftLgtva6wCC
+	 x+YI+VUccqXUKo7RTTcGBm6GA+kujEd9hpvTI7wl3amgAL4Oi7tj5finJthEzb5hDhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="buE/3oFm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6606084269;
-	Mon, 21 Dec 2026 17:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AB660726D3;
+	Mon, 21 Dec 2026 17:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1941F000D9;
-	Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buE/3oFm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4859D1F000D9;
+	Mon, 21 Dec 2026 17:23:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873824;
-	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
+	s=k20260515; t=1797873836;
+	bh=OadgpF6rH6350Dssw8fwWowm2KpLPzTVsPHrSV6Ain4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pc5LobNJreJJAbA89CpJDXa3jakoUBD+qTRjc8cyjJLWCbSetWi99+k3Nu9m11if/
-	 9RYjayP2EgC4/m4TZ4kIGFDTEGWcYn2vsV8ITAOy0PU5jMd8g3wRpVpKvDfvHgYFip
-	 Pp9bFbciy9IazxQbJyUxpHmcDD1b2DoqS9w0NKOU+BsZCu8L1px9FWsDDoO7PO/Ya9
-	 4iPnebnZVu+oIqywE2m18cXQ9IgERykmlHjAvYi7kzXUlmLtpzk23cml/TAXYKMs0+
-	 wYxWjWanv8xHU01LN+VDyudPxpXZ5RoQyqSfh/Dz87FgA8DxjG4X1FVOtUcHnlNzq4
-	 5nyYl0vYUn5OQ==
+	b=buE/3oFm1zy+VEVzEdmIAJ5r+yBbpK7Ha5J25cAa5MRMWAkl1vYYFNkrwLD07E3Dk
+	 FG2hWHODt1ZpCu0wQeqoE7nnsSywBDcNf3tl1m3wOSOch5MgOTCDxg38W+Uo8ZWMYu
+	 nXqWfEUYnA1h/BVoscuwgDG5msdDryFCUC3THAdAu/eew0ble94qVH2HLHEf0AQ3KH
+	 OHABDWoq5udKveUTGb4yJ6itBOwiRgGx2EJQFOgs3UYLRoL/drdpLP0YZBN9Gnvpud
+	 sB3/BpIIRtwLgxDU+voOk6KqgB9WIk6sSjnKZaxNFroqRBn6uYFcLGzr6cHVcQZTCP
+	 4JhM1vK2S+q3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bruno BOI <bruno.boi@bobtopus.eu>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Christian Brauner <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86/amd/pmc: Add Thinkpad L14 Gen3 (21C5) to quirk_s2idle_bug
-Date: Mon, 21 Dec 2026 11:54:16 -0500
-Message-ID: <20261221171316.1184659-341-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/filesystems: check short buffers for statmount() strings
+Date: Mon, 21 Dec 2026 11:54:23 -0500
+Message-ID: <20261221171316.1184659-348-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,285 +63,314 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bruno BOI <bruno.boi@bobtopus.eu>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 91fd0e5a4efbcbbe37f0831a5ad32d6b029dfeb4 ]
+[ Upstream commit e4ada0bf878ad3d1f348e2fe544ffad25ed8be2b ]
 
-The Thinkpad L14 Gen3 with DMI product name 21C5 is affected by the same
-s2idle resume stall as the already listed 21C6 variant: resuming from
-s2idle blocks for several seconds before the kernel resumes.
+Request strings that end up empty with buffers that aren't larger than
+the fixed part of struct statmount and check that:
 
-DMI_MATCH() performs substring matching, so a "21C5" entry also covers
-SKUs such as 21C5S05800. Add the 21C5 model to the existing
-quirk_s2idle_bug table.
+- every request fails with EOVERFLOW
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222070
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221273
-Signed-off-by: Bruno BOI <bruno.boi@bobtopus.eu>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Link: https://patch.msgid.link/20260928160607.679319-1-bruno.boi@bobtopus.eu
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+- nothing is written past the end of the buffer, a guard page right
+  behind it catches that
+
+The buffer sizes run from zero up to sizeof(struct statmount) and the
+requests cover STATMOUNT_FS_TYPE, STATMOUNT_FS_SUBTYPE and
+STATMOUNT_MNT_UIDMAP.
+
+Link: https://patch.msgid.link/20261021-work-mount-statmount_listns_fixes-v1-2-8917a4c1bd14@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: platform/x86/amd/pmc, add ThinkPad L14 Gen3 (21C5) to
-`quirk_s2idle_bug`
+# Backport analysis: e4ada0bf878ad "selftests/filesystems: check short
+buffers for statmount() strings" for 7.3.6
 
-This is a one-entry DMI quirk addition. It fixes a 7–10 second resume
-stall from s2idle on a common business laptop, and it applies cleanly to
-this tree (v7.3.6). The recommendation is to backport it.
+**Short answer: YES.** The commit fixes no bug itself; it is the
+regression test for a kernel fix that 7.3.y already ships. It applies
+cleanly, compiles, passes 18/18 on a 7.3.4 kernel and only touches
+`tools/`.
 
 ## Phase 1: Commit message
 
-**Step 1.1. Subject**
-- Subsystem: `platform/x86/amd/pmc`
-- Verb: "Add". This is a hardware quirk, not a feature.
-- Intent: apply the existing s2idle firmware-bug workaround to the 21C5
-  variant of the ThinkPad L14 Gen3 AMD.
-
-**Step 1.2. Tags**
-- `Closes:` bugzilla 222070
-- `Link:` bugzilla 221273 (the earlier 21C6 report)
-- `Signed-off-by:` Bruno BOI (author) and Ilpo Järvinen (pdx86
-  maintainer)
-- `Reviewed-by:` Mario Limonciello (AMD, amd_pmc maintainer), Mark
-  Pearson (Lenovo) and Ilpo Järvinen
-- `Link:` patch.msgid
-- There is no `Reported-by:` or `Tested-by:` tag, but the author is the
-  reporter and tested it on the hardware (Phase 4).
-
-**Step 1.3. Body**
-- Symptom: resume from s2idle blocks for several seconds before the
-  kernel resumes.
-- Root cause: the same platform firmware bug as the 21C6 variant, which
-  is already quirked.
-- The body notes that `DMI_MATCH` is a substring match, so "21C5" also
-  covers SKUs such as 21C5S05800.
-
-**Step 1.4. Hidden fix?** No. It is openly a hardware workaround for a
-user-visible bug.
+- **1.1 Subject.** Prefix `selftests/filesystems:`, verb "check". It
+  adds a new test case.
+- **1.2 Tags.**
+  - Present: one `Link:` (patch.msgid.link …-v1-2-…, so patch 2/6) and
+    the author's SoB (Christian Brauner, VFS maintainer).
+  - Absent: Fixes:, Reported-by:, Reviewed-by:, Tested-by:, Cc: stable.
+- **1.3 Body.** The test asks for strings that come out empty (FS_TYPE,
+  FS_SUBTYPE, MNT_UIDMAP), using buffers from 0 up to `sizeof(struct
+  statmount)` bytes. It checks that each call fails with EOVERFLOW and
+  that nothing is written past the buffer; a guard page catches any
+  overrun.
+- **1.4 Hidden fix?** No. It only adds a test. It covers patch 1/6,
+  11eef75006819 ("statmount: don't copy the reserved empty string past
+  the buffer"). That fix closes an unprivileged one-byte write past the
+  caller's buffer and carries `Cc: stable`.
 
 ## Phase 2: Diff
 
-**Step 2.1. Scope**
-- One file, `pmc-quirks.c`, +9/−0.
-- The only change is one new entry in the `fwbug_list[]` data table. No
-  code changes.
-
-**Step 2.2. Behavior**
-- Before: on a 21C5 machine, `dmi_first_match(fwbug_list)` finds nothing
-  and `dev->quirks` stays NULL.
-- After: it matches and `dev->quirks = &quirk_s2idle_bug`.
-- `amd_pmc_process_restore_quirks()` then calls
-  `amd_pmc_skip_nvme_smi_handler()`, which clears BIT(0) of `FCH_PM_BASE
-  + FCH_PM_SCRATCH` so the buggy SMI handler is skipped.
-
-**Step 2.3. Category:** (h) hardware workaround, a DMI quirk table
-entry.
-
-**Step 2.4. Quality**
-- The entry copies the existing 21C6 entry with only the product string
-  changed, so it is obviously correct.
-- Regression risk is limited to machines whose DMI product name contains
-  "21C5" and whose board vendor is LENOVO.
-- No earlier table entry overlaps "21C5", so first-match ordering does
-  not change for any other machine.
+- **2.1 Scope.** One file, `statmount_test.c`, about 60 lines added and
+  1 changed.
+  - Adds `#include <sys/mman.h>`.
+  - Adds the new function `test_statmount_string_short_buffer()`.
+  - Plan count goes from 17 to 18, plus the call from `main()`.
+- **2.2 Flow.** It maps two pages and makes the second `PROT_NONE`. It
+  places a buffer of each size so it ends exactly at the guard page,
+  then loops over 3 masks × 5 sizes expecting `ret == -1 && errno ==
+  EOVERFLOW`. Either a fault (EFAULT) or a success counts as a failure.
+- **2.3 Category.** Test only. It exercises the `bufsize <=
+  sizeof(ks->sm)` check in `prepare_kstatmount()`.
+- **2.4 Quality.** Self-contained and simple. No kernel code is touched,
+  so there is no runtime risk.
 
 ## Phase 3: Git history
 
-**Step 3.1. Blame:** the neighboring 21C6 entry came from
-`1a9452c428a6b` ("Add Thinkpad L14 Gen3 to quirk_s2idle_bug", Mario
-Limonciello). It first appears in `platform-drivers-x86-v7.0-4` and is
-an ancestor of HEAD.
-
-**Step 3.2. Fixes: tag:** none. The quirk mechanism itself
-(`s2idle_bug_mmio`, `amd_pmc_skip_nvme_smi_handler`) has been in the
-tree for a long time.
-
-**Step 3.3. File history:** a steady stream of standalone quirk
-additions (e25fb2258bddb, 9b9e60dd31da0, f945afe01c676 and others). This
-patch is standalone, not part of a series.
-
-**Step 3.4. Author:** Bruno BOI is an outside contributor and the
-affected user. The patch went through the amd_pmc maintainer (Mario) and
-the pdx86 maintainer (Ilpo).
-
-**Step 3.5. Dependencies:** it only needs `quirk_s2idle_bug` and the
-21C6 entry as context. Both are present.
+- **3.1 Blame.** The code under test, `prepare_kstatmount()` at
+  `fs/namespace.c:6061-6063`, comes from a522c991eb26a. That is the
+  7.3.y backport of 11eef75006819, and it is in v7.3.4 (`git describe
+  --contains` → v7.3.4~240).
+- **3.2 Fixes:** None on this commit. The fix it covers is `Fixes:
+  e52e97f09fb6`, and that fix is already in this tree.
+- **3.3 Series.** 6 patches: 1, 3 and 5 are kernel fixes, 2, 4 and 6 are
+  their selftests.
+  - All three kernel fixes are in this tree: a522c991eb26a,
+    b399a48c1ee79 and d855919d745eb.
+  - None of the three selftests is in it.
+  - Upstream after this commit, de48f2a93e4f2 fixes 32-bit/s390 format
+    warnings on other lines (sb_basic and statmount_test_ns.c). It does
+    not fix this commit's code.
+- **3.4 Author.** Christian Brauner is the VFS maintainer.
+- **3.5 Dependencies.** Everything it needs is in 7.3.6: `ARRAY_SIZE`
+  (kselftest.h:64), `STATMOUNT_FS_SUBTYPE`/`STATMOUNT_MNT_UIDMAP`
+  (tools/include/uapi/linux/mount.h:226,231), and
+  `root_id`/`statmount()` (already in the test).
 
 ## Phase 4: Mailing list
 
-**Step 4.1. Thread** (`b4 mbox
-20260928160607.679319-1-bruno.boi@bobtopus.eu`, 7 messages)
-- v2 is identical to v1. It was only resent with the correct sender
-  address.
-- Mario suggested widening the existing entry to "21C".
-- Mark Pearson (Lenovo) objected: "21C" covers T14s/X13/T14/T16/P16s/K14
-  Gen3 AMD platforms. He said "Adding 21C5 and 21C6 should cover all L14
-  G3 AMD models."
-- Mario and Mark then each gave `Reviewed-by:`.
-- Ilpo applied it to review-ilpo-next as commit 0a88f9fb4c33.
-- No NAKs, and no explicit stable nomination.
-
-**Step 4.2. Reviewers:** the amd_pmc maintainer, the Lenovo platform
-engineer and the pdx86 maintainer all reviewed it.
-
-**Step 4.3. Bug report:** bugzilla 222070 (REST API) is titled "resume
-from s2idle stalls 7-10 s… ThinkPad L14 Gen3 AMD (type 21C5)".
-- Hardware: Ryzen 5 PRO 5675U, BIOS R1YET62W.
-- Stock kernel: about 10.9 s from lid open to password prompt, and
-  keystrokes during the black screen are lost.
-- With only this entry added: the kernel resumes in 80–90 ms.
-- The author reported the same results on list, A/B tested on kernel
-  7.2.8.
-
-**Step 4.4. Series:** single patch.
-
-**Step 4.5. Stable list:** not searched separately. Nothing in the
-thread argues against stable.
+- **4.1** `b4 dig` found a single revision, v1 [PATCH 2/6], dated
+  2026-10-21. The thread has 14 messages; Brauner applied the series to
+  `vfs.fixes` the same day.
+- **4.2** Recipients were linux-fsdevel, Viro, Jan Kara, Jeff Layton and
+  stable@. Jeff Layton and Jan Kara reviewed patches 1, 3 and 5; nobody
+  replied to the selftest patches.
+- **4.3** The cover letter credits reports from shaos and says: "All
+  three come with selftests." Only the kernel fixes were tagged for
+  stable.
+- **4.4/4.5** There were no NAKs and no stable discussion of the
+  selftests.
 
 ## Phase 5: Code semantics
 
-**Step 5.1. Functions:** none modified. The change is data consumed by
-`amd_pmc_quirks_init()`, `amd_pmc_process_restore_quirks()` and
-`amd_pmc_skip_nvme_smi_handler()`.
-
-**Step 5.2. Callers**
-- `amd_pmc_quirks_init()` is called from probe (`pmc.c:925`).
-- `amd_pmc_process_restore_quirks()` is called on the s2idle restore
-  path (`pmc.c:836`).
-
-**Step 5.3. Callees:** `request_mem_region_muxed`, `ioremap`,
-`ioread8`/`iowrite8`. This is the same proven path that 20+ other
-ThinkPad entries already use.
-
-**Step 5.4. Reachability:** any user who suspends this laptop hits the
-bug. With the BIOS in "Windows" sleep mode, s2idle is the only option.
-
-**Step 5.5. Similar patterns:** many identical Lenovo entries in the
-table use `quirk_s2idle_bug`.
+- **5.1–5.3** The new test calls `statmount(2)`, which reaches
+  `prepare_kstatmount()`. For any string request, `STATMOUNT_STRING_REQ`
+  (fs/namespace.c:6042) covers FS_TYPE, FS_SUBTYPE and MNT_UIDMAP, so
+  the call returns EOVERFLOW whenever `bufsize <= sizeof(sm)`.
+- **5.4** The fixed bug can be reached by unprivileged users through
+  `statmount()`.
+- **5.5** Siblings 4/6 and 6/6 cover the other two fixes; they are not
+  needed for this one.
 
 ## Phase 6: Local tree
 
-**Step 6.1. Code present:** yes. `git describe` gives v7.3.6, the 21C6
-entry is at `pmc-quirks.c:248-255`, and the quirk machinery is intact.
-
-**Step 6.2. Apply:** `git apply --check` succeeds; hunk #1 applies at an
-offset of 8 lines.
-
-**Step 6.3. Related fixes:** 21C5 is not in the table yet, and no
-alternative fix is present.
+- **6.1** The tree is v7.3.6, and it contains the fix the test checks.
+- **6.2** `git apply --check` succeeds (rc=0). The only difference from
+  upstream's pre-image is `"bfs"` in the `known_fs` list, which is
+  outside the hunks. I compiled the patched test against this tree's
+  headers with no warnings. On the host kernel, 7.3.4+deb14 (whose base,
+  v7.3.4, contains the fix), `unshare -Urm ./statmount_test` gave 18/18
+  pass, including "ok 15 statmount string short buffer".
+- **6.3** The new test is not already in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1. Subsystem:** AMD PMC platform driver, which controls s0i3 on
-AMD laptops. Criticality is IMPORTANT for that hardware class.
-
-**Step 7.2. Activity:** active, with regular quirk additions that
-routinely go to stable.
+- **7.1** VFS selftests (`tools/`), so peripheral for runtime but they
+  test core VFS.
+- **7.2** The area is actively maintained, and 7.3.y already carries
+  other new tests that go with fixes (8a62ae988a1c7, d82e7f2084dfe,
+  3c470249f35a3).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1. Affected users:** owners of the ThinkPad L14 Gen3 AMD, type
-21C5, a widely deployed business laptop.
-
-**Step 8.2. Trigger:** every resume from s2idle. It is deterministic.
-
-**Step 8.3. Severity:** MEDIUM-HIGH. There is a 7–10 s stall on every
-resume and keystrokes are lost. It is not a crash.
-
-**Step 8.4. Benefit vs risk**
-- Benefit: high for affected users.
-- Risk: near zero. It is data only, gated by DMI, and reuses a long-
-  proven workaround.
+- **8.1** Kernel users are not affected at all. kselftest users and CI
+  systems (KernelCI, LKFT) get regression coverage for a fix that is
+  already backported.
+- **8.2/8.3** No runtime failure mode. The test would only fail if the
+  backported fix were missing or regressed, which is its purpose.
+- **8.4** Benefit is moderate: it protects a fix to an unprivileged
+  write past the user buffer. Risk is close to zero, since only `tools/`
+  is touched and the test passes here.
 
 ## Phase 9: Synthesis
 
-**Step 9.1. Evidence**
-- For:
-  - A real, reproducible, user-reported bug, tested on hardware with
-    before/after numbers.
-  - Reviewed by the AMD and Lenovo engineers and the pdx86 maintainer.
-  - The sibling 21C6 entry is already in this tree, so 21C5 users of the
-    same model would otherwise be left out.
-  - Clean apply.
-- Against: none.
-- Unresolved: none of substance.
+**For:**
+- It is the matching test for a `Cc: stable` fix already in 7.3.y.
+- It applies cleanly, compiles and passes on this tree.
+- It cannot affect the running kernel.
+- 7.3.y already takes regression tests that go with fixes.
 
-**Step 9.2. Stable rules**
-1. Obviously correct and tested: PASS (A/B tested on 21C5S05800).
-2. Fixes a real bug that affects users: PASS (bugzilla 222070).
-3. Important issue: PASS. This is the hardware-quirk exception, and it
-   fixes a resume stall with lost input.
-4. Small and contained: PASS (+9 lines in one table).
+**Against:**
+- It fixes no bug, so on a strict reading of rule 2 it does not qualify.
+- The maintainer did not tag it for stable.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (checked by building and running
+   it here).
+2. Fixes a real bug: FAIL on its own. It is the test for a backported
+   fix.
+3. Important issue: PASS indirectly; the covered bug is an unprivileged
+   overrun of the user's buffer.
+4. Small and contained: PASS (one file, about 60 lines).
 5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
+6. Applies to this tree: PASS.
 
-**Step 9.3. Exception category:** hardware quirk/workaround for an
-existing driver.
+**Exception category:** none formally. It is a test that goes with a
+fix, which stable trees routinely take, 7.3.y included.
 
-**Step 9.4. Decision:** backport.
+**Decision:** The fix it covers is in this tree, the test passes here,
+and it has no runtime risk. Taking it gives kselftest users on 7.3.y a
+way to catch a regression of that fix.
 
 ## Verification
-- [Phase 1] Read all the tags. Two reviewers and the maintainer SoB;
-  `Closes:` bz 222070.
-- [Phase 2] Diff: one 9-line `fwbug_list[]` entry. Confirmed that
-  `quirk_s2idle_bug` sets `s2idle_bug_mmio`, which drives
-  `amd_pmc_skip_nvme_smi_handler()` (`pmc-quirks.c:375-399`).
-- [Phase 2] `grep DMI_PRODUCT_NAME "2..."`: no existing entry overlaps
-  "21C5".
-- [Phase 3] `git log -S'"21C6"'`: the entry came from 1a9452c428a6b,
-  first in v7.0. `git merge-base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git log -15` on the file: these are all standalone quirk
-  additions, so there is no prerequisite series.
-- [Phase 4] Read the 7-message thread from `b4 mbox`: the Mario/Mark
-  discussion, both R-b tags, and Ilpo applying it as 0a88f9fb4c33. No
-  NAK.
-- [Phase 4] Bugzilla 222070 via the REST API: 7–10 s stall on stock,
-  80–90 ms with the entry.
-- [Phase 5] `git grep`: the quirk functions are called from probe
-  (`pmc.c:925`) and the restore path (`pmc.c:836`).
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
-  (offset 8).
-- UNVERIFIED: commit 0a88f9fb4c33 is not in the local object store, so I
-  checked the lore patch (identical diff) rather than the upstream
-  commit object. I did not search the stable list archives separately.
+
+- [Phase 1] Parsed tags: only Link: and SoB; the Link: msgid marks it as
+  v1 2/6.
+- [Phase 2] Read the full diff: one new test function, include, and plan
+  count change, all in `statmount_test.c`.
+- [Phase 3] `git log -S` / `git show a522c991eb26a`: the fix (upstream
+  11eef75006819, `Cc: stable`, `Fixes: e52e97f09fb6`) is in this tree;
+  `git describe --contains` gives v7.3.4~240.
+- [Phase 3] `git log v7.3..HEAD --grep`: listmount and listns cursor
+  fixes present (b399a48c1ee79, d855919d745eb); none of the series
+  selftests present.
+- [Phase 3] `git show de48f2a93e4f2`: later upstream format fix touches
+  different lines; not a follow-up to this commit.
+- [Phase 3] Checked headers: `ARRAY_SIZE` in kselftest.h:64; STATMOUNT
+  macros in tools/include/uapi/linux/mount.h.
+- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: 14-message
+  thread, applied to vfs.fixes, reviews only on 1/3/5, cover letter tags
+  only the kernel fixes for stable, no NAKs.
+- [Phase 5] Read `prepare_kstatmount()` (fs/namespace.c:6048-6072) and
+  `STATMOUNT_STRING_REQ` (6042): EOVERFLOW for `bufsize <= sizeof(sm)`
+  on all three masks the test uses.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check`: rc=0. gcc
+  compile of the patched file: no warnings. Run under `unshare -Urm` on
+  7.3.4+deb14: 18/18 pass.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests`: 86 selftest
+  commits, including test additions that go with fixes.
+- UNVERIFIED: that the Debian 7.3.4+deb14 host kernel carries the exact
+  a522c991eb26a change (assumed from its v7.3.4 base). The verdict does
+  not rest on this; it rests on the code check in Phase 5 and the clean
+  apply.
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../filesystems/statmount/statmount_test.c    | 61 ++++++++++++++++++-
+ 1 file changed, 60 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index e662b123ecee5..1592a45315cb9 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -254,6 +254,15 @@ static const struct dmi_system_id fwbug_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "21C6"),
- 		}
- 	},
-+	/* https://bugzilla.kernel.org/show_bug.cgi?id=221273 */
-+	{
-+		.ident = "Thinkpad L14 Gen3",
-+		.driver_data = &quirk_s2idle_bug,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "21C5"),
+diff --git a/tools/testing/selftests/filesystems/statmount/statmount_test.c b/tools/testing/selftests/filesystems/statmount/statmount_test.c
+index 60c2c544db6a4..2947546a93673 100644
+--- a/tools/testing/selftests/filesystems/statmount/statmount_test.c
++++ b/tools/testing/selftests/filesystems/statmount/statmount_test.c
+@@ -7,6 +7,7 @@
+ #include <sched.h>
+ #include <fcntl.h>
+ #include <sys/param.h>
++#include <sys/mman.h>
+ #include <sys/mount.h>
+ #include <sys/stat.h>
+ #include <sys/statfs.h>
+@@ -578,6 +579,63 @@ static void test_statmount_string(uint64_t mask, size_t off, const char *name)
+ 	free(sm);
+ }
+ 
++/*
++ * A string request needs a buffer that is larger than the fixed part of
++ * struct statmount. That's true even if the string turns out to be empty
++ * since the empty string itself is placed past the fixed part.
++ */
++static void test_statmount_string_short_buffer(void)
++{
++	const struct {
++		uint64_t mask;
++		const char *name;
++	} reqs[] = {
++		{ STATMOUNT_FS_TYPE,	"fs type" },
++		{ STATMOUNT_FS_SUBTYPE,	"fs subtype" },
++		{ STATMOUNT_MNT_UIDMAP,	"mount uidmap" },
++	};
++	const size_t sizes[] = { 0, 1, 100, sizeof(struct statmount) - 1,
++				 sizeof(struct statmount) };
++	long page = sysconf(_SC_PAGESIZE);
++	unsigned char *map;
++	size_t i, j;
++	int ret;
++
++	map = mmap(NULL, 2 * page, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (map == MAP_FAILED) {
++		ksft_test_result_fail("mmap: %s\n", strerror(errno));
++		return;
++	}
++
++	/* Anything written past the end of the buffer faults. */
++	if (mprotect(map + page, page, PROT_NONE)) {
++		ksft_test_result_fail("mprotect: %s\n", strerror(errno));
++		goto out;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(reqs); i++) {
++		for (j = 0; j < ARRAY_SIZE(sizes); j++) {
++			/* The buffer ends right at the guard page. */
++			struct statmount *sm = (void *)(map + page - sizes[j]);
++
++			errno = 0;
++			ret = statmount(root_id, 0, 0, reqs[i].mask, sm,
++					sizes[j], 0);
++			if (ret != -1 || errno != EOVERFLOW) {
++				ksft_test_result_fail("statmount %s with %zu byte buffer: %s\n",
++						      reqs[i].name, sizes[j],
++						      ret ? strerror(errno) : "success");
++				goto out;
++			}
 +		}
-+	},
- 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/4434 */
- 	{
- 		.ident = "Lenovo Yoga 6 13ALC6",
++	}
++
++	ksft_test_result_pass("statmount string short buffer\n");
++out:
++	munmap(map, 2 * page);
++}
++
+ static void test_listmount_tree(void)
+ {
+ 	ssize_t res;
+@@ -869,7 +927,7 @@ int main(void)
+ 
+ 	setup_namespace();
+ 
+-	ksft_set_plan(17);
++	ksft_set_plan(18);
+ 	test_listmount_empty_root();
+ 	test_statmount_zero_mask();
+ 	test_statmount_mnt_basic();
+@@ -884,6 +942,7 @@ int main(void)
+ 	test_statmount_string(all_mask, str_off(mnt_root), "mount root & all");
+ 	test_statmount_string(all_mask, str_off(mnt_point), "mount point & all");
+ 	test_statmount_string(all_mask, str_off(fs_type), "fs type & all");
++	test_statmount_string_short_buffer();
+ 
+ 	test_listmount_tree();
+ 	test_statmount_by_fd_unmounted();
 -- 
 2.53.0
 
