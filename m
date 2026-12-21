@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873674;
-	b=OUYBjhGHV53bjQzdzZLa+QL/vqmS9yacBmyHyzMwtY0byQTdhZoNG9H+R0O+/lRHtJTV
-	 +yzglZ3Bmn6KIwuzMJT8lLQ7XTbVNo3F9+tFzvUg0x6QHFBpkRUynyl3dvH2ljQzWxWYQ
-	 vIcTzB7vBmKDe1wE8v9VSU4XgUVcIdPbBnoLIwTLYL93NrKgIoZw471m6E/CjhIgd8IMm
-	 aYyhXKB1mfLgnOB/KUKjR7QiMtB02jj3gs/xanq6oQFm9p6kyPBztQNQrkvz3uQCZs8cP
-	 jCApCe2D4IW1wjPsOk1B0GH78UrnmiTLdGrjcM9+wcZatUoUkqkX1/ETAtRwMK33Wsg==
+	t=1797873680;
+	b=MJZvA6MmJqwAAtSlnHvFO61BjznINwexM0bCYoqTZ3OCLF1ppCv6NjqiAvTuDWp/XOIO
+	 zOZ/K10+DuheRy+aDF4ijPJEo9syQ14nVfGiQyOjvLb+JnmhKvIKqMYlTEuFe9KBLgpBx
+	 nkv7KijMNg11JeAxExqgGeBdyYofM02XPh33to4Ij3U9T0Mhhwi0/SxlOArk/qAYI1qq9
+	 mT0hZKZvN1NZd9XgXJA1iuvd+vA5YI33zPc9+7C7u8cuxscA3wSC4QUi+KwQDTmF93WTA
+	 BJ3IXcLtToqBpr76djZ4ilkpUrd9fAyjw7FLYf7Ie4gUMiD7EdbG/sWE4msxUnENFKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
-	b=YBD1mcuNa/EHlG7e6DkERai7l+Gl+JUwFdzjsovjaOGLuTvUAZMfM7Ob2fC6vk2V3Dr0
-	 Y/WHcmD5jDLna59IajK1rTqbukKekuMeRaKTBmLL8p2nxmFXFrk+gQeY+4tgmFnyeH6c0
-	 OnMOiuDbzA0wGIbtaFc7/s5u+C2w2XL+wUBSQDAr5gsMXCGRebehouxbnt70wRlQwiIMf
-	 bx+BStIILj+DTf1FG1P2S/hQsEYxKkMz8oIaQcUiPnAI+8h4Z82QmtImMTNIA/iEOStt3
-	 qqsJ4XhT3UturyTZk9qPKFATkUAYglIDoT2QMf+y21/1v3rGo6StK4Q/owHetIVJDaw==
+	bh=6JRDwuH9oiqQbToSFpAUvcojwfPutVpeCPMry0aiQzY=;
+	b=5rSaBed20Apg09Evj5dNwJkgoITWyxMElS6XW4yEvnj9anbsJ9i7YCbBihW0+8rb3AJG
+	 +FRZfRs7xN4SRGo/6oo8Gmkf3Z0Huc4uR16d5smA4+v2t6P/+earDorvK1sf07EaAljCi
+	 SF9kjST6qF7K6iW+9fvuWjIXyqpr+k9lZR9YOVQIZjIcWcqluaji0TnM7ajM1iAkBERL9
+	 5BhF1VgdLqVCfaXMqpOrmjxMVFemTR6dJk8L05wj8FgJJYqez3nmQSX0Q71+OBwuBKII3
+	 6NHrSHrOWmRHtld0W7JRrhS5BVB+BtWH/fOekcAHtIOk99JaWIAaBC7LwR8u0Au1UPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIbSzz6T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C3607D6F7;
-	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F6D60A2BCC;
+	Mon, 21 Dec 2026 17:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835A1F000E7;
-	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIbSzz6T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3531F1F000D9;
+	Mon, 21 Dec 2026 17:21:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873674;
-	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
+	s=k20260515; t=1797873680;
+	bh=6JRDwuH9oiqQbToSFpAUvcojwfPutVpeCPMry0aiQzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTxQLV3QR9NCBjYdR2FP54bZD+b5iNu/Y/Z/SyDB+uZRIMMJNcgO8oxAh+z7PkYoe
-	 X/9FEFVSNE7pnpzODZNwr9v/TBn152HclgpniKE+J7bCDfFP7ltwJxX56iHpJiCGH2
-	 xIHG2lKyvukL/hN93StFj8dWc9haYI/YNvQ31iH4yLzbVIvqasp1KxQmLNM2aXhJXe
-	 jiV23IJJB1NYhegPwbfJ8z5XGAsPi4s1h2N7cWFcPpTE7SSIDOFajG1qRaXZ4T6dQh
-	 RYLCyfRGI+hXGpgG6vdJQTrjqhaF0er6Ubc5xh2e0vcZujX9OIKEDLhfNGqtYeDmdH
-	 e9Q/No1mnnwIQ==
+	b=mIbSzz6Tq+o7oLGaVSNvk9GvaF+MHL7ySnf+oLNgg3vmF+aLWYTRBcYDZ1EArn6sU
+	 Suy047ZYWG6fXNg8lsI9UHL5VjQ3vomZwOISWUFF4mUTF9Dwls67W0jP8m2SJqYllj
+	 eMV/SlM4bXPjib1FfgEYGzJ1yMgwu3onUB2pnRmqWp3GSaTedlwroQB+JOWDyfN2/m
+	 GjtNpjs03bq7hVZ6DX3mj7Q314+dnT23YKIT+MYNKrzvnjbPmSELpKq3JlafN2d8FA
+	 1cqWcRsClinD3JxNvCwF5Y8lnZENzRy76L/r9nAzdrweUmj14cKg7UZjEoLoOgp3UP
+	 2hUYEP5UDEvjQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	magnus.damm@gmail.com,
+	linux-renesas-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: detect BT HID activity from scoreboard
-Date: Mon, 21 Dec 2026 11:52:54 -0500
-Message-ID: <20261221171316.1184659-259-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] soc: renesas: Kconfig: Enable ICU support for RZ/G3E and RZ/V2N
+Date: Mon, 21 Dec 2026 11:52:57 -0500
+Message-ID: <20261221171316.1184659-262-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,310 +70,242 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-[ Upstream commit 98ded88f18c0012d213351e01c4fc83aebb59be6 ]
+[ Upstream commit a251a759b52082627f2e78068560e29765de1ae7 ]
 
-The BT scoreboard reports HID activity on a dedicated bit, but the
-driver only mirrored the A2DP, PAN and HFP activity bits into the BT
-link info. HID was therefore never marked present, so coexistence
-decisions that depend on an active HID device treated it as absent.
+Explicitly select the RZ/V2H ICU driver for RZ/G3E and RZ/V2N, as GPIO
+and IRQ interrupts are routed through the ICU block on these SoCs.
 
-Read the HID activity bit alongside the other profile bits so that an
-active HID link is reflected in the BT link state.
-
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-13-pkshih@realtek.com
+Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Link: https://patch.msgid.link/20260925224927.14951-1-prabhakar.mahadev-lad.rj@bp.renesas.com
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `98ded88f18c0` to the checked-out **Linux
-v7.3.6** tree (`1a0388846138e`). When a Bluetooth scoreboard update is
-the only indication that HID became active, this driver can select the
-idle coexistence policy for an active HID link. The two-line patch
-applies cleanly and corrects that decision. A local test also confirmed
-the reverse transition: clearing the HID bit restores the idle policy.
+# Should a251a759b5208 ("soc: renesas: Kconfig: Enable ICU support for
+RZ/G3E and RZ/V2N") go to v7.3.6?
 
-### Phase 1 — Commit message
+Yes. It is a two-line Kconfig fix that adds a missing `select`. Without
+it, an arm64 config that enables RZ/G3E or RZ/V2N but not RZ/V2H(P)
+builds a kernel whose pinctrl/GPIO driver never probes on those boards.
+The ICU driver, the ICU DT nodes and the pinctrl dependency on the ICU
+are all already in this tree.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: coex`. The verb is “detect.” The
-intent is to recognize Bluetooth HID activity reported by the
-scoreboard. |
-| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The only other
-trailer is the `Link:` to the [original submission](https://patch.msgid.
-link/20260916072238.62574-13-pkshih@realtek.com). |
-| 1.3 Body | The author identifies a missing profile bit in scoreboard
-decoding. The claim that HID was “never marked present” applies
-specifically to that path. The local Bluetooth-info message handler
-independently sets `hid->exist` from `btinfo.lb2.hid`. The message gives
-no affected release, trace, or observed peripheral symptom. [Bluetooth-
-info parser](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9068) |
-| 1.4 Hidden fix | This corrects an existing policy input. The tree
-already implements HID-specific coexistence actions and already consumes
-the field this patch updates. [Policy selection](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:6744) |
+## Phase 1: commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** `soc: renesas: Kconfig:`; verb "Enable"; adds a
+  missing Kconfig select of the ICU irqchip driver for two SoCs.
+- **1.2 Tags.**
+  - Author SoB: Lad Prabhakar (Renesas).
+  - Reviewed-by and committer SoB: Geert Uytterhoeven, the Renesas SoC
+    maintainer.
+  - Link: patch.msgid.link/20260925224927.14951-1-...
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** On these SoCs, GPIO and IRQ interrupts are routed
+  through the ICU, so the ICU driver must be selected. The message gives
+  no symptom.
+- **1.4 Hidden fix.** Yes. It is phrased as "enable", but it fixes a
+  missing dependency: the hardware cannot route GPIO/IRQ interrupts
+  without the ICU driver.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
-with **2 additions and 0 deletions**. The two hunks touch `enum
-btc_b2w_scoreboard` and `_update_bt_scbd()`. |
-| 2.2 Before and after | The first hunk names bit 23 `BTC_BSCB_HID_ACT`.
-The second assigns its Boolean value to `bt_2g->hid_desc.exist`
-alongside A2DP, PAN, and HFP. Previously, a scoreboard refresh preserved
-whatever HID value was there before. [Local decode
-site](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7884) |
-| 2.3 Mechanism | This is a stale-state bug in the normal update path.
-It works in both directions: the driver can miss HID activation or
-retain HID after the scoreboard reports inactivity. |
-| 2.4 Quality | The assignment follows the three neighboring decoders.
-It adds no allocation, lock, I/O, or interface change. The material risk
-is that a stale scoreboard with bit 23 clear can overwrite HID state
-previously learned from Bluetooth-info. |
+## Phase 2: diff
 
-### Phase 3 — Git history
+- **2.1 Inventory.** One file, `drivers/soc/renesas/Kconfig`, +2/−0.
+  `select RENESAS_RZV2H_ICU` is added to `ARCH_R9A09G047` and
+  `ARCH_R9A09G056`.
+- **2.2 Before and after.**
+  - Before: `RENESAS_RZV2H_ICU` is only selected by `ARCH_R9A09G057`.
+  - After: G3E and V2N select it too, matching what G057 already does.
+- **2.3 Mechanism.** Kconfig dependency fix. `RENESAS_RZV2H_ICU` is
+  `bool "..." if COMPILE_TEST` with no default, so a normal user cannot
+  enable it by hand.
+  - In this tree, the pinctrl node in `r9a09g047.dtsi` and
+    `r9a09g056.dtsi` has `interrupt-parent = <&icu>`.
+  - `rzg2l_gpio_register()` returns `-EPROBE_DEFER` when
+    `irq_find_host()` finds no ICU domain, and `rzg2l_pinctrl_probe()`
+    passes that up. With no ICU driver, pinctrl defers forever and every
+    device that needs pinmux or GPIO waits on it.
+  - DMAC request routing (`rzv2h_icu_register_dma_req`) also silently
+    falls back to an empty inline stub.
+- **2.4 Quality.** Obviously correct: it copies the existing G057 line.
+  The selected symbol has no `depends on`, and it only selects
+  `GENERIC_IRQ_CHIP` and `IRQ_DOMAIN_HIERARCHY`, so no unmet-dependency
+  warnings are possible. Regression risk is close to zero.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `04e91bb237a43` added PAN and HFP alongside A2DP.
-`36f90091ee57d` established the current per-radio assignments. Both
-first appeared in the v7.3 development cycle and are ancestors of this
-checkout. That dates the current code layout. The first firmware release
-to report HID in bit 23 is unverified. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. Blame and the
-introducing diffs establish the history of the neighboring assignments.
-|
-| 3.3 Related changes | Local history includes `cf7f33eb04618` for
-Bluetooth-info parsing and `dd7e70e76bf63` for profile-based low-power
-control. Neither decodes scoreboard HID. The candidate was submitted as
-patch 12/15. |
-| 3.4 Author | Ching-Te Ku regularly contributed to this code, including
-both changes above. `MAINTAINERS` names the second signatory, Ping-Ke
-Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:23045) |
-| 3.5 Dependencies | The local tree supplies every field and function
-the patch needs. A later upstream change, `d6c34b67ad5c1`, repairs
-scoreboard acquisition on non-firmware-event paths. That change is
-absent locally. It matters for the stale-cache risk, but the HID decode
-works independently on an incoming scoreboard event. |
+## Phase 3: git history
 
-### Phase 4 — Mailing list
+- **3.1 Blame.** The G057 select came from 0d7605e75ac2d (ICU driver,
+  v6.13 merge window, irq-core-2024-11-18). The G047/G056 entries never
+  had the select.
+  - RZ/G3E driver support is 399b279998523 (irq-drivers-2025-03-23,
+    v6.15); its DT node is b7509775670d6 (v6.16 cycle).
+  - RZ/V2N driver support is 8d4c354bef3cc (irq-drivers-2026-02-09,
+    v7.0); its DT node is b449dbc0bb030 (v7.0 cycle).
+- **3.2 Fixes: tag.** None. The bug is effectively present since the ICU
+  DT node landed for each SoC, and both are in v7.3.
+- **3.3 Related changes.** The sibling commit 1bea7e94bf09e ("Enable ICU
+  support on RZ/N2H") made the same kind of change for RZ/N2H. This
+  patch is standalone, not part of a series.
+- **3.4 Author.** Lad Prabhakar is a Renesas engineer and a regular
+  contributor to the rzv2h ICU driver and the RZ SoC code.
+- **3.5 Dependencies.** None. Both selected and selecting symbols exist
+  in this tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1. The retrieved thread contains the maintainer’s
-series-application reply. It contains no patch-specific objection, test
-report, or stable nomination. [Original
-patch](https://lore.kernel.org/linux-
-wireless/20260916072238.62574-13-pkshih@realtek.com/) |
-| 4.2 Participants | Ping-Ke Shih submitted the patch to `linux-
-wireless@vger.kernel.org`, copying Ching-Te Ku. The maintainer’s sign-
-off and reply establish involvement. The patch carries no separate
-`Reviewed-by:` or `Tested-by:` trailer. |
-| 4.3 Bug report | The linked message is the patch itself. Archive
-searches located the patch and series discussion. A separate user
-report, affected-user count, or measurement of HID disruption remains
-unverified. |
-| 4.4 Series | The cover letter identifies RTL8922DE coexistence as the
-series focus. Patch 11 changes per-band Hi-LNA handling and patch 13
-checks firmware statistics. The HID patch applies and builds
-independently of both. [Series cover
-letter](https://lore.kernel.org/linux-
-wireless/20260916072238.62574-1-pkshih@realtek.com/) |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject,
-`BTC_BSCB_HID_ACT`, and the HID-scoreboard description returned no
-matches. |
+## Phase 4: mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Thread.** `b4 dig` found a single v1 with one reply. Geert gave
+  his Reviewed-by and said he would queue it in renesas-devel for v7.4,
+  not as an urgent fix. No NAKs and no stable nomination.
+- **4.2 Recipients.** Geert, Magnus Damm, linux-renesas-soc, LKML, Biju
+  Das and Fabrizio Castro (author of the ICU driver).
+- **4.3 Bug report.** None exists; the issue was found by the vendor.
+- **4.4 Series.** Standalone.
+- **4.5 Stable discussion.** No stable-list search was run (UNVERIFIED).
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `_update_bt_scbd()` is the sole modified
-function. It updates the selected Bluetooth radio’s 2.4 GHz link
-information. [Function body](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7808) |
-| 5.2 Callers | There are three direct callers. `rtw89_btc_c2h_handle()`
-handles a Bluetooth scoreboard event, `btc_fw_event()` reconciles
-firmware report readback, and `_run_coex()` refreshes cached state
-during initialization or radio-state changes. [Event
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9809) · [Report
-readback](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:3599) · [Initialization
-and radio state](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8476) |
-| 5.3 Callees | The function can call `_reset_btc_var()` when Bluetooth
-re-enables and calls `_update_bt_ctrl_lps()` after decoding. The latter
-checks A2DP, HFP, and PAN. The verified HID effect is in coexistence
-policy selection. [Low-power control](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7779) |
-| 5.4 Reachability | Firmware work dispatches the scoreboard event to
-`rtw89_btc_c2h_handle()`, which decodes it and calls `_run_coex()`. In
-the 2.4 GHz station path, `_action_by_bt()` can dispatch an HID-only
-profile to `_action_bt_hid()` and an empty profile to
-`_action_bt_idle()`. Those actions program coexistence policy. This is
-an ordinary device-event path. [Firmware dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:9144) · [Station
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8604) · [HID
-action](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:5846) |
-| 5.5 Sibling patterns | The scoreboard uses the same Boolean assignment
-for the three neighboring profiles. The separate Bluetooth-info parser
-updates all four, including HID. This explains why the fault depends on
-which report supplies the latest state. |
+## Phase 5: code semantics
 
-### Phase 6 — Applicability to this checkout
+- **5.1–5.3 Affected code.** `irq-renesas-rzv2h.c` matches both
+  `renesas,r9a09g047-icu` and `renesas,r9a09g056-icu` in this tree.
+  Users of the ICU:
+  - the pinctrl-rzg2l GPIO irqchip, whose parent domain is the ICU;
+  - rz-dmac, via `.icu_register_dma_req`.
+- **5.4 Reachability.** The failure happens at boot, on every boot of an
+  affected board with an affected config.
+- **5.5 Similar cases.** `ARCH_RZG2L` selects `RENESAS_RZG2L_IRQC` the
+  same way, and RZ/N2H got the same fix in 1bea7e94bf09e.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
-Makefile reports `7.3.6`. The local scoreboard block updates A2DP, PAN,
-and HFP and omits HID. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. The second moved by 71 lines with intact
-context. Both the original and patched `coex.c` compiled as kernel
-objects against the local v7.3.6 build headers. |
-| 6.3 Equivalent fix | Inspection of the decoder and path-limited
-history found no equivalent scoreboard assignment. Bluetooth-info can
-supply HID state separately, but it cannot correct the decision made on
-a scoreboard-only transition. |
+## Phase 6: this tree
 
-### Phase 7 — Subsystem
+- **6.1 Present?** Tree is v7.3.6. `ARCH_R9A09G047` and `ARCH_R9A09G056`
+  lack the select; the ICU driver, the DT nodes and the pinctrl
+  dependency on the ICU are all present.
+- **6.2 Applies?** `git apply --check` succeeds, both hunks at an 8-line
+  offset.
+- **6.3 Already fixed?** No other fix for this is in the tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Realtek Wi-
-Fi/Bluetooth radio coexistence. The local tree includes RTL8922DE
-support, the hardware named in the series. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
-| 7.2 Activity | The latest 20 local rtw89 commits show active
-maintenance, including coexistence, firmware parsing, USB, and Kconfig
-fixes. The recent local `coex.c` GPIO-MUX fix touches a different part
-of the file. |
+## Phase 7: subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** Renesas arm64 SoC Kconfig, which is PERIPHERAL (platform-
+  specific).
+- **7.2** An actively developed SoC family.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of scoreboard-capable rtw89 hardware whose
-Bluetooth firmware reports HID activity in bit 23. The RTL8922D chip
-data enables scoreboard support. [Chip data](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3777) |
-| 8.2 Trigger | A scoreboard reports a different HID state from the
-cached one, and coexistence policy consults the profile before a
-separate Bluetooth-info update corrects it. The event comes from
-firmware. Field frequency and direct unprivileged control were not
-established. |
-| 8.3 Severity | **MEDIUM, functional.** A focused test reproduced idle
-policy for an HID-only report, plain A2DP policy for an A2DP-plus-HID
-report, and retained HID policy after HID cleared. The patch corrected
-all three. Physical input loss or latency was not measured. |
-| 8.4 Balance | **Moderate benefit, low risk.** The change corrects a
-reproducible policy error in two lines. The main caveat is the local use
-of cached scoreboard data on radio-state changes. Firmware coverage and
-hardware behavior on that path remain unverified. |
+## Phase 8: impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected.** Users of RZ/G3E or RZ/V2N boards whose config
+  leaves out `ARCH_R9A09G057`. Defconfig users are not affected, because
+  every `ARCH_R9A09G0*` defaults to y under `ARCH_RENESAS`. Trimmed
+  product or BSP configs are the case that breaks.
+- **8.2 Trigger.** Every boot with such a config. The user cannot work
+  around it without enabling `COMPILE_TEST` or an unrelated SoC.
+- **8.3 Severity.** HIGH for affected boards: pinctrl never probes, so
+  there are no GPIOs or GPIO interrupts and every pinctrl consumer
+  defers forever. DMA request routing also silently does nothing.
+- **8.4 Benefit vs. risk.** The benefit is moderate (a narrow
+  population, but a total functional failure for it). The risk is very
+  low: a two-line `select` with no dependencies, and no change for
+  configs that already build the ICU.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the local omission, reachable policy consumer,
-reproduced wrong actions, clean application, and successful compilation.
-**Against:** a clear bit can replace an earlier Bluetooth-info value
-even when the cached scoreboard is stale. **Unresolved:** firmware
-coverage, event frequency, and end-user symptom severity. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for the decode and
-policy dispatch in a focused software test. **2. Real bug — PASS**
-because valid scoreboard data produces the wrong driver action. **3.
-Important issue — PASS** as a functional hardware-policy error of medium
-severity. **4. Small and contained — PASS**, two additions in one file.
-**5. No new feature or API — PASS**, existing HID state and policy. **6.
-Applies locally — PASS**, clean application and object build. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This is a correction to an
-existing driver’s interpretation of hardware state. |
-| 9.4 Decision basis | The demonstrated benefit is correct coexistence
-policy selection on a valid scoreboard event. That is sufficient to
-backport the patch to this tree without assuming a crash, a security
-impact, or a particular peripheral symptom. |
+## Phase 9: synthesis
 
-### Verification
+**For:**
+- It fixes a real missing dependency that leaves pinctrl/GPIO unable to
+  probe on G3E/V2N-only configs.
+- The ICU symbol cannot be enabled manually without `COMPILE_TEST`.
+- Two lines, the same pattern as the G057 entry, reviewed by the
+  maintainer, and applies cleanly.
+- Kconfig dependency fixes are an accepted stable category.
 
-- **Phase 1.** Located the commit by its message ID in path-limited
-  upstream history. `git show` confirmed the author, subject, body, and
-  three trailers.
-- **Phase 2.** `git diff-tree`, blob comparison, and `--numstat`
-  confirmed the supplied preimage and postimage, both hunks, and the
-  `+2/−0` scope.
-- **Phase 3.** Blamed the enum, profile assignments, Bluetooth-info
-  writer, and HID policy reader. Inspected the introducing commits, file
-  history, author history, and `MAINTAINERS`. Release-tag ancestry
-  checks dated the current layout to v7.3. `git show` and ancestry
-  checks confirmed the later non-event scoreboard fix is absent from
-  `HEAD`.
-- **Phase 4.** Ran `b4 dig` in its default, revision, recipient, and
-  mbox modes. Read the cover letter, patch, and series reply. Direct web
-  and HTML archive fetches failed, including with HTTP 403. The mbox was
-  retrieved successfully, and public-inbox searches returned the
-  wireless series and no matching stable discussion.
-- **Phase 5.** Used `git grep` and source inspection to trace all three
-  direct callers, firmware dispatch, the separate HID writer, and the
-  policy branches. Semcode was unavailable.
-- **Phase 6.** Verified the tag, Makefile version, and local decoder.
-  Ran `git apply --check --verbose`, applied the patch to a temporary
-  copy, and built the original and patched `coex.o`. The checkout’s
-  `.config` disables rtw89, so these were explicit object builds.
-- **Phase 7.** Checked the driver Kconfig, RTL8922D scoreboard
-  capability, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Compiled and ran the actual profile assignments and
-  `_action_by_bt()` dispatch in a host test with stubbed hardware
-  actions. It exercised all 16 combinations of HID, A2DP, PAN, and HFP
-  with both prior HID values. **Stale HID results fell from 16/32 to
-  0/32.** The three sibling profiles decoded correctly in both versions.
-  These counts describe test cases, not field incidence.
-- **Phase 9.** Compared the results with the checked-out stable rules.
-  On-device behavior, firmware-by-firmware bit support, and peripheral
-  latency remain unverified.
+**Against:**
+- No Fixes:, no bug report, and the maintainer queued it for the next
+  merge window rather than as a fix.
+- Defconfig users are unaffected.
+
+**Stable rules checklist:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS |
+| 2 | Fixes a real bug | PASS (missing select leads to pinctrl probe
+deferral) |
+| 3 | Important issue | PASS (affected boards lose pinctrl/GPIO
+entirely), though for a narrow set of configs |
+| 4 | Small and contained | PASS (+2 lines) |
+| 5 | No new features | PASS |
+| 6 | Applies to this tree | PASS (verified) |
+
+**Exception category:** build/Kconfig dependency fix.
+
+## Verification
+
+- [Phase 1] Read the commit message and tags of a251a759b5208 in
+  origin/master (next-20261030).
+- [Phase 2] Read the diff (+2 select lines). Confirmed in
+  `drivers/irqchip/Kconfig:323` that `RENESAS_RZV2H_ICU` is promptable
+  only under `COMPILE_TEST`, has no default, and selects only
+  `GENERIC_IRQ_CHIP` and `IRQ_DOMAIN_HIERARCHY`.
+- [Phase 2] `git grep RENESAS_RZV2H_ICU`: the only selector in this tree
+  is `ARCH_R9A09G057`.
+- [Phase 2] `include/linux/irqchip/irq-renesas-rzv2h.h`: the DMA req/ack
+  helpers become empty inline stubs when the symbol is off.
+- [Phase 2] `pinctrl-rzg2l.c:3191-3194`: `irq_find_host()` returning
+  NULL gives `-EPROBE_DEFER`. Lines 3332-3334: the probe passes that
+  error up.
+- [Phase 3] `git blame`: the G057 select came from 0d7605e75ac2d. `git
+  describe --contains` dated the G3E/V2N driver support and DT nodes as
+  listed in Phase 3, all before v7.3.
+- [Phase 3] Looked at the sibling commit 1bea7e94bf09e (RZ/N2H ICU
+  select).
+- [Phase 4] `b4 dig -c` and `-a`: one revision, v1. `b4 dig -m`: Geert's
+  Reviewed-by, queued for v7.4 via renesas-devel, no objections, no
+  stable request.
+- [Phase 5] DT check: the pinctrl nodes in `r9a09g047.dtsi` and
+  `r9a09g056.dtsi` use `interrupt-parent = <&icu>`, and the ICU driver
+  matches both compatibles. Boards that use these SoCs:
+  r9a09g047e57-smarc and r9a09g056n48-rzv2n-evk.
+- [Phase 6] `git describe HEAD` = v7.3.6; current Kconfig lacks both
+  selects; `git apply --check` succeeds.
+- UNVERIFIED: I could not run a Kconfig-only reproduction, because an O=
+  build from this worktree is refused while the source tree is not
+  clean. The claim that the ICU symbol drops out when G057 is off rests
+  on reading the Kconfig: it has no default and G057 is its only
+  selector.
+- UNVERIFIED: no stable-list search was run.
+- UNVERIFIED: no runtime boot test showing the pinctrl deferral; it is
+  inferred from reading the code.
+
+The fix is two lines, obviously correct, and applies cleanly. It
+restores working pinctrl/GPIO on RZ/G3E and RZ/V2N configs that leave
+out RZ/V2H(P), with essentially no regression risk.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
+ drivers/soc/renesas/Kconfig | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 5ef548339d2ad..8962b46dfe91b 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -517,6 +517,7 @@ enum btc_b2w_scoreboard {
- 	BTC_BSCB_BT_CONNECT_56G = BIT(17),
- 	BTC_BSCB_BT_LNAB0_56G = BIT(18),
- 	BTC_BSCB_BT_LNAB1_56G = BIT(19),
-+	BTC_BSCB_HID_ACT = BIT(23),
- 	BTC_BSCB_BT_15DOT4 = BIT(24),
- 	BTC_BSCB_BT_PROTECT = BIT(27),
- 	BTC_BSCB_PAN_ACT = BIT(28),
-@@ -7897,6 +7898,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
- 		bt_2g->a2dp_desc.exist = !!(val & BTC_BSCB_A2DP_ACT);
- 		bt_2g->pan_desc.exist = !!(val & BTC_BSCB_PAN_ACT);
- 		bt_2g->hfp_desc.exist = !!(val & BTC_BSCB_HFP_ACT);
-+		bt_2g->hid_desc.exist = !!(val & BTC_BSCB_HID_ACT);
- 
- 		bt->lna_constrain = 4 + !!(val & BTC_BSCB_BT_LNAB0) +
- 				    !!(val & BTC_BSCB_BT_LNAB1) * 2;
+diff --git a/drivers/soc/renesas/Kconfig b/drivers/soc/renesas/Kconfig
+index eb8ac0d47d9d4..7036e506ddaa3 100644
+--- a/drivers/soc/renesas/Kconfig
++++ b/drivers/soc/renesas/Kconfig
+@@ -410,6 +410,7 @@ config ARCH_R9A09G011
+ config ARCH_R9A09G047
+ 	bool "ARM64 Platform support for R9A09G047 (RZ/G3E)"
+ 	default y if ARCH_RENESAS
++	select RENESAS_RZV2H_ICU
+ 	select SYS_R9A09G047
+ 	help
+ 	  This enables support for the Renesas RZ/G3E SoC variants.
+@@ -417,6 +418,7 @@ config ARCH_R9A09G047
+ config ARCH_R9A09G056
+ 	bool "ARM64 Platform support for R9A09G056 (RZ/V2N)"
+ 	default y if ARCH_RENESAS
++	select RENESAS_RZV2H_ICU
+ 	select SYS_R9A09G056
+ 	help
+ 	  This enables support for the Renesas RZ/V2N SoC variants.
 -- 
 2.53.0
 
