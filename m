@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874687;
-	b=YWTnAxhFeKNhChCbowRhnSxexW5PuWCpcflCTk/DXXiJnRONuSq5LkmmwkfZ0A+1SS9P
-	 ik9kpFcx7x5dlih7zpGm8wnT6nqT/NYb2thhniMiQ6dUKjRnGQ/pxpLsYkPH7Je1SKCuu
-	 Dkjrsqg0KocItvzpjEFdOVsnvElcOpGpNS+3YahJqTBvmIwVSNaw6zxBTxyRLxe4yKoiA
-	 dCe0V9U8C+jgLqIKH/7pI7cab4kslWXcBjPCS0Z5B2omgrljZu/vPcK9GyBkZ854MPOsI
-	 AjM/8MsuOOOTdw8mNST44u2g69+WHFt7oEd5PhSTePBYMnbmtlADiL1Rw/B+YgMbzVQ==
+	t=1797874695;
+	b=DngPMF9OfclytSxsWTL2Rh1Oj2ErAuMlar23y7ywYSzEIUHK+K0s2JjGgQVn6P5FRJRq
+	 fPgxOA4Az5UgCZdPkQv8t4oP6mIXGR62zqLn8l/ahAKOzrk8ves4isulfPXuQN4L1f9G8
+	 BjczY9DK/KUzDZCB7dRj8pJwa9Y2syuBedi+lOI+qWtbWPog+HbDHnsdKYgN58h4WYvdI
+	 JwqO9xGlxjpxPfGKgDxpzfr2gtutj5rta5eVDVcN0+APYI1KEAv0jOPynHaaVXR3r44yb
+	 Aim9xmVfkj4Nm+XD8vMhG8HOT5Q/BlRpSWZTJyYFBWyuT+tvYDa8gUuJYN6eCsc6a9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874695;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
-	b=qUJoKZIcy+hLZWIKNZ8F/EumwhyxKTlN/OeEFFqRqVrdRhlE+ApRHBfU1XKgGuJ0ePJ/
-	 WYVRw4nw3vAPHae3QS1Eyn4H5EjqlMeLSXJlwIOnsqTeksaVGtg9UPPTNdbZs4UyajjXp
-	 R1KQWEHZV1ZXlzbKL3D9cmWZHwNxtdebQ/WduZFctExgyUMFxa5MIOeL2pvXsPONb9o6y
-	 hOiDTpiNyL61m1NHSRpjM8FodIxtGNR97SzK7M2Vetu+dbeR2TSS6lkpWrtXXVWpp4jem
-	 kODmefndoeaTxvSgoi7MuWA+k9aCNc+gBT2rocYkPoV/OO2FkZjzjYU9G7QLyGylNVA==
+	bh=hy1DPDLcEHd4yj3axQLBO5aTn/82xb2nSACZZwYMDsQ=;
+	b=zCAdDAv83AThJmDiIUlnQ5pxue/UDI3Af5P0vtYvbXp1n3xRFhcuE9Q0KdG6Zii1linc
+	 TqRck7KTfpx/cPwh2w7T29QQSv77eOKZxm/f7vH5e/J2Q//UU1vftuGH+VHhdMKjY6KuQ
+	 AyCr4FMJiSUO7A1ZmTq+KN8QPrGfDT7/TbWcsep7paPsHzclLF2nYpcO1Jdn1g1ZvBAiP
+	 QpVHum8bqvCY8l4O6jRxojK0tbGWq3CunVvX3r79ilZUiRxAV24rYQPh1nth93DRK/hO8
+	 aHhYkUqym4Bbjp/AglXJr0FpPkz9yrmOyXqJzPDphLO4LiHxXEFLG7zZwu01HmzqzuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHWqcnJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTriwzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A65606F9FC;
-	Mon, 21 Dec 2026 17:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A78606B98C;
+	Mon, 21 Dec 2026 17:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHWqcnJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA3711F000E7;
-	Mon, 21 Dec 2026 17:38:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTriwzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647221F000DC;
+	Mon, 21 Dec 2026 17:38:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874687;
-	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
+	s=k20260515; t=1797874695;
+	bh=hy1DPDLcEHd4yj3axQLBO5aTn/82xb2nSACZZwYMDsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FHHWqcnJUkHtBTZ/ktH3BY4TOYOoUJZo5oEDLXtwo1MfYm/+CcWv7YrvRMdoUJbPw
-	 lTBUDd5YOPZbdd28B9oFIlG+SHTTCjwK5UG58q6GWgrnIYHzHzUIMbI4gkZZXvI7Cm
-	 g/qUe6DvhBWGE7eOmHiS43XRoxdeJn2tC9HOapr+uasItaqY79NRudD3+sJsMuePvk
-	 KlISzzps/0YrGbdzw7ZOt+8Wut/mJE8N/GoaQXG/bXZfjkR/ErJH/zSPvqRA91OERJ
-	 quo7INqxM/4k/ePJV9OsrsEP5hxf4FZUJnN1eRE8DGfl5pZ0PVEl5/c7cLNW+uw4D6
-	 0H3V8L9hiBftg==
+	b=VtTriwzdIURPtaUNGmnLGw0ckRioWi+2KnfSfYM/0ZBWDljF8efF5s6tKd6zuLoyT
+	 DBUEQq0sUFXtcnUUSVJle8AVTVltP1WfDj8EBaHvkYfeG08E4D3CcL/hVWjgR75CKL
+	 35G2/A7AvwGZfdrrJwJZWhYSJqFDZul89flqhyEl+D+BbZpScwipPkV3TxMzCoOsXn
+	 RDPAR8azjohLyTJdxw7QQLr4QpZ0uEhAomGjU6BjIDr4B0a7PEcAMzGhaCYaBrZOwW
+	 +l9gTHnJTIbicnKCcwuDBJ+dwwihG3mADVU0pNF3a9Ai1K5Hl3ZpXa65YNeIgMuBkE
+	 M/wZeoa3gIVLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Lianqin Hu <hulianqin@vivo.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	shuah@kernel.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeelb@google.com,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH AUTOSEL 7.3] selftests: cgroup: make test_memcg_sock check flushed sock stats
-Date: Mon, 21 Dec 2026 12:02:01 -0500
-Message-ID: <20261221171316.1184659-806-sashal@kernel.org>
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add iface reset and delay quirk for RYDZ Technology Piva AC20
+Date: Mon, 21 Dec 2026 12:02:05 -0500
+Message-ID: <20261221171316.1184659-810-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,420 +71,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Khorenko <khorenko@virtuozzo.com>
+From: Lianqin Hu <hulianqin@vivo.com>
 
-[ Upstream commit eb69e955de7bdea6aa932fc4cce413ca439a4a5d ]
+[ Upstream commit 031d437699ce693e4008acfca28b5f477839d1b7 ]
 
-test_memcg_sock compares memory.current with the "sock " entry of
-memory.stat. memory.current changes at charge time, "sock " only when
-the memcg stats are flushed: by a memory.stat read once enough updates
-are pending (MEMCG_CHARGE_BATCH per online CPU), or by a periodic,
-deferrable worker. Nothing in the test makes sure a flush happens:
+Setting up the interface when suspended/resuming fails on this card.
+Adding a reset and delay quirk will eliminate this problem.
 
-- tcp_client() takes 16 readings right after connect(). If no flush
-  lands among them, "sock " reads 0, and the test either passes on
-  0 == 0 without checking anything or, once memory.current shows the
-  first charge, cannot pass any more and fails:
+usb 1-1.4.1: New USB device found, idVendor=0bda, idProduct=8808
+usb 1-1.4.1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 1-1.4.1: Product: Piva AC20.
+usb 1-1.4.1: Manufacturer: RYDZ Technology
+usb 1-1.4.1: SerialNumber: 202511241125
 
-    not ok 11 test_memcg_sock
-
-- The final check waits 3 seconds for "sock " to drop to 0, counting on
-  the deferrable worker, which can run later than that on an idle
-  machine.
-
-Make the test cause the flushes instead of waiting for them. Every page
-of socket or anonymous memory that comes and goes in the cgroup counts
-towards the flush threshold, and MEMCG_FLUSH_BYTES (twice the vmstat error
-test_kmem allows for) is enough to cross it. After that much, either
-another flush has reset the count or the next memory.stat read flushes.
-
-- tcp_client() sets a small receive buffer before it connects. Only
-  the server's socket is charged to the test cgroup, and with a large
-  receive window its data moves straight on to the client; with few
-  CPUs the client then drains it between reads and "sock " stays near 0.
-  A small window keeps the data queued in the server's socket.
-- tcp_client() then keeps reading, comparing after every read, until
-  "sock " is nonzero and matches memory.current, for up to four times
-  MEMCG_FLUSH_BYTES. A comparison can still miss after a flush: one
-  that came midway leaves "sock " behind, and memory.current also holds
-  the per-CPU charge stock. The budget leaves room for several flushes.
-- After the server has exited, the test allocates and frees
-  MEMCG_FLUSH_BYTES of anonymous memory in the cgroup and reads "sock ",
-  for up to three rounds until it reads 0. The socket memory is
-  uncharged before the first round, so any flush that has gone through
-  all CPUs since sees "sock " at 0. A flush still running in parallel
-  can reset the count before it reaches the CPU that did the uncharge,
-  and the read then misses the uncharge. That flush only has to finish
-  its walk over the CPUs for the next read to see it, and each round
-  gives it the time of another allocation. Three rounds are a margin for
-  a flusher that gets rescheduled midway, not a guarantee: nothing
-  bounds how long it can be held up.
-
-MEMCG_CHARGE_BATCH goes to cgroup_util.h, and test_kmem's
-MAX_VMSTAT_ERROR uses it too.
-
-Assisted-by: LLM
-Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
+Link: https://patch.msgid.link/20261110020058.31037-1-hulianqin@vivo.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Summary
+**Backport commit `031d437699ce6` to the checked-out Linux v7.3.6
+tree.** The Piva AC20 has a reported suspend/resume interface-setup
+failure. The patch adds its exact USB ID to an existing two-flag
+workaround. It applies cleanly, and a before-and-after build confirmed
+that the compiled quirk table gains exactly the intended entry. Recovery
+on physical hardware remains unverified.
 
-I'd backport this to 7.3.y. It only touches the cgroup selftests, so it
-can't break the kernel. It fixes a test in this tree that fails now and
-then and often passes without checking anything. The author measured
-that on a kernel from just before v7.3 (v7.3-rc7~11). The case against:
-it fixes no kernel bug, it went to for-7.4 with no stable Cc, and an
-earlier fix for the same flakiness (6360d444ae32) never reached 6.18.y.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem:** `ALSA: usb-audio`. **Action:** Add an interface-
+reset and delay quirk for the RYDZ Technology Piva AC20. |
+| 1.2 | All trailers, in order: `Signed-off-by: Lianqin Hu
+<hulianqin@vivo.com>`, `Link:
+https://patch.msgid.link/20261110020058.31037-1-hulianqin@vivo.com`,
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no reporter,
+tester, reviewer, acknowledgment, `Fixes`, or stable trailers. |
+| 1.3 | Hu reports that interface setup fails across suspend/resume and
+says reset plus delay resolves it. The USB enumeration identifies the
+manufacturer, model, and `0bda:8808`. The message gives no failing
+kernel version, error code, firmware diagnosis, or before-and-after test
+log. |
+| 1.4 | The subject says “Add,” but the body identifies a concrete
+failure on existing hardware. The addition activates a workaround in a
+driver that already handles USB audio. |
 
-- **1.1 Subject:** Record: `selftests: cgroup:`, verb "make … check". It
-  makes test_memcg_sock compare memory.current with memory.stat "sock "
-  only after the stats have been flushed.
-- **1.2 Tags:** Record: `Assisted-by: LLM`, SoB from Konstantin Khorenko
-  (author), SoB from Tejun Heo (cgroup maintainer). There is no
-  Reported-by, Tested-by, Reviewed-by, Link, Fixes or stable Cc.
-- **1.3 Body:** Record:
-  - memory.current changes when memory is charged, but "sock " only
-    changes when memcg stats are flushed. The test never makes a flush
-    happen.
-  - `tcp_client()` takes 16 readings right after connect(). It either
-    passes vacuously on 0 == 0, or fails with `not ok 11
-    test_memcg_sock` once memory.current shows the charge.
-  - The final 3-second poll relies on a deferrable worker that can run
-    later than that on an idle machine.
-  - The fix makes the test cause the flushes itself: a small SO_RCVBUF,
-    reading up to 4×MEMCG_FLUSH_BYTES, and up to three rounds of anon
-    alloc/free before the final read.
-- **1.4 Hidden fix?** Record: it plainly fixes the test. It does not fix
-  the kernel.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/usb/quirks.c`, one hunk, **+2/−0**. The only
+change is an initializer in `quirk_flags_table[]`. No function changes.
+|
+| 2.2 | Before the patch, the built-in table supplies neither flag for
+`0bda:8808`. Afterward, card initialization matches that exact ID and
+sets `QUIRK_FLAG_FORCE_IFACE_RESET` and `QUIRK_FLAG_IFACE_DELAY`. |
+| 2.3 | **Hardware workaround.** On the last stop of a USB OUT endpoint,
+the reset flag marks the endpoint and its interface for setup on the
+next prepare. Preparation can then deselect and reselect the streaming
+alternate setting. The delay flag adds `msleep(50)` after each
+successful `usb_set_interface()` in the endpoint helper. A cached
+alternate-setting match returns before the sleep. |
+| 2.4 | The ID matches the device log, and the same flag pair has local
+precedents. The principal behavioral cost is additional setup latency
+for the matched ID, including ordinary stream restarts. The patch
+changes no shared timing default or public API. |
 
-- **2.1 Changes:** Record:
-  - `cgroup_util.h`: adds `MEMCG_CHARGE_BATCH 64` (+3 lines).
-  - `test_kmem.c`: `MAX_VMSTAT_ERROR` uses the new macro instead of a
-    literal 64 (1 line changed).
-  - `test_memcontrol.c`: `tcp_client()` and `test_memcg_sock()` change
-    (about +30/−20).
-  - It is selftests only, about 60 lines in total.
-- **2.2 Flow change:** Record:
-  - Reads are now limited by a byte budget instead of a fixed 16
-    retries, and a pass needs `sock > 0`.
-  - The client socket gets SO_RCVBUF = 64K before connect().
-  - The final poll (`cg_read_key_long_poll`, 30×100 ms) becomes up to
-    three rounds of `alloc_anon(MEMCG_FLUSH_BYTES)` followed by a read
-    of "sock ".
-- **2.3 Mechanism:** Record: the test was flaky because of timing. The
-  new code crosses `memcg_vmstats_needs_flush()`'s threshold on purpose,
-  so a memory.stat read flushes. It also stops vacuous 0 == 0 passes.
-- **2.4 Quality:** Record:
-  - The kernel side is untouched, so no kernel regression is possible.
-  - The test itself could still fail in a new way. The author says three
-    rounds is "a margin, not a guarantee".
-  - On machines with many CPUs and 64K pages, MEMCG_FLUSH_BYTES gets
-    large. Mainline has the same behaviour.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame on both sides of the insertion identifies existing entries
+for other products. It cannot date the onset of the AC20 failure. Blame
+and release ancestry date the delay-flag implementation to
+`1f074fe569870` in v5.15 and the OUT-endpoint reset logic to
+`67df411db3f02` in v6.2. Both are ancestors of this checkout. |
+| 3.2 | No `Fixes:` target to follow. Neither implementation commit is
+identified as introducing the AC20 failure. |
+| 3.3 | Local file history includes the same flag pair for the JKY Q2A
+(`8c63f59dcf474`) and Generic USB Headphone (`b5e24d6377f90`). A
+similarly named upstream RYDZ headphone patch (`b4b7f5f8beabe`) covers
+`0124:0c36`, a different ID. |
+| 3.4 | Author-filtered history shows Lianqin Hu regularly contributes
+USB-audio quirks, including the Q2A and XIBERIA K03S changes. The local
+`MAINTAINERS` file lists signatory Takashi Iwai as a SOUND maintainer. |
+| 3.5 | The candidate references no prerequisite. The table macro, both
+flags, the lookup, and both endpoint behaviors are present locally. The
+candidate builds as a standalone change. |
 
-- **3.1 Blame:** Record:
-  - The tcp_client/test_memcg_sock base comes from 5f8f019380b8 (v4.18).
-  - The `sock_post` poll comes from 6360d444ae32 ("make test_memcg_sock
-    robust against delayed sock stats", v6.19). Both are in this tree.
-- **3.2 Fixes tag:** Record: there is none.
-- **3.3 Related changes:** Record: this is patch 2/2. Patch 1/2 is
-  216a983640bce ("skip test_memcg_sock under cgroup.memory=nosocket"),
-  which is not in 7.3.6. Patch 2/2's context includes the
-  `memcg_sockets_disabled()` call that 1/2 adds.
-- **3.4 Author:** Record: Konstantin Khorenko (Virtuozzo) is a
-  contributor, not a maintainer. Tejun applied the patch.
-- **3.5 Dependencies:** Record:
-  - The patch fails a plain `git apply --check` (context mismatch at the
-    nosocket hunk).
-  - `git apply --check -3` applies all three files cleanly.
-  - It has no functional dependency on 1/2. `alloc_anon()`,
-    `cg_read_key_long()` and `cg_run()` all exist in this tree.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by exact patch ID. Its revision
+search found one standalone v1. The retrieved thread contains two
+messages. Iwai accepted the patch without requesting changes. Neither
+message raises an objection or proposes it for stable. [Original
+submission](https://lore.kernel.org/linux-
+sound/20261110020058.31037-1-hulianqin@vivo.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87tslpuful.wl-tiwai@suse.de/)
+|
+| 4.2 | The original recipients included both listed SOUND maintainers,
+Jaroslav Kysela and Takashi Iwai, along with `linux-sound`, `linux-
+kernel`, and the author. Iwai’s reply confirms acceptance. The thread
+contains no independent review or hardware-test report. |
+| 4.3 | The linked submission is the device report. Its log identifies
+one AC20. An archive search found no separate report establishing
+failure frequency or the number of affected users. |
+| 4.4 | The submission has no numbered series or companion patch. An
+author-and-model search returned the original submission. |
+| 4.5 | Stable-list searches for `Piva AC20` and `0bda:8808` returned no
+messages. No stable-specific objection or nomination was found. |
 
-- **4.1 Thread:** Record:
-  - b4 dig found the v1 series "[PATCH 0/2] selftests: cgroup: fix the
-    flaky and vacuous test_memcg_sock" (2026-10-12). There was only one
-    revision.
-  - Tejun replied "Applied 1-2 to cgroup/for-7.4." Nobody objected and
-    nobody asked for stable.
-  - Cover letter data, on a5ebb76233b79 (v7.3-rc7~11), 30 runs each:
+### Phase 5 — Code semantics and reachability
 
-    | Kernel | Unpatched passes (vacuous) | Patched passes (vacuous) |
-    |---|---|---|
-    | debug | 23/30 (19) | 30/30 (0) |
-    | release | 30/30 (12) | 30/30 (0) |
+| Step | Record: |
+|---|---|
+| 5.1 | No function is added or modified. The table consumer is
+`snd_usb_init_quirk_flags_table()`. The relevant runtime functions are
+`snd_usb_endpoint_stop()`, `snd_usb_endpoint_prepare()`, and
+`endpoint_set_interface()`. |
+| 5.2 | The default probe path is `usb_audio_probe()` →
+`snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` → table lookup.
+Playback STOP and SUSPEND reach `snd_usb_endpoint_stop()` through
+`stop_endpoints()`. The USB PCM prepare callback prepares the sync
+endpoint when present and the data endpoint. |
+| 5.3 | The lookup ORs the matching flags into `chip->quirk_flags`.
+Endpoint stop marks setup state. Endpoint prepare consumes it and calls
+`endpoint_set_interface()`, which issues the USB request and applies the
+delay. The generic USB suspend handler already marks endpoints for
+preparation, so the evidence does not establish that a missing reset
+alone caused the AC20 failure. |
+| 5.4 | A process with access to the PCM device can reach the prepare
+path through `SNDRV_PCM_IOCTL_PREPARE`. The USB driver propagates an
+error selecting the streaming alternate setting back through PCM
+prepare. This verifies a user-visible failure path. The report does not
+identify the exact failing call on the AC20. |
+| 5.5 | The local table already uses the identical pair for AB13X USB
+Audio, TTGK Technology USB-C Audio, and XIBERIA K03S, among others.
+These are precedents for the implementation. |
 
-    It also passed 30/30 with only 2 CPUs online.
-- **4.2 Recipients:** Record: To Tejun, Michal Koutný, Shakeel Butt and
-  Johannes Weiner. Cc linux-mm, cgroups and linux-kselftest. No
-  Reviewed-by tags were given.
-- **4.3 Bug report:** Record: there is no separate report. The failure
-  data is in the cover letter.
-- **4.4 Related patches:** Record: the series' 1/2 is 216a983640bce. An
-  unrelated, unmerged series ("memcg: Batch mod_memcg_state() for
-  MEMCG_SOCK") has its own test_memcg_sock deflake. That series is not
-  in mainline.
-- **4.5 Stable discussion:** Record: a lore search found nothing about
-  this commit on stable.
+### Phase 6 — Applicability to this checkout
 
-## Phase 5: Semantic analysis
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
+The driver and both handlers exist. The local table has neither an AC20
+entry nor a `0bda` vendor-wide fallback. The neighboring `0bda:498a`
+entry matches a different product. |
+| 6.2 | `git apply --check --verbose` succeeded with a **−264-line
+offset**. No hunk edits or prerequisite backports are needed. The
+affected object compiled with the original upstream hunk applied. |
+| 6.3 | Searches of local USB-audio code and path-limited history found
+no equivalent AC20 fix. A comparison of the compiled tables
+independently confirmed that the original lacked this ID. |
 
-- **5.1 Functions:** Record: `tcp_client()` and `test_memcg_sock()`,
-  plus the `MAX_VMSTAT_ERROR` macro.
-- **5.2 Callers:** Record: only the test harness calls them
-  (`test_memcontrol`).
-- **5.3 Kernel behaviour the test relies on:** Record:
-  - `memcg_vmstats_needs_flush()` flushes when `stats_updates >
-    MEMCG_CHARGE_BATCH * num_online_cpus()`. `MEMCG_CHARGE_BATCH` is
-    64U, and `memcg_stat_format()` calls `mem_cgroup_flush_stats()`.
-  - This logic is the same in 7.3.6 and origin/master, so the test's
-    assumptions hold here.
-- **5.4 Reachability:** Record: userspace selftest only.
-- **5.5 Similar patterns:** Record: test_kmem's `MAX_VMSTAT_ERROR` uses
-  the same batch reasoning. That is why it is updated here.
+### Phase 7 — Subsystem context
 
-## Phase 6: Local tree (v7.3.6)
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, ALSA USB audio. The driver serves USB audio
+devices, while this change is restricted by vendor and product ID.
+[Local driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13)
+|
+| 7.2 | The subsystem is actively maintained. The 20 most recent local
+`sound/usb/` changes include device quirks, mixer fixes, and
+synchronization fixes. The two mechanisms used here predate that recent
+work. |
 
-- **6.1 Code present?** Record: yes. The 16-retry loop,
-  `MEMCG_SOCKSTAT_WAIT_RETRIES` and `cg_read_key_long_poll` are all at
-  the lines the patch changes.
-- **6.2 Backport difficulty:** Record: context-only conflict. A 3-way
-  apply is clean, and taking 216a983640bce first makes a direct apply
-  clean.
-- **6.3 Related fixes here?** Record: only 6360d444ae32, the earlier
-  partial fix.
+### Phase 8 — Impact and risk
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 8.1 | Affected population is users of `0bda:8808` with `snd-usb-audio`
+enabled or loaded. The workspace’s saved `.config` disables this driver,
+so I explicitly selected it for the isolated object build. |
+| 8.2 | The reported trigger is suspend/resume with the AC20. A process
+with PCM-device access can exercise stream preparation. Trigger
+frequency and an unprivileged way to initiate the reported power
+transition were not established. |
+| 8.3 | **MEDIUM severity.** The reported failure prevents interface
+setup for the affected audio device. The evidence supports a functional
+audio failure, with no reported system crash, corruption, or security
+impact. |
+| 8.4 | **High benefit for affected users, low regression risk.**
+Restoring interface setup matters to AC20 users. The known trade-off is
+an extra alternate-setting cycle when required and 50 ms per successful
+interface change on the matched device. |
 
-- **7.1 Subsystem:** Record: tools/testing/selftests/cgroup, PERIPHERAL
-  (test code).
-- **7.2 Activity:** Record: active. No later fix to test_memcontrol.c
-  appears in mainline up to 7.4-rc5.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 8: Impact
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** identified hardware, a concrete failure, an exact ID
+match, existing workaround implementations, maintainer acceptance, clean
+application, and a verified compiled entry. **Against:** added setup
+latency on the matched device. **Unresolved:** first affected release,
+failure frequency, and physical before-and-after confirmation. |
+| 9.2 | The six requested criteria are assessed below against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). |
+| 9.3 | **Hardware-quirk exception applies.** The local rules explicitly
+include hardware quirks among qualifying fixes. |
+| 9.4 | The backport is warranted for this checkout. It supplies the
+missing device-specific workaround without importing driver changes. |
 
-- **8.1 Who is affected:** Record: anyone running cgroup selftests on
-  7.3.y, such as stable CI and distro validation.
-- **8.2 Trigger:** Record: normal test runs, more often on debug kernels
-  and idle machines.
-- **8.3 Failure mode:** Record: false failures and vacuous passes. The
-  test does not do its job. Severity is LOW–MEDIUM, and it does not
-  affect kernel users.
-- **8.4 Benefit vs. risk:** Record: modest benefit (a reliable test
-  result on stable) against essentially zero kernel risk.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | The exact ID and both
+compiled flag bits were tested against the original build. Physical
+suspend/resume recovery remains unverified. |
+| 2. Fixes a real user-affecting bug | **PASS** | The author reports
+failed interface setup and supplies the device’s USB identification. |
+| 3. Important issue | **PASS** | Device functionality is impaired
+across a power transition. Hardware quirks expressly qualify. |
+| 4. Small and contained | **PASS** | Two added lines in one existing
+table. |
+| 5. No new feature or API | **PASS** | The entry selects two existing
+driver behaviors. |
+| 6. Applies to the local tree | **PASS** | Clean apply check and
+successful patched-object build against v7.3.6. |
 
-## Phase 9: Synthesis
+### Verification
 
-- **For:**
-  - It only touches selftests.
-  - The test is in this tree and was shown to fail (and pass vacuously)
-    on a v7.3-rc7-based kernel.
-  - The author measured the fix on that same base.
-  - The kernel flush logic it relies on is the same as mainline.
-  - It applies cleanly with `-3`.
-- **Against:**
-  - It fixes no kernel bug.
-  - It went to for-7.4 rather than the fixes branch.
-  - The earlier similar deflake, 6360d444ae32, is absent from 6.18.y.
-  - About 60 lines of test logic change.
-- **Stable rules:**
-  1. Correct and tested: PASS (author data on a 7.3-rc7 base).
-  2. Real bug: PASS (the test is broken), though it is not a kernel bug.
-  3. Important: FAIL in the strict sense. Selftest fixes are routinely
-     accepted anyway.
-  4. Small: PASS.
-  5. No new features: PASS.
-  6. Applies: PASS with `-3`, or with 216a983640bce.
-- **Exception category:** test fix. It is not formally an exception
-  category, but such fixes are taken regularly.
-
-**Backport note:** take 216a983640bce first so the patch applies without
-fuzz, or let `git am -3` resolve the context.
-
-## Verification
-
-- [Phase 1] Read the full commit eb69e955de7bd on origin/master: SoBs
-  from Khorenko and Tejun, `Assisted-by: LLM`, no other tags.
-- [Phase 2] Read the diff: changes are limited to the three selftest
-  files.
-- [Phase 3] `git blame`: the base is from 5f8f019380b8 (v4.18) and the
-  poll from 6360d444ae32 (next-20251219, v6.19). Both are in this tree.
-- [Phase 3] `merge-base --is-ancestor`: eb69e955de7bd and 216a983640bce
-  are both missing from HEAD.
-- [Phase 3] `git apply --check` fails at the `memcg_sockets_disabled()`
-  context. `git apply --check -3` applies cleanly.
-- [Phase 3] `git log eb69e955de7bd..origin/master` shows no follow-up to
-  test_memcontrol.c.
-- [Phase 4] `b4 dig -a`: one v1 series, 2 patches. Thread mbox: cover
-  letter with the 30-run data, and Tejun's "Applied 1-2 to
-  cgroup/for-7.4" with no stable request.
-- [Phase 4] `git describe --contains a5ebb76233b79` gives v7.3-rc7~11,
-  the base the author tested on.
-- [Phase 4] lei search for test_memcg_sock since 2026-10-01: no stable
-  thread, only this series and the unmerged MEMCG_SOCK batching series.
-- [Phase 5] 7.3.6 `mm/memcontrol.c`: `memcg_vmstats_needs_flush()`
-  threshold is `MEMCG_CHARGE_BATCH * num_online_cpus()`, and
-  `memcg_stat_format()` flushes. The same function exists in
-  origin/master.
-- [Phase 5] `include/linux/memcontrol.h:336` has `MEMCG_CHARGE_BATCH
-  64U`, which matches the userspace copy.
-- [Phase 6] `git describe HEAD` is v7.3.6. The code being changed is at
-  test_memcontrol.c:25, :1336, :1369 and :1462, and test_kmem.c:27.
-- [Phase 6] presence.sh 6360d444ae32 on 6.18: ABSENT, so the earlier
-  deflake was not taken there.
-- UNVERIFIED: I did not run the patched test on 7.3.6 myself; the only
-  evidence it works here is the author's runs on v7.3-rc7~11.
+- **Phase 1:** Located the candidate by subject in path-limited history
+  and read the full Git object. Its subject, body, device identifiers,
+  and three trailers match the supplied message.
+- **Phase 2:** Inspected `git show --stat --patch`, the `DEVICE_FLG`
+  definition, the matching loop, and the endpoint handlers. This
+  verified the two-line scope, exact match, reset condition, and 50 ms
+  delay. [Table lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) ·
+  [Interface change](/home/sasha/linux-cve/sound/usb/endpoint.c:917) ·
+  [OUT-endpoint stop](/home/sasha/linux-cve/sound/usb/endpoint.c:1692)
+- **Phase 3:** Ran line-limited `git blame` on the local table,
+  candidate parent, and flag handlers. Checked release boundaries and
+  local ancestry with `git merge-base --is-ancestor`. Inspected file-,
+  function-, and author-scoped history, sibling diffs, and the SOUND
+  maintainer entry. [Maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25610)
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  archived messages. Direct web retrieval failed. `b4` recovered the
+  thread, and `lei` completed the model, author, and stable-list
+  searches.
+- **Phase 5:** Semcode was unavailable. `git grep` and direct source
+  reads traced probe, suspend, stop, prepare, and the userspace ioctl.
+  The suspend handler independently marks setup state. [Probe-time
+  flags](/home/sasha/linux-cve/sound/usb/card.c:710) · [Endpoint
+  suspend](/home/sasha/linux-cve/sound/usb/endpoint.c:985) · [Endpoint
+  prepare](/home/sasha/linux-cve/sound/usb/endpoint.c:1473) · [PCM
+  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460)
+- **Phase 6:** Verified the release with `git describe HEAD` and the
+  Makefile. Searched the tree and history for the ID, model, and vendor
+  fallback. Dry-ran the upstream diff, then built `quirks.o` before and
+  after applying it to a temporary copy. `objdump` and `objcopy`
+  verified **203 → 204 rows including the sentinel**, with exactly one
+  added ID `0x0bda8808`, flag mask `0x100800`, and every prior ID/flag
+  pair retained in order. The reviewed checkout remained unmodified.
+- **Phase 7:** Read the USB-audio Kconfig and inspected the 20 latest
+  path-limited subsystem commits to establish driver scope and
+  maintenance activity.
+- **Phase 8:** Checked the saved configuration, PCM error propagation,
+  USB timing code, and attached USB IDs. No AC20 was attached. Hardware
+  recovery, incidence, first affected version, and the device’s internal
+  failure mechanism remain **unverified**.
+- **Phase 9:** Checked the local stable rules and confirmed the
+  candidate is reachable from a mainline release-candidate tag. The
+  decision rests on the reported failure, local implementation, and
+  exact-match test.
 
 **YES**
 
- .../cgroup/lib/include/cgroup_util.h          |  3 ++
- tools/testing/selftests/cgroup/test_kmem.c    |  2 +-
- .../selftests/cgroup/test_memcontrol.c        | 47 +++++++++++--------
- 3 files changed, 31 insertions(+), 21 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-index 5d39c709ac7a4..5307f3bf32a09 100644
---- a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-+++ b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
-@@ -21,6 +21,9 @@
- 
- #define DEFAULT_WAIT_INTERVAL_US (100 * 1000) /* 100 ms */
- 
-+/* from include/linux/memcontrol.h, which userspace cannot include */
-+#define MEMCG_CHARGE_BATCH	64
-+
- /*
-  * Checks if two given values differ by less than err% of their sum.
-  */
-diff --git a/tools/testing/selftests/cgroup/test_kmem.c b/tools/testing/selftests/cgroup/test_kmem.c
-index 437f2d35f205e..30af47ad69793 100644
---- a/tools/testing/selftests/cgroup/test_kmem.c
-+++ b/tools/testing/selftests/cgroup/test_kmem.c
-@@ -24,7 +24,7 @@
-  * the maximum discrepancy between charge and vmstat entries is number
-  * of cpus multiplied by 64 pages.
-  */
--#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * 64 * get_nprocs())
-+#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
- 
- #define KMEM_DEAD_WAIT_RETRIES        80
- 
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index 6a969b4366478..eae511655195c 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -18,11 +18,14 @@
- #include <netdb.h>
- #include <errno.h>
- #include <sys/mman.h>
-+#include <sys/sysinfo.h>
- 
- #include "kselftest.h"
- #include "cgroup_util.h"
- 
--#define MEMCG_SOCKSTAT_WAIT_RETRIES        30
-+/* enough page updates for a memory.stat read to flush, see MAX_VMSTAT_ERROR in test_kmem.c */
-+#define MEMCG_FLUSH_BYTES	\
-+	(2 * sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
- 
- static bool has_localevents;
- static bool has_recursiveprot;
-@@ -1333,7 +1336,8 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	const char server[] = "localhost";
- 	struct addrinfo *ai;
- 	char servport[6];
--	int retries = 0x10; /* nice round number */
-+	long budget = 4 * MEMCG_FLUSH_BYTES;
-+	int rcvbuf = 64 * 1024;
- 	int sk, ret;
- 	long allocated;
- 
-@@ -1347,17 +1351,25 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	if (sk < 0)
- 		goto free_ainfo;
- 
-+	/* keep the data in the server's socket, the one charged to the cgroup */
-+	ret = setsockopt(sk, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf));
-+	if (ret < 0)
-+		goto close_sk;
-+
- 	ret = connect(sk, ai->ai_addr, ai->ai_addrlen);
- 	if (ret < 0)
- 		goto close_sk;
- 
- 	ret = KSFT_FAIL;
--	while (retries--) {
-+	while (budget > 0) {
- 		uint8_t buf[0x100000];
- 		long current, sock;
-+		ssize_t len;
- 
--		if (read(sk, buf, sizeof(buf)) <= 0)
-+		len = read(sk, buf, sizeof(buf));
-+		if (len <= 0)
- 			goto close_sk;
-+		budget -= len;
- 
- 		current = cg_read_long(cgroup, "memory.current");
- 		sock = cg_read_key_long(cgroup, "memory.stat", "sock ");
-@@ -1366,7 +1378,7 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 			goto close_sk;
- 
- 		/* exclude the memory not related to socket connection */
--		if (values_close(current - allocated, sock, 10)) {
-+		if (sock > 0 && values_close(current - allocated, sock, 10)) {
- 			ret = KSFT_PASS;
- 			break;
- 		}
-@@ -1411,6 +1423,7 @@ static int test_memcg_sock(const char *root)
- 	unsigned short port;
- 	char *memcg;
- 	long sock_post = -1;
-+	int flush_rounds = 3;
- 
- 	if (memcg_sockets_disabled())
- 		return KSFT_SKIP;
-@@ -1468,21 +1481,15 @@ static int test_memcg_sock(const char *root)
- 	if (cg_read_long(memcg, "memory.current") < 0)
- 		goto cleanup;
- 
--	/*
--	 * memory.stat is updated asynchronously via the memcg rstat
--	 * flushing worker, which runs periodically (every 2 seconds,
--	 * see FLUSH_TIME). On a busy system, the "sock " counter may
--	 * stay non-zero for a short period of time after the TCP
--	 * connection is closed and all socket memory has been
--	 * uncharged.
--	 *
--	 * Poll memory.stat for up to 3 seconds (~FLUSH_TIME plus some
--	 * scheduling slack) and require that the "sock " counter
--	 * eventually drops to zero.
--	 */
--	sock_post = cg_read_key_long_poll(memcg, "memory.stat", "sock ", 0,
--					 MEMCG_SOCKSTAT_WAIT_RETRIES,
--					 DEFAULT_WAIT_INTERVAL_US);
-+	/* the uncharge is done, but a flush still walking the CPUs can hide it from a read */
-+	while (flush_rounds--) {
-+		if (cg_run(memcg, alloc_anon, (void *)MEMCG_FLUSH_BYTES))
-+			goto cleanup;
-+
-+		sock_post = cg_read_key_long(memcg, "memory.stat", "sock ");
-+		if (!sock_post)
-+			break;
-+	}
- 	if (sock_post)
- 		goto cleanup;
- 
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index bab30b0a4b223..d94422e1b424f 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2565,6 +2565,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
+ 	DEVICE_FLG(0x0bda, 0x498a, /* Realtek Semiconductor Corp. */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE),
++	DEVICE_FLG(0x0bda, 0x8808, /* RYDZ Technology Piva AC20 */
++		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x0c45, 0x6340, /* Sonix HD USB Camera */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
+ 	DEVICE_FLG(0x0c45, 0x636b, /* Microdia JP001 USB Camera */
 -- 
 2.53.0
 
