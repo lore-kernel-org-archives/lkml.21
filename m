@@ -1,69 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874370;
-	b=ssR77XeNzNT7tdA3UjtpIb1Tyjeni3alYmvutjxtk44tu1NykE7do7xTmCrS/UxheDYK
-	 Kops+FQtSTCL+aTQWazqI8kRHFh0iPZScoa6Cz1dZiBNrVH5Hj/8PzavVh5JSyRaN1AFd
-	 lg+Udcfui2K5JAVY+PA04aMUpuS87IkG4yFFJhBjWu9ntVGFTIziKcPTJa9pzw0H9cUqe
-	 jYOOSqzE77TXsHnPX/y4Rg9p0+y4HFSOCj9PX7ESMqwr23OZL/VrYWP5u+T9wRxupiUJT
-	 xY0KQV9HexMYz963oE7ahw36oT0U09TtUnMobQbp9NGIuHevxY+6o0KGWEU4D6J1wxg==
+	t=1797874367;
+	b=BKmMCI24JGbc0SpJRwKppzRidMdmOGMyai7fxC4hWM2RR9G7ozZENF10tNeTFKls0lAR
+	 Vvep2z9jgQzBiohdArCp6dMgOv2/BNRtm082locTmfwg7IVF/PwJEvOHX3TRslG3V5T1K
+	 PZJbj4ojK6jGGLeLDQ/niDvNL/pIr3IXEqvV5nKsi+61HdO9Ki+ELWuqZACdCcNm+xOWs
+	 YJUthrLcNrTQx4gmreDXVxORuPh+ivI6tmUGr/FqPCy5UEZAaQI7aZYB5kPyHL3lmlpMV
+	 sWPS47Lsd1ISDZNx7d6wYS3iq4tetPTtieBWOHbBAXprYV6RRkcv/FmJcmC5CqaAA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874367;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MBS4+Nf9/24P0DgdKFko6KKZBQrnHaRrsQlSQS2vJiU=;
-	b=edX8HKkT7auezVqSFDtK2N+CRSKRs3tWkffKCG6VGuUO0lJQMR/LtNcLBTOkPN7/VEA4
-	 BYEk5HbB+raQBr8VxDSuSy3tRFbxdKV/XbyCB3ZSU3zCT11+y1n3AoZlp9BGhwygnbD/6
-	 sofFyXJ+6HyTl95+nhST9gAhIL7C9vFJ1soxj0KONM/rMOoz3/S9fHBlsoeqRxryxzxWu
-	 rHP9aJRnxoJMQsvsMxMwIBNJg2vDkzH4Xdy4TcRlza6IVRHBpQ/cR3MEOYJkr6EwWoqcN
-	 jD65PWEr00ykk4bt3LGJTK2Cla4y4P9WcQowmG1MTsdBlVHLGs2ZsR6NzMEFSNfGYow==
+	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
+	b=ow/dA8I800JdgxyIfqGF3kLXldtn45T42aOdb+8dMLREBWJ9b2gs21+CjR6TXWp0/k/R
+	 RrBjZjv7SwVwLkoh7Ku8D4lywLl12Yk/IMrXncYAAgrKHV7WPUR7cGUXZ/pSiCPOnu82H
+	 9Hv2pxzZcsfACJlDgv0WyDNL4RPQwYeQXWoeQg1EPYcVCzsquf0FV0ZNjwJx2nSzcTwfP
+	 663+YaLET46a4tIhVkTkRt/QdF4LEtuJk+oBbSuXNJbJx0cpSmmFzSeVxe7UEPyXJZAYp
+	 SLlLzSPnh1aKxcni0SVH8ghDBN8bIlsoLx20CHjHWDllr4aHtF8JerlJ4CZavyupBOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEw1F8Lr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF78610EF56;
-	Mon, 21 Dec 2026 17:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F061607BAB4;
+	Mon, 21 Dec 2026 17:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEw1F8Lr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6B41F000E4;
-	Mon, 21 Dec 2026 17:32:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ECD31F000DD;
+	Mon, 21 Dec 2026 17:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874370;
-	bh=MBS4+Nf9/24P0DgdKFko6KKZBQrnHaRrsQlSQS2vJiU=;
+	s=k20260515; t=1797874366;
+	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cEw1F8LriY/7XVc/cxG04kILdDBLsL6L0jIRbLN12O5Tq0EWB+dUxC4/uh/QBtK2R
-	 OYq5QNvPdeFyaZjAC2P31dkmigqi8k+N7Usmoc4ZDPmCEEVh6zcCLA5SyLyBONfAet
-	 262/+YLBrgx9mPNiSEeMGHntCZIwi9KvP8UmC1kLCdAFGuLM5oMIYEPmzllN7I/z9a
-	 4vd/l+j+VCP6xHaJK0FQTgrGVZGySDffBFs4KqNkwKph+CMFs+UOS9V8VYM8Fdq11K
-	 1EXI9QSk2wSd8ADQ7QYcP0BOtSr7q+z/dZpJtxu771J/sAmA5ZHsSpEkcTyskDpyGk
-	 xeNsXMv8FDvKA==
+	b=GGmRgpVVXIYK9LbeFkSIwruRf07ttYn+PUTzDGd1Tb7H9O2+a66tRUNBUEgSbn95Z
+	 r3e6Ro7Pa2AVrPUwAYyUKJxIU1+ga3otbxE/YeubQTQeMarVLv+R4tF9F+9ITfTpGy
+	 AaDUXMg9wS0NL6A8/iGrpsMv3T3VMQVqV9/SWpv9ivBRSrk0D3lkldKTf8e3UzyDTq
+	 UOiioCFkEfYfsOsxe3DyASQ/f0kQcFVgzWViEhn+MQMjqWEHV8w+PLPnHCsJF2jSdw
+	 E7TnGFfVjDWQJdj7CTv4xV9MV4SAPv5tKV0GfpHwc3IrYdhjvrR4Qc+uuZWrAmLtko
+	 mdz3YLJDxotlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Benjamin Drung <benjamin.drung@canonical.com>,
-	Matthias Brugger <mbrugger@suse.com>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Aniket Randive <aniket.randive@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Praveen Talari <praveen.talari@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	aspriel@gmail.com,
-	franky.lin@broadcom.com,
-	hante.meuleman@broadcom.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	SHA-cyfmac-dev-list@infineon.com,
-	netdev@vger.kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	jirislaby@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: brcmfmac: Add per-board clm_blob firmware binaries
-Date: Mon, 21 Dec 2026 11:59:00 -0500
-Message-ID: <20261221171316.1184659-625-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] serial: qcom-geni: Avoid double-free of PM domain list
+Date: Mon, 21 Dec 2026 11:58:58 -0500
+Message-ID: <20261221171316.1184659-623-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,322 +76,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Drung <benjamin.drung@canonical.com>
+From: Aniket Randive <aniket.randive@oss.qualcomm.com>
 
-[ Upstream commit 8a0f175488bdb899b13d4ebd2347223a40ff3276 ]
+[ Upstream commit 4a86249c87ec07c0fa89671c39f7b3c1075394fc ]
 
-On Ubuntu 26.10 these firmware file are missing inside the initrd when
-including the brcmfmac kernel module:
+The SA8255P UART variants attach PM domains through
+devm_pm_domain_attach_list(), which registers a devres cleanup action
+to detach and free the PM domain list automatically on probe failure
+or device removal.
 
-```
-/usr/lib/firmware/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43430b0-sdio.raspberrypi,model-zero-2-w.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43436-sdio.raspberrypi,model-zero-2-w.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,3-model-a-plus.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-compute-module.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-model-b.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,5-compute-module.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,5-model-b.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,500.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43456-sdio.raspberrypi,4-compute-module.clm_blob.zst
-/usr/lib/firmware/brcm/brcmfmac43456-sdio.raspberrypi,400.clm_blob.zst
-```
+Remove the manual dev_pm_domain_detach_list() calls from the probe
+error path and remove callback. These calls can operate on memory
+that has already been freed by the devres-managed cleanup, resulting
+in a potential double-free. Also remove the unused pm_domain.h header.
 
-Commit 885f256f61f9 ("brcmfmac: Add clm_blob firmware files to modinfo")
-added clm_blob firmware binaries, but did not add them for per-board
-firmware binaries. So add a similar glob for the per-board firmware
-binaries.
-
-Signed-off-by: Benjamin Drung <benjamin.drung@canonical.com>
-Reviewed-by: Matthias Brugger <mbrugger@suse.com>
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Link: https://patch.msgid.link/20260923203739.2560527-2-benjamin.drung@canonical.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Aniket Randive <aniket.randive@oss.qualcomm.com>
+Reviewed-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8a0f175488bd` to the checked-out Linux v7.3.6 tree.** Its
-Broadcom SDIO Wi-Fi driver already requests board-specific Country Local
-Matrix (CLM) firmware, but its module metadata omits those filenames. In
-a local packaging test using the twelve names from the Ubuntu report,
-`dracut-install` copied **0 of 12 before the patch and 12 of 12 after
-it**. The patch applied cleanly, and the compiled module’s `.text`
-section was byte-identical.
+**Backport `4a86249c87ec` to the checked-out v7.3.6 tree.** On SA8255P
+UART probe failure and device removal, the driver frees a PM-domain list
+that the driver core still owns. The core subsequently passes the freed
+pointer to the same detach routine. The patch removes both manual calls,
+applies cleanly, and builds for ARM64 with the UART and console enabled.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `wifi: brcmfmac`. Action `Add`. The intent is
-to advertise board-specific SDIO CLM firmware to image builders. |
-| 1.2 Tags | `Signed-off-by: Benjamin Drung
-<benjamin.drung@canonical.com>` · `Reviewed-by: Matthias Brugger
-<mbrugger@suse.com>` · `Acked-by: Arend van Spriel
-<arend.vanspriel@broadcom.com>` · `Link:` to the original submission ·
-`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. The commit has
-no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
-[Original submission](https://patch.msgid.link/20260923203739.2560527-2-
-benjamin.drung@canonical.com) |
-| 1.3 Body | Drung lists twelve compressed firmware files missing from
-an Ubuntu 26.10 initrd containing `brcmfmac`. He traces the omission to
-metadata that covers generic CLM names but misses board-qualified names.
-The reported symptom is missing files in the image. |
-| 1.4 Hidden fix | The word “Add” describes the declaration. The defect
-is a mismatch between the firmware names the driver requests and the
-names it advertises to userspace. |
+| 1.1 Subject | `serial: qcom-geni`. The action is **avoid**. The stated
+intent is to prevent duplicate release of the PM-domain list. |
+| 1.2 Tags | `Suggested-by` Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>`. `Signed-off-by` Aniket Randive
+`<aniket.randive@oss.qualcomm.com>` and Greg Kroah-Hartman
+`<gregkh@linuxfoundation.org>`. `Reviewed-by` Praveen Talari
+`<praveen.talari@oss.qualcomm.com>`, Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>`, and Abel Vesa
+`<abel.vesa@oss.qualcomm.com>`. One `Link` points to the [original submi
+ssion](https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-
+0bc2b00c970e@oss.qualcomm.com). No `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer appears. |
+| 1.3 Body | The author identifies duplicate cleanup after managed
+attachment. The message supplies no affected release, crash trace, or
+reproducer. The ordinary ordering verified in this checkout is **manual
+detach first, devres detach second**. |
+| 1.4 Hidden fix | The double-free is the explicit purpose of the
+commit. Removing the unused header follows from deleting its two call
+sites. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and ownership
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c`, **+1/−0**.
-The sole hunk is at file scope. It modifies no function. |
-| 2.2 Before and after | The SDIO metadata already advertises board-
-specific `.txt` and `.bin` files and selected generic `.clm_blob` files.
-The patch adds `brcm/brcmfmac*-sdio.*.clm_blob`. The dot following
-`sdio` distinguishes a board-qualified name from a generic name such as
-`brcmfmac43456-sdio.clm_blob`. |
-| 2.3 Mechanism | Firmware dependency metadata was incomplete.
-`MODULE_FIRMWARE` emits a `firmware=` entry in `.modinfo`, which gives
-the image builder the missing pattern. [Macro
-definition](/home/sasha/linux-cve/include/linux/module.h:300) |
-| 2.4 Quality | The pattern follows the existing SDIO naming convention
-and has a direct PCIe counterpart. The material trade-off is additional
-firmware in images that use the glob. The test found exactly the
-expected additions. |
+| 2.1 Inventory | One file, `drivers/tty/serial/qcom_geni_serial.c`,
+with **0 additions and 4 deletions** across three hunks. The affected
+functions are `qcom_geni_serial_probe()` and
+`qcom_geni_serial_remove()`. |
+| 2.2 Hunk behavior | The first hunk drops `<linux/pm_domain.h>`. The
+second drops the manual detach at the probe `error` label. The third
+drops the manual detach and an adjacent blank line at the end of remove.
+The probe still returns its original error. |
+| 2.3 Mechanism | After successful attachment,
+`devm_pm_domain_attach_list()` registers the **list pointer itself** as
+the cleanup action’s argument. Each manual detach frees `list->pd_devs`
+and `list`. The registered action still holds that pointer. Its next
+detach reads `list->num_pds` from freed memory and can reach a second
+free. [Managed attachment](/home/sasha/linux-
+cve/drivers/base/power/common.c:329) · [Detach
+implementation](/home/sasha/linux-cve/drivers/base/power/common.c:377) |
+| 2.4 Quality | The patch leaves one owner responsible for release
+throughout both lifecycles. Successful SA8255P resource initialization
+requires successful managed attachment. The generic UART variants use a
+different initializer that does not allocate this list. The deletions
+therefore introduce no missing detach in the paths examined. [GENI
+initialization](/home/sasha/linux-cve/drivers/soc/qcom/qcom-geni-
+se.c:1166) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `885f256f61f9` introduced generic CLM metadata in v5.14.
-`c2dac3d2d3f1` added the SDIO board-specific `.bin` glob in v5.15. The
-CLM mismatch became relevant in v6.1, when `e263d7229411` and
-`a1b5a9022436` enabled board-specific CLM lookup and routed SDIO CLM
-through it. The latter commit also added the corresponding PCIe glob. |
-| 3.2 Referenced commit | There is no `Fixes` trailer. I inspected the
-body’s reference, `885f256f61f9`, and verified it is an ancestor of
-local HEAD. Its `BRCMF_FW_CLM_DEF` emits a literal chip-base `.clm_blob`
-name. |
-| 3.3 File history | Recent SDIO changes address probe, teardown, and
-memory handling. The relevant intervening firmware change,
-`368f5098ed0b`, suppresses warnings for absent optional firmware. It
-leaves the metadata omission in place. |
-| 3.4 Author | Benjamin Drung authored both firmware metadata patches in
-this series. The scoped author history yielded those two changes.
-`MAINTAINERS` identifies Arend van Spriel, who acknowledged this patch,
-as the brcm80211 maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:5369) |
-| 3.5 Dependencies | Both runtime lookup commits are ancestors of HEAD.
-The candidate needs no prerequisite backport. Companion commit
-`37f9b5f2465d` advertises a separate **generic** BCM43456 file. |
+| 3.1 Blame | Both local detach lines blame to `5a425dcd533b4`, “Use
+common GENI resource initialisation helpers.” Its parent used unmanaged
+`dev_pm_domain_attach_list()`, for which manual detach was appropriate.
+The commit switched both SA8255P variants to the managed helper and
+retained both detaches. Ancestry places the regression in the v7.3
+development cycle, by v7.3-rc1. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspection independently identified `5a425dcd533b4` as the ownership
+change and `f1a325d281279` as the introduction of the managed GENI
+helper. Both are ancestors of local `HEAD`. |
+| 3.3 File history | Intervening local changes include runtime-PM, baud-
+rate, and console fixes. Both detach calls survive at `HEAD`. The
+upstream parent also has `37d7703dbd6ab`, a separate port-ID cleanup
+touching nearby code. |
+| 3.4 Author | Path-limited author history identifies Aniket Randive as
+a repeat GENI UART contributor, including fixes for port-ID handling,
+close timeout, and debug-console probing. `MAINTAINERS` lists Greg
+Kroah-Hartman and Jiri Slaby for TTY/serial, and Konrad Dybcio among the
+Qualcomm maintainers. |
+| 3.5 Prerequisites | The managed helper and the UART conversion are
+present. `37d7703dbd6ab` is absent from local ancestry, and the
+candidate applies and compiles without it. No additional prerequisite
+was found. |
 
-### Phase 4 — Mailing list and bug report
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `-a` found
-v1, patch 1/2, dated September 23, 2026. The seven-message thread
-contains Brugger’s review and van Spriel’s acknowledgment. Neither
-requested changes or raised an objection. Drung explicitly requested
-stable backports in the cover letter. [Cover letter](https://patch.msgid
-.link/20260923203739.2560527-1-benjamin.drung@canonical.com) |
-| 4.2 Recipients | `b4 dig -w` identified van Spriel, Brugger, `linux-
-wireless`, both brcm80211 lists, and `linux-kernel` among the original
-recipients. [Review](https://patch.msgid.link/c2f3dd05-97a8-43c8-9825-
-46f62cb5d41e@suse.com) · [Maintainer acknowledgment](https://patch.msgid
-.link/20261004122841.1391116-1-arend.vanspriel@broadcom.com) |
-| 4.3 Bug report | The submitted patch links Ubuntu bug 2168109. Drung
-compared dracut images made in a Pi 5 Ubuntu environment using `linux-
-image-7.3.0-5-generic`. Removing the distribution’s explicit firmware
-list exposed the omissions. Launchpad recorded one affected user and
-zero duplicates. The report verifies image contents and gives no
-measurement of lost channels. [Ubuntu bug
-2168109](https://bugs.launchpad.net/bugs/2168109) |
-| 4.4 Series | Patch 2/2 changes the BCM43456 declaration to include its
-generic CLM file. Patch 1/2 passed the local packaging test
-independently. [Companion submission](https://patch.msgid.link/202609232
-03739.2560527-3-benjamin.drung@canonical.com) |
-| 4.5 Stable discussion | The cover letter contains an author
-nomination. Stable-list searches by subject terms and bug number found
-no separate discussion of this candidate or technical objection to it. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | No function is added or modified. The only change is
-the file-scope firmware declaration. |
-| 5.2 Callers | The declaration has no runtime caller. On the packaging
-side, the installed initramfs-tools hook invokes `dracut-install` to
-collect modules and firmware. |
-| 5.3 Callees | The declaration emits static metadata. In the existing
-loader, `brcm_alt_fw_path()` inserts the board type before the
-extension. `brcmf_fw_request_firmware()` tries that name first, then
-falls back to the generic path. [Firmware lookup](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:621) |
-| 5.4 Reachability | SDIO enumeration calls `brcmf_ops_sdio_probe()` →
-`brcmf_sdiod_probe()` → `brcmf_sdio_probe()`. The last function prepares
-and submits a request containing the optional CLM item and the board
-type. During interface initialization, `brcmf_c_process_clm_blob()`
-downloads an available blob. If none is available, it returns success
-and reports that channel availability may be limited. [SDIO
-request](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:4425) · [CLM
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:177) |
-| 5.5 Similar patterns | The local PCIe driver already declares
-`brcmfmac*-pcie.*.clm_blob`. The adjacent SDIO `.bin` declaration uses
-the same board-name pattern as the candidate. [PCIe
-declaration](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:82) |
+| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
+patch ID. It found one revision, a standalone v1 dated September 1,
+2026. The five-message thread contains three human review endorsements.
+An automated reply raised pre-existing runtime-PM, port-ID, and wake-IRQ
+concerns. No reviewer objected to removing the two detaches or requested
+stable inclusion in that thread. [Patch and
+replies](https://lore.kernel.org/linux-serial/20260901-
+probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Greg Kroah-Hartman, Jiri
+Slaby, Konrad Dybcio, Praveen Talari, Naresh Maramaina, and the `linux-
+serial`, `linux-arm-msm`, and `linux-kernel` lists. Praveen also
+authored the commit that introduced the ownership mismatch. |
+| 4.3 Bug report | The issue surfaced during review of the port-ID
+patch. Konrad identified the duplicate detach and suggested removing the
+manual calls. This was a code-review finding. I found no field crash,
+sanitizer report, hardware test, or affected-user count in the examined
+threads. [Konrad’s review](https://lore.kernel.org/linux-
+serial/5bb31efb-3855-41e7-b011-1a5a94fee59f@oss.qualcomm.com/) |
+| 4.4 Related patches | Aniket explained that the PM-domain bug already
+existed independently of the port-ID changes. Praveen and Konrad agreed
+to handle it in a separate patch. This agrees with the clean local
+application without the port-ID commit. [Author’s
+explanation](https://lore.kernel.org/linux-
+serial/5be318fd-5413-4d6e-a8c0-f1b1eb35393a@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Subject- and helper-specific stable archive
+searches returned no matching discussion. I found no independent stable
+nomination or technical objection in those searches. |
+
+### Phase 5 — Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch changes the probe and remove callbacks. Both
+are registered on `qcom_geni_serial_platform_driver`. [Driver
+registration](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2220) |
+| 5.2 Callers | The platform bus invokes the callbacks through
+`platform_probe()` and `platform_remove()`. They run during device
+binding and removal. [Platform callbacks](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Probe selects `geni_se_domain_attach()` for the SA8255P
+entries. The helper attaches the `power` and `perf` domains. After a
+later failure, such as `uart_add_one_port()` returning an error, probe
+enters the affected cleanup. Remove calls `uart_remove_one_port()`,
+handles RX DMA cleanup, then reaches the other manual detach.
+[Probe](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:1921) ·
+[Remove](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2038) |
+| 5.4 Reachability | A failed driver probe returns to `really_probe()`,
+whose failure path calls `device_unbind_cleanup()` and
+`devres_release_all()`. On ordinary unbind, `__device_release_driver()`
+calls `device_remove()` before `device_unbind_cleanup()`. In both cases
+devres invokes the saved detach action after the driver’s manual
+release. Administrative device unbind is a verified userspace route.
+[Probe failure](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Removal
+order](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Managed
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.5 Siblings | The local GENI I²C and SPI drivers also select
+`geni_se_domain_attach()`. Neither driver contains a manual
+`dev_pm_domain_detach_list()` call. [I²C](/home/sasha/linux-
+cve/drivers/i2c/busses/i2c-qcom-geni.c:1334) · [SPI](/home/sasha/linux-
+cve/drivers/spi/spi-geni-qcom.c:1232) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe --exact-match HEAD` returned
-**v7.3.6**, at `1a0388846138`. This checkout contains both the board-
-aware runtime lookup and the incomplete SDIO declarations. [Local
-declarations](/home/sasha/linux-
-cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:629) |
-| 6.2 Backport difficulty | **Clean apply.** Local `sdio.c` and the
-upstream parent’s file have the same Git blob ID, `381801af3ac98`. `git
-apply --check` passed, and the patch applied to a scratch copy with zero
-fuzz. |
-| 6.3 Equivalent fixes | The local source and baseline `modinfo` output
-both lack the SDIO per-board CLM glob. The generic CLM entries and PCIe
-glob cover different filenames. |
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The checked-out source contains the managed attachment
+and both manual releases. [Probe-error detach](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2034) · [Remove
+detach](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2059) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
+two function hunks moved by 31 and 30 lines. Applying the patch to an
+isolated copy with zero fuzz produced exactly the four expected
+deletions. The patched ARM64 driver object compiled with GENI UART and
+console support enabled. |
+| 6.3 Equivalent fix | The local file history and current ownership
+paths show no equivalent fix. Both manual calls still coexist with the
+registered cleanup action. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **Peripheral, driver-specific.** The affected
-component is the SDIO transport in the Broadcom FullMAC WLAN driver. |
-| 7.2 Activity | The last 20 local brcmfmac commits include active work
-on SDIO, P2P, DMA, and firmware handling. Blame dates this particular
-metadata gap to the earlier board-aware CLM work. |
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+defect is in a platform-specific Qualcomm serial driver. The patch
+changes neither serial core nor PM core. |
+| 7.2 Activity | The most recent 20 local serial-subsystem commits
+include active fixes across multiple drivers. The GENI file history also
+shows recent console and runtime-PM changes. Blame identifies the
+specific regression despite that surrounding activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using `CONFIG_BRCMFMAC_SDIO` that package
-`brcmfmac` in an initrd, have board-qualified firmware installed, and
-rely on module metadata to include it. The Ubuntu report supplies
-concrete Raspberry Pi examples. |
-| 8.2 Trigger | Building the image without a separate list of those
-files reproduces the omission. The packaging comparison ran as an
-unprivileged user in a writable staging directory. The device-side
-lookup occurs during probe. |
-| 8.3 Severity | **Medium.** The image loses board-specific regulatory
-data. Generic fallback can succeed. If no CLM data is available, the
-driver explicitly identifies possible channel restrictions. A boot
-failure or Wi-Fi outage on a particular board was unverified. |
-| 8.4 Risk versus benefit | **Clear benefit, low risk.** The test
-restored all twelve reported names. Images can grow by the firmware they
-now include. The patch changes one metadata entry, and the compiled
-`.text` comparison passed. |
+| 8.1 Population | Devices matching the SA8255P-compatible GENI UART or
+debug UART, with `CONFIG_SERIAL_QCOM_GENI` enabled. The debug-console
+match additionally requires `CONFIG_SERIAL_QCOM_GENI_CONSOLE`.
+[Kconfig](/home/sasha/linux-cve/drivers/tty/serial/Kconfig:916) ·
+[Device matches](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2197) |
+| 8.2 Trigger | Successful PM-domain attachment followed by a probe
+error reaching the cleanup label, or removal of a successfully bound
+port. The duplicate release requires no timing race. The sysfs unbind
+attribute is owner-write-only (`0200`). I found no ordinary unprivileged
+TTY I/O path to these callbacks. Field frequency is unknown. [Unbind
+permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH.** The second invocation dereferences freed
+kernel memory and can free it again. A particular crash outcome on
+hardware remains unverified. |
+| 8.4 Trade-off | **High benefit for affected devices, low regression
+risk.** Four deletions restore single ownership on two reachable
+teardown paths. The managed action retains everything required to detach
+the domains and free the list. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The case for backporting rests on the reproduced
-omission, the exact source match, the existing runtime consumer, and the
-independent before/after packaging result. The costs and limits are
-additional initrd space, generic fallback on some systems, and the
-absence of a measured radio impact on physical hardware.
+**9.1 Record:** Evidence for backporting includes a verified local
+ownership regression, two reachable cleanup paths, three human reviews,
+clean application, and a successful ARM64 build. The limitation is
+runtime evidence. Neither a hardware teardown test nor failure frequency
+was established. The recommendation rests on the local release sequence.
 
-**9.2 Record:** Assessment against the [local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
+**9.2 Record:** Applying the requested checklist against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) gives the following results.
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | `modinfo` gained exactly one
-entry. All twelve board-qualified test files were staged after the
-change. |
-| 2. Fixes a real user bug | PASS | Ubuntu documented the image-content
-difference, and the local test reproduced it. |
-| 3. Important issue | PASS | Affected early-boot images omit regulatory
-firmware the driver already requests. This meets the rule for a real
-problem that bothers users at medium severity. |
-| 4. Small and contained | PASS | One added declaration in one SDIO
-file. |
-| 5. No new feature or API | PASS | The existing driver already
-implements the lookup. |
-| 6. Applies to this tree | PASS | Identical preimage, successful dry
-run, and successful scratch application. |
+| Obviously correct and tested | PASS | Ownership and cleanup order
+verified in source. Patched ARM64 object compile-tested, including
+console support. Hardware execution remains unverified. |
+| Fixes a real user-affecting bug | PASS | Removal of a bound affected
+UART reaches duplicate cleanup. A post-attachment probe failure can
+reach it as well. |
+| Important issue | PASS | Kernel use-after-free and potential double-
+free. |
+| Small and contained | PASS | One driver file, four deletions, two
+callbacks. |
+| No new feature or API | PASS | The patch only removes code. |
+| Applies to this checkout | PASS | Direct applicability check, zero-
+fuzz application, and ARM64 compilation succeeded. |
 
-**9.3 Record:** No exception is needed. This qualifies as a firmware
-dependency metadata bug fix for existing hardware.
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver memory-safety fix.
 
-**9.4 Record:** The candidate independently corrects the demonstrated
-packaging defect in v7.3.6 and can be taken as written.
+**9.4 Record:** Backport the upstream patch as written to the checked-
+out tree. It removes both duplicate releases without requiring the
+neighboring port-ID change.
 
 ### Verification
 
-- **Phase 1.** Located the upstream commit by path-limited subject
-  search and read its full message. Cross-checked the filenames,
-  trailers, and referenced commit against the original submission.
-- **Phase 2.** Inspected `git show --numstat`, the complete diff, and
-  the definitions of `BRCMF_FW_DEFAULT_PATH`, `BRCMF_FW_CLM_DEF`,
-  `MODULE_FIRMWARE`, and `MODULE_INFO`. Confirmed one file-scope
-  addition.
-- **Phase 3.** Used line-limited blame, path-limited file and author
-  histories, `git show`, and `git merge-base --is-ancestor`. Checked
-  release boundaries for the generic declaration, the SDIO `.bin` glob,
-  and board-aware CLM loading.
-- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
-  after `b4` rejected combined modes. Read all seven archived messages.
-  Direct web access to lore failed, so I used the `b4` archive and `lei`
-  searches. Retrieved the bug, comments, and affected-user count through
-  Launchpad’s API. The independent stable-list search was limited to its
-  indexed results.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source reads
-  to trace SDIO probe, firmware-name construction, fallback, the CLM
-  callback, and blob download. Checked device-tree board naming, the
-  PCIe declaration, and the installed initramfs-tools hook.
-- **Phase 6.** Checked HEAD, Makefile version, both file blob IDs, path
-  history, and `git apply --check`. Applied the upstream diff only to
-  the scratch copy. The checkout’s `sdio.c` remained identical to HEAD.
-- **Phase 7.** Read brcmfmac Kconfig, its Makefile, `MAINTAINERS`, and
-  the last 20 commits scoped to the driver.
-- **Phase 8.** Built SDIO-enabled before/after module artifacts from the
-  local source. The initial final link lacked a generated linker script
-  and succeeded with a private build directory. The checkout also lacked
-  `Module.symvers`, so these artifacts were used only for metadata and
-  packaging tests. `modinfo -F firmware` went from 33 to 34 entries.
-  With compressed fixture files bearing the reported names, `dracut-
-  install` copied 0/12 before and 12/12 after. The generic CLM and board
-  `.bin` controls were copied both times. The PCIe control was excluded
-  both times. `cmp` confirmed identical 187,118-byte `.text` sections.
-- **Phase 9.** Checked the six criteria against the local rules.
-  **Unverified:** physical-board behavior, the exact channel
-  differences, and production initrd size growth. The decision rests on
-  the verified packaging correction.
+- **Phases 1–2.** Located the exact upstream commit by a path-limited
+  subject search. `git show`, `--numstat`, the pre- and post-image
+  blobs, and `git diff --check` confirmed the message, trailers, three
+  hunks, and four deletions. Read the local attach, action-registration,
+  and detach implementations to establish pointer identity and both
+  frees.
+- **Phase 3.** Ran line-limited blame on both detaches, the header, and
+  the common helper. Inspected the introducing diffs, release-boundary
+  ancestry, local and upstream file histories, path-limited author and
+  helper searches, and `MAINTAINERS`. The helper conversion is in local
+  ancestry. The neighboring port-ID fix is outside it.
+- **Phase 4.** Ran `b4 dig -c 4a86249c87ec` and its `-a`, `-w`, and `-m`
+  modes. Read the complete five-message thread and the earlier port-ID
+  discussion. Direct web and HTTP archive requests failed, including
+  HTTP 403 responses. The `b4` and `liblore` archive paths recovered the
+  original correspondence. Targeted stable queries returned no match.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body reads to trace driver registration, platform dispatch,
+  managed attachment, both cleanup paths, devres action execution, and
+  administrative unbind. Compared the GENI I²C and SPI call sites.
+- **Phase 6.** Verified the tag, HEAD SHA, Makefile version, working
+  driver against `HEAD`, recent file history, and patch applicability. A
+  temporary build initially hit a filesystem space error. The retry
+  completed in an isolated build directory. `file` identified the result
+  as an AArch64 relocatable object. `nm` found both callbacks and the
+  managed GENI helper reference, with no reference to
+  `dev_pm_domain_detach_list`. A direct line diff confirmed the exact
+  four deletions.
+- **Phases 7–8.** Checked the path-limited serial history, Kconfig,
+  Makefile, device-tree binding, match table, error branches, and unbind
+  permissions. These establish the affected configuration and reachable
+  lifecycle events. Hardware crash behavior, field frequency, and an
+  unprivileged trigger remain unverified.
+- **Phase 9.** Compared those results with the checked-out
+  `Documentation/process/stable-kernel-rules.rst`. The worktree driver
+  remained identical to `HEAD` throughout verification.
 
 **YES**
 
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/tty/serial/qcom_geni_serial.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 381801af3ac98..3cff0f1fe25fa 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -631,6 +631,7 @@ MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.txt");
+diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
+index dbb1bb7160cc1..81a250538df13 100644
+--- a/drivers/tty/serial/qcom_geni_serial.c
++++ b/drivers/tty/serial/qcom_geni_serial.c
+@@ -20,7 +20,6 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/panic_notifier.h>
+-#include <linux/pm_domain.h>
+ #include <linux/pm_opp.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -2031,7 +2030,6 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
+ 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
+ 		port->rx_dma_addr = 0;
+ 	}
+-	dev_pm_domain_detach_list(port->se.pd_list);
+ 	return ret;
+ }
  
- /* per-board firmware binaries */
- MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.bin");
-+MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.clm_blob");
+@@ -2055,8 +2053,6 @@ static void qcom_geni_serial_remove(struct platform_device *pdev)
+ 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
+ 		port->rx_dma_addr = 0;
+ 	}
+-
+-	dev_pm_domain_detach_list(port->se.pd_list);
+ }
  
- static const struct brcmf_firmware_mapping brcmf_sdio_fwnames[] = {
- 	BRCMF_FW_ENTRY(BRCM_CC_43143_CHIP_ID, 0xFFFFFFFF, 43143),
+ static int __maybe_unused qcom_geni_serial_runtime_suspend(struct device *dev)
 -- 
 2.53.0
 
