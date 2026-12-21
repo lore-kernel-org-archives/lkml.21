@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873964;
-	b=OIoGO2HxAy1FLrUzc4tegupL8RH0lgjZFLkYAr4Q6E2VzksbTSHMJYt19PhkJwUmA8bj
-	 YTeI7B3pqpD0AKHAs5z0VuQXv1FmNTXcCgLNA6Jq5AjPnYptCHyI8dwqfypEmtQTJ+coK
-	 +YXal4IC/9LzCRJDWx3sFdlwt5ht18FBQZWig8/QBmBf0F4fAdyVx1n6JqBW+A4v7c+qg
-	 ov+Lh11Ivw8guLvLQANZ3tP/Y1HS0UGPrzTB9Q0P8MdWAGM2H04Mu5dD5G9gyL2oQqiMS
-	 kKhAJH8vajjtJUwMgcRPyKetxd6F7mGAFnE5+G6ReRQwgZGLw//fuSsbgGsS9ALqE4w==
+	t=1797873971;
+	b=qC85rmaYFcd+UJG0dEVE/84xOlH+VsbpJUN05lwDcDcifZtZnYlF0tsCK3JLyvcfteVu
+	 GOqv1h8c6YT0s5lrGaa4xMu7z25fl/V8OpcB4mQnluRZQqXhOYeFsrVkCGPdVMY4PTnkm
+	 D8HtUBxuEgUsKdEbpP1qQgLQY/4aM0E44dUjEehBPqf/Rkj4Xu/EBN8hkUw0nouHJFaTO
+	 vZLnWs3YVn4ylrqPs7UrmRzdht3xGbqZq30F/nPLP1uoeAk+hthEzwlqe8SDQ2CHnCJ47
+	 D5LAi5jXgdmY5cvh1+je9siZJbwBc9zABiXyF2EjVMEf6BCNDuy/4cT4gmBbfCjmOJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mCF92Nz9T/2gcFxI2mmur3w76eBaMP1pzSpdIsvt5Eg=;
-	b=X7SOA4nxafxbw2TlvVJ/uFwsfLn5XL/Ik+97gHpipF+pu7c0/qa6EwvjQVZNkVL19XsK
-	 N1NeTAAprB0g90vh93aKA2Mq+PrGJRP2FBaXhsIJQYw4i9Xyxot0mG738CDE+z4GDAvcz
-	 a/o4RHziRUwHH85S1m6ERUCYJklREpn+yjc0AdvY6HVOv5rfMJ2S3I06617U+XXeuxW30
-	 MDe4FpLF3dRAfmUTpk469FetirPdAa2cMtU80b2LcgvPYHgQBkbepVInPP+lPr5TrK2cH
-	 XkUh/2Z79kr+6zrhacrB8rbojAKUe/ejJZhBMF5CCMC9sjFDN0ahw1YwsK2ML/T3KRQ==
+	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
+	b=swRCqgv2/+ae2mZOIpZIjsD6csvRbLc2qsfvb9x1j2LEUEykrh+2LZ8LEvKp7B2PhFJT
+	 5b0D1+ETbis33Wjt7ERJ8I1Gyc9OFCZTQ0Sh/LxQeZNcyfEqvyU12uSKeTIl4/8FbhNLg
+	 myC+OmpyT0VwBo+PcIIHVkrGTw36j4BixYdFDJ1g4Ddh6PTyLbf0+nGbAH/sMLMpRGTvr
+	 hADscsEgI1DHiZKkvBzN0oX95pLRuDAtc/36xYWG5JJGf6MRu2IMquMi+XKPMsyYT+nGN
+	 om84H1rwMV36EU6XIoZvidxeXfU4to0HitXZnKIgv30RasuY+5pK5LV3aJpS2Ww8GNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04JjU+j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C483E60D1453;
-	Mon, 21 Dec 2026 17:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672996074D9D;
+	Mon, 21 Dec 2026 17:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04JjU+j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A8B1F000DA;
-	Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CBEC1F000DA;
+	Mon, 21 Dec 2026 17:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873964;
-	bh=mCF92Nz9T/2gcFxI2mmur3w76eBaMP1pzSpdIsvt5Eg=;
+	s=k20260515; t=1797873971;
+	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I04JjU+juhIrEd9mWYyxyX0o3NXRGFPG6C5SCYorE6hu/N5XwxAafwuz3pDEWhsOg
-	 lwQwR11slYPbynTatgX/l6WEFLAAnA8fsCDBpmPhR7Ef5uBL+Z9Fz88MCOTa1rLloI
-	 0g535I9INbSxraLUvTWSQ3fpiWJna8xcHGRmkrhKeC06xO4hfgzd8RImyBWklLB/jl
-	 kVJhbD6+ud/VsQ7kxfrzEhSEBxWxoE4b9JqejfNiY1KMrndIs0y5gzo2rHPsXHOF4v
-	 HU8opPXNjEfb6QF3bkEU+Rg9+BB3UQ5ggdtesl00SmHWqHDB393TUUuhFXR+z7nPqg
-	 e0sQXTGTN22/A==
+	b=bwHOuJaFOn2R/hEPL0acOD7JgeZ7LcvTX/+bPou9mZD3Ui6Z0Lf1NBSHvIdmQfdZO
+	 d0pnCrodR97nO9hmfJgCr+PGVHNcUTQhby7dx6DO/LAgqCQkpjKPwL/Hxg4GukPdsc
+	 1s1EIoZHfxsOGTUTJUHX0WZ/VDq4I339vcVLo6MTA0YyBK1bv9w9RMKMjAw9ntoNqB
+	 YoWtkv4zfVgzbR4dtTtyFlVVarx/ehj7Y1lm+5chuIicDrW320joqHi0sBKRAdY3I2
+	 ZYc9+rsZYCgN12jNWnSYP0SFAmx+r/qLglU+IeG2zRkwF1cpin4K8ei5DS/twUvmt9
+	 HsUjI9EcFIVcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yuqi Xu <xuyuqiabc@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	peterhuewe@gmx.de,
-	linux-integrity@vger.kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] tpm: reject duplicate PCR banks in tpm2_get_pcr_allocation
-Date: Mon, 21 Dec 2026 11:55:25 -0500
-Message-ID: <20261221171316.1184659-410-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: hda: Stop unsol events and jack polling before codec removal
+Date: Mon, 21 Dec 2026 11:55:28 -0500
+Message-ID: <20261221171316.1184659-413-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,276 +72,344 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuqi Xu <xuyuqiabc@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 071aa806f00cf2948ce8082102d5f64515f53215 ]
+[ Upstream commit f2c6e4f4575ff5318865c77da0153eb64809e8b8 ]
 
-The TPM2_CAP_PCRS response is external input. tpm2_get_pcr_allocation()
-adds every active selection to allocated_banks, while
-tpm_sysfs_add_device() has one group slot per distinct hash algorithm.
-Eight duplicate selections can therefore write past chip->groups[].
+The ASoC HD-audio codec driver has the same race as the legacy HDA
+codec driver unbind: hda_codec_remove() calls the codec's remove
+callback that releases the driver resources, followed by
+snd_hda_codec_cleanup_for_unbind(), while the unsolicited event work
+and the jack polling work may still run concurrently and access the
+released resources, leading to a UAF.
 
-The TPM protocol does not allow a hash algorithm to appear twice in
-this capability response. Treat a duplicate as a broken TPM and return
--EIO so the chip is not enabled, instead of silently dropping the
-extra selection.
+Apply the same fix as done for the legacy driver: call
+snd_hdac_device_disable_unsol() and cancel jackpoll_work at the
+beginning of hda_codec_remove(), and clear the unsol_disabled flag
+again at hda_codec_probe() so that the events get delivered after the
+codec is re-registered.
 
 Assisted-by: LLM
-Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
-Reviewed-by: Ren Wei <weir@nebusec.ai>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/9d27c4513a3c6fc32f9574ba192cd3bfcb2bac98.1790568982.git.xuyuqiabc@gmail.com
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: backport (YES).** This closes a real memory-corruption
-bug that a malicious or broken TPM can trigger. Be aware that the
-maintainer, Jarkko Sakkinen, asked for the stable tags to be removed
-before merging, so expect pushback in AUTOSEL review.
+Backport `f2c6e4f4575f` to the checked-out **v7.3.6** tree. ASoC can
+remove a sound card while its HDA codec device remains bound. That path
+bypasses the tree’s existing device-detach protection and can free codec
+state while a jack callback is still using it. The seven-line patch
+closes that gap, applies exactly, and compiled with the affected driver
+enabled. Hardware runtime validation remains unverified.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `tpm:`, verb "reject". It adds a check that refuses
-  duplicate PCR banks reported by the TPM at probe time.
-- **1.2 Tags (as merged):** Assisted-by: LLM; SoB from Yuqi Xu;
-  Reviewed-by from Ren Wei and from Jarkko Sakkinen (the TPM
-  maintainer); Link to lore; SoB from Jarkko.
-  - The v2 submission also carried `Fixes: aab73d952402`, `Cc:
-    stable@vger.kernel.org` and `Reported-by: Vega <vega@nebusec.ai>`.
-  - Jarkko removed all three on purpose (Phase 4).
-- **1.3 Body:** The TPM2_CAP_PCRS response is untrusted input, and every
-  active selection lands in `allocated_banks`. `tpm_sysfs_add_device()`
-  has only one `groups[]` slot per distinct algorithm, so 8 duplicate
-  selections write past `chip->groups[]`.
-- **1.4 Hidden fix?** No need to dig: the bug (an out-of-bounds write)
-  is stated plainly.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: hda`. Action **Stop**. The
+stated intent is to stop unsolicited events and jack polling before
+codec removal. |
+| 1.2 Tags | The complete commit trailers are `Assisted-by: LLM`,
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`, and `Link:
+https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de`. There
+are no reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
+trailers in the commit. A review was posted separately. |
+| 1.3 Body | The author identifies a possible use-after-free. The codec
+driver releases resources before common cleanup, while two asynchronous
+workers can still access them. The message gives no affected version,
+crash trace, or observed user symptom. |
+| 1.4 Hidden fix | This is an explicit lifetime fix. The probe change
+also restores event delivery when a removed component is registered
+again. |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Scope:** One file, `drivers/char/tpm/tpm2-cmd.c`, +18 lines in
-  `tpm2_get_pcr_allocation()`. A surgical fix.
-- **2.2 Before:** every bank with a non-zero select mask was added,
-  whatever its `alg_id`. **After:** the function scans the banks already
-  accepted; if the algorithm repeats it logs an error and returns
-  `-EIO`, so the chip is not registered.
-- **2.3 Mechanism:** a missing input check that leads to an out-of-
-  bounds write.
-  - `struct tpm_chip` has `groups[3 + TPM_MAX_HASHES]`, which is 8 slots
-    (`include/linux/tpm.h:145`).
-  - `tpm_sysfs_add_device()` uses one slot for the device group, then
-    one per allocated bank with a known algorithm (`tpm-
-    sysfs.c:514-531`). `tpm_add_ppi()` can add one more
-    (`tpm_ppi.c:429`).
-  - With up to 8 duplicate SHA1 banks (allowed by the 8-bank cap), the
-    writes reach `groups[8]`. That overwrites `groups_cnt` and
-    `nr_allocated_banks`, which sit right after the array, and leads to
-    further wild writes.
-  - With 7 duplicates, the array loses its NULL terminator, which
-    `dev.groups` needs.
-  - The `WARN_ON` at `tpm-sysfs.c:550` only fires after the damage is
-    done.
-- **2.4 Quality:** Obviously correct. The loop is bounded by
-  `nr_alloc_banks` (at most 8), and the error path reuses the existing
-  `rc`/`break` handling.
-  - Regression risk is essentially nil. Today a TPM reporting the same
-    known algorithm twice already fails to register: `device_add()` hits
-    `-EEXIST` on the duplicate `pcr-<alg>` sysfs directory
-    (`fs/sysfs/group.c:179-180`).
-  - The only behaviour change for a currently working TPM is one that
-    duplicates an algorithm the kernel doesn't know. That violates the
-    spec and is hypothetical.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/hda.c`, **+7/−0**. Two
+existing functions change, with three executable statements in total. |
+| 2.2 Before and after | **Probe:** immediately before the codec
+driver’s probe callback, clear `unsol_disabled`. The event worker still
+requires `registered`. **Remove:** after `pm_runtime_forbid()` and
+before DAI teardown or the codec driver’s remove callback, disable and
+drain unsolicited events, then synchronously cancel `jackpoll_work`. |
+| 2.3 Mechanism | The bus worker releases `reg_lock` before invoking the
+event callback. The helper sets the per-codec flag under that lock,
+drops the lock, then flushes the bus work. This covers a callback that
+already passed the flag check. Jack polling uses a separate delayed work
+item and needs its own synchronous cancellation. [HDA bus worker and
+helper](/home/sasha/linux-cve/sound/hda/core/bus.c:166) |
+| 2.4 Quality and risk | The ordering addresses both workers before the
+first resource teardown. Reprobe restores delivery through the existing
+registration check. The principal cost is that removal can wait for bus
+work already in progress. The patch adds no interface and changes no PCM
+operation. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** The loop dates from 1db15344f874 (2017), bcfff8384f6c
-  and 879b589210a9 (2019). `groups[3 + TPM_MAX_HASHES]` and the per-bank
-  sysfs groups come from aab73d952402 (2021, v5.12). This tree has all
-  of them.
-- **3.2 Fixes: target:** The original v2 tag pointed at aab73d952402,
-  which is in this tree.
-- **3.3 Related commits:** faf07e611dfa4 ("tpm: Cap the number of PCR
-  banks") is in this tree. Jarkko himself tagged it `Cc: stable #
-  v5.10+` so that "out of bounds values coming from external I/O cause
-  only limited harm". That cap still allows 8 duplicate banks against 8
-  group slots, and this commit closes that remaining hole.
-  - A sibling fix for the same kind of bad TPM response, 9b522400bf5c0
-    (off-by-four bounds check in `tpm2_get_random()`), is also tagged
-    for stable.
-- **3.4 Author:** An outside contributor (nebusec bug tracker). It was
-  reviewed and applied by the subsystem maintainer.
-- **3.5 Dependencies:** None. Upstream is 071aa806f00cf (in v7.4-rc5).
-  It is not in this tree, and `git apply --check` succeeds cleanly on
-  v7.3.6.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `b5df2a7dca1c` introduced this ASoC
+driver with `patch_ops.free()` before
+`snd_hda_codec_cleanup_for_unbind()`. Ancestry places it after v5.19 and
+in v6.0-rc1, making **v6.0** the first final release with this ordering.
+`6bf917e9aacc` and `691351de3168` account for the current remove-
+callback spelling and guard. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The introducing
+commit was identified from blame, its original diff, and release
+ancestry. |
+| 3.3 Related changes | `e7255c00b10e` added the unregistered-codec
+event check. Local `e651c7dea72b` supplied the unsolicited-event helper.
+Local `4709c30bf793` moved the protection ahead of extended-bus device
+detach. The ASoC component remove callback still has its original
+ordering. |
+| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a SOUND maintainer.
+His path-limited history includes the companion HDA unbind, shutdown,
+and extended-bus detach fixes. |
+| 3.5 Prerequisites | Upstream patch 1, `f3607b6952ca`, introduced the
+helper and flag. Their implementation is present locally through
+`e651c7dea72b`. The candidate can be applied alone to this checkout. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list
 
-- **4.1** `b4 dig`: v2 0/1 + 1/1, posted 2026-09-28. In v1 the patch
-  silently skipped duplicates; Jarkko asked for `-EIO` instead.
-  - The cover letter includes a proof of concept: an swtpm-protocol
-    backend behind QEMU `-device tpm-tis`. It produced a UBSAN out-of-
-    bounds report at `tpm-sysfs.c:517` on 7.3.0-rc3.
-  - On 2026-10-20 Jarkko wrote: *"this is not a bug fix, unless you can
-    show from TCG specifications that this is possible spec allowed
-    behaviour… It is essentially hardening and safety measure but not a
-    bug fix."*
-  - The author agreed to drop Fixes:, Cc: stable and Reported-by:.
-    Jarkko added: *"This was just a question of taxonomy. I think it is
-    otherwise useful to have this validation in place."*
-- **4.2** Jarkko's Reviewed-by is the maintainer's review.
-- **4.3** The bug report is on a bug tracker that requires sign-in, so I
-  could not read it. The reproducer in the cover letter is detailed.
-- **4.4** A standalone single patch.
-- **4.5** Beyond Jarkko's reclassification above, my lei search found no
-  stable-list discussion; it only returned unrelated noise.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v1,
+patch 2/3**, posted October 7, 2026. The revision lookup found only v1.
+Cezary Rojewski suggested consolidating synchronization in common
+cleanup and accepted fixing the ordering first. The retrieved thread
+contains no NAK or stable nomination. [Original submission](https://lore
+.kernel.org/r/20261007215650.159871-3-tiwai@suse.de) · [Review discussio
+n](https://lore.kernel.org/r/8a57e670-2b8f-480f-b313-
+850561bc9090@intel.com) |
+| 4.2 Reviewers | The original message went to `linux-sound`, with
+`linux-kernel` copied. Rojewski, the original driver author and a listed
+Intel ASoC maintainer, explicitly said he reviewed the first two patches
+and supplied `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`.
+[Reviewer’s reply](https://lore.kernel.org/r/eba0472e-5bf0-471d-beb2-
+bcc0bdc13a7d@intel.com) |
+| 4.3 Bug report | The cover letter attributes the original legacy-
+driver finding to Sashiko and says the ASoC case was identified while
+developing that fix. When asked about reproduction, Iwai described the
+issue as hypothetical. I found no independent ASoC crash report,
+sanitizer trace, or affected-user count. [Cover
+letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+· [Author’s reply](https://lore.kernel.org/r/87bj945rkv.wl-
+tiwai@suse.de) |
+| 4.4 Series | Patch 1 supplies the required HDA support. Patch 3,
+`af027278d8d9`, separately converts `registered` from a bitfield to a
+plain `bool`. The candidate precedes patch 3 and builds with the local
+bitfield. [Series cover
+letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+|
+| 4.5 Stable discussion | Targeted stable-archive searches found the
+related extended-device-detach patch. I found no candidate-specific
+nomination or objection. [Related stable discussion](https://lore.kernel
+.org/r/20261118150345.115291142@linuxfoundation.org) |
 
-## Phase 5: Code paths
+### Phase 5 — Code semantics
 
-- **Call chain:** `tpm_chip_register()` → `tpm_chip_bootstrap()` →
-  `tpm_get_pcr_allocation()` → `tpm2_get_pcr_allocation()`, then
-  `tpm_sysfs_add_device()` (`tpm-chip.c:558-595`). This runs at probe
-  time for every TPM2 chip.
-- **Who controls the response:**
-  - a physical TPM, or a bus interposer;
-  - a hypervisor-emulated vTPM, which is untrusted in a confidential-
-    computing guest;
-  - `/dev/vtpmx` (`tpm_vtpm_proxy.c:629`, requires
-    `capable(CAP_SYS_ADMIN)`; `vtpm_proxy_work` calls
-    `tpm_chip_register`).
-- **Not reachable by unprivileged users.**
-- **The kernel already treats the TPM bus as hostile:** the
-  `TCG_TPM2_HMAC` Kconfig help names "bus snooping and interposer
-  attacks".
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `hda_codec_probe()` and `hda_codec_remove()`. |
+| 5.2 Callers | `hda_hdev_attach()` installs both as ASoC component
+callbacks. The ASoC core invokes them through
+`snd_soc_component_probe()` and `snd_soc_component_remove()` during card
+or component lifecycle operations. [Callback
+registration](/home/sasha/linux-cve/sound/soc/codecs/hda.c:344) · [ASoC
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees and shared state | A concrete example is the ALC262
+driver. Its event handler dispatches jack callbacks, including generic
+headphone auto-mute on applicable pins. Auto-mute reads `codec->spec`,
+and the driver’s remove callback frees that same allocation. Polling can
+dispatch the same jack callbacks. [ALC262 operations](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc262.c:182) · [Auto-mute
+callback](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4564) ·
+[Resource release](/home/sasha/linux-
+cve/sound/hda/codecs/generic.c:6047) · [Jack polling](/home/sasha/linux-
+cve/sound/hda/common/jack.c:768) |
+| 5.4 Reachability | `snd_soc_unregister_card()` →
+`snd_soc_unbind_card()` → `soc_cleanup_card_resources()` →
+`soc_remove_link_components()` → component removal →
+`hda_codec_remove()`. This path does not pass through
+`hda_codec_driver_remove()`. Card disconnection sets `card->shutdown`,
+which an incoming event handler checks, but it does not wait for a
+callback already past that check. The ASoC delayed-work flush covers PCM
+runtime work; it does not drain either HDA worker. [Card
+teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [ASoC work
+flush](/home/sasha/linux-cve/sound/soc/soc-core.c:612) · [HDA shutdown
+check](/home/sasha/linux-cve/sound/hda/common/bind.c:42) |
+| 5.5 Similar patterns | The local HDA device remove and probe-error
+paths already use the same disable-and-cancel pair. Common codec cleanup
+clears `registered` and cancels polling, but ASoC reaches it **after**
+the driver has released its resources. [HDA device
+removal](/home/sasha/linux-cve/sound/hda/common/bind.c:159) · [Common
+cleanup](/home/sasha/linux-cve/sound/hda/common/codec.c:758) |
 
-## Phase 6: This tree
+### Phase 6 — Local applicability
 
-- **6.1** v7.3.6 has exactly the vulnerable code (`tpm2-cmd.c:559-586`,
-  `tpm-sysfs.c:514-531`).
-- **6.2** The patch applies cleanly.
-- **6.3** The fix is not already in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Its component removal calls `driver->ops->remove(codec)`
+before common cleanup, with neither worker drained at that boundary.
+[Local removal sequence](/home/sasha/linux-
+cve/sound/soc/codecs/hda.c:267) |
+| 6.2 Backport difficulty | **Clean apply.** The local file and the
+upstream patch’s input have the identical Git blob `237b0b060457`. `git
+apply --check` passed. Applying the patch in an isolated checkout
+produced the exact upstream result, `5188c9d74c8b`. |
+| 6.3 Existing coverage | Local `4709c30bf793` protects physical codec-
+driver detach, `f0c4e3f2a25b` covers HDA error and shutdown paths, and
+`a74e097b78b8` checks for a missing driver pointer. None drains
+callbacks at independent ASoC card removal. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-TPM (`drivers/char/tpm`) is an important subsystem: TPM2 chips are
-present on most modern x86 machines and on many VMs. It is actively
-maintained.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver- and configuration-specific.
+`CONFIG_SND_SOC_HDA` enables this driver. The Intel AVS HDA machine
+driver selects it and registers an ASoC card using it. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1367) · [AVS
+machine Kconfig](/home/sasha/linux-
+cve/sound/soc/intel/avs/boards/Kconfig:43) |
+| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
+runtime-PM, teardown, and driver fixes. The target file’s own history
+retains the remove-before-cleanup ordering from its introduction. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Affected:** every TPM2 user whose TPM or emulated TPM responses
-  can be tampered with.
-- **8.2 Trigger:** a malicious or broken TPM, or a malicious host or
-  root via vtpm. Not unprivileged.
-- **8.3 Failure mode:** an out-of-bounds write inside `struct tpm_chip`
-  that corrupts the counter fields and cascades into wild writes.
-  Severity HIGH.
-- **8.4 Balance:** moderate benefit against very low risk (18 lines; any
-  TPM it rejects already fails to register).
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the ASoC HDA codec driver on matching
+hardware, including Intel AVS HDA configurations. |
+| 8.2 Trigger | Component teardown must overlap an active unsolicited-
+event callback or jack polling. Polling requires a nonzero
+`jackpoll_interval`. Administrative driver unbind is a userspace entry
+point. An unprivileged trigger and the frequency of the overlap are
+unverified. |
+| 8.3 Severity | **HIGH.** The code permits a kernel use-after-free
+involving codec-private state. No observed crash or privilege escalation
+was established. |
+| 8.4 Trade-off | **High benefit for affected systems, low backport
+risk.** The fix protects a demonstrated resource lifetime boundary, uses
+synchronization already present in this tree, and restores events on
+reprobe. The remaining uncertainty is hardware behavior and teardown
+latency under load. |
 
-## Phase 9: Decision
+### Phase 9 — Synthesis
 
-- **For:** a real out-of-bounds write with a working reproducer and a
-  UBSAN report; it finishes what faf07e611dfa4 set out to do, and the
-  same maintainer sent that one to stable for the same threat model; the
-  fix is tiny, correct, and applies cleanly.
-- **Against:** the maintainer explicitly called it hardening and dropped
-  `Cc: stable`; a spec-conformant TPM never triggers it.
-- **Unresolved:** the content of the nebusec report; whether Jarkko
-  would object to an AUTOSEL pick. He framed his objection as taxonomy,
-  not as backport risk.
+**9.1 Record:** The strongest evidence for backporting is the
+independent card-removal path, the verified shared allocation, the
+satisfied prerequisite, the driver author’s review, and the successful
+build. The evidence limiting confidence is the timing-dependent trigger
+and lack of a hardware runtime test. Incidence and observed user impact
+remain unquantified.
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (maintainer review, reproducer).
-2. Fixes a real bug: PASS. Out-of-bounds memory write from untrusted
-   device input.
-3. Important issue: PASS. Memory corruption, though only with a hostile
-   or broken device or root.
-4. Small and contained: PASS (+18 lines).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
+**9.2 Record:** Applying the requested checklist and the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8):
 
-No exception category (device ID, quirk, DT, build or doc fix) applies.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **FAIL** on demonstrated runtime
+testing. The synchronization order was verified and the affected objects
+compiled. Neither the thread nor this review establishes a hardware
+unbind/rebind test. |
+| 2. Fixes a real bug affecting users | **PASS.** The enabled driver has
+a reachable teardown path that can free state still accessible to a
+worker. |
+| 3. Important issue | **PASS.** Kernel memory safety, with a possible
+use-after-free. |
+| 4. Small and contained | **PASS.** Seven additions in two callbacks in
+one file. |
+| 5. No new feature or API | **PASS.** The patch uses existing fields,
+work items, and interfaces. |
+| 6. Applies to this tree | **PASS.** Exact input and output blobs,
+successful apply check, and successful targeted compilation. |
 
-The maintainer's objection is about labelling, and the technical case is
-solid. It is the same kind of fix he sent to stable with faf07e611dfa4,
-and the risk is close to zero.
+**9.3 Record:** No exception category applies. This is an ordinary
+memory-safety fix.
 
-## Verification
+**9.4 Record:** The verified callback lifetime and the narrow, build-
+checked change support backporting to v7.3.6 despite the outstanding
+runtime validation.
 
-- [Phase 1] Ran `git show 071aa806f00cf`: the merged tags are as listed
-  in 1.2; the v2 posting had Fixes:, Cc: stable and Reported-by:.
-- [Phase 2] Read `include/linux/tpm.h:145-149`: `groups[8]`, then
-  `groups_cnt` and `nr_allocated_banks`, then `allocated_banks[8]`.
-  `TPM_MAX_HASHES` is 5 and `TPM2_MAX_PCR_BANKS` is 8
-  (`tpm_command.h:459,503`).
-- [Phase 2] Read `tpm-sysfs.c:499-551` and `tpm_ppi.c:429`: one group
-  slot per known-algorithm bank; the `WARN_ON` fires after the writes.
-- [Phase 2] Read `tpm-chip.c:322,595-604` and `fs/sysfs/group.c:179`: a
-  duplicate group already fails `device_add` with `-EEXIST`.
-- [Phase 3] Ran git blame on `tpm2-cmd.c:559-586`, `tpm.h:145` and `tpm-
-  sysfs.c:514`: commits 1db15344f874, bcfff8384f6c, 879b589210a9 and
-  aab73d952402, all in this tree.
-- [Phase 3] `git merge-base --is-ancestor`: faf07e611dfa4 is in this
-  tree; 071aa806f00cf is not. faf07e611dfa4 and 9b522400bf5c0 both carry
-  `Cc: stable`.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: applies
-  cleanly.
-- [Phase 4] Ran `b4 dig -a`: single v2 series. `b4 dig -m` fetched the
-  10-message thread with Jarkko's reclassification, the author's
-  agreement, and the proof of concept and UBSAN details.
-- [Phase 4] lei search turned up no other relevant postings.
-- [Phase 5] Read `tpm-chip.c:523-600` (register flow) and
-  `tpm_vtpm_proxy.c:454,629` (vtpm path, `CAP_SYS_ADMIN`). The
-  `TCG_TPM2_HMAC` Kconfig help names interposer attacks.
-- [Phase 6] `git describe` gives v7.3.6; the buggy code is present and
-  unchanged.
-- UNVERIFIED: whether any real TPM firmware reports duplicate banks. The
-  author says the TCG reference implementation never does. I did not see
-  the content of the nebusec report.
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit in `origin/master` with a file-limited subject
+search. Read its full message and trailers with `git show` and compared
+them with the supplied text. |
+| 2 | Inspected the upstream diff, stat, both local callback bodies, the
+bus helper and worker, and the workqueue cancellation implementation.
+Confirmed both hunks and the synchronization order. |
+| 3 | Used bounded `git blame`, the original driver diff, path-limited
+file and author histories, `MAINTAINERS`, and `git merge-base --is-
+ancestor`. Verified introduction, release boundary, author role,
+mainline ancestry, and local prerequisite. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all nine messages in
+the matched thread. Direct web access failed and some `b4` lookups
+returned HTTP 503. The saved thread contained the submission and quoted
+review exchanges. Read-only `lei` searches checked the sound and stable
+archives for revisions, reports, and related discussion. |
+| 5 | Semantic MCP tools were unavailable. Source searches traced
+component registration and dispatch, AVS card release, both HDA workers,
+the shutdown guard, jack callbacks, and codec resource release. Searches
+using obsolete source paths were repeated against the paths in this
+checkout. |
+| 6 | Verified `HEAD` and the Makefile version, compared Git blobs, ran
+`git apply --check`, and applied the candidate in an isolated checkout.
+The first temporary checkout exhausted `/tmp` inodes, and the initial
+sparse build omitted a host-tool header. Retrying on disk with that
+header present succeeded. With `CONFIG_SND_SOC_HDA=y`, `hda.o`, `bus.o`,
+`codec.o`, and `bind.o` compiled. `nm` confirmed the helper reference
+and definition. |
+| 7 | Checked codec and AVS Kconfig entries, the machine driver,
+maintainer entries, and the last 20 local subsystem commits. |
+| 8 | Checked card shutdown and disconnect semantics, the polling
+interval condition, driver-unbind permissions, and the worker’s access
+to released state. Trigger frequency, unprivileged reachability,
+hardware runtime behavior, and an observed crash remain **unverified**.
+|
+| 9 | Checked the six criteria against the local rules, removed the
+temporary build and mail directories, and verified the reviewed files
+still match local `HEAD`. |
 
 **YES**
 
- drivers/char/tpm/tpm2-cmd.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ sound/soc/codecs/hda.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index 119c73a603e65..4b2bb2ddc321a 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -528,6 +528,7 @@ ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
- 	u32 rsp_len;
- 	int rc;
- 	int i = 0;
-+	int j;
+diff --git a/sound/soc/codecs/hda.c b/sound/soc/codecs/hda.c
+index 237b0b060457e..5188c9d74c8be 100644
+--- a/sound/soc/codecs/hda.c
++++ b/sound/soc/codecs/hda.c
+@@ -218,6 +218,9 @@ static int hda_codec_probe(struct snd_soc_component *component)
+ 		goto err;
+ 	}
  
- 	struct tpm_buf *buf __free(kfree) = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
- 	if (!buf)
-@@ -570,6 +571,23 @@ ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
- 		pcr_select_offset = memchr_inv(pcr_selection.pcr_select, 0,
- 					       pcr_selection.size_of_select);
- 		if (pcr_select_offset) {
-+			for (j = 0; j < nr_alloc_banks; j++) {
-+				if (chip->allocated_banks[j].alg_id == hash_alg)
-+					break;
-+			}
++	/* unsol events are still blocked until registered */
++	codec->core.unsol_disabled = false;
 +
-+			/*
-+			 * The TPM protocol does not allow the same hash
-+			 * algorithm twice.  A duplicate means this device
-+			 * is not behaving; do not enable it.
-+			 */
-+			if (j != nr_alloc_banks) {
-+				pr_err("tpm: duplicate PCR bank for algorithm 0x%04x\n",
-+				       hash_alg);
-+				rc = -EIO;
-+				break;
-+			}
-+
- 			chip->allocated_banks[nr_alloc_banks].alg_id = hash_alg;
+ 	ret = driver->ops->probe(codec, codec->preset);
+ 	if (ret < 0) {
+ 		dev_err(&hdev->dev, "codec init failed: %d\n", ret);
+@@ -276,6 +279,10 @@ static void hda_codec_remove(struct snd_soc_component *component)
+ 	/* Don't allow any more runtime suspends */
+ 	pm_runtime_forbid(&hdev->dev);
  
- 			rc = tpm2_init_bank_info(chip, nr_alloc_banks);
++	/* stop asynchronous jack handling before freeing driver resources */
++	snd_hdac_device_disable_unsol(hdev);
++	cancel_delayed_work_sync(&codec->jackpoll_work);
++
+ 	hda_codec_unregister_dais(codec, component);
+ 
+ 	if (driver->ops->remove)
 -- 
 2.53.0
 
