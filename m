@@ -1,112 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860608;
-	b=xT4GKK0Gy3ZoeBVnOIzg3ynG+96Mo20PhZPWMBdiph8jkeg88SJPvn02iJFmeSCyGA7F
-	 YdYBmWzEdWGTsgSQwr7pUH4jdYJzSRI7lZ7Xg4G0HWRb3PsLcQb7pzGRqcIYLPa8BS3tR
-	 6o6Z2czT/5GAPqnXav/qVqrQhW9wvgSt6FXuesczTTr7vIs+cURFL7ez1RXUnRZxzpv83
-	 o6vYkNPPou0kyXMouegujgfTF5lEc0EVENp9NqGasjOuhSwrCWzLIkzASLUjK19LZe1r+
-	 DvEIwepHCoXFu7B3Rut+E9yhCrJOhMTOV1Y0DAeBo0Puc/Mh/WEvWhjY53k5K2pwEtA==
+	t=1797860603;
+	b=4J7IakomsM1Grrli7VrKCuwJHsVpf0Ik4gKgqNCAuqb0lGkOnwDlzWZRx+1ThahTvx2t
+	 4GbLVS6beXnlZ/KhF4Hv2mips5i/L5F6boRzMOI9TB+3Q1xHr7Yrj4g2zSiugpGEXaai+
+	 a6BJ5GSqNVcasHtDvQqWCAYMYBRSXA6AOTAOQFnqprR183Ha2smvyaZfriI19psJl7xA8
+	 YS5ePIrWFke6c2IdnUTOjP7ZeLQgKSBko270jgAdISI1GrQLZjWMQZoCQh4P3jqKurXZ+
+	 PIQtibkbEEl5JVuoy4Yz49A+FzX0JEHA6adDnx9GM66rCBt/yPLAwbaHZIfQpVNbEpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860608;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uqTk5gP3sLmyBntf4trJVODMOdG1+mRofqyi8/Od2nU=;
-	b=KsqTqnQAJ2gNQpshrUpEYCGA4hqT5viTqTRlOrcLPfGQ/uQKCkBDYpi85OxgiJFl2kWA
-	 ZlBw7H6tBgnWHV8scgOO8igqf1tVEcQHZROy2mjrrSs7QZiCsU8N59QgrC2CWJNPRw/2+
-	 cOAQy0HzNR8T0tv+gWEpf8jYzHI7IT4KeY+XUOAWo0BMT6t+9vpDjT/WqPk8hzNmL2CHk
-	 Z2o8TmUG8LPM7Xch2NRw3hUcSktLtFWNcsPE+R4Bi5hzlR6jMCXcIOWZ+kW+EEeLqFfCV
-	 H7VKiCkPsfR376R9gorI3/qHvbE59ZKnWUh3U50lYT2VII4lYjl9HvRGwH3yQbslynQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860603;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=FX7rpXpXh+5EWCKXlAEVhjYij9TetfR9nnrZoNFxMZM=;
+	b=UByfgbYwJI9x/9VJjKwJaklkSn5lb0BB4QRsYmJwwO3oB3hUNB8CUyPZ5ARgP0cCHboV
+	 1dJp6TIRc4XyAFetx0XW7JwZArj8t4YTJ7dPLXP6CCHKsGTqceqPkuDz7B8sYyGrp/V28
+	 D+e9V1ieh5gXrHQ6xMX7nii2u6MyG/UyHONzkr5ExZMQo6vWXzLNq3CCVF63sI5xNbPO8
+	 8itVidH2fq9XQ3lpW4tNqGgeDOHepUuBvMmuJy/kLr8jEqWGihzMoC/WkXB1dYBK+ns+I
+	 LQf1yXxpdaI/MzYjill2KIYPLqasCI44lmTYTGkBtttykS2dpK/l4DzcoPjvGQ5kTTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TZMNi6+q;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VFmZQpSL;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AFFfSArv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YflojFAa;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0CD606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F0CD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84976606A31A;
+	Mon, 21 Dec 2026 13:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84976606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TZMNi6+q;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VFmZQpSL
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV5bB3247630
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:43:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uqTk5gP3sLmyBntf4trJVODMOdG1+mRofqyi8/Od2nU=; b=TZMNi6+qiLFG0HKe
-	CItSMv0TvVDgM6FnPQh8HROPt6nhkdvgWLgJothvOBE1YaTWHm68FW6CvUerfloZ
-	d/jQPqOCRihuZLzxnMKoRNxSMg/c8+nHjuervtGdLLW/f+LQX/fIo2dVaesHTZl5
-	YslqDdNZVfhQeqaaJoSmZ7Zs3KHUFEXhqA7tqReLvADtH4uGwjWd9NuKVb9WCX1o
-	CtQ0WIjuTZHAn5ncUDTqh/sZqP8OUBxL/CumQctKDVH29fyNh/xDGLfTvymr3Nz5
-	Uyy9ZYah8e4jZHNNgBzPxiWiMpeVwNQ97IkanjagN3DFMdrVGuzz2YPk4MSDOPFd
-	oc7Lbw==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy189dkr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:43:26 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so3226592a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:43:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797860606; x=1798465406; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uqTk5gP3sLmyBntf4trJVODMOdG1+mRofqyi8/Od2nU=;
-        b=VFmZQpSLmkC8arew27KNsrOML+4FVNzWU4gFhPenG+dT+PrIAeC/EmYDLNaScBK2lv
-         d01gBLAoZz00w5HILG3Cn6LqQtGORBvGZedxngLHaUxWQ0ZdbYEQ6TMZcEe7lAfNSGSq
-         uUN2lyisy4ah6UDxsBfvgRuh38qe8ZZ+86GbNf4/ICCwiWQPkIjJJBoSaprvZlkeSmG0
-         y12jrwkWSNcsbsnGCyV7zqJRR/TcfMEw/ITB7UmhXNmqqNBUj+hs+DwKSF3dBc0QjCFD
-         uIqDxcH2zmn3jdFUmaccogqmv4ZimutFNnTba+BU+/wn0CifG/c9Xy1c/1ZarZkl6bFY
-         FsWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860606; x=1798465406;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uqTk5gP3sLmyBntf4trJVODMOdG1+mRofqyi8/Od2nU=;
-        b=WINDPR7Ltc2uwB0/2HL7RkDENSQhkH8UAKE/YH52jnqupYm2AWhrzsAY1/dr1sshzt
-         vBYTYwZVYS4i35SfkmmQa15Le5/DUoBeuKdVKoY42i7l+xDC15s80GBw+ooq0HXg+J3s
-         Vwj1Fjikk9Vev7PyfoWT9ML/cA53Wu596fkht/fnLJqSuDD0dcTKv200gz/Y2j+7cZAA
-         RaWP8wkAlHVQkfhG5xNmNJeAYRkX7RLI0n64Feyvy/mfX2UtEvUpStuMkfk4fEqT7hOU
-         hb4jrNQwscYl5sZPvnlyzgQ2wq0l8WOA20d2UCswxbnkGx7jYFWIUDyAcIvXcPkQqGfa
-         Ya7A==
-X-Forwarded-Encrypted: i=1; AL+hErEkEVUexHz36SutHDcKsu84o1MNvXlkK+XaP3sXt0b+J1Xas8EWV1INYhvqbZpSsutc46bU/KHB3KlsTAc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQdo9c7J3zYvTz0+Txc4038ulCAd1T1xFiotTMIkGCbdARx1rK
-	ujFxeNdAMQUCKKcWnm4ge+Box+mIt8JreRWd7qGiDrsdcoqEbFxnc8mlm9OAvlBmWF7JxR24K7V
-	P/RqDDXIc12yggt2bQWdSLf1NoipOoyaiLXFLwLVawwevnn/gHshPmxCy+gmyuoPCQ9w=
-X-Gm-Gg: AZFdTZc6uFP+iW5rjdlYvfWMPqHJxrqsbYZSZozWHEw8OgdgqTmLAw3ixxqHnTxCXfR
-	eZrpphl8CA/8jONxt4WISiqXVLQWZenkmUVzwEHIJTlVkFMas8+nNmj9gcKQarew3ZJAJaVC1oB
-	PredpaJiqsr7AfLTfWlhiRCJ/LtjsWBhsAPcCStPJad7ByqiQZz9Vx89KQWegxrjhmPjmJvQ4rQ
-	fX6aXzGRw+o4M/KN9Ea7pZAZmlmwQpDmrZ3C/UOugeR1+9ju2+65bVcsTNb9zJ5mW41We3Z9Nq9
-	IT5a1Bx9rgtJ8U31Az2OszcVkTGV9LYy4Q09UJNioVaYp00btMgU2TrSq14ZDt+xlJqP2SHa8sU
-	1g+07A3cbt64H8Cp93UiFgo8r1qVX6pNeLlJUhN4LcnsKH586ZSaA71iY3nLaT3aQxTPXtMewTf
-	PO6CnspbuElpjmQg==
-X-Received: by 2002:a05:6a20:10e6:b0:3de:46cc:b63c with SMTP id adf61e73a8af0-42ccfc92bf0mr6361000637.11.1797860606039;
-        Mon, 21 Dec 2026 05:43:26 -0800 (PST)
-X-Received: by 2002:a05:6a20:10e6:b0:3de:46cc:b63c with SMTP id adf61e73a8af0-42ccfc92bf0mr6360973637.11.1797860605560;
-        Mon, 21 Dec 2026 05:43:25 -0800 (PST)
-Received: from [192.168.0.6] ([183.82.184.176])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43d5544casm220837a12.2.2026.12.21.05.43.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:43:25 -0800 (PST)
-Message-ID: <bc990164-c8b1-4b6a-a2ba-4baeaba03b60@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 19:13:19 +0530
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AFFfSArv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YflojFAa
+Date: Mon, 21 Dec 2026 14:43:18 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797860600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FX7rpXpXh+5EWCKXlAEVhjYij9TetfR9nnrZoNFxMZM=;
+	b=AFFfSArvL/WKgsY+wF2CffhfkmMrlu+XghvLa8HTHle4k1IzieaVi45zGPszaneCbDu/Ck
+	72MFwQzwr9j8CmOd/8Zntij7fD8b9KUBM7LJrQqYFe1fDwyPCazeMrYUI+dExOSbPXG+Cl
+	kvNChR94Au8AfTJNlJMGxx3Vt+Z0blCojXlvBlLe2rDhihUqqGfYcY+6WPf0DkmVxk1kI6
+	yK4d5XOR9rEBt+gV+2O2QDaUPBHmf+cegQ2FpkqRJseAWorlY12YRS8Cfhi8vSlwK4Ud+S
+	f93gXytSW7wZxY2YRaguxHMcRWdtxeCnUZtRcJ5zunU1uGm/KIge2Bb9xvlUzA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797860600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FX7rpXpXh+5EWCKXlAEVhjYij9TetfR9nnrZoNFxMZM=;
+	b=YflojFAaZ6TNo2lCRmKPzlF2R4X4tgIXTBJi6Js3Z4x9aSjHcFk7RTzHQN0Deym2RGPBi8
+	HGQerB5pJ01uXkBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Hillf Danton <hdanton@sina.com>,
+	syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>,
+	edumazet@google.com, linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
+	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Subject: [PATCH] vt: Use a workqueue for LED events
+Message-ID: <20261221134318.sOfPiT5x@linutronix.de>
+References: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
+ <20261219063504.613-1-hdanton@sina.com>
+ <aydchExTWvf8cxX4@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,152 +77,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 04/15] media: iris: size QC08C buffers to fit
- field-coded pictures
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261213-iris-vp8-v3-0-5ad9bb1e08a8@oss.qualcomm.com>
- <20261213-iris-vp8-v3-4-5ad9bb1e08a8@oss.qualcomm.com>
-Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261213-iris-vp8-v3-4-5ad9bb1e08a8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: h8OpHi-mXYDMNOjBfdPL0hmWA0k0nalu
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfXzVhkET0HIILC
- S2SBPSzzF+7vLqZCT9QL19Cu+0jOpLCuL2MpHv8MX7GRd6EjGTQ1Y6QE9TATNj1q0RPLXSi9o9j
- 6dohKPdPP2Fz/onm7NNZvIpXS/2Ffhg=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b292cfe cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=XMoqhDnEokvW6Sy6JsM86g==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=hhwyD0wB__BlksK461UA:9 a=QEXdDO2ut3YA:10
- a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-ORIG-GUID: h8OpHi-mXYDMNOjBfdPL0hmWA0k0nalu
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX2LIPCkBbla3l
- b701XjlE0KhOeZ7PVEnx4gid6U5mvxApepmtgida9xuCjkKRuIFreyCn2LSLf+WIEIGf3f90059
- uZs+iq3nPHdqAp74Vdjyu2PO1Y8VLT0GwZ4o+PW4kMUj5HKbblNwfnuVOPnj+5Zh6pf+UxeJWk7
- UiPGA5DHOFj5M9pMQWmBUB4zzvM2PozglELQfPPSTnLAK8Pa0bs3JfEJdzN0AOQNkiquaMFVZEm
- 5dfSIbnOwkDVRNOzD15plfMUJnwZiJa+7KokOle5WCq7jfkylgg5G/6l5Nz5EZfTCepwbbTUckc
- awGQMiLSPgZhpxYu+RIVdTOkPA21iPu5r3DOnUgs3sYdPCtGE6N+CzePA161DCQZtCAsMD8x2/u
- ECfOH+qrqzBbjZeyX47jTqkcm3b9nTU9Rzc0MaJobB9GX1i7la7x3jB1egEazK/YSMU6Ct9GEcL
- fInX6sv90v01BvrsCvA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210032
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <aydchExTWvf8cxX4@google.com>
 
-On 12/13/2026 7:23 AM, Dmitry Baryshkov wrote:
-> Decoding interlaced content faults in the IOMMU: the firmware writes past
-> the end of a reconstruction (DPB) buffer. iris_yuv_buffer_size_qc08c()
-> lays a UBWC NV12 buffer out as one frame, but for field pictures the
-> hardware stores the two fields separately, each with its planes and
-> metadata aligned on its own, which takes more space at most sizes.
-> 
-> Size the buffer as the downstream driver does for both directions: up to
-> 1920x1088, take the larger two-field layout, otherwise one frame.
-> 
-> Fixes: cfd71b14b0d6 ("media: iris: Add support for QC08C format for decoder")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_buffer.c | 53 +++++++++++++++++---------
->  1 file changed, 34 insertions(+), 19 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
-> index eb8de60c1177..b5588fd8997e 100644
-> --- a/drivers/media/platform/qcom/iris/iris_buffer.c
-> +++ b/drivers/media/platform/qcom/iris/iris_buffer.c
-> @@ -228,40 +228,55 @@ static u32 iris_yuv_buffer_size_p010(struct iris_inst *inst)
->   *
->   * Note: All the alignments are hardware requirements.
->   */
-> -static u32 iris_yuv_buffer_size_qc08c(struct iris_inst *inst)
-> +static u32 iris_yuv_planes_size_qc08c(u32 width, u32 height)
->  {
->  	u32 y_plane, uv_plane, y_stride, uv_stride;
->  	u32 uv_meta_stride, uv_meta_plane;
->  	u32 y_meta_stride, y_meta_plane;
-> -	struct v4l2_format *f = NULL;
-> +	u32 uv_height = DIV_ROUND_UP(height, 2);
->  
-> -	if (inst->domain == DECODER)
-> -		f = inst->fmt_dst;
-> -	else
-> -		f = inst->fmt_src;
-> -
-> -	y_meta_stride = ALIGN(DIV_ROUND_UP(f->fmt.pix_mp.width, META_STRIDE_ALIGNED >> 1),
-> +	y_meta_stride = ALIGN(DIV_ROUND_UP(width, META_STRIDE_ALIGNED >> 1),
->  			      META_STRIDE_ALIGNED);
-> -	y_meta_plane = y_meta_stride * ALIGN(DIV_ROUND_UP(f->fmt.pix_mp.height,
-> -							  META_SCANLINE_ALIGNED >> 1),
-> +	y_meta_plane = y_meta_stride * ALIGN(DIV_ROUND_UP(height, META_SCANLINE_ALIGNED >> 1),
->  					     META_SCANLINE_ALIGNED);
->  	y_meta_plane = ALIGN(y_meta_plane, PIXELS_4K);
->  
-> -	y_stride = ALIGN(f->fmt.pix_mp.width, Y_STRIDE_ALIGN);
-> -	y_plane = ALIGN(y_stride * ALIGN(f->fmt.pix_mp.height, Y_SCANLINE_ALIGN), PIXELS_4K);
-> +	y_stride = ALIGN(width, Y_STRIDE_ALIGN);
-> +	y_plane = ALIGN(y_stride * ALIGN(height, Y_SCANLINE_ALIGN), PIXELS_4K);
->  
-> -	uv_meta_stride = ALIGN(DIV_ROUND_UP(f->fmt.pix_mp.width / 2, META_STRIDE_ALIGNED >> 2),
-> +	uv_meta_stride = ALIGN(DIV_ROUND_UP(width / 2, META_STRIDE_ALIGNED >> 2),
->  			       META_STRIDE_ALIGNED);
-> -	uv_meta_plane = uv_meta_stride * ALIGN(DIV_ROUND_UP(f->fmt.pix_mp.height / 2,
-> -							    META_SCANLINE_ALIGNED >> 1),
-> +	uv_meta_plane = uv_meta_stride * ALIGN(DIV_ROUND_UP(uv_height, META_SCANLINE_ALIGNED >> 1),
->  					       META_SCANLINE_ALIGNED);
->  	uv_meta_plane = ALIGN(uv_meta_plane, PIXELS_4K);
->  
-> -	uv_stride = ALIGN(f->fmt.pix_mp.width, UV_STRIDE_ALIGN);
-> -	uv_plane = ALIGN(uv_stride * ALIGN(f->fmt.pix_mp.height / 2, UV_SCANLINE_ALIGN_QC08C),
-> -			 PIXELS_4K);
-> +	uv_stride = ALIGN(width, UV_STRIDE_ALIGN);
-> +	uv_plane = ALIGN(uv_stride * ALIGN(uv_height, UV_SCANLINE_ALIGN_QC08C), PIXELS_4K);
->  
-> -	return ALIGN(y_meta_plane + y_plane + uv_meta_plane + uv_plane, PIXELS_4K);
-> +	return y_meta_plane + y_plane + uv_meta_plane + uv_plane;
-> +}
-> +
-> +static u32 iris_yuv_buffer_size_qc08c(struct iris_inst *inst)
-> +{
-> +	struct v4l2_format *f;
-> +	u32 width, height;
-> +
-> +	if (inst->domain == DECODER)
-> +		f = inst->fmt_dst;
-> +	else
-> +		f = inst->fmt_src;
-> +
-> +	width = f->fmt.pix_mp.width;
-> +	height = f->fmt.pix_mp.height;
-> +
-> +	/*
-> +	 * Up to 1080p the buffer must also fit two separately aligned fields,
-> +	 * which is larger than one frame.
-> +	 */
-> +	if (width <= 1920 && height <= 1920 && width * height <= 1920 * 1088)
-> +		return 2 * iris_yuv_planes_size_qc08c(width, DIV_ROUND_UP(height, 2));
-> +
-> +	return iris_yuv_planes_size_qc08c(width, height);
->  }
->  
->  /*
-> 
+syzbot trigger a lockdep deadlock report input_dev::event_lock vs
+tasklet_sync_callback.cb_lock on PREEMPT_RT.
+Based on report it would require the input_dev to inject an event into
+LED device which is currently serving as a tasklet. lockdep came to the
+conclusion since alloc_skb() disables BH and enabling it would trigger
+the path but there is nothing in napi_skb_cache_get() to trigger that
+path and an interrupt will also not raise the tasklet in this context.
 
-Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+Replace the tasklet here with a workqueue to avoid the warning. Use
+WRITE_ONCE() to update ledstate and READ_ONCE() to read a local version
+which is not changed while evaluated. This avoids the need of disabling/
+flusing the workqueue. The unbound workqueue can be scheduled on
+any-CPU, there is no need to execute it on the current CPU.
+
+Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+
+On 2026-12-19 20:42:32 [-0800], Dmitry Torokhov wrote:
+> I have plans to convert the tasklet in keyboard.c to a work struct, but
+> I do not believe this is a priority really...
+
+Maybe this?
+
+ drivers/tty/vt/keyboard.c | 47 +++++++++++++++++++--------------------
+ 1 file changed, 23 insertions(+), 24 deletions(-)
+
+diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
+index 51d6d42519cfc..63b56b6884693 100644
+--- a/drivers/tty/vt/keyboard.c
++++ b/drivers/tty/vt/keyboard.c
+@@ -132,8 +132,8 @@ static const unsigned char max_vals[] = {
+ 
+ static const int NR_TYPES = ARRAY_SIZE(max_vals);
+ 
+-static void kbd_bh(struct tasklet_struct *unused);
+-static DECLARE_TASKLET_DISABLED(keyboard_tasklet, kbd_bh);
++static void keyboard_led_handler(struct work_struct *dummy);
++static DECLARE_WORK(keyboard_led_work, keyboard_led_handler);
+ 
+ static struct input_handler kbd_handler;
+ static DEFINE_SPINLOCK(kbd_event_lock);
+@@ -396,7 +396,7 @@ static void put_queue_utf8(struct vc_data *vc, u32 value)
+ /* FIXME: review locking for vt.c callers */
+ static void set_leds(void)
+ {
+-	tasklet_schedule(&keyboard_tasklet);
++	queue_work(system_unbound_wq, &keyboard_led_work);
+ }
+ 
+ /*
+@@ -1080,11 +1080,11 @@ static int kbd_led_trigger_activate(struct led_classdev *cdev)
+ {
+ 	struct kbd_led_trigger *trigger =
+ 		container_of(cdev->trigger, struct kbd_led_trigger, trigger);
++	unsigned int local_led_state;
+ 
+-	tasklet_disable(&keyboard_tasklet);
+-	if (ledstate != -1U)
+-		led_set_brightness(cdev, ledstate & trigger->mask ? LED_FULL : LED_OFF);
+-	tasklet_enable(&keyboard_tasklet);
++	local_led_state = READ_ONCE(ledstate);
++	if (local_led_state != -1U)
++		led_set_brightness(cdev, local_led_state & trigger->mask ? LED_FULL : LED_OFF);
+ 
+ 	return 0;
+ }
+@@ -1192,7 +1192,7 @@ static void kbd_init_leds(void)
+  */
+ static unsigned char getledstate(void)
+ {
+-	return ledstate & 0xff;
++	return READ_ONCE(ledstate) & 0xff;
+ }
+ 
+ void setledstate(struct kbd_struct *kb, unsigned int led)
+@@ -1286,14 +1286,14 @@ void vt_kbd_con_stop(unsigned int console)
+ }
+ 
+ /*
+- * This is the tasklet that updates LED state of LEDs using standard
+- * keyboard triggers. The reason we use tasklet is that we need to
++ * This is the workqueue function that updates LED state of LEDs using standard
++ * keyboard triggers. The reason we use workqueue is that we need to
+  * handle the scenario when keyboard handler is not registered yet
+  * but we already getting updates from the VT to update led state.
+  */
+-static void kbd_bh(struct tasklet_struct *unused)
++static void keyboard_led_handler(struct work_struct *dummy)
+ {
+-	unsigned int leds;
++	unsigned int leds, local_led_state;
+ 
+ 	scoped_guard(spinlock_irqsave, &led_lock) {
+ 		leds = getleds();
+@@ -1301,13 +1301,14 @@ static void kbd_bh(struct tasklet_struct *unused)
+ 	}
+ 
+ 	if (vt_switch) {
+-		ledstate = ~leds;
++		WRITE_ONCE(ledstate, ~leds);
+ 		vt_switch = false;
+ 	}
+ 
+-	if (leds != ledstate) {
+-		kbd_propagate_led_state(ledstate, leds);
+-		ledstate = leds;
++	local_led_state = READ_ONCE(ledstate);
++	if (leds != local_led_state) {
++		kbd_propagate_led_state(local_led_state, leds);
++		WRITE_ONCE(ledstate, leds);
+ 	}
+ }
+ 
+@@ -1598,7 +1599,7 @@ static void kbd_event(struct input_handle *handle, unsigned int event_type,
+ 			kbd_keycode(event_code, value, kbd_is_hw_raw(handle->dev));
+ 	}
+ 
+-	tasklet_schedule(&keyboard_tasklet);
++	queue_work(system_unbound_wq, &keyboard_led_work);
+ 	do_poke_blanked_console = 1;
+ 	schedule_console_callback();
+ }
+@@ -1669,12 +1670,11 @@ static void kbd_disconnect(struct input_handle *handle)
+  */
+ static void kbd_start(struct input_handle *handle)
+ {
+-	tasklet_disable(&keyboard_tasklet);
++	unsigned int local_led_state;
+ 
+-	if (ledstate != -1U)
+-		kbd_update_leds_helper(handle, &ledstate);
+-
+-	tasklet_enable(&keyboard_tasklet);
++	local_led_state = READ_ONCE(ledstate);
++	if (local_led_state != -1U)
++		kbd_update_leds_helper(handle, &local_led_state);
+ }
+ 
+ static const struct input_device_id kbd_ids[] = {
+@@ -1724,8 +1724,7 @@ int __init kbd_init(void)
+ 	if (error)
+ 		return error;
+ 
+-	tasklet_enable(&keyboard_tasklet);
+-	tasklet_schedule(&keyboard_tasklet);
++	queue_work(system_unbound_wq, &keyboard_led_work);
+ 
+ 	return 0;
+ }
+-- 
+2.55.0
 
