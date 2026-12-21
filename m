@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832867;
-	b=rpPAoYVOdd90s4bVtEpb2yBCIUAdLHQIkdGYqpwkfYYReB+dlbEu9r4VRj9ynB/LogbB
-	 pb9q7KNNYS/HYM/VRW5KFWaCz5rqUsVfp+CPSeq0+KXjXeO1+KGNPUekOfN2h7Xh2M52c
-	 fFiGZrbjmw2sE9NWWsF72ziW0iyXqnCkZJUDIjgNoYC5KT7a1Ei6/nd8cO8nikhshmPir
-	 HkOFIpq1+wn4CW2YZPyWMJIvwrlsNkpjc/SUSJtzX+SVatniqIv8mLqtdijNkuM77zHbK
-	 UlQyFkivE6LyeoxEOgSQNrALxhvR3hOhkAQPqUml58yM+LX79ZA+wwCmsoUv9ijNMHA==
+	t=1797832869;
+	b=VtnzVEQrwcj3Q3KTld0CpdOXx/R0SntidjtOWHUc6um5f3mSBdUfoH2Q1rR8nrJVgwU6
+	 rGtHR2FMAaYLWhjJsSqdrqpIZKUydXxoYs9HM+TUAFaE8fJa1N9eDwcjMGMdAgrTJBSQT
+	 ooaLNw0ZU9x3bEBS8NGXNoUxbgU4rE2k9J0715rwmTkHXQ/KdokJDGfWoJuu9X0eol9Hd
+	 3I9zlCnuGF7Ex4NbRCY2WX4tCvYUWuwddAQts6Ffki7ywGvvffo9KThiwlaQA1cyvQOv8
+	 M+Ef/EaaCfwaOchgcv2T0WZXJQGDlrabFX19XBdAObQf0qgeyn15GM/NENDkZNGAVLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RHf7t4YypkWYn26GoZdr1nzdm4F+DhflozhgLnLg5xQ=;
-	b=Y+LFtrq2eWu1HXPPfo4kO6MDlwH7xOd67i0Jf+EQjUPYLiee67tLqMNJ8Mkl5dw2DcOw
-	 bpXNU2d0kNUfK19R2TCKMFJeIn+kbJn++i4iaAArJ7sCxF0d5ZKZoqMyaf6aYr70+yPAD
-	 DL8dDpDMHH1E5i9LiAtVkr8OjyOuXP1oz5IIK0KThbk/QueXAQPAxruuUyf4eKmC754c+
-	 Ee5OGEmE8lEPhlfnVCqpuOyOwqOXLroGQtzGLQciNfdWx+FutcRaR5FUm026FUdif+8dB
-	 3iMxw4RuIKWvcL0pv0JpaWsDNZM9uoZo7rdc+i9xgHSFqxjrEDko/NsU/BAlgrEppPw==
+	bh=F5CJMXxbHPp2HnDFZyjnEu5QD1g/pfk8b1snG4j8Jbw=;
+	b=srUADaZQEtOxveH161VGs0EVZP/sBzlPNzhnWQzlruLoHdzI8wiIbG1xV0QuWO3P9ssR
+	 7jqC8wD4JT69DNE5bFkRUfNVVZHTjJ9uTfgFDBcPfhjwQL5jkXslESpRIwW1HIU42qN1M
+	 CXimKXwnG40GRhosMK+5j4zS5tG1fCl8bOkY+HVNkoRvBjsmWv+XVEOvY41BOF2JCjLhk
+	 W4/USDDhi14NXWgW0csGoGNfRrvlwd2iUp1mTJO/Uk3+Shf/ra0ZricUMeNE0S+67h4DF
+	 hVL/lxXj4q2d5ddDFS5i4XYEqSriALPy5vPPRd7tLp/kJrj9yGpJLuaM7h0RqP9fwMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xtb41GK+;
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DctDctXu;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC52606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC52606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8E3606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8E3606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xtb41GK+
-Received: by mail-oo2-f2.google.com with SMTP id 006d021491bc7-721052c5f4cso556692eaf.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:01:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DctDctXu
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8643e3f135bso198446a34.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832866; x=1798437666; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797832868; x=1798437668; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RHf7t4YypkWYn26GoZdr1nzdm4F+DhflozhgLnLg5xQ=;
-        b=Xtb41GK+NjeZyTzWDjtp97XTUmOA1jVh+6ST6LhM+Ai2kZ499nw128Zs9zjr+r1b9r
-         7ECtieA6JUnMMchcIcW0egtyH4rkTl/PzHFHIWu4n3GsQUQ3Mgc9kT9b47MTZpUaCbJI
-         XKp96Lk1KZixtzNuXU8a2b69bdZ3W3cINTUtfjm2sFsNcstzTCGYDFQCExaalcbWS2uD
-         LnWeROxldGPsoCtLfyOClwxF1mHxbxuTvCQ+0pFLI+URlsitArGwnQdfcmSRPm1KYlcj
-         /utfrxcBWJk55OpfAzWQaCObOiJDXl2PCJMyvsyJvgjp3lhzFOkLWdoKkV2RZ9t84/cO
-         dpQA==
+        bh=F5CJMXxbHPp2HnDFZyjnEu5QD1g/pfk8b1snG4j8Jbw=;
+        b=DctDctXuOjr4RkvRXZu8MnSn11CL2h6oD/s2tC09XHhJR9PwOdEwIgBORWCfjw6c4B
+         bpsoPAmHglrEfAUlRWf/Bu4fHSTp1A1v1m0E6v+fdXrHD0Uv9Cob8KmttEYVSimQRXvc
+         dUPP3qUfLqZhqe90/lBJGjU+LhqAHPpd58AQ+bv0EqB29xEqMw1RNQcbTfnSVaAsd6Sa
+         n+IcCoHAaKfkGN5FgjNEnqVRaUCsN5LH3uA/YmETHVsQedY+MlpAsCl11H7Op1uU2UD3
+         cW8F7sKkeckh77XyMcQXzAB1fk76Aq8p0f1Vx2gyMzOC+D8ophPEfdsTsxFF3Zvj0KFS
+         XPIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832866; x=1798437666;
+        d=1e100.net; s=20260707; t=1797832868; x=1798437668;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RHf7t4YypkWYn26GoZdr1nzdm4F+DhflozhgLnLg5xQ=;
-        b=sW2Wn83RgHVQA8LuIf4DfZuMgtCZURQgC2N7JtfkUn747EB9w5vS1Xm7oJC4I4KR76
-         5sfo9K0tjLIapTWDDcI5fyFHELvsvhyr1G0UVtTiC3pbV142ODpQhRmOo2bYjoYmdBvG
-         5ks8ND9jJCP5g73Uf0sZKxHGysWPNuAYi61kD9jRMeJ+7aBnZti3eJFHJuc0ZVCP9QMO
-         ANxnkJXPlxkBroREST3KtGTa425vpmWMzwubTMCtS1b4NQG3yFR1RtC+ITQdFrp3DMVW
-         ChZ/AG0n9H+GEt4rggdX/Ykk0en+a/B4yjYTqcLk4wZeGUzVDgre3CFGM6ersl6E/FGV
-         lwUw==
-X-Forwarded-Encrypted: i=1; AL+hErFhhWTCn1nkTbdFpptUepwjpkS0yFAol34XOOE7AS6BTBppvJ0yFxb+hlPeuo4mBKncMVc5aQhYM1azgB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOQBGo9OT7F9nlAV3mCAQh1pB09pcn/NX6x3092MXU/9aWUT/n
-	KWYMknWvVG9KAYkhw3pIK8ZgG1c3sWEalYJUZ18Jxbiw5qgx3z3L2d2l+V8Bwj/Xz2RNww==
-X-Gm-Gg: AZFdTZeVhVTOYh/aFR4tuHN1UAIo69UGJH8S4e/XneYmEFEY2zTi8ZQV/bG3maMF/EX
-	CAw6i97uh4NpULsuNN9FpnQ6FpXgPhSOspnbXn4dwasQRkZ7mzdO2KOWa4+jbU38jCzTXtin+V4
-	ebyA/Vmq43NexGZwHbZjq4gAroMcgnNyIWCfRtz1OXrHrrHhTxg2dlokQk5j0ZQK4ByvjY1OB1v
-	z0tggDqcpUQ2rcVfG7Ds07U0VjWGqoBGMj+XgoGvQXcBAb/LfyPoCMxzZmJrPSjDfSm44brviiK
-	lSodrgtvEJwpTFdS7nQUNRw4oPRTbYe6aF/1wmy0ZnBKY28qIB1OPw8nMw1GDSuMiE817RILJ+L
-	S7JmuETob8Rf7WL0rZJzkipym94whxqzIJAkCkgoneg9f0G4tMlhhfhR6PJcIjXQyOuIA05oUPn
-	q7vXIW4/UO6rke2aFVh6ADcvKr/WNHa0USxfApvCxvpMAVpcVk8T3TQ4w+3+fA0nAi19skJpXQc
-	o8LgWzsrF7kN1mwiy4pSY0ckYqbpNQShsMUq92bx3j3iFEqsiRjpT8vrduqWzcIzkzDdTPmv+b1
-	7tlvKc6o0KQF1smFguXhVq/DI6HwGQiFo2bSH+3eyXfBUGZBq2RCXDfpaa+2ET/O1Vvl+SJrJg/
-	szSFNwDwjSyGOGZzX0pK5CyhowntHCD1cCmjM6V/Bwgl0c48Q6cn5Gzcyk7Q=
-X-Received: by 2002:a05:6820:c83:b0:723:4736:abf0 with SMTP id 006d021491bc7-72edff56b70mr3822598eaf.43.1797832865986;
-        Sun, 20 Dec 2026 22:01:05 -0800 (PST)
+        bh=F5CJMXxbHPp2HnDFZyjnEu5QD1g/pfk8b1snG4j8Jbw=;
+        b=fMncceCv2Hm24neQ4To/h3J+cno22dwweupuLki/rRibO+oGgkxRpbqrpJHbifgcK2
+         2Edsz9ODBEQZjgXMEew6KuR9xqepdlQYE+eoZ4LzfFMWDXvrFUu91/3Xh8PXP0zh2qKQ
+         rnnai7t6puYxo2FkpDjQe60g4DHIFzT5Q7eRTikAN0yfnvu8lJcKMiCNMU4GvYK7aUSc
+         f/we5n4mWQrBI4PUF65AFU+RLqcwFTpu0vBxzd1tw2D4SqCLlqPxrTVraHijNXCWqBoX
+         zCOs1VTROCmZWy2hq1V+wC2kGOlZpqK2Yv3PQ5MZi1UQ88VAZTBcWOhaNsttBKNVJFOm
+         qX5w==
+X-Forwarded-Encrypted: i=1; AL+hErHybwTKWIqSalEC3xB8yN2dZTPFuXCoVuXaRizeY0xMKQhYYMpFhU4ZPQxX71NVSqxdwWUkb/65RYwl0zE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHg4L3yedvp8nc9P7DVNJeyfF/BgMsl2qu845AjpyaAsPAXVWUm
+	RdKr748lXQB8MUdJ5cZ6C0rocH+MJQhkzbT1E6mMHlQFvJWizStaYwFt6sfEcBm5+BDPhA==
+X-Gm-Gg: AZFdTZfIghmn4GoPSBTvmGYk12+DKYFSNL7oGY+F7e9MLD620I1IJw2QeN6Suokzzyw
+	Z4YPPgfB/csHagLdh3VlaWOQVStDMdaQZDf29whqqOMSIQ8eFx7WWPOJ15PfQuI+k3d+TAs35f5
+	bZ26E2RcaIVcfDTUYWubSTQPhkNzATl7VolvJCc5+N9GMRvURaVp4/X4KVk5IDkR2u7edPpu1eK
+	4FYeik45fH/6y2Lbfdu68KeOOdm1tENpG+S8aS6TAfuVX6gUFtqEoHA/Cg6bz21u0bE3rCxN0Me
+	9RgmxnOapPFFXVlD0sUdDvIMkscYHuT57r07b/GH19N16DWCTSzOtiTXMIpuTqD17uUCExo26Dv
+	XW6YPBuu9yJxFtyE0HnGovQ8+Oraa6G5Pszkrjwz/S21g/5mY0jY4quwOiUPl9uFY2R4oy9r6wZ
+	N6fBJwz1WSLQS0pvZjCofFSJaB8Een1AhhASYwu6MlRJVBI4WwaoxUbzUjqRYmInI6C+Soqnm7+
+	IfzUPfYIGR5rNKjv7RGExmpWYR5gaEnJzEtHnc0W4De+W2NODjUClcbRpQ+GjSNYHRTX92Klffe
+	5VsHjMlJsDCIaf5bmAM6buY93U4lsyGcCVlOZ+hiqjrGkl35wjpwEwhEqwIB+2c4+v5BYHVlmx+
+	YcWN/oOv4Clb/cFRryrAQaGTD/bTjrfxzMkBWBM/L9R2O8p4VmEvUGn7MRNZH3xxG2nnhPpEtpb
+	hlSeM=
+X-Received: by 2002:a05:6830:4387:b0:864:4635:e288 with SMTP id 46e09a7af769-8664e534f7emr5251513a34.3.1797832867922;
+        Sun, 20 Dec 2026 22:01:07 -0800 (PST)
 Received: from seth-starch.home.local ([199.244.54.128])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm2274692a34.24.2026.12.20.22.01.04
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm2274692a34.24.2026.12.20.22.01.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:01:05 -0800 (PST)
+        Sun, 20 Dec 2026 22:01:07 -0800 (PST)
 From: Seth Langer <langerseth15@gmail.com>
 To: saravanak@kernel.org
 Cc: gregkh@linuxfoundation.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] scripts/dev-needs: document interpreter requirements
-Date: Mon, 21 Dec 2026 00:00:25 -0600
-Message-ID: <20261221060026.34610-2-langerseth15@gmail.com>
+Subject: [PATCH 2/2] scripts/dev-needs: quote device paths and split compound tests
+Date: Mon, 21 Dec 2026 00:00:26 -0600
+Message-ID: <20261221060026.34610-3-langerseth15@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221060026.34610-1-langerseth15@gmail.com>
 References: <20261221060026.34610-1-langerseth15@gmail.com>
@@ -100,35 +101,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document why the script intentionally uses sh instead of bash,
-despite relying on non-POSIX shell extensions. This preserves
-compatibility with environments where bash may not be available.
+Unquoted expansions in array assignments and function arguments
+can cause unintended word splitting and pathname expansion,
+altering device paths during dependency traversal.
 
-The script was identified using shellcheck-batch(scbatch) and
-ShellCheck. ChatGPT assisted with locating the previous mailing
-list discussion and preparing the commit message.
+Quote the affected expansions to preserve individual arguments.
+Replace compound test expressions using -a with separate tests
+joined by && to avoid ambiguous parsing.
 
-Link: https://lists.openwall.net/linux-kernel/2022/11/09/1429
+Testing against a synthetic sysfs hierarchy produced identical
+stdout, stderr and exit statuses across 112 regression cases.
+Three additional failure cases involving whitespace and glob
+characters were reproduced and corrected.
+
+Testing was performed using a Bash-backed /bin/sh. Android and
+alternative shell implementations remain untested.
+
+The script was identified using shellcheck-batch (scbatch) and
+analyzed using ShellCheck 0.12.0. Codex assisted with
+implementation and automated testing, and ChatGPT assisted with
+the commit message.
+
+Fixes: 51fae39bd501 ("scripts/dev-needs: Add script to list device dependencies")
+
 Signed-off-by: Seth Langer <langerseth15@gmail.com>
 ---
- scripts/dev-needs.sh | 4 ++++
- 1 file changed, 4 insertions(+)
+ scripts/dev-needs.sh | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/scripts/dev-needs.sh b/scripts/dev-needs.sh
-index 454cc304fb44..2707186fb4e5 100755
+index 2707186fb4e5..7ded50303749 100755
 --- a/scripts/dev-needs.sh
 +++ b/scripts/dev-needs.sh
-@@ -3,6 +3,10 @@
- # Copyright (c) 2020, Google LLC. All rights reserved.
- # Author: Saravana Kannan <saravanak@google.com>
+@@ -105,8 +105,8 @@ function add_parent() {
+ 		PARENT=$(realpath $PARENT/..)
+ 	done
  
-+# The use of sh instead of bash is intentional. This script
-+# is intended for systems which may not have bash, even though
-+# it isn't strictly POSIX-compliant.
-+
- function help() {
- 	cat << EOF
- Usage: $(basename $0) [-c|-d|-m|-f] [filter options] <list of devices>
+-	CONSUMERS+=($PARENT)
+-	OUT_LIST+=(${CON} ${PARENT})
++	CONSUMERS+=("$PARENT")
++	OUT_LIST+=("$CON" "$PARENT")
+ 	return 0
+ }
+ 
+@@ -134,13 +134,13 @@ function add_suppliers() {
+ 
+ 		SUPPLIER=$(realpath $SL/supplier)
+ 
+-		if [ ! -e $SUPPLIER/driver -a ${ALLOW_NO_DRIVER} -eq 0 ]
++		if [ ! -e "$SUPPLIER/driver" ] && [ "$ALLOW_NO_DRIVER" -eq 0 ]
+ 		then
+ 			continue
+ 		fi
+ 
+-		CONSUMERS+=($SUPPLIER)
+-		OUT_LIST+=(${CON} ${SUPPLIER})
++		CONSUMERS+=("$SUPPLIER")
++		OUT_LIST+=("$CON" "$SUPPLIER")
+ 		RET=0
+ 	done
+ 
+@@ -265,7 +265,7 @@ then
+ 	exit 1
+ fi
+ 
+-CONSUMERS=($@)
++CONSUMERS=("$@")
+ OUT_LIST=()
+ 
+ # Do a breadth first, non-recursive tracking of suppliers. The parent is also
+@@ -273,17 +273,17 @@ OUT_LIST=()
+ i=0
+ while [ $i -lt ${#CONSUMERS[@]} ]
+ do
+-	CONSUMER=$(realpath ${CONSUMERS[$i]})
++	CONSUMER=$(realpath "${CONSUMERS[$i]}")
+ 	i=$(($i+1))
+ 
+-	if already_seen ${CONSUMER}
++	if already_seen "$CONSUMER"
+ 	then
+ 		continue
+ 	fi
+ 
+ 	# If this is not a device with a driver, we don't care about its
+ 	# suppliers.
+-	if [ ! -e ${CONSUMER}/driver -a ${ALLOW_NO_DRIVER} -eq 0 ]
++	if [ ! -e "$CONSUMER/driver" ] && [ "$ALLOW_NO_DRIVER" -eq 0 ]
+ 	then
+ 		continue
+ 	fi
+@@ -296,19 +296,19 @@ do
+ 	# infinite loops. That's because the kernel doesn't allow cycles in
+ 	# device links unless it's a sync_state_only device link. And we ignore
+ 	# sync_state_only device links inside add_suppliers.
+-	if add_suppliers ${CONSUMER}
++	if add_suppliers "$CONSUMER"
+ 	then
+ 		ROOT=0
+ 	fi
+ 
+-	if add_parent ${CONSUMER}
++	if add_parent "$CONSUMER"
+ 	then
+ 		ROOT=0
+ 	fi
+ 
+ 	if [ $ROOT -eq 1 ]
+ 	then
+-		OUT_LIST+=(${CONSUMER} "ROOT")
++		OUT_LIST+=("$CONSUMER" "ROOT")
+ 	fi
+ done
+ 
 -- 
 2.56.1
 
