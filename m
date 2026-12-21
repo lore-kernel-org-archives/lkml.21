@@ -1,94 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897383;
-	b=gEz471mJNqd70O+V7UGGlHdFCVY4Blxq7yJRSBdyvNV6ecZfVVLyhFdKTEIvrMhYg8U9
-	 B8dcdYMeqXEHlqTweh++aTsdNd7VS7bu7FPVaR6RpejUUkEkF3IJc18N+K5kU1xxYm+us
-	 UjWsV1BvgwX+8zV9NSUILqf0vYLcPyXePtlXRab93dmNPovIOwltWrIoFTzIDOaB9GvcJ
-	 UTy9GhFlKJm38RTqkrh/z6Y+7PvKWPGkz9vYsbhamVeyoW2CRtqWysMb1h0YDWjCkAjXo
-	 X+fMs4pruNx+ydVEatvWGnJS8STF43Kcq4bGuWUrGNJvZzH8Lwm2cmchazr8cB+B3lQ==
+	t=1797897386;
+	b=gapoWSwfJCYJJOyoUoz2al1hLFTKkUJ/X8s0Ipgb+tpH9ABV8Hw3DpcYLK/mES737rN8
+	 Ylp47HrH/rXas6aEn5DtPVGw6UMCe+wWIPOtksXZnjCqHON++gMOGVrlI4f14RxvnlIRw
+	 vyDIYV0xYTL9ralk4RvlB+NUcz9s99WqgjEManZT7W17qgeeXU1eoTnm9OIEZAi2d5PTT
+	 zibDvzd+mJhjAX3S7Qd8oY7jbWVsnAdYemglK2qkk6sBOgSvTs4G17gjGDfBH6Q0DHSSV
+	 v20C+eojmCmbrVcvPXdYwr5+7MAL3pgrhJM7K81+67UkP/uU9MZsBRvAFV5ULGw/i6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
-	b=ofWP/s5ffEyi286lzMyubotmiVmFJWiHNCwu7UOsgD0KbbKiF+ccu511NflhWYz9xknB
-	 45Q3Dy6iytAZXY9RVkU+mbV2zvbi1gbPaEPO4Bc2UkkDWy5TMo/AbFRPJUSLO9sMBrPaB
-	 Hlw96WBlEAwjUgi348GBWX2UkpGdaMDlP/IhQtmFzZtgmHrqZHBCU4winanIOKEMcKDPv
-	 kf3JXfKtK67VkeRjB7WdMUlvFQ5l8fwqYnupSq3ea7HuTPqsl4ajM5e5nQfSMYdUEuoMj
-	 X5wR209NfQgNRkraIqmIBn/kasnMZoqQniePHlzxvpEOE4C/VnPMwARow0PQdtws/6w==
+	bh=OrM+cnHTai5PPMazZWtM2lFb7vhPzw2YA9y3f2OkZZE=;
+	b=Abqg/W/MJ2db06pYUZ6+s0P80UnL1V/TRlOO9jlCC5GyjjKbyeQXWjSK0/nQ7jgiLkYz
+	 qWNLK0yrrY4s19293O4lSWO1SM2EnrtWZZPz5t/zUSuyKq8oXhN84li6M3lCQPkmAaIhv
+	 uRtQgj6oPr7U3G7nzGKmCIIwQlSfAanKZrh+1enYSheUL+D0sQOzgC9oNV7XxIAkG1Tza
+	 E6ruRR93qEcATrTzSy6VqRAd6SUePrpfKxBFkFhT5yIqFYwqL6hnIlgw1jHN3TIk6nFzT
+	 UtV80Twg4zy1h3j55vRL9BPiysdS9zNDLERE7ov6C+EVEK2CyHUypCVxf6ub1N7dOIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t3mgKen/";
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1uMopJ7;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CB0606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CB0606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B019606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B019606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3mgKen/
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-6df5e315bd1so304159eaf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1uMopJ7
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-86649c36fa0so252307a34.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897382; x=1798502182; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797897385; x=1798502185; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
-        b=t3mgKen/Ag+xdpPLF5Zd7dxFDwT3AzQT8JICxCjbPEHsuH5CkKR0HsUFEOJniwJELK
-         ZSMIFMDj5silR3Y2ceBMf9Giiai4xo0i13rvMIS6sBQ2Gv2JR0dy2O2daxiqjO53e5Yt
-         N9bhegNup5J2SmgJRYfOb0k3GLegXkzriQdQU2+w6Ji5FSqVlnytyimn+nf733QDpRXo
-         rYVxVjqFUM2W64gHm+dE9bkrv+aAbkWrXQp7+/aODQCou0Xw4/jm0Ti8ZfF86sEYy4Dm
-         Tlos28TpY0sierp+OD1d6woYpsrj0+gtIOV+fU1K++6s3f1f6MEcH8maKupz4GN0G5EQ
-         N/8w==
+        bh=OrM+cnHTai5PPMazZWtM2lFb7vhPzw2YA9y3f2OkZZE=;
+        b=L1uMopJ76l1uCzTC7RicdbPe/eo8gB89d4sH9dMlv4NWqodzA98yUnPe4mOuU+fbsw
+         RCoAF/k4/x4OF1LShfqvP8QiVGtEXOkaGWiud+ngwuDwwSjmMGIyXnHRScy93OAQSYHt
+         A0osTL0CfpBaWUEc6tfNaVGYwolneW+3bUEUgnsKTdgmjWTRwSMeXoLETE9AezW8cknf
+         R2YKeG2yAdnVIfP92PTQw5sft7XzaY2lVQlAkem0YbHwEPBF4PO3UyR7bIGjveqG5AWH
+         +88jqDsnqpy7sVhmStDy3/5dQeMcZ4ORgM5C55G8FEZD/h8ICG1BXvi5vTOEdmnzYW/C
+         JMIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897382; x=1798502182;
+        d=1e100.net; s=20260707; t=1797897385; x=1798502185;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
-        b=avNVzpTMwHNrma16fmFukYrJRf7zou3cT96qJiiUoP3Klt6nGPVSI64A3LJDE4jrFY
-         cm6Xb5p1y4AmDSsJKCZTrC15cTFQJSJ37wzQhuJJDHUrmnAxEefUgi4OJXARZKTWVHwl
-         R/V+Z6gRGyXczsLs3nOzKXjXwbklfvWAgD+w7nIKltDw2DvdGYSOX0RZgZqBFEXAu7/2
-         q1mDRcz8Fgj1ZC146UnrhZWJbdLwHMiUokUk24hgLrnqkIrhi3EbOMnbx2MY0L4iV4Is
-         eIHub51dBxBUMQEh/2VKg5IwlxAO/MWPZXusxl1p0uZJa9w7NREjKu1Jl3kN0+2Mka4W
-         L1hA==
-X-Forwarded-Encrypted: i=1; AL+hErF3ciBPvG1Pmfb46H8PSOeAYZvYqMyXSev+UHXOS6UrAiNjL44TA6IqgNphcOYHTjzeQbdhyY6GL+d5XSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwjzaOcoEkaMfpQi9VuZoMcZAclEFtb8y95aCXoP/lNndX1yJb
-	cJt9WrTz+ZTZQ2Lbq1B4Jt2IcAN8n9fVfxhJQzcu3sQ3kZKBJwwcdrd8
-X-Gm-Gg: AZFdTZeZmow+cHEZ15Gotni6wjsKni8ELq4ZJntQL5bRgfqqAQXvXJGiTfC1kqqEVAo
-	BPmsZ3zP3d6PHVDfSmZH3REOO/iXsWbma2JnH7QiCVmnRST5RWTY93eOGvedBE/TbGDup1xkVLF
-	VrZmSTpMMckZYve2E5XZ8cwVsoKlEiXqZ03QDOjQKv4bsQILIWHxUUoTt7Ny8/ICPVCq/iLT125
-	BzuMxsedeWI9GK+Cvvl0Ceu6wMnxAEzxtVScVfWhma+ehVxpmkDyoVtLCK4OesCUDlUQVSdT7cS
-	wEI0clF3PGZsNkTNHw0SvtYW8HC4U6A1w8iHUZlVdPVmyvQwM1BGkxKixSm0TIpjr6IN/IS3scc
-	mgC2JjJFJk27UD8M7gm98phaIwOVKNyMCky77LRSZgeL9jGpSHx2UQOPrzUvAJrssNYb2HHN7hG
-	xeCEzcERq5RqWNqZZLcPaAsTYdrEpe74aN6rr1JmEaQeTV5fXNj9msW0qeyOCVmONZ4xJ2LGhje
-	Kw+gtt1XqVMiY3vwVuosPTZ9Dg8Qz0RzVnbsxVPT5z2lrOYwZiHFlnQDWxef/0fToU2dnQ9sZ/W
-	Io14mYat959YDducvNId21WWrgpdLFFHRA8e8jnPwflZoTrcYeGh84fkqWnOIsv8gQYnt+gawCV
-	C0eGoHJkBnCXlAeFHYzZjuSB3McsSJhYgxwzrAU0=
-X-Received: by 2002:a05:6820:55da:20b0:6f3:61a3:9b46 with SMTP id 006d021491bc7-73ac8266bd7mr205229eaf.75.1797897381738;
-        Mon, 21 Dec 2026 15:56:21 -0800 (PST)
+        bh=OrM+cnHTai5PPMazZWtM2lFb7vhPzw2YA9y3f2OkZZE=;
+        b=Q97qbfGtKGBxugNhuG6SG9OPDxFtmYueJ7KK12uBQJzlqys2r7kWorTgNNqEXxoC7s
+         TwKocC+eRDJUfIcv2O3Hnt3cj9Q07AogKx9IwodpIWQE99tnvEMCXtRdy8BhrBJvrbIa
+         X0TOK5MMI3yfxHpHKhfkTz0UrlCYLNSszbMHOn/IxZItFd7flO/ixmkTvPvwmH74eLaI
+         FSzjPBn3fTtHtxI5jAT6Yoh/iO0TtNCibMokHgbAURWcWiZPwYD9WR9rEmiGakwo6Yo8
+         FX9C4mXKdhAp2xY4hCrVCKWjh9/NKoHwlfOOSP4UqkWvvBOQmZ6wnvBtwj5bhSeEvlgg
+         qnlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFArn+pmhqWSkdV1DDjAfTpbMpTLkKBMtYXXt5d4Ju16VxZrk4QMiLZ1hf/l37Tc5T4vy4Zjo0tZ0G4knI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtAcBCBd5P9GQuDcctFrnUXpXTJkNrsXxBMExsj4wvSA941dyM
+	axwfM1hHCjvvAiCKCE+J7grgNg7OAAd1QPA09BndsmqeM+FP75CcOd9D
+X-Gm-Gg: AZFdTZeXzzt9VFvsmfRA2jUwxLGI/hHzbgV4CTBSqz6ugBKXAz3ixOZ8Ah28p84Jeth
+	dPyCilSUAnxr+NcNVpwN8BTBKUzomBOn+in0t3undHFmNeBY8ujY7+k3h50AfrZhE6XnQONlW4W
+	gsoiwws5zsecVN31yjTvXN2Wb/eR+lcDNnWRENrJYoLH5cvuuRH4lobK8eDfgEVYQUpmPcrPf5m
+	xhaGFkKOr0ePNzOHwm0vQYMQDQsYDKlFJIwm2FhyWZ2rSHal5qteEPfL8NIDMFZN1rybt3yJZM7
+	yKxKLi8TQ/VYnFY86kNoHYKGcBvf6589tmoZtbtviY7pZWzMtsh3Fu+JY8VrD7vytkfWkL3Hffv
+	bf/KC43LkEKZytMcF2eCt9bNSwBsKuZGFvo0+4poBm+HGn5f4jwyn/O5FgDafx66SW8E/zCQGl0
+	AAFM8zrqDL0uYkn9i3jaQxitzIeYD9askP5GP61HyJCvq/SiZrHESxZB108XAHuvuLzCDd2JcL1
+	XCxb8VJq4Dfaed+bUtPamqjB3QxodN7CafojpS/YxCQ0D2S8oCVgfkjUzxBXcQ9YLPO90hdThEB
+	nO6A88PAR+Se9b4p30gOTno+zgm9kpmeeyQjKzl3I9GY8haENTMijFGAdwojFyPDQoxAonK8yIV
+	FRBJoQ/hH9XswYXYiSAjI5Hcdx6kR5AK8nV3mzpA=
+X-Received: by 2002:a05:6830:25d0:b0:866:65d2:1832 with SMTP id 46e09a7af769-8667b645a93mr1214125a34.36.1797897385302;
+        Mon, 21 Dec 2026 15:56:25 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-73788b39dd2sm2227304eaf.11.2026.12.21.15.56.21
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665440a4desm8456213a34.19.2026.12.21.15.56.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:56:21 -0800 (PST)
+        Mon, 21 Dec 2026 15:56:25 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Colin Foster <colin.foster@in-advantage.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-phy@lists.infradead.org,
+To: Cezary Rojewski <cezary.rojewski@intel.com>,
+	Liam Girdwood <liam.r.girdwood@linux.intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Maciej Strozek <mstrozek@opensource.cirrus.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
+	HyeongJun An <sammiee5311@gmail.com>,
+	Deep Harsora <Deep_Harsora@dell.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jairaj Arava <jairaj.arava@intel.com>,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] phy: ocelot-serdes: Fail probe when the parent has no hsio regmap
-Date: Mon, 21 Dec 2026 23:56:18 +0000
-Message-ID: <20261221235618.1020782-1-bailuyao1997@gmail.com>
+Subject: [PATCH] ASoC: Intel: sof_sdw: Fix sof_ends leak on aux allocation failure
+Date: Mon, 21 Dec 2026 23:56:21 +0000
+Message-ID: <20261221235621.1020808-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,87 +112,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the SerDes block is not behind a syscon (VSC7512 controlled over
-SPI), serdes_probe() falls back to dev_get_regmap() on the parent
-device. dev_get_regmap() returns NULL, not an ERR_PTR, when the parent
-has no regmap of that name, but the result is only checked with
-IS_ERR(). The probe then succeeds with ctrl->regs == NULL and registers
-the PHY provider, and the first phy_set_mode() that selects a mux
-setting on one of the SerDes PHYs dereferences the NULL regmap in
-regmap_update_bits().
+sof_card_dai_links_create() allocates sof_dais and then sof_ends, and
+frees them on the error path through the err_end and err_dai labels.
+When the devm allocation of sof_aux fails, the code jumps to err_dai,
+which only frees sof_dais, so the sof_ends array allocated just before
+is leaked. This needs a card with at least one auxiliary device; with
+num_aux == 0 nothing is allocated for sof_aux and the allocation cannot
+fail.
 
-The parent MFD driver creates the "hsio" regmap in
-ocelot_core_try_add_regmap() and does not check the result, so a
-failure there leaves the parent without it.
+Jump to err_end instead, so that sof_ends is freed as well.
 
-Fail the probe with -ENODEV and a message when the fallback finds no
-regmap.
+This was found with an experimental script that looks for error gotos
+that skip the release of something the function has already acquired.
+We wrote it for a research project that turns review feedback on
+earlier kernel patches into search rules. The hit was then checked by an
+AI code review agent, and I confirmed it by reading the code.
 
-This was found with an experimental script that looks for IS_ERR()
-checks on the result of functions that return NULL on failure. We wrote
-it for a research project that turns review feedback on earlier kernel
-patches into search rules. The hit was then checked by an AI code review
-agent, and I confirmed it by reading the code.
-
-I have no VSC7512. I tested in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c
-with a test module that adds two "mscc,ocelot-serdes" platform devices
-(matched by name) with the "hsio" register resource, one under a parent
-that has a regmap named "hsio" with registers in memory and one under a
-parent that has none. It then does what a port does with its SerDes: it
-takes the PHY for <0 SERDES1G(0)> from the driver's xlate function,
-called directly because the guest has no device tree, and calls
-phy_set_mode_ext(PHY_MODE_ETHERNET, PHY_INTERFACE_MODE_SGMII). Without
-this patch both devices probe, and the call on the second one oopses:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000090
-  RIP: 0010:regmap_update_bits_base+0x20/0xa0
-   serdes_set_mode+0x86/0x590 [phy_ocelot_serdes]
-   phy_set_mode_ext+0x4b/0x80
-
-With this patch the second probe fails with "error -ENODEV: no hsio
-regmap on the parent", and the first device probes and takes the mode
-call as before. Not tested on real hardware.
+I tested without audio hardware, in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c, with a test module that provides a SoundWire
+bus without hardware, a CS42L45 peripheral on it, and the sof_sdw
+platform device with a machine description for that codec, which has an
+auxiliary device. The unmodified mc_probe() then runs through the
+driver core, and the N-th allocation of the binding task is made to
+fail (fail-nth), in 10 sweeps over N. Allocations and frees of the task
+were followed with the kmalloc and kfree tracepoints. Without this
+patch the sof_aux allocation failed in 12 probes, and each of them left
+the 192-byte sof_ends array allocated. With this patch it failed in 9
+probes and nothing was left allocated. (Without a fault the probe ends
+with -EPROBE_DEFER after sof_card_dai_links_create() has returned,
+because the guest has no driver for the codec; no card is registered
+in this test.) The failures of the sof_dais and
+sof_ends allocations (10 and 11 probes without the patch, 11 and 11
+with it) left nothing allocated in either case. Not tested on real
+hardware.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: 672faa7bbf60 ("phy: phy-ocelot-serdes: add ability to be used in a non-syscon configuration")
+Fixes: c66297d09e1a ("ASoC: intel: sof_sdw: Add ability to have auxiliary devices")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/phy/mscc/phy-ocelot-serdes.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ sound/soc/intel/boards/sof_sdw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 The fix and this changelog were drafted with an AI coding assistant and
 checked by a separate AI review pass; I reviewed the analysis and the
 change before sending.
 
-drivers/mfd/ocelot-core.c is not changed by this patch: it still goes
-on when the regmap cannot be created, and the SerDes driver now refuses
-to probe in that case.
-
 The test module used for the reproduction above is not part of this
 patch; I can send it if that is useful.
 
-diff --git a/drivers/phy/mscc/phy-ocelot-serdes.c b/drivers/phy/mscc/phy-ocelot-serdes.c
-index 36bb5468158a..41a8bd04a9f4 100644
---- a/drivers/phy/mscc/phy-ocelot-serdes.c
-+++ b/drivers/phy/mscc/phy-ocelot-serdes.c
-@@ -507,9 +507,14 @@ static int serdes_probe(struct platform_device *pdev)
- 	if (IS_ERR(ctrl->regs)) {
- 		/* Fall back to using IORESOURCE_REG, if possible */
- 		res = platform_get_resource(pdev, IORESOURCE_REG, 0);
--		if (res)
-+		if (res) {
- 			ctrl->regs = dev_get_regmap(ctrl->dev->parent,
- 						    res->name);
-+			if (!ctrl->regs)
-+				return dev_err_probe(&pdev->dev, -ENODEV,
-+						     "no %s regmap on the parent\n",
-+						     res->name);
-+		}
+diff --git a/sound/soc/intel/boards/sof_sdw.c b/sound/soc/intel/boards/sof_sdw.c
+index 1e5de71c0f21..6abe757711a2 100644
+--- a/sound/soc/intel/boards/sof_sdw.c
++++ b/sound/soc/intel/boards/sof_sdw.c
+@@ -1295,7 +1295,7 @@ static int sof_card_dai_links_create(struct snd_soc_card *card)
+ 	sof_aux = devm_kzalloc_objs(dev, *sof_aux, num_aux);
+ 	if (!sof_aux) {
+ 		ret = -ENOMEM;
+-		goto err_dai;
++		goto err_end;
  	}
  
- 	if (IS_ERR(ctrl->regs))
+ 	ret = asoc_sdw_parse_sdw_endpoints(dev, ctx, sof_aux, sof_dais, sof_ends, &num_confs);
 
 base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
