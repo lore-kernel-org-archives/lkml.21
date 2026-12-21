@@ -1,84 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890556;
-	b=HJAWptNkLr9qhSTtmUQlecKtA5g0pKkVQK99rHy9QYeO6rbzyBD0+/DlLIPSmoLxVUoj
-	 BjI3ylCXuemNL4O/Ee/ck+W3Ui2saewIL/GxvR3pcYJnaleP7dWgxob5HI/+6+D/+SERl
-	 keh0an5aCXGonEHM2Xn/uUH39MARMxQSuPrgweO04Qqe9eNNwMyhtpZt4ar8CQO968hAs
-	 1uGpObnMqEgAGrfo/h8Ik78BJXkUhcq00lopo0Ale3iANItB6e7b8MbfhEiQi/k8IqfrD
-	 ajN3ICrvTJ0FBa0FZ509jdFF6QHg1jyXqWJZy+knCRVWoDt5Y5rWC018i2RNCY0AwKA==
+	t=1797890558;
+	b=oVJUSG7ztgqHMliIhpFETvnGhGbyzCmcvxJ12AkrnglYA4vk9eVB/XHWSibXMlwj1W10
+	 aF0+m6VCDVOduqqOYyBtyjbJ8XRNskNjEmII9jeMc7ofp3Jcpd4QaK3ndbpNBhHg36vlb
+	 S/ZdIndU5lI+jfRaOM0rIe/BVDQ+G9S2PDOqmb2/gGPLHWUgs6T+NOJTpwCt0RXQKmr59
+	 hCMAFhsq2yAYrD8o0FEXOhkeYKKvUsU02QZDcyxzRHitLAcxrFar+D9OklJXGbhOVzEPy
+	 RaxKYv8rFLkYSTJmRNfx45V4Z9+niGYIiOg8XFmKhK9uqpUUYuJWkdYCLQW+QjCbSjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LwWkQAoU0wKNrUQMPq/CAIJ6h228Jr3HxS+LBz2DJPc=;
-	b=DLbpHh6VAas10LCht4I4pjwJ4yhJoBZXbrYR81WtYgAiAbiPaxzuGLFh/e726VA2NYqi
-	 Iw5faoWbs19YQ09sUCJTanISRAysaugYyH3h+DX/MpN9hDjnM4XXAOTGdCCwWJW992niQ
-	 u7CQDRoRVCNjD7QDtZy0wMVLdzML1nQSJy1HQlO/+wEnMhH57LC16JYWJbNuteXp2uu42
-	 DFr5hDEfc7n3+l4YpILN4LnLzBFP1VSUgZRnNxRQsRIEvwUWGq4fJV/zIbamC8QA/fD2S
-	 Xtl6ZSDsl20+pMrX6KCS+UCFPAmjGIqyrBYrDDv4+t28lvXNuUn8UyqVH0MNFi1sDrw==
+	bh=GMomP3aMQtAOC7EC4nYIyi7FZPN9OEDHcCIGrmcC7/s=;
+	b=AN/XyEkcnglSPqvdWevP44q6PJl2KVHZN9sFoKIVMab5biDzWBwAOjNqqYAd489CJP4d
+	 dx/q83ggXIdNyMgRDcxYDK0bQecziMapDUhFZ7ZG7xPSGZFiUwGzXa6qjVqk3zqBiMgWS
+	 nkL4BVnzMwPdygqfs0HQH5AGdkzDRFHPy6TQsib37OFhYFut5NAjaVeOtterAW7LqIfsg
+	 wVipFMOLzlc+j4vy7BrcwCSze6Ia9AwL1VFSbMbmXxXj4oS9KNcFLyrPRuB+a4AZ7sjKr
+	 VEVxhQhZPF30IJHdDRixm1JqdzceBrmlemveySSEMZAHGCiemdZ684HGYZmWvZStqUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6lAOMga;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxqvUeUl;
 	arc=none smtp.remote-ip=209.85.161.48
 Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F308606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:02:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F308606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F01606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:02:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F01606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6lAOMga
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70059e4dab6so123792eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:02:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxqvUeUl
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71e022635e7so124794eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:02:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797890555; x=1798495355; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797890556; x=1798495356; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LwWkQAoU0wKNrUQMPq/CAIJ6h228Jr3HxS+LBz2DJPc=;
-        b=F6lAOMgaqXiIZjEGRBlGjp6FUqGxaCSzmTG2KCNcrr7KlnT39vUqt03VPBFSyS8ezy
-         c5A/uvgPI2UvViSlSV9VokC+r48RV7OdEdMFOyoWgJZeo56gmZSUrfjhli4U3/RRig7d
-         X3C4aD4gp0S2XqjofBuzffrFRgCxTrx/9HyC+W/OlNWOlbyLGgMJxVVPG2OXHdFWjQxC
-         V7eejueKGwLQiN35ydQbTjIc74GNyeIyM5LIqW/XznGygMLQa6d2Gs1jA/OttNbLQY5P
-         CfCDRUFdsDW4pb8XZfggGwXSnWkBuA6NJCgKmD3eTSJbAarRTzPhK2fCFYtarbD6jLy7
-         XTQg==
+        bh=GMomP3aMQtAOC7EC4nYIyi7FZPN9OEDHcCIGrmcC7/s=;
+        b=zxqvUeUl9yugovwAyDwMdCh1Zb7qBLoCqaa5UdheaAbIxOW6I78jzueO/uulIhhY2u
+         Aec7ipgcZ6dwZ1dNiB3syeGrsc0lRmHpJhEaSkVIUaejeyAZEWyM1cnARDN/ZH1iiGh2
+         MWNADiP0reTjdJc5SSIX0F1jEvqQQTC6Gq9jFcGEM/l8YmmbaxgYxn8VDep4VFxnnaAx
+         lrlS53MztBTMwLQB5Av36K0uMvV/8V0r6PG/1RUXATi1rPqB5wKnX4gcRlWA1cbIBIHU
+         eclS719ub7zhuLRY9PjlogiieExlBo5oiCgFkvPreNlu/vaAg1Rix68hcA9juioECXfZ
+         rYWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890555; x=1798495355;
+        d=1e100.net; s=20260707; t=1797890556; x=1798495356;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LwWkQAoU0wKNrUQMPq/CAIJ6h228Jr3HxS+LBz2DJPc=;
-        b=f+dJKA1kKVDWFpIj97OJnYW21XUvQvWRQ2YqncR/ldXR8lCKBXUrLa5jkyQgNeQg4C
-         dFoN0ImPMqxqSJJsdRYcC9UK/ndRbX8km6JRe3EYJZubyjXhotnrygIqIg3xtl6PZjcJ
-         6K2RtuUpAfJwERjGzMQm2RGk0002k6gkVlWR/rQgA6zeRVUEJMCjRDNbi3bQVxFVS/b0
-         evka/KJh9M5Ha2VE6w4iLLEifIR8kx4RFMWJrunsx6cQnqkyvxWJNrDl+xHxGrJOHMFM
-         CESqqMomX6CDGKx3eIB8peuhq8Gg6d6pkN7cIisrxZ6XnZ0irKQM2mgEoojdGhwdwb7T
-         QViQ==
-X-Forwarded-Encrypted: i=1; AL+hErEC/ZxArqxdFFSqqEBYbxELsEyJjbgUgZsDDN1cU0z1xZwO6x4m2BCLCcWn/IXT4Km26CjRnSEbsQvoOrw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtx0vXJ4XCKPenizzSI1KZtKsI5ey4k7+au2959YcIOs0vmmFE
-	o2xqAjp4nLYu3Derzstp+NtWaNgAT2jLopoFR3eroXwlQ+5w6JaT/0Db
-X-Gm-Gg: AZFdTZdb6Wroqp61uUqmHnrCapVioM+U6QbJHumOHhB3C7PQHPtSxMDPejZ+0R+9Bh8
-	dEkexXXyFcEnWmKLaQWXblGzM5Ox7tzBbxAdTYOVVEZ3tEZBxK0N+qkFdFth0hPpQ2jPHQgZ+mm
-	hjNrh/mP2ldFVq+rHcIw/vWiWF3wUhrcpgm8Zg5WjYD5n9S9faT04uiL6cnBDcFwj4XIcjchFLQ
-	fiTqrptZLhrA39PUmvMWzkR5pzgW8L+k6mqG71Yr8SQ96BfXjMSmqe1rnEtYPXv9hi919pavU5t
-	5oV2gucFpAG6wpzX2VUxBk21fJjoi9MWg3DS3uIGJc/6+c0eskSA8AM3jzB+VqoDWydSIvuibPb
-	Wrm5YLWUpgZI5LwKuMgXw70Qq00GTScQG0UAVC5A3Q/EkM74UBui1VU+UjsqKqBdRgfbbR1dk35
-	OcJfUbHp0jE303jOBWj1bxYdlHWTQMuRnhMBpem2eV0AYeOZWOucvhMRUrT3alidGkX4YpIos9a
-	nLWdMjJPGSpstcJX5aqaI1/7Tci7yaEf2cuddM6t5Fli8x7koyHStmXteqkUj08qugTypn1QNxx
-	hSh+Mg9CeFZTywXlLsanlErGIs+uhVLC1eVui9zPl54IUCR08nyQtXUcNIrv/JtceVzJy+607rY
-	NTIZc9M/ZdiSmIMtWX1vkTy/Z467rQcp+z5Zxa8olkGeKHXRMteFe013B2qs=
-X-Received: by 2002:a05:6820:a283:10b0:728:b750:7bc7 with SMTP id 006d021491bc7-73ac8921ee5mr33965eaf.82.1797890554937;
-        Mon, 21 Dec 2026 14:02:34 -0800 (PST)
+        bh=GMomP3aMQtAOC7EC4nYIyi7FZPN9OEDHcCIGrmcC7/s=;
+        b=iw3t7J78hZ6PAVd3QO9f6IYGsEHmMjhKADFPSMx/MLm+QXEUNcFpVCE2JDNT+E2hwR
+         HdNhlS22A1wF/4xTkz2CCXD1pxPpwl4FyDAdYcI9d/IQnxdmTjUmuA7iGBuKzkdGnx90
+         kmTcpkFq6Mvaukt1KQQUv9LoPlV4bFEyRtPDQI7vv2o8Gi1FM7/b5CT7xdR3SRPiaiy+
+         WOn4b4t9a6DIk+kkJyjFxRDjdOcvgAQOSmpy5nrxnzdfxMlrsNLSAnv06oEdWcbYcgV8
+         rHb26iszA8hX2tdAkxiGlGrpYG4QJ6O4s4YRWI5ernjjwUaRXA2wqQMU+LYTrB+XlBK+
+         dy3g==
+X-Forwarded-Encrypted: i=1; AL+hErGQWhtG0Vx8I8lURzt/nAF/a7jmBDfaeNMU7pRKH2FuG+qMZSIgn/GwIT9MMUYxk94eZLCWFSP5P2+Qn0c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uED2oux3BYTuRLYJn4rIbR7w0kmoxM5DusRzWpQ5a8v9EFcsbYc
+	Jyhh38IqgWcPvy57Q2wCM+3+kLkJDQWZYuW2lTGRVZuOB0Eyq24Gggrm
+X-Gm-Gg: AZFdTZcQ2F/gtd3xNcBOwlCu0bFv7ov1qs77ab/j9xJWPQyoRSZnyM3N9hwEXBFYbsa
+	LCORXV+K8er+UplGj1kUPRSpoTFLdeZV2cjr0xlXXdgZYl5h3rVlzC4J/KxaqbPSZGwhtmnc8i9
+	+YKgoN5yEIs2TSeqVxVQQ9Bgj/DRXlmfTXcN1q8qo6sa429qNoSaKLdxVeWzRb5tKpkBBgkdzlb
+	IoIl3rVAXuWbHCkqVG9RDE0dcKhzkVzVtF8vrfDbYKypwclXB5eyfvlCSjpC6zhbrJjNJZV9Iij
+	7cmkj5OgfBeyXObraj03+lLMmImCssncIZLaiOyH6nnfxWY7sezp6g6uSe8NJJAtJWhU1eiReOT
+	N/UKpKFM9OCuOd8GL1b/lCO8lEH6Rs8Oh18vaLgFsUTxrRqXND7usgo24fqff/krDmDgPusATNU
+	FROX9lheSlG31HiYVGH70DTftmufPiTKKnyL0bHi6Ght7YO5dhvAjTPIcgeG+ATK8nzT2xnJH+g
+	wx6VdNYlfG6dBOpQIdtysl8p8e0glVtCXC2n3P32VVtWm0egSWNdIJ8eH5mUmSP+PHaY7yIDVYN
+	wkpMdNaJ01644Lv2czvml3PiD0CvyBmEYfQi91uSOr6+d1PzW4ZN1MVnzSJjp+1hTEpRR7E/UdR
+	eL4AF3cjIZzIZED1UwpIOwfyEoFaKOsRebWLhmyjrzaSwa8ueze3YlPUJWeACkxZykuQbdvlk7L
+	jpq5Mv
+X-Received: by 2002:a05:6820:1513:b0:6da:453d:7cdf with SMTP id 006d021491bc7-73ac667ae1amr46961eaf.57.1797890556213;
+        Mon, 21 Dec 2026 14:02:36 -0800 (PST)
 Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120a18a2dcsm7486648fac.9.2026.12.21.14.02.32
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120a18a2dcsm7486648fac.9.2026.12.21.14.02.35
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 14:02:34 -0800 (PST)
+        Mon, 21 Dec 2026 14:02:35 -0800 (PST)
 From: Yifan Feng <evanfengff@gmail.com>
 To: Zhu Yanjun <zyjzyj2000@gmail.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
@@ -89,12 +90,13 @@ Cc: Bob Pearson <rpearsonhpe@gmail.com>,
 	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH rdma-next 1/3] RDMA/rxe: Restart a read response whose first packet was not sent
-Date: Mon, 21 Dec 2026 14:02:29 -0800
-Message-Id: <20261221220231.48411-1-evanfengff@gmail.com>
+Subject: [PATCH rdma-next 2/3] RDMA/rxe: Do not report success for a read whose data never arrived
+Date: Mon, 21 Dec 2026 14:02:30 -0800
+Message-Id: <20261221220231.48411-2-evanfengff@gmail.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261220234734.16951-1-evanfengff@gmail.com>
+In-Reply-To: <20261221220231.48411-1-evanfengff@gmail.com>
 References: <20261220234734.16951-1-evanfengff@gmail.com>
+ <20261221220231.48411-1-evanfengff@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,67 +108,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-read_reply() chooses RDMA READ RESPONSE FIRST or ONLY only while the
-responder resource is in rdatm_res_state_new, and it leaves that state
-before the packet is given to rxe_xmit_packet(). When that send fails,
-res->read.resid and res->cur_psn still describe the packet that was not
-sent, so the retried read request is answered with a RDMA READ RESPONSE
-MIDDLE packet carrying the PSN of the first packet. The requester has no
-response sequence to attach that packet to, and the read does not
-deliver its data.
+When a read response that does not start a response sequence arrives
+while the completer is not collecting one, that is qp->comp.opcode is
+-1, check_ack() returns COMPST_ERROR without setting wqe->status.
+do_complete() then reports the status the work request still carries, so
+the application polls IB_WC_SUCCESS with byte_len set to the length of
+the whole transfer for a read of which not one byte arrived, and the
+WARN_ON_ONCE() of the COMPST_ERROR case fires.
 
-Choose the opcode from what was sent instead, and begin a new response
-while res->read.resid is still the whole length of the response. The
-state keeps its other job, which is to tell the memory region lookup of
-a new request from the lookup of a response that is being continued.
-For a zero-byte read, do not recheck the invalid rkey when resending the
-response, since no memory region was looked up for that read.
+Return COMPST_ERROR_RETRY instead, so the requester retries the
+outstanding read instead of completing it with a false success.
 
 Fixes: 8700e3e7c485 ("Soft RoCE driver")
 Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
- drivers/infiniband/sw/rxe/rxe_resp.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ drivers/infiniband/sw/rxe/rxe_comp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
-index 1e6622ce2158..b8abbe4e297d 100644
---- a/drivers/infiniband/sw/rxe/rxe_resp.c
-+++ b/drivers/infiniband/sw/rxe/rxe_resp.c
-@@ -971,20 +971,26 @@ static enum resp_states read_reply(struct rxe_qp *qp,
- 			if (!mr)
- 				return RESPST_ERR_RKEY_VIOLATION;
- 		}
-+	} else {
-+		/* re-lookup mr from rkey on later packets of a non-zero read.
-+		 * This can fail if someone modifies or destroys the mr
-+		 * since the first packet.
-+		 */
-+		if (res->read.length) {
-+			mr = rxe_recheck_mr(qp, res->read.rkey);
-+			if (!mr)
-+				return RESPST_ERR_RKEY_VIOLATION;
-+		} else {
-+			mr = NULL;
-+		}
-+	}
+diff --git a/drivers/infiniband/sw/rxe/rxe_comp.c b/drivers/infiniband/sw/rxe/rxe_comp.c
+index 2021e7301c8a..917963ea7c2b 100644
+--- a/drivers/infiniband/sw/rxe/rxe_comp.c
++++ b/drivers/infiniband/sw/rxe/rxe_comp.c
+@@ -293,7 +293,7 @@ static inline enum comp_state check_ack(struct rxe_qp *qp,
+ 	case -1:
+ 		/* Will catch all *_ONLY cases. */
+ 		if (!(mask & RXE_START_MASK))
+-			return COMPST_ERROR;
++			return COMPST_ERROR_RETRY;
  
-+	if (res->read.resid == res->read.length) {
- 		if (res->read.resid <= mtu)
- 			opcode = IB_OPCODE_RC_RDMA_READ_RESPONSE_ONLY;
- 		else
- 			opcode = IB_OPCODE_RC_RDMA_READ_RESPONSE_FIRST;
- 	} else {
--		/* re-lookup mr from rkey on all later packets.
--		 * length will be non-zero. This can fail if someone
--		 * modifies or destroys the mr since the first packet.
--		 */
--		mr = rxe_recheck_mr(qp, res->read.rkey);
--		if (!mr)
--			return RESPST_ERR_RKEY_VIOLATION;
--
- 		if (res->read.resid > mtu)
- 			opcode = IB_OPCODE_RC_RDMA_READ_RESPONSE_MIDDLE;
- 		else
+ 		break;
+ 
 -- 
 2.39.3 (Apple Git-146)
 
