@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874949;
-	b=VgrHyQWGfRREjSLobWG1d+TUagA3hpogqbuCdMeyHkWLDdURhFQO/Y4snDO/bjFZ8Ai5
-	 WYkLgsqoV7j9AHhiPgkQ1cnH+TUq9Fb//jyAXHulWKNx6UvqMWl2rnGW3j31hL3ck5rad
-	 TvDJwA5vplpQtJ06KCKjnadUVJMNmKwXwYNWeqdMaN8o6+kJJMEAhkDiJW7JuIu7Rxd0T
-	 jjBFrmxpaulgGFNuKCagMH0/j8b4jF9jPhZUPaleeFdFup6IFgh8D/sqKVprzCS+Fh8Bl
-	 Omr98t1Jsgil7Sn4PNEfxvHiF9rIEzaVfUrD3sjBeYMGOMUwH50Remc4mrm6TfSDgtw==
+	t=1797874954;
+	b=GiVS6OSLLcH8ja6+JZ82rTgu6L5mZWlg6+dOeTTYG56lCmPORDhgwOu298Gmjm1zDlgv
+	 +V90DLJQi6KwW0AhVdGjym65TTOW0JJbf8czbaGgJyduBu+cgGMh60P9jXjJQfHfAS75Y
+	 yBe6kSewq4vety3oBt+7AXuZsJRSyuKN8V7VnRA/6wLMO0so/7SFMTwxoPhKwazT65dng
+	 w9/kxscEVpADLvYyiVAOhoB5hHOpHIj9Ic9MycviTO3eOT7lOG1VOjdGElgvS2BKn1ZDW
+	 kFjmtzKQPQCuWuLkQI3EmdFgRsTPCZ34dCd647Qn56Fm3eW6cHgvC7D0dZofOudzrpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874954;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
-	b=bJJWWWDpi85T7+kqUE2PcMRFgOHVCqrUlYe92AgZqhUGntjNuA6o+kL/MHpugZkT78fD
-	 k0SXzLWkDp9mJF15hnIFkGuK3xx1K5A4eCk1KuQ+c2KDh6OUn+ESpcn3ngzrtHCqLTBXt
-	 bHqt5YnWIYOmC3OjCPh0t8WNcjRttVVw3btO9fFg1sH9SeeoNLRRrvy5uTCe6+SwNLKAk
-	 9fxfO7VtwqqnKMQtAE3evjwhaaCVge/LSv2UwnliNbX4Co3pUGbSILlu7JCrJYsmBHtrr
-	 SVsTfSqdZpMaybsDnwTjyI6orKMvU7tFBaqyZWRpoyc8w0brR1lL8tkiSOlh+n8tXgA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=qCGSQBwTPfZ4IH1dPwk4+qu/2omI4vKFiz3q8jkp0cw=;
+	b=nzf1L4iYIEK/8l+UJzveJ8po5ReAy7G2qLLlp6YbbHQX/TwR293kY+81bZ8cemjzVaF1
+	 9FhtvBQ2/ZgXJcU6rqAI54qSBOPVyvdqqctExZ28VR+kczjCoLZfCp5vZAJ3me3MZeaQn
+	 3wIyL7FpSzYMLYQegzeIg9XeHqqaSQkGYhwM0cdpVbws/hnBsbqGR16r3mf0/K8eTD9pG
+	 VbGnld4hioZF/hiwaekiZWY4Qw4AWTwMiILYsZihIlm7m82gmsCDyGIBa71F2Daa6adJ8
+	 QrqPllpfTyIwscRS/24eDK1IY9OBh73HsnkWYZrtQypAaH+QPPPGCLc8FtJrYgJ57LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SRURZbe/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K32Yki0J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E666166480;
-	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8218461673C4;
+	Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRURZbe/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B32F1F000DE;
-	Mon, 21 Dec 2026 17:42:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K32Yki0J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0321F000DA;
+	Mon, 21 Dec 2026 17:42:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874949;
-	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
+	s=k20260515; t=1797874954;
+	bh=qCGSQBwTPfZ4IH1dPwk4+qu/2omI4vKFiz3q8jkp0cw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SRURZbe/LwvycB0Gj3tdBofm1nOpfEDIm8/7xZM6ErMrQpT9CNkCi9Xs01spbPn1w
-	 uEqE/Te+ni05Pcdt31dt+RtpwWYR1EXhS7M78vgtVKMPSAfcI5aYAVB9GpeFuTg5rW
-	 v5OfuWjJuh8cXns85E2+ybBLyvbm1uTG2mDnlguVag0JjG1p82Y9chGK7BEQwdLd2k
-	 5TcBaU6d7ykENToEo4oc7IaRMbE7pS05C+yspXKxMyJs4AqUi3gaYXV6rNkgOHLD6g
-	 6nqUs+9cL4uKBofNfkWrNC7rEX7Gd6zazxXpNK+Tob9iumazS4ax18WNVT0ss+8vAL
-	 28VaLMG21SIzw==
+	b=K32Yki0Jm3n5j82YgmXpvGtusLzzb8QN0vrebZYZRtYOReNJaUfMj5m9Tf24whJd2
+	 Dm1hQvAgoF2FVyxz+J6SyQPZoTtAxdts0i0uBEXVHOJTDZn51rNgFNOEvNFpwUdZh+
+	 uL0WxISR15q3uKilJFlfglSTsJ1QJBCGMv2UpLBo7AFWh4G2DwU0W7dxh1O7g6E3yg
+	 47Uib8mwWg3IF5YrJ751DvazZDP4Z+2nidQGq4BCzrzYklxFV+7CFmvQ8Mq+DYikuH
+	 VP0ZSzBtpwgFAhuELUPYeupUHnTIAL5lG9CVBkZkoOdpoEwqD/lqPLmYbXpr1BdAXz
+	 WIVS4zrPi5r6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chi Zhiling <chizhiling@kylinos.cn>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Zqiang <qiang.zhang@linux.dev>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sj1557.seo@samsung.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] exfat: clear the volume dirty flag only when remounting read-only
-Date: Mon, 21 Dec 2026 12:04:30 -0500
-Message-ID: <20261221171316.1184659-955-sashal@kernel.org>
+	dave@stgolabs.net,
+	josh@joshtriplett.org,
+	frederic@kernel.org,
+	quic_neeraju@quicinc.com,
+	linux-kernel@vger.kernel.org,
+	rcu@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] rcutorture: Synchronously wait for all rcu_torture_irq() callbacks to complete
+Date: Mon, 21 Dec 2026 12:04:33 -0500
+Message-ID: <20261221171316.1184659-958-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,266 +70,250 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chi Zhiling <chizhiling@kylinos.cn>
+From: Zqiang <qiang.zhang@linux.dev>
 
-[ Upstream commit 7d390ca06fe71b6959c8c983a9e43230220029e4 ]
+[ Upstream commit 704e59c721d9156201705860c5d0a5e85415f8cc ]
 
-exfat_reconfigure() does not hold s_lock while calling
-sync_filesystem(). Therefore, the filesystem can become dirty again
-between the sync and clearing the volume dirty flag, leaving a dirty
-filesystem with a clean volume flag.
+The rcu_torture_reader() drives RCU readers from interrupt context via
+smp_call_function_single(cpu, rcu_torture_irq, NULL, 0) with wait=0, to
+runs rcu_torture_irq() on a remote CPU. this is async, nothing waits for
+the remote handler to run.
 
-Holding s_lock across sync_filesystem() is not an option because it can
-lead to a deadlock: writeback takes s_lock in exfat_write_inode().
-Instead, clear the volume dirty flag only when remounting the filesystem
-read-only, where no writer can modify the filesystem after the sync.
+On shutdown, torture_stop_kthread() only waits for each reader kthread to
+return, and the reader's timer_delete_sync() only drains its timer. Neither
+waits for a rcu_torture_irq() which still pending or executing on a remote
+CPU, so it can run after all readers have exited and rcu_torture_cleanup()
+has already advanced.
 
-For a normal read-only remount, reconfigure_super() calls
-sb_prepare_remount_readonly() before ->reconfigure(), which returns
--EBUSY if any writer is still active. Afterwards
-sb_start_ro_state_change() sets sb->s_readonly_remount, so
-mnt_get_write_access() fails with -EROFS and no new writer can start
-until the reconfiguration finishes. Therefore no writer can race with
-the sync and the clearing.
+1. rcu_torture_irq() may issue cur_ops->call(rhp, rcu_torture_timer_cb)
+   after cur_ops->cb_barrier() has been waiting for all outstanding
+   callbacks complete. once the module is unloaded, fires into freed
+   module text, a use-after-free happen.
 
-Forced remounts are different: with SB_FORCE, reconfigure_super() skips
-sb_prepare_remount_readonly(), so the writers active at that moment are
-not blocked and can still dirty the filesystem after the sync. Do not
-clear the volume dirty flag in this case.
+2. rcu_torture_irq() may still be inside rcu_torture_one_read(), holding
+   a read-side critical section, when cur_ops->cleanup() tears the flavor
+   down (e.g. cleanup_srcu_struct()), triggering an active-reader warning
+   or use-after-free of the torn-down structure.
 
-Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+This commit therefore issue a kick_all_cpus_sync() after all readers
+kthread have returned and before cur_ops->cb_barrier(), synchronous IPI
+round trip to every CPU guarantees that every rcu_torture_irq() which
+previously issued by any reader has completed.
+
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. The patch applies cleanly, needs
-nothing else, and fixes a real (if narrow) race that can leave an exFAT
-volume inconsistent on disk while its dirty flag says it is clean.
+I'm voting YES for 7.3.y. This is a 2-line fix for a use-after-free
+during rcutorture teardown. The bug was introduced in v7.3-rc1, the
+patch applies cleanly, and it can only affect systems that load the
+rcutorture test module.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
+- **1.1** Record: subsystem `rcutorture` (kernel/rcu). The verb is
+  "Synchronously wait"; no "fix" appears, but it is a fix for a teardown
+  race. It closes a race between a still-pending `rcu_torture_irq()` IPI
+  and module cleanup.
+- **1.2** Record: two tags, both Signed-off-by: Zqiang (author) and Paul
+  E. McKenney (RCU maintainer). There are no Fixes:, Reported-by:,
+  Tested-by:, Reviewed-by: or Link: tags.
+- **1.3** Record: the reader kthread fires
+  `smp_call_function_single(cpu, rcu_torture_irq, NULL, 0)` with wait=0.
+  Cleanup only waits for the reader kthreads and their timers, so
+  `rcu_torture_irq()` can still run on another CPU after cleanup has
+  moved on. Two failure modes follow:
+  - `rcu_torture_irq()` calls `cur_ops->call(rhp, rcu_torture_timer_cb)`
+    after `cb_barrier()`. The callback then fires into freed module text
+    after rmmod, which is a use-after-free.
+  - `rcu_torture_irq()` is still inside a read-side critical section
+    when `cur_ops->cleanup()` runs (e.g. `cleanup_srcu_struct()`). That
+    gives an active-reader warning or a use-after-free.
 
-- **Step 1.1, subject.** Record: `exfat:` subsystem, verb "clear … only
-  when", meaning a narrowing condition. The intent is to stop clearing
-  the on-disk VolumeDirty flag in cases where writers can still change
-  the filesystem.
-- **Step 1.2, tags.** Record: Signed-off-by Chi Zhiling (author) and
-  Namjae Jeon (exfat maintainer, who applied it). There are no Fixes:,
-  Reported-by:, Tested-by: or Link: tags.
-- **Step 1.3, body.** Record: `exfat_reconfigure()` calls
-  `sync_filesystem()` without holding `s_lock` and then clears the
-  volume dirty flag. A writer running concurrently can dirty the
-  filesystem between the sync and the clear, so a dirty filesystem ends
-  up with a clean flag. Holding `s_lock` across the sync would deadlock,
-  because `exfat_write_inode()` takes `s_lock`. The fix clears the flag
-  only on a non-forced RW→RO remount, which is the one case where the
-  VFS guarantees no writers.
-- **Step 1.4, hidden fix?** Record: not hidden. It openly fixes a race
-  that defeats crash-consistency detection.
+  The message names no versions.
+- **1.4** Record: this is a real use-after-free fix, even though the
+  wording doesn't say "fix".
 
-## Phase 2: Diff
-
-- **Step 2.1, inventory.** Record: one file (`fs/exfat/super.c`), one
-  function (`exfat_reconfigure()`), +7/−3 lines.
-- **Step 2.2, flow.** Record:
-  - Before: every remount cleared the flag (RW→RW, RO→RO, RO→RW, forced
-    RO).
-  - After: only a remount where `(sb_flags & (SB_FORCE|SB_RDONLY)) ==
-    SB_RDONLY && !sb_rdonly(sb)` clears it, i.e. a normal RW→RO
-    transition.
-- **Step 2.3, bug category.** Record: a race condition and logic error
-  around the on-disk VolumeDirty flag. After a crash, the inconsistency
-  is not detected, so neither fsck.exfat nor Windows chkdsk gets
-  triggered.
-- **Step 2.4, quality.** Record: obviously correct. It only removes a
-  clear in unsafe cases, so the flag stays set longer, which is the
-  conservative direction. It adds no locking and no new paths. One edge
-  case: if the RO remount later fails with `-EINVAL`, the flag has
-  already been cleared. The old code had the same behaviour, and since
-  writers are blocked during this window, the next write re-sets the
-  flag.
+## Phase 2: Diff analysis
+- **2.1** Record: `kernel/rcu/rcutorture.c` gains 2 lines and loses
+  none. The only function touched is `rcu_torture_cleanup()`. It is a
+  single-file surgical change.
+- **2.2** Record: before, cleanup went straight from stopping the reader
+  kthreads to `kfree(reader_tasks)`. After, it first calls
+  `kick_all_cpus_sync()` when `irqreader && cur_ops->irq_capable`, the
+  same condition under which readers send the IPIs.
+- **2.3** Record: race / use-after-free, caused by asynchronous cross-
+  CPU work not being drained before callback barrier and flavor
+  teardown.
+- **2.4** Record: the fix is minimal, but it does not fully close the
+  race.
+  - `kick_all_cpus_sync()` is `smp_call_function(do_nothing, NULL, 1)`
+    (kernel/smp.c:1188).
+  - In `__flush_smp_call_function_queue()` (kernel/smp.c:585-635), SYNC
+    callbacks run and are unlocked before ASYNC ones in the same flush.
+    If the pending async `rcu_torture_irq` and the kick are flushed
+    together, the kick returns just before `rcu_torture_irq()` runs on
+    the remote CPU.
+  - It still closes the large window, which is a delayed IPI delivery
+    (for example a preempted vCPU). What remains is the handler's own
+    run time with IRQs off. Before `cb_barrier()` the cleanup path then
+    has several sleeping `kthread_stop()` calls (fakewriters, stats,
+    fqs).
+  - The change cannot make anything worse. Regression risk is
+    essentially nil: one extra synchronous IPI round at test teardown,
+    and only in the rcutorture module.
 
 ## Phase 3: Git history
-
-- **Step 3.1, blame.** Record: the clear-in-reconfigure came from
-  46a557694b464, "exfat: do not clear volume dirty flag during sync"
-  (v6.16-rc1). That commit moved the clear from `->sync_fs` to
-  `put_super` and reconfigure so the flag would only be cleared when no
-  writer could race. The reconfigure placement left this race behind.
-  `s_lock` wrapping was added by e6fd5d3a43170 (v6.18). Both are in
-  7.3.6.
-- **Step 3.2, Fixes: tag.** Record: none. The effective origin is
-  46a557694b464, which is present here, and its backport (c53dc6f8e6ae8)
-  exists on an older stable branch.
-- **Step 3.3, related commits.** Record: the upstream commit is
-  7d390ca06fe71 (merged for v7.4). The later commit d090f9f99a737
-  (percent_in_use) is a separate feature and not required. This is a
-  standalone single patch with no follow-up fixes referencing it.
-- **Step 3.4, author.** Record: Chi Zhiling is a regular contributor.
-  The patch went in via maintainer Namjae Jeon.
-- **Step 3.5, dependencies.** Record: none. All the symbols it uses
-  (`SB_FORCE`, `sb_rdonly`, `sbi->s_lock`) exist in this tree.
+- **3.1** Record: `git blame` shows the IRQ-reader code (lines
+  2738-2760) comes from 5ac693414b51a "rcutorture: Test RCU readers from
+  hardware interrupt handlers". `git describe --contains` gives
+  v7.3-rc1~69^2^5~10, so the bug first appears in v7.3.
+- **3.2** Record: there is no Fixes: tag; the effective culprit is
+  5ac693414b51a. `git merge-base --is-ancestor` confirms it is in this
+  tree.
+- **3.3** Record: the fix is standalone. Upstream neighbours include
+  813f2ad270032 "Exercise ->call() from NMI context". It is not in this
+  tree and is what adds the `rcu_torture_nmi_cleanup()` context line
+  seen in the diff, but it is not needed by this fix.
+- **3.4** Record: Zqiang is a regular RCU contributor, and the patch was
+  applied by the RCU maintainer Paul McKenney.
+- **3.5** Record: no dependencies. `kick_all_cpus_sync()` exists and is
+  exported in this tree (include/linux/smp.h:169/218,
+  kernel/smp.c:1188).
 
 ## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found v1 only, at
+  https://patch.msgid.link/20260824092427.31303-1-qiang.zhang@linux.dev.
+  Paul replied "Good catch! Queued for further review and testing, thank
+  you!". There were no NAKs, no concerns and no stable nomination.
+- **4.2** Record: Paul's reply Cc'd frederic, neeraj.upadhyay,
+  joelagnelf, urezki, boqun, rcu@ and lkml.
+- **4.3** Record: there is no separate bug report; the author found the
+  race by code analysis.
+- **4.4** Record: it is a single patch, not part of a series.
+- **4.5** Record: lei searches for stable discussion returned nothing,
+  so this is UNVERIFIED.
 
-- **Step 4.1, discussion.** Record: `b4 dig -a` found two versions. In
-  v1 (2026-09-03) the maintainer asked for an added `!sb_rdonly(sb)`
-  check to skip RO→RO. v2 (2026-09-04) added it, and the maintainer
-  replied "Applied it to #dev." There were no NAKs and no stable
-  nomination.
-- **Step 4.2, reviewers.** Record: the exfat maintainers (Namjae Jeon,
-  Sungjong Seo) and Yuezhang Mo (author of the predecessor) were all on
-  Cc.
-- **Steps 4.3–4.5.** Record: there is no bug report (the race was found
-  by code analysis), the patch is single, not part of a series, and I
-  found no stable-specific discussion.
+## Phase 5: Semantic analysis
+- **5.1** Record: `rcu_torture_cleanup()` is the only function touched.
+- **5.2** Record: it runs at rcutorture module exit, and also at test
+  end or shutdown via the torture framework.
+- **5.3** Record: it calls `cur_ops->cb_barrier()` (rcu_barrier,
+  srcu_barrier and so on) and `cur_ops->cleanup()` (e.g.
+  `cleanup_srcu_struct`). These are the two operations the race defeats.
+- **5.4** Record: the path is reached on every rcutorture run.
+  `irqreader` defaults to 1 (line 113), and most flavors set
+  `.irq_capable = 1`. It needs root to load and unload the module.
+- **5.5** Record: in this tree, the IRQ-reader IPI is the only
+  `smp_call_function_single()` user in the reader path.
 
-## Phase 5: Code semantics
-
-- **Step 5.1, functions modified.** Record: `exfat_reconfigure()` only.
-- **Step 5.2, callers.** Record: `exfat_reconfigure()` is
-  `->reconfigure`, called from `reconfigure_super()` on `mount -o
-  remount`, fsconfig reconfigure, and emergency remount (sysrq-u,
-  `SB_RDONLY|SB_FORCE`).
-- **Step 5.3, callees.** Record: `sync_filesystem()` and
-  `exfat_clear_volume_dirty()`, which calls `exfat_set_vol_flags()` and
-  does a FUA write of the boot sector.
-- **Step 5.4, reachability.** Record: I checked the claims in the commit
-  message against `fs/super.c:1080-1094` in this tree. A non-forced
-  remount_ro calls `sb_prepare_remount_readonly()`. A forced one only
-  calls `sb_start_ro_state_change()`, so writers already in progress
-  keep running. `exfat_write_inode()` takes `s_lock` (inode.c:120),
-  which confirms the deadlock argument.
-- **Step 5.5, similar patterns.** Record: before the fix, both RW→RW
-  remounts racing with writes and emergency remounts could produce
-  "dirty FS, clean flag". The emergency case is exactly the sysrq-u-
-  then-reboot scenario where the flag matters most.
-
-## Phase 6: This tree
-
-- **Step 6.1, code present?** Record: the tree is v7.3.6, and the buggy
-  code is at `fs/exfat/super.c:777-780`. It has been there since v6.16.
-- **Step 6.2, apply.** Record: the file's blob in HEAD is
-  `a9ea36ba26938`, identical to the patch's pre-image index. `git apply
-  --check` passes cleanly.
-- **Step 6.3, existing fixes.** Record: no other fix for this race is in
-  the tree.
+## Phase 6: Local tree (v7.3.6)
+- **6.1** Record: the buggy code is present. The
+  `smp_call_function_single()` call is at line 2757, and the reader-stop
+  loop is at 4321-4327 in `rcu_torture_cleanup()`.
+- **6.2** Record: `git apply --check` succeeds at offset -169 with no
+  conflicts. The missing `rcu_torture_nmi_cleanup()` context line is not
+  inside the hunk's required lines.
+- **6.3** Record: the only rcutorture change since v7.3 is the divide-
+  by-zero fix; this race is unaddressed in the tree.
 
 ## Phase 7: Subsystem
-
-- **Step 7.1, criticality.** Record: `fs/exfat` is IMPORTANT. It is the
-  default filesystem on SDXC cards and USB sticks, and is shared with
-  Windows and macOS.
-- **Step 7.2, activity.** Record: active development, with a steady flow
-  of exfat fixes in v7.4.
+- **7.1** Record: RCU torture test module (`CONFIG_RCU_TORTURE_TEST`,
+  needs DEBUG_KERNEL). It is test infrastructure for a core subsystem
+  and peripheral for production users.
+- **7.2** Record: very active development, with 5ac693414b51a and the
+  follow-ups all landing in 2026.
 
 ## Phase 8: Impact and risk
-
-- **Step 8.1, affected users.** Record: exfat users who remount, either
-  RW→RW option changes or emergency remount.
-- **Step 8.2, trigger.** Record: a remount concurrent with metadata
-  writes, followed by power loss or crash before the flag is set again.
-  Emergency remount followed by reboot hits it more directly. The
-  trigger is timing-dependent and needs root for the remount.
-- **Step 8.3, severity.** Record: MEDIUM. Nothing crashes, but an
-  inconsistent volume (for example a FAT chain that doesn't match the
-  file size, the case 46a557694b464 describes) is marked clean. Repair
-  is then skipped, and continued use can turn it into real data
-  corruption.
-- **Step 8.4, risk-benefit.** Record: very low risk. Seven lines, and
-  the only change is that the dirty flag stays set in more cases;
-  regular RW→RO remount and unmount still clear it. The benefit is
-  moderate: it restores the crash-consistency guarantee the earlier,
-  already-backported fix was meant to provide.
+- **8.1** Record: affected users are those running rcutorture on 7.3.y,
+  such as CI and kernel testers validating stable releases.
+- **8.2** Record: the trigger is the end of any rcutorture run with
+  irqreader=1, if an IPI is still in flight. That is more likely under
+  virtualization (vCPU preemption delays IPIs), which is how rcutorture
+  usually runs. It requires root.
+- **8.3** Record: failure modes are an oops in freed module text after
+  rmmod, or an srcu active-reader WARN / use-after-free. Severity is
+  HIGH for testers, but there is no production exposure.
+- **8.4** Record: the benefit is moderate (it removes crashes and
+  spurious failures in stable testing). The risk is essentially zero (2
+  lines, in test code, executed only at teardown).
 
 ## Phase 9: Synthesis
+**For:**
+- It is a real use-after-free.
+- The bug came in with v7.3-rc1, so it is a regression inside this exact
+  series.
+- It is 2 lines, applies cleanly and has no dependencies.
+- The RCU maintainer accepted it.
+- rcutorture fixes have gone to stable before: 0e6ce7a8c50ba "Fix
+  divide-by-zero with fwd_progress_div=1" is in 7.3.y, 6.12.y and
+  6.18.y.
 
-- **Step 9.1, evidence.**
-  - For: a real race confirmed against VFS code in this tree; the patch
-    completes the logic of 46a557694b464, which is in this tree and was
-    backported to an older stable branch; it is tiny, maintainer-
-    applied, and reviewed over two versions; it applies cleanly with no
-    dependencies.
-  - Against: there is no user report, the impact is integrity-detection
-    rather than a direct crash, and the trigger needs a remount at the
-    wrong moment.
-  - Unresolved: no runtime testing evidence was posted.
-- **Step 9.2, stable rules.**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (race verified in code).
-  3. Important: PASS, marginally (it hides on-disk inconsistency after a
-     crash).
-  4. Small: PASS (+7/−3).
-  5. No new features or APIs: PASS.
-  6. Applies here: PASS (clean).
-- **Step 9.3, exceptions.** Record: none apply.
-- **Step 9.4, decision.** YES. It is a low-risk, correct-by-construction
-  fix to filesystem integrity signalling in a commonly used removable-
-  media filesystem.
+**Against:**
+- It is test-module code only.
+- The fix narrows the race but does not strictly eliminate it (the SYNC-
+  before-ASYNC flush order described above).
+- There is no Tested-by or stable nomination.
+
+**Stable rules:**
+1. Obviously correct: PASS. It is trivially correct as a narrowing fix
+   and was reviewed by the maintainer.
+2. Real bug: PASS.
+3. Important: PASS, marginally (a use-after-free or oops, but only in
+   the test module).
+4. Small: PASS (2 lines).
+5. No new features or APIs: PASS.
+6. Applies: PASS.
+
+No exception category applies.
 
 ## Verification
-
-- [Phase 1] Read the full upstream commit 7d390ca06fe71 on
-  origin/master; the tags are only two SoBs.
-- [Phase 2] Read the diff: one hunk in `exfat_reconfigure()`, +7/−3.
-- [Phase 3] `git blame`: lines 777-780 come from 46a557694b464 (in
-  v6.16-rc1 per `git describe --contains`) and e6fd5d3a43170 (lock
-  wrapping).
-- [Phase 3] `git show 46a557694b464`: confirmed it introduced the clear
-  in reconfigure and the clear in `put_super`.
-- [Phase 3] `git log HEAD..origin/master -- fs/exfat/`: no follow-up fix
-  references 7d390ca06fe71.
-- [Phase 3] Found c53dc6f8e6ae8 ("exfat: do not clear volume dirty flag
-  during sync") on an older stable branch, so the predecessor was
-  backported.
-- [Phase 4] `b4 dig -a`: v1 20260903092623.301981-1 and v2
-  20260904032641.435958-1. Fetched both threads with `lei q`: the
-  maintainer asked for the `!sb_rdonly` check, v2 added it, and the
-  maintainer applied v2. No NAKs.
-- [Phase 5] `fs/super.c:1036-1140` (this tree): SB_FORCE skips
-  `sb_prepare_remount_readonly()`; emergency remount passes
-  `SB_RDONLY|SB_FORCE`.
-- [Phase 5] `fs/exfat/inode.c:113-125`: `exfat_write_inode()` takes
-  `s_lock`, confirming the deadlock argument.
-- [Phase 5] `exfat_set_vol_flags()` (super.c:72-100): writes the boot
-  sector with FUA unless the sb is read-only, and subsequent writes call
-  `exfat_set_volume_dirty()` again.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The HEAD blob is
-  a9ea36ba26938, matching the patch's pre-image, and `git apply --check`
-  succeeds.
-- UNVERIFIED: no runtime reproduction of the race was found or
-  performed.
+- [Phase 1] Read the full commit message of 704e59c721d91; only two SoB
+  tags.
+- [Phase 2] Read `kernel/smp.c:1188` (`kick_all_cpus_sync` = sync
+  `smp_call_function`) and 585-635 (SYNC callbacks flushed before
+  ASYNC). This confirms the fix narrows the race rather than fully
+  closing it.
+- [Phase 3] `git blame` attributes the IRQ-reader code to 5ac693414b51a;
+  `git describe --contains` gives v7.3-rc1; `merge-base --is-ancestor`
+  puts it in HEAD.
+- [Phase 3] 813f2ad270032 (NMI `->call`) is not in the tree; it only
+  changes context, not the hunk.
+- [Phase 4] `b4 dig -a` shows a single v1. The thread mbox has only
+  Paul's "Good catch! Queued" reply.
+- [Phase 5] `irqreader` defaults to 1 (line 113); most ops have
+  `irq_capable = 1`.
+- [Phase 6] `git describe` is v7.3.6; `git apply --check` succeeds at
+  offset -169.
+- [Phase 6] `git log v7.3..HEAD` shows only the divide-by-zero fix in
+  this file; the same fix is also in 6.12.y and 6.18.y (precedent).
+- UNVERIFIED: any stable-list discussion of this patch (lei returned no
+  results).
+- UNVERIFIED: no runtime reproduction of the use-after-free was
+  attempted.
 
 **YES**
 
- fs/exfat/super.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ kernel/rcu/rcutorture.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/exfat/super.c b/fs/exfat/super.c
-index a9ea36ba26938..84f599b37a45f 100644
---- a/fs/exfat/super.c
-+++ b/fs/exfat/super.c
-@@ -775,9 +775,13 @@ static int exfat_reconfigure(struct fs_context *fc)
- 	fc->sb_flags |= SB_NODIRATIME;
- 
- 	sync_filesystem(sb);
--	mutex_lock(&sbi->s_lock);
--	exfat_clear_volume_dirty(sb);
--	mutex_unlock(&sbi->s_lock);
-+
-+	if ((fc->sb_flags & (SB_FORCE | SB_RDONLY)) == SB_RDONLY &&
-+	    !sb_rdonly(sb)) {
-+		mutex_lock(&sbi->s_lock);
-+		exfat_clear_volume_dirty(sb);
-+		mutex_unlock(&sbi->s_lock);
-+	}
- 
- 	if (new_opts->allow_utime == (unsigned short)-1)
- 		new_opts->allow_utime = ~new_opts->fs_dmask & 0022;
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 83819424cf35d..4d5e33554daca 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -4322,6 +4322,8 @@ rcu_torture_cleanup(void)
+ 		for (i = 0; i < nrealreaders; i++)
+ 			torture_stop_kthread(rcu_torture_reader,
+ 					     reader_tasks[i]);
++		if (irqreader && cur_ops->irq_capable)
++			kick_all_cpus_sync();
+ 		kfree(reader_tasks);
+ 		reader_tasks = NULL;
+ 	}
 -- 
 2.53.0
 
