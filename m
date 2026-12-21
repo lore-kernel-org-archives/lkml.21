@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873413;
-	b=HbFLO3V/5LIo+mpUrvwxwFGETT/q2sxTOoH005M2i6NXzAdrxNkCHndOYVKJlK804W4l
-	 L7RJk5G90hfZuLSBblMzjMDWNynWRofibYVeqW0+w5qldFjLqUFBjecfItjilVpSMfF+Z
-	 3CsOG+lJ5PoB8B07JSGmZToOwnX95CVP4ITgwlvfp+VJ/TwTPrlppnG+kvkw6VLHfz1Ik
-	 g+Eh+aSU2NalKofCR7/LtqmWCmuSslzh1yH1rsG66EloEbv6pSMGr741VZzcsk0WOnA6v
-	 L5Oz64ekkkTHhqqn/169javpAbxn9Eyo4wT3F25GWUzzknxjUt+3wM8I6Vru42aJdhg==
+	t=1797873423;
+	b=zI5CGRbb4+SejzPR2WdRrz10wdkjYeKHEKpwuGSI/iPtH4/4bJG5YLtYYR03vmxRtzjH
+	 HO6ep7nVlspa1YynJ2Si9KQY6q6rZuGsaea05zyGGayXtuUZE5NOeqGm0RdTtYIr4kZWM
+	 E2z8Em0sQa97R4x2NIZ1YFTxaqx5c3XE8tl+aEq/+rjqnv70UGFRDYer5t57J8FOVMsT6
+	 LAxS6haIt7JYDVECVVEi5qDTCRPpE9f8PCCGb6OmUm2+sLMe4mYvGX13+kEKOSZvRP3Jk
+	 4g0AxYBmMQLuMdWWExzW48mlF/fzad94zN1Wj2zRInbEbPsd2e4gIoLxGyYXlBfN8Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873423;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
-	b=CdWSLb4lo1Ql1w64LOkF84JknX7EzNkJYtiYT3FvUFFRxOlFXakR53ZzAVNG8H/63S1G
-	 RW6ZhEsAm49183jguWkKTVX1MhuUg/TCAmHsXcidQaRdIvfv5CRiYEq15T9aNtjEU9Yel
-	 V2rhJ4szaYFd/H4qJemavUH6r6zPC6LTVdDO8Mm/tHP8HDiiVA19RxBKm+RFDDcDWDIok
-	 gxNuepFrB8H4hHZ6c1/YDCI7yCvKAk2f5HX8OsIgRJ1Y3qyvBam876WkuTsZN/Fx8KPIH
-	 ugcIZTBZ4oAk9HEd129nrX4gUF2x2ILyBOGjuJeKOWj9FRKkRlnmkva4YQcQPSaRWRg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=9iJtPmuIy0tgaCQweXmYWQpwuts6GRmhb2jcifufbss=;
+	b=RiPCeED7dS+yuEGK/QX0807P1Utx81ULOhXJKuCNKkppjsjm8wRVlBPTVFmnfMcdkLgp
+	 62/JYD/IpSgnACOJrdTNmi6Ndtpq+7H/PLXyJT8pCs0hd1ExQLE6zbogI1AJ8pgH7oTpT
+	 OV8Ex4vJl53EPwTpc4jyyH1Bxz3VU/qspy+dFaFyMhMZaNrjZJnYVdgNfdronPjNU6+nD
+	 3a8P9R6fJO5g6zBS5bmmB7uH69YhXfsiNG9Z8GMulb7j4+wUQaw3ng/IkXB+5uvSg0axw
+	 eG1sCcG1C8m5vwlzZQbs1VoVidf/Zq3PerQpCO+e/e4p5BNWwTKBeA5aR3mxhSWojHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUa8v8MU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB0D607C89D;
-	Mon, 21 Dec 2026 17:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CC8606EB10;
+	Mon, 21 Dec 2026 17:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAE71F008B4;
-	Mon, 21 Dec 2026 17:16:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUa8v8MU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0182E1F00ACA;
+	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873412;
-	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
+	s=k20260515; t=1797873422;
+	bh=9iJtPmuIy0tgaCQweXmYWQpwuts6GRmhb2jcifufbss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RrZDVncs2W2O92FsBmzltYUws45Z+OAoA+ftpA1rxeuOi6wNUyzqh1KpGMgxu1oF6
-	 5VgcCnDbKHYHAhjbWozkUdGBDkqJeC+FscUBD72nPuNavSexbEFif0m9hknMfb15TK
-	 PYi1sd/+0ZfoVAtODIYHUkYZnj2s74OXXiajdgr6Uvjc47Nzl0aXXBZD2WL/ZVZn2z
-	 AKSLIBXaksNiaxGD8EOs5aHduS28GBkgC0Q4u2hfZMaXW5D4Odq2kZ71YXZAHsvlzX
-	 xXQMrTxV+uhlS6/ddX+Qkegz4h/O+W5debDk0Dwrp7qlQek5LpLojhwps9tjOn52wQ
-	 36EDAoZtF7Wqw==
+	b=gUa8v8MUzNy3hLf9GZ4KXoviKZQYcajzM7K5f+T7QhMLpow0vh5Bo/F2EWdbOtIz6
+	 blu4rLIv1V7B9XUDsLZYeWJXUuiXFSQtl+PN2npGbqHFE3DZ3VPnnMogjjueIuiQ5p
+	 8NjFudJIHADKaKMYkVIiwMz05uufdVDFDWgeEUj8eXZusPw+uUeylxUmPjhrAnKHMq
+	 JYGwmIoBt9F8EHL0OotLTl4XuGGPL4I5K08bqspH67BnD9m5JqszsPfcvoX2a2KhA/
+	 zHqx8qKWAILqAO8x87aQ4hpqeWPjKlGNEzZ3V0GOzroEZgG3WiGqpfjeHVWDLBykC6
+	 3pzwJjMxzqIwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Baolin Liu <liubaolin@kylinos.cn>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: amd: acp: Add support for more projects on ACP7.0
-Date: Mon, 21 Dec 2026 11:50:30 -0500
-Message-ID: <20261221171316.1184659-115-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ntfs: propagate EA write and truncate errors
+Date: Mon, 21 Dec 2026 11:50:35 -0500
+Message-ID: <20261221171316.1184659-120-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,359 +66,225 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baojun Xu <baojun.xu@ti.com>
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-[ Upstream commit a08578200344eb4b700d273b3b316f44bb8fcde1 ]
+[ Upstream commit 2c0f29069e4ac43c0e1bcff877c8a2a7745c2f17 ]
 
-Add ACPI match table entries to support additional projects using the
-TAS2783 codec on the ACP7.0 platform.
+ntfs_write_ea() replaces negative write errors with EIO and ignores
+errors when shrinking the attribute after writing a shorter list. This
+can report success even though the final resize failed.
 
-Signed-off-by: Baojun Xu <baojun.xu@ti.com>
-Link: https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Preserve negative write errors, use EIO for short writes, and return
+truncate failures to the caller.
+
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a08578200344` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). It adds five HP board IDs to an existing audio-driver
-quirk. The tree already has the SoundWire machine tables and TAS2783
-codec driver, the patch applies cleanly, and the patched source
-compiles. Before-and-after tests confirmed the intended driver-selection
-change for all five IDs. End-to-end playback on those five models
-remains unverified.
+I've finished the checks and am writing up the verdict. In short, this
+is a one-line, zero-risk fix that only corrects which errno is reported.
+Its truncate half is already in 7.3.6.
 
-### Phase 1 — Commit message
+## Analysis: "ntfs: propagate EA write and truncate errors" (upstream
+2c0f29069e4ac) for v7.3.6
 
-- **1.1 Record:** Subsystem `ASoC: amd: acp`. Action `Add`. The claimed
-  intent is to support additional ACP7.0 systems using TAS2783 speaker
-  amplifiers.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Baojun Xu
-  <baojun.xu@ti.com>`, `Link:
-  https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
-  reporter, tester, reviewer, fixes, or stable trailers. [Original submi
-  ssion](https://patch.msgid.link/20261103131755.1558-1-
-  baojun.xu@ti.com)
-- **1.3 Record:** The body identifies the codec and platform. It gives
-  no kernel version, board-specific BIOS flag, playback symptom,
-  reproduction procedure, or test result. Its description of “ACPI match
-  table entries” is imprecise. The diff adds DMI entries that override
-  an ACPI-derived decision.
-- **1.4 Record:** This is a hardware workaround under an enablement
-  subject. A matching board bypasses a firmware flag that can prevent
-  the SoundWire-capable PCI driver from probing.
+### Phase 1: Commit message
+- **1.1** Subsystem `ntfs:` (the new read-write NTFS driver). Verb
+  "propagate". It claims to return the real errors from EA writes and
+  truncates instead of hiding them.
+- **1.2** Tags: Author Baolin Liu (Kylin), Reviewed-by Hyunchul Lee
+  (ntfs co-maintainer), committed by Namjae Jeon (ntfs maintainer).
+  There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3** The message describes two defects:
+  - `ntfs_write_ea()` turns every negative write error into `-EIO`.
+  - It ignores errors from the shrinking truncate.
 
-### Phase 2 — Diff
+  The symptom is a wrong errno, or false success when the truncate
+fails.
+- **1.4** This is an explicit error-handling fix, not hidden.
 
-- **2.1 Record:** One file, one hunk, **35 additions and zero
-  deletions**. Only `acp70_acpi_flag_override_table[]` changes. No
-  function body changes. [Local override table](/home/sasha/linux-
-  cve/sound/soc/amd/acp-config.c:26)
-- **2.2 Record:** On ACP revision `0x70` or later, the five boards
-  previously fell through to `snd_amd_acp_acpi_find_config()`. After the
-  patch, HP board vendor plus one of the following board names returns
-  configuration flag `0` before the ACPI lookup. This is a probe-time
-  decision. [Local selector](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:263)
+Record: an errno-accuracy fix. The committed diff only covers the first
+defect (see 3.2).
 
-  | HP project | DMI board name |
-  |---|---|
-  | Cashmere-A | `8EF5` |
-  | Sundae | `8F6D` |
-  | SundaeWhip UMA | `8FA4` |
-  | SundaeWhip DSC | `8FA5` |
-  | Kata-A | `9056` |
+### Phase 2: Diff
+- **2.1** One file, `fs/ntfs/ea.c`, +1/-1, in `ntfs_write_ea()`.
+  Surgical.
+- **2.2** Before, any `written != ea_size` gave `-EIO`. After, a
+  negative `written` is passed up as-is, and a short positive write
+  still gives `-EIO`.
+- **2.3** Category (g), logic/error propagation.
+  `ntfs_inode_attr_pwrite()` (`fs/ntfs/inode.c:3919`) returns these real
+  errnos:
+  - `-ENOMEM` (search ctx)
+  - the error from `ntfs_attr_lookup()`
+  - `ntfs_enlarge_attribute()` errors: `-EACCES`, `-EOPNOTSUPP`, and
+    `ntfs_attr_truncate()` failures such as `-ENOSPC`
 
-- **2.3 Record:** The mechanism is driver selection. The ACPI helper
-  reads `acp-audio-config-flag` and defaults to
-  `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot be read.
-  `snd_acp63_probe()` returns `-ENODEV` for a nonzero flag. Returning
-  zero lets that driver proceed to its hardware checks and SoundWire
-  discovery. [ACPI lookup](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:263) · [PCI probe](/home/sasha/linux-
-  cve/sound/soc/amd/ps/pci-ps.c:574)
-- **2.4 Record:** The entries follow the adjacent HP quirks and
-  introduce no callback, allocation, locking, or API. Regression risk is
-  low. Both vendor and board name must match, but `DMI_MATCH` uses
-  substring comparison, so the strings do not guarantee exact model
-  identity. [DMI matcher](/home/sasha/linux-
-  cve/drivers/firmware/dmi_scan.c:847)
+  All of these were reported as `-EIO`.
+- **2.4** Obviously correct. It only changes the value returned on a
+  path that already fails, and rollback in `ntfs_set_ea()` runs the same
+  either way. Converting s64 to int is safe for errno values. Regression
+  risk is essentially nil.
 
-### Phase 3 — Git history
+### Phase 3: Git history
+- **3.1** `git blame` puts lines 33-36 in fc053f05ca28 ("ntfs: add
+  reparse and ea operations"), merged for v7.1 (`describe --contains`
+  lands in the 2026-04 merge window). The bug is present in this tree.
+- **3.2** No Fixes: tag. The truncate half was already split out
+  upstream as 27110888543c ("ntfs: propagate EA truncate errors", Fixes:
+  fc053f05ca28). It is in this tree as a84122d8770b2 and shipped in
+  `releases/7.3.6`. That is why the upstream diff of this commit is a
+  single line, even though the subject mentions truncate.
+- **3.3** It is patch 03/10 of the v4 series "ntfs: persist Linux file
+  attributes in an EA":
+  - Patches 01-06 are EA fixes.
+  - Patches 07-10 are features: fileattr query, and persisting
+    immutable, append-only and nodump.
+  - None of 01, 02, 04, 05 or 06 is in this tree. This patch does not
+    depend on them.
+- **3.4** The author is a regular contributor. Review and merge were by
+  the maintainers.
+- **3.5** No prerequisites. `git apply --check` succeeds cleanly on
+  v7.3.6.
 
-- **3.1 Record:** Blame attributes the ACPI flag path to `8527ecc6cf25`,
-  first released in v6.8, and the DMI override to `d0426510a9e1`, first
-  released in v7.0. Both are ancestors of local `HEAD`. The evidence
-  identifies when the mechanism appeared. It does not date the first
-  affected HP firmware.
-- **3.2 Record:** No `Fixes:` target exists to follow. The identifiable
-  omission in this checkout is the five board matches.
-- **3.3 Record:** The same table already covers HP boards `8EA1` and
-  `8EA2` through `8393e0bf593b` and `4d6642d64cd0`. The latter records a
-  controlled hardware comparison on `8EA2`: without the override there
-  was no internal speaker PCM, and with it the TAS2783 amplifiers
-  enumerated and the playback PCM appeared. This verifies the mechanism
-  on a related HP model. [HP hardware test](https://patch.msgid.link/202
-  60825224640.13662-1-hskmahde@gmail.com)
-- **3.4 Record:** Baojun Xu is a listed TI audio maintainer and authored
-  `dedf4ccbcbd2`, which added ACP7.x SoundWire machine data for TAS2783.
-  Vijendar Mukunda is the listed AMD ASoC maintainer. [TI
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26997) · [AMD
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1047)
-- **3.5 Record:** The override, Baojun’s machine data, and
-  `28114992dd2f`, which added another TAS2783 machine configuration and
-  codec selection, are all in local `HEAD`. The entire ACP70 SoundWire
-  machine-table file is byte-identical here and in the candidate’s
-  upstream parent. I found no missing kernel prerequisite for this
-  patch. [Local machine table](/home/sasha/linux-
-  cve/sound/soc/amd/acp/amd-acp70-acpi-match.c:795)
+### Phase 4: Mailing list
+- **4.1** `b4 dig` found v2 (2026-09-20) and v4 (2026-09-23, the applied
+  version). The thread has 15 messages.
+  - The only replies are a ping from the author and Hyunchul's reply.
+  - Namjae answered "Sorry for missing this patches. I will apply them."
+  - No objections, NAKs or concerns were raised.
+- **4.2** The maintainers (Namjae, Hyunchul) and `ntfs@lists.linux.dev`
+  were on Cc.
+- **4.3** No bug report. It was found by code inspection.
+- **4.4** Series context is as in 3.3. The patch stands alone.
+- **4.5** Nobody nominated it for stable in the thread. `stable-queue`
+  only has the sibling truncate patch, in releases/7.3.6.
 
-### Phase 4 — Mailing-list and hardware evidence
+### Phase 5: Code semantics
+- **5.1** Function changed: `ntfs_write_ea()`.
+- **5.2** Its callers are all in `ntfs_set_ea()`. That in turn is
+  reached from:
+  - `ntfs_setxattr` (setxattr(2))
+  - `ntfs_set_acl`
+  - `ntfs_ea_set_wsl_inode`, called from `ntfs_setattr` (chmod/chown,
+    `file.c:378`) and from mknod/create (`namei.c:624`)
+- **5.3** The callee is `ntfs_inode_attr_pwrite()`, with the errno
+  sources listed in 2.3.
+- **5.4** Unprivileged users can reach it through setxattr/chmod on an
+  NTFS mount. Every caller just passes the error up.
+  - The one errno-specific branch is `err == -ENODATA` in `ntfs_set_acl`
+    (`ea.c:1110`).
+  - `-ENODATA` never appears in `attrib.c` or `inode.c`, so the new
+    pass-through cannot reach that branch. The `ntfs_attr_lookup()` miss
+    is `-ENOENT`.
+- **5.5** The sibling patch 04 ("preserve EA attribute lookup errors")
+  fixes the same kind of problem elsewhere. It is independent.
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID and found two
-  revisions. V1 proposed 296 additions and one deletion across two
-  files. Automated review questioned link IDs, ASUS matching, and
-  machine-table ordering. Andy Shevchenko flagged a stray blank-line
-  removal. V2 dropped all topology edits and ASUS entries. Its automated
-  review flagged the inaccurate commit description. Mark Brown applied
-  v2 upstream. I found no v2 NAK or reviewer request for stable in the
-  retrieved thread. [V1 discussion](https://lore.kernel.org/all/20261103
-  034415.1495-1-baojun.xu@ti.com/T/) · [V2 discussion](https://lore.kern
-  el.org/all/20261103131755.1558-1-baojun.xu@ti.com/T/)
-- **4.2 Record:** `b4 dig -w` showed Mark Brown, Takashi Iwai, Andy
-  Shevchenko, AMD, HP and TI recipients, and the `linux-sound`, `alsa-
-  devel`, and `linux-kernel` lists. Brown’s reply confirms maintainer
-  acceptance. The retrieved thread contains no independent hardware-test
-  acknowledgment. [Maintainer reply](https://lore.kernel.org/all/1793727
-  13592.2270148.14622565162095930987.b4-ty@b4/)
-- **4.3 Record:** The commit link leads to the patch submission.
-  Searches found no independent failure report for these five boards.
-  The `linux-firmware` manifest does corroborate TAS2783 firmware under
-  four IDs, with link 0 and amplifier IDs `9`, `A`, `C`, and `D`
-  matching the local topology. I found no `9056` entry. The driver
-  constructs firmware names from the **PCI subsystem device ID**, so the
-  missing DMI-numbered filename alone does not establish a Kata-A
-  firmware failure. [Firmware manifest
-  examined](https://gitlab.com/kernel-firmware/linux-
-  firmware/-/blob/3c804b10fbda6f0f103cc9007cd7c6a6e5be4c0e/WHENCE) ·
-  [Firmware-name construction](/home/sasha/linux-
-  cve/sound/soc/codecs/tas2783-sdw.c:1190)
-- **4.4 Record:** The maintainer identified v2 as `[1/1]`. The revision
-  and author searches found no later submission or companion kernel
-  patch for these five entries. [V2 thread](https://lore.kernel.org/all/
-  20261103131755.1558-1-baojun.xu@ti.com/T/)
-- **4.5 Record:** Stable-list searches by exact subject and by board IDs
-  plus TAS2783/ACP7.0 returned no candidate-specific discussion. A
-  broader search found the related HP OmniBook quirk. I found no stated
-  stable objection.
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The buggy line is at `fs/ntfs/ea.c:35` and
+  has existed since v7.1.
+- **6.2** Applies cleanly. Context matches, including the already-
+  backported `err = ntfs_attr_truncate(...)`.
+- **6.3** The truncate half is already here (a84122d8770b2). This patch
+  is the remaining half.
 
-### Phase 5 — Code semantics and reachability
+### Phase 7: Subsystem
+- **7.1** `fs/ntfs` is a specific filesystem: IMPORTANT, but limited to
+  NTFS users.
+- **7.2** Very active. The new driver is getting a steady stream of
+  fixes, and 7.3.y is taking many of them.
 
-- **5.1 Record:** No functions are added or modified.
-  `snd_amd_acp_find_config()` is the sole reader of the changed table.
-- **5.2 Record:** The selector has 12 direct callers, all PCI probe
-  functions. Six are in AMD’s ACP, ACP7x, PS, Renoir, Vangogh, and YC
-  drivers. Six are in the SOF drivers for ACP63, ACP70, ACP7x, Renoir,
-  Rembrandt, and Vangogh. For this case, the PS probe accepts zero, the
-  generic ACP probe requires a legacy flag, and the ACP70 SOF probe
-  requires a SOF flag. [PS probe](/home/sasha/linux-
-  cve/sound/soc/amd/ps/pci-ps.c:585) · [Generic ACP
-  probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:113) · [ACP70
-  SOF probe](/home/sasha/linux-cve/sound/soc/sof/amd/pci-acp70.c:86)
-- **5.3 Record:** `dmi_check_system()` evaluates the table. On a miss,
-  `snd_amd_acp_acpi_find_config()` calls `acpi_dev_get_property()`.
-  After a successful probe, `acp63_sdw_machine_select()` checks
-  discovered peripherals against the existing machine descriptions.
-  [Machine selection](/home/sasha/linux-cve/sound/soc/amd/ps/pci-
-  ps.c:309)
-- **5.4 Record:** PCI probe → configuration check → SoundWire discovery
-  → machine selection and registration → ALSA card registration.
-  Hardware enumeration triggers the changed code. Users encounter the
-  result through the available audio devices. [Discovery and
-  registration](/home/sasha/linux-cve/sound/soc/amd/ps/pci-ps.c:647) ·
-  [ALSA card registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
-  sdw-legacy-mach.c:573)
-- **5.5 Record:** The neighboring `8EA1` and `8EA2` entries use the same
-  HP vendor/board-name pairing and the same zero-return path. [Existing
-  HP entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:87)
+### Phase 8: Impact and risk
+- **8.1** Affects NTFS (new driver) users who set xattrs or ACLs, or use
+  WSL-mode metadata.
+- **8.2** Triggered when an EA write fails, for example on a full volume
+  (`-ENOSPC` from enlarging the attribute) or under memory pressure.
+  Unprivileged users can trigger it.
+- **8.3** The failure mode is a wrong errno: setxattr, setfacl, chmod or
+  mknod report "Input/output error" instead of "No space left on device"
+  or ENOMEM. EIO usually signals media failure or corruption, so it is
+  misleading. There is no crash, corruption or security impact. Severity
+  LOW-MEDIUM.
+- **8.4** Benefit is low but real and visible to users. Risk is
+  effectively zero: one line, only changing an errno on an already-
+  failing path, and no caller branches on the replaced values. The ratio
+  favours backporting.
 
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  consistent with the Makefile. All five IDs are absent from the local
-  AMD ASoC code. The selector, SoundWire probe, machine table, and
-  TAS2783 driver are present.
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff without adjustment. I applied it to a temporary copy of the local
-  source and compiled `acp-config.o` successfully against the checkout’s
-  prepared x86-64 kernel headers.
-- **6.3 Record:** File history, board-name searches, and the before-
-  patch selector test found no equivalent override. The candidate itself
-  is not an ancestor of `HEAD`.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** in scope. The change affects AMD ASoC
-  platform-audio selection on matching machines. The local legacy
-  SoundWire machine configuration selects the TAS2783 driver when its
-  SDCA and EFI conditions are satisfied. [Machine
-  Kconfig](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:168)
-- **7.2 Record:** The subsystem is active. The latest 20 local AMD ASoC
-  changes include SoundWire fixes, board quirks, and TAS2783 Kconfig
-  dependency corrections `68ad2892b7f0` and `febeaa22ec3d`.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is users of matching HP boards
-  with the relevant ACP and SoundWire audio configuration.
-- **8.2 Record:** The decision runs at PCI probe. A nonzero firmware
-  flag, or an unreadable property that defaults to the legacy DMIC-only
-  flag, makes the override consequential. A firmware flag already equal
-  to zero yields the same selection result. Ordinary playback does not
-  invoke the selector.
-- **8.3 Record:** **MEDIUM severity** for hardware functionality. The
-  verified failure mechanism can leave the internal speakers without a
-  playback PCM. The related `8EA2` hardware test demonstrated that
-  outcome. The exact pre-patch symptoms on the five candidate boards
-  remain unverified.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** Restoring eligibility for SoundWire probing can restore a
-  missing audio function. The main residual risks are an unintended DMI
-  substring match and a board whose actual firmware or topology differs
-  from the author’s description.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for inclusion is the narrow hardware quirk,
-  existing local dependencies, clean application, successful
-  compilation, before-and-after selector tests, and measured precedent
-  on related HP hardware. Evidence limiting confidence is the absence of
-  per-board BIOS readings and playback tests, especially for `9056`.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local rules explicitly admit hardware quirks and device ID additions.
-  [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Compiled the patched source
-  and tested the selector on all five IDs with simulated inputs.
-  Hardware playback coverage remains unverified. |
-  | Fixes a real user problem or adds a device ID | PASS | Adds five
-  named board IDs to an existing driver-selection workaround. |
-  | Important issue | PASS | A blocked SoundWire probe can remove
-  internal speaker playback. Hardware quirks expressly qualify. |
-  | Small and contained | PASS | One static table, 35 added lines, one
-  file. |
-  | No new feature or API | PASS | Reuses the existing driver, topology,
-  and override behavior. |
-  | Applies to this tree | PASS | Exact upstream diff passed the
-  applicability check and the patched file compiled. |
-
-- **9.3 Record:** The applicable exception is a **board-specific
-  hardware quirk in an existing driver**.
-- **9.4 Record:** The five entries are suitable for v7.3.6 as submitted.
-  The recommendation rests on the verified driver-selection change and
-  local hardware support. Successful playback on every listed board
-  remains an open hardware-validation question.
+### Phase 9: Synthesis
+- **For:**
+  - Real, user-visible error-reporting bug in code present since v7.1.
+  - One line, obviously correct, reviewed by an ntfs maintainer.
+  - Applies cleanly with no dependencies.
+  - Completes a fix whose other half already shipped in 7.3.6.
+- **Against:**
+  - No crash, corruption or security impact; the errno is just wrong.
+  - Not reported by any user.
+  - Comes from a feature series, but this patch is self-contained.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS
+  2. Real bug: PASS (wrong errno to userspace)
+  3. Important: weak PASS (misleading EIO on ENOSPC/ENOMEM, low
+     severity)
+  4. Small: PASS (1 line)
+  5. No new features: PASS
+  6. Applies: PASS (verified)
+- **Exception category:** none.
+- **Decision:** a low-priority but correct, zero-risk error-propagation
+  fix. It finishes the job of an already-backported sibling, so
+  backporting is reasonable.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Resolved the subject on `origin/master`. `git show` confirmed SHA,
-author, committer, message, and all three trailers. |
-| 2 | Compared the supplied blob IDs and upstream diff. Both showed the
-same five entries and `+35/−0`. Read the local selector, DMI macros, and
-matcher to verify revision gating, substring semantics, and fallback
-behavior. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, a selector-name history search, and `git merge-base --is-
-ancestor` checks. Read the original selector, override, TAS2783 support,
-and adjacent HP commits. Compared the machine-table blob IDs and checked
-maintainer roles. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both revision
-mailboxes. Direct web access failed, and `b4` rejected combining `-w`
-with `-m`. Separate calls recovered the recipients and full thread.
-Repeated the archive searches through `lei` by subject, author, board
-ID, and codec. Checked the TI firmware submissions and the pinned
-firmware manifest. |
-| 5 | Semcode was unavailable. `git grep` identified the sole table
-reader and 12 probe callers. Read the relevant probe guards, SoundWire
-discovery, peripheral matching, platform-device registration, and ALSA
-card registration. |
-| 6 | Checked the version tag, Makefile, target ancestry, local board
-IDs, scoped history, and patch applicability. Built the patched
-translation unit in a temporary directory. The tracked target file
-remained unchanged. |
-| 7 | Read AMD and TI maintainer entries, AMD and codec
-Kconfig/Makefiles, and the latest 20 local AMD ASoC commits. |
-| 8 | Compiled and ran the local DMI matcher and ACP selector with
-simulated PCI, DMI, and ACPI inputs. **32 cases passed before and 32
-after**. They covered all five IDs, nonzero and zero flags, an absent
-property, mismatched vendors, an older revision, an existing quirk, and
-an unrelated HP board. Compared the result with the published `8EA2`
-hardware test. |
-| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
-**Unverified:** actual BIOS flag, installed firmware, runtime topology,
-playback result, and affected-user count for each of the five boards. |
+- [Phase 1] Read upstream 2c0f29069e4ac in `linux-next/master`. Tags
+  confirmed: Reviewed-by Hyunchul Lee, SoB Namjae Jeon, no
+  Fixes/Reported-by.
+- [Phase 2] Diff is +1/-1 in `ntfs_write_ea()`. Read
+  `ntfs_inode_attr_pwrite()` (`inode.c:3919`) and
+  `ntfs_enlarge_attribute()` (`inode.c:3690`), which return negative
+  errnos (`-ENOMEM`, `-EACCES`, `-EOPNOTSUPP`, truncate/lookup errors).
+- [Phase 3] `git blame` shows the lines come from fc053f05ca28 (v7.1
+  merge window). `git merge-base --is-ancestor 2c0f29069e4ac HEAD` says
+  not in tree. a84122d8770b2 is in the tree and is upstream 27110888543c
+  (the truncate half).
+- [Phase 3] Sibling series commits b3dd259d83801, 7973cd834dbd0,
+  fe80c8c80dc1b, 6fba59ab89a7b and 1cbfb3c2d57f1 are not in this tree.
+  None is needed for this patch.
+- [Phase 4] `b4 dig -a` found v2 and v4 (applied). The saved mbox has
+  replies only from the author, Hyunchul and Namjae (applying), with no
+  concerns and no stable mention.
+- [Phase 5] Grepped the callers: `ntfs_set_ea` callers in `ea.c`,
+  `file.c:378`, `namei.c:624`. All just pass the error up. The only
+  errno comparisons are `-ENODATA`, and `-ENODATA` appears nowhere in
+  `attrib.c`/`inode.c`.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds.
+  `stable-queue/releases/7.3.6` has `ntfs-propagate-ea-truncate-
+  errors.patch` and no other patch from this series.
+- UNVERIFIED: whether any user actually hit the wrong errno. No report
+  was found, and the patch came from code inspection.
 
 **YES**
 
- sound/soc/amd/acp-config.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ fs/ntfs/ea.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index f190d3cdc81e3..b89e3e6172f2c 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -98,6 +98,41 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8EA2"),
- 		},
- 	},
-+	{
-+		/* HP Cashmere-A */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8EF5"),
-+		},
-+	},
-+	{
-+		/* HP Sundae */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8F6D"),
-+		},
-+	},
-+	{
-+		/* HP SundaeWhip UMA */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8FA4"),
-+		},
-+	},
-+	{
-+		/* HP SundaeWhip DSC */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8FA5"),
-+		},
-+	},
-+	{
-+		/* HP Kata-A */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "9056"),
-+		},
-+	},
- 	{
- 		/* Dell 14S DS14265 */
- 		.matches = {
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index 685d5bd516721..a1147725d9596 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -32,7 +32,7 @@ static int ntfs_write_ea(struct ntfs_inode *ni, __le32 type, char *value, s64 ea
+ 
+ 	written = ntfs_inode_attr_pwrite(ea_vi, ea_off, ea_size, value, false);
+ 	if (written != ea_size)
+-		err = -EIO;
++		err = written < 0 ? written : -EIO;
+ 	else {
+ 		struct ntfs_inode *ea_ni = NTFS_I(ea_vi);
+ 
 -- 
 2.53.0
 
