@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797892683;
-	b=uoIXcJP5tNG+dPmVh4HYqKXVzqUXfzSQQS5usPZ5NF98SmlTz2SikKLYYD84ugMdma8y
-	 si1uhwXSaOnBB5Io0J8rCGq40IsnX01IdoJX9zo1RcLnDq12D0EB3dvHzNE3HIK/5Z1cp
-	 rSDbYoxOyREKoWsa3t9odK/fJf09EBGZv63x+EPTJ6/GlnUa8Ahoji9bUxBz0MLXkXpqU
-	 sgZCve6ckrTt0AiYXKqVjAFdO/6vafO9KpyUZx0j4ubirLRCTZz5v47yekJU/BnCDxMRi
-	 uewz2DhclZ/0fhIQX24l1S2OCDn7UI6z8p+VKigujfKNte6X2DwPHccYf5w9L1F1KLA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892683;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=03fNGOlEpUl4uYRfO/Ka0dieNjulrH/pQ+EXM7mTn3E=;
-	b=uRxxX2zq7/FHjsRh6j+i3XJTc9acqfsgVUXn3MMeh8btUEiN+Tw3ikPaoJXR5JQQ7Q3U
-	 M0AiAJu3Vz2mjSAwaSQgmIiambQAFJuRT3RmXvMWUZ6h4cmRwZJJCsl1VhoA0WMag4scs
-	 cBeIFn2LTwCWt8A3UPGhuz8xlnks//r7cHDIGgDGGAV4gvyCn9QgRzaHuZ+/+w+Oi2GOS
-	 lATbde+F3JxL3LsndG0b36/c9SIH557CIbiRcstz8b0fcrw+tbFuqLxyUsbjr3eq6Y8mW
-	 yKbtPcUZqAhwarYDV1tBoevaxJrfJ4LqtypfnWnq9fwm6LhMCCJg8vpB4yjPdJmYnOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/59ezf7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384F2606A33C;
-	Mon, 21 Dec 2026 22:38:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/59ezf7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797892682;
-	b=ouulPnQX8W6sLdAOtoWw+saI4uDqkoVfzWloLLWxTmbsOMilyFtxzndSzxUDupCZ7fan
-	 3tAXgnqdqqKOVUA20D7OLRAAwcWSi+WFmGti7EDMe6Y7+EEOSMe8hOOGMW5e11ZzUpQDQ
-	 gI4IsRAVdYgmCLjiB6ibdKX4vBFwDwdNiBg0geWShr2f0tXyK4mOJrqEU6+Bne5uPnSbv
-	 v9USu/EewrKnq/EcCamYvt6Eo2tlDYxor4OJ7z3Fv/k25+JZpVKJvUCGiSxpjErhnnGcw
-	 9pxTK3zg73m9QUfVtB6d+AjtDUidm+QQnYqg2qgOTqdot5Xef56pniWomb0FgWwDmyg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797892682;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=03fNGOlEpUl4uYRfO/Ka0dieNjulrH/pQ+EXM7mTn3E=;
-	b=pmX8JXk7RXFAehrcLDgBV29ajdvFv8Cnx1YvI4D7Ub6RiFQE3u05/0RiRqvHpfMee+bL
-	 ZMz2PcNns0HcaAtrNAYqJ0F6zYkaNEYQfGTXyZL7izYQ2qNuS7dGXGSRxx6DTjf3y55nD
-	 rvud2RTvuTOwdS3iLw55Nw67lod73tV+RFXgBM14ViujuhtJLsP/KUE2SXJyo4jUCPXpO
-	 tIviHv2u/BprVVRrRy90B70DBBPYKBpyVRs/ofKSMOyxsmSbfl6t9XfbXxogUFdcpDLHk
-	 u82pdWtT9Frb3Np2jW2DfvoFp9JLvRZTvKXTHNVicSXXkXsUITza1hU0jxBWFBx36ZA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797892798;
+	b=BKsgMHD6tPx7aN0V2J/k5ioGVQMsbsl5rSlvND0q/XU21bhAfleEXe7Vy19x3EFIL0yG
+	 GPuwEcvzyN3OXyrgx6bNw6u9s7LgjNPNw78xa4PT9/eI1iWPfbN4D+CNR2e2cTcYQAjD9
+	 QDYNhUBS4hV3VRayYxwYeNFApZEdA/ypKjWqwpV8JleAnSACza+2G7ZCvbOzcNrGEkB5k
+	 IkXKSA9aPFW+5QmkqEKDNDVOFgJm8IIUS5N5P1zWqve9PLSnVy98Em2PetLKAjx0lhweM
+	 My5DSg4mEDN4uZoDv+FBe8haKrmuuw1QOUYTOG7EkVBr2DsYzxDemytg+nweYyHhKnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=G+MELZ5RhcMxdYEkxo+mDAhF7hJxbbySWiRctEXn2i8=;
+	b=3YKxgmTTJJFWbiswUFu8YFJ3wI8XbCZiGn1gfWqNLrfvWJ8TC1IBK2CNUHNNXQ3cJECb
+	 jvko/AQDcWxnkEK+Z/mydwTYB5LibGnxTzhU82S+y33bWKaY3T/5fbg2+6CXumUYT8D0t
+	 THPDU449yUKV+4364jjvDELjcPy0gg+pc31I1gj6abv62JK6f/rCjkRh6SDCoeQS1q9f9
+	 1zSkHcFoJOkUCnYo3zM/85nC5XtNFxaDwwBfG3I/CmRY/cmIqdGQD1wcniiSalwV6x3Nm
+	 U7cFtI+9GHzI5qbAdCtqFqSGAEHQdHSv6FR5htw79bxhqi1ULnB10XcyShde4eQn7vA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=T3ABMLoP;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32F241F000DA;
-	Mon, 21 Dec 2026 22:38:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892682;
-	bh=03fNGOlEpUl4uYRfO/Ka0dieNjulrH/pQ+EXM7mTn3E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C/59ezf7UtgPEuX40x/gqR20AcX+HR8B48SdTblCIhBvDhavgQeP3ul6qSX2IBRfI
-	 ezODE1VvuVRqsZkpxDBnzu40Md7F/roWwiDb8XlPv4LXtdwc7oGCEmYACkDuWnwR9g
-	 WnAVJ3KFEM4VyYHxuONOWO4blnQ1DRxKuu9s80rZ9CJC/lDzNU1oSJx7AFYIZNoUq9
-	 czA4gYd+J8hOdsMsEUGm7D7KzcLecdUUVtNkZRDS+P+d7d7D74LKTbtvVtxe+H490m
-	 Wsuw70YO2+5GxoaNzF5kdWuJubMEgGAvBohZVRtQv5Ff4mB/0ie5wpdxEZWl4qo4my
-	 MhuQ0fo9cVvwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5BFF564B7;
-	Mon, 21 Dec 2026 22:38:01 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Mon, 21 Dec 2026 23:37:54 +0100
-Subject: [PATCH RFC net-next 1/2] vxlan: add an option to send the mark as
- GBP in collect metadata mode
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF4B606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF4B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=T3ABMLoP
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5552e47aa3so34778566b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:39:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797892796; x=1798497596; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=G+MELZ5RhcMxdYEkxo+mDAhF7hJxbbySWiRctEXn2i8=;
+        b=T3ABMLoPvUoZQswZXVqYPuGgjgMMJsHBUZ6NXkXqVj9OWk6BlNfsOX6+mwlcam8NDk
+         2qvudbENDWm/Jgdr6iq3wjrY4ngsa/cNgHoARZkjBEYststt4+o1m0IcHIkCd2icGuEi
+         AKYj5T88P12KbyqLpV0b+MH8cZnY8XZUUYDGWMPBjMWwQfTw3matHX6N0Av2B9gEpQM5
+         3z27BS5cTC8jw1+qTR/pxF2vhXKaVsIfhlGLX9MDZ+5Ze53KhL93re1hBG5bHaWDoUSU
+         Y6m4jomG4Fi3+ofC7rRqf+RJyiDSzUFRi+gwz9MTp2IT0Xzuyr1Z5nbNLjlORnvAUllh
+         xfnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797892796; x=1798497596;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G+MELZ5RhcMxdYEkxo+mDAhF7hJxbbySWiRctEXn2i8=;
+        b=unMff4jVsISaxm10O7hqBd0oXRXeGdbbI1fXc1vrOfZJ7ujr30JK5lnSxaB6Jlpf2+
+         QDDhnhqAMxwyZs3bO6JR2b7AW2svLKnbhdb94ZEu0F58+Tx3QaDKcgVyOm28TtNOrRXG
+         10GBE+mSB1ePAp7Ghe7CHpAXXNEplwuCwxYv6MhQKc6JUFx2BSQZDh2R6YAkiikegmma
+         RhFWh4CSKYoWFHs8xHxgpvUrxciZDpMi7e5rqDLz27Iban9llcD3JrmGhTO2OqsMYOkn
+         Ym/dRenFBR9QeJ64I1x55eknVVt5iFQ48uWgn80tsLCsMaiSjBCN9PTGHMtYo4ulvv+4
+         VSIg==
+X-Forwarded-Encrypted: i=1; AL+hErH+32IgRfIVygW05QVQ4sAJNHasjEsilF7NPuurxhh5ovjBs9Qlf1SYgfOgcYwIc+hRwwk1av1NYLdvbho=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxfdzt5BVwpRkzc9VioJmyACAE4sWIOdA+529ON1GRCbWrn42A
+	nZzIUdVrbTFoH/Mdu6+85MtbbfbttMjNCS/AZbhK5eZCSKigpNa8RUMC6oiSE5R/byB/AZ0UN3Z
+	mrGp8Np5b
+X-Gm-Gg: AZFdTZcEHmJhH6GfZ5RAtw8SRff1Sdq1hui2nzKfwBA5SWN6ZGQzcmsF1n3pFYugxm/
+	kNgLnkmbqm5DIp/D1AWnqGAaG5rmKedosEP1eDgvqwpnOJQ2nEpCDbIokdCX9djkzXSoP7qT9Eq
+	oUcw2JJJxpuqup2pgJhFiHQRHkNtu7Nxb5dREg0SJdSvz2/GYAqTP/GY0QUswXkiZ67/4qBrsBt
+	xmbb9XA5zWaKQe/1K4vpBt1sqZA1sZS0DrhVeY4fBd0qUi+VmX+hC9VxU/Ty32AfOrXU1XpB4jY
+	X02RHIwKx1cDGlaSOAJt0JjGe50hrbL/44N4sA7kjL+R7Srstwuv29HPywUVWybyGngcm8YGWrq
+	b+wPmWttjnDH/f2m0KyoiVU6vH7GTNQETyau+Tkh83WiFiiqlEVnKDhInOXy/N6T5MjiwF3L+bF
+	25Ni3pUeB+qvf2NbGwCKirxqx1leCHUU/Tr4NM/6WOTwRug7v4Ze8Wbm+qQUUU1GJ15i1W939ZK
+	1LXWWr3fPlhs5riZXZVGeyzwevppX7CsMuslbL9t8G3a1zIeN9jAJpZyeGrp77XuSqvyHTotWLj
+	4VvPxEKR56Umk3r066dH3YIFJAJzqUNVGVHLzYWndP2f9y1FaI+vm0KRyvy2dPzWSnWLW0pRb89
+	BdoK2Gytyh/FHhpw=
+X-Received: by 2002:a17:907:d046:b0:c51:bcdc:15ba with SMTP id a640c23a62f3a-c599c771571mr490650966b.43.1797892796570;
+        Mon, 21 Dec 2026 14:39:56 -0800 (PST)
+Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f332asm197516566b.40.2026.12.21.14.39.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 14:39:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,165 +89,114 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-for-upstream-vxlan-gbp-src-v1-v1-1-66700760c020@free.fr>
-References: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
-In-Reply-To: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Ido Schimmel <idosch@nvidia.com>, 
- Nikolay Aleksandrov <razor@blackwall.org>, 
- Matthieu Baerts <matttbe@kernel.org>, Vincent Jardin <vjardin@free.fr>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892680; l=5061;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=qG+t5tpdPownxcB5XnINaIc1i7wO9cGrrM1OC4zp71s=;
- b=OYX+QokRyvnzUkGQ1OfUiyGk/bcPTPafwW2hTN42u57yL2a8m3eCMlU657bAYyVJWiGrqWRIN
- Kk/pOXF89znBkXZ57zz+iP8lfWsAa8pFtdef/CNA8Nxt3MMOhSjuFb7
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Reply-To: vjardin@free.fr
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 23:39:54 +0100
+Message-Id: <DNQRSZMORJSC.1U2TH4G8996R1@9elements.com>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <ratbert@faraday-tech.com>, <marcello.bauer@9elements.com>,
+ <linux@armlinux.org.uk>, <tan.siewert@9elements.com>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <netdev@vger.kernel.org>, <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v4 1/6] dt-bindings: reset: add HPE GXP reset
+ controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+X-Mailer: aerc 0.22.1
+References: <20261217-umac-v4-1-5b09ed224277@9elements.com>
+ <179787964439.3147.12386142076949050350@kernel.org>
+In-Reply-To: <179787964439.3147.12386142076949050350@kernel.org>
 
-From: Vincent Jardin <vjardin@free.fr>
+On Mon Dec 21, 2026 at 8:00 PM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
+>   reset.yaml describes one 32-bit register (reg =3D <0xc00000c0 0x4>, one=
+=E2=80=A6
+>
+> --
+>
+> dt-bindings: reset: add HPE GXP reset controller
+>
+> This commit adds a devicetree binding for the HPE GXP SoC reset
+> controller. The controller is a single register with one reset line
+> per bit, and the binding describes it as a standalone device on the
+> GXP AHB bus.
+>
+>> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml =
+b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+>> new file mode 100644
+>> index 0000000000000..715e26f8fe41a
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+>
+> [ ... ]
+>
+>> +properties:
+>> +  compatible:
+>> +    const: hpe,gxp-reset
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>
+> [ ... ]
+>
+>> +examples:
+>> +  - |
+>> +    reset-controller@c00000c0 {
+>> +        compatible =3D "hpe,gxp-reset";
+>> +        reg =3D <0xc00000c0 0x4>;
+>> +        #reset-cells =3D <1>;
+>> +    };
+>
+> [Severity: Low]
+> Is this 4-byte register really a separate IP block? It could also be
+> one register inside a larger GXP system control region.
+>
+> The commit message says:
+>
+>     The reset controller is a standalone device on AHB bus of the GXP SoC=
+.
+>
+> No register map or block boundaries back this up.
+>
+> The GXP SoC already has a shared system register block.
+> Documentation/devicetree/bindings/mfd/syscon.yaml lists
+> hpe,gxp-sysreg, and other GXP peripherals reach their control bits
+> through it with a phandle plus an offset. For example, in
+> drivers/mmc/host/sdhci-of-dwcmshc.c:
+>
+> dwcmshc_hpe_gsc_init() {
+>     ...
+>     soc_ctrl =3D syscon_regmap_lookup_by_phandle_args(dev->of_node,
+>                     "hpe,gxp-sysreg", 1, &reg_offset);
+>     ...
+> }
+>
+> drivers/i2c/busses/i2c-gxp.c uses the same block for the shared I2C
+> INTSTAT/INTEN registers.
+>
+> In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 under ahb@c0000000
+> sits among small sub-blocks, between timer@80 (reg =3D <0x80 0x16>) and
+> serial@e0/e8/f0.
+>
+> What happens if 0xc00000c0..0xc00000c3 falls inside the hpe,gxp-sysreg
+> block or another shared control window? This binding would then add a
+> second, overlapping node for the same hardware. The reset driver and
+> the syscon users would do uncoordinated read-modify-write on
+> neighbouring registers.
+>
+> Moving the reset function into the sysreg syscon later, as a child
+> node or a provider, would change the DT ABI. Could you check the GXP
+> register map and confirm this register is not part of hpe,gxp-sysreg?
 
-In collect metadata mode, the Group Policy ID of a routed packet comes
-only from the VXLAN option of its tunnel metadata, never from its mark.
-
-Two hosts behind the same VTEP, in groups 100 and 200, that send to the
-same remote prefix thus send the same group: the receiving VTEP cannot
-filter them by sender, as micro-segmentation needs.
-
-Add IFLA_VXLAN_GBP_SRC for a device in collect metadata mode:
-- VXLAN_GBP_SRC_MARK: the device sends the mark of a packet whose
-  tunnel metadata has no VXLAN option, as it already does for a
-  bridged packet
-- VXLAN_GBP_SRC_NONE, the default: the current behavior is kept
-The option needs both GBP and collect metadata mode. With
-VXLAN_GBP_SRC_MARK, a rule of the sending VTEP can then mark the
-packets by source.
-
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
----
- drivers/net/vxlan/vxlan_core.c | 20 ++++++++++++++++++++
- include/net/vxlan.h            |  1 +
- include/uapi/linux/if_link.h   |  8 ++++++++
- 3 files changed, 29 insertions(+)
-
-diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-index 33a5fabfe7bf..4d5b93eec7d8 100644
---- a/drivers/net/vxlan/vxlan_core.c
-+++ b/drivers/net/vxlan/vxlan_core.c
-@@ -2500,6 +2500,8 @@ void vxlan_xmit_one(struct sk_buff *skb, struct net_device *dev,
- 			if (info->options_len < sizeof(*md))
- 				goto drop;
- 			md = ip_tunnel_info_opts(info);
-+		} else if (cfg->gbp_src == VXLAN_GBP_SRC_MARK) {
-+			md->gbp = skb->mark;
- 		}
- 		ttl = info->key.ttl;
- 		tos = info->key.tos;
-@@ -3554,6 +3556,8 @@ static const struct nla_policy vxlan_policy[IFLA_VXLAN_MAX + 1] = {
- 	[IFLA_VXLAN_LABEL_POLICY]       = NLA_POLICY_MAX(NLA_U32, VXLAN_LABEL_MAX),
- 	[IFLA_VXLAN_RESERVED_BITS] = NLA_POLICY_EXACT_LEN(sizeof(struct vxlanhdr)),
- 	[IFLA_VXLAN_MC_ROUTE]		= NLA_POLICY_MAX(NLA_U8, 1),
-+	[IFLA_VXLAN_GBP_SRC]		= NLA_POLICY_MAX(NLA_U32,
-+							 VXLAN_GBP_SRC_MAX),
- };
- 
- static int vxlan_validate(struct nlattr *tb[], struct nlattr *data[],
-@@ -3945,6 +3949,14 @@ static int vxlan_config_validate(struct net *src_net, struct vxlan_config *conf,
- 		return -EINVAL;
- 	}
- 
-+	if (conf->gbp_src &&
-+	    (conf->flags & (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA)) !=
-+	    (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA)) {
-+		NL_SET_ERR_MSG(extack,
-+			       "GBP source needs GBP and collect metadata mode");
-+		return -EINVAL;
-+	}
-+
- 	if (conf->remote_ifindex) {
- 		struct net_device *lowerdev;
- 
-@@ -4293,6 +4305,8 @@ static int vxlan_nl2conf(struct nlattr *tb[], struct nlattr *data[],
- 			     IPV6_FLOWLABEL_MASK;
- 	if (data[IFLA_VXLAN_LABEL_POLICY])
- 		conf->label_policy = nla_get_u32(data[IFLA_VXLAN_LABEL_POLICY]);
-+	if (data[IFLA_VXLAN_GBP_SRC])
-+		conf->gbp_src = nla_get_u32(data[IFLA_VXLAN_GBP_SRC]);
- 
- 	if (data[IFLA_VXLAN_LEARNING]) {
- 		err = vxlan_nl2flag(conf, data, IFLA_VXLAN_LEARNING,
-@@ -4710,6 +4724,7 @@ static size_t vxlan_get_size(const struct net_device *dev)
- 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_DF */
- 		nla_total_size(sizeof(__be32)) + /* IFLA_VXLAN_LABEL */
- 		nla_total_size(sizeof(__u32)) +  /* IFLA_VXLAN_LABEL_POLICY */
-+		nla_total_size(sizeof(__u32)) +  /* IFLA_VXLAN_GBP_SRC */
- 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_LEARNING */
- 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_PROXY */
- 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_RSC */
-@@ -4823,6 +4838,11 @@ static int vxlan_fill_info(struct sk_buff *skb, const struct net_device *dev)
- 	    nla_put_flag(skb, IFLA_VXLAN_GBP))
- 		goto nla_put_failure;
- 
-+	if ((cfg->flags & (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA)) ==
-+	    (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA) &&
-+	    nla_put_u32(skb, IFLA_VXLAN_GBP_SRC, cfg->gbp_src))
-+		goto nla_put_failure;
-+
- 	if (cfg->flags & VXLAN_F_GPE &&
- 	    nla_put_flag(skb, IFLA_VXLAN_GPE))
- 		goto nla_put_failure;
-diff --git a/include/net/vxlan.h b/include/net/vxlan.h
-index c3c9f2ccc3d1..3e83182b20dd 100644
---- a/include/net/vxlan.h
-+++ b/include/net/vxlan.h
-@@ -222,6 +222,7 @@ struct vxlan_config {
- 	u8				ttl;
- 	__be32				label;
- 	enum ifla_vxlan_label_policy	label_policy;
-+	enum ifla_vxlan_gbp_src		gbp_src;
- 	u32				flags;
- 	unsigned long			age_interval;
- 	unsigned int			addrmax;
-diff --git a/include/uapi/linux/if_link.h b/include/uapi/linux/if_link.h
-index 245b36204525..f5322d3e36d2 100644
---- a/include/uapi/linux/if_link.h
-+++ b/include/uapi/linux/if_link.h
-@@ -1464,6 +1464,7 @@ enum {
- 	IFLA_VXLAN_LABEL_POLICY, /* IPv6 flow label policy; ifla_vxlan_label_policy */
- 	IFLA_VXLAN_RESERVED_BITS,
- 	IFLA_VXLAN_MC_ROUTE,
-+	IFLA_VXLAN_GBP_SRC, /* GBP source; ifla_vxlan_gbp_src */
- 	__IFLA_VXLAN_MAX
- };
- #define IFLA_VXLAN_MAX	(__IFLA_VXLAN_MAX - 1)
-@@ -1488,6 +1489,13 @@ enum ifla_vxlan_label_policy {
- 	VXLAN_LABEL_MAX = __VXLAN_LABEL_END - 1,
- };
- 
-+enum ifla_vxlan_gbp_src {
-+	VXLAN_GBP_SRC_NONE = 0,
-+	VXLAN_GBP_SRC_MARK = 1,
-+	__VXLAN_GBP_SRC_END,
-+	VXLAN_GBP_SRC_MAX = __VXLAN_GBP_SRC_END - 1,
-+};
-+
- /* GENEVE section */
- enum {
- 	IFLA_GENEVE_UNSPEC,
-
--- 
-2.43.0
-
-
+Already cleared that remark in the previous revisions.
