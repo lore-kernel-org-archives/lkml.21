@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797854255;
-	b=zXItD5UVOEuZ91+zFVDh5k3M/mZnkMXCWVA3JHLsyg7Untkb3kiPy2LUDBAwaNFhqf3x
-	 FKW48E0QI2yV9H/j3JPFuD3DFm8d1dmj6lr84voDtj98mSn+O0c7IZcqoxQLTgTXDjr9v
-	 7IKFM6g4+nZMhkgLZqlav9bmCVJ7Wv1SWQgmQR3RAAwuIjQHIom7Mdlf81OFuyiJf9zyX
-	 koBkvAQ2JbG1q4JadzIdObPgTwJW4OtOD2lIjBBX9LcI537HeFZrvmi5m1sF0k2NFqzkn
-	 gzVxwAZ2a04BWSoaq6RQI/6MPdm51l0twSueFAuzK4gCCysjdrtTd0gctxEnGcPA4zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-	b=ZCiiuaCgQ0vKwEtBqAecLD1st2BUvWSeXuN/qCdEGxXA062flj6mNRlWwQ5WMgCrfGAZ
-	 lJ1SXh5zgBGZl5/B8UHzf/kqymA1Z5/ih7YrhurgmzZ1F/FWtpoOUgsny1vtF8YP3v1dX
-	 OQ98eb40a6sPzhNX5+dI5bHMoJyS05sEflts84fW5ZCVt6w0FdBJW4in4D+BSDOplYv94
-	 MoY6ORoIROgZeIYyp28kaYZmAYPNDhj0V67SblRmHrJdMdRPrHD3MZpX7iEtM0eZi4AA3
-	 avv/jU8SzMn8ISJrWjLM+8E8TQj+WqxhSVR/izNQHJHPKyX2+5cQPPufsQ7LfQy+EDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFBrreAi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797854246;
+	b=gn3YbkvQYTg6mgWYFu7IjXyJux4zoM26zYCdR+yjMFx3nmm+ly3Jaa1VCU6BCc79A0JR
+	 ngAi3wT/AoV7M7+YybYiAfkTvDbr7y/7P9KcZRo96vhwnU8YZwJDR9dP/Rirz0XTg77hE
+	 ItmExMi4z1EolpybushFOYIm+MGoucQEusqtbYsLT7Gh+DBeGzbTJV5blcwSFz3VOQWNx
+	 RTBHzz7C8/rbLmHG35lJErkU4TVmKWvKrTuEqCognMgm5FCiqEegRMZ8ZRtbdng0oqcb1
+	 GwGO3F+69QvQsJVjnQ5K9eoS1t9HcE9vArOK3xMbZyiCRIeUEKLbrS4ZTKORPoYtdpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854246;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=qhlaIbMF90S0WaY0VztSbmRRjkAgUfnyRrWxkV2ElPI=;
+	b=BKzPAMgno2jeiHnAAU9hSGJhPgenaCw0nVTp7d8bvxwaZaOq5hYge8L7yfmQgzglp4NQ
+	 HYN3+66xrwhVpkTuBxJSbF3yPre2a8QAc/DdJBT6CIRFy+JQI7pPOwcugwkLgWfffbwsp
+	 2xQ57G+aKMDH4N9lXps+EnTU6nZdnggMuxUshK+m0sWbfFODUxglnTAx9Ba1k2Nh2QZuj
+	 p9vkVYKQ6Zz6KAJk9rH5t8kthisZLKTASmY4F6nhatUa5mJ6iVCURBttJEUJ6NUXqxQcC
+	 R0lRTYTVr38+UIa/Vl3GtIB0su5Iel5Q3noGudOtZHIDlkpLY+H/1a2ideljWyxn+OQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=AXJ8wLop;
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B9D606A338
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B9D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D90606A698;
+	Mon, 21 Dec 2026 11:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D90606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFBrreAi
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso4732708a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:57:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797854253; cv=none;
-        d=google.com; s=arc-20260327;
-        b=a3YSoAyowL6bQrXoffhuSyabcMPPJEbLzOIjUNsHT0zt5t2+x3pOjMAeSA0nquKseG
-         S0KqQqt95QbkUCPr1+prizimgYG6FSP/J1UJT0TvNBGq1rRnujZDfYPFPrmFGkKLq7RN
-         NJYtW0VUDAJJiwzSQKE6P8W3b1Fv9YHiF1XylSCkGfSJSqvsU7hhGFUSMPc0idPFfQQT
-         DGR2Rq5h+FeIYV6OSmTlbpfYDAP0MbKVrfEweRKSV21xYJwdmo6AhMxaoj28xJ1Vjm0g
-         kBniAwsrt0PmopK+R15LXDtKI8DWSRdUCSYCa8EVh6fghR4obXwGZKNAVm/GuAnY4QQR
-         jXiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-        fh=PJDV+eZ8USzSEu30C+94//4gFCypWqTyYiz2Z45Grq0=;
-        b=qRLQCmIivJjpXIu01pEv20CXgh0B6gFsEsN2B4rjSuMfAwQFI+BabmGWQFdQ5cgP53
-         nO6DBTXL2pU0EUlEttabJbuuFSc+DXNoKve8soD5+kOTwJnnaX6Np9Wm0P2+IN5cMlDW
-         L/TmKy1snqsz76qYRf5eNA4P6lc12/4cCifVCoWHEjfirAQb9WgsWDmsF/9NxNFIGbD0
-         u2xdaUavj5NtHLkcjp3HCG93uRdXq31yPMyuS64u6a5anH94Z1+6yq5HdRva4KqcJa8A
-         /Ows8C66SZgrxaT8AeiCs1aHq/jD7u8Mrjbj2TF3C+0Aq7ENKR7qRGRGZ8/ZV7tC/he2
-         Nlug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=AXJ8wLop
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854253; x=1798459053; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-        b=qFBrreAiuaMOiO8dmmmTRqmd/IB9OVc0MgbzpPNUH+2NE9Nr/ZwwW1aoBV6A34irgY
-         QAmlv+0CTghoPQ9/wlNcsoA1ntzcP9Zyq5qwugnDUKPdhpOcXtgyd+Vt+oiO//KwuKDK
-         YyL2PbHnPmMXaPBA9m/Vs4hBoU3Ixcx2bXp+czpEywGzaEl7iiTOLXRUJLMMYCMW5bvt
-         ZVU4XxljQhMjI6gvikQ9d4fwF6X/jYt3O8fR43mpj9U3IBIzgHhBs1YI2LgzjjolN4L1
-         KSvS7ycjRpRjQCWY2Z1H2nFAKDYpAJlbU7L5tkboIr2SvVP71RE/rkBN9feOfEPQ50A4
-         jx7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854253; x=1798459053;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-        b=tirS6CEKDksCjbs8CF77QM8RF2BQwcobY01G0l7ks6xTuQfzp1noK3rkIXGf8zwZUH
-         qX58wj9BA3WZzdxgfmd4q/zLlru7RIlSAv2s2jLrd3DauN/qNg3AHVtSsW0PrQLSTab5
-         FLg1grhUKqiBm/pLoWRufIoK8KoegTwMU+GIwo6KsUY0auGjg39k87QvuPhLgdcESYlF
-         L85HdXpgPB8nq4dsAvey/7MuNLBPwzSpBNlwQWnI+EluBBXj80NTzua1d7HeddEt7Oba
-         xFWZJdA/iJaZUMFOJTBRfJBZwSoEbk5X+gutB/htf4mL9ZUc9axpTmqe0iRh9ow0FuUb
-         VthQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDAgxBkjgib4vCR7Mhuj1lvieo/znm6Fc8YUqRdF/wAzMUz3Q+FgW6QIuQS33Xe1iC3B66JxsM1ut+V4k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEczkM+ea4sDM5vvjPyUs7WtWPyKsQjOcdIoB3WqW/8kX/R/Y06
-	RF9qRdfFPgvvb7N5zgSP3i3i9vwItDhfC6kFGH5jRkBSCuqJLljY3ADpA1MTx2dnryoZWmZZWu1
-	LO4z9x9vNg+QpCai/p5JHVzbMzsAF3nU=
-X-Gm-Gg: AZFdTZf24dQhJu6Q9EkSDJnUJcrk2/bWd/aWjeN7Zkf3ESiFfDb6fZaNFoAudNozBLv
-	u2OpgoYUtc2ccs/DKu3Vzo9nqOJevv+/hmV/fn8qBAMn+iGEYDATEcI04ZA2lxaU1pZRP9Rlbyv
-	FZJAwjjIrzGJWH09jPNEO36KMOij6ZRU5x1lJCWC2ojx3TJ83WY2HfMaVRkSEfKL34nVV/RgLmw
-	RPFZ1mG6GJwkY3Ljh64BOMdT/NKov5HCrPAaImdHtS9kohStx4uK/0KCih0l4YyV0R9sPsW5e22
-	Zm8b9H3m/SmoFG1ugo75oF3eQ+tUYAW/zQyFQDh4bKugDtqL6ubEFOJrZ31FlHy7SB0azSRsbjx
-	j81vK/23HD3vPMYB9UwWJoqr9jxyZ6DGEdA7zLbi8V2T46oP9oo4F4l3rvbfrR8E13OZyFnNu5Q
-	==
-X-Received: by 2002:a05:6402:2488:b0:6bc:5423:2976 with SMTP id
- 4fb4d7f45d1cf-6ce612ece57mr3260828a12.2.1797854252948; Mon, 21 Dec 2026
- 03:57:32 -0800 (PST)
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797854245; x=1829390245;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=qhlaIbMF90S0WaY0VztSbmRRjkAgUfnyRrWxkV2ElPI=;
+  b=AXJ8wLopiJOwZb6/WIwJRpMgKaFt4qyg18wJoY8CnnEaTGxr83b5J3n9
+   U5+7m9JxPwfOqed7WtgnSL3+tg9aPwrCbWVIVkFCf74ftw3hgwQe6j++M
+   S3TuuyNnur1u8OzpPKTB+1fMQ7a0aJw7zK5AJN589M+p74eZbn587N5nV
+   4q/5yo+Ai01ePyTIO49dZGgrpbWFvnBwl9pPLQu4RClErkF4Cav1u2lp4
+   Bq7V1j816mSIdhICuoYrXl09bIALD84vtQymk2BnB8erQaKLnby1TmA1b
+   fnLfvb8fBY/Qd5iZ0d00I9+j3y9Uug7L+Z1kCVB9BIfcgKKKtaKH+uksi
+   Q==;
+X-CSE-ConnectionGUID: r3YUvRQER2K/ao/HexfYiA==
+X-CSE-MsgGUID: /1VJUrI2Q5S+WAI5GBFliw==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37546612"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:57:11 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:7556]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.4.99:2525] with esmtp (Farcaster)
+ id e61b900b-dcec-4ac9-9736-e0f45003e388; Mon, 21 Dec 2026 11:57:11 +0000 (UTC)
+X-Farcaster-Flow-ID: e61b900b-dcec-4ac9-9736-e0f45003e388
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:57:11 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:57:09 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: David Hildenbrand <david@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, Eric Dumazet <edumazet@google.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+	<linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Pedro Falcato <pfalcato@suse.de>, "Willem de
+ Bruijn" <willemb@google.com>, Bjoern Doebel <doebel@amazon.de>
+Subject: [PATCH 6.6.y 5/6] net: skbuff: limit folio refcount when copying skb frag references
+Date: Mon, 21 Dec 2026 11:57:01 +0000
+Message-ID: <20261221115701.3249444-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,66 +87,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260810164622.1829843-1-puranjay@kernel.org> <CANk7y0ixo5a3Vfzj_HVhVHRNce2Rsit4pP27GCtXd4jHHzmiKg@mail.gmail.com>
- <CAEf4BzapC=7YM2QLMyKKfyOWGgBTfEJmPPN8e9Jf5xT9SutBTQ@mail.gmail.com>
- <dfa8362e-0dad-4f23-9d2e-dde03cb5facc@linaro.org> <CAEf4BzZ=ahQNtA-1KdZFRONXMOEkV9Nb1OUY==JRQCarkbMM0Q@mail.gmail.com>
- <5c7f4a5f-fe5e-4367-9c60-86f1818346e8@linaro.org> <20261126180214.GB809232@e132581.arm.com>
- <9a471409-04c2-4f6e-aec9-0b23bb9b69f0@linaro.org> <20261127111128.GB861809@e132581.arm.com>
- <20261127112426.GC861809@e132581.arm.com>
-In-Reply-To: <20261127112426.GC861809@e132581.arm.com>
-From: Puranjay Mohan <puranjay12@gmail.com>
-Date: Mon, 21 Dec 2026 11:57:21 +0000
-X-Gm-Features: Aa3M54pR-76Z5RdDw7DraGuD4p1L1TbjmqK7WvCRPT23vb1v0mHZcE6XGuN16Y4
-Message-ID: <CANk7y0hknQTKYwak=nEq0SWVUHQky3hY7Bq3AyS7fD4jm7sYjA@mail.gmail.com>
-Subject: Re: [PATCH v6 0/3] arm64: Add BRBE support for bpf_get_branch_snapshot()
-To: Leo Yan <leo.yan@arm.com>
-Cc: James Clark <james.clark@linaro.org>, vladimir.murzin@arm.com, 
-	Mark Rutland <mark.rutland@arm.com>, Will Deacon <will@kernel.org>, bpf@vger.kernel.org, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Rob Herring <robh@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Shuah Khan <shuah@kernel.org>, 
-	Breno Leitao <leitao@debian.org>, Ravi Bangoria <ravi.bangoria@amd.com>, 
-	Stephane Eranian <eranian@google.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
-	linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Fri, Nov 27, 2026 at 11:24=E2=80=AFAM Leo Yan <leo.yan@arm.com> wrote:
->
-> On Fri, Nov 27, 2026 at 11:11:28AM +0000, Leo Yan wrote:
->
-> [...]
->
-> > > If any sampling BRBE event gets scheduled then the snapshots just sta=
-rt
-> > > skipping and returning empty.
-> >
-> > BPF program can be attached to interrupt handlers (even it can be
-> > attached to PMU interrupt handler). As you suggested, we can use per-CP=
-U
-> > flag to return an empty snapshot for the nested call.
->
-> I should have distinguished the two cases in my previous reply.
->
-> BRBE driver could return an empty snapshot if a sampling event is active
-> on the CPU. In free-running mode, a nested call could do the same while
-> another snapshot is in progress on that CPU.
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Hi Leo, James,
+[ Upstream commit ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a ]
 
-Thanks for catching the PMCR_EL0.E problem, and for the free-running
-idea. Not having to mask NMIs or stop the counters is much simpler,
-and It removes that problem too. I'll work on it for v7.
+Various networking features copy frag references of an skb, for example
+when unsharing a cloned skb (AF_PACKET trimming a clone), when copying an
+skb (nft dup) or when building NFQUEUE messages. This is an effective
+way for multiplying folio references held by an skb, allowing for
+exceeding folio refcount limits.
 
-Mark, Will, Vladimir, before I respin, could you say whether this
-direction works for you?
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-Thanks,
-Puranjay
+Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
+try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
+skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
+and their callers handle that.
+
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+
+[ Backport to 6.6.y: adapted to 6.6, which predates the netmem
+  refcounting (no skbuff_ref.h, frags are plain struct page, no net_iov):
+
+  - the helpers live in include/linux/skbuff.h;
+    skb_frag_try_ref() takes plain page references via
+    try_get_page(skb_frag_page()) - there is no net_iov branch, as
+    devmem TCP does not exist in 6.6.
+  - like the stable backports to pre-netmem trees, the rollback paths
+    release the acquired references as plain page references
+    (__skb_frag_unref(..., false)): the extra references do not own
+    page-pool recycling, so they must not be released through the
+    pp_recycle path even for page-pool backed skbs.
+  - pskb_expand_head() and the pskb_carve_inside_*() paths free the
+    new head with 6.6's skb_kfree_head();
+  - skb_frags_try_ref() guards with DEBUG_NET_WARN_ON_ONCE() like
+    upstream. ]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
+---
+ include/linux/skbuff.h | 43 ++++++++++++++++++++++++++++++++++++++++++
+ net/core/skbuff.c      | 38 +++++++++++++++++++++++++------------
+ 2 files changed, 69 insertions(+), 12 deletions(-)
+
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 28c87acecd72e..6e49c8a05369e 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -3532,6 +3532,22 @@ static inline void skb_frag_ref(struct sk_buff *skb, int f)
+ 	__skb_frag_ref(&skb_shinfo(skb)->frags[f]);
+ }
+ 
++/**
++ * skb_frag_try_ref - try to acquire a reference on a paged fragment of an skb
++ * @skb: the buffer
++ * @f: the fragment offset
++ *
++ * Like skb_frag_ref(), but acquires page references using try_get_page(),
++ * refusing additional references to a page whose refcount is at its limit.
++ *
++ * Return: True if a reference was acquired, otherwise false.
++ */
++static inline __must_check bool skb_frag_try_ref(struct sk_buff *skb,
++						 int f)
++{
++	return try_get_page(skb_frag_page(&skb_shinfo(skb)->frags[f]));
++}
++
+ bool napi_pp_put_page(struct page *page, bool napi_safe);
+ 
+ static inline void
+@@ -3584,6 +3600,33 @@ static inline void skb_frag_unref(struct sk_buff *skb, int f)
+ 		__skb_frag_unref(&shinfo->frags[f], skb->pp_recycle);
+ }
+ 
++/**
++ * skb_frags_try_ref - try to acquire references on all paged fragments
++ * @skb: the buffer
++ *
++ * Try to acquire a reference on each paged fragment of @skb using
++ * skb_frag_try_ref(). On failure, acquired references are dropped.
++ *
++ * Must not be used on skbs with managed frag references.
++ *
++ * Return: True if all references were acquired, otherwise false.
++ */
++static inline __must_check bool skb_frags_try_ref(struct sk_buff *skb)
++{
++	int i;
++
++	DEBUG_NET_WARN_ON_ONCE(skb_zcopy_managed(skb));
++	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
++		if (unlikely(!skb_frag_try_ref(skb, i))) {
++			/* The extra references do not own page-pool recycling. */
++			while (i--)
++				__skb_frag_unref(&skb_shinfo(skb)->frags[i], false);
++			return false;
++		}
++	}
++	return true;
++}
++
+ /**
+  * skb_frag_address - gets the address of the data contained in a paged fragment
+  * @frag: the paged fragment buffer
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 457485cdaff07..6d2210d13b43b 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2061,7 +2061,13 @@ struct sk_buff *__pskb_copy_fclone(struct sk_buff *skb, int headroom,
+ 		}
+ 		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+ 			skb_shinfo(n)->frags[i] = skb_shinfo(skb)->frags[i];
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(skb, i)) {
++				/* Drop the references acquired so far. */
++				skb_shinfo(n)->nr_frags = i;
++				kfree_skb(n);
++				n = NULL;
++				goto out;
++			}
+ 		}
+ 		skb_shinfo(n)->nr_frags = i;
+ 		skb_shinfo(n)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
+@@ -2101,7 +2107,6 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	unsigned int size = osize + nhead + ntail;
+ 	long off;
+ 	u8 *data;
+-	int i;
+ 
+ 	BUG_ON(nhead < 0);
+ 
+@@ -2132,12 +2137,10 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	 * be since all we did is relocate the values
+ 	 */
+ 	if (skb_cloned(skb)) {
+-		if (skb_orphan_frags(skb, gfp_mask))
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb))
+ 			goto nofrags;
+ 		if (skb_zcopy(skb))
+ 			refcount_inc(&skb_uarg(skb)->refcnt);
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+@@ -3603,7 +3606,8 @@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen);
+  *
+  *	Return value:
+  *	0: everything is OK
+- *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
++ *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
++ *	couldn't take additional references to the frags of @from
+  *	-EFAULT: skb_copy_bits() found some problem with skb geometry
+  */
+ int
+@@ -3655,7 +3659,11 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+ 					len);
+ 		skb_frag_size_set(&skb_shinfo(to)->frags[j], size);
+ 		len -= size;
+-		skb_frag_ref(to, j);
++		if (!skb_frag_try_ref(to, j)) {
++			/* The caller frees @to, dropping the acquired refs. */
++			skb_shinfo(to)->nr_frags = j;
++			return -ENOMEM;
++		}
+ 		j++;
+ 	}
+ 	skb_shinfo(to)->nr_frags = j;
+@@ -6460,7 +6468,6 @@ EXPORT_SYMBOL(alloc_skb_with_frags);
+ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 				    const int headlen, gfp_t gfp_mask)
+ {
+-	int i;
+ 	unsigned int size = skb_end_offset(skb);
+ 	int new_hlen = headlen - off;
+ 	u8 *data;
+@@ -6488,14 +6495,12 @@ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 			frags[skb_shinfo(skb)->nr_frags]));
+ 	if (skb_cloned(skb)) {
+ 		/* drop the old head gracefully */
+-		if (skb_orphan_frags(skb, gfp_mask)) {
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb)) {
+ 			skb_kfree_head(data, size);
+ 			return -ENOMEM;
+ 		}
+ 		if (skb_zcopy(skb))
+ 			net_zcopy_get(skb_zcopy(skb));
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+ 		skb_release_data(skb, SKB_CONSUMED, false);
+@@ -6626,7 +6631,16 @@ static int pskb_carve_inside_nonlinear(struct sk_buff *skb, const u32 off,
+ 				skb_frag_off_add(&shinfo->frags[0], off - pos);
+ 				skb_frag_size_sub(&shinfo->frags[0], off - pos);
+ 			}
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(skb, i)) {
++				/* We referenced frags i - k ... i - 1 so far.
++				 * The extra references do not own page-pool
++				 * recycling.
++				 */
++				while (k--)
++					__skb_frag_unref(&skb_shinfo(skb)->frags[--i], false);
++				skb_kfree_head(data, size);
++				return -ENOMEM;
++			}
+ 			k++;
+ 		}
+ 		pos += fsize;
+-- 
+2.50.1
+
