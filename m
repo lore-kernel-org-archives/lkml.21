@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864729;
-	b=nbxGLOGon7kchhpdToxuDETo0qjNkxJ/oK7MO10MKv19WMM0+nLvAQwRrNjwoLrQNXcG
-	 aI9TU6xzmvtPCISf3OHAKhYWpCIDgOk1vwmFC2lBR5hM7mSwMnz0+DO3yuUbjlAJUdPh0
-	 x3Hnvy6IKGyGtEOqEG/wymQ5ux/HNuPTkH3f124i/3o/CTk9cT5+/QUksWwME1dbX0jtU
-	 lnfprrTzxCkOwUP2/gP6KAKmIHXtr3ToK2MbMwN0tcVKziqFQj0WwoCEXnt4PsTsoCwdM
-	 NVyTsugIPnO82FA6WRVXP76ZO1sWlt3CbNqNWO02E9QiZ5hlrsHSOGNJB9PY2YlMewQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864729;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797864818;
+	b=mhiHPik/5Iu3R95FhX3oeWpd8nY6TejON4e2bPKYzGOvakNq7MEDi3LHTFtF4EpEh+ub
+	 nidjUXZmeg2tBT2JhL+caLRtvo6hKzOrBJkkQgkSeih6a7UpPJJ9kWhArYgTBYDPxE++l
+	 8OKJM2Q7Fxyhwi6FuL7hpP40mJWEUznJn5L5Wb766jXEjXQnHEvXezLJV1I/z04/LhpN+
+	 V0JNpvOFt389Brlwob6/mWD954m+No6OmjsWKBbgeGGM8oeWGnk23BNhIUUEnMIk2+r/M
+	 846gXxLxBjqTzOuyGMPKCVQGGhnKWbw8Nyym6aJD8pPdXlGjKu7cMAQXKlnoIpupAtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864818;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uHhat25I5SWFSaoY9ANT5M0fGz+MzJeOnG07BLb2H7k=;
-	b=24QMkYsMR2n3IpInlNVMQNonj6AmR1Fb3bX5MtnZZi4OOM+CqOvaScbMFi9SYn6nrF1a
-	 MrLuJtk/xSmUv4sz07xCi+0JUaqj4euSxNX3UVyZcwp02lY/H7JDBHH88sL2K8lRWE9Jv
-	 VDrli8P0AWNhIy4Tbz+Qr7D1k5fkHNJEvfXoasLgP2Otb3HGYZ3Ad9k7jPkx1mPlNsUK8
-	 niyD6CvCJJkdMF4wd9eGncXiwmI2XJRg1bUaC2Vksgdh9MOvqC/Xs/O2pdqoXPvC04Uok
-	 ntL/14+698s60qGHg0WX2qg51cJqS5uFpIPod4AYCs4JMATXAylIzWO3PWr2O8hc0fQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=PFUcNG6S;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YnaViQfKvTUPGgu1b7J8H+LHsgOGBEJQMG+RwkF7WGo=;
+	b=Lw8SoRjsVB8stEYAH8vaRC27UDvPxw4Xbj3/N6/2T4VViljT96Z1nScfNzaj3FRxJItW
+	 XCc+6gAhsN9/q0YbfIW59Mj8dDv/vNHfcxjiFgXpfYv4ZDaCBKRW2vefBjNe7La+9R+be
+	 GzA+f/+YS0RQWsublwdLZcY8aMs+tRqOuXmmyTmZY6vA7hyob18BqzzT6fUCNi06yOXAs
+	 zx02YNtCHWnyH7fdnDhuznQYRX7DpeeTK31uW5Pvgyn5Hflnu5lWG/1MCH/asPndOkEKn
+	 veld4npb+71+FGpzwAqU+KL2jOqdn5pGbbmW6dQqGF/fue13rN3olVQgc7L9Dn7tyhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GEidUvlI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA15606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C920606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C920606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=PFUcNG6S
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-716b58a4365so2304522eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:52:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GEidUvlI
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so6457811a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:53:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797864817; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PDIf12YgAwiaWipGG5tSq48mu+EegiLnLAMj+RV/KKJ6vZWgC7bknja0uIeq5Bw6mL
+         XZIvC1aJE9Sx9jgTrd4OOYgpev1juJ8XxUEqeV3VWCYYIvndxOI2X0HcqrAHJMcxUbTD
+         umXaZpfuomskQyXyW2DMqB7s6PhHQOwsf1toCoPj9ZAHtbo7vX7NZNjUT+nH96Zrh7Fb
+         9nAENf+L/UJfnjREfDCyNX/BGjWlgYFUNX0+vq2DICN5xymEn6qSzLoRJWudfiQvYb27
+         YeyUzAZKuLyNBuUK7OQeRQ5Yn+lL/sd7O9sm6TNY3nzblpDsltCw/vujxOLBSAJGmfDr
+         gJqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YnaViQfKvTUPGgu1b7J8H+LHsgOGBEJQMG+RwkF7WGo=;
+        fh=l5qnVKTGJCY2KPR2tB/43cSzJrbA23OLKd2699U+1ZE=;
+        b=fprkbwyW6V81cb6R3ulewfAlxv3hTQoEAAcDyYgfwKgsMxeqfmWk5n/GUTBmfzkoUJ
+         TTHb9LAvyKwYZ7L1Z4KXRcybtc5MxBiy9+K3zXyJYZMi66KtDtci06XfesacLaBxH6Cy
+         Qe/eha3/YzA6hK+ZmE1IDIz2IFZUxLrK1DXa+VqySPZoqiQHsklkI70b7HdaKotzHyjb
+         cwLzI+vp6JhcXT6D1MBto06fjNsxmvhNqnQm3xVlYVc3YIin2M9dk/Ve2kUAh/Yj3WBK
+         Hb5+QQqRfCguVRHGSVZPPviKRKPx74fhmYHWvBLPVcxUBojW+DwYeotFxwmlBMXRXjf0
+         yRSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1797864726; x=1798469526; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uHhat25I5SWFSaoY9ANT5M0fGz+MzJeOnG07BLb2H7k=;
-        b=PFUcNG6SaJr6oH+wfpbylL+uG57hCMWGhUg3n05CPJaz1Q9LyMKddWwcbHp6WRPHWW
-         15giTR6Ua0zsDE+OoE+aC3l2oUGl4s8VBSoN4K9rUHVXzqWGT1+dZYq6PwdvBfKxsbx/
-         sb9YSuygXQOnmyev31taNfhIIwnrdAzeRDmc8=
+        d=gmail.com; s=20260707; t=1797864817; x=1798469617; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YnaViQfKvTUPGgu1b7J8H+LHsgOGBEJQMG+RwkF7WGo=;
+        b=GEidUvlIitDa1xx7FTEDoDtbnD7amTwwNpIo//ynm8Lp8L6Aw5n37LBp0csjyqZwLA
+         9B/arH/Mjv8ZA/UFh9SUvHrpE3EB+zWSrQJpOvqVRCt040qCEqmwN42Oqd5ZLWpwsc/3
+         D/bi7mrxQ6ApdaCGL1YeeNGjk+7vK37d7jnDeOLpagGv9jph1LdCdP7pzn1WjKtYFQ1K
+         jBph/zkpURgG2HUlv37Y3/ZTWCFFZhbxCNLH4v1+vpz8is2Zi3nOs61xpR3mJU2IAwK/
+         UePpsHa4rnRhxlCF9uak14bQ7obKdo0KxXkY6a9DS3GcDmTlF5unKD90KkJQF9HOKh6v
+         1bOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864726; x=1798469526;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uHhat25I5SWFSaoY9ANT5M0fGz+MzJeOnG07BLb2H7k=;
-        b=HEx/HDrCoFYdxnGKgMlnoFNqkUXKFucJ104UJuGl6QAU6tV5NAwswiCy9exyAIKGzE
-         26Le+jeEw5330GslQubU9CnySU7NC54gu5Jb9F6Z5mwLy15H33Cb8uvzrJTORXa5hOzA
-         tcp/366y8fwAdY9UuNBkDpSGRMwibiQbsxNDCeGUyr9g7sPxevGfdCWJu+8WgaX/htWx
-         bRq/gV9zN47vgttAeE2lv3q4RJtKXq6hOk/MAqaTpe+YRbjrQTk7nFpdpf0pQodYKT4K
-         Au0qNT2tNsFX94xdv7+/PsUf5HEuKFueJQaJR+pD9Y0xKTCsVcfixtKYv+Tt7JlArDvX
-         i8Rw==
-X-Forwarded-Encrypted: i=1; AL+hErHZhO471On9w/84aCRJ411igSuRpxMtuxvJ2JB1WdvyRHCclnjAR6CrMZC0gmn+YBPHdmhr4v7IUd0ZokQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsc5ErraH9Vlnbh4qpAPLVfJWS+tMDnUHh1gnKSqceS0nauviJ
-	B45s8JBUyYN8k1INa0g5vuCQGlMjV65ptFlcqQR6Ysg8PODV5rYHeBbdjfcTR2KE8A==
-X-Gm-Gg: AZFdTZfgZ7dhjcrSFX6j0k5LXwXY5zy0VYrQ4I9VdmAy+6TesmFxFZ0Gpy3ui05y5z+
-	MO6R2cyW8YZMGMXSP+9RRwUFFBF1TXUbYxeVH0mC7t/AlGByKYaqu1bV8dxm8EsB79Gt96nL+aX
-	mfEXuRDsQBUGFrjpJCqsanbL3tLxZz+rnIsKbzym76YL305ydzXQD8/3rE59lex2Z+YlgcPbujB
-	73VZZuKop6rSUp2Dj+JFLlxh5mqtiwP4I9ubQK9RoHEe8lKCWG3sk71niAA8rIu/QDM8bEaM1kA
-	qeWoJqwWRtlK55uwyXsNobzgkYgFdlS6afgZTPpTG59gsWv13NWZu1DQheU2TIspPiQ1TcpCi27
-	IPssElJxIMw2ditIoYy8HFGUi4t3n1YwtxVoLA2vTxFt8q2JoVKf4yiOa9JzH79fI6fez5EKxVX
-	kxMSx3VOFDx9vp6PX+2ChtdwLSeVd9fUMctNTE185YzYNOCd4AwXvZz+khl6hE/YQ13qWdEgMrP
-	H56QBwg/ZqwhX5TsOepHaVcWo++sDp8wfccq989hYPqzjp/6YTb07lLFtQYl2yCTnoJSMWHUcZ7
-	sISxTO6/hf3rQNOX094tQAdeIAha0ivZNoZYmUnsBd3xn3KT
-X-Received: by 2002:a05:6820:2904:b0:71d:fad1:5d5b with SMTP id 006d021491bc7-72ede24e647mr5075827eaf.20.1797864726596;
-        Mon, 21 Dec 2026 06:52:06 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.googlemail.com with ESMTPSA id 46e09a7af769-8665c53ca2bsm5290521a34.25.2026.12.21.06.52.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 06:52:06 -0800 (PST)
-Message-ID: <fdd75c02-0ace-436c-9630-3b54957c7084@ieee.org>
-Date: Mon, 21 Dec 2026 08:52:05 -0600
+        d=1e100.net; s=20260707; t=1797864817; x=1798469617;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YnaViQfKvTUPGgu1b7J8H+LHsgOGBEJQMG+RwkF7WGo=;
+        b=WrNPm8QGsuwfcY0ULE4bzyu9OVbTY0Ha8RBwV2Sef9gZ7k34sPaz82uz9G49A6sFLv
+         kJTu51GSMhNNq8fgTLpxmtYI2Owxp/UbaSF4nFj7C/0imCAFI8edgENS0k3JmmPC8f4H
+         J83Q7eh90HdAXKyj4VV0+as0Uonds1JexiT0T4BHqbqpOJtzXBzOibgDHlT5dqz7pi6/
+         HjsqEAIZajXN65WLv9F7pniv4Rg+S+NddetzPm4BBXjH0L0Eq8B/Wsa1IrN1Ozs4M6kC
+         Ez79Mrtyewu0/ou/pK6mcnoObaNluJw06xvWpyZwcHvFGCccm+CU0iX1dV+vPq+Pzu++
+         zF6g==
+X-Forwarded-Encrypted: i=1; AL+hErGbn1Sanjq9qrVFKmtmvaMCMJmjKncZK8GM0IAlJT6jGvQHXNa1eW6ze/lhtjnMraB7mWmw5E/QTTbIJh0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0L6SUxc429S4iT4pqfvm4CgGVVDRcXT0CXh/FiVdrlWaDXCzt
+	grwks/ZLyR3JklB2VwXZVRuMXV5jEVey7P6Cn0OIgkXwXuHzeY0nRDfjz6Xf3ey+TBoXB4sCQzi
+	CRm9osQICzjC0YtedsHI2syGuQ+P8Ckg=
+X-Gm-Gg: AZFdTZf0HgVVDL7A1TL+kSMFH6S3Yy3xHP/4mazwHOANgCkeOnExtSlQdqRcfJZJ9lc
+	Y3/nW0unYgdqLV5mfqcZlvtNoj0ORIK0AUzUdVUYnKGB4KdS71MZW0TpZV1Wv/leZxnD1EuWM9f
+	NRTGKCAQ6AIXc8mNEBVlzGS+Fq/CVgrq1nRUAuNCJGNTKQq1ImLMbIAyHTmll9WNXc9Y6HdzpwL
+	2tnHtwO6FKosokKxpspRIOCSJJwA1U3pci47GFl+uu0xBIim9uV4gC6N3C4XVZO2my80nwUSj61
+	p7uNx0u9ESM7q83yHrEemR5nYtK55D3g7Q4hP8IqJJq7TUHFEpn4Ms9Tk7Tvg/H2+cqIiL9RssX
+	Q/45qoKXhk0dHSA/wS3fa+4R2uxNpEbS6vsM31a9M74/j8W9IAMlWw4IH8OBbQ4Em/y9nU2cu4x
+	O8m4QCTnoUlsLSiNjN5w==
+X-Received: by 2002:a05:6402:c6d3:10b0:6c1:e2d9:c7ab with SMTP id
+ 4fb4d7f45d1cf-6ce63da7738mr2432462a12.30.1797864816439; Mon, 21 Dec 2026
+ 06:53:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,100 +105,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ipa: use atomic_set_release() for modem_state
- transitions
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>, Alex Elder <elder@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <179784542789.438758.8435227566049237943@otcaix.iscas.ac.cn>
-Content-Language: en-US
-From: Alex Elder <elder@ieee.org>
-In-Reply-To: <179784542789.438758.8435227566049237943@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261212082629.81478-1-jerrysteve1101@gmail.com>
+ <20261212082629.81478-4-jerrysteve1101@gmail.com> <960cf106-46b5-46a0-9be2-92dbdaff4bcf@lunn.ch>
+In-Reply-To: <960cf106-46b5-46a0-9be2-92dbdaff4bcf@lunn.ch>
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Mon, 21 Dec 2026 22:53:24 +0800
+X-Gm-Features: Aa3M54rnhZyXCXEvi3JhKI-lx1TGdGSHGBJX0-AgvbCn9Ock6OHXh-LqbpI3Wrs
+Message-ID: <CADOC9A9wTGoLkue+Tzrk7GPQdaat9Vfgt7dvENq8-gUGViqDww@mail.gmail.com>
+Subject: Re: [PATCH v5 3/3] arm64: dts: rockchip: rk3328: Add Meibeike
+ BeikeYun P1
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/21/26 3:30 AM, wangyang wrote:
-> ipa_modem_start() and ipa_modem_stop() call smp_mb__after_atomic()
-> immediately after atomic_set(&ipa->modem_state, ...). Because
-> atomic_set() is not an RMW atomic operation, smp_mb__after_atomic() does
-> not order it on weakly ordered architectures such as arm64. Moreover, the
-> barrier sits after the state store rather than before it, so it does not
-> publish the preceding ipa->modem_netdev / netdev teardown updates before
-> transitioning modem_state, and ipa_modem_stop() reads ipa->modem_netdev
-> before its atomic_cmpxchg() acquires the RUNNING -> STOPPING transition.
-> 
-> Use atomic_set_release() on both exit transitions and read
-> ipa->modem_netdev after the atomic_cmpxchg() check in ipa_modem_stop()
-> (atomic_cmpxchg() already provides the pairing acquire ordering).
-> 
-> Not build- or runtime-tested on Qualcomm IPA hardware (verified patch
-> context against current mainline).
-> 
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Hi Andrew,
 
-I haven't tested this either, but it would be extremely hard to
-reproduce any behavior where this would matter anyway.
+Andrew Lunn <andrew@lunn.ch> =E4=BA=8E2026=E5=B9=B412=E6=9C=8820=E6=97=A5=
+=E5=91=A8=E6=97=A5 01:48=E5=86=99=E9=81=93=EF=BC=9A
+>
+> > +&gmac2io {
+> > +     assigned-clocks =3D <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
+> > +     assigned-clock-parents =3D <&gmac_clkin>, <&gmac_clkin>;
+> > +     clock_in_out =3D "input";
+> > +     phy-handle =3D <&rtl8211f>;
+> > +     phy-supply =3D <&vccio_3v3>;
+> > +     /* TX and RX delays are applied by the MAC, see tx_delay/rx_delay=
+. */
+> > +     phy-mode =3D "rgmii";
+>
+> https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bi=
+ndings/net/ethernet-controller.yaml#L287
+>
+>
+> > +     pinctrl-names =3D "default";
+> > +     pinctrl-0 =3D <&rgmiim1_pins>;
+> > +     tx_delay =3D <0x26>;
+> > +     rx_delay =3D <0x11>;
+>
+> Try removing these two properties and use rgmii-id.
 
-How did you find this?  Was it simply by inspection, or did you
-use a tool of some kind to identify it?
+I will fix this in v6.
 
-This looks like a good fix.  atomic_set_release() ensures that what
-we did before setting the modem_state variable is published, which
-is what we want here.
+>
+>         Andrew
 
-I also agree that in modem_stop() we should wait until *after* the
-atomic_cmpxchg() (which implements a full barrier) succeeds, so we
-know the data we want has completed. That includes this assignment
-in ipa_modem_start():
-
-         ipa->modem_netdev = netdev;
-
-Thanks for your fix.
-
-Reviewed-by: Alex Elder <elder@riscstar.com>
-
-
-> ---
-> diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
-> --- a/drivers/net/ipa/ipa_modem.c
-> +++ b/drivers/net/ipa/ipa_modem.c
-> @@ -356,17 +356,16 @@
->   
->   out_set_state:
->   	if (ret)
-> -		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
-> +		atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
->   	else
-> -		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
-> -	smp_mb__after_atomic();
-> +		atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
->   
->   	return ret;
->   }
->   
->   int ipa_modem_stop(struct ipa *ipa)
->   {
-> -	struct net_device *netdev = ipa->modem_netdev;
-> +	struct net_device *netdev;
->   	enum ipa_modem_state state;
->   
->   	/* Only attempt to stop the modem if it's running */
-> @@ -382,6 +381,7 @@
->   		return -EBUSY;
->   
->   	/* Clean up the netdev and endpoints if it was started */
-> +	netdev = ipa->modem_netdev;
->   	if (netdev) {
->   		struct ipa_priv *priv = netdev_priv(netdev);
->   
-> @@ -398,8 +398,7 @@
->   		free_netdev(netdev);
->   	}
->   
-> -	atomic_set(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
-> -	smp_mb__after_atomic();
-> +	atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
->   
->   	return 0;
->   }
-
+Regards,
+Jun
