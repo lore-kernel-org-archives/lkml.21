@@ -1,103 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870916;
-	b=xKOINv5kqwNByt/B/c9Ety43BhLS/gSwTS6cVOsnktDBu5rfESaSbKn23zrO/T7OAhgM
-	 oafrb3dFarBTWeJ6+SBpJw0SBoG8BatrDTgmD4zpb12jnR98AOpO3jNG3gL90+tg2tZLz
-	 tBxNLAXW+/1CYOZ4xrEdUVb9ecaUPzHfqQKn0xiLsHAWooOwOaHiD+/VyZ8L3QdJat1gn
-	 VwUsrJEh0iYLZa2H/ZZIfAPhcfC/ihn2IaF8uE6w73BnA0ZUxvc0mesNpi0D1EUkdMJ/j
-	 v16Gvd4uUqrjpGismXswfeaVUTYCBzt6zdPNiRLD9+2rYnzoDBJqqhc6bMtBrUZU1+A==
+	t=1797870955;
+	b=UZhAxiKxRhNE99xQGnYnrMMlSiyAQj2yUycP4rYQ67/VHLl64BK5MdeKJ+M0nVJ0J+1v
+	 BICoBuTANLHjMfkQUnbGNcn6fGu2qI4xGnuI1098PfJfVs8aGh7QFuN+/485ZxjpVB8SP
+	 LeO6b26/yN1Kna2zgNPJvDovDtNNaZk0iTejG2w6P1W3Spi7tP1kKQkHkjJ9uX7drk/CI
+	 M2wKtFPvk3TDYOKcZG+bFECdvaOOOV6vr83HgzKOQ4LhodiPwGhcC+efkR3iNMcjmRVjq
+	 gI241JHmWwnQs6zumDj5JibUmsXuKhA5fql/jOWRvdO9m08llv0eOZfDzf1p0aOJ7EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=upUMfT8DbOBTQCuDKTsNk8jms4yW2BPNkmNOl3nnfzw=;
-	b=QogQSeANVDx6SeOuuIqoqEe/qMivIgB4naUVxBXTTIhb9XDW29I+qQxwzKEiN6TLSDZd
-	 UGY8hg2LN9wTx88DIRgm/tIJT0sgUJblmguDlOL33au+4hK4EmynKlnnb2aXLDgBqg+/N
-	 LpqOpYPeUggfUxpMJKjEF2snwMt8fOufoN9xdiZ7hUf0YeXrq7N9B1C343V2eYVb3tTGu
-	 LmDodgnI8/nQfPvw8DuigJZxyc2NUkzNFebG2OvsUCv1c8B2L3CvKC7cfVj1zv8Xc7mZK
-	 t38exO/vA+91IvIx5N2uHJKQfMj2m1tG/Zdu/7Jb1XXaIOKpKRCi2m+EOFGJ4wbhBiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870955;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=BgUWcIbaiEkjC16CZPLO2TaFolejm3Gswu8zmADdl8U=;
+	b=33QsNzRYPfMn2iJzq3wuFzSdn2M/WeV66hYaeSrFyp3+YYBjzTfSachfpj4bfInTqkPO
+	 yq4cIEEKmAx8ptI9FO1V+fVF6BMjA0TlWGIT1UZJsGWbBxBwqVBQ9lnbvzCkzJfK4ETzt
+	 1+UaA/xFzogKCPI+ZYKN71O8K6479MUjFobzfiusSwOgrioxz9eeD9UyaSt5Hot5W3ztM
+	 fNaBJUZxb480iD4+upJ5zpRm0VZWiPnmkkQ48tw31Ly9RP6EjgHBumgsVp8vxzPeyUOU4
+	 RhywyVa5GXwFeVAFQXW6prLpN5RjgeUeIGNAkbqFvauty6+8iCT9heZjdOFzBD+/YmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDxQq1Im;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IFovj16t;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VdE7bWCz;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0272606A688
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0272606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC54A606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC54A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDxQq1Im
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a37de9ad2aso285771241.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:35:14 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IFovj16t;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VdE7bWCz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797870953;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BgUWcIbaiEkjC16CZPLO2TaFolejm3Gswu8zmADdl8U=;
+	b=IFovj16tWVCVerrc/CkM++0n5ihGGxNOfivx7Ix7Ub0gIUY8y9s9rNHtOt1/vWWZQ/6QYx
+	m7+2+rvKBKT7PaJ+j+N8wnG5yqekXYXhI/gw7jcpj8jzNfX76A9tvcOFxXSX0CUITWXfEN
+	0WU4yiLjzAHohaBGJTHbn3g5gI72fkQ=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-217-sslPU0qnM5uaM7JohR6cRw-1; Mon, 21 Dec 2026 16:35:51 +0000
+X-MC-Unique: sslPU0qnM5uaM7JohR6cRw-1
+X-Mimecast-MFC-AGG-ID: sslPU0qnM5uaM7JohR6cRw_1797870951
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4ee9c211e24so1213611f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:35:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797870914; x=1798475714; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=upUMfT8DbOBTQCuDKTsNk8jms4yW2BPNkmNOl3nnfzw=;
-        b=DDxQq1Imx41Bn2iCSc2GUZ+CLtf/twwwu0IK+RIIeP2edqI0FB7faG1K+rxlRpa8wf
-         aIUlVbgm+uO3o31vtJhPng6IA/m9AaAGklCAQJk0iqn8DJnc+HcYuVIY5gNxv9+7PYGA
-         Ryh/SKMRNH/EipJr+Wd4K7XNabqeqDiQLJa0FMWIIQ4ijWMEafu2mpS+jgJuGW+RyK3W
-         5PnyDPHo0Rpb+5Dt8OA4DuFxIOTVIuhVyB5kHPcZ6ZvkAWcWBJck2V0vX6O2NHKgs+u+
-         zSIDmb/I9QJajJnlsyX01x/heu/QuJTURZ37pkdrtNwhQsENmTXBzVns3rjGDo5fMoYA
-         aOyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797870914; x=1798475714;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1797870951; x=1798475751; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=upUMfT8DbOBTQCuDKTsNk8jms4yW2BPNkmNOl3nnfzw=;
-        b=Keoie3Q6H6esmOE01oga4FGGaq/cRbWo0xDjbFyq+eZFDKO6kg/KQxi+OBa0aV41fU
-         s+n++2qtTT6p1iftYxwK75APvRtNPdyeBguB1+UOOCWwqFC2GW+jGMlQ9BvrRkwwTmjr
-         PFLOJ4Z7NVk+k+xA+wKc49YL741oWgfkj0HnU++/P7Uzs6eXm9L8QmO5BWUmDYkMneGK
-         SqAxY6zwdlpGtg7Keo1ov4bNUjN2dhO8ucGWkLSkeo4OZZtFF20S0v9W9tY1Xy7BPfMO
-         CMwtMjnr64BjDYnOqG8sgz//+hkPmyGH2Jso0z7pbeqczcOPa7a2UR/SyGzIJA42d7DN
-         4e+A==
-X-Forwarded-Encrypted: i=1; AL+hErFeQjDHH4hNgYnFVTbPlH7nAsMeoyDiLc/Tc4xC+8+lOgencgLBJdVH1mHZAzLTsM0qt/NFXTETEVIuF/M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7BRD8RBIMZ0kFxXPr0ZehrnLkRzceE+Y9tADrK1vh0NoMcQpz
-	F6hxvHfKA25Ggg5EVVTTlINGhGNjn17zgdUrVPaWfAhBZRIWrapccDu5
-X-Gm-Gg: AZFdTZf4l2PYxVGYQ+/8VPEfMDXrfc8Ua9tvQCcI2FiLtjWxeuuLLrgpLr6CFnuZ/mz
-	2pCCASA+tkOqaM4qwC2IXW+2J+hrlrAs3Sxo6p5YMzqpjaCn9qTQpL0BExjAWfyqaHD9IOhHc42
-	fLrNcfX3I8PTbAWCqmpG1eoq/KAAdBl5TjV61TmjjE2JnQIhms3c7DjH25TMIdm/doosV0HhYG1
-	LG6Cp+FWPIcOfnuxi3MzwbeDUNZj8jazX04Ts0+KT/QBD8z5XF57L8S8Nza8oVIpoLiapYl4XRi
-	dZBm1thYd7ZWvWuiPmpyaGgQ6ROHNqbnk1Iv9TMALjAwHnLGj2AMPEBmDp3VpgYLZDvQcKJkPqT
-	3EsqmrMYyBiZHkt4rab1bDFWUA5QnZ9WL8ltnpN4qOI+n/rvcAM288GJvo89QorpFUDRT7zWGyX
-	HL42/ibYbZ9c6N8DGMlrDZHly6SqzZAXgSaNyTrRs3yNrqWa48Lf47u+XFY4ZnvkHHR4r28y9PI
-	YETwgIhlNuz8JhZ2ocaJY7KsvuBwesfnubi4eLGZ1QmGoFKxjpok5PI7GgSsdNcne8ZvIHaVVZb
-	wn3jqFHL+Ok6Q8VnUhmvRSKT5AQi3Bgf8iEv3TbYye+DZA+vU3So4CQrJnFp2bLWIPJG97nWTUO
-	Ff6NZGPHweJ81Wccl5M0hQWmK5Lr/riOTLHJC81Rccv9x8rG1ogspVqNMjJJHLe8r1BF2KlBaFg
-	==
-X-Received: by 2002:a05:6122:d2a:b0:5f0:50f2:769e with SMTP id 71dfb90a1353d-5f1d9f4d6cfmr2368320e0c.20.1797870913585;
-        Mon, 21 Dec 2026 08:35:13 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm2245724e0c.6.2026.12.21.08.35.12
+        bh=BgUWcIbaiEkjC16CZPLO2TaFolejm3Gswu8zmADdl8U=;
+        b=VdE7bWCzMPzKkdDgxhPO/mtoYmGqwXyrO1fAC9nkEHPEFUD1xMDPrW3u2e+2RpOHHF
+         rogwzkIUt/SLvWXmYBz3L2zdvBAly9D4/EtKR3/PmpHY7s+f8C4q2yWRnpT4YgVyg7ds
+         Ej08Dnr8VdEJya1or2ouLlihCYytgtizTAnZ8w6+y206AIfprO3e0magUcp6o4LDHa11
+         38b4colS773Yhxit72T2NimhVfABhMxfF0/JcjrXwXz+FdZOpukTi8484Vq60seZ82NI
+         2aPbLuE+ocB8jslIgIBWxkUY711dCMmW926+dvOKkJEwo53Sav4UAlYZ6op4lZIpWm5W
+         0cWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797870951; x=1798475751;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BgUWcIbaiEkjC16CZPLO2TaFolejm3Gswu8zmADdl8U=;
+        b=GbaRnHtQ3UF4vxyxK6eXr7rHXWDMMOmyi0FCVCyD337IgS5j+5b3o/mEAD0PYWPXy7
+         GZDx6rngj92qJ1ntdm6L/cuUTvF7LHoNFYCUCjzZlZnY6xa25JgZO45VwU10x2dXdtYo
+         aaXjOKeHBcCA6bLVRittmmFJCh5/2/1NkLQ3wqqIHH54FWuFOPkWeuXq2wG/vZK0neNV
+         TqaN4gc1C57cpcHX34B5HxGChWct4aGV0rBlD7+Llb5pbBfBCBZdMWiqlk0EY5hDVMXr
+         MbakZmspMukivTWv5ECRLNjk2MEZh9f7ApTHKbXTm/Jt3FMq/umTFi9iMzdqUpfSCK/t
+         /r0w==
+X-Gm-Message-State: AB4q+uH2I022vW5ZJK0nfNHQza4yeJzHfH6iINiqA93HXJUe7StpYrLS
+	LpRpUlIu/0z+HrapsDGf9X4GJZ51Z/EzX9M3JueJU4Lqlw5DKO3Q+o0IeC9gRb2pb4AKJb7SxcR
+	B/LPpLhMFmu213BwNPns+bCx3jP4yXbUCmWDdN2Thfe99iyKe0XS35IBZ9Lxg9h3VFA==
+X-Gm-Gg: AZFdTZerZDCF86y0SXJNwaMRtD1Is+0CX5UfnGm7vhrJjq3joAETdge2ugQU2s2SwGJ
+	DJwGui4HdLrIseaB+JHVxVjyrgKqMLr+rCYNyZrwm6OGF1TjZ6WM37R+y198YGLGAvVkj3XdqiH
+	leX6YF6i2RFYkNwfR/8OZwc1qf37sYF2TBuaJ90Gt6U0LffTaJuiV6vLF80ka+ue6VNM0dh1Qs0
+	1P+3vStfRSAanh3sa2kY3lNqojL1KSzRTEdsVLTXErmJDbUMxQ5Nj6tGmY5W8cwZteFMGN+LhID
+	StxEYEnKYRbNCjEvfnNk2CwqOQw3b2H+yaZZDh/FckVPpusz/sloR0ZP8vdxrPN+d/N0Qy8G1Yr
+	O6zj9eho7fuj66twtZ9ocPA1Og1x8vpeYd+T1lqV8ybBf1aZM43XTi19qOE4SBgQQbYuVqIDKBC
+	WZKwzvIDOah7yFIbuaOZFCyWkvb+2pS8dQDdaptZ8Se6uo2NANVA==
+X-Received: by 2002:a05:600c:4747:b0:4bd:c2a8:797b with SMTP id 5b1f17b1804b1-4bdc2a87b17mr60368715e9.21.1797870950591;
+        Mon, 21 Dec 2026 08:35:50 -0800 (PST)
+X-Received: by 2002:a05:600c:4747:b0:4bd:c2a8:797b with SMTP id 5b1f17b1804b1-4bdc2a87b17mr60368175e9.21.1797870949966;
+        Mon, 21 Dec 2026 08:35:49 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm234378135e9.0.2026.12.21.08.35.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:35:12 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 08:35:11 -0800
-Message-Id: <DNQK1QG59ITZ.2VJ42Q8VNRIZ9@gmail.com>
-Cc: "Christian Brauner" <brauner@kernel.org>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Linux Kernel Mailing List"
- <linux-kernel@vger.kernel.org>, "Linux Next Mailing List"
- <linux-next@vger.kernel.org>, "Samuel Wu" <wusamuel@google.com>
-Subject: Re: linux-next: manual merge of the bpf-next tree with the origin
- tree
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Mark Brown" <broonie@kernel.org>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
- "bpf" <bpf@vger.kernel.org>, "Networking" <netdev@vger.kernel.org>
-In-Reply-To: <ayk2M37Gf6Z4Bo1O@sirena.org.uk>
-References: <ayk2M37Gf6Z4Bo1O@sirena.org.uk>
-Content-Transfer-Encoding: 8bit
+        Mon, 21 Dec 2026 08:35:49 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, Dave
+ Airlie <airlied@redhat.com>, Peter Robinson <pbrobinson@gmail.com>, Hans
+ de Goede <johannes.goede@oss.qualcomm.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Luis Chamberlain <mcgrof@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Russ Weight
+ <russ.weight@linux.dev>, driver-core@lists.linux.dev, clabbe@baylibre.com
+Subject: Re: [PATCH] firmware_loader: Expose requested firmware names as
+ sysfs entries
+In-Reply-To: <xlv1fqxjfplu.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+References: <20261017142826.2668881-1-javierm@redhat.com>
+ <DMK7KD9A3LR1.25UWRP5SLKQDD@kernel.org>
+ <xlv1fqxjfplu.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+Date: Mon, 21 Dec 2026 17:35:48 +0100
+Message-ID: <xlv15wwmoal7.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,14 +121,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-On Mon, Dec 21, 2026 at 02:22 PM Mark Brown <broonie@kernel.org> wrote:
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+Javier Martinez Canillas <javierm@redhat.com> writes:
 
-Thanks. The resolution is correct.
-I already mentioned this conflict in the PR to Linus.
+Hello Danilo,
+
+> "Danilo Krummrich" <dakr@kernel.org> writes:
+>
+
+[...]
+
+>
+>> However, I can see how having a queryable history could simplify automated
+>
+> Yeah, there is clearly a gap or otherwise we wouldn't need for example the
+> 70devicetree-firmware [0] dracut's module to query "firmware-name" properties
+> from the Device Tree that was added by Hans, Dave's proposal to add FW group
+> MODULE_FIRMWARE_GROUP*() metadata to the Linux kernel modules' modinfo [1] or
+> the Fedora [2] effort to split the linux-firmware package in several RPMs.
+>
+>> tooling like dracut. Has this been discussed with the dracut maintainers, and is
+>> there a concrete plan to use this interface?
+>>
+>
+> I haven't discussed with the dracut developers yet. I thought it was too early,
+> given that I didn't know wether this approach would be acceptable or not. I do
+> have a dracut branch [3] though that I've used for testing purposes:
+>
+>   $ lsinitrd /tmp/initramfs-hostonly.img | grep firmware | wc -l
+>   11
+>
+>   $ lsinitrd /tmp/initramfs-nohostonly.img | grep firmware | wc -l
+>   61
+>
+
+I propose a dracut PR [0] a few weeks ago and the consensus between
+the developers seems to be that would be a useful thing to have.
+
+One of the maintainers even approved the current iteration of the PR
+but they likely won't merge until the kernel bits land. Do you agree
+that this is something that will be useful for Linux to expose ?
+
+[0]: https://github.com/dracut-ng/dracut/pull/2833
+
+-- 
+Best regards,
+
+Javier Martinez Canillas
+Core Platforms
+Red Hat
