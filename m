@@ -1,68 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850666;
-	b=ljCz4ePK/EFJRDNo5s1i4/KnHJgYj+BlGMR3uS+rwM69+AW9qq5rc07hLBjPa6PHTSGi
-	 PsZkCDfCpWQ2PZzwxpuQSF0syKaRKI6gmwDkb6OcH4AqowBOURQwc0Nm/U/NS1Kem5jQI
-	 0rFWl1szc+RGVMNg9ct7ITs1RdDumA7WHtG/SVrVLOuVs3wD3yLprqmWASE0mZjlt3YSO
-	 L6ACRiD+HUZygPMDGAJxiNC3KnTiGB6N/lqpXCVVXhS2mCn1HVfjTqoZsLnSJisRZsbkt
-	 +vqbW5ngSEqS96HB7OY35q2zWK1hzD6cMu3m1Cdgnf1U6NzCAWCL09Vc48+3XBrHGdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850666;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WCKGJTTP6/1L6Ce4cvYH2lHdB/4B0DWRwpn7Eo6OS4U=;
-	b=TOwah8GQIJ31EzJQAnEtcwyUsgQZZ05956++UhUB7UQT6BlS8JEUz9s5FOqG0QixbAHP
-	 EQdDdZnx4WCjX3T5InKmb8DRljNk1pMFbhkQBc4wrb3ARCK36R21pMzJE9p564EuLOHlS
-	 JLMkBuyxhIb6PG3KnokofmbRyfBBGMneJAV+KnAbvh4qPMsMHE+twVUJUvIlprPXgeDon
-	 7SCBDfYYpT1mHSPd6z1cgHCKR02M1Zg/z7mSPx3zPEmqnhP8XQom50f/QPzeojuO9mwfQ
-	 oyxVsYoMRjQZ8BWpAB3hP7HV1gppFGIrx72xaWlo6V5kMBYmcRMKTb+/6d0kxOJjIbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQb1+JGj;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797850684;
+	b=ke6ZOzxt+A2O/EMEdECho4/Rn9WKdayq9aFuxKbiv/swh09XvEpe7f2noM2o5NEPjawe
+	 Y/DrtTfEwfKZagj3qZcJHtNb72RlI/zGABY8+JXwgqXpIQjls06UrzyJzYb1Pm8DGu9uk
+	 9z7sqnVB6lFzyGFjHBNLbO1v3T+Y6blX/8J/wiC1sCwevhx1xyGing33GFEx1DbZwoibk
+	 1sdXm8WARaS/vVqJrFt9tHEavzv9EY2ZR+y8XZQTiD0+WSHOBfcRNom/Lo9CmqCUXTcuP
+	 WnNlKttI6SVlf12L4j1GdoAv/zdecn0fQd7/Ti0de2Auv01LGV42Rs3nKh5Ye0U8B2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850684;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	b=lUBnFKzp1M6YaYcbYdoTuymx/lnQdUL7vtQGNuO9V67jfhaEmoyKWOmd0elAUi7zzizZ
+	 6nrKOtlBl5Z/mvWU4ZyhQO9a1Z6FhJn4RTxstveOFP+kFc3Gm2yYlUpPBbAw+nP1Nr3c+
+	 o/vv0DgbQ4gEmkDpB56S38kTe/J1K4lADpYxozgP8Ur/c/W1kYfxcVgaBCUPjgG5wnnvK
+	 u6F4sVRpIej6cI4A6OzaL8SInygx3mTKiPnbfXv9lL89859DbJ1FfEzaLAMfU9UoBdRd3
+	 GTeFwjP/7+Yd6OFQ+MbtxBwMQH7y+2j853tjUKOlTdBxn3nkmgwf12sBTI0RiAfnVyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyRs29Zs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315AC606A332;
-	Mon, 21 Dec 2026 10:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315AC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E57606A31A;
+	Mon, 21 Dec 2026 10:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQb1+JGj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850666; x=1829386666;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WCKGJTTP6/1L6Ce4cvYH2lHdB/4B0DWRwpn7Eo6OS4U=;
-  b=XQb1+JGjve2ntffXkE+Mb9IWk5OT56DEFCR9DXG9ZEFEdEq19E0wB8ze
-   w+JNj+HEO56ZeVDiEUfKE7kpVtgD3CyeZkTTGM8zJg9BNZEJldXQmaAVa
-   FKHBZtcZCWL8Ym4a/SGDDwQwUURagR4/kZMI1suHBlLvTyHXwLJL3IGHk
-   oO2BjSgD7m1tvdZJsnJBd854YH6kEJKVvJZ/iQ72YhAyimRSlikr40UuC
-   GUULtGDGUh2CZNSIM7iqUzJ+gNw4whpmbDlPC+AKSYzg8RBM2eMtNb/Ta
-   M+iOYu2mqo6MUTgjk6Lj9bwEXQ1Wmf7X5Qn4wI2v9BUqkJaUJmAR8RQIG
-   w==;
-X-CSE-ConnectionGUID: Y6DImO7iRrWdEpDKUQJgBA==
-X-CSE-MsgGUID: +qYlsaXoRqSwSspMhekxvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6815812"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6815812"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:57:44 -0800
-X-CSE-ConnectionGUID: MniqUVEnQ8eSUO42urwlIg==
-X-CSE-MsgGUID: PBU7AkMMTnCSXhhStujT6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18931285"
-Received: from soc-5cg2134p5m.clients.intel.com (HELO [10.238.3.131]) ([10.238.3.131])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:57:40 -0800
-Message-ID: <ec5f9e09-47dd-48f1-9e89-f9953c723d4e@linux.intel.com>
-Date: Mon, 21 Dec 2026 18:57:38 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyRs29Zs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797850683;
+	b=FD0g1n+2LZTeM6KsdwVvrcwiboOfFhgnqo0ehVCL0+9koVH1YtbcTcTejn9azgOGjxE7
+	 NSXdaKJWDGP0aiWDvy9Z2tLPXWXQ+TrWFgRlt+HY0xLt5E4h59JPzi6v286pPPk5EG7VP
+	 ZykM6Yw0+d5H+mq+uhwx4YNw325Uzgfrej/GYIBM2EjG438s/68benclGvYGtRRxqheDt
+	 NRqqaK4WUjtM3OOJicCrY6KIyhnI6z0FfIIRfunQNNsxl/VSClTsiJE7JMBD3QKP87wro
+	 aOnA+MdsbgF+imvIyQG2cT9qteMaJFU7BlArH4AdWEeOrCeItGn1EWHL0UrPlyLbrjA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797850683;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	b=GGvqIuyz7oSSmMDOf4zjlrBz3mzg6pcs54bq5tRo4Jd8JEsPfAeA2IY7f8NyNIbtGPrH
+	 DolnWswVc4V0fz/lkUljUa9lgQpscWrgaxWMFNCiOm67U3pWvbmWw2aHV1/j2lM9tERZ3
+	 SeEBgFksFvYCWSZNnT5RXMvQ07WXe8ic+/zvpEs7TWy+WaQGSWm001ygS5hFqgWHTHpPk
+	 /8LiDS9vLqed0ICQr3xowzgIb3Enfdt7q9GIk583cNJyK+GsXFjBRYaX6+9Lg/dVIJcu8
+	 kBD/LTIJDJ7CBwD5uqqZEWsvfH8Sq80DV7srQ+Nlw9VGCC6hBZFt/MnJCjlELVvqmwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5AAC41F000DA;
+	Mon, 21 Dec 2026 10:58:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797850683;
+	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DyRs29ZsNPzB3qiqgCfUdpVLc8AvcR1uAZeGsSPOMN7za2wf3Ihq/CsSBKZBjD3XT
+	 KLJSgVNWR9qf4HGQe7iAdxNIYuTUvAt/si5dPTw6VoJXuJt44z953NBEiB+fx5ElE6
+	 62RlkZQ3zwe3+01IgWCdQu099YE423mcL8n4HO56Nwx057gkKgADAsH95WLIWK5Is1
+	 rr+k1hJvJgdvre4TG4kbHuhLJ7J0AHvNsLDKT8+nUWL4Q9CaOpra62rsOFGaNCnRmK
+	 Ua+NEtygbTQGDMKGToDbnBrLRYEgg75TuMwpT9og1XD8QUpoV3Of81VM1QdwjT9Kfr
+	 E1MHY5kDMemDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E022C561CA;
+	Mon, 21 Dec 2026 10:58:02 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Mon, 21 Dec 2026 10:57:59 +0000
+Subject: [PATCH v7 1/3] dt-bindings: pwm: amlogic: Add S6, S7 and S7D PWM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,77 +82,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] KVM: x86: Don't accept ExtINT for protected APICs
-To: Ryan Afranji <afranji@google.com>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Isaku Yamahata <isaku.yamahata@intel.com>, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev
-References: <20261218235530.2249181-1-afranji@google.com>
-Content-Language: en-US
-From: Binbin Wu <binbin.wu@linux.intel.com>
-In-Reply-To: <20261218235530.2249181-1-afranji@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-s6-s7-pwm-v7-1-44a0e167d1a0@amlogic.com>
+References: <20261221-s6-s7-pwm-v7-0-44a0e167d1a0@amlogic.com>
+In-Reply-To: <20261221-s6-s7-pwm-v7-0-44a0e167d1a0@amlogic.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Junyi Zhao <junyi.zhao@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797850680; l=1867;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=EyhN/nBz1aGm3bA756eZeqYpc8GpJGOBSwKy4zTbe6s=;
+ b=0eEDrOrzCatMmevxTL+YOK0aEAnqXUEmC/e6ht0Y3jZ90QVGtbjCnlZ02o1JKkgZlpSQH26sD
+ O6ygnu9hHcXAqbPEwJu1D1A2tXF4fikgKbQhfmshwSD8neJfpRQ1yWR
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
-On 12/19/2026 7:55 AM, Ryan Afranji wrote:
-> Never accept PIC interrupts, i.e. ExtINT, for a vCPU with a protected
-> APIC, regardless of how the guest has programmed LVT0.  KVM can't inject
-> an ExtINT into a TDX vCPU, currently the only user of protected APICs, as
-> KVM can't directly inject events into a TD, e.g. vt_inject_irq() is a nop
-> for TDX.
-> 
-> Because kvm_apic_accept_pic_intr() looks only at LVT0, KVM claims it can
-> deliver ExtINT to any TDX vCPU whose guest has configured LVT0 as unmasked
-> ExtINT, e.g. as is typical for the BSP.  For such a vCPU, KVM sets
-> ready_for_interrupt_injection, exits to userspace with
-> KVM_EXIT_IRQ_WINDOW_OPEN if userspace requested an IRQ window, and consumes
-> the vector provided via KVM_INTERRUPT.  kvm_check_and_inject_events() then
-> calls kvm_queue_interrupt(), which sets vcpu->arch.interrupt.injected, and
-> vt_inject_irq(), which silently does nothing.
-> 
-> Nothing in the TDX code ever clears interrupt.injected, e.g.
-> vt_cancel_injection() is a nop for TDX, and so
-> kvm_event_needs_reinjection() is true from then on.  As a result, every
-> subsequent NMI takes the -EBUSY path in kvm_check_and_inject_events(),
-> which requests an immediate exit and trips the WARN_ON_ONCE(run_flags) in
-> tdx_vcpu_run(), and the NMI is never injected into the guest.
-> 
-> Rejecting ExtINT in kvm_apic_accept_pic_intr() covers all of the above as
-> every ExtINT decision in KVM funnels through that helper:
-> kvm_cpu_has_extint() returns 0 for a PIC interrupt, so KVM never queues an
-> ExtINT, and kvm_cpu_accept_dm_intr() returns 0, so KVM never sets
-> ready_for_interrupt_injection and never exits with
-> KVM_EXIT_IRQ_WINDOW_OPEN.
-> 
-> Note, KVM_INTERRUPT still succeeds and stashes the vector in
-> pending_external_vector, 
+From: Junyi Zhao <junyi.zhao@amlogic.com>
 
-Nit:
-Should kvm_vcpu_ioctl_interrupt() return an error (e.g. -EINVAL or 
--ENXIO) when guest_apic_protected is set, rather than succeeding once 
-and returning -EEXIST on subsequent calls?
-As a bug fix, this can be handled separately if needed.
+Amlogic S7/S7D/S6 different from the previous SoCs, a controller
+includes one pwm, at the same time, the controller has only one
+input clock source.
 
-> but the vector is only ever consumed via
-> kvm_cpu_get_extint(), which is guarded by kvm_cpu_has_extint(), i.e. the
-> vector is never queued for injection and so NMIs are injected normally.
-> 
-> There is no change in guest-visible behavior, as TDX guests have never
-> received ExtINT; vt_inject_irq() has always dropped them.
-> 
-> To reproduce the bug, have a TDX guest software-enable its local APIC and
-> program LVT0 as unmasked ExtINT, then have userspace issue KVM_INTERRUPT,
-> KVM_RUN, KVM_NMI, and KVM_RUN on that vCPU.  The second KVM_RUN hits the
-> WARN in tdx_vcpu_run(), and the NMI is never delivered to the guest.
-> 
-> Fixes: 24c12911160e ("KVM: TDX: Implement non-NMI interrupt injection")
-> Signed-off-by: Ryan Afranji <afranji@google.com>
+Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml          | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
+diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+index c337d85da40f..93fa97f4011b 100644
+--- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
++++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+@@ -37,6 +37,7 @@ properties:
+       - enum:
+           - amlogic,meson8-pwm-v2
+           - amlogic,meson-s4-pwm
++          - amlogic,s7-pwm
+       - items:
+           - enum:
+               - amlogic,a4-pwm
+@@ -45,6 +46,11 @@ properties:
+               - amlogic,t7-pwm
+               - amlogic,meson-a1-pwm
+           - const: amlogic,meson-s4-pwm
++      - items:
++          - enum:
++              - amlogic,s6-pwm
++              - amlogic,s7d-pwm
++          - const: amlogic,s7-pwm
+       - items:
+           - enum:
+               - amlogic,meson8b-pwm-v2
+@@ -146,6 +152,19 @@ allOf:
+         clock-names: false
+       required:
+         - clocks
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amlogic,s7-pwm
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++        clock-names: false
++      required:
++        - clocks
+ 
+   - if:
+       properties:
+
+-- 
+2.52.0
+
 
