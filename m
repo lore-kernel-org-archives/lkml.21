@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873515;
-	b=jpp8dv5LPKPpvq6qpU0KRkaze6XNmVtjVHd5JmiMFU6ea7R4edbVttQWAnt/8Uh9qzxn
-	 tQzd/3EfA1Eq7N0SMBtRNk6yYd5unXzUrLHgzKvTGFoz8lVfXfbqKJLqsk1L7lbdMW3db
-	 vIa5Ruyax1rgM/lho53NPXw4CFpaW1IyRpPkqKmwLRtZFEamCdYG78P5mpqgq5uIBr7rA
-	 hznbyfOlFAOXBYTKkb4nkrEMaYc4Ny2VM+VlPPgBYxBZhNW6ov3zCwDfSVe6E8MatN0s4
-	 XQ6ctW3kEDV8wpJS3+2/aCOQOUOASEuGepNC4/3Q8nKAkd0lhHXhyE6rMDj0pz+zbJw==
+	t=1797873512;
+	b=3okkPrKUcnhtgmEaz02rjzIp6aAJ0TEOQgnCh7k0Y6vlmDBgB7uhQoxdZWSabKgEaMFZ
+	 B8St/n9HHvvp0rP9UcXfzPwzWYjAxo3MyPFNylmrfhqAaZ2XsC2EV6snJta0Vnh4ZIZZL
+	 knF7/m0kg5WM3ZXq4FNvsBDWF4X8cT8v9hNJ2d3sQxH8dGB3aXA2bR9b2VUeD4mwiqbnc
+	 aHHb5sa++HEG+va8GCpBO4iHUpQ8GrPa8w/Xm7S1NNmk19VitBhmIGlp+ZRyeGqqsSd6a
+	 MqQwZO/cXy5suK0b3AD0qZlCzXF0MzI6E1L804B7XJjNneckgdMJACCb8H6mWjcF8WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=22X1t+wqENqYVhf/CwpxTZN31+ytdD/zfZIGB1SnjnQ=;
-	b=D4MxZhD2Fe+JgyLwC5dXXenD1l/jrPMrkN93G9fidgLEyQ0HYFH9V1JAwCrJrnOfoPKw
-	 4RGx/H5euHi1forR4oxTUYcWz6IGCb4yDEFcyjG207usZBhtaJEoOq/LX1a/yMZAbAypO
-	 +30CfNh1THQHuCE5sju5qZ9EXrca0GTSgHFJ6lHNQ7CJO4G3tHiMTm0yGkU8FW+zI463Z
-	 CsDvy2Ek+gr9hRArBbOy1ez/qhDjUZjHVsJg+HGqMAGX1TQV5kJHfIkuGI6KmYhXAwhf8
-	 VTILmwrjrP25Onwej5U2AVg0K0jCSJyCFdPc0aYA+K3VnQjoATUNTAe0C9NpsXxKglA==
+	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
+	b=xRrJYKCFQOfLgZQ/0GvONVqru6bWo+cRhQ0bkt5EWwiNyWs5hDi8SJzK6Q5mJQjFjd6L
+	 QsWvrRFyyfD7QjaLz3fKuSVi/UDChUl1ZHZGh+g36MH8SnPcDw3KacyRZnyed39wTwh0l
+	 /3Ur1ZzHNelA/44zd8eQFKWfpsF1l1rmlAPiW/otoJChXZippdX0gf6y5EpqjhT8SchWl
+	 a4fHPugwoxxMoFuISLCd0DsgWEcp7gQN91b/eJLqb11MVXBuMh0oHf9qEpZ5qMTNQPZ7v
+	 ubuXxfabiuNylQS2HuF0f6v2tF3p+F8KLydXGDaTSP0TsoerHz5UdWLqhQ4y6wSMA9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn1qQBpw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C20A606AB31;
-	Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA3606AB27;
+	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn1qQBpw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3340A1F00ACA;
-	Mon, 21 Dec 2026 17:18:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA51F00ACA;
+	Mon, 21 Dec 2026 17:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873515;
-	bh=22X1t+wqENqYVhf/CwpxTZN31+ytdD/zfZIGB1SnjnQ=;
+	s=k20260515; t=1797873512;
+	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jn1qQBpwXOTV3MbZxa41WrEjdN7RGorNRlp4yohJhZlkfYndi5RoAOM4qPwIfeZyf
-	 aVXs4jOaG7QtSZ0+bOxGeznSiloBDn1AVvnzV2uqENnueoHP9HmccCDQYMplr3CNcC
-	 kLVQiiIOXOZ8Xgi7EJ8lZNrJUkb2or0i9J0bGlDQ6pEVlDFwxu+cSqcKI/UUnCDvwB
-	 YQKAfLg6MpO66fQr7c+KFjTGhRV73mtvneedY16c6Wa6U0f40EeeNfQiC63qe0ZiyC
-	 usGCOPHWhDvp0pXbBRHF3V8djpARw1PkfSWdYhEEMnOWt10TsZnloUTI3oKN09SQVu
-	 +wgUmSWNfxqJA==
+	b=ciE+esdiA9cU3AiSDnv0IUDImYXQTsEldo3/TR2AJwmlz70i/iVhw1JRcW9gp1R2e
+	 eHj1/A4EwuBHv/yKsPHn5RlU3RRsVyaocIiqF7AkryuU2jjPedOLG33Pb3X5RRaNlH
+	 yKQgdpxoyCVO+LiT+mHAkylAf9f+5a1iGSlV98OfwJeLm2RG24T/Fl1uZkr08LP1cM
+	 gDV2p0AfOpQEUG8gogAHzC+z2U0H0JS5aYim0O0ntxQA9ZdzYBhoSRwfxiJ0CrtRC+
+	 pTzPltlQcyPxijN56/n1O9e3U369xAlsQ8BCV5zaSt03diyaAGSROnkrtk1PmtQpcy
+	 iUtm31k3cBk4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>,
-	Douglas Anderson <dianders@chromium.org>,
+Cc: Johan Almbladh <johan.almbladh@anyfinetworks.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	thierry.reding@gmail.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	paulburton@kernel.org,
+	tsbogend@alpha.franken.de,
+	bpf@vger.kernel.org,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add BOE NV140FHM-T0A
-Date: Mon, 21 Dec 2026 11:51:27 -0500
-Message-ID: <20261221171316.1184659-172-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
+Date: Mon, 21 Dec 2026 11:51:25 -0500
+Message-ID: <20261221171316.1184659-170-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,280 +74,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
+From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
 
-[ Upstream commit 45c7da8b15f6716f43143214eeb350d97623a608 ]
+[ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
 
-The raw EDID:
+The unconditional BSWAP instruction from the eBPF v4 ISA was not
+implemented. This caused programs using the instruction to fall
+back to the interpreter.
 
-BOE NV140FHM-T0A
-00 ff ff ff ff ff ff 00 09 e5 ea 38 00 00 00 00
-1c 24 01 04 95 1f 11 78 03 28 65 97 59 54 8e 27
-1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 c0 39 80 18 71 38 28 40 30 20
-35 00 35 ae 10 00 00 1a 80 26 80 18 71 38 28 40
-30 20 35 00 35 ae 10 00 00 1a 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02
-00 0d 40 ff 0a 3c 7d 0c 10 21 7d 00 00 00 01 38
+Implement the unconditional BSWAP instruction.
 
-70 20 79 02 00 25 01 09 7f 41 02 7f 41 02 28 3c
-80 81 00 10 6f 1a 00 00 03 01 28 3c 00 00 4a 5a
-4a 5a 3c 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 c8 90
-
-Signed-off-by: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20260910030432.1009658-1-terry_hsiao@compal.corp-partner.google.com
+Signed-off-by: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260925231932.1063678-2-johan.almbladh@anyfinetworks.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `45c7da8b15f6` to the checked-out Linux v7.3.6 tree.** The
-supplied EDID identifies BOE product `0x38ea`. On this tree, probing
-that ID through the generic eDP driver raises `WARN_ON` and selects
-conservative power-sequencing delays. The candidate adds one device ID,
-applies cleanly, and selects an existing timing profile. I verified the
-ID and profile in the compiled driver object. Physical-panel timing
-remains unverified.
-
-## Verification
+**Backport `89d8e19811f2` to the checked-out Linux v7.3.6 tree.** Both
+MIPS JITs reject an unconditional byte swap that the local verifier
+accepts. When interpretation is available, the whole program falls back
+to the interpreter. With `CONFIG_BPF_JIT_ALWAYS_ON=y`, an otherwise
+valid program containing that instruction fails to load with
+`-ENOTSUPP`. The eight-line fix removes that failure. Both patched
+backends cross-compiled successfully. [Runtime
+selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Patch with
+v7.3.6 context](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/panel-edp`, action `Add`, intent to
-  recognize the BOE NV140FHM-T0A panel.
-- **1.2 Record:** `git show` identified four trailers. `Signed-off-by:
-  Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>`, `Reviewed-
-  by: Douglas Anderson <dianders@chromium.org>`, `Signed-off-by: Douglas
-  Anderson <dianders@chromium.org>`, and the `Link:` to the [original su
-  bmission](https://patch.msgid.link/20260910030432.1009658-1-
-  terry_hsiao@compal.corp-partner.google.com). There are no `Reported-
-  by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailers.
-- **1.3 Record:** The body supplies a raw EDID. It gives no observed
-  failure, reproduction steps, or affected kernel version. I decoded the
-  manufacturer bytes `09 e5` as BOE and the little-endian product bytes
-  `ea 38` as `0x38ea`. Both 128-byte EDID blocks pass their checksums.
-- **1.4 Record:** This is an explicit device-ID addition. Its additional
-  effect is visible in the local driver, where a missing table entry
-  triggers a warning and fallback timing. [Generic
-  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:820)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `bpf, mips`. Action `Add`. The stated intent
+is to implement native code generation for unconditional BSWAP. |
+| 1.2 Tags | `Signed-off-by: Johan Almbladh
+<johan.almbladh@anyfinetworks.com>` and `Signed-off-by: Alexei
+Starovoitov <ast@kernel.org>`. The `Link` trailer points to the
+[original submission](https://patch.msgid.link/20260925231932.1063678-2-
+johan.almbladh@anyfinetworks.com). These are the complete trailers. |
+| 1.3 Body | The author identifies a missing eBPF v4 instruction in the
+MIPS JIT and reports interpreter fallback. The message gives no kernel
+release, crash, or individual user report. |
+| 1.4 Hidden fix | The subject describes added support. The local
+runtime establishes a functional consequence beyond the reported
+fallback: configurations that require JIT compilation reject the program
+load. [JIT requirement](/home/sasha/linux-cve/kernel/bpf/core.c:130) ·
+[Load failure](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
 
-### Phase 2 — Diff and behavior
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat --patch` reports **one insertion
-  and zero deletions** in `drivers/gpu/drm/panel/panel-edp.c`. The sole
-  hunk modifies the static `edp_panels[]` table. It changes no function.
-- **2.2 Record:** Before the patch, a successful EDID read for this ID
-  finds no entry. The probe warns, sets `unprepare = 2000` and `enable =
-  200` milliseconds, and returns success. With the row present, the
-  probe copies `delay_200_500_e50`, which sets `hpd_absent = 200`,
-  `unprepare = 500`, and `enable = 50` milliseconds. [Fallback and
-  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755) ·
-  [Selected profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:1787)
-- **2.3 Record:** The mechanism is a missing hardware identifier in the
-  power-sequencing lookup. The new row supplies a name and delay
-  profile. Display modes continue to come from EDID. [Entry
-  definition](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:1929)
-- **2.4 Record:** The row is in vendor/product sort order, and its ID
-  matches the supplied bytes. The change is surgical. The residual risk
-  is whether the shorter delays suit this physical panel under repeated
-  power cycles. The submission and review provide no timing
-  measurements.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `arch/mips/net/bpf_jit_comp32.c` and
+`arch/mips/net/bpf_jit_comp64.c` each gain four lines in `build_insn()`.
+Eight insertions, zero deletions, two backend implementations of the
+same operation. |
+| 2.2 Hunk behavior | On MIPS32, opcode `BPF_ALU64 \| BPF_END` goes from
+the unknown-opcode path to `emit_bswap_r64(ctx, dst, imm)` on a register
+pair. On MIPS64, the same change dispatches to the native 64-bit
+register helper. Both hunks affect compilation during program load.
+[MIPS32 dispatch](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp32.c:1634) · [MIPS64
+dispatch](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp64.c:803) |
+| 2.3 Mechanism | This is an opcode-dispatch omission. The verifier
+accepts widths 16, 32, and 64. The ISA specifies an unconditional swap
+for the `ALU64` encoding, so the new case correctly bypasses the host-
+endian test used by the adjacent conversion instructions.
+[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:19282) · [ISA
+definition](/home/sasha/linux-
+cve/Documentation/bpf/standardization/instruction-set.rst:438) |
+| 2.4 Quality | Both backends already use the selected helper for byte
+swapping. Each local helper is byte-identical to its counterpart in the
+candidate’s upstream parent. The verifier limits the immediate to the
+widths those helpers implement. Regression risk is low. |
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 — Git history
 
-- **3.1 Record:** Line-limited `git blame` attributes the adjacent BOE
-  rows to `d4ae726fc080` and the generic lookup, fallback warning, and
-  reused timing profile to `5540cf8f3e8d`. Ancestry checks place that
-  infrastructure’s first release at v5.16 and confirm it is in `HEAD`.
-  The new model’s omission has no identifiable introducing commit.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** The last 20 file commits include other independent
-  panel IDs, a timing adjustment, and I²C adapter fixes. Comparing the
-  candidate’s parent with local `HEAD` found just three unrelated panel
-  rows of difference in this file. None supplies a prerequisite.
-- **3.4 Record:** An author-filtered panel history shows Terry Hsiao
-  repeatedly contributed panel identities and timing corrections,
-  including the adjacent BOE IDs in `d4ae726fc080` and a related BOE
-  model in `a58ff7da4835`.
-- **3.5 Record:** Path-limited history searches and inspection of the
-  local definitions confirmed that `EDP_PANEL_ENTRY`,
-  `find_edp_panel()`, and `delay_200_500_e50` are present. The candidate
-  stands alone.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the adjacent endian cases to
+`eb63cfcd2ee8` on MIPS32 and `fbc802de6b10` on MIPS64, both first
+released in v5.16. The support gap began in v6.6, when `0845c3db7bf5`
+introduced unconditional BSWAP in the verifier and interpreter. That
+commit is an ancestor of local `HEAD`. |
+| 3.2 Fixes trailer | The candidate has no `Fixes` trailer. The
+introduction above was established from the interpreter change and
+release-tag ancestry. |
+| 3.3 Related changes | Local history includes `8110ba0977787`, which
+corrected zero extension for 16- and 32-bit swaps on older MIPS64 CPUs.
+The corrected helper is present. The candidate was submitted as patch 1
+of 2. |
+| 3.4 Author | Johan Almbladh is a listed MIPS BPF JIT maintainer,
+authored both backend introductions, and authored the MIPS64 zero-
+extension fix. Alexei Starovoitov is a listed BPF core maintainer and
+the candidate’s committer. [MIPS JIT maintainers](/home/sasha/linux-
+cve/MAINTAINERS:4851) · [BPF core maintainers](/home/sasha/linux-
+cve/MAINTAINERS:4918) |
+| 3.5 Dependencies | The existing local emitters supply everything the
+new cases call. Upstream signed-division work changed an adjacent call’s
+arguments, which affects textual patch context. Neither that work nor
+the companion jump patch is required to compile the backport. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig -c 45c7da8b15f6` matched the submission by
-  patch ID. `b4 dig -a` found one revision, v1. I read the two messages
-  retrieved by `b4 dig -m`. Douglas Anderson gave `Reviewed-by` and
-  identified the patch as `[1/1]`. His reply contains no objection,
-  change request, stable nomination, or hardware-test result. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/10/237) ·
-  [Review reply](https://lists.openwall.net/linux-
-  kernel/2026/09/10/2461)
-- **4.2 Record:** `b4 dig -w` confirmed that Douglas Anderson, Neil
-  Armstrong, Jessica Zhang, `dri-devel`, and `linux-kernel` received the
-  patch. Local `MAINTAINERS` lists Anderson as the generic eDP reviewer
-  and Armstrong as a DRM panel maintainer. Anderson supplied the review.
-  [Generic eDP entry](/home/sasha/linux-cve/MAINTAINERS:8139) · [DRM
-  panel entry](/home/sasha/linux-cve/MAINTAINERS:9082)
-- **4.3 Record:** The commit link leads to the submission. Neither
-  message reports a black screen, failed resume, crash, or number of
-  affected users. A model-and-symptom archive search surfaced pull
-  summaries and did not establish a separate bug report.
-- **4.4 Record:** The revision search, author/subject search, and
-  `[1/1]` review reply agree that this was a single patch. No companion
-  change was identified.
-- **4.5 Record:** The original thread contains no stable-specific
-  discussion. Direct archive searches returned HTTP errors, and the web
-  search did not establish a separate stable discussion. The wider
-  stable-list history is **unverified** and has no weight in the
-  verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID. Its
+revision search found v1 only. The retrieved thread contains the cover
+letter and two patches, with no reviewer objection or stable nomination.
+The author reported zero `test_bpf` failures across 12 QEMU targets
+covering MIPS32 and MIPS64, r1/r2/r6, and both byte orders. The tested
+configuration included the series and an additional MEMSX patch. [Series
+cover letter](https://lore.kernel.org/bpf/20260925231932.1063678-1-
+johan.almbladh@anyfinetworks.com/) |
+| 4.2 Review recipients | `b4 dig -w` confirmed that the submission
+included MIPS JIT co-maintainer Paul Burton, BPF maintainers Alexei
+Starovoitov and Daniel Borkmann, and the BPF, Linux MIPS, and kernel
+mailing lists. The thread contains no independent `Reviewed-by` or
+`Tested-by`. |
+| 4.3 Bug report | The commit link resolves to the patch submission. The
+retrieved thread supplies author testing but no separate bug report or
+affected-user count. |
+| 4.4 Series context | Patch 2, `f4f496decae1`, implements `JMP32_JA`.
+Its diff concerns jump handling. The isolated BSWAP backport built
+without it or MEMSX. [Companion patch](https://lore.kernel.org/bpf/20260
+925231932.1063678-3-johan.almbladh@anyfinetworks.com/) |
+| 4.5 Stable discussion | Exact-subject searches returned no match on
+the stable list. A broader MIPS byte-swap search found discussion of the
+separate MIPS64 zero-extension fix. I found no stable-specific technical
+objection to this candidate. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function changes. With semcode unavailable, I used
-  `git grep` and read the definitions and call sites for the table’s
-  consumer, `find_edp_panel()`, and its caller,
-  `generic_edp_panel_probe()`.
-- **5.2 Record:** The generic path runs from
-  `panel_edp_dp_aux_ep_probe()` through `panel_edp_probe()` for an `edp-
-  panel` firmware node, then through `generic_edp_panel_probe()` to
-  `find_edp_panel()`. The platform probe explicitly skips the generic
-  match. [Driver probe paths](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:2239)
-- **5.3 Record:** The generic probe powers the panel, reads the EDID
-  base block, extracts the ID, and looks up the table.
-  `find_edp_panel()` tries identity matching first, then vendor/product
-  ID. Thus the numeric ID suffices even without a matching monitor-name
-  descriptor. [Table lookup](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:2211) · [EDID match
-  implementation](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:5580)
-- **5.4 Record:** Device probing reaches the warning. Later,
-  `panel_edp_prepare_once()` enforces the minimum interval since power-
-  off, and `panel_edp_enable()` consumes the enable delay. This explains
-  why the fallback matters during display power transitions. I found no
-  direct unprivileged syscall trigger for the identification path.
-  [Power-on wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:462) · [Enable delay](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:562)
-- **5.5 Record:** Nearby BOE models NT140WHM-T05 (`0x0b85`) and
-  NV140FHM-N40 (`0x0c6f`) already use this exact profile. Other BOE rows
-  use different delays, which makes the exact product match important.
-  [BOE table entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:2067)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The modified function is `build_insn()` in each
+backend. The MIPS networking Makefile selects the implementation for the
+configured word size. [Backend selection](/home/sasha/linux-
+cve/arch/mips/net/Makefile:4) |
+| 5.2 Callers | The shared `build_body()` calls `build_insn()` for each
+instruction and propagates a negative return. `bpf_int_jit_compile()`
+calls `build_body()` and returns the program without setting `jited`
+when that pass fails. [Caller](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp.c:871) · [Compilation failure
+path](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:941) |
+| 5.3 Callees | For 16- and 32-bit swaps, MIPS32 clears the upper
+register and MIPS64 zero-extends the result. Each backend has an
+existing full-width swap implementation for 64 bits. [MIPS32
+helper](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp32.c:599) ·
+[MIPS64 helper](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp64.c:274) |
+| 5.4 Userspace reachability | The ordinary single-program path is
+`BPF_PROG_LOAD` → `bpf_prog_load()` → `bpf_check()` →
+`__bpf_prog_select_runtime()` → `bpf_prog_jit_compile()` → MIPS JIT.
+Runtime selection returns `-ENOTSUPP` when JIT compilation is required
+and `jited` remains clear. This error propagates to the loader. [Load
+entry](/home/sasha/linux-cve/kernel/bpf/syscall.c:6410) · [Verifier
+handoff](/home/sasha/linux-cve/kernel/bpf/verifier.c:21746) · [Runtime
+decision](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
+| 5.5 Similar patterns | The local x86 JIT routes the unconditional
+encoding to its byte-swap implementation. The local interpreter
+explicitly implements all three widths. Both corroborate the MIPS
+dispatch change. [x86 JIT](/home/sasha/linux-
+cve/arch/x86/net/bpf_jit_comp.c:2197) · [Interpreter](/home/sasha/linux-
+cve/kernel/bpf/core.c:2141) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile confirms `7.3.6`. `git grep` at `HEAD`
-  found neither `0x38ea` nor `NV140FHM-T0A` in the driver. The generic
-  fallback is present. [Kernel version](/home/sasha/linux-
-  cve/Makefile:2)
-- **6.2 Record:** The original diff passed `git apply --check --index`
-  without adjustment. I also applied it to a temporary copy of the local
-  source. A before/after check using the submitted EDID found zero
-  matching rows before and one afterward. The patched driver object
-  compiled against the prepared v7.3.6 tree with OF and DP AUX enabled
-  for that compilation, since the workspace `.config` disables OF.
-  Inspection of the compiled table confirmed exactly one encoded
-  `0x09e538ea` entry pointing to `NV140FHM-T0A` and the expected
-  200/500/50 ms profile. This was an object build and data check,
-  without a hardware run.
-- **6.3 Record:** A path-limited history search for the model and ID
-  found no equivalent fix. Direct table inspection confirms the missing
-  match. The tracked driver source remained unchanged during
-  verification.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both backend files and their swap helpers exist. Both
+dispatch switches lack opcode `0xd7`. |
+| 6.2 Backport difficulty | Plain `git apply --check` rejected both
+upstream hunks because of the adjacent arithmetic calls. A three-way
+merge resolved both files cleanly. I verified that its output adds
+exactly the intended four lines per file, refreshed the patch context,
+and cross-compiled both resulting objects. [Verified v7.3.6
+patch](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch) |
+| 6.3 Related fixes | The local MIPS64 zero-extension fix corrects the
+value emitted by the helper. Inspection of the switches and path-limited
+history confirmed that the unconditional instruction still cannot reach
+that helper in this checkout. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** by reach. This change affects a
-  specific display panel handled by `CONFIG_DRM_PANEL_EDP`. The driver
-  depends on OF, backlight support, and power management. [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/Kconfig:1248)
-- **7.2 Record:** `git log -20` limited to `drivers/gpu/drm/panel/`
-  shows active maintenance, including device additions, delay
-  corrections, and a November dependency fix.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
+change is confined to the architecture-specific MIPS eBPF JIT. Its load
+failure matters to users of that backend. |
+| 7.2 Activity | The last 20 local `arch/mips/net` history entries
+include the MIPS64 byte-swap correction, a MIPS32 jump correction, JIT
+interface updates, and CPU errata work. The backends remain maintained.
+|
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems using the BOE
-  NV140FHM-T0A through the generic eDP driver. The match is specific to
-  BOE product `0x38ea`.
-- **8.2 Record:** The condition is deterministic when generic probe
-  successfully reads that EDID. The warning occurs at probe. Subsequent
-  power transitions use the selected timing values. The 500 ms
-  `unprepare` value is a **minimum interval since power-off**, so the
-  change does not imply a fixed 1.5-second saving on every resume.
-- **8.3 Record:** **MEDIUM** severity. The code establishes a kernel
-  warning and unnecessarily conservative delays for a known panel. Probe
-  continues. A display outage, data loss, or security impact is
-  unverified.
-- **8.4 Record:** **Moderate benefit for affected hardware, low
-  regression risk.** The row removes a predictable warning and reduces
-  the configured enable wait from 200 to 50 ms. Exact-ID matching
-  confines the timing change. On-device verification of those waits is
-  the remaining material uncertainty.
+| Step | Record: |
+|---|---|
+| 8.1 Population | MIPS32 and MIPS64 systems using the eBPF JIT. MIPS
+selects `HAVE_EBPF_JIT` when `CPU_MICROMIPS` is disabled. I confirmed
+that both tested MIPS configurations accept
+`CONFIG_BPF_JIT_ALWAYS_ON=y`. [MIPS Kconfig](/home/sasha/linux-
+cve/arch/mips/Kconfig:71) · [BPF Kconfig](/home/sasha/linux-
+cve/kernel/bpf/Kconfig:58) |
+| 8.2 Trigger | An otherwise valid program reaches the JIT with an
+unconditional BSWAP. The failure is deterministic. An unprivileged
+caller can reach this path with an allowed program type, such as a
+socket filter, when system policy permits unprivileged BPF. Deployment
+frequency is unknown. [Load permission checks](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) |
+| 8.3 Severity | **MEDIUM.** An affected program cannot load when the
+JIT is mandatory. With an available interpreter and fallback permitted,
+it can still execute with the specified byte-swap semantics. The
+evidence establishes a load failure and loss of native execution. |
+| 8.4 Risk–benefit | **High benefit for affected JIT-required loads, low
+regression risk.** The patch restores a valid operation through tested
+emitters and changes dispatch for one opcode. That functional benefit
+justifies the small backport. |
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the checksummed EDID,
-  the verified local warning path, the existing timing profile,
-  subsystem review, clean application, and compiled-table check. The
-  limitations are the lack of a documented hardware timing test and the
-  absence of a reported severe failure. Wider stable-list history is
-  inconclusive.
-- **9.2 Record:** The requested criteria evaluate as follows.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** deterministic load failure, existing ISA
+semantics, corrected local helpers, author-reported QEMU coverage, and
+successful local cross-compilation. **Against:** architecture-specific
+reach, working fallback for eligible programs, and minor context drift.
+**Unverified:** field prevalence and runtime execution of this isolated
+backport on v7.3.6 hardware or QEMU. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Verified dispatch
+and helper semantics, upstream emulation results, and local builds. **2.
+Real user-visible bug — PASS.** A valid program load can fail. **3.
+Important issue — PASS.** A supported JIT-required configuration loses
+the ability to load affected programs. **4. Small and contained —
+PASS.** Eight insertions in two backend switches. **5. No new feature or
+API — PASS.** The userspace opcode and its meaning already exist in this
+tree. **6. Applies locally — PASS.** The context-adjusted patch passes
+`git apply --check` and builds. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception category is needed. The ordinary
+functional-fix criterion applies. |
+| 9.4 Decision basis | Restoring successful program loads on JIT-
+required MIPS kernels is sufficient reason to backport the two dispatch
+cases independently. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS for the ID mapping | The submitted
-EDID resolves to the intended row and profile in the compiled object.
-Physical timing remains unverified. |
-| Fixes a real issue affecting users | PASS | The local driver warns and
-selects fallback waits for this identifiable panel. |
-| Fixes a serious failure | FAIL | The verified effects are a warning
-and longer delays. |
-| Small and contained | PASS | One row, one file, zero deletions. |
-| No new feature or API | PASS | Uses the existing device table,
-matching logic, and timing profile. |
-| Applies to this tree | PASS | Clean index applicability check and
-successful patched-object build. |
+### Verification
 
-- **9.3 Record:** The **device-ID exception** applies directly. The
-  checked-out stable rules explicitly accept a patch that “just add[s] a
-  device ID.” [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The verified device identity, concrete improvement to
-  probe behavior, and isolated one-line change justify the backport to
-  v7.3.6.
+- **Phase 1.** Located the exact subject on `origin/master` and
+  inspected the commit object, body, author, committer, and trailers
+  with `git show`.
+- **Phase 2.** Inspected the diff, both local switches, both swap
+  helpers, the shared narrow-width emitter, the verifier’s width check,
+  and the ISA definition. The candidate adds four lines per file.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, `git show` on the ISA and helper fixes, and `git
+  merge-base --is-ancestor` against release tags and `HEAD`. Checked
+  maintainer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then fetched the
+  full three-message thread with `b4 mbox`. Direct web fetches failed,
+  but the retrieved mbox supplied the submissions and test report.
+  Queried the stable archive by exact subject and broader terms. The
+  local `lib/test_bpf.c` and the candidate revision each contain eight
+  unconditional BSWAP test cases. [Local test cases](/home/sasha/linux-
+  cve/lib/test_bpf.c:8137)
+- **Phase 5.** Semcode was unavailable. Traced callers, error
+  propagation, interpreter handling, and sibling backend dispatch
+  directly in the local source.
+- **Phase 6.** Confirmed the exact kernel tag and Makefile version.
+  Tested the original diff, reduced-context application, and three-way
+  merging on temporary copies. Verified the merged files byte-for-byte
+  against the copies used to build. The refreshed patch passed `git
+  apply --check --whitespace=error`.
+- **Phase 7.** Checked the architecture Makefile, `MAINTAINERS`, and the
+  last 20 path-limited subsystem history entries.
+- **Phase 8.** Verified the syscall permission gates and JIT-required
+  error path. Enabled `BPF_JIT_ALWAYS_ON` in temporary configurations
+  derived from `econet_en751221_defconfig` and `loongson3_defconfig`.
+  Clang produced the patched big-endian MIPS32 and little-endian MIPS64
+  objects.
+- **Phase 9.** Applied the local stable rules to the verified load
+  failure, exact diff, and test evidence. The local checks cover
+  compilation. Runtime coverage comes from the author’s combined-series
+  QEMU tests.
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/mips/net/bpf_jit_comp32.c | 4 ++++
+ arch/mips/net/bpf_jit_comp64.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index bfb49b647b961..b66751df502c4 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2084,6 +2084,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3879, &delay_200_500_e80, "NT116WHM-N21"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388b, &delay_200_500_e80, "NV116FH1-M31"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388c, &delay_200_500_e80, "NV116FH1-M30"),
-+	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
- 
- 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1130, &delay_200_500_e50, "N116BGE-EB2"),
- 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1132, &delay_200_500_e80_d50, "N116BGE-EA2"),
+diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
+index 15a2a153dc873..c181cdc83f8fe 100644
+--- a/arch/mips/net/bpf_jit_comp32.c
++++ b/arch/mips/net/bpf_jit_comp32.c
+@@ -1631,6 +1631,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+ 		emit_divmod_r64(ctx, dst, src, BPF_OP(code));
+ 		break;
++	/* dst = bswap(dst) */
++	case BPF_ALU64 | BPF_END:
++		emit_bswap_r64(ctx, dst, imm);
++		break;
+ 	/* dst = htole(dst) */
+ 	/* dst = htobe(dst) */
+ 	case BPF_ALU | BPF_END | BPF_FROM_LE:
+diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
+index 6681ccac9dd9e..ce5f0a82288a2 100644
+--- a/arch/mips/net/bpf_jit_comp64.c
++++ b/arch/mips/net/bpf_jit_comp64.c
+@@ -800,6 +800,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+ 		emit_alu_r64(ctx, dst, src, BPF_OP(code));
+ 		break;
++	/* dst = bswap(dst) */
++	case BPF_ALU64 | BPF_END:
++		emit_bswap_r64(ctx, dst, imm);
++		break;
+ 	/* dst = htole(dst) */
+ 	/* dst = htobe(dst) */
+ 	case BPF_ALU | BPF_END | BPF_FROM_LE:
 -- 
 2.53.0
 
