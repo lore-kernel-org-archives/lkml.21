@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873818;
-	b=1VyuyfTHJj4LtSs2tnod3495pQSfrSN9PScmCknc4uDKs14/2OZbYKcqlPTAQ5oiBMZq
-	 yYQyhjlkZGmggP8dDLfO4AXdNuTLcxqfcX8QZ4YccBwmtJq4xEFV9lr1/mhO3ZOyACIDw
-	 zVHcBaEfChARU6njCFRBCKP/Lbfsd2TewqjDyL2MptDpUPotWF9wT16ykjaWIqfONwcJP
-	 x+p49zc2ci7oEsRF91CTBAYpy5qyMel/gOiHYsROxznnoYX3Y3iZ00gVwDwNOIbbhLbEr
-	 +wuic6gGF6EKVIou1Ii/EfyMfZ7ITe3aJxvHa732NYQyzKkWiL0unF+UxeXv9XmrnVg==
+	t=1797873809;
+	b=w8p5r0nNLtrF5qms/ACYj+h6bEsxOnu3aF5hVdog49r5T6QaFVrhwJvGBcPBbyhN8Ft3
+	 FGtg8Y6bxs8dUYgjlOAWz206gUuDEn6PIPM0ngDBQiWQtbhDOwdJf2f8/nzbpcLew/F4s
+	 VDsz4Ks4spvef1g66vwKyi83gzaJC+U8sULq4HG1p3W7pgn/b2JvQ6VVCV/IzJAAk+62D
+	 sI5Ourq23gHN0Sp6rFiQShAChfiIwl3lBfC1gvg0QQ8U59Bub6dMnASTBY/pvyC2kB9Yc
+	 RrGYlrAvS97qmmyWBqqFvXrJLBiD7Lpn181DXPKnxNxQjR8m3JC8hHYEvANmiJD9EMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873809;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+Hluo4YGznh/Xbe4Pmu9dNFbziucz/HZO1UK2aDNv1Q=;
-	b=D0DadfEIXqe8Kbmme8OMWofRydAMaGOegf6k0YuMmnkj/kcaNwgzla04PPSaDxoxajRs
-	 wWJ9k1CmuSMsjsdFTOdYubNBxwb/EMM80jZotp5PQPxKRMw4T/VkZi5/QuF+/IEK4WUED
-	 B8XMnXzFivapaW5UdbNv0UsZE26JVWPsD/V6EpiTyuyacdk2PnhNtmyRICQYfobkFGI/d
-	 E2QWb8lxcW9aZUjacCbN60rniF6efwcgQFLF3MpwiZK8ceOvKSEHlMsVZeXoe6EkVZ+N/
-	 /U9/rrkESABrJTNIs8lbJQOecGiOvsWBTdQDqgAKoW+v1hAeHsuOmOx8nC7c7yF11lQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=xjcyISVJpKqdMzOTNvxv80DmYpyhBtBDc+QC+devr7I=;
+	b=kw0DZAeEGSGP4KI75uX0ZlQiWrf2psGrfTUqDDgJuNpcIoLX2tGNhOGhXY9+NW+D9Cd8
+	 t3hgWFKisqTtQV9w1sZAApHCI6b04wmat+hrmY7q0U/9+UwiNGcwxky5i+qY6x87dk5QN
+	 G9SiY02VpsntoQrjb05yPCMjwvVvSfhcNy72166PpgUanVJEtL5cXKNdik22GPdUXeTuc
+	 /cSpfVo9GsDUQPrdOJPUc1VwQVdUaIXzPWNPrlDudsXIV1g7eglLAW5U508DRVmHpkx7b
+	 TL0D6/UQVgL5XX97BADX+wgcnJnGS79+vtCYSPULygrlC4mxhoOPnLMAyZcUWVMWCfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH1JT5md;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpy1YoOC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C569E60839E4;
-	Mon, 21 Dec 2026 17:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFFB60839C6;
+	Mon, 21 Dec 2026 17:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH1JT5md
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EF3A1F000DC;
-	Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpy1YoOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243E21F000D9;
+	Mon, 21 Dec 2026 17:23:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873818;
-	bh=+Hluo4YGznh/Xbe4Pmu9dNFbziucz/HZO1UK2aDNv1Q=;
+	s=k20260515; t=1797873809;
+	bh=xjcyISVJpKqdMzOTNvxv80DmYpyhBtBDc+QC+devr7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UH1JT5mdeg5wtx5ZROXwvbtHNMCy/JJnskJcMebnqSemjt+SQ1YI3pwrR8hYn/nBs
-	 ppNp1btTfwTBAiisHFZ+mMVFHG44kzkf7XQs4uXquJMbgnR5k7K2kS0jV8VayV3d1l
-	 jh9wIofFhG5UU0L0YqnVow73poAIaTdTJusJkU/v29gjSxxDBys7jhs42B1xYRpM+J
-	 V7ai1gvvN7GkGK8Z4k+SEu96DOXTzFXmo3wFZOIcx0msTRdttI8jF5M7WUvOV0Vobq
-	 qi5Wng7eHarOk9i0okpb+NdhI5NLZ+qAa9DzDsNEf6Me8RwPH2AE8vvCeiLdAv8x/V
-	 fo3mBL52ezb+w==
+	b=jpy1YoOCWRv+/4QI07KXBE6V6xHCxav9QWApujYkgtMHTZ+FnRfqQNO9vC421dZ9q
+	 8Rr37XAHsPnSiNvXEu/3xYXQLiZgkwdHR2UYtgRj005Wra+0IRDw35V0ZGuHy7WWkS
+	 XFF3QhXrFsfwsW1SeVOqxmv5t6wlBrh13hgfD/beHAp/GuoFlMTkeWOpJVYJbcJsYj
+	 EYt8hTGA6F/IsQoXyfE4/ctcj5B0rTomCyaLy2pop5uvkjg9JGunb1TBk1XHHHPGRa
+	 +EKkOCBn48+MP2IaCRloN4mI8dd/hjfqgS55K3c3E1hFVhD6qtAccAEPQI6kSK0Mlg
+	 Wren0SF7kDJdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vasant Hegde <vasant.hegde@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Akshata V Unkal <Akshata.VUnkal@amd.com>,
-	Nathan Blomquist <nblomquist@gmail.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Joerg Roedel <joerg.roedel@amd.com>,
+Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
+	Weijie Yuan <wy@wyuan.org>,
+	Alex Shi <alexs@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	joro@8bytes.org,
-	will@kernel.org,
-	iommu@lists.linux.dev,
+	src.res@email.cn,
+	corbet@lwn.net,
+	linux-doc-tw-discuss@lists.sourceforge.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] iommu/amd: Mark v2 page tables incoherent on Cezanne
-Date: Mon, 21 Dec 2026 11:54:13 -0500
-Message-ID: <20261221171316.1184659-338-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in programming-language.rst
+Date: Mon, 21 Dec 2026 11:54:08 -0500
+Message-ID: <20261221171316.1184659-333-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,429 +67,427 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vasant Hegde <vasant.hegde@amd.com>
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-[ Upstream commit 10bcc637f7a657725dd8bbcc2b30d027acee6f2d ]
+[ Upstream commit 948224c58c73f27490d789c1ddfc69f98b3ade7b ]
 
-DMA fails on Cezanne (family 19h, model 50h) when a device is placed in
-an IOMMU v2 paging domain due to missing coherency setting in IOMMU HW.
-The IOMMU walks v2 page tables without observing CPU writes still held
-in the cache. v1 PTEs have a Force Coherent bit, which the driver sets
-on every entry, but the v2 format has no equivalent bit, so v2 walks
-are not kept coherent.
+Localize mainland terms to Taiwanese Mandarin (內核→核心, 變量→變數,
+函數→函式, ...) and sync with the English original: drop the stale
+icc/architecture paragraph, switch to footnote-style references as in
+the English text, and add the Rust section, which now states Rust is
+supported (no longer experimental) per commit 9fa7153c31a3 ("rust:
+conclude the Rust experiment").
 
-Set PT_FEAT_DMA_INCOHERENT for v2 domains on this CPU so the generic
-page-table code clflushes table memory before the IOMMU reads it.
+update to commit 26a4cfaff82a ("Merge tag 'docs-7.0-2' of
+ git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux")
 
-Link: https://lore.kernel.org/linux-iommu/CACOV87VBwH+R3eSBEOuz8hk7OaT63+A9m6ipPSW5wt1VhHMFPg@mail.gmail.com/
-Cc: Mario Limonciello (AMD) <superm1@kernel.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Tested-by: Akshata V Unkal <Akshata.VUnkal@amd.com>
-Co-developed-by: Nathan Blomquist <nblomquist@gmail.com>
-Signed-off-by: Nathan Blomquist <nblomquist@gmail.com>
-Signed-off-by: Vasant Hegde <vasant.hegde@amd.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Tested-by: Nathan Blomquist <nblomquist@gmail.com>
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6081
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Signed-off-by: Alex Shi <alexs@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This 7.3 tree should take the Cezanne v2 coherency quirk. DMA domains
-that use AMD IOMMU v2 page tables on that CPU are walked from memory the
-IOMMU does not snoop, so devices fault or fail to come up. The fix is a
-small, tested CPU check that turns on the existing cache-flush path.
+**Backport `948224c58c73` to the checked-out Linux v7.3.6 tree.** Its
+Traditional Chinese guide tells readers that building with Clang
+requires third-party patches, omits the supported Rust configuration,
+and gives `pure` as the kernel attribute. The candidate corrects all
+three against this checkout. It applies cleanly. I found one cosmetic
+defect in the rendered page and verified a one-space correction for it.
+[Current translation](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/programming-
+language.rst:14) · [English original](/home/sasha/linux-
+cve/Documentation/process/programming-language.rst:6)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [iommu/amd] [Mark] [v2 page tables incoherent on
-Cezanne (family 19h, model 50h)]. The subject is a hardware workaround,
-not a new feature.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `docs/zh_TW: process`. Action `localize`. The
+stated intent is to use Taiwanese Mandarin terminology and synchronize
+the programming-language guide with its English original. |
+| 1.2 Tags | `Reviewed-by: Weijie Yuan <wy@wyuan.org>` · `Assisted-by:
+Claude:claude-opus-5` · `Signed-off-by: Chen-Yu Yeh
+<chenyou910331@gmail.com>` · `Signed-off-by: Alex Shi
+<alexs@kernel.org>`. These are all the trailers. |
+| 1.3 Body | The author identifies the obsolete compiler paragraph,
+outdated reference style, and missing Rust section. The body names
+`9fa7153c31a3` for Rust support status and `26a4cfaff82a` as the English
+baseline. It gives no affected release range or runtime failure report.
+|
+| 1.4 Hidden fix | The subject understates the change. A reader
+consulting this page to choose a compiler gets factually incorrect Clang
+guidance. The diff also corrects the attribute spelling to `__pure`. |
 
-**Step 1.2.** Record:
-- Link: https://lore.kernel.org/linux-iommu/CACOV87VBwH+R3eSBEOuz8hk7OaT
-  63+A9m6ipPSW5wt1VhHMFPg@mail.gmail.com/
-- Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6081
-- Cc: Mario Limonciello (AMD), Alex Deucher
-- Tested-by: Akshata V Unkal (AMD), Nathan Blomquist (reporter)
-- Co-developed-by / Signed-off-by: Nathan Blomquist
-- Signed-off-by: Vasant Hegde, Joerg Roedel
-- Reviewed-by: Jason Gunthorpe, Mario Limonciello (AMD)
-- No Fixes: tag (expected for this review)
-- Upstream commit in this repo:
-  `10bcc637f7a657725dd8bbcc2b30d027acee6f2d` (committed 2026-11-27,
-  `v7.4-rc4-10`)
+### Phase 2 — Diff
 
-**Step 1.3.** Record: On Cezanne, placing a device in an IOMMU v2 paging
-domain breaks DMA. The IOMMU walks v2 page tables without seeing CPU
-writes that are still in cache. v1 PTEs have a Force Coherent bit, which
-this driver sets on every v1 table (`PT_FEAT_AMDV1_FORCE_COHERENCE` is
-force-enabled in `drivers/iommu/generic_pt/fmt/iommu_amdv1.c`). The v2
-format has no equivalent bit. The fix sets `PT_FEAT_DMA_INCOHERENT` so
-the generic page-table code `clflush`es table memory before the IOMMU
-reads it. The reporter's symptom, from the linked thread, is Navi GPU
-init failure (RX 6600 and RX 5500 XT on a Ryzen 5 5600G): IOMMU page
-faults, PSP firmware load failure, probe `-22`. Identity mapping works.
-Cache flushing passes; two `MFENCE`s without a flush still fail.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`Documentation/translations/zh_TW/process/programming-language.rst`,
+with 43 insertions and 55 deletions in one hunk. No functions change. |
+| 2.2 Before and after | The hunk adds translator credit, localizes the
+title and terminology, replaces the joint Clang/ICC caveat with a link
+to the Clang build guide, corrects `pure` to `__pure`, adds the Rust
+section covering `CONFIG_RUST`, `rustc`, edition 2021 and unstable
+features, and converts the reference list to named citations. |
+| 2.3 Mechanism | Documentation drift. The local Makefile selects Clang
+under `LLVM`, passes `-std=gnu11`, and uses `--edition=2021` for kernel
+Rust. The attribute header defines `__pure`.
+[Makefile](/home/sasha/linux-cve/Makefile:483) · [Compiler attribute
+definition](/home/sasha/linux-
+cve/include/linux/compiler_attributes.h:323) |
+| 2.4 Quality | All 11 citations resolve and match the English page’s
+URLs. The Clang guide link resolves. A focused Sphinx build exposed one
+blemish that produces no warning: the missing space between `用` and the
+opening backticks around `gcc` displays the backticks to readers. Adding
+that space restored code formatting in a second render. |
 
-**Step 1.4.** Record: This is an explicit hardware bug fix, not a
-disguised cleanup.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `390f915a12a66` introduced the translation, including the
+stale Clang wording and `pure` example. Ancestry brackets its first
+mainline release at v5.15. The English Clang correction,
+`905705a8fd432`, predates the translation. |
+| 3.2 Introducing commit | There is no `Fixes:` target. I followed both
+body references. `9fa7153c31a3` removed “experimental” from the English
+Rust description. Both it and `26a4cfaff82a` are ancestors of local
+`HEAD`. |
+| 3.3 Related changes | English commit `38484a1d0c505` removed the ICC
+paragraph and `0b02076f99533` added Rust. The local translation’s
+subsequent file history contains the GNU11 update and two email edits.
+The compiler paragraph survived those edits. |
+| 3.4 Author | The local `MAINTAINERS` file lists both author Chen-Yu
+Yeh and reviewer Weijie Yuan as Traditional Chinese documentation
+maintainers. The author’s path-limited history at the candidate includes
+companion updates to the email-client, licensing and other process
+guides. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:27795) |
+| 3.5 Dependencies | The English page at the cited baseline and at local
+`HEAD` has the identical Git blob. The existing LLVM label, Rust guide
+and Kconfig entry satisfy the page’s references independently of the
+companion patches. |
 
-**Step 2.1.** Record: One file, `drivers/iommu/amd/iommu.c`. About +16
-lines. New helper `amd_iommu_force_incoherent()`, and a feature-bit
-update inside `amd_iommu_domain_alloc_paging_v2()`. Single-file surgical
-change.
+### Phase 4 — Mailing lists
 
-**Step 2.2.** Record:
-- Before: every v2 domain is created with only
-  `PT_FEAT_X86_64_AMD_ENCRYPT_TABLES` plus a flush-range feature. No
-  cache flush of page-table memory.
-- After: on family `0x19` model `0x50` only, the domain also gets
-  `PT_FEAT_DMA_INCOHERENT`, and `domain->iommu.iommu_device` is set to
-  the allocating device so `pt_iommu_init()` accepts the feature
-  (`WARN_ON(!iommu_device)` returns `-EINVAL` otherwise).
-  `pt_iommu_zero()` keeps a caller-supplied `iommu_device`. Other CPUs
-  are unchanged.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
+to v3, patch 06/16. Its revision search found v1, v2 and v3. On v1,
+Weijie Yuan raised commit-message wrapping and supplied `Reviewed-by`.
+On v3, Yuan said the v2 issues had been resolved. The author reported
+building the translated HTML without new warnings. [Patch
+review](https://lore.kernel.org/all/amDY41uKaPWM0Vqj@wyuan.org/) · [v3
+cover letter and test report](https://lore.kernel.org/all/20260806181949
+.65648-1-chenyou910331@gmail.com/) · [v3 review
+conclusion](https://lore.kernel.org/all/anx4SPAL0Yx13xk5@wyuan.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Jonathan Corbet, Alex Shi,
+Dongliang Mu, Yanteng Si, Weijie Yuan, Hu Haowen, the author, `linux-
+doc` and `linux-kernel`. Yuan supplied the recorded review. [Original su
+bmission](https://lore.kernel.org/all/20260806181949.65648-7-
+chenyou910331@gmail.com/) |
+| 4.3 Bug report | The commit has no `Reported-by:` or bug-report link.
+The discrepancy is directly verifiable in the checkout. The number of
+affected readers is unknown. |
+| 4.4 Series | The cover letter identifies this as a per-document update
+within a 16-patch translation series. The page builds and its citations
+resolve without the series glossary or sibling edits. |
+| 4.5 Stable discussion | Searches of the stable archive for the
+filename and localization subject returned zero matches. I found no
+stable nomination or patch-specific objection in the retrieved
+discussion. |
 
-**Step 2.3.** Record: Hardware workaround / cache-coherency fix. On x86,
-`iommu_pages_flush_incoherent()` is `clflush_cache_range()` and does not
-use the device pointer for DMA mapping. Intel already sets
-`iommu_device` to the same `dev` argument when it enables
-`PT_FEAT_DMA_INCOHERENT`. The v2 format list in `iommu_x86_64.c` already
-allows that feature.
+### Phase 5 — Semantic analysis
 
-**Step 2.4.** Record: The change is obviously limited to one CPU model.
-Regression risk is low: non-Cezanne systems keep the old flags; Cezanne
-v2 maps pay for `clflush`, which is the behavior that makes DMA work.
-Jason Gunthorpe later asked for a viommu block if stage-2 is non-
-coherent and noted this may be missing BIOS programming. That extra
-restriction is not in the merged patch, and nothing in `v7.4` reverts or
-replaces this commit. The merged clflush itself matches what the
-reporter and AMD tested.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | None. The complete change is reStructuredText. |
+| 5.2 Callers | The documentation equivalent is the existing
+`programming-language` entry in the translated process index. [Process
+index](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/index.rst:33) |
+| 5.3 Callees | The page points readers to the English original, the
+LLVM build guide, compiler attributes, and the Rust guide. The local
+targets exist. The eight old reference labels occur only in the page
+being replaced. |
+| 5.4 Reachability | Readers can navigate from the translations index
+through Traditional Chinese → process → programming language. No
+syscall, boot, or device path executes this file. [Traditional Chinese
+index](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/index.rst:31) |
+| 5.5 Similar patterns | The local Simplified Chinese page also uses
+locale-prefixed citations and has a Rust section, though it still
+describes support as experimental. The English original establishes the
+correct wording for this checkout. [Simplified Chinese
+guide](/home/sasha/linux-
+cve/Documentation/translations/zh_CN/process/programming-
+language.rst:30) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `amd_iommu_domain_alloc_paging_v2()` comes from
-`789a5913b29c25` ("iommu/amd: Use the generic iommu page table",
-2025-11-05, `v6.18-rc3-20`). That commit is an ancestor of `v7.3.6`. v1
-force-coherence is older generic-PT behavior and is present here.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both the committed and working-tree translation match
+the candidate preimage `d2c64a5599e83`. The obsolete paragraph is
+present at lines 19–20. [Affected text](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/programming-
+language.rst:19) |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed on this
+checkout. No prerequisite patch or conflict resolution is needed. The
+optional one-space rendering correction is independent of applicability.
+|
+| 6.3 Equivalent fix | File history and direct content inspection
+confirm that the local translation still lacks the Clang correction, the
+`__pure` spelling and the Rust section. |
 
-**Step 3.2.** Record: No Fixes: tag. The user-visible spike the reporter
-bisected is `bf5bdfd1f8d4` ("iommu/amd: Force identity mode for selected
-GPUs only", committed 2026-09-24, described as `v7.3-rc4-4`). That
-commit is in `v7.4` and is not an ancestor of `v7.3`, `v7.3.6`, or
-`v7.3.10`. It narrows identity mapping so ordinary PASID-capable GPUs
-get a translated domain. It is not required for this patch to apply or
-to be correct.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: The v2 allocator, `PT_FEAT_DMA_INCOHERENT`, and
-`pt_iommu_zero()`'s preservation of `iommu_device` are already in
-`v7.3.6`. No follow-up fix to `drivers/iommu/amd/` between `10bcc637`
-and `v7.4` changes this logic. Standalone patch, not part of a numbered
-series.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
+component is the Traditional Chinese developer documentation. |
+| 7.2 Activity | The last 20 path-limited entries show ongoing
+translation and reference maintenance, including terminology and
+malformed-table fixes. This specific page has only four commits in local
+history. |
 
-**Step 3.4.** Record: Vasant Hegde is the AMD IOMMU developer who owns
-this driver. Joerg Roedel applied it. Jason Gunthorpe (IOMMU core) and
-Mario Limonciello (AMD) reviewed it. The reporter co-developed and
-retested it.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: Dependencies that this tree already has:
-`PT_FEAT_DMA_INCOHERENT`, `struct pt_iommu.iommu_device`,
-`pt_iommu_x86_64_init()` / `pt_iommu_zero()`, and
-`amd_iommu_domain_alloc_paging_v2()`. The patch applies to the `v7.3.6`
-function body as written. It does not depend on `bf5bdfd1f8d4`.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers of the Traditional Chinese process guide,
+particularly developers choosing a toolchain or looking up kernel
+attributes. |
+| 8.2 Trigger | Reading the existing page exposes the incorrect
+guidance. There is no configuration, privilege or timing requirement to
+read it. Readership frequency is unverified. |
+| 8.3 Severity | **LOW**. The demonstrated failure is misleading
+developer guidance. No failed build, crash, corruption or security
+impact was reported for this translation. |
+| 8.4 Trade-off | The benefit is accurate, release-specific build
+guidance. Runtime regression risk is negligible because the diff changes
+one document. The observed downside is cosmetic and has a verified one-
+space remedy. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: `b4 dig -c
-10bcc637f7a657725dd8bbcc2b30d027acee6f2d` found two messages, no later
-revision of the committed diff:
-- Bug report (2026-11-13): https://lore.kernel.org/linux-iommu/CACOV87VB
-  wH+R3eSBEOuz8hk7OaT63+A9m6ipPSW5wt1VhHMFPg@mail.gmail.com/
-- Patch (2026-11-20): https://lore.kernel.org/linux-
-  iommu/20261120152308.76894-1-vasant.hegde@amd.com/
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** three verifiable factual corrections,
+an exact local preimage, matching English baseline, maintainer review
+and successful rendering. **Against:** low severity, a literal markup
+blemish, and a large hunk for stable. **Unverified:** readership and any
+actual failed build attributable to the old text. Neither is needed to
+establish the documentation error. |
+| 9.2 Stable criteria | The six results appear below. |
+| 9.3 Exception | The requested documentation-fix exception applies. The
+compiler-support statement and attribute spelling give this patch value
+beyond terminology preferences. |
+| 9.4 Decision basis | The corrected guidance describes v7.3.6
+accurately and can be taken independently. That benefit outweighs the
+presentation defect and the hunk-size overrun for this single
+documentation page. |
 
-Jason's first reply (2026-11-20) gave Reviewed-by: "It seems OK to me
-otherwise," and asked whether anything else is accidentally non-
-coherent. His later reply (2026-11-23), after Vasant called it missing
-BIOS programming, said a BIOS update might fix it and that viommu should
-be blocked when stage-2 is non-coherent. Joerg still merged the original
-diff on 2026-11-27. No NAK. No explicit stable nomination in the fetched
-replies.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Correct and tested | **PASS** | The technical claims match local
+sources. The author reported a documentation build, and the focused
+local build passed. The `gcc` rendering caveat is cosmetic. |
+| 2. Real user-facing bug | **PASS** | The translation explicitly tells
+readers third-party patches are needed for Clang. The local build guide
+documents `make LLVM=1`. [LLVM instructions](/home/sasha/linux-
+cve/Documentation/kbuild/llvm.rst:29) |
+| 3. Important runtime or security issue | **FAIL** | Severity is low
+and confined to documentation. |
+| 4. Small and contained | **FAIL** on the literal size limit | Scope is
+one page, but the default unified hunk has 114 lines including context:
+43 added, 55 removed and 16 context. The local rule specifies 100
+including context. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 5. No new feature or API | **PASS** | Rust support and `CONFIG_RUST`
+already exist in this tree. [Kconfig](/home/sasha/linux-
+cve/init/Kconfig:2257) |
+| 6. Applies to the local tree | **PASS** | Exact preimage match and
+successful `git apply --check`. |
 
-**Step 4.2.** Record: `b4 dig -w` shows the report went to Joerg Roedel,
-Vasant Hegde, Suravee Suthikulpanit, and linux-iommu. The patch review
-thread includes Will Deacon, Robin Murphy, Mario Limonciello, and Alex
-Deucher.
+### Verification
 
-**Step 4.3.** Record: Real machines, not a theoretical report. Ryzen 5
-5600G (Cezanne, family 19h model 50h) plus Navi dGPUs. Failure is
-reproducible across flush on/off on one kernel. AMD's Akshata V Unkal
-also tested. The freedesktop AMDGPU item is the tracker the reporter and
-Mario cite. The wide failure the reporter hit started in 7.4-rc1 because
-that is when those GPUs stopped being forced into identity mode. The
-incoherent v2 walk itself is older.
-
-**Step 4.4.** Record: The committed patch is the single v1 from Vasant.
-Nathan's earlier mail was a diagnostic that enabled
-`PT_FEAT_DMA_INCOHERENT` for every AMD v2 domain and pointed
-`iommu_device` at the IOMMU PCI device. The merged version narrows the
-quirk to Cezanne and uses the endpoint `dev`, which is the same pattern
-Intel uses and is enough on x86 because the flush ignores the pointer.
-
-**Step 4.5.** Record: No stable-list discussion was retrieved. Lore
-returned 403 for one patch URL; the bug report and both Jason replies
-were fetched.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `amd_iommu_force_incoherent()` (new),
-`amd_iommu_domain_alloc_paging_v2()` (modified).
-
-**Step 5.2.** Record: `amd_iommu_domain_alloc_paging_v2()` is static and
-is called only from `amd_iommu_domain_alloc_paging_flags()`, which is
-`amd_iommu_ops.domain_alloc_paging_flags`. Callers:
-- Default DMA domain setup in `drivers/iommu/iommu.c`
-  (`__iommu_group_alloc_default_domain()`). If `dev->iommu->max_pasids`
-  is non-zero, it passes `IOMMU_HWPT_ALLOC_PASID`.
-- iommufd hardware page-table allocation, which can pass the same flag.
-
-`max_pasids` is set from `pci_max_pasids()` capped by the IOMMU
-(`dev_iommu_get_max_pasids()`). A PASID-capable PCI device on a GT-
-capable AMD IOMMU therefore requests a v2 domain whenever the core
-allocates a paging domain.
-
-**Step 5.3.** Record: The allocator calls `pt_iommu_x86_64_init()`. With
-`PT_FEAT_DMA_INCOHERENT`, map/unmap paths call
-`iommu_pages_flush_incoherent()` → `clflush_cache_range()` on x86.
-
-**Step 5.4.** Record: Reachable from device probe when a paging domain
-is chosen, and from iommufd. On this 7.3 tree the default for a PASID-
-capable device is still identity, unless memory encryption is on, SNP is
-on, or the device is untrusted:
-
-```3157:3180:drivers/iommu/amd/iommu.c
-static int amd_iommu_def_domain_type(struct device *dev)
-{
-        ...
-        if (pdev_pasid_supported(dev_data) &&
-            !cc_platform_has(CC_ATTR_MEM_ENCRYPT) &&
-            !amd_iommu_snp_en) {
-                return IOMMU_DOMAIN_IDENTITY;
-        }
-        return 0;
-}
-```
-
-That is the `v7.3.6` body. With SME, `iommu_subsys_init()` also forces
-translated mode, `def_domain_type()` returns 0, and the core then
-allocates a PASID-compatible domain, which this driver implements as v2.
-`amd_iommu=pgtbl_v2` likewise builds v2 domains for devices that are not
-pinned to identity. Those paths exist in 7.3 and do not get a coherent
-walk. The 7.4 GPU-policy change only made v2 the common case for
-discrete Navi GPUs; it did not create the broken allocator.
-
-**Step 5.5.** Record: Intel sets the same feature and the same
-`iommu_device = dev` pattern in `intel_iommu_domain_alloc_first_stage()`
-and `intel_iommu_domain_alloc_second_stage()`. v1 AMD tables force
-`PT_FEAT_AMDV1_FORCE_COHERENCE` instead, which v2 cannot express.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`, branch `autosel`. `v7.3.6` contains
-`amd_iommu_domain_alloc_paging_v2()` without the Cezanne check.
-`PT_FEAT_DMA_INCOHERENT` and the x86 `clflush` helper are present.
-Upstream `10bcc637` is not an ancestor of `v7.3` through `v7.3.10`. The
-bug was introduced with generic v2 tables in 6.18, which this tree
-includes.
-
-**Step 6.2.** Record: Clean apply. The `v7.3.6` insertion point is the
-same `cfg.common.features = BIT(PT_FEAT_X86_64_AMD_ENCRYPT_TABLES);`
-followed by the `amd_iommu_np_cache` test. No conflicting rewrite of
-that function in the 7.3 tags.
-
-**Step 6.3.** Record: No other Cezanne v2 coherency fix in `v7.3.6` or
-later 7.3 tags. `git log 10bcc637..v7.4 -- drivers/iommu/amd/` has no
-follow-up to this change.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: AMD IOMMU driver (`drivers/iommu/amd/`).
-Important: every DMA device behind that IOMMU, but the new behavior is
-limited to Cezanne v2 domains.
-
-**Step 7.2.** Record: Actively maintained. The v2 generic-PT conversion
-is in-tree since 6.18 and is the code this fix hooks.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific. Cezanne (Ryzen 5000 APUs such
-as the reported 5600G) when a device is given a v2 paging domain. On 7.3
-that is SME/SNP (the driver intentionally stops forcing identity),
-untrusted PASID devices, `amd_iommu=pgtbl_v2`, and iommufd PASID page
-tables. Default non-SME desktop GPUs stay in identity mode until the 7.4
-policy change, so the mass Navi regression the reporter bisected is not
-the 7.3 default.
-
-**Step 8.2.** Record: Trigger is "use a v2 domain on this CPU," which
-7.3 still does for the cases above. An unprivileged user does not need a
-special syscall; device probe and DMA setup hit it. iommufd is an
-additional userspace path.
-
-**Step 8.3.** Record: IOMMU page faults, device probe failure, and DMA
-that does not see the page tables the CPU wrote. Stale PTEs can also
-point DMA at the wrong page. Severity HIGH for machines that actually
-allocate v2 domains. v1 domains are unaffected because they set Force
-Coherent.
-
-**Step 8.4.** Record: Benefit is restoring DMA on broken silicon for
-every v2 domain this tree creates. Risk is a 16-line model check plus
-`clflush` on that one CPU. No API, no new driver, no lock change.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real DMA failure on shipping Cezanne silicon;
-mechanism matches v1's force-coherent bit and Intel's incoherent-table
-feature; patch is tiny; AMD and the reporter tested it; IOMMU
-maintainers merged it; every helper it uses is already in 7.3.6; it
-applies cleanly and does not depend on the 7.4 identity-policy commit.
-
-Against: the widespread "GPU dead since 7.4-rc1" regression needs
-`bf5bdfd1f8d4`, which is not in this tree, so most 7.3 Cezanne desktops
-still identity-map PASID GPUs and never enter
-`amd_iommu_domain_alloc_paging_v2()`. Jason asked for a viommu
-restriction and questioned a silicon-ID workaround for a BIOS miss; that
-extra restriction did not land. `clflush` costs extra cycles on Cezanne
-v2 maps.
-
-Unresolved: the freedesktop item body was not fetched beyond the lore
-summary; no stable-list thread was found.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Model check plus an existing
-   flush flag; two Tested-by tags; maintainer merge.
-2. Fixes a real bug that affects users? PASS. v2 domains on this CPU
-   fail DMA, and 7.3 still allocates those domains when identity mode is
-   not forced.
-3. Important? PASS. Device failure and bad DMA translations, HIGH on the
-   affected path. Not a universal 7.3 boot crash.
-4. Small and contained? PASS. One function, one CPU model.
-5. No new features or APIs? PASS. Uses `PT_FEAT_DMA_INCOHERENT`, which
-   this tree already implements.
-6. Applies to this tree? PASS. The pre-fix function and its callees are
-   in `v7.3.6`.
-
-**Step 9.3.** Record: Hardware quirk for one CPU model. That is an
-accepted stable category.
-
-**Step 9.4.** The 7.4 policy change made this hit every discrete Navi
-GPU, but the broken walk is already in this tree's v2 allocator. Leaving
-it out keeps SME, untrusted, `pgtbl_v2`, and iommufd PASID users on
-Cezanne failing in the same way. The patch does not need the 7.4 commit,
-does not change other CPUs, and is the fix that upstream shipped.
-
-Verification:
-- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
-  10bcc637f7a657725dd8bbcc2b30d027acee6f2d` and the local backport
-  `f7f9b6229f6e07`. Tested-by, Reviewed-by, Link, and Closes match the
-  prompt. No Fixes: tag.
-- [Phase 2] Diff is `drivers/iommu/amd/iommu.c` only:
-  `amd_iommu_force_incoherent()` plus `PT_FEAT_DMA_INCOHERENT` and
-  `iommu_device = dev` in `amd_iommu_domain_alloc_paging_v2()`.
-- [Phase 2] `pt_iommu_init()` returns `-EINVAL` on
-  `PT_FEAT_DMA_INCOHERENT` without `iommu_device`
-  (`drivers/iommu/generic_pt/iommu_pt.h`). `pt_iommu_zero()` restores a
-  pre-set `iommu_device`.
-- [Phase 2] x86 `iommu_pages_flush_incoherent()` is
-  `clflush_cache_range()` (`drivers/iommu/iommu-pages.h`), same at
-  `v7.3.6`.
-- [Phase 2] v1 force-enables `PT_FEAT_AMDV1_FORCE_COHERENCE`
-  (`drivers/iommu/generic_pt/fmt/iommu_amdv1.c`). v2 `iommu_x86_64.c`
-  allows `PT_FEAT_DMA_INCOHERENT` and has no force-coherent feature.
-- [Phase 2] Intel sets `dmar_domain->iommu.iommu_device = dev` next to
-  the same feature bit.
-- [Phase 3] `git blame` attributes the new lines to `f7f9b6229f6e07` and
-  the surrounding allocator to `789a5913b29c25`. `git merge-base --is-
-  ancestor 789a5913b29c25 v7.3.6` succeeded. `git describe` of that
-  commit is `v6.18-rc3-20-g789a5913b29c2`.
-- [Phase 3] `bf5bdfd1f8d4` is an ancestor of `v7.4` and not of `v7.3`,
-  `v7.3.6`, or `v7.3.10`. `10bcc637` is `v7.4-rc4-10` and is not an
-  ancestor of those 7.3 tags. No amd IOMMU follow-up between the fix and
-  `v7.4`.
-- [Phase 4] `b4 dig -c 10bcc637` and `-a` found the 2026-11-13 report
-  and the 2026-11-20 patch. Fetched the report, Jason's 2026-11-20
-  Reviewed-by, Jason's 2026-11-23 viommu/BIOS reply, and Mario's
-  Reviewed-by. One lore URL returned 403.
-- [Phase 5] `domain_alloc_paging_flags` is the AMD op.
-  `drivers/iommu/iommu.c` passes `IOMMU_HWPT_ALLOC_PASID` when
-  `dev->iommu->max_pasids` is set. `v7.3.6` `case
-  IOMMU_HWPT_ALLOC_PASID` returns `amd_iommu_domain_alloc_paging_v2()`.
-- [Phase 5] `v7.3.6` `amd_iommu_def_domain_type()` still returns
-  `IOMMU_DOMAIN_IDENTITY` for PASID devices unless SME, SNP, or the
-  device is untrusted.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is version 7.3.6. `v7.3.6:drivers/iommu/amd/iommu.c` has the
-  v2 allocator and does not have `amd_iommu_force_incoherent()`.
-- [Phase 6] `v7.3.6` `pt_iommu_zero()` preserves `iommu_device`. Default
-  `amd_iommu_pgtable` is `PD_MODE_V1` (`drivers/iommu/amd/init.c`).
-- [Phase 8] Reporter symptoms (IOMMU faults, PSP failure, probe -22;
-  flush passes; MFENCE-only fails) come from the fetched lore report,
-  not from an unverified bug tracker scrape.
-- UNVERIFIED: full freedesktop work-item text and any stable@ mailing-
-  list thread. Neither was used to decide.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` confirmed the hash, author, full body, two cited commits and four
+trailers. |
+| 2 | Inspected `git show --numstat`, the full hunk, and the local
+English page, Makefile, Kconfig, Rust source and attribute header. `git
+diff --check` passed. Compared all 11 citation definitions and URLs and
+inspected their HTML targets. Before-and-after focused Sphinx builds
+passed. A kernel-configured focused build reproduced the visible
+backticks, and a separately rendered one-space edit corrected them. The
+initial kernel-configured attempt required retrying with the temporary
+source under a directory named `Documentation`. |
+| 3 | Blamed both language pages, inspected the introducing and follow-
+up commits, bracketed the translation’s introduction with release
+ancestry checks, ran path-limited file and author histories, checked
+`MAINTAINERS`, and verified both body references with `git merge-base
+--is-ancestor`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, read the archived thread and
+retrieved the patch-specific v1 review with `lei`. Direct web fetch
+failed, one broader archive query returned HTTP 503, and the initial
+revision lookup timed out. The narrower archive queries and retried `b4
+-a` completed. The stable subject searches returned zero results. |
+| 5 | With no semcode tool available, searched the documentation
+indexes, old labels, new citation names and sibling translations.
+Inspected the actual LLVM label, Rust guide, and generated link
+destinations. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, committed
+and working-tree blob IDs, English baseline blob identity, local file
+history and forward patch application. The reviewed working-tree file
+was unchanged. |
+| 7 | Checked the last 20 translation-subsystem history entries and the
+complete local history of the affected page to distinguish subsystem
+activity from page-specific churn. |
+| 8 | Traced the documentation navigation path and checked the full
+changed-file inventory. These establish who encounters the text and
+bound the impact to documentation. Reader counts and downstream build
+failures remain unverified. |
+| 9 | Read the checkout’s stable rules and counted the unified hunk
+including context. Assessed the size overrun explicitly alongside the
+requested documentation exception. |
 
 **YES**
 
- drivers/iommu/amd/iommu.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../zh_TW/process/programming-language.rst    | 98 ++++++++-----------
+ 1 file changed, 43 insertions(+), 55 deletions(-)
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index e0fe635bf7c3b..48e95743673c2 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -2789,6 +2789,15 @@ static const struct iommu_domain_ops amdv2_ops = {
- 	.enforce_cache_coherency = amd_iommu_enforce_cache_coherency,
- };
+diff --git a/Documentation/translations/zh_TW/process/programming-language.rst b/Documentation/translations/zh_TW/process/programming-language.rst
+index d2c64a5599e83..a5466047b90c1 100644
+--- a/Documentation/translations/zh_TW/process/programming-language.rst
++++ b/Documentation/translations/zh_TW/process/programming-language.rst
+@@ -5,71 +5,59 @@
+ :Original: :ref:`Documentation/process/programming-language.rst <programming_language>`
+ :Translator: Alex Shi <alex.shi@linux.alibaba.com>
+              Hu Haowen <2023002089@link.tyut.edu.cn>
++             Chen-Yu Yeh <chenyou910331@gmail.com>
  
-+/*
-+ * Force a clflush on Cezanne (family 19h, model 50h) when the v2
-+ * page-table is enabled.
-+ */
-+static bool amd_iommu_force_incoherent(void)
-+{
-+	return boot_cpu_data.x86 == 0x19 && boot_cpu_data.x86_model == 0x50;
-+}
-+
- static struct iommu_domain *amd_iommu_domain_alloc_paging_v2(struct device *dev,
- 							     u32 flags)
- {
-@@ -2807,6 +2816,13 @@ static struct iommu_domain *amd_iommu_domain_alloc_paging_v2(struct device *dev,
- 	domain->iommu.nid = dev_to_node(dev);
+ .. _tw_programming_language:
  
- 	cfg.common.features = BIT(PT_FEAT_X86_64_AMD_ENCRYPT_TABLES);
+-程序設計語言
+-============
++程式語言
++========
+ 
+-內核是用C語言 :ref:`c-language <tw_c-language>` 編寫的。更準確地說，內核通常是用 :ref:`gcc <tw_gcc>`
+-在 ``-std=gnu11`` :ref:`gcc-c-dialect-options <tw_gcc-c-dialect-options>` 下編譯的：ISO C11的 GNU 方言
++Linux核心是用C程式語言 [zh_tw_c-language]_ 編寫的。更準確地說，核心通常使
++用``gcc`` [zh_tw_gcc]_ 編譯，並且使用 ``-std=gnu11``
++[zh_tw_gcc-c-dialect-options]_：這是 ISO C11 的 GNU 方言。``clang``
++[zh_tw_clang]_ 也得到了支援，詳見文件：
++:ref:`使用 Clang/LLVM 建置 Linux <kbuild_llvm>`。
+ 
+-這種方言包含對語言 :ref:`gnu-extensions <tw_gnu-extensions>` 的許多擴展，當然，它們許多都在內核中使用。
+-
+-對於一些體系結構，有一些使用 :ref:`clang <tw_clang>` 和 :ref:`icc <tw_icc>` 編譯內核
+-的支持，儘管在編寫此文檔時還沒有完成，仍需要第三方補丁。
++這種方言包含對C語言的許多擴展 [zh_tw_gnu-extensions]_，當然，它們許多都在核心
++中使用。
+ 
+ 屬性
+ ----
+ 
+-在整個內核中使用的一個常見擴展是屬性（attributes） :ref:`gcc-attribute-syntax <tw_gcc-attribute-syntax>`
+-屬性允許將實現定義的語義引入語言實體（如變量、函數或類型），而無需對語言進行
+-重大的語法更改（例如添加新關鍵字） :ref:`n2049 <tw_n2049>`
+-
+-在某些情況下，屬性是可選的（即不支持這些屬性的編譯器仍然應該生成正確的代碼，
+-即使其速度較慢或執行的編譯時檢查/診斷次數不夠）
+-
+-內核定義了僞關鍵字（例如， ``pure`` ），而不是直接使用GNU屬性語法（例如,
+-``__attribute__((__pure__))`` ），以檢測可以使用哪些關鍵字和/或縮短代碼, 具體
+-請參閱 ``include/linux/compiler_attributes.h``
+-
+-.. _tw_c-language:
+-
+-c-language
+-   http://www.open-std.org/jtc1/sc22/wg14/www/standards
+-
+-.. _tw_gcc:
+-
+-gcc
+-   https://gcc.gnu.org
+-
+-.. _tw_clang:
+-
+-clang
+-   https://clang.llvm.org
++在整個核心中使用的一個常見擴展是屬性（attributes）
++[zh_tw_gcc-attribute-syntax]_。屬性允許將實作定義的語義引入語言實體（如變
++數、函式或型別），而無需對語言進行重大的語法更改（例如添加新關鍵字）
++[zh_tw_n2049]_。
+ 
+-.. _tw_icc:
++在某些情況下，屬性是可選的（即不支援這些屬性的編譯器仍然應該產生正確的程式碼，
++即使其速度較慢或執行的編譯時檢查/診斷次數不夠）。
+ 
+-icc
+-   https://software.intel.com/en-us/c-compilers
++核心定義了偽關鍵字（例如， ``__pure`` ），而不是直接使用GNU屬性語法（例如,
++``__attribute__((__pure__))`` ），以檢測可以使用哪些關鍵字和/或縮短程式碼，
++具體請參閱 ``include/linux/compiler_attributes.h``
+ 
+-.. _tw_gcc-c-dialect-options:
+-
+-c-dialect-options
+-   https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
+-
+-.. _tw_gnu-extensions:
+-
+-gnu-extensions
+-   https://gcc.gnu.org/onlinedocs/gcc/C-Extensions.html
+-
+-.. _tw_gcc-attribute-syntax:
+-
+-gcc-attribute-syntax
+-   https://gcc.gnu.org/onlinedocs/gcc/Attribute-Syntax.html
+-
+-.. _tw_n2049:
+-
+-n2049
+-   http://www.open-std.org/jtc1/sc22/wg14/www/docs/n2049.pdf
++Rust
++----
+ 
++核心支援 Rust 程式語言 [zh_tw_rust-language]_，並可以透過設定選項
++``CONFIG_RUST`` 來啟用。Rust 程式碼使用 ``rustc`` [zh_tw_rustc]_ 編譯器在
++``--edition=2021`` [zh_tw_rust-editions]_ 選項下進行編譯。版本（Editions）是
++一種在語言中引入非後向相容的小型變更的方式。
 +
-+	if (amd_iommu_force_incoherent()) {
-+		cfg.common.features |= BIT(PT_FEAT_DMA_INCOHERENT);
-+		/* pt_iommu_init() rejects DMA_INCOHERENT without a device */
-+		domain->iommu.iommu_device = dev;
-+	}
++除此之外，核心中還使用了一些不穩定的特性 [zh_tw_rust-unstable-features]_。
++這些不穩定的特性將來可能會發生變化，因此，一個重要的目標是達到僅使用穩定特性
++的程度。
 +
- 	if (amd_iommu_np_cache)
- 		cfg.common.features |= BIT(PT_FEAT_FLUSH_RANGE_NO_GAPS);
- 	else
++具體請參閱 Documentation/rust/index.rst
++
++.. [zh_tw_c-language] http://www.open-std.org/jtc1/sc22/wg14/www/standards
++.. [zh_tw_gcc] https://gcc.gnu.org
++.. [zh_tw_clang] https://clang.llvm.org
++.. [zh_tw_gcc-c-dialect-options] https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
++.. [zh_tw_gnu-extensions] https://gcc.gnu.org/onlinedocs/gcc/C-Extensions.html
++.. [zh_tw_gcc-attribute-syntax] https://gcc.gnu.org/onlinedocs/gcc/Attribute-Syntax.html
++.. [zh_tw_n2049] http://www.open-std.org/jtc1/sc22/wg14/www/docs/n2049.pdf
++.. [zh_tw_rust-language] https://www.rust-lang.org
++.. [zh_tw_rustc] https://doc.rust-lang.org/rustc/
++.. [zh_tw_rust-editions] https://doc.rust-lang.org/edition-guide/editions/
++.. [zh_tw_rust-unstable-features] https://github.com/Rust-for-Linux/linux/issues/2
 -- 
 2.53.0
 
