@@ -1,113 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866011;
-	b=V1Gfqnwa9FJfrNzynYbs7xipoaH2zpF4mkpDWUAwYveukzkt6dnIPFDrYbr6MjiLWGSy
-	 BeIEwRqqSmlVSUmL7hRl/73wSuUL3N0bCFpHih+PmtV8iTWJD16C+pKiuqvhDjvNj8BOt
-	 4lhUdTVz3i2e8wAXFMnYubZJ3c41M07GBTaZNKUqV6QQ0m8mNMtfihU68VBhjKwL9+urN
-	 7S3IHY+Nq02f7zW4Kf/5WLYJlgx3WA900vGa+ECNnOyKk1Qo6UfMcJzyEbM1xM0fBVDVJ
-	 di3NSI6GdkcNAASp3YqZlWd1kjoaGvxh/IsQCu8EvwZSXTtcQFYyBEB9V4CYfugueBg==
+	t=1797866075;
+	b=1OcStAbGKUxiv3b99tVRJZxD65yB/uFgtSTYp8XgiwhLCooPvhPMeFo8MWGdDIb+jAzg
+	 aXH10kdaHgV6TR6sn8g+/S8cgkbBFesGhMxli0hO5v6gws/+55Zfnzjv+Syc6Fa9IbBHL
+	 4082RoCzwUq21/twI8DAlAcLZF0HhtpwCvUzKHrqIerQS7DWkQHhJbVrFNkBCAgCTTMpB
+	 ypUbPsI7N9PcQeM/Eu+xcT9QtY1px3b7yK5gNe3qAj/ARANe0gnGrulkxLsP9hbdM/E8z
+	 AoJQSNZ04ADEpNwCzu59vqCziWgFXnbfNN0QxqfiLs5UkBF1K6GzLbuO35gv9F0qKYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866011;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=4UGmLBmeU/s8OrzDP6ER+IRLeRLRvhZg6mT6FZfjoJKWYUZ3YZTNidWYzG88zko/odIp
-	 3aWRb1SNfbIhe3I//HhATwUZZX69ad0czfXhsRPc8TeRjpKqF9MEN4Twlb3jsaypxicH3
-	 UJ64s1O64pR7LKE0QjYPIe1adtSbp2guYgdBszkpS/NHKsC8qRJtw3ogdcrOFjVA9fxHm
-	 c9h6MxBpB0Jq+NVk4guxFdDFFVaGMd1HeuhAkRg6/3Nmfn8BZiYMoUrOQCXGOtcugvG+U
-	 v2NDS4pvJAj7kwTkhSl1e9dmwXmFkiE8cmTmo1b01DA9ExaakUBXP5z8KsXiPbICLig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866075;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=muotLtkfZwQ4QbYe4ha3h3ECq5YO5YXKoswT2fE5W0k=;
+	b=OSrI8+Aj6EAt+J8mo9/t9UfmcWXrv10PzauwWVzmAFsBbyCiyKhAw476iRhf0IRLVqGE
+	 Q/k7q9CwXUB5G6TivO23X/9IbIYIBUU6/pMyKJklepUbrLxdfMd1oos6wknk+vr9Fz5qA
+	 4D1bMtGfFM4+9iIUZ7zjVXlaflVkcKibAzxFn8YTqpvqdtQjuVZ49vSY5pGUKnScrXbKE
+	 XPTobsiv0I4HxGO+CfoqxAtB2QYD3TVyKOpZUCplqjh18B6hX/Ei/CEb2kAjMAhhkjzkM
+	 xsxDxknpm1a5k7yaDxrOKgh7D9r9HKMmymhmLWBB035RaRPEzJXDQdmHjLoaAS9fU6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uWJcMNAb;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=p5oXClhl;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rn9AT66l;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EUnO6HQM;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=FdxdcYIW;
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E26606A31A;
-	Mon, 21 Dec 2026 15:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E26606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F44B606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F44B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uWJcMNAb;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=p5oXClhl;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rn9AT66l;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EUnO6HQM
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 4852A226C9;
-	Mon, 21 Dec 2026 15:13:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797866007; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=uWJcMNAbZJKiMmSSBlrh2ursHTWyROGZ9JFmSkNKM7Jxz0/lafDgci2IwCLpwo3zENWvoh
-	Ok8/Kd9w2PwS2NSPEbbh8WReR68nwwYxin5j4LcTqlUsqdhCFdhIjlqEj0cyngvoC4KcSP
-	4FEkaqPZqJLOPdo8iAboUGAPb/7kVPI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797866007;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=p5oXClhluiu+8TEYoiNEMtDSMiJa8RZUBi5v8o32wyFn+eFAHM3pnibCdhs3JE2UEHDhN7
-	NVGuO+ildX4fh2Dg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=rn9AT66l;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EUnO6HQM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797866006; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=rn9AT66lmQNGg3z52N9AgZ7XSuaq5d3wbywJcaHEzFgqerLn6JDboAeTUKmfGqqvjjTSzE
-	/yYd9vTrY1S5aL6RnAzV7HbkNz1dFi5e/GeEZuaYdNjru0kAEGyd309l6KiOTbURu9fyCT
-	daf/m+l+i1O0jyrKJA3+wN+0oUnY0hw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797866006;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=EUnO6HQMFGhLBnHcsF0DvgztNuzyyTcZcTOzvu0qI4SGTkgVtBH7HSsfwanYbJVZDHlEdc
-	nDGRLWwUDL4PrzBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E9242134B1;
-	Mon, 21 Dec 2026 15:13:25 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id lW2INxVCKWuIPAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 15:13:25 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 839D3192644; Mon, 21 Dec 2026 16:13:25 +0100 (CET)
-Date: Mon, 21 Dec 2026 16:13:25 +0100
-From: Jan Kara <jack@suse.cz>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, "Liam R . Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
- rw_semaphore
-Message-ID: <crn57th4wt47bfd6njnehjcbbbdgrfywor3vthjsxlaek37juf@lubmu4v7gaoe>
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=FdxdcYIW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797866075; x=1829402075;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=muotLtkfZwQ4QbYe4ha3h3ECq5YO5YXKoswT2fE5W0k=;
+  b=FdxdcYIWCURcB4uqiLw4RKWh0O0c20Ku4vbza/R/DdPQKUI6vTEqs+vP
+   OS6rc9z+8XGV/PYTd8NfMgVXlfHVrezazUbdMBDTO9XZtbgXqI71868+k
+   Bky3v91e1LKB9zWRI0yegYXCQ7R5qhu0ATVmovPpv7vLCC5UWuIBe7ba/
+   /MrOuYc4pMbMptNOnxO2zJqDmmXBJdu2E4aRNRx9QoXWoNzguOYyZ4OPb
+   A2ykklUUkznALU0iWy4YGjXDgmws82/QIzXf9WD5nr9y8bslbPBpGIyZA
+   zsweNzG+goxmt+04jBBzuQ5B4HE9S0niQZ0eyWl0YKqj5pu9YVBQl39v6
+   g==;
+X-CSE-ConnectionGUID: pohHTA1AQMaoi5Iq14b5cw==
+X-CSE-MsgGUID: orDPMOtkRF+0lsyER2dldw==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37561703"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 15:14:32 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:9029]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 1251cdfb-ab90-425c-92a1-19b55076c8af; Mon, 21 Dec 2026 15:14:32 +0000 (UTC)
+X-Farcaster-Flow-ID: 1251cdfb-ab90-425c-92a1-19b55076c8af
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 15:14:32 +0000
+Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
+ (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 21 Dec 2026
+ 15:14:30 +0000
+From: Evangelos Petrongonas <epetron@amazon.de>
+To: Tejun Heo <tj@kernel.org>
+CC: Evangelos Petrongonas <epetron@amazon.de>, Saurabh Sengar
+	<ssengar@linux.microsoft.com>, Breno Leitao <leitao@debian.org>,
+	<nh-open-source@amazon.com>, Lai Jiangshan <jiangshanlai@gmail.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] workqueue: Skip repeated pwq updates within a pod on CPU hotplug
+Date: Mon, 21 Dec 2026 15:13:47 +0000
+Message-ID: <20261221151411.204747-1-epetron@amazon.de>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <4873003904bb67b94f3512f09c98e25f@kernel.org>
+References: <20261210095755.18596-1-epetron@amazon.de>
+ <4873003904bb67b94f3512f09c98e25f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,150 +88,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-X-Spamd-Result: default: False [-9.21 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	SEM_URIBL(3.50)[bytedance.com:email];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	BAD_REP_POLICIES(0.10)[];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[16];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim,suse.cz:email,bytedance.com:email,suse.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -9.21
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 4852A226C9
-X-Spam-Flag: NO
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Sun 20-12-26 19:48:42, Julian Sun wrote:
-> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
-> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
-> concurrent cgwb_release_workfn() executions.
-> 
-> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-> writeback structures on the same bdi can execute concurrently across
-> CPUs.  Using a mutex serializes all of them: if one worker stalls in
-> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-> cgwb_release_workfn() workers on that bdi block behind it, delaying
-> memcg/blkcg teardown across the host.  We have observed this in
-> production, with multiple cgwb_release_workfn() workers blocked in
-> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
-> 
-> All operations performed by cgwb_release_workfn() under the lock act on
-> per-wb state or are already synchronized internally (wb->work_lock is
-> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
-> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
-> exclusive synchronization against in-flight cgwb_release_workfn()
-> workers.
-> 
-> Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
-> the read lock in cgwb_release_workfn() and the write lock in
-> cgwb_bdi_unregister().
-> 
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
-
-Looks like a nice improvement. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-								Honza
-
-> ---
-> Changes in v2:
-> - Fix bogus From: header left over from a temporary git repo.
-> 
->  include/linux/backing-dev-defs.h |  2 +-
->  mm/backing-dev.c                 | 10 +++++-----
->  2 files changed, 6 insertions(+), 6 deletions(-)
-> 
-> diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-> index 4f1084937315..0fc4f15a3e14 100644
-> --- a/include/linux/backing-dev-defs.h
-> +++ b/include/linux/backing-dev-defs.h
-> @@ -197,7 +197,7 @@ struct backing_dev_info {
->  	struct list_head wb_list; /* list of all wbs */
->  #ifdef CONFIG_CGROUP_WRITEBACK
->  	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
-> -	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
-> +	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
->  	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
->  #endif
->  	wait_queue_head_t wb_waitq;
-> diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-> index fad1495d3b20..7e413483ff7c 100644
-> --- a/mm/backing-dev.c
-> +++ b/mm/backing-dev.c
-> @@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
->  						release_work);
->  	struct backing_dev_info *bdi = wb->bdi;
->  
-> -	mutex_lock(&wb->bdi->cgwb_release_mutex);
-> +	down_read(&wb->bdi->cgwb_release_rwsem);
->  	wb_shutdown(wb);
->  
->  	css_put(wb->memcg_css);
-> @@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
->  	blkcg_unpin_online(wb->blkcg_css);
->  
->  	css_put(wb->blkcg_css);
-> -	mutex_unlock(&wb->bdi->cgwb_release_mutex);
-> +	up_read(&wb->bdi->cgwb_release_rwsem);
->  
->  	fprop_local_destroy_percpu(&wb->memcg_completions);
->  
-> @@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
->  	int ret;
->  
->  	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
-> -	mutex_init(&bdi->cgwb_release_mutex);
-> +	init_rwsem(&bdi->cgwb_release_rwsem);
->  	init_rwsem(&bdi->wb_switch_rwsem);
->  
->  	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
-> @@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
->  		cgwb_kill(*slot);
->  	spin_unlock_irq(&cgwb_lock);
->  
-> -	mutex_lock(&bdi->cgwb_release_mutex);
-> +	down_write(&bdi->cgwb_release_rwsem);
->  	spin_lock_irq(&cgwb_lock);
->  	while (!list_empty(&bdi->wb_list)) {
->  		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
-> @@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
->  		spin_lock_irq(&cgwb_lock);
->  	}
->  	spin_unlock_irq(&cgwb_lock);
-> -	mutex_unlock(&bdi->cgwb_release_mutex);
-> +	up_write(&bdi->cgwb_release_rwsem);
->  }
->  
->  /*
-> -- 
-> 2.39.5
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Hi Tejun,=0D
+=0D
+On Fri, Dec 18, 2026 at 10:15:07PM -1000, Tejun Heo wrote:=0D
+> Does this make a practical difference? I can see that it's faster but the=
+=0D
+> difference doesn't seem that big. If it does, can you describe how and=0D
+> why?=0D
+=0D
+My use case is live update (LUO): the host kexecs into a new kernel=0D
+and has to online its CPUs again while the guests are stopped. With=0D
+the Caretaker approach [1] the goal is a blackout of under 50 ms, and=0D
+that figure is our north star.=0D
+=0D
+On a 193-CPU arm64 host onlining 192 CPUs takes about 82 ms today [2],=0D
+and every ONLINE callback runs 192 times in a row. By my estimate this=0D
+patch takes 3 us per CPU off workqueue_online_cpu(), which is 0.6 ms=0D
+per live update, about 1% of the 50 ms, but I understand if you think=0D
+this is too hacky right now for the benefits. We could come back to=0D
+it once LUO is more mature.=0D
+=0D
+> If it does, this feels too hacky to me. If the operating theory is that=0D
+> the updates are per-pod, can the code structure follow that - ie. iterate=
+=0D
+> pods and go into a pod to update it only when necessary?=0D
+=0D
+Fair point, I will restructure it. For v2 I will give the pod its own=0D
+update function, and the hotplug callbacks will call it only when the=0D
+event changes the target of the pod. That is when the first CPU of the=0D
+pod that the workqueue may use comes online, or the last one goes=0D
+offline. Please let me know if you had something else in mind.=0D
+=0D
+Thank you for taking the time to look at this.=0D
+=0D
+Best regards,=0D
+Evangelos=0D
+=0D
+[1] https://lore.kernel.org/all/20261207040844.3940737-1-tatashin@kernel.or=
+g/=0D
+[2] https://lore.kernel.org/all/20261210103526.27255-1-epetron@amazon.de/=0D
