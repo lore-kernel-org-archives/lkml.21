@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873886;
-	b=bP0v2cH+U7eQ1IgjuyTfKwP0/8sHsA3XIlzqEg5JqDo4JXcGuYLvX1QzFS+rBbCLlppN
-	 dgSvBDPQGhEPr3dqLdwkQf0fLxr6ZPnDqtCzKrARAiBqxvETGH9VdzEI4+wSEU1kWV/BL
-	 kBudlQE5l2/F/T4wHdzIjaZD96wVEMp+2Ko2qCkhTR3NxGSnjcfGZW9xCb9CStyrAFPID
-	 IhujwK0+/a0wXvYXI5vD94jTahuzRNhBnl2gdCR7/9szK17a+AthPyVTW5Mi6LVR+FvHB
-	 gaJsPYpJ/wJVsmjKRLiqugs8P1VavHnbaUSv5dh5TN7gN1fOIVdOCsG5iXF5rekZonw==
+	t=1797873892;
+	b=iD/0dT0YY3XcFmlrglSuwmc8oKlhuA6WdGvKMY5aMtp20VYC5FAUyU7YaH1EU9h16BFF
+	 XIpfTf320wWXMvKRokIrDiBPJQs7+fVJxZfpcvlOod5nOhp/25a8+zJ+BgrPmLbQDwCza
+	 ZCHJxEIzZPBAoCLG1TRRQgKJEzN/KPIJz6aPgjv4RHXq/OHfbVV+fL773aPHf8wP5Kbp2
+	 Y8+Wyc2PROh0ZWEvjuJPjeAgg/b9Aa9Q2jIPxWyk4Eb9kT3k6sVjwRY+DmMVsge4gefCp
+	 awCu05S8YxfI947648kNmP1BACERefGyCnUa97qQt3pqYcP1zizVMnCQQQTriZwfgBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
-	b=yGXdwTGswE56FNkbrbXyNjuBxXXISMJPLIK4L6UfXmyHkQVpfmdj6i0mtn+597u/YUX8
-	 InSl/mqecAea5Mho43zHor+adRRUs1qrgi9TWwhLYIJcyWxgBb0JdKilbZtt1/mF4kM3K
-	 mFmQbYBuG03wf0ERfsMwwpWLpLQzsw82eYqli2AvFwmxhE28f/BuEGydpW6ZumDsNV5qB
-	 9R0mfyf/232WWcskuTbW3NwCm0rIO/ZlvSEGuT9BD6msDlaKcm6QHxtdWydLpYCdF7wH4
-	 CHSbisKDnlHnNQhAPSEk+4W8qVzx0yuOsAG29sQJuYsbNiuQgoHYl6BM1uv0ndmd7zg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
+	b=V0ocyTwEoYoQSYROsil+wl1SYa6njZb6wnw9w2LAdXE+NKL3cBsmQFsIzrmjJagTfpK5
+	 Iuq66eq+FmrMq02yQv3DeljUzTWUxwa/bfyX6gVIMYa8kl2WuEYAszpOXhSsxmO4YWkit
+	 6l5cmmtwdphW3CalYo3EyIRY1ZOA8lDDVZ+emVGrVUvQS+T84af84HeX+U8Eexwgeq9DO
+	 nq/HcdxCXABuiXgJi2akoq+YLmMJPEzZGUw+bn2x59kepU10SqLrZM25vipTYsP1NoYRa
+	 8JhIVn8qlgBNX154Kc0UIibX9eiTUtuimY237PzFoS9jAXfIvCuoK2d5GzPNoka9LtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595966073502;
-	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597B60C8560;
+	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A271F000DA;
-	Mon, 21 Dec 2026 17:24:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1263E1F000DB;
+	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873885;
-	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
+	s=k20260515; t=1797873891;
+	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e3EXW+TPQ44biwZJLy2h3PGEPbwwAgFErUKAzFiSdoNYThJZho+PgHa5fd29ERTMH
-	 f2NXGtuiKHYyAhSj8pmWeclVvYlHu3L0vR/mB6k52UhPAsGSxRTzGLMc91v/fnMg/2
-	 rDbNJw0EPAfO0hCQOE1qy7TfyhpNWpQJRlSQprjEMWQaOqyrvR+OByNWWybxXa8I6M
-	 sKiicEJ9aMMaNhK7GeS71TeMGmYAuvSt9cMDGotxoGHoVt55afTEm3SCHdqi8jH1Up
-	 kv77i30+tQMRIaqAJQlPQuYY0e7EVhxgAWQlPKHN6LCACDaPwUSlVBWIPD7sJkcleD
-	 9FeSJFkLWenVQ==
+	b=KB0Oib1jbzrKUi9L3DC0cNVe5yTcPA8fXtX/9sUHXSI+5fhYl/jT8ODKxpwdxec7g
+	 DDkrU4L9+5J7xqvzoX7KcOEeU7n9rOUszvDcpkpMLv4x1ZhMf2O3BDvw8x0AWaUWKw
+	 ly7f5C4yHITcSz76glvUAbA8TjYy9m60GuUSWfRAbRIxjXPvjoXxc02gOE4BeVYZEL
+	 B3QnRZldKlcnl/1HgKJYT8SF6eyfbkGprCqmtT+VION2ShoU4vbHJoWbRtatdm9WmM
+	 gHCCMY0Q2YiPVKiPhojfLUBvMvauzdcuI945MMuqlG8U+5dLbEqfyI501V71W1K2nj
+	 D42bhTS22fp+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Scardovi <scardracs@disroot.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	stefanr@s5r6.in-berlin.de,
+	linux1394-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G614FM
-Date: Mon, 21 Dec 2026 11:54:48 -0500
-Message-ID: <20261221171316.1184659-373-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] firewire: core: consolidate lock scopes for event waiting in dequeue function
+Date: Mon, 21 Dec 2026 11:54:51 -0500
+Message-ID: <20261221171316.1184659-376-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,303 +63,345 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marco Scardovi <scardracs@disroot.org>
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 
-[ Upstream commit d7fc7bb66283476ceab2c8e39b03f66842f7d230 ]
+[ Upstream commit e64f2d4de1f344b84c0fa0bebf3102a8fac48b33 ]
 
-Add a power limits quirk entry for the ASUS G614FM laptop.
-The limits are extracted from the device's ThrottleGear XML
-configuration.
+Current implementation uses the spinlock in the card structure to
+serialize accesses to the event list. The dequeue_event() function yields
+the CPU while waiting for the condition to become true, but checks the
+list without acquiring the spinlock. It acquires the spinlock when
+operating the list, however it assumes that the list has at least one
+entry.
 
-Signed-off-by: Marco Scardovi <scardracs@disroot.org>
-Link: https://patch.msgid.link/4d561b599712eeb483c2d1f7c042827c6f8c8719.1789794282.git.scardracs@disroot.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+This can cause problems when multiple threads execute read(2) system calls
+concurrently, since the list can become empty after rescheduling but before
+the list operation, depending on the scheduling order of the two threads.
+
+Use a wait_event variant that reacquires the lock after being
+rescheduled, before checking the condition.
+
+Link: https://lore.kernel.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp
+Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# platform/x86: asus-armoury: add power limits quirk for G614FM
-(upstream d7fc7bb66283) → 7.3.y
+**Backport `e64f2d4de1f34` to the checked-out v7.3.6 tree with one
+adjustment.** Take `client->lock` across the wait-condition check and
+event removal. After the wait succeeds, use `if
+(list_empty(&client->event_list))` for the `-ENODEV` branch. At that
+point the lock is held, so an empty queue means shutdown satisfied the
+wait. This closes the concurrent-read race and lets applications drain
+events queued before device removal.
 
-My verdict is YES. This is a pure-data DMI quirk entry for one laptop
-model in an existing driver, and it applies cleanly to v7.3.6. Without
-the entry, a G614FM shows the PPT tunables in sysfs, but every read and
-write of them returns -ENODEV.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | **`firewire: core` · `consolidate`.** The stated intent is to
+check event availability and remove the event under the same lock. |
+| 1.2 | The complete trailers are `Signed-off-by: Takashi Sakamoto
+<o-takashi@sakamocchi.jp>` and the [submission link](https://lore.kernel
+.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp). There is no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+stable `Cc` trailer. |
+| 1.3 | The author describes concurrent reads observing an available
+event before either reader has secured it. The message gives no affected
+version, observed crash, or stack trace. It calls the lock a card lock.
+The code identifies it precisely as `client->lock`, which protects the
+per-open event queue. |
+| 1.4 | This is a synchronization fix behind a refactoring-style
+subject. The old critical section protects removal but leaves a gap
+between determining that an event exists and taking it. |
 
-**Step 1.1.** Record: [platform/x86: asus-armoury] [add] [a DMI power-
-limits table entry for the ASUS G614FM].
+### Phase 2 — Diff
 
-**Step 1.2.** Record: Signed-off-by Marco Scardovi (author). Reviewed-by
-and Signed-off-by Ilpo Järvinen, the pdx86 maintainer. A Link: to the v2
-submission. There is no Fixes:, Reported-by:, Tested-by: or Cc: stable
-tag.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/firewire/core-cdev.c`, with **17 additions
+and 9 deletions**. Only `dequeue_event()` changes. |
+| 2.2 | The single hunk replaces the unlocked wait with
+`wait_event_interruptible_lock_irq()`. A reader holds the client lock
+while checking the condition, releases it to sleep, reacquires it on
+waking, and retains it through removal. Signal and shutdown exits
+unlock. The event copy and free occur after unlocking. |
+| 2.3 | The old code allows another reader to consume the last event
+before removal. `list_first_entry()` requires a nonempty list. Violating
+that precondition causes the dequeue path to treat the queue head as
+part of an event and operate on it. That is a concrete kernel-memory
+correctness bug. |
+| 2.4 | The locking change is correct. The submitted hunk also gives
+shutdown unconditional priority over queued events. On v7.3.6, those
+events remain readable, and `poll()` can report both readable and hung
+up. The one-line adjustment preserves that behavior. [Local dequeue
+implementation](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:352)
+· [Local poll implementation](/home/sasha/linux-
+cve/drivers/firewire/core-cdev.c:1966) |
 
-**Step 1.3.** Record: the limits come from the laptop's ASUS
-ThrottleGear XML. No crash or trace is described. The issue is missing
-per-model data, so power tuning does not work on this laptop.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: this is not a disguised bug fix. It is a hardware
-quirk/ID-style table addition.
+| Step | Record: |
+|---|---|
+| 3.1 | `2603bf219e9be` introduced the race by replacing a counting
+semaphore with the unlocked queue predicate. It also introduced the rule
+allowing queued events to drain on shutdown. It is absent from v2.6.21,
+present by v2.6.22-rc1, and an ancestor of this checkout. The first
+final release containing it was **v2.6.22**. |
+| 3.2 | There is no `Fixes` trailer to follow. Inspection of the
+introducing diff established the origin independently. Later blame
+entries `2dbd7d7e2327b` and `4f1f91aeca50c` renamed a variable and
+converted the removal lock to a scoped guard, respectively. Both
+retained the race. |
+| 3.3 | The preceding upstream change, `ab2a823af3d4b`, tests the layout
+of the bus-reset event structure. It is independent of dequeue locking.
+The later client-mutex conversion, `930960ee371ed`, builds on the
+candidate and is unnecessary for this backport. |
+| 3.4 | Takashi Sakamoto is the listed FireWire subsystem maintainer.
+His nearby commits cover FireWire cdev locking, `GET_INFO`, and event-
+layout tests. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:10174) |
+| 3.5 | The candidate references no prerequisite commit. The client
+spinlock, wait queue, and lock-aware wait helper all exist locally. The
+fix can stand alone. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing list
 
-**Step 2.1.** Record: one file, `drivers/platform/x86/asus-armoury.h`,
-+32/-0. The only thing touched is the static `power_limits[]`
-`dmi_system_id` table. No function changes.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID. It found one
+revision, **v1**, dated September 20, 2026. The archived thread contains
+the submission and the maintainer’s reply recording application to `for-
+next`. Neither message contains an objection, independent test result,
+or stable nomination. [Original submission](https://lore.kernel.org/r/20
+260920104745.212753-1-o-takashi@sakamocchi.jp) · [Maintainer’s
+reply](https://lists.openwall.net/linux-kernel/2026/09/21/160) |
+| 4.2 | `b4 dig -w` identified Sakamoto,
+`linux1394-devel@lists.sourceforge.net`, and `linux-
+kernel@vger.kernel.org`. The maintainer authored the patch. The thread
+contains no independent review. |
+| 4.3 | The `Link` leads to the patch submission. I found no separate
+incident report in the thread. The number of affected users and any
+crash observed in the field are unverified. |
+| 4.4 | `b4 dig -a` identified a standalone `[PATCH]`. The adjacent
+event-layout KUnit change came from a different submission. |
+| 4.5 | The stable archive returned “No results found” for the subject
+phrase. Broader archive queries encountered HTTP 403 or 503, so prior
+stable discussion under another subject remains unverified. |
 
-**Step 2.2.** Record: before, `dmi_first_match(power_limits)` finds
-nothing for board "G614FM". `init_rog_tunables()` logs "No matching
-power limits found" and returns 0 (`asus-armoury.c:1032-1035`). In that
-case `ac_rog_tunables` is NULL, so `asus_fw_attr_add()` still creates
-every power attribute whose WMI devstate exists (`asus-armoury.c:977`).
-The show/store macros then return -ENODEV whenever `!tunables ||
-!tunables->power_limits` (`asus-armoury.h:228`, `:242`, `:261`, `:278`).
+### Phase 5 — Code semantics
 
-After the patch, the table entry supplies the AC/DC min/max/default
-values:
-- `pl1_spl`, `pl2_sppt` and `pl3_fppt` become writable within those
-  bounds.
-- `nv_dynamic_boost` and `nv_temp_target` also get bounds.
-- Attributes left with a max of 0 (`apu_sppt`, `platform_sppt`,
-  `nv_tgp`) are not created, through `has_valid_limit()`.
-- `requires_fan_curve = true` gates PPT writes behind an active custom
-  fan curve (`armoury_set_devstate()`, `asus-armoury.c:223-235`).
+| Step | Record: |
+|---|---|
+| 5.1 | `dequeue_event()` is the only modified function. |
+| 5.2 | Its sole direct caller is `fw_device_op_read()`, the registered
+FireWire character-device `.read` operation. `open()` creates one client
+per open file description and stores it in `file->private_data`.
+Concurrent readers sharing that file reach the same queue. |
+| 5.3 | `queue_event()` appends under `client->lock` and wakes the wait
+queue. The new wait helper reacquires that same lock before rechecking.
+`fw_device_is_shutdown()` reads the atomic device state. The dequeue
+path removes an event under the lock, then calls `copy_to_user()` and
+`kfree()` outside it. [Queue producer](/home/sasha/linux-
+cve/drivers/firewire/core-cdev.c:334) · [Wait helper](/home/sasha/linux-
+cve/include/linux/wait.h:1098) |
+| 5.4 | The verified path is `read(2)` → `ksys_read()` → `vfs_read()` →
+`fw_device_op_read()` → `dequeue_event()`. The VFS file-position lock
+does not serialize reads on this character device. [VFS read
+dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [File-position
+locking](/home/sasha/linux-cve/fs/file.c:1227) |
+| 5.5 | `fw_device_op_poll()` also checks queue availability, but only
+to report readiness. Device removal wakes readers without draining their
+queues. Together these paths establish why queued events can coexist
+with shutdown and remain visible to `poll()`. [Removal
+wakeup](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:460) ·
+[Device shutdown](/home/sasha/linux-cve/drivers/firewire/core-
+device.c:939) |
 
-**Step 2.3.** Record: category (h), a hardware quirk / DMI match table
-entry.
+### Phase 6 — Local applicability
 
-**Step 2.4.** Record: the entry is a copy of the existing G614FP entry
-without the `nv_tgp` fields, and it sits between G614FP and G614FR. Only
-the G614FM board matches it. The fan-curve gating and the min/max checks
-in `armoury_attr_uint_store` still apply. Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+This checkout has the unlocked availability check and separately locked
+removal. [Affected lines](/home/sasha/linux-cve/drivers/firewire/core-
+cdev.c:359) |
+| 6.2 | `git apply --check --verbose` passed. I compiled both the
+submitted hunk and the adjusted backport as x86-64 `core-cdev.o` objects
+against the checkout’s prepared headers. The adjustment addresses
+behavior, with no textual conflict to resolve. |
+| 6.3 | Path-limited history and direct inspection found no equivalent
+dequeue fix in `HEAD`. The local config has FireWire disabled, but the
+affected code is present and selectable for builds of this tree. |
 
-## Phase 3: Git history
+### Phase 7 — Subsystem
 
-**Step 3.1.** Record: the table and its consumer came with the driver in
-f99eb098090e4 ("move existing tunings to asus-armoury module", v6.19
-merge window). The neighbouring G614FP entry is d2723918d51b2.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL.** This is the FireWire character-device interface
+used by IEEE 1394 userspace drivers. [Stable ABI
+documentation](/home/sasha/linux-cve/Documentation/ABI/stable/firewire-
+cdev:6) |
+| 7.2 | The subsystem is actively maintained. Recent local history
+includes fixes for split-transaction locking, isochronous resource
+management, and big-endian source bus ID handling. The dequeue bug
+itself dates to the original release of this ABI. |
 
-**Step 3.2.** Record: there is no Fixes: tag. That is expected for a new
-table entry.
+### Phase 8 — Impact and risk
 
-**Step 3.3.** Record: the file's history is dozens of standalone "add
-support for <model>" and "add power limits quirk for <model>" commits.
-Upstream, this commit sits on top of c58bd28e12ee1 (GX651AR) and
-f03ec815842c4 (GA401IHR). It needs neither one: its context is only the
-G513R/G614FP entries, which are already in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are applications with a readable FireWire device
+file on kernels built with `CONFIG_FIREWIRE`. Independently opened files
+have separate client queues. |
+| 8.2 | The race requires overlapping reads on the same open file
+description while the available queue can be exhausted. The read handler
+has no capability check, so a caller with device-file access can reach
+it without an additional privilege. Its frequency in deployed systems is
+unverified. |
+| 8.3 | **CRITICAL potential severity.** An empty-list dequeue can
+corrupt kernel list state and pass an invalid event pointer into
+subsequent processing. The code establishes the invalid operation. An
+actual panic or security exploit was not verified. |
+| 8.4 | **High benefit for affected users, low backport risk with the
+adjustment.** The fix prevents invalid queue operations in a userspace-
+reachable path. The remaining critical section ends before the userspace
+copy. The submitted hunk’s main regression risk is concrete: it makes
+queued events unreadable at shutdown. |
 
-**Step 3.4.** Record: the author has a run of similar single-model quirk
-commits upstream: GU605CM, G533QS, GA402NV, FA608UP, FA608UH, FA608PM
-and G713QR. The author is a contributor, not the maintainer. The
-maintainer reviewed and applied the patch.
+### Phase 9 — Synthesis
 
-**Step 3.5.** Record: no prerequisites. Every struct field it uses
-(`ppt_pl*_def`, `nv_*`, `requires_fan_curve`) already exists in `struct
-power_limits` / `struct power_data` in this tree (`asus-
-armoury.h:310-342`).
+**9.1 · Record:** The evidence for backporting is a long-standing
+reachable race, a violated list precondition, an existing lock designed
+to protect this queue, and a small change that applies and compiles
+locally. The evidence against a verbatim cherry-pick is the verified
+shutdown behavior change. Independent runtime testing on FireWire
+hardware, field incidence, and broader stable-list discussion remain
+unverified.
 
-## Phase 4: Mailing list
+**9.2 · Record:** The stable criteria apply as follows. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-**Step 4.1.** Record: `b4 dig -a` finds two revisions.
-- v1 (2026-08-28) used `DMI_EXACT_MATCH`, was placed in the wrong spot
-  and was badly indented.
-- Ilpo pointed out those problems on 2026-09-18.
-- v2 (2026-09-19) switched to `DMI_MATCH`, moved the entry next to the
-  other G614 models and added `requires_fan_curve`.
-- v2 is the committed version. Ilpo applied it on 2026-10-05 (b4-ty).
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **FAIL as submitted.** The shutdown
+regression is observable in a focused test. The adjusted form compiled
+and matched v7.3.6 in all four modeled queue/shutdown states. Hardware
+concurrency testing remains unverified. |
+| 2. Fixes a real user-affecting bug | **PASS.** Concurrent reads share
+the queue and can invalidate the old availability check. |
+| 3. Important issue | **PASS.** Removing from an empty queue can
+corrupt kernel memory. |
+| 4. Small and contained | **PASS.** One function, 17 additions, 9
+deletions. |
+| 5. No new feature or API | **PASS.** The adjusted backport uses the
+existing wait API and preserves the local read behavior. |
+| 6. Applies to this tree | **PASS.** Clean application and successful
+object builds against v7.3.6. |
 
-There were no NAKs and nobody mentioned stable.
+**9.3 · Record:** No exception category applies. This qualifies as a
+driver synchronization and memory-correctness fix.
 
-**Step 4.2.** Record: recipients were Ilpo, Hans de Goede, Corentin
-Chary, Denis Benato, Luke Jones, platform-driver-x86 and LKML. The right
-maintainers were covered.
+**9.4 · Record:** Backport the locking change to v7.3.6 with the locked
+`list_empty()` test. That gives stable users both guarantees: each
+dequeued event belongs to one reader, and queued events remain readable
+after shutdown.
 
-**Step 4.3.** Record: there is no separate bug report. The data source
-is the vendor XML.
+### Verification
 
-**Step 4.4.** Record: a standalone 1/1 patch.
-
-**Step 4.5.** Record: a lore search of the stable list for asus-armoury
-found only "fix mini-LED mode get/set on MODE2 devices" (7.0) and
-"Prevent disabling dGPU when in use" (7.3). No model entries have been
-posted for stable, and nothing argues against them.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: no functions are changed. The data is consumed by
-`init_rog_tunables()`, `asus_fw_attr_add()`/`has_valid_limit()` and the
-`ASUS_ATTR_GROUP_ROG_TUNABLE` show/store handlers.
-
-**Step 5.2.** Record: `init_rog_tunables()` runs once at module init.
-The handlers are reached through the firmware-attributes sysfs files
-`/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
-root writes.
-
-**Step 5.3.** Record: the store path calls `armoury_attr_uint_store`
-with bounds, which calls `armoury_set_devstate` (fan-curve gate), which
-calls `asus_wmi_set_devstate`.
-
-**Step 5.4.** Record: the effect is only reachable on a machine whose
-DMI board name contains "G614FM".
-
-**Step 5.5.** Record: no other entry is a prefix of "G614FM". The only
-G614 entries are G614FP, G614FR, G614J and G614PR, so `DMI_MATCH`
-substring matching does not hit another entry first.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe` gives v7.3.6. The driver and table
-are present, and there is no G614FM entry.
-
-**Step 6.2.** Record: `git apply --check` of the upstream patch succeeds
-(hunk at offset -41). It is a clean apply.
-
-**Step 6.3.** Record: no G614FM handling exists yet. The only asus-
-armoury commit in v7.3..HEAD is 100c0e14fdbb2 (the dGPU fix).
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: x86 platform driver for ASUS ROG laptops.
-Criticality is PERIPHERAL (one laptop model).
-
-**Step 7.2.** Record: very active development, mostly per-model table
-additions.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: owners of the ASUS ROG Strix G16 G614FM.
-
-**Step 8.2.** Record: every boot on that model. Today the user sees PPT
-attributes whose reads and writes all fail with -ENODEV. Using them
-needs root.
-
-**Step 8.3.** Record: missing hardware functionality (CPU/GPU power
-tuning does not work). No crash or corruption. Severity is LOW–MEDIUM,
-which is typical for a quirk/ID addition.
-
-**Step 8.4.** Record: the benefit is moderate for affected users. The
-risk is negligible: pure data, one DMI match, bounded writes, and fan-
-curve gating like the other G614 entries.
-
-## Phase 9: Synthesis
-
-**Step 9.1. Evidence.**
-- For:
-  - It is an exception-category table addition to an existing driver.
-  - It applies cleanly with no dependencies.
-  - The maintainer reviewed it, and it went through a review-driven v2.
-  - The values mirror the G614FP entry.
-  - Only one machine can match it.
-- Against:
-  - It enables functionality rather than fixing a crash.
-  - I found no stable precedent for asus-armoury model entries; earlier
-    ones were not backported.
-- Unresolved: I could not check that the numbers match the real
-  ThrottleGear XML.
-
-**Step 9.2. Stable rules checklist.**
-1. Obviously correct and tested: PASS. Data copied from the sibling
-   model, maintainer-reviewed. There is no Tested-by.
-2. Fixes a real bug that affects users: PASS, in the quirk sense. The
-   model's tunables are exposed but unusable.
-3. Important issue: FAIL in the strict sense. This rests on the quirk
-   exception, not on severity.
-4. Small and contained: PASS. 32 data lines in one table.
-5. No new features or APIs: PASS. The sysfs interface already exists;
-   only per-model data is added.
-6. Applies to this tree: PASS. Clean apply was verified.
-
-**Step 9.3.** Record: hardware quirk / DMI ID entry for existing
-hardware in an existing driver.
-
-**Step 9.4.** This is an allowed exception (quirk/ID addition), with
-negligible regression risk for anyone except G614FM owners, who get
-working power tuning.
-
-## Verification
-- [Phase 1] Read the upstream commit d7fc7bb662834 on origin/master:
-  tags as listed. First appears at next-20261016.
-- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
-  `has_valid_limit()`, `armoury_set_devstate()` and the
-  `__ROG_TUNABLE_*` macros. Confirmed that an unmatched board gives
-  -ENODEV on the power attributes and that the entry adds bounds plus
-  fan-curve gating.
-- [Phase 3] Driver added by f99eb098090e4 (contained in platform-
-  drivers-x86-v6.19-1). The G614FP entry is d2723918d51b2 and is in this
-  tree. All struct fields used exist (`asus-armoury.h:310-342`).
-- [Phase 4] `b4 dig -a`: v1 on 2026-08-28, v2 on 2026-09-19, v2 applied
-  2026-10-05 by Ilpo. Read the thread: review comments were about
-  placement and the match macro, no NAKs, no stable discussion.
-- [Phase 4] A lei search of the stable list for asus-armoury found only
-  two fix backports (mini-LED MODE2 and dGPU) and no model entries.
-- [Phase 4] Stable branches 7.0.y, 7.1.y and 7.2.y carry no asus-
-  armoury.h changes beyond their base, so there is no precedent for
-  model entries.
-- [Phase 5] Grepped `DMI_BOARD_NAME "G6…"` entries. Nothing matches
-  before the new G614FM entry.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream patch succeeds (offset -41).
-- UNVERIFIED: whether the limit values match the vendor's ThrottleGear
-  XML, and whether a G614FM user has tested this on real hardware.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master` and inspected the
+full commit message, author, and trailers. Checked its lock description
+against `struct client` and `queue_event()`. |
+| 2 | Read the complete diff, `--numstat`, wait macros, list helpers,
+and poll implementation. Verified the lock boundaries, empty-list
+precondition, and change in shutdown priority. |
+| 3 | Ran line-limited blame, inspected the introducing and intervening
+commits, and checked ancestry against v2.6.21, v2.6.22-rc1, v2.6.22, and
+`HEAD`. Read the v2.6.22 implementation directly. Checked path-limited
+file and author history, the neighboring KUnit change, the later mutex
+conversion, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages in
+the saved thread. Direct web access to lore failed, but the maintainer
+reply was also available through an archive mirror. The exact stable-
+subject query returned no results. Broader searches were inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace character-device registration, open, VFS dispatch, read, queue
+insertion, device shutdown, wakeup, poll, and release. Checked VFS file-
+position locking and searched neighboring FireWire list operations. |
+| 6 | Verified the tag, commit, Makefile version, local source, config,
+and path history. Ran the clean-apply check. Built both patch variants
+in temporary directories and verified both ELF objects. The checkout’s
+reviewed source files had no diff afterward. |
+| 7 | Read FireWire Kconfig, Kbuild, the stable ABI documentation, and
+the latest 20 local subsystem commits to verify build scope, userspace
+exposure, and maintenance activity. |
+| 8 | Compared the extracted dequeue function from v7.3.6, the submitted
+patch, and the adjusted patch in a userspace harness with stubbed kernel
+primitives. Tested empty and queued states with the device live and shut
+down, modeling interruption for the empty/live wait. Only the submitted
+form refused the queued shutdown event. The harness did not exercise
+scheduler concurrency. No FireWire device was available for a hardware
+test. |
+| 9 | Compared the code, application check, object builds, and
+behavioral test results with the local stable rules. The recommendation
+relies on the verified race and shutdown behavior. |
 
 **YES**
 
- drivers/platform/x86/asus-armoury.h | 32 +++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/firewire/core-cdev.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-index d605af2fdaa10..7134f80c0c427 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -2029,6 +2029,38 @@ static const struct dmi_system_id power_limits[] = {
- 			.requires_fan_curve = true,
- 		},
- 	},
+diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
+index 664952a67a11a..d00bb11706249 100644
+--- a/drivers/firewire/core-cdev.c
++++ b/drivers/firewire/core-cdev.c
+@@ -356,19 +356,27 @@ static int dequeue_event(struct client *client,
+ 	size_t size, total;
+ 	int i, ret;
+ 
+-	ret = wait_event_interruptible(client->wait,
+-			!list_empty(&client->event_list) ||
+-			fw_device_is_shutdown(client->device));
+-	if (ret < 0)
+-		return ret;
++	// After the following block, the event pointer above is guaranteed to have a correct value.
 +	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "G614FM"),
-+		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.ppt_pl1_spl_min = 30,
-+				.ppt_pl1_spl_max = 120,
-+				.ppt_pl2_sppt_min = 65,
-+				.ppt_pl2_sppt_def = 140,
-+				.ppt_pl2_sppt_max = 165,
-+				.ppt_pl3_fppt_min = 65,
-+				.ppt_pl3_fppt_def = 140,
-+				.ppt_pl3_fppt_max = 165,
-+				.nv_temp_target_min = 75,
-+				.nv_temp_target_max = 87,
-+				.nv_dynamic_boost_min = 5,
-+				.nv_dynamic_boost_max = 15,
-+			},
-+			.dc_data = &(struct power_limits) {
-+				.ppt_pl1_spl_min = 25,
-+				.ppt_pl1_spl_max = 65,
-+				.ppt_pl2_sppt_min = 25,
-+				.ppt_pl2_sppt_max = 65,
-+				.ppt_pl3_fppt_min = 35,
-+				.ppt_pl3_fppt_max = 75,
-+				.nv_temp_target_min = 75,
-+				.nv_temp_target_max = 87,
-+			},
-+			.requires_fan_curve = true,
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "G614FP"),
++		spin_lock_irq(&client->lock);
+ 
+-	if (list_empty(&client->event_list) &&
+-		       fw_device_is_shutdown(client->device))
+-		return -ENODEV;
++		int ret = wait_event_interruptible_lock_irq(client->wait,
++			!list_empty(&client->event_list) || fw_device_is_shutdown(client->device),
++			client->lock);
++		if (ret < 0) {
++			spin_unlock_irq(&client->lock);
++			return ret;
++		}
++
++		if (fw_device_is_shutdown(client->device)) {
++			spin_unlock_irq(&client->lock);
++			return -ENODEV;
++		}
+ 
+-	scoped_guard(spinlock_irq, &client->lock) {
+ 		event = list_first_entry(&client->event_list, struct event, link);
+ 		list_del(&event->link);
++
++		spin_unlock_irq(&client->lock);
+ 	}
+ 
+ 	total = 0;
 -- 
 2.53.0
 
