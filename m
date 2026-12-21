@@ -1,154 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797874770;
-	b=3qmWKeBwT1G2VgIGAaTRsnsl8kRlwh1eIR7H7sUOM6WYwQdjB0CnyxwSKOQyTqV3nMdA
-	 2zrtl/HlauaJwsHOIPNStb/qHqs/Kq7ynTl8Cv9OVNL2QRTI27aXijpswNf33HHQcSuuK
-	 aOua/tEkcqTe9dwEPWG7bMHO0FVPy/vQ0E/GmaO4IQ9CKdiZqNU3Dl+XYN+Ee2acvxZJh
-	 I1/wnmetOqJRsKb+HCuLVWd/WNEHy1SoJvZ+o5e1yFZi0+FekiEfAj9OAzTYfDsPsWTLn
-	 ZYbTzfpMZQk18DLva8nM/R0StQ8wD1UD4J1TxqjXJMlJj8+UA3BLlJ3jDMt/sP8MqKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=WyKZHGdAHDPgy/ecTe1e2KQWzP1BllXEZ4bbVQGOkot7lRiUEav85KvFEcpHyZCeWOby
+	 MHlbI45YVyyHOppwOabKqfE4/tzd1sBWwc1qdPG9RuLdtYC/cyCSH2uCmmHGxPk13RzVe
+	 7JXDDkHbDZDmnO095D9ixmBU3wEYzb1nGZDVyrYmI3Y1mPFBCUVii+wPwPlb09XwkebN4
+	 vUybfGjRYZOXiYrJ4WyUDnuNw69o3TUgCDLfh6ooRrGtI411EF4sRYMlkVinaQXpR0lLw
+	 1Ub9JsYxlqbRLWhN7Nemox27TA5MDXrsvvu8k5Ix0/2TPWCtB8fM5/Y/DBW3lxo9LQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797874770;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eqYxJaUU8GB0GkuiYU0F01+A8hwhflFt0ZtAPeNgkfg=;
-	b=N2DdPXI+bguY0++xPSDk+ie/+2jw9cLKQvmEd/gjREzBlwBkIDq/qeo0mRzdCBt9cb9+
-	 gk4JRaxzVJrOwjQ+1o0Fl8gZ9JZJdJRvsTpqDKN6wJWxdCPuz1+iAbngqAc2N93mzIy/6
-	 wkOieHF0B+yz2qy/wBtCvnw7rUN0uBm64PSsR1YqCGH7JdFMyeKFT12LqJLhkC4FL8XQ7
-	 RylgoPuzap23il+6JZsgL7NardS748AtQ0w6VNuulkVlQ2QCLmahu4ra5SzD+AByg1Wjc
-	 /TYdwNadjKr+h1nxP1d7Z3D5EM0yZmB+gCfUXEARFH+8QbP4mxCDmeeewbqfMsT8Ryw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cSO2PxPh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.4
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010004.outbound.protection.outlook.com [52.101.61.4])
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=4qv+49eFBbarLT7GaVGwjLJsWbJGax7x4admoo0B10I=;
+	b=EgKjszr1QqVLzUeL6Yaq1mcGiA0y4SyGhGJIqhstuAS4F4RygP61NUCapkd/Jl4iVQrn
+	 nY1t7BX5YdmShzSzLG09E5E/vAEPrhAzuoSm5LeGlynJ36JlBYV4ZdwDXP91q4sHHJCkX
+	 6cfxNu+RaSDqZiQuenkY/78VFPrA9Y4XdbYER3+ObzzZvndYxnpOe6nOEr1As2Ppo1tU2
+	 8JvlPP4RflvqAkNDjIgwhWVSzBVv83WiVoWfgDrQimNn0ifhdSZjQFB+xs/9Xc5nKN0Yf
+	 dwv1C0ProBOvuJiiwcKkUQ6+rsVd8ddCM/UcU+bodhukoJn89hNy7ug9MIbMlq8UM4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxDDEdqm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B4861464BB;
-	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B4861464BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D9260BA203;
+	Mon, 21 Dec 2026 17:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cSO2PxPh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nAya0acEA1geGAnEWHinAsUh6gj5xk2Sy2tgg4JU7dadVS9x4V2wdwuMCpjDZLIuhrWCrUN4CPTyXQepjbahCdiYk8Ft5/SGy87xRA7ITfFxGUUa4c4ZsDcmmuJVkL3wzkQ0q47G/gWwcxFejzxBI+isD03vptjKoGX20CHE2x23sl1rawfjPMGXfboiTafKZaIZ5JpE5oN7YVYq4gn0A7QeVTLIVGSO8xpqZaVQMLtfLaNPzDEVnRQAczwBvGDwsZ0ELDbGw71BfwoJeuOfSNqskapkEqxCdqvyprEbBPsOyeq4+hZKZvYK7oFfZ3EdXDRmQ7Pu95LRdJsRM1hCIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eqYxJaUU8GB0GkuiYU0F01+A8hwhflFt0ZtAPeNgkfg=;
- b=D3cPdHD8ocKYjTbNKSsCqYUF6H2Hj/3im/fZb43g4bfecOcBTxkXXakmC++FYpx4wQ8m7BkNPhITQNursbHw/4o5If2IJgn7HR+2yhkePbjInywNRk5Bjjvc1YjWlrDdAy/JJmoSF9RboW/ptB0/3iYE0HVHDM8P63Atri7M1lB/h6BOSqEnfx9KLiFHkCeytwl35qfsAIYblan1bsqEGEMTbsDAbXuMEi9nOFYZFKKV1QSecTcis/18LIdPhssDpKZGRcijiLfiVY27brBM6RMrdzjsTr+R/Pkvsp/BB8J+IndtXbg5m9V4+7rSKEA+bDgJQvw4nXSNQ0S6N6W2ug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eqYxJaUU8GB0GkuiYU0F01+A8hwhflFt0ZtAPeNgkfg=;
- b=cSO2PxPhrO/jMjD0ipCe9fLbt3A20nXQsJsL+nGo7rRPVjO7jOp0Je1tF4QQ6zoCUHV4ERpxdNT4j0t9al0Rncj5ch4Dy846Yqba31YATCzvp3hhkqR65lKyES6/g6erU6Zv4hSNhMnNniRFQ0M+s0gK/Z8ULzW2ZaNlBAQVUvI=
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com (2603:10b6:408:100::17)
- by SJ0PR12MB6710.namprd12.prod.outlook.com (2603:10b6:a03:44c::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 17:39:24 +0000
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed]) by BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 17:39:24 +0000
-From: "Garg, Shivank" <shivankg@amd.com>
-To: "pfalcato@suse.de" <pfalcato@suse.de>, "david@kernel.org"
-	<david@kernel.org>, "broonie@kernel.org" <broonie@kernel.org>,
-	"greg@kroah.com" <greg@kroah.com>, "graf@amazon.com" <graf@amazon.com>,
-	"ankur.a.arora@oracle.com" <ankur.a.arora@oracle.com>, "ljs@kernel.org"
-	<ljs@kernel.org>, "arnd@arndb.de" <arnd@arndb.de>
-CC: "sashal@kernel.org" <sashal@kernel.org>, "vbabka@kernel.org"
-	<vbabka@kernel.org>, "linux-next@vger.kernel.org"
-	<linux-next@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "rppt@kernel.org" <rppt@kernel.org>,
-	"akpm@linux-foundation.org" <akpm@linux-foundation.org>
-Subject: Re: linux-next: build failure after merge of the char-misc tree
-Thread-Topic: linux-next: build failure after merge of the char-misc tree
-Thread-Index: AQHdkWbZFEM52qidGUWGcUdb8/WMsLdnwZ8A
-Date: Mon, 21 Dec 2026 17:39:23 +0000
-Message-ID: <49a7382d95c06a96d1f537f80cfa27ec36686c00.camel@amd.com>
-References: <aylRLzGVXHE_k7th@sirena.org.uk>
-In-Reply-To: <aylRLzGVXHE_k7th@sirena.org.uk>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN9PR12MB5259:EE_|SJ0PR12MB6710:EE_
-x-ms-office365-filtering-correlation-id: 3c7c46b7-ddf0-4cc4-6682-08df5f895a4c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|7416014|10067099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261009223027099003|261021121427099003|261102124227099003|261102123227099003|56012099006|38070700021|11063799006|260925021911599003|260925022911599003|260925021311599003|22082099003|18002099003;
-x-microsoft-antispam-message-info:
- 8EnowgvTsGb9Vduxfvx8OWQdWJHF102GjAr0eZjv3HwcoVL9bSmw2hhgSclBo7NdIGyFQAm/NYqGRo/z8HrQz3hrCr8Q9tEbvCbHGZnbBuXWBVcBr3tv49suhOCorlz2ACChx0PflDOUDUWrJSPGTs0DxOgJZSAKygLIMO/Wa2eb398F/HQzsHjFi3UDI+Uuvh+DHmNy/deyUMk7nd+aDiao4qXzlJ04bcb963nsC1dbfJyp8X23gbJeMEmbGCG7y9hcKjXoRaR3hy2zKFuO9Z/7ewwUH/SlYbMCt/xUgAXqCiWHuRUq/iG//2mVcF1/M9LruNbCSqaTBhspsdkx9CI6D4+/YEKdsT2zYiaFSw8rTZT27CY71YUPzIxPyoWnEiIBMv0F9brttrUcJ/adgj6WJNteVfhump4HulbhaTLTdTlWD96QdRN4IffVHw7Tq5NP9tCOchUC9tG3EKBh8loDPr8TDBEPpCDX4t06YSLCur0r4f35c9HbNyVK+f1wV6A5XJxf8mMYFHsl6QPdiYTCqWb4cDu/tjDwCP6o+fb86j4IoJOHAXBKzkJsmse2lVuhOjz2n7RVvvicCO2T38mGCUCuHsqH68cqJ05U4IQnUyfObndWAd5wV2fsR92qzeDauwfNKoyySk4GY3GKYtJDZ9Kl1xFWxQ7OSJ56yLw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5259.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(7416014)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261009223027099003)(261021121427099003)(261102124227099003)(261102123227099003)(56012099006)(38070700021)(11063799006)(260925021911599003)(260925022911599003)(260925021311599003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?Z2xuSkk4MjB4M2p3SDRFTTBFZ015Qm9MbDQvcVJZMFA0NnU4MnlESXdES2ZR?=
- =?utf-8?B?K1VWeVpSeXNvMjhvaENxOStGQW1OTG95blhXM1ZNWldyMHZuQVkvL0xaWUw0?=
- =?utf-8?B?K1pmT3Fwc28wdXhtTGUydEZ6c3ZKS3lEdnpoNG00WEd4cG5hWFViTUJNQW5U?=
- =?utf-8?B?Q2pNc29aOWtuZ3JwQ0pydk11LzNGUHE3WmdiY0JjMWVpMUNaTVJOUXppSGVr?=
- =?utf-8?B?SVUrVTJCbTNQdzY3S2JQUElwVTluOGF2ZjNySGdOdU9Kb01VQ2VRQS9Ld3Fv?=
- =?utf-8?B?WmdmZ2FINnlGRzJaZFRkTDNPQkZrVHNKVjhJZW5IcFQ1bVluYWJOK1QrTmxD?=
- =?utf-8?B?V25sTlZQS3Z5WFdEVEdyOUt1MnBXRStFV1oxUU5VQzN2YldHN2R5eVRqS2N4?=
- =?utf-8?B?WEU2Z0YzdHpMRzRrbTB3ckJsQ1FmNTFiTWVHZEd4SlBxdmtVWU8vSENZZmNh?=
- =?utf-8?B?dDhCdHA2U3BUVkxwcCtUV3JodGZaWjN0ZVFDT3RWVGFqbklRejREQWNWUnph?=
- =?utf-8?B?ODRQTFQ0SzkxWUxtWHNCNTEwN29EbjZVaU5FRFMrMHlhdzM0RDZQMlFiRXk1?=
- =?utf-8?B?Mjg5RnJ0aFp4b3owaGMvRW9mVmN4RnN4b2xLUDdTQndUR09SbkZGSGlhZ1A1?=
- =?utf-8?B?TnUrZU4rUTlSclhKVVgzMHc5TTZxc1k1c2UybUpOQXg3bkJUMWNDQXI0UG1u?=
- =?utf-8?B?bFZqWnJGSG9LUncyZVBwM3VZNVZtR3paVzVPSm9FU21MU1JMYVprU0dtUU0w?=
- =?utf-8?B?ZWRpWUFnSElLK09QMGF2SnBHeVREODVqMENqKzhMYk1qREVmUkx2eUVUcnJM?=
- =?utf-8?B?SWRIbzVLb29IbzdHWmpHUU1weGlZcnZldnpac2tnUDZXY0taa1dUVWtrM0tj?=
- =?utf-8?B?dHFPNzlTQk00MXlwWlk0NWYwcWg0WXBuMklmTHdLaDByMEo5ZEhMZ2w3L1Vh?=
- =?utf-8?B?cE90SFcydlQxTzFPWE1JdE1YSXNaVG8yUSsrR0FudjZJSzVlKzhuY0ZSaUJp?=
- =?utf-8?B?VEtWN3RwWmNVRGtNZktEY2hBUkVHRVBTSmw2YU4rRndidG55VmZQWVNRN1lH?=
- =?utf-8?B?OTlIazlOWHk0MDhBSzZzYnFqTUpJZXArMHkxZm94dWZ4SWw5UmlaUWp6T2RE?=
- =?utf-8?B?eUEwQ2p4RElXNWRBQkFSOHFCV3F3SzRWeHJmY3U1dTdhTHNRbXBXd09lSjMx?=
- =?utf-8?B?UG1seXFXYjNmdTZDUUhmMFhJRnVjR1dPeFoxbW9TZFFaREJhQ3Q3RHEwZDZU?=
- =?utf-8?B?NlRza3k3aHJ0TVFqT3hhYU1XSFFRbHJwMXFScmF0Uys3TzI1WlZ2ZjdFcTdD?=
- =?utf-8?B?S3Q0TDF2MGtFQjNOUjNCL0JGek5Wd1JSL2h4L0hOeHRxbjVTN0JXazdCWjVU?=
- =?utf-8?B?Ymg5MWhwcjB4cU9xK0Z0OTQ5RkRTcUZ5aEYwcURlRERRMzFjdGg2bzJPOC9V?=
- =?utf-8?B?akJRRzFXTVJQM3Y3dkZxK0w3OTk0NTF3Y1BKeGcvTm9NTUVKQ3JaTmhMUHdj?=
- =?utf-8?B?ZHNuN2xoaisybWJDZ2dESzE2eE9taDZ6MEc2N3k5QlY5S3hYMmVSSElHK2lO?=
- =?utf-8?B?bUsrZUIwR0ZKVVVUcU0vYlRMWkdORWdZTngzVVBDVk9SeXZLVXRCOGNJQ0Jq?=
- =?utf-8?B?Rnp4ZnNXaEF6dkp1UHpQZmdDSTZDTkVzQkc4ZThvK084cHI2MXNuRHhTWjJM?=
- =?utf-8?B?NjFVeXE3bThheGR1VHRLbVp1ZEsxRlR6eTJHa3o1QTdoVzVySytRamJZeUV1?=
- =?utf-8?B?amgrSE9xL0x6UmgvUUxMaWp1WUpNSllPa1pCYkI3eHI5OGJzc0Y1MDFQYkc4?=
- =?utf-8?B?M09lK1lvKzVxWXRnUGpaRElNRG1QUjdUZVRLaEZYaFY4OFhWYXl4ZHZ2bHZ3?=
- =?utf-8?B?YzIrcGV1V1haZnRlckN1UUM3Q2lKcXBqSkg0UmVGSW5ycUM4TXJXeXc0YXZK?=
- =?utf-8?B?b1J4OTNhcG9Mb29Vd0kzVXR1c1J5WU5YcUQ4VVpINUd6L3VGZTNtODZvSmho?=
- =?utf-8?B?bGEvcG84SU8zSkYvdjJwZCsweVVmd3llTnEwSmpUbE82L0o5ZW5ONTVDWVVu?=
- =?utf-8?B?RnhFaUJSNWE5NzZ1V2pmYmdnNDQ0cDFTYkNpY2RnamtFeE1TQkpUUmw2SHVH?=
- =?utf-8?B?aURiRWlVR3QzdzI4bk5uWE8welNnNUlKWjVWYVZRQjhLQkR1L0VsSFdDWWVr?=
- =?utf-8?B?T2gyWTFpaHU0Ui9yYno4dkt1b1BmeU5uMmRvczhoQlhLenFPem84UloyYlFS?=
- =?utf-8?B?TXd5SG0yNmxsMnduVzMzNXBzbmRVUERLemcxVTFxYmIrenNTdXJ5eFAyNTFC?=
- =?utf-8?B?dm1IbXZxN0wyQ1RtTTBkQmhkQmNRanNIblYrM3A0emZPUXJZU1dpQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <19DE20D49C2B9D409627F5F1D21F1D97@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxDDEdqm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3981F000DB;
+	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874770;
+	bh=4qv+49eFBbarLT7GaVGwjLJsWbJGax7x4admoo0B10I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bxDDEdqm6rX6BhpvEoeKxaIRsFFTi3qz14oN992RCfWLOpkaif40/3chg5AGMIewk
+	 exKdVPhwWK8XNADDkhjxpnG/NmZZvRkX+5mg+CFdjynjeawatmFpT0tZT+xbXJRMdf
+	 sPuP8UYX66UkI/00Oy9i3Pqicpgcuay0OPpN9GiOLxzO5XS+NCOKkptjHAAhhxW/hw
+	 siwlWkIIF+dQ9ButP7tFBG+GNK8hh4aWb8d78iYu5+A2ZxM/xchqxweDJigxe+pw2a
+	 ngfAKkTmr5uLmur+Y5WuPjt65wA0j6ZyjwD479fDEhx8Ume/lZwKhgt5jK/RXjaL9H
+	 Q5N9Mf1OIx3Zg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: David Stephenson <git@davidstephenson.net>,
+	Sebastian Reichel <sre@kernel.org>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] platform: arm64: thinkpad-t14s-ec: don't send KEY_KBDILLUMTOGGLE on Fn+Space
+Date: Mon, 21 Dec 2026 12:02:47 -0500
+Message-ID: <20261221171316.1184659-852-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -158,66 +64,263 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5259.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3c7c46b7-ddf0-4cc4-6682-08df5f895a4c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 17:39:23.9968
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: OgNotodNViCdsC2G22EyA7HK1g9ft09BFuQPkwBpXrz+pcj5I/2kArOjExRCEbX9dus0hUBiGt5Rt3lpQOTFlQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6710
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 
-T24gTW9uLCAyMDI2LTEyLTIxIGF0IDE2OjE3ICswMDAwLCBNYXJrIEJyb3duIHdyb3RlOg0KPiBI
-aSBhbGwsDQo+IA0KPiBBZnRlciBtZXJnaW5nIHRoZSBjaGFyLW1pc2MgdHJlZSwgdG9kYXkncyBs
-aW51eC1uZXh0IGJ1aWxkICh4ODZfNjQNCj4gYWxsbW9kY29uZmlnKSBmYWlsZWQgbGlrZSB0aGlz
-Og0KPiANCj4gL3RtcC9uZXh0L2J1aWxkL2RyaXZlcnMvdmlydC9uaXRyb19lbmNsYXZlcy9uZV9t
-aXNjX2Rldi5jOjQ1MDA6ODogZXJyb3I6IHVzZSBvZiB1bmRlY2xhcmVkIGlkZW50aWZpZXIgJ1BS
-T0NFU1NfUEFHRVNfTk9OX1BSRUVNUFRfQkFUQ0gnDQo+ICA0NTAwIHwgICAgICAgICAgICAgICAg
-ICAgICAgUFJPQ0VTU19QQUdFU19OT05fUFJFRU1QVF9CQVRDSCk7DQo+ICAgICAgIHwgICAgICAg
-ICAgICAgICAgICAgICAgXg0KPiANCj4gQ2F1c2VkIGJ5IGNvbW1pdA0KPiANCj4gICAyZGJhOTcz
-NTljZDc4IChuaXRyb19lbmNsYXZlczogQWRkIE5FX0FMTE9DX01FTU9SWSBpb2N0bCkNCj4gDQo+
-IGludGVyYWN0aW5nIHdpdGggY29tbWl0DQo+IA0KPiAgIGJhOWVjMjEyZjU4MzkgKG1tL21lbW9y
-eTogZHJvcCBQUk9DRVNTX1BBR0VTX05PTl9QUkVFTVBUX0JBVENIKQ0KPiANCj4gZnJvbSB0aGUg
-bW0gdHJlZS4gIEkndmUgZml4ZWQgdGhpcyB1cCBpbiBhIHdheSB0aGF0IGJ1aWxkcyBiZWxvdyBi
-dXQgSSdtDQo+IG5vdCBzdXJlIHRoYXQncyBhIGdvb2QgaWRlYSwgYW5kIHRoZSBjb21tZW50IGFi
-b3ZlIHRoZSBmdW5jdGlvbg0KPiBkZWZpbml0ZWx5IG5lZWRzIGEgcmVmcmVzaCAtIHRoaXMgbmVl
-ZHMgc29tZSBhdHRlbnRpb24uDQoNCkhpIE1hcmssDQoNClRoYW5rcywgdGhlIGZpeHVwIGxvb2tz
-IHJpZ2h0IHRvIG1lIGFuZCBtYXRjaGVzIHdoYXQgSSBkaWQgaW4gYmE5ZWMyMTJmNTgzLg0KDQpT
-YXNoYSBwb3N0ZWQgYSBzbGlnaHRseSBkaWZmZXJlbnQgdmVyc2lvbiBbMV0gYW5kIHdpdGggdGhl
-IGNvbW1lbnRzIGZpeGVkDQppbiBbMV0uICBJJ2QgY29tYmluZSB5b3VyIElTX0VOQUJMRUQoQ09O
-RklHX1BSRUVNUFRJT04pIGNoZWNrIHdpdGggU2FzaGEncw0KY29tbWVudCBhbmQgZHJvcHBpbmcg
-dGhpcyBzZW50ZW5jZSBmcm9tIGNvbW1lbnQ6DQoNCiAgKiBQUkVFTVBUX0RZTkFNSUMgdGhlIG1v
-ZGVsIGNvbWVzIGZyb20gdGhlIGNvbW1hbmQgbGluZSwgc28gdGhpcyBhc2tzIGF0IHJ1bg0KICAq
-IHRpbWUgcmF0aGVyIHRoYW4gdGVzdGluZyBhIGNvbmZpZyBzeW1ib2wuDQoNCldlIGRvbid0IG5l
-ZWQgcHJlZW1wdF9tb2RlbF9wcmVlbXB0aWJsZSgpIGNoZWNrIGFuZCBDT05GSUdfUFJFRU1QVElP
-TiBjaGVjayBpcw0Kc3VmZmljaWVudCBiZWNhdXNlIFBSRUVNUFRfRFlOQU1JQyBrZXJuZWwgYWxz
-byBoYXZlIENPTkZJR19QUkVFTVBUSU9OIHNldC4NCg0KWzFdIGh0dHBzOi8vbG9yZS5rZXJuZWwu
-b3JnL2FsbC8yMDI2MTIyMDE0NDMzMy4yNjI1NjEyLTEtc2FzaGFsQGtlcm5lbC5vcmcNCg0KPiAN
-Cj4gRnJvbSBiYjc2MWNhNWYxNzQ1YTZiNzE5MzdiYjZlNzViMTc0MjA1MGI5NDU1IE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQ0KPiBGcm9tOiBNYXJrIEJyb3duIDxicm9vbmllQGtlcm5lbC5vcmc+
-DQo+IERhdGU6IE1vbiwgMjEgRGVjIDIwMjYgMTY6MTI6MTkgKzAwMDANCj4gU3ViamVjdDogW1BB
-VENIXSBuaXRyb19lbmNsYXZlczogRml4IHVwIG1lcmdlIHdpdGggbW0NCj4gDQo+IC90bXAvbmV4
-dC9idWlsZC9kcml2ZXJzL3ZpcnQvbml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYzo0NTAwOjg6
-IGVycm9yOiB1c2Ugb2YgdW5kZWNsYXJlZCBpZGVudGlmaWVyICdQUk9DRVNTX1BBR0VTX05PTl9Q
-UkVFTVBUX0JBVENIJw0KPiAgNDUwMCB8ICAgICAgICAgICAgICAgICAgICAgIFBST0NFU1NfUEFH
-RVNfTk9OX1BSRUVNUFRfQkFUQ0gpOw0KPiAgICAgICB8ICAgICAgICAgICAgICAgICAgICAgIF4N
-Cj4gDQo+IFNpZ25lZC1vZmYtYnk6IE1hcmsgQnJvd24gPGJyb29uaWVAa2VybmVsLm9yZz4NCj4g
-LS0tDQo+ICBkcml2ZXJzL3ZpcnQvbml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYyB8IDYgKy0t
-LS0tDQo+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDUgZGVsZXRpb25zKC0pDQo+
-IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy92aXJ0L25pdHJvX2VuY2xhdmVzL25lX21pc2NfZGV2
-LmMgYi9kcml2ZXJzL3ZpcnQvbml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYw0KPiBpbmRleCBl
-MTMxNTAyNTYwNjgzLi41Yzg5MjExNjkzNDdkIDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL3ZpcnQv
-bml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYw0KPiArKysgYi9kcml2ZXJzL3ZpcnQvbml0cm9f
-ZW5jbGF2ZXMvbmVfbWlzY19kZXYuYw0KPiBAQCAtNDQ5MywxMSArNDQ5Myw3IEBAIHN0YXRpYyBp
-bnQgbmVfemVyb19zcGFuKHZvaWQgKmFyZywgc3RydWN0IHBhZ2UgKnBhZ2UsIHU2NCBvZmYsIHU2
-NCBsZW4pDQo+ICAgKi8NCj4gIHN0YXRpYyB1bnNpZ25lZCBsb25nIG5lX3plcm9fc3Bhbl9wYWdl
-cyh2b2lkKQ0KPiAgew0KPiAtCWlmIChwcmVlbXB0X21vZGVsX3ByZWVtcHRpYmxlKCkpDQo+IC0J
-CXJldHVybiBORV9aRVJPX1NQQU5fUEFHRVM7DQo+IC0NCj4gLQlyZXR1cm4gbWluX3QodW5zaWdu
-ZWQgbG9uZywgTkVfWkVST19TUEFOX1BBR0VTLA0KPiAtCQkgICAgIFBST0NFU1NfUEFHRVNfTk9O
-X1BSRUVNUFRfQkFUQ0gpOw0KPiArCXJldHVybiBJU19FTkFCTEVEKENPTkZJR19QUkVFTVBUSU9O
-KSA/IE5FX1pFUk9fU1BBTl9QQUdFUyA6IDE7DQo+ICB9DQo+ICANCj4gIC8qKg0KDQpXaXRoIGNv
-bW1lbnRzIGZpeGVkDQoNClJldmlld2VkLWJ5OiBTaGl2YW5rIEdhcmcgPHNoaXZhbmtnQGFtZC5j
-b20+DQoNCg0KVGhhbmtzLA0KU2hpdmFuaw0K
+From: David Stephenson <git@davidstephenson.net>
+
+[ Upstream commit 7de070313d444e37d2e0e2c3d026b887e69f1558 ]
+
+On the T14s, the EC already steps the keyboard backlight when you press
+Fn+Space: off, then low, then high.
+
+We report that change with t14s_kbd_bl_update() (brightness_hw_changed).
+We then also send KEY_KBDILLUMTOGGLE.
+
+The extra key is the problem. Desktops treat it as "please toggle the
+light." GNOME calls Keyboard.Toggle() and changes the LED itself. That
+fights the EC's three steps. The on-screen bar also stays empty,
+because Toggle() always returns 0%.
+
+thinkpad_acpi on x86 already skips the key when the firmware changed
+the light. It only uses brightness_hw_changed. Do the same here: keep
+the LED update, do not send KEY_KBDILLUMTOGGLE.
+
+Tested on a Lenovo ThinkPad T14s Gen 6 (21N1, Snapdragon X Elite) with
+GNOME. After this change the OSD bar tracks off / 50% / 100%.
+
+Signed-off-by: David Stephenson <git@davidstephenson.net>
+Reviewed-by: Sebastian Reichel <sre@kernel.org>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260825193556.133277-1-git@davidstephenson.net
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+# Backport review: thinkpad-t14s-ec, stop sending KEY_KBDILLUMTOGGLE on
+Fn+Space (upstream 7de070313d444, v7.4-rc1)
+
+**Local tree:** v7.3.6 (`git describe HEAD`; Makefile says 7.3.6).
+
+**Recommendation: backport.** When Fn+Space is pressed, the driver
+reports a key event that GNOME answers by toggling the keyboard
+backlight itself, which conflicts with the EC's own off/low/high cycle.
+Fn+Space has misbehaved this way since the driver was added in v6.18.
+The fix changes one line and adds a comment, applies cleanly to v7.3.6,
+was reviewed by the driver author, Hans de Goede and the subsystem
+maintainer, and was tested on the hardware. The risk is low and limited
+to one laptop model.
+
+## Phase 1: Commit message forensics
+- **1.1 Subject.** `platform: arm64: thinkpad-t14s-ec:`, verb "don't
+  send". It stops a key event that is wrong for this hardware.
+- **1.2 Tags.**
+  - Signed-off-by: David Stephenson (author) and Ilpo Järvinen (pdx86
+    maintainer).
+  - Reviewed-by: Sebastian Reichel (wrote the driver), Hans de Goede
+    (former pdx86 maintainer), Ilpo Järvinen.
+  - Link:
+    patch.msgid.link/20260825193556.133277-1-git@davidstephenson.net
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable tags. The body
+    says it was tested on a T14s Gen 6 (21N1, Snapdragon X Elite) with
+    GNOME.
+- **1.3 Body.** On Fn+Space the EC already steps the backlight off → low
+  → high. The driver reports that through `brightness_hw_changed`, then
+  also sends KEY_KBDILLUMTOGGLE. GNOME treats the key as "toggle", so it
+  calls `Keyboard.Toggle()` and sets the LED itself, overriding the EC.
+  The on-screen display bar also stays empty.
+- **1.4 Hidden fix?** It is an open bug fix for wrong hotkey behaviour,
+  though it is not described with "fix" wording.
+
+## Phase 2: Diff analysis
+- **2.1 Scope.** One file, +7/−1, in `t14s_ec_irq_handler()`. Six of the
+  added lines are a comment; the only code change is `fallthrough;` →
+  `break;`.
+- **2.2 Before and after.** Before, the `T14S_EC_EVT_KEY_FN_SPACE` case
+  called `t14s_kbd_bl_update()` and then fell through to
+  `sparse_keymap_report_event()`, which emitted KEY_KBDILLUMTOGGLE.
+  After, it calls `t14s_kbd_bl_update()` and stops. Every other key case
+  is unchanged.
+- **2.3 Bug type.** Logic and hardware interaction: the driver tells
+  userspace to do something the firmware has already done.
+- **2.4 Quality.** Trivially correct. `t14s_kbd_bl_update()` calls
+  `led_classdev_notify_brightness_hw_changed()` (line 348), and the LED
+  is registered with `LED_BRIGHT_HW_CHANGED` (line 354). The only
+  regression risk is that userspace no longer sees KEY_KBDILLUMTOGGLE
+  from this device.
+
+## Phase 3: Git history
+- **3.1 Blame.** Lines 488–494 come from 60b7ab6ce0309, "new driver"
+  (Sebastian Reichel, v6.18, `platform-drivers-x86-v6.18-1~25`). The bug
+  has existed since the driver was first added.
+- **3.2 Fixes: tag.** None. In effect the buggy code is 60b7ab6ce0309,
+  which is in this tree.
+- **3.3 File history.** The tree has the driver plus 29be646f75c4 (IRQ
+  race), 752630cb8c62, fc62cb6a3e11, 3c79c2e28a24 and fbab18baaf9a3.
+  Upstream, the commits around this one are e70b4921c51d7 (dev_err_probe
+  cleanup) and 4dd10fbbeb9c3 (treewide devm_kmalloc_obj); neither
+  touches this hunk.
+- **3.4 Author.** This is David Stephenson's only upstream commit in
+  drivers/platform, so it carries weight through the reviewers: the
+  driver author and two pdx86 maintainers.
+- **3.5 Dependencies.** None. It is a single-line change in the switch
+  statement.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found one version (v1, 2026-08-25) with no respins.
+  The thread has four messages: Hans de Goede gave a plain R-b,
+  Sebastian Reichel gave a plain R-b, and Ilpo applied it to review-
+  ilpo-next on 2026-09-18. The thank-you mail includes the boilerplate
+  note that fixes are mostly routed through for-next. There were no
+  NAKs, no concerns and no stable nomination.
+- **4.2 Recipients.** The author, Sebastian Reichel (driver author),
+  Hans de Goede, and platform-driver-x86@vger.
+- **4.3 Bug report.** No separate report; the author found it on their
+  own hardware.
+- **4.4 Series.** Standalone. `lei` on "thinkpad-t14s-ec" since August
+  shows only this patch and an unrelated dt-bindings series.
+- **4.5 Stable discussion.** None found.
+
+## Phase 5: Semantic analysis
+- **5.1** The only function touched is `t14s_ec_irq_handler()`.
+- **5.2** It is a threaded IRQ handler registered with
+  `devm_request_threaded_irq()` (line 593), and it runs on every EC
+  event.
+- **5.3** It calls `t14s_ec_read_evt()`, `t14s_kbd_bl_update()` →
+  `led_classdev_notify_brightness_hw_changed()`, and
+  `sparse_keymap_report_event()`.
+- **5.4 Reachability.** Any user pressing Fn+Space on the laptop
+  triggers it. Physical keypress only; there is no security angle.
+- **5.5 Precedent.** In `thinkpad_acpi.c` the TP_HKEY_EV_KBD_LIGHT case
+  (lines 11537–11557) only calls
+  `led_classdev_notify_brightness_hw_changed()` and returns false, "Key
+  events are suppressed by default hotkey_user_mask". When kbdlight is
+  supported, `kbdlight_init` adds `TP_ACPI_HKEY_KBD_LIGHT_MASK` to the
+  driver mask (line 5170). That confirms the commit's claim that the x86
+  ThinkPad driver handles this the same way. No other arm64 EC driver
+  sends KBDILLUM keys.
+
+## Phase 6: Local tree
+- **6.1** The buggy code is present here (lines 490–492,
+  `fallthrough;`).
+- **6.2** `git apply --check` of the upstream diff succeeds cleanly on
+  v7.3.6.
+- **6.3** No earlier fix for this is in the tree; 7de070313d444 is not
+  an ancestor of HEAD.
+
+## Phase 7: Subsystem
+- **7.1** drivers/platform/arm64: the EC driver for one laptop family.
+  Peripheral, but it is the stock Snapdragon X Elite ThinkPad.
+- **7.2** The arm64 EC drivers are under active development.
+
+## Phase 8: Impact and risk
+- **8.1 Who is affected.** Owners of the T14s Gen 6 Snapdragon (and
+  other boards using this EC driver) running GNOME or a similar desktop.
+- **8.2 Trigger.** Every Fn+Space press.
+- **8.3 Severity.** Low to medium. A hardware hotkey misbehaves (the
+  desktop fights the firmware's backlight cycle, and the OSD is wrong).
+  Nothing crashes and no data is lost.
+- **8.4 Benefit vs risk.** Clear user-visible benefit at very low risk.
+  Two caveats:
+  - Userspace that bound KEY_KBDILLUMTOGGLE from this device loses that
+    event.
+  - If `CONFIG_LEDS_BRIGHTNESS_HW_CHANGED` is off, nothing is sent to
+    userspace at all. The driver does not select it and it is not in the
+    arm64 defconfig. The EC still cycles the backlight in that case.
+
+## Phase 9: Synthesis
+**For:**
+- Real, reproducible, user-visible hotkey malfunction on supported
+  hardware.
+- One-line code change, tested on hardware, reviewed by the driver
+  author and two pdx86 maintainers.
+- Matches the long-standing thinkpad_acpi behaviour.
+- Applies cleanly with no dependencies and no follow-up fixes upstream.
+
+**Against:**
+- Not a crash or corruption fix.
+- Changes which input events userspace sees.
+- The maintainer routed it through for-next, but per the boilerplate
+  that is the default path for fixes now, so it says little.
+
+**Stable rules checklist:**
+
+| Rule | Result |
+|---|---|
+| Obviously correct and tested | PASS (hardware-tested, three R-bs) |
+| Real bug | PASS (backlight hotkey conflicts with the firmware under
+GNOME) |
+| Important issue | PASS (functional hardware breakage that bothers
+users, though not a crash) |
+| Small and contained | PASS (+7/−1, one switch case) |
+| No new features or APIs | PASS (removes a spurious event) |
+| Applies to this tree | PASS (clean apply) |
+
+**Exception category:** close to a hardware-behaviour workaround or
+quirk for a specific laptop.
+
+## Verification
+- [Phase 1] `git show 7de070313d444` confirms the message and tags; it
+  sits at v7.4-rc1~47^2~189.
+- [Phase 2] Diff shows one `fallthrough;` → `break;` plus a comment. The
+  local file confirms `t14s_kbd_bl_update()` notifies hw_changed (line
+  348) and the LED is registered with `LED_BRIGHT_HW_CHANGED` (line
+  354).
+- [Phase 3] `git blame -L 488,494` gives 60b7ab6ce0309, the "new driver"
+  commit, contained in platform-drivers-x86-v6.18-1.
+- [Phase 3] `git log origin/master --grep=7de070313d44 --
+  drivers/platform/` finds no follow-up fixes. The author has no other
+  commits in drivers/platform.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread holds
+  R-bs from Hans de Goede and Sebastian Reichel and Ilpo's applied
+  notice for review-ilpo-next. No NAKs and no stable discussion.
+- [Phase 4] `lei` on "thinkpad-t14s-ec" since 2026-08 found no related
+  fixes or stable requests.
+- [Phase 5] `thinkpad_acpi.c` lines 11537–11557 and 5169–5170 confirm
+  the x86 driver suppresses the key and uses only
+  `brightness_hw_changed`.
+- [Phase 5] `git grep` finds no other arm64 EC driver emitting KBDILLUM
+  keys.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor`
+  shows the commit is not in the tree. `git apply --check` applies
+  cleanly.
+- [Phase 8] Kconfig shows the driver selects LEDS_CLASS but not
+  LEDS_BRIGHTNESS_HW_CHANGED.
+- UNVERIFIED: how KDE or other desktops handle the old double signal;
+  whether distro arm64 configs enable LEDS_BRIGHTNESS_HW_CHANGED;
+  whether any userspace depends on KEY_KBDILLUMTOGGLE from this device.
+
+**YES**
+
+ drivers/platform/arm64/lenovo-thinkpad-t14s.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/platform/arm64/lenovo-thinkpad-t14s.c b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
+index e7acb66b77f22..1ff9b1fe7a582 100644
+--- a/drivers/platform/arm64/lenovo-thinkpad-t14s.c
++++ b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
+@@ -488,8 +488,14 @@ static irqreturn_t t14s_ec_irq_handler(int irq, void *data)
+ 	case T14S_EC_EVT_NONE:
+ 		break;
+ 	case T14S_EC_EVT_KEY_FN_SPACE:
++		/*
++		 * Firmware already cycles the keyboard backlight
++		 * (off / low / high). Notify userspace through the LED
++		 * class only. Emitting KEY_KBDILLUMTOGGLE as well makes
++		 * desktop environments toggle the LED a second time.
++		 */
+ 		t14s_kbd_bl_update(ec);
+-		fallthrough;
++		break;
+ 	case T14S_EC_EVT_KEY_FN_F4:
+ 	case T14S_EC_EVT_KEY_FN_F7:
+ 	case T14S_EC_EVT_KEY_FN_4:
+-- 
+2.53.0
+
