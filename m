@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854886;
-	b=wCcVTwQ5Abm0XhBa4b/OhEKWGzIdAfnQRzi3BUDtInyQRmLuEVC/6mcwFb13HcO9yA+3
-	 ogWvv4SmzRLr+lfb0VK8p3aPCAPbgF40+mkSmbx6FQ1L8BmD5esnRVKQrc/o4GRj8Eqxq
-	 w/PgrC0IwYNbA/siqZnH3ctRWG/YinqJ4IVZYRArGQe9MHKby2raQUh8uI7WJkpbHQNjc
-	 SeFO7p9S2vsQbVNUeZfU5t3jqajCErh47FRCRnTJZaK+D+DRG9VLbMASLQ+Rs6LfUr/Jr
-	 0dzVyG0f4p+Rq+0/gkaBcHyoDThbaVhwV01Evi7WkFgh51y08Gv4Xx/VZmA3/w5a/Qg==
+	t=1797854894;
+	b=u54omSvjX3RJFBc7CnqZBRomhDdhoZn6dlQAGUSZJhIkvmMhjwgEY4hOcTvBnuDpmtHo
+	 ZmP7jNhoz2CiAzfplCfln00RU3TKDp1DcAqDCnvj81StnM/smoZ8hRKLzT6LFFp1WbkgT
+	 oyLcCV59eW7A6OcF6KRRtf2WWCT0DiM+SBR62LCGIBvta0N0s8m22btDCmO234oR7O7pT
+	 XCYwj1d+sSLU/M9BKtMircn9F0C8/EVI8LmCXQqTaVI/NtY7UjjWM64/5BiXF6YgRwa4q
+	 +cjIRUrzflAhTn6d57mhFyPjPXq9XmaF9r9ZpLiN7lOp0b37QpbdlF5KEEbkapOzWjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854886;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=nnRzmposTtFAtkct+fjP4uxvzOrzEavv3+FwKtpFtXY=;
-	b=EDRORw9/wdNG1p33G6AZgAcUuFxZrskT7JPUPg6N1u4puSWXCZ5qdiW9i1cWI4VNpptV
-	 fFMUmXBEa0/AZt2saLr2vn/8i0UQ9L9Id1WN3a0cjUur9pOYPv5Y1DahOGhjvB1kU/WZq
-	 xqxm7PGNNmzTm3yofKqaXdk8FKAMhJPZRvEfA4b2+MutMzS1h5FPqa54WbLWJDuZqQSR9
-	 KTWs/4qjC4iOnuYVvGo26axeAJhqmneQx7Udwo/MeycDJzmHGbKUJkWZxYZD892VK7izF
-	 AX7geeBHosr7Op1e53zuxoH3uqGLmY9gU+KqVjnpWAfAsiIYFkU3p9+EpkgSxY/lKFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854894;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=mg73oJRy9fE596GYf3VSg9DEv2EIVDfJ5V8WPQQOXus=;
+	b=BhxJQVchz2d5rOvkBQ6JSmaieo11uIEvgiytEGSKKy1ct/YMY/2SSSTfUTfx2nGvaEdH
+	 yEjJeupTA+lPqZgfQXMEJcmgh7FmRnkH9To3rh1g7U5UYAel0QvUO8SfsrKkCHP+n0zlS
+	 ZKP347qE9XuTH8Tvbou0nDFnUb4ynqrjh4wEtfrhjzhPAAWsVlICGeeXrIhuLbiyvvVRU
+	 GZhkdUX3RZ267AU+rEnHU7oAoFE8WNoM7hyvZRpiZjqeUX6U/7HdJFgL1ZLLyytDwYRTF
+	 CBVWY6NjgO/mJ2//sC4Ux3uDMhAp3gBn13tKJyJ9riAyeWXvQ2XQvDHnMh+/SBVXFRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vC3Z7aE8;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62462606A31A;
-	Mon, 21 Dec 2026 12:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62462606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=yln3Tvau;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231BD606A33A;
+	Mon, 21 Dec 2026 12:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 231BD606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vC3Z7aE8
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 2BBC8C9336; Mon, 21 Dec 2026 21:08:04 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797854884;
-	bh=nnRzmposTtFAtkct+fjP4uxvzOrzEavv3+FwKtpFtXY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=vC3Z7aE8lPPXqRr5QKwj8ZtoH7+8LpdHjaoDuVqqLaDS9GD+RApdLfHLnbltndff8
-	 F9uAanzd8pQQhElepYn7nd838AjX+59F9sD13Qrsoors0pmusSA0+Rioe5DOls1FmQ
-	 RNKNQo9w3MLNMCa5rF1OvMm6Nf6VDUK4+Gw3Do8pv6EnYA55KmABjVqfQwLk+HAyPU
-	 EjAfcEtKRfR+g2TzSfkX1EPF6VlZ8FhQp9Sp1H+UNRIvbNrrTWaxYPkBhejhPm8Ewv
-	 6aR645/WlXVcmcZTAD6OHV9M+TtNm33gYoY39Mzoee03ptc5Qjk/DXE5yCuPGbVD0M
-	 UD4cvOHrYrzOA==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Mike Owen <mjnowen@gmail.com>
-Cc: Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Andreas Gruenbacher <agruenba@redhat.com>, "J. Bruce Fields" <bfields@fieldses.org>, Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
-Message-ID: <20261221-acl-reply-owen-1@snowrabbit.org>
-In-Reply-To: <CADFF-zc6WX=xjb1QkzNsJ8UvjmZE+M0zVpH-Ex0KE7sB9hpdRQ@mail.gmail.com>
-References: <20261217113808.16536-1-zakinko@snowrabbit.org> <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org> <20261218-acl-reply-jlayton-1@snowrabbit.org> <CALWcw=EWkgPGdg2tAU9Egj=3XP8awv8G6jf-BsfGwUGkX3AUvA@mail.gmail.com> <7307fe2f-22b4-48cd-8e89-53cfb8110aef@app.fastmail.com> <CALWcw=FvoUpC_4RbGSeSDTW0-czCnyuitnYv4GwJyjZM-6=x_g@mail.gmail.com> <CADFF-zc6WX=xjb1QkzNsJ8UvjmZE+M0zVpH-Ex0KE7sB9hpdRQ@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=yln3Tvau
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=mg73oJRy9fE596GYf3VSg9DEv2EIVDfJ5V8WPQQOXus=; b=yln3TvaukhmOmWmXJtPwQztxQe
+	thQuM8E+WcKKrXClOuLSubTQpnTKa96VY4UeIJqEMh2A6ua/Hx6q8O/NXGxs4sPdYZuAx86f/3npp
+	nK64m3zDbrMEchqKiQqa6nidCjzLF4vvwcyys1MaooeOmM1yPbSPV6MFAfGf5N5/5QwU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfcB4-006NuQ-Ra; Mon, 21 Dec 2026 13:07:42 +0100
+Date: Mon, 21 Dec 2026 13:07:42 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated pause
+Message-ID: <ce5c4497-1fbf-48db-895a-484b9f5995f7@lunn.ch>
+References: <20261220104733.891104-1-william@wkennington.com>
+ <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
+ <20261220211440.2427036-1-william@wkennington.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,23 +74,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Mon, 21 Dec 2026 21:08:04 +0900 (JST)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220211440.2427036-1-william@wkennington.com>
 
-On Thu, 17 Dec 2026 at 18:15, Mike Owen wrote:
-> FWIW, pass-through native v4 ACLs working in the re-export use-case
-> would be awesome to see!
+> One step ahead of you :) I posted an RFC conversion to phylink (along
+> with locking, page_pool, and 64-bit stats) for net-next here:
+> https://lore.kernel.org/netdev/20261220083900.1-1-william@wkennington.com/
 
-Thank you, that is good to hear. v2 is out now:
-<20261221112732.23296-1-zakinko@snowrabbit.org>
+Cool. I will try to find time to look at this over the next couple of
+weeks. There are some interesting corner cases in the driver with the
+aspeed hardware. What variants have you been able to test it on?
 
-I tested re-export with knfsd exporting an NFSv4.2 client mount of
-another knfsd on the same machine. An ACL set through the re-export
-reaches the origin server and reads back the same on both mounts, the
-NFSv4.1 dacl and sacl attributes go through as well, and so does an
-ACL of 500 ACEs. The origin in these tests is Linux knfsd; I have not
-tried a third-party server yet.
-
-Thanks,
-Showta
+	Andrew
