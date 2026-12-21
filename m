@@ -1,112 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873857;
-	b=rgk4ic9rOE6/I7XrSYWWQJUnI8+m2qcYs7CQYou5TnMxXUU2Bo5hc1XJ+3x2CuurOR+e
-	 5Fv8lbgmxnAUmsqpB+Zgw/Pdt6rrjuYAxPDl1dZnVBMEY4zd++CShG35W2JV3uf6NQBp9
-	 urFNSu3XlWHL4dpZ29J6KzizsMatGvk4cbtmcJemyO+ovpAJTPB/NaiYZr9Gw0OGjFdCH
-	 XJVz2gzxNA80NVVcEBshdsNbS4YTA1VW4TJ9J1Q3O2vNOaBYz6Dry3+d9z75IGGjq209t
-	 z+WtaNDwMwcZeCplevo7Til+l33H8snKI5uMz6XNcMZNz2j45z+4bZ+6i54JMkBmz7Q==
+	t=1797873850;
+	b=R5Zx3IIQqL9TELjJXH1clyNZdaEOMQe27su6HETPS2lCdR7oMm2fQWsDnF4ZdUDGhTF5
+	 xm9FI/2rV01ATnOm9dq2LEOKbVhcGJ+IPiMusO69K9PCaF2Z6T5O3QFhhqYvEb1+xIcSA
+	 HA6FjZBYTxeHMs/MSGhAr+lS9EDHO+otTPN+UREA0+YRkqEhorEnO+uNBXM5xP81WlX/a
+	 oEDq0U6nwQeHDqv04QREnaa3KFUSh6C9GSNddtnuwSUFme1vdwozSO+20xhde21zHwxsw
+	 kYirKV7ZRFOnQukH8x2mpXaZy0agMwnJYXq0uf2BRiKpZ5NJpmioYhBiBkJfzjTeDWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nIum37ZG7wvZGYpWij1a3Eui9aVCkHDTXqX4WakenH8=;
-	b=1Jv/MMt3hW85idpkc0EopYdQHl3kteLbsnbL6FPOBt8ffRElQO5vhCUA3YonaQFRtWI0
-	 NNhUfMPgYF2tXNbeKX5LSDb7rDKiCOK2nFJ33aS3i8HODFXoT0jIhw48uj9sUI67JkN0n
-	 wISSI8nqbZFT65AsRBnbOQaiPjyiKvBd8Omb9iJOKvgMeH2qtOan6KLtIGCSiIRXzbjPU
-	 4Gkrg9pinnVe6wcmFsNnAwHDzx+7rR8SGC8f6fhuHzmnFVhMMO1bqt7ALqrydh33Rv5p9
-	 EQLoOb5HecKotTMus/HIkN3rebcb3G/AzjjJKDJ0I8YbCpBiVlOw3PCb4EGEMWErjRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873850;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
+	b=1pZbcyDxT1rtPUYHM8KfqkKxkcYnNYGt7WDAG6mE+QF8pdn451TnFQG0LvIoNfzWEYuM
+	 AOdBW0ZSWAXMXONnBxNFlB0WchTaSJJ9YYlxfhT8eGp6cJ6BL9HEv+kr6rYOAVKLRIt0r
+	 19TP7rMd1qHLp3FRTIuJApJ5ldEOSD1oeKODy4F/ZgdqNdr2Vapdyr4iNFWGVuXOFMrpk
+	 jOdpN6BVtwJrpqtYK/zNdmz2bcjcQ6nrDRr4N1YxY8GF1gSFS/dLRDxCugbKmu8gJkpCa
+	 cWXFkDUuG/Tu4vkRFr8n3Uf51r4NFXli3phecUp35zauuOej75R7hAMVp5jeP/LVIcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o73lj8oC;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477756085E15
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477756085E15
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC26085577;
+	Mon, 21 Dec 2026 17:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o73lj8oC
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce41378f809so2281381a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:24:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873857; x=1798478657; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nIum37ZG7wvZGYpWij1a3Eui9aVCkHDTXqX4WakenH8=;
-        b=o73lj8oCtAK18ogDcvyr1R+k2PKhZpEanMrJGGieIpkAIjLRSSirwlJ6rAzA7tSuvG
-         vO0RODdAtCaIA894mozxA2cQ/5WrSDpdkPtipxww9hZkObS1IhiSvZ6RCOuM0MVBsQJW
-         22gXjpCZDYhwAbSUbRtgt6CqtYsV3SAY082LBlDM17G1Gkfe5vJay8mJ3v7XcOPFP2UM
-         eKNyHkW0VCECpmqSuTcxnk2XDwsAGU83yu+STPdQt/5At3YZpp61KCqzx59TPShrwVVi
-         bai99K3FHGQs81+5wrF+NcknhKjTu/vx6mPnWbv72Q5iqd1dEiqbTVZhFKyXPCcwSdxB
-         nIVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873857; x=1798478657;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nIum37ZG7wvZGYpWij1a3Eui9aVCkHDTXqX4WakenH8=;
-        b=fxigbfTi6CUW+NC4W86bp5ZhF+hDR2//vW0yHVuZCP2nGpwee80dYj8IFoU0rMPXtl
-         C+xVfq0pJyXhqWjpHqKXzzP02gS6AI3PlFIGOQGs9T3IHQmJrajMdGdjSbcFqTE1Ez1n
-         KFFd4rQaX/ZOMqb/JXamFk6kHF/nNvhV6mYs9GzZHKaas8WGRJEdd51NPfbSU64cTaZ4
-         AiQgNgu3/Zqip1XITCS42I8iYhAyv4K7kGwSeuRrPCvk7Yi0GDXKBpJazkAphpBAP9/5
-         wqhx+qjKhg5wIlvU6SIzswjHLnpe4jHohGJrCcv74HFkVLYE+LUNGqebU06sqnAN9dvy
-         77fg==
-X-Forwarded-Encrypted: i=1; AL+hErE/tq29bK7p8BeeynndCd4L9GSSMjkrO6T1DDHkq6B2vCGoITm2clkojxW/hExqLg39ppakGHTIcNuBvRA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrOlsmXybAF0idxWKJHmxOG0F8ZnHCKtRZ8qJfKrq4MlXqJpr8
-	emUzJXsr3c0L5KDBW9DziicnqKh2n/UsLgOIuxnkZDQqEyCw9vK4vGND
-X-Gm-Gg: AZFdTZf8Dbo6miBLwBDMr8QG0cb4Dyk1z/4t5XSnh7MzTxWMrqfB8gxo+wKgaWg4q0e
-	jkrLEHyy9LIV8ge9C8TNe0FPgokV6Y+bTSTTuEcMEPyQ1HtsYUnqp4b3mrk2JDgDaUYMIyMOjVo
-	S3mOSZqVuyQPiQDVe4czWMPbInpUbb726R5EctUfSHp2+sPd3T3ikKM4IlUbGsnNJbn/6++1Bn3
-	US62MdVg/CNSeY0rtn4fYgEYwfv3vSVh1b4DWdzI5GFuJpnhkXAnq7BN/hh8Psjk0qSWbwVXrgn
-	+TB83b7DYafLD/NAh4g2SUHJ1RfhEa7qsEpS7tCGt+5eRy62HERrLZqoPsfzIrRtn4S51NwZBfV
-	wjeQMkMjSaxGwbDvUhLAQuUiWKNv3p4lSM0DeiOqLBTmb2Ff/WxjhxXGUUPGJi861l1Enlw4LAR
-	ZF+O/M7uw655I95JezdtW7sXc+xDwCJfxcafEwmnkgb20K/5sg7CdZ3OrJyHAhKZryw/bFPuHYs
-	ya9Ty8+V1Nz5AdbDfe3mGmoi0yz0iIjCxiNbjWcKI6S1aeIPcdtu2Q35jpWEA5CjPCQrhGTfKiQ
-	mP1ysbT08cPW5sj0SQGKOG1om/pzkSGmGF9BtGHQ1jlsukU5+wahCAaA+OSSsTloi5pN0LTrK3u
-	zbmEqbbce28xSZpE=
-X-Received: by 2002:a05:6a21:ed0d:b0:3e2:b561:2b23 with SMTP id adf61e73a8af0-42cb61b1248mr6955131637.18.1797873856448;
-        Mon, 21 Dec 2026 09:24:16 -0800 (PST)
-Received: from localhost.localdomain ([182.8.41.239])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.11
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 09:24:16 -0800 (PST)
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Bruce Robertson <brucer42@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCA61F000DC;
+	Mon, 21 Dec 2026 17:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873850;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ErLPRZeT49/9He6Yv71zfPCVb+5HYmLvjh0hKeJvw9aHREWJdl3ON82hI9pMaDklS
+	 +gZApyG8bxKWxnEJJm9YWrlDfQ363nd4yV0bzsK6kodKT6jjA2FRzLBBwMwBr7ZN13
+	 JYFNwrGEjO+a80lJTLUTAqXq0kIzhN+k9vfvnM87tJ0lcEk9kCYQPKql2GhNCn9P3A
+	 xh0RJ/MyGQPrvAZ/cyPWIDUkK7BNQFxOV0GtS8MqMeWSdzM4v+Y0o3EkAr6WTXQg+s
+	 kWBhs+ZMiA/1w0MsDZXtt+fThjKHoSEmH0+0QpIDC2Xj9QUZwxHNHPgh9iKIyTptYZ
+	 mPYHGPNN1C/aA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v9 2/4] i2c: rust: implement SMBus access via IoBackend
-Date: Tue, 22 Dec 2026 00:23:55 +0700
-Message-ID: <20261221172358.4635-3-muchamadcoirulanwar@gmail.com>
-X-Mailer: git-send-email 2.50.0
-In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: ethtool: re-align module-fw-flash-status
+Date: Mon, 21 Dec 2026 11:54:32 -0500
+Message-ID: <20261221171316.1184659-357-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,304 +68,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-Implement fallible SMBus byte and word access for bound I2C clients
-using the generic I/O backend infrastructure.
+From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 
-I2C transactions may fail due to NACK, arbitration loss, or timeout, so
-use FallibleIoCapable rather than the infallible IoCapable interface.
-Propagate errors returned by the I2C core to callers.
+[ Upstream commit a9a98457342a8a353671bf09dee4bc226d84f209 ]
 
-Provide smbus_io() for byte-addressed register access and standalone
-word helpers for layouts not represented by the Region-based view.
-Also provide smbus_read_word_swapped() for devices that transmit the
-high byte of a multi-byte value first.
+Correct the values for enum ethtool_module_fw_flash_status:
 
-Restrict these operations to I2cClient<Bound>, ensuring that bus I/O is
-only available while the client remains bound, and implement Sync for
-I2cClient<Bound> since its exposed SMBus operations serialize through the
-I2C core bus lock.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_STARTED is 1, not 0.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_IN_PROGRESS is 2, not 1.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_COMPLETED is 3, not 2.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_ERROR is 4, not 3.
 
-Suggested-by: Shuai Liu <847807867@qq.com>
-Suggested-by: Markus Probst <markus.probst@posteo.de>
-Reviewed-by: Igor Korotin <igor.korotin@linux.dev>
-Tested-by: Markus Probst <markus.probst@posteo.de>
-Tested-by: Bruce Robertson <brucer42@gmail.com>
-Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Re-align the YNL spec by explicitly setting the first value to 1.
+
+CC: Andrew Lunn <andrew@lunn.ch>
+CC: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260925213918.204767-7-ast@fiberby.net
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- rust/kernel/i2c.rs | 243 ++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 242 insertions(+), 1 deletion(-)
 
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b4ff25c830fc..25a8fa2f6329 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -13,8 +13,15 @@
-     devres::Devres,
-     driver,
-     error::*,
-+    io::{
-+        FallibleIoCapable,
-+        IoBackend,
-+        IoBase,
-+        Region, //
-+    },
-     of,
-     prelude::*,
-+    ptr::KnownSize,
-     sync::aref::{
-         ARef,
-         AlwaysRefCounted, //
-@@ -520,9 +527,15 @@ fn as_ref(&self) -> &device::Device<Ctx> {
- unsafe impl Send for I2cClient {}
- 
- // SAFETY: `I2cClient` can be shared among threads because all methods of `I2cClient`
--// (i.e. `I2cClient<Normal>) are thread safe.
-+// (i.e. `I2cClient<Normal>`) are thread safe.
- unsafe impl Sync for I2cClient {}
- 
-+// SAFETY: `I2cClient<Bound>` exposes only thread-safe `&self` operations:
-+// SMBus transfers serialize via the I2C core bus lock and read only immutable
-+// client fields (`adapter`, `addr`, `flags`), and dereferencing to
-+// `I2cClient<Normal>` or `AsRef<Device<Bound>>` inherits their `Sync` impls.
-+unsafe impl Sync for I2cClient<device::Bound> {}
-+
- /// The registration of an i2c client device.
- ///
- /// This type represents the registration of a [`struct i2c_client`]. When an instance of this
-@@ -573,3 +586,231 @@ unsafe impl Send for Registration {}
- // SAFETY: `Registration` offers no interior mutability (no mutation through &self
- // and no mutable access is exposed)
- unsafe impl Sync for Registration {}
-+
-+/// I/O backend for SMBus register access via I2C.
-+///
-+/// This backend implements only [`FallibleIoCapable`] and not
-+/// [`crate::io::IoCapable`], because I2C/SMBus transactions can fail
-+/// regardless of address validity. The infallible [`crate::io::Io::read`],
-+/// [`crate::io::Io::write`], and [`crate::io::Io::update`] methods are
-+/// therefore unavailable for this backend.
-+pub struct I2cBackend;
-+
-+/// An SMBus view associated with a bound I2C client.
-+///
-+/// The pointer encodes a command offset and is never dereferenced as
-+/// memory. Its type and, for dynamically sized targets, metadata describe
-+/// the extent of the view.
-+///
-+/// # Invariants
-+///
-+/// The view is derived from the client's SMBus command region.
-+/// Projections preserve the bounds of the source view.
-+/// `client` remains valid and bound for the lifetime of the view.
-+pub struct I2cView<'a, T: ?Sized> {
-+    client: &'a I2cClient<device::Bound>,
-+    ptr: *mut T,
-+}
-+
-+impl<T: ?Sized> Copy for I2cView<'_, T> {}
-+
-+impl<T: ?Sized> Clone for I2cView<'_, T> {
-+    #[inline]
-+    fn clone(&self) -> Self {
-+        *self
-+    }
-+}
-+
-+impl IoBackend for I2cBackend {
-+    type View<'a, T: ?Sized + KnownSize> = I2cView<'a, T>;
-+
-+    #[inline]
-+    fn as_ptr<'a, T: ?Sized + KnownSize>(view: Self::View<'a, T>) -> *mut T {
-+        view.ptr
-+    }
-+
-+    #[inline]
-+    unsafe fn project_view<'a, T: ?Sized + KnownSize, U: ?Sized + KnownSize>(
-+        view: Self::View<'a, T>,
-+        ptr: *mut U,
-+    ) -> Self::View<'a, U> {
-+        // INVARIANT: Per safety requirement.
-+        I2cView {
-+            client: view.client,
-+            ptr,
-+        }
-+    }
-+}
-+
-+impl FallibleIoCapable<u8> for I2cBackend {
-+    #[inline]
-+    fn io_try_read<'a>(view: I2cView<'a, u8>) -> Result<u8> {
-+        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
-+        // 255 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_read_byte(reg)
-+    }
-+
-+    #[inline]
-+    fn io_try_write<'a>(view: I2cView<'a, u8>, value: u8) -> Result {
-+        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
-+        // 255 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_write_byte(reg, value)
-+    }
-+}
-+
-+/// The `Region<256>` view is byte-addressed. Consequently, its generic
-+/// 16-bit operations reject odd command bytes and command byte `0xFF`.
-+/// Devices whose command bytes each select an independent 16-bit register
-+/// should use [`I2cClient::smbus_read_word`] or
-+/// [`I2cClient::smbus_read_word_swapped`] directly.
-+impl FallibleIoCapable<u16> for I2cBackend {
-+    #[inline]
-+    fn io_try_read<'a>(view: I2cView<'a, u16>) -> Result<u16> {
-+        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
-+        // 254 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_read_word(reg)
-+    }
-+
-+    #[inline]
-+    fn io_try_write<'a>(view: I2cView<'a, u16>, value: u16) -> Result {
-+        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
-+        // 254 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_write_word(reg, value)
-+    }
-+}
-+
-+impl<'a, T: ?Sized + KnownSize> IoBase<'a> for I2cView<'a, T> {
-+    type Backend = I2cBackend;
-+    type Target = T;
-+
-+    #[inline]
-+    fn as_view(self) -> I2cView<'a, T> {
-+        self
-+    }
-+}
-+
-+// SAFETY: The bound client borrow remains valid when the view is moved
-+// between threads. The view exposes only SMBus transactions, which use
-+// the I2C core's bus locking, and pointer projections that never
-+// dereference the encoded address as memory. `T: Sync` preserves the
-+// shared-view restriction.
-+unsafe impl<T: ?Sized + Sync> Send for I2cView<'_, T> {}
-+
-+// SAFETY: Sharing a view permits concurrent SMBus transactions, which
-+// use the I2C core's bus locking. The bound client remains valid for
-+// the view's lifetime, and the encoded pointer is never dereferenced
-+// as memory. `T: Sync` preserves the shared-view restriction.
-+unsafe impl<T: ?Sized + Sync> Sync for I2cView<'_, T> {}
-+
-+impl I2cClient<device::Bound> {
-+    /// Returns an I/O handle for SMBus register access on this I2C client.
-+    ///
-+    /// The returned handle provides fallible read and write methods for the
-+    /// SMBus command byte range (`0x00..=0xFF`). A command byte is a data byte which
-+    /// often selects a register on the device. The 7-bit device address is handled
-+    /// separately by the I2C core.
-+    ///
-+    /// [`crate::io::Io::try_read16`] and
-+    /// [`crate::io::Io::try_write16`] on the returned handle reject
-+    /// odd offsets because the [`Region`]-based bounds check requires
-+    /// `offset % 2 == 0`. This model does not cover every SMBus register layout,
-+    /// including layouts where auto-increment or auto-decrement results in command
-+    /// bytes that appear unaligned. Use [`Self::smbus_read_word`] or
-+    /// [`Self::smbus_read_word_swapped`] for word access at an odd command byte.
-+    #[inline]
-+    pub fn smbus_io(&self) -> I2cView<'_, Region<256>> {
-+        // INVARIANT: The view borrows this bound client and covers the 256-byte
-+        // SMBus command region.
-+        //
-+        // The provenance-free pointer encodes a command offset rather than a
-+        // memory address. Its initial address is zero, and the region metadata
-+        // supplies the length used for bounds checks. Projections select command
-+        // offsets; SMBus accessors extract those offsets without dereferencing
-+        // the pointer.
-+        I2cView {
-+            client: self,
-+            ptr: Region::<256>::ptr_from_raw_parts_mut(core::ptr::without_provenance_mut(0), 256),
-+        }
-+    }
-+
-+    #[inline]
-+    fn smbus_read_byte(&self, reg: u8) -> Result<u8> {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_read_byte_data` accepts any u8 command byte.
-+        let ret = unsafe { bindings::i2c_smbus_read_byte_data(self.as_raw(), reg) };
-+        to_result(ret)?;
-+        Ok(ret as u8)
-+    }
-+
-+    #[inline]
-+    fn smbus_write_byte(&self, reg: u8, value: u8) -> Result {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_write_byte_data` accepts any u8 command byte and value.
-+        let ret = unsafe { bindings::i2c_smbus_write_byte_data(self.as_raw(), reg, value) };
-+        to_result(ret)
-+    }
-+
-+    /// Reads the 16-bit SMBus word value returned for a command.
-+    ///
-+    /// Wraps `i2c_smbus_read_word_data`. The `reg` parameter is the SMBus
-+    /// command byte (`0x00..=0xFF`), a data byte which often selects a register on
-+    /// the device. SMBus transmits the low byte first.
-+    ///
-+    /// Use [`Self::smbus_read_word_swapped`] for devices that transmit the
-+    /// high byte of a multi-byte value first.
-+    ///
-+    /// Returns `Err` if the bus transaction fails, for example because of a
-+    /// NACK, arbitration loss, or timeout.
-+    #[inline]
-+    pub fn smbus_read_word(&self, reg: u8) -> Result<u16> {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_read_word_data` is safe to call with any valid client
-+        // pointer and any u8 command byte.
-+        let ret = unsafe { bindings::i2c_smbus_read_word_data(self.as_raw(), reg) };
-+        to_result(ret)?;
-+        Ok(ret as u16)
-+    }
-+
-+    #[inline]
-+    fn smbus_write_word(&self, reg: u8, value: u16) -> Result {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_write_word_data` accepts any u8 command byte and u16 value.
-+        let ret = unsafe { bindings::i2c_smbus_write_word_data(self.as_raw(), reg, value) };
-+        to_result(ret)
-+    }
-+
-+    /// Reads a 16-bit word from an SMBus command and swaps its two bytes.
-+    ///
-+    /// Wraps `i2c_smbus_read_word_data` and applies [`u16::swap_bytes`] to the
-+    /// result. The `reg` parameter is the SMBus command byte (`0x00..=0xFF`), a data
-+    /// byte which often selects a register on the device.
-+    ///
-+    /// SMBus transmits the low byte first. This method swaps the returned bytes
-+    /// for devices that transmit the high byte of a multi-byte value first.
-+    ///
-+    /// Returns `Err` if the bus transaction fails, for example because of a
-+    /// NACK, arbitration loss, or timeout.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```no_run
-+    /// use kernel::{device::Bound, i2c::I2cClient, prelude::*};
-+    ///
-+    /// # fn test(client: &I2cClient<Bound>) -> Result<u16> {
-+    /// // Read a word from a device that transmits its high byte first.
-+    /// client.smbus_read_word_swapped(0x0c)
-+    /// # }
-+    /// ```
-+    #[inline]
-+    pub fn smbus_read_word_swapped(&self, reg: u8) -> Result<u16> {
-+        self.smbus_read_word(reg).map(u16::swap_bytes)
-+    }
-+}
+LLM Generated explanations, may be completely bogus:
+
+# Backport analysis: "netlink: specs: ethtool: re-align module-fw-flash-
+status" for 7.3.6
+
+My verdict for this tree (v7.3.6) is YES. The patch changes only the YNL
+spec file, so the kernel binary does not change at all. It fixes a bug I
+reproduced here: in-tree YNL tooling gives the wrong name for every
+module firmware flash status, and the Python tool fails on an actual
+error status. The patch adds one line and applies cleanly.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Subsystem `netlink: specs: ethtool:`. The verb is
+  "re-align", which means a correction. Intent: make the spec's enum
+  values match the uapi header.
+- **1.2 Tags.** Reviewed-by from Jakub Kicinski (netdev maintainer) and
+  Hangbin Liu. Signed-off-by from the author (Asbjørn Sloth Tønnesen)
+  and Paolo Abeni (netdev maintainer, who applied it). Andrew Lunn and
+  Oleksij Rempel are on CC. There is a Link: to the v2 submission. There
+  is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** The spec numbers `module-fw-flash-status` from 0
+  (started=0 … error=3). The uapi header numbers it from 1 (STARTED=1 …
+  ERROR=4). The patch sets `value: 1` on the first entry.
+- **1.4 Hidden fix?** No, it is an open correction. Anything that
+  decodes using the spec is off by one.
+
+## Phase 2: Diff
+
+- **2.1** One file, `Documentation/netlink/specs/ethtool.yaml`, +1/-0,
+  in the `module-fw-flash-status` definition.
+- **2.2** Before: the entries take implicit values 0..3. After: they are
+  1..4, the same as `include/uapi/linux/ethtool.h:1089-1092`.
+- **2.3** This is a logic/value fix (off by one). It falls in the
+  documentation exception: a machine-readable spec that was wrong.
+- **2.4** It is plainly correct when compared with the uapi enum. The
+  kernel binary does not change, so it has no runtime risk.
+
+## Phase 3: Git history
+
+- **3.1** `git blame` shows the uapi enum (`STARTED = 1`) came from
+  46fb3ba95b93d1 (Danielle Ratson, v6.11 cycle). The spec entries came
+  from 0187e602c03c87 ("ynl: add missing pieces to ethtool spec…", v6.14
+  cycle), which left out `value: 1`. The mismatch has existed since
+  v6.14 and is present in this tree.
+- **3.2** No Fixes: tag. The bug was introduced by 0187e602c03c8, which
+  is in this tree.
+- **3.3** In mainline this is a9a98457342a8, patch 6 of a 9-patch v2
+  series (merge 62d7b9186cad0, "netlink: specs: enum alignment fixes").
+  Its siblings fix other enums in other specs, plus `c33-pse-ext-state`
+  in the same file. They are independent, and none is needed for this
+  patch.
+- **3.4** The author regularly contributes YNL/spec work. Netdev
+  maintainers reviewed and applied the patch.
+- **3.5** No dependencies.
+
+## Phase 4: Mailing list
+
+- **4.1** `b4 dig -a` found v1 as "[PATCH net-next 07/10]" (2026-09-11)
+  and v2 as "[PATCH net-next v2 6/9]" (2026-09-25, the version applied).
+  Jakub reviewed the whole series on v1 and his only request was to drop
+  the netkit patch. Hangbin Liu reviewed v2. No NAKs or concerns.
+- **4.2** The netdev maintainers and the relevant ethtool people were
+  included.
+- **4.3** No bug report. The author found the problem by auditing the
+  spec against uapi.
+- **4.4** The series patches are independent.
+- **4.5** There was no stable discussion. The series went to net-next,
+  not net, so the maintainers did not treat it as urgent.
+
+## Phase 5: Impact
+
+- **5.1** No C functions change. The consumers are YNL's spec loader and
+  code generator.
+- **5.2 Kernel side.** `net/ethtool/module.c:513` sends the status with
+  `nla_put_u32(…, status)` using the uapi values 1..4. Only the
+  attribute IDs are in `ethtool_netlink_generated.h`; the enum values
+  are not. The kernel build does not use this enum from the spec.
+- **5.3 Python ynl.** `tools/net/ynl/pyynl/lib/ynl.py:918-926`,
+  `_get_enum_or_unknown()`, maps raw values through `entries_by_val`.
+  For a value it doesn't know, it raises `KeyError` unless `--process-
+  unknown` is given.
+- **5.4 C ynl.** `ynl_gen_c.py` `put_enum_to_str()` builds
+  `[entry.value] = "name"` from the spec. As a result,
+  `ethtool_module_fw_flash_status_str(COMPLETED=3)` returns "error", and
+  `ERROR=4` returns NULL.
+- **5.5 Reproduced here.** I loaded the 7.3.6 spec with `SpecFamily`. It
+  gives `{'started': 0, 'in-progress': 1, 'completed': 2, 'error': 3}`,
+  and kernel value 4 maps to None.
+  - Effect: `ynl --family ethtool` monitoring of a module firmware flash
+    shows a successful flash as "error".
+  - Without `--process-unknown`, a real error crashes the tool with
+    `KeyError`.
+- **5.6** The same kind of misalignment exists elsewhere (`c33-pse-ext-
+  state` and others in the series).
+
+## Phase 6: This tree
+
+- **6.1** v7.3.6. The spec has no `value:` on `started` (lines 41-58),
+  and the uapi header has `STARTED = 1`. The bug is present.
+- **6.2** `git apply --check` succeeds; the patch applies cleanly.
+- **6.3** The spec commits after v7.3 here are two devlink spec fixes,
+  one of them carrying Fixes:. That shows 7.3.y already takes spec-only
+  fixes. Nothing here already fixes this enum.
+
+## Phase 7: Subsystem
+
+- **7.1** Networking/ethtool YNL spec and in-tree tooling. Peripheral:
+  it matters to YNL users who flash module firmware.
+- **7.2** The spec is actively maintained.
+
+## Phase 8: Risk and benefit
+
+- **8.1 Who is affected.** Users of the in-tree YNL tools (Python CLI or
+  C library built from this tree) who watch ethtool module firmware
+  flash notifications.
+- **8.2 Trigger.** Every flash notification is decoded wrong. Flashing
+  needs CAP_NET_ADMIN.
+- **8.3 Severity.** Low to medium: a userspace tool shows the wrong
+  status, and an exception on the error status. No kernel crash or data
+  corruption.
+- **8.4 Benefit and risk.** The benefit is small but real: correct
+  status decoding. The risk is essentially none: one YAML line, no
+  kernel object changes, and the new values are the ones the kernel
+  actually sends.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- The bug is real and I reproduced it in this tree.
+- The fix is obviously correct when checked against the uapi header.
+- It is one line, applies cleanly, and does not change kernel runtime
+  behaviour.
+- The netdev maintainer reviewed it.
+- Spec-only fixes already go into 7.3.y.
+
+**Against:**
+- It affects only userspace tooling, not the kernel.
+- It has no Fixes: tag and went through net-next, so the maintainers saw
+  it as low priority.
+
+**Stable rules checklist:**
+1. Correct: PASS (matches the uapi enum; reviewed by the maintainer).
+2. Real bug: PASS (wrong YNL decoding, reproduced).
+3. Important: borderline FAIL (wrong tool output and a Python exception,
+   not a kernel crash), but covered by the documentation/spec exception.
+4. Small: PASS (+1 line).
+5. No new features: PASS.
+6. Applies: PASS (clean).
+
+**Exception category:** documentation fix (machine-readable spec) with
+no runtime risk.
+
+**Decision:** The importance is low, but the bug is real and present in
+this tree. The patch carries no risk to the kernel, and spec corrections
+are already accepted into 7.3.y. Benefit outweighs risk.
+
+## Verification
+
+- [Phase 1] Read a9a98457342a8 (found via `git log an/linus-next --grep
+  -- ethtool.yaml`). Tags are as listed above, with no Fixes:, Cc:
+  stable or Reported-by.
+- [Phase 2] `git show --stat`: 1 file, +1 line.
+- [Phase 3] `git blame` of uapi `ethtool.h:1089`: 46fb3ba95b93d1. `git
+  blame` of spec lines 44-49: 0187e602c03c87. `git describe --contains
+  0187e602c03c87`: acpi-6.14-rc1-2, so the 6.14 cycle.
+- [Phase 3] `git log 62d7b9186cad0^1..62d7b9186cad0^2`: 9 independent
+  series patches, none carrying Fixes:.
+- [Phase 4] `b4 dig -c a9a98457342a8 -a`: v1 (2026-09-11) and v2
+  (2026-09-25), v2 applied. Read the v1 cover letter and Jakub's reply:
+  Reviewed-by, no concerns, no stable mention.
+- [Phase 5] `net/ethtool/module.c:513/538-564`: the kernel sends uapi
+  values 1..4. `ethtool_netlink_generated.h` has only the attribute IDs,
+  not the enum values.
+- [Phase 5] Loaded the 7.3.6 spec with
+  `tools/net/ynl/pyynl/lib/nlspec.SpecFamily`: values 0..3, and 4 maps
+  to None. `ynl.py:918-926`: unknown values raise `KeyError` without
+  `process_unknown`.
+- [Phase 5] Read `ynl_gen_c.py:2031-2084`: the C strmap is indexed by
+  spec values, so the generated `_str()` helpers return wrong names or
+  NULL.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` on the
+  patch: clean. `git log v7.3..HEAD -- Documentation/netlink/specs/`:
+  two devlink spec fixes (496a3e469fe0f with Fixes:, d9a8d1dc40a65 as a
+  Stable-dep-of).
+- UNVERIFIED: how many distributions ship the YNL tools or specs built
+  from stable kernel sources.
+
+**YES**
+
+ Documentation/netlink/specs/ethtool.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/netlink/specs/ethtool.yaml b/Documentation/netlink/specs/ethtool.yaml
+index 5dd4d1b5d94bb..ba34d853a5f5c 100644
+--- a/Documentation/netlink/specs/ethtool.yaml
++++ b/Documentation/netlink/specs/ethtool.yaml
+@@ -47,6 +47,7 @@ definitions:
+       -
+         name: started
+         doc: The firmware flashing process has started.
++        value: 1
+       -
+         name: in-progress
+         doc: The firmware flashing process is in progress.
 -- 
-2.50.0
+2.53.0
 
