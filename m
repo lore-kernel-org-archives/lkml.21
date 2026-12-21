@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875316;
-	b=nSiZkgCuQRpdiUb6P3LLqmtQAzA7ssrJvJT0FFW48Kvl16jiw8aEU8+e01FDX/OFzq7h
-	 OZDHZ21DTNOG0KzDfNGLgx6/7sMhWsu7ZtmNKC51hhFBq0kLYinEN+wTl/QFMFR+U5SS7
-	 5wTFbVCHtFkyIXnut16apTrvDyEubhelfWJLz17VxMbyYU+UGezGGYu3tSAENb95kZ8Uu
-	 hwvyr1JYQxZ3fS2q68sjDtwRrIzgZRR81Im9gwEkHI8vkCMUKJisx+edygQ7zGc8n5NfW
-	 QIGPIA+VaPIgbCF0gf67g6F6WXy2lwNu/f5CdGLxkTWBx/CfHTqtNwfxD5IMH3pbX7A==
+	t=1797875301;
+	b=ppKl6+5/x8jl4qvB/o1s3MHoUnt4OOMpg4Q7NVwDBbrPeV/VvwW7ZitPaI5p0sCG/5hW
+	 Xf9D3RH3mdyuqi3X/+Ec/c28M1yYQHX6E2jr/Ffb9v9bhm/OXj40pA74MUFmYSuol/63N
+	 DEeRweXG8Da7+RR5bjUgnye+AD2RQrlZTEQlOF07g0atx0mxhNy5RilZTWjQCHWX8v2Mv
+	 mD9HwcJgvBe++MvZCrPdDlrX+XRXO/+kgMiHqIX4JLQNXOge4v3axJ41z799j6KVTX45o
+	 kRqIDm1/4LYtq0Jj38+8MGssQhEOQ2B/4jqFtgn2tzEo5eZLhpXXfV9QKpyGQG4q80Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KRn7R1EUO/hG4R5WH0SU7tqw8Xlj9UXVYdHr+YfEH34=;
-	b=iMVFitAag0IXdR1X4ZwsUhjGoyjV9uYET/AsFj3TcDR1W94TjYOGQeQs1iX8kL9Ml9rg
-	 cBQlrr0DvgIMidnEtNN3diuw5XZpCHzUdw7hOseV7bdUG6QsIbOXwxNLTy6OwSz4Oi3bw
-	 qe7oQpzCWfiQ55hPLouHPfyfloB7wDS7kzeRqQr2Gvg7o/8AQygd8WjGESSSutc388vh9
-	 RQvE6hyTCUKQFbJp2hWK3mlBX7T3SpsX5dB/aw+wfiFD1tjb0qVnKnj9gLUgpIqSxkyGT
-	 brPN+w86Qq1sjWeubkYGyUI9x5HpyMzygf6sW7A2Sm+r/fzrKV85YpJSjv8zBw6pTjg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=XTSJSeI/vi790PzYwWfzun6jSLr+dxbQ3s2BFMNbxUU=;
+	b=DgpdK1OqAJvntNwDkv2TmozgK7L+J4p2LTRhBrkPiRZJjS6S/TYClmV1vFFAJ+c3TUrD
+	 xV/s8XqQwyVimsqTdlCHiWYjaZmQR6NzXAW9EUAETkwbrMu25zxw/ZnjQjiz6R/awOknr
+	 haAxo2yWjN++xspOWPZsjEKP+b3savZssn2RS02CeneQkMfAU+sD7l/O20VQSn5GeEot1
+	 5jNfzE/yJt54u1NSL7kmkfgX80zDXgovbMu0+cecj4JsRhPfwdWLNgzq5EiGX5/JDWdYY
+	 CWYp1O2OftabG7Dbnl87xOOF/tSqG4weAyNjBDN6AWMilzQ4LGv49sIeAsJWSmYphqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIEJ45mK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oz3vGPD1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD24D608D4B3;
-	Mon, 21 Dec 2026 17:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0D660D56DD;
+	Mon, 21 Dec 2026 17:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIEJ45mK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E5D81F000DA;
-	Mon, 21 Dec 2026 17:48:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oz3vGPD1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A451F000D9;
+	Mon, 21 Dec 2026 17:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875316;
-	bh=KRn7R1EUO/hG4R5WH0SU7tqw8Xlj9UXVYdHr+YfEH34=;
+	s=k20260515; t=1797875301;
+	bh=XTSJSeI/vi790PzYwWfzun6jSLr+dxbQ3s2BFMNbxUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SIEJ45mKlqCNq7UH8b4IuZG6XOBu0MaAvmzZVrM9lPp5Uedk3VEaxB5/1XxWbNCkH
-	 HaEoI56FEIGlTsK2bF8I+EEVLPxJNMHL4rIRj58/Vbo1t04UEha7yaeKSvNtGZcUWy
-	 pHUtsU4FrmOs/SeT8sg3tuNgA0Ahp/aPsotP+elNOYjsoz35z5BsD1mix5ic2nOnFV
-	 c4WTq0S5RMNvugx2jfei8rf/q1kUnPIjs6B6CWS/4esbv0b49stemrxO2y61Mr7KsH
-	 uwdiTIvJ/erqvNvaiGYpI+3rVVSA7G1tThwWl2NPsg71Wep6yIzfSP9iSWw9JFTAML
-	 gSprsp4hQ+j1A==
+	b=oz3vGPD1cB6LJIWdoRlo3imiMbBwmhQ5FhGfTUqzy4U47nXKkDQXyZN8qhE3qMckQ
+	 nQ78xF0TB/OwCmXAE5nrSpY47Eh7LDSycM59WdlVlUjc98KQPw8T6q03cNzDWllt/F
+	 8OI1q5sQ/tMjn5An5BC5lG4e5wf7+e0sWC9zq49L2Tf0/NCRyV4XMSHb3yfbRp/0PN
+	 3yXWIAih/R70tAO2KoFas6PKDhvkdktfg7s7rmmKagm473XGMTm01CHhaAHwIePDDF
+	 u+JOXeJzabCFPwMFh4wDqbfrYe3y+UOUx4aUVDVkH1srdHGgb3zhVUSs3k7ApZ431N
+	 GNPioUB7wxaFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Le Ma <le.ma@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: =?UTF-8?q?Alen=20Ti=C5=A1ljar?= <alen.tisljar@gmail.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu: skip xgmi operations for non-xgmi multi-node configs
-Date: Mon, 21 Dec 2026 12:07:48 -0500
-Message-ID: <20261221171316.1184659-1153-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: amd: yc: Add DMI quirk for HP 255R G10 (board 8D22)
+Date: Mon, 21 Dec 2026 12:07:39 -0500
+Message-ID: <20261221171316.1184659-1144-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,388 +67,325 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Le Ma <le.ma@amd.com>
+From: Alen Tišljar <alen.tisljar@gmail.com>
 
-[ Upstream commit 5e23e92af28e8e4f0ac6c916199fd14a89731fc3 ]
+[ Upstream commit b4378764a58960a016a42506992eac86d4d4eaf9 ]
 
-On multi-node configurations without XGMI interconnect (e.g. A+A),
-num_physical_nodes can be greater than 1 even though XGMI is not supported.
+The HP 255R 15.6 inch G10 Notebook PC (board 8D22, Ryzen 7 7735U)
+has an internal DMIC connected to the ACP6x. Without a quirk entry
+the acp6x machine driver doesn't register a card and the internal
+microphone doesn't work.
 
-Signed-off-by: Le Ma <le.ma@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Add a DMI entry for the board to enable it.
+
+Signed-off-by: Alen Tišljar <alen.tisljar@gmail.com>
+Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Link: https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out v7.3.6 tree. On
-multi-node A+A systems the driver treats a non-XGMI GPU as an XGMI hive
-and aborts initialization with `-ENOENT`.
+The HP 255R G10 board 8D22 quirk belongs in this 7.3.6 tree. It is a
+seven-line DMI match in the existing Yellow Carp machine driver, and
+without it that laptop’s internal microphone never comes up.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [drm/amdgpu] [skip] [do not run XGMI hive setup when
-`num_physical_nodes > 1` but XGMI is not supported]
+**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the HP 255R
+G10, board 8D22, gets an ACP6x DMIC card].
 
-**Step 1.2**
-Record: Tags present:
-- Signed-off-by: Le Ma <le.ma@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review.
+**Step 1.2:** Record:
+- Author Signed-off-by: Alen Tišljar \<alen.tisljar@gmail.com\>
+- Reviewed-by: Vijendar Mukunda \<Vijendar.Mukunda@amd.com\> (AMD ACP
+  machine-driver author)
+- Link:
+  https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+- Signed-off-by: Mark Brown \<broonie@kernel.org\>
+- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
+  Absence of Fixes:/Cc: stable is expected for this review.
 
-**Step 1.3**
-Record: [On multi-node configs without an XGMI interconnect, for example
-A+A, `num_physical_nodes` can be greater than 1 while XGMI is
-unsupported.] [The message does not include a stack trace or an explicit
-symptom.] [No version range.] [Root cause stated by the author: the node
-count is not a sufficient test for XGMI.]
+**Step 1.3:** Record: On the HP 255R 15.6 inch G10 (board 8D22, Ryzen 7
+7735U) the internal digital mic is wired to ACP6x. With no matching
+quirk, `acp6x_probe()` leaves the card unset and returns `-ENODEV`, so
+the internal microphone does not work. The change adds a board-name
+match that points at the existing `acp6x_card`. No kernel version range
+is named in the message.
 
-**Step 1.4**
-Record: This is a real bug fix written as a guard. "Skip" means the
-existing `num_physical_nodes > 1` tests run XGMI hive setup on hardware
-that has no XGMI hive.
+**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
+The subject’s “Add” is the usual wording for a DMI enablement entry.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: [drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, +4/−3] [Functions:
-`amdgpu_device_ip_init`, `amdgpu_device_ip_late_init`,
-`amdgpu_device_ip_fini`] [Single-file surgical fix]
+**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
+element in `yc_acp_quirk_table[]`. Single-file, surgical.
 
-**Step 2.2**
-Record:
-- `amdgpu_device_ip_init`: before, `num_physical_nodes > 1` calls
-  `amdgpu_xgmi_add_device()` and, on success, replaces the device reset
-  domain with the hive domain. After, that block also requires
-  `adev->gmc.xgmi.supported`. Normal init path.
-- `amdgpu_device_ip_late_init`: before, the same node-count test locks
-  `mgpu_info.mutex` and calls `amdgpu_xgmi_set_pstate()` once
-  `mgpu_info.num_dgpu` matches the node count. After, it also requires
-  `xgmi.supported`. Late init path.
-- `amdgpu_device_ip_fini`: before, the node-count test calls
-  `amdgpu_xgmi_remove_device()`. After, it also requires
-  `xgmi.supported`. Teardown path.
+**Step 2.2:** Record: Before, the table jumps from HP board `8A22` to HP
+board `8A3E`. After, a new entry between them matches `DMI_BOARD_VENDOR`
+`"HP"` and `DMI_BOARD_NAME` `"8D22"` and sets `.driver_data =
+&acp6x_card`. The affected path is platform probe of `acp_yc_mach`, when
+`dmi_first_match()` walks the table.
 
-**Step 2.3**
-Record: [Logic / correctness] [`amdgpu_xgmi_add_device()` returns 0
-immediately when `!xgmi.supported` and never sets `hive_id`. The caller
-treats 0 as success, then `amdgpu_get_xgmi_hive()` returns NULL because
-`hive_id` is 0, `WARN_ON(!hive)` fires, and init returns `-ENOENT`.
-`adev` is allocated with `kzalloc` inside `__devm_drm_dev_alloc()`, so
-`hive_id` starts at 0. The added `xgmi.supported` test keeps that block
-off the non-XGMI path.]
+**Step 2.3:** Record: [Hardware quirk] The machine driver only registers
+the DMIC card when ACPI says the mic is connected or a DMI entry
+matches. Board 8D22 matches neither the existing HP board-name rows nor
+the older product-name row (that row requires board vendor `"Hewlett-
+Packard"`). `dmi_matches()` requires every slot to match, and it uses
+`strstr`. `"HP"` and `"Hewlett-Packard"` do not contain each other, so
+the September product-name entry does not cover a board whose vendor
+string is `"HP"`. The new row uses the same vendor string as the other
+HP board entries already in this file (20 of them on the v7.3.6 tag).
 
-The other two sites match that gate. `amdgpu_xgmi_remove_device()`
-already returns `-EINVAL` when XGMI is unsupported, and
-`amdgpu_xgmi_set_pstate()` returns 0 when there is no hive. Those two
-changes keep add and remove paired; the probe failure is in
-`amdgpu_device_ip_init`.
-
-**Step 2.4**
-Record: [Obviously correct and minimal. Real XGMI still takes the old
-path because `gmc_v9_0_early_init()` sets `xgmi.supported` for the XGMI
-ASICs. The only behavior change is skipping hive setup that cannot
-succeed.] [Regression risk is low: the new condition is a subset of the
-old one, and `xgmi.supported = true` appears only in `gmc_v9_0.c`.]
+**Step 2.4:** Record: The fix is the same pattern as the surrounding
+entries, reviewed by the driver author and applied by the ASoC
+maintainer. It does not change other boards. A machine that already got
+`acp6x_card` from ACPI is assigned the same pointer again. Regression
+risk is limited to systems whose board vendor contains `"HP"` and whose
+board name contains `"8D22"`.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: [The three conditions predate A+A. `amdgpu_device_ip_init` check
-from a4c63cafa58b4b (Andrey Grodzovsky, 2021); late-init pstate block
-from 60599a03638a61 (Evan Quan, 2019); fini from e9669fb7826270 (Andrey
-Grodzovsky, 2021).] [The false positive is newer: `be3f235bb61b71`
-(Hawking Zhang, committed 2026-03-17, in this tree) calls
-`mmhub.funcs->get_xgmi_info()` whenever `connected_to_cpu` is set,
-outside the `xgmi.supported` branch. `mmhub_v4_2_0_get_xgmi_info()` then
-sets `num_physical_nodes = max_region + 1` for A+A.
-`gmc_v12_0_early_init()` sets `connected_to_cpu` and does not set
-`xgmi.supported`.]
+**Step 3.1:** Record: The insertion site is the HP board-name block.
+Neighbor `8A22` comes from `205efd4619b860` (2023-03-17, Ge-org
+Brohammer) and `8A3E` from `d1cf5d30b43f1a` (2023-09-02, Shubh). The
+Yellow Carp machine driver itself is `fa991481b8b22` (2021-10-18). That
+history is in this tree. `8D22` is absent from tag v7.3.6.
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing change present in this tree is
-`be3f235bb61b71`, together with `20fe5d020fe5a` (mmhub v4.2
-`get_xgmi_info`) and `ae19135340f65` (gmc12 host-GPU interconnect
-query). All three are ancestors of HEAD.
+**Step 3.2:** Record: No Fixes: tag. Nothing to follow. The missing
+behavior is “no table entry,” not a single buggy commit.
 
-**Step 3.3**
-Record: [Recent `amdgpu_device.c` history is unrelated reset, PM, and
-SR-IOV work. Nothing in this tree already adds `xgmi.supported` to these
-three tests.] [Standalone. The mailing-list copy was numbered 6/7, and
-the other subjects are partition mode, KFD coherency, and XCC indexing,
-with no dependency on this diff.]
+**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
+Relevant prior entry already in v7.3.6: `00aef6b609bf2` (“ASoC: amd: yc:
+Add DMI entry for HP 255R G10 laptop”), which matches vendor `"Hewlett-
+Packard"` plus product name `"HP 255R 15.6 inch G10 Notebook PC"`. This
+patch is a separate match key, not a second copy of that row. `8D22`
+appears once. Standalone: not “patch X/Y”.
 
-**Step 3.4**
-Record: [Le Ma is a long-time amdgpu contributor (Aldebaran, Arcturus,
-gfx950 in this file). Hawking Zhang, who added the mmhub A+A query,
-reviewed it. Alex Deucher applied it.] [No related follow-up on this
-file in this tree.]
+**Step 3.4:** Record: Alen Tišljar has this one commit under
+`sound/soc/amd/yc/`. Vijendar Mukunda wrote the driver (`fa991481b8b22`,
+`a80d7edadfa16`) and gave Reviewed-by. Mark Brown applied it.
 
-**Step 3.5**
-Record: [No prerequisite commit. `xgmi.supported` and
-`num_physical_nodes` both exist here. `amdgpu_xgmi_add_device()`,
-`amdgpu_xgmi_remove_device()`, and `amdgpu_xgmi_set_pstate()` are
-unchanged by the patch. It applies on its own.]
+**Step 3.5:** Record: The hunk only needs `yc_acp_quirk_table`,
+`acp6x_card`, and `DMI_MATCH`, all present on v7.3.6. It does not depend
+on `c1418abd81f5a` (“Fall back to DMI quirk table when _WOV returns 0”),
+which is not in the v7.3.6 tag. On v7.3.6, `_WOV` read failure still
+reaches the table; `_WOV == 0` still returns `-ENODEV` before the table.
+The new row is effective on the same path the existing HP board-name
+quirks already use. If this laptop’s BIOS returns `_WOV = 0`, the mic
+stays off until that fallback is also present. The ACPI value for this
+board was not in the patch mail, so that specific path is unverified.
+The entry itself still applies and is correct for the path this tree
+already implements.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: [https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/151113.html, sent by Alex Deucher on 2026-08-21 as
-`[PATCH 6/7]`, From: Le Ma. The body matches the commit under review.]
-[One revision on the list; the index shows no replies under that
-message. No NAK. Reviewed-by was already on the submission. It was
-included in the amd-drm-next-7.4 pull on 2026-09-10.] [No stable
-nomination in the thread.]
+**Step 4.1:** Record: `b4 dig` found a single revision, v1,
+https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+(2026-11-24). Vijendar Mukunda replied Reviewed-by on 2026-11-25 with no
+changes requested. Mark Brown applied it on 2026-11-26 to
+`broonie/sound.git for-7.4` as `b4378764a589`. No NAK. No reviewer added
+Cc: stable. The applied diff matches v1.
 
-`b4 dig` was not usable: the commit is not in this checkout, so there is
-no local SHA, and lore.kernel.org returned an Anubis challenge.
+**Step 4.2:** Record: Original recipients included Vijendar Mukunda,
+Mark Brown, Mario Limonciello, Venkata Prasad Potturu, Liam Girdwood,
+Jaroslav Kysela, Takashi Iwai, linux-sound, and alsa-devel.
 
-**Step 4.2**
-Record: [Sent to amd-gfx. Maintainer sign-off is Alex Deucher. Reviewer
-is Hawking Zhang, author of the A+A mmhub query.]
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The report
+is the author’s description of a dead internal mic on this laptop.
+v7.3.6 was tagged 2026-11-23, the day before the patch was sent, so it
+missed that release.
 
-**Step 4.3**
-Record: [No bugzilla, syzbot, or Reported-by link. The failure mode is
-established from the code, not from an external report.]
+**Step 4.4:** Record: One-patch series. No companion patches required
+for the table entry.
 
-**Step 4.4**
-Record: [The 7-patch batch is independent amdgpu fixes sharing a send.
-This patch's diff does not touch partition, KFD, or XCC code.]
+**Step 4.5:** Record: lore.kernel.org/stable search returned HTTP 403.
+No stable-list discussion was retrieved.
 
-**Step 4.5**
-Record: [Stable-list search was not completed; lore is behind Anubis. No
-stable discussion was found on the amd-gfx thread. That is not used as a
-reason to reject.]
+## Phase 5: Code semantic analysis
 
-## Phase 5: Code semantics
+**Step 5.1:** Record: Modified function is the data table
+`yc_acp_quirk_table`. The consumer is `acp6x_probe()`.
 
-**Step 5.1**
-Record: [`amdgpu_device_ip_init`, `amdgpu_device_ip_late_init`,
-`amdgpu_device_ip_fini`. Callees that matter: `amdgpu_xgmi_add_device`,
-`amdgpu_get_xgmi_hive`, `amdgpu_xgmi_set_pstate`,
-`amdgpu_xgmi_remove_device`.]
+**Step 5.2:** Record: `acp6x_probe` is bound with
+`module_platform_driver` to platform device name `acp_yc_mach`.
+`snd_acp6x_probe()` in `sound/soc/amd/yc/pci-acp6x.c` registers that
+device when the ACP pin config is the PDM/DMIC case (the `default` arm,
+after the non-PDM modes). PCI ID is `ACP_DEVICE_ID` `0x15E2` (“Yellow
+Carp device check”). This runs at driver probe, not from a syscall hot
+path. Config is `SND_SOC_AMD_YC_MACH`, which depends on
+`SND_SOC_AMD_ACP6x && ACPI` and `X86 && PCI`.
 
-**Step 5.2**
-Record: [`amdgpu_device_ip_init` is called from `amdgpu_device_init()`
-during PCI probe (`amdgpu_drv.c` uses `devm_drm_dev_alloc()`). Failure
-logs `amdgpu_device_ip_init failed` and jumps to `release_ras_con`, so
-the GPU never sets `accel_working`. `ip_late_init` runs only after that
-succeeds. `ip_fini` runs on teardown.]
+**Step 5.3:** Record: On a match, probe stores `&acp6x_card`, then
+`devm_snd_soc_register_card()`. With no match and no ACPI DMIC flag, it
+returns `-ENODEV` and registers nothing. That is the failure the commit
+describes.
 
-**Step 5.3**
-Record: [`amdgpu_xgmi_add_device()` returns 0 at the `!supported` check
-before any hive or PSP call. `amdgpu_get_xgmi_hive()` returns NULL when
-`hive_id` is 0. `amdgpu_xgmi_remove_device()` returns `-EINVAL` when
-unsupported. `amdgpu_xgmi_set_pstate()` returns 0 when `get_xgmi_hive()`
-fails.]
+**Step 5.4:** Record: Reachable on boot for Yellow Carp machines in PDM
+mode when the machine driver is built. The author’s report that the
+acp6x machine driver is what fails to register the card means this
+driver is already binding on that laptop.
 
-**Step 5.4**
-Record: [PCI probe → `amdgpu_device_init` → early init (sets
-`connected_to_cpu` on gmc12, sets `supported` only on gmc9 XGMI) →
-`mmhub_v4_2_0_get_xgmi_info()` fills `num_physical_nodes` for A+A →
-`amdgpu_device_ip_init` hits the unguarded test. Reachable on every boot
-of that hardware. Not a userspace syscall trigger.]
-
-**Step 5.5**
-Record: [Other `num_physical_nodes > 1` tests remain in reset and PSP
-paths. PSP initialize/terminate already no-op or only log when the XGMI
-TA is absent. `amdgpu_device_recovery_prepare()` also requires a hive
-pointer, which stays NULL. The legacy full-reset fallback can still
-queue `xgmi_reset_work` from the node count alone; that work warns and
-returns if the hive is missing. That residual path is outside this
-patch. It does not change the probe fix.]
+**Step 5.5:** Record: The file is a list of the same two-field DMI
+pattern. No second `8D22` entry exists. The older 255R product-name row
+stays as a different vendor match.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: [Yes. `git describe HEAD` is `v7.3.6` (VERSION 7, PATCHLEVEL 3,
-SUBLEVEL 6). The three unguarded tests are at `amdgpu_device.c` lines
-2502, 2791, and 2954. `git grep` found no `num_physical_nodes > 1 &&` in
-this file. The A+A query that creates the false positive is already in
-HEAD.]
+**Step 6.1:** Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile
+`7.3.6`, branch `autosel`. Tag v7.3.6 does not contain `8D22`. It does
+contain `sound/soc/amd/yc/acp6x-mach.c`, `acp6x_card`, and the HP `8A22`
+/ `8A3E` pair the hunk sits between. The driver has been in this lineage
+since 2021.
 
-**Step 6.2**
-Record: [Clean apply for the three changed conditions. The August patch
-context around those `if` statements matches this file. Expected
-difficulty: clean apply, or a trivial line-offset fuzz.]
+**Step 6.2:** Record: Clean apply. On v7.3.6 the `8A22` block is
+immediately followed by the `8A3E` block, which is the patch context. No
+rework needed.
 
-**Step 6.3**
-Record: [No earlier fix for this bug in this tree. `git log --grep='non-
-xgmi' -- drivers/gpu/drm/amd/amdgpu/` is empty.]
+**Step 6.3:** Record: No earlier `8D22` fix. The product-name 255R entry
+is already in v7.3.6 and matches a different board-vendor string, so it
+does not replace this row.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: [DRM amdgpu, GPU driver] [IMPORTANT for users of that hardware;
-peripheral relative to the whole kernel]
+**Step 7.1:** Record: [sound/soc/amd/yc, ASoC AMD Yellow Carp]
+[PERIPHERAL: one x86 laptop family, but a shipping HP notebook and a
+driver distros build as a module].
 
-**Step 7.2**
-Record: [Actively developed. The A+A mmhub/gmc12 path landed in this
-tree in March 2026, and the fix went to drm-next for 7.4 in September
-2026.]
+**Step 7.2:** Record: The quirk table is actively extended (many DMI-
+only commits on this file). The match mechanism itself has been stable
+for years.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: [Driver-specific and platform-specific: multi-node AMD A+A where
-`connected_to_cpu` is true, `xgmi.supported` stays false, and the mmhub
-register reports `PF_MAX_REGION >= 1` so `num_physical_nodes > 1`.
-Single-node A+A (`max_region == 0` → `num_physical_nodes == 1`) does not
-enter the block. Real XGMI hives keep `supported == true`.]
+**Step 8.1:** Record: Driver-specific and DMI-specific. Users of the HP
+255R G10 board 8D22 with `CONFIG_SND_SOC_AMD_YC_MACH`.
 
-**Step 8.2**
-Record: [Every probe on that hardware. Not triggerable by an
-unprivileged user as a separate action; the machine fails to bring the
-GPU up during driver init.]
+**Step 8.2:** Record: Trigger is driver probe on that board. Every boot
+on that hardware. Not an unprivileged-user attack surface.
 
-**Step 8.3**
-Record: [`WARN_ON` plus `amdgpu_device_ip_init` returning `-ENOENT`, so
-the GPU does not initialize. Severity HIGH for those systems.]
+**Step 8.3:** Record: Internal microphone does not exist to userspace
+(`-ENODEV`, no card). Severity is a real device failure, not a crash or
+data corruption. This is the hardware-quirk class stable already carries
+for this driver.
 
-**Step 8.4**
-Record: [Benefit: those GPUs initialize instead of failing probe. Risk:
-very low, three boolean conjunctions, no API or behavior change on
-actual XGMI. Benefit outweighs risk.]
+**Step 8.4:** Record: Benefit is high for owners of this laptop (mic
+works). Risk is very low: 7 lines, existing card object, one board id,
+same pattern as the HP rows already in v7.3.6. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: probe failure with a concrete mechanism verified in this tree; the
-code that sets `num_physical_nodes` without `xgmi.supported` is already
-here; the fix is three lines; maintainer sign-off and review by the
-author of the A+A query; real XGMI behavior is unchanged.
+**Step 9.1:** For: real missing onboard mic; tiny obvious patch; AMD
+driver author reviewed it; ASoC maintainer applied it; identical
+precedent already in this tree; context matches v7.3.6; the older 255R
+product-name row does not match vendor `"HP"`.
 
-Against: platform-specific rather than universal; no public bug report;
-a few other `num_physical_nodes > 1` sites are left alone, including a
-legacy reset fallback.
+Against: not a crash or security bug; only one laptop board; if that
+BIOS returns `_WOV = 0`, v7.3.6 ignores the DMI table until the separate
+fallback commit is present. That fallback is not in the v7.3.6 tag. The
+new row does not need it to compile, and it works on the `_WOV` failure
+path this tree already has.
 
-Unresolved: stable-list discussion (lore blocked). Whether
-`PF_MAX_REGION` is greater than 0 on every A+A board is taken from the
-author's description plus the mmhub code that copies that register; the
-failure if it is greater than 0 is verified.
+Unresolved: no `dmidecode` in the thread, so the exact vendor string and
+`_WOV` value are the author’s report rather than an attached dump.
+Stable-list search could not be fetched (HTTP 403).
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. The early return in
-   `amdgpu_xgmi_add_device()` makes the old success check wrong;
-   reviewed by Hawking Zhang and applied by Alex Deucher. No separate
-   Tested-by.
-2. Fixes a real bug that affects users? PASS. A+A multi-node probe fails
-   in this tree.
-3. Important issue? PASS. Device init failure, severity HIGH for that
-   hardware.
-4. Small and contained? PASS. One file, three conditions.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. The buggy lines are present and
-   unchanged.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Same structure as neighboring
+   entries; Reviewed-by from the driver author; applied by Mark Brown
+   with no revisions.
+2. Fixes a real bug that affects users? PASS. Internal mic does not work
+   on this laptop without a matching quirk.
+3. Important issue? PASS as a hardware quirk: the onboard mic is dead.
+   Not a panic or corruption bug.
+4. Small and contained? PASS. +7 lines, one file, one table row.
+5. No new features or APIs? PASS. No new ABI, module parameter, or card
+   type. Reuses `acp6x_card`.
+6. Can apply to the local tree? PASS. v7.3.6 has the surrounding `8A22`
+   / `8A3E` context and `acp6x_card`, and does not already have `8D22`.
 
-**Step 9.3**
-Record: [Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as a normal bug fix.]
+**Step 9.3:** Record: Hardware quirk / DMI workaround for an existing
+driver. This is an explicit stable exception.
 
-**Step 9.4**
-The v7.3.6 driver already queries mmhub for A+A node count without
-marking XGMI supported. Init then treats "add device returned 0" as a
-hive, warns, and fails the GPU. Guarding the three XGMI operations with
-`xgmi.supported` is the correct, contained fix and does not change
-Vega20, Arcturus, Aldebaran, or other gmc9 XGMI hives.
+**Step 9.4:** Backport it. v7.3.6 already has the Yellow Carp DMIC
+driver and the HP board-name quirk table; this laptop’s board id is
+simply missing, and the older product-name row matches a different
+vendor string. The change is seven lines and only affects board 8D22.
 
-## Verification
-
-- [Phase 1] Parsed the supplied message: subsystem drm/amdgpu, action
-  "skip", tags are Le Ma SOB, Hawking Zhang Reviewed-by, Alex Deucher
-  SOB. No Fixes, Reported-by, Link, or Cc: stable.
-- [Phase 2] Read `amdgpu_device_ip_init` (2502), `ip_late_init` (2791),
-  and `ip_fini` (2954). All three test only `num_physical_nodes > 1`.
-- [Phase 2] `amdgpu_xgmi_add_device()` returns 0 when `!xgmi.supported`
-  before setting `hive_id` (`amdgpu_xgmi.c` 934–935). `hive_id` is
-  assigned only later in that function (945 and 959).
-- [Phase 2] `amdgpu_get_xgmi_hive()` returns NULL when `!hive_id`
-  (629–635). The init caller then hits `WARN_ON(!hive)` and returns
-  `-ENOENT`.
-- [Phase 2] `__devm_drm_dev_alloc()` uses `kzalloc` (`drm_drv.c` 838).
-  Probe uses it (`amdgpu_drv.c` 2433), so `hive_id` starts at 0.
-- [Phase 2] `amdgpu_xgmi_remove_device()` returns `-EINVAL` when
-  unsupported (1079–1080). `amdgpu_xgmi_set_pstate()` returns 0 when the
-  hive lookup fails (735–737).
-- [Phase 2] `xgmi.supported = true` occurs only in `gmc_v9_0.c` (1573,
-  1576). `gmc_v12_0_early_init()` sets `connected_to_cpu` only.
-- [Phase 3] `git blame` on the three sites: introduced 2019–2021. `git
-  merge-base --is-ancestor` confirms `be3f235bb61b71`, `20fe5d020fe5a`,
-  and `ae19135340f65` are in HEAD.
-- [Phase 3] `git show be3f235bb61b71`: mmhub `get_xgmi_info()` runs on
-  `connected_to_cpu` even when `xgmi.supported` is false.
-  `mmhub_v4_2_0_get_xgmi_info()` sets `num_physical_nodes = max_region +
-  1` and is limited to A+A.
-- [Phase 3] `git log --grep='non-xgmi' -- drivers/gpu/drm/amd/amdgpu/`
-  returned nothing. `git grep 'num_physical_nodes > 1 &&'` in
-  `amdgpu_device.c` returned nothing.
-- [Phase 4] Fetched https://lists.freedesktop.org/archives/amd-
-  gfx/2026-August/151113.html. Patch 6/7, same diff, Reviewed-by already
-  present, no replies. Neighboring subjects are unrelated. drm-next-7.4
-  pull (2026-09-10) lists this commit under Le Ma.
-- [Phase 4] `b4 dig` not run: no local SHA. lore.kernel.org fetch hit
-  Anubis. Stable-list discussion: UNVERIFIED.
-- [Phase 5] `amdgpu_device_ip_init()` is called from
-  `amdgpu_device_init()` at line 4120; failure logs and goes to
-  `release_ras_con` before `accel_working` is set.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6. Buggy code is in this tree; the
-  fix is not.
-- [Phase 8] Failure mode verified as WARN plus `-ENOENT` during probe,
-  not inferred from the commit text alone.
-- UNVERIFIED: no public reproducer or user report beyond the maintainer
-  description that A+A sets `num_physical_nodes > 1`. The code path if
-  that register value is greater than 0 is verified.
+Verification:
+- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
+  be09340a9fc09`: Reviewed-by Vijendar Mukunda, Link to msgid
+  `20261124182329.20428-1`, Mark Brown Signed-off-by. No Fixes:,
+  Reported-by:, or Cc: stable.
+- [Phase 2] `git show be09340a9fc09`: +7 in `yc_acp_quirk_table`, vendor
+  `"HP"`, board `"8D22"`, `.driver_data = &acp6x_card`.
+- [Phase 2] Read `acp6x_probe()` in the tree and at tag v7.3.6: no DMI
+  match and no ACPI DMIC flag returns `-ENODEV`. v7.3.6 returns
+  `-ENODEV` immediately when `_WOV` evaluates to 0; read failure still
+  reaches `dmi_first_match()`.
+- [Phase 2] Read `dmi_matches()` in `drivers/firmware/dmi_scan.c`: every
+  slot must match; non-exact slots use `strstr`. `"HP"` is not a
+  substring of `"Hewlett-Packard"`.
+- [Phase 3] `git blame -L 756,775 sound/soc/amd/yc/acp6x-mach.c`:
+  neighbors from 2023; `8D22` lines from `be09340a9fc09`.
+- [Phase 3] `git log --follow --diff-filter=A`: driver added in
+  `fa991481b8b22` (2021-10-18). `git merge-base --is-ancestor
+  fa991481b8b22 v7.3.6` succeeded.
+- [Phase 3] `git show 00aef6b609bf2`: prior 255R entry uses vendor
+  `"Hewlett-Packard"` and a product name. `git merge-base --is-ancestor
+  00aef6b609bf2 v7.3.6` succeeded. `git grep 8D22 v7.3.6` found nothing.
+- [Phase 3] `git merge-base --is-ancestor c1418abd81f5a v7.3.6` failed.
+  That `_WOV == 0` fallback is not in the 7.3.6 tag. Quirk hunk does not
+  touch `acp6x_probe()`.
+- [Phase 4] `b4 dig -c be09340a9fc09`, `-w`, and `-a`: one revision;
+  lore URL above; maintainer and alsa lists were on the mail. Mbox
+  `/tmp/hp8d22.mbox`: Reviewed-by with no edits; Mark Brown applied it
+  to for-7.4.
+- [Phase 4] WebFetch of lore.kernel.org/stable returned HTTP 403.
+  UNVERIFIED: stable-list discussion.
+- [Phase 5] `pci-acp6x.c` registers platform device `acp_yc_mach` from
+  `snd_acp6x_probe()` for PDM pin configs. PCI id `0x15E2` in `acp6x.h`.
+  Kconfig `SND_SOC_AMD_YC_MACH` depends on ACP6x, ACPI, X86, PCI.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. Tag date 2026-11-23. v7.3.6
+  source shows `8A22` immediately followed by `8A3E`. `acp6x_card` is at
+  line 40 of that tag’s file.
+- [Phase 6] `git grep 255R v7.3.6` shows only the Hewlett-Packard
+  product-name row.
+- [Phase 8] Failure mode verified in probe: missing match returns
+  `-ENODEV` and does not call `devm_snd_soc_register_card()`.
+  UNVERIFIED: this unit’s raw DMI strings and `_WOV` return value (not
+  attached to the mail).
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 499597d01b6c7..0543941ce28ac 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -2515,7 +2515,8 @@ static int amdgpu_device_ip_init(struct amdgpu_device *adev)
- 	/**
- 	 * In case of XGMI grab extra reference for reset domain for this device
- 	 */
--	if (adev->gmc.xgmi.num_physical_nodes > 1) {
-+	if (adev->gmc.xgmi.num_physical_nodes > 1 &&
-+	    adev->gmc.xgmi.supported) {
- 		if (amdgpu_xgmi_add_device(adev) == 0) {
- 			if (!amdgpu_sriov_vf(adev)) {
- 				struct amdgpu_hive_info *hive = amdgpu_get_xgmi_hive(adev);
-@@ -2804,7 +2805,7 @@ static int amdgpu_device_ip_late_init(struct amdgpu_device *adev)
- 	     adev->asic_type == CHIP_ALDEBARAN))
- 		amdgpu_dpm_handle_passthrough_sbr(adev, true);
- 
--	if (adev->gmc.xgmi.num_physical_nodes > 1) {
-+	if (adev->gmc.xgmi.num_physical_nodes > 1 && adev->gmc.xgmi.supported) {
- 		mutex_lock(&mgpu_info.mutex);
- 
- 		/*
-@@ -2967,7 +2968,7 @@ static int amdgpu_device_ip_fini(struct amdgpu_device *adev)
- 	if (amdgpu_sriov_vf(adev) && adev->virt.ras_init_done)
- 		amdgpu_virt_release_ras_err_handler_data(adev);
- 
--	if (adev->gmc.xgmi.num_physical_nodes > 1)
-+	if (adev->gmc.xgmi.num_physical_nodes > 1 && adev->gmc.xgmi.supported)
- 		amdgpu_xgmi_remove_device(adev);
- 
- 	amdgpu_amdkfd_device_fini_sw(adev);
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 2fc16cc62cb8a..5325ecd0515db 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -745,6 +745,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8A22"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8D22"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
