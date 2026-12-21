@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874665;
-	b=POEKgTU307mK4dCaISRKD34FZRzPggf02biFRjr9M+XiwFkqylz70anHMbJfI9XKB2Yn
-	 J2daYmSs7oUgZN635sv7VOs++ZrOr7KRMcyxXxDr7USw1HbicAaHk61EZPFHVs46Icj+g
-	 cTjrJf78PIIaOSpnxMcMLCMWwZmWjiY01EimH/Hq3+Rza5zjR5vDAyaLrDtrjdmn7vDsg
-	 tAIqAIbf+oxFuqq1sAxlE38Alv8HwPGUZtAr48/hUlcNyimG6eHT7yst9S8kSEvR4/u/M
-	 V+Wr4lSZp4DopNlWvk2xN9NZL/cxrqAGb27+Xb325gPYGPriU8LHApHt1JUXuvU1INQ==
+	t=1797874660;
+	b=mK7Z1i5Umcl2qWUvEL8xJdWNM4d/7hYM3+KKpBbDg8dFJUI01JxR6WXKCoyBSGaSmLxa
+	 K4+nhWsZn/IgXQxvwuQ0Atc6bXNkJVB/RXmdAEfuiRLtDH3TzL99cMCYbHTXG0muR3yRP
+	 4x+xe713vipgsc2Dzm41SKhA9j11IBXNEgho2yjRb+wc0Oai4GE/GRAPInoNCesQ+IfVT
+	 NE0dGcvL9RYvQgOqwbdHrSsDF0GTyenGZ1o60TveHq7gg5LqnLh0a33VEvtFJVUxcoLEb
+	 YxkZNP35Z2EXFQSHrJUDniA43H1zsgjxuuz6g0c/QwrzOrZEPK1dwJwcHwkRCBjo5sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DpHMLpmF40yX7hDF5SYyEoeuy13ZiVg63S/kEQvCujw=;
-	b=Q4yijtewIkm4yqDA39mGqdaDMAj2kna467mGj6MoV7K3xZMiryAI7oMw30NAQjBQxq8c
-	 QqK3N4/wmVtJKYwWIqt6f5wUlkTskcYPArzEO3epJv+5RFmxZhZ93cncrWzj2yMkAZ6Pc
-	 v9xs6m5fywbQJcpa0lbPjOLf+Z9kTjDx7TeFXX+khrSK7sA4+mt3FW93ZHb9LZZ+gf0vz
-	 U22rtQ7x9y17KtbsOqd0tzQZtTxYM2kmMgc9+ovXhUO4PX119V/T2VHQy3BVHo6pniZaP
-	 v8G8Kan7xQE25g2yQ7FG15X/a35tKDQBUetDoavjspNnXyRYDZleJ9RQ7Aa3xHEuGvA==
+	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
+	b=rvMTj6bdtBKMQKps1PGFA0VT8n73vC+NB8qjB6M8YjJmhcKOP+l7ZVEm70Q1fDs5L6Y5
+	 5VjJeIvJABe5YTWp4PiBrlgdmqzOCHnupJtVBr3tw94XaVlWWv6l/cRMq7KrJj2OxyaKh
+	 DIZiibk9jNRcYVZ1L3p0lY6Q9kF5RFPpPmysNWQU6/FEIP4axxPI1D3AnlMxu9VXQcRLk
+	 ad8P4KNIh2quM+K6R8jfHx+TTfCiT292WoiKbwCDCGNFzToBGQG95ueTKeNXB3p10Q1J3
+	 bBJujYppkMQKWgw6IszcazMUgK8/C2p/1HFFDyIFzNDzjxhzpoYRcJD4u+GcjuLqQbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqu2QaAx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A5661395F9;
-	Mon, 21 Dec 2026 17:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6533C6081449;
+	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqu2QaAx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B9F1F000DA;
-	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186901F00AC4;
+	Mon, 21 Dec 2026 17:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874664;
-	bh=DpHMLpmF40yX7hDF5SYyEoeuy13ZiVg63S/kEQvCujw=;
+	s=k20260515; t=1797874660;
+	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kqu2QaAx34la6e3xn05Fx4Ko9mChttsKA3Jx0YB8cpplFBd2LPSo+M3vNJCXmwBzW
-	 3V2vHPCryXC9bXjRuwdBLrKdDeHing4hFJN+p4F4lmCzJ3xHnbZkQW36HmrVxhjee9
-	 YT+cz8pJEA4Pbe1eQeC7hMuicZrpiu1O2XOZphJAfjPRJpiJPHtq7BeC9ERWVaU5P6
-	 ZZMBHCnZ1nTrKtOhpj9M2TfNR0pE2HnDArHjVUB2BzqJDUcs9If0vODf47BdaLnSP5
-	 Q2TTlJ7dIDuHUDtNmxIwxLloDucryfHPeLRQyVU7/YORlidGDNNUXhv54Ra3zOcF/r
-	 EhT1DnsD1irkQ==
+	b=fGUUF8EmTxvcOtI9ac34hbzpZLRZBDyjy4UAtyxruFPcDKTfiRNpi+DQwq0VXqSQK
+	 5Rfk9D+GE7HHZqJRJirAfGFnW7Ydj4A3PcFTX8cFL5MVYwbMByHcAZXnPq/Qn5mHTk
+	 fNJ2uHkbiJJxY2udUnGCMT+t+X+NwVULdOmWtHdgjhxyYhF8Ki+oenKaLHi5JStgjR
+	 c0X8Nj6WktKgyJKfuxstd5KOLX2KrUwhOp1e17u5dYDmmPNocOaoy+3hpPhr4ff0hZ
+	 KMtVCHVkAHi96RMH3oZbr2XTu8hv3HfZxI8YTtpTveLfShZqJH8rpEvRtvV7XjpFOz
+	 OmIR8kIVrXenQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+Cc: Adi Nata <adinata.softwareengineer@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	stefanr@s5r6.in-berlin.de,
-	linux1394-devel@lists.sourceforge.net,
+	lorenzo@kernel.org,
+	jic23@kernel.org,
+	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] firewire: ohci: run work immediately when re-enabled in packet cancellation
-Date: Mon, 21 Dec 2026 12:01:49 -0500
-Message-ID: <20261221171316.1184659-794-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] iio: humidity: hts221: fix division by zero in calibration parsing
+Date: Mon, 21 Dec 2026 12:01:46 -0500
+Message-ID: <20261221171316.1184659-791-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,312 +72,366 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+From: Adi Nata <adinata.softwareengineer@gmail.com>
 
-[ Upstream commit c94caec799b7173bfa2eef0f4cac01872d6d62ba ]
+[ Upstream commit 9c5b93e663ad3dfdd3ae9335c49f4871339eb2f5 ]
 
-During packet cancellation, the work item for the AT request context is
-disabled. As a result, packets for request subactions are not processed
-by the work item even if they finished, since the work item can not be
-scheduled from hardIRQ handling.
+hts221_parse_rh_caldata() and hts221_parse_temp_caldata() divide by
+(cal_x1 - cal_x0) without checking that the two calibration points
+differ can cause division by zero.
 
-Run the work item immediately after re-enabling it.
+Reject zero divisor with -EINVAL, logging the offending calibration
+values. A device with such calibration data cannot produce meaningful
+scale or offset values anyway.
 
-Link: https://lore.kernel.org/r/20260927044407.65497-3-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Signed-off-by: Adi Nata <adinata.softwareengineer@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c94caec799b7` to the checked-out `v7.3.6` tree.** Cancelling
-one FireWire packet can leave another packet’s completed transmission
-waiting for a later interrupt. On a quiet bus, an application can remain
-blocked even though the controller finished its work. The one-line fix
-applies cleanly and the patched driver object compiles. Hardware runtime
-testing remains unverified.
+The division-by-zero bug is present in this 7.3.6 tree and the fix is a
+small, self-contained probe-time oops fix that applies cleanly.
 
-### Phase 1 — Commit message forensics
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `firewire: ohci` is the subsystem and `run` is the
-action. The intent is to schedule the asynchronous transmit (AT) request
-worker when cancellation re-enables it. |
-| 1.2 Tags | The complete trailer list is `Link: https://lore.kernel.org
-/r/20260927044407.65497-3-o-takashi@sakamocchi.jp` and `Signed-off-by:
-Takashi Sakamoto <o-takashi@sakamocchi.jp>`. |
-| 1.3 Body | The author describes a completion interrupt arriving while
-cancellation has disabled the worker. The hardware finishes a request,
-but the interrupt handler cannot schedule its processing. The message
-gives no affected version, trace, or test result. |
-| 1.4 Hidden fix | The subject uses `run`, but the body explicitly
-identifies a lost completion notification. This is a correctness fix.
-[Original submission](https://lore.kernel.org/r/20260927044407.65497-3-
-o-takashi@sakamocchi.jp) |
+**Step 1.1.** Record: [iio: humidity: hts221] [fix] [reject calibration
+data that would divide by zero while computing temperature and humidity
+scale].
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags on mainline commit `9c5b93e663ad3`:
+- Signed-off-by: Adi Nata `<adinata.softwareengineer@gmail.com>`
+  (author)
+- Reviewed-by: Andy Shevchenko `<andriy.shevchenko@intel.com>`
+- Signed-off-by: Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>`
+  (IIO maintainer, committer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review and is not a reason to reject the
+  patch.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/firewire/ohci.c`, one function,
-`ohci_cancel_packet()`, one insertion and one deletion. |
-| 2.2 Before and after | Both successful cancellation and the already-
-acknowledged `-ENOENT` path reach the same `out` label. Previously,
-`enable_work()` only decremented the disable count.
-`enable_and_queue_work(card->async_wq, &ctx->work)` also requests an
-asynchronous run when that count reaches zero. |
-| 2.3 Mechanism | `disable_work_sync()` cancels pending work and drains
-a running instance. The IRQ handler clears `reqTxComplete` before trying
-to queue the worker. A queue attempt while disabled fails, and the old
-exit leaves no scheduled run to inspect completed descriptors. [IRQ
-handler](/home/sasha/linux-cve/drivers/firewire/ohci.c:2061) ·
-[Workqueue implementation](/home/sasha/linux-
-cve/kernel/workqueue.c:2491) |
-| 2.4 Quality | The fix uses the same work item and queue as the
-completion IRQ. The cost is an extra worker pass when nothing finished.
-The descriptor walker stops at unfinished work, and the packet handler
-skips a cancelled descriptor whose packet pointer was cleared.
-[Workqueue helper](/home/sasha/linux-cve/include/linux/workqueue.h:780)
-· [Descriptor handler](/home/sasha/linux-
-cve/drivers/firewire/ohci.c:1356) |
+**Step 1.3.** Record: Both `hts221_parse_temp_caldata()` and
+`hts221_parse_rh_caldata()` divide by `(cal_x1 - cal_x0)` with no check
+that the points differ. Symptom is a division by zero. The patch returns
+`-EINVAL` and logs the values. The author states that identical points
+cannot produce a meaningful scale or offset. No affected version range
+is given. Root cause is missing validation of factory calibration
+registers before the division.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is an explicit bug fix, not a disguised
+cleanup. It was submitted as patch 5/5 of a series whose cover letter
+also contains style and logging changes; those other patches are
+separate commits.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `aef6bcc0f278` converted AT completion from tasklets to
-workqueues. It introduced both the IRQ queue operation and the bare re-
-enable in cancellation. Ancestry checks place it after `v6.16`, in
-`v6.17-rc1`, and in local `HEAD`. Its first final release was `v6.17`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of `aef6bcc0f278` independently confirms the origin
-identified by blame. |
-| 3.3 Related history | The candidate is patch 2/2. Patch 1,
-`87a48a22b380`, simplifies timestamp handling in
-`fw_cancel_transaction()` in a different file. It does not supply
-anything used by this hunk. |
-| 3.4 Author | Takashi Sakamoto is the listed FireWire maintainer,
-authored the original workqueue conversion, and also authored the local
-split-transaction fix `7f9f2d6abc40`. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:10174) |
-| 3.5 Dependencies | The request worker, `card->async_wq`, and
-`enable_and_queue_work()` exist locally. Patch 1 is absent from local
-ancestry, and the candidate applies and compiles without it. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list investigation
+**Step 2.1.** Record: One file, `drivers/iio/humidity/hts221_core.c`,
++22/−0. Functions modified: `hts221_parse_temp_caldata()`,
+`hts221_parse_rh_caldata()`. Single-file surgical fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch ID. Revision
-lookup found v1 only. The recovered four-message thread contains the
-cover letter, both patches, and Sakamoto’s follow-up confirming
-application to `for-next`. It contains no objection, requested revision,
-test report, or stable nomination. [Series discussion](https://sourcefor
-ge.net/p/linux1394/mailman/linux1394-devel/thread/20260927044407.65497-
-1-o-takashi%40sakamocchi.jp/) |
-| 4.2 Recipients | The original mail was from Sakamoto to
-`linux1394-devel@lists.sourceforge.net`, copying `linux-
-kernel@vger.kernel.org`. No independent reviewer replied in the
-recovered thread. |
-| 4.3 Bug report | The commit link leads to the patch. A targeted lore
-search found the submission and later callback-development patches. It
-yielded no separate user report, reproducer, or affected-user count. |
-| 4.4 Series | The posted diffs confirm that patch 1 changes core
-timestamp handling and patch 2 changes OHCI work scheduling. The later
-callback series is separate. [Posted series](https://sourceforge.net/p/l
-inux1394/mailman/linux1394-devel/thread/20260927044407.65497-1-o-
-takashi%40sakamocchi.jp/) |
-| 4.5 Stable discussion | Stable-list searches by subject and by
-cancellation/completion terms returned “No results found.” No stable-
-specific rationale entered the decision. |
+**Step 2.2.** Record:
+- After both calibration X values are read, `cal_x1 == cal_x0` returns
+  `-EINVAL` via `dev_err_probe()` instead of dividing.
+- After `*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0)`, a
+  zero slope also returns `-EINVAL`.
+- Both functions run from probe, before the IIO device is registered.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Record: [logic / arithmetic safety] Equal X calibration
+points make the existing `/ (cal_x1 - cal_x0)` a divisor of zero (lines
+285 and 324 in this tree). A zero slope is then used as the divisor in
+`hts221_get_sensor_offset()` (`div_s64(..., slope)` at line 381).
+`div_s64()` is implemented as a plain signed `/`
+(`include/linux/math64.h`). On x86, a kernel-mode divide error reaches
+`die()` (`arch/x86/kernel/traps.c` `do_trap_no_signal()`).
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ohci_cancel_packet()` is the sole modified
-function and implements the OHCI card’s `cancel_packet` operation.
-[Driver operation](/home/sasha/linux-cve/drivers/firewire/ohci.c:3518) |
-| 5.2 Callers | Two core functions call the operation.
-`fw_cancel_transaction()` handles explicit cancellation, including SBP-2
-cancellation. `fw_core_handle_response()` also calls it after matching
-an incoming response, because request processing may still be pending.
-Thus ordinary response traffic enters this path. [Explicit
-cancellation](/home/sasha/linux-cve/drivers/firewire/core-
-transaction.c:128) · [Response handling](/home/sasha/linux-
-cve/drivers/firewire/core-transaction.c:1199) |
-| 5.3 Callees | Cancellation disables the worker and, for an
-unacknowledged packet, unmaps any mapped payload, clears the
-descriptor’s packet pointer, timestamps the cancellation, and calls its
-callback. The requeued `ohci_at_context_work()` separately retires
-descriptors and delivers callbacks for other completed packets.
-[Cancellation](/home/sasha/linux-cve/drivers/firewire/ohci.c:2567) ·
-[Worker](/home/sasha/linux-cve/drivers/firewire/ohci.c:988) |
-| 5.4 User impact | A FireWire character-device request registers
-`complete_transaction()` as its callback. For an `ACK_COMPLETE` request,
-retiring the transmit descriptor closes the transaction and invokes that
-callback. The callback queues the userspace event and wakes a closing
-client. Until it runs, an event reader or a close waiting for outbound
-transactions can remain blocked. Synchronous kernel clients also use
-`wait_for_completion()`. [Request submission](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:695) · [ACK
-handling](/home/sasha/linux-cve/drivers/firewire/core-transaction.c:193)
-· [Close wait](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:1950)
-· [Synchronous wait](/home/sasha/linux-cve/drivers/firewire/core-
-transaction.c:494) |
-| 5.5 Similar patterns | `at_context_flush()` also uses `enable_work()`,
-but explicitly runs the descriptor worker before re-enabling it.
-Cancellation has no corresponding descriptor pass. [AT
-flush](/home/sasha/linux-cve/drivers/firewire/ohci.c:1333) |
+**Step 2.4.** Record: Obviously correct and minimal. Valid distinct
+points with a non-zero slope behave as before. `hw->dev` is assigned in
+`hts221_probe()` before either parser runs, and `dev_err_probe()` is
+already used in this file. Regression risk is low: only degenerate
+calibration fails probe instead of oopsing. Probe still logs its own
+"failed to get … calibration data" message, so the new `dev_err_probe()`
+line adds a second log; that is noisy, not a behavior bug. No API or
+structure changes.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The affected bare `enable_work()`
-is present at [ohci.c line 2595](/home/sasha/linux-
-cve/drivers/firewire/ohci.c:2595). |
-| 6.2 Application and build | `git apply --check --verbose` accepted the
-upstream hunk with an 84-line offset. I applied it to a temporary copy
-of the local driver and built `ohci.o` against this checkout’s x86-64
-headers. No source adjustment was needed. |
-| 6.3 Alternative fixes | Local `7f9f2d6abc40` fixes ownership of a
-split transaction during a timer race. It does not reschedule the OHCI
-worker. The local cancellation exit still exhibits the loss described
-above. |
+**Step 3.1.** Record: The divisions come from `e4a70e3e7d846a` ("iio:
+humidity: add support to hts221 rh/temp combo device", 2016-10-23). `git
+blame` attributes the divisor lines to that commit. It is an ancestor of
+HEAD. The 2018 commit `bf388e3a9429b` only fixed sparse endian warnings
+in these functions; it did not add a zero check.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: No Fixes: tag. The introducing commit is the
+driver addition above, and it is in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** This is the PCI OHCI-1394 controller
-driver. Its Kconfig entry depends on PCI and FireWire. [Driver
-configuration](/home/sasha/linux-cve/drivers/firewire/Kconfig:99) |
-| 7.2 Activity | The last 20 local FireWire changes include OHCI
-receive-context fixes, transaction handling, character-device fixes, and
-tests. The subsystem is actively maintained. |
+**Step 3.3.** Record: On mainline the fix is `9c5b93e663ad3`, the last
+commit touching this file. It sits after three other Adi Nata commits
+(`read_avail`, unknown-whoami fallback, `dev_err_probe()` conversion).
+`git describe` places it at `v7.3-rc1-16-g9c5b93e663ad3`, and it is not
+an ancestor of v7.3 or of this 7.3.6 checkout. No later follow-up
+touches the file. The fix is standalone: `git apply --check` of
+`9c5b93e663ad3` against this tree succeeds even though the whoami and
+`dev_err_probe()` commits are absent. `read_avail` is already here as
+`64bc7075c11e0`.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Adi Nata’s only hts221 commits are that four-patch
+set. Review and commit came from Andy Shevchenko and Jonathan Cameron,
+not from a one-off unreviewed change.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of OHCI FireWire controllers performing
-asynchronous requests are affected. The checkout’s saved `.config` has
-FireWire disabled, so that particular configuration is unaffected. The
-source tree supports the driver. |
-| 8.2 Trigger | Cancellation must overlap pending completion work or an
-attempt by the IRQ handler to schedule it. Ordinary matched responses
-invoke cancellation. A process with permission to open the FireWire
-device can submit requests through the ioctl. Trigger frequency is
-unmeasured. |
-| 8.3 Severity | **HIGH for affected I/O.** A completed request can
-remain outstanding in software until another event services the context.
-The character-device close path waits for outstanding transactions
-without a timeout. This establishes a FireWire I/O stall by code
-inspection. |
-| 8.4 Risk and benefit | **High benefit for affected clients, low
-regression risk.** The change restores progress using the existing
-completion path and respects nested disables. The concrete cost is an
-additional queue operation and potentially an empty descriptor scan. |
+**Step 3.5.** Record: The diff uses `hw->dev` and `dev_err_probe()`,
+both already present. It does not require the other series commits. It
+can be applied alone.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the verified lost
-notification, a user-facing wait that depends on its handling, a one-
-line repair, and a clean local application and object build. The costs
-are possible empty worker runs and limited runtime evidence. Hardware
-behavior, incidence, and affected-user count remain unverified.
+**Step 4.1.** Record: `b4 dig -c 9c5b93e663ad3` found [PATCH v2 5/5] at
+`https://patch.msgid.link/20260813153129.12423-6-
+adinata.softwareengineer@gmail.com`. Series revisions: v1 (2026-08-08)
+and v2 (2026-08-13). The applied patch matches v2. Cover letter: "No
+HTS221 hardware was available." Build of the three modules plus i2c-stub
+with registers preloaded via `i2cset` exercised the calibration error
+path. Jonathan Cameron applied the series to iio.git testing
+(2026-08-17); Andy Shevchenko sent Reviewed-by for the series. No NAK.
+No reviewer asked for Cc: stable. The cover letter groups this fix with
+style and logging work; only this commit is the divisor check.
 
-**9.2 Record:** I applied the requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7).
+**Step 4.2.** Record: Recipients included Lorenzo Bianconi (original
+driver author), Jonathan Cameron, David Lechner, Nuno Sá, Andy
+Shevchenko, linux-iio, and linux-kernel-mentees. Andy reviewed; Jonathan
+applied.
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **FAIL on runtime-test evidence.** The
-helper semantics establish correctness and the compile check passed.
-Neither the recovered thread nor this review provides a hardware test
-result. |
-| Fixes a real user-affecting bug | **PASS.** The IRQ is cleared,
-queueing can fail, and client completion depends on the missed worker
-run. |
-| Important issue | **PASS.** FireWire I/O and client close can stall
-after hardware completion. |
-| Small and contained | **PASS.** One line replaced in one OHCI
-function. |
-| No new feature or API | **PASS.** It uses the existing helper, queue,
-and worker. |
-| Applies to this tree | **PASS.** The upstream diff applies unmodified
-and the patched object builds. |
+**Step 4.3.** Record: No Reported-by and no bugzilla or syzbot link. The
+defect was found by inspection and checked with i2c-stub, not from a
+field oops report.
 
-**9.3 Record:** No exception category applies. This qualifies on the
-merits of the driver correctness fix.
+**Step 4.4.** Record: Series mates are read_avail (already in this
+tree), a blank-line style patch, an unknown-whoami behavior change, and
+a `dev_err_probe()` conversion. Those last two are not in 7.3.6 and are
+not needed for this fix.
 
-**9.4 Record:** The verified completion loss and its effect on waiting
-clients justify backporting this patch independently to `v7.3.6`.
+**Step 4.5.** Record: The matched thread never mentions stable. A
+separate stable-list search could not be completed (lore returned an
+Anubis challenge). UNVERIFIED whether anyone later nominated it on
+stable@.
 
-### Verification
+## Phase 5: Code semantic analysis
 
-- **Phase 1.** Matched the supplied subject to `c94caec799b7` with path-
-  limited `git log`. `git show` confirmed the author, body, and two
-  trailers.
-- **Phase 2.** Inspected the upstream diff, local cancellation exits,
-  IRQ acknowledgement, descriptor walker, and workqueue implementations.
-  `git diff --check` passed.
-- **Phase 3.** Blamed the cancellation and IRQ lines locally and the
-  cancellation lines in the upstream parent. Inspected the introducing
-  commit and series sibling. Checked release and local ancestry with
-  `git merge-base --is-ancestor`, and inspected path-limited file,
-  function, and author history plus `MAINTAINERS`.
-- **Phase 4.** The initial `b4 dig` thread fetch returned HTTP 503.
-  Subsequent `-a`, `-w`, and `-m` lookups succeeded. I read the
-  recovered thread and checked the raw submission and list archive.
-  Direct web and Atom requests encountered access errors. Subsequent
-  lore HTML searches returned the patch-related matches and explicit
-  empty stable-list results. The upstream pull’s KUnit discussion
-  concerned configuration ROM tests. [Mailing-list thread](https://sourc
-  eforge.net/p/linux1394/mailman/linux1394-
-  devel/thread/20260927044407.65497-1-o-takashi%40sakamocchi.jp/) ·
-  [Maintainer pull request](https://lists.openwall.net/linux-
-  kernel/2026/10/24/483)
-- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection traced both cancellation callers, the IRQ and worker
-  registrations, SBP-2, the character-device ioctl and callback, the
-  synchronous wait, and the analogous flush paths.
-- **Phase 6.** Verified the tag, Makefile version, generated release
-  header, and unmodified local driver. Checked the patch, applied it in
-  `/tmp`, and compiled `ohci.o` with the FireWire module build settings.
-  `file` and `nm` confirmed an x86-64 object containing
-  `ohci_cancel_packet`. Inspected `7f9f2d6abc40` for overlap.
-- **Phases 7–8.** Checked Kconfig, `.config`, PCI matching, device open
-  and ioctl dispatch, completion and close waits, and the last 20
-  subsystem changes. A PCI class query listed no FireWire controller on
-  the review host. Runtime behavior and frequency remain **unverified**.
-- **Phase 9.** Compared the evidence with the checked-out stable rules
-  and confirmed the candidate is in upstream mainline ancestry. The
-  recommendation rests on local code and applicability, with compile
-  testing as the extent of local validation.
+**Step 5.1.** Record: `hts221_parse_temp_caldata`,
+`hts221_parse_rh_caldata`. The slope result is consumed by
+`hts221_get_sensor_scale` and `hts221_get_sensor_offset`.
+
+**Step 5.2.** Record: Both parsers are called only from `hts221_probe()`
+(lines 584 and 598). Probe is called from `hts221_i2c_probe()` and
+`hts221_spi_probe()`, which are the I2C and SPI driver `.probe` hooks.
+Offset is reached from `hts221_read_raw()` → `__hts221_read_raw()` →
+`hts221_get_sensor_offset()` on `IIO_CHAN_INFO_OFFSET`.
+
+**Step 5.3.** Record: Parsers use `regmap_read` / `regmap_bulk_read`,
+then integer division into `slope` and `b_gen`. Offset uses
+`div_s64(b_gen * 1000000000LL, slope)`.
+
+**Step 5.4.** Record: Equal X values oops in probe when the driver binds
+(boot or module load) if calibration registers match, including both
+zero. A non-zero X delta with a truncated-to-zero slope probes
+successfully and oopses later when userspace reads the channel offset. A
+normal factory-calibrated part never hits either path. Binding the
+driver is not a typical unprivileged syscall; the offset read is a
+normal sysfs read only after a degenerate device has probed.
+
+**Step 5.5.** Record: The same unchecked pattern is duplicated for
+temperature and humidity, and this commit fixes both. No other copy in
+this driver.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is v7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe HEAD`), detached at
+`stable/linux-7.3.y`. The unguarded divisions are at `hts221_core.c:285`
+and `:324`. The bug has been in-tree since the 2016 driver addition.
+`9c5b93e663ad3` is not an ancestor of HEAD.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of the mainline
+patch against this tree succeeded. The file differs from the patch
+parent only in whoami handling and probe `dev_err` vs `dev_err_probe`
+logging, outside the hunks.
+
+**Step 6.3.** Record: No other commit on this file mentions division by
+zero. The check is not already present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [IIO humidity, `CONFIG_HTS221` in
+`drivers/iio/humidity/Kconfig`, not staging] [PERIPHERAL]. Users are
+boards with an ST HTS221 on I2C or SPI.
+
+**Step 7.2.** Record: The driver is mature (added 2016). Recent history
+is small: read_avail, direct-mode helpers, devm regulator. Not a fast-
+moving subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and config-specific
+(`CONFIG_HTS221` plus an I2C or SPI device).
+
+**Step 8.2.** Record: Trigger is calibration registers with `x1 == x0`,
+or a slope that divides to zero. Normal parts ship with two distinct
+factory points, so this is uncommon. It is realistic for blank, corrupt,
+or stuck-at calibration data and for a device that returns identical
+register values. Not a general unprivileged syscall bug.
+
+**Step 8.3.** Record: [kernel oops via divide error during probe, or on
+a later offset read] [CRITICAL when it happens]. A sensor on the board
+can take down boot or module load instead of failing probe.
+
+**Step 8.4.** Record: Benefit is high for affected boards (crash becomes
+a logged `-EINVAL` and probe failure) and zero for healthy devices. Risk
+is very low: 22 added lines, no lock, no API, no change for valid
+calibration. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real divide-by-zero, kernel `die()` on x86, bug
+present since 2016 and still in 7.3.6, 22-line fix, applies cleanly,
+reviewed by Andy Shevchenko, applied by the IIO maintainer, error path
+exercised with i2c-stub, no follow-up fix.
+
+Against: no field report or syzbot; only bad calibration data triggers
+it; peripheral driver; not tested on physical HTS221 hardware; series
+neighbors include non-fixes that must not be pulled in with it.
+
+Unresolved: whether stable@ was discussed outside the iio thread.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The checks match the two
+   divisors; i2c-stub covered the error path; maintainer applied it.
+2. Fixes a real bug that affects users? PASS. Identical or degenerate
+   calibration oopses the kernel on driver bind or offset read.
+3. Important issue? PASS. Kernel oops, severity critical when triggered.
+   Trigger is uncommon.
+4. Small and contained? PASS. +22 in one file, two functions.
+5. No new features or APIs? PASS. Failed probe with `-EINVAL` only.
+6. Can apply to this tree? PASS. `git apply --check` succeeded.
+   `dev_err_probe` and `hw->dev` already exist.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport this commit alone to 7.3.y. Do not take the
+whoami fallback or the probe-logging conversion with it; they are
+separate behavior and cleanup changes, and this patch does not need
+them.
+
+## Verification
+
+- [Phase 1] Parsed `9c5b93e663ad3` message: fix subject, SOB Adi Nata,
+  Reviewed-by Andy Shevchenko, SOB Jonathan Cameron; no Fixes/Reported-
+  by/Cc stable
+- [Phase 2] Diff is +22/−0 in `hts221_core.c`; adds `cal_x1 == cal_x0`
+  and `!*slope` returns of `-EINVAL` in both parsers
+- [Phase 2] Current tree lines 285 and 324 divide by `(cal_x1 - cal_x0)`
+  with no check; line 381 `div_s64(..., slope)`
+- [Phase 2] `div_s64()` in `include/linux/math64.h` uses `/`; x86
+  `do_trap_no_signal()` calls `die()` for kernel-mode traps
+- [Phase 2] `hw->dev` set at `hts221_probe()` line 553, before the
+  parsers; `dev_err_probe` already used at line 530
+- [Phase 3] `git blame`: divisor lines from `e4a70e3e7d846a`
+  (2016-10-23); ancestor of HEAD
+- [Phase 3] `bf388e3a9429b` only removed sparse `__le16` warnings
+- [Phase 3] `git merge-base --is-ancestor 9c5b93e663ad3 HEAD` is false;
+  same for `ceeae1f9fc296` and `e873c4919eceb`
+- [Phase 3] `git apply --check` of `9c5b93e663ad3` against this tree:
+  APPLY_OK
+- [Phase 3] No commits on this file after `9c5b93e663ad3` on
+  `origin/master`
+- [Phase 4] `b4 dig -c 9c5b93e663ad3`: v2 5/5, lore
+  `20260813153129.12423-6-adinata.softwareengineer@gmail.com`; v1 and v2
+  only
+- [Phase 4] `b4 dig -w`: IIO maintainers and linux-iio were addressed
+- [Phase 4] Thread: Jonathan applied the series; Andy Reviewed-by;
+  i2c-stub test stated; no stable nomination and no NAK in the saved
+  mbox
+- [Phase 5] Callers: parsers only from `hts221_probe`; probe from
+  `hts221_i2c_probe` and `hts221_spi_probe`; offset from
+  `hts221_read_raw`
+- [Phase 6] `git describe HEAD` = v7.3.6; Makefile 7.3.6; buggy code
+  present; fix absent
+- [Phase 6] `git describe 9c5b93e663ad3` = `v7.3-rc1-16-g9c5b93e663ad3`;
+  commit is in `v7.3..origin/master` for this file
+- [Phase 7] `CONFIG_HTS221` in `drivers/iio/humidity/Kconfig`, not
+  staging
+- [Phase 8] Failure mode: kernel divide-error oops on probe or offset
+  read
+- UNVERIFIED: stable@ archive search (lore Anubis challenge). Not used
+  as a reason to accept or reject
 
 **YES**
 
- drivers/firewire/ohci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/humidity/hts221_core.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
-index 88eaa0566d3eb..e051236c10125 100644
---- a/drivers/firewire/ohci.c
-+++ b/drivers/firewire/ohci.c
-@@ -2600,7 +2600,7 @@ static int ohci_cancel_packet(struct fw_card *card, struct fw_packet *packet)
- 	packet->callback(packet, &ohci->card, packet->ack);
- 	ret = 0;
-  out:
--	enable_work(&ctx->work);
-+	enable_and_queue_work(card->async_wq, &ctx->work);
+diff --git a/drivers/iio/humidity/hts221_core.c b/drivers/iio/humidity/hts221_core.c
+index 76a391f421f5e..e1096e259227d 100644
+--- a/drivers/iio/humidity/hts221_core.c
++++ b/drivers/iio/humidity/hts221_core.c
+@@ -249,6 +249,7 @@ int hts221_set_enable(struct hts221_hw *hw, bool enable)
  
- 	return ret;
- }
+ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ {
++	struct device *dev = hw->dev;
+ 	int err, *slope, *b_gen, cal0, cal1;
+ 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
+ 	__le16 val;
+@@ -279,10 +280,20 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ 		return err;
+ 	cal_x1 = le16_to_cpu(val);
+ 
++	if (cal_x1 == cal_x0)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid temperature calibration points (x0 %d, x1 %d)\n",
++				     cal_x0, cal_x1);
++
+ 	slope = &hw->sensors[HTS221_SENSOR_T].slope;
+ 	b_gen = &hw->sensors[HTS221_SENSOR_T].b_gen;
+ 
+ 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
++	if (!*slope)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid temperature calibration slope (y0 %d, y1 %d)\n",
++				     cal_y0, cal_y1);
++
+ 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
+ 		 (cal_x1 - cal_x0);
+ 	*b_gen *= 8;
+@@ -292,6 +303,7 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ 
+ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
+ {
++	struct device *dev = hw->dev;
+ 	int err, *slope, *b_gen, data;
+ 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
+ 	__le16 val;
+@@ -318,10 +330,20 @@ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
+ 		return err;
+ 	cal_x1 = le16_to_cpu(val);
+ 
++	if (cal_x1 == cal_x0)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid rh calibration points (x0 %d, x1 %d)\n",
++				     cal_x0, cal_x1);
++
+ 	slope = &hw->sensors[HTS221_SENSOR_H].slope;
+ 	b_gen = &hw->sensors[HTS221_SENSOR_H].b_gen;
+ 
+ 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
++	if (!*slope)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid rh calibration slope (y0 %d, y1 %d)\n",
++				     cal_y0, cal_y1);
++
+ 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
+ 		 (cal_x1 - cal_x0);
+ 	*b_gen *= 8;
 -- 
 2.53.0
 
