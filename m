@@ -1,103 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852989;
-	b=lu0qGnmHx26BffOhzvIjsrjzYiV/dHwbWP3QMdejcGJC9Z1sSdWYuUfNBl+O+YXtxlcV
-	 MsvZU8Pl/gX/iSdcwF00B41MuIGuWvGYdwDn1EoOqV74NG5BP9vmbt4Tw2i5jSOgpWfe9
-	 Rp3/UOEyhrnwoRg+ZJNBjZHbSWSR1n099s4QprXeRZuthlIErDjOZobA/ZrqIOhq7LdRl
-	 GIy8jvhIv80spSYrbYwIveC5/J/Fpru7/5MuhDtrmQ0Qlm768zp3wNzdBupBFKon4YPlU
-	 bKHMl8EBCKsryHeHyaJQt/u5/VVJiESQl3XEKV7sjwfVDP6RWEhZjjFu+S/kYEF734w==
+	t=1797852994;
+	b=t3hsXDiqmeGBH0Rc1B1HoGEfHQaDqLdB2OcQ5OcqFQEh38FZp81/1ujsLYcpCMOxfTQH
+	 89Oc6Gwk7j+Pooq1UY1GKxFKnbJmFCVinYu6ZOccITY6vo+eFwwmkJoPNivLn0PPxc1yY
+	 55yFKdrPw23+pcwywadic01Um9vUZgXqOdrnRA8DB08M62s2UDfooVi6LkHJ9I4BjMvRp
+	 Y/F3G6kBEaKNcUmwbieb5DwuVxJzknZb8Y4YPbsvkNLkF2b9XISQu+E6wlhHb+lXwjZlL
+	 7BTexDeESeynMhm5GqdkCmecziPa0qdfthp4I6jOXuheh5Q3p86lnmGqaEES3WpwO/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852989;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ptJTshiu29sqnbRCOub4S3kN0H/5XuqBsPYbMPM33Ic=;
-	b=ZUuDZ4nN7vrwyukTKPHziGV2/GtDtdcZ88JGRqFmjcw7eZMOowCuIZ45o9SCK7zLjBcK
-	 dUT9mK++od0yI1aJI0JDJGwdZTw60WY/3A/bDcY7XD3gh5H26sVOnBkF0asP7Xg/YOQuU
-	 h+IXtC2izPzhUS4VrCkJzIBPnatYSaW512Q1qfJf/qZOSslsbnNHgttoZj6qKWiYKHUVX
-	 FY4GpMF49Y5tHiyX3YJuhm/y7X8wGhBmqnw2s1HZcZhQxVj8MdeUPsw95mudFRvMRmYCp
-	 EgGqGBUNvAYy3jA1iv63KBs6XAYIAR274cUxcEsrnFMMDSsmA5jzucBAYp6N5NovYYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852994;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XVLrcNLjExsr3HqWh3tbeIg56RzU+Gytxr/BhEbqmkI=;
+	b=Hv//Cwr+nzoCe4BpYjQZkgRwN5LH8EAN9bqWN89ppGmmtEEF3347zxjUp84GFrwEzGbP
+	 HjI9UouF0yvIhHsyRemtCI5iKo+u7wJyqipskBfnQpKEAqtw7f2lFyjwrNfbpTEHTWTKb
+	 +2u6lt8OY5y1Zu4egjw05NS2NdeQ5tjfa741z2/XX/KJlbkT70Uzq5iC67iOsxWFcU/R3
+	 m7YGnGN6ZfnpyK1qz6lQv+xrVPsENz/61FZ1J1ChzuQ4S4H81vifFPHe4pYyMxLx8Xm4P
+	 Xrx/l6fYrB05QmJEspJ0+5LTHgjRCCB8TrJwYlni8Bar8Hhtoic3stkdjGV+OdQ/RFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEDKz3bA;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j6lI9qz3;
+	arc=none smtp.remote-ip=95.215.58.173
+Received: from mta1.migadu.com (out-173.mta1.migadu.com [95.215.58.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEC2606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEC2606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD046606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD046606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEDKz3bA
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so1203850f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:36:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797852987; x=1798457787; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ptJTshiu29sqnbRCOub4S3kN0H/5XuqBsPYbMPM33Ic=;
-        b=IEDKz3bAayr8KtNmpMcbmk4jq8eju3uPOffT/u3zXSLk475Qn1gzmYXYxrk9lXR454
-         NymJT7J0T64gjqajmrJ14zIZmQ3wnxJVuZ+HmLuVyC9dolm0ba3YJMF9ixVbgegNuWYN
-         y/Sv3im+NDzvKvep956Q8YLQVq9lIuHyCKbcxWof/Wyv7cBqa8E1jlcV74DDauTSJOrG
-         2MSsrZAze3MPSPyAhr1luOPfS3HNwPg/FtuukcI6iXppQD28yebQKotOJKbeMOkczuTN
-         UC9qFstfA2BoHrzDoqVOW2CrUx0YnkU0znZaPjNW6LJSTCxsvjuZeAcS3I/21KBBtv3j
-         oEIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797852987; x=1798457787;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ptJTshiu29sqnbRCOub4S3kN0H/5XuqBsPYbMPM33Ic=;
-        b=w7TWEhVYakUi99Sf/nv/kiW6viuBxAmCAiVmpwsdczo5BnPaIToMneALRJi64mp4/S
-         62ez0ud67jN7uH4xZgmae6Bae8bMNgTQq5LxFiaBz1VzSPZKodBl4Q+kaxDSlVizk2lT
-         tCYN23zn1f9gailJC9G6EYmb+e4MyIjwz4SQ93BopuyEUeq+WdDTh/AtyILIj7oTIctF
-         Q0AOAvupQEeMRPpp/rfAAWSwwMzQ892Rd9qK3ktcHXrh35W/SlzhYI75/1tTovSZ7d5v
-         Lag5fQjJx7d/RDjwfXCCyBU3+kF9NZU2EJAkxrZqknV9H1mqPmWuwa997TBKOxyOwO+P
-         BblQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTDJMEjtcWSk8VwY0vWYn5I6dSOVGsuMRSxRmsL/q+IDitkhJEc8pRFNYaZKCa/tYt5O+7D54KcuUMLcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0T9xrKGvrVRmQE3puVrtZhXFGAsLolzEWll95b/XE4xpDgmVM
-	g+2is1KOyz4gJBbXzw/a2gXig5MEsUqxe/FxayaLrMs2+uAVQ/fso1+R
-X-Gm-Gg: AZFdTZdj70Eo/9YjM+uCSK1QMF8a3DuffSUNFVEeWyr80W6iHhwPAsUqn7QYPbW1CEO
-	btBiQKXtS24vgZmH3TuLdOKQTQqjbBqEuzLwx1oC+pqBfQnEyoLZnVBjKIWzYso36o6giw/4uSB
-	/f9KzP3uDVtynFYwzgrD71bXR3FksZ8ZcgAkIYbNoD7dCI8Dcc46FA5zi8ZPnLmquNMEssAaKaK
-	5r55WhmN+7fpgdgFhYkkwrZzUZ+amIiuBB/ngDo6uR+WjKfr0LDGVHVNX3xCfxeCmNLARtLWjL1
-	wRCLJKZj9rMEzLeMcX7VI3itj7NKUsJhjz6xlPCI3QZtm5rQ7DXQ4el858VZPeBFRJQ3booswzC
-	bWshvZQ+F4d0CiZCDG1pgiVak2dDeQ3ucRLbfBmG/aM20SKK0nI36eXhW1eT5+yX26FimOKDIea
-	MIobUddvuAhbRY31MK/yOnSJDNiWJAKUFXpd/0Elstd3g2q7FNdsfzlrS5yFmstCHAgWSRZeNYd
-	ajjzESEQv0E45sNDMQ5g/Awz8+Mwb3jZdpIZTCF7X6ljiVNbiAVKvNsHO/0GqCmk8gGOGZ10brk
-	N6+C5T+XvOMWQ12/Tgu0w8aCpa9NBchwCSF2htViGWm/aS09DE62Kpq9YoJVITcqdpYY0QB0Wlh
-	L1l9dAuoh5G2a0uwG
-X-Received: by 2002:a05:6000:220c:b0:4ef:d9c8:f7b5 with SMTP id ffacd0b85a97d-4efd9c8f8c5mr4447771f8f.44.1797852986549;
-        Mon, 21 Dec 2026 03:36:26 -0800 (PST)
-Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm10839888f8f.12.2026.12.21.03.36.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:36:26 -0800 (PST)
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: linux-kbuild@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Wadim Mueller <wafgo01@gmail.com>,
-	Masahiro Yamada <masahiroy@kernel.org>
-Subject: [PATCH] checkstack: Parse RISC-V stack adjustments from llvm-objdump
-Date: Mon, 21 Dec 2026 11:35:49 +0000
-Message-ID: <20261221113605.3092575-1-christian.sagstetter@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j6lI9qz3
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Y8gxer7Uq9AFLgfv+TCuR8G2+XV+2lFGn9ZK7jgKiUs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797852991; v=1; x=1798457791;
+ b=j6lI9qz3sDb49vIPlsMOen14Nrg02vq/5P/ud1vHkiBiDpwikfl8f8o3HyBSdH0e1NW7lin+
+ iAqv/btaVxDkfx3G9jBYLaHpD9oTmwqReHnisxiSVHBSDHARXyluEIn/d+gRzCdqdeVq+TRZqvR
+ 4MXQOjSTkE715S4+BGN1RR5Y=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a325526568166f92;
+	Mon, 21 Dec 2026 11:36:31 +0000
+X-Mizu-Trace-ID: a325526568166f92
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <59a3a04d-5f4e-4a12-81a7-37f57dbbef09@linux.dev>
+Date: Mon, 21 Dec 2026 19:36:21 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,55 +58,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory profiling
+ is supported
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: david@kernel.org, dennis@kernel.org, abhishekbapat@google.com,
+ souravpanda@google.com, tatashin@google.com, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, akpm@linux-foundation.org
+References: <20261217164853.3671152-1-surenb@google.com>
+ <20261217164853.3671152-3-surenb@google.com>
+ <a28f1c25-9b69-4024-bd95-b10ee1a98d0f@linux.dev>
+ <CAJuCfpEHxqjXz-8NmBkyZ-ASXvOKKy61NFf=xFDruMhgUtzYzw@mail.gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <CAJuCfpEHxqjXz-8NmBkyZ-ASXvOKKy61NFf=xFDruMhgUtzYzw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With ARCH=riscv LLVM=1, make checkstack can silently miss every stack
-frame. For the same instruction, GNU objdump prints "addi sp,sp,-992"
-and llvm-objdump 23 prints "addi sp, sp, -0x3e0". The RISC-V pattern
-only accepts decimal sizes with no spaces after the commas.
+Hi Suren
 
-Allow whitespace after each comma and capture the full immediate,
-including the 0x prefix, so the existing hex conversion handles it.
+On 2026/12/19 00:52, Suren Baghdasaryan wrote:
+> On Thu, Dec 17, 2026 at 6:31 PM Hao Ge <hao.ge@linux.dev> wrote:
+>>
+>> Hi Suren
+>>
+>> On 2026/12/18 00:48, Suren Baghdasaryan wrote:
+>>> need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
+>>> enabled, so every percpu chunk gets an obj_exts vector even when memory
+>>> allocation profiling cannot be used at runtime. This includes:
+>>> - when it was disabled with sysctl.vm.mem_profiling=never;
+>>> - when it is not enabled by default and was not requested on the kernel
+>>>   command line;
+>>> - when it was shut down due to an initialization failure.
+>>>
+>>> If kmem accounting is disabled as well, this vector is never used and
+>>> its memory is wasted.
+>>>
+>>> Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
+>>> instead of the compile-time check. The early parameter is parsed before
+>>> the first chunk is allocated with pcpu_alloc_chunk(), and support can't
+>>> be turned back on after boot, so profiling can never get enabled for a
+>>> chunk that was allocated without obj_exts. If support is shut down later,
+>>> chunks allocated afterwards have no obj_exts, which percpu allocation
+>>> and free hooks already handle by checking chunk->obj_exts.
+>>>
+>>> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+>>> ---
+>>>  mm/percpu.c | 3 ++-
+>>>  1 file changed, 2 insertions(+), 1 deletion(-)
+>>>
+>>> diff --git a/mm/percpu.c b/mm/percpu.c
+>>> index 3a42265a79bf..60439d34040a 100644
+>>> --- a/mm/percpu.c
+>>> +++ b/mm/percpu.c
+>>> @@ -68,6 +68,7 @@
+>>>
+>>>  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+>>>
+>>> +#include <linux/alloc_tag.h>
+>>>  #include <linux/bitmap.h>
+>>>  #include <linux/cpumask.h>
+>>>  #include <linux/memblock.h>
+>>> @@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
+>>>  #ifdef NEED_PCPUOBJ_EXT
+>>>  static inline bool need_pcpuobj_ext(void)
+>>>  {
+>>> -     if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+>>> +     if (!mem_alloc_profiling_permanently_disabled())
+>>>               return true;
+>>>       if (!mem_cgroup_kmem_disabled())
+>>>               return true;
+>>
+>> Maybe we can push this a bit further. That way when profiling is shut down,
+>> we don't allocate the codetag_ref memory at all.
+>>
+>> That said, this is a separate topic.
+> 
+> Hmm. Could you please clarify what exactly you mean (possibly in a
+> separate thread)? codetag_ref memory can refer to page_ext, slab_ext
+> or both. Do you want to skip these?
 
-For init/main.o and kernel/{exit,panic,reboot,sys}.o built for
-RV64, checkstack with llvm-objdump reported zero frames over 100
-bytes before the change and 19 afterwards. The output matched GNU
-objdump byte for byte and all 19 sizes matched GCC's -fstack-usage
-output.
+Ah, I was too brief there. I meant percpu obj_exts, i.e. the
+codetag_ref half of struct pcpuobj_ext.
 
-Codex identified the mismatch, drafted the fix and commit message,
-and tested the change.
+With profiling permanently disabled but kmem on, that half is 
+never touched, which is 2 * unit_size per chunk given obj_exts
+is 4 * unit_size.
 
-Fixes: 1fd49a0b5c43 ("checkstack: add riscv support for scripts/checkstack.pl")
-Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
----
-On the same RV64 vmlinux built with GCC 14.3 (tinyconfig with KALLSYMS
-and compressed instructions enabled), make ARCH=riscv LLVM=1 checkstack
-reported 0 entries before this change and 524 afterwards. With
-MINSTACKSIZE=512 the count went from 0 to 16. At both thresholds the
-patched output matched GNU objdump 2.43.1 byte for byte with both the
-default llvm-objdump 23.1.7 output and --no-print-imm-hex.
+I went back through the list and noticed Vlastimil already brought
+up this point and implemented the optimization for slab. I think we
+can extend the same idea to cover the percpu side as well.
 
- scripts/checkstack.pl | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+https://lore.kernel.org/all/20260727-b4-objext_split-v3-0-c29ef0f1f257@kernel.org/
 
-diff --git a/scripts/checkstack.pl b/scripts/checkstack.pl
-index f8011e789..8373bfa14 100755
---- a/scripts/checkstack.pl
-+++ b/scripts/checkstack.pl
-@@ -102,7 +102,9 @@ my (@stack, $re, $dre, $sub, $x, $xs, $funcre, $min_stack);
- 		$re = qr/.*save.*%sp, -([0-9]{1,8}), %sp/o;
- 	} elsif ($arch =~ /^riscv(64)?$/) {
- 		#ffffffff8036e868:	c2010113          	addi	sp,sp,-992
--		$re = qr/.*addi.*sp,sp,-([0-9]{1,8})/o;
-+		# or
-+		#       0: c2010113	addi	sp, sp, -0x3e0
-+		$re = qr/\baddi\s+sp,\s*sp,\s*-(0x$x+|[0-9]+)/o;
- 	} elsif ($arch =~ /^loongarch(32|64)?$/) {
- 		#9000000000224708:	02ff4063		addi.d  $sp, $sp, -48(0xfd0)
- 		$re = qr/.*addi\..*sp, .*sp, -([0-9]{1,8}).*/o;
+We can look into the details more carefully later.
 
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.53.0
+Thanks
+Best Regards
+Hao
 
+> 
+>>
+>> For this patch:
+>> Reviewed-by: Hao Ge <hao.ge@linux.dev>
+> 
+> Thanks!
+> 
+>>
+>> Thanks
+>> Best Regards
+>> Hao
+>>
