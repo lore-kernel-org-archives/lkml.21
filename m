@@ -1,59 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867806;
-	b=kqjDhGRnXard5WVV3TFlMsmu9HWyn2boPPsm7Er840H+XRaS3W+YwHfs28TV3Ju9/8iy
-	 SGOwsyvGMJib7kfHyJ3BIJGqhpErkBz1knKD7ECUsc0kpTwCG3GA+a6AAf+6R3gvhIDEc
-	 lEY4wTsopUIlqKFCBZ9os1IUOQvKd44TmFSI4T166kLc1E34wHNEY9ixBkSMM52DF4Aqw
-	 JOIFZe+ytGKyULbG9ZFkb9UiCUtqkE3z1cuDd1HQXlwc0j8PagTzYbzyWJG59PP1dGID6
-	 lkLnCgssZv5wTzgSGQUVj9w4IyE8tUXRIsES+Zez56HPnXEMZQJew8uwQ+sxEkx6XUA==
+	t=1797867856;
+	b=J508U1Wp2ouaaNG8sWE3y5rxyCNM7CemW+/KAzgg8WWcSTA2zN3dTFUYzTdCnxheolm9
+	 rfxD/UCT8XyyJq1ZHoeS6bSYKh5c3AQxxH80RcTVMiU7jIsZsEJmAtPTxkWjF6hMEb9eY
+	 iz8rrtSgsKXTrZ54vrvJdYPJVoUpqwjg5IclYHxGdn6lUhbPnFsvT2DY+ypwb2GPWLcqS
+	 br2C/chbfohrxT7fU0+LtVIOdIbWFv/RCU39M10SSKD0BF7PbkdaHb5dhiZMDi5vlk5qZ
+	 3qBRoegC8IRhv5cBLH0Ss0eskbUtbAbArGYIWpEbgOCdteWO3sN2eAuCA34ZuJlbebQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867806;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Kl6XUiRceZSLYEdYpKLK3qjQW/wkuVNwdZaefTgwYtk=;
-	b=IbCs5LqrwwhdOyasJIRjvzfvuPlbwEmHR7og1pgBK550SHtcMQIiZxyERyf+BExxDD5F
-	 BFs1oMo68hZULDo9/OjOPh5EK1azk/qWpmhCoBDaekvCWBPuof1LKqr17RHUPs/W1Ff4F
-	 Ixj48wePPRVRed51XdeN1yRmgUrrnNOWaSvd4Yh336GBfP24p0gDAsqFVkGd8OztENLNx
-	 wga7/7Wvyqinn/t4AWGZA1PkebuhqUg/elzAbR1KXGCApTbDP6bRF0QEAFFS8W2eN86Gp
-	 s4EpgALoigXfXbuPT5nH25LSAzM/2xxuV5J8BAqelf0lIt8gzVO0YbaplQPES6xQQ5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867856;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=tuDeFuBDDzCMq/I83kuaKWg/CCu5EEQFnBiWBeKmP4A=;
+	b=SPRhbuCODsEfZP92/3zjw7YzjOHkiUg0g4SNSvjX9cviL8sDysKG+xBgZ+VkScywwbwW
+	 3+v3YhhZ6LzWlvTl0IBPDaTGIB4LHI9vXDWFYUkV4tdxRkjNoDLsrW5Rp28fiQgRYZNG2
+	 OHz7lrFpA5RI8gHFX2Iw64AAXCU7RG4XT/1D7gJth0T6+KY+1U+kiv7lfimwwdXWZWQxL
+	 MHhYLGKjh6Tafh4KglMacRPqd2Kpn/cARTscAA/+Kghjq9IU5+l/+uq9NZ60PzwW4p366
+	 pzNJ1XRL0DuMmeIx3qOwx+zwRCNN8Mi9+vdlfMdEG3PNUqo9J4rTiJWod3nxLsv2c8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LtmzqUrQ;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8E24606A31A;
-	Mon, 21 Dec 2026 15:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E24606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LK4YmLhy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6C7606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LtmzqUrQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=Kl6XUiRceZSLYEdYpKLK3qjQW/wkuVNwdZaefTgwYtk=;
-	b=LtmzqUrQQHTL+BYISdiqQQdphiHkIWqc7aMsK0hOhL6OglO7KZs5G3s3or5Ngu
-	JqfUbEoxs7Q1/TEQMAd5dyfDqb3eqLLMhEkoivOFIxJ3O9rQOYg6uzKCmoZWerby
-	MrCapIWSMIYWf4Z1xq3aSnK8DKPObTatkMOJwC+UKqn5Q=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_BYZSSlrzXOLAA--.52730S2;
-	Mon, 21 Dec 2026 23:43:21 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wBH9FkWSSlrFwwyAQ--.47154S2;
-	Mon, 21 Dec 2026 23:43:20 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To:
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] tracing/hwlat: fix lock order between cpus_read_lock and
- hwlat_data.lock
-Date: Mon, 21 Dec 2026 23:43:18 +0800
-Message-ID: <179786779898.243262.12154394729774985341@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LK4YmLhy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111631F000D9;
+	Mon, 21 Dec 2026 15:44:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797867856;
+	bh=tuDeFuBDDzCMq/I83kuaKWg/CCu5EEQFnBiWBeKmP4A=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=LK4YmLhydw0KcuBiCeJNkTfEQTCnmyC64yU3C0eTc39fXG/LA/INB4QcihOhH0Ol2
+	 1JR3Z31OGpAJ8yqjt1GZbkwKNWsqjhO6Mv7bzHPWW7GZZ8vs7xpmsROWuntu3oF25W
+	 D9vkbdc0ODkaRFc78UIHHOu3iADBaPTKX7o0xCTx4oGHUTWHns3whdx8D1ctbfCER8
+	 7WTMQFZrdWpnuCV3ilQNccHd1E3QgnzyMdiiG/qgiVQrHT6h3JlMVwQz41aigSuf8X
+	 5UH/9BS/KbvPHFp8BKAzgVxCblcsnrZHAjixtEzBXFfyBPAo/xJq480MMM6ALgQNAV
+	 M9nXOsV3cAqNA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,83 +49,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAH_BYZSSlrzXOLAA--.52730S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxKF4UGF4xKFW3ZF1xGrg_yoW8ur45pr
-	ZxKr9xKrs8GF40va48uayxu348G3yUWayUGFWkX3Z3ZF1jqr42vFZ7tF98X3WYvFyfZrZx
-	WF45Z3sYv3yDXF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBIb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUjjNt3UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OU-2AABs9
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/2] crash_dump: clear keys_header and reuse flag on
+ error
+From: Mike Rapoport <rppt@kernel.org>
+To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Cc: rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
+ ruirui.yang@linux.dev, coiby.xu@gmail.com, akpm@linux-foundation.org, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261220125633.6117-1-davemadmaxxx@gmail.com>
+References: <20261220125633.6117-1-davemadmaxxx@gmail.com>
+Date: Mon, 21 Dec 2026 17:44:10 +0200
+Message-Id: <179786785070.2732184.17591369342771788082.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-hwlat_hotplug_workfn() acquires hwlat_data.lock before cpus_read_lock().
-However, stop_single_kthread() and stop_per_cpu_kthreads() hold
-cpus_read_lock() while calling kthread_stop(), and hwlat_cpu_die() calls
-stop_cpu_kthread() -> kthread_stop() under the CPU hotplug write lock,
-waiting for kthread_fn() which acquires hwlat_data.lock.  This creates an
-AB-BA lock inversion between cpu_hotplug_lock and hwlat_data.lock.
+Hi,
 
-Acquire cpus_read_lock() before hwlat_data.lock in
-hwlat_hotplug_workfn() so the lock order matches CPU hotplug teardown
-and the stop_*_kthread() paths.
+> In crash_load_dm_crypt_keys(), if kexec_add_buffer() fails, kbuf.buffer
+> (which points to the global keys_header) is freed, but keys_header is
+> not reset to NULL. This leaves a dangling pointer that can trigger a
+> double-free on a subsequent build_keys_header() call.
+> 
+> If is_dm_key_reused was enabled when kexec_add_buffer() fails, resetting
+> keys_header to NULL without also clearing is_dm_key_reused would cause
+> the next kexec_file_load() to skip build_keys_header() and pass a NULL
+> kbuf.buffer to kexec_add_buffer().
+> 
+> Additionally, in build_keys_header(), returning early when a key lacks a
+> description or when read_key_from_user_keyring() fails leaks the newly
+> allocated, partially populated keys_header.
+> 
+> Use kfree_sensitive() to wipe plaintext dm-crypt key material before
+> freeing keys_header, clear keys_header to NULL on both error paths, and
+> reset is_dm_key_reused to false when kexec_add_buffer() fails.
+> 
+> Fixes: 479e58549b0f ("crash_dump: store dm crypt keys in kdump reserved memory")
+> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+> ---
+> Changes in v2:
+> - Reset is_dm_key_reused to false when clearing keys_header on
+>   kexec_add_buffer() failure to avoid passing a NULL buffer on the next
+>   kexec_file_load() (Sashiko AI review).
+> - Use kfree_sensitive() instead of kvfree() to clear plaintext dm-crypt
+>   key material on the error paths (Sashiko AI review).
+> - Clarify commit message regarding kexec_crash_image and the reuse path
+>   (Sashiko AI review).
+> 
+> Found by static analysis; compile-tested only.
+> 
+>  kernel/crash_dump_dm_crypt.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
+>
+> diff --git a/kernel/crash_dump_dm_crypt.c b/kernel/crash_dump_dm_crypt.c
+> index c685497cd470e..bc40fa69bd885 100644
+> --- a/kernel/crash_dump_dm_crypt.c
+> +++ b/kernel/crash_dump_dm_crypt.c
+> @@ -388,7 +388,8 @@ static int build_keys_header(void)
+>  
+>  		if (!key->description) {
+>  			pr_warn("No key description for key %s\n", item->ci_name);
+> -			return -EINVAL;
+> +			r = -EINVAL;
+> +			goto err_free;
+>  		}
+>  
+>  		strscpy(keys_header->keys[i].key_desc, key->description,
+> @@ -397,13 +398,18 @@ static int build_keys_header(void)
+>  		if (r != 0) {
+>  			kexec_dprintk("Failed to read key %s\n",
+>  				      keys_header->keys[i].key_desc);
+> -			return r;
+> +			goto err_free;
+>  		}
+>  		i++;
+>  		kexec_dprintk("Found key: %s\n", item->ci_name);
+>  	}
+>  
+>  	return 0;
+> +
+> +err_free:
+> +	kfree_sensitive(keys_header);
+> +	keys_header = NULL;
+> +	return r;
 
-Fixes: ba998f7d9531 ("trace/hwlat: Support hotplug operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+This does not fix a leak. keys_header is a global that is not lost on
+return. The next build_keys_header() call frees it, and with reuse
+disabled the partially filled header is never used. Freeing it here is
+only hygiene, because it removes the plaintext keys that were already
+copied. The commit message should not call it a leak fix, and this
+hunk does not belong in a stable fix.
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+>  }
+>  
+>  int crash_load_dm_crypt_keys(struct kimage *image)
+> @@ -441,7 +447,9 @@ int crash_load_dm_crypt_keys(struct kimage *image)
+>  	r = kexec_add_buffer(&kbuf);
+>  	if (r) {
+>  		pr_err("Failed to call kexec_add_buffer, ret=%d\n", r);
+> -		kvfree((void *)kbuf.buffer);
+> +		kfree_sensitive(keys_header);
+> +		keys_header = NULL;
+> +		is_dm_key_reused = false;
 
-Thank you very much for your time and review.
+This replaces the use-after-free with silently dropping the reused keys.
+reuse is used to reload the crash kernel after CPU or memory hotplug
+without reading the keys from the user keyring again.
+kexec_file_load() has already freed the old kexec_crash_image at this
+point, so after a failure any further write to reuse fails with -EINVAL.
+The keys copied from reserved memory are lost, and the next load falls
+back to build_keys_header(). That fails unless the logon keys are still
+in the keyring.
 
-Best regards,
-Keqin Zhang
+If you leave keys_header alone here, retrying the load with reuse still
+set works with the keys already in memory, and without reuse the next
+build_keys_header() frees it as it does today.
 
- kernel/trace/trace_hwlat.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also, if you want to wipe the key material, the place to do that is the
+kvfree() at the top of build_keys_header(), which runs on every reload.
+Changing only the error paths is inconsistent.
 
-diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
-index 5be9031f1ffe..07b7c39d7a9f 100644
---- a/kernel/trace/trace_hwlat.c
-+++ b/kernel/trace/trace_hwlat.c
-@@ -508,8 +508,8 @@ static void hwlat_hotplug_workfn(struct work_struct *dummy)
- 	unsigned int cpu = smp_processor_id();
- 
- 	mutex_lock(&trace_types_lock);
--	mutex_lock(&hwlat_data.lock);
- 	cpus_read_lock();
-+	mutex_lock(&hwlat_data.lock);
- 
- 	if (!hwlat_busy || hwlat_data.thread_mode != MODE_PER_CPU)
- 		goto out_unlock;
-@@ -522,8 +522,8 @@ static void hwlat_hotplug_workfn(struct work_struct *dummy)
- 	start_cpu_kthread(cpu);
- 
- out_unlock:
--	cpus_read_unlock();
- 	mutex_unlock(&hwlat_data.lock);
-+	cpus_read_unlock();
- 	mutex_unlock(&trace_types_lock);
- }
- 
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
+Sincerely yours,
+Mike.
 
