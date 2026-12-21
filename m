@@ -1,78 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845580;
-	b=D+9xB47cI7AjFk+ds4MdpS5C+C39D4J8umbrw1ACbQnQYFh65ibcOWjMPehO+yzo/Lk3
-	 CUolIk6Kz84W6+GxOnCkXqcV32KEZdD9JTp2gCxScySaKn7YcA3qb7O2boX9BYjA3wgOH
-	 0lP165FT1vGjkbfvFjMi5fnxz2r5hxkWYVHQsiaSm4pvA9WIix7b2DgR6f9qZYfZSjFpG
-	 3hJuKgdXG4bw94r/hod+UkyqVeKPBKfvXZBpjg34OB8hwuwYlHNbA6wJw/ILdHs3Q+hiN
-	 BxnEhjhosgs5JrACbLpw0J0KlKhlKv2WX3/XNGW2L17EHCegTZImykgBD2+YVYnu6xA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845580;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0xnP+lVaDiW6+Z8+JcDzrZDD/BkC/yf/JLZ9AUoh0oQ=;
-	b=B5c8O/5JVzaVaDgY3u53zCmW+geO4bN3AS9Vmm+1joshOqLiTEen0w8F4d9M78mxMS/i
-	 mgp/qUhRIXdOUuqGAjy62Rk/fAbSBXwq9JVN/c50Cys04wqt40n8f49QZHxQjrTdfJzgv
-	 8uZ5M/n8uCPd0dbRfl2J3rhHKmfw/SN/au+csocqKbvfc4vuNt70ogFa3tjVdFiyXLq6D
-	 MfKFqg8AytyM7WzNrJbZL2WZ+/ZIKa8jvOYbhDUkNcaXRqcZn3sO0hb5AGbD82mLqAwNQ
-	 J5bgqs6oWPjVkIqBDE7pQqkVgzfvRM67T0ULLdFo/X23mRJ46FjAn5VfyE12LbSQCrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JABp8XnQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797845597;
+	b=Bds+9pg4+IYsXsvtuzaaBet+RYFuvb5Ao9h22sPUk1oNp81p76tps5ec2vHS9c9cLXcX
+	 TuWiVaDiiHMwjlRG9NqdYKClh+QEbVDWtsK2SFZYyDaWWaKqCFi0+mOdQt0e3mr0YRtKJ
+	 Qinrz0lXa4WINLh2JxljraNc5xWGV1oetLt3+fp4uNwN05A8+S58zksC7lGz4fjcoCByC
+	 4b/Kyj3Oy7QDwm4oMx9BX3BjNYqDbhr4mzDgY7w/RUBrjzWFol7u+jVUky4rz/w2mAuJF
+	 EbqOIX34Vi2NGzKj2yWmnWbKg41G4p+d4CIQcSNtzMltkV5Aqh11l4cHC9ty8p8tL8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845597;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
+	b=gVMJmJL3xfPppGm5lrjiMASiZtFJJ1TNbN73hi9+4tUXjOwkDqM1DU7FdkhGduM6dc/F
+	 +VHpAkt/4o/6/Rzz9ENsEVlcXqCWFYiN7u/9UrFqFAcEq4aVn11rGeVtPsNoJ/dPm9iXB
+	 m4t2RieY4q/bBwni2Nm3N7DroWTFxEUJ4TfgUefUC17upcg4JQWw+PgTGlf5venXu9uFn
+	 7ykXsXqfF6stp93VE0HhbDtQ74503azrDvxTNGau99XvFWcgaTv7rPqZvTmHg5CPZox/y
+	 qjxrjGl3tsbtJhX8HNpObXSoFGNWIMeT88wjT/qlRr2xvVgN8/8s1Tq3IUfoiaw96tQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166C1606A338;
-	Mon, 21 Dec 2026 09:32:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C17606A332;
+	Mon, 21 Dec 2026 09:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C17606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JABp8XnQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797845579;
-	b=igMCgExxtmJdJBaOK6MtXbwOC37uGazhD+RXcv92iPQVUgbLI+4ZAd5PUK4o59WsGPxF
-	 bmGWb2Z/qNWzO50tUMuNaH78CIMEItqocn9D3sflgDyWT95fZergtvUKZdLhyDMbUYZ+p
-	 jyMrRDTAZAboEcpB03NlO3YYGZSYhouShtKjGqlR2EeGp+EFv4UT42E6CchWtu58A7EIu
-	 7AHbSnxi4TexxqFpSgt4en1Y+mjqhUtptkTx51dn6bORIk1yRLAWW39hJv1xbENm3nuWu
-	 q2bwF2RVaZuoNseAX4q1XPl05nL4DdYPGQS5J1tHmw+cU3f/+sDIiiAIrpPGfQmixIA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797845579;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0xnP+lVaDiW6+Z8+JcDzrZDD/BkC/yf/JLZ9AUoh0oQ=;
-	b=aw7uoFdSP24o9JJgCY1xYF+VYxbVEKQ4Z/Ykmm3TxQZHdz5QDLIx4n4JEGJGgDzZTwZm
-	 yzpyERztg2AFgIaAEDKLJ+5XLhja6de8OBaIb8pt7YxaKR6696aQbnlihfofSN8ifcNGK
-	 SLneM8MneWK8kew4WsYuvlXlsN7te25AnA20PCWiPq4lkfenaEAzjy+iEe8N3piyZRYEg
-	 f2cqPzpj8oRqruftSF1wL8x1May6PJF+dp44wVrjW4f+AVVGx9E1IW0F8XPAQPKHrMoO6
-	 Y6Yh3C12QU3KuO9RAwlB/BMlPb/M6cXN/0FTJTs1J06wP3pZrjeKuqePI+z3/IdwjFg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 574FD1F000D9;
-	Mon, 21 Dec 2026 09:32:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845579;
-	bh=0xnP+lVaDiW6+Z8+JcDzrZDD/BkC/yf/JLZ9AUoh0oQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=JABp8XnQKwbPrckmpd+E5Ps040k4cjvcxGuN+LjLuyMXhz0+mPnmH/U2QexalPx3b
-	 2Q6xE4DRROvYvvTdMPhHZPCQ2a8wLPGx8gXkG+h44nhNYFyou9vGdH3ypDWlmaQqy0
-	 mJFl0G1zDN4XDnrd0RAiBDFb7X6trmRhPTIV9JKTzYIaoGrcoxu/L9vgakg+GA4eo9
-	 EqDWJ8XMVXbDiXvs5KwhxBtYTCxBYigiu95iVVwsUoeKkzhSOb6xcXO13J9IFsgk4B
-	 AIhqBy9quuojJdQvDTCTwunrmDYlCRjv5CpgDNcQgaZUCbB4PNBL1no19IwPyDSqks
-	 FP3awiKXR0WTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AAF2B5612F;
-	Mon, 21 Dec 2026 09:32:58 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 09:32:54 +0000
-Subject: [PATCH] dt-bindings: pwm: amlogic: Add Amlogic SC2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797845597; x=1829381597;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
+  b=FM7pWFSbtYxTPLiM3NhEq/O2vHe4/fwgUv0kX4d9uR0VS/KbKOJXigkl
+   K7O6w8RymWZD8YBXyW2PUmNqXbJRniCW+e0rVJf3vSogKcjmJ6wbIIp9I
+   NKtXOX/a9CoPUtVRmJuD4032SyGUPvkuGgjC7suyndc/2h0IimK6HU5SD
+   8kuakPLFQb8+XJpJgwieejd5E8arGfVGSzIZIl0H3uletSbYAikPDEPd4
+   zcCQaqLa3/04e3zpZmNnyuguECh8/74II2YMCeTtd/yoK5844EjFbKk5X
+   hBmz8Kbb2LYHjMiaswpyAmoyMfG/2c+IsYa6H5soIpRQBiMPD9Ro29bfn
+   g==;
+X-CSE-ConnectionGUID: ifgXt3F5SiCvPEX5RHMBpg==
+X-CSE-MsgGUID: Yq3bHdM6SseMnAf2J26cyw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6788351"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6788351"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:16 -0800
+X-CSE-ConnectionGUID: IZcK0qauTdSkTUphcFaS8w==
+X-CSE-MsgGUID: zncLMDGFSYajoPBBCdBSow==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18936429"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.123])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:09 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id E0EDF1205E3;
+	Mon, 21 Dec 2026 11:33:10 +0200 (EET)
+Date: Mon, 21 Dec 2026 11:33:10 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Kyrie Wu <kyrie.wu@mediatek.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+	Qianfeng Rong <rongqianfeng@vivo.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Alexandre Courbot <acourbot@chromium.org>,
+	Xiaoyong Lu <xiaoyong.lu@mediatek.com>,
+	George Sun <george.sun@mediatek.com>,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, llvm@lists.linux.dev,
+	Mehdi Djait <mehdi.djait@linux.intel.com>
+Subject: Re: [PATCH 30/34] media: mc: pin the request callback owner until
+ release returns
+Message-ID: <ayjyVov7NffAv6wG@kekkonen.localdomain>
+References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+ <20261220100028.2627682-31-kyrie.wu@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,75 +111,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-sc2-pwm-v1-1-c99b6ad31f84@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAEXyKGsC/yWMQQ6CMBBFr0Jm7SS20pJ4FeOiUwYZEyvpgJIQ7
- m4ry/fz/ttAOQsrXJsNMn9E5Z0KmFMDcQzpwSh9YbBn6421BjVanL4v9J6G1vWdcxcDxZ4yD7L
- +S7f7wbrQk+Nc79WgoIyUQ4pjnWqIWky8znjUTQf7/gP9oN7ukgAAAA==
-X-Change-ID: 20261221-sc2-pwm-66bf45d75531
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>, linux-pwm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797845576; l=1741;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=emXePU3wkFRgafMV2vxG3wgCgFPGRVAg2cLWQKKVt8o=;
- b=WRNQKuFzsahU5DXWAp+v3RH6nGsRDmRaC56KaJAB9Z+Luj4yWf0tL0aLWq78qAs5RYQNt7b9/
- hUM5HtlHXZ7C2TDhmbA4S+kal7YgEDvgxvlSZ40EyIUh5DdbWeVogCE
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220100028.2627682-31-kyrie.wu@mediatek.com>
 
-From: Mayank Raut <msingh2127@gmail.com>
+Hi Kyrie,
 
-The Amlogic SC2 (S905X4) PWM controller takes a separate input clock
-for each of its two channels, as on S4. Use amlogic,meson-s4-pwm as
-the fallback so the existing driver can use the per-channel clocks.
+Thanks for the patch.
 
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
-The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
-same peripheral register map for most blocks. Mainline has no SC2
-support yet; this is part of a set of small series adding it, ending
-with the SC2 SoC and Jio JMSC200A board device trees.
+On Sun, Dec 20, 2026 at 06:00:24PM +0800, Kyrie Wu wrote:
+> Media requests can outlive their media file and devnode registration. Pin
+> the module owning the media devnode before entering a custom request
+> allocator and retain that reference until the final request free callback
+> returns.
+> 
+> Snapshot the owner under graph_mutex, reject an unregistered device or
+> unloading module, and balance the reference on allocation and file
+> descriptor failures. Save the owner locally before req_free can release the
+> request memory.
+> 
+> Detach the media devnode under graph_mutex before unregistering it.
+> Request allocation snapshots and pins the callback owner under the same
+> lock, so it cannot look up the node while teardown releases it.
 
-Testing: Built on next-20261217 with the combined SC2 series.
-The revised device tree has not yet been booted on the board.
-With the earlier SC2 compatible spelling and the same S4 fallback,
-PWM E reported a period of 30518 ns on a Jio JMSC200A.
+Pinning the driver module isn't enough here: you also need to make sure the
+device's context struct stays around. Instead, I'd do this change as part
+of the media device refcounting patches (or after them). Mehdi has been
+working on this most recently (cc'd but don't expect a quick reply).
 
-Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-builds, hardware tests and drafting these notes.
----
- Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml | 1 +
- 1 file changed, 1 insertion(+)
+> 
+> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+> ---
+>  drivers/media/mc/mc-device.c  |  9 ++++++---
+>  drivers/media/mc/mc-request.c | 20 +++++++++++++++++++-
+>  include/media/media-request.h |  2 ++
+>  3 files changed, 27 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
+> index f8ea7cfe10b2..b3234e4226d3 100644
+> --- a/drivers/media/mc/mc-device.c
+> +++ b/drivers/media/mc/mc-device.c
+> @@ -810,6 +810,7 @@ EXPORT_SYMBOL_GPL(media_device_unregister_entity_notify);
+>  
+>  void media_device_unregister(struct media_device *mdev)
+>  {
+> +	struct media_devnode *devnode;
+>  	struct media_entity *entity;
+>  	struct media_entity *next;
+>  	struct media_interface *intf, *tmp_intf;
+> @@ -849,15 +850,17 @@ void media_device_unregister(struct media_device *mdev)
+>  		media_gobj_destroy(&intf->graph_obj);
+>  	}
+>  
+> +	/* Stop request allocators from finding the node before releasing it. */
+> +	devnode = mdev->devnode;
+> +	mdev->devnode = NULL;
+>  	mutex_unlock(&mdev->graph_mutex);
+>  
+>  	dev_dbg(mdev->dev, "Media device unregistered\n");
+>  
+>  	debugfs_remove_recursive(mdev->media_dir);
+> -	device_remove_file(&mdev->devnode->dev, &dev_attr_model);
+> -	media_devnode_unregister(mdev->devnode);
+> +	device_remove_file(&devnode->dev, &dev_attr_model);
+> +	media_devnode_unregister(devnode);
+>  	/* devnode free is handled in media_devnode_*() */
+> -	mdev->devnode = NULL;
+>  }
+>  EXPORT_SYMBOL_GPL(media_device_unregister);
+>  
+> diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
+> index e1387f039780..6de613b8cfdd 100644
+> --- a/drivers/media/mc/mc-request.c
+> +++ b/drivers/media/mc/mc-request.c
+> @@ -13,8 +13,10 @@
+>  #include <linux/anon_inodes.h>
+>  #include <linux/file.h>
+>  #include <linux/refcount.h>
+> +#include <linux/module.h>
+>  
+>  #include <media/media-device.h>
+> +#include <media/media-devnode.h>
+>  #include <media/media-request.h>
+>  
+>  static const char * const request_state[] = {
+> @@ -63,6 +65,7 @@ static void media_request_release(struct kref *kref)
+>  	struct media_request *req =
+>  		container_of(kref, struct media_request, kref);
+>  	struct media_device *mdev = req->mdev;
+> +	struct module *owner = req->owner;
+>  
+>  	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
+>  
+> @@ -76,6 +79,7 @@ static void media_request_release(struct kref *kref)
+>  	else
+>  		kfree(req);
+>  	atomic_dec(&mdev->num_requests);
+> +	module_put(owner);
+>  }
+>  
+>  void media_request_put(struct media_request *req)
+> @@ -289,19 +293,32 @@ EXPORT_SYMBOL_GPL(media_request_get_by_fd);
+>  int media_request_alloc(struct media_device *mdev, int *alloc_fd)
+>  {
+>  	struct media_request *req;
+> +	struct module *owner;
+>  	int ret;
+>  
+>  	/* Either both are NULL or both are non-NULL */
+>  	if (WARN_ON(!mdev->ops->req_alloc ^ !mdev->ops->req_free))
+>  		return -ENOMEM;
+>  
+> +	/* Snapshot the callback owner before unregister clears the devnode. */
+> +	mutex_lock(&mdev->graph_mutex);
+> +	owner = mdev->devnode ? mdev->devnode->cdev.owner : NULL;
+> +	if (!mdev->devnode || !try_module_get(owner)) {
+> +		mutex_unlock(&mdev->graph_mutex);
+> +		return -ENODEV;
+> +	}
+> +	mutex_unlock(&mdev->graph_mutex);
+> +
+>  	if (mdev->ops->req_alloc)
+>  		req = mdev->ops->req_alloc(mdev);
+>  	else
+>  		req = kzalloc_obj(*req);
+> -	if (!req)
+> +	if (!req) {
+> +		module_put(owner);
+>  		return -ENOMEM;
+> +	}
+>  
+> +	req->owner = owner;
+>  	req->mdev = mdev;
+>  	req->state = MEDIA_REQUEST_STATE_IDLE;
+>  	req->num_incomplete_objects = 0;
+> @@ -337,6 +354,7 @@ int media_request_alloc(struct media_device *mdev, int *alloc_fd)
+>  		mdev->ops->req_free(req);
+>  	else
+>  		kfree(req);
+> +	module_put(owner);
+>  
+>  	return ret;
+>  }
+> diff --git a/include/media/media-request.h b/include/media/media-request.h
+> index 43ed18c11b51..12fba39f2d06 100644
+> --- a/include/media/media-request.h
+> +++ b/include/media/media-request.h
+> @@ -49,6 +49,7 @@ struct media_request_object;
+>  /**
+>   * struct media_request - Media device request
+>   * @mdev: Media device this request belongs to
+> + * @owner: Module owning the request callbacks, pinned until release returns
+>   * @kref: Reference count
+>   * @debug_str: Prefix for debug messages (process name:fd)
+>   * @state: The state of the request
+> @@ -64,6 +65,7 @@ struct media_request_object;
+>   */
+>  struct media_request {
+>  	struct media_device *mdev;
+> +	struct module *owner;
+>  	struct kref kref;
+>  	char debug_str[TASK_COMM_LEN + 11];
+>  	enum media_request_state state;
 
-diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-index c337d85da40f..3c27d6971fcb 100644
---- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-+++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-@@ -42,6 +42,7 @@ properties:
-               - amlogic,a4-pwm
-               - amlogic,a5-pwm
-               - amlogic,c3-pwm
-+              - amlogic,sc2-pwm
-               - amlogic,t7-pwm
-               - amlogic,meson-a1-pwm
-           - const: amlogic,meson-s4-pwm
+-- 
+Kind regards,
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261221-sc2-pwm-66bf45d75531
-
-Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
-
-
+Sakari Ailus
