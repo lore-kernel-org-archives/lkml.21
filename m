@@ -1,49 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888219;
-	b=ma5Z77mkazrfdNiM2ueY9MIVC/iqjlYAwHD5jP/qW9P/xxk2Ms1kQTRl7/aJfOB5mOzQ
-	 EKEXmU3C6HB1/yVk+2kzpRmgh5+x8jTafaCOSurwAuHIuCUcPn6XREeXk6rB5HrhC7mFp
-	 RpmNzdrZHz1+jG7JYxnEYo3hFGucaFJx/bg2CmBuEaHuJqFlZGlgAHRc05qWirVF6/OFc
-	 mQu/qoom6kMX0E3dmUwLy4p6mO3SJr7i+uX1QvS2O2jKeQzsSQ6mlRJeBGabSXlrwFJcn
-	 XRsd2UiqQBrBsDjmmgur/9UXLdvewN2LaqlVueWlM0EUVxN64z21MrTgGrrhjAp+iqg==
+	t=1797888373;
+	b=wsPB0cloVDZNPEQ2p8axBoQXggPso3J/3IkTQxuX4jMPgJudVrNxqsQLd7JSkIyoZjoB
+	 gB6rc4swQt5ouXn4QDkEjRng7LSB5VBC3BJDo7GoxIQq+3DdLATRJuo1DAAeDKpNgku/q
+	 mughe3icZ39BfurIDZZok+pty3KCXTbuOgop0Wg/VnzJXULizoMR4tI83X7jFf5SZlsSa
+	 KMtR6fHy6jEj2ksG7g5wDzds2VXM6L0d1oyts+ptv4UzjoGQqxhABQYADcYbK0JFMfRdu
+	 lnhwbEyxMparaKH5zIfqG3WuBX9BIXa6koDEnjhC5vF1XWIfsMFJhCd6qX5JPIdVwrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888219;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=knrT4VZER+4aOt5YWI/FKC7+QP/4AH/KtFrSDOOT/ds=;
-	b=v80NG+33QuLoemGTsiMV2l51nWi5AwujZjjeqET/ZkJjWkgD/DJOBBwVeZIXckQ300B8
-	 I2NYn2LQVEb4CKLmwZ8tRV+Fs8+6bBYA3B1xBrYW9XtmfwD0JV0qcwegQD6r+JrCJao0w
-	 FMK7EyecYct3h5H6EFe3Q6vjiBiiX1dQnjvYK2zvfdrxAPUuS1Mpgqp0RX7q55y26Tq0I
-	 n+ca5629VA7GWOfgfFhUFma1BPsgzV/g3xsl3MOgfgNx9OaUF+DKo6Q7TyejgXvnkAfYt
-	 O7vazGqQqU0Xv7ZVlk+fDrKaEpFaB0iqDm+TgarlPrD6HrZO2BugByG6xZMx05GNS/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=x1vZxXopxa6ew5A6TtRq2mWRu4FLI1LV86uRX7jMofo=;
+	b=5O69gt9DHejYgGex3aTrzK+5gCkbN8yHCABJWQqk25uGoGTxTSnDLlsIptK7XUPpjT1i
+	 982Jti6PJaFdkvtV9P+vVHPOZAYD/JyeeOxcuaodHldVhBSqO1UnwO02DEvq/ttn3AbxP
+	 JL2/aXnCJvyUTD22OhAkJAAb/iIKsCakEGDOzG6jFpyendti6DkPkmldKYkqcBWNYMzSr
+	 zpFKLbkKoQcTR7RC6maR7dSu3bLKmDhk7epGfjJbgtlxnnjzmAaGmCKff9ceFn6jxhrys
+	 9qXLQKbf25HswAM7AboQoYkl3kV8F9zLPNF18EglHCTXQqTP0xNOsvjer95p0kI9/sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=FMeKgZVT;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58B8D606A31A;
-	Mon, 21 Dec 2026 21:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B8D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=JyZbdDvd;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AEE606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07AEE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=FMeKgZVT
-Received: from [192.168.166.159] (unknown [4.194.122.170])
-	by linux.microsoft.com (Postfix) with ESMTPSA id BF01020B7166;
-	Mon, 21 Dec 2026 13:23:26 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BF01020B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797888210;
-	bh=knrT4VZER+4aOt5YWI/FKC7+QP/4AH/KtFrSDOOT/ds=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To:From;
-	b=FMeKgZVToVdQdhMV9/Hax9/pr/ZIHy0nmLMNEJmfOkp/3bMPzr+P6UphF7E742Kfo
-	 fDVNf35FeAfstv1LZh9JSIqJG02quKgQl4sW2JWWR5lkTlJ5VwsXlKg5Wn4Ld8rPgE
-	 kbryHjdZ0SyXj/9hnIWapx/mFwd/1fPLf6AbjkAg=
-Message-ID: <d3422512-cd8d-4897-8b35-b1be07a74404@linux.microsoft.com>
-Date: Mon, 21 Dec 2026 13:23:26 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=JyZbdDvd
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8654b652538so100040a34.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:26:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1797888371; x=1798493171; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x1vZxXopxa6ew5A6TtRq2mWRu4FLI1LV86uRX7jMofo=;
+        b=JyZbdDvd3VTRa7qPy1Si6qPI1tRm6pPmRAjGOElTr2zcUk6ybkQr7dh6DMkLoY7bzf
+         PqSCRdYZGswNF7Q3TYaOgTx4Sjg7jJI12smhqOExJaQmaHFfOlETIzBIvyfCxaK5fPsp
+         Ds7p0hchkyw2Nj9NDhtI7+ENRCyJ7sfkKXFgM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797888371; x=1798493171;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x1vZxXopxa6ew5A6TtRq2mWRu4FLI1LV86uRX7jMofo=;
+        b=AVyeYnMpCQxZFPAcyliPSKyvnwgLOQcNPhBzv92eyhA5lPlUvHHGWBFGs5LdKPRTWp
+         sqPbXsQnirfepVzcZJ3XYlZKJ89Og0R6vvTCswNE/BJnvAMh5shzy6MZfF1xHzfTcIHz
+         dHQv73rpZKKaba/YKxB5bz9SdbGNwis0NJOzDzuxi9aMBaNahezu+jNQH19u64/7Ofs9
+         DUV+x6vk0oLiP2EUTu02LaALeC1vUhc3xDcXLnZ/luDcj7K/0k4INqDHOzP/2bz1PQHD
+         SOVrF8/IwNdYTOCQHF7JlXrmGOubTng+xW2nEQmRSzuHosFowZ+MqOgsqQgwJpZ1yAmK
+         BApQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEJnbrJnOOz0zy56yoYorno8iHz0ZMzB4EeIwDPlErNVvNrQnzCqL1AwU6Y9qRpAyRB099H5V7Qk/ThYs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG09vrr8wa1oLtKDOEBjkjDMBZXtja+5CMyyy/J2UTTJilbryBG
+	tlgbB/53R7H5QREbO4UoChxIdgCRkGjT+l536sLLPDbf+2uUFhLtIBtZ/y1bEmy5M1s=
+X-Gm-Gg: AZFdTZfeFfVMB3THcDxlxEL4ie5CsQnB38IF6T40jMjefYxqMQpctsMbPLA3TI2kgDs
+	IKYqzkU7eALiuQkBjgueQ/4U33xRL3jwE43RPT+LQ6yURg6JBw07dS2PhLeettKwBu4Z+N/Ggxu
+	gBG4mqVhTrMI3bFwBwgLQE8X/rFKNxCdm1grefXIu9iDqoUXmiMBNUVwhomVIf4dk8RMmHM9wuv
+	Rza6kIe04ZIrqYh9rey5iLj3eAs0FDc7c0kGjicxtjG65G2lR8QBg/W0p657x3ZMjcZh+mKng3u
+	NGXV0+/sy9JA0vPlLGpGkJu7yAnv5JdqmatKtA4/jecJlOd6YLI3c/iqJpeM4P1swJSlANKFGd0
+	RldzZ/KtUsktk1gKlRR4YtZ4GEdSz57o1u9ILdrsEuLIfPVTgsveMuUKSb5EiHSE1JEghKZYNTy
+	iHzTJ7WwmKHr7DVd1c8zPlxvMk6P9hAooQZ1UAhFlv0AD+eTa/PVDLapoIc6t9wWDo4hf6ceFxo
+	E8/L/KxJcz5MWATKqT3bGM9FtdNL2RX1FeE28aFzpzunnXwOajVFpObIeu0VJUdJLhHKMLerpCg
+	gSIC59077IZUoT5osTWEGFxYAtJc/B6pzFUJUEuP0KLlgUU3laZg3jGHAe4GxLU0FgNRU5TmvCf
+	s6s47
+X-Received: by 2002:a05:6808:c2cc:b0:4d6:90d3:e183 with SMTP id 5614622812f47-5899d3b2341mr45944b6e.44.1797888370801;
+        Mon, 21 Dec 2026 13:26:10 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669e8674sm5495030b6e.13.2026.12.21.13.26.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 13:26:09 -0800 (PST)
+Message-ID: <6770015a-d992-4928-b79c-c83b3ef46109@linuxfoundation.org>
+Date: Mon, 21 Dec 2026 14:26:04 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,84 +91,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: Kameron Carr <kameroncarr@linux.microsoft.com>,
- easwar.hariharan@linux.microsoft.com,
- "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Mukesh R <mrathor@linux.microsoft.com>,
- "haiyangz@microsoft.com" <haiyangz@microsoft.com>,
- "wei.liu@kernel.org" <wei.liu@kernel.org>,
- "decui@microsoft.com" <decui@microsoft.com>
-Subject: Re: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
-To: Michael Kelley <mhklinux@outlook.com>
-References: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
- <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
- <a700976e-22db-4b98-a4d6-0cd62cd50d61@linux.microsoft.com>
- <MN2PR02MB6863F52D2EA4CACA4B5951C9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
-From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261221155105.993400613@linuxfoundation.org>
 Content-Language: en-US
-In-Reply-To: <MN2PR02MB6863F52D2EA4CACA4B5951C9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/19/2026 10:01, Michael Kelley wrote:
-> From: Kameron Carr <kameroncarr@linux.microsoft.com> Sent: Wednesday, December 16, 2026 3:28 PM
->>
->> On 12/16/2026 2:53 PM, Easwar Hariharan wrote:
->>> On 12/16/2026 14:40, Mukesh R wrote:
->>>> While a rep hypercall on HW confidential VMs (aka CVMs) returns back when
->>>> timeouts occur, on regular VMs it returns only on success or failure. Upon
->>>> success, the rep comp is guaranteed to be same as the rep count.
->>>> So remove the unnecessary loop. Since, historically a loop has always
->>>> existed for the repeat hypercalls, add a WARN() to catch any issues.
->>>>
->>>> Also, nmi intervals are rather large, in seconds. Any hypercall that
->>>> is stuck for that long is unacceptable. Remove touch_nmi_watchdog()
->>>> to catch such bugs.
->>>
->>> What bugs are we trying to catch here? That exist in the hypervisor? If so,
->>> I'm not sure we should upstream that change and worsen the guest experience
->>> with WARNs to help improve the hypervisor. That part of the change, at least,
->>> should remain in a testing patch out-of-tree in some sort of CI branch to catch
->>> hypervisor perf regressions, IMHO.
->>>
->>
->> I believe this patch is a result of conversations with Michael
->> Kelley[1].
->>
->> The primary motivation is to remove the duplicated loop logic from the
->> handling of hypercall timeouts on CVMs[2], not to catch bugs.
->>
->> We are essentially moving the loop logic, so this code is already being
->> touched. I think Mukesh provides a good reason why
->> `touch_nmi_watchdog()` is not worth keeping.
->>
->> As for the WARN(), your question of what bugs we are trying to catch is
->> worth considering.
->>
+On 12/21/26 08:48, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.11 release.
+> There are 359 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> I'd advocate for having the WARN(). The reason is that the retry loop
-> being removed by this patch has been present since very early on. The
-> Hypercall Continuation mechanism (described in the TLFS) should ensure
-> that the hypercall doesn't return success unless reps completed is equal
-> to the originally requested rep count. But for some reason, the looping
-> was implemented when rep hypercalls were first supported, and we
-> haven't been able to determine why. Was there a bug in Hyper-V
-> that the looping transparently covered? The WARN provides
-> an alert in such a case so that the situation can be cleanly diagnosed.
-> Callers aren't prepared to have the rep hypercall return success when
-> all reps have not been completed, so an explicit warning is appropriate.
+> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
+> Anything received after that time might be too late.
 > 
-> Michael
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.11-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
+Compiled and booted on my test system. No dmesg regressions.
 
-Wouldn't the usual approach here be to then fix the callers to handle when
-all requested reps have not been completed? I'll lay out my concern plainly,
-panic_on_warn sysctl combined with customer VMs on Azure that watch journals
-for changes will make this added WARN, without having fixed the callers,
-result in unnecessary crashes and livesite cases. Yes, I understand I'm
-advocating for essentially the same kind of papering over the hypothetical
-Hyper-V bug that the loop did, except 1 level up, but I don't see how we can
-avoid the avalanche of livesite cases if we just add the WARN as-is in this patch.
+Tested-by: Shuah Khan <skhan@linuxfoundation.org>
 
-Thanks,
-Easwar (he/him)
+thanks,
+-- Shuah
