@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875019;
-	b=Pr2jnjRBvygKncafn0j2vP2Xz6DvPC/BBba09H4ppQXZ80vul7BD+q/OvK23joI9Jfd0
-	 uLdf3xuTIKiB4nwSAmmm3m+yIPZE08mF2Z9NO/KSVF9F6jFnZwFCBeqBewSmW79bhe6BS
-	 ELYj5r75Si820TsRMIkH8OrwVvJSi+vssRVLbgtDi17FvrpBRnkXHf1MZ+f2H4plmLnKl
-	 YiRlHn/cfDlj9Vf83Kpb2Y2aNslye7INRoTdqPruPHZaix6U2+640K0NxiXYVkAxU7sgW
-	 4fJjpuo7gPtv1mTptCm5fxVV8MB/1010JKvGJ3t+SvuIluzLYEUsY8UZeZfC2ZN1r1Q==
+	t=1797875024;
+	b=wiWOJesISOtsQ+UeKGxltQmya7audbc4tCbWKKX+921j7GMO1pIu7MXTLjX4wzRUsd42
+	 NYAwpX3x7Us0MF4KcXqz9wmvT9oGOVJUcVeq8DcgI1ehxumPfOHzbS4uikq3x8gESUC1K
+	 Z399WnKLae0BggRYdBCfKbxl5Tt+MUGQJTexC2sQVnxm67fAeBocBNepNYyYzOL5RFhep
+	 aO8lwJx5UOSAjnDozpC7+8gj0fLkSpWeI+uKzqiFysR7Yeede+IQURHVUs4K5zzzFtPfA
+	 dCJXMIbf7piu1LwMrwULaVZBIUt8dliZHQ8dTQsxGDKydJWiNSbVT/lEEYSgCrWVqKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875024;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
-	b=PC0pklx9exJXTXJTFyl+YUhGLklR8GS30FUpcVpYlTDsNNg6F+KPDThKF1GHmjBfcK8/
-	 FfTi02ZgoA4GFok6VPhRvnOj4GPn6XlPYajHm+dEAxOSkidSeAcBJ+HpVBLcX2O3QmgNC
-	 BQxdkg7w3Y5re1KhkxlTJiENTUyDKqFKhwSkAsZUsfAUqmmU3mLfIy8Fs+C7Hl0xQEJhA
-	 6pcW8S7cUDX1SKp5xkJiPLXsdiBgfSsORiWzKTO23MkaUm1j7BZDCKcRnEDyMBHqpEoU7
-	 R91mfzRyA0yhv21ELc5AR7T86r2+EHZ722j1Yq/iD3mB4W5UcgE6HHU6jJ/2gfWsxoA==
+	bh=MGnQBMixfaFQcCvefOkl3PwVJh7W0wx2HMDN9QiKRkQ=;
+	b=w8oA/g3XJf962XF5UPnMJkzGEaGQzniCheNd7tS1bJetFQn0CIcZe4lC3BoLNMvtO/GA
+	 P7PZdyxBCJ7ddtkCoqZcoZGUXGhrlNQi2bEo1zG8MKhbsQJ0NgpZ9cJ08+yMbEw3jqn6s
+	 628WIktn/0M7ub3vgADS+yS8MjYgWj9CS+WAV9zRIM28uxxBaoJ3erAwnNDzxtKtW2OOp
+	 BQhFdIRUKumZjNUEZiWI65v3gTl8xmEZvxGHeDB+H9yUAtvDJ52b96C1kKaZisx3xc116
+	 N2TYXD8BSRArZ5jl3XXRYbdWjKYYfpFH14TkylFyGFwXvURH3Rbmd2EOe5LCYVJGedQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izf9ahw6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5C060C7BAC;
-	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DE96170F8D;
+	Mon, 21 Dec 2026 17:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD37E1F000DC;
-	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izf9ahw6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4823A1F000DC;
+	Mon, 21 Dec 2026 17:43:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875018;
-	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
+	s=k20260515; t=1797875024;
+	bh=MGnQBMixfaFQcCvefOkl3PwVJh7W0wx2HMDN9QiKRkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVA+wY+GPTBOBDZnH3YZDOGRsfip3JQO1muNl0XszAz5Se+gXpBk+xzEMQ71IZ5Sv
-	 G+b4N/0obzKe49NUEHvubTvqZV1kg4k55hf17khskC8es6ONqH6FcXR2GHgvj9W8Jk
-	 9FrGOtLXlbj/iAsfOzeuTtJQIdRGEXjzXskNzcJxCNQSlwJvFZmtS+EdugvoVMBfF7
-	 8RVt+Sy6qq0SfdmAazD6UYNFCZm8ieqvXizEQLxOTYpT3D6iudYo6BX4hNmTot3qCI
-	 yjpOESQfsSynJ6K9VPZzI+udi5N2Z8ZTTuUTVWS7mOqsk2VigTUcjohkEvfjBTt/x/
-	 GtEsAz0ncNkYw==
+	b=izf9ahw6AlJ6IXRwXRsWf8JVd9VrNyU9fJvWH70XM5o+B9PglubAFPEFw0l53revj
+	 2FP3x/SIN4wKZTtxlUNVnKQEigxtHo0l9wChE/FH1Qwi62CTCzadPm2HPb/fVJ6eet
+	 RSo8p4LolEMa8Jq6/oKKhkBtYqNoErL9lZVIqQsfXIgFhtu7GmDUH6ewkEJi110E5L
+	 UjGJfgQiiVl83Dg+qbqN4BkkwFk9aj8ZV1uOZWbh4xb7nK1Lg/fEO5n4VCZ4Zg89VV
+	 EeoiiemN3hSpC7mw9DDWrTokllILnQKjWxXHObHaVKIG/XJAKp96Ul1tHM1lzi/BW0
+	 YrTbMNOUgf4Kg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wake Liu <wakel@google.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+Cc: Oleg Keri <okerixx@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	a.zummo@towertech.it,
-	shuah@kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: rtc: fix flaky date_read_loop test
-Date: Mon, 21 Dec 2026 12:05:10 -0500
-Message-ID: <20261221171316.1184659-995-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] HID: lenovo: suppress phantom radio control input on Yoga Slim 7x Gen 11
+Date: Mon, 21 Dec 2026 12:05:13 -0500
+Message-ID: <20261221171316.1184659-998-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,278 +71,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wake Liu <wakel@google.com>
+From: Oleg Keri <okerixx@gmail.com>
 
-[ Upstream commit 82e7babfb39fc5a4f58f2fe725876363810f35bb ]
+[ Upstream commit 79aff9af185a96664218c2bad407046dccb4cf0a ]
 
-The test case rtc.date_read_loop in rtctest.c fails intermittently because
-it checks that the RTC time does not advance by more than 1 second per loop
-iteration. However, the loop sleeps for 11ms via nanosleep(), and if the
-test thread is descheduled by the OS scheduler (e.g., under heavy system
-load in a VM), more than 1 second can elapse between consecutive RTC reads.
-This causes the next RTC time read to be 2 or more seconds ahead of the
-previous read, triggering a test assertion failure.
+The ITE keyboard controller (048d:83db) declares a Wireless Radio Controls
+application collection, which hid-input registers as a second input device
+advertising KEY_RFKILL. That collection never reports anything: the
+airplane mode key is wired to the embedded controller and reaches the host
+as EC event 0x19, where the platform driver emits the key.
 
-To make the test more resilient against OS scheduling delays, measure the
-real elapsed time between iterations using a monotonic clock
-(clock_gettime(CLOCK_MONOTONIC)), and compute the actual number of seconds
-elapsed (delta_s) between consecutive RTC reads. Then dynamically adjust
-the assertion to:
-ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
+Map the collection to nothing so hidinput_has_been_populated() discards it
+and userspace is left with a single, real KEY_RFKILL source.
 
-Signed-off-by: Wake Liu <wakel@google.com>
-Link: https://patch.msgid.link/20260929152212.2092062-1-wakel@google.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Oleg Keri <okerixx@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should this be backported to 7.3.y? `selftests: rtc: fix flaky
-date_read_loop test` (upstream 82e7babfb39fc)
+**Backport `79aff9af185a` to the checked-out v7.3.6 tree.** When the
+Yoga Slim 7x Gen 11 keyboard enumerates, the local HID code advertises
+an airplane-mode key that the keyboard never reports. The patch removes
+that false capability. Its device-ID prerequisite is present, the patch
+applies cleanly, and the patched driver compiles.
 
-**Recommendation: yes.** The patch only changes a selftest, so it can't
-cause a kernel regression. It stops false failures that Android VTS sees
-in up to 15–18% of runs, the RTC maintainer acked it, and it applies
-cleanly to this tree.
+The benefit is limited to accurate input enumeration. v7.3.6 lacks both
+the Gen 11 board device tree and the platform driver that delivers the
+real airplane-mode key. Suppressing the unused HID source works
+independently of that driver. This backport alone does not provide a
+working airplane-mode key.
 
-The local tree is **v7.3.6**. Upstream commit 82e7babfb39fc is in
-`origin/master` and next-20261020 but not in this tree.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `HID: lenovo`. Action `suppress`. The claimed
+intent is to remove a phantom radio-control input on the Yoga Slim 7x
+Gen 11. |
+| 1.2 Tags | `Signed-off-by: Oleg Keri <okerixx@gmail.com>` and `Signed-
+off-by: Jiri Kosina <jkosina@suse.com>` are the complete trailers. There
+is no reporter, tester, reviewer, `Fixes`, `Link`, or stable trailer. |
+| 1.3 Body | The author reports that ITE `048d:83db` declares a Wireless
+Radio Controls collection that never sends a key event. Userspace sees
+`KEY_RFKILL` on that input. The physical key signals EC event `0x19`.
+The message gives no affected release, crash trace, or report of
+duplicate keypresses. [Original
+submission](https://lore.kernel.org/linux-
+input/20260910063051.4556-3-okerixx@gmail.com/) |
+| 1.4 Hidden fix | This is an explicit hardware-correctness fix. The
+defect is visible when userspace enumerates input capabilities, before
+anyone presses the key. |
 
-- **1.1 Subject.** Subsystem `selftests: rtc:`, verb "fix". It fixes a
-  test that fails intermittently on a false 1-second bound.
-- **1.2 Tags.**
-  - Author SoB: Wake Liu (Google).
-  - Maintainer SoB: Alexandre Belloni (RTC maintainer), with `Link:` to
-    `20260929152212.2092062-1-wakel@google.com`.
-  - There are no Fixes:, Reported-by: or Cc: stable tags.
-  - The posted RESEND carried `Acked-by: Alexandre Belloni`. The applied
-    commit doesn't show it, because Alexandre applied it himself and
-    only his SoB was added.
-- **1.3 Body.** `date_read_loop` asserts that the RTC moves forward by
-  at most 1 s per iteration. If the thread is descheduled for more than
-  1 s (for example a loaded VM), the RTC legitimately moves 2 s or more
-  and the assertion fails. The fix measures the real elapsed time with
-  CLOCK_MONOTONIC and allows `delta_s + 1`.
-  - Record: the symptom is a spurious kselftest failure. No kernel bug
-    is involved.
-- **1.4 Hidden fix?** No. It is an explicit test-correctness fix.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/hid/hid-lenovo.c`, with 14
+insertions and zero deletions. There are three changes: a new helper, a
+case in `lenovo_input_mapping()`, and an entry in `lenovo_devices[]`. |
+| 2.2 Before and after | The new table entry lets `hid-lenovo` bind the
+generic-group I²C device `048d:83db`. The new switch case dispatches
+that product to `lenovo_input_mapping_yoga7x_g11_kbd()`. The helper
+returns `-1` for the radio application and `0` for every other
+application. All three changes affect normal device setup. |
+| 2.3 Mechanism | The HID core treats a negative mapping result as an
+instruction to ignore the usage. This bypasses the generic mapping to
+`KEY_RFKILL`. If an input has no remaining capabilities,
+`hidinput_connect()` frees it before registration. [Mapping
+callback](/home/sasha/linux-cve/drivers/hid/hid-input.c:771) · [Generic
+radio mapping](/home/sasha/linux-cve/drivers/hid/hid-input.c:968) ·
+[Registration check](/home/sasha/linux-cve/drivers/hid/hid-input.c:2417)
+|
+| 2.4 Quality and risk | The match restricts the quirk by bus, group,
+vendor, and product. One regression consideration is that
+`hid_generic_probe()` sets `HID_QUIRK_INPUT_PER_APP`, while
+`lenovo_probe()` does not. Other collections on this controller can
+therefore be grouped differently. The resulting hardware layout was not
+measured here. [Generic probe](/home/sasha/linux-cve/drivers/hid/hid-
+generic.c:60) · [Lenovo probe](/home/sasha/linux-cve/drivers/hid/hid-
+lenovo.c:1383) |
 
-- **2.1 Inventory.** One file, `tools/testing/selftests/rtc/rtctest.c`,
-  +9/−2, all inside `TEST_F_TIMEOUT(rtc, date_read_loop, …)`. Surgical.
-- **2.2 Flow change.** A monotonic timestamp is taken after each
-  `RTC_RD_TIME`. `delta_s` is the difference in whole seconds between
-  consecutive timestamps. The upper-bound assertion goes from `prev + 1`
-  to `prev + delta_s + 1`.
-- **2.3 Bug class.** A logic error in the test: the assertion assumes
-  the loop never stalls for more than 1 s.
-- **2.4 Fix quality.**
-  - CLOCK_MONOTONIC never goes backwards, so `delta_s >= 0`. The new
-    bound is therefore always at least as loose as the old one. It
-    cannot create a failure the old test didn't have.
-  - Sashiko raised two points during review:
-    - **Suspend:** CLOCK_MONOTONIC does not count time spent suspended.
-    - **Preemption window:** the thread can be preempted between the
-      ioctl and `clock_gettime`.
-  - Neither makes things worse than before. A suspend or preemption that
-    leaves a more-than-1 s gap failed the old test too. These cases are
-    only partly fixed.
-  - Record: obviously correct and only loosens the check. No kernel-side
-    risk.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `61df56bef97e` introduced the generic radio-key mapping,
+first released in v4.13. `f07b3c1da92d` introduced generic per-
+application splitting, first released in v4.18. Neither establishes when
+this particular laptop first exhibited the symptom. The Gen 11 ID
+entered by v7.3-rc5 through `39e8e085710a`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame and ancestry
+checks independently establish that the relevant HID behavior exists at
+`HEAD`. |
+| 3.3 File history | The prior Yoga change `a45f15808fb7` fixes a
+descriptor on product `0x8987`. The Gen 11 controller has product
+`0x83db`. Recent ThinkPad mapping changes also address other products. |
+| 3.4 Author | Oleg Keri authored both Gen 11 HID patches. `MAINTAINERS`
+lists Jiri Kosina and Benjamin Tissoires for HID core, and Derek J.
+Clark and Mark Pearson for Lenovo HID. Kosina signed the candidate. |
+| 3.5 Dependencies | The candidate’s immediate parent, `39e8e085710a`,
+defines the Gen 11 ID and adds an I²C reset quirk. It is an ancestor of
+local `HEAD`. The ID definition is the build dependency. The reset delay
+and the radio mapping address separate behaviors. [Local ID
+definition](/home/sasha/linux-cve/drivers/hid/hid-ids.h:770) |
 
-- **3.1 Blame.** Every line in the loop comes from 2aaa36e95ea58
-  ("selftests/rtc: continuously read RTC in a loop for 30s"). That
-  commit landed in the 2022-05 kselftest pull (v5.19 cycle) and is in
-  this tree.
-- **3.2 Fixes: target.** There is no Fixes: tag. The buggy assertion
-  comes from 2aaa36e95ea58, which is present here.
-- **3.3 File history.** The later local changes (0cd73ab4df45e,
-  2a027d6bb6600, 1ad999870a86d, e6fbd1759c9ec) don't touch this test.
-  Upstream after this commit there are three rtctest changes
-  (ec55c6e9c5cfb, 7980352c78f5a, bd55831c0bfc0), all about skip
-  handling. They aren't follow-ups to this fix, and it doesn't need
-  them. Standalone.
-- **3.4 Author.** Wake Liu is a regular kselftest contributor (futex
-  harness migration, timers, mm and net selftest fixes), apparently
-  doing Android VTS hygiene.
-- **3.5 Dependencies.** None. `<time.h>` is already included, and
-  `clock_gettime` is in libc.
+### Phase 4 — Mailing-list investigation
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the September 10 v2
+patch 2/2 by patch ID. The September 8 standalone v1 failed to compile
+because the Gen 11 ID was undefined. An ordered v2 was posted September
+8 and resent September 10. The author confirmed identical code. Two
+build-robot reports corroborate the v1 failure. The matched discussion
+contains no human NAK or stable nomination. An automated review flagged
+two pre-existing Lenovo paths for other products. [v1 discussion](https:
+//lore.kernel.org/all/20260908091907.5653-1-okerixx@gmail.com/) · [v2
+cover letter](https://lore.kernel.org/all/20260910063051.4556-1-
+okerixx@gmail.com/) |
+| 4.2 Review recipients | `b4 dig -w` identified Kosina, Tissoires,
+Clark, Pearson, `linux-input`, and `linux-kernel`. The recipients
+include both sets of maintainers. The commit records Kosina’s sign-off
+and no `Reviewed-by` trailer. |
+| 4.3 Bug and testing evidence | The author describes the silent
+collection and reports compiling both driver objects at each step of the
+ordered series. A separate EC series reports testing on a Gen 11, DMI
+`83QR`, and implements `0x19` → `KEY_RFKILL`. That hardware test
+concerns the EC series. I found no independent before-and-after input
+capture for this HID patch or verified count of affected users. [HID
+build report](https://lore.kernel.org/all/20260908111812.43837-1-
+okerixx@gmail.com/) · [EC hardware test](https://lore.kernel.org/all/202
+61014132315.4659-1-okerixx@gmail.com/) · [EC implementation](https://lor
+e.kernel.org/all/20261014132315.4659-3-okerixx@gmail.com/) |
+| 4.4 Series context | Patch 1/2 supplies the identifier used by 2/2.
+The cover letter identifies ordering as the correction. Local ancestry
+and compilation confirm that the dependency is satisfied. |
+| 4.5 Stable discussion | Stable-list subject and hardware-ID searches
+yielded no verified technical objection or independent nomination. Some
+archive requests returned errors, so this is limited to the results
+retrieved. |
 
-- **4.1 Thread.** `b4 dig` found v1 on 2026-04-30
-  (`20260430120313.4078185-1-wakel@google.com`). It was pinged on 06-15,
-  08-13 and 08-28, and resent on 09-29. The code never changed between
-  postings.
-  - Alexandre Belloni acked it on 2026-06-15 and applied it on
-    2026-10-19 (`b4-ty`).
-  - There were no NAKs. The only critique was Sashiko's two "Medium"
-    notes. Nobody acted on them, and as shown in 2.4 they aren't
-    regressions.
-- **4.2 Reviewers.** The RTC maintainer (Alexandre) and the kselftest
-  maintainer (Shuah) were addressed. The maintainer acked and applied
-  it.
-- **4.3 Bug report.** The RESEND cover note says: "We are still seeing
-  this test fail intermittently in Android VTS (about 15-18% of runs on
-  some devices)."
-- **4.4 Series.** Single patch.
-- **4.5 Stable list.** A lei search of lore/stable for `date_read_loop`
-  returned 0 matches. No prior stable discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `lenovo_input_mapping()` is modified.
+`lenovo_input_mapping_yoga7x_g11_kbd()` is added. The device-ID table is
+the third changed location. |
+| 5.2 Callers | `hidinput_configure_usage()` calls the driver’s
+`.input_mapping` callback while constructing input capabilities. The
+Lenovo dispatcher is the new helper’s only caller. |
+| 5.3 Callees | The helper calls no functions. It compares
+`field->application` with `HID_GD_WIRELESS_RADIO_CTLS`. On the ignore
+path, HID core clears the usage type and code. [Ignore
+path](/home/sasha/linux-cve/drivers/hid/hid-input.c:1520) |
+| 5.4 Reachability | The path is I²C-HID probe → HID driver probe →
+`hid_hw_start()` → `hid_connect()` → `hidinput_connect()` → usage
+configuration. Registered inputs expose their key bitmap through evdev
+`EVIOCGBIT`. Hardware enumeration triggers the issue without a keypress
+or userspace ioctl. [I²C-HID registration](/home/sasha/linux-
+cve/drivers/hid/i2c-hid/i2c-hid-core.c:1090) · [evdev capability
+query](/home/sasha/linux-cve/drivers/input/evdev.c:1202) |
+| 5.5 Similar patterns | The same Lenovo driver already returns `-1` to
+suppress a spurious F23 usage on the ThinkPad 10 Ultrabook keyboard. The
+negative return convention is established locally. [Existing
+quirk](/home/sasha/linux-cve/drivers/hid/hid-lenovo.c:421) |
 
-- **5.1 Functions changed.** Only the `date_read_loop` test body.
-- **5.2 Callers.** Only the kselftest harness runs it. No kernel code is
-  involved.
-- **5.3 Callees.** `ioctl(RTC_RD_TIME)`, `clock_gettime`,
-  `nanosleep_with_retries`.
-- **5.4 Reachability.** It runs whenever someone runs `rtctest`: CI,
-  Android VTS, LKFT and KernelCI-style kselftest runs against stable
-  kernels.
-- **5.5 Similar patterns.** There is no other CLOCK_MONOTONIC or
-  `clock_gettime` use in `selftests/rtc`. No sibling instances.
+### Phase 6 — Local-tree applicability
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Code present | `git describe HEAD` reports **v7.3.6**, commit
+`1a0388846138`. The checkout contains the generic radio mapping, input
+registration logic, I²C transport, and Gen 11 product ID. Its Lenovo
+driver has no Gen 11 mapping. The separate Gen 11 EC driver
+`f6f1e70a9d24` and board DTS `a741ecde8949` are absent. |
+| 6.2 Backport difficulty | **Clean apply.** The local `hid-lenovo.c`
+blob is byte-identical to the candidate’s preimage. `git apply --check`
+passed, and the patched `hid-lenovo.o` compiled against this checkout’s
+headers. No adjustment is needed. |
+| 6.3 Equivalent fixes | The local `0x83db` I²C quirk changes reset
+handling only. The existing `0x8987` Lenovo quirk repairs a different
+descriptor. Neither suppresses the Gen 11 radio capability. [Local reset
+quirk](/home/sasha/linux-cve/drivers/hid/i2c-hid/i2c-hid-core.c:129) ·
+[Earlier Yoga descriptor fix](/home/sasha/linux-cve/drivers/hid/hid-
+lenovo.c:189) |
 
-- **6.1 Code present?** Yes. Lines 114–153 of `rtctest.c` match the
-  patch's pre-image exactly.
-- **6.2 Apply.** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Related fixes.** None present.
+### Phase 7 — Subsystem
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It modifies one
+hardware-specific HID driver. The shared HID core is unchanged. |
+| 7.2 Activity | The last 20 path-limited HID commits include driver
+fixes through November 23. The Lenovo file history includes recent
+ThinkPad changes, but its relevant source still matches the candidate’s
+preimage exactly. |
 
-- **7.1** kselftest for RTC. Peripheral, and test-only.
-- **7.2** Low churn. The file is mature.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the Gen 11 ITE keyboard. The fix takes
+effect when `CONFIG_HID_LENOVO` is available and the driver binds the
+device. |
+| 8.2 Trigger | Enumeration of the controller with the reported
+descriptor. The failure is deterministic for that descriptor. No timing
+race or unprivileged triggering action is required. Boot and enumeration
+on a physical Gen 11 using this exact checkout were not verified. |
+| 8.3 Severity | **LOW.** The verified defect is a falsely advertised
+input capability. The evidence establishes neither a double radio toggle
+nor a crash, security issue, or data loss. |
+| 8.4 Trade-off | Modest benefit and low, device-specific risk. Removing
+the false capability is worthwhile even where the EC hotkey source is
+unavailable. The main residual risk is the input grouping change when
+the Lenovo driver takes ownership. |
 
-- **8.1 Who is affected.** Anyone running rtc kselftests on 7.3.y,
-  including Android VTS and LKFT-type CI.
-- **8.2 Trigger.** A scheduling stall of more than 1 s during a 30 s
-  loop. That is common on loaded VMs and devices (15–18% of runs on some
-  devices).
-- **8.3 Severity.** Low for the kernel itself, since no runtime
-  behaviour changes. Medium for testing, because false failures hide
-  real regressions and waste triage time.
-- **8.4 Risk/benefit.** Kernel risk is zero (userspace test only). Test
-  risk is negligible: the bound only loosens, by at most `delta_s`. The
-  benefit is real CI noise reduction.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** documented hardware behavior, exact
+device match, existing driver convention, satisfied prerequisite, clean
+application, successful object build, and passing mapping checks.
+**Against:** low severity, limited hardware reach, and possible
+regrouping of other collections. **Unresolved:** physical input layout
+after binding on v7.3.6 and end-to-end enumeration with this tree’s
+available board support. |
+| 9.2 Stable criteria | **1. PASS** — code inspection, object
+compilation, and four mapping checks support correctness, with hardware-
+test limits stated above. **2. PASS** — userspace is offered a key
+source that cannot produce the key. **3. FAIL** under the severe-failure
+criterion — the demonstrated impact is low. **4. PASS** — 14 additions
+in one driver. **5. PASS** — no new feature or API. **6. PASS** —
+applies to v7.3.6 without modification. |
+| 9.3 Exception | **Device-specific hardware quirk** in an existing
+driver. The local stable rules explicitly include hardware quirks among
+qualifying fixes. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Include the HID quirk. Its standalone effect on this
+tree is to suppress a false capability whenever the matching keyboard
+enumerates. That effect needs no additional platform-driver backport. |
 
-**For:**
-- Fixes a false failure that is documented and widespread.
-- Acked and applied by the maintainer.
-- 11 lines, applies cleanly, and the code exists here unchanged since
-  2022.
-- No kernel risk.
-- Stable trees routinely take selftest fixes like this, since kselftests
-  are run against stable.
+### Verification
 
-**Against:**
-- It doesn't fix a kernel bug.
-- It only partly fixes the flakiness (the suspend and preemption-window
-  cases remain), but it is never worse than the current code.
-
-**Stable rules:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS: the assertion can only
-loosen; it runs in Android VTS |
-| 2 | Fixes a real bug | PASS: a real test bug causing false failures |
-| 3 | Important issue | FAIL in the strict sense (no crash or
-corruption); test-infrastructure category |
-| 4 | Small and contained | PASS: +9/−2 in one test function |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: clean apply verified |
-
-**Exception category:** effectively a test fix, comparable to a build or
-doc fix, with zero runtime risk.
-
-## Verification
-
-- [Phase 1] Read the commit message and tags. Found the author SoB, the
-  maintainer SoB and `Link:`. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: +9/−2 in one test function. I checked that `delta_s >=
-  0` makes the new assertion no stricter than the old one.
-- [Phase 3] `git blame`: the loop lines come from 2aaa36e95ea58. `git
-  describe --contains` places it in the 2022-05 kselftest pull, and it
-  is in this tree.
-- [Phase 3] `git log 82e7babfb39fc..origin/master --
-  tools/testing/selftests/rtc/`: three later skip-handling commits, none
-  of them a follow-up.
-- [Phase 3] `git merge-base --is-ancestor 82e7babfb39fc HEAD`: not in
-  the tree. It is in `origin/master` (next-20261020).
-- [Phase 4] `b4 dig -c 82e7babfb39fc` and a lei fetch of all 8 thread
-  messages: v1 on 04-30, pings, the Alexandre ack on 06-15, the RESEND
-  on 09-29, Sashiko's two notes, and "Applied" on 10-19. The Android VTS
-  failure rate (15–18%) comes from the author's RESEND note.
-- [Phase 4] lei search of lore/stable for `date_read_loop`: 0 matches.
-- [Phase 5] `git grep` for `clock_gettime`/`CLOCK_MONOTONIC` in
-  `selftests/rtc`: none in this tree.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The local code matches the
-  pre-image, `git apply --check` succeeds, and `<time.h>` is already
-  included.
-- UNVERIFIED: I did not build or run the modified test on this tree.
+- **Phase 1:** Located the exact subject on `origin/master` and read the
+  commit object, body, and trailers. `git describe HEAD`, `git rev-parse
+  HEAD`, and the top-level Makefile agreed on the target tree.
+- **Phase 2:** Compared the preimage and postimage blobs, inspected all
+  three zero-context hunks, and checked `--numstat` and `--check`.
+  Confirmed one file, `+14/−0`, with no whitespace errors.
+- **Phase 3:** Ran line-limited blame, path-limited file and author
+  histories, release-tag ancestry checks, and `git merge-base --is-
+  ancestor` against `HEAD`. These established the generic mapping’s
+  history, the older Yoga’s different ID, and the presence of
+  `39e8e085710a`.
+- **Phase 4:** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after the tool rejected combining those modes. Read the standalone
+  thread, both v2 postings, the build-robot replies, and the EC series.
+  Direct web fetches failed, but `b4` recovered the primary threads.
+  Stable-list searches did not establish an independent nomination or
+  objection.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body reads traced device matching, probe, mapping, registration, and
+  evdev capability queries. An isolated test of the exact new helper
+  returned `-1` for radio and `0` for keyboard, consumer control, and
+  system control.
+- **Phase 6:** Compared the local driver blob with the candidate parent,
+  ran `git apply --check`, and compiled the patched object with the
+  local x86-64 build configuration in a temporary directory. Checked the
+  Gen 11 DTS and EC paths and their introducing commits against `HEAD`.
+  Neither is present. The repository driver source was left untouched.
+- **Phase 7:** Checked `MAINTAINERS`, HID Kconfig and Makefile entries,
+  and the latest 20 HID and Lenovo-file commits.
+- **Phase 8:** Compared generic and Lenovo probe behavior, the per-
+  application grouping condition, and the empty-input check. The target
+  device was absent from the host HID inventory. There was no physical
+  Gen 11 runtime test.
+- **Phase 9:** Checked the recommendation against the local stable
+  rules. It rests on the verified HID behavior and the hardware-quirk
+  exception. Delivery of a working EC hotkey on this checkout is outside
+  the demonstrated benefit.
 
 **YES**
 
- tools/testing/selftests/rtc/rtctest.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/hid/hid-lenovo.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
-index edc97bbd6a1a7..3588dacf41ffd 100644
---- a/tools/testing/selftests/rtc/rtctest.c
-+++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -116,6 +116,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
- 	long iter_count = 0;
- 	struct rtc_time rtc_tm;
- 	time_t start_rtc_read, prev_rtc_read;
-+	struct timespec prev_mono, cur_mono;
+diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
+index 3976d7b53b14b..617bba6626592 100644
+--- a/drivers/hid/hid-lenovo.c
++++ b/drivers/hid/hid-lenovo.c
+@@ -476,6 +476,16 @@ static int lenovo_input_mapping_x1_tab_kbd(struct hid_device *hdev,
+ 	return 0;
+ }
  
- 	if (self->fd == -1 && errno == ENOENT)
- 		SKIP(return, "Skipping test since %s does not exist", rtc_file);
-@@ -126,25 +127,31 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
- 
- 	rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
- 	ASSERT_NE(-1, rc);
-+	clock_gettime(CLOCK_MONOTONIC, &prev_mono);
- 	start_rtc_read = rtc_time_to_timestamp(&rtc_tm);
- 	prev_rtc_read = start_rtc_read;
- 
- 	do  {
- 		time_t rtc_read;
-+		time_t delta_s = 0;
- 
- 		rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
- 		ASSERT_NE(-1, rc);
-+		clock_gettime(CLOCK_MONOTONIC, &cur_mono);
- 
- 		rtc_read = rtc_time_to_timestamp(&rtc_tm);
-+		delta_s = cur_mono.tv_sec - prev_mono.tv_sec;
++static int lenovo_input_mapping_yoga7x_g11_kbd(struct hid_device *hdev,
++		struct hid_input *hi, struct hid_field *field,
++		struct hid_usage *usage, unsigned long **bit, int *max)
++{
++	if (field->application == HID_GD_WIRELESS_RADIO_CTLS)
++		return -1;
 +
- 		/* Time should not go backwards */
- 		ASSERT_LE(prev_rtc_read, rtc_read);
--		/* Time should not increase more then 1s at a time */
--		ASSERT_GE(prev_rtc_read + 1, rtc_read);
-+		/* Time should not increase more then elapsed time + 1s */
-+		ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
- 
- 		/* Sleep 11ms to avoid killing / overheating the RTC */
- 		nanosleep_with_retries(READ_LOOP_SLEEP_MS * 1000000);
- 
- 		prev_rtc_read = rtc_read;
-+		prev_mono = cur_mono;
- 		iter_count++;
- 	} while (prev_rtc_read <= start_rtc_read + READ_LOOP_DURATION_SEC);
++	return 0;
++}
++
+ static int lenovo_input_mapping(struct hid_device *hdev,
+ 		struct hid_input *hi, struct hid_field *field,
+ 		struct hid_usage *usage, unsigned long **bit, int *max)
+@@ -510,6 +520,8 @@ static int lenovo_input_mapping(struct hid_device *hdev,
+ 	case USB_DEVICE_ID_LENOVO_X1_TAB2:
+ 	case USB_DEVICE_ID_LENOVO_X1_TAB3:
+ 		return lenovo_input_mapping_x1_tab_kbd(hdev, hi, field, usage, bit, max);
++	case I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD:
++		return lenovo_input_mapping_yoga7x_g11_kbd(hdev, hi, field, usage, bit, max);
+ 	default:
+ 		return 0;
+ 	}
+@@ -1568,6 +1580,8 @@ static const struct hid_device_id lenovo_devices[] = {
+ 		     USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_X13_TAB) },
+ 	{ HID_DEVICE(BUS_I2C, HID_GROUP_GENERIC,
+ 		     USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_KEYBOARD) },
++	{ HID_DEVICE(BUS_I2C, HID_GROUP_GENERIC,
++		     USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD) },
+ 	{ }
+ };
  
 -- 
 2.53.0
