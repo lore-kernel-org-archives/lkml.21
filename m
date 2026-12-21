@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879877;
-	b=Xvy+1Ew9/Yx5qjUzeKvFDLVVVU0STFJ8N1Q2EaeCxy/iMupliLM31iRw8nAvPzSPOgZz
-	 XceUBPZ2plbPqDKttYJbkOcJEb3xJYVIKFEOO6NEsvzUgM+k7jWUtEB56MqA7u0E4gbtb
-	 aLbMM1s/+bNVq5MZZlA3DXYyG/8HEGTid0SWcS3QW2c0e/T+7uLLgr3LDqoaY5z4wsFJl
-	 8tz5nAsoPJN1R/p3Hrgm+r24pkgoUvCwoeEV3SohDrmg43ylSXvaOHOAgUYTN2KhejeqT
-	 YZEgDOn+RAE4Odb6AbNeZ4RiNhwLkfHTaiSQLk0UHpWFtgQf9GjSyXdLufUjRbalqqQ==
+	t=1797879909;
+	b=0q19ePSlkc3VQSfIOYOsC9tmPFlO/5Fs7+tGUYcfRbJzHCTyhQyFwQE/F9hM6rJCKjRN
+	 iWH7iTMge+cFl//AkeNtQnlBLgr5fwLLaTYpaAFOCVX/n1Oezx9olfXsnxdrBLytL1wzI
+	 ZwNWywZ+jH01I4uKVVb2TSIoONOTJu9MFN33iJBuncuIg2vvadSoPDltZ/2u21OcZLsX7
+	 zVtB4lWiPtNCPsALMhrg+n2Kq+JNmwp3fI0+o3/pl5tBYTeXqIq7ynwdhW0ZIRIhy/OZ4
+	 JgWLe/1Cr6Le7OIquZRL5TDiAT8+/AYCrfiG5BeWNkyqcidJ4g6Ut6Bhy5Yg4n5Pavg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879877;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HtthD29znsgd5T2aSKgQ693LKl1P8zXOvtD1/gMMsGs=;
-	b=BZrUbQFqeqAzEcNAn7s98hQszdAmqAugFqyfeV7nW3PqvKzZyeCRCBTNaLf/ab6mk8+D
-	 nzFVL1loJzc91k65ZolGUpJGEDzVgMeZoavUkjxGhZOvv3Tg9Ai31crupFiTzwt5VNW8t
-	 kJ0vv537uaYP2dtp15bf0DFhkCG6F3Qsk7LQoBSKH+8ELPm+fz3dQaPz9L/OhqKUZfJbG
-	 7cA2sfSra6HiEbjnuUBqT6gbpswjkGloYoT6mc1a4GugQmhvbCVUJjoH9XksOCRarVJHY
-	 fOROOJP0oIi1AkfrxSgHieOsQfHz4zPIPP+iSWWRLx5c0tUahLqVm2Txg8TvOifSjUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879909;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=Tgs8QImguIAAxvCcLfX3QcoWsWzh8Hxi3vTZPf4zQHw=;
+	b=IexnUtck0x/wPgdnux9mwaRdnPy3hDF8n5bGEEfMVIK4MhLPVH4lxKw/59SjGTujc1Bc
+	 CZnNY01JUZYUSGSw1IpN626gIRpdT2fNqu+9FF1C4OFb0gT0HorpNIfESUl9QSKgg7kv0
+	 KZmGDClrSuXI6YNA1EW57Dw9JLKU0viOgGU0mixaDDmIYEgiksT94kLYTfoEAGed+sIhI
+	 pqsOpdiYvsrbGlnxwf8DB6siCrpX7bWH+qBac0pGTudOZYgYu354lkuK3eit8ZlcUBnqL
+	 DPYKnkS5/0EqzB3tvm4uVG9kRA70EoL/+kyOqYoRGlM7fGVYl/HJKGGmReoAy1aZ1aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OK20s6N4;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C959606AB39;
-	Mon, 21 Dec 2026 19:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C959606AB39
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RcAGmDoE;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B1606AB39
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B1606AB39
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OK20s6N4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=HtthD29znsgd5T2aSKgQ693LKl1P8zXOvtD1/gMMsGs=;
-	b=OK20s6N4GlhVdSF+eUq/dQAprTm+AYy1dc8A/aak6TIY+8mV1b8syINtzdOTJ/
-	4aIkgkmK52ukk/f1CeLYBXw/jegOwSDQi6G5S/9Xk6Ww3+5EQ53gC4Y5Q2ZlGJUD
-	I2jWCq9IHnNkrG4wPaLoze0FSKAaadKIzvORqGC3nF2Cw=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBHPRg6eClrOaiLAA--.36537S2;
-	Tue, 22 Dec 2026 03:04:26 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wD3_1s3eClriq8yAQ--.47680S2;
-	Tue, 22 Dec 2026 03:04:24 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Neill Kapron <nkapron@google.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] usb: gadget: max3420_udc: do not hold udc->lock across kthread_stop()
-Date: Tue, 22 Dec 2026 03:04:23 +0800
-Message-ID: <179787986387.243262.892579999336965583@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RcAGmDoE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797879907;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Tgs8QImguIAAxvCcLfX3QcoWsWzh8Hxi3vTZPf4zQHw=;
+	b=RcAGmDoEkOYJxSYa/mqEi9C1Kl2LFZ2/89inWrRqvCTWPJ003h9DsYwWTa9CT3u5pCAmBL
+	pJp8vpr2aU+zRybfqnh9osaN2lqfUSYegaHPLNTSuzKBZbe6Nn/IyZJgXj+dpD9adleh1u
+	hYc9p6Gj7R+i2QkSHd6tEDNECIOw9nY=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-231-8jL-74ceO4-Jn6fvn2MEeA-1; Mon,
+ 21 Dec 2026 19:05:00 +0000
+X-MC-Unique: 8jL-74ceO4-Jn6fvn2MEeA-1
+X-Mimecast-MFC-AGG-ID: 8jL-74ceO4-Jn6fvn2MEeA_1797879898
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CBD7F1800366;
+	Mon, 21 Dec 2026 19:04:58 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6F9791800488;
+	Mon, 21 Dec 2026 19:04:57 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] KVM: Uaccess hardening for 7.5
+Date: Mon, 21 Dec 2026 20:04:55 +0100
+Message-ID: <20261221190455.223281-1-pbonzini@redhat.com>
+In-Reply-To: <fe852e0c-2969-4f60-9f90-a49e46a62447@redhat.com>
+References: <20261216042525.65520-1-seanjc@google.com> <20261216042525.65520-7-seanjc@google.com> <CABgObfYcFxejfqmJ7WT457b5_iLgFNqKggrEBe9_fLmeCKZYYg@mail.gmail.com> <aylmoP_8pokydSvB@seanjc-mac.roam.internal> <fe852e0c-2969-4f60-9f90-a49e46a62447@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,80 +79,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBHPRg6eClrOaiLAA--.36537S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7WrWkWFyfKr4xtF1UKw4xtFb_yoW8Zw4kpF
-	WxG3yrJr48Zryv9a1xGw4DZr48G397WryDGFy3KayI9w15uay3JryxAF9avF40kFW3ArsF
-	qF1aqrWrAr4vkFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
-	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUEbAAAsc
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-max3420_remove() acquires udc->lock with spin_lock_irqsave() and calls
-kthread_stop(udc->thread_task) while holding that spinlock.  Calling
-kthread_stop() in atomic context is invalid because it sleeps waiting for
-the kthread to exit, and it deadlocks whenever max3420_thread() attempts
-to acquire udc->lock (in max3420_start(), spi_max3420_rwkup(), or when
-re-enabling IRQs).
+On Mon, 21 Dec 2026 20:01:43 +0100, Paolo Bonzini wrote:
+>> The resolution in kvm/queue is wrong.  Looks like you clobbered the changes from:
+>> 
+>>    fca5e4804655 ("KVM: Set mn_active_invalidate_count when the VM's mm is released")
+>>    fd00a80aa395 ("KVM: WARN if there are in-flight memslot updates when a VM's process exits")
+>
+> Yes, I did.  It is fixed now (generally I do check against linux-next 
+> after finishing the pulls, but this time I just wanted to get a test 
+> kernel and it was late on Friday...).
 
-Remove the spin_lock_irqsave(&udc->lock, flags) and
-spin_unlock_irqrestore(&udc->lock, flags) around kthread_stop().
-usb_del_gadget_udc() has already unregistered the gadget before
-kthread_stop() is called, and udc->thread_task is set once during probe
-and never modified afterward.
+Here is the diff between the incorrect resolution and the correct one, FWIW:
 
-Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
-
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/usb/gadget/udc/max3420_udc.c | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/max3420_udc.c b/drivers/usb/gadget/udc/max3420_udc.c
-index 6dbea43022a7..4779d9c74d55 100644
---- a/drivers/usb/gadget/udc/max3420_udc.c
-+++ b/drivers/usb/gadget/udc/max3420_udc.c
-@@ -1296,15 +1296,10 @@ static int max3420_probe(struct spi_device *spi)
- static void max3420_remove(struct spi_device *spi)
- {
- 	struct max3420_udc *udc = spi_get_drvdata(spi);
--	unsigned long flags;
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 9b86c9eb227c..93bd8526ba8e 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -1376,11 +1376,16 @@ static void kvm_destroy_vm(struct kvm *kvm)
+ 	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
+ 	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
+ 	 */
+-	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+-	if (kvm->mn_active_invalidate_count)
+-		kvm->mn_active_invalidate_count = 0;
+-	else
+-		WARN_ON_ONCE(kvm->mmu_invalidate_in_progress);
++	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
++
++	/*
++	 * Squash the invalidate count so that arch code can update memslots
++	 * as part of VM destruction.
++	 *
++	 * TODO: Drop this once KVM x86 no longer relies on setting internal
++	 *       memslots to munmap() the corresponding VMAs.
++	 */
++	kvm->mn_active_invalidate_count = 0;
+ 	kvm_destroy_memslots(kvm);
  
- 	usb_del_gadget_udc(&udc->gadget);
- 
--	spin_lock_irqsave(&udc->lock, flags);
--
- 	kthread_stop(udc->thread_task);
--
--	spin_unlock_irqrestore(&udc->lock, flags);
- }
- 
- static const struct of_device_id max3420_udc_of_match[] = {
+ 	kvm_arch_destroy_vm(kvm);
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+
+Commit dac9b004693f68b02a2848ead4a70c190233fdb2 is now at kvm/next too,
+not just queue.
+
+Paolo
 
