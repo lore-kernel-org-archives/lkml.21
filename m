@@ -1,67 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873677;
-	b=c7zWSA73Zb1LMvsXdc+9MvjVrwWmUb6zLef+2V/MngT/0p9IQ1YPPYz6v0LZBdUQEUMZ
-	 yZXwBUpw/+jevahA63qToy5rxwSR40kfG57hdE5qWjAKuVogY4J1tqTCEfIZ0o9seOrKA
-	 XsycPF30Kxy0/Pdp0cegyfuv7YGC1YKe/n/FpIQvUdPgeMTkk8kRWr9Dvw9GpAjJziliV
-	 L2ApGs+qEbm9oDXkvs+1k7ivzKV6oaqzZB8hDd/Rp38ncCD9HLYnBONmd4H+6iaM6r0mh
-	 qFY5cwogtI1jy1jui9SorIhEpE0qXZr/+6sTPCoqgEAL4vsywFPMFc6Gst6o7snYBxA==
+	t=1797873668;
+	b=hIXC+r3+CWtLyK7pYRsKVPvDOkwPOU+nnW1j8yJJut9SRCEaBtPavjiBUkBdpNclkU4z
+	 z+85yfN5h4w8UzpJczT34pyandepH17DGfMO80lNOqwdn1QINe1YiJ4lm+ZoCHaHsLIaG
+	 RihNVmHC/+3SxaRkDGr9nS/BdYH1KoKbUDrbG2m753DnqaOGDUWtMFS+eTu/mASqn4lF1
+	 1AZXBkuWVBYmKflg31zjQZ1h5hLkaLCmQq8P8QFKSuqQ2XXGQ+Svv9bVeE3gmqYGBaxAd
+	 unN7ezzLpqQh9V+bSVBsDvF3F8Eq/A2IAhukw+d5kFdjv7mEkqInaWc9QO7Z87MBIHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
-	b=O4Jq1L+CC25vt8ND/TgWqc8HJhGVXEOOFAcoCj3sJi8FKiux+W1RMMwIAhzDeRjaniWE
-	 OIvoi+qGqd3hstvfycg3eUgNXiVQmjSSG+PUBL1QFrcfX8eYn+2XZiGB62nFTNUQjztXT
-	 Obyhmoaof+CKq0VSVN8zfIHyKRL+AGnqjx4ceyt65XsZw1VNCnUzozgyqXXMq34GEV20P
-	 2b/Em/ogMWdAYhH08saxMaHJ/Bg9aB8LdkdzF2cspG0gsBT2u29+XZWc75Yz6B6jnnvHv
-	 cngxNrE8lYpSdG5QsTbeujheM0DNjwQdTNTPow92c3YGD7B/15rzihPnVr+SWI7dXnw==
+	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
+	b=SVAyLJ3nGazFCEARTe4C833piT91vSc8jWBSLN594aAcE0UKl6uTfYbrBEfOBjcAJmKk
+	 uzv3qu2QVXmORjRQUtyuu90ZwLJk8KuEAJyQEPth4OlgJLErc4K0bxbqnluCmOS9aFPcB
+	 1o3kJDRFHYldE4/6Arb5lPdWV+OEaLWkUof5raW8KA3Smta8Id9opZkAg3LxtDWzodxiX
+	 L14z8UyEcWwGw8a223dB9fGGOr7ov9Yb4uXVJCwoRtjYvLedYWDbvQOdiNI1Qjv6oH7q1
+	 ILk/2/UQeAkvONH0UP74M2Sm3wSjRoFeXYYgCF1sL3RGP78938Ua/xc2mBH5hmd3WNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A1B606EB02;
-	Mon, 21 Dec 2026 17:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE22560A0333;
+	Mon, 21 Dec 2026 17:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C161F00AE8;
-	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E211F000DC;
+	Mon, 21 Dec 2026 17:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873676;
-	bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
+	s=k20260515; t=1797873668;
+	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lEGq7XWwYrM25P8tkfnee4rEjuFmfQDX2lttDQC0QYdaoxrolQw0/LMWvJZx/bKV1
-	 iLTL72XYuK5nuIFjEwBEuq2Ro0ekSzgWptuW82F0PKK6ZM6M4YiP4pMLR6ZQ1GSIPx
-	 y2VkZ6TG8HrhnCtXZU/R6XuHIcf3N/KQqiEBQVLkiPFVbtE8Lm8CWnpPmoGYgegZVj
-	 VWlF7L7CA05Ov+bctAK2ia//eRYMqb575/Wbyh4tIigUFCBX5ZztW+J6vwosAammPG
-	 RpCP+d20R7SZbck8INpiP6hx3dMKxL6biVx9Fa5ATgot9WK/UxvfkuGGxK2+VOFQ5s
-	 voyJQ3d71fD0g==
+	b=jpPffOnh2nXg7g0EvtxpXfDDmYgqutPOUkVGnQjkc4cK5FqjKmwq97oOeF0QQHhLd
+	 nhMx1ZhosQTEr0+qZKV7j/A20uMoqjw0A81mnpCa+koGzFySrScjhluKl3ItqjQNSs
+	 FdtDkuGM3vlYhym6BM5g8s2Brj9zmRxoQqiawLy33SKSIKRJIt+5/WyALxJkmVN2+D
+	 cRU6umIsH5UwNGLsoynpkMIihzrbOKpMHfiqsGHeeWP8V6pvd77Y+tXlhMk5Jdbfon
+	 XzjMWMpm99MYPuNrCdIqhbwWq9BSjDN2SVO/H2wtI60pEO+EuecYSvKPmfoQpYrVsV
+	 Oo0TB/23QgVuA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ivan Lipski <ivan.lipski@amd.com>,
-	Jerry Zuo <jerry.zuo@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Chenyu Chen <chen-yu.chen@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Alessio Faina <alessio.faina@canonical.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Honor forced RGB pixel encoding
-Date: Mon, 21 Dec 2026 11:52:55 -0500
-Message-ID: <20261221171316.1184659-260-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/net: skip srv6_end_dt[4/6]_l3vpn_test.sh if vrftable not available
+Date: Mon, 21 Dec 2026 11:52:51 -0500
+Message-ID: <20261221171316.1184659-256-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,341 +75,378 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ivan Lipski <ivan.lipski@amd.com>
+From: Alessio Faina <alessio.faina@canonical.com>
 
-[ Upstream commit 5bfc935af5352b8db7a512c3cb97c9fe76ca0618 ]
+[ Upstream commit 6a64e9d76a794aacbe06f5a3fbf4e5d4542392f7 ]
 
-[Why&How]
-Forcing RGB format via debugfs on a monitor supporting YUV444 is ignored.
+In case iproute2 is older than version 5.11.0, released ~Feb 23, 2021,
+the vrftable support is not available and the tests
+contained in the following 2 test files
+ - srv6_end_dt4_l3vpn_test.sh
+ - srv6_end_dt6_l3vpn_test.sh
+are failing in some kernel backports.
+This is the result of one of those tests in an unsupported environment:
 
-Similarly to YUV format forcing, only use RGB pixel encoding if it is
-specified in the force_yuv_pixel_formats debugfs.
+ ##########################################################################
+ TEST SECTION: SRv6 VPN connectivity test among hosts in the same tenant
+ ##########################################################################
 
-Reviewed-by: Jerry Zuo <jerry.zuo@amd.com>
-Reviewed-by: Leo Li <sunpeng.li@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+    TEST: Hosts connectivity: hs-t100-1 -> hs-t100-2 (tenant 100)    [FAIL]
+
+    TEST: Hosts connectivity: hs-t100-2 -> hs-t100-1 (tenant 100)    [FAIL]
+
+    TEST: Hosts connectivity: hs-t200-3 -> hs-t200-4 (tenant 200)    [FAIL]
+
+    TEST: Hosts connectivity: hs-t200-4 -> hs-t200-3 (tenant 200)    [FAIL]
+
+The test installs a route with the vrftable feature; if this feature is
+not available, the approach taken is to skip the test rather than
+failing it.
+
+Signed-off-by: Alessio Faina <alessio.faina@canonical.com>
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Link: https://patch.msgid.link/20260907100631.1923148-1-alessio.faina@canonical.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `5bfc935af535` to the checked-out **v7.3.6**
-tree. This tree already tries RGB first, which fixes the reported
-symptom whenever RGB validates. The remaining bug is that an explicit
-RGB request still permits a successful YCbCr fallback. Someone testing
-whether a display mode works in RGB can therefore get a successful
-modeset in a different encoding. The candidate closes that path with one
-condition and applies cleanly. [Local encoding
-selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2353)
+**Backport `6a64e9d76a79` to the checked-out Linux v7.3.6 tree.** With
+iproute2 5.5.0, I reproduced four false connectivity failures in each
+selftest. The patch made both scripts return kselftest’s skip code `4`.
+With iproute2 7.3.0, both scripts passed all 18 checks before and after
+the change in the validation runs described below. The patch applies
+cleanly.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`. Verb **Honor**. The stated
-intent is to make stream validation respect an explicit RGB request. |
-| 1.2 Tags | `Reviewed-by` Jerry Zuo `<jerry.zuo@amd.com>` and Leo Li
-`<sunpeng.li@amd.com>`. `Signed-off-by` Ivan Lipski
-`<ivan.lipski@amd.com>` and Chenyu Chen `<chen-yu.chen@amd.com>`.
-`Tested-by` Daniel Wheeler `<daniel.wheeler@amd.com>`. Final `Signed-
-off-by` Alex Deucher `<alexander.deucher@amd.com>`. These are all six
-trailers. |
-| 1.3 Body | The author reports that a monitor advertising YCbCr 4:4:4
-can ignore an RGB request made through debugfs. The body gives no
-affected version, monitor model, or crash trace. The actual debugfs
-filename is singular, `force_yuv_pixel_format`. [Local setter and
-getter](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3198) |
-| 1.4 Hidden fix | This is an explicit correctness fix. The existing
-setter accepts `1` for RGB, and the getter returns that stored value.
-The discrepancy arises when the driver chooses the stream encoding. |
+- **1.1 Record:** Subsystem `selftests/net`, action `skip`. Check
+  whether the environment can install the required SRv6 route before
+  running the End.DT4 or End.DT6 VPN test.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alessio
+  Faina <alessio.faina@canonical.com>`, `Reviewed-by: Andrea Mayer
+  <andrea.mayer@uniroma2.it>`, the `Link` below, and `Signed-off-by:
+  Jakub Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
+  r](https://patch.msgid.link/20260907100631.1923148-1-
+  alessio.faina@canonical.com)
+- **1.3 Record:** Before iproute2 5.11.0, the route parser rejects
+  `vrftable`. Setup continues without the decapsulation routes, and the
+  same-tenant pings fail in both directions for tenants 100 and 200. The
+  original report identifies `5.15.0-139-generic` as the kernel on which
+  the author observed this. The relevant version boundary is in the
+  userspace tool. [Original report and maintainer
+  diagnosis](https://lkml.rescloud.iu.edu/2608.3/06508.html)
+- **1.4 Record:** This is an explicit test-result correctness fix. The
+  existing failure tells the operator that VPN connectivity failed even
+  though setup could never establish the VPN being tested.
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `amdgpu_dm_connector.c`, **+5/−2**. Both
-hunks are in `amdgpu_dm_create_validate_stream_for_sink()`. |
-| 2.2 Hunk behavior | The first hunk documents the RGB override. The
-second extends the RGB-only branch: either a debugfs RGB request or the
-existing DRM `RGB444` request selects `BIT(PIXEL_ENCODING_RGB)`.
-Previously only the DRM property selected that branch. |
-| 2.3 Mechanism | A missing condition let the debugfs request reach the
-automatic fallback mask. The validator tries the encodings in that mask
-and returns the first stream that passes. [Validation
-loop](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2426) |
-| 2.4 Quality and risk | The code change is narrow. If the RGB-only
-branch is reached and every RGB depth fails, validation now fails as the
-override requires. The new comment overstates “always honoured”: an
-`AUTO` request on a 4:2:0-only mode, or a matching explicit DRM YCbCr
-request, can still take an earlier branch. I verified both precedence
-cases. |
+- **2.1 Record:** `srv6_end_dt4_l3vpn_test.sh` and
+  `srv6_end_dt6_l3vpn_test.sh` each gain 21 lines, for **42 additions
+  and zero deletions**. Each gains one shell function and one top-level
+  call.
+- **2.2 Record:** Previously, passing the root, `ip`, and VRF sysctl
+  checks led straight to topology setup. Each new hunk inserts a probe
+  at that point. It creates a temporary network namespace, enables VRF
+  strict mode, brings up a VRF bound to table 100, and tries to install
+  an IPv6 route using the script’s own `End.DT4` or `End.DT6` action.
+  Both branches call `cleanup_ns`. A rejected route exits `4`; a
+  successful probe proceeds to the existing tests.
+- **2.3 Record:** The bug is a missing prerequisite check. An executable
+  `ip` and an available VRF sysctl do not establish that the installed
+  `ip` understands the route syntax. Trying the route also handles
+  versions that parse the feature before advertising it in help.
+  [Maintainer’s explanation](https://lore.kernel.org/netdev/202608280423
+  57.1d6e802448752a8fdff5a485@uniroma2.it/)
+- **2.4 Record:** The fix is contained and checks the operation both
+  tests need. Its principal weakness is diagnostic precision. **Any**
+  error from the probe’s route addition becomes a skip, including a
+  genuine kernel route-installation regression. The command suppresses
+  its error output. Packet-forwarding failures after a successful probe
+  still reach the existing assertions.
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `0b0ff65d3ca1` introduced the encoding
-mask and DRM-property RGB branch. `664431d20317` then exposed RGB
-through the unified debugfs control and wired in the YCbCr choices while
-omitting RGB. The latter commit is present by `v7.3-rc1` and is an
-ancestor of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
-the introducing commit identified from blame and its diff. Its setter
-explicitly documents `1=RGB`. |
-| 3.3 Related history | Local commit `106b4a2a78b2` moved RGB ahead of
-YCbCr 4:4:4. Its diff changes only the iteration order. Its commit
-message explicitly says the other encodings remain available when RGB
-fails. |
-| 3.4 Author | Ivan Lipski also authored both the mask refactor and the
-unified debugfs control. Leo Li, one of the candidate’s reviewers, is a
-listed AMD Display Core maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:1112) |
-| 3.5 Prerequisites | The connector field, RGB enum, DRM property, and
-mask branch all exist locally. The committed patch applies independently
-of its mailing-list batch. |
+- **3.1 Record:** Blame attributes both the unguarded route commands and
+  the original prerequisite checks to Andrea Mayer’s `2195444e09b4` for
+  DT4 and `2bc035538e16` for DT6. Both first appeared in the v5.11
+  development cycle and are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. The two introduction
+  commits were verified independently through blame, their diffs, and
+  ancestry.
+- **3.3 Record:** Relevant local changes include `7844ec21a915` for
+  kselftest skip codes, `7b2d941c81bc` and `792cd1dbc8a2` for unique
+  namespaces, and `3f68f59e9593` for using `setup_ns` in SRv6 tests. The
+  candidate is a standalone patch.
+- **3.4 Record:** Faina previously fixed the sibling End.DT46 selftest’s
+  iproute2 prerequisite in `6217246bc5bf`. Mayer authored both tests
+  under review and is their listed SRv6 maintainer. [Local MAINTAINERS
+  entry](/home/sasha/linux-cve/MAINTAINERS:19230)
+- **3.5 Record:** Both scripts already source `lib.sh`, which supplies
+  `setup_ns`, `cleanup_ns`, and `ksft_skip=4`. No prerequisite backport
+  is needed. [Namespace helpers](/home/sasha/linux-
+  cve/tools/testing/selftests/net/lib.sh:189)
 
-## Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list review
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` returned archive errors. The
-archived original is Chenyu Chen’s September 8 posting, patch **33/66**.
-It added a separate RGB branch; the committed version folds the check
-into the existing DRM RGB branch. The archived patch has zero direct
-replies. I found one posted revision and could not establish a complete
-revision history. [Original patch](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150969.html) · [Thread and
-headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
-| 4.2 Recipients and testing | The patch went to `amd-gfx`, with display
-maintainers Harry Wentland and Leo Li copied. Wheeler reported testing
-the series on two APU and two discrete-GPU systems. He described manual
-and automated testing without identifying a forced-RGB-specific test
-result. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) · [Test
-report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | The author’s posting is the direct symptom report.
-The number of affected users is unknown. A separate distribution report
-requested the unified control to compare RGB and YCbCr during HDMI
-diagnosis. That establishes a practical use for the control; the report
-does not identify this candidate as fixing its color problem. [Author’s
-report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150969.html) · [Distribution
-report](https://github.com/ublue-os/bazzite/issues/5756) |
-| 4.4 Series | Patches 32 and 34 concern an optional UCLK control and
-Replay residency. Neither supplies code this fix needs. [Series
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
-| 4.5 Stable discussion | I found no candidate-specific stable
-nomination, objection, or exclusion rationale in the accessible results.
-Direct stable-archive searches failed, so this finding is incomplete and
-carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched v3 by patch ID. The threads establish
+  three revisions. V1 checked help text and included DX4/DX6. Mayer
+  identified the parser-versus-help distinction and explained why the DX
+  tests were outside scope. V2 probed a real route in the two DT tests.
+  V3 corrected the subject and commit message. Mayer reviewed v3. I
+  found no outstanding objection or reviewer stable nomination in those
+  threads. [V1 discussion](https://lore.kernel.org/netdev/20260824091537
+  .2305107-1-alessio.faina@canonical.com/) · [V2 review](https://lore.ke
+  rnel.org/netdev/20260904202546.a888aad9efbbf113aa1db900@uniroma2.it/)
+  · [V3 review](https://lore.kernel.org/netdev/20260909152418.b94e314757
+  b1a88dd5400b17@uniroma2.it/)
+- **4.2 Record:** Original recipients included Mayer, Kicinski, David
+  Miller, Eric Dumazet, Paolo Abeni, Shuah Khan, Simon Horman, and the
+  netdev, linux-kselftest, and linux-kernel lists. Mayer supplied the
+  recorded review.
+- **4.3 Record:** Faina supplied the route-parser error and packet-loss
+  output, then reported testing the proposed route probe with multiple
+  iproute2 versions. The discussion documents one reporter. [Bug
+  report](https://lore.kernel.org/netdev/ao7S04LkWVXAQpgq@cicciput/) ·
+  [Author’s probe
+  results](https://lore.kernel.org/netdev/apbe0PAvaes977l-@cicciput/)
+- **4.4 Record:** V3 contains one patch. The earlier End.DT46 change is
+  related precedent and supplies no code dependency.
+- **4.5 Record:** Searches of the stable archive by subject and by
+  script name plus `vrftable` found no matching stable-specific
+  discussion. That search result carries no weight in the technical
+  verdict.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code paths
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | The sole modified function is
-`amdgpu_dm_create_validate_stream_for_sink()`. |
-| 5.2 Callers | Its three production callers are connector mode
-validation, `dm_update_crtc_state()` during atomic modesetting, and
-`pre_validate_dsc()` during MST display-stream-compression checks. The
-local KUnit caller exercises the null-state exit. [Mode
-validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2526) ·
-[Atomic modeset](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5444) · [MST
-check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1841) |
-| 5.3 Callees | `create_stream_for_sink()` passes the selected encoding
-into the stream timing. The loop calls `dc_validate_stream()`, checks
-the MST port when applicable, then checks the context and requested DRM
-color format. It releases rejected streams before trying the next
-candidate. [Timing assignment](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:908) ·
-[Validation and release](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2443) |
-| 5.4 Reachability | A debugfs write stores the request. A subsequent
-DRM atomic modeset reaches the helper through `amdgpu_dm_atomic_check()`
-and `dm_update_crtc_state()`. With the DRM property at `AUTO`, the final
-color-format check accepts a validated YCbCr stream. [Atomic
-ioctl](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1766) ·
-[Color-format check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2239) |
-| 5.5 Similar patterns | The adjacent 4:2:0, 4:2:2, and 4:4:4 branches
-already read `force_yuv_pixel_format` and can select a single encoding.
-RGB was the omitted case. |
+- **5.1 Record:** The only new function is
+  `test_vrftable_supp_or_ksft_skip()`, defined separately in each
+  script.
+- **5.2 Record:** Each definition has one caller, at script startup
+  after the VRF sysctl check. Both scripts are registered in the network
+  selftest `TEST_PROGS` list. [Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/net/Makefile:94)
+- **5.3 Record:** The probe calls the existing namespace helpers and
+  `ip`. On the original path, `setup()` calls `setup_vpn_config()` four
+  times. Each installation of the decapsulation route is unchecked, and
+  execution continues to the routing-rule setup. [DT4
+  route](/home/sasha/linux-
+  cve/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh:295) · [DT6
+  route](/home/sasha/linux-
+  cve/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh:305)
+- **5.4 Record:** The observed failure path is `host_vpn_tests()` →
+  `check_and_log_hs_connectivity()` → `check_hs_connectivity()` →
+  `ping`. `log_test()` records the unexpected ping status and sets the
+  script result to `1`. This path runs when an operator or test runner
+  invokes the selftest.
+- **5.5 Record:** `srv6_encap_lookup_l3vpn_test.sh` already probes route
+  installation in a temporary namespace. The DT46 sibling checks `ip`
+  help for its particular action. The maintainer explained why that help
+  check would incorrectly skip supported DT4/DT6 environments. [Existing
+  route probe](/home/sasha/linux-
+  cve/tools/testing/selftests/net/srv6_encap_lookup_l3vpn_test.sh:966) ·
+  [DT46 check](/home/sasha/linux-
+  cve/tools/testing/selftests/net/srv6_end_dt46_l3vpn_test.sh:539)
 
-## Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The local RGB-only condition still checks just the DRM
-property. [Local condition](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2371) |
-| 6.2 Apply check | `git apply --check --verbose` passed. Both hunks
-matched at a 22-line offset. No backport edits are needed. |
-| 6.3 Equivalent fixes | The local RGB-first change handles the case
-where RGB succeeds. If RGB fails, the local mask still permits YCbCr. No
-equivalent fix was found in the connector history or current code. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. Both unguarded route commands are present.
+- **6.2 Record:** The local script blob IDs match both patch preimages
+  exactly. `git apply --check --index` succeeded. No adjustment is
+  required.
+- **6.3 Record:** Inspection of the scripts and their path-limited
+  history found no equivalent guard. The related DT46 fix covers a
+  separate script.
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The code is in AMD
-Display Core’s DRM connector and modeset validation path. |
-| 7.2 Activity | The last 20 local display commits include connector,
-HDMI/DP, clock, and writeback fixes. Blame dates this particular
-omission to the introduction of the unified control. |
+- **7.1 Record:** Network kselftests, SRv6/VRF. I rate this **IMPORTANT
+  for network validation**, with the direct impact confined to the two
+  test programs.
+- **7.2 Record:** The last 20 commits under
+  `tools/testing/selftests/net/` show active test development and fixes.
+  The narrower history of these two files shows their last local change
+  was the May 2025 namespace-helper conversion.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | AMD Display Core users who explicitly use the per-
-connector debugfs override. The driver builds the debugfs object under
-`CONFIG_DEBUG_FS`. [Build rules](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/Makefile:58) |
-| 8.2 Trigger | A writer sets RGB, then a mode is validated for which
-RGB fails and an eligible YCbCr encoding passes. A constrained link can
-distinguish the encodings: the driver’s TMDS clock calculation halves
-the pixel clock for 4:2:0. The debugfs file is `0644` and the default
-debugfs root is `0700`, so an ordinary unprivileged user cannot set the
-override under default permissions. Trigger frequency is unknown. [Link
-calculation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:39) · [File
-permissions](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3878) ·
-[Mount default](/home/sasha/linux-cve/fs/debugfs/inode.c:33) |
-| 8.3 Severity | **MEDIUM for display diagnosis.** A successful modeset
-can give a false answer to “does this mode work in RGB?” The evidence
-establishes an encoding-selection error. It establishes no crash,
-security exposure, or data corruption. |
-| 8.4 Benefit and risk | Benefit is concrete for people diagnosing
-display links. Regression risk is low and confined to explicit RGB
-requests. In a compiled comparison of the local mask code before and
-after the patch, 224 of 3,600 synthetic input combinations changed.
-Every difference removed YCbCr alternatives from a forced-RGB request. |
+- **8.1 Record:** The affected users are people and CI systems running
+  these two selftests with an `ip` binary that cannot install the
+  required route.
+- **8.2 Record:** The failure is deterministic in the reproduced
+  environment. The scripts require effective UID 0. I exercised them
+  from an unprivileged host account mapped to root inside isolated user,
+  mount, and network namespaces.
+- **8.3 Record:** **MEDIUM for validation.** With Ubuntu iproute2 5.5.0,
+  each original script’s setup rejected all four decapsulation routes,
+  and all four same-tenant checks failed. Both patched scripts returned
+  `4` and left no named namespaces. With iproute2 7.3.0, both suites
+  passed **18/18** before and after the patch using the timing
+  adjustment recorded below.
+- **8.4 Record:** The benefit is reliable interpretation of a
+  demonstrated stable-test failure. Regression risk is low and confined
+  to test coverage. The main trade-off is that an unexpected route-
+  installation error can also produce a skip.
 
-## Phase 9 — Decision
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The existing interface promises RGB forcing, the local
-tree still permits silent fallback, and the reviewed fix applies
-cleanly. The principal limitation is reach: RGB-first ordering already
-handles ordinary RGB-capable modes. The comment also overstates
-precedence. A targeted physical-display result for this checkout remains
-unverified.
-
-**9.2 Record:** I applied the six criteria against the checked-out
-tree’s rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** Evidence for inclusion is the reproduced false
+  failure, correct skip result, successful supported-tool runs,
+  maintainer review, and exact applicability. The evidence against is
+  the probe’s broad treatment of route errors. Runtime verification used
+  the host kernel `7.3.4+deb14-amd64`; the source and applicability
+  checks used the requested v7.3.6 checkout.
+- **9.2 Record:** The six requested criteria are assessed against the
+  checkout’s [stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | One additional predicate,
-two reviewers, series hardware testing, and a local before/after mask
-test. |
-| Real user-facing bug | **PASS** | The control accepts and reports RGB
-while the validator can accept another encoding. |
-| Important issue | **PASS** | A false success defeats the purpose of an
-explicit display diagnostic. This meets the documented functional-bug
-criterion at moderate severity. |
-| Small and contained | **PASS** | One function, +5/−2, including the
-comment. |
-| No new feature or API | **PASS** | The file, accepted RGB value, and
-RGB-only validation path already exist. |
-| Applies locally | **PASS** | Both upstream hunks passed the local
-apply check. |
+| Obviously correct and tested | PASS | Exercised both skip and proceed
+paths with real `ip` binaries. |
+| Fixes a real bug affecting users | PASS | Reproduced the reported
+parser errors and eight false connectivity failures. |
+| Important issue | PASS | Repeated false failures invalidate the
+affected stable validation results. Severity is medium. |
+| Small and contained | PASS | 42 added lines in two shell tests. |
+| No new feature or API | PASS | The only additions are test
+prerequisites. |
+| Applies to the local tree | PASS | Exact preimage matches and
+successful indexed apply check. |
 
-**9.3 Record:** No exception category is needed. This is a functional
-correction to an existing driver control.
+- **9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+  documentation exception applies.
+- **9.4 Record:** The demonstrated improvement in test accuracy
+  outweighs the limited risk of a false skip.
 
-**9.4 Record:** Backport the committed patch as written to v7.3.6. Its
-benefit is that a successful validation can no longer silently fall back
-from RGB on the affected branch.
+### Verification
 
-## Verification
-
-- **Phase 1:** Matched the supplied subject and blob IDs to
-  `5bfc935af535`. `git show` confirmed the author, body, six trailers,
-  and committed diff. The local debugfs table confirmed the filename.
-- **Phase 2:** Compared the preimage and postimage blobs, counted the
-  changes, and read the full local function, including earlier branches
-  and the fallback loop.
-- **Phase 3:** Ran line-limited `git blame` on local `HEAD` and the
-  candidate parent. Inspected `0b0ff65d3ca1`, `664431d20317`, and
-  `106b4a2a78b2`, path-limited file and author histories, `MAINTAINERS`,
-  and release-tag ancestry. Confirmed the candidate is in mainline
-  history.
-- **Phase 4:** Ran `b4 dig -c`, retried it, and ran the `-a` and `-w`
-  variants. All returned archive errors. Direct Lore fetches also
-  failed. Read the mirrored submission, thread headers, cover letter,
-  and test reply. Searched for later revisions, stable discussion, and
-  independent reports. [Submission](https://mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150969.html) · [Test reply](https://mail-
-  archive.com/amd-gfx@lists.freedesktop.org/msg151294.html)
-- **Phase 5:** Used `git grep` and source inspection to trace the
-  debugfs setter, getter, enum values, DRM ioctl dispatch, production
-  callers, KUnit caller, stream timing assignment, validation loop, and
-  link-bandwidth checks.
-- **Phase 6:** Checked `git describe HEAD`, `git rev-parse HEAD`, the
-  Makefile version, local ancestry and connector history. Dry-ran the
-  exact patch against the checkout and applied it to a temporary copy
-  for testing. The working-tree file remained clean.
-- **Phase 7:** Checked the AMD Display Core maintainer entry, driver
-  build rules, and the last 20 commits under
-  `drivers/gpu/drm/amd/display/`.
-- **Phase 8:** Checked debugfs registration and permissions. Compiled
-  the extracted before/after C mask logic using the tree’s enum
-  definitions and synthetic sink and mode inputs. In the HDMI `AUTO`,
-  forced-RGB, 4:2:0-also case, the mask changed from `0x1a` (RGB, 4:4:4,
-  4:2:0) to `0x02` (RGB alone). Also verified the earlier 4:2:0-only and
-  explicit 4:4:4 branches retain precedence.
-- **Phase 9:** Compared those findings with the local stable rules.
-  **Unverified:** physical RGB output on this checkout, field incidence,
-  and exhaustive mailing-list history. No local kernel or hardware test
-  was run; `/dev/dri` was unavailable. The local executable test covered
-  encoding-mask selection.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the commit object and trailers. Compared the tagged iproute2
+parser sources. The `vrftable` parsing branch appears in v5.11.0 and is
+absent in v5.10.0. [v5.10.0 parser](https://kernel.googlesource.com/pub/
+scm/network/iproute2/iproute2/+/refs/tags/v5.10.0/ip/iproute_lwtunnel.c)
+· [v5.11.0 parser](https://kernel.googlesource.com/pub/scm/network/iprou
+te2/iproute2/+/refs/tags/v5.11.0/ip/iproute_lwtunnel.c) |
+| 2 | Read both complete diffs, checked `--numstat`, and ran `bash -n`
+on both patched files. Both passed. |
+| 3 | Blamed both route commands and startup checks. Inspected the
+introduction commits, file and author histories, sibling patch, and
+maintainer entry. Ancestry checks placed both introductions in v5.11-rc1
+and local `HEAD`. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. `-a` listed only v3; the
+changelog and separately retrieved mboxes verified v1 through v3. A
+combined `-w -m` invocation was rejected, and both operations succeeded
+separately. Direct archive fetches returned HTTP 403; `b4` recovered the
+review threads, and targeted archive queries returned no stable match. |
+| 5 | Used Git searches and direct shell-source inspection to verify
+callers, callees, startup order, sibling probes, failure logging, and
+the runner’s handling of status `4`. |
+| 6 | Checked the tag, Makefile version, `HEAD` blobs, path history,
+worktree diff, and `git apply --check --index`. The reviewed local files
+matched `HEAD`. |
+| 7 | Read the SRv6 and general networking maintainer entries and
+compared the last 20 network-selftest commits with the history of the
+two scripts. |
+| 8 | Ran both scripts in isolated namespaces. Corrected an initial test
+`PATH` that omitted `sysctl`. An abbreviated one-second DT6 connectivity
+run missed two pings. Runs in normal suite order retained the scripts’
+original connectivity deadlines, shortened only the isolation-ping
+deadline to one second, and passed all 18 checks in both scripts before
+and after the patch. The old-tool skip tests used the complete patched
+scripts. The cause of the two abbreviated-run ping losses is unverified.
+|
+| 9 | Compared the measured outcomes, patch size, applicability, and
+remaining diagnostic risk against the local stable rules. All
+verification commands finished. |
 
 **YES**
 
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c    | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../selftests/net/srv6_end_dt4_l3vpn_test.sh  | 21 +++++++++++++++++++
+ .../selftests/net/srv6_end_dt6_l3vpn_test.sh  | 21 +++++++++++++++++++
+ 2 files changed, 42 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index e50c1bc0cad1c..a2dd197eee53a 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -2353,7 +2353,9 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
- 	 *    (drm_mode_is_420_also() clear), as required for HDMI compliance
- 	 *    testing; dc_validate_stream() still rejects anything the link
- 	 *    genuinely cannot carry. The YCbCr422/YCbCr444 forces stay gated on
--	 *    the sink's advertised caps.
-+	 *    the sink's advertised caps. An RGB force pins to RGB alone and is
-+	 *    always honoured, since RGB is the mandatory baseline every sink
-+	 *    (DP or HDMI) supports.
- 	 */
- 	want_420 = (aconnector->force_yuv_pixel_format == PIXEL_ENCODING_YCBCR420) ||
- 		(drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_YCBCR420);
-@@ -2373,7 +2375,8 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
- 		   (info->color_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444)) &&
- 		   is_dp_or_hdmi) {
- 		encoding_mask = BIT(PIXEL_ENCODING_YCBCR444);
--	} else if (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444) {
-+	} else if ((aconnector->force_yuv_pixel_format == PIXEL_ENCODING_RGB) ||
-+		   (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444)) {
- 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
- 	} else {
- 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
+diff --git a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
+index a649dba3cb771..037e5fe1da2a6 100755
+--- a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
++++ b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
+@@ -469,12 +469,33 @@ if [ ! -x "$(command -v ip)" ]; then
+ 	exit $ksft_skip
+ fi
+ 
++test_vrftable_supp_or_ksft_skip()
++{
++	local nsname
++
++	setup_ns nsname
++	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
++	ip -netns "${nsname}" link add vrf-100 type vrf table 100
++	ip -netns "${nsname}" link set vrf-100 up
++
++	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
++			encap seg6local action End.DT4 vrftable 100 dev vrf-100 2>/dev/null; then
++		cleanup_ns "${nsname}"
++		echo "SKIP: SRv6 End.DT4 vrftable not supported"
++		exit "${ksft_skip}"
++	fi
++
++	cleanup_ns "${nsname}"
++}
++
+ modprobe vrf &>/dev/null
+ if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
+         echo "SKIP: vrf sysctl does not exist"
+         exit $ksft_skip
+ fi
+ 
++test_vrftable_supp_or_ksft_skip
++
+ cleanup &>/dev/null
+ 
+ setup
+diff --git a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
+index e408406d84898..9a29e0d6c9125 100755
+--- a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
++++ b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
+@@ -479,12 +479,33 @@ if [ ! -x "$(command -v ip)" ]; then
+ 	exit $ksft_skip
+ fi
+ 
++test_vrftable_supp_or_ksft_skip()
++{
++	local nsname
++
++	setup_ns nsname
++	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
++	ip -netns "${nsname}" link add vrf-100 type vrf table 100
++	ip -netns "${nsname}" link set vrf-100 up
++
++	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
++			encap seg6local action End.DT6 vrftable 100 dev vrf-100 2>/dev/null; then
++		cleanup_ns "${nsname}"
++		echo "SKIP: SRv6 End.DT6 vrftable not supported"
++		exit "${ksft_skip}"
++	fi
++
++	cleanup_ns "${nsname}"
++}
++
+ modprobe vrf &>/dev/null
+ if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
+         echo "SKIP: vrf sysctl does not exist"
+         exit $ksft_skip
+ fi
+ 
++test_vrftable_supp_or_ksft_skip
++
+ cleanup &>/dev/null
+ 
+ setup
 -- 
 2.53.0
 
