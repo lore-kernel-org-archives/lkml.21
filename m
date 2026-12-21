@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874620;
-	b=D2Hrw3FqFBDa44wX3qgNIlH+i7lffpGwH1GVDFFXj9qo+DzkK+lZE5kVe/9aUp9aGu3e
-	 aOgpSG9dC0Dl9GC4vi8usZZe1KPNG4jo6vLBZwYY7ht4swtRvnJJgnjTPJdFEv46z4JTX
-	 UUu0Tp5inl3X2SHcRTm+xIiY0YItHfu6F1vcKSmQYEkqpL2N8NlxYjdxkyui+WlHNocLp
-	 zafyLqgv8I1BD9L8UQEWX1Kmj00tClEsozOHkPjJMZUeixNCYk4w64ACgGB0VrlwWWnNZ
-	 Sae5Ghm/UsrEEzkbRljrCv8Lp5xuAsiUhjjc/r6ZFef6a9A2hfbfb8ob0g97Q9qL3zg==
+	t=1797874611;
+	b=haV8mj5UfWdBw2siny8TKzKnyS9AnnFSHS6G6JW/DqQIf2CVdC/MNlMhkyEp0+/nKwDF
+	 pWPabH28JjY8e9In5ju4KVyRS1gyGJTK2uvHtezJe1gg+0i9nlbAXT0mlu/+q6ST3NxQn
+	 y6JSc30umaUbLOf58jnq7CnXxY0BuAX/NR+J8RfAxxib4A/qZalgygmLjKzDGCwwBvNgD
+	 Y/Wy6eRITWciES+aT6LGJDxzMN3UYcPQ9tuQA9N+K6UdNtwz+1CK7QcBdbUkCU2HEM+jP
+	 7L6+XRTLqr6y2Y5v36mOVcKqreUSXcnasi8rl9Z+3iW2mddRWF4pl9Y6hMnJq0S6xwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874611;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
-	b=XKQMpKXBnWZcJ8xl+97zJI8cbFTXJHyp/x1oSub0eT/Rl2I7Dvx+hVRPuSxl6Bjme+6x
-	 e0iV9vfBXWgz8+gNSaqMhNTdPH7EIeh2Ms3uUpupsulzv/YKCJWyejAGY2nB/6w/xKzmz
-	 FxPboBFAJxhvDzYZcv5SqoGlJ59Pl3oVzZm7jb6g/T6R15rwo7shRcpKfXQrUxgUEBNIa
-	 qni8T1PAYtZEwB+H4sjLz1boMb7Y9GkPurubiK8t33Q3QXfAUvjPHf+k63t+dRvZVuRJ3
-	 2NfiqylhRV4cdgamtFark90sSbmXbQvNqXsoU9EHsVR+s362ua0csGZw3QDzHhBRQcQ==
+	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
+	b=Rec9/zH0qBAnFKEujM1MEqz9D2sIEnHlG14ZZGpkEAwtpBk9NzyU5x3FI2HEygzgR/pz
+	 EYKzsxEcoX7DGenzuCzqoQM2XGp+D8V0hbmyPiPaXMaoJ4YHwSTGirW5j4SvP2O9ieKvx
+	 nnL1PUzhtkWhRlJ00Uv3Km2EPo6mtW4thkH+dj+EAOxX2OQsbEZyCpAX7ZiKQeixyfxyF
+	 9AKjCyCy0vpuBXumLU64b6fdMe6aEgoGERWwU9DTIXb22R1ZrW32o+oqpWnshzbYbr8f7
+	 oTd8NdMNWdgH7ENkQ/ZBLcNoyxyNlNUIMOlpLrSY5KYLdEkmEnlTH8hehiAJOkNFg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBAF6071072;
-	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F121613214D;
+	Mon, 21 Dec 2026 17:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EFF1F00AE7;
-	Mon, 21 Dec 2026 17:36:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C474C1F000DC;
+	Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874620;
-	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
+	s=k20260515; t=1797874610;
+	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TSv2ItCdXIl3HOotaUYmjJ3R+5s3yotEg0sHyJmIS/dEBtC23K5J/3YLsJIYa5fn2
-	 U/PjuPkkVgk+lIRzWwy8SK3o4dcdJWwSdcMnMfbwzd4mP4xFwOaJrqSpdVV7RDhfyL
-	 YeKkAE+ESbXW8CU9d5pe7dijnZCUmufDeiBCzwjp/R8TX5K+2z45lxhsVNQoIW4iKK
-	 MfXlyIwchAzMU9x9tfF7cdAAOHE7CXfNGwDP68x9beU/kHtyvfq+6S+qFxjJ4jIRZE
-	 KW2quESF+MlXOi4PDdX9LnB5vV6gqclO6ujiCb35vABAuMcNLQymXkVUbOaq48O93x
-	 oNZSMUmX/zNQg==
+	b=MBOmrtHPalMPRJWITpMUD0fn/F4LMMgj0uTupsjiacgwk+W8+XqRcLhwRAJYUWF7W
+	 ABBvXUucVTSGPhk2roC829MjA5qGtsyr5O8HBGxYgx/npFV4xeRHw0iRkQV4voiBx4
+	 5z6mEHRB2kX9bvhoxlgTfh9rs/7Z/KcGAzt6KwCYQALkwloNMOllLUOHEtxC68FpR5
+	 ifiQNhNIPPgBxueo5Kwy7O1HPEymx2uRCqcp7lxXPDG/+b9EuGGUamuftsUtas4j3P
+	 RDcy422yTIOfu+FpxR/3gIzhRdkPwjfUo7ADwwVsX1z05PkpS1c2KFDXvYu4RuBXtI
+	 7wExgdqsD5Jdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Denis Kulikov <dar1knessx@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Maninder Singh <maninder1.s@samsung.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: usb-audio: Rate-limit URB submission error at stream start
-Date: Mon, 21 Dec 2026 12:01:23 -0500
-Message-ID: <20261221171316.1184659-768-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: take reference of stack before using it in get_wchan
+Date: Mon, 21 Dec 2026 12:01:18 -0500
+Message-ID: <20261221171316.1184659-763-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,273 +72,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Denis Kulikov <dar1knessx@gmail.com>
+From: Maninder Singh <maninder1.s@samsung.com>
 
-[ Upstream commit 6b186281a11194be8349d6b14c3d605efcfaf037 ]
+[ Upstream commit 5b5df6678080e4852f9e56e13fe0988c82ac8a1b ]
 
-When two USB audio devices share a USB 2.0 hub (here a headset and a
-microphone), there may not be enough isochronous bandwidth to start the
-second stream, and usb_submit_urb() fails with -ENOSPC. PipeWire keeps
-retrying to start the stream every ~20 ms, and every attempt logs
+Stack of task can be freed earlier than task in case of
+THREAD_INFO_IN_TASK. So separate reference of stack should be there.
 
-  usb 2-1.1: cannot submit urb 0, error -28: not enough bandwidth
+Help of THREAD_INFO_IN_TASK config also suggests to take this
+reference before calling get_wchan.
 
-On my desktop this was printed up to 94 times per second and flooded
-the kernel log.
+KASAN also reports it in case of manual race reproduction:
+[   18.400000] BUG: KASAN: vmalloc-out-of-bounds in __get_wchan+0x91/0xd9
+[   18.400000] Read of size 8 at addr 00000000648bfad0 by task cat/25
+..
 
-Use usb_audio_err_ratelimited() for this message, as commit
-2db2be5607c4 ("ALSA: usb-audio: Rate limit usb_set_interface error
-reporting") already did for a neighbouring message in the same file.
+Adding try_get_task_stack() to make sure stack's sanity.
 
-Tested on that desktop (X79, Linux 7.3) with the headset and the
-microphone on one hub, starting playback and capture on both for 20
-seconds: the stock snd-usb-audio module printed the message 580 times,
-the patched one printed it 50 times and suppressed the rest.
-
-Signed-off-by: Denis Kulikov <dar1knessx@gmail.com>
-Link: https://patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Maninder Singh <maninder1.s@samsung.com>
+Link: https://patch.msgid.link/20260429060755.1541742-1-maninder1.s@samsung.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending YES. The change swaps one `usb_audio_err()` for
-`usb_audio_err_ratelimited()`. That stops ordinary user activity from
-flooding the kernel log, and it applies cleanly to the 7.3.6 tree
-checked out here.
+**Backport `5b5df6678080` to the checked-out Linux v7.3.6 tree.** Its
+UML wait-channel walker can read a task’s kernel stack after the stack
+has been released. The author reported an eight-byte invalid read under
+KASAN. The patch applies cleanly, builds for 64-bit UML, and passed a
+focused test of reference handling on all four return paths.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [ALSA: usb-audio] [Rate-limit] [throttle the
-"cannot submit urb" error printed when a stream fails to start]
+- **1.1 Record:** The subsystem is `um`, the action is “take reference,”
+  and the intent is to keep another task’s kernel stack alive while
+  reading its wait channel.
+- **1.2 Record:** The committed message has three trailers, in order:
+  `Signed-off-by: Maninder Singh <maninder1.s@samsung.com>`, `Link: http
+  s://patch.msgid.link/20260429060755.1541742-1-
+  maninder1.s@samsung.com`, and `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>`. The original submission also carried
+  `Fixes: 2f681ba4b352 ("um: move thread info into task")`. [Original
+  submission](https://lore-kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **1.3 Record:** The author manually reproduced a race and reported
+  `KASAN: vmalloc-out-of-bounds` in `__get_wchan`, an eight-byte read by
+  `cat/25`. The stated cause is the separate lifetime of the kernel
+  stack under `THREAD_INFO_IN_TASK`. The report gives no affected
+  release number. [Author’s report](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **1.4 Record:** This is an explicit memory-safety fix. The message
+  identifies both the missing lifetime guarantee and an observed invalid
+  read.
 
-**Step 1.2:** Record: tags are:
-- Signed-off-by: Denis Kulikov (author)
-- Link: patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
-- Signed-off-by: Takashi Iwai (ALSA maintainer)
+### Phase 2 — Diff
 
-There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
-stable tags. The author reported the bug and tested the fix on their own
-machine, and both are described in the body.
+- **2.1 Record:** `arch/um/kernel/process.c` is the only changed file,
+  with 18 insertions and 5 deletions. The existing `__get_wchan()`
+  becomes a wrapper around a new file-local `___get_wchan()`.
+- **2.2 Record:** The first hunk moves the existing walk into the
+  private helper and removes its raw stack-pointer NULL check. The
+  second hunk acquires a stack reference before calling the helper,
+  returns zero if acquisition fails, and releases the reference after
+  the helper returns. This covers a successful lookup, an exhausted
+  scan, and an out-of-range saved stack pointer.
+- **2.3 Record:** The bug is a stack-lifetime race. `task_stack_page()`
+  reads `task->stack`. A nonzero value establishes no ownership.
+  `try_get_task_stack()` increments the reference count only while it is
+  nonzero, and `put_task_stack()` releases the stack on the final
+  decrement. [Stack-reference helpers](/home/sasha/linux-
+  cve/include/linux/sched/task_stack.h:69) · [Release
+  implementation](/home/sasha/linux-cve/kernel/fork.c:517)
+- **2.4 Record:** Every successful acquisition reaches exactly one
+  release, including when the private helper returns early. The stack
+  bounds, symbol-selection logic, public function signature, and zero-
+  result convention are preserved. The main runtime cost is one
+  reference acquisition and release per successful pin.
 
-**Step 1.3:** Record:
-- **Bug:** a headset and a microphone share one USB 2.0 hub, and the hub
-  lacks the isochronous bandwidth for both. `usb_submit_urb()` returns
-  -ENOSPC.
-- **Trigger:** PipeWire retries the stream start every ~20 ms, and every
-  attempt logs `cannot submit urb 0, error -28: not enough bandwidth`.
-- **Symptom:** up to 94 messages per second, which floods the kernel
-  log.
-- **Version:** reproduced on Linux 7.3, the same series as this tree.
-- **Testing:** in 20 seconds the message printed 580 times before the
-  fix and 50 times after it.
+### Phase 3 — Git history
 
-**Step 1.4:** Record: this is not hidden memory-safety work. It is an
-openly described log-flood fix, and the flood comes from normal
-userspace behaviour.
+- **3.1 Record:** Blame traces the walker and raw pointer check to
+  `c11274655558` (“uml: implement get_wchan”), first released in
+  v2.6.25. The relevant lifetime change came later: `2f681ba4b352` made
+  UML select `THREAD_INFO_IN_TASK`, first appearing in v6.13-rc1. It is
+  an ancestor of local `HEAD`. [UML configuration](/home/sasha/linux-
+  cve/arch/um/Kconfig:45)
+- **3.2 Record:** Although the committed message omits `Fixes:`, I
+  checked the target named in the submission. Its diff adds the UML
+  Kconfig selection. Eight subsequent local commits touched `process.c`,
+  including initial SMP support. The local walker still has the original
+  unpinned read. [Local walker](/home/sasha/linux-
+  cve/arch/um/kernel/process.c:279)
+- **3.3 Record:** File history identifies `42a20f86dc19` as the earlier
+  scheduler wrapper that keeps a task blocked while inspecting it. That
+  wrapper checks scheduler state under `p->pi_lock`. Stack ownership is
+  handled separately. The candidate was posted as `[PATCH 1/1]`.
+  [Scheduler wrapper](/home/sasha/linux-cve/kernel/sched/core.c:2166)
+- **3.4 Record:** The scoped author search found no earlier Maninder
+  Singh commit under `arch/um` in local `HEAD`. Johannes Berg, who
+  committed and signed off the fix, is a listed UML maintainer. [UML
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** Both reference helpers and the required header are
+  present locally. The Kconfig help explicitly calls for using this pair
+  in `get_wchan()`. The build confirmed that the candidate needs no
+  prerequisite patch. [Kconfig contract](/home/sasha/linux-
+  cve/init/Kconfig:214)
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing lists
 
-**Step 2.1:** Record: `sound/usb/endpoint.c`, +3/−3, all in
-`snd_usb_endpoint_start()`. It is a single-hunk surgical change.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found one version, dated April 29, 2026. The retrieved
+  thread contained the submission alone, with no reviewer objection,
+  requested revision, or stable nomination. [Patch thread](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that all three listed UML
+  maintainers—Richard Weinberger, Anton Ivanov, and Johannes Berg—were
+  recipients, along with `linux-um` and `linux-kernel`. Berg’s sign-off
+  is verified. The commit has no `Reviewed-by:` or `Tested-by:` trailer.
+- **4.3 Record:** The author’s submission is the bug report found by the
+  UML archive search. It documents one manual KASAN reproduction. The
+  number of affected users and frequency in production are unknown.
+  [Archived report](https://lore-kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **4.4 Record:** The `[PATCH 1/1]` submission, revision search, and
+  author/subject search identified a standalone change.
+- **4.5 Record:** The stable archive mirror returned no exact-subject
+  match. A broader symptom search found older release-summary messages.
+  I found no stable-specific technical objection or nomination for this
+  change.
 
-**Step 2.2:** Record: before the change, every failed URB submission in
-the start loop printed through `dev_err`. After it, the same message
-goes through `dev_err_ratelimited`. The control flow is unchanged: the
-`goto __error` and the `shutdown` guard stay as they were.
+### Phase 5 — Code semantics
 
-**Step 2.3:** Record: category is (g) logic/robustness, specifically an
-unbounded log message on a path that userspace can retry.
+- **5.1 Record:** The affected functions are the architecture entry
+  point `__get_wchan()` and its new private stack walker
+  `___get_wchan()`.
+- **5.2 Record:** Generic `get_wchan()` calls the architecture entry
+  point. It excludes the current task and checks that the target is
+  neither running nor waking and is off the run queue. Its local procfs
+  caller is `proc_pid_wchan()`. The new private helper has one caller.
+  [Scheduler](/home/sasha/linux-cve/kernel/sched/core.c:2166) ·
+  [Procfs](/home/sasha/linux-cve/fs/proc/base.c:413)
+- **5.3 Record:** The walker reads the saved stack pointer and scans
+  stack words using `in_sched_functions()` and `kernel_text_address()`.
+  On the release side, `finish_task_switch()` calls
+  `put_task_stack(prev)` for a dead task. The generic wait-channel state
+  test permits an off-runqueue `TASK_DEAD` task, so holding the task
+  reference and scheduler lock leaves a genuine gap in stack ownership.
+  [Walker](/home/sasha/linux-cve/arch/um/kernel/process.c:284) ·
+  [Scheduler release](/home/sasha/linux-cve/kernel/sched/core.c:5422)
+- **5.4 Record:** A permitted `/proc/<pid>/wchan` read reaches
+  `proc_single_show()`, `proc_pid_wchan()`, generic `get_wchan()`, and
+  the UML walker. `proc_single_show()` holds a `task_struct` reference
+  across the callback. `proc_pid_wchan()` checks
+  `PTRACE_MODE_READ_FSCREDS`. This is reachable from ordinary process
+  context. [Procfs task reference](/home/sasha/linux-
+  cve/fs/proc/base.c:781) · [Access check](/home/sasha/linux-
+  cve/fs/proc/base.c:423)
+- **5.5 Record:** The local x86, arm64, and RISC-V wait-channel
+  implementations already use the same acquire/walk/release pattern.
+  [x86](/home/sasha/linux-cve/arch/x86/kernel/process.c:1041) ·
+  [arm64](/home/sasha/linux-cve/arch/arm64/kernel/process.c:813) ·
+  [RISC-V](/home/sasha/linux-cve/arch/riscv/kernel/stacktrace.c:168)
 
-**Step 2.4:** Record: the fix is obviously correct.
-`usb_audio_err_ratelimited` already exists (`sound/usb/usbaudio.h:85`)
-and is already used in this file (`endpoint.c:941`). The only behaviour
-change is that repeated messages get suppressed, so the regression risk
-is effectively zero.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both the UML Kconfig
+  selection and the unpinned walker are present.
+  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+  code](/home/sasha/linux-cve/arch/um/kernel/process.c:279)
+- **6.2 Record:** The entire local `process.c` blob matches the patch
+  preimage, `63b38a3f73f78`. `git apply --check --verbose` succeeded.
+  The patched object compiled with the local tree’s 64-bit UML
+  `defconfig`. No adaptation is needed.
+- **6.3 Record:** The local source, scheduler wrapper, and path-limited
+  history show no equivalent fix. The procfs reader still reaches the
+  unpinned walk.
 
-**Step 3.1:** Record: git blame shows the message's current form came
-from ab574d1629552b (Takashi Iwai, 2023-08-28). The `goto __error` line
-dates back to 2012 (8fdff6a319e7da). The unthrottled message has been in
-the tree for years.
+### Phase 7 — Subsystem
 
-**Step 3.2:** Record: there is no Fixes: tag. The commit cites
-2db2be5607c4 ("Rate limit usb_set_interface error reporting", v6.4 merge
-window), which added `usb_audio_err_ratelimited`, so that helper exists
-in this tree.
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  change is confined to User-Mode Linux architecture code.
+- **7.2 Record:** The last 20 `arch/um` commits show active maintenance,
+  including time-travel scheduling and vector-driver fixes. The scoped
+  file history and blame establish the age of this particular walker
+  independently of that activity.
 
-**Step 3.3:** Record: recent changes to the file (dbd9d1cbf9700,
-76a986c980bb5, 69ee44e1a23be and others) don't touch these lines. The
-patch is a standalone v1, not part of a series.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: the author has no other commits under `sound/`.
-This is a first contribution, applied by the subsystem maintainer.
+- **8.1 Record:** The affected population is UML guest users. The
+  verified userspace path uses procfs and `CONFIG_KALLSYMS`. Both were
+  enabled in the UML configuration used for the build.
+- **8.2 Record:** The timing condition is a permitted wait-channel read
+  overlapping release of the target’s stack. An unprivileged reader can
+  reach the lookup when the procfs and ptrace checks permit access. The
+  author demonstrated the race manually. Its natural frequency is
+  unverified. [Ptrace permissions](/home/sasha/linux-
+  cve/kernel/ptrace.c:305) · [Author’s report](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **8.3 Record:** **HIGH** severity for the affected guest. KASAN
+  observed an invalid kernel-memory read. The published report does not
+  establish a panic, disclosure, or privilege escalation.
+- **8.4 Record:** **High benefit for affected UML users, low regression
+  risk.** The patch closes the observed lifetime gap with an existing
+  API. A focused test of the compiled function verified that failed
+  acquisition skips the walk and that all three acquired paths restore
+  the reference count.
 
-**Step 3.5:** Record: no prerequisites. The macro and
-`usb_error_string()` are both present here.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes the KASAN report,
+  confirmed local lifetime mismatch, documented helper contract,
+  matching architecture precedents, exact preimage, clean build, and
+  passing control-flow test. The limiting evidence is the UML-specific
+  reach and the absence of a post-fix KASAN run in a booted guest. No
+  missing dependency or conflicting local change was found.
+- **9.2 Record:** The six requested criteria give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-**Step 4.1:** Record: `b4 dig -a` finds a single revision (v1,
-2026-10-26). Takashi Iwai's only reply is "Applied now. Thanks." There
-were no objections and no stable nomination.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Balanced ownership by
+  inspection, successful UML build, four return paths exercised |
+  | Real user-reachable bug | PASS | Procfs call chain and author-
+  reported KASAN read |
+  | Important issue | PASS | Kernel stack memory-safety violation |
+  | Small and contained | PASS | One architecture file, 18 additions and
+  5 deletions |
+  | No new feature or API | PASS | Existing entry point and return
+  convention preserved |
+  | Applies to this tree | PASS | Identical preimage, clean apply check,
+  successful object build |
 
-**Step 4.2:** Record: Takashi Iwai, Jaroslav Kysela and linux-sound were
-on Cc.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a runtime memory-safety fix.
+- **9.4 Record:** The technical evidence supports applying the candidate
+  unchanged to this checkout.
 
-**Step 4.3:** Record: there is no separate bug report. The author is the
-reporter, and the commit message carries the reproduction and the
-counts.
+### Verification
 
-**Step 4.4:** Record: standalone patch, no series.
-
-**Step 4.5:** Record: my lei query of the stable list returned nothing,
-but the query string was malformed, so this check is unverified. The
-precedent commit 2db2be5607c4 does not appear under `~/stable-
-queue/releases`, so it was not shipped to stable.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1:** Record: one function is modified,
-`snd_usb_endpoint_start()`.
-
-**Step 5.2:** Record: callers are `sound/usb/pcm.c:291` and `pcm.c:300`,
-which start the data and sync endpoints when a PCM stream starts.
-
-**Step 5.3:** Record: the relevant callees are
-`usb_submit_urb(GFP_ATOMIC)` and the `__error` cleanup.
-
-**Step 5.4:** Record: the call chain runs from a PCM trigger to stream
-start to `snd_usb_endpoint_start()`. Any user allowed to open the audio
-device can reach it, and a sound server does so automatically.
-
-**Step 5.5:** Record: the neighbouring `usb_set_interface` error in the
-same file is already rate-limited (line 941). There is another
-unthrottled submit-error message at line 608 on a different path; this
-commit leaves it alone.
-
-## Phase 6: Local tree
-
-**Step 6.1:** Record: `git describe` reports v7.3.6. The unthrottled
-message is at `endpoint.c:1645-1647`, and 6b186281a1119 is not an
-ancestor of HEAD.
-
-**Step 6.2:** Record: `git apply --check` of the upstream patch succeeds
-cleanly.
-
-**Step 6.3:** Record: no related fix is already in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: sound/usb (snd-usb-audio). It is IMPORTANT: a very
-widely used driver covering every USB headset, microphone and DAC.
-
-**Step 7.2:** Record: the subsystem is actively developed, with many
-endpoint.c fixes in this tree.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: affects snd-usb-audio users with several
-isochronous devices on one bandwidth-limited hub, which is a common
-desktop setup.
-
-**Step 8.2:** Record: the trigger is a normal sound-server retry loop.
-No special privilege is needed beyond audio access, and it repeats
-continuously while the condition lasts.
-
-**Step 8.3:** Record: the failure mode is a dmesg/journal flood of up to
-~94 lines per second. It wipes out other useful kernel messages, and on
-slow consoles sustained printk floods add latency. Severity is
-LOW–MEDIUM: it is not a crash, but it is a real bug users notice.
-
-**Step 8.4:** Record: benefit is moderate and the risk is close to nil
-(a 3-line logging-macro swap), so the ratio favours backporting.
-
-## Phase 9: Synthesis
-
-**Step 9.1:**
-
-For backporting:
-- The bug was reproduced on the 7.3 series itself.
-- It is triggered by ordinary userspace (PipeWire) on common hardware
-  setups.
-- The fix uses an existing in-file pattern, is applied by the
-  maintainer, was tested with before/after counts, and applies cleanly.
-
-Against backporting:
-- It only fixes log spam; there is no crash or corruption.
-- The earlier precedent rate-limit commit was not taken into stable.
-
-Unresolved:
-- My stable-list search was malformed, so I couldn't confirm whether
-  there was any prior stable discussion.
-
-**Step 9.2:**
-1. Obviously correct and tested: PASS (trivial macro swap; tested by the
-   author on 7.3).
-2. Fixes a real bug: PASS (kernel log flooded at up to 94 lines per
-   second).
-3. Important issue: borderline PASS (log flooding that userspace can
-   trigger, not a crash).
-4. Small and contained: PASS (3 lines changed).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean apply).
-
-**Step 9.3:** Record: no exception category applies. It is a
-robustness/log-flood fix.
-
-**Step 9.4:** Stable trees regularly take ratelimit fixes for messages
-that userspace can trigger without limit, and this one carries
-essentially no risk. The bug was observed on this exact kernel series,
-during normal desktop use.
-
-## Verification
-- [Phase 1] Read the upstream commit 6b186281a1119: the only tags are
-  the author SoB, a Link and the maintainer SoB.
-- [Phase 2] Diff is +3/−3 in `snd_usb_endpoint_start()`.
-  `usb_audio_err_ratelimited` is defined at `usbaudio.h:85` and is the
-  `dev_err_ratelimited` wrapper.
-- [Phase 3] git blame: the message comes from ab574d1629552b (2023), the
-  `goto` from 2012. 2db2be5607c4 is an ancestor and added the macro.
-- [Phase 3] File history: no prerequisite or conflicting changes. The
-  author has no other commits under `sound/`.
-- [Phase 4] `b4 dig -a`: only v1 exists. The thread mbox shows Takashi
-  Iwai's "Applied now. Thanks."
-- [Phase 4] `~/stable-queue/releases` has no entry for the precedent
-  2db2be5607c4.
-- [Phase 5] Callers are `pcm.c:291` and `pcm.c:300` (stream start). The
-  rate-limited neighbour is at `endpoint.c:941`.
-- [Phase 6] HEAD is v7.3.6, the fix is not in the tree, and `git apply
-  --check` passes.
-- UNVERIFIED: the lei query of the stable list was malformed and
-  returned nothing, so whether this was discussed on stable is unknown.
-- UNVERIFIED: no actual soft-lockup or console-latency report was found;
-  the severity claim rests on the log-flood rate the author measured.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history, read
+the commit with `git show`, and parsed its trailers. Compared the
+committed text with the original email to verify the submission-only
+`Fixes:` line. |
+| 2 | Checked the full diff and `--numstat`, read both hunks, and
+inspected the helper definitions and final-release implementation.
+Confirmed one changed file and balanced ownership. |
+| 3 | Blamed the walker and Kconfig selection, inspected the introducing
+commits, and checked release boundaries and local ancestry with `git
+merge-base --is-ancestor`. Reviewed file history, intervening changes,
+author history, function-name history, and `MAINTAINERS`. The initial
+subject search on `master` and `HEAD` had no match. The path-limited
+`origin/master` search found the candidate. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the matched
+message and checked original, related, bug-report, and stable-list
+searches. Direct lore HTTP requests returned 403 and web fetches failed.
+The public archive mirror supplied the original message and search
+results. |
+| 5 | Semcode was unavailable. Used source searches and direct reads of
+procfs, ptrace, scheduler, stack helpers, and UML code to trace access
+and release. Compared three sibling architectures. |
+| 6 | Checked the HEAD tag, Makefile, file identity, working-tree diff,
+related history, and `git apply --check`. The sandbox initially
+exhausted `/tmp` inodes. An initial disposable build attempt hit the
+same limit in `patch`. Retrying with temporary files inside the
+disposable workspace directory succeeded. |
+| 7 | Read the UML `MAINTAINERS` entry and the last 20 subsystem commits
+to verify ownership, scope, and activity. |
+| 8 | Built the patched `arch/um/kernel/process.o` with `ARCH=um`,
+`SUBARCH=x86_64`, and `defconfig`. Linked the compiled function to a
+controlled fixture with stand-ins for symbol classification and stack
+release. It passed unavailable-stack, symbol-found, exhausted-scan, and
+below-base cases, checking return values and reference balance. A
+booted-guest post-fix KASAN run, production frequency, and wider impact
+remain unverified. |
+| 9 | Compared the verified findings with the checkout’s stable rules.
+The decision rests on the observed invalid read, the local ownership
+gap, and the tested patch. |
 
 **YES**
 
- sound/usb/endpoint.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/um/kernel/process.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 2b2da0d6e674b..02f0049cacf32 100644
---- a/sound/usb/endpoint.c
-+++ b/sound/usb/endpoint.c
-@@ -1645,9 +1645,9 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
- 			err = -ENODEV;
- 		if (err < 0) {
- 			if (!atomic_read(&ep->chip->shutdown))
--				usb_audio_err(ep->chip,
--					      "cannot submit urb %d, error %d: %s\n",
--					      i, err, usb_error_string(err));
-+				usb_audio_err_ratelimited(ep->chip,
-+							  "cannot submit urb %d, error %d: %s\n",
-+							  i, err, usb_error_string(err));
- 			goto __error;
- 		}
- 		set_bit(i, &ep->active_mask);
+diff --git a/arch/um/kernel/process.c b/arch/um/kernel/process.c
+index 63b38a3f73f78..dfca9e0aeec9c 100644
+--- a/arch/um/kernel/process.c
++++ b/arch/um/kernel/process.c
+@@ -276,16 +276,12 @@ unsigned long arch_align_stack(unsigned long sp)
+ }
+ #endif
+ 
+-unsigned long __get_wchan(struct task_struct *p)
++static unsigned long ___get_wchan(struct task_struct *p)
+ {
+ 	unsigned long stack_page, sp, ip;
+ 	bool seen_sched = 0;
+ 
+ 	stack_page = (unsigned long) task_stack_page(p);
+-	/* Bail if the process has no kernel stack for some reason */
+-	if (stack_page == 0)
+-		return 0;
+-
+ 	sp = p->thread.switch_buf->JB_SP;
+ 	/*
+ 	 * Bail if the stack pointer is below the bottom of the kernel
+@@ -306,4 +302,21 @@ unsigned long __get_wchan(struct task_struct *p)
+ 	}
+ 
+ 	return 0;
++
++}
++
++unsigned long __get_wchan(struct task_struct *p)
++{
++	unsigned long ret;
++
++	/* Bail if the process has no kernel stack for some reason */
++	if (!try_get_task_stack(p))
++		return 0;
++
++	ret = ___get_wchan(p);
++
++	put_task_stack(p);
++
++	return ret;
++
+ }
 -- 
 2.53.0
 
