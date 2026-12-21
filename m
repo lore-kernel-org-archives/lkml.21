@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875051;
-	b=tv0lUwTVk7egNfX4nKgAgs+0lZmmJ9+S4H15HT8KwqALlU2pc1w1edDNY8nxnQn3tI9/
-	 B9TuGRQJE3UCebAiJM10ydP7mx59DiJrs5w+KAu01fufW4xJ4FwP85ecezgoXMsbTYw2Y
-	 +1dQQ8qb61Uc+xPPoI30WwkLUYhMdvuDNn6PDcrOaU2nQT72n6sCvEG74pjU0apIWi4nb
-	 P8vs1Y6wHibslKzc6eCv8ysQDHtEiQU8OnJL0Qpbz/aTAwbFoFQb7R1eWIRZOFuCZcznQ
-	 MC6jmj0QDI87G3SRRG4j5IG39zrWNTwh7boaz423B4iR6n4O/EdB65FoS+cNEVPcrVg==
+	t=1797875055;
+	b=WQfMSBpQDdTQ0IjeHHHdgCEvl6bQpMDEtkIai/ESNXpRWIoqI9U4NVSog7+ZkpsxSC8f
+	 EJqqsm6KWBtDD3UmU49txgDPZo7P9Ihx0CuovDq8TZLrFVUDLIvHETvpKO0+4mL8D/JfR
+	 W/7mJs6LZtO7PBkh/MaeS7t4GPa2bgh37g1iijJvfJJ+1tACH0AXwmGYtYGyxNuxXYTuT
+	 9LPbMPKHuj69TTjCIfQFI5hF4U9NbnCGp6FEIchjfGhhmBKDYgsFN1LeXhUj883K1oRmT
+	 adnP1EiS9Hvyv4HpU2ZM7PZHl6Hp72x3xEdSJjZEh5boV0N4evjmXR0s6jWKk+pgVXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
-	b=XpPPVdwtty2GF/ikMkRyNoXtgN1MpybktC1juGgN65T5vDN0SKMT5q4efsGi5gEfxajv
-	 3Cv8bBphQdFU1IQX78xGt/BGXPq31D/BILkhzJiEFC+GM6FVbv5i96XiM+sMqDTLl1cYg
-	 CdZd2Kq0/Sqb6yVX45QOsBoqwp/YPvAQ1JdQDcejXQqJjKEoyOm7sf85EXggTUbAL/3Nn
-	 3aI4ep1o8Y/Dv2Eh6L42E1aW/szsXxOxXJilXfq5iOClHgVccYsID/LBjcmWbVMKG8kuT
-	 p0oZ1g/MtD4DsBoXN2QYHvWv0mluoJWmm15q0NCleAJ/CBoXmT1QxIG5aC57BWOwMdA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=HJuijh8LgJDzVYz2aXcAYwjgbeEltQcKmDGZ3ARiMIQ=;
+	b=OogyIfBpk4rUpC/qjf3MFRwjYSep6iqMqhqCiLRJWVd4FkaqGsbv3VXnKJsfMq3FJ5eA
+	 0z4kkgtxt8IRh7EVi7rdgrN+NXeQviJUIoCBlmxKX7pR+Um3zucKbGkRZIjLITKKj7Lnh
+	 Q1GncKfaDaNferPvhuCMwHs71yZVm1u0F7pKTElekA0wOlphCd+j6hjkTEf7BX44nb+ol
+	 sB4jV+Byuo8S9FmjuCqsRMOy/NDy8NabZkAcFCPYNew2AefaaNkPbChSyZEi6kE7/4+Iv
+	 gufxl7GpQG4c0HYZHXq9ldrEzSmQPQJrZ2iYEeSRR7ukXcG8m2i3T19KcQsIB1nMKiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2HdbcpY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D151560C9C6D;
-	Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAC06073519;
+	Mon, 21 Dec 2026 17:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959A51F000DE;
-	Mon, 21 Dec 2026 17:44:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2HdbcpY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A1C1F000E7;
+	Mon, 21 Dec 2026 17:44:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875051;
-	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
+	s=k20260515; t=1797875055;
+	bh=HJuijh8LgJDzVYz2aXcAYwjgbeEltQcKmDGZ3ARiMIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D3SZO0iyEwMN0CiWLVjL+SRuMc83JMlF0TnbGP20IY0O2VBgxSDB/48/lWqaZ5SNH
-	 E3xWWSQSrZ5aJBk5aEzvPZKgAQJgV0dv7daBEWEXaVInxwUjcg65JMG+c+QAxMeWaS
-	 dZWJjxEmHdG3exAAsxBuC4+d/5bJKQjlcv5owutvjCqTC5Gy1VgYmX1aDkIdao+64U
-	 jm81rNeiRtE5DQHZl6f0/asjQg9oI22DLh1KTup3WR5M9/dvY21B0ac1qcfbk8Zrug
-	 eVr+ngbmKEebkFVqOO1k0a5UCrbghBNy+TLRLRrEZSNhNwyvt8LWGpzCEmx6Gip1p4
-	 pWcgWbh/TUiWQ==
+	b=n2HdbcpYT0X2HzGjXTigImrFCCJAyfpubStYRsGMKl+BXOSgUKxMqEyWQgdqkauk6
+	 Rf0ZAiSXf2e/jj4PrvfPpHzFdGHuHyjWrAki8NDaFS1NP9LLFBM+reNsG3en33Swbt
+	 yo6apjV0amRB4IqwDnwGg4F2cdNz4xhtnUfacf0PR2b3W21ZK36SOhtAp/nreB6W3Q
+	 fbxolQ6yN96IO046k47AQ/T2yuVqJvlDOI5qMmynwqzgUuinUKUE9bLQ53M1UhXiZx
+	 Ek+NZ7oN8EPFXXgRmGsZ+5WnwH2GMJhC+84qrolgYw62LXwAfnpfT6Dxt3Q7mtUoC2
+	 1Lr9QBcYwNw/g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Marco Crivellari <marco.crivellari@suse.com>,
+	Tejun Heo <tj@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
+	sgoutham@marvell.com,
+	lcherian@marvell.com,
+	gakula@marvell.com,
+	jerinj@marvell.com,
+	hkelam@marvell.com,
+	sbhatta@marvell.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb/server: support compound fid in notify requests
-Date: Mon, 21 Dec 2026 12:05:28 -0500
-Message-ID: <20261221171316.1184659-1013-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] Octeontx2-af: Add WQ_PERCPU to alloc_workqueue users
+Date: Mon, 21 Dec 2026 12:05:30 -0500
+Message-ID: <20261221171316.1184659-1015-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,259 +73,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: ChenXiaoSong <chenxiaosong@kylinos.cn>
+From: Marco Crivellari <marco.crivellari@suse.com>
 
-[ Upstream commit 6a382d59995175136639bf502fd53050e45d5400 ]
+[ Upstream commit ae768e41c03e865ec55a70ff1020a18a83976955 ]
 
-A Windows client can send a compound request containing:
+This continues the effort to refactor workqueue APIs, which began with
+the introduction of new workqueues and a new alloc_workqueue flag in:
 
-  Create Request, File: <share>; Notify Request
+    commit 128ea9f6ccfb ("workqueue: Add system_percpu_wq and system_dfl_wq")
+    commit 930c2ea566af ("workqueue: Add new WQ_PERCPU flag")
 
-The Notify Request uses FFFF...FFFF as the compound FID.
+The refactoring is going to alter the default behavior of
+alloc_workqueue() to be unbound by default.
 
-Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+With the introduction of the WQ_PERCPU flag (equivalent to !WQ_UNBOUND),
+any alloc_workqueue() caller that doesn’t explicitly specify WQ_UNBOUND
+must now use WQ_PERCPU. For more details see the Link tag below.
+
+This is also enforced by:
+
+    commit 21c05ca88a548 ("workqueue: Add warnings and ensure one among WQ_PERCPU or WQ_UNBOUND is present")
+
+In order to keep alloc_workqueue() behavior identical, explicitly request
+WQ_PERCPU.
+
+Link: https://lore.kernel.org/all/20250221112003.1dSuoGyc@linutronix.de/
+Suggested-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Marco Crivellari <marco.crivellari@suse.com>
+Link: https://patch.msgid.link/20260907094822.121457-1-marco.crivellari@suse.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Analysis: 6a382d599951 "smb/server: support compound fid in notify
-requests" for 7.3.y
+**Backport `ae768e41c03e` to the checked-out v7.3.6 tree.** During
+normal PCI probe, the OcteonTX2 Admin Function driver allocates its
+function-level reset (FLR) workqueue without either affinity flag. The
+local allocator reaches `WARN_ONCE` and supplies `WQ_PERCPU` itself.
+Passing that flag explicitly prevents this driver from firing the
+warning while producing the same effective flags. If the warning fires
+with `panic_on_warn=1`, it can panic the kernel during probe. [Driver
+allocation](/home/sasha/linux-
+cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:3373) · [Allocator
+check](/home/sasha/linux-cve/kernel/workqueue.c:5937) · [Panic
+handling](/home/sasha/linux-cve/kernel/panic.c:528)
 
-**Recommendation: backport (YES).** The commit removes a wrong special
-case that 152036e875e8 added in v7.3-rc1. That code is in this v7.3.6
-tree. It mishandles the normal way Windows clients ask for change
-notifications, and the person who wrote it later said on the list that
-it was a mistake. The patch only deletes code and applies cleanly here.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1** Subsystem `smb/server` (ksmbd). The verb is "support", but the
-  change removes code that intercepts all-ones (FFFF) FileIds. Record:
-  ksmbd; "support"; honor the compound FileId in CHANGE_NOTIFY.
-- **1.2** Tags: only author and maintainer sign-offs (ChenXiaoSong,
-  Namjae Jeon). There is no Fixes:, Reported-by:, Link: or Cc: stable.
-  The patch is 1/3 of the series "ksmbd: refactor smb2_notify() to a
-  blocking wait".
-- **1.3** Windows sends the related compound `CREATE <share>;
-  CHANGE_NOTIFY`, and the Notify carries FFFF...FFFF, meaning "use the
-  FileId the Create just produced". The message does not describe a
-  symptom.
-- **1.4** Record: this is a hidden fix. The removed block treats every
-  FFFF Notify as a "macOS share-root sentinel" and completes it at once
-  with STATUS_NOTIFY_CLEANUP, even when FFFF stands for the handle the
-  Create just opened.
+- **1.1 Record:** Subsystem `Octeontx2-af`. Action `Add`. The stated
+  intent is to request per-CPU execution explicitly for the FLR queue.
+- **1.2 Record:** The five trailers, in order, are `Link` to the
+  workqueue design discussion, `Suggested-by: Tejun Heo
+  <tj@kernel.org>`, `Signed-off-by: Marco Crivellari
+  <marco.crivellari@suse.com>`, `Link` to the submitted patch, and
+  `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. [Design discussion](https://lore.kernel.org/all/
+  20250221112003.1dSuoGyc@linutronix.de/) · [Patch submission](https://p
+  atch.msgid.link/20260907094822.121457-1-marco.crivellari@suse.com)
+- **1.3 Record:** The author describes a planned change to the default
+  affinity and identifies the commit that warns about omitted flags. The
+  message gives no affected release, crash trace, reproducer, or
+  hardware incident.
+- **1.4 Record:** The migration fixes a present-day issue in this
+  checkout. The driver passes exactly the flag combination that the
+  allocator diagnoses.
 
-## Phase 2: The diff
-- **2.1** One file, `fs/smb/server/smb2pdu.c`: 41 lines removed, none
-  added, all in `smb2_notify()`.
-- **2.2** Before: any Notify with FFFF in both FileId fields got
-  STATUS_PENDING and then an immediate STATUS_NOTIFY_CLEANUP, and was
-  never attached to a handle. After: it goes through
-  `ksmbd_lookup_fd_slow()`, which maps FFFF to `work->compound_fid`. A
-  compound Notify is then parked on the Create's handle like any other
-  watch. A standalone FFFF Notify now gets STATUS_FILE_CLOSED.
-- **2.3** Record: logic/protocol correctness. A spurious special case
-  cut off the MS-SMB2 related-operation FileId inheritance.
-- **2.4** Record: the remaining path is the generic one this tree
-  already uses for every normal Notify. `in_work` and `in_hdr` are still
-  used further down, so no variable becomes unused. Regression risk is
-  very low.
+### Phase 2 — Diff analysis
 
-## Phase 3: Git history
-- **3.1** Blame: the block comes from 152036e875e8 ("ksmbd: defer
-  CHANGE_NOTIFY completion instead of STATUS_NOT_IMPLEMENTED"), which is
-  in v7.3-rc1 and not in v7.2. Line 12417 was later touched by
-  2a0e037648da (encrypted interim responses). Record: introduced in
-  v7.3-rc1 and present in this tree.
-- **3.2** No Fixes: tag. The effective target is 152036e875e8, which is
-  in this tree.
-- **3.3** Upstream the series is 6a382d599951 → fe16b8f4ce34 (blocking-
-  wait refactor) → 74e609fed57f. This patch stands alone: it needs
-  nothing from the refactor. Related prerequisites are already here:
-  477cb2b01949e (FileId inheritance for related requests, with
-  CHANGE_NOTIFY in `smb2_get_file_ids`) and
-  `smb2_send_interim_compound_prefix()`.
-- **3.4** ChenXiaoSong is actively working on ksmbd change notification
-  and Windows compound handling. Namjae Jeon, the ksmbd maintainer,
-  applied it.
-- **3.5** Record: no missing dependencies.
+- **2.1 Record:** One file,
+  `drivers/net/ethernet/marvell/octeontx2/af/rvu.c`, one function,
+  `rvu_flr_init()`, and one line replaced (`+1/−1`).
+- **2.2 Record:** The sole hunk changes the flags from `WQ_HIGHPRI |
+  WQ_MEM_RECLAIM` to `WQ_HIGHPRI | WQ_MEM_RECLAIM | WQ_PERCPU`. It
+  affects queue creation during initialization. The queue name and
+  `max_active = 0` are the same on both sides.
+- **2.3 Record:** This is an allocator API contract violation. With the
+  old argument, the allocator enters the missing-affinity branch, warns
+  once at that shared site, and adds `WQ_PERCPU`. The new argument
+  bypasses that branch.
+- **2.4 Record:** Regression risk is very low. A focused test of the
+  local validation code produced effective flags `0x118` for both
+  inputs. The old input reached the warning once and the new input
+  reached it zero times.
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig` shows revisions v3 (2026-08-08), v4 (2026-08-09) and
-  v5 (2026-08-25). The v5 thread is at patch.msgid.link/20260825135108.7
-  16663-2-chenxiaosong@chenxiaosong.com. The key exchange is in the
-  earlier v2 thread of Gael's blocking-wait patch:
-  - 2026-07-25, ChenXiaoSong: "When Windows is used as the client, this
-    check must be removed because Windows sends a compound request:
-    CREATE dir; CHANGE_NOTIFY, fid = compound fid."
-  - 2026-07-26, ChenXiaoSong tested a macOS client: "this check is not
-    needed either."
-  - 2026-07-26, Gael Blivet, who wrote the sentinel: "I also confirmed
-    after testing that it is not needed. The initial analysis was based
-    on packet capture and I mistook it as a macOS requirement."
-- **4.2** Recipients were Namjae Jeon, Tom Talpey, Sergey Senozhatsky
-  and linux-cifs. Namjae applied the series.
-- **4.3** No bug report link. ChenXiaoSong's earlier compound-prefix
-  series says Windows Explorer can stall when this Create+Notify
-  compound is mishandled.
-- **4.4** The smbtorture failures Namjae reported on v4 (session expire
-  tests) were traced to patch 2/3's signing path, not this patch.
-- **4.5** No stable-specific discussion found.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1** Modified function: `smb2_notify()`.
-- **5.2** It is called through `smb2ops.c:231` for every SMB2
-  CHANGE_NOTIFY, so any authenticated client can reach it.
-- **5.3** Callees involved: `ksmbd_lookup_fd_slow()` (`vfs_cache.c:954`,
-  maps FFFF to `compound_fid`), `setup_async_work`,
-  `smb2_send_interim_resp` and the deferred `notify_pendings` path.
-- **5.4** Record: Windows Explorer watching a share sends this compound
-  in normal use.
-- **5.5** `init_chained_smb2_rsp()` sets `compound_fid` from a
-  successful CREATE response, so the generic lookup resolves the
-  compound case correctly.
+- **3.1 Record:** Blame identifies `4e527f1e5c155` as the change from
+  `alloc_ordered_workqueue()` to this `alloc_workqueue()` call, first
+  released in v7.1. The missing-flag warning came from `21c05ca88a548`,
+  first released in v7.2. The latter is when this omission became
+  diagnostic.
+- **3.2 Record:** No `Fixes` target was supplied. I inspected the driver
+  conversion and the warning-introducing commit directly and verified
+  both are ancestors of local `HEAD`.
+- **3.3 Record:** The similarly titled `a77fb1ace44ed` converted the
+  mailbox queue in `rvu_mbox_init()`. Its diff leaves the FLR allocation
+  untouched. The candidate is a standalone follow-up.
+- **3.4 Record:** Marco Crivellari authored that mailbox conversion, the
+  related networking conversion `27ce71e1ce818`, and the allocator
+  warning. `MAINTAINERS` lists other developers as the RVU AF
+  maintainers. [RVU AF maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15902)
+- **3.5 Record:** All three workqueue commits cited in the message are
+  ancestors of `HEAD`. The flag definition from `930c2ea566af` is
+  available. The candidate calls no new function and needs no
+  prerequisite backport. [Flag definition](/home/sasha/linux-
+  cve/include/linux/workqueue.h:406)
 
-## Phase 6: This tree
-- **6.1** The tree is v7.3.6, and the sentinel block is at
-  `fs/smb/server/smb2pdu.c:12383-12421`.
-- **6.2** `git apply --check` succeeds, hunk 1 at offset 446.
-- **6.3** No equivalent fix is already here. This tree has the companion
-  compound fixes (prefix send, FileId inheritance), and 73 ksmbd commits
-  have landed since v7.3.
+### Phase 4 — Mailing-list research
 
-## Phase 7: Subsystem
-- **7.1** ksmbd, the in-kernel SMB server. Record: IMPORTANT for anyone
-  serving Windows or macOS clients.
-- **7.2** Very active; 7.3.y tracks ksmbd fixes closely.
+- **4.1 Record:** `b4 dig` matched the September 7 submission by patch
+  ID. The retrieved thread contains the patch and an automated net-next
+  application notice. No later revision, human objection, testing
+  report, or stable nomination appeared in that thread. [Submission thre
+  ad](https://patch.msgid.link/20260907094822.121457-1-
+  marco.crivellari@suse.com)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included `netdev`,
+  `linux-kernel`, workqueue maintainer Tejun Heo, networking maintainer
+  Paolo Abeni, and RVU AF maintainers Sunil Goutham, Geetha Sowjanya,
+  and Subbaraya Sundeep. The thread supplies no individual review
+  endorsements beyond the recorded trailers.
+- **4.3 Record:** The earlier link is a design discussion. Frederic
+  Weisbecker proposed warning on omitted flags to catch missed callers,
+  and Tejun agreed with the staged approach. Neither linked thread
+  documents an OcteonTX2 field failure. The affected-user count is
+  unknown. [Design-thread exchange](https://lore.kernel.org/all/Z-1-
+  _hOEzp9st1wg@slm.duckdns.org/)
+- **4.4 Record:** `b4 dig -a` returned the design thread and the single
+  September driver patch. An author-and-subject search also found the
+  earlier OcteonTX2 conversion. The Git diffs establish that it
+  addressed a different queue.
+- **4.5 Record:** Stable-archive searches by driver subject and by
+  `rvu_afpf_flr` plus `WQ_PERCPU` returned “No results found.” I found
+  no stable-specific objection or nomination in those searches.
 
-## Phase 8: Impact and risk
-- **8.1** Affected: ksmbd users with Windows clients.
-- **8.2** Triggered by the standard Windows Create+Notify compound when
-  a client watches a directory.
-- **8.3** The watch is completed with STATUS_NOTIFY_CLEANUP while its
-  handle is still open, which is wrong protocol behavior. The in-tree
-  comment says early completion makes macOS Finder re-enumerate the
-  directory forever. A similar loop or stall on Windows is plausible but
-  I could not verify it. Severity: MEDIUM interop bug, a regression from
-  v7.3-rc1.
-- **8.4** Benefit is moderate. Risk is very low: a pure removal that
-  falls back to an existing, already-used path. The one behavior change,
-  a standalone FFFF Notify now getting STATUS_FILE_CLOSED, was checked
-  against macOS by both developers.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-- **For:**
-  - Fixes behavior added in v7.3-rc1 that is present in this tree.
-  - The removed code's own author said it was based on a misread packet
-    capture.
-  - Deletion only, with the fallback path already in use.
-  - Applies cleanly and needs no other commits.
-- **Against:**
-  - The commit message gives no concrete symptom.
-  - It is part of a larger refactor series, though it does not depend on
-    the rest of it.
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS. Tested against Windows and
-     macOS clients per the thread; the maintainer applied it.
-  2. Fixes a real bug: PASS. Windows' related-compound Notify is wrongly
-     completed at once.
-  3. Important issue: PASS, but marginal. This is client interop, not a
-     crash.
-  4. Small and contained: PASS. 41 lines removed.
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **Exception category:** none applies.
+- **5.1 Record:** `rvu_flr_init()` is the only modified function.
+- **5.2 Record:** Its sole direct caller is `rvu_probe()`. Probe calls
+  it after mailbox initialization and before interrupt registration.
+  [Probe sequence](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:3638)
+- **5.3 Record:** `rvu_flr_init()` programs the PF reset configuration,
+  allocates the queue and work-item array, initializes work items with
+  `rvu_flr_handler`, and initializes the mutex. The edit affects only
+  the queue allocation. [Function body](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:3360)
+- **5.4 Record:** PCI device matching invokes `rvu_probe()` →
+  `rvu_flr_init()` → `alloc_workqueue()` → `__alloc_workqueue()` through
+  the allocation wrappers. Reaching queue creation is sufficient. A
+  reset interrupt is unnecessary. [PCI probe
+  dispatch](/home/sasha/linux-cve/drivers/pci/pci-driver.c:476) ·
+  [Workqueue wrapper](/home/sasha/linux-cve/kernel/workqueue.c:6030)
+- **5.5 Record:** The sibling mailbox queue already passes the same
+  three flags. The CGX, representor, and MCS queue allocations inspected
+  in the AF directory also specify `WQ_PERCPU`. [Mailbox
+  allocation](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:2648)
 
-## Verification
-- [Phase 1] Read the full message of 6a382d599951 in fs-next: only two
-  sign-offs.
-- [Phase 2] Compared the diff with the local `smb2_notify()` (lines
-  12362-12530). `in_work` and `in_hdr` are still used after the removal.
-- [Phase 3] Blamed the block to 152036e875e8. It is an ancestor of v7.3
-  but not v7.2 (describe: v7.3-rc1~77^2~94). The candidate describes as
-  v7.4-rc1~91^2~86.
-- [Phase 3] `git show 477cb2b01949e`: it adds `SMB2_CHANGE_NOTIFY` to
-  the FileId-bearing commands and is in this tree.
-- [Phase 3] No commit in fs-next after the candidate references
-  6a382d599951 or 152036e875e8.
-- [Phase 4] Ran `b4 dig -a` and `-m`, and fetched the v3, v4 and July
-  threads with lei. The quotes from Gael and ChenXiaoSong above are
-  taken from those mails.
-- [Phase 5] `vfs_cache.c:954` maps FFFF to `compound_fid`.
-  `ksmbd_work.c:56` sets it to KSMBD_NO_FID for standalone requests.
-  `smb2pdu.c:584-587` sets it from the CREATE response.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
-  offset 446.
-- UNVERIFIED: what Windows clients actually do when the early
-  NOTIFY_CLEANUP arrives (loop, stall or silent stop). The commit does
-  not say.
-- UNVERIFIED: not compile-tested here. The change is a pure removal and
-  every remaining use of its variables is still in place.
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. The checkout contains both the driver’s omitted flag
+  and the allocator warning.
+- **6.2 Record:** The entire local `rvu.c` blob matches the candidate’s
+  parent blob. `git apply --check` passed. I applied the patch to a
+  temporary copy and compiled the resulting `rvu.o` against the local
+  v7.3.6 build headers with x86-64 `COMPILE_TEST`.
+- **6.3 Record:** The path-limited history and current source agree. The
+  earlier mailbox fix covers its caller, and the FLR caller still
+  reaches the missing-flag branch.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  change is specific to the Marvell OcteonTX2 RVU Admin Function
+  networking driver. That driver manages hardware resources for the
+  device’s physical and virtual functions. [Driver
+  Kconfig](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/Kconfig:9)
+- **7.2 Record:** The AF driver is actively maintained. Its latest 20
+  local history entries include fixes for completion-queue state
+  tracking, MCS resource cleanup, SR-IOV memory scaling, and mailbox
+  lifetime.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is systems with
+  `CONFIG_OCTEONTX2_AF` built in or loaded and a matching RVU AF PCI
+  device whose probe reaches FLR initialization. [PCI ID
+  table](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:44)
+- **8.2 Record:** The condition is deterministic at that allocation.
+  Whether it prints depends on whether another caller has already fired
+  the shared `WARN_ONCE`. The traced entry is PCI probe. Manual driver
+  binding is owner-write-only (`0200`), and I found no direct
+  unprivileged trigger. [Driver bind attribute](/home/sasha/linux-
+  cve/drivers/base/bus.c:277)
+- **8.3 Record:** **MEDIUM** under the default warning policy. The
+  allocator reports the problem and supplies the intended flag.
+  **CRITICAL** if this warning fires with `panic_on_warn=1`, because the
+  warning path calls `panic()`. The latter is a verified code
+  consequence, with no field incident established. [Warning
+  policy](/home/sasha/linux-cve/Documentation/admin-
+  guide/sysctl/kernel.rst:893)
+- **8.4 Record:** The benefit is confined to affected hardware, but it
+  removes a probe-time warning and its conditional panic. The one-line
+  change retains the same priority, reclaim behavior, affinity, and
+  concurrency argument. The benefit outweighs the very low regression
+  risk.
+
+### Phase 9 — Stable criteria and decision
+
+- **9.1 Record:** Evidence for backporting includes a reachable warning,
+  identical effective flags, an exact source match, a clean application,
+  and a successful object build. The limits are hardware-specific reach
+  and the allocator’s existing fallback under the default policy.
+  Physical-hardware execution and field incidence remain unverified.
+- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Patched object compiled.
+  Isolated validation test confirmed the warning difference and equal
+  final flags. |
+  | Fixes a real user-visible bug | PASS | Normal device probe reaches
+  the missing-affinity diagnostic. |
+  | Important issue | PASS | Kernel warning by default, conditional
+  kernel panic under the documented policy. |
+  | Small and contained | PASS | One argument changed in one driver
+  function. |
+  | No new feature or API | PASS | Uses an existing flag to request the
+  existing behavior. |
+  | Applies to the local tree | PASS | Identical parent blob and
+  successful `git apply --check`. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  runtime warning fix.
+- **9.4 Record:** Backport the candidate as written to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located `ae768e41c03e` with a path-limited subject search and read
+its complete Git message. Verified the subject, three referenced
+commits, five trailers, and absence of a reported incident. |
+| 2 | Inspected `git show --numstat --patch`, the flag definitions, and
+the allocator body. Confirmed one line replaced and the fallback to
+`WQ_PERCPU`. |
+| 3 | Ran line-limited blame, inspected the originating diffs, checked
+release-tag and `HEAD` ancestry with `git merge-base --is-ancestor`, and
+searched file and author history. Distinguished the mailbox conversion
+from the FLR allocation. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the two-message
+patch thread and the nine-message design thread. Direct web fetches
+failed, but `b4` recovered both threads. Lore’s mailbox search returned
+related submissions and explicitly returned no results for the two
+stable queries and the exact warning-report query. |
+| 5 | Searched local call sites and sibling allocations, then read PCI
+dispatch, driver probe, FLR initialization, interrupt queueing, and the
+allocator wrappers. Confirmed the warning is on the probe path. |
+| 6 | Checked `git describe HEAD`, the top-level `Makefile`, tracked
+source differences, and blob IDs. Dry-applied the diff, applied it in a
+temporary directory, verified the patched blob against the candidate,
+compiled `rvu.o`, and inspected its allocation calls. |
+| 7 | Read `Kconfig`, the driver Makefile, `MAINTAINERS`, and 20 path-
+limited AF history entries to verify scope, maintainership, and
+activity. |
+| 8 | Read the warning implementation, `__warn()`,
+`check_panic_on_warn()`, the sysctl documentation, and bind permissions.
+Ran an isolated test using the actual allocator condition and both
+source flag expressions, with warnings counted by a stub. The counts
+were `1` and `0`, and both results were `0x118`. |
+| 9 | Compared the findings with the checkout’s stable rules. No
+physical-device runtime test, independent hardware test report, or
+affected-user count was verified. |
 
 **YES**
 
- fs/smb/server/smb2pdu.c | 41 -----------------------------------------
- 1 file changed, 41 deletions(-)
+ drivers/net/ethernet/marvell/octeontx2/af/rvu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index ef64567ea0f57..74fc9e610fe55 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -12442,47 +12442,6 @@ int smb2_notify(struct ksmbd_work *work)
- 		return -EIO;
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
+index 937b085582b5f..b8f81e068f531 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
+@@ -3371,7 +3371,7 @@ static int rvu_flr_init(struct rvu *rvu)
  	}
  
--	/*
--	 * macOS backupd sends CHANGE_NOTIFY with FileId=FFFF...FFFF (share-root
--	 * sentinel) to watch for changes on the share root without holding an
--	 * open handle. Respond STATUS_PENDING + STATUS_NOTIFY_CLEANUP immediately;
--	 * without this, backupd aborts Time Machine setup on STATUS_FILE_CLOSED.
--	 */
--	if (req->VolatileFileId == SMB2_NO_FID &&
--	    req->PersistentFileId == SMB2_NO_FID) {
--		in_work = ksmbd_alloc_work_struct();
--		if (!in_work || allocate_interim_rsp_buf(in_work)) {
--			if (in_work)
--				ksmbd_free_work_struct(in_work);
--			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
--			smb2_set_err_rsp(work);
--			return 0;
--		}
--		if (setup_async_work(work, NULL, NULL)) {
--			ksmbd_free_work_struct(in_work);
--			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
--			smb2_set_err_rsp(work);
--			return 0;
--		}
--		smb2_send_interim_resp(work, STATUS_PENDING);
--		in_work->conn = work->conn;
--		in_hdr = smb_get_msg(in_work->response_buf);
--		memcpy(in_hdr, ksmbd_resp_buf_next(work),
--		       __SMB2_HEADER_STRUCTURE_SIZE);
--		in_hdr->Flags |= SMB2_FLAGS_ASYNC_COMMAND;
--		in_hdr->Id.AsyncId = cpu_to_le64(work->async_id);
--		smb2_set_err_rsp(in_work);
--		in_hdr->Status = STATUS_NOTIFY_CLEANUP;
--		in_work->async_id = work->async_id;
--		work->async_id = 0;
--		release_async_work(work);
--		if (smb2_send_interim_work(in_work, work, false))
--			ksmbd_debug(SMB, "failed to send notify cleanup\n");
--		ksmbd_free_work_struct(in_work);
--		work->send_no_response = 1;
--		return 0;
--	}
--
- 	/*
- 	 * KSMBD does not implement a real change-notification backend.
- 	 * Genuine SMB2 servers (and macOS smbfs) never complete a
+ 	rvu->flr_wq = alloc_workqueue("rvu_afpf_flr",
+-				      WQ_HIGHPRI | WQ_MEM_RECLAIM, 0);
++				      WQ_HIGHPRI | WQ_MEM_RECLAIM | WQ_PERCPU, 0);
+ 	if (!rvu->flr_wq)
+ 		return -ENOMEM;
+ 
 -- 
 2.53.0
 
