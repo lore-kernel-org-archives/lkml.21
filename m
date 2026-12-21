@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874537;
-	b=Aqf5REf9gKWbw7X+K1LGUxRMiaPm/9k5thmep2HzjeMemoDZrKIi0i5MAGLFdFo7rvgN
-	 /FD/DnfyYYC1svx0aoMD0P+E+CKSCUJVaO/pr+HDxX29U/IDOc6xkCMM55PHdOFhwT7af
-	 ODPbdXbttHULEuv8ojcR8vJUnId0YeCA2b5l3zLDMtJzhd5uQcFmf8YMlTBgH00/kTyNr
-	 Z3I0IivM1YhDcEkzWLkRGm/LeNx6xT3MHNt51OE34cjcmdmcEdakWUelj2rzHLbl5ukHt
-	 Ul96IU6aY9ctp8tnCbCF+GNyRSRyj22w9uWI17lZDAqUephm+57TIxR4idunW+7a+XA==
+	t=1797874542;
+	b=e6jKXzIjpizBDTp7WAVTBGqPWNHQdodMO6E85DTovvrtqgZqel//Ww4sI6q/uiAfYYuu
+	 niC6nIh+4s/CIScVtbRLzHcr3HJMmOR5Lq1xVehyAFcLeRLioRNy8jfiWAEI8Q/4SWMHj
+	 +ikcpxmqwBm21hNFoHGwbFdRNY8hcSpYRI0/JL1UJ4LpPEY47DmoUCaqagoTSmeVFbcHG
+	 pxvE2lH7XgHQL0UhJfgoj6kO8/wrJ9YX9DD3NPRRyiz9eW2PbFUk3iEvMIQjQwOuR/90e
+	 TUR1/1L4cBmVvQqKlPCb1xkMzDunu996UkRJJaNLaS15uhZSu8dwnfYAq31gEO4Zyrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874542;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m29i8KYvE19KuOQzNtalgEwW8F7YpcW2aOot0Xy1oiY=;
-	b=w0igtYqlrEaq9fvtw466ivF5NcvYoKq3vC8kpUYHONxWYn6IO1F+2AyybQ1o1Z1W5zZU
-	 HA1Qyadrrij8S2bymNjRVo6LjUUkMrM0sX+6gLOhDvAzX1n42juMfhKHGBG6OmKakKgD9
-	 A4ecp69eMh2Nxa7DdAcHS/RfrQB1jlaTYeF3zOaQdaOMHZYdetPkQ2CsOSu56kknfBODH
-	 L+SvJIHJ+PMkI1ssGi8X3gAdHPFG5bduF8yUf5ccl1rzPySchGV9rDOnLtGeSAuJslqfU
-	 brzEqcsj4Jk0PnV8WvBJADMX7FyxWKapIb3ea45p2DjaYxLvgGGQMCcfao1rLE0vL2w==
+	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
+	b=tR36FtOve78SJSZbs10LZh4c7ySeQyYenAOP8RFFEQvwhQivWCXdwbieojj6UUQClqmk
+	 TON1Sh7C6B2HsJIQ3n31D6KKliMtszrILG3H7+vUL6mY55uAJl+nCVtAM51YRpeBstd9h
+	 W2wYf8eUAPwQ2mfUBlJqQPpuCwKz30ROpo2x899SOX4/mnBRKBJ3wZtfht2wA/QfHZ9EJ
+	 g/1bH95oxOEeKiZz55RXTpSiUZthlN5XrGDhzxdp5/a92idNUuhxX6Ms7q9nFD5H9Lx4d
+	 igTidCSCVR0kTO7xu6+onKYjZCk7II7+kArEVay51ktr6xq9t/PX/KTCw5lS/mRYV/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFkz0uF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4EE61273C2;
-	Mon, 21 Dec 2026 17:35:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E53A60AC56B;
+	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFkz0uF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C5C1F000E8;
-	Mon, 21 Dec 2026 17:35:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33221F000D9;
+	Mon, 21 Dec 2026 17:35:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874537;
-	bh=m29i8KYvE19KuOQzNtalgEwW8F7YpcW2aOot0Xy1oiY=;
+	s=k20260515; t=1797874542;
+	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lFkz0uF3u80g74rylf7vuaUId2C+4SM1mIGJFeOXzU8YdAhzzYzpKjwoGF2ZhFJdp
-	 0M9xkEiw1Qfi5dctCBTrGUAl+CmoKxyYtfVZwm83VhUVgk6oukAmeXpgR3pxjD0mzc
-	 N5HQcHf6Pi8ilWzd1aiTqRG7n2a4Hjvd9aSoLIH/iOyQwtfV7ALfNm2mVq/17n7JbR
-	 uV7qNeB3U5MjXAi/SUgdoQmNQj2LufQivWb3aipTyjP8EAO675+KgtaygAn+55NK+I
-	 JNBE9jGXQbYZdLsL5UUMyH6J6TDjtM9YyLAzuQpBsx4jmaudlcTppf+jwRsP1uHSb7
-	 FXp5VujCCGuXw==
+	b=dmg4RRk6xRiBhsYjp9ibDXDpvPf8kz8a/yGkxv9OJVZWfXqRqxBhAcodTLc8NI+vY
+	 zp3M+EfKH6tyCIsBOG2AEDd++RG0SqhOucEp8wat10qaw7FEEz8cCTUWFpPKkpOH1O
+	 w7mBdB2ykXoYGjAm07gGVFXx/TPLPfbocO5/8QnQpvFRww1vdzF9dnbZ7uKwlX0s7t
+	 Lg8dDlgzT7M3vW2WpYIR2Y7rIGhrM8h98aoIkip3U4PztMK06WjkUkMc6EkEYFY4c7
+	 5VOeK4u0cBCBl+BUcw3jb7zLdJzcZhRS0cCitdfLPv5+Hy24qYBcb7oFtEPV9K2j6p
+	 IOadPdcdAPhcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ziyang Huang <hzyitc@outlook.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] spi: spi-qpic-snand: reject when no enough OOB space
-Date: Mon, 21 Dec 2026 12:00:39 -0500
-Message-ID: <20261221171316.1184659-724-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: props: validate property values loaded from disk
+Date: Mon, 21 Dec 2026 12:00:41 -0500
+Message-ID: <20261221171316.1184659-726-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,342 +73,364 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ziyang Huang <hzyitc@outlook.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 2a252105e03411e9a5fed78ad4a99e3b6dc98afd ]
+[ Upstream commit 9616d86bedb5b74c862e0956ee4941abc278c30c ]
 
-Print a clear error when the flash doesn't have enough space, instand of
-return -EBADMSG silently in read or write functions.
+Sashiko reported an out-of-bounds read during prop_compression_apply().
+It only checks the length for "no" and "none", but not for "lzo", "zlib"
+and "zstd". A crafted or corrupted image with a short value such as "lz"
+makes strncmp() read past the end of the buffer.
 
-ECC4 requires 64B OOB space.
-ECC8 requires 80B OOB space.
+Normally a prop is validated before applying, but that only applies to
+set and inherit paths, not the loading-from-disk path.
 
-Signed-off-by: Ziyang Huang <hzyitc@outlook.com>
-Link: https://patch.msgid.link/SEYPR01MB5882463D860A9670617D5834C9A72@SEYPR01MB5882.apcprd01.prod.exchangelabs.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Hardening the behavior by calling handler->validate() for non-empty values
+before applying them, the same as the set and inherit paths do. Invalid
+values are skipped with a warning.
+
+This may cause a behavior change: validate also rejects compression on
+inodes that cannot be compressed (NODATACOW or NODATASUM). Such an inode
+with an existing compression xattr, e.g. one set before "chattr +C" on
+an empty file, used to get BTRFS_INODE_COMPRESS applied on load. Now the
+property is skipped with a warning.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2a252105e034` to the checked-out Linux v7.3.6 tree.** The
-QPIC SPI-NAND driver accepts ECC layouts that exceed the flash page’s
-physical capacity. The local chip table contains a concrete example: the
-Macronix MX35LF2GE4AD has 2,048 data bytes and 64 out-of-band (OOB)
-bytes, but its 8-bit ECC requirement produces a QPIC layout needing 80
-OOB bytes. The patch rejects that configuration before MTD registration.
-It applies cleanly, compiles, and passed twelve host-side geometry
-tests. [Chip definition](/home/sasha/linux-
-cve/drivers/mtd/nand/spi/macronix.c:204) · [Local ECC
-initializer](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:256)
+The out-of-bounds read is present in this 7.3.6 tree, and the fix is a
+small, maintainer-acked validation of on-disk property values before
+they are applied. It should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `spi: spi-qpic-snand`. Action verb `reject`. The
-intent is to diagnose insufficient OOB space during ECC initialization.
-|
-| 1.2 | The complete trailers are `Signed-off-by: Ziyang Huang
-<hzyitc@outlook.com>`, the `Link:` to the v2 submission, and `Signed-
-off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-[Original Link trailer](https://patch.msgid.link/SEYPR01MB5882463D860A96
-70617D5834C9A72@SEYPR01MB5882.apcprd01.prod.exchangelabs.com) |
-| 1.3 | The author reports late `-EBADMSG` failures on reads or writes.
-The body gives 64-byte and 80-byte OOB requirements, without naming a
-page size, affected release, device, or reproducer. The code confirms
-those figures for 2 KiB pages and confirms the error on ECC reads. The
-write-side errno remains unverified. |
-| 1.4 | The subject describes a correctness fix. The diagnostic is only
-part of it: the new branch stops the driver from publishing an
-impossible layout. |
+**Step 1.1**
+Record: [btrfs] [validate] [property values loaded from disk must be
+checked before `prop_compression_apply()`]
 
-### Phase 2 — Diff and correctness
+**Step 1.2**
+Record: Reported-by: Sashiko <sashiko-bot@kernel.org>. Link:
+https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95.
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>. Signed-
+off-by: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>. No
+Fixes: tag and no Cc: stable (expected for this review). Upstream object
+`9616d86bedb5b74c862e0956ee4941abc278c30c` has the same body and was
+committed by David Sterba.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/spi/spi-qpic-snand.c`, one hunk, **9
-additions and 0 deletions**. Only `qcom_spi_ecc_init_ctx_pipelined()`
-changes. |
-| 2.2 | Previously, initialization calculated the codeword size and
-immediately installed the OOB layout. The new branch compares `cw_size *
-cwperpage` with `writesize + oobsize`. If the required size is larger,
-it logs both sizes and returns `-EINVAL` through `err_free_ecc_cfg`,
-before installing the layout or replacing the BAM transaction. Equality
-passes. |
-| 2.3 | This fixes missing geometry validation. Each 512-byte data step
-occupies `516 + 7 + 4 + 1 = 528` bytes with ECC4, or `516 + 13 + 2 + 1 =
-532` with ECC8. The OOB cost is therefore **16 or 20 bytes per step**.
-On a 2 KiB/64-byte chip with ECC8, the existing layout callback also
-calculates an ECC region starting at offset 65 and subtracts that offset
-from 64 into an unsigned length. The layout is demonstrably invalid
-before considering any hardware error. [ECC geometry](/home/sasha/linux-
-cve/drivers/spi/spi-qpic-snand.c:306) · [OOB region
-calculation](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:211) |
-| 2.4 | The comparison uses the driver’s existing codeword calculation
-and scales with page size. The local error label frees the OOB buffer
-and ECC allocation. Although `nand->ecc.ctx.priv` was assigned earlier,
-the SPI-NAND failure path skips the ECC cleanup callback, so it does not
-free that allocation twice. [Driver unwind](/home/sasha/linux-
-cve/drivers/spi/spi-qpic-snand.c:419) · [Probe
-unwind](/home/sasha/linux-cve/drivers/mtd/nand/spi/core.c:1970) |
+**Step 1.3**
+Record: A short compression property such as `"lz"` is passed to
+`strncmp()` for `"lzo"` (3), `"zlib"` (4), and `"zstd"` (4). The on-disk
+value is not NUL-terminated and is only `data_len` bytes long, so those
+comparisons read past the buffer. Set and inherit already call
+`handler->validate()`; the load-from-disk path does not. Invalid values
+are skipped with a warning. The author also records a behavior change:
+`validate()` rejects compression on `NODATACOW` / `NODATASUM` inodes, so
+an existing compression xattr on such an inode is no longer applied at
+load.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit memory-safety fix, not a cleanup disguised
+as one. The `NODATACOW` note is a documented side effect of reusing the
+existing validator.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the introducing diff trace the unchecked calculation
-and layout installation to `7304d1909080`, which added the driver.
-Ancestry checks place it in v6.15-rc1 and v6.15, after v6.14, and
-confirm it is an ancestor of local `HEAD`. `913bf8d50cbd` subsequently
-added ECC8. |
-| 3.2 | There is no `Fixes:` target to follow. The introducing commit
-was identified independently by blame and inspection. |
-| 3.3 | Relevant local changes include `65cb56d49f6e` for ECC property
-validation, `5504e50ffbcf` for OOB buffer cleanup, and `ed4b52b24c55`
-for automatic strength upgrades. None checks whether the final codewords
-fit the page. |
-| 3.4 | The path-limited author search found this candidate in Ziyang
-Huang’s SPI history through the candidate commit and no earlier SPI
-commit by that author in local `HEAD`. `MAINTAINERS` lists Mark Brown as
-SPI maintainer. [SPI maintainership](/home/sasha/linux-
-cve/MAINTAINERS:25838) |
-| 3.5 | The calculation, fields, and cleanup label used by the hunk all
-exist locally. The neighboring upstream read-helper refactor is outside
-the changed function. No prerequisite backport was identified. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: `fs/btrfs/props.c` only. The submitted patch is +15 lines in
+`inode_prop_iterator()`. Scope: single-function, single-file.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v2 by patch ID. `b4 dig -a` found v1 on August
-16 and v2 on August 17, 2026. V2 dropped an unrelated end-of-file blank-
-line deletion. The guard itself was identical. Mark Brown’s reply
-records upstream application. Neither retrieved thread contains a NAK,
-technical objection, or stable nomination. [v1
-submission](https://lists.openwall.net/linux-kernel/2026/08/16/354) ·
-[v2 discussion](https://lore-kernel.gnuweeb.org/linux-spi/SEYPR01MB58824
-63D860A9670617D5834C9A72%40SEYPR01MB5882.apcprd01.prod.exchangelabs.com/
-T/) |
-| 4.2 | `b4 dig -w` listed the author, driver author
-`quic_mdalam@quicinc.com`, contributor `j4g8y7@gmail.com`, Mark Brown,
-`linux-spi`, and `linux-kernel`. Brown’s reply confirms maintainer
-involvement. The thread contains no independent test report. |
-| 4.3 | The `Link:` leads to the patch submission. I found the author’s
-I/O failure description, but no separate device report, hardware test
-log, or affected-user count. |
-| 4.4 | Brown identifies this as a one-patch submission. Huang
-separately proposed changing the **default ECC selection**. That
-proposal edits how strength is chosen. The candidate validates the
-strength already chosen and works independently. [Separate default-
-selection proposal](https://lists.openwall.net/linux-
-kernel/2026/08/16/360) |
-| 4.5 | Direct lore search requests returned HTTP 403. The stable
-archive mirror returned no exact-subject match. A broader driver-and-
-errno search returned release and review summaries. I found no stable-
-specific technical objection or nomination for this guard. [Stable
-archive subject search](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22reject+when+no+enough+OOB+space%22)
-|
+**Step 2.2**
+Record: Before, `inode_prop_iterator()` always calls `handler->apply()`.
+After, a non-empty value is passed through `handler->validate()` first;
+a non-zero result logs `invalid prop ...` and returns without applying
+or setting `BTRFS_INODE_HAS_PROPS`. `len == 0` still goes straight to
+`apply()`, which resets compression to defaults. This is the inode-load
+path (`btrfs_load_inode_props()` → `iterate_object_props()`).
 
-### Phase 5 — Call paths and reachability
+**Step 2.3**
+Record: Memory safety / bounds. `iterate_object_props()` allocates
+`value_buf` with `kmalloc(data_len)` and copies exactly `data_len`
+bytes. In v7.3.6, `prop_compression_apply()` length-checks only `"no"`
+and `"none"`, then does `strncmp(value, "lzo", 3)`, `strncmp(value,
+"zlib", 4)`, and `strncmp(value, "zstd", 4)`. A 1–3 byte value reads 1–3
+bytes past the allocation. `prop_compression_validate()` rejects that
+value: `btrfs_compress_is_valid_type()` skips `strncmp` when `len <
+comp_len`, and the `"no"` / `"none"` checks require an exact length.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The sole modified function is
-`qcom_spi_ecc_init_ctx_pipelined()`. It is registered as the QPIC on-
-host ECC engine’s `.init_ctx` callback. [Callback
-table](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:490) |
-| 5.2 | The caller chain is `spinand_probe()` → `spinand_init()` →
-`nanddev_ecc_engine_init()` → `nanddev_find_ecc_configuration()` →
-`nand_ecc_init_ctx()` → QPIC `.init_ctx`. It runs during flash probe.
-[SPI-NAND probe](/home/sasha/linux-cve/drivers/mtd/nand/spi/core.c:2071)
-· [NAND configuration](/home/sasha/linux-
-cve/drivers/mtd/nand/core.c:406) · [Callback
-dispatch](/home/sasha/linux-cve/drivers/mtd/nand/ecc.c:112) |
-| 5.3 | The initializer allocates the ECC context and OOB buffer. A
-fitting geometry proceeds to `mtd_set_ooblayout()` and BAM transaction
-setup. Rejection invokes `dev_err()` and the existing allocation
-cleanup. |
-| 5.4 | An initialization error propagates out of `spinand_probe()`
-before `mtd_device_register()`. On the old I/O path, regular MTD reads
-reach `spinand_read_page()`, and QPIC read completion returns `-EBADMSG`
-for a recorded uncorrectable ECC failure. The same completion function
-immediately returns zero for writes and raw requests. [MTD
-registration](/home/sasha/linux-cve/drivers/mtd/nand/spi/core.c:2075) ·
-[QPIC completion](/home/sasha/linux-cve/drivers/spi/spi-qpic-
-snand.c:470) |
-| 5.5 | The sibling Qualcomm raw-NAND driver already gives
-`nand_ecc_choose_conf()` an explicit per-page OOB budget and rejects an
-invalid selection. [Raw-NAND attach](/home/sasha/linux-
-cve/drivers/mtd/nand/raw/qcom_nandc.c:1390) |
+**Step 2.4**
+Record: The change matches the set and inherit paths. The only handler
+in `prop_handlers[]` at v7.3.6 is compression, and its `.validate` is
+`prop_compression_validate` (non-NULL). Regression surface is the
+documented `NODATACOW` / `NODATASUM` case. Johannes Thumshirn reviewed
+that side effect as correct. No API or locking change.
 
-### Phase 6 — Applicability to this checkout
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile agrees. The unchecked transition from geometry calculation to
-layout installation is present. [Local source](/home/sasha/linux-
-cve/drivers/spi/spi-qpic-snand.c:343) |
-| 6.2 | `git apply --check --verbose` succeeded with a one-line offset.
-An independent application to a temporary copy succeeded with zero fuzz.
-The patched driver compiled to an object containing both the callback
-and the new diagnostic. No backport edits were needed. |
-| 6.3 | Source inspection and path-limited history found no equivalent
-guard. In particular, the local rule that upgrades ECC to 8 bits when
-OOB is at least 128 bytes does not account for page size. A 4 KiB page
-needs **160** OOB bytes at ECC8. [Local strength
-selection](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:285) |
+**Step 3.1**
+Record: At v7.3.6, the unchecked `strncmp` lines are from
+`3dcf96c7b9fe80` (Anand Jain, 2019-03-01). The `"no"` / `"none"` length
+checks are from `5548c8c6f55bf0` (David Sterba, 2021-06-14). Both
+commits are ancestors of v7.3.6. The exact-sized `value_buf` allocation
+is in v7.3.6.
 
-### Phase 7 — Subsystem context
+**Step 3.2**
+Record: No Fixes: tag. The upstream fix `9616d86bedb5` is not an
+ancestor of v7.3.6 (`git merge-base --is-ancestor` exit 1). The bug-
+introducing commits are in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** in deployment scope. This is the Qualcomm QPIC
-SPI-NAND controller’s pipelined ECC path, gated by
-`CONFIG_SPI_QPIC_SNAND`. The IPQ9574 reference-board firmware explicitly
-selects this engine. [Kconfig](/home/sasha/linux-
-cve/drivers/spi/Kconfig:991) · [Board configuration](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/ipq9574-rdp-common.dtsi:249) |
-| 7.2 | The subsystem and driver are active. The last twenty local SPI
-commits include QPIC fixes for bad-block-marker handling, read-location
-registers, and the controller version flag. |
+**Step 3.3**
+Record: Between v7.3.6 and this change, `fs/btrfs/props.c` also has
+`a0fac8a8efcae` (`btrfs: remove fs_info argument from
+btrfs_block_rsv_add()`). That hunk is only the `btrfs_block_rsv_add()`
+call in `btrfs_inode_inherit_props()`. It does not overlap
+`inode_prop_iterator()`. Standalone fix.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Qu Wenruo is a long-time btrfs developer. David Sterba (btrfs
+maintainer) committed the upstream patch. Other recent props.c work from
+Qu in this history is unrelated (`btrfs: make module init/exit match
+their sequence`).
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are those whose SPI-NAND flash uses QPIC host ECC
-with an oversized selected layout. In addition to the 2 KiB Macronix
-example, the local MX35LF4GE4AD entry specifies a 4 KiB page, 128 OOB
-bytes, and ECC8 per 512 bytes. Both are concrete chip geometries.
-Deployment of either on a particular QPIC board remains unverified.
-[Macronix entries](/home/sasha/linux-
-cve/drivers/mtd/nand/spi/macronix.c:204) |
-| 8.2 | The check is deterministic on each affected probe. Its inputs
-come from detected flash geometry, chip ECC requirements, firmware
-settings, and the driver’s strength-selection rule. Ordinary
-unprivileged MTD I/O does not select these probe-time inputs. Fleet
-prevalence is unknown. |
-| 8.3 | **HIGH for the affected flash device.** The old driver can
-publish an invalid OOB layout and report uncorrectable ECC on reads. I
-found no evidence establishing a kernel crash, persistent data
-corruption, or security impact from this issue. |
-| 8.4 | **High benefit for affected devices, low backport risk.** Exact-
-fit and larger layouts pass. The operational trade-off is that a
-rejected flash device is unavailable through MTD, including for raw
-access. A 4 KiB/128-byte device also fails if the existing driver
-upgrades a requested ECC4 configuration to ECC8. One pre-existing
-teardown concern applies to rejected probes: on-host lookup takes a
-device reference, while the generic put checks `ctx.conf.engine_type`,
-which QPIC does not set. The driver does free both of its own
-allocations. [Engine reference acquisition](/home/sasha/linux-
-cve/drivers/mtd/nand/ecc.c:696) · [Generic release
-condition](/home/sasha/linux-cve/drivers/mtd/nand/core.c:386) |
+**Step 3.5**
+Record: `handler->validate`, `prop_compression_validate()`, and
+`btrfs_compress_is_valid_type()` already exist at v7.3.6. The patch
+context matches v7.3.6's `inode_prop_iterator()` exactly. No
+prerequisite commit.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The affirmative evidence is the invalid layout
-demonstrated from local code and chip definitions, the verified ECC
-read-error path, and a nine-line guard that applies and builds cleanly.
-The costs are loss of raw access on rejected devices and use of the
-existing probe unwind. Physical QPIC behavior, write-side `-EBADMSG`,
-and deployment frequency remain unverified. The decision rests on the
-demonstrated geometry error.
+**Step 4.1**
+Record: `b4 dig` found a single revision: https://patch.msgid.link/27eb7
+29ab79e98927812e0e1df9e699716df6036.1794522787.git.wqu@suse.com
+(2026-11-13, Qu Wenruo). Johannes Thumshirn replied on 2026-11-17 that
+skipping compression on inodes that cannot be compressed “is the correct
+thing to do either way” and added Reviewed-by. No NAK, no v2.
 
-**9.2 Record:** The six requested stable criteria give the following
-results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+**Step 4.2**
+Record: Sent to linux-btrfs@vger.kernel.org, Cc Sashiko. Reviewed by
+Johannes Thumshirn; committed by David Sterba.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exact size comparison,
-successful object build, and twelve host-side tests of the patched
-initialization logic. Hardware testing remains unverified. |
-| Fixes a real bug affecting users | PASS | Real chip definitions select
-layouts larger than the available page. The old code can advertise an
-invalid ECC region. |
-| Important issue | PASS | ECC reliability and availability of the
-affected storage device. |
-| Small and contained | PASS | Nine added lines in one driver
-initialization function. |
-| No new feature or API | PASS | Validates an existing configuration
-using an existing error path. |
-| Applies to the local tree | PASS | Clean application to v7.3.6 with no
-prerequisite or adjustment. |
+**Step 4.3**
+Record: The Sashiko URL is a client-rendered page; the fetch returned
+the project description, not the bug body. The report content used here
+is the one quoted by the author and present on lore. Trigger described
+there: short on-disk value `"lz"` during `prop_compression_apply()`.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver correctness fix.
+**Step 4.4**
+Record: One-patch series. The load-path check is self-contained.
 
-**9.4 Record:** Backport the candidate unchanged to v7.3.6.
+**Step 4.5**
+Record: A lore stable search for this subject returned only routine
+stable-release mail, not a discussion of this patch. Linux 7.3.6 was
+announced on 2026-11-23, after the 2026-11-13 submission and 2026-11-17
+review, which is consistent with the fix missing that tag.
 
-### Verification
+## Phase 5: Code paths
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to upstream
-`2a252105e03411e9a5fed78ad4a99e3b6dc98afd`. Read the full message and
-trailers with `git show`. |
-| 2 | Inspected the hunk, numstat, ECC constants, region types,
-initializer, and error label. Derived the per-step footprint and checked
-the unsigned region calculation. |
-| 3 | Ran line-limited blame, path-limited file, symbol, and author
-histories, and inspected the original driver and related changes. Used
-`git merge-base --is-ancestor` to verify introduction and local
-ancestry. Checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v1 and v2 thread
-mailboxes, compared their diffs, and checked the separate ECC-selection
-proposal. Recovered the blocked lore search through the archive mirror.
-|
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace callback registration, probe, error unwind, MTD reads, completion,
-and the sibling raw-NAND implementation. |
-| 6 | Verified the tag, Makefile, driver blob, clean applicability,
-zero-fuzz application, and object build. Checked the compiled callback
-symbol and diagnostic. The initial sandbox and temporary patch run
-encountered exhausted `/tmp` inodes. Both checks were retried
-successfully. The checked-out driver was untouched. |
-| 7 | Read the driver’s Kconfig entry, compatible match and board
-firmware, and the twenty most recent path-limited subsystem commits. |
-| 8 | Ran twelve host-side cases against the extracted patched
-initialization logic with kernel services stubbed. Cases covered one
-byte below, exactly at, and one byte above the 2 KiB ECC4/ECC8 and 4 KiB
-ECC8 thresholds, both Macronix geometries, and the local automatic
-strength upgrade. All passed. Rejections logged once and freed both
-allocations. Separately traced the generic engine-reference handling in
-source. |
-| 9 | Compared the results with the checked-out stable rules. The build
-was an x86-64 object compile; the runtime tests exercised geometry and
-cleanup on the host. No physical flash I/O or write-side errno was
-verified. |
+**Step 5.1**
+Record: Modified function: `inode_prop_iterator()`. Callees relied on:
+`prop_compression_validate()`, `btrfs_compress_is_valid_type()`,
+`prop_compression_apply()`.
+
+**Step 5.2**
+Record: `btrfs_load_inode_props()` has one caller,
+`btrfs_read_locked_inode()` in `fs/btrfs/inode.c`, when the inode item
+is followed by an xattr. That runs on ordinary inode instantiation
+(lookup, open, stat) for any inode that has xattrs.
+
+**Step 5.3**
+Record: `validate()` checks `btrfs_inode_can_compress()` and the value
+length, then `apply()` updates inode compression flags. The value buffer
+is not NUL-terminated.
+
+**Step 5.4**
+Record: Reachable from userspace by mounting a filesystem whose
+compression xattr is short and then accessing the inode.
+`btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()` before
+`btrfs_set_prop()`, so a normal `setxattr` of `"lz"` is rejected. The
+bad value comes from disk corruption or a crafted image.
+
+**Step 5.5**
+Record: Set (`btrfs_set_prop()`) and inherit
+(`btrfs_inode_inherit_props()`) already validate before apply. The load
+iterator was the remaining path. `"no"` and `"none"` were already
+length-checked inside `apply()`; the algorithm names were not.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: This checkout is 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`; `git describe` base tag `v7.3.6`). v7.3.6's
+`inode_prop_iterator()` calls `apply()` with no preceding `validate()`.
+The short-value `strncmp` and the exact-sized `value_buf` are both
+present. Upstream fix `9616d86bedb5` is not in v7.3.6.
+
+**Step 6.2**
+Record: Clean apply. v7.3.6's iterator matches the patch context.
+`a0fac8a8efcae` does not touch this function.
+
+**Step 6.3**
+Record: No other fix for this load-path overread is in v7.3.6. `git log
+v7.3.6..bb5412cb9f669 -- fs/btrfs/props.c` shows only the unrelated
+`btrfs_block_rsv_add()` signature change and this patch.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: btrfs, filesystem. Criticality: IMPORTANT (widely used
+filesystem; inode load is a common path).
+
+**Step 7.2**
+Record: props.c has a long history (property support from 2014,
+compression-value parsing since 2019). The missing length check has been
+in this tree's history since those commits.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Users of btrfs who mount a corrupted or crafted filesystem and
+access an inode whose compression property is shorter than the algorithm
+name.
+
+**Step 8.2**
+Record: Trigger is a compression xattr of length 1, 2, or 3 (anything
+shorter than `"zstd"` / `"zlib"`, or shorter than `"lzo"`). Not a normal
+`setxattr`. It runs on every load of that inode. An unprivileged user
+reaches it if they can mount such an image.
+
+**Step 8.3**
+Record: Out-of-bounds read of 1–3 bytes. With KASAN this is a slab-out-
+of-bounds report. Those bytes are leftover object contents; a match
+makes `apply()` treat the property as lzo, zlib, or zstd and can set the
+compression type and the filesystem incompat bit from bytes that are not
+part of the xattr. Severity: HIGH.
+
+**Step 8.4**
+Record: Benefit is high for a memory-safety bug on inode load. Risk is
+low: 15 lines, existing validator, one handler. The `NODATACOW` /
+`NODATASUM` change only drops an in-memory compression flag that
+`btrfs_inode_can_compress()` already refuses to honor
+(`inode_need_compress()` returns 0). The reviewer explicitly accepted
+that. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real overread of a non-terminated, exact-sized disk buffer; common
+inode-read path; fix is the same check the set and inherit paths already
+use; 15 lines; maintainer commit and reviewer endorsement of the only
+behavior change; buggy code is in v7.3.6 and the upstream fix is not.
+Against: trigger is a corrupt or crafted image, not a normal syscall;
+overread is a few bytes; inodes that cannot be compressed stop receiving
+`BTRFS_INODE_COMPRESS` from a leftover compression xattr.
+Unresolved: the Sashiko page did not render the original report body.
+The lore mail already contains the bug description used above.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Same validator as the other
+   paths; length checks are in `btrfs_compress_is_valid_type()` and the
+   `"no"` / `"none"` comparisons; reviewed and merged upstream.
+2. Fixes a real bug that affects users? PASS. Short on-disk compression
+   values overread on inode load.
+3. Important? PASS. Out-of-bounds read that can also mis-classify the
+   compression type. Severity HIGH.
+4. Small and contained? PASS. +15 lines, one function, one file.
+5. No new features or APIs? PASS. It refuses values the set path already
+   refuses.
+6. Applies to this tree? PASS. v7.3.6 context matches; dependencies are
+   already present.
+
+**Step 9.3**
+Record: No device-ID, quirk, devicetree, build, or documentation
+exception. It qualifies as a normal bugfix.
+
+**Step 9.4**
+This 7.3.6 tree still loads compression properties from disk without the
+length check that set and inherit already perform. The repair is the
+existing validator, it applies as written, and the only behavior change
+was reviewed as the right outcome.
+
+Verification:
+- [Phase 1] Parsed the supplied message and `git log -1` of upstream
+  `9616d86bedb5`: Reported-by Sashiko, Link, Reviewed-by Johannes
+  Thumshirn, SOB Qu Wenruo and David Sterba. No Fixes: tag.
+- [Phase 2] Diff is +15 lines in `inode_prop_iterator()` calling
+  `handler->validate()` before `apply()` when `len > 0`.
+- [Phase 2] v7.3.6 `iterate_object_props()` uses `kmalloc(data_len)` and
+  `read_extent_buffer(..., data_len)`; name buffer is the one that gets
+  a trailing NUL.
+- [Phase 2] v7.3.6 `prop_compression_apply()` length-checks `"no"` /
+  `"none"` only, then `strncmp` of 3 or 4 bytes for lzo/zlib/zstd.
+- [Phase 2] v7.3.6 `btrfs_compress_is_valid_type()` continues when `len
+  < comp_len` before `strncmp`.
+- [Phase 2] v7.3.6 `prop_handlers[]` has one entry, `.validate =
+  prop_compression_validate`.
+- [Phase 3] `git merge-base --is-ancestor 3dcf96c7b9fe80 v7.3.6` and
+  `5548c8c6f55bf0 v7.3.6` both exit 0. Upstream `9616d86bedb5` vs v7.3.6
+  exits 1.
+- [Phase 3] `git blame -L 314,355 v7.3.6 -- fs/btrfs/props.c` assigns
+  the unchecked `strncmp` to `3dcf96c7b9fe80` (2019-03-01).
+- [Phase 3] `a0fac8a8efcae` changes only `btrfs_block_rsv_add()` in
+  `btrfs_inode_inherit_props()` (`@@ -440`).
+- [Phase 4] `b4 dig -c 9616d86bedb5` and `-a`: single v1 at the msgid
+  above. `b4 dig -m` review: Johannes Thumshirn, “correct thing to do
+  either way”, Reviewed-by.
+- [Phase 4] `b4 dig -w`: To linux-btrfs, Cc Sashiko.
+- [Phase 4] WebFetch of the Sashiko URL returned the site description;
+  bug-body details are UNVERIFIED beyond the lore text.
+- [Phase 4] lore stable search did not show a dedicated thread for this
+  patch.
+- [Phase 5] `btrfs_load_inode_props()` caller is
+  `btrfs_read_locked_inode()` (`fs/btrfs/inode.c` around the xattr
+  slot). `btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()`
+  before `btrfs_set_prop()`.
+- [Phase 5] `inode_need_compress()` returns 0 when
+  `btrfs_inode_can_compress()` is false (`NODATACOW`, `NODATASUM`, or
+  data-reloc root).
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. v7.3.6 `inode_prop_iterator()` matches the pre-
+  patch code.
+- [Phase 8] Failure mode is a 1–3 byte read past a `kmalloc(data_len)`
+  buffer on inode load. Severity HIGH.
 
 **YES**
 
- drivers/spi/spi-qpic-snand.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/btrfs/props.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/spi/spi-qpic-snand.c b/drivers/spi/spi-qpic-snand.c
-index efea3657a6d70..a02fcc3299a87 100644
---- a/drivers/spi/spi-qpic-snand.c
-+++ b/drivers/spi/spi-qpic-snand.c
-@@ -344,6 +344,15 @@ static int qcom_spi_ecc_init_ctx_pipelined(struct nand_device *nand)
- 	ecc_cfg->cw_size = ecc_cfg->cw_data + ecc_cfg->bytes;
- 	bad_block_byte = mtd->writesize - ecc_cfg->cw_size * (cwperpage - 1) + 1;
+diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
+index bb77d46376d4b..5f706fe73127f 100644
+--- a/fs/btrfs/props.c
++++ b/fs/btrfs/props.c
+@@ -273,6 +273,21 @@ static void inode_prop_iterator(void *ctx,
+ 	struct btrfs_root *root = BTRFS_I(inode)->root;
+ 	int ret;
  
-+	if ((ecc_cfg->cw_size * cwperpage) > (mtd->writesize + mtd->oobsize)) {
-+		dev_err(snandc->dev,
-+			"Current ECC settings require %d bytes, but the flash only has %d+%d bytes.\n",
-+			(ecc_cfg->cw_size * cwperpage), mtd->writesize,
-+			mtd->oobsize);
-+		ret = -EINVAL;
-+		goto err_free_ecc_cfg;
++	/*
++	 * The value comes from disk and is not trustworthy, nor NUL terminated.
++	 * An empty value is valid and just resets the property to defaults.
++	 */
++	if (len > 0) {
++		ret = handler->validate(BTRFS_I(inode), value, len);
++		if (unlikely(ret)) {
++			btrfs_warn(root->fs_info,
++				   "invalid prop %s for ino %llu (root %llu): %d",
++				   handler->xattr_name, btrfs_ino(BTRFS_I(inode)),
++				   btrfs_root_id(root), ret);
++			return;
++		}
 +	}
 +
- 	mtd_set_ooblayout(mtd, &qcom_spi_ooblayout);
- 
- 	/*
+ 	ret = handler->apply(BTRFS_I(inode), value, len);
+ 	if (unlikely(ret))
+ 		btrfs_warn(root->fs_info,
 -- 
 2.53.0
 
