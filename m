@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874925;
-	b=Uga+amZcUwR6SsEvM/6Bit3KZWBKATa9AkvbB2hgLF6yY+iUdWBOczH3fQMVNkXW5p4D
-	 +59OV1RWfpP3kEckhBpIlAAPif+gt9jL7OJAIQG2Ad5y/+33sQk+JvQC5cVDtYfWVD38w
-	 5e2qZk2XMGOBfPGpaKOENmAayb7wop6QG5F7aEBJZPgeg3WqjMddn8/WxF5LMjvl2gOT2
-	 HIC86GFUAEHn6m9yB18VlKCaOh46p4/M9383ZbNjPCi0PfvkQRZnxOn1OuEDJgA8n9K40
-	 SZVoFGpEuO55tw7SBI/Z3W0kRfZo6u9Gg0SuR612GE6D4K97FoOA/GyVzXfaQebanJA==
+	t=1797874930;
+	b=Ugm/cr5HhcIMOVhIPlwKNfiZcuILFgWjDR2OyWwpCkWDNEZ+BW1Iv4HxKv8m/+1e56pG
+	 UDAAmaCIut8udKXDOQUETnN/Nqeh5619oJGTo+uxjsxrgjYTUtpePDvz+RR1uAn4l2LCY
+	 VGTTP8aqF5GQDxVXxLWD2Hf2eti3TVsiCoQVwQCPt/YLIBcP2XGzA5M7IeLYLq9IgJJGi
+	 sHHBlSf9m2F2yTNfML6B2bnauRG1ywVJsy7nyAzDUs6Iwz5dEzvh+jgqi61RPkXe5Lw26
+	 kXOt83VZKbr1Kleaofk6bcLa2kL/o2IdW0xjC37FfPRYJXswjKva8so7SeHemBOiQng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874930;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
-	b=ZWgajc6B1hvFE9kvPghbvZFlc/E+83+AIoyMCEnDzMD0yMSYTd8VaV+6LG5ZqrrprIKQ
-	 85nKYRS+N4ph02FgDVsbh/+D+yTPLINhfkZIWmtNVnqO2ulKAz0G+H+ATJPMIJhG2kOGp
-	 vQyHU8YXLCU3QtalW7RRe8JetQvPBJfp9O8e+zre9HnJ4TkGPDhEpgnYhYEp74H+UiYu/
-	 E+5zwZaoIOuTmP+iXScKRZWugzmotjnfU9wmGTadAwLZpG8fMoN6DkKshWWd/zvQVcDRa
-	 s080c+1Y1lEaxieZUvZnpV2P4rt9meJBFNVT8vBRCvYJpMK6MxfMMIjuxg8w5hK3CXA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
+	b=aecY/SZG7MDFCSj3XRP3cM5zXGc7Bp2gM+VBOYH50Mqi8HHTf3kXoHDjq0Ryo1HEZ1JB
+	 Ynx6eQ1x/8/hKnMkTaA11J87Bvxg8SutCtBqvwZI+2ie2KmCygQSTn9FoL/dUtp4aDt7C
+	 WSr052CHWDTkcFAg1p85CIz/vCPg7YSBXOBNj+jDniMZPSd6PUk0uOtukufJHn9SI+O6w
+	 P5LHnyu/HZ1NcjEa4IRzGhuCt+9LUxrlwlU9vI5mQwn38AUQ5ePQoFd/iZXK+YLMM1WKN
+	 FAWSQT61gOCXtgFPYSsRkTcSxqFkeQx+o7R3wMmzX88KT4i1yRTBUl3WOe6cKOn7hyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EF460C2181;
-	Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE1F60730CA;
+	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58EC1F000DA;
-	Mon, 21 Dec 2026 17:42:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056D21F000DA;
+	Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874925;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
+	s=k20260515; t=1797874930;
+	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dF5VLC8lfz6blUPYwk52gSrumb7FImjLWzlH5SuCdOpLCVFcJJWW3Y7dy8jfk3TSZ
-	 ZUuPS+Q/TUCdP44ki6uTPju3tjae/X/Ywb4SLP/Fx1u2z5WCfq1U7lHumtVRhtzUbf
-	 85DwurO6HYydHYWcOnR3o1/Us7kHrkFnNdQIv6c2bbhnCcSoAI7LXP0O6exi7YLY7y
-	 HKys5qn1blvwjD/ZGxGO9xtr0KuIncif6UhjN4HmV23xngnlGj8qfk3wFTyAyUUY31
-	 uL4KKrb+4+lP3M2RWHfjWKNbexSUIs7T3bsDpJnCfmpCdmVvtyoHTG5u/r3hSqGrsw
-	 gUGf9aiez0Pig==
+	b=nljFUen9ZTXmw/dviPM2AZvG3Ta4hMR1FJQol+v9hY/bRu7sLAKMdLbCskm4Qjbg6
+	 pONh/OOBmXEYBfcjac0/dbS71WxX1eZic7v3wu3EGBFNnI9rIX8Wt3l/2zSOBvHAF9
+	 zxXWZiHy83YVugy7dix0VekxbCsl8pmsq2p1GEYv5TEPW9Fq97Dolrv3cYvykozCcE
+	 SZUGu0jN/Z6ZKWBXrdo+esPsiEm5uxG3WbemdXr3OmNv2giR2a6ORAe1UbQb0U/AL3
+	 Ulk6hJAeMPyfVZmAK0W7XGd0C99YtJQTcxrx+T9rucyocMqmxYeS1b/eXWVTbLBOwn
+	 61AxPbXCkY88A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: luyuantao <luyuantao@kylinos.cn>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: support for another device ID
-Date: Mon, 21 Dec 2026 12:04:16 -0500
-Message-ID: <20261221171316.1184659-941-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/panic: Fix the loop that causes kmsg to not display correctly
+Date: Mon, 21 Dec 2026 12:04:19 -0500
+Message-ID: <20261221171316.1184659-944-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,185 +72,260 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: luyuantao <luyuantao@kylinos.cn>
 
-[ Upstream commit 80b4900412e06a7b28a196c850f522915aad5836 ]
+[ Upstream commit b537d87d2632c9a72afa08755b2de89a5b3ab70f ]
 
-Add support of another flavor of AX231.
+When kmsg_buf completes drawing the screen and yoffset is less than 0,
+kmsg_dump_get_buffer continues to obtain the buffer. This potential loop
+may cause panic_flush not to be executed immediately or even not to be
+executed at all, resulting in a garbled screen display instead of normal
+logs
 
-Link: https://patch.msgid.link/20260923160318.af9e8f9c1548.I1fd3aa97da28065966952c36edcdb99acd5313cb@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+So, the loop should be exited immediately after drawing kmsg_buf
+
+Signed-off-by: luyuantao <luyuantao@kylinos.cn>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
+Link: https://patch.msgid.link/20260126100732.365-1-luyuantao01@163.com
+Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a one-line entry that only
-affects AX231 cards with PCI subsystem ID 0x4294. Without it, the driver
-treats those cards as AX211 and turns on 6 GHz and 160 MHz, which AX231
-hardware doesn't support.
+I'm recommending YES for 7.3.6. The commit is upstream as b537d87d2632c
+(in v7.4-rc). It is a one-line, risk-free fix: once the kmsg panic
+screen is full, the kernel keeps walking the rest of the log buffer for
+nothing, and that walk delays the screen flush. A later fix to the same
+loop is already in this tree, and this one applies cleanly.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem `wifi: iwlwifi:`; action "support for
-  another device ID"; it adds a second AX231 subsystem ID.
-- **1.2 Tags.** There is only a Link: tag
-  (`20260923160318.af9e8f9c1548...@changeid`) and the Signed-off-by of
-  Miri Korenblit, the iwlwifi maintainer. There is no Fixes:, Reported-
-  by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body.** "Add support of another flavor of AX231." It names no
-  symptom. The AX231 commit it builds on (1821c068aa5ea) explains why it
-  matters: AX231 is an AX211 variant without 6E and limited to 80 MHz.
-  The subsystem ID is the only way the driver can tell the two apart.
-- **1.4 Hidden fix?** Yes. Without the entry, 0x4294 cards get the wrong
-  configuration (details in Phase 2).
-- Record: hardware identification fix; it adds a device ID to an
-  existing driver.
+**Step 1.1. Record:** The subsystem is `drm/panic`. The verb is "Fix".
+The claimed intent is to stop the kmsg panic-screen loop once the screen
+is full, so the panic flush runs promptly.
 
-## Phase 2: Diff
+**Step 1.2. Record:**
+- Acked-by: Javier Martinez Canillas (Red Hat, DRM developer).
+- Reviewed-by: Jocelyn Falempe (author of drm_panic).
+- Link: patch.msgid.link/20260126100732.365-1-luyuantao01@163.com.
+- Signed-off-by: the author, then Jocelyn Falempe, who committed it.
+- There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
 
-- **2.1 Scope.** One file,
-  `drivers/net/wireless/intel/iwlwifi/pcie/drv.c`, +1/-0, a new row in
-  `iwl_dev_info_table[]`.
-- **2.2 Before and after.** `iwl_pci_find_dev_info()` searches the table
-  from the last entry to the first. The match must be exact on all 16
-  bits of the subdevice, because `SUBDEV()` sets `subdevice_m_h = 15`
-  and `m_l = 0`.
-  - Before: a GF radio with subdevice 0x4294 skips the AX231 0x0294
-    entry, the AX411 (CDB) entry and the AX210 entry (device 0x2725). It
-    then matches the generic `IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name,
-    RF_TYPE(GF))` entry.
-  - After: it matches `iwl_rf_ot` / `iwl_ax231_name`.
-- **2.3 Mechanism.** `iwl_rf_ot` is defined as `iwl_rf_hr_80mhz`, which
-  sets `.bw_limit = 80` and leaves 6 GHz support off. `iwl_rf_gf` sets
-  `.uhb_supported = true` and has no bandwidth limit. So today a 0x4294
-  AX231 is driven with 6 GHz and 160 MHz turned on and shows up as
-  "AX211 160MHz". Both configurations use firmware API 100, so firmware
-  loading is not affected.
-- **2.4 Quality.** It is obviously correct and copies the 0x0294 line
-  one row above. The same two-ID pattern already exists for AX221
-  (0x0514 and 0x4514). Only subdevice 0x4294 is affected, so regression
-  risk is close to zero.
+**Step 1.3. Record:** Once `yoffset < 0` (screen full), the outer loop
+keeps calling `kmsg_dump_get_buffer()`. The commit says this can stop
+`panic_flush` from running promptly, or at all, which leaves a garbled
+screen instead of the log. No stack trace and no version information are
+given.
+
+**Step 1.4. Record:** This is an explicit fix, not one disguised as a
+cleanup. The bug is an unbounded amount of useless work in the panic
+path.
+
+## Phase 2: Diff analysis
+
+**Step 2.1. Record:** One file, `drivers/gpu/drm/drm_panic.c`, changes
+by +2/-1, all in `draw_panic_screen_kmsg()`. It is a surgical change.
+
+**Step 2.2. Record:**
+- **Before:** the outer `while (kmsg_dump_get_buffer(...))` runs until
+  the whole log buffer has been read, back to `clear_seq`. Once `yoffset
+  < 0`, the inner loop (`while (start > kmsg_buf && yoffset >= 0)`)
+  draws nothing, so every later iteration is wasted.
+- **After:** the outer loop checks `yoffset >= 0` before fetching the
+  next chunk. Drawing output is identical; only the wasted fetches are
+  skipped.
+
+**Step 2.3. Record:** This is a logic/termination bug that costs a lot
+of time. `kmsg_dump_get_buffer()` calls `find_first_fitting_seq()`
+(kernel/printk/printk.c:1539). That function walks every record from
+`cur_seq` to `next_seq` twice on each call, and each call moves back by
+only about one buffer's worth of records. Reading the whole buffer is
+therefore O(n²/k), where n is the number of log records and k the
+records per buffer. It runs on every kmsg panic screen once the log is
+longer than one screen, which is almost always the case after a panic.
+With a large `log_buf_len` this becomes a very long stall in panic
+context, before the flush and before the reboot timer starts.
+
+**Step 2.4. Record:** The fix is obviously correct. When `yoffset < 0`,
+the inner loop is already a no-op, so skipping the fetch cannot change
+what is drawn. I see no regression risk.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The 0x0294 line comes from 1821c068aa5ea ("wifi:
-  iwlwifi: add support for AX231"). That commit is in v7.2 and v7.3 and
-  not in v7.1.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 File history.** Upstream this is 80b4900412e06, first in
-  v7.4-rc1. Later commits touching these files do not change this area.
-- **3.4 Author.** Miri Korenblit, iwlwifi maintainer.
-- **3.5 Dependencies.** It uses `iwl_rf_ot` and `iwl_ax231_name`, both
-  present in v7.3.6 (`iwl-config.h:674`, `cfg/rf-gf.c:63`). `git apply
-  --check` on v7.3.6 succeeds.
+**Step 3.1. Record:** `git blame` puts the loop in 54034bebb22fd4
+("drm/panic: Add a kmsg panic screen"), merged for v6.11. That code is
+in this tree.
+
+**Step 3.2. Record:** The commit has no Fixes: tag. The effective origin
+is 54034bebb22f, which is present here.
+
+**Step 3.3. Record:**
+- The commit is standalone.
+- Upstream order is b537d87d2632c ("Fix the loop…") followed by
+  1ba6405638439 ("Fix kmsg screen hang on a long log line", Cc: stable).
+- This tree already carries 1ba64… as 5a9230cfe7b5d. That fix enlarged
+  `kmsg_buf` to a static 2048 bytes and added `if (!kmsg_len) break;`.
+- So 7.3.6 has the later fix to this loop but not the earlier one.
+
+**Step 3.4. Record:** The author has no other drm commits; this is a
+one-off contribution. It was reviewed and committed by Jocelyn Falempe,
+who wrote drm_panic.
+
+**Step 3.5. Record:** It has no dependencies. `git apply --check`
+against HEAD succeeds ("Hunk #1 succeeded at 573 (offset 3 lines)").
 
 ## Phase 4: Mailing list
 
-- **4.1 and 4.4.** b4 dig finds it as `[PATCH iwlwifi-next 13/15]` in
-  the "iwlwifi: updates - 2026-09-23" series. The mbox has 16 messages:
-  the cover letter plus 15 patches, with no replies. The other patches
-  are unrelated (debugfs, UEFI, UHR), so this one stands alone.
-- **4.2 Reviewers.** Posted by the maintainer, through the iwlwifi-next
-  tree.
-- **4.3 Bug report.** None.
-- **4.5 Stable discussion.** Nothing in the thread mentions stable.
+**Step 4.1. Record:** `b4 dig -a` found two revisions on 2026-01-26:
+- In v1 the author fixed the loop differently. Jocelyn agreed: "You're
+  right, the loop should stop when the screen is filled". She asked for
+  the `while (yoffset >= 0 && kmsg_dump_get_buffer(...))` form.
+- v2 uses that form and is what was committed.
+- No NAKs. Jocelyn said she would push it to drm-misc-next, so it was
+  routed as a normal change rather than as a fix.
+
+**Step 4.2. Record:** It was reviewed by the drm_panic author (Reviewed-
+by) and acked by Javier Martinez Canillas. It went to dri-devel.
+
+**Step 4.3. Record:** There is no separate bug report and no reporter.
+
+**Step 4.4. Record:** It is a single patch, not part of a series.
+
+**Step 4.5. Record:** A `lei` search of mail addressed to stable for
+this subject found nothing.
 
 ## Phase 5: Code semantics
 
-- `iwl_pci_find_dev_info()` is called from `iwl_pci_probe()`, so every
-  iwlwifi PCIe probe goes through it.
-- The selected `rf_cfg` decides which bands and channel widths are
-  advertised.
-- The KUnit `devinfo_table_order` test requires every row to be
-  reachable. The new row is reachable for the same reason the existing
-  AX221 0x4514 row is.
+**Step 5.1. Record:** The only function modified is
+`draw_panic_screen_kmsg()`.
+
+**Step 5.2. Record:** It is called only from the panic-screen dispatch
+(`drm_panic.c:892`) when `panic_screen` is `kmsg`. That dispatch runs
+from the drm_panic kmsg dumper during `panic()`.
+
+**Step 5.3. Record:** The key callees are `kmsg_dump_get_buffer()` and
+`find_first_fitting_seq()`, both O(n) per call over the remaining
+records, plus `draw_line_with_wrap()`.
+
+**Step 5.4. Record:** The path is reached on any panic or oops-to-panic
+when the kmsg screen is selected. That screen is opt-in: the Kconfig
+default is "user", and it can be changed with `drm.panic_screen=kmsg` or
+through sysfs.
+
+**Step 5.5. Record:** The inner loop already has the same `yoffset >= 0`
+guard; the fix applies it to the outer loop as well.
 
 ## Phase 6: This tree (v7.3.6)
 
-- **6.1** The AX231 support and its 0x0294 entry are present
-  (`drv.c:1020`), so the gap exists in this tree.
-- **6.2** The patch applies cleanly, and the context is identical to
-  upstream.
-- **6.3** No 0x4294 entry or equivalent fix is in the tree.
+**Step 6.1. Record:** The buggy loop exists in this tree at
+`drivers/gpu/drm/drm_panic.c:576` and has been there since v6.11.
+
+**Step 6.2. Record:** The patch applies cleanly with a 3-line offset.
+
+**Step 6.3. Record:** b537d87d2632c is not an ancestor of HEAD. The
+related long-log-line fix (5a9230cfe7b5d) is present, does not conflict,
+and stays correct with this change.
 
 ## Phase 7: Subsystem
 
-Intel WiFi (iwlwifi) is a widely used laptop wireless driver and is
-actively developed.
+**Step 7.1. Record:** The code is the DRM panic handler, the graphical
+panic output. Its criticality is IMPORTANT for users who enable the kmsg
+screen.
+
+**Step 7.2. Record:** The subsystem is actively developed and has had a
+steady stream of fixes in 7.3.y.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Laptops with an AX231 whose subsystem ID is
-  0x4294.
-- **8.2 Trigger.** Every boot or probe on that hardware.
-- **8.3 Severity.** Wrong capabilities are advertised (6 GHz and 160 MHz
-  on hardware without them), and the name is wrong. I could not confirm
-  whether this causes connection failures or firmware errors; firmware
-  or NVM may mask part of it. Rated MEDIUM.
-- **8.4 Benefit and risk.** The benefit is correct support for real
-  hardware. The risk is near zero: one table row that only that
-  subsystem ID can match.
+**Step 8.1. Record:** Users affected are those with `DRM_PANIC` and the
+kmsg panic screen enabled.
+
+**Step 8.2. Record:** The trigger is every kmsg panic screen once the
+log is longer than one screen, which is essentially always. The cost
+grows quadratically with log buffer size. Users cannot trigger it
+without first causing a panic.
+
+**Step 8.3. Record:** The failure mode is a long stall in panic context
+with IRQs off. That delays or stops the flush (the screen stays garbled
+or blank) and delays later dumpers and the reboot. Severity is MEDIUM-
+HIGH for panic-path reliability.
+
+**Step 8.4. Record:** The benefit is moderate. The risk is close to
+zero: one condition, with drawing output unchanged.
 
 ## Phase 9: Synthesis
 
-- **For backporting:** this is a device ID addition to a driver already
-  in the tree. It is one line, applies cleanly, has no dependencies,
-  follows a pattern already in the table, and comes from the maintainer.
-- **Against:** no reported failure, and how badly the wrong
-  configuration behaves on real hardware is unverified.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (the hardware gets the wrong configuration).
-  3. Important issue: PASS through the device ID exception.
-  4. Small and contained: PASS (one line).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean apply verified).
-- **Exception category:** device ID or subsystem-ID addition to an
-  existing driver.
+**For backporting:**
+- It is a real defect, confirmed by reading printk's O(n) per-call cost.
+- It affects every kmsg panic screen.
+- It is a trivially correct one-liner, reviewed by the subsystem author.
+- It applies cleanly.
+- The sibling fix to the same loop (1ba64…) is already in this tree.
+
+**Against backporting:**
+- The kmsg screen is opt-in.
+- There is no reported user crash.
+- The maintainer routed it to drm-misc-next rather than to fixes.
+
+**Unresolved:** I did not measure the real-world stall time.
+
+**Stable rules checklist:**
+
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (panic output may never be flushed).
+4. Small: PASS (+2/-1).
+5. No new feature: PASS.
+6. Applies: PASS.
+
+**Exception categories:** none apply.
 
 ## Verification
-
-- [Phase 1] Read the commit message of 80b4900412e06: only a Link: tag
-  and the maintainer's Signed-off-by.
-- [Phase 2] `iwl_pci_find_dev_info()` at `drv.c:1104` searches backwards
-  with a 16-bit subdevice mask (`drv.c:564` and `:571`). Without the new
-  row, 0x4294 with a GF radio falls to the AX211 `iwl_rf_gf` entry.
-- [Phase 2] `iwl_rf_ot` is `iwl_rf_hr_80mhz` (from 1821c068aa5ea). `rf-
-  hr.c:49` sets `.bw_limit = 80`, and `rf-gf.c:31` sets `.uhb_supported
-  = true`. Both use firmware API 100.
-- [Phase 3] `git log -L` blames the 0x0294 line on 1821c068aa5ea;
-  `merge-base` shows it is in v7.2 and v7.3, not v7.1.
-- [Phase 3] The upstream commit 80b4900412e06 was found in origin/master
-  and is in v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
-- [Phase 4] `b4 dig` places it as patch 13/15 of iwlwifi-next
-  2026-09-23; the thread mbox has no replies and no stable mention.
-- [Phase 5] The KUnit `devinfo_table_order` test exists. The AX221
-  0x0514/0x4514 pair, which is in v7.3, uses the same pattern.
-- [Phase 6] `git describe` gives v7.3.6; no iwlwifi change since v7.3
-  touches this table.
-- UNVERIFIED: whether 0x4294 AX231 hardware actually fails, or only
-  shows the wrong name and capabilities, with the AX211 configuration.
+- [Phase 1] Read the full upstream commit b537d87d2632c and its tags
+  (Acked-by Javier, Reviewed-by Jocelyn, no Fixes:).
+- [Phase 2] Read `kmsg_dump_get_buffer()` and `find_first_fitting_seq()`
+  in kernel/printk/printk.c. Each call walks all remaining records
+  twice, which confirms the quadratic waste after the screen fills.
+- [Phase 3] `git blame`: the loop comes from 54034bebb22fd4, which `git
+  describe --contains` places in the drm-next-2024-07-18 merge (v6.11).
+- [Phase 3] `git show 5a9230cfe7b5d`: the long-log-line fix is already
+  in 7.3.6, and upstream it comes after b537.
+- [Phase 3] `git merge-base --is-ancestor`: b537 is not in HEAD. `git
+  describe --contains` gives next-20261020, so it went into v7.4-rc.
+- [Phase 4] `b4 dig -a` found v1 and v2. The thread mbox shows Jocelyn
+  asking for the v2 form, her Reviewed-by, and her plan to apply it to
+  drm-misc-next. No NAKs.
+- [Phase 4] `lei` search of mail addressed to stable found no prior
+  discussion.
+- [Phase 5] Kconfig default for `DRM_PANIC_SCREEN` is "user", so the
+  kmsg screen is opt-in. The only caller is `drm_panic.c:892`.
+- [Phase 6] `git apply --check` succeeds on 7.3.6 (offset 3 lines).
+- UNVERIFIED: how long the stall actually is on real systems with large
+  `log_buf_len`.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/drv.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/drm_panic.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-index a3e6c9e09a3be..a117c378b1f1e 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-@@ -1018,6 +1018,7 @@ VISIBLE_IF_IWLWIFI_KUNIT const struct iwl_dev_info iwl_dev_info_table[] = {
- /* GF RF */
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name, RF_TYPE(GF)),
- 	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x0294)),
-+	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x4294)),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax411_name, RF_TYPE(GF), CDB),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax210_name, DEVICE(0x2725)),
+diff --git a/drivers/gpu/drm/drm_panic.c b/drivers/gpu/drm/drm_panic.c
+index 1dca0b05e9240..d8afb63c2eeab 100644
+--- a/drivers/gpu/drm/drm_panic.c
++++ b/drivers/gpu/drm/drm_panic.c
+@@ -573,7 +573,8 @@ static void draw_panic_screen_kmsg(struct drm_scanout_buffer *sb)
+ 	drm_panic_fill(sb, &r_screen, bg_color);
+ 
+ 	kmsg_dump_rewind(&iter);
+-	while (kmsg_dump_get_buffer(&iter, false, kmsg_buf, sizeof(kmsg_buf), &kmsg_len)) {
++	while (yoffset >= 0 && kmsg_dump_get_buffer(&iter, false, kmsg_buf,
++	       sizeof(kmsg_buf), &kmsg_len)) {
+ 		char *start;
+ 		char *end;
  
 -- 
 2.53.0
