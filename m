@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873261;
-	b=SaLBrdjNJ3LoebrCGca+2hSlVTP0XL3Lu48KMuz08m55b/1KWb+pOX0mi+taZTf3OZo6
-	 +zP4TtaDVK7LjkSFn2CZaW/gDms++zSI3rKrzzq3TCdfYUGyIz9FGbmI3MgoK/vFXpfvW
-	 mCg0o4D5A/b/qw4aam9MCVfACZ6E/wTwR6zYAMlRLnYkG6v+8ssCzCwEkUq/t2Si1CwZp
-	 Svpd6kKIc620gozyG7ox5O3lbcszoRTMG7tL/vw8Z/03QzPACgDtMLv506V+BbcAl9aW1
-	 RaUUjeEM/H8zjG7jxvMAL4TvmOd7k26DoSN5j+ppatBvmsT2hQeIDbWcx3HvSFhSdMw==
+	t=1797873268;
+	b=hBmOQ1bXxFGx4loTzN0fgzgBXcynIqItSMROVdpKuhndwGf2XkXRIUPWRydIsZi4we4h
+	 soeMmppeKBImJRF1dG2cRNGopdxTVvB+3QBN03ME7qYPPd2qgR2kLbdPFEZJ1/l74YMOP
+	 qFoIkPi1NYbQBMgRDcbnuumlGO+HkeemEJ5HARgCiLTbGsJSs/Vt3PMSZDNKuWfSGcQq7
+	 QWi7mwwrG8YwvXGEHhrUVRTHEkNIhFp3wArLbL2w6Pw4Tmwg8nPLsG7h01ctmV/3pqceD
+	 4afYMe4qn6foo8tLGSnm5TMZpfO0uEC81RR4OBFqzXdVYr6emiZW2SE/KauWst79olA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9MeMOTar+ckqO2B7uyYuaX12tMYoVzLsoJ38og6xdus=;
-	b=pACFGrqJYo6bts2tNc4VfZwT55JmEGSzyMcpI+OhMi6YXyPfyAVrwpTiv7gbQnn15d7c
-	 l/agIbejwhLydKh5SADuGN+3Sw8ppge7VJejJN/6WOiuaD8C4aysUgo3Hea8Yv71NggaO
-	 4hutDKr3+R2aOdGK46/Iq92Wx1PVlueIEzkxiubGml9g3LICQ2cGHceeoUF7DGUc+npuD
-	 +uw5XCJkkPEvWeF0gjjVbrkuQ6hiS8B9xWgR/AAsOENtiNCUwC9SouqJmv3FO1onCLxNR
-	 heLn8JywN5RxHOWnh5zvsjKyYWeBX/YqVSgI83Yv69KYhHH58EbcynIPXzywZ0F9rmg==
+	bh=Zcd8R4gjGO5yZ67NQqS6nv2l246GnZjWMHaotPHb7mE=;
+	b=GU+9orK4ViweqhrMB/Rk9cu/U4VmUJOaXWAoy4CRdnIlaRO0EOmohxKvCLSIzrV6ojRn
+	 2pDNc5D6EUBtpBqrathYOS4Vj1mA9Jh6JbVtKV/8icLmyGMGXOw85nL0O4qorTfEPoVki
+	 d6PL5xvZT5jjHRBxyyvstyUl0Z6hFziWuRZlGXOvFgrvHHTSh79QgobBdobaady5g+zvS
+	 4HZsroSxZNpjaLqrwgXKt0XbtjB/vhqQYDlYOM6W03JR+8S8IWN05yAfNkVyqiWzLN0vs
+	 bBsiLxmzyyY8e2jRZu2cmWtTJR9VmQMUYw2fPaSu9MN7/8V2biJh4P6O7730uaBF4IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxvI92h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgOckTm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F92860A2625;
-	Mon, 21 Dec 2026 17:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE06606A31A;
+	Mon, 21 Dec 2026 17:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxvI92h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA971F000DC;
-	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgOckTm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52FF41F000E8;
+	Mon, 21 Dec 2026 17:14:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873261;
-	bh=9MeMOTar+ckqO2B7uyYuaX12tMYoVzLsoJ38og6xdus=;
+	s=k20260515; t=1797873268;
+	bh=Zcd8R4gjGO5yZ67NQqS6nv2l246GnZjWMHaotPHb7mE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RIxvI92hNv7gMw8CvcESpAT6EfKd8i0oKjg7gU35wA3JhYcL1B9+0fUa9Qb7UJMG4
-	 za1pWvTcmZP9fPbdjA6cGl/bAWSTYWxiF3nM487gM/tGRAMYoSmgUf3MploN8mz6qw
-	 EEFJ1q6XarbgfG7Hu/fe+zfDG8ulKvnzAUcpDyG7ZYpLrHQEngfriv1U8FLjmz34rJ
-	 zZrLJMb51I/C16tqAuFyBjEJgFH8dVX7sWQbn/MSZbkgoIVyPIZZfk46LA4xWCvz+1
-	 FWBVK45zKR4+nYZuHQQPUj6q00AwSRgQJUbh7jGI9DkZvr3vqrbYgGZl+EIzZHcZIl
-	 dhOCwAKYdOqwQ==
+	b=UrgOckTmusHQtNyIpaDB7rCQNxTCKaeBoBjg32XMa09b8KMdkon0GizBVCoM0nI92
+	 k4imeF92+LFiEQ/0udhXG/ltLe3W4Ic+8odBBltLbvr7PCwcJ+z/MyFAbIPWbRWwpj
+	 ezWDkraclBn5/lJMCY8u1HsubVbimCbbpnoGL2QvLNIZsvayYXOCwVjXEGCKIiTXHY
+	 VSo8vqry9kRROyeIVJWBmWCTo2ilH6aJyMdITh8ft2Mws4QlhlCB6wJYpGLDckFk+8
+	 WL0y3TJTSOj6//KpN493EovYbBsYEITTcSYBLcXaeCjpCiHQdBzv7wp+wleSTRPdHm
+	 ZC6aUAc68Sl6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Bastien Curutchet (Schneider Electric)" <bastien.curutchet@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Jameson Thies <jthies@google.com>,
+	Benson Leung <bleung@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Marco Crivellari <marco.crivellari@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	woojung.huh@microchip.com,
-	UNGLinuxDriver@microchip.com,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: microchip: fully save the periodic output request
-Date: Mon, 21 Dec 2026 11:49:09 -0500
-Message-ID: <20261221171316.1184659-34-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] usb: typec: ucsi: allow retries of ucsi_resume_work
+Date: Mon, 21 Dec 2026 11:49:13 -0500
+Message-ID: <20261221171316.1184659-38-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,382 +72,431 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Bastien Curutchet (Schneider Electric)" <bastien.curutchet@bootlin.com>
+From: Jameson Thies <jthies@google.com>
 
-[ Upstream commit 1fadd469b628e5857ff2e7a42c4c5aa394cd3229 ]
+[ Upstream commit a2463e239443d7a132624700153f0cb1fab13b2c ]
 
-When a periodic output is initialized, its period and start time are
-stored to initialize it back in case of restart. These information
-aren't enough if the request contains flags or targets a pin that isn't
-the first output of the switch. At restarts, these two arguments are
-always set to 0.
+On resume, the UCSI driver will re-enable notifications by sending
+SET_NOTIFICATION_ENABLE. The LPM/PPM may be busy during system
+resume causing SET_NOTIFICATION_ENABLE to fail and preventing the UCSI
+driver from receiving connection status changes.
 
-The 'flag issue' isn't concrete so far because the driver doesn't
-advertise any .supported_perout_flags so any flag request gets rejected
-by the upper layer.
-I don't know if other switches use non-zero indexes but the KSZ8463 has
-twelve periodic outputs, so this index has to also be saved from now on.
+Change resume work to a delayed workqueue to allow retries on failed
+SET_NOTIFICATION_ENABLED commands. Additionally, cancel resume work
+on suspend to prevent pending resume commands from impacting suspend.
 
-Save the full request when a periodic output is successfully started.
-Use the saved request when the periodic output is restarted.
-
-Signed-off-by: Bastien Curutchet (Schneider Electric) <bastien.curutchet@bootlin.com>
-Link: https://patch.msgid.link/20260925-ksz-perout-v4-1-d675bd21ce49@bootlin.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jameson Thies <jthies@google.com>
+Reviewed-by: Benson Leung <bleung@chromium.org>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+Link: https://patch.msgid.link/20260904234124.2336922-1-jthies@google.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict: YES, with one strong counter-signal
+**Backport `a2463e239443` to the checked-out v7.3.6 tree.** A single
+failed firmware command currently ends UCSI resume processing. Linux can
+then miss USB-C attach and detach notifications and expose stale partner
+state to userspace. The patch applies cleanly, preserves the immediate
+first attempt, and gives a temporarily busy controller four more chances
+to recover. The patched driver object built, and focused tests passed.
+Physical suspend/resume testing remains unverified.
 
-The local tree is v7.3.6. The upstream commit is 1fadd469b628e ("net:
-dsa: microchip: fully save the periodic output request"), patch 01/11 of
-the v4 KSZ8463 periodic-output series in net-next. It is not in this
-tree.
+## Phase 1 — Commit message
 
-The fix is small and real, and it applies cleanly. The counter-signal is
-that Jakub Kicinski deliberately moved an earlier version of this fix
-from `net` to `net-next` and asked for the Fixes: tag to be dropped
-(details in Phase 4).
+- **1.1 Record:** Subsystem `usb: typec: ucsi`. Action verb `allow`. The
+  stated intent is to retry notification setup when firmware is busy
+  during resume.
+- **1.2 Record:** The commit contains the following trailers, in order.
+  There is no `Fixes:`, `Reported-by:`, `Tested-by:`, or stable `Cc:`
+  trailer. [Upstream commit](https://git.kernel.org/linus/a2463e239443d7
+  a132624700153f0cb1fab13b2c)
 
-## Phase 1: Commit message
+  | Trailer | Value |
+  |---|---|
+  | `Signed-off-by` | Jameson Thies `<jthies@google.com>` |
+  | `Reviewed-by` | Benson Leung `<bleung@chromium.org>` |
+  | `Reviewed-by` | Heikki Krogerus `<heikki.krogerus@linux.intel.com>`
+  |
+  | `Acked-by` | Marco Crivellari `<marco.crivellari@suse.com>` |
+  | `Link` | [Original v2 submission](https://patch.msgid.link/202609042
+  34124.2336922-1-jthies@google.com) |
+  | `Signed-off-by` | Greg Kroah-Hartman `<gregkh@linuxfoundation.org>`
+  |
 
-- **1.1 Subject:** `net: dsa: microchip:`, verb "fully save". It reads
-  like an improvement but it is a hidden fix: the restart path loses the
-  perout channel index and flags.
-- **1.2 Tags:**
-  - Author SoB: Bastien Curutchet (Bootlin).
-  - Link: patch.msgid.link/20260925-ksz-perout-v4-1-….
-  - Jakub Kicinski SoB.
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body:** after a restart (settime/adjtime), the saved state holds
-  only the start time and period, and the restart always sends `index =
-  0, flags = 0`. The author says the flags part is not concrete today,
-  because the PTP core rejects flags the driver does not advertise. He
-  gives the index part as the motivation for the KSZ8463, which has 12
-  outputs.
-- **1.4 Hidden fix?** Yes. In this tree the index bug is reachable on
-  existing switches. The fix also closes a divide-error oops that the
-  commit message never mentions (Phase 4 and Phase 8).
+- **1.3 Record:** The author describes a timing failure. The platform or
+  local policy manager can still be busy when Linux sends
+  `SET_NOTIFICATION_ENABLE`. If the command fails, the driver can stop
+  receiving connection changes. The message gives no affected kernel
+  version, hardware model, crash trace, or reproduction procedure.
+  [Original submission](https://lkml.iu.edu/2609.0/12051.html)
+- **1.4 Record:** The subject sounds like an enhancement, but the body
+  identifies a lost driver function. The local error branch confirms
+  that one negative return ends the worker before it requests any
+  connection checks. [Local resume worker](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi.c:2171)
 
-## Phase 2: Diff
+## Phase 2 — Diff analysis
 
-- **2.1 Scope:** `ksz_ptp.c` (+19/−17) and `ksz_ptp.h` (two timespec
-  fields replaced by `struct ptp_perout_request perout_request`). It
-  touches `ksz_ptp_enable_perout()` and `ksz_ptp_restart_perout()`. One
-  driver, surgical.
-- **2.2 Flow change:**
-  - **Before:** `ksz_ptp_enable_perout()` stored start and period before
-    any validation. A later `-EINVAL` from the cycle-width or pulse
-    check left a rejected request stored.
-  - **After:** the full request is copied with memcpy only after
-    `ksz_ptp_tou_start()` succeeds.
-  - **Restart:** it now copies the saved request and replaces only the
-    start time, so the index and flags survive. Before, they were forced
-    to 0.
-- **2.3 Bug class:** logic/state bug. Wrong channel on restart, plus
-  validated-after-store, which leads to a truncated u32 divisor in
-  `div_u64()`.
-- **2.4 Quality:** obviously correct, and the restart arithmetic is
-  unchanged. In this tree `request.flags` can only be 0, because
-  `supported_perout_flags` is unset and the core rejects every flag. So
-  copying the flags changes no behaviour, and the restart request is now
-  fully initialised (before, `on`/`rsv` were stack garbage, though
-  unused). Regression risk is very low.
+- **2.1 Record:** `drivers/usb/typec/ucsi/ucsi.c` changes by **+13/−5**
+  and `ucsi.h` by **+2/−1**. The patch changes five existing functions
+  and the private `struct ucsi`. Total scope is **15 insertions and 6
+  deletions** within one driver.
+- **2.2 Record:** Each change has a specific role. [Upstream diff](https
+  ://git.kernel.org/linus/a2463e239443d7a132624700153f0cb1fab13b2c)
 
-## Phase 3: Git history
+  | Location | Change in behavior |
+  |---|---|
+  | `struct ucsi` | Stores delayed resume work and a per-instance retry
+  counter. |
+  | `ucsi_create()` | Initializes the resume item with
+  `INIT_DELAYED_WORK()`. |
+  | `ucsi_resume()` | With connectors present, resets the counter and
+  queues the first attempt with zero delay. |
+  | `ucsi_resume_work()` | Recovers the enclosing object through
+  `to_delayed_work()`. After failures one through four it requeues for
+  500 ms later. The fifth consecutive failure logs the error. Success
+  proceeds directly to the existing partner-check loop. |
+  | `ucsi_suspend()` | Synchronously cancels pending or running resume
+  work before returning through the core suspend path. |
+  | `ucsi_unregister()` | Uses the delayed-work cancellation API before
+  disabling notifications and tearing down connectors. |
 
-- **3.1 Blame:** the restart path, the `index = 0` line and
-  `caps.n_per_out = 3` all come from 1f12ae5b67608 ("net: dsa:
-  microchip: ptp: add periodic output signal"), merged for v6.3. Pin
-  programming came in 343d3bd87a283, same release.
-- **3.2 Fixes target:** none in the commit. The `net` v2 posting had
-  `Fixes: 1f12ae5b6760`, which is in this tree.
-- **3.3 Related commits:** 1fadd469b628e is the first commit of the
-  series. The other ten (1599393bf3fff … 64854d9aab3a6) are refactors
-  plus the KSZ8463 feature, and none is needed by this patch. `git diff
-  1fadd469b628e~1 HEAD` on both files is empty, so this tree matches the
-  parent exactly.
-- **3.4 Author:** Bastien Curutchet, who has a run of microchip KSZ8463
-  work (PTP, tail tag, port offsets).
-- **3.5 Dependencies:** none. `git apply --check` passes cleanly.
+- **2.3 Record:** This is a firmware-readiness and error-recovery bug.
+  The local command layer can return `-EBUSY` after cancelling a busy
+  command. The old worker abandons restoration on that result. Resending
+  the saved mask lets recovery succeed once firmware accepts commands.
+  [Command handling](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi.c:129)
+- **2.4 Record:** The change is contained. It introduces no lock, public
+  interface, or synchronous wait between attempts. It does retry
+  **every** negative command result, so a permanent failure can incur
+  four extra commands and a later final error message. The four 500 ms
+  delays exclude command execution time. Suspend coverage also depends
+  on the transport, as detailed below. [Workqueue cancellation
+  semantics](/home/sasha/linux-cve/kernel/workqueue.c:4586)
 
-## Phase 4: Mailing list
+## Phase 3 — Git history
 
-- **4.1 Revisions (`b4 dig -a`):** the series went v1 to v4, and this
-  patch was first added as 01/11 in v4. It started as a standalone
-  `[PATCH net v2]` on 2026-09-17 with Cc: stable and Fixes:
-  1f12ae5b6760.
-- **Paolo Abeni** pointed to a review finding: storing the request
-  before validation lets a period of 0x100000000 ns reach `div_u64()`,
-  whose divisor is u32, so it truncates to 0 and causes a divide error
-  with `ptp_data->lock` held. He called it "bad". The author agreed and
-  moved the save to after success "so both issues get fixed at once".
-- **Jakub Kicinski** then wrote "- net / - Fixes / + net-next / + better
-  commit msg". The author agreed, which is how it became v4 01/11.
-- **v4 review (Sashiko bot):** it argued the index bug is user-visible
-  on the KSZ9477 family today, because `n_per_out = 3`, and asked for
-  Fixes: so stable could pick it up. The author pointed back to the
-  agreement with Jakub. No NAKs; applied by Jakub on 2026-10-01.
-- **4.2 Reviewers:** netdev maintainers Paolo and Jakub were involved;
-  no formal Reviewed-by.
-- **4.3 Bug report:** the author says he hit the reset problem on v6.12
-  (the flags variant, from before d9f3e9ecc456 added the core flag
-  check).
-- **4.4 Series:** this patch stands alone; the rest is the KSZ8463
-  feature.
-- **4.5 Stable list:** a lei search of stable@vger for this patch found
-  nothing.
+- **3.1 Record:** Blame and the original diffs trace the one-shot
+  notification restore to `a94ecde41f7e`, first present in mainline
+  v5.3. `99f6d4361113` added connection checks after successful
+  restoration. `e0dced9c7d47`, first present in mainline v6.2, moved
+  resume into the worker and introduced its current log-and-return
+  branch. The latter preserved the older one-shot behavior. [Original
+  restore](https://git.kernel.org/linus/a94ecde41f7e) · [Worker
+  conversion](https://git.kernel.org/linus/e0dced9c7d47)
+- **3.2 Record:** There is no `Fixes:` target to follow. The
+  introduction and release boundaries above were established from diffs,
+  blame, and tag ancestry.
+- **3.3 Record:** Relevant local history includes `7c4a234bd31a`, which
+  added core suspend cancellation for initialization and connector work,
+  and `90cd20729640`, which moved existing UCSI delayed work to
+  `system_dfl_long_wq`. Both are ancestors of local `HEAD`. Neither adds
+  resume retries. [Suspend
+  helper](https://git.kernel.org/linus/7c4a234bd31a) · [UCSI workqueue
+  change](https://git.kernel.org/linus/90cd20729640)
+- **3.4 Record:** Jameson Thies is listed as a ChromeOS UCSI maintainer
+  and has prior changes in this code, including `7f7283183c62`, which
+  invokes UCSI resume after EC reinitialization. Heikki Krogerus, a
+  reviewer, is the listed USB Type-C class maintainer. [ChromeOS
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:6228) · [Type-C
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:28414)
+- **3.5 Record:** All required workqueue and suspend APIs exist locally.
+  The nearby upstream change `254261381538` modifies **initialization**
+  retries. It is absent from local ancestry, but the candidate applies
+  and builds without it. The resume fix stands alone.
 
-## Phase 5: Code semantics
+## Phase 4 — Mailing lists and reports
 
-- **Callers:** `ksz_ptp_restart_perout()` is called from
-  `ksz_ptp_settime()` and `ksz_ptp_adjtime()` when `tou_mode ==
-  KSZ_PTP_TOU_PEROUT`. `ksz_ptp_enable_perout()` is called from
-  `ksz_ptp_enable()`, which is reached through the `PTP_PEROUT_REQUEST`
-  ioctl.
-- **Index reachability:** `ptp_perout_request()` in `ptp_chardev.c` only
-  rejects `index >= n_per_out`, which is 3, so indexes 1 and 2 reach the
-  driver.
-- **With perout on channel 1 or 2,** a clock step (clock_settime or
-  ADJ_SETOFFSET, for example from ptp4l/phc2sys) goes one of two ways:
-  - If no pin is mapped to channel 0, `ptp_find_pin(…, 0)` fails,
-    settime/adjtime return `-EINVAL`, the `clock_time` cache update is
-    skipped, and the real channel is never re-armed.
-  - If a pin is mapped to channel 0, TOU0 is re-armed on that pin with
-    the other channel's period.
-- **Crash path** (needs ioctl access to `/dev/ptpN`; every value checked
-  in this tree):
-  1. Enable a valid perout.
-  2. Issue a second request with period 4.294967296 s and a start in the
-     past. The core does no range check, so the driver stores the values
-     and then returns `-EINVAL`; `tou_mode` stays PEROUT.
-  3. Step the clock. `div_u64(now - first, (u32)0)` raises a divide
-     error, an oops with the mutex held.
-- **Related, also fixed:** a rejected request (for example a pulse width
-  not aligned to 4) poisons the saved state, so every later step fails
-  with `-EINVAL`.
-- **Not fixed** (pre-existing, outside scope): a period of `{-1 s, 1e9
-  ns}` converts to 0 ns and passes validation. Only one active output is
-  tracked.
-- **Chips affected:** the KSZ9477/KSZ9563/KSZ8563, LAN937x and KSZ8463
-  drivers all call `ksz_ptp_clock_register()`.
+- **4.1 Record:** `b4 dig` matched the committed patch ID to v2. It
+  found v1 on August 18 and v2 on September 4, 2026. Marco Crivellari
+  requested the unbound long-running workqueue in v1. Jameson made that
+  change, and Marco acknowledged v2. Both retrieved threads contain
+  review endorsements and no NAK or reviewer request for stable. [v1 rev
+  iew](https://lore.kernel.org/all/20260828100120.139648-1-
+  marco.crivellari@suse.com/) · [v2 thread](https://lore.kernel.org/all/
+  20260904234124.2336922-1-jthies@google.com/)
+- **4.2 Record:** `b4 dig -w` confirmed the original recipients included
+  Heikki Krogerus, Greg Kroah-Hartman, Benson Leung, Marco Crivellari,
+  Dmitry Baryshkov, Andrei Kuchynski, Abhishek Pandit-Subedi, `linux-
+  usb`, and `linux-kernel`. Benson and Heikki each explicitly reviewed
+  v2. [v2 submission and replies](https://lore.kernel.org/all/2026090423
+  4124.2336922-1-jthies@google.com/)
+- **4.3 Record:** The commit links to the submission. A separate Acer
+  report contains the same driver diagnostic, `failed to re-enable
+  notifications (-22)`, during a hotplug investigation. That report does
+  not establish a busy-on-resume cause or recovery with this patch. The
+  affected-user count and hardware recovery rate remain unknown. [Acer
+  report and maintainer reply](https://lore.kernel.org/all/at8Pmr1Chs4yk
+  8Z7@black.igk.intel.com/)
+- **4.4 Record:** Both submissions are single patches. `b4` found no
+  later revision or companion patch required for v2.
+- **4.5 Record:** The stable-list function-name search returned related
+  suspend and worker history. The exact-subject search returned no
+  match. I found no stable-specific technical objection or nomination
+  for this fix in the retrieved material.
 
-## Phase 6: Local tree
+## Phase 5 — Code semantics and reachability
 
-- **6.1** The buggy code has been present since v6.3 and is in this
-  tree.
-- **6.2** The patch applies cleanly; the files are byte-identical to the
-  upstream parent.
-- **6.3** No other fix for this is in the tree, and there are no
-  upstream `Fixes: 1fadd469b628` follow-ups.
+- **5.1 Record:** The modified functions are `ucsi_resume_work()`,
+  `ucsi_resume()`, `ucsi_suspend()`, `ucsi_create()`, and
+  `ucsi_unregister()`. No function is added.
+- **5.2 Record:** ACPI and Cypress CCG call `ucsi_resume()` from system-
+  resume callbacks. ChromeOS calls it from PM completion, late PD
+  initialization, and write-timeout recovery. The workqueue invokes
+  `ucsi_resume_work()`. **Only ACPI calls the core `ucsi_suspend()` in
+  this checkout.** The create and unregister changes also cover
+  lifecycle paths in the ACPI, CCG, ChromeOS EC, GLINK, STM32G0, Yoga
+  C630, and Huawei Gaokun transports. [ACPI PM hooks](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi_acpi.c:300) · [CCG PM
+  hooks](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi_ccg.c:1605) ·
+  [ChromeOS callbacks](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/cros_ec_ucsi.c:225)
+- **5.3 Record:** The worker sends the saved mask through
+  `ucsi_send_command()`, which serializes firmware communication with
+  `ppm_lock`. On success it calls `ucsi_partner_task()` under each
+  connector’s lock. That helper schedules the check only for connectors
+  with an existing partner. Unregistration cancels the work before
+  freeing connector storage. [Command path](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi.c:227) · [Partner-task
+  guard](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:327) ·
+  [Teardown](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:2373)
+- **5.4 Record:** Ordinary system resume reaches the worker through the
+  transport PM callbacks. Incoming connector notifications normally
+  schedule a status read and can cause Type-C partner registration or
+  removal. Userspace sees those partners under `/sys/class/typec/`. A
+  missed notification can therefore leave a visible partner missing or
+  stale. [Connector-change handler](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi.c:1445) · [Type-C userspace
+  interface](/home/sasha/linux-cve/Documentation/driver-
+  api/usb/typec.rst:28)
+- **5.5 Record:** The local initialization worker already uses bounded
+  delayed retries for `-EPROBE_DEFER`. Partner polling retries `-EBUSY`
+  and `-ETIMEDOUT`. Neither path retries the failed resume notification
+  command. [Initialization retry](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi.c:2221) · [Partner
+  polling](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:302)
 
-## Phase 7: Subsystem
+## Phase 6 — Local applicability
 
-- `drivers/net/dsa/microchip` PTP is a peripheral driver used on
-  industrial and embedded switches. It is actively developed.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The Makefile independently reports `7.3.6`. The
+  checked-out worker sends once and returns on error, and the header
+  still declares ordinary `work_struct` resume work. [Local
+  worker](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:2171) ·
+  [Local declaration](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi.h:487)
+- **6.2 Record:** **Clean apply.** `git apply --check --verbose`
+  accepted both files with line offsets only. Applying the same diff to
+  a temporary copy of local `HEAD` succeeded, and the patched
+  `typec_ucsi.o` compiled for x86-64. No backport edits were needed.
+- **6.3 Record:** Local source and path-limited history show earlier
+  protections for initialization, missing connectors, and suspend. None
+  repeats `SET_NOTIFICATION_ENABLE` after this worker receives an error.
 
-## Phase 8: Impact and risk
+## Phase 7 — Subsystem context
 
-- **Who is affected:** users of Microchip KSZ/LAN937x switches with
-  `NET_DSA_MICROCHIP_KSZ_PTP` enabled and a periodic output configured.
-- **Trigger:**
-  - Index bug: a non-zero perout channel plus any clock step. Niche but
-    realistic for a board with two outputs.
-  - Crash: a privileged user sending an invalid period after a valid
-    one.
-- **Severity:**
-  - Index bug: medium. The PPS/perout output loses alignment after a
-    step and settime/adjtime return errors.
-  - Crash: high, but root-only (a divide-error oops with a mutex held).
-- **Risk:** very low. About 36 lines, local state handling, no API
-  change, and flags are always 0 in this tree.
+- **7.1 Record:** **IMPORTANT**, shared USB Type-C UCSI driver code. The
+  affected feature is connector-state reporting on systems using UCSI.
+  [UCSI Kconfig](/home/sasha/linux-cve/drivers/usb/typec/ucsi/Kconfig:3)
+- **7.2 Record:** The last 20 local UCSI commits show active maintenance
+  across the core and transports, including command timeouts, teardown
+  ordering, and alternate-mode handling. Blame establishes that this
+  particular failure path predates that recent activity.
 
-## Phase 9: Synthesis
+## Phase 8 — Impact and risk
 
-**For:**
-- It fixes a real index bug reachable on existing hardware in this tree.
-- It incidentally fixes a privileged-user divide-error oops and the
-  "poisoned state" failure of later steps.
-- It is tiny, applies cleanly and needs no other commits.
-- The author first posted it as a stable fix after hitting the problem
-  in the field, and the review bot argued it was stable-worthy.
+- **8.1 Record:** The affected population is systems using
+  `CONFIG_TYPEC_UCSI` and a transport that calls core resume. The
+  ChromeOS driver explicitly documents that sending the command before
+  EC communication is ready can leave it without UCSI notifications.
+  [ChromeOS PM explanation](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/cros_ec_ucsi.c:338)
+- **8.2 Record:** The trigger requires initialized connectors and a
+  failed notification-enable command during resume or an equivalent
+  recovery callback. It depends on firmware readiness. The caller trace
+  establishes reachability through normal PM activity. Frequency and a
+  direct unprivileged trigger were not established.
+- **8.3 Record:** **MEDIUM severity, user-visible loss of device
+  functionality.** Linux can miss subsequent attach or detach changes,
+  and the failed worker also skips its immediate partner checks. The
+  evidence supports incorrect Type-C state reporting. There is no
+  evidence here of data loss, a kernel crash, or a security impact.
+- **8.4 Record:** **High benefit on affected systems, low-to-moderate
+  regression risk.** A transient failure can recover asynchronously
+  without delaying the first attempt. Permanent errors consume
+  additional firmware transactions. The new suspend cancellation covers
+  ACPI. ChromeOS and CCG do not call that helper, and ChromeOS recovery
+  events can start a fresh retry budget. Five attempts is the bound for
+  one uninterrupted resume sequence. [ChromeOS suspend and
+  completion](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/cros_ec_ucsi.c:321) · [CCG PM
+  operations](/home/sasha/linux-
+  cve/drivers/usb/typec/ucsi/ucsi_ccg.c:1605)
 
-**Against:**
-- Jakub explicitly asked to drop Fixes: and route it via net-next.
-- The commit message calls the flags issue not concrete and frames the
-  patch as preparation for KSZ8463.
-- The configuration that hits the bug is niche.
+## Phase 9 — Stable criteria and decision
 
-**Stable rules checklist:**
+- **9.1 Record:** Evidence for inclusion is the verified local error
+  path, the user-visible state it maintains, a bounded fix, subsystem
+  review, clean application, and successful focused tests. The
+  counterweights are extra transactions on persistent errors and
+  incomplete suspend-cancellation coverage across transports. Physical
+  recovery, failure frequency, and behavior under overlapping ChromeOS
+  callbacks remain unverified.
+- **9.2 Record:** Evaluated against the requested criteria and the
+  checked-out stable rules. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-| Rule | Result |
-|---|---|
-| 1. Obviously correct | PASS |
-| 2. Real bug | PASS (index loss on restart; divide error) |
-| 3. Important | PASS, borderline (root-triggerable oops; broken perout
-after a step) |
-| 4. Small | PASS (19+/17−, one driver) |
-| 5. No new features | PASS |
-| 6. Applies to the local tree | PASS |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Reviewed code, successful
+  object build, and tests of the actual resume functions with mocked
+  firmware and workqueue operations. Hardware timing remains unverified.
+  |
+  | Fixes a real user-visible bug | PASS | One command error abandons
+  notification restoration and skips partner checks. |
+  | Important issue | PASS | Missing attach and detach reporting is a
+  functional loss on the affected port. |
+  | Small and contained | PASS | +15/−6 in two files in one driver. |
+  | No new feature or API | PASS | Retries an existing command using
+  private driver state. |
+  | Applies to this tree | PASS | Unmodified upstream diff applied and
+  compiled against v7.3.6. |
 
-**Exception category:** none applies.
-
-Jakub's objection was about routing (the flags issue being masked in
-mainline), and it came before the divide-error analysis was settled. On
-technical merit, the cheap, low-risk fix of a reachable oops plus a
-broken restart path outweighs that.
+- **9.3 Record:** No exception is needed. This qualifies as a driver
+  correctness fix.
+- **9.4 Record:** The local driver can abandon a necessary resume
+  operation after a transient failure. Restoring that operation
+  outweighs the bounded extra firmware traffic.
 
 ## Verification
-- [Phase 1] Read the full commit (1fadd469b628e): no Fixes:, Reported-
-  by: or Cc: stable.
-- [Phase 2] Read `ksz_ptp_enable_perout()` and
-  `ksz_ptp_restart_perout()` in the local tree: start and period are
-  stored before the cycle-width check, and the restart forces `index =
-  0, flags = 0`.
-- [Phase 3] `git blame`: the restart code and `n_per_out = 3` come from
-  1f12ae5b67608 (`git describe --contains` puts it in the 6.3 merge
-  window).
-- [Phase 3] `git log 1fadd469b628e..origin/master` on both files: only
-  the rest of the series; a grep for Fixes: 1fadd469b628 found nothing.
-- [Phase 4] `b4 dig -a`: v1 to v3 were 10 patches; this patch appears as
-  01/11 in v4.
-- [Phase 4] lei fetch of the v4 thread: the Sashiko review asked for
-  Fixes:/stable; the author pointed to the agreement with the
-  maintainer; the patchwork bot reported it applied to net-next.
-- [Phase 4] lei fetch of the `[PATCH net v2]` thread: Paolo's divide-
-  error concern, the author's agreement to save only after success, and
-  Jakub's "- net, - Fixes, + net-next".
-- [Phase 4] lei search of stable@vger: 0 matches.
-- [Phase 5] `ptp_chardev.c` `ptp_perout_request()`: only an index-bound
-  check and a `supported_perout_flags` check, no period range check.
-  `div_u64()` takes a u32 divisor (`include/linux/math64.h:145`).
-  `TRIG_CYCLE_WIDTH_M` is `GENMASK(31, 0)`.
-- [Phase 5] Callers of `ksz_ptp_clock_register()`: `ksz8.c`,
-  `ksz9477.c`, `lan937x_main.c`.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
-  ancestor` shows the commit is not in this tree. `git diff
-  1fadd469b628e~1 HEAD` on both files is empty, and `git apply --check`
-  passes.
-- UNVERIFIED: how the KSZ TOU hardware phase behaves after a step when
-  it is not re-armed. That analysis relies on the driver's own reason
-  for having a restart path.
-- UNVERIFIED: the divide error was not reproduced on hardware; it is
-  derived from code reading. It was also raised by Paolo in the upstream
-  review, and the author agreed.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master` with a path-limited
+search. `git show` verified the SHA, body, and complete trailer list. |
+| 2 | Inspected the full diff, `--numstat`, and each changed function.
+Checked zero-delay queueing and synchronous cancellation against the
+local workqueue implementation. |
+| 3 | Blamed the worker and header, then followed the pre-worker
+implementation. `git show` and `git merge-base --is-ancestor` verified
+the introduction, release boundaries, and local prerequisites. File
+history, author history, and `MAINTAINERS` verified the related changes
+and maintainer roles. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Some archive endpoints
+returned HTTP 403/503, but direct compressed lore archives yielded both
+full review threads. Public-inbox searches returned related stable
+history and the separate Acer diagnostic. The exact stable-subject query
+returned no match. |
+| 5 | No semcode tool was available. Source searches across the checkout
+identified the direct callers. Read the transport callbacks, command and
+event handlers, partner polling, teardown, and Type-C sysfs
+documentation to verify reachability and impact. |
+| 6 | Verified the tag, Makefile version, local source, and clean
+application. The first object-build attempt used the checkout’s Type-C-
+disabled configuration and failed on hidden Power Delivery declarations.
+With Type-C enabled for the isolated compile, Kbuild produced
+`typec_ucsi.o`. The tracked UCSI sources match `HEAD`. |
+| 7 | Read UCSI Kconfig, Kbuild, and the last 20 path-limited subsystem
+commits to verify scope and activity. |
+| 8 | Compiled and ran a harness using the patched `ucsi_resume()`,
+`ucsi_resume_work()`, and `ucsi_suspend()` bodies. It passed the no-
+connector case, immediate success, success after one through four
+failures, exhaustion on the fifth failure, cancellation of a pending
+retry, and counter reset on the next resume. Firmware responses and
+workqueue dispatch were mocked. |
+| 9 | Compared those results with the local stable rules.
+**Unverified:** physical suspend/resume recovery, affected-user count,
+failure frequency, and concurrent ChromeOS recovery behavior. No
+hardware-specific outcome or security claim was used to decide. |
 
 **YES**
 
- drivers/net/dsa/microchip/ksz_ptp.c | 33 ++++++++++++++++-------------
- drivers/net/dsa/microchip/ksz_ptp.h |  3 +--
- 2 files changed, 19 insertions(+), 17 deletions(-)
+ drivers/usb/typec/ucsi/ucsi.c | 18 +++++++++++++-----
+ drivers/usb/typec/ucsi/ucsi.h |  3 ++-
+ 2 files changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/dsa/microchip/ksz_ptp.c b/drivers/net/dsa/microchip/ksz_ptp.c
-index 39cc70d65900b..47cf397481d5e 100644
---- a/drivers/net/dsa/microchip/ksz_ptp.c
-+++ b/drivers/net/dsa/microchip/ksz_ptp.c
-@@ -189,6 +189,7 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 787a431281bf2..0b2ee6e516ffb 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -2179,7 +2179,7 @@ static int ucsi_init(struct ucsi *ucsi)
+ 
+ static void ucsi_resume_work(struct work_struct *work)
  {
- 	struct ksz_ptp_data *ptp_data = &dev->ptp_data;
- 	u64 req_pulse_width_ns;
-+	struct timespec64 tmp;
- 	u64 cycle_width_ns;
- 	u64 pulse_width_ns;
- 	int pin = 0;
-@@ -222,13 +223,9 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- 		return 0;
- 	}
- 
--	ptp_data->perout_target_time_first.tv_sec  = request->start.sec;
--	ptp_data->perout_target_time_first.tv_nsec = request->start.nsec;
--
--	ptp_data->perout_period.tv_sec = request->period.sec;
--	ptp_data->perout_period.tv_nsec = request->period.nsec;
--
--	cycle_width_ns = timespec64_to_ns(&ptp_data->perout_period);
-+	tmp.tv_sec = request->period.sec;
-+	tmp.tv_nsec = request->period.nsec;
-+	cycle_width_ns = timespec64_to_ns(&tmp);
- 	if ((cycle_width_ns & TRIG_CYCLE_WIDTH_M) != cycle_width_ns)
- 		return -EINVAL;
- 
-@@ -249,9 +246,10 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- 	if (ret)
- 		return ret;
- 
-+	tmp.tv_sec = request->start.sec;
-+	tmp.tv_nsec = request->start.nsec;
- 	ret = ksz_ptp_configure_perout(dev, cycle_width_ns, pulse_width_ns,
--				       &ptp_data->perout_target_time_first,
--				       pin);
-+				       &tmp, pin);
- 	if (ret)
- 		return ret;
- 
-@@ -263,6 +261,8 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
- 	if (ret)
- 		return ret;
- 
-+	memcpy(&ptp_data->perout_request, request,
-+	       sizeof(struct ptp_perout_request));
- 	ptp_data->tou_mode = KSZ_PTP_TOU_PEROUT;
- 
- 	return 0;
-@@ -763,6 +763,7 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
- 	struct ptp_perout_request request;
- 	struct timespec64 next;
- 	struct timespec64 now;
-+	struct timespec64 tmp;
- 	unsigned int count;
+-	struct ucsi *ucsi = container_of(work, struct ucsi, resume_work);
++	struct ucsi *ucsi = container_of(to_delayed_work(work), struct ucsi, resume_work);
+ 	struct ucsi_connector *con;
+ 	u64 command;
  	int ret;
+@@ -2188,6 +2188,11 @@ static void ucsi_resume_work(struct work_struct *work)
+ 	command = UCSI_SET_NOTIFICATION_ENABLE | ucsi->ntfy;
+ 	ret = ucsi_send_command(ucsi, command, NULL, 0);
+ 	if (ret < 0) {
++		if (++ucsi->resume_retries < 5) {
++			queue_delayed_work(system_dfl_long_wq, &ucsi->resume_work,
++					   msecs_to_jiffies(500));
++			return;
++		}
+ 		dev_err(ucsi->dev, "failed to re-enable notifications (%d)\n", ret);
+ 		return;
+ 	}
+@@ -2208,6 +2213,7 @@ int ucsi_suspend(struct ucsi *ucsi)
+ 	 * EC is stopped for suspend; state is re-read on resume.
+ 	 */
+ 	cancel_delayed_work_sync(&ucsi->work);
++	cancel_delayed_work_sync(&ucsi->resume_work);
  
-@@ -773,10 +774,14 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
- 		return ret;
+ 	if (!ucsi->connector)
+ 		return 0;
+@@ -2221,8 +2227,10 @@ EXPORT_SYMBOL_GPL(ucsi_suspend);
  
- 	now_ns = timespec64_to_ns(&now);
--	first_ns = timespec64_to_ns(&ptp_data->perout_target_time_first);
-+	tmp.tv_sec = ptp_data->perout_request.start.sec;
-+	tmp.tv_nsec = ptp_data->perout_request.start.nsec;
-+	first_ns = timespec64_to_ns(&tmp);
- 
- 	/* Calculate next perout event based on start time and period */
--	period_ns = timespec64_to_ns(&ptp_data->perout_period);
-+	tmp.tv_sec = ptp_data->perout_request.period.sec;
-+	tmp.tv_nsec = ptp_data->perout_request.period.nsec;
-+	period_ns = timespec64_to_ns(&tmp);
- 
- 	if (first_ns < now_ns) {
- 		count = div_u64(now_ns - first_ns, period_ns);
-@@ -791,12 +796,10 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
- 
- 	/* Restart periodic output signal */
- 	next = ns_to_timespec64(next_ns);
-+	memcpy(&request, &ptp_data->perout_request,
-+	       sizeof(struct ptp_perout_request));
- 	request.start.sec  = next.tv_sec;
- 	request.start.nsec = next.tv_nsec;
--	request.period.sec  = ptp_data->perout_period.tv_sec;
--	request.period.nsec = ptp_data->perout_period.tv_nsec;
--	request.index = 0;
--	request.flags = 0;
- 
- 	return ksz_ptp_enable_perout(dev, &request, 1);
+ int ucsi_resume(struct ucsi *ucsi)
+ {
+-	if (ucsi->connector)
+-		queue_work(system_long_wq, &ucsi->resume_work);
++	if (ucsi->connector) {
++		ucsi->resume_retries = 0;
++		queue_delayed_work(system_dfl_long_wq, &ucsi->resume_work, 0);
++	}
+ 	return 0;
  }
-diff --git a/drivers/net/dsa/microchip/ksz_ptp.h b/drivers/net/dsa/microchip/ksz_ptp.h
-index 7067ec9bd1e6f..eb3827203b962 100644
---- a/drivers/net/dsa/microchip/ksz_ptp.h
-+++ b/drivers/net/dsa/microchip/ksz_ptp.h
-@@ -29,8 +29,7 @@ struct ksz_ptp_data {
- 	spinlock_t clock_lock;
- 	struct timespec64 clock_time;
- 	enum ksz_ptp_tou_mode tou_mode;
--	struct timespec64 perout_target_time_first;  /* start of first pulse */
--	struct timespec64 perout_period;
-+	struct ptp_perout_request perout_request;
- };
+ EXPORT_SYMBOL_GPL(ucsi_resume);
+@@ -2320,7 +2328,7 @@ struct ucsi *ucsi_create(struct device *dev, const struct ucsi_operations *ops)
+ 	if (!ucsi)
+ 		return ERR_PTR(-ENOMEM);
  
- int ksz_ptp_clock_register(struct dsa_switch *ds);
+-	INIT_WORK(&ucsi->resume_work, ucsi_resume_work);
++	INIT_DELAYED_WORK(&ucsi->resume_work, ucsi_resume_work);
+ 	INIT_DELAYED_WORK(&ucsi->work, ucsi_init_work);
+ 	mutex_init(&ucsi->ppm_lock);
+ 	init_completion(&ucsi->complete);
+@@ -2386,7 +2394,7 @@ void ucsi_unregister(struct ucsi *ucsi)
+ 
+ 	/* Make sure that we are not in the middle of driver initialization */
+ 	cancel_delayed_work_sync(&ucsi->work);
+-	cancel_work_sync(&ucsi->resume_work);
++	cancel_delayed_work_sync(&ucsi->resume_work);
+ 
+ 	ucsi_debugfs_unregister(ucsi);
+ 
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index dc594388dcd08..1996f04ed5e68 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -484,7 +484,8 @@ struct ucsi {
+ 	struct ucsi_connector *connector;
+ 	struct ucsi_debugfs_entry *debugfs;
+ 
+-	struct work_struct resume_work;
++	struct delayed_work resume_work;
++	int resume_retries;
+ 	struct delayed_work work;
+ 	int work_count;
+ #define UCSI_ROLE_SWITCH_RETRY_PER_HZ	10
 -- 
 2.53.0
 
