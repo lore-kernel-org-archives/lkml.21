@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874738;
-	b=MsJHiRAQMX01Zf1Q+UFRhDTZRbRv/ydaVFldqSaNojVkYpKuTnMfZe+O4j2ZxU+xohZZ
-	 Z7aKFvv18UlhRCOWjPWAr58rRkPv1lA0S/9f9S9teA+w/FKjYOyd2+W4v0IA/iLjDAs3M
-	 7vFvhQkZmtiNgjuRmETEZcWyrO/mSU+Gn4aZHO0/jlSCmg0Qvlmw4Q+BZ4OtqIXIdXH78
-	 O4Cqn8506oRHnTJDSARQk6o8W8rC03CHZHwDh+a+JwpqJweRV3CGtIeCwqNxB503pZM20
-	 KstHknBKGEzgMHpeHFk0S3h4xsT/tRZlp7wLt5Lx9CJcj+BHMqB2iie0QGYPKzp6iJw==
+	t=1797874733;
+	b=xO88FWEJhAMrYldk5u1e1+DgXbAO+C35jWs7VtS3ZVtkuxjLG0E95Dkc4EcYZCW6uBuG
+	 YaqMoVh7jwxqxkBBy43DHxRTEXCy3nxPyaczCRCs8s9GshEThCIWMLNGx7wly7fn6sX+f
+	 ajDabXpWaF5tlyn9fUWF+/5TtQPXIETYnmFsM20nDH1hhSwRl6AncXPPbsa5cJ+B09D+p
+	 2TNL42vvtKlaWhkRQzjmU7/PKk53Xg4D/xSh7ot4sZxvHDqSBQfslbEtPd+4a4K+qcDDo
+	 xMSRUm0uYhoJBJUCPTUkJgj+ssr0I4cd04uPR356OyQCaCgxj9YohkNJAz2V3Cx6cyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m9apWecMERxbUQHeOnU1Jos3iSfTrzoXs1R6eazi47M=;
-	b=IdX3gIFP2K/hsH/Tn5rUop0zfVo+QltPzMQqgoXlUu5+zBbf5x5gG3WabWdUZnAN7tg5
-	 aRVCuYuY0rL3RicpD2fvJOnl1NKrwKkdx+HT5mY146zJustVSb5d5d1HlhpnlKYSN2CPO
-	 d6iBw9as5o2Sk+f4nOpLgVQBcCZ8ywI2FyZlq3xnPV1DkNqWevj1RZk8QCLMn+p2+c0lo
-	 N5mp0R8Aah6V7DthHqXtr2FJoc88MWS2ANrZtcAVpLeGTSBr3SRoBW8phD3aXXWi594B1
-	 NIYZIYAjGITbJJqunrx2/koA+D2PIEzf2AqyMrbBI/p2xltPFp40dDNU7Wv3VE2Hkvw==
+	bh=VPeXD76/QdoCF9gS8cMCWw+Wo9f4irlltPqavqNAKak=;
+	b=gnpoZbxkFpCPk4xfSvynOL6fY5CjxcyYNt3X2zaXCe6gOx5CNxhwEQWEul2aVgHL2768
+	 nJJMcwA4ElFhek9Qaouq7wnAi8n5nvUAkdkEmR2ucYplKLcXgZRByaZeO+dsNUKI5R8Fp
+	 lGj+SeQW/YX2+HbahNH1Ax33NeF0BvqVaAs5YELwL6sNjKCKQrCedh9kyEc6xig3NotMg
+	 Zqwz1OVi5ZA/dYvC6KGlu5YicO5KH35AzdUZoHU2CaQmj7s4xRAVhQBOWs4aBZKYN0btw
+	 0ZlPyC9fNhSYW2kJOznBxk/mjngKGIoWb+jwcknTu3Q2BIiZvezuPvM8LXXrnX7zxFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UvwB5Za/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KigCrf41;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615146071CB3;
-	Mon, 21 Dec 2026 17:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A836081BBF;
+	Mon, 21 Dec 2026 17:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvwB5Za/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F07A1F000DA;
-	Mon, 21 Dec 2026 17:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KigCrf41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931441F000D9;
+	Mon, 21 Dec 2026 17:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874738;
-	bh=m9apWecMERxbUQHeOnU1Jos3iSfTrzoXs1R6eazi47M=;
+	s=k20260515; t=1797874733;
+	bh=VPeXD76/QdoCF9gS8cMCWw+Wo9f4irlltPqavqNAKak=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UvwB5Za/xfNzDgEjVL6kDgP6t8ci4y2pxc3jJN3qQ5KEAvu2lUbPtC7gr/mwNLKDs
-	 jchBZGG37S4y9JZZ3Em1E0jEDPwiVqD3yzcjM6/KyVNrG5xSA3/aR6wc8FB6DFLPRI
-	 uV9gQS/I8XZDO7pRtdxyICBseqdyZnaiJ42NXjQB8azshcOE/ZMerXk5UNx5BTbFAI
-	 62bqAPRt84g3+fFLqsO5F8SncBUrK2mzCLwlJ9LM8RsEXe3O52D18zTGFZjFY9d+iC
-	 YOCmS5WfuKjb68PuTRCmrZ1uikTjHXEjJpvdscpqthdqXbXYzn1VgJ+Q9eBJ3+kNXK
-	 v831OvyntpKWg==
+	b=KigCrf414gVxQXpUDoYi61LPhNCSYL+Ld6Uglfgxq8/vu8VzNAth9ZAJwU9vho2d2
+	 MlwZkM56yrtei/dOMk5EaA+P2Y0zUaTZcTiC/dgMnuu1+rMnciKJjnlKV845U1jHBm
+	 riib4gqufEJs03mQGEmrGuyejLnf2jXfF4Q4P1N9O7rgjNOKo1P+rcgHJK9hXiCyLD
+	 JsKWuNU8oDev2Qdyft1dOOmMChHBrKtqMfBFUiemk4Psgq9Vbad2f0gYKnHKMlsjTI
+	 ZKK9iccilgnz7y2uIAmvqmt4bVZM+1d/eI7T7jrimSJ7IhE+0HsLuJrQ+E8YpfaziA
+	 XecXJGiH+UGjQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Robert Killick <robert@killick.dev>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] power: supply: sysfs: Ratelimit "unavailable enum value" warning
-Date: Mon, 21 Dec 2026 12:02:28 -0500
-Message-ID: <20261221171316.1184659-833-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: improve checking for --no-warn-rwx-segments
+Date: Mon, 21 Dec 2026 12:02:25 -0500
+Message-ID: <20261221171316.1184659-830-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,253 +71,288 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Robert Killick <robert@killick.dev>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 4d49915df53ddde71556e507bdc49b81cd4609c8 ]
+[ Upstream commit 82ddd2bd76539021891d74797d6ab626f3cfe2f6 ]
 
-power_supply_show_enum_with_available() warns every time a driver
-reports a value that is not in its declared set of available values.
-For usb_type this happens on every sysfs read and on every uevent, so a
-driver that reports such a value and calls power_supply_changed()
-frequently can flood the kernel log.
+Since LLVM=1 might end up using different linkers for
+CC as linker and LD, use detect --no-warn-rwx-segments
+support using CC.
 
-This can happen with drivers that pass a firmware-provided value
-through unchanged, as qcom_battmgr does for usb_type. On a OnePlus 10
-Pro (SM8450), whose firmware reports a vendor-specific usb_type, this
-produced ~128 warnings per second and kept systemd-journald at ~30% CPU.
-
-The bug that causes the bad value needs fixing in the driver itself,
-but one misbehaving driver should not be able to flood the kernel log.
-Use dev_warn_ratelimited(), as power_supply_show_property() already
-does for its own errors, so the problem is still reported, just not on
-every read.
-
-Signed-off-by: Robert Killick <robert@killick.dev>
-Link: https://patch.msgid.link/20261005-ratelimit-enum-warn-v1-1-b77b48de3c47@killick.dev
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Link: https://patch.msgid.link/20260923173523.15f90065ca57.I3079cffd8db3a639e93c3e2624c61bbebadc3cbd@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Backport analysis: power: supply: sysfs: Ratelimit "unavailable enum
-value" warning (upstream 4d49915df53dd)
+Backport `82ddd2bd76539` to the checked-out **Linux v7.3.6** tree. UML
+probes `LD` for `--no-warn-rwx-segments`, but it links `vmlinux` through
+`CC`. I reproduced a final-link failure when BFD accepted the option and
+Clang invoked LLD, which rejected it. The candidate fixed that failure
+and applied cleanly. [UML flag selection](/home/sasha/linux-
+cve/arch/um/Makefile:136) · [UML final link](/home/sasha/linux-
+cve/scripts/link-vmlinux.sh:80)
 
-**Verdict for the local v7.3.6 tree: YES.** The one-line change stops a
-misbehaving power-supply driver from flooding the kernel log, which the
-commit reports at ~128 warnings/s on real hardware. The patch applies
-cleanly here and carries essentially no risk.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `um` is the subsystem. `improve` is the action. The
+stated intent is to check support for the warning option through the
+compiler driver. |
+| 1.2 Tags | `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`
+and the `Link:` below are the complete trailer list. There are no
+`Fixes:`, reporter, tester, reviewer, acknowledgement, or stable
+trailers. [Patch submission](https://patch.msgid.link/20260923173523.15f
+90065ca57.I3079cffd8db3a639e93c3e2624c61bbebadc3cbd@changeid) |
+| 1.3 Body | The author explains that `LLVM=1` can select different
+linkers for `LD` and `CC`. The message gives no affected kernel version,
+diagnostic, or reproduction. |
+| 1.4 Hidden fix | The wording understates the impact. Selecting the
+option using the wrong executable can pass an unsupported argument to
+the final linker. The local test below demonstrated that failure. |
 
-- **1.1 Subject.** Record: subsystem `power: supply: sysfs`; verb
-  "Ratelimit"; intent is to stop log flooding from a repeated warning.
-- **1.2 Tags.** Record:
-  - Signed-off-by: Robert Killick (author) and Sebastian Reichel (power-
-    supply maintainer).
-  - Link: patch.msgid.link/20261005-ratelimit-enum-
-    warn-v1-1-b77b48de3c47@killick.dev.
-  - No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
-- **1.3 Body.** Record:
-  - **Bug:** `power_supply_show_enum_with_available()` calls
-    `dev_warn()` every time the driver value is not in the available
-    set. For `usb_type` this happens on every sysfs read and every
-    uevent.
-  - **Concrete case:** `qcom_battmgr` passes the firmware value through
-    unchanged. On a OnePlus 10 Pro (SM8450) this produced about 128
-    warnings per second and kept systemd-journald at about 30% CPU.
-  - **Scope:** the author says the driver itself still needs a fix, and
-    that this change only stops the core from flooding the log.
-- **1.4 Hidden fix?** Record: this is openly a fix for log flooding and
-  the CPU load that follows. It is not a cleanup.
+### Phase 2 — Diff and behavior
 
-### Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `arch/um/Makefile`, **4 additions and 3
+deletions**. Three additions are comments. The only changed logic is the
+assignment to `LDFLAGS_EXECSTACK`. |
+| 2.2 Before and after | Previously, `CONFIG_LD_IS_BFD=y` enabled an
+`ld-option` check against `$(LD)`. The replacement uses `try-run` to
+link an empty C input with `$(CC) -Wl,--no-warn-rwx-segments -shared`. A
+successful link adds the option to the UML link flags. |
+| 2.3 Mechanism | This is a build-tool capability detection bug. A false
+positive breaks the link. A false negative leaves the BFD RWX warning
+visible. Both occurred locally. |
+| 2.4 Quality and risk | The probe exercises the compiler-driver
+interface that consumes the option. The existing `-z noexecstack`
+setting is preserved. `readelf` confirmed that suppressing the
+diagnostic left the test ELF’s RWX segment permissions unchanged. [Probe
+implementation](/home/sasha/linux-cve/scripts/Makefile.compiler:22) |
 
-- **2.1 Inventory.** Record: one file, +2/−1, in
-  `power_supply_show_enum_with_available()`. Surgical.
-- **2.2 Code flow.** Record: `dev_warn()` becomes
-  `dev_warn_ratelimited()` with the same message. The `-EINVAL` return
-  and everything else are unchanged.
-- **2.3 Bug class.** Record: log flood. An unbounded `printk` sits on a
-  path that userspace or the driver can trigger at a high rate.
-- **2.4 Quality.** Record: obviously correct. The only behaviour change
-  is that repeated warnings are suppressed. The same function already
-  uses `dev_err_ratelimited()` / `dev_dbg_ratelimited()` for its own
-  errors (lines 374 and 378). Regression risk is essentially zero.
+### Phase 3 — Git history
 
-### Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `bd71558d585ac` introduced the BFD guard and `ld-option`
+probe. Ancestry checks place it after v6.0-rc6 and in v6.0-rc7. Its
+commit message records RWX warnings from both kallsyms links and
+`vmlinux`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
+inspected the blame-identified commit directly and verified it is an
+ancestor of this checkout. |
+| 3.3 File history | `6aa56115c73b3` routed the flags through
+`CFLAGS_vmlinux` so UML would actually use them. `83e913f52aba6`
+subsequently added LTO flags. Both are ancestors of local `HEAD`. |
+| 3.4 Author | Johannes Berg is a listed UML maintainer. His local UML
+history also includes build work such as `6e3fc802ab86e`, which
+consolidated asm-offset generation. [Maintainers](/home/sasha/linux-
+cve/MAINTAINERS:28498) |
+| 3.5 Prerequisites | `try-run`, `comma`, and the `CFLAGS_vmlinux` route
+all exist locally. The candidate parent’s `arch/um/Makefile` is byte-
+for-byte identical to this checkout’s copy. |
 
-- **3.1 Blame.** Record: the `dev_warn` line comes from 322900ac7d82be
-  (Hans de Goede, 2024-08-31), first contained around v6.12-rc1 (`hid-
-  for-linus-2024092601`). It is present in this tree.
-- **3.2 Fixes: tag.** Record: none, so nothing to follow. In effect the
-  issue goes back to 322900ac7d82be, which routed `usb_type` through
-  this helper.
-- **3.3 File history.** Record: recent changes to the file are new enum
-  values and properties. There is no conflicting refactor, and this is a
-  standalone single patch.
-- **3.4 Author.** Record: this is the author's first contribution to the
-  subsystem. The patch was applied by maintainer Sebastian Reichel.
-- **3.5 Dependencies.** Record: none. `dev_warn_ratelimited` is long-
-  standing, and the patch applies standalone.
+### Phase 4 — Mailing-list evidence
 
-### Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. `-a`
+found one revision, v1. The retrieved thread contained the cover letter
+and three patches, with no review replies, objections, or stable
+nomination. [Original submission](https://patch.msgid.link/2026092317352
+3.15f90065ca57.I3079cffd8db3a639e93c3e2624c61bbebadc3cbd@changeid) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify `linux-
+um@lists.infradead.org` and Berg’s two addresses. The thread contains no
+independent review or test endorsement. |
+| 4.3 Bug report | The cover letter says Berg encountered problems while
+getting UML working with Clang 23. It does not attribute a specific
+build failure to patch 3. No separate report or affected-user count was
+verified. [Cover letter](https://lore.kernel.org/linux-
+um/20260923153523.987904-5-johannes@sipsolutions.net/) |
+| 4.4 Series | This was patch 3/3. Patch 1 changes placement of large
+ELF sections. Patch 2 changes stub compilation flags. Neither supplies
+code used by this probe, and the candidate worked in isolation. |
+| 4.5 Stable history | Date-bounded stable-list searches for the exact
+subject and for UML plus the option name returned zero matches from
+September 1 through November 28, 2026. |
 
-- **4.1 Thread.** Record: `b4 dig` found a single v1 posting
-  (2026-10-05) and no later revisions. The only reply is the
-  maintainer's "Applied, thanks!" (2026-10-17), with no objections and
-  no stable nomination.
-- **4.2 Reviewers.** Record: the patch went to sre@kernel.org, linux-pm
-  and LKML, and the maintainer applied it.
-- **4.3 Bug report.** Record: there is no separate report; the case is
-  the author's own device, described in the commit message.
-- **4.4 Series.** Record: none; this is a standalone patch.
-- **4.5 Stable discussion.** Record: my `lei` search returned unrelated
-  results, so I could not check this.
+### Phase 5 — Build-path analysis
 
-### Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Changed code | The diff changes a Make assignment. The consuming
+shell function is `vmlinux_link()`. |
+| 5.2 Callers | `LD_FLAGS_CMDLINE` wraps the options in `-Wl,` and
+`CFLAGS_vmlinux :=` captures them. `vmlinux_link()` consumes that value
+for UML’s final link and any enabled intermediate links. [Flag
+export](/home/sasha/linux-cve/arch/um/Makefile:141) |
+| 5.3 Callees | The old `ld-option` executes `$(LD)` with the option and
+`-v`. The new `try-run` executes `$(CC)` and uses its link exit status.
+The UML branch of the link script invokes `${CC}`. [Old
+probe](/home/sasha/linux-cve/scripts/Makefile.compiler:76) · [Link
+invocation](/home/sasha/linux-cve/scripts/link-vmlinux.sh:103) |
+| 5.4 Reachability | An ordinary `ARCH=um` build reaches the affected
+code through `linux` → `vmlinux` → the `vmlinux.unstripped` link rule →
+`link-vmlinux.sh`. The trigger is a build operation and requires no
+kernel boot or runtime syscall. [UML target](/home/sasha/linux-
+cve/arch/um/Makefile:100) · [Link rule](/home/sasha/linux-
+cve/scripts/Makefile.vmlinux:65) |
+| 5.5 Similar patterns | The top-level Makefile also probes BFD, but
+adds that flag after UML has captured `CFLAGS_vmlinux`. The x86
+compressed-kernel rule uses an analogous BFD probe and links through
+`$(LD)` directly. [Top-level flag](/home/sasha/linux-cve/Makefile:1246)
+· [Compressed-kernel rule](/home/sasha/linux-
+cve/arch/x86/boot/compressed/Makefile:62) |
 
-- **5.1 Function.** Record: `power_supply_show_enum_with_available()`.
-- **5.2 Callers.** Record:
-  - `power_supply_format_property()` for `POWER_SUPPLY_PROP_USB_TYPE`.
-    This runs on both the sysfs-show path and the uevent path, because
-    the `usb_type` case has no `if (uevent)` bypass.
-  - `power_supply_charge_behaviour_show()` (exported).
-  - `power_supply_charge_types_show()` (exported).
-- **5.3 Callees.** Record: `sysfs_emit_at()`,
-  `power_supply_escape_spaces()`, and the warning itself.
-- **5.4 Reachability.** Record: the sysfs attributes have mode
-  `S_IRUSR|S_IRGRP|S_IROTH` (line 470), so they are world-readable. An
-  unprivileged user can therefore trigger the warning at will by reading
-  `usb_type` in a loop. Every `power_supply_changed()` call also
-  triggers it through uevent generation.
-- **5.5 Similar patterns.** Record: the neighbouring error paths in the
-  same file are already ratelimited.
+### Phase 6 — Local applicability
 
-### Phase 6: Local tree
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138ed`. Lines 137–139 of its UML Makefile contain the original
+probe. |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed against
+the checkout. No adjustment is required. |
+| 6.3 Equivalent fixes | The path-limited history found the earlier
+flag-routing fix. Inspection and testing confirmed that the wrong-linker
+probe remains active in this tree. |
 
-- **6.1 Code present?** Record: the tree is v7.3.6 (`git describe`). The
-  identical `dev_warn` is at line 304.
-- **6.2 Backport difficulty.** Record: `git apply --check` of the
-  upstream patch succeeds, so it applies cleanly.
-- **6.3 Related fixes already here?** Record: none.
-  `qcom_battmgr.c:1544` still stores the firmware `usb_type` unchanged
-  (`le32_to_cpu(resp->intval.value)`), so the trigger exists in this
-  tree.
+### Phase 7 — Subsystem context
 
-### Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
+changed file controls User-Mode Linux builds. A failed link prevents the
+affected builder from producing the UML image. |
+| 7.2 Activity | The latest 20 `arch/um` commits include active
+maintenance. Blame and the Makefile history show that the specific probe
+has persisted since 2022. |
 
-- **7.1 Subsystem.** Record: power-supply core class code, criticality
-  IMPORTANT. Every laptop and phone battery or charger goes through it.
-- **7.2 Activity.** Record: the subsystem is active, with steady
-  additions of new enum values.
+### Phase 8 — Impact and risk
 
-### Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | UML builders whose configured `LD` and compiler-
+driven linker differ in support for this option. |
+| 8.2 Trigger | Selecting different linker capabilities is sufficient.
+The result was deterministic in the focused tests and required no
+elevated builder privilege. The frequency of these configurations in
+deployed build systems is unverified. |
+| 8.3 Severity | **HIGH for the affected build** when LLD rejects the
+argument and the final link exits 1. **LOW** in the opposite direction,
+where BFD emits a warning and exits 0. |
+| 8.4 Trade-off | The benefit is a working link for the failing
+configuration. Regression risk is low given the single optional flag and
+the successful matched-linker controls. |
 
-- **8.1 Who is affected.** Record: users of any power-supply driver that
-  reports an enum value outside its declared mask. `qcom_battmgr` is the
-  documented case; it covers Snapdragon phones and Qualcomm laptops.
-- **8.2 Trigger.** Record: it happens continuously on affected hardware
-  (every uevent), and any unprivileged local user can trigger it by
-  reading sysfs.
-- **8.3 Failure mode.** Record:
-  - Kernel log flood: the reported ~128 lines/s and ~30% CPU in
-    journald.
-  - Real messages get pushed out of the ring buffer.
-  - Unprivileged users can force the flood on demand.
-  - Severity: MEDIUM-HIGH.
-- **8.4 Risk vs benefit.** Record: benefit is moderate-to-high for
-  affected systems. Risk is near zero for a two-line printk-to-
-  ratelimited change. The ratio is strongly favourable.
+These are the observed results using the checkout’s Make logic,
+Clang/LLD 21.1.8, and GNU BFD 2.47.50. Both mixed configurations were
+also exercised through the actual `scripts/link-vmlinux.sh` using
+fixture objects.
 
-### Phase 9: Synthesis
+| Kbuild `LD` | Linker invoked by `CC` | v7.3.6 | With candidate |
+|---|---|---|---|
+| LLD | BFD, local Clang default | Linked with an RWX warning | Linked
+quietly |
+| BFD | LLD | Failed with `unknown argument '--no-warn-rwx-segments'` |
+Linked quietly |
+| BFD | BFD | Linked quietly | Linked quietly |
+| LLD | LLD | Linked quietly | Linked quietly |
 
-- **9.1 Evidence.**
-  - **For:**
-    - It is a real, measured user-visible problem: CPU load and journal
-      spam.
-    - Unprivileged users can trigger it.
-    - The buggy code and the trigger (`qcom_battmgr`) both exist in this
-      tree.
-    - The fix is trivial, matches sibling code, was applied by the
-      maintainer and applies cleanly.
-  - **Against:** it does not fix the driver's bad value itself. That fix
-    is separate and not required here.
-  - **Unresolved:** whether the patch was discussed on the stable list.
-- **9.2 Stable rules.**
+### Phase 9 — Synthesis
 
-  | # | Criterion | Result | Evidence |
-  |---|---|---|---|
-  | 1 | Obviously correct | PASS | Trivially correct, merged upstream |
-  | 2 | Fixes a real bug | PASS | Reproduced on real hardware |
-  | 3 | Important issue | PASS | Log flood and CPU use, unprivileged
-  trigger (moderate) |
-  | 4 | Small and contained | PASS | +2/−1 |
-  | 5 | No new features or APIs | PASS | |
-  | 6 | Applies to this tree | PASS | `git apply --check` succeeds |
+**9.1 Record:** The strongest evidence for backporting is the reproduced
+final-link failure, its correction with this patch alone, and the clean
+applicability check. The scope of benefit is limited to affected UML
+toolchains. A full UML kernel build and boot, other compiler versions,
+and real-world prevalence remain unverified.
 
-- **9.3 Exception category.** Record: none. It qualifies on its own
-  merits, like the usual "ratelimit a log-flooding message" fixes.
-- **9.4 Decision.** Record: YES.
+**9.2 Record:** Assessment against the [local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-### Why it matters for stable users
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The probe uses the consuming
+compiler driver. Both mismatch directions and both matched controls were
+tested. |
+| Fixes a real user-facing bug | PASS | The local UML link script failed
+before the change and succeeded afterward with the same fixture inputs.
+|
+| Important issue | PASS | An unsupported linker argument prevents image
+generation. Build errors are explicitly covered by the stable rules. |
+| Small and contained | PASS | One Makefile, +4/−3, one changed probe. |
+| No new feature or API | PASS | The change selects an existing warning
+option. |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check`. |
 
-On affected hardware, stable users get a kernel log that is flooded
-continuously and a measurable CPU cost in journald. Any local user can
-also make it happen on demand. The change cannot alter functional
-behaviour: the same message is printed and the same `-EINVAL` is
-returned, only rate-limited. It has no dependencies and applies cleanly
-to v7.3.6.
+**9.3 Record:** The **build-fix** category applies.
+
+**9.4 Record:** The demonstrated link failure and low-risk correction
+justify a backport to v7.3.6.
 
 ### Verification
 
-- [Phase 1] Read the upstream commit 4d49915df53dd on `origin/master`
-  with `git show`. The tags are as listed above: SoBs from the author
-  and Sebastian Reichel, plus a Link:.
-- [Phase 2] Diff confirmed as one file, +2/−1, `dev_warn` →
-  `dev_warn_ratelimited` in `power_supply_show_enum_with_available()`.
-- [Phase 3] `git blame` shows line 304 came from 322900ac7d82be
-  (2024-08-31). `git describe --contains` places it around v6.12-rc1.
-- [Phase 3] `git log` of the file shows no conflicting refactors and no
-  prerequisites.
-- [Phase 4] `b4 dig -c`: found the v1 thread.
-- [Phase 4] `b4 dig -a`: v1 is the only revision.
-- [Phase 4] Thread mbox: the only reply is the maintainer's "Applied",
-  with no objections and no stable nomination.
-- [Phase 5] `power_supply_format_property()`: the `USB_TYPE` case calls
-  the helper on both the sysfs and uevent paths.
-- [Phase 5] Sysfs mode at line 470 is `S_IRUSR|S_IRGRP|S_IROTH`, so the
-  files are world-readable.
-- [Phase 5] Same file, lines 374/378: `dev_dbg_ratelimited` and
-  `dev_err_ratelimited` are already used.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The unchanged `dev_warn`
-  is at line 304.
-- [Phase 6] `git apply --check` of the upstream patch succeeds.
-- [Phase 6] `qcom_battmgr.c:1544` passes the firmware `usb_type` through
-  unchanged, so the trigger is present in this tree.
-- UNVERIFIED: the ~128 warnings/s and ~30% journald CPU figures come
-  from the commit message; I did not reproduce them.
-- UNVERIFIED: whether the patch was discussed on the stable list. The
-  `lei` search returned unrelated results.
+- **Phase 1.** Exact-subject, path-limited Git lookup and `git show`
+  verified the upstream SHA, author, message, and complete trailers.
+- **Phase 2.** `git show --numstat --patch` verified the hunk and
+  counts. Reading `try-run` and `ld-option` established their success
+  conditions. `readelf -lW` verified the BFD fixture retained its RWX
+  load segment.
+- **Phase 3.** Range-limited blame, path- and author-limited logs, `git
+  show`, release ancestry checks, and `MAINTAINERS` verified the origin,
+  flag-routing history, and author role.
+- **Phase 4.** `b4 dig -c` with the default, `-a`, `-w`, and `-m` modes
+  verified the match, revision, recipients, and four-message thread.
+  Direct web reads failed with HTTP 403. The original thread was
+  recovered through `b4`, and corrected `lei --stdin` stable-list
+  queries completed successfully with zero rows.
+- **Phase 5.** Source searches and reads traced the Make targets,
+  variable expansion order, Kconfig linker identity, shell invocation,
+  and sibling BFD probe. Clang’s `-###` output and the resolved
+  `/usr/bin/ld` verified its local default linker.
+- **Phase 6.** `git describe`, the top-level version fields, a parent-
+  to-`HEAD` file comparison, working-tree checks, and `git apply
+  --check` verified the target and clean applicability. Initial sandbox
+  startup failed because `/tmp` had exhausted its inodes. The checks
+  were rerun successfully.
+- **Phase 7.** The 20-entry `arch/um` history, Makefile history, and UML
+  maintainer entry verified subsystem scope and activity.
+- **Phase 8.** Eight before-and-after fixture links produced the four
+  matrix rows. Four additional runs through the checkout’s UML final-
+  link script confirmed both mixed-toolchain results. The temporary
+  inputs isolated flag handling from the rest of the kernel build.
+- **Phase 9.** The local stable rules explicitly include build errors.
+  The verdict rests on the reproduced failure, tested correction, diff
+  scope, and clean application. Full-kernel build and boot coverage
+  remain unverified.
 
 **YES**
 
- drivers/power/supply/power_supply_sysfs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/um/Makefile | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
-index 9d6b24856c8b0..b53135a6115bc 100644
---- a/drivers/power/supply/power_supply_sysfs.c
-+++ b/drivers/power/supply/power_supply_sysfs.c
-@@ -301,7 +301,8 @@ static ssize_t power_supply_show_enum_with_available(
- 	}
+diff --git a/arch/um/Makefile b/arch/um/Makefile
+index 937639edc295e..d930c5f25fb95 100644
+--- a/arch/um/Makefile
++++ b/arch/um/Makefile
+@@ -134,9 +134,10 @@ LINK_WRAPS = -Wl,--wrap,malloc -Wl,--wrap,free -Wl,--wrap,calloc
+ # Avoid binutils 2.39+ warnings by marking the stack non-executable and
+ # ignorning warnings for the kallsyms sections.
+ LDFLAGS_EXECSTACK = -z noexecstack
+-ifeq ($(CONFIG_LD_IS_BFD),y)
+-LDFLAGS_EXECSTACK += $(call ld-option,--no-warn-rwx-segments)
+-endif
++# check --no-warn-rwx-segments with CC-as-linker since that gets used
++# for vmlinux and is where we need the option, in particular with LLVM=1
++# it might be different links (ld.bfd vs. ld.lld)
++LDFLAGS_EXECSTACK += $(call try-run,$(CC) -Wl$(comma)--no-warn-rwx-segments -shared -x c /dev/null -o "$$TMP",--no-warn-rwx-segments)
  
- 	if (!match) {
--		dev_warn(dev, "driver reporting unavailable enum value %d\n", value);
-+		dev_warn_ratelimited(dev, "driver reporting unavailable enum value %d\n",
-+				     value);
- 		return -EINVAL;
- 	}
+ LD_FLAGS_CMDLINE = $(foreach opt,$(KBUILD_LDFLAGS) $(LDFLAGS_EXECSTACK),-Wl,$(opt))
  
 -- 
 2.53.0
