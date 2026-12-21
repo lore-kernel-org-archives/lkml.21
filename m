@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848035;
-	b=bPeHJPdaHiX34ir2kSXohzQqBuC304jUBqitWrlLvtEbWtK6yayLd8zi2iTN74vW5o3Y
-	 6NJd2nvp0RSdwfxsXw//6+QKkAXl/VN1iFcnrxEmyhaTDZWU7rXSqwpS9mV2IYrsP6f/o
-	 Jm25gXxxe8yHf21T8m1toGnwlXiAl3xxG7u9DyUtA1u+SOGuDY2/2KBIiJ3o8r7hoePVP
-	 LXsKBWtONtPQeVhKintzPCPjG9lFJWV5YU0iPhNHRWnbAINdohaTm1t0uBipmlUE6a/et
-	 n3/n3ka2opHjg0pvcl65dufr+DfPXUNO7dE+G3opgvW7w9jeJb44BuxEZua0lcOcJ6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848035;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=X6qg2ulaDBni7F92PraiO+N8glc07NiZ+ZM9P3Oumks=;
-	b=wyUgu6vQygCYSYyxMQ2JOaps4ddCuvPzVx9xcmgOZCgt7bz/gusrrnVkjyd0Rhjouo1u
-	 NOtUgqAO/0BrorZfeEruSNQib8ZuUAQx/tCFZVPG0dh7zXDiiyAfSJbL6XFtGy+uQEc9y
-	 RARu0pzHQjH72247O+NHm3qCiXsUMnm4+HqBbvEo21v1jUTA7wlSq+Wznds7vKFni4m8X
-	 Eu2xUEISzGZVuKEOSDfjIYDnobSXq8r5fwO4BYuGQj1OYbcACwxBO8wXxGYU6orThac7K
-	 haQNxD3BUy1WrDu4sLyKdwtPz1jc2fwPLgN/JWudJon0EN+dt5H2U54eJrNZVRG+/Dg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797848040;
+	b=I9wEWAHbtVYOn+kkWhcGnQ4smFCuzanLe5tb4Ua1B32xbaCoGzkZzP63szpu9DbW+cgU
+	 O9R/GshTfNdFBXefnXaxg6QGS80mLrTffaNT3Mc8/14hKUUWt6Vo/cSCM7MYbceapptqJ
+	 fPxwVXWnhsjWjj9kWjrX/eQkTQ4uXZKzBfnxah21kpeGCi1IUR6gNXZ4yyGYRJ5PlmjVo
+	 /vn5G/L2C+FQenFhs3hD092W0Op6vzd57cpycwTIBtHUPWxY7rrfdg40TfBwXmqxa2be9
+	 Lb0tbEG9qK99bUj5dgB7hYxh/IlLCzdKrVv+LhFEl8kANzZ9OJZ44nznzAX8yNF2YCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+	b=tH60JqyNOafBITwAB1L150A/NiHQVTdXIOK5BvQ481OJ7zuiB7To4kS6KXyKiQszDiEK
+	 pSwPEldGIM5ZB+PJ1xFv8y7b3eWeFB8JIlsP5WevFuBKVJaZPMWWvHGglSphLbG3vA9+o
+	 cZkglgTan6U0stxl/Ke+detv7nwnfrie8c8op6AFZ0Skurzh6rSuMvbfcEb+F3g3n3hNx
+	 PEWkNm5jB+nvgSqJ/xwAcX/tqej12hg6E3/lnFJ58UpMD7lDpJYoS1W3PUlHnbPhhsfJg
+	 wFhoTAZ4aobIVQLZexduQAV+FJrdap193kMqfYKRhpfCQIYzEAX/+Yiv9LtK5yoXP5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fCy1/suw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8C9606A681;
-	Mon, 21 Dec 2026 10:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8C9606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 355f5580fd2711f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:af46ad7b-32d4-4ffa-895d-36861e5cb2f8,IP:0,U
-	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:25
-X-CID-META: VersionHash:7db8b62,CLOUDID:c109577d2b32ec58ec3bf772d6e758fb,BulkI
-	D:nil,BulkQuantity:0,SF:102|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP:nil
-	,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:
-	1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 355f5580fd2711f19a56ed5b684f684d-20261221
-X-User: aichao@kylinos.cn
-Received: from thinksys.. [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <aichao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 111034033; Mon, 21 Dec 2026 18:13:46 +0800
-From: Ai Chao <aichao@kylinos.cn>
-To: perex@perex.cz,
-	tiwai@suse.com,
-	zhangheng@kylinos.cn,
-	dnaim@cachyos.org,
-	damien.dagorn29@gmail.com,
-	kailang@realtek.com,
-	habilerenturker@hotmail.com,
-	sean@starlabs.systems,
-	songxiebing@kylinos.cn
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ai Chao <aichao@kylinos.cn>
-Subject: [PATCH v2] ALSA: hda/realtek: Use pin quirk match for Haier Boyue G42
-Date: Mon, 21 Dec 2026 18:13:40 +0800
-Message-Id: <20261221101340.2609465-1-aichao@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A13606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A13606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCy1/suw
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c568ad69ddso2691055e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:13:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797848038; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p9O9+7SKUGEjpo2IMZ/9Zf1kzco8Fo3pOy/L9aQAN+csqOhdFu72P3vnlTzq9yulop
+         mCb70wstqWWCzFOHxSBzT0f+cQyYbTX/pNNbQrNY5j0D6k8wCjty9Anh3xrcVCXtVq/n
+         rAiZdHHNjcvmw37gq01FaskAsNfvWfda5oqnpvxwY3WFyiNVFTdqEv2T/sVM5nm2VeHY
+         YRr01xnrY0WmSsL1kpNe9MRnJOMDq9V+tQQ1ujD4l0z12iopSlfiSl628BXgEX4WnNuF
+         a8me8xyxqJOTDWfHlhChFYyr+La4okvSoqGbTaOa78hwBBg/S7rLs66kEXe4QZ+frJ+z
+         ZLzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+        fh=XnnGshm6MWnfKzbJdydYgD6kSp4rVRHkhZES0FLniDQ=;
+        b=AzPw/nPbaXgMaA75F9Mz0nPF2HN9p+W//ErtfdO/eitzBk0oLuFMUvjPPIK0FNzyQk
+         EfVJorqK8IioF9m6TS3f6Pn4Vh0WJOlLF77ovz4/0b2nbkfDjGebGB3xZks/KUjY+sOK
+         tIm5B9+WUFCUbnUChOjmDCsyzF7xtQsamA7jjS6RvsNfj1Avb4SNCRnxiFcycoskseKJ
+         /rOnW3LVvcNfNmN1rd+DWaS5GlVgjKeFjJJxDFBbsOcK921R5RVf6AolaHz19ha4BtlQ
+         zYZTXrQehp9SP8A7WmjmP4LoWZzesP047v9sOT+pSs0S/I+4VaX4ruxG5ReVdXh0q+O4
+         p9cA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797848038; x=1798452838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+        b=fCy1/suwQiUWJhZ7fEWuBfdDB0/emgTrY/TZR5bx0ciM+nHmRQQT0DfStjkME8Pdo6
+         BRfr30oYF9Wqwb4OaGDZ2xwBSNxvF714TykCdmMk2qZUc+kzZ6ChD3s+kPkstVUEFwZY
+         DLZnrvUguB5mEvpuYGfMwCinsNTWAC6DULSXKoVGdBeyeEz9qPaHTC6TVRm4rhCAscgM
+         L5CaKclhJRGjEviJdn63lcStFcUI0zPrtYXmTqtfkQKC2FgkxD9bN4P4yMMqiwcnYj6X
+         rMB/gBXSU/2yo+jHdZTbNC+7cI5i9ww94I2FqFyp0P58YyeQ75voZf5vCgvjJF7iy3H5
+         CnWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797848038; x=1798452838;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
+        b=O2RSKjyCtVQtYunra/SRJdY9xqK2lai1Z9aKdh6mcadiYqTSVbQ4kHftODwG1MIM1A
+         sJMvhycTJ1jocdygm+pOrwwp9+ycUmHJADD9esM/Ce6owQpFF9MQjYM8YdJeKmWOlqO+
+         MzQc90lfkX/iARwl0LjSo4c7g/9Kg0eHrjwmB/QZRcCKnJJYcrqkFIgiXPQrmqEuRUfa
+         zoCSJLF/78BYUBmzhndU3X41tckFlcYB5Unpxrl1iiGJkwQzoGrRD24YlgzCs0sDE22+
+         o8EbUTqP7dfvhu+b8MYuj1huug2HMc5O4nOvTc4l7qmFhwrw86aZjXsIGB0mCgw5CjH8
+         aAUg==
+X-Forwarded-Encrypted: i=1; AL+hErEZd4WsvbjRtafpwXjhKAOunKVPSTW1irx4PN9Yurbuju92Cgan8iNCg3/5NZym0mwHizoq/5zk5ig+8Z8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhU1+i8DcOSqwVROjr5hRjRXO1tHtai6eO1fbj/V6D3QsYYPwS
+	nKO/T4j++9+RprRJMKNzNZIzz+quQo6tIR9Ysydjkho3PtwWP8Te8Pg3AwWkXQ0a5HtJp26hH7p
+	Pv2je/39MpPyLSWcWx8WdVcHxxt7Funs=
+X-Gm-Gg: AZFdTZclXijA5PFj8DxFIDLs47K9SBK3lAwBI2k7fy9lsRHKig+wTqZ4Qw+oTzO35q7
+	ls6mY6Jg6MckwuRmoBZECqyeLzw/lnLudxoEhMfTU2R3NvGOSmLk36a9Kon7CTr/3hqJDDyZV2H
+	r4abMzYS3wWSFaGHJMoRgmAoEivqhsBrjbo0mG8f9IROydNPTHWSILIa/j64Nmxn0pj8sEj+f8c
+	kdYXhYbmpnpebWqXunAP7yfjZUjpqgoxRK+VqsSYW+8Uzth3g6JS+47RJE/5u0bqqD9VJVEvZNA
+	mIwMiweInZhQ1p3GXT5GKI16WT+nH0BpK/h+9NZniZ3yj5aBqQ9IHEtC2LxU9G44Qm4qryf3r/f
+	WY+G+LJ9pIm7/GqY/dfXUJ59LP5yOZy84MyzUYla6N3MQgTDDTk9gRmXIh57XT50riDgxSyiEGB
+	eBUPsvA/NzVms=
+X-Received: by 2002:a05:6512:10d6:b0:5c3:a38e:cb0d with SMTP id
+ 2adb3069b0e04-5c580a69143mr1355580e87.58.1797848037504; Mon, 21 Dec 2026
+ 02:13:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,77 +105,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261220064108.9457-1-wujianyue000@gmail.com> <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
+In-Reply-To: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
+From: Jianyue Wu <wujianyue000@gmail.com>
+Date: Mon, 21 Dec 2026 18:13:43 +0800
+X-Gm-Features: Aa3M54o0MeIakhULIyWP-XjzbPMGcrAwqv3ZgMe_NNp__cwLWLxPqOVi8qo1AMY
+Message-ID: <CAJxJ_jjNJGObJnVLMwy5rzvXrMdT11YW8cUZYKb9T9gM66OpWA@mail.gmail.com>
+Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Haier Boyue G42 is built around a Zhaoxin ZX-E/KX-6000 SoC, and
-neither identifier the existing PCI SSID quirk keys on is specific to
-this machine:
+On Mon, Dec 21, 2026 at 6:49=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
+e:
+>
+> On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.co=
+m> wrote:
+> >
+> > Attempting to hibernate a system with an active swapfile on a network
+> > filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
+> > dereference.
+> >
+> > Network-backed swapfiles have no underlying block device, so
+> > claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
+> > __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
+> > SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
+> > kernel, automatic hibernation crashes in find_first_swap() and
+> > SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
+> > the NFS swapfile precedes a valid block swap device:
+> >
+> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
+> >   RIP: 0010:find_first_swap+0x64/0x80
+> >
+> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
+> >   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
+> >
+> > Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helper=
+s.
+> > Regular swapfiles on block-backed filesystems remain eligible because
+> > their sis->bdev is non-NULL.
+> >
+> > Verified with an in-kernel loopback NFSv4 swapfile:
+> > - NFS swapfile only: automatic test_resume returns -ENODEV without oops=
+.
+> > - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
+> >   /dev/vda, and automatic test_resume skips the NFS swapfile and comple=
+tes
+> >   snapshot write and restore on /dev/vda.
+> >
+> > Fixes: 21bd900572f3 ("mm: split swap_type_of")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+> > ---
+>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+>
+> I'm also curious what would happen if the hibernation device were
+> zram, which is a block device but not persistent storage.
 
-  - the codec SSID is 0x10ec0000, Realtek's default (Haier did not
-    program a custom codec SSID);
-  - the HDA controller PCI subsystem is 0x1d17:0x3288, the Zhaoxin
-    KX-6000 controller's default subsystem, which is shared across
-    Zhaoxin-based machines and has already been observed to make
-    SND_PCI_QUIRK(0x1d17, 0x3288, ...) match an unrelated Zhaoxin
-    machine carrying a different (non-G42) ALC269 codec.
+Hello Barry,
 
-With both SSIDs generic, the only G42-specific discriminator is the pin
-configuration.  Replace the PCI SSID quirk with a pin quirk entry in
-alc269_pin_fixup_tbl.  The entry is registered with match_all_pins=true,
-so it matches only when all four connected pins (0x12/0x14/0x15/0x18)
-equal the G42 layout exactly (association and sequence ignored) and every
-other pin (0x17/0x19/0x1a/0x1b/0x1d/0x1e) is unconnected (0x4xxxxxxx);
-the 0x10ec subvendor is the real codec SSID and cannot be narrowed
-further.
+Thanks for the comments.
 
-Also switch the fixup from ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS to
-ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE.  VCOPPERBOX_PINS was borrowed from
-the Acer vCopperbox and overrode three pins on the G42: 0x14 (whose BIOS
-default 0x90170120 is already a valid internal speaker), 0x18 (headset
-mic without jack detect) and 0x1a -- which reads 0x411111f0
-(unconnected) on the G42, so the override manufactured a phantom
-line-out node.  The G42 only needs 0x18 as a headset mic without jack
-detect, which ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE provides; it chains to
-ALC269_FIXUP_HEADSET_MIC exactly as VCOPPERBOX_PINS did.
+claim_swapfile() sets a non-NULL sis->bdev for zram, so it does not
+trigger this NULL pointer dereference.
 
-Switch to SND_HDA_PIN_QUIRK matching on codec vendor ID 0x10ec0269 +
-codec SSID vendor 0x10ec + the machine's specific pin layout:
- NID   0x12      0x14      0x15      0x18
- Pin   90a60140  90170120  04211010  04a11030
+However, hibernation does not check whether a block device is persistent.
+If hibernation selects zram as the target device, it writes the image
+into RAM. Even with a zram backing device, zram_write_page() stores new
+writes in RAM and the slot table is lost on power off. The write can fail
+under memory pressure, or finish and lose the image after power off. This
+is existing behavior before this patch.
 
-Fixes: 7ee5faad0f8c ("ALSA: hda/realtek - Enable audio jacks of Haier Boyue G42 with ALC269VC")
-Signed-off-by: Ai Chao <aichao@kylinos.cn>
----
-Change for V2
-- Remove fixes for spaces/tabs.
----
- sound/hda/codecs/realtek/alc269.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+The block layer has no flag for non-persistent devices. We cannot reuse
+BLK_FEAT_SYNCHRONOUS because persistent pmem and btt devices also set it.
+Can we add a new BLK_FEAT_NON_PERSISTENT flag in a separate follow-up?
+zram, brd, and null_blk can set it so hibernation does not pick them as
+the image target. Hibernation can then use another persistent swap device
+if one exists, or fail cleanly instead of losing the image.
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 618ff25eff18..d9ed7b2ea235 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8382,7 +8382,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1d05, 0x3033, "TongFang X6SP45xU", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1d05, 0x3034, "TongFang X6KK45xU", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1d05, 0x30ba, "TongFang XxAF5xxx", ALC2XX_FIXUP_HEADSET_MIC),
--	SND_PCI_QUIRK(0x1d17, 0x3288, "Haier Boyue G42", ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS),
- 	SND_PCI_QUIRK(0x1d19, 0x0006, "VAIO VJS131", ALC233_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1d72, 0x1602, "RedmiBook", ALC255_FIXUP_XIAOMI_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1d72, 0x1701, "XiaomiNotebook Pro", ALC298_FIXUP_DELL1_MIC_NO_PRESENCE),
-@@ -8837,6 +8836,11 @@ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
- 		{0x14, 0x90170110},
- 		{0x19, 0x02a11020},
- 		{0x21, 0x0221101f}),
-+	SND_HDA_PIN_QUIRK(0x10ec0269, 0x10ec, "Haier Boyue G42", ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE,
-+		{0x12, 0x90a60140},
-+		{0x14, 0x90170120},
-+		{0x15, 0x04211010},
-+		{0x18, 0x04a11030}),
-        SND_HDA_PIN_QUIRK(0x10ec0274, 0x103c, "HP", ALC274_FIXUP_HP_HEADSET_MIC,
- 		{0x17, 0x90170110},
- 		{0x19, 0x03a11030},
--- 
-2.34.1
-
+Thanks,
+Jianyue
