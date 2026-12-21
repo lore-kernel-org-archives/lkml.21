@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874607;
-	b=32DWIJJ5jjoA9f65f82aqQp3MTSeJKij/8ypt9WO6JNo2eaIUxFjwLF7pcFMFOVW5iwj
-	 oKK7eZAFB4fycjvMhtdhVwIug2xR+md0OFakUZKXVIo4+eqvsxkNVOGZ4SHZMi3O4jl8a
-	 /rK7Ixk6bUXWfenVPDDzccTFpbF1o5IqHMlveHAmquhSW/TJgv7cXYbkLIy1uuo/XLSN6
-	 k+9FZN6aZfbYDugNBeMtFLRqsrJKdefHOsTWpIdRYd86FYr821C8dwPNPwOXCRjrQ88dQ
-	 tq7YW4bRrj7C0XWe3L1zMGXCOGeup48VZGhTn0NgveXsWAAMOb4Y+Qsk7XXvjbqpO8g==
+	t=1797874620;
+	b=D2Hrw3FqFBDa44wX3qgNIlH+i7lffpGwH1GVDFFXj9qo+DzkK+lZE5kVe/9aUp9aGu3e
+	 aOgpSG9dC0Dl9GC4vi8usZZe1KPNG4jo6vLBZwYY7ht4swtRvnJJgnjTPJdFEv46z4JTX
+	 UUu0Tp5inl3X2SHcRTm+xIiY0YItHfu6F1vcKSmQYEkqpL2N8NlxYjdxkyui+WlHNocLp
+	 zafyLqgv8I1BD9L8UQEWX1Kmj00tClEsozOHkPjJMZUeixNCYk4w64ACgGB0VrlwWWnNZ
+	 Sae5Ghm/UsrEEzkbRljrCv8Lp5xuAsiUhjjc/r6ZFef6a9A2hfbfb8ob0g97Q9qL3zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
-	b=D3z0lS9GmOBUaG6UXrIcJhJh/3KfNu+6mdFUAlsNwL1qG7Tvdj0KDgdNnn2C4f+2HAsC
-	 h8y/tG+fkOSIFQqvMZxPznAmAJ05/ZDfKAKkxG1RarAi86phM3p6NLnak0ZGx8EEb90EK
-	 KH2Y9ynlcZN/FYeWOIUqnIUmy79oSSNeGOWZ2ZDCX306r1UXCnI8ZVxmZEzYNo1rE0KN5
-	 Mf3bMIJ2nvy6Fa/uVcJoNEgI7RGrFdrwBDM5NtFPQmB+5hBPnXRFwxDPlwqFmjiEgkr6r
-	 FPNB0lzxzk+9pYXanDDvkK1vgp5o3spTFy1rSfPUxQ5eHvAXRRB0KNCqebmVnG1/AAg==
+	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
+	b=XKQMpKXBnWZcJ8xl+97zJI8cbFTXJHyp/x1oSub0eT/Rl2I7Dvx+hVRPuSxl6Bjme+6x
+	 e0iV9vfBXWgz8+gNSaqMhNTdPH7EIeh2Ms3uUpupsulzv/YKCJWyejAGY2nB/6w/xKzmz
+	 FxPboBFAJxhvDzYZcv5SqoGlJ59Pl3oVzZm7jb6g/T6R15rwo7shRcpKfXQrUxgUEBNIa
+	 qni8T1PAYtZEwB+H4sjLz1boMb7Y9GkPurubiK8t33Q3QXfAUvjPHf+k63t+dRvZVuRJ3
+	 2NfiqylhRV4cdgamtFark90sSbmXbQvNqXsoU9EHsVR+s362ua0csGZw3QDzHhBRQcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A7F6130BB6;
-	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBAF6071072;
+	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACEC1F000D9;
-	Mon, 21 Dec 2026 17:36:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EFF1F00AE7;
+	Mon, 21 Dec 2026 17:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874607;
-	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
+	s=k20260515; t=1797874620;
+	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WwCAADNC0tW0/Dh89aykrekFIegBZTTxnVmiaQ1Y5s7K+oFWDYSgWOcTzetAc87XO
-	 UME66P9xKpTdVTZihEH4dqu281JgGgBdxLHm0UVVLeJjGNeQAUykNXLz2RWksVR1S5
-	 cVH89aZzB8lT64kFZL+dIrbxL9fdArFwyVnXe13llROZzaYbgwLazYQdtlk+cY2LcQ
-	 jjzpjOSGef1yGcEY+gc0zitr6BfFR6QqaX+bG9mP70WN9Ik9G3jec+r6RvsllJ1Q7I
-	 KrVCtVPCsa+eIPBW5dwUfSx14vLJlGG8NBwX6G+i1OUtbtveLRck1r/W39NNU8Xl4j
-	 oowM+QQWAzu7w==
+	b=TSv2ItCdXIl3HOotaUYmjJ3R+5s3yotEg0sHyJmIS/dEBtC23K5J/3YLsJIYa5fn2
+	 U/PjuPkkVgk+lIRzWwy8SK3o4dcdJWwSdcMnMfbwzd4mP4xFwOaJrqSpdVV7RDhfyL
+	 YeKkAE+ESbXW8CU9d5pe7dijnZCUmufDeiBCzwjp/R8TX5K+2z45lxhsVNQoIW4iKK
+	 MfXlyIwchAzMU9x9tfF7cdAAOHE7CXfNGwDP68x9beU/kHtyvfq+6S+qFxjJ4jIRZE
+	 KW2quESF+MlXOi4PDdX9LnB5vV6gqclO6ujiCb35vABAuMcNLQymXkVUbOaq48O93x
+	 oNZSMUmX/zNQg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+Cc: Denis Kulikov <dar1knessx@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	mpe@ellerman.id.au,
-	devicetree@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] powerpc/dts: mpc5121: Move GPIO controller properties to SoC dtsi
-Date: Mon, 21 Dec 2026 12:01:16 -0500
-Message-ID: <20261221171316.1184659-761-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: usb-audio: Rate-limit URB submission error at stream start
+Date: Mon, 21 Dec 2026 12:01:23 -0500
+Message-ID: <20261221171316.1184659-768-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,324 +71,273 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Denis Kulikov <dar1knessx@gmail.com>
 
-[ Upstream commit dcc3091bde54bbf870b56edb3c91a420c1bcdb29 ]
+[ Upstream commit 6b186281a11194be8349d6b14c3d605efcfaf037 ]
 
-Define gpio@1100 with label gpio_pic as a GPIO controller and
-interrupt controller directly in mpc5121.dtsi so all MPC5121 boards
-inherit the correct controller capabilities.
+When two USB audio devices share a USB 2.0 hub (here a headset and a
+microphone), there may not be enough isochronous bandwidth to start the
+second stream, and usb_submit_urb() fails with -ENOSPC. PipeWire keeps
+retrying to start the stream every ~20 ms, and every attempt logs
 
-Remove the redundant local controller property declaration block from
-ac14xx.dts.
+  usb 2-1.1: cannot submit urb 0, error -28: not enough bandwidth
 
-Assisted-by: Antigravity:gemini-3.5-flash
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-1198bd108502@gmail.com
+On my desktop this was printed up to 94 times per second and flooded
+the kernel log.
+
+Use usb_audio_err_ratelimited() for this message, as commit
+2db2be5607c4 ("ALSA: usb-audio: Rate limit usb_set_interface error
+reporting") already did for a neighbouring message in the same file.
+
+Tested on that desktop (X79, Linux 7.3) with the headset and the
+microphone on one hub, starting playback and capture on both for 20
+seconds: the stock snd-usb-audio module printed the message 580 times,
+the patched one printed it 50 times and suppressed the rest.
+
+Signed-off-by: Denis Kulikov <dar1knessx@gmail.com>
+Link: https://patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `dcc3091bde54` to the checked-out **Linux
-v7.3.6** tree. Two board DTBs, MPC5121ADS and PDM360NG, omit `#gpio-
-cells`, which their existing GPIO binding requires. A test consumer
-referencing the controller by its existing node path failed the
-compiler’s GPIO check before the patch and passed afterward. AC14xx, the
-board that already supplied the properties, produced a byte-identical
-DTB. This qualifies as a device-tree correction for existing hardware.
-The touchscreen conversion has a separate purpose and is unnecessary for
-this backport.
+I'm recommending YES. The change swaps one `usb_audio_err()` for
+`usb_audio_err_ratelimited()`. That stops ordinary user activity from
+flooding the kernel log, and it applies cleanly to the 7.3.6 tree
+checked out here.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `powerpc/dts`, MPC5121. The action is **Move**. The
-intent is to describe the GPIO and interrupt provider once in the shared
-SoC include. |
-| 1.2 Tags | `Assisted-by: Antigravity:gemini-3.5-flash` · `Signed-off-
-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>` · `Signed-off-by:
-Madhavan Srinivasan <maddy@linux.ibm.com>` · `Link:` [original submissio
-n](https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-
-1198bd108502@gmail.com). There are no other trailers. |
-| 1.3 Body | The author identifies a board-local declaration of SoC-wide
-capabilities. The message gives no affected version, field report,
-crash, or reproduction procedure. |
-| 1.4 Hidden fix | The word “Move” understates the effect. AC14xx
-already has the complete declaration. The other two boards inherit an
-incomplete node, including the omission of a mandatory property. |
+**Step 1.1:** Record: [ALSA: usb-audio] [Rate-limit] [throttle the
+"cannot submit urb" error printed when a stream fails to start]
 
-## Phase 2 — Diff
+**Step 1.2:** Record: tags are:
+- Signed-off-by: Denis Kulikov (author)
+- Link: patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
+- Signed-off-by: Takashi Iwai (ALSA maintainer)
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `ac14xx.dts` **+0/−13**. `mpc5121.dtsi` **+5/−1**.
-Total **+5/−14** across two device-tree files. No functions change. |
-| 2.2 Hunks | The AC14xx hunk removes its local `gpio_pic` declaration
-and explanatory comment. The SoC hunk gives the existing `gpio@1100`
-node that label, adds `gpio-controller` and `interrupt-controller`, and
-sets both cell counts to two. The register range and incoming interrupt
-remain identical. |
-| 2.3 Mechanism | DT GPIO lookup needs the provider’s `#gpio-cells` to
-parse a consumer reference. The binding explicitly requires that
-property and specifies a value of two. The IRQ driver also uses a two-
-cell translator. [Local binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/gpio/fsl,qoriq-gpio.yaml:68) |
-| 2.4 Quality | The change is confined to one hardware node. The
-compiled AC14xx blob was identical, and decompilation of the other two
-blobs showed exactly the four intended property additions. This
-establishes low regression risk for the shipped descriptions. |
+There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+stable tags. The author reported the bug and tested the fix on their own
+machine, and both are described in the body.
 
-## Phase 3 — Git history
+**Step 1.3:** Record:
+- **Bug:** a headset and a microphone share one USB 2.0 hub, and the hub
+  lacks the isochronous bandwidth for both. `usb_submit_urb()` returns
+  -ENOSPC.
+- **Trigger:** PipeWire retries the stream start every ~20 ms, and every
+  attempt logs `cannot submit urb 0, error -28: not enough bandwidth`.
+- **Symptom:** up to 94 messages per second, which floods the kernel
+  log.
+- **Version:** reproduced on Linux 7.3, the same series as this tree.
+- **Testing:** in 20 seconds the message printed 580 times before the
+  fix and 50 times after it.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The incomplete MPC5121ADS node traces to `4df64c3e58d2` in
-v2.6.27. `81c6fdb65300` moved it into the shared include in v3.9.
-`fdeaf0e20e9f` added the complete AC14xx declaration in v3.10. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, parent-file
-inspection, and release ancestry independently establish the history. |
-| 3.3 Related changes | `73e31235ca78` switched PDM360NG to the shared
-include. The latest local change touching the candidate files,
-`0070b2cbfe73`, renamed a watchdog node. The related upstream
-touchscreen conversion is `4e3187c83022`. |
-| 3.4 Author | `MAINTAINERS` lists Dmitry Torokhov as input maintainer
-and Madhavan Srinivasan as PowerPC maintainer. The path-limited author
-history also shows Torokhov’s earlier PowerPC GPIO conversion
-`1892e87a3e91`. |
-| 3.5 Dependencies | Patch 1 applies independently. Patch 2 uses the
-shared label to describe the touchscreen. Patch 3 removes the legacy
-board setup. Neither later patch is a prerequisite for correcting the
-provider. |
+**Step 1.4:** Record: this is not hidden memory-safety work. It is an
+openly described log-flood fix, and the flood comes from normal
+userspace behaviour.
 
-## Phase 4 — Mailing lists
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to v2 1/3
-and found v1 and v2. V2 changed touchscreen polarity and clarified early
-initialization in patch 2. A v1 automated reviewer raised a **pre-
-existing** concern about the touchscreen and GPIO driver claiming IPIC
-IRQ 78. Patch 1 leaves that routing intact. No NAK or stable nomination
-appeared in the retrieved threads. [V2 cover letter](https://lore.kernel
-.org/all/20260719-ads7846-pdm360ng-v2-0-1198bd108502@gmail.com/) · [V1 r
-eview](https://lore.kernel.org/all/20260719053420.59D041F000E9@smtp.kern
-el.org/) |
-| 4.2 Recipients | `b4 dig -w` listed DT recipients Rob Herring,
-Krzysztof Kozlowski, and Conor Dooley, alongside Madhavan Srinivasan,
-Michael Ellerman, Nicholas Piggin, Christophe Leroy, and the DT,
-PowerPC, and kernel lists. Madhavan signed the commit. There is no
-individual `Reviewed-by:` trailer. |
-| 4.3 Bug report | The `Link:` points to the patch submission. The
-retrieved discussions contain no hardware failure report for this
-omission. The author explicitly said the series had not been tried on
-real hardware. |
-| 4.4 Series | The author’s stated goal was to retire legacy ADS7846
-platform data. An earlier discussion confirms that motivation. The
-binding error on two existing DTBs is independently verifiable. [2024
-discussion](https://lore.kernel.org/all/ZoNHLjmSvCN12vU5@google.com/) |
-| 4.5 Stable history | Searches of the stable archive by subject and by
-`mpc5121` plus `gpio_pic` returned no matches. A control query found the
-local release announcement. |
+**Step 2.1:** Record: `sound/usb/endpoint.c`, +3/−3, all in
+`snd_usb_endpoint_start()`. It is a single-hunk surgical change.
 
-## Phase 5 — Code semantics
+**Step 2.2:** Record: before the change, every failed URB submission in
+the start loop printed through `dev_err`. After it, the same message
+goes through `dev_err_ratelimited`. The control flow is unchanged: the
+`goto __error` and the `shutdown` guard stay as they were.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The affected object is
-`/soc@80000000/gpio@1100`. |
-| 5.2 Callers and consumers | Exactly three board sources include
-`mpc5121.dtsi`. AC14xx already references `gpio_pic` for consumers
-including SD card detect, write protect, and GPIO interrupts. The other
-two compiled trees contain no phandle to this provider. |
-| 5.3 Callees | `mpc8xxx_probe()` registers the GPIO chip, obtains the
-parent IRQ, and creates an IRQ domain using `irq_domain_xlate_twocell`.
-OF GPIO lookup calls `of_parse_phandle_with_args_map()` with `"gpio"`,
-which constructs and reads `#gpio-cells`. [GPIO
-driver](/home/sasha/linux-cve/drivers/gpio/gpio-mpc8xxx.c:324) · [OF
-lookup](/home/sasha/linux-cve/drivers/of/base.c:1553) |
-| 5.4 Reachability | On local PDM360NG, board initialization maps the
-GPIO registers and installs a pen-down callback through the SPI
-notifier. The touchscreen node inherits IPIC and specifies IRQ 78. The
-driver uses the callback when present. This candidate does not repair or
-reroute that touchscreen IRQ. [Board setup](/home/sasha/linux-
-cve/arch/powerpc/platforms/512x/pdm360ng.c:51) · [Touchscreen
-node](/home/sasha/linux-cve/arch/powerpc/boot/dts/pdm360ng.dts:177) |
-| 5.5 Similar patterns | AC14xx provides a local example of these exact
-four properties. The Freescale binding also contains a GPIO/interrupt
-provider example with both cell counts set to two. |
+**Step 2.3:** Record: category is (g) logic/robustness, specifically an
+unbounded log message on a path that userspace can retry.
 
-## Phase 6 — Local applicability
+**Step 2.4:** Record: the fix is obviously correct.
+`usb_audio_err_ratelimited` already exists (`sound/usb/usbaudio.h:85`)
+and is already used in this file (`endpoint.c:941`). The only behaviour
+change is that repeated messages get suppressed, so the regression risk
+is effectively zero.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` and the Makefile identify
-**v7.3.6**, HEAD `1a0388846138`. The incomplete shared declaration is
-present at [mpc5121.dtsi:149](/home/sasha/linux-
-cve/arch/powerpc/boot/dts/mpc5121.dtsi:149). |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
-both files. Both match the candidate’s parent revision. No adjustments
-are needed. |
-| 6.3 Equivalent fix | Local history and the compiled DTBs confirm the
-omission persists on MPC5121ADS and PDM360NG. AC14xx already has the
-board-specific equivalent. |
+## Phase 3: Git history
 
-## Phase 7 — Subsystem
+**Step 3.1:** Record: git blame shows the message's current form came
+from ab574d1629552b (Takashi Iwai, 2023-08-28). The `goto __error` line
+dates back to 2012 (8fdff6a319e7da). The unthrottled message has been in
+the tree for years.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, platform-specific.** The patch affects
-PowerPC MPC5121 board descriptions. It changes no GPIO, IRQ, or input
-driver code. |
-| 7.2 Activity | The broader PowerPC DTS directory has recent platform-
-build and schema-related changes. The affected node itself still carries
-the declaration blamed to the 2013 shared-include commit. |
+**Step 3.2:** Record: there is no Fixes: tag. The commit cites
+2db2be5607c4 ("Rate limit usb_set_interface error reporting", v6.4 merge
+window), which added `usb_audio_err_ratelimited`, so that helper exists
+in this tree.
 
-## Phase 8 — Impact and risk
+**Step 3.3:** Record: recent changes to the file (dbd9d1cbf9700,
+76a986c980bb5, 69ee44e1a23be and others) don't touch these lines. The
+patch is a standalone v1, not part of a series.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | MPC5121ADS and PDM360NG gain the corrected provider
-description. AC14xx retains its existing compiled description. |
-| 8.2 Trigger | A DT consumer references this node as a GPIO provider.
-Using the **same absolute node path** on both sides of the test isolated
-the missing cell count from the new source label. The compiler rejected
-the reference before the patch and accepted it afterward. No
-unprivileged runtime trigger was established. |
-| 8.3 Severity | **Low for the shipped board configurations.** Two
-descriptions violate the binding, and a consumer reference fails strict
-GPIO validation. No shipped consumer outage, crash, or data loss was
-verified. |
-| 8.4 Trade-off | The benefit is a valid, usable provider declaration on
-two boards. Risk is low given the clean application, identical AC14xx
-output, and tightly bounded changes in the other DTBs. |
+**Step 3.4:** Record: the author has no other commits under `sound/`.
+This is a first contribution, applied by the subsystem maintainer.
 
-## Phase 9 — Synthesis
+**Step 3.5:** Record: no prerequisites. The macro and
+`usb_error_string()` are both present here.
 
-**9.1 Record:** The strongest evidence for backporting is the
-reproducible binding failure on two existing board descriptions and its
-correction by this patch alone. The evidence against urgency is the
-absence of a verified field failure and the original series’ cleanup
-purpose. Hardware behavior and the number of deployed users affected
-remain unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**Step 4.1:** Record: `b4 dig -a` finds a single revision (v1,
+2026-10-26). Takashi Iwai's only reply is "Applied now. Thanks." There
+were no objections and no stable nomination.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the DT correction. All six
-before/after builds succeeded, and the binding and consumer checks
-confirmed the intended effect. |
-| Fixes a real bug affecting users | **PASS** for board-DT authors and
-integrators. A reference to the existing provider encounters a
-reproducible missing-property error. |
-| Important runtime failure | **FAIL**. No serious runtime failure
-attributable to this omission was established. |
-| Small and contained | **PASS**. Two DTS files, +5/−14. |
-| No new feature or API | **PASS**. The patch describes existing
-hardware using its existing binding. |
-| Applies to this checkout | **PASS**. Clean application and successful
-builds. |
+**Step 4.2:** Record: Takashi Iwai, Jaroslav Kysela and linux-sound were
+on Cc.
 
-**9.3 Record:** The existing-hardware DT exception applies. The binding
-violation is present in this checkout and can be corrected independently
-of the touchscreen conversion.
+**Step 4.3:** Record: there is no separate bug report. The author is the
+reporter, and the commit message carries the reproduction and the
+counts.
 
-**9.4 Record:** Backport `dcc3091bde54` on its own to v7.3.6.
+**Step 4.4:** Record: standalone patch, no series.
+
+**Step 4.5:** Record: my lei query of the stable list returned nothing,
+but the query string was malformed, so this check is unverified. The
+precedent commit 2db2be5607c4 does not appear under `~/stable-
+queue/releases`, so it was not shipped to stable.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1:** Record: one function is modified,
+`snd_usb_endpoint_start()`.
+
+**Step 5.2:** Record: callers are `sound/usb/pcm.c:291` and `pcm.c:300`,
+which start the data and sync endpoints when a PCM stream starts.
+
+**Step 5.3:** Record: the relevant callees are
+`usb_submit_urb(GFP_ATOMIC)` and the `__error` cleanup.
+
+**Step 5.4:** Record: the call chain runs from a PCM trigger to stream
+start to `snd_usb_endpoint_start()`. Any user allowed to open the audio
+device can reach it, and a sound server does so automatically.
+
+**Step 5.5:** Record: the neighbouring `usb_set_interface` error in the
+same file is already rate-limited (line 941). There is another
+unthrottled submit-error message at line 608 on a different path; this
+commit leaves it alone.
+
+## Phase 6: Local tree
+
+**Step 6.1:** Record: `git describe` reports v7.3.6. The unthrottled
+message is at `endpoint.c:1645-1647`, and 6b186281a1119 is not an
+ancestor of HEAD.
+
+**Step 6.2:** Record: `git apply --check` of the upstream patch succeeds
+cleanly.
+
+**Step 6.3:** Record: no related fix is already in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: sound/usb (snd-usb-audio). It is IMPORTANT: a very
+widely used driver covering every USB headset, microphone and DAC.
+
+**Step 7.2:** Record: the subsystem is actively developed, with many
+endpoint.c fixes in this tree.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: affects snd-usb-audio users with several
+isochronous devices on one bandwidth-limited hub, which is a common
+desktop setup.
+
+**Step 8.2:** Record: the trigger is a normal sound-server retry loop.
+No special privilege is needed beyond audio access, and it repeats
+continuously while the condition lasts.
+
+**Step 8.3:** Record: the failure mode is a dmesg/journal flood of up to
+~94 lines per second. It wipes out other useful kernel messages, and on
+slow consoles sustained printk floods add latency. Severity is
+LOW–MEDIUM: it is not a crash, but it is a real bug users notice.
+
+**Step 8.4:** Record: benefit is moderate and the risk is close to nil
+(a 3-line logging-macro swap), so the ratio favours backporting.
+
+## Phase 9: Synthesis
+
+**Step 9.1:**
+
+For backporting:
+- The bug was reproduced on the 7.3 series itself.
+- It is triggered by ordinary userspace (PipeWire) on common hardware
+  setups.
+- The fix uses an existing in-file pattern, is applied by the
+  maintainer, was tested with before/after counts, and applies cleanly.
+
+Against backporting:
+- It only fixes log spam; there is no crash or corruption.
+- The earlier precedent rate-limit commit was not taken into stable.
+
+Unresolved:
+- My stable-list search was malformed, so I couldn't confirm whether
+  there was any prior stable discussion.
+
+**Step 9.2:**
+1. Obviously correct and tested: PASS (trivial macro swap; tested by the
+   author on 7.3).
+2. Fixes a real bug: PASS (kernel log flooded at up to 94 lines per
+   second).
+3. Important issue: borderline PASS (log flooding that userspace can
+   trigger, not a crash).
+4. Small and contained: PASS (3 lines changed).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS (clean apply).
+
+**Step 9.3:** Record: no exception category applies. It is a
+robustness/log-flood fix.
+
+**Step 9.4:** Stable trees regularly take ratelimit fixes for messages
+that userspace can trigger without limit, and this one carries
+essentially no risk. The bug was observed on this exact kernel series,
+during normal desktop use.
 
 ## Verification
-
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. `git show --format=fuller` verified the author, committer,
-  body, and complete trailers.
-- **Phase 2.** `git show --numstat --patch` verified both hunks and
-  counts. Compared them with the local Freescale binding and IRQ
-  translator.
-- **Phase 3.** Ran line-limited blame on both files and on the
-  predecessor board file. Checked release boundaries with `git merge-
-  base --is-ancestor`. Inspected path-limited file and author histories,
-  `MAINTAINERS`, and the companion commits.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read
-  both revision threads and the 2024 exchange. Direct web access failed,
-  including HTTP 403 responses. The b4/liblore backend retrieved the
-  discussions and ran the stable-list searches. The wider bug search
-  yielded no verified field report.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced all three includes, AC14xx consumers, PDM360NG
-  initialization and SPI notification, ADS7846 callback selection, GPIO
-  registration, OF phandle parsing, and IRQ translation.
-- **Phase 6.** Verified HEAD and Makefile version, compared both input
-  files to the candidate parent, and ran `git apply --check`. Compiled
-  all three boards before and after with the in-tree `dtc`. Compared
-  binary blobs, sorted decompilations, and warnings. No new compiler
-  warnings appeared. The full `/tmp` inode table initially prevented
-  sandbox setup and temporary patch creation. The builds completed using
-  workspace scratch space, and the tracked sources remained unchanged.
-- **Phase 7.** Inspected the last 20 path-limited PowerPC DTS commits
-  and the board-specific file history.
-- **Phase 8.** Checked the binding’s required fields and cell widths on
-  all six compiled trees. Only unpatched MPC5121ADS and PDM360NG failed,
-  both on `#gpio-cells`. Compiled the same test consumer with
-  `-Egpios_property` before and after. Exit status changed from 2 to 0.
-  This was a targeted binding test; full `dtbs_check` and physical-board
-  operation remain unverified.
-- **Phase 9.** Compared those results with the checkout’s [stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9) and the requested existing-hardware DT exception. The
-  decision relies on the verified provider defect.
+- [Phase 1] Read the upstream commit 6b186281a1119: the only tags are
+  the author SoB, a Link and the maintainer SoB.
+- [Phase 2] Diff is +3/−3 in `snd_usb_endpoint_start()`.
+  `usb_audio_err_ratelimited` is defined at `usbaudio.h:85` and is the
+  `dev_err_ratelimited` wrapper.
+- [Phase 3] git blame: the message comes from ab574d1629552b (2023), the
+  `goto` from 2012. 2db2be5607c4 is an ancestor and added the macro.
+- [Phase 3] File history: no prerequisite or conflicting changes. The
+  author has no other commits under `sound/`.
+- [Phase 4] `b4 dig -a`: only v1 exists. The thread mbox shows Takashi
+  Iwai's "Applied now. Thanks."
+- [Phase 4] `~/stable-queue/releases` has no entry for the precedent
+  2db2be5607c4.
+- [Phase 5] Callers are `pcm.c:291` and `pcm.c:300` (stream start). The
+  rate-limited neighbour is at `endpoint.c:941`.
+- [Phase 6] HEAD is v7.3.6, the fix is not in the tree, and `git apply
+  --check` passes.
+- UNVERIFIED: the lei query of the stable list was malformed and
+  returned nothing, so whether this was discussed on stable is unknown.
+- UNVERIFIED: no actual soft-lockup or console-latency report was found;
+  the severity claim rests on the log-flood rate the author measured.
 
 **YES**
 
- arch/powerpc/boot/dts/ac14xx.dts   | 13 -------------
- arch/powerpc/boot/dts/mpc5121.dtsi |  6 +++++-
- 2 files changed, 5 insertions(+), 14 deletions(-)
+ sound/usb/endpoint.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/boot/dts/ac14xx.dts b/arch/powerpc/boot/dts/ac14xx.dts
-index 5d8877e1f4ad9..05fcf08df1ca6 100644
---- a/arch/powerpc/boot/dts/ac14xx.dts
-+++ b/arch/powerpc/boot/dts/ac14xx.dts
-@@ -148,19 +148,6 @@ clock@f00 {
- 			compatible = "fsl,mpc5121rev2-clock", "fsl,mpc5121-clock";
- 		};
- 
--		/*
--		 * GPIO PIC:
--		 * interrupts cell = <pin nr, sense>
--		 * sense == 8: Level, low assertion
--		 * sense == 2: Edge, high-to-low change
--		 */
--		gpio_pic: gpio@1100 {
--			gpio-controller;
--			#gpio-cells = <2>;
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--
- 		sdhc@1500 {
- 			cd-gpios = <&gpio_pic 23 0>;	/* card detect */
- 			wp-gpios = <&gpio_pic 24 0>;	/* write protect */
-diff --git a/arch/powerpc/boot/dts/mpc5121.dtsi b/arch/powerpc/boot/dts/mpc5121.dtsi
-index a278fb7b9e711..9c5dacb94b924 100644
---- a/arch/powerpc/boot/dts/mpc5121.dtsi
-+++ b/arch/powerpc/boot/dts/mpc5121.dtsi
-@@ -146,10 +146,14 @@ pmc@1000 {
- 			interrupts = <83 0x8>;
- 		};
- 
--		gpio@1100 {
-+		gpio_pic: gpio@1100 {
- 			compatible = "fsl,mpc5121-gpio";
- 			reg = <0x1100 0x100>;
- 			interrupts = <78 0x8>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
- 		};
- 
- 		can@1300 {
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index 2b2da0d6e674b..02f0049cacf32 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -1645,9 +1645,9 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
+ 			err = -ENODEV;
+ 		if (err < 0) {
+ 			if (!atomic_read(&ep->chip->shutdown))
+-				usb_audio_err(ep->chip,
+-					      "cannot submit urb %d, error %d: %s\n",
+-					      i, err, usb_error_string(err));
++				usb_audio_err_ratelimited(ep->chip,
++							  "cannot submit urb %d, error %d: %s\n",
++							  i, err, usb_error_string(err));
+ 			goto __error;
+ 		}
+ 		set_bit(i, &ep->active_mask);
 -- 
 2.53.0
 
