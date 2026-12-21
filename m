@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873327;
-	b=IaZFrCHcBLCMmH59hw6iJpSMUYdeQdRlHojRHRONQtYTpUCLqX4NfZyox0MAgGBE3diA
-	 SZm6/7GCe83u1dY5VC8PzR7Mgac2opYM+o85c7UqVPsvku6cL2pteW/7huLRvI1h1YvZW
-	 9Zy19AZZKtq9vyhwynT+K5/mRczzHQjgBlLhlTWWZyTPtftkGdN95DxsFkMcxAnHckEqv
-	 pBA0V2PET0uA8qjYy/khrSNlG9nrTeQ6h7SwzKnEjDtw6/v5eMA5yvksHNfm/k09G7rKn
-	 prKa2yX39uISP4OQ1inmIMTQ22lwNEHWtWV38t/m6atdQLfk2GlqAINl2/KYwR/Ge+A==
+	t=1797873333;
+	b=1XCnU3KemBN2k/pHaYCMW5sJTF/QhlxTjkt2WgfdZvUvAD8DCZs5/XkiI4eIUjvZ5nEW
+	 oUKKDxCd7ehcFQ1C0KwFGrtblSET/lkJswkLzsbzgc6hTQr8Im0Kl98gt0paJuuGDxP4r
+	 7eAtmwWAPmgkvauI4nUiyED5ZVotWtzgPKoIagMN6Wg7mfv4Xoa/yzNySNvG65i0Nu8pX
+	 vSDt/naEzLTHORzR4YSD8ACeNZHL77Hb8xNcVYdHNUMRGcBsrGjb8HD916jPOk6wdHOVn
+	 q3KsL7X/CaSOLZkeAybVgsYy5otnIkP0hJQD/lg+9mf+NWmUMhAnv9CAYWpfmC4lfLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Qmf5gnBoASndFPEAGqjPlifwiWi24RcV8b0nAloGZv8=;
-	b=5pVJtsd3/p/y6469MOKmtcJBB8gizwqRyYh+hRteguTktEToQGqG0g69nboA15Cku/CK
-	 psKqAhMIsbGY/QZh2J2nc11QEfpnhu8Lcn+NdAbs/kJNlwsJ5gHKmOFCEtn6AicKTb+VE
-	 ly880RVtcC5Go+qnC0p1MI0v6sInCulkjEwhVRsocgAOXMfhmUvuOiEsVxUK2aITZnkhK
-	 UA9QhotYC5BRPzcAFufQVI/S7FOvvCDJpXyUL5wVhCT2GfpqSE3b7vK7WcPvjnqwyUV7C
-	 LpVIp+urqU6369oA61c4c+eAgI+ui879vsaVXY61wzrHiqIcVcwaS9lWhM3RNwEkUeA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Dyid7uw4AXK52p/GGBubdU6W9xI1M3/CcZhbYfN7ijE=;
+	b=d5FY+WxlfEKzgVkMfGvd9nbvmBCtune4/SLA3ovvK0QwM0RPTqh4HIBAVTCi11COvX4E
+	 dHkP+tApaNckavL6OCHkHg6KirgPW8Onul5SiTLmuLj/i3HYJtBpSTQ11KeZTIVI+C1il
+	 fsRcOHWcXxSJnn6sWv7IdGF+DvIVf5/234H+VBHk+HqlmIw/KV/lu6XiW7ozHm6wEkjwA
+	 50/joufrA2Hs3GHrg9qw4LvvFTiqjvrFOQWTgEDQ7aEaManQd3wAyvkouQVxNP4K0hMEf
+	 Ak4rZKnaWD/EI86V9oP59rXd+LWJopquBf4bvB/qSUG3lFR9/8KquqxDnVosqPZuG0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnGSWx5k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UZCGCn/A";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868B060A6F74;
-	Mon, 21 Dec 2026 17:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733B9606F9E3;
+	Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnGSWx5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624941F000DA;
-	Mon, 21 Dec 2026 17:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZCGCn/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BF5D1F00AC4;
+	Mon, 21 Dec 2026 17:15:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873327;
-	bh=Qmf5gnBoASndFPEAGqjPlifwiWi24RcV8b0nAloGZv8=;
+	s=k20260515; t=1797873333;
+	bh=Dyid7uw4AXK52p/GGBubdU6W9xI1M3/CcZhbYfN7ijE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PnGSWx5k2ItqJNjnQqYRCEREX5TnPqOosIuP4I1R2OOOhVvRn3pBcTngC43VDRlid
-	 N0NkLpuGG2jIVcwbIq+6amu9+sTuB0fWOeQZfgS1G/MJeoOj0G3nfsW8ZrGmbuwIxE
-	 bS9I5VSA2IVkzaCOV1Uz8m6yFu0zUigZsQGUFTEgERrJ9lR3M2idUv6JHW/wrqqoAE
-	 ct6QxZ/iw/VnAqplYy0WloxFBimVNbfZFci7v1W8neBkEZcExFFa7jrS9gf5Wz5t25
-	 uUDQsgFZ223JB4GhtLG1n+CDeCZ8EeOxl8t/SQh5qtProK96mRIQ4MIps2To6Tp+XE
-	 NRv82KEpkM72A==
+	b=UZCGCn/AbS222ABV9sRBbwfW787h2PLduQGbfnNm/b5HEU4Ew/Blk7BPD18RB01ay
+	 tGhyxbtVATID93c0LLYwz2O0LoJa/T45P26xlJHcQsRGi7LmRs3R5OfE0i74ShSL2j
+	 rddUFGx8oC2CP1fR3/QwpDqWPVP3P04YaGZnfKOfTSjk0KU5QY1mnTE+MKne8lYWD9
+	 Z4tNwgriTEvk1U3dkaWzUM86LY+NeG26TgCM5Cmw9LxazcMOua2YHkFfDQEhomqAwL
+	 txOgbxq8q7Zw8ru++pqu5lSFavbsXb2HdrGf5pGagCA33hIgNKEF0YWOJq/3g5/Qfj
+	 21iNcWqXjZjfg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Willy Tarreau <w@1wt.eu>,
+Cc: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] tools/nolibc: validate directory with O_DIRECTORY in opendir()
-Date: Mon, 21 Dec 2026 11:49:46 -0500
-Message-ID: <20261221171316.1184659-71-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on the Glymur QCB
+Date: Mon, 21 Dec 2026 11:49:49 -0500
+Message-ID: <20261221171316.1184659-74-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,305 +66,306 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thomas Weißschuh <linux@weissschuh.net>
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 
-[ Upstream commit f19ae28f1f050b7d6551412a04281955cc4103e5 ]
+[ Upstream commit d745bbeb0f780d7e2dbe9a5ba08db3ee89eec8c0 ]
 
-Switch to O_DIRECTORY to validate that the opened file is a directory.
-ALso remove the call to fdopendir() in opendir() to avoid a double check
-of 'fd'. This will also make it easier to add a similar check for
-fdopendir().
+Add Glymur QCB board to the QSEECOM allowlist for enabling access to
+efivars and uefi bootloader.
 
-Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
-Reviewed-by: Willy Tarreau <w@1wt.eu>
-Link: https://patch.msgid.link/20260831-nolibc-fdopendir-enotdir-v1-3-8cf0e79c4e6f@weissschuh.net
+Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260908-glymur-qcb-v3-3-c194c0219218@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f19ae28f1f050` to the checked-out v7.3.6 tree
-(`1a0388846138`).** Its nolibc `opendir()` returns a directory stream
-for a readable regular file. It can also block the calling process when
-the path names a FIFO with no writer. I reproduced both behaviors. With
-this patch alone, `opendir()` returned `NULL` with `errno = ENOTDIR` in
-both cases, and the existing directory selftests passed.
+**Backport `d745bbeb0f78` to the checked-out Linux v7.3.6 tree.** It
+adds one board ID to an existing driver. The main applicability question
+is that v7.3.6 does not ship a Glymur QCB device tree. I compiled the
+upstream QCB board description against this checkout’s own device-tree
+includes and checked its root identifiers against the local allowlist.
+The QCB went from no match to a match with the candidate applied. Both
+Glymur boards already shipped by v7.3.6 continued to match. This
+verifies the ID change. End-to-end EFI-variable access on physical QCB
+hardware remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `tools/nolibc` is the subsystem. The verb is *validate*.
-The stated intent is to require a directory when `opendir()` opens a
-pathname. |
-| 1.2 Tags | `Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>`
-and `Reviewed-by: Willy Tarreau <w@1wt.eu>`. The only other trailer is
-the submission link. [Original
-patch](https://patch.msgid.link/20260831-nolibc-fdopendir-
-enotdir-v1-3-8cf0e79c4e6f@weissschuh.net) |
-| 1.3 Body | The author describes enforcing the file type at `open()`
-and removing a redundant descriptor check. The message gives no affected
-version, crash trace, or reproducer. |
-| 1.4 Hidden fix | The reference to future `fdopendir()` work
-understates this patch’s standalone value. On v7.3.6, it corrects which
-call reports a non-directory and prevents a FIFO open from waiting for a
-writer. |
+- **1.1 Record:** The subsystem is `firmware: qcom: scm`. The verb is
+  “Allow.” The stated intent is to enable QSEECOM on the Glymur Qualcomm
+  Compute Board.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Dmitry Baryshkov
+  <dmitry.baryshkov@oss.qualcomm.com>`, `Signed-off-by: Gopikrishna
+  Garmidi <gopikrishna.garmidi@oss.qualcomm.com>`, the `Link:` below,
+  and `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There is
+  no `Reported-by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc`
+  trailer. [Commit’s Link
+  trailer](https://patch.msgid.link/20260908-glymur-
+  qcb-v3-3-c194c0219218@oss.qualcomm.com)
+- **1.3 Record:** The author identifies EFI-variable and UEFI bootloader
+  access as the purpose. The message gives no affected kernel version,
+  crash, reproducer, or failed boot. The series cover reports that the
+  board boots to a shell with its root filesystem on NVMe. [Series cover
+  letter](https://patch.msgid.link/20260908-glymur-
+  qcb-v3-0-c194c0219218@oss.qualcomm.com)
+- **1.4 Record:** This is explicit hardware enablement. The concrete
+  limitation is that the SCM driver skips QSEECOM registration when the
+  QCB’s root identifiers do not match its allowlist.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `opendir()` in
-`tools/include/nolibc/dirent.h`, with 3 lines added and 2 removed,
-including one blank line. [Local implementation](/home/sasha/linux-
-cve/tools/include/nolibc/dirent.h:41) |
-| 2.2 Before and after | Previously, `open(name, O_RDONLY)` accepted a
-readable regular file, and `fdopendir(fd)` accepted any nonnegative
-descriptor. The patch adds `O_DIRECTORY`, retains the `NULL` return on
-open failure, and directly encodes a successful descriptor as `~fd`. |
-| 2.3 Mechanism | This fixes file-type validation. The local VFS
-translates `O_DIRECTORY` to `LOOKUP_DIRECTORY` and returns `-ENOTDIR`
-for a non-directory. Nolibc’s `open()` propagates that error through
-`errno`. [Flag handling](/home/sasha/linux-cve/fs/open.c:1330) · [Type
-check](/home/sasha/linux-cve/fs/namei.c:4825) · [Error
-conversion](/home/sasha/linux-cve/tools/include/nolibc/sys.h:40) |
-| 2.4 Quality | The successful return expression matches the existing
-`fdopendir()` encoding that `closedir()` decodes. The sole behavioral
-change is on pathname opening. There is no allocation, lock, or
-additional syscall. [Descriptor encoding and close](/home/sasha/linux-
-cve/tools/include/nolibc/dirent.h:31) |
+- **2.1 Record:** One file, `drivers/firmware/qcom/qcom_scm.c`, changes
+  by **+1/−0**. The sole hunk adds an initializer to
+  `qcom_scm_qseecom_allowlist[]`. No function changes.
+- **2.2 Record:** Before the change, a QCB that passes the QSEECOM
+  firmware-version query reaches the unmatched-machine branch, logs
+  `qseecom: untested machine, skipping`, and returns success without
+  registering the child device. With the new ID, the same board proceeds
+  to `platform_device_alloc()` and `platform_device_add()` on the normal
+  probe path. [Local QSEECOM initialization]( /home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2359)
+- **2.3 Record:** The mechanism is a missing board-specific match. The
+  QCB advertises `qcom,glymur-qcb` and `qcom,glymur`. Neither matches
+  the existing CRD-specific entry, `qcom,glymur-crd`.
+- **2.4 Record:** The string agrees exactly with the upstream board
+  description. Regression risk is low and confined to machines
+  advertising the new ID. The driver explains why board validation
+  matters here: its QSEECOM implementation has limited support for re-
+  entrant calls. [Allowlist and rationale](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2308)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes both the unrestricted open and the
-call to `fdopendir()` to `665fa8dea90d9`, which introduced nolibc
-directory access. Its first mainline release was v6.15. It is an
-ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit independently confirmed the
-origin and the intended descriptor representation. |
-| 3.3 File history | The latest local change to the header,
-`7df6c7e889e70`, corrected 64-bit directory offsets in `readdir_r()`.
-Its diff leaves `opendir()` untouched. |
-| 3.4 Author | Thomas Weißschuh introduced this code and contributed
-other local nolibc `open()` changes, including `219d120c195e5`. Both he
-and reviewer Willy Tarreau are listed nolibc maintainers.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19447) |
-| 3.5 Dependencies | Upstream commit order is `f19ae28f1f050` →
-`f90242f39f32c` → `319b153f400a5`. The latter two add direct
-`fdopendir()` validation and selftests. The candidate applies and works
-by itself. |
+- **3.1 Record:** Blame traces the version query and skip behavior to
+  `00b1248606ba`, first present in v6.7. Commit `f83b42705782` converted
+  the root match to the current helper. Commit `87a1698cb806` added the
+  distinct Glymur CRD. These establish the history of the gate; there is
+  no identified QCB regression-introducing commit.
+- **3.2 Record:** No `Fixes:` target was supplied. I inspected the
+  original QSEECOM implementation and neighboring CRD addition instead.
+- **3.3 Record:** Recent local SCM history includes comparable allowlist
+  additions for the Asus Zenbook A16 (`ca8c96d3187a`) and Honor
+  Magicbook Art 14 (`cfe9b47ef18b`). The candidate was patch 3 of a
+  four-patch QCB bring-up series.
+- **3.4 Record:** Gopikrishna Garmidi previously contributed the local
+  Mahua CRD allowlist entry, `0ff62b7f1b35`. The checkout identifies
+  Bjorn Andersson and Konrad Dybcio as maintainers for this file.
+  Andersson signed the candidate.
+- **3.5 Record:** The C change has no missing driver prerequisite. Its
+  runtime input is a DT advertising the QCB ID. Companion commits
+  `4368f1e36171` and `fab66eeb06b3` document that ID and supply the
+  board DTS, respectively. An arm64 bootloader can supply the DTB
+  independently of the kernel build. [arm64 boot
+  protocol](/home/sasha/linux-
+  cve/Documentation/arch/arm64/booting.rst:165)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by patch ID.
-`-a` found v1, submitted as 3/3. David Laight pointed out that applying
-the proposed `fdopendir()` check first could make `opendir()` leak its
-newly opened descriptor on validation failure. Thomas agreed to reorder
-the commits, and git confirms he did. This concern applied to the posted
-ordering.
-[Review](https://lore.kernel.org/all/20260901095158.2de73aa8@pumpkin/) ·
-[Author’s reply](https://lore.kernel.org/all/56e20692-a13c-45c7-8ff7-
-23810d99575c@t-8ch.de/) |
-| 4.2 Reviewers | `b4 dig -w` identified Thomas Weißschuh, Willy
-Tarreau, Shuah Khan, `linux-kernel`, and `linux-kselftest`. Willy gave a
-series-wide `Reviewed-by`. [Maintainer
-review](https://lore.kernel.org/all/apXDS0OApeUHy9Wx@1wt.eu/) |
-| 4.3 Bug report | The cover letter identifies the user-visible fault:
-the error arrives during directory reading. The retrieved thread
-contains no separate user incident, sanitizer report, or affected-user
-count. POSIX specifies `ENOTDIR` at `opendir()` for this input. [Cover
-letter](https://lore.kernel.org/all/20260831-nolibc-fdopendir-
-enotdir-v1-0-8cf0e79c4e6f@weissschuh.net/) · [POSIX `opendir()`](https:/
-/pubs.opengroup.org/onlinepubs/9799919799/functions/opendir.html) |
-| 4.4 Series | The submitted series contained descriptor validation,
-tests, and pathname validation. The committed order puts pathname
-validation first. The follow-up test explicitly expects
-`opendir("/dev/null")` to return `NULL` with `ENOTDIR`. |
-| 4.5 Stable discussion | The seven-message submission thread contained
-no stable nomination or objection to backporting. The separate stable-
-archive search was inconclusive because direct and list-scoped queries
-returned HTTP errors. |
+- **4.1 Record:** `b4 dig` matched the upstream commit by patch ID. It
+  found v1, v2, and v3, with v3 the latest revision found. The one-line
+  SCM addition is identical across all three. Mukesh Ojha and Dmitry
+  Baryshkov reviewed v1. I found no objection or stable nomination for
+  the SCM change in the retrieved threads. [Original review
+  thread](https://lore.kernel.org/linux-arm-msm/20260717-glymur-
+  qcb-v1-3-aaf1cff84aab@oss.qualcomm.com/) · [v2
+  posting](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/02748.html)
+  · [v3 posting](https://patch.msgid.link/20260908-glymur-
+  qcb-v3-3-c194c0219218@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` confirmed both local maintainers were
+  recipients, together with the `linux-arm-msm`, `devicetree`, and
+  `linux-kernel` lists. The two `Reviewed-by` trailers are supported by
+  review replies.
+- **4.3 Record:** The commit links to the submission. The archive search
+  for the board and `efivars` returned series and pull-request
+  correspondence. I found no separate user incident, affected-user
+  count, or QCB EFI-variable test result.
+- **4.4 Record:** The other patches document the board ID, document its
+  embedded controller, and add its DTS. The v3 cover records a rebase
+  and removal of an earlier series prerequisite after it landed in
+  linux-next. The QSEECOM hunk itself references no symbol from those
+  patches. [Series and change
+  history](https://patch.msgid.link/20260908-glymur-
+  qcb-v3-0-c194c0219218@oss.qualcomm.com)
+- **4.5 Record:** I found no stable-specific technical discussion. The
+  stable archive returned HTTP 404 for the exact subject, while a
+  release-subject control query succeeded. That search cannot establish
+  that no discussion exists.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `opendir(const char *name)` is the only
-modified function. |
-| 5.2 Callers | The confirmed in-tree caller is the nolibc selftest’s
-`test_dirent()`, which opens `/proc/self`, reads entries, and closes the
-stream. This executes in userspace. [Caller](/home/sasha/linux-
-cve/tools/testing/selftests/nolibc/nolibc-test.c:823) |
-| 5.3 Callees | Nolibc `open()` calls `_sys_open()`, which issues
-`openat(AT_FDCWD, …)`. On the old regular-file path, `readdir_r()`
-eventually calls `getdents64`, where directory iteration can return
-`ENOTDIR`. [Open wrapper](/home/sasha/linux-
-cve/tools/include/nolibc/fcntl.h:53) · [Directory
-iteration](/home/sasha/linux-cve/fs/readdir.c:87) |
-| 5.4 Reachability | An ordinary nolibc program reaches the bug by
-calling `opendir(path)`. I exercised it as UID 1000. The local FIFO
-implementation waits for a writer on a blocking read-only open, which
-explains the observed stall. [FIFO open](/home/sasha/linux-
-cve/fs/pipe.c:1243) |
-| 5.5 Similar patterns | The local `test_getdents64()` helper already
-uses `O_RDONLY \| O_DIRECTORY`. Direct `fdopendir()` has a separate
-type-validation gap covered by the follow-up commit. [Existing flag
-use](/home/sasha/linux-cve/tools/testing/selftests/nolibc/nolibc-
-test.c:805) |
+- **5.1 Record:** No function is added or modified. The direct consumer
+  of the changed table is `qcom_scm_qseecom_init()`.
+- **5.2 Record:** Its caller is `qcom_scm_probe()`, the SCM platform-
+  driver probe. The match occurs during device initialization. [Probe
+  call site](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2945)
+- **5.3 Record:** The initializer queries the firmware version, matches
+  the live DT root, and registers the `qcom_qseecom` platform device.
+  Its driver looks up `qcom.tz.uefisecapp` and registers an auxiliary
+  client if the app is available. [Root matching](/home/sasha/linux-
+  cve/drivers/of/base.c:488) · [Client registration](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_qseecom.c:36)
+- **5.4 Record:** The auxiliary driver calls `efivars_register()` with
+  the Qualcomm variable operations. Userspace can then access those
+  operations through `efivarfs` when configured. The board match itself
+  has no direct unprivileged syscall entry point in the traced path.
+  [EFI registration](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:831) · [Kconfig
+  description](/home/sasha/linux-cve/drivers/firmware/qcom/Kconfig:81)
+- **5.5 Record:** The existing CRD and Zenbook entries use the same
+  board-specific pattern. Both retained their positive matches in the
+  before-and-after comparison.
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, the Makefile
-reports `7.3.6`, and the checked-out header still uses `open(name,
-O_RDONLY)`. [Version](/home/sasha/linux-cve/Makefile:2) · [Affected
-line](/home/sasha/linux-cve/tools/include/nolibc/dirent.h:45) |
-| 6.2 Application | `git apply --check --verbose` succeeded. The exact
-upstream diff also applied cleanly to a temporary copy of the v7.3.6
-headers used for testing. No adjustment was needed. |
-| 6.3 Equivalent fix | The path-limited history search found no
-equivalent fix. Inspection and execution of the local implementation
-confirmed the defect is present. |
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged **v7.3.6**. The SCM
+  driver, QSEECOM allowlist, UEFI client, and Glymur SCM node exist
+  here. The QCB entry, binding, DTS, and DTB Makefile target are absent.
+  Both companion commits are outside `HEAD` ancestry. [Local Glymur SCM
+  node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/glymur.dtsi:402)
+  · [Local DTB targets](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/Makefile:19)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a three-
+  line offset and no edits required. As a separate compatibility check,
+  I compiled the upstream QCB DTS against v7.3.6’s includes. The
+  resulting DTB contains both the expected QCB root ID and the
+  `qcom,scm` driver match. Compilation emitted duplicate-unit-address
+  warnings in the shared Glymur DTSI.
+- **6.3 Record:** A targeted local history search and inspection of the
+  actual allowlist found no equivalent QCB entry or generic Glymur
+  fallback. A static comparison using the compiled QCB root confirmed
+  that only the candidate table matches it.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral.** This is a userspace library header
-shipped in `tools/`. The affected population is programs built with
-nolibc that call `opendir()`. [Nolibc scope](/home/sasha/linux-
-cve/tools/include/nolibc/nolibc.h:7) |
-| 7.2 Activity | The last 20 local nolibc commits show active
-maintenance, including fixes to allocation, descriptor sets, and
-directory reading. Blame nevertheless traces this particular fault to
-the original implementation. |
+- **7.1 Record:** **Peripheral, platform-specific.** The affected
+  component is Qualcomm SCM firmware support. The added entry selects
+  one board.
+- **7.2 Record:** The local Qualcomm firmware history is active. Its
+  most recent 20 changes include PAS fixes, probe cleanup, and board-
+  specific QSEECOM additions.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Programs pick up the fix when rebuilt against the
-corrected nolibc header. |
-| 8.2 Trigger | A readable regular file reliably produced false success.
-A FIFO with no writer blocked the caller. Neither test required
-privilege or a race. Production frequency is unverified. |
-| 8.3 Severity | **Medium overall.** A regular file produces a
-misleading success result. A FIFO can stall the calling process until a
-writer arrives. In a control run, introducing a writer released the
-original caller, which then received `ENOTDIR` when it tried to read. |
-| 8.4 Trade-off | The benefit is immediate, correct failure and
-avoidance of a demonstrated process stall. Regression risk is low.
-Directory and symlink-to-directory cases continued to open, read, and
-close successfully. A missing path continued to produce `ENOENT`. |
+- **8.1 Record:** The beneficiaries are Glymur QCB users booting with
+  its identifying DTB and QSEECOM enabled. The arm64 defconfig enables
+  both QSEECOM and its UEFI client. [arm64 defconfig](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:276)
+- **8.2 Record:** The omission affects each applicable SCM probe after a
+  successful version query. EFI-variable service also requires the
+  secure application to be available. The trigger is deterministic and
+  platform-specific.
+- **8.3 Record:** **Medium functional severity on the QCB.** The
+  omission suppresses this EFI-variable provider. The evidence supports
+  a loss of firmware functionality. It establishes neither a kernel
+  crash nor an inability to boot.
+- **8.4 Record:** **Meaningful board-specific benefit, low regression
+  risk.** The missing in-tree DTS limits who immediately benefits. The
+  externally supplied DTB test shows why the entry is still usable by
+  this kernel, and the firmware-version and application-presence checks
+  continue to apply.
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the reproduced behavior,
-the existing API contract, maintainer review, clean application, and
-successful tests with the candidate alone. The limits are its narrow
-user population, unverified deployment frequency, and runtime coverage
-on one architecture. The stable-list search did not affect the decision.
+- **9.1 Record:** Evidence for inclusion is the exact board-ID match,
+  existing local driver stack, clean application, two reviews, and
+  verified match behavior. The limitations are the absent bundled QCB
+  DTB and lack of an end-to-end hardware test. Deployment prevalence and
+  the number of affected users are unknown.
+- **9.2 Record:** The requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Record:** The local rules accept concrete hangs and other user-
-visible correctness problems. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS for the ID change | The compiled
+  board description matches the patched table. Both existing Glymur
+  controls retain their matches. Hardware operation is unverified. |
+  | Fixes a real user-facing limitation | PASS | The local code
+  demonstrably skips registration for the QCB identifiers. |
+  | Important crash, security, corruption, or deadlock fix | FAIL | The
+  verified impact is missing board functionality. |
+  | Small and contained | PASS | One initializer, one file, +1/−0. |
+  | No new feature implementation or API | PASS | Reuses the existing
+  QSEECOM and EFI-variable interfaces. |
+  | Applies to this tree | PASS | The upstream hunk passes the local
+  apply check. |
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — verified the flag and
-descriptor handling, ran before-and-after probes, and ran three existing
-selftests. |
-| Real user-visible bug | **PASS** — `opendir()` returned a stream for
-both a regular file and `/dev/null`. |
-| Important issue | **PASS** — opening a writerless FIFO stalled an
-unprivileged caller that should have received an immediate error. |
-| Small and contained | **PASS** — one function, one header, +3/−2. |
-| No new feature or API | **PASS** — corrects an existing function’s
-error behavior. |
-| Applies to this checkout | **PASS** — clean application and successful
-standalone build. |
-
-**9.3 Record:** No device, quirk, DT, build, or documentation exception
-is needed.
-
-**9.4 Record:** Backport this commit on its own merits. Neither later
-series member is a prerequisite for the pathname fix.
+- **9.3 Record:** The applicable stable exception is **adding a device
+  ID to an existing driver**. The local rules explicitly allow that
+  category independently of the serious-bug criterion.
+- **9.4 Record:** Include the single SCM entry in v7.3.6. A QCB DTB is
+  required at boot, but the companion board-DTS commit is not a
+  prerequisite for applying or using the driver change with a supplied
+  DTB.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited upstream history and
-read the full commit. Its body and three trailers match the supplied
-candidate. |
-| 2 | Used `git show --numstat --patch` and read the local descriptor,
-`open()`, errno, and VFS implementations. Confirmed one hunk and the
-behavior described above. |
-| 3 | Ran line-limited blame, inspected the introducing and neighboring
-commits, and checked scoped file and author histories. Ancestry checks
-placed the introduction after v6.14, in v6.15-rc1 and v6.15, and in
-local `HEAD`. Checked the actual parent order of the three series
-members. |
-| 4 | Ran `b4 dig -c` with `-a`, `-w`, and `-m`, then read the seven-
-message mailbox. Retrieved the POSIX specification separately. Direct
-archive fetches returned 403, list-scoped fallbacks returned HTTP
-errors, and a web search found no independent stable discussion.
-**Unverified:** stable-list discussion outside the retrieved thread. |
-| 5 | Used `git grep`, `rg`, and source inspection to trace the
-selftest, library wrapper, VFS directory check, `getdents64`, and FIFO
-wait. Semcode was unavailable. |
-| 6 | Checked `HEAD`, the release Makefile, path-limited local history,
-and the actual source. Dry-ran the patch against the checkout and
-applied it to a temporary copy. The reviewed paths remained clean. |
-| 7 | Read the nolibc `MAINTAINERS` entry, header documentation, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Compiled static programs against original and patched v7.3.6
-nolibc headers. An initial selftest build found non-native generated
-syscall headers. I rebuilt with native x86-64 UAPI headers before
-running the binaries. Tests ran as UID 1000 on the `7.3.4+deb14-amd64`
-host. Regular file and `/dev/null` changed from delayed to immediate
-`ENOTDIR`. The original writerless FIFO exceeded the one-second timeout
-and the patched call returned `ENOTDIR`. Directory, directory symlink,
-and missing-path controls passed. |
-| 9 | Ran `getdents64_root`, `getdents64_null`, and `directories` before
-and after the patch. All three passed in both builds. Applied the
-checkout’s stable rules to those results. |
+| 1 | Checked `git describe HEAD`, the Makefile version, and `git rev-
+parse HEAD`. A path-limited lookup on the older local `master` found no
+candidate. An exact-subject, non-merge lookup located `d745bbeb0f78`;
+its message and trailers match the supplied commit. |
+| 2 | Read the upstream patch, numstat, parent table, and local
+consumer. Confirmed one added initializer and the early-success path on
+a machine mismatch. |
+| 3 | Blamed the gate and adjacent entries, inspected the originating
+commits, checked release ancestry, and read path-limited file, author,
+and function histories. Ran `get_maintainer.pl` for the changed file. |
+| 4 | Ran `b4 dig` by commit, then its revision, recipient, and mailbox
+modes separately after the combined invocation was rejected. Read the
+three revision threads. Direct archive web fetches failed, but `b4`
+retrieved the correspondence and the v2 web archive was readable. The
+general archive search returned 38 series or pull-request messages. The
+stable-specific searches and control query are described in 4.5. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace SCM probe, OF root matching, application discovery, auxiliary
+probe, and EFI registration. A search including a nonexistent EFI
+filename glob was repeated against the located Qualcomm source files. |
+| 6 | Checked local bindings, DTS files, DTB targets, relevant history,
+and companion-commit ancestry. Dry-ran the patch, applied it to a
+scratch copy, compiled and decoded the QCB DTB, and compared root
+identifiers against the before-and-after tables. The QCB changed from
+unmatched to matched. CRD and Zenbook remained matched. |
+| 7 | Read the most recent 20 path-limited Qualcomm firmware commits and
+checked the local maintainer mapping. |
+| 8 | Checked Kconfig dependencies, arm64 defaults, the SCM compatible,
+probe return paths, and the secure-app lookup. The workspace’s current
+`.config` has SCM disabled. No kernel or physical-board runtime test was
+performed. |
+| 9 | Compared the verified scope and behavior with the checked-out
+stable rules. The recommendation relies on the device-ID exception and
+demonstrated local applicability. |
 
 **YES**
 
- tools/include/nolibc/dirent.h | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/include/nolibc/dirent.h b/tools/include/nolibc/dirent.h
-index f6dbe3a66e902..1600947bfe964 100644
---- a/tools/include/nolibc/dirent.h
-+++ b/tools/include/nolibc/dirent.h
-@@ -42,10 +42,11 @@ DIR *opendir(const char *name)
- {
- 	int fd;
- 
--	fd = open(name, O_RDONLY);
-+	fd = open(name, O_RDONLY | O_DIRECTORY);
- 	if (fd == -1)
- 		return NULL;
--	return fdopendir(fd);
-+
-+	return (DIR *)(intptr_t)~fd;
- }
- 
- static __attribute__((unused))
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index 120b525ad82be..704d9034061bc 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2339,6 +2339,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "microsoft,romulus13", },
+ 	{ .compatible = "microsoft,romulus15", },
+ 	{ .compatible = "qcom,glymur-crd" },
++	{ .compatible = "qcom,glymur-qcb" },
+ 	{ .compatible = "qcom,hamoa-iot-evk" },
+ 	{ .compatible = "qcom,mahua-crd" },
+ 	{ .compatible = "qcom,purwa-iot-evk" },
 -- 
 2.53.0
 
