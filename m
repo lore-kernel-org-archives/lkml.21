@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845499;
-	b=gXGxXCB4QhhFQ+v3fZT1gx+vbqr/hgkxdkX17B2zecdNq/IvwBgwGYrCsvLHwsYjv8Gw
-	 Uei18knEDedvhzOQa3XBmpU39/wbX/5EwXtsNIie+o3pLc0iMixoJbuTYRZXihX6T0mOO
-	 541d9QGkGpHnU7rkegkURH4FjlXNMiYte9zorWJlfXnFnyfXddBaBuPxmx/yvH4UhmNJF
-	 CEFZOXXcuXEydxYgUce5rjLXb07YEPCTl+JNFONG8XRZJedoG8aZRQb0/VvGKcCUFaZAl
-	 ZdEzwsdndSZ9iZkW80n0ePZRveg9Q+A/Irbvur2In0LmaGViXaw55HviBdw9qWuyMNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845499;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=Ox4Ouz3rQ8DM3WSEkJLajMEEXkCnl4bB4iasWS7Pa5o=;
-	b=4GSklOd2UqKR/QCarS1amRUdf+C3vtoaSOF+6GM11Ewb2+Bobwp2e/M9ifvlfSUkTYot
-	 0jOHT4HkSKB1c59aFpnX3VcpDnWfzsqynt2Yd+Exlvw+dieTMCzj+zMotF/YDGvZ4KOPh
-	 qtyiJM17jIwOZAHU0I5yQRMlQot6JXdZKgbUfxtVtp+GlxiHGezEPfWpvRqmqoifbuT8D
-	 S0eNrFypeJ38yE5NoQQ360I11PUqBlH4Ob3w/qa0EbGufcsANJH8LRO85eiqz2kLxGCZq
-	 QaiiewfP73ILRe8vKsV2QxCZCzm70+c7XAQy2ycw7lg+QcDAA34TpRl+49zCejVD/fQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=PoK5VOZG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797845523;
+	b=ix5hHlMKG5tW6Zh12Sf72LMkB4i3RpHrxjbDon3cpd2uRhniXPyysClQPIU6QNsXnSBi
+	 wWf5RmVOUy35utPnO1Z8Zgt9k58rzIrP6RxBhMsl3fBde0tmBaPYGcF0Z0OpDsBoC5oWV
+	 aW4/b0FrjK/2vqLUNqBqwKMRbtmSPf9RZCAPTGjfqDrUrRuaiQzhagJp6BR1RrGL3d5gH
+	 hJSlKyV7T4inIAPIWragWYshygjvTY8sdyIrYMfl3P6VY/LC2eAqxKn1bCBQWPsGj9dge
+	 VoL9AVTrsSWDbp81WaudrKA3mYR0flBPglXXQRqZSdCwlGEiTByEbxkYuQdG3ZT0Oug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845523;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2zyYIqH6eNerb0mbM03DSVh3FKM2CRkILNXAtbCeCKc=;
+	b=E46XYEo0rDH8KNsQWWBiSy1N/g6QVjyRtj9ZRjUnUoqCpvCNqujCChcu2njGkoz1PO4p
+	 SdWW+Uj5alvqAE9NJ7qtEnEjHId3rsrsfMcAo/M/la3l2tD+Fun9LKYGv39/S/hcifQbE
+	 qGX5Qucs6jObvQf7BU9MKQqfJ+P0u2jUyxoMgllj+fMLbgkrtdGgj/3k92a/Notb5VO1h
+	 8nZwn+1yP1CfaI9I6WKxP2fcLbmUCEfIRnCphi9Fsl+FocCdJwcqztgNAb/wVL4H2TREL
+	 K6TzsgFwt7QOY5rYP7X8hpJUq1bh3quiFIKq6RfGIxBxX9WKHxclXmmuDL5Di+lRJHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.3
+Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2817606A31A;
-	Mon, 21 Dec 2026 09:31:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2817606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=PoK5VOZG
-ARC-Seal: i=1; a=rsa-sha256; t=1797845381; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=fPCbcyfk7O3+wxkQWmp2eDb2Rv8zgMKZvBQw2EmbaycnOk6AjzeS9YGSu9rOcLlmoEvSyzTHzp2wNn9DpFkjg5Cu8eXCs9dBthuK67eeCraCoFeZl5HiW38+UdQqnHKv+qQLrMMLtRQAoUYxmA7srVgTGoG1ZvXo+oCkr36WNMc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797845381; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Ox4Ouz3rQ8DM3WSEkJLajMEEXkCnl4bB4iasWS7Pa5o=; 
-	b=N94cN9jo6kcxOxRmasrFAagQYAAHhyPhj794eMrc+gidnCd1uuOh7/5/jIG/9USLaEMPguQGfaBpiOA80TvPegmh4J4q6jsZLHa9gMTtvV+74xLffm1dyWILVz905jTEX6aqQcFGld+wh8q9UAzSK+1C4ZutAp8aSHSsnJwlQZ8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=PoK5VOZGTVB2SFZR2t/2tRtfpdflpy8hcBTG/YiC8OQpcHp5r5sRpSzuP3rktSBshZ6ZDNZDSXQW3M6eIKVaW3Ok9IuU/j5Wl3xlKSO+X7JUlAbQuuMmSUrOimTP2N5fXGKCbW4CwnLYu26riOnWV9INVF3Ed4HeeKX8akYiU7Q=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=Ox4Ouz3rQ8DM3WSEkJLajMEEXkCnl4bB4iasWS7Pa5o=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797845380976810.2867087347713;
-	Mon, 21 Dec 2026 01:29:40 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/9] hwmon: (it87) Read temperature sensor types in probe
-Date: Mon, 21 Dec 2026 01:28:22 -0800
-Message-ID: <20261221092829.1053733-3-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
-References: <20261221092829.1053733-1-brian@bmak.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F73606A33A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F73606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07453671|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0304843-0.000394835-0.969121;FP=5184585697391641790|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=fuhao@open-hieco.net;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kSk07y4_1797845508;
+Received: from higon..(mailfrom:fuhao@open-hieco.net fp:SMTPD_---.kSk07y4_1797845508 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 17:31:52 +0800
+From: Fu Hao <fuhao@open-hieco.net>
+To: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com
+Cc: linux-kernel@vger.kernel.org,
+	tingyin.duan@gmail.com,
+	Fu Hao <fuhao@open-hieco.net>
+Subject: [PATCH v6 2/3] x86/cpu: Get LLC ID for Hygon family 18h model 4h
+Date: Mon, 21 Dec 2026 17:31:49 +0800
+Message-Id: <a81396fa5af209facdbe07346d437cb96a2b62d0.1797842595.git.fuhao@open-hieco.net>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1797842595.git.fuhao@open-hieco.net>
+References: <cover.1797842595.git.fuhao@open-hieco.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,77 +60,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-On some chips, SMBus accesses need to be disabled while the driver
-accesses the chip. Since commit 6593eac89920 ("hwmon: (it87) Add support
-to detect sensor type AMDTSI"), get_temp_type() reads the sensor types
-from the chip instead of using cached register values. When the sysfs
-attributes are created, it is called after SMBus accesses have been
-enabled again.
+Add support to calculate LLC ID from the number of threads sharing
+the cache for Hygon family 18h model 4h processor.
 
-Read the sensor types in the probe function instead, before SMBus
-accesses are enabled again. This is also in preparation for taking the
-ACPI global lock while accessing the chip.
-
-The attributes are still only shown if the type was known when the driver
-was loaded.
-
-Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
-Cc: stable@vger.kernel.org
-Signed-off-by: Brian Mak <brian@bmak.me>
+Signed-off-by: Fu Hao <fuhao@open-hieco.net>
 ---
- drivers/hwmon/it87.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ arch/x86/kernel/cpu/cacheinfo.c | 31 ++++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index e72271800f7f..c205353b8bd1 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -703,6 +703,7 @@ struct it87_data {
- 	u8 has_fan;		/* Bitfield, fans enabled */
- 	u16 fan[NUM_FAN][2];	/* Register values, [nr][0]=fan, [1]=min */
- 	u8 has_temp;		/* Bitfield, temp sensors enabled */
-+	u8 has_temp_type;	/* Bitfield, temp sensor type is known */
- 	s8 temp[NUM_TEMP][4];	/* [nr][0]=temp, [1]=min, [2]=max, [3]=offset */
- 	u8 sensor;		/* Register value (IT87_REG_TEMP_ENABLE) */
- 	u8 extra;		/* Register value (IT87_REG_TEMP_EXTRA) */
-@@ -2585,11 +2586,8 @@ static umode_t it87_temp_is_visible(struct kobject *kobj,
- 	if (!(data->has_temp & BIT(i)))
- 		return 0;
+diff --git a/arch/x86/kernel/cpu/cacheinfo.c b/arch/x86/kernel/cpu/cacheinfo.c
+index 13ed16527..4d8833c15 100644
+--- a/arch/x86/kernel/cpu/cacheinfo.c
++++ b/arch/x86/kernel/cpu/cacheinfo.c
+@@ -305,10 +305,19 @@ static unsigned int get_cache_id(u32 apicid, const struct _cpuid4_info *id4)
+ 	return apicid >> index_msb;
+ }
  
--	if (a == 3) {
--		if (get_temp_type(data, i) == 0)
--			return 0;
--		return attr->mode;
--	}
-+	if (a == 3)
-+		return (data->has_temp_type & BIT(i)) ? attr->mode : 0;
- 
- 	if (a == 5 && !has_temp_offset(data))
- 		return 0;
-@@ -3741,7 +3739,7 @@ static int it87_probe(struct platform_device *pdev)
- 	const struct it87_devices *chip;
- 	int enable_pwm_interface;
- 	struct device *hwmon_dev;
--	int err;
-+	int err, i;
- 
- 	res = platform_get_resource(pdev, IORESOURCE_IO, 0);
- 	if (!devm_request_region(&pdev->dev, res->start, IT87_EC_EXTENT,
-@@ -3874,6 +3872,12 @@ static int it87_probe(struct platform_device *pdev)
- 	/* Initialize the IT87 chip */
- 	it87_init_device(pdev);
- 
-+	/* Read the sensor types here, while the chip can be accessed */
-+	for (i = 0; i < NUM_TEMP; i++) {
-+		if (get_temp_type(data, i))
-+			data->has_temp_type |= BIT(i);
-+	}
++/* LLC ID is calculated from the number of threads sharing the L3 cache. */
++static void __calc_llc_id(struct cpuinfo_x86 *c)
++{
++	u32 llc_index = find_num_cache_leaves(c) - 1;
++	struct _cpuid4_info id4 = {};
 +
- 	smbus_enable(data);
++	if (!amd_fill_cpuid4_info(llc_index, &id4))
++		c->topo.llc_id = get_cache_id(c->topo.apicid, &id4);
++}
++
+ /*
+  * AMD/Hygon CPUs may have multiple LLCs if L3 caches exist.
+  */
+-
+ void cacheinfo_amd_init_llc_id(struct cpuinfo_x86 *c, u16 die_id)
+ {
+ 	if (!cpuid_amd_hygon_has_l3_cache())
+@@ -324,15 +333,7 @@ void cacheinfo_amd_init_llc_id(struct cpuinfo_x86 *c, u16 die_id)
+ 		 */
+ 		c->topo.llc_id = c->topo.apicid >> 3;
+ 	} else {
+-		/*
+-		 * Newer families: LLC ID is calculated from the number
+-		 * of threads sharing the L3 cache.
+-		 */
+-		u32 llc_index = find_num_cache_leaves(c) - 1;
+-		struct _cpuid4_info id4 = {};
+-
+-		if (!amd_fill_cpuid4_info(llc_index, &id4))
+-			c->topo.llc_id = get_cache_id(c->topo.apicid, &id4);
++		__calc_llc_id(c);
+ 	}
+ }
  
- 	if (!sio_data->skip_vid) {
+@@ -342,10 +343,14 @@ void cacheinfo_hygon_init_llc_id(struct cpuinfo_x86 *c)
+ 		return;
+ 
+ 	/*
+-	 * Hygons are similar to AMD Family 17h up to 1F models: LLC is
+-	 * at the core complex level.  Core complex ID is ApicId[3].
++	 * Hygon model 4h and later: LLC ID is calculated from the
++	 * number of threads sharing the L3 cache.
++	 * Other models: ApicId[3].
+ 	 */
+-	c->topo.llc_id = c->topo.apicid >> 3;
++	if (c->x86_model >= 0x4)
++		__calc_llc_id(c);
++	else
++		c->topo.llc_id = c->topo.apicid >> 3;
+ }
+ 
+ void init_amd_cacheinfo(struct cpuinfo_x86 *c)
 -- 
-2.56.1
+2.34.1
 
