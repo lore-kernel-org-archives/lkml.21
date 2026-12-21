@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874035;
-	b=XxsDqiN/4DjJY21nhkXY6IkZMgU7nMX/3+WUEn5Iw+voA1R4dO/QxRs6zUOLpzNEVSty
-	 LHoZF1s/r0spSLEin8QLQ7K2Aw/HQ7M0g19rj7qCaLJ1TI4IsP2golkDH6iYgAyhnK//8
-	 xJbnYDIC7MM5wc3rMyxwFc/1oZONSF+p7hfl3+LGKD9OL4PZ/JJ1I6IIKAAH4AhouSG0K
-	 gZDrRCtadqsz/p8PPy8EfeYJY78V7mwSpTY+dCp1j0sL+RwF0+dysiiNXVqI5PS/zRJ6y
-	 KX3rRioxC9vE7BZ3gkEaeMP+bN0YLLY5PFseIejAhpp+mIKmGwxoP/R+X1KUr8Llb1Q==
+	t=1797874038;
+	b=HRiYC27Cdj8Layv5K5I6P19KH8f95+96vduwcIniI4FXRoBT3aMg3Vg7bHOTuvgnNAVj
+	 eYJRJWrPF2LEUqmo1M76O6JpK7oiMPuXUh5TLp7oyAwW1iQuirmfstfds4HirJ9RF54zE
+	 +Nnge4Yr+9dspE3s2S4MfOQuShWPzb5J2aWqxIdv9njtwfjhqxyQyQRMonqTGqKRsXFY2
+	 YeQMbYkHQ3j662GnjcOv5swsSiCSOeblCa1V0Y5H0E3YrdbbDhb3iaedA0OE7H6gGoFjJ
+	 XUXu8cse6ktdtHmPaVwbb3b32j50+KpGM2gMfIPQ58YUdDtyFa3GY4h7BNhLiZsysQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874038;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
-	b=Pxg8PnTf14o1+VADBaeKWbEYEL2XYtuG5YRWMm1wxytUuO2U+ADDsE6gLw/T9gfzXRqK
-	 h2Wf/58xWsCweuPcZe8uSH31pxYH3kBEwBAHJRCWJRlvLuPS+apcJKkp36yUXFZJOim9n
-	 ldx7J0RUuqNIos8CV6Q74gmMFPYvP+NSjd2w4fx2ac23O+rZcopuPFbrki4b4siDCAFGy
-	 P073c4yhQk3rxE+tOpF430KLusV11/DT//a3B8KqOtfPbn95D0aIG7xW60gAry7MfEHLY
-	 hNWQ9ncW6lPy2CgClJ5FVCkxrlK9l0x57G3zgkOZPZUXnJfqZA3Rj+pJUeDRgrO1RhA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=1Lg3k9ge318eB7XqH1h2e1EaAaNa9Jr8T/6FJQ60hJY=;
+	b=kn7ctZ+hbUcSEHEo/94oHTj6LvgzJB/6Vphuia0/KGgMJSv3wFAosOyR0xjqt+6TnJOm
+	 EDScbvVV9V7qqVlTdqxjimO1nCo9w6XS0JpY+QtpDe+RyWkC3A3+Yh3mit0AhHN0SoSk6
+	 +kBaZUWuT55WdFRP6ypal79kzzXcij6suVldvUjb24EnNFD7e7kVb9dXzNnaTK8/SfLUu
+	 IfcIGcWTztLbbyZ+n0XMcxpuTZyq9sShXLcDeSMOU8Qd1IgSNCQN9p1FXWkMfG6DyFDVj
+	 25Ut/qZRg5V0IqMeopM3VcfZUOiQ67klpR9YXpiJy5HDSy4I/5+fJ+4m3FWM7n6Rxzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VBXZZED/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghWlkEBC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6795B608ECB5;
-	Mon, 21 Dec 2026 17:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AFE607543F;
+	Mon, 21 Dec 2026 17:27:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBXZZED/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5219A1F000DE;
-	Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghWlkEBC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DE641F000DB;
+	Mon, 21 Dec 2026 17:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874035;
-	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
+	s=k20260515; t=1797874038;
+	bh=1Lg3k9ge318eB7XqH1h2e1EaAaNa9Jr8T/6FJQ60hJY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VBXZZED/SheYy50fhp3D1HZCxRGYID+5Z4AI606uRzvYWQ/kL4dzzAyXAL47FfCi1
-	 phSQ8zGBilCSN5ElD3DS2NrSaFtYjnZDSuebtVFSjoScXWMcTwzXoKrg05f0gqXbPQ
-	 d1MeZ2LJpPI4en0WTzT8P0aE+pCqEq3cnttzxGgbrVr0plal75oeMfRIfc5C3wrWBb
-	 zu8sLDArJI4iHcA9a7gdbJ6L1nCPSovTIVYhz0dYU0I5Pm5llS+OpuwZkRgMQUi/XY
-	 LjrCCnZYN7JkXHJgP8HY8wcuJZ41dvOyqVRLTiqcUSdfevWkzGYL1jD/GUsgDohN3Y
-	 zz5GVyi+LcXxg==
+	b=ghWlkEBCdWiQ9a7WszVCbnnoQvmbkeWp5uH7Z/EfXDa8yXmjLs1I/whD1RRqB+pMH
+	 KRZQpK+7MgMwm+hMLSiZkQwcFgmRbJIxpuE/l3tkgWOhlM2zEQCy1etBhY19xNbT2V
+	 J2MfP6IoelEJGPz2jCDAXmJSY7zEgGSRcJaWkK09vdXhv1n7+BwsUIrig5H8hDX7La
+	 kSOxeT0BYsiZW2IRc1Fi60Bcyax/4wzFUH9kXZitpReDaGoqy9X1PBtmzOkmktQUkZ
+	 f0++ui1aV0OmbVw98wgKY1ThppWtBGLgqqnHt8w+hGGGsZWm0cccR0oFS6ADxpCUwq
+	 SNm8s8l7rVx9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Scardovi <scardracs@disroot.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for FA608PM
-Date: Mon, 21 Dec 2026 11:55:58 -0500
-Message-ID: <20261221171316.1184659-443-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: boot: compressed: place .rodata.* and discard .MIPS.abiflags
+Date: Mon, 21 Dec 2026 11:56:00 -0500
+Message-ID: <20261221171316.1184659-445-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,237 +63,327 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marco Scardovi <scardracs@disroot.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 43e909d10d5d5704efcd51d2b5c4659655efe8ab ]
+[ Upstream commit 07cd3ed4153991cda356f24323b8ee3af8bc7c5a ]
 
-Add a power limits quirk entry for the ASUS FA608PM laptop. The limits
-are extracted from the device's ThrottleGear XML configuration.
+The decompressor linker script only collects .rodata. Clang emits the
+decompressor's strings in .rodata.str1.1 and also produces a
+.MIPS.abiflags section. GNU ld places such orphans next to similar
+sections, but ld.lld puts them after .bss:
 
-Signed-off-by: Marco Scardovi <scardracs@disroot.org>
-Link: https://patch.msgid.link/20261021070948.19916-3-scardracs@disroot.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+  [ 5] .bss            NOBITS   809246c0 5346b8 402010
+  [ 6] .MIPS.abiflags  ...      80d266d0 9366d0 000018
+  [ 7] .rodata.str1.1  PROGBITS 80d266e8 9366e8 000164
+
+This pulls the 4 MB of .bss (mostly the boot heap) into the file and
+leaves the strings beyond _end. For BCM47XX vmlinuz grows from 5.4 MB
+to 9.6 MB.
+
+Collect .rodata.* with .rodata, and discard .MIPS.abiflags and
+.gnu.attributes as arch/mips/kernel/vmlinux.lds.S does.
+
+Assisted-by: LLM
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "asus-armoury: add power limits quirk for FA608PM" go to 7.3.y?
+Backport `07cd3ed415399` to the checked-out **Linux v7.3.6** tree. With
+this tree’s unmodified `ath79_defconfig`, changing only the linker
+script reduced the stripped test image by **4,202,660 bytes** and moved
+the decompressor strings inside `_end`. BCM47XX showed the same
+reduction when linked at a valid 32-bit address. The patch applies
+cleanly and has standalone value.
 
-**Recommendation: YES.** The commit is upstream 43e909d10d5d5. It adds
-one DMI table entry so that the power-limit controls work on the ASUS
-FA608PM laptop. It is data only, touches only that one model, and
-applies cleanly here. That puts it in the same class as a device-ID or
-quirk addition, which stable accepts.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject.** Subsystem `platform/x86: asus-armoury`. Verb "add".
-  Claimed intent: add a power-limits table entry for the ASUS FA608PM.
-- **1.2 Tags.** Signed-off-by Marco Scardovi (author). Link to the v4
-  series, patch 2/7. Reviewed-by and Signed-off-by Ilpo Järvinen, who
-  maintains platform/x86. There is no Reported-by, Tested-by, Fixes: or
-  Cc: stable.
-- **1.3 Body.** The limits are taken from the laptop's ThrottleGear XML
-  (the vendor's own power configuration). The cover letter says each
-  model in the series was requested by users in asusctl issue #124.
-- **1.4 Hidden fix?** It is not a code fix. It is a hardware-enablement
-  table entry, comparable to a device-ID or DMI quirk addition.
+- **1.1 Record:** The subsystem is `MIPS: boot: compressed`. The verbs
+  are *place* and *discard*. The intent is to give read-only subsections
+  an explicit location and remove ABI metadata from the boot image.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by: Thomas
+  Bogendoerfer <tsbogend@alpha.franken.de>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc`
+  trailers.
+- **1.3 Record:** Penev reported that LLD placed `.MIPS.abiflags` and
+  `.rodata.str1.1` after `.bss`, leaving strings past `_end` and
+  increasing BCM47XX `vmlinuz` from 5.4 MB to 9.6 MB. He supplied
+  section addresses and sizes. He did not identify an affected release
+  or report a failed boot. [Original
+  submission](https://lkml.iu.edu/2610.1/04653.html)
+- **1.4 Record:** This is a build-output correctness fix. The evidence
+  is the file space consumed by the boot heap and the location of live
+  read-only data. Both were observable in the local link tests.
 
-## Phase 2: The diff
-- **2.1 Scope.** One file, `drivers/platform/x86/asus-armoury.h`,
-  +31/-0. It adds one entry to the `power_limits[]` dmi_system_id table
-  and changes no code.
-- **2.2 Behaviour on an FA608PM.**
-  - **Before:** `dmi_first_match()` finds nothing and the driver logs
-    "No matching power limits found for this system".
-    - `ac_rog_tunables` stays NULL, so `asus_fw_attr_add()` still
-      creates the PPT and NV sysfs groups (`should_create` stays true).
-    - Every read or write of those groups then returns `-ENODEV` (asus-
-      armoury.h:228, 242, 261, 278).
-  - **After:** AC and DC limits are populated, so the PPT and NV
-    tunables work, with input checked against the vendor's min/max.
-- **2.3 Category.** DMI quirk or hardware-table entry.
-- **2.4 Quality.** It follows the same pattern as the roughly 80
-  existing entries and uses only fields that already exist in `struct
-  power_limits` / `struct power_data`.
-  - No `_def` values are given, so the default shown to userspace is the
-    max, as in other entries.
-  - Nothing is sent to firmware at init. `armoury_set_devstate()` is
-    reached only from sysfs store handlers (line 310 and others).
+### Phase 2 — Diff and fix quality
 
-## Phase 3: Git history
-- **3.1 Origin.** The driver was added in v6.19 (f99eb098090e4) and is
-  in this tree. The neighbouring entries FA607P, FA608UM, FA608WI and
-  FA608WV are all present.
-- **3.2 Fixes: tag.** None, so there is nothing to follow.
-- **3.3 Series.** v4 patches 1–7 each add an independent table entry
-  (G713QR, FA608PM, FA608UH, FA608UP, GA402NV, G533QS, GU605CM). None
-  depends on another.
-- **3.4 Author.** A regular contributor adding models in batches; the
-  maintainer applied them.
-- **3.5 Dependencies.** None. `adf0e74e7cf19` ("let attribute groups
-  decide their own visibility") is upstream but not needed by a data-
-  only entry.
+- **2.1 Record:** One file changes, with three insertions and one
+  deletion in two hunks. No function changes. [MIPS decompressor linker
+  script](/home/sasha/linux-cve/arch/mips/boot/compressed/ld.script:18)
+- **2.2 Record:** The first hunk adds `.rodata.*` to the `.text` output
+  section, ahead of the compressed payload and `.bss`. The second adds
+  `.MIPS.abiflags` and `.gnu.attributes` to `/DISCARD/`. Both act during
+  the normal `vmlinuz` link.
+- **2.3 Record:** This fixes linker section placement. `.bss` remains
+  `NOBITS` in both images. With the old script, later file-backed
+  sections force the load segment’s file extent to span the intervening
+  heap. The patched BCM47XX link retains the heap in memory while
+  removing that padding from the file.
+- **2.4 Record:** The change is surgical. The main MIPS kernel script
+  already discards both metadata sections. The compressed payload bytes
+  matched before and after in the BCM47XX and EcoNet tests. Residual
+  risk is bootloader compatibility with the changed ELF layout, which
+  the link tests cannot establish. [Main MIPS linker
+  script](/home/sasha/linux-cve/arch/mips/kernel/vmlinux.lds.S:235)
 
-## Phase 4: Mailing list
-- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-09-19), then v3 and v4
-  (2026-10-21). The changes were adding the nv_tgp min/max values (v3)
-  and fixing indentation (v4). The applied version is the latest.
-- **4.2 Review.** Ilpo applied the whole series (b4-ty reply
-  2026-10-21). Hans de Goede, Corentin Chary, Luke Jones, Denis Benato
-  and platform-driver-x86 were on Cc. There were no objections.
-- **4.3 User request.** The cover letter points to asusctl issue #124. I
-  did not open that issue.
-- **4.5 Stable history.** No armoury table entries appear in any 7.x
-  stable release in `~/stable-queue/releases`. The only armoury patches
-  there are bug fixes (mini-LED in 7.0.11, dGPU in 7.3.6), so there is
-  no precedent either way.
+### Phase 3 — Git history and dependencies
 
-## Phase 5: Code semantics
-- `power_limits[]` is read only by `init_rog_tunables()`, called from
-  `asus_fw_init()` at module init (line 1161).
-- That function feeds `get_current_tunables()`, which the PPT/NV sysfs
-  show and store handlers use. Those files are root-writable.
-- The match is a DMI substring match. I checked every existing board
-  name: none is a substring of "FA608PM", and "FA608PM" matches no other
-  model.
+- **3.1 Record:** Blame attributes the present `*(.rodata)` line to
+  `d4d9a553d7b96`. Its predecessor, `1b93b3c3e94be`, already omitted
+  `.rodata.*`. Both first appeared in the v2.6.33 release and are
+  ancestors of local `HEAD`. That dates the script omission. The first
+  toolchain release to exhibit the reported layout is unverified.
+- **3.2 Record:** There is no `Fixes` target. I checked the originating
+  commits directly.
+- **3.3 Record:** The most recent local script change was
+  `d2e850e961835`, which placed the appended DTB in its own section in
+  2020. The local script is byte-identical to the candidate’s parent
+  version.
+- **3.4 Record:** Penev has prior MIPS contributions, including
+  `aeaa898780a4e` for ath79 and `e5d64f868e484` for CPS assembly. Thomas
+  Bogendoerfer, who signed and committed this patch, is the listed MIPS
+  maintainer. [MIPS maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:18207)
+- **3.5 Record:** Penev’s separate commit `960bb0eea66a5` fixes LLD
+  rejecting BCM47XX’s default sign-extended load address. It is absent
+  from this checkout. I reproduced that error, then verified that the
+  layout patch works independently with BCM47XX’s configurable address
+  set to `0x80400000` and with unchanged `ath79_defconfig`. [Separate
+  address-fix submission](https://patch.msgid.link/20261009232923.655907
+  -1-rosenp@gmail.com)
 
-## Phase 6: This tree
-- The tree is v7.3.6. The driver, the table and the neighbouring entries
-  are all present.
-- `git apply --check` of the upstream commit succeeds, offset 74 lines,
-  no conflicts.
-- No earlier FA608PM entry exists in this tree.
+### Phase 4 — Mailing-list evidence
 
-## Phase 7: Subsystem
-- PERIPHERAL: a laptop platform driver that only affects ASUS laptops
-  matching this DMI board name.
-- The driver is very active, with a steady stream of per-model entries.
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1, submitted October 9. The archived thread contains the
+  patch and Bogendoerfer’s November 5 reply confirming application to
+  `mips-fixes`. It contains no objection, test report, or stable
+  nomination. [Original thread](https://lore.kernel.org/linux-
+  mips/20261009232857.655265-1-rosenp@gmail.com/)
+- **4.2 Record:** The recipients included `linux-mips`, LKML, the LLVM
+  list, Bogendoerfer, Nathan Chancellor, Nick Desaulniers, Bill
+  Wendling, and Justin Stitt. The thread establishes maintainer
+  acceptance. It contains no individual LLVM review endorsement.
+  [Submission headers](https://lists.openwall.net/linux-
+  kernel/2026/10/09/2650)
+- **4.3 Record:** The author’s BCM47XX measurements are the original
+  report. I found no separate reporter, hardware boot result, or
+  affected-user count in the thread.
+- **4.4 Record:** The layout patch and the load-address fix were sent as
+  separate, unnumbered submissions. The address fix changes the
+  Makefile. This candidate changes the linker script.
+- **4.5 Record:** Stable-archive searches for the section name and for
+  `BCM47XX` with `vmlinuz` returned no matching discussion from October
+  1 through November 30, 2026.
 
-## Phase 8: Impact and risk
-- **Who benefits:** FA608PM owners only.
-- **Problem it fixes:** on 7.3.y the CPU and NVIDIA power-tuning
-  interface (used by asusctl, for example) is visible but every read or
-  write fails with `-ENODEV`.
-- **Severity:** a functional gap on real hardware. It is not a crash or
-  data corruption.
-- **Risk:** close to zero. It is static data and only DMI-matched
-  machines are affected. Values are bounded by vendor data and are only
-  written when root asks for them.
+### Phase 5 — Code paths
 
-## Phase 9: Synthesis
-**For:**
-- Same class as a device-ID or quirk addition.
-- 31 lines of data with no code change.
-- Reviewed and applied by the subsystem maintainer.
-- Applies cleanly with no dependencies.
-- No effect on any other machine.
-- The model was requested by users.
+- **5.1 Record:** No functions are added or modified. The affected
+  definitions are the `.text` input-section rule and `/DISCARD/`.
+- **5.2 Record:** The direct consumer is the MIPS compressed-image
+  Makefile. For configurations selecting `CONFIG_SYS_SUPPORTS_ZBOOT`,
+  the architecture Makefile builds `vmlinuz` through that directory.
+  [Architecture target](/home/sasha/linux-cve/arch/mips/Makefile:408) ·
+  [Link and strip rules](/home/sasha/linux-
+  cve/arch/mips/boot/compressed/Makefile:103)
+- **5.3 Record:** The script has no callees. Its runtime consumers
+  explain the layout contract. `start` clears from `_edata` to `_end`,
+  sets up the heap and stack, and calls `decompress_kernel`. That
+  function uses `__image_begin` and `__image_end` to locate the payload.
+  [Boot entry](/home/sasha/linux-
+  cve/arch/mips/boot/compressed/head.S:25) ·
+  [Decompressor](/home/sasha/linux-
+  cve/arch/mips/boot/compressed/decompress.c:79)
+- **5.4 Record:** Building the compressed image triggers the defect. The
+  oversized artifact exists before boot. There is no runtime syscall or
+  timing condition involved.
+- **5.5 Record:** The ARM, x86, PA-RISC, and Nios II decompressor
+  scripts also collect `.rodata.*`. On MIPS, the main kernel already has
+  both discard rules. [ARM example](/home/sasha/linux-
+  cve/arch/arm/boot/compressed/vmlinux.lds.S:58) · [MIPS discard
+  rules](/home/sasha/linux-cve/arch/mips/kernel/vmlinux.lds.S:235)
 
-**Against:**
-- It enables a feature for a model rather than fixing broken behaviour.
-- There is no precedent: no table entry from this driver has gone to 7.x
-  stable.
+### Phase 6 — Local applicability
 
-**Stable-rules checklist:**
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The checkout contains the exact `.rodata`-only rule
+  and omits both metadata discards.
+- **6.2 Record:** `git apply --check --verbose` passed. The working
+  file, `HEAD` blob, and upstream parent blob all hash to
+  `0ebb667274d631519434f83bbcac32d561955a50`. No backport adjustment is
+  required.
+- **6.3 Record:** Local file history and the before-link maps show no
+  equivalent fix. The separate address-handling issue does not prevent
+  this tree from producing affected images, as the stock ath79 test
+  demonstrates.
 
-| Criterion | Result |
-|---|---|
-| Obviously correct | PASS |
-| Fixes a real user-visible problem | PASS (interface fails with
-`-ENODEV` on this hardware) |
-| Important issue | FAIL in the strict sense; covered by the
-quirk/device-ID exception |
-| Small | PASS (+31) |
-| No new API | PASS (no new code or attributes) |
-| Applies to this tree | PASS |
+### Phase 7 — Subsystem context
 
-**Exception category:** hardware quirk / DMI table entry for an existing
-driver.
+- **7.1 Record:** **PERIPHERAL** under the requested classification. The
+  scope is architecture-specific, and the affected artifact is the boot
+  image for MIPS configurations using compressed boot.
+- **7.2 Record:** MIPS is actively maintained. The last 20 local
+  architecture changes include MM, Octeon, SGI, and build fixes. The
+  decompressor linker script itself has had little churn, with six
+  changes in its local history.
 
-## Verification
-- [Phase 1] Read the commit message and tags of 43e909d10d5d5 with `git
-  show`. The body matches the candidate.
-- [Phase 2] The diff only adds one dmi_system_id entry and uses existing
-  `power_limits` fields (struct at asus-armoury.h:310 and 338).
-- [Phase 2] Without a match, `init_rog_tunables()` returns 0 and
-  `asus_fw_attr_add()` still creates the PPT groups. The show and store
-  handlers return `-ENODEV` when tunables are NULL.
-- [Phase 2] `asus_wmi_set_devstate` is called only from
-  `armoury_set_devstate()`, which is reached only from sysfs store
-  handlers, so nothing is written to firmware at init.
-- [Phase 3] `git log --diff-filter=A` shows the driver was added in
-  v6.19 (f99eb098090e4).
-- [Phase 3] `git log origin/master`: the series is commits 1d1efe6391263
-  through 61be8edd585af, each an independent table entry.
-- [Phase 4] `b4 dig -a`: v1, v3 and v4 found. The v4 thread mbox shows
-  the cover letter (changes per version, asusctl #124) and Ilpo's
-  applied message for all 7 patches, with no objections.
-- [Phase 4] `~/stable-queue/releases`: no armoury table entries in any
-  7.x stable release.
-- [Phase 5] Caller chain is `asus_fw_init()` → `init_rog_tunables()` →
-  `dmi_first_match(power_limits)`.
-- [Phase 5] Checked all board names in the table: no DMI substring
-  collision with FA608PM.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
-  offset -74.
-- UNVERIFIED: the contents of asusctl issue #124, and whether the vendor
-  limits are accurate. Neither affects the decision.
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is builders and users of MIPS
+  compressed boot images whose linker places file-backed sections after
+  `.bss`. The local tests used real v7.3.6 decompressor objects and a
+  small synthetic kernel payload. The table reports stripped ELF file
+  sizes in bytes.
+
+  | Configuration and linker | Before | After | Observed result |
+  |---|---:|---:|---|
+  | Stock ath79, LLD 21.1.8 | 5,332,068 | 1,129,408 | Removed 4,202,660
+  bytes |
+  | BCM47XX, 32-bit load address, LLD 21.1.8 | 5,331,140 | 1,128,480 |
+  Removed 4,202,660 bytes |
+  | BCM47XX, default load address, GNU ld 2.46 | 79,992 | 79,852 | Both
+  linked. GNU ld already placed the strings before `.bss` |
+  | Stock EcoNet EN751221, LLD 21.1.8 | 5,336,436 | 5,336,056 | Strings
+  moved inside `_end`. Orphan `.text.*` sections still extended the file
+  |
+
+- **8.2 Record:** The trigger is deterministic for a given set of
+  objects, script, and linker. An ordinary user can encounter it when
+  cross-building. BCM47XX’s default address fails earlier with LLD on
+  this checkout.
+- **8.3 Record:** **MEDIUM** severity. The verified failure is roughly 4
+  MiB of avoidable boot-image growth on two tested configurations, plus
+  live strings outside the declared image end. No crash, corruption,
+  failed flash, or failed hardware boot was established.
+- **8.4 Record:** **High benefit for affected builds, low backport
+  risk.** The stock ath79 result alone establishes a material benefit.
+  The EcoNet result sets a limit on that conclusion: configurations
+  emitting separate `.text.*` sections can retain padding after this
+  fix.
+
+### Phase 9 — Synthesis and stable criteria
+
+- **9.1 Record:** Evidence for backporting includes the reproduced size
+  defect, corrected string placement, unchanged compressed payload,
+  maintainer acceptance, and exact preimage match. The limitations are
+  the separate BCM47XX default-address error, EcoNet’s remaining text
+  orphans, and the absence of a hardware boot test.
+- **9.2 Record:** Applying the requested criteria to this checkout gives
+  the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Before-and-after section
+  maps, program headers, and stripped images confirm the intended
+  layout. |
+  | Fixes a real user-visible bug | **PASS** | The local Kbuild output
+  exhibits the excess file size. |
+  | Important issue | **PASS** | Removing over 4.2 million bytes from a
+  compressed boot image is material even without a verified boot
+  failure. |
+  | Small and contained | **PASS** | One script, three insertions, one
+  deletion. |
+  | No new features or APIs | **PASS** | Only existing input-section
+  placement changes. |
+  | Applies to the local tree | **PASS** | Exact preimage match and
+  successful applicability check. |
+
+- **9.3 Record:** The applicable category is a **build fix** for the
+  generated boot image. The link can succeed and still produce the
+  defective artifact.
+- **9.4 Record:** The candidate merits backporting on its own technical
+  effect in v7.3.6. Stock ath79 demonstrates the full size correction
+  without a companion patch or configuration change.
+
+### Verification
+
+- **Phase 1:** `git show` and `git interpret-trailers --parse` verified
+  the subject, author, committer, body, and complete trailer list
+  against `07cd3ed415399`.
+- **Phase 2:** `git show --numstat --patch`, `git diff --check`, and
+  inspection of both MIPS linker scripts verified the two hunks, scope,
+  and existing metadata-discard precedent.
+- **Phase 3:** Range-limited blame, path-limited file and author
+  histories, original-commit inspection, and `git merge-base --is-
+  ancestor` verified the line origins, release boundary, mainline
+  presence, and relationship to `960bb0eea66a5`.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  messages in the saved thread. Direct Lore web access and some initial
+  archive queries failed. The retrieved mbox and successful date-bounded
+  `lei` searches supplied the thread and stable-list results.
+- **Phase 5:** Semcode was unavailable. `git grep` and direct inspection
+  traced the Kconfig selection, Kbuild target, boot entry, heap
+  allocation, decompressor, and sibling linker scripts.
+- **Phase 6:** `git describe`, Makefile version fields, blob hashes,
+  local history, `git apply --check`, and a scoped working-tree check
+  verified the target and clean applicability. The reviewed source files
+  were left untouched.
+- **Phase 7:** Checked `MAINTAINERS`, the last 20 `arch/mips` commits,
+  and the linker-script history for ownership and activity.
+- **Phase 8:** Built the wrapper objects using Clang 21.1.8. An initial
+  direct object build omitted wrapper-specific defines. Rebuilding
+  through the compressed-image Makefile supplied them. Compared LLD and
+  GNU ld links with `llvm-readelf`, `llvm-nm`, linker maps, `llvm-
+  strip`, `llvm-objcopy`, and byte counts. The unpatched LLD links
+  matched the corresponding Kbuild artifacts byte-for-byte. Compared the
+  embedded BCM47XX and EcoNet payloads against the input bytes. [BCM47XX
+  map before](/tmp/mips-zboot-review.WULx9Wta/before.map) · [BCM47XX map
+  after](/tmp/mips-zboot-review.WULx9Wta/after.map) · [ath79 map
+  after](/tmp/mips-zboot-review.WULx9Wta/ath79-after.map)
+- **Phase 9:** Checked the findings against the local stable rules.
+  **Unverified:** hardware boot behavior, whether a deployed device
+  exceeded its flash limit, the earliest affected linker version, and
+  the author’s exact full-image sizes. The decision rests on the
+  independently measured local layout and file-size changes.
 
 **YES**
 
- drivers/platform/x86/asus-armoury.h | 31 +++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ arch/mips/boot/compressed/ld.script | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-index 8b4ff0a931386..08081e25ef308 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -713,6 +713,37 @@ static const struct dmi_system_id power_limits[] = {
- 			},
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "FA608PM"),
-+		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.nv_dynamic_boost_max = 15,
-+				.nv_dynamic_boost_min = 10,
-+				.nv_temp_target_max = 87,
-+				.nv_temp_target_min = 75,
-+				.nv_tgp_max = 100,
-+				.nv_tgp_min = 55,
-+				.ppt_pl1_spl_max = 100,
-+				.ppt_pl1_spl_min = 45,
-+				.ppt_pl2_sppt_max = 115,
-+				.ppt_pl2_sppt_min = 60,
-+				.ppt_pl3_fppt_max = 135,
-+				.ppt_pl3_fppt_min = 80,
-+			},
-+			.dc_data = &(struct power_limits) {
-+				.nv_temp_target_max = 87,
-+				.nv_temp_target_min = 75,
-+				.ppt_pl1_spl_max = 68,
-+				.ppt_pl1_spl_min = 35,
-+				.ppt_pl2_sppt_max = 71,
-+				.ppt_pl2_sppt_min = 36,
-+				.ppt_pl3_fppt_max = 74,
-+				.ppt_pl3_fppt_min = 70,
-+			},
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "FA608UM"),
+diff --git a/arch/mips/boot/compressed/ld.script b/arch/mips/boot/compressed/ld.script
+index 0ebb667274d63..c45be18c6f0dc 100644
+--- a/arch/mips/boot/compressed/ld.script
++++ b/arch/mips/boot/compressed/ld.script
+@@ -17,7 +17,7 @@ SECTIONS
+ 	/* . = VMLINUZ_LOAD_ADDRESS; */
+ 	.text : {
+ 		*(.text)
+-		*(.rodata)
++		*(.rodata .rodata.*)
+ 	}: text
+ 	/* End of text section */
+ 
+@@ -50,7 +50,9 @@ SECTIONS
+ 
+ 	/* Sections to be discarded */
+ 	/DISCARD/ : {
++		*(.MIPS.abiflags)
+ 		*(.MIPS.options)
++		*(.gnu.attributes)
+ 		*(.options)
+ 		*(.pdr)
+ 		*(.reginfo)
 -- 
 2.53.0
 
