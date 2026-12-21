@@ -1,61 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848465;
-	b=FY1IWG0n63aPFqfwl1WveLGz1MLkoC8Wt8NXcyblW6pQiyMr0YUpgVPDxpS+PzsFE6GI
-	 qC3pzpZ/jZ2AIIFLAdVb63hNW5lqLVdE/ZCvlPnnq+SR0I9SZ8zUDsGKGxJ/H2XjG48jN
-	 nJ4CPYs+E6FN569qahu1bauMXn+HnLAE1sipI97r5J14VZZkho73DRuKGcrYmmCnROGTM
-	 6kIgmhnlmTTuWrcIA8gdu5S/uqQ0snOfB7sexuvk2yIaScocTa7/Cxfcr/htsIHusqi4E
-	 8l/83QI387GGobq0zw6ebZcYf4xeoIBmyl5YyNZhru2kaPCMmiBPitb0TyGJMwA8SAw==
+	t=1797848600;
+	b=vkEi+nELn58JeJMQJNsMAg8dHgqlUgTKZesKV7aMPsErGZcRSQGXw44dKtT6Z//bP6g9
+	 2xn2K7Q23x6VJC8zirDmt+sXO5nli3WRErGXzwfVUEQLGge/eW1kw1ovNBGTnPtN65Z/E
+	 GAO8hIAMNL+E8ddBkuUAmTON/36rqSgZ2yeTcqTpmoClbepcG2vMm3u/KQAQsLcwHb9MC
+	 SGF2xJB1JZ667YLBXcvG8DFe3x70edPVaaptjxSkfeB2wkcCZnL25K2prB9e05CKS0yz3
+	 qTarYrfpHIDQTIyJyDfHz4VrZVlPWWo2VT1hDBglUWTYk3Z6E4XCP50IRew3bdpULow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848465;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=p54OTCucfhaWK1hJgFxCrFQvghsZGTyQ+eBXcjdTIwQ=;
-	b=fWkQh7O67NOmvtuI4N9jJ1HNvz6sR3y3vzg0FGn47bYCHd8c9FtFpuqdCZBVb/ixOZlK
-	 f0gzWJHxKbHUthurRKjOuyEpjfdbXnoBd4HEPVAf7yqeuXykzpqwaMH1XS4gSwFLjFU+n
-	 Rmogk3syNbOHgbWTO4u1WHmffPAZRtcj9PaKlbOHjdMYe1JEYyT0Xl1MG3IhJPmTqNn23
-	 SVhsPt08HRfkY7to7PxhvFL4DWj16zytRJAs5u8NBm9gPw+mswJnbsg8qEQ98MDonVwdR
-	 zgbFXDQ/miWnpdvnOkAsDzSU43dWtpw2/uKbkSVQIuRLBADXZgkl2PCh6HEsMoEp88w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848600;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QyoFV6X+4s1B6awWLBnEpWnhOjW4V75ixVQ26m/gFHk=;
+	b=TzsTMbfqqMWd+nFt6vynTuFGBtGvr3XTyOCNv1t2MSldqOnzGn2HXn38vbkVWdjWp90H
+	 5aTgcD5lKiIt9yFeQ5ceFY6rC54/uclgqn2Gi4ASW6pny2Hb7QpJGJfuSLNELSuWWCDlO
+	 gsQV5Fx3m6VeUR175VgFPQ7uYxuY98eWuJOBisp9qOPGKY0jmDtylm8nPApB4jTY9hDHv
+	 MrLwoPmDpG5HjTPlrBbvW/BOi0SoDJd3rlmBCED3PCAxLY+lB4DDChvow96mAxtmf2Vej
+	 g0Qe1T+JOLBvcJzpAtXQSmGYhDxR6f1eufTNFC4Uya+LicDe4TZaWK9bxVHUn76omtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=fU2qPXo7;
-	arc=none smtp.remote-ip=115.124.28.135
-Received: from out28-135.mail.aliyun.com (out28-135.mail.aliyun.com [115.124.28.135])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cd1r7zxy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SQvNkCtJ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18792606A31A;
-	Mon, 21 Dec 2026 10:21:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18792606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE69606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE69606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=fU2qPXo7
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797848456; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=p54OTCucfhaWK1hJgFxCrFQvghsZGTyQ+eBXcjdTIwQ=;
-	b=fU2qPXo7+dB7zEILODmy9XvnD3wdm5xRXnN+bWQmvYzhtNJIo/8IMq3SXemuRPmAG3jlY7BJwi331ENm4OrhAKaIGu8xDuOT9bXL8daE67jy3V4S7NWHlpg/euTAiCM44PsuJ5lLmXoqQt/1efR+ZTsiA/eDm0XCJFeyc9cz1+g=
-X-Alimail-AntiSpam:AC=SUSPECT;BC=0.6204661|-1;BR=01201311R151b1;CH=blue;DM=|SUSPECT|false|;DS=CONTINUE|ham_system_inform|0.0146043-0.00107505-0.984321;FP=10156964320901607234|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kSrAZ09_1797848454;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kSrAZ09_1797848454 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 18:20:55 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: slicoss: reject transmit completions that name an invalid buffer
-Date: Mon, 21 Dec 2026 18:20:54 +0800
-Message-ID: <20261221102054.757760-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cd1r7zxy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SQvNkCtJ
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9niZq3016012
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:23:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	QyoFV6X+4s1B6awWLBnEpWnhOjW4V75ixVQ26m/gFHk=; b=Cd1r7zxyEUc1m/NQ
+	/zrNweCuuvMNvb5Mo+uzYrmJJrFUJA5UjLE9DZIr4q6HqQCifz98YoxkRRy2rnIn
+	DAC+VtHQCrWQTa6AQD+6N82ohVxPrKXcKOdT8Xen4+Nh21dsEHSPx6IZoSRp/7jm
+	8s4f5Nd5Aod2Go1P/wWzEkl9ngN3R4PVCpEACQWLVB5E6AhCCTVXOEXc+sLmF5M3
+	dK8CGUCYytMAAfpy23mtKN7EmYY9vHfjjR7zsCZ8LDY8gYAsqZxpsg+cDFR7P1+R
+	ZMowZ7YebdVDQH7Nmv5YcLqs+JchT+5bO08Gb0WTo3GyYqIlG+J+aXrsSiGQKI08
+	91mEJA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy188t1q-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:23:18 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bb93a6b92eso719533a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:23:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797848598; x=1798453398; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QyoFV6X+4s1B6awWLBnEpWnhOjW4V75ixVQ26m/gFHk=;
+        b=SQvNkCtJcl8LRc4oltuIvr2KDp30/QJoGJX3STzOqEoRg1pOXS40Dpz/KlrLmLJOUi
+         ONZlIDt8kljX3EAaakasPQ4ayjeaC4jh35Z53KQ4NGWuwzpr2GBvmlIxj9JbrKvZRowS
+         okibpIet6ZxutkNiLOPlkNQMNY3mv0KaRnLzTfxcM54CYT/o+DDINmjLaOne+3jg80A5
+         6fxP6BbXqIDBMASFU0AmDFO0tKu1mtGgHJMoxnNWrd5qssSVFbbxnL9VCa37Gijd3QX+
+         EewYp7Ux9rylua1cb6WOhq0/MaLxWwZVEe877yFZ3zuUu8ghoL2wRJxrunJulN6U5mlz
+         xVUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797848598; x=1798453398;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QyoFV6X+4s1B6awWLBnEpWnhOjW4V75ixVQ26m/gFHk=;
+        b=0XF6Ivu/yGxiD8DbEL8Vs7/tMyQ7e5bezTMqU+Bq8lWeIwUHi3Nj8ssBmvVYjy/NB8
+         MDp9krOmEe/eHhD9NO4CKGYGXxmK3JNX+pywcRFwrsuRc8ZOI1+zUBRscZX19JYBTizI
+         f7sfF1Vu7oWUp/nDRsvjf+3WVlsao/siq086tlAc8Re6Ek8buikgPrKXew1sd0mGmAYY
+         FuWaOSYH3eQF8inqbdYS/9fWHgW630yE4wAJTHNmMBz6+OFR6zyniovxNcNoDm9ZtzJt
+         TwW8XoEckyDz7VPYqrefUwHzKyczka3yIjEo5MErLdGVCg1PVAxN7MWfUkXE+jysCNHq
+         7BkA==
+X-Forwarded-Encrypted: i=1; AL+hErF+YemC/+poLi3nCpNUcZK0E6h6qH+kHIrK2OMfb8iMXhGmR9iZuS7jbAiZUKEMmP+Ms2uH+fJKdlgkNW8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCvjvWkV0shG5Eqk4gS5nXnUPXdbDncCHEEuymt1o2QtEX8ULZ
+	NLLqVcqY8p0bzi+nU+qZWTFaFFWLT+NhbGzdIFUO16ipGoNTEZVZXLKMPhXk4HZTD68kAMMWt7M
+	G7yeO2ag5MXbD9oiUrc6RQ5gJKQMzIK13i+zD5alLDe+k2CZjxprKeWCCMllCUjGoqjc=
+X-Gm-Gg: AZFdTZfDGzI1OyzGnghjamlIJFXZ8lUCyIANkvgCJ1sDIIGv3EY8CSjZHL0/TKRhIUI
+	Ode+NjnrAI07rNyI5sDUEbk3NygWG7nQ2DFqArSF2sOXch4t/R1F6/NpSicpBMfI5MPr+4bRLpl
+	gjLIVnE/c30K8Bdf4rYawj8Lo9PXJLmkYEq80e98ZYds5WFUYWF5q3K7yx0fdIIvUwaL0lNzHpA
+	1rt2SryKenkGhtBhzlYZzRDIakmWwCIq4O/isbFIcSDAa3sKssMRqCHPhW90L2zHNL5qDtgMsR2
+	lVL6WwvEYPoumJ2QT0NsmiiLpw2qPJ93jn4TP7pP2AqKZIAGN+HJV/m6wGoc8JHZuPUrdTkmfHd
+	3op6TAiwlHkMFRgJUzGPzBewdOr17u9997E/1l3EX3k7CJ1d8gqY4hBvFM272XwEHUHJ1ZKz/5p
+	Pq3x8NzflOPvF2aIoq
+X-Received: by 2002:a17:90a:e7c8:b0:3ab:884b:65a8 with SMTP id 98e67ed59e1d1-3b9b3af2b8dmr5212197a91.26.1797848597690;
+        Mon, 21 Dec 2026 02:23:17 -0800 (PST)
+X-Received: by 2002:a17:90a:e7c8:b0:3ab:884b:65a8 with SMTP id 98e67ed59e1d1-3b9b3af2b8dmr5212177a91.26.1797848597018;
+        Mon, 21 Dec 2026 02:23:17 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm8724349a91.9.2026.12.21.02.23.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 02:23:16 -0800 (PST)
+Message-ID: <618da800-87bc-48ea-9441-b2c0e8cdb692@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 15:53:09 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,93 +116,349 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/4] dt-bindings: connector: Add PCIe M.2 Mechanical
+ Key B connector
+To: Rob Herring <robh@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, alchark@flipper.net,
+        linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261122-pcie6_fix-v2-0-2e0fe615d90b@oss.qualcomm.com>
+ <20261122-pcie6_fix-v2-1-2e0fe615d90b@oss.qualcomm.com>
+ <20261123175406.GB55094-robh@kernel.org>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <20261123175406.GB55094-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: cPLOR8T5Ka23__HrX0WLZSyXPnItRVA5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfX9KgOJVDCdrUC
+ 0g7koS5i4i/pBV38+OxEjBAIfv4zni758adm889pt25/qg28nWhqEhx3OQVI2IhvnDWT+ww85p/
+ +vVZHeiIHYfgLWtLlpNmshzcS5ldiO8=
+X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b28fe16 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=Bx0QupU5tBS18O0XEUQA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: cPLOR8T5Ka23__HrX0WLZSyXPnItRVA5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfX2V/lqSOfw0xS
+ H9Tspz2yppKDdFzIUvyz6hE7olImFosbQA76o08zTf+OjdPaDVWoUUIDL07IpqnsuuMgFzYMs1H
+ 81KSIcy92wNFqcUyyY4ifcv8+v4r8pLx1N/xJOxF2ZeWnZND6fjTItKrL/qbDrACfrB2nFnhxz5
+ MmLG4zly9SzQeeIfqQUI6hU/Nowp4HEhNs75jCNyBq5Fj6fUIbBa0iQI98eF2i1ZSSv9krSSeAJ
+ V+WBWoXs/Al0QZYA2XkEs3HP8Wxbj8JslQy98DsADNDXbQn3SjJoM9gSULw6KSR8oMlttEHC7dw
+ V6tYwgzjmzgGstci5iFY9SqVdrz/Ipm9tzjtFyeQvMqMVtJQEBg8wl3JamjzAGEKfeqZuJk9fqH
+ HTjBRRwyNe1B3j0FnHGoVmuptDI6VELte7S15KAkTbibqo9PIVauRVnis2/Y+b/Es2nsDQdZI5f
+ /0F07nfsv54Ibot5O5w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210027
 
-slic_next_compl_idx() derives the transmit buffer index from the status
-descriptor the device writes:
 
-        idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
 
-The value is only compared against SLIC_INVALID_STAT_DESC_IDX, so only a
-low field of zero is rejected.  Every other result up to 65534 is returned
-as an index into txq->txbuffs[], which holds SLIC_NUM_TX_DESCS entries, and
-slic_xmit_complete() then unmaps the DMA address stored there and frees the
-skb pointer stored there.
+On 11/23/2026 11:24 PM, Rob Herring wrote:
+> On Sun, Nov 22, 2026 at 12:15:51PM +0530, Krishna Chaitanya Chundru wrote:
+>> Add the devicetree binding for PCIe M.2 Mechanical Key B connector
+>> defined in the PCI Express M.2 Specification, r4.2, sec 3.2.19.1. This
+>> connector is used to attach WWAN Adapters to the host machine over
+>> interfaces such as PCIe, USB3.1 Gen1, SSIC, or USB 2.0. The slot also
+>> accepts SATA and PCIe SSD Adapters, which use the same pins.
+>>
+>> Interfaces that share connector pins are described as one graph port
+>> per pin group, with the endpoint number selecting between the mutually
+>> exclusive interfaces.
+>>
+>> The connector provides a primary power supply of 3.3V/VBAT, along with
+>> optional GPIO signals: FULL_CARD_POWER_OFF#, RESET#, W_DISABLE1# and DPR
+>> for WWAN Adapters, and DEVSLP, PLN# and SMBus ALERT# for SSD Adapters,
+>> plus an I2C parent for the SSD SMBus.
+>>
+>> The function of the GPIO_0..GPIO_11 pins depends on the Port
+>> Configuration, so they are described by gpioN-gpios properties with the
+>> function of each pin per configuration documented in the binding. The
+>> Adapter configuration is either sensed through config-gpios
+>> (CONFIG_0..3) or fixed with config-state, which defaults to WWAN PCIe.
+>>
+>> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+>> ---
+>>  .../bindings/connector/pcie-m2-b-connector.yaml    | 332 +++++++++++++++++++++
+>>  MAINTAINERS                                        |   1 +
+>>  2 files changed, 333 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/connector/pcie-m2-b-connector.yaml b/Documentation/devicetree/bindings/connector/pcie-m2-b-connector.yaml
+>> new file mode 100644
+>> index 000000000000..4760863ff4f7
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/connector/pcie-m2-b-connector.yaml
+>> @@ -0,0 +1,332 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/connector/pcie-m2-b-connector.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: PCIe M.2 Mechanical Key B Connector
+>> +
+>> +maintainers:
+>> +  - Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+>> +
+>> +description:
+>> +  A PCIe M.2 B connector node represents a physical PCIe M.2 Mechanical Key B
+>> +  connector. Mechanical Key B connectors are used to connect WWAN devices to
+>> +  the host machine over interfaces like PCIe, USB3.1 Gen1, SSIC, or USB 2.0,
+>> +  selected by the Adapter's configuration pins. The slot also accepts SATA and
+>> +  PCIe SSD Adapters, which use the same pins as the WWAN interfaces.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: pcie-m2-b-connector
+>> +
+>> +  vpcie3v3-supply:
+>> +    description: A phandle to the regulator for the 3.3v/VBAT supply.
+>> +
+>> +  full-card-power-off-gpios:
+>> +    description: GPIO output to FULL_CARD_POWER_OFF# signal. This signal is
+>> +      used by the host system to turn off the entire Adapter. Refer, PCI
+>> +      Express M.2 Specification r4.0, sec 3.2.13.1 for more details.
+>> +    maxItems: 1
+>> +
+>> +  reset-gpios:
+>> +    description: GPIO output to RESET# signal. This signal is used by the
+>> +      host system to place the WWAN Adapter into a power-on reset condition.
+>> +      Refer, PCI Express M.2 Specification r4.0, sec 3.2.13.2 for more
+>> +      details.
+>> +    maxItems: 1
+>> +
+>> +  w-disable1-gpios:
+>> +    description: GPIO output to W_DISABLE1# signal. This signal is used by
+>> +      the host system to disable the WWAN radio on the Adapter. Refer, PCI
+>> +      Express M.2 Specification r4.0, sec 3.1.12.3 for more details.
+>> +    maxItems: 1
+>> +
+>> +  dpr-gpios:
+>> +    description: GPIO output to the Dynamic Power Reduction (DPR) signal.
+>> +      This signal is provided by a host system proximity sensor to the
+>> +      Adapter to trigger a reduction in the radio transmit output power to
+>> +      meet regulatory SAR requirements. Refer, PCI Express M.2 Specification
+>> +      r4.0, sec 3.2.13.4 for more details.
+>> +    maxItems: 1
+>> +
+>> +  alert-gpios:
+>> +    description: GPIO input to the SMBus ALERT# signal (pin 44, shared with
+>> +      GPIO_2). SSD Adapters assert this signal to indicate to the host that
+>> +      the SMBus device requires attention. It is not present on WWAN
+>> +      Adapters. Refer, PCI Express M.2 Specification r4.2, sec 3.2.14.2.1
+>> +      for more details.
+>> +    maxItems: 1
+>> +
+>> +  i2c-parent:
+>> +    $ref: /schemas/types.yaml#/definitions/phandle
+>> +    description: Phandle to the host I2C controller connected to the SMBus
+>> +      pins SMB_CLK and SMB_DATA (pins 40 and 42, shared with GPIO_0 and
+>> +      GPIO_1). The SMBus is only present on SSD Adapters. Refer, PCI Express
+>> +      M.2 Specification r4.2, sec 3.2.14.2 for more details.
+>> +
+>> +  devslp-gpios:
+>> +    description: GPIO output to the DEVSLP signal (pin 38). The host asserts
+>> +      this signal to tell a SATA SSD to enter the Device Sleep power state.
+>> +      It is only present on SATA SSD Adapters. Refer, PCI Express M.2
+>> +      Specification r4.2, sec 3.2.10.1 for more details.
+>> +    maxItems: 1
+>> +
+>> +  pln-gpios:
+>> +    description: GPIO output to the Power Loss Notification (PLN#) signal
+>> +      (pin 8, shared with W_DISABLE1#). The host asserts this signal to
+>> +      notify a PCIe SSD that a power loss event is about to occur. WWAN
+>> +      boards use w-disable1-gpios for this pin instead. Refer, PCI Express
+>> +      M.2 Specification r4.2, sec 3.2.18.1 for more details.
+>> +    maxItems: 1
+>> +
+>> +  config-gpios:
+>> +    description: |
+>> +      GPIO inputs sensing the four CONFIG_0..3 pins (pins 21, 69, 75 and 1
+>> +      respectively, listed in that order in this property). The Adapter
+>> +      grounds or leaves unconnected (NC) each of these pins to tell the host
+>> +      the Adapter type, the host interface in use and, for WWAN Adapters, the
+>> +      active GPIO_0..11 Port Configuration. Boards that only ever use one
+>> +      Adapter type should use config-state instead. If both properties are
+>> +      present, config-gpios takes precedence. Refer, PCI Express M.2
+>> +      Specification r4.2, sec 3.2.15 and Table 3-18 for more details.
+>> +
+>> +      Table 3-18. Socket 2 Add-in Card Configuration:
+>> +
+>> +        CONFIG_0 CONFIG_1 CONFIG_2 CONFIG_3  Adapter Type / Host Interface   Port Config
+>> +        GND      GND      GND      GND       SSD - SATA                       N/A
+>> +        GND      NC       GND      GND       SSD - PCIe                       N/A
+>> +        GND      GND      NC       GND       WWAN - PCIe                      0
+>> +        GND      NC       NC       GND       WWAN - PCIe                      1
+>> +        GND      GND      GND      NC        WWAN - PCIe, USB3.1 Gen1         0
+>> +        GND      NC       GND      NC        WWAN - PCIe, USB3.1 Gen1         1
+>> +        GND      GND      NC       NC        WWAN - PCIe, USB3.1 Gen1         2
+>> +        GND      NC       NC       NC        WWAN - PCIe, USB3.1 Gen1         3
+>> +        NC       GND      GND      GND       WWAN - SSIC                      0
+>> +        NC       NC       GND      GND       WWAN - SSIC                      1
+>> +        NC       GND      NC       GND       WWAN - SSIC                      2
+>> +        NC       NC       NC       GND       WWAN - SSIC                      3
+>> +        NC       GND      GND      NC        WWAN - PCIe                      2
+>> +        NC       NC       GND      NC        WWAN - PCIe                      3
+>> +        NC       GND      NC       NC        WWAN - PCIe, USB3.1 Gen1         vendor-defined
+>> +        NC       NC       NC       NC        No Add-in Card present           N/A
+>> +    minItems: 4
+>> +    maxItems: 4
+>> +
+>> +  config-state:
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    description:
+>> +      Fixed Adapter configuration for boards that do not sense the CONFIG_0..3
+>> +      pins, given as the state number (0-14) of Table 3-18 of the PCI Express
+>> +      M.2 Specification r4.2. It selects the Adapter type, the host interface
+>> +      and, for WWAN Adapters, the Port Configuration used to interpret the
+>> +      gpioN-gpios properties. Ignored if config-gpios is present. If neither
+>> +      property is present, state 2 (WWAN - PCIe, Port Config_0) is assumed.
+>> +    minimum: 0
+>> +    maximum: 14
+>> +    default: 2
+>> +
+>> +  clocks:
+>> +    description: 32.768 KHz Suspend Clock (SUSCLK) input from the host system to
+>> +      the M.2 card. Refer, PCI Express M.2 Specification r4.0, sec 3.1.12.1 for
+>> +      more details.
+>> +    maxItems: 1
+>> +
+>> +  ports:
+>> +    $ref: /schemas/graph.yaml#/properties/ports
+>> +    description: OF graph bindings modeling the interfaces exposed on the
+>> +      connector. Several interfaces share the same connector pins and are
+>> +      selected by the CONFIG_0..3 pins, so each port describes one group of
+>> +      pins and its endpoints describe the mutually exclusive interfaces that
+>> +      can be present on that group.
+>> +
+>> +    properties:
+>> +      port@0:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: |
+>> +          Pins 41, 43, 47 and 49. The endpoint number selects the interface:
+>> +            0 - PCIe lane 0
+>> +            1 - SATA
+>> +        patternProperties:
+>> +          '^endpoint(@[0-9a-f]+)?$':
+>> +            type: object
+>> +            properties:
+>> +              reg:
+>> +                enum: [0, 1]
+>> +
+>> +      port@1:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: |
+>> +          Pins 29, 31, 35 and 37. The endpoint number selects the interface:
+>> +            0 - USB3.1 Gen1
+>> +            1 - SSIC
+>> +            2 - PCIe lane 1
+>> +        patternProperties:
+>> +          '^endpoint(@[0-9a-f]+)?$':
+>> +            type: object
+>> +            properties:
+>> +              reg:
+>> +                enum: [0, 1, 2]
+>> +
+>> +      port@2:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: USB 2.0 interface (pins 7 and 9)
+>> +
+>> +    anyOf:
+>> +      - required:
+>> +          - port@0
+>> +      - required:
+>> +          - port@1
+>> +
+>> +patternProperties:
+>> +  '^gpio([0-9]|1[01])-gpios$':
+>> +    description: |
+>> +      GPIO connected to the GPIO_<N> pin of the connector, where N is the
+>> +      number in the property name. The function of these pins depends on the
+>> +      Port Configuration selected by config-gpios or config-state (Table 3-15
+>> +      of the PCI Express M.2 Specification r4.2, sec 3.2.13.3):
+>> +
+>> +        GPIO  Pin  Config_0     Config_1     Config_2     Config_3
+>> +        0     40   GNSS_SCL     GNSS_SCL     SIM_DETECT2  IPC_0
+>> +        1     42   GNSS_SDA     GNSS_SDA     UIM_DATA2    IPC_1
+>> +        2     44   GNSS_IRQ     GNSS_IRQ     UIM_CLK2     IPC_2
+>> +        3     46   SYSCLK       GNSS_0       UIM_RESET2   IPC_3
+>> +        4     48   TX_BLANKING  GNSS_1       UIM_PWR2     IPC_4
+>> +        5     20   AUDIO_0      AUDIO_0      RFU          AUDIO_0
+>> +        6     22   AUDIO_1      AUDIO_1      RFU          AUDIO_1
+>> +        7     24   AUDIO_2      AUDIO_2      RFU          IPC_5/AUDIO_2
+>> +        8     28   AUDIO_3      AUDIO_3      PLA_S2#      IPC_6/AUDIO_3
+>> +        9     10   LED_1#       LED_1#       LED_1#       DAS/DSS/IPC_7
+>> +        10    26   W_DISABLE2#  W_DISABLE2#  W_DISABLE2#  HSIC_STROBE
+>> +        11    23   WoWWAN#      WoWWAN#      WoWWAN#      HSIC_DATA
+>> +
+>> +      The IPC_0..7 functions of Port Config_3 are vendor defined, as are all
+>> +      functions in CONFIG state 14.
+>> +
+>> +      On SSD Adapters (CONFIG states 0 and 1) the same pins are SMB_CLK
+>> +      (GPIO_0), SMB_DATA (GPIO_1), ALERT# (GPIO_2), PLA_S2# (GPIO_8), and
+>> +      LED_1# or, on SATA, DAS/DSS (GPIO_9).
+>> +
+>> +      Only list the pins that are wired to a host GPIO. Pins used as a bus
+>> +      signal in the selected Port Configuration (I2C, I2S/SLIMbus, HSIC) are
+>> +      not GPIOs and are not described by these properties.
+>> +    maxItems: 1
+>> +
+>> +required:
+>> +  - compatible
+>> +  - vpcie3v3-supply
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  # PCI M.2 Key B connector for WWAN with PCIe interface
+>> +  - |
+>> +    #include <dt-bindings/gpio/gpio.h>
+>> +
+>> +    connector {
+>> +        compatible = "pcie-m2-b-connector";
+>> +        vpcie3v3-supply = <&vreg_wwan>;
+>> +        full-card-power-off-gpios = <&tlmm 121 GPIO_ACTIVE_LOW>;
+>> +        w-disable1-gpios = <&tlmm 122 GPIO_ACTIVE_LOW>;
+>> +        gpio10-gpios = <&tlmm 123 GPIO_ACTIVE_LOW>;
+>> +        gpio11-gpios = <&tlmm 128 GPIO_ACTIVE_LOW>;
+>> +        /* A zero phandle marks a CONFIG pin that is not wired to a host GPIO */
+> How would that work exactly?
+>
+> In any case, that is not supported in examples as the report gave.
+Hi Rob,
+The idea was to let a board mark a CONFIG pin that is not wired to a host GPIO
+with a zero phandle, as cs-gpios does:
+config-gpios = <&tlmm 124 0>, <&tlmm 125 0>, <0>, <&tlmm 127 0>;
 
-The handles are written by the driver in slic_init_tx_queue() as i + 1 for
-i in 0 .. SLIC_NUM_TX_DESCS - 1, so a device that behaves correctly only
-echoes a value that maps into the ring.  An index that does not name a ring
-entry can only come from faulty or malicious hardware.
+gpiolib counts the empty specifier as an entry and returns -ENOENT for that
+index, so a driver would have to request the four pins one by one and treat a
+missing one as "cannot be sensed".
 
-Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
-slic_xmit_complete() warn about it and continue draining the status ring,
-in the same way as it already does for a completion that has no skb.  A
-low field of zero, whose computed index is 0xffffffff, now takes this path
-too instead of ending the loop.
+You are right that the example schema cannot express it, and decoding the
+CONFIG state with a missing bit is ambiguous anyway. I will drop it from the
+example in v3. A board that cannot sense all four pins should use config-state
+instead.
 
-The out of range index is produced by a userspace copy of
-slic_xmit_complete(), not by real hardware.  Given a status descriptor
-with hnd = 0x101, that copy indexes txbuffs[256] and is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 8
-  0 bytes to the right of 10240-byte region
-
-Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
----
-v2: Report an out of range completion index as SLIC_SKIP_STAT_DESC_IDX and in
-    slic_xmit_complete() warn about it and keep draining the ring, instead of
-    returning SLIC_INVALID_STAT_DESC_IDX (which ends the loop) and losing the
-    completions behind it (Sashiko).  Also say in the commit message that the
-    handle is written by the driver, so only faulty hardware triggers this,
-    and that the ASan report comes from a userspace copy.
-
- drivers/net/ethernet/alacritech/slic.h    | 1 +
- drivers/net/ethernet/alacritech/slicoss.c | 8 ++++++++
- 2 files changed, 9 insertions(+)
-
-diff --git a/drivers/net/ethernet/alacritech/slic.h b/drivers/net/ethernet/alacritech/slic.h
-index f5bb2d9a61be8..0ca4d89f90d5f 100644
---- a/drivers/net/ethernet/alacritech/slic.h
-+++ b/drivers/net/ethernet/alacritech/slic.h
-@@ -264,6 +264,7 @@
- 
- #define SLIC_NUM_STAT_DESC_ARRAYS	4
- #define SLIC_INVALID_STAT_DESC_IDX	0xffffffff
-+#define SLIC_SKIP_STAT_DESC_IDX		0xfffffffe
- 
- #define SLIC_UPR_LSTAT			0
- #define SLIC_UPR_CONFIG			1
-diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-index c1949ca060ca8..3e0cfad675d75 100644
---- a/drivers/net/ethernet/alacritech/slicoss.c
-+++ b/drivers/net/ethernet/alacritech/slicoss.c
-@@ -90,6 +90,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
- 		return SLIC_INVALID_STAT_DESC_IDX;
- 
- 	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
-+	if (idx >= SLIC_NUM_TX_DESCS)
-+		idx = SLIC_SKIP_STAT_DESC_IDX;
- 	/* reset desc */
- 	stat->hnd = 0;
- 	stat->status = 0;
-@@ -356,6 +358,12 @@ static void slic_xmit_complete(struct slic_device *sdev)
- 		if (idx == SLIC_INVALID_STAT_DESC_IDX)
- 			break;
- 
-+		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
-+			if (net_ratelimit())
-+				netdev_warn(dev, "invalid tx completion idx\n");
-+			continue;
-+		}
-+
- 		txq->done_idx = idx;
- 		buff = &txq->txbuffs[idx];
- 
--- 
-2.50.1
+Thanks & Regards,
+Krishna Chaitanya.
+>> +        config-gpios = <&tlmm 124 GPIO_ACTIVE_HIGH>,
+>> +                       <&tlmm 125 GPIO_ACTIVE_HIGH>,
+>> +                       <0>,
+>> +                       <&tlmm 127 GPIO_ACTIVE_HIGH>;
 
