@@ -1,118 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869184;
-	b=No2WaMLPk1oMJ/x7nWH9TQjwqRWtc3VVaqThfSJDxeKxz19caFODgwqNgyfPSodv6qFq
-	 CsWd2PtjZL6JO+g9WK4V6X8M2ICjPHeoi3FqSydE3nER4grZPgAZeFOvre2+apERGhlzm
-	 Hg+VBYqzFkAoHwQTTlMCamcDTSYVpJ1Uk/sTY/xMeML0ZUgwwwI3uwH5bE8IjCSv/cHzb
-	 Ry5ahujfS+qp0WYzwB0oBa/XZETxAQ8ebnbEKBkdyv9gLcPMgakcDWsWreGE0OHxP/Fz+
-	 DzvRKg/y8B6jQAnKHeKxw47ghS0KGqpNB6e1XZ7BE/DtcgSuBHW8HAJyJLgqc5kMALA==
+	t=1797869287;
+	b=e+yqP73kBr9ZjZvB0akEf1Ngk0lrRK4Kz5cfcbYtfxHr7/rzuoMt2ExMWYzqnPK0vuPl
+	 ypSCogaSubtmFpeHgiAlAbtARbOtQC6iGrZ34yjIIuytWFKpSLzq3i5VWvdvQ9+UxY57B
+	 9gg6Qqbxn4acB/VY73mmgt0u8OQp/Qx9OBA2TDuN9wzSKGhznYp8JUCrd5R+m9A7wB39W
+	 AhEnxfaY8OKeR0gVVHWQWdmr8fPLEqrNB0innUHakOiBD1mKVc6RHbpQGwwlzBEekzq2o
+	 eeAmF6Cfeec2nTo1aKTQaua7NqosGY22fQim4eGDjVmHxhZnikBlNOkSUrLDPAQdcSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869184;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-	b=SBjPE5hvHK5vNlA3Yr2DFan2q7QbihC+VQdGSa4tduPY5SVP5Yy5U57xZ+byB9pDPrAc
-	 pf2bqORRumO3q6XjqTyWoHtPDX07Pr89FPKvsHpCiVQKu4SEeYzG/hu1dL/5BA8+u3LSz
-	 KjZA3mqHgccnvEHZKfBBguFz1dWt4exuMrStqQOhburgdSce90b1CdC2icGCj5GsX8bPY
-	 m6KWuuuh2hS38DewLQT6GKgZ/UCvvbF9m5CiWNTfv87ze1fJ3lmgw0CWizGf9678KDO1P
-	 6UYkt7aoXLbFsQNLpXe6YGMKITuadagK44QztaNCTPOY0QP8d51J/J8zq5iydJE/vEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869287;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=szfnNa6GUBbE5nEwFFP8CpcNb2MHJkho4rmR5FqZRa8=;
+	b=1HUoY3CR5HgxVoatkZRx8+2gQDQpaR4izRtvHGfV+fvAoi5/7DgoIPJrfkh6OaGY7qjP
+	 04psJQfKR5rN5eXxLFuUaVYd8iyk2yU53Bse3wjH7zK1iBWAHhLsAENNVO0z5Aeogxm5x
+	 /qf3U6DvdhYmbp7zFgWmjXkgiqDOZTKl/CUdkTF3ryDSUVVGYhoPKAmGjicOsYCTYNxBa
+	 V61h3K4FHhXl+gvQU5rXvSvZMRsyk1rH509Jq74Gm56m4Q7QjhR8Ix4MBKQ+06ogH4tsh
+	 8gVBMQnNMdqBTzNXuhyUmmklu18QGoY3NXXQN8rc5IeZQptK8kTqpScRJrtJ7uGEyvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QymWRBLL;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LbhLjyXM;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0027606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0027606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ejkx0cbO;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 379CE606A333;
+	Mon, 21 Dec 2026 16:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379CE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QymWRBLL;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LbhLjyXM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797869182;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-	b=QymWRBLLKG7Y/kYIfqO3zDGBn4Izd0MeOEiXWIbMY8RYqJfr5tbZiioJ8VbMB9E5sLZYdb
-	7NkmjPn8QKQdyYZG5trTFp3XoJLIpyqK0tYTb8+HHNjFdR2e/Q6SSZw3WevTprIs8sUBRS
-	QnFuluzz64gx8qq6/TtKi84bYWuVUiM=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-21-e3zFmiqKNxeun76gno7hrg-1; Mon, 21 Dec 2026 16:06:19 +0000
-X-MC-Unique: e3zFmiqKNxeun76gno7hrg-1
-X-Mimecast-MFC-AGG-ID: e3zFmiqKNxeun76gno7hrg_1797869178
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so33813235e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:06:18 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ejkx0cbO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797869177; x=1798473977; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-        b=LbhLjyXM3faHkRkT8+nLhcG6gjS3b7WMYKBrtr7v7Ov8hXVDZgH1jpjs3tQrRiOS/n
-         zvGZM1FMSK3fwAQyGsL2uaB36p54TXGhdq1QwkVoI8g8lFms3IKhr0ql2Y/9fJM2seb3
-         chq5WSVsWCSJwhIU9n5fxJoiOsmT0zqQOPZnvoevaozW9wKZzMCYfxKGhwmKxY6hT32N
-         4WUenKTK2alEaKRp72DIQC2RDxg0q+lvpS4qLOtZgEB9gc24LXBpOKpfHAXAaVVLz6V+
-         7QZyI7xaFCJ7Y3IcocJ6sz/QHnNd3Uq479O2Z6N/lu6br76AoKu6/yCqQzKxVUX2FtWZ
-         oQwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869177; x=1798473977;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-        b=f0rIQojwNnYkY3nD5KbNkURynqW2RcLepOEvnsle5z8MFyjKKcVk6ssDbbPqNIXfBb
-         ZIdMACaSlbqaBjWP4epSPKToGt7QrQhVy6SjSGiDdZazao4edOAGI7fGMH8S4nT5pGND
-         4DgoFcZeu16USAT5pMLaF/O+PnK8G2ZHN8c4LmTZFLB7jv8PsQUf/BlPM2ndcqY/IBQ4
-         GRdHUzVuRkxcGv7BnEliK9TXahFBe6dOb0czPM0JTXH1mgrPN8EyyIH3tHKkowFKayXx
-         vfDakjOgwN9KzMdxLnhDFHXh9sI67uZUbdGnXidcp6O43aENxgxGmSSg/EqL62eIoYbe
-         chHw==
-X-Forwarded-Encrypted: i=1; AL+hErHoVFhLGwOHU99kmf9tv4MGZoQFz0k23/iSLVqJekyRy2DY7mgGgb14p7HqgktqM2wQhbd+wUtFGZZWevU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAE+TvsOKnNl2iFGRLePH71leXTLO4YKbfOnsHeRfU7IVwE9Da
-	KNKIeA6m1G7KG9jourLCSKAp2TDxIP6k/65AkjDPe1aCeTmONqhJQGZRMvg8kWEx3vOcuU5Ur24
-	4/UukX0L0tRa1+6Q/E+3oJmY1U9k3ojLyVLvuJlsPY4HaoVPOZQJpbetK+Ejp2S1iZA==
-X-Gm-Gg: AZFdTZexxxx7QhKSwFq47N+sYOUKpiA+d+cLjrf+8vjOwGSkppr1kYWqpGvP2H7vUtY
-	K1UwGlvdyt3myUznNYnmVlLh+mLx/Xpjao6eRYfaOpHk3MzNjFs+oUEmuTtUH1dm8JMrwot9Mqi
-	68/JAHHmAdo9udbadRLsHJkXLioAAYSZFXggCvfDzvv3VwB7kbWIdnEDOTWebSVYSBHKJAQkPv/
-	pveBdYJlaQT0nYIVIJ1LG+l0Eny+6i/ElEqEdqN11jTG/8fVrvSQjRofflSzUcNkLFR/tP9JHG5
-	teSzSoSnRflxiHkpBDhm9daTqweHbPVJ1bByGKragE4VrE++D4BySibPm1+CtWKRfLb79o2mHRy
-	DRjhEt3fznH0WRtiLwnSen6MMKk2T4Hr29pF1+DwbokI4YQDK1N0E2A==
-X-Received: by 2002:a05:600c:1989:b0:4bd:cbbf:ef26 with SMTP id 5b1f17b1804b1-4bdcbbff219mr26465635e9.25.1797869177458;
-        Mon, 21 Dec 2026 08:06:17 -0800 (PST)
-X-Received: by 2002:a05:600c:1989:b0:4bd:cbbf:ef26 with SMTP id 5b1f17b1804b1-4bdcbbff219mr26464785e9.25.1797869176924;
-        Mon, 21 Dec 2026 08:06:16 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm191445125e9.4.2026.12.21.08.06.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:06:16 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:06:13 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: James Widner <jameswidner2@gmail.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>, virtualization@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] virtio: validate admin results and clear
- migration buffers
-Message-ID: <20261221110418-mutt-send-email-mst@kernel.org>
-References: <CANY+HFcgEaF6dioxZ+77PkKxysj2sNh2bD8pS+R4_2aPA7HmXA@mail.gmail.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=szfnNa6GUBbE5nEwFFP8CpcNb2MHJkho4rmR5FqZRa8=;
+	b=Ejkx0cbOsEqQWzEaslzRPn5tfj2XGA1W91VQCYhU4LkqT/TWKoyb2jmuZA++ta
+	zO892A5TI+UzTINbRjMiUDbuAFgu2RwzZqxysnwwFNDvSpCKUHe9e6wLLNMFUse8
+	prQ4uscTIHWkoLC/4ommsiyBQ8hFmKs2Z0Px7cfBe9NX0=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3LBfhTilrynqLAA--.55134S2;
+	Tue, 22 Dec 2026 00:08:01 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAH8undTilrmB8yAQ--.49448S2;
+	Tue, 22 Dec 2026 00:07:59 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [BUG] ice: lock inversion between rtnl, devlink, and vfs.table_lock
+Date: Tue, 22 Dec 2026 00:07:57 +0800
+Message-ID: <179786927792.243262.1910643588047344726@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,46 +65,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CANY+HFcgEaF6dioxZ+77PkKxysj2sNh2bD8pS+R4_2aPA7HmXA@mail.gmail.com>
+X-CM-TRANSID:Bw4BCgA3LBfhTilrynqLAA--.55134S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gw4DtF4rZFW5AFW5Cw48WFg_yoW7uw15pr
+	ZagFy7Gr17Xa4jgw4DWw18ArW7Ww4DKr4UKr1IkF4rAa1rAryFqF1UK34fCFyrCrZrC3ZI
+	vFyqvw1xua1DJa7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2kKe7AKxV
+	WUAVWUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
+	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF
+	4lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r1q6r43MxkI
+	ecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
+	xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42
+	IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY
+	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aV
+	CY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUTfHjUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUBGgAAs+
 
-On Mon, Dec 21, 2026 at 10:52:39AM -0500, James Widner wrote:
-> Patch 1 checks the length of an admin result. It returns an error if
-> the device reports more bytes than the driver submitted. Patch 2
-> clears new and reused VFIO migration buffers. This prevents old data
-> from appearing in bytes that the device did not write.
-> 
-> In v2, patch 2 also syncs the zeros for DMA and yields between pages.
-> It accepts a result that fits the submitted buffers if device state
-> grows after the metadata query. The code in patch 1 is unchanged.
-> 
-> I built an x86_64 kernel and tested the VFIO save path in a QEMU/KVM
-> guest. Five cases passed. The test checked an honest result, an
-> oversized result, a new buffer, and a reused PRE_COPY buffer. It also
-> checked that 5984 unwritten bytes were zero after the device reported
-> a 6000-byte result. I did not test physical virtio hardware or a
-> noncoherent system.
+Hi,
 
+During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+lock-ordering inversion in the ice driver involving rtnl_mutex, the
+devlink instance lock (devl_lock), pf->vfs.table_lock, and the switchdev
+bridge workqueue (br_offloads->wq / ice_eswitch_br_update_work).
 
-This is not how a cover letter should look like.
+I am sending this as a bug report rather than a patch because fixing it
+cleanly depends on the intended lock hierarchy between rtnl_mutex,
+devl_lock(devlink), and pf->vfs.table_lock across DCB/MQPRIO teardown
+and SR-IOV / switchdev VF setup and teardown.
 
-What is being achieved here? Why? What was the situation before,
-what is it after?
+1. Lock order A: rtnl_mutex -> devl_lock -> pf->vfs.table_lock
+--------------------------------------------------------------
+When configuring multiple traffic classes via ndo_setup_tc or DCBNL
+under rtnl_lock(), ice tears down the devlink rate tree:
 
+  [caller holds rtnl_mutex]
+  - ice_setup_tc_mqprio_qdisc()
+      (drivers/net/ethernet/intel/ice/ice_main.c:9182)
+    or ice_pf_dcb_cfg() when num_tc > 1, e.g. from DCBNL ops in
+      drivers/net/ethernet/intel/ice/ice_dcb_nl.c:290,848,950,994
+      (drivers/net/ethernet/intel/ice/ice_dcb_lib.c:372)
+  -> ice_tear_down_devlink_rate_tree(pf)
+      (drivers/net/ethernet/intel/ice/devlink/devlink.c:692)
+    -> devl_lock(devlink)
+      (drivers/net/ethernet/intel/ice/devlink/devlink.c:700)
+    -> mutex_lock(&pf->vfs.table_lock)
+      (drivers/net/ethernet/intel/ice/devlink/devlink.c:701)
 
-And I have an allergy to the word "honest" at this point.
+Note that ice_dcb_process_lldp_set_mib_change()
+(drivers/net/ethernet/intel/ice/ice_dcb_lib.c:1108) also acquires
+rtnl_lock() -> ice_pf_dcb_recfg() (:1119) -> ice_dcb_noncontig_cfg()
+(:764) -> ice_dcb_sw_dflt_cfg() (:716) -> ice_pf_dcb_cfg() (:667),
+though ice_dcb_sw_dflt_cfg() configures 1 TC so it does not enter the
+num_tc > 1 branch at ice_dcb_lib.c:366. However, the DCBNL and
+ice_setup_tc_mqprio_qdisc() paths do reach
+ice_tear_down_devlink_rate_tree() while holding rtnl_mutex.
 
+2. Lock order B: pf->vfs.table_lock -> devl_lock -> rtnl_mutex
+--------------------------------------------------------------
+Conversely, both SR-IOV VF enable (on error rollback) and SR-IOV VF
+teardown acquire pf->vfs.table_lock before devl_lock(devlink), and then
+wait on br_offloads->wq and acquire rtnl_lock():
 
+  Path B1 (SR-IOV enable error path in switchdev mode):
+  ice_sriov_configure()
+      (drivers/net/ethernet/intel/ice/ice_sriov.c:1041)
+  -> ice_pci_sriov_ena() (ice_sriov.c:812)
+  -> ice_ena_vfs()
+    -> mutex_lock(&pf->vfs.table_lock) (ice_sriov.c:760)
+    -> ice_start_vfs() (ice_sriov.c:467, :776)
+      -> ice_eswitch_attach_vf() (ice_sriov.c:488)
+        -> devl_lock(devlink)
+            (drivers/net/ethernet/intel/ice/ice_eswitch.c:519)
+        -> ice_eswitch_attach() (ice_eswitch.c:455, :520)
+          -> [err_create_repr] ice_eswitch_disable_switchdev()
+              (ice_eswitch.c:328, :494)
+            -> ice_eswitch_br_offloads_deinit()
+                (ice_eswitch.c:330)
+              -> cancel_delayed_work_sync(&br_offloads->update_work)
+                  (drivers/net/ethernet/intel/ice/ice_eswitch_br.c:1239)
+              -> destroy_workqueue(br_offloads->wq)
+                  (ice_eswitch_br.c:1243)
+              -> rtnl_lock() (ice_eswitch_br.c:1249)
 
-> James Widner (2):
->   virtio-pci: Reject admin results longer than the submitted buffers
->   vfio/virtio: Clear device state buffers before DMA
-> 
->  drivers/vfio/pci/virtio/migrate.c  | 57 +++++++++++++++++++++++++++---
->  drivers/virtio/virtio_pci_modern.c | 22 ++++++++++--
->  include/linux/virtio.h             |  1 +
->  3 files changed, 74 insertions(+), 6 deletions(-)
-> 
-> --
-> 2.43.0
+  Path B2 (SR-IOV VF teardown in switchdev mode):
+  ice_free_vfs()
+    -> mutex_lock(&pf->vfs.table_lock) (ice_sriov.c:154)
+    -> ice_eswitch_detach_vf() (ice_sriov.c:159)
+      -> devl_lock(devlink) (ice_eswitch.c:591)
+      -> ice_eswitch_detach() (ice_eswitch.c:552, :592)
+        -> ice_eswitch_disable_switchdev() (ice_eswitch.c:560)
+          -> ice_eswitch_br_offloads_deinit() (ice_eswitch.c:330)
+            -> cancel_delayed_work_sync / destroy_workqueue / rtnl_lock()
+
+  Meanwhile, br_offloads->update_work runs on br_offloads->wq:
+  ice_eswitch_br_update_work() (ice_eswitch_br.c:1276)
+  -> ice_eswitch_br_update() (ice_eswitch_br.c:1254, :1282)
+    -> rtnl_lock() (ice_eswitch_br.c:1262)
+
+There are two interlocking inversions here:
+1) devl_lock(devlink) vs pf->vfs.table_lock:
+   ice_tear_down_devlink_rate_tree() takes devl_lock -> vfs.table_lock,
+   whereas ice_ena_vfs() and ice_free_vfs() take vfs.table_lock ->
+   devl_lock.
+2) rtnl_mutex vs pf->vfs.table_lock / devl_lock / br_offloads->wq:
+   ndo_setup_tc / DCBNL hold rtnl_mutex while calling
+   ice_tear_down_devlink_rate_tree(), whereas VF enable/free paths hold
+   vfs.table_lock and devl_lock while synchronously flushing
+   br_offloads->update_work (which takes rtnl_lock()) and calling
+   rtnl_lock() directly in ice_eswitch_br_offloads_deinit().
+
+3. Questions and possible fix directions
+----------------------------------------
+Before proposing a patch, could maintainers clarify the intended lock
+ordering across rtnl_mutex, devl_lock(devlink), and pf->vfs.table_lock?
+
+Possible directions:
+1) Enforce a consistent order where devl_lock(devlink) (and rtnl_mutex,
+   when needed) is always taken outside pf->vfs.table_lock, or avoid
+   holding pf->vfs.table_lock across ice_eswitch_attach_vf() /
+   ice_eswitch_detach_vf() / ice_eswitch_br_offloads_deinit() (for
+   instance, by using VF references or moving switchdev representor
+   attach/detach and bridge offload teardown outside vfs.table_lock).
+2) In ice_tear_down_devlink_rate_tree(), check whether devl_lock()
+   must wrap pf->vfs.table_lock or whether VF rate leaves can be
+   collected or detached under an ordering compatible with SR-IOV
+   setup/teardown, and ensure rtnl_mutex is not nested inside
+   devl_lock / vfs.table_lock during ice_eswitch_br_offloads_deinit().
+
+I have not reproduced this on hardware; it was found by code
+inspection against v7.4-rc4. Any guidance on the preferred locking
+hierarchy would be appreciated.
+
+Thanks.
+
