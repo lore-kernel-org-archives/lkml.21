@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851462;
-	b=uHAeQiojDw0tLp5N+mMd4XZyGZsj5EJn7vkaMvuU4LJEmQgqJZnBtre1JmWCE1AJWbGh
-	 bls7FGC+mGn/kJKD3YO/gqsgI413Ea/+lcAPuBd81PRxrkApgEtZWomJzAJgcS3dXCrRG
-	 +nCoUGdwGy2+AXupcErjH7JgQyR/kwkXIuHgXZ0F16FBUucRTOlKmS4uqbyDLwYy9FPCF
-	 NadmwNKG+KV8LX4no2lw3S24dmdYG1A47VJZdIIFWJK8cRoYB+YMQgQxwUhw4QmuxUsGw
-	 LkQX+ECPO6jW8mcSowVD0+iWHN7v5a/lKTWx55QxlF3gq3th7SHqSYKFUoB+BDgVciQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851462;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797851470;
+	b=2dIiMbHQRj5pV1eKZRFchgYGUlzijaBOWzndomi6iedKGYtpqxzwQktldljLXCvmiQ6H
+	 f1cJnItvJQFLmEjaP/X3muTg9LU3+bjEcqxlh9fBor+V+p8uwavf93a5T0eX0p7uO7VcH
+	 vNc39V7JuKoe5vycDziHtNrpdKitt2+3ZC2kA22/BPbzh6IdqXc5TlKDvbjiVwYe1I55U
+	 1TjcN3Q8PQHPdjJ+k3QiDrjlo4KNBZSQjD9wn/WrHdDF+qGMWBMiLPNL8aIgOvLZRxDNN
+	 jT23fiQeLFpoDqXtuOOXneHLi2jvRMMOUOZvF6SwHN4P/i7W+PCmbwQdXhTuMIuY9jg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
-	b=HZ4Uf18hnq1Lco9Dju0QAl4hhEV0krLaBEBqQ0r/0u8+fbLn8PiAXCKFByqPl5LmfnrR
-	 aBk4DH6+V2I124EXvjKRdA0p/ZgNn0xdWa8BBs9SUUWe87gkroNWN6raM0lI3eldQfRDD
-	 UrwL8H32hCvDPbJFtPACoQLUO/HvXWFZXRlLvg+FcIfaRHvuDL0MuVjU+isQJhJJt1PzS
-	 SzU2oZHMFAhdWDzNYGxLHLfO6zOD1lW2xxcC/CDKfeo5Gu4XA15I0fq4GaYMs9cXMBP/R
-	 D1jLPoCNoEx4Eet0aZb+Tg8zZgcqZ5W2fG32Ur8UvfASdfHcl/IfVYhTljhgtTp/UhQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oZkhLjLA;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Cnx5yprwUSDX2h1yXwAAFQx/wekVE60VPGeKZlrIcGE=;
+	b=FWG20awRxKf4axRalFOnClVYBncWnttCx2g4Q7J+I4VZ1C4R23Dh/BSn6NoCHb4zeKia
+	 AWBHlJtulQ8XxR7BMtWmaEHK+cgIUeCDpdfWy95d6FkA3AVHhFzcIqA7VhkNyb2PHhY7A
+	 9XqeStwhaZRjb5K4XPKJBCNCm2/0XmrDUQp2koLmK8R/UW2cTZd4aK7EgrhzZueiOBHcv
+	 5jXebmRu507kyDa3oqFTe6nLJJVl6cdte79Hpz8x0qH47t9pid6H2/G2NPPtw/abNLY0T
+	 j8h0sna7eN0VDbhSnnzDuCnwgF9cRzomjj0ck3nKc/2zt6rGqPkE27JevCD06crUuXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=HW8W3I5G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C69606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C69606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CD2606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2CD2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oZkhLjLA
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c56c646b924so351442066b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:11:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=HW8W3I5G
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5690bc00e9so709874766b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:11:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797851468; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IM6z84bZqeKD2B0WzDJ4gsYImqHf57POV4pUo/afSeyvyQ1kbHNOrobrgEOpDWX9v7
+         eIpSnR8klGzD9kQyzO+potUGskldxAs9PTEzNkMehHRhH2rB89hEkB79DdvCte4nE7h1
+         jIMaIL6Txf3JMKqbM/pN4EzcKoTCkqMLTMs55YCz6R4quvG7H1ZoLkQ21OzbfM5U4Gdl
+         7dJKYRZ5Z3BtYkDvHcIT17+7cahtri9kVv5TaLA6MxnrRSXQ3eLa4W3aU7tB5NPiJBtM
+         yZOPv6u0lVEfX9gB+bh+58ttdqUd8Ty5p4YvmIKUYFlxkWx2fa28z/a8fULj+Wzsy0v2
+         AKbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Cnx5yprwUSDX2h1yXwAAFQx/wekVE60VPGeKZlrIcGE=;
+        fh=e26oMqaPV+zcDgokxoyx2dX8oQs3qMWq4gLg7+XR8Hk=;
+        b=j6QdYkMa6QOzyRvMFV0jaKhZCSZXNqNWWDr9wgGeU/6Q7yZjPyjzzNxy1Xehq5AEi3
+         iTrdtVdmHrBNJUAlQksjfQFbAUCHDlz9N5Vf660LiHteDAgnORj6VdCtzGS3K/vFKvjI
+         iNM3v1zM6TPz4eC3xR/dZMrxGNybToABCpGVp3NeKhI9P/lPJQSq9hbtBhNXDtaDdB6T
+         DoDXje6K5iMyN6U/bny9I68/uTxdt6aG86256bSX3MTX9AKCtE2M7TkPafSJpggT/z1o
+         gUr76XENvoeOwkJtrY07bY+rvNfnjT+AqwNNbkDF5qsXLgHv06hK/dxXn41v2AVydCQz
+         pYOA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797851460; x=1798456260; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
-        b=oZkhLjLAHvGkCX4if0L1C2oDwqE5J+jMCf7UBgEv0gtm04MiyRck3zXCsfElA3b61I
-         oBUmopjqnejdKcQioNcTzEKc5QVN2simUaUZ3MR3WfghKKlmgidunP8YyDYYu3L+sLGP
-         018wv+mY93H7Ag/Jk4JpyBSqGUYpsvMkRwvntEIm92I//rC4IFlwBEY+oEk0l05NTssq
-         VjMYurEfJFU9NfKMDLShaLABKJkJwE27X66SNMPlMzxTK7vVWIiaIHlLhXqQYCDsdal3
-         buhlQXdGYAeR7r9JK1HEq9dbxRP7aymIDuKkpyCyl5w76CcSAcSdDWnXoOOVRRAUn9Xg
-         nUaQ==
+        d=flipper.net; s=google; t=1797851468; x=1798456268; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Cnx5yprwUSDX2h1yXwAAFQx/wekVE60VPGeKZlrIcGE=;
+        b=HW8W3I5GQPN7gl/cwM6In2o/CBD6Wc12TITZCjULMR0/zeGDZSWDKX8r1kLsfXOQLt
+         bE+NiaPvNLjUmmB8ps8h5qSLZgKMhCItW8AMYYivjEGYBa/S7g9f5DzTfr8WjX2ncWqZ
+         YL+FNfrSp0eMGC2ruiWxK0JWGyBXYCREVXBhA8ej/VnQTeSt2EzBszHpH/jqdRogD1pf
+         1WEN4TP1lte5q39Qj9GHsTpa3JrzYldjln6EttctChTtkSAfxw8DO+F4OEixZxB6puzX
+         Wn5N3HpOR8Z6ZNVdfGqvaf1WqXqxMp7/Rwm/EwYviDgsp0TXpc5OMLZ44JJ6x8i8sLYu
+         Avew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797851460; x=1798456260;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
-        b=cno0HJZnFVf3p/DmXY0vnMB/LC9lsERjf2wWP1BlPVG4nrdyz8r3yFdSfYyLxPRkML
-         /XePbuImuEd5r28Yp5vqASbWgVp2NiwGdSv40kzD2cbafUxV8D9dwLyCFwqXZ7RZ1HKY
-         K7V14/ep9oZE1XO/WWOi4UAYEYvXHBsmospJuD/hTOqHXBN90B/bNJFBYcEsQVDmnn37
-         CpbkKewVOOFDBZ3wsNEXpFFSIamuGHeT+xcbzgeR//gqr/CBXDJkbE2akNuIVgk5ADar
-         Zasqwcm3aVtSPpmySh/CVGW3XUq6Ra2lc261CF9mrx3MBALMKbS5UsCtq7WtVKQdHjJO
-         ngSg==
-X-Forwarded-Encrypted: i=1; AL+hErGZA7w8gDr35K1r6RMg6fnn4OhZWViALmbGqX0Avtl0viG65Do01p6/IgOyCs+FlajGGe3YIrm0Mc7P9/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUk7W+DEvt5FE2ta4x+qRHvcNlGPOKuTKiZzijGsY9tH5O2ibC
-	nXAKlCSsca+Q4VK7Gw3FrUG9cb6wl3B+UphkruFuCIGD+QLUnYmU/XqjAOXJNXgcgyM=
-X-Gm-Gg: AZFdTZddO2DVywP5krXat/SdcUem0CKEpyOHCjCX3sYGQvt8Va/SEo6f0cpP3qMCx3J
-	bkLnqVbQeCakCEXLoQ0aiqfHIr2pgKoP2/uMbabig3y+0yRhm74V22+vpsGliZZmHyLhQ8hI5ec
-	G+opiufD+9az2OFs6HtMBvDZaTaX76/lGP554x5pWthyNVea+T8K6NH83st7ASmwf5nU0XZqaj7
-	yo5JCVs1bs5YbD7J1w67p+0xPqEXG14/0qS9usImGnHAj2kTPDndnHRTajXKl0wIQLIEn3fAcu8
-	iEUHtyRLjoztzqfFAEcNZqAq+mV5cwABaKh2eUgZ7zpr2IQL2kxj39YaS6c6I8pWH3/fPCUhJWw
-	auXYxKXSBYray5i29VY43EyakyBGehq9Ubp9uHiO12uungnKyjH7beN/5EMfIP77J4AFEzkOlTq
-	ij7D84jkS4WSvVZJYCqTlVQJtUjKNQYpTobY+BmbE8GlU0G0V9jCcUKLrIlvf8mskiT862518js
-	6fSVys+7W3dYkl5calTDQ1wHUYMcq0uFPDFprg24MSKVAM4fdZ32Muah1/BZEQTx+d3unzllBse
-	+qXBOBYzLgBQ8ttB80ucLriSQ28SiUruungTuQyvS4NSnx31lDU3r0fyL8torSR+dAtvGVwAzR6
-	G2GD1RpAa0JtBQifNyzQcc3UoMAYE0dPKbiH7rKu7ydrr2JguodKwxicn/Jd+A9JQAejEPnlCD8
-	MzcEdKzso=
-X-Received: by 2002:a17:906:8e17:b0:c50:5d6f:df2 with SMTP id a640c23a62f3a-c599c7693dcmr430935066b.45.1797851460052;
-        Mon, 21 Dec 2026 03:11:00 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098690sm5299695b3a.2.2026.12.21.03.10.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 03:10:59 -0800 (PST)
-Message-ID: <3a3b6606-c3c9-4d47-9b28-a970c1f7ff58@clyso.com>
-Date: Mon, 21 Dec 2026 12:10:55 +0100
+        d=1e100.net; s=20260707; t=1797851468; x=1798456268;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cnx5yprwUSDX2h1yXwAAFQx/wekVE60VPGeKZlrIcGE=;
+        b=oX0HCTiLiL5bQz+WztHgH5Db5+hGgv9skSNakVBW2Vpko+QRyUCjP/y4T4yDuIC4HF
+         gwuOCeAhRZcqsLr1YHzgpVABSIW/esFu44zKzCwXT6ZTpwInhTfxr0zR9mM+ssjssBsV
+         PZX42+xMXtejtB+RrvAtlFxIF8JJzOD2gjQeA9u9coibsl5qVawuUbfxxqbhZoVvqUZV
+         ptjhItsyhUFmw3BeE0JY377czM2KVvhy0evJRwwnpStd13N/CKQWebp4dH97W653ajJk
+         ykKrquH3B1NsQdksz0d3W+GL9q4L83tz3fLMehRcNHEJwQBHbN/lqyQEP84Kp08FX6UQ
+         To/Q==
+X-Forwarded-Encrypted: i=1; AL+hErE7N3lKclGzf1eDWUSQakphackE7sBEHuxNsl0GVe7wLP4FN52OmgBwhfqoy6eEAntFOf0Xbb/z2Qjff/A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGffdhpIyciAfdWJN6uDBPwQLAefHOEl2hAWPGjBHVHXiaYDpuT
+	j1v7kKYFI484JL3yoQGEV0AFI3cw8zP1YyY9AeeAZKuwZeW3OT1O92qPsoxU8gIaoycavYu7wAO
+	q3/Mqq+1iX+gANzGewq4sUgrYAMiEROVKF739ihlMs0yQ9FVJt62W79w=
+X-Gm-Gg: AZFdTZe1cLk1+tYIbwIsUPsmiPJnonI5atOjtS/rNqvVo76NkEy4mONpMT+aMNxJMh5
+	kFm+lCBP9I2xwkVNj2qYxSAJ5IusVR+JYujkj9LYBc1F9auhK4wuX9bNfXMaMCv+FexuRLu4thx
+	0A+HWPDClN3/sVO1WlCYDnUu+qnbkVfTj/2kwqDmUbX4woPUAdBrBLJ3JKRxyLQA64Xir2ATmgE
+	RsUttMfCgP2zmoTSroBZGIhgQeAfpA3icYz2X5Sgp9942xi0KhxxkDsRk9cht6YONXkXSl/KMT3
+	nd1Oh5co+Jkvs1ATQlMBv9hUtFOGoRLHZ0w2XWhvX6ZLMDazJx+UJUMBm977bKtefshMnjUKbtU
+	sBkC8PTf8ZmjL25vjiMtTkOt3xuGQ1b0rrDO/BmzecfXrkXE2lLILo0XKqyZt4xSD0CilNiQLzo
+	s2+uieW02uxoDV
+X-Received: by 2002:a17:907:2d23:b0:c46:8063:220c with SMTP id
+ a640c23a62f3a-c599c684babmr378661266b.11.1797851468133; Mon, 21 Dec 2026
+ 03:11:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,87 +105,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] ceph: fixes for session teardown and request resend
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
- <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
- <20261218161629.4034173-1-amarkuze@redhat.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261218161629.4034173-1-amarkuze@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
+ <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
+ <CAKTNdwF2homhdaYdq85713LKsj2aDy0GyOp+61p2rj0UR_xkSg@mail.gmail.com> <47583e7a-1f62-4dd0-9b5c-987d510ef45a@rock-chips.com>
+In-Reply-To: <47583e7a-1f62-4dd0-9b5c-987d510ef45a@rock-chips.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Mon, 21 Dec 2026 15:10:59 +0400
+X-Gm-Features: Aa3M54rVfkq2oASlsvVRIL7f7EMjE2kfxU0zVrZTcQ6xO0sEc3AR1A8SA11Z7CY
+Message-ID: <CAKTNdwHCM+xQ885XHnayRF1hm=J79migUtbrAb_PEVNFuKncDA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] drm/rockchip: vop2: Add get_dclk_rate callback
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>, 
+	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Alex,
+On Sun, Dec 20, 2026 at 11:41=E2=80=AFAM Chaoyi Chen <chaoyi.chen@rock-chip=
+s.com> wrote:
+>
+> Hi Alexy,
+>
+> On 12/20/2026 12:27 PM, Alexey Charkov wrote:
+> > Hi Chaoyi,
+> >
+> > On Sat, Dec 19, 2026 at 11:33=E2=80=AFAM Chaoyi Chen <kernel@airkyi.com=
+> wrote:
+> >>
+> >> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> >>
+> >> Add a get_dclk_rate() operation so each VOP2 variant can calculate
+> >> its dclk rate separately from setup_intf_mux().
+> >>
+> >> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> >> ---
+> >>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  2 ++
+> >>  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 44 +++++++++++++++++++=
++++++----
+> >>  2 files changed, 41 insertions(+), 5 deletions(-)
+> >>
+> >> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gp=
+u/drm/rockchip/rockchip_drm_vop2.h
+> >> index 1c2d7d97a6c2..a2909896ab28 100644
+> >> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+> >> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+> >> @@ -270,6 +270,8 @@ struct vop2_video_port {
+> >>   * implement the proper behaviour of different variants.
+> >>   */
+> >>  struct vop2_ops {
+> >> +       unsigned long (*get_dclk_rate)(struct vop2_video_port *vp, int=
+ ep_id,
+> >> +                                      struct drm_crtc_state *crtc_sta=
+te);
+> >>         unsigned long (*setup_intf_mux)(struct vop2_video_port *vp, in=
+t ep_id, u32 polflags);
+> >>         void (*setup_bg_dly)(struct vop2_video_port *vp);
+> >>         void (*setup_overlay)(struct vop2_video_port *vp);
+> >> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gp=
+u/drm/rockchip/rockchip_vop2_reg.c
+> >> index c44648e1bc0d..d17bfa54b516 100644
+> >> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> >> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> >> @@ -1564,13 +1564,13 @@ static unsigned long rk3588_calc_dclk(unsigned=
+ long child_clk, unsigned long max
+> >>   * DSI: mipi_pixclk <=3D dclk_out <=3D dclk_core
+> >>   */
+> >>  static unsigned long rk3588_calc_cru_cfg(struct vop2_video_port *vp, =
+int id,
+> >> +                                        struct drm_crtc_state *crtc_s=
+tate,
+> >>                                          int *dclk_core_div, int *dclk=
+_out_div,
+> >>                                          int *if_pixclk_div, int *if_d=
+clk_div)
+> >>  {
+> >>         struct vop2 *vop2 =3D vp->vop2;
+> >> -       struct drm_crtc *crtc =3D &vp->crtc;
+> >> -       struct drm_display_mode *adjusted_mode =3D &crtc->state->adjus=
+ted_mode;
+> >> -       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state=
+(crtc->state);
+> >> +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjust=
+ed_mode;
+> >> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state=
+(crtc_state);
+> >>         int output_mode =3D vcstate->output_mode;
+> >>         unsigned long v_pixclk =3D adjusted_mode->crtc_clock * 1000LL;=
+ /* video timing pixclk */
+> >>         unsigned long dclk_core_rate =3D v_pixclk >> 2;
+> >> @@ -1692,8 +1692,8 @@ static unsigned long rk3588_set_intf_mux(struct =
+vop2_video_port *vp, int id, u32
+> >>         unsigned long clock;
+> >>         u32 die, dip, div, vp_clk_div, val;
+> >>
+> >> -       clock =3D rk3588_calc_cru_cfg(vp, id, &dclk_core_div, &dclk_ou=
+t_div,
+> >> -                                   &if_pixclk_div, &if_dclk_div);
+> >> +       clock =3D rk3588_calc_cru_cfg(vp, id, vp->crtc.state, &dclk_co=
+re_div,
+> >> +                                   &dclk_out_div, &if_pixclk_div, &if=
+_dclk_div);
+> >>         if (!clock)
+> >>                 return 0;
+> >>
+> >> @@ -2483,19 +2483,53 @@ static void rk3576_vop2_setup_bg_dly(struct vo=
+p2_video_port *vp)
+> >>         vop2_vp_write(vp, RK3568_VP_PRE_SCAN_HTIMING, pre_scan_dly);
+> >>  }
+> >>
+> >> +static unsigned long rk3568_get_dclk_rate(struct vop2_video_port *vp,=
+ int ep_id,
+> >> +                                         struct drm_crtc_state *crtc_=
+state)
+> >> +{
+> >> +       return crtc_state->adjusted_mode.crtc_clock * 1000LL;
+> >> +}
+> >> +
+> >> +static unsigned long rk3576_get_dclk_rate(struct vop2_video_port *vp,=
+ int ep_id,
+> >> +                                         struct drm_crtc_state *crtc_=
+state)
+> >> +{
+> >> +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjust=
+ed_mode;
+> >> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state=
+(crtc_state);
+> >> +       int dclk_div;
+> >> +
+> >> +       if (vcstate->output_mode =3D=3D ROCKCHIP_OUT_MODE_YUV420 ||
+> >> +           adjusted_mode->crtc_clock > 600000)
+> >> +               dclk_div =3D 2;
+> >> +       else
+> >> +               dclk_div =3D 1;
+> >
+> > This looks like a behavior change on RK3576 - should it be a separate
+> > patch, so that this one can stay as a pure refactor?
+> >
+>
+> Oh really? I just copy these code from rk3576_set_intf_mux(), could you
+> please point out where the difference is?
 
-Thanks.  Both points reproduced here (KASAN kernel, two active MDSs plus 
-two standbys); v2 addresses them.
+Sorry, my bad, it's purely additive, so no behavior difference in the
+existing function. It might be worth reusing the new helper in
+rk3576_set_intf_mux though, to ensure that the two identical checks
+don't drift apart.
 
- > In 3/4, handle_forward() drops mdsc->mutex before logging
- > req->r_session->s_mds on a session mismatch. A reset can move the
- > request to a new session while the old forward is in dispatch. The
- > request reference doesn't pin that new session against another reset,
- > so the debug print can dereference freed memory. Please move the
- > doutc() before the unlock, as handle_reply() does for a mismatch.
-
-Right, fixed: v2 logs the mismatch before it drops mdsc->mutex.  This
-was the only req->r_session dereference the series adds after an
-unlock.
-
- > The closed-session case you mention in 4/4 can still leave the syscall
- > waiting even after the peer responds. If CLOSE aborts a request waiting
- > for a remote xlock, request_start() drops the same-rank retry while the
- > old request is still active. The lock ack then lets the MDS clean up
- > the aborted request without replying to either attempt.
- >
- > Please pair 4/4 with an MDS fix that queues the retry until the
- > detached, aborted request finishes, and document that dependency in
- > the resend patch.
-
-Agreed.  The MDS fix, "mds: run a retried client request once its
-aborted attempt is gone", queues the retry on the aborted request's
-waiting_for_finish and dispatches it once that request is cleaned up.
-The aborted attempt never got all its locks, so the operation cannot
-run twice.  I'll post it as a ceph PR; 4/4 now documents the
-dependency.  With a cross-rank rename whose peer rank was stopped
-during the reset, mv hung without the fix and returned 0 with it.
-
-One case is left, and 4/4 says so: if the session closes after the
-peer prepare was sent, request_kill() detaches the request without
-aborting it, so it completes without a reply and the retry is dropped.
-Queueing the retry would run the request twice there; that needs its
-own MDS change.
-
-Other changes in v2, from going over the series again:
-
-- Patch 1 also covers a session torn down while handle_cap_export(),
-   check_new_map() or an OPEN waited for s_mutex (KASAN use-after-free
-   in __cap_is_valid() and ceph_kick_flushing_caps(), or a CLOSED
-   session marked OPEN or RESTARTING again).
-- Patch 2 needs a second MDS fix, "mds: don't assert on a retried
-   create that opened an existing file": a resent O_CREAT open of an
-   existing file hits ceph_assert(created != inodeno_t()).  ceph-fuse
-   can hit it today.
-- 3/4 sets the cap ttl before it handles the replies it kept from
-   before the open.
-- 4/4 doesn't pin a resend to a stopping rank that closed the session
-   by itself, since it drops a new session open; a reset still keeps
-   the hint.
-- New patch 5: drop a session message or reply that comes after the
-   session was torn down (BUG_ON() in __unregister_session() on a
-   CLOSE, or sync(2) stuck on an unsafe reply).
-- New patch 6: take the MDS's message count on the first open of a
-   session; otherwise the MDS dropped our close ("old push seq 41 <
-   126").
-
-Each fix was tested with an injected delay that opens its window,
-against a control without the fix.  A 15-minute stress run (fsstress
-on two mounts, session resets, MDS failovers and pin flips) completed
-every request; without the series it hit "got corrupt reply" and tasks
-stuck in D state.
-
-Thanks,
-Xiubo
+Best regards,
+Alexey
