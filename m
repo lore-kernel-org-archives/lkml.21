@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871018;
-	b=nVjJhj3u5Z5fIaPArU8pYfrCm+SmpbOa9BDJt1wcIDRgp7fNsX7irxsS2j50U6uq/3Cw
-	 NOTfldUafHL7xXv54XA1thqFVa69u+tYzZYVSInDXoX5Mn21eKMHClPsKWeTWA9GhMlQ+
-	 42OhRB7vFYLWK+CRDXXKORheqzAN33A+6yStDPyFkSfJZngSlaeV1/DpPtqAbJurPUf21
-	 UYq8c5fgic5tCDTshtegS4wuJ8mabF1hY272wXXEttH1Vvcsjg6Q7qqGqPsYRvda9q6kF
-	 /yFSSR7S0AGzL5jbs9OGraAiUw7UxInsnuSDM92vSZLi4VNlRGrYwAvlphObhBLxKmg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871018;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WojfLGLppw6EOOxaBPGMWHPSkWnSgYymy/oZXsjBJjs=;
-	b=M8vDJL4UGYOFNNRDli3/fouX1/+x7vieUtTuziVL3H7L6wrjgM2wFKRCtukn3w9qCFJW
-	 2Gulij37WrwyWKHUb3p5J2BhKIAsix2zlyyjaXO9dElXrqm0/Q7pvyqNrtT4ueQn5Td7P
-	 k+ihpEnU6bm9egy7W9MwPDVBvDwAX4p96Y3/ryfaOEjgZpHd6D9JEckPj6ercSlRa/+3c
-	 w0tBWDw+xUftQsaCNm37m6wL0szg385n0nMe28nIdya4Y5qyutZOJBG0BIHQ6mpSgWd+x
-	 l4q9kWOAYc3Oh5FLfG1M7aJexWbY6xuA13EhCXKX+OMcY00ZRQwt9IIVkrp8OQPLMYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR64dUPx;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797871081;
+	b=JK8+DP5uMAUD66Hy6I0lolFnIDUMOT2hms6g2b38sX497tErkdPjc9kRVEC0p3RLZQ+g
+	 An8RLbuuuxCQFnMlg1e5kbyZESQx0WgYhTIYc7P9Ymb1xPrdcwPmCDZc2+Zau86P87END
+	 /GpXt/Ht4jWhGybyeMDK/+zbDgw9YKuX+59Jx73C7fqhwWcjLJm7LRM2LqfNIu086AyOu
+	 msMY/3ZduFcIMbfAb66fwCI7wgFOR4vROlr3jqy7BOZ5xiNK1O5XV2THmuBCNRM91yg0/
+	 q2DFssodkVjruN0l3tJ5bY+cbChCFaU8odvdyyh66y5JxKcEZaUM/9jWjmbhSMxTeww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871081;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ya4r4y3JvYfH/m6IICZ9j3Iief6V8HQ5ODuvCooYMhM=;
+	b=TN7bxbYPURuL/CYfjb6sexziY+PHGS6t68TTesxPrVkRA8WShHguCNgkMa5Er7swSFFH
+	 ilciIQM5EOylUM6fi4dJzUF/xRRMtfibKDtNXR7SQomhuDlgrX0sq6SLzky0JIx6y6hTk
+	 jIPQeClBwjfak6MnKO9+fU2Dz2GMc+LlZGE2oOe5+TsoqtcROz8bTVeeESAHon6o6hDS/
+	 +quL6WamYfrhFRfX8HjSoQDDSd/2mO3QZXCVS4W90w+AoZLIyALUV1cN6wXIQuR3lIYmT
+	 sLmxRA/4D7/bD4wfnIrNlu3OuThA2z5gSPaNLFszYffWxFZlI+kzAzPlKee43ct/12w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWoVLVJZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D01606A337;
-	Mon, 21 Dec 2026 16:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857BF606A31A;
+	Mon, 21 Dec 2026 16:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR64dUPx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A046B1F000D9;
-	Mon, 21 Dec 2026 16:36:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWoVLVJZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797871081;
+	b=BxFJQMeigP5DHmrYLuMlVQ1pMCtmzAkzHDwTv7grw9cFCN4OVPhPUkhXYPm9jEkamC3z
+	 aTpNaxr0HYOhE1Kh1yN5r5HEjWYmOFQQm9xXGG2YFYZ783Utbvs1Hc0GaCMyvcPLQjZXz
+	 YqXB3VTxq+fLx4hIwztaYRu0LXQNDefM5BrEwP4K2BwyAb6wvj06MOykTFkvufk+F/sXU
+	 aJKXO8zyKKHy5sA4vKeCt/NM4JMuBG/dlMdBVM62/yiMcOmaMQhhCHuLEIog7Bw48Xc99
+	 4yS9bjLhcPpzvhJJjYlzKkXc7fvAZZy5+G5265QNeBoaUINkQiGLHO1STCrXU43J3YQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797871081;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ya4r4y3JvYfH/m6IICZ9j3Iief6V8HQ5ODuvCooYMhM=;
+	b=hlt41apADtOzYdSl55udoWwza/AaOiXM2l7ka212SBXn5cl6NXwZBLEnKdPqdHc5y+tn
+	 6hz2yxVVZ4jxxL7ARQSXHsBNBGY1fDsKJ4qr1KzGsf4XHUvV/tHy2e1fHYlw8TOhrsVai
+	 MtW1wghJyEACF2x9MHfrGUlqmHwLyZWOXqynAf0mSB+RjKjfSPGrvCRHmS9WuS9pK5b86
+	 31UTXsHLcg5h0U+c0gXIbRx4AuXfTh4iw/iYQghD0EKd21vH4AVQS8XGV+pkSjB4KFpno
+	 NX8dr+sC9nFZzuhdNAnNzM2LCmnXqEQ7lmfnP0GN9TjKJaspVTIi+rxDknRFRtoE6WA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C66341F000DA;
+	Mon, 21 Dec 2026 16:38:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871018;
-	bh=WojfLGLppw6EOOxaBPGMWHPSkWnSgYymy/oZXsjBJjs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FR64dUPx67sbbV4tvbvZXqitMO4SHRsxqmA1mIaIFKcMLnyyoNEc7YEMkS2/W+H+X
-	 0ax+THQmSeZr0ScinPMfTRJfC8LI3hkQqtxZ3dOC8AngF6SQgNaHzHR2QFzfqFnNg7
-	 2W1l4BIbM/cWJu++SJBp59/zPphFM+q2HQZCGWwC3wPdADejzGFy2YuZtopVUfyrll
-	 euABEer4DIEcTvIBZ0nX1xq7pjdzrBIGUCjDU9wILONBk4AwLoio9YM/Z6JQ13jWTp
-	 IUivn2vJwb6y0pYdpNZ6BCpBpiHvLcdZf75JTCxOhNU/RrHfkg1/PBymX8hZQJ/fa7
-	 482EboNuyxZFA==
-Subject: Re: [PATCH net v10 3/5] igb: fix RTNL assertions when resuming from
- runtime suspend
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, jedrzej.jagielski@intel.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, sriram.yagnaraman@ericsson.com, kurt@linutronix.de,
- maciej.fijalkowski@intel.com, hkallweit1@gmail.com, joe@dama.to,
- rafael@kernel.org, sven.auhagen@voleatech.de, netdev@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
- stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 16:36:56 +0000
-Message-ID: <179787101620.3147.7680130264904124552@kernel.org>
-In-Reply-To: <20261217154909.2455384-4-antonio@mandelbit.com>
-References: <20261217154909.2455384-4-antonio@mandelbit.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797871081;
+	bh=Ya4r4y3JvYfH/m6IICZ9j3Iief6V8HQ5ODuvCooYMhM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oWoVLVJZrGVCQyoKIBAGq/QPHailsCBOuQHhqkR5nnW4ePBfDyQUgd7iNllmiHnM1
+	 tS6nXH45Ik9Mn/OUBQIcAeE7RaTjRZAxK/ZcmPmaSLsBK9XWoXxirkeaQrb0yn2Vii
+	 VIlv4sFcMERFLCEKORl28dsF9f/+sRURGNejyb3UBRcrIPom+8uPvw1x9b7erYU3Dp
+	 ijV+eXcr1cKIb0gezJD1ZleoJMl+UpoyYkiciv+Hfwdmo/TSV8wws+OJG+4O6boccT
+	 HFNRErIKyAxeulVRXDH1+yIZQqHf61ZSK4WI4WhgPG+uwAF7Y53cRUsiez2wIEPJZ+
+	 LAtscs1EioBzg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 532F25633E;
+	Mon, 21 Dec 2026 16:38:00 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Mon, 21 Dec 2026 16:34:59 +0000
+Subject: [PATCH v2 01/30] libceph: check for a new interval for a read sent
+ to a replica
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,251 +83,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-libceph-ec-direct-reads-pool-migration-v2-1-4de0cb4bf3e1@uk.ibm.com>
+References: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
+In-Reply-To: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alejandro Pacheco <ale@alepacheco.dev>, 
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871076; l=1430;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=bHkXlM79D5eyT341GFZHwpLpW/311IUuL/g+a8xHfmI=;
+ b=0LQWBWZn+xOeBjasDmZo3exSATYpaj+/4IrYp6LvTpO6d0s8oqMk3gG6Lxp1pnRzSbl4sGNUx
+ E6ssAIFjdUKD2iB4Dch0Uda/028SLUjKef73HCsuzXkDK9Uq7qRaUhc
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+An OSD drops a read that it got as a replica in an earlier interval, and
+the client has to send it again.  calc_target() looked for a new
+interval only for linger requests; any other request was resent when its
+acting set changed.  A read in flight to a replica when, say, the pool's
+min_size changed under the same acting set was never resent, and waited
+for a reply that would not come.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Check for a new interval for every request that was sent to a replica.
 
-- [Medium] igb: deferred NAPI linking breaks AF_XDP busy polling in
-  xsk_bind()
-- [Low] The comment and design of igb_rtnl_resume_task() rely on an
-  invariant that doesn't fully hold.
+Found and fixed with the help of Claude Code, an AI coding assistant.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a
-  deadlock that is still present at the end of the series.
+Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ net/ceph/osd_client.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---
-
-igb: fix RTNL assertions when resuming from runtime suspend
-
-A runtime resume doesn't hold RTNL, so this patch stops __igb_open() from
-setting the real queue counts and linking queues to NAPIs on that path.
-Both steps move to a new work item, igb_rtnl_resume_task(), which takes
-RTNL. Packets on stack queues the device no longer has are dropped in
-igb_xmit_frame(), and ASSERT_RTNL() moves from igb_write_rss_key() to
-igb_set_rxfh().
-
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 5aefc605a464a..8d6a0dee69e76 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-
-[ ... ]
-
-> @@ -4173,10 +4176,51 @@ static int igb_sw_init(struct igb_adapter *adapter)
->  	return 0;
->  }
->  
-> +static void igb_link_queue_napis(struct igb_adapter *adapter)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < adapter->num_q_vectors; i++)
-> +		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-> +}
-> +
-> +/* Some settings need RTNL, which isn't held when resuming from runtime
-> + * suspend: apply them from here instead, if the device is still up. Resume
-> + * it before taking RTNL, which a runtime suspend takes too; then no resume
-> + * or suspend can run until pm_runtime_put(). A failed resume is caught by
-> + * pm_runtime_get_sync(); there are no q_vectors after a system suspend or
-> + * shutdown that started after the runtime resume.
-> + */
-> +static void igb_rtnl_resume_task(struct work_struct *work)
-> +{
-> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
-> +						   rtnl_resume_task);
-> +	struct device *dev = &adapter->pdev->dev;
-> +
-> +	if (pm_runtime_get_sync(dev) < 0)
-> +		goto out;
-> +
-> +	rtnl_lock();
-> +	if (netif_running(adapter->netdev) && adapter->num_q_vectors) {
-> +		if (netif_set_real_num_queues(adapter->netdev,
-> +					      adapter->num_tx_queues,
-> +					      adapter->num_rx_queues))
-
-[Severity: Low]
-Does the "there are no q_vectors after a system suspend" part of the
-comment above hold for the whole system resume path?
-
-In __igb_resume() with rpm == false, igb_init_interrupt_scheme() runs
-before RTNL is taken, and rpm_lock is only taken for rpm == true:
-
-__igb_resume() {
-    ...
-	if (rpm)
-		mutex_lock(&adapter->rpm_lock);
-
-	if (igb_init_interrupt_scheme(adapter, true)) {
-    ...
-	if (!rpm)
-		rtnl_lock();
-    ...
-}
-
-igb_init_interrupt_scheme()->igb_set_interrupt_capability() then writes
-the fields this work reads, with no lock held. With VFs present and an
-MSI fallback, it also sleeps before it resets them:
-
-igb_set_interrupt_capability() {
-    ...
-	adapter->num_rx_queues = adapter->rss_queues;
-    ...
-	adapter->num_q_vectors = numvecs;
-    ...
-		pci_disable_sriov(adapter->pdev);
-		msleep(500);
-    ...
-	adapter->num_rx_queues = 1;
-	adapter->num_tx_queues = 1;
-	adapter->num_q_vectors = 1;
-    ...
-}
-
-Suppose an instance of this work gets past pm_runtime_get_sync() before
-a system suspend, for example one queued by the runtime resume at the
-start of system suspend, and is still waiting in rtnl_lock(). Nothing
-appears to cancel or flush it across the suspend. system_percpu_wq is
-not freezable, and __igb_shutdown() doesn't cancel the work.
-
-If it gets RTNL inside that window on resume, it would see netif_running()
-and a non-zero num_q_vectors. It would then pass counts that are being
-rewritten at the same time to netif_set_real_num_queues().
-
-Could that log a spurious "error setting real queue count", or briefly
-push an intermediate count (rss_queues before the MSI fallback) to the
-stack? The NAPI linking below looks safe, since __IGB_DOWN stays set
-until __igb_open() runs. The data race and the comment still look
-inaccurate.
-
-> +			netdev_err(adapter->netdev,
-> +				   "error setting real queue count\n");
-> +		/* PCI error recovery unlinks them, igb_up() links them again */
-> +		if (!test_bit(__IGB_DOWN, &adapter->state))
-> +			igb_link_queue_napis(adapter);
-> +	}
-> +	rtnl_unlock();
-> +out:
-> +	pm_runtime_put(dev);
-> +}
-
-[ ... ]
-
-> @@ -4292,7 +4337,7 @@ static int __igb_open(struct net_device *netdev, bool resuming)
->  
->  int igb_open(struct net_device *netdev)
->  {
-> -	return __igb_open(netdev, false);
-> +	return __igb_open(netdev, false, true);
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the RTNL vs runtime
-suspend deadlock is still there at the end of the series.
-
-igb_runtime_suspend()->__igb_shutdown() takes RTNL unconditionally
-while the device is RPM_SUSPENDING:
-
-__igb_shutdown() {
-    ...
-	rtnl_lock();
-	netif_device_detach(netdev);
-    ...
-}
-
-Meanwhile, several RTNL holders call pm_runtime_get_sync() on the same
-device:
-
-  igb_open()->__igb_open(resuming=false), e.g. from ip link set up
-  __dev_ethtool() in net/ethtool/ioctl.c
-  ethnl_ops_begin() in net/ethtool/netlink.c
-  igb_xdp(), added by "igb: resume the device before changing XDP or XSK
-  settings"
-
-A synchronous rpm_resume() waits with no timeout for RPM_SUSPENDING to
-end. The suspend callback is waiting for RTNL, so neither side can make
-progress. Can RTNL then stay held forever, hanging all network
-configuration on the system?
-
-This can happen with power/control set to auto and no link. Five seconds
-after igb_runtime_idle() schedules the suspend, a routine ethtool query
-from a network management daemon could hit the window.
-
-The commit "igb: resume the device before changing XDP or XSK settings"
-notes that this deadlock predates it and "needs a runtime suspend that
-doesn't take RTNL".
-
-v10 dropped "igb: don't wait for RTNL when runtime suspending" and keeps
-runtime suspend taking RTNL. The new work item avoids the inversion
-itself by taking its PM reference before RTNL, but the existing
-inversion is left as is. Is a follow-up planned for it?
-
-[ ... ]
-
-> @@ -4247,7 +4291,8 @@ static int __igb_open(struct net_device *netdev, bool resuming)
->  	for (i = 0; i < adapter->num_q_vectors; i++) {
->  		napi = &adapter->q_vector[i]->napi;
->  		napi_enable(napi);
-> -		igb_set_queue_napi(adapter, i, napi);
-> +		if (rtnl_held)
-> +			igb_set_queue_napi(adapter, i, napi);
->  	}
->  
->  	/* Clear any pending interrupts. */
-
-[Severity: Medium]
-Does moving the NAPI linking into igb_rtnl_resume_task() break busy
-polling for AF_XDP sockets bound while the device is runtime suspended?
-
-When an igb interface that is up goes into runtime suspend,
-__igb_shutdown() runs __igb_close() and igb_down(). igb_down() unlinks
-every queue with igb_set_queue_napi(adapter, i, NULL).
-
-Suppose userspace then binds a zero-copy AF_XDP socket. xsk_bind()
-takes rtnl_lock() and calls xp_assign_dev(), which reaches igb_xdp()
-through ndo_bpf(XDP_SETUP_XSK_POOL). igb_xdp() resumes the device with
-pm_runtime_get_sync(), so the resume runs as:
-
-  __igb_resume(dev, true)
-    __igb_open(netdev, true, false)
-      /* igb_set_queue_napi() skipped, rtnl_held is false */
-    schedule_work(&adapter->rtnl_resume_task)
-
-igb_xsk_pool_enable() and igb_txrx_ring_enable() don't link the queues
-either. The work item can't get RTNL until xsk_bind() releases it.
-
-Right after xp_assign_dev() returns, xsk_bind() checks the Rx queue:
-
-  rxq = __netif_get_rx_queue(dev, qid);
-  if (rxq->napi)
-      __sk_mark_napi_id_once(sk, rxq->napi->napi_id);
-
-At that point rxq->napi is still NULL, so sk->sk_napi_id stays 0.
-xsk_bind() is the only place that sets sk_napi_id for an XSK socket.
-sk_busy_loop() and xsk_no_wakeup() therefore never see a valid NAPI ID
-for the lifetime of that socket, even after the work item links the
-queues. Packets are still delivered, but the busy polling that
-b75a1dea500f was meant to enable silently stays off.
-
-The same thing happens if the bind lands after an asynchronous runtime
-resume but before the work item gets RTNL.
-
-The later patches in the series don't seem to change this. igb_xdp()
-already holds RTNL when it resumes the device. Could it link the queues
-itself after pm_runtime_get_sync()? Or is there a better place for the
-RTNL holders that resume the device to do it?
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 3de4da9f2aef..e52b5966179b 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -1678,7 +1678,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
+ 
+ 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+-	if (any_change &&
++	/* an OSD drops a read that it got as a replica in an earlier interval */
++	if ((any_change || t->used_replica) &&
+ 	    ceph_is_new_interval(&t->acting,
+ 				 &acting,
+ 				 &t->up,
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217154909.2455384-1-antonio%40mandelbit.com
+Git-155)
+
+
