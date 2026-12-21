@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838887;
-	b=Rq/YTEQ+zWducK0YoqC9PNdI/qU7UeS8AqHPHsP/ssSMmmDJk/XT5PXgsvmDI9lDH/B8
-	 1Ht7G0Fa8E5YpzHpCKxCdIIjjNijYy6tLHUou64Y3Fj7ue0EvbJN17QajyUIi/mC6EwVa
-	 WS0VBK0qonNJ/r2mTiJNUYvuI0h9iXx2mAo+9D0zqKbZauOBKJQ48qlSifcp2Td7Dj3tj
-	 y22do3ErZYBwLegWfAUo1eQh0vaaaLtnjjrinb7KirmT6/gyIZxnx51Y2R/kejq3s+bJF
-	 g+065IM5RB12m7nlzyDnPdRxYla+yt1fUYf5sIilHNvL/zis9+nEVs5XGMF2mBQqjGw==
+	t=1797838902;
+	b=1MDbvX91YhUyjEs2w5eZGB0QFHCSST3y+df/Dwz4L1kih58IRhSUa2vHlmsCnI5spvdM
+	 J/Fe4cGdcxydthUUuXyjWxcpIw1AE4IbDlizyT6PGmafVi9uLm/WebhQsLOkXXBhXV74l
+	 8Hx3lXQ9wcqLUX+GE0hq7wAGwHY/vpdy5S1JskacY32ZMHuVGn2S7NEWb7aErQblZhK02
+	 Fy8pxGzUnny3FAvupVyL5sbiLMuwG/JWk39HWNPBwtkO4zH9RYljezSNbQsVLy/3Qp1rw
+	 KrYbvOxRlZV9C2X+vO5PleyKspqekQVyrb/8n9I0qshyNfvnNbgTW5F67SAKkKu0qwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838887;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=KorS+5nzZDnfYBE9BkdqXYxVdyjaQSMbcOEWSJm5Xp4=;
-	b=LCQdDaBkI1lTmc36/n5CRqeLKWBNWCHtlgYy4WasC5rZZVjynGBlMGXaNZClW1V3Zy2m
-	 2ls+SfvJKtaqHyHidsUDd+4SrYQVpzOD2agWDXPKNJu9t/TLPs2vvzRsey3UISmoftFiY
-	 pELT3NgzOQGJ5VOPxGZxlB/o1d6+cR0tJtC2Xo0eZnRsOOxDwbdxnfBoVm6dSF9lJ1d5D
-	 Eb55K88JfOoeDD9z+dJ1veeNiQjd4Es4clHslBpoh13bPOV/T8q0uNP168fKlzxR9J8NP
-	 RIgXNWfXUZ4AAurNDCvR5C7Xj7t+1fq2DxMuuuW26hwY5aUg6hXTnNIubui74jvAi6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838902;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
+	b=IBbXygEtCWDhn3zartKlwxm1bOghvamoENAOGaa6AKCdw+kfHMYsSlT4t1osdLqJoqIW
+	 tHDQmtUo681pzhNUJryM+UjsvQz5qU3fTGWdY02MwfYlltnEbmceBPENKq6XB486c4pWY
+	 4AOfi4HeSKx/LK/0Qh0SVDGwsnPHyaSrVG41cLz3nGseeoWfgx2bSBK02PV1Y9ze+TF9T
+	 3UM5p9Q54JqlCRZRlpW9PkFELFhyiHAzGd7gNliAnEQpYw+24KjwVBuguPzKaGZz9tkZW
+	 KqINMx0gkISLPwL6wiO8m6FFAb/YGd/xdhcNaMeu+wby+HlingwvUv7gEHk7/hVKYcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWu75CK2;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E635606A33F;
-	Mon, 21 Dec 2026 07:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E635606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0E606A31A;
+	Mon, 21 Dec 2026 07:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWu75CK2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ko
-	rS+5nzZDnfYBE9BkdqXYxVdyjaQSMbcOEWSJm5Xp4=; b=GWu75CK2xMs5s1525v
-	9BMjmKf6AI/okzXSMgZ89Ggz6Ir1DS9joC78u1VkIJBSGPFG/XYLxLYoELwE9raE
-	uXEtIG78m567Fff5/6gV7vC9I9dHo+ztYzYm18SR2K1XcNGI7oWrpxDwYCk/UGMl
-	QumQY49DFJcOD00wV7qsTmWJg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD332QB2ChrsSpXPQ--.35475S2;
-	Mon, 21 Dec 2026 15:40:49 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] clk: renesas: r9a06g032: propagate clock registration errors
-Date: Mon, 21 Dec 2026 15:40:47 +0800
-Message-ID: <20261221074047.318653-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220130446.209560-1-zihengw03@163.com>
-References: <20261220130446.209560-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982EA1F000D9;
+	Mon, 21 Dec 2026 07:41:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797838902;
+	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g1GKj7maONuQTUUChglXp8MaCMzcjBDB8lAkVZu4rL17UozSZ8vWHRdU8GdIfn1xe
+	 r+4DtK7j+g6gQ0PCIcTtcwrzExo6vMViBQytBD02dmllqkvdHD3BjY3D3Xw/g7/3RU
+	 ofGxOn6ssp2qWm/XELIE0ltZXJ2JCaUGawmwjGNN1DBDihKECJ/Pc0b6cgxd7gArfG
+	 ponHs+0b9BlfFeLmVJmCWo3S+pz/iguhjlXJ7bPVD3U6bfX7V1a4sV7GmNwvIOmQ6Z
+	 Bt3+VHB3ywfhSLje8m8xu/Ai+L0vIYBVw9B8zmJQh62/Qe0mOBJPcoVOIbZbl4C5zx
+	 +hpYlus5mt8gA==
+Date: Mon, 21 Dec 2026 08:41:39 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <ayjVtBhhDXiFiv4e@monoceros>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261220115059.b3ca24f37e62f09c@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,166 +61,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD332QB2ChrsSpXPQ--.35475S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JF13GrWDuw4rKr1fGw45Wrg_yoW7CF47pa
-	1vgr15Aw4Yqr18uw4vyF1UCF95K3WrKFW8urWrJw1xZr1DXry8KF47XFy0vF98CrZ5u3yY
-	qa1UWa1UCrWDZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UtHUgUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QEba2so2AG2IwAA3T
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mvvhuatodbaedpe6"
+Content-Disposition: inline
+In-Reply-To: <20261220115059.b3ca24f37e62f09c@analog.com>
 
-r9a06g032_clocks_probe() stores each registered clock in
-clocks->data.clks[] and later passes clocks->data.clks[d->source - 1]
-directly to __clk_get_name(). While the four driver helpers
-r9a06g032_register_{gate,div,bitsel,dualgate}() return NULL on failure,
-clk_register_fixed_factor() (K_FFC) returns an ERR_PTR. Because
-__clk_get_name() only handles NULL and dereferences ERR_PTR values, a
-K_FFC registration failure crashes when a later child clock looks up
-its parent name.
 
-Returning NULL from the four helpers or propagating NULL verbatim into
-clocks->data.clks[] hides registration failures from DT consumers
-(of_clk_src_onecell_get() returns clocks->data.clks[idx] verbatim, and
-the clock core treats NULL as a valid 0-Hz dummy clock). In
-create_add_module_clock(), IS_ERR(NULL) is also false, so
-pm_clk_add_clk(dev, NULL) causes pm_clk_acquire() to fall back to
-clk_get(dev, NULL), binding DT clock index 0 while leaving the actual
-module clock unconfigured.
+--mvvhuatodbaedpe6
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+MIME-Version: 1.0
 
-Return ERR_PTR(-ENOMEM) on allocation failure and preserve the
-clk_register() error pointer in all four r9a06g032_register_*()
-helpers. Initialize clk to ERR_PTR(-EINVAL) in the probe loop. When
-d->source is non-zero, check IS_ERR_OR_NULL(parent) before calling
-__clk_get_name(parent); if the parent failed or is missing, propagate
-IS_ERR(parent) ? parent : ERR_PTR(-ENOENT) into
-clocks->data.clks[d->index] and skip registering the child clock.
+Hello,
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1,
-CONFIG_COMPILE_TEST=y, CONFIG_CLK_R9A06G032=y); not tested on real
-hardware.
+On Sun, Dec 20, 2026 at 11:50:59AM +0000, Nuno S=C3=A1 wrote:
+> On Fri, 18 Dec 2026 16:00:21 +0100, Alvin =C5=A0ipraga wrote:
+> > PWM chips' .ops calls are serialized through a per-chip lock in the
+> > core. If the chip advertises pwm_chip::atomic =3D true, an atomic_lock =
+of
+> > type spinlock_t is used. These locks were introduced in the blamed
+> > commit below.
+> >
+> > pwm_apply_atomic() may be called from any context, including hardirq.
+> > Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
+> > calls pwm_apply_atomic() from a hrtimer callback which - on
+> > non-PREEMPT_RT kernels - runs in hardirq context.
+> >
+> > pwm_apply_might_sleep() is basically the same function, except that it's
+> > not allowed to be called in atomic context and contains a might_sleep().
+> > Internally, both can call ops->apply(), wrapped with the equivalent of a
+> > spin_lock(&chip->atomic_lock).
+> >
+> > This situation can lead to a deadlock. Consider an atomic PWM chip with
+> > two channels, one consumed by a user (P) in process context, and the
+> > other by a user (Q) in hardirq context (like pwm-ir-tx):
+> >
+> >   (P) pwm_apply_might_sleep()
+> >   (P)   spin_lock(&chip->atomic_lock);
+> >         // IRQ fires for (Q) on the same CPU
+> >   (Q)     pwm_apply_atomic()
+> >   (Q)       spin_lock(&chip->atomic_lock); // deadlock
+> >
+> > The problem is that (P)'s spin_lock() didn't disable interrupts, so it
+> > got interrupted by (Q).
+> >
+> > There are other APIs besides pwm_apply_*() which lock in the same way,
+> > and for which the above scenario can be rephrased.
+> >
+> > With a synthetic reproducer in QEMU, lockdep rightly complains with:
+> >
+> >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+> >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+> >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atom=
+ic+0x35/0xb0
+> >   ...
+> >   locks held by pwm-dl/0/64: 1, on CPU#0:
+> >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply=
+_might_sleep+0x46/0xb0
 
-Fixes: 4c3d88526eba ("clk: renesas: Renesas R9A06G032 clock driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Changes in v3:
-- Return ERR_PTR(-ENOMEM) on allocation failure and the clk_register()
-  error pointer from all four r9a06g032_register_*() helpers instead of
-  NULL, and initialize clk to ERR_PTR(-EINVAL) in the probe loop.
-- Propagate IS_ERR(parent) ? parent : ERR_PTR(-ENOENT) instead of
-  copying NULL into skipped child slots, preventing dummy-clock exposure
-  and the pm_clk_add_clk(dev, NULL) -> clk_get(dev, NULL) fallback.
-- v2: https://lore.kernel.org/r/20261220130446.209560-1-zihengw03@163.com
+When you write about a synthetic reproducer, does that mean that you
+found the problem using some static checker or AI, or did that hit you
+"in real life"?
 
-Changes in v2:
-- Keep ERR_PTR values in clocks->data.clks[] instead of converting
-  K_FFC registration failures to NULL, and check parent validity before
-  calling __clk_get_name().
-- v1: https://lore.kernel.org/r/20261220093406.183318-1-zihengw03@163.com
+> > Fix this by using the spin_lock_irqsave() variant instead. While it can
+> > arguably lead to longer irqsoff periods triggered from process context,
+> > the underlying PWM chip is atomic anyway, so it should be relatively
+> > brisk in its ->apply() op and the impact should be quite minimal.
+> >
+> > On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
+> > doesn't disable interrupts there (it's exactly the same as spin_lock()).
 
- drivers/clk/renesas/r9a06g032-clocks.c | 35 ++++++++++++++++++++++------------
- 1 file changed, 23 insertions(+), 12 deletions(-)
+So on PREEMPT_RT there is no issue, or on PREEMPT_RT this patch doesn't
+help? I think it's the former, right?
 
-diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
-index 871a915c24b8..b4fad20dd74a 100644
---- a/drivers/clk/renesas/r9a06g032-clocks.c
-+++ b/drivers/clk/renesas/r9a06g032-clocks.c
-@@ -893,7 +893,7 @@ r9a06g032_register_gate(struct r9a06g032_priv *clocks,
- 
- 	g = kzalloc_obj(*g);
- 	if (!g)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	init.name = desc->name;
- 	init.ops = &r9a06g032_clk_gate_ops;
-@@ -919,7 +919,7 @@ r9a06g032_register_gate(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &g->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(g);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1065,7 +1065,7 @@ r9a06g032_register_div(struct r9a06g032_priv *clocks,
- 
- 	div = kzalloc_obj(*div);
- 	if (!div)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	init.name = desc->name;
- 	init.ops = &r9a06g032_clk_div_ops;
-@@ -1088,7 +1088,7 @@ r9a06g032_register_div(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &div->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(div);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1151,7 +1151,7 @@ r9a06g032_register_bitsel(struct r9a06g032_priv *clocks,
- 	/* allocate the gate */
- 	g = kzalloc_obj(*g);
- 	if (!g)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	names[0] = parent_name;
- 	names[1] = "clk_pll_usb";
-@@ -1170,7 +1170,7 @@ r9a06g032_register_bitsel(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &g->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(g);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1241,7 +1241,7 @@ r9a06g032_register_dualgate(struct r9a06g032_priv *clocks,
- 	/* allocate the gate */
- 	g = kzalloc_obj(*g);
- 	if (!g)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 	g->clocks = clocks;
- 	g->index = desc->index;
- 	g->selector = sel;
-@@ -1269,7 +1269,7 @@ r9a06g032_register_dualgate(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &g->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(g);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1353,10 +1353,21 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
- 
- 	for (i = 0; i < ARRAY_SIZE(r9a06g032_clocks); ++i) {
- 		const struct r9a06g032_clkdesc *d = &r9a06g032_clocks[i];
--		const char *parent_name = d->source ?
--			__clk_get_name(clocks->data.clks[d->source - 1]) :
--			__clk_get_name(mclk);
--		struct clk *clk = NULL;
-+		const char *parent_name;
-+		struct clk *clk = ERR_PTR(-EINVAL);
-+
-+		if (d->source) {
-+			struct clk *parent = clocks->data.clks[d->source - 1];
-+
-+			if (IS_ERR_OR_NULL(parent)) {
-+				clocks->data.clks[d->index] =
-+					IS_ERR(parent) ? parent : ERR_PTR(-ENOENT);
-+				continue;
-+			}
-+			parent_name = __clk_get_name(parent);
-+		} else {
-+			parent_name = __clk_get_name(mclk);
-+		}
- 
- 		switch (d->type) {
- 		case K_FFC:
+> > Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
+> > Signed-off-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
+> > ---
+>=20
+> IIRC, we should have ways to see if we're already in IRQ (or user) contex=
+t so we
+> could, in theory, decide what API to use based on that. But likely not
+> worth the trouble. So...
 
+I think you cannot. (P) above runs in user context and so would choose
+the non-irqsave variant yielding exactly the deadlock this patch should
+fix.
+
+Best regards
+Uwe
+
+--mvvhuatodbaedpe6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso2CgACgkQj4D7WH0S
+/k6vLQf/a7fYdq51fzGQLRTyaLKohH00xpg6D+w8YvGtFBJPSx661Kj53gWMahzl
+tcYweb63NNKcKc+FFMrT/fPCpiaUk6qGfmiEHp7kBgeomXRjbnHSGkpq7r4vNZn0
+OzcC8arB1ppLE7760iVSgmrmrj3fDplkmgeyLOwYao1OAefRgG92ROvERsP3xiUk
+s/n13uncft7y/ZwiqxcShdzz5NsuKHtF6GZV3S81FsEuwS20H9oVRGy9KTYxwTQX
+ZJWuKtw4MYdFQVV521zvMhHN3zVIr9qm+/flDEkz3v/YHBFyBZIUWHHHH1o3wSTM
+xDHBPsPO7rYyOYYcuNMS0HlF6D5ITA==
+=PfEJ
+-----END PGP SIGNATURE-----
+
+--mvvhuatodbaedpe6--
