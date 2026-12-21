@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874954;
-	b=GiVS6OSLLcH8ja6+JZ82rTgu6L5mZWlg6+dOeTTYG56lCmPORDhgwOu298Gmjm1zDlgv
-	 +V90DLJQi6KwW0AhVdGjym65TTOW0JJbf8czbaGgJyduBu+cgGMh60P9jXjJQfHfAS75Y
-	 yBe6kSewq4vety3oBt+7AXuZsJRSyuKN8V7VnRA/6wLMO0so/7SFMTwxoPhKwazT65dng
-	 w9/kxscEVpADLvYyiVAOhoB5hHOpHIj9Ic9MycviTO3eOT7lOG1VOjdGElgvS2BKn1ZDW
-	 kFjmtzKQPQCuWuLkQI3EmdFgRsTPCZ34dCd647Qn56Fm3eW6cHgvC7D0dZofOudzrpA==
+	t=1797874951;
+	b=b73PkhqXSn+oby8hG87IJVEGhNeS5GFiIS6qW1zHjDxkxsjjRngfXj53G2cJysrjXvt3
+	 xfMZGS2sZ+5rN5gOvTCzQsukw9VRovY+cbMOH+PMheJfmLA+nyOFSdYAxJneY9vSwgASF
+	 xEjh8S81XgaMB6R6K/7p2ilZPThtzVhkEmkQG8rwohd/TjB4Z4Pv5MwQFesweyuAk68A2
+	 /GH9dPwUpCvSGP8p/foUMFH1+/lP2LfZfUFbMsnfNGLofHJAMNmyBY1/HMSdqnon2eCMq
+	 PKFTPkb/PIz/OyaA0DKGVAAW9S8J8D+QbogZ7I720rgnRsDD1s0wkX00xNYsW2ciO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=qCGSQBwTPfZ4IH1dPwk4+qu/2omI4vKFiz3q8jkp0cw=;
-	b=nzf1L4iYIEK/8l+UJzveJ8po5ReAy7G2qLLlp6YbbHQX/TwR293kY+81bZ8cemjzVaF1
-	 9FhtvBQ2/ZgXJcU6rqAI54qSBOPVyvdqqctExZ28VR+kczjCoLZfCp5vZAJ3me3MZeaQn
-	 3wIyL7FpSzYMLYQegzeIg9XeHqqaSQkGYhwM0cdpVbws/hnBsbqGR16r3mf0/K8eTD9pG
-	 VbGnld4hioZF/hiwaekiZWY4Qw4AWTwMiILYsZihIlm7m82gmsCDyGIBa71F2Daa6adJ8
-	 QrqPllpfTyIwscRS/24eDK1IY9OBh73HsnkWYZrtQypAaH+QPPPGCLc8FtJrYgJ57LQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
+	b=mN/3DC06sgALdWYADfE4U6u3Piq8w1BJtLQZiFzSyb6bDAbE8VUdd1QuGHyf/6TMqkMv
+	 8hgY6AXYlMF230sRBoNAhanbToZhBJwlDrdvcivNx5rWjXzbVHt+9chxAqWRLcqeJQzJ5
+	 jbRRvRLYNoI7xvY8Z0QOSlTD4RNlHtbek9d0nioHMs8SL02u16SaDFA7RlB1reHOVTDkR
+	 mSsebDInpWwLcX+QXXvF8ZjUdj3//rYDuL53HoPuvQAj/0CwgucJ6RwMxUnypaL3un1Yh
+	 6pMIWL3/8q3pJ8odDDQhxNIGGHsLG+AFvzZhdbiAtSgo6cdw2FnzcsVp9CMB9ROQHhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K32Yki0J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8218461673C4;
-	Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1818F6166491;
+	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K32Yki0J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0321F000DA;
-	Mon, 21 Dec 2026 17:42:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286F1F000DE;
+	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874954;
-	bh=qCGSQBwTPfZ4IH1dPwk4+qu/2omI4vKFiz3q8jkp0cw=;
+	s=k20260515; t=1797874950;
+	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K32Yki0Jm3n5j82YgmXpvGtusLzzb8QN0vrebZYZRtYOReNJaUfMj5m9Tf24whJd2
-	 Dm1hQvAgoF2FVyxz+J6SyQPZoTtAxdts0i0uBEXVHOJTDZn51rNgFNOEvNFpwUdZh+
-	 uL0WxISR15q3uKilJFlfglSTsJ1QJBCGMv2UpLBo7AFWh4G2DwU0W7dxh1O7g6E3yg
-	 47Uib8mwWg3IF5YrJ751DvazZDP4Z+2nidQGq4BCzrzYklxFV+7CFmvQ8Mq+DYikuH
-	 VP0ZSzBtpwgFAhuELUPYeupUHnTIAL5lG9CVBkZkoOdpoEwqD/lqPLmYbXpr1BdAXz
-	 WIVS4zrPi5r6g==
+	b=dVqhtYWYazIcayemS4Z2kLyY65AGLXVWSYOXt8zsux/q1M1x9Eo62BkWpTYjg2PGw
+	 OWEow1GUJsQ5XI0fegRQI42iaxsAVko/gPbC9E6W+OzrGtipo3XfFmTNM+AeY1K/60
+	 iMwb1ukzsIWYCe04NyvbKUFqxUyycJfBhFTqxOV34+9i1nHV5+XdsxEJ+TUp/fdF6g
+	 alRD4zlTfE8DjuYofapaCGY4jk8U1XseaZpoVzH5KpFTZrfOUuUD2fXgRB/Bj7hNW2
+	 BJwnlbbOki1G3JSK+rLCCI0/tBs9mhP5DYQsGMjPqZcLfztgZfFzP4GyKG95swSQzl
+	 NJ2WzTY9+Cj+Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zqiang <qiang.zhang@linux.dev>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	dave@stgolabs.net,
-	josh@joshtriplett.org,
-	frederic@kernel.org,
-	quic_neeraju@quicinc.com,
-	linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] rcutorture: Synchronously wait for all rcu_torture_irq() callbacks to complete
-Date: Mon, 21 Dec 2026 12:04:33 -0500
-Message-ID: <20261221171316.1184659-958-sashal@kernel.org>
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/bpf: Don't cast a pointer to .bss in arena_htab_asm
+Date: Mon, 21 Dec 2026 12:04:31 -0500
+Message-ID: <20261221171316.1184659-956-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,250 +69,309 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zqiang <qiang.zhang@linux.dev>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 704e59c721d9156201705860c5d0a5e85415f8cc ]
+[ Upstream commit fcda8096dc5d9cabe86a5bab7fa514d01b5011a7 ]
 
-The rcu_torture_reader() drives RCU readers from interrupt context via
-smp_call_function_single(cpu, rcu_torture_irq, NULL, 0) with wait=0, to
-runs rcu_torture_irq() on a remote CPU. this is async, nothing waits for
-the remote handler to run.
+arena_htab_asm is arena_htab.c with BPF_ARENA_FORCE_ASM. In this variant
+__arena has no address space, so arr1 is in .bss, and cast_kern() is a real
+insn. cast_kern(arr) turns the pointer to .bss into an offset in the arena.
+Each of the 100000 stores to arr[i] faults, and the fault handler of the
+arena skips it.
 
-On shutdown, torture_stop_kthread() only waits for each reader kthread to
-return, and the reader's timer_delete_sync() only drains its timer. Neither
-waits for a rcu_torture_irq() which still pending or executing on a remote
-CPU, so it can run after all readers have exited and rcu_torture_cleanup()
-has already advanced.
+Remove the cast. In the other variant it is a nop. The prog takes 67 ms in
+place of 950 ms on a kernel with lockdep.
 
-1. rcu_torture_irq() may issue cur_ops->call(rhp, rcu_torture_timer_cb)
-   after cur_ops->cb_barrier() has been waiting for all outstanding
-   callbacks complete. once the module is unloaded, fires into freed
-   module text, a use-after-free happen.
+With one time slice for all may_goto of a prog, may_goto stops the loops of
+the old prog after 250 ms. The test does not see that, because it looks at
+the first keys only.
 
-2. rcu_torture_irq() may still be inside rcu_torture_one_read(), holding
-   a read-side critical section, when cur_ops->cleanup() tears the flavor
-   down (e.g. cleanup_srcu_struct()), triggering an active-reader warning
-   or use-after-free of the torn-down structure.
-
-This commit therefore issue a kick_all_cpus_sync() after all readers
-kthread have returned and before cur_ops->cb_barrier(), synchronous IPI
-round trip to every CPU guarantees that every rcu_torture_irq() which
-previously issued by any reader has completed.
-
-Signed-off-by: Zqiang <qiang.zhang@linux.dev>
-Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261031215543.682284-3-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm voting YES for 7.3.y. This is a 2-line fix for a use-after-free
-during rcutorture teardown. The bug was introduced in v7.3-rc1, the
-patch applies cleanly, and it can only affect systems that load the
-rcutorture test module.
+**Backport `fcda8096dc5d9` to the checked-out v7.3.6 tree.** Its
+assembly-mode BPF selftest casts the address of a 100,000-byte `.bss`
+array into an arena offset. The test can pass while its array writes go
+to the wrong address because the harness checks only four hash keys. I
+compiled both variants before and after the patch. The fixed assembly
+variant writes directly to `arr1[i]`, and the native LLVM variant has
+identical instructions and relocations. The fix has value independently
+of the later `may_goto` timing change. [Local test
+program](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/arena_htab.c:37) · [Harness
+assertions](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:16)
 
-## Phase 1: Commit message forensics
-- **1.1** Record: subsystem `rcutorture` (kernel/rcu). The verb is
-  "Synchronously wait"; no "fix" appears, but it is a fix for a teardown
-  race. It closes a race between a still-pending `rcu_torture_irq()` IPI
-  and module cleanup.
-- **1.2** Record: two tags, both Signed-off-by: Zqiang (author) and Paul
-  E. McKenney (RCU maintainer). There are no Fixes:, Reported-by:,
-  Tested-by:, Reviewed-by: or Link: tags.
-- **1.3** Record: the reader kthread fires
-  `smp_call_function_single(cpu, rcu_torture_irq, NULL, 0)` with wait=0.
-  Cleanup only waits for the reader kthreads and their timers, so
-  `rcu_torture_irq()` can still run on another CPU after cleanup has
-  moved on. Two failure modes follow:
-  - `rcu_torture_irq()` calls `cur_ops->call(rhp, rcu_torture_timer_cb)`
-    after `cb_barrier()`. The callback then fires into freed module text
-    after rmmod, which is a use-after-free.
-  - `rcu_torture_irq()` is still inside a read-side critical section
-    when `cur_ops->cleanup()` runs (e.g. `cleanup_srcu_struct()`). That
-    gives an active-reader warning or a use-after-free.
+### Phase 1 · Commit message
 
-  The message names no versions.
-- **1.4** Record: this is a real use-after-free fix, even though the
-  wording doesn't say "fix".
+| Record: | Finding |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/bpf`. Action “Don't cast.” The
+intent is to preserve the `.bss` pointer in `arena_htab_asm`. |
+| 1.2 Tags | The complete trailers are `Signed-off-by: Alexei
+Starovoitov <ast@kernel.org>` and `Link: https://patch.msgid.link/202610
+31215543.682284-3-alexei.starovoitov@gmail.com`. There are no reporter,
+tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
+| 1.3 Body | The author reports that the arena fault handler skipped the
+misdirected stores and that removing the cast reduced runtime from 950
+ms to 67 ms with lockdep. The reported 250 ms early exit concerns the
+series’ shared time slice. The message names no affected release.
+[Original submission](https://lore.kernel.org/bpf/20261031215543.682284-
+3-alexei.starovoitov@gmail.com/) |
+| 1.4 Hidden fix | The speedup has a correctness explanation. The
+compiled assembly-mode program uses an arena address for a store whose
+destination is a `.bss` symbol. |
 
-## Phase 2: Diff analysis
-- **2.1** Record: `kernel/rcu/rcutorture.c` gains 2 lines and loses
-  none. The only function touched is `rcu_torture_cleanup()`. It is a
-  single-file surgical change.
-- **2.2** Record: before, cleanup went straight from stopping the reader
-  kthreads to `kfree(reader_tasks)`. After, it first calls
-  `kick_all_cpus_sync()` when `irqreader && cur_ops->irq_capable`, the
-  same condition under which readers send the IPIs.
-- **2.3** Record: race / use-after-free, caused by asynchronous cross-
-  CPU work not being drained before callback barrier and flavor
-  teardown.
-- **2.4** Record: the fix is minimal, but it does not fully close the
-  race.
-  - `kick_all_cpus_sync()` is `smp_call_function(do_nothing, NULL, 1)`
-    (kernel/smp.c:1188).
-  - In `__flush_smp_call_function_queue()` (kernel/smp.c:585-635), SYNC
-    callbacks run and are unlocked before ASYNC ones in the same flush.
-    If the pending async `rcu_torture_irq` and the kick are flushed
-    together, the kick returns just before `rcu_torture_irq()` runs on
-    the remote CPU.
-  - It still closes the large window, which is a delayed IPI delivery
-    (for example a preempted vCPU). What remains is the handler's own
-    run time with IRQs off. Before `cb_barrier()` the cleanup path then
-    has several sleeping `kthread_stop()` calls (fakewriters, stats,
-    fqs).
-  - The change cannot make anything worse. Regression risk is
-    essentially nil: one extra synchronous IPI round at test teardown,
-    and only in the rcutorture module.
+### Phase 2 · Diff
 
-## Phase 3: Git history
-- **3.1** Record: `git blame` shows the IRQ-reader code (lines
-  2738-2760) comes from 5ac693414b51a "rcutorture: Test RCU readers from
-  hardware interrupt handlers". `git describe --contains` gives
-  v7.3-rc1~69^2^5~10, so the bug first appears in v7.3.
-- **3.2** Record: there is no Fixes: tag; the effective culprit is
-  5ac693414b51a. `git merge-base --is-ancestor` confirms it is in this
-  tree.
-- **3.3** Record: the fix is standalone. Upstream neighbours include
-  813f2ad270032 "Exercise ->call() from NMI context". It is not in this
-  tree and is what adds the `rcu_torture_nmi_cleanup()` context line
-  seen in the diff, but it is not needed by this fix.
-- **3.4** Record: Zqiang is a regular RCU contributor, and the patch was
-  applied by the RCU maintainer Paul McKenney.
-- **3.5** Record: no dependencies. `kick_all_cpus_sync()` exists and is
-  exported in this tree (include/linux/smp.h:169/218,
-  kernel/smp.c:1188).
+| Record: | Finding |
+|---|---|
+| 2.1 Inventory | One hunk in
+`tools/testing/selftests/bpf/progs/arena_htab.c`, inside
+`arena_htab_llvm()`. Zero insertions and two deletions, comprising
+`cast_kern(arr);` and a blank line. |
+| 2.2 Control flow | Before the first insertion loop, the assembly
+variant converts `arr` to an arena pointer. After the patch, the store
+uses the `.bss` base plus `i`. The cast of the separately allocated
+`htab` remains in place. |
+| 2.3 Mechanism | Address-space error. In forced-assembly mode,
+`__arena` supplies a BTF type tag and `cast_kern()` emits an
+instruction. In native LLVM mode, `__arena` selects address space 1 and
+the explicit macro expands to nothing. [Macro
+definitions](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h:35)
+|
+| 2.4 Quality | The deletion matches the storage class in both builds.
+Disassembly confirms the intended assembly store and byte-identical
+native `syscall` code. Regression risk is very low and confined to the
+selftest. |
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found v1 only, at
-  https://patch.msgid.link/20260824092427.31303-1-qiang.zhang@linux.dev.
-  Paul replied "Good catch! Queued for further review and testing, thank
-  you!". There were no NAKs, no concerns and no stable nomination.
-- **4.2** Record: Paul's reply Cc'd frederic, neeraj.upadhyay,
-  joelagnelf, urezki, boqun, rcu@ and lkml.
-- **4.3** Record: there is no separate bug report; the author found the
-  race by code analysis.
-- **4.4** Record: it is a single patch, not part of a series.
-- **4.5** Record: lei searches for stable discussion returned nothing,
-  so this is UNVERIFIED.
+### Phase 3 · Git history
 
-## Phase 5: Semantic analysis
-- **5.1** Record: `rcu_torture_cleanup()` is the only function touched.
-- **5.2** Record: it runs at rcutorture module exit, and also at test
-  end or shutdown via the torture framework.
-- **5.3** Record: it calls `cur_ops->cb_barrier()` (rcu_barrier,
-  srcu_barrier and so on) and `cur_ops->cleanup()` (e.g.
-  `cleanup_srcu_struct`). These are the two operations the race defeats.
-- **5.4** Record: the path is reached on every rcutorture run.
-  `irqreader` defaults to 1 (line 113), and most flavors set
-  `.irq_capable = 1`. It needs root to load and unload the module.
-- **5.5** Record: in this tree, the IRQ-reader IPI is the only
-  `smp_call_function_single()` user in the reader path.
+| Record: | Finding |
+|---|---|
+| 3.1 Blame | `dedf56d775c0b` introduced `arr1`, `cast_kern(arr)`, and
+the indexed store together. It first appeared in the v6.11 release cycle
+and is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
+blamed commit directly shows that it extended the existing arena hash-
+table test for verifier `add_const` coverage. |
+| 3.3 File history | The local file has four commits. `8df839ae23b8c`
+created the test, `10ebe835c937a` adjusted LLVM support, `6a8260147745f`
+changed kfunc prototype handling, and `dedf56d775c0b` added the affected
+loop. The candidate was submitted as patch 2 of 9. |
+| 3.4 Author | Alexei Starovoitov is listed as a BPF maintainer,
+authored the original test and the change introducing the cast, and
+authored the related `may_goto` work. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:4950) |
+| 3.5 Dependencies | The deletion needs no other series patch. The
+shared-budget commit `ec274bb4665c2` is outside `HEAD`. Local code still
+keeps the timed-loop count and timestamp in each subprogram’s stack
+frame. [Local loop implementation](/home/sasha/linux-
+cve/kernel/bpf/fixups.c:1879) |
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** Record: the buggy code is present. The
-  `smp_call_function_single()` call is at line 2757, and the reader-stop
-  loop is at 4321-4327 in `rcu_torture_cleanup()`.
-- **6.2** Record: `git apply --check` succeeds at offset -169 with no
-  conflicts. The missing `rcu_torture_nmi_cleanup()` context line is not
-  inside the hunk's required lines.
-- **6.3** Record: the only rcutorture change since v7.3 is the divide-
-  by-zero fix; this race is unaddressed in the tree.
+### Phase 4 · Mailing list
 
-## Phase 7: Subsystem
-- **7.1** Record: RCU torture test module (`CONFIG_RCU_TORTURE_TEST`,
-  needs DEBUG_KERNEL). It is test infrastructure for a core subsystem
-  and peripheral for production users.
-- **7.2** Record: very active development, with 5ac693414b51a and the
-  follow-ups all landing in 2026.
+| Record: | Finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+v2, patch 2/9. The cover letter says patches 1–6 were added in v2, and
+the subject search found only this revision of the candidate. The
+retrieved 18-message thread had zero direct replies to patch 2. No
+objection or stable nomination for this hunk appeared in the thread. [Pa
+tch](https://lore.kernel.org/bpf/20261031215543.682284-3-
+alexei.starovoitov@gmail.com/) · [Cover letter](https://lore.kernel.org/
+bpf/20261031215543.682284-1-alexei.starovoitov@gmail.com/) |
+| 4.2 Recipients | The patch went to `bpf@vger.kernel.org`, with Daniel
+Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
+copied. Andrii and Eduard are listed as BPF selftest maintainers. The
+recipient list establishes delivery. Independent review of this hunk is
+unverified. [Selftest maintainers](/home/sasha/linux-
+cve/MAINTAINERS:5085) |
+| 4.3 Bug report | The commit link leads to the author’s submission and
+measurements. I found no separate user or fuzzer report. The number of
+affected users is unknown. |
+| 4.4 Series | The cover letter groups patches 2–4 as selftest changes
+and identifies patch 7 as the shared-budget implementation. It reports
+x86-64 selftest runs with no new failures, including a KASAN run. The
+wrong `.bss` cast is independently visible in v7.3.6. [Series testing
+and revision history](https://lore.kernel.org/bpf/20261031215543.682284-
+1-alexei.starovoitov@gmail.com/) |
+| 4.5 Stable archive | Two targeted lore searches returned “No results
+found” for the candidate subject and the combination `arena_htab_asm` /
+`cast_kern`. No stable-specific rationale surfaced in those searches. |
 
-## Phase 8: Impact and risk
-- **8.1** Record: affected users are those running rcutorture on 7.3.y,
-  such as CI and kernel testers validating stable releases.
-- **8.2** Record: the trigger is the end of any rcutorture run with
-  irqreader=1, if an IPI is still in flight. That is more likely under
-  virtualization (vCPU preemption delays IPIs), which is how rcutorture
-  usually runs. It requires root.
-- **8.3** Record: failure modes are an oops in freed module text after
-  rmmod, or an srcu active-reader WARN / use-after-free. Severity is
-  HIGH for testers, but there is no production exposure.
-- **8.4** Record: the benefit is moderate (it removes crashes and
-  spurious failures in stable testing). The risk is essentially zero (2
-  lines, in test code, executed only at teardown).
+### Phase 5 · Code semantics
 
-## Phase 9: Synthesis
-**For:**
-- It is a real use-after-free.
-- The bug came in with v7.3-rc1, so it is a regression inside this exact
-  series.
-- It is 2 lines, applies cleanly and has no dependencies.
-- The RCU maintainer accepted it.
-- rcutorture fixes have gone to stable before: 0e6ce7a8c50ba "Fix
-  divide-by-zero with fwd_progress_div=1" is in 7.3.y, 6.12.y and
-  6.18.y.
+| Record: | Finding |
+|---|---|
+| 5.1 Functions | The only edited definition is `arena_htab_llvm()`. The
+assembly wrapper defines `BPF_ARENA_FORCE_ASM`, renames that function
+`arena_htab_asm()`, and includes the same C file. [Assembly
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/arena_htab_asm.c:3) |
+| 5.2 Callers | `serial_test_arena_htab()` dispatches the two subtests.
+Each opens and loads its skeleton and invokes the corresponding BPF
+program through `bpf_prog_test_run_opts()`. [Test
+harness](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:33) |
+| 5.3 Callees | The program allocates and initializes the hash table,
+calls `htab_update_elem()` in both loops, and publishes the table
+pointer for userspace. The faulty byte store follows the first loop’s
+hash update. The verifier recognizes the cast result as `PTR_TO_ARENA`,
+and the x86 BPF exception handler advances past a faulting access.
+[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:16231) · [x86
+exception handler](/home/sasha/linux-
+cve/arch/x86/net/bpf_jit_comp.c:1513) |
+| 5.4 Reachability | The userspace runner issues `BPF_PROG_TEST_RUN`,
+which dispatches to `bpf_prog_test_run_syscall()` for this program type.
+The harness checks keys **0, 4, 8, and 12**. It never reads `arr1` or
+checks the final iteration. [Kernel test runner](/home/sasha/linux-
+cve/net/bpf/test_run.c:1683) · [Key checks](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:22) |
+| 5.5 Similar patterns | A selftest-tree search found only this
+`cast_kern(arr)`. Nearby casts operate on arena allocations or arena
+bucket pointers. Their operands have a different origin. [Arena
+allocator](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/bpf_arena_alloc.h:29) · [Bucket
+selection](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/bpf_arena_htab.h:19) |
 
-**Against:**
-- It is test-module code only.
-- The fix narrows the race but does not strictly eliminate it (the SYNC-
-  before-ASYNC flush order described above).
-- There is no Tested-by or stable nomination.
+### Phase 6 · Local applicability
 
-**Stable rules:**
-1. Obviously correct: PASS. It is trivially correct as a narrowing fix
-   and was reviewed by the maintainer.
-2. Real bug: PASS.
-3. Important: PASS, marginally (a use-after-free or oops, but only in
-   the test module).
-4. Small: PASS (2 lines).
-5. No new features or APIs: PASS.
-6. Applies: PASS.
+| Record: | Finding |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The affected cast is present at line 37. |
+| 6.2 Application | The local file and the candidate’s parent have the
+identical Git blob `81eaa94afeb01`. Both the worktree and index dry-run
+application checks passed. No adjustment is needed. |
+| 6.3 Equivalent fixes | The path history and current source show the
+original cast. The locally compiled assembly object still emits it
+immediately after loading the `arr1` address. |
 
-No exception category applies.
+### Phase 7 · Subsystem
 
-## Verification
-- [Phase 1] Read the full commit message of 704e59c721d91; only two SoB
-  tags.
-- [Phase 2] Read `kernel/smp.c:1188` (`kick_all_cpus_sync` = sync
-  `smp_call_function`) and 585-635 (SYNC callbacks flushed before
-  ASYNC). This confirms the fix narrows the race rather than fully
-  closing it.
-- [Phase 3] `git blame` attributes the IRQ-reader code to 5ac693414b51a;
-  `git describe --contains` gives v7.3-rc1; `merge-base --is-ancestor`
-  puts it in HEAD.
-- [Phase 3] 813f2ad270032 (NMI `->call`) is not in the tree; it only
-  changes context, not the hunk.
-- [Phase 4] `b4 dig -a` shows a single v1. The thread mbox has only
-  Paul's "Good catch! Queued" reply.
-- [Phase 5] `irqreader` defaults to 1 (line 113); most ops have
-  `irq_capable = 1`.
-- [Phase 6] `git describe` is v7.3.6; `git apply --check` succeeds at
-  offset -169.
-- [Phase 6] `git log v7.3..HEAD` shows only the divide-by-zero fix in
-  this file; the same fix is also in 6.12.y and 6.18.y (precedent).
-- UNVERIFIED: any stable-list discussion of this patch (lei returned no
-  results).
-- UNVERIFIED: no runtime reproduction of the use-after-free was
-  attempted.
+| Record: | Finding |
+|---|---|
+| 7.1 Criticality | **IMPORTANT for BPF validation.** The affected file
+is a selftest program. The patch changes no installed kernel execution
+path or public interface. |
+| 7.2 Activity | The latest 20 local BPF selftest commits include arena
+instruction tests, assertion corrections, and test-runner fixes. This
+particular source file’s most recent local change is the 2024 commit
+that introduced the cast. |
+
+### Phase 8 · Impact and risk
+
+| Record: | Finding |
+|---|---|
+| 8.1 Population | Developers, CI systems, and stable-tree testers
+running the assembly arena hash-table subtest on an arena-capable
+kernel. |
+| 8.2 Trigger | Running that subtest reaches the affected store during
+its normal insertion loop. Loading this program and creating its arena
+require BPF-capable credentials or delegated authority. The trigger
+requires no race. [Program-load check](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) · [Arena-map check](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:1523) |
+| 8.3 Severity | **MEDIUM for test correctness.** The test can report
+success despite skipped stores. The author observed substantial fault-
+handling overhead. A production crash, data loss, or security impact
+from this candidate was not demonstrated. |
+| 8.4 Trade-off | The benefit is restoring the intended memory operation
+in a test shipped with this tree. The cost is one executable-line
+deletion, with no native LLVM instruction change. That favors
+backporting even without assuming a particular runtime or fault count. |
+
+### Phase 9 · Synthesis
+
+| Record: | Finding |
+|---|---|
+| 9.1 Evidence | **For:** confirmed local address-space error,
+incomplete assertions, author-tested correction, clean application, and
+direct bytecode confirmation. **Against:** impact is confined to test
+runs, and the series’ shared 250 ms deadline is absent here.
+**Unresolved:** exact fault count and timing on a running v7.3.6 kernel.
+|
+| 9.2 Stable rules | **1 PASS** — correctness follows from the compiled
+code, with upstream runtime testing reported. **2 PASS** — a shipped
+test performs the wrong store. **3 PASS** — silent loss of intended test
+coverage is a concrete correctness issue, medium severity. **4 PASS** —
+one file, two deleted lines. **5 PASS** — no feature or API addition.
+**6 PASS** — clean application to the exact local source. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | No device ID, hardware quirk, DT, build, or
+documentation exception applies. The technical basis is the existing
+selftest bug. |
+| 9.4 Decision | Backport the candidate as a standalone change to
+v7.3.6. |
+
+### Verification
+
+- **Phase 1.** Located the candidate through path-limited history and
+  read its full Git message and trailers. The timings and fault count
+  above are attributed to the author.
+- **Phase 2.** Checked `git show --numstat` and the full hunk. Compiled
+  both variants before and after with Clang 22 using checkout headers
+  and host BTF. `llvm-objdump` showed `arr1` in `.bss` for forced
+  assembly and `.addr_space.1` for native LLVM. Compared native
+  `syscall` section bytes, disassembly, and relocations. They matched.
+- **Phase 3.** Ran targeted blame, inspected the introducing diff,
+  searched file and author history, and checked ancestry.
+  `dedf56d775c0b` is outside v6.10, present by v6.11-rc1, and in `HEAD`.
+  `ec274bb4665c2` is outside `HEAD`. Read the local timer implementation
+  and maintainer entries.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the saved thread, cover letter, recipients, and replies. Direct web
+  fetches failed, and one revision lookup returned HTTP 503. Lore’s
+  mailbox search succeeded for the candidate and returned explicit no-
+  result responses for both stable queries.
+- **Phase 5.** Semcode was unavailable. Searched the checkout for both
+  function names, the cast, and sibling uses. Traced the harness, libbpf
+  syscall wrapper, kernel dispatch, allocation helpers, verifier, and
+  x86 exception handling.
+- **Phase 6.** Verified the version with `git describe HEAD` and the
+  Makefile. Compared the local and parent blob IDs, searched for
+  equivalent fixes, and ran `git apply --check` and `git apply --check
+  --index`. Both passed.
+- **Phase 7.** Read the local BPF maintainer entries and inspected the
+  last 20 path-limited selftest commits.
+- **Phase 8.** Checked the map and program capability gates, the loop
+  bounds, and the exact userspace assertions. **Unverified locally:**
+  runtime fault count, elapsed time, and loop completion on v7.3.6. The
+  running host was `7.3.4+deb14-amd64` and the session had no effective
+  capabilities.
+- **Phase 9.** Compared the verified scope, mainline ancestry, upstream
+  testing, and local applicability with the checkout’s stable rules. The
+  decision rests on the incorrect store and the compiled correction.
 
 **YES**
 
- kernel/rcu/rcutorture.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/bpf/progs/arena_htab.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index 83819424cf35d..4d5e33554daca 100644
---- a/kernel/rcu/rcutorture.c
-+++ b/kernel/rcu/rcutorture.c
-@@ -4322,6 +4322,8 @@ rcu_torture_cleanup(void)
- 		for (i = 0; i < nrealreaders; i++)
- 			torture_stop_kthread(rcu_torture_reader,
- 					     reader_tasks[i]);
-+		if (irqreader && cur_ops->irq_capable)
-+			kick_all_cpus_sync();
- 		kfree(reader_tasks);
- 		reader_tasks = NULL;
- 	}
+diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
+index 81eaa94afeb01..80cc14bb1c0f9 100644
+--- a/tools/testing/selftests/bpf/progs/arena_htab.c
++++ b/tools/testing/selftests/bpf/progs/arena_htab.c
+@@ -34,8 +34,6 @@ int arena_htab_llvm(void *ctx)
+ 	cast_kern(htab);
+ 	htab_init(htab);
+ 
+-	cast_kern(arr);
+-
+ 	/* first run. No old elems in the table */
+ 	for (i = zero; i < 100000 && can_loop; i++) {
+ 		htab_update_elem(htab, i, i);
 -- 
 2.53.0
 
