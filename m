@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875093;
-	b=vc4/f2tbFu5C8NqOvKKRE7kpmCEWfP7DrWPS55pXlR/xBm5r/oZBYfeSrT92P0dhrtqN
-	 uAbP/5A8iezVL/ADYqDNGyMpWaFUG7kNIRW7bVgyjst5PaKG0B4Ap/N4KyhDfNUuz0npw
-	 3U9tczfN4tfR8iHhTd38+D3CZjFIVs3FtxKvzTiTZQGwW2leOotk6TWJ71mYHPl7SNr7q
-	 D3BnJOksxeEDoGiEUcG0Xqr79ORcsxRjCxzh4laxujRh4UyQmdPqu33pt+x/KZZxWJFJT
-	 0fJvoLptA0fk7ZRAlKsy9OSGxjGOwaCXUZlec7dku6byUvg4MJrbgCRz59pLix+uP2A==
+	t=1797875096;
+	b=M7aw9DuSDxLXQ7o/ClPTvKKrWwNKm4lJyRGUjkmHQbVLKkj7d9TcsaKwQond14/m7kSf
+	 xKk3EIxXz/rvwO/ooXnINP3dMYzTUz0eTNbesnCDpHYQKiSlezuovDqLmxhlgJQ8E7z1L
+	 DY/9s7YaHBgJ2Zd8EjwW7glXqTlvEWu2cuQVYGBE6ywewdB/ewE1GJGYOjgzHsfwHb1Qb
+	 WKZ6BuPeOdlMYRPwAIVAOSgRQO6FXrkwxYwttwy+eRCYxMvt0Vtl1OcWyKyfo59Wv1QaG
+	 qf8HSkBxxzj0wps8Q57kqmx1E4dCptayHXGjsRJ58qkASH4WXP8qhAB9L//fm9GGzcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875096;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
-	b=40QZnuSvzieiDOY+ZCVeLA/w5xYaskcHDoaUeQd8/EUVLMnV4VxVdGWWJ2e9V/d1BwGP
-	 7oow5OccSk9loufofOPq4VKWI6SZuGSHJ6AURceaZYZcN0pudNUWnNYA/AdUEbERt6JpX
-	 uU2iyOCtTI2rSv8SBGDdsS0cSkPlEIL86Y8Hy3RYzuUuKFr/tDNIjuBw6nWSaqDLwUZYz
-	 yo0mZ8i4hk1UTndhZ16hbKWX8T1mOSHWlZV4WcxLXHVQVRWacV8BA0vnydgZnjJyDgF06
-	 18uWEUS1yYTl+RltBXEW7+Co3PUVp9fzc2Ex7U/7F2pT1GKfAxHvvuGgF42hYMA84Lg==
+	bh=dRs/4U+OnYGaU6PbAFckDgpmmHedU2utlREjdFghWo0=;
+	b=5IqlQ3zrkojqvZeFkS20eobFHQV6Jvmr4Y08/ydsp7FqqjUF/cNB3mEi2ldyvmPZToI7
+	 y6zdPwT23U9ycIYUHYy3ehGq+mz2Gjk4JqDFan3WEFWhxBhposZfVTtnY+AbxuoSHV3+w
+	 nj7LyxFDl6Pvb69ydQd41naiD30zX/UHEi+7RxFQFeLXUbNTlfXpZu+0G/WQBywDNtUmD
+	 Jz2mqYFBkbwCEuKDJ05oQFSrfpSdoXEyWHTY7cRibLQ9TyO6qhWl1IZtONGAzqtHEs/1Y
+	 C10wVj5hMKdsTjDDNiKq0qltpJ7OE4cvAAT8cpMyfSXKlVNbwZYNVH+bAc+6Ex/YgYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zi/k97ry";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEEodTfo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF73C60726F3;
-	Mon, 21 Dec 2026 17:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE5F608901A;
+	Mon, 21 Dec 2026 17:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zi/k97ry
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F53D1F000DB;
-	Mon, 21 Dec 2026 17:44:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEEodTfo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7493D1F00ACA;
+	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875092;
-	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
+	s=k20260515; t=1797875096;
+	bh=dRs/4U+OnYGaU6PbAFckDgpmmHedU2utlREjdFghWo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zi/k97ry0nXH0xuyhtqA6xKisb0b/2c9VjZ2d/u50ObSM22lxW0u2QU4pThzqzjZD
-	 dE2O9tgIavNdjCpdyoAPlHXi3VpPN5GfYHhIVmJvns9oAwDdDwHqSGkgNjJ8zykWMz
-	 VPfOlcWwBGKnpxOoUJokcPZurSSn/XoVh9nC5r6fJIaEh1X+oqKzKrfPG5+GLM7U8c
-	 vxSGSMGBbD/CNvly/G/Xg+hZ7nywhZUaeZJOAgoKSuPWnQfu4hp8mDOHGLYz3WPSh3
-	 550QAWDbaNqhsSBcmeY+LmGJSkhxjrDTehSQgE/1aAwQghLRG60unc0I0eIr8hRMFT
-	 XVxRlmHUlt9ig==
+	b=cEEodTfoC47QEetz4nzhhpMRqOUMG5ZUYlTzH1MyW8hadMB/cOsa+aNG+tOEmBeaX
+	 7KAuSkmSxR4aONXh7zhZ394e7I1TWAcsxAn+gAed2qPHJ4Xkmd2TSVSZN0ISW6kIno
+	 Qv1v081OCaKOvadq0V60oTPPr5zwirlRnLQKxCZOGRmetNGlBMaZPOBOLMV8Bj9yY6
+	 pbrYk+XpUw3anHcy/JlwS5EtmAdvnf7mDX9OmV+Zrkx8TMk2llMw8eUK2mwMWp3Fgd
+	 AvYVsXd/ktg3XFhgxYasy07htkx+ddE6WpidjBR+jaf27K7G6yyFt8CKL9GjJEoip7
+	 1k2iqjKg4hKdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Alistair Popple <apopple@nvidia.com>,
+	Gary Guo <gary@garyguo.net>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	ojeda@kernel.org,
+	alex.gaynor@gmail.com,
+	wedsonaf@gmail.com,
+	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: poke the config space in case of command timeout
-Date: Mon, 21 Dec 2026 12:05:52 -0500
-Message-ID: <20261221171316.1184659-1037-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rust: auxiliary: let registration_data_with() closures return covariant sub-fields
+Date: Mon, 21 Dec 2026 12:05:54 -0500
+Message-ID: <20261221171316.1184659-1039-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,210 +73,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Alistair Popple <apopple@nvidia.com>
 
-[ Upstream commit a552da3e4fd01672c4f72754f0d2ca21d943302b ]
+[ Upstream commit 4075acc9d489cc6aaa37e3f4930943f32a60e7e4 ]
 
-There is a race between the PCI link power save flow and the
-notification flow from the firmware. The firmware prepares the
-notification in DRAM and then sends an MSI-X message to interrupt the
-CPU and let it know it can handle the notification. In case the PCI
-link goes L1.2 between the access to the DRAM to copy the notification
-and the MSI-X interrupt, the host won't be interrupted.
+The closure passed to registration_data_with() currently receives
+`Pin<&'a F::Of<'a>>` with `'a` universally quantified. This prevents the
+closure from returning references derived from the registration data,
+even for sub-fields that are covariant in their lifetime, because the
+compiler cannot relate `'a` to any lifetime the caller knows about.
 
-Add a work-around to cope with this situation. If the command response
-was not received after 200ms, read the config space of the device just
-to wake up the link. This will allow the MSI-X interrupt to go through
-and the CPU will get the interrupt.
+Tie the outer reference to the `&self` lifetime instead, i.e. pass
+`Pin<&'this F::Of<'a>>`. This gives the closure the implied bound
+`'a: 'this`, so covariant sub-fields such as `&'a T` can be coerced to
+`'this` and returned directly, while invariant fields still cannot be
+coerced and therefore cannot escape with an incorrect lifetime.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221501
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.ef433f3da32b.I017c1c7a1dd3ac6f111d4640966968b82f37e291@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+This allows auxiliary child drivers to project covariant data out of
+invariant registration data without having to wrap every use in a
+closure.
+
+Link: https://lore.kernel.org/nova-gpu/DL3WPTVM033J.33RWYCZOC67Z1@kernel.org/
+Suggested-by: Gary Guo <gary@garyguo.net>
+Signed-off-by: Alistair Popple <apopple@nvidia.com>
+Link: https://patch.msgid.link/20260909064506.910162-2-apopple@nvidia.com
+Co-developed-by: Danilo Krummrich <dakr@kernel.org>
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The code this patch touches is unchanged in 7.3.6 and the patch applies
-cleanly. It works around a hardware race, reported by users, that ends
-in command timeouts and forced firmware restarts. I recommend YES.
+**Backport `4075acc9d489c` to the checked-out v7.3.6 tree.** Its safe
+Rust accessor lets a callback assume that a temporary device borrow has
+the lifetime of invariant registration data. Gary Guo identified a
+possible use-after-free during destruction as a consequence. A local
+compiler check confirmed the decisive point: v7.3.6 accepts a callback
+that requires those lifetimes to be equal, and the patched signature
+rejects it. The sole in-tree auxiliary caller only reads data. I found
+no observed crash or unprivileged trigger. [Local
+accessor](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:317) · [Guo’s
+review and follow-up](https://lkml.iu.edu/2610.2/08348.html)
 
-**Phase 1: Commit message**
-- **1.1 Subject.** Record: `wifi: iwlwifi:` / "poke" / adds a
-  workaround: if a host command gets no response, read PCI config space
-  to wake the link.
-- **1.2 Tags.** Record: `Closes:` bugzilla 221501, `Link:` patch.msgid
-  (iwlwifi-next 02/15, 2026-09-22), SoB from the author (Emmanuel
-  Grumbach) and from Miri Korenblit, the iwlwifi maintainer. There is no
-  Reported-by, Tested-by, Reviewed-by or Fixes.
-- **1.3 Body.** Record: the firmware writes a notification to DRAM and
-  then sends an MSI-X. If the PCIe link drops into L1.2 between those
-  two steps, the interrupt never reaches the host. The command response
-  is lost and the 2s sync-command timeout fires.
-- **1.4 Hidden fix?** Record: yes. It is called a "work-around", but it
-  fixes a real hang/timeout. It belongs with the hardware workarounds.
+### Phase 1 — Commit message
 
-**Phase 2: Diff**
-- **2.1 Scope.** Record: one file (`pcie/gen1_2/tx.c`), +27/−4, one
-  function (`iwl_trans_pcie_send_hcmd_sync()`).
-- **2.2 Before and after.** Record: before, a single
-  `wait_event_timeout()` of 2s. After, a 200ms wait; if no response
-  arrives, one `pci_read_config_dword(PCI_VENDOR_ID)` plus a debug
-  print, then a 2s wait. The error path after a timeout is unchanged.
-- **2.3 Category.** Record: (h) hardware workaround for a link power
-  state race that drops an interrupt.
-- **2.4 Quality.** Record: obviously correct. The normal case still
-  returns as soon as the response arrives. The worst case only gets
-  200ms longer (2.2s instead of 2s). A config read is harmless in this
-  sleepable context. Regression risk is very low.
+- **1.1 Record:** Subsystem `rust: auxiliary:`. Action `let`. The stated
+  intent is to let closures return references to covariant fields of
+  registration data.
+- **1.2 Record:** The complete trailers, in order, are `Link:` to the v5
+  discussion, `Suggested-by: Gary Guo <gary@garyguo.net>`, `Signed-off-
+  by: Alistair Popple <apopple@nvidia.com>`, `Link:` to the v6
+  submission, `Co-developed-by: Danilo Krummrich <dakr@kernel.org>`, and
+  `Signed-off-by: Danilo Krummrich <dakr@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. [v5 discussion](https://lore.kernel.org/nova-
+  gpu/DL3WPTVM033J.33RWYCZOC67Z1@kernel.org/) · [v6 submission](https://
+  patch.msgid.link/20260909064506.910162-2-apopple@nvidia.com)
+- **1.3 Record:** The body describes a compile-time limitation. The
+  callback’s return type cannot express a field reference tied to the
+  caller’s device borrow, so the driver must use the field inside the
+  closure. The body names no affected release and reports no crash,
+  diagnostic trace, or reproduction.
+- **1.4 Record:** There is also a safety fix. The same signature that
+  prevents a valid return allows the callback to assume an invalid
+  lifetime relationship for invariant data. Guo identified this second
+  effect in review. [Safety review](https://lists.openwall.net/linux-
+  kernel/2026/10/19/2452)
 
-**Phase 3: Git history**
-- **3.1 Blame.** Record: the wait/timeout code is long-standing (most
-  lines from 49101078be769e, which is well before 7.3).
-- **3.2 Fixes tag.** Record: none, so nothing to follow.
-- **3.3 Related changes.** Record: mainline's later changes to this file
-  are a folder-move revert (fb15d5e114151) and a TSO leak fix. Neither
-  is needed here. There is no follow-up fix to a552da3e4fd01 in
-  mainline: no "Fixes: a552da3e4fd0" commits, and the code is unchanged
-  in v7.4-rc5.
-- **3.4 Author.** Record: Emmanuel Grumbach is a long-time Intel iwlwifi
-  developer; the maintainer applied the patch.
-- **3.5 Dependencies.** Record: standalone. `IWL_DEBUG_HC` (iwl-
-  debug.h:185) and `trans_pcie->pci_dev` (internal.h:552) exist in this
-  tree.
+### Phase 2 — Diff
 
-**Phase 4: Mailing list**
-- **4.1 Thread.** Record: `b4 dig` found it as patch 02/15 of the
-  "iwlwifi updates 2026-09-22" pull for iwlwifi-next. Only one version
-  was posted, and the thread has no replies (16 messages: the cover
-  letter plus 15 patches).
-- **4.2 Reviewers.** Record: none on the list; the maintainer took it.
-- **4.3 Bug report.** Record: bugzilla 221501 could not be read: a web
-  fetch returned 403 and a curl request was denied by the permission
-  checker. A lore search found that the same bug is closed by an earlier
-  fix, 093305d801fae ("pcie: simplify the resume flow if fast resume is
-  not used"). That fix was tagged Cc: stable, went out in 6.18 and 7.0
-  stable reviews, and is already in this tree (v7.1-rc7). So the bug was
-  a real user report, and this patch is the second workaround for it.
-- **4.4 Series.** Record: the other 14 patches in the pull are
-  unrelated.
-- **4.5 Stable discussion.** Record: none found for this patch.
+- **2.1 Record:** One file, `rust/kernel/auxiliary.rs`, with **11
+  additions and 6 deletions**. The only changed function is
+  `Device<Bound>::registration_data_with`.
+- **2.2 Record:** The first hunk documents which references a callback
+  may return. The second changes `Pin<&'a F::Of<'a>>` to `Pin<&'this
+  F::Of<'a>>`, ties `'this` to `&self`, and updates the safety comment.
+  The function still calls `registration_data_pinned::<F>()?` and then
+  `f(pinned)`. The patch changes the compile-time contract on the normal
+  access path.
+- **2.3 Record:** The bug category is **Rust lifetime soundness**. With
+  the old signature, a callback can rely on the outer borrow and the
+  invariant data’s lifetime being identical. The new signature requires
+  it to work for an independently quantified inner lifetime. This
+  removes the equality assumption and permits a covariant field to be
+  borrowed for `'this`. [Patched API documentation](https://rust.docs.ke
+  rnel.org/kernel/auxiliary/struct.Device.html)
+- **2.4 Record:** The fix is surgical. In compile-only tests using the
+  actual old and new methods, an ordinary read compiled with both, a
+  covariant-field return compiled only with the patch, and a callback
+  requiring equal lifetimes compiled only with the old method. This
+  identifies the source-compatibility risk precisely: callbacks relying
+  on the old equality can stop compiling.
 
-**Phase 5: Code reach**
-- Record: the path is `iwl_trans_send_cmd()` →
-  `iwl_trans_pcie_send_hcmd()` (iwl-trans.c:322) →
-  `iwl_trans_pcie_send_hcmd_sync()`. Every synchronous firmware command
-  on PCIe iwlwifi devices goes through it, so it runs constantly in
-  normal operation.
-- Record: on timeout the driver calls `iwl_trans_pcie_sync_nmi()`, which
-  forces a firmware NMI (`iwl_force_nmi`). The user gets a firmware
-  error dump and a restart, and WiFi drops.
+### Phase 3 — Git history
 
-**Phase 6: This tree (v7.3.6)**
-- Record: the code is identical to the mainline pre-image.
-- Record: `git apply --check` succeeds, with both hunks at offset −8.
-- Record: 093305d801fae, the earlier fix for the same bug, is already
-  here. It did not fully fix the problem, which is why this patch
-  exists.
+- **3.1 Record:** Blame attributes the entire original method to
+  `491784c54cc10`, *rust: auxiliary: add registration_data_with() for
+  ForLt types*. Ancestry checks place its introduction in the v7.3
+  development cycle, by v7.3-rc1, and confirm it is in local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspecting the
+  introducing commit independently confirmed that it deliberately opened
+  the closure accessor to non-covariant data and relied on the closure’s
+  lifetime bound for safety.
+- **3.3 Record:** Local file history includes registration-data
+  generalization, the `CovariantForLt` split, device-ID changes, and
+  module reorganization. The candidate is patch 1 of 13, but the
+  accessor change stands alone.
+- **3.4 Record:** Alistair Popple has prior local Rust PCI contributions
+  and authored related Nova changes. The local `MAINTAINERS` entry names
+  co-developer Danilo Krummrich as an auxiliary-bus maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:4374)
+- **3.5 Record:** The required `ForLt` accessor and pinned-data helper
+  are present. The later Nova consumer, `6e70b1719991`, uses the new
+  signature. The dependency runs from Nova to this patch.
 
-**Phase 7: Subsystem**
-- Record: an IMPORTANT driver, used on very many laptops. The subsystem
-  is actively developed.
+### Phase 4 — Mailing lists
 
-**Phase 8: Impact and risk**
-- **Who:** Intel PCIe WiFi users whose links use L1.2 power saving.
-- **Trigger:** a timing race in normal operation.
-- **Failure:** "Error sending X: time out", then a forced firmware error
-  and restart (MEDIUM-HIGH).
-- **Benefit vs risk:** moderate-high benefit for very low risk.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v6 01/13**.
+  It found series revisions v1 through v6. The cover letter identifies
+  this accessor change as new in v6. On October 19, Guo identified the
+  lifetime problem and asked for a standalone fix. Three minutes later
+  he asked readers to ignore his message after noticing the patch had
+  merged. His follow-up gave no technical correction. The retrieved
+  thread contains no NAK or explicit stable nomination. [Series
+  cover](https://lore-kernel.gnuweeb.org/nova-
+  gpu/20260909064506.910162-1-apopple%40nvidia.com/) · [Both October
+  messages](https://lkml.iu.edu/2610.2/08348.html)
+- **4.2 Record:** `b4 dig -w` lists all three local auxiliary-bus
+  maintainers: Greg Kroah-Hartman, Rafael J. Wysocki, and Danilo
+  Krummrich. Gary Guo, the Rust for Linux and Nova lists, `dri-devel`,
+  and LKML were also recipients. Krummrich reported testing a diff whose
+  auxiliary-file before and after blob IDs match the candidate. [Tested
+  diff](https://lore.kernel.org/nova-
+  gpu/DL3WPTVM033J.33RWYCZOC67Z1@kernel.org/)
+- **4.3 Record:** The commit links lead to design and testing
+  correspondence. Guo’s later message gives a safety analysis. An
+  automated reviewer separately questioned lifetime handling during
+  unregister. This patch does not change unregister, and that separate
+  allegation contributes no weight to the verdict. No affected-user
+  count or runtime incident was established.
+- **4.4 Record:** The series adds a Nova driver API and GPU-information
+  ioctl. The cover also mentions a Rust debug-assertions build issue
+  handled by a separate patch. Neither the ioctl nor that build fix is
+  needed to backport this method change. [Series cover](https://lore-
+  kernel.gnuweeb.org/nova-
+  gpu/20260909064506.910162-1-apopple%40nvidia.com/)
+- **4.5 Record:** Stable-archive mirror searches for the exact subject
+  phrase and commit prefix found no match. Direct lore requests were
+  intermittently unavailable, so this establishes only what the
+  retrieved records show.
 
-**Phase 9: Synthesis**
-- **For:** a real, user-reported bug in a widely used driver; small and
-  self-contained; applies cleanly; only touches the timeout path; same
-  bugzilla as a fix already shipped to stable.
-- **Against:** sent through -next without a stable tag; no review on the
-  list; the bugzilla details could not be checked.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: PASS (firmware restart and connection loss).
-  4. Small: PASS (27/−4).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** hardware workaround.
+### Phase 5 — Code semantics
 
-**Verification:**
-- [Phase 1] `git show a552da3e4fd01`: the tags are as listed above; the
-  commit is in v7.4-rc1.
-- [Phase 2] Read the function in the local tree; the pre-image matches.
-- [Phase 3] `git blame`: the code is long-standing. A mainline log
-  search found no follow-up fix.
-- [Phase 4] `b4 dig -a` and `-m`: a single version with no replies.
-- [Phase 4] `lei` lore search: bug 221501 is also closed by
-  093305d801fae, which is in this tree.
-- [Phase 5] Checked the `send_hcmd` dispatch and the `sync_nmi` timeout
-  handling in this tree.
-- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; the
-  helpers it uses exist here.
-- UNVERIFIED: the bugzilla contents (hardware, frequency, whether this
-  patch was tested there). The web fetch got 403 and the REST request
-  was denied.
+- **5.1 Record:** `auxiliary::Device<Bound>::registration_data_with` is
+  the only modified method. `registration_data_pinned` appears in the
+  diff’s context header.
+- **5.2 Record:** The only invocation of this **auxiliary** method in
+  tracked local source is in the Rust auxiliary-driver sample. The DRM
+  ioctl match calls a distinct method with the same name. [Sample
+  call](/home/sasha/linux-cve/samples/rust/rust_driver_auxiliary.rs:163)
+  · [DRM call](/home/sasha/linux-cve/rust/kernel/drm/ioctl.rs:198)
+- **5.3 Record:** The auxiliary accessor calls
+  `registration_data_pinned`, which checks for missing data (`ENOENT`),
+  verifies `TypeId` (`EINVAL` on mismatch), borrows the pinned
+  allocation, and projects its data field. The wrapper then invokes the
+  callback. Registration owns that allocation and releases it during
+  teardown. [Helper](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:274)
+  · [Teardown](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:562)
+- **5.4 Record:** The verified call chain is auxiliary bus probe → Rust
+  adapter `probe_callback` → sample `AuxiliaryDriver::probe` →
+  `ParentDriver::connect` → accessor. The sample locks its data, reads
+  the parent device reference, logs, and returns `()`. It does not
+  retain the callback borrow. No userspace path to the reported failure
+  was verified. [Bus entry](/home/sasha/linux-
+  cve/drivers/base/auxiliary.c:210) · [Rust adapter](/home/sasha/linux-
+  cve/rust/kernel/auxiliary.rs:84) · [Sample probe](/home/sasha/linux-
+  cve/samples/rust/rust_driver_auxiliary.rs:44)
+- **5.5 Record:** The adjacent direct accessor requires
+  `CovariantForLt`. The separate DRM accessor has a similar equal-
+  lifetime signature under its own registration contract. This candidate
+  changes only the auxiliary accessor. [Direct
+  accessor](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:342) · [DRM
+  accessor](/home/sasha/linux-cve/rust/kernel/drm/device.rs:421)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. The original
+  signature is present at line 319. [Local signature](/home/sasha/linux-
+  cve/rust/kernel/auxiliary.rs:319)
+- **6.2 Record:** **Clean apply.** The entire local `auxiliary.rs` blob
+  matches the candidate’s preimage, `60dfbec8f3302`. `git apply --check
+  --verbose` succeeded without adjustment.
+- **6.3 Record:** The file comparison, current signature, and path-
+  limited history show that this checkout has no equivalent correction
+  to the auxiliary method.
+
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **IMPORTANT, config-specific.** This is a shared Rust
+  driver-core abstraction for the auxiliary bus. Its safety contract
+  applies to Rust auxiliary child drivers using the accessor. [Module
+  configuration](/home/sasha/linux-cve/rust/kernel/lib.rs:48)
+- **7.2 Record:** The local `rust/kernel/` history shows active
+  maintenance, including recent callback thread-safety, `Sync` bound,
+  and driver-abstraction fixes. Blame dates this particular signature to
+  the v7.3 cycle.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure requires Rust and auxiliary-bus support. The
+  sole local caller also requires the optional PCI-dependent auxiliary
+  sample. The workspace `.config` disables Rust. [Sample
+  configuration](/home/sasha/linux-cve/samples/rust/Kconfig:152)
+- **8.2 Record:** The unsafe assumption matters when driver code relies
+  on equality between a device borrow and an invariant registration-data
+  lifetime. The local sample does not do this. Trigger frequency and
+  unprivileged reachability are unverified.
+- **8.3 Record:** **HIGH potential severity.** Guo identified use-after-
+  free during destruction as a consequence. The compiler experiment
+  verifies the erroneous permission in the old interface. An actual
+  kernel use-after-free was neither reported in the reviewed material
+  nor reproduced here. [Reviewer
+  analysis](https://lists.openwall.net/linux-kernel/2026/10/19/2452)
+- **8.4 Record:** **High safety benefit for users of the abstraction,
+  narrow demonstrated exposure, low backport risk.** The compiler can
+  enforce the corrected contract at the existing method boundary. The
+  patch applies verbatim, and the only local caller uses an ordinary
+  read. Out-of-tree callback compatibility remains unverified.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes the verified
+  lifetime defect in a safe interface, the reviewer’s teardown analysis,
+  independent testing of the matching diff, and exact local
+  applicability. Evidence against includes the absence of a failing in-
+  tree caller, added projection functionality, and a source-
+  compatibility change. Production incidence and runtime impact remain
+  unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Independent testing of the
+  matching diff and six local compiler checks across the two signatures.
+  |
+  | Fixes a real bug affecting users of the interface | PASS | The local
+  safe API accepts an invalid lifetime assumption for invariant data. |
+  | Important issue | PASS | The defect is in a memory-safety contract,
+  with a specific teardown consequence identified in review. |
+  | Small and contained | PASS | One method, one file, +11/−6 including
+  documentation. |
+  | No new features or APIs | FAIL | The existing kernel Rust method
+  also gains the ability to return covariant fields. There is no new
+  userspace API. |
+  | Applies to this tree | PASS | Identical preimage and successful dry-
+  run application. |
+
+- **9.3 Record:** No device-ID, hardware-quirk, device-tree, build-fix,
+  or documentation-only exception applies.
+- **9.4 Record:** Backport this commit on its independent safety merit.
+  The same signature change that permits valid projections also closes
+  the verified lifetime hole. No Nova series patches are required.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by path-limited subject search and read its
+full Git message. Confirmed the subject, body, author, committer, and
+six trailers. |
+| 2 | Inspected `git show --numstat --patch` and the default-context
+diff. Confirmed both hunks, +11/−6, and the unchanged helper call and
+callback invocation. `git diff --check` passed. |
+| 3 | Ran line-range blame, inspected `491784c54cc10`, checked release
+and `HEAD` ancestry with `git merge-base --is-ancestor`, and searched
+file history, author history, and `MAINTAINERS`. Inspected the
+subsequent Nova consumer. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 23-message matched
+mailbox and the linked 57-message earlier thread. Compared Krummrich’s
+tested diff IDs, read both Guo replies, and searched the stable archive
+and mirrors. Direct web requests returned access errors and some `b4`
+requests returned HTTP 503. The mailboxes and archive copies supplied
+the cited correspondence. |
+| 5 | Semcode was unavailable. Searched tracked source with `git grep`,
+resolved the two distinct methods, and read the C probe, Rust adapter,
+sample, helper, teardown, and `ForLt` definitions. |
+| 6 | Checked the tag, Makefile, local source, blob IDs, scoped Git
+status and history, and `git apply --check --verbose`. The patch applies
+cleanly. The reviewed source was not modified. |
+| 7 | Read the auxiliary-bus maintainer entry, module configuration, and
+the 20 most recent local `rust/kernel/` history entries. |
+| 8 | Checked sample Kconfig, `.config`, and the sole caller. Used
+`rustc 1.100.0` with the extracted methods and a stubbed storage helper.
+After correcting a syntax typo in the temporary fixture, all six compile
+expectations matched. These were type checks. No full kernel build,
+boot, or crash test was performed. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the six requested criteria. No runtime incident, out-of-tree trigger, or
+stable nomination was assumed. |
 
 **YES**
 
- .../wireless/intel/iwlwifi/pcie/gen1_2/tx.c   | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ rust/kernel/auxiliary.rs | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-index dc2fe0c4f68c8..ac6c82ba6f78b 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-@@ -2552,6 +2552,7 @@ void iwl_pcie_freeze_txq_timer(struct iwl_trans *trans,
- 	}
- }
+diff --git a/rust/kernel/auxiliary.rs b/rust/kernel/auxiliary.rs
+index 60dfbec8f3302..06f816420790a 100644
+--- a/rust/kernel/auxiliary.rs
++++ b/rust/kernel/auxiliary.rs
+@@ -305,6 +305,10 @@ impl Device<device::Bound> {
+     /// `F` is the [`ForLt`](trait@ForLt) encoding of the data type. The closure receives a pinned
+     /// reference to the registration data.
+     ///
++    /// The outer reference carries the `&self` lifetime while the inner type carries the HRTB
++    /// lifetime `'a`, implying `'a` outlives `&self`. This allows the closure to coerce covariant
++    /// sub-fields (e.g. `&'a T` to the caller's lifetime) and return them directly in `R`.
++    ///
+     /// For covariant types that implement [`trait@CovariantForLt`], prefer
+     /// [`registration_data`](Self::registration_data) which returns a direct reference.
+     ///
+@@ -314,13 +318,14 @@ impl Device<device::Bound> {
+     /// Returns [`ENOENT`] if no registration data has been set, e.g. when the device was
+     /// registered by a C driver.
+     #[inline]
+-    pub fn registration_data_with<F: ForLt + 'static, R>(
+-        &self,
+-        f: impl for<'a> FnOnce(Pin<&'a F::Of<'a>>) -> R,
++    pub fn registration_data_with<'this, F: ForLt + 'static, R>(
++        &'this self,
++        f: impl for<'a> FnOnce(Pin<&'this F::Of<'a>>) -> R,
+     ) -> Result<R> {
+-        // SAFETY: The HRTB closure prevents the caller from smuggling in references with a
+-        // concrete short lifetime, making the round-trip from `'static` sound regardless of
+-        // variance.
++        // SAFETY: The HRTB on the inner type prevents the caller from exploiting a specific
++        // choice of `'a`. Covariant sub-fields can be safely coerced to `'this`, while
++        // invariant fields cannot be coerced and thus cannot escape with an incorrect
++        // lifetime.
+         let pinned = unsafe { self.registration_data_pinned::<F>()? };
  
-+#define HOST_COMPLETE_QUICK_TIMEOUT	msecs_to_jiffies(200)
- #define HOST_COMPLETE_TIMEOUT	(2 * HZ)
- 
- static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
-@@ -2585,10 +2586,32 @@ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
- 		return ret;
- 	}
- 
--	ret = wait_event_timeout(trans_pcie->wait_command_queue,
--				 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
--					   &trans->status),
--				 HOST_COMPLETE_TIMEOUT);
-+	/*
-+	 * There is a race between the PCI link power save flows and the
-+	 * notification / MSI-X interrupt in the firmware.
-+	 * If we didn't get a response after 200ms, poke the config space
-+	 * to force a wake-up of the PCI link.
-+	 */
-+	for (int i = 0; i < 2; i++) {
-+		ret = wait_event_timeout(trans_pcie->wait_command_queue,
-+					 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
-+						   &trans->status),
-+					 i == 0 ? HOST_COMPLETE_QUICK_TIMEOUT :
-+						  HOST_COMPLETE_TIMEOUT);
-+		if (ret)
-+			break;
-+
-+		if (i == 0) {
-+			u32 val;
-+
-+			pci_read_config_dword(trans_pcie->pci_dev,
-+					      PCI_VENDOR_ID, &val);
-+			IWL_DEBUG_HC(trans,
-+				     "write_ptr: %d: no response after %ums poking config space\n",
-+				     txq->write_ptr,
-+				     jiffies_to_msecs(HOST_COMPLETE_QUICK_TIMEOUT));
-+		}
-+	}
- 	if (!ret) {
- 		IWL_ERR(trans, "Error sending %s: time out after %dms.\n",
- 			cmd_str, jiffies_to_msecs(HOST_COMPLETE_TIMEOUT));
+         Ok(f(pinned))
 -- 
 2.53.0
 
