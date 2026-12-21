@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838200;
-	b=zGWBFIce4IKSJMvDr1CNTXjhKPPN3VZkKWeDh7zQhKo1pZIF6zWM2O6zvYU1zIEnFVSF
-	 nOnmwOiYZGtWxjsEXm/hAFsMvK1G3tuQbl99AJbdsqywe/y3dnSk5IUiv6wjnmsP/ZQPf
-	 yUtl+GKLGtibmBs/mwnXjAljE/ruEf896P+9cxGSEOqwAOjNTJClujB3oMYGq6PbkcyZD
-	 ErdcrIXlg8FmubgrIXvD9sDhPJ5IV9DZ5Mfh9bJs5vfmzoeMWuyDi+RKJ3ETOmz/S1sCo
-	 EhTFdlu+nXsy4bTZp8yEM79GLEFF0RHGMeDJmwIIaY9X0MK45MTNRDYecPWqiHEfo2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838200;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=AnXhriAXJUpJ5EzMr1zmPlgEHlClFap+kNZmysPEJyc=;
-	b=ojeT8l5zfFEDGh1OupuHdgWOiBNje3/+1Cqz3YO0pgiq3GMdmgrmNFkpt8zqTl423Goo
-	 uLYJoVwgNbHtBlrshm0EFUrCnpnKhP2jrAdm+P3sZIhq1mYZ+tH37zRVYGeu2IbH6NYiK
-	 H3awXiNGiA+AyHfiZ1Om8H0x3SszL8/vHumheB9n0a13w8lp+4cVqFvkNBkCWSiCGyjvI
-	 +eg9+xSa2m21U5w2vWs93LeX92VxHem88cRzsxJq2GZxeXAWGDW/SBYABpkbK/vHB7Atb
-	 WTyVPmFixH3IdGAM+1Pszt+Wg0nbsRgs4JdCRgpsOZguZWR1fnESbQ/6vXyg9RkPNLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bnCYT6eF;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797838300;
+	b=mV0/gx224gONKC/Yf8ySyBO8TdKqDSll74vgY9MpEB1smTlxwHsgEnPkRDDZcPE9Pxdu
+	 w/9bmOJ4xJ/TQvPixPUy8bz5cCh/oSn/Kre208x2IOdDsCOkDWe431yokwRp1/XhOHgoo
+	 h9CNZO6kEJvDLaHGhDd7er/3qddDi2ha8C1V0PduMvSRMBSL0TGNtCaA1OF+WCtyI/+kk
+	 IfiNmKpQcxq5HEpe3VuC0wlK1pP8xD+D3ILb/l3ARF3RG5ZOQME0ohTEQvdZs87qx1S5e
+	 /s6gXZ8cIG3BLvOGIvwGgzbS0DU6r3lDRYperx06vO+QEUVV/IMCQbFaZV2IIeBbp6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838300;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6I0OWj5yKlEo7Povvis4a4+2+LWUwwfEkhNqWSVckMw=;
+	b=YCH8t6tBFFrCkMB0ciM4xgdefQs1Xf0cPJadoCbM+xk43jKvrfh8fnZP2FI8E+N+1vYw
+	 6mmkxgtfcMoVgKc3af0StMvxsvUv8UIwKEhSsSdZm9DjQNY37od/4uDgpK2cE+ykrCiYX
+	 KtWFjqaAo6Y1fEYg527W4xiPgMVDB2OxrS25Bd6vkreeaG6FndurBQRW8Yy6H+LtQ/zyR
+	 Z3hGZS6CfPtkImOXbhf6UT0nmoIqMHbz6OVQUMzoGu7Fd83eBIagk+Mx1Pe091dJqbzCR
+	 cPgNbVHuSULEVAPHwl5fbVSdIRdk5/CFz1/M3tsRvxaguBp1H9z5bXFitdn9D8kvYwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ax/k+7BX";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294C8606A31A;
+	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax/k+7BX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797838300;
+	b=CgA9A0PjNXqji1OBxXqsIMNfdDbjHMitusN8kDQGTI5w2ZyIyC2pB1LlHgdf1ZH3NSRN
+	 PI4iKaN5eMzm/sJ/sZGBhd9o/fT7I524wIEXNvIptcEb+f1j4HaefFMlkjsgFxCzunw3j
+	 sAySUttzgBuR7S/L7cG+7e1HZfWmEYvBABq+sXPa4BrAKCxSxy57DHZ80clCFRgJGljZh
+	 JLrWHDRvILZ0kForFU7wq/2JrnC/4T+yQI/ZCH091MemRBIE75fk8VpqzXcxW8vNHQxhs
+	 D8c124HVK2bEiv6K65zlBdrStTD872y/0qtMeoWIsgQCcs9KGKwJq5GJtfRav4ELKDg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797838300;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6I0OWj5yKlEo7Povvis4a4+2+LWUwwfEkhNqWSVckMw=;
+	b=JG5sp2owPcnJnIY1GBhTUY/3Wqwrhmh3DKzI1Hltp7BgFyRP8eflyV+MpRMZ43c8rVD6
+	 PFub9wjsC9ePe/D+G0TjkP5/d9c38+bAq0uixbKBuB7DMRqtUgklQhSxa8jWrSG7z/wfh
+	 E1Cr1Jq9JfijxS2wiObRapVgn3hZDpHqLzKFpUM4teuHVAvUFq7e1jzKRqhm+IQEhXIw0
+	 hKfMDxygpcMTNxWxuimWxZlu+f2zOiYHGH6i7xHw9g0lPTozEUWx7UNEOpeoSXzxCy6On
+	 zPJLXwPXh/owG2c7/K2Maxocd+8n9uT36HuVtQXG4gKYqX1/ssA3YJco4MBquV9l11w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9308F606A31A;
-	Mon, 21 Dec 2026 07:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9308F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bnCYT6eF
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jt8zN27Snz5B1Jy;
-	Mon, 21 Dec 2026 15:29:52 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797838192;
-	bh=AnXhriAXJUpJ5EzMr1zmPlgEHlClFap+kNZmysPEJyc=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=bnCYT6eFGh0SfAB6TWbHCtjykjrxL9qlno0T1n4bFhLs7wK5bPYX8NhRXxt1JIWEI
-	 2EHEH/RDyrRKqlJ8ROQGAyLhSxe8jKrxTLrvvB1x7jqVTCNP+A2Q7i87KSPu79KVHW
-	 wp0j58M+peJcncybP4syQWiTH3y6VrKZvXCuRdIaS6sPEzWBf0Lh/Qk46bJPUcsS+1
-	 ArbLxFQ7Zhra1R6BzGzHBGGKiNkkmr41F5oa9Mxs7HYll6q01P0Xrota7zIw028V+5
-	 Ux7TDc08JDyIkFhw5BYmTmeo86t/V3+aV0ZRnCVVqHvJo+F01lW1GuDHzhdA4761Wg
-	 bSPd24vr2pJJA==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BL7Tjh9087795;
-	Mon, 21 Dec 2026 15:29:46 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 21 Dec 2026 15:29:48 +0800 (CST)
-X-Zmail-TransId: 2af96b28d56cf22-62029
-X-Mailer: Zmail v1.0
-Message-ID: <20261221152948037OSngdU2JzhOueMoeZFufm@zte.com.cn>
-In-Reply-To: <CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com>
-References: 20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn,CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com
-Date: Mon, 21 Dec 2026 15:29:48 +0800 (CST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 67E701F000DB;
+	Mon, 21 Dec 2026 07:31:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797838299;
+	bh=6I0OWj5yKlEo7Povvis4a4+2+LWUwwfEkhNqWSVckMw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ax/k+7BXduY3L7d+5VC5+SW7FryKnrUksreKLNDWQn94qL4Z6V+L41ejf4caQgU/P
+	 ojQB/IS40YYZFYaoiUQ9REHWtJToGOLyzP4QXpR+pjylOEKo69hCWZUC5SKVoSrbCO
+	 QRpZ84fWo9mhXfecyH52SdjaoCq+LeystH5mAjH30J46QplpXQYJu4eAhd3szP6fIC
+	 v8qB2/PBIzZVR2yQS7DSdk6raIfA4P+Sf/hL3ej0z70CMOW0kmixqD0fTSRs9uuhU0
+	 eOPdQp3cz5TwzNxsFGNVrBKQVV7dJuYsU87w6vT456R1mwf1nS8HSYXmOggvFsk0Jt
+	 M2JMeoQIxuOYA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EDB2956000;
+	Mon, 21 Dec 2026 07:31:38 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Mon, 21 Dec 2026 08:31:13 +0100
+Subject: [PATCH v4 1/9] libceph: let a dispatcher tell whether its
+ connection was closed since
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,46 +82,136 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <sarthakkukreti@google.com>
-Cc: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
-        <mpatocka@redhat.com>, <bmarzins@redhat.com>, <ebiggers@kernel.org>,
-        <bgeffon@google.com>, <stevensd@chromium.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2Ml0gZG0tdmVyaXR5OiBkb2N1bWVudCB0aGUgc2NvcGUgb2YgbWF4X2FjdGl2ZQ==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BL7Tjh9087795
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Mon, 21 Dec 2026 15:29:52 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B28D570.000/4jt8zN27Snz5B1Jy
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-1-6c17ad3aa2de@clyso.com>
+References: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
+In-Reply-To: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=3923;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=2sUGcdAoXJRdnQ6BYwIZatfyhqOzyuRa7LX1C74Ly90=;
+ b=yXYMNN1gYkE5plwp08IRD0KAXOkmsWtHMPQ8sdfDDVaLqkSq/2TnHvSayJb59OLw90C3JDC3g
+ UZT5RN1wVirBCnR2YkM2dfDsLHHICEblyFkioa0NVhg2hQ8xp4K39M7
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Hi Sarthak,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-> Thanks for the documentation fix. Slight correction here: verification
-> also falls back to verify_wq when it cannot complete without sleeping
-> (e.g., error handling/FEC), not only on a hash cache miss.
+The connection worker drops con->mutex before it hands a message to
+ops->dispatch(), or a peer reset to ops->peer_reset().  A
+ceph_con_close() (and ceph_con_open() to a new address) can run in
+that window, and the callback cannot tell that the message it is
+handling belongs to the session that close ended.
 
-Agreed. I'll update the option description to say that verification
-falls back to the target's workqueue when it cannot complete in that
-context, such as on a hash cache miss or when error handling (including
-FEC) is needed.
+CephFS needs this once the MDS reconnect is no longer done from the
+monitor dispatch: a reply or cap message from the old MDS daemon must
+not be applied after the reconnect to the new one was built.
 
-> I agree with Eric: the workqueue tuning specifics should already be
-> covered in the workqueue documentation and internal workqueue
-> naming/lookup details should not be in the verity documentation
-> either. Adding it here just adds more scope for drift if/when
-> dm-verity's workqueue usage or WQ_SYSFS tunables change. The same is
-> true for dm-verity using dm-bufio and dm-crypt also using WQ_SYSFS.
-> Please drop this section and keep just the try_verify_in_tasklet
-> update.
+Count the closes in con->gen, under con->mutex, and record the count
+in con->dispatch_gen when a message or reset is taken for dispatch.
+ceph_con_dispatch_stale() compares the two.
 
-Agreed. I'll drop the Workqueue tuning section and send v3 with only
-the try_verify_in_tasklet update.
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ include/linux/ceph/messenger.h | 19 +++++++++++++++++++
+ net/ceph/messenger.c           |  2 ++
+ net/ceph/messenger_v1.c        |  1 +
+ net/ceph/messenger_v2.c        |  1 +
+ 4 files changed, 23 insertions(+)
 
-Thanks,
-Shao
+diff --git a/include/linux/ceph/messenger.h b/include/linux/ceph/messenger.h
+index 37ac7c21a922..52d96f5a6893 100644
+--- a/include/linux/ceph/messenger.h
++++ b/include/linux/ceph/messenger.h
+@@ -497,6 +497,15 @@ struct ceph_connection {
+ 
+ 	struct mutex mutex;
+ 
++	/*
++	 * Bumped by ceph_con_close() under #mutex.  #dispatch_gen is the
++	 * value it had when the message (or peer reset) being handed to
++	 * ops->dispatch (->peer_reset) was received: the connection worker
++	 * runs one at a time, so it's stable while that callback runs.
++	 */
++	u32 gen;
++	u32 dispatch_gen;
++
+ 	/* out queue */
+ 
+ 	/**
+@@ -615,6 +624,16 @@ extern void ceph_con_open(struct ceph_connection *con,
+ 			  struct ceph_entity_addr *addr);
+ extern bool ceph_con_opened(struct ceph_connection *con);
+ extern void ceph_con_close(struct ceph_connection *con);
++
++/*
++ * Called from ops->dispatch or ops->peer_reset: true if the connection
++ * was closed (and perhaps reopened) after the message or reset was
++ * received, i.e. it is from the session that ceph_con_close() ended.
++ */
++static inline bool ceph_con_dispatch_stale(struct ceph_connection *con)
++{
++	return READ_ONCE(con->gen) != con->dispatch_gen;
++}
+ extern void ceph_con_send(struct ceph_connection *con, struct ceph_msg *msg);
+ 
+ extern void ceph_msg_revoke(struct ceph_msg *msg);
+diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
+index 71def09ff362..726bcfe1b137 100644
+--- a/net/ceph/messenger.c
++++ b/net/ceph/messenger.c
+@@ -611,6 +611,7 @@ void ceph_con_close(struct ceph_connection *con)
+ 	ceph_con_reset_protocol(con);
+ 	ceph_con_reset_session(con);
+ 	cancel_con(con);
++	WRITE_ONCE(con->gen, con->gen + 1);
+ 	mutex_unlock(&con->mutex);
+ }
+ EXPORT_SYMBOL(ceph_con_close);
+@@ -1460,6 +1461,7 @@ void ceph_con_process_message(struct ceph_connection *con)
+ 		con->peer_name = msg->hdr.src;
+ 
+ 	con->in_seq++;
++	con->dispatch_gen = con->gen;
+ 	mutex_unlock(&con->mutex);
+ 
+ 	dout("===== %p %llu from %s%lld %d=%s len %d+%d+%d (%u %u %u) =====\n",
+diff --git a/net/ceph/messenger_v1.c b/net/ceph/messenger_v1.c
+index 97834245321f..64f1bd51134f 100644
+--- a/net/ceph/messenger_v1.c
++++ b/net/ceph/messenger_v1.c
+@@ -886,6 +886,7 @@ static int process_connect(struct ceph_connection *con)
+ 		prepare_read_connect(con);
+ 
+ 		/* Tell ceph about it. */
++		con->dispatch_gen = con->gen;
+ 		mutex_unlock(&con->mutex);
+ 		if (con->ops->peer_reset)
+ 			con->ops->peer_reset(con);
+diff --git a/net/ceph/messenger_v2.c b/net/ceph/messenger_v2.c
+index 3e57db6e3e69..a2a6a46ad09f 100644
+--- a/net/ceph/messenger_v2.c
++++ b/net/ceph/messenger_v2.c
+@@ -2843,6 +2843,7 @@ static int process_session_reset(struct ceph_connection *con,
+ 		ceph_pr_addr(&con->peer_addr));
+ 	ceph_con_reset_session(con);
+ 
++	con->dispatch_gen = con->gen;
+ 	mutex_unlock(&con->mutex);
+ 	if (con->ops->peer_reset)
+ 		con->ops->peer_reset(con);
+
+-- 
+2.53.0
+
+
