@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863657;
-	b=lvtKn/LHzMEPHi8SwqkwfL0s5zOV4oo4d6sMEYXdE3PQEZzbORmJS2anKPCixHmN0jfc
-	 /bRdiT9lahNN7JPERcLs5C3pr9v/0nW1h0sxJWMhXH3NpHDUJEmvRksPSD4uH8sJfaecx
-	 b0nuek9tTJmf9s7lbMHOYeUtYeOjuE+DNKeP7RnqPvGkXWZME1rz9jcksd9mkBfC5h7HJ
-	 PnjxRWSXlXJV+fVTqiBcZ9LD1pkOp+2AMEyMCSerMVbFMpC3H8JsNGKjNAjFlDLSl2L0Z
-	 wB0Fw6v95rhRAP++z4REyqvUxKUFz0XASrjvFMHSFCf9j9QPdN4bdDvgAm11MHT7jmA==
+	t=1797863663;
+	b=4fMX0tskeT8Yje5+ynTsntvu7lL89grzUoCaHZyKMoyw/Yu1JLY4BmG462ydsgsWOit8
+	 lX3bp4lEBSx387W7P7ucTPQn9vowEGkNdt2JyvHmEAOXV8iJhuuYivNkWKDRaaSE/7YNZ
+	 RD7RIGnOddNtxECwK8vzlORVkYRjWMRZQf7s3UIVBsoJ40I0h0lHbtqr6fhp98Lg1dfNc
+	 bfik4V3CzkEEW0jWYYDT97xzxO4bfZWiFczNN0t0CfkQ2xYncxXkY6LSIUiVTXIAJYinj
+	 jV1IQbb2TbLDm2/TZvxsXfWeC/OQsqCU1HnxVQMldUD7dfjExX9+yEPPgzBNOqJ32kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863657;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=IaP7eX2aC/7HSZQmQkr1MESGIFlqjdQDgxXuHmbgGdc=;
-	b=f78nSeTuLtxRG1asd7rfmDHNIsWBvkNXYb4/xPuwDbRTwszdXS4qlF8YUdoZeqIabuiB
-	 qqf5ciUK0fX6LZvig04wZbhPPq7pWufmqYdbWcV3hjnR8jf2rnFL5L4Etp/9efqH8pYBE
-	 gbgymOPB6Z3F4PyQn0AANCRfDPQlGSTZ5vl4WXz7CV4XbJGTPbS5A08nPfo4bOJQwaeCB
-	 ikjrEF26DC0UbKsyDqp6kJUyW/l9ebZgAZ4+jLo381p4SLJfN3rSB1Vs7OmnXDBdq8BKX
-	 M5MrGNDrSTLOQv3ClV7Hsa4qWbS01dr4gp2etDn6PcArQ+/5yA4A8ZvqHFCof5KUrGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863663;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
+	b=32z0TaJwzAjITdRzMrXIiL4JcZalrefR9bSAX4uQ89loOAmZuuD8jmD4vjC9pk1lhOWr
+	 O7g7wo/D9MZnGABAqkpIF64nCb4fvSF2pp8UU4sJ74KV/vRbO35e/nDKl131k+XBTCUJU
+	 4qUJtgJ9OY6SlfBi5PRPwAWIlw/ijuA/NAHo4vygjdRwo/aDtgmUtJ8TPNMCjXUi52ME4
+	 5VPogSl82aOIqKB6zto3ZAKw1U0hCl2lppCIf+AF22FvQtlDagDoGWSmzugwUSRqQMuoY
+	 Th4Ie8RytBDiPjx4II7XVGJuzayeAU9x44lGBYJ7RcDauOCzwwcgYkGEydtYkSQwxIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IgkOiWVl;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg;
+	arc=none smtp.remote-ip=83.166.143.170
+Received: from smtp-8faa.mail.infomaniak.ch (smtp-8faa.mail.infomaniak.ch [83.166.143.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAC5606A692;
-	Mon, 21 Dec 2026 14:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EAC5606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AC4606A6A2
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AC4606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IgkOiWVl
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUKY81444502;
-	Mon, 21 Dec 2026 14:33:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=IaP7eX2aC/7HSZQmQ
-	kr1MESGIFlqjdQDgxXuHmbgGdc=; b=IgkOiWVlWFuDcKUVRb3d2YWXfTmsZo0+w
-	d9hTPkM+ncz4ywtA0aShYvf+t6pCsDT3765wBsqE3DeheNXSid4/RGXhBhTP91dV
-	CIWsw1Owd9/9x/+ffNX+VliPgPOfFhUexhxCpL/JCJRRStcqsDFNjen7dA2K9OUr
-	aaqjx/6NYxb8eeF6xOXppxTgUcWJmKQSECXNHqO1oBbUJnHW15rwQGx6NQ0pqLUg
-	pSWPI6gW1lvQ3Y2a5UPgfDfgOPsmlVG8Jk57wAxDcqdhcnMTlK9huJz4pxu92I+i
-	7Qe0oKg76ZUaZ3KTTjfr+7tl2ApnefhOHmCgz6YCcLspwLrZpGQfw==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk91m8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:33:58 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYCPe638977;
-	Mon, 21 Dec 2026 14:33:57 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jw6f6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:33:57 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEXucG29360870
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:33:57 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 32BB65805A;
-	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 685EC58052;
-	Mon, 21 Dec 2026 14:33:47 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:33:47 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Vipin Sharma <vipinsh@google.com>,
-        Raghavendra Rao Ananta <rananta@google.com>,
-        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
-        Josh Hilke <jrhilke@google.com>,
-        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
-        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
-        linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 14/15] vfio: selftests: Test sPAPR DMA mapping failures
-Date: Mon, 21 Dec 2026 20:01:08 +0530
-Message-ID: <20261221143109.90438-15-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg
+Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtLNz3RCRztQM;
+	Mon, 21 Dec 2026 15:34:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797863651;
+	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=OgrCipKg7eFxLCbILQISG3uIBe+GXrAjBphexqPsGyhE1VfVJTAcKs6Jpp4Z/u0sL
+	 Z5BRzD/8tw3ZMDACQbkfg7VXcxAKEpTQZIaqaFwH0Q1BrKGNGn4u14KAV6yGmbByrP
+	 +YX0mNuMOF9khsUtL+Bj0dkF4iK7svV1zm0ecZNE=
+Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtLNw3GqHzJNB;
+	Mon, 21 Dec 2026 15:34:08 +0100 (CET)
+Date: Mon, 21 Dec 2026 15:34:03 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
+	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+Message-ID: <20261221.Gie0aere7fiz@digikod.net>
+References: <20261117101845.2523770-1-mic@digikod.net>
+ <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com>
+ <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+ <20261219.phepheiYa2ih@digikod.net>
+ <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,406 +77,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: 77GEcpj8Ffc5ZTx-aA2-7sOHDibLp9S2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX838XyHrvrHrD
- t1q4r+aPWTclufc15KlQHc8ISVLDk7GdK/t/RmgTtOFal5LgKIzbGMNbr/Z0vdksNvSSfDHwmQw
- /9yQfCkkmI8lBMNBJVqwARQwYLnNHZY=
-X-Proofpoint-ORIG-GUID: 8duPBr3uEAnHThkRaC-HZf27p_byt-FZ
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2938d6 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=iisbAW5BoJ_vHKqk4ocA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX2Z2qqbdy9PAv
- I4AJqLhtYM3uxECR1pfOhw9VkvxIxPuQDPcaa9O9twFDWPA9zCtMnwcmKlGn3WEjfJdhcUEUqSC
- 5i+aI3wd6LjEcvl6AdBv13EFWQtT0GkvquoAE6+z1B5vQCBx+zMnRcMRgwvT0KBU6RDVCsq3hr8
- YETF7iN9Nw3CjvuXCdetD2LFL+70fwqw7qAMVIMbqiiw+pSQW61P0nmUtD5NxCC1yuJzg+tQL/a
- piIHl5JWW6j4D70Ong+VmWJob8E7+mpXPpQ5ONvWh4F5KwMfL9GXm4CJtJgY/xg2f1Nt/B7ntSF
- xbb8YpWPFg3QHmy8+AkZEpXuDuyjup40fuKYm0IiKYyNZTz0BsvwnCx1sAbWY07T8LV+RsqZm1s
- ecnIEzfJd3VkMsvgPfxhO/cWjx1ro+xDTw/9oa8MEbYzfr00+SpgPAteNZyrYYDMgWu5E/OLkUE
- pxl44aApBgpNMx2vjrw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
+In-Reply-To: <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+X-Infomaniak-Routing: alpha
 
-Exercise invalid DMA ranges, mapping errors, duplicate mappings
-and failed memory unregistration.
+On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
+> On Sat, Dec 19, 2026 at 5:34 PM Mickaël Salaün <mic@digikod.net> wrote:
+> > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> > > On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
+> > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
+> > > > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
+> > > > > > >
+> > > > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
+> > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> > > > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
+> > > > > > > internal check.  They use cap_capable() instead of capable() on purpose:
+> > > > > > > other stacked LSMs should not have to authorize these capabilities,
+> > > > > > > which may mean something else for their security model.  This also hides
+> > > > > > > these capability uses from LSMs that restrict capability use in general:
+> > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
+> > > > > > > from managing AppArmor policy.
+> > > > > > >
+> > > > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
+> > > > > > > it calls after cap_capable().  Only LSMs that implement this new hook
+> > > > > > > see these checks, so LSMs that only implement the capable hook are still
+> > > > > > > not asked about another LSM's policy, and the calling LSM's own capable
+> > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
+> > > > > > > the capability guards, so that BPF LSM programs can tell these checks
+> > > > > > > apart, and so that an LSM calling the helper can recognize its own
+> > > > > > > checks.  Landlock implements this hook in the next commit.
+> > > > > > >
+> > > > > > > The new hook changes nothing for current users of the capable hook, and
+> > > > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
+> > > > > > > the caller's would not keep this property: BPF LSM programs attached to
+> > > > > > > the capable hook would start seeing, and could deny, these checks after
+> > > > > > > a kernel update, and the other MAC LSMs would be asked about another
+> > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
+> > > > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
+> > > > > > > explicitly ignore the flagged checks.
+> > > > > > >
+> > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > > > Cc: Günther Noack <gnoack@google.com>
+> > > > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> > > > > > > ---
+> > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > > > >  include/linux/security.h      |  9 +++++++
+> > > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
+> > > > > > >  3 files changed, 58 insertions(+)
+> > > > > >
+> > > > > > My apologies, you had a couple of patchsets in flight with similar
+> > > > > > names and when I was clearing out my review queue I mistakenly thought
+> > > > > > this was superseeded by the patchset below (based solely on the name).
+> > > > > > I'll try to get to this today, this weekend, or early next week.
+> > > > > >
+> > > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
+> > > > >
+> > > > > I'm quickly skimming the code and descriptions and I thought I would
+> > > > > put this out for a quick sanity check: this patchset allows any LSM
+> > > > > that registers a security_capable_lsm() to enforce policy on other
+> > > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+> > > >
+> > > > Yes.
+> > > >
+> > > > I was wondering whether there would be objections on those grounds.  But
+> > > > it's what landmark needs (well, wants).
+> > >
+> > > Yeah, to be honest I'm kinda surprised this was even proposed, but I
+> > > guess it doesn't hurt to toss an idea out to see if there is any
+> > > interest.  However, in this particular case I'm not convinced the new
+> > > security_capable_lsm() hook has much value as it is currently
+> > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
+> > > behavior in SELinux at this moment (patch 5/6).
+> > >
+> > > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
+> > > is being introduced as a way of enforcing a capability check on a
+> > > specific LSM.  Unfortunately, the only LSM to register a callback in
+> > > this patchset is Landlock, and it ignores the LSM parameter, removing
+> > > the only thing that makes this hook unique, effectively turning this
+> > > into another security_capable() hook.  This is not a very convincing
+> > > argument for the new hook.
+> >
+> > The reason for the separate hook is to preserve what the existing
+> > capable hook sees. These call sites deliberately use cap_capable() so
+> > that existing capable consumers aren't asked to authorize capability
+> > checks that guard another LSM's policy. Changing the call sites to
+> > security_capable() would expose these checks to those consumers,
+> > including existing BPF LSM programs. The separate hook keeps the
+> > commoncap check and lets interested consumers opt in.
+> >
+> > Landlock applies the same restriction in both hooks, but the distinction
+> > is which consumers are called, not how Landlock decides. Landlock
+> > doesn't need the LSM ID, and I'd leave it out unless there's a concrete
+> > use for it.
+> 
+> There is no practical distinction in this patchset, and the argument
+> that this new hook is different from the existing security_capable()
+> hook simply because no other LSMs (currently) provide a callback
+> implementation is tenuous at best.
 
-Verify errno preservation, registration tracking, unmap-all
-accounting and successful cleanup retry after an unregistration
-failure.
+Does that mean that you're ok to just use the security_capable() hook?
 
-The tests provoke unregistration failure by unregistering the memory
-behind the library's back. Failure of both MAP_DMA and its rollback
-UNREGISTER_MEMORY is not covered.
+How would current LSMs handle their own capability checks?
 
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- .../selftests/vfio/vfio_spapr_ddw_test.c      | 337 +++++++++++++++++-
- 1 file changed, 333 insertions(+), 4 deletions(-)
+> 
+> > > Even if Landlock incorporated the specified LSM into the capability
+> > > check, I'm not convinced this is a good idea, or even in keeping with
+> > > the basic concept of capabilities.  If Landlock wants to enfoce
+> > > capability restrictions on other LSMs, LSMs that have explicitly
+> > > avoided this in the past, I think Landlock first needs to convince
+> > > those other LSMs to use security_capable().
+> >
+> > Wherever the kernel checks a task's capability to authorize an
+> > operation, that check should be subject to LSM mediation. That includes
+> > checks made by SELinux. A direct call to cap_capable() checks the
+> > capability without invoking the LSM capability hooks, so other stacked
+> > LSMs cannot deny that capability use at this call site.
+> >
+> > In the SELinux case, Landlock would enforce the task's restriction on
+> > using CAP_MAC_ADMIN, not decide what a security context means or
+> > whether SELinux policy allows the operation. SELinux would still make
+> > its own policy decision. I'd keep SELinux in scope for the design
+> > discussion: the goal is to mediate the task's use of the capability
+> > without changing what existing capable consumers see or how SELinux
+> > makes its own policy decision.
+> 
+> As I mentioned in my last response, I see no reason to change the
+> existing SELinux behavior.
 
-diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-index 8a4ea68fa8e1..316f37e4c4e0 100644
---- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-+++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-@@ -1,10 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Tests for the sPAPR TCE v2 IOMMU: discovery, creation and removal of dynamic
-- * DMA windows (DDW), and mapping into them with raw ioctls and with the
-- * library's helpers. The tests do not depend on each other: every test that
-- * needs a dynamic window creates one and removes it again before returning. The
-- * platform's default window is never removed.
-+ * DMA windows (DDW), mapping into them with raw ioctls and with the library's
-+ * helpers, and the error paths of those helpers. The tests do not depend on
-+ * each other: every test that needs a dynamic window creates one and removes
-+ * it again before returning. The platform's default window is never removed.
-  *
-  * The tests need a PCI device in an IOMMU group of a PowerPC host that
-  * provides the sPAPR TCE v2 IOMMU. They are skipped everywhere else, and the
-@@ -835,6 +835,335 @@ TEST_F(vfio_spapr_ddw_test, map_hugepage_in_window)
- 	ASSERT_EQ(0, munmap(vaddr, 1ULL << page_shift));
- }
- 
-+/*
-+ * The tests below cover the error paths of the library's map and unmap
-+ * helpers. They run in the default window, so they do not need DDW support.
-+ */
-+
-+/* Fail if memory is still registered: registering it again would be -EBUSY. */
-+static int memory_not_registered(struct iommu *iommu, void *vaddr, u64 size)
-+{
-+	int ret = vfio_iommu_spapr_register_memory(iommu, vaddr, size);
-+
-+	if (ret)
-+		return ret;
-+
-+	return vfio_iommu_spapr_unregister_memory(iommu, vaddr, size);
-+}
-+
-+#define ASSERT_NOT_REGISTERED(_iommu, _vaddr, _size) \
-+	ASSERT_EQ(0, memory_not_registered(_iommu, _vaddr, _size))
-+
-+TEST_F(vfio_spapr_ddw_test, map_overflow)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region region = {};
-+	void *vaddr = mmap_anon(SZ_128K);
-+
-+	region.vaddr = vaddr;
-+	region.size = SZ_128K;
-+
-+	/* The end address wraps around to 0. Userspace must reject the range. */
-+	region.iova = ~0ULL & ~(u64)(SZ_64K - 1);
-+	ASSERT_EQ(-EOVERFLOW, __iommu_map(self->iommu, &region));
-+	ASSERT_EQ(-EOVERFLOW, __iommu_unmap(self->iommu, &region, NULL));
-+
-+	/* An unaligned range whose last address wraps around to exactly 0. */
-+	region.iova = ~0ULL - SZ_128K + 2;
-+	ASSERT_EQ(-EOVERFLOW, __iommu_map(self->iommu, &region));
-+
-+	/* A zero-length range is invalid, and not "inside" any window. */
-+	region.iova = window->start;
-+	region.size = 0;
-+	ASSERT_EQ(-EINVAL, __iommu_map(self->iommu, &region));
-+	ASSERT_EQ(-EINVAL, __iommu_unmap(self->iommu, &region, NULL));
-+
-+	/* A range larger than the window, and one past its end. */
-+	region.size = window->size + SZ_64K;
-+	ASSERT_EQ(-ENXIO, __iommu_map(self->iommu, &region));
-+	region.size = SZ_128K;
-+	region.iova = window->start + window->size;
-+	ASSERT_EQ(-ENXIO, __iommu_map(self->iommu, &region));
-+
-+	/* Nothing was tracked or left registered by the failed attempts. */
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+	ASSERT_FALSE(region.registered);
-+	ASSERT_NOT_REGISTERED(self->iommu, vaddr, SZ_128K);
-+
-+	ASSERT_EQ(0, munmap(vaddr, SZ_128K));
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, map_error_preserved)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region region = {};
-+	void *vaddr = mmap_anon(SZ_64K);
-+
-+	region.vaddr = vaddr;
-+	region.size = SZ_64K;
-+
-+	/*
-+	 * Inside the window, but not aligned to the 4K IOMMU page size: userspace
-+	 * accepts it, registration succeeds and VFIO_IOMMU_MAP_DMA fails. The
-+	 * errno of the map must survive the cleanup (unregistration) that
-+	 * follows, which itself succeeds.
-+	 */
-+	region.iova = window->start + 1;
-+	ASSERT_EQ(-EINVAL, __iommu_map(self->iommu, &region));
-+
-+	ASSERT_FALSE(region.registered);
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+	ASSERT_NOT_REGISTERED(self->iommu, vaddr, SZ_64K);
-+
-+	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
-+}
-+
-+/*
-+ * A failing REGISTER_MEMORY, MAP_DMA, UNMAP_DMA or UNREGISTER_MEMORY of the
-+ * library cannot be injected, and the library does not leave a window between
-+ * its registration and mapping for the test to change kernel state in. The
-+ * combination "MAP_DMA fails, then UNREGISTER_MEMORY fails" is therefore not
-+ * covered. What can be tested is the failure of UNREGISTER_MEMORY after a
-+ * successful UNMAP_DMA, which the tests below provoke by unregistering the
-+ * memory behind the library's back. That the library then retries successfully
-+ * is shown by restoring the kernel's registration, not by clearing library
-+ * state.
-+ */
-+TEST_F(vfio_spapr_ddw_test, unregister_failure_keeps_state)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region region = {};
-+	void *vaddr = mmap_anon(SZ_64K);
-+	u64 unmapped = ~0ULL;
-+
-+	region.vaddr = vaddr;
-+	region.size = SZ_64K;
-+	region.iova = window->start;
-+
-+	ASSERT_EQ(0, __iommu_map(self->iommu, &region));
-+	ASSERT_TRUE(region.mapped);
-+	ASSERT_TRUE(region.registered);
-+	ASSERT_FALSE(list_empty(&self->iommu->dma_regions));
-+
-+	/*
-+	 * Make the cleanup after a successful unmap fail without any error
-+	 * injection: undo the kernel state behind the library's back so that
-+	 * the library's own unregistration finds nothing to unregister.
-+	 */
-+	ASSERT_EQ(0, raw_unmap(self->iommu, region.iova, region.size));
-+	ASSERT_EQ(0, vfio_iommu_spapr_unregister_memory(self->iommu, vaddr, SZ_64K));
-+
-+	/*
-+	 * Invariant: the return value is the error of the failed unregistration
-+	 * and the bytes of the successful unmap are reported all the same.
-+	 */
-+	ASSERT_EQ(-ENOENT, __iommu_unmap(self->iommu, &region, &unmapped));
-+	ASSERT_EQ(SZ_64K, unmapped);
-+
-+	/*
-+	 * Invariant: no longer mapped, and so not translated, but still
-+	 * registered and tracked so that the cleanup can be retried.
-+	 */
-+	ASSERT_FALSE(region.mapped);
-+	ASSERT_TRUE(region.registered);
-+	ASSERT_FALSE(list_empty(&self->iommu->dma_regions));
-+	ASSERT_NE(0, __iommu_hva2iova(self->iommu, vaddr, NULL));
-+
-+	/* A retry fails the same way and does not unmap, or count, again. */
-+	unmapped = ~0ULL;
-+	ASSERT_EQ(-ENOENT, __iommu_unmap(self->iommu, &region, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+	ASSERT_FALSE(region.mapped);
-+	ASSERT_TRUE(region.registered);
-+
-+	/* Mapping a region that is still tracked would lose its registration. */
-+	ASSERT_EQ(-EEXIST, __iommu_map(self->iommu, &region));
-+	ASSERT_TRUE(region.registered);
-+
-+	/* Give the library the registration to remove, then the retry works. */
-+	ASSERT_EQ(0, vfio_iommu_spapr_register_memory(self->iommu, vaddr, SZ_64K));
-+	unmapped = ~0ULL;
-+	ASSERT_EQ(0, __iommu_unmap(self->iommu, &region, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+	ASSERT_FALSE(region.registered);
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+	ASSERT_NOT_REGISTERED(self->iommu, vaddr, SZ_64K);
-+
-+	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, unmap_all_accounting_on_unregister_failure)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region regions[2] = {};
-+	void *vaddr = mmap_anon(2 * SZ_64K);
-+	u64 unmapped = ~0ULL;
-+
-+	regions[0].vaddr = vaddr;
-+	regions[0].size = SZ_64K;
-+	regions[0].iova = window->start;
-+	ASSERT_EQ(0, __iommu_map(self->iommu, &regions[0]));
-+
-+	regions[1].vaddr = vaddr + SZ_64K;
-+	regions[1].size = SZ_64K;
-+	regions[1].iova = window->start + SZ_64K;
-+	ASSERT_EQ(0, __iommu_map(self->iommu, &regions[1]));
-+
-+	/*
-+	 * Make the unregistration of regions[0] fail by undoing it behind the
-+	 * library's back. Regions are added at the head of the list, so
-+	 * unmap_all visits regions[1] first and stops at regions[0].
-+	 */
-+	ASSERT_EQ(0, raw_unmap(self->iommu, regions[0].iova, regions[0].size));
-+	ASSERT_EQ(0, vfio_iommu_spapr_unregister_memory(self->iommu, vaddr, SZ_64K));
-+
-+	/*
-+	 * Invariant: the error of the failed unregistration is returned, and the
-+	 * bytes of both regions are counted, including those of the region
-+	 * whose unregistration failed after its unmap succeeded.
-+	 */
-+	ASSERT_EQ(-ENOENT, __iommu_unmap_all(self->iommu, &unmapped));
-+	ASSERT_EQ(2 * SZ_64K, unmapped);
-+
-+	/* The region that was cleaned up completely is gone... */
-+	ASSERT_FALSE(regions[1].mapped);
-+	ASSERT_FALSE(regions[1].registered);
-+	ASSERT_TRUE(list_empty(&regions[1].link));
-+
-+	/* ...the other one is unmapped and untranslated, but pending cleanup. */
-+	ASSERT_FALSE(regions[0].mapped);
-+	ASSERT_TRUE(regions[0].registered);
-+	ASSERT_TRUE(list_is_singular(&self->iommu->dma_regions));
-+	ASSERT_EQ(&regions[0].link, self->iommu->dma_regions.next);
-+	ASSERT_NE(0, __iommu_hva2iova(self->iommu, vaddr, NULL));
-+	ASSERT_NE(0, __iommu_hva2iova(self->iommu, vaddr + SZ_64K, NULL));
-+
-+	/* A retry fails again but does not count the unmapped bytes twice. */
-+	unmapped = ~0ULL;
-+	ASSERT_EQ(-ENOENT, __iommu_unmap_all(self->iommu, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+	ASSERT_TRUE(regions[0].registered);
-+	ASSERT_TRUE(list_is_singular(&self->iommu->dma_regions));
-+
-+	/* Restore the registration the library expects, and the retry works. */
-+	ASSERT_EQ(0, vfio_iommu_spapr_register_memory(self->iommu, vaddr, SZ_64K));
-+	unmapped = ~0ULL;
-+	ASSERT_EQ(0, __iommu_unmap_all(self->iommu, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+	ASSERT_FALSE(regions[0].registered);
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+
-+	ASSERT_NOT_REGISTERED(self->iommu, vaddr, 2 * SZ_64K);
-+	ASSERT_EQ(0, munmap(vaddr, 2 * SZ_64K));
-+}
-+
-+/* An independent unmap request, for memory the library did not register. */
-+TEST_F(vfio_spapr_ddw_test, unmap_untracked_range)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region region = {};
-+	void *vaddr = mmap_anon(SZ_64K);
-+	u64 unmapped = 0;
-+
-+	region.vaddr = vaddr;
-+	region.size = SZ_64K;
-+	region.iova = window->start;
-+
-+	/*
-+	 * Memory that is registered by someone else is not unregistered by an
-+	 * unmap of a region that the library does not track. The kernel
-+	 * accepts the unmap of a range that is not mapped.
-+	 */
-+	ASSERT_EQ(0, vfio_iommu_spapr_register_memory(self->iommu, vaddr, SZ_64K));
-+	ASSERT_EQ(0, __iommu_unmap(self->iommu, &region, &unmapped));
-+	ASSERT_EQ(SZ_64K, unmapped);
-+	ASSERT_EQ(-EBUSY, vfio_iommu_spapr_register_memory(self->iommu, vaddr, SZ_64K));
-+	ASSERT_EQ(0, vfio_iommu_spapr_unregister_memory(self->iommu, vaddr, SZ_64K));
-+
-+	/* The kernel's verdict reaches the caller, here for an unaligned size. */
-+	region.size = 1;
-+	ASSERT_EQ(-EINVAL, __iommu_unmap(self->iommu, &region, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+
-+	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
-+}
-+
-+/*
-+ * An independently constructed region that overlaps a tracked mapping would
-+ * unmap in the kernel what the tracked region still reports as mapped. It is
-+ * refused, and the tracked mapping and its registration are not disturbed.
-+ */
-+TEST_F(vfio_spapr_ddw_test, unmap_overlapping_untracked_range)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region tracked = {}, other = {};
-+	void *vaddr = mmap_anon(2 * SZ_64K);
-+	u64 unmapped = ~0ULL;
-+
-+	tracked.vaddr = vaddr;
-+	tracked.size = 2 * SZ_64K;
-+	tracked.iova = window->start;
-+	ASSERT_EQ(0, __iommu_map(self->iommu, &tracked));
-+
-+	/* The second half of the tracked mapping, then the whole of it. */
-+	other.vaddr = vaddr + SZ_64K;
-+	other.size = SZ_64K;
-+	other.iova = window->start + SZ_64K;
-+	ASSERT_EQ(-EBUSY, __iommu_unmap(self->iommu, &other, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+
-+	other = tracked;
-+	other.link = (struct list_head){};
-+	ASSERT_EQ(-EBUSY, __iommu_unmap(self->iommu, &other, &unmapped));
-+	ASSERT_EQ(0, unmapped);
-+
-+	ASSERT_TRUE(tracked.mapped);
-+	ASSERT_TRUE(tracked.registered);
-+	ASSERT_TRUE(list_is_singular(&self->iommu->dma_regions));
-+	ASSERT_EQ(tracked.iova, to_iova(self->device, vaddr));
-+	ASSERT_EQ(tracked.iova + SZ_64K, to_iova(self->device, vaddr + SZ_64K));
-+
-+	/* A range next to it is not an overlap. */
-+	other.vaddr = vaddr;
-+	other.size = SZ_64K;
-+	other.iova = window->start + 2 * SZ_64K;
-+	ASSERT_EQ(0, __iommu_unmap(self->iommu, &other, NULL));
-+
-+	ASSERT_EQ(0, __iommu_unmap(self->iommu, &tracked, &unmapped));
-+	ASSERT_EQ(2 * SZ_64K, unmapped);
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+	ASSERT_NOT_REGISTERED(self->iommu, vaddr, 2 * SZ_64K);
-+
-+	ASSERT_EQ(0, munmap(vaddr, 2 * SZ_64K));
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, map_tracked_region_rejected)
-+{
-+	struct iommu_spapr_window *window = &self->spapr->default_window;
-+	struct dma_region region = {};
-+	void *vaddr = mmap_anon(SZ_64K);
-+
-+	region.vaddr = vaddr;
-+	region.size = SZ_64K;
-+	region.iova = window->start;
-+
-+	ASSERT_EQ(0, __iommu_map(self->iommu, &region));
-+
-+	/* The mapping and its registration are not disturbed. */
-+	ASSERT_EQ(-EEXIST, __iommu_map(self->iommu, &region));
-+	ASSERT_TRUE(region.mapped);
-+	ASSERT_TRUE(region.registered);
-+	ASSERT_TRUE(list_is_singular(&self->iommu->dma_regions));
-+	ASSERT_EQ(region.iova, to_iova(self->device, vaddr));
-+
-+	ASSERT_EQ(0, __iommu_unmap(self->iommu, &region, NULL));
-+	ASSERT_TRUE(list_empty(&self->iommu->dma_regions));
-+	ASSERT_NOT_REGISTERED(self->iommu, vaddr, SZ_64K);
-+
-+	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
-+}
-+
- static bool is_bdf_str(const char *str)
- {
- 	unsigned int s, b, d, f;
--- 
-2.54.0
+Do you think SELinux is special wrt capability checks?
 
+Why do you think SELinux behavior would be changed with this series?
