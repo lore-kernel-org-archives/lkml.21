@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854234;
-	b=nLhCCp1D4WJCM7Fh2VSfdIK0t9EEb/IHBdIlEKaMu01qAAfg57hsvFCxIekSy2gnI2xp
-	 PuZk+ShZqBTQv4xSfRbA2C2IgzrhUrH4SsjiMKsasbyL37Dzb/+dNUjFxwMKAbyNmGQGL
-	 YW5it/9VNngB0BgUqPoheexpURD2f/bBBr0LZ2XwZanVOGYDbZcMQzEphmXGMaQ3is+FE
-	 AqmxmnluyiFaX31pEp/Qe6RgGu+1+hlirgxjcwCC8MEe/V6u8B+chx0z1O80OVyu4ro4A
-	 6W0sWHScei3h8GtczaP51toNIRGNQOzxRWwqF2OFUMllpMTepj8FpoSP/hevAwr6e4g==
+	t=1797854238;
+	b=A+axT8Na+k41lzrVR3Dw/2x5OwGKzmxh1i5yU0IZVp0KC0dXyeoGHvI14/LcizAkd10l
+	 xRaVY4FoIBtoP83nVgk3Uyek4Z7cHS0XoXTs7uddneLR173zoWd8Fa1GoTWfU4JV40HLh
+	 o7i02rcE4hzJl7dHT4g8VKnJE0qCkcLFuG+fMp8wxbmYVIr/bGcREHg4luVJdVvWbqCtW
+	 F+acTNYapCAg6FbzVYfQpW3yjdV2IlYNoBKH5Sc1ZlCUo8lGCG5ziqjr7WyDlbElQb3nX
+	 JG39IpComqJEaokU14R1y75gKcMRXQnBcddYfWVY3yOzh2lfL3/6wSb7J94Sl6Zmd6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F3tVAhh9lE40ZoB7JXk7Uw4nrKKrs+ThbZUM5yg5BPU=;
-	b=Se52Y/G7U05ZVYvFdb7hEzDBSt9c3B5zWrbbU2SL/TLUB2WtZmvk5S0Go+nIcbkCT7a4
-	 YF8wS4+ShbSAPtBYcmOfp6tkhkt1rKha9110XqJRDEgG24P0TSayXNSa2OX93YzpiVw3b
-	 UhW2g7BayssY9+SFlNkRIQW6/vWRSGvhpOWJB/8bQN8ZvdfjV6qWbCbtPu2DNq9QAEPq2
-	 4xWpshlVOy0VCZnWXyuFcj0TnczS/StFkK4yJH+0Xcv+wq8PmbR51DECe4vYkVvuBs+Q3
-	 hni9UKVzl0L8U1a/aDn6Zrbc79U+TTu4BBZ0xLSYfRfPRjH0nDIQsNYComu1Bi+KW7A==
+	bh=wK5Mwbl6O0Ly3CaPUEpySH1WffkriEO1ry/PVNpjdQg=;
+	b=e7n+8op9O/eeJOnaoZZJcRQtOQ+C2W+GpndNTygAQZ0rgLHWBRoxwKZM80iG6CbyOq6o
+	 ze1zeOOe8QKxtAuS9x0NLb6Kfbo8m+Z1r4Tx6L6dXhfPMRmoBzHm4zZBOI0GKu2QvBy50
+	 bSqDFJLzjUd5pn7R8WhsL0/yEqcC4po+jobAvq45nKZ5K56DosIIsZDFTLuekezlA1Q75
+	 PY/9HTGZxepiBbo35KLk0az73GuwlHxXub7mkQf0vYRVCakN55LZeSyCZ+aNVDi8O/0GL
+	 HZ6WAGvp1mxtkM+YWLL7EKLVLmXcMlGAllr4+8TZj0gf+txxwwtIYeeBeNCJBU4N9Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dpnsfuuB;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qR7jnhYL;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E3060A2610
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E3060A2610
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2EE606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2EE606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dpnsfuuB
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so32941515e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:57:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qR7jnhYL
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so532855e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:57:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854232; x=1798459032; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F3tVAhh9lE40ZoB7JXk7Uw4nrKKrs+ThbZUM5yg5BPU=;
-        b=dpnsfuuBFMxelbitbxztcB7vkMY+w6+An90C1aIPjc0b8sXNj41E93xqVh9h6CqFRM
-         sxtcLgUvSbSsiabn5Sc/HHOY2fW+J/LRy8kj55WaqKoDy5eWql0VJ1bPiPdjbwmZ7Om4
-         +nXdO3LAg5SYZ+66eeRyWA61wc7xBAu4N7tKC++HT74RcyvEVfa+0bGHjE9Aae4jVffW
-         GBDCzbBUJXvHazi0LTMXHCt0pfORua06WO0t5MWeC35x8kwYsfc+/dsYG6ymueGSgQEQ
-         tF8P5gNP/a3HIv3SjZzHdqQMPZ28sICx9jkwL1aMBeE4qARZVwC9LBf3T33G3UkoH7K7
-         SzsQ==
+        d=gmail.com; s=20260707; t=1797854236; x=1798459036; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wK5Mwbl6O0Ly3CaPUEpySH1WffkriEO1ry/PVNpjdQg=;
+        b=qR7jnhYL7Zjgr/N6YHduXfTi/rh4gm5hywjghe6AbnWOWd1ccR37O+rzECfsIqA4Ff
+         192NpSvvsF+uZpqegqh2JgpFfUCOtJASGbUjk2X406OS27tpY1/0p85Os9tC4gazFa7N
+         RclN4s1vGFYtT3VivoZNIzeFFi7B4TDG41CT/ax8d02IZthjZVA02dNbhFMIKbiMi5zK
+         HaFGPNJf/UDuBPxfgf6CNOGMxNdTXtLpwoBs9vevhu0GYlcJ8CYvpiCprvOcl+eAk8qI
+         T21Xge145XbfadFn401J09LoCcHb8zrCHYapelK3MEcxxObXmkVj/xlDa+RqeznaZ5GK
+         QpwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854232; x=1798459032;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F3tVAhh9lE40ZoB7JXk7Uw4nrKKrs+ThbZUM5yg5BPU=;
-        b=jckFVVC2V218T0V7CJG/HPtwVZQSFndYQ17RZg8Q3HpC8dVMiy9vkNBG18y2T9tZna
-         Sd8X/PtxPpuN/ZUZZjYwHi1MD7G/9mchgp7u6T1HqWM5EsZY6JKhMG2ofOYoXxJ7HwSe
-         B3cXnhAJvvNiEVBDSOReFfXyr8aSGwF9IgzJ8PtFdYlU2fas682HpdzC+cJXS20bK+dc
-         /8g08ccBlTPZCdQwqwZPK+q7XXYLMnBWITEO8jT8zbC5QFzWNp0n9sXTzfy5w9jTXeQa
-         2yFrFv0SC6TOeZ6Rj5jXxV7WvifkVKxXpL5gTLjsOvJrE27ZFijStCkiu6whCldHLpga
-         FkIg==
-X-Gm-Message-State: AB4q+uE1LABYmXDfI7UOBDXTgT5OnSLhaUxnHfOETzeGexO2KWJvBzs3
-	JacyrrSm4yyqaEtLLM/V0RpkTJmLCPLFruHR5g5o2aFtRtBLw/wMZtY5IPad83NL
-X-Gm-Gg: AZFdTZf6nSRDPYgcVJYBcmSeNvVNgIsNHlJakuBMGUb76mwXXfPtdzP3Y5goBIBvhDn
-	J4ty6VATKfSxcHE08mbEuQagpyy0lqWSvdy+g48DiwnTNtAo06odNpbzgOyL12u/joMucXj9+5c
-	9FyAL0IABCaXhDTRVivuWcBrZxDMb16zRgZhbrxg93isKMT2fEMxeznfngmcUbDmZjFc6ym/VUD
-	u4MK24D0uj9hIbYzkAA1q/gj3WuwoQMVEhisHtrSXiAXmIOwkm1a0p5f9IutWPBTA6p+yidfZRz
-	CUBBgXXfoEnhcK9wNbChVhT9ZFOc0lh7BnBG2WO4IzshDoU+2/VGSoZJyLiZ13vBczlSUqX/Sn6
-	TcH6uQ++YFfE+aTyO3n0fbjAi+dJd0drK/jd4QjW64A5FOK6NhiEYVmhJpMeOS3xDx2jwGO5VQk
-	i9RiVuaYvbfxAhBVTN5/WfcP2el0H3wcWPOq08YnWm8FW3gbuJtv8f65cM/wpUnY7bs/Ueya7Kf
-	C/4yHs2DS79SaTzjkstx6Tm9gAkd9kXLMiss4IZCLiyQvcVNOVSRh/l05u89O4N5+gdsTOqTJ1D
-	TopqXPCJFBJor54OWeJWMXx6WdgRXekJE9VDfv/l/cVAWqveVOK5ocCNOs/Suoxk0vnkjb/1wEb
-	cJ88B3AQBPvbwG6a7t0n9
-X-Received: by 2002:a05:600c:3ba8:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bdb253d6c3mr106783895e9.5.1797854231919;
-        Mon, 21 Dec 2026 03:57:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797854236; x=1798459036;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wK5Mwbl6O0Ly3CaPUEpySH1WffkriEO1ry/PVNpjdQg=;
+        b=xE8ecaSKpk3nMC7Vvg0DAmQMyt3L3PJPSSA92jiOZWq+Ul9O7AmX7qQHyqD+VwJsrp
+         RrhtWR704FpQ/FwaZhXEIqjiq9d/wS6KrW9PU7XQhRPcknLj8czb4Cd3L5rz+nXbPRN4
+         t1zRn3fktb6xzmGM2NCJMt961fkHmh2bBlj+9a3/C+OSa4FEpMUKI8ass2FKCMeZtQAZ
+         49vC+5hUJS3w+xHstrbh22sXzAfvXwBbaEoImNL+MFfa8HpWEYbZBXxkYkao+RK4CrJ4
+         xT7szh5N88w+3UX83x12jEWnnPR2BW/Rrw/5ZJslz7+Lv8lprjg+IyvgmYOM5EhDOZjw
+         b22g==
+X-Gm-Message-State: AB4q+uHDi2t87CTd+CLbN2EW+bcr1OxhYWvp7AHsuh68pCCrSiit7BoY
+	v5R0peJZr3yJD5k/r0QFZosfwIo+xQp8XTBS6VK6eJKBA2upn5sg3lkeYq4gBZhZ
+X-Gm-Gg: AZFdTZeD0fDdScDdbA18rNfmNoO5Ad2l3q7b7NCkZhyTYtJo6NdcLcjpY6O+5PhctMp
+	87Rs6R9O04xhXBM+invWJWqxbzZYTGGcM1VgGxHU5Jihuyo31UvQiYsuJmx9o7IGsLnurZDTsho
+	/jdBB6tqLSBepD2qOYJexayDW6lbXK5J9tSPikeYTzLwNUGQYLor2zk6MxbTjeCRWzqRH9gwDPt
+	H8eO/xFNmEYv3GdO+AR7thqKt+4Lupo4VP0cftgsTyR//LPUY84qUFlxGLWh532WNCzNZBALAiQ
+	IYJfh0Phz6Sfcqx1A6qNOUcLhD77ywnuKVLa2DmXa6LSQXrZ62r1srJk8VM5gLhfQtFlTtP8NP4
+	lOelITnRX8B8ynDZihP7TU3gUQ3n9OQ9BFq7UcaeBnoEagwxln3IEwinBJnqxJ6mJG08xpDV+tw
+	c+4Qf2D0AkVTQ1KwqXEnZu64yWyOAhT9wx9p03C05exJts7en2MZHVWzA9dBwbLp3JbI7Bj9xnU
+	SM2gDPPbRrTKA3lbT3zKKRxFNCTib/gPBkJ/fuXklM210zEDILjWJHX+FTJpr/UkTgw+TU4klp6
+	TEn3HPVqHDuAc7FlpiMpsFg4MnYsAvIu3i4//5rdZOiYa6PAf5IvA4nlL+Uh9Zf+SaSTjD6aaiZ
+	6oqqBZAM6gVYbyK9i6OTmWg==
+X-Received: by 2002:a05:600c:468b:b0:4bd:8348:62c1 with SMTP id 5b1f17b1804b1-4bdb258b829mr117197845e9.15.1797854236317;
+        Mon, 21 Dec 2026 03:57:16 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm181775315e9.4.2026.12.21.03.57.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm210194635e9.11.2026.12.21.03.57.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:57:11 -0800 (PST)
+        Mon, 21 Dec 2026 03:57:16 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	Sidong Yang <sidong.yang@furiosa.ai>,
+	Jonas Karlman <jonas@kwiboo.se>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v11 09/09] iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
-Date: Mon, 21 Dec 2026 12:57:02 +0100
-Message-Id: <20261221115702.99742-10-midgy971@gmail.com>
+Subject: [PATCH v11 00/05] RK3568 NPU device tree support (DT series)
+Date: Mon, 21 Dec 2026 12:57:09 +0100
+Message-Id: <20261221115714.99826-1-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261221115702.99742-1-midgy971@gmail.com>
-References: <20261221115702.99742-1-midgy971@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,88 +103,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On RK3568 only the NPU and ISP MMUs (an earlier v1.0 revision, DT
-compatible rockchip,rk3568-npu-iommu) have page walkers that fetch the
-DTE/PT through a 32-bit bus, so their page tables must live below
-4 GiB; with the generic v2 ops (no GFP_DMA32) they are allocated above
-4 GiB on boards with more than 4 GiB of RAM and the first translation
-faults (BUS_ERROR).  The PTEs can still carry a 40-bit PA, so only the
-table allocation and the DMA mask need constraining.
+Device-tree side of the RK3568 NPU support for the mainline rocket
+accelerator, split out of the combined v9 series per Krzysztof
+Kozlowski's review ("DTS CANNOT go via accel subsystem"): the driver
+series ("[PATCH v11 00/09] RK3568 NPU support for the rocket
+accelerator (driver series)", sent separately to dri-devel) does not
+depend on these patches.
 
-The v2 MMUs behind rockchip,rk3568-iommu (VOP, VPU, ...) support 40-bit
-DTE/PT addresses and keep working above 4 GiB (verified with Fluster
-video decode on an 8 GiB RK3568, per Jonas Karlman; confirmed by Chaoyi
-Chen @ Rockchip), so rockchip,rk3568-iommu stays on the plain v2 ops.
+This is a NEW thread on purpose: v9 was (incorrectly) threaded under
+v8.
 
-Select the ops through the match table instead of overriding them in
-probe: the RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a
-fallback compatible, so an of_device_is_compatible() check in probe
-would downgrade those SoCs too.  List "rockchip,rk3576-iommu",
-"rockchip,rk3588-iommu" and "rockchip,rk3568-iommu" explicitly (plain
-v2 ops) alongside the new "rockchip,rk3568-npu-iommu" (GFP_DMA32 and a
-32-bit DMA mask): of_match_device() picks the highest-specificity
-compatible, so each IOMMU revision gets the right ops.
+Changes since v10: NONE — the DT series is byte-identical to the v10
+DT series (00/05); v11 only changes driver patches 05/09 and 07/09 of the
+driver series (Sidong Yang's review), which this series does not depend on.
 
-Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
-Signed-off-by: Midgy BALON <midgy971@gmail.com>
----
- drivers/iommu/rockchip-iommu.c | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+Changes vs the DT part of v9:
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1fa3110b1..0f982923d 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -1370,13 +1370,47 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
- 	.gfp_flags = 0,
- };
- 
-+/*
-+ * RK3568 NPU/ISP MMU (v1.0 revision): the page walkers fetch the DTE/PT
-+ * through a 32-bit bus, so the page tables must live below 4 GiB
-+ * (GFP_DMA32) and the DMA mask is kept at 32 bits for the same reason.
-+ * The PTEs themselves can still carry a 40-bit PA (see rk_mk_pte_v2).
-+ * The v2 MMUs (rockchip,rk3568-iommu, e.g. VOP/VPU) support 40-bit
-+ * DTE/PT and stay on the plain v2 ops.
-+ */
-+static const struct rk_iommu_ops iommu_data_ops_v2_rk3568_npu = {
-+	.pt_address = &rk_dte_pt_address_v2,
-+	.mk_dtentries = &rk_mk_dte_v2,
-+	.mk_ptentries = &rk_mk_pte_v2,
-+	.dma_bit_mask = DMA_BIT_MASK(32),
-+	.gfp_flags = GFP_DMA32,
-+};
-+
- static const struct of_device_id rk_iommu_dt_ids[] = {
- 	{	.compatible = "rockchip,iommu",
- 		.data = &iommu_data_ops_v1,
- 	},
-+	/*
-+	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
-+	 * compatible.  of_match_device() picks the highest-specificity
-+	 * match, so listing the SoC-specific compatibles explicitly keeps
-+	 * them (and rockchip,rk3568-iommu itself, the v2 revision used by
-+	 * VOP/VPU/...) on the plain v2 ops.  Only the NPU/ISP MMUs
-+	 * (rockchip,rk3568-npu-iommu, v1.0 revision) have the 32-bit
-+	 * DTE/PT fetch limit and get the constrained ops.
-+	 */
-+	{	.compatible = "rockchip,rk3576-iommu",
-+		.data = &iommu_data_ops_v2,
-+	},
-+	{	.compatible = "rockchip,rk3588-iommu",
-+		.data = &iommu_data_ops_v2,
-+	},
- 	{	.compatible = "rockchip,rk3568-iommu",
- 		.data = &iommu_data_ops_v2,
- 	},
-+	{	.compatible = "rockchip,rk3568-npu-iommu",
-+		.data = &iommu_data_ops_v2_rk3568_npu,
-+	},
- 	{ /* sentinel */ }
- };
- 
+- v9 04/13 touched both the rockchip,iommu binding and rk3568.dtsi in
+  one patch (checkpatch: "DT binding docs and includes should be a
+  separate patch").  It is split here into 04/05 (binding only) and
+  05/05 (dts only).
+- The whole series was run through scripts/checkpatch.pl and
+  scripts/checkpatch.pl --strict; no warnings remain.
+
+Same base as v9 (v7.4; also applies cleanly on v7.4 final).
+
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB) with this exact DT content
+(deployed as extlinux l25/l26 on the v10 and v11 builds): the NPU probes,
+powers and submits cleanly on stock mainline
+(v7.4), conv2d-cal int8 maxdiff=1, MobileNetV1 int8 top1 match
+(class 550), 0 WARN; Fluster-verified above-4-GiB behavior of the v2
+MMUs on the 8 GiB board.
+
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board.
+
+Midgy BALON (5):
+  dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
+  arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+  arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+  dt-bindings: iommu: rockchip: Add the rockchip,rk3568-npu-iommu
+    compatible
+  arm64: dts: rockchip: rk3568: Use the NPU-specific IOMMU compatible
+    for the NPU MMU
+
+ .../bindings/iommu/rockchip,iommu.yaml        |  3 ++
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 15 +++++++++++++-
+ arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts | 16 +++++++++++++-
+ arch/arm64/boot/dts/rockchip/rk3568.dtsi      | 33 +++++++++++++++++---
+ 4 files changed, 67 insertions(+), 4 deletions(-)
+
 -- 
 2.39.5
 
