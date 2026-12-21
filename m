@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874477;
-	b=1M2oKAwj5JGKsJ/KTLQLaELKpR/AKBt5fwqm/xbdp2UXXjObV9UkVkY95lh5NTb2+IsF
-	 Vsdp89ACq1LIqDOSAbN0IV87OcQIDxdeVwMBoNRjp1hSaXeKtimnLBzBjz3PpXJKzIMTG
-	 Hmnimd49ZG9Cl28iHGRIUxoxMFozzQVVsO4SeGhU97SFrad6oUIei3rSMVQPdACxWpR39
-	 GDqbkksiRswbYfZJFSa2SC5Zl849UvIQz90Xoeohn5GKzQ0tT1rxkrU6nR2YOMVQDmErE
-	 VEvtawFW+WjBj61NLnqQD0WsIkk2jdTFTwu0fFXbj4SZlX5B6WaPk4t7q57Y5R+L1NA==
+	t=1797874489;
+	b=LcRLgO5K2K2+5poEHl8HWiKZ7Iw9S9Qj4YLMjR+kaTQ+Q4awDR2LoVotXAV4bqZUtE+K
+	 t1b4vZzeO7cBSWtXIT+Aof8a7RzwY0eLBt2gtJy6IfJsAwR8OSsAsVGaodHWu4ajEqck2
+	 90ZCIqH++cCxKdksd/dIy8Uge7aQoPnq14cWxJ0DgLCSpb/RPzpdv3z6ezwS6VtstdEXp
+	 x8gMyZ0VgdG/FQgwTnaiL3ujY9JXQ5HEfwZHcEX574Pkwx9WTqQHciDAIB4uoAMLf2hNo
+	 HDFVNKrd9723UpNXZZOwENgURpkXRhmVUv7etEJIfPHfocg4wI6ADnAu2j44Uq2aOpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
-	b=VpTPPi1StXUA6wpBmza36uss81iYh+GJl3LgzTD8MiYcfZQsDhOYmXDEiVF2KN1H2k5W
-	 xUhOzXvlMCwjOe/YiVI2xlfolqyLshrA071u9sjizi49tys4SUjqQuBJANivI4cjC9gMG
-	 IGRFy4ClwPo0iq5j/u9UjzZB6NgLHEvXGkaDvpDdAJE7k3HwMhVjlN6xIHffW8A4Pk8uG
-	 DtsK8nxR9lMckC5J1z1Gooz7+Myw1cb5J4uwSJSTUuIOjcENhc3tANEAEowUO6huz/qTy
-	 y3sut5Jxdci8wv8CGfAsAo+s5u91fgSqmcWYOAcESD4AtnUlEcbzlnSguThajnDdMTA==
+	bh=tz9GxtO5JS8v68hzLpZbbEn0DYG+rEojeZQ9Z4mDbEE=;
+	b=leDoXTpxUHlwXpFVTMKm5N45p90Ax9Y7StzhWFR6+frB2iMDeP99qwZE9lcWQBt+xI69
+	 Jh44mlqk6h223nOHf972WOxESG9s9nn1PQ9pDNzvej2r7eE3Iw6scX7KeFnJ5ZyVKarzl
+	 Jf519bd2eKEEx4qdIjcrG8JQRGdgIQ069JCbVeBbhCGd3vuvVbYC5DEIEWs1tERk/wOLh
+	 yZjcJrNGjiiOyoZFzaD13nKtesPZutGPpX2hD7WLY5LeyPRHGRPNvm+PLl/F7TqiIOIy7
+	 aRC19ONIwkBrzY6S7BJEqEDpB162ka5ecJrxt8fQUhWRfGFWy6ZCkQmQDGaFQWCqacQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gap5OoAX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E93611D7E7;
-	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C272C60A9A7F;
+	Mon, 21 Dec 2026 17:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF831F000DB;
-	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gap5OoAX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8F0C1F000D9;
+	Mon, 21 Dec 2026 17:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874477;
-	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
+	s=k20260515; t=1797874489;
+	bh=tz9GxtO5JS8v68hzLpZbbEn0DYG+rEojeZQ9Z4mDbEE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZFPXSOidnmLDih+iVXIE9t1cwUXZ8C5ZtkVe62NS0YUyZsznr3A8YWcgllY+dGbtJ
-	 eNaXoYoLHdN4xGg8bWbtF5lokb8zGUpVrUKAu9DDkvRDsdwX5TNC81QILR9rJaCCUV
-	 JpNzf18p4YbjLY4Kg+Fqy1qQ9grCmax/Owq6rdf3jW469pjzH67u1a6S6M6aogKymP
-	 EIHgJ0HpnJYAIp/WM74kTaH1aM3CtjC2p17v1E2Pw385K4apQrgmVIC9DginYmWaUv
-	 71MsDuIaM88/4xkjzYEdez3spXCNhhqxFdctlHAvTtbKChqykGchQ8gYWx36Il4IfZ
-	 Rr/O7wU4sLMzA==
+	b=Gap5OoAXEn0MVrf/OqeRyrh8ourXk80bVWosAWitgPgsr+l9I3PatcwfWnLQ0L+PC
+	 WfbaKaDjrF9pP7CVTbpfEeooAXarGhQ6CJEvMYm5nz3hhYqkCTSiHFatMxzKf5Ha1B
+	 ixoy8MwbHVpF+LcNXOcgrhyKzbfZkLBHz5yqNhwWfET+yzkOFW+kMkd2aLKN2hKJkf
+	 atG2IUm64Wrbs7VkjTCR9NAmEVJDGYZaXxAO7CGtG+yUQbWqUcLE1XbxFqlbF6/aPX
+	 Cvn5W6XDY3eytM7iYRh+ljhHpQ+Hpcd4IJ7K4SY7E3IDoLI3RDltykb0gGJKQWBydv
+	 qpM2wMkHJC3eQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aaron Kling <webgeek1234@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] Bluetooth: btbcm: Add entry for BCM4356A3 UART bluetooth
-Date: Mon, 21 Dec 2026 12:00:03 -0500
-Message-ID: <20261221171316.1184659-688-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: ABI: lefi: use literal blocks
+Date: Mon, 21 Dec 2026 12:00:11 -0500
+Message-ID: <20261221171316.1184659-696-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,270 +68,289 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aaron Kling <webgeek1234@gmail.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 371d16580886bafdb1203b0818cdeafd153bbf08 ]
+[ Upstream commit 26ec08290bbd777a6994f224272e463633413e2c ]
 
-This patch adds the device ID for the bluetooth chip used in the
-Nvidia specific Broadcom BCM4356 PCI-E WiFi / UART BT chip.
+Use literal blocks for console I/O examples so that the lines
+aren't run together in the produced html.
 
-Startup log:
-
-  Bluetooth: hci0: BCM: chip id 122
-  Bluetooth: hci0: BCM: features 0x0f
-  Bluetooth: hci0: BCM4356A3
-  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0000
-  Bluetooth: hci0: BCM4356A3 'brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd' Patch
-  Bluetooth: hci0: BCM: features 0x0f
-  Bluetooth: hci0: BCM4356A3 37.4MHz Class 1.5 Nvidia mDarcy-0108
-  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0109
-
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking; here is the full analysis.
+Backport `26ec08290bbd` to the checked-out **v7.3.6** tree. I reproduced
+the defect with this tree’s documentation tools. Before the patch,
+Sphinx renders the `cat` command and board information as ordinary
+paragraphs, so the field boundaries disappear in HTML. With the patch,
+the command and output occupy one preformatted block that preserves
+every line and the blank line before `BIOS Info`. The patch applies
+cleanly. Its benefit is limited to documentation readers, and it
+qualifies under the requested documentation-fix exception.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1 (subject).** Record: [Bluetooth: btbcm] [Add] [adds the UART
-subversion-table entry for the BCM4356A3 chip so the driver can name it
-and load its firmware]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `docs: ABI: lefi` is the subsystem prefix. The verb is
+**use**. The stated intent is to preserve the layout of console output
+in HTML. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Randy Dunlap
+<rdunlap@infradead.org>` and `Signed-off-by: Thomas Bogendoerfer
+<tsbogend@alpha.franken.de>`. |
+| 1.3 Body | The author identifies a visible symptom: the generated HTML
+runs the lines together. The message gives no affected version, crash,
+or separate bug report. |
+| 1.4 Hidden fix | The rendering defect is explicit. The diff confirms
+that its scope is the `cat /sys/firmware/lefi/boardinfo` example. |
 
-**Step 1.2 (tags).** Record: The only tags are Signed-off-by: Aaron
-Kling (author) and Signed-off-by: Luiz Augusto von Dentz (Bluetooth
-maintainer, who applied it). There are no Fixes:, Reported-by:, Tested-
-by:, Reviewed-by: or Link: tags, which is expected for this pipeline.
+### Phase 2 — Diff
 
-**Step 1.3 (body).** Record: The chip is the Nvidia-specific Broadcom
-BCM4356 combo part (PCIe Wi-Fi, UART Bluetooth). The startup log shows
-lmp_subver 001.004.009 (0x2409) and firmware
-`brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd` loading once the entry
-exists. The symptom without the entry is not stated in the message;
-Phase 2 works it out from the code.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in one ABI document, 11 insertions and 11
+deletions. No function is modified. [Local ABI entry](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-firmware-lefi-boardinfo:15) |
+| 2.2 Before and after | The hunk changes `For example:` to `For
+example::` and indents ten nonblank transcript lines by one additional
+space. Sphinx renders the two former paragraphs together as one `<pre>`
+block. |
+| 2.3 Mechanism | The original reStructuredText gave the transcript the
+same indentation as the surrounding prose. The literal-block marker and
+indentation preserve newlines and field alignment. |
+| 2.4 Quality | The focused HTML test preserved the complete transcript
+line for line. The hunk changes only markup and indentation. Both
+versions built without warnings. |
 
-**Step 1.4 (hidden fix?).** Record: This is a hardware-enablement table
-entry, the btbcm equivalent of a device ID. It is not a disguised bug
-fix, but it does fix "this controller never gets its firmware patch
-loaded under the standard name".
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All affected lines trace to Tiezhu Yang’s `673a8c4f8517`,
+which introduced the document. Ancestry checks place its first mainline
+release in **v5.11**. That dates the markup. The rendering defect itself
+was tested on v7.3.6. |
+| 3.2 Introducing commit | The candidate has no `Fixes:` trailer to
+follow. The original documentation commit is an ancestor of local
+`HEAD`. |
+| 3.3 File history | Local history shows only the original addition.
+Upstream, `591639aba745` follows the candidate and removes the obsolete
+`ROM Size` field in a separate change. |
+| 3.4 Author | Randy Dunlap has previously fixed ABI documentation
+warnings, including `a888754e51e9` and `72f4d6fca699`. `MAINTAINERS`
+lists him as a general documentation reviewer, with `Documentation/ABI/`
+excluded from that entry. |
+| 3.5 Prerequisites | The formatting change stands alone. The local file
+matches the upstream preimage byte for byte, and the isolated render
+test passed without the `ROM Size` follow-up. |
 
-**Step 2.1.** Record: One file, `drivers/bluetooth/btbcm.c`, with +1/−0.
-It changes only the `bcm_uart_subver_table[]` static data. Scope: a
-single-line table addition.
+### Phase 4 — Mailing lists
 
-**Step 2.2.** Record: `btbcm_initialize()` (btbcm.c:565) reads
-`lmp_subver` and looks it up in `bcm_uart_subver_table` for UART buses.
-- **Before:** 0x2409 is not in the table, so `hw_name` is NULL. The only
-  firmware names tried are `brcm/BCM.<board>.hcd` and `brcm/BCM.hcd`. If
-  neither exists, the driver logs "BCM: firmware Patch file not found"
-  and the controller keeps running its ROM firmware ("build 0000").
-- **After:** `hw_name = "BCM4356A3"`. It tries
-  `brcm/BCM4356A3.<board>.hcd` and `brcm/BCM4356A3.hcd` first, then
-  still falls back to the two generic names.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` identified patch 1/2, and `-a`
+found only v1. Thomas Bogendoerfer replied that he had applied it to
+`mips-next`. The retrieved thread contains no requested revision,
+objection, or stable nomination. [Original submission](https://patch.msg
+id.link/20260921032048.4060710-1-rdunlap@infradead.org) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/27/286) |
+| 4.2 Recipients | `b4 dig -w` identified Randy Dunlap, Kexy Biscuit,
+Tiezhu Yang, Loongson64 maintainers Huacai Chen and Jiaxun Yang, MIPS
+maintainer Thomas Bogendoerfer, and the `linux-kernel` and `linux-mips`
+lists. Thomas’s reply confirms maintainer involvement. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/09/21/181) |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The author describes the symptom in the submission. The number of
+affected readers is unverified. |
+| 4.4 Series | Patch 2/2 deletes the `ROM Size` line to reflect an
+earlier driver change. It serves a separate purpose and is unnecessary
+for the literal block to work. [Second
+patch](https://lists.openwall.net/linux-kernel/2026/09/21/179) |
+| 4.5 Stable discussion | Direct stable-archive requests returned HTTP
+403. The archive mirror returned no match for the formatting subject. A
+broader search found the earlier `ROM Size` discussion. [Related stable-
+list thread](https://lore-
+kernel.gnuweeb.org/stable/20250111-loongson64-boardinfo-no-
+size-v1-0-e9f26fcd069e@aosc.io/) |
 
-**Step 2.3.** Record: Category (h), a hardware ID-table addition. It
-maps the chip's subversion to its name so the chip-specific firmware
-patch file gets found.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The change is obviously correct. 0x2409 does not
-appear anywhere else in the file, so it cannot collide with an existing
-entry. The generic fallback names stay in the search list, so anyone who
-had renamed firmware to `BCM.hcd` keeps working. Regression risk is
-essentially zero.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No kernel or documentation-tool function changes. |
+| 5.2 Callers | The consumer is the admin guide’s `kernel-abi:: testing`
+directive. [ABI testing page](/home/sasha/linux-cve/Documentation/admin-
+guide/abi-testing.rst:21) |
+| 5.3 Callees | `KernelCmd.run()` obtains the entries from
+`AbiParser.doc()` and passes the resulting reStructuredText to Sphinx
+through `do_parse()`. [Directive implementation](/home/sasha/linux-
+cve/Documentation/sphinx/kernel_abi.py:98) |
+| 5.4 Reachability | Building and reading the HTML exposes the issue.
+Reading the actual sysfs attribute uses `boardinfo_show()`, whose format
+string already emits newlines. [Runtime
+implementation](/home/sasha/linux-
+cve/arch/mips/loongson64/boardinfo.c:17) |
+| 5.5 Similar patterns | The neighboring QEMU firmware ABI document uses
+`For example::` with an indented block. The LEFI document’s later
+`dmidecode` transcript still renders as an ordinary paragraph in both
+test builds. [QEMU example](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-firmware-qemu_fw_cfg:68) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the checkout
 
-**Step 3.1.** Record: The table and lookup logic have been in btbcm for
-many years. The most recent change to the table in this tree is
-04c217a7fc8f2 ("Add entry for BCM4343A2"), merged for v7.1 and present
-here. The diff inserts the new line right after it.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138e`. Both the committed file and the working copy match
+preimage `5e3f6148c52e1`. The before-patch HTML reproduced the defect. |
+| 6.2 Backport difficulty | `git apply --check --index` passed on the
+upstream diff. No adjustment is required. |
+| 6.3 Equivalent fixes | File history, blob identity, and the rendered
+result establish that the local tree still has the original formatting.
+The local driver already omits `ROM Size`, which explains the separate
+documentation follow-up. |
 
-**Step 3.2.** Record: There is no Fixes: tag. The "bug" is a missing
-table entry for hardware that predates this tree.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: In linux-next, btbcm.c has 371d16580886b (this
-commit) on top of c5b9532d041b0 ("Add Synaptics 4384 chip support").
-That commit added the BCM4384A0/B0 entries, which appear only as
-trailing context in the shown diff and are not needed. The patch is
-standalone.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The affected
+artifact is the HTML documentation for one Loongson64 firmware
+attribute. |
+| 7.2 Activity | A path-limited 20-entry log shows ongoing changes under
+`Documentation/ABI/testing/`. This particular file has had no local
+edits since its introduction. |
 
-**Step 3.4.** Record: The author is an external contributor
-(Tegra/Shield community). It was applied by the subsystem maintainer.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: There are no dependencies. `git apply --check` of
-371d16580886b on v7.3.6 succeeds ("Hunk #1 succeeded at 506 (offset -2
-lines)").
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers consulting the rendered Loongson64 board-
+information example. |
+| 8.2 Trigger | An ordinary HTML documentation build produces the
+affected markup. The test required neither Loongson hardware nor
+privileged access. |
+| 8.3 Severity | **LOW.** The command and field values remain present,
+but the HTML loses their line boundaries and column alignment. |
+| 8.4 Trade-off | **Modest benefit, very low risk.** The test
+demonstrates a concrete readability improvement. The entire diff is
+confined to one documentation example. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: `b4 dig -a` finds v1 (2026-07-17, msgid
-20260717-bcm4356a3-bt-v1-1-…) and a RESEND (2026-09-14). On the RESEND,
-Luiz asked for a startup log. Aaron supplied one from an "Nvidia SHIELD
-TV 2019 Pro", and Luiz asked him to respin with that log in the message.
-The committed version carries it. There were no NAKs or technical
-objections.
+**9.1 Record:** The case for backporting rests on the reproduced defect,
+exact preimage match, clean application, and successful render test. The
+limiting factors are low severity and coverage of only the first
+transcript. The number of affected readers and any stable discussion
+beyond the searched archive remain unverified. Neither is needed to
+establish the defect.
 
-**Step 4.2.** Record: linux-bluetooth and Luiz were on the thread, and
-Luiz applied it.
+**9.2 Record:** The requested criteria give the following results. The
+local stable rules distinguish whitespace cleanups without user benefit
+from changes that solve a visible problem. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**Step 4.3.** Record: There is no separate bug report. The real-hardware
-evidence is the author's boot log.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Before-and-after Sphinx
+builds and line-by-line HTML assertions passed. |
+| 2. Real user-facing bug | PASS | The generated page loses the
+structure of the displayed console output. |
+| 3. Important issue | FAIL | Severity is low and confined to
+documentation readability. |
+| 4. Small and contained | PASS | One hunk, one file, 11 lines replaced.
+|
+| 5. No new feature or API | PASS | Only the markup of an existing
+example changes. |
+| 6. Applies to this tree | PASS | Exact preimage match and successful
+`git apply --check --index`. |
 
-**Step 4.4.** Record: It is a single patch, not part of a series.
+**9.3 Record:** The documentation-fix exception applies. The changed
+whitespace has a verified effect on the published example.
 
-**Step 4.5.** Record: A lore search of stable-list mail found 95
-matches. The release announcements include an earlier btbcm table
-addition ("Add entry for BCM4335C0 UART bluetooth") shipped in several
-stable releases, so this kind of entry has gone to stable before. I
-found no stable discussion of this specific commit.
+**9.4 Record:** The visible improvement and clean, independently tested
+backport justify inclusion in v7.3.6 under that exception.
 
-## Phase 5: Semantic analysis
+### Verification
 
-**Step 5.1.** Record: No function changes; only the
-`bcm_uart_subver_table` data.
-
-**Step 5.2.** Record: The table is used only in `btbcm_initialize()`
-(btbcm.c:613–621), which runs during controller setup for UART Broadcom
-devices driven by hci_bcm.
-
-**Step 5.3.** Record: The resulting `hw_name` feeds the log output and
-the firmware filename list passed to `firmware_request_nowarn()`.
-
-**Step 5.4.** Record: The path is reachable at device setup when hci_bcm
-attaches to a UART controller reporting subver 0x2409. It is not
-reachable by unprivileged users and has no security relevance.
-
-**Step 5.5.** Record: There is a long string of identical one-line
-additions in this file (BCM4343A2, BCM4373A0, BCM43430B0, BCM4335A0,
-BCM4334B0, BCM4359C0, BCM2076B1, …).
-
-## Phase 6: Local tree (v7.3.6)
-
-**Step 6.1.** Record: `git describe` gives v7.3.6. The table and lookup
-are present, the 0x2409 entry is absent, and the BCM4356A2/BCM4343A2
-neighbours are present. The Shield TV base DT
-(`tegra210-p2894-0050-a08.dts`, "nvidia,darcy") exists here, but it has
-no Bluetooth node. The p2894-2551-b00 board in the log is not in
-mainline, so this hardware is reached through out-of-tree DTs or
-btattach.
-
-**Step 6.2.** Record: Applies cleanly (offset −2).
-
-**Step 6.3.** Record: No other fix for this chip exists in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: drivers/bluetooth (Broadcom UART firmware loader).
-PERIPHERAL: it is driver- and hardware-specific.
-
-**Step 7.2.** Record: The file sees moderate activity, and table
-additions arrive regularly.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Affects only owners of devices with a BCM4356A3
-UART Bluetooth controller, such as Nvidia Shield TV 2019 units running
-mainline-based kernels.
-
-**Step 8.2.** Record: Triggers on every boot or attach of such a
-controller.
-
-**Step 8.3.** Record: Without the entry, the chip-specific firmware
-patch is never found under its proper name. Bluetooth runs on unpatched
-ROM firmware or needs a non-standard `BCM.hcd` rename. Severity is
-MEDIUM as a hardware-enablement issue, not a crash.
-
-**Step 8.4.** Record: Benefit is moderate for a small user population.
-Risk is extremely low: a one-line const-table entry with a unique key,
-and the old fallback names are still tried. Benefit clearly outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**For:**
-- It is a one-line hardware ID-table addition to an existing driver, the
-  standard "new device ID" exception.
-- It was tested on real hardware (boot log in the message) and applied
-  by the maintainer after review.
-- It applies cleanly and has no dependencies.
-- Identical btbcm entries have shipped in stable before.
-
-**Against:**
-- The user base is niche, and the mainline DT lacks a Bluetooth node for
-  the Shield TV, so most users run out-of-tree DTs or btattach.
-- It does not fix a crash.
-
-**Unresolved:** I did not confirm whether the BCM4356A3 firmware file is
-shipped in linux-firmware.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (boot log on real hardware).
-2. Fixes a real issue: PASS (chip-specific firmware is not loaded
-   without the entry).
-3. Important issue: covered by the exception category rather than
-   severity.
-4. Small and contained: PASS (+1 line).
-5. No new features or APIs: PASS (ID entry for an existing driver).
-6. Applies to the local tree: PASS.
-
-**Exception category:** device ID / hardware enablement entry for an
-existing driver.
-
-## Verification
-- [Phase 1] Read the commit message of 371d16580886b in linux-
-  next/master. Only two SoB tags; the boot log shows subver 001.004.009.
-- [Phase 2] Read `btbcm_initialize()` (btbcm.c:565–690). Confirmed the
-  lookup, the `hw_name`-based firmware names, the generic fallbacks, and
-  the "Patch file not found" error path.
-- [Phase 2] `grep 0x2409 drivers/bluetooth/btbcm.c` returned nothing, so
-  there is no key collision.
-- [Phase 3] `git log -- drivers/bluetooth/btbcm.c` on HEAD and linux-
-  next. The only linux-next commit beyond 04c217a7fc8f2, apart from this
-  one, is c5b9532d041b0, and it is not needed.
-- [Phase 3] `git merge-base --is-ancestor 04c217a7fc8f2 HEAD` succeeded,
-  so the BCM4343A2 neighbour line is present.
-- [Phase 3/6] `git apply --check` of the format-patch succeeded with
-  offset −2.
-- [Phase 4] `b4 dig -a`: v1 on 2026-07-17 and a RESEND on 2026-09-14.
-- [Phase 4] `b4 dig -m` thread: the maintainer asked for a log, the
-  author provided a Shield TV 2019 Pro log, and the maintainer asked for
-  a respin including it. No objections.
-- [Phase 4] `lei q` on stable-list mail: release announcements include
-  "btbcm: Add entry for BCM4335C0 UART bluetooth" as a precedent.
-- [Phase 5] Confirmed `bcm_uart_subver_table` has a single user, at
-  btbcm.c:613–621.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-  `tegra210-p2894-0050-a08.dts` exists with no Bluetooth node, and no
-  `p2894-2551` DT is in the tree.
-- UNVERIFIED: whether linux-firmware ships BCM4356A3 firmware (it does
-  not affect the verdict).
-
-A one-line ID-table entry for an existing driver, tested on real
-hardware, applies cleanly, and carries almost no regression risk. It
-fits the device-ID exception in the stable rules.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used path-limited history to identify `26ec08290bbd`. Read its
+full commit message and matched the subject, author, intent, and both
+trailers. |
+| 2 | Inspected `git show --numstat --patch`, both Git blobs, and `git
+diff --check`. Confirmed the single hunk, counts, exact content, and
+clean whitespace check. |
+| 3 | Ran line-range blame, file and author histories, path-limited
+subject searches, and ancestry checks. The introduction is absent from
+v5.10 and present in v5.11-rc1 and local `HEAD`. Inspected the follow-up
+diff, its parent, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. The
+patch-ID search errored, but author-and-subject matching recovered the
+two submissions and two replies. Read the mbox and cross-checked indexed
+mailing-list copies. Direct web fetches failed. The stable-archive
+mirror supplied the search results reported above. |
+| 5 | Traced the local directive, ABI parser, and runtime output
+function. Compared the neighboring QEMU example and inspected the HTML
+for both LEFI transcripts. |
+| 6 | Checked `git describe`, Makefile version fields, committed and
+working-copy blob hashes, local file history, and `git apply --check
+--index`. All applicability checks passed. |
+| 7 | Read the subsystem and maintainer entries and compared the
+20-entry ABI-directory history with the single-entry local file history.
+|
+| 8 | Built the affected admin-guide pages before and after with Sphinx
+9.2.0, the checkout’s ABI extension, and warnings treated as errors.
+Both builds passed. HTML assertions confirmed two ordinary paragraphs
+before and one `<pre>` matching every transcript line after. This was a
+focused documentation build. |
+| 9 | Compared the verified scope and rendering results with the
+checkout’s stable rules and the requested documentation exception. |
 
 **YES**
 
- drivers/bluetooth/btbcm.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../ABI/testing/sysfs-firmware-lefi-boardinfo | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
-index 63c4c788d9c48..065536d4ec762 100644
---- a/drivers/bluetooth/btbcm.c
-+++ b/drivers/bluetooth/btbcm.c
-@@ -508,6 +508,7 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
- 	{ 0x6606, "BCM4345C5"	},	/* 003.006.006 */
- 	{ 0x230f, "BCM4356A2"	},	/* 001.003.015 */
- 	{ 0x2310, "BCM4343A2"	},	/* 001.003.016 */
-+	{ 0x2409, "BCM4356A3"	},	/* 001.004.009 */
- 	{ 0x220e, "BCM20702A1"  },	/* 001.002.014 */
- 	{ 0x420d, "BCM4349B1"	},	/* 002.002.013 */
- 	{ 0x420e, "BCM4349B1"	},	/* 002.002.014 */
+diff --git a/Documentation/ABI/testing/sysfs-firmware-lefi-boardinfo b/Documentation/ABI/testing/sysfs-firmware-lefi-boardinfo
+index 5e3f6148c52e1..c4de1338db583 100644
+--- a/Documentation/ABI/testing/sysfs-firmware-lefi-boardinfo
++++ b/Documentation/ABI/testing/sysfs-firmware-lefi-boardinfo
+@@ -12,19 +12,19 @@ Description:
+ 		requirement and specific for Loongson64, so only add a new
+ 		boardinfo.c file in arch/mips/loongson64.
+ 
+-		For example:
++		For example::
+ 
+-		[loongson@linux ~]$ cat /sys/firmware/lefi/boardinfo
+-		Board Info
+-		Manufacturer            : LEMOTE
+-		Board Name              : LEMOTE-LS3A4000-7A1000-1w-V01-pc
+-		Family                  : LOONGSON3
++		 [loongson@linux ~]$ cat /sys/firmware/lefi/boardinfo
++		 Board Info
++		 Manufacturer            : LEMOTE
++		 Board Name              : LEMOTE-LS3A4000-7A1000-1w-V01-pc
++		 Family                  : LOONGSON3
+ 
+-		BIOS Info
+-		Vendor                  : Kunlun
+-		Version                 : Kunlun-A1901-V4.1.3-20200414093938
+-		ROM Size                : 4 KB
+-		Release Date            : 2020-04-14
++		 BIOS Info
++		 Vendor                  : Kunlun
++		 Version                 : Kunlun-A1901-V4.1.3-20200414093938
++		 ROM Size                : 4 KB
++		 Release Date            : 2020-04-14
+ 
+ 		By the way, using dmidecode command can get the similar info if there
+ 		exists SMBIOS in firmware, but the fact is that there is no SMBIOS on
 -- 
 2.53.0
 
