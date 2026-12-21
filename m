@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885593;
-	b=t3NrnDAgrl4arKiV24uzsDS9WoINqNM8ngRDfRozBIY/DngOYW7UQi5baUGDWnU2qvub
-	 +eWtYi/7XdgtN5nlSY96TIaXN8AOgkykORTm/Iozl2x0xZP8SmW5WN/uWJfkTzugFI0ag
-	 21/gZbU0FE8BbZMOkrvbEg2FCKdQVzWS9/U7IRkoiEwKzChINSdACK+Gt4J4hzs6DVgfN
-	 AFVGEwgBwqh7o7F2lL8TOF1H4Idkv0SQ+K4gxe4cK8qv1Pwvd9T48FYcLEOnuz/ft3Eu9
-	 y1uyelUDvw3Ypr0lYrZX0z2fmuevC1y25K0Lm9w7X5+lxnS901O85quR3NN2hD0XH6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885593;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jFo34hZTXJxXHsC5WDOjN/JKmVjuiZOB7/RpUnfzdIs=;
-	b=ogLLfwXUjYXYkPNGYkns71OsdMjfQUyfCOkYFYpBhAM4hEnjfixIcX5QwUyciNgY0gq+
-	 knBbtGAInSz7ZHf0FMzxAzXP6UcgXBzAq9PL3e2ASvRYR+3QvL9dabBoc9d2ZC49U6KzX
-	 Cn/QsQywv0er6xDnNfbNp5vzfjO3rqcXgfgcBsciSptPScTlMi3LUvIzmbss1cCjGTFoL
-	 LjHnBkF6Ub6QIEouj2e/MSvQrNPob0ufAtIQ7KZG1Sd1OcXsjqvrM780itn0/e48sBMq3
-	 NyLISOOJTHll0qY2QGilq5bB+xbU+H3olCloDO/xOrOmj+Y0SuNaSp1FamxyuT8gcPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IjzkHhps;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBF15606A31A;
-	Mon, 21 Dec 2026 20:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797885630;
+	b=3LlEiqc6FHKCj3g7v11nlMWZL8hMf+bmHDyL4XToUrtGJS9hL8hmPG/bVZJX1rtSvqzV
+	 ru2cDtltAUJZdYD16zFhjKBvITx4rrCCKti7lOHcuqTE7bR1jNzjTEuTQrv9zpkwYLcut
+	 U3T3CY9y45m+5xlZxUb7POh1985IVMmiZKFrMDs7Qlp7sJNeQSXRL3bsguCY9ZyKJtS1I
+	 i7EQGauR46ZOA28gp3kxjRlsIfWPYR+zSIRggWEVrQa4RRchP2dtNZor89FtwvbPgbQoz
+	 PmDezsMot3fleayao4v6kJYotl1aCNnT6AymbW042PJxAKwqN4szoQbrF3dKtT9wgng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885630;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6aNKsPptm/XFT0Y/G7VKu/7kqktQZ3xF9isSjSsnLJE=;
+	b=NoLrnd7D5Vw6miQsXPQD2yd+tutyJNxxjgTs02RU7+EjPn+lMTWjJ3bjheoPYjuPwY4t
+	 bxIA+auxyoUKAFuPZdIxweLTvXG5fz80GbbwOcThmsOjwOrrX+h7dPb3vip17R6TiX5Il
+	 2HYy7IeY+mlEVqH+z+IrYwh2aS5ITD/fTx/twpyhjdrPW4SZqkoqAsVlfoas3ZGiHyTIl
+	 fYwyvIVaAF6oiWx6NL0IrXkeXjZGVoMy2SlKgwSZiXIo3WOVtZN9F26sHRuEdIOUNgpTh
+	 Fayb2B+c/DNlMYKTs1XPx4rxL3cv8SueV854YCy3m+lTjvXJaYXCOFAn4ZLH7OAW3fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MLN+Y9xx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.59
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010059.outbound.protection.outlook.com [52.101.61.59])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023EC606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023EC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IjzkHhps
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=jFo34hZTXJxXHsC5WDOjN/JKmVjuiZOB7/RpUnfzdIs=;
-	b=IjzkHhpstXcaXASgIPxWd92HVfKz/tChSV2gqIrZ1i3QejbnM2dyI/oRJGYcrB
-	P4MDl+9kxGF4Q/ya+qtbyApCMpCYKtY/TF6RtPZopNiqJOmu9XV6+36ELhCJBCp6
-	UocjgdQ16eonrEsE8V13WAS1RfwDVzh2OnYCKMLpJw210=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCXjRiTjilrCL+LAA--.36705S2;
-	Tue, 22 Dec 2026 04:39:47 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAH8umRjilrg+4yAQ--.49785S2;
-	Tue, 22 Dec 2026 04:39:46 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Satish Kharat <satishkh@cisco.com>, Sesidhar Baddela <sebaddel@cisco.com>,
- Karan Tilak Kumar <kartilak@cisco.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] scsi: fnic: deadlock calling timer_delete_sync() on fdmi_timer
- under fnic->fnic_lock
-Date: Tue, 22 Dec 2026 04:39:45 +0800
-Message-ID: <179788558578.243262.2978640593249066938@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MLN+Y9xx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xhR1XtMJPzLJX8SwQ2R2nIiMQoqJsc/5/ZSMvyTM04sdnPYg6BZQCqr/5rkpcvbNyWIfoQ1wWHCfPVYHxPxbWF0myhWBkqrbiPkX5cSQhznV0NdfdHBzTzhgUxCdPZgw26mD6N3y8YUiiAkVhZwrMReZtkG954ESR146nu2hU4gdyIqTSu1WXnlvblks45FQP3uBCXYMq9014l4NpNJRvD4JUQ4E1rdzrttByj0Ql8Dn85QLsp0o+8Jk+UrZVXpsnshkDMjMzdnEIlt+BfrZcxvJMQYMsGlhS+NZDzdy+x3pNwyNBCcIedCPPpmggtpWVKtmWtteCXOixXUMx96yvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6aNKsPptm/XFT0Y/G7VKu/7kqktQZ3xF9isSjSsnLJE=;
+ b=GWDmYkOVzWFVWkC4alvUP5HLp0IMTU35nZL5u04q6BZ7q/sF8WGyqOG356/8befEYnaJ0qhkR5wCR0w2PRsO15TlEjdVqFSMD+Tzs87a5FI1BYtP318KajshCwOzbuyK/ALyK6IUxM8Ck9c5S1ph1QKuGjsKTMdoCniheK2BUvjh6zmvalqvCdBSpt/4Dh+kLFxoKaFPByNjSk8pE1UUok6q+CRyVJ2fGJyx9XfQAQ2fTQPbFZ0Xoe2RwvFcvZ8cJuR0RGUhTbkBgTTNbWc4RiGXUxUOP1YWjxJnofgb80DUisZKx93czcTkROzTTz92HQ3Fziq6RnPzymWRJoIfQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6aNKsPptm/XFT0Y/G7VKu/7kqktQZ3xF9isSjSsnLJE=;
+ b=MLN+Y9xxF2HdUseTTjC/RRWS5lRayTTRZ1kP+GtTR5ky9/VW82lakhF1Ri1HNQK4qmZeNRDZLD9imdpqenAA9sO6JccQ+QAOkWBbzRSu6BQnm/Dq7ytV8MTG0iKMtyv4NnIuTDlUksvq0u/vH/+00PxHtr/AxCSTb55QGEFcG2+t1z6pQSCgLyu1kVNqo43Rn8ASOnS8B9XHyUbhcfQG57VQXko5ovk2DgywBWUg/3ounkFj18QzQEt5k/bjGKsD1bxwzb9ULY4UPpNVGQVKAKrbI67H0redbfzLhkzb+Pc1tGJEXm1vPWN26AHBN8BZzOi0M3vnGGYQ+3Tc81zSkA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
+ by PH7PR12MB8426.namprd12.prod.outlook.com (2603:10b6:510:241::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 20:40:25 +0000
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128%3]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
+ 20:40:25 +0000
+Message-ID: <4ae2908a-4299-4683-b9ea-3957e7f66c8e@nvidia.com>
+Date: Tue, 22 Dec 2026 07:40:17 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
+ and src is not
+To: pavee.zheng@gmail.com, Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>
+Cc: Alistair Popple <apopple@nvidia.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ME3P282CA0136.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:1c4::14) To CH3PR12MB9730.namprd12.prod.outlook.com
+ (2603:10b6:610:253::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,115 +102,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCXjRiTjilrCL+LAA--.36705S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrykGF1xJry8Xr13urWUXFb_yoWrtFykpF
-	WSqwnxAw1DX342yr1UJw4xGFyfuF9xCrWUCr4kGa95AF1fAFy5tF18tayxXFW5CF97AFnx
-	Zr1kXw13ZF18AFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
-	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGspRmUF6QAAsL
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|PH7PR12MB8426:EE_
+X-MS-Office365-Filtering-Correlation-Id: b09808a9-52fb-477c-092e-08df5fa2a427
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|6133799003|22082099003|18002099003|10067099003|261009223027099003|261021121427099003|261026121527099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|5023799004|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	KZ3Sm7J0vjAkkgVE//KYQWl+dgv1em+BfIQvKRoPMyA+QP1d0H/tf99n3PjxK4gjJUhngppl5DnKFFCZUa2eDGxH4Se49QhMc3eEWmzoJ7fImFgKKhNRqRg9n1HHWWUjYJUd7dSIXHM1xIxSe0FQb4F0GUIaB8vYPnuJf9QsBgQ8t69r58iJB80kvYgeJYrvW17fYA72MbgXOAei6eLYV2oSvNzoBS1uE1LxdJQ7IFmk3XyI6HpwZMrZF8L3HYU2/10yiGf7WcVTrBFS0W7aFJAo/HN2Ba3A48ODl9nTqSzK4YjyY529ErgwjD8RJXtJFAIfblAnzEYaZ+FvcsOYK1UHc+QyyNsD8MI4dNTLUmMoSIbyLtLJhZ0prST7J+SJOAhiEupPn6p+PaO6f1rTuYBQ1nSoUPWtpIzX3RkdJ22NSjQP155iZS3xzwC7PCcP4NMJz0JvwkQ1Xhe5oNjJVRNYTiMquNrYhGvVM0raSk/1zwYVERCIBQWyPWUPE6MAtJP0Jxge/gshUDwzr2EPHkVoN1+vkFea70SrxvGHJhcdrce+iBObjz6/1649dOkQQWSzwXVNawJt4TNARtZHMIs9fAU2j4Y30iIqOUkt202j0FhxmKgU+d8x4TvBaiSYJZR4iwfGXaaMPiJEctus5w6Pa5Vl+krgi7CsA8XvipI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(6133799003)(22082099003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OWQvd2thL2hvSUwyYlhtRWpwSXJPZ0pESW1iOGxzTG5hTHdxMWpkWVc2bGxG?=
+ =?utf-8?B?aERrWmhIVWtVbWxobGdrMnFJT1RYdWNrNE8vT3ZhbHJHbmRFYzMrbUxSdFF1?=
+ =?utf-8?B?SDduUUZKTFlTY2hLdkYyT3FtQUJrL0o1Nk1QU0V0SC9BWmRleFZKVkt3WW85?=
+ =?utf-8?B?YmZwTk8vQXpPMTBldC9CQWpXbEV1LzZ0UEgrenZTdTUrS3VzcUIyV0FpeUli?=
+ =?utf-8?B?aXdnallYTThPN2hWQXdiUmlXUWdUZGRZYjdZeG51NENkUEt4dmlGUTlLMU5C?=
+ =?utf-8?B?WVdocmdCVzEydW1oaHFKeGd1MCtaVmh1K0VrVVFhQTNFL1Y0QzcxcEVuWVlO?=
+ =?utf-8?B?UmpnR1pGTHEzNzdzSUVmREdqVW9YUGRnbEtNYVl5U2NwRTd3QzFzUGwyU3JL?=
+ =?utf-8?B?Q0orRjh1bUFRKzh2Y1pIems2UTJDVzlhMUpaMVczSzArQ3BzdXpTd0dZNURj?=
+ =?utf-8?B?N21tbVArcC9JbytNckJSdnhyR1NwcWE4NmpCWUlrT2F6THF4VUVLMWFhUzZD?=
+ =?utf-8?B?d2J4T0d6S2ZudG0xZDRVMk03d05DWkpkTTVNZXVaLy9aLzRUNzREZXJHT21r?=
+ =?utf-8?B?d01mY1QyZFpROVNqNlNRY1ZEUGpoMExvZUNTZE1IVksvclRFaFZRK2sxUit1?=
+ =?utf-8?B?K0ptdDV2NXdXVjh3WmNYdnZNanI0QUEraStoQmw2bEtvTGcvNTNBUUJVUjRK?=
+ =?utf-8?B?cG1oSEw2RWgrb2pKUEdHYzRDY0hWVUdSZE45bVBrakVnN29RNktsNHJBUVpt?=
+ =?utf-8?B?MWpOSzRRZXZUUkN2YXBFMFd3RlA5NUpnaUlZV2YzSzZWcUVJcmhQY2FIVkNY?=
+ =?utf-8?B?WWE1alhwM2liSjFCSHdWajkxLzUyb3hMVDZ2NWFXLzI5MlhtZlBPY3hmaFFF?=
+ =?utf-8?B?eG9kOWFud1N4SHk5czBBTFdjR1pVc2JtWk1Ya1VWSGRvUWN0bXYvZ3ZmZ0Jq?=
+ =?utf-8?B?QU55T0E2V0plREp3VUtleFc0WFd4OFZyRGVwTklqb3pHTzVTSTQ1QzZwU2xr?=
+ =?utf-8?B?V0x0VVBQMVRVSEU3YmRGVmgxNmdmcUxRcVRyc2duK0dteTBTYnMxOVkrdG1F?=
+ =?utf-8?B?TjNGalFLZlIvYzJucVMyQ3YrYnlrNlVEKzZzeUtvRVp6QnpvdFBjZDAwZnJw?=
+ =?utf-8?B?Vml6Z0tVM2NDVFkxY0xjRi95Wkp1c0tDS0pxUFIrTFh0ZnpjVkdYOVN2aG1V?=
+ =?utf-8?B?ZnB0L250UmR6MlZ5b2pJcXB0SVhXNGNKaCtBQktiblhYUGxvY1pDUEhGUGxY?=
+ =?utf-8?B?d043UUU4VnBodEd6S0FyTHpvZFlCdUNpa3dkMWRud1VlWHlSL1BwMFh3UFR1?=
+ =?utf-8?B?bEE2YlEwMmxGWmh3WE5nOUlKNnV5czdRS2QwdlZNNW1yVlRkbGNuNDZxeVVx?=
+ =?utf-8?B?bTA5L0o1OHlCTHk4bk1MemRTb1pqLzdEZ01jOUZ6NVBPdWdRbzJBRk05UUlw?=
+ =?utf-8?B?aUpMREhrL3JlSTMyVUkzWTZMUE5XemlqUTdQTENNWTc1eXZFNE5yZTFuM1N1?=
+ =?utf-8?B?dEh6YXViL3M0cGo1dVBJQ3g2THI5bVJ3MlY5UlUwemVSV3poUzd2bVR6Tktv?=
+ =?utf-8?B?aldBbVVCbm9VR3JlWEI1ZVJKTEw2UFB1VWI2N2FaOG02bkdsZW1aZ3JIMjlz?=
+ =?utf-8?B?QVZERjhDWHl4Zk85UkIvMThrVkxNWUJiRGlRUksxRTcxdXgzS0lEYzc5NERL?=
+ =?utf-8?B?RG5rZmhwaE81U2NZSy9GUkN1T0dDWmRzUmtwZjJhS3c2TWFPU2JtWURsSFlP?=
+ =?utf-8?B?MFFOQnI3RkNUNUZ0UHFLWkpMSGdhZFkydTNTOGQ1TUdDMHN6amJwL1FLYkRJ?=
+ =?utf-8?B?WXpHRE1JRDhieStHV1N2TDM5WktNYjBIVis0Tk14SnZ2WVEwUWs2dkVnc3hX?=
+ =?utf-8?B?YXVybUZSbkEySG42MXVCYmkybkpwdlcrSU94c0xTa01qL0ViSTBKQm5RczNE?=
+ =?utf-8?B?T25XOW1MWUlqMXJBaUtiRkE4ejF4R0xUbmRNdkxJVHQ1QW5kSVNUQVBXbW1P?=
+ =?utf-8?B?RHRmZkliQ0pmbG5EdUoxYUFhZG1CVVFBaUo0ZHozMlZDSHR2THZ0QjY4TVpr?=
+ =?utf-8?B?Nllpc0pCOXpWTHpINW00dXY3VURhN3ZuVWhicEozemVkMHl0U3ZWUUtmM0s0?=
+ =?utf-8?B?WjN3czhqNXd0L0paMEdZSDRxd3RkQUN6Vm9tRWlqNjA4MFJqZ1JYSFZXUTJ5?=
+ =?utf-8?B?aU1kTW1HWlpFc0VKRVZFeXN1TW5sQmQwM2pFQldseEZ3U0JtMHRnaTBTM29i?=
+ =?utf-8?B?SnErekYwQWxnK0RyV1czVUwxcXUrZHgwUG9SOVgzMFJsa1IyM2dqT0lVYys2?=
+ =?utf-8?B?aG84YXBLNnFvTVZLWjQwdTVVejhYSU0wNCtIU0s0dnJ1aGdvRXRiZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b09808a9-52fb-477c-092e-08df5fa2a427
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 20:40:25.6146
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: aeGb+8iRpZF1j2RMjW38iJgFimYSPSwJKjWakPilfzAQoOI8O5xCOF9cN+k8TpndGDVCRTqcuZ9PVypenqVHFg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8426
 
-Hi,
+On 12/18/26 1:32 AM, Pavee Zheng via B4 Relay wrote:
+> From: Pavee Zheng <pavee.zheng@gmail.com>
+> 
+> When __migrate_device_pages() sees a destination entry with
+> MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
+> MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
+> jump to the next label.
+> 
+> Execution therefore falls through to folio_migrate_mapping() and
+> folio_migrate_flags() with an order-0 source folio and a compound
+> destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
+> mem_cgroup_migrate() triggers
+> VM_BUG_ON_FOLIO(folio_nr_pages(old) != folio_nr_pages(new), new).
+> Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
+> compound destination without accounting MTHP_STAT_NR_ANON and
+> mem_cgroup_migrate() moves the single-page charge onto the compound
+> destination while clearing the source folio's memcg_data. Because
+> MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
+> the destination folio (uncharging a full compound folio and decrementing
+> MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
+> cleared.
+> 
+> This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
+> caches order = folio_order(sfolio) before calling migrate_vma_setup().
+> If a concurrent partial madvise(MADV_DONTNEED) splits the device-private
+> PMD after do_huge_pmd_device_private() drops the PMD lock,
+> migrate_vma_setup() splits the source folio and populates an order-0
+> src entry without MIGRATE_PFN_COMPOUND, while
+> nouveau_dmem_migrate_to_ram() still allocates a compound destination
+> folio and sets MIGRATE_PFN_COMPOUND on dst[0].
+> 
+> Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
+> is skipped (with nr already 1) and __migrate_device_finalize() cleanly
+> unlocks and puts the untouched destination folio while restoring the
+> source folio.
+> 
+> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+> ---
+> This analysis and patch draft were prepared with the assistance of an AI
+> coding assistant.
+> 
+> Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
+> CONFIG_ZONE_DEVICE=y, CONFIG_DEVICE_PRIVATE=y,
+> CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_MEMCG=y, and CONFIG_DEBUG_VM=y)
+> via "make W=1 mm/migrate_device.o" (0 errors, 0 warnings), and checked
+> with scripts/checkpatch.pl --strict. A full kernel build and
+> runtime/GPU/HMM testing were not performed.
+> ---
+>  mm/migrate_device.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index b4660eeb975a..8b6396b666ec 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+>  				(dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
+>  				!(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
+>  				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
+> +				goto next;
+>  			}
+>  		}
+>  
+> 
+Thanks for the fix
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-timer-deletion deadlock in the fnic FDMI discovery paths where
-timer_delete_sync(&iport->fabric.fdmi_timer) is called while holding
-fnic->fnic_lock.
-
-I am sending this as a bug report rather than a patch because simply
-dropping fnic->fnic_lock around timer_delete_sync() (or switching to
-async timer_delete()) has subtle concurrency interactions across
-multiple fnic workqueues and link-down paths.
-
-1. Deadlock on fnic->fnic_lock vs. fdls_fdmi_timer_callback()
--------------------------------------------------------------
-In drivers/scsi/fnic/fdls_disc.c:2439, fdls_fdmi_timer_callback()
-acquires fnic->fnic_lock via spin_lock_irqsave(&fnic->fnic_lock, flags)
-at line 2448.
-
-Meanwhile, four paths in drivers/scsi/fnic/fdls_disc.c call
-timer_delete_sync(&iport->fabric.fdmi_timer) while holding
-fnic->fnic_lock:
-
-  - fdls_process_fdmi_plogi_rsp() (fdls_disc.c:3868)
-    <- fnic_fdls_recv_frame() (fdls_disc.c:5176)
-    <- fnic_handle_frame() (drivers/scsi/fnic/fnic_fcs.c:294, :327)
-  - fdls_process_fdmi_reg_ack() (fdls_disc.c:3937)
-    <- fnic_fdls_recv_frame() (fdls_disc.c:5250)
-    <- fnic_handle_frame() (drivers/scsi/fnic/fnic_fcs.c:294, :327)
-  - fdls_process_fdmi_abts_rsp() (fdls_disc.c:4032)
-    <- fnic_fdls_recv_frame() (fdls_disc.c:5221)
-    <- fnic_handle_frame() (drivers/scsi/fnic/fnic_fcs.c:294, :327)
-  - fnic_fdls_link_down() (fdls_disc.c:5294)
-    <- fnic_fdls_link_status_change() (drivers/scsi/fnic/fnic_fcs.c:93, :112)
-    <- fnic_handle_fip_frame() (drivers/scsi/fnic/fip.c:656, :669)
-    <- fnic_work_on_fcs_ka_timer() (drivers/scsi/fnic/fip.c:977, :978)
-
-If fdls_fdmi_timer_callback() is running concurrently or fires just
-before deletion, it spins on fnic->fnic_lock while the caller waits in
-timer_delete_sync(), causing a deadlock.
-
-2. Why a simple drop-lock helper is tricky
-------------------------------------------
-drivers/scsi/fnic/fnic_fdls.h:165 already declares
-`int del_fdmi_timer_inprogress;` in struct fnic_fdls_fabric_s, mirroring
-fnic_del_fabric_timer_sync() (fdls_disc.c:420-428).  However, directly
-adding a drop-and-reacquire fnic_del_fdmi_timer_sync() helper has two
-hazards:
-
-1) Re-arming after concurrent link-down:
-   fdls_process_fdmi_plogi_rsp() (fdls_disc.c:3868-3883) and
-   fdls_process_fdmi_abts_rsp() (fdls_disc.c:4032-4034) send new FDMI
-   frames and call mod_timer(&iport->fabric.fdmi_timer, ...) immediately
-   after the deletion point.  Dropping fnic->fnic_lock inside those
-   functions allows fnic_fdls_link_down() (on fnic_fip_queue, link_work,
-   or fnic_reset()) to transition the port to FDLS_STATE_LINKDOWN during
-   the unlocked window, after which the resumed response handler can
-   still transmit FDMI requests and re-arm fdmi_timer on a downed link.
-
-2) Non-serialized concurrent deletions:
-   fnic_handle_frame() runs on fnic_event_queue while
-   fnic_work_on_fcs_ka_timer() runs on fnic_fip_queue and
-   fnic_fdls_link_status_change() runs on link_work / fnic_reset().  If
-   two callers invoke a drop-lock deletion helper concurrently using a
-   boolean del_fdmi_timer_inprogress flag, the first caller to finish
-   timer_delete_sync() clears del_fdmi_timer_inprogress = 0 while the
-   second caller is still inside timer_delete_sync().
-
-In addition, fnic_remove() in drivers/scsi/fnic/fnic_main.c:1325-1326
-gates timer_delete_sync(&fnic->iport.fabric.fdmi_timer) on
-`fnic->iport.fabric.fdmi_pending > 0`, which can skip waiting for an
-already-running callback if fdmi_pending was cleared to 0.
-
-3. Possible fix directions
---------------------------
-1) Use async timer_delete() under fnic->fnic_lock at the four locked
-   sites (combined with a generation counter or state check so an
-   already-running fdls_fdmi_timer_callback() ignores stale expirations
-   if fdmi_pending is re-armed before the callback acquires fnic_lock),
-   and call timer_delete_sync() unconditionally in fnic_remove()
-   (fnic_main.c:1325) outside fnic->fnic_lock.
-2) Or, if keeping fnic_del_fdmi_timer_sync(), re-check link/fabric state
-   after re-acquiring fnic->fnic_lock before sending FDMI requests or
-   calling mod_timer(), and use a refcount/counter rather than a boolean
-   for del_fdmi_timer_inprogress.
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred synchronization
-design would be appreciated.
-
-Thanks.
+Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 
