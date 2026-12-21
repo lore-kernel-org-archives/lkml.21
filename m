@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873429;
-	b=EojSlVVTB7j0TV5vQI4zx2Bg+oW1wIHpESkPjf9RYsB71P7bBDYdJjPxeiFR+mPQ1LmN
-	 tAkkniU8lhu7DoWJMZOSBB/sVpud90sEov7wG/mDUQkwrI001RPGgzm3J60zRNkH8N7Sj
-	 m42S9/a34/Kbjgt2reb/Ec8+CCADOLWrAQ0meiRg9ce2t+SGO1ySuIISBTP7r6NPSK3BM
-	 eEQcMRoTtjXZB4Dc8pOE4+1vPTEY4oKsInjzSmEaWOEQ/48LjfqzjcIvXzacGgkBWqcxF
-	 uAQPZwvVY5a51dmMXbjeFv991Siw6yA6U+6nwquL68XgmvBLBcYfsxia3Tdd3mWtlVg==
+	t=1797873434;
+	b=WzmF9jzQDFVmDHIuxxBFO3DEanOmNT+1NAk68QQiQPVCV5sJzMf/GcEO/XxXnefXNTgl
+	 lWyg8qukpurewC9bPYb3xmqlvVF6eQVjRdKMB2ggbzuKDF32urvjP7sOl2/GvMMgDHPyP
+	 5/B+Abt3T3XaKiv7i6Sne4V+soGViXgKiQfQxhx+ZR1pLjCpnFn9RyttbgMsGSyIPgjsD
+	 66Q0eZQqpX6SkmcSzIDKkseMRZYKF6XpVqUyCG/vRKsuqAIqfXLOcvsQ7kh/NCeDYdm+m
+	 wTG+4LNfQ0VNtuvULXd3VvowPhQG7ZuKZNtI9IoA+kJmtsNhyRI+1IRgnxjZH4zHx3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
-	b=31yQ/LT1lICWMpq1f3h2PxRZcYQPKjogarLtKqDxMSHSmYP0KV5LTHa3D3nCEMo1ilxq
-	 SfEdaTfUX+zODuBGAKfY8u46KZ7vYm1+U46o9NFdptqE8RYwwNjAQ8GDVySgIDC00bO/M
-	 Rw6zhBXtWyQUK4PyKB1e2jaIWdzqvXnybHnghy2hWNFkr64dbX3GLxi/Me5uQu49zGb+x
-	 7LYcIDxuMeE+PHCl7kGOVWCmXsTdSC3cq2Ayokp2rdptOucNDT1Lgvv1boPtJXGEelXct
-	 6LRTFtYVKHbuw35SIDr9C1rCJOGozUJRhA4Lir1erfv7pocj6icreXQLZdJlc4m9MPA==
+	bh=DLl3Zwct7DGG2+0T9Of8h149j7ow/pmbo1EQGcp8wLA=;
+	b=M+2g/oLoi9gZZ7PzyFWpyigQ0FbJwmBBDq1PyygO/aqUJ04YSNF01ZhVDAruYrYJ5n2B
+	 KGPXhvEWTI7oU2erMbiNsegffj4nmPs9q7rs7aracrgAQsmu4e+4nLsfPBLWL6PIFdLr0
+	 qmK1BFksM5NqN7TQqSWyiI+An0SNzpAUcPHuKQrTM+Omy6uOFw9bGq0ARV4DqhbeuuDDw
+	 X5J2AQf0x5oCTI1lBmOUTXI3SjsRS3qTR01Paalx9lwXEPlJkNxMhTNv/PMPmcHScvShI
+	 r2I604mzHePavmfWNQMU4qPX4M02qS9X/ynCQUOwnH5jDzYqm76FstVYSQAEtMtcQrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pe8rsV/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D24606EB0A;
-	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48C8607EB2B;
+	Mon, 21 Dec 2026 17:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D468D1F000D9;
-	Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pe8rsV/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2DB21F000DE;
+	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873429;
-	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
+	s=k20260515; t=1797873434;
+	bh=DLl3Zwct7DGG2+0T9Of8h149j7ow/pmbo1EQGcp8wLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T8PZPVmPMGZMG99MRouvPHuoJvvxux4yKm+52EE24woNdjzA8hlSVPiecFxsBx6qh
-	 lLYcAyFPrnjn0K0QL090AuAgxBpiHh9/7rt/WAoxNAU03rgg6Yy8mDuDmF0bYMjhHH
-	 Mb0QRMgbCV1e+L8Scv12zlfFZOF46FescIxS35aRAi7m6zbntiLTit4ShQabjf0w4C
-	 npm20ZQyrdwdlgdSQvyCDReXDeDNke6pUAEXHJwuWBD6dh9l8iMFkzbigZP4pfjILV
-	 zkmp13jtzsBPdNvabiL4odnxR3IkxIzFtkkx+sK860IsJ2ov7m8xCzNTVSSSH6WcXl
-	 Rn+nzXRQ1X7aQ==
+	b=Pe8rsV/r1yBfcpQFRR7MtX2LaO5+XhuPIaWqosZV8zIUxqHlnNYtfiA7q0YLP7PCi
+	 AXudzjzjvtgSRgBLPNNGXXaoKTvaIkC/oq+pXbauZwhBbWJH1sSAx0yg9YznE/VMap
+	 TtxUnD1aVXzr7Uij2w128cwA9HcM19rdhMOqtGQvcEjsNbC0YzBUJZ9FO827tc46YU
+	 RUgwmBXT4z1JtuxREu/1WAYmZMTNk53xYG56IIbRifopG5hN8MauiBLZ8vldMUZn3R
+	 u4mbytK+qeNJZog8bPbcnyR7URRx+Pn8vBAqbuiwr+pRcUxdE6o7HeHBrnIu7yBjky
+	 n0utcg7GDVBbQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lyude Paul <lyude@redhat.com>,
-	Dave Airlie <airlied@redhat.com>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Boris Burkov <boris@bur.io>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	bskeggs@redhat.com,
-	kherbst@redhat.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/nouveau: Fix cleanup bug in nouveau_drm_device_new()
-Date: Mon, 21 Dec 2026 11:50:38 -0500
-Message-ID: <20261221171316.1184659-123-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: prevent use-after-free in btrfs_transaction::switch_commits
+Date: Mon, 21 Dec 2026 11:50:41 -0500
+Message-ID: <20261221171316.1184659-126-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,415 +72,246 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lyude Paul <lyude@redhat.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit db684a65df75ebd5c592b331e5b1beac10950523 ]
+[ Upstream commit 940983a3000361ddff834a1c55bdb0e9e47ed88b ]
 
-Sashiko caught this while reviewing the patches for enabling atomic by
-default - if we fail to allocate the DRM device pointer, we'll attempt to
-free the error pointer that it returns rather than the actual struct.
-Let's fix this while we're at it.
+If a transaction is aborted during committing,
+btrfs_transaction::switch_commits can be non-empty, but the
+btrfs_transaction structure can be freed at the last
+btrfs_put_transaction() inside cleanup_transaction().
 
-Signed-off-by: Lyude Paul <lyude@redhat.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+The btrfs_root::dirty_list entry still linked into switch_commits will
+point to already released memory, causing use-after-free.
+
+Address this problem by manually deleting all entries inside
+btrfs_transaction::switch_commits.
+
+And since we're here, also release the dirty_log_pages and qgroup
+swapped blocks for that root, which are only released during a
+successful switch_commit_roots() call.
+
+Reviewed-by: Boris Burkov <boris@bur.io>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy `goto done` path is in this tree (v7.3.6) and turns a failed
-`drm_dev_alloc()` during nouveau probe into an invalid-pointer
-dereference. The fix is a two-line error-path correction and applies on
-its own.
+Backport **940983a300036** ("btrfs: prevent use-after-free in
+btrfs_transaction::switch_commits") to 7.3.y. It isn't a strong fix by
+itself on 7.3.6, so the main reason is that the next patch in the same
+series needs it. That patch, 58e844c3ba387, fixes a use-after-free
+reported by syzbot and isn't in 7.3.6 yet. It should go in together with
+this one.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1**
-Record: [drm/nouveau] [Fix] cleanup bug in `nouveau_drm_device_new()`
-when DRM device allocation fails.
-
-**Step 1.2**
-Record: Tags present in the commit:
-- Signed-off-by: Lyude Paul \<lyude@redhat.com\>
-- Reviewed-by: Dave Airlie \<airlied@redhat.com\>
-- Link:
-  https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
-
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
-Absence of Fixes: and Cc: stable is expected for this review. The
-message-id suffix `-2-` matches patch 1/5 of the series (cover letter is
-`-1-`).
-
-**Step 1.3**
-Record: If `drm_dev_alloc()` fails, the error path frees the `ERR_PTR`
-it returned instead of the `struct nouveau_drm` that was allocated.
-Found by Sashiko during review of the “enable atomic by default” series,
-not from a crash report. No kernel version range is named. Root cause as
-stated by the author: the shared cleanup runs on the error pointer.
-
-**Step 1.4**
-Record: This is an explicit bug fix, not a hidden one. The subject says
-“Fix”. The series it rode in with is a behavior change; this patch is
-the drive-by correctness fix.
+- **1.1 Subject.** Record: [btrfs] [prevent] [stop roots staying linked
+  into `cur_trans->switch_commits` after an aborted commit frees the
+  transaction]
+- **1.2 Tags.** Record: Reviewed-by Boris Burkov; Signed-off-by Qu
+  Wenruo (author, a regular btrfs developer) and David Sterba (btrfs
+  maintainer). There is no Fixes:, Reported-by:, Link: or Cc: stable.
+- **1.3 Body.** Record: [When a transaction aborts partway through a
+  commit, the roots already moved to `switch_commits` stay linked to
+  that list] [The last `btrfs_put_transaction()` in
+  `cleanup_transaction()` then frees the list head, so the end entries'
+  `prev`/`next` point at freed memory] [No versions named] [The patch
+  also releases `dirty_log_pages` and qgroup swapped blocks for those
+  roots, which are otherwise only released by a successful
+  `switch_commit_roots()`]
+- **1.4 Hidden fix?** Record: [It is an explicit fix for a dangling
+  pointer, plus a small leak fix on the abort path]
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/nouveau/nouveau_drm.c`. The
-functional change is +2/−1 in `nouveau_drm_device_new()`. Single-
-function, single-file surgical fix.
-
-**Step 2.2**
-Record: On `IS_ERR(drm->dev)` after `drm_dev_alloc()`:
-- Before: `ret = PTR_ERR(drm->dev); goto done;`, and `done` calls
-  `nouveau_drm_device_del(drm)` whenever `ret` is nonzero.
-- After: `kfree(drm); return ERR_PTR(ret);` and the shared cleanup is
-  skipped.
-
-`nouveau_drm_device_del()` does this first:
-
-```715:728:drivers/gpu/drm/nouveau/nouveau_drm.c
-static void
-nouveau_drm_device_del(struct nouveau_drm *drm)
-{
-        if (drm->dev)
-                drm_dev_put(drm->dev);
-        // ... nvif dtors, mutex_destroy, kfree(drm)
-}
-```
-
-`drm_dev_put()` only skips a NULL device:
-
-```955:959:drivers/gpu/drm/drm_drv.c
-void drm_dev_put(struct drm_device *dev)
-{
-        if (dev)
-                kref_put(&dev->ref, drm_dev_release);
-}
-```
-
-An `ERR_PTR` is non-NULL, so `kref_put()` dereferences it (`struct
-drm_device`’s `ref` sits after `if_version`). That is an invalid kernel
-access. `__drm_dev_alloc()` has already freed its own allocation and
-returned the error pointer, so there is no `drm_device` to put.
-
-At the point of failure, `kzalloc_obj()` has zeroed `drm` and only
-`drm->nvkm` has been stored. `dev_set_drvdata`, `nvif_parent_ctor`,
-`mutex_init`, and the nvif constructors all run after this check.
-`kfree(drm)` is the whole cleanup this path needs. Both callers free the
-`nvkm` device themselves when `nouveau_drm_device_new()` returns an
-error pointer (`nouveau_drm_probe` → `fail_nvkm`,
-`nouveau_platform_device_create` → `err_free`).
-
-**Step 2.3**
-Record: Memory-safety / error-path bug. `IS_ERR` pointer passed to
-`drm_dev_put()` → `kref_put()`. The fix returns before that cleanup. The
-nvif destructors are safe on a zeroed object
-(`nvif_object_constructed()` is false when `client` is NULL;
-`nvif_user_dtor()` checks `user.func`), and they are not required here
-because those objects were never constructed. `mutex_destroy()` of the
-not-yet-initialized mutex is also skipped; with `CONFIG_DEBUG_MUTEXES`
-that call is real, and without it, it is a no-op. The oops is in
-`drm_dev_put()`, which runs first.
-
-**Step 2.4**
-Record: Obviously correct and minimal. The success path and the later
-`goto done` paths (real `drm_device`, mutex initialized, nvif objects
-constructed) are unchanged. Regression risk is limited to this
-allocation-failure path. No API or structure change.
+- **2.1 Scope.** Record: [`fs/btrfs/disk-io.c`, +10/-0, only
+  `btrfs_cleanup_one_transaction()`] [Single-file, surgical]
+- **2.2 Flow.** Record: [Before: the abort cleanup leaves
+  `switch_commits` populated and the transaction struct is then kfree'd]
+  [After: each root is removed with `list_del_init()`, and its
+  `dirty_log_pages` and swapped blocks are released, the same per-root
+  work `switch_commit_roots()` does except for swapping the commit root]
+- **2.3 Mechanism.** Record: [Use-after-free / dangling list pointer,
+  plus a memory leak on the abort path] [Fixed by explicit unlinking
+  during transaction cleanup]
+- **2.4 Quality.** Record: [Obviously correct; it mirrors
+  `transaction.c:198-204`] [All three callers (`cleanup_transaction`,
+  `btrfs_cleanup_transaction` at disk-io.c:5029,
+  `warn_about_uncommitted_trans`) call it without holding a spinlock, so
+  the `cond_resched_lock` inside `btrfs_extent_io_tree_release` is safe]
+  [Only runs on error or abort cleanup; very low regression risk]
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: The `goto done` on `IS_ERR(drm->dev)` comes from
-`961ae5f9807bb1` (“drm/nouveau: handle pci/tegra drm_dev_{alloc,
-register} from common code”, Ben Skeggs, 2024-07-26). `git merge-base
---is-ancestor 961ae5f9807bb1 HEAD` is true. That commit is an ancestor
-of v6.12 as well. The bug has been in this driver since that refactor.
-
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit was identified by blame,
-not by a tag. It is in this tree.
-
-**Step 3.3**
-Record: Recent history of `nouveau_drm.c` in this tree includes other
-real fixes (autosuspend teardown, nvif double-free, nvkm leak on
-aperture removal). `git log --grep="cleanup bug in
-nouveau_drm_device_new" -- drivers/gpu/drm/nouveau/nouveau_drm.c` is
-empty, so this fix is not already applied. The patch is 1/5 of “Enable
-atomic modesetting by default”. Patches 2–5 change the default modeset
-behavior and the driver-selection shape of this function. This patch
-does not need them: its pre-image matches the function still in this
-tree, which still takes a `const struct drm_driver *`.
-
-**Step 3.4**
-Record: Lyude Paul is a regular nouveau author (GSP, display, KMS
-commits in this tree). Dave Airlie (DRM maintainer) is the recorded
-reviewer. Danilo Krummrich (nouveau maintainer) was on the Cc list of
-the submission.
-
-**Step 3.5**
-Record: No prerequisite commit. `drm_dev_alloc`,
-`nouveau_drm_device_del`, and both callers are already in this tree. The
-series base `9b388fc3d0e63a4f5b022d326151e176e8d82e25` exists as a git
-object and is not an ancestor of HEAD. The hunk context still matches
-lines 748–756 of the local file, so the patch stands alone here.
+- **3.1 Blame.** Record: [The `switch_commits` mechanism is old:
+  `commit_cowonly_roots` lines date from 2014-2015 (Josef Bacik), and
+  `btrfs_cleanup_one_transaction` from 2012 onward] [The dangling-
+  pointer issue is long-standing and present in 7.3.6]
+- **3.2 Fixes: tag.** Record: [None; not applicable]
+- **3.3 Related commits.** Record: [Patch 2/3 of the v4 series "btrfs:
+  fix a UAF where btrfs_root::dirty_list is freed but still referred"]
+  [Patch 1/3 (locking consistency) was dropped after Boris's review]
+  [Patch 3/3 = 58e844c3ba387 "btrfs: fix use-after-free on quota enable
+  allocation failure" (syzbot), whose original message says it relies on
+  this patch] [Later hardening 27f3c7c53e6d8 and 6ad5b356020db is
+  optional, not a prerequisite]
+- **3.4 Author.** Record: [Qu Wenruo is a core btrfs developer; applied
+  by the maintainer]
+- **3.5 Dependencies.** Record: [Uses only
+  `btrfs_extent_io_tree_release()` and
+  `btrfs_qgroup_clean_swapped_blocks()`, both present in 7.3.6
+  (`qgroup.h` is already included)] [Standalone]
 
 ## Phase 4: Mailing list
 
-`b4 dig -c` could not be used: this commit is not in the local history,
-so there is no hash to look up. The Link message-id was used instead.
+- **4.1 Discussion.** Record: [b4 dig: v4 2/3 at
+  `39a88e84c0b5...@suse.com`, with revisions v2, v3, v4 and a resend as
+  v5 1/2] [The applied text matches v4/v5] [v4 changelog: "Also cleanup
+  qgroup swapped blocks and dirty_log_pages"]
+- **4.2 Reviewers.** Record: [Boris Burkov gave Reviewed-by ("Fixes look
+  good overall")] [Filipe Manana's v5 comment was about leaks still left
+  in `dirty_cowonly_roots`. Qu called that an existing problem, handled
+  by the separate follow-up series; nobody objected to this patch]
+- **4.3 Bug report.** Record: [The syzbot report (extid
+  947286c775f432b073a8) belongs to patch 3: KASAN slab-use-after-free in
+  `add_root_to_dirty_list()` after a failed `btrfs_quota_enable()`,
+  reached from the quota ioctl and mount/remount]
+- **4.4 Series.** Record: [The cover letter calls this patch "an
+  existing bug exposed by Sashiko, which also affects the last UAF fix"]
+  [Without it, patch 3's `list_del_init(&quota_root->dirty_list)` after
+  a failed commit would write into the freed `switch_commits` head]
+- **4.5 Stable.** Record: [Not mentioned on the stable list; not in
+  `stable-queue/queue-7.3`]
 
-**Step 4.1**
-Record: Submission is https://lore.freedesktop.org/nouveau/2026081320480
-3.2097176-2-lyude@redhat.com/ — `[PATCH RESEND v7 1/5]`. Cover letter: h
-ttps://lore.freedesktop.org/nouveau/20260813204803.2097176-1-
-lyude@redhat.com/ (“Enable atomic modesetting by default”). Revisions
-visible in the changelog and on lore: the same two-line fix is in v5,
-v6, v7, and RESEND v7. Earlier review notes in the patch:
-- v3: do not use devm; it breaks unbind (Sashiko)
-- v5: rebasing error fixed; error handling returned to the direct
-  `kfree` because a second `drm_driver` allocation was dropped
+## Phase 5: Semantic analysis
 
-The fetched v7/RESEND pages show the patch and no public NAK. The
-applied commit adds Reviewed-by: Dave Airlie. No reviewer asked for Cc:
-stable in the text that was retrieved.
+- **5.1 Function.** Record: [`btrfs_cleanup_one_transaction()`]
+- **5.2 Callers.** Record: [`cleanup_transaction()` (any failed commit),
+  `btrfs_cleanup_transaction()` (unmount after an error),
+  `warn_about_uncommitted_trans()` (end of `close_ctree`)]
+- **5.3 Callees.** Record: [List manipulation, an extent_io_tree
+  release, a qgroup rbtree release]
+- **5.4 Reachability.** Record: [Roots enter `switch_commits` in
+  `commit_fs_roots`, `commit_cowonly_roots` and
+  `btrfs_commit_transaction` (transaction.c:1408, 1551, 2536-2542)] [Any
+  commit failure between those points and `switch_commit_roots()` leaves
+  dangling links] [In 7.3.6 alone, I found nothing that touches those
+  `dirty_list` links after the abort, because new transactions are
+  refused (EROFS). So the dereference becomes real once patch 3 adds its
+  `list_del_init`] [The swapped-blocks leak on abort is real but small]
+- **5.5 Similar patterns.** Record: [The same per-root cleanup already
+  exists in `switch_commit_roots()`]
 
-**Step 4.2**
-Record: To: dri-devel, linux-kernel, nouveau. Cc: Maarten Lankhorst,
-Simona Vetter, Maxime Ripard, Danilo Krummrich. Openwall’s copy of the
-resend also lists David Airlie and Thomas Zimmermann. The DRM and
-nouveau maintainers were on the submission.
+## Phase 6: Local tree (v7.3.6)
 
-**Step 4.3**
-Record: No bugzilla, syzbot, or user crash report. The bug was found by
-code review. Severity is from the code path, not from a reporter.
-
-**Step 4.4**
-Record: Series of 5, all in `nouveau_drm.c` (cover letter: +71/−45
-overall). Only patch 1 is this fix. Patches 2–5 print `nouveau.atomic`,
-rework `drm_driver` selection, restrict atomic to NV50+, and turn atomic
-on by default. Those are a behavior change and are not required for this
-fix.
-
-**Step 4.5**
-Record: A stable-list search for this subject did not turn up a stable
-discussion or a reason it was rejected. kernel.org lore itself returned
-an anti-bot page to a direct fetch; the thread was read from
-lore.freedesktop.org.
-
-## Phase 5: Code semantics
-
-No semcode tools are available in this session. Call sites were found
-with search and direct reads.
-
-**Step 5.1**
-Record: Function modified: `nouveau_drm_device_new()`.
-
-**Step 5.2**
-Record: Two callers, both probe paths:
-- `nouveau_drm_probe()` (PCI driver `.probe`) at line 886
-- `nouveau_platform_device_create()` (Tegra platform device) at line
-  1470
-
-Not an interrupt or syscall hot path. Reachable when nouveau binds a
-device.
-
-**Step 5.3**
-Record: On the fixed path the function calls `kzalloc_obj()`,
-`drm_dev_alloc()`, then `kfree()`. `drm_dev_alloc()` →
-`__drm_dev_alloc()` → `drm_dev_init()`, which can fail with `-ENOMEM`
-(device, inode, minor, GEM, unique name, managed action), `-ENODEV` (DRM
-core not initialized), or `-EINVAL` (missing parent or illegal driver-
-feature mix). Both callers pass a real `struct device`, so the missing-
-parent case is not hit from these call sites.
-
-**Step 5.4**
-Record: PCI/Tegra probe → `nouveau_drm_device_new()` → `drm_dev_alloc()`
-failure → `nouveau_drm_device_del()` → `drm_dev_put(ERR_PTR)` →
-`kref_put()`. Userspace does not call this directly. It runs when the
-driver probes, including module load and device bind. An unprivileged
-user does not have a normal way to force this except by causing the
-allocation failure during a probe that is already happening.
-
-**Step 5.5**
-Record: The later failure labels in the same function still use `goto
-done` after `drm->dev` is a real pointer. Those paths are the ones
-`nouveau_drm_device_del()` was written for. No sibling copy of this
-`IS_ERR` + `goto done` pattern showed up in the two callers.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). The buggy `goto done` is at
-`drivers/gpu/drm/nouveau/nouveau_drm.c:751-753`. Introduced by
-`961ae5f9807bb1` in 2024, which is an ancestor of this checkout.
-
-**Step 6.2**
-Record: Clean apply. Local lines 748–756 match the patch context
-(`drm->nvkm = device`, `drm_dev_alloc`, `IS_ERR`, `goto done`, then
-`drm->dev->dev_private = drm`). No rework needed.
-
-**Step 6.3**
-Record: No earlier fix for this cleanup bug in this file’s history.
+- **6.1 Code present?** Record: [Yes, identical code at disk-io.c:4969]
+- **6.2 Apply.** Record: [`git apply --check`: clean, hunk offset 14
+  lines]
+- **6.3 Already fixed?** Record: [No; neither 940983a300036 nor
+  58e844c3ba387 is in v7.3.6]
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: DRM nouveau (NVIDIA GPU driver). Criticality: IMPORTANT for
-machines using nouveau, not core kernel.
-
-**Step 7.2**
-Record: The file is still actively changed in this tree (GSP, PM, leak
-fixes). The buggy cleanup itself has been stable since the 2024
-refactor.
+- **7.1 Subsystem.** Record: [fs/btrfs; IMPORTANT, a widely used
+  filesystem]
+- **7.2 Activity.** Record: [Very active; many btrfs abort-path fixes in
+  7.4]
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. PCI NVIDIA GPUs probed by nouveau, and Tegra
-platform devices behind `CONFIG_NOUVEAU_PLATFORM_DRIVER`.
-
-**Step 8.2**
-Record: Trigger is `drm_dev_alloc()` failing during probe. The realistic
-cause is allocation failure inside DRM device setup. It is not the
-success path and not a typical boot. When it happens, it is
-deterministic, not a race. An unprivileged user is not the usual
-trigger.
-
-**Step 8.3**
-Record: Failure mode is an oops: `drm_dev_put()` dereferences the error
-pointer in `kref_put()`. Probe is process context, so the oops hits the
-probe task; with `panic_on_oops` it panics the machine. That replaces a
-clean `-ENOMEM`/`-ENODEV` probe failure. Severity: HIGH (oops on a real
-error path; trigger is uncommon).
-
-**Step 8.4**
-Record: Benefit is stopping a probe oops on every nouveau bind that
-fails DRM device allocation. Risk is very low (two lines, failure path
-only, callers already expect `ERR_PTR`). Benefit outweighs risk.
+- **8.1 Affected users.** Record: [btrfs users whose transaction commit
+  aborts; the quota-enable path in particular]
+- **8.2 Trigger.** Record: [A transaction abort during commit (I/O
+  error, ENOMEM, corruption)] [syzbot reaches the related path through
+  the quota ioctl, which needs CAP_SYS_ADMIN]
+- **8.3 Severity.** Record: [On its own: latent dangling pointers plus a
+  small leak, MEDIUM] [Together with patch 3: prevents a KASAN UAF
+  write, HIGH]
+- **8.4 Risk/benefit.** Record: [Benefit: medium alone, high as the
+  companion of the syzbot fix] [Risk: very low; 10 lines on the abort
+  cleanup path only]
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
+**For backporting:**
+- The patch removes real dangling pointers into a freed transaction and
+  fixes a small leak on abort.
+- It is tiny, obviously correct and reviewed.
+- It applies cleanly to 7.3.6.
+- 58e844c3ba387, a syzbot UAF fix that applies to 7.3.6, depends on it.
 
-For backporting:
-- Deterministic invalid-pointer dereference in `drm_dev_put()` when
-  nouveau probe cannot allocate a DRM device.
-- Bug is in this tree and has been since `961ae5f9807bb1`.
-- Fix is two lines, matches the local function, and leaves the success
-  path alone.
-- `kfree(drm)` matches ownership: the wrapper is the only object this
-  function owns at that point; callers free `nvkm`.
-- Reviewed by Dave Airlie; nouveau maintainer was Cc’d; earlier review
-  dropped a devm approach that would have broken unbind.
-- Does not depend on the atomic-by-default patches.
+**Against:**
+- On 7.3.6 alone I found no code that reads the dangling links after an
+  abort, so the UAF it names is mostly latent here.
 
-Against backporting:
-- No user or syzbot report; found in review.
-- Trigger is allocation failure during probe, so it is uncommon.
-- It shipped inside a five-patch feature series. Only this patch belongs
-  in stable. The other four change the atomic default.
+**Unresolved:**
+- I did not build or run anything.
+- I did not look for exotic post-abort paths beyond the grep of every
+  `dirty_list` user.
 
-Unresolved: no public reply text on the RESEND v7 page beyond the patch
-itself; the Reviewed-by is in the commit that was submitted for review,
-and that commit object is not in this checkout. kernel.org lore blocked
-a direct fetch. Neither gap changes the code-level result.
+**Stable rules (9.2):**
+1. Obviously correct and tested: **PASS**
+2. Fixes a real bug: **PASS** (leak; dangling pointers that patch 3
+   would dereference)
+3. Important issue: **PASS**, as part of the UAF fix pair
+4. Small and contained: **PASS** (+10 lines)
+5. No new features or APIs: **PASS**
+6. Applies to the local tree: **PASS**
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. The error-pointer path is visible
-   in the local function and in `drm_dev_put()`. The patch went through
-   v3–v7 with review comments incorporated. Dave Airlie reviewed the
-   committed form. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Nouveau probe oopses
-   instead of failing when `drm_dev_alloc()` fails.
-3. Important issue? PASS. Kernel oops on device probe. Severity HIGH,
-   not a routine warning.
-4. Small and contained? PASS. +2/−1 in one function.
-5. No new features or APIs? PASS. The atomic-default work is other
-   patches in the series.
-6. Can apply to this tree? PASS. Context matches v7.3.6.
+**Exception category (9.3):** none applies.
 
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-
-Backport this patch to v7.3.6. It stops `nouveau_drm_device_new()` from
-handing `drm_dev_alloc()`’s error pointer to `drm_dev_put()` during PCI
-and Tegra probe. The change is small, matches this tree, and does not
-need the rest of the atomic-modesetting series.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given commit: Reviewed-by
-  Dave Airlie, Link message-id
-  `20260813204803.2097176-2-lyude@redhat.com`. No Fixes:, Reported-by:,
-  or Cc: stable.
-- [Phase 2] Read `nouveau_drm_device_new()` and
-  `nouveau_drm_device_del()` in `drivers/gpu/drm/nouveau/nouveau_drm.c`
-  (lines 715–799). Failure path is `goto done` →
-  `drm_dev_put(drm->dev)`.
-- [Phase 2] Read `drm_dev_put()` / `__drm_dev_alloc()` in
-  `drivers/gpu/drm/drm_drv.c`. `drm_dev_put()` dereferences any non-NULL
-  pointer; alloc failure frees the container and returns `ERR_PTR`.
-- [Phase 2] Read `kref_put()` in `include/linux/kref.h` and `struct
-  drm_device.ref` in `include/drm/drm_device.h`.
-- [Phase 2] Read both callers (`nouveau_drm_probe`,
-  `nouveau_platform_device_create`): on `IS_ERR` they only
-  `nvkm_device_del()`.
-- [Phase 2] Read `nvif_mmu_dtor`, `nvif_device_dtor`,
-  `nvif_client_dtor`, `nvif_object_dtor`, `nvif_user_dtor`,
-  `nvif_parent_dtor`, and `mutex_destroy`. Zeroed nvif objects are not
-  constructed; the oops is the `drm_dev_put()` call, which happens
-  first.
-- [Phase 3] `git blame -L 748,756` → `961ae5f9807bb1`. `git merge-base
-  --is-ancestor 961ae5f9807bb1 HEAD` succeeded. Same check against v6.12
-  succeeded.
-- [Phase 3] `git log --oneline -20 --
-  drivers/gpu/drm/nouveau/nouveau_drm.c` and `--grep` for the subject:
-  fix not present. Lyude Paul has other nouveau commits in this tree.
-- [Phase 3] `git cat-file -t 9b388fc3d0e63a4f5b022d326151e176e8d82e25`
-  is a commit; `git merge-base --is-ancestor` of that base vs HEAD
-  failed. Local hunk text still matches the patch.
-- [Phase 4] `b4 dig` not run: commit is not in this git history. Fetched
-  the RESEND v7 patch and the 0/5 cover letter from
-  lore.freedesktop.org. v5–v7 carry the same diff. v3/v5 changelog
-  records Sashiko’s devm objection. Stable-list web search found no
-  discussion of this patch. Direct kernel.org lore fetch hit an anti-bot
-  page.
-- [Phase 5] `nouveau_drm_device_new` references: definition plus the two
-  probe callers only.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy lines are present; grep
-  shows the fix is not.
-- [Phase 8] Failure mode is from the code path above (invalid
-  `kref_put`), not from an executed oops.
-- UNVERIFIED: No runtime repro of the oops. No separate mail reply from
-  Dave Airlie was fetched; Reviewed-by is taken from the commit message
-  under review.
+## Verification
+- [Phase 1] Tags: Reviewed-by Boris Burkov; no Reported-by:, Fixes: or
+  Cc: stable.
+- [Phase 2] Read the diff and `switch_commit_roots()`
+  (transaction.c:185-221); the added loop matches its per-root cleanup.
+- [Phase 3] Upstream commit 940983a300036, first in v7.4-rc1. Series
+  partner 58e844c3ba387 is upstream, not in v7.3.6, and carries no
+  Fixes: or stable tag.
+- [Phase 3] `git log 940983a300036..origin/master --grep=940983a30003`:
+  no follow-up fixes.
+- [Phase 4] b4 dig `-a` and `-m`: v2→v4 history, Boris's review, Qu
+  dropping patch 1/3, and the cover letter's dependency statement.
+- [Phase 4] lei: the v5 thread has Filipe's comment, which Qu answered
+  with the separate cleanup series (27f3c7c53e6d8, 6ad5b356020db).
+- [Phase 5] Grepped every `dirty_list` user in fs/btrfs; checked the
+  locking context of all three callers.
+- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; both
+  helpers are declared in headers that disk-io.c includes.
+- [Phase 6] Not in `~/stable-queue` queue-7.3.
+- UNVERIFIED: no runtime test, and no confirmation that the syzbot
+  reproducer triggers on 7.3.6. Its code path in `btrfs_quota_enable()`
+  matches the pre-fix code by inspection.
 
 **YES**
 
- drivers/gpu/drm/nouveau/nouveau_drm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/btrfs/disk-io.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 6424d0fa1f39b..8a1269ea336b3 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -755,7 +755,8 @@ nouveau_drm_device_new(const struct drm_driver *drm_driver, struct device *paren
- 	drm->dev = drm_dev_alloc(drm_driver, parent);
- 	if (IS_ERR(drm->dev)) {
- 		ret = PTR_ERR(drm->dev);
--		goto done;
-+		kfree(drm);
-+		return ERR_PTR(ret);
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index bbea7253fa2b0..951b07cb7d047 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4989,6 +4989,16 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
+ 		list_del_init(&dev->post_commit_list);
  	}
  
- 	drm->dev->dev_private = drm;
++	while (!list_empty(&cur_trans->switch_commits)) {
++		struct btrfs_root *root;
++
++		root = list_first_entry(&cur_trans->switch_commits,
++					struct btrfs_root, dirty_list);
++		list_del_init(&root->dirty_list);
++		btrfs_extent_io_tree_release(&root->dirty_log_pages);
++		btrfs_qgroup_clean_swapped_blocks(root);
++	}
++
+ 	btrfs_destroy_delayed_refs(cur_trans);
+ 
+ 	cur_trans->state = TRANS_STATE_COMMIT_START;
 -- 
 2.53.0
 
