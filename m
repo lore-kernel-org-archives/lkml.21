@@ -1,70 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862439;
-	b=1udFjSwuudwUZLt2+nDvnypPjomD9Gm8Mng3DlMS5N80TaojCWuwMcBiyaSi7BtP6RZo
-	 /6R72BxAsEKEtIhqQ4aKa7nxE56jzGL/oRvD4hP4tzFqyvB8eTojB9cLiTTM02nYUM7g/
-	 LeDhbRT2maeo0rMZNmbMuDztSxgeUUW6HZRyBEUlaset2zOC2fZFdi4wuDiX5/N16K48q
-	 W8HqdPHZBTh4J0DrcYeJNRWugT33jXBpxsCzhB+4Ba1QQdsEEe4QlwOAQpOYZszqVkEDt
-	 FV0KzXGLIBFiDluhG7cTEWkh8iY3ifnk4dw0cJ1oNk0Li8WGR2tsavvEkHPdGdM3sLQ==
+	t=1797862477;
+	b=EKOKPuLwS94CfoAAmnqnkPb9HZ3Cp3UsjYDYlHGsFVEMSLwucwi6tR3X49siQnbmN3Nn
+	 qayOiZH0y9XTWaMTuTgQtcNW0UNOI4qLnp+VR6Si1IfRSDICH19X8ahqBMGfUo9N5iUnc
+	 4Qz8BCpU+LMlPUR5ugRLIbctYHCKD0ovFHQFKSgfs9FneDunmbw7qElyovhg/RHenx2xK
+	 27qaYKxpEQaN6xqlSnmaL06cDYkaTqk4vclSMoOe5X2HJvwOVOPjXGsKem/+alXJR4BcP
+	 Spmjn+7J6Rc/vTaKjahRw+3LqdZiGAB8v6yaWzaK3+M5vslVMV7Gjr3XTG43L1kfjug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862439;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=2mlbl80tlFHI4ugu4+xrTvzA+U4OEDKkoVm/Sq7v1x8=;
-	b=tgDik0WZgp2zhTHKdObup5yGFPrZec4o1bSyFyKRYU7HZ7KbxGky7409c320muYGk/RS
-	 r+abw997V1lNceOnGDCTB2t/NS6yheIg7rf9jP4DoWzY/GpcrjhgPzjnRkoAFvCMhT3uR
-	 FRGDHCYMP4GAC9m4MbdnBF3V6jWJiBEgz2169jWO812I6+vAGHK6dcvcuaexiI9q9V7QJ
-	 cLgD1xYd9TcEnkebNXS8dwL9dAL9kBKA6GKdpG92ZYMetzAag1rsnoKA/Voo58GurAVNV
-	 g3iUmDvrEbOVv7ZiikeQVRWFd2azGUV6Ig2/I7DlYItLPuMFbqCdvQYYZUYsg6GgJgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862477;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=kz0A9ex3kYQQ80Vo3vG86bLTSR0MMcHCiRmtJz0ahno=;
+	b=HVzU+qbv6ybL4z6YC7oumcvJttVrqANnGb+75Dh37PgDx9OE157UXTx/8Ocy4oIFrT+d
+	 IWfH6K9fUMVKaCWbka1Vy+8YxH2k/+PvrczDPb0V26PoKWtf37sbBInIgBV/OBVuWXU3c
+	 tG0q9sJsXxqiggo3iLMvRy4jrnlAaDbOR9SvxWo1y4hwP53vnOdXWpAyBngGffhoPhIrf
+	 JNU8twxitFmZ5lZIVlXIDJKu4dtqjSmDzoIBtKMyT8eoHnzVOGzbr3XRivR7LLMD/moiE
+	 wHx7DTqjHVR9HIiKqnd6Myhz/1vUYLr/1TzTyM1N1AyKUSd0CkCNFr7lj7vhg5qZrpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vHhONlcO;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="f/4adA5O";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC43606A31A;
-	Mon, 21 Dec 2026 14:13:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC43606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD518606A333;
+	Mon, 21 Dec 2026 14:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD518606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vHhONlcO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=2mlbl80tlFHI4ugu4+xrTvzA+U4OEDKkoVm/Sq7v1x8=; b=vHhONlcOFCuSsBUDfJtsxE9UbQ
-	9kZm2LuLRl32Vla698cOt/ZfZlMAkubocYeAGU+Qt+f5vlJb+uQIXZ5zwE8xmW+znfT1ED/Euu3ZJ
-	YHVcU+n/BGb7Qz7+rzKbXbSxaHUUoRa+P7kFc0iw4hfj5i1YLnC6uo84DN5KSmYueAXMneHtE9g1U
-	f0AuaL173r+U9ysyOmEHtJzQCHX45LMQyjwjCvSN2sJoprUB3lVMVnv2m6+ctwnXNhbgx/MSZCgbP
-	aEk5RReamEJLpjCyXf+j3Gpp3GvizjSROnwi4xePfSYCUR/MRo086vrS5F0n+CQWQQYyXTS1de9Q8
-	+rSP8DEQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfe9E-00000008G6t-0dhA;
-	Mon, 21 Dec 2026 14:13:56 +0000
-Date: Mon, 21 Dec 2026 06:13:56 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Chuck Lever <cel@kernel.org>
-Cc: Showta Ishizaki <zakinko@snowrabbit.org>, linux-nfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	"J. Bruce Fields" <bfields@fieldses.org>,
-	Christoph Hellwig <hch@lst.de>, Mike Snitzer <snitzer@kernel.org>
-Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
-Message-ID: <ayk0JP-aCenlzl6h@infradead.org>
-References: <20261221112732.23296-1-zakinko@snowrabbit.org>
- <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f/4adA5O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797862477; x=1829398477;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=kz0A9ex3kYQQ80Vo3vG86bLTSR0MMcHCiRmtJz0ahno=;
+  b=f/4adA5ORP7AUpwC154Uboh0gL4wBiYDjyy0NdjfVSK/lGhOaG3m9bT2
+   CyRhaagTN10FaBHdV95tW+WyA6H3B3yFbECtb6FCwOk8o4GMMK3gIHlYv
+   AIm9ejoCa/FxgPfZwUkZNk6i7C30SmqEhOVqO/NZ/TipVE2v6/cvoCrfz
+   VdA95k4iV7XUvX+1ws6/FN7GBlcaDPedvzwuLPsiscQRzsoklqAWhGvO+
+   /IKloeLsHNEE9rnKB00C+nsr2vgW0Mg55nRnBR7VHW3dJotEF2/F+kX5S
+   Ln4vZbhyiWHLf+g9jAz6EjkT7YaYPx7UACzkQdfmWdCoM9pyPgNXvLHoA
+   A==;
+X-CSE-ConnectionGUID: veFFrA7KT2qO/ff0VmB1ug==
+X-CSE-MsgGUID: uNjjFPClSLK8Q0qHuqbsyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6960356"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6960356"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:14:36 -0800
+X-CSE-ConnectionGUID: 0lZwVi9qTzyF1CKm0Hjxcg==
+X-CSE-MsgGUID: HmORb1koQ22e4ibITEYJlQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18641081"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:14:33 -0800
+Date: Mon, 21 Dec 2026 16:14:30 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: "Jessica H." <thedirtypanda001@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: media: atomisp: remove unnecessary return
+ statements
+Message-ID: <ayk0Rg6tLAiWnx6-@ashevche-desk.local>
+References: <20261221-kernel-fix-atomisp-remove-redumdamt-return-v1-1-a9c9fa1d67bf@gmail.com>
+ <aykb7183Iea3GYBf@ashevche-desk.local>
+ <CACm3iL27Zf5A5JtoJ4Pu-GLeuHD-aBk-NwEv6NQMy5TGU9VL4A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,30 +86,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CACm3iL27Zf5A5JtoJ4Pu-GLeuHD-aBk-NwEv6NQMy5TGU9VL4A@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 21, 2026 at 08:55:31AM -0500, Chuck Lever wrote:
-> IIUC Christoph's objection was not about the code. It was that the
-> kernel shouldn't be in the business of handling NFSv4 ACLs at all.
+On Mon, Dec 21, 2026 at 02:41:48PM +0100, Jessica H. wrote:
+> Thanks for the review!
 > 
-> So that needs to be resolved before we can consider any kind of
-> NFSv4 ACL support outside of the in-kernel NFS client and server.
-> Nothing in this series addresses that issue, AFAICT.
+> No, it does not cover the entire driver yet. I kept the first patch
+> smaller to make it easier to review.
 
-Yes.  IFF we agree we want NFSv4 ACLs (or rather a NFSv4-like version
-that is reasonably compatible to out preferred of the various
-incompatible versions), they must be in the core VFS, integrated
-with the existing ACL code, etc.  And we'd rather have a really good
-reason now that the WG is making some slight progress on a non-stupid
-ACL model for NFS.
+OK.
 
-Something that is just a thinly disguised attempted to create an
-illegal derivate work by combining with license-incompatible code bases
-is a complete no-go.
+> I can drop the file list from the commit message and send a v2 covering
+> the rest of the driver (or send it as a follow-up patch), whichever you
+> prefer.
 
-For the NFS re-export use can I can only recommend everyone to a
-userspace protocol implementation, as translating to and back from the
-Linux VFS semantics will always be a losing proposition.
+Please, cover the entire driver.
+In such a case we can get rid of all of them at once.
+
+> On Mon, 21 Dec 2026 at 13:30, Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > On Mon, Dec 21, 2026 at 01:06:03PM +0100, Jessica Höck via B4 Relay wrote:
+> > >
+> > > Remove redundant return statements at the end of void functions in
+> > > frame.c, event_fifo_private.h and pci/hive_isp_css_common/host/.
+> >
+> > No need to list the files. Does this patch cover the entire driver?
+> > If not, why not?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
