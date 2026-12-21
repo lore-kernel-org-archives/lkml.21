@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873693;
-	b=aV09X69yRm7CBEYsBDVTYsEf4BSo0ixNAiJ0bNfMOYeoboVIx1N5TrFOgC9xIP65jzJg
-	 tz7wIMI/45I1DVY37yNQHd5s20pbQ04nQpsRLDmoEV1lnqxYYm2wzwrJXK1GDnc2EUxYf
-	 WHyAp6KgAS/Zkl1RqLoSU52Bd1FI4TTDcUYqyzyIXdVAs5MrUp+QKAkfxS9bgf7/ZNfiP
-	 OGW8pUpqxUQhf3rzPBYtMkiaauzLO49yizv6JN1C51SYoGww27nRrOCFi1jOIKW/V19wv
-	 EUhuZay52WEcWoxh0ATrVGFvFj3fyP/RugUh/CtiMdI32VsPDV5Y3OjwvJiQsOPFp6A==
+	t=1797873689;
+	b=s6M3RfPx5g6oscxqWNq2wMjVNukokDTCMw2mOm7T3H/mGFG81hrroJ59gbrPnwrcYvav
+	 eiLGAD77znODlsP7KHItsVWkaYoAvDQySLO35+Yd3nPYUi1PHns5bw7yc3enTypyhvNY6
+	 cyszusmsKp7hX8tGqXMpJn89FqSk+iRTeKggY18xcscJCSaTaMxB5/AyrMQ4ESf18jiro
+	 PBk8RM+hdgBuq/JeUwN/xzj4w+ThqrWaC8qlCVANMM7n4v1i4E36tSECLKD1VgZmS2Hiz
+	 MXW4/fRR+Y9ll7o3g8hquEjJpuFfuUIZMY23tI3dBQScE2yKnzYokn625ztv2BTlfrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
-	b=zdB24LGF8qO8Ph7Ub4uHCsoWEzivoeYG0KvXW+vtnv03m/9rfLr+xoYA8oeC/xtCptdP
-	 syB+MV3+FupDEodeW6YFiHFwdO+iMwnD2ZfTjopQm6mNydwDSGE34f0nKNDWycgv/midY
-	 czymeLbLag7kXd2JxL2cZTFC5EUY263RaW6VTswRCh7ZyZoWxpKo1OOZlnqgUcxq3QS/L
-	 sSTbqKm0i56KATD+uStFG1WGXzhvMwcwrYFxgs1zFFH72+QWJGe6RnHmTxvbZarHfRt1n
-	 S5LgM+BXn9PGe+Uos0gj4uwyURX9QA51HFEhntKSwKVAK+/vIObOjAgYbKuVEcIhViA==
+	bh=8SxYQWKtH6O3lfFAfoMYgFOnjehWhaGwp+a5GXqpaiE=;
+	b=gVYPHw2IYX8e/iqjqzbFAptYEJ/zi+AnHso8hDfEMOMJZJf5UlTqK4QeIs+nhvknYWZS
+	 hPfHdUicWPEeW+PymJFwD+5sfmP0u+QPYQY0v+luq1c09G61SQEMtS5aLf1V37j4Y3Elg
+	 S//YE5oLPV2QRMtOPNmcIUOvUFypluLZG6k8cig41+thWQ4fwpMB3XOU0z91lKjJrXJAV
+	 pJi4piwGFxqLnjzlSzwBqZy320aCT+HyZlQRVzjEX1hVchuxm4Hzb0OJYKa4emNEjeJOx
+	 704KR9FBfSS8/w0NY+B2Fc8s4NEZ5jlpnYEmhb36mrm6bhuAI43W1ddTcShLi8IJvdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kk5KpF11;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915CF60A6F6A;
-	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAB8606F176;
+	Mon, 21 Dec 2026 17:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B701F008B4;
-	Mon, 21 Dec 2026 17:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kk5KpF11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D3C1F000E7;
+	Mon, 21 Dec 2026 17:21:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873693;
-	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
+	s=k20260515; t=1797873689;
+	bh=8SxYQWKtH6O3lfFAfoMYgFOnjehWhaGwp+a5GXqpaiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hZX9UPSMnBN/ucpaVyJBDoNzPYrqdWGGQ0Xua3WdFMBUg7G/2uo8Ml925fWIQUh+N
-	 jIZ4CeFE7GdaeSRKRQNu4MLYr7g1O47ocbhYXQvn5FU1tQ6FD3jFSoTHpKXZxQqF/3
-	 zzkPGJ27ocH4uI/tzrt7SY02wQjkky1REJWUBRUTml1WgmqNX9s7LlJCz17sVbyTEI
-	 9HOxVoZhTzJoT2+A/9lvPnhvYpWkGH4SCEQXpzC8Q4KhPPHFqZajL93ROfLdn2aBKo
-	 /Gt5JghRwE9MaTLJV0jhQjbs7Nhxsh79aE6Ua0ZD6Sbeak5KQH70tSzc0KLr2q5PoJ
-	 7/f6L/SVkVprw==
+	b=kk5KpF111G9z4oYdF1S7c3QsUhgPVFrU/GguTWuSZl60l/8wYf8Xe10epnsVQl9oe
+	 Bv6jdMjBANCPMGB9guN0Miyb38FNkusmvTiEb3PEZwgcxj3Qwi45jSAg1iviu5Wyio
+	 Jgnhe3EBlWpDEB42i5ETTX1u+OqLBu2V4s7+uSlbE6qHw93yFfd1lreXQ1BLKo0PQm
+	 8ul1ViCiQPY66kw+cfCAcDlZ49O1wyPlgoT0ofgozalB9Pdeq8IQUrhr9i9asQEi00
+	 HfitrGhAeFWPDJ7xgQWMfUYOrHbv8a09E9zw/gjfYSMrTJyWi6CCUPTABYHFcLwjQX
+	 PYb7NXTbFiiYA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stanley Jhu <stanleyjhu@google.com>,
-	Xilin Wu <sophon@radxa.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Thomas Huth <thuth@redhat.com>,
+	Antoine Tenart <atenart@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: core: Fast-abort unsupported Query IDNs
-Date: Mon, 21 Dec 2026 11:53:04 -0500
-Message-ID: <20261221171316.1184659-269-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] crypto: safexcel - Simplify the check for a valid AES key
+Date: Mon, 21 Dec 2026 11:53:02 -0500
+Message-ID: <20261221171316.1184659-267-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,472 +71,386 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Thomas Huth <thuth@redhat.com>
 
-[ Upstream commit d1fa5cea5dcd72a9ec21b835c572a28c0c3f4fbf ]
+[ Upstream commit 41d39d6f2b1b95c0887345a928b2a53f4f660db6 ]
 
-JEDEC JESD220F specifies that devices not supporting an optional Query IDN
-return QUERY_RESULT_INVALID_IDN (0xFD) in the Query Response UPIU.
+safexcel_aead_setkey() currently uses aes_expandkey() to check for a valid
+AES key, but then does not use the crypto_aes_ctx afterwards anymore,
+i.e. this is just a wasteful way of checking the key length, and thus
+aes_check_keylen() should be used instead.
+This also fixes a potential leak of sensitive data via the stack, since
+this function forgot to zeroize crypto_aes_ctx before returning to the
+caller.
 
-ufshcd_dev_cmd_completion() maps all non-zero Query responses to -EINVAL
-and logs dev_err(). A device declining an optional IDN is spec-compliant,
-so this reports an error that did not occur and leaves the retry loops
-resending a request the device will never accept.
-
-Decode 0xFD as -EOPNOTSUPP, terminate the query retry loops on it, and drop
-the dev_err() in the query wrappers and descriptor readers for that
-case. Other errors are logged and retried as before.
-
-The suppressed dev_err() calls carried the opcode and IDN; log them with
-dev_dbg() where the response is decoded.
-
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Tested-by: Xilin Wu <sophon@radxa.com>
-Link: https://patch.msgid.link/20260911024319.1346706-2-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Suggested-by: Antoine Tenart <atenart@kernel.org>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Acked-by: Antoine Tenart <atenart@kernel.org>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d1fa5cea5dcd` to the checked-out `v7.3.6` tree.** This
-kernel treats a device’s definitive “unsupported Query IDN” response as
-`-EINVAL`. For flag and ordinary attribute requests, that can turn one
-rejection into three identical commands and repeated error logs. The
-patch fixes that behavior independently, applies cleanly, and compiled
-against this tree.
+The AEAD setkey path in this tree still expands a full AES key schedule
+onto the stack and never clears it. That is a real key leak on hardware
+that offloads IPsec, and the replacement check is already present and
+equivalent.
 
-The hardware report establishes a narrower benefit for timestamps. On
-the reported Kioxia device, this patch removes two of the three error
-messages. The timestamp caller still logs once and tries again on a
-later resume. Companion commit `00eec343c730` addresses that remaining
-behavior. [Hardware report](https://lists.openwall.net/linux-
-kernel/2026/09/10/207) · [Series cover
-letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1**
+Record: [crypto: safexcel] [Simplify] [stop using `aes_expandkey()` in
+`safexcel_aead_setkey()` and validate the AES key length with
+`aes_check_keylen()`].
 
-- **1.1 Record:** Subsystem `scsi: ufs: core`. Action `Fast-abort`. Stop
-  retrying a Query once the UFS device says it does not support the
-  identifier.
-- **1.2 Record:** The four trailers are `Signed-off-by: Stanley Jhu
-  <stanleyjhu@google.com>`, `Tested-by: Xilin Wu <sophon@radxa.com>`,
-  the `Link:` to the original submission, and `Signed-off-by: Martin K.
-  Petersen (Oracle) <mkp@kernel.org>`. There are no `Fixes:`, `Reported-
-  by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. [Original
-  submission](https://patch.msgid.link/20260911024319.1346706-2-
-  stanleyjhu@google.com)
-- **1.3 Record:** The author identifies `0xFD` as the JESD220F response
-  for an unsupported optional IDN. The host loses that distinction, logs
-  an error, and can retry a request that the device has definitively
-  declined. The message names no affected kernel release and reports no
-  crash. The local UFS header independently identifies `0xFD` as
-  `QUERY_RESULT_INVALID_IDN`. [Local response
-  definitions](/home/sasha/linux-cve/include/ufs/ufs.h:534)
-- **1.4 Record:** This is an explicit protocol-handling fix. Its
-  functional effect is visible in the number of commands sent as well as
-  in the logs.
+**Step 1.2**
+Record: Tags present:
+- Suggested-by: Antoine Tenart \<atenart@kernel.org\> (safexcel author)
+- Signed-off-by: Thomas Huth \<thuth@redhat.com\>
+- Acked-by: Antoine Tenart \<atenart@kernel.org\>
+- Signed-off-by: Herbert Xu \<herbert@gondor.apana.org.au\> (crypto
+  maintainer)
 
-### Phase 2 — Diff analysis
+No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: tag. That
+absence is expected for this review and is not treated as a negative
+signal. No syzbot report.
 
-- **2.1 Record:** One file, `drivers/ufs/core/ufshcd.c`, with 23
-  insertions and six deletions across ten functions. All ten hunks
-  concern the same Query result. [Submitted
-  diff](https://lkml.iu.edu/2609.1/09328.html)
-- **2.2 Record:** The before-and-after behavior of each hunk is below.
-  Function names use their common `ufshcd_` prefix except where shown.
+**Step 1.3**
+Record: `safexcel_aead_setkey()` calls `aes_expandkey()` only to reject
+a bad AES key length, then never reads `struct crypto_aes_ctx`. The
+schedule stays on the stack because the function never zeroizes it.
+Symptom is leftover AES key material after every successful AES AEAD
+`setkey`. No version range and no crash trace are given. Root cause, as
+stated by the author: the expand result is unused, and the missing
+`memzero_explicit()` leaves the key schedule live on return.
 
-| Function | Behavior on an unsupported IDN |
-|---|---|
-| `dev_cmd_completion` | Changes `-EINVAL` plus `dev_err()` to
-`-EOPNOTSUPP` plus `dev_dbg()` with the request opcode and IDN. |
-| `query_flag_retry` | Returns after the first rejection. Previously it
-exhausted three attempts and logged a final failure. |
-| `query_flag` | Takes the existing unlock path before logging or
-writing the output flag. |
-| `query_attr` | Takes the existing unlock path before logging or
-writing the output value. |
-| `query_attr_retry` | Returns after the first rejection, avoiding two
-further commands and the final error log. |
-| `query_attr_qword` | Skips its error log and returns through the
-existing unlock path. This helper already issues one command per call. |
-| `__ufshcd_query_descriptor` | Skips its error log and reaches the
-cleanup that clears the descriptor pointer and unlocks. |
-| `query_descriptor_retry` | Adds `-EOPNOTSUPP` to its stop conditions.
-The old `-EINVAL` mapping already stopped this loop on `0xFD`, so
-descriptor requests still take one attempt. |
-| `read_desc_param` | Skips its error log and reaches the existing
-temporary-buffer cleanup. |
-| `read_string_desc` | Skips its error log while preserving the negative
-return, null output pointer, and buffer cleanup. |
+**Step 1.4**
+Record: Hidden bug fix: yes. The subject says "simplify", and the body
+also describes a stack leak of sensitive key material. The code change
+removes the only copy of that material.
 
-- **2.3 Record:** The bug is loss of a protocol distinction. The retry
-  policy needs to distinguish a permanent device rejection from a
-  failure worth retrying. The success path still copies the Query
-  response, and other nonzero Query response bytes retain their existing
-  decoding. [Local decoder](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:3282)
-- **2.4 Record:** The fix is narrow and preserves resource cleanup. The
-  main compatibility consideration is the more specific errno. For
-  example, `device_lvl_exception_id_show()` passes the errno to
-  userspace. Also, if a device rejects a unit-descriptor query with
-  `0xFD`, `ufshcd_lu_init()` will take its existing queue-depth-one
-  fallback. That consequence follows from the code. The hardware report
-  concerns timestamps. [Sysfs caller](/home/sasha/linux-
-  cve/drivers/ufs/core/ufs-sysfs.c:590) · [Queue-depth
-  fallback](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:5525)
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+**Step 2.1**
+Record: `drivers/crypto/inside-secure/safexcel_cipher.c`, one function,
+`safexcel_aead_setkey()`. About +1/−2 lines. Single-file surgical
+change.
 
-- **3.1 Record:** Blame identifies `1a78a56ea652` as the change that
-  assigned `-EINVAL` and logged every nonzero Query response. It first
-  appears in `v6.14-rc2` and is an ancestor of this checkout. The flag
-  and attribute retry policies are older, dating to `dc3c8d3a7d45` and
-  `5e86ae441c73` in 2016. The descriptor early exit on `-EINVAL` dates
-  to `a70e91b8bbaa`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the blame-
-  identified commit instead. It corrected an earlier path that could
-  return success for a nonzero Query response. The candidate preserves
-  that correction and gives `0xFD` a specific failure result.
-- **3.3 Record:** Recent local UFS core history includes clock-scaling,
-  command-completion, and auto-hibernation fixes. The relevant series
-  relationship is explicit: this candidate is patch 1/2, followed by
-  `00eec343c730`, which consumes `-EOPNOTSUPP` in the timestamp caller.
-  [Series cover
-  letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
-- **3.4 Record:** Stanley Jhu is a recurring UFS contributor. Local
-  author history includes device-command abort and completion fixes such
-  as `53d975c6dc84` and `d57db743a4a5`. `MAINTAINERS` lists Martin K.
-  Petersen as a SCSI maintainer and Alim Akhtar, Avri Altman, and Bart
-  Van Assche as UFS reviewers. [SCSI entry](/home/sasha/linux-
-  cve/MAINTAINERS:24586) · [UFS entry](/home/sasha/linux-
-  cve/MAINTAINERS:28065)
-- **3.5 Record:** No missing prerequisite surfaced. The local tree
-  supplies the response constant, request fields, qword helper, and
-  cleanup paths. The dependency points from the timestamp companion to
-  this candidate. The candidate applies and builds independently.
+**Step 2.2**
+Record:
+- Drop the stack `struct crypto_aes_ctx aes`.
+- `SAFEXCEL_AES` arm: `aes_expandkey(&aes, keys.enckey, keys.enckeylen)`
+  becomes `aes_check_keylen(keys.enckeylen)`. The error path (`goto
+  badkey` on nonzero) is unchanged.
+- Success and `badkey` paths still `memzero_explicit(&keys)`. They never
+  cleared `aes`.
+- Affected path: AES AEAD `setkey` after `crypto_authenc_extractkeys()`,
+  including the RFC3686 CTR case that strips the nonce before the length
+  check. Normal path, not only the error path.
 
-### Phase 4 — Mailing lists and hardware evidence
+**Step 2.3**
+Record: Memory-safety / key-erasure bug. `aes_expandkey()`
+(`lib/crypto/aes.c`) rejects a bad length via `aes_check_keylen()` and
+otherwise writes `key_length` plus both round-key arrays.
+`AES_MAX_KEYLENGTH` is `15 * 16`, so `struct crypto_aes_ctx` is 60+60
+`u32`s plus `key_length` (484 bytes). The round keys include the raw
+key. After the call, this function copies `keys.enckey` into `ctx->key`
+and never reads `aes`. Sibling helpers in the same file
+(`safexcel_skcipher_aes_setkey`, CTR, XTS, CCM) call
+`memzero_explicit(&aes, sizeof(aes))`. This one does not.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found v1, dated September 11, 2026. The six-message submission
-  thread includes the hardware-test follow-up and Petersen’s acceptance.
-  It contains no NAK or explicit stable nomination. A separate reply
-  mentions a possible v2, but the revision search found no later
-  submission. [Original patch](https://patch.msgid.link/20260911024319.1
-  346706-2-stanleyjhu@google.com) · [Maintainer
-  reply](https://lkml.iu.edu/2610.0/09672.html)
-- **4.2 Record:** `b4 dig -w` lists Petersen, James Bottomley, Akhtar,
-  Altman, Van Assche, `linux-scsi`, and `linux-kernel` among the
-  recipients. The testing credit belongs to Wu. The recipient list alone
-  does not establish individual review endorsements.
-- **4.3 Record:** Wu reported three error messages during initialization
-  and runtime resume on a Kioxia `THGJFJT2T85BAT0A`, firmware `0002`. Wu
-  confirmed that the **two-patch series**, tested without the model
-  quirk, made the error disappear. This establishes one identifiable
-  hardware report. The author also reported an arm64 compile test of the
-  series. [Device and firmware report](https://lists.openwall.net/linux-
-  kernel/2026/09/10/207) · [Hardware-test
-  reply](https://lists.openwall.net/linux-kernel/2026/09/15/2193) ·
-  [Compile-test
-  report](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
-- **4.4 Record:** Patch 2 records whether timestamps are supported and
-  stops future writes after the first rejection. Patch 1 alone fixes
-  shared response decoding, flag and attribute retries, and lower-level
-  logging. [Series description](https://lkml.iu.edu/hypermail/linux/kern
-  el/2609.1/09327.html)
-- **4.5 Record:** Jhu explicitly raised a per-model quirk as an
-  alternative for stable in the hardware-report thread. I found no
-  maintainer objection to the generic fix and no explicit request for
-  this candidate in the retrieved discussion. Stable-archive searches
-  returned no match for the subjects or device model. [Stable-specific
-  discussion](https://lists.openwall.net/linux-kernel/2026/09/17/1277)
+**Step 2.4**
+Record: Obviously correct and minimal. `aes_check_keylen()` returns
+`-EINVAL` or `0` for the same lengths `aes_expandkey()` accepts, so
+accept/reject behavior matches. No new API, no locking, no change to the
+key stored in the driver context. Regression risk is low: a NULL
+`enckey` with a valid length would already fault on the later
+`keys.enckey` copy.
 
-### Phase 5 — Code semantics and reachability
+## Phase 3: Git history
 
-- **5.1 Record:** The ten modified functions are listed in Phase 2. No
-  function is added. Semcode was unavailable, so I used `git grep -p`,
-  the diff, and direct source inspection.
-- **5.2 Record:** The decoder is called by `ufshcd_exec_dev_cmd()` and
-  the advanced RPMB handler. The changed branch handles Query responses.
-  Flag helpers serve device initialization, background operations,
-  WriteBooster, and sysfs. Ordinary attribute helpers serve clock
-  configuration, exception handling, WriteBooster, sysfs, hwmon, and TX
-  equalization. Qword callers include timestamp setup, TX equalization,
-  and sysfs. The descriptor retry wrapper calls
-  `__ufshcd_query_descriptor()` and is used by descriptor and sysfs
-  string readers. `ufshcd_read_desc_param()` serves unit, device,
-  geometry, power, string, and sysfs reads. `ufshcd_read_string_desc()`
-  serves device identification and sysfs. [Core management
-  path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383) · [Sysfs
-  queries](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:1486)
-- **5.3 Record:** The single-query helpers call `ufshcd_exec_dev_cmd()`,
-  which issues the command, decodes its completion, and releases the
-  management command. Query construction copies the outgoing opcode and
-  IDN into the fields used by the new debug message. The wrappers retain
-  their unlock and free paths. [Request construction](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:2862) · [Command
-  execution](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383)
-- **5.4 Record:** The reported path is `ufshcd_post_device_init()` or
-  `__ufshcd_wl_resume()` → `ufshcd_set_timestamp_attr()` →
-  `ufshcd_query_attr_qword()` → `ufshcd_exec_dev_cmd()` →
-  `ufshcd_dev_cmd_completion()`. Userspace can also reach Query handling
-  through readable sysfs attributes. [Initialization](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:9436) · [Resume](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10570) · [Sysfs qword
-  read](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:590)
-- **5.5 Record:** Nearby code already uses `-EOPNOTSUPP` when a logical
-  unit has no unit descriptor. The descriptor retry loop also already
-  distinguishes terminal errors. Both patterns support the candidate’s
-  interpretation. [Unit descriptor helper](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:3996) · [Descriptor retry
-  loop](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3782)
+**Step 3.1**
+Record: `git blame -L 403,507` shows the `struct crypto_aes_ctx aes` and
+the `aes_expandkey()` call coming from `0e17e3621a28a` (Pascal van
+Leeuwen, 2019-07-26, "crypto: inside-secure - add support for
+authenc(hmac(sha*),rfc3686(ctr(aes))) suites"). `git merge-base --is-
+ancestor 0e17e3621a28a6 HEAD` succeeds. The `memzero_explicit(&keys)`
+lines date from the 2018 introduction of the function. The AES context
+was never scrubbed.
 
-### Phase 6 — Applicability to the local tree
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The introducing commit is in this
+tree.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The generic `-EINVAL` decoder and
-  three-attempt retry limit are both present. [Kernel
-  version](/home/sasha/linux-cve/Makefile:2) · [Retry
-  limit](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:62) ·
-  [Decoder](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3282)
-- **6.2 Record:** `git apply --check --verbose` accepted all ten hunks,
-  each with a 24-line offset. I applied the exact patch to a temporary
-  copy of the local source and successfully built
-  `drivers/ufs/core/ufshcd.o` for x86-64 with `CONFIG_SCSI_UFSHCD=y`. No
-  backport edits were needed.
-- **6.3 Record:** The local quirk table suppresses timestamp writes for
-  two other Kioxia models. It contains neither Wu’s reported model nor a
-  generic response-code fix. The current timestamp caller still logs
-  every nonzero result. [Quirk table](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:318) · [Timestamp
-  caller](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9263)
+**Step 3.3**
+Record: Recent history of this file is feature work (MD5 authenc, AES
+library API, error handling), not another fix for this leak. `git log
+--grep=aes_check_keylen -- drivers/crypto/inside-secure` is empty. The
+change is standalone. It was submitted as patch 8/10 and later 2/11 of a
+zeroize series; the next patch switches other functions to
+`__cleanup(aes_zeroize_ctx)` and is not required for this one.
 
-### Phase 7 — Subsystem context
+**Step 3.4**
+Record: Thomas Huth is not the safexcel maintainer. Antoine Tenart
+suggested and acked the change. The same author already has
+`542299e662947` in this tree ("crypto: inside-secure - Zeroize temporary
+arrays on stack with sensitive data"), which scrubs key bytes in
+`safexcel_hash.c` for the same reason.
 
-- **7.1 Record:** **IMPORTANT.** This is shared UFS host-controller code
-  under SCSI. Its scope is systems using UFS storage with
-  `CONFIG_SCSI_UFSHCD` enabled. [UFS Kconfig](/home/sasha/linux-
-  cve/drivers/ufs/Kconfig:6)
-- **7.2 Record:** The subsystem is active. The latest 20 local UFS core
-  commits include November changes to auto-hibernation, abort handling,
-  command completion, and clock scaling. Blame establishes the age of
-  this particular bug independently of that activity.
+**Step 3.5**
+Record: No prerequisite commit. `aes_check_keylen()` is a static inline
+in `include/crypto/aes.h`, and this file already includes that header.
+`aes_zeroize_ctx` does not exist in this tree and is not used by this
+diff. Applies on its own.
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-- **8.1 Record:** Affected users have UFS hardware that returns `0xFD`
-  for a requested IDN. The verified field example is the Kioxia model
-  above. The fix also covers flag and ordinary attribute requests
-  through the same decoder. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/10/207)
-- **8.2 Record:** The reported trigger is device initialization or a
-  runtime resume that restores the device to active power mode. It
-  requires no race. An unprivileged reader can also initiate relevant
-  queries through mode-`0444` sysfs attributes when exposed. The device
-  determines the response. [Resume condition](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10565) · [Sysfs
-  attribute](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:657) ·
-  [Attribute permissions](/home/sasha/linux-
-  cve/include/linux/device.h:201)
-- **8.3 Record:** **MEDIUM** for recurring false storage errors and
-  unnecessary device commands. The timestamp helper returns `void`, and
-  its caller continues after a rejected write. The report establishes
-  misleading diagnostics during normal operation. It supplies no
-  evidence of failed resume, lost I/O, corruption, or a security impact.
-  [Timestamp implementation](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:9263) · [Reported
-  symptoms](https://lists.openwall.net/linux-kernel/2026/09/10/207)
-- **8.4 Record:** **Moderate benefit, low regression risk.** A flag or
-  ordinary attribute rejection saves two commands per retry-wrapper
-  invocation. The reported timestamp case loses two lower-level error
-  messages immediately. The identifiable risks are the observable errno
-  change, the unit-descriptor fallback, and reduced error-level
-  visibility for any `0xFD` response. The opcode and IDN remain
-  available through `dev_dbg()`.
+**Step 4.1**
+Record: Original submission is `[PATCH v5 08/10] crypto: safexcel -
+Simplify the check for a valid AES key`, Message-ID
+`20260810093009.608090-9-thuth@redhat.com` (10 Aug 2026):
+https://lists.openwall.net/linux-kernel/2026/08/10/674. Antoine replied
+the same day with Acked-by and no changes requested:
+https://lists.openwall.net/linux-kernel/2026/08/10/1459. The committed
+diff matches that submission. It was carried again as patch 2 of `[PATCH
+00/11] libcrypto: Provide more __cleanup functions for zeroizing data`
+(`20260813134953.979481-1-thuth@redhat.com`). No NAK. No reviewer asked
+for Cc: stable.
 
-### Phase 9 — Stable decision
+**Step 4.2**
+Record: To: Herbert Xu, David S. Miller, Antoine Tenart. Cc: linux-
+crypto, Eric Biggers, linux-kernel. The driver author and the crypto
+maintainer both signed off.
 
-- **9.1 Record:** Evidence for backporting includes a field report, a
-  hardware-tested series, a permanent protocol rejection that the local
-  kernel retries, a clean apply, and a successful local object build.
-  The limitations are the remaining timestamp-caller message, the errno
-  change visible to some callers, and the absence of a standalone
-  hardware run or measured latency improvement.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+**Step 4.3**
+Record: No bugzilla, syzbot, or user report. The failure mode is
+described only in the patch.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Explicit device result,
-preserved cleanup, successful local build, and hardware testing of the
-series. |
-| Fixes a real user bug | PASS | Wu documented the device, firmware,
-trigger, and three diagnostics. |
-| Important enough for stable | PASS | A compliant storage device
-produces recurring errors during normal operation, and the shared retry
-policy can reissue definitively rejected commands. |
-| Small and contained | PASS | One driver file, 23 insertions and six
-deletions, all handling the same response. |
-| No new feature or API | PASS | Existing requests and interfaces are
-used throughout. Some callers observe a more specific errno. |
-| Applies to this tree | PASS | All ten hunks apply directly and the
-patched object builds. |
+**Step 4.4**
+Record: Patch 9/10 ("zeroize crypto_aes_ctx with
+`__cleanup(aes_zeroize_ctx)`") is a follow-up for the skcipher/CCM/XTS
+paths and depends on a new helper that this tree does not have. This
+patch does not depend on it. The cover letter's other patches add
+libcrypto helpers and are unrelated.
 
-- **9.3 Record:** This qualifies as a hardware interoperability bug fix
-  under the ordinary stable rules. It adds no model quirk, device ID, DT
-  entry, build fix, or documentation exception.
-- **9.4 Record:** The candidate has standalone value on `v7.3.6`. The
-  companion is needed for suppressing subsequent timestamp writes, while
-  the shared decoder and retry fixes are worth taking on their own.
+**Step 4.5**
+Record: No stable-list discussion found for this subject.
 
-### Verification
+`b4 dig -c` was not run: the commit object is not in this checkout, so
+there is no local hash to pass. The openwall copies match the diff and
+the Acked-by in the commit message. lore.kernel.org search returned HTTP
+403.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search and read its
-complete message, four trailers, and local `0xFD` definition. |
-| 2 | Used `git show --numstat`, inspected all ten hunks and their
-cleanup labels, and ran `git diff --check`. Confirmed `+23/−6` with no
-whitespace errors. |
-| 3 | Ran line-limited `git blame`, inspected the originating diff and
-companion commit, and checked ancestry against `HEAD` and release tags.
-Path-limited file and author histories established the retry origins and
-contributor context. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the six-message
-submission and four-message hardware thread. Direct Lore web requests
-failed, so I cross-checked the mailboxes against public archive copies.
-Stable-specific mailbox queries returned no matches. |
-| 5 | Traced callers with `git grep -p` and read request construction,
-completion, wrapper cleanup, sysfs, initialization, and resume paths.
-Checked the existing `-EOPNOTSUPP` consumer in logical-unit
-initialization. |
-| 6 | Checked `git describe HEAD`, Makefile version, quirk entries,
-local file history, and exact patch application. Built the patched
-object in `/tmp` and verified it was an x86-64 relocatable object. The
-reviewed source file still matches `HEAD`. |
-| 7 | Checked UFS Kconfig, Kbuild, `MAINTAINERS`, and the latest 20
-local UFS core commits. |
-| 8 | Cross-checked the three reported timestamp messages against their
-call sites. Counted flag and attribute attempts from the loop bound.
-Checked the timestamp return type, resume condition, sysfs errno
-propagation, and read permissions. |
-| 9 | Read the local stable rules and assessed the candidate
-independently of its companion. **Unverified:** standalone hardware
-behavior on this checkout, prevalence beyond the reported device, and
-elapsed-time savings. The full JEDEC text was unavailable for
-independent inspection. Its interpretation is attributed to the patch
-author and corroborated by the kernel constant and device report. |
+## Phase 5: Code semantics
+
+**Step 5.1**
+Record: Only `safexcel_aead_setkey()` is modified.
+
+**Step 5.2**
+Record: It is the `.setkey` method of the safexcel authenc AEAD
+templates (HMAC-MD5/SHA1/SHA2/SM3 with CBC-AES and RFC3686 CTR-AES, and
+the same via `safexcel_aead_setkey` wrappers). Those register at
+`SAFEXCEL_CRA_PRIORITY` (300) with `CRYPTO_ALG_KERN_DRIVER_ONLY`. Call
+chain: `crypto_aead_setkey()` in `crypto/aead.c` calls
+`crypto_aead_alg(tfm)->setkey()`. Kernel callers include IPsec
+`esp_init_aead()` / `esp_init_authenc()` in `net/ipv4/esp4.c` and
+`net/ipv6/esp6.c`. AF_ALG can bind algorithms that set
+`CRYPTO_ALG_KERN_DRIVER_ONLY` (`crypto/af_alg.c` allows that flag). Not
+an interrupt handler; it runs in process context when a key is
+installed.
+
+**Step 5.3**
+Record: Callees on this path: `crypto_authenc_extractkeys()`,
+`aes_expandkey()` (today) / `aes_check_keylen()` (after the fix),
+`verify_aead_des_key` / `verify_aead_des3_key` for the other ciphers,
+`safexcel_hmac_setkey()`, `memzero_explicit()` on `keys`.
+
+**Step 5.4**
+Record: Reachable whenever a safexcel AES AEAD tfm is keyed. On a
+machine with this driver loaded, priority 300 prefers it over generic
+software authenc for IPsec. Unprivileged AF_ALG can hit it only if the
+caller is allowed to bind that algorithm; the important case is kernel
+IPsec SAs. The leaked material is the SA's AES key schedule, not an
+attacker-chosen key.
+
+**Step 5.5**
+Record: Every other `aes_expandkey()` in this file is followed by
+`memzero_explicit(&aes)`. The AEAD helper is the one that forgot. The
+XTS early return before `memzero_explicit` is a separate path and is
+what patch 9/10 addresses; `aes_expandkey()` cannot fail the second call
+when the first call used the same length, so that path is not why this
+patch matters.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `safexcel_aead_setkey()` still has `struct crypto_aes_ctx
+aes` and `aes_expandkey(&aes, keys.enckey, keys.enckeylen)` at lines 410
+and 441, and both exits zeroize only `keys`. The bug is in this tree and
+has been since 2019.
+
+**Step 6.2**
+Record: The pre-change source matches the patch context, including the
+surrounding DES/3DES/SM4 arms and the `keys` zeroize.
+`aes_check_keylen()` is already in this tree. Expected to apply cleanly,
+with at most a line-number fuzz (`@@ -390` in the submission vs. the
+function starting at line 372 here).
+
+**Step 6.3**
+Record: No earlier version of this fix. `542299e662947` zeroizes
+different stack buffers in `safexcel_hash.c`. It does not touch
+`safexcel_aead_setkey()`.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: `drivers/crypto/inside-secure`, Inside Secure SafeXcel
+EIP-97/EIP-197 (`CRYPTO_DEV_SAFEXCEL`). Criticality: IMPORTANT for
+boards that offload IPsec to this engine, peripheral otherwise. The
+Kconfig text says it accelerates AES-CBC/HMAC-SHA AEAD.
+
+**Step 7.2**
+Record: The file is still actively changed (MD5 authenc landed in this
+tree in Feb 2026). The buggy lines themselves are from 2019 and have
+been stable since.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. Users of SafeXcel AEAD (IPsec authenc on those
+SoCs, and anyone who allocates these tfms). Config-specific:
+`CONFIG_CRYPTO_DEV_SAFEXCEL`.
+
+**Step 8.2**
+Record: Every successful AES `setkey` on those AEADs. That is SA setup,
+not a rare error path. A local user can reach it through AF_ALG when
+binding is permitted; the sensitive case is the kernel installing an
+IPsec key. Not a timing race.
+
+**Step 8.3**
+Record: Failure mode is leftover AES key and round keys (484 bytes) on
+the kernel stack after `setkey` returns. Round keys are enough to
+decrypt. Exposure is through a later stack dump, crash dump, or another
+memory disclosure, which is why this code is supposed to use
+`memzero_explicit`. Severity: HIGH security bug, not a panic.
+
+**Step 8.4**
+Record: Benefit is high for systems that actually use this offload:
+IPsec keys stop being left on the stack at every rekey. Risk is very low
+(two-line behavioral equivalent, maintainer ack, no new API). Benefit
+outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real missing zeroization of an AES key schedule on the success
+path; same class of bug as `542299e662947`, which is already in this
+tree; fix is smaller than adding a `memzero_explicit` because the
+schedule is unused; `aes_check_keylen()` is exactly the check
+`aes_expandkey()` uses; driver author suggested and acked it; crypto
+maintainer applied it; code and helper both exist here; no dependency on
+the `__cleanup` follow-up.
+
+Against: no user report or CVE; disclosure needs a second channel (dump
+or memory read); hardware-specific; submitted inside a cleanup series
+whose subject is "simplify".
+
+Unresolved: upstream SHA was not retrieved locally (`b4 dig` needs a
+hash this checkout does not have). lore.kernel.org itself returned 403;
+the thread was read from the openwall mirror of the same Message-ID.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Equivalent to the existing length
+   check; Acked-by the driver author and applied by Herbert Xu. No
+   separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Successful AES AEAD
+   `setkey` leaves the key schedule on the stack.
+3. Important issue? PASS. Key-material leak (HIGH), the case
+   `memzero_explicit` exists for. Not a crash or corruption bug.
+4. Small and contained? PASS. One function, a couple of lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Bug and `aes_check_keylen()` are both in
+   v7.3.6.
+
+**Step 9.3**
+Record: Not a device ID, quirk, DT, build, or documentation exception.
+It qualifies as a security bug fix.
+
+**Step 9.4**
+This should be backported to v7.3.6. `safexcel_aead_setkey()` writes a
+full AES key schedule to the stack and returns without clearing it,
+while every neighboring helper in the same file does clear it. Replacing
+the unused expand with `aes_check_keylen()` removes that copy and keeps
+the same accept/reject result. The patch does not need the later
+`__cleanup` helper, which is absent here.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Suggested-by/Acked-by Antoine
+  Tenart, SOB Thomas Huth and Herbert Xu; no Fixes/Reported-by/Cc:
+  stable
+- [Phase 2] Read `safexcel_aead_setkey()` (lines 403–507): `aes` is only
+  passed to `aes_expandkey()`; exits zeroize `keys` only
+- [Phase 2] Read `aes_expandkey()` (`lib/crypto/aes.c` 327–335): sole
+  failure is `aes_check_keylen()`; otherwise it fills
+  `key_enc`/`key_dec`
+- [Phase 2] Read `aes_check_keylen()` (`include/crypto/aes.h` 131–143):
+  `-EINVAL` unless length is 16, 24, or 32
+- [Phase 2] `AES_MAX_KEYLENGTH` is `15 * 16`; context is two 60-word
+  arrays plus `key_length`
+- [Phase 2] Other `aes_expandkey()` sites at lines 381, 1373, 2556,
+  2573, 2762 are paired with `memzero_explicit(&aes)`
+- [Phase 3] `git blame`: leak introduced by `0e17e3621a28a`
+  (2019-07-26); ancestor of HEAD
+- [Phase 3] `git log --oneline -30 -- drivers/crypto/inside-
+  secure/safexcel_cipher.c`: fix not present
+- [Phase 3] `542299e662947` is a different zeroize fix in
+  `safexcel_hash.c`, already in this tree
+- [Phase 3] `git grep aes_zeroize_ctx`: no matches; this patch does not
+  need it
+- [Phase 4] Openwall v5 08/10 matches the diff; Antoine Acked-by with no
+  changes
+- [Phase 4] Cover `20260813134953.979481-1` lists this patch beside an
+  independent `__cleanup` patch
+- [Phase 4] Stable-list search: no discussion found
+- [Phase 4] UNVERIFIED: `b4 dig` not run (no local commit object);
+  lore.kernel.org fetch returned 403
+- [Phase 5] `.setkey = safexcel_aead_setkey` on the authenc templates;
+  `crypto_aead_setkey()` calls `alg->setkey`
+- [Phase 5] IPsec `esp_init_aead()` in `net/ipv4/esp4.c` calls
+  `crypto_aead_setkey()`; priority is 300
+- [Phase 6] `git describe HEAD` = `v7.3.6`; buggy `aes_expandkey()`
+  still at line 441; `#include <crypto/aes.h>` at line 13
+- [Phase 8] Failure mode: AES key schedule left on the kernel stack
+  after successful `setkey`, severity HIGH
 
 **YES**
 
- drivers/ufs/core/ufshcd.c | 29 +++++++++++++++++++++++------
- 1 file changed, 23 insertions(+), 6 deletions(-)
+ drivers/crypto/inside-secure/safexcel_cipher.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 2c1a14e25099a..07e4adc497ce7 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -3286,6 +3286,11 @@ ufshcd_dev_cmd_completion(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+diff --git a/drivers/crypto/inside-secure/safexcel_cipher.c b/drivers/crypto/inside-secure/safexcel_cipher.c
+index a8349b684693e..f07d043c67d45 100644
+--- a/drivers/crypto/inside-secure/safexcel_cipher.c
++++ b/drivers/crypto/inside-secure/safexcel_cipher.c
+@@ -407,7 +407,6 @@ static int safexcel_aead_setkey(struct crypto_aead *ctfm, const u8 *key,
+ 	struct safexcel_cipher_ctx *ctx = crypto_tfm_ctx(tfm);
+ 	struct safexcel_crypto_priv *priv = ctx->base.priv;
+ 	struct crypto_authenc_keys keys;
+-	struct crypto_aes_ctx aes;
+ 	int err = -EINVAL, i;
+ 	const char *alg;
  
- 		if (response == 0) {
- 			err = ufshcd_copy_query_response(hba, lrbp);
-+		} else if (response == QUERY_RESULT_INVALID_IDN) {
-+			err = -EOPNOTSUPP;
-+			dev_dbg(hba->dev, "%s: unsupported opcode 0x%x idn 0x%x\n",
-+				__func__, lrbp->ucd_req_ptr->qr.opcode,
-+				lrbp->ucd_req_ptr->qr.idn);
- 		} else {
- 			err = -EINVAL;
- 			dev_err(hba->dev, "%s: unexpected response in Query RSP: %x\n",
-@@ -3448,6 +3453,8 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
- 
- 	for (retries = 0; retries < QUERY_REQ_RETRIES; retries++) {
- 		ret = ufshcd_query_flag(hba, opcode, idn, index, flag_res);
-+		if (ret == -EOPNOTSUPP)
-+			return ret;
- 		if (ret)
- 			dev_dbg(hba->dev,
- 				"%s: failed with error %d, retries %d\n",
-@@ -3514,7 +3521,8 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev,
- 			"%s: Sending flag query for idn %d failed, err = %d\n",
-@@ -3579,7 +3587,8 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
- 				__func__, opcode, idn, index, err);
-@@ -3617,6 +3626,8 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
- 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
- 		ret = ufshcd_query_attr(hba, opcode, idn, index,
- 						selector, attr_val);
-+		if (ret == -EOPNOTSUPP)
-+			return ret;
- 		if (ret)
- 			dev_dbg(hba->dev, "%s: failed with error %d, retries %d\n",
- 				__func__, ret, retries);
-@@ -3678,6 +3689,8 @@ int ufshcd_query_attr_qword(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, selector %d, err = %d\n",
- 			__func__, opcode, idn, index, sel, err);
-@@ -3741,7 +3754,8 @@ static int __ufshcd_query_descriptor(struct ufs_hba *hba,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
- 				__func__, opcode, idn, index, err);
-@@ -3784,7 +3798,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
- 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
- 		err = __ufshcd_query_descriptor(hba, opcode, idn, index,
- 						selector, desc_buf, buf_len);
--		if (!err || err == -EINVAL)
-+		if (!err || err == -EINVAL || err == -EOPNOTSUPP)
- 			break;
- 	}
- 
-@@ -3833,6 +3847,8 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
- 	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_READ_DESC,
- 					    desc_id, desc_index, 0,
- 					    desc_buf, &buff_len);
-+	if (ret == -EOPNOTSUPP)
-+		goto out;
- 	if (ret) {
- 		dev_err(hba->dev, "%s: Failed reading descriptor. desc_id %d, desc_index %d, param_offset %d, ret %d\n",
- 			__func__, desc_id, desc_index, param_offset, ret);
-@@ -3919,8 +3935,9 @@ int ufshcd_read_string_desc(struct ufs_hba *hba, u8 desc_index, u8 **buf, enum u
- 	ret = ufshcd_read_desc_param(hba, QUERY_DESC_IDN_STRING, desc_index, 0,
- 				     (u8 *)uc_str, QUERY_DESC_MAX_SIZE);
- 	if (ret < 0) {
--		dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
--			QUERY_REQ_RETRIES, ret);
-+		if (ret != -EOPNOTSUPP)
-+			dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
-+				QUERY_REQ_RETRIES, ret);
- 		str = NULL;
- 		goto out;
- 	}
+@@ -438,7 +437,7 @@ static int safexcel_aead_setkey(struct crypto_aead *ctfm, const u8 *key,
+ 			goto badkey;
+ 		break;
+ 	case SAFEXCEL_AES:
+-		err = aes_expandkey(&aes, keys.enckey, keys.enckeylen);
++		err = aes_check_keylen(keys.enckeylen);
+ 		if (unlikely(err))
+ 			goto badkey;
+ 		break;
 -- 
 2.53.0
 
