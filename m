@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874546;
-	b=WK+mKBDcCaxPF82nW7yyRHi3hf8QCr0KnnLtuAqIWzlnIci5AsRjJK1dqUKScyY42Xqe
-	 SzgmN1D3SJBmphZA5wr4Ne3QrEONlID6cjJFIVPEpknbUlcwqY8BxLvKZK+/I57LsRkMz
-	 VVkR8lQ0mQ72xYIzCYkA8JTPPdxU1HxpV+uzskKDnVxgzli9dunuZ4OO+z96mGK0J31W9
-	 N78Q4RblYDI6ovzR5mNdNoIRUwIY7zEAzryAF3CqCpCNeHX7vr0vtNex+k/E9xjWqm4bz
-	 s/FMZWmdI3B5MKRakrKwY7NcTLuyyuIisPBP/Q+m0WuvZd1H87+2XM74xb53UAlGiPA==
+	t=1797874552;
+	b=ReyJp8y14UazAVtn6g+4jkLveub468WNJMYOETPyLRbpqvnXXKHafzR8ZN+U4ypnI2Od
+	 Lp2AI7BbCjrInRztIKaarzbNv/8iyUcWMgpHA2Gh8A3rjp8FdIC8J1qdzQ7s57GOxNCST
+	 G3bZsMosgms9ZdSB/Q99n33tE1pylYqfzu399LqcyosA/148Jn72SkIEuN1vT1A5ZNo7s
+	 cuFI6PGPhegDIU5AbByomyTubCJIPIfNgaDvQASEfyzft5sN4a7kymy1TpqXgoFDU/VKG
+	 IA7YpIZVCmGQMFI+pC45J2r674WPrHVB6knT7M0kavNYTxnuDvArfAcQZdrhegWd4sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=M3xiAFco69qQyUPg1Ozrpu72L14X4/VSVpY5LISzYWY=;
-	b=ffILyi2L8eYHVKtDWrvNwLFLHTNtqEsgHNRnbOnk6H3WRhSL992iLXvIf89qNQgSwcbC
-	 DcR25eLRd7nrnDpvHQ/vbIsocXxJHGgBQcWOnYB6nCZ3fpMNzIKcKBtWJW7y49VjTdfUv
-	 fGWVR2KyypWqibZ1b6yAceONdXidm9Mr08N20pvAlbPKs4DjYUAyDvIy32sXM9aUZvuDZ
-	 wECRd6XwXtyttR3060Dt03gSXImq6YiezB4jq52PDlG8F2UVyssBne5pAOoDllU/D4rDU
-	 ANdG3ha2ZI+meU/enL5isJp8FKHX6Svn2yZqeF6c5lHFtUzHLSKCnlRNZN9YZkg/9OQ==
+	bh=EigHRZp1g7OKnSsPrx+i99k67Gm+iKXiNahjB55njgM=;
+	b=LMzSsE7aoOfN7zV6OzS8I5DMNEfS9xc2ueUYPtKryahwqE6evDdM1GrREWBiM1hCnZsY
+	 MwzX5vxzcLjelsba4d5atiKp66orACwAeakeb+7wfPBRNLJbfef6EpMNS6TViG/1WTD1d
+	 zj7R00nX6dxnmxplkVgFg7DgP5YKtHjZz22uTnM6ADnUnQel8wUJeu2RYXtUOZ0m7cyoP
+	 +v3J40pI52nWhtE9lkNZu72B3MBgYfB717dd1erQqlYFmCRF3fjk7y2UvIBTKO+K5tlIy
+	 CXQ4SAPnNZ8Rcbtd1dy589RXFl/B1q/bobxh0UjnMpFKikd7B1WYLbOq/A1jTn8hszA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUaulLYk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9SWJr1C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A1560AD6C3;
-	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E5660AD6F2;
+	Mon, 21 Dec 2026 17:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUaulLYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A3B1F000E8;
-	Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9SWJr1C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC0E1F000DD;
+	Mon, 21 Dec 2026 17:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874546;
-	bh=M3xiAFco69qQyUPg1Ozrpu72L14X4/VSVpY5LISzYWY=;
+	s=k20260515; t=1797874551;
+	bh=EigHRZp1g7OKnSsPrx+i99k67Gm+iKXiNahjB55njgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RUaulLYkrfx2+sO5f4Y5lC3MDk1Y4RtFMILYnr+2gjMsnR0ca5a2+Vt/ufU0I3/ZF
-	 TEA7Rejt7detHzUvabYeiNCXq5MzbajfX4G9YTyTMVsVvE1YuLPBBy/PCpN2taaj4q
-	 zGSSngZ/uOdtjLAoItd/30+aRuOPumaEnbAkrDxv+C7vS+rimyLnjgpF4eR37GhGhZ
-	 YXEzrGkxoAXEcQg3i9YMiLACIAAlpULTtml974AHvNHB84ZnonChPYcFGl7BJxm3QQ
-	 V0CEDHBIeP8StREzO/GmIzh/Z4y7ZwVAm23m0VkcwHZGsqpndkcuyqIrAmvKtvTrwq
-	 YfpAvKqKkgLnQ==
+	b=F9SWJr1CfxvTr29aioNayGBRfwHpga9XUc7vx2TCSC45fJZIZvALm7DuJNMYFZGqB
+	 ZYvGaZ6tYe/RlRz8KGVyylSMqZdCEMrNybZ/UQEdJ2+mtYE5dw8nGtHeRJT4t95LLr
+	 SAaMevyuehbRg5WtMQrb8UlMMpwoXmsh8CsNLW25IkopBsDRnZjcvfUR3X44iM/9Lz
+	 YpQioTd3ANpE1CY6eMXNmYSEWm8De9nq7MvN+Nyj+rLfB0NfEyqm61vct0ERDRMhfH
+	 4ZmRrWhdAoaV8OMMtH5YDbwAHLlISaBa/v1XWya54pU2a81bB/bXY2xXzYlhw/1o/b
+	 C9lrg6fDP43bQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Stian Halseth <stian@itx.no>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: fix ctrl_sco_cck for Wi-Fi 7
-Date: Mon, 21 Dec 2026 12:00:43 -0500
-Message-ID: <20261221171316.1184659-728-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] fs: allow positional I/O on files with unsigned offsets
+Date: Mon, 21 Dec 2026 12:00:46 -0500
+Message-ID: <20261221171316.1184659-731-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,325 +70,356 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zong-Zhe Yang <kevin_yang@realtek.com>
+From: Stian Halseth <stian@itx.no>
 
-[ Upstream commit 6c6130c4d53f260c7ccf324eb5c90454c319d5a3 ]
+[ Upstream commit 697f252a941cf1514325c24f418c418a59928b03 ]
 
-Wi-Fi 7 chips have function to control SCO (Symbol Carrier Offset) for
-CCK. The corresponding valid primary channels are from 1 to 14, i.e.
-array index is from 0 to 13. So, fix the condition.
+pread64(), pwrite64(), preadv() and pwritev() reject a negative position
+with -EINVAL before looking up the file, so FOP_UNSIGNED_OFFSET is never
+consulted.  lseek() followed by read() on the same descriptor accepts
+the position, and rw_verify_area() already handles it, overflow check
+included.  Only the positional syscall wrappers reject it up front.
 
-Resolve INTEGER_OVERFLOW (Overflowed array index read) reported by
-Coverity.
+Check the position after the file lookup and let a negative value
+through for files with unsigned offsets, as vfs_setpos_cookie() and
+rw_verify_area() do.  Behavior for every other file is unchanged.
 
-Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-6-pkshih@realtek.com
+On sparc64 userspace is mapped above 2^63, so pread() on /proc/PID/mem
+always failed with EINVAL.  pldd(1) could not read a target's memory
+because of this, and gdb carries a userspace workaround for the same
+thing (PR gdb/30525).
+
+Signed-off-by: Stian Halseth <stian@itx.no>
+Link: https://patch.msgid.link/20260917151614.376867-3-stian@itx.no
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c6130c4d53f` to the checked-out Linux v7.3.6 tree.** Both
-affected drivers silently skip two PHY register writes on channel 14,
-which the local driver lists as a valid 2.4 GHz channel. The same guard
-admits channel zero, which would index past both threshold tables. The
-patch applies cleanly, and both corrected helpers passed an exhaustive
-test of their 8-bit inputs. The channel-14 defect justifies the backport
-independently of whether channel zero can reach the hardware path.
+# Backport analysis: 697f252a941cf "fs: allow positional I/O on files
+with unsigned offsets" (local tree: v7.3.6)
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `wifi: rtw89`. Action `fix`. The stated intent is to
-correct the primary-channel range used for Wi-Fi 7 CCK symbol carrier
-offset programming. |
-| 1.2 | The complete trailers are `Signed-off-by: Zong-Zhe Yang
-<kevin_yang@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-<pkshih@realtek.com>`, and `Link:
-https://patch.msgid.link/20260909070004.35353-6-pkshih@realtek.com`.
-Coverity is credited in the body. There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
-| 1.3 | The author identifies valid channels 1–14, valid indices 0–13,
-and Coverity’s “Overflowed array index read” finding. The message gives
-no affected release, crash trace, reproduction procedure, or observed
-radio symptom. |
-| 1.4 | This is an explicit bounds fix. Reading the caller reveals an
-additional consequence worth weighing for stable: the old rejection of
-channel 14 silently skips its calibration writes. |
+**1.1 Subject.** Subsystem is `fs:` (VFS syscall wrappers in
+`fs/read_write.c`). The verb is "allow". The commit makes
+pread64/pwrite64/preadv/pwritev honor `FOP_UNSIGNED_OFFSET`.
+Record: [fs/VFS] [allow] [stop rejecting negative positions up front for
+files that declare unsigned offsets]
 
-### Phase 2 — Diff
+**1.2 Tags.**
+- Author SoB: Stian Halseth.
+- Link: patch.msgid.link/20260917151614.376867-3-stian@itx.no.
+- SoB from Christian Brauner (VFS maintainer).
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `rtw8922a.c` and `rtw8922d.c` each have one insertion and one
-deletion. Only `rtw8922a_ctrl_sco_cck()` and `rtw8922d_ctrl_sco_cck()`
-change. |
-| 2.2 | Both hunks change the same normal channel-setup path.
-Previously, 14 returned `-EINVAL` before either write, while zero passed
-the guard. The new condition accepts exactly 1–14. Channel 14 now uses
-entry 13 of each table, and zero returns before either lookup. |
-| 2.3 | This fixes an off-by-one upper bound and a missing lower bound.
-With zero input, `primary_ch - 1` evaluates to `-1`, which converts to
-255 when assigned to `u8 ch_element`. Each table has 14 entries. The
-invalid operation is a **read** from each table. |
-| 2.4 | Regression risk is low. Only inputs 0 and 14 change behavior. I
-compiled the corrected helper bodies with their actual tables and a
-recording substitute for PHY writes. All 256 inputs per helper produced
-the expected return value, write count, and threshold values. |
+Record: the commit was applied by the VFS maintainer. There is no
+external reporter, but the cover letter reports testing on real
+hardware.
 
-### Phase 3 — Git history
+**1.3 Body.**
+- The bug: pread64/pwrite64/preadv/pwritev return -EINVAL for a negative
+  position before looking up the file, so `FOP_UNSIGNED_OFFSET` is never
+  checked.
+- lseek() followed by read() on the same descriptor already works, and
+  rw_verify_area() already handles the negative case, including its
+  overflow check.
+- The symptom: sparc64 maps userspace above 2^63, so pread() on
+  /proc/PID/mem always fails with EINVAL. This breaks pldd(1), and gdb
+  carries a userspace workaround (PR gdb/30525).
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the RTL8922A guard and index to `f59cb1a03098`
-(“add set_channel BB part”), first present in v6.9. The RTL8922D
-equivalent came from `521f3a653dbe` (“add set channel of BB part”),
-first present in v7.1. Both introducing commits are ancestors of the
-local `HEAD`. |
-| 3.2 | There is no `Fixes` trailer to follow. The line blame and
-release-tag ancestry checks establish provenance directly. |
-| 3.3 | Recent local changes include `b9f582e939f6` for the RTL8922D 2.4
-GHz TX time limit and `89833570775a` for scan calibration. Both old
-guards remain intact. The candidate was submitted in a series and
-applies independently. |
-| 3.4 | Zong-Zhe Yang is a recurring rtw89 contributor. File-limited
-history includes TX-shape work in `ed74acea8320` and RTL8922D
-configuration in `756abe2ebe3e`. The local `MAINTAINERS` entry names co-
-signer Ping-Ke Shih as rtw89 maintainer. |
-| 3.5 | No prerequisite was identified. Both functions, tables, and
-write helpers already exist. The candidate changes only the comparisons,
-and its unmodified diff passes `git apply --check`. |
+Record: functional failure of positional I/O on /proc/PID/mem on
+sparc64. The fix aligns the wrappers with the existing lseek and
+rw_verify_area semantics.
 
-### Phase 4 — Mailing-list evidence
+**1.4 Hidden fix?** No. It is openly a fix for an inconsistency between
+the positional wrappers and the rest of the VFS's unsigned-offset
+handling.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search
-returned v1, posted September 9, 2026, as patch 05/15. The recovered
-thread contains the maintainer’s series-application reply. I found no
-patch-specific objection, requested revision, testing claim, or stable
-nomination in that thread. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20260909070004.35353-6-pkshih@realtek.com/) |
-| 4.2 | `b4 dig -w` identified Ping-Ke Shih, `linux-
-wireless@vger.kernel.org`, and Realtek recipients `dian_syuan0116`,
-`echuang`, `phhuang`, and `kevin_yang` at `realtek.com`. The maintainer
-signed off. No independent reviewer or tester is identified. |
-| 4.3 | The linked message reports Coverity’s static-analysis finding.
-The archive search returned the submission series. A separate user
-report, affected-user count, or hardware failure was unverified. |
-| 4.4 | The cover letter groups patches 05–08 as Coverity fixes. Patch
-06, `cfa33d16a418`, handles a related index calculation in RTL8852A, a
-different file. It is independent of these two Wi-Fi 7 guards. [Series
-cover letter](https://lore.kernel.org/linux-
-wireless/20260909070004.35353-1-pkshih@realtek.com/) |
-| 4.5 | Stable-list searches for `ctrl_sco_cck` and the rtw89 overflow
-wording returned no matching discussion. A control search on the same
-archive found the v7.3.6 release messages. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics and reachability
+**2.1 Inventory.** One file, `fs/read_write.c`, +18/-18. Functions
+touched: `ksys_pread64`, `ksys_pwrite64`, `do_preadv`, `do_pwritev`.
+This is a surgical single-file change.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified functions are the two chip-specific
-`ctrl_sco_cck()` helpers. [RTL8922A](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:1149) ·
-[RTL8922D](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:1278) |
-| 5.2 | Each helper has one direct caller, its chip’s
-`set_channel_bb()`. Both callers check for the 2.4 GHz band, pass
-`chan->primary_channel`, and ignore the return value. Thus channel setup
-continues after the old guard rejects 14. [RTL8922A
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:2179) · [RTL8922D
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:2502) |
-| 5.3 | Each helper calls `rtw89_phy_write32_idx()` twice, once with the
-Barker threshold and once with the CCK threshold. That function selects
-the PHY register address and performs a masked write. [PHY write
-helper](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/phy.c:2111) |
-| 5.4 | mac80211 channel configuration or channel-context assignment
-reaches `rtw89_set_channel()`, then the chip’s `set_channel()`,
-`set_channel_bb()`, and the affected helper. The driver takes the
-primary channel from `channel->hw_value`. Its 2.4 GHz table explicitly
-contains 2484 MHz with hardware value 14 and contains no zero entry.
-This establishes the channel-14 path where that channel is permitted.
-Userspace reachability of zero remains unverified. [Channel
-table](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:40) · [Channel
-conversion](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:402) · [Chip
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:568) |
-| 5.5 | RTL8851B and RTL8852B also derive a table index from `primary_ch
-- 1`. RTL8852A has a bandwidth-dependent calculation addressed by series
-patch 06. These comparisons establish a shared programming pattern.
-Their reachability and backport merits are outside this verdict. |
+**2.2 Code flow, before and after.**
+- **pread64/pwrite64:** the `pos < 0 → -EINVAL` check moves after
+  `CLASS(fd, f)`. It now becomes `pos < 0 && !unsigned_offsets(file) →
+  -EINVAL`.
+- **preadv/pwritev:** the same move, inside the `!fd_empty(f)` block.
+  ESPIPE and the FMODE_PREAD/FMODE_PWRITE logic are unchanged.
+- **Files without `FOP_UNSIGNED_OFFSET`:** same result as before for a
+  valid fd.
+- **Errno order:** for an *invalid* fd combined with a negative
+  position, the result is now EBADF instead of EINVAL. This is a minor,
+  standard-conforming ordering change.
 
-### Phase 6 — Local applicability
+**2.3 Mechanism.** This is a logic/correctness fix (category g). The
+wrappers did not honor a flag that `vfs_setpos_cookie()`,
+`default_llseek()` and `rw_verify_area()` already honor. I verified
+those three in this tree at lines 60, 376 and 465-472.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-target files match `HEAD` and contain `if (primary_ch >= 14)`. [RTL8922A
-guard](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:1155) · [RTL8922D
-guard](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:1284) |
-| 6.2 | The exact upstream diff passes `git apply --check --verbose` for
-both files. Git located the RTL8922D hunk 39 lines earlier. No edit or
-prerequisite patch is needed. |
-| 6.3 | The local file history search found no equivalent correction.
-Direct inspection confirms both faulty comparisons are still in use. |
+**2.4 Quality.** The fix is obviously correct, and the overflow
+protection remains in `rw_verify_area()`. Regression risk is limited to
+`FOP_UNSIGNED_OFFSET` files given a position with the top bit set.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** The change is confined to Realtek RTL8922A/D
-wireless baseband programming. The local Kconfig selects these
-implementations for RTL8922AE, RTL8922AU, and RTL8922DE adapters.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:149) |
-| 7.2 | The subsystem is active. Its latest 20 local commits include USB
-RX aggregation, scan-offload fixes, firmware validation, and RTL8922DE
-enablement. Line blame shows the affected guards date to the original
-baseband implementations. |
+- **3.1 Blame.** The `if (pos < 0) return -EINVAL;` in `ksys_pread64`
+  dates from ^1da177e4c3f41 (2.6.12, 2005). Unsigned offsets came later
+  with 4a3956c790290, "vfs: introduce FMODE_UNSIGNED_OFFSET for allowing
+  negative f_pos" (2010). So the bug has existed since about 2.6.36 and
+  is present in this tree.
+- **3.2 Fixes: tag.** None, so there is no tag to follow.
+- **3.3 Related commits.** Patch 1/2 of the same series is
+  829f27a9805bd, "fs: fix llseek() result for files with unsigned
+  offsets". It is a separate one-line change in
+  `SYSCALL_DEFINE5(llseek)` and is not in this tree. It is not a
+  prerequisite: the hunks do not overlap and the logic is independent.
+- **3.4 Author.** Stian Halseth is an occasional contributor. The patch
+  was applied by the VFS maintainer, Christian Brauner.
+- **3.5 Dependencies.** `unsigned_offsets()` and `FOP_UNSIGNED_OFFSET`
+  both exist in 7.3.6, and `git apply --check` passes on this tree.
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of the two chip families with
-2.4 GHz enabled. The demonstrated programming error concerns operation
-on channel 14. |
-| 8.2 | Every call to either old helper with channel 14 skips both
-writes. There is no timing requirement. Use of channel 14 in the field
-was not quantified. The explicit nl80211 channel-setting operation
-requires administrative permission in the relevant namespace. No
-unprivileged trigger for zero was verified. |
-| 8.3 | **MEDIUM** for the demonstrated failure: the driver omits both
-channel-specific thresholds. The out-of-bounds read is also established
-at the helper boundary if zero arrives. A field connectivity failure,
-kernel crash, disclosure, or privilege escalation was not established. |
-| 8.4 | **Targeted benefit, low regression risk.** The patch restores
-the intended programming for a listed channel and enforces the bounds of
-both tables. The exhaustive test found that the other 254 input values
-retain their previous acceptance or rejection behavior. |
+- **4.1** `b4 dig` found the thread at lore
+  20260917151614.376867-1-stian@itx.no. It is a v1 2-patch series; the
+  applied version is v1 with no respins.
+  - Florian Weimer (glibc) asked about lseek return values in the top
+    4095 bytes being ambiguous with errors. That concerns patch 1 only;
+    the author agreed it is an inherent lseek limitation.
+  - The author pinged on 2026-10-18, noting the series had run in
+    production for a month on an UltraSPARC T4-1 (7.2.y) and a SPARC
+    T7-1.
+  - Brauner applied it to **vfs.fixes** on 2026-10-21.
+- **4.2 Reviewers.** fsdevel and the VFS maintainer were involved. There
+  is no explicit Reviewed-by.
+- **4.3 Bug report.** The cover letter cites glibc bugzilla 34641 and
+  gdb PR 30525. I did not fetch either.
+- **4.4 Series.** The two patches are independent fixes. The cover
+  letter calls them "two generic VFS bugs".
+- **4.5 Stable discussion.** None found in the thread. There were no
+  NAKs.
 
-### Phase 9 — Stable decision
+## Phase 5: Semantic analysis
 
-**9.1 Record:** The evidence for backporting is the reachable channel-14
-programming error, the invalid zero index, the exact fit to both local
-helpers, and 512 passing helper-level cases. The limiting evidence is
-the narrow hardware and channel scope, the absence of a hardware test or
-field report, and the unverified runtime origin of zero. The decision
-rests on the verified channel-14 defect.
+- **5.1 Functions:** the four syscall helpers listed above.
+- **5.2 Callers:** the pread64/pwrite64/preadv/pwritev/preadv2/pwritev2
+  syscalls, plus their compat variants. All are reachable from
+  userspace.
+- **5.3–5.4 Which files are affected.** These fops set
+  `FOP_UNSIGNED_OFFSET`:
+  - proc `mem` (`mem_rw` uses `unsigned long addr = *ppos`);
+  - `/dev/mem` (`read_mem` checks `valid_phys_addr_range`);
+  - sparc ADI (`adi_llseek` already accepts any offset);
+  - the DRM/accel fops.
 
-**9.2 Record:**
+  For proc, /dev/mem and ADI, a negative f_pos was already reachable
+through lseek()+read(). So the drivers see no new state.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The accepted interval maps
-exactly to indices 0–13. Both compiled helpers passed all 256 inputs
-with recorded PHY writes. |
-| Fixes a real bug affecting users | PASS | Both local drivers skip
-required threshold programming for a listed operating channel. |
-| Important issue | PASS | Silent hardware misprogramming is a concrete
-driver correctness issue. The fix also removes a conditional out-of-
-bounds read. |
-| Small and contained | PASS | Two one-line replacements in one driver
-family, +2/−2 total. |
-| No new feature or API | PASS | Only the bounds of an existing table
-lookup change. |
-| Applies to this tree | PASS | Both upstream hunks pass the local apply
-check. |
+  The DRM fops use `noop_llseek`, so a negative position was not
+reachable before. However, `drm_read` never reads its `offset` argument
+(I verified this). The only change there is that `pread(drmfd, …, -1)`
+now reads events instead of returning EINVAL, which is harmless.
+- **5.5 Similar patterns.** The sibling 1/2 fix covers `sys_llseek`. No
+  other instances found.
 
-**9.3 Record:** No exception is needed. This is an ordinary driver
-correctness fix.
+## Phase 6: Local tree
 
-**9.4 Record:** The verified benefit on v7.3.6 outweighs the regression
-risk.
+- **6.1** The tree is v7.3.6. The buggy wrappers are present at
+  `fs/read_write.c:753-790` and `:1121-1160`.
+- **6.2** The patch applies cleanly (`git apply --check` OK). The
+  intervening file history touches nothing in these hunks.
+- **6.3** No earlier fix for this is present.
 
-### Verification
+## Phase 7: Subsystem
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
-exact candidate subject on named refs. Read the full commit object with
-`git show`. The matching project directory had no memory index. Initial
-sandbox startup failed because `/tmp` had exhausted its inodes. The
-checkout checks succeeded on retry. |
-| 2 | Compared `git show --numstat` and both full hunks against the
-submitted diff. Verified the table lengths, types, subtraction, return
-paths, and writes directly. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-introducing commits, and used `git merge-base --is-ancestor` against the
-preceding release, first release candidate, final release, and local
-`HEAD`. Checked path-limited file, author, and function history and the
-rtw89 `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read the
-recovered series and reply. Direct web and HTTPS archive fetches failed.
-The b4/liblore archive path recovered the messages and completed the
-subject, report, and stable-list searches after an initial client-
-configuration error. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-reads to trace mac80211 callbacks, channel construction, chip dispatch,
-both direct callers, the PHY write helper, and sibling implementations.
-|
-| 6 | Checked both worktree files against `HEAD`, inspected their recent
-history, searched for equivalent fixes, and ran `git apply --check
---verbose`. Both hunks applied without modifying the checkout. |
-| 7 | Read the chip-selection Kconfig entries, 2.4 GHz band
-registration, maintainer entry, and the 20 most recent rtw89 commits on
-the checked-out history. |
-| 8 | Inspected the nl80211 permission flag. Compiled the exact
-corrected functions and tables after confirming they matched the local
-bodies plus the proposed guard edits. Tested return codes, write counts,
-and threshold values for all 512 chip/input combinations. Physical radio
-behavior, field incidence, and a userspace path supplying zero remain
-unverified. |
-| 9 | Compared the findings with the checkout’s stable rules. Testing
-covered the corrected helpers with simulated register writes. No full-
-kernel build or physical-device test was performed. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
+- **7.1** VFS core (syscall wrappers), but the behavior only changes for
+  a small set of special files. Practical impact is sparc64-centric.
+- **7.2** The file sees a moderate level of activity in mainline.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** sparc64 users of /proc/PID/mem through
+  pread/pwrite (pldd, debuggers, tracing tools). On other architectures,
+  userspace addresses never set the top bit.
+- **8.2 Trigger.** Every pread on /proc/PID/mem on sparc64 fails. It is
+  deterministic and unprivileged (ptrace-access rules still apply).
+- **8.3 Severity.** Functional breakage: a standard interface never
+  works on one architecture. There is no crash, corruption or security
+  impact, so MEDIUM.
+- **8.4 Risk/benefit.**
+  - Benefit: medium for sparc64, none elsewhere.
+  - Risk: very low. The patch is 36 lines and moves a check. No new
+    driver state becomes reachable, because lseek+read already reached
+    it and drm_read ignores the offset. Overflow protection stays in
+    `rw_verify_area()`.
+  - The only change visible on other files is errno precedence (EBADF
+    before EINVAL) for an invalid fd combined with a negative position.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a real, deterministic breakage of pread/pwrite/preadv/pwritev on
+  /proc/PID/mem on sparc64, and it breaks pldd(1).
+- It is small and contained.
+- The maintainer routed it through vfs.fixes.
+- It was tested on two SPARC systems and ran a month in production.
+- It applies cleanly and has no dependencies.
+- It brings the wrappers in line with semantics the VFS already
+  implements elsewhere.
+
+**Against:**
+- The bug is long-standing, not a regression.
+- The practical impact is limited to one niche architecture.
+- Userspace workarounds exist (gdb).
+- There is no Cc: stable.
+- There is a tiny errno-ordering change.
+
+**Stable rules:**
+1. Obviously correct and tested: PASS (hardware-tested, simple check
+   reordering).
+2. Fixes a real bug: PASS (pldd/pread on sparc64).
+3. Important issue: borderline PASS. It is an "oh, that's not good"
+   functional failure, not a crash.
+4. Small and contained: PASS (+18/-18, one file).
+5. No new features or APIs: PASS. It makes existing semantics
+   consistent.
+6. Applies to the local tree: PASS.
+
+**Exception category:** none.
+
+**Decision:** low risk and a real, deterministic functional fix that
+went through the maintainer's fixes branch. Patch 1/2 (829f27a9805bd) is
+a natural companion but is not required.
+
+## Verification
+
+- [Phase 1] Read the full commit message of 697f252a941cf with `git
+  show`. The only tags are the SoBs and the Link.
+- [Phase 2] Read the diff. Confirmed `unsigned_offsets()` exists at
+  `fs/read_write.c:39`, and that `vfs_setpos_cookie` (:60),
+  `default_llseek` (:376) and `rw_verify_area` (:465-472) already honor
+  it.
+- [Phase 3] git blame: the `pos < 0` check dates from ^1da177e4c3f41.
+  `git log -S` shows FMODE_UNSIGNED_OFFSET introduced by 4a3956c790290
+  (2010).
+- [Phase 3] `git merge-base --is-ancestor 829f27a9805bd HEAD` returned
+  1, so the companion is not in the tree. Its diff touches only
+  `sys_llseek`, so it is not a dependency.
+- [Phase 3] `git describe --contains 697f252a941cf` gives
+  v7.4-rc1~26^2~40^2.
+- [Phase 3] Searched mainline for follow-up fixes referencing
+  697f252a941c: none. 7a5783cfac71b is an unrelated SEEK_DATA/SEEK_HOLE
+  fix.
+- [Phase 4] `b4 dig -a`: v1 only. From the saved mbox: Florian Weimer's
+  question concerned lseek only, the author reported a month of
+  production on a T4-1 and a T7-1, and Brauner applied it to vfs.fixes.
+  No NAKs, no stable discussion.
+- [Phase 5] Grepped `FOP_UNSIGNED_OFFSET` users: proc mem, /dev/mem,
+  adi.c, and the DRM/accel fops.
+- [Phase 5] Read `mem_rw`, `read_mem`, `adi_read` and `adi_llseek`. A
+  negative position is already reachable through lseek in all of them.
+- [Phase 5] Confirmed the DRM fops use `noop_llseek` and that `drm_read`
+  never uses `offset`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  format-patch succeeded.
+- [Phase 6] `git log -- fs/read_write.c` shows no conflicting changes in
+  these functions.
+- [Memory] No prior decisions on this series in the review indexes.
+- UNVERIFIED: the contents of gdb PR 30525 and glibc bugzilla 34641 (not
+  fetched).
+- UNVERIFIED: whether any LTP case tests an invalid fd combined with a
+  negative offset (it would see EBADF instead of EINVAL). The same
+  change is in mainline regardless.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/rtw8922a.c | 2 +-
- drivers/net/wireless/realtek/rtw89/rtw8922d.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fs/read_write.c | 36 ++++++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922a.c b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-index 2d225e009b280..6402bd4f06aae 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-@@ -1152,7 +1152,7 @@ static int rtw8922a_ctrl_sco_cck(struct rtw89_dev *rtwdev,
+diff --git a/fs/read_write.c b/fs/read_write.c
+index ce33c59aed0f6..240ba799c86be 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -755,13 +755,13 @@ SYSCALL_DEFINE3(write, unsigned int, fd, const char __user *, buf,
+ ssize_t ksys_pread64(unsigned int fd, char __user *buf, size_t count,
+ 		     loff_t pos)
  {
- 	u8 ch_element;
+-	if (pos < 0)
+-		return -EINVAL;
+-
+ 	CLASS(fd, f)(fd);
+ 	if (fd_empty(f))
+ 		return -EBADF;
  
--	if (primary_ch >= 14)
-+	if (primary_ch > 14 || unlikely(primary_ch == 0))
- 		return -EINVAL;
++	if (pos < 0 && !unsigned_offsets(fd_file(f)))
++		return -EINVAL;
++
+ 	if (fd_file(f)->f_mode & FMODE_PREAD)
+ 		return vfs_read(fd_file(f), buf, count, &pos);
  
- 	ch_element = primary_ch - 1;
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-index 5480e342e8acc..3df323c6ba68b 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-@@ -1281,7 +1281,7 @@ static int rtw8922d_ctrl_sco_cck(struct rtw89_dev *rtwdev,
+@@ -785,13 +785,13 @@ COMPAT_SYSCALL_DEFINE5(pread64, unsigned int, fd, char __user *, buf,
+ ssize_t ksys_pwrite64(unsigned int fd, const char __user *buf,
+ 		      size_t count, loff_t pos)
  {
- 	u8 ch_element;
+-	if (pos < 0)
+-		return -EINVAL;
+-
+ 	CLASS(fd, f)(fd);
+ 	if (fd_empty(f))
+ 		return -EBADF;
  
--	if (primary_ch >= 14)
-+	if (primary_ch > 14 || unlikely(primary_ch == 0))
- 		return -EINVAL;
++	if (pos < 0 && !unsigned_offsets(fd_file(f)))
++		return -EINVAL;
++
+ 	if (fd_file(f)->f_mode & FMODE_PWRITE)
+ 		return vfs_write(fd_file(f), buf, count, &pos);
  
- 	ch_element = primary_ch - 1;
+@@ -1125,14 +1125,14 @@ static ssize_t do_preadv(unsigned long fd, const struct iovec __user *vec,
+ {
+ 	ssize_t ret = -EBADF;
+ 
+-	if (pos < 0)
+-		return -EINVAL;
+-
+ 	CLASS(fd, f)(fd);
+ 	if (!fd_empty(f)) {
+-		ret = -ESPIPE;
+-		if (fd_file(f)->f_mode & FMODE_PREAD)
+-			ret = vfs_readv(fd_file(f), vec, vlen, &pos, flags);
++		ret = -EINVAL;
++		if (pos >= 0 || unsigned_offsets(fd_file(f))) {
++			ret = -ESPIPE;
++			if (fd_file(f)->f_mode & FMODE_PREAD)
++				ret = vfs_readv(fd_file(f), vec, vlen, &pos, flags);
++		}
+ 	}
+ 
+ 	if (ret > 0)
+@@ -1146,14 +1146,14 @@ static ssize_t do_pwritev(unsigned long fd, const struct iovec __user *vec,
+ {
+ 	ssize_t ret = -EBADF;
+ 
+-	if (pos < 0)
+-		return -EINVAL;
+-
+ 	CLASS(fd, f)(fd);
+ 	if (!fd_empty(f)) {
+-		ret = -ESPIPE;
+-		if (fd_file(f)->f_mode & FMODE_PWRITE)
+-			ret = vfs_writev(fd_file(f), vec, vlen, &pos, flags);
++		ret = -EINVAL;
++		if (pos >= 0 || unsigned_offsets(fd_file(f))) {
++			ret = -ESPIPE;
++			if (fd_file(f)->f_mode & FMODE_PWRITE)
++				ret = vfs_writev(fd_file(f), vec, vlen, &pos, flags);
++		}
+ 	}
+ 
+ 	if (ret > 0)
 -- 
 2.53.0
 
