@@ -1,83 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837079;
-	b=4LATBK71Bslcy3aErVJ3j7Rqr+hpGhPwpnd/FE7esIkldTLODI78SlcYmh7fNLHmeEHl
-	 2hdOW3Mz1p7bBZ/a7ffJ5T2iGHe1y8YCnWl+gkbKuBbims5LtG0COSo4S0kTwuFjbZj1i
-	 U0yKaSVuGiHzbxhDa1sLrPzDOMYCJbHq4ZaYmRxovnqTUslEXWyf3z3KlM5XGXcqq1Qm9
-	 D0PhjsJi2+kXp5KuTJ00NNANiTHv8bv4xk4fy8Li9f22mWDcT8qn+yDPBURjhI1YMrOy7
-	 gN3dPmfjXkjMVUMT0KzJtw4WAQhhC95bfD+GjCVdmcQgGn89Bt67BqKQ3Do6+RRqxbw==
+	t=1797837164;
+	b=4/cflrrB5IYw/NYeH+bPYuwVXxt6tv42pA9ZQSG87zJheEUt0y0AzQUIEFlPF9Tb+8tj
+	 yGgfsNcHNmP+wCTw5kFvs/T8V2OXlO7si2ZibLIJprqtu7xb11B8fC7szkXd7IPJ+nApA
+	 g+/UOtRxod6iJ1mSpGJMtW8D946BsYR6ihsiDMWF6X7Q4v9Fv2A0tIDjpGfGYvyWtwQdi
+	 v2sQhiWUNcW8IkgM6wALgfHTI2Yl6cZWrS2nYK8EiMmVIfz8GPP6K2N7ns/g+QPEmQfK8
+	 6SRcvkjdK7l1XFb6YFBxA1L4iYaoC38tDR1U5GUA782RWcaYiJUSyGUtl+k8OFIfr9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837079;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dP+K5mLnI0Sxut0z9UaZyP3h+/ax+MrLOpeYLoW4DHc=;
-	b=G4XUleh1jYfRKoNEa5QNQoIf451CNWCYP+zxI1nv8SJ1qFF/zdIGszyGXBST2+gdxJtb
-	 i4tyDKJ9XjQUXkI/ntbY3Hjtp2P2TeTMQULVIUbKLGCsBfyQ7KcFUICi1C1fAcMLjr3rs
-	 moQdX2OBWnE+Ba1KN67m0UQMcd49gpKOhsiPb57OdC1ACxQLwStI5b2i5bAgF35FRYxpp
-	 u1M1elu/MxBGtuXZQyRtWDqM0o8DBA06ASAl53W+1ZZexOV2+a2QQa6ymF/t0WY1m5b2W
-	 tGEBgaeZ9CmuxVKm1yVw+Bzn7FLmYdvBPBavRXYF+lzOA9OSJiak4O2mz0miFTBPGzA==
+	bh=AAnvxt8+Mh+cYf/z1vT33AQjQE/hmEKEzyKt4zY8AyQ=;
+	b=wIuCGa4wO6ciy4Qnf/P+Q19QBXg8LcEpGQlgSRNQVRj2gGz2UJ6sHLea5O67yJLwMFCq
+	 Trj/gDpDZHbUMxZQ4X3ABCB8/kjSyDenKVqZsXwUmhl87L2ynbwoPbFImflDDk+6ZmUNq
+	 YF91o0s8DC2p0wpDcX0X9/Frl+M6zO48b/L5De7lf5E1eq6779jwEyxVd/9I2fkd8/4eH
+	 a670ddZZIhe88Kaq0G/EmPPjsi0aH3UHQ1EXvRl8b6Ct+dlhshMMDskXQraRJSTedv8Cz
+	 E2JmA2yc11fT1YUgNz2u2LA8gHP2vzmq9NyvLBOzT8B1Djx8W1AudIZwzYb41Mll8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kLUBuqsB;
-	arc=none smtp.remote-ip=203.205.221.190
-Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=XAR8mK4U;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE3F606A31A;
-	Mon, 21 Dec 2026 07:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE3F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C470E606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C470E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kLUBuqsB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797837074; bh=dP+K5mLnI0Sxut0z9UaZyP3h+/ax+MrLOpeYLoW4DHc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kLUBuqsBXRVHk6owOD/GXf4eaX1C1jqwVc/yQULxFxbPANiFRoXMKO5yqJTqqvirB
-	 MPTC/Ub2xikKLKNdsy3z6i7ISMPe7kplIefdjWQPnnK0/afaPXHvu4rzZ3RU7ltF5R
-	 elDSjLH65Jo9OmzdNq42XwU2HN+fyEfeAlcVVbKo=
-Received: from DESKTOP-FHCFD8R.localdomain ([61.185.212.140])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 1C712CA0; Mon, 21 Dec 2026 15:07:07 +0800
-X-QQ-mid: xmsmtpt1797836973tdikx3s9w
-Message-ID: <tencent_BBDBC0ADB8E760C2E360346F6840B88B480A@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznDbXrucYXCyH9jS2QGUbtdEP7RDzil/WqQZ+NnVGJ0LnUsngeB8
-	 zSKAT16AWYXXGoPQ+wtLTi5Qe3B9bTGgeBARljPl2mvPvx+t0HSLGRMU7vlVaAG4aP1B8Jp1pndq
-	 OiHP/N8KFwzdr1ojFA32vVLbDTSNPWIJ9QZD3qX0tCTTBYCxxQC5CIhwx4nnWblrAB6PjkzqIrkw
-	 e+bkVJgBYrYmTC5G2N4gWnVOnt/yvvTuCJ+8CfhOWt8Ck/CjinpX8WaQgpTKuOrZmEPyenLXxi/t
-	 /6XjCdIFEY/exC3/FJqDtd6LdFY8l/WeWhcYtWoEfMNlm14PRhO4UH6S03RIc2KLOeGTr5ygaL4s
-	 Y2nt+/QYFJBunq7i2k/Hly6NzRg3LBZIDAVyf1NzdNeA1jpUwbhX3P47iHMCumHTzjKwpho4LgZe
-	 9Vh7sSi7QEPbv4NilSEjBOEFj3IFoeo8QgdJILbCP4B8sQ2aq69pI2t8wboeMmJgcFxs8hgpCkn9
-	 C1V6TLxnBg5ZGOmG2fYDPrw0DCNTvJ2VHNtuCvBCBHABdcQMv37s9HoA4i1xNlsSwZKtfmysHu1V
-	 MspnSzLOVib+ogWfL8/6LiABqrMqbZ81KikRla12fwfv1L53dqSpZAYFnbWf+ZSFXxd5RAx9eqoJ
-	 dhaUoQrgH9wx1yThCUIm4bndm/XszHd6cDc6tjoUF/qsziMb5mnrkZEzdh7I3zEx+t7tUQMp7ami
-	 Lok+Drzn9tdzCDFgYej+Oetxb/XMO4gG0KIt58GX+0g5JA3ML64/oFhscTUXYyzaHeYV6D5eUmKE
-	 g/GDvx1eiR5h9vAUs8uDLGw5xD6x7wk/+SQt+GxOhibdotlUsX7xfbgFP/XP9eg/YMGoGNNeGyk0
-	 CmpEVf1jAjQMLvYDKn/e3nANvS8LIS5WXhESdnyM72PPUR/fsBCJctRB+D/ODoXMlfUT8jVaCfu7
-	 MP0LGYfEAuooG4r5p6225aU8esy5g9Yjr+Ug7ZmTfZKWjVxZSUuNktaC/tD1tRwE8HspxYRrWS9t
-	 ZZeTeixllcu8rsYu5Mxwxq5pcgPuB5e/sLDcMVAhgJR20/2my2/O3QH7qRbP1l36eZpB5vd5NSqj
-	 XbiJTZSvBvVMjV70X94MqVWXQT8GP3rOXrrzsO
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Yi Dongquan <1050663363@qq.com>
-To: linux-doc@vger.kernel.org
-Cc: Yi Dongquan <2206114165@stu.xjtu.edu.cn>,
-	Chao Liu <chao.liu@processmission.com>,
-	Alex Shi <alexs@kernel.org>,
-	Yanteng Si <si.yanteng@linux.dev>,
-	Dongliang Mu <dzm91@hust.edu.cn>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] docs/zh_CN: translate trusted and encrypted keys documentation
-Date: Mon, 21 Dec 2026 15:05:22 +0800
-X-OQ-MSGID: <20261221070619.198650-4-1050663363@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221070619.198650-1-1050663363@qq.com>
-References: <20261221070619.198650-1-1050663363@qq.com>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=XAR8mK4U
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso38532925e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:12:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797837162; x=1798441962; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AAnvxt8+Mh+cYf/z1vT33AQjQE/hmEKEzyKt4zY8AyQ=;
+        b=XAR8mK4UzLcEfAhwnyXcrp2ygh9hUqilj0t9BrMWiBG66StoDpNqoaL3dfhuUPFuba
+         rCTGzUfXeiEkw939IRhxtX2EClEpBFUCdEDSnWPVI3TBMlGIr3CfkCtLKBzQ6XjTjmuh
+         PsgKAVYapAcQtzOfHuqe6Ymso+fTRx2fNKQNkBAmgm3vVLXMyoxVacgYHWga0U18yzUJ
+         1H7l/P+9zqkJNJuvDxDk8ZmNP0tGljBSdkvMG2rfS3SVm+OwTjz6OdwC1wxGVIoUaQ7U
+         JhJ0TJN21yRwdcPkmF7nqfMOsm4nDoDYWJMbn14GZUaovR3oHzYILEzuLg9NghLMrM0V
+         /01w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797837162; x=1798441962;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AAnvxt8+Mh+cYf/z1vT33AQjQE/hmEKEzyKt4zY8AyQ=;
+        b=NvIqrgxNzmO80RJzRIGymXTD5hGh4dBE8pA/sdRQoZr9Nx14hD5qN9kgezsQHLFcrb
+         VwdnK4fx3MteSFKAXYAM28eAh7G431kU+exau8gNWHZM3r7QbHmWTq3cS28qTMzLUcjP
+         uOgIfxXac0NBxm7s6XbJRZTGyOnkIZ1ulNcgT9eVBFD+NsPGO5oWKct1U0r1/2nbXTaV
+         o41xk9378WsPfb61GyNaDZ7ivmArJ6bl+1dNlqyr2pQqvl3ctWZMgnF/cET+6/glFE4W
+         8/zlZzKAilTwn1YIGzH65Ph6oQ7IDd2bLtfqvEAZxjzYoi2Q4LQlzHTVKoHCGLolg7NL
+         LtAg==
+X-Forwarded-Encrypted: i=1; AL+hErGjFfGvS5Skr6aAlVmzb4tYswCK+1PDL/9quxtgXERjEwTT0SJ+0O+x+jmQP+3GuBko/TKkbuqn8FG/U8Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBlTX/8flX4LrVQGMX6NF0dZnOAICPxjQ0XG8jS6+hc3QeZXB+
+	OAZI0TdWFGxm00WNKjCeHzW/Ca+tuRRNScIkRIFOMZTkMJc+feb/PvTao5CMH4JKHBk=
+X-Gm-Gg: AZFdTZfvuqQS5/T+Nf0rEUJ+y6otzpTOVpwmY+51AHiH4ZolX5ODcvtAXmXDaGThejx
+	RadiXTUXs5XQIarNQDks7Q2DVqgCCo44sFLgwIiqQPBa9iNHLfS+q9uXNIfbFytNmGAP4J9pn/+
+	O4LXq0Eu7A/JVR397j05G8RylBqsq+gVo6r8YsYKlEtKHNolEeHnt699cbkkiZdYs339LkoqVqw
+	l3TmDFx/iB2EYDpZsrEt6auuzQKbUTjnHHiKbF/9leE8ajRoNIzZNk1jAAShy64sG/BNZzkzsqB
+	X5QTyFIMNUlRGxSOrqfGQ2SQQDBu1PsLnuZOunlA1msv/VAGarkH/uy02II7igz4RX8/P5sSVix
+	jP4MLGwQ5R42+vDmf9WeOb73gqGF4EzYMLjqbIgId1oUTU2Z0PdjYPp1qhOQRqYFErZGfU3U1e7
+	xz6T3axS94kofJzKmz+wE6XMdwEI4wPF31p3FsanLfQ4ycTKITT8iZHpduswktpoFKh+tqo6cZK
+	CYw77wHLS8HkB8zzSXb3LLKj76gv2Q5WVm0tyLm/2SA77zRlW2IrAXgLjGmJk5jWE4OYPeTzVpP
+	KHkAlB7/776aDZBxjblm8z5MukOi2fYqlaO9m+KTA4qtlRE4AWs5PenoLR8nHFR97Paet0wA7ET
+	Y2gZowufOJvL+oaqxP21xhyUcjLJNJUg/MtcMZuZw7a0RItdpPgCPEvUK76Eb9wsJQo8uoxqExk
+	fE1M47njA=
+X-Received: by 2002:a05:600c:314a:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bdb258b276mr111293205e9.25.1797837161983;
+        Sun, 20 Dec 2026 23:12:41 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm4855675a91.17.2026.12.20.23.12.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 23:12:40 -0800 (PST)
+Message-ID: <82a23f95-ee97-42d6-9d2d-6fd6f24b1b87@clyso.com>
+Date: Mon, 21 Dec 2026 08:12:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,611 +94,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] rbd: add "full-force" unmap option
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
+ Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <1797616882.6B2574F1.002.4jrb7Q5zzhzc68@fangwg01>
+ <1797816723.6B288190.00F.4jt12T1CB8z76J1@fangwg01>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <1797816723.6B288190.00F.4jt12T1CB8z76J1@fangwg01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
+Hi Daolong,
 
-Translate Documentation/security/keys/trusted-encrypted.rst into Chinese.
+I tested v2 in a VM (KASAN + lockdep kernel, vstart cluster with 1 MON 
+and 2 OSDs). The v2 patch no longer applies there: __submit_request() 
+conflicts with the sparse_read_overflows() branch that is now in 
+testing, so please rebase.
 
-Update the security keys index.
+The abort part works. With all daemons SIGSTOPped and writes in flight,
+"full-force" returned within 0.3s, while "force" on the base kernel 
+hangs in blk_mq_freeze_queue_wait(). It also worked in these cases:
+- a force remove already hung with I/O in flight, and a plain remove of 
+an idle device holding the exclusive lock already hung, both rescued by 
+a second "full-force" write;
+- a krbd write waiting for the exclusive lock on a peer that does not 
+answer(notify in flight);
+- the "osd blocklist" mon command in flight, with the MON stopped;
+- clone reads going to the parent;
+- a second device on the same client with I/O in flight, which kept 
+waiting and completed with the right data once the cluster came back.
+No KASAN, lockdep or WARN report, and rmmod of rbd and libceph was clean
+after every case. Two problems below.
 
-Co-developed-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
+ > @@ -3700,21 +3712,27 @@ static int rbd_lock(struct rbd_device *rbd_dev)
+ >  static void rbd_unlock(struct rbd_device *rbd_dev)
+ >  {
+ >  	struct ceph_osd_client *osdc = &rbd_dev->rbd_client->client->osdc;
+ > +	bool aborting = test_bit(RBD_DEV_FLAG_ABORTING, &rbd_dev->flags);
+ >  	int ret;
+[...]
+ > +	if (!aborting) {
+ > +		ret = ceph_cls_unlock(osdc, &rbd_dev->header_oid,
+[...]
+ > @@ -4534,9 +4576,13 @@ static void __rbd_unregister_watch(struct 
+rbd_device *rbd_dev)
+[...]
+ > +	if (test_bit(RBD_DEV_FLAG_ABORTING, &rbd_dev->flags)) {
+ > +		ceph_osdc_cancel_watch(osdc, rbd_dev->watch_handle);
 
-diff --git a/Documentation/translations/zh_CN/security/keys/index.rst b/Documentation/translations/zh_CN/security/keys/index.rst
-index 6c6bd35..9201eed 100644
---- a/Documentation/translations/zh_CN/security/keys/index.rst
-+++ b/Documentation/translations/zh_CN/security/keys/index.rst
-@@ -4,9 +4,6 @@
- 
- :Original: Documentation/security/keys/index.rst
- 
--:翻译:
--
--
- ========
- 内核密钥
- ========
-@@ -14,9 +11,7 @@
- .. toctree::
-    :maxdepth: 1
- 
-+   core
-    ecryptfs
--
--TODOLIST:
--* core
--* request-key
--* trusted-encrypted
-+   request-key
-+   trusted-encrypted
-diff --git a/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst b/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-new file mode 100644
-index 0000000..7147ce0
---- /dev/null
-+++ b/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-@@ -0,0 +1,561 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/security/keys/trusted-encrypted.rst
-+
-+==================
-+可信密钥和加密密钥
-+==================
-+
-+可信密钥（Trusted Keys）和加密密钥（Encrypted Keys）是内核密钥环服务中的
-+两种密钥类型。两者均为长度可变的对称密钥，密钥都在内核中创建；用户空间只能
-+查看、存储和加载加密后的密钥数据块。可信密钥依赖信任源提供额外保护，加密密钥
-+则可用于任何系统。为了方便使用，面向用户空间的数据块均以 ASCII 十六进制形式
-+显示和加载，并接受完整性校验。
-+
-+作为受保护密钥的可信密钥
-+========================
-+
-+将密钥以可信密钥形式保存在内核密钥环中时，需要区分：
-+
-+- 密钥数据块（key blob）：供用户空间存储、加载和查看的加密密钥数据。
-+- 密钥数据（key data）：系统内存中的明文密钥，仅供内核空间使用。
-+
-+尽管用户空间无法获取明文密钥数据，内核空间使用时，明文仍会出现在系统内存中。
-+若内核遭到入侵，或攻击者通过侧信道读取系统内存，密钥仍可能泄露。
-+
-+为了保护内核空间中的密钥，引入“受保护密钥”（protected keys）概念，作为
-+额外的保护层。受保护密钥的密钥数据使用密钥加密密钥（Key Encryption Key，
-+KEK）加密，并在信任源边界内解密。明文密钥绝不会暴露在外部系统内存中。因此，
-+任何使用受保护密钥执行的密码操作，都只能由生成密钥数据块的信任源完成。
-+
-+因此，即使受保护密钥的数据块泄露，攻击者也无法直接利用其中的密钥数据。
-+
-+当可信密钥作为受保护密钥使用时，信任源应能生成：
-+
-+- 供用户空间加载、存储和查看的密钥数据块。
-+
-+信任源
-+======
-+
-+信任源为可信密钥提供安全基础。本节列出当前支持的信任源及其安全注意事项。
-+一个信任源是否足够安全，取决于其实现的强度和正确性，也取决于具体用例的威胁
-+环境。内核既不了解所处环境，也没有衡量信任程度的指标，因此应由可信密钥的
-+使用者判断信任源是否足够安全。
-+
-+  * 存储信任根
-+
-+    (1) TPM（可信平台模块：硬件设备）
-+
-+        以永不离开 TPM 的存储根密钥（Storage Root Key，SRK）为根。TPM
-+        提供密码操作，以建立存储信任根。
-+
-+    (2) TEE（可信执行环境：基于 Arm TrustZone 的 OP-TEE）
-+
-+        以硬件唯一密钥（Hardware Unique Key，HUK）为根。该密钥通常烧录
-+        在片上熔丝中，仅 TEE 可以访问。
-+
-+    (3) CAAM（密码加速与保障模块：NXP SoC 上的 IP）
-+
-+        启用高保障启动（High Assurance Boot，HAB）且 CAAM 处于安全模式
-+        时，以 OTPMK 为信任根。OTPMK 是制造时为每个 SoC 随机生成并熔入其中、
-+        永不公开的 256 位密钥。否则会改用一个通用的固定测试密钥。
-+
-+    (4) DCP（数据协处理器：多种 i.MX SoC 的密码加速器）
-+
-+        以通常烧录在片上熔丝中、只能由 DCP 加密引擎访问的一次性可编程密钥
-+        （OTP）为根。DCP 提供两个可用作信任根的密钥：OTP 密钥和 UNIQUE
-+        密钥。默认使用 UNIQUE 密钥，也可通过模块参数 ``dcp_use_otp_key``
-+        选择 OTP 密钥。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        以每个 LPAR 独有的密钥为根；该密钥由系统范围内随机生成的 LPAR 根
-+        密钥派生。运行时，每个 LPAR 的密钥和 LPAR 根密钥都保存在虚拟机
-+        监控器管理的安全内存中；LPAR 根密钥还会持久保存在处理器 SEEPROM、
-+        经虚拟机监控器加密的 NVRAM 等安全位置。
-+
-+  * 执行隔离
-+
-+    (1) TPM
-+
-+        在隔离执行环境中运行固定的一组操作。
-+
-+    (2) TEE
-+
-+        在通过安全启动或可信启动过程验证的隔离执行环境中，运行可定制的一组
-+        操作。
-+
-+    (3) CAAM
-+
-+        在隔离执行环境中运行固定的一组操作。
-+
-+    (4) DCP
-+
-+        在隔离执行环境中运行固定的一组密码操作。这里只执行基本的数据块密钥
-+        加密；实际的密钥密封和解封在主处理器或内核空间中完成。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        在片上硬件密码加速单元 NX 中执行一组固定的密码操作。用于封装和解封的
-+        密钥由 PowerVM Platform KeyStore 管理：一份隔离副本保存在虚拟机
-+        监控器的安全内存中，一份持久副本保存在经虚拟机监控器加密的 NVRAM 中。
-+
-+  * 可选绑定到平台完整性状态
-+
-+    (1) TPM
-+
-+        密钥可以选择密封到指定的 PCR（完整性度量）值。只有 PCR 和数据块的
-+        完整性验证均匹配时，TPM 才会解封密钥。已加载的可信密钥可以使用新的
-+        （未来的）PCR 值更新，因此在更新内核和 initramfs 等情况下，可以轻松
-+        将密钥迁移到新的 PCR 值。同一个密钥可以在不同 PCR 值下保存多个数据
-+        块，因而能方便地支持多次启动。
-+
-+    (2) TEE
-+
-+        依赖安全启动或可信启动过程保障平台完整性，还可扩展使用基于 TEE 的
-+        度量启动过程。
-+
-+    (3) CAAM
-+
-+        依赖 NXP SoC 的高保障启动（HAB）机制保障平台完整性。
-+
-+    (4) DCP
-+
-+        依赖安全启动或可信启动过程（供应商称之为 HAB）保障平台完整性。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        依赖 IBM Power 系统的安全启动和可信启动过程保障平台完整性。
-+
-+  * 接口和 API
-+
-+    (1) TPM
-+
-+        TPM 具有文档完备的标准化接口和 API。
-+
-+    (2) TEE
-+
-+        TEE 具有文档完备的标准化客户端接口和 API。更多详情请参阅
-+        ``Documentation/driver-api/tee.rst``。
-+
-+    (3) CAAM
-+
-+        接口由芯片供应商定义。
-+
-+    (4) DCP
-+
-+        供应商专用 API，作为 ``drivers/crypto/mxs-dcp.c`` 中 DCP 密码驱动
-+        的一部分实现。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        Platform KeyStore 在 PAPR 文档中提供了完备的接口说明。请参阅
-+        ``Documentation/arch/powerpc/papr_hcalls.rst``。
-+
-+  * 威胁模型
-+
-+    使用特定信任源保护与安全相关的数据时，必须评估该信任源对给定用途的强度
-+    和适用性。
-+
-+
-+密钥生成
-+========
-+
-+可信密钥
-+--------
-+
-+新密钥由随机数创建，并使用存储密钥层次结构中的子密钥进行加密和解密。信任源
-+内部必须使用强访问控制策略保护对子密钥的加密和解密。所用随机数生成器随选定
-+的信任源而异：
-+
-+  * TPM：基于硬件设备的 RNG
-+
-+    密钥在 TPM 内生成。随机数的强度可能因设备制造商而异。
-+
-+  * TEE：基于 Arm TrustZone 的 OP-TEE RNG
-+
-+    RNG 可按平台需要定制。它既可以直接输出平台专用硬件 RNG 的结果，也可以
-+    使用由多个熵源播种、基于软件的 Fortuna CSPRNG。
-+
-+  * CAAM：内核 RNG
-+
-+    使用常规内核随机数生成器。要使用 CAAM HWRNG 为其播种，请启用
-+    ``CRYPTO_DEV_FSL_CAAM_RNG_API`` 并确保设备已被探测。
-+
-+  * DCP（数据协处理器：多种 i.MX SoC 的密码加速器）
-+
-+    DCP 硬件设备本身不提供专用 RNG 接口，因此使用内核默认 RNG。具有 DCP
-+    的 SoC（例如 i.MX6ULL）确实提供独立于 DCP 的专用硬件 RNG，可以启用它
-+    来支持内核 RNG。
-+
-+  * PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+    使用常规内核随机数生成器生成密钥。
-+
-+用户可以在内核命令行指定 ``trusted.rng=kernel``，强制以内核随机数池替代
-+原本使用的 RNG。
-+
-+加密密钥
-+--------
-+
-+加密密钥不依赖信任源，并且因为使用 AES 加密和解密而速度更快。新密钥可以由
-+内核生成的随机数或用户提供的已解密数据创建，并使用指定的“主”密钥进行加密和
-+解密。“主”密钥可以是可信密钥类型或用户密钥类型。加密密钥的主要缺点是：如果
-+它们不以可信密钥为根，其安全性不会高于用于加密它们的用户密钥。因此，应以尽
-+可能安全的方式加载主用户密钥，最好在启动早期完成。
-+
-+
-+用法
-+====
-+
-+可信密钥用法：TPM
-+-----------------
-+
-+TPM 1.2：默认情况下，可信密钥密封在 SRK 下，SRK 使用默认授权值（20 个值为
-+0 的字节）。可以在取得所有权时使用 TrouSerS 工具进行设置：
-+``tpm_takeownership -u -z``。
-+
-+TPM 2.0：用户必须先创建一个存储密钥并将其持久化，使该密钥在重启后仍可用。
-+可以使用以下命令完成。
-+
-+使用 IBM TSS 2 栈::
-+
-+  #> tsscreateprimary -hi o -st
-+  Handle 80000000
-+  #> tssevictcontrol -hi o -ho 80000000 -hp 81000001
-+
-+或使用 Intel TSS 2 栈::
-+
-+  #> tpm2_createprimary --hierarchy o -G rsa2048 -c key.ctxt
-+  [...]
-+  #> tpm2_evictcontrol -c key.ctxt 0x81000001
-+  persistentHandle: 0x81000001
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen [options]" ring
-+    keyctl add trusted name "load hex_blob [pcrlock=pcrnum]" ring
-+    keyctl update key "update [options]"
-+    keyctl print keyid
-+
-+    选项：
-+       keyhandle=    密封密钥句柄的 ASCII 十六进制值
-+                     TPM 1.2：默认为 0x40000000（SRK）
-+                     TPM 2.0：无默认值，每次都必须指定
-+       keyauth=      密封密钥的授权值，采用 ASCII 十六进制形式；
-+                     默认为 40 个 ASCII 字符 0
-+       blobauth=     密封数据的授权值，采用 ASCII 十六进制形式；
-+                     默认为 40 个 ASCII 字符 0
-+       pcrinfo=      PCR_INFO 或 PCR_INFO_LONG 的 ASCII 十六进制值；无默认值
-+       pcrlock=      要扩展以“锁定”数据块的 PCR 编号
-+       migratable=   0 或 1，表示是否允许用新的 PCR 值重新密封；
-+                     默认为 1，即允许重新密封
-+       hash=         哈希算法名称；TPM 1.x 只允许 sha1，TPM 2.x 允许
-+                     sha1、sha256、sha384、sha512 和 sm3-256
-+       policydigest= 授权策略摘要；须使用 hash= 指定的算法计算
-+       policyhandle= 授权策略会话的句柄；该会话须定义与密封密钥时
-+                     相同的策略，并使用相同的哈希算法
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为标准
-+TPM_STORED_DATA。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）；上限是为了使其连同所有必需的结构和填充一起
-+容纳在 2048 位 SRK（RSA）密钥长度内。
-+
-+可信密钥用法：TEE
-+-----------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于具体 TEE
-+设备实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥用法：CAAM
-+------------------
-+
-+可信密钥用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为 CAAM 专用格式。
-+新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥作为受保护密钥的用法::
-+
-+    keyctl add trusted name "new keylen pk [options]" ring
-+    keyctl add trusted name "load hex_blob [options]" ring
-+    keyctl print keyid
-+
-+    其中，pk 指示信任源生成受保护密钥。
-+
-+    选项：
-+       key_enc_algo =      CAAM 支持 ECB(2) 和 CCM(1) 加密算法
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为 CAAM 专用格式。
-+新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥用法：DCP
-+-----------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于此 DCP
-+密钥数据块实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）。
-+
-+可信密钥用法：PKWM
-+------------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen [options]" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+    选项：
-+       wrap_flags=   安全策略要求的 ASCII 十六进制值
-+                     0x00：不要求安全启动（默认）
-+                     0x01：要求安全启动处于审计或强制模式
-+                     0x02：要求安全启动处于强制模式
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于 PKWM
-+密钥数据块实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）。
-+
-+加密密钥用法
-+------------
-+
-+加密密钥的已解密部分既可以包含简单的对称密钥，也可以包含更复杂的结构。复杂
-+结构的格式由应用程序定义，并通过 ``format`` 标识。
-+
-+用法::
-+
-+    keyctl add encrypted name "new [format] key-type:master-key-name keylen"
-+        ring
-+    keyctl add encrypted name "new [format] key-type:master-key-name keylen
-+        decrypted-data" ring
-+    keyctl add encrypted name "load hex_blob" ring
-+    keyctl update keyid "update key-type:master-key-name"
-+
-+其中::
-+
-+	format:= 'default | ecryptfs | enc32'
-+	key-type:= 'trusted' | 'user'
-+
-+可信密钥和加密密钥的使用示例
-+----------------------------
-+
-+创建并保存一个名为 ``kmk``、长度为 32 字节的可信密钥。
-+
-+注意：使用 TPM 2.0 和句柄为 0x81000001 的持久密钥时，应在引号内的语句后
-+附加 ``keyhandle=0x81000001``，例如
-+``new 32 keyhandle=0x81000001``。
-+
-+::
-+
-+    $ keyctl add trusted kmk "new 32" @u
-+    440502848
-+
-+    $ keyctl show
-+    Session Keyring
-+           -3 --alswrv    500   500  keyring: _ses
-+     97833714 --alswrv    500    -1   \_ keyring: _uid.500
-+    440502848 --alswrv    500   500       \_ trusted: kmk
-+
-+    $ keyctl print 440502848
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+    $ keyctl pipe 440502848 > kmk.blob
-+
-+从保存的数据块加载可信密钥::
-+
-+    $ keyctl add trusted kmk "load `cat kmk.blob`" @u
-+    268728824
-+
-+    $ keyctl print 268728824
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+创建并保存一个名为 ``kmk``、长度为 32 字节、作为受保护密钥的可信密钥。
-+
-+::
-+
-+    $ keyctl add trusted kmk "new 32 pk key_enc_algo=1" @u
-+    440502848
-+
-+    $ keyctl show
-+    Session Keyring
-+           -3 --alswrv    500   500  keyring: _ses
-+     97833714 --alswrv    500    -1   \_ keyring: _uid.500
-+    440502848 --alswrv    500   500       \_ trusted: kmk
-+
-+    $ keyctl print 440502848
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+    $ keyctl pipe 440502848 > kmk.blob
-+
-+从保存的数据块加载可信密钥::
-+
-+    $ keyctl add trusted kmk "load `cat kmk.blob` key_enc_algo=1" @u
-+    268728824
-+
-+    $ keyctl print 268728824
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+在新的 PCR 值下重新密封（TPM 专用）可信密钥::
-+
-+    $ keyctl update 268728824 "update pcrinfo=`cat pcr.blob`"
-+    $ keyctl print 268728824
-+    010100000000002c0002800093c35a09b70fff26e7a98ae786c641e678ec6ffb6b46d805
-+    77c8a6377aed9d3219c6dfec4b23ffe3000001005d37d472ac8a44023fbb3d18583a4f73
-+    d3a076c0858f6f1dcaa39ea0f119911ff03f5406df4f7f27f41da8d7194f45c9f4e00f2e
-+    df449f266253aa3f52e55c53de147773e00f0f9aca86c64d94c95382265968c354c5eab4
-+    9638c5ae99c89de1e0997242edfb0b501744e11ff9762dfd951cffd93227cc513384e7e6
-+    e782c29435c7ec2edafaa2f4c1fe6e7a781b59549ff5296371b42133777dcc5b8b971610
-+    94bc67ede19e43ddb9dc2baacad374a36feaf0314d700af0a65c164b7082401740e489c9
-+    7ef6a24defe4846104209bf0c3eced7fa1a672ed5b125fc9d8cd88b476a658a4434644ef
-+    df8ae9a178e9f83ba9f08d10fa47e4226b98b0702f06b3b8
-+
-+
-+可信密钥的最初使用者是 EVM；EVM 在启动时需要一个高质量对称密钥，以 HMAC
-+保护文件元数据。使用可信密钥可以有力保证 EVM 密钥没有因用户层问题而失陷；
-+当它密封到平台完整性状态时，还能抵御启动攻击和离线攻击。使用上述可信密钥
-+``kmk`` 创建并保存加密密钥 ``evm``：
-+
-+选项 1：省略 ``format``::
-+
-+    $ keyctl add encrypted evm "new trusted:kmk 32" @u
-+    159771175
-+
-+选项 2：将 ``format`` 显式定义为 ``default``::
-+
-+    $ keyctl add encrypted evm "new default trusted:kmk 32" @u
-+    159771175
-+
-+    $ keyctl print 159771175
-+    default trusted:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b3
-+    82dbbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0
-+    24717c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+    $ keyctl pipe 159771175 > evm.blob
-+
-+从保存的数据块加载加密密钥 ``evm``::
-+
-+    $ keyctl add encrypted evm "load `cat evm.blob`" @u
-+    831684262
-+
-+    $ keyctl print 831684262
-+    default trusted:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b3
-+    82dbbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0
-+    24717c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+使用用户提供的已解密数据实例化加密密钥 ``evm``::
-+
-+    $ evmkey=$(dd if=/dev/urandom bs=1 count=32 | xxd -c32 -p)
-+    $ keyctl add encrypted evm "new default user:kmk 32 $evmkey" @u
-+    794890253
-+
-+    $ keyctl print 794890253
-+    default user:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b382d
-+    bbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0247
-+    17c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+可信密钥和加密密钥预计还可用于磁盘和文件加密等场景。特别是，为了使用加密
-+密钥挂载 eCryptfs 文件系统，已经定义了新的 ``ecryptfs`` 格式。更多用法详情
-+请参阅 ``Documentation/security/keys/ecryptfs.rst``。
-+
-+另一个新格式 ``enc32`` 用于支持负载大小为 32 字节的加密密钥。它最初用于
-+nvdimm 安全，也可能扩展到其他需要 32 字节负载的用途。
-+
-+
-+TPM 2.0 ASN.1 密钥格式
-+----------------------
-+
-+TPM 2.0 ASN.1 密钥格式经过设计，即使以二进制形式也易于识别（修复了 TPM 1.2
-+ASN.1 格式中遇到的问题），并可扩展以支持可导入密钥和策略等新增功能::
-+
-+    TPMKey ::= SEQUENCE {
-+        type		OBJECT IDENTIFIER
-+        emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL
-+        parent		INTEGER
-+        pubkey		OCTET STRING
-+        privkey		OCTET STRING
-+    }
-+
-+``type`` 即使在二进制形式下也能区分密钥，因为该 OID 由 TCG 指定为唯一值，
-+会在密钥的偏移量 3 处形成可识别的二进制模式。目前可用的 OID 为::
-+
-+    2.23.133.10.1.3 TPM 可加载密钥：非对称密钥，通常为 RSA2048 或椭圆
-+                    曲线密钥，可通过 TPM2_Load() 操作加载。
-+
-+    2.23.133.10.1.4 TPM 可导入密钥：非对称密钥，通常为 RSA2048 或椭圆
-+                    曲线密钥，可通过 TPM2_Import() 操作导入。
-+
-+    2.23.133.10.1.5 TPM 密封数据：由 TPM 密封的不超过 128 字节的数据，
-+                    通常表示对称密钥，使用前必须先解封。
-+
-+可信密钥代码只使用 TPM 密封数据对应的 OID。
-+
-+如果密钥采用众所周知的空授权值 ``""``，则 ``emptyAuth`` 为 true。如果它为
-+false 或不存在，则密钥需要显式的授权短语。大多数用户空间使用者据此决定是否
-+提示输入密码。
-+
-+``parent`` 表示父密钥句柄，可以位于 0x81 MSO 空间，例如 RSA 主存储密钥的
-+0x81000001。用户空间程序还支持指定 0x40 MSO 空间中的主句柄。在这种情况下，
-+系统会使用 TCG 定义的模板即时生成椭圆曲线版本的主密钥，将其放入易失对象，
-+并用作父密钥。当前内核代码只支持 0x81 MSO 形式。
-+
-+``pubkey`` 是 TPM2B_PRIVATE 的二进制表示，不包含起始的 TPM2B 头；该头可
-+根据 ASN.1 八位字节字符串的长度重建。
-+
-+``privkey`` 是 TPM2B_PUBLIC 的二进制表示，不包含起始的 TPM2B 头；该头可
-+根据 ASN.1 八位字节字符串的长度重建。
-+
-+DCP 数据块格式
-+--------------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_dcp.c
-+   :doc: dcp blob format
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_dcp.c
-+   :identifiers: struct dcp_blob_fmt
+rbd_unlock() no longer releases the header lock, and 
+__rbd_unregister_watch() only cancels the watch on the client side. So 
+after "full-force" the exclusive lock stays on the image, held by the 
+address of the shared ceph_client, and this also happens when the 
+cluster is healthy. Once the watch times out, the next client to take 
+the lock treats that address as a dead owner and blocklists it. Every 
+other mapping on the same client dies with it, which goes against 
+"without affecting other devices sharing the same rbd_client" in the 
+changelog.
 
+Test (healthy cluster; images A and B mapped through one client; both
+written; then "<A> full-force"):
+- "rbd lock ls A" still shows the lock of the client and "rbd status A"
+   still shows its watcher; the watcher goes away after
+   osd_client_watch_timeout;
+- a librbd client then takes A's exclusive lock: the kernel client's
+   address shows up in "osd blocklist ls", B logs "encountered watch error:
+   -107", and a direct write to B fails with EIO;
+- instead of librbd, mapping A again on the same host: krbd logs 
+"breaking header lock owned by client4681" (its own client), blocklists 
+itself, and the map fails with ESHUTDOWN; B fails the same way;
+- the same sequences with "force" on the base kernel: no lock or watcher
+   left, nothing blocklisted, B keeps working, and A maps again fine.
+
+Is this intended when the cluster is reachable? If it is, the ABI text
+needs to say that "full-force" leaves the image locked and that the next
+lock owner will blocklist the whole client, including the other devices
+mapped through it.
+
+ > -	if (force) {
+ > -		/*
+ > -		 * Prevent new IO from being queued and wait for existing
+ > -		 * IO to complete/fail.
+ > -		 */
+ > -		unsigned int memflags = blk_mq_freeze_queue(rbd_dev->disk->queue);
+[...]
+ > +	if (full_force)
+ > +		rbd_dev_abort(rbd_dev);
+ > +
+ > +	if (force)
+ >  		blk_mark_disk_dead(rbd_dev->disk);
+ > -		blk_mq_unfreeze_queue(rbd_dev->disk->queue, memflags);
+ > -	}
+
+This changes plain "force" as well. full-force does not need it: I put 
+the freeze/unfreeze back on top of your patch and reran every full-force 
+case above (cluster down with I/O, rescue of a hung force remove and of 
+a hung plain remove, a second device on the same client, a healthy 
+cluster, clone reads, a blocklist command in flight). All of them still 
+returned within 0.3s with no KASAN or lockdep report, because 
+rbd_dev_abort() runs before the freeze, so the freeze does not wait. If 
+dropping the freeze for "force" is wanted, please do it in a separate 
+patch with its own reason.
+
+Minor: the patch adds the libceph abort context API and the rbd user of 
+it together, and it also changes the error path of ceph_osdc_unwatch() 
+(from Alex's v1 comment), which is independent of full-force. Splitting 
+it into a libceph patch, the ceph_osdc_unwatch() fix and the rbd patch 
+would make it easier to review.
+
+Thanks,
+- Xiubo
