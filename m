@@ -1,65 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843590;
-	b=4iFhxqIt4wj3+9zKByZnRpDGaJHyi1Dq3QndfjO6/t9KlLtNZFY3S7TyA4MA1nSD0k3d
-	 YKEG/BZoAoxmXL7le+30OIiHEcGPOpddjQgpCvYwWcHjsABBZ6nb2QKc1LJybtQ1OuYVO
-	 eA/OP0P6YnAnOIpu3zS/auC8aAe0IOkA3W+/nM2F+Loe5wEvAbYkBC2D5Q87o1+u7pyxv
-	 fgiEkbRZtlY1K173iNSexjIvtk7TiZ45d0977WRXeGm7aXpjvoeoLbL8rXl9XIGQ/AM5K
-	 yfXWvPANgi8a5LnUt0F60j6sWHJRaU6sb3RX984Da1/ImrmBYDGKMzYfxqhjVSJLrtw==
+	t=1797843596;
+	b=lrqPSx9ui3lhMKDg5Xpwz8ik8lTJJDRZR9am6r2koqcoGqvPBHukghJoGDeDg+yIhOGp
+	 IgOV1lV0CJ4htDEROVWAn/GegEzLTFWo4EAyIVCRkhes0OOkWeKGSHFx+2qvlfKFXfnRd
+	 65bAgoZhQDGPAkZ7Pzk8U7gvbptTUjud+NjP4hqFPSkywRszZSaXuKUl8ZMQOLXWxvEbp
+	 iIIH3IWayQIxZuA9Yojb/EFBTfEWI5nLOQsvdrrqVGsFyLnmGOTm5NFrdrc8/HBDE0dM9
+	 ODhdA204sFXcXJsgi2rPg2x3RlhJ+4f+b8WoDge/ckYxtj8h6Ml7YfrLVqAWSRZV+Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843596;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PLZ+9T2RDa6XJrFj5/QrMjxEq79hIj2e+8foIBhMbuw=;
-	b=svMVB7ZjEsiK09QA0+g4Vf0F3Y21mrj71hgJ7xj0MmCfVUQ5vPZoAnp1D51Tokvqx5+V
-	 mRPx1NYOhjTHWkw5CAiqtKAyWPaU8uPPLt9hYNnAHHWkpx+wIt/CGOyDP/VinvwTMF0jv
-	 yay30vskBnbr9vU56007iypxFQyu72sbuh/rvFcyWl3+Sj5KEdFdZWq94w7hFv6oHi4NE
-	 scxM8cXn1D3ONwStqymAnoQeSVfoMPKk8Q6kkRmndVYYQRBY2J/U9NyYljuuL7hyoGjvP
-	 85iTDuvOjq1XJ3EhyBneGpLV3SChpGKD6P0JArP+Uudo3xkzyHA9rgEtUo26rM+fTXw==
+	bh=UehP0hl1VoqKCPuicOYu/Vv721F3cgv8KtaAHI4fknk=;
+	b=seA/SpL6iR7EeHVfQo3AFE4MmkWuLguhOdj3/yqxkcDVB1R4NvtWQ9Cyu+7IIczAcVLq
+	 IoW15ss7i4XKLbvczNatQ5eh/hdoN1/NZ8bzsyNomKZfRWQGgkXN6d4o1lWajZZ5DU6RP
+	 XP8/p6DNhWNTVGkoi1ITLdOp8NvYetnBwYCTn0ElQ2bTGkaWq32gSh8Svd3aFmKqdnIdo
+	 wke5LUpDJ8WMc0L50raNFFhGTeSdpC2UrMs32yMblbse6kxHnzWhezjGFHaT73mypKNWr
+	 Q3sLC9UzcyLu82yTH6yYNa1TKKIM6LqiD6uz6fJGD7ju2xLUUXPd8EdWHU0jmMcVo5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PxlnwppU;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PMJ8eCen;
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC27A606A334;
-	Mon, 21 Dec 2026 08:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC27A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3DB606A335;
+	Mon, 21 Dec 2026 08:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3DB606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PxlnwppU
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PMJ8eCen
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797843586; bh=PLZ+9T2RDa6XJrFj5/QrMjxEq79hIj2e+8foIBhMbuw=;
+	t=1797843593; bh=UehP0hl1VoqKCPuicOYu/Vv721F3cgv8KtaAHI4fknk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PxlnwppUSXqY2hVid1uGZd9or3qh6/K+pd+6hWR9D4bjnwJKs7oqHaJJHssXzDrE9
-	 S6ZC3Txw+6ug8lbQKaHwV5jTuJU+uDBWKSTiNkJpPgSH/zP17AY45H8hMki023SNXU
-	 qBhAOQlAWtAwWSCYiQORZM2xxqyhVGYBZT4pf8iI=
+	b=PMJ8eCena2/7AY2a9xZnpCQ2dI3xHY030fGJAarW4JHZnikNH+B+pYxFUdb+WDt+Z
+	 09EDrIjLB8cuDXh1iIN66gODYXnKcoj0cUsKhLo8astiOCCcxnqZyYuGgH1ORnp9an
+	 kVIj8xsA4ZbwQ1odI5aAB4CeTcrhKqH7Q5i6aQzY=
 Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id EE92E2D6; Mon, 21 Dec 2026 16:59:41 +0800
-X-QQ-mid: xmsmtpt1797843581tmyvm0k3g
-Message-ID: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJcREJkrvuUFBOlbwsvwsWGA2G+Qdh5fuY5IW19CakFzim1okYld
-	 f9Y9U9zidkghJmQzyZhDPTlugbkIgniOIKHripE+YMgwXX8+5scw7E9JE2flrjH/V1z4ZJAOGpca
-	 s8pxl2nW7NoPEdxsdb1YoxMGrwiW7wMHdaAPOeUU5pp+lrJ6IpE+Wn7QYY28Vf4YiEW4LIYAs5VU
-	 7O6gAt7PN14wiIalbMXVVvx6pXBrW6EYO/Hse8c0Ip1qhHqQdaVOfVtA3Ej0FE7HvoS15bl5690o
-	 2REx8J5NUnUasYGF+JHY3s2xwsqsmfYWVeSWBXwhBfenxZx8BO7T2S44sHFpEfipJgfy8Af7v7WS
-	 KP0TU0LiVt5n/CLdQczG2cEFm6qVyq1Vc8GCHiYh1MNoEA5Ap9n1VGTVbtat2CG37wsyaacU3gsO
-	 joM4UX7RurYLHffg4XW60chYMYKqbKRQzHR3AuAWlGPEFVKLWkHKZPZiBaQvUMLwrykRVBfpiMXP
-	 iwj9NnzrW9QaiTvxgSUvzcUkX9zJyaHLB8BXrCwWxsqsYpNP6qjld8c6cXHj+oIVS5isZuBEpa89
-	 +qtHI1kW8pNpimiXKVTxZYQkFh/tTA27/fVlHXbcbCJTldYGTwcrKVApozE/+K9919kwNvAYlsgU
-	 SJ6zRAMV39rl+nJdByF6IQtOfsY2gZm7M1WPn+6ifGc8l3Dtnd5CeJAbxZ4+/rroLv4ncjLqgNo6
-	 9jUagP4Tx4FW3m5oqBSVTLwoAmGhBD5qicfipK7ExcGiBaeaG+FBfojj9mzHRGjRuau8oge1JPtB
-	 K5FDx7pmq7hl1uz602otD+ccMrxvErAVkSNBJYvYH6LXmHPY4if4RV2Eph8P6vkChmJXrJn8D6rr
-	 YatNaPkK6ftYuCTvxhgOtLh9JXASGcNYrCHwQZk/++dqGKBzffw+r89TPTKYjdUxT4TJhWem6unc
-	 9KTgVFKqZawHwkBKPs+lxHt1foWtmXNL1yXhL7rDS53jfKS34957wG+UjFjVIOhn7oncEOmMW+KF
-	 8Pvgi2pp7/IXBTxrgAPDAlUcySu4aa8QSY5Z+mLjENJUdstxXNCpC6prSdujKgzhiUjnsVRg==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id EF090C14; Mon, 21 Dec 2026 16:59:48 +0800
+X-QQ-mid: xmsmtpt1797843588tc4uw9zva
+Message-ID: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
+X-QQ-XMAILINFO: MOnz+xTS1+9i0PqINEHPEkjpY8KjOMz+Q2LbxAh7s1pTvHuZyYrePJYm/kcQNc
+	 K90ju2XL4aWkDyJ3N/rRED6SptkzALcdBge78hmE7ceXIHXy6gY0KGBDuNggnCMcRzEgSOxSUS1j
+	 4A6ej1+6G/uOr4l7uDH+/dRQ0m4/tYMovBZP8+Xkv6KeRVqXLAOe5/4+4MQIp06KFmSQBpZTZ4lD
+	 pnmZBVpvyNVM0D+9qEZjfpWJABw9R/3eQHazGMaRsBTkbT1hOnndhtftel/GohLrBZmiFlFqlex2
+	 bWWsmxnB5YZlCm5ZLAvERUsMfunot5jyIPlB6V4HKN70+9jHmNAxaBbKlSw7ebGLpOAhxLHnLLUv
+	 AAbJL2elMKoT5IK4GKJX8EaZnvTkgj54eJSvQEsOpO2U5bGxXSqkMKKXv0tTruSYc/yv0Q9QWrmx
+	 xYzjfgJ3eZ15BTBD1QVpnQbuY5cELboQKGH1VAFDzdIR2CVIrpt7cEO3IdXoQ59JWSaUQAwM5IeO
+	 XsCcMjyWVO/+nPc7wKaL5Ys6ZDekwMmKO4lmyI3ElEfnAdTmkqMlm+4m5x8Qp/TEll3Mjgqz7elv
+	 aqPkUHXQlU8VA7jpJ4vHOosmc/mVOxmNLF9soGapNclP8tgbuWJ8Br+0cMOWn3yzQ/pD3W2JHDkd
+	 YFdgjL8UKLTPGAeESMMrxxh5NItaUsXlKfy0wACgWVypGpJ8NgAr7ipdJFelQag/wBl6htjSTwzz
+	 kSr7KatT1XrDpt9hMkh2VjN13iht38wo5/d0pQLc7QYLPXDcGGvCpVlySpJ55qva9QoTvWQaLPct
+	 Uql+TVzuWSkg7hYyQ0UJyR56eBA37oF15nopYGILphRax1GBAgVRbaGiHPdxHQMvqyj6Ppta42Dy
+	 vglcrNIzx8sw27Zhk6iG3hYuM57GzZCgr5ZO7MHKCUClRjCB52um9QqM4h+l4M8IlpPiYVJBCGDf
+	 M6HWZP7JZWNAqEQ+AQwvnszns612vqPkKgQ2/1RRwKHA7RrI98LTvUOk14X5Y8kbYPXHHIq+Jaxu
+	 ILIJeSJMZ193JZC8gbHbXDv9CqXZ0i8LbDo7GQUOSvEuYwnbI/N6q3iH7zmZn6NwspamW8+TpIha
+	 R5lHFFLL4rMIsnehs=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 From: Yunzhi Ke <1578597627@qq.com>
 To: Andrea Mayer <andrea.mayer@uniroma2.it>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -73,23 +74,13 @@ Cc: Simon Horman <horms@kernel.org>,
 	Stefano Salsano <stefano.salsano@uniroma2.it>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	bpf@vger.kernel.org
-Subject: [PATCH net v2 1/3] seg6: reject malformed SRH during decapsulation
-Date: Mon, 21 Dec 2026 16:59:37 +0800
-X-OQ-MSGID: <20261221085938.1055-1-1578597627@qq.com>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net v2 2/3] seg6: enforce seg6_require_hmac on decapsulation without SRH
+Date: Mon, 21 Dec 2026 16:59:45 +0800
+X-OQ-MSGID: <20261221085945.389-1-1578597627@qq.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
 References: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
@@ -104,33 +95,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-seg6_get_srh() returns NULL both when the packet carries no Routing Header
-and when a Routing Header is present but cannot be parsed or validated
-(truncated SRH, seg6_validate_srh() failure, ...).
+When seg6_require_hmac is set to 1, a node must not decapsulate an SRv6
+packet unless it carries a valid HMAC TLV. However, a packet without any
+Routing Header was decapsulated without any check: the sysctl was only
+consulted by seg6_hmac_validate_skb(), which was skipped when the SRH
+pointer was NULL. Omitting the SRH therefore bypassed the mandatory HMAC
+policy.
 
-decap_and_validate() treats NULL as "no SRH" and continues with the
-decapsulation, so a malformed SRH with Segments Left > Last Entry+1 is
-decapsulated instead of being dropped, bypassing both the Segments Left
-check and the HMAC validation required by seg6_require_hmac.
+Make seg6_hmac_validate_skb() accept a NULL srh (no HMAC TLV can be
+present) and call it unconditionally from decap_and_validate(). With
+seg6_require_hmac > 0 this rejects all packets without a valid HMAC TLV,
+including SRH-less packets and reduced encapsulation, at every decap
+behavior that uses decap_and_validate(): End.DX2, End.DX4, End.DX6,
+End.DT4, End.DT6 and End.DT46. With the default value 0 the previous
+behaviour is preserved (no SRH is accepted), and -1 still ignores HMAC.
 
-Return an error pointer from seg6_get_srh() when a Routing Header was
-found but is invalid, while keeping NULL for:
+Update Documentation/networking/seg6-sysctl.rst to describe the new
+meaning of the sysctl.
 
-  - -ENOENT: no Routing Header at all;
-  - a Routing Header whose type is not 4 and whose Segments Left is 0:
-    RFC 8200 section 4.4 requires such an unrecognized Routing Type to be
-    ignored, so it is treated exactly like "no SRH".
-
-A non-type-4 Routing Header with a non-zero Segments Left, a truncated
-SRH and any seg6_validate_srh() failure return ERR_PTR(-EINVAL). Other
-negative ipv6_find_hdr() errors (for example -EBADMSG on a malformed
-extension header chain) are propagated as ERR_PTR(ret).
-
-Update the callers (decap_and_validate, get_and_validate_srh,
-end_flv8986_core, seg6_icmp_srh and the BPF LWT seg6 helper in
-net/core/filter.c) to drop or ignore error pointers. seg6_icmp_srh()
-still ignores a non-type-4 Routing Header because it treats an error
-pointer as "no valid SRH", preserving the previous behaviour.
+Note that the RFC 8986 End flavors path does not need a separate check:
+SEG6_LOCAL_PKTINFO_NOHDR has no entry in flv8986_act_tbl, so it already
+reaches the default drop.
 
 This fix was developed with AI assistance (DeepSeek
 deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
@@ -141,111 +126,49 @@ v7.4-rc7.  Reproducing the issue does not require any kernel modification.
 Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
 Signed-off-by: Yunzhi Ke <1578597627@qq.com>
 ---
- net/core/filter.c     |  2 ++
- net/ipv6/seg6.c       | 21 +++++++++++++++------
- net/ipv6/seg6_local.c |  8 +++++++-
- 3 files changed, 24 insertions(+), 7 deletions(-)
+ Documentation/networking/seg6-sysctl.rst | 3 ++-
+ net/ipv6/seg6_hmac.c                     | 2 +-
+ net/ipv6/seg6_local.c                    | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b710..9d122366f 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -7128,6 +7128,8 @@ static void bpf_update_srh_state(struct sk_buff *skb)
+diff --git a/Documentation/networking/seg6-sysctl.rst b/Documentation/networking/seg6-sysctl.rst
+index 1b6af4779..7fade1ea5 100644
+--- a/Documentation/networking/seg6-sysctl.rst
++++ b/Documentation/networking/seg6-sysctl.rst
+@@ -21,7 +21,8 @@ seg6_require_hmac - INTEGER
  
- 	/* Behind a decapsulation this is a header that nobody has looked at */
- 	srh_state->srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh_state->srh))
-+		srh_state->srh = NULL;
- 	if (srh_state->srh) {
- 		srh_state->hdrlen = srh_state->srh->hdrlen << 3;
- 		srh_state->valid = true;
-diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
-index 8c2b156c2..dd45a333f 100644
---- a/net/ipv6/seg6.c
-+++ b/net/ipv6/seg6.c
-@@ -79,28 +79,37 @@ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
- struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags)
- {
- 	struct ipv6_sr_hdr *srh;
--	int len, srhoff = 0;
-+	int len, ret, srhoff = 0;
+ 	* -1 - Ignore HMAC field
+ 	* 0 - Accept SR packets without HMAC, validate SR packets with HMAC
+-	* 1 - Drop SR packets without HMAC, validate SR packets with HMAC
++	* 1 - Drop packets without a valid HMAC TLV (including packets
++	      without an SRH) and validate SR packets with HMAC
  
--	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags) < 0)
-+	ret = ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags);
-+	if (ret == -ENOENT)
- 		return NULL;
-+	if (ret < 0)
-+		return ERR_PTR(ret);
+ 	Default is 0.
  
- 	if (!pskb_may_pull(skb, srhoff + sizeof(*srh)))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
- 
- 	len = (srh->hdrlen + 1) << 3;
- 
- 	if (!pskb_may_pull(skb, srhoff + len))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	/* note that pskb_may_pull may change pointers in header;
- 	 * for this reason it is necessary to reload them when needed.
- 	 */
- 	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
- 
-+	/* An unrecognized Routing Type with SL == 0 must be ignored
-+	 * (RFC 8200 section 4.4); a non-zero SL is an error.
-+	 */
-+	if (srh->type != IPV6_SRCRT_TYPE_4)
-+		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
-+
- 	if (!seg6_validate_srh(srh, len, true))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	return srh;
- }
-@@ -121,7 +130,7 @@ void seg6_icmp_srh(struct sk_buff *skb, struct inet6_skb_parm *opt)
- 	skb_reset_network_header(skb);
- 
- 	srh = seg6_get_srh(skb, 0);
--	if (!srh)
-+	if (IS_ERR_OR_NULL(srh))
- 		goto out;
- 
- 	if (srh->type != IPV6_SRCRT_TYPE_4)
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index 27157a445..b76e98eff 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -232,7 +232,7 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
- 	struct ipv6_sr_hdr *srh;
- 
- 	srh = seg6_get_srh(skb, IP6_FH_F_SKIP_RH);
--	if (!srh)
-+	if (IS_ERR_OR_NULL(srh))
- 		return NULL;
- 
- 	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
-@@ -256,6 +256,8 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
- 	unsigned int off = 0;
- 
- 	srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh))
-+		return false;
- 	if (srh && srh->segments_left > 0)
+diff --git a/net/ipv6/seg6_hmac.c b/net/ipv6/seg6_hmac.c
+index bd2704d4c..ec20c5cb8 100644
+--- a/net/ipv6/seg6_hmac.c
++++ b/net/ipv6/seg6_hmac.c
+@@ -186,7 +186,7 @@ bool seg6_hmac_validate_skb(struct sk_buff *skb, struct ipv6_sr_hdr *srh)
+ 	if (!idev)
  		return false;
  
-@@ -859,6 +861,10 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- 	int srhoff;
+-	tlv = seg6_get_tlv_hmac(srh);
++	tlv = srh ? seg6_get_tlv_hmac(srh) : NULL;
  
- 	srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh)) {
-+		err = PTR_ERR(srh);
-+		goto drop;
-+	}
- 	srhoff = srh ? ((unsigned char *)srh - skb->data) : 0;
- 	pinfo = seg6_get_srh_pktinfo(srh);
+ 	require_hmac = READ_ONCE(idev->cnf.seg6_require_hmac);
+ 	/* mandatory check but no tlv */
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index b76e98eff..1124d34a9 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -262,7 +262,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+ 		return false;
+ 
  #ifdef CONFIG_IPV6_SEG6_HMAC
+-	if (srh && !seg6_hmac_validate_skb(skb, srh))
++	if (!seg6_hmac_validate_skb(skb, srh))
+ 		return false;
+ #endif
+ 
 
