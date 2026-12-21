@@ -1,112 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851345;
-	b=akLKrHJc6+mgAjf6x1wRy0BqvDg2IPFyKdNMR8vodsGVGS77sj/LDCME19iTTaN4A4pt
-	 3SUl+sH5WTKjo+KjTPDIV9We41mGx51ia07LcgWI5tnDFYKIEXEHNtYv2BVSAV39uwmov
-	 UH21HqHD1SDLPbovF+cBwgV0lhDZ/p1HRzmI/MdwRuMZyjOKpC0DQAxLL4YLIuwedrRmi
-	 AjAki/q0FiUegAfHZug20k3IJ7ulUbHI3RKxsihjCU2S4rdU/iWciEPT3qFFHV/6G86j7
-	 mqVusp2yiPWXUSj/G3s41NAGtTkMs5aLWRP+do0eO7qiYFupKZ3iLZ9/xi4kdQPbWOg==
+	t=1797851462;
+	b=uHAeQiojDw0tLp5N+mMd4XZyGZsj5EJn7vkaMvuU4LJEmQgqJZnBtre1JmWCE1AJWbGh
+	 bls7FGC+mGn/kJKD3YO/gqsgI413Ea/+lcAPuBd81PRxrkApgEtZWomJzAJgcS3dXCrRG
+	 +nCoUGdwGy2+AXupcErjH7JgQyR/kwkXIuHgXZ0F16FBUucRTOlKmS4uqbyDLwYy9FPCF
+	 NadmwNKG+KV8LX4no2lw3S24dmdYG1A47VJZdIIFWJK8cRoYB+YMQgQxwUhw4QmuxUsGw
+	 LkQX+ECPO6jW8mcSowVD0+iWHN7v5a/lKTWx55QxlF3gq3th7SHqSYKFUoB+BDgVciQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851345;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6PMIka8UrQc2xDZaGRUspPMWTLnfN8JUnjqPMJZ7syY=;
-	b=RJq3I6snfA9u5SjiAW3hcduKecb4QenQ/uRMoLaNyPj1sWwBJfOm7OhFzmYb99p2zu6C
-	 T/VwYOBmOMH5EAc1EG+uYwqlZmkDrhHEfscR4Jr4ZYP+uoAzm8EndsG91xGLGlKUjZLqI
-	 nkfULCg5FunRe2B57ZRSto0jhFiEYfhiZicK3zne3M3lRG6iXQNJl9PEIvKs2QRU0E8WU
-	 2D23lijerhTrvypfV/m8tlVKuzcb72i4wjwUZy8sccU3cqATuck3XKPXNRw9IDfTIlNLa
-	 ucLxDMr9UYIGJ+rRdktVC161nB9tbTg13uEpN/QRRWvdxEtsfeOPJOJDIStCnRpobuQ==
+	 Content-Transfer-Encoding;
+	bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
+	b=HZ4Uf18hnq1Lco9Dju0QAl4hhEV0krLaBEBqQ0r/0u8+fbLn8PiAXCKFByqPl5LmfnrR
+	 aBk4DH6+V2I124EXvjKRdA0p/ZgNn0xdWa8BBs9SUUWe87gkroNWN6raM0lI3eldQfRDD
+	 UrwL8H32hCvDPbJFtPACoQLUO/HvXWFZXRlLvg+FcIfaRHvuDL0MuVjU+isQJhJJt1PzS
+	 SzU2oZHMFAhdWDzNYGxLHLfO6zOD1lW2xxcC/CDKfeo5Gu4XA15I0fq4GaYMs9cXMBP/R
+	 D1jLPoCNoEx4Eet0aZb+Tg8zZgcqZ5W2fG32Ur8UvfASdfHcl/IfVYhTljhgtTp/UhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dHo+AEjK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gmFcNmeT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oZkhLjLA;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC34606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC34606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C69606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C69606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dHo+AEjK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gmFcNmeT
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9nbCM3015877
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:09:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6PMIka8UrQc2xDZaGRUspPMWTLnfN8JUnjqPMJZ7syY=; b=dHo+AEjKYst8pc+P
-	w55P0niDBQHHxfFBOHV0GwLJ69lfzHTGXgkeC3yvwuHcbHrz1tjey9ltbgJdLC4t
-	5d+kLGNQ7PA8I6f6RBnSqLK2aqA2a5qdLEMc43rHbirVmKJfc5RkEMJY6MA6lYVf
-	y7B0oP0NwJb1Pc8SJsCGu82uv8Bi6CV3ZKrnTpLK8RmX6BgozGFApsZm7JwIrvxs
-	AvjRC30kPczp7P3apWivcg2b2TyDMBJwVpkcze8OR3tZpt3jotWjPZ5pid2p2FAu
-	KHeXGjgmRLblHcAtbqlLG1PXPh1bPS5G5JOFhEQeqLNpbPZ8oVYjE3XkS48hvmuT
-	Yt1jdA==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy188xx8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:09:03 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9537116a6dfso40383685a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:09:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oZkhLjLA
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c56c646b924so351442066b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:11:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797851343; x=1798456143; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1797851460; x=1798456260; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6PMIka8UrQc2xDZaGRUspPMWTLnfN8JUnjqPMJZ7syY=;
-        b=gmFcNmeTE/42Ov0Mc7tV7pfGIp13huGq4bbu0Bpg42wtxtQ4Y7vMJs4uI1pnDg6hGw
-         EFv0O4I7EDjdZlprFJ60Witk98omk3R0ktJbDyDvGM+d2y8IWRVwAztL6AhwFex7ii0h
-         gUo1X78SSzLn0a50ib8YVlgNZyMgTyMVvLPn9jhMhq0xYbeqLX+XzexFsK88OuVIcoHS
-         BpgTXs6K+2Uy/uFjHvjhsILgAjF2KYb/c5ugJrk5wF2iKbE1/ISa3o5XHq6PLVuA1tZW
-         EEOUxdvFSI9UNC3pbvJx88v3dY9QT0Yge63qGhijvAatcb6xNbI3ThCxa6YQVsjZF2rO
-         fLLw==
+        bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
+        b=oZkhLjLAHvGkCX4if0L1C2oDwqE5J+jMCf7UBgEv0gtm04MiyRck3zXCsfElA3b61I
+         oBUmopjqnejdKcQioNcTzEKc5QVN2simUaUZ3MR3WfghKKlmgidunP8YyDYYu3L+sLGP
+         018wv+mY93H7Ag/Jk4JpyBSqGUYpsvMkRwvntEIm92I//rC4IFlwBEY+oEk0l05NTssq
+         VjMYurEfJFU9NfKMDLShaLABKJkJwE27X66SNMPlMzxTK7vVWIiaIHlLhXqQYCDsdal3
+         buhlQXdGYAeR7r9JK1HEq9dbxRP7aymIDuKkpyCyl5w76CcSAcSdDWnXoOOVRRAUn9Xg
+         nUaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797851343; x=1798456143;
+        d=1e100.net; s=20260707; t=1797851460; x=1798456260;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6PMIka8UrQc2xDZaGRUspPMWTLnfN8JUnjqPMJZ7syY=;
-        b=AULxxWl+vngkulWB6ixO1eQYB7Ke+eWGRXHStu3+RVCHToHAPPr7of9bg7AX63e7tv
-         nYxAMadD5Pe+dml1VPF1nlaJHeOZKnK+GMEtp3aeRi0cNWKiwMSZN/lq7/nglWJyYL81
-         Odr0S88bPzZ8VP+VrzxvXXErj3zcalAGohuxit1W1OVeCFwArA0u+bbYqXg+LOs5xlw+
-         7PoQl0rkZy6jFLang57ktxuGfYvGDJjUncu01E65KDRHArzq7VQnxo/7pjkwT0x35o7W
-         plC1wxq5nGOIXN3Z5VN5775LRXKcBo9XsvjSobKiBOAX9W5q7zlnTeTcHUoLvfBU51zZ
-         2SPg==
-X-Forwarded-Encrypted: i=1; AL+hErG6RicGk6ocyra+ciuJut3kX4qDH29JcN6QAWGxQpFYcj6C1/DgQukDacVXqN39CAE1JvwG4ECCB2j3gJM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWkfNmO06yUtxJggjmm5C99wbcsokMz5ofbpGOkgLD+JyYEcVc
-	I1BT9Mb7GTujbt2xR5hlp5fmVbOyPhfqhUhoDrO8Ud0D/hHJjbESW74Z0n6TmOc82aTN3yFKkBE
-	qqEIc/1ySfRJmcSom1k3IWLMJjYiFzASKF24Q+6SNWUhgJycfCLGSl77yDR0eKNpl8SM=
-X-Gm-Gg: AZFdTZcQ5FKqnxVil9WOvmnWkTDj4was7Ik+BBZw2equmIwu39jw59SFdepatMdCuk4
-	/MWuVB8yAykaXtPXykwrS6ey3/cQyGb/P0iQpzCWDL4a7WGOiPGoBmkiYOKDe5mQi4PYCvXFcK1
-	aQ60UF0ZmzKj9YIDVsrIYAAq0JjogtZ4Ja2V9ADrqM+bx35ZwuJbjJOqc07KhXNG2wfK2KMd+0O
-	KkQfzw40VEm+NfWKbhBk9xhECq3aeYat2Nkt3H5NNgva4z3DWPtheZfhNl/VNQNNcz65Pmjtklf
-	qw1NyCQWOX1DbitIUmxnQqNKjKCteeHhvBFPQPyr+BXYwfgL26mm9azkJCrehIJ54mVH6Y1B74k
-	WOaHzkHGrgYVAIBWW98sFAbisMe9nRTUP4/q2FlgFjPFI8/I5DjMmmG9l6XHc3gT0a3m6xw2H/J
-	FipY7xHg==
-X-Received: by 2002:a05:622a:2606:b0:560:7707:e7fd with SMTP id d75a77b69052e-5607707e8c9mr96140911cf.1.1797851342737;
-        Mon, 21 Dec 2026 03:09:02 -0800 (PST)
-X-Received: by 2002:a05:622a:2606:b0:560:7707:e7fd with SMTP id d75a77b69052e-5607707e8c9mr96140421cf.1.1797851342238;
-        Mon, 21 Dec 2026 03:09:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f33b6sm164818066b.46.2026.12.21.03.08.57
+        bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
+        b=cno0HJZnFVf3p/DmXY0vnMB/LC9lsERjf2wWP1BlPVG4nrdyz8r3yFdSfYyLxPRkML
+         /XePbuImuEd5r28Yp5vqASbWgVp2NiwGdSv40kzD2cbafUxV8D9dwLyCFwqXZ7RZ1HKY
+         K7V14/ep9oZE1XO/WWOi4UAYEYvXHBsmospJuD/hTOqHXBN90B/bNJFBYcEsQVDmnn37
+         CpbkKewVOOFDBZ3wsNEXpFFSIamuGHeT+xcbzgeR//gqr/CBXDJkbE2akNuIVgk5ADar
+         Zasqwcm3aVtSPpmySh/CVGW3XUq6Ra2lc261CF9mrx3MBALMKbS5UsCtq7WtVKQdHjJO
+         ngSg==
+X-Forwarded-Encrypted: i=1; AL+hErGZA7w8gDr35K1r6RMg6fnn4OhZWViALmbGqX0Avtl0viG65Do01p6/IgOyCs+FlajGGe3YIrm0Mc7P9/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUk7W+DEvt5FE2ta4x+qRHvcNlGPOKuTKiZzijGsY9tH5O2ibC
+	nXAKlCSsca+Q4VK7Gw3FrUG9cb6wl3B+UphkruFuCIGD+QLUnYmU/XqjAOXJNXgcgyM=
+X-Gm-Gg: AZFdTZddO2DVywP5krXat/SdcUem0CKEpyOHCjCX3sYGQvt8Va/SEo6f0cpP3qMCx3J
+	bkLnqVbQeCakCEXLoQ0aiqfHIr2pgKoP2/uMbabig3y+0yRhm74V22+vpsGliZZmHyLhQ8hI5ec
+	G+opiufD+9az2OFs6HtMBvDZaTaX76/lGP554x5pWthyNVea+T8K6NH83st7ASmwf5nU0XZqaj7
+	yo5JCVs1bs5YbD7J1w67p+0xPqEXG14/0qS9usImGnHAj2kTPDndnHRTajXKl0wIQLIEn3fAcu8
+	iEUHtyRLjoztzqfFAEcNZqAq+mV5cwABaKh2eUgZ7zpr2IQL2kxj39YaS6c6I8pWH3/fPCUhJWw
+	auXYxKXSBYray5i29VY43EyakyBGehq9Ubp9uHiO12uungnKyjH7beN/5EMfIP77J4AFEzkOlTq
+	ij7D84jkS4WSvVZJYCqTlVQJtUjKNQYpTobY+BmbE8GlU0G0V9jCcUKLrIlvf8mskiT862518js
+	6fSVys+7W3dYkl5calTDQ1wHUYMcq0uFPDFprg24MSKVAM4fdZ32Muah1/BZEQTx+d3unzllBse
+	+qXBOBYzLgBQ8ttB80ucLriSQ28SiUruungTuQyvS4NSnx31lDU3r0fyL8torSR+dAtvGVwAzR6
+	G2GD1RpAa0JtBQifNyzQcc3UoMAYE0dPKbiH7rKu7ydrr2JguodKwxicn/Jd+A9JQAejEPnlCD8
+	MzcEdKzso=
+X-Received: by 2002:a17:906:8e17:b0:c50:5d6f:df2 with SMTP id a640c23a62f3a-c599c7693dcmr430935066b.45.1797851460052;
+        Mon, 21 Dec 2026 03:11:00 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098690sm5299695b3a.2.2026.12.21.03.10.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 03:09:01 -0800 (PST)
-Message-ID: <5e7407ee-c6ae-455e-8d11-507c29b7b31d@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 12:08:56 +0100
+        Mon, 21 Dec 2026 03:10:59 -0800 (PST)
+Message-ID: <3a3b6606-c3c9-4d47-9b28-a970c1f7ff58@clyso.com>
+Date: Mon, 21 Dec 2026 12:10:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,77 +95,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sm6125: Add cluster idle states
-To: Majid Hajiheidari <majidhhdri@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?=
- <barnabas.czeman@mainlining.org>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261217161628.18833-1-majidhhdri@gmail.com>
+Subject: Re: [PATCH 0/4] ceph: fixes for session teardown and request resend
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+ <20261218161629.4034173-1-amarkuze@redhat.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217161628.18833-1-majidhhdri@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261218161629.4034173-1-amarkuze@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: pwn6bFGsILknMvP5lafaWPU0CwYJI4fw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX1DGtPVUl12Nr
- S/rMrupRNock3BnyYXyn5t5yA1PtmsS/hIRHPVwKze4YqHMI7Xi80HiMe2VYda+qw1i+GfahU+x
- DSXgRJ1QzyFWU0rdVIPxaoCbKxq/Aas=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b2908cf cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=R9IUsA5V4peNe__WlN8A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: pwn6bFGsILknMvP5lafaWPU0CwYJI4fw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfXzej0rYJzSjWl
- 6N+0sdMuc3jrE2WZ+dWE4hxeb7PW7j4pnidcoPVv6boV1JfeviFX5FnUJaDoYtDQL8nqc0rbo9H
- yF3DEj/+d5pVLgHg6S8tKFV8LSIKIJexrLY9LuY8xIBNxkdSQvP64BDq0SBQRlgqrTv3+nxQss2
- cCL54KmsGnySOI64SvYaeC4pLuiRLgnakO+gcOhVLsEDDguc+vdpjFVqrCSwMnpXCrzzZaHqJpy
- 6bXhnXqzVpqyhYZ0ZA7XKvGf70FG691NuR77iqZxtKIuXvIv8ZW9eLSZniWCXcjdRU8Hyy5UUhK
- xT7vS4/HZz3nKJprRQUlDPLkii2Be3RDLA2kT50nyc5nho3l8FDMNhJuWpZ5FBxjs78vF/anc/5
- nLBxshjdUXTKvXGNJL6vqnkg1ISNXh1vhq9HH5axk/sfvNVGJwigjsoYgvfyfV7QdTBFp9njdbM
- 5odzMfNMkt9r/X/Ttdw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210029
 
-On 12/17/26 5:16 PM, Majid Hajiheidari wrote:
-> Switch SM6125 CPUs to hierarchical PSCI power domains so the last active
-> CPU in each cluster can request L2 GDHS or L2 power collapse in OSI mode.
-> 
-> Downstream trinket-pm.dtsi specifies CPU mode 3, cluster mode 2 for L2
-> GDHS, and cluster mode 4 for L2 power collapse. With the cluster mode
-> shifted by four bits and affinity level 1, these give PSCI suspend
-> parameters 0x41000023 and 0x41000043 (matching agatti.dtsi for L2 power
-> collapse). Latency and min-residency values come from trinket-pm.dtsi
-> (matching sm6115.dtsi).
+Hi Alex,
 
-SM6115 and agatti are an unrelated and misguiding mention,
-they're different SoCs.
+Thanks.  Both points reproduced here (KASAN kernel, two active MDSs plus 
+two standbys); v2 addresses them.
 
-> System power collapse (0x42000343) is left out for now, as it requires
-> RPM notification through MPM, which is not yet described for SM6125.
-> 
-> Tested on a Xiaomi Mi A3 (laurel-sprout) running a 7.3.3-based kernel:
-> PSCI initializes the CPU PM domains in OSI mode, and pm_genpd idle_states
-> confirms usage and residency counters incrementing for both states on
-> both clusters.
+ > In 3/4, handle_forward() drops mdsc->mutex before logging
+ > req->r_session->s_mds on a session mismatch. A reset can move the
+ > request to a new session while the old forward is in dispatch. The
+ > request reference doesn't pin that new session against another reset,
+ > so the debug print can dereference freed memory. Please move the
+ > doutc() before the unlock, as handle_reply() does for a mismatch.
 
-This is theoretically good, but it's implicit that you tested this
-unless you said otherwise and it doesn't help that you tested on a
-kernel that's much older than linux-next (which is now tracking
-what will be v7.5)
+Right, fixed: v2 logs the mismatch before it drops mdsc->mutex.  This
+was the only req->r_session dereference the series adds after an
+unlock.
 
-Konrad
+ > The closed-session case you mention in 4/4 can still leave the syscall
+ > waiting even after the peer responds. If CLOSE aborts a request waiting
+ > for a remote xlock, request_start() drops the same-rank retry while the
+ > old request is still active. The lock ack then lets the MDS clean up
+ > the aborted request without replying to either attempt.
+ >
+ > Please pair 4/4 with an MDS fix that queues the retry until the
+ > detached, aborted request finishes, and document that dependency in
+ > the resend patch.
+
+Agreed.  The MDS fix, "mds: run a retried client request once its
+aborted attempt is gone", queues the retry on the aborted request's
+waiting_for_finish and dispatches it once that request is cleaned up.
+The aborted attempt never got all its locks, so the operation cannot
+run twice.  I'll post it as a ceph PR; 4/4 now documents the
+dependency.  With a cross-rank rename whose peer rank was stopped
+during the reset, mv hung without the fix and returned 0 with it.
+
+One case is left, and 4/4 says so: if the session closes after the
+peer prepare was sent, request_kill() detaches the request without
+aborting it, so it completes without a reply and the retry is dropped.
+Queueing the retry would run the request twice there; that needs its
+own MDS change.
+
+Other changes in v2, from going over the series again:
+
+- Patch 1 also covers a session torn down while handle_cap_export(),
+   check_new_map() or an OPEN waited for s_mutex (KASAN use-after-free
+   in __cap_is_valid() and ceph_kick_flushing_caps(), or a CLOSED
+   session marked OPEN or RESTARTING again).
+- Patch 2 needs a second MDS fix, "mds: don't assert on a retried
+   create that opened an existing file": a resent O_CREAT open of an
+   existing file hits ceph_assert(created != inodeno_t()).  ceph-fuse
+   can hit it today.
+- 3/4 sets the cap ttl before it handles the replies it kept from
+   before the open.
+- 4/4 doesn't pin a resend to a stopping rank that closed the session
+   by itself, since it drops a new session open; a reset still keeps
+   the hint.
+- New patch 5: drop a session message or reply that comes after the
+   session was torn down (BUG_ON() in __unregister_session() on a
+   CLOSE, or sync(2) stuck on an unsafe reply).
+- New patch 6: take the MDS's message count on the first open of a
+   session; otherwise the MDS dropped our close ("old push seq 41 <
+   126").
+
+Each fix was tested with an injected delay that opens its window,
+against a control without the fix.  A 15-minute stress run (fsstress
+on two mounts, session resets, MDS failovers and pin flips) completed
+every request; without the series it hit "got corrupt reply" and tasks
+stuck in D state.
+
+Thanks,
+Xiubo
