@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873288;
-	b=VeLyN6CjQn04aCulb3QCvOXxBEeCpaS4r99++ZL5vf1W6Pp0HWEU6IrA3VZGo91SyehM
-	 USwSsKbSeUecWkjtAc21Is1LCG78h2ZJFU6g48tIIhXD0WaW2qM4N/7D2cpj5JZq2/H/O
-	 7LXblzAB+oiL5Mq3NJOeIbmGtO7l8+gWjsA5OOVI2e9xfO/GNBht4mt0QF7ZaUGg3GSNp
-	 okq4Y5i15/MhiNH50CWPkBM0LayWF2T6W33hXp5do+RbQ3uKzxj6xmXpUCb1Wb8HOOF9R
-	 jzl+lvknTjnieC8BOg0Ko+ODBg7Ny7/+3LClMEGTP/F6o2xtS486W+IO6XZxtP9zKvg==
+	t=1797873281;
+	b=tIPpSnH4FktK13+c1SIeo7L2fvQC8QmtftHpAKSC6LpiMZRzhyx5Ba/Dr9SMtbHEEhXF
+	 itDkhufCZuze4kjPewImOmHdNfD8FR0Vq0lI+b2B/YQK42rnDKtCHmB39+irB3fLUHM6S
+	 x4En2IBIREd1McAO/IlprzD38UuIjZEI7Kpkdoq/9gvtGMGyD6pWmrMlYWqh0a4AzpR2W
+	 YfRqatI3M3XuecYIAdaCojnniPAS8AmWEOocMJSKD/yg1zI0XZJFTDbLgLXwNXKAOqaPp
+	 Vb/4sY2G1xSjm4sTDsQ8vTY5kswMbDD8h0xKpugKA6oiufA4uFmVvw2FHa1KGKr9wyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
-	b=by178ttUNDN1tx9d0YdiVmgpDEf28+0N8z7x94v0fgud7xkFP1ID/XuTobgCi9S+axtF
-	 wG1LKd0HMmK7oV/5o3YCFJDh3rY2EhxaYqarTFcXY+KpQZdXLT6j6JMQvZDI81+JSwuJ7
-	 AbfJG3khG2lT278Y2VsMFA4yTbAzq/czEMFjxGn1MES7V1ceHYcXSF8ebHeheXmnWivsN
-	 cHuMPIfvGMbuiE1YyKYv0eJtNQnvSHVzkdXMJ5tQBEUnf/Sui+LKMNgAl10Jju8hJf+wx
-	 lH2NjpJdf4gu8jBsb+TJV0ukU4TLrdaICanSg4755SHQr5zo+ZQbOlODEMBzQS195Lw==
+	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
+	b=RmFkIMK9LOZME8H8EDnhJYzZRC14oWJgZVs90e0LRTj/XTxSin5S9o8KUi1IjCuO9QG+
+	 X8X2+/IJC8Znr8h5incd5DKLL1G2bl9Jsmd0c2EJZVH91ypiUoKRqgkbVHJKclzDCtsJ4
+	 4X3ObT8a/NQ2mcQJv9h/VaklX0e2jmdxcG592d8VeXMjJhHVa/hQgdYAX7qivqiVeBkfx
+	 Pcg/zSsUBgZ7ye+UBYUOTKFkh9C4OqnOHeWI4CmB0EIriOLGPWdvTAxVvbGafyptnWYNc
+	 AgLgvksuxP1Hv3QNvicKGC3UMZLEnEqG9sKs102/U2SgN++smZdP3WmBYChd0vPDuEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BB606A6AD;
-	Mon, 21 Dec 2026 17:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911BB60A261C;
+	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A761F00AEA;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8501F008B3;
+	Mon, 21 Dec 2026 17:14:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873288;
-	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
+	s=k20260515; t=1797873281;
+	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bDTFrVwTR5il6lmTWkGhO7rFUV1GEZ1NDwRMpxmEsERdlKzaOgbSzK2VBx+z+36Wn
-	 JMU++VoMoMZz+cDhiDvQ94kAEIry2uhonVIhhc3bJcKnV+Yx8wMv2CM/nBK34TB+gd
-	 GzAMmd6nn9V8YC8E+X9l27+MfU8Dwi2DbaJLOgPJogzCTo5pxeGe8pXMopedUUsVnY
-	 yXBkYFrD2wcD7hvekf7NDSvR4l5Cj2rS/hjNuYjfO/AxD65UqSX3k2T6yEVualfku4
-	 pssdMs7rbwuHBloGqrY1i8DgI2Bk/ZksTCp7sUQyTOsNmlHFI8r9W+CIUHq8vdd4zK
-	 32uYnMflrrniA==
+	b=m6w8ac1GXBgSr5O7dvxtOt+4QkCMWGN36Kw/XgbjAUfZSTdjb3FlizEreX0iQ1aut
+	 CL7hY9YS88eTcKwZuzkN5mlzEi/XjvDotgtSRvzEu6jy2NiszeY/IKEZKzb2qjBQ6K
+	 Mrm6/toK8l6NtNtF2bUfot6K9NNhTcEpSw24AT4OqcpAYgc/SUM51qFIMjL7AB0Bci
+	 ALGEzTYT4zjckFPeRYDpp+FW4sGg7YQmILN7PUJGA9X4oagPiMmh1NcOrUkREK+/9W
+	 y7BwBChyYap9NDwfL6OnUou8hcod1e+Lj6hFff+FlXzLtUzP4KHk2IpMZiRs0T16tE
+	 kWu83v5R05Vzg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Kaixuan Li <kaixuanli0131@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	adilger.kernel@dilger.ca,
+	linux-ext4@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nl80211: defer AP beacon regulatory check to start_ap
-Date: Mon, 21 Dec 2026 11:49:24 -0500
-Message-ID: <20261221171316.1184659-49-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ext4: stop verify_reserved_gdb() one entry short of the block
+Date: Mon, 21 Dec 2026 11:49:20 -0500
+Message-ID: <20261221171316.1184659-45-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,418 +71,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
 
-[ Upstream commit 4b7ad021a981c2e1c6b7b65ab8f03d24a7173042 ]
+[ Upstream commit eb63eca72747d85cc0ac3e7d8044bba77080a3f1 ]
 
-Defer the cfg80211_reg_can_beacon_relax() check
-from __nl80211_set_channel() for AP and P2P-GO.
+verify_reserved_gdb() walks the backup group list, reading one __le32 from
+the reserved GDT block per iteration, and bounds the walk after the read:
 
-At __nl80211_set_channel() stage AP type is not fully known
-before start_ap, so this early check incorrectly rejects valid
-VLP AP bring-up. start_ap has the required AP context and already
-performs the regulatory validation, so start checking after start_ap.
+	if (le32_to_cpu(*p++) !=
+	    grp * EXT4_BLOCKS_PER_GROUP(sb) + blk){
+		...
+		return -EINVAL;
+	}
+	if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
+		return -EFBIG;
 
-This way, VLP APs can be brought up. Also handle the CSA scenario by
-running regulatory beaconing validation during channel switch and
-preserving/updating AP reg_power across CSA completion.
+The block holds exactly EXT4_ADDR_PER_BLOCK(sb) entries, so when gdbackups
+reaches that value the test is false, the loop runs once more, and *p++
+reads one entry past the block before -EFBIG is returned. The same value is
+also the largest gdbackups the function can return, and
+reserve_backup_gdb() then uses it as an index into a block of exactly that
+many entries:
 
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260921224731.67fbc8a28a2c.I5633284cb4c82ffb4e4e32e6f2dcc9a71fd5b06a@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+	data = (__le32 *)primary[i]->b_data;
+	data[gdbackups] = cpu_to_le32(blk + primary[i]->b_blocknr);
+
+which writes one entry past. Comparing with >= stops the walk before the
+read and caps the return value one lower, which closes both.
+
+The walk enumerates the groups ext4_list_backups() produces -- the powers
+of 3, 5 and 7 below the group being added -- so EXT4_ADDR_PER_BLOCK of
+them, 256 at a 1K block size and 1024 at 4K, cannot occur within a 32-bit
+group number. The entry the old bound went on to read was therefore never a
+real backup.
+
+Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260919113940.1823559-1-kaixuanli0131@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: nl80211: defer AP beacon regulatory check to start_ap
-(upstream 4b7ad021a981c, v7.4-rc1)
+Backport `eb63eca72747` to the checked-out **Linux v7.3.6** tree. The
+original submission reports a KASAN-detected out-of-bounds write during
+an ext4 resize that returned success. The patch rejected that resize
+with `-EFBIG`, also prevented a separately observed out-of-bounds read,
+and passed an ordinary resize control. The three relevant functions in
+this checkout are byte-identical to the versions in the author’s tested
+kernel. The one-line fix applies cleanly and compiles locally. [Original
+submission and test results](https://patch.msgid.link/20260919113940.182
+3559-1-kaixuanli0131@gmail.com)
 
-**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The commit
-is not in HEAD.
+## Verification
 
-### Phase 1: Commit message forensics
-- **1.1 Subject:** the subsystem is `wifi: nl80211`. The verb is
-  "defer". The stated intent is to move the AP/P2P-GO regulatory
-  beaconing check out of SET_CHANNEL so that valid VLP APs can start.
-- **1.2 Tags:**
-  - Author: Pagadala Yesu Anjaneyulu (Intel).
-  - Reviewed-by: Johannes Berg, the wireless maintainer.
-  - SoB: Miri Korenblit (iwlwifi maintainer) and Johannes Berg.
-  - Link: a patch.msgid.link URL.
-  - No Fixes:, no Reported-by:, no Cc: stable. The missing tags are
-    expected for this review and carry no weight.
-- **1.3 Body:** `__nl80211_set_channel()` checks regulatory without
-  knowing the AP's 6 GHz power type, so it "incorrectly rejects valid
-  VLP AP bring-up". The commit also fixes the CSA path and keeps the
-  AP's `reg_power` across CSA completion.
-- **1.4 Hidden fix?** This is an explicit functional bug fix. A feature
-  that exists in the tree (VLP AP permission) is rejected or broken on
-  three paths.
+### Phase 1 — Commit message forensics
 
-### Phase 2: Diff analysis
-- **2.1 Scope:** 4 files, +39/−12.
-  - `cfg80211.h`: two enum fields added to `wdev->links[].ap`.
-  - `ap.c`: the whole `ap` struct is memset on stop.
-  - `nl80211.c`: changes in `__nl80211_set_channel`, `nl80211_start_ap`,
-    `nl80211_set_beacon`, `nl80211_channel_switch` and
-    `cfg80211_ch_switch_notify`.
-  - `reg.c`: `reg_wdev_chan_valid` changed.
-  - The change is contained within cfg80211.
-- **2.2 Hunk by hunk:**
-  - **set_channel:**
-    - Before: an AP that has not started was checked with `reg_power`
-      UNSET. On a channel marked NO_IR but with ALLOW_6GHZ_VLP_AP, the
-      check fails and returns -EINVAL.
-    - After: an AP that has not started only records `preset_chandef`. A
-      running AP doing a width change is checked with its stored
-      `reg_power`.
-  - **start_ap and set_beacon:** after a successful driver call, the
-    computed `reg_power` is stored.
-  - **channel_switch:** checks with the power type taken from
-    `beacon_after` instead of UNSET, then stores it in `csa_reg_power`.
-  - **ch_switch_notify:** commits `csa_reg_power` into `reg_power`.
-  - **reg_wdev_chan_valid:**
-    - Before: a running VLP AP was rechecked without its power type, so
-      it failed, and `reg_leave_invalid_chans_wk()` →
-      `cfg80211_leave_locked()` tore it down.
-    - After: the stored `reg_power` is used.
-- **2.3 Bug category:** a logic/correctness bug in regulatory
-  validation. The power type that the VLP permission depends on was not
-  passed on three paths (set_channel, CSA, and the recheck after a
-  regulatory change).
-- **2.4 Fix quality:** `cfg80211_reg_check_beaconing()` (`chan.c`) uses
-  `reg_power` only to add `IEEE80211_CHAN_ALLOW_6GHZ_VLP_AP` as a
-  permitting flag. So when the power type is UNSET, the behaviour is the
-  same as the old `cfg80211_reg_can_beacon_relax()`.
-  - Mesh and IBSS CSA: `beacon_after` is zeroed (`memset(&params…)`),
-    and `cfg80211_get_6ghz_power_type(NULL, 0)` returns UNSET.
-  - The check removed for an AP that has not started still runs:
-    `nl80211_start_ap` already validates `params->chandef` (local line
-    7373) on every route, including the preset and
-    `nl80211_get_ap_channel`.
-  - No driver or mac80211 code reads `preset_chandef` (`git grep` was
-    empty).
-  - Regression risk is low.
+- **1.1 Record:** `git show` identified the subsystem as `ext4`, the
+  action as *stop*, and the intent as keeping reserved group descriptor
+  table (GDT) verification within one block.
+- **1.2 Record:** The complete commit trailers, in order, are `Signed-
+  off-by: Kaixuan Li <kaixuanli0131@gmail.com>`, `Reviewed-by: Jan Kara
+  <jack@suse.cz>`, `Link: https://patch.msgid.link/20260919113940.182355
+  9-1-kaixuanli0131@gmail.com`, and `Signed-off-by: Theodore Ts'o
+  <tytso@mit.edu>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailers. The author’s test results appear
+  in the submission below the commit-message separator. [Upstream commit
+  ](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/eb6
+  3eca72747d85cc0ac3e7d8044bba77080a3f1)
+- **1.3 Record:** The body describes two consequences of accepting a
+  full block. The verifier can read one more entry, and its caller can
+  use the full count as an array index. The body gives no affected
+  release or crash trace. Its powers-of-3/5/7 argument covers the sparse
+  layout. The local iterator also has a branch that returns every
+  consecutive group. [Backup-group iterator](/home/sasha/linux-
+  cve/fs/ext4/resize.c:732)
+- **1.4 Record:** This is an explicit memory-safety fix. The commit
+  identifies both the invalid read and the subsequent use of the count
+  for a write.
 
-### Phase 3: Git history
-- **3.1 Blame:** the set_channel and CSA checks come from 923b352f19d9
-  (2015) and 7b0a0e3c3a88 (2022). The bug itself appeared with
-  c1d8bd8d777d5 "add regulatory flag to allow VLP AP operation" (v6.11).
-  That commit added `reg_power` to the start_ap and set_beacon checks
-  but missed set_channel, CSA and `reg_wdev_chan_valid`. iwlwifi has set
-  the flag since a9056a3716c5f (v6.11). Both are in 7.3.
-- **3.2 Fixes:** none to follow.
-- **3.3 Series:** this is patch 1/2. Patch 2/2 (e01f1c70e47ec, which
-  rejects color changes that alter the power type) is hardening that
-  depends on this one, not the other way round, so this patch stands
-  alone.
-- **3.4 Author:** an Intel developer with several cfg80211 6 GHz power-
-  type commits.
-- **3.5 Dependencies:** none. Every helper it uses exists in 7.3:
-  `cfg80211_beaconing_check_config`, `cfg80211_get_6ghz_power_type` in
-  `core.h`, and the `permit_npca` context.
+### Phase 2 — Diff analysis
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: single version, "[PATCH wireless-next 1/2]",
-  2026-09-21. The thread mbox holds only the two patches, with no
-  replies, NAKs or stable discussion.
-- **4.2** Johannes Berg reviewed and applied it.
-- **4.3** There is no bug-report link.
-- **4.4** The series context is covered in 3.3.
-- **4.5** A lore search shows only a pull-request shortlog, with no
-  stable discussion.
-- It was sent to wireless-next rather than wireless, so the maintainer
-  did not treat it as urgent.
+- **2.1 Record:** `git show --numstat --patch` found one hunk, one
+  insertion, and one deletion, all in `verify_reserved_gdb()` in
+  `fs/ext4/resize.c`. The only edit is `>` to `>=`. [Local
+  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
+- **2.2 Record:** Let `N` be `EXT4_ADDR_PER_BLOCK(sb)`, the block size
+  divided by four. After validating entry `N - 1`, the old code
+  increments the count to `N` and continues. If iteration ends there, it
+  returns `N`. If another group follows, it first reads entry `N`. The
+  patch returns `-EFBIG` immediately after validating entry `N - 1`.
+  Every successful return is therefore a valid append index. [Capacity
+  definition](/home/sasha/linux-cve/fs/ext4/ext4.h:343) · [Verification
+  loop](/home/sasha/linux-cve/fs/ext4/resize.c:788)
+- **2.3 Record:** `reserve_backup_gdb()` propagates a negative result
+  before requesting journal write access. On success, it writes one
+  `__le32` at `data[gdbackups]`. That connects the old equality case
+  directly to a four-byte write past the block. [Error
+  handling](/home/sasha/linux-cve/fs/ext4/resize.c:1066) · [Append
+  operation](/home/sasha/linux-cve/fs/ext4/resize.c:1094)
+- **2.4 Record:** The fix is surgical and introduces no API, allocation,
+  locking, or disk-format change. Its behavioral cost is precise. Both
+  callers now reject a completely full list, including `add_new_gdb()`,
+  which uses the count for accounting. The author’s ordinary resize
+  control succeeded with the same resulting size before and after the
+  change. [Second caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) ·
+  [Test results](https://patch.msgid.link/20260919113940.1823559-1-
+  kaixuanli0131@gmail.com)
 
-### Phase 5: Semantic analysis
-- `__nl80211_set_channel` is reached from NL80211_CMD_SET_CHANNEL and
-  from SET_WIPHY with a frequency (local lines 4215 and 4375/4380). Both
-  are userspace netlink calls that hostapd uses.
-- `reg_wdev_chan_valid` is reached via `reg_check_channels()`. That runs
-  from `reg_process_hint`, `reg_process_self_managed_hints` (iwlwifi
-  LAR/MCC updates), `update_all_wiphy_regulatory`, indoor hints and
-  `regulatory_set_wiphy_regd_sync`. So any regulatory update would tear
-  down a running VLP AP.
-- Fullmac drivers calling `ch_switch_notify` without nl80211 CSA end up
-  with `reg_power` = UNSET, which is identical to the old behaviour.
+### Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** All the buggy code is present in v7.3.6.
-- **6.2** `git apply --check` applies cleanly (offsets only). A targeted
-  `make W=1 net/wireless/` with CFG80211, MAC80211 and REG_RELAX_NO_IR
-  enabled built `nl80211.o`, `reg.o` and `ap.o` with no warnings or
-  errors. The scratch worktree was removed afterwards.
-- **6.3** No equivalent fix is in the tree: there is no `reg_power` in
-  `wireless_dev`.
+- **3.1 Record:** Range-limited `git blame` attributed the current
+  comparison to `617ba13b31fb`, the 2006 ext4 symbol rename. Inspecting
+  `ac27a0ec112a`, the initial ext3-to-ext4 copy, found both the same `>`
+  comparison and the indexed write. `fs/ext4` is absent from `v2.6.18`,
+  and both lines are present in `v2.6.19`. The initial ext4 commit is an
+  ancestor of local `HEAD`.
+- **3.2 Record:** No `Fixes` trailer was present to follow. The blame
+  and historical file checks independently established the origin in
+  ext4.
+- **3.3 Record:** The path-limited file history identified
+  `c72df9f928efd`, which passed the group limit into the verifier, and
+  `b1489186cc839`, which rejects online resize with `sparse_super2`.
+  Both changes are reflected in the local source. Neither corrects the
+  full-block comparison. The candidate is a standalone patch.
+- **3.4 Record:** Author-filtered `fs/ext4` history identified another
+  resize-related contribution by Kaixuan Li, `46b2ccfab37b4`, concerning
+  the `GROUP_ADD` userspace structure. `MAINTAINERS` lists Theodore Ts’o
+  as ext4 maintainer and Jan Kara as an ext4 reviewer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:9852)
+- **3.5 Record:** Comparing the candidate’s parent with local `HEAD`
+  found differences elsewhere in `resize.c`. Hashing the complete bodies
+  of `ext4_list_backups()`, `verify_reserved_gdb()`, and
+  `reserve_backup_gdb()` found all three identical across local `HEAD`,
+  the candidate’s parent, and the author’s tested `v7.2.4` source. No
+  prerequisite is needed.
 
-### Phase 7: Subsystem
-cfg80211 / nl80211, an IMPORTANT subsystem under active development. The
-affected users are 6 GHz VLP AP or P2P-GO setups. In-tree, only iwlwifi
-sets `ALLOW_6GHZ_VLP_AP`, along with any regdomain carrying
-`NL80211_RRF_ALLOW_6GHZ_VLP_AP`.
+### Phase 4 — Mailing list and external evidence
 
-### Phase 8: Impact and risk
-- **8.1 Who is affected:** driver/config-specific (6 GHz VLP AP on
-  iwlwifi-class hardware).
-- **8.2 Trigger:** normal operation, with no race involved.
-  - hostapd sets the channel before START_AP, so the AP cannot start.
-    That hostapd does this is the author's claim; I did not check it
-    against hostapd source.
-  - Any regulatory update kicks off the running VLP AP and all its
-    clients.
-  - CSA to a VLP channel is rejected.
-- **8.3 Severity:** MEDIUM. A supported mode does not work, or is torn
-  down. There is no crash, corruption or security impact.
-- **8.4 Benefit vs risk:**
-  - Benefit is moderate: it makes an existing, advertised feature
-    usable.
-  - Risk is low: the patch either adds the VLP permission when the AP
-    advertises VLP, or defers an existing check to START_AP. For
-    everyone else the behaviour is unchanged.
-  - The struct layout change is internal to the kernel.
+- **4.1 Record:** `b4 dig -c eb63eca72747` recovered the original thread
+  by author and subject after its patch-ID lookup returned a server
+  error. `b4 dig -a` found one revision, v1. Applying the posted and
+  committed patches separately to copies of the local file produced
+  byte-identical results. Jan Kara gave his review on October 21. The
+  five-message thread contained no NAK, requested code change, or
+  explicit stable nomination. [Original
+  thread](https://lore.kernel.org/linux-
+  ext4/20260919113940.1823559-1-kaixuanli0131@gmail.com/T/) · [Jan
+  Kara’s review](https://lore.kernel.org/linux-
+  ext4/mlx7il3nok35qeppdkafrqgztvazj3fc44xrp2umziye5ox24m@xwg43blfi3jn/)
+- **4.2 Record:** `b4 dig -w` and the original mail headers confirmed
+  that Theodore Ts’o and Andreas Dilger were addressed. Jan Kara, Baokun
+  Li, Ojaswin Mujoo, Ritesh Harjani, Zhang Yi, `linux-ext4`, and `linux-
+  kernel` were copied.
+- **4.3 Record:** Reading the mbox from `b4 dig -m` verified the
+  author’s stock-versus-patched results. The stock kernel reported a
+  KASAN fault on the write while returning resize success. A separate
+  test reported a KASAN fault on the read. The patched kernel returned
+  `-EFBIG` in both cases, and the ordinary control resize succeeded. The
+  report came from the author. Separately, Syzbot CI recorded successful
+  patched build, boot, and fuzz checks. The number of affected
+  production users is unknown. [Author’s
+  report](https://lists.openwall.net/linux-ext4/2026/09/19/1) · [CI resu
+  lts](https://ci.syzbot.org/series/043bbdcc-18aa-452f-a389-
+  f14aa2d58ca5)
+- **4.4 Record:** The submission and maintainer reply identify a single
+  patch. The November follow-up was a reminder referring to the existing
+  reviewed change. No companion patch was requested. [Author follow-
+  up](https://lists.openwall.net/linux-kernel/2026/11/16/917)
+- **4.5 Record:** Direct stable-archive requests returned HTTP 403,
+  including on retry. The archive mirror returned “No results found” for
+  the subject and for the verifier name over the submission-to-review
+  period. A control search on the mirror found the five ext4 messages.
+  No separate stable discussion was verified.
 
-### Phase 9: Synthesis
-- **For:**
-  - A real functional bug present since v6.11, with three concrete
-    failure paths.
-  - Small and maintainer-reviewed.
-  - Applies cleanly and builds.
-  - About two months in mainline with no follow-up fixes found (`git log
-    4b7ad021a981c..origin/master` over the touched files).
-  - Behaviour is unchanged when no VLP power type is set.
-- **Against:**
-  - Not a crash or security fix; the affected user base is niche.
-  - Routed through -next.
-  - Adds two struct fields.
-  - SET_CHANNEL on an AP that has not started now reports regulatory
-    errors at START_AP instead.
-- **Stable rules:**
-  1. Correct and tested: PASS (traced the logic against chan.c; build
-     OK).
-  2. Fixes a real bug: PASS.
-  3. Important issue: PASS at medium severity (a supported AP mode is
-     unusable or torn down; comparable to hardware-enablement fixes).
-  4. Small: PASS (+39/−12).
-  5. No new feature or API: PASS (the fields are internal; there is no
-     uAPI change).
-  6. Applies to the local tree: PASS.
-- **Exception category:** none strictly. It is close to a hardware-
-  enablement fix.
+### Phase 5 — Code semantics and reachability
 
-### Verification
-- [Phase 1] Read the full upstream commit 4b7ad021a981c with `git show`.
-  Tags confirmed as listed; it first appears in v7.4-rc1.
-- [Phase 2] Read `cfg80211_reg_check_beaconing()` and
-  `_cfg80211_reg_can_beacon()` in `chan.c`: `reg_power` only adds a
-  permitting flag.
-- [Phase 2] Confirmed that `cfg80211_reg_can_beacon_relax()` equals the
-  new config with `reg_power` = 0.
-- [Phase 2] Confirmed that `cfg80211_get_6ghz_power_type()` handles
-  NULL/0 safely and that CSA `params` is memset.
-- [Phase 2] Confirmed that `start_ap` checks regulatory on all chandef
-  sources (local line 7373).
-- [Phase 3] `git blame`: the checks date from 2015/2022. `git describe
-  --contains`: c1d8bd8d777d5 and a9056a3716c5f are v6.11-era and in the
-  tree.
-- [Phase 3] `git log v7.3..4b7ad021a981c` and
-  `4b7ad021a981c..origin/master`: no prerequisites and no follow-up
-  "Fixes:" commits.
-- [Phase 4] `b4 dig -a`: single revision, 1/2 of wireless-next. `b4 dig
-  -m`: no replies. `lei` lore search: no stable discussion.
-- [Phase 5] Traced the callers of `__nl80211_set_channel`,
-  `reg_wdev_chan_valid` and `cfg80211_ch_switch_notify`. Confirmed
-  `reg_leave_invalid_chans_wk` → `cfg80211_leave_locked`.
-- [Phase 6] `git apply --check`: clean. Targeted W=1 build of
-  `net/wireless`: OK. `git grep preset_chandef` in drivers and mac80211:
-  no users.
-- UNVERIFIED: hostapd's exact sequence of issuing SET_WIPHY/SET_CHANNEL
-  before START_AP (no hostapd source here; this relies on the author's
-  statement).
-- UNVERIFIED: how many real users run 6 GHz VLP AP on 7.3.
+- **5.1 Record:** The diff modifies only `verify_reserved_gdb()`.
+  Semcode was unavailable, so I used scoped `git grep` and read the
+  function bodies.
+- **5.2 Record:** The helper has two direct callers. `add_new_gdb()`
+  verifies a reserved block before consuming it as a descriptor block.
+  `reserve_backup_gdb()` verifies reserved blocks before appending
+  backup addresses. Both run during online group addition. [Descriptor-
+  block caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) · [Append
+  caller](/home/sasha/linux-cve/fs/ext4/resize.c:1066)
+- **5.3 Record:** The verifier calls `ext4_list_backups()`, reads and
+  endian-converts each stored address, and calls `ext4_warning()` on
+  mismatch. Its error results distinguish an address mismatch
+  (`-EINVAL`) from exhausting capacity (`-EFBIG`). [Verifier
+  body](/home/sasha/linux-cve/fs/ext4/resize.c:776)
+- **5.4 Record:** Tracing the resize and group-add ioctls showed that
+  both routes reach `ext4_flex_group_add()` and `ext4_add_new_descs()`,
+  which selects the appropriate caller. Both ioctl routes require a
+  writable mount and pass through `ext4_resize_begin()`, which enforces
+  `CAP_SYS_RESOURCE`. This is a privileged userspace operation. [Ioctl
+  entry](/home/sasha/linux-cve/fs/ext4/ioctl.c:1736) · [Capability
+  check](/home/sasha/linux-cve/fs/ext4/resize.c:46) · [Caller
+  selection](/home/sasha/linux-cve/fs/ext4/resize.c:1252)
+- **5.5 Record:** A scoped search found one `data[gdbackups]` append in
+  `resize.c`. The nearby double-indirect pointer walk already wraps on
+  `++data >= end`. That check bounds a different pointer and does not
+  protect the append. [Adjacent boundary check](/home/sasha/linux-
+  cve/fs/ext4/resize.c:1072)
 
-The fix makes an existing VLP AP feature work as designed. It is small,
-reviewed by the maintainer, applies and builds cleanly on 7.3.6, and
-only relaxes or defers checks in ways that leave non-VLP behaviour
-unchanged.
+### Phase 6 — Applicability to the local tree
+
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The Makefile independently identifies version 7.3.6.
+  The checked-out source contains both the old comparison and the
+  append. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
+  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a one-
+  line offset and no edits required. I also applied the actual diff to a
+  temporary copy of the local file and compiled it with this checkout’s
+  Kbuild configuration. It produced an x86-64 `resize.o`. I did not boot
+  or runtime-test the patched v7.3.6 kernel.
+- **6.3 Record:** Scoped history searches and source inspection found no
+  equivalent fix. The related `b55c3cd102a6` check rejects reserved GDT
+  blocks when the resize-inode feature is missing. It does not bound the
+  count returned by the verifier. [Existing guard](/home/sasha/linux-
+  cve/fs/ext4/resize.c:54)
+
+### Phase 7 — Subsystem and maintainer context
+
+- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
+  is ext4 online resize. The ext4 Makefile includes `resize.o`, and the
+  local configuration enables `CONFIG_EXT4_FS=y`. [Build
+  definition](/home/sasha/linux-cve/fs/ext4/Makefile:6)
+- **7.2 Record:** The last 20 local `fs/ext4` commits show active
+  maintenance, including bounds, locking, and mount fixes. The narrower
+  `resize.c` history and blame establish that this particular comparison
+  dates to ext4’s introduction.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is limited to privileged online growth of an
+  ext4 filesystem using reserved GDT blocks. The author demonstrated the
+  fault with a specially prepared non-sparse layout. The `mke2fs` source
+  rejects enabling the resize inode without sparse superblocks, which
+  explains why an ordinary newly formatted filesystem is unlikely to
+  encounter it. [Formatter check](https://github.com/tytso/e2fsprogs/blo
+  b/master/misc/mke2fs.c#L2775-L2781)
+- **8.2 Record:** The trigger is a full backup-address list during
+  growth. The local non-sparse iterator enumerates consecutive groups,
+  so the commit body’s sparse-layout argument cannot establish
+  unreachability. The author observed the fault through privileged
+  resize. No timing race is required. [Iterator](/home/sasha/linux-
+  cve/fs/ext4/resize.c:750) · [Author’s
+  report](https://lists.openwall.net/linux-ext4/2026/09/19/1)
+- **8.3 Record:** **High severity.** The evidence establishes an invalid
+  kernel-memory read and write. The write case matters particularly
+  because the operation reported success. Production data loss and
+  privilege escalation are unverified and do not factor into the
+  recommendation.
+- **8.4 Record:** The benefit is preventing demonstrated kernel-memory
+  corruption in a narrow administrative path. Regression risk is low.
+  The change affects the full-block boundary, both callers already
+  propagate the error, and the ordinary resize control passed.
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** Evidence for backporting includes the author’s KASAN
+  results, identical relevant code in this checkout, subsystem review,
+  clean application, and successful local compilation. The limiting
+  factors are the unusual filesystem layout and the lack of a local
+  runtime test. Production incidence remains unknown.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The bound preserves a valid
+  append index. The author tested both failures and a successful
+  control. |
+  | Fixes a real bug affecting users | PASS | A privileged userspace
+  resize completed after an invalid kernel write. |
+  | Fixes an important issue | PASS | KASAN independently identified the
+  read and write cases in the author’s tests. |
+  | Small and contained | PASS | One comparison in one private helper,
+  `+1/-1`. |
+  | No new feature or API | PASS | The existing error return handles the
+  full-block case. |
+  | Applies to this tree | PASS | Clean dry run and successful build of
+  the patched local translation unit. |
+
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a tested memory-safety correction.
+- **9.4 Record:** The demonstrated write past the block, including a
+  successful return to userspace, warrants the one-line correction in
+  v7.3.6.
 
 **YES**
 
- include/net/cfg80211.h |  2 ++
- net/wireless/ap.c      |  7 +++----
- net/wireless/nl80211.c | 33 +++++++++++++++++++++++++++------
- net/wireless/reg.c     |  9 +++++++--
- 4 files changed, 39 insertions(+), 12 deletions(-)
+ fs/ext4/resize.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 0be755acb79d0..9aa818492c557 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -7356,6 +7356,8 @@ struct wireless_dev {
- 		union {
- 			struct {
- 				unsigned int beacon_interval;
-+				enum ieee80211_ap_reg_power reg_power;
-+				enum ieee80211_ap_reg_power csa_reg_power;
- 				struct cfg80211_chan_def chandef;
- 			} ap;
- 			struct {
-diff --git a/net/wireless/ap.c b/net/wireless/ap.c
-index 9a9a870806f50..fa5441987a903 100644
---- a/net/wireless/ap.c
-+++ b/net/wireless/ap.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-  * Parts of this file are
-- * Copyright (C) 2022-2023 Intel Corporation
-+ * Copyright (C) 2022-2023, 2026 Intel Corporation
-  */
- #include <linux/ieee80211.h>
- #include <linux/export.h>
-@@ -33,9 +33,8 @@ static int ___cfg80211_stop_ap(struct cfg80211_registered_device *rdev,
- 	err = rdev_stop_ap(rdev, dev, link_id);
- 	if (!err) {
- 		wdev->conn_owner_nlportid = 0;
--		wdev->links[link_id].ap.beacon_interval = 0;
--		memset(&wdev->links[link_id].ap.chandef, 0,
--		       sizeof(wdev->links[link_id].ap.chandef));
-+		memset(&wdev->links[link_id].ap, 0,
-+		       sizeof(wdev->links[link_id].ap));
- 		wdev->u.ap.ssid_len = 0;
- 		rdev_set_qos_map(rdev, dev, NULL);
- 		if (notify)
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index d0c3a5eac9d15..258580298a283 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -4140,12 +4140,17 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
- 	switch (iftype) {
- 	case NL80211_IFTYPE_AP:
- 	case NL80211_IFTYPE_P2P_GO:
--		if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &chandef,
--						   iftype))
--			return -EINVAL;
- 		if (wdev->links[link_id].ap.beacon_interval) {
- 			struct ieee80211_channel *cur_chan;
--
-+			struct cfg80211_beaconing_check_config config = {
-+				.iftype = iftype,
-+				.reg_power = wdev->links[link_id].ap.reg_power,
-+				.relax = true,
-+			};
-+
-+			if (!cfg80211_reg_check_beaconing(&rdev->wiphy,
-+							  &chandef, &config))
-+				return -EINVAL;
- 			if (!dev || !rdev->ops->set_ap_chanwidth ||
- 			    !(rdev->wiphy.features &
- 			      NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE))
-@@ -7372,6 +7377,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
- 					     params->beacon.tail_len, 0);
- 	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params->chandef,
- 					  &beacon_check)) {
-+		GENL_SET_ERR_MSG(info, "Channel rejected by regulatory");
- 		err = -EINVAL;
- 		goto out;
- 	}
-@@ -7486,6 +7492,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
- 	err = rdev_start_ap(rdev, dev, params);
- 	if (!err) {
- 		wdev->links[link_id].ap.beacon_interval = params->beacon_interval;
-+		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
- 		wdev->links[link_id].ap.chandef = params->chandef;
- 		wdev->u.ap.ssid_len = params->ssid_len;
- 		memcpy(wdev->u.ap.ssid, params->ssid,
-@@ -7578,6 +7585,8 @@ static int nl80211_set_beacon(struct sk_buff *skb, struct genl_info *info)
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 2c5b851c552a6..229623eb6092a 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -796,7 +796,7 @@ static int verify_reserved_gdb(struct super_block *sb,
+ 				     blk);
+ 			return -EINVAL;
+ 		}
+-		if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
++		if (++gdbackups >= EXT4_ADDR_PER_BLOCK(sb))
+ 			return -EFBIG;
  	}
  
- 	err = rdev_change_beacon(rdev, dev, params);
-+	if (!err)
-+		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
- 
- out:
- 	kfree(params->beacon.mbssid_ies);
-@@ -12252,6 +12261,7 @@ static int nl80211_parse_counter_offsets(struct cfg80211_registered_device *rdev
- static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- {
- 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-+	struct cfg80211_beaconing_check_config beacon_check = {};
- 	unsigned int link_id = nl80211_link_id(info->attrs);
- 	struct net_device *dev = info->user_ptr[1];
- 	struct wireless_dev *wdev = dev->ieee80211_ptr;
-@@ -12376,8 +12386,13 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- 		goto free;
- 
- skip_beacons:
--	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
--					   wdev->iftype)) {
-+	beacon_check.iftype = wdev->iftype;
-+	beacon_check.relax = true;
-+	beacon_check.reg_power =
-+		cfg80211_get_6ghz_power_type(params.beacon_after.tail,
-+					     params.beacon_after.tail_len, 0);
-+	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params.chandef,
-+					  &beacon_check)) {
- 		err = -EINVAL;
- 		goto free;
- 	}
-@@ -12413,6 +12428,10 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- 	params.link_id = link_id;
- 	err = rdev_channel_switch(rdev, dev, &params);
- 
-+	if (!err && (wdev->iftype == NL80211_IFTYPE_AP ||
-+		     wdev->iftype == NL80211_IFTYPE_P2P_GO))
-+		wdev->links[link_id].ap.csa_reg_power = beacon_check.reg_power;
-+
- free:
- 	kfree(params.beacon_after.mbssid_ies);
- 	kfree(params.beacon_csa.mbssid_ies);
-@@ -22654,6 +22673,8 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
- 	case NL80211_IFTYPE_AP:
- 	case NL80211_IFTYPE_P2P_GO:
- 		wdev->links[link_id].ap.chandef = *chandef;
-+		wdev->links[link_id].ap.reg_power =
-+			wdev->links[link_id].ap.csa_reg_power;
- 		break;
- 	case NL80211_IFTYPE_ADHOC:
- 		wdev->u.ibss.chandef = *chandef;
-diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 903e88297ce25..96d63898af798 100644
---- a/net/wireless/reg.c
-+++ b/net/wireless/reg.c
-@@ -2370,6 +2370,10 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 	}
- 
- 	for (link = 0; link < ARRAY_SIZE(wdev->links); link++) {
-+		struct cfg80211_beaconing_check_config config = {
-+			.iftype = iftype,
-+			.relax = true,
-+		};
- 		struct ieee80211_channel *chan;
- 
- 		if (!wdev->valid_links && link > 0)
-@@ -2382,6 +2386,7 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 			if (!wdev->links[link].ap.beacon_interval)
- 				continue;
- 			chandef = wdev->links[link].ap.chandef;
-+			config.reg_power = wdev->links[link].ap.reg_power;
- 			break;
- 		case NL80211_IFTYPE_MESH_POINT:
- 			if (!wdev->u.mesh.beacon_interval)
-@@ -2435,8 +2440,8 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 		case NL80211_IFTYPE_P2P_GO:
- 		case NL80211_IFTYPE_ADHOC:
- 		case NL80211_IFTYPE_MESH_POINT:
--			ret = cfg80211_reg_can_beacon_relax(wiphy, &chandef,
--							    iftype);
-+			ret = cfg80211_reg_check_beaconing(wiphy, &chandef,
-+							   &config);
- 			if (!ret)
- 				return ret;
- 			break;
 -- 
 2.53.0
 
