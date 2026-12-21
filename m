@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873603;
-	b=xt6Rm8JDbOn/n6vJxiENRL7/StpMy4XMra9VhSVdojYfOFkSX18nJrCLDgd/+aAEfH5H
-	 p36cOv6sjFq4u/ZUuzbrVFJAKq0WCxY8+tnc9BBFN79tYVPbkZKgC0/mXBctSyo+Q6rCo
-	 k41F6xV2jnNY8I0Q7X94Fq5wNOLBcrRdtdawxBMJyYaX1bfvSrOb89sUY7iy2H2tJbSzx
-	 4lJGl/vZ/AhlhQbQkUCZFbuB1bs+Z0O5CRKa+udTqEK8tOQdyNjwSKbnok5MqlR4HrsS1
-	 VnvRny9nnJH3yKKApibEA7rG/fluxEoaXhMtYnl8AJzaOV0m+sDmJEgSmlzFUi/+08Q==
+	t=1797873608;
+	b=c7p4MJhW1gBxmOqFMD2ZH001u+YT7UMtQi0vaENXD0id+TU7IM5O2c5bQCCaqITBgr1E
+	 XStEzOQqVTjGibBblLNN7irQP+X4gn4hd4hnP8EnxxVhIokzo3dMsLBWv76Y8CtUVVSXt
+	 5CWBcYQlIDNEkedZsBE1CtS8YGPE/6biCmmbekJpzJy/AeqkzveZaMMfbXoNarE2jWW51
+	 97IFXv2Pszw3AmK4Iv08K8iRSTl5Qjs3rVWRXHpKptmF9QySQaPIJRQuKq22w/H6ieIIE
+	 tcP3DrJ3+Cs6v9n0Ujf1yrYSjIVHimHk6vAhcm7an8DuX+tTPCQTpRC4YDn99a77Rrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873608;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
-	b=m++pWWJe5nigrSF2iC1dts2JwPffJtw0mKXgwQGc1CS2wSKPaMA3dm00F72EpFgEiJ4Y
-	 HNPM8f0AwoqgquafM9evnuWkJccvKSsC0XE7AsfOYShMCPJDuWgp4ABrRaaCXMN3coBWH
-	 ztobOiYt1MNUHRtck0quOn7Ve5Vx7L7+15rDhQ8f4sblFm88x0JF5ja9z9BdEOsbELyFA
-	 qaJC4E089ojRrMQhdGAMIcUtNqWTsRWHBoEBJNOMFSm+wK5DYaOuzfyF8+0RYiU/Q+X0w
-	 8MkZxweP7nU7oOojoZXXfdeTnTvoJno4XCEp9mLv01V3KROmC+wYDvyUPhV/m7D17IA==
+	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
+	b=hYIDLbRFfwiWj6undh+8ESbdN9nCCAI97OxYHKW2GuVF2AN/ODhItOVTuFe/OG7aeLC+
+	 XScELlVNae9x75pU131gkMsi24NVmct9bFBz8ptOkROYH7vFI6+JQtEtD92u5LfE/oVvH
+	 rGpQwZisvL07i4lg/ZmplmaMe1CQu36Bh9rFFaGva1m+R9viv9W9smLZVRYyHPmCrFze3
+	 sILqK2fPibbGdArKjFoFGC26ggH4mKhF7gzvqb0hJr1uHiFDMYSYizBxO6HEZbWjkI9MZ
+	 f7H27SfOA5SK4iyvdiB4pDRKayKCUFWKDBMrSLNZbEKXXqMzp2xfYNb/TmkSir82f9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F64C6079600;
-	Mon, 21 Dec 2026 17:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6136097328;
+	Mon, 21 Dec 2026 17:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F501F000E8;
-	Mon, 21 Dec 2026 17:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDF51F000DD;
+	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873602;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
+	s=k20260515; t=1797873607;
+	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EbUAVYiTRBU/pjpH/IIDa84a/DdbC41nVgu8lRFq4O9ewG5LeCuENSXBlehFhofas
-	 1APDB3iTg71fDuHOzl05Mmq2kGqwx7NnrFCGyIxk1WHmtxY4jsBSXTmzxzT/JOFfFo
-	 P+Q6THVCNX3d19I68yC1cmEsgHWk3VDw5+UifPiQvs4FoIAh+ffXSOe3u4DAz2+yxn
-	 0SU8bWPfUM9TlQ1e5ArM4Z8E36BNhHYbBEeMq1oMmd6iySmd9JXzJscyjZmx6LboRW
-	 ttePFLpZGfnEVTYy4xmSPa0ukQ0vJifXfGMEeXg5/8WWblEF8HHmD1fcieYMw/thaR
-	 qNeBZATIWob2Q==
+	b=j5N1ur5DGhLxBAOuSveR7ZwI/BmSXGCuZc4SUsZpv/7HMWk/mxJoM0WOSEi2FsdF0
+	 JtcnRBeGfvly3SW/77ppOYdXf8ImkqcZU3/7QB1xUTs6LMr/3gJv6EaChIxlrgNQY2
+	 6zBPvPCqj5s0KRSPqYLD69szMJ1wvoEH0VFWxcxvthIvzVUICIfTTl9wATZdjJpBpE
+	 4PkKOWLBuH1j8uBkHPSjzWF4LtUHySt2EpBKYXAimsxmtSDDvGKMMaKDfYISUt5l+K
+	 u3qtLDbbPJVQYwwtIhRd9TydnUTrsUGxkyMS5+HKY/kyNBxfVUhMWQTqAFPQ5/TTQg
+	 jCm6YSrS2d02A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+Cc: Sasha Levin <sashal@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: xhci: Guarantee URB giveback on Ring Underrun/Overrun
-Date: Mon, 21 Dec 2026 11:52:14 -0500
-Message-ID: <20261221171316.1184659-219-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: probe for sanitizer support in fchmodat2 and openat2
+Date: Mon, 21 Dec 2026 11:52:17 -0500
+Message-ID: <20261221171316.1184659-222-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,311 +69,360 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
+[ Upstream commit e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02 ]
 
-[ Upstream commit 535faefca4029de000a4f76b7025e683e918f413 ]
+The fchmodat2 and openat2 tests are always built with -fsanitize=address
+and -fsanitize=undefined. Toolchains without the sanitizer runtimes,
+such as clang without the compiler-rt package, cannot link them and the
+tests fail to build:
 
-In this case we know that the xHC has released ownership of all missed
-TDs, we only don't know which were missed and which were queued later.
+  ld: cannot find /usr/lib/llvm-21/lib/clang/21/lib/x86_64-unknown-linux-gnu/libclang_rt.asan_static.a: No such file or directory
 
-URBs are queued atomically, so we can safely give back all TDs of the
-currently executing URB. Unlike the previous policy, this does actually
-ensure that the class driver will learn about the error and won't see
-all of its URBs still in progress when all TDs are missed on xHCI 1.0.
+The same happens with USERLDFLAGS=-static, which AddressSanitizer does
+not support. KernelCI's clang builds fail this way on every
+architecture.
 
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261009151624.618967-7-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link an empty program with the sanitizer flags first, and only add them
+when that works. With the runtimes available the tests are built as
+before.
+
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261103142756.132111-1-sashal@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "usb: xhci: Guarantee URB giveback on Ring
-Underrun/Overrun" for the 7.3.6 tree
+Backport `e00d0eb8e3e7` to the checked-out **v7.3.6** tree. I reproduced
+both reported build failures. With either static GCC linking or Clang
+missing its sanitizer runtimes, the original Makefiles produced **zero
+of five** selftest binaries. The patch produced **all five** in both
+configurations. Ordinary GCC and Clang builds retained both sanitizers.
 
-**Short answer:** backport it. The fix is small, applies cleanly here,
-and closes a hole where an isochronous stream (audio, webcam) on an xHCI
-1.0 host can stall for good. One counterpoint: the xHCI maintainer
-called the series "non-urgent" and sent it to usb-next without a stable
-tag. I did not build it.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests`, verb `probe`. The patch checks
+whether the toolchain can link with sanitizers before enabling them for
+`fchmodat2` and `openat2`. |
+| 1.2 Tags | `Signed-off-by: Sasha Levin <sashal@kernel.org>` · `Link:`
+[original submission](https://patch.msgid.link/20261103142756.132111-1-
+sashal@kernel.org) · `Signed-off-by: Christian Brauner (Amutable)
+<brauner@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author reports a missing Clang ASan archive and a
+second failure with `USERLDFLAGS=-static`. The symptom is a link error
+while building the tests. The message identifies Clang 21 and reports
+failures across KernelCI architectures. It gives no affected kernel-
+version range. [Commit](https://linux.googlesource.com/linux/kernel/git/
+torvalds/linux.git/+/e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02) |
+| 1.4 Hidden fix | The build failure is explicit. The subject describes
+the remedy, and the body supplies the linker diagnostic. |
 
-**1.1 Subject.** Record: subsystem `usb: xhci:`; verb "Guarantee", which
-signals a fix. The claimed intent is to always give back the URB on Ring
-Underrun/Overrun ("xrun").
+### Phase 2 — Diff
 
-**1.2 Tags.** Record:
-- `Signed-off-by`: Michal Pecio (author), Mathias Nyman (xHCI
-  maintainer), Greg Kroah-Hartman.
-- `Link`: 20261009151624.618967-7-mathias.nyman@linux.intel.com.
-- There are no Reported-by, Tested-by, Fixes or Cc: stable tags.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | Two Makefiles, one hunk each, each **+13/−5**. Total
+**+26/−10**. No C functions change. [fchmodat2
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/fchmodat2/Makefile:3) · [openat2
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/filesystems/openat2/Makefile:3) |
+| 2.2 Before and after | Both hunks remove the unconditional sanitizer
+flags and include `lib.mk` before probing, so the probe sees the
+selected `CC` and `USERLDFLAGS`. `fchmodat2` retains its one program.
+`openat2` retains its four programs and its `helpers.h` dependency. |
+| 2.3 Mechanism | During Makefile evaluation, the compiler links a
+trivial `main` with ASan, UBSan and, on the non-LLVM path, `-static-
+libasan`. A successful link enables the flag set. A failed link leaves
+it out. The probe does not execute the resulting program. |
+| 2.4 Quality and risk | The probe tests the operation that failed,
+including the link step. I verified two limits on `fchmodat2`. First,
+the new flag order overrides an explicit `USERCFLAGS=-fno-sanitize=all`
+on a capable GCC build. Second, putting Clang’s runtime-directory
+override solely in `CPPFLAGS` makes the probe miss it and the real link
+still fail. The first is a behavior change. The second is a
+configuration the patch leaves unfixed. |
 
-**1.3 Body.** Record: when skipping is deferred, the host is xHCI 1.0,
-whose Missed Service Error events can have a zero TRB pointer. The xHC
-has released every missed TD, but the driver can't tell which TDs were
-missed and which were queued after the xrun. The old policy gave back
-one TD per xrun. Because URBs are queued atomically, all TDs of the
-first pending URB can safely be given back. Without that, the class
-driver "will see all of its URBs still in progress when all TDs are
-missed on xHCI 1.0". The symptom is an isoc stream that stops for good.
+### Phase 3 — Git history
 
-**1.4 Hidden fix?** Record: yes. The cover letter of the original series
-says: "The first two patches fix bugs, because I found another obscure
-one." This is patch 2.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `openat2` required both sanitizers from its
+introduction in `b28a10aedcd4d`, first released in v5.6. `fchmodat2` did
+so from `4859c257d2959`, first released in v6.6. Both commits are
+ancestors of local `HEAD`. Blame identifies later edits to the current
+lines, but the original Makefiles establish when the requirement began.
+|
+| 3.2 Fixes target | There is no `Fixes:` trailer. The two introducing
+commits were verified directly. |
+| 3.3 Related changes | `c652df8a4a9d7` added static libasan linkage.
+`ed3994ac847e0` and `442b15a2d7a3f` later made `-static-libasan`
+conditional for Clang compatibility. Both Makefiles continued to require
+ASan and UBSan. The subsequent `openat2` directory move and
+`O_EMPTYPATH` addition are present locally. |
+| 3.4 Author | Sasha Levin also authored the nearby `mount_setattr`
+build fix `8fa19db00bf36` and `statmount` format fix `de48f2a93e4f2`.
+`MAINTAINERS` lists Shuah Khan for kselftest and Christian Brauner as a
+VFS maintainer. |
+| 3.5 Dependencies | The patch needs only the compiler selection, user
+flags, and link rules already in local `lib.mk`. Neither neighboring fix
+is required. The build succeeded with this patch alone. |
 
-## Phase 2: Diff
+### Phase 4 — Mailing list
 
-**2.1 Scope.** Record: one file, `drivers/usb/host/xhci-ring.c`,
-+19/−13. Only `handle_tx_event()` changes, inside the isoc TD-skip
-branch. It is a single-function surgical fix.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted November 3, 2026. The thread contains
+the submission and Brauner’s November 5 reply accepting it into
+`vfs.fixes`. It contains no objection, requested revision, or stable
+nomination. [Submission](https://patch.msgid.link/20261103142756.132111-
+1-sashal@kernel.org) · [Maintainer
+reply](https://lore.kernel.org/all/20261105-erlauben-zureden-
+fanartikel-4e2f6df8cb89@brauner/) |
+| 4.2 Recipients | Shuah Khan, Christian Brauner, Aleksa Sarai, John
+Hubbard, Nathan Chancellor, and the kselftest, fsdevel, LLVM, and kernel
+lists were included. Brauner replied. The commit carries no formal
+`Reviewed-by:` or `Tested-by:` trailer. [Original
+recipients](https://lists.openwall.net/linux-kernel/2026/11/03/2517) |
+| 4.3 Report and testing | The submission records x86-64 testing with
+GCC 16 and Clang 21, including successful fallback builds and matching
+test results. The archive search found the patch thread. Independent
+KernelCI job logs, the architecture count, and the number of affected
+users remain unverified. [Author’s test report](https://www.mail-
+archive.com/linux-kselftest%40vger.kernel.org/msg31423.html) |
+| 4.4 Series | Standalone patch. `b4 dig -a` found a single patch, and
+Brauner identified it as `[1/1]`. |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for both the exact subject and a query combining `fchmodat2`, `openat2`,
+and `compiler-rt`. |
 
-**2.2 Before and after.**
-- **Before:** in the skip branch, the code dequeued the first TD. If the
-  list was not empty and this was an xrun event, it returned. So exactly
-  one TD was skipped per xrun.
-- **After:** on an xrun, the first TD's URB is recorded in `missed_urb`.
-  TDs keep being dequeued while they belong to that URB, and the code
-  returns at the first TD of a different URB.
-- **Unchanged:** non-xrun skip paths still dequeue and continue, and
-  still clear `skip` when the list empties.
+### Phase 5 — Build-path analysis
 
-**2.3 Bug mechanism.** Record: a logic/liveness bug.
-- `xhci_td_cleanup()` gives back the URB only when `num_tds_done ==
-  num_tds` (checked at `xhci-ring.c:908`).
-- An isoc URB with N packets therefore needs N xrun events before it
-  completes.
-- An xrun means the ring is empty. When all of the driver's URBs were
-  missed, it never resubmits, so no new doorbell rings and no further
-  xrun comes.
-- The URBs then stay "in flight" forever.
+| Step | Record: |
+|---|---|
+| 5.1 Modified functions | None. The affected entry points are the two
+suite Makefiles. |
+| 5.2 Callers | The selftests Makefile lists both suites in `TARGETS`.
+Its `all` recipe invokes each suite’s Makefile. Direct per-suite builds
+use the same rules. [Target list](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:34) · [Recursive
+build](/home/sasha/linux-cve/tools/testing/selftests/Makefile:227) |
+| 5.3 Callees | `lib.mk` selects GCC or Clang, incorporates `USERCFLAGS`
+and `USERLDFLAGS`, and invokes `$(LINK.c)` for generated C programs.
+[Compiler selection](/home/sasha/linux-
+cve/tools/testing/selftests/lib.mk:3) · [Flags and link
+recipe](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
+| 5.4 Reachability | A user building either suite reaches the affected
+link step. I reproduced it as UID 1000. The failure occurs before any
+selftest syscall runs. |
+| 5.5 Siblings | A selftest Makefile search found the unconditional
+ASan/UBSan pair in these two suites. BPF gates ASan on `ASAN`, and
+nolibc probes a UBSan trap-mode compiler option. |
 
-**2.4 Quality.** Record: the safety argument holds.
-- `giveback_first_trb()` publishes a whole URB at once.
-- The first TD is still always dequeued (`missed_urb` starts as NULL),
-  so the new code does a superset of what the old code did.
-- xHCI uses `HCD_BH` (`xhci.c:5610`), so completions run deferred and
-  the same URB can't be resubmitted inside this loop.
-- Regression risk is low and limited to xHCI 1.0 isoc xrun-with-skip
-  events.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both local Makefiles contain the unconditional sanitizer
+flags. Both failures reproduced here. |
+| 6.2 Backport difficulty | **Clean apply.** The local Makefile blobs
+exactly match the candidate’s parent in both paths. `git apply --check
+--verbose` succeeded. No path or context adjustment is needed. |
+| 6.3 Equivalent fix | The local file histories and current recipes show
+the earlier Clang flag fix but no equivalent link probe. The pre-patch
+build results confirm the bug persists. |
 
-**3.1 Blame.** Record: the one-TD policy comes from fe1ccba52a8d9 "usb:
-xhci: Skip only one TD on Ring Underrun/Overrun" (v6.15 merge window).
-It is present here. Its own message assumes "one more TD is queued
-before any subsequent doorbell ring", which is not true when every URB
-was missed.
+### Phase 7 — Subsystem
 
-**3.2 Fixes tag.** Record: none. The behaviour being fixed is from
-fe1ccba52a8d9, which is in this tree.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for kernel runtime impact. The
+changed files build userspace filesystem selftests. Their availability
+matters to people and CI systems validating the kernel. |
+| 7.2 Activity | The latest 20 local selftest changes show active
+maintenance across multiple suites. The narrower histories show four
+commits touching the `fchmodat2` Makefile and three touching the current
+`openat2` Makefile path. |
 
-**3.3 File history.** Record:
-- In mainline it is one of a 5-patch series:
-  - patch 1: 3d9eeb336131b "Handle bogus TRB pointers in Missed Service
-    Error events"
-  - patch 2: this commit
-  - patches 3–5: 6814c2152d5dd, f7845f604ea11, 0c6d9901ea97b (refactors)
-- Patch 1 is already in this tree. Patches 3–5 build on this one, not
-  the other way round.
-- It is standalone.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** Record: Michal Pecio is the main recent contributor to
-the xHCI isoc/TD-skip logic, and also wrote fe1ccba52a8d9. The patch
-went through the maintainer, Mathias Nyman.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Toolchain-specific. Affected users build either suite
+with unavailable sanitizer runtimes or an incompatible static-link
+configuration. |
+| 8.2 Trigger | An ordinary unprivileged build suffices. Both
+configurations failed on every attempted pre-patch binary in the local
+x86-64 check. |
+| 8.3 Severity | **MEDIUM.** The failure prevents five validation
+programs from building. Its demonstrated impact is lost test coverage. |
+| 8.4 Risk versus benefit | **High benefit for affected builders, low
+overall backport risk.** Both suites become buildable, and default
+sanitizer-capable builds retain instrumentation. The explicit opt-out
+regression is the principal downside. |
 
-**3.5 Dependencies.** Record: it uses only `xhci_dequeue_td`,
-`ring_xrun_event` and `td->urb`, all of which exist here. `git apply
---check` succeeds (both hunks, offset −11).
+### Phase 9 — Decision
 
-## Phase 4: Mailing list
+**9.1 Record:** The strongest evidence for backporting is the local
+before-and-after result across five binaries, the exact preimage match,
+and the preservation of instrumentation on ordinary builds. The evidence
+against is the changed precedence of `USERCFLAGS` and the incomplete
+probe for configurations that supply link-relevant options through
+`CPPFLAGS`. The decision does not depend on the unverified breadth of
+the KernelCI failures.
 
-**4.1 Thread.** Record: `b4 dig -a` found the original "[PATCH 2/5]" in
-"xhci: Sort out the TD skipping business" (2026-08-04), then v2 "[PATCH
-v2 06/11] xhci features and fixes for usb-next" (2026-10-09). The patch
-is unchanged between the two.
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
-Review history:
-- Mathias took patch 1 to 7.3 as a fix and called patch 4 "much needed
-  refactoring".
-- The patch 5 discussion did not touch this patch.
-- Sashiko AI review: "found no issues".
-- There were no NAKs.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Correct and tested for the reported failures | PASS | Both failures
+reproduced and cleared locally. Both sanitizer-capable controls retained
+instrumentation. The flag-handling limits are recorded in 2.4. |
+| 2. Fixes a real user-facing bug | PASS | Both suites failed to link
+with the original Makefiles. |
+| 3. Important issue | PASS | Reproducible build failure eliminates five
+selftest binaries. Build errors qualify under the local rules. |
+| 4. Small and contained | PASS | Two Makefiles, +26/−10, 68 diff lines
+including context and headers. |
+| 5. No new feature or API | PASS | Only build-time selection of
+existing compiler flags changes. |
+| 6. Applies to this tree | PASS | Exact preimages, successful apply
+check, successful local builds. |
 
-**4.2 Reviewers.** Record: the maintainer applied it. Mathias's v2 cover
-letter says "xhci improvements and non-urgent fixes for usb-next". Two
-other patches in the same pull carry Cc: stable; this one does not.
+**9.3 Record:** Build-fix exception.
 
-**4.3 Bug report.** Record: none for this patch. Michal found it
-himself. The reporter in the thread (Bart Nagel) tested patch 1, not
-this one.
+**9.4 Record:** The reproducible recovery of both suites justifies the
+backport to v7.3.6. The observed flag-precedence issue narrows the claim
+that every previously working configuration behaves identically.
 
-**4.4 Series.** Record: patch 1 is already here. Patches 3–5 are not
-needed.
+### Verification
 
-**4.5 Stable list.** Record: a lore search found no stable discussion.
-There are no follow-up fixes (`--grep=535faefca402` found nothing).
+- **Phase 1.** Located the upstream commit with a path-limited subject
+  search and read its complete message and trailers with `git show`.
+- **Phase 2.** Inspected both hunks, `--numstat`, the common link
+  recipe, and the 68-line diff. Built `fchmodat2` before and after with
+  an explicit sanitizer opt-out and with a runtime-directory override in
+  `CPPFLAGS`. The verbose commands and binary symbols confirmed both
+  limitations.
+- **Phase 3.** Used line-limited blame, path-limited logs including the
+  former `openat2` path, original Makefile contents, author history, and
+  `MAINTAINERS`. `git merge-base --is-ancestor` against adjacent release
+  tags and `HEAD` confirmed both introduction versions and local
+  ancestry.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both
+  messages in the resulting thread. Direct browser and generic HTTP
+  archive requests failed. The b4 archive interface retrieved the
+  discussion and returned explicit no-match responses for both stable
+  queries.
+- **Phase 5.** Traced the top-level kselftest target, suite recursion,
+  compiler selection, user flags, and final link command directly in the
+  Makefiles. Searched sibling Makefiles for sanitizer flags.
+- **Phase 6.** Checked `HEAD`, the version Makefile, preimage blob IDs,
+  candidate ancestry, and clean patch application. Used temporary
+  patched Makefiles with the checkout’s real sources and `lib.mk`. A
+  final targeted `git diff` confirmed the reviewed files stayed
+  unmodified.
+- **Phase 7.** Read the most recent 20 selftest changes and the
+  histories of both affected Makefiles.
+- **Phase 8.** Built as UID 1000 on x86-64 using GCC 16.2 and Clang
+  21.1.8. `nm` checked ASan and UBSan symbols in each binary. `file`
+  confirmed all five GCC static outputs were statically linked.
 
-## Phase 5: Semantics
+  | Local configuration | Original v7.3.6 | With patch |
+  |---|---:|---:|
+  | GCC, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
+  | Clang, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
+  | GCC, `USERLDFLAGS=-static` | 0/5, incompatible ASan flag | 5/5
+  static, without sanitizers |
+  | Clang, resource directory containing headers but no runtimes | 0/5,
+  missing ASan archives | 5/5 without sanitizers |
 
-**5.1–5.3 Functions and calls.** Record: only `handle_tx_event()`,
-called from the transfer-event handler in IRQ context. The relevant
-callees are `xhci_dequeue_td` → `xhci_td_cleanup` →
-`xhci_giveback_urb_in_irq`.
-
-**5.4 Reachability.** Record: any isoc device (USB audio, UVC webcam) on
-an xHCI 1.0 controller whose queued TDs are all missed, for example
-under system latency. It is not something an unprivileged user can
-trigger on purpose.
-
-**5.5 Similar patterns.** Record: none relevant.
-
-## Phase 6: This tree
-
-**6.1 Code present?** Record: the tree is v7.3.6. The "Skipped one TD"
-code at lines 2866–2876 matches the pre-image exactly. The bug has been
-here since v6.15.
-
-**6.2 Backport difficulty.** Record: clean apply.
-
-**6.3 Related fixes present?** Record: 3d9eeb336131b (patch 1) and
-e95ace4abebd5 (the bounce buffer fix from the same pull) are present.
-Nothing else addresses this.
-
-## Phase 7: Subsystem
-
-**7.1 Criticality.** Record: USB host (xHCI), important; it drives the
-USB ports on nearly every x86 machine.
-
-**7.2 Activity.** Record: active, with ongoing TD-skip rework.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: users of xHCI 1.0 controllers with isoc
-devices.
-
-**8.2 Trigger.** Record: every queued isoc TD is missed, then an xrun
-event arrives with the skip flag still set. That is uncommon but
-realistic under load.
-
-**8.3 Severity.** Record: MEDIUM-HIGH. An audio or video stream stops
-for good, and only closing and reopening the device recovers it.
-
-**8.4 Benefit vs. risk.** Record: medium benefit, low risk. The change
-is small, the path is narrow, and it is a strict superset of the old
-giveback.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- **For:** a real liveness bug that the author identifies as a bug fix;
-  small and self-contained; clean apply; the policy it fixes is in this
-  tree; sound safety argument; no follow-up fixes in mainline.
-- **Against:** the maintainer called it "non-urgent" and sent it to
-  -next without a stable tag; no user report; the TD-skip logic has had
-  regressions before.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (sound reasoning, author-tested
-   series, in mainline since 7.4-rc1).
-2. Fixes a real bug: PASS.
-3. Important issue: PASS (a device-level hang of isoc streams).
-4. Small and contained: PASS (32 lines, one function).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
-
-**9.3 Exception category.** Record: none.
-
-**9.4 Decision.** Record: YES. The fix closes a permanent isoc stall
-that the one-TD policy from v6.15 left open, at low risk.
-
-## Verification
-
-- [Phase 1] Read commit 535faefca4029 in `origin/master` (v7.4-rc5).
-  Tags as listed above.
-- [Phase 2] Read `xhci_td_cleanup`. Giveback happens only when
-  `num_tds_done == num_tds`. Confirmed `HCD_BH` in `xhci.c:5610`.
-- [Phase 3] `git blame`: the one-TD code is from fe1ccba52a8d9 (v6.15),
-  and I read that commit. Confirmed patch 1 (3d9eeb336131b) is in HEAD.
-  `git apply --check` is clean.
-- [Phase 3] Sibling tags: only the bounce-buffer and sideband patches
-  have Cc: stable.
-- [Phase 4] `b4 dig -a` and `lei` fetched the v1 thread (15 messages)
-  and the v2 thread (26 messages). Read the cover letters, Mathias's
-  replies and the Sashiko verdict.
-- [Phase 4] A lore subject search found no stable discussion. Mainline
-  `--grep` for the SHA found no follow-up fixes.
-- [Phase 6] `git describe` reports v7.3.6. The local pre-image matches
-  the diff.
-- UNVERIFIED: no compile test was done. The patch applies to byte-
-  identical context and uses only existing identifiers.
-- UNVERIFIED: no real-world user report of the stall was found. The
-  impact is based on the author's analysis and the code mechanism above.
+- **Phase 9.** Compared the measured results and diff against the
+  checked-out stable rules. Local verification covered building and
+  linking. Runtime equivalence comes from the author’s test report.
+  Independent cross-architecture KernelCI results remain unverified.
 
 **YES**
 
- drivers/usb/host/xhci-ring.c | 32 +++++++++++++++++++-------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ tools/testing/selftests/fchmodat2/Makefile     | 18 +++++++++++++-----
+ .../selftests/filesystems/openat2/Makefile     | 18 +++++++++++++-----
+ 2 files changed, 26 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index af2190d671a17..43afaf0eaef9c 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -2689,6 +2689,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 	unsigned int slot_id;
- 	int ep_index;
- 	struct xhci_td *td = NULL;
-+	struct urb *missed_urb = NULL;
- 	dma_addr_t ep_trb_dma;
- 	union xhci_trb *ep_trb;
- 	int status = -EINPROGRESS;
-@@ -2909,26 +2910,31 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 					return 0;
+diff --git a/tools/testing/selftests/fchmodat2/Makefile b/tools/testing/selftests/fchmodat2/Makefile
+index 4373cea79b794..21f6b0b0cdc8f 100644
+--- a/tools/testing/selftests/fchmodat2/Makefile
++++ b/tools/testing/selftests/fchmodat2/Makefile
+@@ -1,15 +1,23 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
  
- 				/*
--				 * TD was missed, skip it. Core already initialized frame->status
--				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 * If skip flag is still set at xrun, we are on xHCI 1.0 and our TRB
-+				 * pointer is zero again. All missed TDs can be given back, but we
-+				 * don't know which were missed and which were queued after the xrun
-+				 * occurred. We can safely give back the first pending URB.
- 				 */
--				xhci_dequeue_td(xhci, td, ep_ring, 0);
-+				if (ring_xrun_event) {
-+					if (!missed_urb)
-+						missed_urb = td->urb;
- 
--				if (!list_empty(&ep_ring->td_list)) {
--					if (ring_xrun_event) {
--						/*
--						 * If we are here, we are on xHCI 1.0 host with no
--						 * idea how many TDs were missed or where the xrun
--						 * occurred. New TDs may have been added after the
--						 * xrun, so skip only one TD to be safe.
--						 */
--						xhci_dbg(xhci, "Skipped one TD for slot %u ep %u",
-+					if (td->urb != missed_urb) {
-+						xhci_dbg(xhci, "Skipped one URB for slot %u ep %u",
- 								slot_id, ep_index);
- 						return 0;
- 					}
--					continue;
- 				}
- 
-+				/*
-+				 * TD was missed, skip it. Core already initialized frame->status
-+				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 */
-+				xhci_dequeue_td(xhci, td, ep_ring, 0);
+-CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(KHDR_INCLUDES)
++CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
 +
-+				if (!list_empty(&ep_ring->td_list))
-+					continue;
++TEST_GEN_PROGS := fchmodat2_test
 +
- 				xhci_dbg(xhci, "All TDs skipped for slot %u ep %u. Clear skip flag.\n",
- 					 slot_id, ep_index);
- 				ep->skip = false;
++include ../lib.mk
+ 
+ # gcc requires -static-libasan in order to ensure that Address Sanitizer's
+ # library is the first one loaded. However, clang already statically links the
+ # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
+ # -static-libasan for clang builds.
++SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
+ ifeq ($(LLVM),)
+-    CFLAGS += -static-libasan
++    SANITIZER_CFLAGS += -static-libasan
+ endif
+ 
+-TEST_GEN_PROGS := fchmodat2_test
+-
+-include ../lib.mk
++# Build without the sanitizers when the toolchain cannot link them.
++ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
++	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
++	echo y),y)
++CFLAGS += $(SANITIZER_CFLAGS)
++endif
+diff --git a/tools/testing/selftests/filesystems/openat2/Makefile b/tools/testing/selftests/filesystems/openat2/Makefile
+index d848aac96bded..2f712dfcbf75c 100644
+--- a/tools/testing/selftests/filesystems/openat2/Makefile
++++ b/tools/testing/selftests/filesystems/openat2/Makefile
+@@ -1,17 +1,25 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ CFLAGS += $(KHDR_INCLUDES)
+-CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(TOOLS_INCLUDES)
++CFLAGS += -Wall -O2 -g $(TOOLS_INCLUDES)
+ TEST_GEN_PROGS := openat2_test resolve_test rename_attack_test emptypath_test
+ 
++LOCAL_HDRS += helpers.h
++
++include ../../lib.mk
++
+ # gcc requires -static-libasan in order to ensure that Address Sanitizer's
+ # library is the first one loaded. However, clang already statically links the
+ # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
+ # -static-libasan for clang builds.
++SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
+ ifeq ($(LLVM),)
+-    CFLAGS += -static-libasan
++    SANITIZER_CFLAGS += -static-libasan
+ endif
+ 
+-LOCAL_HDRS += helpers.h
+-
+-include ../../lib.mk
++# Build without the sanitizers when the toolchain cannot link them.
++ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
++	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
++	echo y),y)
++CFLAGS += $(SANITIZER_CFLAGS)
++endif
 -- 
 2.53.0
 
