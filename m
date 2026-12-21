@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851927;
-	b=yPJQ/qHJ6iM1HdNI1JRlEisEmfXhuqj8X6Uo7WaMp6nFyrIxECNMBg/ifXe0n3MjA7Fl
-	 Hk4yvZ6h12w720Z0WgNprXayuxpSChe/YrYuRrodLgqWKW1cLODCfh5IrIIveZFDQjUmy
-	 7X+XuFIwoBo4rt7eXgg60+STN5AX77SkFtkPoYNiBdidNhFxzf7bvor9co81kKngBm12Z
-	 kGIN721TKjFQVMyEgoYCrQqjvKhD3GAlXP4R9lARb3S5q78mrgAvCvCb8hBuF4polf/RT
-	 38OZBXBaz3fIuoL/F9OEbA4dmMf5NMjOlnTWh5M9t+3bQLpGkUNVCZ0ktDoRrhLqovA==
+	t=1797851993;
+	b=P3weFi/24f0RYQq3Hl4eAeZtkqkUP21nYeoMxo4JxPfctJxanSSbSIwiWKRwovFIAR6V
+	 XWZY3AYMpdB8sUnypH523dVAluCI9kMn6HwdQ9Am3rCm0JH/BVOGTBNFBlvtzi/WV/7Wo
+	 E2zdn3QLNQZuNi04cwAbpL1b/VJbIhgvGK6NZb8EWaarpRhteifworfSpdcqpRfn+zBrd
+	 cjkN2Z6zM9yYpo9ByFsgsjtyL9LlV3nPkwvz0/5kMMjhAEsjBT2gDZiBKZhv86BKUb2cM
+	 WywHOE8YTRq01bBwdKMfglxJ+mJAJrKyiJ/LzbnB2nbo+Y5+Lp+n+PBtLwkOLtMRBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851927;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/L+nIjg2pobH8Ps9cZLOu2wcsOxCB55Oq8HEiH4Kixw=;
-	b=Y/4DflzBuvhrLgsfDTguT4ofxjWpolbvMru1vogTHGUn8sXpzQs/lL1vTPm40iGpzfbP
-	 JrWx9b4tt6Hw3n3AFTw6W/mAmxFzPNqkEXFM11sQLrOWTKoBVXwpQj8bLCYPHtA9eFfRZ
-	 1v7tN2Lew5MKnheYWBiC7UKIBkIc5U+c6L8S7e9R67cy3vmCjxICHJ0IwV32yogfzAjXt
-	 h/2+pvZ8D7K7ZhF9fRXc8UmmSxkhGa15Ky7zdNgWBtZVy+qZEUZ56CVSaqf9DKRoRX4/3
-	 5QchHdf83jc+7K5v94bahqE2RW9eWXYFXQsyLeWJKIQ5IX3Sf7HCBkoPEAV3uFMvDVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851993;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A5zbfz2GbEBTfIxwgTF1uZxRLsQJlAwMFvDqb2Tzt4o=;
+	b=gNK51hzrSIMx2MbvZK0qNsuU7jsgE9bYt2Ow035dmShEzQsib3kkdpMWYNrE5ZXjLcYj
+	 FvFtAjZRfoNIdT1nR/DCtFlrS4FcLL+h4p5GxHWfM8kN0YNBxF+RiLl6Xn8LZgu3NBZI4
+	 AYwJgxdOyQ5VuQNL8P+t8HWVWqB4FXybtcR+lIUATGl6ksIq0Rc+qQeTTsMIupQUrYvUk
+	 HQq7vgTBo5WsEIEAtdLq+6Awry/Jvprv69sKtGo0chantl92+C4IZMWJ0AlJ3G00VMQqS
+	 /a2H4Y+tbktTr1LP7ljhXrpMpBUY/u9tMxQcmcgGnVqmctPZeq9AcXfkN+gGXJq8ObA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Oubox8is;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjcPqdRu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50935606A31A;
-	Mon, 21 Dec 2026 11:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50935606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29C9606A31A;
+	Mon, 21 Dec 2026 11:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Oubox8is
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797851925;
-	bh=5OUqATtSb5sGC4IOhc8ODpgQa2HfYWF/uVVJcH8qdmU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Oubox8isyHiox55aEphG53dC91zCuWeIPJJlkxmxm1NVwpNUcVlpRvotLf8lB7WMY
-	 rz6wPltczI/TjAHU2/G4l4jKaAK/mnRoCJkRxWVN6TazeB0ejoiTP29Ht4kh6XT36g
-	 2XoWadhQkBJG3WI+r+zjlIBc3MR6/p7fQDLCYYSugnJhHTUV/in3Temb6G/MJqIn+b
-	 +pewp0CFfUbpiY/K6mdm/z0vYadryBiHiAwHOAvYRUnWmyMhvflEN1N+byKA9mVwgP
-	 GUYLE0ejcfPQ1lsC1yMHyAw/gYRGKWr/kVzDxSTHz1J0BfexqN5fTDhUMxmbQ/9Kf7
-	 3IT2+Mdm38dXw==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1B53217E0E6F;
-	Mon, 21 Dec 2026 12:18:45 +0100 (CET)
-Message-ID: <5a862955-f9a3-494f-ae3d-dc9f8f9d41da@collabora.com>
-Date: Mon, 21 Dec 2026 12:18:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjcPqdRu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EB691F000D9;
+	Mon, 21 Dec 2026 11:19:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797851993;
+	bh=A5zbfz2GbEBTfIxwgTF1uZxRLsQJlAwMFvDqb2Tzt4o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CjcPqdRu+aCzBf5GBY2S0St9c52K6TDO5qTVLHg5y/1bcpggM8Z5Z2iMFlJ+kOFpJ
+	 4Z89OQGyRl9v6BPrdyRlIxOEMpIfgcxuCZQHEeJmNae5imhfhf5H1MvTl+jxv6/X8J
+	 cEio9dq3aEGuIx/icM2Zdm4FkoUAoBxuJQgtL4q9Z2iKXT//yELhyb4E6JQmqUcKNF
+	 P2A/N+kUsjdqQgqZfTRtEY6fIpvsBldiLSwcAoTTlqBMfu2WZojXC4AMuEbRDHVTch
+	 2Nuz3JXqtORW9J2qM2yzkd6jW1mdt8PwLEQChA3FA16Q3IKTN9JBn5s4mDdfC6M/wr
+	 IALyGakvzOIog==
+Date: Mon, 21 Dec 2026 11:19:46 +0000
+From: Will Deacon <will@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kees@kernel.org,
+	shuah@kernel.org, maz@kernel.org, thomas.weissschuh@linutronix.de,
+	ebiggers@kernel.org, tglx@kernel.org, kmal@cock.li,
+	yeoreum.yun@arm.com, linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/2] arm64: Add support for Syscall User Dispatch
+Message-ID: <aykLUq5PNfLitGn2@willie-the-truck>
+References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,60 +60,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] iio: adc: mt6577_auxadc: modernize driver, add efuse
- calibration and mt6768
-To: rva333@protonmail.com, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 
-On 12/19/26 16:04, Roman Vivchar via B4 Relay wrote:
-> This patch series refactors mt6577 auxadc driver to use modern kernel
-> APIs like devm_* and guard(). It also adds calibration for mt6765-compatible
-> AuxADCs for better results. While thermal driver already has calibration,
-> it applies only to SoC-wide thermal. MediaTek boards routinely have
-> external board NTCs connected to this ADC. This change helps to provide
-> better thermal reporting on such boards.
-> 
-> Tested on Xiaomi Redmi Note 9 and Realme C3.
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+On Mon, Dec 21, 2026 at 03:06:05PM +0800, Jinjie Ruan wrote:
+> Syscall User Dispatch (SUD) redirects syscalls issued outside a
+> userspace-specified address range to a signal handler.  Returning from a
+> signal while SUD is active executes the sigreturn syscall from the signal
+> trampoline, which must not be dispatched; with a locked selector this
+> recurses infinitely into the handler.
 
-The entire series is
+... but why? This thing is basically a rootkit in a trenchcoat. Why do
+we want it on arm64? The original motivation for x86 was, I believe,
+related to running Windows games but we've already got enough craziness
+kicking around for that (e.g. broken emulation of split lock atomics)
+and so I don't think we should be adding more crap like this for a
+use-case that I frankly couldn't care less about.
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-
-Thanks!
-
-> ---
-> Ben Grisdale (2):
->        dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add support for calibration
->        iio: adc: mt6577_auxadc: Add efuse calibration support
-> 
-> Roman Vivchar (2):
->        dt-bindings: iio: adc: mediatek,mt2701-auxadc: add mt6768
->        iio: adc: mt6577_auxadc: convert driver to modern APIs
-> 
->   .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml   |  22 ++++-
->   drivers/iio/adc/mt6577_auxadc.c                    | 110 +++++++++++++++------
->   2 files changed, 103 insertions(+), 29 deletions(-)
-> ---
-> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-> change-id: 20261217-6768-adc-fe52a201a959
-> 
-> Best regards,
-> --
-> Roman Vivchar <rva333@protonmail.com>
-
+Will
