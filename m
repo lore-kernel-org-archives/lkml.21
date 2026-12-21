@@ -1,103 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891141;
-	b=2UWSgMcryJyDlW54kEQRinRVHrRj7Caks4eVWrBSG/wCl9bfUGIqmjfZDjGVCnF6dxxI
-	 zhgRV/ymHNM28rtvwAQ1M9yQdLfTGYF6u1DmUXbMf2IR0W6+QfRNITDqWBTaEm0RJsZu5
-	 ik+UAaO7LjvpWxl420OlhBITGJMiZLuFy2zE7CDTGTty2uIUMzKkZuGw69RhCnn2iZnhN
-	 6ppO5jr/U541LhbdcBfZafQ/KtsqIoR5zHbhpvu08H//J04CHGG/FyzKpcuEaRetsL2fd
-	 pH8jJ8ZTqw3nf9qRYBPrw6zdk3h+0P4LYkCZth9lJVBR0/08QO9zudk+kzdBD8vn5zA==
+	t=1797891176;
+	b=4ld8WT3pUz2eLfQ+F1jMYwlDv/MQ8HX4m5Qz2UILNgJUhbU3LIZdACpiv70nyuLOeGS5
+	 Jl3L3Ektg1RNt7iWR/WCgp4ZHsX0SFijv2K7EIbBgNo8k3ZQfPPsv5NmW64+yYh54atD2
+	 x5khBpqYSr+df7EBmIWOJwN6oXk+d8C8OTmRE5pf0kOlMoKgo9j4N/P5KVGKLvbsjg245
+	 TCbgY7fHk1JXD5q44X7OMzJuB4JVWBPQ0e5Is5WAbKXPvQ3+VT4cG6Jx8unYIkZuW3f1+
+	 yMqEyMeIxdLTh95J18CAwiTjRhHehC5xArloX2xBb50eeSsxWKMnXssTM5V1/vNNvrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891141;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Lw5FGh1v5GZMB3ywXzbxkwfsdfLa1hQGrKPI4AnoFY0=;
-	b=QfM4VVG56dfnRrxE5U8qa/UiJwoScLKSak1XYQHv/H6jnSxohvqgNyQTJisxsmmCDdw4
-	 3hzQYYcO4Old8wzzeR3QHCFMHLQGUPLtKzA/Wc1XJgVcZetSG8ZbQoONuP+43ZqdY8B6/
-	 2dGgMxLiNJiZ77ta+Xuxod1XEezIPkal+ggkU2YnefwQ1EBK6B3xUuaI1gMuEqLS1AKrk
-	 cC+7qrXYE7SBdBAQOkeZTlNDoxxahmJP6GI21REEpC5TfLsaYuCxnERQEHG95av7I5OC4
-	 mODCHORT/re4Vxmj9K5J7k0N5fmWUDCkthF9LqAWh83h1nVdYJG20BRBWVlYabAqKmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891176;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=57R7053N29p+VMw9Jy2v4Z/glZu/tDw/q5RBtdecsuw=;
+	b=uZXdyKt1HvK6Pt372p8KQqyfB5ZjLseAWHJoTtucaMwXoF7fAabmPW2FL4UFWSCPJxcW
+	 WXfSlaaNrjrQC81cvs7Sk3Zp6BneicSIxsEpIhYX/vKGEuYYhBvdvuX/JCeEYmGbmnTZT
+	 7SNfwgtUBUrIofpGquKmuxcDTfBgK40RiAG/rHdX7GH99mO8sC3P7YsmdSDDck8aJCBmP
+	 v8FD2QU8Rx2sHhryEWIUsJJq32R5SjSDeiOElvh1R3S3XpgYKHZk7zz3IW9XjgwIR2KR/
+	 UTS/EvFZSA27EZ+o3ObGwt7VPNZKC9FxX4+txgUAnX5E9v4JCHksIxmzmxJtkI3/4hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A5USSlqb;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=gxASDNGO;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB943606A68E
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:12:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB943606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3241606A31A;
+	Mon, 21 Dec 2026 22:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3241606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A5USSlqb
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ffcf1681so179189c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:12:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891140; x=1798495940; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Lw5FGh1v5GZMB3ywXzbxkwfsdfLa1hQGrKPI4AnoFY0=;
-        b=A5USSlqbx3kmwWWcQq0YDI7SQPTS38hL4nLyrSBpNJrQeZiKGG0KVdzFwWHWyRWKxF
-         VRqYavZDZfmKcqcxEZSaXfHYPQ2ViEUR96D7L+QTdQKznmwfRyT4Db1aH1cayL7wcyan
-         K7HzmooHF0x+i3oipjHx68whh6mAKKy5sHvcGF5P9iiBPGykDfNp/uuu6ZFmOW5U618K
-         Je0fZmI4rua2y/e7YY9DnuGvuYzHDM0/2IBthLg5D0ZddrtNE/2cdqZBFP3FpZOURx9O
-         2IBV9isOSnPUphP4bH15Ygr2YVaGp7DMmVUH6zVYGdyvaza0twL4OgSKDW6srniXcGkc
-         RCag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891140; x=1798495940;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lw5FGh1v5GZMB3ywXzbxkwfsdfLa1hQGrKPI4AnoFY0=;
-        b=vujWWZ5Bip0JHwRfxDQjNpVHDrrK73exul/V7N0dwsU091Zi37AhwMI1BwVvbBcfsU
-         Gy1JayMXia65ZZ3k4Qx2cwyMu1kfP5zc/weHYophYDpDhri6pXtQjxbibBrw443KgcRK
-         0bWRi0y2kZokREW+5Jdq0poX4pIpOP4II60i0omzmNKGXVQq/0yeoNbYVIONsHoVbjHa
-         GjaSia3OdSf/yI2NtKwuCG6wLtsR5JfqejaJQqqvGSBirzfgiDlLpAQzK+xY1i+yDqG+
-         xJ10WUHd2s1YAkmZtUdqpSXaCTfWOwEaP6VMqRWMtmgQLGY7YeZRv+vKiM1YdgxQDGX2
-         y6wg==
-X-Forwarded-Encrypted: i=1; AL+hErHlqqQ+lfo5XwjT2TwPIt4vmf5RpAlAI9lR4f5vYPTkePNjID4CRbBh2tCKyGH6rNcXWdJRVApUj20it4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE27eXgKU/poLnmZoLtzsLDLViGqYeJdIlCVOMApWo11IBuUa+e
-	2xacYKYSv93d8X9Kk8lw6Yj+aQRULK6CtVbJBkV5RqBwlvsJqC34oxbd
-X-Gm-Gg: AZFdTZeX8QrQCo09wcyIzzGKM0w6ka2j2pmASpHTxprza+HgqsVSIlR/IXATbbT5gkL
-	7KOUS5UzddWbU3ukEJ6beVBkSpxeeDlkf6ppyxFqhJLp9WhQJLp0Ei2zAAPewBfdoC1IgHMEsjR
-	u/rYCZoUVy1czb2TnVf5WBSRCbbirLLzdiOOz5FBBxf76YRgxGoyLuiwD0ZlV1B9podP8Er9bk4
-	YLGLCb4uoAhkEvoxwoyMvWSmvrB66hfaR2x9nN2dtbXEz1bOJccEEtCoH1nhQmGXPmd1ctqV0EJ
-	jkTyffv9AsZeSUkjKy9QpW/S3bSXs3s0bg/DadypBYBJyCXALBddz6722jiIp4s4J84iMUNrHJg
-	ZEwlV/6h0hgFmFWBHSMOuFfjHOBBh90YgaE+KpT4n2wHjsdRa8jbMEEZxL4cyRFY3Qgmi+rR4zs
-	H4cxvRRuHNZQB3IyY+PuU+35dsvq/y5bsiE4EGgChcduS7kmiG2gJvPT1gi18cnM1kjiADcn9d6
-	JLBN946LtLWCkkdkmFgVpqouARCBQiksTX1/a1bnpe4Lp/hviWHkO9J0kr6rTZll4RSbaJuBvni
-	qezIpYWTz5oSmIg/zyBl0r0dTGJVNoXE+KRHhJz4wJuzHWFZil2ZjXVtTzazgSoWd3XzthaL7od
-	FwOHd7hqx8cGm3u9t7FCPx417ZSe4wJ9i6B/mOf2trCnwg3w5gnIwIheNQw==
-X-Received: by 2002:a05:701a:cbd9:20b0:1b5:43d8:b82a with SMTP id a92af1059eb24-1c14e409e40mr8334924c88.9.1797891139779;
-        Mon, 21 Dec 2026 14:12:19 -0800 (PST)
-Received: from lenovo (r186-50-68-169.dialup.adsl.anteldata.net.uy. [186.50.68.169])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm26351677c88.12.2026.12.21.14.12.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 14:12:19 -0800 (PST)
-From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
-Date: Mon, 21 Dec 2026 19:10:39 -0300
-Message-ID: <7bc26d4b15636f618d273a0e50b1b52b216af8cd.1797890969.git.ldominguezvega@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797890969.git.ldominguezvega@gmail.com>
-References: <cover.1797215076.git.ldominguezvega@gmail.com> <cover.1797890969.git.ldominguezvega@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=gxASDNGO
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AAF7E111E37;
+	Mon, 21 Dec 2026 23:12:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797891169; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=57R7053N29p+VMw9Jy2v4Z/glZu/tDw/q5RBtdecsuw=;
+	b=gxASDNGOV4puqKv/ufzCBkarcstNKc7F2yahLO/glfI/8CkdFL1tqiv/gwOCvl8DtVG7Sc
+	nI7Q1hYbrcSeeA8V4sy605Y88sdHyRTTJSINrrdt8McLc8UEacFXPV1vo1/kNUVbJG30F4
+	n1ehW/83lqEFtlDgSxNmZcpeov/cWA2r1B/GwUgHRwnKt8u34xXLjLLIQil+9oKkK0Ujqx
+	ur33IPGaByUQo34Rsbpq9v2tK9aTMiiG2JurrclIcUZmxV7gskUYcMiY5fv7HbosJAwRXv
+	ALgYGRnu+eJcM8ZdzLwND18K9qkz7f5JmZ+JlXKVaXTejJ7bnJCsbDkmqJrIFw==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-phy@lists.infradead.org
+Cc: Pankaj Dev <pankaj.dev@st.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Rahul Kumar <rahul.kumar05@st.com>,
+	Christian Bruel <christian.bruel@foss.st.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	devicetree@vger.kernel.org,
+	kernel@dh-electronics.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH v7] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
+Date: Mon, 21 Dec 2026 23:12:10 +0100
+Message-ID: <20261221221242.191142-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,460 +79,530 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Add a hwmon driver for the two fans of the Bitland embedded controller
-on the Lenovo ThinkBook 16p Gen 2 (AMD). It binds to the bitland_ec.fan
-auxiliary device that the bitland-ec platform driver creates only on the
-BIOS and EC firmware release whose EC firmware was analysed, and uses
-the EC RAM helpers from <linux/platform_data/x86/bitland-ec.h>:
+From: Pankaj Dev <pankaj.dev@st.com>
 
- - fan[1-2]_input reports the fan speed in RPM (EC RAM 0x8830/0x8832,
-   big-endian, clamped at 4000 by the firmware). The EC updates the two
-   bytes separately, so the reading is retried until the high byte is
-   stable.
- - pwm[1-2] reports the current duty (0x1805/0x1804) scaled by the PWM
-   cycle (0x1841) to 0-255.
- - pwm[1-2]_enable switches each fan between the EC fan curve (2) and
-   full speed (0) through the duty overrides at 0x883E/0x883F. A lower
-   manual duty is deliberately not offered: once an override is set,
-   the EC firmware has no thermal fallback and only sleep or power-off
-   clears it. Suspend, shutdown and unbinding return both fans to the
-   EC curve; from shutdown onwards further writes are refused under the
-   hwmon lock, so a racing write cannot leave a fan at full speed across
-   a reboot.
+Add USB2 PHY driver for STM32MP25 USB2 controllers, which includes the
+USB2.0 host-only controller and USB 2.0 part of the DWC3 controller.
+Two such PHYs in total are present in STM32MP25 SoC, they both are
+slightly different, therefore they use different compatible string
+to discern them.
 
-Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
-fan to full speed raises its duty to 255 and its reading to the
-firmware's 4000 RPM cap, and switching back returns it to the EC curve;
-values other than 0 and 2 are rejected; unloading this driver, or the
-platform driver while this one is bound, returns a fan at full speed to
-the EC curve, and the driver rebinds when the platform driver is loaded
-again. The suspend and shutdown fan reset was not tested on hardware.
-Built with W=1 and checked with sparse and checkpatch --strict.
-
-Tool use: this driver and changelog were produced by an AI coding
-assistant, Claude Opus 5.5 through Claude Code, working interactively
-with the submitter, who directed the work, ran every hardware test
-above, reviewed the code and is responsible for it. Its code was moved
-out of the platform driver of earlier versions, which Claude Fable 5.2
-reviewed for correctness and security (its findings on suspend and
-shutdown handling are addressed here).
-
-Acked-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
+Reviewed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Signed-off-by: Pankaj Dev <pankaj.dev@st.com>
+Co-developed-by: Rahul Kumar <rahul.kumar05@st.com>
+Signed-off-by: Rahul Kumar <rahul.kumar05@st.com>
+Co-developed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Co-developed-by: Christian Bruel <christian.bruel@foss.st.com>
+Signed-off-by: Christian Bruel <christian.bruel@foss.st.com>
+Co-developed-by: Marek Vasut <marex@nabladev.com>
+Signed-off-by: Marek Vasut <marex@nabladev.com>
 ---
- Documentation/hwmon/bitland-ec-hwmon.rst |  45 ++++
- Documentation/hwmon/index.rst            |   1 +
- MAINTAINERS                              |   3 +
- drivers/hwmon/Kconfig                    |  12 +
- drivers/hwmon/Makefile                   |   1 +
- drivers/hwmon/bitland-ec-hwmon.c         | 280 +++++++++++++++++++++++
- 6 files changed, 342 insertions(+)
- create mode 100644 Documentation/hwmon/bitland-ec-hwmon.rst
- create mode 100644 drivers/hwmon/bitland-ec-hwmon.c
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Christian Bruel <christian.bruel@foss.st.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Pankaj Dev <pankaj.dev@st.com>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
+Cc: Rahul Kumar <rahul.kumar05@st.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: kernel@dh-electronics.com
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+---
+V2: - Fix up Sob/Cdb lines
+    - Operate PHY as a syscon subnode
+V3: - Update copyright years
+    - Register two sets of clock, one 480 MHz PLL and one CMN
+    - Split PHY ops per PHY, since the PHY2 does not have set mode ops
+    - Fix up Sob/Cdb lines further
+V4: - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
+      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
+V5: Cache both PHY mode and submode
+V6: - Rebase on next-20261211
+    - Add RB/TB from Fabrice
+    - Add TB from Dario
+V7: - Depend on RESET_CONTROLLER
+    - Select MFD_SYSCON
+    - Add phy_lock mutex around init and exit calls, turn en_refcnt into integer
+    - Add error unwinding into init and exit calls
+    - Update bit handling in stm32_usb2phy_set_mode()
+    - Reorder probe function, register PHY last, validate match data
+    - Drop sleep ops
+---
+ drivers/phy/st/Kconfig             |  12 +
+ drivers/phy/st/Makefile            |   1 +
+ drivers/phy/st/phy-stm32-usb2phy.c | 418 +++++++++++++++++++++++++++++
+ 3 files changed, 431 insertions(+)
+ create mode 100644 drivers/phy/st/phy-stm32-usb2phy.c
 
-diff --git a/Documentation/hwmon/bitland-ec-hwmon.rst b/Documentation/hwmon/bitland-ec-hwmon.rst
-new file mode 100644
-index 0000000000..0088702335
---- /dev/null
-+++ b/Documentation/hwmon/bitland-ec-hwmon.rst
-@@ -0,0 +1,45 @@
-+.. SPDX-License-Identifier: GPL-2.0
+diff --git a/drivers/phy/st/Kconfig b/drivers/phy/st/Kconfig
+index 49206185e5633..ac76970ae830a 100644
+--- a/drivers/phy/st/Kconfig
++++ b/drivers/phy/st/Kconfig
+@@ -58,3 +58,15 @@ config PHY_STM32_USBPHYC
+ 	  used by an HS USB Host controller, and the second one is shared
+ 	  between an HS USB OTG controller and an HS USB Host controller,
+ 	  selected by a USB switch.
 +
-+Kernel driver bitland-ec-hwmon
-+==============================
-+
-+Supported systems:
-+
-+  * Lenovo ThinkBook 16p Gen 2 (AMD, "ThinkBook 16p G2 ACH") with BIOS
-+    GXCN50WW (EC firmware release 1.50)
-+
-+Author: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
-+
-+Description
-+-----------
-+
-+This driver reports the two fans of the Bitland embedded controller found
-+on the Lenovo ThinkBook 16p Gen 2, and can switch each fan between the EC
-+fan curve and full speed. It binds to the auxiliary device created by the
-+``bitland-ec`` platform driver, which only creates it on the BIOS and EC
-+firmware release listed above; see
-+Documentation/admin-guide/laptops/bitland-ec.rst.
-+
-+The fan state lives in EC RAM outside the ACPI EC address space and is read
-+and written through vendor EC commands. The EC firmware has no thermal
-+fallback once a manual duty override is set, so the driver only offers full
-+speed or the EC curve, never a lower manual duty.
-+
-+Sysfs entries
-+-------------
-+
-+The hwmon device is named ``bitland_ec``.
-+
-+======================= ==== ================================================
-+fan[1-2]_input          RO   Fan speed in RPM. The EC firmware clamps the
-+                             reading at 4000 RPM, so any higher speed reads
-+                             as 4000.
-+pwm[1-2]                RO   Current PWM duty, 0-255.
-+pwm[1-2]_enable         RW   ``2``: the EC fan curve drives the fan
-+                             (default). ``0``: full speed. No other value is
-+                             accepted.
-+======================= ==== ================================================
-+
-+After switching back to ``2`` the EC lowers the duty one step at a time,
-+which takes about 40 seconds. Suspend, shutdown and unloading the driver
-+return both fans to the EC curve; set ``0`` again after resume if needed.
-diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-index 199ca79621..11fe0ee8d8 100644
---- a/Documentation/hwmon/index.rst
-+++ b/Documentation/hwmon/index.rst
-@@ -55,6 +55,7 @@ Hardware Monitoring Kernel Drivers
-    axiado-tsadc
-    bcm54140
-    bel-pfe
-+   bitland-ec-hwmon
-    bpa-rs600
-    cgbc-hwmon
-    chipcap2
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b0692b9214..92d718bc93 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4784,8 +4784,11 @@ F:	block/bfq-*
- BITLAND EC DRIVER
- M:	Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
- L:	platform-driver-x86@vger.kernel.org
-+L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	Documentation/admin-guide/laptops/bitland-ec.rst
-+F:	Documentation/hwmon/bitland-ec-hwmon.rst
-+F:	drivers/hwmon/bitland-ec-hwmon.c
- F:	drivers/platform/x86/bitland-ec.c
- F:	include/linux/platform_data/x86/bitland-ec.h
- 
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a4..def84ea4ae 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2866,6 +2866,18 @@ config SENSORS_ASUS_EC
- 	  This driver can also be built as a module. If so, the module
- 	  will be called asus_ec_sensors.
- 
-+config SENSORS_BITLAND_EC
-+	tristate "Bitland EC fans on the Lenovo ThinkBook 16p Gen 2"
-+	depends on BITLAND_EC
++config PHY_STM32_USB2PHY
++	tristate "STMicroelectronics STM32MP25 USB2.0 PHY Controller driver"
++	depends on ARCH_STM32 || COMPILE_TEST
++	depends on COMMON_CLK
++	depends on RESET_CONTROLLER
++	select GENERIC_PHY
++	select MFD_SYSCON
 +	help
-+	  If you say yes here you get fan speed and PWM duty monitoring,
-+	  and switching each fan between full speed and the EC fan curve,
-+	  for the Bitland embedded controller of the Lenovo ThinkBook 16p
-+	  Gen 2 (AMD).
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called bitland-ec-hwmon.
-+
- config SENSORS_HONOR_FMI
- 	tristate "HONOR FMI-XX fan monitor"
- 	depends on X86 && ACPI
-diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
-index d4c345ed72..6fb8ea28c0 100644
---- a/drivers/hwmon/Makefile
-+++ b/drivers/hwmon/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_SENSORS_ACPI_POWER) += acpi_power_meter.o
- obj-$(CONFIG_SENSORS_ATK0110)	+= asus_atk0110.o
- obj-$(CONFIG_SENSORS_ASUS_EC)	+= asus-ec-sensors.o
- obj-$(CONFIG_SENSORS_ASUS_WMI)	+= asus_wmi_sensors.o
-+obj-$(CONFIG_SENSORS_BITLAND_EC)	+= bitland-ec-hwmon.o
- obj-$(CONFIG_SENSORS_HONOR_FMI)	+= honor-fmi.o
- obj-$(CONFIG_SENSORS_HP_WMI)	+= hp-wmi-sensors.o
- 
-diff --git a/drivers/hwmon/bitland-ec-hwmon.c b/drivers/hwmon/bitland-ec-hwmon.c
++	  Enable this to support the High-Speed USB 2.0 transceivers that are
++	  part of the STMicroelectronics STM32MP25 SoCs. The PHY itself is a
++	  Synopsys FEMTO-PHY.
+diff --git a/drivers/phy/st/Makefile b/drivers/phy/st/Makefile
+index cb80e954ea9f0..4945df5ed78a8 100644
+--- a/drivers/phy/st/Makefile
++++ b/drivers/phy/st/Makefile
+@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_ST_SPEAR1340_MIPHY)	+= phy-spear1340-miphy.o
+ obj-$(CONFIG_PHY_STIH407_USB)		+= phy-stih407-usb.o
+ obj-$(CONFIG_PHY_STM32_COMBOPHY)	+= phy-stm32-combophy.o
+ obj-$(CONFIG_PHY_STM32_USBPHYC) 	+= phy-stm32-usbphyc.o
++obj-$(CONFIG_PHY_STM32_USB2PHY) 	+= phy-stm32-usb2phy.o
+diff --git a/drivers/phy/st/phy-stm32-usb2phy.c b/drivers/phy/st/phy-stm32-usb2phy.c
 new file mode 100644
-index 0000000000..6fb0e35d4c
+index 0000000000000..13b316907c233
 --- /dev/null
-+++ b/drivers/hwmon/bitland-ec-hwmon.c
-@@ -0,0 +1,280 @@
++++ b/drivers/phy/st/phy-stm32-usb2phy.c
+@@ -0,0 +1,418 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Fan monitoring and full-speed control for the Bitland embedded controller
-+ * of the Lenovo ThinkBook 16p Gen 2
++ * STMicroelectronics STM32 USB2 PHY Controller driver
++ * Currently Only supported for STM32MP25
 + *
-+ * Binds to the auxiliary device created by the bitland-ec platform driver,
-+ * which only creates it on the machine and EC firmware analysed.
-+ *
-+ * EC RAM:
-+ *   0x8830-31 / 0x8832-33  fan 1 / fan 2 speed in RPM, big-endian. The
-+ *                          firmware clamps the reading at 4000.
-+ *   0x883E / 0x883F        fan 1 / fan 2 duty override. 0 selects the EC
-+ *                          fan curve; any other value makes the EC drive
-+ *                          the PWM at min(value, cycle).
-+ *   0x1805 / 0x1804        fan 1 / fan 2 PWM duty, 0x1841 PWM cycle.
-+ *
-+ * Only full speed (0xFF) or the EC curve (0x00) is ever written to the
-+ * overrides. A lower manual duty is deliberately not supported: once an
-+ * override is set the EC firmware has no thermal fallback, and only sleep
-+ * or power-off clears it.
++ * Copyright (C) 2022-2026 STMicroelectronics
++ * Author(s): Pankaj Dev <pankaj.dev@st.com>.
 + */
-+
-+#include <linux/array_size.h>
-+#include <linux/auxiliary_bus.h>
-+#include <linux/cleanup.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/hwmon.h>
-+#include <linux/minmax.h>
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/clk.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/mfd/syscon.h>
 +#include <linux/module.h>
-+#include <linux/platform_data/x86/bitland-ec.h>
-+#include <linux/pm.h>
-+#include <linux/types.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_platform.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <linux/usb/role.h>
 +
-+#define BITLAND_EC_FAN_OVERRIDE_FULL	0xFF
-+#define BITLAND_EC_FAN_OVERRIDE_AUTO	0x00
-+#define BITLAND_EC_PWM_ENABLE_FULL	0
-+#define BITLAND_EC_PWM_ENABLE_AUTO	2
-+#define BITLAND_EC_PWM_CYCLE		0x1841
++#define SYSCFG_USB2PHY2CR_USB2PHY2CMN		BIT(2)
++#define SYSCFG_USB2PHY2CR_VBUSVALID		BIT(4)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL		BIT(5)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXT		BIT(6)
 +
-+static const u16 bitland_ec_fan_rpm[] = { 0x8830, 0x8832 };
-+static const u16 bitland_ec_fan_override[] = { 0x883E, 0x883F };
-+static const u16 bitland_ec_fan_duty[] = { 0x1805, 0x1804 };
++#define USBH_NUM_CLK				2
 +
-+struct bitland_ec_hwmon {
-+	struct device *hwmon;
-+	bool shutdown;		/* set under the hwmon lock; no more fan writes */
++struct stm32_usb2phy {
++	struct phy				*phy;
++	struct regmap				*regmap;
++	struct device				*dev;
++	struct reset_control			*rstc;
++	struct clk				*phyref;
++	struct regulator			*vdd33;
++	const struct stm32mp2_usb2phy_hw_data	*hw_data;
++	/* Synchronize en_refcnt */
++	struct mutex				phy_lock;
++	enum phy_mode				mode;
++	unsigned int				en_refcnt;
++	int					submode;
++	u32					cr_offset;
++	bool					is_init;
++	struct clk_hw				clkpll_hw;
++	struct clk_hw				clkcmn_hw;
++	/* Must be last */
++	struct clk_hw_onecell_data		onecell;
 +};
 +
-+static int bitland_ec_set_fan_override(int channel, u8 val)
++struct stm32mp2_usb2phy_hw_data {
++	u32			phyrefsel_mask;
++	const struct phy_ops	*phy_ops;
++};
++
++static int stm32_usb2phy_enable(struct stm32_usb2phy *phy_dev)
 +{
-+	u16 addr = bitland_ec_fan_override[channel];
-+	u8 back;
++	const struct stm32mp2_usb2phy_hw_data *phy_data = phy_dev->hw_data;
++	unsigned int refsel;
++	unsigned long rate;
 +	int ret;
 +
-+	ret = bitland_ec_write(addr, val);
-+	if (ret)
-+		return ret;
++	guard(mutex)(&phy_dev->phy_lock);
 +
-+	ret = bitland_ec_read(addr, &back);
-+	if (ret)
-+		return ret;
-+
-+	return back == val ? 0 : -EIO;
-+}
-+
-+/* The EC updates the two bytes separately; re-read until the high byte is stable. */
-+static int bitland_ec_read_rpm(int channel, long *val)
-+{
-+	u16 addr = bitland_ec_fan_rpm[channel];
-+	unsigned int tries = 3;
-+	u8 hi, lo, hi2;
-+	int ret;
-+
-+	do {
-+		ret = bitland_ec_read(addr, &hi);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr + 1, &lo);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr, &hi2);
-+		if (ret)
-+			return ret;
-+	} while (hi != hi2 && --tries);
-+
-+	if (hi != hi2)
-+		return -EIO;
-+
-+	*val = (hi2 << 8) | lo;
-+	return 0;
-+}
-+
-+/* Current PWM duty scaled to the hwmon 0-255 range. */
-+static int bitland_ec_read_pwm(int channel, long *val)
-+{
-+	u8 duty, cycle;
-+	int ret;
-+
-+	ret = bitland_ec_read(bitland_ec_fan_duty[channel], &duty);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &cycle);
-+	if (ret)
-+		return ret;
-+
-+	*val = cycle ? min(255, duty * 255 / cycle) : 0;
-+	return 0;
-+}
-+
-+static umode_t bitland_ec_hwmon_is_visible(const void *drvdata,
-+					   enum hwmon_sensor_types type,
-+					   u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_fan:
-+		return attr == hwmon_fan_input ? 0444 : 0;
-+	case hwmon_pwm:
-+		if (attr == hwmon_pwm_input)
-+			return 0444;
-+		if (attr == hwmon_pwm_enable)
-+			return 0644;
++	/* Check if a phy is already init or clkpll in use */
++	if (phy_dev->en_refcnt)
 +		return 0;
-+	default:
-+		return 0;
-+	}
-+}
 +
-+static int bitland_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
-+{
-+	u8 override;
-+	int ret;
++	phy_dev->en_refcnt++;
 +
-+	switch (type) {
-+	case hwmon_fan:
-+		if (attr == hwmon_fan_input)
-+			return bitland_ec_read_rpm(channel, val);
-+		break;
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			return bitland_ec_read_pwm(channel, val);
-+		case hwmon_pwm_enable:
-+			/* Report the EC state: resume clears the override. */
-+			ret = bitland_ec_read(bitland_ec_fan_override[channel], &override);
-+			if (ret)
-+				return ret;
-+			*val = override ? BITLAND_EC_PWM_ENABLE_FULL : BITLAND_EC_PWM_ENABLE_AUTO;
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
++	rate = clk_get_rate(phy_dev->phyref);
++	if (rate == 19200000) {
++		refsel = 0;
++	} else if (rate == 20000000) {
++		refsel = 1;
++	} else if (rate == 24000000) {
++		refsel = 2;
++	} else {
++		ret = -EINVAL;
++		goto error_refcnt;
 +	}
 +
-+	return -EOPNOTSUPP;
++	ret = regmap_update_bits(phy_dev->regmap,
++				 phy_dev->cr_offset,
++				 phy_data->phyrefsel_mask,
++				 field_prep(phy_data->phyrefsel_mask, refsel));
++	if (ret)
++		goto error_refcnt;
++
++	ret = regulator_enable(phy_dev->vdd33);
++	if (ret)
++		goto error_refcnt;
++
++	ret = clk_prepare_enable(phy_dev->phyref);
++	if (ret)
++		goto error_regdis;
++
++	ret = reset_control_reset(phy_dev->rstc);
++	if (ret)
++		goto error_clkdis;
++
++	return 0;
++
++error_clkdis:
++	clk_disable_unprepare(phy_dev->phyref);
++error_regdis:
++	regulator_disable(phy_dev->vdd33);
++error_refcnt:
++	phy_dev->en_refcnt--;
++
++	return ret;
 +}
 +
-+static int bitland_ec_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+				  u32 attr, int channel, long val)
++static int stm32_usb2phy_disable(struct stm32_usb2phy *phy_dev)
 +{
-+	struct bitland_ec_hwmon *data = dev_get_drvdata(dev);
++	int ret;
 +
-+	if (type != hwmon_pwm || attr != hwmon_pwm_enable)
-+		return -EOPNOTSUPP;
++	guard(mutex)(&phy_dev->phy_lock);
 +
-+	/* The hwmon core holds the hwmon lock, which shutdown also takes. */
-+	if (data->shutdown)
-+		return -ESHUTDOWN;
++	/* Enable count underflow */
++	if (!phy_dev->en_refcnt)
++		return -EINVAL;
 +
-+	switch (val) {
-+	case BITLAND_EC_PWM_ENABLE_FULL:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_FULL);
-+	case BITLAND_EC_PWM_ENABLE_AUTO:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_AUTO);
-+	default:
++	/* Check if a phy is still init or clkpll in use */
++	phy_dev->en_refcnt--;
++	if (phy_dev->en_refcnt)
++		return 0;
++
++	ret = reset_control_assert(phy_dev->rstc);
++	if (ret)
++		goto error_refcnt;
++
++	clk_disable_unprepare(phy_dev->phyref);
++
++	ret = regulator_disable(phy_dev->vdd33);
++	if (ret)
++		goto error_reg;
++
++	return 0;
++
++error_reg:
++	clk_prepare_enable(phy_dev->phyref);
++	reset_control_deassert(phy_dev->rstc);
++error_refcnt:
++	phy_dev->en_refcnt++;
++
++	return ret;
++}
++
++static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		   SYSCFG_USB2PHY2CR_VBUSVALID |
++		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++	u32 val;
++	int ret;
++
++	if (mode == PHY_MODE_USB_HOST) {
++		val = SYSCFG_USB2PHY2CR_VBUSVALID;
++	} else if (mode == PHY_MODE_USB_DEVICE) {
++		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
++	} else {
 +		return -EINVAL;
 +	}
-+}
 +
-+static const struct hwmon_ops bitland_ec_hwmon_ops = {
-+	.is_visible = bitland_ec_hwmon_is_visible,
-+	.read = bitland_ec_hwmon_read,
-+	.write = bitland_ec_hwmon_write,
-+};
-+
-+static const struct hwmon_channel_info *const bitland_ec_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info bitland_ec_chip_info = {
-+	.ops = &bitland_ec_hwmon_ops,
-+	.info = bitland_ec_hwmon_info,
-+};
-+
-+static void bitland_ec_fans_auto(struct device *dev)
-+{
-+	unsigned int ch;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_override); ch++)
-+		if (bitland_ec_set_fan_override(ch, BITLAND_EC_FAN_OVERRIDE_AUTO))
-+			dev_warn(dev, "fan %u left at full speed\n", ch + 1);
-+}
-+
-+static void bitland_ec_fans_auto_action(void *dev)
-+{
-+	bitland_ec_fans_auto(dev);
-+}
-+
-+static int bitland_ec_hwmon_probe(struct auxiliary_device *auxdev,
-+				  const struct auxiliary_device_id *id)
-+{
-+	struct device *dev = &auxdev->dev;
-+	struct bitland_ec_hwmon *data;
-+	int ret;
-+
-+	data = devm_kzalloc_obj(dev, *data);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	/* Registered first so it runs after the hwmon device is gone. */
-+	ret = devm_add_action_or_reset(dev, bitland_ec_fans_auto_action, dev);
++	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
 +	if (ret)
 +		return ret;
 +
-+	data->hwmon = devm_hwmon_device_register_with_info(dev, "bitland_ec", data,
-+							   &bitland_ec_chip_info, NULL);
-+	if (IS_ERR(data->hwmon))
-+		return PTR_ERR(data->hwmon);
++	phy_dev->mode = mode;
++	phy_dev->submode = submode;
 +
-+	auxiliary_set_drvdata(auxdev, data);
 +	return 0;
 +}
 +
-+/* The firmware clears the overrides on S3; do it for every sleep state. */
-+static int bitland_ec_hwmon_suspend(struct device *dev)
++static int stm32_usb2phy1_init(struct phy *phy)
 +{
-+	bitland_ec_fans_auto(dev);
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	phy_dev->is_init = true;
++
 +	return 0;
 +}
 +
-+static DEFINE_SIMPLE_DEV_PM_OPS(bitland_ec_hwmon_pm_ops, bitland_ec_hwmon_suspend, NULL);
-+
-+/* Block further fan writes, then restore the EC curve, under the hwmon lock. */
-+static void bitland_ec_hwmon_shutdown(struct auxiliary_device *auxdev)
++static int stm32_usb2phy2_init(struct phy *phy)
 +{
-+	struct bitland_ec_hwmon *data = auxiliary_get_drvdata(auxdev);
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
 +
-+	guard(hwmon_lock)(data->hwmon);
-+	data->shutdown = true;
-+	bitland_ec_fans_auto(&auxdev->dev);
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	if (phy_dev->mode != PHY_MODE_INVALID) {
++		ret = stm32_usb2phy_set_mode(phy, phy_dev->mode, phy_dev->submode);
++		if (ret) {
++			stm32_usb2phy_disable(phy_dev);
++			return ret;
++		}
++	}
++
++	phy_dev->is_init = true;
++
++	return 0;
 +}
 +
-+static const struct auxiliary_device_id bitland_ec_hwmon_id_table[] = {
-+	{ .name = "bitland_ec." BITLAND_EC_AUX_FAN },
-+	{ }
++static int stm32_usb2phy_exit(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_disable(phy_dev);
++	if (ret)
++		return ret;
++
++	phy_dev->is_init = false;
++
++	return 0;
++}
++
++static const struct phy_ops stm32_usb2phy1_data = {
++	.init = stm32_usb2phy1_init,
++	.exit = stm32_usb2phy_exit,
++	.owner = THIS_MODULE,
 +};
-+MODULE_DEVICE_TABLE(auxiliary, bitland_ec_hwmon_id_table);
 +
-+static struct auxiliary_driver bitland_ec_hwmon_driver = {
++static const struct phy_ops stm32_usb2phy2_data = {
++	.init = stm32_usb2phy2_init,
++	.exit = stm32_usb2phy_exit,
++	.set_mode = stm32_usb2phy_set_mode,
++	.owner = THIS_MODULE,
++};
++
++static int stm32_usb2phy_clkpll_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	return stm32_usb2phy_enable(phy_dev);
++}
++
++static void stm32_usb2phy_clkpll_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	stm32_usb2phy_disable(phy_dev);
++}
++
++static unsigned long stm32_usb2phy_clkpll_recalc_rate(struct clk_hw *hw,
++						      unsigned long parent_rate)
++{
++	return 480000000;
++}
++
++static const struct clk_ops stm32_usb2phy_clkpll_ops = {
++	.prepare = stm32_usb2phy_clkpll_prepare,
++	.unprepare = stm32_usb2phy_clkpll_unprepare,
++	.recalc_rate = stm32_usb2phy_clkpll_recalc_rate,
++};
++
++static int stm32_usb2phy_clkcmn_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	return regmap_clear_bits(phy_dev->regmap, phy_dev->cr_offset,
++				 SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static void stm32_usb2phy_clkcmn_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	regmap_set_bits(phy_dev->regmap, phy_dev->cr_offset,
++			SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static const struct clk_ops stm32_usb2phy_clkcmn_ops = {
++	.prepare = stm32_usb2phy_clkcmn_prepare,
++	.unprepare = stm32_usb2phy_clkcmn_unprepare,
++};
++
++static int stm32_usb2phy_probe(struct platform_device *pdev)
++{
++	struct phy_provider *phy_provider;
++	struct device *dev = &pdev->dev;
++	struct stm32_usb2phy *phy_dev;
++	char *pllname, *cmnname;
++	const __be32 *offset;
++	struct phy *phy;
++	int ret;
++
++	if (!dev->of_node)
++		return -EINVAL;
++
++	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
++	if (!phy_dev)
++		return -ENOMEM;
++
++	phy_dev->dev = dev;
++	phy_dev->submode = USB_ROLE_NONE;
++	phy_dev->hw_data = device_get_match_data(dev);
++	if (!phy_dev->hw_data)
++		return -EINVAL;
++
++	dev_set_drvdata(dev, phy_dev);
++	mutex_init(&phy_dev->phy_lock);
++
++	phy_dev->rstc = devm_reset_control_get(dev, NULL);
++	if (IS_ERR(phy_dev->rstc))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
++
++	phy_dev->phyref = devm_clk_get(dev, NULL);
++	if (IS_ERR(phy_dev->phyref))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
++
++	phy_dev->vdd33 = devm_regulator_get(dev, "vdd33");
++	if (IS_ERR(phy_dev->vdd33))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
++
++	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
++	if (IS_ERR(phy_dev->regmap))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
++
++	offset = of_get_address(dev->of_node, 0, NULL, NULL);
++	if (!offset)
++		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
++
++	phy_dev->cr_offset = be32_to_cpu(*offset);
++
++	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
++
++	phy_dev->phy = phy;
++	phy_set_drvdata(phy, phy_dev);
++
++	pllname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_48m",
++				 of_node_full_name(dev->of_node));
++	if (!pllname)
++		return -ENOMEM;
++
++	cmnname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_cmn",
++				 of_node_full_name(dev->of_node));
++	if (!cmnname)
++		return -ENOMEM;
++
++	phy_dev->onecell.num = USBH_NUM_CLK;
++	phy_dev->onecell.hws[0] = &phy_dev->clkpll_hw;
++	phy_dev->onecell.hws[1] = &phy_dev->clkcmn_hw;
++
++	phy_dev->clkpll_hw.init = CLK_HW_INIT_NO_PARENT(pllname, &stm32_usb2phy_clkpll_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkpll_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register PLL clock\n");
++
++	phy_dev->clkcmn_hw.init = CLK_HW_INIT_HW(cmnname, &phy_dev->clkpll_hw,
++						 &stm32_usb2phy_clkcmn_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkcmn_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register CMN clock\n");
++
++	ret = devm_of_clk_add_hw_provider(phy_dev->dev, of_clk_hw_onecell_get, &phy_dev->onecell);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to add clock provider\n");
++
++	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++	if (IS_ERR(phy_provider))
++		return PTR_ERR(phy_provider);
++
++	return 0;
++}
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 Host controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy1_hwdata = {
++	.phyrefsel_mask = GENMASK(6, 4),
++	.phy_ops = &stm32_usb2phy1_data,
++};
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 part of DWC3 controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy2_hwdata = {
++	.phyrefsel_mask = GENMASK(14, 12),
++	.phy_ops = &stm32_usb2phy2_data,
++};
++
++static const struct of_device_id stm32_usb2phy_of_match[] = {
++	{ .compatible = "st,stm32mp25-usb2phy1", .data = &stm32mp25_usb2phy1_hwdata },
++	{ .compatible = "st,stm32mp25-usb2phy2", .data = &stm32mp25_usb2phy2_hwdata },
++	{ /* sentinel */ },
++};
++MODULE_DEVICE_TABLE(of, stm32_usb2phy_of_match);
++
++static struct platform_driver stm32_usb2phy_driver = {
++	.probe = stm32_usb2phy_probe,
 +	.driver = {
-+		.pm = pm_sleep_ptr(&bitland_ec_hwmon_pm_ops),
-+	},
-+	.probe = bitland_ec_hwmon_probe,
-+	.shutdown = bitland_ec_hwmon_shutdown,
-+	.id_table = bitland_ec_hwmon_id_table,
++		.name = "stm32-usb2phy",
++		.of_match_table = stm32_usb2phy_of_match,
++	}
 +};
-+module_auxiliary_driver(bitland_ec_hwmon_driver);
 +
-+MODULE_AUTHOR("Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>");
-+MODULE_DESCRIPTION("Bitland EC fan driver for the Lenovo ThinkBook 16p Gen 2");
++module_platform_driver(stm32_usb2phy_driver);
++
++MODULE_AUTHOR("Pankaj Dev <pankaj.dev@st.com>");
++MODULE_DESCRIPTION("STMicroelectronics Generic USB2PHY driver for stm32");
 +MODULE_LICENSE("GPL");
 -- 
-2.56.1
+2.53.0
 
